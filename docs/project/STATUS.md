@@ -171,6 +171,8 @@ The [First Contact receipt](../reports/2026-10-29-first-contact-v2.md) records t
 
 ## Next useful action and history
 
+**December 18, 2026 · SD-001.** The [order of operations](../../ORDER_OF_OPERATIONS.md) tracks the production sequence and the first connected return-home playtest. The plan is recorded. Unity device verification and the two-mission campaign remain open. [Relay Run](https://github.com/paulmalmquist/space_dragon/pull/38) has its own branch and practice progress.
+
 Review the gunmetal/crimson mechanical **Dogfight Lab** in Chrome on this Lenovo: framing/materials, rock/crash visibility, roar/beam intensity, active spelling and evasion comfort. Record desired changes, then use a controlled hardware benchmark for further optimization. The **ten-minute keyboard family playtest** remains the story/audio/help gate; keep identifying child observations local. The separate Town Drive receipts track the supplied home/road references and driving work. Space Blocks follows the First Contact human gate. Full Cadet/Pilot assistance, Line Leader, Act II and backend expansion remain held.
 
 The original story/photo foundation, tools and unordered-idea workflow were merged in [PR #12](https://github.com/paulmalmquist/space_dragon/pull/12). Historical evidence remains in [the original merge receipt](../reports/2026-10-29-local-foundation.md), [toolchain](../TOOLCHAIN.md), [repo inventory](../REPO_INVENTORY.md), and [pod receipt](../reports/2026-10-29-pod-asset.md). Existing photo bytes, proposed story labels and publication boundaries are preserved.

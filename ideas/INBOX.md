@@ -422,6 +422,18 @@ Source: owner's IDE request.
 
 Receipt: **SD-001** · CONFIRMED · Implemented as this inbox, [agent instructions](../AGENTS.md), [ledger](../docs/project/IDEA_LEDGER.md), [vision](../docs/project/VISION.md), [roadmap](../docs/project/ROADMAP.md), and [status](../docs/project/STATUS.md). Future agents maintain those files as ideas arrive.
 
+### December 18, 2026 — Living production order (SD-001)
+
+Owner follow-up in Space Dragon chat after reviewing Relay Run and the proposed 16 priorities
+
+> Looks better definitely, how would you go about attacking the rest in order? Don’t code but rather get a comprehensive list of things that would settle this
+>
+> I haven’t written the full story should I do that too?
+>
+> Ok can you commit that order of operations as a document in the repo (root if you feel that’s best ) and flesh it out as we go and as I pump in ideas
+
+**SD-001 · CONFIRMED planning request.** Maintain the [order of operations](../ORDER_OF_OPERATIONS.md) as ideas and playtest evidence arrive. The first goal is a connected recovery, installation and return to a changed save. Individual mission pitches, writing prompts and performance targets remain proposals. The request covers documentation only.
+
 ### October 29, 2026 — visual ambition and browser delivery
 
 Source: owner's supplied technology discussion, introduced as what they want.

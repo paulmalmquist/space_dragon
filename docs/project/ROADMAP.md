@@ -117,6 +117,8 @@ Traditional third-person play stays the only mode in scope. [The VR readiness st
 
 ## Creative inputs can arrive whenever you have them
 
+Use the [order of operations](../../ORDER_OF_OPERATIONS.md) for the 16 priorities and mission board. Keep the engineering steps here linked to the corresponding priority when an idea changes what to build next.
+
 A single example with “I like this part because…” is useful. Do not wait to make a perfect package. Existing [story](../story/README.md) and [script](../story/scripts/README.md) indexes provide drafts to refine. The newly filed planet/composition draft supplies some proposed character beats (SD-027), while the complete companion character attachment remains missing (SD-013).
 
 - **Look/motion:** armor, faces, lighting, dragon silhouette, camera behavior, or one useful timestamp.

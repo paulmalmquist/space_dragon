@@ -142,6 +142,8 @@ The local package/lockfile, browser checks and machine inventory are documented.
 
 ## Next increments, not promises
 
+The [first 15–20 minutes](../../ORDER_OF_OPERATIONS.md#the-first-1520-minutes) are the proposed connected playtest. Prototype Rooftop Stars with a test save, then connect Space Blocks before it in story order. Verify that both installations survive a reload before extending the sequence.
+
 A single town retrieval and return-home reveal can follow First Contact; expand only after its interaction and save loop works. The old flight-first Launch Day proposal may be a separate technical prototype, not a replacement for the narrative opening.
 
 For every increment, record the request, bounded outcome, exclusions, acceptance checks and evidence. Close it with a receipt before expanding scope.

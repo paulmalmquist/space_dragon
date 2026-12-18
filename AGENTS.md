@@ -19,6 +19,8 @@ Load only the relevant contract:
 
 ## Turn unordered ideas into changes
 
+Read the [living order of operations](ORDER_OF_OPERATIONS.md) when planning work, processing ideas or reporting progress. In the same pass, update the affected priority or mission slot with its source and next action. Refresh “Start here” when priorities change, explain any reordering in the change history and link evidence before closing a checklist item. Keep the detailed design in its canonical document.
+
 Paul supplies creative ideas; agents maintain the structure and routine technical choices. Chat, the local Idea notebook, and `ideas/INBOX.md` are equivalent inputs. No technical brief or user-maintained form is required. Notebook capture does not run agents automatically.
 
 A fresh chat attached to this repo follows the same intake rules without needing the earlier transcript. Read [fresh-chat guidance](docs/project/FRESH_CHAT.md) and the current decisions before proposing changes. Canon now uses Earth to build the dragon, then five off-Earth planets with five missions each, ending with the family moving to Viera. Active mission parties contain at most three family members: one controlled leader and one mostly autonomous sidekick with a sidekick button; see the campaign contract for the optional third member and open control details.

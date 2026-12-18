@@ -6,7 +6,7 @@ The owner supplies ideas in [the inbox](../../ideas/INBOX.md) or chat. Agents ma
 
 | ID | Idea and source | Authority | Work state | Destination and next action |
 | --- | --- | --- | --- | --- |
-| SD-001 | Accept unordered ideas and let agents maintain the plan. Owner, October 29. | CONFIRMED | verified | [Inbox](../../ideas/INBOX.md), [workflow](../../AGENTS.md), and these project files exist. Process new thoughts on each invoked session. |
+| SD-001 | Accept unordered ideas and maintain the plan. Owner, October 29 and [December 18 follow-up](../../ideas/INBOX.md#december-18-2026--living-production-order-sd-001). | CONFIRMED | verified for document structure | Use the [workflow](../../AGENTS.md) to update the [order of operations](../../ORDER_OF_OPERATIONS.md) as ideas and evidence arrive. |
 | SD-002 | Rich cinematic browser game, Railway intended for backend. Owner's stated goal, October 29. | CONFIRMED | planned | [Vision](VISION.md). Prove the look with the First Contact slice and record actual-device results before setting budgets. |
 | SD-003 | Install useful tools and create the local foundation. Owner, October 29. | CONFIRMED | verified | [Status](STATUS.md) records installations, build, 9 browser checks, media helpers, and limitations. No cloud deployment or final art implied. |
 | SD-004 | Babylon/TypeScript, Blender → GLB, browser observation, local saves. Supplied recommendations; engineering choice under SD-003. | CONFIRMED implementation choice | verified | Runtime/tooling foundation verified; the [pod pipeline](../reports/2026-10-29-pod-asset.md) is now SD-017 and the pilot-character/art-review work remains SD-006. Revisit engine only with concrete evidence. |

@@ -1,0 +1,150 @@
+# Space Dragon · Order of operations
+
+**Working plan · Updated December 18, 2026** · [Current milestone](docs/plans/CURRENT_MILESTONE.md) · [What works today](docs/project/STATUS.md) · [Idea inbox](ideas/INBOX.md)
+
+**The next milestone is a child coming back tomorrow.** They press Continue, see yesterday’s part on the unfinished dragon, hear a little more of the SOS and know where to go next.
+
+## Start here
+
+| Work | Next move | What to bring back |
+| --- | --- | --- |
+| Story · Paul | Describe the family’s first ordinary evening on Viera. Pick a sound, line or ritual we can plant in the living room on Earth. | A paragraph or voice memo is enough to start the full outline. |
+| Playability · team | Run the existing Unity scenes on Windows. Compare Luke’s movement with the [Relay Run draft](https://github.com/paulmalmquist/space_dragon/pull/38). | One uncut controller recording, performance measurements and the first three things that broke the illusion. |
+| Campaign · team | Connect one trip from the map to a component and back. Repeat with a different pair of powers. | A fresh save that survives both installations and resumes at the next objective. |
+
+**Current evidence.** The browser First Contact sequence reaches the town map. Relay Run has a separate practice save. Its [browser and simulation checks](https://github.com/paulmalmquist/space_dragon/actions/runs/50209442446) and [simulated controller checks](https://github.com/paulmalmquist/space_dragon/actions/runs/50209442442) passed on [the draft revision](https://github.com/paulmalmquist/space_dragon/commit/4062f1690f6ea0dc6d8dca3435c58fc31f4fc6b4). The connected campaign, Relay Run’s native player and physical controller feel still need evidence.
+
+## The first 15–20 minutes
+
+This is the **player’s order** for the proposed first connected session. The time is a pacing target.
+
+- [ ] Begin at the living-room computer. Let the player notice the broken transmission.
+- [ ] Follow the crash into the backyard. Discover the equipment, meet the suits and use Lyla’s scan to open the town map.
+- [ ] Choose a pictured destination and take a short trip. Keep the first journey simple enough to follow without reading.
+- [ ] Control one family member and call on a sidekick. Use their abilities together to recover the first component.
+- [ ] Return home and install it. Change the dragon, the room and the music in ways the player can point out.
+- [ ] Quit and select Continue. The part is still there, the reward happened once and the next destination is clear.
+
+**Build order differs from play order.** Prototype Luke’s *Rooftop Stars* first because the climb and camera already have a reference. Put Luna and Lyla’s *Space Blocks* first in the playable story, as drafted. Keep dragon flight in a separate rehearsal until assembly is complete in the campaign.
+
+## The 16 production priorities
+
+These numbers describe where to concentrate effort. Story and device testing can run together. Put simple versions of sound, help, teamwork and transitions in the first mission, then deepen them in their own steps. Check off a result when its evidence is linked. Keep proposals distinct from [confirmed decisions](docs/project/VISION.md).
+
+### 1. Story
+
+Write a three-to-five-page treatment from Earth to Viera. Revise the [opening and first two mission drafts](docs/story/scripts/README.md) in detail. Leave later dialogue flexible until the corresponding scenes play well.
+
+- [ ] Explain why the family chooses to answer the SOS and why each person chooses to stay on Viera once leaving is possible.
+- [ ] Give each family member a desire, a hesitation and a moment when somebody else trusts them. Connect those choices to [Morrow’s fear of letting travelers leave](docs/story/VILLAIN_ARC.md).
+- [ ] Mark the action the player performs at the climax, the musical answer it creates and the detail from Earth that returns in the final scene.
+
+### 2. Engine
+
+Use the [existing Unity project and native Windows player](docs/decisions/2026-11-15-unity-native-lukes-playground.md) as the quality reference. Retain the browser labs for comparison and easy sharing.
+
+- [ ] Generate and play [Playground and Arena](docs/engineering/UNITY_PLAYGROUND_HANDOFF.md), [Dogfight](docs/engineering/UNITY_DOGFIGHT_HANDOFF.md) and Relay Run on its own revision. Check actual models, materials, lighting, controls and audible cues outside the Editor.
+- [ ] Capture the same route with keyboard and a physical PlayStation controller. Record load time, memory, input response and stalls. Proposed starting target at 1280 × 720 is 95% of frames within 33.3 ms over two minutes, with 16.7 ms as the stretch target.
+
+### 3. Character design
+
+- [ ] Finish one believable character in ordinary clothes and armor. Review face, proportions, hands, eye line, gait, suit reveal and silhouette in the living room and in sunlight.
+- [ ] Apply the shared rig and material approach to [all five suits](docs/story/SUIT_REVEALS_AND_STARTING_ABILITIES.md). Verify each reads at gameplay distance. Keep placeholder identity, likeness approval and unresolved design choices explicit.
+
+### 4. Movement
+
+- [ ] Tune starts, braking, pivots, foot contact, hop, swing, release, climb and landing. Check the sprint at half speed. The reaching hand should lead the tether, and the player should steer immediately on release.
+- [ ] Keep the next landing visible through doorways, beneath rails and at walls. Test manual look and reduced motion. Aim for ten clean runs per input and four of five new players finding the first anchor without an arrow. [Traversal reference](docs/decisions/2026-11-15-hero-traversal-polish.md)
+
+### 5. Environment
+
+- [ ] Finish one connected minute through the house, yard and street. Compare fixed views in interior light, sun and shadow. Keep the destination readable from the ground and above it.
+- [ ] Reuse [Blender assets](docs/ASSET_PIPELINE.md) for curbs, entrances, stairs, railings and signs. Add a passing vehicle, a person reacting and a moving shadow. Check scale, collision, distant detail and frame time before expanding the town.
+
+### 6. Core game
+
+- [ ] Connect New Game, Continue, pause, settings, help, travel, checkpoints and recovery. Keep practice and campaign progress separate. Use the same save rules for every recovery.
+- [ ] Interrupt before pickup, after pickup, during installation and after the reveal. Verify one reward, the correct next objective and the same result after a skip or retry. Test a damaged save and unavailable storage. [Integration plan](docs/engineering/INTEGRATION_TEST_PLAN.md)
+
+### 7. First missions
+
+- [ ] **Build first · [Rooftop Stars](docs/story/scripts/A1-04-M2_ROOFTOP_STARS.md).** Start from a test save at the second recovery. Follow picture flags and climb a fictional school exterior. Recover Navigation, install it and reveal the fading star. The mission must be finishable before receiving its own unlock.
+- [ ] **Play first · [Space Blocks](docs/story/scripts/A1-04-M1_SPACE_BLOCKS.md).** Use Luna’s goo and Lyla’s scan in a shape puzzle and chase. Recover Assembly. Let the player install it and hear the first note.
+- [ ] Play both in story order without a developer menu. Take the second trip using the same map, travel, reward and save systems as the first.
+
+### 8. Family teamwork
+
+- [ ] Prove one controlled leader and one mostly autonomous companion with a single request button. The partner follows, catches up after missed jumps, helps on request and never traps the player. Respect the [three-member mission limit](docs/story/CAMPAIGN_STRUCTURE.md).
+- [ ] Give each person a useful contribution. Try Paul’s flight, Maria’s healing, Luke’s tether, Luna’s slippery goo and Lyla’s stored clues in different pairs. Decide the optional third member’s behavior only when a mission needs it.
+
+### 9. Dragon
+
+- [ ] Use the [selected Oscar spacecraft design](docs/decisions/2026-11-01-dragon-shaped-spacecraft.md) for production. Compare it with the older practice model. Set scale beside the family, cockpit access, sockets, hinges, folded wings, visible propulsion and a stable head.
+- [ ] Make every [installation](docs/story/scripts/A1-05_INSTALL_PARTIES.md) visibly change the ship. Reload every assembly stage. Save the full awakening and first campaign flight for the completed design.
+
+### 10. Flight
+
+- [ ] Rehearse boarding, takeoff, atmosphere, space, one encounter, landing and walking again using a separate assembled save. Preserve heading and speed when controls change. Keep one pilot and one active camera.
+- [ ] Test aiming, banking, held evasive turns, controlled rolls, boost and recovery. Verify that the player can still see the target and distinguish ordinary travel from a universe crossing.
+
+### 11. Combat
+
+- [ ] On foot, make an enemy’s warning, dodge, teamwork response and recovery readable. Test the proposed parry as an optional reward for timing. Keep a forgiving path through each encounter. [Combat design](docs/gameplay/COMBAT_SYSTEM.md)
+- [ ] In flight, test wing lasers, charged breath, missile lock, damage warnings, salvage and repairs. Compare [impact, hit feedback, destruction and HUD changes](docs/decisions/2026-11-20-dogfight-feel-and-clarity-pass.md) separately. A new player should know what hit them and how to recover before we add another boss.
+
+### 12. Education
+
+- [ ] Tune pictured instructions, narrated prompts, repeat, hints and supported completion. Use letters, numbers, reading and arithmetic where the mission gives them a purpose. Preserve steering and dodging in the designated [live spelling mode](docs/decisions/2026-10-30-live-spelling-flight.md).
+- [ ] Test two local learner profiles. Keep learner, avatar and action assistance independent. Help advances the same story without recording independent mastery. [Learning rules](docs/learning/LEARNING_RULES.md)
+
+### 13. Music
+
+- [ ] Audition the SOS in Ableton as a broken phrase, a recognizable melody and an answer. Compare the draft seven-note idea with a simpler one. Let each recovered part add something the player can replay.
+- [ ] Give all five characters recognizable motifs. As powers develop, [morph each instrument into a synth](docs/decisions/2026-10-30-powers-to-synth.md). Test the finale with room for a response, and give essential cues a visual equivalent. [Score plan](docs/audio/MUSIC_PLAN.md)
+
+### 14. Cinematics
+
+- [ ] Prove a [skippable launch](docs/engineering/CINEMATIC_TRANSITIONS.md) that hands back the same pose, velocity, controls, music and progress after watching, skipping or resuming.
+- [ ] **Bookmarked · [Tunnel Run](docs/decisions/2026-11-17-tunnel-run-and-dads-flight.md).** Check existing work once both flight modes feel good. Show the opening from the saddle, follow Dad’s barrel roll, ignite his suit and return steering on the same heading. Test the first target, safe return and reduced motion before final art.
+
+### 15. Campaign
+
+- [ ] Finish Earth. The [draft order](docs/story/scripts/README.md) continues through *Heavy Haul*, *The Passenger*, *Parking Lot Chase* and *Countdown*, then *Across the Street* and *The Answer*. The Earth mission count remains open. Let the family hear the full SOS and decide together before departure.
+- [ ] Plan the 25 off-Earth slots below. Finish one five-mission planet from arrival through departure. Prove one contrasting mission on the second planet with the same tools before scaling up.
+- [ ] Play from the living-room computer through the final move to Viera. Verify every planet transition, ability, musical contribution, interrupted journey and resumed save.
+
+### 16. Final polish
+
+- [ ] Review voices, captions, sound balance, effects, contrast, remapping, assistance and reduced motion in full sessions. Watch a child and an adult separately. Record where they need coaching without publishing identifying observations.
+- [ ] Run long sessions, clean install, update, rollback, controller disconnect and save recovery on each promised platform. Verify asset rights, credits, private references and profile isolation. Track playtest findings, fixes and release approval separately under [quality checks](docs/engineering/QUALITY_GATES.md).
+
+## Mission board
+
+The [campaign structure](docs/story/CAMPAIGN_STRUCTURE.md) fixes four exploration planets and Viera, five missions apiece. The first four names and the mission pitches below are proposals. The family settling on Viera is confirmed. Keep travel encounters outside these slots unless a design decision assigns one.
+
+| World | M1 | M2 | M3 | M4 | M5 |
+| --- | --- | --- | --- | --- | --- |
+| P1 · Market Moon | Land in a frozen market | Trace a delivery | Reopen a route together | Escort a cart through danger | Restore the merchants’ rhythm |
+| P2 · Hatchery | Recognize the passenger’s call | Follow answering patterns | Restore a shelter route | Protect a hatchling crossing | Reunite the passenger with its family |
+| P3 · Climbing Spires | Find the silent lift | Climb into the wind | Compare a stored sound with a tower | Rig a rescue line | Hear Morrow and learn what he fears |
+| P4 · Forge Ring | Reach the shipyard | Find a familiar silhouette | Repair a mechanism | Change the Sweeper’s orders | Reveal the old design as the neighbor takes the Bridge |
+| V1 · Viera | Open a route to Farport | Shelter travelers | Recover the Bridge in the Rest Garden | Face Morrow and make room for his choice | Bring the travelers in and settle on Viera |
+
+When developing a slot, give it a short card in the [story drafts](docs/story/scripts/README.md). Keep its stable ID, for example **P1-M2**. Record why the player cares, who leads, what the partner does, available help, the lasting change, the musical contribution and the entry and exit saves. Link the card from its cell.
+
+## How this plan grows
+
+Paul can send a sentence, a scene, a correction, a reference or a playtest observation in any order. The person or agent working on the project maintains the plan.
+
+1. Preserve the dated original in the [inbox](ideas/INBOX.md). Reuse a matching [ledger entry](docs/project/IDEA_LEDGER.md) or allocate the next available ID after checking active branches.
+2. Put the useful change under the relevant priority or mission slot. Link the detailed decision, draft or test there. Keep the owner’s confirmed direction separate from suggested staging and from what has actually passed.
+3. Update **Start here** when the next action changes. If a new decision changes the order, record the date, reason and affected work below. For later ideas, name the event that should bring them back.
+4. Close a checkbox with a link to a playtest, build, decision or [verification receipt](docs/templates/VERIFICATION_RECEIPT.md). Keep the [roadmap](docs/project/ROADMAP.md) for technical sequencing and the [status page](docs/project/STATUS.md) for evidence and limitations.
+
+**Examples already on the board.** A note about Dad’s ejection belongs under 10 and 14. A change to Lyla’s recorded sound belongs under 8, 13 and the affected mission. A new flight idea can be captured today without moving flight ahead of the backyard opening.
+
+### Change history
+
+| Date | Source | Change | Next review |
+| --- | --- | --- | --- |
+| 2026-12-18 | [SD-001 follow-up](ideas/INBOX.md#december-18-2026--living-production-order-sd-001) | Established the 16 priorities, the return-home milestone and a proposed mission board. | Incorporate the next story idea or the first native playtest findings. |

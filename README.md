@@ -8,6 +8,7 @@ A family of five accidentally receives rescue equipment sent with an SOS. They r
 
 ## Start here
 
+- **[Order of operations](ORDER_OF_OPERATIONS.md)** — the next playable milestone, 16 production priorities and a working board for all 25 off-Earth missions. Send ideas in any order and we’ll fit them into the plan.
 - **Give us an idea:** say it in chat, paste it into [the idea inbox](ideas/INBOX.md), or use the local notebook. Unfinished thoughts and changes of mind are welcome. Agents keep the plan and technical details organized; [here is how](ideas/README.md).
 - **Try it:** double-click **`Start Space Dragon.cmd`** in this folder. It opens the local game and its **Idea notebook** button. Leave the launcher running while you use it. The notebook saves to this repo; ask your agent to process the inbox to turn those thoughts into changes.
 - **See where things stand:** [current status](docs/project/STATUS.md), [vision](docs/project/VISION.md), and [roadmap](docs/project/ROADMAP.md).
