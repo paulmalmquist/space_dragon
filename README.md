@@ -9,6 +9,7 @@ A family of five accidentally receives rescue equipment sent with an SOS. They r
 ## Start here
 
 - **[Order of operations](ORDER_OF_OPERATIONS.md)** — the next playable milestone, 16 production priorities and a working board for all 25 off-Earth missions. Send ideas in any order and we’ll fit them into the plan.
+- **[Asset checklist](ASSET_CHECKLIST.md)** — follow a video, sketch or idea through modeling, visual review and a playable check. Start with the house and neighborhood.
 - **Give us an idea:** say it in chat, paste it into [the idea inbox](ideas/INBOX.md), or use the local notebook. Unfinished thoughts and changes of mind are welcome. Agents keep the plan and technical details organized; [here is how](ideas/README.md).
 - **Try it:** double-click **`Start Space Dragon.cmd`** in this folder. It opens the local game and its **Idea notebook** button. Leave the launcher running while you use it. The notebook saves to this repo; ask your agent to process the inbox to turn those thoughts into changes.
 - **See where things stand:** [current status](docs/project/STATUS.md), [vision](docs/project/VISION.md), and [roadmap](docs/project/ROADMAP.md).
@@ -22,7 +23,7 @@ The game starts at [http://127.0.0.1:5173/space-dragon/](http://127.0.0.1:5173/s
 
 Open that address in **Chrome on this Lenovo laptop** and choose **Walk around**. Use **WASD/arrows** to walk, **Space/Enter** to interact nearby, **mouse drag or Q/E** to turn the camera, **R** to recenter, and **Escape** to pause. Visit the computer, walk through the doorway to the pod, and find the practice module. Your place and pickup save separately from the story.
 
-Choose **First Contact** for the existing story, or **Start adventure with sound** from the welcome. **H** repeats speech and **F1** helps; the narrator is a temporary computer voice. [The ten-minute playtest sheet](docs/PLAYTEST_FIRST_CONTACT.md) keeps story feedback simple. Your future [house/yard/garage video reference](docs/REFERENCE_HOME_VIDEO.md) is on the list; the current layout is a generic blockout.
+Choose **First Contact** for the existing story, or **Start adventure with sound** from the welcome. **H** repeats speech and **F1** helps; the narrator is a temporary computer voice. [The ten-minute playtest sheet](docs/PLAYTEST_FIRST_CONTACT.md) keeps story feedback simple. The [house walkthrough](docs/REFERENCE_HOME_VIDEO.md) is available. First Contact still uses a generic layout.
 
 ## Story and references
 

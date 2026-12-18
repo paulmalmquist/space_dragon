@@ -2,7 +2,9 @@
 
 Owner direction, October 29, 2026: use a compact Winston Trails/Lake Worth setting, with the named stores/schools and a few restaurants; “feel free to log images from google maps.” See [the map plan](NEIGHBORHOOD_MAP.md) and [decision](../decisions/2026-10-29-neighborhood-map.md). Addresses below identify public landmarks, not the owner's home or personal travel records.
 
-## Capture status
+## Google Maps link capture on October 29
+
+The pending entries below concern the linked Google Maps views. The [later owner-supplied map views](../decisions/2026-10-31-town-drive-map-proportions.md), [home walkthrough](../REFERENCE_HOME_VIDEO.md) and [drive analysis](../reports/2026-11-01-town-drive-reference-road-assets.md) are separate sources for the [asset checklist](../../ASSET_CHECKLIST.md).
 
 **Links logged; images NOT CAPTURED.** On October 29 the browser access host was unavailable. The native Chrome fallback stopped Computer Use because it could not verify the current browser URL. No further UI automation was attempted. A future session can capture the linked views when browser access is available.
 
@@ -14,7 +16,7 @@ Public addresses were checked against the linked official sources on October 29,
 
 | ID | Place and verified source | Google Maps reference | Capture purpose | Status |
 | --- | --- | --- | --- | --- |
-| NR-01 | Winston Trails; [HOA](https://winstontrailshoa.com/), 5980 Winston Trails Blvd, Lake Worth (public community office) | [Map](https://www.google.com/maps/search/?api=1&query=Winston+Trails+Lake+Worth+Florida) | Public entrance character, neighborhood road rhythm, palms, water/golf-edge scenery. Home layout awaits the owner's video. | Pending |
+| NR-01 | Winston Trails; [HOA](https://winstontrailshoa.com/), 5980 Winston Trails Blvd, Lake Worth (public community office) | [Map](https://www.google.com/maps/search/?api=1&query=Winston+Trails+Lake+Worth+Florida) | Public entrance character, neighborhood road rhythm, palms, water/golf-edge scenery. See the walkthrough for the home layout. | Pending |
 | NR-02 | Wellington South Target; [official store](https://www.target.com/sl/wellington-south-store/2065), 5900 State Rd 7, Lake Worth | [Map](https://www.google.com/maps/search/?api=1&query=Target+5900+State+Rd+7+Lake+Worth+FL) | Facade massing/sign placement, entrance, parking rows and shopping-pocket silhouette. | Pending |
 | NR-03 | Lake Worth II Home Depot; [official store](https://www.homedepot.com/l/Lake-Worth-II/FL/Lake-Worth/33467/6316), 5750 Jog Rd, Lake Worth | [Map](https://www.google.com/maps/search/?api=1&query=The+Home+Depot+5750+Jog+Rd+Lake+Worth+FL) | Large facade, garden-center outline and relationship to Lantana/Jog shopping plaza. | Pending |
 | NR-04 | Lake Worth Christian; [official contact](https://www.lwcs.org/apps/pages/index.jsp?type=d&uREC_ID=577185), 7592 High Ridge Rd, Boynton Beach | [Map](https://www.google.com/maps/search/?api=1&query=Lake+Worth+Christian+School+7592+High+Ridge+Rd+Boynton+Beach+FL) | Public exterior silhouette, recognizable arrival/entry and landscaping. | Pending |

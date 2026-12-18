@@ -545,6 +545,12 @@ Source: owner's follow-ups while the walking increment was being completed.
 
 Receipt: **SD-024** · CONFIRMED map direction · Build toward a compressed Winston Trails/Lake Worth neighborhood with the named public landmarks. The store clarification identifies Wellington South Target and Lake Worth II Home Depot at Lantana/Jog. A few restaurants are allowed; specific proposed picks are in [the map plan](../docs/world/NEIGHBORHOOD_MAP.md). [The decision](../docs/decisions/2026-10-29-neighborhood-map.md) records the change from the generic blockout and earlier fictional-place guidance. Real names/public landmarks are permitted; scale, road layout and travel times remain design choices to review. The current runtime still covers the living room and yard, not this planned neighborhood.
 
+### Home and neighborhood asset reviews (December 18, 2026)
+
+> I need to also model my neighborhood and house. Should we have a checklist of assets that we approve and migrate from video or idea to the game?
+
+**SD-020 and SD-024 follow-up.** CONFIRMED goal of modeling the home and neighborhood. PROPOSED review groups and acceptance steps in the [asset checklist](../ASSET_CHECKLIST.md), linked from [priority 5](../ORDER_OF_OPERATIONS.md#5-environment). Reuse the walkthrough and Town Drive studies. Prepare the desk, threshold and reverse yard views first. No model or release approval is recorded by this request.
+
 ### October 29, 2026 — Google Maps references
 
 Source: owner's same follow-up.

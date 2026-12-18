@@ -11,6 +11,7 @@
 | Story · Paul | Describe the family’s first ordinary evening on Viera. Pick a sound, line or ritual we can plant in the living room on Earth. | A paragraph or voice memo is enough to start the full outline. |
 | Playability · team | Run the existing Unity scenes on Windows. Compare Luke’s movement with the [Relay Run draft](https://github.com/paulmalmquist/space_dragon/pull/38). | One uncut controller recording, performance measurements and the first three things that broke the illusion. |
 | Campaign · team | Connect one trip from the map to a component and back. Repeat with a different pair of powers. | A fresh save that survives both installations and resumes at the next objective. |
+| Environment · team | Compare the existing home study with the [walkthrough cues](docs/REFERENCE_HOME_VIDEO.md). | Three [layout views](ASSET_CHECKLIST.md#first-review-to-prepare) from the computer, patio door and yard. |
 
 **Current evidence.** The browser First Contact sequence reaches the town map. Relay Run has a separate practice save. Its [browser and simulation checks](https://github.com/paulmalmquist/space_dragon/actions/runs/50209442446) and [simulated controller checks](https://github.com/paulmalmquist/space_dragon/actions/runs/50209442442) passed on [the draft revision](https://github.com/paulmalmquist/space_dragon/commit/4062f1690f6ea0dc6d8dca3435c58fc31f4fc6b4). The connected campaign, Relay Run’s native player and physical controller feel still need evidence.
 
@@ -57,6 +58,8 @@ Use the [existing Unity project and native Windows player](docs/decisions/2026-1
 - [ ] Keep the next landing visible through doorways, beneath rails and at walls. Test manual look and reduced motion. Aim for ten clean runs per input and four of five new players finding the first anchor without an arrow. [Traversal reference](docs/decisions/2026-11-15-hero-traversal-polish.md)
 
 ### 5. Environment
+
+- [ ] Review [house and neighborhood assets](ASSET_CHECKLIST.md) in groups (SD-020, SD-024). Begin with the computer-to-yard walk and its reverse. Settle the layout before finishing materials, then compare the result in the Unity player.
 
 - [ ] Finish one connected minute through the house, yard and street. Compare fixed views in interior light, sun and shadow. Keep the destination readable from the ground and above it.
 - [ ] Reuse [Blender assets](docs/ASSET_PIPELINE.md) for curbs, entrances, stairs, railings and signs. Add a passing vehicle, a person reacting and a moving shadow. Check scale, collision, distant detail and frame time before expanding the town.
@@ -148,3 +151,4 @@ Paul can send a sentence, a scene, a correction, a reference or a playtest obser
 | Date | Source | Change | Next review |
 | --- | --- | --- | --- |
 | 2026-12-18 | [SD-001 follow-up](ideas/INBOX.md#december-18-2026--living-production-order-sd-001) | Established the 16 priorities, the return-home milestone and a proposed mission board. | Incorporate the next story idea or the first native playtest findings. |
+| 2026-12-18 | [SD-020 and SD-024](ideas/INBOX.md#home-and-neighborhood-asset-reviews-december-18-2026) | Added the asset checklist under environment. Priority order unchanged. | Compare H01–H06 against the home walkthrough. |

@@ -1,16 +1,24 @@
-# Home, yard and garage reference
+# Home walkthrough cues
 
-**SD-020 — confirmed future direction, October 29, 2026.** Paul wants a video of the actual house, yard and garage to inform the game space. No footage has been supplied yet. The playable navigation space is currently a generic blockout that can be adjusted later.
+**SD-020 · December 18, 2026.** We have enough to start the first layout review. The [house intake](../assets/reference/environments/house-interior/README.md) records the supplied walkthrough (SD-063). Use [the asset checklist](../ASSET_CHECKLIST.md) for decisions and player checks.
 
-A relaxed phone walkthrough is enough. Start at the living-room computer, walk toward the backyard, show the doorway and yard, then show how the garage connects. Pause briefly at corners and turn slowly so the shape of each space is easy to follow. A second short look back along the route can help.
+These are approximate positions in `house-interior.mp4`, sampled from the saved copy. The earlier phone-original analysis used a separate file. Match the visible features if the timing differs slightly.
 
-Mention anything you want to carry into the game: “keep this tree,” “this is where the pod should land,” or “the garage should feel like this.” Approximate relationships and a few memorable details are more useful than a perfect recording. There is no need to measure the house or prepare a technical brief.
+| Time | What to look for | What it helps settle |
+| --- | --- | --- |
+| 00:17–00:25 | Window blinds, laptop, recessed workstation and open shelves | H02 · Borrow the workstation design. The filmed desk is upstairs. The opening stages it downstairs. |
+| 00:42–00:50 | Stair turn, dark balusters, tall shaded window, tile at the landing | H01, H03, H10 · Set the stair silhouette and the transition to the ground floor. |
+| 00:56–01:04 | Threshold, sectional garage door, tracks, bikes and side storage | H08 · Establish the garage depth visually. The exact hall connection and clearances remain estimates. |
+| 01:10–01:16 | Dining chairs, wall clock, bright opening, sectional, TV and stair rail | H03, H07 · Place the big shapes before adding small props. Check the view over the sofa. |
+| 01:18–01:21 | Tile, white upper cabinets, dark blue lower cabinets, metal appliances | H07 · Establish the kitchen palette and floor continuity. |
+| 01:23–01:30 | Shade, door frame, fan, cover and posts | H04, H05 · Compare the indoor and outdoor light levels. Leave space for the camera to follow. |
+| 01:30–01:35 | Mesh pool fence, curved pool edge, white boundary fence and water beyond | H06 · Separate the pool from the distant water. The footage alone cannot identify a mapped lake. |
+| 01:35–01:38 | Lawn, tall planting, hoop and patio seating | H05, H06 · Keep a familiar silhouette behind the proposed landing patch. The pod location is a story choice. |
 
-If convenient, record in daylight, hold the phone steady and keep each clip focused on one area. Skip mail, screens, license plates and other details that do not help build the game. You can send the footage later; navigation work can continue now.
+## What to model first
 
-Agents keep new source clips in ignored `assets/reference/local/home/`, following [the asset pipeline](ASSET_PIPELINE.md). Reference video is not a runtime game asset. Use it to build a fictionalized setting with familiar character and spatial relationships; an exact address-identifying reconstruction is not required. Record which clip informed an adjustment, then review that change in the actual walking scene.
+Start with the [estimated downstairs plan](../src/game/drive/reference-house.json). The [earlier reconstruction test](reports/2026-10-30-town-drive-lab.md) aligned only 16 of 50 sampled house frames, all around the patio. Use editable walls and openings. Treat scale, unseen corners, front elevation and the garage connection as estimates until checked.
 
-Next useful action when footage arrives: watch the route, identify the few features Paul wants to recognize, and revise the living-room/doorway/yard/garage blockout before polishing materials and scenery.
+Review the walk from the computer to the yard and the return first. If an uncertain connection still changes play, one reverse view or a single known width would help. There is no need to record another complete walkthrough.
 
-
-For Town Drive, the owner’s [SD-052 override](decisions/2026-10-30-town-drive-detail-override.md) removes the privacy/publication restriction and permits the real estimated house layout and reference-derived assets in the review build.
+Keep the original in the location described by the intake. Follow the [asset pipeline](ASSET_PIPELINE.md) for derived work. The [Town Drive decision](decisions/2026-10-30-town-drive-detail-override.md) already permits the real estimated layout and reference-derived assets in that review build.

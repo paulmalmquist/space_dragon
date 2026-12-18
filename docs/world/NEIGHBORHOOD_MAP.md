@@ -2,7 +2,7 @@
 
 **Recorded:** October 29, 2026 · **Idea:** SD-024  
 **Authority:** CONFIRMED places and compact-world direction; PROPOSED game layout and restaurant choices.  
-**Work state:** planned. The existing room/yard navigation is a verified foundation; this neighborhood has not been built or playtested.
+**Work state.** The [Town Drive study](../reports/2026-10-31-town-drive-map-proportions.md) covers a corrected route, water outlines and estimated homes. The [asset checklist](../../ASSET_CHECKLIST.md) tracks what to reuse and what still needs review in the connected campaign.
 
 The owner wants a small playable neighborhood that brings together Winston Trails and familiar Lake Worth-area destinations. Use recognizable names, public-facing landmarks and Florida character, with distances compressed into a world that feels good to explore. Preserve the [game-feel bar](../engineering/GAME_FEEL.md) as the space grows.
 
@@ -10,7 +10,7 @@ The owner wants a small playable neighborhood that brings together Winston Trail
 
 | Place | Public reference and owner choice | Intended map role |
 | --- | --- | --- |
-| Family home, yard and garage | Existing story opening; owner supplied a home anchor kept in ignored local reference notes (SD-026). Later [owner video](../REFERENCE_HOME_VIDEO.md) will inform the space; footage remains pending. | Starting point and familiar return destination, compressed placement in the game. |
+| Family home, yard and garage | Existing story opening; owner supplied a home anchor kept in ignored local reference notes (SD-026). The [owner walkthrough](../REFERENCE_HOME_VIDEO.md) informs the room, yard and garage. | Starting point and familiar return destination, compressed placement in the game. |
 | Surrounding residential streets and nearby lake | Owner explicitly requested these with the home anchor (SD-026). [The reference log](REFERENCE_LOG.md) distinguishes collected data from pending imagery; no lake name is assumed. | Familiar residential setting and a readable lake/shoreline landmark. |
 | Winston Trails | The [official HOA site](https://winstontrailshoa.com/) identifies the community and lists its public contact address as 5980 Winston Trails Blvd., Lake Worth. This is not an inferred owner-home address. | Residential character and neighborhood loop. |
 | Target — Wellington South | Owner selected “wellington target.” The [official store page](https://www.target.com/sl/wellington-south-store/2065) identifies 5900 State Rd 7, Lake Worth. | Recognizable retail destination. |
@@ -52,7 +52,7 @@ Adding a few nearby restaurants is **CONFIRMED owner direction**. This initial r
 
 ## Reference use
 
-The owner permits logging images from Google Maps to inform this environment. [The reference log](REFERENCE_LOG.md) owns source links, capture status and observations. Maps image capture is currently pending; this document does not claim screenshots have been collected.
+The owner permits logging images from Google Maps to inform this environment. [The reference log](REFERENCE_LOG.md) owns source links, capture status and observations. Capture of those linked views is pending. The owner separately supplied [route screenshots](../decisions/2026-10-31-town-drive-map-proportions.md) for the gate approach.
 
 Keep captured references in ignored local reference storage and record what each image helps establish: facade shape, landscaping, roofline, sidewalk or the feel of an approach. Build game geometry and materials through [the asset pipeline](../ASSET_PIPELINE.md); reference screenshots are not runtime textures. Public names and visible landmarks can stay recognizable while school/workplace interiors and sensitive layouts remain fictionalized. The fictional neighbor and existing family-reference boundaries are unchanged.
 

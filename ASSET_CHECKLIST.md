@@ -1,0 +1,90 @@
+# Space Dragon asset checklist
+
+**Start with the view from the computer.** When the crash interrupts the SOS, can the player recognize home, find the backyard and get back inside without an arrow?
+
+[Production priority 5](ORDER_OF_OPERATIONS.md#5-environment) · [Home walkthrough](docs/REFERENCE_HOME_VIDEO.md) · [Neighborhood map](docs/world/NEIGHBORHOOD_MAP.md) · [How to make and export assets](docs/ASSET_PIPELINE.md)
+
+**December 18, 2026 · [SD-020 and SD-024](ideas/INBOX.md#home-and-neighborhood-asset-reviews-december-18-2026).** Modeling the house and neighborhood is confirmed. The review order below is proposed. We have footage and a separate Town Drive study. The opening still uses a generic house. No new campaign model has been approved or tested through this checklist.
+
+## First review to prepare
+
+Show Paul the **same three views** as a reference frame, a rough model and a third-person game view. Use plain shapes first so moving a wall is cheap. Where the footage misses an angle, show the nearest view and mark what we guessed.
+
+1. **From the desk.** Can you recognize the sectional, stairs and way out? Borrow the filmed workstation's details, keeping the computer downstairs for the story.
+2. **From the patio door.** Do the posts, fan, pool fence and open grass line up? Can you see where the pod landed without the camera going through the door?
+3. **Looking back from the yard.** Is the way in obvious? Walk back with a sidekick. Repeat after the first installation so the player can see what changed.
+
+Paul can reply in one sentence, for example, *Keep the stairs, move the sofa back, and make the patio opening wider.* We record each decision against the affected items. Approval of the stairs leaves the sofa and opening under review. No form or full reshoot is needed.
+
+## Review queue
+
+Show one short clip and matched views per group. **Layout** records Paul’s judgment of proportions and placement. **Look** records his judgment of the finished appearance in play. **Game** records a passed test in the connected Unity player. Replace each open entry with a dated link to the decision or test. List exceptions by ID.
+
+| Group | What to show | Layout | Look | Game |
+| --- | --- | --- | --- | --- |
+| A · H01–H06 | Computer → patio → pod → back inside | Next | Open | Open |
+| B · H07–H10 | Kitchen and hall → garage → driveway → front door | Open | Open | Open |
+| C · N01–N06 | Court, water view, gate and return home | Open | Open | Open |
+| D · N07 or N08 | First mission destination and the return trip | Pick a stop | Open | Open |
+
+### Group A checklist
+
+- [x] Identify the [walkthrough views](docs/REFERENCE_HOME_VIDEO.md) and [existing layout](src/game/drive/reference-house.json).
+- [ ] Compare the three rough views with Paul. Record what to keep or change by ID.
+- [ ] Finish the agreed shapes. Show the walk in both directions under story lighting.
+- [ ] Record Paul’s visual decision and link the tested campaign build. Check the return after Continue.
+
+## House register
+
+Times refer to the [saved walkthrough](docs/REFERENCE_HOME_VIDEO.md). **Study** means the [estimated downstairs layout](src/game/drive/reference-house.json) or [Town Drive interior](unity/SpaceDragon/Assets/SpaceDragon/TownDrive/Imported/Meshes/home-interior.glb) offers a starting point. **Opening** means a placeholder or interaction exists in [First Contact](unity/SpaceDragon/Assets/SpaceDragon/Editor/FirstContactProject.cs). **Reference** means a detail still needs a model or a match check.
+
+| ID | Asset and source | What we have | Next check |
+| --- | --- | --- | --- |
+| H01 | Ground floor, walls and openings · 00:50–01:27 | Study · dimensions estimated | Align the floor, door heights and outside grade with a standing hero. Walk both routes before detailing. |
+| H02 | Computer, desk and shelves · 00:17–00:25 | Opening · staged downstairs | Match the built-in desk silhouette. Keep the screen readable and the SOS interaction reachable. |
+| H03 | Sectional, TV, stair rail and landing · 00:42, 01:13–01:16 | Study and reference | Compare the sofa back against the stairs from seated and standing height. Leave a clear turn for the camera. |
+| H04 | Patio opening, shade and sill · 01:23–01:27 | Opening and reference | Check the frame width and light change. Cross both ways without catching a foot or losing sight of the hero. |
+| H05 | Covered patio, fan, posts and chairs · 01:27–01:38 | Study and reference | Match the roof depth and post spacing. Keep the yard visible between them. |
+| H06 | Lawn, pool, mesh fence, boundary, planting and pod site · 01:30–01:38 | Reference plus story placement | Keep a clear landing patch and path around the pool. Check the pod reveal, scan, return and changed dragon. |
+| H07 | Dining area, kitchen and tile · 01:10–01:21 | Study and reference | Use the clock, chair backs and two-tone cabinets to orient the player. Check sightlines from the living room. |
+| H08 | Hall, garage threshold and garage · 00:50–01:04 | Reference · opening has a backdrop | Model the sectional door and side storage first. Verify which way the hall turns before fixing the interior connection. |
+| H09 | Front elevation, entry, roof and drive · street study | Estimated · exact facade open | Match garage width to the van and the front door to H01. Check the return view from across the street. |
+| H10 | Upstairs edge, stair turn and landing window · 00:17–00:50 | Reference · outside downstairs study | Model the visible silhouette first. Revisit full rooms if a mission takes us upstairs. |
+
+## Neighborhood register
+
+Drive times come from the [original phone movie analysis](docs/reports/2026-11-01-town-drive-reference-road-assets.md), separate from the [saved driving clip](assets/reference/environments/car-driving/README.md). Use the [corrected route](docs/decisions/2026-10-31-town-drive-map-proportions.md) for turns and [map evidence](docs/reports/2026-10-31-town-drive-map-proportions.md) for proportions. The [Unity lab](unity/SpaceDragon/Assets/SpaceDragon/TownDrive/Generated/TownDrive.unity) is a reuse candidate. Its prior Web tests cover that lab only.
+
+| ID | Asset and source | What we have | Next check |
+| --- | --- | --- | --- |
+| N01 | Court, driveways, gutters and stop control · 00:10–00:20 | [Street model](unity/SpaceDragon/Assets/SpaceDragon/TownDrive/Imported/Meshes/home-neighborhood.glb) | Join H09 without a step or gap. Keep residential asphalt mostly bare. Check curb height on foot and from the van. |
+| N02 | Neighboring roofs, stucco, beds and setbacks · 00:10–00:20 | [Surface study](docs/reports/2026-11-01-town-drive-surface-art.md) · house placements estimated | Vary rooflines and setbacks enough to spot home on the return trip. Keep the story neighbor fictional. |
+| N03 | Lake edge, lawns, royal and fan palms, hedges · 00:35, 02:15, 04:15, 06:00 | Four mapped lakes and [editable plants](assets/source/town-drive/reference-v004/README.md) | Identify the recognizable water view. Check repeated dark crowns, shadows and distance changes in motion. |
+| N04 | Collector, island, gate arms, posts, fence and markings · 00:35, 00:50–01:05 | Corrected lab route | Leave the court, turn right, then left to the gate, then right onto the main road. Check paint begins at the proper junction. |
+| N05 | Main road, dashed lanes, medians and sidewalk · 02:15–03:00 | Road paint study | Keep turns legible at driving speed. Label the lab’s invented return connector as a design choice. |
+| N06 | Family van, cabin and arrival point · H09 and N01 | [Van and cabin study](docs/reports/2026-11-01-town-drive-foliage-cabin.md) | Check door clearance, camera switch, parking and return to foot control without a position jump. |
+| N07 | School arrival kit · [NR-04 and NR-05](docs/world/REFERENCE_LOG.md) | Named destinations · exterior references pending | When selected, give the school one recognizable approach and an original playable interior. Test arrival and departure. |
+| N08 | Storefronts, parking and restaurant silhouettes · [NR-02, NR-03 and NR-06–08](docs/world/REFERENCE_LOG.md) | Stores named · restaurant choices proposed | When selected, block one entrance and one return cue. Split further locations into separate IDs as missions need them. |
+
+## How an asset reaches the game
+
+Copy this list into the working notes for each new asset or group. The team maintains it. An idea can start with a sentence or sketch. A video can inform many IDs. Keep one source for a repeated prop and record its uses.
+
+- [ ] **Capture.** Record ID, purpose, owner wording or clip and timestamp, creator, usage rights and credits. Mark what was observed, estimated or invented for play. Link any existing model before making another.
+- [ ] **Block out.** Save a versioned editable source in meters. Compare the shape in neutral light against the reference and a character. Show the approach and reverse view. Record Paul's layout decision and any exceptions.
+- [ ] **Finish.** Add materials, moving parts and the few details visible from play. Compare daylight, shade and the intended story lighting. Export a fresh candidate for review, preserving the previous version.
+- [ ] **Review in context.** Place the candidate in a Unity test scene. Show the reference beside the matching player view and a short uncut pass. Record Paul's exact keep, revise or defer decision for this revision. Give deferred work a reason and a return trigger.
+- [ ] **Test the route.** In the [target Windows Unity player](docs/decisions/2026-11-15-unity-native-lukes-playground.md), check scale, collisions, camera, companion path, interaction, shadows and distant detail. Exercise the affected mission, save, quit and Continue. Compare frame time, memory and loading on the same device and route before and after. Link a [verification receipt](docs/templates/VERIFICATION_RECEIPT.md).
+- [ ] **Promote and recheck.** Put the chosen revision and dependencies in the campaign, preserve Unity metadata, rebuild and repeat the route. Record the build, result and rollback revision. Only then mark **Game** as passed. A release decision is separate.
+
+Use the [asset pipeline](docs/ASSET_PIPELINE.md) for storage. Keep raw video and frame boards outside Git and the player. Keep editable work in `assets/source/local/` and candidate exports in `assets/game/local/` until selected. Record both files and the import destination under `unity/SpaceDragon/Assets/SpaceDragon/` in the receipt. [SD-052](docs/decisions/2026-10-30-town-drive-detail-override.md) already permits the real estimated layout and derived assets in Town Drive reviews. These creative checks add no new permission step for that lab.
+
+## Decisions and revisions
+
+Append a row for each review. Cite a dated [inbox note](ideas/INBOX.md) or review record. Silence leaves a decision open. If something changes, preserve the previous verdict, reopen the affected checks and retest shared connections. Moving H04 affects H01 and H05 clearance. N03’s palm materials keep their decision.
+
+| Date and IDs | Revision and evidence | Paul’s decision | Game result and next action |
+| --- | --- | --- | --- |
+| 2026-12-18 · A · H01–H06 | [Walkthrough cues](docs/REFERENCE_HOME_VIDEO.md) and study v1 | Awaiting first layout views | Untested in campaign. Prepare the three matched views. |
+
+For a new asset, add a row to the register with the next stable ID. Attach a short receipt with **ID and uses**, **reference and rights**, **editable file and revision**, **export and Unity scene or prefab GUID**, **comparison views**, **dated feedback**, **build and checks**, **rollback** and **next action**. Leave unknowns explicit. For example, a new idea for a light pulsing at the desk belongs with H02 until it becomes a separate reusable effect.
