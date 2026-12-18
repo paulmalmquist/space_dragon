@@ -7,6 +7,8 @@ import type { ShadowGenerator } from '@babylonjs/core/Lights/Shadows/shadowGener
 import type { Scene } from '@babylonjs/core/scene';
 import { createKit, glowMaterial, softDotTexture, spriteMaterial } from './kit';
 import type { Group, Kit } from './kit';
+import { createYardLawn } from './arrival-ground';
+import { buildYardJoinery } from './yard-joinery';
 import { addScenery } from './scenery';
 import { furnishHome, addPoolDeck } from './home-details';
 import {
@@ -37,7 +39,7 @@ export function createHomeBlockView(scene: Scene, material: MaterialFactory, sur
     return value;
   };
   const M = {
-    grass: material('block.grass', '#8fa57c', undefined, 1),
+    grass: material('block.grass', '#ffffff', undefined, 1),
     asphalt: textured('block.asphalt', '#8c9096', 'asphalt', 0.92),
     concrete: textured('block.concrete', '#b9bdb9', 'concrete', 0.94),
     wood: textured('block.wood', '#b08b68', 'wood', 0.78),
@@ -56,16 +58,17 @@ export function createHomeBlockView(scene: Scene, material: MaterialFactory, sur
     rubber: material('block.rubber', '#15181c', undefined, 0.9),
     paint: material('block.road-paint', '#c9b56a', undefined, 0.8),
   };
-  surface(M.grass, 'grass', 34, 34);
+  surface(M.grass, 'grass', 64, 60);
   const walls = Object.fromEntries(Object.entries(WALL_TINT).map(([palette, color]) => [palette, textured(`block.wall.${palette}`, color, 'plaster', 0.96)])) as Record<HouseSpec['palette'], PBRMaterial>;
   const roofs = Object.fromEntries(Object.entries(ROOF_TINT).map(([palette, color]) => [palette, material(`block.roof.${palette}`, color, undefined, 0.82)])) as Record<HouseSpec['palette'], PBRMaterial>;
   const G = {
     windowWarm: glowMaterial(scene, 'block.window-warm', '#ffc98a', 1.25),
     windowCool: glowMaterial(scene, 'block.window-cool', '#9fd8ff', 0.75),
-    lamp: glowMaterial(scene, 'block.lamp', '#ffe2b0', 1.5, { fog: false }),
+    lamp: glowMaterial(scene, 'block.lamp', '#ffcf87', 1.61, { fog: false }),
     cyan: glowMaterial(scene, 'block.cyan', '#63d9ff', 1.7),
     tail: glowMaterial(scene, 'block.tail-light', '#ff4a3a', 1.1),
   };
+  const fairy = spriteMaterial(scene, 'home.festoon-halo', warmDot, .82, true);
   const pool = spriteMaterial(scene, 'block.light-pool', warmDot, 0.5, true);
   pool.zOffset = -2;
   const pools: Mesh[] = [];
@@ -77,9 +80,7 @@ export function createHomeBlockView(scene: Scene, material: MaterialFactory, sur
   };
 
   // ---------- Ground, street and shore ----------
-  const lawn = MeshBuilder.CreateGround('block.lawn', { width: 160, height: 150 }, scene);
-  lawn.position.set(SHORE_X - 80, 0, 0);
-  lawn.material = M.grass; lawn.receiveShadows = true; lawn.isPickable = false; lawn.freezeWorldMatrix();
+  createYardLawn(scene, M.grass);
   kit.extent(-30, -22, -0.2, 0.015, -75, 75, M.asphalt, 'world', 3, false);
   for (const x of [-31.6, -22]) kit.extent(x, x + 1.6, -0.2, 0.06, -75, 75, M.concrete, 'world', 1.6, false);
   for (let z = -72; z < 72; z += 6) kit.extent(-26.08, -25.92, 0, 0.02, z, z + 2.6, M.paint, 'world', 2, false);
@@ -187,10 +188,10 @@ export function createHomeBlockView(scene: Scene, material: MaterialFactory, sur
   for (const z of [-1.04, 1.04]) kit.extent(-0.66, -0.34, HOME_FLOOR, 2.44, z - 0.06, z + 0.06, M.trim, 'home-upper', 2);
   kit.extent(-7.5, -0.5, -0.3, HOME_FLOOR, -3, 3, M.floor, 'home-lower', 1.4, false);
   kit.extent(-0.78, -0.22, -0.3, HOME_FLOOR + 0.012, -0.95, 0.95, M.gold, 'home-lower', 2, false);
-  kit.extent(-7.5, -0.5, 2.5, 2.584, -3, 3, M.trim, 'home-upper', 2, false);
+  kit.extent(-7.5, -0.5, 2.524, 2.584, -3, 3, M.trim, 'home-upper', 2, false);
   roof(home, 'home-upper', roofs.home);
   // Furniture: collision matches `computer-desk` and `sofa` in the traversal data.
-  const living = furnishHome(scene, kit, material, M.sofa, G.lamp);
+  const living = furnishHome(scene, kit, material, M.sofa, G.lamp, surface);
   // Windows and doors on the exterior faces.
   for (const x of [-6, -3.9, -1.9]) windowOn('home-upper', 'z', -3.1, x, 1.6, 1.4, 1.2, -1, G.windowWarm);
   for (const x of [-15.2, -12, -9]) windowOn('home-upper', 'z', -3.1, x, 1.6, 1.3, 1.15, -1, x === -12 ? G.windowCool : M.glass);
@@ -201,30 +202,26 @@ export function createHomeBlockView(scene: Scene, material: MaterialFactory, sur
   for (let row = 0; row < 4; row++) kit.box([0.03, 0.03, 3.6], [-17.58, 0.5 + row * 0.5, 5.6], M.dark, 'home-upper', 2, false);
   kit.box([0.07, 2.05, 0.95], [-17.54, 1.03, 0.7], M.dark, 'home-upper', 2, false);
   kit.box([0.12, 0.2, 0.2], [-17.6, 2.35, 0.7], G.lamp, 'home-upper', 2, false);
-  kit.box([0.12, 0.2, 0.2], [-0.3, 2.3, 1.5], G.lamp, 'home-upper', 2, false);
+  // Reflect the photographed sky on both side windows, with edge trim and
+  // compression seals. Leave the opening and its interior sightline clear.
+  const panes = material('home.window-panes', '#51748a', undefined, .09, .32);
+  panes.alpha = .12; panes.backFaceCulling = false; panes.twoSidedLighting = true;
+  panes.environmentIntensity = .72;
+  for (const direction of [-1, 1]) {
+    const center = direction * 1.945;
+    kit.box([.009,1.12,1.477],[-.49,1.44,center],panes,'home-upper', 2, false);
+    for (const edge of [-1,1]) {
+      kit.box([.065,1.14,.026],[-.458,1.44,center + edge*.738],M.dark,'home-upper', 2, false);
+      kit.box([.061,.022,1.48],[-.458,1.44+edge*.564,center],M.dark,'home-upper', 2, false);
+    }
+    for (const y of [1.87,2.235]) kit.box([.133,.048,.18],[-.18,y,direction*2.456],M.dark,'home-upper',2,false);
+  }
   lightPool(-18.8, 0, 0.7, 2.8); lightPool(0.9, 0.06, 0.6, 2.6);
 
   // ---------- Yard ----------
-  kit.extent(-0.5, 2.7, -0.2, 0.06, -1.5, 1.5, M.concrete, 'world', 1.2, false);
-  for (let index = 0; index < 5; index++) kit.box([0.62, 0.05, 0.9], [1.3 + index * 1.2, 0.012, -2.75], M.stone, 'world', 2, false);
-  for (let index = 0; index < 5; index++) kit.box([0.9, 0.05, 0.62], [5.4 + index * 0.92, 0.012, 0.4 + (index % 2) * 0.12], M.stone, 'world', 2, false);
-  for (const fence of FENCES) {
-    if (fence.id === 'yard-south') {
-      addPoolDeck(scene, kit, material, fence, FENCE_HEIGHT);
-      continue;
-    }
-    const alongX = fence.maxX - fence.minX > fence.maxZ - fence.minZ;
-    const cx = (fence.minX + fence.maxX) / 2;
-    const cz = (fence.minZ + fence.maxZ) / 2;
-    const length = alongX ? fence.maxX - fence.minX : fence.maxZ - fence.minZ;
-    kit.box(alongX ? [length, FENCE_HEIGHT - 0.12, 0.05] : [0.05, FENCE_HEIGHT - 0.12, length], [cx, (FENCE_HEIGHT - 0.12) / 2 + 0.06, cz], M.fence, 'world', 0.9);
-    kit.box(alongX ? [length, 0.07, 0.14] : [0.14, 0.07, length], [cx, FENCE_HEIGHT - 0.035, cz], M.trim, 'world', 2, false);
-    for (let offset = 0; offset <= length + 0.01; offset += length / Math.max(1, Math.round(length / 1.7))) {
-      const px = alongX ? fence.minX + offset : cx;
-      const pz = alongX ? cz : fence.minZ + offset;
-      kit.box([0.13, FENCE_HEIGHT, 0.13], [px, FENCE_HEIGHT / 2, pz], M.trim, 'world', 2, false);
-    }
-  }
+  buildYardJoinery(scene, kit, M, textured('home.pavers', '#ffe7c9', 'concrete', .83));
+  const poolFence = FENCES.find(fence => fence.id === 'yard-south')!;
+  addPoolDeck(scene, kit, material, poolFence, FENCE_HEIGHT);
   // Fixed warm patio lights give the family and pod a cool/warm silhouette.
   // Two cable swags and the bulbs share existing dark and emissive batches.
   for (const start of [0.12, 4.91]) {
@@ -235,6 +232,9 @@ export function createHomeBlockView(scene: Scene, material: MaterialFactory, sur
     for (let i = 0; i < 6; i++) {
       const p = cable((i + 0.5) / 6);
       kit.cylinder(0.062, 0.027, 0.046, [p.x, p.y - 0.028, p.z], M.dark, 'world', 6, false);
+      const halo = MeshBuilder.CreatePlane('home.lantern', { size: .82, sideOrientation: Mesh.DOUBLESIDE }, scene);
+      halo.position.set(p.x, p.y - .096, p.z - .046);
+      kit.add(halo, fairy, 'world', false);
       kit.sphere([0.082, 0.104, 0.082], [p.x, p.y - 0.096, p.z], G.lamp, 'world', 3, false);
     }
   }
@@ -243,24 +243,28 @@ export function createHomeBlockView(scene: Scene, material: MaterialFactory, sur
     kit.box([0.2, 1.75, 0.2], [GATE.x, 0.875, z], M.trim, 'world');
     kit.box([0.16, 0.16, 0.16], [GATE.x, 1.84, z], G.lamp, 'world', 2, false);
   }
-  const gateLeaf = MeshBuilder.CreateBox('block.gate-leaf', { width: 1.5, height: 1.15, depth: 0.05 }, scene);
-  gateLeaf.position.set(GATE.x + 0.62, 0.66, GATE.maxZ + 0.62); gateLeaf.rotation.y = -0.95;
-  kit.add(gateLeaf, M.fence);
   lightPool(GATE.x + 0.4, 0, (GATE.minZ + GATE.maxZ) / 2, 2.4);
   // Garage, trampoline and the practice plinth.
   kit.extent(GARAGE.minX, GARAGE.maxX, 0, GARAGE.top - 0.12, GARAGE.minZ, GARAGE.maxZ, homeWall, 'world', 2);
-  kit.extent(GARAGE.minX - 0.15, GARAGE.maxX + 0.15, GARAGE.top - 0.12, GARAGE.top, GARAGE.minZ - 0.15, GARAGE.maxZ + 0.15, M.dark, 'world', 2);
-  kit.box([2.9, 2.3, 0.06], [(GARAGE.minX + GARAGE.maxX) / 2, 1.15, GARAGE.minZ - 0.04], M.garage, 'world', 2, false);
-  for (let row = 0; row < 4; row++) kit.box([2.9, 0.03, 0.03], [(GARAGE.minX + GARAGE.maxX) / 2, 0.5 + row * 0.5, GARAGE.minZ - 0.08], M.dark, 'world', 2, false);
   const tx = (TRAMPOLINE.minX + TRAMPOLINE.maxX) / 2;
   const tz = (TRAMPOLINE.minZ + TRAMPOLINE.maxZ) / 2;
   const tr = (TRAMPOLINE.maxX - TRAMPOLINE.minX) / 2;
-  const frame = MeshBuilder.CreateTorus('block.trampoline-frame', { diameter: tr * 2 - 0.1, thickness: 0.11, tessellation: 28 }, scene);
-  frame.position.set(tx, TRAMPOLINE.top - 0.03, tz);
+  // A padded safety rim over the steel frame. Leave the centre clear for
+  // the animated mat and its bounce and keep the top at the collision height.
+  const frame = MeshBuilder.CreateTorus('block.trampoline-frame', { diameter: tr * 2 - .11, thickness: .047, tessellation: 28 }, scene);
+  frame.position.set(tx, TRAMPOLINE.top - .086, tz);
   kit.add(frame, M.dark);
-  for (let leg = 0; leg < 6; leg++) {
-    const a = leg / 6 * Math.PI * 2;
-    kit.cylinder(TRAMPOLINE.top - 0.05, 0.06, 0.06, [tx + Math.cos(a) * (tr - 0.08), (TRAMPOLINE.top - 0.05) / 2, tz + Math.sin(a) * (tr - 0.08)], M.dark, 'world', 6);
+  const rim = MeshBuilder.CreateTorus('block.trampoline-pad', { diameter: tr * 2 - .154, thickness: .172, tessellation: 32 }, scene);
+  rim.scaling.y = .43;
+  rim.position.set(tx, TRAMPOLINE.top - .037, tz);
+  kit.add(rim, textured('home.safety-pad', '#476377', 'fabric', .83), 'world', false);
+  for (let leg = 0; leg < 3; leg++) {
+    const a = leg / 3 * Math.PI * 2;
+    const tube = (offset: number, y: number) =>
+      new Vector3(tx + Math.cos(a + offset) * (tr - .055), y, tz + Math.sin(a + offset) * (tr - .055));
+    const path = [tube(-.41, TRAMPOLINE.top - .075), tube(-.41, .082), tube(-.36, .023),
+      tube(.36, .023), tube(.41, .082), tube(.41, TRAMPOLINE.top - .075)];
+    kit.add(MeshBuilder.CreateTube('block.trampoline-leg', { path, radius: .023, tessellation: 8 }, scene), M.dark);
   }
   kit.extent(TRAMPOLINE.minX - 0.55, TRAMPOLINE.minX, 0, 0.34, 2.7, 3.5, M.wood, 'world', 0.8);
   kit.box([0.85, 0.1, 0.85], [6, 0.05, -2.8], M.dark, 'world', 2, false);
@@ -351,7 +355,7 @@ export function createHomeBlockView(scene: Scene, material: MaterialFactory, sur
     kit.box([0.5, 0.26, 0.24], [-21, 1.2, z], M.dark, 'world', 2, false);
   }
 
-  const scenery = addScenery(scene, kit, { material, surface, M, G, warmDot, lightPool, hedges: HEDGES });
+  const scenery = addScenery(scene, kit, { material, surface, M, G, warmDot, lightPool, hedges: HEDGES, shadows });
   const { merged, casters } = kit.finish();
   for (const mesh of casters) shadows.addShadowCaster(mesh);
   const pools$ = Mesh.MergeMeshes(pools, true, true);
@@ -372,6 +376,7 @@ export function createHomeBlockView(scene: Scene, material: MaterialFactory, sur
   padGlow.position.set(tx, TRAMPOLINE.top - 0.02, tz);
   padGlow.material = glowMaterial(scene, 'block.pad-glow', '#7dffd0', 1.1);
   padGlow.isPickable = false;
+  padGlow.setEnabled(false);
   const water = MeshBuilder.CreateGround('block.water', { width: 170, height: 230 }, scene);
   water.position.set(SHORE_X + 85, HOME_BLOCK.water[0].surface, 0);
   const waterMaterial = material('block.water', '#061a28', undefined, 0.16, 0.1);
@@ -397,6 +402,7 @@ export function createHomeBlockView(scene: Scene, material: MaterialFactory, sur
     setMapActive: living.setMapActive,
     get cutaway() { return cutaway; },
     setCutaway(value: boolean) { if (value !== cutaway) { cutaway = value; applyCutaway(); } },
+    setPractice(enabled: boolean) { padGlow.setEnabled(enabled); },
     pulseTrampoline() { pulse = 1; },
     update(dt: number, elapsed: number, reducedMotion: boolean) {
       pulse = Math.max(0, pulse - dt * 2.4);

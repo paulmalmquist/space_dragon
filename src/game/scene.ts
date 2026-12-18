@@ -2,7 +2,9 @@ import { Engine } from '@babylonjs/core/Engines/engine';
 import { Scene } from '@babylonjs/core/scene';
 import { ArcRotateCamera } from '@babylonjs/core/Cameras/arcRotateCamera';
 import { Vector3, Color3, Color4 } from '@babylonjs/core/Maths/math';
-import { HemisphericLight } from '@babylonjs/core/Lights/hemisphericLight';
+import { SpotLight } from '@babylonjs/core/Lights/spotLight';
+import { lightCourtyard, contactShade } from './visual/courtyard-light';
+import { addRoomLight } from './visual/room-light';
 import { PointLight } from '@babylonjs/core/Lights/pointLight';
 import { DirectionalLight } from '@babylonjs/core/Lights/directionalLight';
 import { ShadowGenerator } from '@babylonjs/core/Lights/Shadows/shadowGenerator';
@@ -10,7 +12,8 @@ import '@babylonjs/core/Lights/Shadows/shadowGeneratorSceneComponent';
 import { MeshBuilder } from '@babylonjs/core/Meshes/meshBuilder';
 import type { Mesh } from '@babylonjs/core/Meshes/mesh';
 import type { PBRMaterial } from '@babylonjs/core/Materials/PBR/pbrMaterial';
-import { createFirstContactVisuals, addArrivalGroundDetail, VISUAL_SHOTS } from './visual/first-contact-visuals';
+import { addArrivalGroundDetail } from './world/arrival-ground';
+import { createFirstContactVisuals, VISUAL_SHOTS } from './visual/first-contact-visuals';
 import type { VisualShot } from './visual/first-contact-visuals';
 import { createRenderQualityController } from './runtime/quality-controller';
 import { isVisualQuality } from './runtime/quality';
@@ -89,29 +92,36 @@ export function createFirstContact(canvas: HTMLCanvasElement) {
   let cameraAnchor = new Vector3(-3.3, 1.1, 0);
   const cameraPan = new Vector3();
   scene.activeCamera = camera;
-  const presentation = createFirstContactVisuals(scene, [camera, follow.camera]);
+  const presentation = createFirstContactVisuals(scene, [camera, follow.camera], true);
   presentation.setQuality(quality.profile);
   const performanceMonitor = createRenderPerformanceMonitor(scene, engine, canvas);
-  const sky = new HemisphericLight('moonlight', new Vector3(0.2, 1, 0.4), scene);
-  sky.intensity = 0.3;
-  sky.diffuse = new Color3(0.5, 0.66, 1);
-  sky.groundColor = new Color3(0.07, 0.1, 0.12);
-  const glow = new PointLight('arrival.light', new Vector3(3.5, 1.5, -0.6), scene);
+  // Keep to four direct lights. The photographed sky supplies diffuse fill.
+  const screenLight = new PointLight('monitor.light', new Vector3(-4.16, 1.65, .88), scene);
+  screenLight.diffuse = new Color3(.19, .59, 1);
+  screenLight.intensity = 1.15;
+  screenLight.radius = .43;
+  screenLight.falloffType = PointLight.FALLOFF_GLTF;
+  screenLight.range = 2.6;
+  const glow = new PointLight('arrival.light', new Vector3(3.18, 1.43, -.68), scene);
   glow.diffuse = new Color3(0.18, 0.7, 1);
   glow.intensity = 8;
-  glow.falloffType = PointLight.FALLOFF_PHYSICAL;
+  glow.falloffType = PointLight.FALLOFF_GLTF;
+  glow.radius = .34;
   glow.range = 8;
-  const warm = new PointLight('home.light', new Vector3(-3.6, 2.3, -1.1), scene);
-  warm.diffuse = new Color3(1, 0.67, 0.36);
-  warm.intensity = 20;
-  warm.falloffType = PointLight.FALLOFF_PHYSICAL;
-  warm.range = 9;
+  const warm = new SpotLight('home.light', new Vector3(-3.6, 2.29, -1.1), new Vector3(-.05, -1, .12), 2.82, 1, scene);
+  warm.innerAngle = 1.97;
+  warm.radius = .27;
+  warm.shadowMinZ = .14; warm.shadowMaxZ = 6;
+  warm.diffuse = new Color3(1, 0.61, 0.306);
+  warm.intensity = 9.6;
+  warm.falloffType = PointLight.FALLOFF_GLTF;
+  warm.range = 5.6;
   const moon = new DirectionalLight('moon.key', MOON_DIRECTION.scale(-1), scene);
-  moon.intensity = 1.25;
-  moon.diffuse = new Color3(0.68, 0.8, 1);
+  moon.intensity = 1.34;
+  moon.diffuse = new Color3(0.43, 0.63, 1);
   // The shadow box follows the action instead of stretching one map over the whole block.
   moon.autoUpdateExtends = false;
-  moon.orthoLeft = -26; moon.orthoRight = 26; moon.orthoBottom = -26; moon.orthoTop = 26;
+  moon.orthoLeft = -13; moon.orthoRight = 13; moon.orthoBottom = -13; moon.orthoTop = 13;
   moon.shadowMinZ = 1; moon.shadowMaxZ = 130;
   const shadows = new ShadowGenerator(quality.profile.shadowMapSize, moon);
   shadows.usePercentageCloserFiltering = true;
@@ -131,6 +141,18 @@ export function createFirstContact(canvas: HTMLCanvasElement) {
   aimShadows(0, 0);
   const material = presentation.material;
   const block = createHomeBlockView(scene, material, presentation.surface, shadows);
+  if (engine.webGLVersion >= 2) addRoomLight(scene);
+  // Keep the ceiling bulb itself out of the projection. Only furniture, actors
+  // and architectural fittings in reach of the lamp enter the indoor pass.
+  const lampShadows = new ShadowGenerator(Math.min(1024, quality.profile.shadowMapSize), warm);
+  lampShadows.usePercentageCloserFiltering = true;
+  lampShadows.filteringQuality = ShadowGenerator.QUALITY_LOW;
+  lampShadows.bias = .00035;
+  lampShadows.normalBias = .014;
+  lampShadows.darkness = .34;
+  for (const mesh of scene.meshes) {
+    if (/^(home\.(details|hardware|worktop)|block\.sofa)$/.test(mesh.material?.name ?? '')) lampShadows.addShadowCaster(mesh);
+  }
   const contact = createFirstContactAudio();
   const armor = material('pod.armor', '#788c9c', undefined, 0.38, 0.72);
   armor.emissiveColor = new Color3(0.025, 0.045, 0.065);
@@ -175,7 +197,9 @@ export function createFirstContact(canvas: HTMLCanvasElement) {
     mesh.material = index === 1 ? cyan : gold;
     return mesh;
   });
-  addArrivalGroundDetail(scene, material);
+  addArrivalGroundDetail(scene, material, presentation.surface);
+  lightCourtyard(scene);
+  const shade = contactShade(scene);
   // The suited proxy shows first and stays as the fallback; the realistic stand-in replaces
   // it as soon as its model has loaded. Both only read the hero.
   const proxy = createHeroAvatar(scene);
@@ -323,7 +347,7 @@ export function createFirstContact(canvas: HTMLCanvasElement) {
   let companion: Awaited<ReturnType<typeof loadContactCompanion>> | undefined;
   void loadContactCompanion(scene).then(actor => {
     companion = actor;
-    actor.meshes.forEach(mesh => shadows.addShadowCaster(mesh));
+    actor.meshes.forEach(mesh => { shadows.addShadowCaster(mesh); lampShadows.addShadowCaster(mesh); });
     presentation.includeInGlow(actor.meshes);
   }).catch(error => { if (!scene.isDisposed) console.warn('Companion unavailable', error); });
   canvas.dataset.heroModel = 'loading';
@@ -331,7 +355,7 @@ export function createFirstContact(canvas: HTMLCanvasElement) {
     person = loaded;
     proxy.shadowCasters().forEach(mesh => shadows.removeShadowCaster(mesh));
     proxy.setEnabled(false);
-    loaded.shadowCasters().forEach(mesh => shadows.addShadowCaster(mesh));
+    loaded.shadowCasters().forEach(mesh => { shadows.addShadowCaster(mesh); lampShadows.addShadowCaster(mesh); });
     // Non-emissive meshes join the glow pass only to hide halos behind the body.
     presentation.includeInGlow(loaded.meshes);
     avatar = loaded;
@@ -510,9 +534,11 @@ export function createFirstContact(canvas: HTMLCanvasElement) {
     ring.rotation.y = still ? 0 : elapsed * 0.35;
     const arrival = !navigationEnabled && !visualShot && state.phase === 'signal';
     showPod(navigationEnabled || !!visualShot || (state.phase !== 'living-room' && !impactPending));
+    shade(hero, companion?.snapshot(), !navigationEnabled && !visualShot, podVisible);
     const afterglow = !still && arrival && phaseTime >= .48 ? Math.exp(-3.8 * (phaseTime - .48)) : 0;
     glow.intensity = podVisible ? 8 + afterglow * 65 + (still ? 0 : Math.sin(elapsed * 2) * .35) : 0;
-    warm.intensity = 20 - 14 * afterglow;
+    warm.intensity = 9.6 - 7 * afterglow;
+    screenLight.intensity = arrival ? 1.62 + afterglow * 1.25 : 1.18;
     block.setMapActive(!navigationEnabled && state.flags.mapRevealed);
     block.setSignalActive(navigationEnabled ? elapsed < computerSignalUntil : state.phase === 'signal' || state.phase === 'archive');
     const nearPod = Math.hypot(hero.x - 3.5, hero.z) < 2.6;
@@ -586,6 +612,7 @@ export function createFirstContact(canvas: HTMLCanvasElement) {
       storyInitialized = false;
       impactPending = false;
       navigationEnabled = value;
+      block.setPractice(value);
       navigationInput = { forward: 0, right: 0, jump: false, power: false };
       moving = false;
       cancelDrag();
@@ -653,6 +680,7 @@ export function createFirstContact(canvas: HTMLCanvasElement) {
       const profile = quality.setQuality(value);
       presentation.setQuality(profile);
       shadows.mapSize = profile.shadowMapSize;
+      lampShadows.mapSize = Math.min(1024, profile.shadowMapSize);
       shadows.filteringQuality = value === 'low' || value === 'balanced' ? ShadowGenerator.QUALITY_LOW : ShadowGenerator.QUALITY_MEDIUM;
       visualReadyFrames = 0;
       canvas.dataset.visualReady = 'false';

@@ -79,6 +79,7 @@ try {
   assert.deepEqual(loaded.labLinks, []);
   assert.equal(loaded.ready?.heroModel, 'person');
   assert.equal(loaded.ready.assetLoaded, 'true');
+  assert.equal(loaded.ready.planting, 'ready', 'Load the bundled vegetation models without falling back.');
   assert.equal(loaded.ready.visualReady, 'true');
   await photo('title');
   await page.locator('#begin-sound').click();

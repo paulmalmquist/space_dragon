@@ -22,7 +22,7 @@ Show one short clip and matched views per group. **Layout** records Paul’s jud
 
 | Group | What to show | Layout | Look | Game |
 | --- | --- | --- | --- | --- |
-| A · H01–H06 | [Computer → patio → pod → back inside](docs/reports/2026-12-18-first-contact.md) | In review | Open | Browser walk tested · Unity pending |
+| A · H01–H06 | [Computer → patio → pod → back inside](docs/reports/2026-12-18-home-light.md) | In review | Open | Browser walk tested · Unity pending |
 | B · H07–H10 | Kitchen and hall → garage → driveway → front door | Open | Open | Open |
 | C · N01–N06 | Court, water view, gate and return home | Open | Open | Open |
 | D · N07 or N08 | First mission destination and the return trip | Pick a stop | Open | Open |
@@ -88,5 +88,6 @@ Append a row for each review. Cite a dated [inbox note](ideas/INBOX.md) or revie
 | --- | --- | --- | --- |
 | 2026-12-18 · A · H01–H06 | [Walkthrough cues](docs/REFERENCE_HOME_VIDEO.md) and study v1 | Awaiting first layout views | Untested in campaign. Prepare the three matched views. |
 | 2026-12-18 · A · H01–H06 | [SD-102](ideas/INBOX.md#play-the-first-minute-while-paul-writes) · [walkable opening](docs/reports/2026-12-18-first-contact.md) | Proportions still estimated. Layout and art awaiting Paul. | Verify the Unity return and compare the three views with the walkthrough. The computer is downstairs for staging. |
+| 2026-12-18 · A · H01–H06 | [SD-104 direction](ideas/INBOX.md#photorealistic-surroundings) · [Twilight build](docs/reports/2026-12-18-home-light.md) | Paul liked the earlier improvement and requested more realism. The new lighting, materials, garden and dimensions await review. | Both walks and map reload passed offline. Compare stair and patio proportions with the reference and check the Unity player. |
 
 For a new asset, add a row to the register with the next stable ID. Attach a short receipt with **ID and uses**, **reference and rights**, **editable file and revision**, **export and Unity scene or prefab GUID**, **comparison views**, **dated feedback**, **build and checks**, **rollback** and **next action**. Leave unknowns explicit. For example, a new idea for a light pulsing at the desk belongs with H02 until it becomes a separate reusable effect.

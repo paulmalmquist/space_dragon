@@ -23,6 +23,7 @@ export async function loadContactCompanion(scene: Scene, source = new URL(
     container.addAllToScene();
     const imported = container.meshes.find(mesh => !mesh.parent);
     const meshes = container.meshes.filter(mesh => mesh.getTotalVertices() > 0);
+    const cloth = new Set<PBRMaterial>();
     const walk = container.animationGroups.find(group => group.name === 'walk');
     if (!imported || !walk || !meshes.some(mesh => mesh.skeleton)) throw new Error('Missing companion rig.');
     imported.parent = root;
@@ -34,7 +35,7 @@ export async function loadContactCompanion(scene: Scene, source = new URL(
         material.metallic = 0; material.roughness = .82;
         material.environmentIntensity = .8;
         // The tall adult stands directly beneath the desk light.
-        material.directIntensity = .58;
+        cloth.add(material);
         material.backFaceCulling = false; material.twoSidedLighting = true;
         if (material.albedoTexture?.hasAlpha) {
           material.transparencyMode = PBRMaterial.PBRMATERIAL_ALPHATEST;
@@ -79,6 +80,9 @@ export async function loadContactCompanion(scene: Scene, source = new URL(
       visible = !close && Math.hypot(hero.x - pose.x, hero.z - pose.z) > (visible ? .4 : .55);
       root.setEnabled(visible);
       if (!visible) return;
+      // Let the actor adjust gradually between the low lamp and the open yard.
+      const toYard = Math.min(1, Math.max(0, (pose.x + 3.2) / 2.5));
+      for (const material of cloth) material.directIntensity = .34 + .36 * toYard;
       const key = frame(pose.stride);
       for (const channel of channels) channel(key, gait);
       const breath = reducedMotion ? 0 : .015 * Math.sin(elapsed * 1.72) * (1 - gait);

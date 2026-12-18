@@ -31,7 +31,7 @@ function asset(path) {
 }
 
 // Explicit allowlist. Only the two already-promoted stand-ins, pod, decoder,
-// environment and seven surface sets appear in this edition.
+// environment, vegetation and seven surface sets appear in this edition.
 const assets = {};
 function pack(path, type) { assets[path] = [type, asset(path).toString('base64')]; }
 const heroDir = 'playground/hero/';
@@ -44,6 +44,8 @@ for (const image of rig.images) {
   image.uri = 'data:image/png;base64,' + asset(heroDir + image.uri).toString('base64');
 }
 pack('drive/pedestrians/adult-male.glb', 'model/gltf-binary');
+const vegetation = JSON.parse(asset('drive/vegetation/PROVENANCE.json'));
+for (const name of ['palm','canopy-distant','hedge-distant','canopy','hedge']) pack('drive/vegetation/'+name+'.glb', 'model/gltf-binary');
 pack('pod/rescue-pod-v002.glb', 'model/gltf-binary');
 for (const decoder of ['babylon.ktx2Decoder.js','msc_basis_transcoder.js','msc_basis_transcoder.wasm','uastc_astc.wasm','uastc_bc7.wasm','uastc_r8_unorm.wasm','uastc_rg8_unorm.wasm','uastc_rgba8_srgb_v2.wasm','uastc_rgba8_unorm_v2.wasm','zstddec.wasm']) {
   pack('pod/decoder/' + decoder, decoder.endsWith('.wasm') ? 'application/wasm' : 'text/javascript');
@@ -60,6 +62,7 @@ const escape = text => text.replaceAll('&','&amp;').replaceAll('<','&lt;').repla
 const notices = [
   'Space Dragon · First Contact\nLocal desktop playtest. Game progress is saved by this browser when local storage is available.\n\nMicrosoft Rocketbox · male child 01 and adapted locomotion clips.\nMicrosoft Rocketbox / Rocketbox Studios · Male Adult 11 and Male walk neutral 01, converted by CodeLove 3D Models.\nhttps://github.com/microsoft/Microsoft-Rocketbox\n'+childLicense,
   'Powered by Poly Haven · CC0 1.0 · textures and environment\n'+surfaces.map(s=>s.id+' · '+Object.keys(s.authors).join(', ')+'\n'+s.url).join('\n'),
+  'Planting · CC0 1.0\n'+vegetation.sources.map(s=>s.name+' · '+s.author+'\n'+s.page).join('\n'),
   'Babylon.js 9.33.0 · Apache License 2.0 · The Babylon.js team. Engine, glTF loader and KTX2 decoder bundled for offline use.\n'+asset(localFiles[1]),
   ...localFiles.slice(2).map(file=>asset(file).toString()),
 ].join('\n\n');
@@ -71,6 +74,9 @@ const loaderImports = [
   "import '@babylonjs/loaders/glTF/2.0/glTFLoader.js';",
   "import '@babylonjs/loaders/glTF/2.0/Extensions/KHR_texture_basisu.js';",
   "import '@babylonjs/loaders/glTF/2.0/Extensions/EXT_texture_webp.js';",
+  "import '@babylonjs/loaders/glTF/2.0/Extensions/KHR_texture_transform.js';",
+  "import '@babylonjs/loaders/glTF/2.0/Extensions/KHR_materials_ior.js';",
+  "import '@babylonjs/loaders/glTF/2.0/Extensions/KHR_materials_specular.js';",
   "import '@babylonjs/loaders/glTF/2.0/Extensions/KHR_materials_emissive_strength.js';",
 ].join('\n');
 const transformed = new Set();
@@ -103,13 +109,16 @@ const bundle = await build({
           .replace(/new CubeTexture\((`[^`]+`), scene, \{/,"new CubeTexture(__fcURL($1), scene, { forcedExtension: '.env',")
           .replace(/new Texture\((`[^`]+`), scene,/,"new Texture(__fcURL($1), scene,");
         assert.equal(code.match(/__fcURL/g)?.length,2);
-      } else if (file === 'src/game/pod-asset.ts' || file === 'src/game/hero/person-avatar.ts' || file === 'src/game/contact-companion.ts') {
+      } else if (file === 'src/game/pod-asset.ts' || file === 'src/game/hero/person-avatar.ts' || file === 'src/game/contact-companion.ts' || file === 'src/game/world/home-vegetation.ts') {
         code = code.replace(/import \{ registerBuiltInLoaders \} from '@babylonjs\/loaders\/dynamic(?:\.js)?';/,loaderImports).replace('registerBuiltInLoaders();','');
         if (file.endsWith('/pod-asset.ts')){
           code = code.replace(/const rootUrl = .*?;/,"const rootUrl = 'pod/';")
             .replace(/(`\$\{decoder\}.*?`)/g,'__fcURL($1)')
             .replace(/LoadAssetContainerAsync\((`\$\{rootUrl\}.*?`), scene\)/,"LoadAssetContainerAsync(__fcURL($1), scene, { pluginExtension: '.glb' })");
           assert.equal(code.match(/__fcURL/g)?.length,11);
+        } else if (file.endsWith('/home-vegetation.ts')) {
+          code = code.replace(/source = new URL\([^)]*?\)\.href/, 'source = __fcURL(`drive/vegetation/${name}.glb`)');
+          assert.ok(code.includes('__fcURL('));
         } else {
           const location = file.endsWith('/contact-companion.ts') ? 'drive/pedestrians/adult-male.glb' : 'hero.gltf';
           code = code.replace(/source = new URL\([^)]*?\)\.href/,`source = __fcURL('${location}')`);
@@ -121,7 +130,7 @@ const bundle = await build({
     }
   }],
 });
-assert.equal(transformed.size, 7, 'Expected to adapt all seven offline modules');
+assert.equal(transformed.size, 8, 'Expected to adapt all eight offline modules');
 const chunks = bundle.output.filter(c => c.type === 'chunk');
 const cssAssets = bundle.output.filter(c => c.type === 'asset' && c.fileName.endsWith('.css'));
 assert.equal(chunks.length, 1);

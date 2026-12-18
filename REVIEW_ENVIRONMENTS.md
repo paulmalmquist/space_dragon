@@ -162,6 +162,7 @@ Use [the existing Unity project](unity/SpaceDragon/README.md) at 6000.6.7f1. Run
 
 | Date | Build | Evidence | Still open |
 | --- | --- | --- | --- |
+| 2026-12-18 | SD-104 · First Contact at twilight | [Portable build d71710ff, checks and camera views](docs/reports/2026-12-18-home-light.md) | Match the Unity player, measure on hardware and review house proportions. |
 | 2026-12-18 | [dfb3dc1](https://github.com/paulmalmquist/space_dragon/commit/dfb3dc145c769597f1c1205d072bd19d0d20590e) | [Foundation and game checks](https://github.com/paulmalmquist/space_dragon/actions/runs/50361509748) and [simulated controller](https://github.com/paulmalmquist/space_dragon/actions/runs/50361509795) passed. | Unity player and physical device review remain open. |
 | 2026-12-18 | SD-102 opening | [Build hash, commands and checks](docs/reports/2026-12-18-first-contact.md) | Windows rebuild, real-device review, launcher consolidation and archived-copy check |
 | 2026-12-18 | Relay Run · 4062f16 | [Draft 38](https://github.com/paulmalmquist/space_dragon/pull/38) | Separate experiment. Reconcile shared navigation and planning files if promoted. |

@@ -434,6 +434,14 @@ Owner follow-up in Space Dragon chat after reviewing Relay Run and the proposed 
 
 **SD-001 · CONFIRMED planning request.** Maintain the [order of operations](../ORDER_OF_OPERATIONS.md) as ideas and playtest evidence arrive. The first goal is a connected recovery, installation and return to a changed save. Individual mission pitches, writing prompts and performance targets remain proposals. The request covers documentation only.
 
+### Photorealistic surroundings
+
+December 18, 2026 · Space Dragon chat
+
+> Ok looking pretty good. Let’s get the surroundings to be photorealistic please.
+
+**SD-104 · CONFIRMED art direction · in progress.** Start with the surroundings the player sees on the [walk to the pod and back](../docs/reports/2026-12-18-home-light.md). Review the light, materials, planting and sense of scale at the desk, threshold and lawn. Keep [H01–H06](../ASSET_CHECKLIST.md#house-register) open for layout and art review.
+
 ### Proposed review menu
 
 December 18, 2026 · Space Dragon chat
