@@ -1,6 +1,6 @@
 # What comes next
 
-**SD-103 · Before comparing builds.** [Organize the review environments](../../REVIEW_ENVIRONMENTS.md). Record revision and scene, pair each current shortcut with its receipt and verify fresh and returning sessions. Keep one working rollback per build.
+**SD-103 · Before comparing builds.** [Organize the review environments](../../REVIEW_ENVIRONMENTS.md). Start the [proposed review menu](../../REVIEW_ENVIRONMENTS.md#first-rollout) with a repeatable opening. Record revision and scene, pair each current shortcut with its receipt and verify fresh and returning sessions. Keep one working rollback per build.
 
 **SD-102 · Opening minute.** [Reproduce the trip](../reports/2026-12-18-first-contact.md) with a fresh save. Check which way the player looks after the impact and whether they need a reminder to come home. Repeat with sound off. Regenerate First Contact on Windows and verify contact, clipping and recovery from each checkpoint. Then build the first component installation with a visible ship change and a matching musical change.
 

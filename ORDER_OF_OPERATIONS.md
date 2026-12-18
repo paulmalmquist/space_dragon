@@ -9,7 +9,7 @@
 | Work | Next move | What to bring back |
 | --- | --- | --- |
 | Story · Paul | Describe the family’s first ordinary evening on Viera. Pick a sound, line or ritual we can plant in the living room on Earth. | A paragraph or voice memo is enough to start the full outline. |
-| Review environments · team | [Clean up and sync the review builds](REVIEW_ENVIRONMENTS.md#cleanup-and-sync-checklist) before comparing them. | One current launch path per build, each showing its revision, scene, save scope and last verification. Preserve rollback copies. |
+| Review environments · team | [Clean up and sync the review builds](REVIEW_ENVIRONMENTS.md#cleanup-and-sync-checklist) before comparing them. See the [complete proposed menu](REVIEW_ENVIRONMENTS.md#proposed-review-menu). | One current launch path per build, each showing its revision, scene, save scope and last verification. Preserve rollback copies. |
 | Playability · team | [Play the opening minute](docs/reports/2026-12-18-first-contact.md). Regenerate First Contact on Windows. Compare Luke’s movement with the [Relay Run draft](https://github.com/paulmalmquist/space_dragon/pull/38). | One uncut controller recording, performance measurements and the first three things that broke the illusion. |
 | Campaign · team | Connect one trip from the map to a component and back. Repeat with a different pair of powers. | A fresh save that survives both installations and resumes at the next objective. |
 | Environment · team | Compare the existing home study with the [walkthrough cues](docs/REFERENCE_HOME_VIDEO.md). | Three [layout views](ASSET_CHECKLIST.md#first-review-to-prepare) from the computer, patio door and yard. |
@@ -66,6 +66,7 @@ Write a three-to-five-page treatment from Earth to Viera. Revise the [opening an
 Use the [existing Unity project and native Windows player](docs/decisions/2026-11-15-unity-native-lukes-playground.md) as the quality reference. Retain the browser labs for comparison and easy sharing.
 
 - [ ] **Clean up and sync all review environments · [SD-103](ideas/INBOX.md#review-environment-cleanup-and-sync).** Use the [register](REVIEW_ENVIRONMENTS.md) to verify browser, portable and Unity builds against one review revision. Label intentional differences and drafts. Test every current shortcut before archiving stale ones.
+- [ ] **Review menu · [proposal](REVIEW_ENVIRONMENTS.md#proposed-review-menu).** Start with First Contact, house views, movement, the audio mix and return checkpoints. Use one launcher and shared presets for the remaining reviews.
 - [ ] Generate and play [Playground and Arena](docs/engineering/UNITY_PLAYGROUND_HANDOFF.md), [Dogfight](docs/engineering/UNITY_DOGFIGHT_HANDOFF.md) and Relay Run on its own revision. Check actual models, materials, lighting, controls and audible cues outside the Editor.
 - [ ] Capture the same route with keyboard and a physical PlayStation controller. Record load time, memory, input response and stalls. Proposed starting target at 1280 × 720 is 95% of frames within 33.3 ms over two minutes, with 16.7 ms as the stretch target.
 
@@ -179,3 +180,4 @@ Paul can send a sentence, a scene, a correction, a reference or a playtest obser
 | 2026-12-18 | [SD-001 planning question](ideas/INBOX.md#work-while-the-story-is-being-written) | Identified three efforts that can run alongside writing. The 16 priorities and story order stay in place. | Review the three house views, the movement pass and the interrupted return trip. |
 | 2026-12-18 | [SD-102 implementation request](ideas/INBOX.md#play-the-first-minute-while-paul-writes) | Joined six efforts in one playable opening. Kept all 16 priorities in order. | Verify the Unity trip, then connect a physical component to the dragon. |
 | 2026-12-18 | [SD-103](ideas/INBOX.md#review-environment-cleanup-and-sync) | Added environment cleanup under Engine before cross-build review. Current releases and comparison builds need distinct launch paths. | Audit actual build receipts and test each shortcut. |
+| 2026-12-18 | [SD-103 menu request](ideas/INBOX.md#proposed-review-menu) | Mapped all 16 priorities to six proposed sections. Priority order unchanged. | Check the opening presets against the same revision before expanding. |

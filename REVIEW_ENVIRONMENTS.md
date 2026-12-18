@@ -4,6 +4,8 @@
 
 **December 18, 2026** · Inventory complete from source. Build alignment and retirement of stale copies are open.
 
+**[Proposed complete menu](#proposed-review-menu)** · [Cleanup checklist](#cleanup-and-sync-checklist) · [Browser builds](#browser-offline-and-hosted-builds) · [Unity players](#unity-players-and-previews)
+
 ## Which version should I open?
 
 | Question | Start here | What the result tells us |
@@ -12,6 +14,101 @@
 | How does this feel on the family PC? | **First Contact for Windows** regenerated from the review revision | Native camera, lighting, controls, sound and performance. A reference compile cannot answer this. |
 | Is an individual mechanic working? | **Walk around**, **Arena**, **Town Drive** or **Dogfight** | A practice result. It does not unlock story rewards. |
 | How does the new city movement feel? | [**Relay Run · draft 38**](https://github.com/paulmalmquist/space_dragon/pull/38) | A separate experiment. Keep its branch, saves and evidence distinct. |
+
+## Proposed review menu
+
+**One launcher, six sections and 24 review options.** Each option opens a specific scene, camera, encounter, test or save. Reuse the same game code and assets. Keep a normal **Play** button for the family. A separate **Review** button opens this menu with a disposable profile. The menu is a proposal under [SD-103](ideas/INBOX.md#proposed-review-menu), and the [current commands](#browser-offline-and-hosted-builds) remain the way to open each existing build.
+
+### First rollout
+
+1. **Make the opening repeatable.** Show the branch, revision, platform and save scope. Pin First Contact, the three house views, movement and camera, the audio mix and a checkpoint before the return walk. A reviewer should be able to compare two versions in the same place.
+2. **Prove the first two recoveries.** Add a mission picker with pre-pickup, carrying, installed and next-day states. Test Luke and Maria first, then Luna and Lyla. Keep the player's first trip at Space Blocks. Use presets for both missions instead of duplicating whole builds.
+3. **Expand when the mechanics are ready.** Add the same review controls to the assembled dragon, travel, combat and each new planet. Rehearse Tunnel Run after both flight models work. Add headset review only if the [VR prototype](docs/engineering/VR_READINESS.md) is commissioned.
+
+### Where each review runs
+
+| Review setting | Use it for | Keep separate |
+| --- | --- | --- |
+| Local workshop | Blender sources, asset comparisons, audio stems, Unity Editor and fast browser iterations | Private references and editing tools |
+| Windows candidate | Primary visual, input, lighting and performance decisions on the family PC | Debug builds and real player saves |
+| Browser preview | Fast comparisons across the four existing entries and device layouts | Development notebook and real campaign rewards |
+| Portable playtest | A known offline file for the family with a verified hash | File-specific progress and any experimental lab |
+| Automated checks | Repeatable state tests, screenshots and simulated input on isolated profiles | Manual art decisions and physical device acceptance |
+| Private release rehearsal, when needed | Test installation, hosting paths, clean start, update and rollback on a release candidate | Live website and production saves. No new hosting is required now. |
+
+### How to read the list
+
+**Playable** means an existing route can answer the main question. **Partial** means useful pieces exist but the full exercise needs more work. **Planned** means the end-to-end exercise is missing. These are review capabilities, independent of art and release approval. **Now** uses the opening and existing labs, **Next** supports the first two recoveries and **Later** depends on the expanded campaign. Numbers refer to the [16 production priorities](ORDER_OF_OPERATIONS.md#the-16-production-priorities).
+
+### Play the story
+
+Can a new player follow the story and return tomorrow?
+
+| Option | Availability | When | Priorities | Start from | What to check |
+| --- | --- | --- | --- | --- | --- |
+| First Contact | Playable | Now | 1, 4, 6 | Browser story and offline file | Start at the computer, find the pod, meet the five suits and carry the scan back. The child can point out the next destination with sound off. |
+| Map and travel | Partial | Next | 5, 6, 7 | Story map plus Town Drive | Pick a pictured destination, leave home, arrive and return. The family, objective and route must stay consistent across the changes of scene. |
+| Mission rehearsal | Planned | Next | 6, 7, 8, 9 | Two reusable mission presets | Start at a chosen mission checkpoint. Build Rooftop Stars first. Then play Space Blocks first and check that both parts remain installed after a restart. |
+| Full campaign | Planned | Later | 1, 6, 15 | Campaign saves by act and planet | Play Earth in order. Finish one five-mission planet, then a different mission on the next world. Check all 25 off-Earth slots and the decision to stay on Viera. |
+
+### World and family
+
+Does the place feel familiar at the scale a player sees?
+
+| Option | Availability | When | Priorities | Start from | What to check |
+| --- | --- | --- | --- | --- | --- |
+| Family and suits | Partial | Now | 3, 4, 8 | Generic rigs and five concept cards | Turn each character in daylight and room light. Switch clothes, armor and poses. Check eyes, hands, proportions and whether a power reads from across the room. |
+| House and backyard | Playable | Now | 3, 4, 5 | First Contact and visual presets | Compare the desk, patio and return views against H01–H06. Walk both ways with Dad and check the sightline to the pod. Extend the route to H07–H10 after layout review. |
+| Neighborhood and van | Partial | Next | 4, 5, 6 | Town Drive and street study | Walk and drive N01–N06 from the court to the gate. Check turn direction, lake, palms, passengers and traffic. Stop at the curb and resume on foot. |
+| Destinations and planets | Planned | Later | 5, 7, 15 | Destination scene presets | Use one arrival route to compare school and shop entrances, N07–N08. Reuse it to test alien terrain, landmarks and sightlines from ground and air. |
+
+### Movement and teamwork
+
+Can the player act immediately and get help without getting stuck?
+
+| Option | Availability | When | Priorities | Start from | What to check |
+| --- | --- | --- | --- | --- | --- |
+| Movement and camera | Playable | Now | 2, 4, 16 | Walk around and Playground | Run, brake, pivot, jump, swing, release, climb and land. Test a missed grab, a low rail and the patio door with keyboard, controller and reduced motion. |
+| Suit powers | Partial | Next | 3, 4, 8 | Arena and individual ability tests | Try Paul’s flight, Maria’s healing, Luke’s tether, Luna’s goo and Lyla’s scan on one obstacle course. Check aim, feedback and recovery for each power. |
+| Family teamwork | Partial | Next | 7, 8, 11 | Arena sidekick and home companion | Control one leader. Ask a partner for help, outrun them, miss a jump and try again. The companion should catch up, clear the door and contribute to the goal. |
+| Ground encounters | Partial | Next | 8, 11, 12 | Luke’s Arena | Try stealth, warnings, dodge, a proposed parry, paired moves and a safe retry. A player who misses every timing cue should still have a way through. |
+
+### Dragon and flight
+
+Does every new part matter, from the first clue to flight?
+
+| Option | Availability | When | Priorities | Start from | What to check |
+| --- | --- | --- | --- | --- | --- |
+| Dragon workshop | Partial | Next | 3, 6, 9, 13 | Inspector and assembly checkpoints | Compare the projected design with the selected hull at family scale. Check cockpit access, wings and sockets. Install one part, reload and hear its new note once. |
+| Flight and landing | Partial | Later | 4, 9, 10, 14 | Launch, Orbit and flight labs | Use an assembled practice save. Board, take off, enter orbit, bank, roll, boost, land and exit on foot. Check the horizon, heading and single active camera. |
+| Space combat and repair | Playable | Later | 10, 11, 12 | Dogfight lab and combat presets | Lock a missile, fire lasers and breath, spot incoming fire, collect salvage and repair. Compare cues with the HUD reduced. Test live spelling while steering. |
+| Tunnel Run | Planned | Later | 4, 10, 11, 14 | Dedicated handoff preset | After both flight modes work, rehearse Dad rolling out at speed and taking control in the tunnel. Preserve direction, momentum and targets throughout the switch. |
+
+### Story, sound and learning
+
+Can the player understand the moment by seeing, hearing or doing?
+
+| Option | Availability | When | Priorities | Start from | What to check |
+| --- | --- | --- | --- | --- | --- |
+| Story and dialogue | Partial | Now | 1, 3, 14, 15 | Opening and scene drafts | Replay a scene with temporary lines, silent captions or no dialogue. Look for where the player understands the SOS and chooses to help. Keep story drafts editable. |
+| Cinematic transitions | Partial | Later | 6, 10, 14 | Launch to Orbit rehearsal | Compare watching, skipping, pausing and resuming the same launch. End with identical pose, speed, music, objective and control. Compare live and video versions. |
+| Music and sound | Partial | Now | 9, 13, 14 | Opening audio and Ableton review | Solo the SOS, footsteps, ambience and dialogue. Compare the broken phrase, each new part and the answer. Follow each character’s instrument as it becomes a synth. |
+| Learning and assistance | Partial | Next | 6, 7, 12, 16 | Scanner help and spelling practice | Use two learner profiles. Try shapes, letters, reading and arithmetic with repeat, hints and guided completion. Keep the same reward and record independent mastery separately. |
+
+### Quality and release
+
+Could the family trust this exact build with a real save?
+
+| Option | Availability | When | Priorities | Start from | What to check |
+| --- | --- | --- | --- | --- | --- |
+| Save and recovery | Partial | Now | 6, 7, 15, 16 | Checkpoint tests and offline reload | Use disposable saves before pickup, while carrying, during install and after the reveal. Try damaged and unavailable storage. Verify one reward, the right objective and no practice leakage. |
+| Art and asset approval | Partial | Now | 3, 5, 9, 16 | Asset checklist and inspectors | Compare authorized reference, rough model, Blender export and game view. Record scale, collision, rights, version and approval separately for layout, look and gameplay. |
+| Device and comfort | Partial | Now | 2, 4, 12, 16 | Native build and browser comparison | Repeat one route on the family PC with keyboard and a physical PlayStation controller. Test disconnect, captions, contrast, input remapping and motion. Track frame times and coaching separately. |
+| Build and release | Partial | Now | 2, 6, 16 | Review register and automated checks | Show revision, scene, platform, receipt and last check. Test clean install, upgrade, long play, rollback, credits and private asset exclusions. Retire stale shortcuts only after replacement checks. |
+
+### What a review should leave behind
+
+Keep a single record for the scene and build. Include the start state, platform, input, expected outcome, observed outcome and a screenshot or short clip when useful. Mark each decision **keep**, **change** or **defer**. Record who owns the next change and how to retest it. Keep family playtest notes anonymous. Only approved game assets migrate from the private workshop.
 
 ## Cleanup and sync checklist
 
@@ -65,5 +162,6 @@ Use [the existing Unity project](unity/SpaceDragon/README.md) at 6000.6.7f1. Run
 
 | Date | Build | Evidence | Still open |
 | --- | --- | --- | --- |
+| 2026-12-18 | [dfb3dc1](https://github.com/paulmalmquist/space_dragon/commit/dfb3dc145c769597f1c1205d072bd19d0d20590e) | [Foundation and game checks](https://github.com/paulmalmquist/space_dragon/actions/runs/50361509748) and [simulated controller](https://github.com/paulmalmquist/space_dragon/actions/runs/50361509795) passed. | Unity player and physical device review remain open. |
 | 2026-12-18 | SD-102 opening | [Build hash, commands and checks](docs/reports/2026-12-18-first-contact.md) | Windows rebuild, real-device review, launcher consolidation and archived-copy check |
 | 2026-12-18 | Relay Run · 4062f16 | [Draft 38](https://github.com/paulmalmquist/space_dragon/pull/38) | Separate experiment. Reconcile shared navigation and planning files if promoted. |

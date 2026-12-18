@@ -434,6 +434,14 @@ Owner follow-up in Space Dragon chat after reviewing Relay Run and the proposed 
 
 **SD-001 · CONFIRMED planning request.** Maintain the [order of operations](../ORDER_OF_OPERATIONS.md) as ideas and playtest evidence arrive. The first goal is a connected recovery, installation and return to a changed save. Individual mission pitches, writing prompts and performance targets remain proposals. The request covers documentation only.
 
+### Proposed review menu
+
+December 18, 2026 · Space Dragon chat
+
+> Also based on our check list of things to do, lets suggest the complete list of review environments we’d need
+
+**SD-103 follow-up · CONFIRMED request for a proposal.** [Six sections and 24 review options](../REVIEW_ENVIRONMENTS.md#proposed-review-menu) cover the 16 priorities. Use existing scenes and checkpoint presets wherever possible. Menu structure and sequencing are PROPOSED.
+
 ### Review environment cleanup and sync
 
 December 18, 2026 · Space Dragon chat
