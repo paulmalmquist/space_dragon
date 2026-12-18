@@ -248,16 +248,16 @@ namespace SpaceDragon.Playground.Editor
             return material;
         }
 
-        static PersonAvatar BuildHero(GameObject prefab, AnimationClip[] clips, SetupEvidence evidence, List<string> notes)
+        static PersonAvatar BuildHero(GameObject prefab, AnimationClip[] clips, SetupEvidence evidence, List<string> notes, GameObject root = null)
         {
-            var root = new GameObject("PlaygroundKid");
+            if (root == null) root = new GameObject("PlaygroundKid");
             var body = new GameObject("PlaygroundKid.body");
             body.transform.SetParent(root.transform, false);
             var instance = (GameObject)PrefabUtility.InstantiatePrefab(prefab);
+            instance.transform.SetParent(body.transform, false);
             instance.name = "PlaygroundKid.model";
             // Plain objects from here on: the scene owns its materials and pose.
             PrefabUtility.UnpackPrefabInstance(instance, PrefabUnpackMode.Completely, InteractionMode.AutomatedAction);
-            instance.transform.SetParent(body.transform, false);
             // The baked loops drive the bones directly; importer playback components would fight them.
             foreach (var animator in instance.GetComponentsInChildren<Animator>(true)) Object.DestroyImmediate(animator);
             foreach (var legacy in instance.GetComponentsInChildren<Animation>(true)) Object.DestroyImmediate(legacy);
@@ -477,6 +477,42 @@ namespace SpaceDragon.Playground.Editor
             var game = gameObject.AddComponent<PlaygroundGame>();
             game.Configure(hero, camera, tether, reticle.transform, sparkVisuals, pipeline, voice);
             EditorUtility.SetDirty(game);
+        }
+
+        /// <summary>
+        /// Called by the First Contact generator, after its URP is current.
+        /// Only the editor assemblies link. The scene keeps an independent
+        /// follower and the original controller, collider and capsule fallback.
+        /// </summary>
+        public static Behaviour TryDressContactPlayer(Transform target, Renderer proxy, Transform screen, Transform pod, Transform lid)
+        {
+            var root = new GameObject("PlaygroundKid.for.FirstContact");
+            try
+            {
+                Folder(Generated); Folder(MaterialFolder);
+                var notes = new List<string>();
+                ConfigureHeroTextures();
+                var prefab = ImportHero(notes);
+                var clips = AssetDatabase.LoadAllAssetsAtPath(HeroPath).OfType<AnimationClip>()
+                    .Where(clip => !clip.name.StartsWith("__preview__", StringComparison.Ordinal)).ToArray();
+                var avatar = BuildHero(prefab, clips, new SetupEvidence(), notes, root);
+                var body = target.GetComponent<CharacterController>();
+                float offset = body == null ? 0 : body.height * 0.5f - body.center.y;
+                var follower = root.AddComponent<PersonFollower>();
+                follower.Configure(avatar, target, offset);
+                follower.ConfigureContact(proxy, screen, pod, lid);
+                root.transform.SetPositionAndRotation(target.position - Vector3.up * offset, target.rotation);
+                proxy.enabled = false;
+                if (notes.Count > 0) Debug.LogWarning("First Contact stand-in: " + string.Join(" | ", notes));
+                return follower;
+            }
+            catch (Exception error)
+            {
+                Object.DestroyImmediate(root);
+                proxy.enabled = true;
+                Debug.LogWarning("First Contact kept its capsule because the stand-in could not be imported. " + error);
+                return null;
+            }
         }
 
         // ---------- Optional: the same stand-in for another scene's proxy player ----------

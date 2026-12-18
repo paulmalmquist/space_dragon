@@ -10,6 +10,12 @@ The temporary narrator is the browser's ordinary synthetic voice, never a family
 
 Keep detailed child observations locally in ignored `assets/reference/local/` or `artifacts/`, using anonymous labels. Share only a short list of product problems and device results with the agent. Do not commit names, video, voices, diagnoses, skill rankings, or detailed learning records.
 
+## First minute
+
+Start with a fresh browser profile. Pick **Start with sound** or **Play quietly**. Leave the controls to the player. Watch what their eyes follow when the screen changes. Record where they pause, whether they see the pod through the patio and whether they follow the sound or the light. Either using the walking control or choosing **Go together** is a valid route. There is no timer.
+
+For an adult checking the route, press Space at the computer, hold W to the pod, press Space to open it and advance once per suit. Choose the diamond with Right and scan with Space. Reload before walking back. Choose Continue, walk home and verify the route to the preschool. Reload again and check for five suits and one discovery.
+
 ## Ten minutes
 
 | Time | Adult task | What to observe |

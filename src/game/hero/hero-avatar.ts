@@ -23,6 +23,10 @@ export interface AvatarFrame {
   dizzy?: number;
   /** 0 to 1: lifted off the ground and held still. */
   lifted?: number;
+  /** World-space object of interest during an encounter. */
+  focus?: { x: number; y: number; z: number } | null;
+  /** 0 to 1: short greeting or touch gesture toward focus. */
+  interaction?: number;
   /** A point the right hand reaches toward, such as a snared robot. */
   reach?: { x: number; y: number; z: number } | null;
 }

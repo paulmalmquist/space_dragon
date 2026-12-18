@@ -97,6 +97,8 @@ test('controller walking uses the existing avatar and releases held movement aro
   await release(page); await updatePad(page, { cross: true });
   await expect(page.locator('body')).toHaveAttribute('data-mode', 'exploration');
   await release(page);
+  // Avoid timing the first few input frames during rig and shader loading.
+  await expect(page.locator('#game')).toHaveAttribute('data-visual-ready', 'true', { timeout: 40_000 });
   const before = await snapshot(page);
   await updatePad(page, { axes: [0, -.65, .5, 0] });
   await expect.poll(async () => {
@@ -118,4 +120,22 @@ test('controller walking uses the existing avatar and releases held movement aro
   await page.keyboard.down('d');
   await expect.poll(async () => (await snapshot(page)).navigation.moving).toBe(true);
   await page.keyboard.up('d');
+});
+
+test('a mapped pad can select First Contact quietly from the welcome screen', async ({ page }) => {
+  await installMockPad(page);
+  await page.goto('./');
+  await expect(page.locator('#controller-status')).toContainText('Controller connected');
+  await release(page);
+  await updatePad(page, { axes: [0, -.95, 0, 0] });
+  await expect(page.locator('#begin-quiet')).toBeFocused({ timeout: 20_000 });
+  await release(page);
+  await updatePad(page, { cross: true });
+  await expect(page.locator('#begin-screen')).toBeHidden();
+  await expect(page.locator('body')).toHaveAttribute('data-mode', 'story');
+  await expect(page.locator('body')).toHaveAttribute('data-phase', 'living-room');
+  await expect(page.locator('#sound-state')).toHaveText('Sound off');
+  await release(page);
+  await updatePad(page, { cross: true });
+  await expect(page.locator('body')).toHaveAttribute('data-phase', 'signal');
 });

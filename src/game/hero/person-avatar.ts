@@ -1,17 +1,18 @@
-import { LoadAssetContainerAsync } from '@babylonjs/core/Loading/sceneLoader';
-import { registerBuiltInLoaders } from '@babylonjs/loaders/dynamic';
-import { TransformNode } from '@babylonjs/core/Meshes/transformNode';
-import { Matrix, Quaternion, Vector3 } from '@babylonjs/core/Maths/math';
-import type { Scene } from '@babylonjs/core/scene';
-import type { AbstractMesh } from '@babylonjs/core/Meshes/abstractMesh';
-import type { PBRMaterial } from '@babylonjs/core/Materials/PBR/pbrMaterial';
-import { HERO_EVENT } from '../traversal/hero';
-import { TUNING } from '../traversal/tuning';
-import type { AvatarFrame } from './hero-avatar';
+import { LoadAssetContainerAsync } from '@babylonjs/core/Loading/sceneLoader.js';
+import { registerBuiltInLoaders } from '@babylonjs/loaders/dynamic.js';
+import { TransformNode } from '@babylonjs/core/Meshes/transformNode.js';
+import { Matrix, Quaternion, Vector3 } from '@babylonjs/core/Maths/math.js';
+import type { Scene } from '@babylonjs/core/scene.js';
+import type { AbstractMesh } from '@babylonjs/core/Meshes/abstractMesh.js';
+import type { PBRMaterial } from '@babylonjs/core/Materials/PBR/pbrMaterial.js';
+import { HERO_EVENT } from '../traversal/hero.ts';
+import { TUNING } from '../traversal/tuning.ts';
+import type { AvatarFrame } from './hero-avatar.ts';
+import { attentionPose, soleLift } from './contact-pose.ts';
 import {
   GRIP_BONE, HEAD_BONE, LAND_LEG_BONES, LOCOMOTION, MOTION, POSES, TETHER_ARMS,
   climbReach, crouchDrop, locomotionWeights, strideCyclesPerSecond,
-} from './person-motion';
+} from './person-motion.ts';
 
 interface Clip { frames: number; rotations: (Float32Array | undefined)[]; height: Float32Array | null; }
 
@@ -25,18 +26,29 @@ const wrap = (angle: number) => Math.atan2(Math.sin(angle), Math.cos(angle));
  * landing are procedural poses layered on top. It reads the authoritative hero and never
  * writes it.
  */
-export async function loadPersonAvatar(scene: Scene) {
+export async function loadPersonAvatar(scene: Scene, source = new URL(
+  `${import.meta.env.BASE_URL}assets/playground/hero/playground-kid.gltf`, window.location.href,
+).href) {
   registerBuiltInLoaders();
-  const url = new URL(`${import.meta.env.BASE_URL}assets/playground/hero/playground-kid.gltf`, window.location.href).href;
-  const container = await LoadAssetContainerAsync(url, scene);
+  const container = await LoadAssetContainerAsync(source, scene, { pluginExtension: '.gltf' });
   if (scene.isDisposed) { container.dispose(); throw new Error('Scene closed during hero load.'); }
-  container.addAllToScene();
-
   const root = new TransformNode('person.root', scene);
+  try {
+    container.addAllToScene();
+    return bindPerson(scene, root, container);
+  } catch (error) {
+    // A malformed rig must leave just the proxy, never a second static model.
+    container.dispose();
+    root.dispose();
+    throw error;
+  }
+}
+
+function bindPerson(scene: Scene, root: TransformNode, container: Awaited<ReturnType<typeof LoadAssetContainerAsync>>) {
   const body = new TransformNode('person.body', scene);
   body.parent = root;
   const imported = container.meshes.find(mesh => !mesh.parent);
-  if (!imported) { container.dispose(); throw new Error('Hero export has no root.'); }
+  if (!imported) throw new Error('Hero export has no root.');
   imported.parent = body;
   const named = new Map<string, TransformNode>();
   for (const node of [...container.transformNodes, ...container.meshes]) if (!named.has(node.name)) named.set(node.name, node);
@@ -89,7 +101,13 @@ export async function loadPersonAvatar(scene: Scene) {
     return list;
   };
   walk(imported);
-  const refresh = (nodes: readonly TransformNode[]) => { for (const node of nodes) node.computeWorldMatrix(true); };
+  const fullRig = [root, body, ...ordered];
+  // Mark the branch once. Forcing every individual matrix also re-evaluates
+  // the whole chain of ancestors for every finger, every frame.
+  const refresh = (nodes: readonly TransformNode[]) => {
+    nodes[0].markAsDirty();
+    for (const node of nodes) node.computeWorldMatrix();
+  };
 
   const meshes: AbstractMesh[] = container.meshes.filter(mesh => mesh.getTotalVertices() > 0);
   for (const mesh of meshes) {
@@ -115,9 +133,12 @@ export async function loadPersonAvatar(scene: Scene) {
   const arms = TETHER_ARMS.map(item => ({ node: need(item.bone), tip: need(item.tip), weight: item.weight }));
   const grip = need(GRIP_BONE);
   const head = need(HEAD_BONE);
+  const chest = need('Bip01 Spine1');
+  const leftAnkle = need('Bip01 L Foot'), rightAnkle = need('Bip01 R Foot');
+  const leftToe = need('Bip01 L Toe0'), rightToe = need('Bip01 R Toe0');
 
   const parentLinear = new Matrix(), parentInverse = new Matrix(), turnMatrix = new Matrix(), local = new Matrix(), scratchA = new Matrix(), scratchB = new Matrix();
-  const turnQuaternion = new Quaternion();
+  const turnQuaternion = new Quaternion(), inclination = new Quaternion();
   /** Rotate one bone by a world-space quaternion; mirrored or scaled parents are handled exactly. */
   function applyWorld(node: TransformNode, rotation: Quaternion) {
     const parent = node.parent as TransformNode;
@@ -151,7 +172,8 @@ export async function loadPersonAvatar(scene: Scene) {
   let idleTime = 0, stride = 0, yaw = 0, lastYaw = 0, lean = 0, roll = 0;
   let swing = 0, airborne = 0, rising = 0, squash = 0, joy = 0, awe = 0;
   let climb = 0, climbPhase = 0, dizzy = 0, lifted = 0, reach = 0, sway = 0;
-  const reachPoint = new Vector3();
+  const reachPoint = new Vector3(), interestPoint = new Vector3();
+  let glance = 0, nod = 0, gesture = 0, lift = 0;
   let blink = 0, nextBlink = 2.2, blinkSeed = 7;
   const anchorPoint = new Vector3(), axes = { x: new Vector3(), y: new Vector3(0, 1, 0), z: new Vector3() };
   const blended = [0, 0, 0, 0];
@@ -166,6 +188,14 @@ export async function loadPersonAvatar(scene: Scene) {
     sign = first || blended[0] * x + blended[1] * y + blended[2] * z + blended[3] * w >= 0 ? weight : -weight;
     blended[0] += x * sign; blended[1] += y * sign; blended[2] += z * sign; blended[3] += w * sign;
   }
+
+  const faceTurn = (node: TransformNode, horizontal: number, vertical: number) => {
+    if (Math.abs(horizontal) + Math.abs(vertical) < 0.0001) return;
+    Quaternion.RotationAxisToRef(axes.y, horizontal, turnQuaternion);
+    Quaternion.RotationAxisToRef(axes.x, vertical, inclination);
+    turnQuaternion.multiplyInPlace(inclination);
+    applyWorld(node, turnQuaternion);
+  };
 
   function update(frame: AvatarFrame, dt: number, reducedMotion: boolean, snap = false) {
     const { hero } = frame;
@@ -242,7 +272,7 @@ export async function loadPersonAvatar(scene: Scene) {
     const calm = reducedMotion ? 0.5 : 1;
     body.rotation.set(lean * calm, 0, roll * calm);
     body.position.y = -crouchDrop(land);
-    refresh(ordered.length ? [root, body, ...ordered] : [root, body]);
+    refresh(fullRig);
 
     // Procedural poses, strongest last: jump and fall, the tether reach, the landing crouch.
     axes.x.set(Math.cos(yaw), 0, -Math.sin(yaw));
@@ -261,6 +291,37 @@ export async function loadPersonAvatar(scene: Scene) {
         Quaternion.RotationAxisToRef(axes[item.axis], degrees * weight * Math.PI / 180, turnQuaternion);
         applyWorld(item.node, turnQuaternion);
       }
+    }
+    // Match the support plane after hips, bank and stride blends are final.
+    // A jump or climbing pose is never pulled down onto the floor.
+    lift = 0;
+    if (grounded && airborne < 0.1 && climb < 0.1 && lifted < 0.1) {
+      const sole = Math.min(leftAnkle.getAbsolutePosition().y - 0.0803, rightAnkle.getAbsolutePosition().y - 0.0803,
+        leftToe.getAbsolutePosition().y, rightToe.getAbsolutePosition().y) - frame.y;
+      lift = soleLift(sole, weights[2] + weights[3]);
+      if (Math.abs(lift) > 0.0001) {
+        body.position.y += lift;
+        refresh(fullRig);
+      }
+    }
+
+    // The head anticipates a turn. At rest the chest follows the eyes and
+    // rises slightly on each breath. All offsets start from the authored pose.
+    const focus = grounded && !frame.reach && !frame.dizzy && !frame.lifted ? frame.focus : null;
+    const look = focus ? attentionPose(yaw, focus.x - frame.x, focus.y - frame.y, focus.z - frame.z,
+      speed, frame.interaction ?? 0) : null;
+    const lead = grounded ? Math.max(-0.22, Math.min(0.22, wrap(hero.yaw - yaw) * 0.45)) : 0;
+    glance = snap ? look?.yaw ?? 0 : damp(glance, look?.yaw ?? lead, 12, dt);
+    nod = snap ? look?.pitch ?? 0 : damp(nod, look?.pitch ?? 0, 10, dt);
+    gesture = snap ? look?.gesture ?? 0 : damp(gesture, look?.gesture ?? 0, 14, dt);
+    if (focus) interestPoint.set(focus.x, focus.y, focus.z);
+    const breath = reducedMotion ? 0 : Math.sin(idleTime / LOCOMOTION[0].duration * Math.PI * 6) * 0.013 * weights[0];
+    faceTurn(chest, glance * 0.24, nod * 0.2 + gesture * 0.085 - breath);
+    faceTurn(head, glance * 0.76, nod * 0.8 - gesture * 0.085 + breath * 0.6);
+    if (gesture > 0.01 && !frame.reach && grounded) {
+      // Keep a bend at the elbow instead of pointing with a rigid straight arm.
+      aim(arms[0].node, arms[0].tip, interestPoint, gesture * 0.76);
+      aim(arms[1].node, arms[1].tip, interestPoint, gesture);
     }
     if (frame.anchor && swing > 0.02) {
       anchorPoint.set(frame.anchor.x, frame.anchor.y, frame.anchor.z);
@@ -283,7 +344,7 @@ export async function loadPersonAvatar(scene: Scene) {
     }
     blink = Math.max(0, blink - dt);
     const lid = Math.sin(Math.min(1, blink / MOTION.blinkSeconds) * Math.PI);
-    awe = damp(awe, hero.mode === 'swing' || lifted > 0.5 || (hero.mode === 'air' && Math.abs(hero.vy) > 6) ? 1 : 0, 6, dt);
+    awe = damp(awe, hero.mode === 'swing' || lifted > 0.5 || (hero.mode === 'air' && Math.abs(hero.vy) > 6) ? 1 : gesture * 0.65, 6, dt);
     joy = Math.max(0, joy - dt * 0.45);
     for (const target of face.blink) target.influence = lid;
     for (const target of face.wide) target.influence = awe * 0.6 * (1 - lid);
@@ -301,7 +362,7 @@ export async function loadPersonAvatar(scene: Scene) {
     /** A short smile, for example after collecting a practice spark. */
     celebrate: () => { joy = 1.6; },
     update,
-    snapshot: () => ({ kind: 'person' as const, gait: 1 - weights[0], swing, airborne, squash, climb, dizzy, lifted, reach, weights: [...weights], bones: bones.length }),
+    snapshot: () => ({ kind: 'person' as const, gait: 1 - weights[0], swing, airborne, squash, climb, dizzy, lifted, reach, glance, nod, gesture, lift, weights: [...weights], bones: bones.length }),
     dispose: () => { container.dispose(); body.dispose(); root.dispose(); },
   };
 }

@@ -1,0 +1,24 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Execute the existing checkpoint, storage and frame sampler tests without an Editor.
+       Field JSON is approximated by System.Text.Json. Unity serialization, PlayerPrefs,
+       controller behavior, physics and device performance still need a Unity run. -->
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <LangVersion>9.0</LangVersion>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <IsPackable>false</IsPackable>
+    <SpaceDragonAssets>$(MSBuildThisFileDirectory)../../../unity/SpaceDragon/Assets/SpaceDragon</SpaceDragonAssets>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="$(SpaceDragonAssets)/Runtime/FirstContactProgress.cs" />
+    <Compile Include="$(SpaceDragonAssets)/Runtime/FirstContactStorage.cs" />
+    <Compile Include="$(SpaceDragonAssets)/Runtime/ContactFrameSampler.cs" />
+    <Compile Include="$(SpaceDragonAssets)/Tests/EditMode/FirstContactProgressTests.cs" />
+    <Compile Include="$(SpaceDragonAssets)/Tests/EditMode/ContactFrameSamplerTests.cs" />
+    <Compile Include="StorageShim.cs" />
+    <Compile Include="InterruptedJourneyTests.cs" />
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.11.1" />
+    <PackageReference Include="NUnit" Version="3.14.0" />
+    <PackageReference Include="NUnit3TestAdapter" Version="4.6.0" />
+  </ItemGroup>
+</Project>

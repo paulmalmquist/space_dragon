@@ -50,24 +50,32 @@ export function addScenery(scene: Scene, kit: Kit, options: SceneryOptions) {
     }
     const trunk = MeshBuilder.CreateTube(`block.palm-trunk.${palm.id}`, { path, tessellation: 8, radiusFunction: (index: number) => 0.24 - index * 0.012 }, scene);
     kit.add(trunk, bark);
-    const count = 11;
+    const nearby = Math.abs(palm.z) < 10 && palm.x > 0;
+    const count = nearby ? 15 : 11;
     for (let index = 0; index < count; index++) {
       const angle = index / count * Math.PI * 2 + random() * 0.4;
-      const length = 3 + random() * 0.9;
-      const droop = 1.5 + random() * 1.1;
-      const lift = 0.5 + random() * 0.5;
+      const young = nearby && index % 3 === 1;
+      const length = (young ? 1.9 : 3) + random() * 0.9;
+      const droop = (young ? 0.2 : 1.4) + random() * 1.17;
+      const lift = (young ? 1.4 : 0.76) + random() * 0.52;
       const dir = new Vector3(Math.cos(angle), 0, Math.sin(angle));
       const side = new Vector3(-dir.z, 0, dir.x);
       const left: Vector3[] = [];
       const right: Vector3[] = [];
-      for (let step = 0; step <= 6; step++) {
-        const t = step / 6;
+      const midrib: Vector3[] = [];
+      const segments = nearby ? 26 : 6;
+      for (let step = 0; step <= segments; step++) {
+        const t = step / segments;
         const center = top.add(dir.scale(length * t)).add(new Vector3(0, lift * Math.sin(t * Math.PI * 0.6) - droop * t * t, 0));
-        const width = 0.52 * Math.sin(Math.PI * (0.12 + t * 0.88));
-        left.push(center.add(side.scale(width)).add(new Vector3(0, -0.14 * width, 0)));
-        right.push(center.subtract(side.scale(width)).add(new Vector3(0, -0.14 * width, 0)));
+        // Split drooping leaf tips along a continuous midrib instead of a flat green paddle.
+        const spread = 0.45 * Math.sin(Math.PI * (0.06 + t * 0.94));
+        const width = nearby && step % 2 ? spread * (0.28 + 0.21 * Math.cos(step)) : spread;
+        midrib.push(center);
+        const edge = center.add(dir.scale(0.5 * width)).subtract(new Vector3(0, 0.58 * width, 0));
+        left.push(edge.add(side.scale(width)));
+        right.push(edge.subtract(side.scale(width)));
       }
-      const blade = MeshBuilder.CreateRibbon(`block.palm-frond.${palm.id}.${index}`, { pathArray: [left, right], sideOrientation: Mesh.DOUBLESIDE }, scene);
+      const blade = MeshBuilder.CreateRibbon(`block.palm-frond.${palm.id}.${index}`, { pathArray: [left, midrib, right] }, scene);
       kit.add(blade, frond, 'world', index % 3 === 0);
     }
     kit.sphere([0.75, 0.6, 0.75], [top.x, top.y - 0.1, top.z], bark, 'world', 6, false);
@@ -108,6 +116,20 @@ export function addScenery(scene: Scene, kit: Kit, options: SceneryOptions) {
     [0.3, 4.4, 0.9], [9.2, 4.5, 0.8], [0.4, -4.4, 0.9], [11.2, 5.5, 1.2], [11.4, -7.6, 1.1], [-17, 13.2, 1.1], [-17, -11.2, 1.1], [1, 13.4, 1.2], [1, -11.4, 1.2]] as const) {
     kit.sphere([size * 1.5, size, size * 1.5], [x, size * 0.42, z], hedgeMaterial, 'world', 4, false);
   }
+  // Arching leaves anchored to the outside of the north fence. Reuse the palm batch.
+  for (const x of [0.35, 0.84, 2.25, 4.73, 5.31, 9.43]) {
+    for (let i = 0; i < 8; i++) {
+      const a = i * 2.4 + x;
+      const direction = new Vector3(Math.cos(a), 0, Math.sin(a));
+      const normal = new Vector3(-direction.z, 0, direction.x);
+      const root = new Vector3(x, 0.14, 5.47);
+      const elbow = root.add(direction.scale(0.37)).add(new Vector3(0, 1.33 + 0.14 * Math.cos(a), 0));
+      const crown = elbow.add(direction.scale(0.39)).add(new Vector3(0, 0.61 + 0.35 * Math.sin(2 * a), 0));
+      const tip = crown.add(direction.scale(0.43)).add(new Vector3(0, 0.18 * Math.sin(a), 0));
+      const path = (s: number) => [root, elbow.add(normal.scale(s * 0.07)), crown.add(normal.scale(s * 0.16)), tip];
+      kit.add(MeshBuilder.CreateRibbon('home.planting', { pathArray: [path(-1), path(1)] }, scene), frond, 'world', false);
+    }
+  }
   // Reeds along the seawall soften the straight shoreline.
   const reed = material('block.reed', '#5d7a4c', undefined, 1);
   for (let index = 0; index < 26; index++) {
@@ -136,14 +158,19 @@ export function addScenery(scene: Scene, kit: Kit, options: SceneryOptions) {
   const dome = MeshBuilder.CreateSphere('sky.dome', { diameter: 760, segments: 20, sideOrientation: Mesh.BACKSIDE }, scene);
   const positions = dome.getVerticesData(VertexBuffer.PositionKind)!;
   const colors: number[] = [];
-  const horizon = Color3.FromHexString('#1b3a55').toLinearSpace();
-  const middle = Color3.FromHexString('#0a1a31').toLinearSpace();
-  const zenith = Color3.FromHexString('#030814').toLinearSpace();
+  // StandardMaterial's unlit vertex tints are converted by the common image pipeline.
+  // Keep the east cool for the rising moon and the western horizon slightly warmer.
+  const dusk = Color3.FromHexString('#be7d78');
+  const horizon = Color3.FromHexString('#5676a4');
+  const middle = Color3.FromHexString('#273f69');
+  const zenith = Color3.FromHexString('#0a1735');
   for (let index = 0; index < positions.length; index += 3) {
     const height = Math.max(0, positions[index + 1] / 380);
     const lower = Math.min(1, height / 0.28);
     const upper = Math.min(1, Math.max(0, (height - 0.28) / 0.72));
-    const tint = Color3.Lerp(Color3.Lerp(horizon, middle, lower), zenith, upper);
+    const sunset = Math.pow(Math.max(0, -positions[index] / 380), 2);
+    const skyline = Color3.Lerp(horizon, dusk, sunset);
+    const tint = Color3.Lerp(Color3.Lerp(skyline, middle, lower), zenith, upper);
     colors.push(tint.r, tint.g, tint.b, 1);
   }
   dome.setVerticesData(VertexBuffer.ColorKind, colors);

@@ -26,6 +26,12 @@ npm run unity:playground:play
 
 Or, with the Editor open: **Space Dragon > Luke's Playground > Generate scene**, then Play. Controls, first-run checks and likely failure points are in the [runbook](../../docs/engineering/UNITY_PLAYGROUND_HANDOFF.md). Only `Assets/SpaceDragon/Playground/Generated` is written; other channels' scenes and settings are read, never edited.
 
+## First Contact changes on December 18
+
+The [opening playtest](../../docs/reports/2026-12-18-first-contact.md) adds the room, a direction change at the scanner and a persistent map. Run setup below or **Space Dragon → Generate First Contact candidate** to attach the Playground hero to the candidate. Check `genericStandInAttached` in the new setup receipt. An older scene or a missing rig can still show the capsule. The project uses the existing licensed generic child.
+
+After the intro, use W to approach, Space to open the pod, Right to pick the diamond and Space to store the scan. Wait for the camera to turn home. Walk to the computer and press Space again. M toggles sound. Test reloading at the open pod, after a scan and after the map connects. Prior comparison timings describe the older candidate.
+
 ## Reproduce the candidate
 
 From the repository root, verify the supplied candidate inputs and use the batch entry point:

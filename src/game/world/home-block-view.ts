@@ -8,6 +8,7 @@ import type { Scene } from '@babylonjs/core/scene';
 import { createKit, glowMaterial, softDotTexture, spriteMaterial } from './kit';
 import type { Group, Kit } from './kit';
 import { addScenery } from './scenery';
+import { furnishHome, addPoolDeck } from './home-details';
 import {
   BACKDROP_HOUSES, CARS, DOCK, DOCK_MAST, FENCES, FENCE_HEIGHT, GARAGE, GATE, HEDGES, HOME_BLOCK, HOME_FLOOR, HOUSES, LAMPS,
   PILINGS, POLES, ROOF_MASTS, ROOF_THICKNESS, SANDBAR, SHORE_X, TRAMPOLINE,
@@ -50,8 +51,7 @@ export function createHomeBlockView(scene: Scene, material: MaterialFactory, sur
     sand: material('block.sand', '#cdbd95', undefined, 1),
     stone: material('block.stone', '#7d8482', undefined, 0.95),
     gold: material('block.warm-wood', '#cbaa80', undefined, 0.62),
-    sofa: material('block.sofa', '#4e6771', undefined, 0.95),
-    rug: material('block.rug', '#7a4f52', undefined, 1),
+    sofa: textured('block.sofa', '#8f9692', 'fabric', 0.95),
     garage: material('block.garage-door', '#cfd3d2', undefined, 0.6, 0.2),
     rubber: material('block.rubber', '#15181c', undefined, 0.9),
     paint: material('block.road-paint', '#c9b56a', undefined, 0.8),
@@ -65,7 +65,6 @@ export function createHomeBlockView(scene: Scene, material: MaterialFactory, sur
     lamp: glowMaterial(scene, 'block.lamp', '#ffe2b0', 1.5, { fog: false }),
     cyan: glowMaterial(scene, 'block.cyan', '#63d9ff', 1.7),
     tail: glowMaterial(scene, 'block.tail-light', '#ff4a3a', 1.1),
-    screen: glowMaterial(scene, 'block.screen', '#8fe6ff', 0.85),
   };
   const pool = spriteMaterial(scene, 'block.light-pool', warmDot, 0.5, true);
   pool.zOffset = -2;
@@ -178,30 +177,20 @@ export function createHomeBlockView(scene: Scene, material: MaterialFactory, sur
   split(home.minX, -7.4, home.minZ - 0.1, home.maxZ + 0.1);
   split(-7.6, -0.4, 2.9, home.maxZ + 0.1);
   split(-7.6, -0.4, -3.1, -2.9);
-  split(-0.6, -0.4, -3.1, -1);
-  split(-0.6, -0.4, 1, 2.9);
+  // Sidelights are inset above the original solid sill. The original collision
+  // plane remains intact and the walkable opening is exactly two metres wide.
+  for (const [min, max] of [[-3.1, -1], [1, 2.9]]) {
+    kit.extent(-0.6, -0.4, 0, CUTAWAY_HEIGHT, min, max, homeWall, 'home-lower', 2);
+    kit.extent(-0.6, -0.4, 2.065, home.wall, min, max, homeWall, 'home-upper', 2);
+  }
   kit.extent(-0.64, -0.36, 2.42, home.wall, -1, 1, M.trim, 'home-upper', 2);
   for (const z of [-1.04, 1.04]) kit.extent(-0.66, -0.34, HOME_FLOOR, 2.44, z - 0.06, z + 0.06, M.trim, 'home-upper', 2);
   kit.extent(-7.5, -0.5, -0.3, HOME_FLOOR, -3, 3, M.floor, 'home-lower', 1.4, false);
   kit.extent(-0.78, -0.22, -0.3, HOME_FLOOR + 0.012, -0.95, 0.95, M.gold, 'home-lower', 2, false);
-  kit.extent(-5.6, -2.2, HOME_FLOOR, HOME_FLOOR + 0.012, -1.3, 0.3, M.rug, 'home-lower', 2, false);
   kit.extent(-7.5, -0.5, 2.5, 2.584, -3, 3, M.trim, 'home-upper', 2, false);
   roof(home, 'home-upper', roofs.home);
   // Furniture: collision matches `computer-desk` and `sofa` in the traversal data.
-  const F = HOME_FLOOR;
-  kit.box([2.6, 0.12, 1.1], [-4, F + 1.12, 1], M.gold, 'home-lower');
-  for (const x of [-5.1, -2.9]) kit.box([0.12, 1.06, 0.9], [x, F + 0.53, 1], M.dark, 'home-lower');
-  kit.box([1.7, 1.02, 0.1], [-4, F + 1.78, 1.36], M.dark, 'home-lower');
-  kit.box([0.16, 0.34, 0.16], [-4, F + 1.3, 1.34], M.dark, 'home-lower');
-  kit.box([1, 0.05, 0.34], [-4, F + 1.21, 0.72], M.dark, 'home-lower');
-  kit.box([2.8, 0.5, 1.1], [-4.6, F + 0.35, -1.8], M.sofa, 'home-lower');
-  kit.box([2.8, 0.75, 0.28], [-4.6, F + 0.67, -2.21], M.sofa, 'home-lower');
-  for (const x of [-5.89, -3.31]) kit.box([0.22, 0.42, 1.08], [x, F + 0.72, -1.8], M.sofa, 'home-lower');
-  for (const x of [-5.2, -4.05]) kit.box([0.86, 0.14, 0.72], [x, F + 0.66, -1.72], M.trim, 'home-lower');
-  kit.box([0.05, 1.7, 0.05], [-7.05, F + 0.85, 2.5], M.dark, 'home-lower', 2, false);
-  kit.box([0.34, 0.28, 0.34], [-7.05, F + 1.8, 2.5], G.lamp, 'home-lower', 2, false);
-  kit.box([0.5, 0.9, 0.5], [-7, F + 0.45, -2.5], M.gold, 'home-lower');
-  kit.sphere([0.9, 1.1, 0.9], [-7, F + 1.4, -2.5], material('block.houseplant', '#4d7350', undefined, 1), 'home-lower', 6);
+  const living = furnishHome(scene, kit, material, M.sofa, G.lamp);
   // Windows and doors on the exterior faces.
   for (const x of [-6, -3.9, -1.9]) windowOn('home-upper', 'z', -3.1, x, 1.6, 1.4, 1.2, -1, G.windowWarm);
   for (const x of [-15.2, -12, -9]) windowOn('home-upper', 'z', -3.1, x, 1.6, 1.3, 1.15, -1, x === -12 ? G.windowCool : M.glass);
@@ -220,6 +209,10 @@ export function createHomeBlockView(scene: Scene, material: MaterialFactory, sur
   for (let index = 0; index < 5; index++) kit.box([0.62, 0.05, 0.9], [1.3 + index * 1.2, 0.012, -2.75], M.stone, 'world', 2, false);
   for (let index = 0; index < 5; index++) kit.box([0.9, 0.05, 0.62], [5.4 + index * 0.92, 0.012, 0.4 + (index % 2) * 0.12], M.stone, 'world', 2, false);
   for (const fence of FENCES) {
+    if (fence.id === 'yard-south') {
+      addPoolDeck(scene, kit, material, fence, FENCE_HEIGHT);
+      continue;
+    }
     const alongX = fence.maxX - fence.minX > fence.maxZ - fence.minZ;
     const cx = (fence.minX + fence.maxX) / 2;
     const cz = (fence.minZ + fence.maxZ) / 2;
@@ -232,6 +225,20 @@ export function createHomeBlockView(scene: Scene, material: MaterialFactory, sur
       kit.box([0.13, FENCE_HEIGHT, 0.13], [px, FENCE_HEIGHT / 2, pz], M.trim, 'world', 2, false);
     }
   }
+  // Fixed warm patio lights give the family and pod a cool/warm silhouette.
+  // Two cable swags and the bulbs share existing dark and emissive batches.
+  for (const start of [0.12, 4.91]) {
+    const cable = (t: number) => new Vector3(start + t * 4.79, 1.87 - 0.27 * Math.sin(t * Math.PI), 5.13);
+    kit.box([0.064, 0.56, 0.064], [start, 1.624, 5.13], M.dark, 'world', 2, false);
+    const path = Array.from({ length: 13 }, (_, i) => cable(i / 12));
+    kit.add(MeshBuilder.CreateTube('home.festoon', { path, radius: 0.013, tessellation: 4 }, scene), M.dark, 'world', false);
+    for (let i = 0; i < 6; i++) {
+      const p = cable((i + 0.5) / 6);
+      kit.cylinder(0.062, 0.027, 0.046, [p.x, p.y - 0.028, p.z], M.dark, 'world', 6, false);
+      kit.sphere([0.082, 0.104, 0.082], [p.x, p.y - 0.096, p.z], G.lamp, 'world', 3, false);
+    }
+  }
+  kit.box([0.064, 0.56, 0.064], [9.70, 1.624, 5.13], M.dark, 'world', 2, false);
   for (const z of [GATE.minZ - 0.08, GATE.maxZ + 0.08]) {
     kit.box([0.2, 1.75, 0.2], [GATE.x, 0.875, z], M.trim, 'world');
     kit.box([0.16, 0.16, 0.16], [GATE.x, 1.84, z], G.lamp, 'world', 2, false);
@@ -365,8 +372,6 @@ export function createHomeBlockView(scene: Scene, material: MaterialFactory, sur
   padGlow.position.set(tx, TRAMPOLINE.top - 0.02, tz);
   padGlow.material = glowMaterial(scene, 'block.pad-glow', '#7dffd0', 1.1);
   padGlow.isPickable = false;
-  const screen = MeshBuilder.CreateBox('computer.signal-screen', { width: 1.5, height: 0.84, depth: 0.03 }, scene);
-  screen.position.set(-4, F + 1.78, 1.3); screen.material = G.screen; screen.isPickable = false;
   const water = MeshBuilder.CreateGround('block.water', { width: 170, height: 230 }, scene);
   water.position.set(SHORE_X + 85, HOME_BLOCK.water[0].surface, 0);
   const waterMaterial = material('block.water', '#061a28', undefined, 0.16, 0.1);
@@ -387,7 +392,9 @@ export function createHomeBlockView(scene: Scene, material: MaterialFactory, sur
   };
   applyCutaway();
   return {
-    screen,
+    screen: living.screen,
+    setSignalActive: living.setSignalActive,
+    setMapActive: living.setMapActive,
     get cutaway() { return cutaway; },
     setCutaway(value: boolean) { if (value !== cutaway) { cutaway = value; applyCutaway(); } },
     pulseTrampoline() { pulse = 1; },
@@ -396,10 +403,11 @@ export function createHomeBlockView(scene: Scene, material: MaterialFactory, sur
       const dip = reducedMotion ? 0 : Math.sin(pulse * Math.PI) * 0.22;
       mat.position.y = TRAMPOLINE.top - 0.02 - dip;
       padGlow.scaling.setAll(1 + (reducedMotion ? 0 : pulse * 0.12 + Math.sin(elapsed * 2.2) * 0.012));
+      living.update(cutaway, elapsed, reducedMotion);
       scenery.update(dt, elapsed, reducedMotion);
     },
     counts: () => ({ merged: merged.world.length + merged['home-lower'].length + merged['home-upper'].length, casters: casters.length }),
-    dispose() { warmDot.dispose(); moonDot.dispose(); scenery.dispose(); },
+    dispose() { living.dispose(); warmDot.dispose(); moonDot.dispose(); scenery.dispose(); },
   };
 }
 export type HomeBlockView = ReturnType<typeof createHomeBlockView>;

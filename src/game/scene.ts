@@ -30,10 +30,15 @@ import { MAX_FRAME_SECONDS, TRAVERSAL_STEP, TUNING } from './traversal/tuning';
 import { supportAt } from './traversal/world';
 import { createHomeBlockView } from './world/home-block-view';
 import { MOON_DIRECTION } from './world/scenery';
+import { loadContactCompanion } from './contact-companion';
 import { createHeroAvatar } from './hero/hero-avatar';
 import { loadPersonAvatar } from './hero/person-avatar';
 import type { PersonAvatar } from './hero/person-avatar';
 import { createHeroEffects } from './hero/hero-effects';
+import { createDragonSignal } from './visual/dragon-signal';
+import { createFirstContactAudio } from './first-contact-audio';
+import { atPod, desk, isWalkLeg, reachedLandmark, startOfLeg, stepContactWalk } from './contact-walk';
+import type { WalkLeg } from './contact-walk';
 import { createHeroAudio } from './hero/hero-audio';
 
 export interface NavigationInput { forward: number; right: number; jump?: boolean; power?: boolean }
@@ -71,7 +76,8 @@ export function createFirstContact(canvas: HTMLCanvasElement) {
   const scene = new Scene(engine);
   scene.clearColor = new Color4(0.012, 0.03, 0.058, 1);
   const camera = new ArcRotateCamera('first-contact.camera', -Math.PI / 2.6, 1.05, 12, new Vector3(0, 1, 0), scene);
-  camera.lowerRadiusLimit = 5;
+  camera.lowerRadiusLimit = 1.6;
+  camera.minZ = .045;
   camera.upperRadiusLimit = 20;
   camera.lowerBetaLimit = 0.35;
   camera.upperBetaLimit = 1.45;
@@ -125,7 +131,7 @@ export function createFirstContact(canvas: HTMLCanvasElement) {
   aimShadows(0, 0);
   const material = presentation.material;
   const block = createHomeBlockView(scene, material, presentation.surface, shadows);
-  const screen = block.screen;
+  const contact = createFirstContactAudio();
   const armor = material('pod.armor', '#788c9c', undefined, 0.38, 0.72);
   armor.emissiveColor = new Color3(0.025, 0.045, 0.065);
   const dark = material('pod.joints', '#19232d', undefined, 0.52, 0.4);
@@ -161,15 +167,7 @@ export function createFirstContact(canvas: HTMLCanvasElement) {
     panel.position.x += Math.sin(panel.rotation.y) * 1.2;
     panel.position.z += Math.cos(panel.rotation.y) * 1.2;
   }
-  const projection = MeshBuilder.CreateLines('core.stored-dragon-design', { points: [
-    new Vector3(1.4, 2.4, 0), new Vector3(2, 2.8, 0), new Vector3(2.4, 2.6, 0),
-    new Vector3(2.8, 3.1, 0), new Vector3(3, 3.5, 0), new Vector3(3.3, 3.3, 0),
-    new Vector3(2.8, 3.1, 0), new Vector3(2.4, 2.6, 0), new Vector3(1.4, 3.2, -0.8),
-    new Vector3(1.8, 2.6, -0.4), new Vector3(2.4, 2.6, 0), new Vector3(3.2, 3.2, 0.8),
-    new Vector3(2.9, 2.6, 0.4),
-  ] }, scene);
-  projection.color = new Color3(0.3, 0.9, 1);
-  projection.position.x = 1;
+  const projection = createDragonSignal(scene);
   const markers = [0, 1, 2].map(index => {
     const mesh = MeshBuilder.CreateBox(`scan.target.${index}`, { size: index === 1 ? 0.2 : 0.12 }, scene);
     mesh.position.set(2.8 + index * 0.7, 0.9, -0.9);
@@ -207,6 +205,22 @@ export function createFirstContact(canvas: HTMLCanvasElement) {
   let previousHero = hero;
   let accumulator = 0;
   let navigationEnabled = false;
+  let walking: WalkLeg | null = null;
+  let onArrival: ((leg: WalkLeg) => void) | undefined;
+  let storyInitialized = false;
+  let phaseTime = 0;
+  let impactPending = false;
+  let reachTime = 0;
+  const landingMarks = scene.meshes.filter(m => m.name === 'arrival.landing-mark' || m.name === 'arrival.batched-stones');
+  const podPieces = [pod, ring, beacon, ...fallbackPanels];
+  let podVisible = true;
+  function showPod(visible: boolean) {
+    if (visible === podVisible) return;
+    podVisible = visible;
+    landingMarks.forEach(m => m.setEnabled(visible));
+    if (podAsset) podAsset.root.setEnabled(visible);
+    else podPieces.forEach(m => m.setEnabled(visible));
+  }
   let navigationInput: Required<NavigationInput> = { forward: 0, right: 0, jump: false, power: false };
   // A press that begins and ends between two rendered frames must still reach the fixed-step hero.
   let pendingJump = false;
@@ -229,6 +243,7 @@ export function createFirstContact(canvas: HTMLCanvasElement) {
   void loadPodAsset(scene).then(asset => {
     podAsset = asset;
     asset.root.position.set(3.5, 0.01, 0);
+    asset.root.setEnabled(podVisible);
     asset.container.meshes.forEach(mesh => shadows.addShadowCaster(mesh));
     presentation.includeInGlow(asset.container.meshes);
     pod.setEnabled(false);
@@ -262,7 +277,8 @@ export function createFirstContact(canvas: HTMLCanvasElement) {
       savedStoryCamera = undefined;
     }
     camera.inertialAlphaOffset = camera.inertialBetaOffset = camera.inertialRadiusOffset = 0;
-    if (navigationEnabled) { camera.detachControl(); scene.activeCamera = follow.camera; }
+    frameStory();
+    if (navigationEnabled || walking) { camera.detachControl(); scene.activeCamera = follow.camera; }
     else scene.activeCamera = camera;
     navigationInput = { forward: 0, right: 0, jump: false, power: false };
     performanceMonitor.reset();
@@ -298,11 +314,18 @@ export function createFirstContact(canvas: HTMLCanvasElement) {
     accumulator = 0;
     pendingJump = false;
     candidateId = null;
-    block.setCutaway(navigationEnabled ? heroIndoors() && hero.x < -0.5 : block.cutaway);
+    block.setCutaway(walking ? false : navigationEnabled ? heroIndoors() && hero.x < -0.5 : block.cutaway);
     follow.recenter(hero);
     follow.update(subject(), 0, reducedMotion, true);
     avatar.update({ ...subject(), anchor: null }, 0, reducedMotion, true);
   };
+  // A companion never owns progress, blocks the doorway or gates the playable hero.
+  let companion: Awaited<ReturnType<typeof loadContactCompanion>> | undefined;
+  void loadContactCompanion(scene).then(actor => {
+    companion = actor;
+    actor.meshes.forEach(mesh => shadows.addShadowCaster(mesh));
+    presentation.includeInGlow(actor.meshes);
+  }).catch(error => { if (!scene.isDisposed) console.warn('Companion unavailable', error); });
   canvas.dataset.heroModel = 'loading';
   void loadPersonAvatar(scene).then(loaded => {
     person = loaded;
@@ -312,7 +335,7 @@ export function createFirstContact(canvas: HTMLCanvasElement) {
     // Non-emissive meshes join the glow pass only to hide halos behind the body.
     presentation.includeInGlow(loaded.meshes);
     avatar = loaded;
-    loaded.setEnabled(navigationEnabled);
+    loaded.setEnabled(!visualShot);
     loaded.update({ ...subject(), anchor: null }, 0, reducedMotion, true);
     canvas.dataset.heroModel = 'person';
   }).catch(error => {
@@ -330,13 +353,13 @@ export function createFirstContact(canvas: HTMLCanvasElement) {
     };
   };
   const pointerDown = (event: PointerEvent) => {
-    if (!navigationEnabled || visualShot || paused || event.button !== 0) return;
+    if (!(navigationEnabled || walking) || visualShot || paused || event.button !== 0) return;
     drag = { id: event.pointerId, x: event.clientX, y: event.clientY };
     canvas.setPointerCapture(event.pointerId);
     canvas.focus({ preventScroll: true });
   };
   const pointerMove = (event: PointerEvent) => {
-    if (!drag || drag.id !== event.pointerId || !navigationEnabled || visualShot || paused) return;
+    if (!drag || drag.id !== event.pointerId || !(navigationEnabled || walking) || visualShot || paused) return;
     follow.rotate((event.clientX - drag.x) * 0.007, (event.clientY - drag.y) * 0.005);
     drag.x = event.clientX;
     drag.y = event.clientY;
@@ -356,12 +379,58 @@ export function createFirstContact(canvas: HTMLCanvasElement) {
   canvas.addEventListener('pointerup', pointerUp);
   canvas.addEventListener('pointercancel', pointerUp);
   canvas.addEventListener('lostpointercapture', pointerUp);
+  function startWalk(leg: WalkLeg) {
+    walking = leg;
+    camera.detachControl();
+    scene.activeCamera = follow.camera;
+    follow.setApproach(true);
+    placeHero(startOfLeg(leg));
+    avatar.setEnabled(true);
+  }
+  function stopWalk() {
+    if (walking) follow.setApproach(false);
+    walking = null;
+    moving = false;
+    navigationInput = { forward: 0, right: 0, jump: false, power: false };
+    cancelDrag();
+  }
+  function updateWalk(leg: WalkLeg, dt: number) {
+    const oldX = hero.x, oldZ = hero.z;
+    accumulator += dt;
+    while (accumulator >= TRAVERSAL_STEP) {
+      previousHero = hero;
+      hero = stepContactWalk(hero, follow.yaw, navigationInput.forward, navigationInput.right);
+      accumulator -= TRAVERSAL_STEP;
+      if (reachedLandmark(leg, hero)) {
+        // Emit only once. The state machine owns this transition, not the camera.
+        stopWalk();
+        onArrival?.(leg);
+        return;
+      }
+    }
+    moving = Math.hypot(hero.vx, hero.vz) > .05;
+    const frame = subject();
+    block.setCutaway(false);
+    follow.update(frame, dt, reducedMotion);
+    avatar.setEnabled(!follow.insideAvatar);
+    avatar.update({ ...frame, anchor: null, focus: leg === 'signal'
+      ? { x: 3.5, y: 1.1, z: 0 } : { x: -4, y: 1.65, z: 1.2 } }, dt, reducedMotion);
+    contact.step(dt, Math.hypot(hero.x - oldX, hero.z - oldZ), heroIndoors() || (hero.x >= -.5 && hero.x < 2.7 && Math.abs(hero.z) < 1.5));
+    aimShadows(frame.x, frame.z);
+  }
   scene.onBeforeRenderObservable.add(() => {
     const delta = Math.min(engine.getDeltaTime(), MAX_FRAME_SECONDS * 1000);
     const dt = delta / 1000;
     elapsed += dt;
     const still = reducedMotion || visualShot !== null;
-    if (navigationEnabled && !visualShot) {
+    if (!visualShot && !navigationEnabled) {
+      phaseTime += dt;
+      if (impactPending && phaseTime >= .48) { contact.cue('impact'); impactPending = false; }
+      if (!walking && state.phase === 'signal' && phaseTime >= .66) startWalk('signal');
+    }
+    if (walking && !visualShot) {
+      updateWalk(walking, dt);
+    } else if (navigationEnabled && !visualShot) {
       accumulator += dt;
       let events = 0;
       const before = exploration;
@@ -406,6 +475,7 @@ export function createFirstContact(canvas: HTMLCanvasElement) {
       const anchor = hero.tetherId ? HOME_BLOCK.anchors.find(candidate => candidate.id === hero.tetherId) ?? null : null;
       avatar.update({ ...view, anchor }, dt, reducedMotion);
       follow.update(view, dt, reducedMotion);
+      avatar.setEnabled(!follow.insideAvatar);
       effects.update({ ...view, anchor, hand: avatar.handPosition(), candidateId,
         floor: supportAt(HOME_BLOCK, view.x, view.z, view.y + 0.05, 0).height, collected: exploration.collected }, dt, reducedMotion);
       audio.update(hero, events, dt);
@@ -422,22 +492,37 @@ export function createFirstContact(canvas: HTMLCanvasElement) {
       practiceRoot.rotation.y = reducedMotion ? 0 : elapsed * 0.7;
       practiceCore.position.y = reducedMotion ? 1.02 : 1.02 + Math.sin(elapsed * 2) * 0.06;
     } else {
+      avatar.setEnabled(!visualShot);
+      if (!visualShot) {
+        const homeView = state.phase === 'living-room' || state.phase === 'signal' || state.phase === 'map';
+        const focus = homeView ? { x: -4, y: 1.65, z: 1.2 } : { x: 3.5, y: state.flags.coreAwake ? 2.72 : 1.35, z: 0 };
+        const interaction = still ? 0 : Math.sin(Math.PI * Math.min(1, (elapsed - reachTime) / .94));
+        avatar.update({ ...subject(), anchor: null, focus, interaction: reachTime ? interaction : 0 }, dt, reducedMotion);
+      }
       // Story and review cameras look into the living room through the section cut.
       const position = camera.position;
       const inside = position.x > home.minX - 1.5 && position.x < home.maxX + 1.5 && position.z > home.minZ - 1.5 && position.z < home.maxZ + 1.5 && position.y < home.ridge + 1;
       block.setCutaway(camera.target.x < -0.5 || inside);
       aimShadows(camera.target.x, camera.target.z);
     }
+    companion?.update(state.phase, walking, hero, dt, reducedMotion, navigationEnabled || !!visualShot);
     block.update(dt, elapsed, still);
     ring.rotation.y = still ? 0 : elapsed * 0.35;
-    glow.intensity = 8 + (still ? 0 : Math.sin(elapsed * 2) * 0.35);
-    screen.scaling.x = (navigationEnabled ? elapsed < computerSignalUntil : state.phase === 'signal') && !still ? 1 + Math.sin(elapsed * 7) * 0.035 : 1;
+    const arrival = !navigationEnabled && !visualShot && state.phase === 'signal';
+    showPod(navigationEnabled || !!visualShot || (state.phase !== 'living-room' && !impactPending));
+    const afterglow = !still && arrival && phaseTime >= .48 ? Math.exp(-3.8 * (phaseTime - .48)) : 0;
+    glow.intensity = podVisible ? 8 + afterglow * 65 + (still ? 0 : Math.sin(elapsed * 2) * .35) : 0;
+    warm.intensity = 20 - 14 * afterglow;
+    block.setMapActive(!navigationEnabled && state.flags.mapRevealed);
+    block.setSignalActive(navigationEnabled ? elapsed < computerSignalUntil : state.phase === 'signal' || state.phase === 'archive');
+    const nearPod = Math.hypot(hero.x - 3.5, hero.z) < 2.6;
+    contact.update(heroIndoors(), nearPod && !visualShot);
     markers.forEach((marker, index) => {
       marker.isVisible = !navigationEnabled && state.phase === 'scan';
       marker.scaling.setAll(index === selected ? 1.7 + (still ? 0 : Math.sin(elapsed * 3) * 0.1) : 1);
     });
-    projection.isVisible = !navigationEnabled && ['scan', 'archive', 'map'].includes(state.phase);
-    projection.alpha = still ? 0.8 : 0.7 + Math.sin(elapsed * 3) * 0.12;
+    projection.update(dt, navigationEnabled ? navigationPodOpen : state.flags.coreAwake,
+      !navigationEnabled && state.flags.archiveCardSymbol, still, selected);
     frames++;
     frameTimes.push(engine.getDeltaTime());
     if (frameTimes.length > 120) frameTimes.shift();
@@ -449,26 +534,57 @@ export function createFirstContact(canvas: HTMLCanvasElement) {
   });
   scene.onAfterRenderObservable.addOnce(() => { rendered = true; canvas.dataset.rendered = 'true'; });
   engine.runRenderLoop(() => { if (!paused) scene.render(); });
-  const resize = () => { quality.resize(); engine.resize(); performanceMonitor.reset(); };
+  // The static shots use a vertical FOV. Widen the lens on a tall screen so
+  // both people and the object they are looking at stay within the frame.
+  function frameStory() {
+    if (navigationEnabled || visualShot) return;
+    const atHome = ['living-room', 'signal', 'map'].includes(state.phase);
+    const aspect = canvas.clientWidth / Math.max(1, canvas.clientHeight);
+    const widen = Math.max(1, Math.min(2.36, 1.14 / Math.max(aspect, .4)));
+    camera.fov = 2 * Math.atan(Math.tan((atHome ? .98 : .88) / 2) * widen);
+  }
+  const resize = () => { quality.resize(); engine.resize(); frameStory(); performanceMonitor.reset(); };
   window.addEventListener('resize', resize);
   return {
-    setStoryState(value: GameState, target = 0) {
-      const changedPhase = value.phase !== state.phase;
-      if (changedPhase) clearVisualShot();
+    onStoryArrival(listener: (leg: WalkLeg) => void) { onArrival = listener; },
+    setStoryState(value: GameState, target = 0, fromAction = false) {
+      const changed = !storyInitialized || value.phase !== state.phase;
       state = value;
       selected = target;
-      const atHome = ['living-room', 'signal'].includes(state.phase);
-      cameraAnchor = atHome ? new Vector3(-3.3, 1.1, 0) : new Vector3(3.5, 1.1, 0);
-      if (changedPhase) cameraPan.setAll(0);
-      if (!visualShot) {
-        camera.setTarget(cameraAnchor.add(cameraPan));
-        camera.radius = atHome ? 11 : 7;
-        if (changedPhase) { camera.alpha = -Math.PI / 2.6; camera.beta = 1.05; }
+      if (!changed || navigationEnabled) return;
+      storyInitialized = true;
+      clearVisualShot();
+      stopWalk();
+      phaseTime = 0;
+      if (impactPending && fromAction) contact.cue('impact');
+      impactPending = fromAction && state.phase === 'signal';
+      reachTime = fromAction && ['signal', 'suits', 'archive', 'map'].includes(state.phase) ? elapsed : 0;
+      if (fromAction) {
+        if (state.phase === 'signal') contact.cue('signal');
+        else if (state.phase === 'suits') contact.cue('open');
+        else if (state.phase === 'archive' || state.phase === 'map') contact.cue('scan');
       }
-      if (!navigationEnabled) podAsset?.setOpen(!['living-room', 'signal', 'backyard'].includes(state.phase));
+      const atHome = ['living-room', 'signal', 'map'].includes(state.phase);
+      const reveal = ['scan', 'archive', 'suits'].includes(state.phase);
+      avatar.setEnabled(true);
+      placeHero(atHome ? desk : atPod);
+      scene.activeCamera = camera;
+      camera.attachControl(canvas, true);
+      cameraPan.setAll(0);
+      camera.inertialAlphaOffset = camera.inertialBetaOffset = camera.inertialRadiusOffset = 0;
+      cameraAnchor = atHome ? new Vector3(-3.62, 1.35, .39) : new Vector3(3.12, reveal ? 1.83 : 1.13, 0);
+      camera.setTarget(cameraAnchor);
+      frameStory();
+      camera.radius = atHome ? 3.37 : reveal ? 5.3 : 4.3;
+      camera.alpha = atHome ? -2.67 : -1.87;
+      camera.beta = atHome ? 1.40 : reveal ? 1.47 : 1.33;
+      podAsset?.setOpen(reveal || state.phase === 'map', fromAction && state.phase === 'suits' && !reducedMotion);
     },
     setNavigationEnabled(value: boolean) {
       clearVisualShot();
+      stopWalk();
+      storyInitialized = false;
+      impactPending = false;
       navigationEnabled = value;
       navigationInput = { forward: 0, right: 0, jump: false, power: false };
       moving = false;
@@ -497,22 +613,24 @@ export function createFirstContact(canvas: HTMLCanvasElement) {
       emitNavigation();
     },
     setNavigationInput(value: NavigationInput) {
-      navigationInput = navigationEnabled && !visualShot && !paused
+      if (!navigationEnabled && !walking && !paused && !visualShot && isWalkLeg(state.phase) &&
+        Math.hypot(value.forward, value.right) > .05) startWalk(state.phase);
+      navigationInput = (navigationEnabled || !!walking) && !visualShot && !paused
         ? { forward: value.forward, right: value.right, jump: value.jump === true, power: value.power === true }
         : { forward: 0, right: 0, jump: false, power: false };
     },
     /** Latch one jump press so a quick tap or a slow frame can never swallow it. */
     pressNavigationJump() { if (navigationEnabled && !visualShot && !paused) pendingJump = true; },
-    rotateNavigationCamera(deltaYaw: number, deltaPitch = 0) { if (navigationEnabled && !visualShot && !paused) follow.rotate(deltaYaw, deltaPitch); },
-    recenterNavigationCamera() { if (navigationEnabled) follow.recenter(hero); },
+    rotateNavigationCamera(deltaYaw: number, deltaPitch = 0) { if ((navigationEnabled || walking) && !visualShot && !paused) follow.rotate(deltaYaw, deltaPitch); },
+    recenterNavigationCamera() { if (navigationEnabled || walking) follow.recenter(hero); },
     /** The interaction a context key would perform now, or null when the key should jump instead. */
     navigationTarget: currentTarget,
     interactNavigation() {
       const target = currentTarget();
       const result = interact(exploration, navigationEnabled && !visualShot && !paused ? target?.id ?? '' : '');
       exploration = result.state;
-      if (result.status === 'success' && target?.id === 'pod') { navigationPodOpen = true; podAsset?.setOpen(true); }
-      if (result.status === 'success' && target?.id === 'computer') computerSignalUntil = elapsed + 4;
+      if (result.status === 'success' && target?.id === 'pod') { if (!navigationPodOpen) contact.cue('open'); navigationPodOpen = true; podAsset?.setOpen(true, !reducedMotion); }
+      if (result.status === 'success' && target?.id === 'computer') { computerSignalUntil = elapsed + 4; contact.cue('signal'); }
       refreshNavigationProps();
       emitNavigation();
       return { ...result, state: copyExplorationState(result.state) };
@@ -529,7 +647,7 @@ export function createFirstContact(canvas: HTMLCanvasElement) {
       placeHero(pose);
       if (cameraYaw !== undefined) { follow.rotate(cameraYaw - follow.yaw, cameraPitch); follow.update(subject(), 0, reducedMotion, true); }
     },
-    setSoundEnabled(value: boolean) { soundEnabled = value; audio.setEnabled(value && navigationEnabled); },
+    setSoundEnabled(value: boolean) { soundEnabled = value; audio.setEnabled(value && navigationEnabled); contact.setEnabled(value); },
     setVisualQuality(value: VisualQuality) {
       if (!isVisualQuality(value)) return;
       const profile = quality.setQuality(value);
@@ -566,7 +684,7 @@ export function createFirstContact(canvas: HTMLCanvasElement) {
     setPaused(value: boolean) {
       paused = value;
       performanceMonitor.setPaused(value);
-      audio.setPaused(value);
+      audio.setPaused(value); contact.setPaused(value);
       if (value) {
         navigationInput = { forward: 0, right: 0, jump: false, power: false };
         pendingJump = false;
@@ -584,11 +702,11 @@ export function createFirstContact(canvas: HTMLCanvasElement) {
       if (key === 'ArrowDown') camera.beta = Math.min(1.45, camera.beta + 0.08);
     },
     controlCamera(input: CameraInput, deltaSeconds: number) {
-      if (paused || navigationEnabled || visualShot || !Number.isFinite(deltaSeconds) || deltaSeconds <= 0) return;
+      if (paused || walking || navigationEnabled || visualShot || !Number.isFinite(deltaSeconds) || deltaSeconds <= 0) return;
       const dt = Math.min(deltaSeconds, 0.05);
       camera.alpha += input.lookX * 1.8 * dt;
       camera.beta = Math.max(0.35, Math.min(1.45, camera.beta + input.lookY * 1.25 * dt));
-      camera.radius = Math.max(5, Math.min(20, camera.radius - input.zoom * 5 * dt));
+      camera.radius = Math.max(1.6, Math.min(20, camera.radius - input.zoom * 5 * dt));
       if (input.panX || input.panY) {
         const rightAngle = camera.alpha + Math.PI / 2, speed = 3 * dt;
         cameraPan.x += (Math.cos(rightAngle) * input.panX + Math.cos(camera.alpha) * input.panY) * speed;
@@ -608,8 +726,8 @@ export function createFirstContact(canvas: HTMLCanvasElement) {
       visual: { ...presentation.snapshot(), ...quality.snapshot(), shot: visualShot, ready: visualReadyFrames >= 3,
         camera: { alpha: camera.alpha, beta: camera.beta, radius: camera.radius, target: camera.target.asArray() } },
       performance: performanceMonitor.snapshot(quality.profile.targetFrameMs),
-      navigation: getNavigationSnapshot(),
-      world: { ...block.counts(), effects: effects.snapshot(), audio: audio.snapshot(), avatar: avatar.snapshot() },
+      walking, navigation: getNavigationSnapshot(),
+      world: { ...block.counts(), companion: companion?.snapshot(), contactAudio: contact.snapshot(), effects: effects.snapshot(), audio: audio.snapshot(), avatar: avatar.snapshot() },
       camera: { alpha: camera.alpha, beta: camera.beta, radius: camera.radius,
         target: { x: camera.target.x, y: camera.target.y, z: camera.target.z } },
     }),
@@ -621,7 +739,8 @@ export function createFirstContact(canvas: HTMLCanvasElement) {
       canvas.removeEventListener('pointercancel', pointerUp);
       canvas.removeEventListener('lostpointercapture', pointerUp);
       navigationListener = undefined;
-      audio.dispose(); effects.dispose(); block.dispose();
+      companion?.dispose();
+      contact.dispose(); audio.dispose(); effects.dispose(); block.dispose();
       performanceMonitor.dispose(); presentation.dispose();
       podAsset?.dispose(); scene.dispose(); engine.dispose();
     },

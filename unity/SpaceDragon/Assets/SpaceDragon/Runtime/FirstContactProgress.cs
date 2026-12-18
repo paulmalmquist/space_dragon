@@ -11,6 +11,9 @@ namespace SpaceDragon.FirstContact
         public int schemaVersion = 1;
         public bool podOpened;
         public int podRewardCount;
+        // Additive v1 fields. Previously opened pods resume with the scan still available.
+        public bool scanStored;
+        public bool mapOnline;
         public bool hasPosition;
         public float playerX;
         public float playerY;
@@ -24,6 +27,8 @@ namespace SpaceDragon.FirstContact
         public ContactPhase Phase { get; private set; } = ContactPhase.Reveal;
         public bool Paused { get; private set; }
         public bool PodOpened { get; private set; }
+        public bool ScanStored { get; private set; }
+        public bool MapOnline { get; private set; }
         public int PodRewardCount => PodOpened ? 1 : 0;
         public float RevealSeconds { get; private set; }
         public float RevealFraction => Math.Min(1f, RevealSeconds / RevealDurationSeconds);
@@ -32,6 +37,7 @@ namespace SpaceDragon.FirstContact
         {
             if (checkpoint == null || checkpoint.schemaVersion != 1) return false;
             if (checkpoint.podRewardCount != (checkpoint.podOpened ? 1 : 0)) return false;
+            if ((checkpoint.scanStored && !checkpoint.podOpened) || (checkpoint.mapOnline && !checkpoint.scanStored)) return false;
             return !checkpoint.hasPosition ||
                 (Finite(checkpoint.playerX) && Finite(checkpoint.playerY) && Finite(checkpoint.playerZ) &&
                  Math.Abs(checkpoint.playerX) <= 30 && Math.Abs(checkpoint.playerZ) <= 30 &&
@@ -43,13 +49,15 @@ namespace SpaceDragon.FirstContact
         public static FirstContactProgress Restore(FirstContactCheckpoint checkpoint)
         {
             if (!IsValidCheckpoint(checkpoint)) throw new ArgumentException("Invalid candidate checkpoint.", nameof(checkpoint));
-            return new FirstContactProgress { PodOpened = checkpoint.podOpened };
+            return new FirstContactProgress { PodOpened = checkpoint.podOpened, ScanStored = checkpoint.scanStored, MapOnline = checkpoint.mapOnline };
         }
 
         public FirstContactCheckpoint CreateCheckpoint() => new FirstContactCheckpoint
         {
             podOpened = PodOpened,
-            podRewardCount = PodRewardCount
+            podRewardCount = PodRewardCount,
+            scanStored = ScanStored,
+            mapOnline = MapOnline
         };
 
         public void SetPaused(bool paused) => Paused = paused;
@@ -72,6 +80,20 @@ namespace SpaceDragon.FirstContact
         {
             RevealSeconds = 0;
             Phase = ContactPhase.Reveal;
+        }
+
+        public bool TryStoreScan(bool inReach, int panel)
+        {
+            if (Paused || Phase != ContactPhase.Play || !PodOpened || ScanStored || !inReach || panel != 1) return false;
+            ScanStored = true;
+            return true;
+        }
+
+        public bool TryLinkMap(bool atDesk)
+        {
+            if (Paused || Phase != ContactPhase.Play || !ScanStored || MapOnline || !atDesk) return false;
+            MapOnline = true;
+            return true;
         }
 
         public PodInteractionResult TryOpenPod(bool inReach)

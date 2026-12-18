@@ -9,7 +9,8 @@
 | Work | Next move | What to bring back |
 | --- | --- | --- |
 | Story · Paul | Describe the family’s first ordinary evening on Viera. Pick a sound, line or ritual we can plant in the living room on Earth. | A paragraph or voice memo is enough to start the full outline. |
-| Playability · team | Run the existing Unity scenes on Windows. Compare Luke’s movement with the [Relay Run draft](https://github.com/paulmalmquist/space_dragon/pull/38). | One uncut controller recording, performance measurements and the first three things that broke the illusion. |
+| Review environments · team | [Clean up and sync the review builds](REVIEW_ENVIRONMENTS.md#cleanup-and-sync-checklist) before comparing them. | One current launch path per build, each showing its revision, scene, save scope and last verification. Preserve rollback copies. |
+| Playability · team | [Play the opening minute](docs/reports/2026-12-18-first-contact.md). Regenerate First Contact on Windows. Compare Luke’s movement with the [Relay Run draft](https://github.com/paulmalmquist/space_dragon/pull/38). | One uncut controller recording, performance measurements and the first three things that broke the illusion. |
 | Campaign · team | Connect one trip from the map to a component and back. Repeat with a different pair of powers. | A fresh save that survives both installations and resumes at the next objective. |
 | Environment · team | Compare the existing home study with the [walkthrough cues](docs/REFERENCE_HOME_VIDEO.md). | Three [layout views](ASSET_CHECKLIST.md#first-review-to-prepare) from the computer, patio door and yard. |
 
@@ -17,7 +18,9 @@
 
 ## While Paul writes
 
-**Proposed next review · [SD-001](ideas/INBOX.md#work-while-the-story-is-being-written).** Start these three efforts together. Use the same character height, camera and door clearance for the room and the movement tests. Temporary dialogue and a single musical note are enough.
+**Now playable in the browser · [SD-102](ideas/INBOX.md#play-the-first-minute-while-paul-writes).** The player can walk from the desk to the pod and take the stored scan back. The [build and checks](docs/reports/2026-12-18-first-contact.md) cover the room, family, camera, dragon, save and sound. The next test is whether a child can find the pod and get home without a spoken direction. Repeat the trip in the regenerated Unity candidate.
+
+The [parallel work proposed under SD-001](ideas/INBOX.md#work-while-the-story-is-being-written) continues beyond the opening.
 
 | Work | First pass | What to show |
 | --- | --- | --- |
@@ -35,8 +38,8 @@
 
 This is the **player’s order** for the proposed first connected session. The time is a pacing target.
 
-- [ ] Begin at the living-room computer. Let the player notice the broken transmission.
-- [ ] Follow the crash into the backyard. Discover the equipment, meet the suits and use Lyla’s scan to open the town map.
+- [x] [Browser opening](docs/reports/2026-12-18-first-contact.md) · Begin at the living-room computer. Let the player notice the broken transmission.
+- [x] [Browser opening](docs/reports/2026-12-18-first-contact.md) · Follow the crash into the backyard. Discover the equipment, meet the suits and use Lyla’s scan to open the town map.
 - [ ] Choose a pictured destination and take a short trip. Keep the first journey simple enough to follow without reading.
 - [ ] Control one family member and call on a sidekick. Use their abilities together to recover the first component.
 - [ ] Return home and install it. Change the dragon, the room and the music in ways the player can point out.
@@ -62,6 +65,7 @@ Write a three-to-five-page treatment from Earth to Viera. Revise the [opening an
 
 Use the [existing Unity project and native Windows player](docs/decisions/2026-11-15-unity-native-lukes-playground.md) as the quality reference. Retain the browser labs for comparison and easy sharing.
 
+- [ ] **Clean up and sync all review environments · [SD-103](ideas/INBOX.md#review-environment-cleanup-and-sync).** Use the [register](REVIEW_ENVIRONMENTS.md) to verify browser, portable and Unity builds against one review revision. Label intentional differences and drafts. Test every current shortcut before archiving stale ones.
 - [ ] Generate and play [Playground and Arena](docs/engineering/UNITY_PLAYGROUND_HANDOFF.md), [Dogfight](docs/engineering/UNITY_DOGFIGHT_HANDOFF.md) and Relay Run on its own revision. Check actual models, materials, lighting, controls and audible cues outside the Editor.
 - [ ] Capture the same route with keyboard and a physical PlayStation controller. Record load time, memory, input response and stalls. Proposed starting target at 1280 × 720 is 95% of frames within 33.3 ms over two minutes, with 16.7 ms as the stretch target.
 
@@ -76,6 +80,8 @@ Use the [existing Unity project and native Windows player](docs/decisions/2026-1
 - [ ] Keep the next landing visible through doorways, beneath rails and at walls. Test manual look and reduced motion. Aim for ten clean runs per input and four of five new players finding the first anchor without an arrow. [Traversal reference](docs/decisions/2026-11-15-hero-traversal-polish.md)
 
 ### 5. Environment
+
+The [H01–H06 route](ASSET_CHECKLIST.md#first-review-to-prepare) is in the [opening build](docs/reports/2026-12-18-first-contact.md). Check the sofa line, door clearance and pod sightline in both directions before expanding the block.
 
 - [ ] Review [house and neighborhood assets](ASSET_CHECKLIST.md) in groups (SD-020, SD-024). Begin with the computer-to-yard walk and its reverse. Settle the layout before finishing materials, then compare the result in the Unity player.
 
@@ -171,3 +177,5 @@ Paul can send a sentence, a scene, a correction, a reference or a playtest obser
 | 2026-12-18 | [SD-001 follow-up](ideas/INBOX.md#december-18-2026--living-production-order-sd-001) | Established the 16 priorities, the return-home milestone and a proposed mission board. | Incorporate the next story idea or the first native playtest findings. |
 | 2026-12-18 | [SD-020 and SD-024](ideas/INBOX.md#home-and-neighborhood-asset-reviews-december-18-2026) | Added the asset checklist under environment. Priority order unchanged. | Compare H01–H06 against the home walkthrough. |
 | 2026-12-18 | [SD-001 planning question](ideas/INBOX.md#work-while-the-story-is-being-written) | Identified three efforts that can run alongside writing. The 16 priorities and story order stay in place. | Review the three house views, the movement pass and the interrupted return trip. |
+| 2026-12-18 | [SD-102 implementation request](ideas/INBOX.md#play-the-first-minute-while-paul-writes) | Joined six efforts in one playable opening. Kept all 16 priorities in order. | Verify the Unity trip, then connect a physical component to the dragon. |
+| 2026-12-18 | [SD-103](ideas/INBOX.md#review-environment-cleanup-and-sync) | Added environment cleanup under Engine before cross-build review. Current releases and comparison builds need distinct launch paths. | Audit actual build receipts and test each shortcut. |

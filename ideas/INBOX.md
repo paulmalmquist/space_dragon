@@ -434,6 +434,22 @@ Owner follow-up in Space Dragon chat after reviewing Relay Run and the proposed 
 
 **SD-001 · CONFIRMED planning request.** Maintain the [order of operations](../ORDER_OF_OPERATIONS.md) as ideas and playtest evidence arrive. The first goal is a connected recovery, installation and return to a changed save. Individual mission pitches, writing prompts and performance targets remain proposals. The request covers documentation only.
 
+### Review environment cleanup and sync
+
+December 18, 2026 · Space Dragon chat
+
+> Add to the list a cleanup and sync of all of the review environments, get organized there
+
+**SD-103 · CONFIRMED priority · in progress.** Put [review cleanup and sync](../REVIEW_ENVIRONMENTS.md) under Engine in the [production order](../ORDER_OF_OPERATIONS.md#2-engine). Inventory recorded. Compare the builds on the review machines, keep the current versions easy to open and archive stale shortcuts after validating their replacements. Preserve saves and sources.
+
+### Play the first minute while Paul writes
+
+December 18, 2026 · Space Dragon chat
+
+> Ok go ahead and start coding. Work on all six in parallel while I write the story. Let’s get that first minute of gameplay as good as possible. Take as long as you need.
+
+**SD-102 · CONFIRMED implementation direction · in progress.** [First Contact](../docs/reports/2026-12-18-first-contact.md) connects the home, family, camera, dragon projection, checkpoint and music work. The author retains the story. The [production order](../ORDER_OF_OPERATIONS.md#while-paul-writes) tracks the next playtest. The house proportions, stand-ins and new sound remain open for review.
+
 ### Work while the story is being written
 
 December 18, 2026 · Space Dragon chat

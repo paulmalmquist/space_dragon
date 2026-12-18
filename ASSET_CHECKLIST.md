@@ -22,7 +22,7 @@ Show one short clip and matched views per group. **Layout** records Paul’s jud
 
 | Group | What to show | Layout | Look | Game |
 | --- | --- | --- | --- | --- |
-| A · H01–H06 | Computer → patio → pod → back inside | Next | Open | Open |
+| A · H01–H06 | [Computer → patio → pod → back inside](docs/reports/2026-12-18-first-contact.md) | In review | Open | Browser walk tested · Unity pending |
 | B · H07–H10 | Kitchen and hall → garage → driveway → front door | Open | Open | Open |
 | C · N01–N06 | Court, water view, gate and return home | Open | Open | Open |
 | D · N07 or N08 | First mission destination and the return trip | Pick a stop | Open | Open |
@@ -30,6 +30,7 @@ Show one short clip and matched views per group. **Layout** records Paul’s jud
 ### Group A checklist
 
 - [x] Identify the [walkthrough views](docs/REFERENCE_HOME_VIDEO.md) and [existing layout](src/game/drive/reference-house.json).
+- [x] [Walk out and back in the browser story](docs/reports/2026-12-18-first-contact.md) and verify the saved scan survives a reload.
 - [ ] Compare the three rough views with Paul. Record what to keep or change by ID.
 - [ ] Finish the agreed shapes. Show the walk in both directions under story lighting.
 - [ ] Record Paul’s visual decision and link the tested campaign build. Check the return after Continue.
@@ -86,5 +87,6 @@ Append a row for each review. Cite a dated [inbox note](ideas/INBOX.md) or revie
 | Date and IDs | Revision and evidence | Paul’s decision | Game result and next action |
 | --- | --- | --- | --- |
 | 2026-12-18 · A · H01–H06 | [Walkthrough cues](docs/REFERENCE_HOME_VIDEO.md) and study v1 | Awaiting first layout views | Untested in campaign. Prepare the three matched views. |
+| 2026-12-18 · A · H01–H06 | [SD-102](ideas/INBOX.md#play-the-first-minute-while-paul-writes) · [walkable opening](docs/reports/2026-12-18-first-contact.md) | Proportions still estimated. Layout and art awaiting Paul. | Verify the Unity return and compare the three views with the walkthrough. The computer is downstairs for staging. |
 
 For a new asset, add a row to the register with the next stable ID. Attach a short receipt with **ID and uses**, **reference and rights**, **editable file and revision**, **export and Unity scene or prefab GUID**, **comparison views**, **dated feedback**, **build and checks**, **rollback** and **next action**. Leave unknowns explicit. For example, a new idea for a light pulsing at the desk belongs with H02 until it becomes a separate reusable effect.

@@ -52,6 +52,12 @@ jobs:
         run: dotnet run --project tools/unity/traversal-parity/harness/TraversalParity.csproj --configuration Release
       - name: Compile the playground and arena sources against reference assemblies
         run: dotnet build tools/unity/playground-compile/PlaygroundCompile.csproj --nologo
+      - name: Run First Contact checkpoint and recovery tests outside Unity
+        run: dotnet test tools/unity/contact-statetest/ContactStateTests.csproj --nologo
+      - name: Compile the First Contact Windows path against reference assemblies
+        run: dotnet build tools/unity/contact-compile/ContactCompile.csproj --nologo
+      - name: Compile the First Contact WebGL path against reference assemblies
+        run: dotnet build tools/unity/contact-compile/ContactCompile.csproj --nologo --no-restore --no-incremental -p:DefineConstants=UNITY_WEBGL
 
   game:
     runs-on: ubuntu-24.04

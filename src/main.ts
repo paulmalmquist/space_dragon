@@ -1,4 +1,7 @@
 import './style.css';
+import { suitArt } from './game/contact-illustrations';
+import { contactMap } from './game/contact-map';
+import { isWalkLeg } from './game/contact-walk';
 import { createFirstContact } from './game/scene';
 import { createInitialState, nextAction, transition, SUIT_ORDER } from './game/state';
 import type { StoryAction } from './game/state';
@@ -15,18 +18,16 @@ import type { ControllerConnection } from './game/gamepad';
 
 document.querySelector<HTMLDivElement>('#app')!.innerHTML = `
   <header class="masthead">
-    <a class="wordmark" href="./" aria-label="Space Dragon home"><span class="mark">✧</span> SPACE DRAGON</a>
+    <a class="wordmark" href="./" aria-label="Space Dragon home"><svg class="crest" viewBox="0 0 48 48" fill="none" aria-hidden="true"><path d="M38 13L22 4 4 14l7 17 10 8-8-12-2-10 11-6 8 3-5 3 7 1 8 8 4-5-8-5z" fill="currentColor"/><path d="M17 24l7-7-2 5 9 4 9 3-17 15 4-9-9-6 9 2z" fill="currentColor"/></svg> SPACE DRAGON</a>
     <a class="quiet drive-link" href="${import.meta.env.BASE_URL}drive/">Town Drive Lab ↗</a>
     <a class="quiet dogfight-link" href="${import.meta.env.BASE_URL}dogfight/">Dogfight Lab ↗</a>
     <a class="quiet arena-link" href="${import.meta.env.BASE_URL}arena/">Luke's Arena ↗</a>
-    <span class="build-label">FIRST CONTACT <span class="build-dot"></span> PLAYABLE DRAFT</span>
+
     <nav id="play-modes" class="play-modes" aria-label="Choose an adventure" hidden><button class="quiet" id="mode-explore">Walk around</button><button class="quiet" id="mode-story">First Contact</button></nav>
     <button class="quiet" id="sound" aria-label="Turn narrator sound on">♫ <span id="sound-state">Sound off</span></button>
     ${import.meta.env.DEV ? '<button class="quiet" id="notebook-open">Idea notebook ↗</button>' : ''}
   </header>
   <main>
-    <section class="intro"><div><p class="eyebrow">AN ORDINARY EVENING. AN EXTRAORDINARY ARRIVAL.</p><h1>Five together.</h1></div>
-      <p class="intro-copy">One family. One strange signal.<br>A whole adventure waiting outside.</p></section>
     <section class="play-area" id="play-area" aria-label="First Contact adventure">
       <canvas id="game" aria-label="3D view of the family home and rescue pod" tabindex="0"></canvas>
       <div id="nav-speed" class="nav-speed" aria-hidden="true"></div>
@@ -53,28 +54,29 @@ document.querySelector<HTMLDivElement>('#app')!.innerHTML = `
       </div>
       <div id="archive-card" class="archive-card" hidden><span class="archive-symbol" aria-hidden="true">◇</span><p>FIRST DISCOVERY</p><h3>The symbol</h3><p id="scan-outcome"></p></div>
       <div id="town-map" class="town-map" role="img" aria-label="A fictional town map with a preschool, shops, and a rocket facility. The preschool is the closest signal." hidden>
-        <svg viewBox="0 0 400 300" aria-hidden="true"><path d="M70 70 Q180 20 310 80 L320 230 Q180 280 70 210Z"/><path d="M70 70L310 230M310 80L70 210M190 50L190 250"/></svg>
-        <span class="map-node school">⌂<small>Closest signal</small></span><span class="map-node store-one">▦</span><span class="map-node store-two">▤</span><span class="map-node rocket">♧</span><span class="map-node home">⌂</span><div class="map-caption">SPACE BLOCKS IS NEXT</div>
+        ${contactMap}
       </div>
       <div id="crew-strip" class="crew-strip" aria-label="Family suit collection"></div>
+      <div id="walk-hint" hidden><button id="walk-forward" class="walk-forward" aria-label="Hold to walk forward"><span aria-hidden="true">↑</span> <b>Hold to walk</b></button><span class="walk-keys">W / ↑ &nbsp; · &nbsp; Left stick</span></div>
       <div class="action-bar">
         <button class="round-tool" id="repeat" aria-label="Repeat spoken prompt (H)">♫<small>H · Repeat</small></button>
         <button class="primary" id="action"><span id="action-icon" aria-hidden="true">▶</span><span id="action-text"></span><kbd>SPACE / ENTER</kbd></button>
         <button class="round-tool" id="help" aria-label="More help (F1)">?<small>F1 · Help</small></button>
       </div>
-      <div id="begin-screen" class="screen-overlay"><div class="welcome"><span class="welcome-symbol" aria-hidden="true">✧</span><p class="eyebrow">LET’S PLAY TOGETHER</p><h2>Ready to explore?</h2>
-        <p>Run, jump and swing around the home block.<br>Find things, look closer, and see what happens.</p>
-        <button class="primary" id="begin-explore"><span>➜</span> Walk around</button>
-        <p class="welcome-controls">WASD / arrows · Move &nbsp; Space · Jump &nbsp; Shift · Sprint / Swing &nbsp; Enter · Use</p>
-        <p class="eyebrow story-choice">OR PLAY THE FIRST CONTACT STORY</p>
-        <button class="quiet" id="begin-sound">Start adventure with sound</button><button class="quiet" id="begin-quiet">Play quietly</button>
-        <p class="voice-label">Placeholder computer narrator · no family recordings</p></div></div>
+      <div id="begin-screen" class="screen-overlay"><div class="welcome">
+        <p class="eyebrow"><i></i> CHAPTER 01 &nbsp; / &nbsp; EARTH</p>
+        <h1>First<br>Contact</h1>
+        <p class="tagline">One family. A signal from another universe.</p>
+        <button class="primary" id="begin-sound"><svg width="14" height="16" viewBox="0 0 14 16" aria-hidden="true"><path fill="currentColor" d="M1 0l13 8-13 8z"/></svg><span id="begin-label">Start with sound</span><kbd aria-hidden="true">Space</kbd></button>
+        <button class="quiet" id="begin-quiet">Play quietly</button>
+        <button class="quiet" id="begin-explore">Walk around <small>Practice · Enter</small></button>
+      </div></div>
       <div id="pause-screen" class="screen-overlay" hidden><div class="welcome"><span class="welcome-symbol">Ⅱ</span><h2>We’ll wait for you.</h2><p>Everything stays right here.</p><button class="primary" id="resume">▶ Continue together</button></div></div>
       <p id="render-error" class="render-error" role="alert" hidden></p>
     </section>
     <div class="below-scene"><div><p id="save-status" role="status"></p><p id="narrator-status" role="status"></p><p id="controller-status" role="status"></p></div>
       <div class="settings"><label>Graphics <select id="visual-quality" aria-label="Graphics quality"><option value="low">Low</option><option value="balanced" selected>Balanced</option><option value="high">High</option><option value="cinematic">Cinematic</option></select></label><label><input id="reduce-motion" type="checkbox"> Less motion</label><button id="restart" class="quiet">Start again</button></div></div>
-    <footer><span>Provisional practice block and suit pilot. Not the real home, a family likeness or a story mission.</span><span id="controls-legend">ARROWS · POINT &nbsp; SPACE / ENTER · ACTION &nbsp; H · LISTEN &nbsp; F1 · HELP &nbsp; ESC · PAUSE</span></footer>
+    <footer><span>First Contact · House study and stand-in character</span><span id="controls-legend">ARROWS · POINT &nbsp; SPACE / ENTER · ACTION &nbsp; H · LISTEN &nbsp; F1 · HELP &nbsp; ESC · PAUSE</span></footer>
   </main>
   ${import.meta.env.DEV ? `<dialog id="notebook" aria-labelledby="notebook-title"><form id="idea-form">
     <div class="dialog-top"><p class="eyebrow">YOUR IDEAS, IN ANY ORDER</p><button type="button" id="notebook-close" class="quiet">Close</button></div>
@@ -86,6 +88,7 @@ document.querySelector<HTMLDivElement>('#app')!.innerHTML = `
 const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
 const loaded = loadCheckpoint();
 let state = loaded.state;
+if (state.phase !== 'living-room') $('begin-label').textContent = 'Continue with sound';
 let canSave = loaded.canSave;
 let started = false;
 let paused = false;
@@ -96,6 +99,7 @@ let explorationCanSave = explorationLoaded.canSave;
 let navigationMode = false;
 let nearbyTarget: InteractionTarget | null = null;
 const heldMovementKeys = new Set<string>();
+let touchWalking = false;
 let jumpHeld = false;
 let powerHeld = false;
 let controllerJump = false;
@@ -105,6 +109,15 @@ let navigationStatus: NavigationStatus | undefined;
 let announcedSparks = -1;
 let controllerMovement = { forward: 0, right: 0 };
 let controllerPointed = 0;
+const welcomeActions = ['begin-sound', 'begin-quiet', 'begin-explore'];
+let menuChoice = 2; // Retain the one-press shortcut to practice until a direction is picked.
+function pointWelcome(direction: number) {
+  if (direction && !controllerPointed) {
+    menuChoice = (menuChoice + direction + welcomeActions.length) % welcomeActions.length;
+    $(welcomeActions[menuChoice]).focus({ preventScroll: true });
+  }
+  controllerPointed = direction;
+}
 let controller: ReturnType<typeof createControllerInput> | undefined;
 let controllerConnection: ControllerConnection | undefined;
 let lastExplorationSave = 0;
@@ -118,6 +131,9 @@ try { view = createFirstContact($<HTMLCanvasElement>('game')); }
 catch (error) { console.error('The 3D view failed to start:', error); $('render-error').hidden = false; $('render-error').textContent = 'The 3D view could not start. Try Chrome with WebGL enabled. The story controls still work.'; }
 const disposeVisualControls = connectVisualControls(view);
 view?.setExplorationState(explorationState);
+view?.onStoryArrival(leg => {
+  if (state.phase === leg && started && !navigationMode && !paused) apply(nextAction(state));
+});
 view?.onNavigationUpdate((next, target, status) => {
   const stopped = Boolean(navigationStatus?.moving) && !status.moving;
   explorationState = copyExplorationState(next);
@@ -152,22 +168,23 @@ function scheduleHint() {
   clearTimeout(hintTimer);
   if (!started || paused || navigationMode || !['signal', 'scan'].includes(state.phase) || state.hintLevel === 3 || document.querySelector('dialog[open]')) return;
   const check = () => {
-    if (narrator.isSpeaking()) { hintTimer = setTimeout(check, 1000); return; }
+    if (narrator.isSpeaking() || (isWalkLeg(state.phase) && view?.getNavigationSnapshot().moving)) { hintTimer = setTimeout(check, 1000); return; }
     apply({ type: 'help', from: state.phase });
   };
   hintTimer = setTimeout(check, 12_000);
 }
-function render(announce = true) {
+function render(announce = true, fromAction = false) {
   renderControllerStatus();
   if (navigationMode) { renderNavigationHud(); return; }
   document.body.dataset.mode = 'story';
   $<HTMLButtonElement>('action').disabled = false;
   $('navigation-hud').hidden = true;
+  $('walk-hint').hidden = !isWalkLeg(state.phase);
   $('nav-target').hidden = true;
   $('mode-story').setAttribute('aria-pressed', 'true');
   $('mode-explore').setAttribute('aria-pressed', 'false');
   $('restart').textContent = 'Start again';
-  $('controls-legend').textContent = 'ARROWS · POINT   SPACE / ENTER · ACTION   H · LISTEN   F1 · HELP   ESC · PAUSE';
+  $('controls-legend').textContent = 'WASD · WALK   ARROWS · POINT   SPACE / ENTER · ACTION   H · LISTEN   F1 · HELP   ESC · PAUSE';
   const text = storyContent(state);
   document.body.dataset.phase = state.phase;
   document.body.dataset.suitsCount = String(state.suits.length);
@@ -187,9 +204,10 @@ function render(announce = true) {
   const suitCard = $('suit-card');
   suitCard.hidden = state.phase !== 'suits';
   if (state.phase === 'suits') {
-    const card = SUIT_CARDS[SUIT_ORDER[state.suits.length]];
+    const id = SUIT_ORDER[state.suits.length];
+    const card = SUIT_CARDS[id];
     suitCard.style.setProperty('--suit-color', card.color);
-    suitCard.innerHTML = `<p class="eyebrow">${state.suits.length + 1} / FIVE TOGETHER</p><svg viewBox="0 0 180 210" aria-hidden="true"><path class="suit-outline" d="M62 38Q63 9 90 9T118 38L112 65 132 79 151 133 134 145 117 108 112 158 119 198 98 201 90 163 82 201 61 198 68 158 63 108 46 145 29 133 48 79 68 65Z"/><path class="suit-visor" d="M70 35Q90 24 110 35L104 49H76Z"/><path class="suit-line" d="M64 87L90 98 116 87M70 144H110M78 61H102"/></svg><span class="suit-insignia">${card.icon}</span><h3>${card.name}</h3><p>${card.role}</p>`;
+    suitCard.innerHTML = `<p class="eyebrow">${state.suits.length + 1} / FIVE TOGETHER</p>${suitArt(id)}<h3>${card.name}</h3><p>${card.role}</p>`;
   }
   $('scan-targets').hidden = state.phase !== 'scan';
   $('archive-card').hidden = state.phase !== 'archive';
@@ -198,7 +216,7 @@ function render(announce = true) {
   $('crew-strip').innerHTML = SUIT_ORDER.map(id => `<span class="crew-member ${state.suits.includes(id) ? 'received' : ''}" data-suit="${id}" style="--crew-color:${SUIT_CARDS[id].color}"><b>${SUIT_CARDS[id].icon}</b>${SUIT_CARDS[id].name}<span class="sr-only">${state.suits.includes(id) ? ' suit acquired' : ' suit not yet introduced'}</span></span>`).join('');
   if (state.hintLevel === 3 && state.phase === 'scan') selectedTarget = 1;
   document.querySelectorAll<HTMLButtonElement>('[data-target]').forEach(button => button.setAttribute('aria-pressed', String(Number(button.dataset.target) === selectedTarget)));
-  view?.setStoryState(state, selectedTarget);
+  view?.setStoryState(state, selectedTarget, fromAction);
   const prompt = hintPrompt(state);
   if (announce && started && !paused) say(prompt);
   else { currentPrompt = prompt; $('spoken-caption').textContent = prompt; }
@@ -208,9 +226,12 @@ function apply(intent: StoryAction) {
   const previous = state;
   state = transition(state, intent);
   if (state === previous) return;
-  if (previous.phase !== state.phase) selectedTarget = 0;
+  if (previous.phase !== state.phase) {
+    selectedTarget = 0;
+    if (isWalkLeg(previous.phase)) clearMovement();
+  }
   if (canSave) $('save-status').textContent = saveCheckpoint(state);
-  render();
+  render(true, true);
 }
 function action() {
   if (!started || paused || document.querySelector('dialog[open]')) return;
@@ -237,6 +258,7 @@ function begin(withSound: boolean) {
   clearMovement();
   if (navigationMode) persistExploration();
   navigationMode = false;
+  document.body.classList.add('playing');
   paused = false;
   $('pause-screen').hidden = true;
   view?.setNavigationEnabled(false);
@@ -258,13 +280,13 @@ function persistExploration() {
 function syncMovement() {
   const bounded = (value: number) => Math.max(-1, Math.min(1, value));
   view?.setNavigationInput({
-    forward: bounded(Number(heldMovementKeys.has('w') || heldMovementKeys.has('arrowup')) - Number(heldMovementKeys.has('s') || heldMovementKeys.has('arrowdown')) + controllerMovement.forward),
+    forward: bounded(Number(touchWalking || heldMovementKeys.has('w') || heldMovementKeys.has('arrowup')) - Number(heldMovementKeys.has('s') || heldMovementKeys.has('arrowdown')) + controllerMovement.forward),
     right: bounded(Number(heldMovementKeys.has('d') || heldMovementKeys.has('arrowright')) - Number(heldMovementKeys.has('a') || heldMovementKeys.has('arrowleft')) + controllerMovement.right),
     jump: jumpHeld || controllerJump, power: powerHeld || controllerPower,
   });
 }
 function clearMovement() {
-  heldMovementKeys.clear(); controllerMovement = { forward: 0, right: 0 }; controllerPointed = 0;
+  touchWalking = false; heldMovementKeys.clear(); controllerMovement = { forward: 0, right: 0 }; controllerPointed = 0;
   jumpHeld = powerHeld = controllerJump = controllerPower = false; controllerPressUsed = true;
   controller?.reset(); syncMovement(); if (navigationMode && started) persistExploration();
 }
@@ -272,8 +294,9 @@ function renderControllerStatus() {
   if (!controllerConnection) return;
   if (controllerConnection.status !== 'connected') { $('controller-status').textContent = controllerConnection.message; return; }
   const primary = controllerConnection.kind === 'playstation' ? '✕' : controllerConnection.kind === 'xbox' ? 'A' : 'Primary button';
-  $('controller-status').textContent = !started ? `Controller connected · ${primary} start walking · First Contact is also available below`
+  $('controller-status').textContent = !started ? `Controller connected · ${primary} start walking · D-pad selects story or practice`
     : navigationMode ? `Controller connected · Left stick / D-pad move · Right stick look · ${primary} jump or use · R2 sprint / swing`
+    : isWalkLeg(state.phase) ? `Controller connected · Left stick walk · Right stick look · ${primary} go together`
       : `Controller connected · ${primary} continue · Left stick / D-pad pan or point scanner · Right stick look · L2/R2 zoom`;
 }
 function renderNavigationHud() {
@@ -317,6 +340,8 @@ function renderNavigationHud() {
 }
 function beginExploration() {
   clearMovement();
+  document.body.classList.add('playing');
+  $('walk-hint').hidden = true;
   navigationMode = true; started = true; paused = false; displayedTarget = undefined;
   announcedSparks = sparkCount(explorationState);
   $('begin-screen').hidden = true; $('pause-screen').hidden = true; $('play-modes').hidden = false;
@@ -329,8 +354,19 @@ function beginExploration() {
   if (narrator.isEnabled()) say(currentPrompt);
   $('game').focus({ preventScroll: true });
 }
-function repeatPrompt() { narrator.setEnabled(true); soundButton(); if (!started) beginExploration(); else if (!paused) { say(currentPrompt); (navigationMode ? $('game') : $('action')).focus({ preventScroll: true }); } }
+function repeatPrompt() { narrator.setEnabled(true); soundButton(); if (!started) begin(true); else if (!paused) { say(currentPrompt); (navigationMode ? $('game') : $('action')).focus({ preventScroll: true }); } }
 $('save-status').textContent = loaded.notice || 'Progress saves on this device.';
+const walkButton = $('walk-forward');
+walkButton.addEventListener('pointerdown', event => {
+  if (event.button !== 0 || !started || navigationMode || !isWalkLeg(state.phase) || paused) return;
+  event.preventDefault();
+  walkButton.setPointerCapture(event.pointerId);
+  touchWalking = true;
+  syncMovement();
+});
+for (const name of ['lostpointercapture', 'pointerup', 'pointercancel']) {
+  walkButton.addEventListener(name, () => { touchWalking = false; syncMovement(); });
+}
 $('begin-explore').addEventListener('click', beginExploration);
 $('mode-explore').addEventListener('click', beginExploration);
 $('mode-story').addEventListener('click', () => begin(narrator.isEnabled()));
@@ -353,7 +389,7 @@ $('restart').addEventListener('click', () => {
     if (paused) setPaused(false); renderNavigationHud(); $('game').focus({ preventScroll: true }); return;
   }
   if (!window.confirm('Start First Contact again? Your current checkpoint will be replaced.')) return;
-  state = createInitialState(); canSave = true; selectedTarget = 0;
+  clearMovement(); state = createInitialState(); canSave = true; selectedTarget = 0;
   $('save-status').textContent = saveCheckpoint(state, undefined, { allowOverwriteUnsupported: true }); render();
   if (started) { if (paused) setPaused(false); else $('action').focus({ preventScroll: true }); }
 });
@@ -371,6 +407,14 @@ document.addEventListener('keydown', event => {
   if (paused) { if ([' ', 'Enter'].includes(event.key)) { event.preventDefault(); setPaused(false); } return; }
   if (event.key === 'h' || event.key === 'H') { event.preventDefault(); repeatPrompt(); return; }
   if (event.key === 'F1' || event.key === '?') { event.preventDefault(); if (started) $('help').click(); return; }
+  if (started && !navigationMode && isWalkLeg(state.phase)) {
+    const key = event.key.toLowerCase();
+    if (['w','s','a','d','arrowup','arrowdown','arrowleft','arrowright'].includes(key)) {
+      event.preventDefault(); heldMovementKeys.add(key); syncMovement(); return;
+    }
+    if (key === 'q' || key === 'e') { event.preventDefault(); view?.rotateNavigationCamera(key === 'q' ? -.22 : .22); return; }
+    if (key === 'r') { event.preventDefault(); view?.recenterNavigationCamera(); return; }
+  }
   if (navigationMode && started) {
     const key = event.key.toLowerCase();
     if (['w', 'a', 's', 'd', 'arrowup', 'arrowdown', 'arrowleft', 'arrowright'].includes(key)) {
@@ -387,32 +431,50 @@ document.addEventListener('keydown', event => {
   }
   if (['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown'].includes(event.key)) {
     event.preventDefault();
-    if (started && state.phase === 'scan') { selectedTarget = (selectedTarget + (['ArrowLeft', 'ArrowUp'].includes(event.key) ? 2 : 1)) % 3; render(false); }
+    if (!started) {
+      const focus = welcomeActions.indexOf(target.id);
+      if (focus !== -1) menuChoice = focus;
+      pointWelcome(['ArrowLeft', 'ArrowUp'].includes(event.key) ? -1 : 1);
+      pointWelcome(0);
+    } else if (state.phase === 'scan') { selectedTarget = (selectedTarget + (['ArrowLeft', 'ArrowUp'].includes(event.key) ? 2 : 1)) % 3; render(false); }
     else view?.point(event.key);
     return;
   }
   if ([' ', 'Enter'].includes(event.key)) {
     if (target.closest('button') && !target.closest('[data-target]') && !['action', 'game', 'begin-sound'].includes(target.id)) return;
-    event.preventDefault(); if (!started) { if (target.id === 'begin-sound') begin(true); else beginExploration(); } else action();
+    event.preventDefault();
+    if (started) action();
+    else if (target.id === 'begin-sound' || event.key === ' ') begin(true);
+    else beginExploration();
   }
 });
 document.addEventListener('keyup', event => {
   const key = event.key.toLowerCase();
   if (key === ' ' && jumpHeld) { jumpHeld = false; syncMovement(); }
   if (key === 'shift' && powerHeld) { powerHeld = false; syncMovement(); }
-  if (heldMovementKeys.delete(key)) { syncMovement(); persistExploration(); }
+  if (heldMovementKeys.delete(key)) { syncMovement(); if (navigationMode) persistExploration(); }
 });
 document.addEventListener('visibilitychange', () => { if (document.hidden) setPaused(true); });
 window.addEventListener('blur', () => setPaused(true));
 controller = createControllerInput({
   onAdvance: () => {
-    if (!started) { beginExploration(); controllerPressUsed = true; }
+    if (!started) { $(welcomeActions[menuChoice]).click(); controllerPressUsed = true; }
     // In the practice space the primary button uses a nearby object, otherwise it jumps while held.
     else if (navigationMode) { controllerPressUsed = Boolean(view?.navigationTarget()); if (controllerPressUsed) action(); else view?.pressNavigationJump(); }
     else action();
   },
   onCamera: (input, dt) => {
-    if (!started || paused || document.querySelector('dialog[open]')) return;
+    if (paused || document.querySelector('dialog[open]')) return;
+    if (!started) {
+      const axis = Math.abs(input.panX) > Math.abs(input.panY) ? input.panX : input.panY;
+      pointWelcome(Math.abs(axis) > .4 ? Math.sign(axis) : 0);
+      return;
+    }
+    if (!navigationMode && isWalkLeg(state.phase)) {
+      controllerMovement = { forward: -input.panY, right: input.panX }; syncMovement();
+      view?.rotateNavigationCamera(input.lookX * 1.8 * dt, input.lookY * 1.25 * dt);
+      return;
+    }
     if (navigationMode) {
       const held = controller?.snapshot().advanceHeld ?? false;
       if (!held) controllerPressUsed = false;

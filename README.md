@@ -2,11 +2,13 @@
 
 A family of five accidentally receives rescue equipment sent with an SOS. They recover its scattered components around their familiar Florida town, assemble a giant mecha dragon, and choose to answer the call in another universe. Their supportive neighborhood cheers them on; a fictional across-the-street neighbor wants the dragon gone.
 
-**Status:** a third-person walking slice now sits alongside First Contact: a visible person, room/backyard navigation, a follow camera, nearby interactions, and one saved practice pickup. First Contact retains its narrated/help/suit/scan/map flow and Blender/KTX2 pod. Home/character art remains provisional; the Lenovo/Chrome family playtest and a deployed game are still ahead.
+**Opening build** · [First Contact](docs/reports/2026-12-18-first-contact.md) connects the computer, backyard, five suits, dragon scan and return to the town map. The practice space keeps its own save. Art, voices and room dimensions remain provisional. The physical Lenovo playtest and live deployment are pending.
 
 **Planned game location:** `paulmalmquist.com/space-dragon`. The existing homepage must remain intact. This is a target route, not a claim that the game is live.
 
 ## Start here
+
+[Review environments and cleanup checklist](REVIEW_ENVIRONMENTS.md) · [Production order](ORDER_OF_OPERATIONS.md) · [Home and neighborhood assets](ASSET_CHECKLIST.md)
 
 - **[Order of operations](ORDER_OF_OPERATIONS.md)** — the next playable milestone, 16 production priorities and a working board for all 25 off-Earth missions. Send ideas in any order and we’ll fit them into the plan.
 - **[Asset checklist](ASSET_CHECKLIST.md)** — follow a video, sketch or idea through modeling, visual review and a playable check. Start with the house and neighborhood.
@@ -23,7 +25,7 @@ The game starts at [http://127.0.0.1:5173/space-dragon/](http://127.0.0.1:5173/s
 
 Open that address in **Chrome on this Lenovo laptop** and choose **Walk around**. Use **WASD/arrows** to walk, **Space/Enter** to interact nearby, **mouse drag or Q/E** to turn the camera, **R** to recenter, and **Escape** to pause. Visit the computer, walk through the doorway to the pod, and find the practice module. Your place and pickup save separately from the story.
 
-Choose **First Contact** for the existing story, or **Start adventure with sound** from the welcome. **H** repeats speech and **F1** helps; the narrator is a temporary computer voice. [The ten-minute playtest sheet](docs/PLAYTEST_FIRST_CONTACT.md) keeps story feedback simple. The [house walkthrough](docs/REFERENCE_HOME_VIDEO.md) is available. First Contact still uses a generic layout.
+For **First Contact**, choose **Start with sound** or **Play quietly**. Press **Space** to watch the launch. Hold **W** through the patio doorway, open the pod with **Space** and advance through the suits. Choose the diamond with **Right** and scan with **Space**. Hold **W** back to the computer. Use the on-screen walk control or advance a walking section with one press. **H** repeats speech and **F1** offers help. See the [family playtest](docs/PLAYTEST_FIRST_CONTACT.md) and [walkthrough cues](docs/REFERENCE_HOME_VIDEO.md).
 
 ## Story and references
 
