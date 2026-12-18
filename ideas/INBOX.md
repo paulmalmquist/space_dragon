@@ -434,6 +434,14 @@ Owner follow-up in Space Dragon chat after reviewing Relay Run and the proposed 
 
 **SD-001 · CONFIRMED planning request.** Maintain the [order of operations](../ORDER_OF_OPERATIONS.md) as ideas and playtest evidence arrive. The first goal is a connected recovery, installation and return to a changed save. Individual mission pitches, writing prompts and performance targets remain proposals. The request covers documentation only.
 
+### Work while the story is being written
+
+December 18, 2026 · Space Dragon chat
+
+> Ok what can you do before I write the story in parallel? I think there’s plenty to refine before we do that no?
+
+**SD-001 · Planning follow-up.** The [proposed parallel work](../ORDER_OF_OPERATIONS.md#while-paul-writes) covers the home, controls, companion and return-trip save. Test those together before committing to scene timing. Gameplay implementation and story choices remain open.
+
 ### October 29, 2026 — visual ambition and browser delivery
 
 Source: owner's supplied technology discussion, introduced as what they want.

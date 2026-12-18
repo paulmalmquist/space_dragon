@@ -15,6 +15,22 @@
 
 **Current evidence.** The browser First Contact sequence reaches the town map. Relay Run has a separate practice save. Its [browser and simulation checks](https://github.com/paulmalmquist/space_dragon/actions/runs/50209442446) and [simulated controller checks](https://github.com/paulmalmquist/space_dragon/actions/runs/50209442442) passed on [the draft revision](https://github.com/paulmalmquist/space_dragon/commit/4062f1690f6ea0dc6d8dca3435c58fc31f4fc6b4). The connected campaign, Relay Run’s native player and physical controller feel still need evidence.
 
+## While Paul writes
+
+**Proposed next review · [SD-001](ideas/INBOX.md#work-while-the-story-is-being-written).** Start these three efforts together. Use the same character height, camera and door clearance for the room and the movement tests. Temporary dialogue and a single musical note are enough.
+
+| Work | First pass | What to show |
+| --- | --- | --- |
+| Home and street · 3, 5 | Compare [H01–H06](ASSET_CHECKLIST.md#house-register) with the walkthrough. Use one hero in everyday clothes and armor. Start with rough walls and the stair silhouette. Add the driveway and one recognizable corner once the scale works. | The same view from desk, doorway and lawn. Show the walk in reverse. The player can see the pod and find the way back, even as the light changes. |
+| Controls and companion · 2, 4, 8 | Use Luke’s existing practice course for starts, stops, swing release, missed grabs and landing. Walk the same character through the patio door with a sidekick. | An uncut pass showing the next landing, immediate steering after release and a companion who catches up without blocking the door. Compare keyboard and physical controller on Windows when available. |
+| Progress and sound · 6, 9, 13 | Use a temporary part and a short trip. Save before pickup, while carrying it and after installation. Pair one visible ship change with one new SOS note and a visual cue. | Quit at each point and press Continue. The recovered part survives, the installation happens once, and the next objective is clear even with sound off. |
+
+**Join the work in one mission · 7.** Use a test save for [Rooftop Stars](docs/story/scripts/A1-04-M2_ROOFTOP_STARS.md). Reach the teaching ledge using starting abilities, miss a grab safely, then try the newly taught sling with Maria. Keep this test to the pair. Check that a retry never requires a move the save lacks. Try a brief star preview at pickup and a permanent map change at [installation](docs/story/scripts/A1-05_INSTALL_PARTIES.md). Leave the timing of the dramatic reveal open.
+
+**Then prove it works twice.** Put [Space Blocks](docs/story/scripts/A1-04-M1_SPACE_BLOCKS.md) first for players. Reuse the trip, sidekick request, reward and save rules with Luna and Lyla. A fresh player should finish both missions, quit and come back to two installed parts without opening a practice menu.
+
+**Keep flexible for the story.** Paul can write the family’s reasons for answering and staying on Viera while the team tests the route. Wait for the relevant scene draft before recording final voices, timing cutscenes, scoring reveals or building locations that only appear in that scene.
+
 ## The first 15–20 minutes
 
 This is the **player’s order** for the proposed first connected session. The time is a pacing target.
@@ -33,6 +49,8 @@ This is the **player’s order** for the proposed first connected session. The t
 These numbers describe where to concentrate effort. Story and device testing can run together. Put simple versions of sound, help, teamwork and transitions in the first mission, then deepen them in their own steps. Check off a result when its evidence is linked. Keep proposals distinct from [confirmed decisions](docs/project/VISION.md).
 
 ### 1. Story
+
+Start [the parallel work](#while-paul-writes) as the outline takes shape. Review the first playable trip before polishing the mission dialogue.
 
 Write a three-to-five-page treatment from Earth to Viera. Revise the [opening and first two mission drafts](docs/story/scripts/README.md) in detail. Leave later dialogue flexible until the corresponding scenes play well.
 
@@ -152,3 +170,4 @@ Paul can send a sentence, a scene, a correction, a reference or a playtest obser
 | --- | --- | --- | --- |
 | 2026-12-18 | [SD-001 follow-up](ideas/INBOX.md#december-18-2026--living-production-order-sd-001) | Established the 16 priorities, the return-home milestone and a proposed mission board. | Incorporate the next story idea or the first native playtest findings. |
 | 2026-12-18 | [SD-020 and SD-024](ideas/INBOX.md#home-and-neighborhood-asset-reviews-december-18-2026) | Added the asset checklist under environment. Priority order unchanged. | Compare H01–H06 against the home walkthrough. |
+| 2026-12-18 | [SD-001 planning question](ideas/INBOX.md#work-while-the-story-is-being-written) | Identified three efforts that can run alongside writing. The 16 priorities and story order stay in place. | Review the three house views, the movement pass and the interrupted return trip. |
