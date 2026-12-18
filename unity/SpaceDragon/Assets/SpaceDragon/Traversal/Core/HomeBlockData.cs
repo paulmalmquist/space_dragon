@@ -8,7 +8,7 @@ namespace SpaceDragon.Traversal
     public static class HomeBlockData
     {
         public const string WorldId = "home-block-v001";
-        public const string SourceFingerprint = "ef529b802d2d930a45c2f2c16b34f5b4fb3fcde965aa00318e299140cc046391";
+        public const string SourceFingerprint = "412cbcb6c5b9eca78a9892c0215d711bba76e160e9cbca7e7cd8873ef347ee15";
 
         public static TraversalWorld Create()
         {
@@ -19,14 +19,20 @@ namespace SpaceDragon.Traversal
                 spawn = new SpawnPose { x = -2.0, z = -1.5, yaw = 0.0 },
                 solids = new[]
                 {
-                    new Solid { id = "home-floor", kind = "floor", minX = -7.5, maxX = -0.5, minZ = -3.0, maxZ = 3.0, minY = -0.3, maxY = 0.15, house = true },
-                    new Solid { id = "house-west", kind = "block", minX = -17.5, maxX = -7.4, minZ = -3.1, maxZ = 9.1, minY = 0.0, maxY = 2.8, house = true },
-                    new Solid { id = "house-north", kind = "block", minX = -7.6, maxX = -0.4, minZ = 2.9, maxZ = 9.1, minY = 0.0, maxY = 2.8, house = true },
-                    new Solid { id = "house-south", kind = "wall", minX = -7.6, maxX = -0.4, minZ = -3.1, maxZ = -2.9, minY = 0.0, maxY = 2.8, house = true },
+                    new Solid { id = "home-floor", kind = "floor", minX = -13.45, maxX = -0.5, minZ = -3.0, maxZ = 3.0, minY = -0.3, maxY = 0.15, house = true },
+                    new Solid { id = "house-west", kind = "block", minX = -17.5, maxX = -13.4, minZ = -3.1, maxZ = 9.1, minY = 0.0, maxY = 2.8, house = true },
+                    new Solid { id = "house-north", kind = "block", minX = -13.45, maxX = -0.4, minZ = 2.9, maxZ = 9.1, minY = 0.0, maxY = 2.8, house = true },
+                    new Solid { id = "house-south", kind = "wall", minX = -13.45, maxX = -0.4, minZ = -3.1, maxZ = -2.9, minY = 0.0, maxY = 2.8, house = true },
+                    new Solid { id = "kitchen-wall-south", kind = "wall", minX = -7.6, maxX = -7.4, minZ = -2.9, maxZ = 0.84, minY = 0.0, maxY = 2.8, house = true },
+                    new Solid { id = "kitchen-wall-north", kind = "wall", minX = -7.6, maxX = -7.4, minZ = 2.62, maxZ = 2.9, minY = 0.0, maxY = 2.8, house = true },
+                    new Solid { id = "kitchen-header", kind = "wall", minX = -7.6, maxX = -7.4, minZ = 0.84, maxZ = 2.62, minY = 2.42, maxY = 2.8, house = true },
+                    new Solid { id = "kitchen-counter", kind = "prop", minX = -13.4, maxX = -7.6, minZ = 2.07, maxZ = 2.9, minY = 0.15, maxY = 1.061, house = true },
+                    new Solid { id = "kitchen-fridge", kind = "prop", minX = -13.36, maxX = -12.15, minZ = 1.89, maxZ = 2.9, minY = 0.15, maxY = 2.27, house = true },
+                    new Solid { id = "dining-table", kind = "prop", minX = -11.8, maxX = -9.08, minZ = -2.61, maxZ = -0.27, minY = 0.15, maxY = 1.11, house = true },
                     new Solid { id = "house-east-south", kind = "wall", minX = -0.6, maxX = -0.4, minZ = -3.1, maxZ = -1.0, minY = 0.0, maxY = 2.8, house = true },
                     new Solid { id = "house-east-north", kind = "wall", minX = -0.6, maxX = -0.4, minZ = 1.0, maxZ = 2.9, minY = 0.0, maxY = 2.8, house = true },
                     new Solid { id = "door-header", kind = "wall", minX = -0.625, maxX = -0.375, minZ = -1.0, maxZ = 1.0, minY = 2.42, maxY = 2.8, house = true },
-                    new Solid { id = "computer-desk", kind = "prop", minX = -5.3, maxX = -2.7, minZ = 0.45, maxZ = 1.55, minY = 0.15, maxY = 1.33, house = true },
+                    new Solid { id = "computer-desk", kind = "prop", minX = -5.3, maxX = -2.7, minZ = 0.45, maxZ = 1.55, minY = 0.15, maxY = 1.02, house = true },
                     new Solid { id = "sofa", kind = "prop", minX = -6.0, maxX = -3.2, minZ = -2.35, maxZ = -1.25, minY = 0.15, maxY = 1.2, house = true },
                     new Solid { id = "home-roof-a", kind = "roof", minX = -18.1, maxX = 0.09999999999999998, minZ = -3.6, maxZ = 3.0, minY = 2.584, maxY = 5.1, hasSlope = true, slopeAlongX = false, slopeAtMin = 2.724, slopeAtMax = 5.1, house = true },
                     new Solid { id = "home-roof-b", kind = "roof", minX = -18.1, maxX = 0.09999999999999998, minZ = 3.0, maxZ = 9.6, minY = 2.584, maxY = 5.1, hasSlope = true, slopeAlongX = false, slopeAtMin = 5.1, slopeAtMax = 2.724, house = true },
@@ -36,7 +42,7 @@ namespace SpaceDragon.Traversal
                     new Solid { id = "south-house-walls", kind = "block", minX = -16.0, maxX = -2.0, minZ = -22.0, maxZ = -12.0, minY = 0.0, maxY = 2.8 },
                     new Solid { id = "south-house-roof-a", kind = "roof", minX = -16.6, maxX = -1.4, minZ = -22.6, maxZ = -17.0, minY = 2.5648, maxY = 4.9, hasSlope = true, slopeAlongX = false, slopeAtMin = 2.7048, slopeAtMax = 4.9 },
                     new Solid { id = "south-house-roof-b", kind = "roof", minX = -16.6, maxX = -1.4, minZ = -17.0, maxZ = -11.4, minY = 2.5648, maxY = 4.9, hasSlope = true, slopeAlongX = false, slopeAtMin = 4.9, slopeAtMax = 2.7048 },
-                    new Solid { id = "patio", kind = "floor", minX = -0.5, maxX = 2.7, minZ = -1.5, maxZ = 1.5, minY = -0.2, maxY = 0.06 },
+                    new Solid { id = "patio", kind = "floor", minX = -0.5, maxX = 2.7, minZ = -4.0, maxZ = 4.0, minY = -0.2, maxY = 0.06 },
                     new Solid { id = "pod", kind = "prop", minX = 2.65, maxX = 4.35, minZ = -0.85, maxZ = 0.85, minY = 0.0, maxY = 2.2 },
                     new Solid { id = "yard-north", kind = "fence", minX = -0.4, maxX = 10.1, minZ = 5.1, maxZ = 5.3, minY = 0.0, maxY = 1.4 },
                     new Solid { id = "yard-south", kind = "fence", minX = -0.6, maxX = 10.1, minZ = -5.3, maxZ = -5.1, minY = 0.0, maxY = 1.4 },

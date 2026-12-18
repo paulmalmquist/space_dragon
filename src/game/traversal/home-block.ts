@@ -109,6 +109,7 @@ export const HEDGES: readonly HedgeSpec[] = Object.freeze([
 
 export const DOCK = Object.freeze({ minX: 17, maxX: 35, halfWidth: 2, deck: 0.55, rampStart: 15.2, endMaxX: 41, endHalfWidth: 3.6 });
 export const SANDBAR = Object.freeze({ minX: 20.5, maxX: 27.5, minZ: 20.5, maxZ: 27.8, top: 0.2 });
+export const PATIO = Object.freeze({ minX: -0.5, maxX: 2.7, minZ: -4, maxZ: 4, top: 0.06 });
 export const TRAMPOLINE = Object.freeze({ minX: 6.6, maxX: 8.8, minZ: 2, maxZ: 4.2, top: 0.68, bounce: 13.5 });
 export const GATE = Object.freeze({ x: 10, minZ: -0.4, maxZ: 1.2 });
 export const GARAGE = Object.freeze({ minX: 5.7, maxX: 9.7, minZ: 5.7, maxZ: 8.5, top: 3.3 });
@@ -150,25 +151,37 @@ export function roofSolids(house: HouseSpec): Solid[] {
   ];
 }
 
-function buildSolids(): Solid[] {
+/** The practice playset uses its compact house and a shorter landing by the ramp. */
+export function homeSolids(layout: 'contact' | 'playground'): Solid[] {
   const solids: Solid[] = [];
   const home = HOUSES[0];
-  // Living room: a floor slab, the wings as solid mass, an east wall with the wide doorway.
-  solids.push(box('home-floor', 'floor', -7.5, -0.5, -3, 3, -0.3, HOME_FLOOR, { house: true }));
-  solids.push(box('house-west', 'block', home.minX, -7.4, home.minZ - 0.1, home.maxZ + 0.1, 0, home.wall, { house: true }));
-  solids.push(box('house-north', 'block', -7.6, -0.4, 2.9, home.maxZ + 0.1, 0, home.wall, { house: true }));
-  solids.push(box('house-south', 'wall', -7.6, -0.4, -3.1, -2.9, 0, home.wall, { house: true }));
+  const contact = layout === 'contact';
+  const west = contact ? -13.4 : -7.4;
+  const sideWallStart = contact ? -13.45 : -7.6;
+  solids.push(box('home-floor', 'floor', contact ? -13.45 : -7.5, -0.5, -3, 3, -0.3, HOME_FLOOR, { house: true }));
+  solids.push(box('house-west', 'block', home.minX, west, home.minZ - 0.1, home.maxZ + 0.1, 0, home.wall, { house: true }));
+  solids.push(box('house-north', 'block', sideWallStart, -0.4, 2.9, home.maxZ + 0.1, 0, home.wall, { house: true }));
+  solids.push(box('house-south', 'wall', sideWallStart, -0.4, -3.1, -2.9, 0, home.wall, { house: true }));
+  if (contact) {
+    // The TV wall frames an open passage to the dining table and kitchen.
+    solids.push(box('kitchen-wall-south', 'wall', -7.6, -7.4, -2.9, 0.84, 0, home.wall, { house: true }));
+    solids.push(box('kitchen-wall-north', 'wall', -7.6, -7.4, 2.62, 2.9, 0, home.wall, { house: true }));
+    solids.push(box('kitchen-header', 'wall', -7.6, -7.4, 0.84, 2.62, 2.42, home.wall, { house: true }));
+    solids.push(box('kitchen-counter', 'prop', west, -7.6, 2.07, 2.9, HOME_FLOOR, 1.061, { house: true }));
+    solids.push(box('kitchen-fridge', 'prop', -13.36, -12.15, 1.89, 2.9, HOME_FLOOR, 2.27, { house: true }));
+    solids.push(box('dining-table', 'prop', -11.8, -9.08, -2.61, -0.27, HOME_FLOOR, 1.11, { house: true }));
+  }
   solids.push(box('house-east-south', 'wall', -0.6, -0.4, -3.1, -1, 0, home.wall, { house: true }));
   solids.push(box('house-east-north', 'wall', -0.6, -0.4, 1, 2.9, 0, home.wall, { house: true }));
   solids.push(box('door-header', 'wall', -0.625, -0.375, -1, 1, 2.42, home.wall, { house: true }));
-  solids.push(box('computer-desk', 'prop', -5.3, -2.7, 0.45, 1.55, HOME_FLOOR, 1.33, { house: true }));
+  solids.push(box('computer-desk', 'prop', -5.3, -2.7, 0.45, 1.55, HOME_FLOOR, HOME_FLOOR + 0.87, { house: true }));
   solids.push(box('sofa', 'prop', -6, -3.2, -2.35, -1.25, HOME_FLOOR, 1.2, { house: true }));
   solids.push(...roofSolids(home));
   for (const house of HOUSES.slice(1)) {
     solids.push(box(`${house.id}-walls`, 'block', house.minX, house.maxX, house.minZ, house.maxZ, 0, house.wall));
     solids.push(...roofSolids(house));
   }
-  solids.push(box('patio', 'floor', -0.5, 2.7, -1.5, 1.5, -0.2, 0.06));
+  solids.push(box('patio', 'floor', PATIO.minX, PATIO.maxX, contact ? PATIO.minZ : -1.5, contact ? PATIO.maxZ : 1.5, -0.2, PATIO.top));
   solids.push(box('pod', 'prop', 2.65, 4.35, -0.85, 0.85, 0, 2.2));
   for (const fence of FENCES) solids.push(box(fence.id, 'fence', fence.minX, fence.maxX, fence.minZ, fence.maxZ, 0, FENCE_HEIGHT));
   solids.push(box('garage', 'block', GARAGE.minX, GARAGE.maxX, GARAGE.minZ, GARAGE.maxZ, 0, GARAGE.top));
@@ -241,7 +254,7 @@ const WATER: readonly WaterZone[] = Object.freeze([
 export const HOME_BLOCK: TraversalWorld = Object.freeze({
   id: 'home-block-v001',
   bounds: WORLD_BOUNDS,
-  solids: Object.freeze(buildSolids()),
+  solids: Object.freeze(homeSolids('contact')),
   anchors: Object.freeze(buildAnchors()),
   water: WATER,
   sparks: SPARKS,

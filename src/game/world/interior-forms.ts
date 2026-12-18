@@ -5,6 +5,46 @@ import type { Scene } from '@babylonjs/core/scene';
 
 type Point = [number, number, number];
 
+/** A folded throw draped across the near seat and arm. The cloth follows a
+ * rounded quarter turn over the front edge and hangs within the sofa bounds. */
+export function sofaThrow(scene: Scene, floor: number) {
+  const mesh = new Mesh('home.throw', scene);
+  const positions: number[] = [], indices: number[] = [], normals: number[] = [], uvs: number[] = [], colors: number[] = [];
+  const palette = ['#e8dacf', '#bd5061', '#ffb456'].map(c => Color3.FromHexString(c).toLinearSpace());
+  const steps = 42, rows = 30;
+  for (let i = 0; i <= rows; i++) {
+    const v = i / rows;
+    const turn = Math.min(1, Math.max(0, (v - .5) * 6)) * Math.PI / 2;
+    for (let j = 0; j <= steps; j++) {
+      const u = j / steps;
+      const x = -4.032 + .77 * u + .021 * Math.sin(9 * v + u * 2) + .016 * Math.sin(4 * u + 2 * v);
+      const arm = .20 * Math.min(1, Math.max(0, (x + 3.656) / .192));
+      const fold = .014 * Math.sin(39 * u + 1.6 * Math.sin(6 * v)) + .009 * Math.cos(82 * u + 3 * v);
+      const crown = (.061 + fold * 2) * Math.sin(2.9 * u + 2.8 * v) ** 2 + .025 * Math.sin(20 * v + 7 * u);
+      const hang = Math.max(0, v - 2 / 3) * (.82 + .12 * Math.sin(7 * u) + .06 * Math.sin(25 * u));
+      const y = .573 + arm + (.116 + crown) * Math.cos(turn) - hang;
+      const z = -1.854 + .99 * Math.min(v, .5) + (.081 + fold) * Math.sin(turn);
+      positions.push(x, y + floor, z);
+      uvs.push(u * .8, v);
+      const stripe = i < 29 && i > 25 ? (i === 27 ? 2 : 1) : 0;
+      const light = (.73 + 6 * fold) * (j === 0 || j === steps || i === rows ? .68 : 1);
+      const color = palette[stripe];
+      colors.push(color.r * light, color.g * light, color.b * light, 1);
+      if (i < rows && j < steps) {
+        const a = i * (steps + 1) + j, b = a + steps + 1;
+        indices.push(a, a + 1, b, b, a + 1, b + 1);
+      }
+    }
+  }
+  VertexData.ComputeNormals(positions, indices, normals);
+  VertexData._ComputeSides(Mesh.DOUBLESIDE, positions, indices, normals, uvs);
+  const data = new VertexData();
+  data.positions = positions; data.indices = indices; data.normals = normals;
+  data.uvs = uvs; data.colors = [...colors, ...colors];
+  data.applyToMesh(mesh);
+  return mesh;
+}
+
 /**
  * Project the outer ring of each face onto a rounded edge. A small bevel can
  * catch an entire strip of window light without tessellating the flat panels.

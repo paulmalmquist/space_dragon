@@ -1,6 +1,6 @@
 # Current milestone
 
-**SD-104 · December 18.** [Review the new surroundings](../reports/2026-12-18-home-light.md) as part of the same first trip. Check that the outdoor light draws the eye to the pod, then the ceiling light and monitor bring the player back through the door.
+**SD-104 · December 18, 2026.** Compare the [nine house views](../reports/2026-12-18-house-tour.md) with the video. In **Walk around**, take the door beside the TV and check whether the player can find the desk again from the dining table. Repeat the [pod trip](../reports/2026-12-18-home-light.md) and check that the ceiling light and monitor guide the return.
 
 **SD-102 · December 18.** [Play the opening](../reports/2026-12-18-first-contact.md) while Paul writes. The computer, patio, pod and map form the first trip. Test whether a player can find the pod by sight and sound, scan, quit and return with their discovery. Keep physical component pickup and installation as the next milestone in the [production order](../../ORDER_OF_OPERATIONS.md).
 

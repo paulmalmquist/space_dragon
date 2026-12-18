@@ -4,7 +4,7 @@ import { VertexData } from '@babylonjs/core/Meshes/mesh.vertexData';
 import { CreateBoxVertexData } from '@babylonjs/core/Meshes/Builders/boxBuilder';
 import type { PBRMaterial } from '@babylonjs/core/Materials/PBR/pbrMaterial';
 import type { Scene } from '@babylonjs/core/scene';
-import { FENCES, FENCE_HEIGHT, GARAGE, GATE } from '../traversal/home-block';
+import { FENCES, FENCE_HEIGHT, GARAGE, GATE, PATIO } from '../traversal/home-block';
 import { YARD_PAVERS } from './arrival-ground';
 import { easedBox } from './interior-forms';
 import type { Kit } from './kit';
@@ -40,6 +40,18 @@ function fenceBoards(scene: Scene, kit: Kit, m: Finishes) {
       kit.box([length, .081, .074], [x, y, z], m.trim, 'world', 1, false).rotation.y = angle;
     }
   }
+  // Painted pickets on the water side keep the lake visible at child height.
+  function railing(x: number, z: number, angle: number, length: number, top: number) {
+    const count = Math.ceil(length / .132);
+    const c = Math.cos(angle), s = Math.sin(angle);
+    for (let i = 0; i < count; i++) {
+      const along = length * ((i + .5) / count - .5);
+      kit.box([.033, top - .095, .033], [x + along*c, (top + .095) / 2, z - along*s], m.trim, 'world', 2, false).rotation.y = angle;
+    }
+    for (const y of [.115, top - .015]) {
+      kit.box([length, .052, .067], [x, y, z], m.trim, 'world', 2, false).rotation.y = angle;
+    }
+  }
   function finish() {
     const mesh = new Mesh('yard.boards', scene);
     const data = new VertexData();
@@ -47,15 +59,15 @@ function fenceBoards(scene: Scene, kit: Kit, m: Finishes) {
     data.applyToMesh(mesh);
     kit.add(mesh, m.fence);
   }
-  return { panel, finish };
+  return { panel, railing, finish };
 }
 
 export function buildYardJoinery(scene: Scene, kit: Kit, m: Finishes, paver: PBRMaterial) {
   // The running bond terminates at the collision slab edges and the sill.
-  kit.extent(-.5, 2.7, -.2, .039, -1.5, 1.5, m.stone, 'world', 1, false);
+  kit.extent(PATIO.minX, PATIO.maxX, -.2, PATIO.top - .021, PATIO.minZ, PATIO.maxZ, m.stone, 'world', 1, false);
   let serial = 0;
   function stone(x: number, z: number, w: number, d: number, patio: boolean) {
-    const tile = easedBox(scene, [w, patio ? .034 : .06, d], [x, patio ? .043 : .007, z], patio ? .005 : .011);
+    const tile = easedBox(scene, [w, patio ? .034 : .06, d], [x, patio ? PATIO.top - .017 : .007, z], patio ? .005 : .011);
     // Offset the world-scale UVs to vary the stone grain across the bond.
     const uv = tile.getVerticesData(VertexBuffer.UVKind)!;
     const positions = tile.getVerticesData(VertexBuffer.PositionKind)!;
@@ -71,17 +83,17 @@ export function buildYardJoinery(scene: Scene, kit: Kit, m: Finishes, paver: PBR
     tile.setVerticesData(VertexBuffer.ColorKind, colors);
     kit.add(tile, paver, 'world', false);
   }
-  for (let row = 0; row < 6; row++) {
-    for (let start = -.5 - (row % 2) * .4; start < 2.69; start += .8) {
-      const left = Math.max(-.5, start), right = Math.min(2.7, start + .8);
-      stone((left + right) / 2, row * .5 - 1.25, right - left - .008, .492, true);
+  for (let row = 0; row < (PATIO.maxZ - PATIO.minZ) * 2; row++) {
+    for (let start = PATIO.minX - (row % 2) * .4; start < PATIO.maxX - .01; start += .8) {
+      const left = Math.max(PATIO.minX, start), right = Math.min(PATIO.maxX, start + .8);
+      stone((left + right) / 2, PATIO.minZ + row * .5 + .25, right - left - .008, .492, true);
     }
   }
   for (const pad of YARD_PAVERS) stone(pad.x, pad.z, pad.width, pad.depth, false);
 
   // Cap and kick rails fit between the masonry piers. The gate is a separate
   // run of boards in its open pose, with all fittings clear of the exit.
-  const { panel, finish } = fenceBoards(scene, kit, m);
+  const { panel, railing, finish } = fenceBoards(scene, kit, m);
   for (const fence of FENCES) {
     if (fence.id === 'yard-south') continue; // Separate pool screen.
     const axisX = fence.maxX - fence.minX > fence.maxZ - fence.minZ;
@@ -91,7 +103,9 @@ export function buildYardJoinery(scene: Scene, kit: Kit, m: Finishes, paver: PBR
     for (let i = 0; i <= spans; i++) {
       const x = axisX ? fence.minX + i * width : (fence.minX + fence.maxX) / 2;
       const z = axisX ? (fence.minZ + fence.maxZ) / 2 : fence.minZ + i * width;
-      if (i < spans) {
+      if (i < spans && fence.id.startsWith('yard-east')) {
+        railing(x, z + width / 2, -Math.PI / 2, width - .095, FENCE_HEIGHT - .074);
+      } else if (i < spans) {
         panel(x + (axisX ? width / 2 : 0), z + (axisX ? 0 : width / 2),
           axisX ? 0 : -Math.PI / 2, width - .095, .1, FENCE_HEIGHT - .074);
       }
@@ -102,7 +116,7 @@ export function buildYardJoinery(scene: Scene, kit: Kit, m: Finishes, paver: PBR
     }
   }
   const a = -.95;
-  panel(GATE.x + .08 + .75 * Math.cos(a), GATE.maxZ + .08 - .75 * Math.sin(a), a, 1.5, .12, 1.2);
+  railing(GATE.x + .08 + .75 * Math.cos(a), GATE.maxZ + .08 - .75 * Math.sin(a), a, 1.5, 1.2);
   finish();
 
   // The garage stays a flat traversable roof. Give its yard-facing edge

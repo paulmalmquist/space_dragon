@@ -9,6 +9,17 @@ import type { TraversalWorld } from './traversal/world.ts';
 import type { HeroState } from './traversal/hero.ts';
 
 export interface PlayerPosition { x: number; z: number; yaw: number; }
+
+/** The doorway beside the TV separates the old living room from the open kitchen and dining area. */
+export function practiceLocation({x,z}: Pick<PlayerPosition, 'x' | 'z'>) {
+  if (x > -13.4 && x < -.5 && Math.abs(z) < 3) {
+    if (x > -7.5) return 'HOME · LIVING ROOM';
+    return z > .1 ? 'HOME · KITCHEN' : 'HOME · DINING ROOM';
+  }
+  if (x >= -.5 && x <= 10 && Math.abs(z) <= 5.3) return 'HOME · BACKYARD';
+  return x > 15 ? 'HOME BLOCK · LAKE DOCK' : x < -20 ? 'HOME BLOCK · STREET' : 'HOME BLOCK';
+}
+
 export const PLAYER_RADIUS = TUNING.radius;
 export const DEFAULT_SPAWN: Readonly<PlayerPosition> = Object.freeze({ ...HOME_BLOCK.spawn });
 export const EXPLORATION_VERSION = 2;

@@ -3,15 +3,17 @@ import assert from 'node:assert/strict';
 import {
   collectSparks, copyExplorationState, createExplorationState, DEFAULT_SPAWN, COLLECTIBLE_ORDER,
   interact, INTERACTION_TARGETS, isExplorationState, isWalkablePosition, migrateExplorationState,
-  nearestInteraction, recoverExplorationState, savablePose, SPARK_IDS, sparkCount,
+  nearestInteraction, practiceLocation, recoverExplorationState, savablePose, SPARK_IDS, sparkCount,
 } from '../src/game/navigation.ts';
 import type { ExplorationState } from '../src/game/navigation.ts';
 import { EXPLORATION_BACKUP_KEY, EXPLORATION_SAVE_KEY, loadExploration, saveExploration } from '../src/game/exploration-save.ts';
 import { LEGACY_SAVE_KEY, SAVE_KEY } from '../src/game/checkpoint.ts';
 import type { SaveStorage } from '../src/game/checkpoint.ts';
 import { HOME_BLOCK } from '../src/game/traversal/home-block.ts';
-import { createHero } from '../src/game/traversal/hero.ts';
-import { play } from './helpers/traversal.ts';
+import { createHero, stepHero } from '../src/game/traversal/hero.ts';
+import { supportAt } from '../src/game/traversal/world.ts';
+import { TUNING } from '../src/game/traversal/tuning.ts';
+import { penetration, play } from './helpers/traversal.ts';
 
 // Movement, collision, jumping and tether behavior are covered by traversal.test.ts.
 class MemoryStorage implements SaveStorage {
@@ -33,6 +35,52 @@ test('default spawn is clear, saveable, and independent copies do not share inve
   copied.player.x = 8;
   copied.collected.push('training-module');
   assert.deepEqual(state, createExplorationState());
+});
+
+test('walk from the desk to the kitchen, reload beside the dining table and walk back', () => {
+  const storage = new MemoryStorage();
+  let hero = createHero(HOME_BLOCK, { x: -4, z: 0, yaw: 0 });
+  function walkTo(x: number, z: number) {
+    for (let i = 0; i < 480; i++) {
+      const dx = x - hero.x, dz = z - hero.z;
+      if (Math.hypot(dx, dz) < 0.04) return;
+      hero = stepHero(HOME_BLOCK, hero, { moveX: dx, moveZ: dz, jump: false, power: false });
+      assert.equal(hero.mode, 'ground');
+      assert.equal(hero.groundId, 'home-floor');
+      assert.equal(hero.y, 0.15);
+      assert.equal(supportAt(HOME_BLOCK, hero.x, hero.z, 0, TUNING.placeReach).height, hero.y);
+      assert.ok(penetration(hero).depth < 1e-6);
+    }
+    assert.fail(`Stopped at ${hero.x}, ${hero.z} on the way to ${x}, ${z}`);
+  }
+  function reload() {
+    const player = savablePose(hero);
+    assert.ok(player);
+    const state: ExplorationState = { version: 2, player, collected: ['training-module', 'spark-01'] };
+    saveExploration(state, storage);
+    const saved = loadExploration(storage);
+    assert.deepEqual(saved.state, state);
+    hero = createHero(HOME_BLOCK, saved.state.player);
+    assert.equal(hero.groundId, 'home-floor');
+  }
+  walkTo(-6.35, 0);
+  walkTo(-6.35, 1.4);
+  walkTo(-10.25, 1.4);
+  assert.equal(practiceLocation(hero), 'HOME · KITCHEN');
+  reload();
+  walkTo(-12.55, 1.4);
+  walkTo(-12.55, -1.5);
+  assert.equal(practiceLocation(hero), 'HOME · DINING ROOM');
+  reload();
+  walkTo(-12.55, 1.4);
+  walkTo(-6.35, 1.4);
+  walkTo(-6.35, 0);
+  walkTo(-4, 0);
+  assert.equal(practiceLocation(hero), 'HOME · LIVING ROOM');
+  assert.equal(nearestInteraction({ ...createExplorationState(), player: hero })?.id, 'computer');
+  for (const [x, z] of [[-7.5, 0], [-10.2, 2.3], [-12.9, 2], [-10, -1], [-13.6, 0]]) {
+    assert.equal(isWalkablePosition({ x, z }), false, `blocked furniture or wall at ${x}, ${z}`);
+  }
 });
 
 test('nearby targeting is deterministic, requires a safe position, and approaches the computer from its front', () => {

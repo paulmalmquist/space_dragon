@@ -1,5 +1,5 @@
 import { Texture } from '@babylonjs/core/Materials/Textures/texture';
-import { easedBox, foliage } from './interior-forms';
+import { easedBox, foliage, sofaThrow } from './interior-forms';
 import { Color3, Vector3 } from '@babylonjs/core/Maths/math';
 import { VertexBuffer } from '@babylonjs/core/Buffers/buffer';
 import { MeshBuilder } from '@babylonjs/core/Meshes/meshBuilder';
@@ -11,7 +11,6 @@ import type { Scene } from '@babylonjs/core/scene';
 import { createKit } from './kit';
 import type { Kit } from './kit';
 import { HOME_FLOOR as F } from '../traversal/home-block';
-import type { FenceSpec } from '../traversal/home-block';
 
 type Point = [number, number, number];
 type Surface = (material: PBRMaterial, source: string, repeatU: number, repeatV?: number) => void;
@@ -45,6 +44,7 @@ function detailBatch(scene: Scene, paint: PBRMaterial) {
       return tint(kit.add(mesh, paint), color);
     },
     leaves(at: Point, scale: number) { kit.add(foliage(scene, at, scale), paint); },
+    throwOverSeat() { kit.add(sofaThrow(scene, F), paint); },
     round: (size: Point, at: Point, color: string) => tint(kit.sphere(size, at, paint, 'world', 5), color),
     cushion(size: Point, at: Point, color: string) {
       const mesh = kit.sphere([2, 2, 2], at, paint, 'world', 10);
@@ -70,7 +70,7 @@ function detailBatch(scene: Scene, paint: PBRMaterial) {
   };
 }
 
-const ivory = '#f0e6ce', amber = '#c99054', walnut = '#794930', iron = '#252b33', navy = '#293f54';
+const ivory = '#f0e6ce', amber = '#c99054', walnut = '#794930', iron = '#252b33';
 const books = ['#745468', '#dbb072', '#6a978d', '#ebd1a3', '#b9694a', '#596b7c'];
 
 function sprig(batch: ReturnType<typeof detailBatch>, at: Point, scale: number) {
@@ -120,8 +120,8 @@ function distressDisplay(scene: Scene) {
   material.disableLighting = true;
   material.diffuseColor = Color3.Black(); material.specularColor = Color3.Black();
   material.emissiveTexture = texture;
-  const screen = MeshBuilder.CreatePlane('computer.signal-screen', { width: 1.5, height: 0.84 }, scene);
-  screen.position.set(-4, F + 1.78, 1.303);
+  const screen = MeshBuilder.CreatePlane('computer.signal-screen', { width: 1.2, height: .675 }, scene);
+  screen.position.set(-4, F + 1.36, 1.303);
   screen.material = material; screen.isPickable = false;
   const launch = new DynamicTexture('home.launch', { width: 512, height: 288 }, scene, true);
   const feed = launch.getContext() as unknown as CanvasRenderingContext2D;
@@ -214,14 +214,14 @@ function mask(scene: Scene, name: string, width: number, height: number, materia
 
 /** Lay out stoneware at 50 cm pitch and the woven runner over it. */
 function tileFloor(scene: Scene, paint: Paint, surface: Surface) {
-  const finish = paint('home.tile', '#ffead7', undefined, 0.73);
+  const finish = paint('home.tile', '#ffdec3', undefined, 0.68);
   surface(finish, 'concrete', 3.5, 3);
   if (finish.bumpTexture) finish.bumpTexture.level = 0.12;
   const { texture: tile, ctx } = mask(scene, 'home.stoneware', 896, 768, finish);
   ctx.fillStyle = '#666563'; ctx.fillRect(0, 0, 896, 768);
   for (let row = 0; row < 12; row++) for (let col = 0; col < 14; col++) {
-    const grey = 211 + (col * 13 + row * 7 + col * row * 3) % 44;
-    ctx.fillStyle = `rgb(${grey},${grey},${grey})`;
+    const grey = 189 + (col * 13 + row * 7 + col * row * 3) % 66;
+    ctx.fillStyle = `rgb(${grey},${grey - 22},${grey - 44})`;
     ctx.fillRect(col * 64 + 1, row * 64 + 1, 63, 63);
   }
   const shaded = (x: number, z: number, w: number, d: number, blur: number) => {
@@ -299,24 +299,25 @@ export function furnishHome(scene: Scene, kit: Kit, paint: Paint, sofa: PBRMater
   deskShade(-4.89, .81, .14, .14);
   deskShade(-3.01, 1.12, .24, .23);
   deskShade(-4, 1.33, .46, .25);
-  deskShade(-4, 1.39, 1.51, .12, .27);
+  deskShade(-4, 1.39, 1.22, .12, .27);
   deskShade(-3.985, .768, 1.02, .45);
   deskShade(-5.012, 1.267, .243, .254);
   deskShade(-3.095, .722, .304, .21);
   worktop.update();
-  const counter = easedBox(scene, [2.60, .07, 1.10], [-4, F + 1.145, 1], .012);
+  const counter = easedBox(scene, [2.60, .07, 1.10], [-4, F + .835, 1], .012);
   counter.material = wood; counter.isPickable = false;
   counter.receiveShadows = true; counter.freezeWorldMatrix();
 
-  // Navy inset drawers sit on a recessed plinth. The handles stand clear of
+  // Painted drawers sit on a recessed plinth. The handles stand clear of
   // their drawer faces so the room lighting can pick up the return edges.
   for (const x of [-4.99, -3.01]) {
     desk.box([0.50, .083, .94], [x, F + .047, 1], '#182126');
-    desk.bevel([.57, 1.035, 1.04], [x, F + .593, 1], '#172630', .005);
-    desk.box([.56, .017, 1.024], [x, F + 1.103, 1], '#110f11');
-    for (let i = 0; i < 4; i++) {
-      const y = F + .209 + i * .253;
-      desk.bevel([.547, .245, .034], [x, y, .477], navy, .005);
+    desk.bevel([.57, .72, 1.04], [x, F + .44, 1], '#aea699', .005);
+    desk.box([.56, .017, 1.024], [x, F + .796, 1], '#423831');
+    for (let i = 0; i < 3; i++) {
+      const y = F + .205 + i * .231;
+      desk.bevel([.547, .226, .034], [x, y, .477], ivory, .005);
+      desk.bevel([.493, .173, .012], [x, y, .457], '#e5dcc7', .005);
       for (const dx of [-.095, .095]) fittings.cylinder(.032, .013, .013, [x + dx, y + .046, .446], '#805a35').rotation.x = Math.PI / 2;
       fittings.cylinder(.25, .016, .016, [x, y + .046, .429], '#e4ba77').rotation.z = Math.PI / 2;
     }
@@ -325,23 +326,23 @@ export function furnishHome(scene: Scene, kit: Kit, paint: Paint, sofa: PBRMater
   // existing desk collider. It never extends into the family walk route.
   const sx = -4.09, sz = .902;
   fittings.cylinder(.048, .447, .483, [sx, F + .036, sz], iron);
-  fittings.cylinder(.75, .047, .075, [sx, F + .41, sz], '#a3a1a1');
-  fittings.ring(.373, .018, [sx, F + .341, sz], '#a3a1a1');
+  fittings.cylinder(.435, .047, .075, [sx, F + .26, sz], '#a3a1a1');
+  fittings.ring(.373, .018, [sx, F + .207, sz], '#a3a1a1');
   for (let i = 0; i < 3; i++) {
     const a = i * 2 * Math.PI / 3;
-    fittings.box([.192, .015, .015], [sx + .096 * Math.cos(a), F + .341, sz + .096 * Math.sin(a)], '#a3a1a1').rotation.y = -a;
+    fittings.box([.192, .015, .015], [sx + .096 * Math.cos(a), F + .207, sz + .096 * Math.sin(a)], '#a3a1a1').rotation.y = -a;
   }
-  desk.cylinder(.094, .47, .421, [sx, F + .783, sz], '#814830');
-  desk.ring(.454, .018, [sx, F + .828, sz], '#ae6540');
-  desk.cylinder(.009, .452, .452, [sx, F + .832, sz], '#a06140');
+  desk.cylinder(.094, .47, .421, [sx, F + .482, sz], '#814830');
+  desk.ring(.454, .018, [sx, F + .528, sz], '#ae6540');
+  desk.cylinder(.009, .452, .452, [sx, F + .532, sz], '#a06140');
 
   // Gunmetal display, panel seam, base and routed lead.
   const black = '#14171c', steel = '#818689';
-  const top = F + 1.18;
-  fittings.bevel([1.562, .924, .076], [-4, F + 1.767, 1.35], iron, .013);
-  desk.bevel([1.541, .894, .013], [-4, F + 1.77, 1.311], black, .006);
-  fittings.box([1.526, .013, .007], [-4, F + 1.313, 1.309], steel);
-  desk.round([.014, .005, .003], [-3.273, F + 1.335, 1.303], '#7ce4fe');
+  const top = F + .87;
+  fittings.bevel([1.258, .746, .076], [-4, F + 1.35, 1.35], iron, .013);
+  desk.bevel([1.236, .72, .013], [-4, F + 1.354, 1.311], black, .006);
+  fittings.box([1.226, .013, .007], [-4, F + .986, 1.309], steel);
+  desk.round([.014, .005, .003], [-3.426, F + 1.008, 1.303], '#7ce4fe');
   fittings.bevel([.114, .29, .085], [-4, top + .152, 1.424], iron, .02);
   fittings.bevel([.472, .022, .252], [-4, top + .011, 1.337], iron, .01);
   desk.cable([[-4.15, top + .003, 1.06], [-4.07, top + .008, 1.122], [-4.135, top + .013, 1.182],
@@ -388,12 +389,12 @@ export function furnishHome(scene: Scene, kit: Kit, paint: Paint, sofa: PBRMater
   const lounge = detailBatch(scene, finish);
   // Rough linen follows the cushions over the rolled corners. Seams, inset
   // feet and the recessed base keep the silhouette clear even in shadow.
-  sofa.albedoColor = Color3.FromHexString('#eadfcd').toLinearSpace();
+  sofa.albedoColor = Color3.FromHexString('#faf6f5').toLinearSpace();
   for (const tex of [sofa.albedoTexture, sofa.bumpTexture, sofa.metallicTexture]) {
     if (tex instanceof Texture) tex.uScale = tex.vScale = 2.3;
   }
   const padding = detailBatch(scene, sofa);
-  const linen = '#d8d5ca';
+  const linen = '#bcbab5';
   for (const x of [-5.81, -3.39]) for (const z of [-2.18, -1.42]) {
     lounge.cylinder(.136, .081, .056, [x, F + .073, z], '#644636');
   }
@@ -401,7 +402,7 @@ export function furnishHome(scene: Scene, kit: Kit, paint: Paint, sofa: PBRMater
   padding.bevel([2.79, .699, .233], [-4.6, F + .622, -2.213], '#bbb7ae', .071);
   for (const x of [-5.88, -3.32]) {
     padding.bevel([.225, .604, 1.048], [x, F + .473, -1.807], linen, .054);
-    padding.bevel([.245, .133, 1.053], [x, F + .733, -1.807], '#dfdacc', .063);
+    padding.bevel([.245, .133, 1.053], [x, F + .733, -1.807], '#c4c1b9', .063);
   }
   for (const x of [-5.38, -4.6, -3.82]) {
     padding.bevel([.772, .194, .78], [x, F + .504, -1.688], linen, .071);
@@ -410,10 +411,11 @@ export function furnishHome(scene: Scene, kit: Kit, paint: Paint, sofa: PBRMater
       [x - .337, F + .521, -1.296], [x + .337, F + .521, -1.296],
       [x + .38, F + .521, -1.347], [x + .382, F + .521, -1.51]], .005, '#aea498');
   }
-  for (const [i, x] of [-5.52, -5.25, -3.68].entries()) {
-    const pillow = padding.cushion([0.427, 0.43, 0.202], [x, F + 0.808, i === 1 ? -1.686 : -1.823], ['#e49150', '#9f6559', '#66a294'][i]);
-    pillow.rotation.set(-0.22, 0.06, i === 1 ? 0.35 : -0.21);
-  }
+  const violet = padding.cushion([.484, .39, .209], [-4.53, F + .778, -1.76], '#883269');
+  violet.rotation.set(-.49, .17, -.20);
+  const coral = padding.cushion([.442, .35, .225], [-4.17, F + .734, -1.62], '#ff7637');
+  coral.rotation.set(-.97, .29, .12);
+  padding.throwOverSeat();
   padding.finish(); lounge.finish();
 
   // Each wall remains on the far side of the viewer, including in the roof-off view.
@@ -421,27 +423,37 @@ export function furnishHome(scene: Scene, kit: Kit, paint: Paint, sofa: PBRMater
   const west = detailBatch(scene, finish);
   const south = detailBatch(scene, finish);
   const east = detailBatch(scene, finish);
-  const plaster = '#a8a8a0';
+  const plaster = '#bcbcb9';
   for (const [side, sign] of [[north, 1], [south, -1]] as const) {
     side.box([6.8, 2.15, 0.045], [-4, F + 1.27, sign * 2.90], plaster);
     side.box([6.8, 0.095, 0.075], [-4, F + 2.32, sign * 2.85], ivory);
+    side.box([6.8, 0.036, 0.104], [-4, F + 2.33, sign * 2.84], ivory);
     side.box([6.8, 0.14, 0.067], [-4, F + 0.074, sign * 2.87], ivory);
   }
-  // Recessed bookcases and a shaded window behind the workstation.
-  north.box([2.31, 1.83, 0.075], [-4, 1.53, 2.817], ivory);
-  north.box([2.12, 1.675, 0.049], [-4, 1.53, 2.764], '#384f63');
-  north.bevel([2.37, .055, .216], [-4, .658, 2.719], ivory, .009);
-  north.box([2.23, .071, .101], [-4, 2.327, 2.705], ivory);
-  // Leave enough space between blades for the window to remain visible
-  // at the oblique opening angle, even with the low-resolution preset.
-  for (let i = 0; i < 24; i++) {
-    north.box([2.107, .006, .049], [-4, .737 + i * .066, 2.698], '#e1d9ca').rotation.x = -.87;
+  // White workstation surround and lift-up bridge doors from the upstairs alcove.
+  north.box([2.71, .426, .278], [-4, 2.226, 2.713], '#9b9182');
+  north.bevel([2.734, .036, .321], [-4, 2.005, 2.693], ivory, .007);
+  for (let i = 0; i < 3; i++) {
+    const x = -4.899 + .899 * i;
+    north.bevel([.89, .40, .041], [x, 2.224, 2.552], ivory, .007);
+    north.bevel([.782, .295, .008], [x, 2.224, 2.531], '#e3dac6', .004);
+    for (const dx of [-.093, .093]) north.box([.014, .014, .036], [x + dx, 2.058, 2.519], iron);
+    north.cylinder(.222, .014, .014, [x, 2.058, 2.499], iron).rotation.z = Math.PI / 2;
   }
-  north.box([2.117, .026, .064], [-4, .704, 2.694], '#c0b8a9');
-  for (const x of [-4.93, -4.31, -3.69, -3.07]) {
-    north.box([.007, 1.582, .006], [x, 1.506, 2.674], '#c8bcaa');
+  for (const x of [-5.09, -2.91]) {
+    north.box([.427, 1.04, .055], [x, 1.45, 2.838], '#84786a');
+    for (const dx of [-.196, .196]) north.box([.032, 1.07, .24], [x + dx, 1.457, 2.732], ivory);
+    for (let i = 0; i < 4; i++) north.box([.417, .026, .279], [x, .936 + i * .348, 2.723], ivory);
+    for (let b = 0; b < 4; b++) {
+      const h = .251 - .035 * (b % 3);
+      north.box([.061, h, .147], [x - .139 + b * .07, 1.296 + h / 2, 2.70], books[b]);
+    }
+    sprig(north, [x, 1.646, 2.692], .61);
   }
-  north.cylinder(.532, .009, .009, [-5.018, 2.022, 2.619], '#b59d7f');
+  for (const x of [-4.453, -3.547]) {
+    north.box([.099, .184, .022], [x, 1.703, 2.867], ivory);
+    for (const y of [1.668, 1.738]) north.box([.054, .042, .014], [x, y, 2.849], '#d0c7b6');
+  }
   for (const x of [-6.05, -1.95]) {
     north.box([1.389, 2.23, 0.047], [x, F + 1.121, 2.846], '#4a4a47');
     north.box([1.38, 0.74, 0.22], [x, F + 0.37, 2.751], ivory);
@@ -458,35 +470,96 @@ export function furnishHome(scene: Scene, kit: Kit, paint: Paint, sofa: PBRMater
     north.round([0.24, 0.24, 0.185], [x - 0.366, F + 1.408, 2.71], amber);
     north.cylinder(0.23, 0.09, 0.179, [x + 0.284, F + 1.893, 2.707], '#8aaba8');
   }
-  // The stair run is a shallow relief behind the couch, never an extra traversal path.
-  south.box([3.74, 0.66, 0.12], [-4.79, 0.495, -2.807], '#d5cec2');
-  for (let i = 0; i < 13; i++) {
-    const x = -6.5 + i * 0.292, h = 0.737 + i * 0.114;
-    south.box([0.292, h, 0.32], [x, h / 2 + F, -2.705], '#c2b8a9');
-    south.box([0.30, 0.047, 0.382], [x, F + h, -2.706], walnut);
-    for (const dx of [-0.07, 0.07]) {
-      const railHeight = Math.min(0.762 + dx * 0.39, 2.36 - h);
-      south.cylinder(railHeight, 0.022, 0.022, [x + dx, F + h + railHeight / 2, -2.54], iron);
+  // The rail turns at the small landing by the TV. The lower run and
+  // diamond ironwork are a shallow relief behind the sectional.
+  const woodRail = '#754331';
+  const landingY = F + 1.38;
+  const topX = -5.91;
+  const run = 2.50, rise = 1.33, angle = Math.atan2(-rise, run);
+  south.box([1.204, 1.377, .396], [-6.5, F + .687, -2.673], '#e5dfd0');
+  south.box([1.214, .253, .046], [-6.504, landingY - .117, -2.449], woodRail);
+  south.box([1.218, .074, .103], [-6.509, landingY + .864, -2.432], woodRail);
+  for (let i = 0; i < 10; i++) {
+    const h = 1.38 - rise * (i + 1) / 10, x = topX + (i + .5) * run / 10;
+    south.box([run / 10, h, .368], [x, F + h / 2, -2.692], '#dbd2c1');
+    south.box([.263, .036, .409], [x, F + h, -2.685], '#422d20');
+  }
+  for (const [dh, thick, depth] of [[-.095, .25, .066], [.86, .072, .093]]) {
+    south.bevel([Math.hypot(run, rise) + .067, thick, depth], [topX + run / 2, landingY - rise / 2 + dh, -2.442], woodRail, .012).rotation.z = angle;
+  }
+  for (let i = -9; i <= 20; i++) {
+    const x = topX + i * .125, y = landingY - Math.max(i, 0) * rise / 20;
+    if (i === -9 || i === 20 || i === 0) {
+      south.box([.095, .99, .105], [x, y + .409, -2.442], woodRail);
+      south.bevel([.115, .052, .124], [x, y + .916, -2.442], walnut, .01);
+    } else {
+      south.cylinder(.819, .021, .021, [x, y + .421, -2.443], '#1b191b');
+      if (i % 2) {
+        south.cable([[x,y + .307,-2.443],[x - .041,y + .428,-2.443],[x,y + .549,-2.443],
+          [x + .041,y + .428,-2.443],[x,y + .307,-2.443]], .008, iron);
+        south.round([.041, .063, .041], [x, y + .428, -2.443], '#6e5538');
+      }
     }
   }
-  south.box([2.52, 0.073, 0.093], [-5.48, F + 1.901, -2.54], walnut).rotation.z = Math.atan2(0.114, 0.292);
-  south.box([0.095, 1.43, 0.11], [-6.664, F + 0.715, -2.543], walnut);
-  south.box([1.534, 1.128, 0.085], [-1.79, 1.58, -2.764], walnut);
-  south.box([1.476, 1.074, 0.04], [-1.79, 1.58, -2.699], ivory);
-  south.box([1.333, 0.905, 0.028], [-1.79, 1.58, -2.663], '#355564');
-  south.cylinder(.013, .362, .362, [-1.983, 1.701, -2.636], '#f9ac64').rotation.x = Math.PI / 2;
-  for (let i = 0; i < 9; i++) {
-    south.box([1.322, .038, .013], [-1.79, 1.158 + .046 * i, -2.619], i % 3 ? '#679392' : '#d5a66d');
+  // Pale paneling and a small harvest still life by the switches.
+  south.box([2.46, .834, .055], [-1.98, F + .545, -2.85], '#e7dfcb');
+  south.box([2.48, .077, .11], [-1.98, F + .958, -2.806], ivory);
+  for (let i = 0; i <= 3; i++) south.box([.069, .809, .046], [-3.165 + .79 * i, F + .516, -2.812], ivory);
+  const cx = -1.896, cy = 1.748;
+  south.bevel([.684, .668, .044], [cx, cy, -2.855], '#52342c', .008);
+  south.box([.64, .624, .005], [cx, cy, -2.831], '#ead9bb');
+  // Thin, overlapping dabs of colour share the wall's material and visibility.
+  const dab = (x: number, y: number, w: number, h: number, layer: number, color: string) =>
+    south.round([w, h, .002], [cx + x, cy + y, -2.827 + layer * .0013], color);
+  dab(0, -.207, .574, .072, 0, '#b38d6e');
+  for (const [x, y, layer, shade, mid, light] of [
+    [.01, .099, 0, '#4c6758', '#718a67', '#99a581'],
+    [.128, -.066, 4, '#bba88e', '#dec9a9', '#f9ebd0'],
+    [-.137, -.087, 8, '#a3371e', '#d75724', '#ed8539'],
+  ] as const) {
+    dab(x - .013, y + .134, .022, .11, layer, '#60402f').rotation.z = .34;
+    for (const i of [-2, -1, 0, 1, 2]) {
+      const edge = Math.abs(i);
+      dab(x + i * .047, y, .112, .263 - .027 * edge, layer + 3 - edge,
+        edge === 2 ? shade : edge === 1 ? mid : light).rotation.z = -.093 * i;
+    }
   }
-  west.box([0.043, 2.373, 5.87], [-7.392, 1.333, 0], plaster);
-  west.box([0.065, 0.14, 5.83], [-7.35, F + 0.07, 0], ivory);
+  for (let i = 0; i < 11; i++) {
+    const t = i * Math.PI * 2 / 11;
+    dab(.02 + .043 * Math.cos(t), -.181 + .043 * Math.sin(t), .069, .027, 12, '#e7a737').rotation.z = t;
+  }
+  dab(.02, -.181, .065, .061, 13, '#633923');
+  south.bevel([.268, .122, .012], [cx + .195, 1.292, -2.869], '#f4eee4', .005);
+  for (let i = 0; i < 4; i++) south.bevel([.047, .077, .014], [cx + .105 + i * .06, 1.292, -2.857], ivory, .004);
+
+  for (const [min,max] of [[-2.9,.84],[2.62,2.9]]) {
+    west.box([.043,2.373,max-min],[-7.392,1.333,(min+max)/2],plaster);
+    west.box([.065,.14,max-min],[-7.35,F+.07,(min+max)/2],ivory);
+  }
+  for (const z of [.795,2.665]) west.box([.102,2.29,.09],[-7.356,F+1.145,z],ivory);
+  west.box([.102,.083,1.955],[-7.356,2.414,1.73],ivory);
   west.box([0.092, 0.091, 5.83], [-7.347, F + 2.31, 0], ivory);
+  // Off television and sound bar. Keep the console shallow along the west wall.
+  west.box([.13, .41, .64], [-7.309, 1.574, -.348], iron);
+  west.bevel([.055, 1.119, 1.975], [-7.23, 1.56, -.348], '#111418', .013);
+  const glass = paint('home.tv', '#181d27', undefined, .198, .40);
+  glass.environmentIntensity = .16;
+  const television = easedBox(scene, [.008, 1.078, 1.935], [-7.201, 1.56, -.348], .003);
+  television.material = glass; television.isPickable = false; television.freezeWorldMatrix();
+  west.bevel([.118, .088, 1.106], [-7.29, 2.215, -.348], '#17191c', .018);
+  for (const z of [-1.004, .311]) {
+    west.box([.037, .612, .031], [-7.154, F + .328, z], iron);
+    west.cable([[-7.267,1.14,z],[-7.316,.836,z + .042],[-7.308,.713,z + .071],[-7.303,.39,z + .022]], .007, '#37343a');
+  }
+  for (const y of [F + .054, F + .613]) west.bevel([.236, .046, 1.402], [-7.234, y, -.349], '#523d35', .007);
+  west.bevel([.191, .174, .315], [-7.213, F + .725, -.81], iron, .012);
+  west.bevel([.205, .067, .444], [-7.21, F + .669, -.228], black, .012);
+  west.bevel([.191, .029, .38], [-7.212, F + .703, -.228], '#dad4cc', .009);
+  west.bevel([.189, .394, .232], [-7.207, F + .269, -.856], '#201f20', .012);
   for (let i = 0; i < 3; i++) {
-    const z = -1.2 + i * 1.2;
-    west.box([0.036, 1.2, 0.824], [-7.347, 1.523, z], walnut);
-    west.box([0.015, 1.122, 0.746], [-7.317, 1.523, z], ivory);
-    west.box([0.009, 0.925, 0.571], [-7.305, 1.523, z], ['#44757c', '#ad705a', '#626d88'][i]);
-    west.cylinder(0.014, 0.293, 0.293, [-7.289, 1.697, z], '#f2c176').rotation.z = Math.PI / 2;
+    const z = -.558 + i * .199;
+    west.round([.147, .139, .161], [-7.205, F + .144, z], ['#d7ad7f', '#f39028', '#b5321e'][i]);
+    west.cylinder(.045, .012, .024, [-7.205, F + .223, z], walnut).rotation.x = -.19;
   }
   // Two posts frame the sliding doors. A slender groove marks the actual step.
   for (const sign of [-1, 1]) {
@@ -495,12 +568,15 @@ export function furnishHome(scene: Scene, kit: Kit, paint: Paint, sofa: PBRMater
     east.box([0.285, 2.288, 0.087], [-0.5, 1.283, sign * 1.042], ivory);
     east.box([0.263, 0.107, 1.55], [-0.5, 0.832, sign * 1.943], ivory);
     east.box([0.23, 1.287, 0.043], [-0.5, 1.416, sign * 1.943], ivory);
-    for (let i = 0; i < 9; i++) {
-      east.box([.06, .006, 1.457], [-.663, 2.267 - i * .056, sign * 1.943], '#e7dfcc').rotation.z = .57;
+    // Broad ivory roller-shade stripes, with narrow bands of blue glass.
+    const z = sign * 1.943;
+    east.box([.119, .076, 1.489], [-.668, 2.308, z], ivory);
+    for (let i = 0; i < 5; i++) {
+      const y = 2.20 - i * .141;
+      east.box([.014, .11, 1.457], [-.671, y, z], i % 2 ? '#ece0cc' : ivory);
+      east.box([.013, .031, 1.457], [-.663, y - .071, z], '#a18b78');
     }
-    for (const z of [1.39, 2.48]) east.box([.005, .533, .009], [-.693, 2.054, sign * z], '#d0c6b0');
-    east.box([.119, .049, 1.489], [-.643, 2.321, sign * 1.943], ivory);
-    east.box([.076, .025, 1.463], [-.663, 1.784, sign * 1.943], '#c0b8a9');
+    east.box([.043, .025, 1.473], [-.67, 1.54, z], '#c0b8a9');
     east.box([0.30, 0.152, 1.6], [-0.5, 0.248, sign * 1.943], ivory);
     east.box([0.32, 0.267, 0.037], [-0.5, 1.205, sign * 1.15], iron);
   }
@@ -508,20 +584,35 @@ export function furnishHome(scene: Scene, kit: Kit, paint: Paint, sofa: PBRMater
   for (const dx of [-0.091, 0.033]) kit.box([0.017, 0.013, 1.89], [-0.501 + dx, F + 0.014, 0], finish, 'home-lower', 2, false);
   const back = north.finish(), stairs = south.finish(), side = west.finish(), entry = east.finish();
 
-  const porch = detailBatch(scene, finish);
-  // Shallow soffit and folding shade. Keep the pod clear even from the desk.
-  porch.box([1.242, 0.097, 5.4], [0.199, 2.763, 0], '#c5bca6');
-  porch.box([0.075, 0.155, 5.49], [0.833, 2.716, 0], ivory);
-  for (const z of [-2.456, 2.456]) {
-    porch.box([0.173, 2.668, 0.173], [-0.286, 1.336, z], ivory);
-    porch.box([1.10, 0.11, 0.087], [0.238, 2.641, z], walnut);
+  // The covered terrace frames the whole width of the room. Keep the
+  // support columns at the outside corners, well away from the central path.
+  const soffit = paint('home.soffit', '#ffffff', undefined, .87);
+  const porch = detailBatch(scene, soffit);
+  porch.box([3.09, .097, 8.06], [1.115, 2.763, 0], '#e2ded2');
+  porch.bevel([.12, .173, 8.16], [2.61, 2.734, 0], ivory, .015);
+  for (const sign of [-1, 1]) {
+    const z = sign * 3.8;
+    porch.box([.142, 2.644, .142], [2.38, 1.382, z], '#f6f4ec');
+    porch.box([.196, .086, .196], [2.38, .104, z], ivory);
+    porch.box([.178, .118, .178], [2.38, 2.615, z], ivory);
+    porch.box([3.06, .142, .117], [1.096, 2.65, z], '#e4dfd3');
+    porch.box([.173, 2.668, .173], [-.286, 1.336, sign*2.456], ivory);
+    porch.cylinder(.032,.227,.225,[1.09,2.69,sign*2.61],ivory);
   }
-  porch.cylinder(0.193, 0.168, 0.234, [0.247, 2.607, 0], iron);
-  for (let i = 0; i < 5; i++) {
-    const t = i * Math.PI * 0.4;
-    porch.box([0.42, 0.026, 0.124], [0.247 + 0.27 * Math.cos(t), 2.529, 0.27 * Math.sin(t)], walnut).rotation.y = -t;
+  porch.box([.151, .147, 7.53], [2.38, 2.638, 0], '#e4dfd3');
+  for (let i = -7; i <= 7; i++) {
+    porch.box([2.71,.004,.009],[.953,2.714,i*.486],'#b1aa98');
+  }
+  // Broad, pale leaf blades like the porch fan in the walkthrough.
+  porch.cylinder(.186,.123,.068,[1.06,2.624,0],iron);
+  porch.cylinder(.093,.226,.181,[1.06,2.494,0],iron);
+  porch.round([.186,.119,.186],[1.06,2.425,0],ivory);
+  for (let i=0; i<5; i++) {
+    const t = i * Math.PI * .4;
+    porch.bevel([.63,.018,.168],[1.06 + .409*Math.cos(t),2.493,.409*Math.sin(t)], '#c5b49b', .008).rotation.y=-t;
   }
   const shade = porch.finish();
+  let practicing = false;
   const lid = detailBatch(scene, finish);
   lid.box([6.94, 0.072, 6.014], [-4, 2.537, 0], '#d7c6ab');
   // The shade and opal diffuser cover the same source as home.light.
@@ -535,9 +626,11 @@ export function furnishHome(scene: Scene, kit: Kit, paint: Paint, sofa: PBRMater
   const lampShade = fixture.finish().merged.world[0];
   const porchLights = createKit(scene);
   for (const z of [-2.456, 2.456]) porchLights.box([0.083, 0.263, 0.115], [-0.175, 2.056, z], lamp);
+  for (const z of [-2.61, 2.61]) porchLights.cylinder(.012,.145,.147,[1.09,2.671,z],lamp,'world',18,false);
   const sconces = porchLights.finish().merged.world[0];
 
   return {
+    setPractice(value: boolean) { practicing = value; },
     screen: screen.screen,
     setSignalActive: screen.setSignalActive,
     setMapActive: screen.setMapActive,
@@ -547,14 +640,15 @@ export function furnishHome(scene: Scene, kit: Kit, paint: Paint, sofa: PBRMater
         const { x, z, y } = camera.position;
         // Only the cutaway may remove a wall between camera and
         // avatar. The return walk sees the furnished room through the glass.
-        const underCeiling = y < 2.4 && x < -0.4 && x > -7.37 && Math.abs(z) < 2.89;
+        const underCeiling = y < 2.45 && x < 2.8 && x > -13.41 && Math.abs(z) < 3.8;
         ceiling.setEnabled(!cut || underCeiling);
         lampShade.setEnabled(ceiling.isEnabled());
         back.setEnabled(!cut || z < 2.41);
         stairs.setEnabled(!cut || z > -2.41);
-        side.setEnabled(!cut || x > -7.25);
-        entry.setEnabled(!cut || x < -0.81);
-        shade.setEnabled(!cut || y < 2.3);
+        side.setEnabled(!cut || x > -7.15);
+        television.setEnabled(side.isEnabled());
+        entry.setEnabled(!cut || x < -0.81 || underCeiling);
+        shade.setEnabled(!practicing && (!cut || y < 2.3));
         sconces.setEnabled(shade.isEnabled());
         // Keep a view of the family when the cutaway camera goes behind the workstation.
         station.setEnabled(!cut || z <= 1.2 || x < -5.62 || x > -2.38 || y > 3);
@@ -566,36 +660,4 @@ export function furnishHome(scene: Scene, kit: Kit, paint: Paint, sofa: PBRMater
     },
     dispose() { screen.dispose(); tile.dispose(); worktop.dispose(); },
   };
-}
-
-/**
- * The reference's translucent pool barrier replaces one solid fence panel. Keep
- * the existing fence collision, the landing lane and every practice anchor.
- * Outside the fence the pool is closed with a slatted cover at lawn grade.
- */
-export function addPoolDeck(scene: Scene, kit: Kit, paint: Paint, fence: FenceSpec, h: number) {
-  const deck = detailBatch(scene, paint('home.pool-deck', '#ffffff', undefined, 0.57));
-  const z = (fence.minZ + fence.maxZ) / 2, size = fence.maxX - fence.minX, mid = (fence.maxX + fence.minX) / 2;
-  for (let i = 0; i <= 10; i++) deck.cylinder(h, 0.045, 0.045, [fence.minX + i * size / 10, h / 2, z], iron);
-  for (const y of [0.055, h - 0.03]) deck.box([size, 0.041, 0.046], [mid, y, z], iron);
-  const mesh = paint('home.pool-mesh', '#243038', undefined, 1);
-  mesh.alpha = 0.41;
-  mesh.backFaceCulling = false;
-  const barrier = MeshBuilder.CreatePlane('home.pool-fence', { width: size, height: h - 0.08 }, scene);
-  barrier.position.set(mid, h / 2, z);
-  kit.add(barrier, mesh, 'world', false);
-  deck.box([8.73, 0.043, 4.026], [4.331, 0.001, -7.45], '#bca894');
-  // A rounded pool silhouette with a taut roller cover and a light stone rim.
-  for (let i = -20; i <= 20; i++) {
-    const u = i / 20.5;
-    const depth = 1.8 + Math.sqrt(1 - u * u) * 1.56;
-    const x = 4.205 + i * 0.179;
-    deck.box([0.176, 0.012, depth], [x, 0.032, -7.46], ['#457d90', '#2b8095', '#4c91a4'][Math.abs(i) % 3]);
-    for (const sign of [-1, 1]) deck.box([0.177, 0.019, 0.166], [x, 0.031, -7.46 + sign * (depth / 2 + 0.082)], ivory);
-  }
-  for (const x of [0.43, 7.97]) {
-    deck.box([0.152, 0.019, 2.4], [x, 0.031, -7.46], ivory);
-    for (const zOff of [-1, 0, 1]) sprig(deck, [x, 0, -9.9 + zOff * 0.193], 1.6 + (zOff + 1) * 0.57);
-  }
-  deck.finish();
 }

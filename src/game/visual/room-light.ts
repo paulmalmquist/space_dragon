@@ -4,6 +4,7 @@ import { RawTexture3D } from '@babylonjs/core/Materials/Textures/rawTexture3D';
 import { Texture } from '@babylonjs/core/Materials/Textures/texture';
 import { MaterialPluginBase } from '@babylonjs/core/Materials/materialPluginBase';
 import { PBRMaterial } from '@babylonjs/core/Materials/PBR/pbrMaterial';
+import type { MaterialDefines } from '@babylonjs/core/Materials/materialDefines';
 import type { UniformBuffer } from '@babylonjs/core/Materials/uniformBuffer';
 import type { Scene } from '@babylonjs/core/scene';
 import type { AbstractMesh } from '@babylonjs/core/Meshes/abstractMesh';
@@ -11,8 +12,8 @@ import { Vector3 } from '@babylonjs/core/Maths/math';
 
 // 5 cm cells, in the same space as the home kit. Rebuild once at room assembly,
 // including the individually drawn walls even if the practice camera hides one.
-const X = 160, Y = 60, Z = 128;
-const origin = new Vector3(-7.7, -.15, -3.2);
+const X = 280, Y = 60, Z = 128;
+const origin = new Vector3(-13.7, -.15, -3.2);
 const cellsPerMetre = 20;
 
 /** Sample triangle strips densely enough to retain gaps in rails and shelving.
@@ -65,9 +66,13 @@ function blur(source: Uint8Array, dest: Uint8Array, stride: number, length: numb
 class BouncedLight extends MaterialPluginBase {
   private readonly cells: RawTexture3D;
   constructor(material: PBRMaterial, cells: RawTexture3D) {
-    super(material, 'HomeIrradiance', 180, {}, true, true);
+    super(material, 'HomeIrradiance', 180, { HOME_IRRADIANCE: false }, true, true);
     this.cells = cells;
   }
+  // Keep the effect cache separate from plain plaster, metal and stone
+  // elsewhere on the block, even when both materials use the same textures.
+  getClassName() { return 'HomeIrradiance'; }
+  prepareDefines(defines: MaterialDefines) { Object.assign(defines, { HOME_IRRADIANCE: true }); }
   getSamplers(names: string[]) { names.push('roomCells'); }
   bindForSubMesh(buffer: UniformBuffer) { buffer.setTexture('roomCells', this.cells); }
   getCustomCode(stage: string) {
@@ -90,6 +95,20 @@ class BouncedLight extends MaterialPluginBase {
         float porch = (1.-inside) * .22 / (.076 + dot(lantern,lantern));
         finalDiffuse += surfaceAlbedo * (vec3(1.,.54,.24) * (porch + scatter * (.45 + .64 * ceiling))
                        + inside * vec3(.093,.053,.023));
+        // Three recessed sources in the extension. Use local surface light
+        // instead of expanding the light list for every object on the block.
+        if (roomP.x < -6.) {
+          vec3 l1 = vec3(-12.12,2.54,1.18) - roomP;
+          vec3 l2 = vec3(-9.15,2.54,1.18) - roomP;
+          vec3 l3 = vec3(-10.44,2.54,-1.41) - roomP;
+          float beam = max(0.,dot(normalW,normalize(l1)))/(dot(l1,l1)+.72)
+                     + max(0.,dot(normalW,normalize(l2)))/(dot(l2,l2)+.72)
+                     + max(0.,dot(normalW,normalize(l3)))/(dot(l3,l3)+.72);
+          float under = max(0.,1.-abs(roomP.z-2.66)*2.)*max(0.,1.-abs(roomP.y-1.41)*2.05);
+          float wing = smoothstep(6.65,7.98,-roomP.x);
+          finalDiffuse += surfaceAlbedo * wing * (vec3(.155,.122,.092)
+            + vec3(1.,.745,.506)*(1.32*beam + under*.91 + .31*ceiling/(.4+min(dot(l1,l1),min(dot(l2,l2),dot(l3,l3))))));
+        }
         finalDiffuse *= 1.-cavity*inside;
         #ifdef REFLECTION
           finalIrradiance *= (1. - inside*.49) * (1.-cavity*inside);
@@ -100,7 +119,7 @@ class BouncedLight extends MaterialPluginBase {
   }
 }
 
-const interior = /^(home\.(details|hardware|tile|worktop|runner)|block\.sofa)$/;
+const interior = /^(home\.(details|hardware|tile|worktop|runner)|block\.sofa|family\..+)$/;
 export function addRoomLight(scene: Scene) {
   const field = new Uint8Array(X * Y * Z);
   const scratch = new Uint8Array(field.length);

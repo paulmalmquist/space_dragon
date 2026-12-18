@@ -42,6 +42,21 @@ test('the home block is well formed: unique ids, sane prisms, reachable anchors 
   assert.equal(standable(28, 0), true, 'the dock is safe footing above the water');
 });
 
+test('the worktop blocks walking and both sides of the full patio support the player', () => {
+  const top = supportAt(W, -4, 1, 1.02, 0);
+  assert.equal(top.id, 'computer-desk');
+  near(top.height, 1.02, 1e-9);
+  assert.equal(supportAt(W, -4, 1, 0.15, T.stepHeight).id, 'home-floor');
+  for (const z of [-3.99, 0, 3.99]) {
+    for (const x of [0, 1.2, 2.6]) {
+      const support = supportAt(W, x, z, 0, T.stepHeight);
+      assert.equal(support.id, 'patio');
+      near(support.height, 0.06, 1e-9);
+    }
+  }
+  for (const z of [-4.01, 4.01]) assert.equal(supportAt(W, 1.2, z, 0, T.stepHeight).id, 'terrain');
+});
+
 test('gable roofs meet at the ridge and continue the wall line', () => {
   const [a, b] = roofSolids(HOUSES[0]);
   near(topAt(a, -8, 3), HOUSES[0].ridge, 1e-9);

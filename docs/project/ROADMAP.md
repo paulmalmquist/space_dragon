@@ -1,6 +1,6 @@
 # What comes next
 
-**SD-104 · Home and yard.** [Check the three sightlines](../reports/2026-12-18-home-light.md#review-the-same-route). Match the stairs, opening and patio depth to the walkthrough before expanding the street. Compare the Unity player with the browser on the return walk and measure frame time at the glass doors.
+**SD-104 · Home and yard.** Compare the [house tour](../reports/2026-12-18-house-tour.md) and [desk, doorway and yard views](../reports/2026-12-18-home-light.md#review-the-same-route) with the walkthrough. Check the stairs, patio depth and route back from the kitchen. Trace the hall to the garage before expanding the street. Connect the kitchen in Unity, then compare the return walk and frame time at the glass doors.
 
 **SD-103 · Before comparing builds.** [Organize the review environments](../../REVIEW_ENVIRONMENTS.md). Start the [proposed review menu](../../REVIEW_ENVIRONMENTS.md#first-rollout) with a repeatable opening. Record revision and scene, pair each current shortcut with its receipt and verify fresh and returning sessions. Keep one working rollback per build.
 

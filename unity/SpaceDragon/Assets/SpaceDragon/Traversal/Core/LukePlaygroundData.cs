@@ -8,7 +8,7 @@ namespace SpaceDragon.Traversal
     public static class LukePlaygroundData
     {
         public const string WorldId = "luke-playground-v001";
-        public const string SourceFingerprint = "ae19e7781a4c0e840505deb45c246ad34fbad2ae8d238f808d365e329ade2a01";
+        public const string SourceFingerprint = "0895c35ce51f040fa35c6d14589237f0624a69d8e1edf9eb618fbf212ba5b5d1";
 
         public static TraversalWorld Create()
         {
@@ -26,7 +26,7 @@ namespace SpaceDragon.Traversal
                     new Solid { id = "house-east-south", kind = "wall", minX = -0.6, maxX = -0.4, minZ = -3.1, maxZ = -1.0, minY = 0.0, maxY = 2.8, house = true },
                     new Solid { id = "house-east-north", kind = "wall", minX = -0.6, maxX = -0.4, minZ = 1.0, maxZ = 2.9, minY = 0.0, maxY = 2.8, house = true },
                     new Solid { id = "door-header", kind = "wall", minX = -0.625, maxX = -0.375, minZ = -1.0, maxZ = 1.0, minY = 2.42, maxY = 2.8, house = true },
-                    new Solid { id = "computer-desk", kind = "prop", minX = -5.3, maxX = -2.7, minZ = 0.45, maxZ = 1.55, minY = 0.15, maxY = 1.33, house = true },
+                    new Solid { id = "computer-desk", kind = "prop", minX = -5.3, maxX = -2.7, minZ = 0.45, maxZ = 1.55, minY = 0.15, maxY = 1.02, house = true },
                     new Solid { id = "sofa", kind = "prop", minX = -6.0, maxX = -3.2, minZ = -2.35, maxZ = -1.25, minY = 0.15, maxY = 1.2, house = true },
                     new Solid { id = "home-roof-a", kind = "roof", minX = -18.1, maxX = 0.09999999999999998, minZ = -3.6, maxZ = 3.0, minY = 2.584, maxY = 5.1, hasSlope = true, slopeAlongX = false, slopeAtMin = 2.724, slopeAtMax = 5.1, house = true },
                     new Solid { id = "home-roof-b", kind = "roof", minX = -18.1, maxX = 0.09999999999999998, minZ = 3.0, maxZ = 9.6, minY = 2.584, maxY = 5.1, hasSlope = true, slopeAlongX = false, slopeAtMin = 5.1, slopeAtMax = 2.724, house = true },

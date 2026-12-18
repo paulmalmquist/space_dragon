@@ -4,7 +4,7 @@
 
 [Production priority 5](ORDER_OF_OPERATIONS.md#5-environment) · [Home walkthrough](docs/REFERENCE_HOME_VIDEO.md) · [Neighborhood map](docs/world/NEIGHBORHOOD_MAP.md) · [How to make and export assets](docs/ASSET_PIPELINE.md)
 
-**December 18, 2026 · [SD-020 and SD-024](ideas/INBOX.md#home-and-neighborhood-asset-reviews-december-18-2026).** Modeling the house and neighborhood is confirmed. The review order below is proposed. We have footage and a separate Town Drive study. The opening still uses a generic house. No new campaign model has been approved or tested through this checklist.
+**December 18, 2026 · [SD-020 and SD-024](ideas/INBOX.md#home-and-neighborhood-asset-reviews-december-18-2026).** Modeling the house and neighborhood is confirmed. The review order below is proposed. We have footage and a separate Town Drive study. The [browser house tour](docs/reports/2026-12-18-house-tour.md) shows an estimated layout. H01–H07 await Paul’s layout, art and release review.
 
 ## First review to prepare
 
@@ -23,7 +23,7 @@ Show one short clip and matched views per group. **Layout** records Paul’s jud
 | Group | What to show | Layout | Look | Game |
 | --- | --- | --- | --- | --- |
 | A · H01–H06 | [Computer → patio → pod → back inside](docs/reports/2026-12-18-home-light.md) | In review | Open | Browser walk tested · Unity pending |
-| B · H07–H10 | Kitchen and hall → garage → driveway → front door | Open | Open | Open |
+| B · H07–H10 | Kitchen and hall → garage → driveway → front door | Open | Open | H07 in browser · Unity connection pending |
 | C · N01–N06 | Court, water view, gate and return home | Open | Open | Open |
 | D · N07 or N08 | First mission destination and the return trip | Pick a stop | Open | Open |
 
@@ -41,13 +41,13 @@ Times refer to the [saved walkthrough](docs/REFERENCE_HOME_VIDEO.md). **Study** 
 
 | ID | Asset and source | What we have | Next check |
 | --- | --- | --- | --- |
-| H01 | Ground floor, walls and openings · 00:50–01:27 | Study · dimensions estimated | Align the floor, door heights and outside grade with a standing hero. Walk both routes before detailing. |
+| H01 | Ground floor, walls and openings · 00:50–01:27 | Browser layout · dimensions estimated | Align the floor, door heights and outside grade with a standing hero. Walk both routes before detailing. |
 | H02 | Computer, desk and shelves · 00:17–00:25 | Opening · staged downstairs | Match the built-in desk silhouette. Keep the screen readable and the SOS interaction reachable. |
-| H03 | Sectional, TV, stair rail and landing · 00:42, 01:13–01:16 | Study and reference | Compare the sofa back against the stairs from seated and standing height. Leave a clear turn for the camera. |
+| H03 | Sectional, TV, stair rail and landing · 00:42, 01:13–01:16 | Browser model | Compare the sofa back against the stairs from seated and standing height. Leave a clear turn for the camera. |
 | H04 | Patio opening, shade and sill · 01:23–01:27 | Opening and reference | Check the frame width and light change. Cross both ways without catching a foot or losing sight of the hero. |
-| H05 | Covered patio, fan, posts and chairs · 01:27–01:38 | Study and reference | Match the roof depth and post spacing. Keep the yard visible between them. |
-| H06 | Lawn, pool, mesh fence, boundary, planting and pod site · 01:30–01:38 | Reference plus story placement | Keep a clear landing patch and path around the pool. Check the pod reveal, scan, return and changed dragon. |
-| H07 | Dining area, kitchen and tile · 01:10–01:21 | Study and reference | Use the clock, chair backs and two-tone cabinets to orient the player. Check sightlines from the living room. |
+| H05 | Covered patio, fan, posts and chairs · 01:27–01:38 | Browser model | Match the roof depth and post spacing. Keep the yard visible between them. |
+| H06 | Lawn, pool, mesh fence, boundary, planting and pod site · 01:30–01:38 | Browser model and story placement | Keep a clear landing patch and path around the pool. Check the pod reveal, scan, return and changed dragon. |
+| H07 | Dining area, kitchen and tile · 01:10–01:21 | Browser model · estimated opening | Compare the cabinets and chair backs with the video. Walk back through the door beside the TV. |
 | H08 | Hall, garage threshold and garage · 00:50–01:04 | Reference · opening has a backdrop | Model the sectional door and side storage first. Verify which way the hall turns before fixing the interior connection. |
 | H09 | Front elevation, entry, roof and drive · street study | Estimated · exact facade open | Match garage width to the van and the front door to H01. Check the return view from across the street. |
 | H10 | Upstairs edge, stair turn and landing window · 00:17–00:50 | Reference · outside downstairs study | Model the visible silhouette first. Revisit full rooms if a mission takes us upstairs. |
@@ -89,5 +89,6 @@ Append a row for each review. Cite a dated [inbox note](ideas/INBOX.md) or revie
 | 2026-12-18 · A · H01–H06 | [Walkthrough cues](docs/REFERENCE_HOME_VIDEO.md) and study v1 | Awaiting first layout views | Untested in campaign. Prepare the three matched views. |
 | 2026-12-18 · A · H01–H06 | [SD-102](ideas/INBOX.md#play-the-first-minute-while-paul-writes) · [walkable opening](docs/reports/2026-12-18-first-contact.md) | Proportions still estimated. Layout and art awaiting Paul. | Verify the Unity return and compare the three views with the walkthrough. The computer is downstairs for staging. |
 | 2026-12-18 · A · H01–H06 | [SD-104 direction](ideas/INBOX.md#photorealistic-surroundings) · [Twilight build](docs/reports/2026-12-18-home-light.md) | Paul liked the earlier improvement and requested more realism. The new lighting, materials, garden and dimensions await review. | Both walks and map reload passed offline. Compare stair and patio proportions with the reference and check the Unity player. |
+| 2026-12-18 · A and B · H01–H07 | [SD-104 follow-up](ideas/INBOX.md#another-pass-at-the-house) · [House tour](docs/reports/2026-12-18-house-tour.md) | Layout, art and release open. | Compare the nine views and kitchen return with the video. Check the hall turn before connecting H08. |
 
 For a new asset, add a row to the register with the next stable ID. Attach a short receipt with **ID and uses**, **reference and rights**, **editable file and revision**, **export and Unity scene or prefab GUID**, **comparison views**, **dated feedback**, **build and checks**, **rollback** and **next action**. Leave unknowns explicit. For example, a new idea for a light pulsing at the desk belongs with H02 until it becomes a separate reusable effect.

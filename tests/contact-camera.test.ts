@@ -127,3 +127,19 @@ test('recenter changes steering immediately while the view eases consistently ac
     near(practice.position.z, -5, .002); // Babylon nudges a coplanar target by 1 mm.
   } finally { dispose(); }
 });
+
+test('the patio furniture blocks story walks and there is no invisible practice trampoline', () => {
+  for (const [x, limit] of [[1.35, 1.74], [2.38, 3.72], [7.25, 2.07]]) {
+    let hero = pose(x, .4, 0);
+    for (let i = 0; i < 245; i++) hero = stepContactWalk(hero, 0, 1, 0);
+    assert.ok(hero.z > limit - .5 && hero.z < limit, 'stopped at the prop at ' + x + ', got z=' + hero.z);
+  }
+  const pad = HOME_BLOCK.solids.find(s => s.id === 'trampoline')!;
+  // Walk down the strip between the hoop base and the far edge of the practice pad.
+  let hero = pose(pad.maxX - .45, 1.1, 0);
+  for (let i = 0; i < 174; i++) {
+    hero = stepContactWalk(hero, 0, 1, 0);
+    assert.equal(hero.mode, 'ground');
+  }
+  assert.ok(hero.z > (pad.minZ + pad.maxZ) / 2);
+});

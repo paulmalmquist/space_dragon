@@ -17,7 +17,7 @@ namespace SpaceDragon.FirstContact
         private Material previousDisplay, instrument;
         private Texture2D signalTexture, mapTexture;
         private bool showingMap;
-        private readonly List<Renderer> pickets = new List<Renderer>();
+        private readonly List<Renderer> hiddenProxies = new List<Renderer>();
         private GameObject shelves, stairs, side, patioDoor, awning, ceiling;
         private Color oldSky;
 
@@ -48,8 +48,11 @@ namespace SpaceDragon.FirstContact
 
         // Sample a small point-filtered palette with URP/Lit. This keeps all the trim, books,
         // upholstery and plants batched without custom shaders or per-object materials.
-        private enum Paint { Plaster, Linen, Walnut, Steel, Gold, Blue, Terracotta, Fern, Leaf, Turquoise, Rose, Ink, Sand, Sky, Pool, Bark }
-        private const int Count = 16;
+        private enum Paint { Plaster, Linen, Walnut, Steel, Gold, Blue, Terracotta, Fern, Leaf, Turquoise, Rose, Ink, Sand, Sky, Pool, Bark, Orange, Plum, Granite, Mist, Scarlet, Onyx, Ivory, Cocoa }
+        private const int Count = (int)Paint.Cocoa + 1;
+        // Unity's floor surface sits at +8 cm. These match the relative heights
+        // of the workstation in the browser study. The floor and body stay put.
+        private const float Top = .08f + .87f, MonitorY = .08f + 1.36f;
         private sealed class Batch
         {
             private readonly List<Vector3> vertices = new List<Vector3>();
@@ -100,6 +103,110 @@ namespace SpaceDragon.FirstContact
                     Face(b - w - u * sign, b + w - u * sign, b + w + u * sign, b - w + u * sign, color);
                     var c = mid + w * sign;
                     Face(c - u - v * sign, c + u - v * sign, c + u + v * sign, c - u + v * sign, color);
+                }
+            }
+
+            // Four-sided struts for angled ironwork, the hoop and chair frames.
+            public void Beam(Paint color, Vector3 a, Vector3 b, float width)
+            {
+                var along = (b - a).normalized;
+                var normal = Mathf.Abs(along.y) > .94f ? Vector3.right : Vector3.up;
+                var u = Vector3.Cross(normal, along).normalized * (.5f * width);
+                var v = Vector3.Cross(along, u);
+                Face(a - u - v, a - u + v, a + u + v, a + u - v, color);
+                Face(b - u - v, b + u - v, b + u + v, b - u + v, color);
+                foreach (int sign in Sides)
+                {
+                    var offset = u * sign;
+                    Face(a + offset - v * sign, a + offset + v * sign, b + offset + v * sign, b + offset - v * sign, color);
+                    offset = v * sign;
+                    Face(a + offset + u * sign, a + offset - u * sign, b + offset - u * sign, b + offset + u * sign, color);
+                }
+            }
+
+            public void Cushion(Paint color, Vector3 center, Vector3 radii, float tilt = 0)
+            {
+                var rotation = Quaternion.Euler(0, 0, tilt);
+                float Curve(float value) => Mathf.Sign(value) * Mathf.Pow(Mathf.Abs(value), .44f);
+                Vector3 Skin(int j, int i)
+                {
+                    if (j == 0 || j == 10) return center + rotation * Vector3.up * (j == 0 ? -radii.y : radii.y);
+                    float lat = (j - 5) * Mathf.PI / 10, angle = (i % 20) * Mathf.PI / 10;
+                    float width = Curve(Mathf.Cos(lat));
+                    return center + rotation * Vector3.Scale(radii, new Vector3(width * Curve(Mathf.Sin(angle)),
+                        Curve(Mathf.Sin(lat)), width * Curve(Mathf.Cos(angle))));
+                }
+                for (int j = 0; j < 10; j++)
+                    for (int i = 0; i < 20; i++)
+                    {
+                        var a = Skin(j, i);
+                        var b = Skin(j, i + 1);
+                        var c = Skin(j + 1, i + 1);
+                        var d = Skin(j + 1, i);
+                        if (j == 0) Face(a, c, d, a, color);
+                        else Face(a, b, c, j == 9 ? a : d, color);
+                    }
+            }
+
+            // The arced coping follows the same edge as the water. Keep the deck
+            // below both so the rounded corners remain solid when seen from above.
+            public void Pool(Batch deck)
+            {
+                var center = new Vector3(4.07f, -.037f, -7.46f);
+                const int segments = 64;
+                Vector3 Edge(int n, float outset)
+                {
+                    float t = (n % segments) * Mathf.PI * 2 / segments;
+                    float Arc(float p) => Mathf.Sign(p) * Mathf.Pow(Mathf.Abs(p), .70f);
+                    float z = Arc(Mathf.Cos(t));
+                    return center + new Vector3(Arc(Mathf.Sin(t)) * (3.42f + outset), 0,
+                        z * (1.53f + outset) - Mathf.Max(z, 0) * .38f * Mathf.Pow(z, 5));
+                }
+                for (int i = 0; i < segments; i++)
+                {
+                    var a = Edge(i, 0);
+                    var b = Edge(i + 1, 0);
+                    Face(center, a, b, center, Paint.Pool);
+                    var lip = Vector3.up * .074f;
+                    deck.Face(a, a + lip, b + lip, b, i % 3 == 0 ? Paint.Turquoise : Paint.Blue);
+                    deck.Face(a + lip, Edge(i, .148f) + lip, Edge(i + 1, .148f) + lip, b + lip, Paint.Ivory);
+                    deck.Face(Edge(i, .148f) - Vector3.up * .022f, Edge(i + 1, .148f) - Vector3.up * .022f,
+                        Edge(i + 1, .148f) + lip, Edge(i, .148f) + lip, Paint.Sand);
+                }
+            }
+
+            public void Bungalow(float x, float z, float width, float height, Paint tint, bool tall)
+            {
+                const float depth = 6;
+                var center = new Vector3(x, height, z);
+                Box(tint, x, height * .5f, z, width, height, depth);
+                var half = width * .5f;
+                var eave = half + .37f;
+                Box(Paint.Mist, x, height - .061f, z, eave * 2, .143f, depth + .74f);
+                var crest = center + Vector3.up * 1.365f;
+                foreach (int sign in Sides)
+                {
+                    var a = center + new Vector3(-eave * sign, 0, -3.37f * sign);
+                    var b = center + new Vector3(eave * sign, 0, -3.37f * sign);
+                    var c = center + new Vector3(eave * sign, 0, 3.37f * sign);
+                    var ridge = Vector3.right * ((half - 2.9f) * sign);
+                    Face(a, crest - ridge, crest + ridge, b, Paint.Cocoa);
+                    Face(b, crest + ridge, c, b, Paint.Bark);
+                }
+                for (int floor = 0; floor < (tall ? 2 : 1); floor++)
+                {
+                    float y = 1.58f + floor * 2.664f;
+                    foreach (int sign in Sides)
+                    {
+                        // The distant houses face either the western or northern shore.
+                        Box(Paint.Ink, x - half, y, z + sign * 1.49f, .098f, 1.216f, 1.59f);
+                        Box(Paint.Ink, x + sign * width * .278f, y, z + 3, 2.04f, 1.216f, .098f);
+                        if (sign > 0 && floor == 0)
+                        {
+                            Box(Paint.Gold, x - half - .055f, y, z + 1.49f, .021f, .996f, 1.424f);
+                            Box(Paint.Gold, x + width * .278f, y, z + 3.055f, 1.882f, .996f, .021f);
+                        }
+                    }
                 }
             }
 
@@ -247,7 +354,8 @@ namespace SpaceDragon.FirstContact
         private void Build(Transform environment, Material source, Renderer monitor)
         {
             var colors = new[] { "adaea6","f3ebd7","75462c","262932","d69a59","375469","be6f49","274938",
-                "537348","4a8583","814563","152b40","ceb698","91bfc6","329caa","746453" };
+                "537348","4a8583","814563","152b40","ceb698","91bfc6","329caa","746453",
+                "e5773c","552642","827f7c","b7b0a5","ca3332","111820","efeadd","593728" };
             var strip = new Texture2D(Count, 1, TextureFormat.RGBA32, false) { name = "Home swatches", filterMode = FilterMode.Point };
             owned.Add(strip);
             for (int i = 0; i < Count; i++)
@@ -260,40 +368,64 @@ namespace SpaceDragon.FirstContact
             owned.Add(palette);
             palette.SetTexture("_BaseMap", strip); palette.SetColor("_BaseColor", Color.white);
             palette.SetFloat("_Metallic", 0); palette.SetFloat("_Smoothness", .26f);
-            SetDisplay(monitor);
+            // Render detailed replacements while the generated box colliders,
+            // including the press-to-use area, remain at their authored positions.
+            foreach (Transform part in environment)
+                if (part.name.StartsWith("computer.") || part.name.StartsWith("desk.leg.") ||
+                    part.name.StartsWith("home.sofa")) HideProxy(part);
+            SetDisplay(BuildScreen(monitor.sharedMaterial));
             BuildSurroundings(environment);
             AddContactShading();
 
             var room = new Batch();
+            // The original upright has a collider, so keep it legible from the floor.
+            room.Round(Paint.Steel, new Vector3(-3.6f, .111f, -1.1f), .139f, .123f, .046f);
+            room.Round(Paint.Gold, new Vector3(-3.6f, .179f, -1.1f), .055f, .034f, .104f);
+            room.Box(Paint.Walnut, -4, Top - .037f, 1, 2.6f, .074f, 1.10f);
+            room.Box(Paint.Onyx, -4, MonitorY, 1.28f, 1.245f, .72f, .065f);
+            room.Box(Paint.Steel, -4, Top + .081f, 1.30f, .089f, .161f, .085f);
+            room.Box(Paint.Steel, -4, Top + .012f, 1.28f, .39f, .024f, .225f);
+            room.Box(Paint.Onyx, -4, Top + .015f, .70f, 1, .03f, .35f);
             room.Box(Paint.Blue, -4, .084f, -.39f, 3.53f, .007f, 1.59f);
             foreach (int sign in new[] { -1, 1 })
             {
                 room.Box(Paint.Gold, -4, .089f, -.39f + sign * .71f, 3.375f, .007f, .018f);
                 room.Box(Paint.Gold, -4 + sign * 1.68f, .089f, -.39f, .018f, .007f, 1.42f);
                 float x = -4 + sign;
-                room.Box(Paint.Blue, x, .55f, 1, .55f, .94f, 1.013f);
+                room.Box(Paint.Blue, x, .48f, 1, .55f, .80f, 1.013f);
                 for (int i = 0; i < 4; i++)
                 {
-                    room.Box(Paint.Steel, x, .20f + i * .219f, .48f, .49f, .012f, .03f);
-                    room.Box(Paint.Gold, x, .33f + i * .219f, .478f, .18f, .017f, .048f);
+                    room.Box(Paint.Steel, x, .19f + i * .191f, .48f, .49f, .012f, .03f);
+                    room.Box(Paint.Gold, x, .278f + i * .191f, .478f, .18f, .017f, .048f);
                 }
             }
             for (int i = 0; i < 6; i++)
                 room.Box(i % 2 == 0 ? Paint.Gold : Paint.Terracotta, -5.31f + i * .525f, .089f, -.39f, .28f, .006f, .28f, 0, 45);
             for (int i = 0; i < 13; i++) for (int j = 0; j < 4; j++)
-                room.Box(Paint.Linen, -4.42f + i * .07f, 1.266f, .596f + j * .07f, .06f, .012f, .056f);
-            room.Round(Paint.Bark, new Vector3(-4.914f, 1.193f, .785f), .089f, .089f, .006f);
-            room.Round(Paint.Terracotta, new Vector3(-4.92f, 1.277f, .775f), .059f, .071f, .164f);
-            room.Round(Paint.Steel, new Vector3(-4.92f, 1.360f, .775f), .064f, .064f, .003f);
-            room.Box(Paint.Terracotta, -5.031f, 1.28f, .775f, .019f, .109f, .031f);
-            room.Box(Paint.Terracotta, -5.008f, 1.327f, .775f, .057f, .019f, .031f);
-            room.Box(Paint.Terracotta, -5.008f, 1.228f, .775f, .057f, .019f, .031f);
-            room.Round(Paint.Terracotta, new Vector3(-3.03f, 1.197f, 1.025f), .127f, .134f, .014f);
-            room.Round(Paint.Linen, new Vector3(-3.03f, 1.312f, 1.025f), .095f, .127f, .219f);
-            room.Round(Paint.Bark, new Vector3(-3.03f, 1.423f, 1.025f), .116f, .116f, .004f);
-            room.Rosette(new Vector3(-3.03f, 1.425f, 1.025f), .44f, 16);
-            room.Box(Paint.Rose, -5.33f, .971f, -1.74f, .40f, .415f, .176f, 13);
-            room.Box(Paint.Turquoise, -3.75f, .858f, -1.76f, .405f, .41f, .165f, -11);
+                room.Box(Paint.Linen, -4.42f + i * .07f, Top + .036f, .596f + j * .07f, .06f, .012f, .056f);
+            room.Round(Paint.Bark, new Vector3(-4.914f, Top + .003f, .785f), .089f, .089f, .006f);
+            room.Round(Paint.Terracotta, new Vector3(-4.92f, Top + .087f, .775f), .059f, .071f, .164f);
+            room.Round(Paint.Steel, new Vector3(-4.92f, Top + .17f, .775f), .064f, .064f, .003f);
+            room.Box(Paint.Terracotta, -5.031f, Top + .09f, .775f, .019f, .109f, .031f);
+            room.Box(Paint.Terracotta, -5.008f, Top + .137f, .775f, .057f, .019f, .031f);
+            room.Box(Paint.Terracotta, -5.008f, Top + .038f, .775f, .057f, .019f, .031f);
+            room.Round(Paint.Terracotta, new Vector3(-3.03f, Top + .007f, 1.025f), .127f, .134f, .014f);
+            room.Round(Paint.Linen, new Vector3(-3.03f, Top + .122f, 1.025f), .095f, .127f, .219f);
+            room.Round(Paint.Bark, new Vector3(-3.03f, Top + .233f, 1.025f), .116f, .116f, .004f);
+            room.Rosette(new Vector3(-3.03f, Top + .235f, 1.025f), .44f, 16);
+            // Charcoal sectional with the plum and orange throws from the stair view.
+            room.Box(Paint.Cocoa, -4.60f, .182f, -1.83f, 2.64f, .19f, .96f);
+            room.Cushion(Paint.Granite, new Vector3(-4.6f, .412f, -1.82f), new Vector3(1.40f, .19f, .55f));
+            for (int i = 0; i < 3; i++)
+            {
+                float x = -5.412f + .812f * i;
+                room.Cushion(Paint.Mist, new Vector3(x, .647f, -1.696f), new Vector3(.406f, .101f, .458f));
+                room.Cushion(Paint.Mist, new Vector3(x, .931f, -2.185f), new Vector3(.41f, .326f, .165f));
+            }
+            foreach (int sign in Sides)
+                room.Cushion(Paint.Granite, new Vector3(-4.6f + sign * 1.298f, .741f, -1.81f), new Vector3(.123f, .253f, .535f));
+            room.Cushion(Paint.Plum, new Vector3(-3.928f, .895f, -1.89f), new Vector3(.226f, .182f, .137f), -12);
+            room.Cushion(Paint.Orange, new Vector3(-4.198f, .841f, -1.675f), new Vector3(.189f, .116f, .172f), 8);
             room.Finish(this, "Workstation and lounge");
 
             var overhead = new Batch();
@@ -306,7 +438,7 @@ namespace SpaceDragon.FirstContact
             north.Box(Paint.Plaster, -4, 1.62f, 3, 7, 1.94f, .2f);
             north.Box(Paint.Linen, -4, 1.54f, 2.815f, 2.3f, 1.80f, .06f);
             north.Box(Paint.Ink, -4, 1.54f, 2.764f, 2.13f, 1.664f, .047f);
-            for (int i = 0; i < 17; i++) north.Box(Paint.Linen, -4, .76f + i * .097f, 2.715f, 2.1f, .081f, .03f);
+            for (int i = 0; i < 8; i++) north.Box(Paint.Ivory, -4, .831f + i * .209f, 2.715f, 2.1f, .159f, .029f);
             var bindings = new[] { Paint.Gold, Paint.Terracotta, Paint.Turquoise, Paint.Rose, Paint.Linen };
             foreach (var x in new[] { -6.05f, -1.95f })
             {
@@ -325,34 +457,24 @@ namespace SpaceDragon.FirstContact
             shelves = north.Finish(this, "Built-in shelves");
             var south = new Batch();
             south.Box(Paint.Plaster, -4, 1.62f, -3, 7, 1.94f, .2f);
-            for (int i = 0; i < 13; i++)
-            {
-                float h = .737f + i * .114f, x = -6.5f + i * .292f;
-                south.Box(Paint.Sand, x, h / 2 + .08f, -2.705f, .292f, h, .32f);
-                south.Box(Paint.Walnut, x, h + .08f, -2.706f, .297f, .047f, .382f);
-                foreach (float shift in new[] { -.07f, .07f })
-                {
-                    float rail = Mathf.Min(.762f + shift * .39f, 2.51f - h);
-                    south.Box(Paint.Steel, x + shift, .08f + h + rail / 2, -2.54f, .023f, rail, .023f);
-                }
-            }
-            south.Box(Paint.Walnut, -5.34f, 2.035f, -2.54f, 2.82f, .073f, .093f, 21.32f);
-            south.Box(Paint.Walnut, -1.79f, 1.58f, -2.764f, 1.52f, 1.12f, .085f);
-            south.Box(Paint.Linen, -1.79f, 1.58f, -2.7f, 1.455f, 1.046f, .046f);
-            south.Box(Paint.Blue, -1.79f, 1.58f, -2.655f, 1.333f, .905f, .041f);
-            for (int i = 0; i < 9; i++)
-                south.Box(i % 3 == 0 ? Paint.Gold : Paint.Turquoise, -1.79f, 1.158f + .046f * i, -2.620f, 1.322f, .038f, .013f);
-            stairs = south.Finish(this, "Stair and framed sunset");
+            BuildStair(south);
+            stairs = south.Finish(this, "Stair and dial");
             var west = new Batch();
             west.Box(Paint.Plaster, -7.5f, 1.62f, 0, .2f, 1.94f, 6);
-            for (int i = 0; i < 3; i++)
+            // The large black screen faces into the room. Narrow, open console.
+            west.Box(Paint.Steel, -7.33f, 1.506f, 0, .115f, 1.058f, 1.837f);
+            west.Box(Paint.Onyx, -7.267f, 1.506f, 0, .015f, 1.007f, 1.786f);
+            west.Box(Paint.Steel, -7.285f, 2.096f, 0, .079f, .067f, 1.086f);
+            foreach (int sign in Sides)
             {
-                float z = -1.2f + 1.2f * i;
-                west.Box(Paint.Walnut, -7.35f, 1.51f, z, .06f, 1.25f, .89f);
-                west.Box(Paint.Linen, -7.31f, 1.51f, z, .025f, 1.175f, .806f);
-                west.Box(bindings[i], -7.29f, 1.51f, z, .02f, .938f, .63f);
+                west.Box(Paint.Cocoa, -7.224f, .421f + sign * .274f, 0, .297f, .043f, 1.52f);
+                foreach (int end in Sides)
+                    west.Box(Paint.Steel, -7.224f + end * .115f, .38f, .716f * sign, .028f, .60f, .029f);
             }
-            side = west.Finish(this, "Gallery");
+            west.Box(Paint.Steel, -7.228f, .779f, 0, .22f, .111f, .46f);
+            for (int i = 0; i < 3; i++)
+                west.Round(bindings[i], new Vector3(-7.202f, .259f, -.214f + i * .213f), .058f, .083f, .176f);
+            side = west.Finish(this, "TV and console");
             var east = new Batch();
             var cover = new Batch();
             foreach (int sign in new[] { -1, 1 })
@@ -362,41 +484,52 @@ namespace SpaceDragon.FirstContact
                 east.Box(Paint.Plaster, -.5f, 1.355f, sign * 2.865f, .199f, 1.41f, .27f);
                 east.Box(Paint.Linen, -.5f, .674f, sign * 1.971f, .258f, .095f, 1.58f);
                 east.Box(Paint.Linen, -.5f, 1.377f, sign * 1.971f, .239f, 1.354f, .046f);
-                for (int i = 0; i < 11; i++) east.Box(Paint.Sand, -.5f, 2.386f - i * .047f, 1.969f * sign, .264f, .031f, 1.503f);
-                east.Box(Paint.Linen, -.29f, 1.3f, 2.467f * sign, .183f, 2.8f, .176f);
-                cover.Box(Paint.Walnut, .254f, 2.669f, 2.467f * sign, 1.1f, .11f, .1f);
+                for (int i = 0; i < 5; i++)
+                    east.Box(Paint.Ivory, -.5f, 2.038f - i * .148f, 1.969f * sign, .265f, .103f, 1.503f);
+                float z = sign > 0 ? 3.654f : -2.502f;
+                east.Box(Paint.Ivory, 1.9f, 1.286f, z, .084f, 2.735f, .084f);
+                east.Box(Paint.Mist, 1.9f, -.014f, z, .167f, .126f, .167f);
+                cover.Box(Paint.Ivory, .765f, 2.646f, z, 2.408f, .131f, .079f);
             }
             patioDoor = east.Finish(this, "Door and shades");
-            cover.Box(Paint.Linen, .191f, 2.786f, 0, 1.243f, .097f, 5.43f);
-            cover.Box(Paint.Steel, .247f, 2.633f, 0, .149f, .213f, .149f);
+            cover.Box(Paint.Ivory, .748f, 2.763f, .576f, 2.523f, .105f, 6.497f);
+            cover.Box(Paint.Ivory, 1.9f, 2.65f, .576f, .109f, .13f, 6.293f);
+            cover.Round(Paint.Steel, new Vector3(.753f, 2.654f, .546f), .107f, .093f, .146f);
+            cover.Round(Paint.Ivory, new Vector3(.753f, 2.532f, .546f), .053f, .136f, .109f);
             for (int i = 0; i < 5; i++)
             {
                 float angle = i * 72f;
-                cover.Box(Paint.Walnut, .247f + .27f * Mathf.Cos(angle * Mathf.Deg2Rad), 2.55f,
-                    .27f * Mathf.Sin(angle * Mathf.Deg2Rad), .44f, .027f, .115f, 0, -angle);
+                cover.Box(Paint.Mist, .753f + .347f * Mathf.Cos(angle * Mathf.Deg2Rad), 2.586f,
+                    .546f + .347f * Mathf.Sin(angle * Mathf.Deg2Rad), .508f, .024f, .177f, 0, -angle);
             }
             awning = cover.Finish(this, "Covered patio");
             var yard = new Batch();
             PlantGarden();
-            // The pool cover is outside the fenced landing area. Keep original fence colliders.
+            // Keep the original horizontal fence colliders and leave a view to the
+            // water through both the white slats and the dark pool enclosure.
             foreach (Transform part in environment)
+                if (part.name.StartsWith("fence.east.") ||
+                    part.name.StartsWith("fence.") && Mathf.Abs(part.position.z + 5.2f) < .01f) HideProxy(part);
+            BuildPatio(yard);
+            BuildBasket(yard);
+            // Raised clay tile seams on the roof above the side yard.
+            for (int i = 0; i < 22; i++)
             {
-                if (!part.name.StartsWith("fence.") || Mathf.Abs(part.position.z + 5.2f) > .01f) continue;
-                var face = part.GetComponent<Renderer>();
-                if (face == null || !face.enabled) continue;
-                face.enabled = false; pickets.Add(face);
+                float x = 5.6f + i * .201f;
+                foreach (int side in Sides)
+                {
+                    var high = new Vector3(x, 4.051f, 7.1f);
+                    var low = new Vector3(x, 3.52f, 7.1f + side * 1.68f);
+                    yard.Beam(i % 3 == 0 ? Paint.Cocoa : Paint.Terracotta, low, high, .201f);
+                    yard.Beam(Paint.Bark, low + new Vector3(.095f, .102f, 0), high + new Vector3(.095f, .102f, 0), .038f);
+                }
             }
-            for (int i = 0; i < 11; i++) yard.Box(Paint.Steel, -.5f + 1.05f * i, .63f, -5.2f, .044f, 1.46f, .044f);
-            for (int i = 0; i < 15; i++) yard.Box(Paint.Ink, 4.75f, -.052f + i * .097f, -5.2f, 10.5f, .009f, .012f);
-            yard.Box(Paint.Steel, 4.75f, 1.33f, -5.2f, 10.55f, .048f, .046f);
-            yard.Box(Paint.Sand, 4.1f, -.09f, -7.45f, 8.1f, .08f, 4.11f);
-            foreach (int sign in Sides)
-            {
-                yard.Box(Paint.Linen, 4.07f, -.04f, -7.46f + sign * 1.62f, 7.18f, .03f, .16f);
-                yard.Box(Paint.Linen, 4.07f + sign * 3.51f, -.04f, -7.46f, .16f, .03f, 3.1f);
-            }
+            yard.Box(Paint.Terracotta, 7.7f, 4.157f, 7.1f, 4.46f, .091f, .154f);
+            BuildPoolFence(yard);
+            BuildShore(source);
+            yard.Box(Paint.Sand, 4.1f, -.092f, -7.45f, 8.99f, .082f, 4.48f);
             var water = new Batch();
-            water.Box(Paint.Pool, 4.07f, -.044f, -7.46f, 6.87f, .009f, 3.09f);
+            water.Pool(yard);
             var waterSurface = water.Finish(this, "Pool surface").GetComponent<Renderer>();
             var pool = new Material(source) { name = "Pool enamel" };
             owned.Add(pool);
@@ -472,14 +605,17 @@ namespace SpaceDragon.FirstContact
             var stucco = environment.Find("home.back-wall").GetComponent<Renderer>().sharedMaterial;
             oak = Surface(wood, "Cut oak", new Color(.85f, .69f, .57f));
             plaster = Surface(stucco, "Lime plaster", new Color(.8f, .79f, .74f));
-            var desktop = Surface(wood, "Waxed oak", new Color(.94f, .79f, .62f), 2.6f / 1.83f, 1.1f / 1.83f);
             var paleWood = Surface(wood, "Weathered cedar", new Color(.71f, .69f, .62f), .39f, .88f);
+            var slab = environment.Find("yard.patio")?.GetComponent<Renderer>();
+            var tile = Surface(slab != null && slab.sharedMaterial != null ? slab.sharedMaterial : stucco,
+                "Warm stoneware", new Color(.91f, .733f, .546f), 3.5f, 3);
+            tile.SetFloat("_Smoothness", .49f);
             foreach (Transform part in environment)
             {
                 var face = part.GetComponent<Renderer>();
                 if (face == null) continue;
                 Material replacement = null;
-                if (part.name == "computer.desk") replacement = desktop;
+                if (part.name == "home.floor") replacement = tile;
                 if (part.name.StartsWith("fence.") && !part.name.StartsWith("fence.rail.")) replacement = paleWood;
                 if (replacement == null) continue;
                 originals.Add((face, face.sharedMaterial));
@@ -505,7 +641,7 @@ namespace SpaceDragon.FirstContact
                 }
             }
             // Four local lights total, within the generated URP per-object limit.
-            AddBounce("Screen spill", new Vector3(-4, 1.73f, .94f), new Color(.38f, .73f, 1), .34f, 1.8f);
+            AddBounce("Screen spill", new Vector3(-4, MonitorY, .94f), new Color(.38f, .73f, 1), .34f, 1.8f);
             AddBounce("Lanai sconce", new Vector3(.03f, 2.03f, 1.31f), new Color(1, .66f, .39f), 2.1f, 3.85f);
         }
 
@@ -548,6 +684,11 @@ namespace SpaceDragon.FirstContact
                 trim.Box(Paint.Steel, -.497f + .11f * sign, .112f, 0, .025f, .006f, 1.85f);
             }
             trim.Box(Paint.Linen, -7.38f, .143f, 0, .038f, .124f, 5.77f);
+            for (int i = 1; i < 14; i++)
+            {
+                trim.Box(Paint.Bark, -7.5f + i * .5f, .0804f, 0, .004f, .0008f, 5.79f);
+                if (i < 12) trim.Box(Paint.Bark, -4, .0802f, -3 + i * .5f, 6.8f, .0004f, .004f);
+            }
             for (int i = 1; i < 6; i++)
             {
                 trim.Box(Paint.Bark, -.5f + i * .5333f, -.029f, 0, .005f, .004f, 3);
@@ -572,6 +713,120 @@ namespace SpaceDragon.FirstContact
             shade.GetComponent<Renderer>().sharedMaterial = environment.Find("home.practical-lamp").GetComponent<Renderer>().sharedMaterial;
         }
 
+        private static void BuildPatio(Batch terrace)
+        {
+            // Keep the grouped seating well to the side of the two-metre opening.
+            terrace.Box(Paint.Sand, .97f, -.072f, 2.651f, 2.77f, .084f, 2.30f);
+            terrace.Box(Paint.Sand, .52f, -.072f, -2.051f, 1.73f, .084f, 1.10f);
+            const float cx = .825f, cz = 2.683f;
+            terrace.Round(Paint.Steel, new Vector3(cx, .431f, cz), .334f, .339f, .047f);
+            terrace.Round(Paint.Onyx, new Vector3(cx, .189f, cz), .131f, .10f, .441f);
+            terrace.Round(Paint.Turquoise, new Vector3(cx, .55f, cz), .043f, .059f, .195f);
+            foreach (int sign in Sides)
+            {
+                float x = cx + sign * .737f;
+                terrace.Box(Paint.Steel, x, .321f, cz, .527f, .138f, .578f);
+                terrace.Box(Paint.Onyx, x + .225f * sign, .598f, cz, .048f, .494f, .602f);
+                for (int n = 0; n < 7; n++)
+                    terrace.Box(Paint.Steel, x + .201f * sign, .442f + n * .06f, cz, .014f, .042f, .574f);
+                foreach (int side in Sides)
+                {
+                    terrace.Box(Paint.Onyx, x, .414f, cz + side * .275f, .508f, .334f, .047f);
+                    foreach (int end in Sides)
+                        terrace.Box(Paint.Steel, x + end * .214f, .124f, cz + side * .255f, .027f, .309f, .027f);
+                }
+            }
+        }
+
+        private static void BuildBasket(Batch yard)
+        {
+            var center = new Vector3(7.82f, 1.84f, 4.143f);
+            yard.Box(Paint.Onyx, center.x, -.025f, 4.691f, .55f, .15f, .669f);
+            yard.Round(Paint.Steel, new Vector3(center.x, 1.16f, 4.596f), .044f, .034f, 2.28f, 10);
+            yard.Box(Paint.Steel, center.x, 2.10f, 4.487f, .102f, .113f, .276f);
+            foreach (int sign in Sides)
+            {
+                yard.Box(Paint.Onyx, center.x + .53f * sign, 2.116f, 4.385f, .041f, .754f, .04f);
+                yard.Box(Paint.Onyx, center.x, 2.116f + .362f * sign, 4.385f, 1.072f, .038f, .04f);
+                yard.Box(Paint.Scarlet, center.x + .23f * sign, 2.002f, 4.359f, .027f, .331f, .025f);
+                yard.Box(Paint.Scarlet, center.x, 2.002f + .158f * sign, 4.359f, .486f, .026f, .025f);
+            }
+            Vector3 Rim(float index, float radius, float drop)
+            {
+                float angle = Mathf.PI * index / 12;
+                return center + new Vector3(radius * Mathf.Cos(angle), -drop, radius * Mathf.Sin(angle));
+            }
+            for (int i = 0; i < 24; i++)
+            {
+                yard.Beam(Paint.Scarlet, Rim(i, .217f, 0), Rim(i + 1, .217f, 0), .022f);
+                if (i % 2 != 0) continue;
+                foreach (int side in Sides)
+                {
+                    var middle = Rim(i + side, .159f, .189f);
+                    yard.Beam(Paint.Ivory, Rim(i, .217f, 0), middle, .006f);
+                    yard.Beam(Paint.Ivory, middle, Rim(i, .122f, .337f), .005f);
+                }
+            }
+        }
+
+        private static void BuildPoolFence(Batch deck)
+        {
+            // Sag each black screen panel a little between the uprights.
+            for (int i = 0; i < 11; i++)
+            {
+                float x = -.5f + 1.05f * i;
+                deck.Box(Paint.Onyx, x, .63f, -5.2f, .042f, 1.46f, .042f);
+                if (i == 10) break;
+                Vector3 TopEdge(float u) => new Vector3(x + 1.05f * u,
+                    1.30f - .079f * Mathf.Sin(u * Mathf.PI), -5.2f);
+                for (int j = 0; j < 6; j++) deck.Beam(Paint.Onyx, TopEdge(j / 6f), TopEdge((j + 1f) / 6), .023f);
+                for (int j = 1; j < 19; j++)
+                {
+                    var high = TopEdge(j / 19f);
+                    deck.Box(Paint.Steel, high.x, (high.y - .10f) / 2, high.z, .007f, high.y + .10f, .007f);
+                }
+            }
+            deck.Box(Paint.Steel, 4.75f, -.064f, -5.2f, 10.55f, .041f, .038f);
+            for (int i = 0; i < 21; i++)
+                deck.Box(Paint.Onyx, 4.75f, -.025f + i * .061f, -5.2f, 10.5f, .006f, .006f);
+            // Shallow white rods on the property line give a clear lake view.
+            for (int i = 0; i <= 80; i++)
+            {
+                float w = i % 16 == 0 ? .074f : .023f;
+                deck.Box(Paint.Ivory, 10, .60f, -5.2f + .13f * i, w, 1.40f, w);
+                deck.Box(Paint.Ivory, -.4f + .13f * i, .60f, -9.76f, w, 1.40f, w);
+            }
+            foreach (float h in new[] { .036f, 1.276f })
+            {
+                deck.Box(Paint.Ivory, 10, h, 0, .06f, .057f, 10.45f);
+                deck.Box(Paint.Ivory, 4.8f, h, -9.76f, 10.45f, .057f, .06f);
+            }
+        }
+
+        private void BuildShore(Material template)
+        {
+            // Background only. The generated yard ends at x=14 and z=-11.
+            var water = new Batch();
+            water.Box(Paint.Pool, 13, -.39f, -8, 68, .09f, 66);
+            var surface = water.Finish(this, "Water beyond the boundary").GetComponent<Renderer>();
+            var lake = Surface(template, "Evening water", new Color(.125f, .226f, .291f));
+            lake.SetFloat("_Smoothness", .78f);
+            lake.SetFloat("_Metallic", .18f);
+            surface.sharedMaterial = lake;
+            surface.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
+            var bank = new Batch();
+            bank.Box(Paint.Fern, 40, 0, -6, 15, .974f, 60);
+            bank.Box(Paint.Fern, 6, 0, -36, 56, .974f, 14);
+            for (int i = 0; i < 5; i++)
+            {
+                var shade = i % 2 == 0 ? Paint.Mist : Paint.Sand;
+                bank.Bungalow(38 + i % 2, -23 + i * 10, 8.74f, i == 2 ? 6.23f : 3.54f, shade, i == 2);
+                bank.Bungalow(-16 + i * 11, -34 - i % 2, 9.56f, i == 1 ? 6.18f : 3.46f, shade, i == 1);
+            }
+            var opposite = bank.Finish(this, "Houses across the lake").GetComponent<Renderer>();
+            opposite.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
+        }
+
         private void PlantGarden()
         {
             // Two cullable banks with a lower leaf count for the lowest quality tier.
@@ -589,10 +844,12 @@ namespace SpaceDragon.FirstContact
                 {
                     float lateral = side * (i * .74f + Unit() * .29f);
                     var root = new Vector3(11.32f + Unit() * .84f, -.13f, lateral);
-                    bank.Rosette(root, 1.58f + Unit() * 1.53f, leaves);
+                    float hedge = 1.58f + Unit() * 1.53f;
+                    bank.Rosette(root, Mathf.Abs(lateral) < 3.2f ? hedge * .17f : hedge, leaves);
                     float depth = side > 0 ? 6.2f : -10.25f;
-                    bank.Rosette(new Vector3(-5.1f + i * .94f, -.12f, depth + side * Unit() * .7f),
-                        1.47f + Unit() * 1.34f, leaves);
+                    var shrub = new Vector3(-5.1f + i * .94f, -.12f, depth + side * Unit() * .7f);
+                    float crown = 1.47f + Unit() * 1.34f;
+                    bank.Rosette(shrub, side < 0 && i > 4 ? crown * .18f : crown, leaves);
                 }
                 bank.Finish(this, side > 0 ? "Cabbage palms and north border" : "Palms beyond the pool");
             }
@@ -620,13 +877,15 @@ namespace SpaceDragon.FirstContact
                 indices.Add(start); indices.Add(start + 2); indices.Add(start + 3);
             }
             // Desk, keys, coaster, ceramic pot and side cabinets.
-            Shade(-4, 1.19f, .7f, .64f, .25f, .69f);
-            Shade(-4.92f, 1.19f, .775f, .148f, .155f, .73f);
-            Shade(-3.03f, 1.19f, 1.025f, .235f, .238f, .71f);
-            Shade(-4, 1.19f, 1.295f, .27f, .23f, .64f);
+            Shade(-4, Top, .7f, .64f, .25f, .69f);
+            Shade(-4.92f, Top, .775f, .148f, .155f, .73f);
+            Shade(-3.03f, Top, 1.025f, .235f, .238f, .71f);
+            Shade(-4, Top, 1.295f, .27f, .23f, .64f);
             Shade(-4, .08f, 1, 1.64f, .92f, .42f);
             foreach (var x in new[] { -5f, -3f }) Shade(x, .08f, 1, .57f, .77f, .84f);
             Shade(-4.6f, .08f, -1.8f, 1.86f, .91f, .87f);
+            Shade(.825f, -.03f, 2.68f, 1.33f, .688f, .72f);
+            Shade(7.803f, -.1f, 4.674f, .573f, .488f, .74f);
             Shade(3.5f, -.1f, 0, 1.71f, 1.25f, .89f);
             for (int i = 0; i < 5; i++) Shade(1.4f + i * 1.25f, -.1f, -2.7f, .53f, .73f, .74f);
             Shade(4.75f, -.1f, 5.2f, 6.2f, .52f, .54f);
@@ -646,6 +905,79 @@ namespace SpaceDragon.FirstContact
             renderer.sharedMaterial = shade;
             renderer.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
             renderer.receiveShadows = false;
+        }
+
+        private void HideProxy(Transform part)
+        {
+            var face = part.GetComponent<Renderer>();
+            if (face == null || !face.enabled) return;
+            face.enabled = false;
+            hiddenProxies.Add(face);
+        }
+
+        private Renderer BuildScreen(Material template)
+        {
+            var panel = new Mesh { name = "Workstation LCD" };
+            owned.Add(panel);
+            panel.vertices = new[] { new Vector3(-.6f, -.3375f, 0), new Vector3(-.6f, .3375f, 0),
+                new Vector3(.6f, .3375f, 0), new Vector3(.6f, -.3375f, 0) };
+            panel.uv = new[] { Vector2.zero, Vector2.up, Vector2.one, Vector2.right };
+            panel.triangles = new[] { 0, 1, 2, 0, 2, 3 };
+            panel.RecalculateNormals();
+            panel.RecalculateTangents();
+            panel.UploadMeshData(true);
+            var obj = new GameObject("Workstation signal");
+            obj.transform.SetParent(transform, false);
+            obj.transform.localPosition = new Vector3(-4, MonitorY, 1.244f);
+            obj.AddComponent<MeshFilter>().sharedMesh = panel;
+            var screen = obj.AddComponent<MeshRenderer>();
+            screen.sharedMaterial = template;
+            return screen;
+        }
+
+        private static void BuildStair(Batch stair)
+        {
+            // A short landing at the top of the visible flight. Keep the spindle
+            // details inside the horizontal projection of the handrail.
+            for (int i = 0; i < 12; i++)
+            {
+                float x = -6.56f + i * .266f;
+                float h = .249f + Mathf.Min(i, 8) * .163f;
+                stair.Box(Paint.Plaster, x, h / 2 + .08f, -2.705f, .266f, h, .32f);
+                stair.Box(Paint.Walnut, x, h + .08f, -2.706f, .269f, .047f, .382f);
+                foreach (float shift in new[] { -.066f, .066f })
+                {
+                    var rail = .794f + (i < 8 ? shift * .613f : 0);
+                    stair.Box(Paint.Onyx, x + shift, h + .08f + rail / 2, -2.54f, .016f, rail, .016f);
+                    if (shift < 0) continue;
+                    var c = new Vector3(x + shift, h + .499f, -2.54f);
+                    foreach (int sign in Sides)
+                    {
+                        var mid = c + Vector3.right * .046f * sign;
+                        stair.Beam(Paint.Onyx, c - Vector3.up * .08f, mid, .011f);
+                        stair.Beam(Paint.Onyx, mid, c + Vector3.up * .08f, .011f);
+                    }
+                }
+            }
+            stair.Box(Paint.Walnut, -5.496f, 1.774f, -2.54f, 2.526f, .073f, .093f, 31.50f);
+            stair.Box(Paint.Walnut, -5.496f, .871f, -2.532f, 2.655f, .206f, .085f, 31.50f);
+            stair.Box(Paint.Walnut, -3.969f, 2.433f, -2.54f, .967f, .076f, .093f);
+            stair.Box(Paint.Walnut, -3.969f, 1.539f, -2.532f, .967f, .209f, .085f);
+            foreach (float x in new[] { -4.431f, -3.508f })
+                stair.Box(Paint.Walnut, x, 2.03f, -2.528f, .085f, .912f, .085f);
+
+            // Circular face, minute marks and two hands on the wall by the stairs.
+            var center = new Vector3(-1.957f, 1.702f, -2.846f);
+            for (int i = 0; i < 60; i++)
+            {
+                float angle = i * Mathf.PI / 30;
+                var radial = new Vector3(Mathf.Sin(angle), Mathf.Cos(angle), 0);
+                stair.Beam(Paint.Cocoa, center + radial * .406f,
+                    center + new Vector3(Mathf.Sin(angle + Mathf.PI / 30), Mathf.Cos(angle + Mathf.PI / 30), 0) * .406f, .022f);
+                stair.Beam(Paint.Steel, center + radial * (i % 5 == 0 ? .305f : .367f), center + radial * .387f, i % 5 == 0 ? .021f : .008f);
+            }
+            stair.Beam(Paint.Onyx, center, center + new Vector3(.165f, .097f, 0), .023f);
+            stair.Beam(Paint.Onyx, center, center + new Vector3(-.221f, .161f, 0), .014f);
         }
 
         private void SetDisplay(Renderer monitor)
@@ -726,7 +1058,7 @@ namespace SpaceDragon.FirstContact
             ceiling.SetActive(eye.y < 2.48f || eye.x > 1.2f);
             shelves.SetActive(eye.z < 2.42f);
             stairs.SetActive(eye.z > -2.43f);
-            side.SetActive(eye.x > -7.24f);
+            side.SetActive(eye.x > -7.02f);
             patioDoor.SetActive(eye.x < -.81f || eye.x > -.16f);
             awning.SetActive(eye.x > 1.2f || eye.y < 2.3f);
         }
@@ -736,7 +1068,7 @@ namespace SpaceDragon.FirstContact
             RestoreSurfaces();
             if (viewer != null) viewer.backgroundColor = oldSky;
             if (display != null) display.sharedMaterial = previousDisplay;
-            foreach (var picket in pickets) if (picket != null) picket.enabled = true;
+            foreach (var proxy in hiddenProxies) if (proxy != null) proxy.enabled = true;
             foreach (var item in owned) Destroy(item);
         }
     }

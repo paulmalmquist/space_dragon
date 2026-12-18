@@ -22,10 +22,16 @@ namespace SpaceDragon.Traversal.Tests
         {
             var block = HomeBlockData.Create();
             Assert.AreEqual("luke-playground-v001", world.id);
-            Assert.AreEqual(block.solids.Length + 4, world.solids.Length);
+            // The practice scene keeps the original single-room footprint.
+            var shared = Array.FindAll(block.solids, solid =>
+                !solid.id.StartsWith("kitchen-", StringComparison.Ordinal) && solid.id != "dining-table");
+            Assert.AreEqual(block.solids.Length - 6, shared.Length);
+            Assert.AreEqual(shared.Length + 4, world.solids.Length);
             Assert.AreEqual(block.anchors.Length + 1, world.anchors.Length);
             Assert.AreEqual(14, world.sparks.Length);
-            for (int index = 0; index < block.solids.Length; index++) Assert.AreEqual(block.solids[index].id, world.solids[index].id);
+            for (int index = 0; index < shared.Length; index++) Assert.AreEqual(shared[index].id, world.solids[index].id);
+            Assert.AreEqual(-7.4, Array.Find(world.solids, solid => solid.id == "house-west").maxX);
+            Assert.AreEqual(-1.5, Array.Find(world.solids, solid => solid.id == "patio").minZ);
             var ids = new HashSet<string>();
             foreach (var solid in world.solids) Assert.IsTrue(ids.Add(solid.id), solid.id);
             Assert.IsNotNull(world.FindAnchor("playset-mast"));

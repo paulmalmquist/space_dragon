@@ -11,7 +11,7 @@ const podX = 3.5;
 
 /** Horizontal footprints shared with the paver geometry. Width follows X and depth follows Z. */
 export const YARD_PAVERS = [
-  ...Array.from({ length: 5 }, (_, i) => ({ x: 1.3 + i * 1.2, z: -2.75, width: .62, depth: .9 })),
+  ...Array.from({ length: 3 }, (_, i) => ({ x: 3.7 + i * 1.2, z: -2.75, width: .62, depth: .9 })),
   ...Array.from({ length: 5 }, (_, i) => ({ x: 5.4 + i * .92, z: .4 + (i % 2) * .12, width: .9, depth: .62 })),
 ] as const;
 
@@ -50,7 +50,7 @@ const patches = (x: number, z: number) =>
 
 function clearance(x: number, z: number) {
   // Signed distance in the horizontal plane. Fade into the edge of the walk, not across it.
-  let gap = Math.min(Math.max(x - 2.7, Math.abs(z) - 1.5), Math.max(Math.abs(x - 6), Math.abs(z + 2.8)) - .425);
+  let gap = Math.min(Math.max(x - 2.7, Math.abs(z) - 4), Math.max(Math.abs(x - 6), Math.abs(z + 2.8)) - .425);
   for (const pad of YARD_PAVERS) {
     gap = Math.min(gap, Math.max(Math.abs(x - pad.x) - pad.width / 2, Math.abs(z - pad.z) - pad.depth / 2));
   }

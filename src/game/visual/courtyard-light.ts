@@ -30,6 +30,12 @@ class PatioSpill extends MaterialPluginBase {
         // Cool reflected pool light, kept outside the door.
         vec2 poolDelta = max(abs(yardP.xz - vec2(4.1,-7.45)) - vec2(3.1,1.4),vec2(0.));
         spill += vec3(.014,.22,.28) * max(0.,1. - .25 * dot(poolDelta,poolDelta));
+        // Pair of soffit downlights over the seating bay and pool approach.
+        vec3 ceilingDelta = vec3(1.09,2.58,2.61*sign(yardP.z))-yardP;
+        float ceilingD2 = dot(ceilingDelta,ceilingDelta);
+        float cone = max(0.,ceilingDelta.y) * inversesqrt(ceilingD2+.001);
+        float facingLamp = max(.05, dot(normalW, normalize(ceilingDelta)));
+        spill += vec3(1.,.63,.34)*facingLamp*smoothstep(.54,.97,cone)*2.5/(.71+ceilingD2);
         finalDiffuse += surfaceAlbedo * spill;
       `,
     };
@@ -39,7 +45,7 @@ class PatioSpill extends MaterialPluginBase {
 export function lightCourtyard(scene: Scene) {
   for (const material of scene.materials) {
     if (material instanceof PBRMaterial &&
-        /^(block\.(grass|wall\.home|fence|trim|dark-metal|garage-door)|home\.(pool-deck|pavers|safety-pad)|yard\.grass-blades)$/.test(material.name)) {
+        /^(block\.(grass|wall\.home|fence|trim|dark-metal|garage-door)|home\.(pool-deck|pavers|safety-pad|wicker|courtyard-metal|soffit)|yard\.grass-blades)$/.test(material.name)) {
       new PatioSpill(material);
     }
   }
@@ -67,7 +73,7 @@ export function contactShade(scene: Scene) {
   pod.position.set(3.5,.018,0);
   const floor = (x: number, z: number) => {
     if (x < -.27) return HOME_FLOOR + .017;
-    if (x < 2.7 && Math.abs(z) < 1.5) return .065;
+    if (x < 2.7 && Math.abs(z) < 4) return .065;
     return .007;
   };
   return (hero: {x: number; z: number}, other: {x: number; z: number; visible: boolean} | undefined, story: boolean, arrived: boolean) => {

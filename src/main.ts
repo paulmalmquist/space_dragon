@@ -1,4 +1,5 @@
 import './style.css';
+import { connectHouseTour } from './ui/house-tour';
 import { suitArt } from './game/contact-illustrations';
 import { contactMap } from './game/contact-map';
 import { isWalkLeg } from './game/contact-walk';
@@ -8,7 +9,7 @@ import type { StoryAction } from './game/state';
 import { loadCheckpoint, saveCheckpoint } from './game/checkpoint';
 import { storyContent, hintPrompt, SUIT_CARDS } from './game/first-contact-content';
 import { createNarrator } from './game/narrator';
-import { copyExplorationState, createExplorationState, sparkCount, SPARK_IDS } from './game/navigation';
+import { copyExplorationState, createExplorationState, practiceLocation, sparkCount, SPARK_IDS } from './game/navigation';
 import type { InteractionTarget } from './game/navigation';
 import type { NavigationStatus } from './game/scene';
 import { loadExploration, saveExploration } from './game/exploration-save';
@@ -23,6 +24,7 @@ document.querySelector<HTMLDivElement>('#app')!.innerHTML = `
     <a class="quiet dogfight-link" href="${import.meta.env.BASE_URL}dogfight/">Dogfight Lab ↗</a>
     <a class="quiet arena-link" href="${import.meta.env.BASE_URL}arena/">Luke's Arena ↗</a>
 
+    <button type="button" class="quiet" id="tour-open">House tour</button>
     <nav id="play-modes" class="play-modes" aria-label="Choose an adventure" hidden><button class="quiet" id="mode-explore">Walk around</button><button class="quiet" id="mode-story">First Contact</button></nav>
     <button class="quiet" id="sound" aria-label="Turn narrator sound on">♫ <span id="sound-state">Sound off</span></button>
     ${import.meta.env.DEV ? '<button class="quiet" id="notebook-open">Idea notebook ↗</button>' : ''}
@@ -130,6 +132,7 @@ const narrator = createNarrator(message => { $('narrator-status').textContent = 
 try { view = createFirstContact($<HTMLCanvasElement>('game')); }
 catch (error) { console.error('The 3D view failed to start:', error); $('render-error').hidden = false; $('render-error').textContent = 'The 3D view could not start. Try Chrome with WebGL enabled. The story controls still work.'; }
 const disposeVisualControls = connectVisualControls(view);
+connectHouseTour(view);
 view?.setExplorationState(explorationState);
 view?.onStoryArrival(leg => {
   if (state.phase === leg && started && !navigationMode && !paused) apply(nextAction(state));
@@ -308,9 +311,10 @@ function renderNavigationHud() {
   $('mode-story').setAttribute('aria-pressed', 'false');
   $('mode-explore').setAttribute('aria-pressed', 'true');
   const place = navigationStatus ?? explorationState.player;
-  $('location').textContent = place.x < -0.5 && place.x > -7.5 && Math.abs(place.z) < 3 ? 'HOME · LIVING ROOM'
-    : place.x >= -0.5 && place.x <= 10 && Math.abs(place.z) <= 5.3 ? 'HOME · BACKYARD'
-      : place.x > 15 ? 'HOME BLOCK · LAKE DOCK' : place.x < -20 ? 'HOME BLOCK · STREET' : 'HOME BLOCK';
+  const location = practiceLocation(place);
+  const inDiningWing = location === 'HOME · KITCHEN' || location === 'HOME · DINING ROOM';
+  $('location').textContent = location;
+  $('navigation-hud').classList.toggle('compact-room', inDiningWing);
   $('restart').textContent = 'Reset walk';
   $('help').hidden = false;
   $('action-icon').textContent = nearbyTarget ? '✋' : '➜';
@@ -320,7 +324,8 @@ function renderNavigationHud() {
   $('nav-target').textContent = nearbyTarget ? `${nearbyTarget.label} · SPACE / ENTER`
     : navigationStatus?.mode === 'swing' ? 'Swinging · let go of SHIFT to fly · SPACE to leap off'
       : candidate === 'perch' ? 'Hold SHIFT · zip to the gold perch ring'
-        : candidate === 'swing' ? 'Hold SHIFT · swing from the glowing ring' : 'Explore the home block';
+        : candidate === 'swing' ? 'Hold SHIFT · swing from the glowing ring'
+          : inDiningWing ? 'The doorway beside the cabinets leads back to the TV' : 'Explore the home block';
   $('nav-target').dataset.state = nearbyTarget ? 'use' : candidate ? 'tether' : navigationStatus?.mode === 'swing' ? 'swing' : 'idle';
   const count = Number(explorationState.collected.includes('training-module'));
   $('nav-inventory').dataset.count = String(count);

@@ -3,7 +3,8 @@
  * Run after build.mjs. Use Playwright Chromium by default (npx playwright
  * install chromium), or set FC_CHROME to an existing Chromium executable.
  * The short check goes to the signal. --full walks both legs, scans and
- * resumes a saved checkpoint, using only the real UI and keyboard.
+ * resumes a saved checkpoint and walks into and out of the kitchen from a
+ * practice save, using only the real UI and keyboard for gameplay.
  */
 import { chromium } from '@playwright/test';
 import assert from 'node:assert/strict';
@@ -21,7 +22,7 @@ const receipt = JSON.parse(readFileSync(join(out, 'receipt.json'), 'utf8'));
 assert.equal(artifact, receipt.sha256, 'Rebuild First-Contact.html and its receipt together.');
 
 const full = process.argv.includes('--full');
-const unexpectedRequests = [], errors = [], workers = [], phases = [];
+const unexpectedRequests = [], errors = [], workers = [], phases = [], tour = [], rooms = [];
 const browser = await chromium.launch({
   executablePath: process.env.FC_CHROME || undefined,
   args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--disable-background-networking'],
@@ -47,6 +48,15 @@ try {
   page.on('worker', worker => workers.push(worker.url().split(':')[0]));
   await page.addInitScript(() => {
     try { localStorage.setItem('space-dragon.visual-quality.v1', 'low'); } catch { /* optional preference */ }
+  });
+
+  // The isolated browser profile starts beside the TV. Seed once, so the
+  // story reload also tests that opening the tour preserved practice data.
+  if (full) await page.addInitScript(() => {
+    const key = 'space-dragon.exploration.v1';
+    if (!localStorage.getItem(key)) localStorage.setItem(key, JSON.stringify({
+      version: 2, player: { x: -6.4, z: 1.42, yaw: -Math.PI/2 }, collected: [],
+    }));
   });
 
   const photo = name => page.screenshot({ path: join(out, name + '.jpg'), quality: 85 });
@@ -81,7 +91,40 @@ try {
   assert.equal(loaded.ready.assetLoaded, 'true');
   assert.equal(loaded.ready.planting, 'ready', 'Load the bundled vegetation models without falling back.');
   assert.equal(loaded.ready.visualReady, 'true');
+  // Visit the actual production tour before play, then enter it again with
+  // a checkpoint on disk. Its camera must not write to either save slot.
+  const reviewHome = async (all) => {
+    const store = () => page.evaluate(() => JSON.stringify(Object.entries(localStorage).sort()));
+    const before = await store();
+    const views = ['lounge','dining','kitchen','workstation','threshold','lanai','pool','lakeside','lawn'];
+    await page.locator('#tour-open').click();
+    const modal = page.locator('#house-tour[open]');
+    await modal.waitFor();
+    const checkView = async expected => {
+      await page.waitForFunction(value => document.querySelector('#house-tour[open]')?.dataset.shot === value, expected);
+      assert.equal(await modal.locator('button[aria-current=true]').count(), 1);
+      if (all) tour.push(expected);
+    };
+    await checkView('lounge');
+    if (all) {
+      for (const name of views.slice(1)) {
+        await page.keyboard.press('ArrowRight');
+        await checkView(name);
+      }
+      await page.locator('#tour-next').click();
+      await checkView('lounge');
+      await page.keyboard.press('Escape');
+    } else {
+      await page.locator('#tour-prev').click();
+      await checkView('lawn');
+      await page.locator('#tour-close').click();
+    }
+    await page.waitForFunction(() => !document.body.classList.contains('touring'));
+    assert.equal(await store(),before);
+    assert.equal(await page.locator('#begin-screen').isVisible(),true);
+  };
   await photo('title');
+  if (full) await reviewHome(true);
   await page.locator('#begin-sound').click();
   await phase('living-room');
   await page.waitForTimeout(800);
@@ -110,13 +153,30 @@ try {
     await walkTo('map');
     await photo('map');
     await page.reload();
+    await reviewHome(false);
     await page.locator('#begin-quiet').click();
     await phase('map');
+    await page.locator('#mode-explore').click();
+    const room = async (name, key) => {
+      if (key) await page.keyboard.down(key);
+      try {
+        await page.waitForFunction(value => document.querySelector('#location')?.textContent === 'HOME · ' + value,
+          name, { polling: 100 });
+        rooms.push(name);
+        console.log('Walk around', name);
+      } finally { if (key) await page.keyboard.up(key); }
+    };
+    await room('LIVING ROOM');
+    await room('KITCHEN','w');
+    await page.locator('#navigation-hud.compact-room').waitFor();
+    await photo('practice-kitchen');
+    await room('LIVING ROOM','s');
+    await page.locator('#navigation-hud:not(.compact-room)').waitFor();
   }
   assert.deepEqual(errors, []);
   assert.deepEqual(unexpectedRequests, []);
   assert.equal(hash(), artifact, 'The offline file changed during the test.');
-  const result = { artifact, browser: browser.version(), offline: true, full, workers, errors, unexpectedRequests, phases, loaded };
+  const result = { artifact, browser: browser.version(), offline: true, full, workers, errors, unexpectedRequests, phases, tour, rooms, loaded };
   writeFileSync(join(out, 'checked.json'), JSON.stringify(result, null, 2));
   console.log('Offline check passed', result);
 } finally {

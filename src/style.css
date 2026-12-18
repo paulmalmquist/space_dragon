@@ -99,6 +99,10 @@ body[data-mode="exploration"] #world-cue { display: none !important; }
 .navigation-hud .eyebrow { font-size: 8px; margin: 0 0 6px; }
 .navigation-hud h2 { font-size: 20px; margin: 4px 0 6px; }
 .navigation-hud > p { color: #adbfcd; font-size: 11px; line-height: 1.6; margin: 6px 0; }
+.navigation-hud.compact-room { width: fit-content; padding: 6px 12px; }
+.navigation-hud.compact-room :is(.eyebrow, h2, .nav-brief) { display: none; }
+.navigation-hud.compact-room #nav-message { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.navigation-hud.compact-room #nav-sparks { border: 0; padding-top: 0; margin-top: 4px; }
 .navigation-hud .nav-count { display: flex; align-items: center; gap: 8px; margin: 4px 0; font-size: 12px; font-variant-numeric: tabular-nums; }
 .navigation-hud .nav-count span { display: inline-grid; place-items: center; width: 20px; height: 20px; border-radius: 5px; background: #ffffff10; }
 .navigation-hud #nav-sparks { color: #ffe3a1; border-top: 1px solid #ffffff12; padding-top: 10px; margin-top: 10px; }
@@ -232,4 +236,36 @@ body[data-mode="exploration"] .action-bar { left: 50%; right: auto; transform: t
   .suit-card > svg { height: 105px; }
   .suit-card h3 { font-size: 18px; }
   .scan-targets { bottom: 38%; }
+}
+
+/* Title-screen tour. Keep the scene's viewport and backing buffer unchanged
+   so stepping through rooms does not resize or advance the adventure. */
+.playing #tour-open { display: none; }
+#tour-open { border-color: #486276; color: var(--ice); }
+#house-tour { inset: 0; box-sizing: border-box; width: 100%; max-width: none; height: 100svh; max-height: none; margin: 0; padding: 0; border: 0; border-radius: 0; color: white; background: transparent; touch-action: pan-y; }
+#house-tour::backdrop { background: transparent; backdrop-filter: none; }
+.touring { overflow: hidden; }
+.touring #begin-screen { visibility: hidden; }
+.touring .masthead > :not(.wordmark) { visibility: hidden; }
+.touring .play-area { min-height: 0; }
+.touring .play-area::after { background: linear-gradient(transparent 72%,#020a16d1); }
+.tour-bar, .tour-strip { position: absolute; display: flex; align-items: center; gap: 20px; right: var(--edge); }
+.tour-bar { top: 0; height: var(--bar); font-size: 11px; text-transform: uppercase; letter-spacing: .16em; color: var(--ice); }
+#tour-close { display: flex; align-items: center; gap: 10px; padding: 6px 10px; color: white; }
+#tour-close span { font-size: 18px; line-height: 1; }
+.tour-strip { left: var(--edge); bottom: clamp(37px,6.8vh,69px); justify-content: space-between; }
+.tour-caption { display: grid; gap: 5px; text-shadow: 0 2px 8px #0009; }
+.tour-caption small { font: 700 11px system-ui; letter-spacing: .24em; color: var(--gold); }
+.tour-caption strong { font-size: clamp(21px,3.15vw,46px); font-weight: 630; letter-spacing: -.037em; line-height: 1.04; }
+.tour-step { display: flex; gap: 10px; }
+.tour-step button { width: 46px; height: 46px; border: 1px solid #ffffff55; border-radius: 50%; background: #081423b3; font: 21px system-ui; color: white; }
+.tour-step button:hover, .tour-step button:focus-visible { background: var(--ice); color: #071626; }
+.tour-progress { display: flex; gap: 5px; position: absolute; bottom: 0; left: var(--edge); right: var(--edge); }
+.tour-progress button { flex: 1; min-width: 0; padding: 0; border: 0; height: clamp(33px,5.6vh,56px); background: transparent; }
+.tour-progress button::before { content: ""; display: block; background: #ffffff40; height: 3px; }
+.tour-progress button[aria-current=true]::before, .tour-progress button:hover::before { background: var(--ice); }
+@media (max-width: 650px) {
+  .tour-bar > span { display: none; }
+  .tour-step button { width: 40px; height: 40px; }
+  body:not(.playing) .masthead > .wordmark { font-size: 0; }
 }

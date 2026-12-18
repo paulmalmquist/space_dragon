@@ -1,3 +1,4 @@
+import { HOUSE_VIEWS } from './home-tour';
 import { Color3, Color4, Vector3 } from '@babylonjs/core/Maths/math';
 import { PBRMaterial } from '@babylonjs/core/Materials/PBR/pbrMaterial';
 import { CubeTexture } from '@babylonjs/core/Materials/Textures/cubeTexture';
@@ -121,8 +122,9 @@ export function createFirstContactVisuals(scene: Scene, cameras: Camera[], home 
   };
 }
 
-export type VisualShot = 'home' | 'arrival' | 'reveal';
+export type VisualShot = keyof typeof VISUAL_SHOTS;
 export const VISUAL_SHOTS = {
+  ...HOUSE_VIEWS,
   home: { alpha: -Math.PI / 2.6, beta: 1.05, radius: 11, target: new Vector3(-3.3, 1.1, 0) },
   arrival: { alpha: -Math.PI / 2.6, beta: 1.05, radius: 7, target: new Vector3(3.5, 1.1, 0) },
   reveal: { alpha: -Math.PI / 2.2, beta: 1.2, radius: 5, target: new Vector3(3.5, 1.25, 0) },

@@ -11,6 +11,7 @@
 | Question | Start here | What the result tells us |
 | --- | --- | --- |
 | Can a child follow the signal and get home? | **First Contact** desktop HTML or the story at the browser root | The complete browser opening through the preschool map. The portable file contains only the opening and practice. |
+| Does the house feel familiar? | **House tour** on the First Contact title screen, then **Walk around** | [Nine camera views](docs/reports/2026-12-18-house-tour.md) and a playable route through the opening beside the TV. The tour leaves the story checkpoint alone. |
 | How does this feel on the family PC? | **First Contact for Windows** regenerated from the review revision | Native camera, lighting, controls, sound and performance. A reference compile cannot answer this. |
 | Is an individual mechanic working? | **Walk around**, **Arena**, **Town Drive** or **Dogfight** | A practice result. It does not unlock story rewards. |
 | How does the new city movement feel? | [**Relay Run · draft 38**](https://github.com/paulmalmquist/space_dragon/pull/38) | A separate experiment. Keep its branch, saves and evidence distinct. |
@@ -21,7 +22,7 @@
 
 ### First rollout
 
-1. **Make the opening repeatable.** Show the branch, revision, platform and save scope. Pin First Contact, the three house views, movement and camera, the audio mix and a checkpoint before the return walk. A reviewer should be able to compare two versions in the same place.
+1. **Make the opening repeatable.** Show the branch, revision, platform and save scope. Pin First Contact, the nine house views, movement and camera, the audio mix and a checkpoint before the return walk. A reviewer should be able to compare two versions in the same place.
 2. **Prove the first two recoveries.** Add a mission picker with pre-pickup, carrying, installed and next-day states. Test Luke and Maria first, then Luna and Lyla. Keep the player's first trip at Space Blocks. Use presets for both missions instead of duplicating whole builds.
 3. **Expand when the mechanics are ready.** Add the same review controls to the assembled dragon, travel, combat and each new planet. Rehearse Tunnel Run after both flight models work. Add headset review only if the [VR prototype](docs/engineering/VR_READINESS.md) is commissioned.
 
@@ -58,7 +59,7 @@ Does the place feel familiar at the scale a player sees?
 | Option | Availability | When | Priorities | Start from | What to check |
 | --- | --- | --- | --- | --- | --- |
 | Family and suits | Partial | Now | 3, 4, 8 | Generic rigs and five concept cards | Turn each character in daylight and room light. Switch clothes, armor and poses. Check eyes, hands, proportions and whether a power reads from across the room. |
-| House and backyard | Playable | Now | 3, 4, 5 | First Contact and visual presets | Compare the desk, patio and return views against H01–H06. Walk both ways with Dad and check the sightline to the pod. Extend the route to H07–H10 after layout review. |
+| House and backyard | Playable | Now | 3, 4, 5 | First Contact → House tour | Review H01–H07. Compare the kitchen, dining table, desk and patio with the walkthrough. Check the story route in both directions and the new rooms in Walk around. |
 | Neighborhood and van | Partial | Next | 4, 5, 6 | Town Drive and street study | Walk and drive N01–N06 from the court to the gate. Check turn direction, lake, palms, passengers and traffic. Stop at the curb and resume on foot. |
 | Destinations and planets | Planned | Later | 5, 7, 15 | Destination scene presets | Use one arrival route to compare school and shop entrances, N07–N08. Reuse it to test alien terrain, landmarks and sightlines from ground and air. |
 
@@ -162,6 +163,8 @@ Use [the existing Unity project](unity/SpaceDragon/README.md) at 6000.6.7f1. Run
 
 | Date | Build | Evidence | Still open |
 | --- | --- | --- | --- |
+| 2026-12-18 | SD-104 · House tour | [Portable build ed227ca1 and nine views](docs/reports/2026-12-18-house-tour.md) | H01–H07 layout review, kitchen return and garage connection. Unity coverage remains partial. |
+| 2026-12-18 | [9edc93a](https://github.com/paulmalmquist/space_dragon/commit/9edc93a3012bd47aedb5f61e551cd3bcccd2b79f) · Twilight | [Foundation and game checks](https://github.com/paulmalmquist/space_dragon/actions/runs/50369926430) and [controller checks](https://github.com/paulmalmquist/space_dragon/actions/runs/50369926439) passed. | Previous comparison build. |
 | 2026-12-18 | SD-104 · First Contact at twilight | [Portable build d71710ff, checks and camera views](docs/reports/2026-12-18-home-light.md) | Match the Unity player, measure on hardware and review house proportions. |
 | 2026-12-18 | [dfb3dc1](https://github.com/paulmalmquist/space_dragon/commit/dfb3dc145c769597f1c1205d072bd19d0d20590e) | [Foundation and game checks](https://github.com/paulmalmquist/space_dragon/actions/runs/50361509748) and [simulated controller](https://github.com/paulmalmquist/space_dragon/actions/runs/50361509795) passed. | Unity player and physical device review remain open. |
 | 2026-12-18 | SD-102 opening | [Build hash, commands and checks](docs/reports/2026-12-18-first-contact.md) | Windows rebuild, real-device review, launcher consolidation and archived-copy check |

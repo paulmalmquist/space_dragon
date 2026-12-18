@@ -14,6 +14,7 @@ import type { Mesh } from '@babylonjs/core/Meshes/mesh';
 import type { PBRMaterial } from '@babylonjs/core/Materials/PBR/pbrMaterial';
 import { addArrivalGroundDetail } from './world/arrival-ground';
 import { createFirstContactVisuals, VISUAL_SHOTS } from './visual/first-contact-visuals';
+import { HOUSE_VIEWS, isHouseView } from './visual/home-tour';
 import type { VisualShot } from './visual/first-contact-visuals';
 import { createRenderQualityController } from './runtime/quality-controller';
 import { isVisualQuality } from './runtime/quality';
@@ -26,7 +27,7 @@ import { createThirdPersonCamera } from './third-person-camera';
 import { collectSparks, copyExplorationState, createExplorationState, nearestInteraction, interact, INTERACTION_TARGETS, savablePose, sparkCount, SPARK_IDS } from './navigation';
 import type { ExplorationState, InteractionTarget } from './navigation';
 import type { CameraInput } from './gamepad';
-import { HOME_BLOCK, HOME_FLOOR, HOUSES } from './traversal/home-block';
+import { HOME_BLOCK, HOME_FLOOR, HOUSES, PATIO } from './traversal/home-block';
 import { createHero, HERO_EVENT, selectAnchor, settleHero, stepHero, travelDirection } from './traversal/hero';
 import type { HeroMode, HeroState } from './traversal/hero';
 import { MAX_FRAME_SECONDS, TRAVERSAL_STEP, TUNING } from './traversal/tuning';
@@ -96,7 +97,7 @@ export function createFirstContact(canvas: HTMLCanvasElement) {
   presentation.setQuality(quality.profile);
   const performanceMonitor = createRenderPerformanceMonitor(scene, engine, canvas);
   // Keep to four direct lights. The photographed sky supplies diffuse fill.
-  const screenLight = new PointLight('monitor.light', new Vector3(-4.16, 1.65, .88), scene);
+  const screenLight = new PointLight('monitor.light', new Vector3(-4.16, 1.43, .88), scene);
   screenLight.diffuse = new Color3(.19, .59, 1);
   screenLight.intensity = 1.15;
   screenLight.radius = .43;
@@ -289,18 +290,20 @@ export function createFirstContact(canvas: HTMLCanvasElement) {
   let visualReadyFrames = 0;
   let savedStoryCamera: { alpha: number; beta: number; radius: number; target: Vector3 } | undefined;
   const home = HOUSES[0];
-  const heroIndoors = () => hero.x < -0.3 && hero.x > -7.5 && Math.abs(hero.z) < 3 && hero.y < 2;
+  const heroIndoors = () => hero.x < -0.3 && hero.x > -13.4 && Math.abs(hero.z) < 3 && hero.y < 2;
   const clearVisualShot = () => {
     if (!visualShot) return;
     visualShot = null;
     if (savedStoryCamera) {
+      camera.setTarget(savedStoryCamera.target);
       camera.alpha = savedStoryCamera.alpha;
       camera.beta = savedStoryCamera.beta;
       camera.radius = savedStoryCamera.radius;
-      camera.setTarget(savedStoryCamera.target);
       savedStoryCamera = undefined;
     }
+    camera.upperBetaLimit = 1.45;
     camera.inertialAlphaOffset = camera.inertialBetaOffset = camera.inertialRadiusOffset = 0;
+    if (!walking && !navigationEnabled) camera.attachControl(canvas,true);
     frameStory();
     if (navigationEnabled || walking) { camera.detachControl(); scene.activeCamera = follow.camera; }
     else scene.activeCamera = camera;
@@ -438,8 +441,8 @@ export function createFirstContact(canvas: HTMLCanvasElement) {
     follow.update(frame, dt, reducedMotion);
     avatar.setEnabled(!follow.insideAvatar);
     avatar.update({ ...frame, anchor: null, focus: leg === 'signal'
-      ? { x: 3.5, y: 1.1, z: 0 } : { x: -4, y: 1.65, z: 1.2 } }, dt, reducedMotion);
-    contact.step(dt, Math.hypot(hero.x - oldX, hero.z - oldZ), heroIndoors() || (hero.x >= -.5 && hero.x < 2.7 && Math.abs(hero.z) < 1.5));
+      ? { x: 3.5, y: 1.1, z: 0 } : { x: -4, y: 1.51, z: 1.2 } }, dt, reducedMotion);
+    contact.step(dt, Math.hypot(hero.x - oldX, hero.z - oldZ), heroIndoors() || (hero.x >= PATIO.minX && hero.x < PATIO.maxX && hero.z > PATIO.minZ && hero.z < PATIO.maxZ));
     aimShadows(frame.x, frame.z);
   }
   scene.onBeforeRenderObservable.add(() => {
@@ -519,36 +522,37 @@ export function createFirstContact(canvas: HTMLCanvasElement) {
       avatar.setEnabled(!visualShot);
       if (!visualShot) {
         const homeView = state.phase === 'living-room' || state.phase === 'signal' || state.phase === 'map';
-        const focus = homeView ? { x: -4, y: 1.65, z: 1.2 } : { x: 3.5, y: state.flags.coreAwake ? 2.72 : 1.35, z: 0 };
+        const focus = homeView ? { x: -4, y: 1.51, z: 1.2 } : { x: 3.5, y: state.flags.coreAwake ? 2.72 : 1.35, z: 0 };
         const interaction = still ? 0 : Math.sin(Math.PI * Math.min(1, (elapsed - reachTime) / .94));
         avatar.update({ ...subject(), anchor: null, focus, interaction: reachTime ? interaction : 0 }, dt, reducedMotion);
       }
       // Story and review cameras look into the living room through the section cut.
       const position = camera.position;
       const inside = position.x > home.minX - 1.5 && position.x < home.maxX + 1.5 && position.z > home.minZ - 1.5 && position.z < home.maxZ + 1.5 && position.y < home.ridge + 1;
-      block.setCutaway(camera.target.x < -0.5 || inside);
+      block.setCutaway(!isHouseView(visualShot) && (camera.target.x < -0.5 || inside));
       aimShadows(camera.target.x, camera.target.z);
     }
     companion?.update(state.phase, walking, hero, dt, reducedMotion, navigationEnabled || !!visualShot);
     block.update(dt, elapsed, still);
     ring.rotation.y = still ? 0 : elapsed * 0.35;
     const arrival = !navigationEnabled && !visualShot && state.phase === 'signal';
-    showPod(navigationEnabled || !!visualShot || (state.phase !== 'living-room' && !impactPending));
+    const tour = isHouseView(visualShot);
+    showPod(!tour && (navigationEnabled || !!visualShot || (state.phase !== 'living-room' && !impactPending)));
     shade(hero, companion?.snapshot(), !navigationEnabled && !visualShot, podVisible);
     const afterglow = !still && arrival && phaseTime >= .48 ? Math.exp(-3.8 * (phaseTime - .48)) : 0;
     glow.intensity = podVisible ? 8 + afterglow * 65 + (still ? 0 : Math.sin(elapsed * 2) * .35) : 0;
     warm.intensity = 9.6 - 7 * afterglow;
     screenLight.intensity = arrival ? 1.62 + afterglow * 1.25 : 1.18;
-    block.setMapActive(!navigationEnabled && state.flags.mapRevealed);
-    block.setSignalActive(navigationEnabled ? elapsed < computerSignalUntil : state.phase === 'signal' || state.phase === 'archive');
+    block.setMapActive(!tour && !navigationEnabled && state.flags.mapRevealed);
+    block.setSignalActive(!tour && (navigationEnabled ? elapsed < computerSignalUntil : state.phase === 'signal' || state.phase === 'archive'));
     const nearPod = Math.hypot(hero.x - 3.5, hero.z) < 2.6;
     contact.update(heroIndoors(), nearPod && !visualShot);
     markers.forEach((marker, index) => {
-      marker.isVisible = !navigationEnabled && state.phase === 'scan';
+      marker.isVisible = !tour && !navigationEnabled && state.phase === 'scan';
       marker.scaling.setAll(index === selected ? 1.7 + (still ? 0 : Math.sin(elapsed * 3) * 0.1) : 1);
     });
-    projection.update(dt, navigationEnabled ? navigationPodOpen : state.flags.coreAwake,
-      !navigationEnabled && state.flags.archiveCardSymbol, still, selected);
+    projection.update(dt, !tour && (navigationEnabled ? navigationPodOpen : state.flags.coreAwake),
+      !tour && !navigationEnabled && state.flags.archiveCardSymbol, still, selected);
     frames++;
     frameTimes.push(engine.getDeltaTime());
     if (frameTimes.length > 120) frameTimes.shift();
@@ -563,6 +567,11 @@ export function createFirstContact(canvas: HTMLCanvasElement) {
   // The static shots use a vertical FOV. Widen the lens on a tall screen so
   // both people and the object they are looking at stay within the frame.
   function frameStory() {
+    if (isHouseView(visualShot)) {
+      const ratio = canvas.clientWidth / Math.max(1,canvas.clientHeight);
+      camera.fov = 2 * Math.atan(Math.tan(HOUSE_VIEWS[visualShot].fov/2)*Math.min(1.72, Math.max(1,1.25/ratio)));
+      return;
+    }
     if (navigationEnabled || visualShot) return;
     const atHome = ['living-room', 'signal', 'map'].includes(state.phase);
     const aspect = canvas.clientWidth / Math.max(1, canvas.clientHeight);
@@ -598,10 +607,10 @@ export function createFirstContact(canvas: HTMLCanvasElement) {
       camera.attachControl(canvas, true);
       cameraPan.setAll(0);
       camera.inertialAlphaOffset = camera.inertialBetaOffset = camera.inertialRadiusOffset = 0;
-      cameraAnchor = atHome ? new Vector3(-3.62, 1.35, .39) : new Vector3(3.12, reveal ? 1.83 : 1.13, 0);
+      cameraAnchor = atHome ? new Vector3(-3.59, 1.17, .39) : new Vector3(3.12, reveal ? 1.83 : 1.13, 0);
       camera.setTarget(cameraAnchor);
       frameStory();
-      camera.radius = atHome ? 3.37 : reveal ? 5.3 : 4.3;
+      camera.radius = atHome ? 3.27 : reveal ? 5.3 : 4.3;
       camera.alpha = atHome ? -2.67 : -1.87;
       camera.beta = atHome ? 1.40 : reveal ? 1.47 : 1.33;
       podAsset?.setOpen(reveal || state.phase === 'map', fromAction && state.phase === 'suits' && !reducedMotion);
@@ -697,12 +706,16 @@ export function createFirstContact(canvas: HTMLCanvasElement) {
       cancelDrag();
       const shot = VISUAL_SHOTS[value];
       scene.activeCamera = camera;
-      camera.setTarget(shot.target);
+      camera.upperBetaLimit = isHouseView(value) ? 1.73 : 1.45;
+      camera.setTarget(shot.target.clone());
       camera.alpha = shot.alpha;
       camera.beta = shot.beta;
       camera.radius = shot.radius;
       camera.inertialAlphaOffset = camera.inertialBetaOffset = camera.inertialRadiusOffset = 0;
-      camera.attachControl(canvas, true);
+      if (isHouseView(value)) {
+        camera.detachControl();
+        frameStory();
+      } else camera.attachControl(canvas, true);
       visualReadyFrames = 0;
       canvas.dataset.visualReady = 'false';
       performanceMonitor.reset();

@@ -2,6 +2,7 @@ import { FreeCamera } from '@babylonjs/core/Cameras/freeCamera.js';
 import { Vector3 } from '@babylonjs/core/Maths/math.js';
 import type { Scene } from '@babylonjs/core/scene';
 import { HOME_BLOCK } from './traversal/home-block.ts';
+import { STORY_HOME } from './contact-walk.ts';
 import { HERO_EVENT } from './traversal/hero.ts';
 import type { HeroState } from './traversal/hero.ts';
 import { clipBoom } from './traversal/world.ts';
@@ -30,10 +31,10 @@ const armDamping = (dt: number) => 1 - Math.exp(-6 * dt);
 // Add the monitor, the visible trim and the lid overhang to the camera
 // sweep only. Preserve the original walking and interaction footprints.
 const contactWorld: TraversalWorld = {
-  ...HOME_BLOCK,
-  solids: [...HOME_BLOCK.solids,
+  ...STORY_HOME,
+  solids: [...STORY_HOME.solids,
     { id: 'pod-lid', kind: 'prop', minX: 2.555, maxX: 4.445, minY: 1.03, maxY: 2.21, minZ: -0.64, maxZ: 0.64 },
-    { id: 'monitor', kind: 'prop', minX: -4.85, maxX: -3.15, minY: 1.33, maxY: 2.45, minZ: 1.27, maxZ: 1.43 },
+    { id: 'monitor', kind: 'prop', minX: -4.64, maxX: -3.36, minY: 1.02, maxY: 1.90, minZ: 1.27, maxZ: 1.43 },
     ...[-1.04, 1.04].map(z => ({ id: 'trim-' + z, kind: 'wall' as const,
       minX: -0.66, maxX: -0.34, minY: 0.15, maxY: 2.44, minZ: z - 0.06, maxZ: z + 0.06 })),
   ],

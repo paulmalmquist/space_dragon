@@ -434,6 +434,18 @@ Owner follow-up in Space Dragon chat after reviewing Relay Run and the proposed 
 
 **SD-001 · CONFIRMED planning request.** Maintain the [order of operations](../ORDER_OF_OPERATIONS.md) as ideas and playtest evidence arrive. The first goal is a connected recovery, installation and return to a changed save. Individual mission pitches, writing prompts and performance targets remain proposals. The request covers documentation only.
 
+### Another pass at the house
+
+December 18, 2026 · Space Dragon chat
+
+> Ok when you’re done move on to the next thing we can do
+>
+> I made a video of the interior
+>
+> Maybe take another pass at my house
+
+**SD-104 follow-up · CONFIRMED direction · in progress.** Compare the [browser house tour](../docs/reports/2026-12-18-house-tour.md) with the [interior walkthrough](../docs/REFERENCE_HOME_VIDEO.md). The room connections are estimates. [H01–H07](../ASSET_CHECKLIST.md#house-register) await Paul’s review of layout, art and release.
+
 ### Photorealistic surroundings
 
 December 18, 2026 · Space Dragon chat

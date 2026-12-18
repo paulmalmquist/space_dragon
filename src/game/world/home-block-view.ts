@@ -10,7 +10,11 @@ import type { Group, Kit } from './kit';
 import { createYardLawn } from './arrival-ground';
 import { buildYardJoinery } from './yard-joinery';
 import { addScenery } from './scenery';
-import { furnishHome, addPoolDeck } from './home-details';
+import { furnishFamilyWing } from './family-wing';
+import { furnishHome } from './home-details';
+import { addPoolDeck } from './pool-deck';
+import { addLakeShore } from './lake-shore';
+import { addPatioFurniture } from './patio-furniture';
 import {
   BACKDROP_HOUSES, CARS, DOCK, DOCK_MAST, FENCES, FENCE_HEIGHT, GARAGE, GATE, HEDGES, HOME_BLOCK, HOME_FLOOR, HOUSES, LAMPS,
   PILINGS, POLES, ROOF_MASTS, ROOF_THICKNESS, SANDBAR, SHORE_X, TRAMPOLINE,
@@ -171,16 +175,22 @@ export function createHomeBlockView(scene: Scene, material: MaterialFactory, sur
   // The player's house: a full exterior, and a section cut while the player is indoors.
   const home = HOUSES[0];
   const homeWall = walls.home;
+  const wallFootprints: [number,number,number,number][] = [];
   const split = (minX: number, maxX: number, minZ: number, maxZ: number, top = home.wall) => {
+    wallFootprints.push([minX, maxX, minZ, maxZ]);
     kit.extent(minX, maxX, 0, CUTAWAY_HEIGHT, minZ, maxZ, homeWall, 'home-lower', 2);
     kit.extent(minX, maxX, CUTAWAY_HEIGHT, top, minZ, maxZ, homeWall, 'home-upper', 2);
   };
-  split(home.minX, -7.4, home.minZ - 0.1, home.maxZ + 0.1);
+  split(home.minX, -13.4, home.minZ - 0.1, home.maxZ + 0.1);
+  split(-13.4, -7.6, 2.9, home.maxZ + .1);
+  split(-13.4, -7.6, -3.1, -2.9);
+  kit.extent(-13.41,-7.5,2.601,2.73,-2.92,2.92,M.trim,'home-upper',2,false);
   split(-7.6, -0.4, 2.9, home.maxZ + 0.1);
   split(-7.6, -0.4, -3.1, -2.9);
   // Sidelights are inset above the original solid sill. The original collision
   // plane remains intact and the walkable opening is exactly two metres wide.
   for (const [min, max] of [[-3.1, -1], [1, 2.9]]) {
+    wallFootprints.push([-.6, -.4, min, max]);
     kit.extent(-0.6, -0.4, 0, CUTAWAY_HEIGHT, min, max, homeWall, 'home-lower', 2);
     kit.extent(-0.6, -0.4, 2.065, home.wall, min, max, homeWall, 'home-upper', 2);
   }
@@ -192,6 +202,7 @@ export function createHomeBlockView(scene: Scene, material: MaterialFactory, sur
   roof(home, 'home-upper', roofs.home);
   // Furniture: collision matches `computer-desk` and `sofa` in the traversal data.
   const living = furnishHome(scene, kit, material, M.sofa, G.lamp, surface);
+  const updateWing = furnishFamilyWing(scene,G.lamp,surface);
   // Windows and doors on the exterior faces.
   for (const x of [-6, -3.9, -1.9]) windowOn('home-upper', 'z', -3.1, x, 1.6, 1.4, 1.2, -1, G.windowWarm);
   for (const x of [-15.2, -12, -9]) windowOn('home-upper', 'z', -3.1, x, 1.6, 1.3, 1.15, -1, x === -12 ? G.windowCool : M.glass);
@@ -221,7 +232,14 @@ export function createHomeBlockView(scene: Scene, material: MaterialFactory, sur
   // ---------- Yard ----------
   buildYardJoinery(scene, kit, M, textured('home.pavers', '#ffe7c9', 'concrete', .83));
   const poolFence = FENCES.find(fence => fence.id === 'yard-south')!;
-  addPoolDeck(scene, kit, material, poolFence, FENCE_HEIGHT);
+  const ripple = addPoolDeck(scene, kit, material, poolFence, FENCE_HEIGHT, surface);
+  addLakeShore(scene, kit);
+  // The family set and the exercise equipment share a patch of lawn. They
+  // belong to different modes, so never batch them into the permanent walls.
+  const homeSet = createKit(scene);
+  addPatioFurniture(scene, homeSet);
+  const familySet = homeSet.finish();
+  const practiceSet = createKit(scene);
   // Fixed warm patio lights give the family and pod a cool/warm silhouette.
   // Two cable swags and the bulbs share existing dark and emissive batches.
   for (const start of [0.12, 4.91]) {
@@ -253,21 +271,24 @@ export function createHomeBlockView(scene: Scene, material: MaterialFactory, sur
   // the animated mat and its bounce and keep the top at the collision height.
   const frame = MeshBuilder.CreateTorus('block.trampoline-frame', { diameter: tr * 2 - .11, thickness: .047, tessellation: 28 }, scene);
   frame.position.set(tx, TRAMPOLINE.top - .086, tz);
-  kit.add(frame, M.dark);
+  practiceSet.add(frame, M.dark);
   const rim = MeshBuilder.CreateTorus('block.trampoline-pad', { diameter: tr * 2 - .154, thickness: .172, tessellation: 32 }, scene);
   rim.scaling.y = .43;
   rim.position.set(tx, TRAMPOLINE.top - .037, tz);
-  kit.add(rim, textured('home.safety-pad', '#476377', 'fabric', .83), 'world', false);
+  practiceSet.add(rim, textured('home.safety-pad', '#476377', 'fabric', .83), 'world', false);
   for (let leg = 0; leg < 3; leg++) {
     const a = leg / 3 * Math.PI * 2;
     const tube = (offset: number, y: number) =>
       new Vector3(tx + Math.cos(a + offset) * (tr - .055), y, tz + Math.sin(a + offset) * (tr - .055));
     const path = [tube(-.41, TRAMPOLINE.top - .075), tube(-.41, .082), tube(-.36, .023),
       tube(.36, .023), tube(.41, .082), tube(.41, TRAMPOLINE.top - .075)];
-    kit.add(MeshBuilder.CreateTube('block.trampoline-leg', { path, radius: .023, tessellation: 8 }, scene), M.dark);
+    practiceSet.add(MeshBuilder.CreateTube('block.trampoline-leg', { path, radius: .023, tessellation: 8 }, scene), M.dark);
   }
-  kit.extent(TRAMPOLINE.minX - 0.55, TRAMPOLINE.minX, 0, 0.34, 2.7, 3.5, M.wood, 'world', 0.8);
-  kit.box([0.85, 0.1, 0.85], [6, 0.05, -2.8], M.dark, 'world', 2, false);
+  practiceSet.extent(TRAMPOLINE.minX - 0.55, TRAMPOLINE.minX, 0, 0.34, 2.7, 3.5, M.wood, 'world', 0.8);
+  practiceSet.box([0.85, 0.1, 0.85], [6, 0.05, -2.8], M.dark, 'world', 2, false);
+
+  const equipment = practiceSet.finish();
+  for (const piece of [...equipment.casters, ...familySet.casters]) shadows.addShadowCaster(piece, false);
 
   // ---------- Dock, sandbar and lake posts ----------
   const ramp = MeshBuilder.CreateBox('block.dock-ramp', { width: Math.hypot(DOCK.minX - DOCK.rampStart, DOCK.deck) + 0.04, height: 0.1, depth: DOCK.halfWidth * 2 }, scene);
@@ -363,7 +384,8 @@ export function createHomeBlockView(scene: Scene, material: MaterialFactory, sur
 
   // Section-cut caps are only drawn while the player's house is open.
   const capKit: Kit = createKit(scene);
-  for (const [minX, maxX, minZ, maxZ] of [[home.minX, -7.4, home.minZ - 0.1, home.maxZ + 0.1], [-7.6, -0.4, 2.9, home.maxZ + 0.1], [-7.6, -0.4, -3.1, -2.9], [-0.6, -0.4, -3.1, -1], [-0.6, -0.4, 1, 2.9]]) {
+  // Reuse the exterior partitions so no cap can cover a walkable room.
+  for (const [minX, maxX, minZ, maxZ] of wallFootprints) {
     capKit.extent(minX, maxX, CUTAWAY_HEIGHT, CUTAWAY_HEIGHT + 0.02, minZ, maxZ, M.cut, 'world', 2, false);
   }
   const caps = capKit.finish().merged.world;
@@ -396,13 +418,21 @@ export function createHomeBlockView(scene: Scene, material: MaterialFactory, sur
     for (const mesh of caps) mesh.setEnabled(cutaway);
   };
   applyCutaway();
+  function showPractice(enabled: boolean) {
+    mat.setEnabled(enabled);
+    padGlow.setEnabled(enabled);
+    for (const piece of equipment.merged.world) piece.setEnabled(enabled);
+    for (const piece of familySet.merged.world) piece.setEnabled(!enabled);
+    living.setPractice(enabled);
+  }
+  showPractice(false);
   return {
     screen: living.screen,
     setSignalActive: living.setSignalActive,
     setMapActive: living.setMapActive,
     get cutaway() { return cutaway; },
     setCutaway(value: boolean) { if (value !== cutaway) { cutaway = value; applyCutaway(); } },
-    setPractice(enabled: boolean) { padGlow.setEnabled(enabled); },
+    setPractice: showPractice,
     pulseTrampoline() { pulse = 1; },
     update(dt: number, elapsed: number, reducedMotion: boolean) {
       pulse = Math.max(0, pulse - dt * 2.4);
@@ -410,6 +440,8 @@ export function createHomeBlockView(scene: Scene, material: MaterialFactory, sur
       mat.position.y = TRAMPOLINE.top - 0.02 - dip;
       padGlow.scaling.setAll(1 + (reducedMotion ? 0 : pulse * 0.12 + Math.sin(elapsed * 2.2) * 0.012));
       living.update(cutaway, elapsed, reducedMotion);
+      updateWing(cutaway);
+      ripple(elapsed, reducedMotion);
       scenery.update(dt, elapsed, reducedMotion);
     },
     counts: () => ({ merged: merged.world.length + merged['home-lower'].length + merged['home-upper'].length, casters: casters.length }),

@@ -12,7 +12,7 @@
 | Review environments · team | [Clean up and sync the review builds](REVIEW_ENVIRONMENTS.md#cleanup-and-sync-checklist) before comparing them. See the [complete proposed menu](REVIEW_ENVIRONMENTS.md#proposed-review-menu). | One current launch path per build, each showing its revision, scene, save scope and last verification. Preserve rollback copies. |
 | Playability · team | [Play the opening minute](docs/reports/2026-12-18-first-contact.md). Regenerate First Contact on Windows. Compare Luke’s movement with the [Relay Run draft](https://github.com/paulmalmquist/space_dragon/pull/38). | One uncut controller recording, performance measurements and the first three things that broke the illusion. |
 | Campaign · team | Connect one trip from the map to a component and back. Repeat with a different pair of powers. | A fresh save that survives both installations and resumes at the next objective. |
-| Environment · team | Compare the existing home study with the [walkthrough cues](docs/REFERENCE_HOME_VIDEO.md). | Three [layout views](ASSET_CHECKLIST.md#first-review-to-prepare) from the computer, patio door and yard. |
+| Environment · team | Compare the [browser house tour](docs/reports/2026-12-18-house-tour.md) with the [walkthrough](docs/REFERENCE_HOME_VIDEO.md). | Three [layout views](ASSET_CHECKLIST.md#first-review-to-prepare) from the computer, patio door and yard, plus the walk back from the kitchen. |
 
 **Current evidence.** The browser First Contact sequence reaches the town map. Relay Run has a separate practice save. Its [browser and simulation checks](https://github.com/paulmalmquist/space_dragon/actions/runs/50209442446) and [simulated controller checks](https://github.com/paulmalmquist/space_dragon/actions/runs/50209442442) passed on [the draft revision](https://github.com/paulmalmquist/space_dragon/commit/4062f1690f6ea0dc6d8dca3435c58fc31f4fc6b4). The connected campaign, Relay Run’s native player and physical controller feel still need evidence.
 
@@ -24,7 +24,7 @@ The [parallel work proposed under SD-001](ideas/INBOX.md#work-while-the-story-is
 
 | Work | First pass | What to show |
 | --- | --- | --- |
-| Home and street · 3, 5 | Compare [H01–H06](ASSET_CHECKLIST.md#house-register) with the walkthrough. Use one hero in everyday clothes and armor. Check the stair silhouette and sofa line in the [twilight build](docs/reports/2026-12-18-home-light.md). Add the driveway and one recognizable corner once the scale works. | The same view from desk, doorway and lawn. Show the walk in reverse. The player can see the pod and find the way back, even as the light changes. |
+| Home and street · 3, 5 | Compare [H01–H07](ASSET_CHECKLIST.md#house-register) with the walkthrough. Use one hero in everyday clothes and armor. Check the stair silhouette and sofa line in the [twilight build](docs/reports/2026-12-18-home-light.md). Add the driveway and one recognizable corner once the scale works. | The same view from desk, doorway and lawn. Show the walk in reverse. The player can see the pod and find the way back, even as the light changes. |
 | Controls and companion · 2, 4, 8 | Use Luke’s existing practice course for starts, stops, swing release, missed grabs and landing. Walk the same character through the patio door with a sidekick. | An uncut pass showing the next landing, immediate steering after release and a companion who catches up without blocking the door. Compare keyboard and physical controller on Windows when available. |
 | Progress and sound · 6, 9, 13 | Use a temporary part and a short trip. Save before pickup, while carrying it and after installation. Pair one visible ship change with one new SOS note and a visual cue. | Quit at each point and press Continue. The recovered part survives, the installation happens once, and the next objective is clear even with sound off. |
 
@@ -82,7 +82,7 @@ Use the [existing Unity project and native Windows player](docs/decisions/2026-1
 
 ### 5. Environment
 
-The [H01–H06 route](ASSET_CHECKLIST.md#first-review-to-prepare) is in the [opening build](docs/reports/2026-12-18-first-contact.md). Check the sofa line, door clearance and pod sightline in both directions before expanding the block.
+The [opening route](docs/reports/2026-12-18-first-contact.md) covers H01–H06. Check the sofa line, door clearance and pod sightline in both directions. In **Walk around**, follow the doorway beside the TV to [H07](ASSET_CHECKLIST.md#house-register) and check the turn back toward the desk.
 
 - [ ] **Photorealistic surroundings · [SD-104](ideas/INBOX.md#photorealistic-surroundings).** Compare the [twilight build](docs/reports/2026-12-18-home-light.md) with the walkthrough at the workstation, patio and lawn. Align the structure first. Recheck foliage, reflections, shadow contact and frame time in motion on the target machine.
 
@@ -184,3 +184,4 @@ Paul can send a sentence, a scene, a correction, a reference or a playtest obser
 | 2026-12-18 | [SD-103](ideas/INBOX.md#review-environment-cleanup-and-sync) | Added environment cleanup under Engine before cross-build review. Current releases and comparison builds need distinct launch paths. | Audit actual build receipts and test each shortcut. |
 | 2026-12-18 | [SD-103 menu request](ideas/INBOX.md#proposed-review-menu) | Mapped all 16 priorities to six proposed sections. Priority order unchanged. | Check the opening presets against the same revision before expanding. |
 | 2026-12-18 | [SD-104](ideas/INBOX.md#photorealistic-surroundings) | Added a lighting and material review to the opening under Environment. Priority order unchanged. | Compare H01–H06, then verify the regenerated Unity player. |
+| 2026-12-18 | [SD-104 follow-up](ideas/INBOX.md#another-pass-at-the-house) | Added the dining room and kitchen to the browser review under Environment. Priority order unchanged. | Compare the layout and return walk, then trace the hall and garage. |
