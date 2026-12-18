@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Runtime.InteropServices;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -19,6 +20,7 @@ namespace SpaceDragon.FirstContact
         public bool paused;
         public bool benchmarkMode;
         public string benchmarkShot;
+        public string houseView;
         public bool podOpened;
         public int podRewardCount;
         public bool nearPod;
@@ -62,9 +64,15 @@ namespace SpaceDragon.FirstContact
         [SerializeField] private Behaviour playerPose;
         public void ConfigurePose(Behaviour pose) => playerPose = pose;
         private ContactHome home;
+        private readonly ContactHouseTour tour = new ContactHouseTour();
+        private readonly List<Renderer> hiddenForTour = new List<Renderer>();
+        private Vector3 pausedEye;
+        private Quaternion pausedAim;
+        private float pausedFov;
+        private bool stickArmed;
         private ContactSound sound;
         private ContactProjection projection;
-        private static readonly Vector3 Desk = new Vector3(-4, 1.65f, 1.22f);
+        private static readonly Vector3 Desk = new Vector3(-4, 1.44f, 1.22f);
         private int panel;
         private int missedPulses;
         private bool selecting;
@@ -94,6 +102,8 @@ namespace SpaceDragon.FirstContact
         private string metricLabel = "Warming up";
         private float nextMetricUpdate;
         private string message = "";
+        private bool launchActive;
+        private float gameplayFov;
         private Vector3 introPosition;
         private Quaternion introRotation;
         private Vector3 introEndPosition;
@@ -118,6 +128,7 @@ namespace SpaceDragon.FirstContact
                 enabled = false;
                 return;
             }
+            gameplayFov = gameplayCamera.fieldOfView;
             storage = new FirstContactStorage(new ContactPlayerPrefsStore());
             var checkpoint = nativeBenchmarkRun ? new FirstContactCheckpoint() : storage.Load();
             progress = FirstContactProgress.Restore(checkpoint);
@@ -196,6 +207,7 @@ namespace SpaceDragon.FirstContact
             public bool pause;
             public bool recenter;
             public bool toggleSound;
+            public int reviewStep;
             public bool metrics;
             public bool Neutral => movement.sqrMagnitude < 0.01f && look.sqrMagnitude < 0.01f && !interactHeld;
         }
@@ -213,13 +225,22 @@ namespace SpaceDragon.FirstContact
                 input.interactHeld = keyboard.spaceKey.isPressed || keyboard.enterKey.isPressed;
                 input.pause = keyboard.escapeKey.wasPressedThisFrame;
                 input.recenter = keyboard.rKey.wasPressedThisFrame;
+                input.reviewStep = (keyboard.rightArrowKey.wasPressedThisFrame ? 1 : 0)
+                    - (keyboard.leftArrowKey.wasPressedThisFrame ? 1 : 0);
                 input.toggleSound = keyboard.mKey.wasPressedThisFrame;
                 input.metrics = keyboard.f3Key.wasPressedThisFrame;
             }
             var gamepad = Gamepad.current;
             if (gamepad != null)
             {
-                input.movement += gamepad.leftStick.ReadValue();
+                Vector2 stick = gamepad.leftStick.ReadValue();
+                input.movement += stick;
+                if (Mathf.Abs(stick.x) < .3f) stickArmed = true;
+                if (tour.Active && stickArmed && Mathf.Abs(stick.x) > .6f)
+                {
+                    stickArmed = false;
+                    input.reviewStep = Math.Sign(stick.x);
+                }
                 input.look += gamepad.rightStick.ReadValue() * (100 * seconds);
                 input.interact |= gamepad.buttonSouth.wasPressedThisFrame;
                 input.interactHeld |= gamepad.buttonSouth.isPressed;
@@ -241,8 +262,18 @@ namespace SpaceDragon.FirstContact
             var input = ReadControls(seconds);
             if (input.metrics) showMetrics = !showMetrics;
             if (input.toggleSound && sound != null && !benchmarkMode) ToggleSound();
+            if (tour.Active)
+            {
+                if (input.pause || input.interact) CloseTour();
+                else if (input.reviewStep != 0) ShowView(input.reviewStep);
+                return;
+            }
             if (input.pause) { SetPaused(!progress.Paused); return; }
-            if (progress.Paused) return;
+            if (progress.Paused)
+            {
+                if (input.recenter) OpenTour();
+                return;
+            }
             if (benchmarkMode) return;
             if (suppressInputUntilNeutral)
             {
@@ -255,11 +286,18 @@ namespace SpaceDragon.FirstContact
                 else
                 {
                     progress.AdvanceReveal(seconds);
-                    if (!signalHeard) { sound?.Signal(); signalHeard = true; }
-                    if (!impactHeard && progress.RevealFraction >= .50f) { sound?.Impact(); impactHeard = true; }
-                    float amount = Mathf.SmoothStep(0, 1, progress.RevealFraction);
-                    if (reducedMotion) amount = 1;
-                    gameplayCamera.transform.SetPositionAndRotation(Vector3.Lerp(introPosition, introEndPosition, amount), Quaternion.Slerp(introRotation, introEndRotation, amount));
+                    if (!signalHeard && progress.RevealSeconds >= FirstContactProgress.SignalAt)
+                    {
+                        home?.ShowLaunch(false);
+                        sound?.Signal();
+                        signalHeard = true;
+                    }
+                    if (!impactHeard && progress.RevealSeconds >= FirstContactProgress.ImpactAt)
+                    {
+                        sound?.Impact();
+                        impactHeard = true;
+                    }
+                    FrameReveal();
                     if (progress.Phase == ContactPhase.Play) FinishHandoff();
                 }
             }
@@ -315,17 +353,67 @@ namespace SpaceDragon.FirstContact
             movement.Stop();
             bool atHome = NearDesk && !progress.PodOpened;
             signalHeard = impactHeard = progress.PodOpened;
+            launchActive = atHome && home != null && !reducedMotion;
+            home?.ShowLaunch(launchActive);
             introPosition = atHome ? new Vector3(-5.55f, 1.78f, -.78f) : podRoot.position + new Vector3(-2.8f, 2.35f, -3.75f);
             introRotation = Quaternion.LookRotation((atHome ? Desk : podRoot.position + Vector3.up * 1.6f) - introPosition);
             movement.UpdateCamera(0, true);
             introEndPosition = gameplayCamera.transform.position;
             introEndRotation = gameplayCamera.transform.rotation;
-            gameplayCamera.transform.SetPositionAndRotation(introPosition, introRotation);
+            FrameReveal();
             metrics.Reset();
+        }
+
+        private void FrameReveal()
+        {
+            var lens = gameplayCamera.transform;
+            if (launchActive && reducedMotion) EndLaunch();
+            if (!launchActive)
+            {
+                float amount = reducedMotion ? 1 : Mathf.SmoothStep(0, 1, progress.RevealFraction);
+                lens.SetPositionAndRotation(Vector3.Lerp(introPosition, introEndPosition, amount),
+                    Quaternion.Slerp(introRotation, introEndRotation, amount));
+                return;
+            }
+
+            // Match the browser monitor push, signal loss, cut and touchdown.
+            // Replays away from the desk use the existing local arrival view.
+            float time = progress.RevealSeconds;
+            float age = time - FirstContactProgress.ImpactAt;
+            float cut = FirstContactProgress.CutToYardAt;
+            bool outside = time >= cut;
+            float push = Mathf.SmoothStep(0, 1, time / cut);
+            float ease = Mathf.SmoothStep(0, 1, (time - cut) / (FirstContactProgress.RevealDurationSeconds - cut));
+            Vector3 target = outside ? new Vector3(3.52f, 2.22f - 1.04f * Mathf.SmoothStep(0, 1, (time - 1.34f) / .53f), 0) : Desk;
+            float alpha = outside ? -2.02f + .13f * ease : -2.09f + .034f * push;
+            float beta = outside ? 1.89f - .49f * Mathf.SmoothStep(0, 1, (time - 1.36f) / .59f) : 1.49f;
+            float distance = outside ? 4.27f - .43f * ease : 2.42f - .44f * push;
+            Vector3 offset = distance * new Vector3(Mathf.Cos(alpha) * Mathf.Sin(beta), Mathf.Cos(beta),
+                Mathf.Sin(alpha) * Mathf.Sin(beta));
+            lens.SetPositionAndRotation(target + offset, Quaternion.LookRotation(-offset));
+            float fov = outside ? .98f : .70f;
+            gameplayCamera.fieldOfView = 2 * Mathf.Rad2Deg * Mathf.Atan(Mathf.Tan(fov * .5f)
+                * Mathf.Clamp(1.25f / gameplayCamera.aspect, 1, 2.45f));
+            if (!outside) return;
+            float left = Mathf.Max(0, -age);
+            float settle = age > 0 ? .075f * Mathf.Exp(-10 * age) * Mathf.Abs(Mathf.Sin(19 * age)) : 0;
+            pod.SetDescentOffset(new Vector3(3.15f * left, 9.45f * left + 3.7f * left * left + settle, -1.84f * left));
+            home.ImpactGlow(Mathf.Exp(-Mathf.Abs(age) * (age < 0 ? 11 : 5.7f)));
+        }
+
+        private void EndLaunch()
+        {
+            if (!launchActive) return;
+            launchActive = false;
+            home?.ShowLaunch(false);
+            home?.ImpactGlow(0);
+            pod.SetDescentOffset(Vector3.zero);
+            if (gameplayCamera != null) gameplayCamera.fieldOfView = gameplayFov;
         }
 
         private void FinishHandoff()
         {
+            EndLaunch();
             movement.UpdateCamera(0, true);
             suppressInputUntilNeutral = true;
             metrics.Reset();
@@ -342,6 +430,7 @@ namespace SpaceDragon.FirstContact
         public void ReplayReveal()
         {
             if (!initialized || benchmarkMode || progress.Paused) return;
+            EndLaunch();
             progress.ReplayReveal();
             suppressInputUntilNeutral = true;
             PrepareReveal();
@@ -400,9 +489,55 @@ namespace SpaceDragon.FirstContact
             else Hint("Follow the blue light into the backyard.");
         }
 
+        // A paused review borrows only the desktop lens. Do not move the body,
+        // write a checkpoint, reset the scanner or advance the arrival sequence.
+        private void OpenTour()
+        {
+            if (home == null || benchmarkMode || !progress.Paused || tour.Active) return;
+            pausedEye = gameplayCamera.transform.position;
+            pausedAim = gameplayCamera.transform.rotation;
+            pausedFov = gameplayCamera.fieldOfView;
+            void Hide(Renderer part)
+            {
+                if (part == null || part.forceRenderingOff) return;
+                part.forceRenderingOff = true;
+                hiddenForTour.Add(part);
+            }
+            foreach (var part in player.GetComponentsInChildren<Renderer>(true)) Hide(part);
+            if (playerPose != null)
+                foreach (var part in playerPose.GetComponentsInChildren<Renderer>(true)) Hide(part);
+            foreach (var part in podRoot.GetComponentsInChildren<Renderer>(true)) Hide(part);
+            Hide(projection?.DrawingRenderer);
+            stickArmed = false;
+            tour.Open();
+            ShowView(0);
+        }
+
+        private void ShowView(int direction)
+        {
+            tour.Step(direction);
+            var view = tour.Current;
+            var eye = new Vector3(view.Eye.x, view.Eye.y, view.Eye.z);
+            var target = new Vector3(view.Target.x, view.Target.y, view.Target.z);
+            gameplayCamera.fieldOfView = view.Fov * Mathf.Rad2Deg;
+            gameplayCamera.transform.SetPositionAndRotation(eye, Quaternion.LookRotation(target - eye));
+        }
+
+        private void CloseTour()
+        {
+            if (!tour.Active) return;
+            tour.Close();
+            foreach (var part in hiddenForTour) if (part != null) part.forceRenderingOff = false;
+            hiddenForTour.Clear();
+            if (gameplayCamera == null) return;
+            gameplayCamera.fieldOfView = pausedFov;
+            gameplayCamera.transform.SetPositionAndRotation(pausedEye, pausedAim);
+        }
+
         public void SetPaused(bool value)
         {
-            if (!initialized) return;
+            if (!initialized || progress.Paused == value) return;
+            if (!value) CloseTour();
             progress.SetPaused(value);
             metrics.SetPaused(value);
             sound?.SetPaused(value || benchmarkMode || nativeBenchmarkRun);
@@ -417,6 +552,8 @@ namespace SpaceDragon.FirstContact
         private void EnableBenchmarkMode(bool enabled)
         {
             if (!initialized) return;
+            CloseTour();
+            EndLaunch();
             benchmarkMode = enabled;
             projection?.SetBenchmarkMode(enabled);
             sound?.SetPaused(enabled || progress.Paused || nativeBenchmarkRun);
@@ -481,6 +618,7 @@ namespace SpaceDragon.FirstContact
                 scanStored = progress.ScanStored, mapOnline = progress.MapOnline, nearDesk = NearDesk, scanPanel = panel,
                 podOpened = progress.PodOpened, podRewardCount = progress.PodRewardCount, nearPod = NearPod(), moving = movement.Moving,
                 controlsReady = progress.Phase == ContactPhase.Play && !progress.Paused && !benchmarkMode && !suppressInputUntilNeutral && !turningHome,
+                houseView = tour.Active ? tour.Current.Id : "",
                 cinematicFraction = progress.RevealFraction,
                 playerPosition = player.transform.position, cameraPosition = gameplayCamera.transform.position, cameraEuler = gameplayCamera.transform.eulerAngles,
                 lidPresentation = pod.Mode, checkpointStatus = nativeBenchmarkRun ? "Persistence disabled for explicit native benchmark." : storage.Notice,
@@ -504,6 +642,8 @@ namespace SpaceDragon.FirstContact
         private void OnApplicationQuit() => SaveCheckpoint();
         private void OnDestroy()
         {
+            CloseTour();
+            EndLaunch();
             sound?.Dispose();
             projection?.Dispose();
             metrics?.Dispose();
@@ -520,6 +660,8 @@ namespace SpaceDragon.FirstContact
             if (progress.Paused) return "Paused";
             if (progress.Phase == ContactPhase.Reveal) return "A signal from somewhere else";
             if (hintTime > 0) return message;
+            var feet = player.transform.position;
+            if (home != null && feet.x <= -7.5f) return ContactHousePlan.ReturnHint(feet.x, feet.z);
             if (progress.MapOnline) return "Signal located   /   Space Blocks";
             if (progress.ScanStored) return NearDesk ? "Connect the signal" : "Take the signal home";
             if (InScanner) return "Lyla’s scan   /   match the diamond";
@@ -538,7 +680,20 @@ namespace SpaceDragon.FirstContact
                 captionStyle.normal.textColor = new Color(.61f, .92f, 1f);
             }
             float width = Mathf.Min(470, Screen.width - 32);
-            float height = progress.Paused ? 238 : InScanner ? 148 : 110;
+            if (tour.Active)
+            {
+                float top = Mathf.Max(8, Screen.height - 108);
+                GUI.Box(new Rect(16, top, width, 94), "");
+                GUI.Label(new Rect(29, top + 3, width - 24, 30), tour.Current.Title, titleStyle);
+                GUI.Label(new Rect(29, top + 31, width - 24, 21),
+                    $"{tour.Index + 1} / {tour.Count}     Arrows or left stick", captionStyle);
+                float size = (width - 36) / 3;
+                if (GUI.Button(new Rect(29, top + 54, size, 29), "Previous")) ShowView(-1);
+                if (GUI.Button(new Rect(34 + size, top + 54, size, 29), "Next")) ShowView(1);
+                if (GUI.Button(new Rect(39 + size * 2, top + 54, size, 29), "Exit   /   Esc")) CloseTour();
+                return;
+            }
+            float height = progress.Paused ? 266 : InScanner ? 148 : 110;
             height += showMetrics ? 52 : 0;
             float y = Mathf.Max(10, Screen.height - height - 18);
             Color prior = GUI.color;
@@ -553,6 +708,7 @@ namespace SpaceDragon.FirstContact
             if (progress.Paused)
             {
                 if (GUILayout.Button("Resume   /   Esc")) SetPaused(false);
+                if (home != null && GUILayout.Button("House tour   /   R or right stick press")) OpenTour();
                 if (GUILayout.Button("Replay arrival")) { SetPaused(false); ReplayReveal(); }
                 reducedMotion = GUILayout.Toggle(reducedMotion, "Less motion");
                 movement.ReducedMotion = reducedMotion;

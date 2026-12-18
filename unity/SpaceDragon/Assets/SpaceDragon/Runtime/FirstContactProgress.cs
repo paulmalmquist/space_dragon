@@ -23,7 +23,10 @@ namespace SpaceDragon.FirstContact
     /// <summary>Authoritative candidate state. Presentation, input, storage and engine objects are absent.</summary>
     public sealed class FirstContactProgress
     {
-        public const float RevealDurationSeconds = 3f;
+        public const float SignalAt = .83f;
+        public const float CutToYardAt = 1.18f;
+        public const float ImpactAt = 1.65f;
+        public const float RevealDurationSeconds = 2.35f;
         public ContactPhase Phase { get; private set; } = ContactPhase.Reveal;
         public bool Paused { get; private set; }
         public bool PodOpened { get; private set; }

@@ -153,7 +153,7 @@ function coastPrints(scene: Scene, kit: Kit) {
   m.albedoTexture=map; m.roughness=.8; m.metallic=0;
   for (let i=0; i<2; i++) {
     const plane = MeshBuilder.CreatePlane('coast', {width:.725, height:1.035},scene);
-    plane.position.set(-13.306,1.76,-1.76 + i*.91);
+    plane.position.set(-13.206,1.76,-1.76 + i*.91);
     plane.rotation.y=-Math.PI/2;
     const uv=plane.getVerticesData(VertexBuffer.UVKind)!;
     for (let k=0;k<uv.length;k+=2) uv[k]=(uv[k]+i)/2;
@@ -162,7 +162,7 @@ function coastPrints(scene: Scene, kit: Kit) {
   }
 }
 
-export function addFamilyDining(scene: Scene, kit: Kit): void {
+export function addFamilyDining(scene: Scene, kit: Kit, partition: Kit): void {
   function paint(name: string, roughness: number, metallic = 0) {
     const m = new PBRMaterial('family.' + name, scene);
     m.roughness = roughness; m.metallic = metallic;
@@ -188,46 +188,51 @@ export function addFamilyDining(scene: Scene, kit: Kit): void {
     mesh.setVerticesData(VertexBuffer.ColorKind, colors);
     return mesh;
   }
-  const block = (size: Point, at: Point, color: string, r = .007) =>
-    tint(kit.add(easedBox(scene, size, at, r), finish), color);
-  const round = (h: number, d: number, base: number, at: Point, color: string, sides = 22) =>
-    tint(kit.cylinder(h, d, base, at, finish, 'world', sides), color);
+  const shapes = (target: Kit) => ({
+    block: (size: Point, at: Point, color: string, r = .007) =>
+      tint(target.add(easedBox(scene, size, at, r), finish), color),
+    round: (h: number, d: number, base: number, at: Point, color: string, sides = 22) =>
+      tint(target.cylinder(h, d, base, at, finish, 'world', sides), color),
+  });
   function tube(path: Vector3[], radius: number, color: string, material = finish) {
     const mesh = MeshBuilder.CreateTube('family.rod', { path, radius, tessellation: 7 }, scene);
     return tint(kit.add(mesh, material), color);
   }
 
+  // The prints, wall mouldings and dial disappear with the cutaway wall.
+  const wall = shapes(partition);
   // Shaker panels, chair rail and a stepped cornice on the south wall.
-  block([5.85, .81, .012], [-10.475, .555, -2.872], '#ebe6df');
+  wall.block([5.85, .81, .012], [-10.475, .555, -2.872], '#ebe6df');
   for (const [y, h, d] of [[.21, .12, .064], [.28, .035, .048], [.964, .086, .042],
     [1.017, .022, .062], [2.485, .052, .036], [2.525, .042, .068], [2.557, .035, .109]]) {
-    block([5.85, h, d], [-10.475, y, -2.88 + d / 2], trim);
+    wall.block([5.85, h, d], [-10.475, y, -2.88 + d / 2], trim);
   }
-  for (let i = 0; i <= 8; i++) block([.068, .66, .033], [-13.36 + i * .721, .602, -2.856], trim);
+  for (let i = 0; i <= 8; i++) wall.block([.068, .66, .033], [-13.36 + i * .721, .602, -2.856], trim);
   // Return the wainscoting along the picture wall.
-  block([.025, .81, 3.82], [-13.36, .555, -.94], '#ebe6df');
-  block([.062, .084, 3.82], [-13.344, .977, -.94], trim);
-  for (let i=0; i<=5; i++) block([.052,.67,.064],[-13.347,.6,-2.78+i*.739],trim);
+  wall.block([.025, .81, 2.86], [-13.26, .555, -1.41], '#ebe6df');
+  wall.block([.062, .084, 2.86], [-13.244, .977, -1.41], trim);
+  for (let i=0; i<=4; i++) wall.block([.052,.67,.064],[-13.247,.6,-2.78+i*.688],trim);
   for (const z of [-1.76, -.85]) {
-    block([.044,1.126,.808],[-13.342,1.76,z],ivory);
+    wall.block([.044,1.126,.808],[-13.242,1.76,z],ivory);
     for (const side of [-1,1]) {
-      block([.081,1.147,.029],[-13.327,1.76,z+.396*side],trim);
-      block([.081,.029,.804],[-13.327,1.76+.56*side,z],trim);
+      wall.block([.081,1.147,.029],[-13.227,1.76,z+.396*side],trim);
+      wall.block([.081,.029,.804],[-13.227,1.76+.56*side,z],trim);
     }
   }
-  coastPrints(scene,kit);
+  coastPrints(scene, partition);
   const cx = -11.04, cy = 1.786;
   const dial = paint('clock', .34);
   dial.albedoTexture = enamelDial(scene);
-  round(.053, .903, .903, [cx, cy, -2.851], '#5e5955', 64).rotation.x = Math.PI / 2;
+  wall.round(.053, .903, .903, [cx, cy, -2.851], '#5e5955', 64).rotation.x = Math.PI / 2;
   const disc = MeshBuilder.CreateDisc('family.dial', { radius: .445, tessellation: 64 }, scene);
   disc.position.set(cx, cy, -2.823); disc.rotation.y = Math.PI;
-  kit.add(disc, dial, 'world', false);
+  partition.add(disc, dial, 'world', false);
   for (const [angle, length, width] of [[8.35 * tau / 12, .209, .017], [21 * tau / 60, .309, .012]]) {
-    block([width, length, .009], [cx - .41 * length * Math.sin(angle), cy + .41 * length * Math.cos(angle), -2.81], black).rotation.z = angle;
+    wall.block([width, length, .009], [cx - .41 * length * Math.sin(angle), cy + .41 * length * Math.cos(angle), -2.81], black).rotation.z = angle;
   }
-  round(.031, .04, .04, [cx, cy, -2.805], '#453630').rotation.x = Math.PI / 2;
+  wall.round(.031, .04, .04, [cx, cy, -2.805], '#453630').rotation.x = Math.PI / 2;
 
+  const { block, round } = shapes(kit);
   const wood = '#452d2a';
   block([1.9, .052, .91], [tx, top - .033, tz], wood, .018);
   for (const sx of [-1, 1]) for (const sz of [-1, 1]) {

@@ -1,3 +1,4 @@
+import { launchFeed } from '../visual/launch-feed';
 import { Texture } from '@babylonjs/core/Materials/Textures/texture';
 import { easedBox, foliage, sofaThrow } from './interior-forms';
 import { Color3, Vector3 } from '@babylonjs/core/Maths/math';
@@ -123,37 +124,7 @@ function distressDisplay(scene: Scene) {
   const screen = MeshBuilder.CreatePlane('computer.signal-screen', { width: 1.2, height: .675 }, scene);
   screen.position.set(-4, F + 1.36, 1.303);
   screen.material = material; screen.isPickable = false;
-  const launch = new DynamicTexture('home.launch', { width: 512, height: 288 }, scene, true);
-  const feed = launch.getContext() as unknown as CanvasRenderingContext2D;
-  const dusk = feed.createLinearGradient(0, 0, 0, 288);
-  dusk.addColorStop(0, '#09152c'); dusk.addColorStop(0.63, '#395675'); dusk.addColorStop(0.97, '#fc9468');
-  feed.fillStyle = dusk; feed.fillRect(0, 0, 512, 288);
-  for (let i = 1; i <= 43; i++) {
-    feed.fillStyle = '#e2f5ff';
-    feed.fillRect((i * 71) % 512, (i * i * 41) % 160, i % 3 + 1, i % 3 + 1);
-  }
-  feed.fillStyle = '#0e2034';
-  feed.fillRect(0, 249, 512, 39);
-  feed.fillRect(176, 235, 157, 20);
-  feed.fillRect(192, 53, 9, 186); feed.fillRect(214, 53, 6, 186);
-  for (let i = 0; i < 8; i++) {
-    feed.fillRect(192, 53 + i * 23, 28, 5);
-    feed.save(); feed.translate(193, 55 + i * 23); feed.rotate(Math.PI / 4); feed.fillRect(0, 0, 31, 3); feed.restore();
-  }
-  feed.fillRect(216, 85, 42, 6); feed.fillRect(216, 151, 42, 6);
-  feed.fillStyle = '#f7e8cf'; feed.fillRect(244, 76, 32, 141);
-  feed.beginPath(); feed.moveTo(244, 77); feed.quadraticCurveTo(242, 44, 260, 26);
-  feed.quadraticCurveTo(278, 44, 276, 77); feed.fill();
-  feed.fillStyle = '#6e8192'; feed.fillRect(269, 77, 7, 140);
-  feed.fillStyle = '#1b2f41'; feed.fillRect(244, 115, 32, 12); feed.fillRect(247, 217, 26, 19);
-  feed.fillStyle = '#e78546'; feed.fillRect(244, 80, 32, 5);
-  for (let i = 0; i < 2; i++) {
-    feed.fillStyle = '#f0d9b6'; feed.fillRect(228 + i * 49, 136, 15, 86);
-    feed.fillStyle = '#182f47'; feed.fillRect(228 + i * 49, 218, 15, 11);
-  }
-  feed.fillStyle = '#ff8252'; feed.beginPath(); feed.arc(26, 25, 7, 0, Math.PI * 2); feed.fill();
-  feed.fillStyle = '#edf4fe'; feed.font = 'bold 14px sans-serif'; feed.fillText('LIVE', 43, 30);
-  launch.update();
+  const {texture: launch, paint: setLaunchTime} = launchFeed(scene);
   material.emissiveTexture = launch;
   let live = false;
   let map: DynamicTexture | undefined;
@@ -187,7 +158,7 @@ function distressDisplay(scene: Scene) {
     if (material.emissiveTexture !== layer) material.emissiveTexture = layer;
   };
   return {
-    screen,
+    screen, setLaunchTime,
     setSignalActive(value: boolean) { if (live !== value) { live = value; refresh(); } },
     setMapActive(value: boolean) { if (online !== value) { online = value; refresh(); } },
     update(time: number, still: boolean) {
@@ -632,6 +603,7 @@ export function furnishHome(scene: Scene, kit: Kit, paint: Paint, sofa: PBRMater
   return {
     setPractice(value: boolean) { practicing = value; },
     screen: screen.screen,
+    setLaunchTime: screen.setLaunchTime,
     setSignalActive: screen.setSignalActive,
     setMapActive: screen.setMapActive,
     update(cut: boolean, time: number, still: boolean) {

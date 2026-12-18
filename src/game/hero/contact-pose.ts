@@ -29,3 +29,41 @@ export function soleLift(lowestSole: number, runningWeight: number) {
   const supported = 1 - clamp(runningWeight, 0, 1) * smooth((lowestSole - 0.025) / 0.055);
   return -clamp(lowestSole, -0.045, 0.035) * supported;
 }
+
+interface ToePoint { x: number; y: number; z: number; }
+
+/** Pin one weight-bearing toe in world space for the short support interval.
+ * Feed uncorrected joints into this filter. The result is a small visual offset
+ * in metres, discarded on a cut or jump. A foot that rolls off its toe releases
+ * gradually so the next stride never has to pull against its predecessor. */
+export function createStanceAnchor() {
+  let foot: 'left' | 'right' | null = null;
+  let x = 0, z = 0;
+  const offset = { x: 0, z: 0 };
+  function reset() {
+    foot = null;
+    offset.x = offset.z = 0;
+  }
+  function update(left: ToePoint, right: ToePoint, floor: number, dt: number, stepping: boolean) {
+    if (!stepping || (foot && (foot === 'left' ? left : right).y > floor + .022)) foot = null;
+    if (!foot && stepping && Math.min(left.y, right.y) < floor + .009) {
+      foot = left.y < right.y ? 'left' : 'right';
+      const point = foot === 'left' ? left : right;
+      x = point.x + offset.x; z = point.z + offset.z;
+    }
+    const toe = foot === 'left' ? left : right;
+    const dx = x - toe.x, dz = z - toe.z;
+    const distance = Math.hypot(dx, dz);
+    // Release on sudden turns rather than stretching one leg across the other.
+    if (foot && distance > .105) foot = null;
+    if (foot) {
+      const scale = Math.min(1, .055 / Math.max(.0001, distance));
+      offset.x = dx * scale; offset.z = dz * scale;
+    } else {
+      const release = Math.exp(-dt * 19);
+      offset.x *= release; offset.z *= release;
+    }
+    return offset;
+  }
+  return { reset, update };
+}

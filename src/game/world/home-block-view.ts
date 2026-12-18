@@ -10,13 +10,14 @@ import type { Group, Kit } from './kit';
 import { createYardLawn } from './arrival-ground';
 import { buildYardJoinery } from './yard-joinery';
 import { addScenery } from './scenery';
+import { addHomeFrontage, addStreetCars } from './home-frontage';
 import { furnishFamilyWing } from './family-wing';
 import { furnishHome } from './home-details';
 import { addPoolDeck } from './pool-deck';
 import { addLakeShore } from './lake-shore';
 import { addPatioFurniture } from './patio-furniture';
 import {
-  BACKDROP_HOUSES, CARS, DOCK, DOCK_MAST, FENCES, FENCE_HEIGHT, GARAGE, GATE, HEDGES, HOME_BLOCK, HOME_FLOOR, HOUSES, LAMPS,
+  BACKDROP_HOUSES, FRONT_ROOMS, DOCK, DOCK_MAST, FENCES, FENCE_HEIGHT, GARAGE, GATE, HEDGES, HOME_BLOCK, HOME_FLOOR, HOUSES, LAMPS,
   PILINGS, POLES, ROOF_MASTS, ROOF_THICKNESS, SANDBAR, SHORE_X, TRAMPOLINE,
 } from '../traversal/home-block';
 import type { HouseSpec } from '../traversal/home-block';
@@ -60,7 +61,6 @@ export function createHomeBlockView(scene: Scene, material: MaterialFactory, sur
     sofa: textured('block.sofa', '#8f9692', 'fabric', 0.95),
     garage: material('block.garage-door', '#cfd3d2', undefined, 0.6, 0.2),
     rubber: material('block.rubber', '#15181c', undefined, 0.9),
-    paint: material('block.road-paint', '#c9b56a', undefined, 0.8),
   };
   surface(M.grass, 'grass', 64, 60);
   const walls = Object.fromEntries(Object.entries(WALL_TINT).map(([palette, color]) => [palette, textured(`block.wall.${palette}`, color, 'plaster', 0.96)])) as Record<HouseSpec['palette'], PBRMaterial>;
@@ -70,7 +70,6 @@ export function createHomeBlockView(scene: Scene, material: MaterialFactory, sur
     windowCool: glowMaterial(scene, 'block.window-cool', '#9fd8ff', 0.75),
     lamp: glowMaterial(scene, 'block.lamp', '#ffcf87', 1.61, { fog: false }),
     cyan: glowMaterial(scene, 'block.cyan', '#63d9ff', 1.7),
-    tail: glowMaterial(scene, 'block.tail-light', '#ff4a3a', 1.1),
   };
   const fairy = spriteMaterial(scene, 'home.festoon-halo', warmDot, .82, true);
   const pool = spriteMaterial(scene, 'block.light-pool', warmDot, 0.5, true);
@@ -87,9 +86,8 @@ export function createHomeBlockView(scene: Scene, material: MaterialFactory, sur
   createYardLawn(scene, M.grass);
   kit.extent(-30, -22, -0.2, 0.015, -75, 75, M.asphalt, 'world', 3, false);
   for (const x of [-31.6, -22]) kit.extent(x, x + 1.6, -0.2, 0.06, -75, 75, M.concrete, 'world', 1.6, false);
-  for (let z = -72; z < 72; z += 6) kit.extent(-26.08, -25.92, 0, 0.02, z, z + 2.6, M.paint, 'world', 2, false);
-  for (const z of [3.6, 15.5, -20.5]) kit.extent(-22, -17.5, -0.1, 0.035, z, z + 4, M.concrete, 'world', 2, false);
-  kit.extent(-20.4, -17.5, -0.1, 0.03, 0.2, 1.2, M.concrete, 'world', 1, false);
+  for (const [start, end] of [[3.6, 8], [15.5, 19.5], [-20.5, -16.5]]) kit.extent(-22, -17.5, -.1, .035, start, end, M.concrete, 'world', 2, false);
+  kit.extent(-20.4, -17.5, -0.1, 0.03, -.17, 1.57, M.concrete, 'world', 1, false);
   // Seawall, lake bed and far shore.
   kit.extent(SHORE_X - 0.18, SHORE_X + 0.14, -1.6, 0.05, -75, 75, M.concrete, 'world', 1.2, false);
   kit.extent(SHORE_X, 170, -1.7, -1.5, -110, 110, M.sand, 'world', 6, false);
@@ -181,12 +179,16 @@ export function createHomeBlockView(scene: Scene, material: MaterialFactory, sur
     kit.extent(minX, maxX, 0, CUTAWAY_HEIGHT, minZ, maxZ, homeWall, 'home-lower', 2);
     kit.extent(minX, maxX, CUTAWAY_HEIGHT, top, minZ, maxZ, homeWall, 'home-upper', 2);
   };
-  split(home.minX, -13.4, home.minZ - 0.1, home.maxZ + 0.1);
-  split(-13.4, -7.6, 2.9, home.maxZ + .1);
-  split(-13.4, -7.6, -3.1, -2.9);
-  kit.extent(-13.41,-7.5,2.601,2.73,-2.92,2.92,M.trim,'home-upper',2,false);
-  split(-7.6, -0.4, 2.9, home.maxZ + 0.1);
-  split(-7.6, -0.4, -3.1, -2.9);
+  // The walkable slab and doorway cutouts use the traversal dimensions.
+  // Never put an opaque cap across a header or an open threshold.
+  for (const solid of FRONT_ROOMS) {
+    const { minX, maxX, minY, maxY, minZ, maxZ } = solid;
+    if (solid.kind !== 'wall' && solid.kind !== 'block') continue;
+    if (minY > CUTAWAY_HEIGHT) kit.extent(minX,maxX,minY,maxY,minZ,maxZ,homeWall,'home-upper',2);
+    else split(minX,maxX,minZ,maxZ,maxY);
+  }
+  kit.extent(-17.42,-7.5,2.601,2.73,-2.92,2.92,M.trim,'home-upper',2,false);
+  kit.extent(-17.42,-10.42,2.675,2.75,3,9,M.trim,'home-upper',2,false);
   // Sidelights are inset above the original solid sill. The original collision
   // plane remains intact and the walkable opening is exactly two metres wide.
   for (const [min, max] of [[-3.1, -1], [1, 2.9]]) {
@@ -202,17 +204,14 @@ export function createHomeBlockView(scene: Scene, material: MaterialFactory, sur
   roof(home, 'home-upper', roofs.home);
   // Furniture: collision matches `computer-desk` and `sofa` in the traversal data.
   const living = furnishHome(scene, kit, material, M.sofa, G.lamp, surface);
-  const updateWing = furnishFamilyWing(scene,G.lamp,surface);
+  const updateWing = furnishFamilyWing(scene,G.lamp);
   // Windows and doors on the exterior faces.
   for (const x of [-6, -3.9, -1.9]) windowOn('home-upper', 'z', -3.1, x, 1.6, 1.4, 1.2, -1, G.windowWarm);
   for (const x of [-15.2, -12, -9]) windowOn('home-upper', 'z', -3.1, x, 1.6, 1.3, 1.15, -1, x === -12 ? G.windowCool : M.glass);
   for (const x of [-15.2, -11.8, -8.4, -4.6]) windowOn('home-upper', 'z', 9.1, x, 1.6, 1.3, 1.15, 1, x === -8.4 ? G.windowWarm : M.glass);
   windowOn('home-upper', 'x', -0.4, 5.8, 1.6, 1.5, 1.2, 1, G.windowWarm);
   windowOn('home-upper', 'x', -0.4, 7.9, 1.6, 0.8, 1.2, 1, M.glass);
-  kit.box([0.06, 2.2, 3.6], [-17.54, 1.1, 5.6], M.garage, 'home-upper', 2, false);
-  for (let row = 0; row < 4; row++) kit.box([0.03, 0.03, 3.6], [-17.58, 0.5 + row * 0.5, 5.6], M.dark, 'home-upper', 2, false);
-  kit.box([0.07, 2.05, 0.95], [-17.54, 1.03, 0.7], M.dark, 'home-upper', 2, false);
-  kit.box([0.12, 0.2, 0.2], [-17.6, 2.35, 0.7], G.lamp, 'home-upper', 2, false);
+  addHomeFrontage(scene, kit);
   // Reflect the photographed sky on both side windows, with edge trim and
   // compression seals. Leave the opening and its interior sightline clear.
   const panes = material('home.window-panes', '#51748a', undefined, .09, .32);
@@ -347,34 +346,7 @@ export function createHomeBlockView(scene: Scene, material: MaterialFactory, sur
       kit.add(wire, M.rubber, 'world', false);
     }
   }
-  for (const car of CARS) {
-    const alongX = car.maxX - car.minX > car.maxZ - car.minZ;
-    const paint = material(`block.paint.${car.id}`, car.color, undefined, 0.32, 0.55);
-    const cx = (car.minX + car.maxX) / 2;
-    const cz = (car.minZ + car.maxZ) / 2;
-    const length = alongX ? car.maxX - car.minX : car.maxZ - car.minZ;
-    const width = alongX ? car.maxZ - car.minZ : car.maxX - car.minX;
-    const size = (l: number, h: number, w: number): [number, number, number] => alongX ? [l, h, w] : [w, h, l];
-    const at = (along: number, y: number, across: number): [number, number, number] => alongX ? [cx + along, y, cz + across] : [cx + across, y, cz + along];
-    kit.box(size(length, 0.62, width), at(0, 0.62, 0), paint);
-    kit.box(size(length * 0.5, 0.52, width * 0.86), at(-length * 0.04, 1.19, 0), M.glass);
-    kit.box(size(length * 0.52, 0.05, width * 0.9), at(-length * 0.04, 1.47, 0), paint, 'world', 2, false);
-    for (const along of [-length * 0.31, length * 0.31]) for (const across of [-width / 2 + 0.08, width / 2 - 0.08]) {
-      const wheel = MeshBuilder.CreateCylinder(`block.wheel.${car.id}.${along}.${across}`, { height: 0.24, diameter: 0.66, tessellation: 14 }, scene);
-      wheel.rotation.set(alongX ? Math.PI / 2 : 0, 0, alongX ? 0 : Math.PI / 2);
-      const p = at(along, 0.33, across);
-      wheel.position.set(p[0], p[1], p[2]);
-      kit.add(wheel, M.rubber, 'world', false);
-    }
-    for (const across of [-width / 2 + 0.25, width / 2 - 0.25]) {
-      kit.box(size(0.05, 0.14, 0.34), at(-length / 2 - 0.01, 0.78, across), G.tail, 'world', 2, false);
-      kit.box(size(0.05, 0.14, 0.34), at(length / 2 + 0.01, 0.74, across), G.windowCool, 'world', 2, false);
-    }
-  }
-  for (const z of [1.9, 13.4, -11]) {
-    kit.box([0.1, 1.1, 0.1], [-20.9, 0.55, z], M.wood, 'world', 2, false);
-    kit.box([0.5, 0.26, 0.24], [-21, 1.2, z], M.dark, 'world', 2, false);
-  }
+  addStreetCars(scene, kit);
 
   const scenery = addScenery(scene, kit, { material, surface, M, G, warmDot, lightPool, hedges: HEDGES, shadows });
   const { merged, casters } = kit.finish();
@@ -429,6 +401,7 @@ export function createHomeBlockView(scene: Scene, material: MaterialFactory, sur
   return {
     screen: living.screen,
     setSignalActive: living.setSignalActive,
+    setLaunchTime: living.setLaunchTime,
     setMapActive: living.setMapActive,
     get cutaway() { return cutaway; },
     setCutaway(value: boolean) { if (value !== cutaway) { cutaway = value; applyCutaway(); } },

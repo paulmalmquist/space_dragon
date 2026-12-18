@@ -87,7 +87,7 @@ namespace SpaceDragon.FirstContact
         {
             bool entering = nearPod && !wasNear;
             wasNear = nearPod;
-            inside = feet.x > -7.5f && feet.x < -.5f && Mathf.Abs(feet.z) < 3f && feet.y < 2;
+            inside = feet.y < 2 && ContactHousePlan.Indoors(feet.x, feet.z);
             if (!Audible || !(seconds > 0)) return;
             float dt = Mathf.Min(.1f, seconds);
             float blend = 1f - Mathf.Exp(-dt / .17f);
@@ -109,7 +109,7 @@ namespace SpaceDragon.FirstContact
             stride -= StepMetres;
             if (voices[(int)Sound.Floor].isPlaying || voices[(int)Sound.Grass].isPlaying) return;
             left = !left;
-            bool paved = inside || (feet.x >= -.5f && feet.x < 2.7f && Mathf.Abs(feet.z) < 1.5f);
+            bool paved = ContactHousePlan.Paved(feet.x, feet.z);
             var step = voices[(int)(paved ? Sound.Floor : Sound.Grass)];
             step.pitch = left ? .96f : 1.04f;
             step.panStereo = left ? -.12f : .12f;
@@ -205,12 +205,16 @@ namespace SpaceDragon.FirstContact
                         for (int i = 0; i < 4; i++) Note(at + .036 * i, .034, .014, 3780, 3850, .006, 2);
                     break;
                 case Sound.Signal:
-                    Air(0, .23, .3, .16, .86, .025);
+                    Air(0, .23, .279, .16, .86, .025);
                     Air(.27, .19, .15, .045, .72, .02);
                     Air(.64, .57, .21, .07, .68, .07);
                     Note(.02, .12, .13, 428, 392, .009, 2);
                     Note(.29, .09, .1, 308, 329.63, .01, 1.4);
                     Note(.68, .22, .11, 485, 440, .022, 3);
+                    Air(.04, .76, .26, .008, .046, .29);
+                    Note(.07, .74, .05, 48, 79, .35, 1.3);
+                    Air(1.01, .48, .19, .03, .33, .21);
+                    Note(1.05, .445, .062, 762, 122, .23, 1.05);
                     Note(.08, 3.18, .119, 129.6, 129.6, .55, .86);
                     Note(.1, 2.9, .048, 259.2, 259.2, .36, 1.1);
                     break;

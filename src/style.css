@@ -269,3 +269,25 @@ body[data-mode="exploration"] .action-bar { left: 50%; right: auto; transform: t
   .tour-step button { width: 40px; height: 40px; }
   body:not(.playing) .masthead > .wordmark { font-size: 0; }
 }
+
+/* Let the monitor reveal the signal before displaying the outcome. All
+   buttons remain usable from the first frame, including assisted travel. */
+#game[data-launch]:not([data-launch=""]) ~ :is(.story-panel, #walk-hint) { opacity: 0; pointer-events: none; }
+#game[data-launch]:not([data-launch=""]) ~ .action-bar { opacity: .50; }
+#game[data-launch]:not([data-launch=""]) ~ .action-bar:hover { opacity: 1; }
+#game:is([data-launch="descent"], [data-launch="impact"]) ~ .scene-label { opacity: 0; }
+#game[data-launch=""] ~ :is(.story-panel, #walk-hint) { transition: opacity .18s ease; }
+.less-motion .story-panel { transition: none !important; }
+#house-tour .tour-progress { gap: clamp(2px, .52vw, 7px); }
+@media (max-width: 650px) {
+  #house-tour .tour-caption strong { font-size: clamp(16px,5vw,21px); }
+}
+
+#tour-jump { color: #e1f4ff; color-scheme: dark; background: #101f2e; border: 1px solid #365367; border-radius: 8px; font: 600 13px system-ui; padding: 6px; min-height: 36px; }
+#tour-jump:focus-visible { outline: 2px solid var(--ice); outline-offset: 2px; }
+@media (max-width: 720px) {
+  .touring .wordmark, .tour-bar > span { display: none; }
+  .tour-bar { left: var(--edge); gap: 8px; justify-content: space-between; }
+  #tour-jump { min-width: 0; max-width: calc(100% - 126px); }
+  #tour-close { white-space: nowrap; }
+}

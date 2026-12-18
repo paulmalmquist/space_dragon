@@ -12,11 +12,13 @@
 | Review environments · team | [Clean up and sync the review builds](REVIEW_ENVIRONMENTS.md#cleanup-and-sync-checklist) before comparing them. See the [complete proposed menu](REVIEW_ENVIRONMENTS.md#proposed-review-menu). | One current launch path per build, each showing its revision, scene, save scope and last verification. Preserve rollback copies. |
 | Playability · team | [Play the opening minute](docs/reports/2026-12-18-first-contact.md). Regenerate First Contact on Windows. Compare Luke’s movement with the [Relay Run draft](https://github.com/paulmalmquist/space_dragon/pull/38). | One uncut controller recording, performance measurements and the first three things that broke the illusion. |
 | Campaign · team | Connect one trip from the map to a component and back. Repeat with a different pair of powers. | A fresh save that survives both installations and resumes at the next objective. |
-| Environment · team | Compare the [browser house tour](docs/reports/2026-12-18-house-tour.md) with the [walkthrough](docs/REFERENCE_HOME_VIDEO.md). | Three [layout views](ASSET_CHECKLIST.md#first-review-to-prepare) from the computer, patio door and yard, plus the walk back from the kitchen. |
+| Environment · team | Compare the [15 house views](docs/reports/2026-12-18-launch-and-street.md) with the [walkthrough](docs/REFERENCE_HOME_VIDEO.md). | [Layout review](ASSET_CHECKLIST.md#first-review-to-prepare) at the desk, patio and yard. Check the turn through the kitchen and garage from both ends. |
 
 **Current evidence.** The browser First Contact sequence reaches the town map. Relay Run has a separate practice save. Its [browser and simulation checks](https://github.com/paulmalmquist/space_dragon/actions/runs/50209442446) and [simulated controller checks](https://github.com/paulmalmquist/space_dragon/actions/runs/50209442442) passed on [the draft revision](https://github.com/paulmalmquist/space_dragon/commit/4062f1690f6ea0dc6d8dca3435c58fc31f4fc6b4). The connected campaign, Relay Run’s native player and physical controller feel still need evidence.
 
 ## While Paul writes
+
+**[SD-105 · Launch night and the front walk](docs/reports/2026-12-18-launch-and-street.md).** Watch the computer, then let the pod land or take control early. Hold **W** to go out with Dad. In **Walk around**, go through the opening by the TV, cross the kitchen, turn through the hall into the garage, walk around the parked car and return through the front door. Repeat the loop in reverse. Keep the eight checks for this build separate from the numbered production priorities below.
 
 **Now playable in the browser · [SD-102](ideas/INBOX.md#play-the-first-minute-while-paul-writes).** The player can walk from the desk to the pod and take the stored scan back. The [build and checks](docs/reports/2026-12-18-first-contact.md) cover the room, family, camera, dragon, save and sound. The next test is whether a child can find the pod and get home without a spoken direction. Repeat the trip in the regenerated Unity candidate.
 
@@ -24,7 +26,7 @@ The [parallel work proposed under SD-001](ideas/INBOX.md#work-while-the-story-is
 
 | Work | First pass | What to show |
 | --- | --- | --- |
-| Home and street · 3, 5 | Compare [H01–H07](ASSET_CHECKLIST.md#house-register) with the walkthrough. Use one hero in everyday clothes and armor. Check the stair silhouette and sofa line in the [twilight build](docs/reports/2026-12-18-home-light.md). Add the driveway and one recognizable corner once the scale works. | The same view from desk, doorway and lawn. Show the walk in reverse. The player can see the pod and find the way back, even as the light changes. |
+| Home and street · 3, 5 | Compare [H01–H09 and N01](ASSET_CHECKLIST.md#house-register) with the two videos. Review where a player turns from the kitchen into the hall. | Check door clearance, sightlines and the front of the house at a child’s eye height. |
 | Controls and companion · 2, 4, 8 | Use Luke’s existing practice course for starts, stops, swing release, missed grabs and landing. Walk the same character through the patio door with a sidekick. | An uncut pass showing the next landing, immediate steering after release and a companion who catches up without blocking the door. Compare keyboard and physical controller on Windows when available. |
 | Progress and sound · 6, 9, 13 | Use a temporary part and a short trip. Save before pickup, while carrying it and after installation. Pair one visible ship change with one new SOS note and a visual cue. | Quit at each point and press Continue. The recovered part survives, the installation happens once, and the next objective is clear even with sound off. |
 
@@ -66,7 +68,7 @@ Write a three-to-five-page treatment from Earth to Viera. Revise the [opening an
 Use the [existing Unity project and native Windows player](docs/decisions/2026-11-15-unity-native-lukes-playground.md) as the quality reference. Retain the browser labs for comparison and easy sharing.
 
 - [ ] **Clean up and sync all review environments · [SD-103](ideas/INBOX.md#review-environment-cleanup-and-sync).** Use the [register](REVIEW_ENVIRONMENTS.md) to verify browser, portable and Unity builds against one review revision. Label intentional differences and drafts. Test every current shortcut before archiving stale ones.
-- [ ] **Review menu · [proposal](REVIEW_ENVIRONMENTS.md#proposed-review-menu).** Start with First Contact, house views, movement, the audio mix and return checkpoints. Use one launcher and shared presets for the remaining reviews.
+- [ ] **Review menu · [proposal](REVIEW_ENVIRONMENTS.md#proposed-review-menu).** Start with First Contact, house views, movement, the audio mix and return checkpoints. The [local inventory](REVIEW_ENVIRONMENTS.md#local-review-status) opens current browser builds. Add native build evidence and shared presets for the remaining reviews.
 - [ ] Generate and play [Playground and Arena](docs/engineering/UNITY_PLAYGROUND_HANDOFF.md), [Dogfight](docs/engineering/UNITY_DOGFIGHT_HANDOFF.md) and Relay Run on its own revision. Check actual models, materials, lighting, controls and audible cues outside the Editor.
 - [ ] Capture the same route with keyboard and a physical PlayStation controller. Record load time, memory, input response and stalls. Proposed starting target at 1280 × 720 is 95% of frames within 33.3 ms over two minutes, with 16.7 ms as the stretch target.
 
@@ -82,7 +84,7 @@ Use the [existing Unity project and native Windows player](docs/decisions/2026-1
 
 ### 5. Environment
 
-The [opening route](docs/reports/2026-12-18-first-contact.md) covers H01–H06. Check the sofa line, door clearance and pod sightline in both directions. In **Walk around**, follow the doorway beside the TV to [H07](ASSET_CHECKLIST.md#house-register) and check the turn back toward the desk.
+The [opening route](docs/reports/2026-12-18-first-contact.md) covers H01–H06. Review H07–H09 with the [front loop](docs/reports/2026-12-18-launch-and-street.md) and N01 from the pavement. Check whether a player can identify home from across the road and walk back to the computer unaided.
 
 - [ ] **Photorealistic surroundings · [SD-104](ideas/INBOX.md#photorealistic-surroundings).** Compare the [twilight build](docs/reports/2026-12-18-home-light.md) with the walkthrough at the workstation, patio and lawn. Align the structure first. Recheck foliage, reflections, shadow contact and frame time in motion on the target machine.
 
@@ -185,3 +187,4 @@ Paul can send a sentence, a scene, a correction, a reference or a playtest obser
 | 2026-12-18 | [SD-103 menu request](ideas/INBOX.md#proposed-review-menu) | Mapped all 16 priorities to six proposed sections. Priority order unchanged. | Check the opening presets against the same revision before expanding. |
 | 2026-12-18 | [SD-104](ideas/INBOX.md#photorealistic-surroundings) | Added a lighting and material review to the opening under Environment. Priority order unchanged. | Compare H01–H06, then verify the regenerated Unity player. |
 | 2026-12-18 | [SD-104 follow-up](ideas/INBOX.md#another-pass-at-the-house) | Added the dining room and kitchen to the browser review under Environment. Priority order unchanged. | Compare the layout and return walk, then trace the hall and garage. |
+| 2026-12-18 | [SD-105](ideas/INBOX.md#four-parallel-tracks-for-the-first-minute) | Connected the kitchen, garage and street, staged the signal and impact, refined both characters and added a local review launcher. | Keep the first installation and changed save next in the campaign. |

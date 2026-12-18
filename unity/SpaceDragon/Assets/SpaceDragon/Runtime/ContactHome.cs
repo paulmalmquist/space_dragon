@@ -5,17 +5,20 @@ namespace SpaceDragon.FirstContact
 {
     /// <summary>
     /// Presentation dressing for the committed and regenerated First Contact scenes.
-    /// All additions are visual. The original room, fence, furniture and trigger colliders
-    /// remain authoritative. Each wall can still be cut with its trim and surface maps.
+    /// The original room, fence, furniture and trigger colliders
+    /// remain in place except for the west wall, now the way into the kitchen.
     /// </summary>
-    internal sealed class ContactHome : MonoBehaviour
+    internal sealed partial class ContactHome : MonoBehaviour
     {
         private Camera viewer;
         private Material palette;
         private readonly List<Object> owned = new List<Object>();
         private Renderer display;
         private Material previousDisplay, instrument;
-        private Texture2D signalTexture, mapTexture;
+        private Texture2D signalTexture, mapTexture, launchTexture;
+        private Light arrivalLight;
+        private const float ArrivalLevel = 3.8f;
+        private bool showingLaunch;
         private bool showingMap;
         private readonly List<Renderer> hiddenProxies = new List<Renderer>();
         private GameObject shelves, stairs, side, patioDoor, awning, ceiling;
@@ -375,6 +378,7 @@ namespace SpaceDragon.FirstContact
                     part.name.StartsWith("home.sofa")) HideProxy(part);
             SetDisplay(BuildScreen(monitor.sharedMaterial));
             BuildSurroundings(environment);
+            BuildWing(environment);
             AddContactShading();
 
             var room = new Batch();
@@ -458,9 +462,8 @@ namespace SpaceDragon.FirstContact
             var south = new Batch();
             south.Box(Paint.Plaster, -4, 1.62f, -3, 7, 1.94f, .2f);
             BuildStair(south);
-            stairs = south.Finish(this, "Stair and dial");
+            stairs = south.Finish(this, "Stair and rails");
             var west = new Batch();
-            west.Box(Paint.Plaster, -7.5f, 1.62f, 0, .2f, 1.94f, 6);
             // The large black screen faces into the room. Narrow, open console.
             west.Box(Paint.Steel, -7.33f, 1.506f, 0, .115f, 1.058f, 1.837f);
             west.Box(Paint.Onyx, -7.267f, 1.506f, 0, .015f, 1.007f, 1.786f);
@@ -475,6 +478,7 @@ namespace SpaceDragon.FirstContact
             for (int i = 0; i < 3; i++)
                 west.Round(bindings[i], new Vector3(-7.202f, .259f, -.214f + i * .213f), .058f, .083f, .176f);
             side = west.Finish(this, "TV and console");
+            side.transform.localPosition = new Vector3(0, 0, -.35f);
             var east = new Batch();
             var cover = new Batch();
             foreach (int sign in new[] { -1, 1 })
@@ -636,11 +640,12 @@ namespace SpaceDragon.FirstContact
                 }
                 else
                 {
-                    lamp.intensity = 3.8f;
+                    arrivalLight = lamp;
+                    lamp.intensity = ArrivalLevel;
                     lamp.range = 4.9f;
                 }
             }
-            // Four local lights total, within the generated URP per-object limit.
+            // Four yard and lounge lights, within the generated URP per-object limit.
             AddBounce("Screen spill", new Vector3(-4, MonitorY, .94f), new Color(.38f, .73f, 1), .34f, 1.8f);
             AddBounce("Lanai sconce", new Vector3(.03f, 2.03f, 1.31f), new Color(1, .66f, .39f), 2.1f, 3.85f);
         }
@@ -683,7 +688,7 @@ namespace SpaceDragon.FirstContact
                 trim.Box(Paint.Linen, -.63f, .143f, 1.978f * sign, .048f, .124f, 1.86f);
                 trim.Box(Paint.Steel, -.497f + .11f * sign, .112f, 0, .025f, .006f, 1.85f);
             }
-            trim.Box(Paint.Linen, -7.38f, .143f, 0, .038f, .124f, 5.77f);
+            trim.Box(Paint.Linen, -7.38f, .143f, -1.03f, .038f, .124f, 3.73f);
             for (int i = 1; i < 14; i++)
             {
                 trim.Box(Paint.Bark, -7.5f + i * .5f, .0804f, 0, .004f, .0008f, 5.79f);
@@ -884,6 +889,11 @@ namespace SpaceDragon.FirstContact
             Shade(-4, .08f, 1, 1.64f, .92f, .42f);
             foreach (var x in new[] { -5f, -3f }) Shade(x, .08f, 1, .57f, .77f, .84f);
             Shade(-4.6f, .08f, -1.8f, 1.86f, .91f, .87f);
+            Shade(-10.4f, .08f, -1.43f, 1.69f, 1.42f, .61f);
+            Shade(-10.51f, .08f, 2.19f, 3.89f, .72f, .83f);
+            Shade(-15.41f, .08f, -2.63f, 1.79f, .614f, .72f);
+            Shade(-11.09f, ContactHousePlan.Paving, 6, .779f, 3.72f, .84f);
+            Shade(-13.72f, ContactHousePlan.Paving, 8.45f, 1.57f, .541f, .74f);
             Shade(.825f, -.03f, 2.68f, 1.33f, .688f, .72f);
             Shade(7.803f, -.1f, 4.674f, .573f, .488f, .74f);
             Shade(3.5f, -.1f, 0, 1.71f, 1.25f, .89f);
@@ -965,9 +975,11 @@ namespace SpaceDragon.FirstContact
             stair.Box(Paint.Walnut, -3.969f, 1.539f, -2.532f, .967f, .209f, .085f);
             foreach (float x in new[] { -4.431f, -3.508f })
                 stair.Box(Paint.Walnut, x, 2.03f, -2.528f, .085f, .912f, .085f);
+        }
 
-            // Circular face, minute marks and two hands on the wall by the stairs.
-            var center = new Vector3(-1.957f, 1.702f, -2.846f);
+        private static void BuildClock(Batch stair)
+        {
+            var center = new Vector3(-11.04f, 1.716f, -2.846f);
             for (int i = 0; i < 60; i++)
             {
                 float angle = i * Mathf.PI / 30;
@@ -1008,6 +1020,49 @@ namespace SpaceDragon.FirstContact
             signalTexture = texture;
         }
 
+        public void ImpactGlow(float amount)
+        {
+            if (arrivalLight != null) arrivalLight.intensity = ArrivalLevel + 14f * Mathf.Clamp01(amount);
+        }
+
+        // One original LCD graphic, swapped for the signal on loss of contact.
+        // No external movie, texture streaming or per-frame pixel updates.
+        public void ShowLaunch(bool active)
+        {
+            if (showingMap || showingLaunch == active) return;
+            if (active && launchTexture == null)
+            {
+                launchTexture = new Texture2D(384, 216, TextureFormat.RGBA32, true) { name = "Launch feed" };
+                owned.Add(launchTexture);
+                var pixels = new Color32[384 * 216];
+                var moon = new Color32(212, 235, 255, 255);
+                var red = new Color32(242, 89, 47, 255);
+                var gold = new Color32(255, 172, 44, 255);
+                for (int y = 0; y < 216; y++)
+                for (int x = 0; x < 384; x++)
+                {
+                    int u = Mathf.Abs(x - 192);
+                    var sky = new Color32(12, (byte)(112 - y / 3), (byte)(188 - y / 2), 255);
+                    if ((x * 71 + y * 139 + x * y) % 883 == 1 || (x-296)*(x-296) + (y-151)*(y-151) < 411) sky = moon;
+                    if (y < 28 + 12 * Mathf.Sin(x * .057f) + 7 * Mathf.Cos(x * .155f))
+                        sky = new Color32(135, 183, 207, 255);
+                    if (y < 85 && u < y * .16f) sky = u < y * .075f ? moon : gold;
+                    if (y >= 79 && y < 171 && u < 14 && u * 3 < 171 - y)
+                        sky = y >= 145 || y < 90 ? red : moon;
+                    if (u > 10 && u < 26 && y > 69 && y + u * 2 < 128) sky = red;
+                    if (u * u + (y-119)*(y-119) < 61) sky = new Color32(4, 29, 61, 255);
+                    if (u > 147 && u < 165 && y > 92 && y < 95 || u > 156 && u < 160 && y > 55 && y < 136) sky = gold;
+                    pixels[y * 384 + x] = sky;
+                }
+                launchTexture.SetPixels32(pixels);
+                launchTexture.Apply(true, true);
+            }
+            showingLaunch = active;
+            Texture2D layer = active ? launchTexture : signalTexture;
+            instrument.SetTexture("_BaseMap", layer);
+            instrument.SetTexture("_EmissionMap", layer);
+        }
+
         public void SetMapActive(bool active)
         {
             if (showingMap == active) return;
@@ -1046,6 +1101,7 @@ namespace SpaceDragon.FirstContact
                 mapTexture.SetPixels32(pixels); mapTexture.Apply(true, true);
             }
             showingMap = active;
+            showingLaunch = false;
             Texture2D layer = active ? mapTexture : signalTexture;
             instrument.SetTexture("_BaseMap", layer);
             instrument.SetTexture("_EmissionMap", layer);
@@ -1058,7 +1114,7 @@ namespace SpaceDragon.FirstContact
             ceiling.SetActive(eye.y < 2.48f || eye.x > 1.2f);
             shelves.SetActive(eye.z < 2.42f);
             stairs.SetActive(eye.z > -2.43f);
-            side.SetActive(eye.x > -7.02f);
+            side.SetActive(eye.y < 2.48f || eye.x > -7.02f);
             patioDoor.SetActive(eye.x < -.81f || eye.x > -.16f);
             awning.SetActive(eye.x > 1.2f || eye.y < 2.3f);
         }
@@ -1066,6 +1122,7 @@ namespace SpaceDragon.FirstContact
         private void OnDestroy()
         {
             RestoreSurfaces();
+            if (legacyPartition != null) legacyPartition.enabled = true;
             if (viewer != null) viewer.backgroundColor = oldSky;
             if (display != null) display.sharedMaterial = previousDisplay;
             foreach (var proxy in hiddenProxies) if (proxy != null) proxy.enabled = true;

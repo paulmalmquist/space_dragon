@@ -8,6 +8,7 @@ import type { Material } from '@babylonjs/core/Materials/material';
 import type { Scene } from '@babylonjs/core/scene';
 import type { AbstractMesh } from '@babylonjs/core/Meshes/abstractMesh';
 import { HERO_EVENT } from '../traversal/hero';
+import type { ContactBeat } from './opening-acting';
 import type { HeroState } from '../traversal/hero';
 import { TUNING } from '../traversal/tuning';
 
@@ -23,6 +24,8 @@ export interface AvatarFrame {
   dizzy?: number;
   /** 0 to 1: lifted off the ground and held still. */
   lifted?: number;
+  /** Optional scene clock for the family at the computer and in the yard. */
+  beat?: ContactBeat;
   /** World-space object of interest during an encounter. */
   focus?: { x: number; y: number; z: number } | null;
   /** 0 to 1: short greeting or touch gesture toward focus. */

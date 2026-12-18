@@ -1,5 +1,6 @@
 import { test, expect } from '@playwright/test';
 import type { Page } from '@playwright/test';
+import { startExploration } from './helpers/exploration';
 import { mkdir, writeFile } from 'node:fs/promises';
 import { EXPLORATION_SAVE_KEY } from '../src/game/exploration-save.ts';
 import { createInitialState, nextAction, transition } from '../src/game/state.ts';
@@ -23,12 +24,7 @@ const navigation = async (page: Page) => (await snapshot(page)).navigation;
 const storySaveKey = 'space-dragon.checkpoint.v2';
 
 async function begin(page: Page, keyboardStart = false) {
-  await page.goto('./');
-  if (keyboardStart) await page.keyboard.press('Enter');
-  else await page.locator('#begin-explore').click();
-  await expect(page.locator('body')).toHaveAttribute('data-mode', 'exploration');
-  await expect(page.locator('#game')).toHaveAttribute('data-rendered', 'true');
-  await page.locator('#game').focus();
+  await startExploration(page, keyboardStart);
   await expect.poll(async () => (await navigation(page)).enabled).toBe(true);
 }
 
@@ -62,6 +58,7 @@ async function expectStopped(page: Page, before?: ExplorationState['player']) {
 }
 
 test('third-person movement stops at a wall and passes through the actual doorway', async ({ page }) => {
+  test.setTimeout(process.env.CI ? 150_000 : 90_000);
   const errors: string[] = [];
   page.on('pageerror', error => errors.push(error.message));
   await begin(page, true);
@@ -117,10 +114,6 @@ test('nearby actions and one practice pickup persist independently of the story 
   // This route includes two scene loads and a screenshot; hosted SwiftShader needs more
   // time than the short interaction cases. This remains a behavior test, not an FPS gate.
   test.setTimeout(process.env.CI ? 180_000 : 90_000);
-  if (process.env.CI) {
-    await page.setViewportSize({ width: 960, height: 660 });
-    await page.addInitScript(() => localStorage.setItem('space-dragon.visual-quality.v1', 'low'));
-  }
   const story = JSON.stringify(createInitialState());
   await page.addInitScript(({ key, value }) => {
     if (!sessionStorage.getItem('navigation-story-seeded')) {

@@ -23,7 +23,7 @@ Show one short clip and matched views per group. **Layout** records Paul’s jud
 | Group | What to show | Layout | Look | Game |
 | --- | --- | --- | --- | --- |
 | A · H01–H06 | [Computer → patio → pod → back inside](docs/reports/2026-12-18-home-light.md) | In review | Open | Browser walk tested · Unity pending |
-| B · H07–H10 | Kitchen and hall → garage → driveway → front door | Open | Open | H07 in browser · Unity connection pending |
+| B · H07–H10 | [Kitchen, hall, garage, drive and front entry](docs/reports/2026-12-18-launch-and-street.md) | In review | Open | H07–H09 connected in browser · Unity player pending · H10 open |
 | C · N01–N06 | Court, water view, gate and return home | Open | Open | Open |
 | D · N07 or N08 | First mission destination and the return trip | Pick a stop | Open | Open |
 
@@ -48,8 +48,8 @@ Times refer to the [saved walkthrough](docs/REFERENCE_HOME_VIDEO.md). **Study** 
 | H05 | Covered patio, fan, posts and chairs · 01:27–01:38 | Browser model | Match the roof depth and post spacing. Keep the yard visible between them. |
 | H06 | Lawn, pool, mesh fence, boundary, planting and pod site · 01:30–01:38 | Browser model and story placement | Keep a clear landing patch and path around the pool. Check the pod reveal, scan, return and changed dragon. |
 | H07 | Dining area, kitchen and tile · 01:10–01:21 | Browser model · estimated opening | Compare the cabinets and chair backs with the video. Walk back through the door beside the TV. |
-| H08 | Hall, garage threshold and garage · 00:50–01:04 | Reference · opening has a backdrop | Model the sectional door and side storage first. Verify which way the hall turns before fixing the interior connection. |
-| H09 | Front elevation, entry, roof and drive · street study | Estimated · exact facade open | Match garage width to the van and the front door to H01. Check the return view from across the street. |
+| H08 | Hall, threshold and garage · 00:50–01:04 | Browser model · estimated turn | Check the overhead sectional door, bicycles, shelves and clear path from kitchen to driveway. The side door stays closed. |
+| H09 | Front elevation, porch, entry and drive · street study | Browser model · facade estimated | Check the arch, open door swing and vehicle clearance from the street. Test the front walk in both directions. |
 | H10 | Upstairs edge, stair turn and landing window · 00:17–00:50 | Reference · outside downstairs study | Model the visible silhouette first. Revisit full rooms if a mission takes us upstairs. |
 
 ## Neighborhood register
@@ -58,7 +58,7 @@ Drive times come from the [original phone movie analysis](docs/reports/2026-11-0
 
 | ID | Asset and source | What we have | Next check |
 | --- | --- | --- | --- |
-| N01 | Court, driveways, gutters and stop control · 00:10–00:20 | [Street model](unity/SpaceDragon/Assets/SpaceDragon/TownDrive/Imported/Meshes/home-neighborhood.glb) | Join H09 without a step or gap. Keep residential asphalt mostly bare. Check curb height on foot and from the van. |
+| N01 | Court, driveways, gutters and stop control · 00:10–00:20 | [Browser street study](docs/reports/2026-12-18-launch-and-street.md) and [separate driving model](unity/SpaceDragon/Assets/SpaceDragon/TownDrive/Imported/Meshes/home-neighborhood.glb) | Check the white post, hydrant, boundary wall and curb. Verify both approaches before joining the driving route. |
 | N02 | Neighboring roofs, stucco, beds and setbacks · 00:10–00:20 | [Surface study](docs/reports/2026-11-01-town-drive-surface-art.md) · house placements estimated | Vary rooflines and setbacks enough to spot home on the return trip. Keep the story neighbor fictional. |
 | N03 | Lake edge, lawns, royal and fan palms, hedges · 00:35, 02:15, 04:15, 06:00 | Four mapped lakes and [editable plants](assets/source/town-drive/reference-v004/README.md) | Identify the recognizable water view. Check repeated dark crowns, shadows and distance changes in motion. |
 | N04 | Collector, island, gate arms, posts, fence and markings · 00:35, 00:50–01:05 | Corrected lab route | Leave the court, turn right, then left to the gate, then right onto the main road. Check paint begins at the proper junction. |
@@ -90,5 +90,6 @@ Append a row for each review. Cite a dated [inbox note](ideas/INBOX.md) or revie
 | 2026-12-18 · A · H01–H06 | [SD-102](ideas/INBOX.md#play-the-first-minute-while-paul-writes) · [walkable opening](docs/reports/2026-12-18-first-contact.md) | Proportions still estimated. Layout and art awaiting Paul. | Verify the Unity return and compare the three views with the walkthrough. The computer is downstairs for staging. |
 | 2026-12-18 · A · H01–H06 | [SD-104 direction](ideas/INBOX.md#photorealistic-surroundings) · [Twilight build](docs/reports/2026-12-18-home-light.md) | Paul liked the earlier improvement and requested more realism. The new lighting, materials, garden and dimensions await review. | Both walks and map reload passed offline. Compare stair and patio proportions with the reference and check the Unity player. |
 | 2026-12-18 · A and B · H01–H07 | [SD-104 follow-up](ideas/INBOX.md#another-pass-at-the-house) · [House tour](docs/reports/2026-12-18-house-tour.md) | Layout, art and release open. | Compare the nine views and kitchen return with the video. Check the hall turn before connecting H08. |
+| 2026-12-18 · A, B and C · H01–H09 and N01 | [SD-105 request](ideas/INBOX.md#four-parallel-tracks-for-the-first-minute) · [opening and front walk](docs/reports/2026-12-18-launch-and-street.md) | Awaiting layout, art and release decisions. | Check the walk in a Unity player. H10 upstairs and the longer drive remain open. |
 
 For a new asset, add a row to the register with the next stable ID. Attach a short receipt with **ID and uses**, **reference and rights**, **editable file and revision**, **export and Unity scene or prefab GUID**, **comparison views**, **dated feedback**, **build and checks**, **rollback** and **next action**. Leave unknowns explicit. For example, a new idea for a light pulsing at the desk belongs with H02 until it becomes a separate reusable effect.

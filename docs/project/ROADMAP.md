@@ -1,6 +1,6 @@
 # What comes next
 
-**SD-104 · Home and yard.** Compare the [house tour](../reports/2026-12-18-house-tour.md) and [desk, doorway and yard views](../reports/2026-12-18-home-light.md#review-the-same-route) with the walkthrough. Check the stairs, patio depth and route back from the kitchen. Trace the hall to the garage before expanding the street. Connect the kitchen in Unity, then compare the return walk and frame time at the glass doors.
+**SD-105 · From home to the street.** Compare the [15 views and two walks](../reports/2026-12-18-launch-and-street.md) with both reference videos. Confirm the hall turn, garage width and facade before the next art pass. Run the Windows player on the same route. Measure frame time and check whether the launch directs a new player to the pod. Keep the route past the stop sign for the separate driving review.
 
 **SD-103 · Before comparing builds.** [Organize the review environments](../../REVIEW_ENVIRONMENTS.md). Start the [proposed review menu](../../REVIEW_ENVIRONMENTS.md#first-rollout) with a repeatable opening. Record revision and scene, pair each current shortcut with its receipt and verify fresh and returning sessions. Keep one working rollback per build.
 

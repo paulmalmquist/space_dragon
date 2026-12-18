@@ -8,7 +8,7 @@ namespace SpaceDragon.Traversal
     public static class LukePlaygroundData
     {
         public const string WorldId = "luke-playground-v001";
-        public const string SourceFingerprint = "0895c35ce51f040fa35c6d14589237f0624a69d8e1edf9eb618fbf212ba5b5d1";
+        public const string SourceFingerprint = "e606a121379557bab594a57f31c7bf434a26e5b47f359dd9e7242c81924f7393";
 
         public static TraversalWorld Create()
         {

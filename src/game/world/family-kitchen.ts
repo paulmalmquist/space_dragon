@@ -65,11 +65,11 @@ function teaTowel(scene: Scene, x: number) {
 }
 
 /**
- * The 01:20–01:22 sightline, unfolded along the north wall to keep the
- * passage to the living room open. All fronts face -Z. The reference
- * establishes finishes and appliance groupings, the widths are estimates.
+ * The 01:18–01:22 sightline. The sink return stops short of the route
+ * between the fridge and the living room. The reference establishes
+ * finishes and appliance groupings. Widths are estimates.
  */
-export function addFamilyKitchen(scene: Scene, kit: Kit): void {
+export function addFamilyKitchen(scene: Scene, kit: Kit, ceiling: Kit): void {
   function finish(name: string, roughness: number, metallic = 0) {
     const mat = new PBRMaterial('family.kitchen.' + name, scene);
     mat.roughness = roughness;
@@ -131,14 +131,20 @@ export function addFamilyKitchen(scene: Scene, kit: Kit): void {
     box([inner, .008, .009], [x, y + h / 2 - .056, z + .01], dark ? '#142742' : '#beb7a9');
   }
 
-  // Two-tone cabinetry. The pantry doors share the white upper door profile.
-  const pantry = -8.27;
-  box([1.232, 2.106, .636], [pantry, floor + 1.053, 2.573], '#a09b92');
-  for (const s of [-1, 1]) {
-    panel(pantry + s * .617 / 2, 1.074, 2.226, .617, 1.748);
-    panel(pantry + s * .617 / 2, 2.114, 2.226, .617, .314);
-    pull(pantry + s * .038, 1.011, 2.226, true, .242);
-    pull(pantry + s * .038, 2.066, 2.226, true);
+  // Keep a narrow pantry against the doorway, leaving room for the
+  // return at the sink. Cords stop at the ceiling when the roof is cut.
+  const pantry = -7.837;
+  box([.354, 2.106, .636], [pantry, floor + 1.053, 2.573], '#a09b92');
+  panel(pantry, 1.074, 2.226, .353, 1.748);
+  panel(pantry, 2.114, 2.226, .353, .314);
+  pull(pantry-.126,1.011,2.226,true,.242);
+  pull(pantry-.126,2.066,2.226,true);
+  for (const x of [-9.766,-9.129,-8.491]) {
+    for (const [y,height,upper,lower,finish,col] of [
+      [2.562,.024,.096,.096,metal,black],[2.419,.267,.009,.009,metal,black],
+      [2.289,.063,.037,.053,metal,black],[2.18,.187,.134,.232,metal,'#c57850'],
+      [2.085,.009,.216,.213,strip,white],
+    ] as const) tint(ceiling.cylinder(height,upper,lower,[x,y,1.941],finish,'world',22,false),col);
   }
   for (const [x0, x1, count] of [[leftEdge, left, 2], [right, rightEdge, 4]]) {
     const width = x1 - x0, mid = (x0 + x1) / 2;
@@ -152,6 +158,7 @@ export function addFamilyKitchen(scene: Scene, kit: Kit): void {
       const handle = x + (i % 2 ? -1 : 1) * (w * .5 - .034);
       panel(x, 1.885, 2.51, w, .752);
       pull(handle, 1.646, 2.51, true, .172);
+      if (x0 === right && i < 2) continue; // dishwasher
       panel(x, .545, 2.259, w, .574, true);
       pull(handle, .695, 2.259, true, .18);
       box([w - .007, .176, .027], [x, .927, 2.273], navy, paint, .004);
@@ -160,10 +167,11 @@ export function addFamilyKitchen(scene: Scene, kit: Kit): void {
   }
   // Glazed tile behind the range with staggered joints, two narrow panes
   // behind the worktops and amber task strips under each upper cabinet.
-  box([rightEdge - leftEdge, .53, .031], [(rightEdge + leftEdge) / 2, 1.295, 2.875], '#97856f');
-  for (let r = 0; r < 5; r++) for (let c = -1; c < 17; c++) {
+  const endOfReturn = -8.021;
+  box([endOfReturn - leftEdge, .53, .031], [(endOfReturn + leftEdge) / 2, 1.295, 2.875], '#97856f');
+  for (let r = 0; r < 5; r++) for (let c = -1; c < 20; c++) {
     const a = leftEdge + (c + (r % 2) * .5) * .212;
-    const start = Math.max(a, leftEdge), end = Math.min(a + .212, rightEdge);
+    const start = Math.max(a, leftEdge), end = Math.min(a + .212, endOfReturn);
     if (end - start < .014) continue;
     box([end - start - .003, .098, .032], [(start + end) / 2, 1.105 + .101 * r, 2.843],
       ['#e7cb9e', '#f4dfbe', '#dfc9ad'][(r * 7 + c + 1) % 3], splash);
@@ -182,6 +190,49 @@ export function addFamilyKitchen(scene: Scene, kit: Kit): void {
   slab(-9.192, rightEdge);
   slab(-9.81, -9.192, 2.196, 2.296);
   slab(-9.81, -9.192, 2.702, 2.851);
+  // The open end of the return holds baskets and stacked placemats.
+  const tip = -8.458;
+  slab(rightEdge,endOfReturn,1.842,2.854);
+  box([.832,.128,.871],[tip,.214,2.388],'#172437');
+  box([.834,.747,.576],[tip,.64,2.557],navy);
+  box([.787,.746,.037],[tip,.642,2.252],'#152b43');
+  for (const sign of [-1,1]) {
+    box([.038,.773,.409],[tip+sign*.397,.631,2.071],navy);
+    panel(tip+sign*.216,1.886,2.51,.432,.752);
+    pull(tip+sign*.045,1.646,2.51,true,.172);
+  }
+  box([.868,.761,.336],[tip,1.887,2.713],'#ada392');
+  for(const y of [.268,.54,.785]) box([.766,.026,.403],[tip,y,2.074],navy);
+  for (const [dx,y,w,h,col] of [
+    [-.181,.281,.348,.197,'#ece8d9'],[.181,.281,.304,.21,'#8997a0'],
+    [-.216,.553,.259,.144,'#8baf48'],[.068,.553,.271,.167,'#a8c558'],
+  ] as const) {
+    box([w,h,.293],[tip+dx,y+h*.5,2.057],col,paint,.013);
+    box([w+.01,.019,.301],[tip+dx,y+h-.01,2.056],col);
+    box([.087,.025,.005],[tip+dx,y+h-.052,1.91],'#545552');
+  }
+  for (let i=0; i<6; i++) {
+    box([.43,.026,.287],[tip-.112+.013*Math.cos(i),.811+.028*i,2.058],
+      ['#dcb388','#fce4cc','#697773'][i%3]).rotation.y=.025*Math.cos(i*5);
+  }
+  for(const [dx,h,col] of [[.194,.114,'#aa482c'],[.289,.159,'#db8d41']] as const) {
+    rod(.083,h,[tip+dx,.799+h*.5,2.057],col,paint);
+    rod(.088,.016,[tip+dx,.799+h,2.057],white,paint);
+  }
+  rod(.149,.021,[tip-.029,top+.011,2.096],brass);
+  rod(.127,.235,[tip-.029,top+.14,2.096],white,paint);
+  rod(.019,.034,[tip-.029,top+.269,2.096],brass);
+  for (const [dx,d,y,col] of [[.153,.116,.081,'#588c84'],[.296,.125,.102,'#ece6d1']] as const) {
+    rod(d,y*2,[tip+dx,top+y,2.403],col,paint);
+    rod(d+.009,.02,[tip+dx,top+y*2,2.403],brass);
+  }
+  // Recessed stainless dishwasher with a curved pull under the counter.
+  const washer = right + (rightEdge - right)*.25;
+  box([.755,.763,.063],[washer,.635,2.242],steel,metal,.011);
+  box([.75,.055,.014],[washer,.955,2.209],black,glass);
+  box([.031,.005,.004],[washer+.288,.955,2.201],'#99ccdb',strip);
+  pipe([[washer-.29,.899,2.211],[washer-.261,.899,2.158],[washer,.898,2.141],
+    [washer+.261,.899,2.158],[washer+.29,.899,2.211]],.014,silver);
   // Steel rim and inset sink, single gooseneck mixer.
   box([.62, .013, .408], [-9.501, top - .042, 2.499], '#323d47', metal);
   for (const s of [-1, 1]) {

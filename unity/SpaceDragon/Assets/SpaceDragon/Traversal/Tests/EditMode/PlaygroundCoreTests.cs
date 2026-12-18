@@ -22,14 +22,22 @@ namespace SpaceDragon.Traversal.Tests
         {
             var block = HomeBlockData.Create();
             Assert.AreEqual("luke-playground-v001", world.id);
-            // The practice scene keeps the original single-room footprint.
-            var shared = Array.FindAll(block.solids, solid =>
-                !solid.id.StartsWith("kitchen-", StringComparison.Ordinal) && solid.id != "dining-table");
-            Assert.AreEqual(block.solids.Length - 6, shared.Length);
-            Assert.AreEqual(shared.Length + 4, world.solids.Length);
+            // The playset retains its compact shell and does not inherit the
+            // expanded rooms or the two new curbside props on the story block.
+            int start = Array.FindIndex(block.solids, solid => solid.id == "house-east-south");
+            Assert.Greater(start, 4);
+            int index = 4;
+            for (int i = start; i < block.solids.Length; i++)
+            {
+                var id = block.solids[i].id;
+                if (id == "street-hydrant" || id == "street-stop-post") continue;
+                Assert.AreEqual(id, world.solids[index++].id);
+            }
+            Assert.AreEqual(index + 4, world.solids.Length);
             Assert.AreEqual(block.anchors.Length + 1, world.anchors.Length);
             Assert.AreEqual(14, world.sparks.Length);
-            for (int index = 0; index < shared.Length; index++) Assert.AreEqual(shared[index].id, world.solids[index].id);
+            Assert.AreEqual(-7.5, Array.Find(world.solids, solid => solid.id == "home-floor").minX);
+            Assert.IsFalse(Array.Exists(world.solids, solid => solid.id == "garage-floor" || solid.id == "hall-floor"));
             Assert.AreEqual(-7.4, Array.Find(world.solids, solid => solid.id == "house-west").maxX);
             Assert.AreEqual(-1.5, Array.Find(world.solids, solid => solid.id == "patio").minZ);
             var ids = new HashSet<string>();

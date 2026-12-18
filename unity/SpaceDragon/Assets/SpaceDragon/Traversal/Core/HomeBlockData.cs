@@ -4,11 +4,11 @@
 // </auto-generated>
 namespace SpaceDragon.Traversal
 {
-    /// <summary>The practice home block: a generic, fictional house, yard, lake edge and street.</summary>
+    /// <summary>The practice home block with modeled rooms, yard, lake edge and street.</summary>
     public static class HomeBlockData
     {
         public const string WorldId = "home-block-v001";
-        public const string SourceFingerprint = "412cbcb6c5b9eca78a9892c0215d711bba76e160e9cbca7e7cd8873ef347ee15";
+        public const string SourceFingerprint = "fa9a6474ccf2a2e0895abe25c9a03d9f3d759c4d4846783ceb54cba9aa39ab11";
 
         public static TraversalWorld Create()
         {
@@ -19,14 +19,36 @@ namespace SpaceDragon.Traversal
                 spawn = new SpawnPose { x = -2.0, z = -1.5, yaw = 0.0 },
                 solids = new[]
                 {
-                    new Solid { id = "home-floor", kind = "floor", minX = -13.45, maxX = -0.5, minZ = -3.0, maxZ = 3.0, minY = -0.3, maxY = 0.15, house = true },
-                    new Solid { id = "house-west", kind = "block", minX = -17.5, maxX = -13.4, minZ = -3.1, maxZ = 9.1, minY = 0.0, maxY = 2.8, house = true },
-                    new Solid { id = "house-north", kind = "block", minX = -13.45, maxX = -0.4, minZ = 2.9, maxZ = 9.1, minY = 0.0, maxY = 2.8, house = true },
-                    new Solid { id = "house-south", kind = "wall", minX = -13.45, maxX = -0.4, minZ = -3.1, maxZ = -2.9, minY = 0.0, maxY = 2.8, house = true },
+                    new Solid { id = "home-floor", kind = "floor", minX = -13.4, maxX = -0.5, minZ = -3.0, maxZ = 3.0, minY = -0.3, maxY = 0.15, house = true },
+                    new Solid { id = "hall-floor", kind = "floor", minX = -17.5, maxX = -13.4, minZ = -3.0, maxZ = 3.0, minY = -0.3, maxY = 0.15, house = true },
+                    new Solid { id = "garage-floor", kind = "floor", minX = -17.5, maxX = -10.5, minZ = 3.0, maxZ = 9.0, minY = -0.3, maxY = 0.035, house = true },
+                    new Solid { id = "driveway", kind = "floor", minX = -22.0, maxX = -17.5, minZ = 3.6, maxZ = 8.0, minY = -0.1, maxY = 0.042 },
+                    new Solid { id = "front-walk", kind = "floor", minX = -20.4, maxX = -17.5, minZ = -0.17, maxZ = 1.57, minY = -0.1, maxY = 0.037 },
+                    new Solid { id = "front-step", kind = "floor", minX = -18.42, maxX = -17.5, minZ = -0.2, maxZ = 1.6, minY = 0.0, maxY = 0.15 },
+                    new Solid { id = "house-north", kind = "block", minX = -10.5, maxX = -0.4, minZ = 2.9, maxZ = 9.1, minY = 0.0, maxY = 2.8, house = true },
+                    new Solid { id = "house-south", kind = "wall", minX = -17.5, maxX = -0.4, minZ = -3.1, maxZ = -2.9, minY = 0.0, maxY = 2.8, house = true },
+                    new Solid { id = "hall-partition-south", kind = "wall", minX = -13.5, maxX = -13.3, minZ = -2.9, maxZ = 0.1, minY = 0.0, maxY = 2.8, house = true },
+                    new Solid { id = "hall-partition-north", kind = "wall", minX = -13.5, maxX = -13.3, minZ = 1.8, maxZ = 2.9, minY = 0.0, maxY = 2.8, house = true },
+                    new Solid { id = "hall-partition-header", kind = "wall", minX = -13.5, maxX = -13.3, minZ = 0.1, maxZ = 1.8, minY = 2.42, maxY = 2.8, house = true },
+                    new Solid { id = "front-wall-south", kind = "wall", minX = -17.5, maxX = -17.3, minZ = -2.9, maxZ = -0.1, minY = 0.0, maxY = 2.8, house = true },
+                    new Solid { id = "front-wall-north", kind = "wall", minX = -17.5, maxX = -17.3, minZ = 1.5, maxZ = 3.1, minY = 0.0, maxY = 2.8, house = true },
+                    new Solid { id = "front-header", kind = "wall", minX = -17.5, maxX = -17.3, minZ = -0.1, maxZ = 1.5, minY = 2.42, maxY = 2.8, house = true },
+                    new Solid { id = "front-door-leaf", kind = "prop", minX = -17.36, maxX = -15.98, minZ = -0.16, maxZ = -0.07, minY = 0.15, maxY = 2.38, house = true },
+                    new Solid { id = "garage-west-south", kind = "wall", minX = -17.5, maxX = -17.3, minZ = 3.1, maxZ = 3.75, minY = 0.0, maxY = 2.8, house = true },
+                    new Solid { id = "garage-west-north", kind = "wall", minX = -17.5, maxX = -17.3, minZ = 7.9, maxZ = 8.9, minY = 0.0, maxY = 2.8, house = true },
+                    new Solid { id = "garage-header", kind = "wall", minX = -17.5, maxX = -17.3, minZ = 3.75, maxZ = 7.9, minY = 2.42, maxY = 2.8, house = true },
+                    new Solid { id = "garage-north", kind = "wall", minX = -17.5, maxX = -10.5, minZ = 8.9, maxZ = 9.1, minY = 0.0, maxY = 2.8, house = true },
+                    new Solid { id = "garage-south-west", kind = "wall", minX = -17.3, maxX = -16.2, minZ = 2.9, maxZ = 3.1, minY = 0.0, maxY = 2.8, house = true },
+                    new Solid { id = "garage-south-east", kind = "wall", minX = -14.5, maxX = -10.5, minZ = 2.9, maxZ = 3.1, minY = 0.0, maxY = 2.8, house = true },
+                    new Solid { id = "garage-side-header", kind = "wall", minX = -16.2, maxX = -14.5, minZ = 2.9, maxZ = 3.1, minY = 2.42, maxY = 2.8, house = true },
+                    new Solid { id = "garage-shelves", kind = "prop", minX = -11.25, maxX = -10.5, minZ = 3.1, maxZ = 8.9, minY = 0.035, maxY = 2.2, house = true },
+                    new Solid { id = "garage-bikes", kind = "prop", minX = -14.8, maxX = -11.35, minZ = 8.0, maxZ = 8.9, minY = 0.035, maxY = 1.34, house = true },
+                    new Solid { id = "hall-bench", kind = "prop", minX = -16.8, maxX = -14.0, minZ = -2.9, maxZ = -2.45, minY = 0.15, maxY = 1.03, house = true },
                     new Solid { id = "kitchen-wall-south", kind = "wall", minX = -7.6, maxX = -7.4, minZ = -2.9, maxZ = 0.84, minY = 0.0, maxY = 2.8, house = true },
                     new Solid { id = "kitchen-wall-north", kind = "wall", minX = -7.6, maxX = -7.4, minZ = 2.62, maxZ = 2.9, minY = 0.0, maxY = 2.8, house = true },
                     new Solid { id = "kitchen-header", kind = "wall", minX = -7.6, maxX = -7.4, minZ = 0.84, maxZ = 2.62, minY = 2.42, maxY = 2.8, house = true },
                     new Solid { id = "kitchen-counter", kind = "prop", minX = -13.4, maxX = -7.6, minZ = 2.07, maxZ = 2.9, minY = 0.15, maxY = 1.061, house = true },
+                    new Solid { id = "kitchen-return", kind = "prop", minX = -8.9, maxX = -8.02, minZ = 1.84, maxZ = 2.07, minY = 0.15, maxY = 1.061, house = true },
                     new Solid { id = "kitchen-fridge", kind = "prop", minX = -13.36, maxX = -12.15, minZ = 1.89, maxZ = 2.9, minY = 0.15, maxY = 2.27, house = true },
                     new Solid { id = "dining-table", kind = "prop", minX = -11.8, maxX = -9.08, minZ = -2.61, maxZ = -0.27, minY = 0.15, maxY = 1.11, house = true },
                     new Solid { id = "house-east-south", kind = "wall", minX = -0.6, maxX = -0.4, minZ = -3.1, maxZ = -1.0, minY = 0.0, maxY = 2.8, house = true },
@@ -87,6 +109,8 @@ namespace SpaceDragon.Traversal
                     new Solid { id = "piling-2-post", kind = "trunk", minX = 39.05, maxX = 39.55, minZ = 17.65, maxZ = 18.15, minY = -1.5, maxY = 9.3 },
                     new Solid { id = "piling-3-post", kind = "trunk", minX = 32.25, maxX = 32.75, minZ = 24.25, maxZ = 24.75, minY = -1.5, maxY = 9.3 },
                     new Solid { id = "dock-mast-post", kind = "trunk", minX = 40.26, maxX = 40.54, minZ = -3.14, maxZ = -2.86, minY = 0.55, maxY = 9.4 },
+                    new Solid { id = "street-hydrant", kind = "prop", minX = -20.23, maxX = -19.93, minZ = -25.57, maxZ = -25.27, minY = 0.0, maxY = 0.85 },
+                    new Solid { id = "street-stop-post", kind = "trunk", minX = -20.21, maxX = -20.09, minZ = -26.46, maxZ = -26.34, minY = 0.0, maxY = 2.8 },
                 },
                 anchors = new[]
                 {

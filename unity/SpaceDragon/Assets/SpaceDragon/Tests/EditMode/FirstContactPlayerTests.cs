@@ -68,6 +68,59 @@ namespace SpaceDragon.FirstContact.Tests
         }
 
         [Test]
+        public void LandingMovesTheVisualOnlyAndReturnsExactlyToRest()
+        {
+            var art = Child("Imported mesh branch", Vector3.zero);
+            art.transform.SetParent(pod, false);
+            art.transform.localPosition = new Vector3(.2f, .3f, .4f);
+            art.AddComponent<MeshRenderer>();
+            var rest = art.transform.localPosition;
+            var collision = Child("Pod collision proxy", Vector3.zero);
+            collision.transform.SetParent(pod, false);
+            collision.AddComponent<BoxCollider>();
+            var at = pod.position;
+            var presentation = new PodPresentation(pod, null, null, null, Vector3.zero);
+            presentation.SetDescentOffset(new Vector3(1, 5, -1));
+            Assert.That(art.transform.localPosition.y, Is.GreaterThan(5));
+            Assert.That(pod.position, Is.EqualTo(at));
+            Assert.That(collision.transform.position, Is.EqualTo(at));
+            presentation.SetDescentOffset(Vector3.zero);
+            Assert.That(art.transform.localPosition, Is.EqualTo(rest));
+        }
+
+        [Test]
+        public void NewDoorwaysAcceptTheControllerAndContactCameraInBothDirections()
+        {
+            var walls = Child("Walkable house fixture", Vector3.zero);
+            foreach (var p in ContactHousePlan.Parts) ContactHome.AddWalkSurface(walls, p);
+            var route = new [] {
+                new Vector3(-6.4f, .1f, 1.36f), new Vector3(-10.7f, .1f, 1.01f),
+                new Vector3(-15.35f, .1f, .89f), new Vector3(-15.35f, .1f, 3.5f),
+                new Vector3(-15.35f, -.02f, 5.63f), new Vector3(-20, -.02f, 5.63f),
+                new Vector3(-20, -.02f, .73f), new Vector3(-18, .1f, .73f), new Vector3(-15.35f, .1f, .73f)
+            };
+            for (int pass = 0; pass < 2; pass++)
+            {
+                for (int i = 1; i < route.Length; i++)
+                {
+                    var destination = root.transform.position + route[i];
+                    movement.FaceObjective(destination);
+                    for (int n = 0; n < 20; n++)
+                    {
+                        var position = root.transform.position + Vector3.Lerp(route[i - 1], route[i], n / 20f);
+                        Assert.That(ContactSpawnValidation.TryPlace(actor, position), Is.True, $"Rejected at {position}");
+                        Physics.SyncTransforms();
+                        movement.UpdateCamera(1f / 60f, true);
+                        var eye = camera.transform.position;
+                        foreach (var hit in Physics.OverlapSphere(eye, .09f, ~0, QueryTriggerInteraction.Ignore))
+                            Assert.That(hit, Is.EqualTo(actor), $"Obstruction near {eye}");
+                    }
+                }
+                System.Array.Reverse(route);
+            }
+        }
+
+        [Test]
         public void TurnHomeStartsFromTheScannerView()
         {
             actor.transform.localPosition = new Vector3(1.65f, -.03f, 0);

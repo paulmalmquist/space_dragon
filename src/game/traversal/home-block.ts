@@ -1,9 +1,8 @@
 import type { Anchor, Recovery, Solid, SparkSpot, TraversalWorld, WaterZone } from './world.ts';
 
 /**
- * The practice home block: a generic, fictional house, yard, lake edge and street.
- * It is not the owner's property, a mapped place or a story mission. High-level specs
- * below drive both collision (derived solids/anchors) and rendering.
+ * The practice block uses a modeled family home on an estimated street layout.
+ * Shared dimensions drive both collision and rendering.
  */
 export interface HouseSpec {
   id: string;
@@ -151,23 +150,75 @@ export function roofSolids(house: HouseSpec): Solid[] {
   ];
 }
 
+/**
+ * The model and the traversal simulation share these bounds. The garage slab
+ * sits one small step below the hall. Door heights are measured from world zero.
+ * Keep the yard outbuilding (GARAGE) independent from this attached garage.
+ */
+export const GARAGE_FLOOR = 0.035;
+const frontHall = box('hall-floor', 'floor', -17.5, -13.4, -3, 3, -.3, HOME_FLOOR, { house: true });
+const garageSlab = box('garage-floor', 'floor', -17.5, -10.5, 3, 9, -.3, GARAGE_FLOOR, { house: true });
+export const DRIVEWAY = box('driveway', 'floor', -22, garageSlab.minX, 3.6, 8, -.1, .042);
+export const FRONT_WALK = box('front-walk', 'floor', -20.4, frontHall.minX, -.17, 1.57, -.1, .037);
+
+function wall(id: string, minX: number, maxX: number, minZ: number, maxZ: number, minY = 0) {
+  return box(id, 'wall', minX, maxX, minZ, maxZ, minY, HOUSES[0].wall, { house: true });
+}
+
+export const FRONT_ROOMS: readonly Solid[] = Object.freeze([
+  frontHall, garageSlab, DRIVEWAY, FRONT_WALK,
+  box('front-step', 'floor', -18.42, frontHall.minX, -.2, 1.6, 0, HOME_FLOOR),
+  box('house-north', 'block', -10.5, -.4, 2.9, 9.1, 0, HOUSES[0].wall, { house: true }),
+  wall('house-south', -17.5, -.4, -3.1, -2.9),
+  // Kitchen to hall through the gap beyond the fridge.
+  wall('hall-partition-south', -13.5, -13.3, -2.9, .1),
+  wall('hall-partition-north', -13.5, -13.3, 1.8, 2.9),
+  wall('hall-partition-header', -13.5, -13.3, .1, 1.8, 2.42),
+  // The front door swings inward against the south side of its opening.
+  wall('front-wall-south', -17.5, -17.3, -2.9, -.1),
+  wall('front-wall-north', -17.5, -17.3, 1.5, 3.1),
+  wall('front-header', -17.5, -17.3, -.1, 1.5, 2.42),
+  box('front-door-leaf', 'prop', -17.36, -15.98, -.16, -.07, HOME_FLOOR, 2.38, { house: true }),
+  // Open overhead door on the west wall, smaller interior door on the south.
+  wall('garage-west-south', -17.5, -17.3, 3.1, 3.75),
+  wall('garage-west-north', -17.5, -17.3, 7.9, 8.9),
+  wall('garage-header', -17.5, -17.3, 3.75, 7.9, 2.42),
+  wall('garage-north', -17.5, -10.5, 8.9, 9.1),
+  wall('garage-south-west', -17.3, -16.2, 2.9, 3.1),
+  wall('garage-south-east', -14.5, -10.5, 2.9, 3.1),
+  wall('garage-side-header', -16.2, -14.5, 2.9, 3.1, 2.42),
+  box('garage-shelves', 'prop', -11.25, -10.5, 3.1, 8.9, GARAGE_FLOOR, 2.2, { house: true }),
+  box('garage-bikes', 'prop', -14.8, -11.35, 8, 8.9, GARAGE_FLOOR, 1.34, { house: true }),
+  box('hall-bench', 'prop', -16.8, -14, -2.9, -2.45, HOME_FLOOR, 1.03, { house: true }),
+]);
+
+/** The cutaway reaches slightly beyond both outer sills so the camera can
+ * cross the front, overhead and patio doors without a roof popping in early. */
+export function indoorsAt(x: number, z: number): boolean {
+  return x > frontHall.minX - .2 && (
+    (x < -.3 && Math.abs(z) < 3) ||
+    (x < garageSlab.maxX && z >= garageSlab.minZ && z < garageSlab.maxZ)
+  );
+}
+
 /** The practice playset uses its compact house and a shorter landing by the ramp. */
 export function homeSolids(layout: 'contact' | 'playground'): Solid[] {
   const solids: Solid[] = [];
   const home = HOUSES[0];
   const contact = layout === 'contact';
-  const west = contact ? -13.4 : -7.4;
-  const sideWallStart = contact ? -13.45 : -7.6;
-  solids.push(box('home-floor', 'floor', contact ? -13.45 : -7.5, -0.5, -3, 3, -0.3, HOME_FLOOR, { house: true }));
-  solids.push(box('house-west', 'block', home.minX, west, home.minZ - 0.1, home.maxZ + 0.1, 0, home.wall, { house: true }));
-  solids.push(box('house-north', 'block', sideWallStart, -0.4, 2.9, home.maxZ + 0.1, 0, home.wall, { house: true }));
-  solids.push(box('house-south', 'wall', sideWallStart, -0.4, -3.1, -2.9, 0, home.wall, { house: true }));
-  if (contact) {
+  solids.push(box('home-floor', 'floor', contact ? frontHall.maxX : -7.5, -.5, -3, 3, -.3, HOME_FLOOR, { house: true }));
+  if (!contact) {
+    solids.push(box('house-west', 'block', home.minX, -7.4, home.minZ - .1, home.maxZ + .1, 0, home.wall, { house: true }));
+    solids.push(box('house-north', 'block', -7.6, -.4, 2.9, home.maxZ + .1, 0, home.wall, { house: true }));
+    solids.push(wall('house-south', -7.6, -.4, -3.1, -2.9));
+  } else {
+    solids.push(...FRONT_ROOMS);
     // The TV wall frames an open passage to the dining table and kitchen.
     solids.push(box('kitchen-wall-south', 'wall', -7.6, -7.4, -2.9, 0.84, 0, home.wall, { house: true }));
     solids.push(box('kitchen-wall-north', 'wall', -7.6, -7.4, 2.62, 2.9, 0, home.wall, { house: true }));
     solids.push(box('kitchen-header', 'wall', -7.6, -7.4, 0.84, 2.62, 2.42, home.wall, { house: true }));
-    solids.push(box('kitchen-counter', 'prop', west, -7.6, 2.07, 2.9, HOME_FLOOR, 1.061, { house: true }));
+    solids.push(box('kitchen-counter', 'prop', frontHall.maxX, -7.6, 2.07, 2.9, HOME_FLOOR, 1.061, { house: true }));
+    solids.push(box('kitchen-return', 'prop', -8.9, -8.02, 1.84, 2.07, HOME_FLOOR, 1.061, { house: true }));
     solids.push(box('kitchen-fridge', 'prop', -13.36, -12.15, 1.89, 2.9, HOME_FLOOR, 2.27, { house: true }));
     solids.push(box('dining-table', 'prop', -11.8, -9.08, -2.61, -0.27, HOME_FLOOR, 1.11, { house: true }));
   }
@@ -201,6 +252,10 @@ export function homeSolids(layout: 'contact' | 'playground'): Solid[] {
   for (const tree of TREES) solids.push(box(`${tree.id}-trunk`, 'trunk', tree.x - 0.4, tree.x + 0.4, tree.z - 0.4, tree.z + 0.4, 0, tree.height - tree.crown));
   for (const piling of PILINGS) solids.push(box(`${piling.id}-post`, 'trunk', piling.x - 0.25, piling.x + 0.25, piling.z - 0.25, piling.z + 0.25, -1.5, piling.height));
   solids.push(box('dock-mast-post', 'trunk', DOCK_MAST.postX - 0.14, DOCK_MAST.postX + 0.14, DOCK_MAST.postZ - 0.14, DOCK_MAST.postZ + 0.14, DOCK.deck, DOCK_MAST.height));
+  if (contact) {
+    solids.push(box('street-hydrant', 'prop', -20.23, -19.93, -25.57, -25.27, 0, .85));
+    solids.push(box('street-stop-post', 'trunk', -20.21, -20.09, -26.46, -26.34, 0, 2.8));
+  }
   return solids;
 }
 

@@ -2,7 +2,7 @@
  * Practice-space exploration state: a safe saved pose, nearby interactions and one-time
  * practice pickups. Movement lives in the pure traversal core; story progression stays in state.ts.
  */
-import { HOME_BLOCK } from './traversal/home-block.ts';
+import { DRIVEWAY, FRONT_WALK, HOME_BLOCK, indoorsAt } from './traversal/home-block.ts';
 import { TUNING } from './traversal/tuning.ts';
 import { isStandable, supportAt } from './traversal/world.ts';
 import type { TraversalWorld } from './traversal/world.ts';
@@ -10,12 +10,16 @@ import type { HeroState } from './traversal/hero.ts';
 
 export interface PlayerPosition { x: number; z: number; yaw: number; }
 
-/** The doorway beside the TV separates the old living room from the open kitchen and dining area. */
+/** Room labels switch on the sill. The roof cutaway extends a little farther outdoors. */
 export function practiceLocation({x,z}: Pick<PlayerPosition, 'x' | 'z'>) {
-  if (x > -13.4 && x < -.5 && Math.abs(z) < 3) {
+  if (indoorsAt(x, z) && x >= -17.5 && x < -.5) {
+    if (z >= 3) return 'HOME · GARAGE';
+    if (x <= -13.4) return 'HOME · FRONT HALL';
     if (x > -7.5) return 'HOME · LIVING ROOM';
     return z > .1 ? 'HOME · KITCHEN' : 'HOME · DINING ROOM';
   }
+  if (x >= DRIVEWAY.minX && x < DRIVEWAY.maxX && z >= DRIVEWAY.minZ && z <= DRIVEWAY.maxZ) return 'HOME · DRIVEWAY';
+  if (x >= FRONT_WALK.minX && x < FRONT_WALK.maxX && z >= FRONT_WALK.minZ && z <= FRONT_WALK.maxZ) return 'HOME · FRONT WALK';
   if (x >= -.5 && x <= 10 && Math.abs(z) <= 5.3) return 'HOME · BACKYARD';
   return x > 15 ? 'HOME BLOCK · LAKE DOCK' : x < -20 ? 'HOME BLOCK · STREET' : 'HOME BLOCK';
 }

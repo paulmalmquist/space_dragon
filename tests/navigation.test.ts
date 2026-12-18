@@ -9,7 +9,7 @@ import type { ExplorationState } from '../src/game/navigation.ts';
 import { EXPLORATION_BACKUP_KEY, EXPLORATION_SAVE_KEY, loadExploration, saveExploration } from '../src/game/exploration-save.ts';
 import { LEGACY_SAVE_KEY, SAVE_KEY } from '../src/game/checkpoint.ts';
 import type { SaveStorage } from '../src/game/checkpoint.ts';
-import { HOME_BLOCK } from '../src/game/traversal/home-block.ts';
+import { HOME_BLOCK, indoorsAt } from '../src/game/traversal/home-block.ts';
 import { createHero, stepHero } from '../src/game/traversal/hero.ts';
 import { supportAt } from '../src/game/traversal/world.ts';
 import { TUNING } from '../src/game/traversal/tuning.ts';
@@ -80,6 +80,45 @@ test('walk from the desk to the kitchen, reload beside the dining table and walk
   assert.equal(nearestInteraction({ ...createExplorationState(), player: hero })?.id, 'computer');
   for (const [x, z] of [[-7.5, 0], [-10.2, 2.3], [-12.9, 2], [-10, -1], [-13.6, 0]]) {
     assert.equal(isWalkablePosition({ x, z }), false, `blocked furniture or wall at ${x}, ${z}`);
+  }
+});
+
+test('walk between the desk and street through the garage and front hall, then reverse the trip', () => {
+  // Each row is a steering target. Only an actual save and reload can set a pose.
+  const loop: [number, number, string, number][] = [
+    [-4, 0, 'LIVING ROOM', .15], [-6.35, 0, 'LIVING ROOM', .15], [-6.35, 1.4, 'LIVING ROOM', .15],
+    [-12.55, 1.4, 'KITCHEN', .15], [-12.55, .88, 'KITCHEN', .15], [-15.35, .88, 'FRONT HALL', .15],
+    [-15.35, 5.5, 'GARAGE', .035], [-15.35, 7.14, 'GARAGE', .035],
+    [-20.1, 7.14, 'DRIVEWAY', .042], [-23.6, 7.14, 'STREET', 0], [-24, .75, 'STREET', 0],
+    [-19.4, .75, 'FRONT WALK', .037], [-18, .75, 'FRONT WALK', .15],
+    [-15.3, .75, 'FRONT HALL', .15], [-12.54, .75, 'KITCHEN', .15], [-12.54, 1.4, 'KITCHEN', .15],
+    [-6.35, 1.4, 'LIVING ROOM', .15], [-6.35, 0, 'LIVING ROOM', .15], [-4, 0, 'LIVING ROOM', .15],
+  ];
+  for (const route of [loop, [...loop].reverse()]) {
+    const storage = new MemoryStorage();
+    let hero = createHero(HOME_BLOCK, { x: -4, z: 0, yaw: 0 });
+    for (const [x, z, room, floor] of route) {
+      for (let i = 0; i < 480 && Math.hypot(x - hero.x, z - hero.z) >= .04; i++) {
+        hero = stepHero(HOME_BLOCK, hero, { moveX: x - hero.x, moveZ: z - hero.z, jump: false, power: false });
+        assert.equal(hero.mode, 'ground');
+        assert.ok(penetration(hero).depth < 1e-6);
+      }
+      assert.ok(Math.hypot(x - hero.x, z - hero.z) < .04, `blocked at ${hero.x}, ${hero.z} heading to ${room}`);
+      assert.equal(indoorsAt(hero.x, hero.z), !['STREET', 'FRONT WALK', 'DRIVEWAY'].includes(room));
+      assert.equal(hero.y, floor);
+      assert.equal(practiceLocation(hero), (room === 'STREET' ? 'HOME BLOCK · ' : 'HOME · ') + room);
+      if (room === 'FRONT HALL' || room === 'GARAGE' || room === 'DRIVEWAY') {
+        const player = savablePose(hero);
+        assert.ok(player);
+        const state: ExplorationState = { version: 2, player, collected: ['training-module', 'spark-01'] };
+        saveExploration(state, storage);
+        const saved = loadExploration(storage);
+        assert.deepEqual(saved.state, state);
+        hero = createHero(HOME_BLOCK, saved.state.player);
+        assert.equal(hero.y, floor);
+      }
+    }
+    assert.equal(nearestInteraction({ ...createExplorationState(), player: hero })?.id, 'computer');
   }
 });
 

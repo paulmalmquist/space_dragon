@@ -25,6 +25,7 @@ namespace SpaceDragon.FirstContact
         private readonly Mesh design;
         private readonly int signalState = Shader.PropertyToID("_SignalState");
         private bool benchmarking;
+        internal Renderer DrawingRenderer => display != null ? display.GetComponent<Renderer>() : null;
         private float heading, age, sweep;
 
         public ContactProjection(Transform pod, Camera gameplayCamera)

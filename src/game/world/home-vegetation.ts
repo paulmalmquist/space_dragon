@@ -16,15 +16,15 @@ import { PALMS, TREES, type HedgeSpec } from '../traversal/home-block.ts';
 const names = ['palm', 'canopy-distant', 'hedge-distant', 'canopy', 'hedge'] as const;
 type Plant = typeof names[number];
 
-function prototypes(container: AssetContainer, kind: Plant) {
-  container.addAllToScene();
+function prototypes(container: AssetContainer, kind: Plant, porch = false) {
+  if (!porch) container.addAllToScene();
   const parts: Mesh[] = [];
   for (const mesh of container.meshes) {
     if (!(mesh instanceof Mesh) || !mesh.getTotalVertices()) continue;
     mesh.isVisible = mesh.isPickable = false;
     // The intermediate palm retains individual leaflets. Fruit is subpixel here.
     if (kind === 'palm' && (!mesh.name.includes('.far.') || mesh.material?.name === 'Ripe dates')) continue;
-    if ((kind === 'canopy' || kind === 'hedge') && !mesh.name.includes('.far.')) continue;
+    if ((kind === 'canopy' || kind === 'hedge') && !mesh.name.includes(porch ? '.near.' : '.far.')) continue;
     const transform = mesh.computeWorldMatrix(true).clone();
     mesh.bakeTransformIntoVertices(transform);
     mesh.parent = null;
@@ -61,6 +61,12 @@ function prototypes(container: AssetContainer, kind: Plant) {
       colors[c] = sky * .18 + edge * .085;
       colors[c + 1] = sky * .25 + edge * .068;
       colors[c + 2] = sky * .35 + edge * .053;
+      if (porch) {
+        const bounce = .18 + .35 * Math.max(0, open);
+        colors[c] += bounce;
+        colors[c + 1] += bounce * .87;
+        colors[c + 2] += bounce * .58;
+      }
       colors[c + 3] = 1;
     }
     mesh.setVerticesData(VertexBuffer.ColorKind, colors);
@@ -130,6 +136,10 @@ export function plantHome(scene: Scene, hedges: readonly HedgeSpec[], fallback: 
       if (r.status === 'rejected') throw r.reason;
       return prototypes(r.value!, names[i]);
     });
+    // Reuse the near LOD already in the hedge asset for the three shrubs
+    // beside the entrance. Their baked warm bounce comes from the sconces.
+    const hedge = results[4];
+    const porchShrub = hedge.status === 'fulfilled' ? prototypes(hedge.value!, 'hedge', true) : gardenShrub;
     let seed = 839;
     const rand = () => (seed = (seed * 1664525 + 1013904223) >>> 0) / 4294967296;
     function group(parts: Mesh[], x: number, z: number, height: number, width: number, depth = width,
@@ -172,7 +182,7 @@ export function plantHome(scene: Scene, hedges: readonly HedgeSpec[], fallback: 
     for (const side of [-1, 1]) {
       for (let x = -31; x < 19; x += 4 + rand() * 3) {
         const h = 4 + rand() * 6;
-        group(canopy, x, side * (34 + rand() * 2), h / 3.4, h / 3.2);
+        group(canopy, x, side * ((side < 0 ? 37 : 34) + rand() * 2), h / 3.4, h / 3.2);
       }
     }
 
@@ -193,7 +203,20 @@ export function plantHome(scene: Scene, hedges: readonly HedgeSpec[], fallback: 
       [.4, -4.4, .9], [11.2, 5.5, 1.2], [11.4, -7.6, 1.1], [1, 13.4, 1.2], [1, -11.4, 1.2],
       [.44, 6.1, 2.32], [1.4, 6.35, 2.04], [2.6, 6.42, 1.63], [3.9, 6.28, 2.22], [4.8, 6.4, 2.66],
       [10.72, 4.68, 1.82], [10.96, 3.62, 1.28], [10.83, 2.72, 1.33], [11.1, -2.65, 1.73], [11.15, -4.5, 2.2],
-    ]) group(Math.abs(z) < 8 && x > -3 ? gardenShrub : shrub, x, z, h / .77, .46 + .12 * (h - 1));
+    ]) group(x < -17.5 ? porchShrub : Math.abs(z) < 8 && x > -3 ? gardenShrub : shrub, x, z, h / .77, .46 + .12 * (h - 1));
+    // The court ends at a pale wall with small, uneven groups of palms.
+    // Keep the drive, garage and the front walk clear at ground level.
+    for (const [x, z, h] of [
+      [-16.6, -36.8, 9.8], [-19.2, -37.1, 7.2], [-32, -36.6, 9.1], [-35, -38, 7.5],
+      [-18.67, 14.7, 6.5], [-17.36, -13.9, 5.5], [-34.1, 3.4, 7.7], [-33, -9, 6.2],
+    ]) group(palm, x, z, h / 11, h / 8.1, undefined, undefined, rand() - .5, .35);
+    for (const [x, z, h] of [
+      [-34, -36.4, 8.3], [-12.5, -36.3, 8.4], [-36.1, -18.4, 6.9], [-36.4, 8.1, 7.4],
+    ]) group(gardenTree, x, z, h / 3.4, h / 3.8);
+    for (const [x, z, h] of [
+      [-18.31, -2.78, .66], [-18.53, -.91, .64], [-18.64, 2.09, .59], [-18.61, 3.05, .66],
+      [-18.42, 8.75, .72], [-18.32, 9.48, .78], [-33.8, 2.6, .91], [-33.47, 3.4, .56],
+    ]) group(gardenShrub, x, z, h / .77, .31 + .15 * h);
     if (canvas) canvas.dataset.planting = 'ready';
   };
   void install().catch(error => {

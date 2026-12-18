@@ -15,7 +15,7 @@ export function storyContent(state: GameState) {
       prompt: 'We’re watching the countdown. Press Space or Enter to see the launch.', action: 'Watch the launch', icon: '▶' };
     case 'signal': return { chapter: '02 / THE SIGNAL', location: 'HOME · LIVING ROOM', title: 'Something landed outside!',
       caption: 'A broken transmission. A strange symbol. Then a bright streak and a soft whump from the backyard.',
-      prompt: 'Something landed outside. Let us go see, together! Walk toward the blue light, or press Space to go together.', action: 'Go together', icon: '➜' };
+      prompt: 'The signal broke up. Listen! Something landed outside. Let us go see, together! Hold W to walk or press Space.', action: 'Go together', icon: '➜' };
     case 'backyard': return { chapter: '03 / THE ARRIVAL', location: 'HOME · BACKYARD', title: 'Wake the pod',
       caption: 'A little pod glows under a fallen fence panel. Nobody is hurt. The same symbol shines on its shell.',
       prompt: 'The symbol from the computer is on the pod. Press Space to open it.', action: 'Open the pod', icon: '✦' };

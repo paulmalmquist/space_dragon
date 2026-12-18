@@ -10,8 +10,10 @@ import { readFileSync as read, writeFileSync as write, renameSync, realpathSync,
 import { createHash } from 'node:crypto';
 import { strict as assert } from 'node:assert';
 import { gzipSync } from 'node:zlib';
+import { startBuild } from '../review/stamp.mjs';
 
 const root = realpathSync(join(import.meta.dirname, '../..'));
+const finishReview = startBuild(root, 'offline');
 const sourcePrefix = normalizePath(root) + '/src/';
 const portable = join(root, 'artifacts', 'first-contact-offline');
 mkdirSync(portable, { recursive: true });
@@ -187,6 +189,7 @@ const html='<!doctype html>\n<html lang="en"><head><meta charset="UTF-8"><meta n
 '\n#fc-credit{margin:0 var(--edge,4vw) 40px;padding:8px 0;color:#92abc4;font:12px/1.6 system-ui,sans-serif}#fc-credit pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit}#fc-credit summary{cursor:pointer;width:max-content}#fc-start{padding:3rem;color:#e6edf5;font:1rem/1.7 system-ui}</style></head><body><div id="app"></div><section id="fc-start" hidden><h1>Space Dragon</h1><p>Open this file in a current desktop version of Chrome or Edge with graphics acceleration enabled.</p></section><details id="fc-credit"><summary>Credits and licenses</summary><pre>'+escape(notices)+'</pre></details><script id="fc-local" type="application/json">'+allJSON+'</script><script type="module">'+launch+'</script></body></html>';
 const hash = createHash('sha256').update(html).digest('hex');
 const receipt = {
+  review: finishReview(),
   file: basename(output), bytes: Buffer.byteLength(html), sha256: hash,
   gameCodeHash: createHash('sha256').update(js).digest('hex'),
   transformed: [...transformed].sort(), assets: manifest,

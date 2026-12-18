@@ -71,12 +71,17 @@ export function renderContactSound(name: Sound): Float32Array<ArrayBuffer> {
       }
       break;
     case 'signal':
-      air(0, .23, .3, .16, .86, .025);
+      air(0, .23, .279, .16, .86, .025);
       air(.27, .19, .15, .045, .72, .02);
       air(.64, .57, .21, .07, .68, .07);
       note(.02, .12, .13, 428, 392, .009, 2);
       note(.29, .09, .1, 308, 329.63, .01, 1.4);
       note(.68, .22, .11, 485, 440, .022, 3);
+      // Engine wash under the feed, then a falling whistle under the cut.
+      air(.04, .76, .26, .008, .046, .29);
+      note(.07, .74, .05, 48, 79, .35, 1.3);
+      air(1.01, .48, .19, .03, .33, .21);
+      note(1.05, .445, .062, 762, 122, .23, 1.05);
       // Morrow's Long Note, slightly flat of C3, outlasting the transmission.
       note(.08, 3.18, .119, 129.6, 129.6, .55, .86);
       note(.1, 2.9, .048, 259.2, 259.2, .36, 1.1);

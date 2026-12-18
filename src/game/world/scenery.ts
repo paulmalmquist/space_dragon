@@ -161,7 +161,8 @@ export function addScenery(scene: Scene, kit: Kit, options: SceneryOptions) {
     far.push(plane);
   };
   for (let index = 0; index < 54; index++) spark(150 + random() * 14, 1.6 + random() * 5, -105 + index * 4 + random() * 2, 2.2 + random() * 2.2, Math.PI / 2);
-  for (const z of [-70, -54, -38, 38, 54, 70]) spark(-23.6, 8.3, z, 2.6, 0);
+  // The southern street now ends at a lit boundary wall.
+  for (const z of [38, 54, 70]) spark(-23.6, 8.3, z, 2.6, 0);
   const farDot = softDotTexture(scene, 'block.far-dot', [255, 206, 150], 32);
   const farLights = Mesh.MergeMeshes(far, true, true);
   if (farLights) { farLights.name = 'block.far-lights'; farLights.material = spriteMaterial(scene, 'block.far-lights', farDot, 0.9); farLights.isPickable = false; farLights.freezeWorldMatrix(); }

@@ -57,6 +57,20 @@ test('the worktop blocks walking and both sides of the full patio support the pl
   for (const z of [-4.01, 4.01]) assert.equal(supportAt(W, 1.2, z, 0, T.stepHeight).id, 'terrain');
 });
 
+test('interior thresholds stay open while door leaves, shelves, bikes and street props block a standing hero', () => {
+  const clear = (x: number, z: number) => isStandable(W, x, z, T.radius, T.stepHeight, T.height, T.placeReach);
+  for (const [x, z] of [[-13.4, .9], [-17.4, .7], [-15.35, 3], [-17.4, 7.14]]) {
+    assert.ok(clear(x, z), `clear threshold at ${x}, ${z}`);
+    const header = W.solids.find(s => s.minY > 2 && s.kind === 'wall' &&
+      s.minX <= x && x <= s.maxX && s.minZ <= z && z <= s.maxZ);
+    assert.equal(header?.minY, 2.42);
+  }
+  for (const [x,z] of [[-8.51, 1.86], [-13.4, -1.6], [-16.37, -.11], [-15, -2.7], [-17.4, 2],
+    [-12.65, 8.3], [-10.95, 5.75], [-11.95, 3], [-20.08, -25.42], [-20.15, -26.4]]) {
+    assert.equal(clear(x, z), false, `blocked at ${x}, ${z}`);
+  }
+});
+
 test('gable roofs meet at the ridge and continue the wall line', () => {
   const [a, b] = roofSolids(HOUSES[0]);
   near(topAt(a, -8, 3), HOUSES[0].ridge, 1e-9);

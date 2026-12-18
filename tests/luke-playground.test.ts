@@ -13,22 +13,19 @@ const near = (hero: HeroState, spark: { x: number; y: number; z: number }) => Ma
 
 test("Luke's Playground retains its single-room house and narrow patio beside the ramp", () => {
   assert.equal(world.id, 'luke-playground-v001');
-  const shared = HOME_BLOCK.solids.filter(s => !s.id.startsWith('kitchen-') && s.id !== 'dining-table');
-  assert.equal(shared.length, HOME_BLOCK.solids.length - 6);
-  assert.equal(world.solids.length, shared.length + 4);
+  // Both versions share the same east-facing room, yard and terrain.
+  // The playground retains its own shell, and its original street and ramp.
+  const practiceBase = world.solids.slice(0, -4);
+  const shared = HOME_BLOCK.solids.slice(HOME_BLOCK.solids.findIndex(s => s.id === 'house-east-south'))
+    .filter(s => s.id !== 'street-hydrant' && s.id !== 'street-stop-post');
   assert.equal(world.anchors.length, HOME_BLOCK.anchors.length + 1);
   assert.equal(world.sparks.length, 14);
-  const practiceBase = world.solids.slice(0, shared.length);
-  assert.deepEqual(practiceBase, shared.map(solid => {
-    switch (solid.id) {
-      case 'patio': return { ...solid, minZ: -1.5, maxZ: 1.5 };
-      case 'home-floor': return { ...solid, minX: -7.5 };
-      case 'house-west': return { ...solid, maxX: -7.4 };
-      case 'house-north':
-      case 'house-south': return { ...solid, minX: -7.6 };
-      default: return solid;
-    }
-  }));
+  assert.deepEqual(practiceBase.slice(0, 4).map(s => [s.id, s.minX, s.maxX, s.minZ, s.maxZ]), [
+    ['home-floor', -7.5, -.5, -3, 3], ['house-west', -17.5, -7.4, -3.1, 9.1],
+    ['house-north', -7.6, -.4, 2.9, 9.1], ['house-south', -7.6, -.4, -3.1, -2.9],
+  ]);
+  assert.deepEqual(practiceBase.slice(4), shared.map(s =>
+    s.id === 'patio' ? { ...s, minZ: -1.5, maxZ: 1.5 } : s));
   assert.equal(supportAt(HOME_BLOCK, 1, -3.8, 0, TUNING.stepHeight).id, 'patio');
   assert.equal(supportAt(world, 1, -3.8, 0.4, 0).id, 'playset-ramp');
   assert.deepEqual(world.spawn, HOME_BLOCK.spawn);
@@ -36,7 +33,7 @@ test("Luke's Playground retains its single-room house and narrow patio beside th
   // The playset keeps clear of the things already in the yard.
   const overlaps = (a: { minX: number; maxX: number; minZ: number; maxZ: number }, b: { minX: number; maxX: number; minZ: number; maxZ: number }) =>
     a.minX < b.maxX && a.maxX > b.minX && a.minZ < b.maxZ && a.maxZ > b.minZ;
-  const added = world.solids.slice(shared.length);
+  const added = world.solids.slice(practiceBase.length);
   for (const piece of [...added, PLAYSET.sandbox]) for (const other of practiceBase) {
     if (other.kind === 'roof') continue;
     assert.ok(!overlaps(piece, other), `${'id' in piece ? piece.id : 'sandbox'} overlaps ${other.id}`);

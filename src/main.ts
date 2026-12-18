@@ -312,9 +312,12 @@ function renderNavigationHud() {
   $('mode-explore').setAttribute('aria-pressed', 'true');
   const place = navigationStatus ?? explorationState.player;
   const location = practiceLocation(place);
-  const inDiningWing = location === 'HOME · KITCHEN' || location === 'HOME · DINING ROOM';
+  const roomHint = location === 'HOME · FRONT HALL' ? 'Front door to the street · Side door to the garage'
+    : location === 'HOME · GARAGE' ? 'Take the driveway outside or return through the hall'
+    : location === 'HOME · KITCHEN' || location === 'HOME · DINING ROOM' ? 'The doorway beside the cabinets leads back to the TV'
+    : '';
   $('location').textContent = location;
-  $('navigation-hud').classList.toggle('compact-room', inDiningWing);
+  $('navigation-hud').classList.toggle('compact-room', Boolean(roomHint));
   $('restart').textContent = 'Reset walk';
   $('help').hidden = false;
   $('action-icon').textContent = nearbyTarget ? '✋' : '➜';
@@ -325,7 +328,7 @@ function renderNavigationHud() {
     : navigationStatus?.mode === 'swing' ? 'Swinging · let go of SHIFT to fly · SPACE to leap off'
       : candidate === 'perch' ? 'Hold SHIFT · zip to the gold perch ring'
         : candidate === 'swing' ? 'Hold SHIFT · swing from the glowing ring'
-          : inDiningWing ? 'The doorway beside the cabinets leads back to the TV' : 'Explore the home block';
+          : roomHint || 'Explore the home block';
   $('nav-target').dataset.state = nearbyTarget ? 'use' : candidate ? 'tether' : navigationStatus?.mode === 'swing' ? 'swing' : 'idle';
   const count = Number(explorationState.collected.includes('training-module'));
   $('nav-inventory').dataset.count = String(count);

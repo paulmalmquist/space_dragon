@@ -96,13 +96,14 @@ try {
   const reviewHome = async (all) => {
     const store = () => page.evaluate(() => JSON.stringify(Object.entries(localStorage).sort()));
     const before = await store();
-    const views = ['lounge','dining','kitchen','workstation','threshold','lanai','pool','lakeside','lawn'];
+    const views = ['lounge','dining','kitchen','hall','garage','workshop','porch','front','street','workstation','threshold','lanai','pool','lakeside','lawn'];
     await page.locator('#tour-open').click();
     const modal = page.locator('#house-tour[open]');
     await modal.waitFor();
     const checkView = async expected => {
       await page.waitForFunction(value => document.querySelector('#house-tour[open]')?.dataset.shot === value, expected);
       assert.equal(await modal.locator('button[aria-current=true]').count(), 1);
+      assert.equal(await modal.locator('#tour-jump').inputValue(),expected);
       if (all) tour.push(expected);
     };
     await checkView('lounge');
@@ -115,6 +116,9 @@ try {
       await checkView('lounge');
       await page.keyboard.press('Escape');
     } else {
+      await page.locator('#tour-jump').selectOption('garage');
+      await checkView('garage');
+      await page.locator('#tour-jump').selectOption('lounge');
       await page.locator('#tour-prev').click();
       await checkView('lawn');
       await page.locator('#tour-close').click();
@@ -129,9 +133,24 @@ try {
   await phase('living-room');
   await page.waitForTimeout(800);
   await photo('desk');
+  if (full) await page.evaluate(() => {
+    const canvas = document.querySelector('#game');
+    window.seenShots = [];
+    const observer = new MutationObserver(() => {
+      window.seenShots.push(canvas.dataset.launch || 'walk');
+      if (!canvas.dataset.launch) observer.disconnect();
+    });
+    observer.observe(canvas,{ attributes:true, attributeFilter:['data-launch'] });
+  });
   await advance();
   await phase('signal');
-  await page.waitForTimeout(650);
+  let launch = [];
+  if (full) {
+    await page.waitForFunction(() => window.seenShots.includes('walk'), undefined, {polling:100});
+    launch = await page.evaluate(() => window.seenShots);
+    assert.deepEqual(launch, ['launch','distress','descent','impact','walk']);
+    console.log('Launch sequence', launch);
+  } else await page.waitForTimeout(650);
 
   if (full) {
     await walkTo('backyard');
@@ -176,7 +195,7 @@ try {
   assert.deepEqual(errors, []);
   assert.deepEqual(unexpectedRequests, []);
   assert.equal(hash(), artifact, 'The offline file changed during the test.');
-  const result = { artifact, browser: browser.version(), offline: true, full, workers, errors, unexpectedRequests, phases, tour, rooms, loaded };
+  const result = { artifact, browser: browser.version(), offline: true, full, workers, errors, unexpectedRequests, phases, tour, rooms, launch, loaded };
   writeFileSync(join(out, 'checked.json'), JSON.stringify(result, null, 2));
   console.log('Offline check passed', result);
 } finally {

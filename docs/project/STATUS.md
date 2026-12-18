@@ -1,10 +1,10 @@
 # Current project state
 
-**SD-104 · December 18, 2026.** Choose [House tour](../reports/2026-12-18-house-tour.md) on the browser title screen for nine fixed views. In **Walk around**, take the door beside the TV to the kitchen and dining room. The connections are estimates. Unity has a partial update without the kitchen connection. [H01–H07](../../ASSET_CHECKLIST.md#house-register) await Paul’s layout, art and release review.
+**SD-105 · December 18, 2026.** [First Contact](../reports/2026-12-18-launch-and-street.md) now shows the launch, signal and backyard impact. The title has 15 home views. Walk around connects the kitchen, entry, garage and street. Dad paces his approach to the pod and waits when Luke takes a detour. The Windows player and [house approval](../../ASSET_CHECKLIST.md) remain open.
 
 **SD-104 · December 18.** The [twilight opening](../reports/2026-12-18-home-light.md) adds textured furnishings, local light and shadow, a photographic sky and layered planting. The full offline trip and map reload passed. The house is an estimate. The Unity home and shading changes still need an Editor build and a real-device comparison.
 
-**SD-103 · December 18.** [The review register](../../REVIEW_ENVIRONMENTS.md) now distinguishes development, built and offline browser play, Unity players, isolated drafts and reference galleries. [The proposed menu](../../REVIEW_ENVIRONMENTS.md#proposed-review-menu) maps 24 review options to all 16 production priorities. The launcher is still a proposal. Native build alignment, the local launcher and cleanup on review machines are pending.
+**SD-103 · December 18.** [The review register](../../REVIEW_ENVIRONMENTS.md) now distinguishes development, built and offline browser play, Unity players, isolated drafts and reference galleries. [The proposed menu](../../REVIEW_ENVIRONMENTS.md#proposed-review-menu) maps 24 review options to all 16 production priorities. The local launcher checks browser builds and inventories Unity players. Native build alignment and cleanup on review machines are pending.
 
 **SD-102 · December 18.** [First Contact](../reports/2026-12-18-first-contact.md) now lets the player walk out and back in the browser story. Five illustrated suit cards lead to a scan of a moving dragon blueprint. The scanned symbol and map persist across reloads. A generic adult follows the child on this route. The Unity project has the home, movement, reveal, scan and return logic. Regenerate its candidate to attach the animated child. Editor play, physical controls and family review are pending.
 

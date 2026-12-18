@@ -4,14 +4,14 @@
 
 **December 18, 2026** · Inventory complete from source. Build alignment and retirement of stale copies are open.
 
-**[Proposed complete menu](#proposed-review-menu)** · [Cleanup checklist](#cleanup-and-sync-checklist) · [Browser builds](#browser-offline-and-hosted-builds) · [Unity players](#unity-players-and-previews)
+**[Local review status](#local-review-status)** · [Proposed complete menu](#proposed-review-menu) · [Cleanup checklist](#cleanup-and-sync-checklist) · [Browser builds](#browser-offline-and-hosted-builds) · [Unity players](#unity-players-and-previews)
 
 ## Which version should I open?
 
 | Question | Start here | What the result tells us |
 | --- | --- | --- |
 | Can a child follow the signal and get home? | **First Contact** desktop HTML or the story at the browser root | The complete browser opening through the preschool map. The portable file contains only the opening and practice. |
-| Does the house feel familiar? | **House tour** on the First Contact title screen, then **Walk around** | [Nine camera views](docs/reports/2026-12-18-house-tour.md) and a playable route through the opening beside the TV. The tour leaves the story checkpoint alone. |
+| Does the house feel familiar? | **House tour** on the title screen, then **Walk around** | [15 camera views](docs/reports/2026-12-18-launch-and-street.md) and the kitchen, front hall, garage and driveway loop. Check layout separately from surface detail. |
 | How does this feel on the family PC? | **First Contact for Windows** regenerated from the review revision | Native camera, lighting, controls, sound and performance. A reference compile cannot answer this. |
 | Is an individual mechanic working? | **Walk around**, **Arena**, **Town Drive** or **Dogfight** | A practice result. It does not unlock story rewards. |
 | How does the new city movement feel? | [**Relay Run · draft 38**](https://github.com/paulmalmquist/space_dragon/pull/38) | A separate experiment. Keep its branch, saves and evidence distinct. |
@@ -22,7 +22,7 @@
 
 ### First rollout
 
-1. **Make the opening repeatable.** Show the branch, revision, platform and save scope. Pin First Contact, the nine house views, movement and camera, the audio mix and a checkpoint before the return walk. A reviewer should be able to compare two versions in the same place.
+1. **Make the opening repeatable.** Show the branch, revision, platform and save scope. Pin First Contact, the 15 house views, movement and camera, the audio mix and a checkpoint before the return walk. A reviewer should be able to compare two versions in the same place.
 2. **Prove the first two recoveries.** Add a mission picker with pre-pickup, carrying, installed and next-day states. Test Luke and Maria first, then Luna and Lyla. Keep the player's first trip at Space Blocks. Use presets for both missions instead of duplicating whole builds.
 3. **Expand when the mechanics are ready.** Add the same review controls to the assembled dragon, travel, combat and each new planet. Rehearse Tunnel Run after both flight models work. Add headset review only if the [VR prototype](docs/engineering/VR_READINESS.md) is commissioned.
 
@@ -59,7 +59,7 @@ Does the place feel familiar at the scale a player sees?
 | Option | Availability | When | Priorities | Start from | What to check |
 | --- | --- | --- | --- | --- | --- |
 | Family and suits | Partial | Now | 3, 4, 8 | Generic rigs and five concept cards | Turn each character in daylight and room light. Switch clothes, armor and poses. Check eyes, hands, proportions and whether a power reads from across the room. |
-| House and backyard | Playable | Now | 3, 4, 5 | First Contact → House tour | Review H01–H07. Compare the kitchen, dining table, desk and patio with the walkthrough. Check the story route in both directions and the new rooms in Walk around. |
+| House and backyard | Playable | Now | 3, 4, 5 | First Contact → House tour | Review H01–H09. Compare the kitchen, hall, garage, porch and yard with the walkthrough. Check the story route in both directions and the new rooms in Walk around. |
 | Neighborhood and van | Partial | Next | 4, 5, 6 | Town Drive and street study | Walk and drive N01–N06 from the court to the gate. Check turn direction, lake, palms, passengers and traffic. Stop at the curb and resume on foot. |
 | Destinations and planets | Planned | Later | 5, 7, 15 | Destination scene presets | Use one arrival route to compare school and shop entrances, N07–N08. Reuse it to test alien terrain, landmarks and sightlines from ground and air. |
 
@@ -111,11 +111,30 @@ Could the family trust this exact build with a real save?
 
 Keep a single record for the scene and build. Include the start state, platform, input, expected outcome, observed outcome and a screenshot or short clip when useful. Mark each decision **keep**, **change** or **defer**. Record who owns the next change and how to retest it. Keep family playtest notes anonymous. Only approved game assets migrate from the private workshop.
 
+## Local review status
+
+Run `npm run review:status` at the repository root with Node 24. It reports the checkout, the four-entry browser build, the portable file and six pairs of Unity players. It reads local files without opening a server, launching a game or inspecting saves.
+
+| Task | Command |
+| --- | --- |
+| Record full hashes, revision, working tree state, build times and launch paths | `npm run --silent review:status -- --json` |
+| Require both browser outputs to be current | `npm run review:status -- --check-browser` exits with code 1 if either needs attention. Unity is assessed separately. |
+| Rebuild the standard browser preview | `npm run build` stamps `artifacts/review/browser.json` outside the published `dist/` folder. |
+| Rebuild and check the portable file | Run `node tools/first-contact/build.mjs`, then `node tools/first-contact/check.mjs --full`. The receipt and check stay beside the HTML. |
+| Make a local launch page after building | `node tools/review/status.mjs --html > artifacts/review.html` in Bash or Command Prompt. In Windows PowerShell use `node tools/review/status.mjs --html \| Set-Content -Encoding utf8 artifacts/review.html`. |
+
+Open `artifacts/review.html` directly. The page only links builds marked **current** when it was generated. Regenerate after edits or rebuilds. Start `npm run preview` in this same checkout and confirm port 4173 before using the four browser links. The offline link works without a server. Keep this page and the JSON local. Use a separate test profile when opening a game.
+
+- **Current** means the runtime inputs matched before and after the build, still match now and the output bytes agree with their receipt. The offline file also needs a full check on that exact hash through both walks and a map reload. A dirty checkout can match locally. Record its edits before comparing machines.
+- **Unchecked** means run the full offline check. **Stale** means the inputs changed. **Mismatch** means a receipt disagrees with the files or target. **Missing** means a game entry is absent. **Unknown** means there is insufficient evidence, including builds made before stamping.
+- **Unity** reports the Windows and Web entries, receipt target, output, pinned editor and build result. A newer project file or player can flag a stale receipt. Successful receipts still lack a full source revision, so verify on the build machine. Shortcuts, active servers, hosted copies, hardware and save compatibility require separate checks.
+
 ## Cleanup and sync checklist
 
 The team owns the following work before the next cross-build review. Keep a working fallback until the new build opens and its save has been checked.
 
 - [x] Catalogue the launchers, scenes, ports, outputs, owners of progress and comparison tools below.
+- [x] Add a read-only [local inventory and launch page](#local-review-status) for stamped browser builds and Unity receipt checks.
 - [ ] Pick one full Git SHA for the review. Record the branch, clean or dirty state, review date, platform and reviewer. Mark exceptions such as Relay Run by their own SHA.
 - [ ] Inventory actual shortcuts, old local servers, build folders, offline exports and any hosted previews on the review machines. Match each to a receipt. Mark it **current**, **comparison**, **stale** or **unknown**. Unknown stays out of the current list.
 - [ ] Rebuild the matching browser preview and portable file. Verify the file hash, then regenerate each applicable Unity scene and player on Windows, one at a time. Compare the selected scene, rig, asset versions, controls and checkpoint format. Record intentional differences.
@@ -163,6 +182,8 @@ Use [the existing Unity project](unity/SpaceDragon/README.md) at 6000.6.7f1. Run
 
 | Date | Build | Evidence | Still open |
 | --- | --- | --- | --- |
+| 2026-12-18 | SD-105 · Launch night | [Portable build 0c829e0c and 15 views](docs/reports/2026-12-18-launch-and-street.md) | Compare the opening and front loop in the Windows player. Confirm story saves and controller behavior on hardware. |
+| 2026-12-18 | [b56475b](https://github.com/paulmalmquist/space_dragon/commit/b56475b50851caad9226d402419312dc028306d6) | [Controller checks passed](https://github.com/paulmalmquist/space_dragon/actions/runs/50388202492). [Foundation and game checks](https://github.com/paulmalmquist/space_dragon/actions/runs/50388202455) timed out reading practice state during startup. | SD-105 waits for scene readiness and keeps the collision assertions. Verify hosted runners on the new revision. |
 | 2026-12-18 | SD-104 · House tour | [Portable build ed227ca1 and nine views](docs/reports/2026-12-18-house-tour.md) | H01–H07 layout review, kitchen return and garage connection. Unity coverage remains partial. |
 | 2026-12-18 | [9edc93a](https://github.com/paulmalmquist/space_dragon/commit/9edc93a3012bd47aedb5f61e551cd3bcccd2b79f) · Twilight | [Foundation and game checks](https://github.com/paulmalmquist/space_dragon/actions/runs/50369926430) and [controller checks](https://github.com/paulmalmquist/space_dragon/actions/runs/50369926439) passed. | Previous comparison build. |
 | 2026-12-18 | SD-104 · First Contact at twilight | [Portable build d71710ff, checks and camera views](docs/reports/2026-12-18-home-light.md) | Match the Unity player, measure on hardware and review house proportions. |

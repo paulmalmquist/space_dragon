@@ -12,8 +12,8 @@ import { Vector3 } from '@babylonjs/core/Maths/math';
 
 // 5 cm cells, in the same space as the home kit. Rebuild once at room assembly,
 // including the individually drawn walls even if the practice camera hides one.
-const X = 280, Y = 60, Z = 128;
-const origin = new Vector3(-13.7, -.15, -3.2);
+const X = 360, Y = 60, Z = 248;
+const origin = new Vector3(-17.7, -.15, -3.2);
 const cellsPerMetre = 20;
 
 /** Sample triangle strips densely enough to retain gaps in rails and shelving.
@@ -88,6 +88,9 @@ class BouncedLight extends MaterialPluginBase {
         float broadCoverage = texture(roomCells, roomUV + 4.6 * roomN).r;
         float cavity = clamp(nearCoverage * 1.68 + broadCoverage * 2.06 - .145, 0., .69);
         float inside = (1.-smoothstep(-.56,.08,roomP.x))*(1.-smoothstep(2.91,3.08,abs(roomP.z)));
+        float shop = smoothstep(2.92,3.07,roomP.z)*(1.-smoothstep(-10.61,-10.29,roomP.x));
+        float hall = (1.-smoothstep(-13.59,-13.21,roomP.x))*(1.-shop);
+        inside=max(inside,shop);
         float ceiling = smoothstep(2.12,2.49,roomP.y);
         vec3 fixture = roomP - vec3(-3.6,2.30,-1.1);
         float scatter = .51 / (.51 + dot(fixture,fixture));
@@ -105,9 +108,28 @@ class BouncedLight extends MaterialPluginBase {
                      + max(0.,dot(normalW,normalize(l2)))/(dot(l2,l2)+.72)
                      + max(0.,dot(normalW,normalize(l3)))/(dot(l3,l3)+.72);
           float under = max(0.,1.-abs(roomP.z-2.66)*2.)*max(0.,1.-abs(roomP.y-1.41)*2.05);
-          float wing = smoothstep(6.65,7.98,-roomP.x);
+          float wing = smoothstep(6.65,7.98,-roomP.x)*(1.-shop)*(1.-hall);
           finalDiffuse += surfaceAlbedo * wing * (vec3(.155,.122,.092)
             + vec3(1.,.745,.506)*(1.32*beam + under*.91 + .31*ceiling/(.4+min(dot(l1,l1),min(dot(l2,l2),dot(l3,l3))))));
+        }
+        if (hall > 0.) {
+          vec3 foyer = vec3(-15.33,2.54,0.) - roomP;
+          float radius2 = dot(foyer,foyer);
+          float key = max(0.,dot(normalW,normalize(foyer)))/(1.28+radius2);
+          float bounce = .64*ceiling/(.51+radius2);
+          finalDiffuse += surfaceAlbedo * hall*(vec3(.165,.127,.092) +
+            vec3(1.,.72,.46)*(2.04*key + bounce));
+        }
+        if (shop > 0.) {
+          // Nearest point on each fluorescent strip, with a soft wall wash.
+          vec3 a=vec3(clamp(roomP.x,-13.03,-11.55),2.45,4.39)-roomP;
+          vec3 b=a+vec3(0.,0.,2.86);
+          float lane=max(0.,dot(normalW,normalize(a)))/(.91+dot(a,a))
+                    +max(0.,dot(normalW,normalize(b)))/(.91+dot(b,b));
+          float wash=.25*ceiling/(.4+min(dot(a,a),dot(b,b)));
+          float driveway=smoothstep(14.2,17.32,-roomP.x);
+          finalDiffuse+=surfaceAlbedo*shop*(vec3(.134,.143,.157) + vec3(1.,.94,.81)*(1.61*lane + wash)
+               + vec3(.062,.102,.168)*driveway);
         }
         finalDiffuse *= 1.-cavity*inside;
         #ifdef REFLECTION

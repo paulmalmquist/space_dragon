@@ -434,6 +434,14 @@ Owner follow-up in Space Dragon chat after reviewing Relay Run and the proposed 
 
 **SD-001 · CONFIRMED planning request.** Maintain the [order of operations](../ORDER_OF_OPERATIONS.md) as ideas and playtest evidence arrive. The first goal is a connected recovery, installation and return to a changed save. Individual mission pitches, writing prompts and performance targets remain proposals. The request covers documentation only.
 
+### Four parallel tracks for the first minute
+
+December 18, 2026 · Space Dragon chat
+
+> Ok go ahead and work on all four in parallel. Get through as much of 1-8 as you can while I write the story. Take as long as you need.
+
+**SD-105 · CONFIRMED work request · in progress.** Work on test reliability, the interior, the front of the house and lighting together. Carry the same build through the street, movement, family reactions and the interruption on launch night. See the [eight review items](../docs/reports/2026-12-18-launch-and-street.md) and [asset register](../ASSET_CHECKLIST.md). Room dimensions, the exterior and the timing of the performance are provisional. Paul retains the story and approval of the house.
+
 ### Another pass at the house
 
 December 18, 2026 · Space Dragon chat

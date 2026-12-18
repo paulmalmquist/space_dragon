@@ -1,3 +1,5 @@
+import { BREAKUP, CUT_TO_YARD, TOUCHDOWN, HANDOFF, launchShot, smooth } from './launch-timing';
+import { touchdownMist } from './visual/touchdown';
 import { Engine } from '@babylonjs/core/Engines/engine';
 import { Scene } from '@babylonjs/core/scene';
 import { ArcRotateCamera } from '@babylonjs/core/Cameras/arcRotateCamera';
@@ -27,7 +29,7 @@ import { createThirdPersonCamera } from './third-person-camera';
 import { collectSparks, copyExplorationState, createExplorationState, nearestInteraction, interact, INTERACTION_TARGETS, savablePose, sparkCount, SPARK_IDS } from './navigation';
 import type { ExplorationState, InteractionTarget } from './navigation';
 import type { CameraInput } from './gamepad';
-import { HOME_BLOCK, HOME_FLOOR, HOUSES, PATIO } from './traversal/home-block';
+import { HOME_BLOCK, HOME_FLOOR, HOUSES, PATIO, indoorsAt } from './traversal/home-block';
 import { createHero, HERO_EVENT, selectAnchor, settleHero, stepHero, travelDirection } from './traversal/hero';
 import type { HeroMode, HeroState } from './traversal/hero';
 import { MAX_FRAME_SECONDS, TRAVERSAL_STEP, TUNING } from './traversal/tuning';
@@ -234,7 +236,33 @@ export function createFirstContact(canvas: HTMLCanvasElement) {
   let onArrival: ((leg: WalkLeg) => void) | undefined;
   let storyInitialized = false;
   let phaseTime = 0;
+  const mist = touchdownMist(scene);
+  let launchActive = false;
   let impactPending = false;
+  const actingBeat = () => ({phase: state.phase, time: phaseTime, impact: launchActive ? TOUCHDOWN : undefined});
+  const settleImpact = () => {
+    if (!impactPending) return;
+    impactPending = false;
+    contact.cue('impact');
+  };
+  const filmTarget = new Vector3();
+  function frameLaunch(time: number) {
+    const outside = time >= CUT_TO_YARD;
+    const aspect = canvas.clientWidth / Math.max(1,canvas.clientHeight);
+    const push = smooth(time / CUT_TO_YARD);
+    // Cut on signal loss. The outdoor camera watches the object descend
+    // past the roofline, then settles back to the height of a child.
+    const ease = smooth((time-CUT_TO_YARD)/(HANDOFF-CUT_TO_YARD));
+    if (outside) filmTarget.set(3.52, 2.22-1.04*smooth((time-1.34)/.53), 0);
+    else filmTarget.set(-3.99, 1.48, 1.24);
+    camera.setTarget(filmTarget);
+    camera.upperBetaLimit = 1.96;
+    camera.alpha = outside ? -2.02 + .13*ease : -2.09+.034*push;
+    camera.beta = outside ? 1.89-.49*smooth((time-1.36)/.59) : 1.49;
+    camera.radius = outside ? 4.27-.43*ease : 2.42-.44*push;
+    const fov = outside ? .98 : .70;
+    camera.fov = 2*Math.atan(Math.tan(fov/2)*Math.min(2.45, Math.max(1,1.25/aspect)));
+  }
   let reachTime = 0;
   const landingMarks = scene.meshes.filter(m => m.name === 'arrival.landing-mark' || m.name === 'arrival.batched-stones');
   const podPieces = [pod, ring, beacon, ...fallbackPanels];
@@ -242,7 +270,6 @@ export function createFirstContact(canvas: HTMLCanvasElement) {
   function showPod(visible: boolean) {
     if (visible === podVisible) return;
     podVisible = visible;
-    landingMarks.forEach(m => m.setEnabled(visible));
     if (podAsset) podAsset.root.setEnabled(visible);
     else podPieces.forEach(m => m.setEnabled(visible));
   }
@@ -290,7 +317,7 @@ export function createFirstContact(canvas: HTMLCanvasElement) {
   let visualReadyFrames = 0;
   let savedStoryCamera: { alpha: number; beta: number; radius: number; target: Vector3 } | undefined;
   const home = HOUSES[0];
-  const heroIndoors = () => hero.x < -0.3 && hero.x > -13.4 && Math.abs(hero.z) < 3 && hero.y < 2;
+  const heroIndoors = () => indoorsAt(hero.x, hero.z) && hero.y < 2;
   const clearVisualShot = () => {
     if (!visualShot) return;
     visualShot = null;
@@ -407,6 +434,15 @@ export function createFirstContact(canvas: HTMLCanvasElement) {
   canvas.addEventListener('pointercancel', pointerUp);
   canvas.addEventListener('lostpointercapture', pointerUp);
   function startWalk(leg: WalkLeg) {
+    if (leg === 'signal') {
+      // Taking control early cuts straight to a settled pod. Never make
+      // the player wait for the camera or put a moving prop in their path.
+      if (phaseTime < HANDOFF) {
+        settleImpact();
+        launchActive = false;
+      }
+      camera.upperBetaLimit = 1.45;
+    }
     walking = leg;
     camera.detachControl();
     scene.activeCamera = follow.camera;
@@ -440,7 +476,7 @@ export function createFirstContact(canvas: HTMLCanvasElement) {
     block.setCutaway(false);
     follow.update(frame, dt, reducedMotion);
     avatar.setEnabled(!follow.insideAvatar);
-    avatar.update({ ...frame, anchor: null, focus: leg === 'signal'
+    avatar.update({ ...frame, beat: actingBeat(), anchor: null, focus: leg === 'signal'
       ? { x: 3.5, y: 1.1, z: 0 } : { x: -4, y: 1.51, z: 1.2 } }, dt, reducedMotion);
     contact.step(dt, Math.hypot(hero.x - oldX, hero.z - oldZ), heroIndoors() || (hero.x >= PATIO.minX && hero.x < PATIO.maxX && hero.z > PATIO.minZ && hero.z < PATIO.maxZ));
     aimShadows(frame.x, frame.z);
@@ -452,8 +488,12 @@ export function createFirstContact(canvas: HTMLCanvasElement) {
     const still = reducedMotion || visualShot !== null;
     if (!visualShot && !navigationEnabled) {
       phaseTime += dt;
-      if (impactPending && phaseTime >= .48) { contact.cue('impact'); impactPending = false; }
-      if (!walking && state.phase === 'signal' && phaseTime >= .66) startWalk('signal');
+      if (state.phase === 'signal' && !walking) {
+        const playFilm = launchActive && !still;
+        if (!playFilm || phaseTime >= TOUCHDOWN) settleImpact();
+        if (playFilm && phaseTime < HANDOFF) frameLaunch(phaseTime);
+        else startWalk('signal');
+      }
     }
     if (walking && !visualShot) {
       updateWalk(walking, dt);
@@ -524,7 +564,7 @@ export function createFirstContact(canvas: HTMLCanvasElement) {
         const homeView = state.phase === 'living-room' || state.phase === 'signal' || state.phase === 'map';
         const focus = homeView ? { x: -4, y: 1.51, z: 1.2 } : { x: 3.5, y: state.flags.coreAwake ? 2.72 : 1.35, z: 0 };
         const interaction = still ? 0 : Math.sin(Math.PI * Math.min(1, (elapsed - reachTime) / .94));
-        avatar.update({ ...subject(), anchor: null, focus, interaction: reachTime ? interaction : 0 }, dt, reducedMotion);
+        avatar.update({ ...subject(), beat: actingBeat(), anchor: null, focus, interaction: reachTime ? interaction : 0 }, dt, reducedMotion);
       }
       // Story and review cameras look into the living room through the section cut.
       const position = camera.position;
@@ -532,19 +572,35 @@ export function createFirstContact(canvas: HTMLCanvasElement) {
       block.setCutaway(!isHouseView(visualShot) && (camera.target.x < -0.5 || inside));
       aimShadows(camera.target.x, camera.target.z);
     }
-    companion?.update(state.phase, walking, hero, dt, reducedMotion, navigationEnabled || !!visualShot);
+    companion?.update(state.phase, walking, hero, dt, reducedMotion, navigationEnabled || !!visualShot, actingBeat());
     block.update(dt, elapsed, still);
     ring.rotation.y = still ? 0 : elapsed * 0.35;
     const arrival = !navigationEnabled && !visualShot && state.phase === 'signal';
     const tour = isHouseView(visualShot);
-    showPod(!tour && (navigationEnabled || !!visualShot || (state.phase !== 'living-room' && !impactPending)));
-    shade(hero, companion?.snapshot(), !navigationEnabled && !visualShot, podVisible);
-    const afterglow = !still && arrival && phaseTime >= .48 ? Math.exp(-3.8 * (phaseTime - .48)) : 0;
-    glow.intensity = podVisible ? 8 + afterglow * 65 + (still ? 0 : Math.sin(elapsed * 2) * .35) : 0;
-    warm.intensity = 9.6 - 7 * afterglow;
-    screenLight.intensity = arrival ? 1.62 + afterglow * 1.25 : 1.18;
+    const film = arrival && launchActive && !still && phaseTime < TOUCHDOWN+1.16 ? launchShot(phaseTime) : null;
+    const shot = film && !walking ? film.shot : '';
+    if (canvas.dataset.launch !== shot) canvas.dataset.launch = shot;
+    const onMonitor = film && phaseTime < BREAKUP;
+    block.setLaunchTime(onMonitor ? phaseTime : null);
+    const falling = shot === 'descent';
+    showPod(!tour && (navigationEnabled || !!visualShot || (state.phase !== 'living-room' && (!impactPending || (falling && !!podAsset)))));
+    if (podAsset) {
+      if (film) podAsset.root.position.set(film.x,film.y,film.z);
+      else podAsset.root.position.set(3.5,.01,0);
+    }
+    const grounded = podVisible && !falling;
+    for (const mark of landingMarks) if (mark.isEnabled() !== grounded) mark.setEnabled(grounded);
+    shade(hero, companion?.snapshot(), !navigationEnabled && !visualShot, grounded);
+    mist(film?.age ?? null);
+    const afterglow = film?.glow ?? 0;
+    glow.position.set(film ? film.x-.32 : 3.18,film ? film.y+1.42 : 1.43,film ? film.z-.68 : -.68);
+    glow.intensity = podVisible ? 8 + afterglow * 46 + (still ? 0 : Math.sin(elapsed * 2) * .35) : 0;
+    warm.intensity = 9.6 - 6 * afterglow;
+    const launchLight = onMonitor ? smooth(phaseTime/.32) : 0;
+    screenLight.diffuse.set(.19+.81*launchLight,.59,.99-.81*launchLight);
+    screenLight.intensity = arrival ? 1.62 + launchLight*.85 + afterglow * 1.25 : 1.18;
     block.setMapActive(!tour && !navigationEnabled && state.flags.mapRevealed);
-    block.setSignalActive(!tour && (navigationEnabled ? elapsed < computerSignalUntil : state.phase === 'signal' || state.phase === 'archive'));
+    block.setSignalActive(!tour && !onMonitor && (navigationEnabled ? elapsed < computerSignalUntil : state.phase === 'signal' || state.phase === 'archive'));
     const nearPod = Math.hypot(hero.x - 3.5, hero.z) < 2.6;
     contact.update(heroIndoors(), nearPod && !visualShot);
     markers.forEach((marker, index) => {
@@ -591,8 +647,10 @@ export function createFirstContact(canvas: HTMLCanvasElement) {
       clearVisualShot();
       stopWalk();
       phaseTime = 0;
-      if (impactPending && fromAction) contact.cue('impact');
+      if (fromAction) settleImpact();
+      launchActive = fromAction && state.phase === 'signal' && !reducedMotion;
       impactPending = fromAction && state.phase === 'signal';
+      camera.upperBetaLimit=1.45;
       reachTime = fromAction && ['signal', 'suits', 'archive', 'map'].includes(state.phase) ? elapsed : 0;
       if (fromAction) {
         if (state.phase === 'signal') contact.cue('signal');
@@ -605,6 +663,7 @@ export function createFirstContact(canvas: HTMLCanvasElement) {
       placeHero(atHome ? desk : atPod);
       scene.activeCamera = camera;
       camera.attachControl(canvas, true);
+      if (launchActive) camera.detachControl();
       cameraPan.setAll(0);
       camera.inertialAlphaOffset = camera.inertialBetaOffset = camera.inertialRadiusOffset = 0;
       cameraAnchor = atHome ? new Vector3(-3.59, 1.17, .39) : new Vector3(3.12, reveal ? 1.83 : 1.13, 0);
@@ -620,6 +679,7 @@ export function createFirstContact(canvas: HTMLCanvasElement) {
       stopWalk();
       storyInitialized = false;
       impactPending = false;
+      launchActive = false;
       navigationEnabled = value;
       block.setPractice(value);
       navigationInput = { forward: 0, right: 0, jump: false, power: false };
@@ -767,7 +827,7 @@ export function createFirstContact(canvas: HTMLCanvasElement) {
       visual: { ...presentation.snapshot(), ...quality.snapshot(), shot: visualShot, ready: visualReadyFrames >= 3,
         camera: { alpha: camera.alpha, beta: camera.beta, radius: camera.radius, target: camera.target.asArray() } },
       performance: performanceMonitor.snapshot(quality.profile.targetFrameMs),
-      walking, navigation: getNavigationSnapshot(),
+      walking, launch: canvas.dataset.launch, navigation: getNavigationSnapshot(),
       world: { ...block.counts(), companion: companion?.snapshot(), contactAudio: contact.snapshot(), effects: effects.snapshot(), audio: audio.snapshot(), avatar: avatar.snapshot() },
       camera: { alpha: camera.alpha, beta: camera.beta, radius: camera.radius,
         target: { x: camera.target.x, y: camera.target.y, z: camera.target.z } },
