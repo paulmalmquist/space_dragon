@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+  <meta name="theme-color" content="#0e1d2a">
+  <title>Space Dragon · Relay Run</title>
+  <link rel="icon" href="data:,">
+</head>
+<body>
+  <canvas id="world" tabindex="0" aria-label="Relay Run. Use WASD or arrows to move, Space to jump, Shift for suit power."></canvas>
+  <div id="shade"></div>
+  <div id="loading" role="status">Preparing the plaza…</div>
+  <header hidden>
+    <span id="brand"><i></i>Space Dragon</span>
+    <div id="progress" hidden>
+      <div id="readout"><strong id="objective"></strong> <span id="counter"></span></div>
+      <div id="bars"></div>
+    </div>
+    <div class="tools">
+      <button id="sound" type="button" aria-label="Mute sound" title="Sound (M)">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path id="waves" d="M16 8q4 4 0 8m3-11q7 7 0 14"/><path id="silent" d="M17 10l5 5m-5 0l5-5"/></svg>
+      </button>
+      <button id="pause" hidden aria-label="Pause" title="Pause (Esc)"><svg viewBox="0 0 24 24"><path stroke-width="4" d="M8 5v14m8-14v14"/></svg></button>
+    </div>
+  </header>
+  <section id="panel" hidden>
+    <p id="eyebrow"></p>
+    <h1 id="title"></h1>
+    <p id="brief"></p>
+    <div class="row">
+      <button id="go"><span id="action">Start run</span><b aria-hidden="true">➜</b></button>
+      <button id="again" hidden>Restart</button>
+    </div>
+    <div id="options">
+      <label><input type="checkbox" id="assist" checked>Route assist</label>
+      <label><input type="checkbox" id="comfort">Less motion</label>
+      <a id="home" href="../">Home</a>
+    </div>
+  </section>
+  <div id="hud" hidden>
+    <div id="waypoint" aria-hidden="true"><i></i><span></span></div>
+    <div id="message" role="status"></div>
+    <div id="telemetry"><strong id="speed"></strong> <span>km/h</span><time id="clock"></time></div>
+    <div id="touch">
+      <div id="joystick" role="group" aria-label="Move"><i></i></div>
+      <div class="powers"><button id="power">Power</button><button id="jump">Jump</button></div>
+    </div>
+  </div>
+  <footer id="keys"></footer>
+  <script type="module" src="/src/game/relay/main.ts"></script>
+</body>
+</html>

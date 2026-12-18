@@ -20,7 +20,7 @@ export interface CameraSubject {
 
 const BASE_FOV = 1.03;
 /** Framing for a lab that needs to see more of the floor around the hero. */
-export interface CameraFraming { distance?: number; pitch?: number; }
+export interface CameraFraming { distance?: number; pitch?: number; autoTurn?: boolean; }
 /**
  * Above an ordinary run (4.6 m/s) and an ordinary jump (5.2 m/s): only sprints, hops, bounces
  * and swings turn the camera. Otherwise a jump while strafing would rotate the view, and with
@@ -70,7 +70,7 @@ export function createThirdPersonCamera(scene: Scene, world: TraversalWorld = HO
       // Ease behind the direction of travel only for deliberate fast movement, so a walk
       // with plain keys keeps a steady frame and camera-relative keys stay predictable.
       const driven = hero.mode !== 'ground' || hero.powerHeld;
-      if (driven && manual <= 0 && flat > FOLLOW_SPEED && !snap) {
+      if (framing.autoTurn !== false && driven && manual <= 0 && flat > FOLLOW_SPEED && !snap) {
         const follow = (1.1 + fast * 1.5) * (hero.mode === 'swing' ? 1.25 : 1);
         yaw = wrap(yaw + wrap(Math.atan2(hero.vx, hero.vz) - yaw) * (1 - Math.exp(-follow * dt)));
       }

@@ -1,5 +1,7 @@
 # What comes next
 
+**SD-101 · Relay Run.** Run the [Unity setup and player checks](../reports/2026-12-17-relay-run.md) on the pinned Editor. Compare the roof transition, wing clearance, stride and frame pacing with the playable browser chapter. Preserve the existing Dogfight and Tunnel Run work when integrating a later campaign handoff.
+
 **Dogfight — next for SD-095, in order.** The first three need the Lenovo; the fourth needs the owner.
 
 1. **Run it in Unity.** `npm run unity:dogfight:setup`, `npm run unity:dogfight:test`, `npm run unity:dogfight:build`, then `npm run unity:dogfight` and `npm run unity:dogfight:verify` on both backends. Expect a first-run fix or two: the new scene code has only been compiled. The [receipt](../reports/2026-11-20-dogfight-presentation-continuation.md) lists what to look at first and what each switch does.

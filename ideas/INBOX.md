@@ -1377,3 +1377,13 @@ Later owner instruction, November 22, 2026:
 > Can you push all work to main
 
 Routing receipt: **OWNER INSTRUCTION, done**, under SD-095. `main` was moved forward from `5b86dda` to `ea1fc65` with no history rewritten; PR #35, PR #36 and PR #37 closed as merged. It replaces the November 1 instruction that PR #35 be opened for review only and not merged. It is not a deployment, and none was made. [Record](../docs/decisions/2026-11-20-dogfight-and-traversal-integration.md).
+
+## December 17, 2026 — Make the visual research playable (SD-101)
+
+Owner wording, with a screenshot of the [daylight city reference](https://x.com/xikhar/status/2131710174582960467):
+
+> Can you find this post on X do a full research on how we can get our game to look and feel like this
+
+> Ok you are in charge of now using this research to make game playable and how I’m envisioning it. Do whatever it takes and work as long as you have to
+
+Routing receipt — **CONFIRMED** direction to implement the research. **PROPOSED** staging of a short Luke relay route followed by dragon flight. This is a replayable practice chapter independent of the family’s campaign progress. [Decision](../docs/decisions/2026-12-17-relay-run.md) and [verification](../docs/reports/2026-12-17-relay-run.md). Keep Unity as the production target. The existing browser lab supplies a directly playable version while the generated Unity scene awaits an Editor run.
