@@ -65,6 +65,25 @@ OPEN: his final look; the empty machine's name; the element choices and order; h
 
 **Guardrails:** "spirit" means the Old Song, rest, wonder and the Heartnote, and no real-world religion is depicted or named. The Keeps never shrink, bottle or carry off a world, which keeps them distinct from a well-known comic-book city collector.
 
+## Update — the gaps confirmed, and the theme (SD-116)
+
+**Owner, same chat, December 19, replying to "do trust, wonder, courage and love fit as the other four gaps, on those worlds?":**
+
+> Yes they do qualify .
+>
+> If you can’t tell I’m making a commentary on AI taking over life
+
+**CONFIRMED:**
+
+- The six gaps and their worlds: trust (Market Moon), empathy (Hatchery), wonder (Climbing Spires), courage (Forge Ring), spirit (Viera) and love and home (Earth, in the secret act). The scenes that show each one stay PROPOSED.
+- **The theme:** the story is a commentary on AI taking over life, with Morrow as that AI.
+
+**PROPOSED** in the [treatment](../story/MACHINE_GOD_AND_ELEMENTAL_SUITS.md#what-its-about): a table of how existing beats carry the commentary, plus three guardrails:
+
+- show it, never preach, and never use the words "AI" or "artificial intelligence" in the game;
+- machines that serve people are good, and the ending is balance, not rejection;
+- the safety rules don't bend for the message.
+
 ## Verification
 
 Documentation checks only: `python3 tools/check_foundation.py`, the unit tests, `python3 tools/verify_family_references.py`, `git diff --check` and a local Markdown link check. Gameplay, music and art are NOT TESTED by this decision.

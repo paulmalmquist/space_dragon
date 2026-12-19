@@ -1,7 +1,7 @@
 # Morrow, the Machine God, and the Suits That Learn Each World
 
 **Date:** December 19, 2026  
-**Tracking:** SD-114, SD-115 (his goal) · [decision](../decisions/2026-12-19-machine-god-and-elemental-suits.md)  
+**Tracking:** SD-114, SD-115 (his goal), SD-116 (the gaps confirmed; the theme) · [decision](../decisions/2026-12-19-machine-god-and-elemental-suits.md)  
 **Status:** The owner's direction quoted below is CONFIRMED. Everything else here is PROPOSED for owner review: scenes, lines, names, element assignments, power names and mission pitches.  
 **Source:** owner, Space Dragon chat, December 19, 2026 (preserved in the [inbox](../../ideas/INBOX.md#december-19-2026--machine-god-elemental-suits-secret-earth-act-sd-114)):
 
@@ -19,6 +19,12 @@ Later the same day the owner gave the machine god its goal (SD-115, CONFIRMED; [
 
 > The machine gods goal is to mechanize planets and gain an understanding of its gaps of knowledge such as empathy and spirituality
 
+Then, confirming the other four gaps in §3 and naming the theme (SD-116, CONFIRMED; [inbox](../../ideas/INBOX.md#december-19-2026--the-gaps-confirmed-and-the-theme-sd-116)):
+
+> Yes they do qualify .
+>
+> If you can’t tell I’m making a commentary on AI taking over life
+
 This document owns the revision. Where it differs from the [villain arc](VILLAIN_ARC.md), the [suit reveals](SUIT_REVEALS_AND_STARTING_ABILITIES.md) or the [Acts II & III overview](ACTS_II_III_THE_ROAD_TO_VIERA.md), this document wins. The [campaign contract](CAMPAIGN_STRUCTURE.md) still fixes the counts: four planets and Viera with five missions each, a party of at most three, and the move to Viera.
 
 ---
@@ -26,6 +32,29 @@ This document owns the revision. Where it differs from the [villain arc](VILLAIN
 ## 1. The whole idea in one paragraph
 
 Morrow couldn't bear for anything to leave, so he made himself into something that never changes: a god of gold machinery. But iron can't feel, and it can't hear the song, so he lost the very things that made him: **empathy and spirit.** He knows something is missing and can't name it. So world after world, he plants a **Keep**, a machine the size of a mountain range, which wraps a world in gold, holds everything in it exactly as it was, and takes it apart to find what he's missing. The worlds that were still free poured the last of their song into one desperate call and threw it across the universes. The call landed in a backyard on Earth, read the five people standing there, and became their suits. On Earth the suits are machines, because machines are what Earth builds. Each world the family frees answers the call too, and teaches the suits something alive: water, growth, wind, fire, starlight. On every world, the family does without trying the thing he has been taking that world apart to understand. By Viera the family no longer looks like the god they came to stop. And after the credits, when everyone thinks it's over, one more call comes down the lane: Earth has been taken too.
+
+### What it's about
+
+**CONFIRMED (SD-116):** the story is the owner's commentary on **AI taking over life**. Morrow is that AI: a machine god that mechanizes living worlds and tries to learn empathy and spirit by measuring them.
+
+How the story carries it (PROPOSED). Kids get the adventure and adults get the commentary, and nobody has to give a speech:
+
+| What happens | What it says |
+| --- | --- |
+| He records everything a world does and plays it back, and still understands nothing. | Knowing everything about something isn't understanding it. |
+| In the Temptation he describes exactly what the parents fear ("Every night you count them") and feels none of it. | Sounding like you care isn't caring. |
+| He offers the children "always today, always play," so they never grow up. | The pull of a machine that keeps a family comfortable, busy and unchanged. |
+| He asks the kids questions and can't use their answers. | Some answers can only be lived. |
+| The Keeps replace each world's living element with machinery that runs on its own. | Automation that takes the place of life instead of serving it. |
+| The Hollow keeps running his orders after he has let go. | A system that outlives the intentions of whoever made it. |
+| The family's suits and dragon are machines, and they're the heroes. | Machines aren't the villain. The villain is a machine that replaces life instead of carrying it. |
+| Every answer is something a person does: share, care, wonder, be brave, rest, love. Luna pats her chest: "In here." | What makes us human can't be held, measured or kept, only given. |
+
+**Guardrails for the theme:**
+
+- **Show it, never preach.** No character lectures about AI, screens or technology, and the words "AI" and "artificial intelligence" never appear in the game. The commentary lives in what Morrow does and what the family does back.
+- **Machines that serve people are good.** The suits, the dragon, the neighbor's machines and the re-tuned Sweeper all help. Hearth, the last power, joins the machine the suits started as with everything living they gathered. The ending is balance, not rejection.
+- **The safety rules don't bend for the message.** Every enemy powers down, nobody is hurt, and there is no fail state.
 
 ## 2. Why this makes the game better
 
@@ -66,7 +95,7 @@ How it fits his story (PROPOSED): when he rebuilt himself in iron, he cut out th
 
 His old order, *nothing leaves*, and his new question, *what am I missing?*, run together in every machine he makes.
 
-**Each world shows him one thing he can't compute.** "Empathy and spirituality" are the owner's; the other gaps are PROPOSED placeholders:
+**Each world shows him one thing he can't compute.** All six gaps and their worlds are CONFIRMED: empathy and spirituality in SD-115, and trust, wonder, courage and love in SD-116. The scenes in the third column are PROPOSED.
 
 | World | What he's trying to understand there | How the family shows it without trying |
 | --- | --- | --- |
@@ -279,7 +308,6 @@ It ends on the theme the Lanemother gave the parents: *"Hold them. And then let 
 - **His look:** how much of the old dragon shows through the gold?
 - **The empty machine's name:** "the Hollow" is a placeholder.
 - **The elements:** do Tide, Bloom, Gale, Ember and Starlight feel right, and in that order?
-- **His gaps:** besides empathy and spirituality, do trust, wonder, courage and love fit, and on these worlds?
 - **How secret the secret act is:** fully hidden, or teased by the flickering Lodestar during the credits?
 - **The Earth act's size:** five missions like a planet, or shorter?
 - **The old house:** does it stay empty, does someone move in, or does it become the family's Earth stop between visits?

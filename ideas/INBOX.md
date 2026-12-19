@@ -121,6 +121,16 @@ Receipt: **SD-100** · CONFIRMED musical direction. The [decision](../docs/decis
 
 ## Captured and connected
 
+### December 19, 2026 — The gaps confirmed, and the theme (SD-116)
+
+Source: owner, Space Dragon chat, replying to "do trust, wonder, courage and love fit as the other four gaps, on those worlds?"
+
+> Yes they do qualify .
+>
+> If you can’t tell I’m making a commentary on AI taking over life
+
+**SD-116 · CONFIRMED · planned.** Trust (Market Moon), wonder (Spires), courage (Forge Ring) and love (Earth) join empathy and spirituality as Morrow's confirmed gaps. The theme is a commentary on AI taking over life. [Decision update](../docs/decisions/2026-12-19-machine-god-and-elemental-suits.md#update--the-gaps-confirmed-and-the-theme-sd-116), [treatment](../docs/story/MACHINE_GOD_AND_ELEMENTAL_SUITS.md#what-its-about) and [vision](../docs/project/VISION.md). PROPOSED: how existing beats carry the commentary, and the guardrails (show, never preach; machines that serve people are good; safety rules unchanged). Routed into the villain arc, story index, ledger, order of operations and status. Next: the treatment's remaining open questions.
+
 ### December 19, 2026 — The machine god's goal (SD-115)
 
 Source: owner, Space Dragon chat, later the same day.
