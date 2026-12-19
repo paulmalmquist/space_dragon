@@ -32,9 +32,14 @@ Each chapter is a piece of the story, written to be read straight through (or al
 | 7 | [Countdown](CH07_COUNTDOWN.md) | **Luke** | The fictional rocket test site | Written |
 | 8 | [Across the Street](CH08_ACROSS_THE_STREET.md) | **Luna** | The neighbor's backyard | Written |
 | 9 | [The Answer](CH09_THE_ANSWER.md) | The whole family | The cul-de-sac, then the sky | Written; **end of Act I** |
-| 10 | The Crossing | The whole family | Lantern Rock, in the other universe | Next |
+| 10 | [The Crossing](CH10_THE_CROSSING.md) | The whole family | Lantern Rock, in the other universe | Written; **Act II begins** |
+| 11 | [Bells in the Gold](CH11_BELLS_IN_THE_GOLD.md) | **Paul** | The Market Moon: the outer bazaar | Written |
+| 12 | [The Lantern](CH12_THE_LANTERN.md) | **Maria** | The Market Moon: the canals and docks | Written |
+| 13 | The Canal Gates | **Lyla** | The Market Moon: the sluice gates | Planned in the [world plan](../worlds/P1_MARKET_MOON.md) |
+| 14 | The Escort | **Luke** | The Market Moon: dock to square | Planned |
+| 15 | The Handshake | **Luna** | The Market Moon: the clock tower and the Great Scale | Planned |
 
-After Act I, the chapters follow the [campaign](../CAMPAIGN_STRUCTURE.md): The Crossing ([A2-00](../scripts/A2-00_THE_CROSSING.md)), then four planets and Viera with five missions each, then the secret Earth act. The rotation's second round continues on the Market Moon, with Paul, Maria and Lyla leading.
+After Act I, the chapters follow the [campaign](../CAMPAIGN_STRUCTURE.md): The Crossing ([A2-00](../scripts/A2-00_THE_CROSSING.md)), then four planets and Viera with five missions each, then the secret Earth act. Each world has a **world plan** in [worlds](../worlds/) with its people, enemies, powers and five mission cards; the chapters are written from it. The first is [the Market Moon](../worlds/P1_MARKET_MOON.md), where the gap is **trust** and the element is **Tide**.
 
 ## How it's shaped
 
@@ -55,6 +60,10 @@ After Act I, the chapters follow the [campaign](../CAMPAIGN_STRUCTURE.md): The C
 | 7 | The engine; the **Three Together** chain for any party of three (PROPOSED) |
 | 8 | The Bridge; Maria's Healing Pulse grows plants (PROPOSED) |
 | 9 | The dragon wakes: flight (Cadet, Pilot or Ace), Breath, Boost, Seeker Sparks, flares, Dragon Roar |
+| 10 | Sound paints color, and restored zones stay restored; lane books |
+| 11 | Roar Sonar for the dragon; **do it yourself** beats a Tidy-bot |
+| 12 | Maria's **Wake**: her Healing Pulse can wake one held person at a time |
+| 13–15 (planned) | Lyla's Ripples, Luke's Water Rope, then **Tide** in all five suits ([world plan](../worlds/P1_MARKET_MOON.md#powers-on-this-world)) |
 
 ## Who goes on each mission
 
@@ -74,6 +83,14 @@ After Act I, the chapters follow the [campaign](../CAMPAIGN_STRUCTURE.md): The C
 | 7 Countdown | Luke | Paul | — | Maria, Luna, Lyla |
 | 8 Across the Street | Luna | Maria | Lyla | Paul, Luke |
 | 9 The Answer | Everyone (finale at home; Paul pilots the first flight) | | | |
+| 10 The Crossing | Everyone (Paul flies; the family hums in turns) | | | |
+| 11 Bells in the Gold | Paul | Lyla | Luna | Maria, Luke |
+| 12 The Lantern | Maria | Luke | — | Paul, Luna, Lyla |
+| 13 The Canal Gates (planned) | Lyla | Luna | Maria | Paul, Luke |
+| 14 The Escort (planned) | Luke | Maria | Lyla | Paul, Luna |
+| 15 The Handshake (planned) | Luna | Paul | Luke | Maria, Lyla |
+
+From chapter 10 on, the planning station is the glowing panel beside the Core on the dragon. Whoever stays aboard also looks after the Caller and the neighbor in the storage bay.
 
 **The tally after Act I (chapters 2–8):**
 
@@ -81,7 +98,9 @@ After Act I, the chapters follow the [campaign](../CAMPAIGN_STRUCTURE.md): The C
 - **Maria:** four missions.
 - **Paul:** three missions, plus piloting the first flight and running the planning station most often.
 
-The second round of leads started with Luke (chapter 7) and Luna (chapter 8). Paul, Maria and Lyla lead next, on the Market Moon.
+The second round of leads started with Luke (chapter 7) and Luna (chapter 8), and finishes on the Market Moon with Paul (chapter 11), Maria (chapter 12) and Lyla (chapter 13). The third round starts there too: Luke (chapter 14) and Luna (chapter 15).
+
+**The tally on the Market Moon (chapters 11–15, as planned):** each child goes on three missions, Maria on three and Paul on two. The next world gives Paul the extra.
 
 ## What changed from the earlier scripts
 

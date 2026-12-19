@@ -220,6 +220,16 @@ Source: owner, Space Dragon chat.
 
 Routed into the story index, order of operations (Start here), ledger and status. Next: owner reactions, then chapters 7–9.
 
+**Follow-ups the same day, continuing SD-121 (no new ID):**
+
+- Owner: "Ok continue writing." Chapters 7–9 written, completing Act I.
+- Owner: "Ok keep fleshing out with more detail." The following were written:
+  - chapter 10, The Crossing;
+  - the [Market Moon world plan](../docs/story/worlds/P1_MARKET_MOON.md), with five mission cards;
+  - chapters 11–12 (Bells in the Gold, The Lantern).
+
+Routed into the storybook, story index, ledger row, order of operations and status. Next: owner reactions, then chapters 13–15.
+
 ### December 19, 2026 — Earth was on the list (SD-120)
 
 Source: owner, Space Dragon chat.
