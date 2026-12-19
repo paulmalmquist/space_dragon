@@ -1,5 +1,7 @@
 # What comes next
 
+**SD-106 and SD-107 · Home to road.** Review the [two-storey cutaway and installation](../reports/2026-12-18-space-blocks.md) and [the road from the driver’s seat](../reports/2026-12-18-town-drive.md). The next integration is one continuous walk to a parked van, a guided trip and a return on foot, with the correct passenger and checkpoint. Rooftop Stars is the next component proof.
+
 **SD-105 · From home to the street.** Compare the [15 views and two walks](../reports/2026-12-18-launch-and-street.md) with both reference videos. Confirm the hall turn, garage width and facade before the next art pass. Run the Windows player on the same route. Measure frame time and check whether the launch directs a new player to the pod. Keep the route past the stop sign for the separate driving review.
 
 **SD-103 · Before comparing builds.** [Organize the review environments](../../REVIEW_ENVIRONMENTS.md). Start the [proposed review menu](../../REVIEW_ENVIRONMENTS.md#first-rollout) with a repeatable opening. Record revision and scene, pair each current shortcut with its receipt and verify fresh and returning sessions. Keep one working rollback per build.

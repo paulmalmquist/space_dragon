@@ -11,12 +11,14 @@
 | Story · Paul | Describe the family’s first ordinary evening on Viera. Pick a sound, line or ritual we can plant in the living room on Earth. | A paragraph or voice memo is enough to start the full outline. |
 | Review environments · team | [Clean up and sync the review builds](REVIEW_ENVIRONMENTS.md#cleanup-and-sync-checklist) before comparing them. See the [complete proposed menu](REVIEW_ENVIRONMENTS.md#proposed-review-menu). | One current launch path per build, each showing its revision, scene, save scope and last verification. Preserve rollback copies. |
 | Playability · team | [Play the opening minute](docs/reports/2026-12-18-first-contact.md). Regenerate First Contact on Windows. Compare Luke’s movement with the [Relay Run draft](https://github.com/paulmalmquist/space_dragon/pull/38). | One uncut controller recording, performance measurements and the first three things that broke the illusion. |
-| Campaign · team | Connect one trip from the map to a component and back. Repeat with a different pair of powers. | A fresh save that survives both installations and resumes at the next objective. |
-| Environment · team | Compare the [15 house views](docs/reports/2026-12-18-launch-and-street.md) with the [walkthrough](docs/REFERENCE_HOME_VIDEO.md). | [Layout review](ASSET_CHECKLIST.md#first-review-to-prepare) at the desk, patio and yard. Check the turn through the kitchen and garage from both ends. |
+| Campaign · team | [Bring Assembly home](docs/reports/2026-12-18-space-blocks.md). Resume after the first note. Build the second trip with Luke and Maria. | Two distinct parts restored once each in the same save. |
+| Environment · team | Walk the two floors in **Explore home**. [Drive](docs/reports/2026-12-18-town-drive.md) from the court through the gate in chase and cabin views. | Mark the first wrong turn or obscured view against [H01–H10 and N01–N06](ASSET_CHECKLIST.md). |
 
 **Current evidence.** The browser First Contact sequence reaches the town map. Relay Run has a separate practice save. Its [browser and simulation checks](https://github.com/paulmalmquist/space_dragon/actions/runs/50209442446) and [simulated controller checks](https://github.com/paulmalmquist/space_dragon/actions/runs/50209442442) passed on [the draft revision](https://github.com/paulmalmquist/space_dragon/commit/4062f1690f6ea0dc6d8dca3435c58fc31f4fc6b4). The connected campaign, Relay Run’s native player and physical controller feel still need evidence.
 
 ## While Paul writes
+
+**SD-106 and SD-107 · Home and Town Drive.** The first component trip now uses the house plan. Review the furnished cutaway independently of the older room close-ups. Next, get the front approach, curb and first two turns to feel like a single neighborhood. Driving is still a separate lab.
 
 **[SD-105 · Launch night and the front walk](docs/reports/2026-12-18-launch-and-street.md).** Watch the computer, then let the pod land or take control early. Hold **W** to go out with Dad. In **Walk around**, go through the opening by the TV, cross the kitchen, turn through the hall into the garage, walk around the parked car and return through the front door. Repeat the loop in reverse. Keep the eight checks for this build separate from the numbered production priorities below.
 
@@ -28,11 +30,11 @@ The [parallel work proposed under SD-001](ideas/INBOX.md#work-while-the-story-is
 | --- | --- | --- |
 | Home and street · 3, 5 | Compare [H01–H09 and N01](ASSET_CHECKLIST.md#house-register) with the two videos. Review where a player turns from the kitchen into the hall. | Check door clearance, sightlines and the front of the house at a child’s eye height. |
 | Controls and companion · 2, 4, 8 | Use Luke’s existing practice course for starts, stops, swing release, missed grabs and landing. Walk the same character through the patio door with a sidekick. | An uncut pass showing the next landing, immediate steering after release and a companion who catches up without blocking the door. Compare keyboard and physical controller on Windows when available. |
-| Progress and sound · 6, 9, 13 | Use a temporary part and a short trip. Save before pickup, while carrying it and after installation. Pair one visible ship change with one new SOS note and a visual cue. | Quit at each point and press Continue. The recovered part survives, the installation happens once, and the next objective is clear even with sound off. |
+| Progress and sound · 6, 9, 13 | Compare the first SOS note with the module seating on the Core. Interrupt sorting, carrying and the reveal. | Reopening the game keeps the same part count, assistance record and note. |
 
-**Join the work in one mission · 7.** Use a test save for [Rooftop Stars](docs/story/scripts/A1-04-M2_ROOFTOP_STARS.md). Reach the teaching ledge using starting abilities, miss a grab safely, then try the newly taught sling with Maria. Keep this test to the pair. Check that a retry never requires a move the save lacks. Try a brief star preview at pickup and a permanent map change at [installation](docs/story/scripts/A1-05_INSTALL_PARTIES.md). Leave the timing of the dramatic reveal open.
+**Make the second trip different.** With Assembly in the save, introduce [Rooftop Stars](docs/story/scripts/A1-04-M2_ROOFTOP_STARS.md). Keep the missed grab safe. Test the teaching ledge and the sling with Maria before joining the missions.
 
-**Then prove it works twice.** Put [Space Blocks](docs/story/scripts/A1-04-M1_SPACE_BLOCKS.md) first for players. Reuse the trip, sidekick request, reward and save rules with Luna and Lyla. A fresh player should finish both missions, quit and come back to two installed parts without opening a practice menu.
+**Then prove it works twice.** Keep Space Blocks first for players. A fresh player should finish both trips in order, quit and find both parts on the same unfinished dragon.
 
 **Keep flexible for the story.** Paul can write the family’s reasons for answering and staying on Viera while the team tests the route. Wait for the relevant scene draft before recording final voices, timing cutscenes, scoring reveals or building locations that only appear in that scene.
 
@@ -84,6 +86,8 @@ Use the [existing Unity project and native Windows player](docs/decisions/2026-1
 
 ### 5. Environment
 
+- [ ] **Every scene · SD-107.** Run the [immersion review](REVIEW_ENVIRONMENTS.md#what-breaks-the-illusion) on the actual player path, in both directions. Fix the first impossible thing a player sees or hears. Add one specific sign of everyday life, then check it while moving. Record what changed and any remaining break in the [scene log](docs/reports/2026-12-18-town-drive.md).
+
 The [opening route](docs/reports/2026-12-18-first-contact.md) covers H01–H06. Review H07–H09 with the [front loop](docs/reports/2026-12-18-launch-and-street.md) and N01 from the pavement. Check whether a player can identify home from across the road and walk back to the computer unaided.
 
 - [ ] **Photorealistic surroundings · [SD-104](ideas/INBOX.md#photorealistic-surroundings).** Compare the [twilight build](docs/reports/2026-12-18-home-light.md) with the walkthrough at the workstation, patio and lawn. Align the structure first. Recheck foliage, reflections, shadow contact and frame time in motion on the target machine.
@@ -100,8 +104,8 @@ The [opening route](docs/reports/2026-12-18-first-contact.md) covers H01–H06. 
 
 ### 7. First missions
 
-- [ ] **Build first · [Rooftop Stars](docs/story/scripts/A1-04-M2_ROOFTOP_STARS.md).** Start from a test save at the second recovery. Follow picture flags and climb a fictional school exterior. Recover Navigation, install it and reveal the fading star. The mission must be finishable before receiving its own unlock.
-- [ ] **Play first · [Space Blocks](docs/story/scripts/A1-04-M1_SPACE_BLOCKS.md).** Use Luna’s goo and Lyla’s scan in a shape puzzle and chase. Recover Assembly. Let the player install it and hear the first note.
+- [ ] **Build next · [Rooftop Stars](docs/story/scripts/A1-04-M2_ROOFTOP_STARS.md).** Start from a test save at the second recovery. Follow picture flags and climb a fictional school exterior. Recover Navigation, install it and reveal the fading star. The mission must be finishable before receiving its own unlock.
+- [x] **Browser trip · [Space Blocks](docs/reports/2026-12-18-space-blocks.md).** Match the shapes, find the robot, bring Assembly through the house and install it. One note returns. Native play and final script review remain open.
 - [ ] Play both in story order without a developer menu. Take the second trip using the same map, travel, reward and save systems as the first.
 
 ### 8. Family teamwork
@@ -187,4 +191,6 @@ Paul can send a sentence, a scene, a correction, a reference or a playtest obser
 | 2026-12-18 | [SD-103 menu request](ideas/INBOX.md#proposed-review-menu) | Mapped all 16 priorities to six proposed sections. Priority order unchanged. | Check the opening presets against the same revision before expanding. |
 | 2026-12-18 | [SD-104](ideas/INBOX.md#photorealistic-surroundings) | Added a lighting and material review to the opening under Environment. Priority order unchanged. | Compare H01–H06, then verify the regenerated Unity player. |
 | 2026-12-18 | [SD-104 follow-up](ideas/INBOX.md#another-pass-at-the-house) | Added the dining room and kitchen to the browser review under Environment. Priority order unchanged. | Compare the layout and return walk, then trace the hall and garage. |
+| 2026-12-18 | [SD-107](ideas/INBOX.md#driving-after-the-house) | Follow the home pass with [driving refinement](docs/reports/2026-12-18-town-drive.md). | Check the same turn in both camera modes, then the curb-to-walk handoff. |
+| 2026-12-18 | [SD-106](ideas/INBOX.md#bringing-the-part-home) | Built [Space Blocks](docs/reports/2026-12-18-space-blocks.md) before the planned standalone Rooftop test so the existing preschool signal leads directly to the requested return through the house. | Keep player order unchanged. Review the estimated interior before moving stunt collisions. |
 | 2026-12-18 | [SD-105](ideas/INBOX.md#four-parallel-tracks-for-the-first-minute) | Connected the kitchen, garage and street, staged the signal and impact, refined both characters and added a local review launcher. | Keep the first installation and changed save next in the campaign. |

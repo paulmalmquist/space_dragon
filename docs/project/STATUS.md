@@ -1,5 +1,7 @@
 # Current project state
 
+**SD-106 and SD-107 · December 18, 2026.** [Explore home and Space Blocks](../reports/2026-12-18-space-blocks.md) add both floors, a preschool recovery and the first installed part. [Town Drive](../reports/2026-12-18-town-drive.md) follows with a wet-road pass and corner guidance. Use the browser for play review. Check Unity rendering separately. The practice walk retains earlier room coordinates.
+
 **SD-105 · December 18, 2026.** [First Contact](../reports/2026-12-18-launch-and-street.md) now shows the launch, signal and backyard impact. The title has 15 home views. Walk around connects the kitchen, entry, garage and street. Dad paces his approach to the pod and waits when Luke takes a detour. The Windows player and [house approval](../../ASSET_CHECKLIST.md) remain open.
 
 **SD-104 · December 18.** The [twilight opening](../reports/2026-12-18-home-light.md) adds textured furnishings, local light and shadow, a photographic sky and layered planting. The full offline trip and map reload passed. The house is an estimate. The Unity home and shading changes still need an Editor build and a real-device comparison.

@@ -1,3 +1,4 @@
+import { plantFrontage } from './frontage';
 import { Color3, Vector3 } from '@babylonjs/core/Maths/math';
 import { Mesh } from '@babylonjs/core/Meshes/mesh';
 import { VertexData } from '@babylonjs/core/Meshes/mesh.vertexData';
@@ -25,7 +26,7 @@ export function createNeighborhoodContextWorld(scene:Scene,palette:ReturnType<ty
     const i=(y*128+x)*4,nx=Math.sin((x+y*.35)*Math.PI/16)*.10+Math.sin((x-y)*Math.PI/8)*.035,nz=Math.cos((y-x*.23)*Math.PI/8)*.08;
     pixels.data[i]=128+nx*127;pixels.data[i+1]=128+nz*127;pixels.data[i+2]=254;pixels.data[i+3]=255;
   }
-  ctx.putImageData(pixels,0,0);wave.update(false);wave.gammaSpace=false;wave.wrapU=wave.wrapV=1;wave.level=.38;water.bumpTexture=wave;
+  ctx.putImageData(pixels,0,0);wave.update(false);wave.gammaSpace=false;wave.wrapU=wave.wrapV=1;wave.level=.72;water.bumpTexture=wave;
   const bank=palette.grass.clone('drive.neighborhood.damp-bank')!;bank.albedoColor=Color3.FromHexString('#8a8b59').toLinearSpace();bank.roughness=1;
   function batch(material:Material,x:number,z:number){
     const key=`${Math.floor(x/90)}.${Math.floor(z/90)}.${material.uniqueId}`;let value=batches.get(key);
@@ -83,12 +84,21 @@ export function createNeighborhoodContextWorld(scene:Scene,palette:ReturnType<ty
     const mesh=new Mesh(`drive.home.water.${lake.id}`,scene);data.applyToMesh(mesh);mesh.material=water;mesh.parent=root;mesh.isPickable=false;mesh.receiveShadows=false;mesh.metadata={neighborhood:true,castShadow:false,sourceWaterId:lake.id};mesh.freezeWorldMatrix();meshes.push(mesh);
     for(let i=0;i<lake.points.length;i++)strip(lake.points[i],lake.points[(i+1)%lake.points.length],1.25,bank,.030);
   }
+  // One shared normal field slides across all four shorelines. Only UV
+  // offsets change and the texture is never redrawn or uploaded per frame.
+  function breeze(time:number){
+    wave.uOffset=(time*.009)%1;
+    wave.vOffset=(time*.015)%1;
+  }
   const lotGroups=new Map<string,typeof NEIGHBORHOOD_CONTEXT.lots>();
   for(const site of NEIGHBORHOOD_CONTEXT.lots){const key=`${Math.floor(site.x/72)}.${Math.floor(site.z/72)}`,group=lotGroups.get(key)??[];group.push(site);lotGroups.set(key,group);}
   for(const [key,sites]of lotGroups){
     const group=new TransformNode(`drive.home.mapped-lots.${key}`,scene);group.parent=root;
     const built=development.buildLots(group,sites);plants.push(...built.plants);obstacles.push(...built.obstacles);parkedCars.push(...built.parkedCars);
   }
+  const frontage=plantFrontage();
+  plants.push(...frontage);
+  for(const tree of frontage)if(tree.kind!=='hedge')obstacles.push({id:'garden.'+tree.seed,x:tree.x,z:tree.z,radius:.34});
   // Sparse mature shade/palms reinforce the road edges while preserving the broad lake views.
   for(const [i,site]of NEIGHBORHOOD_CONTEXT.lots.entries())if(i%6===0){
     const x=site.x+Math.cos(site.yaw)*10.5-Math.sin(site.yaw)*7,z=site.z-Math.sin(site.yaw)*10.5-Math.cos(site.yaw)*7;
@@ -100,7 +110,7 @@ export function createNeighborhoodContextWorld(scene:Scene,palette:ReturnType<ty
     mesh.material=b.material;mesh.parent=root;mesh.isPickable=false;mesh.receiveShadows=true;mesh.metadata={neighborhood:true,castShadow:false};mesh.addLODLevel(410,null);mesh.freezeWorldMatrix();meshes.push(mesh);
   }
   const triangles=meshes.reduce((count,mesh)=>count+mesh.getTotalIndices()/3,0);
-  return{root,plants,obstacles,parkedCars,
+  return{root,plants,obstacles,parkedCars,breeze,
     metrics(){return{sourceRoads:NEIGHBORHOOD_CONTEXT.roads.length,lakes:NEIGHBORHOOD_CONTEXT.waters.length,contextCourts:NEIGHBORHOOD_CONTEXT.courts.length,estimatedLots:NEIGHBORHOOD_CONTEXT.lots.length,lotGroups:lotGroups.size,roadMetres,staticMeshes:meshes.length,staticTriangles:triangles,waterSourceIds:NEIGHBORHOOD_CONTEXT.waters.map(lake=>lake.id),estimatedBuildings:true};},
     dispose(){root.dispose();water.dispose(false,false);wave.dispose();bank.dispose(false,false);},
   };

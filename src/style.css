@@ -140,7 +140,7 @@ body[data-mode="exploration"] .action-bar .primary:disabled { opacity: .65; back
 .play-area::after { position: absolute; inset: 0; content: ""; pointer-events: none; background: linear-gradient(#01091499, transparent 19%,transparent 62%,#040913ed); z-index: -1; }
 #game { position: absolute; inset: 0; z-index: -2; }
 #game:focus { outline: none; }
-body:not(.playing) .play-area > :not(#begin-screen, #game, #render-error) { visibility: hidden; }
+body:not(.playing) .play-area > :not(#begin-screen, #game, #render-error, #home-walk) { visibility: hidden; }
 #begin-screen { display: flex; align-items: center; padding: 4vh 7vw; background: linear-gradient(90deg,#040a16fc 0%, #041020db 22%, #06132050 52%, transparent 79%); backdrop-filter: none; }
 .welcome { width: min(92vw,530px); }
 .welcome h1 { color: #fbfbf6; font-size: clamp(62px, min(8.4vw,14vh),150px); font-weight: 850; letter-spacing: -.067em; text-transform: uppercase; line-height: .85; margin: 24px 0; text-shadow: 0 5px 25px #0003; }

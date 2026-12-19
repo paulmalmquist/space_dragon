@@ -7,7 +7,7 @@
 - [Learning rules](../../learning/LEARNING_RULES.md): the challenge contract below.
 - [Music doc](../MUSIC_EMPATHY_AND_PACING.md): cues.
 
-This is the "single town retrieval and return-home reveal" that the [current milestone](../../plans/CURRENT_MILESTONE.md) lists as the next increment after First Contact. It is **not** authorized to build yet.
+**December 18, 2026 · SD-106.** The [playable recovery](../../reports/2026-12-18-space-blocks.md) continues the first trip under the owner’s direction. The detailed dialogue, optional encounters and final presentation in this script remain proposed.
 
 **Fictionalization (required):**
 - The preschool is generic: no real name, signage, layout or access routes.

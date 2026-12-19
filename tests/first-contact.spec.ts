@@ -127,7 +127,8 @@ test('renders the compressed pod and completes First Contact with keyboard check
   await expect(page.locator('#town-map')).toBeVisible();
   await page.screenshot({ path: 'artifacts/first-contact-map.png', fullPage: true });
   const complete = (await snapshot(page)).state;
-  for (let i = 0; i < 3; i++) await page.keyboard.press('Space');
+  // Repeating the prompt stays at the map. Space now starts Space Blocks.
+  for (let i = 0; i < 3; i++) await page.keyboard.press('h');
   expect((await snapshot(page)).state).toEqual(complete);
   await page.reload();
   await page.locator('#begin-quiet').click();

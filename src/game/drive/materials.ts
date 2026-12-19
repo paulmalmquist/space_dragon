@@ -1,3 +1,5 @@
+import { RawTexture } from '@babylonjs/core/Materials/Textures/rawTexture';
+import { clearCoatMap } from './rain';
 import type { Scene } from '@babylonjs/core/scene';
 import { Color3 } from '@babylonjs/core/Maths/math';
 import { PBRMaterial } from '@babylonjs/core/Materials/PBR/pbrMaterial';
@@ -54,14 +56,27 @@ export function createDriveMaterials(scene: Scene) {
   }
 
   // Ground sources cover approximately 2.0–2.5 metres per tile (see provenance).
-  const asphalt = scanned('asphalt', 'asphalt', 4 / 2.08, 0.79, '#bccee4');
+  const asphalt = scanned('asphalt', 'asphalt', 4 / 2.08, 0.8, '#bfc7c8');
+  // Keep the normal and gravel maps. Modulate only the water layer, at a
+  // different spatial frequency so highlights do not repeat every two metres.
+  const glaze=RawTexture.CreateRGBATexture(clearCoatMap(256),256,256,scene,true,false,Texture.TRILINEAR_SAMPLINGMODE);
+  glaze.name='Drive · rain film';
+  glaze.wrapU=glaze.wrapV=Texture.WRAP_ADDRESSMODE;
+  glaze.uScale=4/21;glaze.vScale=4/32;
+  glaze.anisotropicFilteringLevel=4;
+  textures.set('rain-film',glaze);
   asphalt.clearCoat.isEnabled = true;
-  asphalt.clearCoat.intensity = 0.16;
-  asphalt.clearCoat.roughness = 0.26;
-  const wet = scanned('wet-asphalt', 'asphalt', 4 / 2.08, 0.35, '#9ebad8');
+  asphalt.clearCoat.indexOfRefraction=1.333;
+  asphalt.clearCoat.texture=glaze;
+  asphalt.clearCoat.useRoughnessFromMainTexture=true;
+  asphalt.clearCoat.intensity=.93;
+  asphalt.clearCoat.roughness=.42;
+  const wet = scanned('wet-asphalt', 'asphalt', 4 / 2.08, .19, '#728189');
   wet.clearCoat.isEnabled = true;
-  wet.clearCoat.intensity = 0.65;
-  wet.clearCoat.roughness = 0.14;
+  wet.clearCoat.indexOfRefraction=1.333;
+  wet.clearCoat.intensity = 1;
+  wet.clearCoat.roughness = .093;
+  wet.environmentIntensity=1.14;
   const concrete = scanned('concrete', 'concrete', 2, 0.92, '#f3f0e6');
   const curb = scanned('curb', 'concrete', 1, 0.88, '#ffffff');
   const grass = scanned('grass', 'grass', 4 / 2.51, 1, '#aae599');
@@ -123,8 +138,8 @@ export function createDriveSky(scene: Scene) {
   scene.environmentIntensity = 0.6;
   scene.imageProcessingConfiguration.toneMappingEnabled = true;
   scene.imageProcessingConfiguration.toneMappingType = ImageProcessingConfiguration.TONEMAPPING_ACES;
-  scene.imageProcessingConfiguration.exposure = 2;
-  scene.imageProcessingConfiguration.contrast = 1.13;
+  scene.imageProcessingConfiguration.exposure = 1.82;
+  scene.imageProcessingConfiguration.contrast = 1.09;
   const sky = MeshBuilder.CreateBox('drive.photographic-sky', { size: 800 }, scene);
   sky.infiniteDistance = true;
   sky.isPickable = false;

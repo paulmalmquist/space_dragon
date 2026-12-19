@@ -33,7 +33,7 @@ export function storyContent(state: GameState) {
       prompt: 'Lyla saved the dragon design. Bring it back to the computer, or press Space to go together.', action: 'Link at home', icon: '⌁' };
     case 'map': return { chapter: '07 / A DIFFERENT KIND OF MAP', location: 'HOME · PLANNING STATION', title: 'That’s our town.',
       caption: 'The closest signal is at a fictional preschool. Space Blocks is the next adventure. First Contact is complete.',
-      prompt: 'That is our town! The nearest signal is at the preschool. The family will go together. You reached the end of First Contact. We will explore Space Blocks next.', action: 'Hear our next adventure', icon: '⌖' };
+      prompt: 'That is our town! The nearest signal is at the preschool. Press Space to join Luna and Lyla for Space Blocks.', action: 'Play Space Blocks', icon: '⌖' };
   }
 }
 

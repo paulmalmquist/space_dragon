@@ -21,12 +21,21 @@ namespace SpaceDragon.FirstContact
         public bool benchmarkMode;
         public string benchmarkShot;
         public string houseView;
+        public bool houseWalk;
+        public int houseLevel;
+        public string houseRoom;
         public bool podOpened;
         public int podRewardCount;
         public bool nearPod;
         public bool nearDesk;
         public bool scanStored;
         public bool mapOnline;
+        public string missionStage;
+        public string missionCheckpoint;
+        public string componentId;
+        public string[] unlockedMoves;
+        public int fittedShapes, robotSparks, installCount, sosNotesRestored;
+        public bool carryingAssembly, builderBugsUnlocked, blocksOpen, teamMovesUnlocked, gnomeBadge;
         public int scanPanel;
         public bool moving;
         public bool controlsReady;
@@ -42,8 +51,8 @@ namespace SpaceDragon.FirstContact
         public ContactMetricsSnapshot performance;
     }
 
-    /// <summary>A bounded local Unity candidate; no campaign, network, learning data or Babylon save access.</summary>
-    public sealed class FirstContactExperience : MonoBehaviour
+    /// <summary>Local Unity opening and proposed first retrieval. No network or Babylon save access.</summary>
+    public sealed partial class FirstContactExperience : MonoBehaviour
     {
 #if UNITY_WEBGL && !UNITY_EDITOR
         [DllImport("__Internal")] private static extern void SDPublishSnapshot(string json);
@@ -136,6 +145,7 @@ namespace SpaceDragon.FirstContact
             {
                 home = ContactHome.Install(transform, gameplayCamera);
                 home?.SetMapActive(progress.MapOnline);
+                if (home != null) ReadPlan();
                 player.enabled = false;
                 player.transform.SetPositionAndRotation(new Vector3(-4, .1f, 0), Quaternion.Euler(0, 90, 0));
                 player.enabled = true;
@@ -159,6 +169,7 @@ namespace SpaceDragon.FirstContact
                 // Continue never replays the crash or reissues a reward.
                 progress.SkipReveal();
                 movement.FaceObjective(progress.ScanStored ? new Vector3(-4, 0, 0) : podRoot.position);
+                RestoreMission();
                 FinishHandoff();
             }
             else PrepareReveal();
@@ -260,6 +271,7 @@ namespace SpaceDragon.FirstContact
             if (reflectionReady) metrics.Record();
             float seconds = Mathf.Min(Time.unscaledDeltaTime, 0.05f);
             var input = ReadControls(seconds);
+            if (walk != null) { TickWalk(input, seconds); return; }
             if (input.metrics) showMetrics = !showMetrics;
             if (input.toggleSound && sound != null && !benchmarkMode) ToggleSound();
             if (tour.Active)
@@ -282,7 +294,8 @@ namespace SpaceDragon.FirstContact
             }
             if (progress.Phase == ContactPhase.Reveal)
             {
-                if (input.interact) SkipReveal();
+                if (input.recenter && planData != null) BeginWalk();
+                else if (input.interact) SkipReveal();
                 else
                 {
                     progress.AdvanceReveal(seconds);
@@ -310,7 +323,10 @@ namespace SpaceDragon.FirstContact
                     movement.FaceObjective(new Vector3(-4, 0, 0));
                     turningHome = false;
                 }
-                if (InScanner)
+                if (unstick > 0) TickCubby(input, seconds);
+                else if (MissionAvailable && progress.Stage == BlocksStage.Scan) TickLift(input, seconds);
+                else if (board != null) TickBoard(input, seconds);
+                else if (InScanner)
                 {
                     scanTime += seconds;
                     bool pointed = Mathf.Abs(input.movement.x) > .45f;
@@ -331,13 +347,19 @@ namespace SpaceDragon.FirstContact
                 }
                 else if (!turningHome)
                 {
-                    if (input.recenter) movement.Recenter();
+                    if (input.recenter && MissionAvailable && !progress.BuilderBugsUnlocked) movement.FaceObjective(MissionTarget);
+                    else if (input.recenter) movement.Recenter();
                     movement.Tick(input.movement, input.look, seconds);
                     if (input.interact) TryInteract();
                 }
             }
+            if (MissionAvailable && progress.Phase == ContactPhase.Play && progress.Stage != BlocksStage.Map && unstick == 0)
+            {
+                missionAge += seconds;
+                home.TickMission(progress, player.transform, podRoot.position, seconds, reducedMotion);
+            }
             pod.Tick(seconds);
-            sound?.Tick(player.transform.position, movement.Moving, NearPod(), seconds);
+            sound?.Tick(player.transform.position, movement.Moving, NearPod(), seconds, progress.InClassroom);
             projection?.Tick(seconds, progress.PodOpened, reducedMotion);
             if (showMetrics && Time.unscaledTime >= nextMetricUpdate)
             {
@@ -449,6 +471,7 @@ namespace SpaceDragon.FirstContact
         public void TryInteract()
         {
             if (!initialized || benchmarkMode || nativeBenchmarkRun || progress.Paused || progress.Phase != ContactPhase.Play) return;
+            if (MissionAvailable) { TryMission(); return; }
             if (progress.ScanStored)
             {
                 if (progress.TryLinkMap(NearDesk))
@@ -537,7 +560,7 @@ namespace SpaceDragon.FirstContact
         public void SetPaused(bool value)
         {
             if (!initialized || progress.Paused == value) return;
-            if (!value) CloseTour();
+            if (!value) { EndWalk(false); CloseTour(); }
             progress.SetPaused(value);
             metrics.SetPaused(value);
             sound?.SetPaused(value || benchmarkMode || nativeBenchmarkRun);
@@ -552,10 +575,12 @@ namespace SpaceDragon.FirstContact
         private void EnableBenchmarkMode(bool enabled)
         {
             if (!initialized) return;
+            EndWalk(false);
             CloseTour();
             EndLaunch();
             benchmarkMode = enabled;
             projection?.SetBenchmarkMode(enabled);
+            if (MissionAvailable) home.ShowMission(progress, !enabled, true);
             sound?.SetPaused(enabled || progress.Paused || nativeBenchmarkRun);
             if (playerPose != null) playerPose.enabled = !enabled && !progress.Paused;
             benchmarkShot = "";
@@ -602,8 +627,13 @@ namespace SpaceDragon.FirstContact
             if (!initialized || nativeBenchmarkRun || benchmarkMode || (progress.Phase == ContactPhase.Reveal && !progress.PodOpened)) return;
             var checkpoint = progress.CreateCheckpoint();
             Vector3 location = player.transform.position;
-            checkpoint.hasPosition = true;
-            checkpoint.playerX = location.x; checkpoint.playerY = location.y; checkpoint.playerZ = location.z;
+            // School sets live outside the original house's safe position envelope.
+            // Reconstruct their spawn from the stage instead of storing world coordinates.
+            if (!progress.AtSchool)
+            {
+                checkpoint.hasPosition = true;
+                checkpoint.playerX = location.x; checkpoint.playerY = location.y; checkpoint.playerZ = location.z;
+            }
             storage.Save(checkpoint);
         }
 
@@ -616,9 +646,16 @@ namespace SpaceDragon.FirstContact
                 reflectionCaptureRequests = reflectionCaptureRequests, reflectionCaptureMs = reflectionCaptureMs,
                 phase = progress.Phase.ToString(), paused = progress.Paused, benchmarkMode = benchmarkMode, benchmarkShot = benchmarkShot,
                 scanStored = progress.ScanStored, mapOnline = progress.MapOnline, nearDesk = NearDesk, scanPanel = panel,
+                missionStage = progress.MapOnline ? progress.Stage.ToString() : "", missionCheckpoint = progress.MissionCheckpoint,
+                componentId = progress.ComponentId, unlockedMoves = progress.UnlockedMoves,
+                fittedShapes = progress.FittedShapes, robotSparks = progress.Sparks, blocksOpen = board != null,
+                carryingAssembly = progress.CarryingAssembly, builderBugsUnlocked = progress.BuilderBugsUnlocked,
+                teamMovesUnlocked = progress.TeamMovesUnlocked, gnomeBadge = progress.GnomeBadge,
+                installCount = progress.InstallCount, sosNotesRestored = progress.SosNotesRestored,
                 podOpened = progress.PodOpened, podRewardCount = progress.PodRewardCount, nearPod = NearPod(), moving = movement.Moving,
                 controlsReady = progress.Phase == ContactPhase.Play && !progress.Paused && !benchmarkMode && !suppressInputUntilNeutral && !turningHome,
                 houseView = tour.Active ? tour.Current.Id : "",
+                houseWalk = walk != null, houseLevel = walk?.Level ?? -1, houseRoom = walk?.Room ?? "",
                 cinematicFraction = progress.RevealFraction,
                 playerPosition = player.transform.position, cameraPosition = gameplayCamera.transform.position, cameraEuler = gameplayCamera.transform.eulerAngles,
                 lidPresentation = pod.Mode, checkpointStatus = nativeBenchmarkRun ? "Persistence disabled for explicit native benchmark." : storage.Notice,
@@ -642,8 +679,10 @@ namespace SpaceDragon.FirstContact
         private void OnApplicationQuit() => SaveCheckpoint();
         private void OnDestroy()
         {
+            EndWalk(false);
             CloseTour();
             EndLaunch();
+            blockPanel?.Dispose();
             sound?.Dispose();
             projection?.Dispose();
             metrics?.Dispose();
@@ -679,6 +718,7 @@ namespace SpaceDragon.FirstContact
                 captionStyle = new GUIStyle(GUI.skin.label) { fontSize = 13, alignment = TextAnchor.MiddleLeft };
                 captionStyle.normal.textColor = new Color(.61f, .92f, 1f);
             }
+            if (walk != null) { DrawWalk(); return; }
             float width = Mathf.Min(470, Screen.width - 32);
             if (tour.Active)
             {
@@ -693,7 +733,21 @@ namespace SpaceDragon.FirstContact
                 if (GUI.Button(new Rect(39 + size * 2, top + 54, size, 29), "Exit   /   Esc")) CloseTour();
                 return;
             }
-            float height = progress.Paused ? 266 : InScanner ? 148 : 110;
+            if (planData != null && !progress.Paused && board == null &&
+                (progress.Phase == ContactPhase.Reveal || progress.Stage == BlocksStage.Install || progress.BuilderBugsUnlocked))
+            {
+                float top = Screen.width < 440 ? 52 : 16;
+                if (GUI.Button(new Rect(16, top, 191, 31),
+                    progress.Phase == ContactPhase.Reveal ? "Walk through home   /   R" : "Walk through home"))
+                { BeginWalk(); return; }
+            }
+            if (MissionAvailable && !progress.Paused && progress.Phase == ContactPhase.Play)
+            {
+                DrawMission(width);
+                DrawSessionControls();
+                return;
+            }
+            float height = progress.Paused ? (MissionAvailable ? 348 : 292) : InScanner ? 148 : 110;
             height += showMetrics ? 52 : 0;
             float y = Mathf.Max(10, Screen.height - height - 18);
             Color prior = GUI.color;
@@ -708,8 +762,10 @@ namespace SpaceDragon.FirstContact
             if (progress.Paused)
             {
                 if (GUILayout.Button("Resume   /   Esc")) SetPaused(false);
+                if (planData != null && GUILayout.Button("Walk through home   /   Two levels")) BeginWalk();
                 if (home != null && GUILayout.Button("House tour   /   R or right stick press")) OpenTour();
-                if (GUILayout.Button("Replay arrival")) { SetPaused(false); ReplayReveal(); }
+                if (MissionAvailable) DrawMissionPause();
+                if (!progress.AtSchool && board == null && GUILayout.Button("Replay arrival")) { SetPaused(false); ReplayReveal(); }
                 reducedMotion = GUILayout.Toggle(reducedMotion, "Less motion");
                 movement.ReducedMotion = reducedMotion;
                 showMetrics = GUILayout.Toggle(showMetrics, "Frame measurements");
@@ -736,6 +792,11 @@ namespace SpaceDragon.FirstContact
                 : "WASD or left stick to walk     R to face forward", captionStyle);
             if (showMetrics) GUILayout.Label(metricLabel);
             GUILayout.EndArea();
+            DrawSessionControls();
+        }
+
+        private void DrawSessionControls()
+        {
             if (GUI.Button(new Rect(Screen.width - 215, 16, 105, 30), sound.Enabled ? "M   Sound on" : "M   Sound off"))
                 ToggleSound();
             if (GUI.Button(new Rect(Screen.width - 102, 16, 86, 30), progress.Paused ? "Resume" : "Pause")) SetPaused(!progress.Paused);

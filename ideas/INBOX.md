@@ -434,6 +434,30 @@ Owner follow-up in Space Dragon chat after reviewing Relay Run and the proposed 
 
 **SD-001 · CONFIRMED planning request.** Maintain the [order of operations](../ORDER_OF_OPERATIONS.md) as ideas and playtest evidence arrive. The first goal is a connected recovery, installation and return to a changed save. Individual mission pitches, writing prompts and performance targets remain proposals. The request covers documentation only.
 
+### Bringing the part home
+
+December 18, 2026 · Paul · SD-106
+
+> Ok continue
+>
+> Can you search good drive for my houses floor plan
+>
+> [Private address withheld]
+>
+> Use that as reference for our house in the game
+
+**CONFIRMED · in-progress.** Use the owner-supplied house reference. Continue the first component trip. The script, furniture and staging choices remain proposals. The private appraisal stays outside the repository. [Model and mission](../docs/reports/2026-12-18-space-blocks.md) · [Ledger](../docs/project/IDEA_LEDGER.md).
+
+### Driving after the house
+
+December 18, 2026 · Paul · SD-107
+
+> After that get started on the driving area and continue refining that experience and environment visuals
+
+> I want you to be vigilant on things that cause a lack of immersion and creative on how to solve these issues by enriching the environment with detail that makes you feel like you’re in a real place
+
+**CONFIRMED · in-progress.** Apply the [immersion review](../REVIEW_ENVIRONMENTS.md#what-breaks-the-illusion) to each environment. Follow the reference drive from the court to the main road. Check the cabin and chase cameras, route guidance and pavement after rain. Keep the invented section identified and driving progress separate. [Drive review](../docs/reports/2026-12-18-town-drive.md) · [Environment list](../ASSET_CHECKLIST.md).
+
 ### Four parallel tracks for the first minute
 
 December 18, 2026 · Space Dragon chat

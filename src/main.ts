@@ -1,4 +1,6 @@
 import './style.css';
+import { createHomeWalk } from './ui/home-walk';
+import { createAssemblyUI } from './ui/assembly-ui';
 import { connectHouseTour } from './ui/house-tour';
 import { suitArt } from './game/contact-illustrations';
 import { contactMap } from './game/contact-map';
@@ -60,6 +62,8 @@ document.querySelector<HTMLDivElement>('#app')!.innerHTML = `
       </div>
       <div id="crew-strip" class="crew-strip" aria-label="Family suit collection"></div>
       <div id="walk-hint" hidden><button id="walk-forward" class="walk-forward" aria-label="Hold to walk forward"><span aria-hidden="true">↑</span> <b>Hold to walk</b></button><span class="walk-keys">W / ↑ &nbsp; · &nbsp; Left stick</span></div>
+      <div id="block-puzzle" hidden></div>
+      <button type="button" class="quiet" id="sister-switch" aria-label="Swap the lead sister" hidden></button>
       <div class="action-bar">
         <button class="round-tool" id="repeat" aria-label="Repeat spoken prompt (H)">♫<small>H · Repeat</small></button>
         <button class="primary" id="action"><span id="action-icon" aria-hidden="true">▶</span><span id="action-text"></span><kbd>SPACE / ENTER</kbd></button>
@@ -72,8 +76,9 @@ document.querySelector<HTMLDivElement>('#app')!.innerHTML = `
         <button class="primary" id="begin-sound"><svg width="14" height="16" viewBox="0 0 14 16" aria-hidden="true"><path fill="currentColor" d="M1 0l13 8-13 8z"/></svg><span id="begin-label">Start with sound</span><kbd aria-hidden="true">Space</kbd></button>
         <button class="quiet" id="begin-quiet">Play quietly</button>
         <button class="quiet" id="begin-explore">Walk around <small>Practice · Enter</small></button>
+        <button class="quiet" id="begin-house">Explore home <small>Two floors</small></button>
       </div></div>
-      <div id="pause-screen" class="screen-overlay" hidden><div class="welcome"><span class="welcome-symbol">Ⅱ</span><h2>We’ll wait for you.</h2><p>Everything stays right here.</p><button class="primary" id="resume">▶ Continue together</button></div></div>
+      <div id="pause-screen" class="screen-overlay" hidden><div class="welcome"><span class="welcome-symbol">Ⅱ</span><h2>We’ll wait for you.</h2><p>Everything stays right here.</p><button class="primary" id="resume">▶ Continue together</button><div id="block-support" hidden><button class="quiet" id="block-assist">Help with one block</button><button class="quiet" id="block-skip">Skip one block</button></div></div></div>
       <p id="render-error" class="render-error" role="alert" hidden></p>
     </section>
     <div class="below-scene"><div><p id="save-status" role="status"></p><p id="narrator-status" role="status"></p><p id="controller-status" role="status"></p></div>
@@ -111,7 +116,7 @@ let navigationStatus: NavigationStatus | undefined;
 let announcedSparks = -1;
 let controllerMovement = { forward: 0, right: 0 };
 let controllerPointed = 0;
-const welcomeActions = ['begin-sound', 'begin-quiet', 'begin-explore'];
+const welcomeActions = ['begin-sound', 'begin-quiet', 'begin-explore', 'begin-house'];
 let menuChoice = 2; // Retain the one-press shortcut to practice until a direction is picked.
 function pointWelcome(direction: number) {
   if (direction && !controllerPointed) {
@@ -160,10 +165,20 @@ motion.checked = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 function setMotion() { document.body.classList.toggle('less-motion', motion.checked); view?.setReducedMotion(motion.checked); }
 motion.addEventListener('change', setMotion);
 setMotion();
+const home = createHomeWalk(view, () => motion.checked);
+const assembly = createAssemblyUI(view, home, mission => {
+  state = { ...state, mission };
+  if (canSave) $('save-status').textContent = saveCheckpoint(state);
+  render(true, true);
+}, say, () => motion.checked, () => setPaused(false));
+$('begin-house').hidden = !view;
+$('begin-house').onclick = () => home.open(false, () => $('begin-house').focus({preventScroll:true}));
+$('town-map').onclick = () => { if (state.phase === 'map' && !state.mission) action(); };
 
 function say(prompt: string) { currentPrompt = prompt; $('spoken-caption').textContent = prompt; if (navigationMode) $('nav-message').textContent = prompt; narrator.say(prompt); }
 function soundButton() {
   view?.setSoundEnabled(narrator.isEnabled());
+  assembly.sound(narrator.isEnabled());
   $('sound-state').textContent = narrator.isEnabled() ? 'Sound on' : 'Sound off';
   $('sound').setAttribute('aria-label', `Turn narrator sound ${narrator.isEnabled() ? 'off' : 'on'}`);
 }
@@ -220,7 +235,10 @@ function render(announce = true, fromAction = false) {
   if (state.hintLevel === 3 && state.phase === 'scan') selectedTarget = 1;
   document.querySelectorAll<HTMLButtonElement>('[data-target]').forEach(button => button.setAttribute('aria-pressed', String(Number(button.dataset.target) === selectedTarget)));
   view?.setStoryState(state, selectedTarget, fromAction);
-  const prompt = hintPrompt(state);
+  const mission = started && state.phase === 'map' && state.mission;
+  if (!mission) assembly.clear();
+  const prompt = mission ? assembly.show(mission,!fromAction) : hintPrompt(state);
+  if (home.active()) return;
   if (announce && started && !paused) say(prompt);
   else { currentPrompt = prompt; $('spoken-caption').textContent = prompt; }
   scheduleHint();
@@ -244,14 +262,16 @@ function action() {
     if (result) { explorationState = copyExplorationState(result.state); say(result.notice); persistExploration(); }
     return;
   }
-  if (state.phase === 'map') { say(storyContent(state).prompt); return; }
+  if (state.phase === 'map') { assembly.act(); return; }
   if (state.phase === 'scan' && selectedTarget !== 1 && state.hintLevel < 3) {
     say('That panel is resting. Look for the shimmering diamond. Use the arrows to point, then press Space or Enter. We can help with F1.'); scheduleHint(); return;
   }
   apply(nextAction(state));
 }
 function setPaused(value: boolean) {
+  if (home.active()) { home.release(); return; }
   if (!started) return;
+  assembly.pause(value, narrator.isEnabled());
   clearMovement();
   paused = value; $('pause-screen').hidden = !paused; document.body.dataset.paused = String(paused);
   clearTimeout(hintTimer); view?.setPaused(paused); narrator.stop();
@@ -263,6 +283,7 @@ function begin(withSound: boolean) {
   navigationMode = false;
   document.body.classList.add('playing');
   paused = false;
+  assembly.pause(false, withSound);
   $('pause-screen').hidden = true;
   view?.setNavigationEnabled(false);
   view?.setPaused(false);
@@ -347,6 +368,7 @@ function renderNavigationHud() {
   }
 }
 function beginExploration() {
+  assembly.clear(); assembly.pause(true, false);
   clearMovement();
   document.body.classList.add('playing');
   $('walk-hint').hidden = true;
@@ -382,7 +404,7 @@ $('begin-sound').addEventListener('click', () => begin(true));
 $('begin-quiet').addEventListener('click', () => begin(false));
 $('action').addEventListener('click', event => { if (event.detail < 2) action(); });
 $('repeat').addEventListener('click', repeatPrompt);
-$('help').addEventListener('click', () => { if (started && !paused) { if (navigationMode) say('Walk through the wide doorway to the backyard. The computer, glowing pod, and practice module work when you stand close: press Space or Enter. Outside, Space jumps and a second press hops higher. Step onto the trampoline for a big bounce. Hold Shift in the air to swing from a glowing ring; gold rings set you down on a roof. You cannot fail: the suit always brings you back.'); else apply({ type: 'help', from: state.phase }); (navigationMode ? $('game') : $('action')).focus({ preventScroll: true }); } });
+$('help').addEventListener('click', () => { if (started && !paused) { if (navigationMode) say('Walk through the wide doorway to the backyard. The computer, glowing pod, and practice module work when you stand close: press Space or Enter. Outside, Space jumps and a second press hops higher. Step onto the trampoline for a big bounce. Hold Shift in the air to swing from a glowing ring; gold rings set you down on a roof. You cannot fail: the suit always brings you back.'); else if (state.mission) assembly.help(); else apply({ type: 'help', from: state.phase }); (navigationMode ? $('game') : $('action')).focus({ preventScroll: true }); } });
 $('pause').addEventListener('click', () => setPaused(true));
 $('resume').addEventListener('click', () => setPaused(false));
 $('sound').addEventListener('click', () => { narrator.setEnabled(!narrator.isEnabled()); soundButton(); if (started && !paused) { if (narrator.isEnabled()) say(currentPrompt); $('action').focus({ preventScroll: true }); } });
@@ -405,6 +427,7 @@ document.querySelectorAll<HTMLButtonElement>('[data-target]').forEach(button => 
   if (paused || state.phase !== 'scan') return; selectedTarget = Number(button.dataset.target); render(false); $('action').focus({ preventScroll: true });
 }));
 document.addEventListener('keydown', event => {
+  if (home.active()) { home.key(event); return; }
   const target = event.target as HTMLElement;
   if (event.altKey || event.ctrlKey || event.metaKey || target.closest('input,textarea,select,[contenteditable="true"],dialog[open]')) return;
   if (event.repeat) {
@@ -415,6 +438,10 @@ document.addEventListener('keydown', event => {
   if (paused) { if ([' ', 'Enter'].includes(event.key)) { event.preventDefault(); setPaused(false); } return; }
   if (event.key === 'h' || event.key === 'H') { event.preventDefault(); repeatPrompt(); return; }
   if (event.key === 'F1' || event.key === '?') { event.preventDefault(); if (started) $('help').click(); return; }
+  if (started && !navigationMode && state.mission) {
+    if (event.key.startsWith('Arrow')) { event.preventDefault(); assembly.point(['ArrowLeft','ArrowUp'].includes(event.key) ? -1 : 1); return; }
+    if (event.key.toLowerCase()==='l' && !['sort','complete'].includes(state.mission.stage)) { event.preventDefault(); action(); return; }
+  }
   if (started && !navigationMode && isWalkLeg(state.phase)) {
     const key = event.key.toLowerCase();
     if (['w','s','a','d','arrowup','arrowdown','arrowleft','arrowright'].includes(key)) {
@@ -457,6 +484,7 @@ document.addEventListener('keydown', event => {
   }
 });
 document.addEventListener('keyup', event => {
+  if (home.active()) { home.up(event.key.toLowerCase()); return; }
   const key = event.key.toLowerCase();
   if (key === ' ' && jumpHeld) { jumpHeld = false; syncMovement(); }
   if (key === 'shift' && powerHeld) { powerHeld = false; syncMovement(); }
@@ -466,6 +494,7 @@ document.addEventListener('visibilitychange', () => { if (document.hidden) setPa
 window.addEventListener('blur', () => setPaused(true));
 controller = createControllerInput({
   onAdvance: () => {
+    if (home.active()) { home.act(); return; }
     if (!started) { $(welcomeActions[menuChoice]).click(); controllerPressUsed = true; }
     // In the practice space the primary button uses a nearby object, otherwise it jumps while held.
     else if (navigationMode) { controllerPressUsed = Boolean(view?.navigationTarget()); if (controllerPressUsed) action(); else view?.pressNavigationJump(); }
@@ -473,6 +502,7 @@ controller = createControllerInput({
   },
   onCamera: (input, dt) => {
     if (paused || document.querySelector('dialog[open]')) return;
+    if (home.active()) { home.stick(input.panX,input.panY); return; }
     if (!started) {
       const axis = Math.abs(input.panX) > Math.abs(input.panY) ? input.panX : input.panY;
       pointWelcome(Math.abs(axis) > .4 ? Math.sign(axis) : 0);
@@ -490,19 +520,20 @@ controller = createControllerInput({
       controllerMovement = { forward: -input.panY, right: input.panX }; syncMovement();
       view?.rotateNavigationCamera(input.lookX * 1.8 * dt, input.lookY * 1.25 * dt); return;
     }
-    if (state.phase === 'scan') {
+    if (state.phase === 'scan' || state.mission) {
       const point = Math.abs(input.panX) >= Math.abs(input.panY) ? input.panX : input.panY;
       const direction = Math.abs(point) > .25 ? Math.sign(point) : 0;
       if (direction && direction !== controllerPointed) {
-        selectedTarget = (selectedTarget + (direction < 0 ? 2 : 1)) % 3; render(false);
+        if (state.mission) assembly.point(direction);
+        else { selectedTarget = (selectedTarget + (direction < 0 ? 2 : 1)) % 3; render(false); }
       }
       controllerPointed = direction;
-      view?.controlCamera({ ...input, panX: 0, panY: 0 }, dt);
+      if (!state.mission) view?.controlCamera({ ...input, panX: 0, panY: 0 }, dt);
     } else { controllerPointed = 0; view?.controlCamera(input, dt); }
   },
   onStatus: connection => {
     controllerConnection = connection; renderControllerStatus();
-    if (connection.status !== 'connected') { controllerMovement = { forward: 0, right: 0 }; controllerJump = controllerPower = false; syncMovement(); }
+    if (connection.status !== 'connected') { home.release(); controllerMovement = { forward: 0, right: 0 }; controllerJump = controllerPower = false; syncMovement(); }
   },
   isActive: () => !paused && !document.querySelector('dialog[open]'),
 });
@@ -518,4 +549,4 @@ if (import.meta.env.DEV) {
     clearMovement(); clearTimeout(hintTimer); narrator.stop(); view?.setPaused(true);
   }, () => { clearMovement(); view?.setPaused(paused); if (started && !paused) (navigationMode ? $('game') : $('action')).focus({ preventScroll: true }); scheduleHint(); }));
 }
-window.addEventListener('pagehide', event => { clearMovement(); if (!event.persisted) { clearTimeout(hintTimer); disposeVisualControls(); controller?.dispose(); narrator.dispose(); view?.dispose(); } });
+window.addEventListener('pagehide', event => { clearMovement(); if (!event.persisted) { clearTimeout(hintTimer); disposeVisualControls(); controller?.dispose(); home.dispose(); assembly.dispose(); narrator.dispose(); view?.dispose(); } });

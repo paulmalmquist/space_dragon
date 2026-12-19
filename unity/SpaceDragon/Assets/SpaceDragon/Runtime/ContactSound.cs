@@ -7,7 +7,7 @@ namespace SpaceDragon.FirstContact
     /// Gameplay owns all timing and rewards. The score never gates a transition.</summary>
     internal sealed class ContactSound : IDisposable
     {
-        enum Sound { Room, Yard, Signal, Impact, Near, Open, Scan, Floor, Grass, Count }
+        enum Sound { Room, Yard, Signal, Impact, Near, Open, Scan, Floor, Grass, Block, FirstNote, Count }
         const float Master = .48f;
         const float StepMetres = 2.275f * .7333f / 2; // Half of the opening run clip.
         readonly GameObject host;
@@ -83,11 +83,21 @@ namespace SpaceDragon.FirstContact
         public void Open() => Play(Sound.Open);
         public void Scan() => Play(Sound.Scan);
 
-        public void Tick(Vector3 feet, bool moving, bool nearPod, float seconds)
+        public void FirstNote() => Play(Sound.FirstNote);
+
+        public void Block(int shape)
+        {
+            if (!Audible) return;
+            var voice = voices[(int)Sound.Block];
+            voice.pitch = shape == 0 ? 1 : shape == 1 ? 1.125f : shape == 2 ? 1.25f : 1.5f;
+            voice.Play();
+        }
+
+        public void Tick(Vector3 feet, bool moving, bool nearPod, float seconds, bool classroom = false)
         {
             bool entering = nearPod && !wasNear;
             wasNear = nearPod;
-            inside = feet.y < 2 && ContactHousePlan.Indoors(feet.x, feet.z);
+            inside = classroom || (feet.y < 2 && ContactHousePlan.Indoors(feet.x, feet.z));
             if (!Audible || !(seconds > 0)) return;
             float dt = Mathf.Min(.1f, seconds);
             float blend = 1f - Mathf.Exp(-dt / .17f);
@@ -109,7 +119,7 @@ namespace SpaceDragon.FirstContact
             stride -= StepMetres;
             if (voices[(int)Sound.Floor].isPlaying || voices[(int)Sound.Grass].isPlaying) return;
             left = !left;
-            bool paved = ContactHousePlan.Paved(feet.x, feet.z);
+            bool paved = classroom || ContactHousePlan.Paved(feet.x, feet.z);
             var step = voices[(int)(paved ? Sound.Floor : Sound.Grass)];
             step.pitch = left ? .96f : 1.04f;
             step.panStereo = left ? -.12f : .12f;
@@ -140,7 +150,7 @@ namespace SpaceDragon.FirstContact
         // Same provisional score as src/game/first-contact-score.ts.
         const int SampleRate = 22050;
         static int Frames(double seconds) => (int)Math.Floor(seconds * SampleRate + .5);
-        static readonly double[] Lengths = { 5, 8, 3.3, 2.1, 1.2, 3.7, 1.45, .22, .22 };
+        static readonly double[] Lengths = { 5, 8, 3.3, 2.1, 1.2, 3.7, 1.45, .22, .22, 1.65, 2.8 };
         static float[] Render(Sound name)
         {
             int count = Frames(Lengths[(int)name]);
@@ -252,6 +262,15 @@ namespace SpaceDragon.FirstContact
                     Note(.015, .3, .073, 294, 1174, .08, 2);
                     Glass(.105, 783.99, .104);
                     Glass(.24, 1174.66, .094);
+                    break;
+                case Sound.Block:
+                    Air(0, .04, .09, .16, .78, .01);
+                    Glass(.02, 523.25, .146);
+                    break;
+                case Sound.FirstNote:
+                    Air(0, .55, .12, .055, .62, .12);
+                    Glass(.38, 659.25, .24);
+                    Note(.42, 2.25, .086, 659.25, 659.25, .032, 2.1);
                     break;
                 case Sound.Floor:
                     Note(0, .12, .098, 190, 80, .002, 5);

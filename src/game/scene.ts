@@ -577,6 +577,7 @@ export function createFirstContact(canvas: HTMLCanvasElement) {
     ring.rotation.y = still ? 0 : elapsed * 0.35;
     const arrival = !navigationEnabled && !visualShot && state.phase === 'signal';
     const tour = isHouseView(visualShot);
+    block.setTourExterior(visualShot);
     const film = arrival && launchActive && !still && phaseTime < TOUCHDOWN+1.16 ? launchShot(phaseTime) : null;
     const shot = film && !walking ? film.shot : '';
     if (canvas.dataset.launch !== shot) canvas.dataset.launch = shot;
@@ -619,7 +620,12 @@ export function createFirstContact(canvas: HTMLCanvasElement) {
     canvas.dataset.visualReady = String(visualReadyFrames >= 3);
   });
   scene.onAfterRenderObservable.addOnce(() => { rendered = true; canvas.dataset.rendered = 'true'; });
-  engine.runRenderLoop(() => { if (!paused) scene.render(); });
+  let alternate: ((dt: number) => void) | null = null;
+  engine.runRenderLoop(() => {
+    if (paused) return;
+    if (alternate) alternate(Math.min(.08, engine.getDeltaTime() / 1000));
+    else scene.render();
+  });
   // The static shots use a vertical FOV. Widen the lens on a tall screen so
   // both people and the object they are looking at stay within the frame.
   function frameStory() {
@@ -637,6 +643,9 @@ export function createFirstContact(canvas: HTMLCanvasElement) {
   const resize = () => { quality.resize(); engine.resize(); frameStory(); performanceMonitor.reset(); };
   window.addEventListener('resize', resize);
   return {
+    engine,
+    drawBackdrop() { scene.render(); },
+    setRenderer(next: typeof alternate) { alternate = next; if(next) camera.detachControl(); else if (!navigationEnabled && !walking && !visualShot) camera.attachControl(canvas,true); },
     onStoryArrival(listener: (leg: WalkLeg) => void) { onArrival = listener; },
     setStoryState(value: GameState, target = 0, fromAction = false) {
       const changed = !storyInitialized || value.phase !== state.phase;

@@ -14,7 +14,7 @@ const front = HOUSES[0].minX;
 
 /** The filmed court gives us color and proportions. Both entrances line up
  * with the playable apertures, whose dimensions remain an estimate. */
-export function addHomeFrontage(scene: Scene, kit: Kit) {
+export function addHomeFrontage(scene: Scene, kit: Kit, roofKit: Kit = kit) {
   const wall = new FrontageForms(), paving = new FrontageForms();
   const lights = new FrontageForms();
   const finish = streetFinish(scene, 'limestone', .84);
@@ -35,7 +35,9 @@ export function addHomeFrontage(scene: Scene, kit: Kit) {
     for (let i = 0; i < 8; i++) box([front - .109, .25 + .319 * i, z], [.115, .298, .31], stucco);
   }
   addEntry(wall, lights);
-  addRoof(wall);
+  const roof = new FrontageForms();
+  addRoof(roof);
+  roof.submit(scene, roofKit, finish, 'home-upper');
   windowCase(wall, -1.79, 1.38);
   windowCase(wall, 2.62, .7);
   for (const z of [-.48, 1.88, 3.35, 8.3]) lantern(wall, lights, z);

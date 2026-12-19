@@ -14,6 +14,12 @@ namespace SpaceDragon.FirstContact
         // Additive v1 fields. Previously opened pods resume with the scan still available.
         public bool scanStored;
         public bool mapOnline;
+        // Zero defaults preserve existing First Contact v1 checkpoints.
+        public int blocksStage;
+        public int fittedShapes;
+        public int helpedShapes;
+        public int shapeHintLevels;
+        public bool blocksPutAway;
         public bool hasPosition;
         public float playerX;
         public float playerY;
@@ -21,7 +27,7 @@ namespace SpaceDragon.FirstContact
     }
 
     /// <summary>Authoritative candidate state. Presentation, input, storage and engine objects are absent.</summary>
-    public sealed class FirstContactProgress
+    public sealed partial class FirstContactProgress
     {
         public const float SignalAt = .83f;
         public const float CutToYardAt = 1.18f;
@@ -41,6 +47,7 @@ namespace SpaceDragon.FirstContact
             if (checkpoint == null || checkpoint.schemaVersion != 1) return false;
             if (checkpoint.podRewardCount != (checkpoint.podOpened ? 1 : 0)) return false;
             if ((checkpoint.scanStored && !checkpoint.podOpened) || (checkpoint.mapOnline && !checkpoint.scanStored)) return false;
+            if (!ValidBlocks(checkpoint)) return false;
             return !checkpoint.hasPosition ||
                 (Finite(checkpoint.playerX) && Finite(checkpoint.playerY) && Finite(checkpoint.playerZ) &&
                  Math.Abs(checkpoint.playerX) <= 30 && Math.Abs(checkpoint.playerZ) <= 30 &&
@@ -52,7 +59,13 @@ namespace SpaceDragon.FirstContact
         public static FirstContactProgress Restore(FirstContactCheckpoint checkpoint)
         {
             if (!IsValidCheckpoint(checkpoint)) throw new ArgumentException("Invalid candidate checkpoint.", nameof(checkpoint));
-            return new FirstContactProgress { PodOpened = checkpoint.podOpened, ScanStored = checkpoint.scanStored, MapOnline = checkpoint.mapOnline };
+            return new FirstContactProgress
+            {
+                PodOpened = checkpoint.podOpened, ScanStored = checkpoint.scanStored, MapOnline = checkpoint.mapOnline,
+                Stage = (BlocksStage)checkpoint.blocksStage, FittedShapes = checkpoint.fittedShapes,
+                HelpedShapes = checkpoint.helpedShapes, ShapeHintLevels = checkpoint.shapeHintLevels,
+                BlocksPutAway = checkpoint.blocksPutAway
+            };
         }
 
         public FirstContactCheckpoint CreateCheckpoint() => new FirstContactCheckpoint
@@ -60,7 +73,9 @@ namespace SpaceDragon.FirstContact
             podOpened = PodOpened,
             podRewardCount = PodRewardCount,
             scanStored = ScanStored,
-            mapOnline = MapOnline
+            mapOnline = MapOnline,
+            blocksStage = (int)Stage, fittedShapes = FittedShapes, helpedShapes = HelpedShapes,
+            shapeHintLevels = ShapeHintLevels, blocksPutAway = BlocksPutAway
         };
 
         public void SetPaused(bool paused) => Paused = paused;

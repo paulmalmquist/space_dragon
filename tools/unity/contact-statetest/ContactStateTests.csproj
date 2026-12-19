@@ -11,9 +11,14 @@
   </PropertyGroup>
   <ItemGroup>
     <Compile Include="$(SpaceDragonAssets)/Runtime/FirstContactProgress.cs" />
+    <Compile Include="$(SpaceDragonAssets)/Runtime/ContactBlocks.cs" />
+    <Compile Include="$(SpaceDragonAssets)/Tests/EditMode/ContactBlocksTests.cs" />
     <Compile Include="$(SpaceDragonAssets)/Runtime/FirstContactStorage.cs" />
     <Compile Include="$(SpaceDragonAssets)/Runtime/ContactFrameSampler.cs" />
     <Compile Include="$(SpaceDragonAssets)/Runtime/ContactHousePlan.cs" />
+    <Compile Include="$(SpaceDragonAssets)/Runtime/ContactPlan.cs" />
+    <Compile Include="$(SpaceDragonAssets)/Tests/EditMode/ContactPlanTests.cs" />
+    <None Include="$(SpaceDragonAssets)/Runtime/Resources/ContactPlan.json" Link="ContactPlan.json" CopyToOutputDirectory="PreserveNewest" />
     <Compile Include="$(SpaceDragonAssets)/Runtime/ContactHouseTour.cs" />
     <Compile Include="$(SpaceDragonAssets)/Tests/EditMode/ContactHousePlanTests.cs" />
     <Compile Include="$(SpaceDragonAssets)/Tests/EditMode/FirstContactProgressTests.cs" />

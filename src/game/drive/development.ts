@@ -1,3 +1,4 @@
+import { apronLength } from './frontage';
 import { Color3, Vector3 } from '@babylonjs/core/Maths/math';
 import { Mesh } from '@babylonjs/core/Meshes/mesh';
 import { VertexData } from '@babylonjs/core/Meshes/mesh.vertexData';
@@ -174,17 +175,31 @@ export function createRoadsideDevelopment(scene: Scene, palette: Palette) {
       if(site.side===-1)record.leftLots++;else record.rightLots++;
       if(simple){for(const x of [-width*.3,width*.3])window(site,x,2,-depth/2-.02,2,1.4);return;}
       const front=-depth/2;
-      box(site,0,.10,front-2,site.compact?20:27,.16,4.5,palette.grass);
+      box(site,0,-.025,front-2,site.compact?20:27,.113,4.5,palette.grass);
+      // Keep the 3D driveway above the lawn slab, including on the compact
+      // lots where its previous top was buried for the first four metres.
       const garageX=width*.27;
       box(site,garageX,1.55,front-.04,5.4,2.8,.16,[palette.white,palette.curb,walls[1]][Math.floor(random(site.seed+43)*3)]);
       for(let line=0;line<5;line++)box(site,garageX,.4+line*.47,front-.14,5.3,.035,.025,palette.pole,true);
       for(const x of [garageX-2.8,garageX+2.8])box(site,x,1.58,front-.15,.18,3.1,.22,palette.curb,true);
-      let driveLength=site.driveLength??19+random(site.seed+7)*4;
+      let driveLength=site.driveLength===undefined?19+random(site.seed+7)*4:apronLength(depth,site.driveLength);
       if(!site.authored)for(let along=1;along<=driveLength;along+=.5){
         const at=point(site,garageX,0,front-along),nearest=nearestRoutePoint(at.x,at.z);
         if(nearest.distance<halfRoad(ROUTE.sections[nearest.sectionIndex])+.3){driveLength=along;break;}
       }
       box(site,garageX,.04,front-driveLength/2,5.8,.07,driveLength,palette.concrete);
+      // The flare and joint tie the slab to the gutter, even on deep lots.
+      if(site.authored) {
+        const z=front-driveLength, x=garageX;
+        quad(site,[[x-3.32,.041,z],[x-2.85,.077,z+1.5],[x+2.85,.077,z+1.5],[x+3.32,.041,z]],palette.concrete,false,[0,0,2.2,.5]);
+        const walkX=-width*.285, length=garageX-2.88-walkX;
+        box(site,walkX+length/2,.075,front-2.47,length+.06,.105,1.22,palette.concrete,true);
+        for(const sign of [-1,1]){
+          box(site,walkX+1.82,.27,front-2.47+sign*.85,.075,.36,.075,palette.dark,true);
+          box(site,walkX+1.82,.47,front-2.47+sign*.85,.16,.07,.16,palette.curb,true);
+          box(site,walkX+1.82,.53,front-2.47+sign*.85,.21,.05,.21,palette.dark,true);
+        }
+      }
       for(let j=1;j<4;j++)box(site,garageX,.082,front-driveLength*j/4,5.7,.009,.025,palette.pole,true);
       box(site,-width*.29,.14,front-1.6,5.8,.23,3.2,palette.concrete);
       box(site,-width*.29,3.1,front-1.4,6.3,.23,3.6,roofMaterial);
@@ -209,11 +224,57 @@ export function createRoadsideDevelopment(scene: Scene, palette: Palette) {
       }
       if(random(site.seed+31)>.32){const p=point(site,-width*.02,0,front-2.4);plants.push({kind:'hedge',x:p.x,z:p.z,height:.70+random(site.seed+32)*.18,yaw:site.yaw,seed:site.seed+3000});}
       if(random(site.seed+33)>.88){const p=point(site,-width*.52,0,front-7);plants.push({kind:'palm',x:p.x,z:p.z,height:6.4,yaw:site.yaw,seed:site.seed+4000});}
+      if(site.authored&&Math.hypot(site.x,site.z)<165) {
+        // Break up the row with projecting garages, different roof heights,
+        // deep porches and shaded foundation planting on the facing lots.
+        const variant=Math.floor(random(site.seed+28)*3);
+        const upperX=variant===1?-width*.18:width*.15;
+        if(variant===1||variant===2){
+          const w=width*(variant===1?.55:.62),d=depth*.74;
+          box(site,upperX,height+1.64,.4,w,2.92,d,wall);
+          roof(site,upperX,.4,w+.9,d+.9,height+3.1,1.48);
+          for(const sign of [-1,1]){
+            window(site,upperX+sign*w*.24,height+1.92,.34-d/2,1.67,1.23,true);
+          }
+          box(site,upperX,height+2.91,.35-d/2,w+.06,.19,.26,palette.curb,true);
+        }
+        for(const sign of [-1,1]){
+          box(site,garageX+sign*2.92,1.61,front-.2,.35,3.12,.4,wall,true);
+          box(site,garageX+sign*2.92,2.09,front-.47,.24,.48,.18,palette.dark,true);
+          box(site,garageX+sign*2.92,2.11,front-.58,.15,.32,.09,palette.white,true);
+        }
+        roof(site,garageX,front+.05,6.72,2.42,3.22,.84);
+        for(let i=0;i<4;i++)box(site,garageX-1.94+i*1.28,2.49,front-.15,1.05,.33,.03,palette.glass,true);
+        const bedX=-width*.486;
+        box(site,bedX,.106,front-2.64,1.44,.17,4.88,mulch,true);
+        for(const shift of [-1.62,0,1.53]){
+          const garden=point(site,bedX,0,front-2.62+shift);
+          plants.push({kind:'hedge',x:garden.x,z:garden.z,height:.98+random(site.seed+shift)*.23,yaw:site.yaw+Math.PI/2,seed:site.seed+shift+310});
+        }
+      }
       // Side-lot fences stop behind the public sidewalk and keep its walking corridor open.
       if(random(site.seed+34)>.4){
-        const fenceX=-width/2-2.8,begin=front-Math.min(13,driveLength-3),end=depth/2+5,length=end-begin;
-        for(let z=begin;z<=end;z+=3.2)box(site,fenceX,.62,z,.14,1.24,.14,palette.curb,true);
-        for(const y of [.43,.94])box(site,fenceX,y,(begin+end)/2,.10,.12,length,palette.white,true);
+        const fenceX=-width/2-2.8,end=depth/2+5,original=front-Math.min(13,driveLength-3);
+        let begin=original;
+        // The corner lot faces the bulb, so measuring back from its driveway
+        // alone would run a rail diagonally across the stem's public walk.
+        if(site.authored){
+          const start=NEIGHBORHOOD.start,stem=ROUTE.sections[0];
+          const post=point(site,fenceX,0,begin),dx=post.x-start.x,dz=post.z-start.z;
+          const along=dx*Math.sin(start.yaw)+dz*Math.cos(start.yaw);
+          const across=dx*Math.cos(start.yaw)-dz*Math.sin(start.yaw);
+          const clearance=halfRoad(stem)+3.2+stem.sidewalkWidth+.55;
+          const outward=Math.sign(across)*Math.sin(site.yaw-start.yaw);
+          if(along>=0 && along<ROUTE.turns[0].approachS! && Math.abs(across)<clearance && outward>.1){
+            begin+=(clearance-Math.abs(across))/outward;
+          }
+        }
+        const length=end-begin;
+        if(length>.14){
+          const spacing=begin===original?3.2:length/Math.ceil(length/3.2);
+          for(let z=begin;z<=end+.0001;z+=spacing)box(site,fenceX,.62,z,.14,1.24,.14,palette.curb,true);
+          for(const y of [.43,.94])box(site,fenceX,y,(begin+end)/2,.10,.12,length,palette.white,true);
+        }
       }
       const serviceX=width/2+1.1;
       box(site,serviceX,.68,2.6,1.2,1.32,1.2,palette.pole,true);box(site,serviceX,1.36,2.6,1.25,.08,1.25,palette.dark,true);
@@ -232,6 +293,17 @@ export function createRoadsideDevelopment(scene: Scene, palette: Palette) {
       const mail=point(site,-width*.41,0,front-Math.min(17,driveLength-1));
       const mailbox:Site={x:mail.x,z:mail.z,yaw:site.yaw,seed:site.seed};
       box(mailbox,0,.65,0,.10,1.3,.10,palette.pole,true);box(mailbox,0,1.29,0,.35,.28,.43,palette.dark,true);
+      if(site.authored) {
+        // A raised flag, stone plinths, and an occasional post light give
+        // adjacent porches different silhouettes without copying house numbers.
+        if(random(site.seed+17)>.5)box(mailbox,0,.43,0,.32,.86,.34,wall,true);
+        box(mailbox,0,1.29,-.221,.296,.236,.031,random(site.seed+90)>.45?palette.teal:palette.metal,true);
+        box(mailbox,0,1.355,-.24,.096,.026,.026,palette.curb,true);
+        if(random(site.seed+36)>.52){
+          box(mailbox,.18,1.4,0,.022,.25,.022,palette.rearLight,true);
+          box(mailbox,.18,1.51,.047,.024,.074,.116,palette.rearLight,true);
+        }
+      }
       for(const x of [-width*.35,0,width*.35]){const p=point(site,x,0,front);obstacles.push({id:`home.${site.seed}.${x}`,x:p.x,z:p.z,radius:2.7});}
       if(random(site.seed+9)>.65){const car=point(site,garageX,0,front-4.5);parkedCars.push({id:`parked.development.${site.seed}`,x:car.x,z:car.z,yaw:site.yaw+Math.PI,kind:random(site.seed)>.65?'suv':'sedan',colorIndex:Math.floor(random(site.seed+11)*8),braking:false,direction:1,speed:0});}
     }

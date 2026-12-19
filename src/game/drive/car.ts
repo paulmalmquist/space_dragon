@@ -7,6 +7,7 @@ import { PBRMaterial } from '@babylonjs/core/Materials/PBR/pbrMaterial';
 import { DynamicTexture } from '@babylonjs/core/Materials/Textures/dynamicTexture';
 import { Texture } from '@babylonjs/core/Materials/Textures/texture';
 import type { Scene } from '@babylonjs/core/scene';
+import type { TurnGuide } from './route-guide';
 import { MINIVAN_DIMENSIONS } from './minivan-config';
 import { smoothDriveSteering } from './presentation';
 import '@babylonjs/core/Meshes/instancedMesh';
@@ -86,17 +87,23 @@ export function createDriveCar(scene: Scene) {
       }
     }
     mesh.material = mat; mesh.parent = parent; mesh.isPickable = false;
-    mesh.receiveShadows = true; allMeshes.push(mesh);
+    // A street shadow texel spans 10.7 cm, visibly patterning close white
+    // panels. Keep paint as a caster and leave all other receivers active.
+    mesh.receiveShadows = mat !== paint; allMeshes.push(mesh);
     return mesh;
   }
-  function surface(name: string, nu: number, nv: number, point: (u: number, v: number) => Vector3, mat: PBRMaterial, parent: TransformNode = root) {
+  function surface(name: string, nu: number, nv: number, point: (u: number, v: number) => Vector3,
+    mat: PBRMaterial, parent: TransformNode = root, reverseWinding = false) {
     const positions: number[] = []; const uvs: number[] = []; const indices: number[] = [];
     for (let j = 0; j <= nv; j++) for (let i = 0; i <= nu; i++) {
       const p = point(i / nu, j / nv); positions.push(p.x, p.y, p.z); uvs.push(i / nu, j / nv);
     }
     for (let j = 0; j < nv; j++) for (let i = 0; i < nu; i++) {
       const a = j * (nu + 1) + i; const b = a + nu + 1;
-      indices.push(a, b, a + 1, a + 1, b, b + 1);
+      // Two-sided lighting hides inward normals in the colour pass, but the
+      // shadow caster still shifts along them and stripes the painted panels.
+      if (reverseWinding) indices.push(a, a + 1, b, a + 1, b + 1, b);
+      else indices.push(a, b, a + 1, a + 1, b, b + 1);
     }
     const data = new VertexData(); data.positions = positions; data.indices = indices; data.uvs = uvs;
     const normals: number[] = []; VertexData.ComputeNormals(positions, indices, normals); data.normals = normals;
@@ -151,10 +158,17 @@ export function createDriveCar(scene: Scene) {
   }
   const blend = (a: number, b: number, t: number) => a + (b - a) * t;
   const profile = [
-    [-2.606,0,1.10],[-2.58,.55,1.105],[-2.51,.80,1.115],[-2.40,.955,1.12],[-1.80,.994,1.10],[-1.2,.997,1.02],
+    [-2.40,.955,1.12],[-1.80,.994,1.10],[-1.2,.997,1.02],
     [-.75,.997,1.04],[-.35,.994,1.12],[.50,.988,1.13],[1.45,.971,1.12],[2.15,.954,1.01],[2.40,.94,.93],[2.51,.80,.885],[2.58,.55,.85],[2.606,0,.835],
   ];
+  const rearTip = -MINIVAN_DIMENSIONS.length / 2;
+  const [rearJoin, rearWidth, rearTop] = profile[0];
   function shape(z: number) {
+    // A continuous rounded corner between the broad liftgate and each flank.
+    if (z < rearJoin) {
+      const t = Math.min(1, (rearJoin - z) / (rearJoin - rearTip));
+      return { width: rearWidth * Math.sqrt(1 - t * t), top: blend(rearTop, 1.10, t) };
+    }
     let i = 0; while (i < profile.length - 2 && profile[i + 1][0] < z) i++;
     const a = profile[i]; const b = profile[i+1]; const t = Math.max(0, Math.min(1,(z-a[0])/(b[0]-a[0])));
     const e = t*t*(3-2*t); return {width:blend(a[1],b[1],e),top:blend(a[2],b[2],e)};
@@ -167,17 +181,21 @@ export function createDriveCar(scene: Scene) {
   surface('sculpted-hood',32,32,(u,v)=> {
     const z=blend(1.47,2.606,v); const s=shape(z); const x=u*2-1;
     return new Vector3(x*s.width,s.top-.075*Math.abs(x)**3+.016*Math.cos(x*Math.PI),z);
-  },paint);
+  },paint,root,true);
   for(const side of [-1,1]) {
-    surface(`coachwork-wheel-arches.${side}`,144,12,(u,v)=> {
-      const z=blend(-2.606,2.606,u);const s=shape(z);
+    surface(`coachwork-wheel-arches.${side}`,160,12,(u,v)=> {
+      // Sample the rear by angle. Equal longitudinal steps put over half a
+      // metre of the tailgate on a single triangle beside the centre seam.
+      const z = u < .125 ? blend(rearJoin, rearTip, Math.cos(u * 4 * Math.PI))
+        : blend(rearJoin, MINIVAN_DIMENSIONS.length / 2, (u - .125) / .875);
+      const s=shape(z);
       return new Vector3(side*s.width*(.965+.035*Math.sin(v*Math.PI/2)),blend(archBottom(z),s.top,v),z);
-    },paint);
+    },paint,root,side === 1);
     surface(`window-shoulder.${side}`,100,4,(u,v)=> {
       const z=blend(-2.51,1.51,u);const s=shape(z);
       const inset=z>1?.10:z<-2?.065:.035;
       return new Vector3(side*(s.width-v*inset),s.top+.01*Math.sin(v*Math.PI),z);
-    },paint);
+    },paint,root,side === 1);
     for(const z of [-1.47,1.53]) {
       const arc=Array.from({length:37},(_,i)=> {
         const a=i*Math.PI/36;const q=z+Math.cos(a)*.423;
@@ -224,7 +242,6 @@ export function createDriveCar(scene: Scene) {
   roundedBox('rear-license-inset',0,.877,-2.618,.51,.19,.027,.022,black);
   roundedBox('rear-blank-plate',0,.887,-2.638,.40,.103,.009,.007,chrome);
   line('tailgate-bright-bar',[new Vector3(-.65,1.05,-2.58),new Vector3(0,1.055,-2.639),new Vector3(.65,1.05,-2.58)],.016,chrome);
-  line('tailgate-lower-seam',Array.from({length:33},(_,i)=>{const x=blend(-.80,.80,i/32);return new Vector3(x,.54,-2.61+.17*Math.abs(x/.80)**3);}),.004,seam);
   for(const side of [-1,1]) {
     roundedBox(`headlamp-housing.${side}`,side*.719,.86,2.49,.43,.135,.13,.042,black).rotation.y=-side*.16;
     roundedBox(`headlamp-reflector.${side}`,side*.714,.867,2.55,.39,.094,.04,.025,lamp).rotation.y=-side*.16;
@@ -247,11 +264,11 @@ export function createDriveCar(scene: Scene) {
   surface('crowned-roof',32,46,(u,v)=> {
     const z=blend(-2.25,.75,v);const width=.79+.035*Math.sin(v*Math.PI);const x=u*2-1;
     return new Vector3(x*width,blend(1.695,1.712,v)+.026*Math.sin(v*Math.PI)+.038*(1-x*x),z);
-  },paint);
+  },paint,root,true);
   surface('sunroof-frame',16,18,(u,v)=> {
     const z=blend(-.36,.60,v);const x=(u*2-1)*.57;
     return new Vector3(x,1.720+.055*(1-(x/.81)**2)+.009*Math.sin((z+2.25)/3*Math.PI),z);
-  },black);
+  },black,root,true);
   surface('closed-sunroof-glass',16,18,(u,v)=> {
     const z=blend(-.33,.57,v);const x=(u*2-1)*.54;
     return new Vector3(x,1.725+.055*(1-(x/.81)**2)+.009*Math.sin((z+2.25)/3*Math.PI),z);
@@ -406,7 +423,7 @@ export function createDriveCar(scene: Scene) {
   }
   roundedBox('rear-entertainment-housing',0,1.672,-.55,.44,.04,.26,.015,dash);
   roundedBox('rear-entertainment-folded-screen',0,1.647,-.55,.39,.012,.21,.009,black);
-  line('rearview-mirror-stem',[new Vector3(0,1.67,.82),new Vector3(0,1.55,1.05)],.012,black);
+  line('rearview-mirror-stem',[new Vector3(0,1.727,.78),new Vector3(0,1.67,1.03),new Vector3(0,1.58,1.064)],.012,black);
   roundedBox('rearview-mirror',0,1.55,1.046,.28,.09,.035,.023,black);
   roundedBox('rearview-reflector',0,1.55,1.024,.254,.068,.008,.017,mirror);
   for(const x of [-.49,-.32]) roundedBox(`pedal.${x}`,x,.47,1.08,.09,.10,.025,.013,black).rotation.x=-.35;
@@ -434,16 +451,45 @@ export function createDriveCar(scene: Scene) {
   const instruments=screen('digital-instruments',-.46,1.16,1.073,.415,.142,{width:768,height:256});
   const navigation=screen('navigation-screen',.075,1.229,1.083,.286,.164,{width:640,height:360});
   const labels=screen('climate-display',.075,1.021,.959,.154,.043,{width:384,height:96});
-  const navigationContext=navigation.getContext();
-  navigationContext.fillStyle='#172129';navigationContext.fillRect(0,0,640,360);
-  navigationContext.fillStyle='#25353d';navigationContext.fillRect(7,46,626,263);
-  navigationContext.strokeStyle='#46535b';navigationContext.lineWidth=14;
-  for(let i=0;i<7;i++){navigationContext.beginPath();navigationContext.moveTo(60+i*91,50);navigationContext.lineTo(10+i*95,307);navigationContext.stroke();}
-  for(let i=0;i<4;i++){navigationContext.beginPath();navigationContext.moveTo(7,86+i*64);navigationContext.lineTo(630,48+i*71);navigationContext.stroke();}
-  navigationContext.strokeStyle='#6cbdbf';navigationContext.lineWidth=11;navigationContext.beginPath();navigationContext.moveTo(326,300);navigationContext.lineTo(350,211);navigationContext.lineTo(355,119);navigationContext.lineTo(510,102);navigationContext.stroke();
-  navigationContext.fillStyle='#eef7f7';navigationContext.beginPath();navigationContext.moveTo(342,222);navigationContext.lineTo(327,258);navigationContext.lineTo(351,251);navigationContext.lineTo(364,260);navigationContext.fill();
-  navigationContext.font='24px sans-serif';navigationContext.fillText('Town Drive',18,31);navigationContext.font='18px sans-serif';navigationContext.fillText('HOME',20,340);navigationContext.fillText('MAP',181,340);navigationContext.fillText('AUDIO',321,340);navigationContext.fillText('SETTINGS',470,340);
-  navigationContext.font='17px sans-serif';navigationContext.fillText('Local route',460,31);navigation.update();
+  // Composite the same heading-up canvas used by chase view onto the
+  // dashboard material. No additional scene, observer or GPU readback.
+  const gps = navigation.getContext() as CanvasRenderingContext2D;
+  // Upload the display before waiting on scene readiness. Route updates begin after boot.
+  gps.fillStyle='#0d2329';gps.fillRect(0,0,640,360);navigation.update();
+  const directionMarks = {
+    right: new Path2D('M11 40V24Q11 15 20 15H38M29 6L38 15L29 24'),
+    left: new Path2D('M37 40V24Q37 15 28 15H10M19 6L10 15L19 24'),
+    around: new Path2D('M37 39V19a12 12 0 0 0-24 0v12M5 23l8 8 8-8'),
+    home: new Path2D('M6 22L24 7L42 22M12 18v21h24V18M21 39V28h6v11'),
+  };
+  let lastNavigation = '';
+  function displayNavigation(map: HTMLCanvasElement, revision: number, guide: TurnGuide) {
+    const key = revision + '/' + guide.index + '/' + guide.instruction;
+    if (lastNavigation === key) return;
+    lastNavigation = key;
+    gps.fillStyle = '#1d4144';
+    gps.fillRect(0,0,640,360);
+    // Keep map proportions and leave the car just below centre.
+    gps.drawImage(map,0,-51,640,431);
+    gps.fillStyle = '#0d2329';
+    gps.fillRect(0,0,640,73);
+    gps.fillRect(0,302,640,58);
+    gps.save();
+    gps.translate(14,12);
+    gps.strokeStyle = '#ffcf73';
+    gps.lineWidth = 5;
+    gps.lineCap = 'round';
+    gps.lineJoin = 'round';
+    gps.stroke(directionMarks[guide.action]);
+    gps.restore();
+    gps.fillStyle = '#fff1cf';
+    gps.font = 'bold 42px sans-serif';
+    gps.fillText(guide.instruction,81,52,540);
+    gps.font = 'bold 33px sans-serif';
+    gps.fillStyle = '#d7f6f3';
+    gps.fillText(guide.street,19,343,608);
+    navigation.update();
+  }
   const labelContext=labels.getContext();labelContext.fillStyle='#101b22';labelContext.fillRect(0,0,384,96);labelContext.fillStyle='#d6f0f3';labelContext.font='38px sans-serif';labelContext.fillText('72°   AUTO   72°',12,60);labels.update();
   let lastInstrumentKey='';let displayElapsed=.25;
   function paintInstruments(speed:number,throttle:number,brake:number,paused:boolean) {
@@ -478,7 +524,7 @@ export function createDriveCar(scene: Scene) {
     if(list.length<2)continue;
     for(const mesh of list){mesh.parent=null;mesh.computeWorldMatrix(true);}
     const merged=Mesh.MergeMeshes(list,true,true)!;merged.name=`drive.car.batch.${parent.name}.${mat.name}`;
-    merged.parent=parent;merged.material=mat;merged.isPickable=false;merged.receiveShadows=true;
+    merged.parent=parent;merged.material=mat;merged.isPickable=false;merged.receiveShadows=mat!==paint;
   }
   // Shared wheel meshes are hardware instanced across four independently spinning roots.
   const wheels: TransformNode[] = [];
@@ -548,7 +594,7 @@ export function createDriveCar(scene: Scene) {
   let disposed = false;
   for (const group of cabinDetailGroups) group.setEnabled(false);
   return {
-    root, wheels, ready: Promise.resolve(),
+    root: Object.assign(root, { displayNavigation }), wheels, ready: Promise.resolve(),
     setCabinView(active: boolean) {
       if (active === cabinActive) return;
       cabinActive = active;

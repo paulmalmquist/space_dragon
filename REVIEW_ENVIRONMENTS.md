@@ -10,8 +10,9 @@
 
 | Question | Start here | What the result tells us |
 | --- | --- | --- |
-| Can a child follow the signal and get home? | **First Contact** desktop HTML or the story at the browser root | The complete browser opening through the preschool map. The portable file contains only the opening and practice. |
-| Does the house feel familiar? | **House tour** on the title screen, then **Walk around** | [15 camera views](docs/reports/2026-12-18-launch-and-street.md) and the kitchen, front hall, garage and driveway loop. Check layout separately from surface detail. |
+| Can a child follow the signal and get home? | **First Contact** desktop HTML or browser root | [Story through Assembly](docs/reports/2026-12-18-space-blocks.md), one restored note and a saved installation. |
+| Does the house feel familiar? | **Explore home** for both floors, **House tour** for the 15 close-ups, **Walk around** for practice | Confirm the measured footprint before revising the older practice geometry. |
+| Can I see where to turn? | [**Town Drive**](docs/reports/2026-12-18-town-drive.md) or the standalone Town-Drive.html | Start at home, compare chase and cabin, check the collector and gate, then reload a stop. Drive saves are separate. |
 | How does this feel on the family PC? | **First Contact for Windows** regenerated from the review revision | Native camera, lighting, controls, sound and performance. A reference compile cannot answer this. |
 | Is an individual mechanic working? | **Walk around**, **Arena**, **Town Drive** or **Dogfight** | A practice result. It does not unlock story rewards. |
 | How does the new city movement feel? | [**Relay Run · draft 38**](https://github.com/paulmalmquist/space_dragon/pull/38) | A separate experiment. Keep its branch, saves and evidence distinct. |
@@ -110,6 +111,16 @@ Could the family trust this exact build with a real save?
 ### What a review should leave behind
 
 Keep a single record for the scene and build. Include the start state, platform, input, expected outcome, observed outcome and a screenshot or short clip when useful. Mark each decision **keep**, **change** or **defer**. Record who owns the next change and how to retest it. Keep family playtest notes anonymous. Only approved game assets migrate from the private workshop.
+
+### What breaks the illusion?
+
+Run this check on every environment, including transitions. Keep it on the same route as the gameplay test. Start with [the court, the gate and the arterial](docs/reports/2026-12-18-town-drive.md).
+
+1. **Find the place.** Walk or drive for a minute without consulting guidance. Can you recognize home, tell which way to turn and say what was here before you arrived? Check the reverse approach. Note where buildings repeat or the horizon goes empty.
+2. **Look from the player's height.** Compare the first frame that feels wrong to a relevant reference. Try the child's view, the parked driver's seat or the landing approach. Inspect feet, wheels, stairs, curbs, reflections, window depth, light leaks and objects cutting the camera.
+3. **Follow the cause.** Let a vehicle pass, back up, open a door, cross the threshold or leave the ground. A sound should change with distance and enclosure. A reflection, shadow or instrument should follow its source. Wait ten seconds. Look for synchronized loops, frozen traffic and life that disappears when you turn around.
+4. **Leave a trace of use.** Choose a detail that belongs in this spot and has a reason. A damp strip leading to a drain tells you where water runs. A worn path tells you which door people use. Keep the exit clear and check the new detail at speed, at rest and in poor light.
+5. **Keep evidence.** Record the build, input, location, direction, first visible or audible break and a repeatable check. Separate **blocked** (cannot get through), **distracting** (contradicts the place) and **opportunity** (could tell us more). Check the same angle after the fix, listen again, then check frame time and memory on the intended hardware. Log what remains untested. A still image alone cannot close a motion or sound issue.
 
 ## Local review status
 

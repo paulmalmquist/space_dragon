@@ -56,6 +56,8 @@ All modes share one campaign, one save, one learner profile and the same rules. 
 | Chase-camera lag and smoothing | Third-person follow | Not used in the cockpit; any third-person VR view uses a stable, rigidly attached comfort camera |
 | Hits and camera shake | View shake | Cockpit or HUD flash and controller haptics; the head never shakes |
 | Crash tumble and destruction view (asteroids crash) | Tumbling chase view | Fade to black or a fixed external viewpoint; never tumble the head |
+| Two-level home and Space Blocks (SD-106) | Tabletop cutaway, floor swap, fixed paired action cameras and an installation projection | Use a stable tabletop origin and convert plan feet to metres. Let the player request a floor swap. Keep the ramp and scan movement on the characters. |
+| Wet road review (SD-107) | Chase framing anticipates turns and reversing. Dashboard retains the seat eye. | Disable camera lead, auto framing and roll at the driver eye. Verify subtitles, glare and mirror sightlines at seat scale. |
 | Home review and launch night (SD-105) | Pause tour uses fixed views. A monitor push and yard cut precede a skippable return to the player. | Keep head tracking independent of the screen camera. Show the feed and fixed views on a virtual screen, and stage the pod in world space. Preserve player position and the save. No XR implementation or device test yet. |
 | Launch and cutscenes (SD-038) | Camera handoff | Fade, staging around the seated player, or virtual screen (R7) |
 | On-foot running, jumping, falling, alley-oops (SD-011) | Third-person movement | Later: teleport or dash, smooth locomotion with vignette, snap turn |

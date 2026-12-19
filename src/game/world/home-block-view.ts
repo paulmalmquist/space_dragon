@@ -11,6 +11,7 @@ import { createYardLawn } from './arrival-ground';
 import { buildYardJoinery } from './yard-joinery';
 import { addScenery } from './scenery';
 import { addHomeFrontage, addStreetCars } from './home-frontage';
+import { buildTourUpper } from './home-tour-upper';
 import { furnishFamilyWing } from './family-wing';
 import { furnishHome } from './home-details';
 import { addPoolDeck } from './pool-deck';
@@ -105,7 +106,7 @@ export function createHomeBlockView(scene: Scene, material: MaterialFactory, sur
       kit.box([depth, height, 0.05], [at + face * 0.06, y, along], M.trim, group, 2, false);
     }
   }
-  function roof(house: HouseSpec, group: Group, tint: Material) {
+  function roof(house: HouseSpec, group: Group, tint: Material, batch = kit) {
     const o = house.overhang;
     const base = house.wall + ROOF_THICKNESS;
     const alongX = house.ridgeAxis === 'x';
@@ -129,17 +130,17 @@ export function createHomeBlockView(scene: Scene, material: MaterialFactory, sur
       const shift = side * Math.sin(angle) * offsetDown;
       if (alongX) { slab.position.set(ridgeCenter, y, across - shift); slab.rotation.x = side * angle; }
       else { slab.position.set(across - shift, y, ridgeCenter); slab.rotation.z = -side * angle; }
-      kit.add(slab, tint, group);
+      batch.add(slab, tint, group);
       // Fascia board along each eave.
-      if (alongX) kit.box([ridgeLength, 0.16, 0.05], [ridgeCenter, edge - 0.09, mid + side * (run + 0.01)], M.trim, group, 2, false);
-      else kit.box([0.05, 0.16, ridgeLength], [mid + side * (run + 0.01), edge - 0.09, ridgeCenter], M.trim, group, 2, false);
+      if (alongX) batch.box([ridgeLength, 0.16, 0.05], [ridgeCenter, edge - 0.09, mid + side * (run + 0.01)], M.trim, group, 2, false);
+      else batch.box([0.05, 0.16, ridgeLength], [mid + side * (run + 0.01), edge - 0.09, ridgeCenter], M.trim, group, 2, false);
     }
     // Ridge cap and the two gable ends.
-    if (alongX) kit.box([ridgeLength, 0.09, 0.3], [ridgeCenter, house.ridge + 0.01, mid], M.dark, group, 2, false);
-    else kit.box([0.3, 0.09, ridgeLength], [mid, house.ridge + 0.01, ridgeCenter], M.dark, group, 2, false);
+    if (alongX) batch.box([ridgeLength, 0.09, 0.3], [ridgeCenter, house.ridge + 0.01, mid], M.dark, group, 2, false);
+    else batch.box([0.3, 0.09, ridgeLength], [mid, house.ridge + 0.01, ridgeCenter], M.dark, group, 2, false);
     const peak = house.ridge - ROOF_THICKNESS;
     for (const end of alongX ? [house.minX, house.maxX] : [house.minZ, house.maxZ]) {
-      kit.polygon(alongX
+      batch.polygon(alongX
         ? [new Vector3(end, house.wall, low), new Vector3(end, house.wall, high), new Vector3(end, peak, mid)]
         : [new Vector3(low, house.wall, end), new Vector3(high, house.wall, end), new Vector3(mid, peak, end)], walls[house.palette], group);
     }
@@ -201,7 +202,10 @@ export function createHomeBlockView(scene: Scene, material: MaterialFactory, sur
   kit.extent(-7.5, -0.5, -0.3, HOME_FLOOR, -3, 3, M.floor, 'home-lower', 1.4, false);
   kit.extent(-0.78, -0.22, -0.3, HOME_FLOOR + 0.012, -0.95, 0.95, M.gold, 'home-lower', 2, false);
   kit.extent(-7.5, -0.5, 2.524, 2.584, -3, 3, M.trim, 'home-upper', 2, false);
-  roof(home, 'home-upper', roofs.home);
+  // The tour can exchange the complete roof without touching the walkable
+  // building or its traversal dimensions. Keep the mast and fascia with it.
+  const roofKit = createKit(scene);
+  roof(home, 'home-upper', roofs.home, roofKit);
   // Furniture: collision matches `computer-desk` and `sofa` in the traversal data.
   const living = furnishHome(scene, kit, material, M.sofa, G.lamp, surface);
   const updateWing = furnishFamilyWing(scene,G.lamp);
@@ -211,7 +215,7 @@ export function createHomeBlockView(scene: Scene, material: MaterialFactory, sur
   for (const x of [-15.2, -11.8, -8.4, -4.6]) windowOn('home-upper', 'z', 9.1, x, 1.6, 1.3, 1.15, 1, x === -8.4 ? G.windowWarm : M.glass);
   windowOn('home-upper', 'x', -0.4, 5.8, 1.6, 1.5, 1.2, 1, G.windowWarm);
   windowOn('home-upper', 'x', -0.4, 7.9, 1.6, 0.8, 1.2, 1, M.glass);
-  addHomeFrontage(scene, kit);
+  addHomeFrontage(scene, kit, roofKit);
   // Reflect the photographed sky on both side windows, with edge trim and
   // compression seals. Leave the opening and its interior sightline clear.
   const panes = material('home.window-panes', '#51748a', undefined, .09, .32);
@@ -326,8 +330,9 @@ export function createHomeBlockView(scene: Scene, material: MaterialFactory, sur
     kit.box([0.22, 0.22, 0.22], [piling.x, piling.height + 0.12, piling.z], G.lamp, 'world', 2, false);
   }
   for (const mast of ROOF_MASTS) {
-    kit.cylinder(mast.height - mast.ridge + 0.1, 0.05, 0.08, [mast.x, (mast.height + mast.ridge) / 2, mast.z], M.dark, mast.home ? 'home-upper' : 'world', 6, false);
-    kit.box([0.9, 0.04, 0.04], [mast.x, mast.height - 0.5, mast.z], M.dark, mast.home ? 'home-upper' : 'world', 2, false);
+    const batch = mast.home ? roofKit : kit;
+    batch.cylinder(mast.height - mast.ridge + 0.1, 0.05, 0.08, [mast.x, (mast.height + mast.ridge) / 2, mast.z], M.dark, mast.home ? 'home-upper' : 'world', 6, false);
+    batch.box([0.9, 0.04, 0.04], [mast.x, mast.height - 0.5, mast.z], M.dark, mast.home ? 'home-upper' : 'world', 2, false);
   }
 
   // ---------- Street furniture ----------
@@ -350,6 +355,9 @@ export function createHomeBlockView(scene: Scene, material: MaterialFactory, sur
 
   const scenery = addScenery(scene, kit, { material, surface, M, G, warmDot, lightPool, hedges: HEDGES, shadows });
   const { merged, casters } = kit.finish();
+  const original = roofKit.finish();
+  const gable = original.merged['home-upper'];
+  casters.push(...original.casters);
   for (const mesh of casters) shadows.addShadowCaster(mesh);
   const pools$ = Mesh.MergeMeshes(pools, true, true);
   if (pools$) { pools$.name = 'block.light-pools'; pools$.material = pool; pools$.isPickable = false; pools$.freezeWorldMatrix(); }
@@ -384,13 +392,26 @@ export function createHomeBlockView(scene: Scene, material: MaterialFactory, sur
   glitter.material = spriteMaterial(scene, 'block.moon-glitter', moonDot, 0.2, true); glitter.isPickable = false;
 
   let cutaway = false;
+  let practice = false, exterior = false;
+  let secondStory: Mesh[] | undefined;
   let pulse = 0;
   const applyCutaway = () => {
     for (const mesh of merged['home-upper']) mesh.setEnabled(!cutaway);
+    for (const mesh of gable) mesh.setEnabled(!cutaway && !exterior);
+    if (secondStory) for (const mesh of secondStory) mesh.setEnabled(!cutaway && exterior);
     for (const mesh of caps) mesh.setEnabled(cutaway);
   };
   applyCutaway();
+  function setTourExterior(shot: string | null) {
+    const show = !practice && (shot === 'front' || shot === 'porch' || shot === 'lanai' || shot === 'pool' || shot === 'lawn');
+    if (show === exterior) return;
+    if (show) secondStory ??= buildTourUpper(scene, home);
+    exterior = show;
+    applyCutaway();
+  }
   function showPractice(enabled: boolean) {
+    practice = enabled;
+    if (enabled) setTourExterior(null);
     mat.setEnabled(enabled);
     padGlow.setEnabled(enabled);
     for (const piece of equipment.merged.world) piece.setEnabled(enabled);
@@ -406,6 +427,7 @@ export function createHomeBlockView(scene: Scene, material: MaterialFactory, sur
     get cutaway() { return cutaway; },
     setCutaway(value: boolean) { if (value !== cutaway) { cutaway = value; applyCutaway(); } },
     setPractice: showPractice,
+    setTourExterior,
     pulseTrampoline() { pulse = 1; },
     update(dt: number, elapsed: number, reducedMotion: boolean) {
       pulse = Math.max(0, pulse - dt * 2.4);
@@ -417,7 +439,10 @@ export function createHomeBlockView(scene: Scene, material: MaterialFactory, sur
       ripple(elapsed, reducedMotion);
       scenery.update(dt, elapsed, reducedMotion);
     },
-    counts: () => ({ merged: merged.world.length + merged['home-lower'].length + merged['home-upper'].length, casters: casters.length }),
+    counts: () => ({
+      merged: merged.world.length + merged['home-lower'].length + merged['home-upper'].length + gable.length + (secondStory?.length ?? 0),
+      casters: casters.length,
+    }),
     dispose() { living.dispose(); warmDot.dispose(); moonDot.dispose(); scenery.dispose(); },
   };
 }

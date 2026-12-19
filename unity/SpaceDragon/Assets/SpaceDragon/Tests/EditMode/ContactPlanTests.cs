@@ -1,0 +1,106 @@
+using System;
+using System.Collections.Generic;
+using NUnit.Framework;
+using UnityEngine;
+using Dot = SpaceDragon.FirstContact.ContactPlan.Dot;
+
+namespace SpaceDragon.FirstContact.Tests
+{
+    public sealed class ContactPlanTests
+    {
+        private ContactPlan data;
+
+        [OneTimeSetUp]
+        public void Load()
+        {
+#if UNITY_EDITOR
+            string text = Resources.Load<TextAsset>("ContactPlan").text;
+#else
+            string text = System.IO.File.ReadAllText(System.IO.Path.Combine(AppContext.BaseDirectory, "ContactPlan.json"));
+#endif
+            data = JsonUtility.FromJson<ContactPlan>(text);
+            Assert.That(data.Usable(), Is.True);
+        }
+
+        [Test]
+        public void BothLevelsHaveRenderablePartsAndUnobstructedLandings()
+        {
+            Assert.That(new ContactPlan().Usable(), Is.False);
+            var walk = new ContactPlanWalk(data);
+            foreach (var level in data.floors)
+            {
+                Assert.That(walk.Current, Is.SameAs(level));
+                foreach (var part in level.parts)
+                {
+                    Assert.That(part.kind, Is.AnyOf("box", "ball", "cylinder"));
+                    Assert.That(part.color, Does.StartWith("#"));
+                    Assert.That(Math.Min(part.w, Math.Min(part.h, part.l)), Is.GreaterThan(0));
+                }
+                for (int i = 0; i < level.rooms.Length; i++)
+                {
+                    Assert.That(walk.VisitRoom(i), Is.True, level.rooms[i].name);
+                    Assert.That(level.CanStand(walk.Feet), Is.True);
+                    Assert.That(walk.Room, Is.EqualTo(level.rooms[i].name));
+                }
+                Assert.That(walk.VisitStairs(), Is.True);
+                Assert.That(walk.ChangeFloor(), Is.True);
+            }
+            Assert.That(walk.Level, Is.Zero);
+            Assert.That(walk.VisitPorch(), Is.True);
+            Assert.That(walk.OnPorch, Is.True);
+            Assert.That(walk.ChangeFloor(), Is.False);
+            walk.Reset();
+            Assert.That(walk.Room, Is.EqualTo("Entry"));
+        }
+
+        [TestCase(0)]
+        [TestCase(1)]
+        public void EveryRoomIsWalkableFromStairsWithoutTeleport(int floor)
+        {
+            var level = data.floors[floor];
+            var queue = new Queue<(int x, int d)>();
+            var seen = new HashSet<(int x, int d)>();
+            var connected = new List<Dot>();
+            void Visit(int x, int d)
+            {
+                if (!seen.Add((x, d))) return;
+                var at = new Dot(x * .5f, d * .5f);
+                if (!level.CanStand(at)) return;
+                connected.Add(at);
+                queue.Enqueue((x, d));
+            }
+            Visit((int)(level.stairs.x * 2), (int)(level.stairs.d * 2));
+            while (queue.Count > 0)
+            {
+                var (x, d) = queue.Dequeue();
+                Visit(x + 1, d); Visit(x - 1, d); Visit(x, d - 1); Visit(x, d + 1);
+            }
+            foreach (var room in level.rooms)
+            {
+                Assert.That(level.Landing(room.at, out Dot landing), Is.True);
+                Assert.That(connected.Exists(point => point.Squared(landing) < .65f), Is.True, room.name);
+            }
+        }
+
+        [Test]
+        public void LargeMovementsCannotCrossWallsOrFurniture()
+        {
+            var walk = new ContactPlanWalk(data);
+            var start = walk.Feet;
+            walk.Move(float.NaN, 0);
+            walk.Move(0, float.PositiveInfinity);
+            Assert.That(walk.Feet.Squared(start), Is.Zero);
+            foreach (var level in data.floors)
+            {
+                foreach (var wall in level.walls)
+                    Assert.That(level.CanStand(wall.a), Is.False);
+                foreach (var item in level.furnishings)
+                    Assert.That(level.CanStand(new Dot((item.x1 + item.x2) / 2, (item.d1 + item.d2) / 2)), Is.False);
+            }
+            walk.Move(0, -80);
+            Assert.That(walk.Current.CanStand(walk.Feet), Is.True);
+            Assert.That(walk.Feet.d, Is.GreaterThan(18.9f), "Must stop before kitchen island.");
+            Assert.That(walk.Feet.d, Is.LessThan(start.d));
+        }
+    }
+}

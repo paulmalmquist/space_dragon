@@ -12,6 +12,7 @@ import type { InstancedMesh } from '@babylonjs/core/Meshes/instancedMesh';
 import type { Scene } from '@babylonjs/core/scene';
 import type { createDriveMaterials } from './materials';
 import { DRIVE_JUNCTIONS, JUNCTION_CLOSURES, JUNCTION_OBSTACLES, junctionPoint } from './junctions';
+import { NEIGHBORHOOD } from './neighborhood';
 
 type Pose={x:number;z:number;yaw:number};
 type Batch={material:Material;meshes:Mesh[];caster:boolean;detail:boolean};
@@ -62,9 +63,18 @@ export function createDriveJunctionWorld(scene:Scene,palette:ReturnType<typeof c
     // missing arms plus connections to the existing curved player pavement.
     for(const arm of junction.arms){
       const pose={...junction,yaw:arm.yaw},length=arm.existingPavement?Math.min(junction.radius+5,arm.length):arm.length;
-      const pavement=box('arm-pavement',pose,length/2,0,.003,arm.width,.04,length,palette.asphalt);
+      // The court already has a continuous road at y=.014. Keep its fill
+      // below that surface so the wet margins and gutter don't get cut off.
+      const court=junction.id===NEIGHBORHOOD.junctions[0].id && arm.id==='court';
+      const pavement=box('arm-pavement',pose,length/2,0,court?-.012:.003,arm.width,.04,length,palette.asphalt);
       const positions=pavement.getVerticesData(VertexBuffer.PositionKind)!,uv:number[]=[];
-      for(let i=0;i<positions.length;i+=3)uv.push(positions[i]/4,positions[i+2]/4);pavement.setVerticesData(VertexBuffer.UVKind,uv);
+      // This arm runs back towards the spawn, opposite the route's texture axes.
+      const station=court?Math.hypot(junction.x-NEIGHBORHOOD.start.x,junction.z-NEIGHBORHOOD.start.z)-length/2:0;
+      for(let i=0;i<positions.length;i+=3){
+        if(court)uv.push(-positions[i]/4,(station-positions[i+2])/4);
+        else uv.push(positions[i]/4,positions[i+2]/4);
+      }
+      pavement.setVerticesData(VertexBuffer.UVKind,uv);
       if(junction.source==='mapped-neighborhood')continue;
       const mouth=Math.max(...junction.arms.filter(other=>other!==arm).map(other=>other.width/2))+2;
       const medianStart=Math.max(mouth+5,JUNCTION_CLOSURES.find(closure=>closure.junctionId===junction.id&&closure.armId===arm.id)?.distance??0)+9;

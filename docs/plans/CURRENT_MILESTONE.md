@@ -1,5 +1,7 @@
 # Current milestone
 
+**SD-106 and SD-107 · December 18, 2026.** [Space Blocks](../reports/2026-12-18-space-blocks.md) is the first playable trip after the map. Confirm the Assembly return through the two-level house and resumed note. [Town Drive](../reports/2026-12-18-town-drive.md) remains independent while camera, guidance, sound and visual changes are reviewed.
+
 **SD-105 · December 18, 2026.** In [Launch night](../reports/2026-12-18-launch-and-street.md), test watching, moving early and using Go together. In each case open the pod, scan and return to the same map. In Walk around, test the kitchen, hall, garage and drive in a loop. Use the title tour to compare the 15 views. Keep the first installation and its return checkpoint as the next campaign milestone.
 
 **SD-102 · December 18.** [Play the opening](../reports/2026-12-18-first-contact.md) while Paul writes. The computer, patio, pod and map form the first trip. Test whether a player can find the pod by sight and sound, scan, quit and return with their discovery. Keep physical component pickup and installation as the next milestone in the [production order](../../ORDER_OF_OPERATIONS.md).
@@ -146,7 +148,7 @@ The local package/lockfile, browser checks and machine inventory are documented.
 
 ## Next increments, not promises
 
-The [first 15–20 minutes](../../ORDER_OF_OPERATIONS.md#the-first-1520-minutes) are the proposed connected playtest. Prototype Rooftop Stars with a test save, then connect Space Blocks before it in story order. Verify that both installations survive a reload before extending the sequence.
+The [first 15–20 minutes](../../ORDER_OF_OPERATIONS.md#the-first-1520-minutes) now start with First Contact and Space Blocks. Use the installed Assembly checkpoint for the planned Rooftop Stars return.
 
 A single town retrieval and return-home reveal can follow First Contact; expand only after its interaction and save loop works. The old flight-first Launch Day proposal may be a separate technical prototype, not a replacement for the narrative opening.
 

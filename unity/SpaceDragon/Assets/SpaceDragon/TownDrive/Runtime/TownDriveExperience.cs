@@ -15,6 +15,9 @@ namespace SpaceDragon.TownDrive.Runtime
         public bool ready, paused, completed, assist, cabinVisible;
         public double elapsed, x,z,yaw,speed,routeS,lookYaw,bonkSeconds,frontGlazingAlpha;
         public string[] visited;
+        public string turnId, turnDirection, turnDestination, nextSignal;
+        public double turnMetres, signalMetres;
+        public int dampRoads, wetGutters, freshLeaves;
         public int trafficCount,pedestrianCount,visibleTraffic,visiblePedestrians,ticks,frames,dashboardMph,frameSampleCount;
         public float meanFrameMs,p95FrameMs;
         public bool rearViewActive,rearViewSupported;
@@ -56,6 +59,8 @@ namespace SpaceDragon.TownDrive.Runtime
         private readonly List<GameObject> cabinDetails=new List<GameObject>();
         private Transform steeringWheel,headrest;
         private TownDriveDashboard dashboard;
+        private readonly TownDriveAfterRain afterRain = new TownDriveAfterRain();
+        private readonly TownDriveNavigator navigator = new TownDriveNavigator();
         private Quaternion steeringBase;
         private readonly Dictionary<string,GameObject> trafficModels=new Dictionary<string,GameObject>(),walkerModels=new Dictionary<string,GameObject>();
         private readonly Dictionary<string,TrafficAppearance> trafficAppearance=new Dictionary<string,TrafficAppearance>();
@@ -159,7 +164,7 @@ namespace SpaceDragon.TownDrive.Runtime
             reviewInputActive=false;reviewInput=new DriveInput();
 #endif
         }
-        public void TogglePause(){if(!ready)return;ReleaseInput();session.SetPaused(!session.Paused);Render(0,true);}
+        public void TogglePause(){if(!ready)return;confirmFreshStart=false;ReleaseInput();session.SetPaused(!session.Paused);Render(0,true);}
         public void Resume(){if(ready&&session.Paused)TogglePause();}
         public void ResetCheckpoint(){if(!ready)return;ReleaseInput();session.Reset();visualSteer=0;Render(0,true);RequestSnapshot();}
         public void CycleCamera(){if(!ready)return;cabin=!cabin;lookYaw=0;lookInput=0;ApplyCabinVisibility();Render(0,true);}
@@ -224,10 +229,23 @@ namespace SpaceDragon.TownDrive.Runtime
         private void BindSignalMaterials()
         {
             var replacements=new Dictionary<Material,Material>();
-            foreach(var renderer in FindObjectsByType<Renderer>(FindObjectsInactive.Include))
+            var scene = gameObject.scene;
+            afterRain.ApplyLighting(scene);
+            var renderers = new List<Renderer>();
+            var materials = new List<Material>(8);
+            foreach (var root in scene.GetRootGameObjects())
             {
-                var materials=renderer.sharedMaterials;bool changed=false;
-                for(int i=0;i<materials.Length;i++)
+                root.GetComponentsInChildren(true, renderers);
+                foreach (var renderer in renderers)
+                {
+                    renderer.GetSharedMaterials(materials);
+                    Bind(renderer);
+                }
+            }
+            void Bind(Renderer renderer)
+            {
+                bool changed = false;
+                for(int i=0;i<materials.Count;i++)
                 {
                     var source=materials[i];if(source==null)continue;int marker=source.name.IndexOf(".signal.traffic-signal.",StringComparison.Ordinal);if(marker<0)continue;
                     if(!replacements.TryGetValue(source,out var copy))
@@ -239,7 +257,7 @@ namespace SpaceDragon.TownDrive.Runtime
                     }
                     materials[i]=copy;changed=true;
                 }
-                if(changed)renderer.sharedMaterials=materials;
+                afterRain.Bind(renderer, materials, changed);
             }
         }
         private GameObject TrafficTemplate(string kind)
@@ -326,6 +344,10 @@ namespace SpaceDragon.TownDrive.Runtime
                 var state=session.State;result.paused=session.Paused;result.elapsed=state.elapsedSeconds;result.x=state.x;result.z=state.z;result.yaw=state.yaw;result.speed=state.speed;result.routeS=state.routeS;
                 result.checkpointId=state.checkpointId;result.visited=state.visited;result.completed=state.completed;result.assist=state.assist;result.bonkSeconds=state.bonkSeconds;
                 result.cameraMode=cabin?"cabin":"chase";result.lookYaw=lookYaw;result.cabinVisible=cabin;result.saveStatus=save.Status;result.street=session.Simulation.Route.LabelAt(state.routeS);
+                var cue = new DriveGuidance(session.Simulation.Route, state, session.Traffic);
+                result.turnId = cue.TurnId; result.turnDirection = cue.Direction; result.turnDestination = cue.Destination;
+                result.turnMetres = cue.Metres; result.nextSignal = cue.SignalPhase; result.signalMetres = cue.SignalMetres;
+                result.dampRoads = afterRain.RoadCount; result.wetGutters = afterRain.GutterCount; result.freshLeaves = afterRain.LeafCount;
                 result.dashboardMph=dashboard==null?-1:dashboard.Mph;
                 if(rearView!=null){result.rearViewActive=rearView.Active;result.rearViewSupported=rearView.Supported;result.rearViewCaptures=rearView.Captures;result.rearViewCaptureCpuMs=(float)rearView.LastCaptureMilliseconds;}
                 result.frontGlazingAlpha=-1;
@@ -358,13 +380,15 @@ namespace SpaceDragon.TownDrive.Runtime
         {
             if(titleStyle==null){titleStyle=new GUIStyle(GUI.skin.label){fontSize=23,fontStyle=FontStyle.Bold};bodyStyle=new GUIStyle(GUI.skin.label){fontSize=14,wordWrap=true};}
             if(!ready){GUI.Box(new Rect(18,18,Math.Min(Screen.width-36,560),100),"");GUI.Label(new Rect(32,28,530,80),string.IsNullOrEmpty(error)?"Preparing Town Drive…":"Town Drive could not start: "+error,bodyStyle);return;}
-            var state=session.State;GUI.Box(new Rect(16,16,390,92),"");GUI.Label(new Rect(30,21,360,32),Math.Round(Math.Abs(state.speed)*2.236936)+" mph  ·  "+session.Simulation.Route.LabelAt(state.routeS),titleStyle);
-            string next=state.completed?"Home again — route complete":state.visited.Length<session.Data.route.checkpoints.Length?"Next: "+session.Data.route.checkpoints[state.visited.Length].label:"Return to Starpass Court";
-            GUI.Label(new Rect(30,57,360,45),next+"\n"+(state.assist?"Assist on  ·  ":"")+save.Status,bodyStyle);
-            GUI.Box(new Rect(16,Screen.height-43,Math.Min(Screen.width-32,920),29),"");GUI.Label(new Rect(26,Screen.height-39,Screen.width-52,24),"WASD / arrows drive   Space handbrake   C camera   Q / E look   R reset   F assist   Esc / P pause",bodyStyle);
+            var state = session.State;
+            if (!session.Paused) navigator.Draw(session, renderedPose.speed, save.Status);
             if(GUI.Button(new Rect(Screen.width-110,18,94,30),session.Paused?"Resume":"Pause"))TogglePause();
             if(!session.Paused)return;
-            float x=Screen.width/2f-180,y=Screen.height/2f-125;GUI.Box(new Rect(x,y,360,250),"");GUI.Label(new Rect(x+22,y+18,310,34),"Drive paused",titleStyle);
+            float x=Screen.width/2f-180,y=Screen.height/2f-157;GUI.Box(new Rect(x,y,360,314),"");
+            GUI.Label(new Rect(x+22,y+12,310,31),"Drive paused",titleStyle);
+            GUI.Label(new Rect(x+22,y+42,316,23),save.Status,bodyStyle);
+            GUI.Label(new Rect(x+22,y+229,316,78),
+                "WASD / arrows to drive     Space to brake\nC camera     Q / E look     R reset     F assist\nEsc or P to resume",bodyStyle);
             if(GUI.Button(new Rect(x+22,y+65,316,32),"Resume driving"))Resume();
             if(GUI.Button(new Rect(x+22,y+105,152,32),cabin?"Chase camera":"Cabin camera"))CycleCamera();
             if(GUI.Button(new Rect(x+186,y+105,152,32),state.assist?"Assist: on":"Assist: off"))ToggleAssist();
@@ -375,6 +399,7 @@ namespace SpaceDragon.TownDrive.Runtime
         private void OnDestroy()
         {
             if(session!=null)session.CheckpointChanged-=OnCheckpointChanged;dashboard?.Dispose();
+            afterRain.Dispose();
             foreach(var light in signalMaterials)if(light.material!=null)Destroy(light.material);
             foreach(var material in frontGlazingMaterials)if(material!=null)Destroy(material);
             if(ownsPipeline)
