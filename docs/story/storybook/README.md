@@ -28,11 +28,12 @@ Each chapter is a piece of the story, written to be read straight through (or al
 | 4 | [Heavy Haul](CH04_HEAVY_HAUL.md) | **Paul** | The warehouse store | Written |
 | 5 | [The Passenger](CH05_THE_PASSENGER.md) | **Maria** | The neighborhood grocery | Written |
 | 6 | [Parking Lot Chase](CH06_PARKING_LOT_CHASE.md) | **Lyla** | The big-box parking lot | Written |
-| 7 | Countdown | Luke, with Paul (proposed) | The fictional rocket test site | Next |
-| 8 | Across the Street | Luna, with Maria (proposed) | The neighbor's house | Next |
-| 9 | The Answer | The whole family | The cul-de-sac, then the sky. "We were already packed." | Next |
+| 7 | [Countdown](CH07_COUNTDOWN.md) | **Luke** | The fictional rocket test site | Written |
+| 8 | [Across the Street](CH08_ACROSS_THE_STREET.md) | **Luna** | The neighbor's backyard | Written |
+| 9 | [The Answer](CH09_THE_ANSWER.md) | The whole family | The cul-de-sac, then the sky | Written; **end of Act I** |
+| 10 | The Crossing | The whole family | Lantern Rock, in the other universe | Next |
 
-After Act I, the chapters follow the [campaign](../CAMPAIGN_STRUCTURE.md): four planets and Viera, five missions each, then the secret Earth act.
+After Act I, the chapters follow the [campaign](../CAMPAIGN_STRUCTURE.md): The Crossing ([A2-00](../scripts/A2-00_THE_CROSSING.md)), then four planets and Viera with five missions each, then the secret Earth act. The rotation's second round continues on the Market Moon, with Paul, Maria and Lyla leading.
 
 ## How it's shaped
 
@@ -50,6 +51,9 @@ After Act I, the chapters follow the [campaign](../CAMPAIGN_STRUCTURE.md): four 
 | 4 | Power Toss, Rocket Toss, Pink Cannonball, Dragon Punch |
 | 5 | Bubble Bounce, Bubble Rocket |
 | 6 | Tiny Launch, Lyla's inside-scan, Spider Pounce |
+| 7 | The engine; the **Three Together** chain for any party of three (PROPOSED) |
+| 8 | The Bridge; Maria's Healing Pulse grows plants (PROPOSED) |
+| 9 | The dragon wakes: flight (Cadet, Pilot or Ace), Breath, Boost, Seeker Sparks, flares, Dragon Roar |
 
 ## Who goes on each mission
 
@@ -66,20 +70,27 @@ After Act I, the chapters follow the [campaign](../CAMPAIGN_STRUCTURE.md): four 
 | 4 Heavy Haul | Paul | Luna | Luke | Maria, Lyla |
 | 5 The Passenger | Maria | Luke | Luna | Paul, Lyla |
 | 6 Parking Lot Chase | Lyla | Paul | — | Maria, Luke, Luna |
+| 7 Countdown | Luke | Paul | — | Maria, Luna, Lyla |
+| 8 Across the Street | Luna | Maria | Lyla | Paul, Luke |
+| 9 The Answer | Everyone (finale at home; Paul pilots the first flight) | | | |
 
-**The tally after six chapters:**
+**The tally after Act I (chapters 2–8):**
 
-- **Each child:** led once, sidekick once, third once.
-- **Maria:** led once, sidekick once, third once.
-- **Paul:** led once and was sidekick once; he ran the planning station three times.
+- **Each child:** four missions. Luke and Luna have led twice, and Lyla once.
+- **Maria:** four missions.
+- **Paul:** three missions, plus piloting the first flight and running the planning station most often.
 
-Chapter 7 at Paul's work brings him back out, so the next round evens up the parents.
+The second round of leads started with Luke (chapter 7) and Luna (chapter 8). Paul, Maria and Lyla lead next, on the Market Moon.
 
 ## What changed from the earlier scripts
 
 These changes are PROPOSED until the owner reviews the chapters:
 
-- **The order is fixed.** The earlier scripts let missions 2–5 be played in any order. The story is now linear: preschool, Luke's school, warehouse store, grocery, big-box store, then the rocket test site.
+- **The order is fixed.** The earlier scripts let missions 2–5 be played in any order. The story is now linear: preschool, Luke's school, warehouse store, grocery, big-box store, the rocket test site, across the street, then the answer.
+- **The end of Act I is rebalanced too:**
+  - **Chapter 7:** Countdown is Luke's, with Paul. The family now shelters in the test site's bunker instead of under Maria's dome, and Lyla reads the gauges from home.
+  - **Chapter 8:** Across the Street is Luna's, with Maria and Lyla. Maria makes the apology the script gave Paul, and **Bubble Bounce → Goo Bomb** replaces Bubble Rocket.
+  - **The five-person chain** is replaced by a proposed **Three Together** chain for any party of three.
 - **Who's featured is rebalanced for even turns:**
   - Mission 2 adds Maria and Lyla to Luke's climb.
   - Mission 3 adds Luna and Luke to Paul's mission.

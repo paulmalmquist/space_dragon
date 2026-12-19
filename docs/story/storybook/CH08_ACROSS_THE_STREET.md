@@ -1,0 +1,160 @@
+# Chapter 8 — Across the Street
+
+Lyla was the first to look. Of course she was.
+
+She tipped her visor across the cul-de-sac, past the mailbox and the neighbor's tidy hedge. *Ding.* Her eyes went wide.
+
+"Mama," she whispered. "It's BIG."
+
+The scan showed the neighbor's house in soft outlines, and behind it, in the backyard, a glow so bright it made the iguanas and the alligator look like nightlights. Something was buried back there. Something that belonged to the dragon.
+
+And all along the neighbor's front lawn, the garden gnomes were turning their heads.
+
+Slowly. All together. Toward the family.
+
+"Gnomes!" said Lyla. She dug in her pocket and pulled out the little gnome badge from the preschool playground. She held it up next to the window. "Same gnome!"
+
+---
+
+Nobody wanted to go over there with a fight in mind.
+
+"We go and we *ask*," said Maria. "That's all."
+
+"Who goes?" said Luke.
+
+Luna was already standing by the front door with her shoes on the wrong feet. "Me," she said. "I'm the *nice* one."
+
+Nobody could argue with that. Maria went with her, and Lyla went too, because Lyla had seen the glow first. Paul and Luke stayed at the planning station, which, since the mission was directly across the street, meant standing at the front window with their noses on the glass.
+
+"This feels silly," Paul admitted.
+
+"Shh," said Luke. "It's starting."
+
+---
+
+They crossed the street together and stopped at the bottom of her front walk. The neighbor didn't come down the steps.
+
+Maria spoke first. "We think something of ours landed in your yard," she said. "The night it all started."
+
+Luna stepped forward. "Can we have it back?" She remembered. "*Please?*"
+
+The neighbor's eyebrows went up and up.
+
+"*Of yours?*" she said. "It flattened my roses. It cracked my birdbath. It made a hole in my garden you could lose a wheelbarrow in. *Nobody* came over that night to see if *I* was all right. And then you put a *dragon* on the street."
+
+In their helmets, from the window across the street, Luke said quietly: "…She's kind of right."
+
+"Absolutely not," said the neighbor, and clapped her hands twice.
+
+Every gnome on the lawn turned to face them. Then her march started up from somewhere, all tuba and snare drum, and the side gate swung open.
+
+---
+
+Her backyard was a ruin. The roses were flattened. The birdbath was cracked in half. In the middle of the garden was a crater, and in the crater, glowing like a buried star, the last piece of the dragon was sitting inside the robot alligator.
+
+It was the *same* alligator. It had been patched. It had new plates, bolted on a little crooked. It had lawn sprinklers fixed along its back like spines, and riding on top of its head, waving a tiny sword, was a garden gnome with blinking red eyes.
+
+"It's the SAME alligator!" said Luke, from across the street.
+
+"I fixed it," said the neighbor from her porch. "I'm very handy."
+
+The alligator wagged its tail slowly, once, twice, and charged.
+
+Luna was ready. She had been ready her whole life. *Splut*: a long pink stripe of goo across the grass, and the alligator hit it, slid, spun, overshot completely and plowed face-first into the compost heap. Banana peels went everywhere.
+
+Then the gnomes came waddling in from all sides, a dozen of them, little and determined.
+
+"Lyla!" said Luna. "Slide!"
+
+She laid a goo ramp across the lawn, and Lyla went down it like a bowling ball, arms out, shrieking. Gnomes went over in every direction and lay there on their backs, blinking.
+
+The alligator pulled itself out of the compost. Its back plates shifted, and for a moment they opened.
+
+Lyla's visor swept across it. *Ding.* The glow inside lit up with a bright ring: the piece, the last one, right where its heart would be.
+
+The sprinklers on the alligator's back ticked twice and fired great arcs of water across the yard. Maria's shield caught them and threw them off in sheets. "Careful of her garden!" she called. "Watch the flowers!"
+
+"Mama!" said Luna. "Bounce me!"
+
+Maria dropped her shield into a bubble at Luna's feet. Luna jumped on it and went up, high over the yard, high over the alligator's armor, and curled into a ball in the air like a little pink cannonball. She came down right on the glowing ring.
+
+*SPLOOSH.*
+
+The alligator went very still. Its headlight eyes dimmed. It let out the longest, saddest *boooooooop* anyone had ever heard, rolled over onto its back with its legs paddling slowly, and powered down. The gnome on its head fell off and landed face-first in the mud.
+
+And out of the alligator's chest, slowly, the last piece of the dragon slid onto the grass. It was glowing. It was the only light in the dark garden.
+
+Nobody grabbed it.
+
+---
+
+The march stopped. The garden was quiet.
+
+The neighbor came down from her porch and stood at the edge of the crater, looking at her roses. She didn't say anything. She just looked at them for a long time.
+
+Maria knelt by the roses. She didn't ask. She put her hands near them, and the purple light came out of her gloves the way it had for the passenger in the bread aisle, slow and warm. The flattened stems lifted. The leaves uncurled. One by one, the roses stood back up, and bloomed.
+
+The neighbor made a small sound. "…Oh."
+
+Luna walked up to her. She thought about what to do. She could say sorry, or give her a hug, or give her a flower. In the end she did all three, in that order, a little too fast.
+
+"Sorry your flowers got squished," she said, and hugged her knees, and held up a rose.
+
+The neighbor looked down at her for a long moment. "…Well," she said, stiffly. "Thank you."
+
+Then Lyla did the thing only Lyla could do.
+
+She held up her gauntlet, and her archive opened, and the first night came back into the air above the garden: the sky she'd recorded during her very first scan. The streaks of light overhead, splitting apart and scattering across the town. And one of them, small and bright, falling straight down into this backyard and landing in the roses.
+
+Nobody threw it. Nobody aimed it. It just fell.
+
+The neighbor watched it land. Her face changed.
+
+"…It wasn't you," she said quietly.
+
+"It wasn't anyone," said Maria. "It just fell." She stood up. "We should have come over that night. I'm sorry we didn't."
+
+The march started again, very softly, from somewhere. But it was slower now. The tuba was gentle. The banjo picked out a soft one-two-three, one-two-three. It wasn't a march anymore.
+
+It was a waltz.
+
+The neighbor bent down and picked up the glowing piece. It was curved, like a bridge, and it was warm. It brightened when she touched it, warmer in her hands than anyone expected, as if it knew her. It had been in her yard all this time. It had grown into her machines. It remembered.
+
+She looked at it for a long moment. Then she held it out to Luna.
+
+"This doesn't mean I approve of the dragon," she said.
+
+"Okay!" said Luna, and took it.
+
+They were almost at the gate when the neighbor spoke again.
+
+"I heard you're moving," she said.
+
+Maria stopped. "We are."
+
+"…Well." The neighbor looked at her garden, and the quiet street, and the dark windows of the house across from hers. "It'll be quiet, then." She said it the way you'd expect her to, like it was good news. It didn't sound quite like good news.
+
+She cleared her throat. "And somebody is fixing my birdbath."
+
+"Deal," said Maria.
+
+---
+
+That night, the Builder Bugs went across the street in a long glowing line. In the morning, the neighbor came out to find her birdbath whole again, not a crack in it, with a single star-shaped cookie sitting on the rim.
+
+She looked around to see if anyone was watching. Then she ate it.
+
+---
+
+## Play it
+
+| | |
+| --- | --- |
+| **Party** | Lead **Luna** · sidekick **Maria** · third **Lyla**. At the planning station, which is to say the front window: Paul and Luke. |
+| **Where** | Across the street: her front walk, then her backyard (flattened roses, a cracked birdbath, a crater). It's small and personal. The fight is the guided path, and the care afterwards is the point. |
+| **Companion puzzle** | **Looking after her.** Three caring actions, all optional, in any order, and any one is enough to continue. Maria's **Healing Pulse** brings the roses back. The child's **apology** is a picture choice of *say sorry*, *give a hug* or *give her a flower*, and every choice works. Lyla's **Holo Replay** shows the first night: it just fell. |
+| **Learning stop** | None. The empathy beat is the chapter's real test. |
+| **Combat** | **Armored Alligator, upgraded** (boss), with a gnome command unit and sprinklers. Phase 1: Luna's Splat makes it overshoot into the compost. **Gnome minions** (Swarm, 1 spark) get bowled over by Slide and Spy. Phase 2: Lyla's Scan **Exposes** the piece while Maria's shield blocks the sprinklers. Phase 3: **Bubble Bounce → Goo Bomb** (Maria → Luna) on the core. It powers down with the saddest *boop* in the game. Hitting flowerbeds has no penalty, but Maria asks everyone to be careful. |
+| **New powers** | The Bridge piece. PROPOSED: Maria's Healing Pulse now works on growing things, an early taste of the Bloom world. |
+| **Seeds** | The Bridge remembers the neighbor, which sets up the Temptation in Act II. "I heard you're moving" carries the [house thread](../MACHINE_GOD_AND_ELEMENTAL_SUITS.md#the-house-a-foregone-conclusion). |
+| **Script** | [A1-06b: Across the Street](../scripts/A1-06B_ACROSS_THE_STREET.md) |
