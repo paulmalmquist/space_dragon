@@ -126,6 +126,8 @@ She looked at it for a long moment. Then she held it out to Luna.
 
 "Okay!" said Luna, and took it.
 
+*Ding*, went Lyla's visor, very softly. She kept that one: the neighbor's hands and her sister's, both on the glowing piece.
+
 They were almost at the gate when the neighbor spoke again.
 
 "I heard you're moving," she said.
@@ -157,4 +159,6 @@ She looked around to see if anyone was watching. Then she ate it.
 | **Combat** | **Armored Alligator, upgraded** (boss), with a gnome command unit and sprinklers. Phase 1: Luna's Splat makes it overshoot into the compost. **Gnome minions** (Swarm, 1 spark) get bowled over by Slide and Spy. Phase 2: Lyla's Scan **Exposes** the piece while Maria's shield blocks the sprinklers. Phase 3: **Bubble Bounce → Goo Bomb** (Maria → Luna) on the core. It powers down with the saddest *boop* in the game. Hitting flowerbeds has no penalty, but Maria asks everyone to be careful. |
 | **New powers** | The Bridge piece. PROPOSED: Maria's Healing Pulse now works on growing things, an early taste of the Bloom world. |
 | **Seeds** | The Bridge remembers the neighbor, which sets up the Temptation in Act II. "I heard you're moving" carries the [house thread](../MACHINE_GOD_AND_ELEMENTAL_SUITS.md#the-house-a-foregone-conclusion). |
+| **Shared moment** | Saying sorry: Luna's apology, and Maria's for not coming over that night. Grown-ups apologize too, and grumpy can mean lonely. See [family arcs](../FAMILY_ARCS.md). |
+| **Keepsake** | The neighbor's hands and Luna's, both on the glowing Bridge. It returns in the ending's flip-book. |
 | **Script** | [A1-06b: Across the Street](../scripts/A1-06B_ACROSS_THE_STREET.md) |

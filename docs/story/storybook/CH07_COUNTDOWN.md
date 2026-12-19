@@ -106,6 +106,8 @@ The engine roared. It wasn't a cough this time. It was a deep, clean roar that s
 
 Paul was grinning so wide his helmet barely fit. "We got to zero."
 
+At the planning station at home, Lyla's visor went *ding*. She'd kept that one: Luke's face at the bunker window, lit up blue-white, and their father grinning behind him.
+
 ---
 
 The ground rumbled.
@@ -190,4 +192,6 @@ The neighbor across the street was standing on her porch with her arms crossed.
 | **Combat** | **Armored Alligator** (boss, Elite). A slow tail wag telegraphs a long straight charge. Luke **Tethers** the tail to the stand so it spins into the dune, **Stunned**. Its plates part, and **Rocket Toss** (Paul → Luke) pins them open on the glowing core. Paul's **Dragon Punch** on the core powers it down. Phase progress is saved. It rolls onto its back and paddles. |
 | **New powers** | The engine. PROPOSED: the **Three Together** chain, in which a full Family Spark lets any party of three chain their launches into one finish. It replaces the superseded five-person chain. |
 | **Install 6** | The dragon's body stands complete over the house, with six notes, and stops one short. Its eyes go dark. The Core points across the street. |
+| **Shared moment** | Take-your-kid-to-work day, and Luke calling the countdown that finally reaches zero. "You're leading this one. I'm coming with *you*." See [family arcs](../FAMILY_ARCS.md). |
+| **Keepsake** | Luke's face at the bunker window at zero. It returns in the ending's flip-book. |
 | **Script** | [Mission 6: Countdown](../scripts/A1-04-M6_COUNTDOWN.md) |

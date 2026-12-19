@@ -209,4 +209,6 @@ And then it opened, like a door, into a ring of light.
 | **Hidden clue** | The "sunrise" on the edge of the little blue planet in the message. It's really [Earth's Keep](../MACHINE_GOD_AND_ELEMENTAL_SUITS.md#the-twist-earth-was-on-the-list). |
 | **The move** | "We were already packed." Lyla's last archive card of the living room is the one the family can visit later, and only in memory ([the house](../MACHINE_GOD_AND_ELEMENTAL_SUITS.md#the-house-a-foregone-conclusion)). |
 | **Seeds** | A few drones fly off toward the star on their own. The neighbor glances at the open storage hatch. |
+| **Shared moment** | Five hands on the Core, deciding together. "We were already packed." "Why *not*?" Big decisions made together, and leaving a home. See [family arcs](../FAMILY_ARCS.md). |
+| **Keepsake** | The living room on the last night, the card the family can visit later. It returns in the ending's flip-book. |
 | **Script** | [A1-07 and A1-08: The Answer](../scripts/A1-07_THE_ANSWER.md) |

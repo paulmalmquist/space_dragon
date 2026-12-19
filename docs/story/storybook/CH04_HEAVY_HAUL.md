@@ -106,6 +106,8 @@ The module wouldn't fit through the store's front doors, so they took it out thr
 
 It was a race, a little. Against the sunset, mostly. They took the long way through the parking lot, and then the shortcut behind the canal, and then a second shortcut that Luke invented, which turned out to be longer. The neighbors on their street came out to watch them roll home, a glowing humming machine with a three-year-old on top waving at everybody.
 
+At the planning station, Lyla watched them come down the street, and her visor went *ding*. Daddy pushing, Luke steering, Luna riding on top like a queen. She kept that one.
+
 ---
 
 At home, the module found its place in the Core, and the Core played its notes, one, two, and a third, lower and warmer, like a marimba.
@@ -138,4 +140,6 @@ In the morning, the neighbor across the street was in their backyard with a tape
 | **Then** | **The Cart Race Home:** a gentle race through the lot and the neighborhood, with shortcuts and no way to lose. |
 | **New powers** | **Power Toss** (Paul's launch), the **Rocket Toss** and **Pink Cannonball** alley-oops, **Dragon Punch**. The Core now glows at night. |
 | **Install 3** | SOS note 3 (marimba). The Core says "Home," looking at the house and then the sky. A lopsided cake. Next morning: the neighbor's notice. |
+| **Shared moment** | Building the ramp together ("I did that." "You did."), then riding the cart home while Dad pushes. The ordinary magic of a big-store trip with Dad. See [family arcs](../FAMILY_ARCS.md). |
+| **Keepsake** | Dad pushing, Luke steering, and Luna riding on top like a queen. It returns in the ending's flip-book. |
 | **Script** | [Mission 3: Heavy Haul](../scripts/A1-04-M3_HEAVY_HAUL.md) |

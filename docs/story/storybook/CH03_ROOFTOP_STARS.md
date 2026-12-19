@@ -58,6 +58,8 @@ Maria went up the side of the gym in one smooth, enormous arc, made a noise Luke
 
 "It was a *little* cool."
 
+At the bottom of the wall, Lyla's visor went *ding*. She'd kept that one: her mother sailing up the side of the gym, and her brother at the top, holding the line.
+
 Lyla went up last, the gentle way: Maria wrapped her in a small purple bubble at the bottom, and Luke reeled the bubble up the wall like a balloon on a string. Lyla waved the whole way.
 
 ---
@@ -153,4 +155,6 @@ In the morning, there was a sign on the neighbor's lawn across the street. It ha
 | **Combat** | Two robot iguanas, Standard, 2 sparks, climbers that hiss before they grab. Luke **Tethers** one, Lyla's Scan **Exposes** the other, and **Sling Shield** drops Maria into the middle, where her dome **Bubbles** them. Exposed targets finish on one tap. They power down and scuttle home. |
 | **New powers** | **Tether Sling** (Luke's launch) and the **Sling Shield** alley-oop. The Navigation Module adds the star map to the planning station. |
 | **Install 2** | SOS note 2 (celesta). The Core says "Hi," "Yes" and "No." Dragon cookies. Next morning: the neighbor's sign. |
+| **Shared moment** | "Mama! I can pull you up." The day your child can do something you can't, and Maria trusting him with the slingshot. See [family arcs](../FAMILY_ARCS.md). |
+| **Keepsake** | Mama sailing up the gym wall, with Luke at the top holding the line. It returns in the ending's flip-book. |
 | **Script** | [Mission 2: Rooftop Stars](../scripts/A1-04-M2_ROOFTOP_STARS.md) |

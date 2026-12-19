@@ -52,6 +52,21 @@ Owner, Space Dragon chat, December 19, 2026:
 - nothing requires reading while moving;
 - no voice cloning or likeness generation.
 
+## Update — a shared moment in every mission (SD-126)
+
+**Owner, same chat, December 19:**
+
+> Ok so if we are driving at this ending or ending dynamic, make sure each mission hammers home an experience that’s shared between the family or members that resonates with the audience and builds their character to the audience/player
+
+**CONFIRMED:** every mission hammers home one experience shared between family members or the whole family, one that resonates with the audience and builds character toward the ending.
+
+**PROPOSED** in [family arcs](../story/FAMILY_ARCS.md):
+
+- **Arcs for all five.** Paul goes from carrying everyone to being carried. Maria goes from holding them close to letting go. Luke goes from wanting to be big to carrying others. Luna goes from "I do it myself" to "in here." Lyla goes from asking "why?" to keeping what matters.
+- **Each moment becomes a keepsake,** one of Lyla's archive cards. The ending's flip-book is built from the keepsakes each family actually played.
+- **Act I's nine moments are named,** with a keepsake *ding* added to each chapter's prose and two rows added to each Play it box.
+- **A five-question checklist** is set for writing new missions.
+
 ## Next
 
 - The owner reads the chapters and reacts.

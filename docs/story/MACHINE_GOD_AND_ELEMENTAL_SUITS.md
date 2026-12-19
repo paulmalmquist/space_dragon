@@ -400,7 +400,7 @@ Then the helmets fold back, and for the first time Paul and Maria see their chil
 - **The loss is the one every parent knows.** "It goes by in the blink of an eye." The cost of saving Earth isn't missing the kids' childhood; it's seeing all of it and having it over in one sunrise.
 - **The adventure already did half the growing up.** Trust, empathy, wonder, courage, spirit and love, the six things Morrow could never work out, are what make a grown-up. The Quiet kept their bodies small, but it couldn't keep *them* small. The sunrise lets the outside catch up with the inside.
 - **News of the world is the only thing they missed,** like anyone home from a long trip. The neighbor catches them up on the walk: the grocery changed its name twice, and the school got a new roof.
-- **How it looks.** The blink plays as a flip-book of Lyla's archive cards, drawn in her style, which makes the montage hers.
+- **How it looks.** The blink plays as a flip-book of Lyla's archive cards, drawn in her style, which makes the montage hers. It starts with **the keepsakes this family actually played**, one shared moment from every mission ([family arcs](FAMILY_ARCS.md), SD-126), then runs on into the years ahead. Each playthrough's ending is a little different.
 - **Their futures stay theirs.** The flip-book stays general, with no careers, partners or places. Who the real kids grow up to be belongs to them, not the game.
 
 The Hollow loses its grip on the house, but not its question.

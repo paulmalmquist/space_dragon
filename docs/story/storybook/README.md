@@ -16,6 +16,7 @@ Each chapter is a piece of the story, written to be read straight through (or al
 - **Learning stop:** the two tracks from the [curriculum plan](../../learning/CURRICULUM_PUZZLE_PLAN.md).
 - **Combat:** the enemies, their telegraphs and how to power them down.
 - **New powers:** what the suits gain.
+- **Shared moment** and **keepsake:** the family experience at the heart of the chapter, and the archive card Lyla keeps of it. Every mission has one, and the ending's flip-book is made of them ([family arcs](../FAMILY_ARCS.md), SD-126).
 - **Script:** the build reference.
 
 ## Chapters

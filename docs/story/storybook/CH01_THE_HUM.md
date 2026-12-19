@@ -42,7 +42,7 @@ Something bright streaked past the back window, and the whole house said *whump*
 
 ---
 
-They went out together, because Maria said so, and because nobody wanted to be the one left inside.
+They went out together, because Maria said so, and because nobody wanted to be the one left inside. Luke held Paul's hand. Luna held Maria's. Lyla held on to the back of Luke's pajama shirt, which he allowed, just this once.
 
 The porch light made a yellow circle on the grass. Past it, in the dark, something was glowing.
 
@@ -168,4 +168,6 @@ Nobody was awake. Nobody heard.
 | **New powers** | All five suits, Earth form (machine): Paul's **Heavy Lift**, **Knit Repair** and **Thruster Hop**; Maria's **Family Shield**, **Healing Pulse** and **Soothe**; Luke's **Spider Climb**, **Tether** and **Safety Catch**; Luna's **Splat**, **Unstick** and **Slip 'n Slide**; Lyla's **Scan**, **Record** and **Holo Replay**. |
 | **Hidden clue** | The note that keeps humming after the screen goes dark. It's already in the house ([the twist](../MACHINE_GOD_AND_ELEMENTAL_SUITS.md#the-twist-earth-was-on-the-list)). |
 | **The move** | The boxes are there from the first scene. Leaving this house was always going to happen ([the house](../MACHINE_GOD_AND_ELEMENTAL_SUITS.md#the-house-a-foregone-conclusion)). |
+| **Shared moment** | Going out into the dark together, holding hands. "Everybody stay together." It's about facing the first scary thing as a family. See [family arcs](../FAMILY_ARCS.md). |
+| **Keepsake** | The symbol and the hum, Lyla's first card. It returns in the ending's flip-book. |
 | **Script** | [A1-00 to A1-03: First Contact](../scripts/A1-00_FIRST_CONTACT.md), [suit reveals](../SUIT_REVEALS_AND_STARTING_ABILITIES.md) |

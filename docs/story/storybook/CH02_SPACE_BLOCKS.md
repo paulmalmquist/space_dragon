@@ -102,6 +102,8 @@ The iguana bolted. Luna was ready. *Splut*, right in front of it, and it hit the
 
 Lyla caught it. Mostly. It bounced off her helmet first.
 
+Somewhere inside her visor, very quietly, something went *ding*. She'd kept that one: her sister's pink ramp, and the whole playground lit up underneath her.
+
 The commotion woke the real iguana on the fence, and he puffed himself up big and bobbed his head, very offended. Maria crouched near him, not too close. Something about her made the air feel slower, like a deep breath.
 
 "You're okay," she told him. "We're going."
@@ -175,4 +177,6 @@ When it got dark, the Builder Bugs went to sleep in a pile on top of the Core, w
 | **Combat** | One robot iguana: Standard, 2 sparks, hides and runs. It goes **Slipped**, then any family member's tap finishes it. It tips over, drops the piece and scuttles home. |
 | **New powers** | **Goo Ramp** (Luna) and **Holo Pad** (Lyla) launches, all five finishers, the **Slide and Spy** alley-oop, the **Builder Bugs**. |
 | **Install 1** | SOS note 1 (music box). The Core says its first words: "Lu… na." Star cookies. |
+| **Shared moment** | "Lyla! Want a ride?" The sisters' first team move. At home, Luke is left out and helps anyway by reading "cat" over the radio. See [family arcs](../FAMILY_ARCS.md). |
+| **Keepsake** | Luna's ramp, and Lyla in the air with the playground lit up below her. It returns in the ending's flip-book. |
 | **Script** | [Mission 1: Space Blocks](../scripts/A1-04-M1_SPACE_BLOCKS.md) |

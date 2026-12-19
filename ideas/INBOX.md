@@ -121,6 +121,21 @@ Receipt: **SD-100** · CONFIRMED musical direction. The [decision](../docs/decis
 
 ## Captured and connected
 
+### December 19, 2026 — A shared moment in every mission (SD-126)
+
+Source: owner, Space Dragon chat.
+
+> Ok so if we are driving at this ending or ending dynamic, make sure each mission hammers home an experience that’s shared between the family or members that resonates with the audience and builds their character to the audience/player
+
+**SD-126 · CONFIRMED rule; arcs, keepsakes and moments PROPOSED · in-progress.** [Family arcs](../docs/story/FAMILY_ARCS.md) and [decision update](../docs/decisions/2026-12-19-storybook-and-even-missions.md#update--a-shared-moment-in-every-mission-sd-126):
+
+- five character arcs;
+- every mission's shared moment becomes one of Lyla's keepsake cards;
+- the ending's flip-book is built from the keepsakes each family played;
+- a checklist for new missions.
+
+Chapters 1–9 gained a keepsake *ding* and Shared moment and Keepsake rows. Routed into the treatment, story index, ledger, order of operations and status.
+
 ### December 19, 2026 — We can show likeness (SD-125)
 
 Source: owner, Space Dragon chat. The owner had asked "How do we square the circle that the kids would grow up at the end and instantly mature and be caught up on the events?" and "Why do the parents not age them or do they?", and the assistant had proposed avoiding generated older faces. Then:

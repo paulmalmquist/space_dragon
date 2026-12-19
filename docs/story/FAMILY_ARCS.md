@@ -1,0 +1,70 @@
+# Family Arcs and Shared Moments
+
+**Date:** December 19, 2026 · **Tracking:** SD-126 · [decision](../decisions/2026-12-19-storybook-and-even-missions.md#update--a-shared-moment-in-every-mission-sd-126)  
+**Status:** the rule below is CONFIRMED owner direction. The arcs, the keepsakes and the Act I moments are PROPOSED.  
+**Source:** owner, Space Dragon chat, December 19, 2026:
+
+> Ok so if we are driving at this ending or ending dynamic, make sure each mission hammers home an experience that’s shared between the family or members that resonates with the audience and builds their character to the audience/player
+
+## The rule
+
+**Every mission carries one shared moment:**
+
+- it is an experience between family members, or the whole family;
+- it resonates with the people playing;
+- it builds a character the player will care about at the end.
+
+The [ending](MACHINE_GOD_AND_ELEMENTAL_SUITS.md#the-ending-letting-time-pass) only works if the player has *lived* the childhood that goes by in a blink. These moments are that childhood.
+
+## How the moments become the ending (PROPOSED)
+
+- **Every shared moment becomes a keepsake.** At the heart of each mission, Lyla's visor goes *ding*, and the moment becomes one of her archive cards. When Lyla is at home, she records it from the planning station.
+- **Keepsakes are always kept.** They're story beats, never missable, and never a learning record. Optional moments the player finds along the way add extra cards.
+- **The blink is made of them.** When the parents let time pass, the flip-book runs through *the keepsakes this family actually played*, then on into the years ahead. Every playthrough's ending is a little different, because it's built from what that family did.
+- **The Long Way keeps one card,** chosen from these.
+- **The post-game memory of the old living room** is chapter 9's keepsake, the last night in the house.
+- **Paying it off.** A moment that's set up in a mission should come back in the ending: a line, a gesture or a callback. Luna patting her chest is the model.
+
+## The five arcs (PROPOSED)
+
+Each arc runs from who they are on the first night to who they are when the helmets fold back.
+
+| Who | Starts as | Keeps learning | By the ending |
+| --- | --- | --- | --- |
+| **Paul** | The fixer. "I'll get it down." He carries everyone and does it for them. | To let them do it, and to be carried. A three-year-old launches him. He tells Luke, "You're leading this one. I'm coming with *you*." | He rides as a passenger while his grown child flies the dragon. |
+| **Maria** | The protector. "Everybody stay together." Her shield goes up before anyone asks. | To let go. Her son slings her onto a roof. She launches him into the sky herself: "Trust me?" | She opens her hands and lets time pass. |
+| **Luke** | Wants to be big *now*. Left at home, impatient: "I'm climbing something." | Patience and responsibility. He pulls his mother up a wall, reads the word that shows the way, and calls the countdown. | He carries the family. |
+| **Luna** | Fearless and independent. "I do it MYSELF." She splats first and asks later. | Gentleness: finding scared things softly, saying sorry, hugging a grumpy neighbor. | She's the heart. "In here." |
+| **Lyla** | Asks "why?" about everything, and watches and records it all. | To lead with what she sees. "Daddy, I launch you." Then she stops asking "why" and starts choosing: "Why *not*?" | The family's memory. Her archive is the flip-book and the old living room. |
+
+Paul's arc is the theme at family size. His first instinct is the machine god's line, *let me do that for you*, made out of love. Learning to let his kids do it themselves is the same lesson the worlds learn.
+
+## Act I: one shared moment per mission
+
+| Chapter | Shared moment | What it's about for the people playing | Arcs it moves | Keepsake |
+| --- | --- | --- | --- | --- |
+| [1 The Hum](storybook/CH01_THE_HUM.md) | Going out into the dark together, holding hands. "Everybody stay together." | Facing the first scary thing as a family | Maria protects, and Lyla asks her first "why" | The symbol and the hum (Lyla's first card) |
+| [2 Space Blocks](storybook/CH02_SPACE_BLOCKS.md) | "Lyla! Want a ride?" The sisters' first team move. At home, Luke reads "cat" over the radio. | Siblings becoming a team. Being left out, and helping anyway. | Luna's daring, Lyla's seeing, Luke's impatience | Luna's ramp, and Lyla in the air with the playground lit up below her |
+| [3 Rooftop Stars](storybook/CH03_ROOFTOP_STARS.md) | "Mama! I can pull you up." | The day your child can do something you can't | Luke starts carrying others, and Maria starts to let go | Mama sailing up the gym wall, with Luke at the top holding the line |
+| [4 Heavy Haul](storybook/CH04_HEAVY_HAUL.md) | Building the ramp together ("I did that." "You did."), then riding the cart home while Dad pushes | The ordinary magic of a big-store trip with Dad | Paul makes room for the kids to help | Dad pushing, Luke steering, and Luna riding on top like a queen |
+| [5 The Passenger](storybook/CH05_THE_PASSENGER.md) | Finding the frightened creature softly. "Trust me?" The sleepover. | Caring for something smaller than you, and a mother letting her son fly | Maria lets go, and Luna learns gentleness | The passenger asleep in the laundry basket: "It's a sleepover" |
+| [6 Parking Lot Chase](storybook/CH06_PARKING_LOT_CHASE.md) | Lyla on Dad's shoulders, then "Daddy, I launch you." | The moment a parent learns the smallest one can lift them | Paul is carried, and Lyla leads | Dad in the air over the parking lot. It's the one she keeps without the visor. |
+| [7 Countdown](storybook/CH07_COUNTDOWN.md) | Take-your-kid-to-work day, and Luke calling the countdown that finally reaches zero | Showing your child your world, and handing them the moment | Paul lets Luke lead, and Luke's patience pays off | Luke's face at the bunker window at zero |
+| [8 Across the Street](storybook/CH08_ACROSS_THE_STREET.md) | Saying sorry: Luna's apology, and Maria's for not coming over that night | Grown-ups apologize too, and grumpy can mean lonely | Luna moves from "myself" toward "in here" | The neighbor's hands and Luna's, both on the glowing Bridge |
+| [9 The Answer](storybook/CH09_THE_ANSWER.md) | Five hands on the Core, deciding together. "We were already packed." "Why *not*?" | Big family decisions made together, and leaving a home | All five, and Lyla moves from "why?" to "why not?" | The living room on the last night, which the family can visit later |
+
+## Writing a new mission
+
+Before a mission is written, answer these five questions:
+
+1. **What is the shared moment, and who shares it?** It belongs to the party: the leader and the sidekick, sometimes the third, sometimes the person at home.
+2. **Why will it land with the people playing?** Name the everyday truth behind it, the one any family would recognize.
+3. **Which arc does it move,** and in which direction?
+4. **What's the keepsake card?** Name one image Lyla records.
+5. **How does it come back?** Name a line, gesture or callback that returns in the ending or a later chapter.
+
+**Guardrails:**
+
+- **Every day, not private.** These are shared truths of family life, not private details of the real family.
+- **Their futures stay theirs.** Nothing scripts who the real kids grow up to be.
+- **Never at the cost of play.** A shared moment never blocks play, never demands reading while moving, and never turns a learning stop into a test.

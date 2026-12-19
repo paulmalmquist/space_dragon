@@ -156,6 +156,8 @@ The creature slept in the girls' room that night, in a laundry basket full of bl
 
 "It's a sleepover," whispered Luna.
 
+In the dark, from the other bed, came a very small *ding*.
+
 In the backyard, after everyone was asleep, three robot iguanas crept through the hedge to steal the Builder Bugs. The Bugs woke up, climbed on top of each other into a wall of tiny glowing bodies and stood their ground, and the iguanas thought about it and went home.
 
 ---
@@ -173,4 +175,6 @@ In the backyard, after everyone was asleep, three robot iguanas crept through th
 | **New powers** | **Bubble Bounce** (Maria's launch) and the **Bubble Rocket** alley-oop (Maria → Paul, ready for later). The passenger joins the family. |
 | **Install 4** | SOS note 4 (plucked strings). The Core says "Help." Cupcakes with candy wings. Overnight: the iguana night raid, which the Builder Bugs hold off. |
 | **Hidden clue** | The self-checkout's "*Let me do that for you*," and Luna's answer, "I do it MYSELF." It sets up [the machine god's helpers](../MACHINE_GOD_AND_ELEMENTAL_SUITS.md#what-he-wants) and the family's battle cry. |
+| **Shared moment** | Finding the frightened creature softly, Maria's "Trust me?" as she launches Luke, and the sleepover. Caring for something smaller than you. See [family arcs](../FAMILY_ARCS.md). |
+| **Keepsake** | The passenger asleep in the laundry basket: "It's a sleepover." It returns in the ending's flip-book. |
 | **Script** | [Mission 4: The Passenger](../scripts/A1-04-M4_THE_PASSENGER.md) |

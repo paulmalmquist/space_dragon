@@ -96,6 +96,8 @@ He went up in a perfect arc, higher than he'd ever been without a ladder, and he
 
 She held it up. She didn't say anything. She just went *ding*, very proudly, all by herself, without the visor.
 
+She didn't need the visor for that one. She was going to remember it anyway.
+
 ---
 
 One of the iguanas hadn't made it to the hedge. It was lying on its back under the cart corral, legs waving slowly, waiting to feel better.
@@ -160,4 +162,6 @@ There was one signal left on the map. Paul looked at it for a long time.
 | **New powers** | The **Tiny Launch** alley-oop. Lyla's Scan learns to see *inside* things (PROPOSED). Luke's **Spider Pounce** and more oop spots open around town. |
 | **Install 5** | SOS note 5 (cello). The Core says "Help… far… come." The wings flex over the street ("Please tell me that is a decoration"). A three-tier cake. Next dusk: the drone fly-over, chased off by the Builder Bugs. |
 | **Clue** | The Core's symbol glowing inside the neighbor's robot. It sets up [Across the Street](../scripts/A1-06B_ACROSS_THE_STREET.md). |
+| **Shared moment** | Lyla on Dad's shoulders, then "Daddy, I launch you." The moment a parent learns the smallest one can lift them. See [family arcs](../FAMILY_ARCS.md). |
+| **Keepsake** | Dad in the air over the parking lot. It's the one she keeps without the visor. It returns in the ending's flip-book. |
 | **Script** | [Mission 5: Parking Lot Chase](../scripts/A1-04-M5_PARKING_LOT_CHASE.md) |
