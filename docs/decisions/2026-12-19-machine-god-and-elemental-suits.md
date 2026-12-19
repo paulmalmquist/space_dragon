@@ -180,6 +180,29 @@ OPEN: his final look; the empty machine's name; the element choices and order; h
 
 **Still binding:** the family was not preselected; the SOS reached them accidentally because Earth was in range. Nobody is hurt. There is no fail state.
 
+## Update — the grown kids' last fight, and two endings (SD-122, SD-123)
+
+**Owner, same chat, December 19:** first wondering aloud (SD-122), then deciding (SD-123):
+
+> I’m wondering aloud if it’s a more powerful ending to accept the time game (let’s say 25 years) and play a final mission as the children (overpowered) to defeat Morrow and reverse time back to the kids being 3 and 5
+
+> Good thing about games is we can have multiple endings
+
+**CONFIRMED (SD-123):** the game has multiple endings.
+
+**PROPOSED** in the [treatment](../story/MACHINE_GOD_AND_ELEMENTAL_SUITS.md#two-endings):
+
+- **The last fight.** After the parents let time pass (SD-119, unchanged), the last mission is played as the grown, overpowered kids against the Hollow, Morrow's empty machine body. Morrow himself stays redeemed as the Lodestar. Helmets stay up throughout.
+- **The choice.** The grown kids choose between two endings:
+  - **Let Them Grow:** the years stay passed, and the family goes home to Viera with a grown kid piloting.
+  - **The Long Way:** the grown kids give the skipped years back. Time turns back to the kids being 3 and 5, to be lived again one day at a time. The parents remember who their children become; the kids don't.
+- **Shared rules:**
+  - holding on is never an ending;
+  - either ending can be revisited;
+  - the amount of time stays unnamed on screen, with a working number of about 25 years.
+
+**Why The Long Way is not the temptation:** the villain offered stopped time ("always this small"). The Long Way returns time to be lived, and the kids still grow up.
+
 ## Verification
 
 Documentation checks only: `python3 tools/check_foundation.py`, the unit tests, `python3 tools/verify_family_references.py`, `git diff --check` and a local Markdown link check. Gameplay, music and art are NOT TESTED by this decision.

@@ -1,7 +1,7 @@
 # Morrow, the Machine God, and the Suits That Learn Each World
 
 **Date:** December 19, 2026  
-**Tracking:** SD-114, SD-115 (his goal), SD-116 (the gaps confirmed; the theme), SD-117 (technology is a means), SD-118 (the tempter), SD-119 (the ending), SD-120 (Earth was on the list; the dilemma) · [decision](../decisions/2026-12-19-machine-god-and-elemental-suits.md)  
+**Tracking:** SD-114, SD-115 (his goal), SD-116 (the gaps confirmed; the theme), SD-117 (technology is a means), SD-118 (the tempter), SD-119 (the ending), SD-120 (Earth was on the list; the dilemma), SD-122 and SD-123 (the grown kids' last fight; two endings) · [decision](../decisions/2026-12-19-machine-god-and-elemental-suits.md)  
 **Status:** The owner's direction quoted below is CONFIRMED. Everything else here is PROPOSED for owner review: scenes, lines, names, element assignments, power names and mission pitches.  
 **Source:** owner, Space Dragon chat, December 19, 2026 (preserved in the [inbox](../../ideas/INBOX.md#december-19-2026--machine-god-elemental-suits-secret-earth-act-sd-114)):
 
@@ -40,6 +40,12 @@ And the ending (SD-119, CONFIRMED; [inbox](../../ideas/INBOX.md#december-19-2026
 And the twist and the dilemma (SD-120, CONFIRMED; [inbox](../../ideas/INBOX.md#december-19-2026--earth-was-on-the-list-sd-120)):
 
 > The SOS details other worlds that have been threatened and it’s a twist and secret that earth has been too.  So they think they have been acting for others but when faced with the choice themselves, it hits home when returning to earth … so save earth and lose their kids childhood or stay in the quiet and slowly succumb to the machine god
+
+And the endings (SD-122, SD-123; [inbox](../../ideas/INBOX.md#december-19-2026--multiple-endings-sd-123)):
+
+> I’m wondering aloud if it’s a more powerful ending to accept the time game (let’s say 25 years) and play a final mission as the children (overpowered) to defeat Morrow and reverse time back to the kids being 3 and 5
+>
+> Good thing about games is we can have multiple endings
 
 This document owns the revision. Where it differs from the [villain arc](VILLAIN_ARC.md), the [suit reveals](SUIT_REVEALS_AND_STARTING_ABILITIES.md) or the [Acts II & III overview](ACTS_II_III_THE_ROAD_TO_VIERA.md), this document wins. The [campaign contract](CAMPAIGN_STRUCTURE.md) still fixes the counts: four planets and Viera with five missions each, a party of at most three, and the move to Viera.
 
@@ -375,7 +381,9 @@ And for the first time it isn't a trick. It can do it, and both halves are true.
 
 **The choice (PROPOSED).** No prompt and no timer. The game simply waits. If the parents hold on, they **slowly succumb**, gently and without anyone getting hurt. Gold creeps in from the edges of the room. The colors soften toward gold, the music narrows toward one held note, and the kids' laughter starts to repeat, like a Keep's replay. Outside the window, the street goes still. Nothing scary happens and there's no game over; it just keeps getting quieter. At any moment the parents can let go, and everything comes back. Paul and Maria each have to do it; at the family couch, that can be two players, each opening their hands. Single player: Dad, then Mom.
 
-**The morph.** They let go. Earth's Keep breaks, and time comes in through the windows like a sunrise. The suits, which have always adapted to whoever wears them, grow with the kids, and the kids grow up in front of their parents: Luke, Luna and Lyla as their adult selves. Mom and Dad get a little gray at the temples too; the time passed for them as well. Hearth, Earth's own element, wakes in all five suits at once. The Hollow has nothing left to keep and no question left to ask. It powers down the way every robot in the game does: sparks, a slump, its lights fading. Earth wakes mid-sentence.
+**The morph.** They let go. Earth's Keep breaks, and time comes in through the windows like a sunrise. The suits, which have always adapted to whoever wears them, grow with the kids, and the kids grow up in front of their parents: Luke, Luna and Lyla as their adult selves. Mom and Dad get a little gray at the temples too; the time passed for them as well. Hearth, Earth's own element, wakes in all five suits at once. Earth wakes mid-sentence.
+
+The Hollow loses its grip on the house, but not its question.
 
 **Why it lands:**
 
@@ -392,13 +400,36 @@ And for the first time it isn't a trick. It can do it, and both halves are true.
 - **Nobody is gone.** Time passing never implies that anyone has died or been lost; the neighbor is gray, and that's all.
 - **The choice can't fail.** Holding on is a slow, gentle fade into gold, never harm and never a game over, and letting go is always possible.
 
-### How it ends
+### The last fight: the grown kids
 
-PROPOSED, with the final image OPEN. The computer in the living room plays the full SOS one last time, answered. The neighborhood celebration from the current A3-09 coda moves here, with everyone a little older: the cake, the lawn, the neighbor on her porch with the Hush's pebble.
+PROPOSED, from the owner's SD-122 idea. The Hollow pulls itself up out of the house: the whole empty shape of Morrow's machine body, gold and enormous, still asking its question. The last mission is played as **the grown kids, overpowered on purpose**. They have every element from every world plus Hearth, all at once, every alley-oop is open, and Luke flies the dragon. Mom and Dad fight beside them, a little gray, following for the first time instead of leading. Helmets stay up the whole fight, so no adult faces are ever invented.
 
-Then the family goes **home to Viera**. One proposal for the last image is a reversal: for the first time, one of the grown kids flies the dragon, still one pilot, and Mom and Dad ride as passengers. The Lanemother's other line closes it: *"They always leave. And they always come home."* The Lodestar is steady, and the lane between Earth and Viera is open for good. Free travel between the worlds opens as the post-game.
+It ends the way the first answer started. Grown Luna pats her chest, the same gesture she made at three. This time the Hollow understands, because it has just watched two parents let go. It powers down the way every robot in the game does: sparks, a slump, its lights fading.
 
-In the post-game, the old living room stays exactly as it was on the night the SOS came: the same couch, the same toys, the computer humming. Anyone can walk in at any time, and anyone can always walk out. It's the one kept place in the game that holds nobody, a memory instead of a Keep.
+### Two endings
+
+**CONFIRMED (SD-123): the game has multiple endings.** The two below are PROPOSED. Everything up to here is shared. Then, in the kept living room, the choice passes to the grown kids: the parents chose once, and now the kids choose. The game waits, as before. Both choices are honest, and neither is the Hollow's offer.
+
+**Ending 1: Let Them Grow.** The kids leave the room as it is. The years are gone, but the kids are grown and whole.
+
+- The computer in the living room plays the full SOS one last time, answered.
+- The neighborhood celebration from the current A3-09 coda moves here, with everyone a little older: the cake, the lawn, the neighbor on her porch with the Hush's pebble.
+- Then the family goes **home to Viera**. One of the grown kids flies the dragon, still one pilot, and Mom and Dad ride as passengers. The Lanemother's other line closes it: *"They always leave. And they always come home."* The Lodestar is steady, and the lane between Earth and Viera is open for good.
+
+**Ending 2: The Long Way** (from SD-122). The years didn't pass for Mom and Dad. They were skipped, released all at once when the Quiet let go, which is why the kids grew up in a moment.
+
+- **The gift.** The grown kids gather those skipped years with Hearth and give them back to their parents. Time turns back to the kids being 3 and 5, and the years go back to the beginning to be lived again, one day at a time.
+- **The cost.** The kids won't remember being grown. The parents will. They're the only ones who know who their children grow up to be, and Lyla's archive keeps one card of it.
+- **The last image.** Three-year-old Luna in the living room pats her chest, and Paul and Maria look at each other, knowing. Then home to Viera, the long way. Earth stays free, Morrow stays the Lodestar, and only the family's skipped years come back.
+- **Why it isn't the temptation.** Morrow and the Hollow offered stopped time: *always today, always this small*. The Long Way gives time back to be lived. The kids still grow up, just slowly, with their parents there for every day of it. Held is not the same as given.
+
+**Shared rules:**
+
+- **Holding on is still not an ending.** If the parents never let go, the game waits: a slow fade into gold, never a game over.
+- **Who chooses.** The grown kids choose. If the family plays this together years from now, the real kids are the ones choosing.
+- **Nothing is lost.** After either ending, the family can return to the living room and choose the other, and Lyla's archive keeps both.
+- **The amount of time** stays unnamed on screen. The owner's working number is about 25 years.
+- **The post-game, in both endings:** free travel between the worlds, and the old living room kept exactly as it was on the night the SOS came. Anyone can walk in at any time, and anyone can always walk out. It's the one kept place in the game that holds nobody, a memory instead of a Keep.
 
 ### Hearth, one line each
 
@@ -436,4 +467,4 @@ In the post-game, the old living room stays exactly as it was on the night the S
 - **After the kids grow up:** who flies the dragon home, and what does each grown kid do next?
 - **The twist's clues:** is the thread of gold on the blue planet in A1-07 the right hidden clue, and should anyone in Act I almost notice it?
 - **The parents:** do they age with the time that passed (proposed: a little gray), or stay as they are?
-- **A final mission as the grown kids (SD-122, OPEN):** the owner wondered aloud whether it would be stronger to accept the time jump (say 25 years), play a final mission as the grown, overpowered children, defeat Morrow and reverse time back to the kids being 3 and 5. Undecided; the confirmed SD-119 ending stands until the owner chooses.
+- **The two endings:** are Let Them Grow and The Long Way the right pair, which one plays if the family can't decide, and what should they be called?

@@ -121,6 +121,21 @@ Receipt: **SD-100** · CONFIRMED musical direction. The [decision](../docs/decis
 
 ## Captured and connected
 
+### December 19, 2026 — Multiple endings (SD-123)
+
+Source: owner, Space Dragon chat, after SD-122 and the assistant's suggestion of a memory-room ending instead of a rewind.
+
+> Good thing about games is we can have multiple endings
+
+**SD-123 · CONFIRMED multiple endings; details PROPOSED · planned.** [Decision update](../docs/decisions/2026-12-19-machine-god-and-elemental-suits.md#update--the-grown-kids-last-fight-and-two-endings-sd-122-sd-123) and [treatment](../docs/story/MACHINE_GOD_AND_ELEMENTAL_SUITS.md#two-endings).
+
+- **Proposed:** a last fight played as the grown, overpowered kids against the Hollow, then their choice between two endings:
+  - **Let Them Grow:** the years stay passed;
+  - **The Long Way:** the skipped years are given back, and time returns to the kids being 3 and 5, with the parents remembering.
+- **SD-122 is folded in here.**
+
+Routed into the campaign structure, order of operations (E2-M5), ledger and status. Next: the default ending and the names.
+
 ### December 19, 2026 — Play the ending as the grown kids? (SD-122)
 
 Source: owner, Space Dragon chat, wondering aloud.
