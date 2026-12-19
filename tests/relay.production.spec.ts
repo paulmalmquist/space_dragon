@@ -1,0 +1,42 @@
+import { test, expect } from '@playwright/test';
+
+test.use({ viewport: { width: 900, height: 563 } });
+
+test('Relay Run opens from home, pauses, reaches the roof, flies home and replays', async ({ page }) => {
+  test.setTimeout(300_000);
+  const errors: string[] = [];
+  page.on('pageerror', error => errors.push(error.message));
+  await page.goto('./');
+  await page.getByRole('link', { name: /Relay Run/ }).click({ timeout: 60_000 });
+  const body = page.locator('body');
+  const phase = (value: string) => expect(body).toHaveAttribute('data-phase', value, { timeout: 100_000 });
+  await phase('intro');
+  await page.keyboard.press('Enter');
+  await phase('run');
+  await page.keyboard.press('Escape');
+  await phase('paused');
+  await page.keyboard.press('Escape');
+  await phase('run');
+  await page.keyboard.down('Shift');
+  await page.keyboard.down('w');
+  await expect(body).toHaveAttribute('data-signals', '1', { timeout: 60_000 });
+  await page.keyboard.press('Space');
+  await phase('summit');
+  await page.keyboard.up('w');
+  await page.keyboard.up('Shift');
+  await expect(body).toHaveAttribute('data-signals', '3');
+  await page.reload();
+  await phase('intro');
+  await page.getByRole('button', { name: 'Continue' }).click();
+  await phase('summit');
+  await page.keyboard.press('Enter');
+  await phase('flight');
+  await page.keyboard.down('Shift');
+  await phase('finish');
+  await page.keyboard.up('Shift');
+  await expect(body).toHaveAttribute('data-rings', '2');
+  await page.getByRole('button', { name: 'Play again' }).click();
+  await phase('run');
+  await expect(body).toHaveAttribute('data-signals', '0');
+  expect(errors).toEqual([]);
+});

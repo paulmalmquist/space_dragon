@@ -6,7 +6,8 @@ button, textarea { font: inherit; }
 button { cursor: pointer; }
 button:disabled { cursor: default; opacity: .7; }
 button:focus-visible, a:focus-visible, canvas:focus-visible, textarea:focus-visible { outline: 2px solid #84e2ec; outline-offset: 4px; }
-.masthead { padding: 28px 4vw; display: flex; align-items: center; gap: 28px; border-bottom: 1px solid #ffffff0b; }
+.relay-link { color:#ffd778; font-weight:700; white-space:nowrap; text-decoration:none; }
+.masthead { flex-wrap: wrap; padding: 28px 4vw; display: flex; align-items: center; gap: 28px; border-bottom: 1px solid #ffffff0b; }
 .wordmark { color: #f0f4f9; font-size: 13px; font-weight: 750; letter-spacing: .2em; text-decoration: none; white-space: nowrap; }
 .mark { color: #95dce9; font-size: 26px; margin-right: 10px; vertical-align: middle; }
 .build-label { margin-left: auto; color: #7d91aa; letter-spacing: .12em; font-size: 10px; }

@@ -2,6 +2,12 @@
 
 A family of five accidentally receives rescue equipment sent with an SOS. They recover its scattered components around their familiar Florida town, assemble a giant mecha dragon, and choose to answer the call in another universe. Their supportive neighborhood cheers them on; a fictional across-the-street neighbor wants the dragon gone.
 
+## Play Relay Run
+
+From a checkout with the public Git LFS assets and Node 24, run `npm ci` and `npm start`. Choose **Relay Run** on the home page, or open `/space-dragon/relay/` on the local server. For a portable file, run `npm run relay:offline` and open `artifacts/relay/Space-Dragon-Relay-Run.html` in a WebGL browser.
+
+Hold W or push the left stick up to follow the signal. Hold Shift or a trigger to sprint and tap Space or Cross/A to swing under a bridge. Walk into the luminous arrows to climb. After boarding, steer with A/D and rise or dive with W/S. Missing rings is safe. The [run report](docs/reports/2026-12-17-relay-run.md) includes Unity commands and the verification boundary.
+
 **Status:** a third-person walking slice now sits alongside First Contact: a visible person, room/backyard navigation, a follow camera, nearby interactions, and one saved practice pickup. First Contact retains its narrated/help/suit/scan/map flow and Blender/KTX2 pod. Home/character art remains provisional; the Lenovo/Chrome family playtest and a deployed game are still ahead.
 
 **Planned game location:** `paulmalmquist.com/space-dragon`. The existing homepage must remain intact. This is a target route, not a claim that the game is live.

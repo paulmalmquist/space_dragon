@@ -57,6 +57,13 @@ namespace SpaceDragon.Playground
         [SerializeField] private RenderPipelineAsset pipeline;
         [SerializeField] private AudioSource voice;
 
+        [SerializeField] private RelayRunDistrict district;
+        private bool IsRelay => district != null;
+        private bool routeAssist = true;
+        private string ActiveSaveKey => IsRelay ? "space-dragon.relay-run.v1" : SaveKey;
+        private string ActiveBackupKey => IsRelay ? "space-dragon.relay-run.v1.backup" : BackupKey;
+        private float StartPitch => IsRelay ? 0.18f : BasePitch;
+
         private TraversalWorld world;
         private PlaygroundSession session;
         private IPlaygroundStore store;
@@ -86,6 +93,8 @@ namespace SpaceDragon.Playground
             pipeline = renderPipeline; voice = audio;
         }
 
+        public void UseRelayDistrict(RelayRunDistrict value) { district = value; }
+
         /// <summary>Tests replace PlayerPrefs before Start.</summary>
         public void UseStore(IPlaygroundStore replacement) { store = replacement; }
 
@@ -99,8 +108,9 @@ namespace SpaceDragon.Playground
                 QualitySettings.renderPipeline = pipeline;
                 ownsPipeline = true;
             }
-            world = LukePlaygroundData.Create();
-            session = new PlaygroundSession(world);
+            world = IsRelay ? RelayRunData.Create() : LukePlaygroundData.Create();
+            session = IsRelay ? new PlaygroundSession(world, collect: RelayRunProgress.Collect) : new PlaygroundSession(world);
+            cameraPitch = StartPitch;
         }
 
         private void Start()
@@ -129,26 +139,38 @@ namespace SpaceDragon.Playground
             Cursor.visible = true;
         }
 
-        private void OnApplicationFocus(bool focused) { if (!focused && initialized) { SaveNow(); session.Settle(); } }
+        private void OnApplicationFocus(bool focused) { if (!focused && initialized) { if (IsRelay) SetPaused(true); else { SaveNow(); session.Settle(); } } }
         private void OnApplicationPause(bool pausing) { if (pausing && initialized) SaveNow(); }
 
         // ---------- Saving ----------
         private void LoadSave()
         {
-            string primary = store.Read(SaveKey);
+            string primary = store.Read(ActiveSaveKey);
             var status = session.Restore(primary);
             if (status == PlaygroundSaveStatus.Unreadable)
             {
                 // An unreadable save falls back to the last one that was known to be good.
-                var recovered = session.Restore(store.Read(BackupKey));
+                primary = store.Read(ActiveBackupKey);
+                var recovered = session.Restore(primary);
                 saveNotice = recovered == PlaygroundSaveStatus.Restored || recovered == PlaygroundSaveStatus.RecoveredPosition
                     ? "Your last practice save could not be read. An earlier one was restored."
                     : "Your practice save could not be read. Starting fresh.";
                 if (recovered == PlaygroundSaveStatus.Unreadable || recovered == PlaygroundSaveStatus.Newer) session.Reset();
             }
             else if (status == PlaygroundSaveStatus.Newer) saveNotice = "This save is from a newer build. It is kept safe and will not be changed.";
-            else if (status == PlaygroundSaveStatus.RecoveredPosition) saveNotice = "Sparks restored. You start back in the living room.";
+            else if (status == PlaygroundSaveStatus.RecoveredPosition) saveNotice = IsRelay ? "Signals restored. Back at the plaza." : "Sparks restored. You start back in the living room.";
             else saveNotice = "";
+            if (IsRelay && session.IsCollected(RelayRunData.Receiver))
+            {
+                // An interrupted flight returns to the rooftop launch checkpoint.
+                var receiver = Array.Find(world.sparks, spot => spot.id == RelayRunData.Receiver);
+                session.Place(receiver.x, receiver.z, Math.PI, receiver.y);
+                int best = -1;
+                foreach (string line in primary.Split('\n'))
+                    if (line.StartsWith("gates=") && int.TryParse(line.Substring(6), out int value) && value >= 0 && value <= RelayRunData.Gates.Length)
+                        best = value;
+                district.Restore(best);
+            }
             lastGood = session.Snapshot();
         }
 
@@ -158,19 +180,26 @@ namespace SpaceDragon.Playground
             var save = session.Snapshot(lastGood);
             lastGood = save;
             string text = PlaygroundSession.Encode(save);
-            string current = store.Read(SaveKey);
+            if (IsRelay && district.Best >= 0) text += "gates=" + district.Best + "\n";
+            string current = store.Read(ActiveSaveKey);
             if (current == text) return;
             PlaygroundSession.Decode(current, out var status);
-            if (status == PlaygroundSaveStatus.Restored) store.Write(BackupKey, current);
-            store.Write(SaveKey, text);
+            if (status == PlaygroundSaveStatus.Restored) store.Write(ActiveBackupKey, current);
+            store.Write(ActiveSaveKey, text);
             store.Flush();
         }
 
         private void ResetPractice()
         {
             session.Reset();
+            if (IsRelay)
+            {
+                district.Restore(-1);
+                avatar.gameObject.SetActive(true);
+            }
             lastGood = null;
-            saveNotice = "Practice reset.";
+            saveNotice = IsRelay ? "Relay reset." : "Practice reset.";
+            celebration = 0;
             SaveNow();
             RefreshSparks();
             cameraYaw = (float)session.Hero.yaw;
@@ -245,6 +274,23 @@ namespace SpaceDragon.Playground
             if (input.pausePressed) SetPaused(!paused);
             if (paused) return;
             clock += seconds;
+            if (IsRelay && session.IsCollected(RelayRunData.Receiver))
+            {
+                district.Present(clock, true);
+                if (input.jumpPressed && (!district.Aboard || district.Flight.Finished)) BoardDragon();
+                if (district.Aboard)
+                {
+                    int previousScore = district.Best;
+                    int previousHits = district.Flight.Hits;
+                    bool hadFinished = district.Flight.Finished;
+                    district.Fly(seconds, input.move, input.power, gameCamera);
+                    if (!hadFinished && district.Flight.Finished) Play(finishSound, 0.55f);
+                    else if (district.Flight.Hits > previousHits) Play(sparkSound, 0.32f);
+                    if (district.Best != previousScore) SaveNow();
+                }
+                else district.ShowRendezvous(seconds, clock, gameCamera, world.sparks[world.sparks.Length - 1]);
+                return;
+            }
 
             if (input.look.sqrMagnitude > 0)
             {
@@ -252,11 +298,12 @@ namespace SpaceDragon.Playground
                 cameraPitch = Mathf.Clamp(cameraPitch - input.look.y * Mathf.Deg2Rad, 0.12f, 1.05f);
                 manualLook = 1.6f;
             }
-            if (input.recenter) { cameraYaw = (float)session.Hero.yaw; cameraPitch = BasePitch; manualLook = 0; }
+            if (input.recenter) { cameraYaw = (float)session.Hero.yaw; cameraPitch = StartPitch; manualLook = 0; }
 
             // Movement is relative to the camera, as in the browser slice.
             double moveX = Math.Sin(cameraYaw) * input.move.y + Math.Cos(cameraYaw) * input.move.x;
             double moveZ = Math.Cos(cameraYaw) * input.move.y - Math.Sin(cameraYaw) * input.move.x;
+            if (IsRelay && routeAssist) RelayRunProgress.Guide(session, input.move.y, input.move.x, ref moveX, ref moveZ);
             if (input.jumpPressed) session.PressJump();
             int before = session.SparkCount;
             session.Advance(seconds, moveX, moveZ, input.jumpHeld, input.power);
@@ -282,10 +329,24 @@ namespace SpaceDragon.Playground
             Present(seconds, false);
         }
 
+        private void BoardDragon()
+        {
+            district.Board();
+            avatar.gameObject.SetActive(false);
+            if (tether != null) tether.enabled = false;
+            if (reticle != null) reticle.gameObject.SetActive(false);
+            Play(tetherSound, 0.48f);
+        }
+
         // ---------- Drawing ----------
         private void Present(float seconds, bool snap)
         {
             var hero = session.Hero;
+            if (IsRelay)
+            {
+                district.Present(clock, session.IsCollected(RelayRunData.Receiver));
+                if (district.Aboard) { avatar.gameObject.SetActive(false); district.Fly(0, Vector2.zero, false, gameCamera); return; }
+            }
             var from = session.Previous;
             float alpha = (float)session.Alpha;
             var position = new Vector3(
@@ -458,6 +519,17 @@ namespace SpaceDragon.Playground
         private string Prompt()
         {
             var hero = session.Hero;
+            if (IsRelay)
+            {
+                if (session.IsCollected(RelayRunData.Receiver))
+                {
+                    if (!district.Aboard) return "SOS transmitted · Space / Cross to board the dragon";
+                    return district.Flight.Finished ? "Home safely · Space / Cross to fly again" : "Steer through the rings · hold SHIFT or trigger to boost";
+                }
+                if (hero.mode == HeroMode.Climb) return "Keep moving toward the wall to climb";
+                if (session.SparkCount == session.TotalSparks - 1)
+                    return hero.groundId == "tower" ? "Step onto the receiver" : "Climb the amber wall to the rooftop receiver";
+            }
             if (celebration > 0) return "Every practice spark found. Nice flying!";
             if (hero.mode == HeroMode.Swing) return "Swinging · let go of SHIFT to fly · SPACE to leap off";
             if (hero.mode == HeroMode.Catch) return "Safety catch · back to solid ground";
@@ -467,7 +539,7 @@ namespace SpaceDragon.Playground
                 if (candidate != null) return candidate.perch ? "Hold SHIFT · zip to the gold perch ring" : "Hold SHIFT · swing from the blue ring";
             }
             if (hero.mode == HeroMode.Air) return hero.hopAvailable ? "SPACE again · thruster hop" : "Steer with the move keys";
-            return "Run · jump · swing. Find the practice sparks.";
+            return IsRelay ? "Follow the amber signals to the receiver" : "Run · jump · swing. Find the practice sparks.";
         }
 
         private void EnsureStyles()
@@ -489,18 +561,28 @@ namespace SpaceDragon.Playground
             float width = Screen.width / scale, height = Screen.height / scale;
 
             GUILayout.BeginArea(new Rect(16, 16, 330, paused ? 330 : 150), GUI.skin.box);
-            GUILayout.Label("LUKE'S PLAYGROUND", titleStyle);
-            GUILayout.Label("Practice sparks: " + session.SparkCount + " / " + session.TotalSparks, bodyStyle);
+            GUILayout.Label(IsRelay ? "RELAY RUN" : "LUKE'S PLAYGROUND", titleStyle);
+            if (IsRelay)
+            {
+                int required = session.TotalSparks - 1;
+                if (district.Aboard)
+                    GUILayout.Label("Flight gates  " + district.Flight.Hits + " / " + RelayRunData.Gates.Length, bodyStyle);
+                else GUILayout.Label("Signals  " + Math.Min(session.SparkCount, required) + " / " + required, bodyStyle);
+                if (!paused && session.IsCollected(RelayRunData.Receiver) && (!district.Aboard || district.Flight.Finished))
+                    if (GUILayout.Button(district.Aboard ? "Fly again" : "Board the dragon", buttonStyle)) BoardDragon();
+            }
+            else GUILayout.Label("Practice sparks: " + session.SparkCount + " / " + session.TotalSparks, bodyStyle);
             if (saveNotice.Length > 0) GUILayout.Label(saveNotice, bodyStyle);
             if (paused)
             {
                 GUILayout.Label("Paused.", bodyStyle);
+                if (IsRelay) routeAssist = GUILayout.Toggle(routeAssist, "Guide forward movement toward the next signal");
                 GUILayout.Label("WASD / arrows or left stick: move\nSPACE or A: jump, again in the air to hop\nSHIFT or a trigger: sprint, tether in the air\nMouse, Q/E or right stick: look · R: recenter", bodyStyle);
                 if (GUILayout.Button("Resume · Escape / Start", buttonStyle)) SetPaused(false);
-                if (!confirmReset) { if (GUILayout.Button("Reset practice sparks…", buttonStyle)) confirmReset = true; }
+                if (!confirmReset) { if (GUILayout.Button(IsRelay ? "Replay Relay Run…" : "Reset practice sparks…", buttonStyle)) confirmReset = true; }
                 else
                 {
-                    GUILayout.Label("Forget every spark and start again?", bodyStyle);
+                    GUILayout.Label(IsRelay ? "Reset the signals and return to the plaza?" : "Forget every spark and start again?", bodyStyle);
                     GUILayout.BeginHorizontal();
                     if (GUILayout.Button("Yes, reset", buttonStyle)) { ResetPractice(); SetPaused(false); }
                     if (GUILayout.Button("Keep them", buttonStyle)) confirmReset = false;

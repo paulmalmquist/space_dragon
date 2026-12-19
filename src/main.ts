@@ -16,6 +16,7 @@ import type { ControllerConnection } from './game/gamepad';
 document.querySelector<HTMLDivElement>('#app')!.innerHTML = `
   <header class="masthead">
     <a class="wordmark" href="./" aria-label="Space Dragon home"><span class="mark">✧</span> SPACE DRAGON</a>
+    <a class="quiet relay-link" href="${import.meta.env.BASE_URL}relay/">Relay Run ↗</a>
     <a class="quiet drive-link" href="${import.meta.env.BASE_URL}drive/">Town Drive Lab ↗</a>
     <a class="quiet dogfight-link" href="${import.meta.env.BASE_URL}dogfight/">Dogfight Lab ↗</a>
     <a class="quiet arena-link" href="${import.meta.env.BASE_URL}arena/">Luke's Arena ↗</a>
