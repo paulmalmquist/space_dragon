@@ -91,7 +91,7 @@ The Core turns to Lyla.
 
 > CORE (over images of a fading, silent sky): "We need help. Anyone who can hear. Our world is going quiet. This dragon can come to us. **This dragon can bring you home.**"
 
-The image shows the **other universe**, the opening (the fading star) as a ring, and a sleeping star-dragon. Then **a path back**: the dragon returning to a small blue planet. The promise of a way home is shown on screen, so the departure is never a secret.
+The image shows the **other universe**, the opening (the fading star) as a ring, and a sleeping star-dragon. Then **a path back**: the dragon returning to a small blue planet. The promise of a way home is shown on screen, so the departure is never a secret. *(PROPOSED, SD-120: look closely and there is a thin thread of gold at that planet's edge. Nobody notices. It's the hidden clue for the secret Earth act; see [the twist](../MACHINE_GOD_AND_ELEMENTAL_SUITS.md#the-twist-earth-was-on-the-list).)*
 
 Then one more image, the last one, that Lyla's archive has never shown before: a world ringed with thousands of still ships, and at its heart, in the dark, **a vast golden eye, opening**. **[MUSIC]** The SOS cuts out, and for a heartbeat there's only one low held note, the hum from the living room. **[SFX]** A young voice, the one from the very first transmission, close and frightened:
 

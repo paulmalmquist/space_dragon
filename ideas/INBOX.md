@@ -121,6 +121,23 @@ Receipt: **SD-100** · CONFIRMED musical direction. The [decision](../docs/decis
 
 ## Captured and connected
 
+### December 19, 2026 — Earth was on the list (SD-120)
+
+Source: owner, Space Dragon chat.
+
+> The SOS details other worlds that have been threatened and it’s a twist and secret that earth has been too.  So they think they have been acting for others but when faced with the choice themselves, it hits home when returning to earth … so save earth and lose their kids childhood or stay in the quiet and slowly succumb to the machine god
+
+**SD-120 · CONFIRMED; clues and mechanism PROPOSED · planned.** [Decision update](../docs/decisions/2026-12-19-machine-god-and-elemental-suits.md#update--earth-was-on-the-list-and-the-dilemma-sd-120) and [treatment](../docs/story/MACHINE_GOD_AND_ELEMENTAL_SUITS.md#the-twist-earth-was-on-the-list). Proposed:
+
+- **The clue:** a thread of gold on the blue planet in A1-07's "path back" frame that nobody notices.
+- **The first hint:** A1-00's lingering hum was already in the house.
+- **Earth's Keep:** the slowest of all, arriving as convenience; the Hollow wakes it.
+- **The reveal:** Lyla zooms into the SOS's last frame on Viera: "That's our street."
+- **Why it costs the kids' childhood:** the Quiet the family carried home is the same one taking Earth.
+- **Holding on:** a slow, gentle succumbing, never a game over.
+
+Routed into the campaign structure, A1-07, order of operations (E2-M1), vision, ledger and status. Next: confirm the gold-thread clue.
+
 ### December 19, 2026 — The ending: letting time pass (SD-119)
 
 Source: owner, Space Dragon chat, after reflecting that making the game freezes an image of the family he can revisit when the kids are older and the family has moved.

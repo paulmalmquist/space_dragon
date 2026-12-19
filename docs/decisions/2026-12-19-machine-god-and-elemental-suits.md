@@ -150,6 +150,36 @@ OPEN: his final look; the empty machine's name; the element choices and order; h
 
 **What it changes:** the earlier proposed finale, "let the old house go," becomes letting time pass. The house goodbye folds into it. The parents' refusal at the Forge ("They're supposed to grow up") becomes the setup. The A3-09 coda still moves to the secret act, now with everyone older. The Viera home stands.
 
+## Update — Earth was on the list, and the dilemma (SD-120)
+
+**Owner, same chat, December 19:**
+
+> The SOS details other worlds that have been threatened and it’s a twist and secret that earth has been too.  So they think they have been acting for others but when faced with the choice themselves, it hits home when returning to earth … so save earth and lose their kids childhood or stay in the quiet and slowly succumb to the machine god
+
+**CONFIRMED:**
+
+- The SOS details the other threatened worlds. It's a twist and a secret that Earth has been threatened too.
+- The family believes they're acting for others, and the choice hits home when they return to Earth.
+- The dilemma is to save Earth and lose their kids' childhood, or stay in the Quiet and slowly succumb to the machine god.
+
+**PROPOSED** in the [treatment](../story/MACHINE_GOD_AND_ELEMENTAL_SUITS.md#the-twist-earth-was-on-the-list):
+
+- **The clue hidden in plain sight.** A1-07's "path back" frame, the dragon returning to a small blue planet, has a thin thread of gold at the planet's edge that nobody notices.
+- **The first hint.** A1-00's lingering hum was already in the house.
+- **Earth's Keep.** It is the slowest of all and arrived as convenience, long before the game begins. "Earth was in range" because it was already his.
+- **The Hollow.** It wakes Earth's Keep fully after Morrow lets go.
+- **The reveal.** It comes on the first evening on Viera, when Lyla zooms into the last frame of the SOS: "That's our street."
+- **The tie to the kids.** The family carried the Quiet home, and it's the same Quiet taking Earth, so breaking Earth's Keep means letting go of the time that kept the kids small.
+- **Holding on.** It is now a slow, gentle succumbing: gold creeps in, the music narrows, the laughter loops. There's never harm or a game over, and letting go is always possible.
+
+**What it supersedes:**
+
+- The proposed reason the Hollow goes to Earth ("the one lane it never held") becomes waking a Keep that was already there.
+- "Earth was never in the Quiet" becomes "Earth's Keep was the slowest."
+- "If the parents hold on, nothing happens at all" becomes slow succumbing.
+
+**Still binding:** the family was not preselected; the SOS reached them accidentally because Earth was in range. Nobody is hurt. There is no fail state.
+
 ## Verification
 
 Documentation checks only: `python3 tools/check_foundation.py`, the unit tests, `python3 tools/verify_family_references.py`, `git diff --check` and a local Markdown link check. Gameplay, music and art are NOT TESTED by this decision.
