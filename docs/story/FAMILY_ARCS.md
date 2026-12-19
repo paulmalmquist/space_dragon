@@ -53,6 +53,17 @@ Paul's arc is the theme at family size. His first instinct is the machine god's 
 | [8 Across the Street](storybook/CH08_ACROSS_THE_STREET.md) | Saying sorry: Luna's apology, and Maria's for not coming over that night | Grown-ups apologize too, and grumpy can mean lonely | Luna moves from "myself" toward "in here" | The neighbor's hands and Luna's, both on the glowing Bridge |
 | [9 The Answer](storybook/CH09_THE_ANSWER.md) | Five hands on the Core, deciding together. "We were already packed." "Why *not*?" | Big family decisions made together, and leaving a home | All five, and Lyla moves from "why?" to "why not?" | The living room on the last night, which the family can visit later |
 
+## Act II: the Crossing and the Market Moon
+
+The full mission cards for chapters 11–15 are in the [Market Moon plan](worlds/P1_MARKET_MOON.md#the-five-missions).
+
+| Chapter | Shared moment | What it's about for the people playing | Arcs it moves | Keepsake |
+| --- | --- | --- | --- | --- |
+| [10 The Crossing](storybook/CH10_THE_CROSSING.md) | Humming in turns through the night so a lonely child can sleep | The long-night shifts every parent knows. Luke is trusted with a turn. | Luke carries others, and the parents share the load | The Caller asleep between Luke and Luna, and the parents humming in the dark |
+| [11 Bells in the Gold](storybook/CH11_BELLS_IN_THE_GOLD.md) | The girls' first purchase. Paul starts to say "Let me—", hears himself, and steps back: "Go on. You do it." | The first time your kid pays at the counter alone | Paul lets them do it themselves, and Luna starts to share | The little bell held up between the girls, with Dad three steps back |
+| [12 The Lantern](storybook/CH12_THE_LANTERN.md) | "Will I go away like that?" "Will you be sad?" "Yes. And proud. Both." Luke frees Maria from the Scales alone. | Imagining your child grown and gone, and telling them the truth about it | Maria says letting go out loud, and Luke carries her | Luke handing the lantern up, with Maria's hand on his shoulder |
+| 13–15 (planned) | Taking turns at the wheel; the big brother guarding his sleeping sister; Luna giving first | Siblings sharing, protecting and trusting | Lyla leads, Luke carries, Luna gives, and Paul doesn't step in | Four small hands on the wheel; Luke beside the cart; Luna holding out the bell |
+
 ## Writing a new mission
 
 Before a mission is written, answer these five questions:
