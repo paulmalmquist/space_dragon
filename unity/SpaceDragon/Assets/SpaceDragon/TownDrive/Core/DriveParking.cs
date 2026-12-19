@@ -11,10 +11,10 @@ namespace SpaceDragon.TownDrive
         private const double Run = 4.58;
         public readonly double VanZ, Speed, Door, EyeX, EyeY, EyeZ, Turn;
 
-        public DriveParking(double elapsed)
+        public DriveParking(double elapsed, bool stationary = false)
         {
             double t = DriveMath.Clean(elapsed, 0, Duration);
-            double roll = Math.Max(0, 1 - t / RollSeconds);
+            double roll = stationary ? 0 : Math.Max(0, 1 - t / RollSeconds);
             VanZ = ParkedZ - Run * roll * roll;
             Speed = 2 * Run / RollSeconds * roll;
             Door = Ease(2.04, 2.64, t) * (1 - Ease(3.68, 4.19, t));

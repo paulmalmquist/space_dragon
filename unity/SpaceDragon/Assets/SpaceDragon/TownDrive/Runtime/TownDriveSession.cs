@@ -19,9 +19,18 @@ namespace SpaceDragon.TownDrive.Runtime
         public DriveGardenSave Find { get; }
         public const double ParkAndExitSeconds = DriveParking.Duration;
         public double ArrivalSeconds { get; private set; }
-        public bool OnStoreWalk => Garden != null && ArrivalSeconds >= ParkAndExitSeconds;
+        public const double BoardDuration = 3.55;
+        public bool Reboarding { get; private set; }
+        public double BoardSeconds { get; private set; }
+        public bool ReadyForRoad => Reboarding && BoardSeconds >= BoardDuration;
+        public bool OnStoreWalk => Garden != null && !Reboarding && ArrivalSeconds >= ParkAndExitSeconds;
+        // Retrace the safe path across the open door. The van stays in the
+        // stall after the door latches and the road fades back in.
+        public double ParkingSeconds => Reboarding ? Math.Max(1.8, ParkAndExitSeconds - BoardSeconds * .9) : ArrivalSeconds;
+        public DriveParking Parking => new DriveParking(ParkingSeconds, Reboarding);
         public bool ByStore => Departure == null && Garden == null && DriveGarden.Nearby(Simulation.Route, State);
-        public bool CanVisit => ByStore && !Paused && DriveGarden.CanEnter(Simulation.Route, State);
+        public bool CanVisit => ByStore && !Paused && DriveGarden.CanEnter(Simulation.Route, State)
+            && (Guide == null || !Guide.Enabled || Guide.Arrived || State.routeS > Guide.ArrivalS + 8);
         public bool AtHome => Garden == null && State.checkpointId == "home" && Departure == null && Math.Abs(State.speed) < .15 &&
             Math.Abs(State.x - Data.route.spawn.x) < 5 && Math.Abs(State.z - Data.route.spawn.z) < 5;
         public void SetJourneyGuide(bool enabled)
@@ -55,7 +64,8 @@ namespace SpaceDragon.TownDrive.Runtime
         {
             if (Garden == null) return false;
             Garden = null;
-            ArrivalSeconds = 0;
+            Reboarding = false;
+            BoardSeconds = ArrivalSeconds = 0;
             Guide = null;
             SetPaused(false);
             return true;
@@ -65,7 +75,15 @@ namespace SpaceDragon.TownDrive.Runtime
         {
             if (Paused) return false;
             if (Departure != null) return Departure.Use();
-            if (!OnStoreWalk || !Garden.Use()) return false;
+            if (!OnStoreWalk) return false;
+            if (Garden.Collected)
+            {
+                if (!Garden.Returning) return Garden.BeginReturn();
+                if (Garden.AtVan) Reboarding = true;
+                else Garden.ToggleReturnAssist();
+                return true;
+            }
+            if (!Garden.Use()) return false;
             Find.Record();
             return true;
         }
@@ -113,7 +131,7 @@ namespace SpaceDragon.TownDrive.Runtime
             SetPaused(false);
         }
         public void SetAssist(bool assist){State=State.Clone();State.assist=assist;CheckpointChanged?.Invoke(State);}
-        public void FreshStart(){Guide=null;Garden=null;ArrivalSeconds=0;Departure=null;State=Simulation.CreateState(State.assist);Traffic=new DriveTraffic(Simulation.Route);Snap();CheckpointChanged?.Invoke(State);}
+        public void FreshStart(){Guide=null;Garden=null;Reboarding=false;BoardSeconds=ArrivalSeconds=0;Departure=null;State=Simulation.CreateState(State.assist);Traffic=new DriveTraffic(Simulation.Route);Snap();CheckpointChanged?.Invoke(State);}
         public int Advance(double frameSeconds,DriveInput input)
         {
             if(Paused||input.paused)return 0;
@@ -123,7 +141,8 @@ namespace SpaceDragon.TownDrive.Runtime
             {
                 if (Garden != null)
                 {
-                    if (OnStoreWalk) Garden.Step(input);
+                    if (Reboarding) BoardSeconds = Math.Min(BoardDuration, BoardSeconds + DriveSimulation.StepSeconds);
+                    else if (OnStoreWalk) Garden.Step(input);
                     else ArrivalSeconds = Math.Min(ParkAndExitSeconds, ArrivalSeconds + DriveSimulation.StepSeconds);
                     ticks++;
                     Accumulator = Math.Max(0, Accumulator - DriveSimulation.StepSeconds);

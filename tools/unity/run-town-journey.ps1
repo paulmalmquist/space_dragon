@@ -5,9 +5,11 @@
 [CmdletBinding()]
 param(
   [string]$EditorPath,
-  [switch]$Smoke
+  [switch]$Smoke,
+  [switch]$OpenReview
 )
 $ErrorActionPreference = 'Stop'
+if ($OpenReview -and -not $Smoke) { throw "Opening a review requires a fresh -Smoke run." }
 $repo = (Resolve-Path -LiteralPath (Join-Path $PSScriptRoot '../..')).Path
 $project = Join-Path $repo 'unity/SpaceDragon'
 $output = Join-Path $project 'Builds/TownDriveWindows'
@@ -99,23 +101,8 @@ if ($player.ExitCode -ne 0 -or -not (Test-Path -LiteralPath $log -PathType Leaf)
     (Select-String -LiteralPath $log -Quiet -Pattern 'SPACE_DRAGON_JOURNEY_SMOKE_FAIL|\w+Exception:|Shader error in')) {
   throw "Journey verification failed (exit $($player.ExitCode)). Check $log"
 }
-$report = Get-Content -LiteralPath (Join-Path $evidence 'journey.json') -Raw | ConvertFrom-Json
-if ($report.success -isnot [bool] -or -not $report.success -or [int]$report.ticks -le 0 -or
-    [double]$report.parkedDistance -lt 1000 -or ($report.visited -join ',') -ne 'home,leg-1,leg-2') {
-  throw "The native journey report lacks a successful drive through both checkpoints. Inspect $evidence."
-}
-# Check that every requested stage rendered evidence and that the hall, road
-# and nursery differ. Visual quality still needs a human review of these PNGs.
-$distinct = @{}
-foreach ($stage in 'hall','boarding','road','approach','parking','aisle','recovered','returned') {
-  $image = Join-Path $evidence "$stage.png"
-  $bytes = [IO.File]::ReadAllBytes($image)
-  if ($bytes.Length -lt 1024 -or [BitConverter]::ToString($bytes,0,8) -ne '89-50-4E-47-0D-0A-1A-0A') {
-    throw "The player produced an invalid screenshot at $image."
-  }
-  if ($stage -in @('hall','road','aisle')) {
-    $distinct[(Get-FileHash -LiteralPath $image -Algorithm SHA256).Hash] = $true
-  }
-}
-if ($distinct.Count -ne 3) { throw "Repeated images across different locations. Review $evidence." }
-Write-Output "Unity Windows player journey passed. Evidence: $evidence"
+# Validate the full sequence and build a private, single-file contact sheet.
+# A plain -Smoke run is unattended. Only the interactive review launcher opts in.
+$review = & (Join-Path $PSScriptRoot 'Write-TownJourneyReview.ps1') -Evidence $evidence -UnityVersion $version
+Write-Output "Unity Windows player journey passed. Open $review"
+if ($OpenReview) { Start-Process -FilePath $review }

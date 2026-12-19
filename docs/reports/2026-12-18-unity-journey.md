@@ -4,6 +4,8 @@ December 18, 2026 · [SD-110](../decisions/2026-12-18-unity-authority.md) · [Ow
 
 **Implemented in the existing Unity project.** The C# simulation passed the whole trip. The Windows player still needs to be built and played on a licensed Unity machine. This document makes no claim of a real Unity capture, photorealism, frame rate or release approval.
 
+[SD-111](2026-12-18-unity-immersion.md) extends this route through the walk back and reboarding. The controls and rehearsal below reflect the current source.
+
 ## Start the game
 
 Use the checkout of `codex/first-contact-journey` with Git LFS and an activated Unity 6000.6.7f1 installation including Windows build support. Close the project and its previous player. Double-click **Start Space Dragon.cmd** at the repository root. On a first build, allow time for the Git LFS models and Unity packages. The launcher checks that the project is idle, retrieves missing Unity inputs, regenerates Town Drive and builds the Windows player. It verifies the receipt before starting the executable. No web server or browser game is involved.
@@ -21,31 +23,31 @@ When only playing a previously verified build, open `unity/SpaceDragon/Builds/To
 | Jog near Lantana | Come to a stop at the Home Depot prompt. Press F or click the prompt. | A short fade covers the unmapped turn-in. The van rolls to a stop in the lot. The driver gets out and faces the crossing. |
 | Garden center | Hold W or press Space to follow the signal. Look past the annuals and the tank toward the covered aisle. | The sound quickens. The camera turns toward the yellow bags in aisle 55. Use Q/E or drag to look around. |
 | Shelf | Press Space or F when the fragment is in reach. | The fragment reacts, a confirmation sounds and the device records one find. Repeating the visit replays the search without adding a duplicate. |
-| Return | Press Esc in the garden. P pauses there. | The van returns to the stopped road position with the same heading, traffic clock and checkpoint. Release held keys before driving. |
+| Return | After the pickup, press Space or F to turn and walk back. Press again beside the van to board. Esc skips to the road. P pauses and M toggles steady camera. | The van returns to the stopped road position with the same heading, traffic clock and checkpoint. Release held keys before driving. |
 
 A fresh Windows save opens in the hall. An existing trip can resume at the last checkpoint. To start again from a road checkpoint use Esc, **Start a new drive**, then confirm. This resets route progress. The separate find remains. **Quick drive** in the departure pause menu skips the walk.
 
 ## What the trip covers
 
 - The guided 28.4 m hall and driveway walk, cabin, neighborhood, store and aisle run in the same Unity scene. The interior is an estimated furnished route. It does not include unrestricted access to all rooms.
-- The public road is compressed. The drive covers about 1.36 km before the store prompt. The guide assists the route by feeding the regular driving simulation. The van parks automatically. Manual steering through the retail junction and the reverse walk out of the store remain future work.
+- The public road is compressed. The drive covers about 1.36 km before the store prompt. The guide assists the route by feeding the regular driving simulation. The van parks automatically. Manual steering through the retail junction remains future work. The walk back through the nursery supports assisted and manual movement.
 - The visit pauses road traffic and keeps the last road pose. C# samples parking and the exit at the same fixed rate as the walk. The player crosses the lot and walks through the gate. The low shelf is roughly 45 m from the first controllable parking lot position.
 - The [NR-10 reference](../world/REFERENCE_LOG.md#nr-10--garden-center-walkthrough) informed the shade, nursery tables, tank, cart, orange racks and yellow stock. Source video, voices and shopper images stay out of the player. Layout and shelf placement are provisional.
 - The device marker `space-dragon.unity.drive.garden.v1` is independent of the browser, learner and campaign. If storage is unavailable the game identifies a session-only recovery. No Assembly name, party or story reward has been chosen.
 
 ## Automated Windows rehearsal
 
-In Command Prompt at the repository root run the following.
+Double-click **Review Space Dragon.cmd** to open the gallery on success. For an unattended run, use Command Prompt at the repository root.
 
 ```bat
 "Start Space Dragon.cmd" -Smoke
 ```
 
-For an Editor outside the normal Unity Hub path, append `-EditorPath "D:\Unity\6000.6.7f1\Editor\Unity.exe"` with the actual path. The rehearsal builds a Development player, checks the 54 EditMode cases and 14 generated-scene cases, then runs the visible player with an isolated memory store. It uses semantic controls and the production session. Its clock advances in steps. It is unsuitable for measuring frame rate, physical keyboard latency or real device persistence.
+For an Editor outside the normal Unity Hub path, append `-EditorPath "D:\Unity\6000.6.7f1\Editor\Unity.exe"` with the actual path. The rehearsal builds a Development player, checks the 69 EditMode cases and 14 generated-scene cases, then runs the visible player with an isolated memory store. It uses semantic controls and the production session. Its clock advances in steps. It is unsuitable for measuring frame rate, physical keyboard latency or real device persistence.
 
-The rehearsal requires an affirmative player log, a JSON report, both checkpoints, a recovery, the original road pose on return and eight fresh PNGs under `artifacts/unity-town-journey/<timestamp>/`. Inspect **hall**, **boarding**, **road**, **approach**, **parking**, **aisle**, **recovered** and **returned** before signing off. Rebuild normally for play. The release player has no rehearsal driver.
+The rehearsal requires an affirmative player log, a JSON report, both checkpoints, a recovery, the original road pose on return and 15 fresh PNGs under `artifacts/unity-town-journey/<timestamp>/`. Inspect the [local gallery and checklist](2026-12-18-unity-immersion.md) before signing off. Rebuild normally for play. The release player has no rehearsal driver.
 
-## Verification receipt
+## Original SD-110 verification receipt
 
 Base `286d1e3` plus the SD-110 change set on `codex/first-contact-journey`. Tested on Linux with .NET SDK 8.0.428. Changed source lives under [TownDrive](../../unity/SpaceDragon/Assets/SpaceDragon/TownDrive), [Unity tooling](../../tools/unity), the root launcher and production documentation.
 

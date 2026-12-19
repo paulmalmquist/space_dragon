@@ -11,7 +11,11 @@ namespace SpaceDragon.TownDrive.Runtime
     internal sealed class TownDriveEntryHall : IDisposable
     {
         private readonly GameObject hall;
+        private readonly Transform closeDetails;
         private readonly Transform hinge;
+        private readonly Material clearFinish;
+        private readonly Light daylight;
+        private readonly Texture2D grain, weave;
         private readonly List<Renderer> shell = new List<Renderer>();
         private readonly Dictionary<int,Material> finishes = new Dictionary<int,Material>();
         private readonly List<Mesh> meshes = new List<Mesh>();
@@ -50,6 +54,8 @@ namespace SpaceDragon.TownDrive.Runtime
                         }
                     }
             }
+            grain = TownDriveLightPass.Grain(false);
+            weave = TownDriveLightPass.Grain(true);
             BuildShell();
             BuildHall();
             BuildCourt();
@@ -59,9 +65,13 @@ namespace SpaceDragon.TownDrive.Runtime
             hinge.localPosition = new Vector3(13.29f,.256f,-10.35f);
             BuildDoor();
             Submit(hinge.gameObject);
+            closeDetails = new GameObject("Entry · close detail").transform;
+            closeDetails.SetParent(hall.transform, false);
+            clearFinish = TownDriveLightPass.FitEntry(closeDetails, hinge, meshes);
+            daylight = TownDriveLightPass.EntrySky(closeDetails);
             // A warm overhead practical. Limit its influence to the entry.
             var fixture = new GameObject("Entry · ceiling fixture").AddComponent<Light>();
-            fixture.transform.SetParent(hall.transform, false);
+            fixture.transform.SetParent(closeDetails, false);
             fixture.transform.localPosition = new Vector3(16.25f,2.83f,-10.99f);
             fixture.type = LightType.Point;
             fixture.color = new Color(1,.81f,.61f);
@@ -141,6 +151,12 @@ namespace SpaceDragon.TownDrive.Runtime
                     surface.SetColor("_BaseColor",color);
                     surface.SetFloat("_Smoothness",c==Glass?.92f:c==Brass?.58f:c==Pool?.37f:.18f);
                     surface.SetFloat("_Metallic",c==Brass?.77f:c==Glass?.3f:0);
+                    if (c == Oak || c == Walnut || c == Rug)
+                    {
+                        surface.SetTexture("_BaseMap", c == Rug ? weave : grain);
+                        surface.SetTextureScale("_BaseMap", c == Rug ? new Vector2(5, 5) : new Vector2(3, 1));
+                        surface.SetFloat("_Smoothness", c == Rug ? .11f : .33f);
+                    }
                     if(c==Sun){surface.EnableKeyword("_EMISSION");surface.SetColor("_EmissionColor",new Color(1,.59f,.28f)*1.4f);}
                     finishes.Add(c,surface);
                 }
@@ -209,6 +225,12 @@ namespace SpaceDragon.TownDrive.Runtime
             }
             Box(Linen,13.34f,2.74f,-11,.38f,.15f,1.515f);
             Box(Brass,13.34f,.253f,-11,.31f,.006f,1.31f);
+            // Recessed seals and a worn raised lip each side of the sill.
+            for (int side = -1; side <= 1; side += 2)
+            {
+                Box(Shadow,13.34f+.104f*side,.256f,-11,.012f,.002f,1.28f);
+                Box(Brass,13.34f+.14f*side,.257f,-11,.014f,.003f,1.28f);
+            }
             Box(Rug,15.91f,.254f,-11,4.12f,.008f,1.12f);
             for(int i=0;i<2;i++)
             {
@@ -292,41 +314,61 @@ namespace SpaceDragon.TownDrive.Runtime
 
         private void BuildDoor()
         {
-            Box(Pool,0,1.214f,-.646f,.106f,2.42f,1.28f);
+            // Rails and stiles leave a real opening through the leaf. Keep the
+            // original silhouette, pivot, sill clearance and latch position.
+            Box(Pool,0,.6095f,-.646f,.106f,1.211f,1.28f);
+            Box(Pool,0,2.2845f,-.646f,.106f,.279f,1.28f);
             for(int side=-1;side<=1;side+=2)
             {
+                Box(Pool,0,1.68f,-.646f+side*.5325f,.106f,.93f,.215f);
                 float x=side*.062f;
-                Box(Glass,x,1.68f,-.646f,.018f,.93f,.85f);
-                for(int i=-1;i<=1;i++)Box(Linen,x*1.16f,1.68f,-.646f+.293f*i,.024f,.95f,.024f);
-                Box(Linen,x*1.16f,1.68f,-.646f,.024f,.025f,.88f);
                 for(int i=-1;i<=1;i+=2)
                 {
+                    Box(Linen,x,1.68f+i*.465f,-.646f,.026f,.044f,.89f);
+                    Box(Linen,x,1.68f,-.646f+i*.425f,.026f,.886f,.04f);
                     Box(Shadow,x,.61f,-.646f+.249f*i,.012f,.75f,.39f);
                     Box(Pool,x*1.16f,.61f,-.646f+.249f*i,.018f,.672f,.327f);
                 }
                 Box(Brass,side*.09f,1.09f,-1.133f,.095f,.143f,.075f);
                 Box(Brass,side*.149f,1.09f,-1.08f,.037f,.036f,.18f);
             }
+            // Keep a clear eye line through the central pane on approach.
+            for(int i=-1;i<=1;i+=2)Box(Linen,0,1.68f,-.646f+.14f*i,.032f,.93f,.024f);
+            Box(Linen,0,1.68f,-.646f,.036f,.025f,.85f);
         }
 
         public void Show(bool active)
         {
             foreach(var source in shell) if(source!=null) source.enabled=!active;
+            closeDetails.gameObject.SetActive(active);
             hall.SetActive(active);
         }
 
-        public void SetNear(bool near)
+        public void SetNear(double distanceSquared)
         {
-            if(hall.activeSelf!=near)hall.SetActive(near);
+            // The sealed export stays hidden during the walk. Keep the shell
+            // out to the 620 m far plane plus chase-camera and bounds margin.
+            bool visible = distanceSquared < 650 * 650;
+            bool close = distanceSquared < 55 * 55;
+            if (closeDetails.gameObject.activeSelf != close) closeDetails.gameObject.SetActive(close);
+            if (hall.activeSelf != visible) hall.SetActive(visible);
         }
 
-        public void Pose(double opening) => hinge.localRotation=Quaternion.Euler(0,98*Mathf.SmoothStep(0,1,(float)opening),0);
+        public void Pose(double opening)
+        {
+            float fraction = Mathf.SmoothStep(0,1,(float)opening);
+            hinge.localRotation = Quaternion.Euler(0, 98*fraction, 0);
+            daylight.intensity = Mathf.Lerp(.34f, 1.35f, fraction);
+        }
         public void Dispose()
         {
             Show(false);
             Object.Destroy(hall);
             foreach(var m in meshes) Object.Destroy(m);
             foreach(var m in finishes.Values) Object.Destroy(m);
+            if (clearFinish != null) Object.Destroy(clearFinish);
+            Object.Destroy(grain);
+            Object.Destroy(weave);
         }
     }
 }

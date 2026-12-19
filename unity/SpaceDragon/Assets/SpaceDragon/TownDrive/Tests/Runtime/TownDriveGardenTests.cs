@@ -188,6 +188,136 @@ namespace SpaceDragon.TownDrive.Runtime.Tests
             Assert.That(visit.X, Is.Zero);
         }
 
+        [Test] public void OnlyAnExplicitReturnAfterThePickupCelebrationTurnsInPlace()
+        {
+            var visit = new DriveGarden();
+            Assert.That(visit.BeginReturn(), Is.False);
+            visit.ToggleReturnAssist();
+            Assert.That(visit.Automatic || visit.AtVan, Is.False);
+            visit.Use();
+            Walk(visit, 1600);
+            Assert.That(visit.BeginReturn(), Is.False);
+            Assert.That(visit.Use(), Is.True);
+            double found = visit.FoundAt, z = visit.Z, stride = visit.Stride;
+            Walk(visit, 59);
+            Assert.That(visit.BeginReturn(), Is.False);
+            Assert.That(visit.Hint, Is.EqualTo("Dragon piece recovered"));
+            visit.Step(default);
+            Assert.That(visit.CanBeginReturn, Is.True);
+            Assert.That(visit.Hint, Is.EqualTo("Walk to van"));
+            Assert.That(visit.Use(), Is.False, "Pickup must not start a return.");
+            Assert.That(visit.Returning, Is.False);
+            Assert.That(visit.BeginReturn(), Is.True);
+            Assert.That(visit.Automatic, Is.True);
+            Assert.That(visit.ReturnTurn, Is.Zero);
+            Walk(visit, 15);
+            Assert.That(visit.ReturnTurn, Is.InRange(.07, .08));
+            Assert.That(visit.BeginReturn(), Is.False, "Cannot restart a turn.");
+            Walk(visit, 30);
+            Assert.That(visit.ReturnTurn, Is.EqualTo(.5).Within(1e-9));
+            Walk(visit, 45);
+            Assert.That(visit.ReturnTurn, Is.EqualTo(1));
+            Assert.That(visit.Stride, Is.EqualTo(stride));
+            Assert.That(visit.Z, Is.EqualTo(z));
+            Assert.That(visit.Walking, Is.False);
+            visit.Step(default);
+            Assert.That(visit.Z, Is.LessThan(z));
+            Assert.That(visit.Use(), Is.False);
+            Assert.That(visit.FoundAt, Is.EqualTo(found));
+        }
+
+        [TestCase(-1)] [TestCase(1)]
+        public void GuidedReturnFromEitherEdgeWalksToTheExactDoorApproach(double side)
+        {
+            var visit = new DriveGarden();
+            var alongEdge = new DriveInput { throttle = 1, steer = side };
+            Walk(visit, 2100, alongEdge);
+            Assert.That(visit.Use(), Is.True);
+            Walk(visit, 350, alongEdge);
+            Assert.That(visit.Z, Is.EqualTo(DriveGarden.EndZ));
+            Assert.That(visit.BeginReturn(), Is.True);
+            double longestStep = 0, walked = 0, stride = visit.Stride;
+            for (int i = 0; i < 1800 && !visit.AtVan; i++)
+            {
+                double x = visit.X, z = visit.Z;
+                visit.Step(default);
+                double dx = visit.X - x, dz = visit.Z - z;
+                double distance = Math.Sqrt(dx * dx + dz * dz);
+                walked += distance;
+                longestStep = Math.Max(longestStep, distance);
+            }
+            Assert.That(longestStep, Is.LessThanOrEqualTo(2.04 * DriveSimulation.StepSeconds + 1e-9));
+            Assert.That(visit.Stride - stride, Is.EqualTo(walked / .76).Within(1e-8));
+            Assert.That(visit.AtVan, Is.True);
+            var parked = new DriveParking(DriveParking.Duration);
+            Assert.That(visit.X, Is.EqualTo(parked.EyeX));
+            Assert.That(visit.Z, Is.EqualTo(parked.EyeZ));
+            Assert.That(visit.Hint, Is.EqualTo("Get in van"));
+            visit.ToggleReturnAssist();
+            Assert.That(visit.Automatic || visit.Walking, Is.False);
+            Assert.That(visit.Use() || visit.Close, Is.False);
+            Assert.That(visit.Signal, Is.Zero);
+        }
+
+        [Test] public void PauseAndManualOverrideKeepTheReturnHeadingAndReverseBothAxes()
+        {
+            var visit = new DriveGarden();
+            visit.Use();
+            Walk(visit, 1600);
+            Assert.That(visit.Use(), Is.True);
+            Walk(visit, 60);
+            Assert.That(visit.BeginReturn(), Is.True);
+            Walk(visit, 30);
+            double turn = visit.ReturnTurn, z = visit.Z;
+            Walk(visit, 100, new DriveInput { paused = true, throttle = 1 });
+            Assert.That(visit.ReturnTurn, Is.EqualTo(turn));
+            Assert.That(visit.Returning, Is.True);
+            Assert.That(visit.Automatic, Is.False);
+            Walk(visit, 120);
+            Assert.That(visit.Z, Is.EqualTo(z), "No queued steps after pause.");
+            Assert.That(visit.ReturnTurn, Is.EqualTo(1));
+            visit.ToggleReturnAssist();
+            Walk(visit, 120);
+            Assert.That(visit.Z, Is.LessThan(z));
+            z = visit.Z;
+            visit.Step(new DriveInput { steer = 1 });
+            Assert.That(visit.Automatic, Is.False);
+            Assert.That(visit.X, Is.LessThan(0));
+            Walk(visit, 2, new DriveInput { steer = -1 });
+            Assert.That(visit.X, Is.GreaterThan(0));
+            Assert.That(visit.Z, Is.EqualTo(z));
+            visit.Step(new DriveInput { brake = 1 });
+            Assert.That(visit.Z, Is.GreaterThan(z));
+            visit.ToggleReturnAssist();
+            visit.ToggleReturnAssist();
+            Assert.That(visit.Automatic || visit.Walking, Is.False);
+            Walk(visit, 2100, new DriveInput { throttle = 1, steer = 1 });
+            Assert.That(visit.AtVan, Is.True);
+            Assert.That(visit.Walking, Is.False);
+        }
+
+        [Test] public void BackingToTheParkingLineBeforeTurningCanStillReachTheDoor()
+        {
+            var visit = new DriveGarden(previouslyFound: true);
+            visit.Use();
+            Walk(visit, 1600);
+            Assert.That(visit.Use(), Is.True);
+            Walk(visit, 2100, new DriveInput { brake = 1, steer = -1 });
+            Assert.That(visit.Z, Is.EqualTo(DriveGarden.StartZ));
+            Assert.That(visit.X, Is.EqualTo(-DriveGarden.AisleHalfWidth));
+            Assert.That(visit.AtVan, Is.False);
+            Assert.That(visit.BeginReturn(), Is.True);
+            double stride = visit.Stride;
+            Walk(visit, 91);
+            Assert.That(visit.X, Is.InRange(-1.33, -1.32));
+            Assert.That(visit.AtVan, Is.False);
+            Walk(visit, 45);
+            Assert.That(visit.AtVan, Is.True);
+            Assert.That(visit.Stride - stride, Is.EqualTo(DriveGarden.AisleHalfWidth / .76).Within(1e-8));
+            Assert.That(visit.Collected, Is.True);
+            Assert.That(visit.Use(), Is.False);
+        }
+
         [Test] public void ReloadAndReplayKeepExactlyOneFindWithNoCampaignOrRoadWrites()
         {
             var store = new Dictionary<string, string>();

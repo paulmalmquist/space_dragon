@@ -8,7 +8,7 @@
 
 ## Which version should I open?
 
-**Production review · SD-110.** [Unity Windows](docs/reports/2026-12-18-unity-journey.md) owns the complete trip. Use `"Start Space Dragon.cmd" -Smoke` from Command Prompt for a new player build and eight screenshots. Browser and HTML rows cover earlier comparisons and features pending migration.
+**Production review · SD-110 and SD-111.** Double-click [Review Space Dragon.cmd](Review%20Space%20Dragon.cmd) to build the [Unity Windows journey](docs/reports/2026-12-18-unity-immersion.md), run the isolated rehearsal and open a private 15-frame gallery. Use `"Start Space Dragon.cmd" -Smoke` to print the gallery path without opening it. Browser and HTML rows cover earlier comparisons and features pending migration.
 
 | Question | Start here | What the result tells us |
 | --- | --- | --- |

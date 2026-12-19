@@ -89,6 +89,7 @@ Append a row for each review. Cite a dated [inbox note](ideas/INBOX.md) or revie
 
 | Date and IDs | Revision and evidence | Paul’s decision | Game result and next action |
 | --- | --- | --- | --- |
+| 2026-12-18 · H09, N01, N06–09 | [SD-111 light, vehicle motion, wildlife and reboarding](docs/reports/2026-12-18-unity-immersion.md) | Awaiting native review | Compare entry glazing, wheel contact, birds, cabin sound, fragment light and the return through the same door. |
 | 2026-12-18 · H09 and N06–09 | [SD-110 native journey](docs/reports/2026-12-18-unity-journey.md) | Geometry and state checks only. No native art or release approval. |
 | 2026-12-18 · H09, N01–06, N09 | [SD-108/109 departure and pickup](docs/reports/2026-12-18-drive-from-home.md) | Direction confirmed. Layout, timing, art and release await review. | Browser practice. Verify on the target machine. Review the garden entrance from the street next. |
 | 2026-12-18 · A · H01–H06 | [Walkthrough cues](docs/REFERENCE_HOME_VIDEO.md) and study v1 | Awaiting first layout views | Untested in campaign. Prepare the three matched views. |

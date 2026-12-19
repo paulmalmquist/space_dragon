@@ -171,7 +171,7 @@ namespace SpaceDragon.TownDrive.Runtime
         }
 
         public void Tick(double z, double distance, double stride, bool collected, bool paused, float dt,
-            double arrivalSeconds = double.PositiveInfinity)
+            double arrivalSeconds = double.PositiveInfinity, bool reboarding = false)
         {
             if (disposed) return;
             if (!active)
@@ -198,7 +198,13 @@ namespace SpaceDragon.TownDrive.Runtime
             }
             if (paused) return;
 
-            Parking(arrivalSeconds);
+            if (reboarding)
+            {
+                if (lastArrival > 4.19 && arrivalSeconds <= 4.19) Play(Cue.Door, .23f, 1.29f);
+                if (lastArrival > 2.11 && arrivalSeconds <= 2.11) Play(Cue.Door, .43f, .94f);
+                lastArrival = arrivalSeconds;
+            }
+            else Parking(arrivalSeconds);
             dt = Mathf.Clamp(dt, 0, .1f);
             float inside = Mathf.SmoothStep(0, 1, Mathf.InverseLerp(15, 24, (float)z));
             float open = Mathf.InverseLerp(2.04f, 2.75f, (float)arrivalSeconds);

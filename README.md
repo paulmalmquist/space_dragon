@@ -2,7 +2,7 @@
 
 A family of five accidentally receives rescue equipment sent with an SOS. They recover its scattered components around their familiar Florida town, assemble a giant mecha dragon, and choose to answer the call in another universe. Their supportive neighborhood cheers them on; a fictional across-the-street neighbor wants the dragon gone.
 
-**Production game · Unity and C#.** On Windows, double-click [Start Space Dragon.cmd](Start%20Space%20Dragon.cmd) in a checkout with Unity 6000.6.7f1 installed and activated. It builds the current project and opens Town Drive. The [home to Home Depot guide](docs/reports/2026-12-18-unity-journey.md) covers controls, first setup, checks and what remains unverified.
+**Production game · Unity and C#.** On Windows, double-click [Start Space Dragon.cmd](Start%20Space%20Dragon.cmd) in a checkout with Unity 6000.6.7f1 installed and activated. It builds the current project and opens Town Drive. Double-click [Review Space Dragon.cmd](Review%20Space%20Dragon.cmd) to run the [isolated 15-frame review](docs/reports/2026-12-18-unity-immersion.md). The [home to Home Depot guide](docs/reports/2026-12-18-unity-journey.md) covers controls, first setup, checks and what remains unverified.
 
 **Browser opening** · [First Contact](docs/reports/2026-12-18-first-contact.md) connects the computer, backyard, five suits, dragon scan and return to the town map. The practice space keeps its own save. Art, voices and room dimensions remain provisional. The physical Lenovo playtest and live deployment are pending.
 

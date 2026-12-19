@@ -1,6 +1,6 @@
 # Detailed Town Drive scene in the shared Unity project
 
-**Current workflow · December 18, 2026.** The [Windows launcher and test guide](../reports/2026-12-18-unity-journey.md) take precedence. The authoring exports below are legacy comparisons. A normal build uses the C# runtime and versioned Unity inputs directly.
+**Current workflow · December 18, 2026.** The [15-frame review](../reports/2026-12-18-unity-immersion.md) and [Windows launcher and test guide](../reports/2026-12-18-unity-journey.md) take precedence. The authoring exports below are legacy comparisons. A normal build uses the C# runtime and versioned Unity inputs directly.
 
 October 31, 2026. This is the implemented workflow for the [SD-074 scene continuation](../decisions/2026-10-31-unity-town-drive-scene.md), following the [foundation](../decisions/2026-10-31-unity-town-drive-foundation.md) and [visual handoff](UNITY_TOWN_DRIVE_HANDOFF.md). The [verification receipt](../reports/2026-10-31-unity-town-drive-scene.md) records portable checks, 18 Unity core/adapter/runtime cases, four generated-scene checks, the actual Development Web build, complete route/reload, both browser backends and focus recovery. Human visual quality and release approval remain separate. The shared Unity foundation is now integrated in main through PR #30. The November 1 surface/landscape continuation builds on that integrated tree; the original October 31 counts below describe their historical artifact.
 
@@ -72,7 +72,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File tools/unity/run-town-drive-s
 node tools/unity/serve-town-drive.mjs
 ```
 
-The current test runner requires **54 cases** across the core, adapter and runtime assemblies. `TestScene` requires 14 scene acceptance cases. Setup creates `Assets/SpaceDragon/TownDrive/Generated/TownDrive.unity` and `Builds/town-drive-scene-setup-receipt.json`. BuildWeb regenerates setup, builds only TownDrive into `Builds/TownDriveWeb`, uses the dedicated template and restores the prior template setting. `-ReviewBuild` enables Development and semantic review inputs; omit it for a build without those inputs. The receipt records the actual mode. BuildWindows is a separate optional action/output; its presence is not Windows-player verification. Logs/results are retained under `artifacts/unity-town-drive*`.
+The current test runner requires **69 cases** across the core, adapter and runtime assemblies. `TestScene` requires 14 scene acceptance cases. Setup creates `Assets/SpaceDragon/TownDrive/Generated/TownDrive.unity` and `Builds/town-drive-scene-setup-receipt.json`. BuildWeb regenerates setup, builds only TownDrive into `Builds/TownDriveWeb`, uses the dedicated template and restores the prior template setting. `-ReviewBuild` enables Development and semantic review inputs; omit it for a build without those inputs. The receipt records the actual mode. BuildWindows is a separate optional action/output; its presence is not Windows-player verification. Logs/results are retained under `artifacts/unity-town-drive*`.
 
 The local server serves only the Web candidate at `http://127.0.0.1:5208/space-dragon-town-drive/`. In another terminal:
 

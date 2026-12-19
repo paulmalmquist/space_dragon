@@ -98,7 +98,7 @@ namespace SpaceDragon.TownDrive.Runtime
             var body=path.Walker();
             float time=(float)path.SeatTime;
             float cycle=(float)(path.FootTravel*Math.PI/.68);
-            float stride=Mathf.Min(1,(float)path.Stride*.54f);
+            float stride=steadyCamera ? 0 : Mathf.Min(1,(float)path.Stride*.54f);
             var eye=new Vector3((float)body.x,1.61f+(float)DriveDeparture.Floor(body.x,body.z)
                 +Mathf.Sin(cycle*2)*.014f*stride,(float)body.z);
             float approach=Ramp((float)DriveDeparture.WalkLength-2.1f,(float)DriveDeparture.WalkLength,(float)path.Distance);
@@ -106,7 +106,7 @@ namespace SpaceDragon.TownDrive.Runtime
             float yaw=(float)(body.yaw+lookYaw)*Mathf.Rad2Deg+footPan;
             var look=Quaternion.Euler(pitch,yaw,0);
             if(path.Phase==DeparturePhase.Walking)
-                return new TownDriveCameraFrame{position=eye,rotation=look,fieldOfView=69};
+                return new TownDriveCameraFrame{position=eye,rotation=look,fieldOfView=steadyCamera ? seat.fieldOfView : 69};
             // Step aft of the door sweep, turn into the opening below the
             // headliner, sit and settle at the existing local driver eye.
             var head=playerRoot.InverseTransformPoint(eye);
@@ -121,7 +121,7 @@ namespace SpaceDragon.TownDrive.Runtime
             {
                 position=playerRoot.TransformPoint(head),
                 rotation=Quaternion.Slerp(turn,seat.rotation,Ramp(.84f,1.99f,time)),
-                fieldOfView=Mathf.Lerp(69,seat.fieldOfView,Ramp(.65f,1.86f,time))
+                fieldOfView=steadyCamera ? seat.fieldOfView : Mathf.Lerp(69,seat.fieldOfView,Ramp(.65f,1.86f,time))
             };
         }
 
@@ -137,7 +137,7 @@ namespace SpaceDragon.TownDrive.Runtime
                 {
                     bool inCabin=path.SeatTime>=.82;
                     if(cabin!=inCabin){cabin=inCabin;ApplyCabinVisibility();}
-                    var seat=TownDriveCameraFrame.At(renderedPose,true,0,0);
+                    var seat=TownDriveCameraFrame.At(renderedPose,true,lookYaw,0);
                     frame=WalkCamera(path,seat);
                 }
             }
@@ -145,7 +145,7 @@ namespace SpaceDragon.TownDrive.Runtime
             {
                 // Keep the same house on the return approach, cull it out of range.
                 double dx=renderedPose.x-18,dz=renderedPose.z+15;
-                entry.SetNear(dx*dx+dz*dz<230*230);
+                entry.SetNear(dx*dx+dz*dz);
             }
             departureSound.Tick(path,renderedPose.speed,session.Paused,cabin,dt);
         }

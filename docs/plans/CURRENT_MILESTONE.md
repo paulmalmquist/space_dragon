@@ -1,5 +1,7 @@
 # Current milestone
 
+**SD-111 · December 18, 2026.** [Inspect the first native trip](../reports/2026-12-18-unity-immersion.md) including the walk out of the nursery and reboarding. The 15-frame rehearsal and regular playthrough are both pending on Windows. Campaign installation remains separate.
+
 **SD-110 · December 18, 2026.** The first production target is the [Unity drive from home to the garden center](../reports/2026-12-18-unity-journey.md). Run the Windows rehearsal, then inspect the real playthrough, especially the driver door, first stop, fade into the lot, shelf and return. Hold off on assigning an Assembly role to the piece.
 
 **SD-108 and SD-109 · December 18, 2026.** [Town Drive](../reports/2026-12-18-drive-from-home.md) has two practice goals. A player can walk to the van, board and clear the first turn without changing games. The player can also visit Home Depot and find a piece. Check the session on hardware, then close the gap between the street and store. Campaign completion still requires the separate return and installation sequence.

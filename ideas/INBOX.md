@@ -1503,3 +1503,11 @@ December 18, 2026 · Paul · SD-110
 > Ok go ahead and make Unity and C# the source of truth. Get the entire experience from walking out of my house to finding the dragon piece at Home Depot working in Unity. Take as long as you need.
 
 Confirmed. [Production decision](../docs/decisions/2026-12-18-unity-authority.md) · [Journey and tests](../docs/reports/2026-12-18-unity-journey.md). Follow SD-108 and SD-109 through the same Unity session. Keep the component's story role open for Paul.
+
+## Unity journey immersion
+
+December 18, 2026 · Paul · SD-111
+
+> Ok go
+
+Paul approved continuing the Unity gameplay review and improving lighting, animation and immersion on the home to Home Depot trip. [Implementation, controls and review](../docs/reports/2026-12-18-unity-immersion.md). The return walk, local gallery and steady camera are implementation choices. The actual native review remains open.

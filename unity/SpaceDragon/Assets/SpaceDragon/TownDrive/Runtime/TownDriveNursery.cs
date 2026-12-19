@@ -31,9 +31,18 @@ namespace SpaceDragon.TownDrive.Runtime
             {
                 paint = new Material(shader) { name = "Nursery finishes" };
                 paint.SetFloat("_Smoothness", .21f);
-                signal = new Material(shader) { name = "Dragon inlay" };
-                signal.SetColor("_BaseColor", new Color(.54f, 1, .92f));
-                signal.EnableKeyword("_EMISSION");
+                // The player builds only TownDrive. Keep Lit's emission variant
+                // in Resources and pulse a private copy, never the shared asset.
+                var luminous = Resources.Load<Material>("TownDriveDragonSignal");
+                if (luminous && luminous.shader == shader && luminous.IsKeywordEnabled("_EMISSION"))
+                    signal = new Material(luminous) { name = "Dragon inlay" };
+                else
+                {
+                    Debug.LogWarning("TownDriveDragonSignal is missing or invalid. Using fallback inlay.");
+                    signal = new Material(shader) { name = "Dragon inlay" };
+                    signal.SetColor("_BaseColor", new Color(.54f, 1, .92f));
+                    signal.EnableKeyword("_EMISSION");
+                }
 
                 var b = new Batch(this);
                 b.Begin("Concrete and overhead structure", root.transform);

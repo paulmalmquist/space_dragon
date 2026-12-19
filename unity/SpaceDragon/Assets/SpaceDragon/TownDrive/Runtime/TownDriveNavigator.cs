@@ -68,7 +68,7 @@ namespace SpaceDragon.TownDrive.Runtime
             }
             var drive = session.State;
             var route = session.Simulation.Route;
-            var cue = new DriveGuidance(route, drive, session.Traffic);
+            var cue = new DriveGuidance(route, drive, session.Traffic, session.Guide);
             var before = GUI.matrix;
             float scale = Mathf.Clamp((Screen.width - 130) / 368f, .63f, 1);
             GUI.matrix = before * Matrix4x4.Scale(new Vector3(scale, scale, 1));
@@ -83,8 +83,11 @@ namespace SpaceDragon.TownDrive.Runtime
             Label(x + 13, y + 5, 60, 37, mph.ToString(), cue.SlowDown ? Honey : Color.white, speed);
             Label(x + 14, y + 39, 60, 20, reverse ? "REV" : "MPH", reverse ? Honey : Ice, small);
             bool recovery = cue.WrongWay || drive.stuckSeconds > .5;
-            bool turn = !drive.completed && !recovery && !reverse && cue.Direction.Length != 0;
-            string prompt = drive.completed ? "Route complete" : recovery ? "Find the road" : reverse ? "Reversing" :
+            bool guided = session.Guide?.Enabled == true;
+            bool complete = drive.completed && !guided;
+            bool turn = !complete && !recovery && !reverse && cue.Direction.Length != 0;
+            string prompt = complete ? "Route complete" : recovery ? "Find the road" : reverse ? "Reversing" :
+                cue.ToStore ? (session.Guide.Arrived ? "You’re here" : "Stop in " + Math.Max(1, (int)Math.Round(cue.Metres)) + " m") :
                 turn ? (cue.Direction == "left" ? "Left" : "Right") +
                     (cue.Turning ? " now" : " in " + Math.Max(1, (int)Math.Round(cue.Metres)) + " m") : "Straight ahead";
             string road = recovery ? "R to return to the checkpoint" : reverse ? route.LabelAt(drive.routeS) : cue.Destination;
@@ -94,15 +97,21 @@ namespace SpaceDragon.TownDrive.Runtime
             Label(left, y + 8, x + w - left - 8, 25, prompt, highlight, heading);
             Label(left, y + 34, x + w - left - 8, 24, road, Color.white, street);
             bool signal = cue.SignalMetres >= 0;
-            bool guided = session.Guide?.Enabled == true;
-            string status = drive.completed ? "Home again" : signal ? "Signal " + cue.SignalPhase :
+            string status = complete ? "Home again" : signal ? "Signal " + cue.SignalPhase :
                 guided ? "Home Depot" : cue.SlowDown ? "Ease off" : drive.assist ? "Assist on" : "F for assist";
             Color statusColor = signal ? cue.SignalPhase == "green" ? Mint : cue.SignalPhase == "red" ? Coral : Honey :
                 cue.SlowDown ? Honey : Ice;
             Label(x + 13, y + 74, 245, 23, route.LabelAt(drive.routeS), Ice, small);
             Label(x + 260, y + 74, 104, 23, status, statusColor, small);
             bool warning = saveStatus != "Ready" && saveStatus != "Checkpoint saved" && saveStatus != "Checkpoint restored";
-            string footer = warning ? saveStatus : session.ByStore ? "F to park when stopped    Esc controls" : guided ? "W drive    S brake    F route guide" : mph < 2 ?
+            // Keep the windshield clear when another interaction is already
+            // teaching the next action, or when cruising on a guided trip.
+            if (!warning && (session.ByStore || (guided && (mph >= 2 || session.Guide.AtStop || session.Guide.WaitingForTraffic))))
+            {
+                GUI.matrix = before;
+                return;
+            }
+            string footer = warning ? saveStatus : guided ? "W drive    S brake    F route guide" : mph < 2 ?
                 "WASD / arrows drive    Space handbrake    C camera    Q / E look    R reset    F assist    Esc pause" :
                 "C camera     Q / E look     R reset     Esc controls";
             float bar = Mathf.Min(Screen.width / scale - 32, warning ? 345 : mph < 2 ? 582 : 303);

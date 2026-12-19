@@ -1,5 +1,7 @@
 # Current project state
 
+**SD-111 · December 18, 2026.** [Unity immersion and reboarding](../reports/2026-12-18-unity-immersion.md) adds the return through the garden, a steady camera and an isolated Windows review. All 61 managed cases passed. The native build, sound and picture review remain open.
+
 **SD-110 · December 18, 2026.** [Unity and C#](../decisions/2026-12-18-unity-authority.md) now own production gameplay. The [Windows journey](../reports/2026-12-18-unity-journey.md) connects the hall, departure, drive, parking bay and garden search. Managed end-to-end tests passed. The actual Unity player still needs a licensed build and visual review.
 
 **SD-108 and SD-109 · December 18, 2026.** [Walk from home](../reports/2026-12-18-drive-from-home.md) connects the furnished hall, porch, driver door and first neighborhood turn in Town Drive. The browser lab also offers a Home Depot garden visit and a recoverable piece. The aisle and last few steps to the van are guided. The store visit uses a scene change. The family campaign remains separate. Native departure source awaits an Editor run.

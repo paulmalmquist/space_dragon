@@ -8,25 +8,35 @@ namespace SpaceDragon.TownDrive
     {
         public readonly string TurnId, Direction, Destination, SignalPhase;
         public readonly double Metres, SignalMetres, Progress;
-        public readonly bool Turning, SlowDown, WrongWay;
+        public readonly bool Turning, SlowDown, WrongWay, ToStore;
 
-        public DriveGuidance(DriveRoute route, DriveState state, DriveTraffic traffic)
+        public DriveGuidance(DriveRoute route, DriveState state, DriveTraffic traffic, DriveJourneyGuide guide = null)
         {
             double s = DriveMath.Wrap(state.routeS, route.Length);
             double speed = Math.Abs(state.speed);
-            Progress = state.completed ? 1 : s / route.Length;
+            bool guided = guide?.Enabled == true && s <= guide.ArrivalS + 8;
+            Progress = guided ? Math.Min(1, s / guide.ArrivalS) : state.completed ? 1 : s / route.Length;
             TurnId = Direction = SignalPhase = "";
             Destination = state.completed ? "Home again" : "Home driveway";
             Metres = state.completed ? 0 : route.Length - s;
             SignalMetres = -1;
-            Turning = SlowDown = WrongWay = false;
-            if (state.completed) return;
+            ToStore = Turning = SlowDown = WrongWay = false;
+            if (state.completed && !guided) return;
 
             var center = route.PointAtDistance(s);
             WrongWay = state.speed > 1 && Math.Abs(DriveMath.AngleDelta(state.yaw, center.yaw)) > 2.25;
             foreach (var turn in route.Data.turns)
             {
                 if (s >= turn.exitS) continue;
+                // The garden stop comes before the Lantana turn. Point to
+                // that stop until the visit ends or the driver goes manual.
+                if (guided && turn.approachS > guide.ArrivalS)
+                {
+                    ToStore = true;
+                    Destination = "Home Depot  ·  Garden center";
+                    Metres = Math.Max(0, guide.ArrivalS - s);
+                    break;
+                }
                 TurnId = turn.id;
                 Direction = turn.direction;
                 // Use the street beyond the whole curve. The arterial centre and

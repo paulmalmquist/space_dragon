@@ -32,6 +32,27 @@ namespace SpaceDragon.TownDrive.Runtime.Tests
             return state;
         }
 
+        [Test] public void StoreGuidancePrecedesLantanaAndYieldsToManualDriving()
+        {
+            var jog = Lane(guide.ArrivalS - 100, 11);
+            var cue = new DriveGuidance(sim.Route, jog, null, guide);
+            Assert.That(cue.ToStore, Is.True);
+            Assert.That(cue.Direction, Is.Empty);
+            Assert.That(cue.Metres, Is.EqualTo(100).Within(.001));
+            Assert.That(cue.Progress, Is.EqualTo(jog.routeS / guide.ArrivalS).Within(.001));
+            Assert.That(new DriveGuidance(sim.Route, Lane(760, 10), null, guide).TurnId, Is.EqualTo("hypoluxo-jog"));
+            var queue = new TownDriveSession(data, Lane(guide.ArrivalS - 18, 0));
+            queue.SetJourneyGuide(true);
+            Assert.That(queue.ByStore, Is.True);
+            Assert.That(queue.CanVisit, Is.False, "A traffic stop is not the parking prompt.");
+            queue.Guide.Enabled = false;
+            Assert.That(queue.CanVisit, Is.True);
+            guide.Enabled = false;
+            var normal = new DriveGuidance(sim.Route, jog, null, guide);
+            Assert.That(normal.ToStore, Is.False);
+            Assert.That(normal.TurnId, Is.EqualTo("jog-lantana"));
+        }
+
         [Test] public void HeldPedalStopsAtStarpassAndPauseCannotReleaseIt()
         {
             var state = Lane(DriveDeparture.JoinS, 3.45);

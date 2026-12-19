@@ -62,6 +62,7 @@ All modes share one campaign, one save, one learner profile and the same rules. 
 | Launch and cutscenes (SD-038) | Camera handoff | Fade, staging around the seated player, or virtual screen (R7) |
 | On-foot running, jumping, falling, alley-oops (SD-011) | Third-person movement | Later: teleport or dash, smooth locomotion with vignette, snap turn |
 | Luke's tether or web swinging (PROPOSED power in [planet draft](../story/PLANET_MISSIONS_AND_SOS_COMPOSITION.md)) | Browser traversal reference and Unity traversal slice (SD-087/088) | Highest risk; needs dedicated design before the VR adventure. Listing it here does not make the power canon |
+| [Town Drive round trip](../reports/2026-12-18-unity-immersion.md) (SD-111) | Desktop head bob, suspension, shelf aim, guided return and reboarding | M removes bob and cabin lean and steadies FOV. Preserve independent tracked head pose in XR. Replace guided turns and boarding camera moves with accessible transitions. Check both eyes through the new pane. No XR test yet. |
 | Town Drive minivan (SD-046) | Chase or cabin view | Seated cabin eye exists; hold the view still on reset and fade between views |
 
 ## Platform path (PROPOSED)

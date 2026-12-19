@@ -31,7 +31,9 @@ namespace SpaceDragon.TownDrive.Runtime
         {
             if (storefront == null) return;
             double dx = renderedPose.x - GardenOrigin.x, dz = renderedPose.z - GardenOrigin.z;
-            bool near = session.Garden != null || dx * dx + dz * dz < 465 * 465;
+            // The sign and parked cars extend toward Jog beyond the building.
+            // Include those bounds, the chase offset and the camera far plane.
+            bool near = session.Garden != null || dx * dx + dz * dz < 740 * 740;
             if (near == exteriorActive) return;
             storefront.Show(near);
             exteriorActive = near;
@@ -102,7 +104,7 @@ namespace SpaceDragon.TownDrive.Runtime
             }
             else if (keys.qKey.isPressed || keys.eKey.isPressed)
                 gardenPan = Mathf.Clamp(gardenPan + (keys.qKey.isPressed ? -1 : 1) * 100 * dt, -160, 160);
-            else if (session.Garden.Walking || session.Garden.Close)
+            else if (session.Garden.Walking || session.Garden.Close || (session.Garden.Returning && session.Garden.ReturnTurn < 1))
             {
                 float w = 1 - Mathf.Exp(-3.4f * dt);
                 gardenPan = Mathf.Lerp(gardenPan, 0, w);
@@ -113,36 +115,59 @@ namespace SpaceDragon.TownDrive.Runtime
         private TownDriveCameraFrame GardenFrame(float dt)
         {
             DriveGarden search = session.Garden;
-            float t = (float)session.ArrivalSeconds;
+            float t = (float)session.ParkingSeconds;
             // Fade through the unmapped turn-in, roll into the bay, swing
             // out of the cabin and step clear of the door before it closes.
-            var arrival = new DriveParking(session.ArrivalSeconds);
-            var parking = new Vector3((float)DriveParking.VanX, 0, (float)arrival.VanZ);
-            playerRoot.SetPositionAndRotation(GardenOrigin + parking, Quaternion.identity);
+            var arrival = session.Parking;
             driverHinge.Pose(arrival.Door);
             bool inside = t < 3.28f;
             if (cabin != inside) { cabin = inside; ApplyCabinVisibility(); }
             nursery.Pose(search.Time, search.Distance, search.Collected, search.FoundAt);
-            float stride = (float)search.Stride * Mathf.PI;
+            float stride = steadyCamera || !search.Walking ? 0 : (float)search.Stride * Mathf.PI;
             var foot = new Vector3((float)search.X, 1.62f + .014f * Mathf.Sin(2 * stride), (float)search.Z);
             var eye = session.OnStoreWalk ? foot :
                 new Vector3((float)arrival.EyeX, (float)arrival.EyeY, (float)arrival.EyeZ);
             float turn = (float)arrival.Turn;
             float focus = (float)search.Focus;
-            if (search.Collected) focus *= 1 - Ramp(.48f, 1.68f, (float)(search.Time - search.FoundAt));
+            if (search.Collected)
+            {
+                float sinceFind = (float)(search.Time - search.FoundAt);
+                // When the player turns back promptly, carry the gaze from
+                // the shelf into the right turn instead of swinging left first.
+                if (search.Returning) sinceFind = Mathf.Min(sinceFind, (float)search.DelayBeforeReturn);
+                focus *= 1 - Ramp(1, 2.2f, sinceFind);
+                if (search.Returning) focus *= 1 - (float)search.ReturnTurn;
+            }
             var fragment = new Vector3((float)DriveGarden.FragmentX, (float)DriveGarden.FragmentY, (float)DriveGarden.FragmentZ);
             var direction = fragment - eye;
             // Aim at the object, including when approaching the shelf from
             // either edge. Retain the player's own offset while inspecting it.
             float yaw = Mathf.Atan2(direction.x, Mathf.Max(.06f, direction.z)) * Mathf.Rad2Deg;
             float pitch = Mathf.Atan2(-direction.y, new Vector2(direction.x, direction.z).magnitude) * Mathf.Rad2Deg;
+            // Turn right from the shelf, then face the actual driver's door as
+            // it comes into view. Ease the last look offset out before sitting.
+            float heading = -82 * turn + yaw * focus;
+            float pan = gardenPan, tilt = gardenPitch;
+            if (search.Returning)
+            {
+                float toVan = (float)search.ReturnTurn;
+                float nearVan = Ramp(-5, (float)DriveGarden.StartZ, (float)search.Z);
+                heading += (180 - 33 * nearVan) * toVan;
+                if (session.Reboarding)
+                {
+                    float climb = Ramp(0, 1.1f, (float)session.BoardSeconds);
+                    heading = Mathf.Lerp(147, 87, climb) * Ramp(2.16f, 2.91f, t);
+                    pan *= 1 - climb;
+                    tilt *= 1 - climb;
+                }
+            }
             var frame = new TownDriveCameraFrame {
                 position = GardenOrigin + eye,
-                rotation = Quaternion.Euler(7 * turn + Mathf.Lerp(3, pitch, focus) + gardenPitch,
-                    -82 * turn + yaw * focus + gardenPan, 0),
-                fieldOfView = Mathf.Lerp(64.17f, 69, Ramp(2.8f, 4.5f, t)) - 5 * focus
+                rotation = Quaternion.Euler(7 * turn + Mathf.Lerp(3 * Ramp(2.2f, 3.6f, t), pitch, focus) + tilt,
+                    heading + pan, 0),
+                fieldOfView = steadyCamera ? 64.17f : Mathf.Lerp(64.17f, 69, Ramp(2.8f, 4.5f, t)) - 5 * focus
             };
-            gardenSound.Tick(eye.z, search.Distance, search.Stride, search.Collected, session.Paused, dt, session.ArrivalSeconds);
+            gardenSound.Tick(eye.z, search.Distance, search.Stride, search.Collected, session.Paused, dt, session.ParkingSeconds, session.Reboarding);
             return frame;
         }
 
@@ -174,22 +199,24 @@ namespace SpaceDragon.TownDrive.Runtime
             {
                 if (!session.OnStoreWalk)
                 {
-                    title = session.ArrivalSeconds < 2.1 ? "Parking at Home Depot" : "Getting out of the van";
+                    title = session.Reboarding ? "Getting back in the van" : session.ArrivalSeconds < 2.1 ? "Parking at Home Depot" : "Getting out of the van";
                     hint = "Garden center";
                 }
                 else
                 {
                     title = garden.Hint;
-                    hint = garden.Collected
-                        ? (session.Find.Saved ? "Saved on this device" : "Saved for this session") + "   ·   Esc to return"
+                    hint = garden.Returning
+                        ? (garden.AtVan ? "Space or F to get in" : garden.Automatic ? "Space to stop   ·   W / S to take over" : "W to walk   ·   Space to follow the path")
+                        : garden.Collected
+                        ? (session.Find.Saved ? "Saved on this device" : "Saved for this session") + (garden.CanBeginReturn ? "   ·   Space to walk back" : "")
                         : garden.Close ? "Space or F to collect" : "W / S walk    A / D step aside    Drag to look    Space to follow";
                     if (garden.PreviouslyFound && !garden.Collected && garden.Z < 0) hint = "Piece already found   ·   Replay the search with W";
                     signal = (float)garden.Signal;
-                    button = !garden.Collected;
-                    if (GUI.Button(new Rect(16, 18, 174, 32), "Return to van  ·  Esc")) { LeaveStore(); return; }
+                    button = !garden.Collected || garden.CanBeginReturn || garden.Returning;
+                    if (GUI.Button(new Rect(16, 18, 174, 32), "Skip to road  ·  Esc")) { LeaveStore(); return; }
                 }
             }
-            else if (session.CanVisit && (guide == null || !guide.Enabled || guide.Arrived || session.State.speed == 0))
+            else if (session.CanVisit)
             {
                 title = storeError ?? "Park at Home Depot   ·   F";
                 hint = session.Find.Found ? "Piece found   ·   Replay the garden walk" : "Follow the signal into the garden center";
@@ -230,6 +257,7 @@ namespace SpaceDragon.TownDrive.Runtime
         private void DrawTransition()
         {
             float fade = session.Garden == null ? returnFade : 1 - Ramp(.1f,.68f,(float)session.ArrivalSeconds);
+            if (session.Reboarding) fade = Ramp(3, (float)TownDriveSession.BoardDuration, (float)session.BoardSeconds);
             if (fade > .001f) Shade(new Rect(0,0,Screen.width,Screen.height),new Color(.01f,.018f,.023f,fade));
         }
     }

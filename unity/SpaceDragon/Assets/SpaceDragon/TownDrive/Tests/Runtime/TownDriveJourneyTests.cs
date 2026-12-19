@@ -109,6 +109,7 @@ namespace SpaceDragon.TownDrive.Runtime.Tests
         }
 
         [TestCase(1, false)]
+        [TestCase(3, false)]
         [TestCase(3, true)]
         [TestCase(6, false)]
         public void FromFrontDoorToShelfWithRealTraffic(int step, bool reload)
@@ -120,12 +121,12 @@ namespace SpaceDragon.TownDrive.Runtime.Tests
             Assert.That(drive.Interact(), Is.True);
             RunTo(() => drive.Departure.Phase == DeparturePhase.Driveway, 4, gas, step);
             Assert.That(drive.State.speed, Is.Zero);
-            drive.Advance(.1, default);
+            drive.Advance(step * DriveSimulation.StepSeconds, default);
             RunTo(() => drive.Guide.AtStop, 20, gas, step);
             Assert.That(drive.Guide.WaitingForRelease, Is.True);
-            drive.Advance(.1, gas);
+            if (reload) drive.Advance(.1, gas);
             Assert.That(drive.State.speed, Is.Zero);
-            drive.Advance(.1, default);
+            drive.Advance(step * DriveSimulation.StepSeconds, default);
             RunTo(() => drive.State.checkpointId == "leg-1", 130, gas, step);
             if (reload)
             {
@@ -147,7 +148,28 @@ namespace SpaceDragon.TownDrive.Runtime.Tests
             Assert.That(drive.Interact(), Is.True);
             Assert.That(drive.Interact(), Is.False);
             Assert.That(drive.Find.Saved, Is.True);
+            RunTo(() => drive.Garden.CanBeginReturn, 3, default, step);
+            Assert.That(drive.Interact(), Is.True);
+            RunTo(() => drive.Garden.AtVan, 36, default, step);
+            Assert.That(drive.Interact(), Is.True);
+            Assert.That(drive.Reboarding, Is.True);
+            Assert.That(drive.OnStoreWalk, Is.False);
+            RunTo(() => drive.Parking.Door > .99, 2, default, step);
+            drive.SetPaused(true);
+            var board = drive.BoardSeconds;
+            drive.Advance(.1, gas);
+            Assert.That(drive.BoardSeconds, Is.EqualTo(board));
+            drive.SetPaused(false);
+            Assert.That(drive.Interact(), Is.False);
+            RunTo(() => drive.ReadyForRoad, 4, gas, step);
+            Assert.That(drive.Parking.Door, Is.Zero);
+            Assert.That(drive.Parking.Speed, Is.Zero);
+            Assert.That(drive.Parking.VanZ, Is.EqualTo(DriveParking.ParkedZ));
+            Assert.That(drive.Parking.EyeX, Is.EqualTo(DriveParking.VanX + DriveParking.SeatX));
+            Assert.That(drive.Parking.EyeZ, Is.EqualTo(DriveParking.ParkedZ + DriveParking.SeatZ));
+            Assert.That(memory.PieceWrites, Is.EqualTo(1));
             Assert.That(drive.ReturnToVan(), Is.True);
+            Assert.That(drive.Reboarding, Is.False);
             Assert.That(drive.Traffic.ElapsedSeconds, Is.EqualTo(trafficTime));
             Assert.That(drive.State.x, Is.EqualTo(parked.x));
             Assert.That(drive.State.z, Is.EqualTo(parked.z));
