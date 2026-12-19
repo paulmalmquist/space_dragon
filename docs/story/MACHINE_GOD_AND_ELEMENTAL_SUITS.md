@@ -1,7 +1,7 @@
 # Morrow, the Machine God, and the Suits That Learn Each World
 
 **Date:** December 19, 2026  
-**Tracking:** SD-114, SD-115 (his goal), SD-116 (the gaps confirmed; the theme), SD-117 (technology is a means), SD-118 (the tempter), SD-119 (the ending), SD-120 (Earth was on the list; the dilemma), SD-122 and SD-123 (the grown kids' last fight; two endings) · [decision](../decisions/2026-12-19-machine-god-and-elemental-suits.md)  
+**Tracking:** SD-114, SD-115 (his goal), SD-116 (the gaps confirmed; the theme), SD-117 (technology is a means), SD-118 (the tempter), SD-119 (the ending), SD-120 (Earth was on the list; the dilemma), SD-122 and SD-123 (the grown kids' last fight; two endings), SD-124 (the house) · [decision](../decisions/2026-12-19-machine-god-and-elemental-suits.md)  
 **Status:** The owner's direction quoted below is CONFIRMED. Everything else here is PROPOSED for owner review: scenes, lines, names, element assignments, power names and mission pitches.  
 **Source:** owner, Space Dragon chat, December 19, 2026 (preserved in the [inbox](../../ideas/INBOX.md#december-19-2026--machine-god-elemental-suits-secret-earth-act-sd-114)):
 
@@ -46,6 +46,10 @@ And the endings (SD-122, SD-123; [inbox](../../ideas/INBOX.md#december-19-2026--
 > I’m wondering aloud if it’s a more powerful ending to accept the time game (let’s say 25 years) and play a final mission as the children (overpowered) to defeat Morrow and reverse time back to the kids being 3 and 5
 >
 > Good thing about games is we can have multiple endings
+
+And the house (SD-124, CONFIRMED; [inbox](../../ideas/INBOX.md#december-19-2026--the-house-only-in-memory-sd-124)), along with the owner's approval of the two endings and their names:
+
+> Yes that works. The other thing I’d like to mirror is our move out of this house being a forgone conclusion that we can only visit in memory
 
 This document owns the revision. Where it differs from the [villain arc](VILLAIN_ARC.md), the [suit reveals](SUIT_REVEALS_AND_STARTING_ABILITIES.md) or the [Acts II & III overview](ACTS_II_III_THE_ROAD_TO_VIERA.md), this document wins. The [campaign contract](CAMPAIGN_STRUCTURE.md) still fixes the counts: four planets and Viera with five missions each, a party of at most three, and the move to Viera.
 
@@ -351,7 +355,7 @@ PROPOSED as five slots, `E2-M1` to `E2-M5`. The mission count is OPEN.
 2. **Steer by him.** The family flies the lane home, steering by the Lodestar, through a dogfight with the Hollow's drones above Earth. The line from the ending pays off: *"He always wanted them to steer by him." "Now they will."*
 3. **The town under gold, and time gone by.** The streets, the drive, the store and the school exterior from Act I, wrapped in gold pipes and still. And something is off: the trees are taller, the store has a new sign, the neighbor's hair has gone gray. **Time has passed on Earth** while they were away, and nobody says how much. Neighbors are held mid-moment: the baker mid-step with a cake, the truck neighbor mid-wave. The family frees the street with every power it has gathered.
 4. **The neighbor's garden.** The neighbor has been holding out with the **Hush**, which came to Earth for some quiet in her garden (already an open hook). Her machines fight on the family's side. The Hush makes one last rest.
-5. **Home, and the last temptation.** The Hollow has wrapped the family's old house and is keeping the living room exactly as it was on the night the SOS came: the computer, the couch, the toys on the floor. Outside, years. Inside, that night. It's doing what it was built for: keeping a home so nobody ever leaves it, and studying it to find where the family keeps the thing it lacks.
+5. **Home, and the last temptation.** The house isn't the family's anymore. It was sold long ago, and another family lives there now. But the Hollow has wrapped it in gold and is playing back the night the SOS came, the way every Keep replays the moment it took: the computer, the couch, the half-packed boxes, the toys on the floor. It's a recording, perfect and warm. Outside, years. Inside, that night. It's doing what it was built for: keeping a home so nobody ever leaves it, and studying it to find where the family keeps the thing it lacks.
 
    > THE HOLLOW: "Where do you keep it?"
    >
@@ -408,9 +412,9 @@ It ends the way the first answer started. Grown Luna pats her chest, the same ge
 
 ### Two endings
 
-**CONFIRMED (SD-123): the game has multiple endings.** The two below are PROPOSED. Everything up to here is shared. Then, in the kept living room, the choice passes to the grown kids: the parents chose once, and now the kids choose. The game waits, as before. Both choices are honest, and neither is the Hollow's offer.
+**CONFIRMED (SD-123, SD-124): the game has multiple endings, and these two are the ones: Let Them Grow and The Long Way.** Their scenes are PROPOSED. Everything up to here is shared. Then, in the kept living room, the choice passes to the grown kids: the parents chose once, and now the kids choose. The game waits, as before. Both choices are honest, and neither is the Hollow's offer.
 
-**Ending 1: Let Them Grow.** The kids leave the room as it is. The years are gone, but the kids are grown and whole.
+**Ending 1: Let Them Grow.** The kids leave the room as it is. The years are gone, but the kids are grown and whole. As the Hollow's gold fades, the replay fades with it, and the real room shows through: another family's living room, with their couch and their kid's drawings on the fridge. The family steps back out quietly. It's somebody else's home now, and that's how it should be.
 
 - The computer in the living room plays the full SOS one last time, answered.
 - The neighborhood celebration from the current A3-09 coda moves here, with everyone a little older: the cake, the lawn, the neighbor on her porch with the Hush's pebble.
@@ -420,7 +424,7 @@ It ends the way the first answer started. Grown Luna pats her chest, the same ge
 
 - **The gift.** The grown kids gather those skipped years with Hearth and give them back to their parents. Time turns back to the kids being 3 and 5, and the years go back to the beginning to be lived again, one day at a time.
 - **The cost.** The kids won't remember being grown. The parents will. They're the only ones who know who their children grow up to be, and Lyla's archive keeps one card of it.
-- **The last image.** Three-year-old Luna in the living room pats her chest, and Paul and Maria look at each other, knowing. Then home to Viera, the long way. Earth stays free, Morrow stays the Lodestar, and only the family's skipped years come back.
+- **The last image.** Three-year-old Luna pats her chest, and Paul and Maria look at each other, knowing. Then home to Viera, the long way. Earth stays free, Morrow stays the Lodestar, and only the family's skipped years come back. **The house doesn't:** it stays another family's home (see [the house](#the-house-a-foregone-conclusion)).
 - **Why it isn't the temptation.** Morrow and the Hollow offered stopped time: *always today, always this small*. The Long Way gives time back to be lived. The kids still grow up, just slowly, with their parents there for every day of it. Held is not the same as given.
 
 **Shared rules:**
@@ -429,7 +433,21 @@ It ends the way the first answer started. Grown Luna pats her chest, the same ge
 - **Who chooses.** The grown kids choose. If the family plays this together years from now, the real kids are the ones choosing.
 - **Nothing is lost.** After either ending, the family can return to the living room and choose the other, and Lyla's archive keeps both.
 - **The amount of time** stays unnamed on screen. The owner's working number is about 25 years.
-- **The post-game, in both endings:** free travel between the worlds, and the old living room kept exactly as it was on the night the SOS came. Anyone can walk in at any time, and anyone can always walk out. It's the one kept place in the game that holds nobody, a memory instead of a Keep.
+- **No default.** If nobody chooses, the game waits, as it did for the parents.
+- **The post-game, in both endings:** free travel between the worlds, and the old living room as a memory you can visit (see [the house](#the-house-a-foregone-conclusion)).
+
+### The house: a foregone conclusion
+
+**CONFIRMED (SD-124):** the game mirrors the family's real move. Leaving this house is a foregone conclusion, and afterwards the house can only be visited in memory.
+
+How it runs through the story (PROPOSED):
+
+- **From the first scene.** Half the living room is already in boxes on the night of the SOS. The family was moving anyway; nobody talks about it much. See [chapter 1](storybook/CH01_THE_HUM.md).
+- **It makes the decision possible.** When they choose to answer the call at the end of Act I, the move is what makes it thinkable. The proposed line is Maria's: "We were already packed." They were always leaving the house. The SOS only changes how far they go.
+- **No ending gives it back.** In both endings the house belongs to another family by the time they return, and the family goes home to Viera. Even The Long Way returns the years, not the house.
+- **The Hollow's living room is a replay.** Like every Keep, it plays back the moment it took. It's a machine's memory that tries to make you stay.
+- **Lyla's archive is the other kind of memory.** In the post-game, the old living room on the night of the SOS can be visited through her **Holo Replay**: the lamplight, the boxes, the block tower, the rocket on the screen. You can walk in at any time, and you can always walk out. It's the one kept place in the game that holds nobody.
+- **The contrast is the theme in miniature.** The Hollow replays a moment so you'll stay. Lyla replays a moment so you can visit and leave. One is a Keep, and the other is a memory.
 
 ### Hearth, one line each
 
@@ -463,8 +481,6 @@ It ends the way the first answer started. Grown Luna pats her chest, the same ge
 - **The elements:** do Tide, Bloom, Gale, Ember and Starlight feel right, and in that order?
 - **How secret the secret act is:** fully hidden, teased by the flickering Lodestar, or opened by a parent when the family is ready (proposed)?
 - **The Earth act's size:** five missions like a planet, or shorter?
-- **The old house:** is it a memory you can visit in the post-game (proposed), the family's Earth stop between visits, or something else?
 - **After the kids grow up:** who flies the dragon home, and what does each grown kid do next?
 - **The twist's clues:** is the thread of gold on the blue planet in A1-07 the right hidden clue, and should anyone in Act I almost notice it?
 - **The parents:** do they age with the time that passed (proposed: a little gray), or stay as they are?
-- **The two endings:** are Let Them Grow and The Long Way the right pair, which one plays if the family can't decide, and what should they be called?

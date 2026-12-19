@@ -121,6 +121,27 @@ Receipt: **SD-100** · CONFIRMED musical direction. The [decision](../docs/decis
 
 ## Captured and connected
 
+### December 19, 2026 — The house, only in memory (SD-124)
+
+Source: owner, Space Dragon chat, replying to the question about the default ending and the endings' names.
+
+> Yes that works. The other thing I’d like to mirror is our move out of this house being a forgone conclusion that we can only visit in memory
+
+**SD-124 · CONFIRMED; scenes PROPOSED · planned.**
+
+- **Confirmed:**
+  - Let Them Grow and The Long Way, and their names;
+  - leaving the house is a foregone conclusion, visited afterwards only in memory.
+- **Proposed** in the [decision update](../docs/decisions/2026-12-19-machine-god-and-elemental-suits.md#update--the-endings-confirmed-and-the-house-sd-124) and [treatment](../docs/story/MACHINE_GOD_AND_ELEMENTAL_SUITS.md#the-house-a-foregone-conclusion):
+  - moving boxes from the first scene;
+  - "We were already packed";
+  - the house is another family's home in the secret act;
+  - the Hollow's living room is a replay;
+  - the post-game memory is Lyla's Holo Replay;
+  - no default ending.
+
+Routed into [chapter 1](../docs/story/storybook/CH01_THE_HUM.md), A1-00, the storybook index, vision, ledger, order of operations and status.
+
 ### December 19, 2026 — Multiple endings (SD-123)
 
 Source: owner, Space Dragon chat, after SD-122 and the assistant's suggestion of a memory-room ending instead of a rewind.

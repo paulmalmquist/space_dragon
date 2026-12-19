@@ -203,6 +203,30 @@ OPEN: his final look; the empty machine's name; the element choices and order; h
 
 **Why The Long Way is not the temptation:** the villain offered stopped time ("always this small"). The Long Way returns time to be lived, and the kids still grow up.
 
+## Update — the endings confirmed, and the house (SD-124)
+
+**Owner, same chat, December 19, replying to "which ending plays if the family can't decide, and do 'Let Them Grow' and 'The Long Way' work as names?":**
+
+> Yes that works. The other thing I’d like to mirror is our move out of this house being a forgone conclusion that we can only visit in memory
+
+**CONFIRMED:**
+
+- The two endings, **Let Them Grow** and **The Long Way**, and their names.
+- **The move:** the game mirrors the family's real move. Leaving this house is a foregone conclusion, and the house can only be visited in memory.
+
+**PROPOSED** in the [treatment](../story/MACHINE_GOD_AND_ELEMENTAL_SUITS.md#the-house-a-foregone-conclusion):
+
+- **Throughout the story:**
+  - moving boxes from the first scene ([chapter 1](../story/storybook/CH01_THE_HUM.md), A1-00);
+  - "We were already packed" as the line that makes answering the call thinkable;
+  - in the secret act, the house is another family's home, and the Hollow's living room is a replay of the night of the SOS.
+- **In the endings:**
+  - neither ending gives the house back, not even The Long Way;
+  - the post-game memory is Lyla's Holo Replay of that night, which you can always leave.
+- **The default ending:** there is none; if nobody chooses, the game waits.
+
+**What it supersedes:** the earlier proposal of the old living room as a physically kept post-game place becomes a visit through Lyla's archive. The open question "what happens to the old house" is answered.
+
 ## Verification
 
 Documentation checks only: `python3 tools/check_foundation.py`, the unit tests, `python3 tools/verify_family_references.py`, `git diff --check` and a local Markdown link check. Gameplay, music and art are NOT TESTED by this decision.

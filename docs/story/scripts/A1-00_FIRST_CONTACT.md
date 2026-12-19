@@ -39,7 +39,7 @@
 
 **[CINE]** The living room in the evening, warm lamplight. **[MUSIC]** The family theme on acoustic guitar and piano.
 
-Paul and Luke are at the computer watching a livestream of a rocket launch (fictional company and vehicle). Maria is on the couch with Luna. Lyla is on the rug building a wobbly tower of blocks, which plants the blocks motif for mission 1.
+Paul and Luke are at the computer watching a livestream of a rocket launch (fictional company and vehicle). Maria is on the couch with Luna. Lyla is on the rug building a wobbly tower of blocks, which plants the blocks motif for mission 1. *(PROPOSED, SD-124: half the room is already in moving boxes, because the family is moving out of this house. Leaving it is a foregone conclusion; see [the house](../MACHINE_GOD_AND_ELEMENTAL_SUITS.md#the-house-a-foregone-conclusion).)*
 
 The stream shows a countdown with big numbers and a voice.
 

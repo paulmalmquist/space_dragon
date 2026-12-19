@@ -30,7 +30,7 @@ Each chapter is a piece of the story, written to be read straight through (or al
 | 6 | [Parking Lot Chase](CH06_PARKING_LOT_CHASE.md) | **Lyla** | The big-box parking lot | Written |
 | 7 | Countdown | Luke, with Paul (proposed) | The fictional rocket test site | Next |
 | 8 | Across the Street | Luna, with Maria (proposed) | The neighbor's house | Next |
-| 9 | The Answer | The whole family | The cul-de-sac, then the sky | Next |
+| 9 | The Answer | The whole family | The cul-de-sac, then the sky. "We were already packed." | Next |
 
 After Act I, the chapters follow the [campaign](../CAMPAIGN_STRUCTURE.md): four planets and Viera, five missions each, then the secret Earth act.
 
@@ -87,6 +87,7 @@ These changes are PROPOSED until the owner reviews the chapters:
   - Mission 5 is now Lyla's, with Paul. It was Luke and Luna's.
 - **The party cap is applied.** Older lines like "everyone comes along" give way to parties of three at most.
 - **The Core can't talk yet in the backyard.** So Lyla's "Why is it a robot?" is answered by Paul, not the Core: "It made us what we'd build, if we had to be brave."
+- **The move is there from the first page.** Half the living room is in boxes on the night of the SOS, because the family was already moving ([SD-124](../MACHINE_GOD_AND_ELEMENTAL_SUITS.md#the-house-a-foregone-conclusion)). In chapter 9 it's what makes answering the call thinkable: "We were already packed."
 - **Twist clues are seeded:**
   - the hum still in the house at night (chapter 1);
   - the self-checkout's "*Let me do that for you*" and Luna's "I do it MYSELF" (chapter 5).

@@ -4,6 +4,8 @@ The rocket was going to launch at seven-fifteen, and Luke had been counting sinc
 
 The living room was full of lamplight. Paul and Luke had the computer pulled close, a launch stream filling the screen: a tall white rocket on a pad somewhere far away, steam curling off its sides. Maria was on the couch with Luna tucked under one arm. Lyla sat on the rug building the tallest tower of blocks in the history of the world, or at least of the rug, and it wobbled every time she breathed.
 
+Half the room was already in boxes. They were stacked against the wall by the bookshelves, labeled in Maria's handwriting, and in a few weeks a truck would come and carry everything somewhere new. This was the house where Luke had learned to walk and the girls had learned to climb out of their cribs, and soon it would be somebody else's. Nobody talked about that much. Tonight there was a rocket.
+
 "T-minus ten," said the voice on the stream.
 
 "Everybody count!" Luke shouted.
@@ -146,6 +148,8 @@ On the way past the back door, Luna stopped. The Core was humming on its blanket
 
 The Core hummed back at her, softer.
 
+Maria was the last one downstairs. She turned off the lamp and stood for a moment in the doorway, looking at the room: the boxes, the fallen tower, the dark computer, the Core humming by the back door. She looked at it the way you look at something you want to remember.
+
 Then the house was dark and quiet. Almost. If anyone had been awake to listen, very late, they might have heard it: underneath the Core's soft hum, lower than anything, one steady note that didn't belong to the Core at all.
 
 Nobody was awake. Nobody heard.
@@ -163,4 +167,5 @@ Nobody was awake. Nobody heard.
 | **Combat** | None. The opening is safe on purpose. |
 | **New powers** | All five suits, Earth form (machine): Paul's **Heavy Lift**, **Knit Repair** and **Thruster Hop**; Maria's **Family Shield**, **Healing Pulse** and **Soothe**; Luke's **Spider Climb**, **Tether** and **Safety Catch**; Luna's **Splat**, **Unstick** and **Slip 'n Slide**; Lyla's **Scan**, **Record** and **Holo Replay**. |
 | **Hidden clue** | The note that keeps humming after the screen goes dark. It's already in the house ([the twist](../MACHINE_GOD_AND_ELEMENTAL_SUITS.md#the-twist-earth-was-on-the-list)). |
+| **The move** | The boxes are there from the first scene. Leaving this house was always going to happen ([the house](../MACHINE_GOD_AND_ELEMENTAL_SUITS.md#the-house-a-foregone-conclusion)). |
 | **Script** | [A1-00 to A1-03: First Contact](../scripts/A1-00_FIRST_CONTACT.md), [suit reveals](../SUIT_REVEALS_AND_STARTING_ABILITIES.md) |
