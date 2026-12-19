@@ -119,6 +119,37 @@ OPEN: his final look; the empty machine's name; the element choices and order; h
 
 **What it changes:** the villain arc's Temptation needs no rewrite; its three offers already pitch comfort. His look gains a radiant first form. The per-world table gains what each world said yes to.
 
+## Update — the ending: letting time pass (SD-119)
+
+**Owner, same chat, December 19:**
+
+> We can actually plan a pretty amazing ending where we return to earth and an unnamed amount of time has passed and mom and dad have to make the decision to let time pass and the kids morph into their adult selves after they pass on the temptation to keep the kids the same age that they’ve been the whole adventure
+
+**CONFIRMED:**
+
+- The secret act returns to Earth after an unnamed amount of time has passed.
+- Mom and Dad must decide to let time pass.
+- They refuse the temptation to keep the kids the age they've been all adventure.
+- The kids morph into their adult selves.
+
+**PROPOSED** in the [treatment](../story/MACHINE_GOD_AND_ELEMENTAL_SUITS.md#the-ending-letting-time-pass):
+
+- **Why the kids never aged:** the adventure happened inside the Quiet, so no time added up for the family while Earth's ran on. Morrow's "always today" had quietly come true.
+- **The offer:** the Hollow repeats his Forge offer to the parents, now real.
+- **The choice:** the game waits, and holding on means nothing ever happens. Both parents let go: two players, or Dad then Mom.
+- **The morph:** time comes in like a sunrise, the suits grow with the kids, and the parents gray a little.
+- **The ending:** a celebration with older neighbors, a grown kid flying the dragon home to Viera with the parents as passengers, and the old living room left as a visitable memory in the post-game.
+- **The secret act stays locked until a parent unlocks it.**
+
+**Guardrails:**
+
+- Grown kids appear only in suits, helmets on, from behind or in silhouette. Nobody generates aged-up likenesses of the real children, and no voices are cloned. The [family-photo approval](2026-10-28-family-photo-references.md) does not extend to adult versions.
+- The time stays unnamed.
+- Time passing never implies a death or a loss.
+- Holding on is stillness, never a fail state.
+
+**What it changes:** the earlier proposed finale, "let the old house go," becomes letting time pass. The house goodbye folds into it. The parents' refusal at the Forge ("They're supposed to grow up") becomes the setup. The A3-09 coda still moves to the secret act, now with everyone older. The Viera home stands.
+
 ## Verification
 
 Documentation checks only: `python3 tools/check_foundation.py`, the unit tests, `python3 tools/verify_family_references.py`, `git diff --check` and a local Markdown link check. Gameplay, music and art are NOT TESTED by this decision.

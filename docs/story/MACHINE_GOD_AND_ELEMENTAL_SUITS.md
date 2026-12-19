@@ -1,7 +1,7 @@
 # Morrow, the Machine God, and the Suits That Learn Each World
 
 **Date:** December 19, 2026  
-**Tracking:** SD-114, SD-115 (his goal), SD-116 (the gaps confirmed; the theme), SD-117 (technology is a means), SD-118 (the tempter) · [decision](../decisions/2026-12-19-machine-god-and-elemental-suits.md)  
+**Tracking:** SD-114, SD-115 (his goal), SD-116 (the gaps confirmed; the theme), SD-117 (technology is a means), SD-118 (the tempter), SD-119 (the ending) · [decision](../decisions/2026-12-19-machine-god-and-elemental-suits.md)  
 **Status:** The owner's direction quoted below is CONFIRMED. Everything else here is PROPOSED for owner review: scenes, lines, names, element assignments, power names and mission pitches.  
 **Source:** owner, Space Dragon chat, December 19, 2026 (preserved in the [inbox](../../ideas/INBOX.md#december-19-2026--machine-god-elemental-suits-secret-earth-act-sd-114)):
 
@@ -33,13 +33,17 @@ And Morrow's nature (SD-118, CONFIRMED; [inbox](../../ideas/INBOX.md#december-19
 
 > I also made the connection that morrow can be like satan in that he pitches comfort and comes in a pleasing form, deceptive and inviting.
 
+And the ending (SD-119, CONFIRMED; [inbox](../../ideas/INBOX.md#december-19-2026--the-ending-letting-time-pass-sd-119)):
+
+> We can actually plan a pretty amazing ending where we return to earth and an unnamed amount of time has passed and mom and dad have to make the decision to let time pass and the kids morph into their adult selves after they pass on the temptation to keep the kids the same age that they’ve been the whole adventure
+
 This document owns the revision. Where it differs from the [villain arc](VILLAIN_ARC.md), the [suit reveals](SUIT_REVEALS_AND_STARTING_ABILITIES.md) or the [Acts II & III overview](ACTS_II_III_THE_ROAD_TO_VIERA.md), this document wins. The [campaign contract](CAMPAIGN_STRUCTURE.md) still fixes the counts: four planets and Viera with five missions each, a party of at most three, and the move to Viera.
 
 ---
 
 ## 1. The whole idea in one paragraph
 
-Morrow couldn't bear for anything to leave, so he made himself into something that never changes: a god of gold machinery. But iron can't feel, and it can't hear the song, so he lost the very things that made him: **empathy and spirit.** He knows something is missing and can't name it. So world after world, he plants a **Keep**, a machine the size of a mountain range, which wraps a world in gold, holds everything in it exactly as it was, and takes it apart to find what he's missing. The worlds that were still free poured the last of their song into one desperate call and threw it across the universes. The call landed in a backyard on Earth, read the five people standing there, and became their suits. On Earth the suits are machines, because machines are what Earth builds. Each world the family frees answers the call too, and teaches the suits something alive: water, growth, wind, fire, starlight. On every world, the family does without trying the thing he has been taking that world apart to understand. By Viera the family no longer looks like the god they came to stop. And after the credits, when everyone thinks it's over, one more call comes down the lane: Earth has been taken too.
+Morrow couldn't bear for anything to leave, so he made himself into something that never changes: a god of gold machinery. But iron can't feel, and it can't hear the song, so he lost the very things that made him: **empathy and spirit.** He knows something is missing and can't name it. So world after world, he plants a **Keep**, a machine the size of a mountain range, which wraps a world in gold, holds everything in it exactly as it was, and takes it apart to find what he's missing. The worlds that were still free poured the last of their song into one desperate call and threw it across the universes. The call landed in a backyard on Earth, read the five people standing there, and became their suits. On Earth the suits are machines, because machines are what Earth builds. Each world the family frees answers the call too, and teaches the suits something alive: water, growth, wind, fire, starlight. On every world, the family does without trying the thing he has been taking that world apart to understand. By Viera the family no longer looks like the god they came to stop. And after the credits, when everyone thinks it's over, one more call comes down the lane: Earth has been taken too. Years have passed there, and the last temptation is waiting for the parents: keep the kids small forever, or let time pass and watch them grow up.
 
 ### What it's about
 
@@ -157,7 +161,7 @@ His old order, *nothing leaves*, and his new question, *what am I missing?*, run
 | **P3 · Climbing Spires** (Gale) | His lifts carried everyone to the top, so nobody climbed | **Wonder:** why anyone climbs only to look | Halfway up, everyone stops to look at the view. He asks why they stopped. Luke: "It's pretty." |
 | **P4 · Forge Ring** (Ember) | His machines took every risk out of building and flying | **Courage:** a machine can't be afraid, so it can't be brave | The neighbor takes the way home, and the family turns toward Viera anyway |
 | **V1 · Viera** (Starlight) | He kept the lanes so safe that no traveler ever had to say goodbye | **Spirit:** the song, rest, and something bigger than yourself | A song followed by a rest breaks his note; the neighbor hears the Hush crying and turns back; Luke invites him along |
-| **E2 · Earth, secret** (Hearth) | The Hollow offers to keep the old house exactly as it was, forever | **Love, and home:** where all the others come from | The family lets the old house go (§6) |
+| **E2 · Earth, secret** (Hearth) | The Hollow offers to keep the old house, and the kids, exactly as they were, forever | **Love, and home:** where all the others come from | Mom and Dad let time pass, and the kids grow up (§6) |
 
 **His helpers.** Morrow's small machines are gold, polite and eager. They don't attack people who fight them; they swoop in when someone tries to do something themselves: "Let me do that for you." They grab the hatchling for you and finish your climb for you. When they're refused, their shine drops and the gears show, and those are the drones the family fights and powers down. The family's battle cry is the one every parent of a three-year-old knows: **"I can do it myself!"** Luna and Lyla shouting it is how worlds get free. The suits are the opposite kind of machine: they form around what you were already doing and help you do it, never instead of you. The game's own help should feel the same: an assisted path still has the child press the button.
 
@@ -300,7 +304,9 @@ The October drafts' named powers are kept and placed where they now belong: Spla
 
 ### How it stays secret
 
-Nothing on the menu or the map shows it. It opens only for a player who keeps going after the Viera credits. It's a fourth act in the story, but the campaign contract's counts are untouched: the 25 off-Earth missions and the Viera settlement stand.
+Nothing on the menu or the map shows it. After the Viera credits, the Lodestar flickers, and that's the only hint. It's a fourth act in the story, but the campaign contract's counts are untouched: the 25 off-Earth missions and the Viera settlement stand.
+
+PROPOSED: **a parent opens it.** The act stays locked until a parent unlocks it in the parents' settings. The family can play everything else now and save the ending for when the kids are old enough for it, which may be years later. The secret is literally the parents' to keep.
 
 ### Why Earth
 
@@ -320,21 +326,59 @@ PROPOSED as five slots, `E2-M1` to `E2-M5`. The mission count is OPEN.
 
    Behind her, gold is spreading over the cul-de-sac.
 2. **Steer by him.** The family flies the lane home, steering by the Lodestar, through a dogfight with the Hollow's drones above Earth. The line from the ending pays off: *"He always wanted them to steer by him." "Now they will."*
-3. **The town under gold.** The streets, the drive, the store and the school exterior from Act I, wrapped in gold pipes and still. Neighbors are held mid-moment: the baker mid-step with a cake, the truck neighbor mid-wave. The family frees the street with every power it has gathered.
+3. **The town under gold, and time gone by.** The streets, the drive, the store and the school exterior from Act I, wrapped in gold pipes and still. And something is off: the trees are taller, the store has a new sign, the neighbor's hair has gone gray. **Time has passed on Earth** while they were away, and nobody says how much. Neighbors are held mid-moment: the baker mid-step with a cake, the truck neighbor mid-wave. The family frees the street with every power it has gathered.
 4. **The neighbor's garden.** The neighbor has been holding out with the **Hush**, which came to Earth for some quiet in her garden (already an open hook). Her machines fight on the family's side. The Hush makes one last rest.
-5. **Home.** The Hollow has wrapped the family's old house and is keeping the living room exactly as it was on the night the SOS came: the computer, the couch, the toys on the floor. It's doing what it was built for: keeping a home so nobody ever leaves it, and studying it to find where the family keeps the thing it lacks.
+5. **Home, and the last temptation.** The Hollow has wrapped the family's old house and is keeping the living room exactly as it was on the night the SOS came: the computer, the couch, the toys on the floor. Outside, years. Inside, that night. It's doing what it was built for: keeping a home so nobody ever leaves it, and studying it to find where the family keeps the thing it lacks.
 
    > THE HOLLOW: "Where do you keep it?"
    >
    > LUNA (patting her chest): "In here."
 
-   The suits learn Earth's own element at last: **Hearth**, the ground and the home, which joins the machine they started as with everything living they gathered. The family doesn't break the house. They say goodbye to it. The Hollow can only keep what someone is holding on to. Once they let the house go, its order has nothing left to hold, and its question has an answer it can't take apart. It powers down the way every robot in the game does: sparks, a slump, its lights fading. Earth wakes mid-sentence.
+   Then it makes the offer Morrow made at the Forge, and this time it's real. See [the ending](#the-ending-letting-time-pass).
+
+### The ending: letting time pass
+
+**CONFIRMED (SD-119):** the family returns to Earth after an unnamed amount of time has passed. Mom and Dad have to decide to let time pass. They pass on the temptation to keep the kids the same age they've been the whole adventure, and the kids morph into their adult selves.
+
+**Why the kids never aged (PROPOSED hand-wave).** The whole adventure happened inside the Quiet, where everything is held mid-moment. The family could move through it, but no time added up for them. Morrow's offer to the children at the Forge, *"In my song it is never bedtime. It is always today,"* had been coming true the whole time, and nobody noticed. Earth was never in the Quiet, so its time ran on. As with language, this can stay a one-line hand-wave.
+
+**The offer.** At the Forge, the parents turned Morrow down in words:
+
+> PAUL: "...They're supposed to grow up."
+>
+> MARIA: "That's the whole point."
+
+Saying it was easy, because it cost nothing then. Now the Hollow holds the door of the living room against all the time that has passed outside, and makes the same offer in Morrow's old voice:
+
+> THE HOLLOW: "Stay in this room, and it will always be that night. They will always be this small. I will keep them for you."
+
+And for the first time it isn't a trick. It can do it.
+
+**The choice (PROPOSED).** No prompt and no timer. The game simply waits. If the parents hold on, nothing bad happens: nothing happens at all. The room stays warm, the music holds one note, the kids stay small, and nothing moves again. "Always" turns out to mean nothing ever happens. The only way forward is to let go. Paul and Maria each have to do it; at the family couch, that can be two players, each opening their hands. Single player: Dad, then Mom.
+
+**The morph.** They let go. Time comes in through the windows like a sunrise. The suits, which have always adapted to whoever wears them, grow with the kids, and the kids grow up in front of their parents: Luke, Luna and Lyla as their adult selves. Mom and Dad get a little gray at the temples too; the time passed for them as well. Hearth, Earth's own element, wakes in all five suits at once. The Hollow has nothing left to keep and no question left to ask. It powers down the way every robot in the game does: sparks, a slump, its lights fading. Earth wakes mid-sentence.
+
+**Why it lands:**
+
+- **It's the whole game in one choice.** The Lanemother's line, *"Hold them. And then let them go,"* becomes the last thing the player does with their hands.
+- **The comfort tempter loses only to real love.** Morrow pitched comfort all game; the only way past the final pitch is the costliest kind of love: wanting them to grow even though it means losing the little ones.
+- **It's the theme turned on the people who built it.** The parents are tempted to do what Morrow did. They choose the other way.
+- **It meets the family in real life.** If the family plays this years from now, the kids on screen grow up into roughly the people sitting on the couch.
+
+**Guardrails:**
+
+- **No invented adult faces.** The grown kids are shown in their grown suits, helmets on, from behind or in silhouette against the light. Nobody generates aged-up likenesses of the real children, and no voices are cloned. The [family-photo approval](../decisions/2026-10-28-family-photo-references.md) does not extend to adult versions. Anything closer needs its own owner decision.
+- **The time stays unnamed:** no numbers, no ages and no birthdays on screen.
+- **Nobody is gone.** Time passing never implies that anyone has died or been lost; the neighbor is gray, and that's all.
+- **The choice can't fail.** Holding on is stillness, not a loss or a game over.
 
 ### How it ends
 
-The computer in the living room plays the full SOS one last time, answered. The neighborhood celebration from the current A3-09 coda (the cake, the mowed lawn, the neighbor on her porch with the Hush's pebble) moves here, as the real final scene on Earth. Then the family flies **home to Viera**. The last image: the Lodestar, steady, and the lane between Earth and Viera open for good. Free travel between the worlds opens as the post-game.
+PROPOSED, with the final image OPEN. The computer in the living room plays the full SOS one last time, answered. The neighborhood celebration from the current A3-09 coda moves here, with everyone a little older: the cake, the lawn, the neighbor on her porch with the Hush's pebble.
 
-It ends on the theme the Lanemother gave the parents: *"Hold them. And then let them go. Both. That is the whole song."* This time the family is the one doing the letting go.
+Then the family goes **home to Viera**. One proposal for the last image is a reversal: for the first time, one of the grown kids flies the dragon, still one pilot, and Mom and Dad ride as passengers. The Lanemother's other line closes it: *"They always leave. And they always come home."* The Lodestar is steady, and the lane between Earth and Viera is open for good. Free travel between the worlds opens as the post-game.
+
+In the post-game, the old living room stays exactly as it was on the night the SOS came: the same couch, the same toys, the computer humming. Anyone can walk in at any time, and anyone can always walk out. It's the one kept place in the game that holds nobody, a memory instead of a Keep.
 
 ### Hearth, one line each
 
@@ -366,6 +410,8 @@ It ends on the theme the Lanemother gave the parents: *"Hold them. And then let 
 - **The statement:** does "a machine that does everything for you keeps you small" say what you mean?
 - **The empty machine's name:** "the Hollow" is a placeholder.
 - **The elements:** do Tide, Bloom, Gale, Ember and Starlight feel right, and in that order?
-- **How secret the secret act is:** fully hidden, or teased by the flickering Lodestar during the credits?
+- **How secret the secret act is:** fully hidden, teased by the flickering Lodestar, or opened by a parent when the family is ready (proposed)?
 - **The Earth act's size:** five missions like a planet, or shorter?
-- **The old house:** does it stay empty, does someone move in, or does it become the family's Earth stop between visits?
+- **The old house:** is it a memory you can visit in the post-game (proposed), the family's Earth stop between visits, or something else?
+- **After the kids grow up:** who flies the dragon home, and what does each grown kid do next?
+- **The parents:** do they age with the time that passed (proposed: a little gray), or stay as they are?

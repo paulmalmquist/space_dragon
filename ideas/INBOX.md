@@ -121,6 +121,24 @@ Receipt: **SD-100** · CONFIRMED musical direction. The [decision](../docs/decis
 
 ## Captured and connected
 
+### December 19, 2026 — The ending: letting time pass (SD-119)
+
+Source: owner, Space Dragon chat, after reflecting that making the game freezes an image of the family he can revisit when the kids are older and the family has moved.
+
+> We can actually plan a pretty amazing ending where we return to earth and an unnamed amount of time has passed and mom and dad have to make the decision to let time pass and the kids morph into their adult selves after they pass on the temptation to keep the kids the same age that they’ve been the whole adventure
+
+**SD-119 · CONFIRMED; scenes and mechanism PROPOSED · planned.** [Decision update](../docs/decisions/2026-12-19-machine-god-and-elemental-suits.md#update--the-ending-letting-time-pass-sd-119) and [treatment](../docs/story/MACHINE_GOD_AND_ELEMENTAL_SUITS.md#the-ending-letting-time-pass). Proposed:
+
+- the Quiet explains why the kids never aged;
+- the Hollow makes Morrow's Forge offer for real;
+- the game waits on the choice, and both parents let go;
+- the suits grow with the kids;
+- a grown kid flies the family home;
+- the old living room stays as a visitable memory;
+- a parent unlocks the secret act.
+
+Guardrail: no aged-up faces or cloned voices. Routed into the campaign structure, order of operations (E2-M5), vision, ledger and status. Next: who flies the dragon home, and whether a parent unlocks the act.
+
 ### December 19, 2026 — Morrow as the tempter (SD-118)
 
 Source: owner, Space Dragon chat, after asking how to keep the AI commentary original ("How can we say something that isn’t going to border on ultron, terminator, the matrix etc. can we carve out a unique statement on the matter that resonates but someone stays original"):
