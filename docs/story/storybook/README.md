@@ -1,0 +1,92 @@
+# Space Dragon — The Storybook
+
+**Started:** December 19, 2026 · **Tracking:** SD-121 · [decision](../../decisions/2026-12-19-storybook-and-even-missions.md)  
+**Status:** PROPOSED story text, written from the existing canon so the owner can read the game as a story. Owner direction it follows is CONFIRMED: a guided story told in order, set in open areas the player can wander; powers that grow as the family goes; missions shared evenly across the family; and the [machine-god direction](../MACHINE_GOD_AND_ELEMENTAL_SUITS.md) (SD-114 to SD-120). Dialogue, names, puzzles and fights are drafts, and the production scripts linked from each chapter stay the build reference.  
+**Source:** owner, Space Dragon chat, December 19, 2026:
+
+> Ok get a few chapters going with companion puzzles and combat setups. It’s somewhat of an open world environment but the narrative is guided. We can’t develop a true open world experience so tell the story linear and augment powers as they go, distribute missions amongst the family evenly. I’d like to start reading this as a story
+
+## How to read it
+
+Each chapter is a piece of the story, written to be read straight through (or aloud). At the end of each one, a **Play it** box says how the chapter plays:
+
+- **Party:** who's on the mission, and who's at the planning station.
+- **Where:** the open area, and the guided path through it.
+- **Companion puzzle:** the teamwork puzzle the party solves together.
+- **Learning stop:** the two tracks from the [curriculum plan](../../learning/CURRICULUM_PUZZLE_PLAN.md).
+- **Combat:** the enemies, their telegraphs and how to power them down.
+- **New powers:** what the suits gain.
+- **Script:** the build reference.
+
+## Chapters
+
+| # | Chapter | Leads | Where | Status |
+| --- | --- | --- | --- | --- |
+| 1 | [The Hum](CH01_THE_HUM.md) | Everyone (Lyla's scan) | Home and the backyard | Written |
+| 2 | [Space Blocks](CH02_SPACE_BLOCKS.md) | **Luna** | The preschool | Written |
+| 3 | [Rooftop Stars](CH03_ROOFTOP_STARS.md) | **Luke** | Luke's school, outside | Written |
+| 4 | [Heavy Haul](CH04_HEAVY_HAUL.md) | **Paul** | The warehouse store | Written |
+| 5 | [The Passenger](CH05_THE_PASSENGER.md) | **Maria** | The neighborhood grocery | Written |
+| 6 | [Parking Lot Chase](CH06_PARKING_LOT_CHASE.md) | **Lyla** | The big-box parking lot | Written |
+| 7 | Countdown | Luke, with Paul (proposed) | The fictional rocket test site | Next |
+| 8 | Across the Street | Luna, with Maria (proposed) | The neighbor's house | Next |
+| 9 | The Answer | The whole family | The cul-de-sac, then the sky | Next |
+
+After Act I, the chapters follow the [campaign](../CAMPAIGN_STRUCTURE.md): four planets and Viera, five missions each, then the secret Earth act.
+
+## How it's shaped
+
+**Open areas, one road through them.** It isn't a true open world. Each chapter has an open area to wander, such as the street, the school grounds or a store, with optional things to find: neighbors to wave at, things for Lyla to scan, shortcuts home. Through it runs one guided path: the signal on the planning station, the trail of light, the thing that ran away. The story happens in the same order every time.
+
+**Home is the hub.** The house, the backyard and the Core are where every chapter starts and ends. Each new piece the family brings home changes something there for good: the Builder Bugs, the star map, the Core glowing at night, the passenger, the wings.
+
+**Powers grow as they go.** On Earth, the suits are machines, and every module the family brings home adds a new move: a launch, an alley-oop or a new trick. From the first planet on, each freed world adds an element (Tide, Bloom, Gale, Ember, Starlight), and the secret act adds Hearth ([powers by world](../MACHINE_GOD_AND_ELEMENTAL_SUITS.md#which-world-teaches-what)).
+
+| After chapter | New powers |
+| --- | --- |
+| 1 | All five suits and their starting moves |
+| 2 | Goo Ramp and Holo Pad launches, all five finishers, Slide and Spy, Builder Bugs |
+| 3 | Tether Sling, Sling Shield |
+| 4 | Power Toss, Rocket Toss, Pink Cannonball, Dragon Punch |
+| 5 | Bubble Bounce, Bubble Rocket |
+| 6 | Tiny Launch, Lyla's inside-scan, Spider Pounce |
+
+## Who goes on each mission
+
+**The rules:**
+
+- A mission party is **three at most**: a leader the player controls, a sidekick who mostly takes care of themselves, and an optional third ([campaign contract](../CAMPAIGN_STRUCTURE.md)).
+- **One grown-up goes, and one stays** at the planning station with the Core, talking in everyone's helmets. Nobody little is ever on a mission, or at home, without a parent.
+- **Every family member leads one mission per round,** and is the sidekick on one.
+
+| Chapter | Leads | Sidekick | Third | At the planning station |
+| --- | --- | --- | --- | --- |
+| 2 Space Blocks | Luna | Lyla | Maria | Paul, Luke |
+| 3 Rooftop Stars | Luke | Maria | Lyla | Paul, Luna |
+| 4 Heavy Haul | Paul | Luna | Luke | Maria, Lyla |
+| 5 The Passenger | Maria | Luke | Luna | Paul, Lyla |
+| 6 Parking Lot Chase | Lyla | Paul | — | Maria, Luke, Luna |
+
+**The tally after six chapters:**
+
+- **Each child:** led once, sidekick once, third once.
+- **Maria:** led once, sidekick once, third once.
+- **Paul:** led once and was sidekick once; he ran the planning station three times.
+
+Chapter 7 at Paul's work brings him back out, so the next round evens up the parents.
+
+## What changed from the earlier scripts
+
+These changes are PROPOSED until the owner reviews the chapters:
+
+- **The order is fixed.** The earlier scripts let missions 2–5 be played in any order. The story is now linear: preschool, Luke's school, warehouse store, grocery, big-box store, then the rocket test site.
+- **Who's featured is rebalanced for even turns:**
+  - Mission 2 adds Maria and Lyla to Luke's climb.
+  - Mission 3 adds Luna and Luke to Paul's mission.
+  - Mission 4 adds Luke and Luna to Maria's mission.
+  - Mission 5 is now Lyla's, with Paul. It was Luke and Luna's.
+- **The party cap is applied.** Older lines like "everyone comes along" give way to parties of three at most.
+- **The Core can't talk yet in the backyard.** So Lyla's "Why is it a robot?" is answered by Paul, not the Core: "It made us what we'd build, if we had to be brave."
+- **Twist clues are seeded:**
+  - the hum still in the house at night (chapter 1);
+  - the self-checkout's "*Let me do that for you*" and Luna's "I do it MYSELF" (chapter 5).

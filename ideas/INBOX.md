@@ -121,6 +121,23 @@ Receipt: **SD-100** · CONFIRMED musical direction. The [decision](../docs/decis
 
 ## Captured and connected
 
+### December 19, 2026 — The storybook (SD-121)
+
+Source: owner, Space Dragon chat.
+
+> Ok get a few chapters going with companion puzzles and combat setups. It’s somewhat of an open world environment but the narrative is guided. We can’t develop a true open world experience so tell the story linear and augment powers as they go, distribute missions amongst the family evenly. I’d like to start reading this as a story
+
+**SD-121 · CONFIRMED direction; chapters and rotation PROPOSED · in-progress.** [Decision](../docs/decisions/2026-12-19-storybook-and-even-missions.md) and [storybook](../docs/story/storybook/README.md).
+
+- **Written:** Act I chapters 1–6 (The Hum, Space Blocks, Rooftop Stars, Heavy Haul, The Passenger, Parking Lot Chase), each with a Play it box: party, open area and guided path, companion puzzle, learning stop, combat setup and new powers.
+- **Proposed:**
+  - a fixed linear Act I order;
+  - an even rotation in which each family member leads one mission and is sidekick on one;
+  - "one grown-up goes, one stays."
+- **Fixed:** the treatment's backyard line now belongs to Paul, since the Core can't talk yet.
+
+Routed into the story index, order of operations (Start here), ledger and status. Next: owner reactions, then chapters 7–9.
+
 ### December 19, 2026 — Earth was on the list (SD-120)
 
 Source: owner, Space Dragon chat.

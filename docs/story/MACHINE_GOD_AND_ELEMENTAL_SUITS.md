@@ -248,7 +248,9 @@ The call speaks the language of the world it lands on. Earth builds machines whe
 
 > LYLA (backyard, A1-02, looking at her new gauntlet): "Why is it a robot?"
 >
-> CORE: "It's what your world makes when it wants to be brave."
+> PAUL: "I think it made us what we'd build, if we had to be brave."
+
+*(The Core can't talk until the first module is installed, so Paul answers. See [chapter 1](storybook/CH01_THE_HUM.md).)*
 
 ### The scene this sets up
 
