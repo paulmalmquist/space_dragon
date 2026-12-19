@@ -1,5 +1,7 @@
 # Current milestone
 
+**SD-108 and SD-109 · December 18, 2026.** [Town Drive](../reports/2026-12-18-drive-from-home.md) has two practice goals. A player can walk to the van, board and clear the first turn without changing games. The player can also visit Home Depot and find a piece. Check the session on hardware, then close the gap between the street and store. Campaign completion still requires the separate return and installation sequence.
+
 **SD-106 and SD-107 · December 18, 2026.** [Space Blocks](../reports/2026-12-18-space-blocks.md) is the first playable trip after the map. Confirm the Assembly return through the two-level house and resumed note. [Town Drive](../reports/2026-12-18-town-drive.md) remains independent while camera, guidance, sound and visual changes are reviewed.
 
 **SD-105 · December 18, 2026.** In [Launch night](../reports/2026-12-18-launch-and-street.md), test watching, moving early and using Go together. In each case open the pod, scan and return to the same map. In Walk around, test the kitchen, hall, garage and drive in a loop. Use the title tour to compare the 15 views. Keep the first installation and its return checkpoint as the next campaign milestone.

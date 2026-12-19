@@ -29,3 +29,17 @@ Public addresses were checked against the linked official sources on October 29,
 NR-09 evidence: ignored `assets/reference/local/home/vicinity.html` and `vicinity.svg`, source JSON, `geodata-sources.json` and `GEODATA_NOTES.md`. The [US Census Geocoder](https://www.census.gov/data/developers/data-sets/Geocoding-services.html) supplied an approximate address-range point; the public OpenStreetMap map API supplied 366 road ways and 20 water ways after two Overpass endpoints timed out. The map carries [OpenStreetMap attribution](https://www.openstreetmap.org/copyright). Water candidates A–E are unnamed; A is closest to the approximate reference point, not a confirmed identification of the owner's intended lake. This bounded reference omits relation-based water multipolygons and may have incomplete coverage. It is not Google imagery, a surveyed property plan or game geometry.
 
 For each collected image, append its local filename and one concrete modeling use here. Keep proposed in-game road connections labeled as compressed design choices rather than real-world directions. No screenshot or restaurant model is integrated into the current walking scene.
+
+## NR-10 · Garden center walkthrough
+
+December 18, 2026 · [SD-109](../decisions/2026-12-18-drive-from-home.md) · Owner-supplied recording, 2 min 38 s. Filed privately in Google Drive under **Space Dragon / Location References**. The owner identifies this as Home Depot. NR-03 remains the location anchor. The walk documents the interior and garden department, without establishing a parking route or a survey.
+
+| Clip time | Observed detail | Use in the review |
+| --- | --- | --- |
+| 0:00–0:16 | Blue bands on pallet cartons, expansion joints, metal tables raised on blocks | Start near the cartons. Leave the walking lane clear. |
+| 0:29–0:45 | Annuals sign, bands of shade cloth, bright flower clusters, tall ribbed tank | Alternate light and shadow across the concrete. Give the aisle a distant landmark. |
+| 0:59–1:15 | Shift to a darker covered bay with an orange cart, orange beams and piles of bagged material | Let wind give way to a fan hum. Keep the shelf labels at eye level. |
+| 1:44–1:59 | Garden 55 sign, pavers, yellow bags at a low shelf and a pause to inspect them | Place the prototype part above the low pallet. Let a player stop, see it and deliberately collect it. |
+| 2:14–2:29 | Green Shrubs sign, leafy rows and daylight toward the exit | Make the rows readable from the reverse angle. Check exits and light leaks. |
+
+These are visual observations and original staging decisions. No child, other shoppers, private source frames or recorded voices are included in the game. Dimensions, shelf order and the relationship to the street are approximations.

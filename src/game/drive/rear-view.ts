@@ -5,26 +5,29 @@ import { StandardMaterial } from '@babylonjs/core/Materials/standardMaterial';
 import { RenderTargetTexture } from '@babylonjs/core/Materials/Textures/renderTargetTexture';
 import type { TransformNode } from '@babylonjs/core/Meshes/transformNode';
 import type { Scene } from '@babylonjs/core/scene';
+import { inMirror, mirror, secondaryDetail } from './drive-performance.ts';
 import type { DriveCameraPose } from './camera';
 
 /** A small digital mirror. Capture from the back window rather than trying
  * to see through the driver's headrest. Never render the van into itself. */
 export function createRearView(scene:Scene,car:TransformNode) {
   const camera=new FreeCamera('drive.rear-camera',Vector3.Zero(),scene);
-  camera.inputs.clear();camera.minZ=.24;camera.maxZ=490;camera.fov=.355;
-  const feed=new RenderTargetTexture('drive.rear-camera.feed',{width:288,height:80},scene,{
+  camera.inputs.clear();camera.minZ=.24;camera.maxZ=490;camera.fov=mirror.fov;
+  const feed=new RenderTargetTexture('drive.rear-camera.feed',{width:mirror.width,height:mirror.height},scene,{
     generateMipMaps:false,doNotChangeAspectRatio:false,
   });
+  const detail=secondaryDetail(scene,'mirror');
+  feed.cameraForLOD=detail;
   feed.activeCamera=camera;feed.ignoreCameraViewport=true;feed.refreshRate=0;
   feed.uScale=-1;feed.uOffset=1;
+  let rearX=0,rearZ=-1;
   feed.renderListPredicate=mesh=>{
     if(!mesh.isVisible||!mesh.isEnabled()||mesh.isDescendantOf(car)||mesh.name.startsWith('drive.car.'))return false;
     if(mesh.infiniteDistance)return true;
     // Include long road strips and the surrounding sky, cull small distant fittings.
     const b=mesh.getBoundingInfo().boundingSphere;
-    if(b.radiusWorld<.085)return false;
-    const limit=b.radiusWorld+(b.radiusWorld<1?40:130);
-    return Vector3.DistanceSquared(b.centerWorld,camera.position)<limit*limit;
+    return inMirror(b.centerWorld.x-camera.position.x,b.centerWorld.y-camera.position.y,
+      b.centerWorld.z-camera.position.z,b.radiusWorld,rearX,rearZ);
   };
   const glass=new StandardMaterial('drive.rear-screen',scene);
   glass.emissiveTexture=feed;glass.disableLighting=true;glass.specularColor.setAll(0);
@@ -33,7 +36,7 @@ export function createRearView(scene:Scene,car:TransformNode) {
   const panel=MeshBuilder.CreatePlane('drive.rear-screen',{width:.251,height:.066},scene);
   panel.position.set(0,1.55,1.017);panel.parent=car;panel.isPickable=false;panel.material=glass;
   panel.setEnabled(false);
-  let active=false,budget=0,lastYaw=Infinity,still=true;
+  let active=false,budget=0,lastYaw=Infinity,lastX=0,lastZ=0,still=true;
   function enable(show:boolean){
     if(active===show)return;
     active=show;panel.setEnabled(show);
@@ -47,14 +50,15 @@ export function createRearView(scene:Scene,car:TransformNode) {
     enable(cabin);
     if(!active)return;
     budget+=dt;
-    const moved=Math.abs(pose.yaw-lastYaw)>.075;
+    const moved=Math.abs(pose.yaw-lastYaw)>.075||(pose.x-lastX)**2+(pose.z-lastZ)**2>4;
     if(!moved&&paused&&still)return;
     if(!moved&&!paused&&budget<.1)return;
     const x=-Math.sin(pose.yaw),z=-Math.cos(pose.yaw);
-    camera.position.set(pose.x+x*2.39,1.59,pose.z+z*2.39);
-    camera.setTarget(camera.position.add(new Vector3(x,-.052,z)));
+    rearX=x;rearZ=z;
+    camera.position.set(pose.x+x*2.39,1.59+car.position.y,pose.z+z*2.39);
+    camera.setTarget(camera.position.add(new Vector3(x,-mirror.slope,z)));
     feed.resetRefreshCounter();
-    lastYaw=pose.yaw;budget=0;still=paused;
+    lastYaw=pose.yaw;lastX=pose.x;lastZ=pose.z;budget=0;still=paused;
   }
-  return {update,dispose(){enable(false);panel.dispose();glass.dispose();feed.dispose();camera.dispose();}};
+  return {update,dispose(){enable(false);panel.dispose();glass.dispose();feed.dispose();detail.dispose();camera.dispose();}};
 }

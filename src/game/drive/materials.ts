@@ -1,4 +1,5 @@
 import { RawTexture } from '@babylonjs/core/Materials/Textures/rawTexture';
+import { turfMap } from './landscape';
 import { clearCoatMap } from './rain';
 import type { Scene } from '@babylonjs/core/scene';
 import { Color3 } from '@babylonjs/core/Maths/math';
@@ -83,6 +84,22 @@ export function createDriveMaterials(scene: Scene) {
   const medianGrass = scanned('median-grass', 'grass', 4 / 2.51, 1, '#a8e095');
   // The large terrain plane has normalized 0..1 UVs, unlike metre-based ribbons.
   const terrainGrass = scanned('terrain-grass', 'grass', 6000 / 2.51, 1, '#a4d794');
+  // The ground and ribbon meshes use different UV units. Both share one
+  // 256 KiB field texture, sampled over 32 m with no extra draws.
+  const vergeLight=RawTexture.CreateRGBATexture(turfMap(256),256,256,scene,true,false,Texture.TRILINEAR_SAMPLINGMODE);
+  const groundLight=vergeLight.clone();
+  for(const [index,map] of [vergeLight,groundLight].entries()){
+    map.name=index?'drive.lawn.ground':'drive.lawn.verge';
+    map.gammaSpace=false;
+    map.wrapU=map.wrapV=Texture.WRAP_ADDRESSMODE;
+    map.uScale=map.vScale=(index?6000:4)/32;
+    textures.set(map.name,map);
+  }
+  for(const mat of [terrainGrass,medianGrass]){
+    mat.ambientTexture=mat===terrainGrass?groundLight:vergeLight;
+    mat.ambientTextureImpactOnAnalyticalLights=1;
+    mat.albedoColor=Color3.FromHexString('#adeda9').toLinearSpace();
+  }
   const wall = scanned('boundary-wall', 'plaster', 1, 0.94, '#e3dfd4');
   const storefront = scanned('storefront', 'plaster', 1, 0.92, '#f0e7d3');
   const trunk = scanned('palm-bark', 'bark', 1, 0.92, '#e0d7c0');

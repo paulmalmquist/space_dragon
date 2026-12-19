@@ -87,6 +87,8 @@ Start only when all of these hold:
 
 ## Review checklist
 
+**SD-108 · Town Drive departure.** The native prototype uses a guided desktop path, an animated duck into the seat, a cabin camera and positional cues. Keep the tracked head independent of that desktop choreography in any future headset port. Test stationary boarding, seated recenter, horizon stability and hand reach before enabling it in XR. No headset or XR build was tested. [Evidence](../reports/2026-12-18-drive-from-home.md).
+
 Use this for Unity changes that touch camera, input, UI, shaders, cinematics or view motion. Passing it means the code was reviewed against the standard. It is not VR verification.
 
 - [ ] No gameplay reads of `Camera.main`, camera transforms, screen space or viewport size (R1).

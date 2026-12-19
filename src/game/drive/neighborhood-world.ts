@@ -10,6 +10,8 @@ import { StandardMaterial } from '@babylonjs/core/Materials/standardMaterial';
 import type { Material } from '@babylonjs/core/Materials/material';
 import type { Scene } from '@babylonjs/core/scene';
 import { buildHouse } from './house';
+import { arrivalEntry } from './departure-house';
+import { clearEntryPlant, drivewaySections } from './departure-house-path';
 import { homeRoof, type RoofSpan } from './home-roof';
 import { shells } from '../home/blueprint';
 import type { HouseLayout } from './house';
@@ -128,7 +130,11 @@ export function createNeighborhoodScenery(scene:Scene,palette:ReturnType<typeof 
   }
   const rim=MeshBuilder.CreateRibbon('drive.home.court-curb',{pathArray:paths,sideOrientation:Mesh.DOUBLESIDE},scene);rim.material=palette.curb;rim.parent=root;rim.isPickable=false;rim.receiveShadows=true;rim.metadata={neighborhood:true,castShadow:false};
   const house=buildHouse(scene,layout);house.root.parent=root;house.root.position.set(NEIGHBORHOOD.home.x,0,NEIGHBORHOOD.home.z);house.root.rotation.y=NEIGHBORHOOD.home.yaw;
-  house.root.setEnabled(false);
+  const detailed=layout.rooms.some(r=>r.id==='entry-hall' && r.x===-4 && r.z===-1);
+  house.root.setEnabled(detailed);
+  house.framing.setEnabled(false);
+  const entry=detailed ? arrivalEntry(scene,root,house.finishes) : null;
+  let nearEntry=detailed;
   // The walkthrough supplies an estimated ground floor, not a surveyed exterior.
   // A separately switchable original envelope makes ordinary driving views complete.
   collection=exteriorMeshes;
@@ -137,12 +143,41 @@ export function createNeighborhoodScenery(scene:Scene,palette:ReturnType<typeof 
   const front=Math.min(...indoorRooms.map(room=>room.z-room.depth/2))-.16,back=Math.max(...indoorRooms.map(room=>room.z+room.depth/2))+.16;
   const width=right-left,depth=back-front,cx=(left+right)/2,cz=(front+back)/2,housePose=NEIGHBORHOOD.home;
   const exterior=development.exteriorMaterials;
-  for(const z of [front,back])box('exterior-wall',housePose,cx,1.73,z,width,3.46,.22,exterior.wall);
-  for(const x of [left,right])box('exterior-wall',housePose,x,1.73,cz,.22,3.46,depth,exterior.wall);
-  box('exterior-plinth',housePose,cx,.18,cz,width+.15,.25,depth+.15,palette.concrete);
+  const doorX=detailed?-4:left+1.55;
+  const frontLights=[cx+.2,right-1.65];
+  // Form the aperture in the shell, not just a painted door on a wall.
+  // The level and width of each reveal match the daylight glazing below.
+  type Reveal=[number,number,number,number]; // centre, span, sill, lintel
+  function pier(side:boolean,at:number,holes:Reveal[]){
+    const low=side?front:left,high=side?back:right;
+    const panel=(a:number,b:number,bottom:number,top:number)=>{
+      if(b<=a||top<=bottom)return;
+      const mid=(a+b)*.5,span=b-a;
+      box('exterior-wall',housePose,side?at:mid,(top+bottom)*.5,side?mid:at,
+          side ? .22 : span,top-bottom,side ? span : .22,exterior.wall);
+    };
+    let cursor=low;
+    if(detailed)for(const [center,span,sill,lintel] of holes){
+      const a=center-span/2,b=center+span/2;
+      panel(cursor,a,0,3.46);panel(a,b,0,sill);panel(a,b,lintel,3.46);cursor=b;
+    }
+    panel(cursor,high,0,3.46);
+  }
+  pier(false,front,[[doorX,1.36,.204,2.507],...frontLights.map((x):Reveal=>[x,1.7,1.17,2.67])]);
+  pier(false,back,[[cx,3.2,1.17,2.67]]);
+  for(const x of [left,right])pier(true,x,[-depth*.25,depth*.25].map(z=>[z+cz,1.55,1.17,2.67]));
+  box('exterior-plinth',housePose,cx,.131,cz,width+.15,.228,depth+.15,palette.concrete);
   function window(pose:Pose,x:number,z:number,w=1.8,y=1.92,shutters=false){
-    box('exterior-window-frame',pose,x,y,z,w+.20,1.73,.14,palette.white);
-    box('exterior-window-glass',pose,x,y,z-.08,w,1.5,.025,palette.glass);
+    if(detailed&&y<3){
+      for(const sign of [-1,1]){
+        box('exterior-window-jamb',pose,x+sign*(w/2-.014),y,z+.099,.082,1.62,.39,palette.white);
+        box('exterior-window-casing',pose,x,y+.753*sign,z+.099,w+.14,.094,.39,palette.white);
+      }
+      box('exterior-window-glazing',pose,x,y,z+.035,w,1.5,.014,house.finishes.glass);
+    }else{
+      box('exterior-window-frame',pose,x,y,z,w+.20,1.73,.14,palette.white);
+      box('exterior-window-glass',pose,x,y,z-.08,w,1.5,.025,palette.glass);
+    }
     box('exterior-window-mullion',pose,x,y,z-.11,.055,1.5,.025,palette.white);
     box('exterior-window-transom',pose,x,y+.08,z-.11,w,.055,.025,palette.white);
     box('exterior-window-sill',pose,x,y-.91,z-.08,w+.35,.12,.30,palette.curb);
@@ -153,19 +188,20 @@ export function createNeighborhoodScenery(scene:Scene,palette:ReturnType<typeof 
       for(let i=0;i<8;i++)box('exterior-shutter-slat',pose,at,y-.66+i*.19,z-.074,.245,.072,.04,palette.teal);
     }
   }
-  const doorX=left+1.55;
-  box('exterior-front-door-trim',housePose,doorX,1.43,front-.14,1.36,2.66,.16,palette.curb);
-  box('exterior-front-door',housePose,doorX,1.40,front-.24,1.13,2.43,.12,palette.teal);
-  box('exterior-front-door-glazing',housePose,doorX,1.82,front-.31,.63,.88,.02,palette.glass);
-  box('exterior-entry-handle',housePose,doorX+.39,1.30,front-.32,.045,.21,.04,palette.metal);
-  for(const x of [cx+.2,right-1.65])window(housePose,x,front-.14,1.7);
+  if(!detailed){
+    box('exterior-front-door-trim',housePose,doorX,1.43,front-.14,1.36,2.66,.16,palette.curb);
+    box('exterior-front-door',housePose,doorX,1.40,front-.24,1.13,2.43,.12,palette.teal);
+    box('exterior-front-door-glazing',housePose,doorX,1.82,front-.31,.63,.88,.02,palette.glass);
+    box('exterior-entry-handle',housePose,doorX+.39,1.30,front-.32,.045,.21,.04,palette.metal);
+  }
+  for(const x of frontLights)window(housePose,x,front-.14,1.7);
   const backAt=point(housePose,0,0,back+.14),backPose={x:backAt.x,z:backAt.z,yaw:housePose.yaw+Math.PI};
   window(backPose,-cx,0,3.2);
   for(const side of [-1,1]){
     const at=point(housePose,side===1?right+.14:left-.14,0,cz),sidePose={x:at.x,z:at.z,yaw:housePose.yaw-side*Math.PI/2};
     for(const x of [-depth*.25,depth*.25])window(sidePose,x,0,1.55);
   }
-  box('exterior-entry-porch',housePose,doorX,.13,front-1.25,3.5,.25,2.6,palette.concrete);
+  box('exterior-entry-porch',housePose,doorX,.125,front-1.25,3.5,.25,2.6,palette.concrete);
   for(const x of [doorX-1.52,doorX+1.52]){
     box('exterior-porch-column',housePose,x,1.55,front-2.25,.24,2.84,.24,palette.white);
     box('exterior-porch-base',housePose,x,.51,front-2.25,.39,.53,.39,palette.curb);
@@ -207,13 +243,28 @@ export function createNeighborhoodScenery(scene:Scene,palette:ReturnType<typeof 
   roof.position.set(housePose.x,0,housePose.z);roof.rotation.y=housePose.yaw;roof.parent=root;
   roof.material=exterior.roof;roof.receiveShadows=true;roof.isPickable=false;exteriorMeshes.push(roof);
   for(const patio of layout.rooms.filter(room=>/patio|terrace/.test(room.id))){
+    box('exterior-patio-floor',housePose,patio.x,.113,patio.z,patio.width+.24,.274,patio.depth+.27,palette.concrete);
     box('exterior-covered-patio',housePose,patio.x,2.96,patio.z,patio.width+.35,.18,patio.depth+.3,exterior.roof);
     for(const side of [-1,1])box('exterior-patio-column',housePose,patio.x+side*(patio.width/2-.12),1.59,patio.z+patio.depth/2-.12,.18,2.74,.18,palette.curb);
   }
   collection=meshes;
   const shellCenter=point(housePose,cx,0,cz);footprint('home-exterior',{x:shellCenter.x,z:shellCenter.z,yaw:housePose.yaw},width,depth);
   const entryPath=point(housePose,doorX,0,front-2.6);
-  pavement('entry-walk',[{x:entryPath.x,z:entryPath.z},{x:NEIGHBORHOOD.home.driveway.points[0].x-3.4,z:NEIGHBORHOOD.home.driveway.points[0].z+2.0}],1.35,palette.concrete,.052);
+  if(detailed){
+    // Small ramp and a continuous path of slabs. The first landing reaches
+    // beyond the porch columns so the turn does not clip their bases.
+    const ramp=box('porch-slope',{x:10.545,z:-11,yaw:0},0,.131,0,.526,.062,1.57,palette.concrete);
+    ramp.rotation.z=Math.atan2(.17,.49);
+    box('walk-landing',{x:9.672,z:-11,yaw:0},0,.045,0,1.29,.07,1.58,palette.concrete);
+    const count=7,step=10.54/count;
+    for(let i=0;i<count;i++){
+      // Widen into a landing for the turn around the parked van.
+      const flare=Math.max(0,i-(count-3))*.397;
+      const slab={x:9.8+flare*.5,z:-11.79-(i+.5)*step,yaw:0};
+      box('walk-slab',slab,0,.045,0,1.55+flare,.07,step-.009,palette.concrete);
+      box('walk-grout',slab,0,.042,0,1.54+flare,.061,step,palette.pole);
+    }
+  }else pavement('entry-walk',[entryPath,{x:NEIGHBORHOOD.home.driveway.points[0].x-3.4,z:NEIGHBORHOOD.home.driveway.points[0].z+2.0}],1.35,palette.concrete,.052);
   for(const [index,wall]of layout.walls.entries()){
     const count=Math.max(1,Math.ceil(Math.max(wall.width,wall.depth)/1.5));
     for(let i=0;i<=count;i++){
@@ -222,20 +273,38 @@ export function createNeighborhoodScenery(scene:Scene,palette:ReturnType<typeof 
     }
   }
   const garage=NEIGHBORHOOD.home.garage;
-  box('garage',garage,0,1.7,0,garage.width,3.4,garage.depth,palette.storefront);
+  box('garage',garage,0,1.7,0,garage.width,3.4,garage.depth,exterior.wall);
   box('garage-door',garage,0,1.5,-garage.depth/2-.08,5.5,2.7,.12,palette.white);
   box('garage-roof',garage,0,3.55,0,garage.width+.6,.3,garage.depth+.6,exterior.roof);
   box('garage-eaves',garage,0,3.36,0,garage.width+.7,.15,garage.depth+.7,palette.curb);
-  for(let panel=0;panel<6;panel++)box(`garage-panel.${panel}`,garage,0,.36+panel*.46,-garage.depth/2-.15,5.45,.025,.035,palette.pole);
-  for(const side of [-1,1]){
+  if(!detailed)for(let panel=0;panel<6;panel++)box(`garage-panel.${panel}`,garage,0,.36+panel*.46,-garage.depth/2-.15,5.45,.025,.035,palette.pole);
+  if(!detailed)for(const side of [-1,1]){
     box(`garage-trim.${side}`,garage,side*2.85,1.6,-garage.depth/2-.17,.18,3,.2,palette.curb);
     box(`garage-lamp.${side}`,garage,side*3.12,2.2,-garage.depth/2-.17,.17,.36,.15,palette.dark);
     box(`garage-lens.${side}`,garage,side*3.12,2.2,-garage.depth/2-.25,.12,.25,.05,palette.white);
   }
   footprint('garage',garage,garage.width,garage.depth);
-  pavement('driveway',NEIGHBORHOOD.home.driveway.points,NEIGHBORHOOD.home.driveway.width,palette.concrete);
-  const driveA=NEIGHBORHOOD.home.driveway.points[0],driveB=NEIGHBORHOOD.home.driveway.points[1],driveYaw=Math.atan2(driveB.x-driveA.x,driveB.z-driveA.z);
-  for(let i=1;i<5;i++)box(`driveway-joint.${i}`,{x:driveA.x+(driveB.x-driveA.x)*i/5,z:driveA.z+(driveB.z-driveA.z)*i/5,yaw:driveYaw},0,.08,0,5.8,.005,.025,palette.pole);
+  const driveway=drivewaySections();
+  // Return each edge down to grade. The turf sits seven centimetres below zero.
+  const pathArray=[0,0,1,1].map((side,i)=>driveway.map(pair=>{
+    const {x,y,z}=pair[side];return new Vector3(x,i===0||i===3?-.072:y,z);
+  }));
+  const concrete=MeshBuilder.CreateRibbon('drive.home.driveway',{sideOrientation:Mesh.DOUBLESIDE,pathArray},scene);
+  const uv=pathArray.flatMap(path=>path.flatMap(p=>[p.x/7,(p.z+p.y)/7]));
+  concrete.setVerticesData(VertexBuffer.UVKind,uv.concat(uv));
+  concrete.material=palette.concrete;concrete.parent=root;concrete.isPickable=false;meshes.push(concrete);
+  for(const [a,b] of driveway.slice(1,-1)){
+    box('driveway-joint',{x:(a.x+b.x)/2,z:(a.z+b.z)/2,yaw:Math.atan2(a.z-b.z,b.x-a.x)},0,.079,0,
+        Math.hypot(b.x-a.x,b.z-a.z)-.06,.003,.018,palette.pole);
+  }
+  if(detailed){
+    for(const [i,[x,z,height]] of [[6.224,-14.422,.977],[7.18,-12.931,.674],
+      [7.824,-29.798,1.229],[10.103,-29.934,1.406],[12.432,-29.866,1.118]].entries())
+      plants.push({kind:'hedge',x,z,height,seed:7130+i});
+    const tree={x:10.91,z:-33.657};
+    plants.push({...tree,kind:'canopy',height:8.72,seed:7140});
+    obstacles.push({...tree,id:'garden.side-yard',radius:.41});
+  }
   plants.push({kind:'palm',x:7,z:-14,height:8,seed:7104},{kind:'palm',x:33,z:-26,height:9,seed:7105},
     {kind:'canopy',x:34,z:5,height:11,seed:7106},{kind:'canopy',x:-34,z:26,height:12,seed:7107},
     {kind:'hedge',x:9,z:-9,height:1,seed:7108});
@@ -322,14 +391,29 @@ export function createNeighborhoodScenery(scene:Scene,palette:ReturnType<typeof 
   const exteriorBatches:Mesh[]=[];
   for(const [label,source]of [['authored',meshes],['exterior',exteriorMeshes]] as const){
     const groups=new Map<Material,Mesh[]>();for(const mesh of source){const group=groups.get(mesh.material!)??[];group.push(mesh);groups.set(mesh.material!,group);}
-    for(const [material,group]of groups){const merged=Mesh.MergeMeshes(group,true,true)!;merged.name=`drive.home.${label}.${material.name}`;merged.material=material;merged.parent=root;merged.isPickable=false;merged.receiveShadows=true;merged.metadata={neighborhood:true,castShadow:label==='exterior'||material===palette.storefront||material===palette.terracotta||material===exterior.roof};if(label==='exterior')exteriorBatches.push(merged);}
+    for(const [material,group]of groups){
+      const merged=Mesh.MergeMeshes(group,true,true)!;
+      merged.name=`drive.home.${label}.${material.name}`;merged.material=material;merged.parent=root;
+      merged.isPickable=false;merged.receiveShadows=true;
+      const opaqueShell=label==='exterior'&&material!==house.finishes.glass;
+      merged.metadata={neighborhood:true,castShadow:opaqueShell||material===palette.storefront||material===palette.terracotta||material===exterior.roof};
+      if(label==='exterior')exteriorBatches.push(merged);
+    }
   }
   // Keep estimated garden plants out of the now-visible mapped water/street shapes.
-  const dryPlants=plants.filter(plant=>!neighborhoodWaterContains(plant.x,plant.z,.5)&&!neighborhoodContextRoadContains(plant.x,plant.z,1.6));
+  const dryPlants=plants.filter(plant=>clearEntryPlant(plant.x,plant.z)&&!neighborhoodWaterContains(plant.x,plant.z,.5)&&!neighborhoodContextRoadContains(plant.x,plant.z,1.6));
   return {root,obstacles,plants:dryPlants,parkedCars:context.parkedCars,
     breeze:context.breeze,
-    setCutaway(enabled:boolean){cutaway=enabled;house.root.setEnabled(enabled);for(const mesh of exteriorBatches)mesh.setEnabled(!enabled);},
+    setDepartureDoor(fraction:number,near=true){
+      if(!entry)return;
+      entry.setOpen(fraction,near);
+      if(nearEntry!==near){nearEntry=near;house.root.setEnabled(cutaway||near);}
+    },
+    setCutaway(enabled:boolean){
+      cutaway=enabled;house.root.setEnabled(enabled||nearEntry);house.framing.setEnabled(enabled);
+      entry?.setVisible(!enabled);for(const mesh of exteriorBatches)mesh.setEnabled(!enabled);
+    },
     metrics(){return {culdesac:{x:court.x,z:court.z,radius:court.radius},home:{x:NEIGHBORHOOD.home.x,z:NEIGHBORHOOD.home.z,yaw:NEIGHBORHOOD.home.yaw},gate:{x:gate.x,z:gate.z},garage:NEIGHBORHOOD.home.garage,driveway:NEIGHBORHOOD.home.driveway,approximateBuildingPlacement:true,estimatedExterior:true,cutaway,context:context.metrics()};},
-    dispose(){house.dispose();context.dispose();root.dispose();},
+    dispose(){entry?.dispose();house.dispose();context.dispose();root.dispose();},
   };
 }

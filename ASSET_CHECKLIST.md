@@ -65,9 +65,10 @@ Drive times come from the [original phone movie analysis](docs/reports/2026-11-0
 | N03 | Lake edge, lawns, royal and fan palms, hedges · 00:35, 02:15, 04:15, 06:00 | Four mapped lakes and [editable plants](assets/source/town-drive/reference-v004/README.md) | Identify the recognizable water view. Check repeated dark crowns, shadows and distance changes in motion. |
 | N04 | Collector, island, gate arms, posts, fence and markings · 00:35, 00:50–01:05 | [Gate approach and live guidance](docs/reports/2026-12-18-town-drive.md) | Leave the court, turn right, then left to the gate, then right onto the main road. Check paint begins at the proper junction. |
 | N05 | Main road, dashed lanes, medians and sidewalk · 02:15–03:00 | [Road paint, broken rain film and gutters](docs/reports/2026-12-18-town-drive.md) | Keep turns legible at driving speed. Label the lab’s invented return connector as a design choice. |
-| N06 | Family van, cabin and arrival point · H09 and N01 | [Van and cabin study](docs/reports/2026-11-01-town-drive-foliage-cabin.md) | Check door clearance, camera switch, parking and return to foot control without a position jump. |
+| N06 | Family van, cabin and arrival point · H09 and N01 | [Hinged door, seat and first turn](docs/reports/2026-12-18-drive-from-home.md) | Check hands-free door opening, threshold clearance, forward visibility and mirror timing. Parking and walking away remain open. |
 | N07 | School arrival kit · [NR-04 and NR-05](docs/world/REFERENCE_LOG.md) | Named destinations · exterior references pending | When selected, give the school one recognizable approach and an original playable interior. Test arrival and departure. |
 | N08 | Storefronts, parking and restaurant silhouettes · [NR-02, NR-03 and NR-06–08](docs/world/REFERENCE_LOG.md) | Stores named · restaurant choices proposed | When selected, block one entrance and one return cue. Split further locations into separate IDs as missions need them. |
+| N09 | Home Depot nursery and covered aisle · [NR-10](docs/world/REFERENCE_LOG.md#nr-10--garden-center-walkthrough) | [Playable study](docs/reports/2026-12-18-drive-from-home.md) with original meshes, signs and package designs | Compare the tank, shade, cart, orange beam layout and yellow pallet. Confirm shelf and piece before final art. Parking lot, storefront approach and trip home remain open. |
 
 ## How an asset reaches the game
 
@@ -88,6 +89,7 @@ Append a row for each review. Cite a dated [inbox note](ideas/INBOX.md) or revie
 
 | Date and IDs | Revision and evidence | Paul’s decision | Game result and next action |
 | --- | --- | --- | --- |
+| 2026-12-18 · H09, N01–06, N09 | [SD-108/109 departure and pickup](docs/reports/2026-12-18-drive-from-home.md) | Direction confirmed. Layout, timing, art and release await review. | Browser practice. Verify on the target machine. Review the garden entrance from the street next. |
 | 2026-12-18 · A · H01–H06 | [Walkthrough cues](docs/REFERENCE_HOME_VIDEO.md) and study v1 | Awaiting first layout views | Untested in campaign. Prepare the three matched views. |
 | 2026-12-18 · A · H01–H06 | [SD-102](ideas/INBOX.md#play-the-first-minute-while-paul-writes) · [walkable opening](docs/reports/2026-12-18-first-contact.md) | Proportions still estimated. Layout and art awaiting Paul. | Verify the Unity return and compare the three views with the walkthrough. The computer is downstairs for staging. |
 | 2026-12-18 · A · H01–H06 | [SD-104 direction](ideas/INBOX.md#photorealistic-surroundings) · [Twilight build](docs/reports/2026-12-18-home-light.md) | Paul liked the earlier improvement and requested more realism. The new lighting, materials, garden and dimensions await review. | Both walks and map reload passed offline. Compare stair and patio proportions with the reference and check the Unity player. |

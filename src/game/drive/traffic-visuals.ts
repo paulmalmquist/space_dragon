@@ -4,6 +4,7 @@ import { MeshBuilder } from '@babylonjs/core/Meshes/meshBuilder';
 import { VertexData } from '@babylonjs/core/Meshes/mesh.vertexData';
 import type { InstancedMesh } from '@babylonjs/core/Meshes/instancedMesh';
 import { PBRMaterial } from '@babylonjs/core/Materials/PBR/pbrMaterial';
+import { vehicleDetail } from './drive-performance.ts';
 import type { Scene } from '@babylonjs/core/scene';
 import '@babylonjs/core/Meshes/instancedMesh';
 
@@ -15,7 +16,6 @@ export interface TrafficVisualVehicle {
 type Part = 'paint' | 'trim' | 'rubber' | 'alloy' | 'glass' | 'headlamp' | 'tail' | 'brake';
 interface VisualCar { kind: TrafficVehicleKind; parts: Map<Part, InstancedMesh>; pose: TrafficVisualVehicle; distance: number }
 const PAINTS = ['#e6e8e5', '#27323c', '#a5a9ad', '#792629', '#284756', '#b4aa91', '#d8dce2', '#38483a'];
-const DETAIL_DISTANCE = 75;
 const CULL_DISTANCE = 310;
 const MAX_VISIBLE = 28;
 
@@ -212,7 +212,7 @@ export function createTrafficVisuals(scene: Scene) {
   }
   for (const kind of ['sedan', 'suv', 'van'] as const) {
     const near = makeCar(kind, false); const far = makeCar(kind, true);
-    for (const [part, mesh] of near) { mesh.addLODLevel(DETAIL_DISTANCE, far.get(part)!); mesh.addLODLevel(CULL_DISTANCE, null); }
+    for (const [part, mesh] of near) { mesh.addLODLevel(vehicleDetail, far.get(part)!); mesh.addLODLevel(CULL_DISTANCE, null); }
     templates.set(kind, near);
     sourceTriangles[kind] = { near: [...near.values()].reduce((sum, mesh) => sum + mesh.getTotalIndices() / 3, 0), far: [...far.values()].reduce((sum, mesh) => sum + mesh.getTotalIndices() / 3, 0) };
   }
@@ -222,14 +222,21 @@ export function createTrafficVisuals(scene: Scene) {
   function remove(id: string) { const car = cars.get(id); if (!car) return; car.parts.forEach(mesh => mesh.dispose()); cars.delete(id); }
   function update(vehicles: readonly TrafficVisualVehicle[], camera: { x: number; z: number }) {
     if (disposed) return;
-    const visible = vehicles.map(pose => ({ pose, distance: Math.hypot(pose.x - camera.x, pose.z - camera.z) }))
-      .filter(item => item.distance < CULL_DISTANCE).sort((a, b) => a.distance - b.distance).slice(0, MAX_VISIBLE);
-    const ids = new Set(visible.map(item => item.pose.id));
+    const candidates: {pose: TrafficVisualVehicle; squared: number}[] = [];
+    for (const pose of vehicles) {
+      const squared = (pose.x-camera.x)**2 + (pose.z-camera.z)**2;
+      if (squared < CULL_DISTANCE ** 2) candidates.push({ pose, squared });
+    }
+    candidates.sort((a,b) => a.squared - b.squared);
+    if (candidates.length > MAX_VISIBLE) candidates.length = MAX_VISIBLE;
+    const ids = new Set(candidates.map(item => item.pose.id));
     for (const id of cars.keys()) if (!ids.has(id)) remove(id);
     shadows = [];
-    for (const { pose, distance } of visible) {
+    for (const {pose, squared} of candidates) {
+      const distance = Math.sqrt(squared);
       let car = cars.get(pose.id);
       if (car && car.kind !== pose.kind) { remove(pose.id); car = undefined; }
+      const changed = !car || car.pose.x !== pose.x || car.pose.z !== pose.z || car.pose.yaw !== pose.yaw;
       if (!car) {
         const parts = new Map<Part, InstancedMesh>();
         for (const [part, source] of templates.get(pose.kind)!) {
@@ -241,11 +248,16 @@ export function createTrafficVisuals(scene: Scene) {
       }
       car.pose = { ...pose }; car.distance = distance;
       for (const [part, mesh] of car.parts) {
-        mesh.position.set(pose.x, .025, pose.z); mesh.rotation.y = pose.yaw;
-        mesh.metadata = { trafficId: pose.id, direction: pose.direction, kind: pose.kind };
+        // Keep parked cars and queues at red lights on cached transforms.
+        if (changed) {
+          mesh.position.set(pose.x, .025, pose.z);
+          mesh.rotation.y = pose.yaw;
+        }
+        if (!mesh.metadata || mesh.metadata.direction !== pose.direction)
+          mesh.metadata = { trafficId: pose.id, direction: pose.direction, kind: pose.kind };
         mesh.isVisible = part !== 'brake' || pose.braking;
         if (part === 'paint') mesh.instancedBuffers.color = paints[((pose.colorIndex % paints.length) + paints.length) % paints.length];
-        if (distance < 85 && (part === 'paint' || part === 'rubber')) shadows.push(mesh);
+        if (distance < 65 && (part === 'paint' || part === 'rubber')) shadows.push(mesh);
       }
     }
   }
@@ -253,11 +265,11 @@ export function createTrafficVisuals(scene: Scene) {
     update, ready: Promise.resolve(),
     get shadowMeshes() { return shadows; },
     metrics() { return {
-      activeVehicles: cars.size, renderedVehicles: cars.size, nearVehicles: [...cars.values()].filter(car => car.distance < DETAIL_DISTANCE).length,
-      farVehicles: [...cars.values()].filter(car => car.distance >= DETAIL_DISTANCE).length,
+      activeVehicles: cars.size, renderedVehicles: cars.size, nearVehicles: [...cars.values()].filter(car => car.distance < vehicleDetail).length,
+      farVehicles: [...cars.values()].filter(car => car.distance >= vehicleDetail).length,
       instances: [...cars.values()].reduce((sum, car) => sum + car.parts.size, 0), materials: materials.size,
       sourceTriangles, shadowInstances: shadows.length,
-      vehicles: [...cars.values()].map(({ pose, distance }) => ({ ...pose, lod: distance < DETAIL_DISTANCE ? 'near' : 'far' })),
+      vehicles: [...cars.values()].map(({ pose, distance }) => ({ ...pose, lod: distance < vehicleDetail ? 'near' : 'far' })),
     }; },
     dispose() { if (disposed) return; disposed = true; for (const id of cars.keys()) remove(id); sources.forEach(mesh => mesh.dispose()); materials.forEach(value => value.dispose()); shadows = []; },
   };

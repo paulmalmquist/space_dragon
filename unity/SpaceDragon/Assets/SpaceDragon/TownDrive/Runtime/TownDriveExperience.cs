@@ -15,6 +15,8 @@ namespace SpaceDragon.TownDrive.Runtime
         public bool ready, paused, completed, assist, cabinVisible;
         public double elapsed, x,z,yaw,speed,routeS,lookYaw,bonkSeconds,frontGlazingAlpha;
         public string[] visited;
+        public string departurePhase;
+        public double entryDoor, driverDoor, walkDistance;
         public string turnId, turnDirection, turnDestination, nextSignal;
         public double turnMetres, signalMetres;
         public int dampRoads, wetGutters, freshLeaves;
@@ -37,7 +39,7 @@ namespace SpaceDragon.TownDrive.Runtime
 
     /// <summary>Detailed scene host. Transform animation observes the same interpolated pose as the camera.</summary>
     [DisallowMultipleComponent]
-    public sealed class TownDriveExperience : MonoBehaviour
+    public sealed partial class TownDriveExperience : MonoBehaviour
     {
         [SerializeField] private TextAsset routeData;
         [SerializeField] private Transform playerRoot;
@@ -72,7 +74,16 @@ namespace SpaceDragon.TownDrive.Runtime
         private readonly HashSet<string> activeTraffic=new HashSet<string>(),activeWalkers=new HashSet<string>();
         private readonly List<SignalMaterial> signalMaterials=new List<SignalMaterial>();
         private readonly List<Material> frontGlazingMaterials=new List<Material>();
-        private sealed class SignalMaterial{public string id,phase;public Material material;public Color color;}
+        private sealed class SignalMaterial
+        {
+            public int signalIndex;
+            public string phase;
+            public Material material;
+            public Color color;
+            public bool? lit;
+        }
+        private static readonly string[] BaseColors={"_BaseColor","_Color","baseColorFactor"};
+        private static readonly string[] EmissiveColors={"_EmissionColor","emissiveFactor"};
         private bool cabin,ready,confirmFreshStart;
         private double lookYaw,visualSteer,wheelSpin,framedSpeed;
         private float lookInput,lastFrameSeconds;
@@ -143,7 +154,7 @@ namespace SpaceDragon.TownDrive.Runtime
                 if(keyboard.escapeKey.wasPressedThisFrame||keyboard.pKey.wasPressedThisFrame)TogglePause();
                 if(keyboard.cKey.wasPressedThisFrame)CycleCamera();
                 if(keyboard.rKey.wasPressedThisFrame)ResetCheckpoint();
-                if(keyboard.fKey.wasPressedThisFrame)ToggleAssist();
+                if(keyboard.fKey.wasPressedThisFrame&&session.Departure==null)ToggleAssist();
                 var raw=new DriveInput {throttle=Down(keyboard.wKey,keyboard.upArrowKey)?1:0,brake=Down(keyboard.sKey,keyboard.downArrowKey)?1:0,
                     steer=(Down(keyboard.dKey,keyboard.rightArrowKey)?1:0)-(Down(keyboard.aKey,keyboard.leftArrowKey)?1:0),handbrake=keyboard.spaceKey.isPressed};
                 bool physicalDrivingKeyHeld=Down(keyboard.wKey,keyboard.upArrowKey)||Down(keyboard.sKey,keyboard.downArrowKey)||
@@ -154,6 +165,7 @@ namespace SpaceDragon.TownDrive.Runtime
 #if UNITY_EDITOR || DEVELOPMENT_BUILD
             if(reviewInputActive)controls=reviewInput;
 #endif
+            if(keyboard!=null)WalkInput(keyboard);
             if(session.Paused){controls=new DriveInput();lookInput=0;}
             session.Advance(lastFrameSeconds,controls);Render(lastFrameSeconds);
         }
@@ -166,8 +178,8 @@ namespace SpaceDragon.TownDrive.Runtime
         }
         public void TogglePause(){if(!ready)return;confirmFreshStart=false;ReleaseInput();session.SetPaused(!session.Paused);Render(0,true);}
         public void Resume(){if(ready&&session.Paused)TogglePause();}
-        public void ResetCheckpoint(){if(!ready)return;ReleaseInput();session.Reset();visualSteer=0;Render(0,true);RequestSnapshot();}
-        public void CycleCamera(){if(!ready)return;cabin=!cabin;lookYaw=0;lookInput=0;ApplyCabinVisibility();Render(0,true);}
+        public void ResetCheckpoint(){if(!ready)return;ReleaseInput();session.Reset();if(session.Departure!=null){ResetWalkView();return;}visualSteer=0;Render(0,true);RequestSnapshot();}
+        public void CycleCamera(){if(!ready||session.Departure!=null)return;cabin=!cabin;lookYaw=0;lookInput=0;ApplyCabinVisibility();Render(0,true);}
         public void ToggleAssist(){if(ready)session.SetAssist(!session.State.assist);}
         private void OnApplicationFocus(bool focused){if(!focused&&ready){ReleaseInput();session.SetPaused(true);Render(0,true);}}
         private void OnApplicationPause(bool paused){if(paused&&ready){ReleaseInput();session.SetPaused(true);Render(0,true);}}
@@ -176,7 +188,7 @@ namespace SpaceDragon.TownDrive.Runtime
             foreach(var detail in cabinDetails)detail.SetActive(cabin);
             if(headrest!=null)headrest.gameObject.SetActive(!cabin);
             Color color;ColorUtility.TryParseHtmlString(cabin?"#c3d2d3":"#273840",out color);color=color.linear;color.a=cabin?.10f:.55f;
-            foreach(var material in frontGlazingMaterials)foreach(string property in new[]{"_BaseColor","_Color","baseColorFactor"})
+            foreach(var material in frontGlazingMaterials)foreach(string property in BaseColors)
                 if(material.HasProperty(property))material.SetColor(property,BaseColorForProperty(property,color));
         }
         private static Color BaseColorForProperty(string property,Color linear)
@@ -208,22 +220,28 @@ namespace SpaceDragon.TownDrive.Runtime
             playerRoot.SetPositionAndRotation(position,rotation);
             double weight=snap?1:1-Math.Exp(-Math.Min(.1,dt)*14);
             lookYaw+=(lookInput*1.48-lookYaw)*weight;framedSpeed+=(Math.Min(1,Math.Abs(renderedPose.speed)/25)-framedSpeed)*(snap?1:1-Math.Exp(-Math.Min(.1,dt)*7));
-            visualSteer=snap?controls.steer:DrivePresentation.SmoothSteering(visualSteer,controls.steer,dt,session.Paused);
+            double targetSteer=session.Departure?.WheelTurn??controls.steer;
+            visualSteer=snap?targetSteer:DrivePresentation.SmoothSteering(visualSteer,targetSteer,dt,session.Paused);
             if(!session.Paused)wheelSpin=(wheelSpin+renderedPose.speed*Math.Min(.1,dt)/.37)%(Math.PI*2);
             foreach(var wheel in frontWheels)wheel.localRotation=wheelBases[wheel]*Quaternion.AngleAxis((float)(visualSteer*.42*Mathf.Rad2Deg),Vector3.up);
             foreach(var wheel in spinWheels)wheel.localRotation=wheelBases[wheel]*Quaternion.AngleAxis((float)(wheelSpin*Mathf.Rad2Deg),Vector3.right);
             if(steeringWheel!=null)steeringWheel.localRotation=steeringBase*Quaternion.AngleAxis((float)(-visualSteer*2.25*Mathf.Rad2Deg),Vector3.forward);
             var frame=TownDriveCameraFrame.At(renderedPose,cabin,lookYaw,framedSpeed);
+            DepartureFrame(ref frame,(float)dt);
             driveCamera.transform.SetPositionAndRotation(frame.position,frame.rotation);driveCamera.fieldOfView=frame.fieldOfView;
             dashboard?.Update(renderedPose.speed);
             RenderPopulation();
             rearView?.Tick(cabin,session.Paused);
             foreach(var light in signalMaterials)
             {
-                var signal=Array.Find(session.Traffic.Signals,item=>item.id==light.id);if(signal==null)continue;
-                bool on=DriveTraffic.Phase(signal,session.Traffic.ElapsedSeconds)==light.phase;var color=light.color*(on?.8f:.035f);color.a=1;
-                foreach(string property in new[]{"_BaseColor","_Color","baseColorFactor"})if(light.material.HasProperty(property))light.material.SetColor(property,BaseColorForProperty(property,color));
-                foreach(string property in new[]{"_EmissionColor","emissiveFactor"})if(light.material.HasProperty(property))light.material.SetColor(property,light.color*(on?1.1f:0));
+                if(light.signalIndex<0)continue;
+                var signal=session.Traffic.Signals[light.signalIndex];
+                bool on=DriveTraffic.Phase(signal,session.Traffic.ElapsedSeconds)==light.phase;
+                if(light.lit==on)continue;
+                light.lit=on;
+                var color=light.color*(on?.8f:.035f);color.a=1;
+                foreach(string property in BaseColors)if(light.material.HasProperty(property))light.material.SetColor(property,BaseColorForProperty(property,color));
+                foreach(string property in EmissiveColors)if(light.material.HasProperty(property))light.material.SetColor(property,light.color*(on?1.1f:0));
             }
         }
         private void BindSignalMaterials()
@@ -253,7 +271,8 @@ namespace SpaceDragon.TownDrive.Runtime
                         string suffix=source.name.Substring(marker+8);string phase=suffix.EndsWith(".red",StringComparison.Ordinal)?"red":suffix.EndsWith(".amber",StringComparison.Ordinal)?"amber":suffix.EndsWith(".green",StringComparison.Ordinal)?"green":null;
                         if(phase==null)continue;string id=suffix.Substring(0,suffix.Length-phase.Length-1);copy=new Material(source);copy.EnableKeyword("_EMISSION");copy.EnableKeyword("_EMISSIVE");replacements[source]=copy;
                         Color color;ColorUtility.TryParseHtmlString(phase=="red"?"#ff3924":phase=="amber"?"#ffc444":"#52e786",out color);
-                        signalMaterials.Add(new SignalMaterial{id=id,phase=phase,material=copy,color=color.linear});
+                        int index=Array.FindIndex(session.Traffic.Signals,item=>item.id==id);
+                        signalMaterials.Add(new SignalMaterial{signalIndex=index,phase=phase,material=copy,color=color.linear});
                     }
                     materials[i]=copy;changed=true;
                 }
@@ -282,7 +301,7 @@ namespace SpaceDragon.TownDrive.Runtime
                     if(material.name.StartsWith("drive.traffic.paint",StringComparison.Ordinal))
                     {
                         var block=new MaterialPropertyBlock();renderer.GetPropertyBlock(block,i);
-                        foreach(string property in new[]{"_BaseColor","_Color","baseColorFactor"})block.SetColor(property,BaseColorForProperty(property,paint));
+                        foreach(string property in BaseColors)block.SetColor(property,BaseColorForProperty(property,paint));
                         renderer.SetPropertyBlock(block,i);
                     }
                     // Exported brake LEDs are their own material-group mesh. Keep
@@ -343,7 +362,10 @@ namespace SpaceDragon.TownDrive.Runtime
             {
                 var state=session.State;result.paused=session.Paused;result.elapsed=state.elapsedSeconds;result.x=state.x;result.z=state.z;result.yaw=state.yaw;result.speed=state.speed;result.routeS=state.routeS;
                 result.checkpointId=state.checkpointId;result.visited=state.visited;result.completed=state.completed;result.assist=state.assist;result.bonkSeconds=state.bonkSeconds;
-                result.cameraMode=cabin?"cabin":"chase";result.lookYaw=lookYaw;result.cabinVisible=cabin;result.saveStatus=save.Status;result.street=session.Simulation.Route.LabelAt(state.routeS);
+                result.departurePhase=session.Departure?.Phase.ToString()??"Street";
+                result.entryDoor=session.Departure?.Door??0;result.driverDoor=session.Departure?.DriverDoor??0;
+                result.walkDistance=session.Departure?.Distance??0;
+                result.cameraMode=session.Departure?.OnFoot==true?"walk":cabin?"cabin":"chase";result.lookYaw=lookYaw;result.cabinVisible=cabin;result.saveStatus=save.Status;result.street=session.Simulation.Route.LabelAt(state.routeS);
                 var cue = new DriveGuidance(session.Simulation.Route, state, session.Traffic);
                 result.turnId = cue.TurnId; result.turnDirection = cue.Direction; result.turnDestination = cue.Destination;
                 result.turnMetres = cue.Metres; result.nextSignal = cue.SignalPhase; result.signalMetres = cue.SignalMetres;
@@ -351,7 +373,7 @@ namespace SpaceDragon.TownDrive.Runtime
                 result.dashboardMph=dashboard==null?-1:dashboard.Mph;
                 if(rearView!=null){result.rearViewActive=rearView.Active;result.rearViewSupported=rearView.Supported;result.rearViewCaptures=rearView.Captures;result.rearViewCaptureCpuMs=(float)rearView.LastCaptureMilliseconds;}
                 result.frontGlazingAlpha=-1;
-                if(frontGlazingMaterials.Count>0)foreach(string property in new[]{"_BaseColor","_Color","baseColorFactor"})
+                if(frontGlazingMaterials.Count>0)foreach(string property in BaseColors)
                     if(frontGlazingMaterials[0].HasProperty(property)){result.frontGlazingAlpha=frontGlazingMaterials[0].GetColor(property).a;break;}
                 result.trafficCount=session.Traffic.Vehicles.Length;result.pedestrianCount=session.Pedestrians.Population.Length;result.visibleTraffic=trafficSnapshot.Count;result.visiblePedestrians=walkerSnapshot.Count;
                 result.displayedCarPosition=playerRoot.position;result.displayedYaw=renderedPose.yaw;result.displayedSpeed=renderedPose.speed;result.cameraPosition=driveCamera.transform.position;result.cabinEyeLocal=playerRoot.InverseTransformPoint(driveCamera.transform.position);
@@ -381,10 +403,20 @@ namespace SpaceDragon.TownDrive.Runtime
             if(titleStyle==null){titleStyle=new GUIStyle(GUI.skin.label){fontSize=23,fontStyle=FontStyle.Bold};bodyStyle=new GUIStyle(GUI.skin.label){fontSize=14,wordWrap=true};}
             if(!ready){GUI.Box(new Rect(18,18,Math.Min(Screen.width-36,560),100),"");GUI.Label(new Rect(32,28,530,80),string.IsNullOrEmpty(error)?"Preparing Town Drive…":"Town Drive could not start: "+error,bodyStyle);return;}
             var state = session.State;
-            if (!session.Paused) navigator.Draw(session, renderedPose.speed, save.Status);
+            if (!session.Paused && session.Departure==null) navigator.Draw(session, renderedPose.speed, save.Status);
+            DrawDeparture(session.Departure);
             if(GUI.Button(new Rect(Screen.width-110,18,94,30),session.Paused?"Resume":"Pause"))TogglePause();
             if(!session.Paused)return;
             float x=Screen.width/2f-180,y=Screen.height/2f-157;GUI.Box(new Rect(x,y,360,314),"");
+            if(session.Departure!=null)
+            {
+                GUI.Label(new Rect(x+22,y+12,310,31),"Departure paused",titleStyle);
+                if(GUI.Button(new Rect(x+22,y+65,316,34),"Continue"))Resume();
+                if(GUI.Button(new Rect(x+22,y+110,316,34),"Restart the walk")){ResetCheckpoint();Resume();}
+                if(GUI.Button(new Rect(x+22,y+155,316,34),"Quick drive"))QuickDrive();
+                GUI.Label(new Rect(x+22,y+204,316,82),"W / S walk     A / D step aside     Drag to look\nSpace or F to use a door     R to start over",bodyStyle);
+                return;
+            }
             GUI.Label(new Rect(x+22,y+12,310,31),"Drive paused",titleStyle);
             GUI.Label(new Rect(x+22,y+42,316,23),save.Status,bodyStyle);
             GUI.Label(new Rect(x+22,y+229,316,78),
@@ -393,12 +425,25 @@ namespace SpaceDragon.TownDrive.Runtime
             if(GUI.Button(new Rect(x+22,y+105,152,32),cabin?"Chase camera":"Cabin camera"))CycleCamera();
             if(GUI.Button(new Rect(x+186,y+105,152,32),state.assist?"Assist: on":"Assist: off"))ToggleAssist();
             if(GUI.Button(new Rect(x+22,y+145,316,32),"Return to saved checkpoint"))ResetCheckpoint();
-            if(GUI.Button(new Rect(x+22,y+185,316,32),confirmFreshStart?"Confirm new drive from home":"Start a new drive"))
-            {if(confirmFreshStart){ReleaseInput();session.FreshStart();confirmFreshStart=false;Render(0,true);}else confirmFreshStart=true;}
+            bool showWalk=session.AtHome&&!confirmFreshStart;
+            if(showWalk&&GUI.Button(new Rect(x+22,y+185,152,32),"Walk from home")){WalkFromHome();return;}
+            var start=showWalk?new Rect(x+186,y+185,152,32):new Rect(x+22,y+185,316,32);
+            if(GUI.Button(start,confirmFreshStart?"Confirm new drive from home":"Start a new drive"))
+            {
+                if(!confirmFreshStart){confirmFreshStart=true;return;}
+                ReleaseInput();
+                session.FreshStart();
+                entry?.Show(false);
+                departureSound?.Stop();
+                leftHome=false;
+                confirmFreshStart=false;
+                Render(0,true);
+            }
         }
         private void OnDestroy()
         {
             if(session!=null)session.CheckpointChanged-=OnCheckpointChanged;dashboard?.Dispose();
+            entry?.Dispose();driverHinge?.Dispose();departureSound?.Dispose();
             afterRain.Dispose();
             foreach(var light in signalMaterials)if(light.material!=null)Destroy(light.material);
             foreach(var material in frontGlazingMaterials)if(material!=null)Destroy(material);

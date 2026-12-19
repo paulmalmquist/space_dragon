@@ -96,9 +96,10 @@ test('controller walking uses the existing avatar and releases held movement aro
   await expect(page.locator('#controller-status')).toContainText('Controller connected');
   await release(page); await updatePad(page, { cross: true });
   await expect(page.locator('body')).toHaveAttribute('data-mode', 'exploration');
-  await release(page);
-  // Avoid timing the first few input frames during rig and shader loading.
+  // The pad is sampled on animation frames. Hold Cross through startup so rig
+  // and shader loading cannot consume the release check's input timeout.
   await expect(page.locator('#game')).toHaveAttribute('data-visual-ready', 'true', { timeout: 40_000 });
+  await release(page);
   const before = await snapshot(page);
   await updatePad(page, { axes: [0, -.65, .5, 0] });
   await expect.poll(async () => {

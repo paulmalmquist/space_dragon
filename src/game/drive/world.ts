@@ -1,3 +1,8 @@
+import { createGardenExterior } from './garden-exterior';
+import { createDrivePerformance } from './drive-performance';
+import { createStreetLife } from './street-life';
+import { apronLift } from './driveway';
+import type { DepartureFrame } from './departure';
 import { underRoof } from './frontage';
 import { createRearView } from './rear-view';
 import { striping, rainEdge } from './rain';
@@ -61,7 +66,6 @@ const roadHalfWidth = (section: RouteSection) => section.lanes * section.laneWid
 /** Streamed environment with approved reference layout, scanned surfaces and detailed assets. */
 export async function createDriveWorld(canvas: HTMLCanvasElement, options: { houseLayout?: HouseLayout; reducedMotion?: boolean } = {}) {
   const engine = new Engine(canvas, true, { preserveDrawingBuffer: true, stencil: true, powerPreference: 'high-performance' });
-  engine.setHardwareScalingLevel(Math.max(1, window.devicePixelRatio / 1.5));
   const scene = new Scene(engine);
   let disposeCameraAfterFailure: (() => void) | undefined;
   try {
@@ -95,6 +99,7 @@ export async function createDriveWorld(canvas: HTMLCanvasElement, options: { hou
   sun.autoUpdateExtends = false;
   sun.shadowFrustumSize = 110;
   sun.shadowMinZ = 1; sun.shadowMaxZ = 240;
+  const performanceBudget=createDrivePerformance(engine,scene,shadows);
   const ground = MeshBuilder.CreateGround('drive.terrain', { width: 6000, height: 6000, subdivisions: 1 }, scene);
   ground.material = terrainGrass;
   ground.receiveShadows = true;
@@ -217,7 +222,7 @@ export async function createDriveWorld(canvas: HTMLCanvasElement, options: { hou
     ribbon('road', asphalt, p => [-halfAt(p), halfAt(p)], 0.014);
     for (const side of [-1, 1]) {
       ribbon(`verge.${side}`, medianGrass, p => { const h = halfAt(p); return side === 1 ? [h, h + 5.2] : [-h - 5.2, -h]; }, 0.025,p=>vergeClear(p,side));
-      ribbon(`sidewalk.${side}`, concrete, p => { const h = halfAt(p); const w = sectionAt(p).sidewalkWidth; return side === 1 ? [h + 3.2, h + 3.2 + w] : [-h - 3.2 - w, -h - 3.2]; }, 0.12,p=>vergeClear(p,side));
+      ribbon(`sidewalk.${side}`, concrete, p => { const h = halfAt(p); const w = sectionAt(p).sidewalkWidth; return side === 1 ? [h + 3.2, h + 3.2 + w] : [-h - 3.2 - w, -h - 3.2]; }, 0.12,p=>(side===1||p.s>=19)&&vergeClear(p,side));
       ribbon(`edge-line.${side}`, white, p => { const h = halfAt(p) - 0.55; return [side * h - 0.075, side * h + 0.075]; }, 0.026,p=>striping(p.s).edge && !junctionInteriorContains(p.x,p.z));
       ribbon(`gutter.${side}`, concrete, p => { const h = halfAt(p); return side === 1 ? [h - 0.38, h] : [-h, -h + 0.38]; }, 0.018,p=>!junctionInteriorContains(p.x,p.z));
       // A broken damp margin, a low rolled lip and a soft bevel at the top.
@@ -279,7 +284,8 @@ export async function createDriveWorld(canvas: HTMLCanvasElement, options: { hou
         const nearestRoad=nearestRoutePoint(location.x,location.z);
         const clearOfRoad=nearestRoad.distance-roadHalfWidth(ROUTE.sections[nearestRoad.sectionIndex])>1.6 && !junctionRoadContains(location.x,location.z,2)
           && !neighborhoodWaterContains(location.x,location.z,2) && !neighborhoodContextRoadContains(location.x,location.z,2);
-        if (clearOfRoad && !underRoof(location.x,location.z) && random(s + side * 2) < edgeDensity) {
+        const atEntry=location.x>-7 && location.x<13 && location.z>-28 && location.z<-10;
+        if (!atEntry && clearOfRoad && !underRoof(location.x,location.z) && random(s + side * 2) < edgeDensity) {
           if (random(s + side * 3) < roadsidePalmShare) palm(location, s + side, 7);
           else {
             plants.push({ kind:'canopy', x:location.x,z:location.z,height:9 + random(s)*3,yaw:s,seed:s });
@@ -313,7 +319,7 @@ export async function createDriveWorld(canvas: HTMLCanvasElement, options: { hou
       const p = pointAtDistance(s); const section = sectionAt(p); const h = halfAt(p);
       if (junctionInteriorContains(p.x,p.z)) continue;
       for (const side of [-1,1]) {
-        add('box', dark, offset(p,side*(h+3.2+section.sidewalkWidth/2),0.124),new Vector3(section.sidewalkWidth,0.004,0.018),p.yaw);
+        if ((side===1||p.s>=19)&&vergeClear(p,side)) add('box', dark, offset(p,side*(h+3.2+section.sidewalkWidth/2),0.124),new Vector3(section.sidewalkWidth,0.004,0.018),p.yaw);
         if (s % 40 === 0) {
           add('box', dark, offset(p,side*(h-0.2),0.024),new Vector3(0.32,0.01,0.65),p.yaw);
           for (let slot=-2;slot<=2;slot++) {
@@ -464,7 +470,8 @@ export async function createDriveWorld(canvas: HTMLCanvasElement, options: { hou
 
   const neighborhood = createNeighborhoodScenery(scene,palette,options.houseLayout ?? FICTIONAL_HOUSE,development,streetMaterial);
   const homeRoot = neighborhood.root;
-  const homeObstacles = neighborhood.obstacles;
+  const streetLife=createStreetLife(scene,palette);
+  const homeObstacles = [...neighborhood.obstacles,...streetLife.obstacles];
 
   const carRig = createDriveCar(scene);
   const car = carRig.root;
@@ -472,11 +479,21 @@ export async function createDriveWorld(canvas: HTMLCanvasElement, options: { hou
   // A soft local occlusion footprint anchors the tires/body between shadow-map texels.
   const contactTexture = new DynamicTexture('drive.car.occlusion', {width:128,height:128},scene,false);
   const context = contactTexture.getContext();
-  const gradient = context.createRadialGradient(64,64,20,64,64,64);
+  const gradient = context.createRadialGradient(64,64,29,64,64,68);
   gradient.addColorStop(0,'rgba(0,0,0,0.5)'); gradient.addColorStop(0.55,'rgba(0,0,0,0.3)'); gradient.addColorStop(1,'rgba(0,0,0,0)');
-  context.fillStyle=gradient;context.fillRect(0,0,128,128);contactTexture.hasAlpha=true;contactTexture.update();
+  context.fillStyle=gradient;context.fillRect(0,0,128,128);
+  for(const side of [-.855,.855])for(const axle of [-1.47,1.53]){
+    const x=64+128*side/2.6,y=64-128*axle/5.2;
+    context.save();
+    context.translate(x,y);context.scale(1,.68);
+    const tire=context.createRadialGradient(0,0,2,0,0,15);
+    tire.addColorStop(0,'rgba(0,0,0,.87)');tire.addColorStop(1,'rgba(0,0,0,0)');
+    context.fillStyle=tire;context.fillRect(-16,-16,32,32);context.restore();
+  }
+  contactTexture.hasAlpha=true;contactTexture.update();
   const contactMaterial = new StandardMaterial('drive.car.occlusion-material',scene);
-  contactMaterial.diffuseTexture=contactTexture;contactMaterial.useAlphaFromDiffuseTexture=true;contactMaterial.disableLighting=true;contactMaterial.emissiveColor.set(1,1,1);
+  contactMaterial.diffuseTexture=contactTexture;contactMaterial.useAlphaFromDiffuseTexture=true;contactMaterial.disableLighting=true;contactMaterial.emissiveColor.setAll(0);
+  contactMaterial.diffuseColor.setAll(0);contactMaterial.specularColor.setAll(0);
   const contact = MeshBuilder.CreateGround('drive.car.occlusion-footprint',{width:2.6,height:5.2},scene);
   contact.material=contactMaterial;contact.position.y=0.035;contact.parent=car;contact.isPickable=false;
 
@@ -489,6 +506,7 @@ export async function createDriveWorld(canvas: HTMLCanvasElement, options: { hou
   let lastStreamZ = Number.POSITIVE_INFINITY;
   let disposed = false;
   let neighborhoodEnabled = true;
+  let gardenExterior:ReturnType<typeof createGardenExterior>|undefined;
   function stream(x: number, z: number) {
     if (Math.hypot(x - lastStreamX, z - lastStreamZ) < 22) return;
     lastStreamX = x; lastStreamZ = z;
@@ -498,6 +516,11 @@ export async function createDriveWorld(canvas: HTMLCanvasElement, options: { hou
       if (!chunk.root && distance < LOAD_DISTANCE) { buildChunk(chunk); changed = true; }
       else if (chunk.root && distance > UNLOAD_DISTANCE) { chunk.vegetation?.dispose(); chunk.vegetation = undefined; chunk.disposeExtras?.(); chunk.root.dispose(); chunk.root = undefined; chunk.obstacles.length = 0; chunk.parkedCars = undefined; changed = true; }
     }
+    // Show the sign and parking lot before offering a visit. Build only
+    // once, while the entire property is still beyond the daylight fog.
+    const nearStore=Math.hypot(x+640,z-310)<490;
+    if(nearStore&&!gardenExterior)gardenExterior=createGardenExterior(scene);
+    gardenExterior?.setEnabled(nearStore);
     const nearNeighborhood = Math.min(Math.hypot(x-NEIGHBORHOOD.culdesac.x,z-NEIGHBORHOOD.culdesac.z),Math.hypot(x-NEIGHBORHOOD.gate.x,z-NEIGHBORHOOD.gate.z)) < 300;
     if (changed || nearNeighborhood!==neighborhoodEnabled) { staticObstacles.length = 0; if (nearNeighborhood) staticObstacles.push(...homeObstacles); for (const chunk of chunks) if (chunk.root) staticObstacles.push(...chunk.obstacles); }
     neighborhoodEnabled=nearNeighborhood;homeRoot.setEnabled(nearNeighborhood);
@@ -521,16 +544,21 @@ export async function createDriveWorld(canvas: HTMLCanvasElement, options: { hou
   }
   return {
     engine, scene, car, cameraRig, obstacles, setTraffic, setHomeCutaway:neighborhood.setCutaway,
-    update(state: DriveState, delta: number, traffic?: TrafficState, driver?: {steer:number;brake:number;throttle:number;paused?:boolean}, renderPose: DriveCameraPose = state) {
+    update(state: DriveState, delta: number, traffic?: TrafficState, driver?: {steer:number;brake:number;throttle:number;paused?:boolean}, renderPose: DriveCameraPose = state, walk?:DepartureFrame, reduced=false) {
       if (disposed) return;
-      car.position.set(renderPose.x, 0, renderPose.z);
+      const lift=apronLift(renderPose.x,renderPose.z);
+      const viewpoint=walk??renderPose;
+      car.position.set(renderPose.x, lift, renderPose.z);
+      neighborhood.setDepartureDoor(walk?.frontDoor??0,Math.hypot(viewpoint.x-18,viewpoint.z+15)<31);
+      carRig.setDriverDoor(walk?.vanDoor??0);
       car.rotation.y = renderPose.yaw;
       car.computeWorldMatrix(true);
       stream(state.x, state.z);
       roadJunctions.update(state);
-      development.update(state);
-      vegetation.update(state);
+      development.update(viewpoint);
+      vegetation.update(viewpoint);
       pedestrianVisuals.update(pedestrianPosesAt(state.elapsedSeconds,pedestrianPopulation),state);
+      streetLife.update(driver?.paused?0:delta,viewpoint.x,viewpoint.z,reduced,state.elapsedSeconds);
       if(traffic){
         setTraffic(traffic,state);
         const vehicles=nearbyTraffic(traffic,state.x,state.z,350).map(vehicle=>({...vehicle,...trafficPose(vehicle)}));
@@ -545,19 +573,22 @@ export async function createDriveWorld(canvas: HTMLCanvasElement, options: { hou
         light.material.albedoColor=color.scale(phase===light.phase?0.8:0.035);
         light.material.emissiveColor=color.scale(phase===light.phase?1.1:0);
       }
-      carRig.update(renderPose.speed, delta, driver?.steer??0, {brake:driver?.brake??0,throttle:driver?.throttle??0,paused:driver?.paused??false});
-      carRig.setCabinView(cameraRig.mode==='dashboard');
+      carRig.update(renderPose.speed, delta, driver?.steer??0, {brake:driver?.brake??0,throttle:driver?.throttle??0,paused:!!walk||!!driver?.paused});
+      const seated=walk?walk.cabin>.08:cameraRig.mode==='dashboard';
+      carRig.setCabinView(seated);
       sun.position.set(renderPose.x + 66, 102, renderPose.z + 45.6);
       cameraRig.update(renderPose, delta, false, driver?.paused ?? false);
-      neighborhood.breeze(traffic?.elapsedSeconds??state.elapsedSeconds);
-      rearView.update(renderPose,delta,cameraRig.mode==='dashboard',driver?.paused??false);
+      if(walk)cameraRig.onFoot(walk);
+      else if(seated)cameraRig.camera.position.y+=lift;
+      neighborhood.breeze(reduced?0:traffic?.elapsedSeconds??state.elapsedSeconds);
+      rearView.update(renderPose,delta,seated,driver?.paused??false);
     },
-    render() { if (!disposed) scene.render(); },
+    render(interactive=false,playing=true) { return !disposed && performanceBudget.render(interactive,playing); },
     resize() { engine.resize(); },
-    metrics() { return { junctions:roadJunctions.metrics(),neighborhood:neighborhood.metrics(),pedestrians:pedestrianVisuals.metrics(),development:development.metrics(),streetNames:[...streetMaterials.keys()],traffic:trafficVisuals.metrics(), signals:{...signalStates}, vegetation: vegetation.metrics(), loadedChunks: chunks.filter(c => c.root).length, totalChunks: chunks.length, meshes: scene.meshes.length, fps: engine.getFps(), camera: cameraRig.mode,
+    metrics() { return { budget:performanceBudget.metrics(),junctions:roadJunctions.metrics(),neighborhood:neighborhood.metrics(),pedestrians:pedestrianVisuals.metrics(),development:development.metrics(),streetNames:[...streetMaterials.keys()],traffic:trafficVisuals.metrics(), signals:{...signalStates}, vegetation: vegetation.metrics(), loadedChunks: chunks.filter(c => c.root).length, totalChunks: chunks.length, meshes: scene.meshes.length, fps: engine.getFps(), camera: cameraRig.mode,
       carPosition: car.position.asArray(), carYaw: car.rotation.y,
       cameraPosition: cameraRig.camera.position.asArray(), cameraDirection: cameraRig.camera.getDirection(Vector3.Forward()).asArray(), activeMeshes: scene.getActiveMeshes().length }; },
-    dispose() { if (disposed) return; disposed = true; rearView.dispose(); cameraRig.dispose(); roadJunctions.dispose(); trafficVisuals.dispose(); pedestrianVisuals.dispose();homeVegetation.dispose(); vegetation.dispose(); development.dispose(); carRig.dispose(); neighborhood.dispose(); shadows.dispose(); streetMaterials.forEach(material=>material.dispose(false,false));streetTextures.forEach(texture=>texture.dispose());palette.dispose(); sky.dispose(); scene.dispose(); engine.dispose(); },
+    dispose() { if (disposed) return; disposed = true; performanceBudget.dispose();streetLife.dispose();rearView.dispose(); cameraRig.dispose(); roadJunctions.dispose(); trafficVisuals.dispose(); pedestrianVisuals.dispose();homeVegetation.dispose(); vegetation.dispose(); development.dispose(); carRig.dispose(); neighborhood.dispose(); shadows.dispose(); streetMaterials.forEach(material=>material.dispose(false,false));streetTextures.forEach(texture=>texture.dispose());palette.dispose(); sky.dispose(); scene.dispose(); engine.dispose(); },
   };
   } catch (error) {
     disposeCameraAfterFailure?.();

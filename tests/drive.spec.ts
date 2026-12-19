@@ -1,6 +1,7 @@
 import { test, expect } from '@playwright/test';
 import type { Page } from '@playwright/test';
 import type { DriveState, DriveInput } from '../src/game/drive/simulation.ts';
+import { DRIVE_STEP } from '../src/game/drive/config.ts';
 import { ROUTE, NEIGHBORHOOD_ROUTE, nearestRoutePoint } from '../src/game/drive/route.ts';
 import { DRIVE_JUNCTIONS, JUNCTION_CLOSURES } from '../src/game/drive/junctions.ts';
 
@@ -8,9 +9,14 @@ import { DRIVE_JUNCTIONS, JUNCTION_CLOSURES } from '../src/game/drive/junctions.
 // gameplay assertions unchanged, but start input only after the scene is ready.
 test.describe.configure({ timeout: 120_000 });
 test.use({ viewport: { width: 960, height: 640 } });
-const motionTimeout = 30_000;
+// The loop caps catch-up at 100 ms per frame. On a cold software renderer
+// a single second of motion may take well over 30 seconds of wall time.
+const motionTimeout = 90_000;
 
 interface DriveDebug {
+  scene: { onAfterRenderObservable: {
+    add(callback: () => void): unknown; addOnce(callback: () => void): unknown; remove(observer: unknown): void;
+  } };
   snapshot(): { state: DriveState; controls: DriveInput; paused: boolean; camera: string; look: { yaw: number; pitch: number }; referenceLayout: boolean; frameMs: number[]; metrics: object;
     traffic: { elapsedSeconds: number; vehicles: { id: string; x: number; z: number; yaw: number; s: number; speed: number; direction: 1 | -1 }[];
       signals: { s: number; phase: 'green' | 'amber' | 'red' }[] } };
@@ -33,6 +39,18 @@ async function begin(page: Page) {
   await page.locator('#begin').click();
   await expect(page.locator('#welcome')).toBeHidden();
   await page.locator('#drive-canvas').focus();
+}
+
+async function resumeAndCheckStopped(page: Page, minimumWait: number) {
+  const stopped = await snapshot(page);
+  await page.locator('#resume').click();
+  // A timer alone could pass without the game ever sampling the held input.
+  await page.waitForTimeout(minimumWait);
+  await expect.poll(async () => (await snapshot(page)).state.elapsedSeconds, { timeout: motionTimeout })
+    .toBeGreaterThan(stopped.state.elapsedSeconds);
+  const resumed = await snapshot(page);
+  expect(resumed.controls.throttle).toBe(0);
+  expect(resumed.state.speed).toBe(0);
 }
 
 // Earn the checkpoint through the mapped neighborhood's turns; no pose writes.
@@ -64,11 +82,13 @@ async function driveToFirstCheckpoint(page: Page) {
 }
 
 test('drive loads directly; keyboard accelerates, camera/map work, reset and pause release held input', async ({ page }) => {
+  test.setTimeout(240_000);
   const errors: string[] = []; page.on('pageerror', error => errors.push(error.message));
   await begin(page);
   const initial = await snapshot(page);
   expect(initial.referenceLayout).toBe(true);
   await page.keyboard.down('w');
+  await expect.poll(async () => (await snapshot(page)).controls.throttle, { timeout: motionTimeout }).toBe(1);
   await expect.poll(async () => (await snapshot(page)).state.x, { timeout: motionTimeout }).toBeLessThan(initial.state.x - 1);
   await page.keyboard.press('Escape');
   await expect(page.locator('#paused')).toBeVisible();
@@ -76,9 +96,7 @@ test('drive loads directly; keyboard accelerates, camera/map work, reset and pau
   await page.waitForTimeout(200);
   expect((await snapshot(page)).state.x).toBe(stopped.state.x);
   await page.keyboard.up('w');
-  await page.locator('#resume').click();
-  await page.waitForTimeout(200);
-  expect((await snapshot(page)).state.speed).toBe(0);
+  await resumeAndCheckStopped(page, 200);
   await page.keyboard.press('c'); expect((await snapshot(page)).camera).toBe('dashboard');
   await page.keyboard.press('m'); await expect(page.locator('#map')).toHaveClass(/expanded/);
   await page.keyboard.press('r');
@@ -87,8 +105,7 @@ test('drive loads directly; keyboard accelerates, camera/map work, reset and pau
   await expect.poll(async () => (await snapshot(page)).state.speed, { timeout: motionTimeout }).toBeGreaterThan(.3);
   await page.evaluate(() => window.dispatchEvent(new Event('blur')));
   expect((await snapshot(page)).paused).toBe(true);
-  await page.keyboard.up('w'); await page.locator('#resume').click();
-  await page.waitForTimeout(200); expect((await snapshot(page)).state.speed).toBe(0);
+  await page.keyboard.up('w'); await resumeAndCheckStopped(page, 200);
   expect(errors).toEqual([]);
 });
 
@@ -170,6 +187,7 @@ test('semantic steering reaches the mapped exit, saves once and reloads there wi
 });
 
 test('standard controller triggers are proportional, Options pauses and held controls require release', async ({ page }) => {
+  test.setTimeout(240_000);
   await page.addInitScript(() => {
     const mock = { id: 'DualSense standard test', index: 0, connected: true, mapping: 'standard', axes: [0,0,0,0], buttons: Array.from({ length: 17 }, () => ({ value: 0, pressed: false, touched: false })) };
     Object.assign(window, { drivePad: mock });
@@ -192,9 +210,11 @@ test('standard controller triggers are proportional, Options pauses and held con
   await button(7, 1);
   await expect.poll(async () => (await snapshot(page)).controls.throttle, { timeout: motionTimeout }).toBe(1);
   await expect.poll(async () => (await snapshot(page)).state.speed, { timeout: motionTimeout }).toBeGreaterThan(gentle * 2);
-  await button(9, 1); await expect(page.locator('#paused')).toBeVisible();
-  await button(9, 0); await page.locator('#resume').click();
-  await page.waitForTimeout(250); expect((await snapshot(page)).state.speed).toBe(0);
+  // Options is read by the next input poll, unlike a keyboard event.
+  await button(9, 1);
+  await expect.poll(async () => (await snapshot(page)).paused, { timeout: motionTimeout }).toBe(true);
+  await expect(page.locator('#paused')).toBeVisible();
+  await button(9, 0); await resumeAndCheckStopped(page, 250);
   await button(7, 0); await frames(); await button(7, .5);
   await expect.poll(async () => (await snapshot(page)).controls.throttle, { timeout: motionTimeout }).toBe(.5);
   await expect.poll(async () => (await snapshot(page)).state.speed, { timeout: motionTimeout }).toBeGreaterThan(.3);
@@ -234,6 +254,8 @@ test('rendered route streams all four legs and completes once using steering and
   const journey = await page.evaluate(async () => {
     const { ROUTE, lanePoseAt, recommendedSpeedAt } = await import(new URL('../src/game/drive/route.ts', document.baseURI).href) as typeof import('../src/game/drive/route.ts');
     const debug = (window as unknown as { __TOWN_DRIVE__: DriveDebug }).__TOWN_DRIVE__;
+    // A busy software GPU can defer a draw while input and simulation continue.
+    const rendered = () => new Promise<void>(resolve => debug.scene.onAfterRenderObservable.addOnce(resolve));
     let result = debug.snapshot();
     const chunks = new Set<number>([(result.metrics as { loadedChunks: number }).loadedChunks]);
     let followedTraffic = false;
@@ -273,12 +295,12 @@ test('rendered route streams all four legs and completes once using steering and
       // inside the 310m loaded corridor. Collision/traffic still update every tick.
       if (Math.hypot(result.state.x - lastRendered.x, result.state.z - lastRendered.z) >= 60 ||
         result.state.elapsedSeconds - lastRendered.elapsedSeconds >= 5) {
-        await new Promise<void>(resolve => requestAnimationFrame(() => resolve()));
+        await rendered();
         result = debug.snapshot(); lastRendered = result.state; renderedFrames++;
         chunks.add((result.metrics as { loadedChunks: number }).loadedChunks);
       }
     }
-    await new Promise<void>(resolve => requestAnimationFrame(() => resolve()));
+    await rendered();
     result = debug.snapshot(); renderedFrames++;
     chunks.add((result.metrics as { loadedChunks: number }).loadedChunks);
     return { result, chunks: [...chunks], followedTraffic, obeyedSignal, renderedFrames };
@@ -300,6 +322,7 @@ test('rendered route streams all four legs and completes once using steering and
 });
 
 test('moving minivan and camera stay attached through steering, cabin switching, pause and reset', async ({ page }) => {
+  test.setTimeout(300_000);
   const errors: string[] = []; page.on('pageerror', error => errors.push(error.message));
   await begin(page);
   await page.evaluate((s: number) => (window as unknown as { __TOWN_DRIVE__: DriveDebug }).__TOWN_DRIVE__.inspectAt(s, 'chase'), ROUTE.sections[1].startS + 65);
@@ -308,13 +331,14 @@ test('moving minivan and camera stay attached through steering, cabin switching,
   // Observe completed scene renders, not elapsed wall time: under SwiftShader a
   // 120ms key press can fit entirely between frames. No simulation is advanced
   // by this sampler; keyboard input and the real render loop own every pose.
-  const samples = async (simulationSeconds: number, minimumFrames = 6) => page.evaluate(({ simulationSeconds, minimumFrames, timeout }) => {
+  const samples = async (simulationSeconds: number, minimumFrames = 6) => page.evaluate(({ simulationSeconds, minimumFrames, timeout, step }) => {
     type Sample = { x: number; y: number; z: number; bodyY: number; speed: number; yaw: number; elapsedSeconds: number };
-    const debug = (window as unknown as { __TOWN_DRIVE__: DriveDebug & {
-      scene: { onAfterRenderObservable: { add(callback: () => void): unknown; remove(observer: unknown): void } };
-    } }).__TOWN_DRIVE__;
+    const debug = (window as unknown as { __TOWN_DRIVE__: DriveDebug }).__TOWN_DRIVE__;
     const data: Sample[] = [];
     const start = debug.snapshot().state.elapsedSeconds;
+    // Adding 60 fixed steps can yield 0.9999999999999964 seconds. Count ticks
+    // and round each requested duration up to a whole simulation step.
+    const requiredTicks = Math.ceil(simulationSeconds / step);
     return new Promise<Sample[]>((resolve, reject) => {
       const renders = debug.scene.onAfterRenderObservable;
       const observer = renders.add(() => {
@@ -324,7 +348,8 @@ test('moving minivan and camera stay attached through steering, cabin switching,
         data.push({ x: dx * Math.cos(m.carYaw) - dz * Math.sin(m.carYaw),
           y: m.cameraPosition[1] - m.carPosition[1], z: dx * Math.sin(m.carYaw) + dz * Math.cos(m.carYaw),
           bodyY: m.carPosition[1], speed: snap.state.speed, yaw: m.carYaw, elapsedSeconds: snap.state.elapsedSeconds });
-        if (data.length >= minimumFrames && snap.state.elapsedSeconds - start >= simulationSeconds) {
+        const ticks = Math.round((snap.state.elapsedSeconds - start) / step);
+        if (data.length >= minimumFrames && ticks >= requiredTicks) {
           renders.remove(observer); window.clearTimeout(timer); resolve(data);
         }
       });
@@ -334,7 +359,7 @@ test('moving minivan and camera stay attached through steering, cabin switching,
           `${(data.at(-1)?.elapsedSeconds ?? start) - start}/${simulationSeconds} simulated seconds; last=${JSON.stringify(data.at(-1))}`));
       }, timeout);
     });
-  }, { simulationSeconds, minimumFrames, timeout: motionTimeout });
+  }, { simulationSeconds, minimumFrames, timeout: motionTimeout, step: DRIVE_STEP });
   const chase = await samples(0, 2);
   await page.keyboard.down('d');
   try { chase.push(...await samples(.12, 4)); }

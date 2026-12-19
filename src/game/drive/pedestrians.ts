@@ -24,6 +24,24 @@ const STRIDE_METRES = 1.5;
 const ALLOCATION = [4, 8, 8, 8, 6, 6];
 const wrap = (value: number, period: number) => ((value % period) + period) % period;
 
+// Straight pieces of the connector where the sidewalk actually continues
+// between surveyed drive aprons, branch roads, and tangent changes.
+const connectorWalks = [
+  { right: [121.5, 128], left: [58.5, 66.7] },
+  { right: [251.5, 287.5], left: [228.5, 248.3] },
+] as const;
+
+// Development places three lots per 100 m frontage, at 17, 50 and 83 m.
+// Each garage is 4.6–5.4 m off centre. Keep the full turn and body clear
+// of the 5.8 m aprons, and leave the ends of each block to access roads.
+function sidewalkRun(section: number, slot: number, side: number, centre: number) {
+  if (section === 0) return connectorWalks[slot][side === 1 ? 'right' : 'left'];
+  const first = Math.round((centre + side * 5 - 50) / 100) * 100 + 17 - side * 5;
+  const middle = first + 33;
+  const gap = centre < middle ? middle - 16.5 : middle + 16.5;
+  return [gap - 10, gap + 10] as const;
+}
+
 /** Fixed, anonymous adults. No wall clock, randomness, save data, or collision actors. */
 export function createPedestrianPopulation(count = 40): Pedestrian[] {
   const population: Pedestrian[] = [];
@@ -41,11 +59,12 @@ export function createPedestrianPopulation(count = 40): Pedestrian[] {
       const slotsInSpan = Math.ceil((perSide - spanIndex) / spans.length);
       const spanSlot = Math.floor(slot / spans.length);
       const slotLength = (span.toS - span.fromS) / slotsInSpan;
-      const length = Math.min(82, slotLength - 8);
-      const startS = span.fromS + spanSlot * slotLength + (slotLength - length) / 2;
+      const centre = span.fromS + (spanSlot + .5) * slotLength;
+      const [startS, endS] = sidewalkRun(sectionIndex, slot, side, centre);
+      const length = endS - startS;
       const pathLength = 2 * length + 2 * Math.PI * PEDESTRIAN_TURN_RADIUS;
       population.push({ id: `walker.${section.id}.${slot}.${side === 1 ? 'right' : 'left'}`,
-        sectionIndex, side, startS, endS: startS + length,
+        sectionIndex, side, startS, endS,
         speed: 1.12 + (serial * 7 % 6) * .055,
         phaseDistance: wrap(serial * 37.19 + (side === -1 ? length : 0), pathLength),
         appearance: (serial + slot) % 2 as 0 | 1, heightScale: .96 + (serial % 5) * .02 });

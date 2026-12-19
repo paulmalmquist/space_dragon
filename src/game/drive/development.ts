@@ -1,3 +1,4 @@
+import { paintFacades, panelUV } from './facades';
 import { apronLength } from './frontage';
 import { Color3, Vector3 } from '@babylonjs/core/Maths/math';
 import { Mesh } from '@babylonjs/core/Meshes/mesh';
@@ -43,6 +44,12 @@ export function createRoadsideDevelopment(scene: Scene, palette: Palette) {
   shopGlass.alpha=.5;shopGlass.transparencyMode=PBRMaterial.PBRMATERIAL_ALPHABLEND;
   shopGlass.metallic=.1;shopGlass.roughness=.09;shopGlass.environmentIntensity=.8;
   owned.push(shopGlass);
+  const facades = new DynamicTexture('drive.development.neighbors', { width:1024, height:1024 }, scene, true);
+  paintFacades(facades.getContext() as unknown as CanvasRenderingContext2D);
+  facades.update(true);facades.anisotropicFilteringLevel=4;
+  const panel=new PBRMaterial('drive.development.panel',scene);
+  panel.albedoTexture=facades;panel.metallic=.08;panel.roughness=.48;panel.environmentIntensity=.74;
+  textures.push(facades);owned.push(panel);
   const mulch=palette.trunk.clone('drive.development.mulch')!;
   mulch.albedoColor=Color3.FromHexString('#795d45').toLinearSpace();mulch.roughness=1;owned.push(mulch);
   const walls = ['#e9dfca', '#c5d2cd', '#d8c7b6'].map((hex, i) => {
@@ -100,6 +107,7 @@ export function createRoadsideDevelopment(scene: Scene, palette: Palette) {
 
   function buildChunk(parent: TransformNode, from: number, to: number, authoredSites?: Site[]) {
     const batches = new Map<string, Batch>(); const obstacles: Obstacle[] = []; const parkedCars: TrafficVisualVehicle[] = [];const plants:DriveVegetationPlacement[]=[];
+    const gardenBeds: {x:number;z:number;seed:number}[]=[];
     const record = { buildings: 0, houses: 0, shops: 0, leftLots: 0, rightLots: 0, meshes: [] as Mesh[], parked: 0, triangles: 0, centres:[] as {x:number;z:number}[],near:true,farMesh:undefined as Mesh|undefined,proxyTriangles:0 };
     function batch(material: Material, detail = false) {
       const key = `${material.uniqueId}.${detail}`; let found = batches.get(key);
@@ -130,7 +138,8 @@ export function createRoadsideDevelopment(scene: Scene, palette: Palette) {
     }
     function roof(site: Site, x: number, z: number, w: number, d: number, eave: number, rise: number) {
       const a=x-w/2,b=x+w/2,f=z-d/2,r=z+d/2,ra=x-w*.22,rb=x+w*.22;
-      const finish=roofMaterials[Math.floor(random(site.seed+41)*roofMaterials.length)];
+      const isCourt=site.seed>=7101&&site.seed<=7103;
+      const finish=roofMaterials[isCourt?site.seed%3:Math.floor(random(site.seed+41)*roofMaterials.length)];
       quad(site, [[a,eave,f],[ra,eave+rise,z],[rb,eave+rise,z],[b,eave,f]], finish, false, [0,0,w/2,d/3]);
       quad(site, [[b,eave,r],[rb,eave+rise,z],[ra,eave+rise,z],[a,eave,r]], finish, false, [0,0,w/2,d/3]);
       quad(site, [[a,eave,r],[ra,eave+rise,z],[ra,eave+rise,z],[a,eave,f]], finish, false, [0,0,d/2,rise]);
@@ -138,15 +147,34 @@ export function createRoadsideDevelopment(scene: Scene, palette: Palette) {
       box(site,x,eave-.05,z,w,.17,d,palette.curb);
       box(site,x,eave+rise+.015,z,w*.45,.12,.18,finish,true);
     }
+    function insert(site:Site,x:number,y:number,front:number,width:number,height:number,kind:'garage'|'window',style:number) {
+      const left=x-width/2,right=x+width/2,low=y-height/2,high=y+height/2;
+      quad(site,[[left,high,front],[right,high,front],[right,low,front],[left,low,front]],panel,false,panelUV(kind,style));
+    }
     function window(site: Site, x: number, y: number, front: number, width: number, height: number, shutters = false) {
+      const type=Math.floor(random(site.seed+Math.round(x*77)+Math.round(y*23))*8);
       box(site,x,y,front,width+.22,height+.23,.14,palette.curb,true);
-      box(site,x,y,front-.09,width,height,.035,palette.glass);
-      box(site,x,y,front-.12,.055,height,.025,palette.white,true);
-      box(site,x,y,front-.12,width,.055,.025,palette.white,true);
+      insert(site,x,y,front-.081,width,height,'window',type);
+      box(site,x,y,front-.11,.056,height,.035,palette.white,true);
+      if(type!==1&&type!==5)box(site,x,y+(type===0?.2:0),front-.11,width,.055,.035,palette.white,true);
       box(site,x,y-height/2-.12,front-.10,width+.37,.12,.30,palette.curb,true);
       if (shutters) for (const side of [-1,1]) {
-        box(site,x+side*(width/2+.29),y,front-.05,.34,height,.09,palette.teal,true);
-        for(let slat=0;slat<5;slat++)box(site,x+side*(width/2+.29),y-height*.4+slat*height*.2,front-.11,.29,.035,.02,palette.dark,true);
+        const shutter = random(site.seed+53)>.66 ? palette.dark : palette.teal;
+        const at=x+side*(width/2+.29);
+        box(site,at,y,front-.05,.34,height,.09,shutter,true);
+        for(const trim of [-1,1])box(site,at,y+trim*(height*.5-.08),front-.108,.32,.065,.035,shutter,true);
+      }
+    }
+    // An arcade lintel leaves a genuinely open arch between the porch posts.
+    function arcade(site: Site,x:number,y:number,z:number,span:number,finish:Material) {
+      const arch=(i:number) => {
+        const angle=Math.PI*(1-i/10);
+        return [x+span/2*Math.cos(angle),y-.8+.71*Math.sin(angle)];
+      };
+      for(let i=0;i<10;i++){
+        const [a,low]=arch(i),[b,high]=arch(i+1);
+        quad(site,[[a,low,z],[a,y,z],[b,y,z],[b,high,z]],finish,true);
+        quad(site,[[a,low,z],[b,high,z],[b,high,z+.29],[a,low,z+.29]],finish,true);
       }
     }
     function safeSite(site: Site, radius: number) {
@@ -169,7 +197,11 @@ export function createRoadsideDevelopment(scene: Scene, palette: Palette) {
       if (!safeSite(site,12)) return;
       const width=(site.compact?14.8:17)+random(site.seed)*(site.compact?1.7:3),height=3.6+random(site.seed+3)*.8,depth=(site.compact?11.5:13)+random(site.seed+4)*(site.compact?1.5:2);
       const wall=walls[Math.floor(random(site.seed+5)*walls.length)];
-      box(site,0,height/2+.14,0,width,height,depth,wall);roof(site,0,0,width+1.1,depth+1.1,height+.24,1.75);
+      const style=Math.floor(random(site.seed+53)*4);
+      const trim=[palette.terracotta,palette.teal,palette.dark,palette.white][style];
+      // Bring walls below grade so they meet the lawn when seen from a low seat.
+      box(site,0,height/2+.02,0,width,height+.24,depth,wall);
+      roof(site,0,0,width+1.1,depth+1.1,height+.24,1.26+random(site.seed+67)*.99);
       record.buildings++;record.houses++;
       record.centres.push({x:site.x,z:site.z});
       if(site.side===-1)record.leftLots++;else record.rightLots++;
@@ -179,8 +211,9 @@ export function createRoadsideDevelopment(scene: Scene, palette: Palette) {
       // Keep the 3D driveway above the lawn slab, including on the compact
       // lots where its previous top was buried for the first four metres.
       const garageX=width*.27;
-      box(site,garageX,1.55,front-.04,5.4,2.8,.16,[palette.white,palette.curb,walls[1]][Math.floor(random(site.seed+43)*3)]);
-      for(let line=0;line<5;line++)box(site,garageX,.4+line*.47,front-.14,5.3,.035,.025,palette.pole,true);
+      const door=Math.floor(random(site.seed+43)*4);
+      insert(site,garageX,1.49,front-.073,5.54,2.84,'garage',door);
+      box(site,garageX,2.95,front-.12,5.76,.18,.25,palette.curb,true);
       for(const x of [garageX-2.8,garageX+2.8])box(site,x,1.58,front-.15,.18,3.1,.22,palette.curb,true);
       let driveLength=site.driveLength===undefined?19+random(site.seed+7)*4:apronLength(depth,site.driveLength);
       if(!site.authored)for(let along=1;along<=driveLength;along+=.5){
@@ -202,14 +235,27 @@ export function createRoadsideDevelopment(scene: Scene, palette: Palette) {
       }
       for(let j=1;j<4;j++)box(site,garageX,.082,front-driveLength*j/4,5.7,.009,.025,palette.pole,true);
       box(site,-width*.29,.14,front-1.6,5.8,.23,3.2,palette.concrete);
-      box(site,-width*.29,3.1,front-1.4,6.3,.23,3.6,roofMaterial);
-      for(const x of [-width*.43,-width*.14])box(site,x,1.65,front-2.8,.25,3.1,.25,palette.curb);
-      box(site,-width*.27,1.36,front-.06,1.1,2.45,.13,palette.teal);
+      const porch=-width*.285,overhang=style===2?2.25:2.8;
+      if(style===1||style===3)roof(site,porch,front-1.41,6.19,3.94,3.23,style===1?.76:1.13);
+      else {
+        box(site,porch,3.16,front-1.4,6.33,.22,3.68,palette.curb);
+        box(site,porch,3.29,front-1.4,6.52,.10,3.8,style===0?roofMaterial:palette.pole);
+      }
+      for(const x of [-width*.43,-width*.14]){
+        const post=style===0?.39:.24;
+        box(site,x,1.69,front-overhang,post,3.10,post,style===0?wall:palette.curb);
+        if(site.authored){
+          box(site,x,.55,front-overhang,post+.18,.66,post+.18,wall,true);
+          box(site,x,.90,front-overhang,post+.24,.09,post+.24,palette.curb,true);
+        }
+      }
+      if(site.authored&&style===0)arcade(site,porch,3.11,front-3.01,width*.29,wall);
+      box(site,-width*.27,1.45,front-.06,1.1,2.43,.13,trim);
       box(site,-width*.27,1.72,front-.14,.68,.85,.04,palette.glass,true);
       box(site,-width*.27+.38,1.3,front-.17,.05,.19,.04,palette.metal,true);
       box(site,-width*.27-.8,2.1,front-.17,.18,.35,.12,palette.dark,true);
       box(site,-width*.27-.8,2.1,front-.25,.12,.25,.08,palette.white,true);
-      window(site,-width*.03,2.03,front-.06,1.7,1.5,true);
+      window(site,-width*.03,2.03,front-.06,style===2?2.12:1.7,1.5,style!==2);
       window(site,-width*.41,2.03,front-.06,1.3,1.5);
       for(const side of [-1,1]){
         const wallPoint=point(site,side*width/2,0,0);
@@ -218,13 +264,23 @@ export function createRoadsideDevelopment(scene: Scene, palette: Palette) {
       }
       const walkLength=Math.min(10,driveLength-2);
       box(site,-width*.29,.075,front-2-walkLength/2,1.45,.12,walkLength,palette.concrete);
-      for(const [gardenX,gardenWidth]of [[-width*.02,4.7],[-width*.43,2.6]]){
-        box(site,gardenX,.105,front-2.4,gardenWidth,.14,1.8,mulch);
-        for(const edge of [-1,1])box(site,gardenX,.18,front-2.4+edge*.95,gardenWidth+.18,.16,.12,palette.curb,true);
+      // The foundation bed belongs between wall and path. The former hedge
+      // and both edging strips crossed the center of the walk to the garage.
+      const gardenX=-width*.02, gardenWidth=width*.20;
+      box(site,gardenX,.065,front-.91,gardenWidth,.13,1.48,mulch);
+      box(site,gardenX,.137,front-1.69,gardenWidth+.08,.10,.10,palette.curb,true);
+      if(random(site.seed+31)>.32){
+        const p=point(site,gardenX,0,front-.92);
+        plants.push({kind:'hedge',x:p.x,z:p.z,height:.61+random(site.seed+32)*.15,yaw:site.yaw,seed:site.seed+3000});
       }
-      if(random(site.seed+31)>.32){const p=point(site,-width*.02,0,front-2.4);plants.push({kind:'hedge',x:p.x,z:p.z,height:.70+random(site.seed+32)*.18,yaw:site.yaw,seed:site.seed+3000});}
       if(random(site.seed+33)>.88){const p=point(site,-width*.52,0,front-7);plants.push({kind:'palm',x:p.x,z:p.z,height:6.4,yaw:site.yaw,seed:site.seed+4000});}
       if(site.authored&&Math.hypot(site.x,site.z)<165) {
+        // A pair of rosettes fills the bare foundation bed without reaching
+        // the walk or adding a separate mesh to each house.
+        for(const side of [-1,1]){
+          const at=point(site,gardenX+side*(gardenWidth/2-.41),0,front-1.06);
+          gardenBeds.push({x:at.x,z:at.z,seed:site.seed+side});
+        }
         // Break up the row with projecting garages, different roof heights,
         // deep porches and shaded foundation planting on the facing lots.
         const variant=Math.floor(random(site.seed+28)*3);
@@ -235,6 +291,10 @@ export function createRoadsideDevelopment(scene: Scene, palette: Palette) {
           roof(site,upperX,.4,w+.9,d+.9,height+3.1,1.48);
           for(const sign of [-1,1]){
             window(site,upperX+sign*w*.24,height+1.92,.34-d/2,1.67,1.23,true);
+            // Side glazing is set high enough to clear the lower hip roof.
+            const corner=point(site,upperX+sign*w*.5,0,.4-d*.28);
+            const wing={...site,x:corner.x,z:corner.z,yaw:site.yaw-sign*Math.PI/2};
+            window(wing,0,height+2.28,-.035,1.51,.91);
           }
           box(site,upperX,height+2.91,.35-d/2,w+.06,.19,.26,palette.curb,true);
         }
@@ -243,8 +303,11 @@ export function createRoadsideDevelopment(scene: Scene, palette: Palette) {
           box(site,garageX+sign*2.92,2.09,front-.47,.24,.48,.18,palette.dark,true);
           box(site,garageX+sign*2.92,2.11,front-.58,.15,.32,.09,palette.white,true);
         }
-        roof(site,garageX,front+.05,6.72,2.42,3.22,.84);
-        for(let i=0;i<4;i++)box(site,garageX-1.94+i*1.28,2.49,front-.15,1.05,.33,.03,palette.glass,true);
+        if(style===0||style===2)roof(site,garageX,front+.05,6.72,2.42,3.22,style===0?.84:1.18);
+        else box(site,garageX,3.22,front-.46,6.42,.22,1.12,palette.curb,true);
+        const pipe=width/2-.12;
+        box(site,pipe,height/2+.15,front-.08,.105,height,.11,palette.curb,true);
+        box(site,pipe,.19,front-.27,.118,.13,.47,palette.curb,true);
         const bedX=-width*.486;
         box(site,bedX,.106,front-2.64,1.44,.17,4.88,mulch,true);
         for(const shift of [-1.62,0,1.53]){
@@ -404,9 +467,14 @@ export function createRoadsideDevelopment(scene: Scene, palette: Palette) {
         let color=material.albedoColor??Color3.White();
         if(roofMaterials.includes(material))color=Color3.FromHexString(material===greyRoof?'#7d8585':material===paleRoof?'#b99578':'#b8825c').toLinearSpace();
         else if(material===palette.grass)color=Color3.FromHexString('#71824f').toLinearSpace();
+        else if(material===panel)color=Color3.FromHexString('#626e6f').toLinearSpace();
         else if(material===palette.glass||material===shopGlass)color=Color3.FromHexString('#66828b').toLinearSpace();
         else if(data.material===signMaterial)color=Color3.FromHexString('#3d655a').toLinearSpace();
-        for(let i=0;i<data.positions.length;i+=3)distant.colors.push(color.r,color.g,color.b,1);
+        const garageColor=Color3.FromHexString('#bcb8ac').toLinearSpace();
+        for(let i=0;i<data.positions.length;i+=3){
+          const c=material===panel&&data.uvs[i/3*2+1]<.5?garageColor:color;
+          distant.colors.push(c.r,c.g,c.b,1);
+        }
       }
     }
     if(distant.indices.length){
@@ -416,7 +484,7 @@ export function createRoadsideDevelopment(scene: Scene, palette: Palette) {
       mesh.addLODLevel(360,null);mesh.freezeWorldMatrix();mesh.setEnabled(false);record.farMesh=mesh;record.proxyTriangles=distant.indices.length/3;
     }
     record.parked=parkedCars.length;records.add(record);parent.onDisposeObservable.addOnce(()=>records.delete(record));
-    return { obstacles, parkedCars, plants };
+    return { obstacles, parkedCars, plants, gardenBeds };
   }
   return { buildChunk, buildLots(parent:TransformNode,sites:Site[]){return buildChunk(parent,-100,-1,sites);},exteriorMaterials:{wall:walls[0],roof:roofMaterial},
     update(player:{x:number;z:number}){

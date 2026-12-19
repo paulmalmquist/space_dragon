@@ -1,3 +1,4 @@
+import { drivewayLine, exitLineIndex } from './driveway.ts';
 import { NEIGHBORHOOD_ROUTE, ROUTE, lanePoseAt, pointAtDistance, recommendedSpeedAt, routeLabelAt } from './route.ts';
 import type { RouteSample } from './route.ts';
 import type { DriveState } from './simulation.ts';
@@ -114,9 +115,9 @@ export function createInset(canvas: HTMLCanvasElement, land: InsetLand) {
   }
   function fill(p: Path2D, color: string) { ctx.fillStyle = color; ctx.fill(p); }
   let last = '', revision = 0;
-  return (state: DriveState, elapsed: number) => {
+  return (state: DriveState, elapsed: number, departing=false) => {
     const scale = insetScale(state.routeS,state.speed);
-    const key = [state.x.toFixed(2),state.z.toFixed(2),state.yaw.toFixed(3),scale.toFixed(2),state.routeS.toFixed(2),Math.floor(elapsed)].join('/');
+    const key = [departing,state.x.toFixed(2),state.z.toFixed(2),state.yaw.toFixed(3),scale.toFixed(2),state.routeS.toFixed(2),Math.floor(elapsed)].join('/');
     if (last === key) return revision;
     last = key;
     ctx.setTransform(canvas.width / 208,0,0,canvas.height / 140,0,0);
@@ -132,11 +133,15 @@ export function createInset(canvas: HTMLCanvasElement, land: InsetLand) {
     stroke(road,'#132e35',13/scale);
     stroke(road,'#708587',11/scale);
     const ahead: RouteSample[] = [];
+    if(departing){
+      const start=exitLineIndex(state);
+      for (const pt of drivewayLine.slice(start)) ahead.push({...pointAtDistance(18.9),...pt});
+    }
     // End at home instead of drawing the outward and return routes on
     // top of one another in the cul-de-sac.
     const end = Math.min(state.routeS + 195/scale, ROUTE.length);
     const step = Math.max(2.5, 2.5/scale);
-    for (let s=state.routeS; s<end; s+=step) ahead.push(pointAtDistance(s));
+    for (let s=departing?19:state.routeS; s<end; s+=step) ahead.push(pointAtDistance(s));
     ahead.push(pointAtDistance(end));
     const line = path(ahead);
     stroke(line,'#243c41',7/scale);

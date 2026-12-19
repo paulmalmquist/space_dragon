@@ -448,6 +448,22 @@ December 18, 2026 · Paul · SD-106
 
 **CONFIRMED · in-progress.** Use the owner-supplied house reference. Continue the first component trip. The script, furniture and staging choices remain proposals. The private appraisal stays outside the repository. [Model and mission](../docs/reports/2026-12-18-space-blocks.md) · [Ledger](../docs/project/IDEA_LEDGER.md).
 
+### Walk from home
+
+December 18, 2026 · Paul · SD-108
+
+> Ok go ahead and work on all five in parallel. Take as long as you need. I really want to get to the point where I can walk out of my house, get in the van and drive through a neighborhood that feels real.
+
+**CONFIRMED · in-progress.** [Start in the hall](../docs/reports/2026-12-18-drive-from-home.md). Evaluate continuity, character movement, surroundings, street activity and performance together. Keep the actual driving check separate from campaign approval.
+
+### Home Depot garden center
+
+December 18, 2026 · Paul · SD-109
+
+> I uploaded a video to the Google Drive root. Please file it with other space dragon assets but use it as reference for Home Depot, a place where we can find a piece of the dragon.
+
+**CONFIRMED · in-progress.** [Location and recovery](../docs/decisions/2026-12-18-drive-from-home.md) are confirmed. [NR-10](../docs/world/REFERENCE_LOG.md#nr-10--garden-center-walkthrough) records the visual reference. The exact shelf and the component design are proposed.
+
 ### Driving after the house
 
 December 18, 2026 · Paul · SD-107

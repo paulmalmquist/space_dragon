@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 
 namespace SpaceDragon.TownDrive
 {
@@ -38,7 +39,7 @@ namespace SpaceDragon.TownDrive
             { var completed = next.Clone(); completed.checkpointId = "home"; completed.completed = true; return completed; }
             return next;
         }
-        public DriveState Step(DriveState state, DriveInput input, DriveConfig config = null, DriveObstacle[] obstacles = null)
+        public DriveState Step(DriveState state, DriveInput input, DriveConfig config = null, IReadOnlyList<DriveObstacle> obstacles = null)
         {
             if (input.paused) return state;
             if (!DriveMath.Finite(state.x) || !DriveMath.Finite(state.z) || !DriveMath.Finite(state.yaw) || !DriveMath.Finite(state.speed)) return Reset(state);
@@ -80,8 +81,9 @@ namespace SpaceDragon.TownDrive
             double medianLimit = nextSection.medianWidth / 2 + .85;
             if (nextSection.medianWidth > 0 && !intersection && Math.Abs(nearest.signedOffset) < medianLimit)
             { double side = road.signedOffset < 0 ? -1 : 1; x = nearest.x + Math.Cos(nearest.yaw) * medianLimit * side; z = nearest.z - Math.Sin(nearest.yaw) * medianLimit * side; bonked = true; }
-            if (obstacles != null) foreach (var obstacle in obstacles)
+            if (obstacles != null) for (int i = 0; i < obstacles.Count; i++)
             {
+                var obstacle = obstacles[i];
                 double dx = x - obstacle.x, dz = z - obstacle.z, length = DriveMath.Hypot(dx, dz), radius = obstacle.radius + 1;
                 if (length >= radius) continue;
                 x = obstacle.x + (length > .001 ? dx / length : 1) * radius; z = obstacle.z + (length > .001 ? dz / length : 0) * radius; bonked = true;

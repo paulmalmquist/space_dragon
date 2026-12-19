@@ -13,26 +13,58 @@ namespace SpaceDragon.TownDrive.Runtime
         public DriveState State {get;private set;}
         public DriveState Previous {get;private set;}
         public bool Paused {get;private set;}
+        public DriveDeparture Departure { get; private set; }
+        public bool AtHome => State.checkpointId == "home" && Departure == null && Math.Abs(State.speed) < .15 &&
+            Math.Abs(State.x - Data.route.spawn.x) < 5 && Math.Abs(State.z - Data.route.spawn.z) < 5;
+        public bool WalkFromHome()
+        {
+            if (!AtHome) return false;
+            Departure = new DriveDeparture(Simulation.Route);
+            State = Departure.Park(State);
+            SetPaused(false);
+            return true;
+        }
+        public bool Interact() => !Paused && Departure != null && Departure.Use();
         public int TickCount {get;private set;}
         public double Accumulator {get;private set;}
         public double DroppedSeconds {get;private set;}
         public event Action<DriveState> CheckpointChanged;
-        private readonly DriveObstacle[] statics;
-        private readonly List<DriveObstacle> obstacles = new List<DriveObstacle>(512);
+        private readonly int staticCount;
+        private readonly List<DriveObstacle> obstacles;
         public TownDriveSession(TownDriveData data, DriveState initial=null, DriveObstacle[] sceneObstacles=null)
         {
             Data=data;Simulation=new DriveSimulation(new DriveRoute(data.route));State=initial??Simulation.CreateState();Previous=State.Clone();
             Traffic=new DriveTraffic(Simulation.Route,64,State.elapsedSeconds);Pedestrians=new DrivePedestrians(Simulation.Route);
-            var all=new List<DriveObstacle>(data.closureObstacles??Array.Empty<DriveObstacle>());if(sceneObstacles!=null)all.AddRange(sceneObstacles);statics=all.ToArray();
+            var closures=data.closureObstacles??Array.Empty<DriveObstacle>();
+            staticCount=closures.Length+(sceneObstacles?.Length??0);
+            obstacles=new List<DriveObstacle>(staticCount+Traffic.Vehicles.Length*3);
+            obstacles.AddRange(closures);
+            if(sceneObstacles!=null)obstacles.AddRange(sceneObstacles);
         }
         public void SetPaused(bool paused)
         {
             Paused=paused;Snap();
         }
         public void Snap(){Previous=State.Clone();Accumulator=0;}
-        public void Reset(){State=Simulation.Reset(State);Snap();}
+        public void Reset()
+        {
+            if (Departure != null)
+            {
+                Departure = new DriveDeparture(Simulation.Route);
+                State = Departure.Park(State);
+            }
+            else State = Simulation.Reset(State);
+            Snap();
+        }
+        public void QuickDrive()
+        {
+            if (Departure == null) return;
+            Departure = null;
+            Reset();
+            SetPaused(false);
+        }
         public void SetAssist(bool assist){State=State.Clone();State.assist=assist;CheckpointChanged?.Invoke(State);}
-        public void FreshStart(){State=Simulation.CreateState(State.assist);Traffic=new DriveTraffic(Simulation.Route);Snap();CheckpointChanged?.Invoke(State);}
+        public void FreshStart(){Departure=null;State=Simulation.CreateState(State.assist);Traffic=new DriveTraffic(Simulation.Route);Snap();CheckpointChanged?.Invoke(State);}
         public int Advance(double frameSeconds,DriveInput input)
         {
             if(Paused||input.paused)return 0;
@@ -40,8 +72,21 @@ namespace SpaceDragon.TownDrive.Runtime
             double elapsed=Math.Min(.1,frameSeconds);DroppedSeconds+=Math.Max(0,frameSeconds-elapsed);Accumulator+=elapsed;int ticks=0;
             while(Accumulator+1e-12>=DriveSimulation.StepSeconds)
             {
-                Previous=State;Traffic.AdvanceTo(State);obstacles.Clear();obstacles.AddRange(statics);Traffic.AppendCollisionProxies(obstacles,State.x,State.z);
-                State=Simulation.Step(State,input,Data.config,obstacles.ToArray());Traffic.AdvanceTo(State);TickCount++;ticks++;Accumulator=Math.Max(0,Accumulator-DriveSimulation.StepSeconds);
+                Previous = State;
+                Traffic.AdvanceTo(State);
+                if (Departure != null)
+                {
+                    State = Departure.Step(State, input);
+                    if (Departure.Phase == DeparturePhase.Street) Departure = null;
+                }
+                else
+                {
+                    // Keep the imported scene in place. Refresh only moving bodies.
+                    obstacles.RemoveRange(staticCount,obstacles.Count-staticCount);
+                    Traffic.AppendCollisionProxies(obstacles,State.x,State.z);
+                    State=Simulation.Step(State,input,Data.config,obstacles);
+                }
+                Traffic.AdvanceTo(State);TickCount++;ticks++;Accumulator=Math.Max(0,Accumulator-DriveSimulation.StepSeconds);
                 if(State.checkpointId!=Previous.checkpointId||State.completed!=Previous.completed||State.visited.Length!=Previous.visited.Length)CheckpointChanged?.Invoke(State);
             }
             return ticks;

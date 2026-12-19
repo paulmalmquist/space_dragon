@@ -12,7 +12,9 @@
 | --- | --- | --- |
 | Can a child follow the signal and get home? | **First Contact** desktop HTML or browser root | [Story through Assembly](docs/reports/2026-12-18-space-blocks.md), one restored note and a saved installation. |
 | Does the house feel familiar? | **Explore home** for both floors, **House tour** for the 15 close-ups, **Walk around** for practice | Confirm the measured footprint before revising the older practice geometry. |
-| Can I see where to turn? | [**Town Drive**](docs/reports/2026-12-18-town-drive.md) or the standalone Town-Drive.html | Start at home, compare chase and cabin, check the collector and gate, then reload a stop. Drive saves are separate. |
+| Can I walk from inside to the driver's seat? | [**Town Drive → Walk from home**](docs/reports/2026-12-18-drive-from-home.md) in the browser or Drive-From-Home.html | Check the front door, porch, back bumper, seat, standstill and first right. Start over from Pause. |
+| Can I find the piece at Home Depot? | **Town Drive → Home Depot** or stop near Jog and Lantana and press F | Follow the signal to the yellow bags. Check recovery, Esc, return to the same van, reload and replay. The find has a separate local marker. |
+| Can I see where to turn? | [**Town Drive**](docs/reports/2026-12-18-town-drive.md) or **Quick drive** in the current standalone build | Start at home, compare chase and cabin, check the collector and gate, then reload a stop. Drive saves are separate. |
 | How does this feel on the family PC? | **First Contact for Windows** regenerated from the review revision | Native camera, lighting, controls, sound and performance. A reference compile cannot answer this. |
 | Is an individual mechanic working? | **Walk around**, **Arena**, **Town Drive** or **Dogfight** | A practice result. It does not unlock story rewards. |
 | How does the new city movement feel? | [**Relay Run · draft 38**](https://github.com/paulmalmquist/space_dragon/pull/38) | A separate experiment. Keep its branch, saves and evidence distinct. |
@@ -190,6 +192,8 @@ Use [the existing Unity project](unity/SpaceDragon/README.md) at 6000.6.7f1. Run
 - Keep the private family gallery, source media and recorded route material local. The standalone [sound preview](tools/audio-preview.html) and generated galleries describe the files they were built from.
 
 ## Review log
+
+**December 18 · SD-108 and SD-109.** Use a single Town Drive build for departure, Quick drive and the garden visit. The offline builder keeps its usual internal filename. The review copy is Drive-From-Home.html. The older Town-Drive.html handoff predates the hall and garden. Rebuild from this revision before comparing. Reload the same local file to check persistence. Separate local file paths may use different browser storage. Unity TownDrive has a departure implementation awaiting Editor review. The garden visit is browser-only.
 
 | Date | Build | Evidence | Still open |
 | --- | --- | --- | --- |

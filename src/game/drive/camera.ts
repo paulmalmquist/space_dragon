@@ -1,3 +1,4 @@
+import type { DepartureFrame } from './departure';
 import { FreeCamera } from '@babylonjs/core/Cameras/freeCamera';
 import { ArcRotateCamera } from '@babylonjs/core/Cameras/arcRotateCamera';
 import { Vector3 } from '@babylonjs/core/Maths/math';
@@ -58,6 +59,7 @@ export function createDriveCamera(scene: Scene, canvas: HTMLCanvasElement, reduc
   scene.activeCamera = follow;
   function setMode(next: DriveCameraMode) {
     mode = next;
+    follow.minZ = .08;
     chase = undefined;
     stopLooking(); lookYaw = 0; lookPitch = 0;
     orbit.detachControl();
@@ -96,6 +98,12 @@ export function createDriveCamera(scene: Scene, canvas: HTMLCanvasElement, reduc
     setMode,
     cycle() { setMode(mode === 'chase' ? 'dashboard' : mode === 'dashboard' ? 'orbit' : 'chase'); return mode; },
     update,
+    onFoot(eye:DepartureFrame) {
+      follow.position.set(eye.x,eye.y,eye.z);
+      follow.rotation.set(eye.pitch-lookPitch,eye.yaw+lookYaw,0);
+      follow.fov=eye.fov;
+      follow.minZ=.04;
+    },
     snap(pose: DriveCameraPose) { update(pose, 0, true); },
     dispose() {
       stopLooking(); canvas.removeEventListener('pointerdown', pointerDown); canvas.removeEventListener('pointermove', pointerMove);

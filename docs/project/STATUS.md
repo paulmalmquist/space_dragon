@@ -1,5 +1,7 @@
 # Current project state
 
+**SD-108 and SD-109 · December 18, 2026.** [Walk from home](../reports/2026-12-18-drive-from-home.md) connects the furnished hall, porch, driver door and first neighborhood turn in Town Drive. The browser lab also offers a Home Depot garden visit and a recoverable piece. The aisle and last few steps to the van are guided. The store visit uses a scene change. The family campaign remains separate. Native departure source awaits an Editor run.
+
 **SD-106 and SD-107 · December 18, 2026.** [Explore home and Space Blocks](../reports/2026-12-18-space-blocks.md) add both floors, a preschool recovery and the first installed part. [Town Drive](../reports/2026-12-18-town-drive.md) follows with a wet-road pass and corner guidance. Use the browser for play review. Check Unity rendering separately. The practice walk retains earlier room coordinates.
 
 **SD-105 · December 18, 2026.** [First Contact](../reports/2026-12-18-launch-and-street.md) now shows the launch, signal and backyard impact. The title has 15 home views. Walk around connects the kitchen, entry, garage and street. Dad paces his approach to the pod and waits when Luke takes a detour. The Windows player and [house approval](../../ASSET_CHECKLIST.md) remain open.

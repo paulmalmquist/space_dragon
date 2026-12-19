@@ -12,13 +12,15 @@
 | Review environments · team | [Clean up and sync the review builds](REVIEW_ENVIRONMENTS.md#cleanup-and-sync-checklist) before comparing them. See the [complete proposed menu](REVIEW_ENVIRONMENTS.md#proposed-review-menu). | One current launch path per build, each showing its revision, scene, save scope and last verification. Preserve rollback copies. |
 | Playability · team | [Play the opening minute](docs/reports/2026-12-18-first-contact.md). Regenerate First Contact on Windows. Compare Luke’s movement with the [Relay Run draft](https://github.com/paulmalmquist/space_dragon/pull/38). | One uncut controller recording, performance measurements and the first three things that broke the illusion. |
 | Campaign · team | [Bring Assembly home](docs/reports/2026-12-18-space-blocks.md). Resume after the first note. Build the second trip with Luke and Maria. | Two distinct parts restored once each in the same save. |
-| Environment · team | Walk the two floors in **Explore home**. [Drive](docs/reports/2026-12-18-town-drive.md) from the court through the gate in chase and cabin views. | Mark the first wrong turn or obscured view against [H01–H10 and N01–N06](ASSET_CHECKLIST.md). |
+| Environment · team | [Walk from home](docs/reports/2026-12-18-drive-from-home.md), drive through the neighborhood, then follow the Home Depot signal from the flowers to the covered aisle. | Mark the first break in continuity against [H09, N01, N06 and N09](ASSET_CHECKLIST.md). Compare camera height, tire contact, door timing and pedestrian motion. |
 
 **Current evidence.** The browser First Contact sequence reaches the town map. Relay Run has a separate practice save. Its [browser and simulation checks](https://github.com/paulmalmquist/space_dragon/actions/runs/50209442446) and [simulated controller checks](https://github.com/paulmalmquist/space_dragon/actions/runs/50209442442) passed on [the draft revision](https://github.com/paulmalmquist/space_dragon/commit/4062f1690f6ea0dc6d8dca3435c58fc31f4fc6b4). The connected campaign, Relay Run’s native player and physical controller feel still need evidence.
 
 ## While Paul writes
 
-**SD-106 and SD-107 · Home and Town Drive.** The first component trip now uses the house plan. Review the furnished cutaway independently of the older room close-ups. Next, get the front approach, curb and first two turns to feel like a single neighborhood. Driving is still a separate lab.
+**SD-108 and SD-109 · From the hall to a dragon piece.** In Town Drive choose **Walk from home**. Open the front door, board the van, then stop at the sign and enter the neighborhood. Choose **Home Depot** to test the new search directly. Both are practice reviews. [What the browser and Unity versions support](docs/reports/2026-12-18-drive-from-home.md).
+
+**SD-106 and SD-107 · Home and Town Drive.** The first component trip uses the house plan. Compare the furnished cutaway to the driving hall before replacing either. The [opening and Assembly](docs/reports/2026-12-18-space-blocks.md) keep their own campaign save.
 
 **[SD-105 · Launch night and the front walk](docs/reports/2026-12-18-launch-and-street.md).** Watch the computer, then let the pod land or take control early. Hold **W** to go out with Dad. In **Walk around**, go through the opening by the TV, cross the kitchen, turn through the hall into the garage, walk around the parked car and return through the front door. Repeat the loop in reverse. Keep the eight checks for this build separate from the numbered production priorities below.
 
@@ -85,6 +87,9 @@ Use the [existing Unity project and native Windows player](docs/decisions/2026-1
 - [ ] Keep the next landing visible through doorways, beneath rails and at walls. Test manual look and reduced motion. Aim for ten clean runs per input and four of five new players finding the first anchor without an arrow. [Traversal reference](docs/decisions/2026-11-15-hero-traversal-polish.md)
 
 ### 5. Environment
+
+- [ ] **Departure · SD-108.** Check all five areas on one route. Walk from the hall, watch the van come into view, check the driver door and listen to the cabin, look for movement along the curb, and measure frame times at the worst corner on the family PC. Review both turn assistance and manual steering. Resolve parking and exiting the van before making this a campaign requirement.
+- [ ] **Garden center · SD-109.** Compare [NR-10](docs/world/REFERENCE_LOG.md#nr-10--garden-center-walkthrough) with the player's view. Check whether the signal and shelves lead a new player to the low bay. Then connect the parking aisle and return walk, choose the component with Paul and test bringing it back to the dragon once across save and reload.
 
 - [ ] **Every scene · SD-107.** Run the [immersion review](REVIEW_ENVIRONMENTS.md#what-breaks-the-illusion) on the actual player path, in both directions. Fix the first impossible thing a player sees or hears. Add one specific sign of everyday life, then check it while moving. Record what changed and any remaining break in the [scene log](docs/reports/2026-12-18-town-drive.md).
 
