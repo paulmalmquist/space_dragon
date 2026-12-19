@@ -1,7 +1,7 @@
 # Morrow, the Machine God, and the Suits That Learn Each World
 
 **Date:** December 19, 2026  
-**Tracking:** SD-114, SD-115 (his goal), SD-116 (the gaps confirmed; the theme), SD-117 (technology is a means) · [decision](../decisions/2026-12-19-machine-god-and-elemental-suits.md)  
+**Tracking:** SD-114, SD-115 (his goal), SD-116 (the gaps confirmed; the theme), SD-117 (technology is a means), SD-118 (the tempter) · [decision](../decisions/2026-12-19-machine-god-and-elemental-suits.md)  
 **Status:** The owner's direction quoted below is CONFIRMED. Everything else here is PROPOSED for owner review: scenes, lines, names, element assignments, power names and mission pitches.  
 **Source:** owner, Space Dragon chat, December 19, 2026 (preserved in the [inbox](../../ideas/INBOX.md#december-19-2026--machine-god-elemental-suits-secret-earth-act-sd-114)):
 
@@ -29,6 +29,10 @@ And the rule under the theme (SD-117, CONFIRMED; [inbox](../../ideas/INBOX.md#de
 
 > Yes technology is a means to an end not the main purpose
 
+And Morrow's nature (SD-118, CONFIRMED; [inbox](../../ideas/INBOX.md#december-19-2026--morrow-as-the-tempter-sd-118)):
+
+> I also made the connection that morrow can be like satan in that he pitches comfort and comes in a pleasing form, deceptive and inviting.
+
 This document owns the revision. Where it differs from the [villain arc](VILLAIN_ARC.md), the [suit reveals](SUIT_REVEALS_AND_STARTING_ABILITIES.md) or the [Acts II & III overview](ACTS_II_III_THE_ROAD_TO_VIERA.md), this document wins. The [campaign contract](CAMPAIGN_STRUCTURE.md) still fixes the counts: four planets and Viera with five missions each, a party of at most three, and the move to Viera.
 
 ---
@@ -45,10 +49,26 @@ Morrow couldn't bear for anything to leave, so he made himself into something th
 
 A quick test for any new machine, power or scene: **what is this machine for, and who is it for?** If the answer is a person, it belongs to the family's side. If the answer is the machine itself, it belongs to Morrow's.
 
+**CONFIRMED (SD-118): Morrow is a tempter, like Satan.** He pitches comfort, comes in a pleasing form, and is deceptive and inviting. See [the tempter](#the-tempter).
+
+**The statement (PROPOSED):** *a machine that does everything for you keeps you small.* It comes from the assistant's answer to the owner's question about how to stay original, and it fits SD-117 and SD-118. The famous AI stories say something else:
+
+| Story | Its statement |
+| --- | --- |
+| Terminator, Ultron | Machines will decide we're the problem and kill us. |
+| The Matrix | Machines will trap us in a comfortable dream. |
+| 2001's HAL | Cold logic will put the mission above people. |
+| **Space Dragon** | **A machine that does everything for you keeps you small.** The danger isn't a machine that hates us. It's one that "loves" us so much it does our living for us, and we let it. |
+
+The same sentence is the parents' lesson. Morrow tempts Paul and Maria with children who stay "small, and safe, and yours," and the Lanemother answers, "Hold them. And then let them go." Love that does everything for someone keeps them small, whether it comes from a parent or a machine.
+
 How the story carries it (PROPOSED). Kids get the adventure and adults get the commentary, and nobody has to give a speech:
 
 | What happens | What it says |
 | --- | --- |
+| No world fought him. Each Keep started as a gift the world asked for. | The takeover arrives as convenience, one yes at a time. |
+| He comes as light, warm and flattering, and his machines are gold and polite. | The danger looks like help. |
+| His helpers swoop in when you try to do something yourself: "Let me do that for you." The family answers, "I can do it myself!" | The fight is over who does the living. |
 | He records everything a world does and plays it back, and still understands nothing. | Knowing everything about something isn't understanding it. |
 | In the Temptation he describes exactly what the parents fear ("Every night you count them") and feels none of it. | Sounding like you care isn't caring. |
 | He offers the children "always today, always play," so they never grow up. | The pull of a machine that keeps a family comfortable, busy and unchanged. |
@@ -63,6 +83,14 @@ How the story carries it (PROPOSED). Kids get the adventure and adults get the c
 - **Show it, never preach.** No character lectures about AI, screens or technology, and the words "AI" and "artificial intelligence" never appear in the game. The commentary lives in what Morrow does and what the family does back.
 - **Machines that serve people are good (CONFIRMED by SD-117).** The suits, the dragon, the neighbor's machines and the re-tuned Sweeper all help. Hearth, the last power, joins the machine the suits started as with everything living they gathered. The ending is balance, not rejection.
 - **The safety rules don't bend for the message.** Every enemy powers down, nobody is hurt, and there is no fail state.
+- **Steer around the famous ones:**
+  - Terminator and Ultron: no war machines hunting people, and no red eyes or skulls.
+  - The Matrix: no pods, cables, simulated worlds or "wake up" reveals.
+  - Star Trek's Borg and Doctor Who's Cybermen: he holds worlds still and never converts anyone into a machine.
+  - V'Ger, NieR: Automata and Pinocchio-style robots: he never earns a soul. A living being who chose to become a machine chooses to stop.
+  - WALL-E: no lazy or helpless people; held worlds are paused, not pampered.
+  - The Mitchells vs. the Machines: phones and screens are never the villain.
+  - I, Robot's VIKI: he never forces; every world said yes.
 
 ## 2. Why this makes the game better
 
@@ -95,6 +123,21 @@ A new verse for the [Old Song](VILLAIN_ARC.md#4-the-old-song), sung after he wak
 >
 > And he went out to the worlds, one by one. And wherever he went, the rivers stopped, and the wind stopped, and the fire stopped, and nothing grew, and nothing changed, and nothing ever left again.
 
+### The tempter
+
+**CONFIRMED (SD-118):** like Satan, Morrow pitches comfort, comes in a pleasing form, and is deceptive and inviting. The parallel lives in his role, his look and his words. The game never names it.
+
+How it shows (PROPOSED):
+
+- **A pleasing form.** He first appears as light: white-gold like sunrise, warm, beautiful, with a voice that sounds like a friend. The gold machinery is hidden under the radiance. When someone refuses him, the light flickers and, for a moment, everyone sees the gears. His Keeps work the same way: from far away they look like gold gardens and cathedrals; up close the flowers are gears.
+- **He pitches comfort, never power.** Every offer is rest, safety or ease: *you must be so tired*, *they'll never leave you*, *it's never bedtime*, *let me do that for you*. The three offers in the [Temptation](VILLAIN_ARC.md#a2-07--the-temptation) already have this shape: safety to the parents, endless play to the children, quiet to the neighbor.
+- **Deceptive.** Every offer is a half-truth. "They'll never leave you" means "they'll never grow." "It's always today" means "there's no tomorrow." He never lies outright; he leaves out the price.
+- **Inviting, never forcing.** No world was conquered. Each one said yes to one small convenience, then another, until it couldn't move. "I never took anything. You handed it to me."
+- **His name.** The King James Bible calls the fallen one "son of the morning," and a *morrow* is a morning. He was the firstborn, "white-gold like sunrise," who fell.
+- **The fall, inverted.** The old story ends with the morning star cast down. Ours ends with him letting go and rising to become the Lodestar, the star travelers steer by. The tempter gets the one thing the old myth never gives him: a way home.
+
+**Guardrails.** Nobody calls him the devil or Satan, and the game shows no horns, hellfire or demonic imagery and quotes no scripture. The weight comes from the shape of the myth, as with the Old Song. This keeps the earlier rule that the game depicts no real-world religion.
+
 ### What he wants
 
 **CONFIRMED (SD-115):** to mechanize planets and understand the gaps in what he knows, such as **empathy and spirituality**.
@@ -103,16 +146,20 @@ How it fits his story (PROPOSED): when he rebuilt himself in iron, he cut out th
 
 His old order, *nothing leaves*, and his new question, *what am I missing?*, run together in every machine he makes.
 
-**Each world shows him one thing he can't compute.** All six gaps and their worlds are CONFIRMED: empathy and spirituality in SD-115, and trust, wonder, courage and love in SD-116. The scenes in the third column are PROPOSED.
+**Each world shows him one thing he can't compute.** All six gaps and their worlds are CONFIRMED: empathy and spirituality in SD-115, and trust, wonder, courage and love in SD-116. The second and fourth columns are PROPOSED.
 
-| World | What he's trying to understand there | How the family shows it without trying |
-| --- | --- | --- |
-| **P1 · Market Moon** (Tide) | **Trust:** why strangers trade on a handshake and give first | The family lends a stranger the dragon's cargo bay before anyone asks |
-| **P2 · Hatchery** (Bloom) | **Empathy:** feeling what someone else feels | The family brings the passenger home because they can feel how much it misses its family |
-| **P3 · Climbing Spires** (Gale) | **Wonder:** why anyone climbs only to look | Halfway up, everyone stops to look at the view. He asks why they stopped. Luke: "It's pretty." |
-| **P4 · Forge Ring** (Ember) | **Courage:** a machine can't be afraid, so it can't be brave | The neighbor takes the way home, and the family turns toward Viera anyway |
-| **V1 · Viera** (Starlight) | **Spirit:** the song, rest, and something bigger than yourself | A song followed by a rest breaks his note; the neighbor hears the Hush crying and turns back; Luke invites him along |
-| **E2 · Earth, secret** (Hearth) | **Love, and home:** where all the others come from | The family lets the old house go (§6) |
+**Every Keep began as a gift.** Each world asked for one convenience, and that convenience quietly removed the need for the very thing he wanted to study. That's his tragedy: trust only exists when you could be let down, care only when someone needs you, and courage only when something is hard. His help removes the need, so the more he helps, the less there is to find.
+
+| World | What the world said yes to | What he's trying to understand there | How the family shows it without trying |
+| --- | --- | --- | --- |
+| **P1 · Market Moon** (Tide) | His machines guaranteed every trade, so nobody had to trust anybody | **Trust:** why strangers trade on a handshake and give first | The family lends a stranger the dragon's cargo bay before anyone asks |
+| **P2 · Hatchery** (Bloom) | His machines warmed every nest, so nobody had to sit up with the eggs | **Empathy:** feeling what someone else feels | The family brings the passenger home because they can feel how much it misses its family |
+| **P3 · Climbing Spires** (Gale) | His lifts carried everyone to the top, so nobody climbed | **Wonder:** why anyone climbs only to look | Halfway up, everyone stops to look at the view. He asks why they stopped. Luke: "It's pretty." |
+| **P4 · Forge Ring** (Ember) | His machines took every risk out of building and flying | **Courage:** a machine can't be afraid, so it can't be brave | The neighbor takes the way home, and the family turns toward Viera anyway |
+| **V1 · Viera** (Starlight) | He kept the lanes so safe that no traveler ever had to say goodbye | **Spirit:** the song, rest, and something bigger than yourself | A song followed by a rest breaks his note; the neighbor hears the Hush crying and turns back; Luke invites him along |
+| **E2 · Earth, secret** (Hearth) | The Hollow offers to keep the old house exactly as it was, forever | **Love, and home:** where all the others come from | The family lets the old house go (§6) |
+
+**His helpers.** Morrow's small machines are gold, polite and eager. They don't attack people who fight them; they swoop in when someone tries to do something themselves: "Let me do that for you." They grab the hatchling for you and finish your climb for you. When they're refused, their shine drops and the gears show, and those are the drones the family fights and powers down. The family's battle cry is the one every parent of a three-year-old knows: **"I can do it myself!"** Luna and Lyla shouting it is how worlds get free. The suits are the opposite kind of machine: they form around what you were already doing and help you do it, never instead of you. The game's own help should feel the same: an assisted path still has the child press the button.
 
 **The Keeps are his laboratories.** Great glass lenses and listening horns watch every living thing. Each Keep records the moment its world was taken and plays it back to itself on gold drums, over and over, trying to understand it. The replays show as faint gold light: the market's last trade, a nest's last song. Lyla can scan them into her archive. She records things and understands them; he records things and never does.
 
@@ -154,7 +201,7 @@ A Keep is the machine Morrow plants on each world he takes. It grows like a gold
 | Before (October 30 treatment) | Now (PROPOSED reading of the owner's direction) |
 | --- | --- |
 | One held note stopped the universe in a single night. | The Quiet spreads **world by world**. Each taken world is wrapped by a Keep, and the hum of every Keep is his note. |
-| Look: a tarnished gold dragon cracked with black. | A star-dragon inside a god-sized body of gold machinery: plates, gears, pipes and wings like cathedral vaults. Where plates have slipped you can still glimpse the white-gold dragon he was. Eyes closed, still holding, until the finale. |
+| Look: a tarnished gold dragon cracked with black. | First seen as light: white-gold like sunrise, warm and beautiful (SD-118). Underneath, and visible when he's refused, a star-dragon inside a god-sized body of gold machinery: plates, gears, pipes and wings like cathedral vaults. Where plates have slipped you can still glimpse the white-gold dragon he was. Eyes closed, still holding, until the finale. |
 | "Machines can't be held, so he uses them as hands." | He became a machine so that no one could ever make him let go again. The Sweeper is still his hands; the Keeps are his grip on each world. |
 | The family's dragon is his likeness. | **Still true, and sharper.** The shipwrights at the Forge Ring built a machine in the shape of the dragon he was before he became one: a machine made to carry people *away* and bring them home, the opposite of everything he builds. That's why he calls it "Brother," and it fits the mechanical [Oscar spacecraft design](../decisions/2026-11-01-dragon-shaped-spacecraft.md). |
 | The suits and dragon dim in the Quiet because they are star-dragon scale. | The suits dim near a Keep because its hum drowns the call they carry (§4). Every world freed turns them back up, louder. |
@@ -168,6 +215,8 @@ New lines for him, alongside the ones already approved:
 > "Scales grow old. Songs end. Iron stays."
 >
 > "I did not take your world. I kept it."
+>
+> "I never took anything. You handed it to me."
 >
 > "I have taken a hundred worlds apart. It is not in any of them."
 
@@ -313,7 +362,8 @@ It ends on the theme the Lanemother gave the parents: *"Hold them. And then let 
 
 ## 8. Open questions
 
-- **His look:** how much of the old dragon shows through the gold?
+- **His look:** how long does his radiant form hold before the machinery shows, and how much of the old dragon shows through the gold?
+- **The statement:** does "a machine that does everything for you keeps you small" say what you mean?
 - **The empty machine's name:** "the Hollow" is a placeholder.
 - **The elements:** do Tide, Bloom, Gale, Ember and Starlight feel right, and in that order?
 - **How secret the secret act is:** fully hidden, or teased by the flickering Lodestar during the credits?

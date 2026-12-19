@@ -121,6 +121,21 @@ Receipt: **SD-100** · CONFIRMED musical direction. The [decision](../docs/decis
 
 ## Captured and connected
 
+### December 19, 2026 — Morrow as the tempter (SD-118)
+
+Source: owner, Space Dragon chat, after asking how to keep the AI commentary original ("How can we say something that isn’t going to border on ultron, terminator, the matrix etc. can we carve out a unique statement on the matter that resonates but someone stays original"):
+
+> I also made the connection that morrow can be like satan in that he pitches comfort and comes in a pleasing form, deceptive and inviting.
+
+**SD-118 · CONFIRMED; how it shows PROPOSED · planned.** [Decision update](../docs/decisions/2026-12-19-machine-god-and-elemental-suits.md#update--morrow-as-the-tempter-sd-118) and [treatment](../docs/story/MACHINE_GOD_AND_ELEMENTAL_SUITS.md#the-tempter). Proposed:
+
+- a radiant first form whose machinery shows when he's refused;
+- comfort pitches built on half-truths;
+- worlds that said yes to one convenience at a time;
+- his name echoing "son of the morning," and the fall inverted into the Lodestar.
+
+The same entry carries the assistant's PROPOSED statement from the originality answer, "a machine that does everything for you keeps you small," along with the "Let me do that for you" helpers, the "I can do it myself!" battle cry and a near-miss list. Guardrails: never named, no demonic imagery, no scripture in the game. Routed into the villain arc, vision, ledger, order of operations and status. Next: the owner's reaction to the statement and the radiant first form.
+
 ### December 19, 2026 — Technology is a means to an end (SD-117)
 
 Source: owner, Space Dragon chat, replying to the theme guardrail that machines serving people stay good.

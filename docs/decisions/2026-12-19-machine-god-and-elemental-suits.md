@@ -94,6 +94,31 @@ OPEN: his final look; the empty machine's name; the element choices and order; h
 
 **PROPOSED** design test, in the [treatment](../story/MACHINE_GOD_AND_ELEMENTAL_SUITS.md#what-its-about): for any new machine, power or scene, ask what it is for and who it is for. If the answer is a person, it belongs to the family's side; if the answer is the machine itself, it belongs to Morrow's.
 
+## Update — Morrow as the tempter (SD-118)
+
+**Owner, same chat, December 19, after asking how to keep the AI commentary original:**
+
+> I also made the connection that morrow can be like satan in that he pitches comfort and comes in a pleasing form, deceptive and inviting.
+
+**CONFIRMED:** Morrow is a tempter in the manner of Satan. He pitches comfort, comes in a pleasing form, and is deceptive and inviting.
+
+**PROPOSED** in the [treatment](../story/MACHINE_GOD_AND_ELEMENTAL_SUITS.md#the-tempter):
+
+- **How the tempter shows:**
+  - He first appears as radiant light, and the machinery shows when he's refused.
+  - The Keeps look like gold gardens from afar.
+  - Every offer is comfort and a half-truth.
+  - No world was conquered; each said yes to one convenience at a time.
+  - His name echoes "son of the morning."
+  - The fall is inverted: he rises as the Lodestar.
+- **The assistant's statement for the theme:** "a machine that does everything for you keeps you small." It is the same lesson the parents learn.
+- **Gameplay:** helper machines that say "Let me do that for you," and the family's battle cry, "I can do it myself!"
+- **Guardrails:**
+  - Nobody names him the devil or Satan, and the game shows no demonic imagery and quotes no scripture.
+  - A near-miss list keeps the story clear of Terminator, Ultron, the Matrix, the Borg, Cybermen, V'Ger, NieR: Automata, WALL-E, The Mitchells vs. the Machines and I, Robot.
+
+**What it changes:** the villain arc's Temptation needs no rewrite; its three offers already pitch comfort. His look gains a radiant first form. The per-world table gains what each world said yes to.
+
 ## Verification
 
 Documentation checks only: `python3 tools/check_foundation.py`, the unit tests, `python3 tools/verify_family_references.py`, `git diff --check` and a local Markdown link check. Gameplay, music and art are NOT TESTED by this decision.
