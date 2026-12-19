@@ -1,7 +1,7 @@
 # Morrow, the Machine God, and the Suits That Learn Each World
 
 **Date:** December 19, 2026  
-**Tracking:** SD-114, SD-115 (his goal), SD-116 (the gaps confirmed; the theme), SD-117 (technology is a means), SD-118 (the tempter), SD-119 (the ending), SD-120 (Earth was on the list; the dilemma), SD-122 and SD-123 (the grown kids' last fight; two endings), SD-124 (the house) · [decision](../decisions/2026-12-19-machine-god-and-elemental-suits.md)  
+**Tracking:** SD-114, SD-115 (his goal), SD-116 (the gaps confirmed; the theme), SD-117 (technology is a means), SD-118 (the tempter), SD-119 (the ending), SD-120 (Earth was on the list; the dilemma), SD-122 and SD-123 (the grown kids' last fight; two endings), SD-124 (the house), SD-125 (likeness) · [decision](../decisions/2026-12-19-machine-god-and-elemental-suits.md)  
 **Status:** The owner's direction quoted below is CONFIRMED. Everything else here is PROPOSED for owner review: scenes, lines, names, element assignments, power names and mission pitches.  
 **Source:** owner, Space Dragon chat, December 19, 2026 (preserved in the [inbox](../../ideas/INBOX.md#december-19-2026--machine-god-elemental-suits-secret-earth-act-sd-114)):
 
@@ -50,6 +50,10 @@ And the endings (SD-122, SD-123; [inbox](../../ideas/INBOX.md#december-19-2026--
 And the house (SD-124, CONFIRMED; [inbox](../../ideas/INBOX.md#december-19-2026--the-house-only-in-memory-sd-124)), along with the owner's approval of the two endings and their names:
 
 > Yes that works. The other thing I’d like to mirror is our move out of this house being a forgone conclusion that we can only visit in memory
+
+And, after asking whether the parents age too (SD-125, CONFIRMED; [inbox](../../ideas/INBOX.md#december-19-2026--we-can-show-likeness-sd-125)):
+
+> We can show likeness
 
 This document owns the revision. Where it differs from the [villain arc](VILLAIN_ARC.md), the [suit reveals](SUIT_REVEALS_AND_STARTING_ABILITIES.md) or the [Acts II & III overview](ACTS_II_III_THE_ROAD_TO_VIERA.md), this document wins. The [campaign contract](CAMPAIGN_STRUCTURE.md) still fixes the counts: four planets and Viera with five missions each, a party of at most three, and the move to Viera.
 
@@ -385,7 +389,19 @@ And for the first time it isn't a trick. It can do it, and both halves are true.
 
 **The choice (PROPOSED).** No prompt and no timer. The game simply waits. If the parents hold on, they **slowly succumb**, gently and without anyone getting hurt. Gold creeps in from the edges of the room. The colors soften toward gold, the music narrows toward one held note, and the kids' laughter starts to repeat, like a Keep's replay. Outside the window, the street goes still. Nothing scary happens and there's no game over; it just keeps getting quieter. At any moment the parents can let go, and everything comes back. Paul and Maria each have to do it; at the family couch, that can be two players, each opening their hands. Single player: Dad, then Mom.
 
-**The morph.** They let go. Earth's Keep breaks, and time comes in through the windows like a sunrise. The suits, which have always adapted to whoever wears them, grow with the kids, and the kids grow up in front of their parents: Luke, Luna and Lyla as their adult selves. Mom and Dad get a little gray at the temples too; the time passed for them as well. Hearth, Earth's own element, wakes in all five suits at once. Earth wakes mid-sentence.
+**The morph.** They let go. Earth's Keep breaks, and time comes in through the windows like a sunrise. **All five of them get their years back at once, and they live them in a blink**: birthdays, first days of school, the first book Luke reads alone, the first time a kid flies the dragon solo. The suits, which have always adapted to whoever wears them, grow with the kids, and the kids grow up in front of their parents: Luke, Luna and Lyla as their adult selves. Mom and Dad come out of the sunrise older too, with gray hair and lines around the eyes, from the same years lived in the same blink. Hearth, Earth's own element, wakes in all five suits at once. Earth wakes mid-sentence.
+
+Then the helmets fold back, and for the first time Paul and Maria see their children's grown-up faces.
+
+**The blink: how everyone catches up (PROPOSED).**
+
+- **Everyone gets their years back.** The Quiet held the family's time; it didn't erase it. When the parents let go, the years come back to all five of them, the people they belong to.
+- **Everyone lives them, fast.** Nobody ends up with a grown body and a child's history. All five go through the whole childhood in the time it takes the sun to come up, so they come out grown up, caught up and remembering it.
+- **The loss is the one every parent knows.** "It goes by in the blink of an eye." The cost of saving Earth isn't missing the kids' childhood; it's seeing all of it and having it over in one sunrise.
+- **The adventure already did half the growing up.** Trust, empathy, wonder, courage, spirit and love, the six things Morrow could never work out, are what make a grown-up. The Quiet kept their bodies small, but it couldn't keep *them* small. The sunrise lets the outside catch up with the inside.
+- **News of the world is the only thing they missed,** like anyone home from a long trip. The neighbor catches them up on the walk: the grocery changed its name twice, and the school got a new roof.
+- **How it looks.** The blink plays as a flip-book of Lyla's archive cards, drawn in her style, which makes the montage hers.
+- **Their futures stay theirs.** The flip-book stays general, with no careers, partners or places. Who the real kids grow up to be belongs to them, not the game.
 
 The Hollow loses its grip on the house, but not its question.
 
@@ -399,14 +415,14 @@ The Hollow loses its grip on the house, but not its question.
 
 **Guardrails:**
 
-- **No invented adult faces.** The grown kids are shown in their grown suits, helmets on, from behind or in silhouette against the light. Nobody generates aged-up likenesses of the real children, and no voices are cloned. The [family-photo approval](../decisions/2026-10-28-family-photo-references.md) does not extend to adult versions. Anything closer needs its own owner decision.
-- **The time stays unnamed:** no numbers, no ages and no birthdays on screen.
+- **Likeness is allowed (CONFIRMED, SD-125).** The game can show the family's likeness, including the grown kids and the older parents. How those versions are made is a production decision for the [asset pipeline](../ASSET_PIPELINE.md) and the [Blender handoff](../BLENDER_CHARACTER_HANDOFF.md), working from owner-labeled references. Two things still need their own approval: external image generators and voice cloning. The repository is public, so any likeness art committed to it is published.
+- **The time stays unnamed:** no numbers and no ages on screen.
 - **Nobody is gone.** Time passing never implies that anyone has died or been lost; the neighbor is gray, and that's all.
 - **The choice can't fail.** Holding on is a slow, gentle fade into gold, never harm and never a game over, and letting go is always possible.
 
 ### The last fight: the grown kids
 
-PROPOSED, from the owner's SD-122 idea. The Hollow pulls itself up out of the house: the whole empty shape of Morrow's machine body, gold and enormous, still asking its question. The last mission is played as **the grown kids, overpowered on purpose**. They have every element from every world plus Hearth, all at once, every alley-oop is open, and Luke flies the dragon. Mom and Dad fight beside them, a little gray, following for the first time instead of leading. Helmets stay up the whole fight, so no adult faces are ever invented.
+PROPOSED, from the owner's SD-122 idea. The Hollow pulls itself up out of the house: the whole empty shape of Morrow's machine body, gold and enormous, still asking its question. The last mission is played as **the grown kids, overpowered on purpose**. They have every element from every world plus Hearth, all at once, every alley-oop is open, and Luke flies the dragon. Mom and Dad fight beside them, older now, following for the first time instead of leading.
 
 It ends the way the first answer started. Grown Luna pats her chest, the same gesture she made at three. This time the Hollow understands, because it has just watched two parents let go. It powers down the way every robot in the game does: sparks, a slump, its lights fading.
 
@@ -420,10 +436,10 @@ It ends the way the first answer started. Grown Luna pats her chest, the same ge
 - The neighborhood celebration from the current A3-09 coda moves here, with everyone a little older: the cake, the lawn, the neighbor on her porch with the Hush's pebble.
 - Then the family goes **home to Viera**. One of the grown kids flies the dragon, still one pilot, and Mom and Dad ride as passengers. The Lanemother's other line closes it: *"They always leave. And they always come home."* The Lodestar is steady, and the lane between Earth and Viera is open for good.
 
-**Ending 2: The Long Way** (from SD-122). The years didn't pass for Mom and Dad. They were skipped, released all at once when the Quiet let go, which is why the kids grew up in a moment.
+**Ending 2: The Long Way** (from SD-122). The whole childhood went by in a blink, for all five of them. It was over before anyone could hold it.
 
-- **The gift.** The grown kids gather those skipped years with Hearth and give them back to their parents. Time turns back to the kids being 3 and 5, and the years go back to the beginning to be lived again, one day at a time.
-- **The cost.** The kids won't remember being grown. The parents will. They're the only ones who know who their children grow up to be, and Lyla's archive keeps one card of it.
+- **The gift.** The grown kids gather those years with Hearth and give them back. Time turns back to the kids being 3 and 5 and the parents as they were, and the years go back to the beginning to be lived again, slowly, one day at a time.
+- **The cost.** The kids won't remember the blink. The parents will: they're the only ones who know who their children grow up to be, and Lyla's archive keeps one card of it.
 - **The last image.** Three-year-old Luna pats her chest, and Paul and Maria look at each other, knowing. Then home to Viera, the long way. Earth stays free, Morrow stays the Lodestar, and only the family's skipped years come back. **The house doesn't:** it stays another family's home (see [the house](#the-house-a-foregone-conclusion)).
 - **Why it isn't the temptation.** Morrow and the Hollow offered stopped time: *always today, always this small*. The Long Way gives time back to be lived. The kids still grow up, just slowly, with their parents there for every day of it. Held is not the same as given.
 
@@ -483,4 +499,3 @@ How it runs through the story (PROPOSED):
 - **The Earth act's size:** five missions like a planet, or shorter?
 - **After the kids grow up:** who flies the dragon home, and what does each grown kid do next?
 - **The twist's clues:** is the thread of gold on the blue planet in A1-07 the right hidden clue, and should anyone in Act I almost notice it?
-- **The parents:** do they age with the time that passed (proposed: a little gray), or stay as they are?

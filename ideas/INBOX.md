@@ -121,6 +121,24 @@ Receipt: **SD-100** · CONFIRMED musical direction. The [decision](../docs/decis
 
 ## Captured and connected
 
+### December 19, 2026 — We can show likeness (SD-125)
+
+Source: owner, Space Dragon chat. The owner had asked "How do we square the circle that the kids would grow up at the end and instantly mature and be caught up on the events?" and "Why do the parents not age them or do they?", and the assistant had proposed avoiding generated older faces. Then:
+
+> We can show likeness
+
+**SD-125 · CONFIRMED (likeness); the blink PROPOSED · planned.** [Decision update](../docs/decisions/2026-12-19-machine-god-and-elemental-suits.md#update--the-blink-and-likeness-sd-125) and [treatment](../docs/story/MACHINE_GOD_AND_ELEMENTAL_SUITS.md#the-ending-letting-time-pass).
+
+- **Confirmed:** the game can show the family's likeness, including the grown kids and the older parents.
+- **Proposed:**
+  - all five get their years back at once and live them in a blink, so everyone is grown up and caught up, and the parents age the same amount;
+  - the helmets fold back so the parents see their children's grown-up faces;
+  - the montage is a general flip-book of Lyla's archive cards.
+- **Still separate:**
+  - how the art is made;
+  - external generators and voice cloning;
+  - committing likeness art to the public repository.
+
 ### December 19, 2026 — The house, only in memory (SD-124)
 
 Source: owner, Space Dragon chat, replying to the question about the default ending and the endings' names.

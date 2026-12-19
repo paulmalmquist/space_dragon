@@ -227,6 +227,32 @@ OPEN: his final look; the empty machine's name; the element choices and order; h
 
 **What it supersedes:** the earlier proposal of the old living room as a physically kept post-game place becomes a visit through Lyla's archive. The open question "what happens to the old house" is answered.
 
+## Update — the blink, and likeness (SD-125)
+
+**Owner, same chat, December 19.** The owner asked how the kids could be instantly grown and caught up, and whether the parents age too. Then:
+
+> We can show likeness
+
+**CONFIRMED (SD-125):** the game can show the family's likeness, including the grown kids and the older parents in the endings.
+
+**What it supersedes:** the proposed guardrails in SD-119 and SD-123 that kept the grown kids in helmets, from behind or in silhouette, and ruled out aged-up likenesses. A new proposed beat replaces them: after the morph, the helmets fold back and the parents see their children's grown-up faces.
+
+**Still separate:**
+
+- **How older versions are made.** That's a production decision for the asset pipeline and the Blender handoff, working from owner-labeled references. Only Lyla at viewer-left in `IMG_3277.jpeg` is labeled today.
+- **External image generators and voice cloning** each need their own approval.
+- **The repository is public,** so any likeness art committed to it is published.
+- **The family-photo decision** still covers only its 18 reference images.
+
+**PROPOSED** in the [treatment](../story/MACHINE_GOD_AND_ELEMENTAL_SUITS.md#the-ending-letting-time-pass), answering the owner's questions about the time jump:
+
+- **The years come back to all five.** When the parents let go, everyone gets their years back and lives them in a blink, so everyone is grown up, caught up and remembering.
+- **The parents age the same amount.**
+- **The loss is speed, not absence:** "it goes by in the blink of an eye."
+- **The news.** The neighbor catches them up on what changed in the world.
+- **The montage** is a flip-book of Lyla's archive cards and stays general, with no careers, partners or places.
+- **The Long Way** returns everyone to the kids at 3 and 5 and the parents as they were. The parents remember the blink, and the kids don't.
+
 ## Verification
 
 Documentation checks only: `python3 tools/check_foundation.py`, the unit tests, `python3 tools/verify_family_references.py`, `git diff --check` and a local Markdown link check. Gameplay, music and art are NOT TESTED by this decision.
