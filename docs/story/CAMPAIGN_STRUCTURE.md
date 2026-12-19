@@ -6,7 +6,7 @@
 
 **CONFIRMED secret act (SD-114):** after the Viera settlement and the credits, a hidden act takes the family back to Earth to undo the machine colonization there. Viera remains their home, and the 25 off-Earth missions are unchanged. The act's mission count is **OPEN**; five slots, `E2-M1` to `E2-M5`, are **PROPOSED** in [the machine-god treatment](MACHINE_GOD_AND_ELEMENTAL_SUITS.md#6-the-secret-act--earthrise-working-title).
 
-**CONFIRMED world purpose (SD-114):** each planet is an attempt to undo Morrow's machine colonization of that world, and the suits gain that world's powers, elemental and magical, after starting mechanical on Earth. The element for each world is PROPOSED in [the treatment](MACHINE_GOD_AND_ELEMENTAL_SUITS.md#5-each-world-undo-the-colonization-learn-the-world).
+**CONFIRMED world purpose (SD-114, SD-115):** Morrow mechanizes worlds to understand what he lacks, such as empathy and spirituality. Each planet is an attempt to undo his machine colonization of that world, and the suits gain that world's powers, elemental and magical, after starting mechanical on Earth. The element for each world is PROPOSED in [the treatment](MACHINE_GOD_AND_ELEMENTAL_SUITS.md#5-each-world-undo-the-colonization-learn-the-world).
 
 **CONFIRMED mission party:** at most **three family members** in a mission. The player directly controls one; one autonomous sidekick has a sidekick button. An optional third autonomous support member is a **PROPOSED interpretation**, not a confirmed additional button or control scheme.
 

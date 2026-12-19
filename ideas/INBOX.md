@@ -121,6 +121,14 @@ Receipt: **SD-100** · CONFIRMED musical direction. The [decision](../docs/decis
 
 ## Captured and connected
 
+### December 19, 2026 — The machine god's goal (SD-115)
+
+Source: owner, Space Dragon chat, later the same day.
+
+> The machine gods goal is to mechanize planets and gain an understanding of its gaps of knowledge such as empathy and spirituality
+
+**SD-115 · CONFIRMED goal; per-world gaps and scenes PROPOSED · planned.** [Decision update](../docs/decisions/2026-12-19-machine-god-and-elemental-suits.md#update--the-machine-gods-goal-sd-115) and [treatment](../docs/story/MACHINE_GOD_AND_ELEMENTAL_SUITS.md#what-he-wants): becoming iron cut out Morrow's empathy and his ability to hear the song, so he takes worlds apart to find what's missing. Each world shows him one gap the family demonstrates without trying (trust, empathy, wonder, courage, spirit, then love on Earth; only empathy and spirituality are the owner's). The approved Garden turn and Luke's invitation now pay it off, and the Hollow goes to Earth to learn where the family got it. Routed into the villain arc, campaign structure, story index, order of operations, ledger and status. Next: confirm or swap the four placeholder gaps.
+
 ### December 19, 2026 — Machine god, elemental suits, secret Earth act (SD-114)
 
 Source: owner, Space Dragon chat.

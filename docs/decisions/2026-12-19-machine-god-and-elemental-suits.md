@@ -45,6 +45,26 @@ OPEN: his final look; the empty machine's name; the element choices and order; h
 
 **Next:** owner review of the treatment. After that, rewrite the Act II and III treatments, the Old Song and the A2-00, A2-03, A3-04 and A3-09 scripts around the Keeps, and write slot cards for the first planet's five missions.
 
+## Update — the machine god's goal (SD-115)
+
+**Owner, same chat, later on December 19:**
+
+> The machine gods goal is to mechanize planets and gain an understanding of its gaps of knowledge such as empathy and spirituality
+
+**CONFIRMED:** the machine god's goal is to mechanize planets and to understand the gaps in its knowledge, such as empathy and spirituality. Because Morrow is the machine god, this is now his goal.
+
+**PROPOSED** in the [treatment](../story/MACHINE_GOD_AND_ELEMENTAL_SUITS.md#what-he-wants):
+
+- Rebuilding himself in iron cut out his empathy and his ability to hear the song, so he takes each world apart to find what's missing. His old order (*nothing leaves*) and his new question (*what am I missing?*) run together.
+- Each world shows him one gap the family demonstrates without trying: trust, empathy, wonder, courage, spirit, then love on Earth. Empathy and spirituality are the owner's; the other four are placeholders.
+- The Keeps are laboratories that replay the moment each world was taken.
+- He asks questions rather than giving speeches.
+- The Hollow inherits the question and goes to Earth to find where the family learned it.
+
+**What it changes:** the villain arc's motive gains a goal. Love turned into possession is still why he became a machine; understanding what he lacks is what the machine does. The approved Rest Garden turn (the neighbor hears the Hush crying), the song-then-rest and Luke's invitation at the Last Hold now read as the empathy and spirit he was looking for. No approved beat is removed.
+
+**Guardrails:** "spirit" means the Old Song, rest, wonder and the Heartnote, and no real-world religion is depicted or named. The Keeps never shrink, bottle or carry off a world, which keeps them distinct from a well-known comic-book city collector.
+
 ## Verification
 
 Documentation checks only: `python3 tools/check_foundation.py`, the unit tests, `python3 tools/verify_family_references.py`, `git diff --check` and a local Markdown link check. Gameplay, music and art are NOT TESTED by this decision.

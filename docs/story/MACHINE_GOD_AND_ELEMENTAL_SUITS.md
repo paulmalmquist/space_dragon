@@ -1,7 +1,7 @@
 # Morrow, the Machine God, and the Suits That Learn Each World
 
 **Date:** December 19, 2026  
-**Tracking:** SD-114 · [decision](../decisions/2026-12-19-machine-god-and-elemental-suits.md)  
+**Tracking:** SD-114, SD-115 (his goal) · [decision](../decisions/2026-12-19-machine-god-and-elemental-suits.md)  
 **Status:** The owner's direction quoted below is CONFIRMED. Everything else here is PROPOSED for owner review: scenes, lines, names, element assignments, power names and mission pitches.  
 **Source:** owner, Space Dragon chat, December 19, 2026 (preserved in the [inbox](../../ideas/INBOX.md#december-19-2026--machine-god-elemental-suits-secret-earth-act-sd-114)):
 
@@ -15,17 +15,24 @@ The owner then answered two follow-up questions:
 - **Morrow becomes the machine god.** He is not replaced, and there is no second villain above him.
 - **The Earth act comes after Viera.** The credits roll on the family's settlement, then a hidden act opens. Viera stays their home.
 
+Later the same day the owner gave the machine god its goal (SD-115, CONFIRMED; [inbox](../../ideas/INBOX.md#december-19-2026--the-machine-gods-goal-sd-115)):
+
+> The machine gods goal is to mechanize planets and gain an understanding of its gaps of knowledge such as empathy and spirituality
+
 This document owns the revision. Where it differs from the [villain arc](VILLAIN_ARC.md), the [suit reveals](SUIT_REVEALS_AND_STARTING_ABILITIES.md) or the [Acts II & III overview](ACTS_II_III_THE_ROAD_TO_VIERA.md), this document wins. The [campaign contract](CAMPAIGN_STRUCTURE.md) still fixes the counts: four planets and Viera with five missions each, a party of at most three, and the move to Viera.
 
 ---
 
 ## 1. The whole idea in one paragraph
 
-Morrow couldn't bear for anything to leave, so he made himself into something that never changes: a god of gold machinery. World after world, he plants a **Keep**, a machine the size of a mountain range, which wraps a world in gold and holds everything in it exactly as it was. The worlds that were still free poured the last of their song into one desperate call and threw it across the universes. The call landed in a backyard on Earth, read the five people standing there, and became their suits. On Earth the suits are machines, because machines are what Earth builds. Each world the family frees answers the call too, and teaches the suits something alive: water, growth, wind, fire, starlight. By Viera the family no longer looks like the god they came to stop. And after the credits, when everyone thinks it's over, one more call comes down the lane: Earth has been taken too.
+Morrow couldn't bear for anything to leave, so he made himself into something that never changes: a god of gold machinery. But iron can't feel, and it can't hear the song, so he lost the very things that made him: **empathy and spirit.** He knows something is missing and can't name it. So world after world, he plants a **Keep**, a machine the size of a mountain range, which wraps a world in gold, holds everything in it exactly as it was, and takes it apart to find what he's missing. The worlds that were still free poured the last of their song into one desperate call and threw it across the universes. The call landed in a backyard on Earth, read the five people standing there, and became their suits. On Earth the suits are machines, because machines are what Earth builds. Each world the family frees answers the call too, and teaches the suits something alive: water, growth, wind, fire, starlight. On every world, the family does without trying the thing he has been taking that world apart to understand. By Viera the family no longer looks like the god they came to stop. And after the credits, when everyone thinks it's over, one more call comes down the lane: Earth has been taken too.
 
 ## 2. Why this makes the game better
 
 - **Everything already approved stays.** Morrow's wound, the Old Song, the Temptation at the Forge, the neighbor's fall and return, the Rest Garden and the Lodestar all survive intact. The machine god is what Morrow's fear looks like at the scale of worlds. "Biblical or DC" was the brief: a fallen firstborn who turns himself into an iron god is exactly that register.
+- **He wants something, not just something to keep.** The great machine villains are driven by a question. His is "what am I missing?", and he answers it the only way a machine knows: take things apart and measure them. It gives every planet a clear climax (§3, "What he wants") and the finale its meaning: he only understands empathy and spirit at the moment he lets go.
+- **The kids get to be the answer.** The things he can't compute are things a three-year-old can do: share, care, wonder, be brave, rest. Each planet's final mission ends with an act of one of them instead of a fight to the finish, which fits the rules that nobody is hurt and there is no fail state.
+- **It mirrors the learning in the game.** The kids learn their letters and numbers by trying, with help. He tries to learn by taking things apart, and it never works. Nobody needs to say it out loud.
 - **Every power now has an origin the player can point to.** Today the jump from Act I gadgets to Act III powers has no story reason. Now each power comes from a specific world the family freed, so a five-year-old can look at Luke's rope and say, "That's water now because we saved the Market Moon."
 - **The theme is visible without anyone saying it.** The family arrives wearing machines, the same thing as the enemy. Panel by panel, world by world, the suits turn living. They look most like the god on Earth and least like him on Viera.
 - **Every enemy is a machine.** That was already the safety rule: Dad's blade and repulsors only meet machines, robots power down, and nobody is hurt. Now it's the story too. Dogfights against unmanned drones, Luke's arena takedowns and Dad's sword duels all fight Morrow's machinery, never a creature or a person.
@@ -51,9 +58,55 @@ A new verse for the [Old Song](VILLAIN_ARC.md#4-the-old-song), sung after he wak
 >
 > And he went out to the worlds, one by one. And wherever he went, the rivers stopped, and the wind stopped, and the fire stopped, and nothing grew, and nothing changed, and nothing ever left again.
 
+### What he wants
+
+**CONFIRMED (SD-115):** to mechanize planets and understand the gaps in what he knows, such as **empathy and spirituality**.
+
+How it fits his story (PROPOSED): when he rebuilt himself in iron, he cut out the part of him that hurt. The part that could feel what others feel went with it, and so did the part that could hear the song. He still holds the Heartnote, but he can no longer *hear* it. A machine mind doesn't call that grief; it calls it a gap in its knowledge. So every world he takes becomes an experiment. He takes it apart, measures every living thing in it, and looks for the missing piece. He never finds it, because what he's looking for can't be held still long enough to measure.
+
+His old order, *nothing leaves*, and his new question, *what am I missing?*, run together in every machine he makes.
+
+**Each world shows him one thing he can't compute.** "Empathy and spirituality" are the owner's; the other gaps are PROPOSED placeholders:
+
+| World | What he's trying to understand there | How the family shows it without trying |
+| --- | --- | --- |
+| **P1 · Market Moon** (Tide) | **Trust:** why strangers trade on a handshake and give first | The family lends a stranger the dragon's cargo bay before anyone asks |
+| **P2 · Hatchery** (Bloom) | **Empathy:** feeling what someone else feels | The family brings the passenger home because they can feel how much it misses its family |
+| **P3 · Climbing Spires** (Gale) | **Wonder:** why anyone climbs only to look | Halfway up, everyone stops to look at the view. He asks why they stopped. Luke: "It's pretty." |
+| **P4 · Forge Ring** (Ember) | **Courage:** a machine can't be afraid, so it can't be brave | The neighbor takes the way home, and the family turns toward Viera anyway |
+| **V1 · Viera** (Starlight) | **Spirit:** the song, rest, and something bigger than yourself | A song followed by a rest breaks his note; the neighbor hears the Hush crying and turns back; Luke invites him along |
+| **E2 · Earth, secret** (Hearth) | **Love, and home:** where all the others come from | The family lets the old house go (§6) |
+
+**The Keeps are his laboratories.** Great glass lenses and listening horns watch every living thing. Each Keep records the moment its world was taken and plays it back to itself on gold drums, over and over, trying to understand it. The replays show as faint gold light: the market's last trade, a nest's last song. Lyla can scan them into her archive. She records things and understands them; he records things and never does.
+
+**He asks questions.** He doesn't monologue; he asks, and the kids answer.
+
+> MORROW (at the Spires): "Why did you stop?"
+>
+> LUKE: "It's pretty."
+>
+> MORROW: "...It was pretty yesterday. It will be pretty tomorrow. Why stop *today*?"
+
+> MORROW (in the Temptation, after Luke says he wants to turn six): "...Why would you want that?"
+
+**The finale now pays it off.** Every approved beat already *is* one of his gaps, so it needs no rewrite, only weight. In the Rest Garden the neighbor he recruited hears the Hush crying and turns back: empathy, happening right next to him in the one person he chose. Then the family sings a note he doesn't own, followed by a rest: spirit. At the Last Hold, Luke offers him empathy he never offered anyone:
+
+> LUKE: "You could come with us. You could go somewhere too."
+>
+> MORROW: "...Why would you want me?"
+>
+> LUKE: "You look lonely."
+
+When he lets go, the Heartnote flies free and he can hear it again. He finds what he took a hundred worlds apart to find in the one thing he refused to do.
+
+**Guardrails.**
+
+- **Spirit means the Old Song, rest, wonder and the Heartnote.** The game doesn't depict or name any real-world religion. The "biblical" weight comes from the myth's shape, not from scripture.
+- **Keep it original.** A famous comic-book villain collects shrunken cities in bottles to learn from them. The Keeps never shrink, bottle or carry off a world; they hold it in place, and the family frees it where it stands.
+
 ### What a Keep is
 
-A Keep is the machine Morrow plants on each world he takes. It grows like a gold forest of pipes, gears and towers until it covers the world, then it holds still.
+A Keep is the machine Morrow plants on each world he takes. It grows like a gold forest of pipes, gears and towers until it covers the world, then it holds still and studies the world.
 
 - **It holds the world's living element prisoner:** the Market Moon's tides in gold locks, the Hatchery's warmth in cages, the Spires' winds in turbines, the Forge Ring's first fire chained to run his foundries, and Viera's starlight drawn into the Mooring Ring.
 - **Everything inside is held, unharmed,** exactly as the [Quiet](VILLAIN_ARC.md#5-what-he-explains) already works: frozen mid-moment and resuming mid-sentence when freed. Nobody is turned into a robot, and nobody is hurt.
@@ -69,6 +122,7 @@ A Keep is the machine Morrow plants on each world he takes. It grows like a gold
 | The family's dragon is his likeness. | **Still true, and sharper.** The shipwrights at the Forge Ring built a machine in the shape of the dragon he was before he became one: a machine made to carry people *away* and bring them home, the opposite of everything he builds. That's why he calls it "Brother," and it fits the mechanical [Oscar spacecraft design](../decisions/2026-11-01-dragon-shaped-spacecraft.md). |
 | The suits and dragon dim in the Quiet because they are star-dragon scale. | The suits dim near a Keep because its hum drowns the call they carry (§4). Every world freed turns them back up, louder. |
 | The campaign route is a road to Viera. | The route **runs his conquest backward**: from the newest world he took to the first one, Viera, his own home. |
+| His motive is love turned into possession: *nothing leaves*. | Still the root. As a machine he also has a goal (SD-115, CONFIRMED): mechanize worlds to understand what he lacks, such as empathy and spirit. |
 | "A conqueror from outside" was rejected as impersonal (villain arc §12). | He is now both: a conqueror at the scale of worlds, and the most personal villain in the game. |
 | The Lodestar ending. | **Unchanged in spirit.** When he lets go, the gold body cracks and falls away, and the dragon inside rises and becomes the Lodestar. The empty machine is left behind (§6). |
 
@@ -77,6 +131,8 @@ New lines for him, alongside the ones already approved:
 > "Scales grow old. Songs end. Iron stays."
 >
 > "I did not take your world. I kept it."
+>
+> "I have taken a hundred worlds apart. It is not in any of them."
 
 ## 4. The suits are the distress signal
 
@@ -162,9 +218,9 @@ Nothing on the menu or the map shows it. It opens only for a player who keeps go
 
 ### Why Earth
 
-When Morrow let go and became the Lodestar, his gold body fell away. But it had carried one order for so long that it kept running without him: **nothing leaves.** It had no one inside it, nobody to talk to and nobody to tempt. It was just his fear, still working.
+When Morrow let go and became the Lodestar, his gold body fell away. But it had carried his order and his question for so long that both kept running without him: **nothing leaves**, and **what am I missing?** It had no one inside it, nobody to talk to and nobody to tempt. It was just his fear and his hunger, still working.
 
-There was exactly one lane in the universe that it had never held: the one the family opened, the lane home to Earth. So the empty machine followed it.
+It had watched the family do, world after world, the thing it could never compute. So it reasoned like a machine: whatever they have, they must have learned it at home. There was exactly one lane in the universe that it had never held: the one the family opened, the lane home to Earth. So the empty machine followed it, to take their home apart and find out.
 
 Working name: **the Hollow.**
 
@@ -180,9 +236,13 @@ PROPOSED as five slots, `E2-M1` to `E2-M5`. The mission count is OPEN.
 2. **Steer by him.** The family flies the lane home, steering by the Lodestar, through a dogfight with the Hollow's drones above Earth. The line from the ending pays off: *"He always wanted them to steer by him." "Now they will."*
 3. **The town under gold.** The streets, the drive, the store and the school exterior from Act I, wrapped in gold pipes and still. Neighbors are held mid-moment: the baker mid-step with a cake, the truck neighbor mid-wave. The family frees the street with every power it has gathered.
 4. **The neighbor's garden.** The neighbor has been holding out with the **Hush**, which came to Earth for some quiet in her garden (already an open hook). Her machines fight on the family's side. The Hush makes one last rest.
-5. **Home.** The Hollow has wrapped the family's old house and is keeping the living room exactly as it was on the night the SOS came: the computer, the couch, the toys on the floor. It's doing what it was built for: keeping a home so nobody ever leaves it.
+5. **Home.** The Hollow has wrapped the family's old house and is keeping the living room exactly as it was on the night the SOS came: the computer, the couch, the toys on the floor. It's doing what it was built for: keeping a home so nobody ever leaves it, and studying it to find where the family keeps the thing it lacks.
 
-   The suits learn Earth's own element at last: **Hearth**, the ground and the home, which joins the machine they started as with everything living they gathered. The family doesn't break the house. They say goodbye to it. The Hollow can only keep what someone is holding on to, and once they let it go, its last order has nothing left to hold. It powers down the way every robot in the game does: sparks, a slump, its lights fading. Earth wakes mid-sentence.
+   > THE HOLLOW: "Where do you keep it?"
+   >
+   > LUNA (patting her chest): "In here."
+
+   The suits learn Earth's own element at last: **Hearth**, the ground and the home, which joins the machine they started as with everything living they gathered. The family doesn't break the house. They say goodbye to it. The Hollow can only keep what someone is holding on to. Once they let the house go, its order has nothing left to hold, and its question has an answer it can't take apart. It powers down the way every robot in the game does: sparks, a slump, its lights fading. Earth wakes mid-sentence.
 
 ### How it ends
 
@@ -219,6 +279,7 @@ It ends on the theme the Lanemother gave the parents: *"Hold them. And then let 
 - **His look:** how much of the old dragon shows through the gold?
 - **The empty machine's name:** "the Hollow" is a placeholder.
 - **The elements:** do Tide, Bloom, Gale, Ember and Starlight feel right, and in that order?
+- **His gaps:** besides empathy and spirituality, do trust, wonder, courage and love fit, and on these worlds?
 - **How secret the secret act is:** fully hidden, or teased by the flickering Lodestar during the credits?
 - **The Earth act's size:** five missions like a planet, or shorter?
 - **The old house:** does it stay empty, does someone move in, or does it become the family's Earth stop between visits?
