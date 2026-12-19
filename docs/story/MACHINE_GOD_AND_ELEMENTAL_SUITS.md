@@ -436,3 +436,4 @@ In the post-game, the old living room stays exactly as it was on the night the S
 - **After the kids grow up:** who flies the dragon home, and what does each grown kid do next?
 - **The twist's clues:** is the thread of gold on the blue planet in A1-07 the right hidden clue, and should anyone in Act I almost notice it?
 - **The parents:** do they age with the time that passed (proposed: a little gray), or stay as they are?
+- **A final mission as the grown kids (SD-122, OPEN):** the owner wondered aloud whether it would be stronger to accept the time jump (say 25 years), play a final mission as the grown, overpowered children, defeat Morrow and reverse time back to the kids being 3 and 5. Undecided; the confirmed SD-119 ending stands until the owner chooses.

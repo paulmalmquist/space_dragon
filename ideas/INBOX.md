@@ -121,6 +121,19 @@ Receipt: **SD-100** · CONFIRMED musical direction. The [decision](../docs/decis
 
 ## Captured and connected
 
+### December 19, 2026 — Play the ending as the grown kids? (SD-122)
+
+Source: owner, Space Dragon chat, wondering aloud.
+
+> I’m wondering aloud if it’s a more powerful ending to accept the time game (let’s say 25 years) and play a final mission as the children (overpowered) to defeat Morrow and reverse time back to the kids being 3 and 5
+
+**SD-122 · OPEN · captured.** Not a decision yet. If adopted, it would change two things:
+
+- the confirmed SD-119 ending, in which time passes and stays passed;
+- the approved Lodestar ending, in which Morrow is redeemed, so the secret act's foe is the Hollow.
+
+Recorded in the [treatment's open questions](../docs/story/MACHINE_GOD_AND_ELEMENTAL_SUITS.md#8-open-questions). Next: owner decision.
+
 ### December 19, 2026 — The storybook (SD-121)
 
 Source: owner, Space Dragon chat.
