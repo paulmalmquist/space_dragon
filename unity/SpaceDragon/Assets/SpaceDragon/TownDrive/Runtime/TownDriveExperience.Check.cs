@@ -8,7 +8,7 @@ namespace SpaceDragon.TownDrive.Runtime
 {
     public sealed partial class TownDriveExperience
     {
-#if DEVELOPMENT_BUILD && UNITY_STANDALONE_WIN
+#if DEVELOPMENT_BUILD && UNITY_STANDALONE_WIN && !UNITY_EDITOR
         // Opt-in native rehearsal. All movement goes through the same input
         // model, session and presentation code. No player save is touched.
         private sealed class CheckStore : ITownDrivePreferences
@@ -35,10 +35,14 @@ namespace SpaceDragon.TownDrive.Runtime
         private CheckStore checkStore;
         private bool CheckingJourney => checkStore != null;
         private string evidencePath;
+        private bool movieRequested;
+        private double CheckDelta => movieRequested ? 1.0 / JourneyFilm.Fps : .05;
+        private int FramesFor(double seconds) => (int)Math.Ceiling(seconds / CheckDelta);
         private ITownDrivePreferences JourneyPreferences()
         {
             string[] args = Environment.GetCommandLineArgs();
             if (Array.IndexOf(args, "-journeySmoke") < 0) return new TownDrivePlayerPreferences();
+            movieRequested = Array.IndexOf(args, "-journeyMovie") >= 0;
             checkStore = new CheckStore();
             Application.runInBackground = true;
             int index = Array.IndexOf(args, "-journeyArtifacts");
@@ -97,19 +101,47 @@ namespace SpaceDragon.TownDrive.Runtime
 
         private IEnumerator RunJourneyCheck()
         {
+            // In movie mode advance once per rendered frame, even on a slow GPU.
             var run = Rehearse();
+            var end = new WaitForEndOfFrame();
+            // Let Windows apply the requested client size and render the hall
+            // before fixing the output dimensions and starting the audio clock.
+            if (movieRequested)
+            {
+                yield return end;
+                if (Screen.width != 1280 || Screen.height != 720)
+                {
+                    Screen.SetResolution(1280, 720, FullScreenMode.Windowed);
+                    for (int i = 0; i < 30 && (Screen.width != 1280 || Screen.height != 720); i++)
+                        yield return null;
+                }
+            }
+            bool started = false;
             while (true)
             {
                 bool more;
-                try { more = run.MoveNext(); }
+                try
+                {
+                    if (movieRequested)
+                    {
+                        if (!started) film = new JourneyFilm(evidencePath);
+                        else film.Capture();
+                    }
+                    started = true;
+                    more = run.MoveNext();
+                    if (!more) FinishFilm();
+                }
                 catch (Exception e)
                 {
+                    film?.Dispose();
                     Debug.LogError("SPACE_DRAGON_JOURNEY_SMOKE_FAIL " + e);
                     Application.Quit(1);
                     yield break;
                 }
                 if (!more) break;
-                yield return run.Current;
+                // Photo markers are interleaved with movement. Every yielded
+                // view, including a deliberately held shot, is read from the player.
+                yield return movieRequested ? end : run.Current;
             }
             Debug.Log("SPACE_DRAGON_JOURNEY_SMOKE_OK");
             Application.Quit(0);
@@ -118,9 +150,19 @@ namespace SpaceDragon.TownDrive.Runtime
         private void CheckFrame(bool forward)
         {
             controls = new DriveInput { throttle = forward ? 1 : 0 };
-            session.Advance(.05, controls);
+            session.Advance(CheckDelta, controls);
             Verify(session.State.bonkSeconds <= 0, "Contact at " + session.State.routeS);
-            Render(.05);
+            Render(CheckDelta);
+            if (session.LotDrive)
+            {
+                foreach (var axle in axles)
+                {
+                    var hub = axle.pivot.position;
+                    Verify(Math.Abs(hub.y-axle.center.y-DrivePlazaLane.Height(hub.x,hub.z)) < .003,
+                        "Tire lost the plaza surface.");
+                }
+                Verify(cockpit.Lit, "Displays dark on a moving forecourt lane.");
+            }
             if (session.Garden == null && session.Departure == null)
             {
                 foreach (var axle in axles)
@@ -146,7 +188,8 @@ namespace SpaceDragon.TownDrive.Runtime
                 "The fragment emission material was stripped from the player.");
             bool threshold = false, driveway = false, neighborhood = false;
             bool opened = false, gotIn = false, boardingPhoto = false, released = false, stopped = false, road = false;
-            for (int frame = 0; frame < 5500 && !session.Guide.Arrived; frame++)
+            int maxDrive = FramesFor(275);
+            for (int frame = 0; frame < maxDrive && !session.Guide.Arrived; frame++)
             {
                 bool gas = true;
                 var path = session.Departure;
@@ -166,9 +209,10 @@ namespace SpaceDragon.TownDrive.Runtime
                         Photo("driveway");
                         driveway = true;
                     }
-                    if (path.Phase == DeparturePhase.Boarding && path.SeatTime > .73 && !boardingPhoto)
+                    if (path.Phase == DeparturePhase.Boarding && path.SeatTime > 1.12 && !boardingPhoto)
                     {
                         yield return endFrame;
+                        Verify(cockpit.Ready && !cockpit.Lit, "Expected a detailed cabin with parked displays.");
                         Photo("boarding");
                         boardingPhoto = true;
                     }
@@ -185,11 +229,19 @@ namespace SpaceDragon.TownDrive.Runtime
                     gas = false;
                     stopped = true;
                 }
+                // Exercise C in the same running scene for a lakeside section.
+                if (movieRequested && session.Departure == null)
+                {
+                    bool chase = session.State.routeS >= 92 && session.State.routeS < 323;
+                    if (cabin == chase) CycleCamera();
+                }
                 CheckFrame(gas);
                 if (!road && session.Departure == null && session.State.routeS > 51)
                 {
                     yield return endFrame;
+                    Verify(cockpit.Lit && dashboard.Mph >= 0, "Driver displays stayed dark.");
                     Photo("road");
+                    if (film != null) film.Report.street = film.Report.frames;
                     road = true;
                 }
                 if (!neighborhood && session.Departure == null && session.State.routeS > 274)
@@ -198,7 +250,7 @@ namespace SpaceDragon.TownDrive.Runtime
                     Photo("neighborhood");
                     neighborhood = true;
                 }
-                if (frame % 3 == 0) yield return null;
+                if (movieRequested || frame % 3 == 0) yield return null;
             }
             Verify(opened && threshold && driveway && gotIn && boardingPhoto && neighborhood && released && stopped && road && session.Guide.Arrived
                 && session.CanVisit && session.State.checkpointId == "leg-2", "Incomplete departure or drive.");
@@ -206,17 +258,32 @@ namespace SpaceDragon.TownDrive.Runtime
             yield return endFrame;
             Photo("approach");
             Verify(ParkAtStore(), "Visit prompt did not enter the store.");
-            for (int i = 0; i < 105 && !session.OnStoreWalk; i++)
+            Verify(session.LotConnected, "Guided arrival used the manual fallback.");
+            if (film != null) film.Report.turnIn = film.Report.frames;
+            bool turnIn = false, bay = false;
+            for (int i = 0; i < FramesFor(50) && !session.OnStoreWalk; i++)
             {
                 CheckFrame(false);
-                if (i == 39) { yield return endFrame; Photo("parking"); }
+                if (!turnIn && session.LotDrive && session.ArrivalSeconds >= session.ApproachDuration * .45)
+                {
+                    yield return endFrame;
+                    Photo("turn-in");
+                    turnIn = true;
+                }
+                if (!bay && !session.LotDrive && session.ParkingSeconds >= 1.95)
+                {
+                    yield return endFrame;
+                    Verify(cockpit.Lit, "Displays shut down while the van was rolling.");
+                    Photo("parking");
+                    bay = true;
+                }
                 yield return null;
             }
-            Verify(session.OnStoreWalk && session.Garden.Z < 0, "Missing parking walk.");
+            Verify(turnIn && bay && session.OnStoreWalk && session.Garden.Z < 0, "Missing parking walk.");
             yield return endFrame;
             Photo("crossing");
             bool nurseryPhoto = false;
-            for (int i = 0; i < 700 && session.Garden.Z < 31.4; i++)
+            for (int i = 0; i < FramesFor(35) && session.Garden.Z < 31.4; i++)
             {
                 CheckFrame(true);
                 if (!nurseryPhoto && session.Garden.Z >= 4)
@@ -225,22 +292,28 @@ namespace SpaceDragon.TownDrive.Runtime
                     Photo("nursery");
                     nurseryPhoto = true;
                 }
-                if (i % 2 == 0) yield return null;
+                if (movieRequested || i % 2 == 0) yield return null;
             }
             Verify(nurseryPhoto && session.Garden.Close && !session.Find.Found, "Shelf unreachable or auto-collected.");
             yield return endFrame;
             Photo("aisle");
+            if (film != null)
+            {
+                for (int i = 0; i < FramesFor(1.3); i++) { CheckFrame(false); yield return null; }
+                film.Report.pickup = film.Report.frames;
+            }
             UseGarden();
             UseGarden();
-            for (int i = 0; i < 18; i++) { CheckFrame(false); yield return null; }
+            for (int i = 0; i < FramesFor(.9); i++) { CheckFrame(false); yield return null; }
             var journal = new DriveGardenSave(checkStore.Read, checkStore.Write, checkStore.Flush);
             Verify(session.Garden.Collected && journal.Saved && checkStore.writes == 1, "Pickup failed or repeated.");
             yield return endFrame;
             Photo("recovered");
-            for (int i = 0; i < 22; i++) { CheckFrame(false); yield return null; }
+            for (int i = 0; i < FramesFor(1.1); i++) { CheckFrame(false); yield return null; }
             UseGarden();
-            bool exit = false, door = false;
-            for (int i = 0; i < 720 && !session.Garden.AtVan; i++)
+            if (film != null) film.Report.walkBack = film.Report.frames;
+            bool exit = false, door = false, outbound = false;
+            for (int i = 0; i < FramesFor(36) && !session.Garden.AtVan; i++)
             {
                 CheckFrame(false);
                 if (!exit && session.Garden.Z <= 1.8)
@@ -249,11 +322,11 @@ namespace SpaceDragon.TownDrive.Runtime
                     Photo("exit");
                     exit = true;
                 }
-                if (i % 2 == 0) yield return null;
+                if (movieRequested || i % 2 == 0) yield return null;
             }
             Verify(exit && session.Garden.AtVan, "Could not walk back to the van.");
             UseGarden();
-            for (int i = 0; i < 80 && !session.ReadyForRoad; i++)
+            for (int i = 0; i < FramesFor(50) && !session.ReadyForRoad; i++)
             {
                 CheckFrame(false);
                 if (!door && session.Parking.Door > .99 && session.BoardSeconds > 1.2)
@@ -262,11 +335,20 @@ namespace SpaceDragon.TownDrive.Runtime
                     Photo("reboarding");
                     door = true;
                 }
+                if (!outbound && session.LotDrive && session.BoardSeconds >= TownDriveSession.BoardDuration + .35 * session.ExitDuration)
+                {
+                    Verify(session.LotConnected, "Guided exit used the manual fallback.");
+                    if (film != null) film.Report.lotExit = film.Report.frames;
+                    yield return endFrame;
+                    Photo("lot-exit");
+                    outbound = true;
+                }
                 yield return null;
             }
-            Verify(door && session.ReadyForRoad && checkStore.writes == 1, "Reboarding failed or awarded another piece.");
+            Verify(door && outbound && session.ReadyForRoad && checkStore.writes == 1, "Reboarding failed or awarded another piece.");
             LeaveStore();
-            for (int i = 0; i < 12; i++) { Render(.05); yield return null; }
+            if (film != null) film.Report.returned = film.Report.frames;
+            for (int i = 0; i < FramesFor(1.2); i++) { Render(CheckDelta); yield return null; }
             Verify(session.Garden == null && session.State.x == parked.x && session.State.z == parked.z &&
                 session.State.yaw == parked.yaw && session.State.elapsedSeconds == parked.elapsedSeconds &&
                 session.State.speed == 0 && session.State.checkpointId == parked.checkpointId, "Road state changed.");

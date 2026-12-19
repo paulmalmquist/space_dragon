@@ -20,7 +20,11 @@ namespace SpaceDragon.TownDrive.Runtime
             if (!ready || !session.AtHome) return;
             try
             {
-                if(entry==null)entry=new TownDriveEntryHall(transform);
+                if (entry == null)
+                {
+                    entry = new TownDriveEntryHall(transform);
+                    surfaces?.Apply(transform.Find("TownDrive.EntryHall"));
+                }
                 if(driverHinge==null)driverHinge=new TownDriveVanHinge(playerRoot);
                 if(departureSound==null)departureSound=new TownDriveDepartureSound(playerRoot,driveCamera.transform);
                 oldCabin=cabin;

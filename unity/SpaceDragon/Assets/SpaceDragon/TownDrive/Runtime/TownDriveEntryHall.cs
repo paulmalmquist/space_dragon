@@ -306,7 +306,7 @@ namespace SpaceDragon.TownDrive.Runtime
             for(int i=0;i<5;i++)
             {
                 Box(Walnut,12.14f,.24f,-13.49f-i*1.38f,1.47f,.42f,1.36f);
-                Box(Herb,12.14f,.65f,-13.49f-i*1.38f,1.38f,.49f,1.32f);
+                Box(0x392b22,12.14f,.448f,-13.49f-i*1.38f,1.38f,.012f,1.29f);
             }
             for(int i=0;i<5;i++)
                 Box(Stone,7.16f+i*1.16f,.06f,-26.67f,1.155f,.050f,1.78f);

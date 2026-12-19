@@ -22,12 +22,31 @@ namespace SpaceDragon.TownDrive.Runtime
         public const double BoardDuration = 3.55;
         public bool Reboarding { get; private set; }
         public double BoardSeconds { get; private set; }
-        public bool ReadyForRoad => Reboarding && BoardSeconds >= BoardDuration;
-        public bool OnStoreWalk => Garden != null && !Reboarding && ArrivalSeconds >= ParkAndExitSeconds;
-        // Retrace the safe path across the open door. The van stays in the
-        // stall after the door latches and the road fades back in.
-        public double ParkingSeconds => Reboarding ? Math.Max(1.8, ParkAndExitSeconds - BoardSeconds * .9) : ArrivalSeconds;
+        private DrivePlazaLane approach, departure;
+        public double ApproachDuration => approach?.Duration ?? 0;
+        public double ExitDuration => departure?.Duration ?? 0;
+        public bool ReadyForRoad => Reboarding && BoardSeconds >= BoardDuration + ExitDuration;
+        public bool LotDrive => Garden != null && (Reboarding ? BoardSeconds >= BoardDuration : ArrivalSeconds < ApproachDuration);
+        // Both boarding clocks stop when paused. On the return trip the
+        // parking clock runs backwards, so the same threshold wakes the dash.
+        public bool CabinPowered => (Departure == null || Departure.SeatTime >= 1.90)
+            && (Garden == null || LotDrive || ParkingSeconds < 2.18);
+        public bool LotConnected => (Reboarding ? departure : approach)?.Connected == true;
+        public DrivePose LotPose {get; private set;}
+        public double LotSteer {get; private set;}
+        public double LotHeight => DrivePlazaLane.Height(LotPose.x, LotPose.z);
+        public bool OnStoreWalk => Garden != null && !Reboarding && ArrivalSeconds >= ApproachDuration + ParkAndExitSeconds;
+        // The last few metres and the open door retain their own local time.
+        public double ParkingSeconds => Reboarding ? Math.Max(1.8, ParkAndExitSeconds - BoardSeconds * .9)
+            : Math.Max(0, ArrivalSeconds - ApproachDuration);
         public DriveParking Parking => new DriveParking(ParkingSeconds, Reboarding);
+        private void UpdateLotPose()
+        {
+            var lane = Reboarding ? departure : approach;
+            LotPose = lane.At(Reboarding ? BoardSeconds - BoardDuration : ArrivalSeconds, out double steering);
+            LotSteer = steering;
+        }
+
         public bool ByStore => Departure == null && Garden == null && DriveGarden.Nearby(Simulation.Route, State);
         public bool CanVisit => ByStore && !Paused && DriveGarden.CanEnter(Simulation.Route, State)
             && (Guide == null || !Guide.Enabled || Guide.Arrived || State.routeS > Guide.ArrivalS + 8);
@@ -54,7 +73,10 @@ namespace SpaceDragon.TownDrive.Runtime
             if (!CanVisit) return false;
             State = State.Clone();
             State.speed = State.velocityX = State.velocityZ = 0;
+            approach = new DrivePlazaLane(State.Pose(), false, Traffic);
+            departure = new DrivePlazaLane(State.Pose(), true, Traffic);
             ArrivalSeconds = 0;
+            UpdateLotPose();
             Garden = new DriveGarden(Find.Found);
             Snap();
             return true;
@@ -64,6 +86,7 @@ namespace SpaceDragon.TownDrive.Runtime
         {
             if (Garden == null) return false;
             Garden = null;
+            approach = departure = null;
             Reboarding = false;
             BoardSeconds = ArrivalSeconds = 0;
             Guide = null;
@@ -131,7 +154,7 @@ namespace SpaceDragon.TownDrive.Runtime
             SetPaused(false);
         }
         public void SetAssist(bool assist){State=State.Clone();State.assist=assist;CheckpointChanged?.Invoke(State);}
-        public void FreshStart(){Guide=null;Garden=null;Reboarding=false;BoardSeconds=ArrivalSeconds=0;Departure=null;State=Simulation.CreateState(State.assist);Traffic=new DriveTraffic(Simulation.Route);Snap();CheckpointChanged?.Invoke(State);}
+        public void FreshStart(){Guide=null;Garden=null;approach=departure=null;Reboarding=false;BoardSeconds=ArrivalSeconds=0;Departure=null;State=Simulation.CreateState(State.assist);Traffic=new DriveTraffic(Simulation.Route);Snap();CheckpointChanged?.Invoke(State);}
         public int Advance(double frameSeconds,DriveInput input)
         {
             if(Paused||input.paused)return 0;
@@ -141,9 +164,17 @@ namespace SpaceDragon.TownDrive.Runtime
             {
                 if (Garden != null)
                 {
-                    if (Reboarding) BoardSeconds = Math.Min(BoardDuration, BoardSeconds + DriveSimulation.StepSeconds);
+                    if (Reboarding)
+                    {
+                        BoardSeconds = Math.Min(BoardDuration + ExitDuration, BoardSeconds + DriveSimulation.StepSeconds);
+                        if (LotDrive) UpdateLotPose();
+                    }
                     else if (OnStoreWalk) Garden.Step(input);
-                    else ArrivalSeconds = Math.Min(ParkAndExitSeconds, ArrivalSeconds + DriveSimulation.StepSeconds);
+                    else
+                    {
+                        ArrivalSeconds = Math.Min(ApproachDuration + ParkAndExitSeconds, ArrivalSeconds + DriveSimulation.StepSeconds);
+                        UpdateLotPose();
+                    }
                     ticks++;
                     Accumulator = Math.Max(0, Accumulator - DriveSimulation.StepSeconds);
                     continue;

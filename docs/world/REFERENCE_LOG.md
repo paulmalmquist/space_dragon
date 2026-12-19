@@ -43,3 +43,14 @@ December 18, 2026 · [SD-109](../decisions/2026-12-18-drive-from-home.md) · Own
 | 2:14–2:29 | Green Shrubs sign, leafy rows and daylight toward the exit | Make the rows readable from the reverse angle. Check exits and light leaks. |
 
 These are visual observations and original staging decisions. No child, other shoppers, private source frames or recorded voices are included in the game. Dimensions, shelf order and the relationship to the street are approximations.
+
+## NR-11 · Minivan cockpit
+
+December 19, 2026 · [SD-113](../../ideas/INBOX.md#minivan-cockpit-references) · [N06](../../ASSET_CHECKLIST.md). Both original 1152 × 1536 JPEGs are filed under **Space Dragon / Car driving / Minivan cockpit**. Keep the images out of the public repository and the player.
+
+| Filed name | Source | Modeling use |
+| --- | --- | --- |
+| Minivan-driver-door-view.jpeg | IMG_5924.jpeg | Compare the three-quarter view through the open door, the dark seat and insert, steering controls, trim, cup holder and closed footwell. |
+| Minivan-dashboard-and-console.jpeg | IMG_5925.jpeg | Check the center screen, silver selector surround and button stack, start ring, dash toy, red flip lid and charging cable. |
+
+Perspective and the existing driver anchor guide placement. Dimensions are estimates. The wheel carries an original emblem. The outside scene, labels and artwork on the bottle are excluded from the model.

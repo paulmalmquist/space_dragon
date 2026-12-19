@@ -6,14 +6,15 @@ using Object = UnityEngine.Object;
 
 namespace SpaceDragon.TownDrive.Runtime
 {
-    /// <summary>Local sources only. The HDR sky, sun, exposure and wet road
-    /// finishes remain owned by the scene and TownDriveAfterRain.</summary>
+    /// <summary>Local sources, contact shading and the scoped daylight rig.
+    /// Keep the imported sky, exposure and wet finishes intact.</summary>
     internal sealed class TownDriveLightPass : IDisposable
     {
         private readonly Transform van, camera, footprint;
         private readonly Vector3 originalPosition;
         private readonly Quaternion originalRotation, flatRotation;
         private readonly Light courtesy;
+        private readonly TownDriveDaylight daylight;
         private float glow;
 
         public TownDriveLightPass(Transform host, Transform van, Transform camera)
@@ -37,6 +38,7 @@ namespace SpaceDragon.TownDrive.Runtime
             // driver's side of the cabin is in range during boarding or exit.
             courtesy = Spot(host, "Van · map light", new Color(1, .83f, .64f), 1.13f, 102);
             courtesy.enabled = false;
+            daylight = new TownDriveDaylight(host.gameObject.scene);
         }
 
         private static Light Spot(Transform parent, string name, Color color, float range, float angle)
@@ -67,13 +69,21 @@ namespace SpaceDragon.TownDrive.Runtime
             return .031f * (front + rear) * Mathf.Clamp01(forward + 7) * Mathf.Clamp01(4.5f - Mathf.Abs(side));
         }
 
-        public void Tick(float dt, bool paused, bool snap, double door = 0)
+        public void Tick(float dt, bool paused, bool snap, double door = 0, bool inLane = false)
         {
+            daylight.Tick(dt, paused);
             var p = van.position;
             if (footprint != null)
             {
-                p.y = .035f + ApronLift(p);
-                footprint.SetPositionAndRotation(p, Quaternion.AngleAxis(van.eulerAngles.y, Vector3.up) * flatRotation);
+                // In the plaza the van is aligned to the ramp, without
+                // suspension lean. Use the same plane for its contact card.
+                if (inLane)
+                    footprint.SetPositionAndRotation(van.TransformPoint(0,.035f,0), van.rotation * flatRotation);
+                else
+                {
+                    p.y = .035f + ApronLift(p);
+                    footprint.SetPositionAndRotation(p, Quaternion.AngleAxis(van.eulerAngles.y, Vector3.up) * flatRotation);
+                }
             }
 
             float target = Mathf.SmoothStep(0, 1, (float)door * 5);
@@ -90,6 +100,7 @@ namespace SpaceDragon.TownDrive.Runtime
 
         public void Dispose()
         {
+            daylight.Dispose();
             if (footprint != null)
             {
                 footprint.localPosition = originalPosition;
@@ -100,6 +111,13 @@ namespace SpaceDragon.TownDrive.Runtime
 
         internal static Light EntrySky(Transform hall)
         {
+            // Soft return from the pale driveway on the underside of the
+            // porch. Its cone ends at the jamb so the closed door stays dark.
+            var porch = Spot(hall, "Entry · porch bounce", new Color(.92f,.95f,1), 2.82f, 112);
+            porch.transform.localPosition = new Vector3(10.93f, 2.34f, -11);
+            porch.transform.localRotation = Quaternion.LookRotation(new Vector3(1,-.74f,0));
+            porch.intensity = .98f;
+
             // A small patch of cool skylight through the door. Start on the
             // inside of the jamb and aim away from the porch towards the rug.
             var light = Spot(hall, "Entry · daylight", new Color(.79f, .9f, 1), 3.6f, 104);
@@ -137,19 +155,25 @@ namespace SpaceDragon.TownDrive.Runtime
             return map;
         }
 
-        // One floor batch and one hinged pane. No projector, depth texture,
-        // shadow map, physics query or full-screen post effect is required.
-        internal static Material FitEntry(Transform hall, Transform hinge, List<Mesh> meshes)
+        // Geometry stays attached to the real lamps and supports. Share one
+        // stereo-safe shader across the house and the garden department.
+        private sealed class LightCards
         {
-            var shader = Resources.Load<Shader>("TownDriveLightPass");
-            if (shader == null || !shader.isSupported) return null;
-            var material = new Material(shader) { name = "Entry · contacts and glass" };
-            var vertices = new List<Vector3>();
-            var triangles = new List<int>();
-            var uv = new List<Vector2>();
-            var colors = new List<Color>();
+            public readonly Material material;
+            private readonly List<Mesh> meshes;
+            private readonly List<Vector3> vertices = new List<Vector3>();
+            private readonly List<int> triangles = new List<int>();
+            private readonly List<Vector2> uv = new List<Vector2>();
+            private readonly List<Color> colors = new List<Color>();
 
-            void Quad(Vector3 p, Vector3 a, Vector3 b, Color data)
+            public LightCards(List<Mesh> meshes, string name)
+            {
+                this.meshes = meshes;
+                var shader = Resources.Load<Shader>("TownDriveLightPass");
+                if (shader != null && shader.isSupported) material = new Material(shader) { name = name };
+            }
+
+            public void Quad(Vector3 p, Vector3 a, Vector3 b, Color data)
             {
                 int i = vertices.Count;
                 vertices.Add(p-a-b); vertices.Add(p+a-b); vertices.Add(p+a+b); vertices.Add(p-a+b);
@@ -160,7 +184,7 @@ namespace SpaceDragon.TownDrive.Runtime
                 triangles.Add(i); triangles.Add(i+2); triangles.Add(i+3);
             }
 
-            void Submit(Transform parent, string name)
+            public void Submit(Transform parent, string name)
             {
                 var mesh = new Mesh { name = name };
                 meshes.Add(mesh);
@@ -181,11 +205,12 @@ namespace SpaceDragon.TownDrive.Runtime
 
             // Widths include the soft edge. Keep these just above tile and
             // below the runner, mat and threshold, so opaque objects occlude them.
-            void Contact(float x, float z, float w, float d, float opacity)
+            public void Contact(float x, float z, float w, float d, float opacity, bool garden = false)
             {
                 int first = vertices.Count;
-                Quad(new Vector3(x, .252f, z), Vector3.right * (.5f*w), Vector3.forward * (.5f*d),
+                Quad(new Vector3(x, garden ? .002f : .252f, z), Vector3.right * (.5f*w), Vector3.forward * (.5f*d),
                     new Color(0, 0, 0, opacity));
+                if (garden) return;
                 // Clip to the surface, preserving the falloff at the cut.
                 // In particular the front posts sit right on the porch edge.
                 for (int i = first; i < first + 4; i++)
@@ -198,7 +223,14 @@ namespace SpaceDragon.TownDrive.Runtime
                     uv[i] = new Vector2((point.x - x)*2/w, (point.z - z)*2/d);
                 }
             }
+        }
 
+        internal static Material FitEntry(Transform hall, Transform hinge, List<Mesh> meshes)
+        {
+            var batch = new LightCards(meshes, "Entry · contacts and glass");
+            if (batch.material == null) return null;
+            void Contact(float x, float z, float w, float d, float opacity)
+                => batch.Contact(x, z, w, d, opacity);
             Contact(16.45f, -11.97f, 2.32f, 1.06f, .26f);
             Contact(17.90f, -9.99f, 2.34f, 1.1f, .24f);
             Contact(14.08f, -9.985f, .72f, .72f, .4f);
@@ -212,13 +244,56 @@ namespace SpaceDragon.TownDrive.Runtime
                 for (int leg = -1; leg <= 1; leg += 2)
                     Contact(16.45f + .735f*side, -11.97f + .154f*leg, .25f, .25f, .42f);
             }
-            Submit(hall, "Entry · floor contacts");
+            // Align the warm lens faces under the three existing brass trims.
+            for (int i = 0; i < 3; i++)
+                batch.Quad(new Vector3(15.4f + 1.6f*i, 3.102f, -11), Vector3.right*.11f,
+                    Vector3.forward*.11f, new Color(0, 1, 0, .91f));
+            batch.Submit(hall, "Entry · floor contacts");
 
             // One pane at the centre of the mortise. The red vertex channel
             // distinguishes the pane from the floor quads in the shared shader.
-            Quad(new Vector3(0, 1.68f, -.646f), Vector3.up * .465f, Vector3.forward * .425f, Color.red);
-            Submit(hinge, "Entry · clear glass");
-            return material;
+            batch.Quad(new Vector3(0, 1.68f, -.646f), Vector3.up * .465f, Vector3.forward * .425f, Color.red);
+            batch.Submit(hinge, "Entry · clear glass");
+            return batch.material;
+        }
+
+        internal static Material FitGarden(Transform room, List<Mesh> meshes)
+        {
+            var batch = new LightCards(meshes, "Nursery · shade and strips");
+            if (batch.material == null) return null;
+            void Shade(float x, float z, float w, float d, float opacity)
+                => batch.Contact(x, z, w, d, opacity, true);
+
+            // Keep the real moving sun/shade boundaries cast by the open
+            // canopy. Block only the ambient fill directly under the benches.
+            for (int side = -1; side <= 1; side += 2)
+            {
+                float bench = side * 2.86f;
+                for (int i = 0; i < 4; i++)
+                {
+                    float z = 3.5f + i * 3.28f;
+                    Shade(bench, z, 2.76f, 4.42f, .30f);
+                    Shade(bench, z - 1.12f, 2.08f, .86f, .43f);
+                    Shade(bench, z + 1.12f, 2.08f, .86f, .43f);
+                }
+                Shade(side * 2.86f, 19.24f, .87f, .82f, .44f);
+                Shade(side * 3.36f, 20.05f, 1.76f, 1.7f, .35f);
+                for (int i = 0; i < 6; i++)
+                {
+                    float z = (float)DriveGarden.FragmentZ + (i - 3.5f)*3;
+                    Shade(side * 2.02f, z, .80f, .75f, .45f);
+                    if (i < 5)
+                        Shade(side * 2.67f, z + 1.5f, 2.57f, 4.52f, .47f);
+
+                    // The six pairs of tubes are already modelled in Building.
+                    // Add a luminous face underneath each of their diffusers.
+                    batch.Quad(new Vector3(side * 1.28f, 5.439f, 21.05f + i*3.49f),
+                        Vector3.right*.139f, Vector3.forward*1.14f, new Color(0, 1, 1, .94f));
+                }
+            }
+            Shade(-2.8f, 18.36f, 1.62f, 2.78f, .32f);
+            batch.Submit(room, "Nursery · footings and lamp faces");
+            return batch.material;
         }
     }
 }

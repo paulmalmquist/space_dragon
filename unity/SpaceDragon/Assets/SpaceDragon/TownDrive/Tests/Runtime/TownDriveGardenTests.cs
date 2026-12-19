@@ -76,7 +76,7 @@ namespace SpaceDragon.TownDrive.Runtime.Tests
             Advance(300);
             Assert.That(session.ArrivalSeconds, Is.EqualTo(arrival));
             session.SetPaused(false);
-            Advance(240);
+            for (int ticks=0; ticks<3000 && !session.OnStoreWalk; ticks++) Advance(1);
             Assert.That(session.OnStoreWalk, Is.True);
             session.Interact();
             Advance(360);

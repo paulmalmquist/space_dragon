@@ -6,9 +6,12 @@
 param(
   [string]$EditorPath,
   [switch]$Smoke,
+  [switch]$Movie,
+  [string]$FFmpegPath,
   [switch]$OpenReview
 )
 $ErrorActionPreference = 'Stop'
+if ($Movie) { $Smoke = $true }
 if ($OpenReview -and -not $Smoke) { throw "Opening a review requires a fresh -Smoke run." }
 $repo = (Resolve-Path -LiteralPath (Join-Path $PSScriptRoot '../..')).Path
 $project = Join-Path $repo 'unity/SpaceDragon'
@@ -86,14 +89,20 @@ if (-not $Smoke) {
 # manually closed player can return zero, so require the final gameplay marker.
 $evidence = Join-Path $repo ('artifacts/unity-town-journey/' + [DateTime]::UtcNow.ToString('yyyyMMdd-HHmmss-fff'))
 New-Item -Path $evidence -ItemType Directory | Out-Null
+Copy-Item -LiteralPath (Join-Path $output 'town-drive-build-receipt.json') -Destination $evidence
 $log = Join-Path $evidence 'player.log'
 $playerArgs = @('-journeySmoke','-journeyArtifacts',$evidence,'-screen-fullscreen','0',
   '-screen-width','1280','-screen-height','720','-logFile',$log) | ForEach-Object { '"' + $_ + '"' }
+if ($Movie) {
+  $playerArgs += '-journeyMovie'
+  Write-Host 'Recording native player frames and game audio. Keep the game window visible.'
+}
 Write-Host "Running the journey in the Windows player. Keep its window in focus. Log: $log"
 $player = Start-Process -FilePath $exe -WorkingDirectory $output -ArgumentList $playerArgs -PassThru
-if (-not $player.WaitForExit(600000)) {
+$timeoutMinutes = if ($Movie) { 60 } else { 10 }
+if (-not $player.WaitForExit(60000 * $timeoutMinutes)) {
   if (-not $player.HasExited) { $player.Kill() }
-  throw "The journey player did not finish in ten minutes. See $log"
+  throw "The journey player did not finish in $timeoutMinutes minutes. See $log"
 }
 $player.Refresh()
 if ($player.ExitCode -ne 0 -or -not (Test-Path -LiteralPath $log -PathType Leaf) -or
@@ -103,6 +112,16 @@ if ($player.ExitCode -ne 0 -or -not (Test-Path -LiteralPath $log -PathType Leaf)
 }
 # Validate the full sequence and build a private, single-file contact sheet.
 # A plain -Smoke run is unattended. Only the interactive review launcher opts in.
+$journey = Get-Content -LiteralPath (Join-Path $evidence 'journey.json') -Raw -Encoding UTF8 | ConvertFrom-Json
+if ([guid]$receipt.buildGuid -eq [guid]::Empty -or [guid]$journey.buildGuid -ne [guid]$receipt.buildGuid) {
+  throw 'The journey was recorded by a different player than the one just built.'
+}
 $review = & (Join-Path $PSScriptRoot 'Write-TownJourneyReview.ps1') -Evidence $evidence -UnityVersion $version
+if ($Movie) {
+  & (Join-Path $PSScriptRoot 'Write-TownJourneyMovies.ps1') -Evidence $evidence -FFmpegPath $FFmpegPath
+}
 Write-Output "Unity Windows player journey passed. Open $review"
-if ($OpenReview) { Start-Process -FilePath $review }
+if ($OpenReview) {
+  Start-Process -FilePath $review
+  if ($Movie) { Start-Process -FilePath (Join-Path $evidence 'movies') }
+}

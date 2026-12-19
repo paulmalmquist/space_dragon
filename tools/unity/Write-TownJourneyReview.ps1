@@ -25,10 +25,11 @@ $shots = @(
   @('hall', 'Downstairs hall', 'Hold W to walk', 'Check the view through the front door and the light on the floor.'),
   @('threshold', 'Front door', 'Space or F to open', 'Is there enough room to walk past the swinging door?'),
   @('driveway', 'Driveway', 'Hold W to approach', 'Check the van, tire shadows and the edge of the path.'),
-  @('boarding', 'Driver door', 'Space or F to board', 'Watch the gap between the camera, door frame and mirror.'),
-  @('road', 'On the road', 'At the stop sign, release W and press it again', 'Check the eye level, windshield and dashboard.'),
+  @('boarding', 'Driver door', 'Space or F to board', 'Check the open door, wheel, dark screens and bottle before the driver sits down.'),
+  @('road', 'On the road', 'At the stop sign, release W and press it again', 'Check the lit speed display and mirror. The dash toy should clear the road view.'),
   @('neighborhood', 'Neighborhood', 'Hold W to follow the route', 'Do the homes, people and passing cars feel grounded?'),
   @('approach', 'Home Depot approach', 'S to brake', 'Can you recognize the store before the prompt appears?'),
+  @('turn-in', 'Store driveway', 'Drag to look around', 'Check the curb cut and the continuous view from Jog into the parking lot.'),
   @('parking', 'Parking bay', 'F to park when stopped', 'Check the approach angle and clearance beside the van.'),
   @('crossing', 'Pedestrian crossing', 'W to cross the lot', 'Can you find the garden entrance from the parking space?'),
   @('nursery', 'Garden center', 'Space to follow the signal', 'Look for shade, plant tables and a clear path into the covered aisle.'),
@@ -36,6 +37,7 @@ $shots = @(
   @('recovered', 'Piece recovered', 'Wait a second, then press Space or F to turn back', 'Has the fragment left the shelf? Look for the confirmation.'),
   @('exit', 'Garden exit', 'W / S to walk or Space / F for assist', 'Is the parked van visible from the nursery? Look for a clear route through the lot.'),
   @('reboarding', 'Getting back in', 'Space or F at the van to climb in', 'Check the clearance between the camera and the open door.'),
+  @('lot-exit', 'Leaving the bay', 'Drag to look around', 'Check parked car clearance and the turn back to Jog Road.'),
   @('returned', 'Back in the van', 'Q and E to look around', 'Compare this view with the store approach. The van should be back in place.')
 )
 

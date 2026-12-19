@@ -1,6 +1,6 @@
 # Space Dragon · Order of operations
 
-**Working plan · Updated December 18, 2026** · [Current milestone](docs/plans/CURRENT_MILESTONE.md) · [What works today](docs/project/STATUS.md) · [Idea inbox](ideas/INBOX.md)
+**Working plan · Updated December 19, 2026** · [Current milestone](docs/plans/CURRENT_MILESTONE.md) · [What works today](docs/project/STATUS.md) · [Idea inbox](ideas/INBOX.md)
 
 **The next milestone is a child coming back tomorrow.** They press Continue, see yesterday’s part on the unfinished dragon, hear a little more of the SOS and know where to go next.
 
@@ -8,7 +8,7 @@
 
 | Work | Next move | What to bring back |
 | --- | --- | --- |
-| Unity player · team | [Review the 15 native views](docs/reports/2026-12-18-unity-immersion.md) from the hall through the return to the van. Listen on a regular run. | A Windows build receipt, playthrough and first visible break in continuity. |
+| Unity player · team | [Record the trip](docs/reports/2026-12-19-native-immersion.md) from the front hall to the pickup and back to Jog Road. | Four Windows player videos with a matching build ID. Compare the [minivan interior](docs/reports/2026-12-19-native-immersion.md#inside-the-minivan) with both private photos during boarding and reboarding. |
 | Story · Paul | Describe the family’s first ordinary evening on Viera. Pick a sound, line or ritual we can plant in the living room on Earth. | A paragraph or voice memo is enough to start the full outline. |
 | Review environments · team | [Clean up and sync the review builds](REVIEW_ENVIRONMENTS.md#cleanup-and-sync-checklist) before comparing them. See the [complete proposed menu](REVIEW_ENVIRONMENTS.md#proposed-review-menu). | One current launch path per build, each showing its revision, scene, save scope and last verification. Preserve rollback copies. |
 | Playability · team | [Play the opening minute](docs/reports/2026-12-18-first-contact.md). Regenerate First Contact on Windows. Compare Luke’s movement with the [Relay Run draft](https://github.com/paulmalmquist/space_dragon/pull/38). | One uncut controller recording, performance measurements and the first three things that broke the illusion. |
@@ -90,6 +90,7 @@ Use the [existing Unity project and C#](docs/decisions/2026-12-18-unity-authorit
 ### 5. Environment
 
 - [ ] **Departure · SD-108.** Check all five areas on one route. Walk from the hall, watch the van come into view, check the driver door and listen to the cabin, look for movement along the curb, and measure frame times at the worst corner on the family PC. Review both turn assistance and manual steering. Resolve parking and exiting the van before making this a campaign requirement.
+- [ ] **Immersion · [SD-112](docs/reports/2026-12-19-native-immersion.md).** Check for repetitive planting, floating street furniture, washed out or sparkling surfaces, moving shadow seams, traffic repetition and wheel slip at the driveway. Preserve the player captures locally.
 - [ ] **Native trip · [SD-111](docs/reports/2026-12-18-unity-immersion.md).** Compare the entry glass, van motion and neighborhood sound against the references. Interrupt the return walk and board again. Record the first break with the build ID. Keep player evidence local.
 - [ ] **Garden center · SD-109 and SD-110.** Compare [NR-10](docs/world/REFERENCE_LOG.md#nr-10--garden-center-walkthrough) with the Unity player. Check the parking handoff, crossing and signal through the covered aisle. Decide which part this is with Paul before wiring it to the return and Assembly.
 
@@ -190,6 +191,8 @@ Paul can send a sentence, a scene, a correction, a reference or a playtest obser
 
 | Date | Source | Change | Next review |
 | --- | --- | --- | --- |
+| 2026-12-19 | [SD-113](ideas/INBOX.md#minivan-cockpit-references) | Added N06 to the same rehearsal. Priorities unchanged. | Compare the driver doorway and the center stack in one build. |
+| 2026-12-19 | [SD-112](ideas/INBOX.md#native-immersion-and-player-videos) | Focused the next review on all six immersion changes together. Priority order unchanged. | [Record and review the Windows player](docs/reports/2026-12-19-native-immersion.md). |
 | 2026-12-18 | [SD-111](ideas/INBOX.md#unity-journey-immersion) | Extended the Unity trip through reboarding. Native review remains first. | [Review the new light, sound and motion](docs/reports/2026-12-18-unity-immersion.md) on Windows. |
 | 2026-12-18 | [SD-110](ideas/INBOX.md#unity-and-c-as-the-source-of-truth) | Paul chose Unity and C# as production authority. Verify the full native trip before expanding the world. The story priorities remain in place. | [Windows rehearsal](docs/reports/2026-12-18-unity-journey.md) and family playtest. |
 | 2026-12-18 | [SD-001 follow-up](ideas/INBOX.md#december-18-2026--living-production-order-sd-001) | Established the 16 priorities, the return-home milestone and a proposed mission board. | Incorporate the next story idea or the first native playtest findings. |

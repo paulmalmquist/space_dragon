@@ -1,5 +1,9 @@
 # Current project state
 
+**SD-113 · December 19, 2026.** The [family minivan](../reports/2026-12-19-native-immersion.md#inside-the-minivan) has new trim, cabin props and a display power cycle in Unity C#. Inspect the open door and occupied seat in the Windows player. Both source photos remain private.
+
+**SD-112 · December 19, 2026.** The [six Unity changes](../reports/2026-12-19-native-immersion.md) are in the Town Drive source. All 67 managed tests passed. An Editor startup failure blocked native verification. Windows build, 17 views, four videos, frame times and owner review remain open.
+
 **SD-111 · December 18, 2026.** [Unity immersion and reboarding](../reports/2026-12-18-unity-immersion.md) adds the return through the garden, a steady camera and an isolated Windows review. All 61 managed cases passed. The native build, sound and picture review remain open.
 
 **SD-110 · December 18, 2026.** [Unity and C#](../decisions/2026-12-18-unity-authority.md) now own production gameplay. The [Windows journey](../reports/2026-12-18-unity-journey.md) connects the hall, departure, drive, parking bay and garden search. Managed end-to-end tests passed. The actual Unity player still needs a licensed build and visual review.

@@ -1,5 +1,9 @@
 # What comes next
 
+**SD-113 · December 19, 2026.** Compare [the cabin](../reports/2026-12-19-native-immersion.md#inside-the-minivan) against both views during the same SD-112 player review. Check map clearance and look for wheel or shadow separation at the raised crossing.
+
+**SD-112 · December 19, 2026.** [Record the Windows trip](../reports/2026-12-19-native-immersion.md) before expanding the route. Examine the sun and materials in motion, moving and parked silhouettes, repeated street details and tire contact from Jog Road to the bay and back. Retest manual steering at normal speed.
+
 **SD-111 · Review the round trip.** [Run the Windows gallery](../reports/2026-12-18-unity-immersion.md), then play with sound. Check the first door, drive, shelf and return against the reference before prioritizing the retail junction.
 
 **SD-110 · Unity player first.** [Verify the complete Windows trip](../reports/2026-12-18-unity-journey.md) on the family PC. Check manual steering and the staged parking transition against the drive reference before mapping the remaining turn-in. Review the aisle with Paul before connecting the recovery to Assembly.

@@ -75,6 +75,76 @@ namespace SpaceDragon.TownDrive.Runtime.Tests
             Assert.That(done(), Is.True, "Stalled at " + drive.State.routeS + " m, " + drive.State.checkpointId);
         }
 
+        [TestCase(false)] [TestCase(true)]
+        public void BothForecourtLanesClearTheBarricadesAndImportedStaticBodies(bool returning)
+        {
+            var road = new DrivePose { x = -648.616, z = 180.47, yaw = 0 };
+            var lane = new DrivePlazaLane(road, returning);
+            Assert.That(lane.Connected, Is.True);
+            Assert.That(lane.Duration, Is.InRange(20d, 45d));
+            var bay = new DriveParking(0);
+            var first = lane.At(0, out _);
+            var last = lane.At(lane.Duration, out _);
+            var gate = returning ? last : first;
+            var stall = returning ? first : last;
+            Assert.That(gate.x, Is.EqualTo(road.x));
+            Assert.That(gate.z, Is.EqualTo(road.z));
+            Assert.That(gate.yaw, Is.EqualTo(road.yaw));
+            Assert.That(gate.speed, Is.Zero);
+            Assert.That(stall.x, Is.EqualTo(DrivePlazaLane.InX));
+            Assert.That(stall.z, Is.EqualTo(DrivePlazaLane.OriginZ + (returning ? DriveParking.ParkedZ : bay.VanZ)));
+            Assert.That(stall.yaw, Is.Zero);
+            Assert.That(stall.speed, Is.EqualTo(returning ? 0 : bay.Speed));
+            var bodies = new List<DriveObstacle>();
+            foreach (var o in data.closureObstacles) if (o.z>145 && o.x < -565) bodies.Add(o);
+            foreach (var o in obstacles) if (o.z>145 && o.x < -565) bodies.Add(o);
+            double previousHeight = 0;
+            var previous = first;
+            double clearance = double.PositiveInfinity;
+            bool crossing=false;
+            for (int i=1;i<=Math.Ceiling(60*lane.Duration);i++)
+            {
+                var p = lane.At(i/60d, out double steer);
+                double dx=p.x-previous.x,dz=p.z-previous.z;
+                double turn = Math.Atan2(Math.Sin(p.yaw-previous.yaw),Math.Cos(p.yaw-previous.yaw));
+                double height = DrivePlazaLane.Height(p.x,p.z);
+                if (p.z>234 && p.z<237)
+                {
+                    crossing=true;
+                    if (p.x < -616 || height < .2) Assert.Fail("Not on the raised crossing");
+                }
+                if (!(dx*dx+dz*dz < .13*.13 && Math.Abs(steer)<=1 && Math.Abs(turn)<.025 &&
+                      Math.Abs(p.speed-previous.speed)<.048 && Math.Abs(height-previousHeight)<.021))
+                    Assert.Fail("Discontinuity at tick "+i+" ("+p.x+", "+p.z+")");
+                // Swept minivan footprint, including extra clearance at the mirrors.
+                double c=Math.Cos(p.yaw),s=Math.Sin(p.yaw);
+                foreach (var o in bodies)
+                {
+                    double u=o.x-p.x,v=o.z-p.z;
+                    double side=Math.Max(0,Math.Abs(u*c-v*s)-1.13);
+                    double end=Math.Max(0,Math.Abs(u*s+v*c)-2.606);
+                    clearance=Math.Min(clearance,Math.Sqrt(side*side+end*end)-o.radius);
+                }
+                previousHeight = height;
+                previous=p;
+            }
+            Assert.That(crossing,Is.True);
+            Assert.That(clearance,Is.GreaterThan(.15));
+            TestContext.WriteLine($"Lane {lane.Duration:F2}s, minimum imported proxy clearance {clearance:F2}m");
+        }
+
+        [Test] public void LateOrWrongWayStopsJoinTheApronWithoutCrossingTheClosure()
+        {
+            foreach(var point in new[] { new DrivePose{x=-699,z=241,yaw=-1.57},new DrivePose{x=-648,z=180,yaw=Math.PI} })
+            {
+                var arrival=new DrivePlazaLane(point,false);
+                var exit=new DrivePlazaLane(point,true);
+                Assert.That(arrival.Connected || exit.Connected,Is.False);
+                Assert.That(arrival.At(0,out _).z,Is.EqualTo(DrivePlazaLane.InCut));
+                Assert.That(exit.At(exit.Duration,out _).z,Is.EqualTo(DrivePlazaLane.OutCut));
+            }
+        }
+
         [Test] public void VanStopsBeforeTheDriverStepsThroughTheOpenDoor()
         {
             var first = new DriveParking(0);
@@ -109,6 +179,7 @@ namespace SpaceDragon.TownDrive.Runtime.Tests
         }
 
         [TestCase(1, false)]
+        [TestCase(2, false)] // 30 Hz player capture, two simulation steps per frame
         [TestCase(3, false)]
         [TestCase(3, true)]
         [TestCase(6, false)]
@@ -119,9 +190,12 @@ namespace SpaceDragon.TownDrive.Runtime.Tests
             Assert.That(drive.Interact(), Is.True);
             RunTo(() => drive.Departure.AtVan, 22, gas, step);
             Assert.That(drive.Interact(), Is.True);
+            RunTo(() => drive.Departure.SeatTime > 1.12, 2, gas, step);
+            Assert.That(drive.CabinPowered, Is.False);
             RunTo(() => drive.Departure.Phase == DeparturePhase.Driveway, 4, gas, step);
             Assert.That(drive.State.speed, Is.Zero);
             drive.Advance(step * DriveSimulation.StepSeconds, default);
+            Assert.That(drive.CabinPowered, Is.True);
             RunTo(() => drive.Guide.AtStop, 20, gas, step);
             Assert.That(drive.Guide.WaitingForRelease, Is.True);
             if (reload) drive.Advance(.1, gas);
@@ -141,7 +215,11 @@ namespace SpaceDragon.TownDrive.Runtime.Tests
             var parked = drive.State.Clone();
             double trafficTime = drive.Traffic.ElapsedSeconds;
             Assert.That(drive.VisitGarden(), Is.True);
-            RunTo(() => drive.OnStoreWalk, 6, default, step);
+            Assert.That(drive.LotDrive, Is.True);
+            if (!reload) Assert.That(drive.LotConnected, Is.True);
+            RunTo(() => drive.OnStoreWalk, 50, default, step);
+            Assert.That(drive.LotDrive, Is.False);
+            Assert.That(drive.CabinPowered, Is.False);
             Assert.That(drive.Garden.Z, Is.LessThan(-12.5));
             RunTo(() => drive.Garden.Close && drive.Garden.Z >= 31, 34, gas, step);
             Assert.That(memory.PieceWrites, Is.Zero);
@@ -156,12 +234,27 @@ namespace SpaceDragon.TownDrive.Runtime.Tests
             Assert.That(drive.OnStoreWalk, Is.False);
             RunTo(() => drive.Parking.Door > .99, 2, default, step);
             drive.SetPaused(true);
+            Assert.That(drive.CabinPowered, Is.False);
             var board = drive.BoardSeconds;
             drive.Advance(.1, gas);
             Assert.That(drive.BoardSeconds, Is.EqualTo(board));
             drive.SetPaused(false);
             Assert.That(drive.Interact(), Is.False);
-            RunTo(() => drive.ReadyForRoad, 4, gas, step);
+            RunTo(() => drive.LotDrive, 4, gas, step);
+            if (!reload) Assert.That(drive.LotConnected, Is.True);
+            Assert.That(drive.CabinPowered, Is.True);
+            var laneStart = drive.LotPose;
+            drive.SetPaused(true);
+            drive.Advance(.1, gas);
+            Assert.That(drive.LotPose, Is.EqualTo(laneStart));
+            drive.SetPaused(false);
+            RunTo(() => drive.ReadyForRoad, 50, gas, step);
+            if (drive.LotConnected)
+            {
+                Assert.That(drive.LotPose.x, Is.EqualTo(parked.x));
+                Assert.That(drive.LotPose.z, Is.EqualTo(parked.z));
+                Assert.That(drive.LotPose.yaw, Is.EqualTo(parked.yaw));
+            }
             Assert.That(drive.Parking.Door, Is.Zero);
             Assert.That(drive.Parking.Speed, Is.Zero);
             Assert.That(drive.Parking.VanZ, Is.EqualTo(DriveParking.ParkedZ));
@@ -178,7 +271,7 @@ namespace SpaceDragon.TownDrive.Runtime.Tests
             Assert.That(drive.State.visited, Is.EqualTo(parked.visited));
             Assert.That(drive.VisitGarden(), Is.True);
             Assert.That(drive.Garden.PreviouslyFound, Is.True);
-            RunTo(() => drive.OnStoreWalk, 6, default, step);
+            RunTo(() => drive.OnStoreWalk, 50, default, step);
             drive.Interact();
             RunTo(() => drive.Garden.Close, 36, default, step);
             Assert.That(drive.Interact(), Is.True);

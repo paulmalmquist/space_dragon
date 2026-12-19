@@ -1,5 +1,9 @@
 # Current milestone
 
+**SD-113 · December 19, 2026.** Use [the boarding and driving views](../reports/2026-12-19-native-immersion.md#inside-the-minivan) in the 17-shot rehearsal to check the family minivan. Record any obstruction with the build ID and time.
+
+**SD-112 · December 19, 2026.** [Capture the continuous trip](../reports/2026-12-19-native-immersion.md) in the actual Windows player. Review the front door, van entry, neighborhood, turn-in, aisle pickup and return. Record the first visible problem with its time and build ID. The 17 views supersede the earlier 15-view checklist.
+
 **SD-111 · December 18, 2026.** [Inspect the first native trip](../reports/2026-12-18-unity-immersion.md) including the walk out of the nursery and reboarding. The 15-frame rehearsal and regular playthrough are both pending on Windows. Campaign installation remains separate.
 
 **SD-110 · December 18, 2026.** The first production target is the [Unity drive from home to the garden center](../reports/2026-12-18-unity-journey.md). Run the Windows rehearsal, then inspect the real playthrough, especially the driver door, first stop, fade into the lot, shelf and return. Hold off on assigning an Assembly role to the piece.

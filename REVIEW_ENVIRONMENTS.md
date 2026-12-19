@@ -8,7 +8,7 @@
 
 ## Which version should I open?
 
-**Production review · SD-110 and SD-111.** Double-click [Review Space Dragon.cmd](Review%20Space%20Dragon.cmd) to build the [Unity Windows journey](docs/reports/2026-12-18-unity-immersion.md), run the isolated rehearsal and open a private 15-frame gallery. Use `"Start Space Dragon.cmd" -Smoke` to print the gallery path without opening it. Browser and HTML rows cover earlier comparisons and features pending migration.
+**Production review · SD-112.** [Record Space Dragon.cmd](Record%20Space%20Dragon.cmd) builds the [Unity Windows journey](docs/reports/2026-12-19-native-immersion.md), runs the rehearsal with a dedicated save and opens the private gallery and movies folder. [Review Space Dragon.cmd](Review%20Space%20Dragon.cmd) runs just the 17-view rehearsal. Both use the same player target. Keep older browser comparisons separate.
 
 | Question | Start here | What the result tells us |
 | --- | --- | --- |

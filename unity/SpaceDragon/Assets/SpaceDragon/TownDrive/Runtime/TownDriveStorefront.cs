@@ -79,6 +79,7 @@ namespace SpaceDragon.TownDrive.Runtime
                 Submit("Warehouse · pickup and entrance");
                 Portal();
                 Submit("Garden center · shade and annuals");
+                AccessLanes(true);
                 Lot();
                 Submit("Forecourt · parking and lights");
                 var texture = new Texture2D(16,16,TextureFormat.RGBA32,false)
@@ -237,6 +238,115 @@ namespace SpaceDragon.TownDrive.Runtime
                 }
             }
 
+            // Width and crowns in scene metres. The existing through road
+            // ends at a police cordon. Both turns use the shopping side.
+            static Vector3 LanePoint(double x,double z,float raise=0) =>
+                new Vector3((float)(x-DrivePlazaLane.OriginX),(float)DrivePlazaLane.Height(x,z)+raise,
+                    (float)(z-DrivePlazaLane.OriginZ));
+
+            void AccessLanes(bool paintLines)
+            {
+                // Driveway cuts slope up over the existing pavement and then
+                // run beside the original plaza parking, west of the lamp.
+                foreach(double z in new[] { DrivePlazaLane.InCut, DrivePlazaLane.OutCut })
+                {
+                    double[] xs = { -643, -640, -634, -631, -626 };
+                    for(int i=1;i<xs.Length;i++)
+                    {
+                        double a=xs[i-1], b=xs[i];
+                        double w=i==1?4.7:3.32;
+                        if (!paintLines)
+                            Face(Steel,LanePoint(a,z-w),LanePoint(a,z+w),LanePoint(b,z+3.32),LanePoint(b,z-3.32));
+                        else foreach (int side in new[] {-1,1})
+                        {
+                            double u=z+side*(w-.24),v=z+side*3.08;
+                            Face(White,LanePoint(a,u-.055,.009f),LanePoint(a,u+.055,.009f),
+                                LanePoint(b,v+.055,.009f),LanePoint(b,v-.055,.009f));
+                        }
+                    }
+                }
+
+                // The crossing over the closed arm is a raised asphalt table.
+                // Sloping both ends avoids revealing the imported median.
+                const double west=DrivePlazaLane.OutX-2.8, east=DrivePlazaLane.InX+2.8;
+                double[] stations = { 158.18, 191, 202, 206, 210, 214, 218, 223, 231, 253, 256 };
+                double[] left  = { -626, -626, -626, -626, -625, -623, -620, -618, west, west, west };
+                double[] right = { -617.5, -617.5, -617.5, -615, -610, -604, -600, east, east, east, east };
+                for(int i=1;i<stations.Length;i++)
+                {
+                    double a=stations[i-1],b=stations[i];
+                    if (!paintLines)
+                    {
+                        Face(Steel,LanePoint(left[i-1],a),LanePoint(left[i],b),LanePoint(right[i],b),LanePoint(right[i-1],a));
+                        // Fill the raised edges so road-level sightlines never
+                        // show a hovering deck. Leave both kerb cuts open.
+                        void Edge(double x0,double z0,double x1,double z1)
+                        {
+                            var start=LanePoint(x0,z0);
+                            var end=LanePoint(x1,z1);
+                            Face(Steel,start-Vector3.up*.32f,start,end,end-Vector3.up*.32f);
+                        }
+                        if (a>=191) Edge(left[i-1],a,left[i],b);
+                        Edge(right[i],b,right[i-1],a);
+                    }
+                    else
+                    {
+                        // A centre stripe carries the eye through the bend.
+                        void Stripe(double x0,double x1,int color)
+                        {
+                            Face(color,LanePoint(x0-.06,a,.011f),LanePoint(x1-.06,b,.011f),
+                                LanePoint(x1+.06,b,.011f),LanePoint(x0+.06,a,.011f));
+                        }
+                        if (a>=191) Stripe(left[i-1]+.33,left[i]+.33,White);
+                        Stripe(right[i-1]-.33,right[i]-.33,White);
+                        if (a>=191) Stripe((left[i-1]+right[i-1])*.5,(left[i]+right[i])*.5,Yellow);
+                    }
+                }
+                if (!paintLines) return;
+                foreach(double z in new[] {DrivePlazaLane.InCut,DrivePlazaLane.OutCut})
+                {
+                    var p=LanePoint(-635.4,z);
+                    for(int i=-3;i<=3;i++)
+                        Box(White,p.x,p.y+.008f,p.z+i*.86f,1.75f,.015f,.35f);
+                    var post=LanePoint(-632,z-4);
+                    Round(Concrete,post.x,0,post.z,.205f,.205f,.52f);
+                    Round(Yellow,post.x,.52f,post.z,.094f,.094f,.67f);
+                    Round(White,post.x,1.02f,post.z,.099f,.099f,.052f);
+                }
+                // Chevron arrowheads lie flat on the drive. The van can
+                // pull through and loop around the outer end of the row.
+                void Arrow(float x,float y,float z,int direction)
+                {
+                    Box(White,x,y,z,.19f,.012f,1.68f);
+                    var p=new Vector3(x,y+.008f,z+direction*.69f);
+                    var across=Vector3.right*direction;
+                    var ahead=new Vector3(0,0,direction);
+                    for(int side=-1;side<=1;side+=2)
+                    {
+                        var wing=p+across*(side*.83f)-ahead*.26f;
+                        var v=p+ahead*.62f;
+                        if(side==1) Face(White,wing,v,v+ahead*.31f,wing+ahead*.31f);
+                        else Face(White,wing+ahead*.31f,v+ahead*.31f,v,wing);
+                    }
+                }
+                foreach (double x in new[]{DrivePlazaLane.InX,DrivePlazaLane.OutX})
+                {
+                    int direction=x==DrivePlazaLane.InX?1:-1;
+                    foreach(double z in new[]{240,267,287,303})
+                    {
+                        var p=LanePoint(x,z);
+                        Arrow(p.x,p.y+.009f,p.z,direction);
+                    }
+                }
+                // Stucco wayfinder panels framed in orange at the turn in.
+                var sign=LanePoint(-614,187);
+                foreach(float dx in new[]{-2f,2f})
+                    Box(Steel,sign.x+dx,.88f,sign.z,.096f,1.76f,.096f);
+                Box(Orange,sign.x,1.84f,sign.z,5.18f,1.48f,.14f);
+                Box(Green,sign.x,1.84f,sign.z-.09f,5,.13f*10,.07f);
+                Sign("GARDEN",sign.x,1.84f,sign.z-.131f,3.65f,.96f);
+            }
+
             void Pavement()
             {
                 // The existing terrain sits at -7 cm. Keep the pedestrian path,
@@ -263,6 +373,7 @@ namespace SpaceDragon.TownDrive.Runtime
                         new Vector3((b-a)*.5f,0,0),new Vector3(0,0,(back-front)*.5f));
                 }
                 // Stop east of the Jog continuation and its closed sidewalk.
+                AccessLanes(false);
                 Slab(-28,35,-88,-4);
                 Slab(-92,-28,-16,-4);
                 for(int j=0;j<vertices.Count;j++)uv[j]=new Vector2(vertices[j].x,vertices[j].z)/3;
@@ -455,7 +566,7 @@ namespace SpaceDragon.TownDrive.Runtime
                         }
                     }
                 }
-                Box(Concrete,-11.5f,.11f,-87,30,.22f,1.55f);
+                Box(Concrete,-21.5f,.11f,-87,10,.22f,1.55f);
                 Box(Concrete,24,.11f,-87,18,.22f,1.55f);
                 const float pitch=3.2f;
                 var rng=new System.Random(55);
@@ -468,10 +579,13 @@ namespace SpaceDragon.TownDrive.Runtime
                         for(int i=0;i<=7;i++)
                         {
                             float line=side*(1.85f+i*pitch);
-                            Box(0xe4e2d5,line,.006f,z,.089f,.012f,6.13f);
+                            // The inbound aisle ends at the open drive-through bay.
+                            // The western aisle stays clear through all four rows.
+                            bool inbound = side>0 && row>0;
+                            if (!(inbound && i==1 || side<0 && i==2))
+                                Box(0xe4e2d5,line,.006f,z,.089f,.012f,6.13f);
                             if(i==7)continue;
-                            // Leave the nearest right stall empty for the family van.
-                            if(side>0&&i==0&&row==0)continue;
+                            if (side>0 && (i==0 || inbound && i==1) || side<0 && (i==1 || i==2)) continue;
                             float x=line+side*pitch*.5f;
                             Box(Concrete,x,.069f,z+2.75f,1.7f,.138f,.19f);
                             if(rng.Next(10)<4)continue;

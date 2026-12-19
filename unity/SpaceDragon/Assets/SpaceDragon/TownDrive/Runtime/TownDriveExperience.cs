@@ -65,11 +65,14 @@ namespace SpaceDragon.TownDrive.Runtime
         private TownDriveRoadSound roadSound;
         private TownDriveLightPass lightPass;
         private TownDriveWildlife wildlife;
+        private TownDriveStreetscape streetscape;
+        private TownDrivePlanting planting;
+        private TownDriveSurfaces surfaces;
         private bool steadyCamera;
         private readonly List<(DrivePedestrian person, DrivePedestrianPose pose, double distance)> nearby
             = new List<(DrivePedestrian, DrivePedestrianPose, double)>();
         private readonly Dictionary<Transform,Quaternion> wheelBases=new Dictionary<Transform,Quaternion>();
-        private readonly List<GameObject> cabinDetails=new List<GameObject>();
+        private TownDriveCockpit cockpit;
         private Transform steeringWheel,headrest;
         private TownDriveDashboard dashboard;
         private readonly TownDriveAfterRain afterRain = new TownDriveAfterRain();
@@ -78,8 +81,6 @@ namespace SpaceDragon.TownDrive.Runtime
         private readonly Dictionary<string,GameObject> trafficModels=new Dictionary<string,GameObject>(),walkerModels=new Dictionary<string,GameObject>();
         private readonly Dictionary<string,TrafficAppearance> trafficAppearance=new Dictionary<string,TrafficAppearance>();
         private TownDrivePedestrianGrounding[] walkerGrounding=Array.Empty<TownDrivePedestrianGrounding>();
-        private sealed class TrafficAppearance {public readonly List<Renderer> brakes=new List<Renderer>();}
-        private static readonly string[] TrafficPaints={"#e6e8e5","#27323c","#a5a9ad","#792629","#284756","#b4aa91","#d8dce2","#38483a"};
         private readonly List<DriveTrafficSnapshot> trafficSnapshot=new List<DriveTrafficSnapshot>();
         private readonly List<DriveWalkerSnapshot> walkerSnapshot=new List<DriveWalkerSnapshot>();
         private readonly HashSet<string> activeTraffic=new HashSet<string>(),activeWalkers=new HashSet<string>();
@@ -148,13 +149,16 @@ namespace SpaceDragon.TownDrive.Runtime
                         axles.Add((node, playerRoot.InverseTransformPoint(node.position),
                             Quaternion.Inverse(playerRoot.rotation) * node.rotation));
                     if(node.name=="drive.car.steering-wheel"){steeringWheel=node;steeringBase=node.localRotation;}
-                    if(node.name.StartsWith("drive.car.cabin-detail",StringComparison.Ordinal)||node.name=="drive.car.steering-detail")cabinDetails.Add(node.gameObject);
                     if(node.name=="drive.car.driver-headrest")headrest=node;
                 }
-                dashboard=TownDriveDashboard.Create(playerRoot);if(dashboard!=null)cabinDetails.Add(dashboard.Root);
+                dashboard=TownDriveDashboard.Create(playerRoot);
+                cockpit=new TownDriveCockpit(playerRoot,steeringWheel,dashboard?.Root);
                 rearView=playerRoot.GetComponent<TownDriveRearView>();
                 BindFrontGlazing();BindSignalMaterials();driveCamera.nearClipPlane=.06f;driveCamera.farClipPlane=620;
                 BuildStorefront();
+                surfaces = new TownDriveSurfaces(transform);
+                streetscape = new TownDriveStreetscape(transform, session.Simulation.Route, GardenOrigin);
+                planting = new TownDrivePlanting(transform, session.Simulation.Route);
                 roadSound = new TownDriveRoadSound(transform, driveCamera.transform);
                 lightPass = new TownDriveLightPass(transform, playerRoot, driveCamera.transform);
                 wildlife = new TownDriveWildlife(transform, session.Simulation.Route);
@@ -259,7 +263,6 @@ namespace SpaceDragon.TownDrive.Runtime
         private void OnApplicationPause(bool paused){if(paused&&ready&&!CheckingJourney){ReleaseInput();session.SetPaused(true);Render(0,true);}}
         private void ApplyCabinVisibility()
         {
-            foreach(var detail in cabinDetails)detail.SetActive(cabin);
             if(headrest!=null)headrest.gameObject.SetActive(!cabin);
             Color color;ColorUtility.TryParseHtmlString(cabin?"#c3d2d3":"#273840",out color);color=color.linear;color.a=cabin?.10f:.55f;
             foreach(var material in frontGlazingMaterials)foreach(string property in BaseColors)
@@ -291,24 +294,56 @@ namespace SpaceDragon.TownDrive.Runtime
         {
             bool parked = session.Garden != null;
             ride.Update(renderedPose, dt, session.Paused, snap, parked || session.Departure?.OnFoot == true);
-            if (parked)
+            if (session.LotDrive)
+            {
+                var transit = session.LotPose;
+                ground = new Vector3((float)transit.x, (float)session.LotHeight, (float)transit.z);
+                yaw = Quaternion.Euler(0, (float)transit.yaw * Mathf.Rad2Deg, 0);
+            }
+            else if (parked)
             {
                 ground = GardenOrigin + new Vector3((float)DriveParking.VanX, 0, (float)session.Parking.VanZ);
                 yaw = Quaternion.identity;
             }
             else ground.y = TownDriveLightPass.ApronLift(ground);
 
+            // At a table crest the two axles can be on different grades.
+            // Fit the body to the four contact patches. Keep each tire on
+            // the actual surface even when one wheel crosses a corner first.
+            var plane = yaw;
+            if (session.LotDrive && axles.Count == 4)
+            {
+                float sum = 0, frontMinusRear = 0, rightMinusLeft = 0;
+                float wheelbase = 0, track = 0;
+                foreach (var wheel in axles)
+                {
+                    var center = ground + yaw * wheel.center;
+                    float level = (float)DrivePlazaLane.Height(center.x, center.z);
+                    sum += level;
+                    frontMinusRear += Mathf.Sign(wheel.center.z) * level;
+                    rightMinusLeft += Mathf.Sign(wheel.center.x) * level;
+                    wheelbase += Mathf.Abs(wheel.center.z);
+                    track += Mathf.Abs(wheel.center.x);
+                }
+                ground.y = sum * .25f;
+                plane *= Quaternion.Euler(-Mathf.Atan2(frontMinusRear,wheelbase) * Mathf.Rad2Deg, 0,
+                    Mathf.Atan2(rightMinusLeft,track) * Mathf.Rad2Deg);
+            }
+
             // Pivot around the axle plane. Tire spin lives on a child of each
             // steering pivot. Neither mesh inherits the sprung body's lean.
-            var body = yaw * Quaternion.Euler((float)ride.PitchDegrees, 0, (float)ride.RollDegrees);
+            var body = plane * Quaternion.Euler((float)ride.PitchDegrees, 0, (float)ride.RollDegrees);
             var pivot = Vector3.up * .37f;
             playerRoot.SetPositionAndRotation(ground + pivot - body * pivot + Vector3.up * (float)ride.LiftMetres, body);
             var steer = Quaternion.AngleAxis((float)(visualSteer * .42 * Mathf.Rad2Deg), Vector3.up);
             foreach (var wheel in axles)
             {
-                var spinAxis = yaw * wheel.neutral;
+                var spinAxis = plane * wheel.neutral;
                 if (wheel.center.z > 0) spinAxis *= steer;
-                wheel.pivot.SetPositionAndRotation(ground + yaw * wheel.center, spinAxis);
+                var center = ground + yaw * wheel.center;
+                if (session.LotDrive)
+                    center.y = wheel.center.y + (float)DrivePlazaLane.Height(center.x, center.z);
+                wheel.pivot.SetPositionAndRotation(center, spinAxis);
             }
         }
 
@@ -318,11 +353,13 @@ namespace SpaceDragon.TownDrive.Runtime
             var position=new Vector3((float)renderedPose.x,0,(float)renderedPose.z);var rotation=Quaternion.Euler(0,(float)(renderedPose.yaw*Mathf.Rad2Deg),0);
             UpdateStorefront();
 
-            double displayedSpeed = session.Garden == null ? renderedPose.speed : session.Parking.Speed;
+            double displayedSpeed = session.LotDrive ? session.LotPose.speed :
+                session.Garden == null ? renderedPose.speed : session.Parking.Speed;
             if (!session.Paused) returnFade = Mathf.Max(0, returnFade - (float)dt * 2.3f);
             double weight=snap?1:1-Math.Exp(-Math.Min(.1,dt)*14);
             lookYaw+=(lookInput*1.48-lookYaw)*weight;framedSpeed+=(Math.Min(1,Math.Abs(renderedPose.speed)/25)-framedSpeed)*(snap?1:1-Math.Exp(-Math.Min(.1,dt)*7));
-            double targetSteer=session.Garden != null ? 0 : session.Departure?.WheelTurn??session.Guide?.Steering??controls.steer;
+            double targetSteer = session.LotDrive ? session.LotSteer : session.Garden != null ? 0 :
+                session.Departure?.WheelTurn ?? session.Guide?.Steering ?? controls.steer;
             visualSteer=snap?targetSteer:DrivePresentation.SmoothSteering(visualSteer,targetSteer,dt,session.Paused);
             if(!session.Paused)wheelSpin=(wheelSpin+displayedSpeed*Math.Min(.1,dt)/.37)%(Math.PI*2);
             PoseVan(position, rotation, dt, snap);
@@ -337,14 +374,18 @@ namespace SpaceDragon.TownDrive.Runtime
             if (session.Garden != null) frame = GardenFrame((float)dt);
             else DepartureFrame(ref frame,(float)dt);
             driveCamera.transform.SetPositionAndRotation(frame.position,frame.rotation);driveCamera.fieldOfView=frame.fieldOfView;
+            streetscape?.Tick(frame.position, leftHome && entry != null);
+            planting?.Tick(frame.position, leftHome && entry != null, session.Paused ? 0 : (float)dt);
+            bool close = cabin || (frame.position-playerRoot.position).sqrMagnitude < 25;
+            cockpit.Show(close, session.CabinPowered);
             dashboard?.Update(displayedSpeed);
             if (session.Garden == null) RenderPopulation();
-            roadSound?.Tick(trafficSnapshot, session.Departure, renderedPose.speed, cabin,
-                session.Paused, session.Garden != null, (float)dt, snap);
+            roadSound?.Tick(trafficSnapshot, session.Departure, displayedSpeed, cabin,
+                session.Paused, session.Garden != null && !session.LotDrive, (float)dt, snap);
             wildlife?.Tick(renderedPose, session.State.elapsedSeconds, session.Garden == null);
             lightPass?.Tick((float)dt, session.Paused, snap,
-                session.Garden != null ? session.Parking.Door : session.Departure?.DriverDoor ?? 0);
-            rearView?.Tick(cabin && session.Garden == null,session.Paused);
+                session.Garden != null ? session.Parking.Door : session.Departure?.DriverDoor ?? 0, session.LotDrive);
+            rearView?.Tick(cabin && session.CabinPowered, session.Paused);
             foreach(var light in signalMaterials)
             {
                 if(light.signalIndex<0)continue;
@@ -402,28 +443,6 @@ namespace SpaceDragon.TownDrive.Runtime
             foreach(var animator in model.GetComponentsInChildren<Animator>(true))animator.enabled=false;
             foreach(var animation in model.GetComponentsInChildren<Animation>(true))animation.enabled=false;
         }
-        private static TrafficAppearance BindTrafficAppearance(GameObject model,int colorIndex)
-        {
-            var appearance=new TrafficAppearance();Color paint;ColorUtility.TryParseHtmlString(TrafficPaints[((colorIndex%TrafficPaints.Length)+TrafficPaints.Length)%TrafficPaints.Length],out paint);paint=paint.linear;
-            foreach(var renderer in model.GetComponentsInChildren<Renderer>(true))
-            {
-                var materials=renderer.sharedMaterials;
-                for(int i=0;i<materials.Length;i++)
-                {
-                    var material=materials[i];if(material==null)continue;
-                    if(material.name.StartsWith("drive.traffic.paint",StringComparison.Ordinal))
-                    {
-                        var block=new MaterialPropertyBlock();renderer.GetPropertyBlock(block,i);
-                        foreach(string property in BaseColors)block.SetColor(property,BaseColorForProperty(property,paint));
-                        renderer.SetPropertyBlock(block,i);
-                    }
-                    // Exported brake LEDs are their own material-group mesh. Keep
-                    // fixed tail lenses visible; only these bright LEDs switch.
-                    if(material.name.StartsWith("drive.traffic.brake",StringComparison.Ordinal)&&materials.Length==1)appearance.brakes.Add(renderer);
-                }
-            }
-            return appearance;
-        }
         private void RenderPopulation()
         {
             trafficSnapshot.Clear();walkerSnapshot.Clear();activeTraffic.Clear();activeWalkers.Clear();
@@ -435,10 +454,10 @@ namespace SpaceDragon.TownDrive.Runtime
                 if(!trafficModels.TryGetValue(vehicle.id,out var model))
                 {
                     var template=TrafficTemplate(vehicle.kind);if(template==null)continue;
-                    model=Instantiate(template,transform);model.name=vehicle.id;DisableAutonomousAnimation(model);trafficModels.Add(vehicle.id,model);trafficAppearance.Add(vehicle.id,BindTrafficAppearance(model,vehicle.colorIndex));
+                    model=Instantiate(template,transform);model.name=vehicle.id;DisableAutonomousAnimation(model);trafficModels.Add(vehicle.id,model);trafficAppearance.Add(vehicle.id,BindTrafficAppearance(model,vehicle));
                 }
                 activeTraffic.Add(vehicle.id);if(!model.activeSelf)model.SetActive(true);model.transform.SetPositionAndRotation(new Vector3((float)pose.x,0,(float)pose.z),Quaternion.Euler(0,(float)(pose.yaw*Mathf.Rad2Deg),0));
-                foreach(var brake in trafficAppearance[vehicle.id].brakes)brake.enabled=vehicle.braking;
+                trafficAppearance[vehicle.id].Present(vehicle.braking, dx*dx+dz*dz);
                 trafficSnapshot.Add(new DriveTrafficSnapshot{id=vehicle.id,kind=vehicle.kind,s=vehicle.s,lane=vehicle.lane,x=pose.x,z=pose.z,yaw=pose.yaw,speed=vehicle.speed,direction=vehicle.direction,braking=vehicle.braking});
             }
             foreach(var pair in trafficModels)if(!activeTraffic.Contains(pair.Key)&&pair.Value.activeSelf)pair.Value.SetActive(false);
@@ -490,7 +509,7 @@ namespace SpaceDragon.TownDrive.Runtime
                 if (result.inGarden)
                 {
                     result.driverDoor = session.Parking.Door;
-                    result.cameraMode = session.Reboarding ? "reboarding" : session.Garden.Returning ? "return" : session.OnStoreWalk ? "garden" : "parking";
+                    result.cameraMode = session.LotDrive ? "forecourt" : session.Reboarding ? "reboarding" : session.Garden.Returning ? "return" : session.OnStoreWalk ? "garden" : "parking";
                     result.gardenX = session.Garden.X; result.gardenZ = session.Garden.Z;
                     result.searchDistance = session.Garden.Distance;
                     result.recovered = session.Garden.Collected; result.inReach = session.Garden.Close;
@@ -505,7 +524,10 @@ namespace SpaceDragon.TownDrive.Runtime
                 if(frontGlazingMaterials.Count>0)foreach(string property in BaseColors)
                     if(frontGlazingMaterials[0].HasProperty(property)){result.frontGlazingAlpha=frontGlazingMaterials[0].GetColor(property).a;break;}
                 result.trafficCount=session.Traffic.Vehicles.Length;result.pedestrianCount=session.Pedestrians.Population.Length;result.visibleTraffic=trafficSnapshot.Count;result.visiblePedestrians=walkerSnapshot.Count;
-                result.displayedCarPosition=playerRoot.position;result.displayedYaw=result.inGarden?0:renderedPose.yaw;result.displayedSpeed=result.inGarden?session.Parking.Speed:renderedPose.speed;result.cameraPosition=driveCamera.transform.position;result.cabinEyeLocal=playerRoot.InverseTransformPoint(driveCamera.transform.position);
+                result.displayedCarPosition=playerRoot.position;
+                result.displayedYaw = session.LotDrive ? session.LotPose.yaw : result.inGarden ? 0 : renderedPose.yaw;
+                result.displayedSpeed = session.LotDrive ? session.LotPose.speed : result.inGarden ? session.Parking.Speed : renderedPose.speed;
+                result.cameraPosition=driveCamera.transform.position;result.cabinEyeLocal=playerRoot.InverseTransformPoint(driveCamera.transform.position);
                 result.ticks=session.TickCount;result.frames=frames;result.frameSeconds=lastFrameSeconds;result.droppedSeconds=session.DroppedSeconds;result.traffic=trafficSnapshot.ToArray();result.pedestrians=walkerSnapshot.ToArray();
                 result.signals=Array.ConvertAll(session.Traffic.Signals,signal=>new DriveSignalSnapshot{id=signal.id,s=signal.s,phase=DriveTraffic.Phase(signal,session.Traffic.ElapsedSeconds)});
                 result.recommendedSpeed=session.Simulation.Route.RecommendedSpeedAt(state.routeS);result.targetAhead=session.Simulation.Route.LanePoseAt(state.routeS+(result.recommendedSpeed<12?3+Math.Abs(state.speed)*.35:8+Math.Abs(state.speed)*.55));
@@ -586,7 +608,14 @@ namespace SpaceDragon.TownDrive.Runtime
         }
         private void OnDestroy()
         {
-            if(session!=null)session.CheckpointChanged-=OnCheckpointChanged;dashboard?.Dispose();
+#if DEVELOPMENT_BUILD && UNITY_STANDALONE_WIN && !UNITY_EDITOR
+            film?.Dispose();
+#endif
+            if(session!=null)session.CheckpointChanged-=OnCheckpointChanged;dashboard?.Dispose(); cockpit?.Dispose();
+            surfaces?.Dispose();
+            streetscape?.Dispose();
+            planting?.Dispose();
+            fleet.Dispose();
             roadSound?.Dispose(); wildlife?.Dispose(); lightPass?.Dispose();
             entry?.Dispose();driverHinge?.Dispose();departureSound?.Dispose();
             gardenSound?.Dispose(); nursery?.Dispose(); storefront?.Dispose();

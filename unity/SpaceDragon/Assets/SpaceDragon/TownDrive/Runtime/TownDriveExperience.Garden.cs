@@ -8,13 +8,15 @@ namespace SpaceDragon.TownDrive.Runtime
     {
         // Local z=0 is the garden gate. Park on the forecourt beyond the
         // mapped street boundary. Never move the checkpoint or its road clock.
-        private static readonly Vector3 GardenOrigin = new Vector3(-604, 0, 344);
+        private static readonly Vector3 GardenOrigin = new Vector3((float)DrivePlazaLane.OriginX, 0, (float)DrivePlazaLane.OriginZ);
         private Transform gardenRoot;
         private TownDriveStorefront storefront;
         private TownDriveNursery nursery;
         private TownDriveGardenSound gardenSound;
         private bool returnCabin, exteriorActive;
         private float gardenPan, gardenPitch, returnFade;
+        private float lotPan, lotPitch;
+        private double LotSeconds => session.Reboarding ? session.BoardSeconds - TownDriveSession.BoardDuration : session.ArrivalSeconds;
         private string storeError;
         private GUIStyle searchHeadline, searchDetail;
 
@@ -45,12 +47,16 @@ namespace SpaceDragon.TownDrive.Runtime
             try
             {
                 if (driverHinge == null) driverHinge = new TownDriveVanHinge(playerRoot);
-                if (nursery == null) nursery = new TownDriveNursery(gardenRoot);
+                if (nursery == null)
+                {
+                    nursery = new TownDriveNursery(gardenRoot);
+                    surfaces?.Apply(gardenRoot);
+                }
                 if (gardenSound == null) gardenSound = new TownDriveGardenSound(driveCamera.transform, gardenRoot);
                 if (!session.VisitGarden()) return false;
                 storeError = null;
                 returnCabin = cabin;
-                gardenPitch = gardenPan = returnFade = 0;
+                gardenPitch = gardenPan = lotPan = lotPitch = returnFade = 0;
                 ReleaseInput();
                 nursery.Show(true);
                 departureSound?.Tick(null, 0, true, cabin, 0);
@@ -71,6 +77,7 @@ namespace SpaceDragon.TownDrive.Runtime
 
         private void LeaveStore()
         {
+            bool continuous = session.ReadyForRoad && session.LotConnected;
             if (!session.ReturnToVan()) return;
             gardenSound?.Stop();
             OnCheckpointChanged(session.State);
@@ -80,7 +87,7 @@ namespace SpaceDragon.TownDrive.Runtime
             ApplyCabinVisibility();
             ReleaseInput();
             visualSteer = 0;
-            returnFade = 1;
+            returnFade = continuous ? 0 : 1;
             Render(0, true);
             RequestSnapshot();
         }
@@ -93,9 +100,25 @@ namespace SpaceDragon.TownDrive.Runtime
 
         private void GardenLook(Keyboard keys)
         {
-            if (session.Paused || !session.OnStoreWalk) return;
+            if (session.Paused || !(session.LotDrive || session.OnStoreWalk)) return;
             var mouse = Mouse.current;
             float dt = Mathf.Min(.1f, lastFrameSeconds);
+            if (session.LotDrive)
+            {
+                if (mouse != null && mouse.leftButton.isPressed)
+                {
+                    var delta = mouse.delta.ReadValue();
+                    lotPan = Mathf.Clamp(lotPan + delta.x * .115f, -87, 87);
+                    lotPitch = Mathf.Clamp(lotPitch - delta.y * .115f, -37, 38);
+                }
+                else
+                {
+                    float blend = 1 - Mathf.Exp(-5 * dt);
+                    lotPan = Mathf.Lerp(lotPan, keys.qKey.isPressed ? -78 : keys.eKey.isPressed ? 78 : 0, blend);
+                    lotPitch = Mathf.Lerp(lotPitch, 0, blend);
+                }
+                return;
+            }
             if (mouse != null && mouse.leftButton.isPressed)
             {
                 Vector2 motion = mouse.delta.ReadValue();
@@ -116,8 +139,22 @@ namespace SpaceDragon.TownDrive.Runtime
         {
             DriveGarden search = session.Garden;
             float t = (float)session.ParkingSeconds;
-            // Fade through the unmapped turn-in, roll into the bay, swing
-            // out of the cabin and step clear of the door before it closes.
+            // Both guided lanes use the live van's driver eye. The approach
+            // hands the final metres to the existing door and foot animation.
+            if (session.LotDrive)
+            {
+                driverHinge.Pose(0);
+                if (!cabin) { cabin = true; ApplyCabinVisibility(); }
+                if (session.Reboarding) gardenSound.Stop();
+                float duration = (float)(session.Reboarding ? session.ExitDuration : session.ApproachDuration);
+                float look = Ramp(0, .85f, (float)LotSeconds) * Ramp(0, 1.25f, duration - (float)LotSeconds);
+                var basis = steadyCamera ? Quaternion.Euler(0,(float)session.LotPose.yaw*Mathf.Rad2Deg,0) : playerRoot.rotation;
+                return new TownDriveCameraFrame {
+                    position = playerRoot.TransformPoint(TownDriveCameraFrame.DriverEye),
+                    rotation = basis * Quaternion.Euler(lotPitch * look, lotPan * look, 0),
+                    fieldOfView = 64.17f
+                };
+            }
             var arrival = session.Parking;
             driverHinge.Pose(arrival.Door);
             bool inside = t < 3.28f;
@@ -199,8 +236,17 @@ namespace SpaceDragon.TownDrive.Runtime
             {
                 if (!session.OnStoreWalk)
                 {
-                    title = session.Reboarding ? "Getting back in the van" : session.ArrivalSeconds < 2.1 ? "Parking at Home Depot" : "Getting out of the van";
-                    hint = "Garden center";
+                    if (session.LotDrive)
+                    {
+                        if (LotSeconds > 4.5) return;
+                        title = session.Reboarding ? "Returning to Jog Road" : "Turning into Home Depot";
+                        hint = "Guided drive   ·   Drag to look   ·   Esc to skip to road";
+                    }
+                    else
+                    {
+                        title = session.Reboarding ? "Getting back in the van" : session.ParkingSeconds < 2.1 ? "Parking at Home Depot" : "Getting out of the van";
+                        hint = "Garden center";
+                    }
                 }
                 else
                 {
@@ -256,8 +302,15 @@ namespace SpaceDragon.TownDrive.Runtime
 
         private void DrawTransition()
         {
-            float fade = session.Garden == null ? returnFade : 1 - Ramp(.1f,.68f,(float)session.ArrivalSeconds);
-            if (session.Reboarding) fade = Ramp(3, (float)TownDriveSession.BoardDuration, (float)session.BoardSeconds);
+            // A free-drive stop beyond the turn or a blocked street joins
+            // at the apron. Never fade a connected trip at the kerb or bay.
+            float fade = returnFade;
+            if (session.Garden != null)
+            {
+                if (session.LotConnected) return;
+                double remaining = TownDriveSession.BoardDuration + session.ExitDuration - session.BoardSeconds;
+                fade = 1 - Ramp(.04f, .56f, (float)(session.Reboarding ? remaining : session.ArrivalSeconds));
+            }
             if (fade > .001f) Shade(new Rect(0,0,Screen.width,Screen.height),new Color(.01f,.018f,.023f,fade));
         }
     }

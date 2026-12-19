@@ -1511,3 +1511,21 @@ December 18, 2026 · Paul · SD-111
 > Ok go
 
 Paul approved continuing the Unity gameplay review and improving lighting, animation and immersion on the home to Home Depot trip. [Implementation, controls and review](../docs/reports/2026-12-18-unity-immersion.md). The return walk, local gallery and steady camera are implementation choices. The actual native review remains open.
+
+## Native immersion and player videos
+
+December 19, 2026 · Paul · SD-112
+
+> Can you make some videos for me so I can see where we are
+
+> Ok go ahead and tackle all six of those immersion gaps in parallel. Take as long as you need. I want to see videos from the actual Unity build when you’re done.
+
+Confirmed. [Implementation and capture plan](../docs/reports/2026-12-19-native-immersion.md) covers street detail, vegetation, materials, lighting, traffic and the parking transition. The player recording and visual review are still open.
+
+## Minivan cockpit references
+
+December 19, 2026 · Paul · SD-113
+
+> Please continue the previous chats session on developing space dragon. Included are two helpful assets you can file. the inner cockpit of the minivan
+
+Confirmed. [NR-11](../docs/world/REFERENCE_LOG.md#nr-11--minivan-cockpit) records both views. The new cabin geometry and display timing are a first pass for [N06 review](../docs/reports/2026-12-19-native-immersion.md#inside-the-minivan). Keep the two source photos with the private driving references.

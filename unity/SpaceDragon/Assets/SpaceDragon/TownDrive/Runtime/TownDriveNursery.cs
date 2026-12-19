@@ -11,7 +11,7 @@ namespace SpaceDragon.TownDrive.Runtime
     {
         private readonly GameObject root;
         private readonly List<Mesh> meshes = new List<Mesh>();
-        private readonly Material paint, signal;
+        private readonly Material paint, signal, fixtureFaces;
         private readonly Transform fragment, fan;
         private readonly Light glow;
         private Texture2D atlas;
@@ -62,12 +62,22 @@ namespace SpaceDragon.TownDrive.Runtime
                 b.Flush();
                 atlas = b.Swatches.CreateAtlas();
                 paint.SetTexture("_BaseMap", atlas);
+                fixtureFaces = TownDriveLightPass.FitGarden(root.transform, meshes);
 
                 // The short throw catches the shelf and sacks as the signal pulses.
                 glow = Lamp("Signal spill", Piece + new Vector3(-.29f, .14f, -.17f), 2.05f, 0);
                 glow.color = new Color(.28f, 1, .91f);
+                // Each soft pool spans two pairs of ceiling strips. Aim down
+                // so light doesn't spill through the solid roof and fascia.
                 for (int i = 0; i < 3; i++)
-                    Lamp("Aisle fill", new Vector3(0, 4.25f, 23 + i * 6.3f), 7.75f, 6.8f);
+                {
+                    float z = 21.05f + (2*i + .5f)*3.49f;
+                    var lamp = Lamp("Aisle fill", new Vector3(0, 5.23f, z), 8.85f, 11.7f);
+                    lamp.type = LightType.Spot;
+                    lamp.spotAngle = 126;
+                    lamp.innerSpotAngle = 88;
+                    lamp.transform.localRotation = Quaternion.Euler(90, 0, 0);
+                }
                 Pose(0, 40, false, 0);
             }
             catch
@@ -114,6 +124,8 @@ namespace SpaceDragon.TownDrive.Runtime
             float near = Mathf.Clamp01(1 - (float)distance / 16f);
             float pulse = .5f + .5f * Mathf.Sin(t * 4.5f);
             fragment.localPosition = Piece + Vector3.up * (.044f * Mathf.Sin(t * 2.25f) + release * .38f);
+            // The spill lifts off the gravel with the piece during recovery.
+            glow.transform.localPosition = fragment.localPosition + new Vector3(-.29f, .14f, -.17f);
             fragment.localRotation = Quaternion.Euler(5 * Mathf.Cos(t), 54 + 19 * Mathf.Sin(t) + 122 * release, -7);
             fragment.localScale = (1 - release) * Vector3.one;
             signal.SetColor("_EmissionColor", new Color(.21f, .98f, .91f) * (1.5f + pulse + 2 * release));
@@ -136,6 +148,7 @@ namespace SpaceDragon.TownDrive.Runtime
             foreach (var mesh in meshes) Release(mesh);
             Release(paint);
             Release(signal);
+            Release(fixtureFaces);
             Release(atlas);
         }
 
