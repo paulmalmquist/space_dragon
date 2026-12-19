@@ -1,6 +1,6 @@
 # Story — start here
 
-**Updated:** October 30, 2026. This is an index and summary only. The [current campaign structure](CAMPAIGN_STRUCTURE.md) and [latest decision](../decisions/2026-10-30-campaign-and-mission-party.md) govern counts, mission parties and Viera settlement; older treatment details retain their labels.
+**Updated:** December 19, 2026. This is an index and summary only. The [current campaign structure](CAMPAIGN_STRUCTURE.md) and [latest decision](../decisions/2026-10-30-campaign-and-mission-party.md) govern counts, mission parties and Viera settlement; older treatment details retain their labels.
 
 ## Status key
 
@@ -20,6 +20,7 @@ Change canon only through `docs/decisions/`.
 | [Suit reveals and starting abilities](SUIT_REVEALS_AND_STARTING_ABILITIES.md) | Scene A1-02 in detail, starting kits, "Five Together" | PROPOSED |
 | [Three-act structure and Viera](../decisions/2026-10-29-three-acts-linear-and-viera.md) | Linear, large worlds, three acts, Earth first, final landing on Viera, upgrades then powers, dogfights between planets | CANON (decision) |
 | [A villain is the reason for the SOS](../decisions/2026-10-30-villain-is-the-reason-for-the-sos.md) | A villain with a full arc causes the emergency; mythic, not kiddy, tone | CANON (decision) |
+| [Morrow, the machine god, and the suits that learn each world](MACHINE_GOD_AND_ELEMENTAL_SUITS.md) | Morrow as a machine god colonizing world after world; the suits as the SOS itself; one element per freed world; the secret Earth act after Viera | Owner direction CONFIRMED (SD-114); details PROPOSED |
 | [The villain: Morrow, the Long Note](VILLAIN_ARC.md) | The Lanemother's firstborn, who holds the Heartnote and stopped the universe; the Old Song; his arc across three acts; the Temptation, the Garden and the Lodestar ending | Villain and arc CONFIRMED; details PROPOSED |
 | [Language](LANGUAGE_AND_TRANSLATION.md) | The game is in English; the suits are a one-line hand-wave for why the family understands everyone; signs and puzzles use real English letters, numbers and words | English and the suits hand-wave CONFIRMED; flavor details PROPOSED |
 | [Three-act plan](THREE_ACT_PLAN.md) | Where the story stood, the narrative holes the new structure opens, and proposed fills | PROPOSED |
@@ -38,6 +39,8 @@ Change canon only through `docs/decisions/`.
 **Premise (CANON).** An SOS from another universe sends rescue equipment across the gap. Earth was in range, and the family wasn't chosen. *"We weren't chosen. We were in range. Then we chose to help."*
 
 **The villain (CANON direction; details PROPOSED).** The SOS was sent because of **Morrow, the Long Note**: the Lanemother's chosen firstborn, who couldn't bear for anything to leave, so he held the **Heartnote**, the note every song comes home to, and stopped a whole universe mid-moment. He was chosen; the family wasn't. See the [villain arc](VILLAIN_ARC.md).
+
+**The machine god (CANON direction, December 19; details PROPOSED).** Morrow rebuilt himself as a god of gold machinery and takes world after world. The suits are the SOS itself, mechanical on Earth, and each freed world teaches them an element. After the Viera credits, a secret act takes the family home to free Earth. See [Morrow, the machine god](MACHINE_GOD_AND_ELEMENTAL_SUITS.md).
 
 **Crew (CANON).**
 

@@ -1,8 +1,12 @@
 # Campaign structure — Earth, four planets, then Viera
 
-**Updated:** October 30, 2026 · **Tracking:** SD-034 (mission party), SD-035 (campaign).
+**Updated:** December 19, 2026 · **Tracking:** SD-034 (mission party), SD-035 (campaign), SD-114 (secret Earth act and world-by-world powers).
 
 **CONFIRMED structure:** Earth equips the family and builds the dragon. The dragon then carries them through four planets with five missions each, followed by the fifth and final planet, Viera, with five missions. The family moves to Viera. There are **25 off-Earth missions**, plus the Earth opening whose mission count is **OPEN**.
+
+**CONFIRMED secret act (SD-114):** after the Viera settlement and the credits, a hidden act takes the family back to Earth to undo the machine colonization there. Viera remains their home, and the 25 off-Earth missions are unchanged. The act's mission count is **OPEN**; five slots, `E2-M1` to `E2-M5`, are **PROPOSED** in [the machine-god treatment](MACHINE_GOD_AND_ELEMENTAL_SUITS.md#6-the-secret-act--earthrise-working-title).
+
+**CONFIRMED world purpose (SD-114):** each planet is an attempt to undo Morrow's machine colonization of that world, and the suits gain that world's powers, elemental and magical, after starting mechanical on Earth. The element for each world is PROPOSED in [the treatment](MACHINE_GOD_AND_ELEMENTAL_SUITS.md#5-each-world-undo-the-colonization-learn-the-world).
 
 **CONFIRMED mission party:** at most **three family members** in a mission. The player directly controls one; one autonomous sidekick has a sidekick button. An optional third autonomous support member is a **PROPOSED interpretation**, not a confirmed additional button or control scheme.
 
@@ -15,6 +19,7 @@ This file and [the owner decision](../decisions/2026-10-30-campaign-and-mission-
 | I — Earth | Begin at the living-room computer, receive the backyard equipment and suits, recover parts and assemble the existing dragon design, then choose to answer the SOS. | Earth mission count is OPEN. Earth is the opening, outside the five-planet off-Earth count. |
 | II — Four planets | Travel by dragon, explore each planet through five missions, and continue along the linear route. Dogfights interrupt travel. | Four planets × five missions = 20 missions. |
 | III — Viera | Reach the fifth and final planet, complete five missions, and establish the family's new home there. | Five Viera missions. `V1-M5` ends with the family settling on Viera. |
+| Secret — Earth | After the credits, an SOS from Earth. The family flies home, frees Earth from the last of Morrow's machines and returns to Viera. | Hidden until the credits. Count OPEN; `E2-M1` to `E2-M5` PROPOSED. Outside the 25 off-Earth slots. |
 
 The rescue equipment was deliberately sent and reached this family accidentally. They were not preselected and did not invent the dragon. The adventure explores planets in other universes; the original SOS still comes from another universe. Universe crossing remains distinct from ordinary fast flight. Exact assignments of planets to universes and additional crossing points are **OPEN**. A planet is not automatically a separate universe.
 
@@ -58,7 +63,7 @@ Learner identity, selected avatar and action assistance remain separate under [t
 - Whisperwood and Tideglass can be considered as settings or mission ideas within the fixed slots. That reuse is **PROPOSED** and does not create a sixth planet.
 - The Waystation, Drift, additional beacons and similar [overview](ACTS_II_III_THE_ROAD_TO_VIERA.md) settings can become mission locations or travel encounters if useful. They do not automatically become additional campaign planets.
 - Earlier one-set-piece-per-world scripts need expansion or redistribution into five mission slots each. Existing five-family-member interactions need adaptation to the party cap; they do not receive an automatic exception.
-- Earlier finale/coda language that makes Earth the family's final home is superseded by moving to Viera. Whether the family later visits Earth, and how a return route is presented, remains OPEN.
+- Earlier finale/coda language that makes Earth the family's final home is superseded by moving to Viera. The return to Earth is now the secret act after the settlement (SD-114); Earth is visited, not moved back to.
 
 No new canon mission, named character assignment, power or lore explanation follows merely from giving it a slot.
 

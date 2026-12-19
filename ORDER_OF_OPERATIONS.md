@@ -1,6 +1,6 @@
 # Space Dragon · Order of operations
 
-**Working plan · Updated December 18, 2026** · [Current milestone](docs/plans/CURRENT_MILESTONE.md) · [What works today](docs/project/STATUS.md) · [Idea inbox](ideas/INBOX.md)
+**Working plan · Updated December 19, 2026** · [Current milestone](docs/plans/CURRENT_MILESTONE.md) · [What works today](docs/project/STATUS.md) · [Idea inbox](ideas/INBOX.md)
 
 **The next milestone is a child coming back tomorrow.** They press Continue, see yesterday’s part on the unfinished dragon, hear a little more of the SOS and know where to go next.
 
@@ -8,7 +8,7 @@
 
 | Work | Next move | What to bring back |
 | --- | --- | --- |
-| Story · Paul | Describe the family’s first ordinary evening on Viera. Pick a sound, line or ritual we can plant in the living room on Earth. | A paragraph or voice memo is enough to start the full outline. |
+| Story · Paul | React to the [machine-god treatment](docs/story/MACHINE_GOD_AND_ELEMENTAL_SUITS.md) (SD-114): Morrow’s Keeps, one element per world and the secret Earth act. Then describe the family’s first ordinary evening on Viera, where that secret act now begins. Pick a sound, line or ritual we can plant in the living room on Earth. | Yes, no or changes on its [open questions](docs/story/MACHINE_GOD_AND_ELEMENTAL_SUITS.md#8-open-questions). A paragraph or voice memo is enough for the evening. |
 | Playability · team | Run the existing Unity scenes on Windows. Compare Luke’s movement with the [Relay Run draft](https://github.com/paulmalmquist/space_dragon/pull/38). | One uncut controller recording, performance measurements and the first three things that broke the illusion. |
 | Campaign · team | Connect one trip from the map to a component and back. Repeat with a different pair of powers. | A fresh save that survives both installations and resumes at the next objective. |
 | Environment · team | Compare the existing home study with the [walkthrough cues](docs/REFERENCE_HOME_VIDEO.md). | Three [layout views](ASSET_CHECKLIST.md#first-review-to-prepare) from the computer, patio door and yard. |
@@ -52,11 +52,12 @@ These numbers describe where to concentrate effort. Story and device testing can
 
 Start [the parallel work](#while-paul-writes) as the outline takes shape. Review the first playable trip before polishing the mission dialogue.
 
-Write a three-to-five-page treatment from Earth to Viera. Revise the [opening and first two mission drafts](docs/story/scripts/README.md) in detail. Leave later dialogue flexible until the corresponding scenes play well.
+Write a three-to-five-page treatment from Earth to Viera and back to Earth in the secret act. Start from the [machine-god direction](docs/story/MACHINE_GOD_AND_ELEMENTAL_SUITS.md) (SD-114). Revise the [opening and first two mission drafts](docs/story/scripts/README.md) in detail. Leave later dialogue flexible until the corresponding scenes play well.
 
 - [ ] Explain why the family chooses to answer the SOS and why each person chooses to stay on Viera once leaving is possible.
-- [ ] Give each family member a desire, a hesitation and a moment when somebody else trusts them. Connect those choices to [Morrow’s fear of letting travelers leave](docs/story/VILLAIN_ARC.md).
+- [ ] Give each family member a desire, a hesitation and a moment when somebody else trusts them. Connect those choices to [Morrow’s fear of letting travelers leave](docs/story/VILLAIN_ARC.md), which now drives his [machine colonization](docs/story/MACHINE_GOD_AND_ELEMENTAL_SUITS.md#3-morrow-the-machine-god).
 - [ ] Mark the action the player performs at the climax, the musical answer it creates and the detail from Earth that returns in the final scene.
+- [ ] Settle each world’s element and the suit change it brings, then rewrite the Act II and III treatments and scripts around the Keeps. Outline the secret Earth act once the Viera ending is drafted.
 
 ### 2. Engine
 
@@ -133,6 +134,7 @@ Use the [existing Unity project and native Windows player](docs/decisions/2026-1
 - [ ] Finish Earth. The [draft order](docs/story/scripts/README.md) continues through *Heavy Haul*, *The Passenger*, *Parking Lot Chase* and *Countdown*, then *Across the Street* and *The Answer*. The Earth mission count remains open. Let the family hear the full SOS and decide together before departure.
 - [ ] Plan the 25 off-Earth slots below. Finish one five-mission planet from arrival through departure. Prove one contrasting mission on the second planet with the same tools before scaling up.
 - [ ] Play from the living-room computer through the final move to Viera. Verify every planet transition, ability, musical contribution, interrupted journey and resumed save.
+- [ ] After the credits, open the secret Earth act from the same save. Keep it hidden from menus and the map until then.
 
 ### 16. Final polish
 
@@ -143,13 +145,16 @@ Use the [existing Unity project and native Windows player](docs/decisions/2026-1
 
 The [campaign structure](docs/story/CAMPAIGN_STRUCTURE.md) fixes four exploration planets and Viera, five missions apiece. The first four names and the mission pitches below are proposals. The family settling on Viera is confirmed. Keep travel encounters outside these slots unless a design decision assigns one.
 
+Each world is one Morrow’s machines have taken (SD-114, confirmed). Its fifth mission breaks the world’s Keep, and the suits learn its element. The elements are [proposed](docs/story/MACHINE_GOD_AND_ELEMENTAL_SUITS.md#which-world-teaches-what). The secret Earth act is confirmed; its row is a proposal and stays hidden until after the credits.
+
 | World | M1 | M2 | M3 | M4 | M5 |
 | --- | --- | --- | --- | --- | --- |
-| P1 · Market Moon | Land in a frozen market | Trace a delivery | Reopen a route together | Escort a cart through danger | Restore the merchants’ rhythm |
-| P2 · Hatchery | Recognize the passenger’s call | Follow answering patterns | Restore a shelter route | Protect a hatchling crossing | Reunite the passenger with its family |
-| P3 · Climbing Spires | Find the silent lift | Climb into the wind | Compare a stored sound with a tower | Rig a rescue line | Hear Morrow and learn what he fears |
-| P4 · Forge Ring | Reach the shipyard | Find a familiar silhouette | Repair a mechanism | Change the Sweeper’s orders | Reveal the old design as the neighbor takes the Bridge |
-| V1 · Viera | Open a route to Farport | Shelter travelers | Recover the Bridge in the Rest Garden | Face Morrow and make room for his choice | Bring the travelers in and settle on Viera |
+| P1 · Market Moon · Tide | Land in a market locked in gold | Trace a delivery | Reopen a route together | Escort a cart through danger | Restore the merchants’ rhythm and break the Keep |
+| P2 · Hatchery · Bloom | Recognize the passenger’s call | Follow answering patterns | Restore a shelter route | Protect a hatchling crossing | Reunite the passenger with its family and break the Keep |
+| P3 · Climbing Spires · Gale | Find the silent lift | Climb into the wind | Compare a stored sound with a tower | Rig a rescue line | Hear Morrow, learn what he fears and break the Keep |
+| P4 · Forge Ring · Ember | Reach the shipyard | Find a familiar silhouette | Repair a mechanism | Change the Sweeper’s orders | Free the first fire and reveal the old design as the neighbor takes the Bridge |
+| V1 · Viera · Starlight | Open a route to Farport | Shelter travelers | Recover the Bridge in the Rest Garden | Face Morrow and make room for his choice | Bring the travelers in and settle on Viera |
+| E2 · Earth, secret · Hearth | The Lodestar flickers; an SOS from Earth | Steer home by the Lodestar | Free the town under gold | Hold out in the neighbor’s garden | Let the old house go and fly home to Viera |
 
 When developing a slot, give it a short card in the [story drafts](docs/story/scripts/README.md). Keep its stable ID, for example **P1-M2**. Record why the player cares, who leads, what the partner does, available help, the lasting change, the musical contribution and the entry and exit saves. Link the card from its cell.
 
@@ -171,3 +176,4 @@ Paul can send a sentence, a scene, a correction, a reference or a playtest obser
 | 2026-12-18 | [SD-001 follow-up](ideas/INBOX.md#december-18-2026--living-production-order-sd-001) | Established the 16 priorities, the return-home milestone and a proposed mission board. | Incorporate the next story idea or the first native playtest findings. |
 | 2026-12-18 | [SD-020 and SD-024](ideas/INBOX.md#home-and-neighborhood-asset-reviews-december-18-2026) | Added the asset checklist under environment. Priority order unchanged. | Compare H01–H06 against the home walkthrough. |
 | 2026-12-18 | [SD-001 planning question](ideas/INBOX.md#work-while-the-story-is-being-written) | Identified three efforts that can run alongside writing. The 16 priorities and story order stay in place. | Review the three house views, the movement pass and the interrupted return trip. |
+| 2026-12-19 | [SD-114](ideas/INBOX.md#december-19-2026--machine-god-elemental-suits-secret-earth-act-sd-114) | Morrow became a machine god; the suits became the SOS and learn one element per world; a secret Earth act follows Viera. Added it to Start here, the story and campaign priorities and the mission board. Priority order unchanged; playability work is unaffected. | The owner’s answers to the treatment’s open questions. |

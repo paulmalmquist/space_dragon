@@ -9,6 +9,7 @@
 | Fixed | Source |
 | --- | --- |
 | The suits come from the backyard arrival. The family didn't own them before, and the children don't earn their defining powers through tests. | Act I §A1-02 |
+| **The suits are the distress signal itself, and they adapt to whoever wears them.** On Earth they are mechanical; each freed world later adds elemental, magical powers. The starting abilities below are the Earth form. | Owner, December 19, 2026 ([SD-114](../decisions/2026-12-19-machine-god-and-elemental-suits.md); [treatment](MACHINE_GOD_AND_ELEMENTAL_SUITS.md)) |
 | Paul: Iron Man-inspired powered armor. Luke: Iron Spider-inspired suit. Maria: purple, the healer. Luna: pink, goo that makes enemies slip. Lyla: gathers and stores information. | v0.1 C08–C10, Act I |
 | **Lyla's suit color is OPEN.** | AGENTS.md, Act I |
 | **Paul's armor is always black with red glowing trim.** His weapons are "repulsors and samurai style katana with a red light saber on the ground". Whether that is one sword or two, how the weapons play and when he gets them are OPEN. | Owner, November 17, 2026 ([SD-092](../decisions/2026-11-17-dads-armor-and-weapons.md)) |

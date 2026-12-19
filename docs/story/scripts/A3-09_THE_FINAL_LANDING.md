@@ -261,6 +261,8 @@ And from far, far away, down the lane, **faint voices hum back.**
 
 ## Post-credits — Block Party
 
+> **December 19, 2026 (SD-114), PROPOSED:** this coda moves to the end of the secret Earth act. After the Viera credits, the Lodestar flickers and an SOS comes from Earth instead; see [Morrow, the machine god](../MACHINE_GOD_AND_ELEMENTAL_SUITS.md#6-the-secret-act--earthrise-working-title). The scene stays as drafted until that act is written.
+
 **[CINE]** The cul-de-sac at dusk, some time later. The dragon is curled around the house. The family is home for the weekend, and **the whole neighborhood is out**:
 - BAKER NEIGHBOR with **the biggest cake yet**, shaped like the family riding the dragon.
 - TRUCK NEIGHBOR: "Lawn's mowed!"

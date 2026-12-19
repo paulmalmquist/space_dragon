@@ -121,6 +121,20 @@ Receipt: **SD-100** · CONFIRMED musical direction. The [decision](../docs/decis
 
 ## Captured and connected
 
+### December 19, 2026 — Machine god, elemental suits, secret Earth act (SD-114)
+
+Source: owner, Space Dragon chat.
+
+> Idea for the narrative.
+> Bad guy is a machine god colonizing world after world
+> Suits are a distress signal that adapt to the user
+> Each world the family travels to is an attempt to undo the machine colonization and the suit gains different powers based on the world … more elemental and magical rather than mech (which is how it starts on earth).
+> Heading back to earth is the secret final act
+
+Follow-up answers in the same chat: asked how the machine god relates to Morrow, the owner chose **"Morrow becomes it"**; asked where the Earth act goes, **"After Viera"** (credits roll on the settlement, then a hidden act; Viera stays home).
+
+**SD-114 · CONFIRMED direction; treatment PROPOSED · planned.** [Decision](../docs/decisions/2026-12-19-machine-god-and-elemental-suits.md) and [treatment](../docs/story/MACHINE_GOD_AND_ELEMENTAL_SUITS.md): Morrow rebuilt himself in gold machinery and takes worlds with Keeps; the suits are the SOS itself, mechanical on Earth; each freed world teaches them an element (Tide, Bloom, Gale, Ember, Starlight proposed); after the Viera credits, an SOS from Earth opens the secret act. Routed into the villain arc, campaign structure, suit reveals, Acts II & III overview, A3-09, [order of operations](../ORDER_OF_OPERATIONS.md) and status. Contradictions recorded in the decision: the single-night Quiet, "machines can't be held" and the three-step upgrade table are superseded. Next: owner review of the treatment's open questions. No gameplay changed.
+
 ### October 31, 2026 — Unity production candidate alongside Babylon
 
 Source: owner, two follow-up messages in the same repo-attached chat. **Both complete original messages are preserved verbatim in [the Unity source capture](2026-10-31-unity-source.md)**, including the supplied performance targets, proposed stack, image links, reference labels and truncated ending of the first message. Source claims and illustrative images are not measured Space Dragon results or approved runtime art.

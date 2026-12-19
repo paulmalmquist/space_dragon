@@ -207,6 +207,8 @@ The suits grow in three steps: small upgrades from each star-dragon, a big upgra
 
 ### The three steps
 
+**Superseded December 19, 2026 (SD-114):** powers now arrive world by world, one element from each freed world, as set out in [Morrow, the machine god](MACHINE_GOD_AND_ELEMENTAL_SUITS.md#5-each-world-undo-the-colonization-learn-the-world). The names below are reused there: Splashdown is Tide, Sanctuary is Bloom, Lane Weaver and Anchor are Starlight, and Echo is Lyla's across every world.
+
 1. **Scale gifts (Act II).** Each woken star-dragon sheds a scale for the family members featured on its world. The suit absorbs it and gains one small upgrade.
 2. **Outfitters' Row (Act III, on arrival in Farport).** The woken outfitters give each suit one big upgrade that lets it go deeper into the Quiet. This is the main upgrade moment.
 3. **Your Own Note (Act III, the end).** At the Heartnote, each suit hears its wearer's note and blooms. Its upgrades fuse into one signature power, used straight away in the Great Launch.
