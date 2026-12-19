@@ -1,7 +1,7 @@
 # Morrow, the Machine God, and the Suits That Learn Each World
 
 **Date:** December 19, 2026  
-**Tracking:** SD-114, SD-115 (his goal), SD-116 (the gaps confirmed; the theme) · [decision](../decisions/2026-12-19-machine-god-and-elemental-suits.md)  
+**Tracking:** SD-114, SD-115 (his goal), SD-116 (the gaps confirmed; the theme), SD-117 (technology is a means) · [decision](../decisions/2026-12-19-machine-god-and-elemental-suits.md)  
 **Status:** The owner's direction quoted below is CONFIRMED. Everything else here is PROPOSED for owner review: scenes, lines, names, element assignments, power names and mission pitches.  
 **Source:** owner, Space Dragon chat, December 19, 2026 (preserved in the [inbox](../../ideas/INBOX.md#december-19-2026--machine-god-elemental-suits-secret-earth-act-sd-114)):
 
@@ -25,6 +25,10 @@ Then, confirming the other four gaps in §3 and naming the theme (SD-116, CONFIR
 >
 > If you can’t tell I’m making a commentary on AI taking over life
 
+And the rule under the theme (SD-117, CONFIRMED; [inbox](../../ideas/INBOX.md#december-19-2026--technology-is-a-means-to-an-end-sd-117)):
+
+> Yes technology is a means to an end not the main purpose
+
 This document owns the revision. Where it differs from the [villain arc](VILLAIN_ARC.md), the [suit reveals](SUIT_REVEALS_AND_STARTING_ABILITIES.md) or the [Acts II & III overview](ACTS_II_III_THE_ROAD_TO_VIERA.md), this document wins. The [campaign contract](CAMPAIGN_STRUCTURE.md) still fixes the counts: four planets and Viera with five missions each, a party of at most three, and the move to Viera.
 
 ---
@@ -36,6 +40,10 @@ Morrow couldn't bear for anything to leave, so he made himself into something th
 ### What it's about
 
 **CONFIRMED (SD-116):** the story is the owner's commentary on **AI taking over life**. Morrow is that AI: a machine god that mechanizes living worlds and tries to learn empathy and spirit by measuring them.
+
+**CONFIRMED (SD-117): technology is a means to an end, not the main purpose.** That's the line between the heroes and the villain. For Morrow the machine *became* the purpose: he mechanizes worlds for the sake of mechanizing them, and studies life instead of living it. For the family, every machine is a means. The suits help someone, the dragon carries people to where they need to be and brings them home, and the end is always a person: a reunion, a rescue, a family together.
+
+A quick test for any new machine, power or scene: **what is this machine for, and who is it for?** If the answer is a person, it belongs to the family's side. If the answer is the machine itself, it belongs to Morrow's.
 
 How the story carries it (PROPOSED). Kids get the adventure and adults get the commentary, and nobody has to give a speech:
 
@@ -53,7 +61,7 @@ How the story carries it (PROPOSED). Kids get the adventure and adults get the c
 **Guardrails for the theme:**
 
 - **Show it, never preach.** No character lectures about AI, screens or technology, and the words "AI" and "artificial intelligence" never appear in the game. The commentary lives in what Morrow does and what the family does back.
-- **Machines that serve people are good.** The suits, the dragon, the neighbor's machines and the re-tuned Sweeper all help. Hearth, the last power, joins the machine the suits started as with everything living they gathered. The ending is balance, not rejection.
+- **Machines that serve people are good (CONFIRMED by SD-117).** The suits, the dragon, the neighbor's machines and the re-tuned Sweeper all help. Hearth, the last power, joins the machine the suits started as with everything living they gathered. The ending is balance, not rejection.
 - **The safety rules don't bend for the message.** Every enemy powers down, nobody is hurt, and there is no fail state.
 
 ## 2. Why this makes the game better

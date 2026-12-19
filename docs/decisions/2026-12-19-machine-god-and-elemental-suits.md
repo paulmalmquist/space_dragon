@@ -84,6 +84,16 @@ OPEN: his final look; the empty machine's name; the element choices and order; h
 - machines that serve people are good, and the ending is balance, not rejection;
 - the safety rules don't bend for the message.
 
+## Update — technology is a means to an end (SD-117)
+
+**Owner, same chat, December 19, replying to the theme guardrail that machines serving people stay good:**
+
+> Yes technology is a means to an end not the main purpose
+
+**CONFIRMED:** technology is a means to an end, not the main purpose. It's the rule under the theme. Machines that serve a person's end (the suits, the dragon, the neighbor's machines, the re-tuned Sweeper) are on the family's side. Morrow's machines are their own purpose. The ending stays balance, not rejection of technology.
+
+**PROPOSED** design test, in the [treatment](../story/MACHINE_GOD_AND_ELEMENTAL_SUITS.md#what-its-about): for any new machine, power or scene, ask what it is for and who it is for. If the answer is a person, it belongs to the family's side; if the answer is the machine itself, it belongs to Morrow's.
+
 ## Verification
 
 Documentation checks only: `python3 tools/check_foundation.py`, the unit tests, `python3 tools/verify_family_references.py`, `git diff --check` and a local Markdown link check. Gameplay, music and art are NOT TESTED by this decision.

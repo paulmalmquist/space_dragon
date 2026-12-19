@@ -121,6 +121,14 @@ Receipt: **SD-100** · CONFIRMED musical direction. The [decision](../docs/decis
 
 ## Captured and connected
 
+### December 19, 2026 — Technology is a means to an end (SD-117)
+
+Source: owner, Space Dragon chat, replying to the theme guardrail that machines serving people stay good.
+
+> Yes technology is a means to an end not the main purpose
+
+**SD-117 · CONFIRMED · planned.** The rule under the SD-116 theme: machines that serve a person's end are the family's side, and Morrow's machines are their own purpose. [Decision update](../docs/decisions/2026-12-19-machine-god-and-elemental-suits.md#update--technology-is-a-means-to-an-end-sd-117), [treatment](../docs/story/MACHINE_GOD_AND_ELEMENTAL_SUITS.md#what-its-about) and [vision](../docs/project/VISION.md). PROPOSED: a design test for new machines, powers and scenes ("what is it for, and who is it for?"). Routed into the ledger, order of operations and status.
+
 ### December 19, 2026 — The gaps confirmed, and the theme (SD-116)
 
 Source: owner, Space Dragon chat, replying to "do trust, wonder, courage and love fit as the other four gaps, on those worlds?"
