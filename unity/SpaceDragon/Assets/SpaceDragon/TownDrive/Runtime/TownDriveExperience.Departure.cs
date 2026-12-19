@@ -14,8 +14,7 @@ namespace SpaceDragon.TownDrive.Runtime
         private string departureError;
         private GUIStyle walkPrompt,walkDetail;
 
-        /// <summary>Explicit opt-in. The default camera, existing session, save
-        /// and route remain available without building the walking set.</summary>
+        /// <summary>Begin at home. Quick drive retains the road-only start.</summary>
         public void WalkFromHome()
         {
             if (!ready || !session.AtHome) return;
@@ -174,7 +173,7 @@ namespace SpaceDragon.TownDrive.Runtime
             if(path.Phase==DeparturePhase.Driveway)
             {
                 prompt=path.WaitingForPedals?"Release the pedals":"Ease onto the street";
-                detail="W gas    S brake    Turn assist ends at the lane";
+                detail="W gas    S brake    Follow the route to Home Depot";
             }
             else if(path.Phase==DeparturePhase.Boarding)
             {

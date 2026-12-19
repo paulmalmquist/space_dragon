@@ -2,6 +2,8 @@
 
 ## Start with the task, not the entire archive
 
+**[SD-110](docs/decisions/2026-12-18-unity-authority.md) · Production authority.** Implement new gameplay in C# in the existing Unity project first. The Windows player is the review target. Preserve browser labs for comparison and features awaiting migration. Never use a browser capture or a managed test as evidence of a Unity player run. See [the Town Drive checks](docs/reports/2026-12-18-unity-journey.md).
+
 **Current cross-channel production direction:** [SD-072 Unity alignment](docs/decisions/2026-10-31-unity-channel-alignment.md) directs subsequent production work toward Unity/C# in the existing `unity/SpaceDragon` project. Coordinate with its active writer; do not create a competing project or run simultaneous Editors/builds. Preserve Babylon/Three.js labs as behavior references and rollback while features migrate. For dragon/flight work, read the [Unity handoff](docs/engineering/UNITY_DOGFIGHT_HANDOFF.md). Historical candidate-only language does not override this later owner direction; completed migration and improved visual quality still require evidence.
 
 Read [project status](docs/project/STATUS.md), [the vision](docs/project/VISION.md), [the idea inbox](ideas/INBOX.md), and [the current milestone](docs/plans/CURRENT_MILESTONE.md); inspect actual files, commands, branch and working-tree changes before editing. A local Babylon/TypeScript prototype now exists; finished art, website integration and backend services remain pending. Do not invent a connected Blender session or hosting configuration.

@@ -94,14 +94,15 @@ namespace SpaceDragon.TownDrive.Runtime
             Label(left, y + 8, x + w - left - 8, 25, prompt, highlight, heading);
             Label(left, y + 34, x + w - left - 8, 24, road, Color.white, street);
             bool signal = cue.SignalMetres >= 0;
+            bool guided = session.Guide?.Enabled == true;
             string status = drive.completed ? "Home again" : signal ? "Signal " + cue.SignalPhase :
-                cue.SlowDown ? "Ease off" : drive.assist ? "Assist on" : "F for assist";
+                guided ? "Home Depot" : cue.SlowDown ? "Ease off" : drive.assist ? "Assist on" : "F for assist";
             Color statusColor = signal ? cue.SignalPhase == "green" ? Mint : cue.SignalPhase == "red" ? Coral : Honey :
                 cue.SlowDown ? Honey : Ice;
             Label(x + 13, y + 74, 245, 23, route.LabelAt(drive.routeS), Ice, small);
             Label(x + 260, y + 74, 104, 23, status, statusColor, small);
             bool warning = saveStatus != "Ready" && saveStatus != "Checkpoint saved" && saveStatus != "Checkpoint restored";
-            string footer = warning ? saveStatus : mph < 2 ?
+            string footer = warning ? saveStatus : session.ByStore ? "F to park when stopped    Esc controls" : guided ? "W drive    S brake    F route guide" : mph < 2 ?
                 "WASD / arrows drive    Space handbrake    C camera    Q / E look    R reset    F assist    Esc pause" :
                 "C camera     Q / E look     R reset     Esc controls";
             float bar = Mathf.Min(Screen.width / scale - 32, warning ? 345 : mph < 2 ? 582 : 303);

@@ -85,6 +85,12 @@ namespace SpaceDragon.TownDrive.Runtime
             outside.volume=.04f;
             outside.Play();
         }
+        public void StartDriving()
+        {
+            Start();
+            engine.volume = .12f;
+            engine.Play();
+        }
         public void Stop()
         {
             enabled=false;paused=false;

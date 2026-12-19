@@ -8,6 +8,7 @@
 
 | Work | Next move | What to bring back |
 | --- | --- | --- |
+| Unity player · team | [Run the home to Home Depot journey](docs/reports/2026-12-18-unity-journey.md) and inspect the eight native views. | A Windows build receipt, playthrough and first visible break in continuity. |
 | Story · Paul | Describe the family’s first ordinary evening on Viera. Pick a sound, line or ritual we can plant in the living room on Earth. | A paragraph or voice memo is enough to start the full outline. |
 | Review environments · team | [Clean up and sync the review builds](REVIEW_ENVIRONMENTS.md#cleanup-and-sync-checklist) before comparing them. See the [complete proposed menu](REVIEW_ENVIRONMENTS.md#proposed-review-menu). | One current launch path per build, each showing its revision, scene, save scope and last verification. Preserve rollback copies. |
 | Playability · team | [Play the opening minute](docs/reports/2026-12-18-first-contact.md). Regenerate First Contact on Windows. Compare Luke’s movement with the [Relay Run draft](https://github.com/paulmalmquist/space_dragon/pull/38). | One uncut controller recording, performance measurements and the first three things that broke the illusion. |
@@ -18,7 +19,7 @@
 
 ## While Paul writes
 
-**SD-108 and SD-109 · From the hall to a dragon piece.** In Town Drive choose **Walk from home**. Open the front door, board the van, then stop at the sign and enter the neighborhood. Choose **Home Depot** to test the new search directly. Both are practice reviews. [What the browser and Unity versions support](docs/reports/2026-12-18-drive-from-home.md).
+**SD-108–110 · From the hall to a dragon piece.** [Unity and C# own the trip](docs/decisions/2026-12-18-unity-authority.md). The [browser study](docs/reports/2026-12-18-drive-from-home.md) remains available for comparison. Record control feel and visual feedback from the native player.
 
 **SD-106 and SD-107 · Home and Town Drive.** The first component trip uses the house plan. Compare the furnished cutaway to the driving hall before replacing either. The [opening and Assembly](docs/reports/2026-12-18-space-blocks.md) keep their own campaign save.
 
@@ -69,7 +70,7 @@ Write a three-to-five-page treatment from Earth to Viera. Revise the [opening an
 
 ### 2. Engine
 
-Use the [existing Unity project and native Windows player](docs/decisions/2026-11-15-unity-native-lukes-playground.md) as the quality reference. Retain the browser labs for comparison and easy sharing.
+Use the [existing Unity project and C#](docs/decisions/2026-12-18-unity-authority.md) as the production source of truth. Capture reviews from the native Windows player. Retain browser labs as comparison tools.
 
 - [ ] **Clean up and sync all review environments · [SD-103](ideas/INBOX.md#review-environment-cleanup-and-sync).** Use the [register](REVIEW_ENVIRONMENTS.md) to verify browser, portable and Unity builds against one review revision. Label intentional differences and drafts. Test every current shortcut before archiving stale ones.
 - [ ] **Review menu · [proposal](REVIEW_ENVIRONMENTS.md#proposed-review-menu).** Start with First Contact, house views, movement, the audio mix and return checkpoints. The [local inventory](REVIEW_ENVIRONMENTS.md#local-review-status) opens current browser builds. Add native build evidence and shared presets for the remaining reviews.
@@ -89,7 +90,7 @@ Use the [existing Unity project and native Windows player](docs/decisions/2026-1
 ### 5. Environment
 
 - [ ] **Departure · SD-108.** Check all five areas on one route. Walk from the hall, watch the van come into view, check the driver door and listen to the cabin, look for movement along the curb, and measure frame times at the worst corner on the family PC. Review both turn assistance and manual steering. Resolve parking and exiting the van before making this a campaign requirement.
-- [ ] **Garden center · SD-109.** Compare [NR-10](docs/world/REFERENCE_LOG.md#nr-10--garden-center-walkthrough) with the player's view. Check whether the signal and shelves lead a new player to the low bay. Then connect the parking aisle and return walk, choose the component with Paul and test bringing it back to the dragon once across save and reload.
+- [ ] **Garden center · SD-109 and SD-110.** Compare [NR-10](docs/world/REFERENCE_LOG.md#nr-10--garden-center-walkthrough) with the Unity player. Check the parking handoff, crossing and signal through the covered aisle. Decide which part this is with Paul before wiring it to the return and Assembly.
 
 - [ ] **Every scene · SD-107.** Run the [immersion review](REVIEW_ENVIRONMENTS.md#what-breaks-the-illusion) on the actual player path, in both directions. Fix the first impossible thing a player sees or hears. Add one specific sign of everyday life, then check it while moving. Record what changed and any remaining break in the [scene log](docs/reports/2026-12-18-town-drive.md).
 
@@ -188,6 +189,7 @@ Paul can send a sentence, a scene, a correction, a reference or a playtest obser
 
 | Date | Source | Change | Next review |
 | --- | --- | --- | --- |
+| 2026-12-18 | [SD-110](ideas/INBOX.md#unity-and-c-as-the-source-of-truth) | Paul chose Unity and C# as production authority. Verify the full native trip before expanding the world. The story priorities remain in place. | [Windows rehearsal](docs/reports/2026-12-18-unity-journey.md) and family playtest. |
 | 2026-12-18 | [SD-001 follow-up](ideas/INBOX.md#december-18-2026--living-production-order-sd-001) | Established the 16 priorities, the return-home milestone and a proposed mission board. | Incorporate the next story idea or the first native playtest findings. |
 | 2026-12-18 | [SD-020 and SD-024](ideas/INBOX.md#home-and-neighborhood-asset-reviews-december-18-2026) | Added the asset checklist under environment. Priority order unchanged. | Compare H01–H06 against the home walkthrough. |
 | 2026-12-18 | [SD-001 planning question](ideas/INBOX.md#work-while-the-story-is-being-written) | Identified three efforts that can run alongside writing. The 16 priorities and story order stay in place. | Review the three house views, the movement pass and the interrupted return trip. |

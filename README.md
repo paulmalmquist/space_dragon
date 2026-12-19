@@ -2,7 +2,9 @@
 
 A family of five accidentally receives rescue equipment sent with an SOS. They recover its scattered components around their familiar Florida town, assemble a giant mecha dragon, and choose to answer the call in another universe. Their supportive neighborhood cheers them on; a fictional across-the-street neighbor wants the dragon gone.
 
-**Opening build** · [First Contact](docs/reports/2026-12-18-first-contact.md) connects the computer, backyard, five suits, dragon scan and return to the town map. The practice space keeps its own save. Art, voices and room dimensions remain provisional. The physical Lenovo playtest and live deployment are pending.
+**Production game · Unity and C#.** On Windows, double-click [Start Space Dragon.cmd](Start%20Space%20Dragon.cmd) in a checkout with Unity 6000.6.7f1 installed and activated. It builds the current project and opens Town Drive. The [home to Home Depot guide](docs/reports/2026-12-18-unity-journey.md) covers controls, first setup, checks and what remains unverified.
+
+**Browser opening** · [First Contact](docs/reports/2026-12-18-first-contact.md) connects the computer, backyard, five suits, dragon scan and return to the town map. The practice space keeps its own save. Art, voices and room dimensions remain provisional. The physical Lenovo playtest and live deployment are pending.
 
 **Planned game location:** `paulmalmquist.com/space-dragon`. The existing homepage must remain intact. This is a target route, not a claim that the game is live.
 
@@ -13,7 +15,7 @@ A family of five accidentally receives rescue equipment sent with an SOS. They r
 - **[Order of operations](ORDER_OF_OPERATIONS.md)** — the next playable milestone, 16 production priorities and a working board for all 25 off-Earth missions. Send ideas in any order and we’ll fit them into the plan.
 - **[Asset checklist](ASSET_CHECKLIST.md)** — follow a video, sketch or idea through modeling, visual review and a playable check. Start with the house and neighborhood.
 - **Give us an idea:** say it in chat, paste it into [the idea inbox](ideas/INBOX.md), or use the local notebook. Unfinished thoughts and changes of mind are welcome. Agents keep the plan and technical details organized; [here is how](ideas/README.md).
-- **Try it:** double-click **`Start Space Dragon.cmd`** in this folder. It opens the local game and its **Idea notebook** button. Leave the launcher running while you use it. The notebook saves to this repo; ask your agent to process the inbox to turn those thoughts into changes.
+- **Browser comparison and Idea notebook** · Run `npm start` or `"Start Space Dragon.cmd" --browser` from Command Prompt. The notebook saves to this repo.
 - **See where things stand:** [current status](docs/project/STATUS.md), [vision](docs/project/VISION.md), and [roadmap](docs/project/ROADMAP.md).
 - **For agents:** read [AGENTS.md](AGENTS.md) before making changes. Track ideas in [the ledger](docs/project/IDEA_LEDGER.md).
 - **For setup/art work:** [toolchain](docs/TOOLCHAIN.md), [repo inventory](docs/REPO_INVENTORY.md), [asset pipeline](docs/ASSET_PIPELINE.md), and [local development](docs/DEVELOPMENT.md).
@@ -59,7 +61,7 @@ python3 tools/verify_family_references.py
 
 After changing a canonical skill, run `python3 tools/check_foundation.py --sync-skills`. Python 3.10+ is sufficient; Windows users can use `python` or `py -3`. [Foundation CI](.github/workflows/foundation.yml) runs these checks without deployment. [Policy regression cases](tests/agent_policy_cases.json) require separate real-agent evaluation; validating their structure is not proof that an assistant passed them.
 
-The same workflow also runs **game CI** with Node 24, TypeScript state/save unit tests, a build, and real development/production Chromium tests. Run the full local game check with `npm run check`. The game is TypeScript/Babylon.js; Python supports checks and Blender automation. See [the state, speech and language decision](docs/decisions/2026-10-29-first-contact-v2.md).
+The [Unity checks](docs/reports/2026-12-18-unity-journey.md) exercise C# directly. Browser comparison checks run separately with `npm run check`. Python supports validation and Blender automation. The [earlier browser architecture](docs/decisions/2026-10-29-first-contact-v2.md) documents the original prototype.
 
 ## The family
 

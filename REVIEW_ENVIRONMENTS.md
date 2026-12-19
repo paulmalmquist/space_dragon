@@ -8,12 +8,14 @@
 
 ## Which version should I open?
 
+**Production review · SD-110.** [Unity Windows](docs/reports/2026-12-18-unity-journey.md) owns the complete trip. Use `"Start Space Dragon.cmd" -Smoke` from Command Prompt for a new player build and eight screenshots. Browser and HTML rows cover earlier comparisons and features pending migration.
+
 | Question | Start here | What the result tells us |
 | --- | --- | --- |
 | Can a child follow the signal and get home? | **First Contact** desktop HTML or browser root | [Story through Assembly](docs/reports/2026-12-18-space-blocks.md), one restored note and a saved installation. |
 | Does the house feel familiar? | **Explore home** for both floors, **House tour** for the 15 close-ups, **Walk around** for practice | Confirm the measured footprint before revising the older practice geometry. |
-| Can I walk from inside to the driver's seat? | [**Town Drive → Walk from home**](docs/reports/2026-12-18-drive-from-home.md) in the browser or Drive-From-Home.html | Check the front door, porch, back bumper, seat, standstill and first right. Start over from Pause. |
-| Can I find the piece at Home Depot? | **Town Drive → Home Depot** or stop near Jog and Lantana and press F | Follow the signal to the yellow bags. Check recovery, Esc, return to the same van, reload and replay. The find has a separate local marker. |
+| Can I walk from inside to the driver’s seat? | [Windows Town Drive](docs/reports/2026-12-18-unity-journey.md) via `Start Space Dragon.cmd` | Fresh start in the hall. Open the door, round the van, board and release W. |
+| Can I find the piece at Home Depot? | Same Unity session, hold W with the guide and press F at the stop near Jog and Lantana | Check the assisted parking, crossing, plant tables, aisle 55, pickup and return to the van. |
 | Can I see where to turn? | [**Town Drive**](docs/reports/2026-12-18-town-drive.md) or **Quick drive** in the current standalone build | Start at home, compare chase and cabin, check the collector and gate, then reload a stop. Drive saves are separate. |
 | How does this feel on the family PC? | **First Contact for Windows** regenerated from the review revision | Native camera, lighting, controls, sound and performance. A reference compile cannot answer this. |
 | Is an individual mechanic working? | **Walk around**, **Arena**, **Town Drive** or **Dogfight** | A practice result. It does not unlock story rewards. |
@@ -164,7 +166,7 @@ Run from the repository root with Node 24, the relevant Git LFS objects and `npm
 
 | Environment | Entry or rebuild | Role and evidence |
 | --- | --- | --- |
-| Local development | `npm start` or `Start Space Dragon.cmd` · [5173](http://127.0.0.1:5173/space-dragon/) | Root has First Contact and Walk around. Sibling paths are [arena](http://127.0.0.1:5173/space-dragon/arena/), [drive](http://127.0.0.1:5173/space-dragon/drive/) and [dogfight](http://127.0.0.1:5173/space-dragon/dogfight/). Real notebook writes to the inbox. |
+| Local development | `npm start` or `"Start Space Dragon.cmd" --browser` · [5173](http://127.0.0.1:5173/space-dragon/) | Root has First Contact and Walk around. Sibling paths are [arena](http://127.0.0.1:5173/space-dragon/arena/), [drive](http://127.0.0.1:5173/space-dragon/drive/) and [dogfight](http://127.0.0.1:5173/space-dragon/dogfight/). Real notebook writes to the inbox. |
 | Built browser | `npm run build` then `npm run preview` · [4173](http://127.0.0.1:4173/space-dragon/) | Serves the four entries from `dist/`. Rebuild after edits. No notebook. |
 | Desktop portable | `node tools/first-contact/build.mjs` then `node tools/first-contact/check.mjs --full` | Pair `artifacts/first-contact-offline/First-Contact.html` with its receipt and verification output. Open the downloaded file in the same desktop browser profile for subsequent play. |
 | Test fixtures | `npm test` · 5175. After build, `npm run test:production` · 4177 | Isolated Playwright sessions. Test notebook goes to `artifacts/test-inbox.md`. Keep these out of the family launcher. |

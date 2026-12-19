@@ -4,7 +4,7 @@ An adult runs this on the computer and browser the family will actually use. Aut
 
 ## Before starting
 
-The owner selected **this Lenovo 82XM laptop with Chrome and keyboard**. Record the actual Chrome version, tested commit, and whether speakers or headphones are in use. Start the game with `Start Space Dragon.cmd`, then open `http://127.0.0.1:5173/space-dragon/` in Chrome (the launcher's default browser may differ). Use a synthetic or empty local save for the first run. Check the volume yourself first.
+The owner selected **this Lenovo 82XM laptop with Chrome and keyboard**. Record the actual Chrome version, tested commit, and whether speakers or headphones are in use. Start the game with `"Start Space Dragon.cmd" --browser`, then open `http://127.0.0.1:5173/space-dragon/` in Chrome (the launcher's default browser may differ). Use a synthetic or empty local save for the first run. Check the volume yourself first.
 
 The temporary narrator is the browser's ordinary synthetic voice, never a family voice. Confirm it is **actually audible** after pressing Start/Action. If no voice is available, record that as a blocker for a non-reading playtest; captions alone do not establish the spoken-prompt requirement. Do not install a voice, add an account, or upload recordings just to complete the session.
 

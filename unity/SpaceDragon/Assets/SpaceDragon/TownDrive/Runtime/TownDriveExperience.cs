@@ -16,6 +16,8 @@ namespace SpaceDragon.TownDrive.Runtime
         public double elapsed, x,z,yaw,speed,routeS,lookYaw,bonkSeconds,frontGlazingAlpha;
         public string[] visited;
         public string departurePhase;
+        public bool gardenRoute, atStore, inGarden, inReach, recovered, savedFind;
+        public double gardenX, gardenZ, searchDistance;
         public double entryDoor, driverDoor, walkDistance;
         public string turnId, turnDirection, turnDestination, nextSignal;
         public double turnMetres, signalMetres;
@@ -118,7 +120,11 @@ namespace SpaceDragon.TownDrive.Runtime
                 }
                 if(playerRoot==null||driveCamera==null)throw new InvalidOperationException("Town Drive scene has no car or camera binding.");
                 var data=TownDriveJson.Load(routeData);var simulation=new DriveSimulation(new DriveRoute(data.route));
-                save=new TownDriveSave(new TownDrivePlayerPreferences(),simulation);session=new TownDriveSession(data,save.Load(),sceneObstacles);
+                ITownDrivePreferences preferences = JourneyPreferences();
+                save = new TownDriveSave(preferences, simulation);
+                var find = new DriveGardenSave(preferences.Read, preferences.Write, preferences.Flush);
+                session = new TownDriveSession(data, save.Load(), sceneObstacles, find);
+                if (save.ResumeGardenRoute) session.SetJourneyGuide(true);
                 session.CheckpointChanged+=OnCheckpointChanged;
                 walkerGrounding=new TownDrivePedestrianGrounding[pedestrianTemplates.Length];
                 for(int i=0;i<pedestrianTemplates.Length;i++)
@@ -136,25 +142,67 @@ namespace SpaceDragon.TownDrive.Runtime
                 }
                 dashboard=TownDriveDashboard.Create(playerRoot);if(dashboard!=null)cabinDetails.Add(dashboard.Root);
                 rearView=playerRoot.GetComponent<TownDriveRearView>();
-                BindFrontGlazing();BindSignalMaterials();driveCamera.nearClipPlane=.06f;driveCamera.farClipPlane=620;ApplyCabinVisibility();ready=true;Render(0,true);RequestSnapshot();
+                BindFrontGlazing();BindSignalMaterials();driveCamera.nearClipPlane=.06f;driveCamera.farClipPlane=620;
+                BuildStorefront();
+                ApplyCabinVisibility();
+                ready = true;
+                // A fresh native game opens inside the house. Older WebGL
+                // comparison and existing road checkpoints keep their spawn.
+#if !UNITY_WEBGL || UNITY_EDITOR
+                if (session.AtHome && !session.State.completed && !save.Restored) WalkFromHome();
+                else
+#endif
+                {
+                    if (session.Guide != null)
+                    {
+                        leftHome = true;
+                        cabin = true;
+                        departureSound = new TownDriveDepartureSound(playerRoot, driveCamera.transform);
+                        departureSound.StartDriving();
+                        ApplyCabinVisibility();
+                    }
+                    Render(0,true);
+                    RequestSnapshot();
+                }
+                StartJourneyCheck();
             }
-            catch(Exception exception){ready=false;error=exception.Message;Debug.LogException(exception,this);RequestSnapshot();}
+            catch(Exception exception)
+            {
+                ready=false;
+                error=exception.Message;
+                Debug.LogException(exception,this);
+                RequestSnapshot();
+                if (CheckingJourney) Application.Quit(1);
+            }
         }
-        private void OnCheckpointChanged(DriveState state)=>save.Save(state);
+        private void OnCheckpointChanged(DriveState state) => save.Save(state, session.Guide?.Enabled == true);
         private static bool Down(UnityEngine.InputSystem.Controls.ButtonControl a,UnityEngine.InputSystem.Controls.ButtonControl b)=>a.isPressed||b.isPressed;
         private void Update()
         {
-            if(!ready)return;
+            if(!ready || CheckingJourney)return;
             frames++;lastFrameSeconds=Time.unscaledDeltaTime;
             frameSamples[frameSampleIndex]=lastFrameSeconds*1000;frameSampleIndex=(frameSampleIndex+1)%frameSamples.Length;
             frameSampleCount=Math.Min(frameSamples.Length,frameSampleCount+1);
             var keyboard=Keyboard.current;
             if(keyboard!=null)
             {
-                if(keyboard.escapeKey.wasPressedThisFrame||keyboard.pKey.wasPressedThisFrame)TogglePause();
-                if(keyboard.cKey.wasPressedThisFrame)CycleCamera();
-                if(keyboard.rKey.wasPressedThisFrame)ResetCheckpoint();
-                if(keyboard.fKey.wasPressedThisFrame&&session.Departure==null)ToggleAssist();
+                bool escape = keyboard.escapeKey.wasPressedThisFrame;
+                bool use = keyboard.fKey.wasPressedThisFrame;
+                if (session.Garden != null && escape && !session.Paused) { LeaveStore(); return; }
+                if (escape || keyboard.pKey.wasPressedThisFrame) TogglePause();
+                else if (session.Garden != null) {
+                    if (!session.Paused && (use || keyboard.spaceKey.wasPressedThisFrame)) UseGarden();
+                    GardenLook(keyboard);
+                }
+                else if (!session.Paused) {
+                    if(keyboard.cKey.wasPressedThisFrame)CycleCamera();
+                    if(keyboard.rKey.wasPressedThisFrame)ResetCheckpoint();
+                    if (use && session.Departure == null)
+                    {
+                        if (session.CanVisit) { ParkAtStore(); return; }
+                        if (!session.ByStore) ToggleAssist();
+                    }
+                }
                 var raw=new DriveInput {throttle=Down(keyboard.wKey,keyboard.upArrowKey)?1:0,brake=Down(keyboard.sKey,keyboard.downArrowKey)?1:0,
                     steer=(Down(keyboard.dKey,keyboard.rightArrowKey)?1:0)-(Down(keyboard.aKey,keyboard.leftArrowKey)?1:0),handbrake=keyboard.spaceKey.isPressed};
                 bool physicalDrivingKeyHeld=Down(keyboard.wKey,keyboard.upArrowKey)||Down(keyboard.sKey,keyboard.downArrowKey)||
@@ -165,7 +213,7 @@ namespace SpaceDragon.TownDrive.Runtime
 #if UNITY_EDITOR || DEVELOPMENT_BUILD
             if(reviewInputActive)controls=reviewInput;
 #endif
-            if(keyboard!=null)WalkInput(keyboard);
+            if(keyboard!=null && session.Garden == null)WalkInput(keyboard);
             if(session.Paused){controls=new DriveInput();lookInput=0;}
             session.Advance(lastFrameSeconds,controls);Render(lastFrameSeconds);
         }
@@ -178,11 +226,20 @@ namespace SpaceDragon.TownDrive.Runtime
         }
         public void TogglePause(){if(!ready)return;confirmFreshStart=false;ReleaseInput();session.SetPaused(!session.Paused);Render(0,true);}
         public void Resume(){if(ready&&session.Paused)TogglePause();}
-        public void ResetCheckpoint(){if(!ready)return;ReleaseInput();session.Reset();if(session.Departure!=null){ResetWalkView();return;}visualSteer=0;Render(0,true);RequestSnapshot();}
-        public void CycleCamera(){if(!ready||session.Departure!=null)return;cabin=!cabin;lookYaw=0;lookInput=0;ApplyCabinVisibility();Render(0,true);}
-        public void ToggleAssist(){if(ready)session.SetAssist(!session.State.assist);}
-        private void OnApplicationFocus(bool focused){if(!focused&&ready){ReleaseInput();session.SetPaused(true);Render(0,true);}}
-        private void OnApplicationPause(bool paused){if(paused&&ready){ReleaseInput();session.SetPaused(true);Render(0,true);}}
+        public void ResetCheckpoint(){if(!ready || session.Garden!=null)return;ReleaseInput();session.Reset();if(session.Departure!=null){ResetWalkView();return;}visualSteer=0;Render(0,true);RequestSnapshot();}
+        public void CycleCamera(){if(!ready||session.Departure!=null||session.Garden!=null)return;cabin=!cabin;lookYaw=0;lookInput=0;ApplyCabinVisibility();Render(0,true);}
+        public void ToggleAssist()
+        {
+            if (!ready || session.Garden != null || session.Departure != null) return;
+            if (session.Guide != null)
+            {
+                session.Guide.Enabled = !session.Guide.Enabled;
+                OnCheckpointChanged(session.State);
+            }
+            else session.SetAssist(!session.State.assist);
+        }
+        private void OnApplicationFocus(bool focused){if(!focused&&ready&&!CheckingJourney){ReleaseInput();session.SetPaused(true);Render(0,true);}}
+        private void OnApplicationPause(bool paused){if(paused&&ready&&!CheckingJourney){ReleaseInput();session.SetPaused(true);Render(0,true);}}
         private void ApplyCabinVisibility()
         {
             foreach(var detail in cabinDetails)detail.SetActive(cabin);
@@ -217,21 +274,25 @@ namespace SpaceDragon.TownDrive.Runtime
         {
             renderedPose=snap?session.State.Pose():session.Presentation();
             var position=new Vector3((float)renderedPose.x,0,(float)renderedPose.z);var rotation=Quaternion.Euler(0,(float)(renderedPose.yaw*Mathf.Rad2Deg),0);
-            playerRoot.SetPositionAndRotation(position,rotation);
+            UpdateStorefront();
+            if (session.Garden == null) playerRoot.SetPositionAndRotation(position,rotation);
+            double displayedSpeed = session.Garden == null ? renderedPose.speed : new DriveParking(session.ArrivalSeconds).Speed;
+            if (!session.Paused) returnFade = Mathf.Max(0, returnFade - (float)dt * 2.3f);
             double weight=snap?1:1-Math.Exp(-Math.Min(.1,dt)*14);
             lookYaw+=(lookInput*1.48-lookYaw)*weight;framedSpeed+=(Math.Min(1,Math.Abs(renderedPose.speed)/25)-framedSpeed)*(snap?1:1-Math.Exp(-Math.Min(.1,dt)*7));
-            double targetSteer=session.Departure?.WheelTurn??controls.steer;
+            double targetSteer=session.Departure?.WheelTurn??session.Guide?.Steering??controls.steer;
             visualSteer=snap?targetSteer:DrivePresentation.SmoothSteering(visualSteer,targetSteer,dt,session.Paused);
-            if(!session.Paused)wheelSpin=(wheelSpin+renderedPose.speed*Math.Min(.1,dt)/.37)%(Math.PI*2);
+            if(!session.Paused)wheelSpin=(wheelSpin+displayedSpeed*Math.Min(.1,dt)/.37)%(Math.PI*2);
             foreach(var wheel in frontWheels)wheel.localRotation=wheelBases[wheel]*Quaternion.AngleAxis((float)(visualSteer*.42*Mathf.Rad2Deg),Vector3.up);
             foreach(var wheel in spinWheels)wheel.localRotation=wheelBases[wheel]*Quaternion.AngleAxis((float)(wheelSpin*Mathf.Rad2Deg),Vector3.right);
             if(steeringWheel!=null)steeringWheel.localRotation=steeringBase*Quaternion.AngleAxis((float)(-visualSteer*2.25*Mathf.Rad2Deg),Vector3.forward);
             var frame=TownDriveCameraFrame.At(renderedPose,cabin,lookYaw,framedSpeed);
-            DepartureFrame(ref frame,(float)dt);
+            if (session.Garden != null) frame = GardenFrame((float)dt);
+            else DepartureFrame(ref frame,(float)dt);
             driveCamera.transform.SetPositionAndRotation(frame.position,frame.rotation);driveCamera.fieldOfView=frame.fieldOfView;
-            dashboard?.Update(renderedPose.speed);
-            RenderPopulation();
-            rearView?.Tick(cabin,session.Paused);
+            dashboard?.Update(displayedSpeed);
+            if (session.Garden == null) RenderPopulation();
+            rearView?.Tick(cabin && session.Garden == null,session.Paused);
             foreach(var light in signalMaterials)
             {
                 if(light.signalIndex<0)continue;
@@ -366,6 +427,17 @@ namespace SpaceDragon.TownDrive.Runtime
                 result.entryDoor=session.Departure?.Door??0;result.driverDoor=session.Departure?.DriverDoor??0;
                 result.walkDistance=session.Departure?.Distance??0;
                 result.cameraMode=session.Departure?.OnFoot==true?"walk":cabin?"cabin":"chase";result.lookYaw=lookYaw;result.cabinVisible=cabin;result.saveStatus=save.Status;result.street=session.Simulation.Route.LabelAt(state.routeS);
+                result.gardenRoute = session.Guide?.Enabled == true;
+                result.atStore = session.CanVisit;
+                result.inGarden = session.Garden != null;
+                result.savedFind = session.Find.Saved;
+                if (result.inGarden)
+                {
+                    result.cameraMode = session.OnStoreWalk ? "garden" : "parking";
+                    result.gardenX = session.Garden.X; result.gardenZ = session.Garden.Z;
+                    result.searchDistance = session.Garden.Distance;
+                    result.recovered = session.Garden.Collected; result.inReach = session.Garden.Close;
+                }
                 var cue = new DriveGuidance(session.Simulation.Route, state, session.Traffic);
                 result.turnId = cue.TurnId; result.turnDirection = cue.Direction; result.turnDestination = cue.Destination;
                 result.turnMetres = cue.Metres; result.nextSignal = cue.SignalPhase; result.signalMetres = cue.SignalMetres;
@@ -376,7 +448,7 @@ namespace SpaceDragon.TownDrive.Runtime
                 if(frontGlazingMaterials.Count>0)foreach(string property in BaseColors)
                     if(frontGlazingMaterials[0].HasProperty(property)){result.frontGlazingAlpha=frontGlazingMaterials[0].GetColor(property).a;break;}
                 result.trafficCount=session.Traffic.Vehicles.Length;result.pedestrianCount=session.Pedestrians.Population.Length;result.visibleTraffic=trafficSnapshot.Count;result.visiblePedestrians=walkerSnapshot.Count;
-                result.displayedCarPosition=playerRoot.position;result.displayedYaw=renderedPose.yaw;result.displayedSpeed=renderedPose.speed;result.cameraPosition=driveCamera.transform.position;result.cabinEyeLocal=playerRoot.InverseTransformPoint(driveCamera.transform.position);
+                result.displayedCarPosition=playerRoot.position;result.displayedYaw=result.inGarden?0:renderedPose.yaw;result.displayedSpeed=result.inGarden?new DriveParking(session.ArrivalSeconds).Speed:renderedPose.speed;result.cameraPosition=driveCamera.transform.position;result.cabinEyeLocal=playerRoot.InverseTransformPoint(driveCamera.transform.position);
                 result.ticks=session.TickCount;result.frames=frames;result.frameSeconds=lastFrameSeconds;result.droppedSeconds=session.DroppedSeconds;result.traffic=trafficSnapshot.ToArray();result.pedestrians=walkerSnapshot.ToArray();
                 result.signals=Array.ConvertAll(session.Traffic.Signals,signal=>new DriveSignalSnapshot{id=signal.id,s=signal.s,phase=DriveTraffic.Phase(signal,session.Traffic.ElapsedSeconds)});
                 result.recommendedSpeed=session.Simulation.Route.RecommendedSpeedAt(state.routeS);result.targetAhead=session.Simulation.Route.LanePoseAt(state.routeS+(result.recommendedSpeed<12?3+Math.Abs(state.speed)*.35:8+Math.Abs(state.speed)*.55));
@@ -403,11 +475,24 @@ namespace SpaceDragon.TownDrive.Runtime
             if(titleStyle==null){titleStyle=new GUIStyle(GUI.skin.label){fontSize=23,fontStyle=FontStyle.Bold};bodyStyle=new GUIStyle(GUI.skin.label){fontSize=14,wordWrap=true};}
             if(!ready){GUI.Box(new Rect(18,18,Math.Min(Screen.width-36,560),100),"");GUI.Label(new Rect(32,28,530,80),string.IsNullOrEmpty(error)?"Preparing Town Drive…":"Town Drive could not start: "+error,bodyStyle);return;}
             var state = session.State;
-            if (!session.Paused && session.Departure==null) navigator.Draw(session, renderedPose.speed, save.Status);
-            DrawDeparture(session.Departure);
+            if (session.Garden == null)
+            {
+                if (!session.Paused && session.Departure==null) navigator.Draw(session, renderedPose.speed, save.Status);
+                DrawDeparture(session.Departure);
+            }
+            DrawJourney();
+            if (!session.Paused) DrawTransition();
             if(GUI.Button(new Rect(Screen.width-110,18,94,30),session.Paused?"Resume":"Pause"))TogglePause();
             if(!session.Paused)return;
             float x=Screen.width/2f-180,y=Screen.height/2f-157;GUI.Box(new Rect(x,y,360,314),"");
+            if (session.Garden != null)
+            {
+                GUI.Label(new Rect(x+22,y+12,310,31),"Garden center",titleStyle);
+                if (GUI.Button(new Rect(x+22,y+65,316,34),"Continue")) Resume();
+                if (GUI.Button(new Rect(x+22,y+110,316,34),"Return to the van")) LeaveStore();
+                GUI.Label(new Rect(x+22,y+172,316,98),"W / S walk    A / D step aside    Q / E look\nSpace or F follows the signal. Press again to pick up the piece.",bodyStyle);
+                return;
+            }
             if(session.Departure!=null)
             {
                 GUI.Label(new Rect(x+22,y+12,310,31),"Departure paused",titleStyle);
@@ -423,7 +508,7 @@ namespace SpaceDragon.TownDrive.Runtime
                 "WASD / arrows to drive     Space to brake\nC camera     Q / E look     R reset     F assist\nEsc or P to resume",bodyStyle);
             if(GUI.Button(new Rect(x+22,y+65,316,32),"Resume driving"))Resume();
             if(GUI.Button(new Rect(x+22,y+105,152,32),cabin?"Chase camera":"Cabin camera"))CycleCamera();
-            if(GUI.Button(new Rect(x+186,y+105,152,32),state.assist?"Assist: on":"Assist: off"))ToggleAssist();
+            if(GUI.Button(new Rect(x+186,y+105,152,32),session.Guide!=null?(session.Guide.Enabled?"Route guide: on":"Route guide: off"):(state.assist?"Assist: on":"Assist: off")))ToggleAssist();
             if(GUI.Button(new Rect(x+22,y+145,316,32),"Return to saved checkpoint"))ResetCheckpoint();
             bool showWalk=session.AtHome&&!confirmFreshStart;
             if(showWalk&&GUI.Button(new Rect(x+22,y+185,152,32),"Walk from home")){WalkFromHome();return;}
@@ -437,13 +522,15 @@ namespace SpaceDragon.TownDrive.Runtime
                 departureSound?.Stop();
                 leftHome=false;
                 confirmFreshStart=false;
-                Render(0,true);
+                WalkFromHome();
             }
         }
         private void OnDestroy()
         {
             if(session!=null)session.CheckpointChanged-=OnCheckpointChanged;dashboard?.Dispose();
             entry?.Dispose();driverHinge?.Dispose();departureSound?.Dispose();
+            gardenSound?.Dispose(); nursery?.Dispose(); storefront?.Dispose();
+            if (gardenRoot != null) Destroy(gardenRoot.gameObject);
             afterRain.Dispose();
             foreach(var light in signalMaterials)if(light.material!=null)Destroy(light.material);
             foreach(var material in frontGlazingMaterials)if(material!=null)Destroy(material);

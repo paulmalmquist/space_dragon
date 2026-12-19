@@ -117,6 +117,8 @@ The living-room computer becomes a planning station connected to the Core. The C
 
 **Mission pattern:** choose a signal, visit a familiar place, investigate, complete a short adventure, retrieve the component, return home, and learn something new.
 
+**[SD-110 Unity implementation](../reports/2026-12-18-unity-journey.md).** The visit now has a driving approach, parking, garden search and single local find in C#. Treat the find as a practice recovery while the story role stays open.
+
 **Confirmed location · December 18, 2026 · [SD-109](../decisions/2026-12-18-drive-from-home.md).** The family can recover a dragon piece at Home Depot. The garden center study follows a signal from tables of annuals into a covered aisle. A low bay of yellow bags is the proposed hiding place. The part, its purpose, party, suit challenge, order and recovered message remain open. Count this location once when reconciling the proposed store missions below.
 
 The following is a **proposed six-component treatment**, not a locked level count, traversal order, or production scope. The first playable can use fewer missions. School and workplace environments must be fictionalized; this public document intentionally omits school names, precise layouts, and restricted workplace details.

@@ -43,12 +43,15 @@ $coreCases = @($cases | Where-Object { $_.fullname -like 'SpaceDragon.TownDrive.
 $adapterCases = @($cases | Where-Object { $_.fullname -like 'SpaceDragon.TownDrive.UnityRuntime.Tests.TownDriveJsonTests.*' })
 $runtimeCases = @($cases | Where-Object { $_.fullname -like 'SpaceDragon.TownDrive.Runtime.Tests.TownDriveRuntimeTests.*' })
 $departureCases = @($cases | Where-Object { $_.fullname -like 'SpaceDragon.TownDrive.Runtime.Tests.TownDriveDepartureTests.*' })
+$gardenCases = @($cases | Where-Object { $_.fullname -like 'SpaceDragon.TownDrive.Runtime.Tests.TownDriveGardenTests.*' })
+$guideCases = @($cases | Where-Object { $_.fullname -like 'SpaceDragon.TownDrive.Runtime.Tests.TownDriveJourneyGuideTests.*' })
+$journeyCases = @($cases | Where-Object { $_.fullname -like 'SpaceDragon.TownDrive.Runtime.Tests.TownDriveJourneyTests.*' })
 # Keep the expected inventory explicit: a missing assembly must not look like a pass.
-if ($run.result -ne 'Passed' -or [int]$run.total -ne 30 -or [int]$run.passed -ne 30 -or
+if ($run.result -ne 'Passed' -or [int]$run.total -ne 54 -or [int]$run.passed -ne 54 -or
     [int]$run.failed -ne 0 -or [int]$run.skipped -ne 0 -or [int]$run.inconclusive -ne 0 -or
-    $cases.Count -ne 30 -or $coreCases.Count -ne 14 -or $adapterCases.Count -ne 2 -or $runtimeCases.Count -ne 6 -or
-    $departureCases.Count -ne 8 -or
+    $cases.Count -ne 54 -or $coreCases.Count -ne 14 -or $adapterCases.Count -ne 2 -or $runtimeCases.Count -ne 6 -or
+    $departureCases.Count -ne 8 -or $gardenCases.Count -ne 14 -or $guideCases.Count -ne 6 -or $journeyCases.Count -ne 4 -or
     @($cases | Where-Object { $_.result -ne 'Passed' }).Count -ne 0) {
-  throw "Town Drive tests did not report all 30 expected cases passing (14 Core, 2 Unity adapter, 6 runtime, 8 departure). See $resultPath"
+  throw "Town Drive tests did not report all 54 expected cases passing (14 Core, 2 Unity adapter, 6 runtime, 8 departure, 14 garden, 6 guidance, 1 parking path, 3 full journeys). See $resultPath"
 }
 Write-Output "Town Drive EditMode tests passed: $($results.'test-run'.total). Results: $resultPath; log: $logPath"

@@ -25,7 +25,7 @@ Show one short clip and matched views per group. **Layout** records Paul’s jud
 | A · H01–H06 | [Computer → patio → pod → back inside](docs/reports/2026-12-18-home-light.md) | In review | Open | Browser walk tested · Unity pending |
 | B · H07–H10 | [Kitchen, hall, garage, drive and front entry](docs/reports/2026-12-18-launch-and-street.md) | In review | Open | H07–H09 connected in browser · Unity player pending · H10 open |
 | C · N01–N06 | Court, water view, gate and return home | Open | Open | Open |
-| D · N07 or N08 | First mission destination and the return trip | Pick a stop | Open | Open |
+| D · N08–N09 | Home Depot exterior, parking, crossing and aisle 55 | Source in Unity | Open | Review from the van and on foot |
 
 ### Group A checklist
 
@@ -65,10 +65,10 @@ Drive times come from the [original phone movie analysis](docs/reports/2026-11-0
 | N03 | Lake edge, lawns, royal and fan palms, hedges · 00:35, 02:15, 04:15, 06:00 | Four mapped lakes and [editable plants](assets/source/town-drive/reference-v004/README.md) | Identify the recognizable water view. Check repeated dark crowns, shadows and distance changes in motion. |
 | N04 | Collector, island, gate arms, posts, fence and markings · 00:35, 00:50–01:05 | [Gate approach and live guidance](docs/reports/2026-12-18-town-drive.md) | Leave the court, turn right, then left to the gate, then right onto the main road. Check paint begins at the proper junction. |
 | N05 | Main road, dashed lanes, medians and sidewalk · 02:15–03:00 | [Road paint, broken rain film and gutters](docs/reports/2026-12-18-town-drive.md) | Keep turns legible at driving speed. Label the lab’s invented return connector as a design choice. |
-| N06 | Family van, cabin and arrival point · H09 and N01 | [Hinged door, seat and first turn](docs/reports/2026-12-18-drive-from-home.md) | Check hands-free door opening, threshold clearance, forward visibility and mirror timing. Parking and walking away remain open. |
+| N06 | Family van, cabin and arrival point · H09 and N01 | [Driver door, parking and dismount](docs/reports/2026-12-18-unity-journey.md) | Inspect the hinge, seating height, steering, camera clearance and mirrors on hardware. |
 | N07 | School arrival kit · [NR-04 and NR-05](docs/world/REFERENCE_LOG.md) | Named destinations · exterior references pending | When selected, give the school one recognizable approach and an original playable interior. Test arrival and departure. |
-| N08 | Storefronts, parking and restaurant silhouettes · [NR-02, NR-03 and NR-06–08](docs/world/REFERENCE_LOG.md) | Stores named · restaurant choices proposed | When selected, block one entrance and one return cue. Split further locations into separate IDs as missions need them. |
-| N09 | Home Depot nursery and covered aisle · [NR-10](docs/world/REFERENCE_LOG.md#nr-10--garden-center-walkthrough) | [Playable study](docs/reports/2026-12-18-drive-from-home.md) with original meshes, signs and package designs | Compare the tank, shade, cart, orange beam layout and yellow pallet. Confirm shelf and piece before final art. Parking lot, storefront approach and trip home remain open. |
+| N08 | Storefronts and parking · [NR-02, NR-03 and NR-06–08](docs/world/REFERENCE_LOG.md) | Home Depot facade and parking bay in Unity | Check signage from Jog and the walking line across the lot. The turn-in is staged. |
+| N09 | Home Depot nursery and covered aisle · [NR-10](docs/world/REFERENCE_LOG.md#nr-10--garden-center-walkthrough) | [Original C# geometry, audio and fragment](docs/reports/2026-12-18-unity-journey.md) | Compare shade, flowers, tank, trolley and yellow bags. Verify that a new player finds the shelf. |
 
 ## How an asset reaches the game
 
@@ -89,6 +89,7 @@ Append a row for each review. Cite a dated [inbox note](ideas/INBOX.md) or revie
 
 | Date and IDs | Revision and evidence | Paul’s decision | Game result and next action |
 | --- | --- | --- | --- |
+| 2026-12-18 · H09 and N06–09 | [SD-110 native journey](docs/reports/2026-12-18-unity-journey.md) | Geometry and state checks only. No native art or release approval. |
 | 2026-12-18 · H09, N01–06, N09 | [SD-108/109 departure and pickup](docs/reports/2026-12-18-drive-from-home.md) | Direction confirmed. Layout, timing, art and release await review. | Browser practice. Verify on the target machine. Review the garden entrance from the street next. |
 | 2026-12-18 · A · H01–H06 | [Walkthrough cues](docs/REFERENCE_HOME_VIDEO.md) and study v1 | Awaiting first layout views | Untested in campaign. Prepare the three matched views. |
 | 2026-12-18 · A · H01–H06 | [SD-102](ideas/INBOX.md#play-the-first-minute-while-paul-writes) · [walkable opening](docs/reports/2026-12-18-first-contact.md) | Proportions still estimated. Layout and art awaiting Paul. | Verify the Unity return and compare the three views with the walkthrough. The computer is downstairs for staging. |

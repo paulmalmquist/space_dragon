@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <LangVersion>9.0</LangVersion>
+    <Root>$(MSBuildThisFileDirectory)../../../unity/SpaceDragon/Assets/SpaceDragon/TownDrive</Root>
+  </PropertyGroup>
+  <ItemGroup>
+    <!-- Compile production sources in place. No fork of the game simulation. -->
+    <Compile Include="$(Root)/Core/*.cs;$(Root)/UnityRuntime/TownDriveJson.cs" />
+    <Compile Include="$(Root)/Runtime/TownDriveSession.cs;$(Root)/Runtime/TownDriveSave.cs" />
+    <Compile Include="$(Root)/Tests/EditMode/TownDriveCoreTests.cs" />
+    <Compile Include="$(Root)/Tests/Runtime/TownDriveDepartureTests.cs;$(Root)/Tests/Runtime/TownDriveJourneyTests.cs;$(Root)/Tests/Runtime/TownDriveGardenTests.cs;$(Root)/Tests/Runtime/TownDriveJourneyGuideTests.cs" />
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.11.1" />
+    <PackageReference Include="NUnit" Version="3.14.0" />
+    <PackageReference Include="NUnit3TestAdapter" Version="4.6.0" />
+  </ItemGroup>
+</Project>

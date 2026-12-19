@@ -1,5 +1,7 @@
 # Current milestone
 
+**SD-110 · December 18, 2026.** The first production target is the [Unity drive from home to the garden center](../reports/2026-12-18-unity-journey.md). Run the Windows rehearsal, then inspect the real playthrough, especially the driver door, first stop, fade into the lot, shelf and return. Hold off on assigning an Assembly role to the piece.
+
 **SD-108 and SD-109 · December 18, 2026.** [Town Drive](../reports/2026-12-18-drive-from-home.md) has two practice goals. A player can walk to the van, board and clear the first turn without changing games. The player can also visit Home Depot and find a piece. Check the session on hardware, then close the gap between the street and store. Campaign completion still requires the separate return and installation sequence.
 
 **SD-106 and SD-107 · December 18, 2026.** [Space Blocks](../reports/2026-12-18-space-blocks.md) is the first playable trip after the map. Confirm the Assembly return through the two-level house and resumed note. [Town Drive](../reports/2026-12-18-town-drive.md) remains independent while camera, guidance, sound and visual changes are reviewed.
