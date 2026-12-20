@@ -1,7 +1,7 @@
 # Space Dragon — The Storybook
 
 **Started:** December 19, 2026 · **Tracking:** SD-121 · [decision](../../decisions/2026-12-19-storybook-and-even-missions.md)  
-**Status:** PROPOSED story text, written from the existing canon so the owner can read the game as a story. Owner direction it follows is CONFIRMED: a guided story told in order, set in open areas the player can wander; powers that grow as the family goes; missions shared evenly across the family; and the [machine-god direction](../MACHINE_GOD_AND_ELEMENTAL_SUITS.md) (SD-114 to SD-120). Dialogue, names, puzzles and fights are drafts, and the production scripts linked from each chapter stay the build reference.  
+**Status:** PROPOSED story text, written from the existing canon so the owner can read the game as a story. Owner direction it follows is CONFIRMED: a guided story told in order, set in open areas the player can wander; powers that grow as the family goes; missions shared evenly across the family; the [machine-god direction](../MACHINE_GOD_AND_ELEMENTAL_SUITS.md) (SD-114 to SD-120); and the December 19 adjustments (SD-127 to SD-132): everyone flies, The Passenger first, no stowaway, and the villains and missions taken deeper ([the machine and its acolytes](../THE_MACHINE_AND_ITS_ACOLYTES.md)). Dialogue, names, puzzles and fights are drafts, and the production scripts linked from each chapter stay the build reference.  
 **Source:** owner, Space Dragon chat, December 19, 2026:
 
 > Ok get a few chapters going with companion puzzles and combat setups. It’s somewhat of an open world environment but the narrative is guided. We can’t develop a true open world experience so tell the story linear and augment powers as they go, distribute missions amongst the family evenly. I’d like to start reading this as a story
@@ -14,7 +14,9 @@ Each chapter is a piece of the story, written to be read straight through (or al
 - **Where:** the open area, and the guided path through it.
 - **Companion puzzle:** the teamwork puzzle the party solves together.
 - **Learning stop:** the two tracks from the [curriculum plan](../../learning/CURRICULUM_PUZZLE_PLAN.md).
+- **Undoes** and **find out** (Act II): which of the world's [five yeses](../THE_MACHINE_AND_ITS_ACOLYTES.md#3-the-five-yeses-how-a-world-is-taken) the mission undoes, and what the family works out for themselves.
 - **Combat:** the enemies, their telegraphs and how to power them down.
+- **The villains:** which of Morrow's acolytes acts, and what they want.
 - **New powers:** what the suits gain.
 - **Shared moment** and **keepsake:** the family experience at the heart of the chapter, and the archive card Lyla keeps of it. Every mission has one, and the ending's flip-book is made of them ([family arcs](../FAMILY_ARCS.md), SD-126).
 - **Script:** the build reference.
@@ -24,10 +26,10 @@ Each chapter is a piece of the story, written to be read straight through (or al
 | # | Chapter | Leads | Where | Status |
 | --- | --- | --- | --- | --- |
 | 1 | [The Hum](CH01_THE_HUM.md) | Everyone (Lyla's scan) | Home and the backyard | Written |
-| 2 | [Space Blocks](CH02_SPACE_BLOCKS.md) | **Luna** | The preschool | Written |
-| 3 | [Rooftop Stars](CH03_ROOFTOP_STARS.md) | **Luke** | Luke's school, outside | Written |
-| 4 | [Heavy Haul](CH04_HEAVY_HAUL.md) | **Paul** | The warehouse store | Written |
-| 5 | [The Passenger](CH05_THE_PASSENGER.md) | **Maria** | The neighborhood grocery | Written |
+| 2 | [The Passenger](CH02_THE_PASSENGER.md) | **Maria** | The neighborhood grocery | Written; **first mission** (SD-129) |
+| 3 | [Space Blocks](CH03_SPACE_BLOCKS.md) | **Luna** | The preschool | Written |
+| 4 | [Rooftop Stars](CH04_ROOFTOP_STARS.md) | **Luke** | Luke's school, outside | Written |
+| 5 | [Heavy Haul](CH05_HEAVY_HAUL.md) | **Paul** | The warehouse store | Written |
 | 6 | [Parking Lot Chase](CH06_PARKING_LOT_CHASE.md) | **Lyla** | The big-box parking lot | Written |
 | 7 | [Countdown](CH07_COUNTDOWN.md) | **Luke** | The fictional rocket test site | Written |
 | 8 | [Across the Street](CH08_ACROSS_THE_STREET.md) | **Luna** | The neighbor's backyard | Written |
@@ -39,6 +41,8 @@ Each chapter is a piece of the story, written to be read straight through (or al
 | 14 | The Escort | **Luke** | The Market Moon: dock to square | Planned |
 | 15 | The Handshake | **Luna** | The Market Moon: the clock tower and the Great Scale | Planned |
 
+Each Act II chapter also follows the [mission anatomy](../THE_MACHINE_AND_ITS_ACOLYTES.md#7-mission-anatomy-the-meat-of-an-operation): a brief, going in, a **find out** step where the family works out what's really happening, a turn by one of Morrow's acolytes, the fight, a choice the family makes for themselves, the undo, and home.
+
 After Act I, the chapters follow the [campaign](../CAMPAIGN_STRUCTURE.md): The Crossing ([A2-00](../scripts/A2-00_THE_CROSSING.md)), then four planets and Viera with five missions each, then the secret Earth act. Each world has a **world plan** in [worlds](../worlds/) with its people, enemies, powers and five mission cards; the chapters are written from it. The first is [the Market Moon](../worlds/P1_MARKET_MOON.md), where the gap is **trust** and the element is **Tide**.
 
 ## How it's shaped
@@ -47,21 +51,23 @@ After Act I, the chapters follow the [campaign](../CAMPAIGN_STRUCTURE.md): The C
 
 **Home is the hub.** The house, the backyard and the Core are where every chapter starts and ends. Each new piece the family brings home changes something there for good: the Builder Bugs, the star map, the Core glowing at night, the passenger, the wings.
 
+**Everyone flies, from the first night** (SD-127). Each suit flies its own way: Paul's heavy thrusters, Maria's floating bubble, Luke's quick darts, Luna's bouncy bursts and Lyla's drifting light-wings. The dragon is still the only way between worlds. A launch flings someone faster and harder than they can fly alone.
+
 **Powers grow as they go.** On Earth, the suits are machines, and every module the family brings home adds a new move: a launch, an alley-oop or a new trick. From the first planet on, each freed world adds an element (Tide, Bloom, Gale, Ember, Starlight), and the secret act adds Hearth ([powers by world](../MACHINE_GOD_AND_ELEMENTAL_SUITS.md#which-world-teaches-what)).
 
 | After chapter | New powers |
 | --- | --- |
-| 1 | All five suits and their starting moves |
-| 2 | Goo Ramp and Holo Pad launches, all five finishers, Slide and Spy, Builder Bugs |
-| 3 | Tether Sling, Sling Shield |
-| 4 | Power Toss, Rocket Toss, Pink Cannonball, Dragon Punch |
-| 5 | Bubble Bounce, Bubble Rocket |
+| 1 | All five suits, their starting moves, and **flight** |
+| 2 | Bubble Bounce, Bubble Rocket; the passenger; **the suits translate** |
+| 3 | Goo Ramp and Holo Pad launches, all five finishers, Slide and Spy, Builder Bugs |
+| 4 | Tether Sling, Sling Shield |
+| 5 | Power Toss, Rocket Toss, Pink Cannonball, Dragon Punch |
 | 6 | Tiny Launch, Lyla's inside-scan, Spider Pounce |
 | 7 | The engine; the **Three Together** chain for any party of three (PROPOSED) |
 | 8 | The Bridge; Maria's Healing Pulse grows plants (PROPOSED) |
 | 9 | The dragon wakes: flight (Cadet, Pilot or Ace), Breath, Boost, Seeker Sparks, flares, Dragon Roar |
 | 10 | Sound paints color, and restored zones stay restored; lane books |
-| 11 | Roar Sonar for the dragon; **do it yourself** beats a Tidy-bot |
+| 11 | Roar Sonar for the dragon; the **Ask** prompt; **do it yourself** beats a Tidy-bot |
 | 12 | Maria's **Wake**: her Healing Pulse can wake one held person at a time |
 | 13–15 (planned) | Lyla's Ripples, Luke's Water Rope, then **Tide** in all five suits ([world plan](../worlds/P1_MARKET_MOON.md#powers-on-this-world)) |
 
@@ -75,10 +81,10 @@ After Act I, the chapters follow the [campaign](../CAMPAIGN_STRUCTURE.md): The C
 
 | Chapter | Leads | Sidekick | Third | At the planning station |
 | --- | --- | --- | --- | --- |
-| 2 Space Blocks | Luna | Lyla | Maria | Paul, Luke |
-| 3 Rooftop Stars | Luke | Maria | Lyla | Paul, Luna |
-| 4 Heavy Haul | Paul | Luna | Luke | Maria, Lyla |
-| 5 The Passenger | Maria | Luke | Luna | Paul, Lyla |
+| 2 The Passenger | Maria | Luke | Luna | Paul, Lyla |
+| 3 Space Blocks | Luna | Lyla | Maria | Paul, Luke |
+| 4 Rooftop Stars | Luke | Maria | Lyla | Paul, Luna |
+| 5 Heavy Haul | Paul | Luna | Luke | Maria, Lyla |
 | 6 Parking Lot Chase | Lyla | Paul | — | Maria, Luke, Luna |
 | 7 Countdown | Luke | Paul | — | Maria, Luna, Lyla |
 | 8 Across the Street | Luna | Maria | Lyla | Paul, Luke |
@@ -90,7 +96,7 @@ After Act I, the chapters follow the [campaign](../CAMPAIGN_STRUCTURE.md): The C
 | 14 The Escort (planned) | Luke | Maria | Lyla | Paul, Luna |
 | 15 The Handshake (planned) | Luna | Paul | Luke | Maria, Lyla |
 
-From chapter 10 on, the planning station is the glowing panel beside the Core on the dragon. Whoever stays aboard also looks after the Caller and the neighbor in the storage bay.
+From chapter 10 on, the planning station is the glowing panel beside the Core on the dragon. Whoever stays aboard also looks after the Caller and the passenger, and, from chapter 11, keeps an eye on Ferro.
 
 **The tally after Act I (chapters 2–8):**
 
@@ -106,7 +112,14 @@ The second round of leads started with Luke (chapter 7) and Luna (chapter 8), an
 
 These changes are PROPOSED until the owner reviews the chapters:
 
-- **The order is fixed.** The earlier scripts let missions 2–5 be played in any order. The story is now linear: preschool, Luke's school, warehouse store, grocery, big-box store, the rocket test site, across the street, then the answer.
+- **The order is fixed.** The earlier scripts let missions 2–5 be played in any order. The story is now linear: the grocery, preschool, Luke's school, warehouse store, big-box store, the rocket test site, across the street, then the answer.
+- **The Passenger comes first** (SD-129, owner, December 19). The weakest signal goes first because it's tired. The scared animal it carried hears the SOS, senses that it speaks in song, and sings it back, and the family understands the call for the first time, with the threatened worlds by name. From then on the suits translate. The rule "one grown-up goes, one stays" is made that morning.
+- **Everyone flies** (SD-127). The lessons that relied on not being able to get up have changed:
+  - **Rooftop Stars:** Luke no longer pulls Maria up the wall. He flies ahead, faster than her, and turns around at the edge of the roof to wait: "Mama! I *waited* for you!"
+  - **Heavy Haul:** Paul can fly, but not while carrying the pod, so the ramp is still needed.
+  - **Parking Lot Chase:** Paul's heavy suit flies slowly; Lyla's launch flings him faster, and he trusts her aim.
+  - **Countdown:** nobody flies at a rocket test site, so Luke still climbs.
+- **No stowaway** (SD-128). The neighbor stays on Earth to keep an eye on things. Her later role belongs to Ferro, a traveling acolyte who joins on the Market Moon.
 - **The end of Act I is rebalanced too:**
   - **Chapter 7:** Countdown is Luke's, with Paul. The family now shelters in the test site's bunker instead of under Maria's dome, and Lyla reads the gauges from home.
   - **Chapter 8:** Across the Street is Luna's, with Maria and Lyla. Maria makes the apology the script gave Paul, and **Bubble Bounce → Goo Bomb** replaces Bubble Rocket.
@@ -121,4 +134,5 @@ These changes are PROPOSED until the owner reviews the chapters:
 - **The move is there from the first page.** Half the living room is in boxes on the night of the SOS, because the family was already moving ([SD-124](../MACHINE_GOD_AND_ELEMENTAL_SUITS.md#the-house-a-foregone-conclusion)). In chapter 9 it's what makes answering the call thinkable: "We were already packed."
 - **Twist clues are seeded:**
   - the hum still in the house at night (chapter 1);
-  - the self-checkout's "*Let me do that for you*" and Luna's "I do it MYSELF" (chapter 5).
+  - the self-checkout's "*Let me do that for you*" and Luna's "I do it MYSELF" (chapter 2);
+  - one more name after Viera in the SOS, which the passenger won't sing, and only Lyla notices (chapter 2).

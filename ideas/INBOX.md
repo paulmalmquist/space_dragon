@@ -121,6 +121,44 @@ Receipt: **SD-100** · CONFIRMED musical direction. The [decision](../docs/decis
 
 ## Captured and connected
 
+### December 19, 2026 — Adjustments after the audio overview (SD-127 to SD-132)
+
+Source: owner, Space Dragon chat, 10:30 p.m.
+
+> Ok I just listened to the audio overview and have some adjustments
+>
+> Everyone’s suit flies so some of the lessons learned need to change
+>
+> No neighbor stowaway.
+>
+> Start with finding the scared animal and have it sense the language and method of communication
+>
+> Morrow keeps himself alive by becoming a machine and believes the best way forward for any world is to become this way. Interchangeable parts.
+>
+> Stress more loss of critical thinking rather than convenience. Get that word out of the overview.
+>
+> Dig a bit deeper than we currently are. I love a lot of it but feel the meat of the operations need some refinement.
+>
+> Take some deeper digs at more serious villains and insidious machine behavior and acolytes of the machine god
+
+The owner's answers to four follow-up questions:
+
+- **The scared animal:** first Earth mission.
+- **Language:** "Let the suits translate and the animal explain hand wave initially".
+- **Flight:** from the first night.
+- **The neighbor's later role:** a traveling acolyte.
+
+**SD-127 to SD-132 · CONFIRMED direction; content PROPOSED · in-progress.** [Decision](../docs/decisions/2026-12-19-audio-overview-adjustments.md), [the machine and its acolytes](../docs/story/THE_MACHINE_AND_ITS_ACOLYTES.md), revised [treatment](../docs/story/MACHINE_GOD_AND_ELEMENTAL_SUITS.md), [Market Moon plan](../docs/story/worlds/P1_MARKET_MOON.md) and [storybook](../docs/story/storybook/README.md).
+
+- **SD-127:** every suit flies from the first night.
+- **SD-128:** no stowaway; the traveling acolyte Ferro takes the neighbor's Act II–III role.
+- **SD-129:** The Passenger is the first mission, and the passenger is how the family first understands the SOS. The suits translate after that.
+- **SD-130:** Morrow replaced himself part by part, and preaches interchangeable parts.
+- **SD-131:** the theme is the loss of critical thinking.
+- **SD-132:** deeper missions, serious villains, insidious machine behavior and acolytes.
+
+Routed into the decision, ledger, treatment, villain document, world plan, storybook, family arcs, order of operations, status and story index. Banners on the older Act II–III documents, the language document, suit reveals and combat. Next: owner reactions.
+
 ### December 19, 2026 — A shared moment in every mission (SD-126)
 
 Source: owner, Space Dragon chat.
@@ -240,7 +278,7 @@ Source: owner, Space Dragon chat.
 
 - **The clue:** a thread of gold on the blue planet in A1-07's "path back" frame that nobody notices.
 - **The first hint:** A1-00's lingering hum was already in the house.
-- **Earth's Keep:** the slowest of all, arriving as convenience; the Hollow wakes it.
+- **Earth's Keep:** the slowest of all, arriving one yes at a time; the Hollow wakes it.
 - **The reveal:** Lyla zooms into the SOS's last frame on Viera: "That's our street."
 - **Why it costs the kids' childhood:** the Quiet the family carried home is the same one taking Earth.
 - **Holding on:** a slow, gentle succumbing, never a game over.
@@ -275,7 +313,7 @@ Source: owner, Space Dragon chat, after asking how to keep the AI commentary ori
 
 - a radiant first form whose machinery shows when he's refused;
 - comfort pitches built on half-truths;
-- worlds that said yes to one convenience at a time;
+- worlds that said yes one small thing at a time;
 - his name echoing "son of the morning," and the fall inverted into the Lodestar.
 
 The same entry carries the assistant's PROPOSED statement from the originality answer, "a machine that does everything for you keeps you small," along with the "Let me do that for you" helpers, the "I can do it myself!" battle cry and a near-miss list. Guardrails: never named, no demonic imagery, no scripture in the game. Routed into the villain arc, vision, ledger, order of operations and status. Next: the owner's reaction to the statement and the radiant first form.

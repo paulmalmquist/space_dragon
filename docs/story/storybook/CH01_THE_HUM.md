@@ -122,6 +122,32 @@ Then the pod showed them something new. Above the half-dragon, a map spread out 
 
 ---
 
+Then Luke looked down at his boots. The heels were glowing.
+
+"Dad," he said. "Dad. *Dad.* My feet are—"
+
+Paul's were too. He hadn't told them to do anything. He'd only looked up at the sky, the way you do when somebody says *our town* and you want to see it, and the thrusters in his boots had lit with a soft blue *whump*, and the grass was six inches below him. Then a foot.
+
+"Okay," said Paul, wobbling. "Okay. Nobody panic."
+
+Nobody panicked. Everybody went up.
+
+Every suit did it differently, as if each one had been watching its wearer and knew exactly how they'd want to fly. Maria's shield curled into a bubble around her and she floated, gently, the way a soap bubble rises off a wand. Luke went up like a firework, straight and fast, and had to be called back down twice. Luna went up in bouncy pink bursts, *boing, boing, boing*, shrieking with joy at every one. Lyla unfolded a pair of wings made of light, thin as a dandelion's, and drifted, recording everything she drifted past.
+
+Maria held out her hand. "Everybody stay together."
+
+So they held hands: five of them in a wobbly line in the air, Paul at one end and Maria at the other. They rose past the fence and the playset and the roof of their own house, past the streetlights, until the whole street lay underneath them like the map in the air. There was the canal, catching the moon. There was the long straight road. There was the school, and the stores, and the little glowing shapes scattered across all of it, the same shapes the pod had shown them, real now, out there in the dark.
+
+"Higher," said Luke.
+
+Maria's hand tightened. Paul looked down at the porch light, very small.
+
+"Not tonight, bud," he said.
+
+They came down together, slowly, in the middle of the backyard, and nobody let go of anybody until their feet were on the grass.
+
+---
+
 By the time they were back inside, the pod had a name. It was the **Core**, Paul decided, because it was clearly the middle of something. It sat on a blanket by the back door, connected to the computer by a ribbon of its own light, and the computer had stopped being a computer. It was a **planning station** now, showing the map with little pictures instead of words: a school, a store, a building with a swing out front.
 
 "There's one by my school!" said Luke.
@@ -161,13 +187,13 @@ Nobody was awake. Nobody heard.
 | | |
 | --- | --- |
 | **Party** | The prologue is the one scene where all five act at home. The playable beat is **Lyla's**. |
-| **Where** | The living room and the backyard at night. A small space with one clear way forward: *go see, together.* |
+| **Where** | The living room and the backyard at night, then the sky over the street. A small space with one clear way forward: *go see, together.* The first flight is short, gentle and hand in hand. |
 | **Companion puzzle** | **Five Together.** Five glowing spots on the Core, one per suit: Luna unsticks, Paul lifts and knits, Luke tethers, Maria shields the surge, Lyla steadies the picture. In the first build, steps 1–4 are a short cutscene and **Lyla's Scan** is the playable tap. |
 | **Learning stop** | The launch countdown at the start, 10 to 0. It's participation only and never recorded. |
 | **Combat** | None. The opening is safe on purpose. |
-| **New powers** | All five suits, Earth form (machine): Paul's **Heavy Lift**, **Knit Repair** and **Thruster Hop**; Maria's **Family Shield**, **Healing Pulse** and **Soothe**; Luke's **Spider Climb**, **Tether** and **Safety Catch**; Luna's **Splat**, **Unstick** and **Slip 'n Slide**; Lyla's **Scan**, **Record** and **Holo Replay**. |
+| **New powers** | All five suits, Earth form (machine), and **flight, each suit its own way** (SD-127): Paul's heavy thrusters, Maria's floating bubble, Luke's quick darts, Luna's bouncy bursts and Lyla's light-wings. Paul's **Heavy Lift** and **Knit Repair**; Maria's **Family Shield**, **Healing Pulse** and **Soothe**; Luke's **Spider Climb**, **Tether** and **Safety Catch**; Luna's **Splat**, **Unstick** and **Slip 'n Slide**; Lyla's **Scan**, **Record** and **Holo Replay**. |
 | **Hidden clue** | The note that keeps humming after the screen goes dark. It's already in the house ([the twist](../MACHINE_GOD_AND_ELEMENTAL_SUITS.md#the-twist-earth-was-on-the-list)). |
 | **The move** | The boxes are there from the first scene. Leaving this house was always going to happen ([the house](../MACHINE_GOD_AND_ELEMENTAL_SUITS.md#the-house-a-foregone-conclusion)). |
-| **Shared moment** | Going out into the dark together, holding hands. "Everybody stay together." It's about facing the first scary thing as a family. See [family arcs](../FAMILY_ARCS.md). |
+| **Shared moment** | Going out into the dark together, holding hands. "Everybody stay together." Then the first flight: five in a line in the air, still holding hands, and "Not tonight, bud." It's about facing the first scary thing as a family. See [family arcs](../FAMILY_ARCS.md). |
 | **Keepsake** | The symbol and the hum, Lyla's first card. It returns in the ending's flip-book. |
 | **Script** | [A1-00 to A1-03: First Contact](../scripts/A1-00_FIRST_CONTACT.md), [suit reveals](../SUIT_REVEALS_AND_STARTING_ABILITIES.md) |

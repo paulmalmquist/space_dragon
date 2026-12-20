@@ -1,5 +1,7 @@
 # Space Dragon — Act II: Answer the Call (proposal)
 
+**Revised December 19, 2026 (SD-128, SD-129):** **no stowaway.** The neighbor stays on Earth, and §4's role (taking Morrow's offer and the Bridge at the Forge) passes to **Ferro**, a traveling acolyte who joins on the Market Moon. The Caller rides in the storage bay beside the passenger. See the [decision](../decisions/2026-12-19-audio-overview-adjustments.md) and [Ferro](THE_MACHINE_AND_ITS_ACOLYTES.md#ferro-the-traveling-acolyte).
+
 **Governing structure (October 30):** [the current campaign](CAMPAIGN_STRUCTURE.md) requires four exploration planets with five missions each, followed by five missions on Viera. This treatment supplies proposed settings/beats to distribute across those slots, not one complete mission per planet. Active missions use at most three family members with one leader and a mostly autonomous sidekick/button; older five-suit sequences need adaptation. Planet names and detailed missions remain proposals.
 
 **Date:** October 28, 2026; rewritten October 30, 2026 for the three-act structure

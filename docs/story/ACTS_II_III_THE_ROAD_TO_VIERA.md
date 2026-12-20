@@ -1,5 +1,7 @@
 # Space Dragon — Acts II & III: The Road to Viera
 
+**Revised December 19, 2026 (SD-128):** **no stowaway.** Where this overview has the neighbor in the storage bay, taking Morrow's offer or returning the Bridge, read **Ferro**, the traveling acolyte. See the [decision](../decisions/2026-12-19-audio-overview-adjustments.md).
+
 **Latest owner structure (October 30):** [CAMPAIGN_STRUCTURE.md](CAMPAIGN_STRUCTURE.md) now governs this overview: four exploration planets × five missions, then Viera × five missions and family relocation. Earth is additional. Existing scene numbers/settings below are proposal material to map into those 25 slots; Waystation/Drift do not authorize extra campaign planets. Mission participation is capped at three family members with one controlled leader and a designated mostly autonomous sidekick/button; older five-suit gates need adaptation.
 
 **Date:** October 29, 2026

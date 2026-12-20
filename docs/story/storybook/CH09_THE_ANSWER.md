@@ -172,7 +172,7 @@ Last of all, the neighbor crossed the street with her arms folded. She stopped a
 
 "Somebody," she said, "has to keep an eye on things."
 
-Nobody noticed her glance at the dragon's open storage hatch.
+Then she turned around, walked back across the street, sat down in her lawn chair on the porch, put her robot iguana in her lap, and kept an eye on things. She meant it. She'd be there when they came back.
 
 ---
 
@@ -208,7 +208,7 @@ And then it opened, like a door, into a ring of light.
 | **New powers** | **The dragon wakes.** **Flight** at Cadet, Pilot or Ace (an assistance setting, not a learning record), with **Breath**, **Boost**, **Seeker Sparks**, **flares** and **Dragon Roar**. |
 | **Hidden clue** | The "sunrise" on the edge of the little blue planet in the message. It's really [Earth's Keep](../MACHINE_GOD_AND_ELEMENTAL_SUITS.md#the-twist-earth-was-on-the-list). |
 | **The move** | "We were already packed." Lyla's last archive card of the living room is the one the family can visit later, and only in memory ([the house](../MACHINE_GOD_AND_ELEMENTAL_SUITS.md#the-house-a-foregone-conclusion)). |
-| **Seeds** | A few drones fly off toward the star on their own. The neighbor glances at the open storage hatch. |
+| **Seeds** | A few drones fly off toward the star on their own: Earth's machines already hear his note ([the twist](../MACHINE_GOD_AND_ELEMENTAL_SUITS.md#the-twist-earth-was-on-the-list)). The neighbor stays behind on her porch to keep an eye on things, which is where the secret act finds her (SD-128). |
 | **Shared moment** | Five hands on the Core, deciding together. "We were already packed." "Why *not*?" Big decisions made together, and leaving a home. See [family arcs](../FAMILY_ARCS.md). |
 | **Keepsake** | The living room on the last night, the card the family can visit later. It returns in the ending's flip-book. |
 | **Script** | [A1-07 and A1-08: The Answer](../scripts/A1-07_THE_ANSWER.md) |

@@ -34,7 +34,7 @@ Luke's mouth fell open. He looked at the stand. He looked at the visitor center,
 
 ---
 
-The stand was too far to walk, so the test director lent them a buggy: an open little vehicle with fat tires, made for the sand roads. Luke got to steer. Paul did the pedals. The Builder Bugs, who had come along in Luke's pocket, climbed out and rode on the hood, cheering in their tiny way, all the way out along the dirt track.
+Nobody flies at a rocket test site, not even in a suit; that was the first rule, and the test director said it twice. The stand was too far to walk, so she lent them a buggy: an open little vehicle with fat tires, made for the sand roads. Luke got to steer. Paul did the pedals. The Builder Bugs, who had come along in Luke's pocket, climbed out and rode on the hood, cheering in their tiny way, all the way out along the dirt track.
 
 "You're drifting," said Paul.
 
@@ -60,7 +60,7 @@ There were four things wrong, and they found them one at a time.
 
 A fuel line along the side of the stand was cracked, hissing faintly. Paul laid his glove over the crack, and the living material in his suit reached out and knit the line back together, the way it had healed the Core on the very first night.
 
-High up, a nozzle guide had been bent sideways in the landing. Paul couldn't climb the stand. Luke could. He went up the ladder, then off the ladder and onto the steel itself, the climb-marks glowing under his hands, his extra arms finding every bolt. He hooked his tether onto the guide and pulled, and pulled, and with a groan of old metal, it came straight.
+High up, a nozzle guide had been bent sideways in the landing. Nobody was allowed to fly on the test stand. "No thrusters near the fuel lines," the test director had said, very firmly, and even Luke could see why. So it had to be climbed, and Paul's armor was too big for the ladder cage. Luke's wasn't. He went up the ladder, then off the ladder and onto the steel itself, the climb-marks glowing under his hands, his extra arms finding every bolt. He hooked his tether onto the guide and pulled, and pulled, and with a groan of old metal, it came straight.
 
 "Got it!" Luke called down. "Dad! I fixed a ROCKET!"
 

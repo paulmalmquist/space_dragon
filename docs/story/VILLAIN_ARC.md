@@ -1,5 +1,7 @@
 # The Villain — Morrow, the Long Note
 
+**Revised December 19, 2026, evening (SD-128, SD-130, SD-131, SD-132):** Morrow kept himself alive by replacing himself part by part with gold, and preaches interchangeable parts. What his help costs a world is its critical thinking. He now has acolytes: Rook as herald, a Keeper on each world, the Fitted, and **Ferro**, a traveling acolyte. **The neighbor no longer stows away:** her fall at the Forge and her return in the Rest Garden (approved October 30) now belong to Ferro. See the [decision](../decisions/2026-12-19-audio-overview-adjustments.md) and [the machine and its acolytes](THE_MACHINE_AND_ITS_ACOLYTES.md).
+
 **Date:** October 30, 2026
 **Status:** CONFIRMED owner direction ([decision](../decisions/2026-10-30-villain-is-the-reason-for-the-sos.md)): the story has a villain who is the reason for the SOS, told at a mythic, "not kiddy" scale, and that villain is **Morrow**, with the arc below (owner: *"Yes I like it"*, October 30). Dialogue, mechanics, look and names other than Morrow's stay PROPOSED.
 **Source:** owner, Space Dragon chat, October 30, 2026: *"We need a villain arc, the reason for the SOS. Not kiddy please, this can be biblical or DC studios level"*

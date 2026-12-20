@@ -1,5 +1,7 @@
 # Combat System — on foot and in the dragon
 
+**Revised December 19, 2026 (SD-127, PROPOSED for combat):** every suit flies. Alley-oops stay. A launch flings a flying partner faster and harder than any suit flies on its own. Flight in the on-foot builds (Luke's Playground, Luke's Arena) is OPEN and unscheduled. See the [decision](../decisions/2026-12-19-audio-overview-adjustments.md).
+
 **Date:** October 28, 2026; party constraints updated October 30, 2026.
 
 **Status:** PROPOSED combat design for owner review, constrained by the **CONFIRMED** mission-party direction below. Not implemented and not current scope: [the current milestone](../plans/CURRENT_MILESTONE.md) explicitly excludes complete combat systems from SD-M1. Treat the compatible proposals as candidates for a future combat prototype.

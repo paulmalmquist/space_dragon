@@ -12,7 +12,7 @@ Luke thought about that. "…It's *mostly* my turn."
 
 "Mostly yours," Maria agreed.
 
-Behind them, the girls were ringing the little silver bell for the Bell-maker, who had come up to see the dragon at breakfast and stayed for the neighbor's tea. The two old women sat side by side on upturned crates in the storage bay, talking very fast about prices. Paul stood at the planning station with his coffee and a look on his face that Maria knew well. It was the look of a man about to say *be careful* for the fourth time.
+Behind them, the girls were ringing the little silver bell for the Bell-maker, who had come up to see the dragon at breakfast and stayed for tea with the Caller. Ferro was out on the wing again, tightening something that didn't seem to need tightening, and the passenger was watching her from under Luna's bunk. Paul stood at the planning station with his coffee and a look on his face that Maria knew well. It was the look of a man about to say *be careful* for the fourth time.
 
 "We'll be careful," said Maria, before he could.
 
@@ -68,6 +68,12 @@ Maria looked. The little boat's bow had a hook on it, the same as the stall. It 
 
 "Then the helpers took it," said the Bell-maker. "They'd have wanted to *deliver* it for her."
 
+Another voice came on the radio, bright and quick. Ferro had got hold of it. "Oh, they deliver everything," she said. "Everything gets where it's going. *Eventually.*"
+
+Luke looked at the empty hook. "When's eventually?"
+
+The radio was quiet for a moment. "…It'll turn up," said Ferro, and handed the radio back.
+
 ---
 
 The helpers had left a trail. Where Tidy-bots went, they left thin gold scuffs on everything they touched, and there was a line of them leading away from the empty hook: along the stall rail, down the stilts and away across the glass.
@@ -112,13 +118,15 @@ It was round and smooth, with no windows, and a huge round door like a bank vaul
 
 The door was shut tight, and it was far too heavy to push. But high up on the wall, there was an air vent, and through the vent, Luke could see the end of a thick gold chain hanging down: the counterweight that opened the door from inside.
 
+They flew up to it together. The vent was small. Maria's shoulders would never fit. Luke's would, just.
+
 "I can get it," said Luke.
 
-Maria looked at the wall. It was very high and very smooth. Every part of her wanted to say *no, too high, let's find another way*. She heard the Tidy-bot's voice in her head. *Let me carry him for you.*
+Maria looked at the dark inside the vent. Every part of her wanted to say *no, too small, too dark, let's find another way*. She heard the Tidy-bot's voice in her head. *Let me carry him for you.*
 
 "Okay," she said. "I'll be right here."
 
-Luke climbed. He went up the wall like a spider, the way his suit had learned to on the school roof. Gold machines came gliding out from somewhere to stop him, sweeping their arms along the wall, and Maria threw up her shield and held them back. At the top, Luke squeezed into the vent, hooked his tether around the counterweight chain and pulled.
+Luke squeezed in, and his boots disappeared, and he was gone. Gold machines came gliding out from somewhere to stop him, sweeping their arms along the wall, and Maria threw up her shield and held them back, hovering outside the vent with her heart going very fast, listening to her son wriggle through the dark where she couldn't follow. Inside, Luke hooked his tether around the counterweight chain and pulled.
 
 The door rolled open with a deep *boom*.
 
@@ -126,7 +134,7 @@ The door rolled open with a deep *boom*.
 
 Inside, the vault was full.
 
-It wasn't full of money. It was full of *things*: a mountain of them, piled up in rows and rows of crates that went back into the dark further than Maria could see. Toys, and letters, and bunches of flowers gone grey. A little fiddle. A wooden horse. A painted bowl with *for Grandma* on it in a child's writing. Every one of them had a gold tag tied to it that said **AWAITING WEIGHING**.
+It wasn't full of money. It was full of *things*: a mountain of them, piled up in rows and rows of crates that went back into the dark further than Maria could see. Toys, and letters, and bunches of flowers gone grey. A little fiddle. A wooden horse. A painted bowl with *for Grandma* on it in a child's writing. Every one of them had a gold tag tied to it that said **AWAITING WEIGHING**. Some of the tags were so old the gold had gone dull.
 
 "What *is* all this?" said Luke.
 
@@ -135,6 +143,14 @@ Maria walked slowly between the rows. She was starting to understand. "Presents,
 "Were they?"
 
 "They never got weighed," said Maria. "They just… waited."
+
+Luke looked at the rows going back into the dark. "Ferro said they deliver everything. *Eventually.*"
+
+"How long's eventually?"
+
+Luke thought about it, the way he'd been learning to at school. He looked at the dull old tags. He looked at all the things that nobody had ever gotten.
+
+"Eventually," he said slowly, "is *never*."
 
 The crates had labels, each with one word in big letters. Somewhere in here was the lantern, and the Core put a picture of the empty hook on Luke's visor: the sun shape in the dust.
 
@@ -145,6 +161,16 @@ Luke went down the row, very slowly, reading. He was learning to read at school,
 "SUN!" yelled Luke, and in the crate, wrapped in grey cloth, was a little lantern shaped like the sun: copper and glass, with eight bright points around it, dark and cold.
 
 Luke held it up with both hands, very carefully. He looked like he was holding a bird.
+
+The grate in the wall clicked. The warm voice that came out of it wasn't the vault's voice anymore. It was the Appraiser's.
+
+"*There you are*," it said kindly. "*You've found it. Well done. Now, leave it here, and it will be weighed and delivered properly, the way everything is. Your boy really shouldn't have to carry it. It's such a long way.*"
+
+Maria looked at the grate. She looked at Luke, holding the lantern against his chest.
+
+"He'll carry it," she said.
+
+The grate went quiet.
 
 And somewhere behind them, something large began to walk.
 
@@ -168,9 +194,9 @@ Luke was alone.
 
 For a second he just stood there, holding the lantern, with the great gold machine towering over him. He was five years old, and his mother was stuck, and there was nobody else.
 
-Then he put the lantern down very gently on a crate, and ran.
+Then he put the lantern down very gently on a crate, and flew.
 
-He ran up the Scales' leg. He climbed up its arm. He jumped onto the edge of the pan where Maria stood frozen, and grabbed her hand.
+He flew straight up past the Scales' long gold leg, ducked under its sweeping arm, and landed on the edge of the pan where Maria stood frozen, and grabbed her hand.
 
 The gold fell off her like sand.
 
@@ -204,7 +230,11 @@ Maria looked at the walls a long moment. Then she picked up the sun lantern and 
 
 ---
 
-They carried the lantern back along the docks, Luke holding it in front of him the whole way like a cake with candles on it. Where a gold sluice gate had split the canal and the glass broke off into a gap too wide to jump, Maria made a bubble and sent the lantern floating gently across on it. Then she made another bubble and bounced Luke across after it. He caught the lantern in midair with both hands and landed on the far side without spilling anything at all.
+Luke flew the lantern back along the docks himself, low over the glass, holding it out in front of him the whole way like a cake with candles on it. Twice he wobbled. Twice Maria's hands came up to take it from him.
+
+Twice she put them down again.
+
+He landed on the dock without spilling anything at all.
 
 "*Did you see that?*"
 
@@ -246,7 +276,9 @@ She stopped. She looked at the docks. Her child was still there, still mid-step,
 
 Ama turned and saw Luke standing at the bottom of the stall's ladder, holding up the little sun lantern in both hands as high as he could reach.
 
-She came down the ladder slowly and knelt, and took it from him, and held it against her chest. She didn't say anything for a while. Then she looked at Maria, and at Luke, and back at Maria.
+She came down the ladder slowly and knelt, and took it from him, and held it against her chest.
+
+Down the canal, at the vault, the doors were standing open. The Bell-maker was already there with a handcart, reading the old tags and loading up the gifts that had waited so long, to take them where they were supposed to go. By hand. She didn't say anything for a while. Then she looked at Maria, and at Luke, and back at Maria.
 
 "Is he yours?"
 
@@ -284,7 +316,7 @@ Maria smoothed his hair back off his forehead. "*Especially* then."
 
 Luke nodded, satisfied, and was asleep in about a minute.
 
-Maria stayed a while anyway. In the storage bay, the Bell-maker had gone home, and the neighbor was knitting something lumpy and orange, and the girls' little bell sat on a shelf where they could see it from their bunks. Out the window, past the gold lattice, Ama's stall was the one bright light on the dark canal: one lamp lit, then another, then another, as if somebody down there had decided it was worth lighting them again.
+Maria stayed a while anyway. The Bell-maker had gone home. The Caller was asleep in the storage bay with the passenger curled on their feet. Out on the wing, Ferro was still working by the light of a lamp, silently, the way she always did, murmuring something to herself that Maria couldn't quite hear. The girls' little bell sat on a shelf where they could see it from their bunks. Out the window, past the gold lattice, Ama's stall was the one bright light on the dark canal: one lamp lit, then another, then another, as if somebody down there had decided it was worth lighting them again.
 
 ---
 
@@ -292,13 +324,17 @@ Maria stayed a while anyway. In the storage bay, the Bell-maker had gone home, a
 
 | | |
 | --- | --- |
-| **Party** | Lead **Maria** · sidekick **Luke**, with no third. Aboard the dragon: Paul, Luna and Lyla, plus the Bell-maker (visiting), the Caller and the neighbor. |
-| **Where** | The canals and the docks, walking (and sliding) on water held still as glass. The canals are open to explore, with the lamp stall, fish lane and hidden moth nests. The guided path is the Tidy-bots' gold scuff trail. |
-| **Companion puzzle** | **The vault door.** Luke climbs the smooth wall to the vent and tethers the counterweight chain, while Maria's **Family Shield** holds back the sweeping arms below. **The gap:** Maria bubbles the lantern across, then **Bubble Bounce** sends Luke after it. |
+| **Party** | Lead **Maria** · sidekick **Luke**, with no third. Aboard the dragon: Paul, Luna and Lyla, plus the Bell-maker (visiting), the Caller, the passenger and Ferro. |
+| **Undoes** | The Market Moon's fourth yes, *do*: "Let the helpers deliver everything." See the [world plan](../worlds/P1_MARKET_MOON.md#mission-2-chapter-12--the-lantern--undoes-do). |
+| **Where** | The canals and the docks, flying low or sliding on water held still as glass. The canals are open to explore, with the lamp stall, fish lane and hidden moth nests. The guided path is the Tidy-bots' gold scuff trail. |
+| **Find out** | **Where do the deliveries go?** Ferro says they deliver everything, *eventually*. The scuff trail leads to the vault, where thousands of gifts wait under dull old tags. Luke works it out: "Eventually is *never*." |
+| **Companion puzzle** | **The vault door.** Only Luke fits through the vent. He goes in alone and tethers the counterweight chain, while Maria hovers outside with her **Family Shield** holding back the sweeping arms. |
+| **The villains** | **The Appraiser**, through the grate: "Leave it here… Your boy shouldn't have to carry it." Maria: "He'll carry it." **Ferro** says *eventually*. |
 | **Learning stop** | **The vault crates**, at a standing point with no time pressure. *Find It:* the crate on berth **4**, or with the **S**. *Work It Out* (**Read It**): the crate labeled **sun**. The Core sounds out a word slowly on request, and help gives the same result. |
 | **Combat** | **The Scales** (mini-boss). Its pans tilt before they sweep. A caught family member is **held** (weighed) until a touch frees them, and nothing is lost. Tip both pans at once (Maria's bubble on one, Luke's tether on the other) and it can't balance, so it powers down. Before it: **Tidy-bots**, beaten by fighting or by doing it yourself ("I'm FIVE. I can walk MYSELF."), and **Hush-moths**, scattered by noise. |
 | **New powers** | Maria's **Wake**: the first moving water turns her Healing Pulse blue, and it can wake one held person at a time. |
 | **Shared moment** | **"Will I go away like that?"** Mother and son at the dock beside a child's first voyage. "Will you be sad?" "Yes. And proud. Both." Then Luke frees Maria from the Scales, the first time he carries her. See [family arcs](../FAMILY_ARCS.md). |
 | **Keepsake** | Luke handing the lantern up, on tiptoe, with Maria's hand on his shoulder. It returns in the ending's flip-book. |
-| **Seeds** | The child stays held until the tides return in chapter 15, then sails with the lantern while Ama waves. Maria promises Luke a lantern of his own (PROPOSED; could return in the ending). The question in the gold walls is Morrow studying a gap ("Why would she make a thing just to give it away?"). "Both" echoes the Lanemother's "Both. That is the whole song." |
+| **The undo** | The vault stays open, and the Bell-maker starts delivering the old gifts by hand. Luke flies the lantern home himself, and Maria doesn't take it from him even when he wobbles. |
+| **Seeds** | The child stays held until the tides return in chapter 15, then sails with the lantern while Ama waves. Maria promises Luke a lantern of his own (PROPOSED; could return in the ending). The question in the gold walls is Morrow studying a gap ("Why would she make a thing just to give it away?"). "Both" echoes the Lanemother's "Both. That is the whole song." Ferro murmuring on the wing at night. |
 | **World** | [The Market Moon](../worlds/P1_MARKET_MOON.md) |

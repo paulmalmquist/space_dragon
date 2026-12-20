@@ -108,7 +108,7 @@ OPEN: his final look; the empty machine's name; the element choices and order; h
   - He first appears as radiant light, and the machinery shows when he's refused.
   - The Keeps look like gold gardens from afar.
   - Every offer is comfort and a half-truth.
-  - No world was conquered; each said yes to one convenience at a time.
+  - No world was conquered; each said yes one small thing at a time. (SD-131 later recast this as handing over judgment: the five yeses.)
   - His name echoes "son of the morning."
   - The fall is inverted: he rises as the Lodestar.
 - **The assistant's statement for the theme:** "a machine that does everything for you keeps you small." It is the same lesson the parents learn.
@@ -166,7 +166,7 @@ OPEN: his final look; the empty machine's name; the element choices and order; h
 
 - **The clue hidden in plain sight.** A1-07's "path back" frame, the dragon returning to a small blue planet, has a thin thread of gold at the planet's edge that nobody notices.
 - **The first hint.** A1-00's lingering hum was already in the house.
-- **Earth's Keep.** It is the slowest of all and arrived as convenience, long before the game begins. "Earth was in range" because it was already his.
+- **Earth's Keep.** It is the slowest of all and arrived one yes at a time, long before the game begins. "Earth was in range" because it was already his.
 - **The Hollow.** It wakes Earth's Keep fully after Morrow lets go.
 - **The reveal.** It comes on the first evening on Viera, when Lyla zooms into the last frame of the SOS: "That's our street."
 - **The tie to the kids.** The family carried the Quiet home, and it's the same Quiet taking Earth, so breaking Earth's Keep means letting go of the time that kept the kids small.
@@ -252,6 +252,19 @@ OPEN: his final look; the empty machine's name; the element choices and order; h
 - **The news.** The neighbor catches them up on what changed in the world.
 - **The montage** is a flip-book of Lyla's archive cards and stays general, with no careers, partners or places.
 - **The Long Way** returns everyone to the kids at 3 and 5 and the parents as they were. The parents remember the blink, and the kids don't.
+
+## Update — after the audio overview (SD-127 to SD-132)
+
+Recorded in its own [decision](2026-12-19-audio-overview-adjustments.md). In short:
+
+- every suit flies from the first night;
+- there's no stowaway, and Ferro, a traveling acolyte, takes the neighbor's Act II–III role;
+- The Passenger is the first mission, and the passenger is how the family first understands the SOS;
+- Morrow kept himself alive by replacing himself part by part, and preaches interchangeable parts;
+- the theme is the loss of critical thinking;
+- the villain side goes deeper, in [the machine and its acolytes](../story/THE_MACHINE_AND_ITS_ACOLYTES.md).
+
+These supersede the treatment's earlier statement and its Borg/Cybermen guardrail wording, as listed there.
 
 ## Verification
 

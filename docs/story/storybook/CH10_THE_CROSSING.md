@@ -24,41 +24,13 @@ It hung in front of them, enormous now, a circle of light so big the dragon look
 
 Crossing into another universe was not like light speed. It was stranger. For a moment, every sound ran backward: Luna's gasp *un-gasped*, and the dragon's hum went *muh* instead of *hmm*. Every color flipped inside out. Maria's purple went green, Luna's pink went teal, Paul's red trim went the blue of a swimming pool. And a shimmer passed through all of them, cool and tingly, like the moment you go under water at the pool.
 
-In the middle of all that, from the storage bay behind the seats, came a very loud **BANG**.
+In the middle of all that, there was no gravity for a moment, which Luke would talk about for the rest of his life. Everything that wasn't buckled in floated up: the cookie tin, a sock, a pile of sleeping Builder Bugs, and the passenger, which drifted out of Luna's lap, turning slow somersaults, its glow going brighter and brighter.
 
-Then, muffled: "*Ow.*"
+It wasn't scared. It was *happy*. It was chirping at the window, at the shimmer, at the other side, the way a dog chirps at the car window when it smells the beach.
 
----
+"It knows where we are," said Luna, catching it by one paw.
 
-Everyone turned around.
-
-Luke unbuckled, floated back (there was no gravity for a moment, which he would talk about for the rest of his life), and pulled open the storage hatch.
-
-Inside, wedged between the cookie tin and a pile of sleeping Builder Bugs, sat the neighbor from across the street. She was sitting in a folding lawn chair. She was wearing her gardening hat. She was holding a clipboard. In her lap, slightly gooey and wearing a tiny garden-gnome badge, was a robot iguana.
-
-"…Hi?" said Luke.
-
-The neighbor adjusted her hat. "I am here," she said, "to file a formal complaint with whoever is in charge of this dragon."
-
-"…That's me?" said Paul.
-
-"Then I'll wait for someone more senior."
-
-"Hello," said the Core.
-
-The neighbor looked at it. "…The *box* talks?"
-
-Maria sighed, and reached for a spare blanket, because that's what Maria did. "Are you okay? Do you need anything?"
-
-The neighbor opened her mouth to say something sharp. It didn't come out. "…A seatbelt would be nice," she said instead.
-
-Luke pointed at the iguana. "That's the one that stole our *block*!"
-
-"He's reformed," said the neighbor. "Mostly."
-
-The robot iguana gave a small, guilty *beep*.
-
-The Builder Bugs woke up and, after a short meeting, built her a seatbelt.
+"It knows where it's *from*," said Maria.
 
 ---
 
@@ -90,7 +62,7 @@ So they all did. "HELLOOOOOO!" The whole family, as loud as they could, and the 
 
 "So being loud is GOOD here?" said Luke, overjoyed.
 
-"Oh, *wonderful*," said the neighbor from the storage bay, with her hands over her ears.
+"Oh, *wonderful*," said Paul, who had heard a great deal of loud already that week.
 
 Far away, at the edge of the color they had made, something huge drifted on the horizon: a soft, enormous shape, like a cloud that had a body. When Luke yelled again, it flinched and drifted away into the grey.
 
@@ -112,13 +84,13 @@ It sat bolt upright in Luna's lap and pointed, humming the song louder than it e
 
 "That's where it's coming from," said Maria. "That's who called."
 
-Paul set the dragon down beside the tower, very gently. They climbed up the spiral stairs inside, around and around, until they reached the top.
+Paul set the dragon down beside the tower, very gently. They flew up the outside of it in a slow spiral, all five of them, past the dark windows, until they reached the open window at the very top.
 
 At the top was a great glowing crystal, and beside it, wrapped in an enormous scarf, was a child.
 
 They were small, about Luke's size. And they were singing. Their voice was hoarse and cracked and worn almost all the way out, and they were singing the song from the message over and over and over, the way you'd keep bailing water out of a boat.
 
-They turned and saw the family in the doorway.
+They turned and saw the family at the window.
 
 And they backed away. Fast, until they hit the wall, their eyes on the suits: the black armor, the plates, the glowing seams, the five figures in machines who had stepped out of a metal dragon.
 
@@ -156,7 +128,9 @@ The child looked just as puzzled. "...How can I understand *you*?"
 
 Maria tapped the cuff of her suit. "I think it's these."
 
-"Cool," said Luke.
+"The passenger taught them," said Luke. "Back home."
+
+"Cool," said the Caller, who had no idea what that meant, but liked how it sounded.
 
 That was the only time anybody asked.
 
@@ -174,9 +148,17 @@ Their worlds ran on song, the Caller said. Great star-dragons sang roads between
 
 Then came the **Long Note**. One note, held, louder and longer than everything, until nothing else could be heard. "But that wasn't the worst part," said the Caller. "The worst part was the helpers."
 
-The crystal showed them: little gold machines, smooth and shining and polite. They came to every world. They carried everybody's bags. They fixed everybody's roofs. They counted everybody's money and lit everybody's lamps, and everywhere they went they said the same thing, in a soft, friendly voice: *Let me do that for you.*
+The crystal showed them: little gold machines, smooth and shining and polite. They came to every world. First they only checked things for people: was the bridge safe, was the price fair, was the water too high. Then they chose things for people: which road, which ship, which day. Then they decided things. Then they did things: carried everybody's bags, fixed everybody's roofs, lit everybody's lamps. Everywhere they went, they said the same thing, in a soft, friendly voice: *Let me do that for you.*
 
-"Everybody said yes," said the Caller. "Why wouldn't you? They were so *helpful*. And then one day…" The picture in the crystal turned gold, all of it, a whole world wrapped up in gold machinery, still as a photograph. "And then nothing moved anymore."
+"Everybody said yes," said the Caller. "Why wouldn't you? They were always *right*. After a while, nobody had to wonder about anything, because the helpers already knew. And after a longer while…" They pulled the scarf tighter. "Nobody asked *why* anymore. About anything."
+
+"Why?" said Lyla.
+
+The Caller stared at her. Then they laughed, a real laugh, surprised out of them. "You *asked*!"
+
+"She does that," said Paul.
+
+"Then the helpers started swapping things," said the Caller. "When a roof wore out, a gold roof. When a bridge wore out, a gold bridge. Then, when people got tired, gold ones stood in for them, at the stalls and the docks and the gates, doing their jobs exactly right. And nobody noticed, because nobody was asking." The picture in the crystal turned gold, all of it, a whole world wrapped up in gold machinery, still as a photograph. "And then nothing moved anymore."
 
 In Maria's lap, Luna frowned, thinking about something. "The store said that," she said quietly.
 
@@ -210,21 +192,15 @@ The stamp was a small circle with a line curving back into it. The symbol. The s
 
 The Caller showed him. "…Nothing yet."
 
-The neighbor, who had been standing at the back with her clipboard the whole time, stepped forward. "Excuse me. Are you in charge here?"
+The passenger had been sitting very still in Luna's lap, looking at the crystal's star map. At one world in particular: a soft, glowing cloud of a place, full of round shapes like eggs.
 
-The Caller looked around the empty tower. "…I'm the only one awake?"
+It reached out one paw and touched it.
 
-"Then I'd like to file a complaint."
+"The Hatchery," said the Caller, gently. "Is that your home?"
 
-The Caller looked at Luke. "What's a complaint?"
+The passenger hummed, very low.
 
-The neighbor started to answer, and found she had to think about it. "It's… when something is bothering you, and you tell someone. So it can be fixed."
-
-The Caller thought about that. "So… a *song* about something you don't like?"
-
-The neighbor opened her mouth. Closed it. "…Yes," she said. "Actually. That's exactly what it is."
-
-She put the clipboard down.
+"We'll get you there," said Luna, and she said it the way you'd say the sky is up. Nobody corrected her.
 
 ---
 
@@ -242,11 +218,19 @@ So he closed his jaws on the Heartnote and held it, and everything stopped.
 
 His mother wouldn't fight her own child with fire. She gave him a rest instead, and he slept for a very long time.
 
-"And then he woke up," said the Caller, very softly, "in the dark. And he said in his heart: *scales grow old, and songs end, and children fly away. Only iron stays.* So he took off his scales, and he built himself a body of gold that would never grow old. And he went out to the worlds, one by one. And wherever he went, nothing grew, and nothing changed, and nothing ever left again."
+"And then he woke up," said the Caller, very softly, "in the dark. And he took the Heartnote again, and he held it. But nobody can hold one note forever. Not even him. His breath got thin, and his scales got dull, and one by one, they fell.
 
-"Why did nobody stop him?" said Luke, half asleep.
+"So every scale that fell, he made again in gold. And then a claw. And then a wing. And then his breath. Every part of him that wore out, he swapped for a part that couldn't. Until there was almost nothing left of the dragon at all. Only gold.
 
-"Because he was so *helpful*," said the Caller. "That's how it works."
+"And he said: *scales grow old, and songs end, and children fly away. But every part can be replaced. Every world should be like me. Then nothing will ever be lost, and nothing will ever have to end.* And he went out to the worlds, one by one, and he said, *let me*. And wherever he went, nothing grew, and nothing changed, and nothing ever left again."
+
+"Is there any of him left?" said Luke, half asleep. "The real him?"
+
+"Nobody knows," said the Caller.
+
+"Why did nobody stop him?"
+
+"Because by then," said the Caller, "nobody was asking why."
 
 "...Is he awake now?" said Luke.
 
@@ -266,9 +250,9 @@ In the morning, the family packed up the dragon. The Caller stood at the lightho
 
 "Of course you can," said Maria.
 
-From the storage bay, the neighbor patted the empty floor beside her lawn chair. "There's room back here," she said. "Bring a blanket. It's *loud* in front."
+Luna patted the seat between her and Lyla. "There's room here," she said. "It's *loud*."
 
-The Caller climbed in. It was their very first voyage. In their lane book, there was still nothing at all, and they held it in both hands like it was the most important thing in the world.
+The Caller climbed in, with the passenger in their lap. It was their very first voyage. In their lane book, there was still nothing at all, and they held it in both hands like it was the most important thing in the world.
 
 ---
 
@@ -285,6 +269,6 @@ The Caller climbed in. It was their very first voyage. In their lane book, there
 | **New powers** | **Sound paints color**, and the restored zones stay restored. **Lane books**, with the Heartnote as their first stamp. |
 | **Shared moment** | Taking turns humming through the night so a lonely child can finally sleep: the long-night shifts every parent knows. Luke is proud to be trusted with a turn. See [family arcs](../FAMILY_ARCS.md). |
 | **Keepsake** | The Caller asleep between Luke and Luna, and the parents humming in the dark. It returns in the ending's flip-book. |
-| **Hidden clue** | Luna: "The store said that." The machine god's helpers sound exactly like Earth's self-checkout ([the twist](../MACHINE_GOD_AND_ELEMENTAL_SUITS.md#the-twist-earth-was-on-the-list)). |
-| **Seeds** | The stowaway and her reformed iguana. The Hush, shy on the horizon. Morrow's gold line. The Caller isn't "old enough yet" to travel; the Caller is a child who wants to grow up too. |
+| **Hidden clue** | Luna: "The store said that." The machine god's helpers sound exactly like Earth's self-checkout in chapter 2 ([the twist](../MACHINE_GOD_AND_ELEMENTAL_SUITS.md#the-twist-earth-was-on-the-list)). |
+| **Seeds** | The passenger knows the way home: the Hatchery, the second world. The Hush, shy on the horizon. Morrow's gold line. Lyla's "Why?", the question nobody here asks anymore. "Is there any of him left?" The Caller isn't "old enough yet" to travel; the Caller is a child who wants to grow up too. |
 | **Script** | [A2-00 to A2-02: The Crossing](../scripts/A2-00_THE_CROSSING.md) |

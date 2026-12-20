@@ -2,7 +2,7 @@
 
 Lyla had been waiting all week.
 
-She had watched Luna go to the preschool, and Luke climb his school, and Daddy fight a lawnmower, and Mama find the creature in the bread aisle. She had recorded all of it. *Ding, ding, ding.* She had very nearly filled her whole archive.
+She had watched Mama find the creature in the bread aisle, and Luna go to the preschool, and Luke fly up his school, and Daddy fight a lawnmower. She had recorded all of it. *Ding, ding, ding.* She had very nearly filled her whole archive.
 
 "Whose is the next one?" Luke asked at breakfast.
 
@@ -12,9 +12,9 @@ Lyla put down her spoon. She pointed at herself with both hands.
 
 Nobody argued.
 
-The fifth signal was coming from the big store out on the main road, the one with the giant parking lot. Paul went with her. Maria stayed at the planning station with Luke and Luna and the creature, which had spent the night in the girls' room and now refused to be more than three feet from Luna at any time.
+The fifth signal was coming from the big store out on the main road, the one with the giant parking lot. Paul went with her. Maria stayed at the planning station with Luke and Luna and the creature, which still slept in the girls' room every night and refused to be more than three feet from Luna at any time.
 
-Lyla rode on Paul's shoulders the whole way there, her visor down, recording the clouds.
+They flew there low and slow, Lyla riding on Paul's shoulders the whole way with her visor down, recording the clouds.
 
 ---
 
@@ -40,7 +40,7 @@ Lyla held on tight.
 
 ---
 
-Paul ran. His boots kicked in with a little thruster hop over the first row of carts, and Lyla shrieked with joy and grabbed his helmet. They came down between two cars, and Paul kept running.
+Paul flew. His heavy thrusters kicked in and carried them low over the first row of carts, and Lyla shrieked with joy and grabbed his helmet. They came down between two cars, and Paul kept going, half running, half flying.
 
 "Which one has it?" he said. "They keep switching!"
 
@@ -76,7 +76,7 @@ There was one problem left.
 
 When the last iguana dropped the wing piece, it hadn't fallen to the ground. It had flapped. It was a *wing*, after all, or part of one, and it had flapped itself up and landed on top of the tall roof over the cart return, where it sat folded, glowing, stuck.
 
-Paul looked at it. The roof was high. Paul was the only one heavy enough to knock the piece loose, by landing on the roof hard enough to shake it. And Paul could hop, but he could not jump that high.
+Paul looked at it. Paul was the only one heavy enough to knock the piece loose, by landing on the roof hard enough to shake it. He could fly up there, slowly; his suit was built for lifting, not for speed. But floating down gently wouldn't shake anything. He'd need to come down *hard*, from high, fast, and land on exactly the right spot, and from up there he couldn't see which spot that was.
 
 Lyla tugged on his arm. "Daddy," she said. "I launch you."
 
@@ -92,7 +92,7 @@ Paul stood on it.
 
 "How did you—" he began, and then he was flying.
 
-He went up in a perfect arc, higher than he'd ever been without a ladder, and he came down exactly on Lyla's target with a *BOOM* that rattled every cart in the corral. The wing piece shook loose, slid off the roof, and drifted down into Lyla's waiting arms.
+He went up in a perfect arc, faster and higher than his own thrusters had ever taken him, and he came down exactly where his three-year-old had aimed him, on Lyla's target, with a *BOOM* that rattled every cart in the corral. The wing piece shook loose, slid off the roof, and drifted down into Lyla's waiting arms.
 
 She held it up. She didn't say anything. She just went *ding*, very proudly, all by herself, without the visor.
 
@@ -156,12 +156,12 @@ There was one signal left on the map. Paul looked at it for a long time.
 | --- | --- |
 | **Party** | Lead **Lyla** · sidekick **Paul**. No third this time; it's a dad-and-daughter chapter. At the planning station: Maria, Luke and Luna, with the passenger. |
 | **Where** | A fictional big-box store with no real name, logo or bullseye, seen almost entirely from its huge parking lot at golden hour. The lot is the biggest open area so far. The chase runs in three short legs, each ending at a lamppost. |
-| **Companion puzzle** | **Who has the wing?** Lyla rides on Paul's shoulders, spotting which iguana is carrying the piece while Paul runs. Then **Tiny Launch** (Lyla → Paul): her **Holo Pad** lands him exactly on her marker on the cart-return roof, and his slam shakes the piece loose. |
+| **Companion puzzle** | **Who has the wing?** Lyla rides on Paul's shoulders, spotting which iguana is carrying the piece while Paul flies low. Then **Tiny Launch** (Lyla → Paul): her **Holo Pad** flings him faster and higher than his slow, heavy thrusters can, and lands him exactly on her marker on the cart-return roof, where his slam shakes the piece loose. |
 | **Learning stop** | None, on purpose. It's a pure-action mission, and the learning rules say not every adventure gets a question. |
 | **Combat** | **Mosquito Drones** (debut): a swarm, 1 spark each, that whine louder before diving and fuzz Lyla's scans. Paul's palm-blast pushes them back, and **Power Toss → Sky Scan** (Paul throws Lyla, and she Exposes everything) marks every target for one-tap finishes. Plus three robot iguanas that keep passing the piece. They power down, buzz sadly and go home. |
 | **New powers** | The **Tiny Launch** alley-oop. Lyla's Scan learns to see *inside* things (PROPOSED). Luke's **Spider Pounce** and more oop spots open around town. |
 | **Install 5** | SOS note 5 (cello). The Core says "Help… far… come." The wings flex over the street ("Please tell me that is a decoration"). A three-tier cake. Next dusk: the drone fly-over, chased off by the Builder Bugs. |
 | **Clue** | The Core's symbol glowing inside the neighbor's robot. It sets up [Across the Street](../scripts/A1-06B_ACROSS_THE_STREET.md). |
-| **Shared moment** | Lyla on Dad's shoulders, then "Daddy, I launch you." The moment a parent learns the smallest one can lift them. See [family arcs](../FAMILY_ARCS.md). |
+| **Shared moment** | Lyla on Dad's shoulders, then "Daddy, I launch you." The moment a parent learns the smallest one can lift them, and trusts her aim, because she can see what he can't. See [family arcs](../FAMILY_ARCS.md). |
 | **Keepsake** | Dad in the air over the parking lot. It's the one she keeps without the visor. It returns in the ending's flip-book. |
 | **Script** | [Mission 5: Parking Lot Chase](../scripts/A1-04-M5_PARKING_LOT_CHASE.md) |

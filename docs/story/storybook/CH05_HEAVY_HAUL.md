@@ -1,4 +1,4 @@
-# Chapter 4 — Heavy Haul
+# Chapter 5 — Heavy Haul
 
 The signal on the planning station was coming from the giant warehouse store at the end of the long road past the canal, the one with the shopping carts big enough to sleep in.
 
@@ -8,9 +8,9 @@ The signal on the planning station was coming from the giant warehouse store at 
 
 "Because whatever landed there is going to be heavy."
 
-So it was Paul's mission. Luna came because Luna loved the big store more than any place on Earth, and Luke came because Luna was going and he was not going to be left home twice in a row. Maria stayed at the planning station with Lyla, who sat in her lap and watched the map with her visor down, recording everything, in case anything happened that needed recording.
+So it was Paul's mission. Luna came because Luna loved the big store more than any place on Earth, and Luke came because Luna was going and he was not about to miss the big store. Maria stayed at the planning station with Lyla, who sat in her lap and watched the map with her visor down, recording everything, in case anything happened that needed recording.
 
-It was a long walk. Suits make long walks shorter. Paul's boots gave a little thruster hop over every puddle, and Luna made him do it again each time.
+It was a long way, so they flew it low, following the canal. Paul's heavy thrusters were the slowest in the family, and the steadiest. Luna rode on his back for the last stretch, and every time they passed over a puddle she made him dip down and skim it.
 
 ---
 
@@ -30,7 +30,9 @@ Luna pointed. "CONE!"
 
 ---
 
-The problem with getting it down was that Paul couldn't reach it, Paul couldn't climb the racks, and nobody but Paul could lift it.
+The problem with getting it down was that nobody but Paul could lift it, and Paul couldn't lift it *and* fly. He tried, hovering up beside it with his thrusters roaring and his hands on the pod, and felt how heavy it was, and how far down the floor was. If he dropped it from two stories up, whatever was inside would never work again.
+
+He came back down. "I need to *walk* it down," he said. "Which means I need something to walk on."
 
 "Ramp," said Paul, looking at the empty pallets stacked by the wall. "We build a ramp."
 
@@ -110,7 +112,7 @@ At the planning station, Lyla watched them come down the street, and her visor w
 
 ---
 
-At home, the module found its place in the Core, and the Core played its notes, one, two, and a third, lower and warmer, like a marimba.
+At home, the module found its place in the Core, and the Core played its notes, one, two, three, and a fourth, lower and warmer, like a marimba.
 
 Then the Core turned. It looked at the house for a long moment, at the windows and the porch light and Maria in the doorway. Then it looked up at the sky, where the first stars were coming out.
 
@@ -133,13 +135,13 @@ In the morning, the neighbor across the street was in their backyard with a tape
 | | |
 | --- | --- |
 | **Party** | Lead **Paul** · sidekick **Luna** · third **Luke**. At the planning station: Maria and Lyla. |
-| **Where** | The walk out past the canal (open: puddle hops), then a fictional warehouse store with no real name or logo, plus generic shoppers. The aisles are an open area to poke around; the humming pod at the back is the guided path. |
-| **Companion puzzle** | **Build the Ramp.** Paul lifts pallets, Luna's goo makes the floor slippery so they glide into place, and Luke tethers the top pallet down off a shelf. No single suit can do it alone. |
+| **Where** | The low flight out along the canal (open: puddle skims), then a fictional warehouse store with no real name or logo, plus generic shoppers. The aisles are an open area to poke around; the humming pod at the back is the guided path. |
+| **Companion puzzle** | **Build the Ramp.** The pod is too heavy to lift and fly with, so Paul has to walk it down. He lifts pallets, Luna's goo makes the floor slippery so they glide into place, and Luke tethers the top pallet down off a shelf. No single suit can do it alone. |
 | **Learning stop** | **Power Cells** (`a1m3_power_cells_v1`). *Find It:* match the cell to the socket's numeral. *Work It Out:* "Three in the ring, two more roll in. How many?" |
 | **Combat** | **Mow-Bot** (debut): Standard, 2 sparks; it revs before charging in a straight line. Plus two robot iguanas. Luna's Splat makes the Mow-Bot **Slipped** and it spins out. **Rocket Toss** (Paul → Luke) pins the iguanas. **Pink Cannonball** (Paul → Luna) slips the whole aisle, and **Dragon Punch** stuns. The Mow-Bot stalls and its grass catcher pops off. Paul's blade stays sheathed; it's a lawnmower. |
 | **Then** | **The Cart Race Home:** a gentle race through the lot and the neighborhood, with shortcuts and no way to lose. |
 | **New powers** | **Power Toss** (Paul's launch), the **Rocket Toss** and **Pink Cannonball** alley-oops, **Dragon Punch**. The Core now glows at night. |
-| **Install 3** | SOS note 3 (marimba). The Core says "Home," looking at the house and then the sky. A lopsided cake. Next morning: the neighbor's notice. |
+| **Install 4** | SOS note 4 (marimba). The Core says "Home," looking at the house and then the sky. A lopsided cake. Next morning: the neighbor's notice. |
 | **Shared moment** | Building the ramp together ("I did that." "You did."), then riding the cart home while Dad pushes. The ordinary magic of a big-store trip with Dad. See [family arcs](../FAMILY_ARCS.md). |
 | **Keepsake** | Dad pushing, Luke steering, and Luna riding on top like a queen. It returns in the ending's flip-book. |
 | **Script** | [Mission 3: Heavy Haul](../scripts/A1-04-M3_HEAVY_HAUL.md) |

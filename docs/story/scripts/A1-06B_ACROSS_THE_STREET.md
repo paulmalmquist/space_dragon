@@ -1,5 +1,7 @@
 # Script — A1-06b: Across the Street (the Bridge)
 
+**Revised December 19, 2026 (SD-128):** she no longer stows away; her later role passes to Ferro. She stays on Earth to keep an eye on things, which is where the secret act finds her. See the [decision](../../decisions/2026-12-19-audio-overview-adjustments.md).
+
 **Status:** PROPOSED draft, following [Act I refinements](../ACT_I_CRITIQUE_AND_REFINEMENTS.md) §5. Conventions follow [First Contact](A1-00_FIRST_CONTACT.md).  
 **Canon guardrails:**
 - The neighbor is fictional, with a fictional name and design. Her established brief is a blonde woman in her late fifties.

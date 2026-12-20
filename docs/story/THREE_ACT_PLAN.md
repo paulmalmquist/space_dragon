@@ -1,5 +1,7 @@
 # Space Dragon — Three-Act Story Plan
 
+**Revised December 19, 2026 (SD-128):** no stowaway at the Crossing; see the [decision](../decisions/2026-12-19-audio-overview-adjustments.md).
+
 **Current authority — October 30:** [CAMPAIGN_STRUCTURE.md](CAMPAIGN_STRUCTURE.md) fixes the structure: Earth builds the dragon; four exploration planets have five missions each; fifth/final Viera also has five missions and becomes the family's home. Mission parties have at most three family members, one controlled leader and a designated mostly autonomous sidekick/button. The earlier planning notes below are beat material to fit into those 25 off-Earth slots, not alternative counts, extra full planets or five-person mission exceptions.
 
 **Date:** October 29, 2026

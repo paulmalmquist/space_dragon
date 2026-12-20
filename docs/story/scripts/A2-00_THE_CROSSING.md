@@ -1,5 +1,7 @@
 # Script — A2-00 to A2-02: The Crossing, Arrival and the Last Beacon
 
+**Revised December 19, 2026 (SD-128):** **cut A2-00d, The Stowaway.** The neighbor stays on Earth. The storybook's [chapter 10](../storybook/CH10_THE_CROSSING.md) shows the replacement beats. See the [decision](../../decisions/2026-12-19-audio-overview-adjustments.md).
+
 **Status:** PROPOSED draft, following [Act II](../ACT_II_ANSWER_THE_CALL.md) Movements 1–2 and the [music doc](../MUSIC_EMPATHY_AND_PACING.md). Conventions follow [First Contact](A1-00_FIRST_CONTACT.md).
 **Resumes from:** `cp_act2_start` ([The Answer](A1-07_THE_ANSWER.md)).
 
