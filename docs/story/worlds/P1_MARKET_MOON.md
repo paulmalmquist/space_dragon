@@ -106,6 +106,18 @@ The tells, scattered across all five: she's awake in a held world and her tools 
 | **M4** | **Giving direction.** Luke assigns the jobs himself: "Lyla, you're lookout from the cart. Mama, you're shield." He picks the route and walks beside the cart. |
 | **M5** | **Directing a grown-up.** Luna leads, with Paul as her sidekick: "Daddy, you're the clapper." He takes the job. |
 
+## Gentle walks and the galley
+
+**CONFIRMED (SD-144):** aboard the ship, Mom and the kids combine what they find on the planets into food and power-ups, on gentle, low-drama missions that get them acquainted with the world. On the Market Moon (PROPOSED, outside the five mission slots):
+
+| Walk | Where, and with whom | What they find | What they learn about the world |
+| --- | --- | --- | --- |
+| **The salt walk** | The dry sluice edges, with the Bell-maker, who gives them their first pinch "for the road" | Tide salt and glass-smooth canal pebbles | What the tides used to do, and why the canals are still |
+| **The fruit lanes** | The awake end of the outer bazaar after M1, with the twins and Maria | Market fruit, kelp ribbons, sweet water from a stopped fountain | How trading worked before the Scales: haggling, handshakes, two notes |
+| **The pearl gate** | After M3, along the one canal that runs, with Captain Nera | Pearl dust from the opened gate | The ships, the lanes, and where Nera's blankets were going |
+
+**In the galley:** Tide Toffee (energy), Bubble Biscuit (a bubble that takes one bonk) and Pearl Fizz (faster for a while). See [the galley](../TEAM_UPS.md#the-galley-where-the-bag-gets-filled-sd-144). The first batch is made at the end of [chapter 11](../storybook/CH11_BELLS_IN_THE_GOLD.md), from the Bell-maker's pinch of salt.
+
 ## Machines
 
 | Machine | Yes | What it does | How it's beaten |

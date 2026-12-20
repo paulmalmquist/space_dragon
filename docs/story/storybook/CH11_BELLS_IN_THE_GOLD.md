@@ -326,7 +326,7 @@ She took the cookie. Then she held out her hand, palm open, the way the real mer
 
 Luna looked her in the eye, very seriously, and decided. Then she shook her hand. Then Lyla did. Then the Bell-maker sang two little rising notes, and the girls sang them back, which came out as roughly four notes, all different.
 
-"Close enough," said the Bell-maker, and gave them the bell.
+"Close enough," said the Bell-maker, and gave them the bell. Then, because on this moon you never let a customer leave empty-handed, she tipped a pinch of glittering salt into each of their palms. "Tide salt," she said. "For the road."
 
 Above the stall, somewhere in the gold lattice, something creaked. Just once. Like a gear that had slipped.
 
@@ -360,7 +360,17 @@ Only two small things happened that nobody paid attention to. When the Core humm
 
 ---
 
-That night, the girls rang their bell for everybody, over and over, until Maria gently suggested that perhaps the bell would like a rest.
+That night, the girls rang their bell for everybody, over and over, until Maria gently suggested that perhaps the bell would like a rest, and that perhaps the bell-ringers would like a job.
+
+So they made something. The dragon had a little galley at the back, with a mixing bowl and a cupboard that Maria had filled with whatever she could carry from home. The girls tipped their tide salt into the bowl. Luke added a pebble from the canal, smooth as glass, which Paul had brought back for him because Luke had made him promise to bring back *something*. Maria poured in sweet water from the jug the Bell-maker had sent back with them. Luna stirred. Lyla counted the stirs, out loud, and lost count at eleven, and started again.
+
+What came out was soft and golden and smelled like the seaside: little squares of toffee that glowed very faintly in the dark.
+
+"Tide Toffee," said Luke, naming it.
+
+Paul tried one. Every bit of tiredness from the Gravel Run went out of him at once, the way it does after a nap you didn't know you needed. He looked at the toffee. He looked at Maria.
+
+"Into the bag," said Maria, and put the rest of them in her pouch for tomorrow.
 
 Later, when the kids were asleep, Paul sat down next to Maria.
 
@@ -399,6 +409,7 @@ Maria looked out the window at the gold field, and the gold lattice, and the new
 | **New powers** | **Roar Sonar** (the dragon). The **Ask** prompt, and **do it yourself**: a Tidy-bot with nothing left to do folds up. |
 | **Shared moment** | **The girls' first purchase.** Paul starts to say "Let me—", hears himself, and steps back: "Go on. You do it." The first time your kid pays at the counter alone. See [family arcs](../FAMILY_ARCS.md). |
 | **Keepsake** | The little silver bell held up between the girls, with Dad three steps back. It returns in the ending's flip-book. |
+| **The galley** | The family's first batch (SD-144): the Bell-maker's tide salt, the canal pebble Paul brought back for Luke, and sweet water make **Tide Toffee**, which restores energy and goes into Mama's bag. Gentle **gathering walks** on each world fill the cupboard ([the galley](../TEAM_UPS.md#the-galley-where-the-bag-gets-filled-sd-144)). |
 | **Seeds** | Every kid gets a job, from here on. Day 10 for the family; the kitchen clock still reads the minute they left home. The bell rings again in chapter 15. "You never notice the one that wasn't." **Ferro's tells:** she answers before Luke finishes asking, the gold patch puts the Core off-key, and the passenger hides from her. Paul liked being helped, and didn't think about it. |
 | **World** | [The Market Moon](../worlds/P1_MARKET_MOON.md) |
 | **Script** | [A2-03: The Market Moon](../scripts/A2-03_WAKING_THE_WORLDS.md#a2-03--the-market-moon-paul-and-luna), expanded into five missions |

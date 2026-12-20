@@ -67,7 +67,7 @@ No suit team-ups are needed to find anything, and each chapter teaches one or tw
 - Dad and Luna solve problems creatively;
 - Dad and Lyla replay and rebuild;
 - the twins talk mind to mind and swap places;
-- Mom carries the health packs and power-ups.
+- Mom carries the health packs and power-ups, which she and the kids make in the dragon's galley from what they gather on gentle walks (SD-144).
 
 **Home is the hub.** The house, the backyard and the Core are where every chapter starts and ends. Each new piece the family brings home changes something there for good: the Builder Bugs, the star map, the Core glowing at night, the passenger, the wings.
 

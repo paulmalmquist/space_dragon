@@ -1,6 +1,6 @@
 # Team-Ups: Who Works Best With Whom
 
-**Date:** December 20, 2026 · **Tracking:** SD-140 (signature pairs), SD-141 (the twins' link), SD-142 (Mama's bag) · [decision](../decisions/2026-12-20-team-ups-twin-link-and-mamas-bag.md)  
+**Date:** December 20, 2026 · **Tracking:** SD-140 (signature pairs), SD-141 (the twins' link), SD-142 (Mama's bag), SD-143 (Luna's Unplug), SD-144 (the galley) · [decision](../decisions/2026-12-20-team-ups-twin-link-and-mamas-bag.md)  
 **Status:** the owner's direction quoted below is CONFIRMED. The mechanics, the Dad-and-Lyla idea, the other pairs and the item names are PROPOSED.  
 **Source:** owner, Space Dragon chat, December 20, 2026, 10:08 a.m.:
 
@@ -75,13 +75,42 @@
 
 - **Who hands them out.** On a mission, Maria offers them: automatically as a sidekick when someone's low, or with a tap on a family member when she's the leader.
 - **When Mom stays home,** she packs the bag before they go: "Mama packed you snacks." So the party always has a few, whoever's leading.
-- **Refills** at home, and aboard the dragon.
+- **Refills** at home, and aboard the dragon. From the Market Moon on, the galley fills it (below).
 - **From the Market Moon on,** her charms power them up. For example, *Undara* turns a brave sticker into a floating water bubble.
 - **Guardrails:**
   - No fail state: the items make things easier and faster, never possible-or-not.
   - Story progress never depends on them.
   - The snacks are plain, generic and healthy, with no brands.
   - Nothing tracks or teaches eating.
+
+## The galley: where the bag gets filled (SD-144)
+
+**CONFIRMED:** aboard the ship, Mom and the kids combine the elements and minerals they find on the planets to make sustenance and power-ups. These can be gentle, low-drama missions that get the family acquainted with each world. [Decision](../decisions/2026-12-20-the-galley-and-gathering-walks.md).
+
+**How it plays (PROPOSED):**
+
+- **Gathering walks.** On each world, there are a few gentle outings with no enemies to fight (only Hush-moths, which noise scatters), no timer and no drama. The family wanders a part of the world, meets the people who live there, sees how everyday life works, and picks up what the world has: salt, pearls, seeds, nectar, wind crystals, warm stones, star-dust. It's how the player gets to know a world before or between its big missions.
+- **Not one of the five.** The walks sit outside each world's five mission slots, the way travel dogfights do, so the campaign's counts don't change. Whether a world's gentle walk should instead be one of its five is OPEN.
+- **The galley.** Aboard the dragon, Maria and the kids combine what they found. It's a mixing bowl and picture recipe cards, with no reading. Every kid has a kitchen job: pour, stir, count or taste. Two or three ingredients make something:
+  - **sustenance**, the health packs for Mama's bag;
+  - or a **power-up**, a buff flavored by that world's element.
+- **It's a job aboard** (SD-133), so whoever isn't on the next mission can be in the galley.
+- **Learning, softly.** Counting scoops and sorting by color can be an optional learning stop. Help is always there, and nothing is graded.
+
+| World | Found on gathering walks | Galley recipes (placeholders) |
+| --- | --- | --- |
+| **Market Moon** (Tide) | Tide salt from the dry sluices, sweet water, glass-smooth canal pebbles, kelp ribbons, pearl dust | **Tide Toffee** (salt and sweet water): restores energy. **Bubble Biscuit** (kelp and a canal pebble): a floating bubble that takes one bonk. **Pearl Fizz** (pearl dust and market fruit): faster for a while. |
+| **Hatchery** (Bloom) | Nectar, soft seeds, warm moss | **Seed Cakes:** restore. **Nectar Drops:** heal over time. |
+| **Climbing Spires** (Gale) | Cloud-sugar, wind crystals | **Cloud Puffs:** a little float. **Gust Mints:** a quick dash. |
+| **Forge Ring** (Ember) | Ember peppers, warm stones | **Ember Toast:** a warm restore. **Glow Stones:** a brief shine that unsticks gold. |
+| **Viera** (Starlight) | Star-honey, moon dust | **Star Honey:** a full restore. **Lantern Candy:** shows the way for a while. |
+
+**Guardrails:**
+
+- **Gentle means gentle:** no threats and no fail state.
+- **The food is plain and imaginary,** never a diet and never counted. Nothing tracks eating.
+- **Story progress never needs a recipe.**
+- **Ingredients and recipes survive reloads and are never duplicated** ([architecture](../engineering/ARCHITECTURE.md)).
 
 ## Every other pair (PROPOSED)
 

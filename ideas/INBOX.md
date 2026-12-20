@@ -121,6 +121,21 @@ Receipt: **SD-100** · CONFIRMED musical direction. The [decision](../docs/decis
 
 ## Captured and connected
 
+### December 20, 2026 — The galley and gathering walks (SD-144)
+
+Source: owner, Space Dragon chat, 10:12 a.m.
+
+> Aboard the ship mom and the kids combine the elements and minerals they find on planets to create sustenance and power ups. These can be gentle low drama missions to acquaint with the world
+
+**SD-144 · CONFIRMED direction; walks, galley and recipes PROPOSED · in-progress.** [Decision](../docs/decisions/2026-12-20-the-galley-and-gathering-walks.md).
+
+- **Gathering walks:** gentle outings outside the five slots. Whether one of the five should be a walk instead is OPEN.
+- **The galley:** a mixing bowl, picture recipes and a kitchen job for every kid. It makes the health packs and world-flavored power-ups for Mama's bag.
+- **The Market Moon's walks:** the salt walk, the fruit lanes and the pearl gate.
+- **The first batch,** Tide Toffee, is made at the end of chapter 11.
+
+Routed into team-ups, the world plan, chapter 11, campaign structure, ledger, order of operations and status. Next: owner reactions.
+
 ### December 20, 2026 — Team-ups, the twins' link, Mama's bag, and Luna's Unplug (SD-140 to SD-143)
 
 Source: owner, Space Dragon chat, 10:08 a.m.:
