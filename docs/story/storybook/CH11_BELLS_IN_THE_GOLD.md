@@ -4,59 +4,21 @@
 
 The lane to the Market Moon was long: a whole night, and most of a morning.
 
-The night was the calmest the family had had since the hum began. The Caller slept curled up between Luke and Luna, the passenger snored softly in its basket, and the dragon flew itself down the lane of light, humming.
+The night was calm. The Caller slept curled up between Luke and Luna, the passenger snored softly in its basket, and the dragon flew itself down the lane of light, humming.
 
-In the morning, Paul took Luke up to the cockpit for his first flying lesson. Luke had been asking since the backyard. He'd asked, by Maria's count, four hundred times. The cockpit door slid shut behind them, and for the first time since the crossing, Maria was alone in the cabin with the twins.
+In the morning, Paul took Luke up to the cockpit for his first flying lesson. Luke had been asking since the backyard. He'd asked, by Maria's count, four hundred times.
 
-It took them under a minute.
+In the cabin, the twins went to work. They'd had jobs ever since the morning back home when they took the Core apart with a spoon, and they took their jobs very seriously. Lyla was on lights: she went around the cabin with her visor tilted sideways, looking through the walls at the wires, and reported anything that glowed wrong. Luna was on "anything loose": a strap, a hatch, a cereal box, all glued back where it went with a dab of sticky pink. They'd gotten good at it. They'd gotten better at it than anyone had shown them. They found things about the dragon that Paul hadn't known were there, including a cupboard full of blankets and a second, smaller steering wheel that turned out to work the windshield wipers.
 
-Luna unplugged a thick glowing cable from the side of the Core, so she could plug in the passenger's nightlight. The passenger was delighted. The Core went dim and sulky and hummed in a very small voice.
+Maria drank her coffee and barely had to look up. The Caller watched the twins with their mouth open.
 
-Lyla took the cover off the navigation console with a spoon, to find out why it hummed. She lay on her back underneath it with her visor down, asking every wire, one at a time, "Why?"
+"Do they always do that?"
 
-Maria plugged the Core back in. Luna unplugged the galley lights. Maria put the cover back on the console. Lyla took the back off the kitchen clock on the galley wall, to find out why it was stuck. It was still stuck, at exactly the minute they'd left home, and now it had a crayon in it. Every time Maria fixed one thing, two more came undone. From the cockpit, for reasons nobody ever explained, came the Old Song, played backwards, quite loudly.
+"Now they do," said Maria.
 
-The Caller went into the storage bay and put a blanket over their head.
+When the cockpit door slid open, Luke came out flushed and enormous with pride.
 
-Maria stood in the middle of the cabin with a spoon in one hand and a cable in the other, and she made a decision.
-
-"Okay," she said. "Jobs."
-
-The twins stopped.
-
-"Lyla. Every light in here that's blinking wrong, you find it, and you tell me *why* it's wrong. Luna. Everything that's come loose, you put it back where it goes, and you make it stay."
-
-Their faces changed. You could actually see it happen, like a light coming on in a window.
-
-And then something happened that Maria hadn't expected. They were *fast*. Not fast at running: fast at understanding.
-
-Lyla tilted her visor a little sideways, frowned, tilted it back, and gasped. Tilted just so, it showed her the *inside* of the dragon: every wire glowing through the walls like veins in a leaf. Nobody had shown her that. Nobody had known. She went around the cabin pointing through the walls at the loose ones, faster than Maria could follow.
-
-Luna aimed her goo at a loose panel, and it slid off, slippery, the way her goo always did. She looked at it. She squeezed her gauntlet differently, harder and shorter, and this time the goo came out *sticky*, and held the panel fast. She looked at her gauntlet as if it had told her a secret. Then she went around the cabin gluing everything back in, while Lyla pointed.
-
-Within twenty minutes, every light was steady. The Core was plugged in and humming happily. The kitchen clock had its back on again, minus the crayon. And the twins were standing in front of Maria, showing her things about *her* suit.
-
-"Mama. Your bubble can do a little one," said Lyla. "Look." She pointed at a seam on Maria's wrist that Maria had never noticed. Maria pressed it, and a bubble the size of an orange popped out and floated. The passenger chased it all around the cabin.
-
-When the cockpit door slid open, Paul and Luke came back to the tidiest cabin they had ever seen, two very proud three-year-olds, and Maria sitting on the galley bench holding a spoon.
-
-"What happened?" said Paul.
-
-"They're coming with us," said Maria. "On the missions. Whenever they can."
-
-"They're *three*."
-
-"They're three in here, too. In here, with nothing to do, they took the navigation apart with a spoon." She held up the spoon. "And then I gave them jobs, and they fixed it. Paul, they figured out things about these suits that *we* didn't know. In twenty minutes."
-
-Paul looked at the steady lights, and the Core, and the twins, who were now teaching the passenger to fetch the little bubble.
-
-"So we put them to use," he said slowly.
-
-"We put them to use."
-
-That was decided. The kids would come along whenever they could, and every kid, out there or in here, would get a job.
-
-Luke, still flushed from the cockpit, tugged on Paul's arm. "Dad. *Dad.* Tell them I steered."
+"Dad. *Dad.* Tell them I steered."
 
 "He steered," said Paul.
 
@@ -182,7 +144,7 @@ Not far. Not lost. Just *everywhere*. Luna had spotted the melons and was off af
 
 "Girls! *Girls.* Stay with—"
 
-In his helmet, very calmly, came Maria's voice. "Give them a job."
+In his helmet, very calmly, came Maria's voice. "Jobs, Paul."
 
 Paul stopped in the middle of the street. He set both girls down in front of him and crouched, so his visor was level with theirs.
 
@@ -228,7 +190,7 @@ The gold face held very still. "*Whatever you like.*"
 
 The gold merchant opened its mouth, and nothing came out. Its eyes flickered. Then it set the pot down very carefully on the counter, folded its hands, and went dark.
 
-Behind it, the stall had a curtain. Lyla tilted her visor sideways, the way she'd figured out that morning, and went very still.
+Behind it, the stall had a curtain. Lyla tilted her visor sideways, the way she'd figured out back home, and went very still.
 
 "Daddy," she whispered. "Somebody's IN there."
 
@@ -423,7 +385,7 @@ Maria looked out the window at the gold field, and the gold lattice, and the new
 | | |
 | --- | --- |
 | **Party** | Lead **Paul** · sidekick **Lyla** · third **Luna**. Aboard the dragon: Maria and Luke (Luke's job: the radio), with the Caller and the passenger. |
-| **Why the kids come** | **The morning after the Crossing's calm** (SD-133, SD-138): Paul takes Luke for his first flying lesson, and Maria, alone with the twins, can't keep up: the Core unplugged, the navigation opened with a spoon, the clock taken apart. **Maria decides to put them to use.** With jobs, the girls work out things about their suits nobody knew (Lyla's visor sees through walls; Luna's goo can go sticky) and fix the cabin. Every kid, on a mission or aboard, gets a job. |
+| **Why the kids come** | Every kid has had a job since [chapter 3](CH03_SPACE_BLOCKS.md) (SD-133, SD-138). On the lane, Paul gives Luke his first flying lesson while the twins keep the cabin running on their own, finding things about the dragon nobody knew were there. The more they're used, the more they can do. |
 | **Jobs** | In the bazaar, the girls scatter until Paul gives them jobs: **Lyla is lookout** (which starts the *find out*) and **Luna is on crates** (which wins the first Tidy-bot). See the [proposed sidekick note](../../decisions/2026-12-20-kids-go-on-missions.md#sidekick-note-proposed-unscheduled). |
 | **Undoes** | The Market Moon's fifth yes, *be*: "Let the stand-ins mind the stalls." See the [world plan](../worlds/P1_MARKET_MOON.md#mission-1-chapter-11--bells-in-the-gold--undoes-be). |
 | **Flying** | **The Gravel Run:** an asteroid-field chase after a Sweeper hauling a cargo pod, and the first fight with its fighters. The wing gets bent. The pod escapes toward the moon; it's Captain Nera's, found again in chapter 14. |
@@ -433,7 +395,7 @@ Maria looked out the window at the gold field, and the gold lattice, and the new
 | **Learning stop** | **Stall Letters** (`a2w1_stall_letters_v1`). *Find It:* the stall with the **M**, then the **S**. *Work It Out* (Luke, from the dragon): "Two shells and three shells. How many shells?" |
 | **Combat** | **Tidy-bots** (debut): Standard. They bow, then reach, and a touch **holds** someone for a few seconds until family frees them. Beat them with **Power Toss → Sky Scan** and goo, *or* by doing their job yourself. **Hush-moths** dim colors, and noise scatters them. **Stand-ins are never fought;** they're asked. |
 | **The villains** | **The Appraiser**, the Keeper, greets them: flattery, a price on everyone, and an offer to "see to everything." **Ferro**, the traveling acolyte, joins as the dragon's mechanic (see [the acolytes](../THE_MACHINE_AND_ITS_ACOLYTES.md#ferro-the-traveling-acolyte)). |
-| **New powers** | Found by the kids themselves: Lyla's **see-through visor** and Luna's **sticky goo** (SD-138). **Roar Sonar** (the dragon). The **Ask** prompt, and **do it yourself**: a Tidy-bot with nothing left to do folds up. |
+| **New powers** | **Roar Sonar** (the dragon). The **Ask** prompt, and **do it yourself**: a Tidy-bot with nothing left to do folds up. |
 | **Shared moment** | **The girls' first purchase.** Paul starts to say "Let me—", hears himself, and steps back: "Go on. You do it." The first time your kid pays at the counter alone. See [family arcs](../FAMILY_ARCS.md). |
 | **Keepsake** | The little silver bell held up between the girls, with Dad three steps back. It returns in the ending's flip-book. |
 | **Seeds** | Every kid gets a job, from here on. Day 10 for the family; the kitchen clock still reads the minute they left home. The bell rings again in chapter 15. "You never notice the one that wasn't." **Ferro's tells:** she answers before Luke finishes asking, the gold patch puts the Core off-key, and the passenger hides from her. Paul liked being helped, and didn't think about it. |

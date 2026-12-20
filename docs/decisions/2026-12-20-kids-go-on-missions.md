@@ -18,7 +18,7 @@ Verbatim:
 | The kids go on missions because left aboard the dragon they unplug and mess with everything, and they need to explore. The parents decide to put them to use. | CONFIRMED |
 | At first the kids are a challenge to manage and easily distracted. Given direction, they're helpful. | CONFIRMED |
 | **Every kid gets a job.** The parents' answer, on a mission or aboard the dragon, is a real job with a clear direction. | PROPOSED reading of the owner's "put them to use" |
-| Where it happens: the first morning aboard, in [chapter 11](../story/storybook/CH11_BELLS_IN_THE_GOLD.md), the kids wreck the cockpit in twenty-two unsupervised minutes. Then Paul gives the girls jobs in the bazaar, and they become the reason the mission works. | PROPOSED |
+| Where it happens: right after the first mission's calm, in [chapter 3](../story/storybook/CH03_SPACE_BLOCKS.md). Maria, alone with the twins, puts them to use (SD-138, moved there by the owner: "Much earlier"). In chapter 11's bazaar, the girls scatter in a new place until Paul gives them jobs. | PROPOSED |
 | The arc across the Market Moon: **needing direction, then taking it, then giving it.** The girls need jobs (M1), the twins decide for themselves (M3), Luke directs the party (M4), and Luna directs her father (M5). | PROPOSED |
 | The theme link: Morrow's machines answer a restless child by holding them still or doing it for them. The family answers with a job. | PROPOSED |
 | The sidekick note below | PROPOSED, unscheduled |
@@ -27,7 +27,7 @@ Verbatim:
 
 The owner refined the scene the same morning: the structured activities start **immediately after the calm of the first mission.** Paul takes Luke, the girls are too much to manage aboard, and **Maria decides to put them to use.** The kids work out their suits fast, and become more of an asset the more they're used.
 
-Chapter 11 now opens the morning after the Crossing's calm, with Paul giving Luke a flying lesson. Maria alone with the twins replaces the both-parents doorway scene below. See [the SD-135 to SD-138 decision](2026-12-20-suits-magic-and-putting-kids-to-use.md#sd-138-putting-the-kids-to-use-proposed-scene).
+The scene is now in **chapter 3**, the morning after the first mission. The owner asked "Why are you still saying chapter 11? Much earlier": "the first mission" means The Passenger, not the Crossing. Paul takes Luke to the garage to build the planning station; Maria, alone with the twins and the Core, puts them to use. Chapter 11 keeps Luke's flying lesson, with the twins already running the cabin on their own. See [the SD-135 to SD-138 decision](2026-12-20-suits-magic-and-putting-kids-to-use.md#sd-138-putting-the-kids-to-use-proposed-scene).
 
 ## How it fits the rules already in place
 
@@ -48,6 +48,7 @@ The confirmed sidekick is "largely autonomous, with one sidekick button," and it
 
 ## Changed with this record
 
-- [Chapter 11](../story/storybook/CH11_BELLS_IN_THE_GOLD.md): the first morning aboard, the parents' decision, and the girls' jobs in the bazaar.
+- [Chapter 3](../story/storybook/CH03_SPACE_BLOCKS.md): Maria puts the twins to use (moved from chapter 11 by SD-138).
+- [Chapter 11](../story/storybook/CH11_BELLS_IN_THE_GOLD.md): the twins running the cabin on their own, and the girls' jobs in the bazaar.
 - [Chapter 12](../story/storybook/CH12_THE_LANTERN.md): the twins aboard with jobs.
 - The [Market Moon plan](../story/worlds/P1_MARKET_MOON.md#the-kids-on-missions), the [family arcs](../story/FAMILY_ARCS.md#from-a-handful-to-helpers), [the machine and its acolytes](../story/THE_MACHINE_AND_ITS_ACOLYTES.md#6-the-familys-answers-critical-thinking-you-can-play), the [campaign structure](../story/CAMPAIGN_STRUCTURE.md#the-mission-party) and the [storybook guide](../story/storybook/README.md).

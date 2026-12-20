@@ -139,6 +139,12 @@ Source: owner, Space Dragon chat, 9:49 a.m.
 
 Routed into the suit reveals, treatment, storybook, world plan, family arcs, ledger, order of operations and status. Next: owner reactions.
 
+**Follow-up, 9:59 a.m. (SD-138, corrected placement):**
+
+> Why are you still saying chapter 11? Much earlier
+
+"The first mission" means The Passenger, so the scene moved to **chapter 3**: the morning after the first mission's calm, Paul takes Luke to the garage to build the planning station, and Maria, alone with the twins and the Core, puts them to use. Chapter 11 keeps only Luke's flying lesson, with the twins already running the cabin. Routed into the decisions, ledger, family arcs, world plan, storybook guide, order of operations and status.
+
 ### December 20, 2026 — The time reveal (SD-134)
 
 Source: owner, Space Dragon chat, 9:13 a.m.

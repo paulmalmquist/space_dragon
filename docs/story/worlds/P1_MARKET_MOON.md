@@ -99,7 +99,7 @@ The tells, scattered across all five: she's awake in a held world and her tools 
 
 | Mission | The kids and direction |
 | --- | --- |
-| **Before M1** | The morning after the Crossing's calm (SD-138): Paul takes Luke for a flying lesson, and Maria, alone with the twins, can't keep up: the Core unplugged, the navigation opened with a spoon. She gives them jobs, and in twenty minutes they've worked out suit tricks nobody knew and fixed the cabin. "We put them to use." |
+| **Before M1** | Every kid has had a job since chapter 3, when Maria put the twins to use (SD-138). On the lane, Paul gives Luke a flying lesson while the twins keep the cabin running on their own. |
 | **M1** | **Needing direction.** The girls scatter across the bazaar (melons, moths, hats) until Paul gives them jobs. Lookout Lyla starts the *find out*, and Luna's crate job beats the first Tidy-bot. Aboard, Luke has the radio. |
 | **M2** | **Taking direction.** The twins are aboard with jobs: Luna has the bell, and Lyla, on the lookout screen, calls the Scales' tell in time to save Luke. |
 | **M3** | **Directing themselves.** At the gate wheel, Maria gives the twins no answer, only the job: "You two decide." They do. |

@@ -58,8 +58,9 @@ Verbatim:
 
 ## SD-138: putting the kids to use, PROPOSED scene
 
-- **When:** the calm comes at the end of [The Crossing](../story/storybook/CH10_THE_CROSSING.md), the first mission in the other universe: the family humming in turns until the Caller sleeps. The very next morning, on the lane to the Market Moon ([chapter 11](../story/storybook/CH11_BELLS_IN_THE_GOLD.md)), Paul takes Luke up front for his first flying lesson. Maria is alone in the cabin with the twins, and they're too much: the Core unplugged, the navigation opened with a spoon, the kitchen clock taken apart. **Maria decides to put them to use.**
-- **Rapid understanding.** With a job, the girls figure out things about their suits that nobody showed them. Lyla tilts her visor and sees the dragon's insides, every wire glowing, and finds the loose ones. Luna discovers that her goo goes sticky instead of slippery if she squeezes it differently, and glues everything back in. By the time Paul and Luke come back, the cabin is fixed, and the girls are showing Maria tricks about her own suit.
+- **When:** right after the **first mission**, The Passenger ([chapter 2](../story/storybook/CH02_THE_PASSENGER.md)), once the house is calm: the passenger asleep in the laundry basket, and everyone sleeping through the night. The next morning ([chapter 3](../story/storybook/CH03_SPACE_BLOCKS.md)), Paul takes Luke to the garage to build the planning station properly ("I need a builder"). Maria is alone in the backyard with the twins and the Core, the first piece of the dragon ship, and they're too much: a cable unplugged for the passenger's nightlight, a panel opened with a spoon, the kitchen clock taken apart. **Maria decides to put them to use.** "Okay. Jobs." Their first job-mission is their own preschool, Space Blocks.
+- **Placement, corrected by the owner:** "Why are you still saying chapter 11? Much earlier." The first version of this record read "the first mission" as the Crossing and put the scene in chapter 11. Chapter 11 now keeps only Luke's flying lesson, with the twins already running the cabin on their own.
+- **Rapid understanding.** With a job, the girls figure out things about their suits that nobody showed them. Lyla tilts her visor and sees inside things, every wire glowing, and finds the loose ones. Luna discovers that her goo goes sticky instead of slippery if she squeezes it differently, and glues everything back in. Within twenty minutes the Core is fixed, and the girls are showing Maria a trick about her own suit. At the preschool they invent the Goo Ramp ride themselves.
 - **Supersedes** the [SD-133](2026-12-20-kids-go-on-missions.md) scene, in which both parents decided in the doorway after a twenty-two-minute wreck. The rule is unchanged: every kid gets a job.
 
 **Growth with use (PROPOSED, unscheduled):**
@@ -82,7 +83,7 @@ Iron Man, Darth Vader, Spider-Man and Harry Potter are inspirations for feel, as
 - [Suit reveals](../story/SUIT_REVEALS_AND_STARTING_ABILITIES.md): banner, Paul's silhouette and Repulsor Grip.
 - The [treatment](../story/MACHINE_GOD_AND_ELEMENTAL_SUITS.md#marias-magic): the flight and controls tables, and a new section on Maria's magic.
 - The storybook:
-  - [chapter 11](../story/storybook/CH11_BELLS_IN_THE_GOLD.md)'s opening;
+  - [chapter 3](../story/storybook/CH03_SPACE_BLOCKS.md)'s opening (moved there from chapter 11);
   - Paul's Repulsor Grip and flight in chapters 1, 5, 6 and 11;
   - Luke's swinging in chapters 2 and 4;
   - Maria's wand and first charm in [chapter 12](../story/storybook/CH12_THE_LANTERN.md).

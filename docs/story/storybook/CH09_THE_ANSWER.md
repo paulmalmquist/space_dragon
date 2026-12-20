@@ -168,7 +168,7 @@ She stood in the doorway of the living room, the way she had on the first night.
 
 "Got it," Lyla said.
 
-On her way out, Maria stopped in the kitchen and took the clock off the wall, the round one with the cracked rim that had hung over the stove since before Luke was born. It wasn't packed. It was the last thing that wasn't.
+On her way out, Maria stopped in the kitchen and took the clock off the wall, the round one with the cracked rim that had hung over the stove since before Luke was born, with a crayon still rattling around inside it from the morning the twins took it apart. It wasn't packed. It was the last thing that wasn't.
 
 "So we know what time it is at home," she said, and tucked it under her arm.
 

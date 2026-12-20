@@ -2,25 +2,77 @@
 
 *Day 3*
 
-In the morning, the preschool's picture was pulsing brightest on the planning station, and Luke was not happy about it.
+In the morning, the house was calm for the first time since the hum began. The passenger had slept all night in the laundry basket, glowing softly, and everybody else had slept too, for once, all the way through.
 
-"Why does *their* school go next?"
+After breakfast, Paul took Luke out to the garage. The planning station needed building properly, out of the old workbench, a long extension cord and every flashlight in the house, and it was a two-person job. "I need a builder," Paul said. Luke had never walked so tall in his life.
+
+That left Maria, the twins and the Core.
+
+The Core sat on its blanket in the backyard with its hatch open, the very first piece of the dragon ship, and the twins discovered that you could climb inside it.
+
+It took them under a minute.
+
+Luna found a thick glowing cable inside the Core and unplugged it, so she could plug in the passenger's nightlight instead. The passenger was delighted. The Core went dim and sulky and hummed in a very small voice.
+
+Lyla took a panel off the side of the Core with a spoon from breakfast, to find out why it hummed. She lay on her back in the grass with her visor down, asking every wire, one at a time, "Why?"
+
+Maria plugged the cable back in. Luna climbed out of the hatch and back in through a different hole. Maria put the panel back on. Lyla went inside and took the back off the kitchen clock to find out why it ticked, and when Maria got there, the clock had a crayon in it. Every time Maria fixed one thing, two more came undone. The dragon picture over the Core spun in circles, and the Core played its one note over and over, very fast, like a doorbell somebody won't stop pressing.
+
+The passenger went back into the laundry basket and pulled a sock over its head.
+
+Maria stood in the middle of the backyard with a spoon in one hand and a cable in the other, and she made a decision.
+
+"Okay," she said. "Jobs."
+
+The twins stopped.
+
+"Lyla. Every light on the Core that's blinking wrong, you find it, and you tell me *why* it's wrong. Luna. Everything that's come loose, you put it back where it goes, and you make it stay."
+
+Their faces changed. You could actually see it happen, like a light coming on in a window.
+
+And then something happened that Maria hadn't expected. They were *fast*. Not fast at running: fast at understanding.
+
+Lyla tilted her visor a little sideways, frowned, tilted it back, and gasped. Tilted just so, it showed her the *inside* of things: every wire in the Core glowing through its shell like the veins in a leaf. Nobody had shown her that. Nobody had known. She went around the Core pointing through it at the loose ones, faster than Maria could follow.
+
+Luna aimed her goo at a loose panel, and it slid right off, slippery, the way her goo always did. She looked at it. She squeezed her gauntlet differently, harder and shorter, and this time the goo came out *sticky* and held the panel fast. She looked at her gauntlet as if it had told her a secret. Then she went around the Core gluing everything back in, while Lyla pointed.
+
+Within twenty minutes, every light was steady and the Core was humming happily. And the twins were standing in front of Maria, showing her things about *her* suit.
+
+"Mama. Your bubble can do a little one," said Lyla. "Look." She pointed at a seam on Maria's wrist that Maria had never noticed. Maria pressed it, and a bubble the size of an orange popped out and floated away over the lawn. The passenger came out of the basket to chase it.
+
+When Paul and Luke came out of the garage carrying the new planning station between them, they found the tidiest Core they had ever seen, two very proud three-year-olds, and Maria sitting on the back step holding a spoon.
+
+"What happened?" said Paul.
+
+"They're coming on missions," said Maria. "Starting today."
+
+"They're *three*."
+
+"They're three out here, too. Out here, with nothing to do, they took the Core apart with a spoon." She held up the spoon. "And then I gave them jobs, and they fixed it. Paul, they figured out things about these suits that *we* didn't know. In twenty minutes."
+
+Paul looked at the steady lights, and the Core, and the twins, who were now teaching the passenger to fetch the little bubble.
+
+"So we put them to use," he said slowly.
+
+"We put them to use."
+
+That was decided, right there on the back step. Every kid would get a job, on a mission or at home.
+
+On the planning station, the preschool's picture was pulsing brightest.
+
+"Why does *their* school go next?" said Luke.
 
 "Closest signal, bud," said Paul. "Yours is after."
 
 Luke considered this. "…Fine. But I'm climbing something."
 
-The passenger was sitting on the planning station, humming along with the Core, as if it had always lived there. It had decided that Luna was its person, and it followed her everywhere, which Luna considered only fair.
+"It's their school," Maria said. "So it's their mission, and it's their job. I'll go with them."
 
-"So who's going?" said Luke.
+"Is the planning station *my* job?" said Luke.
 
-Luna stood up on her chair. "ME."
+"It's your job," said Paul. "You built it."
 
-"Me too!" said Lyla.
-
-"It's their school," Maria said. "So it's their mission. I'll go with them."
-
-Paul and Luke got the planning station, and the passenger. Luke sat in the big chair with his arms folded for nearly a whole minute before he forgot to be grumpy and started pressing things.
+Paul and Luke took the planning station, and the passenger. Luke sat in the big chair with his arms folded, very serious, the way people sit when they have an important job.
 
 ---
 
@@ -73,6 +125,8 @@ From home, Luke leaned into the microphone. "The bins have words on them! That o
 One block wouldn't come out of the frame at all. It was jammed sideways, rattling. Luna aimed her cuff at it, and a blob of pink goo went *splut*, and the block popped free.
 
 "I did a pop!" said Luna.
+
+Then the B block kept drifting back out of its slot, so Luna squeezed her gauntlet the other way, the way she'd found that morning, and a dab of sticky pink held it tight. She didn't even look at Maria for permission. It was her job.
 
 ---
 
@@ -178,13 +232,14 @@ Late that night, three robot iguanas crept through the hedge to steal the Builde
 
 | | |
 | --- | --- |
-| **Party** | Lead **Luna** · sidekick **Lyla** · third **Maria**. At the planning station: Paul and Luke, with the passenger. |
+| **Party** | Lead **Luna** · sidekick **Lyla** · third **Maria**. At the planning station: Paul and Luke (his job: the station he helped build), with the passenger. |
+| **Why the kids come** | **The morning after the first mission's calm** (SD-133, SD-138). Paul takes Luke to the garage to build the planning station, and Maria, alone with the twins and the Core, can't keep up: a cable unplugged for the passenger's nightlight, a panel opened with a spoon, the kitchen clock taken apart. **Maria decides to put them to use.** With jobs, the girls work out things about their suits that nobody knew and fix the Core in twenty minutes. "We put them to use." From here on, every kid gets a job. |
 | **Where** | A short walk down the street (open: wave to the neighbors, scan whatever Lyla points at), then the preschool on a Saturday, with no other children. The classroom and playground are small open areas, and the block bin and the thief are the guided path. |
 | **Companion puzzle** | **The playground chase.** The robot iguana hides and never attacks. Luna's **Goo Ramp** launches Lyla, whose **Sky Scan** reveals it, and Luna's **Splat** spins it out. That's the **Slide and Spy** alley-oop, the girls' own move. Maria's **Soothe** calms the real iguana; real animals are never targets. |
 | **Learning stop** | **Space Blocks** (`a1m1_space_blocks_v1`). *Find It:* find the block with the **B**. *Work It Out* (Luke's track, from the planning station): read the bin's word to sort, such as **cat**. Help is always there, and assisted answers advance the story the same way. |
 | **Combat** | One robot iguana: Standard, 2 sparks, hides and runs. It goes **Slipped**, then any family member's tap finishes it. It tips over, drops the piece and scuttles home. |
-| **New powers** | **Goo Ramp** (Luna) and **Holo Pad** (Lyla) launches, all five finishers, the **Slide and Spy** alley-oop, the **Builder Bugs**. |
+| **New powers** | Found by the girls themselves: Lyla's **see-through visor** and Luna's **sticky goo** (SD-138). **Goo Ramp** (Luna) and **Holo Pad** (Lyla) launches, all five finishers, the **Slide and Spy** alley-oop, the **Builder Bugs**. |
 | **Install 2** | SOS note 2 (music box). The Core says its first name: "Lu… na." Star cookies. Overnight: the iguana night raid, which the Builder Bugs hold off. |
-| **Shared moment** | "Lyla! Want a ride?" The sisters' first team move: Luna's ramp sends Lyla higher than her own wings can. At home, Luke is left out and helps anyway by reading "cat" over the radio. See [family arcs](../FAMILY_ARCS.md). |
+| **Shared moment** | Maria's "Okay. Jobs.", and the twins teaching their mother a trick about her own suit. Then "Lyla! Want a ride?" The sisters' first team move: Luna's ramp sends Lyla higher than her own wings can. At home, Luke is left out and helps anyway by reading "cat" over the radio. See [family arcs](../FAMILY_ARCS.md). |
 | **Keepsake** | Luna's ramp, and Lyla in the air with the playground lit up below her. It returns in the ending's flip-book. |
 | **Script** | [Mission 1: Space Blocks](../scripts/A1-04-M1_SPACE_BLOCKS.md) |
