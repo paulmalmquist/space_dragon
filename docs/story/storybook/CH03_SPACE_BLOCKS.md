@@ -108,6 +108,16 @@ Luna put both hands on her hips. "It's *our* blocks now."
 
 "We'll borrow them back," said Maria.
 
+Luna didn't wait for the scan. She tipped the whole bin out onto the reading rug and started sorting, fast. "Ours. Ours. *Not* ours. Ours."
+
+"How can you tell?" said Maria.
+
+Luna held up a red block with tiny tooth marks on one corner. "Ours have *bites*."
+
+Lyla held up a yellow one with half a dinosaur sticker on it. "And *stickers*."
+
+Every block in that classroom had been chewed, stickered, drawn on or dropped in the fish tank at least once. The ones that were perfectly smooth and shimmering weren't theirs. In about a minute, the space blocks were in one pile and the real blocks were in another, and the scan hadn't found a single one the girls hadn't.
+
 The space blocks shimmered when you got close, and each one had a home: a slot in a glowing frame that rose up out of the bin, waiting to be filled. The slots were shapes, a star and a moon and a square and a circle, and on some of the blocks, faint and glowing, there were letters.
 
 "Luna," said Maria, "can you find the block with the **B**?"
@@ -144,25 +154,25 @@ Lyla scanned the one on the fence anyway. *Ding.* "Why… sleepy?"
 
 "He's just warming up in the sun."
 
-The robot iguana did not fight. It didn't even try. It just hid, and ran, and hid again: behind the sandbox, under the slide, between the swings, the piece glowing in its mouth like a tiny flashlight.
+The robot iguana did not fight. It didn't even try. It just ran and hid, and a playground has a hundred places to hide.
 
 "I can't see it," said Lyla.
 
-Luna looked at the tube slide on top of the climbing tower. She looked at her sister. A plan arrived all at once, the way the best plans do when you are three.
+Luna didn't need to see it. She knew where it had gone. Everything in this playground ended up in the same place sooner or later: every ball, every lost shoe, every bucket and frisbee, and once, for a whole afternoon, the class hamster. It all ended up in the secret spot, the gap behind the big twisty slide where the fence bent in and the grown-ups couldn't fit.
+
+"SECRET SPOT," said Luna.
+
+And the fastest way to the secret spot was down the twisty slide. Everybody knew that, too.
 
 "Lyla! Want a *ride*?"
 
-Lyla could fly, a little. Her light-wings drifted her along like a dandelion seed, slow and wobbly, and never very high. Not high enough to see the whole playground at once.
-
-Luna laid a pink goo ramp down the side of the climbing structure, slippery and steep, curving up at the end like a ski jump. Lyla took a running start, zoomed up it with her arms out, and shot off the top, higher and faster than her wings had ever taken her. At the top of her arc, her visor swept the whole playground, and everything hidden lit up at once: the robot iguana, tucked behind the trash can, glowing like a lantern.
-
-"FOUND YOU!" Lyla shouted on the way down.
+They went up the climbing tower together and down the twisty tube slide together, Lyla in Luna's lap, both of them shrieking the whole way. They shot out of the bottom straight into the secret spot, where the robot iguana was hiding behind a flat old ball with the glowing piece in its mouth, looking extremely surprised.
 
 The iguana bolted. Luna was ready. *Splut*, right in front of it, and it hit the pink puddle at full speed, wobbled, spun in three complete circles, and toppled over onto its back with its little robot legs waving. The glowing piece popped out of its mouth.
 
 Lyla caught it. Mostly. It bounced off her helmet first.
 
-Somewhere inside her visor, very quietly, something went *ding*. She'd kept that one: her sister's pink ramp, and the whole playground lit up underneath her.
+Somewhere inside her visor, very quietly, something went *ding*. She'd kept that one: the two of them flying out of the bottom of the twisty slide in one heap, into the secret spot.
 
 The commotion woke the real iguana on the fence, and he puffed himself up big and bobbed his head, very offended. Maria crouched near him, not too close. Something about her made the air feel slower, like a deep breath.
 
@@ -232,14 +242,16 @@ Late that night, three robot iguanas crept through the hedge to steal the Builde
 
 | | |
 | --- | --- |
+| **Act I shape** | A tutorial go-fetch at the girls' own preschool, where they know where everything is ([SD-139](../../decisions/2026-12-20-act-i-places-to-remember.md)). |
 | **Party** | Lead **Luna** · sidekick **Lyla** · third **Maria**. At the planning station: Paul and Luke (his job: the station he helped build), with the passenger. |
 | **Why the kids come** | **The morning after the first mission's calm** (SD-133, SD-138). Paul takes Luke to the garage to build the planning station, and Maria, alone with the twins and the Core, can't keep up: a cable unplugged for the passenger's nightlight, a panel opened with a spoon, the kitchen clock taken apart. **Maria decides to put them to use.** With jobs, the girls work out things about their suits that nobody knew and fix the Core in twenty minutes. "We put them to use." From here on, every kid gets a job. |
 | **Where** | A short walk down the street (open: wave to the neighbors, scan whatever Lyla points at), then the preschool on a Saturday, with no other children. The classroom and playground are small open areas, and the block bin and the thief are the guided path. |
-| **Companion puzzle** | **The playground chase.** The robot iguana hides and never attacks. Luna's **Goo Ramp** launches Lyla, whose **Sky Scan** reveals it, and Luna's **Splat** spins it out. That's the **Slide and Spy** alley-oop, the girls' own move. Maria's **Soothe** calms the real iguana; real animals are never targets. |
+| **Who knows where to look** | **The girls.** It's their classroom: the real blocks have bites and stickers, so the smooth shimmering ones are the space blocks. And everything in their playground ends up in the secret spot behind the twisty slide, so that's where the robot iguana hid. The fastest way there is down the slide, together. Maria's **Soothe** calms the real iguana on the fence; real animals are never targets. |
 | **Learning stop** | **Space Blocks** (`a1m1_space_blocks_v1`). *Find It:* find the block with the **B**. *Work It Out* (Luke's track, from the planning station): read the bin's word to sort, such as **cat**. Help is always there, and assisted answers advance the story the same way. |
-| **Combat** | One robot iguana: Standard, 2 sparks, hides and runs. It goes **Slipped**, then any family member's tap finishes it. It tips over, drops the piece and scuttles home. |
-| **New powers** | Found by the girls themselves: Lyla's **see-through visor** and Luna's **sticky goo** (SD-138). **Goo Ramp** (Luna) and **Holo Pad** (Lyla) launches, all five finishers, the **Slide and Spy** alley-oop, the **Builder Bugs**. |
+| **Obstacles** | One robot iguana that hides and never attacks. Luna's own **Splat** spins it out, and it drops the piece and scuttles home. |
+| **Teaches** | Each girl's own suit: Lyla's **Scan** and Luna's **Splat**, plus the tricks they found themselves that morning, Lyla's **see-through visor** and Luna's **sticky goo** (SD-138). The **Builder Bugs**. Alley-oops come later, in Act II ([SD-139](../../decisions/2026-12-20-act-i-places-to-remember.md)). |
 | **Install 2** | SOS note 2 (music box). The Core says its first name: "Lu… na." Star cookies. Overnight: the iguana night raid, which the Builder Bugs hold off. |
-| **Shared moment** | Maria's "Okay. Jobs.", and the twins teaching their mother a trick about her own suit. Then "Lyla! Want a ride?" The sisters' first team move: Luna's ramp sends Lyla higher than her own wings can. At home, Luke is left out and helps anyway by reading "cat" over the radio. See [family arcs](../FAMILY_ARCS.md). |
-| **Keepsake** | Luna's ramp, and Lyla in the air with the playground lit up below her. It returns in the ending's flip-book. |
+| **Shared moment** | Maria's "Okay. Jobs.", and the twins teaching their mother a trick about her own suit. Then the girls showing Mama their classroom ("Ours have *bites*"), and "Lyla! Want a ride?" down the twisty slide. At home, Luke has a job, and reads "cat" over the radio. See [family arcs](../FAMILY_ARCS.md). |
+| **Place to remember** | The preschool (SD-139): the tiny chairs, the alphabet rug, the bin of chewed and stickered blocks, the twisty slide, and the secret spot where everything ends up. |
+| **Keepsake** | The girls flying out of the bottom of the twisty slide in one heap, into the secret spot. It returns in the ending's flip-book. |
 | **Script** | [Mission 1: Space Blocks](../scripts/A1-04-M1_SPACE_BLOCKS.md) |

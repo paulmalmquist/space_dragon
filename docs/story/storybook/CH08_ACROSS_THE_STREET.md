@@ -66,19 +66,19 @@ Luna was ready. She had been ready her whole life. *Splut*: a long pink stripe o
 
 Then the gnomes came waddling in from all sides, a dozen of them, little and determined.
 
-"Lyla!" said Luna. "Slide!"
+Luna didn't even aim. She splatted the whole lawn in one long pink sweep, and the gnomes waddled onto it and went over one after another like bowling pins, and lay there on their backs, blinking.
 
-She laid a goo ramp across the lawn, and Lyla went down it like a bowling ball, arms out, shrieking. Gnomes went over in every direction and lay there on their backs, blinking.
+The alligator pulled itself out of the compost. The sprinklers on its back ticked twice and fired great arcs of water across the yard. Maria's shield caught them and threw them off in sheets. "Careful of her garden!" she called. "Watch the flowers!"
 
-The alligator pulled itself out of the compost. Its back plates shifted, and for a moment they opened.
+"The *tap*!" shouted Luke from across the street. "By the birdbath! It turns off ALL her sprinklers! We turned it on by accident about a million times!"
 
-Lyla's visor swept across it. *Ding.* The glow inside lit up with a bright ring: the piece, the last one, right where its heart would be.
+They had. Every ball the kids had ever kicked over that fence had landed somewhere in this garden, and every time they'd sneaked in to fetch it, somebody stepped on the little tap by the birdbath and the whole garden went off. Lyla flew to the cracked birdbath, found the tap without even looking, and turned it. The sprinklers on the alligator's back coughed, sputtered and dribbled to a stop.
 
-The sprinklers on the alligator's back ticked twice and fired great arcs of water across the yard. Maria's shield caught them and threw them off in sheets. "Careful of her garden!" she called. "Watch the flowers!"
+On the porch, the neighbor narrowed her eyes. "*So* that's who keeps doing that."
 
-"Mama!" said Luna. "Bounce me!"
+The alligator's back plates shifted, and for a moment they opened. Lyla's visor swept across it. *Ding.* The glow inside lit up with a bright ring: the piece, the last one, right where its heart would be.
 
-Maria dropped her shield into a bubble at Luna's feet. Luna jumped on it and went up, high over the yard, high over the alligator's armor, and curled into a ball in the air like a little pink cannonball. She came down right on the glowing ring.
+Luna walked right up to the alligator, very calmly, the way you walk up to something you aren't scared of anymore. She aimed at the glowing ring.
 
 *SPLOOSH.*
 
@@ -154,13 +154,16 @@ She looked around to see if anyone was watching. Then she ate it.
 
 | | |
 | --- | --- |
+| **Act I shape** | The last go-fetch, in the garden across the street that the kids know from a hundred lost balls ([SD-139](../../decisions/2026-12-20-act-i-places-to-remember.md)). |
 | **Party** | Lead **Luna** · sidekick **Maria** · third **Lyla**. At the planning station, which is to say the front window: Paul and Luke. |
 | **Where** | Across the street: her front walk, then her backyard (flattened roses, a cracked birdbath, a crater). It's small and personal. The fight is the guided path, and the care afterwards is the point. |
 | **Companion puzzle** | **Looking after her.** Three caring actions, all optional, in any order, and any one is enough to continue. Maria's **Healing Pulse** brings the roses back. The child's **apology** is a picture choice of *say sorry*, *give a hug* or *give her a flower*, and every choice works. Lyla's **Holo Replay** shows the first night: it just fell. |
+| **Who knows where to look** | **The kids.** Every ball they ever kicked over her fence landed in this garden, so they know it better than she thinks: the gap in the hedge, the cracked birdbath and the tap that sets off every sprinkler. "*So* that's who keeps doing that." |
 | **Learning stop** | None. The empathy beat is the chapter's real test. |
-| **Combat** | **Armored Alligator, upgraded** (boss), with a gnome command unit and sprinklers. Phase 1: Luna's Splat makes it overshoot into the compost. **Gnome minions** (Swarm, 1 spark) get bowled over by Slide and Spy. Phase 2: Lyla's Scan **Exposes** the piece while Maria's shield blocks the sprinklers. Phase 3: **Bubble Bounce → Goo Bomb** (Maria → Luna) on the core. It powers down with the saddest *boop* in the game. Hitting flowerbeds has no penalty, but Maria asks everyone to be careful. |
+| **Obstacles** | **Armored Alligator, upgraded**, with a gnome command unit and sprinkler spines. Luna's own **Splat** sends it into the compost and bowls the **gnome minions** over. The kids know her garden from fetching every ball they ever kicked over her fence: Luke, from the front window, remembers the tap by the birdbath that turns off all her sprinklers, and Lyla turns it. Lyla's **Scan** rings the piece, and Luna's own **Splat** on the ring powers it down with the saddest *boop* in the game. Hitting flowerbeds has no penalty, but Maria asks everyone to be careful. |
 | **New powers** | The Bridge piece. PROPOSED: Maria's Healing Pulse now works on growing things, an early taste of the Bloom world. |
 | **Seeds** | The Bridge remembers the neighbor, which sets up the Temptation in Act II. "I heard you're moving" carries the [house thread](../MACHINE_GOD_AND_ELEMENTAL_SUITS.md#the-house-a-foregone-conclusion). |
 | **Shared moment** | Saying sorry: Luna's apology, and Maria's for not coming over that night. Grown-ups apologize too, and grumpy can mean lonely. See [family arcs](../FAMILY_ARCS.md). |
+| **Place to remember** | The neighbor's garden (SD-139): her roses, the cracked birdbath, the tap that sets off every sprinkler, the gap in the hedge, and the fence every ball went over. |
 | **Keepsake** | The neighbor's hands and Luna's, both on the glowing Bridge. It returns in the ending's flip-book. |
 | **Script** | [A1-06b: Across the Street](../scripts/A1-06B_ACROSS_THE_STREET.md) |

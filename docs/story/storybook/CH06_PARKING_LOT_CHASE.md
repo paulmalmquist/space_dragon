@@ -60,15 +60,23 @@ The drones came next. They whined louder and louder, then dived, buzzing around 
 
 Paul's palm glowed, and he swept it through the air in a wide arc. A pulse of force went out from his gauntlet like a wave, and the drones tumbled back, buzzing indignantly.
 
-"Lyla," he said. "Want to go up?"
+But they came straight back, buzzing, thicker than before, and the iguanas were halfway to the hedge.
 
-She knew exactly what he meant. He lifted her off his shoulders, cupped his hands, and threw her straight up into the orange sky.
+Lyla pushed her visor up. She didn't need it. She knew this parking lot. They came here every Saturday, and every Saturday she was the one who picked where they parked: under the tall light pole with the blue sign, because blue was hers. And from there, everybody knew, you went past the ice machine, through the gap in the cart corral, and you came out right at the hedge.
 
-At the top of the arc, Lyla could see the whole lot at once: every car, every cart, every drone, all three iguanas, the hedge, the store. Her visor swept across all of it, and everything she looked at lit up. Every drone got a little glowing ring. Every iguana got a bigger one.
+"Daddy! The ice machine way!"
+
+"The what?"
+
+"Our *spot*! Past the ice machine! Through the carts!"
+
+Paul flew where she pointed: low past the blue pole, past the humming ice machine, and through the gap in the cart corral that he had walked through a hundred times without ever noticing it was a shortcut. They came out at the hedge just ahead of the iguanas.
+
+The iguanas skidded to a stop. The drones had lost them. Lyla dropped her visor again, and her scan swept across all three. Every iguana got a bright ring. *Ding, ding, ding.*
 
 "GOT YOU," said Lyla, to everyone.
 
-Paul caught her on the way down. The rings stayed lit. After that it was easy: a drone with a ring on it went down with one tap, dropped out of the air, buzzed sadly and flew home. One by one, the iguanas lost their grip on the wing piece, tipped over and scuttled away toward the main road, toward their street.
+After that it was easy: an iguana with a ring on it went over with one tap, and the drones, with nobody left to follow, buzzed sadly and flew home. One by one, the iguanas lost their grip on the wing piece, tipped over and scuttled away toward the main road, toward their street.
 
 They made it to the first lamppost, and the second, and the third.
 
@@ -80,21 +88,21 @@ When the last iguana dropped the wing piece, it hadn't fallen to the ground. It 
 
 Paul looked at it. He could be up on that roof in a second; his suit flew like a rocket. But the piece was jammed somewhere under the roof, and to shake it loose he'd have to come down *hard*, from high and fast, on exactly the right spot. From up there, every spot looked the same.
 
-Lyla tugged on his arm. "Daddy," she said. "I launch you."
+Lyla tugged on his arm. "Daddy. I know where."
 
-Paul looked down at her. She came up to approximately his knee.
+"Where?"
 
-"…You're going to *what*?"
+"The *hole*."
 
-Lyla held out her gauntlet. A disc of light unfolded on the ground at his feet, shimmering, springy, like a trampoline made of stars, and in the air above the cart-return roof, exactly where he needed to land, a glowing target appeared.
+Every time they brought the cart back on a rainy day, there was one spot in the cart-return roof that dripped, right in the middle. Every time, Lyla stood under it with her mouth open to catch the drops, and every time, somebody said, *Lyla, come out of the drip.* She knew exactly where that hole was.
 
-"Stand on it," she said.
+"Hold on," said Paul.
 
-Paul stood on it.
+He flew straight up, higher than the light poles, with Lyla on his shoulders and her hands on his helmet like steering handles.
 
-"How did you—" he began, and then he was flying.
+"Left," said Lyla. "Left. LEFT. Back. *THERE*."
 
-He went up in a perfect arc, higher than he'd have dared on his own, and he came down exactly where his three-year-old had aimed him, on Lyla's target, with a *BOOM* that rattled every cart in the corral. The wing piece shook loose, slid off the roof, and drifted down into Lyla's waiting arms.
+Paul cut his thrusters and dropped, hard and fast, exactly where his three-year-old had steered him, onto the spot right over the drip, with a *BOOM* that rattled every cart in the corral. The wing piece shook loose, slid off the roof, and drifted down. Paul caught it and handed it up to her.
 
 She held it up. She didn't say anything. She just went *ding*, very proudly, all by herself, without the visor.
 
@@ -156,14 +164,16 @@ There was one signal left on the map. Paul looked at it for a long time.
 
 | | |
 | --- | --- |
+| **Act I shape** | A tutorial go-fetch in the parking lot Lyla knows by heart ([SD-139](../../decisions/2026-12-20-act-i-places-to-remember.md)). |
 | **Party** | Lead **Lyla** · sidekick **Paul**. No third this time; it's a dad-and-daughter chapter. At the planning station: Maria, Luke and Luna, with the passenger. |
 | **Where** | A fictional big-box store with no real name, logo or bullseye, seen almost entirely from its huge parking lot at golden hour. The lot is the biggest open area so far. The chase runs in three short legs, each ending at a lamppost. |
-| **Companion puzzle** | **Who has the wing?** Lyla rides on Paul's shoulders, spotting which iguana is carrying the piece while Paul flies low. Then **Tiny Launch** (Lyla → Paul): her **Holo Pad** aims him: it flings him high and brings him down exactly on her marker on the cart-return roof, the one spot he can't see, where his slam shakes the piece loose. |
+| **Who knows where to look** | **Lyla.** It's her parking lot: she picks "our spot" under the blue light pole every Saturday, she knows the ice-machine shortcut through the cart corral to the hedge, and she knows the drip in the middle of the cart-return roof. She steers Dad from his shoulders. |
 | **Learning stop** | None, on purpose. It's a pure-action mission, and the learning rules say not every adventure gets a question. |
-| **Combat** | **Mosquito Drones** (debut): a swarm, 1 spark each, that whine louder before diving and fuzz Lyla's scans. Paul's palm-blast pushes them back, and **Power Toss → Sky Scan** (Paul throws Lyla, and she Exposes everything) marks every target for one-tap finishes. Plus three robot iguanas that keep passing the piece. They power down, buzz sadly and go home. |
-| **New powers** | The **Tiny Launch** alley-oop. Lyla's Scan learns to see *inside* things (PROPOSED). Luke's **Spider Pounce** and more oop spots open around town. |
+| **Obstacles** | Three robot iguanas passing the wing piece between them, and a drone swarm that fuzzes Lyla's visor. Paul's own repulsor wave pushes the drones back, and Lyla's own **Scan** rings the iguanas, which a tap sends home. Nobody needs a launch. |
+| **Teaches** | Lyla's **Scan**, Paul's flight and repulsor wave, and steering from Dad's shoulders. The wings. Alley-oops come later, in Act II ([SD-139](../../decisions/2026-12-20-act-i-places-to-remember.md)). |
 | **Install 5** | SOS note 5 (cello). The Core says "Help… far… come." The wings flex over the street ("Please tell me that is a decoration"). A three-tier cake. Next dusk: the drone fly-over, chased off by the Builder Bugs. |
 | **Clue** | The Core's symbol glowing inside the neighbor's robot. It sets up [Across the Street](../scripts/A1-06B_ACROSS_THE_STREET.md). |
-| **Shared moment** | Lyla on Dad's shoulders, then "Daddy, I launch you." The moment a parent learns the smallest one can lift them, and trusts her aim, because she can see what he can't. See [family arcs](../FAMILY_ARCS.md). |
+| **Shared moment** | Lyla on Dad's shoulders, steering him by the helmet: "Left. LEFT. *THERE*." The moment a parent learns the smallest one knows the way, and trusts her. See [family arcs](../FAMILY_ARCS.md). |
+| **Place to remember** | The big-box parking lot at the golden hour (SD-139): "our spot" under the blue pole, the humming ice machine, the shortcut through the cart corral, and the drip in the cart-return roof. |
 | **Keepsake** | Dad in the air over the parking lot. It's the one she keeps without the visor. It returns in the ending's flip-book. |
 | **Script** | [Mission 5: Parking Lot Chase](../scripts/A1-04-M5_PARKING_LOT_CHASE.md) |

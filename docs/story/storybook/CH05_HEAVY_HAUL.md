@@ -18,6 +18,16 @@ It was a long way, so they flew it low, following the canal. Paul's thrusters we
 
 Inside, the store was a canyon. The shelves went up and up, stacked with pallets nearly to the ceiling: towers of paper towels, mountains of dog food, a whole cliff of canned peaches. The signal led all the way to the back.
 
+Paul stopped at the end of the first aisle and looked left, and then right, and then left again.
+
+"Daddy," said Luna kindly, taking his hand, "you never know where anything is in here."
+
+It was true. The kids did. They knew this store the way they knew the house: the free samples by the freezers (Luke kept count), the tires that smelled funny, and the giant teddy bear by the televisions that you were allowed to hug exactly once per visit.
+
+"The back is past the bear," said Luke.
+
+They went past the bear. Luna hugged it.
+
 There, wedged high between two pallet racks, humming, was a pod.
 
 It was much bigger than the Core: round and heavy, stuck at a crooked angle two stories up as if it had fallen through the roof and caught itself. Underneath it, on the floor, someone had placed a single orange traffic cone.
@@ -36,23 +46,25 @@ Paul's repulsors could hold it. He raised his palms, two beams of red light reac
 
 He set it back on its shelf, very gently. "I need to *walk* it down," he said. "Which means I need something to walk on."
 
-"Ramp," said Paul, looking at the empty pallets stacked by the wall. "We build a ramp."
+"The rolling stairs!" said Luke.
 
-His beams could lift a pallet easily. He could not slide one across the floor into place without knocking over a display of beach chairs, which he did, once, with a crash that echoed down three aisles.
+"The what?"
 
-"Luna," he said, "can you make the floor slippery?"
+"The big stairs on wheels! By the tires! The man climbs them to get the boxes down. We see him *every time*."
 
-Luna had never been asked a better question. A long pink stripe of goo went *spluuut* across the concrete, and when Paul set a pallet down on it and gave it a nudge, it glided across the floor like a hockey puck and stopped exactly where he wanted. Then another. Then another, stacked on top.
+"He waves," said Luna.
 
-The high pallet at the end, the one they needed for the top step, was wedged on a shelf too far back to reach. Luke clipped his tether to it, braced his feet and pulled. It slid out, tipped and landed with a *thunk* right on top of the stack.
+Paul had been coming to this store for years and had never once noticed a man on rolling stairs. But the kids were already gone, flying low down the aisle toward the tires, and a minute later they came back, very slowly, wheeling a tall rolling staircase between them. Luke steered. Luna mostly pushed it into a display of beach chairs, with a crash that echoed down three aisles.
 
-"I did that," said Luke.
+They parked it under the pod.
 
-"You did," said Paul, and walked up the ramp they'd built, raised his palms, and brought the pod down on his red beams, one careful step at a time, his boots on the pallets the whole way.
+"I found them," said Luke.
+
+"You did," said Paul, and climbed the rolling stairs, raised his palms, and brought the pod down on his red beams, one careful step at a time, his boots on the stairs the whole way.
 
 ---
 
-It opened with a sigh when it touched the floor. Inside was a ring of empty sockets, and scattered all around it on the pallet were power cells: chunky glowing cylinders, warm in your hand like fresh bread.
+It opened with a sigh when it touched the floor. Inside was a ring of empty sockets, and scattered all around it on the floor were power cells: chunky glowing cylinders, warm in your hand like fresh bread.
 
 Each socket ring had something glowing above it.
 
@@ -60,7 +72,7 @@ Each socket ring had something glowing above it.
 
 Luna found the **2**. Then she found the other **2**, because there were two of them. She held them both up like trophies. "TWO! *Two* twos!"
 
-When the first ring was full, the next one lit up. Three cells were already sitting in it, glowing. Then two more rolled off the pallet and wobbled to a stop beside them.
+When the first ring was full, the next one lit up. Three cells were already sitting in it, glowing. Then two more rolled out of the pod and wobbled to a stop beside them.
 
 "Luke," said Paul. "Three in the ring, two more just rolled in. How many is that?"
 
@@ -86,21 +98,15 @@ The Mow-Bot revved one more time and charged in a perfectly straight line, which
 
 "Again," said Luna, delighted.
 
-The iguanas went for the module. Paul cupped his hands. "Luke! Up you go!"
+The iguanas went for the module. Luke didn't wait to be told. Lines shot out of his iron legs, *thwip, thwip*, and both iguanas were pinned to the floor before they knew they'd been seen.
 
-He threw. Luke rode his own tether up out of his father's throw, flipped at the top of the arc, and came down like a spider dropping from a web, lines shooting out of his extra arms. Both iguanas were pinned to the floor before they knew they'd been seen.
+"Got 'em," said Luke.
 
-"*Rocket Toss*," Luke announced, which was what he decided it was called, right then.
-
-The Mow-Bot had turned itself back around. It revved again, angrier.
-
-Paul looked at Luna. Luna looked at Paul. She held up her arms.
-
-He threw her. Luna curled into a ball in the air, a little pink cannonball, and came down in front of the Mow-Bot in a goo splash so huge it covered half the aisle. The Mow-Bot, the iguanas and a display of patio umbrellas all slid together into one slow, spinning, harmless pile.
+The Mow-Bot had turned itself back around. It revved again, angrier, and came straight down the aisle.
 
 Paul's gauntlet glowed. He'd never felt it do that before. He walked up to the Mow-Bot, wound back and gave its front bumper one solid rocket-assisted *bonk*.
 
-Stars circled the Mow-Bot's headlights. It sputtered. It stalled. Its grass catcher popped off its back and rolled away down aisle twelve. The iguanas tipped over, dropped what they were holding and scuttled for the exit.
+Stars circled the Mow-Bot's headlights. It sputtered. It stalled. Its grass catcher popped off its back and rolled away down aisle twelve. Luke let the iguanas go, and they tipped over, dropped what they were holding and scuttled for the exit.
 
 The store manager, who had watched all of this without moving, nodded once. "Cleanup on aisle twelve," he said into his radio, very calmly.
 
@@ -136,14 +142,16 @@ In the morning, the neighbor across the street was in their backyard with a tape
 
 | | |
 | --- | --- |
+| **Act I shape** | A tutorial go-fetch at the big store, where the kids know the way better than Dad ([SD-139](../../decisions/2026-12-20-act-i-places-to-remember.md)). |
 | **Party** | Lead **Paul** · sidekick **Luna** · third **Luke**. At the planning station: Maria and Lyla. |
 | **Where** | The low flight out along the canal (open: puddle skims), then a fictional warehouse store with no real name or logo, plus generic shoppers. The aisles are an open area to poke around; the humming pod at the back is the guided path. |
-| **Companion puzzle** | **Build the Ramp.** Paul's **Repulsor Grip** can hold the pod, but only steady with his boots planted, so he has to walk it down. His beams lift pallets, Luna's goo makes the floor slippery so they glide into place, and Luke tethers the top pallet down off a shelf. No single suit can do it alone. |
+| **Who knows where to look** | **Luke and Luna.** "Daddy, you never know where anything is in here." The kids know the way to the back (past the bear) and where the store keeps its rolling stairs (by the tires, with the man who waves). Paul's **Repulsor Grip** only holds the pod steady with his boots planted, so he walks it down the stairs the kids found. |
 | **Learning stop** | **Power Cells** (`a1m3_power_cells_v1`). *Find It:* match the cell to the socket's numeral. *Work It Out:* "Three in the ring, two more roll in. How many?" |
-| **Combat** | **Mow-Bot** (debut): Standard, 2 sparks; it revs before charging in a straight line. Plus two robot iguanas. Luna's Splat makes the Mow-Bot **Slipped** and it spins out. **Rocket Toss** (Paul → Luke) pins the iguanas. **Pink Cannonball** (Paul → Luna) slips the whole aisle, and **Dragon Punch** stuns. The Mow-Bot stalls and its grass catcher pops off. Paul's blade stays sheathed; it's a lawnmower. |
+| **Obstacles** | **Mow-Bot** (debut): it revs before charging in a straight line. Luna's own **Splat** spins it out. Two robot iguanas go for the module, and Luke's own **Tether** pins them. Paul's **Dragon Punch** stalls the Mow-Bot. Each is one person's own move. Paul's blade stays sheathed; it's a lawnmower. |
 | **Then** | **The Cart Race Home:** a gentle race through the lot and the neighborhood, with shortcuts and no way to lose. |
-| **New powers** | **Power Toss** (Paul's launch), the **Rocket Toss** and **Pink Cannonball** alley-oops, **Dragon Punch**. The Core now glows at night. |
+| **Teaches** | Paul's **Dragon Punch** and **Repulsor Grip**, Luna's **Splat**, Luke's **Tether**, and the cart race. The Core now glows at night. Alley-oops come later, in Act II ([SD-139](../../decisions/2026-12-20-act-i-places-to-remember.md)). |
 | **Install 4** | SOS note 4 (marimba). The Core says "Home," looking at the house and then the sky. A lopsided cake. Next morning: the neighbor's notice. |
-| **Shared moment** | Building the ramp together ("I did that." "You did."), then riding the cart home while Dad pushes. The ordinary magic of a big-store trip with Dad. See [family arcs](../FAMILY_ARCS.md). |
+| **Shared moment** | "Daddy, you never know where anything is in here." The kids leading Dad through the store, the rolling stairs ("I found them." "You did."), then riding the cart home while Dad pushes. The ordinary magic of a big-store trip with Dad. See [family arcs](../FAMILY_ARCS.md). |
+| **Place to remember** | The warehouse store (SD-139): the giant teddy bear you hug once per visit, the samples by the freezers, the tires that smell funny, the man on the rolling stairs who waves, and the long way home behind the canal. |
 | **Keepsake** | Dad pushing, Luke steering, and Luna riding on top like a queen. It returns in the ending's flip-book. |
 | **Script** | [Mission 3: Heavy Haul](../scripts/A1-04-M3_HEAVY_HAUL.md) |

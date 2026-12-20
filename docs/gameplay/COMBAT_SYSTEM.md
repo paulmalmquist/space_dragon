@@ -1,5 +1,7 @@
 # Combat System — on foot and in the dragon
 
+**Revised December 20, 2026 (SD-139, PROPOSED for combat):** Act I is a tutorial go-fetch. Its obstacles are light and beaten by one person's own move, and **alley-oop unlocks move to Act II**; the first is Paul tossing Lyla on the Market Moon. Alley-oops themselves (owner direction, October 29) and the Luke's Arena build are unchanged; this is story order, not implementation order. See the [decision](../decisions/2026-12-20-act-i-places-to-remember.md).
+
 **Revised December 19, 2026 (SD-127, PROPOSED for combat):** every suit flies. Alley-oops stay. A launch flings a flying partner faster and harder than any suit flies on its own. Flight in the on-foot builds (Luke's Playground, Luke's Arena) is OPEN and unscheduled. See the [decision](../decisions/2026-12-19-audio-overview-adjustments.md).
 
 **Date:** October 28, 2026; party constraints updated October 30, 2026.

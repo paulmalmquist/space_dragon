@@ -49,25 +49,36 @@ After Act I, the chapters follow the [campaign](../CAMPAIGN_STRUCTURE.md): The C
 
 **Open areas, one road through them.** It isn't a true open world. Each chapter has an open area to wander, such as the street, the school grounds or a store, with optional things to find: neighbors to wave at, things for Lyla to scan, shortcuts home. Through it runs one guided path: the signal on the planning station, the trail of light, the thing that ran away. The story happens in the same order every time.
 
+**Act I is a tour of the places to remember** (SD-139). Finding the dragon's pieces is the tutorial, go-fetch part of the game. Each piece lands in one of the family's usual places, and whoever the place belongs to knows where to look:
+- **Luna** knows her hiding spot in the grocery's bread aisle;
+- **the girls** know their own preschool blocks ("ours have *bites*") and the playground's secret spot;
+- **Luke** knows his school's skylight with the bucket under it;
+- **the kids** know the warehouse store better than Dad;
+- **Lyla** knows "our spot" in the parking lot;
+- **Dad** knows his work;
+- **everyone** knows the neighbor's garden from a hundred lost balls.
+
+No suit team-ups are needed to find anything, and each chapter teaches one or two of everyone's own moves. Each Act I chapter's Play it box has a **place to remember**: the place itself, as the family knows it, kept in Lyla's archive for the house they're leaving. Alley-oops start in Act II ([decision](../../decisions/2026-12-20-act-i-places-to-remember.md)).
+
 **Home is the hub.** The house, the backyard and the Core are where every chapter starts and ends. Each new piece the family brings home changes something there for good: the Builder Bugs, the star map, the Core glowing at night, the passenger, the wings.
 
 **Everyone flies, from the first night** (SD-127). Each suit flies its own way: Paul's rocket-fast thrusters (Iron Man mixed with Darth Vader, SD-135), Maria's floating bubble, Luke's swinging on tether lines and iron spider legs (SD-136), Luna's bouncy bursts and Lyla's drifting light-wings. The dragon is still the only way between worlds. A launch flings someone faster and harder than they can fly alone.
 
-**Powers grow as they go.** On Earth, the suits are machines, and every module the family brings home adds a new move: a launch, an alley-oop or a new trick. From the first planet on, each freed world adds an element (Tide, Bloom, Gale, Ember, Starlight), and the secret act adds Hearth ([powers by world](../MACHINE_GOD_AND_ELEMENTAL_SUITS.md#which-world-teaches-what)).
+**Powers grow as they go.** On Earth, the suits are machines, and each chapter teaches somebody's own moves, one or two at a time. The kids find tricks of their own too. Alley-oops, where one family member launches another, start on the Market Moon. From the first planet on, each freed world adds an element (Tide, Bloom, Gale, Ember, Starlight), and the secret act adds Hearth ([powers by world](../MACHINE_GOD_AND_ELEMENTAL_SUITS.md#which-world-teaches-what)).
 
 | After chapter | New powers |
 | --- | --- |
 | 1 | All five suits, their starting moves, and **flight** |
-| 2 | Bubble Bounce, Bubble Rocket; the passenger; **the suits translate** |
-| 3 | Goo Ramp and Holo Pad launches, all five finishers, Slide and Spy, Builder Bugs |
-| 4 | Tether Sling, Sling Shield |
-| 5 | Power Toss, Rocket Toss, Pink Cannonball, Dragon Punch |
-| 6 | Tiny Launch, Lyla's inside-scan, Spider Pounce |
-| 7 | The engine; the **Three Together** chain for any party of three (PROPOSED) |
+| 2 | Maria's Soothe and Healing Pulse; the passenger; **the suits translate** |
+| 3 | Lyla's Scan and Luna's Splat; tricks the girls find themselves (see-through visor, sticky goo); the Builder Bugs |
+| 4 | Luke's Tether; Maria's Family Shield; the star map |
+| 5 | Paul's Dragon Punch and Repulsor Grip; the cart race |
+| 6 | Lyla's inside-scan; Paul's repulsor wave; the wings |
+| 7 | The engine; the buggy; the countdown |
 | 8 | The Bridge; Maria's Healing Pulse grows plants (PROPOSED) |
 | 9 | The dragon wakes: flight (Cadet, Pilot or Ace), Breath, Boost, Seeker Sparks, flares, Dragon Roar |
 | 10 | Sound paints color, and restored zones stay restored; lane books |
-| 11 | Tricks the girls find themselves: Lyla's see-through visor and Luna's sticky goo; Roar Sonar for the dragon; the **Ask** prompt; **do it yourself** beats a Tidy-bot |
+| 11 | **The first alley-oop** (Paul tosses Lyla for a scan from the sky); Roar Sonar for the dragon; the **Ask** prompt; **do it yourself** beats a Tidy-bot |
 | 12 | **Maria's wand** and her first charm, *Evigila*, which wakes one held person at a time (SD-137) |
 | 13–15 (planned) | Lyla's Ripples, Luke's Water Rope, then **Tide** in all five suits ([world plan](../worlds/P1_MARKET_MOON.md#powers-on-this-world)) |
 
@@ -118,14 +129,14 @@ These changes are PROPOSED until the owner reviews the chapters:
 - **The Passenger comes first** (SD-129, owner, December 19). The weakest signal goes first because it's tired. The scared animal it carried hears the SOS, senses that it speaks in song, and sings it back, and the family understands the call for the first time, with the threatened worlds by name. From then on the suits translate. The rule "one grown-up goes, one stays" is made that morning.
 - **Everyone flies** (SD-127). The lessons that relied on not being able to get up have changed:
   - **Rooftop Stars:** Luke no longer pulls Maria up the wall. He flies ahead, faster than her, and turns around at the edge of the roof to wait: "Mama! I *waited* for you!"
-  - **Heavy Haul:** Paul can fly, but not while carrying the pod, so the ramp is still needed.
-  - **Parking Lot Chase:** Paul's heavy suit flies slowly; Lyla's launch flings him faster, and he trusts her aim.
+  - **Heavy Haul:** Paul's beams only hold the pod steady with his boots planted, so he walks it down the rolling stairs the kids know about.
+  - **Parking Lot Chase:** Paul flies like a rocket, but only Lyla knows where the drip is in the cart-return roof, so she steers him from his shoulders.
   - **Countdown:** nobody flies at a rocket test site, so Luke still climbs.
 - **No stowaway** (SD-128). The neighbor stays on Earth to keep an eye on things. Her later role belongs to Ferro, a traveling acolyte who joins on the Market Moon.
 - **The end of Act I is rebalanced too:**
   - **Chapter 7:** Countdown is Luke's, with Paul. The family now shelters in the test site's bunker instead of under Maria's dome, and Lyla reads the gauges from home.
-  - **Chapter 8:** Across the Street is Luna's, with Maria and Lyla. Maria makes the apology the script gave Paul, and **Bubble Bounce → Goo Bomb** replaces Bubble Rocket.
-  - **The five-person chain** is replaced by a proposed **Three Together** chain for any party of three.
+  - **Chapter 8:** Across the Street is Luna's, with Maria and Lyla. Maria makes the apology the script gave Paul. The kids know the garden from a hundred lost balls, and Luna finishes the alligator with her own Splat (SD-139).
+  - **The five-person chain** is replaced by a proposed **Three Together** chain for any party of three, which now waits until Act II (SD-139).
 - **Who's featured is rebalanced for even turns:**
   - Mission 2 adds Maria and Lyla to Luke's climb.
   - Mission 3 adds Luna and Luke to Paul's mission.

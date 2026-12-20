@@ -92,9 +92,21 @@ It shot out of the pod and down the cereal aisle so fast it left a little trail 
 
 "Luna, wait." Maria caught her hand, gently. "It's scared. We don't chase scared things. We find them softly."
 
-So they did. They went down the aisles slowly and quietly, the way you walk when a baby has just fallen asleep. Luke floated up to the top of the shelves, very carefully, to look from up high. Luna checked under every display, because that is where she would have hidden. Maria just walked, and something about her made the store feel calmer, the hum of the freezers slower, the lights a little softer.
+Luna stopped. She thought about it, very hard, the way she thought about where her shoes were.
 
-They found it in the bread aisle, tucked between two loaves of sourdough, shaking.
+"I know where it went."
+
+"Where?"
+
+"Where *I* hide."
+
+Every time the family came to this store, at some point Luna disappeared, and every time they found her in the same place: in the bread aisle, under the bottom shelf, curled up between the sourdough and the rye, where it smelled like toast and nobody could see you. It was the best hiding spot in the whole store. Everybody knew that. Well, Luna knew that.
+
+So they went straight there, slowly and quietly, the way you walk when a baby has just fallen asleep. Maria walked in front, and something about her made the store feel calmer, the hum of the freezers slower, the lights a little softer.
+
+It was there, tucked between two loaves of sourdough in Luna's spot, shaking.
+
+"Told you," whispered Luna.
 
 Maria knelt down and held out her hands, and waited. She didn't reach. She waited. After a long time, the creature crept out and climbed into her hands, and its glow flickered against her palms, weak, like a candle in a draft.
 
@@ -120,23 +132,7 @@ It did.
 
 ---
 
-The trouble was waiting at the front door.
-
-Somebody had lined the entrance with plastic lawn flamingos, a whole row of them, pink and silly, standing in front of the automatic doors as if they'd always been there. There were twelve of them. One of them was ticking.
-
-"Which one is it?" said Luke.
-
-"I don't know," said Maria. "Lyla would know." Lyla was at home.
-
-Luna didn't know which one was ticking either, and she didn't care. She aimed at the whole row. *Spluuuuut.* One long pink stripe of goo went down the line, and eleven plastic flamingos tipped over and lay there, being plastic. The twelfth one slid, spun out, wobbled, and popped up on a spring with a loud *BOING*, revealing a small robot underneath, blinking in surprise.
-
-Before it could do anything, a hose display by the door unfolded itself into a sprinkler on a turret, ticked twice, *tik-tik*, and sprayed a huge arc of water at them.
-
-Maria's shield went up in a purple dome, and the water hit it and slid off. "Luke! Can you turn that thing around?"
-
-Luke hooked his tether onto the turret and pulled. It swung around, still spraying, and blasted the flamingo robot instead, which squeaked, short-circuited and fizzled into a sad little dribble. The turret, pointed at the parking lot, dribbled too, and gave up.
-
-Nobody knew who owned twelve robot flamingos. It seemed like the kind of thing they'd find out.
+On the way out, they found that somebody had lined the entrance with plastic lawn flamingos: a whole row of them, pink and silly, standing in front of the automatic doors as if they'd always been there. One of them seemed to turn its head as they passed. Nobody knew who owned twelve plastic flamingos. It seemed like the kind of thing they'd find out.
 
 ---
 
@@ -148,23 +144,27 @@ It picked up speed. It rolled past the cart corral and the flower stand and head
 
 "Mama!" said Luke.
 
-Luke was the quickest in the family over a short distance, all swings and darts. But there was nothing out here to swing from, the cart was already gone, and the road was right there.
+"I know where it's going!" said Luke. "Carts *always* roll down to the big drain by the corner. Every time. I've watched them a *hundred* times."
 
-Maria's shield shrank down into a bubble at her feet, round and springy. She looked at Luke. Every part of her that had said *everybody stay together* on the first night wanted to say it again.
+He had. Every time they came to this store, Luke stood at the window by the registers and watched the loose carts roll down the lot, and every single one of them ended up in the same place, nose-first against the big drain by the road.
 
-"Trust me?" she said instead.
+He looked at his mother. He was already lifting off the ground.
 
-Luke jumped on it. The bubble flung him forward faster than he had ever flown, faster than anything had ever thrown him, a blur of plates and extra arms, around the corner of the building and out of sight.
+Every part of Maria that had said *everybody stay together* on the first night wanted to say it again.
+
+"Go," she said instead.
+
+Luke went, swinging from lamppost to lamppost on his glowing line, a blur of plates and iron legs, around the corner of the building and out of sight.
 
 Then it was just Maria and Luna and the parking lot and the sound of a cart rattling somewhere she couldn't see.
 
 It was the longest three seconds of Maria's life.
 
-"*GOT IT!*" Luke's voice crackled in her helmet. "Mama, I got it! I tied it to a lamppost!"
+"*GOT IT!*" Luke's voice crackled in her helmet. "Mama, I got it! It was going to the drain! I tied it to a lamppost!"
 
 When Maria and Luna came around the corner, he was sitting on top of the pod in the cart, swinging his legs, grinning, with a glowing line looped around a lamppost and the cart stopped dead.
 
-"You threw me out of *sight*," said Luke, delighted.
+"You let me go out of *sight*," said Luke, delighted.
 
 "I did," said Maria.
 
@@ -229,15 +229,17 @@ In the dark, from the other bed, came a very small *ding*.
 | | |
 | --- | --- |
 | **Party** | Lead **Maria** · sidekick **Luke** · third **Luna**. At the planning station: Paul and Lyla. |
+| **Act I shape** | A tutorial go-fetch in one of the family's usual places, where somebody knows where to look ([SD-139](../../decisions/2026-12-20-act-i-places-to-remember.md)). |
 | **Where** | A low flight over the rooftops (stay together), then a fictional neighborhood grocery with no real name or branding, bright, with picture signs and generic shoppers. The aisles are an open area for the hide-and-seek, and the pod in the bananas is the guided path. |
 | **Why first** | The weakest signal goes first, because it's tired. It's a caring choice, and it's how the family meets the passenger before anything else. |
-| **Companion puzzle** | **Find it softly.** A no-fail hide-and-seek for the frightened passenger. Moving slowly keeps it calm. Luke checks from up high, Luna checks underneath, and Maria's **Soothe** and **Healing Pulse** bring it in. |
+| **Who knows where to look** | **Luna**, because the passenger hid in *her* hiding spot: the bread aisle, under the bottom shelf, between the sourdough and the rye. **Luke**, because he has watched a hundred runaway carts roll to the same drain. The rest is gentle: walk slowly so the passenger stays calm, and Maria's **Soothe** and **Healing Pulse** bring it in. |
 | **Learning stop** | **Produce Sort** (`a1m4_produce_sort_v1`). *Find It:* put the apple lights in the crate with the **A**. *Work It Out:* "Five apples, it ate two. How many are left?" |
-| **Combat** | **Flamingo Decoys** (debut): Trick, 1 spark, and they do nothing until you get near. Without Lyla, Luna's Splat down the whole row topples the fakes, and the real one spins out. Then a **Sprinkler Turret**: Standard, 2 sparks, ticks before spraying. Maria's **Family Shield** blocks it, and Luke **Tethers** it around to spray the robot instead. Both fizzle out. Who owns the flamingos is a question for later. |
-| **Then** | **The Runaway Cart:** Maria's new **Bubble Bounce** flings Luke faster than any suit can fly, out of her sight, and his tether ties the cart to a lamppost. Luna's Splat in front of the cart works too. |
-| **New powers** | **Bubble Bounce** (Maria's launch) and the **Bubble Rocket** alley-oop (Maria → Paul, ready for later). **The passenger joins the family.** The suits can now understand the call, and from here on they translate (SD-129). |
+| **Obstacles** | None to fight. The row of plastic lawn flamingos at the door is a mystery for later. |
+| **Then** | **The Runaway Cart:** a short, gentle chase. Luke knows where it's going, and he flies there out of Maria's sight. |
+| **Teaches** | Flying together in daylight, talking to people, finding something by knowing the place, and Maria's own **Soothe** and **Healing Pulse**. **The passenger joins the family.** The suits can now understand the call, and from here on they translate (SD-129). |
 | **Install 1** | SOS note 1 (plucked strings). **The passenger sings the message back, and the family hears the SOS clearly for the first time:** the threatened worlds, by name. The Core's first word: "Help." Cupcakes with candy wings. |
 | **Hidden clues** | The self-checkout's "*Let me do that for you*," and Luna's answer, "I do it MYSELF," which set up [the machine god's helpers](../MACHINE_GOD_AND_ELEMENTAL_SUITS.md#what-he-wants). And **one more name after Viera**, too faint to hear, that the passenger won't sing. Only Lyla notices. It's Earth ([the twist](../MACHINE_GOD_AND_ELEMENTAL_SUITS.md#the-twist-earth-was-on-the-list)). |
-| **Shared moment** | Finding the frightened creature softly; Maria's "Trust me?" as she throws her son out of sight, and the longest three seconds of her life; the sleepover. Caring for something smaller than you, and letting go for the first time. See [family arcs](../FAMILY_ARCS.md). |
+| **Shared moment** | Finding the frightened creature softly, in Luna's own hiding spot; Maria saying "Go," and the longest three seconds of her life; the sleepover. Caring for something smaller than you, and letting go for the first time. See [family arcs](../FAMILY_ARCS.md). |
+| **Place to remember** | The little grocery (SD-139): the hand-painted signs, the free samples, the bell the cashiers ring when they feel like it, Luna's hiding spot in the bread aisle, and Luke's window over the cart lot. |
 | **Keepsake** | The passenger asleep in the laundry basket: "It's a sleepover." It returns in the ending's flip-book. |
 | **Script** | [Mission 4: The Passenger](../scripts/A1-04-M4_THE_PASSENGER.md), now played first. The script's mission number is unchanged. |

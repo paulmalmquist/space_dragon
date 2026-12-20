@@ -121,6 +121,28 @@ Receipt: **SD-100** · CONFIRMED musical direction. The [decision](../docs/decis
 
 ## Captured and connected
 
+### December 20, 2026 — Act I: knowing where to look, in the places to remember (SD-139)
+
+Source: owner, Space Dragon chat, 10:02 a.m.
+
+> The finding of the stuff in the beginning should not be as involved for collaboration either. We should be using the kids knowing where to look rather than suit powers collaborating. This is more of a tuturial go fetch part of the game. This is a canvassing of usual places we’d want to remember
+
+**SD-139 · CONFIRMED direction; mission shape and chapter beats PROPOSED · in-progress.** [Decision](../docs/decisions/2026-12-20-act-i-places-to-remember.md).
+
+Chapters 2–8 now find each piece by somebody knowing the place:
+
+- Luna's hiding spot in the bread aisle;
+- the preschool's chewed blocks and secret spot;
+- Luke's skylight with the bucket under it;
+- the kids knowing the warehouse store better than Dad;
+- Lyla's "our spot" and the drip in the cart roof;
+- Dad's work;
+- the neighbor's garden, from a hundred lost balls.
+
+Suit team-ups are gone from Act I, and alley-oops start in Act II. Each chapter has a *place to remember*.
+
+Routed into the storybook, family arcs, ledger, order of operations, status, and banners on Act I and combat. Next: owner reactions.
+
 ### December 20, 2026 — Dad's armor, Luke's suit, Maria's magic, and putting the kids to use (SD-135 to SD-138)
 
 Source: owner, Space Dragon chat, 9:49 a.m.

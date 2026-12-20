@@ -18,11 +18,25 @@ It was Luke's mission. He'd said so at breakfast, and at lunch, and several time
 
 Lyla tipped her visor at the gym. *Ding.* "It's up there," she reported. "Up up up."
 
+Luke didn't go straight up, though. First he walked his mother across the grounds, because it was his school and there were things she had to see.
+
+"That's my classroom," he said, pointing at the third window from the end, the one with paper snowflakes taped in it. "I sit by the snowflake that has a hole in it. That's the lunch tables. I sit at the end, by the tree. That's the fence."
+
+"What's the fence?"
+
+"Where I wait for you," said Luke. "At pickup."
+
+Maria looked at the fence for a moment. She knew that fence. She had stood on the other side of it every afternoon since September.
+
+"Okay," said Luke, businesslike. "Now up."
+
 ---
 
 The light from the roof had spilled all over the school grounds. Little flags of it were planted everywhere, glowing and fluttering in a breeze that wasn't blowing: by the bike rack, along the fitness course, in the garden beds, at the bottom of the flagpole. Each flag had something on it.
 
-"It's a trail," said Maria. "If we follow them in the right order, I bet they light the safe way up."
+"It's a trail," said Maria. "If we follow them in the right order, I bet they light the safe way up. But which order?"
+
+"It's the *fitness course*," said Luke, as if that were obvious. "We do it every Friday. Bars, then the balance beam, then the tires, then the wall. You always do it in that order, or Coach blows the whistle."
 
 The first stop had three flags, each with a number.
 
@@ -76,33 +90,21 @@ And it was not alone. Two robot iguanas were already climbing the air-conditioni
 
 These ones climbed, and they were fast. One went up the side of a vent and leaped for the compass. Luke's tether snapped out and caught it by the tail mid-jump, a taut glowing line with a *twang*, and the iguana hung there, legs pedaling, deeply annoyed.
 
-The second one scrambled behind a skylight where nobody could see it.
+The second one scrambled away across the roof and vanished.
 
-Lyla's visor swept across the roof. *Ding.* A bright ring lit up on the iguana's back, right where its weak spot was, glowing through the skylight frame. "THERE!"
+"Where'd it go?" said Maria.
 
-"Mama," said Luke, hooking his tether to the big metal ring on top of the air-conditioning unit and pulling it tight like a slingshot, "can I throw you?"
+Luke knew. He had spent a whole year of gym class looking up at this roof from underneath, lying on the mats during stretches, and he knew every one of those skylights. One of them never closed all the way. When it rained, the gym teacher put a bucket under it.
 
-"…*Throw* me?"
+"The bucket one!" said Luke. "The third skylight! It doesn't shut!"
 
-"It's faster than flying."
+Sure enough, there was the iguana, halfway down through the gap in the third skylight, wriggling and trying to squeeze into the gym. Maria's shield came down over the skylight like a lid, a purple dome, and the iguana was stuck underneath it, pawing at nothing. Luke's tethered iguana bumped gently against the dome beside it.
 
-"…Yes. *With* warning."
+Lyla scanned it, *ding*, and tapped the bright ring that lit up on the trapped iguana's back. Both robots gave a sad little *beep*, went limp and powered down. Their lights dimmed. When Maria lifted the dome, they tipped over, woke up dizzy and scuttled off the edge of the roof, toward home.
 
-"WARNING," said Luke, and slung her.
+"How did you know about the skylight?" said Maria.
 
-Maria went across the roof faster than her bubble had ever carried her, made a noise Luke had never heard her make before, and came down in the middle of the iguana's hiding place like a purple meteor, and her shield came down with her: a dome that scooped up the robot and lifted it right off the roof, floating it inside a bubble where it pawed at nothing. Luke's tethered iguana bumped gently into the bubble beside it.
-
-Lyla tapped the glowing spot on the floating iguana's back. Both robots gave a sad little *beep*, went limp, and powered down. Their lights dimmed. When Maria let the bubble pop, they tipped over, woke up dizzy and scuttled off the edge of the roof, toward home.
-
-"*Never*," Maria said, "do that without warning me."
-
-"I *did* warn you."
-
-"…You did."
-
-"It was so cool," said Luke.
-
-"It was a *little* cool."
+"Gym," said Luke. "I know *everything* about this school."
 
 ---
 
@@ -166,13 +168,15 @@ In the morning, there was a sign on the neighbor's lawn across the street. It ha
 
 | | |
 | --- | --- |
+| **Act I shape** | A tutorial go-fetch at Luke's own school, where he knows everything ([SD-139](../../decisions/2026-12-20-act-i-places-to-remember.md)). |
 | **Party** | Lead **Luke** · sidekick **Maria** · third **Lyla**. At the planning station: Paul and Luna. |
 | **Where** | Luke's school at dusk, **outside only**, with no other children. The grounds are a small open area (bike rack, fitness course, garden beds, flagpole), and the light-flags are the guided path up. |
-| **Companion puzzle** | **Up the star trail.** The flags light the safe way up only in the right order. Luke flies ahead to find each one and calls the way back; Maria and Lyla follow at their own speeds. On the roof, Luke's tether reels up Lyla when her wings get tired. |
+| **Who knows where to look** | **Luke.** It's his school. He walks Maria past his classroom window, the lunch tables and the pickup fence. He knows the fitness-course order the flags follow (bars, beam, tires, wall), and he flies ahead to each one and calls the way back. On the roof, he knows the third skylight never closes, so that's where the second iguana hid. |
 | **Learning stop** | **Trail Flags** (`a1m2_trail_flags_v1`). *Find It:* the flag with the **3**, then the **4**. *Work It Out:* follow the flag that says **up**. Each stop is a safe standing point; there's no reading while flying. |
-| **Combat** | Two robot iguanas, Standard, 2 sparks, climbers that hiss before they grab. Luke **Tethers** one, Lyla's Scan **Exposes** the other, and the first **Sling Shield** flings Maria across the roof faster than she can fly, into the middle, where her dome **Bubbles** them. Exposed targets finish on one tap. They power down and scuttle home. |
-| **New powers** | **Tether Sling** (Luke's launch) and the **Sling Shield** alley-oop. The Navigation Module adds the star map to the planning station. |
+| **Obstacles** | Two robot iguanas, climbers that hiss before they grab. Luke's own **Tether** catches one by the tail. The other hides in the skylight Luke knows about, and Maria's own **Family Shield** closes over it like a lid. Lyla's tap powers them down, and they scuttle home. |
+| **Teaches** | Luke's **Tether** and flying ahead; Maria's **Family Shield**. The Navigation Module adds the star map to the planning station. Alley-oops come later, in Act II ([SD-139](../../decisions/2026-12-20-act-i-places-to-remember.md)). |
 | **Install 3** | SOS note 3 (celesta). The Core says "Hi," "Yes" and "No." Dragon cookies. Next morning: the neighbor's sign. |
-| **Shared moment** | "Mama! I *waited* for you!" The day your child is faster than you, and turns around to wait. Maria lets him go ahead out of sight, then takes his hand even though she doesn't need it. See [family arcs](../FAMILY_ARCS.md). |
+| **Shared moment** | Luke showing Mama his school, ending at the pickup fence: "Where I wait for you." Then "Mama! I *waited* for you!" The day your child is faster than you, and turns around to wait. Maria lets him go ahead out of sight, then takes his hand even though she doesn't need it. See [family arcs](../FAMILY_ARCS.md). |
+| **Place to remember** | Luke's school at dusk (SD-139): the classroom window with the paper snowflakes, the lunch table by the tree, the fitness course, the skylight with the bucket under it, and the pickup fence. |
 | **Keepsake** | Luke at the edge of the roof in the dusk, his hand held out, and Mama reaching up to take it. It returns in the ending's flip-book. |
 | **Script** | [Mission 2: Rooftop Stars](../scripts/A1-04-M2_ROOFTOP_STARS.md) |
