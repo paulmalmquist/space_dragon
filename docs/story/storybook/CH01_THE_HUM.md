@@ -106,7 +106,7 @@ The suits were warm. They hummed, all five of them, the same almost-tune the pod
 
 The dragon picture kept breaking up. The pod chirped, urgent, and five spots on its body flashed one after another.
 
-It took all five of them. Luna's goo popped a stuck latch loose with a satisfying *pop*. Paul lifted a heavy plate back into place and laid his glove over a sparking seam until the seam stopped sparking and *healed*, like a scrape closing. Luke tethered a bent antenna and pulled it straight. When the power surged with a crackle, Maria's shield caught it.
+It took all five of them. Luna's goo popped a stuck latch loose with a satisfying *pop*. Paul's palms lit red, a heavy plate floated back into place on his repulsor beams, and he laid his glove over a sparking seam until the seam stopped sparking and *healed*, like a scrape closing. Luke tethered a bent antenna and pulled it straight. When the power surged with a crackle, Maria's shield caught it.
 
 That left the flicker. The picture was trying to say something, and it couldn't hold still long enough.
 
@@ -134,7 +134,7 @@ Paul's were too. He hadn't told them to do anything. He'd only looked up at the 
 
 Nobody panicked. Everybody went up.
 
-Every suit did it differently, as if each one had been watching its wearer and knew exactly how they'd want to fly. Maria's shield curled into a bubble around her and she floated, gently, the way a soap bubble rises off a wand. Luke went up like a firework, straight and fast, and had to be called back down twice. Luna went up in bouncy pink bursts, *boing, boing, boing*, shrieking with joy at every one. Lyla unfolded a pair of wings made of light, thin as a dandelion's, and drifted, recording everything she drifted past.
+Every suit did it differently, as if each one had been watching its wearer and knew exactly how they'd want to fly. Maria's shield curled into a bubble around her and she floated, gently, the way a soap bubble rises off a wand. Luke went up like a firework, then shot a glowing line at the chimney and swung around it twice, whooping, his thin iron legs flicking out behind him, and had to be called back down. Luna went up in bouncy pink bursts, *boing, boing, boing*, shrieking with joy at every one. Lyla unfolded a pair of wings made of light, thin as a dandelion's, and drifted, recording everything she drifted past.
 
 Maria held out her hand. "Everybody stay together."
 
@@ -190,10 +190,10 @@ Nobody was awake. Nobody heard.
 | --- | --- |
 | **Party** | The prologue is the one scene where all five act at home. The playable beat is **Lyla's**. |
 | **Where** | The living room and the backyard at night, then the sky over the street. A small space with one clear way forward: *go see, together.* The first flight is short, gentle and hand in hand. |
-| **Companion puzzle** | **Five Together.** Five glowing spots on the Core, one per suit: Luna unsticks, Paul lifts and knits, Luke tethers, Maria shields the surge, Lyla steadies the picture. In the first build, steps 1–4 are a short cutscene and **Lyla's Scan** is the playable tap. |
+| **Companion puzzle** | **Five Together.** Five glowing spots on the Core, one per suit: Luna unsticks, Paul grips and knits, Luke tethers, Maria shields the surge, Lyla steadies the picture. In the first build, steps 1–4 are a short cutscene and **Lyla's Scan** is the playable tap. |
 | **Learning stop** | The launch countdown at the start, 10 to 0. It's participation only and never recorded. |
 | **Combat** | None. The opening is safe on purpose. |
-| **New powers** | All five suits, Earth form (machine), and **flight, each suit its own way** (SD-127): Paul's heavy thrusters, Maria's floating bubble, Luke's quick darts, Luna's bouncy bursts and Lyla's light-wings. Paul's **Heavy Lift** and **Knit Repair**; Maria's **Family Shield**, **Healing Pulse** and **Soothe**; Luke's **Spider Climb**, **Tether** and **Safety Catch**; Luna's **Splat**, **Unstick** and **Slip 'n Slide**; Lyla's **Scan**, **Record** and **Holo Replay**. |
+| **New powers** | All five suits, Earth form (machine), and **flight, each suit its own way** (SD-127): Paul's rocket-fast thrusters, Maria's floating bubble, Luke's swinging, Luna's bouncy bursts and Lyla's light-wings. Paul's **Repulsor Grip** and **Knit Repair**; Maria's **Family Shield**, **Healing Pulse** and **Soothe**; Luke's **Spider Climb**, **Tether** and **Safety Catch**; Luna's **Splat**, **Unstick** and **Slip 'n Slide**; Lyla's **Scan**, **Record** and **Holo Replay**. |
 | **Hidden clue** | The note that keeps humming after the screen goes dark. It's already in the house ([the twist](../MACHINE_GOD_AND_ELEMENTAL_SUITS.md#the-twist-earth-was-on-the-list)). |
 | **The move** | The boxes are there from the first scene. Leaving this house was always going to happen ([the house](../MACHINE_GOD_AND_ELEMENTAL_SUITS.md#the-house-a-foregone-conclusion)). |
 | **Shared moment** | Going out into the dark together, holding hands. "Everybody stay together." Then the first flight: five in a line in the air, still holding hands, and "Not tonight, bud." It's about facing the first scary thing as a family. See [family arcs](../FAMILY_ARCS.md). |

@@ -1,5 +1,7 @@
 # Suit Reveals and Starting Abilities
 
+**Revised December 20, 2026 (SD-135 to SD-137):** **Paul is Iron Man mixed with Darth Vader, not a strength specialist.** His kit is flight, repulsors, the blade and engineering. **Heavy Lift becomes Repulsor Grip:** the same marked-object rule, done with red palm beams instead of muscle, and never used on a person or creature. **Luke is Spider-Man with Iron Spider capabilities,** as C08 always said, and he flies by swinging. **Maria's elemental magic resembles Harry Potter:** a wand and spoken charms from the Market Moon on, while her Earth abilities stay as drafted. See the [decision](../decisions/2026-12-20-suits-magic-and-putting-kids-to-use.md).
+
 **Revised December 19, 2026 (SD-127):** **every suit flies, from the first night.** The reveal ends with the family's first flight together over the house, each suit in its own style. Thruster Hop becomes part of Paul's flight, and Dad's flight thrusters (SD-091) are his from the start. See the [decision](../decisions/2026-12-19-audio-overview-adjustments.md) and the [treatment](MACHINE_GOD_AND_ELEMENTAL_SUITS.md#why-the-suits-are-machines-on-earth).
 
 **Date:** October 28, 2026
@@ -86,7 +88,7 @@ The cut-off line is a running gag: someone always starts to name a famous suit a
 
 | Aspect | Proposed design |
 | --- | --- |
-| Silhouette | The bulkiest of the five: broad shoulders, heavy gauntlets and solid boots. It reads as *strong and protective*, not aggressive. The owner's theme for him is darker than this line ("iron man with a Darth Vader theme"); how the two meet is OPEN ([SD-092](../decisions/2026-11-17-dads-armor-and-weapons.md)). |
+| Silhouette | Sleek, dark and imposing: Iron Man's powered armor with Darth Vader's calm presence, *protective, not aggressive*, and not the strong one (SD-135; [SD-092](../decisions/2026-11-17-dads-armor-and-weapons.md)). The earlier "bulkiest of the five" is superseded. |
 | Palette | **Black with red glowing trim, always** (owner, November 17, 2026, [SD-092](../decisions/2026-11-17-dads-armor-and-weapons.md)). The v0.1 candidate of red, graphite and gold is superseded. |
 | Living-material touch | The gauntlet plates overlap like scales and flex when he grips. When damaged, cracks glow and slowly knit shut. |
 | Signature details | A bright chest emblem, boot thrusters with a soft blue glow, and forearm vents that breathe out warm air when he lifts. Whether the emblem and the thruster glow turn red with the trim is OPEN. |
@@ -97,7 +99,7 @@ The cut-off line is a running gag: someone always starts to name a famous suit a
 
 | Ability | What it does | How it's triggered | Limits | First use |
 | --- | --- | --- | --- | --- |
-| **Heavy Lift** | Lift, carry or brace a **marked** heavy object: panels, pods, crates, doors. | Context action on an object with a heavy-lift marker (a glowing handle outline). Hold-free: tap to grab, tap to set down. | Only marked objects, which keeps it readable. Paul moves slowly while carrying. He can't throw at enemies (yet). | Lifting the fence panel (this scene). |
+| **Repulsor Grip** (was Heavy Lift; SD-135) | Hold, lift, pull, push or brace a **marked** heavy object with red repulsor beams from his palms: panels, pods, crates, doors. Never a person or creature. | Context action on an object with a heavy-lift marker (a glowing handle outline). Hold-free: tap to grab, tap to set down. | Only marked objects, which keeps it readable. Paul moves slowly while carrying. He can't throw at enemies (yet). | Lifting the fence panel (this scene). |
 | **Knit Repair** | Lay a gauntlet on a damaged connection, and the living material knits it back together. Healing, not welding. | Context action on a repair marker (a sparking seam). It completes automatically after a short animation. **No button holding.** | Works only on marked damage to living material or machines. It can't repair people (that's Maria). | Repairing the Core's broken connection in "Five Together" (§7). |
 | **Thruster Hop** | A short boot-thruster boost up onto a ledge or across a small gap. | Jump at a hop marker, with an assisted arc that lands automatically. | Not free flight. Flight comes later. | Mission 1 or later; not needed in the backyard. |
 
@@ -349,7 +351,7 @@ The full treatment above is the target, not a requirement for the first build.
 
 | | Exploration | Support / defense | Passive | Later unlock (not at start) |
 | --- | --- | --- | --- | --- |
-| **Paul** | Heavy Lift, Thruster Hop | Knit Repair | — | Dragon Punch; flight thrusters (OWNER IDEA, SD-091; when he earns them is OPEN) |
+| **Paul** | Repulsor Grip (was Heavy Lift), flight (was Thruster Hop) | Knit Repair | — | Dragon Punch; flight thrusters (OWNER IDEA, SD-091; when he earns them is OPEN) |
 | **Maria** | — | Healing Pulse, Family Shield | Soothe, drones' auto-heal | (open) |
 | **Luke** | Spider Climb, Tether | — | Safety Catch | Spider Pounce |
 | **Luna** | Slip 'n Slide, Unstick | Splat (enemy slip) | — | Sticky bubble goo |

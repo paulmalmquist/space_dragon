@@ -23,6 +23,12 @@ Verbatim:
 | The theme link: Morrow's machines answer a restless child by holding them still or doing it for them. The family answers with a job. | PROPOSED |
 | The sidekick note below | PROPOSED, unscheduled |
 
+## Update — the scene changes (SD-138)
+
+The owner refined the scene the same morning: the structured activities start **immediately after the calm of the first mission.** Paul takes Luke, the girls are too much to manage aboard, and **Maria decides to put them to use.** The kids work out their suits fast, and become more of an asset the more they're used.
+
+Chapter 11 now opens the morning after the Crossing's calm, with Paul giving Luke a flying lesson. Maria alone with the twins replaces the both-parents doorway scene below. See [the SD-135 to SD-138 decision](2026-12-20-suits-magic-and-putting-kids-to-use.md#sd-138-putting-the-kids-to-use-proposed-scene).
+
 ## How it fits the rules already in place
 
 - **The party cap stands.** At most three family members go on a mission, with one grown-up on each. Every kid who can go does, and whoever stays aboard has a job: the radio, the lookout screen, the bell. This also answers part of the [campaign contract](../story/CAMPAIGN_STRUCTURE.md#the-mission-party)'s OPEN question about where nonactive family members are staged.

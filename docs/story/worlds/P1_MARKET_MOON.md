@@ -99,12 +99,12 @@ The tells, scattered across all five: she's awake in a held world and her tools 
 
 | Mission | The kids and direction |
 | --- | --- |
-| **Before M1** | The first morning aboard: twenty-two unsupervised minutes, the Core unplugged and the navigation taken apart with a spoon. "We put them to use." |
+| **Before M1** | The morning after the Crossing's calm (SD-138): Paul takes Luke for a flying lesson, and Maria, alone with the twins, can't keep up: the Core unplugged, the navigation opened with a spoon. She gives them jobs, and in twenty minutes they've worked out suit tricks nobody knew and fixed the cabin. "We put them to use." |
 | **M1** | **Needing direction.** The girls scatter across the bazaar (melons, moths, hats) until Paul gives them jobs. Lookout Lyla starts the *find out*, and Luna's crate job beats the first Tidy-bot. Aboard, Luke has the radio. |
 | **M2** | **Taking direction.** The twins are aboard with jobs: Luna has the bell, and Lyla, on the lookout screen, calls the Scales' tell in time to save Luke. |
 | **M3** | **Directing themselves.** At the gate wheel, Maria gives the twins no answer, only the job: "You two decide." They do. |
 | **M4** | **Giving direction.** Luke assigns the jobs himself: "Lyla, you're lookout from the cart. Mama, you're shield." He picks the route and walks beside the cart. |
-| **M5** | **Directing a grown-up.** Luna leads, with Paul as her sidekick: "Daddy, you're lift." He takes the job. |
+| **M5** | **Directing a grown-up.** Luna leads, with Paul as her sidekick: "Daddy, you're the clapper." He takes the job. |
 
 ## Machines
 
@@ -128,10 +128,10 @@ The element comes back the way the water does, a little at a time:
 | --- | --- |
 | Lane in (the Gravel Run) | **Roar Sonar** for the dragon: a roar that lights up hidden rocks and paths, like a ping |
 | 1 | The **Ask** prompt (free a stand-in, a Fitted person or a lie with a question) and **do it yourself** (a Tidy-bot with nothing to do folds up) |
-| 2 | Maria's **Wake**: the first moving water turns her Healing Pulse blue, and it can wake one held person at a time |
+| 2 | **Maria's wand** (SD-137): the first moving water becomes a wand of living light, and the Bell-maker teaches her first charm, *Evigila*, which wakes one held person at a time |
 | 3 | Lyla's **Ripples**: her Scan sees under the water and where it wants to flow |
 | 4 | Luke's **Water Rope**: his tether becomes a rope of water he can ride like a wave |
-| 5 | The Keep breaks, and **Tide** wakes in all five suits: Paul's **water jets**, Maria's **floating bubble**, Luna's **Splashdown**, and full-strength Ripples and Water Rope. One plate on each suit turns to living glass with water moving inside. |
+| 5 | The Keep breaks, and **Tide** wakes in all five suits: Paul's **water jets**, Maria's ***Undara***, a floating water bubble, Luna's **Splashdown**, and full-strength Ripples and Water Rope. One plate on each suit turns to living glass with water moving inside. |
 
 ## The five missions
 
@@ -175,8 +175,8 @@ Each card follows the [mission anatomy](../THE_MACHINE_AND_ITS_ACOLYTES.md#7-mis
 | **4. The turn** | The Appraiser's voice offers Maria a deal: "Leave the lantern. It will be weighed and delivered properly. Your boy shouldn't have to carry it." Maria: "He'll carry it." The Scales wakes up. |
 | **5. The fight** | **The Scales** (mini-boss). It catches Maria, and **Luke frees her alone**: the first time he carries her. Tip both pans at once (Maria's bubble on one, Luke's tether on the other). Tidy-bots and Hush-moths too. |
 | **6. The choice** | Luke flies the lantern back himself. When he wobbles, Maria doesn't take it from him. |
-| **7. The undo** | The vault stays open, and the gifts go out by hand from now on: Ama and the Bell-maker start handing them out. Wherever people carry their own things, the Tidy-bots on that canal fold up. The first moving water, one drop, turns Maria's Healing Pulse blue: **Wake**. |
-| **8. Home** | "Will I go away like that?" "Someday." "Will you be sad?" "Yes. And proud. Both." Maria wakes Ama, and Luke gives her the lantern. At bedtime: "Will you wave?" "The whole time." "Even when I'm round the bend?" "*Especially* then." |
+| **7. The undo** | The vault stays open, and the gifts go out by hand from now on: Ama and the Bell-maker start handing them out. Wherever people carry their own things, the Tidy-bots on that canal fold up. The first moving water, one drop, becomes Maria's wand, and the Bell-maker teaches her first charm, *Evigila* (wake). |
+| **8. Home** | "Will I go away like that?" "Someday." "Will you be sad?" "Yes. And proud. Both." Maria wakes Ama with *Evigila*, and Luke gives her the lantern. At bedtime: "Will you wave?" "The whole time." "Even when I'm round the bend?" "*Especially* then." |
 | **Party** | Maria · Luke |
 | **Learning stop** | **The vault crates**, at a standing point. *Find It:* the crate with the **S**. *Work It Out* (**Read It**): the crate labeled **sun**. |
 | **Shared moment** | "Will I go away like that?" Imagining your child grown and gone, and telling them the truth about it. |
@@ -227,7 +227,7 @@ Each card follows the [mission anatomy](../THE_MACHINE_AND_ITS_ACOLYTES.md#7-mis
 | **2. Go in** | The market square, the clock tower and the Great Scale overhead, with the whole held market around it |
 | **3. Find out** | **What can't be weighed?** The Appraiser's ledger puts a weight on everything, people included, and anything of equal weight is "the same." Interchangeable. Luke works out what the Scale actually does: it weighs what you *get*. "If you give it away, there's nothing on the other side!" |
 | **4. The turn** | The Appraiser offers Luna anything in the market for her bell: "Name it. Anything you like. Weighed fair." The Prompters all hum *take the deal*. |
-| **5. The fight** | **The Great Scale** (boss, three phases, no fail state). **Phase 1:** its arms try to weigh the family, and Holds pin them for a moment until a touch frees them. **Phase 2:** Tidy-bots swarm to "help," and doing their jobs yourself powers them down. **Phase 3:** it can't be broken by force. Luke tethers the clock tower's rope, Paul Heavy Lifts the jammed clapper, and Luna rings the little bell, the first bell the market has heard in an age. The merchants' hands twitch. |
+| **5. The fight** | **The Great Scale** (boss, three phases, no fail state). **Phase 1:** its arms try to weigh the family, and Holds pin them for a moment until a touch frees them. **Phase 2:** Tidy-bots swarm to "help," and doing their jobs yourself powers them down. **Phase 3:** it can't be broken by force. Luke tethers the clock tower's rope, Paul's Repulsor Grip frees the jammed clapper, and Luna rings the little bell, the first bell the market has heard in an age. The merchants' hands twitch. |
 | **6. The choice** | **Giving first.** Luna, who once yelled "MINE" at every toy, holds out the bell to Captain Nera before anyone asks. It's not for the Appraiser, and not for a deal. Nera looks at it a long time, then shakes her hand. Two rising notes. Paul stands beside Luna and doesn't step in. |
 | **7. The undo** | A gift has nothing on the other side to weigh. The Great Scale tips, can't balance, and cracks. The tides come back, and the boats lift. Ama's child sails out with the lantern while she waves. The merchants step out from behind their curtains and finish their haggling mid-sentence. The gold ring around the clock tower shatters, and the **Market Dragon** wakes. **Tide** wakes in all five suits. The Appraiser walks out into the lanes. |
 | **8. Home** | Morrow's question, from the broken Scale: "She gave first. She could have been cheated. *Why?*" Luna: "So she'd be my friend." Under everything, the held note wavers, and the Core says, "He felt that." Nera will fly alongside to the next lane: she isn't sure the family can wake everything, but she's coming. Lane-book stamp: the Market Moon. Word card: **HELLO**. The Caller's theme gains strings. The lane to the Hatchery lights. **Hush seed:** at the height of the celebration, Lyla's visor catches the Hush flinching at the edge of the sky. "Why it sad?" Nobody else sees. |

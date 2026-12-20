@@ -12,7 +12,7 @@ The signal on the planning station was coming from the giant warehouse store at 
 
 So it was Paul's mission. Luna came because Luna loved the big store more than any place on Earth, and Luke came because Luna was going and he was not about to miss the big store. Maria stayed at the planning station with Lyla, who sat in her lap and watched the map with her visor down, recording everything, in case anything happened that needed recording.
 
-It was a long way, so they flew it low, following the canal. Paul's heavy thrusters were the slowest in the family, and the steadiest. Luna rode on his back for the last stretch, and every time they passed over a puddle she made him dip down and skim it.
+It was a long way, so they flew it low, following the canal. Paul's thrusters were the most powerful in the family, and the straightest. Luna rode on his back for the last stretch, and every time they passed over a puddle she made him dip down and skim it.
 
 ---
 
@@ -32,13 +32,13 @@ Luna pointed. "CONE!"
 
 ---
 
-The problem with getting it down was that nobody but Paul could lift it, and Paul couldn't lift it *and* fly. He tried, hovering up beside it with his thrusters roaring and his hands on the pod, and felt how heavy it was, and how far down the floor was. If he dropped it from two stories up, whatever was inside would never work again.
+Paul's repulsors could hold it. He raised his palms, two beams of red light reached up to the pod, and it rose off the shelf as if it weighed nothing. But the beams only held steady while his boots were planted on the floor. The moment he lifted off to bring it down, the pod began to wobble and slide, and if he dropped it from two stories up, whatever was inside would never work again.
 
-He came back down. "I need to *walk* it down," he said. "Which means I need something to walk on."
+He set it back on its shelf, very gently. "I need to *walk* it down," he said. "Which means I need something to walk on."
 
 "Ramp," said Paul, looking at the empty pallets stacked by the wall. "We build a ramp."
 
-He could lift a pallet easily. He could not slide one across the floor into place without knocking over a display of beach chairs, which he did, once, with a crash that echoed down three aisles.
+His beams could lift a pallet easily. He could not slide one across the floor into place without knocking over a display of beach chairs, which he did, once, with a crash that echoed down three aisles.
 
 "Luna," he said, "can you make the floor slippery?"
 
@@ -48,7 +48,7 @@ The high pallet at the end, the one they needed for the top step, was wedged on 
 
 "I did that," said Luke.
 
-"You did," said Paul, and walked up the ramp they'd built, braced his shoulder against the pod and eased it down.
+"You did," said Paul, and walked up the ramp they'd built, raised his palms, and brought the pod down on his red beams, one careful step at a time, his boots on the pallets the whole way.
 
 ---
 
@@ -138,7 +138,7 @@ In the morning, the neighbor across the street was in their backyard with a tape
 | --- | --- |
 | **Party** | Lead **Paul** · sidekick **Luna** · third **Luke**. At the planning station: Maria and Lyla. |
 | **Where** | The low flight out along the canal (open: puddle skims), then a fictional warehouse store with no real name or logo, plus generic shoppers. The aisles are an open area to poke around; the humming pod at the back is the guided path. |
-| **Companion puzzle** | **Build the Ramp.** The pod is too heavy to lift and fly with, so Paul has to walk it down. He lifts pallets, Luna's goo makes the floor slippery so they glide into place, and Luke tethers the top pallet down off a shelf. No single suit can do it alone. |
+| **Companion puzzle** | **Build the Ramp.** Paul's **Repulsor Grip** can hold the pod, but only steady with his boots planted, so he has to walk it down. His beams lift pallets, Luna's goo makes the floor slippery so they glide into place, and Luke tethers the top pallet down off a shelf. No single suit can do it alone. |
 | **Learning stop** | **Power Cells** (`a1m3_power_cells_v1`). *Find It:* match the cell to the socket's numeral. *Work It Out:* "Three in the ring, two more roll in. How many?" |
 | **Combat** | **Mow-Bot** (debut): Standard, 2 sparks; it revs before charging in a straight line. Plus two robot iguanas. Luna's Splat makes the Mow-Bot **Slipped** and it spins out. **Rocket Toss** (Paul → Luke) pins the iguanas. **Pink Cannonball** (Paul → Luna) slips the whole aisle, and **Dragon Punch** stuns. The Mow-Bot stalls and its grass catcher pops off. Paul's blade stays sheathed; it's a lawnmower. |
 | **Then** | **The Cart Race Home:** a gentle race through the lot and the neighborhood, with shortcuts and no way to lose. |

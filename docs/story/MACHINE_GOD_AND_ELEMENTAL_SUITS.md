@@ -1,7 +1,7 @@
 # Morrow, the Machine God, and the Suits That Learn Each World
 
 **Date:** December 19, 2026  
-**Tracking:** SD-114, SD-115 (his goal), SD-116 (the gaps confirmed; the theme), SD-117 (technology is a means), SD-118 (the tempter), SD-119 (the ending), SD-120 (Earth was on the list; the dilemma), SD-122 and SD-123 (the grown kids' last fight; two endings), SD-124 (the house), SD-125 (likeness), SD-127 to SD-132 (flight, no stowaway, the passenger first, Morrow's parts, critical thinking, the acolytes), SD-134 (the time reveal) · [decision](../decisions/2026-12-19-machine-god-and-elemental-suits.md), [adjustments](../decisions/2026-12-19-audio-overview-adjustments.md)  
+**Tracking:** SD-114, SD-115 (his goal), SD-116 (the gaps confirmed; the theme), SD-117 (technology is a means), SD-118 (the tempter), SD-119 (the ending), SD-120 (Earth was on the list; the dilemma), SD-122 and SD-123 (the grown kids' last fight; two endings), SD-124 (the house), SD-125 (likeness), SD-127 to SD-132 (flight, no stowaway, the passenger first, Morrow's parts, critical thinking, the acolytes), SD-134 (the time reveal), SD-135 to SD-137 (Dad's armor, Luke's suit, Maria's magic) · [decision](../decisions/2026-12-19-machine-god-and-elemental-suits.md), [adjustments](../decisions/2026-12-19-audio-overview-adjustments.md)  
 **Status:** The owner's direction quoted below is CONFIRMED. Everything else here is PROPOSED for owner review: scenes, lines, names, element assignments, power names and mission pitches.  
 **Source:** owner, Space Dragon chat, December 19, 2026 (preserved in the [inbox](../../ideas/INBOX.md#december-19-2026--machine-god-elemental-suits-secret-earth-act-sd-114)):
 
@@ -302,9 +302,9 @@ The call speaks the language of the world it lands on. Earth builds machines whe
 
 | Who | How the suit flies |
 | --- | --- |
-| **Paul** | Heavy thrusters: strong and steady, slow to turn, and able to carry someone |
+| **Paul** | Boot and palm thrusters, fast and powerful in a straight line, like a rocket (SD-135), and able to carry someone |
 | **Maria** | A gentle float inside her shield-bubble, with room for a passenger |
-| **Luke** | Fast and darting, swinging off his tether: the quickest flier in the family |
+| **Luke** | Swinging (SD-136): tether lines to anchors, wall-runs and vaults on his four iron spider legs, with short jet bursts between. The most agile in the family. |
 | **Luna** | Bouncy bursts on goo jets, with a splat landing |
 | **Lyla** | Holo-wings that drift and glide like a dandelion seed, slow but precise |
 
@@ -368,11 +368,25 @@ Each element changes what an ability a person already has does. No new buttons, 
 
 | Who · core ability | Tide | Bloom | Gale | Ember | Starlight |
 | --- | --- | --- | --- | --- | --- |
-| **Paul** · repulsors, blade, lift | Repulsors fire water jets that float heavy things | Knit Repair grows living roots that rebuild bridges | Thrusters ride updrafts high enough to carry the whole family on the wind | The blade burns hot enough to cut his locks | **Anchor:** hold anything still, even a falling tower |
-| **Maria** · shield, healing | A bubble shield that floats everyone across water | **Sanctuary:** a grove dome that heals and hides | A pocket of calm air inside a storm | Warmth that wakes held creatures gently | A guiding light that shows the way home |
+| **Paul** · repulsors, blade, grip | Repulsors fire water jets that float heavy things | Knit Repair grows living roots that rebuild bridges | Thrusters ride updrafts high enough to carry the whole family on the wind | The blade burns hot enough to cut his locks | **Anchor:** hold anything still, even a falling tower |
+| **Maria** · shield, healing, now **charms** (SD-137) | *Evigila* wakes the held; *Undara*, a bubble that floats everyone across water | *Florea* — **Sanctuary:** a grove dome that heals and hides | *Aurela*: a pocket of calm air inside a storm | *Calora*: warmth that wakes held creatures gently | *Stellume*: a guiding light that shows the way home |
 | **Luke** · climb, tether | A water rope he can ride like a wave | Vines he grows to swing from | Kite-gliding on his line | A spark line that melts gold locks | **Lane Weaver:** rails of light the family rides |
 | **Luna** · goo | **Splashdown:** a goo wave the family surfs | Goo that grows bouncy moss trampolines | Goo bubbles that float everyone up | Warm, glowing goo that unsticks frozen gears | Glitter goo that marks where everyone went |
 | **Lyla** · scan, record | Ripples that show what's under the water | Plants show her a picture of what they want | She hears far-off voices on the wind | She sees the warm, held people inside a Keep | Reads the stars as a map. **Echo:** replay anyone's power once |
+
+**Dad is Iron Man mixed with Darth Vader, not a strength specialist (SD-135, CONFIRMED).** His kit is flight, repulsors, the red-lit blade and engineering. **Repulsor Grip** replaces Heavy Lift: red beams from his palms hold, lift, pull and push marked heavy objects. It's technology and a calm, imposing hold on things, never muscle, and never a grip on any person or creature. **Luke is Spider-Man with Iron Spider capabilities (SD-136, CONFIRMED, as in canon C08).** See the [decision](../decisions/2026-12-20-suits-magic-and-putting-kids-to-use.md).
+
+### Maria's magic
+
+**CONFIRMED (SD-137):** Maria's elemental magic resembles Harry Potter. How (PROPOSED):
+
+- **A wand.** On the Market Moon, the first moving water falls into her palm ([chapter 12](storybook/CH12_THE_LANTERN.md)), and her suit grows her a slim wand of living light with that drop sealed inside. The suits adapt to their wearers, and Maria's magic needed a wand.
+- **Spoken charms.** A flick of the wand and a word said aloud. The words are original, not from the books. They're spoken, so nothing needs reading, and the kids can shout them with her.
+- **A spellbook, taught world by world.** On each world, someone teaches her its charm, the way lessons work in a school of magic: the Bell-maker teaches the first. Lyla keeps the pages in her archive.
+- **Same controls.** Each charm is the elemental version of an ability Maria already has, and its word is a voice line, so there are no new buttons.
+- **Only Maria casts.** Everyone else's elements show as effects on their own suits and moves.
+- **Hearth,** on Earth at the very end, is *Domara*: a shield shaped like the house, with everyone inside it safe.
+- **Originality:** no names, spells, wand lore, houses, schools or creatures from Harry Potter. The charm words are placeholders.
 
 The October drafts' named powers are kept and placed where they now belong: Splashdown is Tide, Sanctuary is Bloom, Lane Weaver and Anchor are Starlight, and Echo is Lyla's across all of them. The earlier three steps (scale gifts, Outfitters' Row, Your Own Note) are superseded by the world-by-world progression; a Farport outfitter can still give the Starlight upgrade.
 
@@ -548,7 +562,7 @@ How it runs through the story (PROPOSED):
 | Who | Hearth |
 | --- | --- |
 | Paul | The armor's machine parts come back, now alive: every power at once, for one moment |
-| Maria | A shield shaped like the house, and everyone inside it safe |
+| Maria | *Domara*: a shield shaped like the house, and everyone inside it safe |
 | Luke | Lines that root into the ground and hold anything up |
 | Luna | Goo that grows grass and flowers wherever it lands |
 | Lyla | Her archive plays back every world's voice together: the whole answered SOS |

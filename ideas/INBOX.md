@@ -121,6 +121,24 @@ Receipt: **SD-100** · CONFIRMED musical direction. The [decision](../docs/decis
 
 ## Captured and connected
 
+### December 20, 2026 — Dad's armor, Luke's suit, Maria's magic, and putting the kids to use (SD-135 to SD-138)
+
+Source: owner, Space Dragon chat, 9:49 a.m.
+
+> Ok daddy’s more like iron man mixed with Darth Vader, not necessarily strength specialized
+> Luke has spiderman with iron spider capabilities if you recall
+> Maria’s elemental magic should resemble Harry Potter
+> The kids needing structured activities should start immediately after they are in a state of calm from the first mission. Maybe Paul takes Luke and the girls are too much to manage aboard the ship and Maria decides to put them to use. They develop their own rapid understandings of their suits capabilities and become an asset the more you utilize them
+
+**SD-135 to SD-138 · CONFIRMED direction; kit, charms, scene and growth note PROPOSED · in-progress.** [Decision](../docs/decisions/2026-12-20-suits-magic-and-putting-kids-to-use.md).
+
+- **SD-135, Dad:** flight, repulsors, blade and engineering. Heavy Lift becomes Repulsor Grip.
+- **SD-136, Luke:** Spider-Man with Iron Spider (restates C08). His flight is swinging.
+- **SD-137, Maria:** a wand, spoken charms with original words, and a spellbook taught world by world.
+- **SD-138, the kids:** the morning after the Crossing's calm, Paul takes Luke for a flying lesson, and Maria, alone with the twins, puts them to use. The girls learn their suits fast. A know-how growth note is proposed and unscheduled.
+
+Routed into the suit reveals, treatment, storybook, world plan, family arcs, ledger, order of operations and status. Next: owner reactions.
+
 ### December 20, 2026 — The time reveal (SD-134)
 
 Source: owner, Space Dragon chat, 9:13 a.m.

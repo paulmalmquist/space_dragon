@@ -220,9 +220,15 @@ The Scales tilted. It tried to straighten. It tilted the other way. Its legs wen
 
 From the edge of its fallen pan, a single drop of water fell.
 
-It was the first moving water Maria had seen on the Market Moon. It fell slowly, glittering, and landed in her open palm, cold and clean. Then it soaked into her glove and was gone. Up her arm, through the plates of her suit, the soft green glow of her Healing Pulse turned a bright, clear blue, like light through water.
+It was the first moving water Maria had seen on the Market Moon. It fell slowly, glittering, and landed in her open palm, cold and clean.
 
-The Core chimed in their helmets. "*Something new*," it said. "*Your pulse could wake someone now. One at a time.*"
+It didn't soak away. It shone. Her suit, which had always grown into whatever she needed, closed its gauntlet gently around the drop, and when her fingers opened again she was holding something new: a slim wand, a little longer than her hand, made of clear, living light. The drop of water hung inside it, near the tip, glowing blue.
+
+Luke stared at it. "Mama. Is that a *wand*?"
+
+Maria turned it over. It was warm, and it felt like it had always been hers. "I think it might be."
+
+The Core chimed in their helmets. "*Something new*," it said. "*It's listening for a word.*"
 
 And in the quiet after the Scales fell, so faint Maria thought she might have imagined it, a voice in the gold walls asked a question. It wasn't the Scales' voice. It was deeper and warmer, and it sounded truly puzzled.
 
@@ -268,7 +274,15 @@ Luke thought about that for a while. Then he nodded slowly, as if *both* made se
 
 ---
 
-Maria walked back up the canal to the lamp stall, and put her hand on Ama's shoulder, and let the new blue glow go out of her palm.
+Maria walked back up the canal to the lamp stall, and stood in front of Ama, and lifted the wand. Then she stopped, because she didn't know what to say.
+
+In her helmet, the Bell-maker's voice came over the radio, quiet and amused. "On this moon," she said, "when a mother wakes her little one in the morning, she says one word. Very old. My mother said it to me. *Evigila.*"
+
+Maria flicked the wand, the way it seemed to want, and said it.
+
+"*Evigila.*"
+
+A ribbon of blue light curled out of the tip like water poured from a jug and wrapped once around Ama's shoulders.
 
 The gold slid off Ama like water. She swayed and blinked. Then her hand, still raised, began to move the way it had been about to when everything stopped: a wave, the rest of a goodbye.
 
@@ -336,7 +350,7 @@ Maria stayed a while anyway. The Bell-maker had gone home. The Caller was asleep
 | **The villains** | **The Appraiser**, through the grate: "Leave it here… Your boy shouldn't have to carry it." Maria: "He'll carry it." **Ferro** says *eventually*. |
 | **Learning stop** | **The vault crates**, at a standing point with no time pressure. *Find It:* the crate on berth **4**, or with the **S**. *Work It Out* (**Read It**): the crate labeled **sun**. The Core sounds out a word slowly on request, and help gives the same result. |
 | **Combat** | **The Scales** (mini-boss). Its pans tilt before they sweep. A caught family member is **held** (weighed) until a touch frees them, and nothing is lost. Tip both pans at once (Maria's bubble on one, Luke's tether on the other) and it can't balance, so it powers down. Before it: **Tidy-bots**, beaten by fighting or by doing it yourself ("I'm FIVE. I can walk MYSELF."), and **Hush-moths**, scattered by noise. |
-| **New powers** | Maria's **Wake**: the first moving water turns her Healing Pulse blue, and it can wake one held person at a time. |
+| **New powers** | **Maria's wand** (SD-137): the first moving water becomes a wand of living light in her hand. Her first charm, taught by the Bell-maker: ***Evigila***, which wakes one held person at a time. The word is spoken, never read, and the kids can say it with her. See [Maria's magic](../MACHINE_GOD_AND_ELEMENTAL_SUITS.md#marias-magic). |
 | **Shared moment** | **"Will I go away like that?"** Mother and son at the dock beside a child's first voyage. "Will you be sad?" "Yes. And proud. Both." Then Luke frees Maria from the Scales, the first time he carries her. See [family arcs](../FAMILY_ARCS.md). |
 | **Keepsake** | Luke handing the lantern up, on tiptoe, with Maria's hand on his shoulder. It returns in the ending's flip-book. |
 | **The undo** | The vault stays open, and the Bell-maker starts delivering the old gifts by hand. Luke flies the lantern home himself, and Maria doesn't take it from him even when he wobbles. |

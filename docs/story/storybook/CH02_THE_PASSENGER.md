@@ -32,7 +32,7 @@ Maria looked out the window at the street, the neighbors' cars, the man with the
 
 "Low," she said. "And together."
 
-So they flew to the grocery store: just over the rooftops, Maria in the middle in her floating purple bubble, Luna bouncing along on little bursts of pink like a kangaroo made of bubblegum, and Luke zipping ahead and back, ahead and back, like a dog on a walk. The man with the big truck stopped washing it and watched them all the way down the street with the hose still running.
+So they flew to the grocery store: just over the rooftops, Maria in the middle in her floating purple bubble, Luna bouncing along on little bursts of pink like a kangaroo made of bubblegum, and Luke swinging ahead from lamppost to lamppost on his glowing line and back again, like a dog on a walk. The man with the big truck stopped washing it and watched them all the way down the street with the hose still running.
 
 ---
 
@@ -148,7 +148,7 @@ It picked up speed. It rolled past the cart corral and the flower stand and head
 
 "Mama!" said Luke.
 
-Luke was the fastest flier in the family by a long way. But the cart was already gone, and the road was right there.
+Luke was the quickest in the family over a short distance, all swings and darts. But there was nothing out here to swing from, the cart was already gone, and the road was right there.
 
 Maria's shield shrank down into a bubble at her feet, round and springy. She looked at Luke. Every part of her that had said *everybody stay together* on the first night wanted to say it again.
 

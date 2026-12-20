@@ -51,7 +51,7 @@ After Act I, the chapters follow the [campaign](../CAMPAIGN_STRUCTURE.md): The C
 
 **Home is the hub.** The house, the backyard and the Core are where every chapter starts and ends. Each new piece the family brings home changes something there for good: the Builder Bugs, the star map, the Core glowing at night, the passenger, the wings.
 
-**Everyone flies, from the first night** (SD-127). Each suit flies its own way: Paul's heavy thrusters, Maria's floating bubble, Luke's quick darts, Luna's bouncy bursts and Lyla's drifting light-wings. The dragon is still the only way between worlds. A launch flings someone faster and harder than they can fly alone.
+**Everyone flies, from the first night** (SD-127). Each suit flies its own way: Paul's rocket-fast thrusters (Iron Man mixed with Darth Vader, SD-135), Maria's floating bubble, Luke's swinging on tether lines and iron spider legs (SD-136), Luna's bouncy bursts and Lyla's drifting light-wings. The dragon is still the only way between worlds. A launch flings someone faster and harder than they can fly alone.
 
 **Powers grow as they go.** On Earth, the suits are machines, and every module the family brings home adds a new move: a launch, an alley-oop or a new trick. From the first planet on, each freed world adds an element (Tide, Bloom, Gale, Ember, Starlight), and the secret act adds Hearth ([powers by world](../MACHINE_GOD_AND_ELEMENTAL_SUITS.md#which-world-teaches-what)).
 
@@ -67,8 +67,8 @@ After Act I, the chapters follow the [campaign](../CAMPAIGN_STRUCTURE.md): The C
 | 8 | The Bridge; Maria's Healing Pulse grows plants (PROPOSED) |
 | 9 | The dragon wakes: flight (Cadet, Pilot or Ace), Breath, Boost, Seeker Sparks, flares, Dragon Roar |
 | 10 | Sound paints color, and restored zones stay restored; lane books |
-| 11 | Roar Sonar for the dragon; the **Ask** prompt; **do it yourself** beats a Tidy-bot |
-| 12 | Maria's **Wake**: her Healing Pulse can wake one held person at a time |
+| 11 | Tricks the girls find themselves: Lyla's see-through visor and Luna's sticky goo; Roar Sonar for the dragon; the **Ask** prompt; **do it yourself** beats a Tidy-bot |
+| 12 | **Maria's wand** and her first charm, *Evigila*, which wakes one held person at a time (SD-137) |
 | 13–15 (planned) | Lyla's Ripples, Luke's Water Rope, then **Tide** in all five suits ([world plan](../worlds/P1_MARKET_MOON.md#powers-on-this-world)) |
 
 ## Who goes on each mission
@@ -77,7 +77,7 @@ After Act I, the chapters follow the [campaign](../CAMPAIGN_STRUCTURE.md): The C
 
 - A mission party is **three at most**: a leader the player controls, a sidekick who mostly takes care of themselves, and an optional third ([campaign contract](../CAMPAIGN_STRUCTURE.md)).
 - **One grown-up goes, and one stays** at the planning station with the Core, talking in everyone's helmets. Nobody little is ever on a mission, or at home, without a parent.
-- **Every kid gets a job** (SD-133). Aboard the dragon with nothing to do, the kids unplug and mess with everything (chapter 11's first morning), so the parents put them to use: on the mission, or aboard with the radio, the lookout screen or the bell. At first they're a handful; with direction, they're the reason missions work. Across the Market Moon, they grow from needing direction to giving it.
+- **Every kid gets a job** (SD-133, SD-138). The morning after the Crossing's calm, Paul takes Luke for a flying lesson, and Maria, alone with the twins, can't keep up: they unplug and take apart everything. So she puts them to use, and with jobs they work out their suits faster than the grown-ups ever did. From then on, every kid goes on missions or has a job aboard: the radio, the lookout screen, the bell. At first they're a handful; with direction, they're the reason missions work, and the more they're used, the more they can do. Across the Market Moon, they grow from needing direction to giving it.
 - **The days are counted** (SD-134). Every chapter is stamped with the family's day, starting with Day 1 on the night of the SOS. The kitchen clock Maria takes from the house seems to stop at the crossing, on the minute they left. It isn't stopped: it's the start of the [time reveal](../MACHINE_GOD_AND_ELEMENTAL_SUITS.md#the-time-reveal-the-same-day), when they come home to what looks like the same day and learn that more than thirty years have passed.
 - **Every family member leads one mission per round,** and is the sidekick on one.
 

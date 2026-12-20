@@ -42,7 +42,7 @@ Lyla held on tight.
 
 ---
 
-Paul flew. His heavy thrusters kicked in and carried them low over the first row of carts, and Lyla shrieked with joy and grabbed his helmet. They came down between two cars, and Paul kept going, half running, half flying.
+Paul flew. His thrusters kicked in and carried them low over the first row of carts, and Lyla shrieked with joy and grabbed his helmet. They came down between two cars, and Paul kept going, half running, half flying.
 
 "Which one has it?" he said. "They keep switching!"
 
@@ -78,7 +78,7 @@ There was one problem left.
 
 When the last iguana dropped the wing piece, it hadn't fallen to the ground. It had flapped. It was a *wing*, after all, or part of one, and it had flapped itself up and landed on top of the tall roof over the cart return, where it sat folded, glowing, stuck.
 
-Paul looked at it. Paul was the only one heavy enough to knock the piece loose, by landing on the roof hard enough to shake it. He could fly up there, slowly; his suit was built for lifting, not for speed. But floating down gently wouldn't shake anything. He'd need to come down *hard*, from high, fast, and land on exactly the right spot, and from up there he couldn't see which spot that was.
+Paul looked at it. He could be up on that roof in a second; his suit flew like a rocket. But the piece was jammed somewhere under the roof, and to shake it loose he'd have to come down *hard*, from high and fast, on exactly the right spot. From up there, every spot looked the same.
 
 Lyla tugged on his arm. "Daddy," she said. "I launch you."
 
@@ -94,7 +94,7 @@ Paul stood on it.
 
 "How did you—" he began, and then he was flying.
 
-He went up in a perfect arc, faster and higher than his own thrusters had ever taken him, and he came down exactly where his three-year-old had aimed him, on Lyla's target, with a *BOOM* that rattled every cart in the corral. The wing piece shook loose, slid off the roof, and drifted down into Lyla's waiting arms.
+He went up in a perfect arc, higher than he'd have dared on his own, and he came down exactly where his three-year-old had aimed him, on Lyla's target, with a *BOOM* that rattled every cart in the corral. The wing piece shook loose, slid off the roof, and drifted down into Lyla's waiting arms.
 
 She held it up. She didn't say anything. She just went *ding*, very proudly, all by herself, without the visor.
 
@@ -158,7 +158,7 @@ There was one signal left on the map. Paul looked at it for a long time.
 | --- | --- |
 | **Party** | Lead **Lyla** · sidekick **Paul**. No third this time; it's a dad-and-daughter chapter. At the planning station: Maria, Luke and Luna, with the passenger. |
 | **Where** | A fictional big-box store with no real name, logo or bullseye, seen almost entirely from its huge parking lot at golden hour. The lot is the biggest open area so far. The chase runs in three short legs, each ending at a lamppost. |
-| **Companion puzzle** | **Who has the wing?** Lyla rides on Paul's shoulders, spotting which iguana is carrying the piece while Paul flies low. Then **Tiny Launch** (Lyla → Paul): her **Holo Pad** flings him faster and higher than his slow, heavy thrusters can, and lands him exactly on her marker on the cart-return roof, where his slam shakes the piece loose. |
+| **Companion puzzle** | **Who has the wing?** Lyla rides on Paul's shoulders, spotting which iguana is carrying the piece while Paul flies low. Then **Tiny Launch** (Lyla → Paul): her **Holo Pad** aims him: it flings him high and brings him down exactly on her marker on the cart-return roof, the one spot he can't see, where his slam shakes the piece loose. |
 | **Learning stop** | None, on purpose. It's a pure-action mission, and the learning rules say not every adventure gets a question. |
 | **Combat** | **Mosquito Drones** (debut): a swarm, 1 spark each, that whine louder before diving and fuzz Lyla's scans. Paul's palm-blast pushes them back, and **Power Toss → Sky Scan** (Paul throws Lyla, and she Exposes everything) marks every target for one-tap finishes. Plus three robot iguanas that keep passing the piece. They power down, buzz sadly and go home. |
 | **New powers** | The **Tiny Launch** alley-oop. Lyla's Scan learns to see *inside* things (PROPOSED). Luke's **Spider Pounce** and more oop spots open around town. |

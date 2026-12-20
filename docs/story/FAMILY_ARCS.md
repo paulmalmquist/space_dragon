@@ -32,7 +32,7 @@ Each arc runs from who they are on the first night to who they are when the helm
 | Who | Starts as | Keeps learning | By the ending |
 | --- | --- | --- | --- |
 | **Paul** | The fixer. "I'll get it down." He carries everyone and does it for them. | To give them a job instead of doing it for them, then to let them do it, and to be carried. A three-year-old launches him. He tells Luke, "You're leading this one. I'm coming with *you*." | He rides as a passenger while his grown child flies the dragon. |
-| **Maria** | The protector. "Everybody stay together." Her shield goes up before anyone asks. | To let go. She throws her son out of her sight on the first mission ("Trust me?"), then watches him fly ahead of her up his school and turn around to wait. | She opens her hands and lets time pass. |
+| **Maria** | The protector. "Everybody stay together." Her shield goes up before anyone asks. On the Market Moon, her suit grows her a wand (SD-137). | To let go. She throws her son out of her sight on the first mission ("Trust me?"), then watches him fly ahead of her up his school and turn around to wait. | She opens her hands and lets time pass. |
 | **Luke** | Wants to be big *now*. Left at home, impatient: "I'm climbing something." | Patience and responsibility. He flies ahead of his mother and waits for her, reads the word that shows the way, and calls the countdown. He frees her from the Scales alone. | He carries the family. |
 | **Luna** | Fearless and independent. "I do it MYSELF." She splats first and asks later. | Gentleness: finding scared things softly, saying sorry, hugging a grumpy neighbor. | She's the heart. "In here." |
 | **Lyla** | Asks "why?" about everything, and watches and records it all. | To lead with what she sees. "Daddy, I launch you." Her "why?" turns out to be the thing Morrow's worlds forgot, and it frees them. She never stops asking; she learns to choose too: "Why *not*?" | The family's memory. Her archive is the flip-book and the old living room. |
@@ -47,7 +47,8 @@ Paul's arc is the theme at family size. His first instinct is the machine god's 
 
 This thread runs under all three kids' arcs (PROPOSED):
 
-- **The rule is "every kid gets a job."** It's made on the first morning aboard ([chapter 11](storybook/CH11_BELLS_IN_THE_GOLD.md)), after the kids wreck the cockpit in twenty-two minutes: "We put them to use."
+- **The rule is "every kid gets a job."** **Maria** makes it (SD-138), the morning after the Crossing's calm, alone in the cabin with the twins while Paul gives Luke a flying lesson ([chapter 11](storybook/CH11_BELLS_IN_THE_GOLD.md)): "We put them to use."
+- **They learn their suits faster than the grown-ups.** Given a job, the kids work out tricks nobody showed them, such as Lyla's see-through visor and Luna's sticky goo, and the more they're used, the more they can do (SD-138).
 - **It's what every parent of small kids learns.** A bored kid finds something to do; a kid with a job is amazing. The story treats the chaos with affection, and the kids' curiosity is a strength the parents learn to aim.
 - **It grows:** from needing direction, to taking it, to giving it. The Market Moon walks the whole path ([the kids on missions](worlds/P1_MARKET_MOON.md#the-kids-on-missions)), and by the ending the grown kids direct their parents.
 - **It's the theme at bedtime size.** Morrow's machines answer a restless child by holding them still or doing it for them. The family answers with a job: not doing it for them, and not leaving them to it.

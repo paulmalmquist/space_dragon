@@ -42,7 +42,7 @@ The flag zipped its light across the grass to the next stop, where three more fl
 
 "Follow me, Mama!"
 
-Luke went. He flew the way he did everything, all at once: low over the fitness course with the flags lighting up one after another as he passed, a swing around the flagpole on his tether just because he could, then straight up the face of the gym like a firework, the light trail chasing along behind him.
+Luke went. He flew the way he did everything, all at once: swinging low over the fitness course on his glowing line with the flags lighting up one after another as he passed, a loop around the flagpole just because he could, then up the face of the gym, running straight up the bricks on his four thin iron legs, the light trail chasing along behind him.
 
 Maria followed in her bubble. Her suit flew the way she did: steady, careful, and not fast. Luke was faster. Much faster. By the time she reached the bottom of the gym wall, he was already at the top, and then he went over the edge of the roof and was gone.
 
@@ -134,7 +134,7 @@ Luna gasped. "HI!"
 
 "Hi," said the Core again. It turned out the Core could now say three words: *hi*, *yes* and *no*. The children spent the rest of the evening making sure it knew which was which.
 
-"Is Luke the fastest flier?"
+"Is Luke the best swinger?"
 
 "Yes."
 
