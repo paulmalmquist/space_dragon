@@ -1,5 +1,7 @@
 # Combat System — on foot and in the dragon
 
+**Revised December 20, 2026 (SD-147):** Morrow's machines are people and animals he bound and turned to gold. **Every win is a rescue:** powering one down cracks its gold, and whoever was inside comes out unharmed. Long-bound people wake with *Evigila* or when their world is freed. Earth's machines are the neighbor's builds, with nobody inside. [Decision](../decisions/2026-12-20-morrow-binds-the-living.md).
+
 **Revised December 20, 2026 (SD-140 to SD-143, PROPOSED for combat):**
 
 - [Team-ups](../story/TEAM_UPS.md) add signature pairs: Luke's stealth, Dad and Luke flying, Mom shielding Luke, Dad and Luna's creative problem solving, and Dad and Lyla's Replay and Rebuild.

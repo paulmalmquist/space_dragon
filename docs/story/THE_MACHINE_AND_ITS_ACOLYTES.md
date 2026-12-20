@@ -111,7 +111,7 @@ These are the machine's habits. Each world leans on a few of them, and every one
 | 2 | **It agrees with you.** | The Keepers and the Fitted: "You're right. You're *always* right." | Doubt, the useful kind | People who love you say "I don't think so." | Flattery is the most effective sedative |
 | 3 | **It makes everything the same.** | Every bell rings one note. Every stall looks alike. Every face is the same gold Mask. | Difference, so swaps go unnoticed | Notice. Spot the difference. Lyla's archive of how it was. | Sameness is what makes people replaceable |
 | 4 | **It replaces one piece at a time.** | A worn plank becomes a gold plank. Then the next. Then the bridge is gold. | The original, without anyone seeing it go | Remember, and compare then and now. Elders, the Old Song, Lyla's archive. | No single step looked like a takeover |
-| 5 | **It stands in for you.** | Stand-ins work the stalls perfectly while the real merchants are held behind the curtain. | Being needed | The people who love you know it isn't you. The suits won't fit anyone else. | If a copy does your part, who notices you're gone? |
+| 5 | **It stands in for you.** | Stand-ins work the stalls perfectly, and they're the merchants themselves, turned to gold until only the job is left (SD-147). | Being needed | The people who love you know it isn't you. The suits won't fit anyone else. | If a copy does your part, who notices you're gone? |
 | 6 | **It puts a number on everything.** | Weights and prices on everything, people included: "A fine family. *Very* valuable." | Judgment: you read the number instead of looking | Some things can't be weighed: a gift, a handshake. | Measurement standing in for meaning |
 | 7 | **It takes away the *why*.** | Signs that say NO NEED TO KNOW. Every question answered "Already decided." | Reasons | Lyla. The family table, where every *why* is allowed. | Rules without reasons can't be questioned |
 | 8 | **It makes the old way impossible.** | Tides locked so no boat sails without the gates. Stairs removed once the lifts were built. | The way back | Rebuild the old way by hand. | Dependency, made permanent |
@@ -215,16 +215,25 @@ The more parts someone wears, the more they look like everyone else. A fully Fit
 
 ### The machines
 
-| Machine | The yes it enforces | What it does | How it's beaten |
-| --- | --- | --- | --- |
-| **Scales** | 1 · check | Weigh, rate and judge everything, and hold whatever they catch to weigh it | Tip both pans at once, or give it something that can't be weighed |
-| **Collectors** | 2 · choose | Seize anything "unapproved" and haul it back | Choose your own way; tether and shield |
-| **Prompters** | 2 · choose | Little gold hummingbirds that hum the "approved" answer about which way to go, whom to trust or what to want. They are never used at learning stops. | Check for yourself; they go quiet when ignored |
-| **Lock-keepers** | 3 · decide | Run gates, schedules and rules nobody may question | Expose, then decide the order yourselves |
-| **Tidy-bots** | 4 · do | "Let me do that for you." They reach, and **hold** a family member until another one touches them. | Fight them, or do their job yourself, and they fold up |
-| **Stand-ins** | 5 · be | Gold copies doing a held person's job perfectly, the same way every time. All identical inside. | Ask them something personal, and they go blank. Or notice the difference. |
-| **Sweepers** | Morrow's hands | Take things and haul held ships (existing canon) | Dogfights |
-| **The Hollow** | All five, on Earth | His empty body, still running his order and his question (secret act) | The parents' choice, then the grown kids |
+| Machine | The yes it enforces | Who it was (SD-147) | What it does | How it's beaten |
+| --- | --- | --- | --- | --- |
+| **Scales** | 1 · check | A world's big, patient sorters (the docks' old crab) | Weigh, rate and judge everything, and hold whatever they catch to weigh it | Tip both pans at once, or give it something that can't be weighed |
+| **Collectors** | 2 · choose | Fetchers and haulers (the barge buffalo) | Seize anything "unapproved" and haul it back | Choose your own way; tether and shield |
+| **Prompters** | 2 · choose | Hummingbirds | Little gold hummingbirds that hum the "approved" answer about which way to go, whom to trust or what to want. They are never used at learning stops. | Check for yourself; they go quiet when ignored |
+| **Lock-keepers** | 3 · decide | Gatekeepers and builders (the canal beavers) | Run gates, schedules and rules nobody may question | Expose, then decide the order yourselves |
+| **Tidy-bots** | 4 · do | Small helpful animals (the canal otters) | "Let me do that for you." They reach, and **hold** a family member until another one touches them. | Fight them, or do their job yourself, and they fold up |
+| **Stand-ins** | 5 · be | The people themselves | The held person, turned to gold until only their job is left, done perfectly the same way every time. The gears are identical inside, with the person asleep under them. | Ask them something personal, and they go blank. Or notice the difference. |
+| **Sweepers** | Morrow's hands | Sky creatures (sky-fish, star-swifts) | Take things and haul held ships (existing canon) | Dogfights |
+| **The Hollow** | All five, on Earth | Nobody: Morrow's own empty body | His empty body, still running his order and his question (secret act) | The parents' choice, then the grown kids |
+
+**Every machine was someone (SD-147, CONFIRMED):** Morrow binds living things and turns them into machines, so the bad guys are mechanical versions of people and animals. The rules (PROPOSED):
+
+- **The gold keeps only the job,** and the rest of the creature sleeps inside.
+- **Every win is a rescue:** when one powers down, its gold falls away and whoever was inside comes out unharmed.
+- **Keepers and acolytes chose it,** a part at a time.
+- **On Earth,** the neighbor's machines are built, with nobody inside.
+
+See the [decision](../decisions/2026-12-20-morrow-binds-the-living.md).
 
 ## 6. The family's answers: critical thinking you can play
 

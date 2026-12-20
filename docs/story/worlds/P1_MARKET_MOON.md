@@ -33,7 +33,7 @@ A small moon covered in one enormous floating bazaar. Canals run between the sta
 **What the Keep holds now:**
 
 - **The tides,** locked behind gold sluice gates. The canals are flat, still and hard as glass. You can walk on them, and slide.
-- **The merchants,** held behind their stall curtains. Out front, at every stall, a gold **stand-in** calls out prices to nobody, perfectly, the same way every time.
+- **The merchants,** turned to gold at their own stalls (SD-147). Each gold **stand-in** calls out prices to nobody, perfectly, the same way every time, with the merchant asleep inside.
 - **The Fitted:** dock workers, porters and stallholders in gold Masks, going about the Keep's errands and murmuring *nothing to ask, nothing to lose*.
 - **The Market Dragon,** heavy and gold, curled around the clock tower inside a ring of Morrow's note.
 - **The Great Scale,** the Keep's heart, over the market square: a gold balance as big as a house, weighing the whole moon.
@@ -120,17 +120,19 @@ The tells, scattered across all five: she's awake in a held world and her tools 
 
 ## Machines
 
+**Every machine was someone (SD-147):** Morrow binds the moon's own people and animals, and the gold keeps only their job. Every one the family powers down lets someone out ([decision](../../decisions/2026-12-20-morrow-binds-the-living.md)).
+
 | Machine | Yes | What it does | How it's beaten |
 | --- | --- | --- | --- |
-| **Stand-ins** | 5 · be | Gold copies working the stalls while the real merchants are held behind the curtains | Ask one something personal ("What's your name?" "Merchant." "What do you like?" "Whatever you like.") and it goes blank and powers down. Lyla's scan shows they're all identical inside. |
-| **Tidy-bots** | 4 · do | Bow, say *let me do that for you*, and reach. A caught family member is **held** for a few seconds until any other family member touches them. | Fight them (weak to Exposed and Slipped; an alley-oop folds them up), or **do their job yourself**, and with nothing left to do, they bow and fold up. Or Luna finds the tiny gold plug behind the head and **Unplugs** them (SD-143). Her goo gums their joints too. |
-| **The Scales** | 4 · do, guarding the vault | A walking balance. Its pans tilt before they sweep, and whatever they catch is held while it's weighed. | Tip both pans at once |
-| **Lock-keepers** | 3 · decide | Bolted to the sluice gates. They tick before they slam. | Exposed by Lyla, then a Slide and Spy finish |
-| **Prompters** | 2 · choose | Little gold hummingbirds that hum "this way" along the approved route. Never at learning stops. | Ignore them and choose; they go quiet |
-| **The Collector** | 2 · choose | A big gold hauler that sweeps its claw before it grabs anything off the approved route | Water Rope, Sling Shield and the cart race |
+| **Stand-ins** | 5 · be | **The merchants themselves**, held so long the gold crept in and kept only the job (SD-147) | Ask one something personal ("What's your name?" "Merchant." "What do you like?" "Whatever you like.") and it goes blank and powers down. Lyla's scan shows identical gears, and her tilted visor shows the merchant asleep inside. *Evigila* (M2) wakes them one at a time, and all of them wake at the undo. |
+| **Tidy-bots** | 4 · do | **The canal otters**, who carried parcels across the water for a fish (SD-147). They bow, say *let me do that for you*, and reach. A caught family member is **held** for a few seconds until any other family member touches them. | Fight them (weak to Exposed and Slipped; an alley-oop folds them up), or **do their job yourself**, and with nothing left to do, they bow and fold up. Or Luna finds the tiny gold plug behind the head and **Unplugs** them (SD-143). Her goo gums their joints too. **Every one that folds sheds its gold, and an otter scampers off.** |
+| **The Scales** | 4 · do, guarding the vault | **The docks' old sorting crab**, a claw for each basket (SD-147): a walking balance with a pan on each claw. Its pans tilt before they sweep, and whatever they catch is held while it's weighed. | Tip both pans at once. The gold cracks like an old shell, and the crab sits blinking. |
+| **Lock-keepers** | 3 · decide | **The canal beavers** (PROPOSED), bolted to the sluice gates. They tick before they slam. | Exposed by Lyla, then a Slide and Spy finish. Freed beavers splash off. |
+| **Prompters** | 2 · choose | **Hummingbirds**, turned to little gold whispers that sit on your ear and hum "this way" along the approved route. Never at learning stops. | Ignore them and choose; they go quiet, the gold flakes off, and a real hummingbird zips away |
+| **The Collector** | 2 · choose | **The barge buffalo** (PROPOSED), who towed boats down the canals, now a big gold hauler that sweeps its claw before it grabs anything off the approved route | Water Rope, Sling Shield and the cart race |
 | **The Great Scale** | 1 · check | The Keep's heart | A gift (M5) |
 | **Hush-moths** | — | Grey fluttering things from the Quiet that soak up sound and dim colors. They're creatures, not Morrow's machines. | Noise scatters them |
-| **Sweepers** | Morrow's hands | The Gravel Run's thief and fighters | Dogfight |
+| **Sweepers** | Morrow's hands | **Sky creatures** (PROPOSED): the Gravel Run's thief is a great sky-fish, and its fighters are star-swifts, which tumble out when downed | Dogfight |
 
 ## Powers on this world
 
@@ -165,11 +167,11 @@ Each card follows the [mission anatomy](../THE_MACHINE_AND_ITS_ACOLYTES.md#7-mis
 | --- | --- |
 | **1. The brief** | **The Gravel Run:** Paul flies an asteroid-field chase after a Sweeper hauling a sleeping cargo pod. The dragon's wing gets bent, Roar Sonar is found, and the Sweeper escapes to the moon with the pod. On the landing field, **the Appraiser** greets them like old friends and offers to see to everything. The Caller, from the storage bay: "That's him. He said the first yes." |
 | **2. Go in** | The outer bazaar, flying under the lattice. Noise paints color. Optional: moth nests, a hidden ting. |
-| **3. Find out** | **Who's real?** Every stall is open and busy, with gold merchants calling prices to nobody. The passenger won't go near them. Lyla scans two, and they're identical inside. Paul asks one its name ("Merchant") and what it likes ("Whatever you like"), and it goes blank. Behind its curtain, the real merchant is held. One stall has no stand-in: the Bell-maker's, because she refused. |
+| **3. Find out** | **Who's real?** Every stall is open and busy, with gold merchants calling prices to nobody. The passenger won't go near them. Lyla scans two, and they're identical inside. Paul asks one its name ("Merchant") and what it likes ("Whatever you like"), and it goes blank. Lyla's tilted visor finds the merchant asleep inside: it was never a copy. One stall has no stand-in: the Bell-maker's, because she refused. |
 | **4. The turn** | Tidy-bots sweep down to "tidy" the strangers' mess, stacking the real merchants' wares into one gold heap and holding Lyla. The Appraiser's voice comes from every stall at once: "Please. Let us take care of this. You're our guests." |
 | **5. The fight** | **Tidy-bots** (Luna's first do-it-yourself win: she carries her own crate) and **Hush-moths**. Stand-ins are switched off with the **Ask** prompt, never fought. |
 | **6. The choice** | **The girls' first purchase.** The bell costs five shells, and they have none. Paul starts to say "Let me—", hears himself, and steps back: "Go on. You do it." Luna trades her last star cookie, and the Bell-maker teaches them the Handshake: the first handshake trade on the moon since the Keep. |
-| **7. The undo** | The stand-ins along the street fold up and go dark. Each stall is its merchant's again, waiting behind the curtain for the tide. Overhead, the lattice creaks. |
+| **7. The undo** | The stand-ins along the street fold up and go dark. Each stall is its merchant's again, asleep inside the dark gold and waiting for the word or the tide. Overhead, the lattice creaks. |
 | **8. Home** | Ferro is under the wing, already fixing it. The Core hums off-key at the gold patch, and the passenger hides behind Luna. That night, Paul tells Maria: "I almost did it for them." |
 | **Party** | Paul · Lyla · Luna |
 | **Learning stop** | **Stall Letters** (`a2w1_stall_letters_v1`). *Find It:* the stall with the **M**, then the **S**. *Work It Out* (Luke, from the dragon): "Two shells and three shells. How many shells?" |

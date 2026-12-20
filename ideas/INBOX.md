@@ -121,6 +121,29 @@ Receipt: **SD-100** · CONFIRMED musical direction. The [decision](../docs/decis
 
 ## Captured and connected
 
+### December 20, 2026 — Morrow binds the living (SD-147)
+
+Source: owner, Space Dragon chat, 10:48 a.m.
+
+> Morrow binds organic life and converts them to machine… it's how the bad guys will be illustrated. Mechanical versions of people / animals etc
+
+**SD-147 · CONFIRMED direction; the rules and creature assignments PROPOSED · in-progress.** [Decision](../docs/decisions/2026-12-20-morrow-binds-the-living.md).
+
+- **How it works:** the Hold, then gold creeping in until only the job is left.
+- **Every win is a rescue.**
+- **The Market Moon's creatures:** the otters are Tidy-bots, the old crab is the Scales, and the stand-ins are the merchants.
+- **Earth's machines are built,** with nobody inside.
+
+Routed into chapters 11–12, the machines table, the treatment, the Market Moon plan, combat, ledger, order and status.
+
+### December 20, 2026 — The dragon turns back to organic? (SD-146)
+
+Source: owner, Space Dragon chat, 10:47 a.m.
+
+> Could another twist be that the dragon actually turns back to organic? How would that work
+
+**SD-146 · OPEN; two versions PROPOSED · captured.** Recommended: it was always a dragon, Morrow's younger brother, bound first and packed into the pods by the shipwrights. Its gold falls away at the Heartnote. Alternative: it grows alive from shed scales. See [the decision](../docs/decisions/2026-12-20-morrow-binds-the-living.md#the-dragon-sd-146-open). Next: the owner picks a version, then it's written into the chapters and the Forge Ring plan.
+
 ### December 20, 2026 — Why it's called Space Dragon (SD-145)
 
 Source: owner, Space Dragon chat, 10:18 a.m.

@@ -98,7 +98,7 @@ But before she could say anything, Luke drew himself up to his whole height.
 
 "I'm *FIVE*," he said. "I can walk *MYSELF*."
 
-And he walked: right past it, very straight, very proud, all the way to the end of the pier and back again. The Tidy-bot watched him go, then come back, and its hands drifted down to its sides. It had nothing to carry. It bowed one last time, and folded itself up, and went dark.
+And he walked: right past it, very straight, very proud, all the way to the end of the pier and back again. The Tidy-bot watched him go, then come back, and its hands drifted down to its sides. It had nothing to carry. It bowed one last time, and folded itself up, and went dark. Then the gold slid off it like sand, and a small otter sat on the pier where it had been, looking very surprised to have nothing to carry. It slipped into the canal and was gone.
 
 Maria let out a breath she hadn't known she was holding.
 
@@ -182,7 +182,7 @@ And somewhere behind them, something large began to walk.
 
 It was the Scales.
 
-It came out of the dark between the crates on two long gold legs: a walking balance, tall as the vault's ceiling, with two great gold pans hanging from its arms on chains. Its voice was the voice from the grate. *Everything weighed. Everything fair.* And when it saw the lantern in Luke's hands, it stopped, and its pans began to tilt.
+It came out of the dark between the crates sideways, on six long gold legs: a crab, made all of gold and as tall as the vault's ceiling, holding up a great gold pan on chains from each claw. It was a walking balance. Its voice was the voice from the grate. *Everything weighed. Everything fair.* And when it saw the lantern in Luke's hands, it stopped, and its pans began to tilt.
 
 "*Unweighed*," it said.
 
@@ -202,7 +202,7 @@ For a second he just stood there, holding the lantern, with the great gold machi
 
 Then he put the lantern down very gently on a crate, and flew.
 
-He flew straight up past the Scales' long gold leg, ducked under its sweeping arm, and landed on the edge of the pan where Maria stood frozen, and grabbed her hand.
+He flew straight up past the Scales' long gold leg, ducked under its sweeping claw, and landed on the edge of the pan where Maria stood frozen, and grabbed her hand.
 
 The gold fell off her like sand.
 
@@ -223,6 +223,8 @@ After that, they fought it together.
 The trouble with a balance is that it has to *balance*. Every time the Scales swung one pan, the other one swung up, and while it swung, it was wobbly. So Maria bubbled the left pan, filling it up with a big floating shield-bubble that tugged upward. At the same moment, Luke hooked his tether onto the right pan and hung on it with his whole weight, pulling down.
 
 The Scales tilted. It tried to straighten. It tilted the other way. Its legs went wobbly, its voice stuttered, *everything weigh— everything fa— every—*, and with a long, sad groan, it tipped over sideways among the crates and folded up and went quiet.
+
+Then its gold cracked down the middle like an old shell and fell away in flakes, and in the middle of the flakes sat a crab: a real one, enormous and old and barnacled, the color of a wet stone, blinking its eyes on their stalks as if it had just woken from a very long nap. Maria had seen crabs like that painted on the old dock signs, sorting the fishermen's catch, a claw for each basket. That was all the gold had left on the outside: the sorting and the weighing. The rest of it had been asleep inside, all this time.
 
 From the edge of its fallen pan, a single drop of water fell.
 
@@ -356,7 +358,7 @@ Maria stayed a while anyway. The Bell-maker had gone home. The Caller was asleep
 | **Team-ups** | **Luke's stealth** through the vault, past rows of sleeping Tidy-bots, and **Maria shielding him** from outside ([team-ups](../TEAM_UPS.md)). **Mama's bag:** an orange slice "for later," which Luke gives back when she's freed: a health pack (SD-142). |
 | **The villains** | **The Appraiser**, through the grate: "Leave it here… Your boy shouldn't have to carry it." Maria: "He'll carry it." **Ferro** says *eventually*. |
 | **Learning stop** | **The vault crates**, at a standing point with no time pressure. *Find It:* the crate on berth **4**, or with the **S**. *Work It Out* (**Read It**): the crate labeled **sun**. The Core sounds out a word slowly on request, and help gives the same result. |
-| **Combat** | **The Scales** (mini-boss). Its pans tilt before they sweep. A caught family member is **held** (weighed) until a touch frees them, and nothing is lost. Tip both pans at once (Maria's bubble on one, Luke's tether on the other) and it can't balance, so it powers down. Before it: **Tidy-bots**, beaten by fighting or by doing it yourself ("I'm FIVE. I can walk MYSELF."), and **Hush-moths**, scattered by noise. |
+| **Combat** | **The Scales** (mini-boss). Its pans tilt before they sweep. A caught family member is **held** (weighed) until a touch frees them, and nothing is lost. Tip both pans at once (Maria's bubble on one, Luke's tether on the other) and it can't balance, so it powers down, its gold cracks, and the docks' old sorting crab sits blinking where it stood (SD-147). Before it: **Tidy-bots**, beaten by fighting or by doing it yourself ("I'm FIVE. I can walk MYSELF."), and each one sheds its gold and an otter slips into the canal; and **Hush-moths**, scattered by noise. |
 | **New powers** | **Maria's wand** (SD-137): the first moving water becomes a wand of living light in her hand. Her first charm, taught by the Bell-maker: ***Evigila***, which wakes one held person at a time. The word is spoken, never read, and the kids can say it with her. See [Maria's magic](../MACHINE_GOD_AND_ELEMENTAL_SUITS.md#marias-magic). |
 | **Shared moment** | **"Will I go away like that?"** Mother and son at the dock beside a child's first voyage. "Will you be sad?" "Yes. And proud. Both." Then Luke frees Maria from the Scales, the first time he carries her. See [family arcs](../FAMILY_ARCS.md). |
 | **Keepsake** | Luke handing the lantern up, on tiptoe, with Maria's hand on his shoulder. It returns in the ending's flip-book. |

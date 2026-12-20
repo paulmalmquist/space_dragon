@@ -42,7 +42,7 @@ It was a machine: long and sleek and shining, like a fish made of jewelry. Hangi
 
 "Not that one," said Paul, and went after it.
 
-The dragon dove into the rock field. Boulders went past on every side, close enough to see the craters on them. The little gold fighters came in fast, and the dragon rolled, and breathed, and a fighter went *pop* and spun away into the dark, out of the fight. Luna cheered so loudly that a patch of grey outside turned blue.
+The dragon dove into the rock field. Boulders went past on every side, close enough to see the craters on them. The little gold fighters came in fast, and the dragon rolled, and breathed, and a fighter went *pop*. Its gold burst open like a seedpod, and out tumbled a little silver star-swift, which shook itself and flapped away into the dark, out of the fight. Luna cheered so loudly that a patch of grey outside turned blue.
 
 The big Sweeper ducked behind a boulder. Paul went around it too tight, and the dragon's left wing clipped the rock with a *crunch* that everybody felt in their teeth.
 
@@ -190,15 +190,13 @@ The gold face held very still. "*Whatever you like.*"
 
 The gold merchant opened its mouth, and nothing came out. Its eyes flickered. Then it set the pot down very carefully on the counter, folded its hands, and went dark.
 
-Behind it, the stall had a curtain. Lyla tilted her visor sideways, the way she'd figured out back home, and went very still.
+Lyla tilted her visor sideways, the way she'd figured out back home, and looked *into* the dark gold merchant. She went very still.
 
 "Daddy," she whispered. "Somebody's IN there."
 
-Paul pulled back the curtain.
+She put the picture on Paul's visor. Under the gold, under all those gears that were the same as everybody else's, curled up small like someone asleep in a coat much too big for him, there was a man. A real one, with a round face and a grey beard and paint on his fingers. Pinned on the wall of the stall was a child's drawing of a pot. He'd made all those pots himself. You could tell. Every one of them was a little bit different.
 
-There, in the little room behind the counter, sat a man. A real one, with a round face and a grey beard and paint on his fingers. He was held, faintly gold and perfectly still, in the middle of eating a sandwich, with a child's drawing of a pot pinned up on the wall beside him. He'd made all those pots himself. You could tell. Every one of them was a little bit different.
-
-"They put a copy at the front," said Paul slowly, "and nobody noticed he was gone."
+"It's not a copy," said Paul slowly. "It's *him*. And nobody noticed."
 
 Maria's voice came very quietly through the radio. "Because they weren't looking."
 
@@ -226,13 +224,17 @@ The old woman's eyes snapped open. She looked at the three of them, and at the c
 
 "Why you not gold?" said Lyla.
 
-"They came round with those little gold whispers, you know," said the Bell-maker. "You wear them on your ear. They tell you the answer before you've even asked. *Never be unsure again*, they said." She sniffed. "I said, I *like* being unsure. That's how you find things out. So they put a copy at everyone else's stall, and they left me alone, and I've been ringing this bell ever since, so I wouldn't stop thinking." She looked at the gold merchants up and down the street. "It's very hard to stop thinking with a bell going off in your ear."
+"They came round with those little gold whispers, you know," said the Bell-maker. "Hummingbirds, they used to be. They sit on your ear and tell you the answer before you've even asked. *Never be unsure again*, they said." She sniffed. "I said, I *like* being unsure. That's how you find things out. Everybody else said yes. So the gold held them, and then it crept in, a little more every day, until all that was left on the outside was the job. The rest of them is in there, asleep." She looked at the gold merchants up and down the street. "They left me alone, because I wouldn't wear one. And I've been ringing this bell ever since, so I wouldn't stop thinking. It's very hard to stop thinking with a bell going off in your ear."
+
+"Can they wake up?" said Paul.
+
+"Oh, they can be woken," said the Bell-maker. "Somebody just has to know the word."
 
 ---
 
 The helpers came then.
 
-They were small, gold and smooth, about as tall as Luna, with round heads and soft blue eyes, and they came gliding out of every alley at once. They went straight for the stalls. They took down the awnings and folded them. They took the tables and stacked them. They took the real merchants' pots and baskets and hats and fruit, everything that wasn't gold, and swept it all into the middle of the street, into one enormous, perfectly organized heap.
+They were small, gold and smooth, about as tall as Luna, with round heads, soft blue eyes and whiskers of fine gold wire, and they came gliding out of every alley at once. They went straight for the stalls. They took down the awnings and folded them. They took the tables and stacked them. They took the real merchants' pots and baskets and hats and fruit, everything that wasn't gold, and swept it all into the middle of the street, into one enormous, perfectly organized heap.
 
 They were *tidying*. They were tidying the real things away.
 
@@ -250,7 +252,15 @@ Luna looked at it. She looked at her crate.
 
 And she did. She carried the crate the whole way back to its stall, staggering a little, and set it down with a *thump*. The helper stood there with its hands out, holding nothing, for a long moment. Then it bowed again, folded itself up neatly like a pocketknife, and went still. Its eyes went dark.
 
-Paul watched it. He'd been about to take the crate himself. Something about that little machine made him uncomfortable, the way it feels to hear your own voice on a recording.
+And then the gold cracked, and slid off it like sand, and there on the cobbles sat an otter. A real one: brown and sleek, with whiskers and little clever paws, holding nothing at all and looking extremely surprised about it.
+
+"…Hi," said Luna.
+
+The otter looked at her, and at her crate. Then it took one pear, very politely, and galloped off toward the canal with it.
+
+"Canal otters," said the Bell-maker from her stall, as if this were the most ordinary thing in the world. "They used to carry parcels across the water for a fish. The gold got the little ones first."
+
+Paul watched the place where the little machine had been. He'd been about to take the crate himself. Something about it made him uncomfortable, the way it feels to hear your own voice on a recording.
 
 More helpers came, and these ones weren't asking. They glided at the family with their hands out, bowing, *let me, let me, let me*. One reached Lyla before anyone could stop it and touched her shoulder, and Lyla went perfectly still, glowing gold, mid-step.
 
@@ -258,7 +268,7 @@ More helpers came, and these ones weren't asking. They glided at the family with
 
 "Stay close," said Paul. He cupped his hands. "Lyla. Up."
 
-He threw her, higher than her light-wings could take her, and at the top of her arc Lyla's visor swept the street. Every helper lit up with a bright ring on its back. Luna's goo went down in long stripes, and the helpers slid and spun and bumped into each other. Every ringed one went down with a tap and folded itself up.
+He threw her, higher than her light-wings could take her, and at the top of her arc Lyla's visor swept the street. Every helper lit up with a bright ring on its back. Luna's goo went down in long stripes, and the helpers slid and spun and bumped into each other. Every ringed one went down with a tap and folded itself up, and every one that folded cracked open, until the street was full of otters shaking the gold out of their fur and scampering for the water.
 
 Then the color started fading.
 
@@ -278,7 +288,7 @@ Every time a stall was standing again, a bell somewhere in it rang, and color bu
 
 Each stall had a sign with a big letter on it. The Core showed a card on Lyla's visor: an **M**. Lyla flew slowly down the street looking at every sign, very seriously, until she found it. "M!" A little music box inside the stall woke up and began to play. Then an **S**, and Luna got that one: "S! S for… SPLAT!" Another music box woke.
 
-And at every stall they put back, the girls stopped in front of the gold merchant and asked it questions until it went dark. "What your name?" "What you like?" "*Why?*" Lyla was extremely good at it. It turned out nothing in the universe could stand up to a three-year-old asking why.
+And at every stall they put back, the girls stopped in front of the gold merchant and asked it questions until it went dark. Each time, Lyla's tilted visor showed the person asleep inside it turn over, as if somebody had said their name in a dream. "What your name?" "What you like?" "*Why?*" Lyla was extremely good at it. It turned out nothing in the universe could stand up to a three-year-old asking why.
 
 ---
 
@@ -306,7 +316,7 @@ Paul reached for his belt, though he knew there was nothing there. He had no she
 
 He stopped.
 
-He heard it. *Let me.* He looked at the little gold helper folded up on the ground by the pear stall. He looked at the dark gold merchant at the pot stall, minding it so nobody had to. Then he looked at his daughters.
+He heard it. *Let me.* He looked at the otters sunning themselves along the canal wall, who had spent who knew how long saying *let me*. He looked at the dark gold merchant at the pot stall, with the potter asleep inside it, still minding it so nobody had to. Then he looked at his daughters.
 
 Paul took three steps back.
 
@@ -320,7 +330,7 @@ The Bell-maker raised her eyebrows. "That isn't five shells."
 
 The Bell-maker opened her mouth, and closed it, and then she laughed: a real laugh, the first she'd laughed in a very long time. "Fair enough," she said.
 
-She took the cookie. Then she held out her hand, palm open, the way the real merchants behind all those curtains must once have held out theirs.
+She took the cookie. Then she held out her hand, palm open, the way the merchants asleep inside all that gold must once have held out theirs.
 
 "On this moon," she said, "a deal is made with a handshake. You look the other person in the eye, and you decide for yourself if it's fair. Nobody checks it for you. Then you shake on it, and you sing a little song. Two notes, going up. It means *fair trade*."
 
@@ -378,7 +388,7 @@ Later, when the kids were asleep, Paul sat down next to Maria.
 
 "But you didn't."
 
-"No." He was quiet for a moment. "You know what was funny? Before I gave them jobs, they were a disaster. Moths, melons, hats. After, they found the whole thing. Lyla worked out the copies before I did."
+"No." He was quiet for a moment. "You know what was funny? Before I gave them jobs, they were a disaster. Moths, melons, hats. After, they found the whole thing. Lyla worked out the gold merchants before I did."
 
 "She usually does," said Maria, "once somebody tells her what she's looking for."
 
@@ -399,14 +409,14 @@ Maria looked out the window at the gold field, and the gold lattice, and the new
 | **Jobs** | In the bazaar, the girls scatter until Paul gives them jobs: **Lyla is lookout** (which starts the *find out*) and **Luna is on crates** (which wins the first Tidy-bot). See the [proposed sidekick note](../../decisions/2026-12-20-kids-go-on-missions.md#sidekick-note-proposed-unscheduled). |
 | **Undoes** | The Market Moon's fifth yes, *be*: "Let the stand-ins mind the stalls." See the [world plan](../worlds/P1_MARKET_MOON.md#mission-1-chapter-11--bells-in-the-gold--undoes-be). |
 | **Flying** | **The Gravel Run:** an asteroid-field chase after a Sweeper hauling a cargo pod, and the first fight with its fighters. The wing gets bent. The pod escapes toward the moon; it's Captain Nera's, found again in chapter 14. |
-| **Where** | The landing field and the outer bazaar: stalls under a gold lattice, canals still as glass, a gold stand-in at every counter. Fly anywhere under the lattice; above it, the Keep's hum makes the suits drift back down. The ringing bell is the guided path. |
-| **Find out** | **Who's real?** Lyla scans two stand-ins and finds them identical inside. The **Ask** prompt ("What's your name?" "What do you like?" "Why?") makes a stand-in go blank, and the real merchant is held behind its curtain. |
+| **Where** | The landing field and the outer bazaar: stalls under a gold lattice, canals still as glass, a gold stand-in at every counter, which is the merchant, turned to gold. Fly anywhere under the lattice; above it, the Keep's hum makes the suits drift back down. The ringing bell is the guided path. |
+| **Find out** | **Who's real?** Lyla scans two stand-ins and finds them identical inside. The **Ask** prompt ("What's your name?" "What do you like?" "Why?") makes a stand-in go blank, and Lyla's tilted visor finds the merchant asleep inside it. It isn't a copy: it's the merchant, turned to gold until only the job was left ([SD-147](../../decisions/2026-12-20-morrow-binds-the-living.md)). *Evigila* (chapter 12) wakes them one at a time. |
 | **Companion puzzle** | **Putting the street back.** Lyla scans where each piece belongs, Paul's **Repulsor Grip** floats it home, and Luna slides the crates back with goo. Every righted stall rings a bell and bursts color, and its stand-in is asked until it goes dark. |
 | **Team-ups** | **Dad and Lyla: Replay and Rebuild.** Lyla's Holo Replay shows the street as it stood before the Keep, and Dad rebuilds it from her picture ([team-ups](../TEAM_UPS.md)). |
 | **Learning stop** | **Stall Letters** (`a2w1_stall_letters_v1`). *Find It:* the stall with the **M**, then the **S**. *Work It Out* (Luke, from the dragon): "Two shells and three shells. How many shells?" |
-| **Combat** | **Tidy-bots** (debut): Standard. They bow, then reach, and a touch **holds** someone for a few seconds until family frees them. Beat them with **Power Toss → Sky Scan** (the family's **first alley-oop**: alley-oops start in Act II, SD-139) and goo, *or* by doing their job yourself. **Hush-moths** dim colors, and noise scatters them. **Stand-ins are never fought;** they're asked. |
+| **Combat** | **Tidy-bots** (debut): Standard. They bow, then reach, and a touch **holds** someone for a few seconds until family frees them. Beat them with **Power Toss → Sky Scan** (the family's **first alley-oop**: alley-oops start in Act II, SD-139) and goo, *or* by doing their job yourself. **Every win is a rescue** (SD-147): a folded Tidy-bot sheds its gold, and a canal otter scampers off. Downed Sweeper fighters let out star-swifts. **Hush-moths** dim colors, and noise scatters them. **Stand-ins are never fought;** they're asked. |
 | **The villains** | **The Appraiser**, the Keeper, greets them: flattery, a price on everyone, and an offer to "see to everything." **Ferro**, the traveling acolyte, joins as the dragon's mechanic (see [the acolytes](../THE_MACHINE_AND_ITS_ACOLYTES.md#ferro-the-traveling-acolyte)). |
-| **New powers** | **Roar Sonar** (the dragon). The **Ask** prompt, and **do it yourself**: a Tidy-bot with nothing left to do folds up. |
+| **New powers** | **Roar Sonar** (the dragon). The **Ask** prompt, and **do it yourself**: a Tidy-bot with nothing left to do folds up, and the otter inside goes free. |
 | **Shared moment** | **The girls' first purchase.** Paul starts to say "Let me—", hears himself, and steps back: "Go on. You do it." The first time your kid pays at the counter alone. See [family arcs](../FAMILY_ARCS.md). |
 | **Keepsake** | The little silver bell held up between the girls, with Dad three steps back. It returns in the ending's flip-book. |
 | **The galley** | The family's first batch (SD-144): the Bell-maker's tide salt, the canal pebble Paul brought back for Luke, and sweet water make **Tide Toffee**, which restores energy and goes into Mama's bag. Gentle **gathering walks** on each world fill the cupboard ([the galley](../TEAM_UPS.md#the-galley-where-the-bag-gets-filled-sd-144)). |
