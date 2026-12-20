@@ -14,7 +14,7 @@ Change canon only through `docs/decisions/`.
 
 | Document | What it holds | Status |
 | --- | --- | --- |
-| [The whole story, front to back](SPACE_DRAGON_FRONT_TO_BACK.md) | One continuous narrative from the living room to both endings, written to be listened to (NotebookLM). Folds in everything through SD-147, with the fights and puzzles told as what the family does. | PROPOSED read-through; canonical documents win on conflicts |
+| [The whole story, front to back](SPACE_DRAGON_FRONT_TO_BACK.md) | One continuous narrative from the living room to both endings, written to be listened to (NotebookLM). Folds in everything through SD-147, with the fights and puzzles told as what the family does. | PROPOSED read-through. It drafts the Hatchery, Spires, Forge and Viera missions for the first time, and tells SD-146 with the recommended version pending the owner's pick. Canonical documents win on conflicts. The file carries no repository notes, so it can be uploaded to NotebookLM as-is. |
 | [Current campaign structure](CAMPAIGN_STRUCTURE.md) | Earth; four exploration planets plus final Viera, five missions each; 25 stable slots; at most three family members per mission and leader/sidekick roles | CONFIRMED structure/party rules; names, mission content and detailed controls OPEN/PROPOSED |
 | [Act I: Build the Dragon](ACT_I_BUILD_THE_DRAGON.md) | The authoritative premise, scene order and open questions | CANON, with labeled proposals |
 | [Act I critique and refinements](ACT_I_CRITIQUE_AND_REFINEMENTS.md) | The SOS melody, the talking Core, the passenger creature, the seventh Bridge piece, the neighbor's grievance, the finale | PROPOSED, plus the living-material OWNER IDEA |

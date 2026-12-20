@@ -1,5 +1,3 @@
-<!-- Repository note (hidden when rendered): PROPOSED narrative read-through of the whole campaign, December 20, 2026, written for listening (NotebookLM audio overview). It follows CONFIRMED owner direction through SD-147 and tells the Hatchery, Spires, Forge and Viera missions for the first time as PROPOSED drafts. SD-146 (the dragon turns back to organic) is told with the recommended version, pending the owner's pick. Where this differs from a canonical document, the canonical document wins: the treatment (MACHINE_GOD_AND_ELEMENTAL_SUITS.md), the machines and acolytes, the Market Moon plan and the storybook chapters. -->
-
 # Space Dragon: The Whole Story, Front to Back
 
 *Written December 20, 2026, to be listened to. This is the story of Space Dragon told straight through, from the night the signal came to the last ending, with every change made so far. A few pieces are still being decided, and they're gathered at the very end.*
