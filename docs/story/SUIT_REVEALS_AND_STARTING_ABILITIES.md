@@ -1,5 +1,13 @@
 # Suit Reveals and Starting Abilities
 
+**Revised December 20, 2026 (SD-141 to SD-143):**
+
+- **Luna** stumbles onto **Unplug** on her first robot: she pulls its plug, and it powers down. Her goo also **gums up machine joints**.
+- **The twins** share a telepathic link and can **swap places** (from the Market Moon on).
+- **Maria** carries **Mama's bag** of health packs and buffs.
+
+See [team-ups](TEAM_UPS.md).
+
 **Revised December 20, 2026 (SD-135 to SD-137):** **Paul is Iron Man mixed with Darth Vader, not a strength specialist.** His kit is flight, repulsors, the blade and engineering. **Heavy Lift becomes Repulsor Grip:** the same marked-object rule, done with red palm beams instead of muscle, and never used on a person or creature. **Luke is Spider-Man with Iron Spider capabilities,** as C08 always said, and he flies by swinging. **Maria's elemental magic resembles Harry Potter:** a wand and spoken charms from the Market Moon on, while her Earth abilities stay as drafted. See the [decision](../decisions/2026-12-20-suits-magic-and-putting-kids-to-use.md).
 
 **Revised December 19, 2026 (SD-127):** **every suit flies, from the first night.** The reveal ends with the family's first flight together over the house, each suit in its own style. Thruster Hop becomes part of Paul's flight, and Dad's flight thrusters (SD-091) are his from the start. See the [decision](../decisions/2026-12-19-audio-overview-adjustments.md) and the [treatment](MACHINE_GOD_AND_ELEMENTAL_SUITS.md#why-the-suits-are-machines-on-earth).

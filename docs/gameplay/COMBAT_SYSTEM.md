@@ -1,5 +1,14 @@
 # Combat System — on foot and in the dragon
 
+**Revised December 20, 2026 (SD-140 to SD-143, PROPOSED for combat):**
+
+- [Team-ups](../story/TEAM_UPS.md) add signature pairs: Luke's stealth, Dad and Luke flying, Mom shielding Luke, Dad and Luna's creative problem solving, and Dad and Lyla's Replay and Rebuild.
+- The twins' link adds Twin Talk, Shared Sight, Swap and Slip the Hold.
+- Mama's bag adds health packs and buffs: snacks; juice box, brave sticker, high five, hug.
+- Luna's **Unplug** powers down machines that have a plug, and her goo **gums** machine joints.
+
+No fail state, one button per move.
+
 **Revised December 20, 2026 (SD-139, PROPOSED for combat):** Act I is a tutorial go-fetch. Its obstacles are light and beaten by one person's own move, and **alley-oop unlocks move to Act II**; the first is Paul tossing Lyla on the Market Moon. Alley-oops themselves (owner direction, October 29) and the Luke's Arena build are unchanged; this is story order, not implementation order. See the [decision](../decisions/2026-12-20-act-i-places-to-remember.md).
 
 **Revised December 19, 2026 (SD-127, PROPOSED for combat):** every suit flies. Alley-oops stay. A launch flings a flying partner faster and harder than any suit flies on its own. Flight in the on-foot builds (Luke's Playground, Luke's Arena) is OPEN and unscheduled. See the [decision](../decisions/2026-12-19-audio-overview-adjustments.md).

@@ -272,7 +272,7 @@ The girls didn't need to be told twice. They yelled, and stomped, and Luna's goo
 
 Then they put the street back.
 
-Lyla scanned the heap, and her visor showed where everything belonged: this awning went *there*, that table went *there*. Paul's palms lit red, and the heavy things rose on his repulsor beams, whole stall roofs and counters as big as cars, and floated back to where they went. Luna laid long pink stripes of goo down the street and sent crates of fruit sliding home, one after another, like a bowling alley in reverse.
+Lyla played the street back. Her Holo Replay spread out over the heap, faint and glowing: the street the way it had stood before the Keep, every awning and table and stall in its place, like a memory you could walk through. "There," she said, pointing. "And there. And *there*." Paul rebuilt it from her picture. His palms lit red, and the heavy things rose on his repulsor beams, whole stall roofs and counters as big as cars, and floated back to exactly where she showed him. It was the two of them, a three-year-old who remembered and a dad who built. Luna laid long pink stripes of goo down the street and sent crates of fruit sliding home, one after another, like a bowling alley in reverse.
 
 Every time a stall was standing again, a bell somewhere in it rang, and color burst out across it like a firework.
 
@@ -392,6 +392,7 @@ Maria looked out the window at the gold field, and the gold lattice, and the new
 | **Where** | The landing field and the outer bazaar: stalls under a gold lattice, canals still as glass, a gold stand-in at every counter. Fly anywhere under the lattice; above it, the Keep's hum makes the suits drift back down. The ringing bell is the guided path. |
 | **Find out** | **Who's real?** Lyla scans two stand-ins and finds them identical inside. The **Ask** prompt ("What's your name?" "What do you like?" "Why?") makes a stand-in go blank, and the real merchant is held behind its curtain. |
 | **Companion puzzle** | **Putting the street back.** Lyla scans where each piece belongs, Paul's **Repulsor Grip** floats it home, and Luna slides the crates back with goo. Every righted stall rings a bell and bursts color, and its stand-in is asked until it goes dark. |
+| **Team-ups** | **Dad and Lyla: Replay and Rebuild.** Lyla's Holo Replay shows the street as it stood before the Keep, and Dad rebuilds it from her picture ([team-ups](../TEAM_UPS.md)). |
 | **Learning stop** | **Stall Letters** (`a2w1_stall_letters_v1`). *Find It:* the stall with the **M**, then the **S**. *Work It Out* (Luke, from the dragon): "Two shells and three shells. How many shells?" |
 | **Combat** | **Tidy-bots** (debut): Standard. They bow, then reach, and a touch **holds** someone for a few seconds until family frees them. Beat them with **Power Toss → Sky Scan** (the family's **first alley-oop**: alley-oops start in Act II, SD-139) and goo, *or* by doing their job yourself. **Hush-moths** dim colors, and noise scatters them. **Stand-ins are never fought;** they're asked. |
 | **The villains** | **The Appraiser**, the Keeper, greets them: flattery, a price on everyone, and an offer to "see to everything." **Ferro**, the traveling acolyte, joins as the dragon's mechanic (see [the acolytes](../THE_MACHINE_AND_ITS_ACOLYTES.md#ferro-the-traveling-acolyte)). |

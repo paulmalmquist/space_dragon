@@ -60,6 +60,15 @@ After Act I, the chapters follow the [campaign](../CAMPAIGN_STRUCTURE.md): The C
 
 No suit team-ups are needed to find anything, and each chapter teaches one or two of everyone's own moves. Each Act I chapter's Play it box has a **place to remember**: the place itself, as the family knows it, kept in Lyla's archive for the house they're leaving. Alley-oops start in Act II ([decision](../../decisions/2026-12-20-act-i-places-to-remember.md)).
 
+**Team-ups start in Act II** (SD-140 to SD-142). Each pair has a kind of mission it's best at, and every other pair still works ([team-ups](../TEAM_UPS.md)):
+- Luke does stealth;
+- Dad and Luke fly together;
+- Mom shields Luke;
+- Dad and Luna solve problems creatively;
+- Dad and Lyla replay and rebuild;
+- the twins talk mind to mind and swap places;
+- Mom carries the health packs and power-ups.
+
 **Home is the hub.** The house, the backyard and the Core are where every chapter starts and ends. Each new piece the family brings home changes something there for good: the Builder Bugs, the star map, the Core glowing at night, the passenger, the wings.
 
 **Everyone flies, from the first night** (SD-127). Each suit flies its own way: Paul's rocket-fast thrusters (Iron Man mixed with Darth Vader, SD-135), Maria's floating bubble, Luke's swinging on tether lines and iron spider legs (SD-136), Luna's bouncy bursts and Lyla's drifting light-wings. The dragon is still the only way between worlds. A launch flings someone faster and harder than they can fly alone.
@@ -70,7 +79,7 @@ No suit team-ups are needed to find anything, and each chapter teaches one or tw
 | --- | --- |
 | 1 | All five suits, their starting moves, and **flight** |
 | 2 | Maria's Soothe and Healing Pulse; the passenger; **the suits translate** |
-| 3 | Lyla's Scan and Luna's Splat; tricks the girls find themselves (see-through visor, sticky goo); the Builder Bugs |
+| 3 | Lyla's Scan and Luna's Splat; tricks the girls find themselves (see-through visor, sticky goo); Luna's goo gums up machines, and she **stumbles onto Unplug** (SD-143); the Builder Bugs |
 | 4 | Luke's Tether; Maria's Family Shield; the star map |
 | 5 | Paul's Dragon Punch and Repulsor Grip; the cart race |
 | 6 | Lyla's inside-scan; Paul's repulsor wave; the wings |

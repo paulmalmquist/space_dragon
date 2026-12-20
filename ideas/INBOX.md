@@ -121,6 +121,39 @@ Receipt: **SD-100** · CONFIRMED musical direction. The [decision](../docs/decis
 
 ## Captured and connected
 
+### December 20, 2026 — Team-ups, the twins' link, Mama's bag, and Luna's Unplug (SD-140 to SD-143)
+
+Source: owner, Space Dragon chat, 10:08 a.m.:
+
+> Luke does stealth missions.
+>
+> Dad and Luke do shared flying missions
+>
+> Mom and Luke do shared missions where she shields him
+>
+> Dad and Luna do shared creative problem solving
+>
+> Dad and Lyla do missions together (need idea)
+>
+> Twins can communicate telepathically and other potential for interesting collaboration, such as trade places instantly … make use of that
+>
+> Other combos need to be available
+>
+> Mom carries the equivalent of health packs and power up buffs
+
+And at 10:10 a.m.:
+
+> Luna discovers how to unplug some bad guys and her goo breaks them and we stumble into this
+
+**SD-140 to SD-143 · CONFIRMED direction; mechanics PROPOSED · in-progress.** [Decision](../docs/decisions/2026-12-20-team-ups-twin-link-and-mamas-bag.md), [team-ups](../docs/story/TEAM_UPS.md).
+
+- **SD-140, signature pairs:** Dad and Lyla's proposed idea is **Replay and Rebuild**. Every other pair still has a move.
+- **SD-141, the twins:** Twin Talk, Shared Sight, Swap and Slip the Hold. The link wakes on the Market Moon at the canal gates.
+- **SD-142, Mama's bag:** snacks as health packs; juice box, brave sticker, high five and hug as buffs.
+- **SD-143, Luna:** she stumbles onto **Unplug** and gumming goo on her first robot in chapter 3.
+
+Chapters 3, 11 and 12 and the Market Moon plan updated. Routed into the ledger, order of operations, status, story index and banners. Next: owner reactions.
+
 ### December 20, 2026 — Act I: knowing where to look, in the places to remember (SD-139)
 
 Source: owner, Space Dragon chat, 10:02 a.m.

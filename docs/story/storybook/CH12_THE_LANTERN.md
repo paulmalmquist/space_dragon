@@ -128,7 +128,9 @@ Maria looked at the dark inside the vent. Every part of her wanted to say *no, t
 
 "Okay," she said. "I'll be right here."
 
-Luke squeezed in, and his boots disappeared, and he was gone. Gold machines came gliding out from somewhere to stop him, sweeping their arms along the wall, and Maria threw up her shield and held them back, hovering outside the vent with her heart going very fast, listening to her son wriggle through the dark where she couldn't follow. Inside, Luke hooked his tether around the counterweight chain and pulled.
+Before he went, Maria reached into the pouch on her belt, the one that always had one more of everything, and pressed an orange slice into his hand. "For later."
+
+Luke squeezed in, and his boots disappeared, and he was gone. Gold machines came gliding out from somewhere to stop him, sweeping their arms along the wall, and Maria threw up her shield and held them back, hovering outside the vent with her heart going very fast, listening to her son wriggle through the dark where she couldn't follow. Inside, the vent opened into a dark little room, and the room was full of Tidy-bots, folded up asleep in rows like umbrellas in a stand. Luke went through them on his tiptoes, iron legs tucked in, holding his breath, the way you walk past a sleeping baby. Halfway across, one of them opened a soft blue eye. Luke froze. It looked at the dark, and at nothing, and closed it again. Luke let his breath out very, very slowly, reached the far wall, hooked his tether around the counterweight chain and pulled.
 
 The door rolled open with a deep *boom*.
 
@@ -209,6 +211,10 @@ Maria blinked. She was standing in a giant gold pan, fifteen feet in the air, an
 "I got you," said Luke.
 
 Maria looked at him for a long second. "You did," she said.
+
+Luke dug in his pocket and held out the orange slice. It was a little squashed. "For later," he said. "It's later."
+
+Maria ate it, there in the giant gold pan, and the tiredness the gold had left in her arms went away all at once.
 
 ---
 
@@ -347,6 +353,7 @@ Maria stayed a while anyway. The Bell-maker had gone home. The Caller was asleep
 | **Where** | The canals and the docks, flying low or sliding on water held still as glass. The canals are open to explore, with the lamp stall, fish lane and hidden moth nests. The guided path is the Tidy-bots' gold scuff trail. |
 | **Find out** | **Where do the deliveries go?** Ferro says they deliver everything, *eventually*. The scuff trail leads to the vault, where thousands of gifts wait under dull old tags. Luke works it out: "Eventually is *never*." |
 | **Companion puzzle** | **The vault door.** Only Luke fits through the vent. He goes in alone and tethers the counterweight chain, while Maria hovers outside with her **Family Shield** holding back the sweeping arms. |
+| **Team-ups** | **Luke's stealth** through the vault, past rows of sleeping Tidy-bots, and **Maria shielding him** from outside ([team-ups](../TEAM_UPS.md)). **Mama's bag:** an orange slice "for later," which Luke gives back when she's freed: a health pack (SD-142). |
 | **The villains** | **The Appraiser**, through the grate: "Leave it here… Your boy shouldn't have to carry it." Maria: "He'll carry it." **Ferro** says *eventually*. |
 | **Learning stop** | **The vault crates**, at a standing point with no time pressure. *Find It:* the crate on berth **4**, or with the **S**. *Work It Out* (**Read It**): the crate labeled **sun**. The Core sounds out a word slowly on request, and help gives the same result. |
 | **Combat** | **The Scales** (mini-boss). Its pans tilt before they sweep. A caught family member is **held** (weighed) until a touch frees them, and nothing is lost. Tip both pans at once (Maria's bubble on one, Luke's tether on the other) and it can't balance, so it powers down. Before it: **Tidy-bots**, beaten by fighting or by doing it yourself ("I'm FIVE. I can walk MYSELF."), and **Hush-moths**, scattered by noise. |

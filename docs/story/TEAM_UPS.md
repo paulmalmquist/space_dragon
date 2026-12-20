@@ -1,0 +1,104 @@
+# Team-Ups: Who Works Best With Whom
+
+**Date:** December 20, 2026 · **Tracking:** SD-140 (signature pairs), SD-141 (the twins' link), SD-142 (Mama's bag) · [decision](../decisions/2026-12-20-team-ups-twin-link-and-mamas-bag.md)  
+**Status:** the owner's direction quoted below is CONFIRMED. The mechanics, the Dad-and-Lyla idea, the other pairs and the item names are PROPOSED.  
+**Source:** owner, Space Dragon chat, December 20, 2026, 10:08 a.m.:
+
+> Luke does stealth missions.
+>
+> Dad and Luke do shared flying missions
+>
+> Mom and Luke do shared missions where she shields him
+>
+> Dad and Luna do shared creative problem solving
+>
+> Dad and Lyla do missions together (need idea)
+>
+> Twins can communicate telepathically and other potential for interesting collaboration, such as trade places instantly … make use of that
+>
+> Other combos need to be available
+>
+> Mom carries the equivalent of health packs and power up buffs
+
+## The rules
+
+- **Signature pairs, not locked pairs.** Each pair below has a kind of mission it's best at. **Every other combination is still available** and still has something to do together.
+- **Team-ups start in Act II.** Act I is the tutorial go-fetch, where somebody knows where to look ([SD-139](../decisions/2026-12-20-act-i-places-to-remember.md)). Act I only plants the seeds.
+- **The party cap stands:** at most three family members on a mission, one of them a grown-up. A signature pair is usually the leader and the sidekick.
+- **No fail state, nothing needs reading,** and every team move is triggered by one button. Stealth follows the rule already built in [Luke's Arena](../decisions/2026-11-16-lukes-arena-abilities-and-stealth.md).
+
+## Signature missions
+
+| Who | Kind of mission | How it plays (PROPOSED) | Seed in Act I | On the Market Moon |
+| --- | --- | --- | --- | --- |
+| **Luke** | **Stealth** (CONFIRMED) | Luke goes where nobody else fits and nobody sees him: through vents and shadows, past patrols and sleeping machines. A robot sees him only in range, inside its cone, at or below its eye line and with no cover between them. That's the Arena's rule, drawn on the floor. Getting seen is never a failure: the robot loses interest, or a parent steps in. | The skylight on his school roof ([chapter 4](storybook/CH04_ROOFTOP_STARS.md)) | **M2:** through the vault vent and past rows of sleeping Tidy-bots ([chapter 12](storybook/CH12_THE_LANTERN.md)) |
+| **Dad and Luke** | **Flying** (CONFIRMED) | Rocket and swinger together: Dad flies fast in straight lines, Luke swings and darts. They do formation runs, chases, races and tows, with Dad pulling Luke on his line and Luke flinging off at the end. Later comes the [Tunnel Run](../decisions/2026-11-17-tunnel-run-and-dads-flight.md) with Luke aboard, and Luke learning to fly the dragon. | Countdown, the father-and-son mission at a site where nobody's allowed to fly ([chapter 7](storybook/CH07_COUNTDOWN.md)) | Luke's first flying lesson on the lane ([chapter 11](storybook/CH11_BELLS_IN_THE_GOLD.md)); **M5:** the clock tower |
+| **Mom and Luke** | **She shields him** (CONFIRMED) | Luke does the daring part (sneaking, grabbing, climbing) while Maria's shield covers him, as a dome over him or a lid over the danger. It's the protecting-and-letting-go story in play. | The skylight lid ([chapter 4](storybook/CH04_ROOFTOP_STARS.md)) | **M2:** she holds back the vault's arms while he's inside. **M4:** she shields the cart he escorts. |
+| **Dad and Luna** | **Creative problem solving** (CONFIRMED) | Open puzzles with more than one answer. Luna invents ("what if we goo it?"), and Dad builds what she imagines with his repulsors and Knit Repair. Slippery or sticky goo, beams that hold and push: the fun is in finding a way nobody planned. Any answer that works, works. | The warehouse store ([chapter 5](storybook/CH05_HEAVY_HAUL.md)) | **M5:** the jammed bell. Luna's idea, Dad's beams. |
+| **Dad and Lyla** | **Replay and Rebuild** (PROPOSED, answering "need idea") | Lyla remembers how something was: her Holo Replay plays it back, and her see-through visor finds what's broken inside and *why*. Dad rebuilds it from her picture with Repulsor Grip and Knit Repair. These are investigation-and-repair missions: a bridge, a street, a lighthouse, the inside of one of Morrow's machines. It's the theme in a pair: a machine's copy against a child's memory of how it really was. **A second option:** recon flights with Lyla on Dad's shoulders, steering him by the helmet. | Lyla steering Dad to the drip in the cart roof ([chapter 6](storybook/CH06_PARKING_LOT_CHASE.md)) | **M1:** putting the street back. Lyla replays how it stood before the Keep, and Dad rebuilds it beam by beam ([chapter 11](storybook/CH11_BELLS_IN_THE_GOLD.md)). |
+| **Luna and Lyla** | **The twins' link** (CONFIRMED) | Telepathy and swapping places. See below. | The girls' silent conversations, and their own preschool | **M3:** the link wakes up at the gates |
+
+## The twins' link (SD-141)
+
+**CONFIRMED:** the twins can communicate telepathically, and have other ways to work together, such as trading places instantly.
+
+**Where it comes from (PROPOSED).** The twins have always had silent conversations: one look, and they've decided something. The suits adapt to their wearers, and with these two, they made the silent conversations real. They find the link themselves, the way they found their other tricks. It first happens on the Market Moon, when a closing gate separates them at the canal (M3).
+
+**What it does (PROPOSED):**
+
+| Power | What it does | How it's used |
+| --- | --- | --- |
+| **Twin Talk** | They hear each other's thoughts, at any distance, including one aboard the dragon and one on the mission. | Coordinating from two places at once; the twin aboard can still help with her job |
+| **Shared Sight** | One twin sees what the other's visor sees. Lyla's scan rings show up for Luna too. | Luna aims at what Lyla found, even through a wall |
+| **Swap** | One button, and they instantly trade places in a sparkle of pink and Lyla's color. It only works when both are on the same mission and in the same area, so it can never move anyone on or off a mission. | Getting the right power to the right place (Lyla scouts through a gap, then swaps so Luna's goo is inside); two switches in two places; a dodge |
+| **Slip the Hold** | When a machine grabs one twin, she swaps, and its grip closes on empty air. Both twins are free. | Against Tidy-bots and Scales |
+
+**Guardrails:**
+
+- **It's warm, never eerie.** No glowing eyes, no voices in the dark: it's two sisters who always knew what the other was thinking, now with a little help.
+- **It's for the two of them,** never used to separate a child from the party's grown-up. Swap works only within one area of one mission.
+- **One button,** and a single player can trigger it. At the couch, it can be both girls pressing together.
+
+## Mama's bag (SD-142)
+
+**CONFIRMED:** Mom carries the equivalent of health packs and power-up buffs.
+
+**How it's played (PROPOSED).** Every parent knows the bag that has one more of everything. Maria's suit has a pouch, and it always has one more.
+
+| Item | What it is in the game |
+| --- | --- |
+| **Orange slice, crackers, water** | **Health packs.** They restore a family member's suit energy (the Arena's four points), or bring them back from being bonked right away. |
+| **Juice box** | A **buff**: faster for a little while |
+| **Brave sticker** | A **buff**: a small shield that takes one bonk |
+| **High five** | A **buff**: the next move hits harder |
+| **Hug** | A full restore, and it frees anyone from a Hold |
+
+- **Who hands them out.** On a mission, Maria offers them: automatically as a sidekick when someone's low, or with a tap on a family member when she's the leader.
+- **When Mom stays home,** she packs the bag before they go: "Mama packed you snacks." So the party always has a few, whoever's leading.
+- **Refills** at home, and aboard the dragon.
+- **From the Market Moon on,** her charms power them up. For example, *Undara* turns a brave sticker into a floating water bubble.
+- **Guardrails:**
+  - No fail state: the items make things easier and faster, never possible-or-not.
+  - Story progress never depends on them.
+  - The snacks are plain, generic and healthy, with no brands.
+  - Nothing tracks or teaches eating.
+
+## Every other pair (PROPOSED)
+
+"Other combos need to be available" (CONFIRMED). Each pair has at least one move or mission shape:
+
+| Pair | Together |
+| --- | --- |
+| **Mom and Dad** | **Bubble Rocket:** her bubble launches him. The grown-ups' rescue missions: one shields, one carries. |
+| **Mom and Luna** | **Sticky Shelter:** goo walls under Maria's dome, for holding a spot while everyone else gets somewhere |
+| **Mom and Lyla** | **Lost and Found:** Lyla finds held people with her see-through visor, and Maria wakes them with *Evigila* |
+| **Luke and Luna** | **Speed runs:** Luna's goo ramps and slides fling Luke's swings farther |
+| **Luke and Lyla** | **Scout and Sneak:** Lyla watches the patrols' cones from above and tells Luke when to move. His stealth, her eyes. |
+| **Any three** | The PROPOSED **Three Together** chain, from Act II |
+
+## Where it lands
+
+- [Market Moon plan](worlds/P1_MARKET_MOON.md): each mission names its signature pair.
+- [Chapter 11](storybook/CH11_BELLS_IN_THE_GOLD.md): Dad and Lyla replay and rebuild the street.
+- [Chapter 12](storybook/CH12_THE_LANTERN.md): Luke's stealth through the vault, Maria shielding him, and an orange slice from Mama's bag.
+- [Storybook guide](storybook/README.md).

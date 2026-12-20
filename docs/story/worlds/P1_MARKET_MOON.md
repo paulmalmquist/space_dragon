@@ -111,7 +111,7 @@ The tells, scattered across all five: she's awake in a held world and her tools 
 | Machine | Yes | What it does | How it's beaten |
 | --- | --- | --- | --- |
 | **Stand-ins** | 5 · be | Gold copies working the stalls while the real merchants are held behind the curtains | Ask one something personal ("What's your name?" "Merchant." "What do you like?" "Whatever you like.") and it goes blank and powers down. Lyla's scan shows they're all identical inside. |
-| **Tidy-bots** | 4 · do | Bow, say *let me do that for you*, and reach. A caught family member is **held** for a few seconds until any other family member touches them. | Fight them (weak to Exposed and Slipped; an alley-oop folds them up), or **do their job yourself**, and with nothing left to do, they bow and fold up |
+| **Tidy-bots** | 4 · do | Bow, say *let me do that for you*, and reach. A caught family member is **held** for a few seconds until any other family member touches them. | Fight them (weak to Exposed and Slipped; an alley-oop folds them up), or **do their job yourself**, and with nothing left to do, they bow and fold up. Or Luna finds the tiny gold plug behind the head and **Unplugs** them (SD-143). Her goo gums their joints too. |
 | **The Scales** | 4 · do, guarding the vault | A walking balance. Its pans tilt before they sweep, and whatever they catch is held while it's weighed. | Tip both pans at once |
 | **Lock-keepers** | 3 · decide | Bolted to the sluice gates. They tick before they slam. | Exposed by Lyla, then a Slide and Spy finish |
 | **Prompters** | 2 · choose | Little gold hummingbirds that hum "this way" along the approved route. Never at learning stops. | Ignore them and choose; they go quiet |
@@ -135,13 +135,13 @@ The element comes back the way the water does, a little at a time:
 
 ## The five missions
 
-| Ch | Mission | Undoes | Leads | Sidekick | Third | Aboard the dragon |
-| --- | --- | --- | --- | --- | --- | --- |
-| 11 | **Bells in the Gold** | 5 · be | Paul | Lyla | Luna | Maria, Luke |
-| 12 | **The Lantern** | 4 · do | Maria | Luke | — | Paul, Luna, Lyla |
-| 13 | **The Canal Gates** | 3 · decide | Lyla | Luna | Maria | Paul, Luke |
-| 14 | **The Escort** | 2 · choose | Luke | Maria | Lyla | Paul, Luna |
-| 15 | **The Handshake** | 1 · check | Luna | Paul | Luke | Maria, Lyla |
+| Ch | Mission | Undoes | Leads | Sidekick | Third | Aboard the dragon | Team-up ([SD-140](../TEAM_UPS.md)) |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 11 | **Bells in the Gold** | 5 · be | Paul | Lyla | Luna | Maria, Luke | Dad and Lyla: Replay and Rebuild |
+| 12 | **The Lantern** | 4 · do | Maria | Luke | — | Paul, Luna, Lyla | Luke's stealth; Mom shields Luke |
+| 13 | **The Canal Gates** | 3 · decide | Lyla | Luna | Maria | Paul, Luke | The twins' link wakes up |
+| 14 | **The Escort** | 2 · choose | Luke | Maria | Lyla | Paul, Luna | Mom shields Luke; Scout and Sneak |
+| 15 | **The Handshake** | 1 · check | Luna | Paul | Luke | Maria, Lyla | Dad and Luna, creative; Dad and Luke, flying |
 
 **Tally on this world:** each child goes on three missions, Maria on three and Paul on two. The next world gives Paul the extra. One grown-up goes, and one stays aboard with the Caller, the passenger and, from M1 on, Ferro.
 
@@ -192,6 +192,7 @@ Each card follows the [mission anatomy](../THE_MACHINE_AND_ITS_ACOLYTES.md#7-mis
 | **3. Find out** | **Who decides?** Each gate has a gold sign, THE GATES KNOW BEST, and a schedule that loops forever: open, close, open, close, never long enough for any water to pass. Ferro tells the twins the "right" order, which is the schedule's. Lyla's new **Ripples** show where the water actually wants to go, and the twins work out their own order: 3, then 4, then 5. |
 | **4. The turn** | When the first water touches Nera's hull, she wakes. But the Appraiser got to her first: "They're here for your ship." She locks herself in her cabin and won't help. "Nobody does anything for nothing." Across the canal, Lyla records a tall silver-gold figure on a balcony with the Appraiser, who then leaves along the gold line. The Caller, very quietly: "The herald." |
 | **5. The fight** | **Lock-keepers** tick before they slam the gates. Exposed by Lyla, then a Slide and Spy finish. **Sluice turrets** spray, and Maria's shield blocks them. |
+| **The twins' link** | **It wakes up here** (SD-141). A Lock-keeper slams a gate between the twins, one on each bank. Lyla, alone, hears Luna in her head: *I'm here.* They work out the rest fast, the way they work out everything: **Swap** to put Luna's goo on the Lock-keeper's side, **Shared Sight** so Luna aims at what Lyla's Ripples show, and **Slip the Hold** when a Lock-keeper grabs. Maria, on the bank, hears none of it, and just sees her daughters suddenly working like one person. See [team-ups](../TEAM_UPS.md#the-twins-link-sd-141). |
 | **6. The choice** | **Taking turns.** Each gate has one big wheel, and the twins both want to turn it. Maria doesn't decide for them: "You two decide." They argue, then find that the wheel only turns when four hands push together. |
 | **7. The undo** | The schedule signs go dark, and the gates stay open. One canal runs, and Nera's ship floats. |
 | **8. Home** | Nera comes out on deck. "What do you want for it?" Lyla: "Why you think we *want* something?" Nera has no answer. |
@@ -227,6 +228,7 @@ Each card follows the [mission anatomy](../THE_MACHINE_AND_ITS_ACOLYTES.md#7-mis
 | **2. Go in** | The market square, the clock tower and the Great Scale overhead, with the whole held market around it |
 | **3. Find out** | **What can't be weighed?** The Appraiser's ledger puts a weight on everything, people included, and anything of equal weight is "the same." Interchangeable. Luke works out what the Scale actually does: it weighs what you *get*. "If you give it away, there's nothing on the other side!" |
 | **4. The turn** | The Appraiser offers Luna anything in the market for her bell: "Name it. Anything you like. Weighed fair." The Prompters all hum *take the deal*. |
+| **Team-ups** | **Dad and Luna, creative:** the jammed clapper is Luna's idea (goo the track, then Dad's beams swing it). **Dad and Luke, flying:** up the clock tower together. **Mama's bag:** Maria packed snacks before they left. |
 | **5. The fight** | **The Great Scale** (boss, three phases, no fail state). **Phase 1:** its arms try to weigh the family, and Holds pin them for a moment until a touch frees them. **Phase 2:** Tidy-bots swarm to "help," and doing their jobs yourself powers them down. **Phase 3:** it can't be broken by force. Luke tethers the clock tower's rope, Paul's Repulsor Grip frees the jammed clapper, and Luna rings the little bell, the first bell the market has heard in an age. The merchants' hands twitch. |
 | **6. The choice** | **Giving first.** Luna, who once yelled "MINE" at every toy, holds out the bell to Captain Nera before anyone asks. It's not for the Appraiser, and not for a deal. Nera looks at it a long time, then shakes her hand. Two rising notes. Paul stands beside Luna and doesn't step in. |
 | **7. The undo** | A gift has nothing on the other side to weigh. The Great Scale tips, can't balance, and cracks. The tides come back, and the boats lift. Ama's child sails out with the lantern while she waves. The merchants step out from behind their curtains and finish their haggling mid-sentence. The gold ring around the clock tower shatters, and the **Market Dragon** wakes. **Tide** wakes in all five suits. The Appraiser walks out into the lanes. |

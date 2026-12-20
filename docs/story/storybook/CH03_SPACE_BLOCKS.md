@@ -174,6 +174,26 @@ Lyla caught it. Mostly. It bounced off her helmet first.
 
 Somewhere inside her visor, very quietly, something went *ding*. She'd kept that one: the two of them flying out of the bottom of the twisty slide in one heap, into the secret spot.
 
+The robot iguana tried to get up. It couldn't. Goo had got into every one of its little joints, and its legs went *clunk, clunk, cl—* and stuck, like a toy with sand in it.
+
+Luna crouched down beside it. On its back, half hidden under the too-shiny scales, was a little cord with a plug on the end, tucked into a little socket. It looked exactly like the cable she'd pulled out of the Core that morning.
+
+Luna had been unplugging things her whole life. She didn't even think about it. She pulled it out.
+
+The iguana went *boop*, very quietly. Every light on it went out, and it lay there as still as a sleeping cat.
+
+Everyone stared at her.
+
+"Luna," said Maria slowly. "What did you just do?"
+
+"Unplugged it," said Luna, as if it were obvious, and held up the plug.
+
+Nobody had known you could do that. Not Maria, not Paul at the planning station, not even the Core. Luna had stumbled into it the way she stumbled into most things: by touching something she wasn't supposed to.
+
+"Does that work on *all* of them?" said Luke, from home, very interested.
+
+"We'll find out," said Maria, which was what she said when she didn't know.
+
 The commotion woke the real iguana on the fence, and he puffed himself up big and bobbed his head, very offended. Maria crouched near him, not too close. Something about her made the air feel slower, like a deep breath.
 
 "You're okay," she told him. "We're going."
@@ -186,7 +206,7 @@ He flattened back down onto the warm fence and closed his eyes.
 
 "Next time. Promise."
 
-The robot iguana righted itself and scuttled off through a gap in the fence, heading, Maria noticed, toward their street. In the spot where it had fallen, Lyla's visor found something glinting in the woodchips: a little badge in the shape of a garden gnome.
+Luna plugged the robot iguana back in, because Maria said it wasn't theirs to keep. It blinked, shook the goo off its legs, righted itself and scuttled off through a gap in the fence, heading, Maria noticed, toward their street. In the spot where it had fallen, Lyla's visor found something glinting in the woodchips: a little badge in the shape of a garden gnome.
 
 "Why gnome?" said Lyla.
 
@@ -248,8 +268,8 @@ Late that night, three robot iguanas crept through the hedge to steal the Builde
 | **Where** | A short walk down the street (open: wave to the neighbors, scan whatever Lyla points at), then the preschool on a Saturday, with no other children. The classroom and playground are small open areas, and the block bin and the thief are the guided path. |
 | **Who knows where to look** | **The girls.** It's their classroom: the real blocks have bites and stickers, so the smooth shimmering ones are the space blocks. And everything in their playground ends up in the secret spot behind the twisty slide, so that's where the robot iguana hid. The fastest way there is down the slide, together. Maria's **Soothe** calms the real iguana on the fence; real animals are never targets. |
 | **Learning stop** | **Space Blocks** (`a1m1_space_blocks_v1`). *Find It:* find the block with the **B**. *Work It Out* (Luke's track, from the planning station): read the bin's word to sort, such as **cat**. Help is always there, and assisted answers advance the story the same way. |
-| **Obstacles** | One robot iguana that hides and never attacks. Luna's own **Splat** spins it out, and it drops the piece and scuttles home. |
-| **Teaches** | Each girl's own suit: Lyla's **Scan** and Luna's **Splat**, plus the tricks they found themselves that morning, Lyla's **see-through visor** and Luna's **sticky goo** (SD-138). The **Builder Bugs**. Alley-oops come later, in Act II ([SD-139](../../decisions/2026-12-20-act-i-places-to-remember.md)). |
+| **Obstacles** | One robot iguana that hides and never attacks. Luna's own **Splat** spins it out, and the goo gums up its joints until its legs stick. Then Luna **stumbles onto Unplug** (SD-143): there's a little plug on its back, just like the Core's cable she pulled that morning, and she pulls it. The iguana goes *boop* and lies still until she plugs it back in, and then it scuttles home. |
+| **Teaches** | Each girl's own suit: Lyla's **Scan** and Luna's **Splat**, which turns out to **gum up machines**. Luna's accidental **Unplug** (SD-143). plus the tricks they found themselves that morning, Lyla's **see-through visor** and Luna's **sticky goo** (SD-138). The **Builder Bugs**. Alley-oops come later, in Act II ([SD-139](../../decisions/2026-12-20-act-i-places-to-remember.md)). |
 | **Install 2** | SOS note 2 (music box). The Core says its first name: "Lu… na." Star cookies. Overnight: the iguana night raid, which the Builder Bugs hold off. |
 | **Shared moment** | Maria's "Okay. Jobs.", and the twins teaching their mother a trick about her own suit. Then the girls showing Mama their classroom ("Ours have *bites*"), and "Lyla! Want a ride?" down the twisty slide. At home, Luke has a job, and reads "cat" over the radio. See [family arcs](../FAMILY_ARCS.md). |
 | **Place to remember** | The preschool (SD-139): the tiny chairs, the alphabet rug, the bin of chewed and stickered blocks, the twisty slide, and the secret spot where everything ends up. |
