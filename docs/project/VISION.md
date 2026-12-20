@@ -10,6 +10,8 @@
 
 Space Dragon is a browser family adventure about Paul, Maria, Luke, Luna, and Lyla. Familiar Florida surroundings open into a larger rescue story. Exploration, early learning, racing, playful combat, and family teamwork all contribute to the experience.
 
+The title is a kid's. The dragon's makers gave it a long, grand official name and a convoluted history, and Lyla just calls it a space dragon ([SD-145](../decisions/2026-12-20-why-its-called-space-dragon.md)).
+
 Paul supplies creative ideas without organizing technical requirements. Agents preserve those thoughts, connect them to decisions, maintain dependencies, make routine engineering choices, and show a playable result that can be adjusted.
 
 ## Creative foundation and authority

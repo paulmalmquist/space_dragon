@@ -32,7 +32,9 @@ At the edge of it all, the neighbor from across the street stood with her arms f
 
 The Core chimed. Its sentences were short now, but they were sentences.
 
-"Dragon ready," it said. "Test first. Then message."
+"Space Dragon ready," it said. "Test first. Then message."
+
+Lyla nodded. It had remembered.
 
 "A test flight," said Paul. "Around the neighborhood. Everybody in."
 

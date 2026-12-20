@@ -40,9 +40,49 @@ Within twenty minutes, every light was steady and the Core was humming happily. 
 
 "Mama. Your bubble can do a little one," said Lyla. "Look." She pointed at a seam on Maria's wrist that Maria had never noticed. Maria pressed it, and a bubble the size of an orange popped out and floated away over the lawn. The passenger came out of the basket to chase it.
 
+---
+
+Then, because it was working properly for the first time since it fell out of the sky, the Core did the first thing it had been built to do. It introduced itself.
+
+It didn't use its own small hum. It played a recording: a deep, grand, rolling voice, the voice of someone who had written every word down very carefully and then practiced it in front of a mirror. Above the Core, the dragon picture straightened up and stood to attention.
+
+"*Hear and attend,*" said the voice. "*You stand in the presence of the Concordant Lane-Bearer and Herald of the Call, Fifth Vessel of the Pattern of the Eldest, who was first among dragons to carry five; wrought by the sworn shipwrights of the Forge Ring in the latter days of the Long Quiet, under the seventeen seals of the Shipwrights' Hall; bearer of the Heartnote's mark; keeper of the lanes between the bright places; sent through the last open door, that the songs of the worlds might once more—*"
+
+It went on.
+
+It explained the Forge Ring, and the Shipwrights' Hall, and which of the seventeen seals went on which part of the plans, and why. It explained why there were five seats, with three reasons for each seat. It listed every world the lanes had ever reached, in order, and who had reached each one first, and who disagreed. Every word of it was in perfectly plain English, and none of it helped.
+
+Maria found that she had sat down on the grass. Luna lay flat on her back with her arms out, like a starfish. The passenger poked its head out of the laundry basket, listened for a while, and pulled the sock back over it.
+
+Only Lyla listened to the whole thing, with her visor down, because she had been asking *why* all morning, and this was the longest answer anyone had ever given her.
+
+"*—and so it is named, and so it shall be known, until the lanes are sung open once more: the Concordant Lane-Bearer and Herald of the Call, Fifth Vessel of the—*"
+
+"Space dragon," said Lyla.
+
+The recording stopped.
+
+The Core hummed. It hummed a little higher, the way it did when something pleased it. Above it, the dragon picture tilted its head, as if it were thinking it over, and then, very slightly, it nodded.
+
+"*Space dragon,*" said Luna, trying it out.
+
+"Space dragon," said Maria, and that was that.
+
+---
+
 When Paul and Luke came out of the garage carrying the new planning station between them, they found the tidiest Core they had ever seen, two very proud three-year-olds, and Maria sitting on the back step holding a spoon.
 
-"What happened?" said Paul.
+"Daddy," said Lyla. "It's a space dragon."
+
+"It told us its name," said Maria. "At length."
+
+"What's its name?" said Luke.
+
+Maria opened her mouth, and closed it again. "I honestly couldn't tell you," she said. "Something about a forge. It's a space dragon."
+
+Luke looked up at the dragon picture turning slowly over the Core. "Space dragon," he said, the way you say something that's obviously right.
+
+"What *happened*?" said Paul.
 
 "They're coming on missions," said Maria. "Starting today."
 
@@ -222,7 +262,7 @@ The neighbor across the street was at her mailbox in her gardening gloves when t
 
 The neighbor looked at the glowing frame of blocks floating along beside Luna, humming to itself. "And *what* is *that*?"
 
-"SPACE BLOCKS," said Luna.
+"SPACE BLOCKS," said Luna, who had learned that morning how naming things worked.
 
 ---
 
@@ -265,6 +305,7 @@ Late that night, three robot iguanas crept through the hedge to steal the Builde
 | **Act I shape** | A tutorial go-fetch at the girls' own preschool, where they know where everything is ([SD-139](../../decisions/2026-12-20-act-i-places-to-remember.md)). |
 | **Party** | Lead **Luna** · sidekick **Lyla** · third **Maria**. At the planning station: Paul and Luke (his job: the station he helped build), with the passenger. |
 | **Why the kids come** | **The morning after the first mission's calm** (SD-133, SD-138). Paul takes Luke to the garage to build the planning station, and Maria, alone with the twins and the Core, can't keep up: a cable unplugged for the passenger's nightlight, a panel opened with a spoon, the kitchen clock taken apart. **Maria decides to put them to use.** With jobs, the girls work out things about their suits that nobody knew and fix the Core in twenty minutes. "We put them to use." From here on, every kid gets a job. |
+| **The name** | Once the twins fix it, the Core plays its makers' recorded introduction: a very long official name and history (SD-145, [decision](../../decisions/2026-12-20-why-its-called-space-dragon.md)). Lyla sums it up: "Space dragon." That's why the game is called Space Dragon. The title card can land on her line (PROPOSED). |
 | **Where** | A short walk down the street (open: wave to the neighbors, scan whatever Lyla points at), then the preschool on a Saturday, with no other children. The classroom and playground are small open areas, and the block bin and the thief are the guided path. |
 | **Who knows where to look** | **The girls.** It's their classroom: the real blocks have bites and stickers, so the smooth shimmering ones are the space blocks. And everything in their playground ends up in the secret spot behind the twisty slide, so that's where the robot iguana hid. The fastest way there is down the slide, together. Maria's **Soothe** calms the real iguana on the fence; real animals are never targets. |
 | **Learning stop** | **Space Blocks** (`a1m1_space_blocks_v1`). *Find It:* find the block with the **B**. *Work It Out* (Luke's track, from the planning station): read the bin's word to sort, such as **cat**. Help is always there, and assisted answers advance the story the same way. |

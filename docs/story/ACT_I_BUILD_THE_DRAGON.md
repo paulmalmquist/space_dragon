@@ -1,5 +1,7 @@
 # Space Dragon — Prologue & Act I: Build the Dragon
 
+**Revised December 20, 2026 (SD-145):** the dragon's makers gave it a long, heavy-handed official name and a convoluted history, recorded in the Core. On the morning before Mission 1, Lyla just calls it a **space dragon**, and that's why the game is called Space Dragon ([decision](../decisions/2026-12-20-why-its-called-space-dragon.md)). Naming it doesn't mean the family invented it: the design is still the makers'. The production scripts are unchanged until a production pass.
+
 **Revised December 20, 2026 (SD-139):** Act I's missions are the **tutorial, go-fetch** part of the game, a canvassing of the family's usual places, the ones they'd want to remember. Whoever the place belongs to knows where to look. Finds don't need suit powers working together, and alley-oops start in Act II. The [storybook](storybook/README.md)'s chapters 2–8 show it, and the scripts stay the build reference until a production pass. See the [decision](../decisions/2026-12-20-act-i-places-to-remember.md).
 
 **Latest campaign/party constraint (October 30):** [CAMPAIGN_STRUCTURE.md](CAMPAIGN_STRUCTURE.md) preserves Earth suit-assisted recovery/dragon assembly and sets the later 25-mission route ending in relocation to Viera. Mission parties have at most three family members, with one controlled leader and a designated mostly autonomous sidekick/button. The cast remains five; older full-family playable set pieces must be restaged to respect the cap. Six-part treatment details below do not fix the Earth mission count.

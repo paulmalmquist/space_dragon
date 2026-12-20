@@ -121,6 +121,21 @@ Receipt: **SD-100** · CONFIRMED musical direction. The [decision](../docs/decis
 
 ## Captured and connected
 
+### December 20, 2026 — Why it's called Space Dragon (SD-145)
+
+Source: owner, Space Dragon chat, 10:18 a.m.
+
+> The reason the name of the game is space dragon … the name and explanation of the dragons origin is something heavy handed and convoluted and one of the kids just calls it the space dragon
+
+**SD-145 · CONFIRMED direction; which kid, when and the wording PROPOSED · in-progress.** [Decision](../docs/decisions/2026-12-20-why-its-called-space-dragon.md).
+
+- **Which kid:** Lyla, who asks *why* about everything. The choice of kid is OPEN.
+- **When:** chapter 3. Once the twins fix the Core, it plays its makers' recorded introduction: a very long official name and history. Lyla says, "Space dragon."
+- **The name sticks:** the Core says "Space Dragon ready" in chapter 9.
+- **The hidden clue:** "the Pattern of the Eldest" pays off at the Forge Ring.
+
+Routed into chapters 3 and 9, Act I, vision, the storybook index, ledger, order of operations and status. Next: owner reactions.
+
 ### December 20, 2026 — The galley and gathering walks (SD-144)
 
 Source: owner, Space Dragon chat, 10:12 a.m.
