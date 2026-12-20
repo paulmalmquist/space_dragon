@@ -1,5 +1,7 @@
 # Space Dragon — Act III: The Road to Viera (proposal)
 
+**Read-through, December 20, 2026:** the [whole story, front to back](SPACE_DRAGON_FRONT_TO_BACK.md) retells this act with every change through SD-147. That includes Ferro, the bound creatures and the dragon turning back to organic (SD-146, OPEN). It's a PROPOSED narrative; the [treatment](MACHINE_GOD_AND_ELEMENTAL_SUITS.md) still wins on conflicts.
+
 **Revised December 19, 2026 (SD-128):** **no stowaway.** In the Rest Garden, the figure in Morrow's hold with the Bridge in her lap is **Ferro**, the traveling acolyte, not the neighbor. Ferro hears the Hush, takes off her Whisper, sits with it and returns the Bridge. The neighbor is on Earth. See the [decision](../decisions/2026-12-19-audio-overview-adjustments.md) and [Ferro](THE_MACHINE_AND_ITS_ACOLYTES.md#ferro-the-traveling-acolyte).
 
 **Governing structure (October 30):** [the campaign contract](CAMPAIGN_STRUCTURE.md) gives Viera exactly five missions, ending with the family moving there. The numbered scenes below are proposed beat material, not extra mission slots. Waystation/Drift ideas must fit travel or the existing campaign slots, without adding another campaign planet. Active mission parties have at most three family members, one controlled leader and a mostly autonomous sidekick/button; full-family playable gates must be adapted.

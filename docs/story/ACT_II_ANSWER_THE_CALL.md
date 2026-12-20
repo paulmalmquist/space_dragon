@@ -1,5 +1,7 @@
 # Space Dragon — Act II: Answer the Call (proposal)
 
+**Read-through, December 20, 2026:** the [whole story, front to back](SPACE_DRAGON_FRONT_TO_BACK.md) retells this act with every change through SD-147. That includes Ferro, the bound creatures and the dragon turning back to organic (SD-146, OPEN). It's a PROPOSED narrative; the [treatment](MACHINE_GOD_AND_ELEMENTAL_SUITS.md) still wins on conflicts.
+
 **Revised December 19, 2026 (SD-128, SD-129):** **no stowaway.** The neighbor stays on Earth, and §4's role (taking Morrow's offer and the Bridge at the Forge) passes to **Ferro**, a traveling acolyte who joins on the Market Moon. The Caller rides in the storage bay beside the passenger. See the [decision](../decisions/2026-12-19-audio-overview-adjustments.md) and [Ferro](THE_MACHINE_AND_ITS_ACOLYTES.md#ferro-the-traveling-acolyte).
 
 **Governing structure (October 30):** [the current campaign](CAMPAIGN_STRUCTURE.md) requires four exploration planets with five missions each, followed by five missions on Viera. This treatment supplies proposed settings/beats to distribute across those slots, not one complete mission per planet. Active missions use at most three family members with one leader and a mostly autonomous sidekick/button; older five-suit sequences need adaptation. Planet names and detailed missions remain proposals.
