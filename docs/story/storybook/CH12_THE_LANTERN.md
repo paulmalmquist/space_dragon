@@ -1,5 +1,7 @@
 # Chapter 12 — The Lantern
 
+*Day 11*
+
 Luke had been waiting by the hatch since he woke up.
 
 He had his helmet on. He had his boots on. He had, for some reason, his backpack on, though there was nothing in it but a sock and a rock from the Bell-maker's street. He was standing so still and so ready that the robot iguana had curled up on his feet and gone to sleep.
@@ -12,7 +14,7 @@ Luke thought about that. "…It's *mostly* my turn."
 
 "Mostly yours," Maria agreed.
 
-Behind them, the girls were ringing the little silver bell for the Bell-maker, who had come up to see the dragon at breakfast and stayed for tea with the Caller. Ferro was out on the wing again, tightening something that didn't seem to need tightening, and the passenger was watching her from under Luna's bunk. Paul stood at the planning station with his coffee and a look on his face that Maria knew well. It was the look of a man about to say *be careful* for the fourth time.
+Behind them, the girls were at work. Paul had given them jobs at breakfast, which was the only reason the dragon still had all its buttons. Luna was in charge of the bell, and was ringing it for the Bell-maker, who had come up to see the dragon and stayed for tea with the Caller. Lyla was in charge of the lookout screen, and had already reported eleven things, four of them real. Ferro was out on the wing again, tightening something that didn't seem to need tightening, and the passenger was watching her from under Luna's bunk. Paul stood at the planning station with his coffee and a look on his face that Maria knew well. It was the look of a man about to say *be careful* for the fourth time.
 
 "We'll be careful," said Maria, before he could.
 
@@ -182,7 +184,9 @@ It came out of the dark between the crates on two long gold legs: a walking bala
 
 "*Unweighed*," it said.
 
-The left pan swung down and *swept* along the floor like a broom. Maria saw it tilt first and yanked Luke out of the way. The right pan came next, and this time she wasn't quick enough. It scooped her up off the floor as easily as a spoon.
+"Mama!" Lyla's voice shouted in their helmets, from the lookout screen on the dragon. "Pans go DOWN first! Then SWOOSH!"
+
+The left pan tilted, then swung down and *swept* along the floor like a broom. Maria saw the tilt, thanks to her daughter, and yanked Luke out of the way. The right pan came next, and this time she wasn't quick enough. It scooped her up off the floor as easily as a spoon.
 
 Gold light poured over her. She felt herself go still: not hurt, not frightened, just… *paused*, halfway through a thought, like a song stopped mid-note.
 
@@ -324,7 +328,7 @@ Maria stayed a while anyway. The Bell-maker had gone home. The Caller was asleep
 
 | | |
 | --- | --- |
-| **Party** | Lead **Maria** · sidekick **Luke**, with no third. Aboard the dragon: Paul, Luna and Lyla, plus the Bell-maker (visiting), the Caller, the passenger and Ferro. |
+| **Party** | Lead **Maria** · sidekick **Luke**, with no third. Aboard the dragon: Paul, Luna (job: the bell) and Lyla (job: the lookout screen, which calls the Scales' tell), plus the Bell-maker (visiting), the Caller, the passenger and Ferro. |
 | **Undoes** | The Market Moon's fourth yes, *do*: "Let the helpers deliver everything." See the [world plan](../worlds/P1_MARKET_MOON.md#mission-2-chapter-12--the-lantern--undoes-do). |
 | **Where** | The canals and the docks, flying low or sliding on water held still as glass. The canals are open to explore, with the lamp stall, fish lane and hidden moth nests. The guided path is the Tidy-bots' gold scuff trail. |
 | **Find out** | **Where do the deliveries go?** Ferro says they deliver everything, *eventually*. The scuff trail leads to the vault, where thousands of gifts wait under dull old tags. Luke works it out: "Eventually is *never*." |

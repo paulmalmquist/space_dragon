@@ -1,5 +1,7 @@
 # Chapter 4 — Rooftop Stars
 
+*Day 4*
+
 Luke's school looked different at dusk.
 
 In the daytime it was full of noise: bells and kickballs and somebody always crying near the water fountain. Now it was empty and blue, the parking lot quiet, the windows dark. All but one. High up on the gym, through the tall windows near the roof, little lights were drifting slowly across the ceiling inside.

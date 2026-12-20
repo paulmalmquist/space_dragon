@@ -121,6 +121,39 @@ Receipt: **SD-100** · CONFIRMED musical direction. The [decision](../docs/decis
 
 ## Captured and connected
 
+### December 20, 2026 — The time reveal (SD-134)
+
+Source: owner, Space Dragon chat, 9:13 a.m.
+
+> The other thought I had is that the reveal of the final twist on earth should be illustrated by morrow asking the parents why they’ve been gone on other planets yet when they return to earth it’s still the same day. No change even though they feel at least a few days have passed (we can show day 4, day 5 as time passes in the game) and then upon returning to earth he reveals that space travel distorted their perception of over 30 years passing
+
+**SD-134 · CONFIRMED direction; scenes PROPOSED · in-progress.** [Decision](../docs/decisions/2026-12-20-the-time-reveal.md).
+
+- **Day stamps** on chapters 1–12.
+- **The kitchen clock:** Maria takes it on the last night, and it seems to stop at the crossing.
+- **A seed at the Forge:** Morrow asks about the clock.
+- **The return:** it looks like the same evening; the question, "why is it still the same day?"; the reveal of more than thirty years.
+
+More than thirty years replaces the unnamed time and the working figure of about 25. Whether the voice is the Hollow speaking as Morrow, or Morrow himself, is OPEN.
+
+Routed into the treatment, storybook, ledger, order of operations and status. Next: owner reactions.
+
+### December 20, 2026 — Why the kids go on missions (SD-133)
+
+Source: owner, Space Dragon chat, 9:11 a.m.
+
+> The kids need to go on missions because if they stay in the dragon ship they will unplug and mess with everything and need to explore so parents decide to put them to use. At first they are a challenge to manage and distract but then if given direction they are helpful
+
+**SD-133 · CONFIRMED direction; scenes PROPOSED · in-progress.** [Decision](../docs/decisions/2026-12-20-kids-go-on-missions.md).
+
+- **Chapter 11 opens on the first morning aboard:** twenty-two unsupervised minutes, and the cockpit is wrecked. The parents decide to put the kids to use: every kid gets a job.
+- **In the bazaar,** the girls scatter until Paul gives them jobs (lookout, crates), and then they're the reason the mission works.
+- **Chapter 12:** the twins are aboard with jobs.
+- **The Market Moon arc:** needing direction, taking it, then giving it.
+- **A PROPOSED, unscheduled note** for a curious kid sidekick.
+
+Routed into the storybook, Market Moon plan, family arcs, the machine and its acolytes, campaign structure, ledger, order of operations and status. Next: owner reactions, then chapters 13–15.
+
 ### December 19, 2026 — Adjustments after the audio overview (SD-127 to SD-132)
 
 Source: owner, Space Dragon chat, 10:30 p.m.

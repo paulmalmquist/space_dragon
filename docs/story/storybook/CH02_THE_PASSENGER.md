@@ -1,5 +1,7 @@
 # Chapter 2 — The Passenger
 
+*Day 2*
+
 In the morning, the map on the planning station was covered in glowing shapes, and every one of them was pulsing: by the preschool, by Luke's school, out at the big stores, across the canal.
 
 All but one.

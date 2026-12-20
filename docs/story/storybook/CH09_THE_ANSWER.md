@@ -1,5 +1,7 @@
 # Chapter 9 — The Answer
 
+*Day 8*
+
 The whole street came out to see the dragon wake up.
 
 The family carried the last piece back across the cul-de-sac together, with the neighbor following a few steps behind, "just to make sure it doesn't break anything else." Porch lights were on all down the street. The baking neighbor's dragon cake was still sitting on the hood of the car, waiting. Everybody was very quiet, the way people are quiet before birthday candles.
@@ -166,6 +168,10 @@ She stood in the doorway of the living room, the way she had on the first night.
 
 "Got it," Lyla said.
 
+On her way out, Maria stopped in the kitchen and took the clock off the wall, the round one with the cracked rim that had hung over the stove since before Luke was born. It wasn't packed. It was the last thing that wasn't.
+
+"So we know what time it is at home," she said, and tucked it under her arm.
+
 Maria turned off the lamp.
 
 Last of all, the neighbor crossed the street with her arms folded. She stopped at the bottom of the driveway.
@@ -211,4 +217,5 @@ And then it opened, like a door, into a ring of light.
 | **Seeds** | A few drones fly off toward the star on their own: Earth's machines already hear his note ([the twist](../MACHINE_GOD_AND_ELEMENTAL_SUITS.md#the-twist-earth-was-on-the-list)). The neighbor stays behind on her porch to keep an eye on things, which is where the secret act finds her (SD-128). |
 | **Shared moment** | Five hands on the Core, deciding together. "We were already packed." "Why *not*?" Big decisions made together, and leaving a home. See [family arcs](../FAMILY_ARCS.md). |
 | **Keepsake** | The living room on the last night, the card the family can visit later. It returns in the ending's flip-book. |
+| **The kitchen clock** | Maria takes it "so we know what time it is at home." It hangs in the dragon's galley, set to Earth time: the start of [the time reveal](../MACHINE_GOD_AND_ELEMENTAL_SUITS.md#the-time-reveal-the-same-day) (SD-134). |
 | **Script** | [A1-07 and A1-08: The Answer](../scripts/A1-07_THE_ANSWER.md) |

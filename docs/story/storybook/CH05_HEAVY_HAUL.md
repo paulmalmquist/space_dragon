@@ -1,5 +1,7 @@
 # Chapter 5 — Heavy Haul
 
+*Day 5*
+
 The signal on the planning station was coming from the giant warehouse store at the end of the long road past the canal, the one with the shopping carts big enough to sleep in.
 
 "That one's mine," said Paul.

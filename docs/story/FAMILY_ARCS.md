@@ -31,7 +31,7 @@ Each arc runs from who they are on the first night to who they are when the helm
 
 | Who | Starts as | Keeps learning | By the ending |
 | --- | --- | --- | --- |
-| **Paul** | The fixer. "I'll get it down." He carries everyone and does it for them. | To let them do it, and to be carried. A three-year-old launches him. He tells Luke, "You're leading this one. I'm coming with *you*." | He rides as a passenger while his grown child flies the dragon. |
+| **Paul** | The fixer. "I'll get it down." He carries everyone and does it for them. | To give them a job instead of doing it for them, then to let them do it, and to be carried. A three-year-old launches him. He tells Luke, "You're leading this one. I'm coming with *you*." | He rides as a passenger while his grown child flies the dragon. |
 | **Maria** | The protector. "Everybody stay together." Her shield goes up before anyone asks. | To let go. She throws her son out of her sight on the first mission ("Trust me?"), then watches him fly ahead of her up his school and turn around to wait. | She opens her hands and lets time pass. |
 | **Luke** | Wants to be big *now*. Left at home, impatient: "I'm climbing something." | Patience and responsibility. He flies ahead of his mother and waits for her, reads the word that shows the way, and calls the countdown. He frees her from the Scales alone. | He carries the family. |
 | **Luna** | Fearless and independent. "I do it MYSELF." She splats first and asks later. | Gentleness: finding scared things softly, saying sorry, hugging a grumpy neighbor. | She's the heart. "In here." |
@@ -40,6 +40,17 @@ Each arc runs from who they are on the first night to who they are when the helm
 Paul's arc is the theme at family size. His first instinct is the machine god's line, *let me do that for you*, made out of love. Learning to let his kids do it themselves is the same lesson the worlds learn. Lyla's arc is the theme's other half (SD-131): Morrow's worlds stopped asking *why*, and she never does.
 
 **Everyone flies** (SD-127), so no lesson here depends on someone being unable to get up or across. Where an earlier moment did (Luke pulling Maria up a wall), it has been rewritten around speed, distance, size or trust instead.
+
+## From a handful to helpers
+
+**CONFIRMED (SD-133):** the kids go on missions because left aboard the dragon they unplug and mess with everything, and they need to explore, so the parents put them to use. At first they're a handful and easily distracted. Given direction, they're helpful. [Decision](../decisions/2026-12-20-kids-go-on-missions.md).
+
+This thread runs under all three kids' arcs (PROPOSED):
+
+- **The rule is "every kid gets a job."** It's made on the first morning aboard ([chapter 11](storybook/CH11_BELLS_IN_THE_GOLD.md)), after the kids wreck the cockpit in twenty-two minutes: "We put them to use."
+- **It's what every parent of small kids learns.** A bored kid finds something to do; a kid with a job is amazing. The story treats the chaos with affection, and the kids' curiosity is a strength the parents learn to aim.
+- **It grows:** from needing direction, to taking it, to giving it. The Market Moon walks the whole path ([the kids on missions](worlds/P1_MARKET_MOON.md#the-kids-on-missions)), and by the ending the grown kids direct their parents.
+- **It's the theme at bedtime size.** Morrow's machines answer a restless child by holding them still or doing it for them. The family answers with a job: not doing it for them, and not leaving them to it.
 
 ## Act I: one shared moment per mission
 
@@ -62,7 +73,7 @@ The full mission cards for chapters 11–15 are in the [Market Moon plan](worlds
 | Chapter | Shared moment | What it's about for the people playing | Arcs it moves | Keepsake |
 | --- | --- | --- | --- | --- |
 | [10 The Crossing](storybook/CH10_THE_CROSSING.md) | Humming in turns through the night so a lonely child can sleep | The long-night shifts every parent knows. Luke is trusted with a turn. | Luke carries others, and the parents share the load | The Caller asleep between Luke and Luna, and the parents humming in the dark |
-| [11 Bells in the Gold](storybook/CH11_BELLS_IN_THE_GOLD.md) | The girls' first purchase. Paul starts to say "Let me—", hears himself, and steps back: "Go on. You do it." Then Ferro fixes his wing unasked, and he likes it. | The first time your kid pays at the counter alone | Paul lets them do it themselves, and Luna starts to share | The little bell held up between the girls, with Dad three steps back |
+| [11 Bells in the Gold](storybook/CH11_BELLS_IN_THE_GOLD.md) | The first morning aboard, and "We put them to use." The girls scatter until Paul gives them jobs. The girls' first purchase. Paul starts to say "Let me—", hears himself, and steps back: "Go on. You do it." Then Ferro fixes his wing unasked, and he likes it. | The first time your kid pays at the counter alone | Paul lets them do it themselves, and Luna starts to share | The little bell held up between the girls, with Dad three steps back |
 | [12 The Lantern](storybook/CH12_THE_LANTERN.md) | "Will I go away like that?" "Will you be sad?" "Yes. And proud. Both." Luke goes through the vent alone, and frees Maria from the Scales alone. | Imagining your child grown and gone, and telling them the truth about it | Maria says letting go out loud, and Luke carries her | Luke handing the lantern up, with Maria's hand on his shoulder |
 | 13–15 (planned) | Taking turns at the wheel; the big brother guarding his sleeping sister; Luna giving first | Siblings sharing, protecting and trusting | Lyla leads, Luke carries, Luna gives, and Paul doesn't step in | Four small hands on the wheel; Luke beside the cart; Luna holding out the bell |
 

@@ -1,7 +1,7 @@
 # Morrow, the Machine God, and the Suits That Learn Each World
 
 **Date:** December 19, 2026  
-**Tracking:** SD-114, SD-115 (his goal), SD-116 (the gaps confirmed; the theme), SD-117 (technology is a means), SD-118 (the tempter), SD-119 (the ending), SD-120 (Earth was on the list; the dilemma), SD-122 and SD-123 (the grown kids' last fight; two endings), SD-124 (the house), SD-125 (likeness), SD-127 to SD-132 (flight, no stowaway, the passenger first, Morrow's parts, critical thinking, the acolytes) · [decision](../decisions/2026-12-19-machine-god-and-elemental-suits.md), [adjustments](../decisions/2026-12-19-audio-overview-adjustments.md)  
+**Tracking:** SD-114, SD-115 (his goal), SD-116 (the gaps confirmed; the theme), SD-117 (technology is a means), SD-118 (the tempter), SD-119 (the ending), SD-120 (Earth was on the list; the dilemma), SD-122 and SD-123 (the grown kids' last fight; two endings), SD-124 (the house), SD-125 (likeness), SD-127 to SD-132 (flight, no stowaway, the passenger first, Morrow's parts, critical thinking, the acolytes), SD-134 (the time reveal) · [decision](../decisions/2026-12-19-machine-god-and-elemental-suits.md), [adjustments](../decisions/2026-12-19-audio-overview-adjustments.md)  
 **Status:** The owner's direction quoted below is CONFIRMED. Everything else here is PROPOSED for owner review: scenes, lines, names, element assignments, power names and mission pitches.  
 **Source:** owner, Space Dragon chat, December 19, 2026 (preserved in the [inbox](../../ideas/INBOX.md#december-19-2026--machine-god-elemental-suits-secret-earth-act-sd-114)):
 
@@ -72,6 +72,10 @@ And, after listening to an audio overview of the story (SD-127 to SD-132, CONFIR
 > Take some deeper digs at more serious villains and insidious machine behavior and acolytes of the machine god
 
 Its follow-up answers: the suits fly from the first night; the scared animal is found on the first Earth mission, and the suits translate after the animal's first explanation; and a traveling acolyte takes the neighbor's later role.
+
+And the next morning, the time reveal (SD-134, CONFIRMED; [inbox](../../ideas/INBOX.md#december-20-2026--the-time-reveal-sd-134), [decision](../decisions/2026-12-20-the-time-reveal.md)):
+
+> The other thought I had is that the reveal of the final twist on earth should be illustrated by morrow asking the parents why they’ve been gone on other planets yet when they return to earth it’s still the same day. No change even though they feel at least a few days have passed (we can show day 4, day 5 as time passes in the game) and then upon returning to earth he reveals that space travel distorted their perception of over 30 years passing
 
 The villain side (how Morrow keeps himself alive, the five yeses, the playbook, the acolytes and the mission anatomy) is detailed in [the machine and its acolytes](THE_MACHINE_AND_ITS_ACOLYTES.md).
 
@@ -394,6 +398,29 @@ How it's hidden in plain sight (PROPOSED):
 
 Working name for the empty machine: **the Hollow.**
 
+### The time reveal: the same day
+
+**CONFIRMED (SD-134):** the final twist on Earth is shown by Morrow asking the parents why, after they've been gone on other planets, it's still the same day when they return to Earth. Nothing has changed, even though the family has felt at least a few days pass, and the game shows the days (Day 4, Day 5). Then he reveals that space travel distorted their perception: **more than thirty years** have passed.
+
+How it plays (PROPOSED):
+
+- **The day count.** Each new day opens with a sunrise and a big number. Day 1 is the night of the SOS. The [storybook](storybook/README.md)'s chapters carry the same stamps. It's the family's own time, and it only ever goes up by one.
+- **The kitchen clock.** On the last night, Maria takes the kitchen clock off the wall "so we know what time it is at home" ([chapter 9](storybook/CH09_THE_ANSWER.md)). At the crossing, its second hand speeds into a blur, then seems to stop dead on the minute they left ([chapter 10](storybook/CH10_THE_CROSSING.md)), and it never moves again. Lyla asks why. Paul says batteries. The kids take the back off it ([chapter 11](storybook/CH11_BELLS_IN_THE_GOLD.md)). The comfortable reading is that home is waiting for them, frozen on the night they left.
+- **A seed at the Forge.** Before the three offers, Morrow notices the clock: "Your little clock hasn't moved since you left home. Have you wondered why?" Nobody answers.
+- **Coming home, it's the same day.** The family lands in the cul-de-sac at dusk, and it's the same evening they left: the same light, the same cars, the boxes in their own window, and the neighbor in her lawn chair, exactly as they left her. The kitchen clock finally matches the street. "We made it back the *same night*!" In the corner, the day count says otherwise, quietly.
+- **The question.** Morrow's voice comes from everywhere, asking what he always asks, a question:
+
+  > "You have been gone for days and days, on world after world. So why is it still the same day here?"
+
+  Paul starts to answer, and can't.
+- **The reveal.**
+
+  > "It was never the same day. Your little clock never stopped. It was going around so fast that you could not see it move. Space bends time. You lived days. Your world lived more than thirty years."
+
+  The picture drops, the way a fast wheel slows down until you can see the spokes. The evening light stutters, and the real present comes in all at once: gold pipes over the whole town, the trees taller, the store with a new sign, another family's car in their driveway, and the neighbor in her lawn chair, gray. On the galley wall, the kitchen clock's hands begin to spin.
+- **Whose voice.** By the secret act, Morrow himself has let go and become the Lodestar. The voice is the Hollow's: his empty machine body, which still speaks as him and still asks his questions. Whether the owner wants Morrow himself here instead is OPEN; that would change the Viera ending.
+- **Why it works.** The illusion is the temptation. "It's still the same day" is exactly what the Hollow offers to keep forever. Letting time pass means letting the clock show its real speed.
+
 ### The five beats
 
 PROPOSED as five slots, `E2-M1` to `E2-M5`. The mission count is OPEN.
@@ -402,13 +429,13 @@ PROPOSED as five slots, `E2-M1` to `E2-M5`. The mission count is OPEN.
 
    > LUKE (very quietly): "...That's our street."
 
-   Then, for the first time, a call comes *from* Earth: the neighbor, through her robot iguana.
+   Then, for the first time, a call comes *from* Earth: the neighbor, through her robot iguana. The picture never comes through, only her voice, crackling, sounding exactly the way it always has.
 
-   > NEIGHBOR (on a crackling screen): "This is your neighbor. Something has landed in my garden." *(beat)* "Again."
+   > NEIGHBOR: "This is your neighbor. Something has landed in my garden." *(beat)* "Again."
 
-   Behind her, gold is spreading over the cul-de-sac.
+   It sounds like the same evening they left.
 2. **Steer by him.** The family flies the lane home, steering by the Lodestar, through a dogfight with the Hollow's drones above Earth. The line from the ending pays off: *"He always wanted them to steer by him." "Now they will."*
-3. **The town under gold, and time gone by.** The streets, the drive, the store and the school exterior from Act I, wrapped in gold pipes and still. And something is off: the trees are taller, the store has a new sign, the neighbor's hair has gone gray. **Time has passed on Earth** while they were away, and nobody says how much. Neighbors are held mid-moment: the baker mid-step with a cake, the truck neighbor mid-wave. The family frees the street with every power it has gathered.
+3. **The same day, then more than thirty years.** The family lands in the cul-de-sac, and it looks like the same evening they left. Morrow's voice asks why it's still the same day, and then reveals the truth ([the time reveal](#the-time-reveal-the-same-day)). The illusion drops: the streets, the drive, the store and the school exterior from Act I, wrapped in gold pipes and still, the trees taller, the store with a new sign, the neighbor's hair gone gray. Neighbors are held mid-moment: the baker mid-step with a cake, the truck neighbor mid-wave. The family frees the street with every power it has gathered.
 4. **The neighbor's garden.** The neighbor has been holding out with the **Hush**, which came to Earth for some quiet in her garden (already an open hook). Her machines fight on the family's side. The Hush makes one last rest.
 5. **Home, and the last temptation.** The house isn't the family's anymore. It was sold long ago, and another family lives there now. But the Hollow has wrapped it in gold and is playing back the night the SOS came, the way every Keep replays the moment it took: the computer, the couch, the half-packed boxes, the toys on the floor. It's a recording, perfect and warm. Outside, years. Inside, that night. It's doing what it was built for: keeping a home so nobody ever leaves it, and studying it to find where the family keeps the thing it lacks.
 
@@ -420,11 +447,11 @@ PROPOSED as five slots, `E2-M1` to `E2-M5`. The mission count is OPEN.
 
 ### The ending: letting time pass
 
-**CONFIRMED (SD-119):** the family returns to Earth after an unnamed amount of time has passed. Mom and Dad have to decide to let time pass. They pass on the temptation to keep the kids the same age they've been the whole adventure, and the kids morph into their adult selves.
+**CONFIRMED (SD-119):** the family returns to Earth after an unnamed amount of time has passed. (SD-134 later named it: more than thirty years.) Mom and Dad have to decide to let time pass. They pass on the temptation to keep the kids the same age they've been the whole adventure, and the kids morph into their adult selves.
 
 **CONFIRMED (SD-120): the dilemma.** Save Earth and lose their kids' childhood, or stay in the Quiet and slowly succumb to the machine god. They thought they were saving other people's worlds. The last world on the list is their own, and so is the price.
 
-**Why the kids never aged, and why it's tied to Earth (PROPOSED hand-wave).** The whole adventure happened inside the Quiet, where everything is held mid-moment. The family could move through it, but no time added up for them. Morrow's offer to the children at the Forge, *"In my song it is never bedtime. It is always today,"* had been coming true the whole time, and nobody noticed. The family has carried that Quiet home with them, and it's the same Quiet that is taking Earth. Breaking Earth's Keep means letting the Quiet go, all of it, including the part that has kept the kids small. As with language, this can stay a one-line hand-wave.
+**Why the kids never aged.** **CONFIRMED (SD-134): space travel distorted their time.** The family lived days, counted one by one; Earth lived more than thirty years. From out in the lanes, home even looked frozen on the night they left. PROPOSED hand-wave: the lanes run through the Quiet, where everything is held mid-moment, so a traveler's time hardly adds up. Morrow's offer to the children at the Forge, *"In my song it is never bedtime. It is always today,"* had been coming true the whole time, and nobody noticed. The family has carried that Quiet home with them, and it's the same Quiet that is taking Earth. Breaking Earth's Keep means letting the Quiet go, all of it, including the part that has kept the kids small. As with language, this can stay a one-line hand-wave.
 
 **The offer.** At the Forge, the parents turned Morrow down in words:
 
@@ -434,7 +461,7 @@ PROPOSED as five slots, `E2-M1` to `E2-M5`. The mission count is OPEN.
 
 Saying it was easy, because it cost nothing then. Now the Hollow holds the door of the living room against all the time that has passed outside, and makes the same offer in Morrow's old voice:
 
-> THE HOLLOW: "Stay in the Quiet with me, and it will always be that night. They will always be this small. I will keep them for you." *(beat)* "Your world will go quiet slowly. Gently. You won't even notice." *(beat)* "Nobody ever does."
+> THE HOLLOW: "Stay with me, and it will always be the same day. That night, forever. They will always be this small. I will keep them for you." *(beat)* "Your world will go quiet slowly. Gently. You won't even notice." *(beat)* "Nobody ever does."
 
 And for the first time it isn't a trick. It can do it, and both halves are true.
 
@@ -467,7 +494,7 @@ The Hollow loses its grip on the house, but not its question.
 **Guardrails:**
 
 - **Likeness is allowed (CONFIRMED, SD-125).** The game can show the family's likeness, including the grown kids and the older parents. How those versions are made is a production decision for the [asset pipeline](../ASSET_PIPELINE.md) and the [Blender handoff](../BLENDER_CHARACTER_HANDOFF.md), working from owner-labeled references. Two things still need their own approval: external image generators and voice cloning. The repository is public, so any likeness art committed to it is published.
-- **The time stays unnamed:** no numbers and no ages on screen.
+- **The time is named once:** "more than thirty years," in the reveal (SD-134). The family's own days show as a day count. No ages appear on screen.
 - **Nobody is gone.** Time passing never implies that anyone has died or been lost; the neighbor is gray, and that's all.
 - **The choice can't fail.** Holding on is a slow, gentle fade into gold, never harm and never a game over, and letting go is always possible.
 
@@ -499,7 +526,7 @@ It ends the way the first answer started. Grown Luna pats her chest, the same ge
 - **Holding on is still not an ending.** If the parents never let go, the game waits: a slow fade into gold, never a game over.
 - **Who chooses.** The grown kids choose. If the family plays this together years from now, the real kids are the ones choosing.
 - **Nothing is lost.** After either ending, the family can return to the living room and choose the other, and Lyla's archive keeps both.
-- **The amount of time** stays unnamed on screen. The owner's working number is about 25 years.
+- **The amount of time** is more than thirty years (SD-134), said once in the reveal. It replaces the earlier working number of about 25.
 - **No default.** If nobody chooses, the game waits, as it did for the parents.
 - **The post-game, in both endings:** free travel between the worlds, and the old living room as a memory you can visit (see [the house](#the-house-a-foregone-conclusion)).
 
@@ -551,3 +578,4 @@ How it runs through the story (PROPOSED):
 - **The Earth act's size:** five missions like a planet, or shorter?
 - **After the kids grow up:** who flies the dragon home, and what does each grown kid do next?
 - **The twist's clues:** is the thread of gold on the blue planet in A1-07 the right hidden clue, and should anyone in Act I almost notice it?
+- **The time reveal's voice:** the Hollow speaking as Morrow (proposed), or Morrow himself? See [the time reveal](#the-time-reveal-the-same-day).

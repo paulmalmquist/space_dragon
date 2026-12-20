@@ -239,9 +239,12 @@ Every one of the five yeses has a verb the family does back. They're the heart o
 | **Surprise it** | Doing what no prediction expected | **Luna.** Pure chaos breaks prediction machines. |
 | **Decide together** | The family table: no one decides alone, and every *why* is allowed | **Maria**, who asks instead of telling |
 | **Do it yourself** | Doing the Tidy-bot's job | **Luna and Lyla**, at the top of their voices |
+| **Give them a job** | Not doing it for them, and not leaving them to it: a clear direction, then trust (SD-133) | **Paul and Maria.** "We put them to use." |
 | **Let them** | Stepping back so someone else can do it | **Paul.** His first instinct is "Let me—", and his arc is learning to stop. |
 
 **Good help and bad help.** The Core is a machine too, and it's on the family's side because of *how* it helps: it asks a question, points, highlights, and does it *with* you. Morrow's machines give you the answer and take the question away. The game's own hint ladder follows the Core: hints are questions and pictures, and an assisted answer still has the child press the button. **Using help is never shown as losing,** and the theme is never used to shame a child who needs it ([learning rules](../learning/LEARNING_RULES.md)).
+
+**Restless kids.** Morrow's machines would answer a restless child by holding them still, or by doing everything for them so there's nothing to get into. The parents answer with a job ([why the kids go on missions](../decisions/2026-12-20-kids-go-on-missions.md)). Direction aims a child's curiosity; holding them still puts it out.
 
 ## 7. Mission anatomy: the meat of an operation
 

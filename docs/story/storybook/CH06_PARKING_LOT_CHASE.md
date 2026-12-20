@@ -1,5 +1,7 @@
 # Chapter 6 — Parking Lot Chase
 
+*Day 6*
+
 Lyla had been waiting all week.
 
 She had watched Mama find the creature in the bread aisle, and Luna go to the preschool, and Luke fly up his school, and Daddy fight a lawnmower. She had recorded all of it. *Ding, ding, ding.* She had very nearly filled her whole archive.

@@ -1,5 +1,7 @@
 # Chapter 10 — The Crossing
 
+*Day 9*
+
 Space was black, and enormous, and full of stars, and Luna pressed her whole face against the glass to see all of them at once.
 
 "*Stars*," she breathed.
@@ -23,6 +25,8 @@ It hung in front of them, enormous now, a circle of light so big the dragon look
 "Steady," said Paul, mostly to himself, and pointed the dragon's nose at the very middle.
 
 Crossing into another universe was not like light speed. It was stranger. For a moment, every sound ran backward: Luna's gasp *un-gasped*, and the dragon's hum went *muh* instead of *hmm*. Every color flipped inside out. Maria's purple went green, Luna's pink went teal, Paul's red trim went the blue of a swimming pool. And a shimmer passed through all of them, cool and tingly, like the moment you go under water at the pool.
+
+On the galley wall, the kitchen clock from home did something strange. Its second hand began to speed up. It went faster, and faster, until it was only a blur. Then, all at once, it seemed to stop dead, pointing at the minute they'd left, and it never moved again.
 
 In the middle of all that, there was no gravity for a moment, which Luke would talk about for the rest of his life. Everything that wasn't buckled in floated up: the cookie tin, a sock, a pile of sleeping Builder Bugs, and the passenger, which drifted out of Luna's lap, turning slow somersaults, its glow going brighter and brighter.
 
@@ -270,5 +274,5 @@ The Caller climbed in, with the passenger in their lap. It was their very first 
 | **Shared moment** | Taking turns humming through the night so a lonely child can finally sleep: the long-night shifts every parent knows. Luke is proud to be trusted with a turn. See [family arcs](../FAMILY_ARCS.md). |
 | **Keepsake** | The Caller asleep between Luke and Luna, and the parents humming in the dark. It returns in the ending's flip-book. |
 | **Hidden clue** | Luna: "The store said that." The machine god's helpers sound exactly like Earth's self-checkout in chapter 2 ([the twist](../MACHINE_GOD_AND_ELEMENTAL_SUITS.md#the-twist-earth-was-on-the-list)). |
-| **Seeds** | The passenger knows the way home: the Hatchery, the second world. The Hush, shy on the horizon. Morrow's gold line. Lyla's "Why?", the question nobody here asks anymore. "Is there any of him left?" The Caller isn't "old enough yet" to travel; the Caller is a child who wants to grow up too. |
+| **Seeds** | **The kitchen clock** speeds into a blur at the crossing, then seems to stop on the minute they left. It isn't stopped ([the time reveal](../MACHINE_GOD_AND_ELEMENTAL_SUITS.md#the-time-reveal-the-same-day), SD-134). The passenger knows the way home: the Hatchery, the second world. The Hush, shy on the horizon. Morrow's gold line. Lyla's "Why?", the question nobody here asks anymore. "Is there any of him left?" The Caller isn't "old enough yet" to travel; the Caller is a child who wants to grow up too. |
 | **Script** | [A2-00 to A2-02: The Crossing](../scripts/A2-00_THE_CROSSING.md) |

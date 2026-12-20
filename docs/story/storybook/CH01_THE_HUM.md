@@ -1,5 +1,7 @@
 # Chapter 1 — The Hum
 
+*Day 1*
+
 The rocket was going to launch at seven-fifteen, and Luke had been counting since six.
 
 The living room was full of lamplight. Paul and Luke had the computer pulled close, a launch stream filling the screen: a tall white rocket on a pad somewhere far away, steam curling off its sides. Maria was on the couch with Luna tucked under one arm. Lyla sat on the rug building the tallest tower of blocks in the history of the world, or at least of the rug, and it wobbled every time she breathed.

@@ -1,5 +1,7 @@
 # Chapter 8 — Across the Street
 
+*Day 8*
+
 Lyla was the first to look. Of course she was.
 
 She tipped her visor across the cul-de-sac, past the mailbox and the neighbor's tidy hedge. *Ding.* Her eyes went wide.

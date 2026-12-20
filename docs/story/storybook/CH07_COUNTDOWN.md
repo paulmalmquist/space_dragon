@@ -1,5 +1,7 @@
 # Chapter 7 — Countdown
 
+*Day 7*
+
 The last signal on the map was sitting on top of a rocket test stand.
 
 Paul looked at it on the planning station for a long time. Then he picked up his phone and called someone, and said things like "Yes, the old stand," and "No, it's not ours," and "I know how that sounds," and finally, "We'll be there in the morning."

@@ -1,5 +1,7 @@
 # Chapter 3 — Space Blocks
 
+*Day 3*
+
 In the morning, the preschool's picture was pulsing brightest on the planning station, and Luke was not happy about it.
 
 "Why does *their* school go next?"

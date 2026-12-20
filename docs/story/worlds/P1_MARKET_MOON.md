@@ -91,6 +91,21 @@ Ferro is [the traveling acolyte](../THE_MACHINE_AND_ITS_ACOLYTES.md#ferro-the-tr
 
 The tells, scattered across all five: she's awake in a held world and her tools make no sound; the passenger hides from her; she answers before anyone asks and never asks *why*; she murmurs *nothing to ask, nothing to lose* when she's nervous; and a gold strap she fits to Luke's suit simply falls off.
 
+## The kids on missions
+
+**CONFIRMED (SD-133):** the kids go on missions because left aboard the dragon they unplug and mess with everything, and they need to explore, so the parents decide to put them to use. At first they're a handful and easily distracted. Given direction, they're helpful. [Decision](../../decisions/2026-12-20-kids-go-on-missions.md).
+
+**Every kid gets a job** (PROPOSED), on a mission or aboard. The Market Moon is where the kids grow from needing direction, to taking it, to giving it:
+
+| Mission | The kids and direction |
+| --- | --- |
+| **Before M1** | The first morning aboard: twenty-two unsupervised minutes, the Core unplugged and the navigation taken apart with a spoon. "We put them to use." |
+| **M1** | **Needing direction.** The girls scatter across the bazaar (melons, moths, hats) until Paul gives them jobs. Lookout Lyla starts the *find out*, and Luna's crate job beats the first Tidy-bot. Aboard, Luke has the radio. |
+| **M2** | **Taking direction.** The twins are aboard with jobs: Luna has the bell, and Lyla, on the lookout screen, calls the Scales' tell in time to save Luke. |
+| **M3** | **Directing themselves.** At the gate wheel, Maria gives the twins no answer, only the job: "You two decide." They do. |
+| **M4** | **Giving direction.** Luke assigns the jobs himself: "Lyla, you're lookout from the cart. Mama, you're shield." He picks the route and walks beside the cart. |
+| **M5** | **Directing a grown-up.** Luna leads, with Paul as her sidekick: "Daddy, you're lift." He takes the job. |
+
 ## Machines
 
 | Machine | Yes | What it does | How it's beaten |

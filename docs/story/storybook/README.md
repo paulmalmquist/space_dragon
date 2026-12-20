@@ -77,6 +77,8 @@ After Act I, the chapters follow the [campaign](../CAMPAIGN_STRUCTURE.md): The C
 
 - A mission party is **three at most**: a leader the player controls, a sidekick who mostly takes care of themselves, and an optional third ([campaign contract](../CAMPAIGN_STRUCTURE.md)).
 - **One grown-up goes, and one stays** at the planning station with the Core, talking in everyone's helmets. Nobody little is ever on a mission, or at home, without a parent.
+- **Every kid gets a job** (SD-133). Aboard the dragon with nothing to do, the kids unplug and mess with everything (chapter 11's first morning), so the parents put them to use: on the mission, or aboard with the radio, the lookout screen or the bell. At first they're a handful; with direction, they're the reason missions work. Across the Market Moon, they grow from needing direction to giving it.
+- **The days are counted** (SD-134). Every chapter is stamped with the family's day, starting with Day 1 on the night of the SOS. The kitchen clock Maria takes from the house seems to stop at the crossing, on the minute they left. It isn't stopped: it's the start of the [time reveal](../MACHINE_GOD_AND_ELEMENTAL_SUITS.md#the-time-reveal-the-same-day), when they come home to what looks like the same day and learn that more than thirty years have passed.
 - **Every family member leads one mission per round,** and is the sidekick on one.
 
 | Chapter | Leads | Sidekick | Third | At the planning station |
