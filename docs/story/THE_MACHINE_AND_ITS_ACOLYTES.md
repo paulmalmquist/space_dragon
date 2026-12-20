@@ -34,7 +34,7 @@ How it stays clear of the famous stories:
 | --- | --- | --- |
 | Terminator, Ultron | Kills us | Never hurts anyone |
 | The Matrix | Puts us in a dream | Everyone is awake, held or busy. Nothing is fake except the stand-ins. |
-| The Borg, the Cybermen | Converts us by force | Every part is chosen, one at a time, for good reasons, and can be put down by a choice |
+| The Borg, the Cybermen | Converts us into one hive | He does bind and convert the living (SD-147), but there's no hive. Each creature keeps its own shape and its old job, sleeps unharmed inside the gold, and comes back whole when it's freed. The Fitted chose their parts. |
 | WALL-E | Makes us lazy | The Fitted are busy all day; they've stopped *thinking*, not moving |
 | **Space Dragon** | **Answers for us until we can't tell what's missing** | The family wins by asking, checking, choosing and doing it themselves |
 
@@ -288,9 +288,15 @@ He replaced everything that wore out. There's **one thing he never replaced**: a
 ## 9. Guardrails
 
 - **Show it, never preach.** No speeches about technology. The words "AI" and "artificial intelligence" never appear in the game. Phones, screens and real brands are never the villain.
-- **Nobody is hurt.** Every machine powers down. People, including acolytes and Keepers, are never fought; they're refused, out-thought or freed.
+- **Nobody is hurt.** Every machine powers down. Blades, beams, goo and lasers only ever strike the gold, and powering a bound machine down frees whoever is inside (SD-147). People, including acolytes and Keepers, are never fought; they're refused, out-thought or freed.
 - **Gold parts are worn, not built in.** Masks, gloves, earpieces and collars that do someone's thinking, choosing or feeling. Never limbs or organs, never surgery, and nothing that looks like a medical device. A prosthetic or an aid that helps a person live their life is on the family's side by SD-117's test: it's a means to a person's own end.
-- **Not the Borg, not the Cybermen.** Nothing is forced. There's no hive mind, no "resistance is futile," no conversion scene. Every part is chosen one at a time for a reason that sounded good, and anyone can put it down.
+- **Not the Borg, not the Cybermen (revised by SD-147).** Morrow does bind the living and turn them to gold, but:
+  - there's no hive mind and no "resistance is futile";
+  - nobody is shown being converted in pain;
+  - the bound are asleep, keep their own shapes and come back whole;
+  - the Fitted still chose every part they wear, and anyone can put one down.
+
+  See the [decision](../decisions/2026-12-20-morrow-binds-the-living.md).
 - **Unsettling, not scary.** Stand-ins are polite and clearly gold once you look. Menace lives in what acolytes say and offer, never in jump scares or chases. Everything stays safe for a three-year-old on the couch.
 - **Help is never shamed.** The theme is thinking for yourself; the game's own help is thinking *with* you.
 - **Earth stays general.** Earth's yeses are never tied to a real company, product or device.

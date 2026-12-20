@@ -138,7 +138,13 @@ How the story carries it (PROPOSED). Kids get the adventure and adults get the c
 - **Steer around the famous ones:**
   - Terminator and Ultron: no war machines hunting people, and no red eyes or skulls.
   - The Matrix: no pods, cables, simulated worlds or "wake up" reveals.
-  - Star Trek's Borg and Doctor Who's Cybermen: nothing is forced and there's no hive mind. He *invites* worlds to become machines (SD-130); the Fitted chose each gold part one at a time, the parts are things they wear, and anyone can put one down by making a choice of their own. Held people are held, unharmed. See [the acolytes' guardrails](THE_MACHINE_AND_ITS_ACOLYTES.md#9-guardrails).
+  - Star Trek's Borg and Doctor Who's Cybermen: **revised by SD-147,** since Morrow now does bind and convert the living. What keeps it apart:
+    - there's no hive mind;
+    - there's no pain, surgery or body horror, because the bound are asleep;
+    - the gold keeps each creature's own shape and job, so it never becomes a uniform drone;
+    - every bound creature comes back whole when the family wins.
+
+    The Fitted still choose and wear their parts ([decision](../decisions/2026-12-20-morrow-binds-the-living.md)).
   - V'Ger, NieR: Automata and Pinocchio-style robots: he never earns a soul. A living being who chose to become a machine chooses to stop.
   - WALL-E: no lazy or helpless people; held worlds are paused, not pampered.
   - The Mitchells vs. the Machines: phones and screens are never the villain.
@@ -152,7 +158,7 @@ How the story carries it (PROPOSED). Kids get the adventure and adults get the c
 - **It mirrors the learning in the game.** The kids learn their letters and numbers by trying, with help. He tries to learn by taking things apart, and it never works. Nobody needs to say it out loud.
 - **Every power now has an origin the player can point to.** Today the jump from Act I gadgets to Act III powers has no story reason. Now each power comes from a specific world the family freed, so a five-year-old can look at Luke's rope and say, "That's water now because we saved the Market Moon."
 - **The theme is visible without anyone saying it.** The family arrives wearing machines, the same thing as the enemy. Panel by panel, world by world, the suits turn living. They look most like the god on Earth and least like him on Viera.
-- **Every enemy is a machine.** That was already the safety rule: Dad's blade and repulsors only meet machines, robots power down, and nobody is hurt. Now it's the story too. Dogfights against unmanned drones, Luke's arena takedowns and Dad's sword duels all fight Morrow's machinery, never a creature or a person.
+- **Every enemy is gold machinery (revised by SD-147).** The safety rule holds: Dad's blade, the repulsors, goo, lasers and takedowns only ever strike the gold. Underneath, each enemy is a person or animal Morrow bound, asleep and untouched. Powering one down cracks the gold and frees whoever is inside, so every win is a rescue.
 - **One set of controls, many powers.** Each world changes *what an existing ability does* rather than adding a button (§5). The kids keep the same controls from Earth to Viera, and the game still gets five worlds' worth of new things to do.
 - **Earth pays off, and most of its art exists.** The house, the street, the drive and the stores built for Act I come back in the secret act wrapped in gold. The most familiar place in the game becomes the most surprising one, largely from environments the team is already building.
 - **The secret is already planted.** The current ending's open hook, "the Lodestar, which on certain nights, very faintly, flickers" ([A3-09](scripts/A3-09_THE_FINAL_LANDING.md)), becomes the door into the hidden act. So do the neighbor on her porch on Earth and the open lane home.
@@ -250,7 +256,7 @@ When he lets go, the Heartnote flies free and he can hear it again. He finds wha
 A Keep is the machine Morrow plants on each world he takes. It grows like a gold forest of pipes, gears and towers until it covers the world, then it holds still and studies the world.
 
 - **It holds the world's living element prisoner:** the Market Moon's tides in gold locks, the Hatchery's warmth in cages, the Spires' winds in turbines, the Forge Ring's first fire chained to run his foundries, and Viera's starlight drawn into the Mooring Ring.
-- **Everything inside is held, unharmed,** exactly as the [Quiet](VILLAIN_ARC.md#5-what-he-explains) already works: frozen mid-moment and resuming mid-sentence when freed. Nobody is hurt, and nobody is made into a machine against their will. The Fitted, who wear gold parts and keep the Keep running, chose each part themselves.
+- **Everything inside is held, unharmed,** exactly as the [Quiet](VILLAIN_ARC.md#5-what-he-explains) already works: frozen mid-moment and resuming mid-sentence when freed. Nobody is hurt. **Revised by SD-147:** whatever stays held long enough is slowly turned to gold, into a machine that does its old job. It sleeps inside, unharmed, until it's freed. The Fitted, who wear gold parts and keep the Keep running, chose each part themselves.
 - **It's built from five yeses** and comes down in the reverse order, one per mission ([the five yeses](THE_MACHINE_AND_ITS_ACOLYTES.md#3-the-five-yeses-how-a-world-is-taken)).
 - **Each Keep has a Keeper,** the person who said its first yes and now speaks for it.
 - **Its hum is his held note.** The drone under the static in the living room in Act I is the sound of every Keep at once. The music doesn't change: the Quiet is still his note; it now spreads world by world.

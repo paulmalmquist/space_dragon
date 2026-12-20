@@ -25,7 +25,7 @@ Then, 10:48 a.m. (SD-147):
 | **The gold keeps only the job.** What a creature did every day becomes the machine's one task, done the same way forever. The rest of it sleeps inside. The gears are identical in every one, which is Morrow's "interchangeable parts." | PROPOSED |
 | **One living thing is left in each:** a whisker, a freckle or a hum. Lyla's tilted visor can see the sleeper inside. Asking a stand-in something personal reaches them. | PROPOSED |
 | **Every win is a rescue.** When a bound machine powers down (beaten, given nothing to do, ignored or Unplugged), its gold cracks and falls away, and whoever was inside comes out blinking, as if from a nap. Small, newly bound creatures come free at once. Long-bound ones, such as the merchants, wake with Maria's *Evigila* or when the world's element is freed. | PROPOSED |
-| **Keepers and acolytes chose it,** one part at a time, the way Morrow did. | PROPOSED |
+| **The Fitted and the acolytes aren't bound.** They chose their gold and wear it, as before: the Whisper, the Mask. Morrow chose it for himself, part by part. The bound are everyone and everything else. | PROPOSED |
 | **The Hollow is the only machine with nobody inside:** Morrow's own empty body. | PROPOSED |
 | **Earth's machines are built, not bound.** The neighbor's robot iguanas and mosquito drones have nobody inside, so Luna can unplug and replug them. They're already mechanical animals, which hints at whose offer she'll take. | PROPOSED |
 
@@ -51,6 +51,20 @@ The owner asked whether the dragon could turn back to organic. Two versions are 
 2. **It grows alive.** The shipwrights built it from shed star-dragon scales. The plates are a shell it grows out of as the family names it, feeds it and gives it jobs.
 
 The current Oscar dragon is an organic model with fitted mechanical plates ([decision](2026-11-01-oscar-mechanical-and-near-orbit-polish.md)). Either version can mostly be done by removing plates and changing materials on the same rig, ending in the organic look of [SD-080](2026-10-31-purple-organic-dragon.md).
+
+## What this supersedes
+
+The owner's direction overrides three earlier PROPOSED guardrails:
+
+| Earlier guardrail | Now |
+| --- | --- |
+| "Nobody is made into a machine against their will" ([treatment](../story/MACHINE_GOD_AND_ELEMENTAL_SUITS.md), What a Keep is) | Whatever stays held long enough is turned to gold. It sleeps inside, unharmed, until freed. |
+| "Nothing is forced … no conversion scene," the Borg and Cybermen line ([acolytes](../story/THE_MACHINE_AND_ITS_ACOLYTES.md), §1 and §9) | He binds and converts, but there's no hive mind, no pain and no surgery, and nobody is shown being converted in pain. The bound keep their own shapes and come back whole. |
+| "Every enemy is a machine … never a creature or a person" (treatment §2) | Every enemy is gold machinery with someone asleep inside. Weapons only ever strike the gold, and powering one down frees them. |
+
+"Stand-ins are gold copies" is also replaced: the stand-ins are the people themselves.
+
+**Practical effect on built work:** Dad's blade, Luke's arena takedowns and the Dogfight's drones still hit only gold. A defeat effect that frees a creature (a star-swift out of a downed fighter, an otter out of a Tidy-bot) is a future art and VFX item, not a current build change.
 
 ## Guardrails
 
