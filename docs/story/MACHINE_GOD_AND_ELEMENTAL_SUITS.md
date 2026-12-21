@@ -79,7 +79,7 @@ And the next morning, the time reveal (SD-134, CONFIRMED; [inbox](../../ideas/IN
 
 The villain side (how Morrow keeps himself alive, the five yeses, the playbook, the acolytes and the mission anatomy) is detailed in [the machine and its acolytes](THE_MACHINE_AND_ITS_ACOLYTES.md).
 
-This document owns the revision. Where it differs from the [villain arc](VILLAIN_ARC.md), the [suit reveals](SUIT_REVEALS_AND_STARTING_ABILITIES.md) or the [Acts II & III overview](ACTS_II_III_THE_ROAD_TO_VIERA.md), this document wins. The [campaign contract](CAMPAIGN_STRUCTURE.md) still fixes the counts: four planets and Viera with five missions each, a party of at most three, and the move to Viera.
+This document owns the revision. Where it differs from the [villain arc](VILLAIN_ARC.md), the [suit reveals](SUIT_REVEALS_AND_STARTING_ABILITIES.md) or the [Acts II & III overview](archive/ACTS_II_III_THE_ROAD_TO_VIERA.md), this document wins. The [campaign contract](CAMPAIGN_STRUCTURE.md) still fixes the counts: four planets and Viera with five missions each, a party of at most three, and the move to Viera.
 
 ---
 
@@ -161,7 +161,7 @@ How the story carries it (PROPOSED). Kids get the adventure and adults get the c
 - **Every enemy is gold machinery (revised by SD-147).** The safety rule holds: Dad's blade, the repulsors, goo, lasers and takedowns only ever strike the gold. Underneath, each enemy is a person or animal Morrow bound, asleep and untouched. Powering one down cracks the gold and frees whoever is inside, so every win is a rescue.
 - **One set of controls, many powers.** Each world changes *what an existing ability does* rather than adding a button (§5). The kids keep the same controls from Earth to Viera, and the game still gets five worlds' worth of new things to do.
 - **Earth pays off, and most of its art exists.** The house, the street, the drive and the stores built for Act I come back in the secret act wrapped in gold. The most familiar place in the game becomes the most surprising one, largely from environments the team is already building.
-- **The secret is already planted.** The current ending's open hook, "the Lodestar, which on certain nights, very faintly, flickers" ([A3-09](scripts/A3-09_THE_FINAL_LANDING.md)), becomes the door into the hidden act. So do the neighbor on her porch on Earth and the open lane home.
+- **The secret is already planted.** The current ending's open hook, "the Lodestar, which on certain nights, very faintly, flickers" ([A3-09](archive/scripts/A3-09_THE_FINAL_LANDING.md)), becomes the door into the hidden act. So do the neighbor on her porch on Earth and the open lane home.
 
 ## 3. Morrow, the machine god
 
@@ -331,7 +331,7 @@ What flight changes (PROPOSED):
 
 ### The scene this sets up
 
-At Lantern Rock ([A2-00](scripts/A2-00_THE_CROSSING.md)), the Caller sees five figures in armor step off a metal dragon and backs away:
+At Lantern Rock ([A2-00](archive/scripts/A2-00_THE_CROSSING.md)), the Caller sees five figures in armor step off a metal dragon and backs away:
 
 > CALLER: "His machines—"
 
@@ -583,8 +583,8 @@ How it runs through the story (PROPOSED):
 | [Villain arc](VILLAIN_ARC.md) | Revision notice at the top; this document supersedes the rows listed in §3 |
 | [Campaign structure](CAMPAIGN_STRUCTURE.md) | The secret Earth act after the Viera settlement, the five element worlds and the proposed `E2` slots |
 | [Suit reveals](SUIT_REVEALS_AND_STARTING_ABILITIES.md) | Two canon rows: the suits are the SOS, and they start mechanical on Earth |
-| [Acts II & III overview](ACTS_II_III_THE_ROAD_TO_VIERA.md) | The three-step upgrade table marked as superseded by §5 |
-| [A3-09](scripts/A3-09_THE_FINAL_LANDING.md) | The cul-de-sac coda marked as moving to the end of the secret act |
+| [Acts II & III overview](archive/ACTS_II_III_THE_ROAD_TO_VIERA.md) | The three-step upgrade table marked as superseded by §5 |
+| [A3-09](archive/scripts/A3-09_THE_FINAL_LANDING.md) | The cul-de-sac coda marked as moving to the end of the secret act |
 | [Order of operations](../../ORDER_OF_OPERATIONS.md), [ledger](../project/IDEA_LEDGER.md), [inbox](../../ideas/INBOX.md), [status](../project/STATUS.md), [story index](README.md) | Routed as SD-114 |
 | [The machine and its acolytes](THE_MACHINE_AND_ITS_ACOLYTES.md), and this document's theme, §3 and §4 | December 19, evening (SD-127 to SD-132): flight from the first night, no stowaway and Ferro, the passenger first, Morrow's parts, critical thinking, and the acolytes |
 

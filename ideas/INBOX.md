@@ -98,7 +98,7 @@ Earlier owner direction preserved with the supplied mission document:
 > “Keep going on missions
 > I want it to evolve to planet to planet composing the sos”
 
-Receipt: **SD-097** · CONFIRMED First Contact implementation request. **SD-098** · CONFIRMED SOS composition direction, with staging PROPOSED under the [current campaign](../docs/story/CAMPAIGN_STRUCTURE.md). The retained browser story already has the suit demonstrations, supported scan, archive and saved town map. [Historical draft receipt](../docs/reports/2026-10-29-first-contact-suits.md) and [story reconciliation](../docs/story/RECENT_STORY_INTEGRATION.md).
+Receipt: **SD-097** · CONFIRMED First Contact implementation request. **SD-098** · CONFIRMED SOS composition direction, with staging PROPOSED under the [current campaign](../docs/story/CAMPAIGN_STRUCTURE.md). The retained browser story already has the suit demonstrations, supported scan, archive and saved town map. [Historical draft receipt](../docs/reports/2026-10-29-first-contact-suits.md) and [story reconciliation](../docs/story/archive/RECENT_STORY_INTEGRATION.md).
 
 
 ### October 29, 2026 — explain and plan the musical portion
@@ -984,7 +984,7 @@ Source: owner, in a Claude chat in the Space Dragon project.
 
 > “Final landing place is on planet viera where everyone is space travelers”
 
-Receipt: **SD-028** (linear, large worlds, three acts) and **SD-029** (Viera as the final landing) · CONFIRMED direction · Recorded in [the decision](../docs/decisions/2026-10-29-three-acts-linear-and-viera.md). The assistant's [three-act plan](../docs/story/THREE_ACT_PLAN.md) lists the narrative holes this opens.
+Receipt: **SD-028** (linear, large worlds, three acts) and **SD-029** (Viera as the final landing) · CONFIRMED direction · Recorded in [the decision](../docs/decisions/2026-10-29-three-acts-linear-and-viera.md). The assistant's [three-act plan](../docs/story/archive/THREE_ACT_PLAN.md) lists the narrative holes this opens.
 
 ### October 29, 2026 — fill the holes: upgrades to powers, dogfights between planets
 
@@ -998,7 +998,7 @@ Source: owner, same chat.
 
 > “Can you put those in my space_dragon repo”
 
-Receipt: **SD-030** (suit upgrades, then powers by the end) and **SD-031** (dogfights and asteroid fields between planets) · CONFIRMED direction, details PROPOSED · Recorded in [the decision](../docs/decisions/2026-10-29-three-acts-linear-and-viera.md). **SD-032** · PROPOSED · The assistant's fills are in [Acts II & III: The Road to Viera](../docs/story/ACTS_II_III_THE_ROAD_TO_VIERA.md), awaiting owner review. The last message authorized adding both documents to this repo.
+Receipt: **SD-030** (suit upgrades, then powers by the end) and **SD-031** (dogfights and asteroid fields between planets) · CONFIRMED direction, details PROPOSED · Recorded in [the decision](../docs/decisions/2026-10-29-three-acts-linear-and-viera.md). **SD-032** · PROPOSED · The assistant's fills are in [Acts II & III: The Road to Viera](../docs/story/archive/ACTS_II_III_THE_ROAD_TO_VIERA.md), awaiting owner review. The last message authorized adding both documents to this repo.
 
 ### October 30, 2026 — puzzles that follow the kids' curriculum
 

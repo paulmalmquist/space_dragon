@@ -275,4 +275,4 @@ The Caller climbed in, with the passenger in their lap. It was their very first 
 | **Keepsake** | The Caller asleep between Luke and Luna, and the parents humming in the dark. It returns in the ending's flip-book. |
 | **Hidden clue** | Luna: "The store said that." The machine god's helpers sound exactly like Earth's self-checkout in chapter 2 ([the twist](../MACHINE_GOD_AND_ELEMENTAL_SUITS.md#the-twist-earth-was-on-the-list)). |
 | **Seeds** | **The kitchen clock** speeds into a blur at the crossing, then seems to stop on the minute they left. It isn't stopped ([the time reveal](../MACHINE_GOD_AND_ELEMENTAL_SUITS.md#the-time-reveal-the-same-day), SD-134). The passenger knows the way home: the Hatchery, the second world. The Hush, shy on the horizon. Morrow's gold line. Lyla's "Why?", the question nobody here asks anymore. "Is there any of him left?" The Caller isn't "old enough yet" to travel; the Caller is a child who wants to grow up too. |
-| **Script** | [A2-00 to A2-02: The Crossing](../scripts/A2-00_THE_CROSSING.md) |
+| **Script** | [A2-00 to A2-02: The Crossing](../archive/scripts/A2-00_THE_CROSSING.md) |

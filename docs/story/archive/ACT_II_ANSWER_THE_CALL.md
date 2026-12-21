@@ -1,19 +1,21 @@
 # Space Dragon — Act II: Answer the Call (proposal)
 
-**Read-through, December 20, 2026:** the [whole story, front to back](SPACE_DRAGON_FRONT_TO_BACK.md) retells this act with every change through SD-147. That includes Ferro, the bound creatures and the dragon turning back to organic (SD-146, OPEN). It's a PROPOSED narrative; the [treatment](MACHINE_GOD_AND_ELEMENTAL_SUITS.md) still wins on conflicts.
+**Archived December 21, 2026: out of date, kept for history. Don't build from it.** It still has ideas the story has since replaced, such as the neighbor stowing away, gold copies instead of people turned to gold, and the October act plan. The current story is in the [whole story, front to back](../SPACE_DRAGON_FRONT_TO_BACK.md) (Parts Two to Six), the [treatment](../MACHINE_GOD_AND_ELEMENTAL_SUITS.md) and the [Market Moon plan](../worlds/P1_MARKET_MOON.md).
 
-**Revised December 19, 2026 (SD-128, SD-129):** **no stowaway.** The neighbor stays on Earth, and §4's role (taking Morrow's offer and the Bridge at the Forge) passes to **Ferro**, a traveling acolyte who joins on the Market Moon. The Caller rides in the storage bay beside the passenger. See the [decision](../decisions/2026-12-19-audio-overview-adjustments.md) and [Ferro](THE_MACHINE_AND_ITS_ACOLYTES.md#ferro-the-traveling-acolyte).
+**Read-through, December 20, 2026:** the [whole story, front to back](../SPACE_DRAGON_FRONT_TO_BACK.md) retells this act with every change through SD-147. That includes Ferro, the bound creatures and the dragon turning back to organic (SD-146, OPEN). It's a PROPOSED narrative; the [treatment](../MACHINE_GOD_AND_ELEMENTAL_SUITS.md) still wins on conflicts.
 
-**Governing structure (October 30):** [the current campaign](CAMPAIGN_STRUCTURE.md) requires four exploration planets with five missions each, followed by five missions on Viera. This treatment supplies proposed settings/beats to distribute across those slots, not one complete mission per planet. Active missions use at most three family members with one leader and a mostly autonomous sidekick/button; older five-suit sequences need adaptation. Planet names and detailed missions remain proposals.
+**Revised December 19, 2026 (SD-128, SD-129):** **no stowaway.** The neighbor stays on Earth, and §4's role (taking Morrow's offer and the Bridge at the Forge) passes to **Ferro**, a traveling acolyte who joins on the Market Moon. The Caller rides in the storage bay beside the passenger. See the [decision](../../decisions/2026-12-19-audio-overview-adjustments.md) and [Ferro](../THE_MACHINE_AND_ITS_ACOLYTES.md#ferro-the-traveling-acolyte).
+
+**Governing structure (October 30):** [the current campaign](../CAMPAIGN_STRUCTURE.md) requires four exploration planets with five missions each, followed by five missions on Viera. This treatment supplies proposed settings/beats to distribute across those slots, not one complete mission per planet. Active missions use at most three family members with one leader and a mostly autonomous sidekick/button; older five-suit sequences need adaptation. Planet names and detailed missions remain proposals.
 
 **Date:** October 28, 2026; rewritten October 30, 2026 for the three-act structure
-**Status:** PROPOSED narrative treatment for owner review. The staging and mechanics are not confirmed or current implementation scope. Morrow and his approved arc are confirmed; other names retain their individual proposal labels. The linear three-act structure and Viera as the final landing are CONFIRMED owner direction ([decision](../decisions/2026-10-29-three-acts-linear-and-viera.md)), and so is Morrow as the villain who caused the SOS ([decision](../decisions/2026-10-30-villain-is-the-reason-for-the-sos.md), [villain arc](VILLAIN_ARC.md)); how this act serves them is proposed.
-**Builds on:** [Act I](ACT_I_BUILD_THE_DRAGON.md) (authoritative), the [Act I refinements](ACT_I_CRITIQUE_AND_REFINEMENTS.md) (proposed) and the [Acts II & III overview](ACTS_II_III_THE_ROAD_TO_VIERA.md) (proposed). Where Act II relies on a refinement, such as the SOS melody, the passenger creature, the Bridge or the neighbor's grievance, it says so. If a refinement is rejected, the dependent beat needs revisiting.
+**Status:** PROPOSED narrative treatment for owner review. The staging and mechanics are not confirmed or current implementation scope. Morrow and his approved arc are confirmed; other names retain their individual proposal labels. The linear three-act structure and Viera as the final landing are CONFIRMED owner direction ([decision](../../decisions/2026-10-29-three-acts-linear-and-viera.md)), and so is Morrow as the villain who caused the SOS ([decision](../../decisions/2026-10-30-villain-is-the-reason-for-the-sos.md), [villain arc](../VILLAIN_ARC.md)); how this act serves them is proposed.
+**Builds on:** [Act I](../ACT_I_BUILD_THE_DRAGON.md) (authoritative), the [Act I refinements](../ACT_I_CRITIQUE_AND_REFINEMENTS.md) (proposed) and the [Acts II & III overview](ACTS_II_III_THE_ROAD_TO_VIERA.md) (proposed). Where Act II relies on a refinement, such as the SOS melody, the passenger creature, the Bridge or the neighbor's grievance, it says so. If a refinement is rejected, the dependent beat needs revisiting.
 **Continues in:** [Act III: The Road to Viera](ACT_III_THE_ROAD_TO_VIERA.md), which now holds the low point, the Hush climax and the ending that earlier versions of this document carried.
 
 ## 1. What Act II must do
 
-**Retained source proposal:** [Planet missions and SOS composition](PLANET_MISSIONS_AND_SOS_COMPOSITION.md) describes six restoration worlds and named character arcs. This revised Act II already incorporates collaborative musical choices on a fixed four-world route toward Viera; the source's selectable middle group and Stillheart finale are alternate proposals. [The reconciliation receipt](../reports/2026-10-29-planet-missions-filing.md) records the remaining differences and latest authority.
+**Retained source proposal:** [Planet missions and SOS composition](../PLANET_MISSIONS_AND_SOS_COMPOSITION.md) describes six restoration worlds and named character arcs. This revised Act II already incorporates collaborative musical choices on a fixed four-world route toward Viera; the source's selectable middle group and Stillheart finale are alternate proposals. [The reconciliation receipt](../../reports/2026-10-29-planet-missions-filing.md) records the remaining differences and latest authority.
 
 From Act I: *"Travel to the source of the SOS and discover who called, what happened, and what help is needed. Do not add an unrelated sightseeing campaign between assembly and answering the signal."*
 
@@ -25,14 +27,14 @@ Constraints carried forward:
 - The neighbor did **not** cause the emergency.
 - The family's significance comes from choices, which Act II keeps testing.
 
-From the [three-act decision](../decisions/2026-10-29-three-acts-linear-and-viera.md):
+From the [three-act decision](../../decisions/2026-10-29-three-acts-linear-and-viera.md):
 
 - The route is **linear**: one fixed order of worlds.
 - The dragon carries the family **planet to planet**, with **dogfights and asteroid fields** on the way.
 - Act II is the middle act. It must end with a turn that sends the family on toward **Viera**, the final landing, in Act III.
 - Suits begin to grow here with small **upgrades**; powers wait for the end of Act III.
 
-From the [villain decision](../decisions/2026-10-30-villain-is-the-reason-for-the-sos.md) and the owner's approval of [Morrow](VILLAIN_ARC.md):
+From the [villain decision](../../decisions/2026-10-30-villain-is-the-reason-for-the-sos.md) and the owner's approval of [Morrow](../VILLAIN_ARC.md):
 
 - **Morrow** is the reason for the SOS. In Act II he goes from a story to a voice to his first victory, at the Forge.
 - The tone is mythic, not kiddy, and still not graphic.
@@ -48,7 +50,7 @@ From later owner direction (October 29–30, recorded as PR #15 / SD-020 and PR 
 
 ## 2. The central idea: the Quiet
 
-**What happened (proposed):** the senders' universe is held together by **song**. Living star-dragons sing **song-lanes** between worlds, and that music keeps light, color and motion going. Every song in it comes home to one note, the **Heartnote**. Morrow, the Lanemother's firstborn, was chosen to carry it. When the travelers kept leaving, he closed his jaws on the Heartnote and **held** it, and everything that sings the song stopped where it stood. That held note is **the Quiet**. It isn't silence: it's one note so endless it swallows every other sound. Anything alive inside it is held mid-moment, glowing faintly, unharmed. Machines keep running. See the [villain arc](VILLAIN_ARC.md).
+**What happened (proposed):** the senders' universe is held together by **song**. Living star-dragons sing **song-lanes** between worlds, and that music keeps light, color and motion going. Every song in it comes home to one note, the **Heartnote**. Morrow, the Lanemother's firstborn, was chosen to carry it. When the travelers kept leaving, he closed his jaws on the Heartnote and **held** it, and everything that sings the song stopped where it stood. That held note is **the Quiet**. It isn't silence: it's one note so endless it swallows every other sound. Anything alive inside it is held mid-moment, glowing faintly, unharmed. Machines keep running. See the [villain arc](../VILLAIN_ARC.md).
 
 Act II shows the Quiet and fights it world by world. The family learns who made it at Lantern Rock and hears him for the first time at the Spires. They face his offer at the Forge, and face him at last in [Act III](ACT_III_THE_ROAD_TO_VIERA.md).
 
@@ -68,7 +70,7 @@ This idea answers several OPEN questions from Act I at once.
 
 ### The living material comes from here
 
-This builds on the owner's idea that the material is alive ([Act I refinements §3.4](ACT_I_CRITIQUE_AND_REFINEMENTS.md)); the details are PROPOSED. The living material is **shed star-dragon scale**. Star-dragons naturally shed it, the way a snake sheds skin, and it keeps a little of the dragons' life and song. The shipwrights grew the Core, the suits and the mecha dragon from it.
+This builds on the owner's idea that the material is alive ([Act I refinements §3.4](../ACT_I_CRITIQUE_AND_REFINEMENTS.md)); the details are PROPOSED. The living material is **shed star-dragon scale**. Star-dragons naturally shed it, the way a snake sheds skin, and it keeps a little of the dragons' life and song. The shipwrights grew the Core, the suits and the mecha dragon from it.
 
 - **It's never harvested from a hurt or sleeping dragon.** Shedding is natural and painless. This guardrail is required for a family audience.
 - **Your dragon is family to the real ones.** When it meets a sleeping star-dragon, its material recognizes home. It hums, glows and pulls toward it. The waking scenes become reunions as much as rescues.
@@ -85,14 +87,14 @@ This builds on the owner's idea that the material is alive ([Act I refinements �
 
 | Character | Role | Notes |
 | --- | --- | --- |
-| **Morrow, the Long Note** | The villain: the Lanemother's chosen firstborn, who holds the Heartnote so that nothing can ever leave. | Never seen in body in Act II. A story at Lantern Rock, gold rings on the worlds, a voice at the Spires, and the Temptation at the Forge. See the [villain arc](VILLAIN_ARC.md). |
+| **Morrow, the Long Note** | The villain: the Lanemother's chosen firstborn, who holds the Heartnote so that nothing can ever leave. | Never seen in body in Act II. A story at Lantern Rock, gold rings on the worlds, a voice at the Spires, and the Temptation at the Forge. See the [villain arc](../VILLAIN_ARC.md). |
 | **The Caller** (name OPEN) | The one who kept the SOS going. A young Vieran, roughly Luke's age in spirit, who has stayed awake at Lantern Rock by singing to themself nonstop. | Everyone on Viera is a traveler except the Caller, who is too young for a first voyage and has an empty **lane book**. They join the family at Lantern Rock, which makes this trip their first voyage. Thrilled and a little embarrassed that the answer is a family with toddlers. |
 | **The star-dragons** | Four sleeping dragons, one per world, each guarding a lane. | Each wakes into a wingman for the family's flights. Their elder, the Lanemother, sleeps on Viera and belongs to Act III. |
 | **The passenger** (from refinement §4.3) | It was going home all along. It acts as the family's guide, since it can sense where its people are. | Its reunion with its family at the Hatchery is the emotional midpoint (§5). It returns in Act III. |
 | **The Sweeper** | A Vieran lane-keeper robot. Machines can't be held, so Morrow uses it as his hands: under its old rule, "clear the lanes," he burned a new one, **"Bring everyone home."** | Act II's dogfight opponent, through its unmanned drones. Not evil, just obeying. Its arc completes in Act III. |
 | **The Hush** | The Lanemother's rest, the silence that once bound Morrow. Now his note is crushing it. Never a villain. | Only glimpsed in Act II (§5). Met in Act III. Mirrors the neighbor: both wanted quiet. |
 | **The neighbor** (fictional, working title Commander Culdesac) | **Stowaway**, then **the one who takes Morrow's offer.** See §4. | Comic relief who becomes the moral center of the whole story. |
-| **The suits** | **The reason everyone understands everyone.** The game is in English. The suits are made of the same living material as the Core, and that's why the family understands everyone they meet and is understood. | A hand-wave, said once at Lantern Rock and never a mechanic. They shiver whenever Morrow speaks. See [language](LANGUAGE_AND_TRANSLATION.md). |
+| **The suits** | **The reason everyone understands everyone.** The game is in English. The suits are made of the same living material as the Core, and that's why the family understands everyone they meet and is understood. | A hand-wave, said once at Lantern Rock and never a mechanic. They shiver whenever Morrow speaks. See [language](../LANGUAGE_AND_TRANSLATION.md). |
 | **The Core** | Speaks in full sentences now, and can read signs aloud as spoken help. | Rides in the dragon's chest. It's afraid of Morrow and won't say his name. |
 
 ---
@@ -125,8 +127,8 @@ Act II in four movements, in a fixed order. Each world is a large, landable plac
 
 **A2-02 The last beacon.** The passenger leads them to Lantern Rock, a lone lighthouse still pulsing the SOS. Inside is **the Caller**, hoarse from singing.
 
-- **Everyone understands everyone.** Luke asks how they can understand the Caller, and Maria taps the cuff of her suit. That's the whole explanation ([language](LANGUAGE_AND_TRANSLATION.md)). The Caller teaches them a greeting, *"Fair lanes!"*: hello, good luck and be safe out there.
-- **The Old Song.** That night the Caller tells the old story of Morrow: the Lanemother's chosen firstborn, given the Heartnote to carry; the travelers who kept leaving; the night he held the note and a third of the roads went dark; the rest the Lanemother wrapped him in; and the garden the travelers built over him and then forgot. The full text is in the [villain arc](VILLAIN_ARC.md) §4. It replaces the earlier bedtime story.
+- **Everyone understands everyone.** Luke asks how they can understand the Caller, and Maria taps the cuff of her suit. That's the whole explanation ([language](../LANGUAGE_AND_TRANSLATION.md)). The Caller teaches them a greeting, *"Fair lanes!"*: hello, good luck and be safe out there.
+- **The Old Song.** That night the Caller tells the old story of Morrow: the Lanemother's chosen firstborn, given the Heartnote to carry; the travelers who kept leaving; the night he held the note and a third of the roads went dark; the rest the Lanemother wrapped him in; and the garden the travelers built over him and then forgot. The full text is in the [villain arc](../VILLAIN_ARC.md) §4. It replaces the earlier bedtime story.
 - The family realizes their dragon is a copy of real ones, that the real ones are held, and who is holding them.
 - **The star map.** The Caller shows the song-lanes. Every lane is dark but one, leading to the Market Moon. At the far end of all of them sits a dark world: Viera, the Caller's home.
 - **Lane books.** The Caller gives each family member an empty lane book and stamps the first page with Earth's mark: *"You've already been somewhere!"* Their own book is empty.
@@ -151,7 +153,7 @@ Each world needs a landing hub and a few zones restored by sound, not one compac
 
 **The Sweeper across Act II:** drones carry off a sleeping cargo pod (Gravel Run), bag market stalls (Market Moon), try to box up hatchlings (escort), tow ships past the Spires and screen the Forge (Picket). At the Forge, its blueprint shows it was built there as a lane-keeper, with one rule: *clear the lanes*. Under it, newer and burning gold, Morrow's line: **"Bring everyone home."** The Barge isn't tidying. It's collecting the universe to Viera, where he can hold it all in one place.
 
-**Introducing the Hush:** each world shows the Hush a little: a huge soft shape drifting away from noise, its place in the Old Song, its sigh in Lyla's archive. By the end of Act II the player knows it's shy, gentle and hurting, and starts to suspect who is hurting it. The full list is in [music, empathy and pacing](MUSIC_EMPATHY_AND_PACING.md) §3.
+**Introducing the Hush:** each world shows the Hush a little: a huge soft shape drifting away from noise, its place in the Old Song, its sigh in Lyla's archive. By the end of Act II the player knows it's shy, gentle and hurting, and starts to suspect who is hurting it. The full list is in [music, empathy and pacing](../MUSIC_EMPATHY_AND_PACING.md) §3.
 
 **Running gag, turning:** the neighbor's complaints get less sincere. On the Market Moon she haggles. In the Hatchery she's caught knitting a tiny scarf for a cold egg and denies it furiously. At the Spires she's the only one who goes quiet when Morrow speaks, and she doesn't say why. At the Forge she leaves the clipboard on a windowsill.
 
@@ -169,7 +171,7 @@ Then something comes back down the lane.
 - **The choice, again.** Nobody asked the family to go farther. *"She's still our neighbor,"* Maria says. *"Then we go get her,"* Paul says. Luke: *"And the way home."* Luna: *"And EVERYBODY."* They choose to keep going, with no way home, as they chose in Act I with one.
 - **Closing image:** the dragon at the mouth of the lane, its chest dark where the Bridge was, four star-dragons in formation behind it, turning toward Viera anyway. **Cut.**
 
-Full draft dialogue is in the [villain arc](VILLAIN_ARC.md) §7 and [A2-07](scripts/A2-03_WAKING_THE_WORLDS.md#a2-07--the-temptation-act-ii-ending).
+Full draft dialogue is in the [villain arc](../VILLAIN_ARC.md) §7 and [A2-07](scripts/A2-03_WAKING_THE_WORLDS.md#a2-07--the-temptation-act-ii-ending).
 
 *Pacing:* the Forge strike run is Act II's biggest action beat (intensity 4). The Temptation is the quietest and most frightening scene so far: no attack, only an offer. The family's choice is the relief.
 
@@ -191,10 +193,10 @@ The neighbor's arc rhymes with the Hush and with Morrow. In Act I the family lea
 
 | Element | Notes |
 | --- | --- |
-| **Flight between worlds** | The dragon's real playground: **fighter-jet flight** with Cadet, Pilot and Ace assist tiers, dogfights, asteroid fields, an escort, a race, a trench run, formation flight with woken star-dragons, and a skippable light-speed transition. See the [combat system](../gameplay/COMBAT_SYSTEM.md) §6 and the [overview](ACTS_II_III_THE_ROAD_TO_VIERA.md) lane table. |
+| **Flight between worlds** | The dragon's real playground: **fighter-jet flight** with Cadet, Pilot and Ace assist tiers, dogfights, asteroid fields, an escort, a race, a trench run, formation flight with woken star-dragons, and a skippable light-speed transition. See the [combat system](../../gameplay/COMBAT_SYSTEM.md) §6 and the [overview](ACTS_II_III_THE_ROAD_TO_VIERA.md) lane table. |
 | **Song-lanes** | The fixed route. A lane lights when the dragon at its far end wakes. The star map shows only lit lanes. |
-| **Gold rings (Holds)** | Bands of Morrow's note around each sleeping star-dragon. Breaking one is the waking beat. See the [villain arc](VILLAIN_ARC.md) §8. |
-| **Language** | Everything is in English. The suits are the one-line reason, not a mechanic. See [language](LANGUAGE_AND_TRANSLATION.md). |
+| **Gold rings (Holds)** | Bands of Morrow's note around each sleeping star-dragon. Breaking one is the waking beat. See the [villain arc](../VILLAIN_ARC.md) §8. |
+| **Language** | Everything is in English. The suits are the one-line reason, not a mechanic. See [language](../LANGUAGE_AND_TRANSLATION.md). |
 | **Sound paints color** | A persistent world-restoration layer. Suit abilities, voices and the dragon's roar push color outward, and restored areas stay restored across saves. |
 | **The Sweeper's drones** (enemy) | Unmanned: Sweeps (fighters), Gnats (swarms), Hooks (grapplers) and Haulers (shielded gunships). Disabled drones power down and pop a tiny parachute. |
 | **Hush-moths** (enemy) | Small grey fluttering things that soak up sound and dim color. Noise, goo or a song-breath scatters them, and they flutter off harmlessly. Simple, readable, never scary. |
@@ -208,9 +210,9 @@ Racing (the Market Moon cart race, the Shardstorm) and playful combat (Sweeper s
 
 ---
 
-## 8. Learning in Act II (proposed, follows [learning rules](../learning/LEARNING_RULES.md))
+## 8. Learning in Act II (proposed, follows [learning rules](../../learning/LEARNING_RULES.md))
 
-- **Real letters, numbers and words:** signs, word cards and stalls in the other universe use plain English, so every stop practices exactly what the kids are learning. The girls find letters and numerals; Luke sounds out short words ([curriculum puzzle plan](../learning/CURRICULUM_PUZZLE_PLAN.md)). Matching is recorded as matching, never as recognition or reading, and it always has an assisted path.
+- **Real letters, numbers and words:** signs, word cards and stalls in the other universe use plain English, so every stop practices exactly what the kids are learning. The girls find letters and numerals; Luke sounds out short words ([curriculum puzzle plan](../../learning/CURRICULUM_PUZZLE_PLAN.md)). Matching is recorded as matching, never as recognition or reading, and it always has an assisted path.
 - **Rhythm and pattern:** re-striking resonators and hatching eggs with heartbeat-songs both involve repeating a pattern. The challenges are paused and untimed, and the hints repeat audio and narrow the choices.
 - **Counting:** count hatchlings, crates and moths. Use small, tangible quantities.
 - **Colors and names:** as color returns, the Core asks the child to name it. This is optional, and color is never the only answer cue.
@@ -229,11 +231,11 @@ Racing (the Market Moon cart race, the Shardstorm) and playful combat (Sweeper s
 - The number of worlds (four proposed, two as a minimum) and their final names.
 - The ending of Act II at the Forge Ring, versus a different split point.
 - Which musical part each world contributes, and whether candidate worlds from the owner's mission document (such as Whisperwood or Tideglass) join the fixed route.
-- How the cast from the owner's character document (Mox, Tavi, Captain Nera, Rook) maps onto these roles. The [villain arc](VILLAIN_ARC.md) §11 suggests Rook as Morrow's herald; no names are assigned here, and Rook and the Sweeper stay separate.
+- How the cast from the owner's character document (Mox, Tavi, Captain Nera, Rook) maps onto these roles. The [villain arc](../VILLAIN_ARC.md) §11 suggests Rook as Morrow's herald; no names are assigned here, and Rook and the Sweeper stay separate.
 
 ## 10. Production boundaries
 
-- **Nothing here is current implementation scope.** [The current milestone](../plans/CURRENT_MILESTONE.md) is unchanged. A provisional room/yard walking slice exists; Act II still needs its broader exploration, flight and any selected Line Leader work.
+- **Nothing here is current implementation scope.** [The current milestone](../../plans/CURRENT_MILESTONE.md) is unchanged. A provisional room/yard walking slice exists; Act II still needs its broader exploration, flight and any selected Line Leader work.
 - The cheapest high-value slice to prototype early is **A2-00 The Crossing**, as the separately labeled flight prototype that Act I already permits.
 - No multiplayer, backend or new external service is implied. The neighbor, the Caller, the passenger and the iguana are scripted scene characters, not followers or network players.
 - All destination and character names are placeholders. The neighbor must stay fictional per existing rules.

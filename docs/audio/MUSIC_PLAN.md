@@ -10,7 +10,7 @@
 
 | Area | Evidence | Status |
 | --- | --- | --- |
-| Music's story role | [Music/empathy design](../story/MUSIC_EMPATHY_AND_PACING.md), [recent story integration](../story/RECENT_STORY_INTEGRATION.md), current planet/SOS attachment | Developed concept; detailed lore proposed |
+| Music's story role | [Music/empathy design](../story/MUSIC_EMPATHY_AND_PACING.md), [recent story integration](../story/archive/RECENT_STORY_INTEGRATION.md), current planet/SOS attachment | Developed concept; detailed lore proposed |
 | SOS melody | Written solfege placeholder, `sol–mi–la–sol–fa–re–ti`; no rhythm, recording or MIDI in the repo | Not composed |
 | Family instrumental identities | Instrumental voices morph into synth as powers develop: confirmed direction; brass, cello, strings, marimba and celesta mappings proposed | Not produced |
 | Adaptive score | Tables describe layers, transitions and scene moods | Not implemented |

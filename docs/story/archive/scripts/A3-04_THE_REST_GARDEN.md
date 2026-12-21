@@ -1,7 +1,9 @@
 # Script — A3-04 to A3-08: Landfall, Farport and the Rest Garden
 
-**Status:** PROPOSED draft, following [Act III](../ACT_III_THE_ROAD_TO_VIERA.md) Movements 3–4 (Landfall, Farport, then Listen → Shelter → Heartnote), the [villain arc](../VILLAIN_ARC.md) and the [music doc](../MUSIC_EMPATHY_AND_PACING.md). Conventions follow [First Contact](A1-00_FIRST_CONTACT.md).
-**History:** moved from `A2-07_THE_SILENT_CENTER.md` on October 30, 2026, then revised the same day for Morrow. The neighbor is with Morrow until A3-06. Translation beats were removed later the same day: the game is in English ([language](../LANGUAGE_AND_TRANSLATION.md)).
+**Archived December 21, 2026: out of date, kept for history. Don't build from it.** It still has ideas the story has since replaced, such as the neighbor stowing away, gold copies instead of people turned to gold, and the October act plan. The current story is in the [whole story, front to back](../../SPACE_DRAGON_FRONT_TO_BACK.md) (Part Seven).
+
+**Status:** PROPOSED draft, following [Act III](../ACT_III_THE_ROAD_TO_VIERA.md) Movements 3–4 (Landfall, Farport, then Listen → Shelter → Heartnote), the [villain arc](../../VILLAIN_ARC.md) and the [music doc](../../MUSIC_EMPATHY_AND_PACING.md). Conventions follow [First Contact](../../scripts/A1-00_FIRST_CONTACT.md).
+**History:** moved from `A2-07_THE_SILENT_CENTER.md` on October 30, 2026, then revised the same day for Morrow. The neighbor is with Morrow until A3-06. Translation beats were removed later the same day: the game is in English ([language](../../LANGUAGE_AND_TRANSLATION.md)).
 **Resumes from:** the Battle of the Mooring Ring (A3-03, not yet scripted). The Sweeper has just been re-tuned.
 
 **Rules for this whole script:**

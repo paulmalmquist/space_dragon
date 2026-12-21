@@ -1,14 +1,16 @@
 # Space Dragon — Act III: The Road to Viera (proposal)
 
-**Read-through, December 20, 2026:** the [whole story, front to back](SPACE_DRAGON_FRONT_TO_BACK.md) retells this act with every change through SD-147. That includes Ferro, the bound creatures and the dragon turning back to organic (SD-146, OPEN). It's a PROPOSED narrative; the [treatment](MACHINE_GOD_AND_ELEMENTAL_SUITS.md) still wins on conflicts.
+**Archived December 21, 2026: out of date, kept for history. Don't build from it.** It still has ideas the story has since replaced, such as the neighbor stowing away, gold copies instead of people turned to gold, and the October act plan. The current story is in the [whole story, front to back](../SPACE_DRAGON_FRONT_TO_BACK.md) (Part Seven) and the [treatment](../MACHINE_GOD_AND_ELEMENTAL_SUITS.md).
 
-**Revised December 19, 2026 (SD-128):** **no stowaway.** In the Rest Garden, the figure in Morrow's hold with the Bridge in her lap is **Ferro**, the traveling acolyte, not the neighbor. Ferro hears the Hush, takes off her Whisper, sits with it and returns the Bridge. The neighbor is on Earth. See the [decision](../decisions/2026-12-19-audio-overview-adjustments.md) and [Ferro](THE_MACHINE_AND_ITS_ACOLYTES.md#ferro-the-traveling-acolyte).
+**Read-through, December 20, 2026:** the [whole story, front to back](../SPACE_DRAGON_FRONT_TO_BACK.md) retells this act with every change through SD-147. That includes Ferro, the bound creatures and the dragon turning back to organic (SD-146, OPEN). It's a PROPOSED narrative; the [treatment](../MACHINE_GOD_AND_ELEMENTAL_SUITS.md) still wins on conflicts.
 
-**Governing structure (October 30):** [the campaign contract](CAMPAIGN_STRUCTURE.md) gives Viera exactly five missions, ending with the family moving there. The numbered scenes below are proposed beat material, not extra mission slots. Waystation/Drift ideas must fit travel or the existing campaign slots, without adding another campaign planet. Active mission parties have at most three family members, one controlled leader and a mostly autonomous sidekick/button; full-family playable gates must be adapted.
+**Revised December 19, 2026 (SD-128):** **no stowaway.** In the Rest Garden, the figure in Morrow's hold with the Bridge in her lap is **Ferro**, the traveling acolyte, not the neighbor. Ferro hears the Hush, takes off her Whisper, sits with it and returns the Bridge. The neighbor is on Earth. See the [decision](../../decisions/2026-12-19-audio-overview-adjustments.md) and [Ferro](../THE_MACHINE_AND_ITS_ACOLYTES.md#ferro-the-traveling-acolyte).
+
+**Governing structure (October 30):** [the campaign contract](../CAMPAIGN_STRUCTURE.md) gives Viera exactly five missions, ending with the family moving there. The numbered scenes below are proposed beat material, not extra mission slots. Waystation/Drift ideas must fit travel or the existing campaign slots, without adding another campaign planet. Active mission parties have at most three family members, one controlled leader and a mostly autonomous sidekick/button; full-family playable gates must be adapted.
 
 **Date:** October 30, 2026; revised the same day for Morrow
-**Status:** PROPOSED narrative treatment for owner review. The staging and mechanics are not confirmed or current implementation scope. Morrow and his approved arc are confirmed; other names retain their individual proposal labels. The final landing on Viera, suit upgrades becoming powers by the end, and dogfights and asteroid fields between planets are CONFIRMED owner direction ([decision](../decisions/2026-10-29-three-acts-linear-and-viera.md)). So is Morrow as the villain who caused the SOS ([decision](../decisions/2026-10-30-villain-is-the-reason-for-the-sos.md), [villain arc](VILLAIN_ARC.md)). How this act delivers them is proposed.
-**Builds on:** [Act II](ACT_II_ANSWER_THE_CALL.md), the [villain arc](VILLAIN_ARC.md) and the [Acts II & III overview](ACTS_II_III_THE_ROAD_TO_VIERA.md).
+**Status:** PROPOSED narrative treatment for owner review. The staging and mechanics are not confirmed or current implementation scope. Morrow and his approved arc are confirmed; other names retain their individual proposal labels. The final landing on Viera, suit upgrades becoming powers by the end, and dogfights and asteroid fields between planets are CONFIRMED owner direction ([decision](../../decisions/2026-10-29-three-acts-linear-and-viera.md)). So is Morrow as the villain who caused the SOS ([decision](../../decisions/2026-10-30-villain-is-the-reason-for-the-sos.md), [villain arc](../VILLAIN_ARC.md)). How this act delivers them is proposed.
+**Builds on:** [Act II](ACT_II_ANSWER_THE_CALL.md), the [villain arc](../VILLAIN_ARC.md) and the [Acts II & III overview](ACTS_II_III_THE_ROAD_TO_VIERA.md).
 **Scripts:** [Landfall and the Rest Garden](scripts/A3-04_THE_REST_GARDEN.md) and [The Last Hold and the Final Landing](scripts/A3-09_THE_FINAL_LANDING.md). The lane and waypoint scripts (A3-00 to A3-03) are not written yet.
 
 ## 1. What Act III must do
@@ -29,7 +31,7 @@
 
 ## 2. Viera
 
-Viera's lore is drafted in the [overview](ACTS_II_III_THE_ROAD_TO_VIERA.md) § Viera, the lanes and the Quiet, and Morrow's in the [villain arc](VILLAIN_ARC.md). In short:
+Viera's lore is drafted in the [overview](ACTS_II_III_THE_ROAD_TO_VIERA.md) § Viera, the lanes and the Quiet, and Morrow's in the [villain arc](../VILLAIN_ARC.md). In short:
 
 - Every Vieran is a traveler with a **lane book** of marks from the worlds they've reached. Greeting: "Fair lanes!" Farewell: "Light your way home."
 - **Farport**, the capital, is a spaceport city: landing fields, Outfitters' Row, the Departure Halls, the dragon Roosts and, at its heart, the **Rest Garden**.
@@ -50,7 +52,7 @@ Viera is the largest world in the game. Farport is crossed in a fixed order, but
 | **The Caller** | On their first voyage. Deep in the Quiet they start to doze, so they stay inside the family's sound, holding Maria's hand. Reunited with their family in Farport; first mark at the final landing. |
 | **The robot iguana** | Left behind when the neighbor went, it rides with Luna and won't stop looking for her. Talks the Sweeper down, machine to machine. |
 | **The passenger** | Returns from the Hatchery with the hatchlings to fly in the Last Hold. Gives the kids a keepsake. |
-| **The suits** | Still the quiet reason everyone understands everyone ([language](LANGUAGE_AND_TRANSLATION.md)), never mentioned again. They shiver whenever Morrow speaks. |
+| **The suits** | Still the quiet reason everyone understands everyone ([language](../LANGUAGE_AND_TRANSLATION.md)), never mentioned again. They shiver whenever Morrow speaks. |
 | **The Core** | Falls silent with the dragon at Landfall and wakes with it at the Heartnote. Whether it stays on Viera is OPEN. |
 | **The dragon** | Built in Morrow's likeness. Falls still at Landfall when Morrow calls it *brother*. Wakes first at the Heartnote, loudest, then rests. Gains Lane Wings. At the end, among its makers and its kind, and face to face with what it was modeled on, it chooses the family. |
 | **The Hush** | The Lanemother's rest, Morrow's old jailer. Found crushed beneath his coils with its hands over its ears. Listened to, sheltered, and given back its place. |
@@ -58,7 +60,7 @@ Viera is the largest world in the game. Farport is crossed in a fixed order, but
 | **The Sweeper** | Morrow's hands. Fought at its depot, in the Drift and over the Mooring Ring. Re-tuned at the end of the Battle of the Mooring Ring, and flies on the family's side in the Last Hold. Becomes Farport's harbor tug. |
 | **The four star-dragons** | Wingmen on every flight. They tow rescued ships in the Drift and hang back at the edge of Viera's deep Quiet. |
 
-Open role slots: a fleet captain on the Mooring Ring, a Waystation mechanic, an outfitter, a Sweeper drone that switches sides early, and the Caller's family. The [villain arc](VILLAIN_ARC.md) §11 suggests where the owner's characters could fit, including Rook as Morrow's herald; no names are assigned here, and Rook stays separate from the Sweeper.
+Open role slots: a fleet captain on the Mooring Ring, a Waystation mechanic, an outfitter, a Sweeper drone that switches sides early, and the Caller's family. The [villain arc](../VILLAIN_ARC.md) §11 suggests where the owner's characters could fit, including Rook as Morrow's herald; no names are assigned here, and Rook stays separate from the Sweeper.
 
 ---
 
@@ -151,7 +153,7 @@ The climax keeps its **three phases, Listen, Shelter and Heartnote**, each with 
 - **Phase 2, his back:** the dragon lands on him. On foot, with their new powers, the family climbs toward his throat, where the stolen Heartnote burns. Paul's Anchor holds a wing still; Luke's Lane Weaver rails them across; Luna's Splashdown surfs them up his spine; Maria's Sanctuary shelters them from his gaze; Lyla's Echo copies whatever the moment needs.
 - **Phase 3, the choice:** at his throat, nobody strikes. Lyla plays the Old Song. Luke offers him a way out: *"You could come with us. You could go somewhere too."* The Lanemother calls him by his name. He lets go of the Heartnote, and the Great Song resolves across the whole universe. But he has held for so long he can no longer move. He rises into the sky and becomes a single star that never moves: **the Lodestar**, the star every traveler will steer by to find the way home.
 
-Every attack in this battle targets his hold: the bands, the shards, the stolen note. Never his body. Full draft dialogue is in the [villain arc](VILLAIN_ARC.md) §7 and the [script](scripts/A3-09_THE_FINAL_LANDING.md).
+Every attack in this battle targets his hold: the bands, the shards, the stolen note. Never his body. Full draft dialogue is in the [villain arc](../VILLAIN_ARC.md) §7 and the [script](scripts/A3-09_THE_FINAL_LANDING.md).
 
 This is the last action beat of the game and its biggest, with every friend the family made flying beside them.
 
@@ -199,9 +201,9 @@ This is the last action beat of the game and its biggest, with every friend the 
 
 ---
 
-## 7. Learning in Act III (proposed, follows [learning rules](../learning/LEARNING_RULES.md))
+## 7. Learning in Act III (proposed, follows [learning rules](../../learning/LEARNING_RULES.md))
 
-Two tracks per stop, as in the [curriculum puzzle plan](../learning/CURRICULUM_PUZZLE_PLAN.md). Signs, boards and bays use plain English letters, numbers and words.
+Two tracks per stop, as in the [curriculum puzzle plan](../../learning/CURRICULUM_PUZZLE_PLAN.md). Signs, boards and bays use plain English letters, numbers and words.
 
 | Where | Activity | Skill (proposed ID) |
 | --- | --- | --- |
@@ -223,7 +225,7 @@ Each is paused and untimed, has an assisted path, and gives the same story rewar
 - The final powers and upgrades per family member (drafts only).
 - Whether the Core stays on Viera.
 - The Hush's look, and the Lanemother's.
-- All names, and the owner's characters' roles ([villain arc](VILLAIN_ARC.md) §11).
+- All names, and the owner's characters' roles ([villain arc](../VILLAIN_ARC.md) §11).
 
 ## 9. Production boundaries
 

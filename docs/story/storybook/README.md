@@ -43,7 +43,7 @@ Each chapter is a piece of the story, written to be read straight through (or al
 
 Each Act II chapter also follows the [mission anatomy](../THE_MACHINE_AND_ITS_ACOLYTES.md#7-mission-anatomy-the-meat-of-an-operation): a brief, going in, a **find out** step where the family works out what's really happening, a turn by one of Morrow's acolytes, the fight, a choice the family makes for themselves, the undo, and home.
 
-After Act I, the chapters follow the [campaign](../CAMPAIGN_STRUCTURE.md): The Crossing ([A2-00](../scripts/A2-00_THE_CROSSING.md)), then four planets and Viera with five missions each, then the secret Earth act. Each world has a **world plan** in [worlds](../worlds/) with its people, enemies, powers and five mission cards; the chapters are written from it. The first is [the Market Moon](../worlds/P1_MARKET_MOON.md), where the gap is **trust** and the element is **Tide**.
+After Act I, the chapters follow the [campaign](../CAMPAIGN_STRUCTURE.md): The Crossing ([A2-00](../archive/scripts/A2-00_THE_CROSSING.md)), then four planets and Viera with five missions each, then the secret Earth act. Each world has a **world plan** in [worlds](../worlds/) with its people, enemies, powers and five mission cards; the chapters are written from it. The first is [the Market Moon](../worlds/P1_MARKET_MOON.md), where the gap is **trust** and the element is **Tide**.
 
 ## How it's shaped
 

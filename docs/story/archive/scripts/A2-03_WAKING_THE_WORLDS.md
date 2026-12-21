@@ -1,7 +1,9 @@
 # Script — A2-03 to A2-07: Waking the Worlds and the Temptation
 
-**Status:** PROPOSED draft, following [Act II](../ACT_II_ANSWER_THE_CALL.md) Movements 3–4, the [music doc](../MUSIC_EMPATHY_AND_PACING.md) §3 (introducing the Hush) and §5 (variety), and the [combat system](../../gameplay/COMBAT_SYSTEM.md) §6–7. Conventions follow [First Contact](A1-00_FIRST_CONTACT.md).
-**Order:** linearity is confirmed by [owner decision](../../decisions/2026-10-29-three-acts-linear-and-viera.md); Market Moon → Hatchery → Climbing Spires → Forge Ring is the proposed named route. [The current campaign](../CAMPAIGN_STRUCTURE.md) requires five missions per planet and at most three family members per active mission. This older set-piece script needs expansion/restaging into those slots before its next-world unlocks are implemented. Waking-count beats remain proposal material, not evidence that all five missions on a planet are written.
+**Archived December 21, 2026: out of date, kept for history. Don't build from it.** It still has ideas the story has since replaced, such as the neighbor stowing away, gold copies instead of people turned to gold, and the October act plan. The current story is in the [whole story, front to back](../../SPACE_DRAGON_FRONT_TO_BACK.md) (Parts Three to Six) and the [Market Moon plan](../../worlds/P1_MARKET_MOON.md).
+
+**Status:** PROPOSED draft, following [Act II](../ACT_II_ANSWER_THE_CALL.md) Movements 3–4, the [music doc](../../MUSIC_EMPATHY_AND_PACING.md) §3 (introducing the Hush) and §5 (variety), and the [combat system](../../../gameplay/COMBAT_SYSTEM.md) §6–7. Conventions follow [First Contact](../../scripts/A1-00_FIRST_CONTACT.md).
+**Order:** linearity is confirmed by [owner decision](../../../decisions/2026-10-29-three-acts-linear-and-viera.md); Market Moon → Hatchery → Climbing Spires → Forge Ring is the proposed named route. [The current campaign](../../CAMPAIGN_STRUCTURE.md) requires five missions per planet and at most three family members per active mission. This older set-piece script needs expansion/restaging into those slots before its next-world unlocks are implemented. Waking-count beats remain proposal material, not evidence that all five missions on a planet are written.
 **Lane levels:** the flight between worlds is drafted in the [Acts II & III overview](../ACTS_II_III_THE_ROAD_TO_VIERA.md) § Flight between planets. Their scripts are not written yet.
 
 ## The shape of every world (same shape, new surprise)
@@ -25,7 +27,7 @@
 | **3** | + a choir hum | **HOME**. The Caller traces it with a finger. | She stops writing and just watches. | Viera, at the end of every lane, shows on the star map as a dark spot |
 | **4** | + full orchestra; the Caller sings with backing for the first time | **REST**. The Core: "This one… is old." | She leaves the clipboard on the Forge's windowsill. | **The last lane lights up, to Viera** → [The Temptation](#a2-07--the-temptation-act-ii-ending) |
 
-**Word cards** are optional practice in plain English. The girls find the word's first letter (`letter_matching`), and Luke can sound out the whole word with help (`word_decoding`; help is recorded as assisted). Matching is recorded as matching only, never as letter-name recognition ([learning rules](../../learning/LEARNING_RULES.md)).
+**Word cards** are optional practice in plain English. The girls find the word's first letter (`letter_matching`), and Luke can sound out the whole word with help (`word_decoding`; help is recorded as assisted). Matching is recorded as matching only, never as letter-name recognition ([learning rules](../../../learning/LEARNING_RULES.md)).
 
 **Wingmen.** Every woken dragon joins the family's flights in **formation** afterward ("Break left!"). At four awake, the family flies with a whole flock.
 
@@ -297,7 +299,7 @@ Under the old words, newer ones burn in gold, every letter joined in one unbroke
 | --- | --- |
 | Feel | The quietest and most frightening scene so far: no attack, only an offer |
 | Reveal | Viera, ringed with held ships, and the Barge bringing more |
-| Villain | **Morrow** comes down the lane as light and voice ([villain arc](../VILLAIN_ARC.md)) |
+| Villain | **Morrow** comes down the lane as light and voice ([villain arc](../../VILLAIN_ARC.md)) |
 | Loss | The neighbor takes his offer, and the Bridge goes with her |
 | Choice | Keep going, with no way home |
 

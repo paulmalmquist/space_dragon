@@ -10,7 +10,7 @@
 
 - **Everything is in English:** every character, sign, screen and line, on Earth and off it, Vierans and Morrow included.
 - **The suits are why.** They're made of the same living material as the Core, and they just make it work. That's the whole explanation.
-- **It's said once,** when the family meets the Caller at Lantern Rock ([script](scripts/A2-00_THE_CROSSING.md)), and never again:
+- **It's said once,** when the family meets the Caller at Lantern Rock ([script](archive/scripts/A2-00_THE_CROSSING.md)), and never again:
 
 > LUKE: "Wait. How can we understand you?"
 >

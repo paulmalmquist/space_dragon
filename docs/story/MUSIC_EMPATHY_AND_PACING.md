@@ -2,13 +2,13 @@
 
 **Date:** October 29, 2026
 **Status:** PROPOSED design for owner review. It is informed by [owner-supplied research](../research/2026-10-29-empathy-music-pacing.md), whose citations are unverified. Nothing here is canon.
-**Builds on:** [Act I refinements](ACT_I_CRITIQUE_AND_REFINEMENTS.md) (the SOS melody), [Act II](ACT_II_ANSWER_THE_CALL.md) (the Quiet and the Hush, with its climax revised alongside this document), the [suit reveals](SUIT_REVEALS_AND_STARTING_ABILITIES.md) and the [combat system](../gameplay/COMBAT_SYSTEM.md).
+**Builds on:** [Act I refinements](ACT_I_CRITIQUE_AND_REFINEMENTS.md) (the SOS melody), [Act II](archive/ACT_II_ANSWER_THE_CALL.md) (the Quiet and the Hush, with its climax revised alongside this document), the [suit reveals](SUIT_REVEALS_AND_STARTING_ABILITIES.md) and the [combat system](../gameplay/COMBAT_SYSTEM.md).
 
 ## 1. What the research changes
 
 | Research recommendation | What this design does with it |
 | --- | --- |
-| A nonviolent climax built on understanding and care | **Adopted.** The Act II climax is rewritten as three phases, *Listen → Shelter → Heartnote* ([Act II](ACT_II_ANSWER_THE_CALL.md), Movement 5). |
+| A nonviolent climax built on understanding and care | **Adopted.** The Act II climax is rewritten as three phases, *Listen → Shelter → Heartnote* ([Act II](archive/ACT_II_ANSWER_THE_CALL.md), Movement 5). |
 | Make the "antagonist" someone before the climax, with a name, personality and backstory | **Adopted.** The Hush gets lore and is introduced gradually across Act II (§3). |
 | Music as a mechanic, not only a soundtrack | **Adopted for story mechanics** (restoration and the climax). **On-beat play is optional:** a bonus only, never required (§2.6), because the players are very young and on a keyboard. |
 | Dynamic music to guide emotion | **Adopted:** adaptive music states (§2.4), and character themes that change as the characters do (§2.3). |
@@ -31,7 +31,7 @@
 - **Seven notes, one for each piece.** Six modules plus the Bridge. This replaces the earlier "five to seven notes."
 - **Every scale note except home.** The melody uses the notes of a major scale *other than the first one*, the tonic. In music, the tonic is the note a tune feels "at home" on. The melody **ends on the seventh note** (the "leading tone"), which in music sounds like it's leaning toward home and can't get there.
 - **Why it's missing (proposed lore):** Morrow holds it. The Heartnote is the note every song in the senders' universe comes home to, and he closed his jaws on it ([villain arc](VILLAIN_ARC.md)). Nobody there can sing it, so an answer has to come from whoever answers, from someone with a home of their own.
-- **The payoff:** at the climax of Act III, in Viera's Rest Garden, the family sings the Heartnote and the melody resolves. "We chose to help" becomes something you *hear* ([A3-08](scripts/A3-04_THE_REST_GARDEN.md)).
+- **The payoff:** at the climax of Act III, in Viera's Rest Garden, the family sings the Heartnote and the melody resolves. "We chose to help" becomes something you *hear* ([A3-08](archive/scripts/A3-04_THE_REST_GARDEN.md)).
 - **Placeholder contour, not a composition:** *sol – mi – la – sol – fa – re – ti … (do)*. A composer may rearrange it, as long as it stays hummable by a three-year-old, never uses the Heartnote, and ends unresolved. Test it by whether the kids hum it unprompted.
 - **Optional learning echo:** the seven notes plus home make a full do–re–mi scale. It can appear as an optional music toy in the archive. Not tested and never graded.
 
@@ -184,7 +184,7 @@ Intensity runs from **1 (cozy)** to **5 (peak)**. The rules:
 
 ### Act III
 
-Moved from the Act II beat map on October 30, 2026; scene IDs follow [Act III](ACT_III_THE_ROAD_TO_VIERA.md).
+Moved from the Act II beat map on October 30, 2026; scene IDs follow [Act III](archive/ACT_III_THE_ROAD_TO_VIERA.md).
 
 | Beat | Feeling | Intensity | Music | Relief after |
 | --- | --- | --- | --- | --- |

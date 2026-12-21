@@ -31,7 +31,7 @@ Asked how the machine god relates to the approved villain, the owner chose **"Mo
 | The Quiet: Morrow's one held note stopped the universe "in a single night" ([villain arc](../story/VILLAIN_ARC.md) §4–§5). | The Quiet spreads world by world through his machines. The rule that held things are unharmed and resume mid-moment is unchanged. |
 | "Machines can't be held, so he uses them as hands" (§5). | He made himself a machine. The Sweeper stays his hands. |
 | "A conqueror from outside" rejected as impersonal (§12). | Morrow is both the conqueror and the personal villain. |
-| Suits: equipment from the backyard arrival, upgraded in three steps (scale gifts, Outfitters' Row, Your Own Note) ([overview](../story/ACTS_II_III_THE_ROAD_TO_VIERA.md)). | The suits still come from the backyard arrival, and they *are* the SOS. Powers arrive world by world, each from a freed world's element. The earlier step table is superseded; its power names are reused in the treatment. |
+| Suits: equipment from the backyard arrival, upgraded in three steps (scale gifts, Outfitters' Row, Your Own Note) ([overview](../story/archive/ACTS_II_III_THE_ROAD_TO_VIERA.md)). | The suits still come from the backyard arrival, and they *are* the SOS. Powers arrive world by world, each from a freed world's element. The earlier step table is superseded; its power names are reused in the treatment. |
 | "Whether the family later visits Earth, and how a return route is presented, remains OPEN" ([campaign structure](../story/CAMPAIGN_STRUCTURE.md)). | A secret act returns them to Earth after the settlement and credits. |
 | The A3-09 cul-de-sac coda follows directly after the Viera landing. | PROPOSED: it moves to the end of the secret act. |
 

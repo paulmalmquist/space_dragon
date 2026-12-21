@@ -1,6 +1,8 @@
 # Script — A3-09 to A3-11: Your Own Note, the Last Hold and the Final Landing
 
-**Status:** PROPOSED draft, following [Act III](../ACT_III_THE_ROAD_TO_VIERA.md) Movements 5–6, the [villain arc](../VILLAIN_ARC.md) and the [music doc](../MUSIC_EMPATHY_AND_PACING.md). Conventions follow [First Contact](A1-00_FIRST_CONTACT.md).
+**Archived December 21, 2026: out of date, kept for history. Don't build from it.** It still has ideas the story has since replaced, such as the neighbor stowing away, gold copies instead of people turned to gold, and the October act plan. The current story is in the [whole story, front to back](../../SPACE_DRAGON_FRONT_TO_BACK.md) (Part Seven).
+
+**Status:** PROPOSED draft, following [Act III](../ACT_III_THE_ROAD_TO_VIERA.md) Movements 5–6, the [villain arc](../../VILLAIN_ARC.md) and the [music doc](../../MUSIC_EMPATHY_AND_PACING.md). Conventions follow [First Contact](../../scripts/A1-00_FIRST_CONTACT.md).
 **History:** rewritten from `A2-11_ENCORE_AND_HOME.md` on October 30, 2026, then revised the same day for Morrow. The final battle is now against Morrow; the Sweeper was re-tuned at the Mooring Ring and flies with the family. The game ends on Viera, and the block party is the post-credits scene.
 **Resumes from:** `cp_a3_heartnote` ([The Rest Garden](A3-04_THE_REST_GARDEN.md)). Morrow has just opened his eyes.
 
@@ -261,7 +263,7 @@ And from far, far away, down the lane, **faint voices hum back.**
 
 ## Post-credits — Block Party
 
-> **December 19, 2026 (SD-114), PROPOSED:** this coda moves to the end of the secret Earth act. After the Viera credits, the Lodestar flickers and an SOS comes from Earth instead; see [Morrow, the machine god](../MACHINE_GOD_AND_ELEMENTAL_SUITS.md#6-the-secret-act--earthrise-working-title). The scene stays as drafted until that act is written.
+> **December 19, 2026 (SD-114), PROPOSED:** this coda moves to the end of the secret Earth act. After the Viera credits, the Lodestar flickers and an SOS comes from Earth instead; see [Morrow, the machine god](../../MACHINE_GOD_AND_ELEMENTAL_SUITS.md#6-the-secret-act--earthrise-working-title). The scene stays as drafted until that act is written.
 
 **[CINE]** The cul-de-sac at dusk, some time later. The dragon is curled around the house. The family is home for the weekend, and **the whole neighborhood is out**:
 - BAKER NEIGHBOR with **the biggest cake yet**, shaped like the family riding the dragon.
@@ -290,6 +292,6 @@ Above the cul-de-sac, very faint, if you know where to look: one new star that d
 ## After the ending (the post-game, proposed)
 
 - **The lanes stay open.** Free travel between every world, Earth and Viera included, with lane-book stamps left to find. This reconciles with v0.1's canon C02, "explores the universe," as a **post-game mode** that only arrives after the SOS has been answered. That keeps Act I's rule: no sightseeing campaign between assembly and answering.
-- **Five Powers resolves** to the Heartnote everywhere ([music doc](../MUSIC_EMPATHY_AND_PACING.md) §2.2).
+- **Five Powers resolves** to the Heartnote everywhere ([music doc](../../MUSIC_EMPATHY_AND_PACING.md) §2.2).
 - **Wingmen** can be called on flights: the star-dragons, the hatchlings, or the Sweeper as a very slow tow.
 - **Open hooks** (OPEN): a second power per family member; another call from another universe; the Hush visiting Earth for some peace and quiet *in the neighbor's garden*; and the Lodestar, which on certain nights, very faintly, flickers.

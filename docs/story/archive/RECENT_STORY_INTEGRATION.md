@@ -1,14 +1,16 @@
 # Recent story integration — October 29, 2026
 
+**Archived December 21, 2026: out of date, kept for history. Don't build from it.** It still has ideas the story has since replaced, such as the neighbor stowing away, gold copies instead of people turned to gold, and the October act plan. The current story is in the [campaign structure](../CAMPAIGN_STRUCTURE.md) and the [whole story, front to back](../SPACE_DRAGON_FRONT_TO_BACK.md).
+
 **Status:** source reconciliation and implementation guide. Owner directions remain CONFIRMED; new names, dialogue, missions and lore remain PROPOSED. The current coding request authorizes a reversible playable increment, not blanket canon approval.
 
-**November 25 integration:** this is a historical synthesis of the drafts reviewed for PR #15. The [campaign contract](CAMPAIGN_STRUCTURE.md) and current Acts II/III govern mission counts, parties, Morrow and the Viera settlement. The character attachment itself remains absent from the repository.
+**November 25 integration:** this is a historical synthesis of the drafts reviewed for PR #15. The [campaign contract](../CAMPAIGN_STRUCTURE.md) and current Acts II/III govern mission counts, parties, Morrow and the Viera settlement. The character attachment itself remains absent from the repository.
 
 ## Sources read
 
-- Current `main` at `4bcfd8d`: [three-act decision](../decisions/2026-10-29-three-acts-linear-and-viera.md), [three-act plan](THREE_ACT_PLAN.md), [Road to Viera](ACTS_II_III_THE_ROAD_TO_VIERA.md), [Act I](ACT_I_BUILD_THE_DRAGON.md), and [suit reveals](SUIT_REVEALS_AND_STARTING_ABILITIES.md).
+- Current `main` at `4bcfd8d`: [three-act decision](../../decisions/2026-10-29-three-acts-linear-and-viera.md), [three-act plan](THREE_ACT_PLAN.md), [Road to Viera](ACTS_II_III_THE_ROAD_TO_VIERA.md), [Act I](../ACT_I_BUILD_THE_DRAGON.md), and [suit reveals](../SUIT_REVEALS_AND_STARTING_ABILITIES.md).
 - Full current New Characters and Story Beats, October 29. Read all 157 lines; this resolves the missing-source warning around the root `new characters` stub. The summary below preserves the proposed roles; this document is not a verbatim copy of the attachment.
-- Full current [Planet Missions and the Growing SOS](PLANET_MISSIONS_AND_SOS_COMPOSITION.md), October 29. Read all 329 lines. User direction: planet-to-planet missions composing the SOS. Detailed route, musical choices and lore are proposed.
+- Full current [Planet Missions and the Growing SOS](../PLANET_MISSIONS_AND_SOS_COMPOSITION.md), October 29. Read all 329 lines. User direction: planet-to-planet missions composing the SOS. Detailed route, musical choices and lore are proposed.
 - Owner, current chat: “Continue coding based on the recent updates to the story”.
 
 ## Working continuity
@@ -45,7 +47,7 @@ These are future content and audio requirements. This increment does not invent 
 
 ## Implemented increment
 
-[First Contact](scripts/A1-00_FIRST_CONTACT.md) is the next dependency in the actual runtime. Extend its pod endpoint through:
+[First Contact](../scripts/A1-00_FIRST_CONTACT.md) is the next dependency in the actual runtime. Extend its pod endpoint through:
 
 1. Five suits supplied together, with a short contextual demonstration per family member and a skip route.
 2. A direct or assisted Lyla scan, with visible instruction and optional replayable local-device speech.

@@ -28,14 +28,14 @@
 ## Superseded guidance
 
 - The Act I refinements §4.1 ordering rule (missions 2–5 in any order, mission 6 after any four). Missions now follow a fixed order. Delivering beats by install count still works but is no longer needed for coherence.
-- "Any order" for the Act II worlds in the [Act II proposal](../story/ACT_II_ANSWER_THE_CALL.md) §5 and [A2-03](../story/scripts/A2-03_WAKING_THE_WORLDS.md), and the "Any order" labels in the [scripts index](../story/scripts/README.md).
-- The drafted Encore and Home coda as the end of the game. The game's final landing is on Viera. (On October 30 that script was rewritten as [The Final Landing](../story/scripts/A3-09_THE_FINAL_LANDING.md).)
+- "Any order" for the Act II worlds in the [Act II proposal](../story/archive/ACT_II_ANSWER_THE_CALL.md) §5 and [A2-03](../story/archive/scripts/A2-03_WAKING_THE_WORLDS.md), and the "Any order" labels in the [scripts index](../story/scripts/README.md).
+- The drafted Encore and Home coda as the end of the game. The game's final landing is on Viera. (On October 30 that script was rewritten as [The Final Landing](../story/archive/scripts/A3-09_THE_FINAL_LANDING.md).)
 - The Act II open question "What Act III, if any, would be." There is an Act III.
 - The [combat system](../gameplay/COMBAT_SYSTEM.md) §8 constraint that no mission may require a launch unlocked in a different mission. With a fixed order, later missions may rely on earlier unlocks.
 - "One compact explorable area" per world as the Act II default. Large worlds are the direction; shrinking a world remains a production option.
 
 ## Not decided here
 
-The specific mission and world order, Viera's people and lore, where Act II ends, the antagonist off Earth, the neighbor's role in Acts II and III, whether the family returns home after Viera, the individual upgrades and powers, and all names. The [three-act plan](../story/THREE_ACT_PLAN.md) and the [Acts II & III treatment](../story/ACTS_II_III_THE_ROAD_TO_VIERA.md) propose answers; they stay PROPOSED until confirmed here.
+The specific mission and world order, Viera's people and lore, where Act II ends, the antagonist off Earth, the neighbor's role in Acts II and III, whether the family returns home after Viera, the individual upgrades and powers, and all names. The [three-act plan](../story/archive/THREE_ACT_PLAN.md) and the [Acts II & III treatment](../story/archive/ACTS_II_III_THE_ROAD_TO_VIERA.md) propose answers; they stay PROPOSED until confirmed here.
 
 No implementation scope is authorized by this record. Story order is not implementation order, and the [current milestone](../plans/CURRENT_MILESTONE.md) is unchanged.

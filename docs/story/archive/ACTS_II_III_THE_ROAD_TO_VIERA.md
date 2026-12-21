@@ -1,15 +1,17 @@
 # Space Dragon — Acts II & III: The Road to Viera
 
-**Read-through, December 20, 2026:** the [whole story, front to back](SPACE_DRAGON_FRONT_TO_BACK.md) retells this act with every change through SD-147. That includes Ferro, the bound creatures and the dragon turning back to organic (SD-146, OPEN). It's a PROPOSED narrative; the [treatment](MACHINE_GOD_AND_ELEMENTAL_SUITS.md) still wins on conflicts.
+**Archived December 21, 2026: out of date, kept for history. Don't build from it.** It still has ideas the story has since replaced, such as the neighbor stowing away, gold copies instead of people turned to gold, and the October act plan. The current story is in the [whole story, front to back](../SPACE_DRAGON_FRONT_TO_BACK.md) (Parts Three to Seven), the [treatment](../MACHINE_GOD_AND_ELEMENTAL_SUITS.md) and the [campaign structure](../CAMPAIGN_STRUCTURE.md).
 
-**Revised December 19, 2026 (SD-128):** **no stowaway.** Where this overview has the neighbor in the storage bay, taking Morrow's offer or returning the Bridge, read **Ferro**, the traveling acolyte. See the [decision](../decisions/2026-12-19-audio-overview-adjustments.md).
+**Read-through, December 20, 2026:** the [whole story, front to back](../SPACE_DRAGON_FRONT_TO_BACK.md) retells this act with every change through SD-147. That includes Ferro, the bound creatures and the dragon turning back to organic (SD-146, OPEN). It's a PROPOSED narrative; the [treatment](../MACHINE_GOD_AND_ELEMENTAL_SUITS.md) still wins on conflicts.
 
-**Latest owner structure (October 30):** [CAMPAIGN_STRUCTURE.md](CAMPAIGN_STRUCTURE.md) now governs this overview: four exploration planets × five missions, then Viera × five missions and family relocation. Earth is additional. Existing scene numbers/settings below are proposal material to map into those 25 slots; Waystation/Drift do not authorize extra campaign planets. Mission participation is capped at three family members with one controlled leader and a designated mostly autonomous sidekick/button; older five-suit gates need adaptation.
+**Revised December 19, 2026 (SD-128):** **no stowaway.** Where this overview has the neighbor in the storage bay, taking Morrow's offer or returning the Bridge, read **Ferro**, the traveling acolyte. See the [decision](../../decisions/2026-12-19-audio-overview-adjustments.md).
+
+**Latest owner structure (October 30):** [CAMPAIGN_STRUCTURE.md](../CAMPAIGN_STRUCTURE.md) now governs this overview: four exploration planets × five missions, then Viera × five missions and family relocation. Earth is additional. Existing scene numbers/settings below are proposal material to map into those 25 slots; Waystation/Drift do not authorize extra campaign planets. Mission participation is capped at three family members with one controlled leader and a designated mostly autonomous sidekick/button; older five-suit gates need adaptation.
 
 **Date:** October 29, 2026
-**Status:** PROPOSED staging and mechanics around the confirmed campaign and [Morrow arc](VILLAIN_ARC.md). The linear three-act structure, Viera as the final landing, suit upgrades becoming powers by the end, and dogfights between planets are CONFIRMED owner direction ([decision](../decisions/2026-10-29-three-acts-linear-and-viera.md)). Morrow's identity and approved arc are also confirmed; other names and treatment details retain their individual proposal labels.
-**Builds on:** [Act I](ACT_I_BUILD_THE_DRAGON.md) (authoritative), the [three-act plan](THREE_ACT_PLAN.md) and the [combat system](../gameplay/COMBAT_SYSTEM.md).
-**Superseded in part (October 30, 2026):** the owner approved [Morrow, the Long Note](VILLAIN_ARC.md) as the villain who caused the SOS, and asked for the "home note" to be renamed (now **the Heartnote**). The sections below were updated to match; the act treatments and scripts carry the detail.
+**Status:** PROPOSED staging and mechanics around the confirmed campaign and [Morrow arc](../VILLAIN_ARC.md). The linear three-act structure, Viera as the final landing, suit upgrades becoming powers by the end, and dogfights between planets are CONFIRMED owner direction ([decision](../../decisions/2026-10-29-three-acts-linear-and-viera.md)). Morrow's identity and approved arc are also confirmed; other names and treatment details retain their individual proposal labels.
+**Builds on:** [Act I](../ACT_I_BUILD_THE_DRAGON.md) (authoritative), the [three-act plan](THREE_ACT_PLAN.md) and the [combat system](../../gameplay/COMBAT_SYSTEM.md).
+**Superseded in part (October 30, 2026):** the owner approved [Morrow, the Long Note](../VILLAIN_ARC.md) as the villain who caused the SOS, and asked for the "home note" to be renamed (now **the Heartnote**). The sections below were updated to match; the act treatments and scripts carry the detail.
 **Developed in:** the act treatments [Act II: Answer the Call](ACT_II_ANSWER_THE_CALL.md) and [Act III: The Road to Viera](ACT_III_THE_ROAD_TO_VIERA.md), and the scripts [The Rest Garden](scripts/A3-04_THE_REST_GARDEN.md) and [The Final Landing](scripts/A3-09_THE_FINAL_LANDING.md). This overview stays the summary of the fills; the act documents carry the detail.
 
 The off-world story in one line: the family wakes four star-dragons to light a path across a universe held still by a fallen dragon, refuses his offer to stay, and lands on Viera to give a planet of travelers back its rest, and its Heartnote. This fills the holes listed in the [three-act plan](THREE_ACT_PLAN.md).
@@ -47,7 +49,7 @@ This is why the route is linear. A lane only lights up when the dragon at its fa
 
 ### Why the Quiet happened
 
-Every song in this universe comes home to one note, **the Heartnote**. The Lanemother gave it to her firstborn, **Morrow**, to carry, so travelers could always find their way back. When the Vierans kept going farther and coming home less, Morrow couldn't bear it. He closed his jaws on the Heartnote and **held** it, and the whole song stopped. That held note is the Quiet. See the [villain arc](VILLAIN_ARC.md).
+Every song in this universe comes home to one note, **the Heartnote**. The Lanemother gave it to her firstborn, **Morrow**, to carry, so travelers could always find their way back. When the Vierans kept going farther and coming home less, Morrow couldn't bear it. He closed his jaws on the Heartnote and **held** it, and the whole song stopped. That held note is the Quiet. See the [villain arc](../VILLAIN_ARC.md).
 
 Long ago the Lanemother bound him in a rest, the Hush, and the travelers built the Rest Garden over him and rested there before every journey to keep the seal strong. They loved traveling so much that they stopped resting, and forgot why. The seal cracked, and he woke. The travelers' forgetting let him out; he is the reason for the SOS.
 
@@ -175,7 +177,7 @@ Every trip between worlds is a flight level, and they borrow the set pieces peop
 | The Last Hold | The final battle against Morrow, with the whole fleet as wingmen | Fleet battle against a colossal dragon | Powers on his back |
 | Final Landing | Lead the fleet down to Farport | Victory flyover | — |
 
-**Owner idea, November 17 (SD-091), BOOKMARKED:** "The Tunnel Run". The dragon reaches a tunnel it is too large to enter; Dad ejects and flies it himself in his black-and-red armor, with the camera following him from the cinematic into play. It could be the owner's version of the **Forge strike run**, where this draft already features Dad, or of the run along **the Barge**. Which one is OPEN. [Routing and open questions](../decisions/2026-11-17-tunnel-run-and-dads-flight.md).
+**Owner idea, November 17 (SD-091), BOOKMARKED:** "The Tunnel Run". The dragon reaches a tunnel it is too large to enter; Dad ejects and flies it himself in his black-and-red armor, with the camera following him from the cinematic into play. It could be the owner's version of the **Forge strike run**, where this draft already features Dad, or of the run along **the Barge**. Which one is OPEN. [Routing and open questions](../../decisions/2026-11-17-tunnel-run-and-dads-flight.md).
 
 ### The dragon's upgrades
 
@@ -201,7 +203,7 @@ Every trip between worlds is a flight level, and they borrow the set pieces peop
 | Snag Net | Interdictor | Pulls the dragon out of light speed | Cut its four anchors |
 | The Barge | Capital ship | Grapple arms, turrets, drone launches | A trench run along the arms |
 | The Sweeper | Their maker | Commands the fleet under Morrow's rewritten rule | Re-tuned at the Mooring Ring |
-| **Morrow** (not a drone) | Final boss | Gold Holds that freeze ships; three phases: the sky, his back, the choice | Break his hold, never his body. See the [villain arc](VILLAIN_ARC.md) |
+| **Morrow** (not a drone) | Final boss | Gold Holds that freeze ships; three phases: the sky, his back, the choice | Break his hold, never his body. See the [villain arc](../VILLAIN_ARC.md) |
 
 Disabled drones power down and pop a tiny parachute, even in space. The joke stays. Captured ships float free and drift home.
 
@@ -211,7 +213,7 @@ The suits grow in three steps: small upgrades from each star-dragon, a big upgra
 
 ### The three steps
 
-**Superseded December 19, 2026 (SD-114):** powers now arrive world by world, one element from each freed world, as set out in [Morrow, the machine god](MACHINE_GOD_AND_ELEMENTAL_SUITS.md#5-each-world-undo-the-colonization-learn-the-world). The names below are reused there: Splashdown is Tide, Sanctuary is Bloom, Lane Weaver and Anchor are Starlight, and Echo is Lyla's across every world.
+**Superseded December 19, 2026 (SD-114):** powers now arrive world by world, one element from each freed world, as set out in [Morrow, the machine god](../MACHINE_GOD_AND_ELEMENTAL_SUITS.md#5-each-world-undo-the-colonization-learn-the-world). The names below are reused there: Splashdown is Tide, Sanctuary is Bloom, Lane Weaver and Anchor are Starlight, and Echo is Lyla's across every world.
 
 1. **Scale gifts (Act II).** Each woken star-dragon sheds a scale for the family members featured on its world. The suit absorbs it and gains one small upgrade.
 2. **Outfitters' Row (Act III, on arrival in Farport).** The woken outfitters give each suit one big upgrade that lets it go deeper into the Quiet. This is the main upgrade moment.
@@ -233,7 +235,7 @@ These are placeholders to react to, not decisions.
 
 - The three-year-olds' powers are as big and as fun as anyone's.
 - Every power sounds in its owner's voice, which morphs from instrument into synth as the power arrives (owner direction, PR #15 / SD-022), so the finale is a song.
-- Five Together becomes **Five Powers**, and its chord finally resolves to the Heartnote, as the [music doc](MUSIC_EMPATHY_AND_PACING.md) already planned.
+- Five Together becomes **Five Powers**, and its chord finally resolves to the Heartnote, as the [music doc](../MUSIC_EMPATHY_AND_PACING.md) already planned.
 - The living-material guardrails hold: powers always switch off, helmets always open, and the suit never controls its wearer.
 - No power ever replaces a learning challenge or makes one required.
 
@@ -252,7 +254,7 @@ Every off-world character now has an arc that ends on Viera, and five roles are 
 | **The neighbor** | Stowaway with a clipboard. The Caller's odd-couple seatmate. Takes Morrow's offer at the Forge, with the Bridge. | Held at his side by her own choice; turns back, sits with the Hush, returns the Bridge. | Her folding chair stays in the Rest Garden, and Vierans start sitting in it. "Still not approving the dragon." |
 | **The robot iguana** | Her ex-henchman, now a helper. | Talks the Sweeper down, machine to machine. | The Sweeper's first friend. |
 | **The passenger** | Finds its family at the Hatchery, the midpoint. | Returns with the hatchlings to fly in the Great Launch. | Gives the kids a scale that hums the Heartnote. |
-| **The suits** | The one-line reason everyone understands everyone; the game is in English ([language](LANGUAGE_AND_TRANSLATION.md)). | Shiver whenever Morrow speaks. | Grow into powers. |
+| **The suits** | The one-line reason everyone understands everyone; the game is in English ([language](../LANGUAGE_AND_TRANSLATION.md)). | Shiver whenever Morrow speaks. | Grow into powers. |
 | **The Core** | Rides in the dragon, reads signs aloud, won't say Morrow's name. | Falls silent with the dragon at Landfall. | Open: it stays with the dragon or stays home. |
 | **The dragon** | Gains wingmen and Song-breath. Turns out to be Morrow's likeness. | Goes still at Landfall when Morrow calls it *brother*. Wakes at the Heartnote with Lane Wings. | Among its makers and its kind, it chooses the family. |
 | **The Hush** | Glimpsed on every world; its place in the Old Song. | Found crushed beneath Morrow in the Rest Garden. | It becomes the rest in the song again, and Vierans start resting. |
@@ -261,7 +263,7 @@ Every off-world character now has an arc that ends on Viera, and five roles are 
 
 ### Open role slots
 
-Mox, Tavi, Captain Nera and Rook may belong in some of these, but their file decides. No names have been assigned (see SD-013 in the [ledger](../project/IDEA_LEDGER.md)).
+Mox, Tavi, Captain Nera and Rook may belong in some of these, but their file decides. No names have been assigned (see SD-013 in the [ledger](../../project/IDEA_LEDGER.md)).
 
 - A Vieran fleet captain asleep on the Mooring Ring, who wakes to lead the Great Launch.
 - A Waystation mechanic who wakes first and fits the dragon's Tow-line.
@@ -288,7 +290,7 @@ Three small threads tie the acts together: Viera seeded on Earth, lane books tha
 
 ### Learning stops in Act III
 
-Each one is paused and untimed, has an assisted path, and gives the same story reward either way. None happen during flight. Proposed skill IDs need review under the [learning rules](../learning/LEARNING_RULES.md).
+Each one is paused and untimed, has an assisted path, and gives the same story reward either way. None happen during flight. Proposed skill IDs need review under the [learning rules](../../learning/LEARNING_RULES.md).
 
 | Where | Activity | Skill (proposed ID) |
 | --- | --- | --- |

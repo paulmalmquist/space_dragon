@@ -317,16 +317,16 @@ Integrated October 30, 2026, after the owner's approval.
 | --- | --- |
 | [Act I](ACT_I_BUILD_THE_DRAGON.md) and its scripts | A1-00: the held note under the static. A1-08: the golden eye and the Caller's cut-off warning, before the decision. The fading star is him closing the opening. Proposed answer to why the equipment scattered. |
 | [Act I refinements](ACT_I_CRITIQUE_AND_REFINEMENTS.md) §3.1 | The SOS lacks its Heartnote because he holds it, not by design. |
-| [Act II](ACT_II_ANSWER_THE_CALL.md) and [A2-00](scripts/A2-00_THE_CROSSING.md) | The Old Song replaces the bedtime story. The Quiet is his note. |
-| [A2-03](scripts/A2-03_WAKING_THE_WORLDS.md) | Gold rings on each dragon; Maria's Hatchery line; his voice at the Spires; his name on the blueprint; the Sweeper's rewritten rule. **A2-07 becomes the Temptation** and the neighbor's fall. |
-| [Act III](ACT_III_THE_ROAD_TO_VIERA.md) and [A3-04](scripts/A3-04_THE_REST_GARDEN.md) | He replaces "the travelers forgot to rest" as the cause. The Garden scene adds him, the held Lanemother and the neighbor's turn. |
-| [A3-09](scripts/A3-09_THE_FINAL_LANDING.md) | The final boss becomes Morrow, with the Sweeper re-tuned at the Mooring Ring. The Lodestar ending. |
-| [Overview](ACTS_II_III_THE_ROAD_TO_VIERA.md) and [music doc](MUSIC_EMPATHY_AND_PACING.md) §3 | The Hush becomes his jailer and victim. His leitmotif is added. |
+| [Act II](archive/ACT_II_ANSWER_THE_CALL.md) and [A2-00](archive/scripts/A2-00_THE_CROSSING.md) | The Old Song replaces the bedtime story. The Quiet is his note. |
+| [A2-03](archive/scripts/A2-03_WAKING_THE_WORLDS.md) | Gold rings on each dragon; Maria's Hatchery line; his voice at the Spires; his name on the blueprint; the Sweeper's rewritten rule. **A2-07 becomes the Temptation** and the neighbor's fall. |
+| [Act III](archive/ACT_III_THE_ROAD_TO_VIERA.md) and [A3-04](archive/scripts/A3-04_THE_REST_GARDEN.md) | He replaces "the travelers forgot to rest" as the cause. The Garden scene adds him, the held Lanemother and the neighbor's turn. |
+| [A3-09](archive/scripts/A3-09_THE_FINAL_LANDING.md) | The final boss becomes Morrow, with the Sweeper re-tuned at the Mooring Ring. The Lodestar ending. |
+| [Overview](archive/ACTS_II_III_THE_ROAD_TO_VIERA.md) and [music doc](MUSIC_EMPATHY_AND_PACING.md) §3 | The Hush becomes his jailer and victim. His leitmotif is added. |
 | [Combat system](../gameplay/COMBAT_SYSTEM.md) §7 | Holds, hold-shards, his gaze and the final boss. |
 
 ## 11. The owner's characters
 
-The owner's character document, summarized on draft PR #15 in `docs/story/RECENT_STORY_INTEGRATION.md`, fits this arc closely. These are suggestions only; no roles are assigned here.
+The owner's character document, summarized on draft PR #15 in `docs/story/archive/RECENT_STORY_INTEGRATION.md`, fits this arc closely. These are suggestions only; no roles are assigned here.
 
 | Character | Suggested place in Morrow's arc |
 | --- | --- |

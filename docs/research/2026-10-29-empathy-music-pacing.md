@@ -1,7 +1,7 @@
 # Research input — empathy, music and pacing
 
 **Received:** October 29, 2026, from the owner (a deep-research result run outside this repository).  
-**Status:** reference input, not canon and not a decision. It informed the [music, empathy and pacing design](../story/MUSIC_EMPATHY_AND_PACING.md) and the revised [Act II climax](../story/ACT_II_ANSWER_THE_CALL.md).
+**Status:** reference input, not canon and not a decision. It informed the [music, empathy and pacing design](../story/MUSIC_EMPATHY_AND_PACING.md) and the revised [Act II climax](../story/archive/ACT_II_ANSWER_THE_CALL.md).
 
 **Evidence caution:** the research names examples (Undertale, Ursula K. Le Guin's writing on climaxes, Crypt of the NecroDancer, Songbird Symphony, The Last of Us) but gives no links or page references. The citations have **not been independently verified**. Verify them before quoting anything publicly.
 

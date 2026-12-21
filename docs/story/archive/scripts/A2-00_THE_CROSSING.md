@@ -1,9 +1,11 @@
 # Script — A2-00 to A2-02: The Crossing, Arrival and the Last Beacon
 
-**Revised December 19, 2026 (SD-128):** **cut A2-00d, The Stowaway.** The neighbor stays on Earth. The storybook's [chapter 10](../storybook/CH10_THE_CROSSING.md) shows the replacement beats. See the [decision](../../decisions/2026-12-19-audio-overview-adjustments.md).
+**Archived December 21, 2026: out of date, kept for history. Don't build from it.** It still has ideas the story has since replaced, such as the neighbor stowing away, gold copies instead of people turned to gold, and the October act plan. The current story is in the [storybook chapter 10](../../storybook/CH10_THE_CROSSING.md) and the [whole story, front to back](../../SPACE_DRAGON_FRONT_TO_BACK.md) (Part Two).
 
-**Status:** PROPOSED draft, following [Act II](../ACT_II_ANSWER_THE_CALL.md) Movements 1–2 and the [music doc](../MUSIC_EMPATHY_AND_PACING.md). Conventions follow [First Contact](A1-00_FIRST_CONTACT.md).
-**Resumes from:** `cp_act2_start` ([The Answer](A1-07_THE_ANSWER.md)).
+**Revised December 19, 2026 (SD-128):** **cut A2-00d, The Stowaway.** The neighbor stays on Earth. The storybook's [chapter 10](../../storybook/CH10_THE_CROSSING.md) shows the replacement beats. See the [decision](../../../decisions/2026-12-19-audio-overview-adjustments.md).
+
+**Status:** PROPOSED draft, following [Act II](../ACT_II_ANSWER_THE_CALL.md) Movements 1–2 and the [music doc](../../MUSIC_EMPATHY_AND_PACING.md). Conventions follow [First Contact](../../scripts/A1-00_FIRST_CONTACT.md).
+**Resumes from:** `cp_act2_start` ([The Answer](../../scripts/A1-07_THE_ANSWER.md)).
 
 | | |
 | --- | --- |
@@ -12,13 +14,13 @@
 | New world rule | **Sound paints color** |
 | New cast | **The Caller** (design and name OPEN) |
 | Seeds | The Hush on the horizon, Morrow's gold line through the Quiet, and **the Old Song** |
-| Language | Everyone speaks English. The suits are why, said once ([language](../LANGUAGE_AND_TRANSLATION.md)) |
+| Language | Everyone speaks English. The suits are why, said once ([language](../../LANGUAGE_AND_TRANSLATION.md)) |
 
 ---
 
 ## A2-00a — Up and Out
 
-**[PLAY]** Flight, at the chosen tier ([combat system](../../gameplay/COMBAT_SYSTEM.md) §6). The dragon climbs from the coastline through the clouds into black, starry space. **[MUSIC]** The family theme becomes a driving flight cue with the dragon horn.
+**[PLAY]** Flight, at the chosen tier ([combat system](../../../gameplay/COMBAT_SYSTEM.md) §6). The dragon climbs from the coastline through the clouds into black, starry space. **[MUSIC]** The family theme becomes a driving flight cue with the dragon horn.
 - **Ring run:** the Core projects **guide rings** leading toward the opening, now a steady ring of light far ahead. Flying through them builds speed. Missing one just means the next ring appears closer. No failure.
 - **In space,** flight assist keeps the dragon handling like a jet. Ace tier can switch it off.
 
@@ -107,7 +109,7 @@ The ripple grows. The kids are in heaven.
 >
 > NEIGHBOR (from the storage bay, hands over her ears): "Oh, *wonderful*."
 
-**[PLAY]** Teaching moment: **sound paints color**. Fly a short loop and use the Breath Cannon, the Boost and Dragon Roar (if Family Spark is full). Each sound pushes color back out, and the restored area **stays restored**. That's visible, saved progress ([music doc](../MUSIC_EMPATHY_AND_PACING.md) §2.4).
+**[PLAY]** Teaching moment: **sound paints color**. Fly a short loop and use the Breath Cannon, the Boost and Dragon Roar (if Family Spark is full). Each sound pushes color back out, and the restored area **stays restored**. That's visible, saved progress ([music doc](../../MUSIC_EMPATHY_AND_PACING.md) §2.4).
 
 ### The Hush, first glimpse
 
@@ -167,7 +169,7 @@ The Caller sways, and their eyes start to droop. Then Luna squeals "HI!", and th
 >
 > LUKE: "Cool."
 
-That's the only time anyone asks ([language](../LANGUAGE_AND_TRANSLATION.md)).
+That's the only time anyone asks ([language](../../LANGUAGE_AND_TRANSLATION.md)).
 
 > CALLER (three rising notes, a little shy): "Fair lanes, then!"
 >
@@ -237,7 +239,7 @@ She puts the clipboard down. It's the first crack in her armor.
 
 Then the Caller tells the oldest story there is, the one every Vieran child knows, with pictures in the crystal. **[MUSIC]** The Caller's lone whistle, and underneath it, the held note.
 
-The full text is in the [villain arc](../VILLAIN_ARC.md) §4. In short, as the crystal shows it:
+The full text is in the [villain arc](../../VILLAIN_ARC.md) §4. In short, as the crystal shows it:
 - The Lanemother sings the first road. Her firstborn hatches in the first morning, and she names him **Morrow**, because he is tomorrow.
 - She gives him the **Heartnote** to carry, so travelers will always know the way back. He carries the first five travelers, and they steer by his light.
 - The travelers go farther and farther and come home less and less. Morrow watches them go.

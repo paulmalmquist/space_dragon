@@ -37,7 +37,7 @@ These are planning IDs, not existing runtime checkpoints or learning-challenge I
 | Fourth | **PROPOSED:** Forge Ring | `P4-M1` — OPEN | `P4-M2` — OPEN | `P4-M3` — OPEN | `P4-M4` — OPEN | `P4-M5` — OPEN |
 | Fifth and final | **CONFIRMED:** Viera | `V1-M1` — OPEN | `V1-M2` — OPEN | `V1-M3` — OPEN | `V1-M4` — OPEN | `V1-M5` — settlement; mission details OPEN |
 
-Market, Hatchery, Spires and Forge are the current [Act II treatment's](ACT_II_ANSWER_THE_CALL.md) proposed names/order, not newly confirmed destinations. The [Act III treatment](ACT_III_THE_ROAD_TO_VIERA.md) supplies Viera ideas to adapt into its five slots. Existing script scene IDs remain references to draft scenes; do not assume one old scene equals one new mission.
+Market, Hatchery, Spires and Forge are the current [Act II treatment's](archive/ACT_II_ANSWER_THE_CALL.md) proposed names/order, not newly confirmed destinations. The [Act III treatment](archive/ACT_III_THE_ROAD_TO_VIERA.md) supplies Viera ideas to adapt into its five slots. Existing script scene IDs remain references to draft scenes; do not assume one old scene equals one new mission.
 
 **Optional planning aid — PROPOSED:** vary a planet's five slots around arrival/discovery, exploration/learning, suit-assisted traversal, a rescue/action challenge and a local payoff. This is a flexible way to distribute existing ideas, not five mandatory activity types or 25 approved quest outlines. Viera's fifth slot closes with settlement rather than departure to another planet.
 
@@ -65,7 +65,7 @@ Learner identity, selected avatar and action assistance remain separate under [t
 
 - The six-world/Stillheart [source proposal](PLANET_MISSIONS_AND_SOS_COMPOSITION.md) remains preserved as an input. Its extra worlds, selectable middle group and ending do not override the confirmed five-planet route and Viera settlement.
 - Whisperwood and Tideglass can be considered as settings or mission ideas within the fixed slots. That reuse is **PROPOSED** and does not create a sixth planet.
-- The Waystation, Drift, additional beacons and similar [overview](ACTS_II_III_THE_ROAD_TO_VIERA.md) settings can become mission locations or travel encounters if useful. They do not automatically become additional campaign planets.
+- The Waystation, Drift, additional beacons and similar [overview](archive/ACTS_II_III_THE_ROAD_TO_VIERA.md) settings can become mission locations or travel encounters if useful. They do not automatically become additional campaign planets.
 - Earlier one-set-piece-per-world scripts need expansion or redistribution into five mission slots each. Existing five-family-member interactions need adaptation to the party cap; they do not receive an automatic exception.
 - Earlier finale/coda language that makes Earth the family's final home is superseded by moving to Viera. The return to Earth is now the secret act after the settlement (SD-114); Earth is visited, not moved back to.
 

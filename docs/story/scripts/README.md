@@ -23,21 +23,23 @@ Draft production scripts: dialogue, music and sound cues, interactions with hint
 
 ## Act II, in play order
 
+**Archived December 21, 2026:** the Act II and III script drafts below were moved to the [story archive](../archive/README.md). They still have the stowaway and gold copies. Until new scripts are written, the current Act II and III story is in the [whole story, front to back](../SPACE_DRAGON_FRONT_TO_BACK.md) and the [Market Moon plan](../worlds/P1_MARKET_MOON.md).
+
 These revised scripts follow the confirmed linear structure: four proposed Act II restoration worlds lead to the Forge Ring, then Act III continues to Viera and the Rest Garden. The retained [planet-missions source](../PLANET_MISSIONS_AND_SOS_COMPOSITION.md) has candidate extra worlds and different prerequisites; its selectable order is superseded. Composition is partly incorporated, but its full six-world route/constellation is not implemented or adopted wholesale. Consult [the reconciliation receipt](../../reports/2026-10-29-planet-missions-filing.md) before adding campaign state/checkpoints.
 
 | # | Script | Covers | Order |
 | --- | --- | --- | --- |
-| 1 | [A2-00 The Crossing](A2-00_THE_CROSSING.md) | Flight out, light speed, the crossing, the stowaway, arrival in the Quiet and Morrow's gold line, meeting the Caller ("How can we understand you?" "The suits."), the star map and lane books, **the Old Song**, the Caller's first voyage | Fixed |
-| 2 | [A2-03 Waking the Worlds](A2-03_WAKING_THE_WORLDS.md) | Market Moon, Hatchery (the passenger's reunion), Climbing Spires (**Morrow's voice**), Forge Ring (his name on the blueprints, the Sweeper's rewritten rule, Song-breath), waking beats by **dragons-awake count**, and **A2-07 The Temptation**, the Act II ending | Fixed: Market Moon, Hatchery, Spires, Forge Ring |
-| — | Lane levels between worlds | The Gravel Run, the Fog, hatchling escort and Shardstorm, the Sweeper Picket | Drafted in the [overview](../ACTS_II_III_THE_ROAD_TO_VIERA.md); not scripted yet |
+| 1 | [A2-00 The Crossing](../archive/scripts/A2-00_THE_CROSSING.md) | Flight out, light speed, the crossing, the stowaway, arrival in the Quiet and Morrow's gold line, meeting the Caller ("How can we understand you?" "The suits."), the star map and lane books, **the Old Song**, the Caller's first voyage | ARCHIVED; see [chapter 10](../storybook/CH10_THE_CROSSING.md) |
+| 2 | [A2-03 Waking the Worlds](../archive/scripts/A2-03_WAKING_THE_WORLDS.md) | Market Moon, Hatchery (the passenger's reunion), Climbing Spires (**Morrow's voice**), Forge Ring (his name on the blueprints, the Sweeper's rewritten rule, Song-breath), waking beats by **dragons-awake count**, and **A2-07 The Temptation**, the Act II ending | ARCHIVED |
+| — | Lane levels between worlds | The Gravel Run, the Fog, hatchling escort and Shardstorm, the Sweeper Picket | Drafted in the [overview](../archive/ACTS_II_III_THE_ROAD_TO_VIERA.md); not scripted yet |
 
 ## Act III, in play order
 
 | # | Script | Covers | Order |
 | --- | --- | --- | --- |
-| — | A3-00 to A3-03 | The Snag Net, the Waystation, the Drift, the Battle of the Mooring Ring | Drafted in [Act III](../ACT_III_THE_ROAD_TO_VIERA.md); not scripted yet |
-| 1 | [A3-04 The Rest Garden](A3-04_THE_REST_GARDEN.md) | Landfall (Morrow calls the dragon *brother*), Farport on foot with the Farport upgrades and Morrow's gaze, then **Listen → Shelter → Heartnote** in the Rest Garden with Morrow, the neighbor's turn and the Bridge returned | Fixed |
-| 2 | [A3-09 The Final Landing](A3-09_THE_FINAL_LANDING.md) | Your Own Note (powers and synth voices), the Great Launch and **the Last Hold** against Morrow, the Lodestar, formation home, lane books, the dragon chooses, the Bridge and the lane home, "Hold them," the post-credits block party, the post-game | Fixed |
+| — | A3-00 to A3-03 | The Snag Net, the Waystation, the Drift, the Battle of the Mooring Ring | Drafted in [Act III](../archive/ACT_III_THE_ROAD_TO_VIERA.md); not scripted yet |
+| 1 | [A3-04 The Rest Garden](../archive/scripts/A3-04_THE_REST_GARDEN.md) | Landfall (Morrow calls the dragon *brother*), Farport on foot with the Farport upgrades and Morrow's gaze, then **Listen → Shelter → Heartnote** in the Rest Garden with Morrow, the neighbor's turn and the Bridge returned | ARCHIVED |
+| 2 | [A3-09 The Final Landing](../archive/scripts/A3-09_THE_FINAL_LANDING.md) | Your Own Note (powers and synth voices), the Great Launch and **the Last Hold** against Morrow, the Lodestar, formation home, lane books, the dragon chooses, the Bridge and the lane home, "Hold them," the post-credits block party, the post-game | ARCHIVED |
 
 ## Learning challenges in Act I
 
@@ -52,7 +54,7 @@ These revised scripts follow the confirmed linear structure: four proposed Act I
 
 **Act II:** `a2w1_stall_letters_v1` (`letter_matching`), `a2w2_count_hatchlings_v1` (`counting_objects`) and `a2w3_resonator_pattern_v1` (`pattern_repeat`, a proposed ID). The Forge Ring has none, by design. The English word cards from waking beats (HELLO, FRIEND, HOME, REST) are optional `letter_matching` and `word_decoding` practice.
 
-**Act III:** Dock Match (`shape_matching`), Count Them Home (`counting_objects`), Pattern Fit (`pattern_repeat`) and The Big Board (`letter_matching`, matching only), as drafted in [Act III](../ACT_III_THE_ROAD_TO_VIERA.md) §7. Challenge IDs are not assigned yet.
+**Act III:** Dock Match (`shape_matching`), Count Them Home (`counting_objects`), Pattern Fit (`pattern_repeat`) and The Big Board (`letter_matching`, matching only), as drafted in [Act III](../archive/ACT_III_THE_ROAD_TO_VIERA.md) §7. Challenge IDs are not assigned yet.
 
 The [curriculum puzzle plan](../../learning/CURRICULUM_PUZZLE_PLAN.md) proposes a numbers-and-letters track and a math-and-reading track for each of these stops, as `_v2` versions.
 

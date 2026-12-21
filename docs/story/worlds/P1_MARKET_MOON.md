@@ -18,7 +18,7 @@
 
 - [the machine and its acolytes](../THE_MACHINE_AND_ITS_ACOLYTES.md), which this plan applies: the five yeses, the playbook, the acolytes and the mission anatomy;
 - [the machine-god treatment](../MACHINE_GOD_AND_ELEMENTAL_SUITS.md);
-- the earlier single-mission draft in [A2-03](../scripts/A2-03_WAKING_THE_WORLDS.md#a2-03--the-market-moon-paul-and-luna);
+- the earlier single-mission draft in [A2-03](../archive/scripts/A2-03_WAKING_THE_WORLDS.md#a2-03--the-market-moon-paul-and-luna);
 - [family arcs](../FAMILY_ARCS.md);
 - the [curriculum plan](../../learning/CURRICULUM_PUZZLE_PLAN.md);
 - the [combat system](../../gameplay/COMBAT_SYSTEM.md);

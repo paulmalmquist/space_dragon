@@ -21,8 +21,8 @@
 
 These were proposals, now replaced by owner direction:
 
-- "Nobody meant it" as the cause of the Quiet, in the [Acts II & III overview](../story/ACTS_II_III_THE_ROAD_TO_VIERA.md) and [Act III](../story/ACT_III_THE_ROAD_TO_VIERA.md) §2. Someone did.
-- Option A of hole 12 in the [three-act plan](../story/THREE_ACT_PLAN.md): no villain.
+- "Nobody meant it" as the cause of the Quiet, in the [Acts II & III overview](../story/archive/ACTS_II_III_THE_ROAD_TO_VIERA.md) and [Act III](../story/archive/ACT_III_THE_ROAD_TO_VIERA.md) §2. Someone did.
+- Option A of hole 12 in the [three-act plan](../story/archive/THREE_ACT_PLAN.md): no villain.
 - The Hush pulling the silence over the universe as the cause of the Quiet ([music doc](../story/MUSIC_EMPATHY_AND_PACING.md) §3). The Hush stays gentle and never secretly malicious; it is no longer the cause.
 - The Sweeper as the story's main off-world antagonist. As drafted it is a machine, not the reason for the SOS.
 
