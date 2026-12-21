@@ -87,6 +87,21 @@ li+li{margin-top:8px}
 .highlights{margin:auto;max-width:1024px}
 .gallery{margin-top:18px}
 .gallery .panel{margin-top:0}
+.stills{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(148px,100%),1fr));gap:13px;margin-top:12px}
+.stills button{display:grid;gap:5px;font-size:13px;color:var(--muted)}
+.strip{display:flex;gap:3px;align-items:center;background:#080e17;overflow:hidden;border-radius:6px}
+.strip img{width:100%;min-width:0;object-fit:contain;display:block}
+.stills .strip{aspect-ratio:16/9}
+.stills img{height:100%}
+.stills button:hover{color:var(--green)}
+dialog{width:min(95vw,1500px);max-width:95vw;max-height:96dvh;padding:14px;color:var(--ink);border:1px solid #496074;border-radius:12px;background:var(--panel)}
+dialog::backdrop{background:#03070ee8}
+dialog button{padding:6px 10px;color:var(--green);border:1px solid #324c5a;border-radius:6px}
+dialog .strip{margin:12px 0}
+dialog img{max-height:calc(96dvh - 150px)}
+dialog .strip a{flex:1;min-width:0;text-align:center;font-size:13px}
+body:has(dialog[open]){overflow:hidden}
+@media(max-width:680px){.stills{grid-template-columns:1fr 1fr}dialog .strip{flex-direction:column}dialog .strip a{width:100%}dialog .strip a:not(:only-child) img{max-height:calc((96dvh - 235px)/3)}}
 #status{font-size:14px}
 #managed{display:block;margin-top:10px}
 #warning:not(:empty){margin-top:8px}
@@ -106,6 +121,11 @@ li+li{margin-top:8px}
 <div id="foot"><b>Owner playtest</b><p>Play the journey, Luke’s Arena with Dad, and Dogfight. Note where someone asks for help, what they try first and what they want to repeat. No family play has been recorded.</p></div>
 </main>
 <footer><span>Unity 6000.6.7f1 &nbsp; / &nbsp; URP 17.6.0</span><span>Local review only &nbsp; · &nbsp; Release approval pending</span></footer>
+<dialog id="viewer" aria-labelledby="caption">
+<div class="line"><h3 id="caption"></h3><button id="dismiss" autofocus>Close ×</button></div>
+<div id="photo" class="strip"></div>
+<div class="line"><button id="back">← Previous</button><small id="position" aria-live="polite"></small><button id="forward">Next →</button></div>
+</dialog>
 <script>
 'use strict';
 const D=/*REPORT*/;
@@ -147,6 +167,34 @@ function movie(m){
   if(!ready(m))return '<p class="muted">'+esc(({missing:'No player recording',unchecked:'Footage awaiting inspection',invalid:'Recording failed inspection',mismatch:'Recording from another build'})[m?.status]||'Recording unavailable')+'</p>';
   return '<video controls playsinline preload="none" poster="'+esc(m.thumbnail)+'" src="'+esc(m.path)+'"></video><div class="line"><small>'+esc(m.width)+' × '+esc(m.height)+' · '+fmt(m.encodedFps,' fps encoded')+' · '+clock(m.duration)+' · '+(m.audio?'Audio track':'Silent')+'</small><a class="code" href="'+esc(m.path)+'" target="_blank" rel="noopener">Open MP4 ↗</a></div>';
 }
+function stillGallery(r){
+  if(!r.views?.length)return '';
+  const town=r.id==='TownDrive';
+  return '<details class="bar" open><summary>'+(town?'17 rehearsal views':'8 Web combat comparisons')+'</summary>'+
+    '<p class="muted">'+(town?'Follow the fixed-clock rehearsal from home to Jog Road.':'Compare v002, the four effects off and the restored effects on each graphics backend.')+' Select a view to enlarge it.</p>'+
+    '<div class="stills">'+r.views.map(({label,images},i)=>'<button data-shot="'+i+'" aria-haspopup="dialog"><span class="strip">'+
+      images.map(src=>'<img loading="lazy" alt="" src="'+esc(src)+'">').join('')+'</span><span>'+num(i)+' · '+esc(label)+'</span></button>').join('')+'</div></details>';
+}
+let shot=0;
+const viewer=el('viewer');
+function enlarge(index){
+  const views=rows[selected].views;
+  shot=(index+views.length)%views.length;
+  const {label,images}=views[shot];
+  el('caption').textContent=label;
+  el('position').textContent=(shot+1)+' / '+views.length;
+  el('photo').innerHTML=images.map((src,i)=>{
+    const name=images.length===1?'Open full size ↗':['v002','Effects off','Effects on'][i]+' ↗';
+    return '<a href="'+esc(src)+'" target="_blank" rel="noopener"><img src="'+esc(src)+'" alt="'+esc(label)+'">'+name+'</a>';
+  }).join('');
+  if(!viewer.open)viewer.showModal();
+}
+el('back').onclick=()=>enlarge(shot-1);
+el('forward').onclick=()=>enlarge(shot+1);
+el('dismiss').onclick=()=>viewer.close();
+viewer.onkeydown=e=>{
+  if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();enlarge(shot+(e.key==='ArrowLeft'?-1:1));}
+};
 function chart(t,title,combat){
   if(!t)return '';
   const h=Math.max(40,t.worst)*1.08, y=n=>108-100*n/h;
@@ -157,7 +205,9 @@ function chart(t,title,combat){
     (t.peaks.length===1?'<circle cx="270" cy="'+y(t.worst)+'" r="3" fill="#69e1c4"/>':'<polygon points="0,108 '+path+' 540,108" fill="#69e1c4" fill-opacity=".08"/><polyline points="'+path+'" stroke="#69e1c4" stroke-width="1.6" fill="none"/>')+'</svg>'+
     '<small>Peak per '+t.stride+' frame'+(t.stride===1?'':'s')+' · statistics use every interval</small>'+
     entries([['Average FPS',fmt(t.fps)],['Median',fmt(t.median,' ms')],['p95',fmt(t.p95,' ms')],['p99',fmt(t.p99,' ms')],['Worst',fmt(t.worst,' ms')],['Duration',fmt(t.seconds,' s')],['Over 33 ms',t.over33],['Over 50 ms',t.over50],['Frames',t.count],
-      ...(entire?[['Load',fmt(t.loadMs,' ms')],['RAM',fmt(t.memoryMiB,' MiB')],[t.source==='PresentMon'?'CPU incl. delay':'CPU time',fmt(t.cpuSeconds,' s')],['GPU time',fmt(t.gpuMs,' ms')]]:[])])+
+      ...(entire?[['Load',fmt(t.loadMs,' ms')],[t.source==='Unity'?'Peak RAM':'RAM',fmt(t.memoryMiB,' MiB')],[t.source==='PresentMon'?'CPU incl. delay':'CPU time',fmt(t.cpuSeconds,' s')],['GPU 3D',fmt(t.gpu3DPercent,'%')],['GPU time',fmt(t.gpuMs,' ms')]]:[])])+
+    (entire&&t.source==='Unity'?'<p class="muted">FPS measures Unity Update calls per second. The monitor may display fewer frames.'+
+      (Number.isFinite(t.gpu3DPercent)?' GPU 3D averages the busiest 3D engine sampled for the player process.':'')+'</p>':'')+
     (combat?'<p>'+label(t.p95<33?'Combat p95 met the 33 ms target.':'Combat p95 reached or exceeded 33 ms.',t.p95<33)+'</p>':'')+'</div>';
 }
 function equipment(){
@@ -179,7 +229,7 @@ function overview(){
       sceneButton(r,i),test(r.core,r.id==='OrbitLab'),test(r.native,r.id==='OrbitLab'&&!!rows[6].native.total),build(r.native),result(r.checks),
       r.timing?fmt(r.timing.fps):'—',r.timing?label(fmt(r.timing.p95),r.category==='Combat'?r.timing.p95<33:null):'—',
       ready(r.movie)?'<button class="link" data-i="'+i+'">'+clock(r.movie.duration)+'</button>':'—'
-    ]))+'<p class="muted">A dash marks unavailable evidence. Unity tests and automated gameplay checks are separate. OrbitLab shares the LaunchLab player and its test suite.</p></article>'+
+    ]))+'<p class="muted">A dash marks unavailable evidence. Unity FPS measures the Update loop. OrbitLab shares the LaunchLab player and its test suites.</p></article>'+
     '<div class="pair"><article><h3>Preflight and verification</h3>'+(D.checks.length?checkRows(D.checks):'<p class="muted">No additional check results attached.</p>')+links(D.logs)+'</article>'+
     '<article><h3>Outstanding issues</h3>'+(notes.length?list(notes):'<p>'+esc(built?'No additional issues logged. Human review is pending.':'Player behavior and frame times have not been evaluated.')+'</p>')+
     '<div class="prompt"><span class="label">Review gate</span><p>Keep the journey, Dad’s sidekick actions and Dogfight open for family play.</p></div></article></div>'+equipment();
@@ -195,7 +245,7 @@ function scenes(){
     (r.web?'<p>Unity Web build · '+build(r.web)+'</p>':'')+
     (issues(r).length?'<div class="bar warn"><h3>Open issues</h3>'+list(issues(r))+'</div>':'')+
     '<p class="muted">'+esc(r.note)+'</p><div class="prompt"><span class="label">Watch for</span><p>'+esc(r.question)+'</p></div>'+
-    (r.verification.length?'<div class="bar"><h3>Additional verification</h3>'+checkRows(r.verification)+'</div>':'')+
+    stillGallery(r)+(r.verification.length?'<div class="bar"><h3>Additional verification</h3>'+checkRows(r.verification)+'</div>':'')+
     '<div class="bar"><div class="line"><h3>Automated gameplay checks</h3>'+result(r.checks)+'</div>'+checkRows(r.checks)+'</div>'+
     chart(t,'Real-time play',r.category==='Combat')+chart(r.transition,'Transitions',false)+
     (r.segments.length?'<details open><summary>Route segments</summary>'+table(['Segment','Frames','Seconds','Avg FPS','p95 · ms','Worst · ms'],r.segments.map(s=>[esc(s.section),s.count,fmt(s.seconds),fmt(s.fps),fmt(s.p95),fmt(s.worst)]))+'</details>':'')+
@@ -205,11 +255,11 @@ function scenes(){
 function times(){
   const max=Math.max(40,...rows.map(r=>r.timing?.p95||0));
   return '<article><h2>Real-time play</h2><p>'+(measured?'Select a scene to see its frame-time chart, transitions and route segments.':'No real-time player samples. Frame times remain NOT TESTED.')+'</p>'+
-    table(['Scene','p95 · ms','p95','Avg FPS','Median','p99','Worst','Over 33 ms','Over 50 ms'],rows.map((r,i)=>{
+    table(['Scene','p95 · ms','p95','Avg FPS','Median','p99','Worst','Over 33 ms','Over 50 ms','GPU 3D'],rows.map((r,i)=>{
       const t=r.timing;
       return [sceneButton(r,i),t?'<span class="track"><i class="'+(t.p95>=33?'slow':'')+'" style="width:'+t.p95/max*100+'%"></i></span>':'—',
-        ...(t?[fmt(t.p95),fmt(t.fps),fmt(t.median),fmt(t.p99),fmt(t.worst),t.over33,t.over50]:Array(7).fill('—'))];
-    }))+'<p class="muted">Times in milliseconds. Combat target · p95 below 33 ms. Loading, transition and recording passes are separate. A video’s encoded frame rate does not measure performance.</p></article>'+equipment()+
+        ...(t?[fmt(t.p95),fmt(t.fps),fmt(t.median),fmt(t.p99),fmt(t.worst),t.over33,t.over50,Number.isFinite(t.gpu3DPercent)?fmt(t.gpu3DPercent,'%'):'—']:Array(8).fill('—'))];
+    }))+'<p class="muted">Times in milliseconds. Combat target · p95 below 33 ms. Unity measures Update cadence. PresentMon measures intervals between presents. Neither establishes display refresh. Loading, transition and recording passes are separate.</p></article>'+equipment()+
     (measured?'<div class="gallery">'+rows.map((r,i)=>r.timing?'<article><button data-i="'+i+'"><h3>'+num(i)+' &nbsp; '+esc(r.name)+' ↗</h3></button>'+chart(r.timing,'Frame times',r.category==='Combat')+'</article>':'').join('')+'</div>':'');
 }
 function recordings(){
@@ -223,6 +273,7 @@ function show(tab,scroll=false){
   view.innerHTML=[overview,scenes,times,recordings][tab]();
   view.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>{selected=Number(b.dataset.i);show(1,true)});
   view.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>show(Number(b.dataset.tab),true));
+  view.querySelectorAll('[data-shot]').forEach(b=>b.onclick=()=>enlarge(Number(b.dataset.shot)));
   view.querySelectorAll('video').forEach(v=>v.onplay=()=>view.querySelectorAll('video').forEach(other=>{if(other!==v)other.pause()}));
   if(scroll)(el('detail')||view).scrollIntoView({block:'start'});
 }

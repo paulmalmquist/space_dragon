@@ -20,6 +20,7 @@ namespace SpaceDragon.TownDrive.Runtime
             if (realtimeDone) return;
             if (session.Paused)
             {
+                Debug.Log("[Phase0Town] Resuming after a focus pause");
                 Resume();
                 controls = inputLatch.Filter(default);
                 return;
@@ -91,7 +92,14 @@ namespace SpaceDragon.TownDrive.Runtime
             Debug.Log("[P0] SEGMENT recovered");
             while (garden.Time - garden.FoundAt < 1.8) yield return default;
             UseGarden();
-            while (!garden.AtVan) yield return default;
+            Verify(garden.Returning, "Return prompt did not start the walk.");
+            Debug.Log("[P0] SEGMENT walkBack");
+            while (!garden.AtVan)
+            {
+                // A focus pause cancels the assisted walk. Use the normal forward
+                // control to finish the journey if that happens, as a player can.
+                yield return garden.Automatic ? default : forward;
+            }
             Debug.Log("[P0] SEGMENT reboarding");
             UseGarden();
             Verify(session.Reboarding && session.LotConnected, "Missing guided exit.");

@@ -1,7 +1,7 @@
 // Private, offline QA only. Neither a build receipt nor a test grants a play signoff.
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
-import { existsSync, lstatSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { closeSync, existsSync, lstatSync, mkdirSync, openSync, readFileSync, readSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { parseArgs } from 'node:util';
 import { mediaFiles, readMedia } from './media.mjs';
@@ -12,12 +12,12 @@ const read = path => JSON.parse(readFileSync(path, 'utf8').replace(/^\uFEFF/, ''
 const route = [
   ['FirstContact','First Contact','Story','Desk → Pod → Assembly','Find the signal, scan the pod and carry Assembly through the house. Reopen the map and installation checkpoints.','Can a child find the patio door and hear the signal without a hint?','The five illustrated suit introductions are in the browser prototype. This Unity scene goes from pod discovery to the scanner.'],
   ['TownDrive','Town Drive','Journey','Home → Aisle 55 → Jog Road','Board the van, check the rear view, park at the store, recover the piece, then reboard and return.','Does the change from steering to walking feel continuous?','Traffic and pedestrians freeze during the store visit. Check the return in normal play. The 17-view rehearsal uses a fixed clock.'],
-  ['LukePlayground','Luke’s Playground','Traversal','Desk → Roof → Landing','Walk, sprint, jump, release a swing, miss a tether and climb back to the roof.','Is the next landing visible before Luke lets go?','Compare the same jump and landing in Relay Run.'],
+  ['LukePlayground','Luke’s Playground','Traversal','Run → Swing → Landing','Walk, sprint, jump, release a swing, miss a tether and check the camera on landing.','Is the next landing visible before Luke lets go?','This playset has no climbable wall. Try wall climbing in the Arena or Relay Run.'],
   ['LukeArena','Luke’s Arena','Combat','Course → Ring → Stealth yard','Try a takedown. Press T near Dad for the throw and again at a distance for the stun. Check the stealth gate.','Which cue makes a child try the sidekick button?','Dad is a placeholder figure. Check whether the throw and stun are easy to tell apart. Time the ring and stealth yard separately.'],
   ['RelayRun','Relay Run','Traversal','District → Rooftop → Flight','Follow all three signals, cross the bridge, board the dragon and fly home. Pause, reload and replay.','Is the goal still clear as the camera changes?','Check the separate practice save and a zero-ring flight.'],
   ['Dogfight','Dogfight','Combat','First wave → Repair → Return','Check lasers, breath, dodge, repairs and spelling. Run WebGPU and WebGL2 separately.','Can the player tell when a shot lands without losing the target?','Compare the four effects off against combat-upgrades-v002 with the original nine upgrades still on.'],
   ['LaunchLab','LaunchLab','Cinematic','Timeline → Video → Handoff','Compare the live launch and video insert. Skip early, pause, test fallback and replay.','Can the player tell when steering becomes available?','Time the entire short launch. Keep the handoff spike out of steady flight.'],
-  ['OrbitLab','OrbitLab','Flight','Handoff → Boost → Replay','Enter through LaunchLab. Check velocity, pose and camera continuity, then steer, boost, pause and replay.','Does the same dragon appear to keep flying across the cut?','Loaded additively. The eight launch state tests are shared and counted once.'],
+  ['OrbitLab','OrbitLab','Flight','Handoff → Boost → Replay','Enter through LaunchLab. Check velocity, pose and camera continuity, then steer, boost, pause and replay.','Does the same dragon appear to keep flying across the cut?','Orbit loads additively. LaunchLab and OrbitLab share 10 Unity tests and 8 engine-free C# tests. Each suite counts once.'],
 ];
 export const dirs = ['Videos','Highlights','Screenshots','Performance','TestResults','BuildReceipts','Logs'];
 const strings = value => Array.isArray(value) ? value.filter(s => typeof s === 'string' && s.trim()) : [];
@@ -38,6 +38,42 @@ function localFiles(root, paths) {
       return i === parts.length-1 ? stat?.isFile() : stat?.isDirectory();
     });
   });
+}
+
+// Fixed local filenames only. Stills are visual references, never test results.
+function stills(root, id) {
+  if (!['TownDrive','Dogfight'].includes(id)) return [];
+  const dir = join(root,'Screenshots',id);
+  if (![join(root,'Screenshots'),dir].every(p=>lstatSync(p,{throwIfNoEntry:false})?.isDirectory())) return [];
+  function png(stem) {
+    const path = join(dir,stem+'.png');
+    if (!lstatSync(path,{throwIfNoEntry:false})?.isFile()) return null;
+    const header = Buffer.alloc(24), fd = openSync(path,'r');
+    try {
+      if (readSync(fd,header) !== 24 || header.toString('hex',0,16) !== '89504e470d0a1a0a0000000d49484452' ||
+          !header.readUInt32BE(16) || !header.readUInt32BE(20)) return null;
+      return 'Screenshots/'+id+'/'+stem+'.png';
+    } finally { closeSync(fd); }
+  }
+  const views = [];
+  if (id === 'TownDrive') {
+    for (const [stem,label] of [
+      ['hall','Downstairs hall'],['threshold','Front door'],['driveway','Driveway'],['boarding','Driver door'],
+      ['road','On the road'],['neighborhood','Neighborhood'],['approach','Store approach'],['turn-in','Store driveway'],
+      ['parking','Parking bay'],['crossing','Pedestrian crossing'],['nursery','Garden center'],['aisle','Aisle 55'],
+      ['recovered','Piece recovered'],['exit','Garden exit'],['reboarding','Back in the van'],['lot-exit','Leaving the bay'],
+      ['returned','Return to Jog Road']
+    ]) views.push({label,images:[png(stem)]});
+  } else {
+    for (const [api,name] of [['webgpu','WebGPU'],['webgl2','WebGL2']]) {
+      for (const [event,title] of [['framing','Framing'],['contact','Contact'],['disable','Disable'],['hud','HUD']]) {
+        const sheet = png('compare-'+api+'-'+event);
+        const images = sheet ? [sheet] : ['v002','off','on'].map(v=>png('compare-'+api+'-'+v+'-'+event));
+        views.push({label:name+' · '+title,images});
+      }
+    }
+  }
+  return views.every(v=>v.images.every(Boolean)) ? views : [];
 }
 
 function managedEvidence(root, revision, unityTree, warnings) {
@@ -79,7 +115,9 @@ function playerEvidence(root, scene, revision, buildId, hash) {
     return { ...summarize(frames),source,backend,resolution,quality,section };
   }
   const play = timing(m.frames,'play');
-  if (play) Object.assign(play,{loadMs,memoryMiB,cpuSeconds,gpuMs});
+  const gpu3DPercent = Number.isFinite(m.gpu3DPercent) && m.gpu3DPercent >= 0 && m.gpu3DPercent <= 100
+    ? m.gpu3DPercent : null;
+  if (play) Object.assign(play,{loadMs,memoryMiB,cpuSeconds,gpuMs,gpu3DPercent});
   const segments = (m.segments ?? []).filter(s=>typeof s?.name === 'string')
     .map(s=>timing(s.frames,s.name)).filter(Boolean);
   return { play, transition:timing(m.transitionFrames,'transition'),segments,
@@ -139,7 +177,10 @@ export function review(root, revision, unityTree) {
       }
       catch { warnings.push(name + ' · Recheck the ' + section + ' timing files.'); return null; }
     }
-    return {id,name,category,course,task,question,note,core:managed.cases[id],native,web,
+    let views = [];
+    try { if (id==='Dogfight' ? web?.buildId : native.buildId) views = stills(root,id); }
+    catch { warnings.push(name + ' · Local reference images could not be read.'); }
+    return {id,name,category,course,task,question,note,core:managed.cases[id],native,web,views,
       segments:player?.segments ?? [],checks:player?.checks ?? [],verification:checks(row?.checks),
       issues:[...strings(row?.issues),...(player?.issues ?? [])],
       logs:localFiles(root,[...strings(row?.logs),...(player?.logs ?? []),native.buildId && row?.receipt,

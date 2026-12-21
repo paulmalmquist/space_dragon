@@ -41,7 +41,9 @@ namespace SpaceDragon.Playground
             if (arena != null) arena.UseStore(driver);
             else park.UseStore(driver);
             driver.view = Camera.main;
-            driver.pad = InputSystem.AddDevice<Gamepad>();
+            // Keep just the virtual pad available if Windows changes focus during a run.
+            InputSystem.RegisterLayout(@"{""name"":""Phase0LukePad"",""extend"":""Gamepad"",""runInBackground"":""enabled""}");
+            driver.pad = (Gamepad)InputSystem.AddDevice("Phase0LukePad");
             driver.route = driver.Run().GetEnumerator();
         }
 
@@ -58,10 +60,52 @@ namespace SpaceDragon.Playground
         int failed;
         bool missed, sprint, walked, firstBridge, secondBridge;
         float minFov = 180, maxFov;
+        string segment = "transition";
+        bool testingPause;
+        double nextPauseCheck, resumeWait;
+        int resumeFrames;
+
+        void OnApplicationFocus(bool focused)
+        {
+            if (!focused) nextPauseCheck = 0;
+        }
+
+        // Relay pauses itself on focus loss. Resume with a real button edge and re-send
+        // the interrupted input before advancing the route or its waypoint deadlines.
+        bool RecoverRelayPause()
+        {
+            if (relay == null || testingPause || (resumeFrames == 0 && time < nextPauseCheck)) return false;
+            nextPauseCheck = time + .25;
+            if (park.Snapshot().paused)
+            {
+                if (resumeFrames == 0)
+                {
+                    Debug.Log("[Phase0Luke] Resuming unexpected Relay pause during " + segment);
+                    Debug.Log("[P0] SEGMENT pause");
+                }
+                resumeWait += Time.unscaledDeltaTime;
+                if (resumeWait > 3)
+                {
+                    Check(false, "Relay remained paused after Start input");
+                    Application.Quit(1);
+                    return true;
+                }
+                var input = new GamepadState();
+                if (resumeFrames++ % 2 == 0) input = input.WithButton(GamepadButton.Start);
+                InputSystem.QueueStateEvent(pad, input);
+                return true;
+            }
+            if (resumeFrames == 0) return false;
+            resumeFrames = 0;
+            resumeWait = 0;
+            Segment(segment);
+            InputSystem.QueueStateEvent(pad, route.Current);
+            return true;
+        }
 
         void LateUpdate()
         {
-            if (route == null) return;
+            if (route == null || RecoverRelayPause()) return;
             time += Math.Min(Time.unscaledDeltaTime, TraversalTuning.MaxFrameSeconds);
             var hero = Hero;
             double speed = Math.Sqrt(hero.vx * hero.vx + hero.vz * hero.vz);
@@ -108,18 +152,17 @@ namespace SpaceDragon.Playground
             Debug.Log($"[Phase0Luke] {(ok ? "PASS" : "FAIL")} {name} t={time:F2} at={Hero.x:F1},{Hero.y:F1},{Hero.z:F1}");
         }
 
-        static void Segment(string name) => Debug.Log("[P0] SEGMENT " + name);
+        void Segment(string name)
+        {
+            segment = name;
+            Debug.Log("[P0] SEGMENT " + name);
+        }
         bool Saw(HeroEvent events) => (movement & events) == events;
         bool Saw(ArenaEvent events) => (fight & events) == events;
 
         IEnumerable<GamepadState> Run()
         {
             while (time < .6) yield return default;
-            if (relay != null && park.Snapshot().paused)
-            {
-                yield return new GamepadState().WithButton(GamepadButton.Start);
-                yield return default;
-            }
             Debug.Log("[P0] READY");
             Check(arena != null ? arena.Snapshot().avatarBound : park.Snapshot().avatarBound, "stand-in bound");
             var tour = arena != null ? Arena() : relay != null ? District() : Playground();
@@ -351,10 +394,12 @@ namespace SpaceDragon.Playground
             if (!restored) yield break;
             for (int lap = 0; lap < 3; lap++)
             {
+                var previous = relay.Flight;
                 yield return new GamepadState().WithButton(GamepadButton.South);
                 var flight = relay.Flight;
-                Check(flight != null && !flight.Finished, lap == 0 ? "board at roof" : "replay");
-                if (flight == null) yield break;
+                bool boarded = flight != null && flight != previous && !flight.Finished;
+                Check(boarded, lap == 0 ? "board at roof" : "replay");
+                if (!boarded) yield break;
                 Segment("flight");
                 bool paused = false;
                 for (double end = time + 18; time < end && !flight.Finished;)
@@ -362,6 +407,7 @@ namespace SpaceDragon.Playground
                     if (lap == 0 && !paused && flight.Passed == 2)
                     {
                         paused = true;
+                        testingPause = true;
                         Segment("pause");
                         yield return new GamepadState().WithButton(GamepadButton.Start);
                         double z = flight.Z;
@@ -370,6 +416,7 @@ namespace SpaceDragon.Playground
                         yield return new GamepadState().WithButton(GamepadButton.Start);
                         for (double until = time + .1; time < until && flight.Z == z;) yield return default;
                         Check(!park.Snapshot().paused && flight.Z < z, "flight resumed");
+                        testingPause = false;
                         Segment("flight");
                     }
                     var target = RelayRunData.Gates[Math.Min(flight.Passed, RelayRunData.Gates.Length - 1)];
@@ -378,8 +425,10 @@ namespace SpaceDragon.Playground
                     var stick = new Vector2((float)((flight.X - x) * .58), (float)((target.y - flight.Y) * .64));
                     yield return new GamepadState { leftStick = Vector2.ClampMagnitude(stick, 1), rightTrigger = lap == 2 ? 1 : 0 };
                 }
-                Check(flight.Finished && (lap == 2 || flight.Hits == (lap == 1 ? 0 : RelayRunData.Gates.Length)),
-                    $"home {lap + 1} with {flight.Hits} rings, best {relay.Best}");
+                Check(flight.Finished && relay.Best == RelayRunData.Gates.Length &&
+                    (lap == 2 ? flight.Speed > 12 : flight.Hits == (lap == 1 ? 0 : RelayRunData.Gates.Length)),
+                    $"home {lap + 1} with {flight.Hits} rings, best {relay.Best}, z={flight.Z:F2}, speed={flight.Speed:F1}, paused={park.Snapshot().paused}");
+                if (!flight.Finished) yield break;
                 Segment("transition");
                 for (double end = time + 1.5; time < end;) yield return default;
             }
