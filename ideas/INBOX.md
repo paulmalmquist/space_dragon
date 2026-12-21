@@ -121,6 +121,30 @@ Receipt: **SD-100** · CONFIRMED musical direction. The [decision](../docs/decis
 
 ## Captured and connected
 
+### December 21, 2026 — Story-to-build handoff (SD-148)
+
+Source: owner, Space Dragon chat, 1:49 p.m. and 1:51 p.m.
+
+> Handoff to astra to start working on the game again based on these story changes. What are the technical components underlying this story … build what's needed in order. Prompt to do this
+>
+> What type of test environments? For instance dad needs light saber combat and Luke needs stealth etc
+
+**SD-148 · CONFIRMED request; components, order and labs PROPOSED · planned.** [The handoff](../docs/plans/STORY_TO_BUILD_HANDOFF.md):
+
+- 15 technical components under the story;
+- a build order in ten phases (0 to 9), starting with merging the Codex branches and running every Unity scene;
+- a test environment per signature system: Dad's Dojo, Luke's Arena stealth yard and vault, the Family Training Grounds, the Gold Arena, the Quiet Room, the Dragon Hangar, the Galley, the Learning Stop Bench and the Campaign Harness.
+
+Routed into the order of operations, status, milestone and roadmap. Next: Astra starts Phase 0.
+
+### November 26, 2026 — Dad's blade and the Dojo (SD-149)
+
+Source: owner, Space Dragon chat, November 26. The brief was kept in the claude.ai Project and wasn't filed here until December 21.
+
+> Write directions for my coding agent to pursue a goal of getting dad's light saber movements down to the degree of ghost of Tsushima combined with Darth Vader . Need a test environment to iteratively test. Make AAA worthy
+
+**SD-149 · CONFIRMED goal; moves, numbers and the Dojo design PROPOSED · planned.** [The Dojo brief](../docs/plans/DADS_DOJO_BRIEF.md), updated for SD-135 and SD-147. Phase 4 of [the handoff](../docs/plans/STORY_TO_BUILD_HANDOFF.md), once Paul says to start.
+
 ### December 20, 2026 — Morrow binds the living (SD-147)
 
 Source: owner, Space Dragon chat, 10:48 a.m.

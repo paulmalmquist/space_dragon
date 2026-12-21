@@ -1,5 +1,7 @@
 # What comes next
 
+**SD-148 · December 21, 2026.** The [story-to-build handoff](../plans/STORY_TO_BUILD_HANDOFF.md) is the ordered path now. Phase 0 runs the existing labs below on the pinned Editor and folds in the Codex branches' journey work. Later phases build the campaign spine, the family kit, the Act I mission template, the dragon, the off-Earth foundation and the Market Moon slice, each with its own test lab.
+
 **Dogfight — next for SD-095, in order.** The first three need the Lenovo; the fourth needs the owner.
 
 1. **Run it in Unity.** `npm run unity:dogfight:setup`, `npm run unity:dogfight:test`, `npm run unity:dogfight:build`, then `npm run unity:dogfight` and `npm run unity:dogfight:verify` on both backends. Expect a first-run fix or two: the new scene code has only been compiled. The [receipt](../reports/2026-11-20-dogfight-presentation-continuation.md) lists what to look at first and what each switch does.
