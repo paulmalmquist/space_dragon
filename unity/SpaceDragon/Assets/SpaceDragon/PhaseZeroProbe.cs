@@ -32,6 +32,7 @@ namespace SpaceDragon.Review
         bool started, ownsAudio;
         Texture2D screen;
         FileStream audio;
+        LiveMix liveMix;
         byte[] bytes;
         float[] pcm;
 
@@ -120,7 +121,16 @@ namespace SpaceDragon.Review
             run.rate = AudioSettings.outputSampleRate;
             run.channels = AudioSettings.speakerMode == AudioSpeakerMode.Stereo ? 2 :
                 AudioSettings.speakerMode == AudioSpeakerMode.Mono ? 1 : 0;
-            if (run.channels > 0 && run.rate > 0 && AudioRenderer.Start())
+            // A real-time native VideoPlayer needs the ordinary audio clock. The
+            // offline renderer follows capture frames and can drift from the movie.
+            if (!run.fixedStep && run.channels > 0 && run.rate > 0)
+            {
+                var listener = FindAnyObjectByType<AudioListener>();
+                if (listener == null) throw new InvalidOperationException("Missing player listener");
+                liveMix = listener.gameObject.AddComponent<LiveMix>();
+                liveMix.Begin(run.rate, run.channels);
+            }
+            else if (run.channels > 0 && run.rate > 0 && AudioRenderer.Start())
             {
                 ownsAudio = true;
                 audio = File.Open(Path.Combine(folder, "mix.f32le"), FileMode.CreateNew, FileAccess.Write);
@@ -170,8 +180,46 @@ namespace SpaceDragon.Review
             ownsAudio = false;
             audio?.Dispose();
             audio = null;
+            if (liveMix != null)
+            {
+                liveMix.Save(Path.Combine(folder, "mix.f32le"));
+                liveMix = null;
+            }
         }
         void OnDestroy() => Release();
+    }
+
+    // Only attached to the game listener during the short live launch review.
+    // The mixer thread copies samples without changing them or touching the disk.
+    sealed class LiveMix : MonoBehaviour
+    {
+        volatile float[] buffer;
+        volatile int used;
+        public void Begin(int rate, int channels) => buffer = new float[rate * channels * 180];
+        void OnAudioFilterRead(float[] data, int channels)
+        {
+            var target = buffer;
+            if (target == null || used + data.Length > target.Length) return;
+            Array.Copy(data, 0, target, used, data.Length);
+            used += data.Length;
+        }
+        public void Save(string path)
+        {
+            var source = buffer;
+            buffer = null;
+            int length = used * sizeof(float);
+            if (length == 0) throw new InvalidOperationException("No game audio callbacks");
+            using (var output = File.Open(path, FileMode.CreateNew, FileAccess.Write))
+            {
+                byte[] chunk = new byte[65536];
+                for (int offset = 0; offset < length; offset += chunk.Length)
+                {
+                    int count = Math.Min(chunk.Length, length - offset);
+                    Buffer.BlockCopy(source, offset, chunk, 0, count);
+                    output.Write(chunk, 0, count);
+                }
+            }
+        }
     }
 }
 #endif

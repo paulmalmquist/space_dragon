@@ -4,7 +4,7 @@ Use only captures of the built Unity players. Keep all evidence in the ignored `
 
 ## Assemble and inspect
 
-Use [window capture](capture.md) or an isolated player capture with game audio and no microphone or webcam. Keep the scene names shown by the inspection command. For Town Drive, join the four segments from the same completed `Record Space Dragon.cmd` rehearsal. Replace the run directory below with the one actually recorded.
+Use the [built-in player captures](README.md) or [window capture](capture.md) with no microphone or webcam. The Windows runner normally joins Town Drive automatically. Run the first command below only to retry a missing join from the same completed `Record Space Dragon.cmd` rehearsal. Use the `townRehearsal` path from `BuildReceipts/windows.json`. Always run the inspection command after capture.
 
 ```powershell
 node tools/phase0/media.mjs town artifacts/unity-town-journey/RUN-DIRECTORY

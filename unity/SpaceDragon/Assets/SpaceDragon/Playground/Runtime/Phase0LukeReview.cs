@@ -28,6 +28,12 @@ namespace SpaceDragon.Playground
             var park = FindAnyObjectByType<PlaygroundGame>();
             var arena = FindAnyObjectByType<ArenaGame>();
             if (park == null && arena == null) return;
+            if (arena != null ? arena.Session == null : park.Session == null)
+            {
+                Debug.LogError("[Phase0Luke] FAIL game session did not initialize in Awake");
+                Application.Quit(1);
+                return;
+            }
             var driver = new GameObject("Phase 0 virtual pad").AddComponent<Phase0LukeReview>();
             driver.park = park;
             driver.arena = arena;

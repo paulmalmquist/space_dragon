@@ -44,7 +44,13 @@ foreach ($api in 'WebGPU','WebGL2') {
 Pop-Location
 ```
 
-## Candidate Web runs
+## Automated comparison with the frozen player
+
+With the candidate built, use `powershell.exe -NoProfile -ExecutionPolicy Bypass -File tools/phase0/verify-flight.ps1` from the integration root. It serves the candidate locally and writes a new `TestResults/Dogfight/<run>/summary.json`. Under `artifacts/phase-0-review/TestResults/legacy`, each backend (`webgpu` and `webgl2`) needs the complete passing `combat-upgrades-<backend>-v002.json`, a matching `reference-<backend>.json` and four `reference-<backend>-v002-<event>.png` canvases for framing, contact, disable and HUD.
+
+To collect the reference probe, set `SPACE_DRAGON_DOGFIGHT_V002_URL` to the local frozen player's URL and `SPACE_DRAGON_DOGFIGHT_WEBGL2` to 0 or 1 for the corresponding backend. Run `node tools/unity/review-dogfight.mjs artifacts/phase-0-review/TestResults/legacy reference` at the integration root for each backend. The probe checks the published receipt hash. A fresh rebuild may differ and cannot substitute for that matched reference. Keep any unmatched comparison open.
+
+## Manual candidate Web runs
 
 Start `npm.cmd run unity:dogfight` at the **integration root** in the second terminal. Run these checks in the first. Keep failures and continue independent suites.
 

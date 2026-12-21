@@ -18,7 +18,12 @@ namespace SpaceDragon.TownDrive.Runtime
             controls = default;
             lookInput = 0;
             if (realtimeDone) return;
-            if (session.Paused) Resume();
+            if (session.Paused)
+            {
+                Resume();
+                controls = inputLatch.Filter(default);
+                return;
+            }
             realtimeAge += Math.Min(lastFrameSeconds, .1f);
             try
             {

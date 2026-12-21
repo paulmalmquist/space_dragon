@@ -572,6 +572,45 @@ namespace SpaceDragon.Playground.Editor
             public double durationSeconds;
         }
 
+        // Setup restores the shared project settings. Keep URP selected during the actual
+        // build too, or Unity can strip its shaders and global settings before Awake runs.
+        static BuildReport BuildWithPlaygroundPipeline(string scene, BuildTarget target, string output)
+        {
+            var pipeline = AssetDatabase.LoadAssetAtPath<UniversalRenderPipelineAsset>(PipelinePath)
+                ?? throw new BuildFailedException("Missing generated pipeline at " + PipelinePath);
+            var previousDefault = GraphicsSettings.defaultRenderPipeline;
+            int selected = QualitySettings.GetQualityLevel();
+            var previous = new RenderPipelineAsset[QualitySettings.names.Length];
+            for (int i = 0; i < previous.Length; i++) previous[i] = QualitySettings.GetRenderPipelineAssetAt(i);
+            try
+            {
+                GraphicsSettings.defaultRenderPipeline = pipeline;
+                for (int i = 0; i < previous.Length; i++)
+                {
+                    QualitySettings.SetQualityLevel(i, false);
+                    QualitySettings.renderPipeline = pipeline;
+                }
+                QualitySettings.SetQualityLevel(selected, false);
+                if (GraphicsSettings.GetSettingsForRenderPipeline<UniversalRenderPipeline>() == null)
+                    throw new BuildFailedException("URP global settings are missing from Graphics Settings.");
+                return BuildPipeline.BuildPlayer(new BuildPlayerOptions
+                {
+                    scenes = new[] { scene }, target = target, locationPathName = output, options = BuildOptions.StrictMode,
+                });
+            }
+            finally
+            {
+                for (int i = 0; i < previous.Length; i++)
+                {
+                    if (QualitySettings.GetRenderPipelineAssetAt(i) != pipeline) continue;
+                    QualitySettings.SetQualityLevel(i, false);
+                    QualitySettings.renderPipeline = previous[i];
+                }
+                QualitySettings.SetQualityLevel(selected, false);
+                if (GraphicsSettings.defaultRenderPipeline == pipeline) GraphicsSettings.defaultRenderPipeline = previousDefault;
+            }
+        }
+
         static void Build(BuildTarget target, string output)
         {
             if (EditorUserBuildSettings.activeBuildTarget != target)
@@ -580,7 +619,7 @@ namespace SpaceDragon.Playground.Editor
             string folder = target == BuildTarget.WebGL ? output : Path.GetDirectoryName(output);
             Directory.CreateDirectory(folder);
             // Only this scene is passed; the shared build settings list is left as it was.
-            var report = BuildPipeline.BuildPlayer(new BuildPlayerOptions { scenes = new[] { ScenePath }, target = target, locationPathName = output, options = BuildOptions.StrictMode });
+            var report = BuildWithPlaygroundPipeline(ScenePath, target, output);
             if (report.summary.result != BuildResult.Succeeded)
                 throw new BuildFailedException("Luke's Playground " + target + " build failed: " + report.summary.result);
             File.WriteAllText(folder + "/build-receipt.json", JsonUtility.ToJson(new BuildEvidence

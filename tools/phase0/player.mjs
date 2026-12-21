@@ -1,6 +1,8 @@
 // Native, opt-in Phase 0 runs. One process, one isolated evidence folder.
 // Run from a Windows checkout after run-windows.ps1. Never measure a film.
-import { execFileSync, spawnSync } from 'node:child_process';
+import { execFile, execFileSync, spawn } from 'node:child_process';
+import { once } from 'node:events';
+import { promisify } from 'node:util';
 import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, statSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
@@ -102,7 +104,20 @@ function encode(folder, run, rows, id) {
   }
 }
 
-function play(id, mode) {
+async function resources(pid, folder) {
+  try {
+    const {stdout} = await promisify(execFile)('powershell.exe', ['-NoProfile','-ExecutionPolicy','Bypass',
+      '-File',join(import.meta.dirname,'resources.ps1'),'-PlayerId',String(pid)], {windowsHide:true});
+    const metrics = JSON.parse(stdout);
+    save(join(folder,'resources.json'),metrics);
+    return metrics;
+  } catch (error) {
+    console.warn('Optional Windows process counters unavailable:',error.message);
+    return {};
+  }
+}
+
+async function play(id, mode) {
   assert(process.platform==='win32' && Object.hasOwn(drivers,id),'Use a Windows scene ID. OrbitLab runs with LaunchLab.');
   assert(['time','film','reload'].includes(mode));
   assert(mode!=='reload' || id==='FirstContact');
@@ -129,16 +144,19 @@ function play(id, mode) {
   if (mode==='film') args.push('-phase0Film');
   if (mode==='reload') args.push('-phase0Reload');
   console.log('Starting',id,mode,folder);
-  const result = spawnSync(player,args,{env:{...process.env,SD_PHASE0_OUTPUT:folder},cwd:dirname(player),
+  const child = spawn(player,args,{env:{...process.env,SD_PHASE0_OUTPUT:folder},cwd:dirname(player),
     timeout:mode==='film'?1800000:900000,stdio:'ignore'});
-  if (result.error) throw result.error;
-  assert.equal(result.status,0,'Player failed. Check '+folder);
+  const metrics = mode==='time' && child.pid ? resources(child.pid,folder) : {};
+  const [status] = await once(child,'close');
+  const counters = await metrics;
+  assert.equal(status,0,'Player failed. Check '+folder);
   const run = load(join(folder,'run.json'));
   assert(run.complete && run.guid && run.recording===(mode==='film'));
   const info = load(receipt);
   if (info.buildGuid) assert.equal(info.buildGuid.replaceAll('-','').toLowerCase(),run.guid.replaceAll('-','').toLowerCase());
   const csv = readFileSync(join(folder,'intervals.csv'),'utf8');
   const logs = ['player.log','run.json','intervals.csv'].map(name=>join(folder,name).slice(root.length+1).replaceAll('\\','/'));
+  if (existsSync(join(folder,'resources.json'))) logs.push(logs[0].replace('player.log','resources.json'));
   const errors = readFileSync(join(folder,'player.log'),'utf8').match(/^(?:.*?Exception:|Shader error in).*$/gm) ?? [];
   let failed = errors.length>0;
   for (const scene of id==='LaunchLab'?[id,'OrbitLab']:[id]) {
@@ -154,7 +172,8 @@ function play(id, mode) {
       assert(!run.recording && !run.fixedStep);
       const {backend,quality,resolution,loadMs,guid,gpu,cpuSeconds,memoryMiB} = run;
       const data = {scene,revision,buildId:build.buildId,guid,source:'Unity',backend,quality,resolution,gpu,
-        cpuSeconds,memoryMiB,loadMs:scene==='OrbitLab'?null:loadMs,recording:false,fixedStep:false,
+        cpuSeconds:cpuSeconds || null,memoryMiB:counters.memoryMiB ?? (memoryMiB || null),
+        gpu3DPercent:counters.gpu3DPercent ?? null,loadMs:scene==='OrbitLab'?null:loadMs,recording:false,fixedStep:false,
         ...intervals(scene,csv),checks,issues,logs};
       const path = join(root,'Performance',scene+'.json');
       save(path,data);
@@ -163,11 +182,11 @@ function play(id, mode) {
       console.log(scene,{fps,median,p95,p99,count,seconds});
     } else if (mode==='reload') {
       row.checks = checks.map(c=>({...c,name:'Reload · '+c.name}));
-      row.logs = logs;
+      row.logs = [...(row.logs ?? []),...logs];
     }
   }
   save(summary,report);
   assert(!failed,'Review driver failure. See '+folder);
   if (mode==='film') encode(folder,run,csv.trim().split(/\r?\n/),id);
 }
-if (import.meta.main) play(process.argv[2],process.argv[3]);
+if (import.meta.main) await play(process.argv[2],process.argv[3]);

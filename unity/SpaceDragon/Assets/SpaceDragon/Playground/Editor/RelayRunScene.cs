@@ -447,7 +447,7 @@ namespace SpaceDragon.Playground.Editor
             if (!GenerateRelay()) return;
             string folder = target == BuildTarget.WebGL ? output : Path.GetDirectoryName(output);
             Directory.CreateDirectory(folder);
-            var report = BuildPipeline.BuildPlayer(new BuildPlayerOptions { scenes = new[] { RelayScenePath }, target = target, locationPathName = output, options = BuildOptions.StrictMode });
+            var report = BuildWithPlaygroundPipeline(RelayScenePath, target, output);
             if (report.summary.result != BuildResult.Succeeded) throw new BuildFailedException("Relay Run " + target + ": " + report.summary.result);
             File.WriteAllText(folder + "/build-receipt.json", JsonUtility.ToJson(new BuildEvidence
             {
