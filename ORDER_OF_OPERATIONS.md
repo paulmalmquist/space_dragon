@@ -1,8 +1,8 @@
 # Space Dragon · Order of operations
 
-**Working plan · Updated December 19, 2026** · [Current milestone](docs/plans/CURRENT_MILESTONE.md) · [What works today](docs/project/STATUS.md) · [Idea inbox](ideas/INBOX.md)
+**Working plan · Updated December 21, 2026** · [Current milestone](docs/plans/CURRENT_MILESTONE.md) · [What works today](docs/project/STATUS.md) · [Idea inbox](ideas/INBOX.md)
 
-**The next milestone is a child coming back tomorrow.** They press Continue, see yesterday’s part on the unfinished dragon, hear a little more of the SOS and know where to go next.
+**[Phase 0 preflight](docs/reports/2026-12-21-phase-0/README.md) comes first.** Confirm no other writer is active before merging. The longer-term milestone is a child coming back tomorrow. They press Continue, see yesterday’s part on the unfinished dragon, hear a little more of the SOS and know where to go next.
 
 ## Start here
 
@@ -174,6 +174,7 @@ Paul can send a sentence, a scene, a correction, a reference or a playtest obser
 
 | Date | Source | Change | Next review |
 | --- | --- | --- | --- |
+| 2026-12-21 | [SD-148 follow-up](ideas/INBOX.md#phase-0-execution) | Kept the first play session ahead of any new features. Tested the pinned inputs in isolation. | [Integration, Lenovo checks and owner play](docs/reports/2026-12-21-phase-0/README.md) |
 | 2026-12-18 | [SD-001 follow-up](ideas/INBOX.md#december-18-2026--living-production-order-sd-001) | Established the 16 priorities, the return-home milestone and a proposed mission board. | Incorporate the next story idea or the first native playtest findings. |
 | 2026-12-18 | [SD-020 and SD-024](ideas/INBOX.md#home-and-neighborhood-asset-reviews-december-18-2026) | Added the asset checklist under environment. Priority order unchanged. | Compare H01–H06 against the home walkthrough. |
 | 2026-12-18 | [SD-001 planning question](ideas/INBOX.md#work-while-the-story-is-being-written) | Identified three efforts that can run alongside writing. The 16 priorities and story order stay in place. | Review the three house views, the movement pass and the interrupted return trip. |

@@ -137,6 +137,21 @@ Source: owner, Space Dragon chat, 1:49 p.m. and 1:51 p.m.
 
 Routed into the order of operations, status, milestone and roadmap. Next: Astra starts Phase 0.
 
+### Phase 0 execution
+
+December 21, 2026 · Owner follow-up to SD-148
+
+> You're picking up Space Dragon (github.com/paulmalmquist/space_dragon) to build the game from the new story.
+>
+> Pull main and read AGENTS.md, then docs/plans/STORY_TO_BUILD_HANDOFF.md. Do it in order, starting with Phase 0:
+> 1. Merge codex/first-contact-journey and codex/relay-run into one tree.
+> 2. Run every Unity scene on this machine with Unity 6000.6.7f1. Only one Editor at a time.
+> 3. Write a receipt for each scene, with test counts and frame times.
+>
+> Stop at each "owner gate" in the plan and report to me before building on top of anything nobody has played. Use the defaults in the plan's decision table until I answer. Never add a fail state, and never put family likeness, photos or voices into the game. Keep reports short: what changed, what actually passed, one capture worth seeing, and the next decision.
+
+**SD-148 · CONFIRMED · in-progress.** [Phase 0 receipts](../docs/reports/2026-12-21-phase-0/README.md) separate simulation from player evidence. This instruction supersedes earlier permissions about family representation in the game. Keep all seven handoff defaults. Wait for the Lenovo runs and Paul’s play notes before building on these scenes.
+
 ### November 26, 2026 — Dad's blade and the Dojo (SD-149)
 
 Source: owner, Space Dragon chat, November 26. The brief was kept in the claude.ai Project and wasn't filed here until December 21.

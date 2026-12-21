@@ -1,5 +1,7 @@
 # What comes next
 
+**[Phase 0 preflight](../reports/2026-12-21-phase-0/README.md) · December 21.** Keep both source branches intact. The next steps are writer confirmation, two history-preserving merges and the eight Unity scene checks on the Lenovo. Paul and the kids then play the journey, Arena with Dad and Dogfight.
+
 **SD-148 · December 21, 2026.** The [story-to-build handoff](../plans/STORY_TO_BUILD_HANDOFF.md) is the ordered path now. Phase 0 runs the existing labs below on the pinned Editor and folds in the Codex branches' journey work. Later phases build the campaign spine, the family kit, the Act I mission template, the dragon, the off-Earth foundation and the Market Moon slice, each with its own test lab.
 
 **Dogfight — next for SD-095, in order.** The first three need the Lenovo; the fourth needs the owner.
