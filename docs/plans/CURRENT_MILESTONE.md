@@ -1,6 +1,6 @@
 # Current milestone
 
-**SD-148 — December 21:** the owner asked for the game to be built from the new story. The [story-to-build handoff](STORY_TO_BUILD_HANDOFF.md) is the plan. Its **Phase 0** is the current milestone: merge `codex/first-contact-journey` and `codex/relay-run`, run every Unity entry on the pinned Editor with receipts, and get Paul's first play notes. That phase also satisfies the open exit criteria for SD-088, SD-093, SD-094 and SD-095 below. The [Phase 0 receipts](../reports/2026-12-21-phase-0/README.md) record the engine-free checks. Unity execution, frame times and human review remain open.
+**SD-148 · Phase 0 · December 21.** The [handoff](STORY_TO_BUILD_HANDOFF.md) remains active. Both merges are complete on `integrate/story-to-build`. The [eight receipts](../reports/2026-12-21-phase-0/README.md) cover engine-free checks. Run Unity 6000.6.7f1 on the Lenovo, one Editor at a time. Record test counts, frame times and one capture before Paul and the kids play the journey, Arena with Dad and Dogfight. SD-088, SD-093, SD-094 and SD-095 remain open.
 
 ## Earlier milestones and review routes
 

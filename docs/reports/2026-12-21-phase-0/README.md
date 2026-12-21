@@ -17,18 +17,19 @@ December 21, 2026 · [SD-148 handoff](../../plans/STORY_TO_BUILD_HANDOFF.md) · 
 | Shared traversal rules | 12 | — | — | — |
 | **Distinct tests** | **445** | **0** | **0** | **N/A** |
 
-Zero means no execution. Each receipt inherits the environment, source identity and review limits on this page. The 36 traversal tests include 12 shared tests. OrbitLab loads additively and has no independent test suite. First Contact’s house, launch night and Space Blocks are routes in one scene. The 17 Town Drive views are one rehearsal.
+Zero in the Unity and frame columns means no execution. Each receipt inherits the environment, source identity and review limits on this page. The 36 traversal tests include 12 shared tests. OrbitLab loads additively and has no independent test suite. First Contact’s house, launch night and Space Blocks are routes in one scene. The 17 Town Drive views are one rehearsal.
 
 ## Source and scope
 
-- Base `main@44b31e6`, then `codex/first-contact-journey@cf24d5b`, then `codex/relay-run@4062f16`. Target branch `integrate/story-to-build`. The tested Git subtree for `unity/` is `9522ee4980d9101ce918d40d0808014f6d1c9c15`. Compare with `git rev-parse HEAD:unity`.
+- Paul confirmed both branches were idle. Starting at `main@44b31e6` and preflight `663aa36`, the [journey merge](https://github.com/paulmalmquist/space_dragon/commit/d9cbe50074e92ddbc840f7d690c8a0aea4af65ea) retains `cf24d5b` as its second parent. The [Relay Run merge](https://github.com/paulmalmquist/space_dragon/commit/80ccdcc8797262f79535a6c65a435e78c5ef8583) retains `4062f16` as its second parent. Both are on `integrate/story-to-build`. Main and the two source branches were left unchanged.
+- Tested merge `80ccdcc8797262f79535a6c65a435e78c5ef8583`, tree `32eecf925c17dce561278147b7744515ba28ca5b`. Its `unity/` subtree is `9522ee4980d9101ce918d40d0808014f6d1c9c15`. Compare with `git rev-parse HEAD:unity`. The follow-up adds a CI step for LaunchSession and updates the record without changing game sources.
 - All 49 story files match main. The engineering directory matches the journey branch. All 81 earlier report files and all 149 ledger IDs are retained. The Playground data was regenerated from both inputs, retaining the desk height and stride change. The editor generator keeps both the First Contact stand-in and the Relay district.
 - Integration changes outside Unity cover navigation, offline link removal, review inventory, tracking documents and a standalone test project for the existing LaunchSession rules. No new gameplay, failure condition or family media. The December 21 instruction bars family likeness, photos and voices from the game regardless of older permissions. The separate reference inventory check does not inspect a player.
 - The Passenger remains the first story mission. The garden center stays an extra place with its piece unassigned. No new campaign layer, Dojo, vault or presentation work.
 
 ## Checks performed
 
-From the repository root with .NET SDK 8.0.428, Node 24.24.0 and Python 3.12.16, run each listed project with `dotnet test <project> -c Release --nologo`. Counts come from test results, not static attributes.
+From the repository root with .NET SDK 8.0.428, Node 24.24.0 and Python 3.12.16, run each listed project with `dotnet test <project> -c Release --nologo`. Counts come from the .NET test results.
 
 | Project under tools/unity | Passed | Failed | Skipped |
 | --- | ---: | ---: | ---: |
@@ -46,7 +47,7 @@ From the repository root with .NET SDK 8.0.428, Node 24.24.0 and Python 3.12.16,
 | `npm ci --ignore-scripts`, `npm run typecheck`, `npm run test:unit` | PASS · 436 tests after restoring LFS data and correcting the new missing-file fixture |
 | `python3 tools/check_foundation.py`, `python3 -m unittest discover -s tests -p 'test_*.py' -v`, `python3 tools/verify_family_references.py` | PASS · structure, 51 tests and 18 reference inventory entries |
 
-The first Node run had ten failures from Git LFS pointers and one incorrect test expectation for an already modified offline file. The rerun used all 239 LFS paths verified against their expected sizes and SHA-256 digests. No thresholds were lowered. No Editor, player, browser play, Blender, physical input, audio, packaging or device performance was verified.
+The earlier dry run had ten Node failures from Git LFS pointers and one incorrect test expectation for an already modified offline file. The merged checkout passed all 436 Node tests after verifying the sizes and SHA-256 digests of all 239 LFS paths. No thresholds were lowered. No Editor, player, browser play, Blender, physical input, audio, packaging or device performance was verified.
 
 ## Next run on the Lenovo
 
@@ -55,4 +56,4 @@ The first Node run had ten failures from Git LFS pointers and one incorrect test
 3. First capture to bring back is the continuous Town Drive turn off Jog Road, parking and aisle recovery in `03-Home-Depot.mp4`. There is no capture from this run.
 4. **Owner gate remains open.** Paul and the kids play the journey, the Arena with Dad, and Dogfight. Record what they try first, where they stop or ask for help, and what they choose to repeat. Keep media private. No observations have been supplied.
 
-**IMPLEMENTED** in the candidate tree. **VERIFIED** only for the checks listed above. **REVIEWED** — no human play. **APPROVED FOR RELEASE** — no. Keep the source branches intact for rollback. No deployment.
+**IMPLEMENTED** on the integration branch. **VERIFIED** only for the checks listed above. **REVIEWED** — no human play. **APPROVED FOR RELEASE** — no. Keep the source branches intact for rollback. No deployment.

@@ -135,7 +135,7 @@ Source: owner, Space Dragon chat, 1:49 p.m. and 1:51 p.m.
 - a build order in ten phases (0 to 9), starting with merging the Codex branches and running every Unity scene;
 - a test environment per signature system: Dad's Dojo, Luke's Arena stealth yard and vault, the Family Training Grounds, the Gold Arena, the Quiet Room, the Dragon Hangar, the Galley, the Learning Stop Bench and the Campaign Harness.
 
-Routed into the order of operations, status, milestone and roadmap. Next: Astra starts Phase 0.
+Routed into the order of operations, status, milestone and roadmap. See the Phase 0 follow-up below.
 
 ### Phase 0 execution
 
@@ -151,6 +151,12 @@ December 21, 2026 · Owner follow-up to SD-148
 > Stop at each "owner gate" in the plan and report to me before building on top of anything nobody has played. Use the defaults in the plan's decision table until I answer. Never add a fail state, and never put family likeness, photos or voices into the game. Keep reports short: what changed, what actually passed, one capture worth seeing, and the next decision.
 
 **SD-148 · CONFIRMED · in-progress.** [Phase 0 receipts](../docs/reports/2026-12-21-phase-0/README.md) separate simulation from player evidence. This instruction supersedes earlier permissions about family representation in the game. Keep all seven handoff defaults. Wait for the Lenovo runs and Paul’s play notes before building on these scenes.
+
+December 21, 2026 · Owner confirmation about the two source branches
+
+> They have been idle
+
+**SD-148 · Writer check complete.** Both branch tips matched the handoff. Merged the journey first and Relay Run second on `integrate/story-to-build`. The Windows run and owner play gate remain open.
 
 ### November 26, 2026 — Dad's blade and the Dojo (SD-149)
 

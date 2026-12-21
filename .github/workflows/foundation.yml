@@ -44,6 +44,8 @@ jobs:
         run: dotnet --version
       - name: Walk from home and recover the garden piece in the Unity C# simulation
         run: dotnet test tools/unity/town-journey-tests/TownJourneyTests.csproj --configuration Release --nologo
+      - name: Check the launch and orbit handoff state outside Unity
+        run: dotnet test tools/unity/launch-statetest/LaunchStateTests.csproj --configuration Release --nologo
       - name: Run the Dogfight state rules outside Unity
         run: dotnet test tools/unity/dogfight-statetest/DogfightStateTests.csproj --nologo
       - name: Compile the Dogfight runtime and tests against reference assemblies
