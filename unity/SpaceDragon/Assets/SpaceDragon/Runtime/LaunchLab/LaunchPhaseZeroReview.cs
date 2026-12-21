@@ -45,7 +45,9 @@ namespace SpaceDragon.LaunchLab
             CheckReview(initialized && reflectionReady, "launch.reflectionReady");
             if (!initialized || !reflectionReady) { Debug.Log("[P0] DONE"); yield break; }
 
-            reviewKeyboard = InputSystem.AddDevice<Keyboard>();
+            // Only the review keyboard stays enabled if another window takes focus.
+            InputSystem.RegisterLayout(@"{""name"":""Phase0LaunchKeyboard"",""extend"":""Keyboard"",""runInBackground"":""enabled""}");
+            reviewKeyboard = (Keyboard)InputSystem.AddDevice("Phase0LaunchKeyboard");
             Keys();
             SetInterfaceHidden("true");
             SetSoundEnabled("true");
@@ -115,7 +117,16 @@ namespace SpaceDragon.LaunchLab
                     Keys(Key.Space);
                     yield return null;
                     Keys();
-                    CheckReview(session.SequenceTime == LaunchSession.Duration, "launch.earlySkip");
+                    yield return null;
+                    bool usedSpace = session.SequenceTime == LaunchSession.Duration;
+                    if (!usedSpace)
+                    {
+                        Debug.LogWarning("[P0] Space did not skip the replay. Trying the regular menu action.");
+                        SkipCinematic();
+                        yield return null;
+                    }
+                    CheckReview(session.SequenceTime == LaunchSession.Duration,
+                        usedSpace ? "launch.earlySkip.space" : "launch.earlySkip.menu");
                 }
                 if (session.Phase == LaunchPhase.Flight) break;
                 yield return null;

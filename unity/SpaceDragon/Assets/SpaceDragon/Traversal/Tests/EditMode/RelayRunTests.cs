@@ -1,6 +1,10 @@
 using System;
 using System.Collections.Generic;
 using NUnit.Framework;
+#if UNITY_EDITOR
+using SpaceDragon.Playground;
+using UnityEngine;
+#endif
 
 namespace SpaceDragon.Traversal.Tests
 {
@@ -8,6 +12,54 @@ namespace SpaceDragon.Traversal.Tests
     {
         private static PlaygroundSession Create() =>
             new PlaygroundSession(RelayRunData.Create(), collect: RelayRunProgress.Collect);
+
+#if UNITY_EDITOR
+        sealed class PracticeStore : Dictionary<string, string>, IPlaygroundStore
+        {
+            public string Read(string key) => TryGetValue(key, out var text) ? text : "";
+            public void Write(string key, string value) => this[key] = value;
+            public void Flush() { }
+        }
+
+        [Test]
+        public void RelayUnloadKeepsBothSaveSlotsAndBestWhenDistrictIsDestroyedFirst()
+        {
+            const string key = "space-dragon.relay-run.v1";
+            var world = RelayRunData.Create();
+            var original = PlaygroundSession.Encode(new PlaygroundSave
+            {
+                world = world.id, collected = Array.ConvertAll(world.sparks, spot => spot.id)
+            }) + "gates=5\n";
+            var store = new PracticeStore
+            {
+                [key] = original, [PlaygroundGame.SaveKey] = "other practice", [PlaygroundGame.BackupKey] = "other backup"
+            };
+            var host = new GameObject("Relay save test");
+            var district = host.AddComponent<RelayRunDistrict>();
+            var game = host.AddComponent<PlaygroundGame>();
+            try
+            {
+                district.Configure(Array.Empty<Transform>(), null, host.transform, Array.Empty<GameObject>());
+                game.UseRelayDistrict(district);
+                game.UseStore(store);
+                game.SendMessage("Awake");
+                game.SendMessage("LoadSave");
+                Assert.That(district.Best, Is.EqualTo(5));
+                game.Session.Place(1, 0, 0);
+                UnityEngine.Object.DestroyImmediate(district);
+                game.SendMessage("SaveNow");
+                var saved = PlaygroundSession.Decode(store[key], out var status);
+                Assert.That(status, Is.EqualTo(PlaygroundSaveStatus.Restored));
+                Assert.That(saved.x, Is.EqualTo(1));
+                Assert.That(saved.collected.Length, Is.EqualTo(4));
+                Assert.That(store[key], Does.Contain("\ngates=5\n"));
+                Assert.That(store[key + ".backup"], Is.EqualTo(original));
+                Assert.That(store[PlaygroundGame.SaveKey], Is.EqualTo("other practice"));
+                Assert.That(store[PlaygroundGame.BackupKey], Is.EqualTo("other backup"));
+            }
+            finally { UnityEngine.Object.DestroyImmediate(host); }
+        }
+#endif
 
         [Test]
         public void AStreetSignalCanBeCaughtDuringASwingOnlyOnce()

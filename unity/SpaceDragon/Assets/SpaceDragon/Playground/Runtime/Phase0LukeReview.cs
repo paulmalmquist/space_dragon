@@ -432,9 +432,14 @@ namespace SpaceDragon.Playground
                 Segment("transition");
                 for (double end = time + 1.5; time < end;) yield return default;
             }
-            var save = PlaygroundSession.Decode(Read("space-dragon.relay-run.v1"), out var status);
+            string text = Read("space-dragon.relay-run.v1");
+            var save = PlaygroundSession.Decode(text, out var status);
+            bool best = Array.IndexOf(text.Split('\n'), "gates=" + RelayRunData.Gates.Length) >= 0;
+            bool playground = saves.ContainsKey(PlaygroundGame.SaveKey) || saves.ContainsKey(PlaygroundGame.BackupKey);
+            bool arenaTouched = saves.ContainsKey(ArenaGame.SaveKey) || saves.ContainsKey(ArenaGame.BackupKey);
             Check(status == PlaygroundSaveStatus.Restored && save.world == game.World.id && save.collected.Length == 4
-                && Read(PlaygroundGame.SaveKey) == "" && Read(ArenaGame.SaveKey) == "", "separate relay practice save");
+                && best && !playground && !arenaTouched,
+                $"separate relay practice save status={status} world={save?.world} signals={save?.collected.Length} bestSaved={best} playgroundTouched={playground} arenaTouched={arenaTouched}");
         }
     }
 }

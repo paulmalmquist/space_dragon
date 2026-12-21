@@ -58,7 +58,9 @@ namespace SpaceDragon.Playground
         [SerializeField] private AudioSource voice;
 
         [SerializeField] private RelayRunDistrict district;
-        private bool IsRelay => district != null;
+        // The district can be destroyed before this component saves during scene unload.
+        private bool IsRelay { get; set; }
+        private int savedRelayBest = -1;
         private bool routeAssist = true;
         private string ActiveSaveKey => IsRelay ? "space-dragon.relay-run.v1" : SaveKey;
         private string ActiveBackupKey => IsRelay ? "space-dragon.relay-run.v1.backup" : BackupKey;
@@ -108,6 +110,7 @@ namespace SpaceDragon.Playground
                 QualitySettings.renderPipeline = pipeline;
                 ownsPipeline = true;
             }
+            IsRelay = district != null;
             world = IsRelay ? RelayRunData.Create() : LukePlaygroundData.Create();
             session = IsRelay ? new PlaygroundSession(world, collect: RelayRunProgress.Collect) : new PlaygroundSession(world);
             cameraPitch = StartPitch;
@@ -169,6 +172,7 @@ namespace SpaceDragon.Playground
                 foreach (string line in primary.Split('\n'))
                     if (line.StartsWith("gates=") && int.TryParse(line.Substring(6), out int value) && value >= 0 && value <= RelayRunData.Gates.Length)
                         best = value;
+                savedRelayBest = best;
                 district.Restore(best);
             }
             lastGood = session.Snapshot();
@@ -180,7 +184,8 @@ namespace SpaceDragon.Playground
             var save = session.Snapshot(lastGood);
             lastGood = save;
             string text = PlaygroundSession.Encode(save);
-            if (IsRelay && district.Best >= 0) text += "gates=" + district.Best + "\n";
+            if (IsRelay && district != null) savedRelayBest = district.Best;
+            if (IsRelay && savedRelayBest >= 0) text += "gates=" + savedRelayBest + "\n";
             string current = store.Read(ActiveSaveKey);
             if (current == text) return;
             PlaygroundSession.Decode(current, out var status);

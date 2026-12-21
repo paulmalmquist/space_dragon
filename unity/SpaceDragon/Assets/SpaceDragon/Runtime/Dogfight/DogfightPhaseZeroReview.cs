@@ -22,8 +22,10 @@ namespace SpaceDragon.Dogfight
 
         IEnumerator FlyPhaseZero()
         {
-            var keyboard = InputSystem.AddDevice<Keyboard>();
-            var mouse = InputSystem.AddDevice<Mouse>();
+            InputSystem.RegisterLayout(@"{""name"":""Phase0FlightKeyboard"",""extend"":""Keyboard"",""runInBackground"":""enabled""}");
+            InputSystem.RegisterLayout(@"{""name"":""Phase0FlightMouse"",""extend"":""Mouse"",""runInBackground"":""enabled""}");
+            var keyboard = (Keyboard)InputSystem.AddDevice("Phase0FlightKeyboard");
+            var mouse = (Mouse)InputSystem.AddDevice("Phase0FlightMouse");
             var keys = new List<Key>(8);
             SetSoundEnabled("true");
             yield return null;
