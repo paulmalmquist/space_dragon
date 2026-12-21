@@ -32,7 +32,7 @@ namespace SpaceDragon.FirstContact.Tests
                 Assert.That(walk.Current, Is.SameAs(level));
                 foreach (var part in level.parts)
                 {
-                    Assert.That(part.kind, Is.AnyOf("box", "ball", "cylinder"));
+                    Assert.That(part.kind, Is.EqualTo("box").Or.EqualTo("ball").Or.EqualTo("cylinder"));
                     Assert.That(part.color, Does.StartWith("#"));
                     Assert.That(Math.Min(part.w, Math.Min(part.h, part.l)), Is.GreaterThan(0));
                 }

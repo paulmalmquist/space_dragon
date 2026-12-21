@@ -1,6 +1,11 @@
 # Windows PowerShell 5.1. Run from the integration checkout, outside the Editor.
 [CmdletBinding()]
-param([string]$EditorPath, [string]$FFmpegPath)
+param(
+    [string]$EditorPath,
+    [string]$FFmpegPath,
+    [string[]]$Scenes,
+    [switch]$UseRecordLauncher
+)
 $ErrorActionPreference = 'Stop'
 if ([Environment]::OSVersion.Platform -ne [PlatformID]::Win32NT) { throw 'This runner needs Windows and the pinned Unity Editor.' }
 
@@ -14,38 +19,97 @@ $logs = Join-Path $review "Logs/$runId"
 $xmlDir = Join-Path $review "TestResults/$runId"
 $receipts = Join-Path $review "BuildReceipts/$runId"
 $summary = Join-Path $review 'BuildReceipts/windows.json'
+$ids = @('FirstContact','TownDrive','LukePlayground','LukeArena','RelayRun','Dogfight','LaunchLab','OrbitLab')
+# Windows PowerShell -File passes a comma-separated list as a single string.
+$selected = if ($Scenes) { @($Scenes -split ',' | ForEach-Object { $_.Trim() }) } else { $ids }
+foreach ($id in $selected) {
+    if ($id -notin $ids) { throw "Unknown scene '$id'. Choose from $($ids -join ', ')." }
+}
+if ('LaunchLab' -in $selected -or 'OrbitLab' -in $selected) { $selected = @($selected) + @('LaunchLab','OrbitLab') }
+$selected = @($ids | Where-Object { $_ -in $selected })
+if ($UseRecordLauncher -and 'TownDrive' -notin $selected) { throw '-UseRecordLauncher needs TownDrive.' }
 $gate = [Threading.Mutex]::new($false, 'Local\SpaceDragonPhase0')
 $locked = $false
 
 function New-Entry($id, $target = 'StandaloneWindows64') {
-    [ordered]@{id=$id; target=$target; build='NOT TESTED'; passed=$null; total=$null
-        receipt=$null; buildId=$null; error=$null}
+    [ordered]@{id=$id; target=$target; runId=$runId; build='NOT TESTED'; passed=$null; total=$null
+        receipt=$null; buildId=$null; error=$null; logs=@()}
 }
 $entries = [ordered]@{}
-foreach ($id in 'FirstContact','TownDrive','LukePlayground','LukeArena','RelayRun','Dogfight','LaunchLab','OrbitLab') {
+foreach ($id in $ids) {
     $entries[$id] = New-Entry $id
 }
 $entries.Dogfight.web = New-Entry 'Dogfight' 'WebGL'
 $report = [ordered]@{schema=1; revision=$null; runId=$runId; hardware=$null; editor=$pin
-    preflight='NOT TESTED'; scenes=@($entries.Values)}
+    preflight='NOT TESTED'; selected=$selected; scenes=@($entries.Values)}
 
-function Save-Summary {
+function Save-Summary([switch]$ArchiveOnly) {
+    $report.scenes = @($entries.Values)
     $json = ConvertTo-Json -InputObject $report -Depth 8
     [IO.File]::WriteAllText((Join-Path $receipts 'summary.json'), $json)
-    [IO.File]::WriteAllText($summary, $json)
+    if (!$ArchiveOnly) { [IO.File]::WriteAllText($summary, $json) }
+}
+function Restore-Unselected {
+    if (!(Test-Path -LiteralPath $summary -PathType Leaf)) { return }
+    Copy-Item -LiteralPath $summary -Destination (Join-Path $receipts 'previous-windows.json')
+    $last = Get-Content -LiteralPath $summary -Raw -Encoding UTF8 | ConvertFrom-Json
+    if ($last.schema -ne 1 -or $last.preflight -ne 'PASS' -or $last.revision -ne $report.revision -or
+        $last.editor -ne $pin -or !$last.scenes) { return }
+    $report.previousRunId = $last.runId
+    foreach ($old in $last.scenes) {
+        if ($old.id -notin $ids -or $old.id -in $selected -or $old.target -ne 'StandaloneWindows64') { continue }
+        # Preserve the original receipt paths and hashes. The dashboard independently
+        # revalidates the receipt bytes, target and output before accepting a build.
+        if (!$old.runId) { Add-Member -InputObject $old -NotePropertyName runId -NotePropertyValue $last.runId }
+        $entries[$old.id] = $old
+        if ($old.id -eq 'TownDrive' -and $last.townRehearsal) { $report.townRehearsal = $last.townRehearsal }
+        if ($old.id -eq 'TownDrive' -and $last.townLauncher) { $report.townLauncher = $last.townLauncher }
+    }
 }
 function Assert-Idle {
-    $busy = Get-Process -Name Unity,SpaceDragon,TownDrive,LukePlayground,LukeArena,RelayRun,SpaceDragonDogfight,SpaceDragonLaunch -ErrorAction SilentlyContinue
+    # The Windows Store CLI and persistent licensing helpers also run as unity.exe.
+    # Exempt only that known CLI binary. Unknown paths and all Editors remain busy.
+    $busy = Get-Process -Name Unity,SpaceDragon,TownDrive,LukePlayground,LukeArena,RelayRun,SpaceDragonDogfight,SpaceDragonLaunch -ErrorAction SilentlyContinue |
+        Where-Object { $_.Name -ne 'Unity' -or $_.Path -notmatch '\\WindowsApps\\UnityTechnologies\.UnityCLI_[^\\]+\\app\\unity\.exe$' }
     if ($busy) { throw 'Close the active Unity Editor or Space Dragon player. No process was stopped.' }
+}
+function Test-UnityOutput([string]$line) {
+    # Never accept staged files, deletions, renames, source code or package edits.
+    if ($line.Length -lt 4 -or $line.Substring(0,2) -notin @(' M','??')) { return $false }
+    $path = $line.Substring(3).Trim('"')
+    $generated = '^unity/SpaceDragon/Assets/SpaceDragon/(?:(?:Dogfight|LaunchLab|Playground|TownDrive)/)?Generated'
+    if ($path -match ($generated + '/.+\.(?:unity|asset|mat|anim|playable|prefab|controller|cubemap|lighting)(?:\.meta)?$') -or
+        $path -match ($generated + '(?:/[\w -]+)*\.meta$')) { return $true }
+    if ($line.StartsWith(' M')) {
+        # SaveAndReimport expands tracked two-line metadata stubs on first use.
+        # Only accept a known importer appended to the original, unchanged GUID.
+        if ($path -match '^unity/SpaceDragon/Assets/SpaceDragon/(?:(?:Dogfight|LaunchLab|Playground|TownDrive)/)?Imported/.+\.(?:png|jpg|gltf|glb|wav)\.meta$') {
+            $stub = @(git show "HEAD:$path")
+            if ($LASTEXITCODE -ne 0 -or $stub.Count -ne 2 -or $stub[0] -cne 'fileFormatVersion: 2' -or
+                $stub[1] -cnotmatch '^guid: [a-f0-9]{32}$') { return $false }
+            $meta = @(Get-Content -LiteralPath $path -Encoding UTF8 -TotalCount 3)
+            return $meta.Count -eq 3 -and $stub[0] -ceq $meta[0] -and $stub[1] -ceq $meta[1] -and
+                $meta[2] -cmatch '^(TextureImporter|ScriptedImporter|AudioImporter):$'
+        }
+        return $path -match '^unity/SpaceDragon/ProjectSettings/(?:EditorBuildSettings|GraphicsSettings|ProjectSettings|QualitySettings|TagManager)\.asset$' -or
+            $path -match '^unity/SpaceDragon/Assets/(?:UniversalRenderPipelineGlobalSettings|DefaultVolumeProfile)\.asset$'
+    }
+    return $false
+}
+function Assert-SourceClean {
+    $changes = @(git -c core.quotepath=false status --porcelain=v1 --untracked-files=all -- unity/SpaceDragon tools/unity tools/phase0 'Record Space Dragon.cmd' 'Start Space Dragon.cmd')
+    if ($LASTEXITCODE -ne 0) { throw 'Cannot check Unity source status.' }
+    $authored = @($changes | Where-Object { !(Test-UnityOutput $_) })
+    if ($authored.Count) { throw "Uncommitted source changes. Preserve them before running: $($authored -join ', ')" }
+    if ($changes.Count) { $changes | Out-File -LiteralPath "$logs/generated-changes.log" -Encoding utf8 -Append }
 }
 function Test-Prerequisites {
     Assert-Idle
     $report.revision = (git rev-parse HEAD)
     if ($LASTEXITCODE -ne 0 -or $report.revision -notmatch '^[a-f0-9]{40}$') { throw 'Cannot identify Git revision.' }
     if ((git branch --show-current) -ne 'integrate/story-to-build') { throw 'Use the integrate/story-to-build branch.' }
-    # These generators can rewrite tracked Unity assets. Never discard local edits.
-    $changes = git status --porcelain --untracked-files=all -- unity/SpaceDragon tools/unity
-    if ($LASTEXITCODE -ne 0 -or $changes) { throw 'Preserve local changes first or use a clean integration worktree.' }
+    Restore-Unselected
+    Assert-SourceClean
 
     $gpu = @(Get-CimInstance Win32_VideoController)
     $screen = $gpu | Where-Object { $_.CurrentHorizontalResolution } | Select-Object -First 1
@@ -124,8 +188,10 @@ function Import-Cases($row, $directory, $pattern, $since, $filter = '*') {
     $files = @(Get-ChildItem "$art/$directory" -File -Filter $pattern -ErrorAction SilentlyContinue |
         Where-Object { $_.LastWriteTimeUtc -ge $since })
     if ($files.Count -ne 1) { throw "Expected one fresh $pattern file." }
-    $path = Join-Path $xmlDir "$($row.id)-$directory.xml"
+    $name = "$($row.id)-$($row.target)-$directory.xml"
+    $path = Join-Path $xmlDir $name
     Copy-Item -LiteralPath $files[0].FullName -Destination $path
+    $row.logs += "TestResults/$runId/$name"
     [xml]$xml = Get-Content -Raw -Encoding UTF8 -LiteralPath $path
     $cases = @($xml.SelectNodes('//test-case') | Where-Object { $_.fullname -like $filter })
     if (!$cases.Count) { throw "No cases found for $filter" }
@@ -157,11 +223,35 @@ function Save-Build($row, $output, $since) {
     $row.buildId = (Get-FileHash $receipt -Algorithm SHA256).Hash.ToLowerInvariant()
     $row.build = 'BUILT'
 }
+
+function Invoke-RecordLauncher($log) {
+    $launcher = Join-Path $root 'Record Space Dragon.cmd'
+    if (!(Test-Path -LiteralPath $launcher -PathType Leaf)) { throw 'Missing Record Space Dragon.cmd.' }
+    $recordArgs = @('-EditorPath', $EditorPath)
+    if ($FFmpegPath) { $recordArgs += @('-FFmpegPath', $FFmpegPath) }
+    $wasUnattended = $env:SD_PHASE0_UNATTENDED
+    $savedPreference = $ErrorActionPreference
+    $code = $null
+    try {
+        $env:SD_PHASE0_UNATTENDED = '1'
+        # -Movie and -Smoke come from Record itself. Give the .cmd error pause
+        # a closed input pipe. PowerShell 5.1 treats native stderr as ErrorRecords.
+        $ErrorActionPreference = 'Continue'
+        '' | & $launcher @recordArgs 2>&1 | Tee-Object -FilePath $log -ErrorAction Stop
+        $code = $LASTEXITCODE
+    } finally {
+        $ErrorActionPreference = $savedPreference
+        $env:SD_PHASE0_UNATTENDED = $wasUnattended
+    }
+    if ($null -eq $code -or $code -ne 0) { throw "Record Space Dragon.cmd failed ($code). See $log" }
+}
+
 function Invoke-Entry($row, $wrapper, $output, $prefix = '', $cases = '*') {
     $stage = 'setup'
     $started = [DateTime]::UtcNow
     $runner = "$root/tools/unity/$wrapper.ps1"
     $log = "$logs/$($row.id)-$($row.target).log"
+    $row.logs += "Logs/$runId/$($row.id)-$($row.target).log"
     $web = $row.target -eq 'WebGL'
     Write-Host "Checking $($row.id) $($row.target)"
     try {
@@ -170,7 +260,13 @@ function Invoke-Entry($row, $wrapper, $output, $prefix = '', $cases = '*') {
             if (!$report.StandaloneWindows64) { throw 'Windows module missing.' }
             Assert-Idle
             try {
-                & $runner -Movie -EditorPath $EditorPath -FFmpegPath $FFmpegPath *>&1 | Tee-Object -FilePath $log
+                if ($UseRecordLauncher) {
+                    $report.townLauncher = 'Record Space Dragon.cmd'
+                    Invoke-RecordLauncher $log
+                } else {
+                    $report.townLauncher = 'run-town-journey.ps1 -Movie'
+                    & $runner -Movie -EditorPath $EditorPath -FFmpegPath $FFmpegPath *>&1 | Tee-Object -FilePath $log
+                }
             } finally {
                 Save-Build $row $output $started
                 Import-Cases $row 'unity-town-drive' 'editmode-results-*.xml' $started
@@ -229,35 +325,47 @@ try {
     foreach ($path in $logs,$xmlDir,$receipts,"$review/Videos","$review/Highlights","$review/Screenshots","$review/Performance") {
         New-Item -ItemType Directory -Path $path -Force | Out-Null
     }
-    Save-Summary
     try {
         Test-Prerequisites
         $report.preflight = 'PASS'
     } catch {
         $report.preflight = 'FAILED'
+        $report.blocker = $_.Exception.Message
         "$_ $($_.ScriptStackTrace)" | Out-File "$logs/preflight.log"
-        Save-Summary
+        # A failed retry must not replace evidence from a successful preflight.
+        Save-Summary -ArchiveOnly:([bool]$report.previousRunId)
+        Write-Warning "Failed preflight archived under $receipts. See $logs/preflight.log"
         throw
     }
     Save-Summary
     $started = [DateTime]::UtcNow
-    Invoke-Entry $entries.FirstContact run Windows/SpaceDragon.exe
-    Invoke-Entry $entries.TownDrive run-town-journey TownDriveWindows/TownDrive.exe
-    Invoke-Entry $entries.LukePlayground run-playground Playground/Windows/LukePlayground.exe '' '*.PlaygroundCoreTests.*'
-    Invoke-Entry $entries.LukeArena run-playground Arena/Windows/LukeArena.exe 'arena-' '*.ArenaCoreTests.*'
-    Invoke-Entry $entries.RelayRun run-playground RelayRun/Windows/RelayRun.exe 'relay-' '*.RelayRunTests.*'
-    foreach ($key in 'ASSET','TEXTURES','MECHANICAL','SKINNING') {
-        $var = 'SPACE_DRAGON_DOGFIGHT_' + $key
-        $previous[$var] = [Environment]::GetEnvironmentVariable($var)
-        [Environment]::SetEnvironmentVariable($var, $null)
+    if ('FirstContact' -in $selected) { Invoke-Entry $entries.FirstContact run Windows/SpaceDragon.exe }
+    if ('TownDrive' -in $selected) { Invoke-Entry $entries.TownDrive run-town-journey TownDriveWindows/TownDrive.exe }
+    if ('LukePlayground' -in $selected) {
+        Invoke-Entry $entries.LukePlayground run-playground Playground/Windows/LukePlayground.exe '' '*.PlaygroundCoreTests.*'
     }
-    $env:SPACE_DRAGON_DOGFIGHT_ASSET = 'oscar-v001'
-    $env:SPACE_DRAGON_DOGFIGHT_TEXTURES = 'bc7'
-    Invoke-Entry $entries.Dogfight run-dogfight DogfightWindows/SpaceDragonDogfight.exe
-    Invoke-Entry $entries.Dogfight.web run-dogfight DogfightWeb
-    Invoke-Entry $entries.LaunchLab run-launch LaunchWindows/SpaceDragonLaunch.exe
-    # One shared player. The additive orbit scene has no separate suite.
-    foreach ($key in 'build','receipt','buildId','error') { $entries.OrbitLab[$key] = $entries.LaunchLab[$key] }
+    if ('LukeArena' -in $selected) {
+        Invoke-Entry $entries.LukeArena run-playground Arena/Windows/LukeArena.exe 'arena-' '*.ArenaCoreTests.*'
+    }
+    if ('RelayRun' -in $selected) {
+        Invoke-Entry $entries.RelayRun run-playground RelayRun/Windows/RelayRun.exe 'relay-' '*.RelayRunTests.*'
+    }
+    if ('Dogfight' -in $selected) {
+        foreach ($key in 'ASSET','TEXTURES','MECHANICAL','SKINNING') {
+            $var = 'SPACE_DRAGON_DOGFIGHT_' + $key
+            $previous[$var] = [Environment]::GetEnvironmentVariable($var)
+            [Environment]::SetEnvironmentVariable($var, $null)
+        }
+        $env:SPACE_DRAGON_DOGFIGHT_ASSET = 'oscar-v001'
+        $env:SPACE_DRAGON_DOGFIGHT_TEXTURES = 'bc7'
+        Invoke-Entry $entries.Dogfight run-dogfight DogfightWindows/SpaceDragonDogfight.exe
+        Invoke-Entry $entries.Dogfight.web run-dogfight DogfightWeb
+    }
+    if ('LaunchLab' -in $selected) {
+        Invoke-Entry $entries.LaunchLab run-launch LaunchWindows/SpaceDragonLaunch.exe
+        # One shared player. The additive orbit scene has no separate suite.
+        foreach ($key in 'build','receipt','buildId','error','logs') { $entries.OrbitLab[$key] = $entries.LaunchLab[$key] }
+    }
     Save-Summary
     foreach ($dir in 'unity','unity-launch','unity-town-drive','unity-town-drive-scene') {
         Get-ChildItem "$art/$dir" -File -Filter '*.log' -ErrorAction SilentlyContinue |
@@ -269,7 +377,8 @@ try {
     }
     & node tools/phase0/review.mjs
     if ($LASTEXITCODE -ne 0) { throw 'Dashboard generation failed.' }
-    if ($entries.Dogfight.web.error -or @($entries.Values | Where-Object { $_.error }).Count) {
+    if (('Dogfight' -in $selected -and $entries.Dogfight.web.error) -or
+        @($entries.Values | Where-Object { $_.id -in $selected -and $_.error }).Count) {
         throw "Some operations did not complete. Inspect $summary"
     }
 } finally {

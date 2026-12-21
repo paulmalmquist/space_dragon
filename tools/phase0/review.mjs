@@ -1,15 +1,16 @@
 // Private, offline QA only. Neither a build receipt nor a test grants a play signoff.
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, lstatSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
+import { parseArgs } from 'node:util';
 import { mediaFiles, readMedia } from './media.mjs';
-import { exe, readTiming } from './measure.mjs';
+import { exe, readTiming, summarize } from './measure.mjs';
 
 const repo = resolve(import.meta.dirname, '../..');
 const read = path => JSON.parse(readFileSync(path, 'utf8').replace(/^\uFEFF/, ''));
 const route = [
-  ['FirstContact','First Contact','Story','Desk → Pod → Assembly','Find the signal, watch or interrupt launch night, scan the pod, then return with Assembly. Reload on both floors.','Can a child find the patio door and hear the signal without a hint?','The Unity save tracks the pod, scan and map. Check for the five suit introductions separately. They are documented in the browser version.'],
+  ['FirstContact','First Contact','Story','Desk → Pod → Assembly','Find the signal, scan the pod and carry Assembly through the house. Reopen the map and installation checkpoints.','Can a child find the patio door and hear the signal without a hint?','The five illustrated suit introductions are in the browser prototype. This Unity scene goes from pod discovery to the scanner.'],
   ['TownDrive','Town Drive','Journey','Home → Aisle 55 → Jog Road','Board the van, check the rear view, park at the store, recover the piece, then reboard and return.','Does the change from steering to walking feel continuous?','Traffic and pedestrians freeze during the store visit. Check the return in normal play. The 17-view rehearsal uses a fixed clock.'],
   ['LukePlayground','Luke’s Playground','Traversal','Desk → Roof → Landing','Walk, sprint, jump, release a swing, miss a tether and climb back to the roof.','Is the next landing visible before Luke lets go?','Compare the same jump and landing in Relay Run.'],
   ['LukeArena','Luke’s Arena','Combat','Course → Ring → Stealth yard','Try a takedown. Press T near Dad for the throw and again at a distance for the stun. Check the stealth gate.','Which cue makes a child try the sidekick button?','Dad is a placeholder figure. Check whether the throw and stun are easy to tell apart. Time the ring and stealth yard separately.'],
@@ -19,6 +20,72 @@ const route = [
   ['OrbitLab','OrbitLab','Flight','Handoff → Boost → Replay','Enter through LaunchLab. Check velocity, pose and camera continuity, then steer, boost, pause and replay.','Does the same dragon appear to keep flying across the cut?','Loaded additively. The eight launch state tests are shared and counted once.'],
 ];
 export const dirs = ['Videos','Highlights','Screenshots','Performance','TestResults','BuildReceipts','Logs'];
+const strings = value => Array.isArray(value) ? value.filter(s => typeof s === 'string' && s.trim()) : [];
+const checks = value => Array.isArray(value) ? value
+  .filter(c => typeof c?.name === 'string' && c.name.trim())
+  .map(c => ({ name:c.name, passed:typeof c.passed === 'boolean' ? c.passed : null,
+    detail:typeof c.detail === 'string' ? c.detail : '' })) : [];
+
+// Evidence links must stay inside this private review, even when a report is malformed.
+function localFiles(root, paths) {
+  return [...new Set(strings(paths))].filter(path => {
+    if (!/^(?:Logs|TestResults|BuildReceipts|Performance)\/(?:[\w-]+\/)*[\w .-]+\.(?:json|txt|log|csv|xml|trx)$/i.test(path)) return false;
+    const parts = path.split('/');
+    let at = root;
+    return parts.every((part,i) => {
+      at = join(at, part);
+      const stat = lstatSync(at,{throwIfNoEntry:false});
+      return i === parts.length-1 ? stat?.isFile() : stat?.isDirectory();
+    });
+  });
+}
+
+function managedEvidence(root, revision, unityTree, warnings) {
+  const fallback = read(join(repo,'docs/reports/2026-12-21-phase-0/managed.json'));
+  const path = join(root,'TestResults/managed.json');
+  if (existsSync(path)) {
+    try {
+      const local = read(path);
+      if (local.revision !== revision || local.unityTree !== unityTree || !Object.keys(fallback.cases).every(id => {
+        const row = local.cases?.[id];
+        return Number.isInteger(row?.passed) && Number.isInteger(row.total) && row.total > 0 && row.passed >= 0 && row.passed <= row.total;
+      })) throw Error();
+      return { ...local, cases:Object.fromEntries(Object.keys(fallback.cases).map(id => [id,local.cases[id]])) };
+    } catch { warnings.push('Local C# results could not be matched to this revision. Showing the documented run.'); }
+  }
+  if (fallback.unityTree !== unityTree) warnings.push('The documented C# run used a different Unity source tree.');
+  return fallback;
+}
+
+// The Unity recorder exports real frame intervals in ms. Ignore cached aggregates,
+// video clocks and timed rehearsals. Only per-scene summaries enter the HTML.
+function playerEvidence(root, scene, revision, buildId, hash) {
+  const path = join(root, 'Performance', scene + '.json');
+  if (!buildId || !existsSync(path)) return null;
+  const bytes = readFileSync(path);
+  if (hash && createHash('sha256').update(bytes).digest('hex') !== hash) throw Error('Timing file changed');
+  const m = JSON.parse(bytes.toString('utf8').replace(/^\uFEFF/, ''));
+  if (m.scene !== scene || m.revision !== revision || m.buildId !== buildId || m.source !== 'Unity' ||
+      m.recording !== false || m.fixedStep !== false) throw Error('Mismatched or non-real-time player data');
+  const { source,backend,resolution,quality,loadMs,memoryMiB,cpuSeconds,gpuMs } = m;
+  function timing(frames, section) {
+    if (frames == null || frames.length === 0) return null;
+    if (!Array.isArray(frames)) throw Error('Missing frame intervals');
+    if (frames.length === 1 && section !== 'play' && Number.isFinite(frames[0]) && frames[0] > 0) {
+      const [worst] = frames;
+      return { source,backend,resolution,quality,section,worst,count:1,seconds:worst/1000,peaks:frames,stride:1,
+        over33:Number(worst>33),over50:Number(worst>50) };
+    }
+    return { ...summarize(frames),source,backend,resolution,quality,section };
+  }
+  const play = timing(m.frames,'play');
+  if (play) Object.assign(play,{loadMs,memoryMiB,cpuSeconds,gpuMs});
+  const segments = (m.segments ?? []).filter(s=>typeof s?.name === 'string')
+    .map(s=>timing(s.frames,s.name)).filter(Boolean);
+  return { play, transition:timing(m.transitionFrames,'transition'),segments,
+    checks:checks(m.checks),issues:strings(m.issues),logs:strings(m.logs) };
+}
+
 function localBuild(root, item, id, target) {
   if (!item || item.id !== id || item.target !== target) return {build:'NOT TESTED'};
   const {total, passed, error, build, receipt, buildId} = item;
@@ -46,8 +113,7 @@ export function review(root, revision, unityTree) {
       else warnings.push('Windows results do not match this checkout. Rebuild before comparing.');
     } catch { warnings.push('Cannot read the local Windows report.'); }
   }
-  const managed = read(join(repo,'docs/reports/2026-12-21-phase-0/managed.json'));
-  if (managed.unityTree !== unityTree) warnings.push('The recorded C# run used a different Unity source tree.');
+  const managed = managedEvidence(root,revision,unityTree,warnings);
   try { media = readMedia(root); } catch { warnings.push('Inspect the local media before opening recordings.'); }
   function clip(i, buildId) {
     const m = media[i];
@@ -56,18 +122,36 @@ export function review(root, revision, unityTree) {
     return {status:'ready',path:m.path,thumbnail:m.thumbnail,duration:m.duration,encodedFps:m.fps,audio:m.audio,width:m.width,height:m.height};
   }
   const scenes = route.map(([id,name,category,course,task,question,note],i) => {
-    const row = windows?.preflight === 'PASS' ? windows.scenes.find(x=>x?.id === id) : undefined;
-    const native = localBuild(root,row,id,'StandaloneWindows64');
-    const web = id === 'Dogfight' ? localBuild(root,row?.web,id,'WebGL') : null;
+    const row = windows?.scenes.find(x=>x?.id === id);
+    const candidate = item => windows?.preflight === 'PASS' || item?.build !== 'BUILT'
+      ? item : {...item,build:'NOT TESTED'};
+    const native = localBuild(root,candidate(row),id,'StandaloneWindows64');
+    const web = id === 'Dogfight' ? localBuild(root,candidate(row?.web),id,'WebGL') : null;
+    let player;
+    try { player = playerEvidence(root,id,revision,native.buildId,row?.timingSha256); }
+    catch { warnings.push(name + ' · Check the player measurements and source identity.'); }
     function timing(section) {
       if (!native.buildId) return null;
-      try { return readTiming(root,id,revision,native.buildId,section); }
+      if (player?.[section]) return player[section];
+      try {
+        const sample = readTiming(root,id,revision,native.buildId,section);
+        return sample && { ...sample,source:'PresentMon' };
+      }
       catch { warnings.push(name + ' · Recheck the ' + section + ' timing files.'); return null; }
     }
     return {id,name,category,course,task,question,note,core:managed.cases[id],native,web,
+      segments:player?.segments ?? [],checks:player?.checks ?? [],verification:checks(row?.checks),
+      issues:[...strings(row?.issues),...(player?.issues ?? [])],
+      logs:localFiles(root,[...strings(row?.logs),...(player?.logs ?? []),native.buildId && row?.receipt,
+        web?.buildId && row?.web?.receipt,player && 'Performance/'+id+'.json',
+        'Logs/'+windows?.runId+'/'+id+'-StandaloneWindows64.log']),
       timing:timing('play'),transition:timing('transition'),movie:clip(i+1,native.buildId)};
   });
   return { revision, scenes, managed, warnings, highlights:clip(0), run:windows?.runId,
+    blocker:typeof windows?.blocker === 'string' ? windows.blocker : null,
+    checks:checks(windows?.checks),issues:strings(windows?.issues),
+    logs:localFiles(root,[...strings(windows?.logs),'BuildReceipts/windows.json','TestResults/managed.json',
+      'Logs/'+windows?.runId+'/preflight.log','Logs/'+windows?.runId+'/import.log']),
     hardware:windows?.hardware, preflight:windows?.preflight ?? 'NOT TESTED' };
 }
 
@@ -76,9 +160,12 @@ export function render(report) {
     .replace('/*REPORT*/', () => JSON.stringify(report).replaceAll('<','\\u003c'));
 }
 if (import.meta.main) {
+  const {values} = parseArgs({options:{root:{type:'string'},revision:{type:'string'}}});
   const rev = ref => execFileSync('git',['rev-parse',ref],{cwd:repo,encoding:'utf8'}).trim();
-  const root = join(repo,'artifacts/phase-0-review');
-  const report = review(root,rev('HEAD'),rev('HEAD:unity'));
+  const root = values.root ? resolve(values.root) : join(repo,'artifacts/phase-0-review');
+  const revision = values.revision ?? rev('HEAD');
+  if (!/^[a-f0-9]{40}$/.test(revision)) throw Error('Use the full tested commit SHA for --revision.');
+  const report = review(root,revision,rev(revision+':unity'));
   const result = join(root,'index.html');
   writeFileSync(result, render(report));
   console.log(result);

@@ -33,7 +33,7 @@ namespace SpaceDragon.TownDrive.Runtime
             public string device;
         }
         private CheckStore checkStore;
-        private bool CheckingJourney => checkStore != null;
+        private bool CheckingJourney => checkStore != null && realtimeJourney == null;
         private string evidencePath;
         private bool movieRequested;
         private double CheckDelta => movieRequested ? 1.0 / JourneyFilm.Fps : .05;
@@ -41,7 +41,13 @@ namespace SpaceDragon.TownDrive.Runtime
         private ITownDrivePreferences JourneyPreferences()
         {
             string[] args = Environment.GetCommandLineArgs();
-            if (Array.IndexOf(args, "-journeySmoke") < 0) return new TownDrivePlayerPreferences();
+            if (Array.IndexOf(args, "-journeySmoke") < 0)
+            {
+                if (Array.IndexOf(args, "-phase0Journey") < 0) return new TownDrivePlayerPreferences();
+                Application.runInBackground = true;
+                realtimeJourney = RealTimeTrip().GetEnumerator();
+                return checkStore = new CheckStore();
+            }
             movieRequested = Array.IndexOf(args, "-journeyMovie") >= 0;
             checkStore = new CheckStore();
             Application.runInBackground = true;

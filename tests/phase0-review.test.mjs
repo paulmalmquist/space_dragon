@@ -97,3 +97,63 @@ test('accept only current matching local receipts and reject damaged or stale on
   win.revision='b'.repeat(40); save();
   assert.deepEqual(read(),{build:'NOT TESTED'});
 });
+
+test('Unity measurements use raw intervals from matching real-time runs only',t=>{
+  const root=fixture(t), receipts=join(root,'BuildReceipts');
+  mkdirSync(join(receipts,'run'));
+  const target='StandaloneWindows64', editor='6000.6.7f1';
+  const bytes=JSON.stringify({target,unityVersion:editor,result:'Succeeded',output:'Builds/Windows/SpaceDragon.exe'});
+  const row={id:scene,build:'BUILT',target,receipt:'BuildReceipts/run/contact.json',buildId:sha(bytes)};
+  const win={schema:1,editor,preflight:'PASS',revision,runId:'run',scenes:[row]};
+  const evidence={scene,revision,buildId:row.buildId,source:'Unity',recording:false,fixedStep:false,loadMs:214,
+    frames:[10,30,20],fps:999,transitionFrames:[501],segments:[{name:'patio',frames:[10,30]}],
+    checks:[{name:'Stored scan',passed:true}],issues:['Check threshold']};
+  writeFileSync(join(root,row.receipt),bytes);
+  const save=values=>{
+    const data=JSON.stringify({...evidence,...values});
+    writeFileSync(join(root,'Performance',scene+'.json'),data);
+    row.timingSha256=sha(data);
+    writeFileSync(join(receipts,'windows.json'),JSON.stringify(win));
+  };
+  const read=()=>review(root,revision).scenes[0];
+  save({});
+  const s=read();
+  assert.equal(s.timing.fps,50);
+  assert.equal(s.timing.worst,30);
+  assert.equal(s.timing.loadMs,214);
+  assert.equal(s.transition.worst,501);
+  assert.equal(s.transition.p95,undefined);
+  assert.equal(s.segments[0].count,2);
+  assert.equal(s.checks[0].passed,true);
+  assert.deepEqual(s.issues,['Check threshold']);
+  writeFileSync(join(root,'Performance',scene+'.json'),JSON.stringify(evidence)+' ');
+  assert.equal(read().timing,null);
+  for (const invalid of [{revision:'stale'},{buildId:'unknown'},{scene:'TownDrive'},{source:'FFmpeg'},
+      {fixedStep:true},{recording:true},{frames:[0,10]}]) {
+    save(invalid);
+    assert.equal(read().timing,null);
+    assert.deepEqual(read().checks,[]);
+  }
+});
+
+test('blocked preflight keeps tests and local links separate from player evidence',t=>{
+  const root=fixture(t), tree='c'.repeat(40);
+  const managed={...review(root,revision).managed,revision,unityTree:tree,environment:'Windows fixture'};
+  writeFileSync(join(root,'TestResults/managed.json'),JSON.stringify(managed));
+  writeFileSync(join(root,'Logs/preflight.log'),'test');
+  const win={schema:1,editor:'6000.6.7f1',preflight:'FAILED',revision,blocker:'Activation unavailable',
+    logs:['Logs/preflight.log','Logs/../private.log','https://example.com','Logs/missing.log'],
+    checks:[{name:'Import',passed:false}],scenes:[{id:scene,target:'StandaloneWindows64',build:'BUILT',passed:2,total:3,
+      checks:[{name:'Offline tests',passed:true}]}]};
+  writeFileSync(join(root,'BuildReceipts/windows.json'),JSON.stringify(win));
+  const d=review(root,revision,tree);
+  assert.equal(d.managed.environment,'Windows fixture');
+  assert.equal(d.blocker,win.blocker);
+  assert.deepEqual(d.logs,['Logs/preflight.log','BuildReceipts/windows.json','TestResults/managed.json']);
+  assert.equal(d.scenes[0].native.passed,2);
+  assert.equal(d.scenes[0].native.build,'NOT TESTED');
+  assert.equal(d.scenes[0].verification.length,1);
+  assert.equal(d.scenes[0].checks.length,0);
+  assert.ok(d.scenes.every(s=>s.timing===null && s.movie.status==='missing'));
+  assert.notEqual(review(root,revision,'d'.repeat(40)).managed.environment,'Windows fixture');
+});

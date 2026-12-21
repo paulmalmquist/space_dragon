@@ -170,8 +170,18 @@ async function khronos(bytes) {
     report:path.relative(root,reportPath).split(path.sep).join('/')};
 }
 async function optionalSourcePin(row,label) {
-  try {assert.equal((await stat(row.path)).size,row.bytes,`${label} length changed`);assert.equal(await hashFile(row.path),row.sha256,`${label} changed`);return 'VERIFIED';}
-  catch(error){if(error.code==='ENOENT')return 'NOT AVAILABLE (ignored local source)';throw error;}
+  async function matches(filename) {
+    try {return (await stat(filename)).size===row.bytes && await hashFile(filename)===row.sha256;}
+    catch(error){if(error.code==='ENOENT')return null;throw error;}
+  }
+  const current=await matches(row.path);
+  if(current)return 'VERIFIED';
+  // Blender keeps the previous save beside the working file. Accept only the exact
+  // pinned export source, never promote the newer working copy or alter either file.
+  if(label==='sourceBlend' && row.path.endsWith('.blend') && await matches(row.path+'1'))
+    return 'VERIFIED BACKUP (.blend1)';
+  if(current===null)return 'NOT AVAILABLE (ignored local source)';
+  throw new Error(`${label} differs from its pinned size or SHA-256`);
 }
 
 const base=await baseline();

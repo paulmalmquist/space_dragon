@@ -1,6 +1,6 @@
 # Phase 0 on the Windows review PC
 
-Use the `integrate/story-to-build` checkout. Close every Unity Editor and Space Dragon player. Keep local edits safe before running the generators. The runner stops for pending changes under `unity/SpaceDragon` or `tools/unity`. Back up any builds you want to keep from `unity/SpaceDragon/Builds`.
+Use the `integrate/story-to-build` checkout. Close every Unity Editor and Space Dragon player. Keep local edits safe before running the generators. The runner rejects pending source edits in the Unity project, Unity tools, Phase 0 tools and launchers. It logs recognized generated assets, project settings and first-import metadata expansions that preserve the original GUID. Back up any builds you want to keep from `unity/SpaceDragon/Builds`.
 
 Use Windows PowerShell 5.1, Git with Git LFS, Node 24 with npm, the .NET 8 SDK for engine-free checks, and FFmpeg with libx264 and ffprobe on PATH. Activate Unity 6000.6.7f1 in Hub with Windows and Web build support. Run from the repository root.
 
@@ -9,6 +9,14 @@ powershell -NoProfile -ExecutionPolicy Bypass -File tools/phase0/run-windows.ps1
 ```
 
 For custom installs append `-EditorPath "D:\Unity\6000.6.7f1\Editor\Unity.exe" -FFmpegPath "D:\ffmpeg\bin\ffmpeg.exe"`. The default Editor path starts at `%ProgramFiles%\Unity\Hub\Editor`.
+
+To run a subset and exercise the real `Record Space Dragon.cmd` launcher once, use
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File tools/phase0/run-windows.ps1 -Scenes FirstContact,TownDrive,LukePlayground -UseRecordLauncher
+```
+
+Other IDs are `LukeArena`, `RelayRun`, `Dogfight`, `LaunchLab` and `OrbitLab`. Selecting either launch scene includes both. Omit `-Scenes` to run all eight. The launcher switch requires Town Drive and suppresses the automatic review windows. On a retry the runner archives the previous summary, carries forward unselected entries only from a successful preflight on the same revision and Editor version, and keeps their original run IDs. A failed preflight on that revision gets its own archived summary and leaves the prior successful summary in place.
 
 The runner checks LFS working files against their SHA-256 hashes, prepares missing dependencies, imports the pinned project and runs setup, EditMode tests and player builds serially. Independent entries continue after a scene failure. OrbitLab shares the LaunchLab player. Only scene-specific cases count on shared traversal and launch test runs. The XML keeps all cases. Dogfight builds Windows and Web. A Web build alone leaves the browser and combat comparison checks pending.
 

@@ -138,7 +138,16 @@ namespace SpaceDragon.FirstContact
                 return;
             }
             gameplayFov = gameplayCamera.fieldOfView;
-            storage = new FirstContactStorage(new ContactPlayerPrefsStore());
+            IContactPreferenceStore preferences = new ContactPlayerPrefsStore();
+#if UNITY_STANDALONE_WIN && !UNITY_EDITOR
+            if (!nativeBenchmarkRun && Array.IndexOf(Environment.GetCommandLineArgs(), "-phase0Journey") >= 0)
+            {
+                Application.runInBackground = true;
+                preferences = new JourneyStore();
+                journey = ReviewContact().GetEnumerator();
+            }
+#endif
+            storage = new FirstContactStorage(preferences);
             var checkpoint = nativeBenchmarkRun ? new FirstContactCheckpoint() : storage.Load();
             progress = FirstContactProgress.Restore(checkpoint);
             if (!nativeBenchmarkRun)
@@ -225,6 +234,9 @@ namespace SpaceDragon.FirstContact
 
         private Controls ReadControls(float seconds)
         {
+#if UNITY_STANDALONE_WIN && !UNITY_EDITOR
+            if (journey != null) return JourneyControls(seconds);
+#endif
             var input = new Controls();
             var keyboard = Keyboard.current;
             if (keyboard != null)
@@ -674,9 +686,21 @@ namespace SpaceDragon.FirstContact
 #endif
         }
 
-        private void OnApplicationFocus(bool focused) { if (!focused && !nativeBenchmarkRun) SetPaused(true); }
-        private void OnApplicationPause(bool paused) { if (paused && !nativeBenchmarkRun) SetPaused(true); }
-        private void OnApplicationQuit() => SaveCheckpoint();
+        private void OnApplicationFocus(bool focused) { if (!focused) OnApplicationPause(true); }
+        private void OnApplicationPause(bool paused)
+        {
+#if UNITY_STANDALONE_WIN && !UNITY_EDITOR
+            if (journey != null) return;
+#endif
+            if (paused && !nativeBenchmarkRun) SetPaused(true);
+        }
+        private void OnApplicationQuit()
+        {
+#if UNITY_STANDALONE_WIN && !UNITY_EDITOR
+            if (journey != null) { JourneyStore.Cleanup(); return; }
+#endif
+            SaveCheckpoint();
+        }
         private void OnDestroy()
         {
             EndWalk(false);

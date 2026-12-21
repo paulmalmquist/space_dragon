@@ -202,6 +202,14 @@ namespace SpaceDragon.TownDrive.Runtime
             frameSamples[frameSampleIndex]=lastFrameSeconds*1000;frameSampleIndex=(frameSampleIndex+1)%frameSamples.Length;
             frameSampleCount=Math.Min(frameSamples.Length,frameSampleCount+1);
             var keyboard=Keyboard.current;
+#if DEVELOPMENT_BUILD && UNITY_STANDALONE_WIN && !UNITY_EDITOR
+            if (realtimeJourney != null)
+            {
+                keyboard = null;
+                ReadJourneyPedals();
+            }
+            else
+#endif
             if(keyboard!=null)
             {
                 if (keyboard.mKey.wasPressedThisFrame) steadyCamera = !steadyCamera;

@@ -191,6 +191,8 @@ namespace SpaceDragon.Playground.Editor
                 bool normal = path.EndsWith("-normal.png", StringComparison.Ordinal);
                 bool color = path.EndsWith("-color.png", StringComparison.Ordinal);
                 importer.textureType = normal ? TextureImporterType.NormalMap : TextureImporterType.Default;
+                // Unity can infer a cubemap for these atlases. Both glTFast and URP require 2D maps.
+                importer.textureShape = TextureImporterShape.Texture2D;
                 importer.sRGBTexture = color;
                 importer.mipmapEnabled = true;
                 importer.wrapMode = TextureWrapMode.Repeat;

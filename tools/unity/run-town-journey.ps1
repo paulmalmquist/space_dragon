@@ -121,7 +121,7 @@ if ($Movie) {
   & (Join-Path $PSScriptRoot 'Write-TownJourneyMovies.ps1') -Evidence $evidence -FFmpegPath $FFmpegPath
 }
 Write-Output "Unity Windows player journey passed. Open $review"
-if ($OpenReview) {
+if ($OpenReview -and $env:SD_PHASE0_UNATTENDED -ne '1') {
   Start-Process -FilePath $review
   if ($Movie) { Start-Process -FilePath (Join-Path $evidence 'movies') }
 }
