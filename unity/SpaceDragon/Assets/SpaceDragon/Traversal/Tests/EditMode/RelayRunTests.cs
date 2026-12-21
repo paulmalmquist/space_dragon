@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using NUnit.Framework;
 #if UNITY_EDITOR
+using System.Reflection;
 using SpaceDragon.Playground;
 using UnityEngine;
 #endif
@@ -37,17 +38,20 @@ namespace SpaceDragon.Traversal.Tests
             var host = new GameObject("Relay save test");
             var district = host.AddComponent<RelayRunDistrict>();
             var game = host.AddComponent<PlaygroundGame>();
+            // SendMessage asserts on a runtime-only behaviour outside Play Mode.
+            void Call(string name) => typeof(PlaygroundGame)
+                .GetMethod(name, BindingFlags.Instance | BindingFlags.NonPublic).Invoke(game, null);
             try
             {
                 district.Configure(Array.Empty<Transform>(), null, host.transform, Array.Empty<GameObject>());
                 game.UseRelayDistrict(district);
                 game.UseStore(store);
-                game.SendMessage("Awake");
-                game.SendMessage("LoadSave");
+                Call("Awake");
+                Call("LoadSave");
                 Assert.That(district.Best, Is.EqualTo(5));
                 game.Session.Place(1, 0, 0);
                 UnityEngine.Object.DestroyImmediate(district);
-                game.SendMessage("SaveNow");
+                Call("SaveNow");
                 var saved = PlaygroundSession.Decode(store[key], out var status);
                 Assert.That(status, Is.EqualTo(PlaygroundSaveStatus.Restored));
                 Assert.That(saved.x, Is.EqualTo(1));
