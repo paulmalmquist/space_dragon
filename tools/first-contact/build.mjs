@@ -97,8 +97,8 @@ const bundle = await build({
       const file = 'src/' + path.slice(sourcePrefix.length);
       let code = input;
       if (file === 'src/main.ts') {
-        code = code.replace(/^\s*<a class="quiet (?:drive|dogfight|arena)-link".*?<\/a>/gm,'').replace('class="wordmark" href="./"','class="wordmark" href=""');
-        assert.doesNotMatch(code, /href="[^"]*?(drive|dogfight|arena)\//);
+        code = code.replace(/^\s*<a class="quiet (?:drive|dogfight|arena|relay)-link".*?<\/a>/gm,'').replace('class="wordmark" href="./"','class="wordmark" href=""');
+        assert.doesNotMatch(code, /href="[^"]*?(drive|dogfight|arena|relay)\//);
       } else if (file === 'src/game/first-contact-audio.ts') {
         code = "import BankWorker from './first-contact-bank.worker.ts?worker&inline';\n"+code.replace(/new Worker\(new URL\('\.\/first-contact-bank\.worker\.ts', import\.meta\.url\), \{ type: 'module' \}\)/,"new BankWorker()");
         assert.ok(code.includes('new BankWorker()'));
@@ -139,7 +139,7 @@ assert.equal(chunks.length, 1);
 assert.equal(cssAssets.length, 1);
 assert.equal(bundle.output.length, 2);
 const js = chunks[0].code, css = cssAssets[0].source;
-assert.doesNotMatch(js, /__SPACE_DRAGON__|__ideas|assets\/reference|assets\/source|window\.__TOWN_DRIVE__|notebook-open|[\w-]+-link" href="\.\/(arena|dogfight|drive)/);
+assert.doesNotMatch(js, /__SPACE_DRAGON__|__ideas|assets\/reference|assets\/source|window\.__TOWN_DRIVE__|notebook-open|[\w-]+-link" href="\.\/(arena|dogfight|drive|relay)/);
 assert.doesNotMatch(css, /url\(\s*['"]?https?:/);
 assert.deepEqual(chunks[0].imports, []);
 assert.deepEqual(chunks[0].dynamicImports.filter(i => i !== chunks[0].fileName), []);

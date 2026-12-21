@@ -5,7 +5,7 @@ const badge = item => `<span class="state ${item.status}">${item.status}</span>`
 function browserCard(item) {
   const online = item.kind === 'production';
   const actions = online
-    ? [['First Contact', ''], ['Arena', 'arena/'], ['Town Drive', 'drive/'], ['Dogfight', 'dogfight/']]
+    ? [['First Contact', ''], ['Arena', 'arena/'], ['Relay Run', 'relay/'], ['Town Drive', 'drive/'], ['Dogfight', 'dogfight/']]
       .map(([name, path]) => `<a href="${item.launch}${path}">${name}</a>`).join(' ')
     : '<a href="first-contact-offline/First-Contact.html">Open offline game</a>';
   const command = item.status === 'unchecked' ? 'node tools/first-contact/check.mjs --full' : item.build;

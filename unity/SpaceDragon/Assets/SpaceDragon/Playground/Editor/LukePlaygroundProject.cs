@@ -430,7 +430,7 @@ namespace SpaceDragon.Playground.Editor
             return camera;
         }
 
-        static void BuildGameplay(TraversalWorld world, PersonAvatar hero, Camera camera, RenderPipelineAsset pipeline, Palette palette)
+        static void BuildGameplay(TraversalWorld world, PersonAvatar hero, Camera camera, RenderPipelineAsset pipeline, Palette palette, RelayRunDistrict relay = null)
         {
             var root = new GameObject("Playground.gameplay");
             var diamond = DiamondMesh();
@@ -447,6 +447,12 @@ namespace SpaceDragon.Playground.Editor
                 renderer.sharedMaterial = palette.sparkGlow;
                 renderer.shadowCastingMode = ShadowCastingMode.Off;
                 renderer.receiveShadows = false;
+                if (relay != null)
+                {
+                    bool receiver = spot.id == RelayRunData.Receiver;
+                    spark.transform.position += Vector3.up * (receiver ? 0.8f : 0f);
+                    spark.transform.localScale = receiver ? new Vector3(0.55f, 0.72f, 0.55f) : new Vector3(0.48f, 0.62f, 0.48f);
+                }
                 sparkVisuals[index] = spark.transform;
             }
             foreach (var anchor in world.anchors)
@@ -476,6 +482,7 @@ namespace SpaceDragon.Playground.Editor
             voice.spatialBlend = 0;
             var game = gameObject.AddComponent<PlaygroundGame>();
             game.Configure(hero, camera, tether, reticle.transform, sparkVisuals, pipeline, voice);
+            game.UseRelayDistrict(relay);
             EditorUtility.SetDirty(game);
         }
 

@@ -19,7 +19,7 @@
 | Can I see where to turn? | [**Town Drive**](docs/reports/2026-12-18-town-drive.md) or **Quick drive** in the current standalone build | Start at home, compare chase and cabin, check the collector and gate, then reload a stop. Drive saves are separate. |
 | How does this feel on the family PC? | **First Contact for Windows** regenerated from the review revision | Native camera, lighting, controls, sound and performance. A reference compile cannot answer this. |
 | Is an individual mechanic working? | **Walk around**, **Arena**, **Town Drive** or **Dogfight** | A practice result. It does not unlock story rewards. |
-| How does the new city movement feel? | [**Relay Run · draft 38**](https://github.com/paulmalmquist/space_dragon/pull/38) | A separate experiment. Keep its branch, saves and evidence distinct. |
+| How does the new city movement feel? | [**Relay Run**](docs/reports/2026-12-17-relay-run.md) | Review the same revision as Playground. Keep its practice save and play notes separate. |
 
 ## Proposed review menu
 
@@ -37,7 +37,7 @@
 | --- | --- | --- |
 | Local workshop | Blender sources, asset comparisons, audio stems, Unity Editor and fast browser iterations | Private references and editing tools |
 | Windows candidate | Primary visual, input, lighting and performance decisions on the family PC | Debug builds and real player saves |
-| Browser preview | Fast comparisons across the four existing entries and device layouts | Development notebook and real campaign rewards |
+| Browser preview | Fast comparisons across the five existing entries and device layouts | Development notebook and real campaign rewards |
 | Portable playtest | A known offline file for the family with a verified hash | File-specific progress and any experimental lab |
 | Automated checks | Repeatable state tests, screenshots and simulated input on isolated profiles | Manual art decisions and physical device acceptance |
 | Private release rehearsal, when needed | Test installation, hosting paths, clean start, update and rollback on a release candidate | Live website and production saves. No new hosting is required now. |
@@ -128,7 +128,7 @@ Run this check on every environment, including transitions. Keep it on the same 
 
 ## Local review status
 
-Run `npm run review:status` at the repository root with Node 24. It reports the checkout, the four-entry browser build, the portable file and six pairs of Unity players. It reads local files without opening a server, launching a game or inspecting saves.
+Run `npm run review:status` at the repository root with Node 24. It reports the checkout, the five-entry browser build, the portable file and seven pairs of Unity players. It reads local files without opening a server, launching a game or inspecting saves.
 
 | Task | Command |
 | --- | --- |
@@ -138,7 +138,7 @@ Run `npm run review:status` at the repository root with Node 24. It reports the 
 | Rebuild and check the portable file | Run `node tools/first-contact/build.mjs`, then `node tools/first-contact/check.mjs --full`. The receipt and check stay beside the HTML. |
 | Make a local launch page after building | `node tools/review/status.mjs --html > artifacts/review.html` in Bash or Command Prompt. In Windows PowerShell use `node tools/review/status.mjs --html \| Set-Content -Encoding utf8 artifacts/review.html`. |
 
-Open `artifacts/review.html` directly. The page only links builds marked **current** when it was generated. Regenerate after edits or rebuilds. Start `npm run preview` in this same checkout and confirm port 4173 before using the four browser links. The offline link works without a server. Keep this page and the JSON local. Use a separate test profile when opening a game.
+Open `artifacts/review.html` directly. The page only links builds marked **current** when it was generated. Regenerate after edits or rebuilds. Start `npm run preview` in this same checkout and confirm port 4173 before using the five browser links. The offline link works without a server. Keep this page and the JSON local. Use a separate test profile when opening a game.
 
 - **Current** means the runtime inputs matched before and after the build, still match now and the output bytes agree with their receipt. The offline file also needs a full check on that exact hash through both walks and a map reload. A dirty checkout can match locally. Record its edits before comparing machines.
 - **Unchecked** means run the full offline check. **Stale** means the inputs changed. **Mismatch** means a receipt disagrees with the files or target. **Missing** means a game entry is absent. **Unknown** means there is insufficient evidence, including builds made before stamping.
@@ -150,7 +150,7 @@ The team owns the following work before the next cross-build review. Keep a work
 
 - [x] Catalogue the launchers, scenes, ports, outputs, owners of progress and comparison tools below.
 - [x] Add a read-only [local inventory and launch page](#local-review-status) for stamped browser builds and Unity receipt checks.
-- [ ] Pick one full Git SHA for the review. Record the branch, clean or dirty state, review date, platform and reviewer. Mark exceptions such as Relay Run by their own SHA.
+- [ ] Pick one full Git SHA for the review. Record the branch, clean or dirty state, review date, platform and reviewer. Record a different SHA for any older build used for comparison.
 - [ ] Inventory actual shortcuts, old local servers, build folders, offline exports and any hosted previews on the review machines. Match each to a receipt. Mark it **current**, **comparison**, **stale** or **unknown**. Unknown stays out of the current list.
 - [ ] Rebuild the matching browser preview and portable file. Verify the file hash, then regenerate each applicable Unity scene and player on Windows, one at a time. Compare the selected scene, rig, asset versions, controls and checkpoint format. Record intentional differences.
 - [ ] Check each address from a fresh profile. Run the same story trip with a previous save. Confirm labs cannot advance the campaign. Record save location and version without copying saves or wiping a family profile.
@@ -167,10 +167,10 @@ Run from the repository root with Node 24, the relevant Git LFS objects and `npm
 | Environment | Entry or rebuild | Role and evidence |
 | --- | --- | --- |
 | Local development | `npm start` or `"Start Space Dragon.cmd" --browser` · [5173](http://127.0.0.1:5173/space-dragon/) | Root has First Contact and Walk around. Sibling paths are [arena](http://127.0.0.1:5173/space-dragon/arena/), [drive](http://127.0.0.1:5173/space-dragon/drive/) and [dogfight](http://127.0.0.1:5173/space-dragon/dogfight/). Real notebook writes to the inbox. |
-| Built browser | `npm run build` then `npm run preview` · [4173](http://127.0.0.1:4173/space-dragon/) | Serves the four entries from `dist/`. Rebuild after edits. No notebook. |
+| Built browser | `npm run build` then `npm run preview` · [4173](http://127.0.0.1:4173/space-dragon/) | Serves the five entries from `dist/`. Rebuild after edits. No notebook. |
 | Desktop portable | `node tools/first-contact/build.mjs` then `node tools/first-contact/check.mjs --full` | Pair `artifacts/first-contact-offline/First-Contact.html` with its receipt and verification output. Open the downloaded file in the same desktop browser profile for subsequent play. |
 | Test fixtures | `npm test` · 5175. After build, `npm run test:production` · 4177 | Isolated Playwright sessions. Test notebook goes to `artifacts/test-inbox.md`. Keep these out of the family launcher. |
-| Relay Run draft | Separate checkout at `4062f16` · `npm run dev -- --port 5183` · `/space-dragon/relay/` | 5183 is a suggested spare port. The branch command `npm run relay:offline` produces `artifacts/relay/Space-Dragon-Relay-Run.html`. |
+| Relay Run | Same checkout · `npm start` · [relay](http://127.0.0.1:5173/space-dragon/relay/) | `npm run relay:offline` produces `artifacts/relay/Space-Dragon-Relay-Run.html`. |
 | Website | Planned route `paulmalmquist.com/space-dragon/` | No deployment or live verification in this pass. Preserve the existing homepage. |
 
 ## Unity players and previews
@@ -185,7 +185,7 @@ Use [the existing Unity project](unity/SpaceDragon/README.md) at 6000.6.7f1. Run
 | [Town Drive](docs/engineering/UNITY_TOWN_DRIVE_HANDOFF.md) | `run-town-drive-tests.ps1`, then `run-town-drive-scene.ps1` actions Setup, TestScene and BuildWindows or BuildWeb with `-ReviewBuild` for web review. `serve-town-drive.mjs` · [5208](http://127.0.0.1:5208/space-dragon-town-drive/) | `town-drive-build-receipt.json`, `verify-town-drive.mjs`, `verify-town-drive-focus.mjs`. Keep review hooks out of regular builds. |
 | [Dogfight](docs/engineering/UNITY_DOGFIGHT_HANDOFF.md) | `npm run unity:dogfight:setup`, then its test and build commands. `npm run unity:dogfight` · [5207](http://127.0.0.1:5207/space-dragon-dogfight/) | `npm run unity:dogfight:verify` and `verify-combat-upgrades.mjs`. Verify the threat direction in the current player. |
 | [Launch → Orbit](unity/SpaceDragon/LAUNCH_LAB.md) | `run-launch.ps1` actions setup, test, windows or web. `serve-launch.mjs` · [5195](http://127.0.0.1:5195/space-dragon-launch/) | `verify-launch-browser.mjs` and `verify-launch-focus.mjs`. Check live and video transitions separately. |
-| Relay Run draft only | On its branch use `npm run unity:relay:verify` then its setup, windows and play commands. | `RelayRun/Windows/RelayRun.exe`. Confirm this is the draft player before comparing movement. |
+| Relay Run | Use `npm run unity:relay:verify` then its setup, windows and play commands. | `RelayRun/Windows/RelayRun.exe`. Use the shared Playground tests and verify the player revision before comparing movement. |
 
 ## Reference and capture tools
 

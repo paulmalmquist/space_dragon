@@ -42,7 +42,7 @@ export function fingerprint(root, paths) {
   return hash.digest('hex');
 }
 
-export const pages = ['index.html', 'arena/index.html', 'drive/index.html', 'dogfight/index.html'];
+export const pages = ['index.html', 'arena/index.html', 'relay/index.html', 'drive/index.html', 'dogfight/index.html'];
 export const productionReceipt = 'artifacts/review/browser.json';
 export const portable = 'artifacts/first-contact-offline';
 export const html = 'First-Contact.html';

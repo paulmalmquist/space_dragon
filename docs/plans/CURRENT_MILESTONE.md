@@ -1,8 +1,10 @@
 # Current milestone
 
-**SD-148 · December 21.** The owner confirmed both branches were idle. The journey is the first merge. Relay Run follows. [Preflight](../reports/2026-12-21-phase-0/README.md) covers the pinned snapshots. The Windows and owner checks remain open.
+**SD-148 — December 21:** the owner asked for the game to be built from the new story. The [story-to-build handoff](STORY_TO_BUILD_HANDOFF.md) is the plan. Its **Phase 0** is the current milestone: merge `codex/first-contact-journey` and `codex/relay-run`, run every Unity entry on the pinned Editor with receipts, and get Paul's first play notes. That phase also satisfies the open exit criteria for SD-088, SD-093, SD-094 and SD-095 below. The [Phase 0 receipts](../reports/2026-12-21-phase-0/README.md) record the engine-free checks. Unity execution, frame times and human review remain open.
 
-**SD-148 — December 21:** the owner asked for the game to be built from the new story. The [story-to-build handoff](STORY_TO_BUILD_HANDOFF.md) is the plan. Its **Phase 0** is the current milestone: merge `codex/first-contact-journey` and `codex/relay-run`, run every Unity entry on the pinned Editor with receipts, and get Paul's first play notes. That phase also satisfies the open exit criteria for SD-088, SD-093, SD-094 and SD-095 below. The Codex branch's own milestone lines (SD-102 to SD-113) arrive with the merge.
+## Earlier milestones and review routes
+
+These preserve the original build history. The Passenger is the first mission in the new story.
 
 **SD-113 · December 19, 2026.** Use [the boarding and driving views](../reports/2026-12-19-native-immersion.md#inside-the-minivan) in the 17-shot rehearsal to check the family minivan. Record any obstruction with the build ID and time.
 
@@ -19,6 +21,8 @@
 **SD-105 · December 18, 2026.** In [Launch night](../reports/2026-12-18-launch-and-street.md), test watching, moving early and using Go together. In each case open the pod, scan and return to the same map. In Walk around, test the kitchen, hall, garage and drive in a loop. Use the title tour to compare the 15 views. Keep the first installation and its return checkpoint as the next campaign milestone.
 
 **SD-102 · December 18.** [Play the opening](../reports/2026-12-18-first-contact.md) while Paul writes. The computer, patio, pod and map form the first trip. Test whether a player can find the pod by sight and sound, scan, quit and return with their discovery. Keep physical component pickup and installation as the next milestone in the [production order](../../ORDER_OF_OPERATIONS.md).
+
+**SD-101 · December 17.** The owner asked for a playable result from the daylight-city research. [Relay Run](../decisions/2026-12-17-relay-run.md) covers street traversal through the return flight. Browser and pure C# checks are separate from [Unity player validation](../reports/2026-12-17-relay-run.md). No campaign progress is needed to launch it.
 
 **SD-095 — November 20:** the owner asked to continue the Dogfight polish that Codex left. Delivered without a Unity Editor: the two open lines joined on one branch, two checks that run the Dogfight rules and compile its sources outside Unity, and a presentation-only feel and clarity pass behind four switches. **Exit criteria, all open:** (1) the joined tree imports and the Dogfight setup, EditMode tests, build and both browser suites pass on the pinned Editor; (2) all switches off matches `combat-upgrades-v002`; (3) the owner has seen and played it. This adds one layer to Dogfight work that has not been run in Unity since November 1. **Nothing more should be built on the Dogfight until at least the first has happened.** The earlier note on this line, "do not auto-expand scope", was written before the owner's November 20 request; that request covers this pass and no further one. [Decision](../decisions/2026-11-20-dogfight-feel-and-clarity-pass.md), [receipt](../reports/2026-11-20-dogfight-presentation-continuation.md).
 
@@ -160,7 +164,13 @@ The separately authorized SD-037 dogfight lab is a bounded flight experiment. It
 
 The local package/lockfile, browser checks and machine inventory are documented. The actual host website repository and deployment remain unidentified; inspect their routing and existing tests before integration. **Inputs:** keyboard first, with this Lenovo laptop/Chrome selected for the family playtest. The incoming SD-070 standard-browser adapter adds PlayStation/Xbox story and camera controls; the merge preserves existing local navigation behavior. Historical simulated checks do not verify the combined tree or physical USB/Bluetooth devices. Touch is deferred; see [the keyboard decision](../decisions/2026-10-29-keyboard-first-input.md) and [controller decision](../decisions/2026-10-30-playstation-controller.md). Human controller behavior/listening and sustained hardware performance remain untested. Do not infer a child's reading level from age. Deployment and paid infrastructure remain separate decisions.
 
-## Next increments, not promises
+## Earlier prototype proposals
+
+Main originally proposed the following sequence.
+
+The [first 15–20 minutes](../../ORDER_OF_OPERATIONS.md#the-first-1520-minutes) are the proposed connected playtest. Prototype Rooftop Stars with a test save, then connect Space Blocks before it in story order. Verify that both installations survive a reload before extending the sequence.
+
+The journey branch then recorded the following play order.
 
 The [first 15–20 minutes](../../ORDER_OF_OPERATIONS.md#the-first-1520-minutes) now start with First Contact and Space Blocks. Use the installed Assembly checkpoint for the planned Rooftop Stars return.
 

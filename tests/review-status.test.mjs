@@ -54,7 +54,12 @@ test('review status compares content, ignores private files and leaves the works
   const page = reportPage(report);
   assert.match(page, /user\/&lt;script&gt;/);
   assert.doesNotMatch(page, /<script>|PRIVATE_/);
-  assert.equal(page.match(/<a href=/g).length, 5);
+  assert.equal(page.match(/<a href=/g).length, 6);
+  assert.ok(page.includes('href="' + report.browser[0].launch + 'relay/">Relay Run</a>'));
+  assert.deepEqual(report.unity.filter(p => p.name.startsWith('Relay Run ')).map(p => p.artifact), [
+    'unity/SpaceDragon/Builds/RelayRun/Windows/RelayRun.exe',
+    'unity/SpaceDragon/Builds/RelayRun/Web/index.html',
+  ]);
   assert.match(page, /href="first-contact-offline\/First-Contact.html"/);
   assert.deepEqual(status(), ['current', 'current']);
   write('tools/first-contact/build.mjs', 'changed');
@@ -70,6 +75,9 @@ test('review distinguishes lost output, modified files and invalid or legacy rec
   write('dist/assets/main.js', 'tampered');
   write(portable + '/' + html, 'tampered');
   assert.deepEqual(status(), ['mismatch', 'mismatch']);
+  rmSync(join(root, 'dist/relay/index.html'));
+  assert.deepEqual(status(), ['missing', 'mismatch']);
+  write('dist/relay/index.html', 'relay/index.html');
   rmSync(join(root, 'dist/arena/index.html'));
   write(portable + '/receipt.json', '{bad');
   assert.deepEqual(status(), ['missing', 'unknown']);

@@ -6,6 +6,7 @@ button, textarea { font: inherit; }
 button { cursor: pointer; }
 button:disabled { cursor: default; opacity: .7; }
 button:focus-visible, a:focus-visible, canvas:focus-visible, textarea:focus-visible { outline: 2px solid #84e2ec; outline-offset: 4px; }
+.relay-link { color:#ffd778; font-weight:700; white-space:nowrap; text-decoration:none; }
 .dogfight-link { color: #bcb0fa; font-size: 12px; white-space: nowrap; text-decoration: none; }
 .arena-link { color: #8fe6d2; font-size: 12px; white-space: nowrap; text-decoration: none; }
 .eyebrow { color: #8bcfdb; font-size: 10px; line-height: 1.6; letter-spacing: .19em; font-weight: 650; }

@@ -13,6 +13,7 @@ const unityPlayers = [
   ['First Contact', 'Windows/SpaceDragon.exe', 'Web', '5194/space-dragon-unity/'],
   ['Playground', 'Playground/Windows/LukePlayground.exe', 'Playground/Web'],
   ['Arena', 'Arena/Windows/LukeArena.exe', 'Arena/Web'],
+  ['Relay Run', 'RelayRun/Windows/RelayRun.exe', 'RelayRun/Web'],
   ['Town Drive', 'TownDriveWindows/TownDrive.exe', 'TownDriveWeb', '5208/space-dragon-town-drive/'],
   ['Dogfight', 'DogfightWindows/SpaceDragonDogfight.exe', 'DogfightWeb', '5207/space-dragon-dogfight/'],
   ['Launch + Orbit', 'LaunchWindows/SpaceDragonLaunch.exe', 'LaunchWeb', '5195/space-dragon-launch/'],

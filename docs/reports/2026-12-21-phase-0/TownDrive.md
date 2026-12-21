@@ -8,6 +8,6 @@
 
 ## Next run
 
-Run `Record Space Dragon.cmd` for the [17 views and four movies](https://github.com/paulmalmquist/space_dragon/blob/cf24d5b996ae997ba963e2e514d139d7649502c6/docs/reports/2026-12-19-native-immersion.md). Match the build IDs across the player, gallery and movies. Play normally with `Start Space Dragon.cmd` in a separate session.
+Run `Record Space Dragon.cmd` for the [17 views and four movies](../2026-12-19-native-immersion.md). Match the build IDs across the player, gallery and movies. Play normally with `Start Space Dragon.cmd` in a separate session.
 
 Check the hall, threshold, driveway, boarding, road, neighborhood, approach, turn-in, parking, crossing, nursery, aisle, recovery, exit, reboarding, lot exit and return. Check that the display wakes after boarding and the wheel clears the driver’s view. Pick up the piece once and return to Jog Road. Sample real driving and both transitions separately. The recorded movie uses a fixed cadence and cannot establish frame times. This route ends before installation.

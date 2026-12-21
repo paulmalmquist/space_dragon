@@ -6,6 +6,12 @@ A family of five accidentally receives rescue equipment sent with an SOS. They r
 
 **Browser opening** · [First Contact](docs/reports/2026-12-18-first-contact.md) connects the computer, backyard, five suits, dragon scan and return to the town map. The practice space keeps its own save. Art, voices and room dimensions remain provisional. The physical Lenovo playtest and live deployment are pending.
 
+## Play Relay Run
+
+From a checkout with the public Git LFS assets and Node 24, run `npm ci` and `npm start`. Choose **Relay Run** on the home page, or open `/space-dragon/relay/` on the local server. For a portable file, run `npm run relay:offline` and open `artifacts/relay/Space-Dragon-Relay-Run.html` in a WebGL browser.
+
+Hold W or push the left stick up to follow the signal. Hold Shift or a trigger to sprint and tap Space or Cross/A to swing under a bridge. Walk into the luminous arrows to climb. After boarding, steer with A/D and rise or dive with W/S. Missing rings is safe. The [run report](docs/reports/2026-12-17-relay-run.md) includes Unity commands and the verification boundary.
+
 **Planned game location:** `paulmalmquist.com/space-dragon`. The existing homepage must remain intact. This is a target route, not a claim that the game is live.
 
 ## Start here

@@ -2,23 +2,25 @@
 
 **Working plan · Updated December 21, 2026** · [Current milestone](docs/plans/CURRENT_MILESTONE.md) · [What works today](docs/project/STATUS.md) · [Idea inbox](ideas/INBOX.md)
 
-**[Phase 0 preflight](docs/reports/2026-12-21-phase-0/README.md) comes first.** Merge the journey and Relay Run, then test on Windows. The longer-term milestone is a child coming back tomorrow. They press Continue, see yesterday’s part on the unfinished dragon, hear a little more of the SOS and know where to go next.
+**Phase 0 comes first.** Review [all eight Unity scenes](docs/reports/2026-12-21-phase-0/README.md) before extending them. The longer-term goal remains a child pressing Continue the next day and recognizing the part they installed.
 
 ## Start here
 
 | Work | Next move | What to bring back |
 | --- | --- | --- |
-| Build · Astra | Follow the [story-to-build handoff](docs/plans/STORY_TO_BUILD_HANDOFF.md) (SD-148). Phase 0 first: merge the two Codex branches, then run every Unity scene on the pinned Editor. | One receipt per Unity entry with test counts and frame times, and Paul's first play notes. |
+| Build · Astra | Follow [SD-148](docs/plans/STORY_TO_BUILD_HANDOFF.md). Use the same integration revision on the Lenovo with Unity 6000.6.7f1, one Editor at a time. | [Scene receipts](docs/reports/2026-12-21-phase-0/README.md), measured frame times and one player capture. |
 | Story · Paul | Read [the machine and its acolytes](docs/story/THE_MACHINE_AND_ITS_ACOLYTES.md) (SD-130 to SD-132): Morrow's parts, the five yeses, the playbook, Ferro and the Appraiser. Then read [the storybook](docs/story/storybook/README.md): Act I in chapters 1–9 (The Passenger now first, everyone flying), then The Crossing and the first Market Moon chapters, 10–12 (SD-121). Say what to keep, cut or change, especially who goes on each mission and the deepened [Market Moon plan](docs/story/worlds/P1_MARKET_MOON.md). Then react to the [machine-god treatment](docs/story/MACHINE_GOD_AND_ELEMENTAL_SUITS.md) and describe the family’s first ordinary evening on Viera, where the secret act begins. | Reactions to the chapters are enough to write 7–9. Yes, no or changes on the treatment’s [open questions](docs/story/MACHINE_GOD_AND_ELEMENTAL_SUITS.md#8-open-questions). |
 | Unity player · team | [Record the trip](docs/reports/2026-12-19-native-immersion.md) from the front hall to the pickup and back to Jog Road. | Four Windows player videos with a matching build ID. Compare the [minivan interior](docs/reports/2026-12-19-native-immersion.md#inside-the-minivan) with both private photos during boarding and reboarding. |
 | Review environments · team | [Clean up and sync the review builds](REVIEW_ENVIRONMENTS.md#cleanup-and-sync-checklist) before comparing them. See the [complete proposed menu](REVIEW_ENVIRONMENTS.md#proposed-review-menu). | One current launch path per build, each showing its revision, scene, save scope and last verification. Preserve rollback copies. |
-| Playability · team | [Play the opening minute](docs/reports/2026-12-18-first-contact.md). Regenerate First Contact on Windows. Compare Luke’s movement with the [Relay Run draft](https://github.com/paulmalmquist/space_dragon/pull/38). | One uncut controller recording, performance measurements and the first three things that broke the illusion. |
+| Playability · team | Paul and the kids play the journey, Arena with Dad and Dogfight after the technical checks. | First action, hesitation, help and replay choice for each. |
 | Environment · team | [Walk from home](docs/reports/2026-12-18-drive-from-home.md), drive through the neighborhood, then follow the Home Depot signal from the flowers to the covered aisle. | Mark the first break in continuity against [H09, N01, N06 and N09](ASSET_CHECKLIST.md). Compare camera height, tire contact, door timing and pedestrian motion. |
-| Campaign · team | Connect one trip from the map to a component and back. Repeat with a different pair of powers. | A fresh save that survives both installations and resumes at the next objective. |
+| Campaign · later | Start the story with [The Passenger](docs/story/storybook/CH02_THE_PASSENGER.md). The garden center is an extra place and its part has no assigned role. | Preserve the existing practice saves until the shared save is tested. |
 
 **Current evidence.** The browser First Contact sequence reaches the town map. Relay Run has a separate practice save. Its [browser and simulation checks](https://github.com/paulmalmquist/space_dragon/actions/runs/50209442446) and [simulated controller checks](https://github.com/paulmalmquist/space_dragon/actions/runs/50209442442) passed on [the draft revision](https://github.com/paulmalmquist/space_dragon/commit/4062f1690f6ea0dc6d8dca3435c58fc31f4fc6b4). The connected campaign, Relay Run’s native player and physical controller feel still need evidence.
 
 ## While Paul writes
+
+These earlier prototype plans describe the existing review routes. SD-148 sets the build order. The first recovery in the new story is The Passenger. Keep all characters generic and exclude family photos, likenesses and voices.
 
 **SD-108–110 · From the hall to a dragon piece.** [Unity and C# own the trip](docs/decisions/2026-12-18-unity-authority.md). The [browser study](docs/reports/2026-12-18-drive-from-home.md) remains available for comparison. Record control feel and visual feedback from the native player.
 
@@ -36,15 +38,15 @@ The [parallel work proposed under SD-001](ideas/INBOX.md#work-while-the-story-is
 | Controls and companion · 2, 4, 8 | Use Luke’s existing practice course for starts, stops, swing release, missed grabs and landing. Walk the same character through the patio door with a sidekick. | An uncut pass showing the next landing, immediate steering after release and a companion who catches up without blocking the door. Compare keyboard and physical controller on Windows when available. |
 | Progress and sound · 6, 9, 13 | Compare the first SOS note with the module seating on the Core. Interrupt sorting, carrying and the reveal. | Reopening the game keeps the same part count, assistance record and note. |
 
-**Make the second trip different.** With Assembly in the save, introduce [Rooftop Stars](docs/story/scripts/A1-04-M2_ROOFTOP_STARS.md). Keep the missed grab safe. Test the teaching ledge and the sling with Maria before joining the missions.
+**Earlier second trip proposal.** With Assembly in the save, introduce [Rooftop Stars](docs/story/scripts/A1-04-M2_ROOFTOP_STARS.md). Keep the missed grab safe. Test the teaching ledge and the sling with Maria before joining the missions.
 
-**Then prove it works twice.** Keep Space Blocks first for players. A fresh player should finish both trips in order, quit and find both parts on the same unfinished dragon.
+**Then prove it works twice.** The prototype placed Space Blocks first. A fresh player should finish both trips in order, quit and find both parts on the same unfinished dragon.
 
 **Keep flexible for the story.** Paul can write the family’s reasons for answering and staying on Viera while the team tests the route. Wait for the relevant scene draft before recording final voices, timing cutscenes, scoring reveals or building locations that only appear in that scene.
 
 ## The first 15–20 minutes
 
-This is the **player’s order** for the proposed first connected session. The time is a pacing target.
+This is the earlier connected prototype checklist. The time is a pacing target. Review it as built before changing the opening.
 
 - [x] [Browser opening](docs/reports/2026-12-18-first-contact.md) · Begin at the living-room computer. Let the player notice the broken transmission.
 - [x] [Browser opening](docs/reports/2026-12-18-first-contact.md) · Follow the crash into the backyard. Discover the equipment, meet the suits and use Lyla’s scan to open the town map.
@@ -53,7 +55,7 @@ This is the **player’s order** for the proposed first connected session. The t
 - [ ] Return home and install it. Change the dragon, the room and the music in ways the player can point out.
 - [ ] Quit and select Continue. The part is still there, the reward happened once and the next destination is clear.
 
-**Build order differs from play order.** Prototype Luke’s *Rooftop Stars* first because the climb and camera already have a reference. Put Luna and Lyla’s *Space Blocks* first in the playable story, as drafted. Keep dragon flight in a separate rehearsal until assembly is complete in the campaign.
+**Previous build order.** Rooftop Stars was proposed first for its existing climb and camera. Space Blocks became playable first. [The handoff](docs/plans/STORY_TO_BUILD_HANDOFF.md) puts The Passenger first in the campaign.
 
 ## The 16 production priorities
 
@@ -76,7 +78,7 @@ Use the [existing Unity project and C#](docs/decisions/2026-12-18-unity-authorit
 
 - [ ] **Clean up and sync all review environments · [SD-103](ideas/INBOX.md#review-environment-cleanup-and-sync).** Use the [register](REVIEW_ENVIRONMENTS.md) to verify browser, portable and Unity builds against one review revision. Label intentional differences and drafts. Test every current shortcut before archiving stale ones.
 - [ ] **Review menu · [proposal](REVIEW_ENVIRONMENTS.md#proposed-review-menu).** Start with First Contact, house views, movement, the audio mix and return checkpoints. The [local inventory](REVIEW_ENVIRONMENTS.md#local-review-status) opens current browser builds. Add native build evidence and shared presets for the remaining reviews.
-- [ ] Generate and play [Playground and Arena](docs/engineering/UNITY_PLAYGROUND_HANDOFF.md), [Dogfight](docs/engineering/UNITY_DOGFIGHT_HANDOFF.md) and Relay Run on its own revision. Check actual models, materials, lighting, controls and audible cues outside the Editor.
+- [ ] Generate and play [Playground and Arena](docs/engineering/UNITY_PLAYGROUND_HANDOFF.md), [Dogfight](docs/engineering/UNITY_DOGFIGHT_HANDOFF.md) and Relay Run on the same integration revision. Check actual models, materials, lighting, controls and audible cues outside the Editor.
 - [ ] Capture the same route with keyboard and a physical PlayStation controller. Record load time, memory, input response and stalls. Proposed starting target at 1280 × 720 is 95% of frames within 33.3 ms over two minutes, with 16.7 ms as the stretch target.
 
 ### 3. Character design
@@ -114,7 +116,7 @@ The [opening route](docs/reports/2026-12-18-first-contact.md) covers H01–H06. 
 
 ### 7. First missions
 
-- [ ] **Build next · [Rooftop Stars](docs/story/scripts/A1-04-M2_ROOFTOP_STARS.md).** Start from a test save at the second recovery. Follow picture flags and climb a fictional school exterior. Recover Navigation, install it and reveal the fading star. The mission must be finishable before receiving its own unlock.
+- [ ] **Later · [Rooftop Stars](docs/story/scripts/A1-04-M2_ROOFTOP_STARS.md).** Start from a dedicated practice save. Follow picture flags and climb a fictional school exterior. Recover Navigation, install it and reveal the fading star. The mission must be finishable before receiving its own unlock.
 - [x] **Browser trip · [Space Blocks](docs/reports/2026-12-18-space-blocks.md).** Match the shapes, find the robot, bring Assembly through the house and install it. One note returns. Native play and final script review remain open.
 - [ ] Play both in story order without a developer menu. Take the second trip using the same map, travel, reward and save systems as the first.
 
@@ -155,7 +157,7 @@ The [opening route](docs/reports/2026-12-18-first-contact.md) covers H01–H06. 
 
 ### 15. Campaign
 
-- [ ] Finish Earth. The [draft order](docs/story/scripts/README.md) continues through *Heavy Haul*, *The Passenger*, *Parking Lot Chase* and *Countdown*, then *Across the Street* and *The Answer*. The Earth mission count remains open. Let the family hear the full SOS and decide together before departure.
+- [ ] Finish Earth in the [storybook order](docs/story/storybook/README.md). The older [production scripts](docs/story/scripts/README.md) remain available for comparison.
 - [ ] Plan the 25 off-Earth slots below. Finish one five-mission planet from arrival through departure. Prove one contrasting mission on the second planet with the same tools before scaling up.
 - [ ] Play from the living-room computer through the final move to Viera. Verify every planet transition, ability, musical contribution, interrupted journey and resumed save.
 - [ ] After the credits, open the secret Earth act from the same save. Keep it hidden from menus and the map until then.
@@ -197,7 +199,7 @@ Paul can send a sentence, a scene, a correction, a reference or a playtest obser
 
 | Date | Source | Change | Next review |
 | --- | --- | --- | --- |
-| 2026-12-21 | [SD-148 follow-up](ideas/INBOX.md#phase-0-execution) | Kept the first play session ahead of any new features. Tested the pinned inputs in isolation. | [Integration, Lenovo checks and owner play](docs/reports/2026-12-21-phase-0/README.md) |
+| 2026-12-21 | [SD-148 follow-up](ideas/INBOX.md#phase-0-execution) | Put the integrated scene checks ahead of new work. The owner requires observation before extending unplayed scenes. | [Windows verification and play notes](docs/reports/2026-12-21-phase-0/README.md) |
 | 2026-12-19 | [SD-113](ideas/INBOX.md#minivan-cockpit-references) | Added N06 to the same rehearsal. Priorities unchanged. | Compare the driver doorway and the center stack in one build. |
 | 2026-12-19 | [SD-112](ideas/INBOX.md#native-immersion-and-player-videos) | Focused the next review on all six immersion changes together. Priority order unchanged. | [Record and review the Windows player](docs/reports/2026-12-19-native-immersion.md). |
 | 2026-12-18 | [SD-111](ideas/INBOX.md#unity-journey-immersion) | Extended the Unity trip through reboarding. Native review remains first. | [Review the new light, sound and motion](docs/reports/2026-12-18-unity-immersion.md) on Windows. |

@@ -1,8 +1,6 @@
 # What comes next
 
-**SD-148 · December 21.** The owner confirmed both branches were idle. The journey is the first merge. Relay Run follows. [Preflight](../reports/2026-12-21-phase-0/README.md) covers the pinned snapshots. The Windows and owner checks remain open.
-
-**SD-148 · December 21, 2026.** The [story-to-build handoff](../plans/STORY_TO_BUILD_HANDOFF.md) is the ordered path now. Phase 0 runs the existing labs below on the pinned Editor and folds in the Codex branches' journey work. Later phases build the campaign spine, the family kit, the Act I mission template, the dragon, the off-Earth foundation and the Market Moon slice, each with its own test lab.
+**SD-148 · December 21, 2026.** The [story-to-build handoff](../plans/STORY_TO_BUILD_HANDOFF.md) is the ordered path now. The [Phase 0 candidate](../reports/2026-12-21-phase-0/README.md) brings together the journey and Relay Run. Run all eight scenes on the Lenovo before Paul reviews the journey, Arena and Dogfight. Later phases build the campaign spine, the family kit, the Act I mission template, the dragon, the off-Earth foundation and the Market Moon slice, each with its own test lab.
 
 **SD-113 · December 19, 2026.** Compare [the cabin](../reports/2026-12-19-native-immersion.md#inside-the-minivan) against both views during the same SD-112 player review. Check map clearance and look for wheel or shadow separation at the raised crossing.
 
@@ -21,6 +19,8 @@
 **SD-103 · Before comparing builds.** [Organize the review environments](../../REVIEW_ENVIRONMENTS.md). Start the [proposed review menu](../../REVIEW_ENVIRONMENTS.md#first-rollout) with a repeatable opening. Record revision and scene, pair each current shortcut with its receipt and verify fresh and returning sessions. Keep one working rollback per build.
 
 **SD-102 · Opening minute.** [Reproduce the trip](../reports/2026-12-18-first-contact.md) with a fresh save. Check which way the player looks after the impact and whether they need a reminder to come home. Repeat with sound off. Regenerate First Contact on Windows and verify contact, clipping and recovery from each checkpoint. Then build the first component installation with a visible ship change and a matching musical change.
+
+**SD-101 · Relay Run.** Run the [Unity setup and player checks](../reports/2026-12-17-relay-run.md) on the pinned Editor. Compare the roof transition, wing clearance, stride and frame pacing with the playable browser chapter. Preserve the existing Dogfight and Tunnel Run work when integrating a later campaign handoff.
 
 **Dogfight — next for SD-095, in order.** The first three need the Lenovo; the fourth needs the owner.
 
