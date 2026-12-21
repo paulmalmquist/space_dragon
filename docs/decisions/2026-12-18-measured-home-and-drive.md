@@ -1,0 +1,10 @@
+# A measured home, a first return and a separate driving review
+
+December 18, 2026 · [SD-106](../../ideas/INBOX.md#bringing-the-part-home) and [SD-107](../../ideas/INBOX.md#driving-after-the-house)
+
+Paul confirmed using the plan as the in-game house reference, then continuing work on the road. His request to watch for anything that breaks immersion applies to future reviews. This changes the development order for the first two missions. The preschool was already the nearest signal in the playable map. Building that trip first lets us test the real homecoming immediately. Rooftop Stars follows. The script, character styling, specific furnishings and road dressing remain proposals.
+
+- Use the appraisal for the floor polygons and room relationships and the walkthrough for visible finishes. Interior openings, furniture and façade proportions are provisional. Keep the appraisal, address and original media out of new game assets, reports and builds.
+- Use a navigable cutaway during the first return. [One layout](../../src/game/home/blueprint.ts) feeds browser collision and [the Unity export](../../tools/unity/sync-home-plan.mjs). The original close-up room set and acrobatics practice retain their own camera and collision coordinates until the new layout is approved and the existing traversal tests pass at the new scale.
+- The driving review stays independently playable with a separate save. Its home exterior takes proportions from the plan and fits the existing lot. The street and water geometry keep their current source data, route identity and invented return segment.
+- Treat every new touch as a claim about place. Check it from a moving driver's seat, a stopped car and a reverse approach. A missing curb cut, repeated house, unsupported sign, frozen instrument, abrupt change of sound or vehicle crossing a solid object belongs in the [review log](../reports/2026-12-18-town-drive.md). Capture a comparison at the same viewpoint and keep a regression check when one can measure the problem.

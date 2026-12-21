@@ -70,7 +70,7 @@ namespace SpaceDragon.Editor
             Box("computer.desk", new Vector3(2.6f, .18f, 1.1f), new Vector3(-4, 1.1f, 1), warm, environment);
             foreach (float x in new[] { -5f, -3f }) Box("desk.leg." + x, new Vector3(.12f, 1.1f, .8f), new Vector3(x, .55f, 1), dark, environment);
             Box("computer.display-frame", new Vector3(1.6f, 1, .14f), new Vector3(-4, 1.8f, 1.3f), dark, environment);
-            Box("computer.signal-screen", new Vector3(1.4f, .8f, .03f), new Vector3(-4, 1.8f, 1.21f), cyan, environment);
+            var signalScreen = Box("computer.signal-screen", new Vector3(1.4f, .8f, .03f), new Vector3(-4, 1.8f, 1.21f), cyan, environment);
             Box("computer.stand", new Vector3(.16f, .45f, .18f), new Vector3(-4, 1.3f, 1.3f), dark, environment);
             Box("computer.keyboard", new Vector3(1, .06f, .35f), new Vector3(-4, 1.23f, .7f), dark, environment);
             Box("home.sofa", new Vector3(2.8f, .6f, 1.1f), new Vector3(-4.6f, .4f, -1.8f), fabric, environment);
@@ -140,12 +140,15 @@ namespace SpaceDragon.Editor
             var experience = new GameObject("FirstContactCandidate").AddComponent<FirstContactExperience>();
             experience.Configure(controller, pod.transform, lid, camera, pod.GetComponentInChildren<Animator>(), clip);
             experience.ConfigureReflectionProbe(reflection);
+            var pose = SpaceDragon.Playground.Editor.LukePlaygroundProject.TryDressContactPlayer(
+                player.transform, capsule.GetComponent<Renderer>(), signalScreen.transform, pod.transform, lid);
+            experience.ConfigurePose(pose);
 
             EditorSceneManager.MarkSceneDirty(scene);
             if (!EditorSceneManager.SaveScene(scene, ScenePath)) throw new IOException("Failed to save generated scene.");
             EditorBuildSettings.scenes = new[] { new EditorBuildSettingsScene(ScenePath, true) };
             AssetDatabase.SaveAssets();
-            WriteSetupReceipt(pod, clip, emissionCorrections);
+            WriteSetupReceipt(pod, clip, emissionCorrections, pose != null);
             Debug.Log("SPACE_DRAGON_SETUP_OK " + ScenePath);
         }
 
@@ -416,11 +419,12 @@ namespace SpaceDragon.Editor
         [Serializable] class SetupEvidence
         {
             public string unityVersion, scene, podAsset, animation, createdUtc;
+            public bool genericStandInAttached;
             public int meshCount, triangles;
             public string[] graphicsAPIs, requiredNodes;
             public PodEmissionEvidence[] emissionCorrections;
         }
-        static void WriteSetupReceipt(GameObject pod, AnimationClip clip, PodEmissionEvidence[] emissionCorrections)
+        static void WriteSetupReceipt(GameObject pod, AnimationClip clip, PodEmissionEvidence[] emissionCorrections, bool standIn)
         {
             var meshes = pod.GetComponentsInChildren<MeshFilter>(true);
             var requiredNodes = new[] { "pod_root", "hinge_pod_lid", "pod_lid" };
@@ -431,7 +435,7 @@ namespace SpaceDragon.Editor
             if (triangles != 6376) throw new InvalidDataException("Pod triangle identity changed: expected 6376, imported " + triangles);
             var evidence = new SetupEvidence { unityVersion = Application.unityVersion, scene = ScenePath, podAsset = PodPath,
                 animation = clip.name, createdUtc = DateTime.UtcNow.ToString("O"), meshCount = meshes.Length,
-                triangles = triangles,
+                triangles = triangles, genericStandInAttached = standIn,
                 graphicsAPIs = PlayerSettings.GetGraphicsAPIs(BuildTarget.WebGL).Select(a => a.ToString()).ToArray(),
                 requiredNodes = requiredNodes, emissionCorrections = emissionCorrections };
             Directory.CreateDirectory("Builds");

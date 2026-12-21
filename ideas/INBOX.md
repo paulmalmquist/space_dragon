@@ -875,6 +875,98 @@ Owner follow-up in Space Dragon chat after reviewing Relay Run and the proposed 
 
 **SD-001 · CONFIRMED planning request.** Maintain the [order of operations](../ORDER_OF_OPERATIONS.md) as ideas and playtest evidence arrive. The first goal is a connected recovery, installation and return to a changed save. Individual mission pitches, writing prompts and performance targets remain proposals. The request covers documentation only.
 
+### Bringing the part home
+
+December 18, 2026 · Paul · SD-106
+
+> Ok continue
+>
+> Can you search good drive for my houses floor plan
+>
+> [Private address withheld]
+>
+> Use that as reference for our house in the game
+
+**CONFIRMED · in-progress.** Use the owner-supplied house reference. Continue the first component trip. The script, furniture and staging choices remain proposals. The private appraisal stays outside the repository. [Model and mission](../docs/reports/2026-12-18-space-blocks.md) · [Ledger](../docs/project/IDEA_LEDGER.md).
+
+### Walk from home
+
+December 18, 2026 · Paul · SD-108
+
+> Ok go ahead and work on all five in parallel. Take as long as you need. I really want to get to the point where I can walk out of my house, get in the van and drive through a neighborhood that feels real.
+
+**CONFIRMED · in-progress.** [Start in the hall](../docs/reports/2026-12-18-drive-from-home.md). Evaluate continuity, character movement, surroundings, street activity and performance together. Keep the actual driving check separate from campaign approval.
+
+### Home Depot garden center
+
+December 18, 2026 · Paul · SD-109
+
+> I uploaded a video to the Google Drive root. Please file it with other space dragon assets but use it as reference for Home Depot, a place where we can find a piece of the dragon.
+
+**CONFIRMED · in-progress.** [Location and recovery](../docs/decisions/2026-12-18-drive-from-home.md) are confirmed. [NR-10](../docs/world/REFERENCE_LOG.md#nr-10--garden-center-walkthrough) records the visual reference. The exact shelf and the component design are proposed.
+
+### Driving after the house
+
+December 18, 2026 · Paul · SD-107
+
+> After that get started on the driving area and continue refining that experience and environment visuals
+
+> I want you to be vigilant on things that cause a lack of immersion and creative on how to solve these issues by enriching the environment with detail that makes you feel like you’re in a real place
+
+**CONFIRMED · in-progress.** Apply the [immersion review](../REVIEW_ENVIRONMENTS.md#what-breaks-the-illusion) to each environment. Follow the reference drive from the court to the main road. Check the cabin and chase cameras, route guidance and pavement after rain. Keep the invented section identified and driving progress separate. [Drive review](../docs/reports/2026-12-18-town-drive.md) · [Environment list](../ASSET_CHECKLIST.md).
+
+### Four parallel tracks for the first minute
+
+December 18, 2026 · Space Dragon chat
+
+> Ok go ahead and work on all four in parallel. Get through as much of 1-8 as you can while I write the story. Take as long as you need.
+
+**SD-105 · CONFIRMED work request · in progress.** Work on test reliability, the interior, the front of the house and lighting together. Carry the same build through the street, movement, family reactions and the interruption on launch night. See the [eight review items](../docs/reports/2026-12-18-launch-and-street.md) and [asset register](../ASSET_CHECKLIST.md). Room dimensions, the exterior and the timing of the performance are provisional. Paul retains the story and approval of the house.
+
+### Another pass at the house
+
+December 18, 2026 · Space Dragon chat
+
+> Ok when you’re done move on to the next thing we can do
+>
+> I made a video of the interior
+>
+> Maybe take another pass at my house
+
+**SD-104 follow-up · CONFIRMED direction · in progress.** Compare the [browser house tour](../docs/reports/2026-12-18-house-tour.md) with the [interior walkthrough](../docs/REFERENCE_HOME_VIDEO.md). The room connections are estimates. [H01–H07](../ASSET_CHECKLIST.md#house-register) await Paul’s review of layout, art and release.
+
+### Photorealistic surroundings
+
+December 18, 2026 · Space Dragon chat
+
+> Ok looking pretty good. Let’s get the surroundings to be photorealistic please.
+
+**SD-104 · CONFIRMED art direction · in progress.** Start with the surroundings the player sees on the [walk to the pod and back](../docs/reports/2026-12-18-home-light.md). Review the light, materials, planting and sense of scale at the desk, threshold and lawn. Keep [H01–H06](../ASSET_CHECKLIST.md#house-register) open for layout and art review.
+
+### Proposed review menu
+
+December 18, 2026 · Space Dragon chat
+
+> Also based on our check list of things to do, lets suggest the complete list of review environments we’d need
+
+**SD-103 follow-up · CONFIRMED request for a proposal.** [Six sections and 24 review options](../REVIEW_ENVIRONMENTS.md#proposed-review-menu) cover the 16 priorities. Use existing scenes and checkpoint presets wherever possible. Menu structure and sequencing are PROPOSED.
+
+### Review environment cleanup and sync
+
+December 18, 2026 · Space Dragon chat
+
+> Add to the list a cleanup and sync of all of the review environments, get organized there
+
+**SD-103 · CONFIRMED priority · in progress.** Put [review cleanup and sync](../REVIEW_ENVIRONMENTS.md) under Engine in the [production order](../ORDER_OF_OPERATIONS.md#2-engine). Inventory recorded. Compare the builds on the review machines, keep the current versions easy to open and archive stale shortcuts after validating their replacements. Preserve saves and sources.
+
+### Play the first minute while Paul writes
+
+December 18, 2026 · Space Dragon chat
+
+> Ok go ahead and start coding. Work on all six in parallel while I write the story. Let’s get that first minute of gameplay as good as possible. Take as long as you need.
+
+**SD-102 · CONFIRMED implementation direction · in progress.** [First Contact](../docs/reports/2026-12-18-first-contact.md) connects the home, family, camera, dragon projection, checkpoint and music work. The author retains the story. The [production order](../ORDER_OF_OPERATIONS.md#while-paul-writes) tracks the next playtest. The house proportions, stand-ins and new sound remain open for review.
+
 ### Work while the story is being written
 
 December 18, 2026 · Space Dragon chat
@@ -1844,3 +1936,37 @@ Later owner instruction, November 22, 2026:
 > Can you push all work to main
 
 Routing receipt: **OWNER INSTRUCTION, done**, under SD-095. `main` was moved forward from `5b86dda` to `ea1fc65` with no history rewritten; PR #35, PR #36 and PR #37 closed as merged. It replaces the November 1 instruction that PR #35 be opened for review only and not merged. It is not a deployment, and none was made. [Record](../docs/decisions/2026-11-20-dogfight-and-traversal-integration.md).
+
+## Unity and C# as the source of truth
+
+December 18, 2026 · Paul · SD-110
+
+> Ok go ahead and make Unity and C# the source of truth. Get the entire experience from walking out of my house to finding the dragon piece at Home Depot working in Unity. Take as long as you need.
+
+Confirmed. [Production decision](../docs/decisions/2026-12-18-unity-authority.md) · [Journey and tests](../docs/reports/2026-12-18-unity-journey.md). Follow SD-108 and SD-109 through the same Unity session. Keep the component's story role open for Paul.
+
+## Unity journey immersion
+
+December 18, 2026 · Paul · SD-111
+
+> Ok go
+
+Paul approved continuing the Unity gameplay review and improving lighting, animation and immersion on the home to Home Depot trip. [Implementation, controls and review](../docs/reports/2026-12-18-unity-immersion.md). The return walk, local gallery and steady camera are implementation choices. The actual native review remains open.
+
+## Native immersion and player videos
+
+December 19, 2026 · Paul · SD-112
+
+> Can you make some videos for me so I can see where we are
+
+> Ok go ahead and tackle all six of those immersion gaps in parallel. Take as long as you need. I want to see videos from the actual Unity build when you’re done.
+
+Confirmed. [Implementation and capture plan](../docs/reports/2026-12-19-native-immersion.md) covers street detail, vegetation, materials, lighting, traffic and the parking transition. The player recording and visual review are still open.
+
+## Minivan cockpit references
+
+December 19, 2026 · Paul · SD-113
+
+> Please continue the previous chats session on developing space dragon. Included are two helpful assets you can file. the inner cockpit of the minivan
+
+Confirmed. [NR-11](../docs/world/REFERENCE_LOG.md#nr-11--minivan-cockpit) records both views. The new cabin geometry and display timing are a first pass for [N06 review](../docs/reports/2026-12-19-native-immersion.md#inside-the-minivan). Keep the two source photos with the private driving references.

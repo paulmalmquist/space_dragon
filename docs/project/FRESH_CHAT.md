@@ -1,6 +1,8 @@
 # Continue Space Dragon from a fresh chat
 
-**Start with [Phase 0](../reports/2026-12-21-phase-0/README.md).** The branch names and tested inputs are in the receipt. Keep family likenesses, photos and voices out of the game. No new work on scenes awaiting play.
+**SD-148 · December 21.** The owner confirmed both branches were idle. The journey is the first merge. Relay Run follows. [Preflight](../reports/2026-12-21-phase-0/README.md) covers the pinned snapshots. The Windows and owner checks remain open.
+
+**Production starts in [Unity and C#](../decisions/2026-12-18-unity-authority.md).** Read the [Windows journey receipt](../reports/2026-12-18-unity-journey.md) before comparing builds or editing the house, driving or garden center.
 
 **Latest SD-086 direction and artifact:** use the [dragon-shaped spacecraft decision](../decisions/2026-11-01-dragon-shaped-spacecraft.md) and final **`oscar-spacecraft-v002`** [receipt/gallery](../reports/2026-11-01-dragon-spacecraft-pass.md). Stable metallic wings/visible propulsion replace organic flapping for the Oscar runtime profile; B is a held finite-energy turn, Q/E remain fresh-press rolls, and left mouse fires instantaneous twin wing lasers. Closer camera, richer charged effects and satellite scenery are verified by **103 Unity tests**, build, **11/11 Chrome cases per backend** and separate AI image review (~**59.70 / 59.41 fps** short samples). The v009 Blender source and original GLBs/clips are unchanged and recoverable; do not claim a new baked spaceship model. Preserve active spelling/dodging and saves. Human quality/release and remaining framing/material/cloud/fire limitations stay open. This is historical evidence for SD-086.
 

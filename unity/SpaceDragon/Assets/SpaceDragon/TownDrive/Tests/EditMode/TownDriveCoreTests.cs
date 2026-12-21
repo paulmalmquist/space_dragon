@@ -46,6 +46,69 @@ namespace SpaceDragon.TownDrive.Tests
         }
 
         [Test]
+        public void GuidanceKeepsTheTurnThroughTheCurveAndUsesItsExitStreet()
+        {
+            var state = simulation.CreateState();
+            var destinations = new[] { "Green Island Boulevard", "Winston Trails South", "Hypoluxo Road",
+                "Jog Road", "Lantana Road", "Hagen Ranch Road", "Invented return connector",
+                "Invented return connector", "Green Island Boulevard", "Starpass Court", "Home turnaround" };
+            Assert.That(data.route.turns.Length, Is.EqualTo(destinations.Length));
+            for (int i = 0; i < destinations.Length; i++)
+            {
+                var turn = data.route.turns[i];
+                state.routeS = turn.approachS - 7;
+                var before = new DriveGuidance(route, state, null);
+                Assert.That(before.TurnId, Is.EqualTo(turn.id));
+                Assert.That(before.Direction, Is.EqualTo(turn.direction));
+                Assert.That(before.Destination, Is.EqualTo(destinations[i]));
+                Assert.That(before.Metres, Is.EqualTo(7).Within(Tolerance));
+                Assert.That(before.Turning, Is.False);
+                state.routeS = turn.exitS - .01;
+                var inside = new DriveGuidance(route, state, null);
+                Assert.That(inside.Turning, Is.True);
+                Assert.That(inside.TurnId, Is.EqualTo(turn.id));
+                state.routeS = turn.exitS + .01;
+                Assert.That(new DriveGuidance(route, state, null).TurnId, Is.Not.EqualTo(turn.id));
+            }
+            var home = new DriveGuidance(route, state, null);
+            Assert.That(home.Destination, Is.EqualTo("Home driveway"));
+            Assert.That(home.Progress, Is.LessThan(1));
+            state.completed = true;
+            state.routeS = 0;
+            var done = new DriveGuidance(route, state, null);
+            Assert.That(done.Progress, Is.EqualTo(1));
+            Assert.That(done.TurnId, Is.Empty);
+        }
+
+        [TestCase(18, "green")]
+        [TestCase(21, "amber")]
+        [TestCase(24, "red")]
+        public void GuidanceReadsTrafficWithoutRunningItOrEditingTheDrive(double elapsed, string phase)
+        {
+            var traffic = new DriveTraffic(route, 0, elapsed);
+            var state = simulation.CreateState();
+            state.routeS = route.Data.homeExitSignalS - 24;
+            state.yaw = route.PointAtDistance(state.routeS).yaw;
+            state.speed = 14;
+            string before = JsonUtility.ToJson(state);
+            var cue = new DriveGuidance(route, state, traffic);
+            Assert.That(cue.SignalPhase, Is.EqualTo(phase));
+            Assert.That(cue.SignalMetres, Is.EqualTo(24).Within(Tolerance));
+            Assert.That(cue.SlowDown, Is.True);
+            Assert.That(traffic.ElapsedSeconds, Is.EqualTo(elapsed));
+            Assert.That(JsonUtility.ToJson(state), Is.EqualTo(before));
+            state.yaw += Math.PI;
+            cue = new DriveGuidance(route, state, traffic);
+            Assert.That(cue.WrongWay, Is.True);
+            Assert.That(cue.SignalPhase, Is.Empty);
+            state.speed = -2;
+            Assert.That(new DriveGuidance(route, state, traffic).SignalPhase, Is.Empty);
+            state.routeS += 26;
+            state.speed = 0;
+            Assert.That(new DriveGuidance(route, state, traffic).SignalPhase, Is.Empty);
+        }
+
+        [Test]
         public void FrozenExportRetainsCorrectedGeographyAndCompatibilityIds()
         {
             Assert.That(data.schemaVersion, Is.EqualTo(1)); Assert.That(fixtures.schemaVersion, Is.EqualTo(1));

@@ -1,3 +1,6 @@
+import { copySpaceBlocks, isSpaceBlocks } from './space-blocks.ts';
+import type { SpaceBlocks } from './space-blocks.ts';
+
 /** First Contact rules. This module has no renderer, DOM, timer, or storage dependency. */
 export const SUIT_ORDER = ['paul', 'maria', 'luke', 'luna', 'lyla'] as const;
 export type CharacterId = typeof SUIT_ORDER[number];
@@ -23,6 +26,8 @@ export interface GameState {
   };
   /** Gameplay assistance only. This scan does not assess reading or record mastery. */
   scanAssisted: boolean;
+  /** Old map saves have no journey. Practice never owns this slot. */
+  mission?: SpaceBlocks;
 }
 
 export type StoryAction =
@@ -109,6 +114,7 @@ export function isGameState(value: unknown): value is GameState {
       !Number.isInteger(value.hintLevel) || ![0, 1, 2, 3].includes(value.hintLevel as number) ||
       typeof value.scanAssisted !== 'boolean' || !record(value.flags)) return false;
   const phase = value.phase as Phase;
+  if (value.mission !== undefined && (phase !== 'map' || !isSpaceBlocks(value.mission))) return false;
   const suits = value.suits;
   const flags = value.flags;
   if (suits.length > SUIT_ORDER.length || SUIT_ORDER.slice(0, suits.length).some((suit, index) => suits[index] !== suit)) return false;
@@ -138,5 +144,6 @@ export function copyGameState(state: GameState): GameState {
       coreAwake: state.flags.coreAwake, archiveCardSymbol: state.flags.archiveCardSymbol,
       mapRevealed: state.flags.mapRevealed, missionPreschoolAvailable: state.flags.missionPreschoolAvailable,
     }, scanAssisted: state.scanAssisted,
+    ...(state.mission ? { mission: copySpaceBlocks(state.mission) } : {}),
   };
 }

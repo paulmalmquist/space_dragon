@@ -346,8 +346,9 @@ namespace SpaceDragon.Playground.Editor
                 var min = new Vector3(F(solid.minX), F(solid.minY), F(solid.minZ));
                 var max = new Vector3(F(solid.maxX), F(solid.maxY), F(solid.maxZ));
                 if (solid.kind == "trunk" || id.StartsWith("playset-", StringComparison.Ordinal)) continue; // Drawn with their scenery below.
-                if (id == "computer-desk" || id == "sofa" || id == "trampoline" || id == "pod") continue;    // Drawn as furniture below.
-                if (solid.kind == "roof") Wedge(id, solid, m.roof, root);
+                if (id == "sofa" || id == "trampoline" || id == "pod") continue;    // Drawn as furniture below.
+                if (id == "computer-desk") Desk(solid, root, m);
+                else if (solid.kind == "roof") Wedge(id, solid, m.roof, root);
                 else if (id == "home-floor") Block(id, min, max, m.floor, root);
                 else if (id == "patio") Block(id, min, max, m.concrete, root);
                 else if (id == "trampoline-step") Block(id, min, max, m.playWood, root);
@@ -665,6 +666,23 @@ namespace SpaceDragon.Playground.Editor
         }
 
         // ---------- The living room ----------
+        static void Desk(Solid desk, Transform root, Palette m)
+        {
+            // The generated traversal solid owns the worktop height and footprint.
+            double x = (desk.minX + desk.maxX) * 0.5, top = desk.maxY;
+            double screenY = desk.minY + 1.36;
+            const double halfWidth = 0.6, halfHeight = 0.3375, bezel = 0.025;
+            Block("desk.top", desk.minX, desk.maxX, top - 0.07, top, desk.minZ, desk.maxZ, m.deckWood, root);
+            Block("desk.side-w", desk.minX, desk.minX + 0.06, desk.minY, top - 0.07, 0.5, 1.5, m.deckWood, root);
+            Block("desk.side-e", desk.maxX - 0.06, desk.maxX, desk.minY, top - 0.07, 0.5, 1.5, m.deckWood, root);
+            Block("desk.screen-back", x - halfWidth - bezel, x + halfWidth + bezel,
+                screenY - halfHeight - bezel, screenY + halfHeight + bezel, 1.31, 1.36, m.darkMetal, root);
+            Block("desk.screen", x - halfWidth, x + halfWidth, screenY - halfHeight, screenY + halfHeight, 1.303, 1.31, m.screenGlow, root, false);
+            Block("desk.screen-foot", x - 0.1, x + 0.1, top, screenY - halfHeight - bezel, 1.28, 1.36, m.darkMetal, root);
+            Block("desk.keys", x - 0.3, x + 0.3, top, top + 0.02, 0.78, 0.98, m.darkMetal, root, false);
+            Lamp("desk.screen-light", new Vector3(F(x), F(screenY), 0.7f), new Color(0.6f, 0.82f, 1), 2.4f, 4, root);
+        }
+
         static void BuildInterior(Transform parent, Palette m)
         {
             var root = new GameObject("Living-room").transform;
@@ -672,15 +690,6 @@ namespace SpaceDragon.Playground.Editor
             float floor = F(HomeBlockScenery.HomeFloor);
             // A pale ceiling just under the roof's dark underside; well above the hero's head.
             Block("room.ceiling", -7.4, -0.6, 2.5, 2.56, -2.9, 2.9, m.trim, root, false);
-            // Desk and screen (collision: computer-desk).
-            Block("desk.top", -5.3, -2.7, floor + 0.72, floor + 0.77, 0.45, 1.55, m.deckWood, root);
-            Block("desk.side-w", -5.3, -5.24, floor, floor + 0.72, 0.5, 1.5, m.deckWood, root);
-            Block("desk.side-e", -2.76, -2.7, floor, floor + 0.72, 0.5, 1.5, m.deckWood, root);
-            Block("desk.screen-back", -4.6, -3.4, floor + 0.86, floor + 1.18, 1.3, 1.345, m.darkMetal, root);
-            Block("desk.screen", -4.56, -3.44, floor + 0.89, floor + 1.15, 1.285, 1.3, m.screenGlow, root, false);
-            Block("desk.screen-foot", -4.1, -3.9, floor + 0.77, floor + 0.87, 1.28, 1.36, m.darkMetal, root);
-            Block("desk.keys", -4.3, -3.7, floor + 0.77, floor + 0.79, 0.78, 0.98, m.darkMetal, root, false);
-            Lamp("desk.screen-light", new Vector3(-4, floor + 1.05f, 0.7f), new Color(0.6f, 0.82f, 1), 2.4f, 4, root);
             // Sofa against the south wall (collision: sofa).
             Block("sofa.base", -6, -3.2, floor, floor + 0.42, -2.35, -1.25, m.sofa, root);
             Block("sofa.back", -6, -3.2, floor + 0.42, floor + 1.02, -2.35, -2.05, m.sofa, root);

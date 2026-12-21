@@ -1,8 +1,26 @@
 # What comes next
 
-**[Phase 0 preflight](../reports/2026-12-21-phase-0/README.md) · December 21.** Keep both source branches intact. The next steps are writer confirmation, two history-preserving merges and the eight Unity scene checks on the Lenovo. Paul and the kids then play the journey, Arena with Dad and Dogfight.
+**SD-148 · December 21.** The owner confirmed both branches were idle. The journey is the first merge. Relay Run follows. [Preflight](../reports/2026-12-21-phase-0/README.md) covers the pinned snapshots. The Windows and owner checks remain open.
 
 **SD-148 · December 21, 2026.** The [story-to-build handoff](../plans/STORY_TO_BUILD_HANDOFF.md) is the ordered path now. Phase 0 runs the existing labs below on the pinned Editor and folds in the Codex branches' journey work. Later phases build the campaign spine, the family kit, the Act I mission template, the dragon, the off-Earth foundation and the Market Moon slice, each with its own test lab.
+
+**SD-113 · December 19, 2026.** Compare [the cabin](../reports/2026-12-19-native-immersion.md#inside-the-minivan) against both views during the same SD-112 player review. Check map clearance and look for wheel or shadow separation at the raised crossing.
+
+**SD-112 · December 19, 2026.** [Record the Windows trip](../reports/2026-12-19-native-immersion.md) before expanding the route. Examine the sun and materials in motion, moving and parked silhouettes, repeated street details and tire contact from Jog Road to the bay and back. Retest manual steering at normal speed.
+
+**SD-111 · Review the round trip.** [Run the Windows gallery](../reports/2026-12-18-unity-immersion.md), then play with sound. Check the first door, drive, shelf and return against the reference before prioritizing the retail junction.
+
+**SD-110 · Unity player first.** [Verify the complete Windows trip](../reports/2026-12-18-unity-journey.md) on the family PC. Check manual steering and the staged parking transition against the drive reference before mapping the remaining turn-in. Review the aisle with Paul before connecting the recovery to Assembly.
+
+**SD-108 and SD-109 · Departure and garden center.** Test the [drive from home](../reports/2026-12-18-drive-from-home.md) on family hardware. Next, let the player pull into a recognizable lot, park, exit, enter the garden center and return to the van on foot. Decide what the part restores before connecting the recovery to Assembly. Match the native view, steering and sound against the browser reference.
+
+**SD-106 and SD-107 · Home to road.** Review the [two-storey cutaway and installation](../reports/2026-12-18-space-blocks.md) and [the road from the driver’s seat](../reports/2026-12-18-town-drive.md). The next integration is one continuous walk to a parked van, a guided trip and a return on foot, with the correct passenger and checkpoint. Rooftop Stars is the next component proof.
+
+**SD-105 · From home to the street.** Compare the [15 views and two walks](../reports/2026-12-18-launch-and-street.md) with both reference videos. Confirm the hall turn, garage width and facade before the next art pass. Run the Windows player on the same route. Measure frame time and check whether the launch directs a new player to the pod. Keep the route past the stop sign for the separate driving review.
+
+**SD-103 · Before comparing builds.** [Organize the review environments](../../REVIEW_ENVIRONMENTS.md). Start the [proposed review menu](../../REVIEW_ENVIRONMENTS.md#first-rollout) with a repeatable opening. Record revision and scene, pair each current shortcut with its receipt and verify fresh and returning sessions. Keep one working rollback per build.
+
+**SD-102 · Opening minute.** [Reproduce the trip](../reports/2026-12-18-first-contact.md) with a fresh save. Check which way the player looks after the impact and whether they need a reminder to come home. Repeat with sound off. Regenerate First Contact on Windows and verify contact, clipping and recovery from each checkpoint. Then build the first component installation with a visible ship change and a matching musical change.
 
 **Dogfight — next for SD-095, in order.** The first three need the Lenovo; the fourth needs the owner.
 

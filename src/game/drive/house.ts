@@ -162,6 +162,9 @@ export function buildHouse(scene: Scene, layout: HouseLayout) {
       box(`slider-track.${i}`, opening.x, .275, opening.z, opening.width, .03, .10, metal);
     }
   }
+  const framing = new TransformNode('drive.house.cutaway', scene);
+  framing.parent = root;
+  const furnitureStart = meshes.length;
   for (const [i, furniture] of layout.furniture.entries()) {
     const group = new TransformNode(`drive.house.furniture.${i}`, scene); group.parent = root;
     group.position.set(furniture.x, 0, furniture.z); group.rotation.y = furniture.rotation ?? 0;
@@ -233,15 +236,20 @@ export function buildHouse(scene: Scene, layout: HouseLayout) {
       for (const side of [-1, 1]) softBox(`bed-pillow.${i}.${side}`, side * width * .23, .89, depth * .32, width * .4, .14, .42, .07, cloth, group);
     }
   }
-  // All furniture is static. Merge by material so detail does not become hundreds of draw calls.
-  const groups = new Map<PBRMaterial, Mesh[]>();
-  for (const mesh of meshes) { const mat = mesh.material as PBRMaterial; const group = groups.get(mat) ?? []; group.push(mesh); groups.set(mat, group); }
-  for (const [mat, group] of groups) {
-    const merged = group.length === 1 ? group[0] : Mesh.MergeMeshes(group, true, true)!;
-    // Singletons retain their furniture parent; merged meshes already bake its transform.
-    if (group.length > 1) merged.parent = root;
-    merged.name = `drive.house.batch.${mat.name}`; merged.material = mat; merged.isPickable = false; merged.receiveShadows = true;
+  // The presentation shell already contains real openings and a finished floor.
+  // Share the furniture with the cutaway, without rendering its low review walls
+  // in the player's path. Keep separate batches so neither mode needs a rebuild.
+  for (const [parts, parent] of [[meshes.slice(0, furnitureStart),framing],[meshes.slice(furnitureStart),root]] as const) {
+    const groups = new Map<PBRMaterial, Mesh[]>();
+    for (const mesh of parts) { const mat = mesh.material as PBRMaterial; const group = groups.get(mat) ?? []; group.push(mesh); groups.set(mat, group); }
+    for (const [mat, group] of groups) {
+      const merged = group.length === 1 ? group[0] : Mesh.MergeMeshes(group, true, true)!;
+      // Singletons retain their furniture parent; merged meshes already bake its transform.
+      if (group.length > 1 || parent === framing) merged.parent = parent;
+      merged.metadata = {neighborhood:true,castShadow:false};
+      merged.name = `drive.house.batch.${mat.name}`; merged.material = mat; merged.isPickable = false; merged.receiveShadows = true;
+    }
   }
   root.position.set(-14, 0, 13);
-  return { root, dispose() { root.dispose(); for (const m of materials) m.dispose(false, false); for (const texture of textures) texture.dispose(); } };
+  return { root, framing, finishes:{plaster,wood,cloth,metal,stone,glass}, dispose() { root.dispose(); for (const m of materials) m.dispose(false, false); for (const texture of textures) texture.dispose(); } };
 }

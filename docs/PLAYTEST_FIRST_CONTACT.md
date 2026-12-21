@@ -4,11 +4,17 @@ An adult runs this on the computer and browser the family will actually use. Aut
 
 ## Before starting
 
-The owner selected **this Lenovo 82XM laptop with Chrome and keyboard**. Record the actual Chrome version, tested commit, and whether speakers or headphones are in use. Start the game with `Start Space Dragon.cmd`, then open `http://127.0.0.1:5173/space-dragon/` in Chrome (the launcher's default browser may differ). Use a synthetic or empty local save for the first run. Check the volume yourself first.
+The owner selected **this Lenovo 82XM laptop with Chrome and keyboard**. Record the actual Chrome version, tested commit, and whether speakers or headphones are in use. Start the game with `"Start Space Dragon.cmd" --browser`, then open `http://127.0.0.1:5173/space-dragon/` in Chrome (the launcher's default browser may differ). Use a synthetic or empty local save for the first run. Check the volume yourself first.
 
 The temporary narrator is the browser's ordinary synthetic voice, never a family voice. Confirm it is **actually audible** after pressing Start/Action. If no voice is available, record that as a blocker for a non-reading playtest; captions alone do not establish the spoken-prompt requirement. Do not install a voice, add an account, or upload recordings just to complete the session.
 
 Keep detailed child observations locally in ignored `assets/reference/local/` or `artifacts/`, using anonymous labels. Share only a short list of product problems and device results with the agent. Do not commit names, video, voices, diagnoses, skill rankings, or detailed learning records.
+
+## First minute
+
+Start with a fresh browser profile. Pick **Start with sound** or **Play quietly**. Leave the controls to the player. Watch what their eyes follow when the screen changes. Record where they pause, whether they see the pod through the patio and whether they follow the sound or the light. Either using the walking control or choosing **Go together** is a valid route. There is no timer.
+
+For an adult checking the route, press Space at the computer, hold W to the pod, press Space to open it and advance once per suit. Choose the diamond with Right and scan with Space. Reload before walking back. Choose Continue, walk home and verify the route to the preschool. Reload again and check for five suits and one discovery.
 
 ## Ten minutes
 

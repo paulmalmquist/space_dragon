@@ -11,12 +11,14 @@ namespace SpaceDragon.TownDrive.Runtime
         public void Flush() => PlayerPrefs.Save();
     }
     [Serializable] public sealed class TownDriveCheckpointSave
-    { public int version; public string routeId, checkpointId; public string[] visited; public bool completed, assist; }
+    { public int version; public string routeId, checkpointId; public string[] visited; public bool completed, assist, gardenRoute; }
 
     /// <summary>Checkpoint-only, separate from browser and First Contact saves. Unknown newer data is never overwritten.</summary>
     public sealed class TownDriveSave
     {
         public const string Key = "space-dragon.unity.drive.v1", BackupKey = Key + ".backup";
+        public bool Restored { get; private set; }
+        public bool ResumeGardenRoute { get; private set; }
         public string Status { get; private set; } = "Ready";
         public bool WritesProtected { get; private set; }
         private readonly ITownDrivePreferences store;
@@ -36,6 +38,7 @@ namespace SpaceDragon.TownDrive.Runtime
         }
         public DriveState Load()
         {
+            Restored = ResumeGardenRoute = false;
             var initial=simulation.CreateState();
             try
             {
@@ -49,15 +52,17 @@ namespace SpaceDragon.TownDrive.Runtime
                     else{Status=string.IsNullOrEmpty(raw)?"Ready":"Invalid save kept — starting at home";return initial;}
                 }
                 else{lastWritten=raw;Status="Checkpoint restored";}
+                Restored = true;
+                ResumeGardenRoute = save.gardenRoute && !save.completed;
                 initial.checkpointId=save.checkpointId;initial.visited=(string[])save.visited.Clone();initial.completed=save.completed;initial.assist=save.assist;
                 return simulation.Reset(initial);
             }
             catch(Exception){WritesProtected=true;Status="Storage unavailable — this drive is temporary";return initial;}
         }
-        public bool Save(DriveState state)
+        public bool Save(DriveState state, bool gardenRoute = false)
         {
             if(WritesProtected)return false;
-            var save=new TownDriveCheckpointSave{version=1,routeId=simulation.Route.Data.id,checkpointId=state.checkpointId,visited=state.visited,completed=state.completed,assist=state.assist};
+            var save=new TownDriveCheckpointSave{version=1,routeId=simulation.Route.Data.id,checkpointId=state.checkpointId,visited=state.visited,completed=state.completed,assist=state.assist,gardenRoute=gardenRoute};
             if(!Valid(save))throw new ArgumentException("Cannot save invalid drive progress.",nameof(state));
             string json=JsonUtility.ToJson(save);if(json==lastWritten)return true;
             try

@@ -1,5 +1,7 @@
 # Detailed Town Drive scene in the shared Unity project
 
+**Current workflow · December 19, 2026.** The [17 views and player recording](../reports/2026-12-19-native-immersion.md) and [Windows launcher and test guide](../reports/2026-12-18-unity-journey.md) take precedence. The authoring exports below are legacy comparisons. A normal build uses the C# runtime and versioned Unity inputs directly.
+
 October 31, 2026. This is the implemented workflow for the [SD-074 scene continuation](../decisions/2026-10-31-unity-town-drive-scene.md), following the [foundation](../decisions/2026-10-31-unity-town-drive-foundation.md) and [visual handoff](UNITY_TOWN_DRIVE_HANDOFF.md). The [verification receipt](../reports/2026-10-31-unity-town-drive-scene.md) records portable checks, 18 Unity core/adapter/runtime cases, four generated-scene checks, the actual Development Web build, complete route/reload, both browser backends and focus recovery. Human visual quality and release approval remain separate. The shared Unity foundation is now integrated in main through PR #30. The November 1 surface/landscape continuation builds on that integrated tree; the original October 31 counts below describe their historical artifact.
 
 ## Project and ownership
@@ -40,7 +42,7 @@ dotnet run --project tools/unity/town-drive-parity/TownDriveParity.csproj --conf
 node tools/unity/export-town-drive-scene.mjs --verify
 ```
 
-The route exporter checks its recorded source fingerprint; the ambient exporter checks deterministic traffic/signals/pedestrian fixtures. To intentionally regenerate, omit the corresponding `--verify`. Rebuild visual assets with `node tools/unity/export-town-drive-scene.mjs`. Use `--refresh-metadata` only when geometry/source hashes remain unchanged; it re-runs actual builders and updates metadata without GLB/texture writes. `--refresh-counts` recomputes import counts from existing GLBs. Review the manifest diff before accepting any new source baseline.
+The route exporter checks its recorded source fingerprint; the ambient exporter checks deterministic traffic/signals/pedestrian fixtures. For a deliberate browser reimport on a review branch, replace `--verify` with `--import-browser-reference`. This applies to each exporter, including scene refresh actions. An older fingerprint can differ from the current browser checkout. Do not overwrite the Unity baseline to silence drift. Use `--refresh-metadata` only when geometry/source hashes remain unchanged; it re-runs actual builders and updates metadata without GLB/texture writes. `--refresh-counts` recomputes import counts from existing GLBs. Review the manifest diff before accepting any new source baseline.
 
 Copy `town-drive-scene-v001.json` and only its listed files into the live project's TownDrive/Imported directory. Original source copies live under `Imported/Sources~`, which Unity excludes from asset import; the archive remains versioned and hash-verified. This prevents unused original WebP rigs from generating unsupported-import errors. Existing `Sources` archives must be moved only while the shared Editor is idle; preserve every source byte and update the manifest/provenance paths. Import only the prepared geometry and PNG pedestrian derivatives. `--verify` checks bytes/SHA256, expanded counts and positive ascending LODs. Keep metadata/schema and source counts separate from an actual Unity import receipt.
 
@@ -70,7 +72,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File tools/unity/run-town-drive-s
 node tools/unity/serve-town-drive.mjs
 ```
 
-The test runner requires **18 cases: 10 core, 2 Unity adapter, 6 runtime**. `TestScene` now requires six scene acceptance cases (the original four plus two art checks). Setup creates `Assets/SpaceDragon/TownDrive/Generated/TownDrive.unity` and `Builds/town-drive-scene-setup-receipt.json`. BuildWeb regenerates setup, builds only TownDrive into `Builds/TownDriveWeb`, uses the dedicated template and restores the prior template setting. `-ReviewBuild` enables Development and semantic review inputs; omit it for a build without those inputs. The receipt records the actual mode. BuildWindows is a separate optional action/output; its presence is not Windows-player verification. Logs/results are retained under `artifacts/unity-town-drive*`.
+The current test runner requires **87 cases** across the core, adapter and runtime assemblies. `TestScene` requires 14 scene acceptance cases. Setup creates `Assets/SpaceDragon/TownDrive/Generated/TownDrive.unity` and `Builds/town-drive-scene-setup-receipt.json`. BuildWeb regenerates setup, builds only TownDrive into `Builds/TownDriveWeb`, uses the dedicated template and restores the prior template setting. `-ReviewBuild` enables Development and semantic review inputs; omit it for a build without those inputs. The receipt records the actual mode. BuildWindows is a separate optional action/output; its presence is not Windows-player verification. Logs/results are retained under `artifacts/unity-town-drive*`.
 
 The local server serves only the Web candidate at `http://127.0.0.1:5208/space-dragon-town-drive/`. In another terminal:
 

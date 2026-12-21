@@ -276,7 +276,7 @@ namespace SpaceDragon.TownDrive.Editor
         { public ContextCounts context = new ContextCounts(); public EmptyRecord[] junctions = Array.Empty<EmptyRecord>(), closures = Array.Empty<EmptyRecord>(); }
         [Serializable] sealed class BuildReceipt
         {
-            public string result, unityVersion, scene, output, target, manifestSha256, artSourceSha256, buildOptions;
+            public string result, buildGuid, unityVersion, scene, output, target, manifestSha256, artSourceSha256, buildOptions;
             public string webglMemoryGrowthMode, webglMemoryLimitScope;
             public int webglInitialMemoryMiB, webglMaximumMemoryMiB;
             public bool developmentBuild, semanticReviewHooks;
@@ -321,7 +321,7 @@ namespace SpaceDragon.TownDrive.Editor
                 bool actualDevelopment = (report.summary.options & BuildOptions.Development) != 0;
                 if (actualDevelopment != reviewBuild) throw new BuildFailedException("Town Drive review/development build option differs from the requested mode.");
                 File.WriteAllText(folder + "/town-drive-build-receipt.json", JsonUtility.ToJson(new BuildReceipt {
-                    result = "Succeeded", unityVersion = Application.unityVersion, scene = ScenePath, output = output,
+                    result = "Succeeded", buildGuid = report.summary.guid.ToString(), unityVersion = Application.unityVersion, scene = ScenePath, output = output,
                     target = target.ToString(), bytes = report.summary.totalSize, durationSeconds = report.summary.totalTime.TotalSeconds,
                     webglInitialMemoryMiB = configuredInitialMemory, webglMaximumMemoryMiB = configuredMaximumMemory, webglMemoryGrowthMode = configuredGrowthMode,
                     webglMemoryLimitScope = target == BuildTarget.WebGL ? "TownDrive WebGL build ceiling only; not measured allocation or runtime usage." : "NotApplicable",

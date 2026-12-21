@@ -3,7 +3,7 @@ import type { DriveControllerSample } from '../gamepad.ts';
 import { EMPTY_DRIVE_INPUT } from './simulation.ts';
 import type { DriveInput } from './simulation.ts';
 
-export interface DriveCallbacks { pause(): void; reset(): void; camera(): void; firstPerson(): void; map(): void; tuning(): void; }
+export interface DriveCallbacks { interact?(): void; pause(): void; reset(): void; camera(): void; firstPerson(): void; map(): void; tuning(): void; }
 const HELD = new Set(['KeyW', 'ArrowUp', 'KeyS', 'ArrowDown', 'KeyA', 'ArrowLeft', 'KeyD', 'ArrowRight', 'Space', 'KeyQ', 'KeyE']);
 const ACTIONS: Record<string, keyof DriveCallbacks> = { Escape: 'pause', KeyR: 'reset', KeyC: 'camera', KeyV: 'firstPerson', KeyM: 'map', F2: 'tuning' };
 export function createDriveInput(target: Window, callbacks: DriveCallbacks) {
@@ -14,10 +14,13 @@ export function createDriveInput(target: Window, callbacks: DriveCallbacks) {
   const keydown = (event: KeyboardEvent) => {
     if (event.ctrlKey || event.altKey || event.metaKey) return;
     if (event.target instanceof HTMLElement && event.target.matches('input,textarea,select,[contenteditable=true]') && !['Escape', 'F2'].includes(event.code)) return;
+    if (callbacks.interact && ['KeyF','Space'].includes(event.code) && event.target instanceof HTMLCanvasElement && !event.repeat) {
+      callbacks.interact();
+    }
     if (!HELD.has(event.code) && !(event.code in ACTIONS)) return;
     event.preventDefault();
     if (HELD.has(event.code)) { if (!event.repeat) keys.add(event.code); }
-    else if (!event.repeat) callbacks[ACTIONS[event.code]]();
+    else if (!event.repeat) callbacks[ACTIONS[event.code]]?.();
   };
   const keyup = (event: KeyboardEvent) => keys.delete(event.code);
   const blur = () => { release(); };
@@ -45,6 +48,7 @@ export function createDriveInput(target: Window, callbacks: DriveCallbacks) {
         if (!neutralRequired) {
           if (pad.pause && !previous?.pause) callbacks.pause();
           if (active && pad.reset && !previous?.reset) callbacks.reset();
+          if (active && pad.handbrake && !previous?.handbrake) callbacks.interact?.();
           if (active && pad.camera && !previous?.camera) callbacks.camera();
         }
       } else { neutralRequired = false; }

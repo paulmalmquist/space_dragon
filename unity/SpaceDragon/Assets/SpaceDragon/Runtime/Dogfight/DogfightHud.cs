@@ -115,8 +115,16 @@ namespace SpaceDragon.Dogfight
         {
             var warning = encounter.Tactics.HighestWarning;
             float acquired = 0; bool enemyLocked = false;
+            EnemyView tracker = null;
             if (encounter.Enemies != null) foreach (var enemy in encounter.Enemies)
-                if (!enemy.Dead) { acquired = Mathf.Max(acquired,enemy.TargetProgress); enemyLocked |= enemy.Locked; }
+            {
+                if (enemy.Dead) continue;
+                if (tracker == null || (enemy.Locked && !tracker.Locked) ||
+                    (enemy.Locked == tracker.Locked && enemy.TargetProgress > tracker.TargetProgress))
+                    tracker = enemy;
+                acquired = Mathf.Max(acquired,enemy.TargetProgress);
+                enemyLocked |= enemy.Locked;
+            }
             string message; Color color; bool showLockProgress = false;
             if (warning == TacticalWarning.HullImminent) { message = "HULL FAILURE IMMINENT  —  BREAK AWAY / REPAIR"; color = Red; }
             else if (warning == TacticalWarning.IncomingMissile) { message = UsingController?"INCOMING MISSILE — L1 / R1 ROLL · CIRCLE TURN":"INCOMING MISSILE  —  Q / E ROLL  ·  HOLD B TURN"; color = Red; }
@@ -126,8 +134,18 @@ namespace SpaceDragon.Dogfight
             else if (warning == TacticalWarning.Caution && warningAge < 3) { message = UsingController?"SYSTEM CAUTION — HOLD SHARE / CREATE":"SYSTEM CAUTION  —  HOLD TAB TO INSPECT"; color = Amber; }
             else return;
             var rect = new Rect(width/2-235,55,470,53); Panel(rect,color,.88f);
-            Text(new Rect(rect.x+12,rect.y+7,rect.width-24,26),message,color,center);
+            // Keep the direction beside its instruction, clear of the aiming reticle.
+            var bearing = clarity ? ThreatBearing.Locate(encounter.Flight.Position, encounter.Flight.Rotation,
+                encounter.IncomingThreatWorld, showLockProgress ? tracker?.Position : null) : default;
+            if (bearing.Label != null && (showLockProgress || warning == TacticalWarning.IncomingMissile))
+            {
+                DrawBearing(rect, bearing, color);
+                if (bearing.Missile) message = UsingController ? "MISSILE  /  L1 OR R1 TO ROLL" : "MISSILE  /  Q OR E TO ROLL";
+                Text(new Rect(rect.x+145,rect.y+7,rect.width-153,26),message,color,center);
+            }
+            else Text(new Rect(rect.x+12,rect.y+7,rect.width-24,26),message,color,center);
             if (showLockProgress) Bar(new Rect(rect.x+25,rect.y+40,rect.width-50,4),enemyLocked?1:acquired,color);
+            if (bearing.Label != null && warning == TacticalWarning.IncomingMissile) return;
             if (encounter.IncomingThreatWorld.HasValue && encounter.GameCamera != null)
             {
                 var p = encounter.GameCamera.WorldToViewportPoint(encounter.IncomingThreatWorld.Value);
@@ -137,6 +155,22 @@ namespace SpaceDragon.Dogfight
                 Diamond(point,10,Red,3); Text(new Rect(point.x-42,point.y+14,84,24),"MISSILE",Red,center);
             }
         }
+        void DrawBearing(Rect rect, ThreatBearing bearing, Color color)
+        {
+            Vector2 direction = bearing.Direction;
+            Vector2 side = new Vector2(-direction.y, direction.x) * 7;
+            Vector2 tip = new Vector2(rect.x + 28, rect.y + 21) + direction * (bearing.Missile ? 9 : 5);
+            // Double chevron at launch. Shape carries the escalation without flashing.
+            for (int i=0; i < (bearing.Missile ? 2 : 1); i++)
+            {
+                Vector2 back = tip - direction * 9;
+                Line(back + side, tip, color, 3);
+                Line(tip, back - side, color, 3);
+                tip = back;
+            }
+            Text(new Rect(rect.x+42,rect.y+7,102,26),bearing.Label,color,center);
+        }
+
         void DrawAim()
         {
             Vector2 p = new Vector2((encounter.AimScreen.x*.5f+.5f)*width,(.5f-encounter.AimScreen.y*.5f)*height);

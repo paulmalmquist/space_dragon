@@ -8,14 +8,21 @@ const snapshot = (page: Page) => page.evaluate(() =>
 const saves = (page: Page) => page.evaluate(() => Object.fromEntries(Object.entries(localStorage).filter(([key]) => key !== 'space-dragon.visual-quality.v1')));
 
 test('quality, fixed cameras and measurements preserve story rewards and resume safely', async ({ page }) => {
-  test.setTimeout(120_000);
+  test.setTimeout(process.env.CI ? 210_000 : 120_000);
+  // Keep all four profiles and the real frame sampler. A smaller test window
+  // reduces software rasterization work without changing desktop measurements.
+  if (process.env.CI) await page.setViewportSize({ width: 960, height: 660 });
   const errors: string[] = [];
   const external: string[] = [];
   page.on('pageerror', error => errors.push(error.message));
+  page.on('console', event => {
+    if (event.type() === 'error' && /shader|compil|program link/i.test(event.text())) errors.push(event.text());
+  });
   page.on('request', request => { if (/^https?:/.test(request.url()) && new URL(request.url()).hostname !== '127.0.0.1') external.push(request.url()); });
   await page.goto('./');
   await page.locator('#begin-quiet').click();
   await expect(page.locator('#game')).toHaveAttribute('data-asset-loaded', 'true', { timeout: 30000 });
+  await expect(page.locator('#game')).toHaveAttribute('data-planting', 'ready', { timeout: 30000 });
   await page.locator('#action').click();
   await page.locator('#action').click();
   const saved = await saves(page);
@@ -32,7 +39,11 @@ test('quality, fixed cameras and measurements preserve story rewards and resume 
   await page.locator('#visual-quality').selectOption('low');
   await page.locator('#performance-visible').check();
   await expect(page.locator('#performance-overlay')).toBeVisible();
-  await expect.poll(async () => (await snapshot(page)).performance.sampleCount, { timeout: 30000 }).toBeGreaterThan(5);
+  // Changing quality restarts the sampler. Allow 60 complete warmup intervals
+  // before the six measured ones, even on a shared software renderer.
+  await expect.poll(async () => (await snapshot(page)).performance.sampleCount, {
+    timeout: process.env.CI ? 90_000 : 30_000,
+  }).toBeGreaterThan(5);
   const measured = (await snapshot(page)).performance;
   expect(measured.p95FrameMs).toBeGreaterThanOrEqual(measured.medianFrameMs);
   expect(measured.drawCalls).toBeGreaterThan(0);
@@ -82,4 +93,17 @@ test('visual review returns to walking and invalid preferences fail safely', asy
   // Walking owns its independent save; visual controls cannot create campaign rewards.
   const afterSaves = await saves(page);
   for (const [key, value] of Object.entries(before)) expect(afterSaves[key]).toBe(value);
+});
+
+test('a missing tree still leaves a furnished, playable route to the pod', async ({ page }) => {
+  await page.route('**/drive/vegetation/hedge-distant.glb', route => route.abort());
+  await page.addInitScript(() => localStorage.setItem('space-dragon.visual-quality.v1', 'low'));
+  await page.goto('./');
+  await page.locator('#begin-quiet').click();
+  await expect(page.locator('#game')).toHaveAttribute('data-planting', 'fallback', { timeout: 30000 });
+  await page.locator('#action').click();
+  await page.locator('#action').click();
+  await expect(page.locator('body')).toHaveAttribute('data-phase', 'backyard');
+  await expect.poll(async () => (await snapshot(page)).visual.ready, { timeout: 30000 }).toBe(true);
+  expect((await snapshot(page)).pod.loaded).toBe(true);
 });

@@ -1,0 +1,19 @@
+#town-map {cursor:pointer}
+body[data-mission] #crew-strip {display:none}
+body[data-mission] .story-panel {width:min(41vw,480px)}
+body[data-mission] #story-title {font-size:clamp(19px,2.34vw,40px)}
+body[data-mission] #spoken-caption {max-width:470px;line-height:1.3}
+body[data-mission] .play-area::after {background:linear-gradient(#05111f9c,transparent 19%,transparent 67%,#051020b8 88%,#03101ce8)}
+#sister-switch {position:absolute;right:calc(var(--edge) + 108px);top:22px;color:white;background:#071726cc;font-weight:600;border-color:#fcaac9}
+#sister-switch[data-lead=lyla] {border-color:#8bdeef}
+#block-support {margin-top:22px}
+#block-support button {margin:0 8px}
+body[data-mission] .action-bar kbd {display:none}
+@media(max-width:760px){
+ body[data-mission] .story-panel {width:calc(100% - var(--edge)*2);bottom:80px}
+ body[data-mission] #spoken-caption {font-size:12px;margin-top:5px}
+ body[data-mission] .scene-label {font-size:9px;letter-spacing:.04em;top:24px}
+ body[data-mission] .scene-pause {top:10px}
+ #sister-switch {right:calc(var(--edge) + 83px);top:10px;font-size:10px;padding-inline:7px}
+}
+@media(max-width:429px){body[data-mission] .scene-label {max-width:110px;top:18px;line-height:1.5}}

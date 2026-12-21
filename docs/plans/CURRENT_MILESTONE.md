@@ -1,8 +1,24 @@
 # Current milestone
 
-**Phase 0 remains open.** [Preflight results](../reports/2026-12-21-phase-0/README.md) apply only to the dry run. Recheck writer status and the three source revisions before integration. Use one pinned Editor at a time. No new work on unplayed scenes.
+**SD-148 · December 21.** The owner confirmed both branches were idle. The journey is the first merge. Relay Run follows. [Preflight](../reports/2026-12-21-phase-0/README.md) covers the pinned snapshots. The Windows and owner checks remain open.
 
 **SD-148 — December 21:** the owner asked for the game to be built from the new story. The [story-to-build handoff](STORY_TO_BUILD_HANDOFF.md) is the plan. Its **Phase 0** is the current milestone: merge `codex/first-contact-journey` and `codex/relay-run`, run every Unity entry on the pinned Editor with receipts, and get Paul's first play notes. That phase also satisfies the open exit criteria for SD-088, SD-093, SD-094 and SD-095 below. The Codex branch's own milestone lines (SD-102 to SD-113) arrive with the merge.
+
+**SD-113 · December 19, 2026.** Use [the boarding and driving views](../reports/2026-12-19-native-immersion.md#inside-the-minivan) in the 17-shot rehearsal to check the family minivan. Record any obstruction with the build ID and time.
+
+**SD-112 · December 19, 2026.** [Capture the continuous trip](../reports/2026-12-19-native-immersion.md) in the actual Windows player. Review the front door, van entry, neighborhood, turn-in, aisle pickup and return. Record the first visible problem with its time and build ID. The 17 views supersede the earlier 15-view checklist.
+
+**SD-111 · December 18, 2026.** [Inspect the first native trip](../reports/2026-12-18-unity-immersion.md) including the walk out of the nursery and reboarding. The 15-frame rehearsal and regular playthrough are both pending on Windows. Campaign installation remains separate.
+
+**SD-110 · December 18, 2026.** The first production target is the [Unity drive from home to the garden center](../reports/2026-12-18-unity-journey.md). Run the Windows rehearsal, then inspect the real playthrough, especially the driver door, first stop, fade into the lot, shelf and return. Hold off on assigning an Assembly role to the piece.
+
+**SD-108 and SD-109 · December 18, 2026.** [Town Drive](../reports/2026-12-18-drive-from-home.md) has two practice goals. A player can walk to the van, board and clear the first turn without changing games. The player can also visit Home Depot and find a piece. Check the session on hardware, then close the gap between the street and store. Campaign completion still requires the separate return and installation sequence.
+
+**SD-106 and SD-107 · December 18, 2026.** [Space Blocks](../reports/2026-12-18-space-blocks.md) is the first playable trip after the map. Confirm the Assembly return through the two-level house and resumed note. [Town Drive](../reports/2026-12-18-town-drive.md) remains independent while camera, guidance, sound and visual changes are reviewed.
+
+**SD-105 · December 18, 2026.** In [Launch night](../reports/2026-12-18-launch-and-street.md), test watching, moving early and using Go together. In each case open the pod, scan and return to the same map. In Walk around, test the kitchen, hall, garage and drive in a loop. Use the title tour to compare the 15 views. Keep the first installation and its return checkpoint as the next campaign milestone.
+
+**SD-102 · December 18.** [Play the opening](../reports/2026-12-18-first-contact.md) while Paul writes. The computer, patio, pod and map form the first trip. Test whether a player can find the pod by sight and sound, scan, quit and return with their discovery. Keep physical component pickup and installation as the next milestone in the [production order](../../ORDER_OF_OPERATIONS.md).
 
 **SD-095 — November 20:** the owner asked to continue the Dogfight polish that Codex left. Delivered without a Unity Editor: the two open lines joined on one branch, two checks that run the Dogfight rules and compile its sources outside Unity, and a presentation-only feel and clarity pass behind four switches. **Exit criteria, all open:** (1) the joined tree imports and the Dogfight setup, EditMode tests, build and both browser suites pass on the pinned Editor; (2) all switches off matches `combat-upgrades-v002`; (3) the owner has seen and played it. This adds one layer to Dogfight work that has not been run in Unity since November 1. **Nothing more should be built on the Dogfight until at least the first has happened.** The earlier note on this line, "do not auto-expand scope", was written before the owner's November 20 request; that request covers this pass and no further one. [Decision](../decisions/2026-11-20-dogfight-feel-and-clarity-pass.md), [receipt](../reports/2026-11-20-dogfight-presentation-continuation.md).
 
@@ -146,7 +162,7 @@ The local package/lockfile, browser checks and machine inventory are documented.
 
 ## Next increments, not promises
 
-The [first 15–20 minutes](../../ORDER_OF_OPERATIONS.md#the-first-1520-minutes) are the proposed connected playtest. Prototype Rooftop Stars with a test save, then connect Space Blocks before it in story order. Verify that both installations survive a reload before extending the sequence.
+The [first 15–20 minutes](../../ORDER_OF_OPERATIONS.md#the-first-1520-minutes) now start with First Contact and Space Blocks. Use the installed Assembly checkpoint for the planned Rooftop Stars return.
 
 A single town retrieval and return-home reveal can follow First Contact; expand only after its interaction and save loop works. The old flight-first Launch Day proposal may be a separate technical prototype, not a replacement for the narrative opening.
 

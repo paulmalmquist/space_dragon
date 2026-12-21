@@ -1,9 +1,8 @@
 import type { Anchor, Recovery, Solid, SparkSpot, TraversalWorld, WaterZone } from './world.ts';
 
 /**
- * The practice home block: a generic, fictional house, yard, lake edge and street.
- * It is not the owner's property, a mapped place or a story mission. High-level specs
- * below drive both collision (derived solids/anchors) and rendering.
+ * The practice block uses a modeled family home on an estimated street layout.
+ * Shared dimensions drive both collision and rendering.
  */
 export interface HouseSpec {
   id: string;
@@ -109,6 +108,7 @@ export const HEDGES: readonly HedgeSpec[] = Object.freeze([
 
 export const DOCK = Object.freeze({ minX: 17, maxX: 35, halfWidth: 2, deck: 0.55, rampStart: 15.2, endMaxX: 41, endHalfWidth: 3.6 });
 export const SANDBAR = Object.freeze({ minX: 20.5, maxX: 27.5, minZ: 20.5, maxZ: 27.8, top: 0.2 });
+export const PATIO = Object.freeze({ minX: -0.5, maxX: 2.7, minZ: -4, maxZ: 4, top: 0.06 });
 export const TRAMPOLINE = Object.freeze({ minX: 6.6, maxX: 8.8, minZ: 2, maxZ: 4.2, top: 0.68, bounce: 13.5 });
 export const GATE = Object.freeze({ x: 10, minZ: -0.4, maxZ: 1.2 });
 export const GARAGE = Object.freeze({ minX: 5.7, maxX: 9.7, minZ: 5.7, maxZ: 8.5, top: 3.3 });
@@ -150,25 +150,89 @@ export function roofSolids(house: HouseSpec): Solid[] {
   ];
 }
 
-function buildSolids(): Solid[] {
+/**
+ * The model and the traversal simulation share these bounds. The garage slab
+ * sits one small step below the hall. Door heights are measured from world zero.
+ * Keep the yard outbuilding (GARAGE) independent from this attached garage.
+ */
+export const GARAGE_FLOOR = 0.035;
+const frontHall = box('hall-floor', 'floor', -17.5, -13.4, -3, 3, -.3, HOME_FLOOR, { house: true });
+const garageSlab = box('garage-floor', 'floor', -17.5, -10.5, 3, 9, -.3, GARAGE_FLOOR, { house: true });
+export const DRIVEWAY = box('driveway', 'floor', -22, garageSlab.minX, 3.6, 8, -.1, .042);
+export const FRONT_WALK = box('front-walk', 'floor', -20.4, frontHall.minX, -.17, 1.57, -.1, .037);
+
+function wall(id: string, minX: number, maxX: number, minZ: number, maxZ: number, minY = 0) {
+  return box(id, 'wall', minX, maxX, minZ, maxZ, minY, HOUSES[0].wall, { house: true });
+}
+
+export const FRONT_ROOMS: readonly Solid[] = Object.freeze([
+  frontHall, garageSlab, DRIVEWAY, FRONT_WALK,
+  box('front-step', 'floor', -18.42, frontHall.minX, -.2, 1.6, 0, HOME_FLOOR),
+  box('house-north', 'block', -10.5, -.4, 2.9, 9.1, 0, HOUSES[0].wall, { house: true }),
+  wall('house-south', -17.5, -.4, -3.1, -2.9),
+  // Kitchen to hall through the gap beyond the fridge.
+  wall('hall-partition-south', -13.5, -13.3, -2.9, .1),
+  wall('hall-partition-north', -13.5, -13.3, 1.8, 2.9),
+  wall('hall-partition-header', -13.5, -13.3, .1, 1.8, 2.42),
+  // The front door swings inward against the south side of its opening.
+  wall('front-wall-south', -17.5, -17.3, -2.9, -.1),
+  wall('front-wall-north', -17.5, -17.3, 1.5, 3.1),
+  wall('front-header', -17.5, -17.3, -.1, 1.5, 2.42),
+  box('front-door-leaf', 'prop', -17.36, -15.98, -.16, -.07, HOME_FLOOR, 2.38, { house: true }),
+  // Open overhead door on the west wall, smaller interior door on the south.
+  wall('garage-west-south', -17.5, -17.3, 3.1, 3.75),
+  wall('garage-west-north', -17.5, -17.3, 7.9, 8.9),
+  wall('garage-header', -17.5, -17.3, 3.75, 7.9, 2.42),
+  wall('garage-north', -17.5, -10.5, 8.9, 9.1),
+  wall('garage-south-west', -17.3, -16.2, 2.9, 3.1),
+  wall('garage-south-east', -14.5, -10.5, 2.9, 3.1),
+  wall('garage-side-header', -16.2, -14.5, 2.9, 3.1, 2.42),
+  box('garage-shelves', 'prop', -11.25, -10.5, 3.1, 8.9, GARAGE_FLOOR, 2.2, { house: true }),
+  box('garage-bikes', 'prop', -14.8, -11.35, 8, 8.9, GARAGE_FLOOR, 1.34, { house: true }),
+  box('hall-bench', 'prop', -16.8, -14, -2.9, -2.45, HOME_FLOOR, 1.03, { house: true }),
+]);
+
+/** The cutaway reaches slightly beyond both outer sills so the camera can
+ * cross the front, overhead and patio doors without a roof popping in early. */
+export function indoorsAt(x: number, z: number): boolean {
+  return x > frontHall.minX - .2 && (
+    (x < -.3 && Math.abs(z) < 3) ||
+    (x < garageSlab.maxX && z >= garageSlab.minZ && z < garageSlab.maxZ)
+  );
+}
+
+/** The practice playset uses its compact house and a shorter landing by the ramp. */
+export function homeSolids(layout: 'contact' | 'playground'): Solid[] {
   const solids: Solid[] = [];
   const home = HOUSES[0];
-  // Living room: a floor slab, the wings as solid mass, an east wall with the wide doorway.
-  solids.push(box('home-floor', 'floor', -7.5, -0.5, -3, 3, -0.3, HOME_FLOOR, { house: true }));
-  solids.push(box('house-west', 'block', home.minX, -7.4, home.minZ - 0.1, home.maxZ + 0.1, 0, home.wall, { house: true }));
-  solids.push(box('house-north', 'block', -7.6, -0.4, 2.9, home.maxZ + 0.1, 0, home.wall, { house: true }));
-  solids.push(box('house-south', 'wall', -7.6, -0.4, -3.1, -2.9, 0, home.wall, { house: true }));
+  const contact = layout === 'contact';
+  solids.push(box('home-floor', 'floor', contact ? frontHall.maxX : -7.5, -.5, -3, 3, -.3, HOME_FLOOR, { house: true }));
+  if (!contact) {
+    solids.push(box('house-west', 'block', home.minX, -7.4, home.minZ - .1, home.maxZ + .1, 0, home.wall, { house: true }));
+    solids.push(box('house-north', 'block', -7.6, -.4, 2.9, home.maxZ + .1, 0, home.wall, { house: true }));
+    solids.push(wall('house-south', -7.6, -.4, -3.1, -2.9));
+  } else {
+    solids.push(...FRONT_ROOMS);
+    // The TV wall frames an open passage to the dining table and kitchen.
+    solids.push(box('kitchen-wall-south', 'wall', -7.6, -7.4, -2.9, 0.84, 0, home.wall, { house: true }));
+    solids.push(box('kitchen-wall-north', 'wall', -7.6, -7.4, 2.62, 2.9, 0, home.wall, { house: true }));
+    solids.push(box('kitchen-header', 'wall', -7.6, -7.4, 0.84, 2.62, 2.42, home.wall, { house: true }));
+    solids.push(box('kitchen-counter', 'prop', frontHall.maxX, -7.6, 2.07, 2.9, HOME_FLOOR, 1.061, { house: true }));
+    solids.push(box('kitchen-return', 'prop', -8.9, -8.02, 1.84, 2.07, HOME_FLOOR, 1.061, { house: true }));
+    solids.push(box('kitchen-fridge', 'prop', -13.36, -12.15, 1.89, 2.9, HOME_FLOOR, 2.27, { house: true }));
+    solids.push(box('dining-table', 'prop', -11.8, -9.08, -2.61, -0.27, HOME_FLOOR, 1.11, { house: true }));
+  }
   solids.push(box('house-east-south', 'wall', -0.6, -0.4, -3.1, -1, 0, home.wall, { house: true }));
   solids.push(box('house-east-north', 'wall', -0.6, -0.4, 1, 2.9, 0, home.wall, { house: true }));
   solids.push(box('door-header', 'wall', -0.625, -0.375, -1, 1, 2.42, home.wall, { house: true }));
-  solids.push(box('computer-desk', 'prop', -5.3, -2.7, 0.45, 1.55, HOME_FLOOR, 1.33, { house: true }));
+  solids.push(box('computer-desk', 'prop', -5.3, -2.7, 0.45, 1.55, HOME_FLOOR, HOME_FLOOR + 0.87, { house: true }));
   solids.push(box('sofa', 'prop', -6, -3.2, -2.35, -1.25, HOME_FLOOR, 1.2, { house: true }));
   solids.push(...roofSolids(home));
   for (const house of HOUSES.slice(1)) {
     solids.push(box(`${house.id}-walls`, 'block', house.minX, house.maxX, house.minZ, house.maxZ, 0, house.wall));
     solids.push(...roofSolids(house));
   }
-  solids.push(box('patio', 'floor', -0.5, 2.7, -1.5, 1.5, -0.2, 0.06));
+  solids.push(box('patio', 'floor', PATIO.minX, PATIO.maxX, contact ? PATIO.minZ : -1.5, contact ? PATIO.maxZ : 1.5, -0.2, PATIO.top));
   solids.push(box('pod', 'prop', 2.65, 4.35, -0.85, 0.85, 0, 2.2));
   for (const fence of FENCES) solids.push(box(fence.id, 'fence', fence.minX, fence.maxX, fence.minZ, fence.maxZ, 0, FENCE_HEIGHT));
   solids.push(box('garage', 'block', GARAGE.minX, GARAGE.maxX, GARAGE.minZ, GARAGE.maxZ, 0, GARAGE.top));
@@ -188,6 +252,10 @@ function buildSolids(): Solid[] {
   for (const tree of TREES) solids.push(box(`${tree.id}-trunk`, 'trunk', tree.x - 0.4, tree.x + 0.4, tree.z - 0.4, tree.z + 0.4, 0, tree.height - tree.crown));
   for (const piling of PILINGS) solids.push(box(`${piling.id}-post`, 'trunk', piling.x - 0.25, piling.x + 0.25, piling.z - 0.25, piling.z + 0.25, -1.5, piling.height));
   solids.push(box('dock-mast-post', 'trunk', DOCK_MAST.postX - 0.14, DOCK_MAST.postX + 0.14, DOCK_MAST.postZ - 0.14, DOCK_MAST.postZ + 0.14, DOCK.deck, DOCK_MAST.height));
+  if (contact) {
+    solids.push(box('street-hydrant', 'prop', -20.23, -19.93, -25.57, -25.27, 0, .85));
+    solids.push(box('street-stop-post', 'trunk', -20.21, -20.09, -26.46, -26.34, 0, 2.8));
+  }
   return solids;
 }
 
@@ -241,7 +309,7 @@ const WATER: readonly WaterZone[] = Object.freeze([
 export const HOME_BLOCK: TraversalWorld = Object.freeze({
   id: 'home-block-v001',
   bounds: WORLD_BOUNDS,
-  solids: Object.freeze(buildSolids()),
+  solids: Object.freeze(homeSolids('contact')),
   anchors: Object.freeze(buildAnchors()),
   water: WATER,
   sparks: SPARKS,

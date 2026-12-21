@@ -1,14 +1,16 @@
 import { MeshBuilder } from '@babylonjs/core/Meshes/meshBuilder';
 import { Mesh } from '@babylonjs/core/Meshes/mesh';
 import { VertexData } from '@babylonjs/core/Meshes/mesh.vertexData';
-import { VertexBuffer } from '@babylonjs/core/Buffers/buffer';
+import { addTwilightSky } from './twilight';
 import { Vector3, Color3 } from '@babylonjs/core/Maths/math';
 import { StandardMaterial } from '@babylonjs/core/Materials/standardMaterial';
 import { DynamicTexture } from '@babylonjs/core/Materials/Textures/dynamicTexture';
 import type { PBRMaterial } from '@babylonjs/core/Materials/PBR/pbrMaterial';
 import type { Material } from '@babylonjs/core/Materials/material';
 import type { Scene } from '@babylonjs/core/scene';
-import { softDotTexture, spriteMaterial } from './kit';
+import { createKit, softDotTexture, spriteMaterial } from './kit';
+import { plantHome } from './home-vegetation';
+import type { ShadowGenerator } from '@babylonjs/core/Lights/Shadows/shadowGenerator';
 import type { Kit } from './kit';
 import { PALMS, TREES } from '../traversal/home-block';
 import type { HedgeSpec } from '../traversal/home-block';
@@ -24,11 +26,13 @@ interface SceneryOptions {
   warmDot: DynamicTexture;
   lightPool: (x: number, y: number, z: number, radius: number) => void;
   hedges: readonly HedgeSpec[];
+  shadows?: ShadowGenerator;
 }
 
-/** Vegetation, distant lights and the night sky. Deterministic; no gameplay state. */
-export function addScenery(scene: Scene, kit: Kit, options: SceneryOptions) {
-  const { material, surface, M } = options;
+/** Local proxies keep landmarks visible when a model can't be decoded. */
+function proxyPlants(scene: Scene, options: SceneryOptions) {
+  const kit = createKit(scene);
+  const { material, surface } = options;
   let seed = 9173;
   const random = () => { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296; };
   const bark = material('block.bark', '#6f5a47', undefined, 0.95);
@@ -50,24 +54,32 @@ export function addScenery(scene: Scene, kit: Kit, options: SceneryOptions) {
     }
     const trunk = MeshBuilder.CreateTube(`block.palm-trunk.${palm.id}`, { path, tessellation: 8, radiusFunction: (index: number) => 0.24 - index * 0.012 }, scene);
     kit.add(trunk, bark);
-    const count = 11;
+    const nearby = Math.abs(palm.z) < 10 && palm.x > 0;
+    const count = nearby ? 15 : 11;
     for (let index = 0; index < count; index++) {
       const angle = index / count * Math.PI * 2 + random() * 0.4;
-      const length = 3 + random() * 0.9;
-      const droop = 1.5 + random() * 1.1;
-      const lift = 0.5 + random() * 0.5;
+      const young = nearby && index % 3 === 1;
+      const length = (young ? 1.9 : 3) + random() * 0.9;
+      const droop = (young ? 0.2 : 1.4) + random() * 1.17;
+      const lift = (young ? 1.4 : 0.76) + random() * 0.52;
       const dir = new Vector3(Math.cos(angle), 0, Math.sin(angle));
       const side = new Vector3(-dir.z, 0, dir.x);
       const left: Vector3[] = [];
       const right: Vector3[] = [];
-      for (let step = 0; step <= 6; step++) {
-        const t = step / 6;
+      const midrib: Vector3[] = [];
+      const segments = nearby ? 26 : 6;
+      for (let step = 0; step <= segments; step++) {
+        const t = step / segments;
         const center = top.add(dir.scale(length * t)).add(new Vector3(0, lift * Math.sin(t * Math.PI * 0.6) - droop * t * t, 0));
-        const width = 0.52 * Math.sin(Math.PI * (0.12 + t * 0.88));
-        left.push(center.add(side.scale(width)).add(new Vector3(0, -0.14 * width, 0)));
-        right.push(center.subtract(side.scale(width)).add(new Vector3(0, -0.14 * width, 0)));
+        // Split drooping leaf tips along a continuous midrib instead of a flat green paddle.
+        const spread = 0.45 * Math.sin(Math.PI * (0.06 + t * 0.94));
+        const width = nearby && step % 2 ? spread * (0.28 + 0.21 * Math.cos(step)) : spread;
+        midrib.push(center);
+        const edge = center.add(dir.scale(0.5 * width)).subtract(new Vector3(0, 0.58 * width, 0));
+        left.push(edge.add(side.scale(width)));
+        right.push(edge.subtract(side.scale(width)));
       }
-      const blade = MeshBuilder.CreateRibbon(`block.palm-frond.${palm.id}.${index}`, { pathArray: [left, right], sideOrientation: Mesh.DOUBLESIDE }, scene);
+      const blade = MeshBuilder.CreateRibbon(`block.palm-frond.${palm.id}.${index}`, { pathArray: [left, midrib, right] }, scene);
       kit.add(blade, frond, 'world', index % 3 === 0);
     }
     kit.sphere([0.75, 0.6, 0.75], [top.x, top.y - 0.1, top.z], bark, 'world', 6, false);
@@ -108,6 +120,29 @@ export function addScenery(scene: Scene, kit: Kit, options: SceneryOptions) {
     [0.3, 4.4, 0.9], [9.2, 4.5, 0.8], [0.4, -4.4, 0.9], [11.2, 5.5, 1.2], [11.4, -7.6, 1.1], [-17, 13.2, 1.1], [-17, -11.2, 1.1], [1, 13.4, 1.2], [1, -11.4, 1.2]] as const) {
     kit.sphere([size * 1.5, size, size * 1.5], [x, size * 0.42, z], hedgeMaterial, 'world', 4, false);
   }
+  // Arching leaves anchored to the outside of the north fence. Reuse the palm batch.
+  for (const x of [0.35, 0.84, 2.25, 4.73, 5.31, 9.43]) {
+    for (let i = 0; i < 8; i++) {
+      const a = i * 2.4 + x;
+      const direction = new Vector3(Math.cos(a), 0, Math.sin(a));
+      const normal = new Vector3(-direction.z, 0, direction.x);
+      const root = new Vector3(x, 0.14, 5.47);
+      const elbow = root.add(direction.scale(0.37)).add(new Vector3(0, 1.33 + 0.14 * Math.cos(a), 0));
+      const crown = elbow.add(direction.scale(0.39)).add(new Vector3(0, 0.61 + 0.35 * Math.sin(2 * a), 0));
+      const tip = crown.add(direction.scale(0.43)).add(new Vector3(0, 0.18 * Math.sin(a), 0));
+      const path = (s: number) => [root, elbow.add(normal.scale(s * 0.07)), crown.add(normal.scale(s * 0.16)), tip];
+      kit.add(MeshBuilder.CreateRibbon('home.planting', { pathArray: [path(-1), path(1)] }, scene), frond, 'world', false);
+    }
+  }
+  for (const mesh of kit.finish().casters) options.shadows?.addShadowCaster(mesh);
+}
+
+/** Vegetation, distant lights and the night sky. Deterministic; no gameplay state. */
+export function addScenery(scene: Scene, kit: Kit, options: SceneryOptions) {
+  const { material, M } = options;
+  let seed = 9173;
+  const random = () => { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296; };
+  const removePlants = plantHome(scene, options.hedges, () => proxyPlants(scene, options), options.shadows);
   // Reeds along the seawall soften the straight shoreline.
   const reed = material('block.reed', '#5d7a4c', undefined, 1);
   for (let index = 0; index < 26; index++) {
@@ -126,40 +161,22 @@ export function addScenery(scene: Scene, kit: Kit, options: SceneryOptions) {
     far.push(plane);
   };
   for (let index = 0; index < 54; index++) spark(150 + random() * 14, 1.6 + random() * 5, -105 + index * 4 + random() * 2, 2.2 + random() * 2.2, Math.PI / 2);
-  for (const z of [-70, -54, -38, 38, 54, 70]) spark(-23.6, 8.3, z, 2.6, 0);
+  // The southern street now ends at a lit boundary wall.
+  for (const z of [38, 54, 70]) spark(-23.6, 8.3, z, 2.6, 0);
   const farDot = softDotTexture(scene, 'block.far-dot', [255, 206, 150], 32);
   const farLights = Mesh.MergeMeshes(far, true, true);
   if (farLights) { farLights.name = 'block.far-lights'; farLights.material = spriteMaterial(scene, 'block.far-lights', farDot, 0.9); farLights.isPickable = false; farLights.freezeWorldMatrix(); }
   kit.extent(148, 150, -1.5, 3.2, -110, 110, M.cut, 'world', 4, false);
 
-  // ---------- Sky: gradient dome, stars, moon and the occasional falling light ----------
-  const dome = MeshBuilder.CreateSphere('sky.dome', { diameter: 760, segments: 20, sideOrientation: Mesh.BACKSIDE }, scene);
-  const positions = dome.getVerticesData(VertexBuffer.PositionKind)!;
-  const colors: number[] = [];
-  const horizon = Color3.FromHexString('#1b3a55').toLinearSpace();
-  const middle = Color3.FromHexString('#0a1a31').toLinearSpace();
-  const zenith = Color3.FromHexString('#030814').toLinearSpace();
-  for (let index = 0; index < positions.length; index += 3) {
-    const height = Math.max(0, positions[index + 1] / 380);
-    const lower = Math.min(1, height / 0.28);
-    const upper = Math.min(1, Math.max(0, (height - 0.28) / 0.72));
-    const tint = Color3.Lerp(Color3.Lerp(horizon, middle, lower), zenith, upper);
-    colors.push(tint.r, tint.g, tint.b, 1);
-  }
-  dome.setVerticesData(VertexBuffer.ColorKind, colors);
-  const skyMaterial = new StandardMaterial('sky.gradient', scene);
-  skyMaterial.disableLighting = true; skyMaterial.emissiveColor = Color3.White(); skyMaterial.fogEnabled = false;
-  skyMaterial.backFaceCulling = true;
-  dome.material = skyMaterial; dome.isPickable = false; dome.infiniteDistance = true; dome.applyFog = false;
-
+  addTwilightSky(scene);
   const starPositions: number[] = [];
   const starColors: number[] = [];
-  for (let index = 0; index < 900; index++) {
+  for (let index = 0; index < 430; index++) {
     const u = random() * Math.PI * 2;
     const v = Math.acos(random() * 0.94 + 0.05);
     const r = 365;
     starPositions.push(Math.sin(v) * Math.cos(u) * r, Math.cos(v) * r, Math.sin(v) * Math.sin(u) * r);
-    const brightness = 0.35 + random() * random() * 0.75;
+    const brightness = 0.17 + random() * random() * 0.54;
     const warm = random();
     starColors.push(brightness * (0.85 + warm * 0.15), brightness * 0.92, brightness * (1 - warm * 0.18), 1);
   }
@@ -170,7 +187,7 @@ export function addScenery(scene: Scene, kit: Kit, options: SceneryOptions) {
   starData.applyToMesh(stars);
   const starMaterial = new StandardMaterial('sky.stars', scene);
   starMaterial.disableLighting = true; starMaterial.emissiveColor = Color3.White(); starMaterial.fogEnabled = false;
-  starMaterial.pointsCloud = true; starMaterial.pointSize = 1.8;
+  starMaterial.pointsCloud = true; starMaterial.pointSize = 1.25;
   stars.material = starMaterial; stars.isPickable = false; stars.infiniteDistance = true; stars.alwaysSelectAsActiveMesh = true;
 
   const moonTexture = new DynamicTexture('sky.moon', { width: 256, height: 256 }, scene, true);
@@ -182,7 +199,7 @@ export function addScenery(scene: Scene, kit: Kit, options: SceneryOptions) {
   context.fillStyle = 'rgba(160,175,205,0.5)';
   for (const [x, y, r] of [[118, 118, 8], [140, 134, 6], [126, 142, 4], [142, 114, 5], [112, 136, 3]]) { context.beginPath(); context.arc(x, y, r, 0, Math.PI * 2); context.fill(); }
   moonTexture.hasAlpha = true; moonTexture.update(false);
-  const moon = MeshBuilder.CreatePlane('sky.moon', { size: 120 }, scene);
+  const moon = MeshBuilder.CreatePlane('sky.moon', { size: 54 }, scene);
   moon.position.copyFrom(MOON_DIRECTION.scale(340));
   moon.billboardMode = Mesh.BILLBOARDMODE_ALL;
   const moonMaterial = new StandardMaterial('sky.moon', scene);
@@ -221,6 +238,6 @@ export function addScenery(scene: Scene, kit: Kit, options: SceneryOptions) {
         if (streak.life <= 0) streak.plane.setEnabled(false);
       }
     },
-    dispose() { moonTexture.dispose(); farDot.dispose(); streakDot.dispose(); },
+    dispose() { removePlants(); moonTexture.dispose(); farDot.dispose(); streakDot.dispose(); },
   };
 }
