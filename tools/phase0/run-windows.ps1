@@ -117,7 +117,7 @@ function Test-Prerequisites {
         cpu = ((Get-CimInstance Win32_Processor).Name -join ', ')
         ramGB = [Math]::Round((Get-CimInstance Win32_ComputerSystem).TotalPhysicalMemory / 1GB, 1)
         gpu = ($gpu.Name -join ', '); driver = ($gpu.DriverVersion -join ', ')
-        resolution = if ($screen) { "$($screen.CurrentHorizontalResolution)x$($screen.CurrentVerticalResolution)" }
+        resolution = $(if ($screen) { "$($screen.CurrentHorizontalResolution)x$($screen.CurrentVerticalResolution)" })
         power = (powercfg.exe /getactivescheme | Out-String).Trim()
     }
     $report.node = (node --version)
