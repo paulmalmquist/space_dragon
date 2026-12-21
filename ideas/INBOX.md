@@ -158,6 +158,18 @@ December 21, 2026 · Owner confirmation about the two source branches
 
 **SD-148 · Writer check complete.** Both branch tips matched the handoff. Merged the journey first and Relay Run second on `integrate/story-to-build`. The Windows run and owner play gate remain open.
 
+December 21, 2026 · Owner follow-up on evidence for all eight scenes, excerpts
+
+> Capture real gameplay from the built Unity players, using Windows standalone wherever supported and the genuine Unity Web player where required.
+>
+> Measure actual real-time gameplay separately from video recording and fixed-step rehearsals.
+>
+> Never infer performance from a video's encoded frame rate. Mark unavailable measurements NOT TESTED.
+>
+> Stop there and wait for me to play the journey, Luke's Arena with Dad, and Dogfight before continuing development.
+
+**SD-148 · CONFIRMED · in-progress.** [Windows checks and local review](../tools/phase0/README.md) cover the evidence request. Keep eight individual movies, a two-to-four-minute reel, raw logs and hardware details private. No player evidence yet.
+
 ### November 26, 2026 — Dad's blade and the Dojo (SD-149)
 
 Source: owner, Space Dragon chat, November 26. The brief was kept in the claude.ai Project and wasn't filed here until December 21.

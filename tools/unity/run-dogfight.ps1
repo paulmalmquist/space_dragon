@@ -1,5 +1,5 @@
 param(
-  [ValidateSet('setup','test','web')][string]$Action = 'setup',
+  [ValidateSet('setup','test','web','windows')][string]$Action = 'setup',
   [string]$EditorPath
 )
 $ErrorActionPreference = 'Stop'
@@ -78,6 +78,7 @@ try {
     'setup' { $arguments += @('-quit', '-executeMethod', 'SpaceDragon.Dogfight.Editor.DogfightProject.Setup') }
     'test' { $arguments += @('-runTests', '-testPlatform', 'EditMode', '-assemblyNames', 'SpaceDragon.Dogfight.Tests', '-testResults', $resultPath) }
     'web' { $arguments += @('-quit', '-buildTarget', 'WebGL', '-executeMethod', 'SpaceDragon.Dogfight.Editor.DogfightProject.BuildWeb') }
+    'windows' { $arguments += @('-quit', '-buildTarget', 'Win64', '-executeMethod', 'SpaceDragon.Dogfight.Editor.DogfightProject.BuildWindows') }
   }
   $quotedArguments = $arguments | ForEach-Object { '"' + $_.Replace('"', '\"') + '"' }
   $editorProcess = Start-Process -FilePath $EditorPath -ArgumentList $quotedArguments -WindowStyle Hidden -PassThru
@@ -95,7 +96,8 @@ try {
     }
     Write-Output "EditMode results: $resultPath"
   } else {
-    $receiptRelative = if ($Action -eq 'setup') { 'Builds/dogfight-setup-receipt.json' } else { 'Builds/DogfightWeb/build-receipt.json' }
+    $folder = if ($Action -eq 'windows') { 'Builds/DogfightWindows' } else { 'Builds/DogfightWeb' }
+    $receiptRelative = if ($Action -eq 'setup') { 'Builds/dogfight-setup-receipt.json' } else { "$folder/build-receipt.json" }
     $receiptPath = Join-Path $projectPath $receiptRelative
     if (-not (Test-Path -LiteralPath $receiptPath -PathType Leaf)) { throw "Missing Dogfight receipt: $receiptPath" }
     if ((Get-Item -LiteralPath $receiptPath).LastWriteTimeUtc -lt $runStarted) { throw 'Dogfight receipt is stale; this run is not verified.' }
@@ -103,13 +105,16 @@ try {
     if ($Action -eq 'web' -and -not (Test-Path -LiteralPath (Join-Path $projectPath 'Builds/DogfightWeb/index.html') -PathType Leaf)) {
       throw 'Web build receipt exists but the Dogfight entry page is missing.'
     }
-    if ($Action -eq 'web' -and $verifyOscar -and $env:SPACE_DRAGON_DOGFIGHT_MECHANICAL -cne 'none') {
+    if ($Action -eq 'windows' -and -not (Test-Path -LiteralPath (Join-Path $projectPath "$folder/SpaceDragonDogfight.exe") -PathType Leaf)) {
+      throw 'Windows build receipt exists but the Dogfight executable is missing.'
+    }
+    if ($Action -ne 'setup' -and $verifyOscar -and $env:SPACE_DRAGON_DOGFIGHT_MECHANICAL -cne 'none') {
       # Keep the baseline in-game credit and deliver the additive modification
       # notice beside the player. No external service or publication is involved.
-      Copy-Item -LiteralPath (Join-Path $repoRoot 'assets/source/dragons/oscar-creativo/mechanical-v004-NOTICE.txt') -Destination (Join-Path $projectPath 'Builds/DogfightWeb/dragon-mechanical-NOTICE.txt') -Force
+      Copy-Item -LiteralPath (Join-Path $repoRoot 'assets/source/dragons/oscar-creativo/mechanical-v004-NOTICE.txt') -Destination (Join-Path $projectPath "$folder/dragon-mechanical-NOTICE.txt") -Force
     }
-    if ($Action -eq 'web') {
-      Copy-Item -LiteralPath (Join-Path $projectPath 'Assets/SpaceDragon/Dogfight/Imported/PlanetSatellite-v001/planet-satellite-v001-NOTICE.txt') -Destination (Join-Path $projectPath 'Builds/DogfightWeb/planet-satellite-v001-NOTICE.txt') -Force
+    if ($Action -ne 'setup') {
+      Copy-Item -LiteralPath (Join-Path $projectPath 'Assets/SpaceDragon/Dogfight/Imported/PlanetSatellite-v001/planet-satellite-v001-NOTICE.txt') -Destination (Join-Path $projectPath "$folder/planet-satellite-v001-NOTICE.txt") -Force
     }
     Write-Output "Receipt: $receiptPath"
   }

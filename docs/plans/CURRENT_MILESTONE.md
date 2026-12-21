@@ -1,6 +1,6 @@
 # Current milestone
 
-**SD-148 · Phase 0 · December 21.** The [handoff](STORY_TO_BUILD_HANDOFF.md) remains active. Both merges are complete on `integrate/story-to-build`. The [eight receipts](../reports/2026-12-21-phase-0/README.md) cover engine-free checks. Run Unity 6000.6.7f1 on the Lenovo, one Editor at a time. Record test counts, frame times and one capture before Paul and the kids play the journey, Arena with Dad and Dogfight. SD-088, SD-093, SD-094 and SD-095 remain open.
+**SD-148 · Phase 0 · December 21.** The [handoff](STORY_TO_BUILD_HANDOFF.md) remains active. Both merges are complete on `integrate/story-to-build`. The [eight receipts](../reports/2026-12-21-phase-0/README.md) cover engine-free checks. Run Unity 6000.6.7f1 on the Lenovo, one Editor at a time. Record test counts, frame times and eight videos in the [local dashboard](../../tools/phase0/README.md). Review the highlights before Paul and the kids play the journey, Arena with Dad and Dogfight. SD-088, SD-093, SD-094 and SD-095 remain open.
 
 ## Earlier milestones and review routes
 

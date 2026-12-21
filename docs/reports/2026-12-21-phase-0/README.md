@@ -2,7 +2,7 @@
 
 December 21, 2026 · [SD-148 handoff](../../plans/STORY_TO_BUILD_HANDOFF.md) · [Review environments](../../../REVIEW_ENVIRONMENTS.md)
 
-**Blocked before the first Unity run.** This machine runs Debian 13 on x86-64. It has no Unity Editor, active Windows session or connection to the Lenovo. No Editor started. The project pins Unity 6000.6.7f1 (b22767f04f04) and URP 17.6.0. No player was built or profiled. No one played this revision.
+**Blocked before the first Unity run.** This machine runs Debian 13 on x86-64. It has no Unity Editor, active Windows session or connection to the Lenovo. No Editor started. The project pins Unity 6000.6.7f1 (b22767f04f04) and URP 17.6.0. No player was built or profiled. No human play has been reported for this revision.
 
 | Scene receipt | Engine-free C# passed | Unity tests run | Frames sampled | p95 ms |
 | --- | ---: | ---: | ---: | --- |
@@ -48,6 +48,33 @@ From the repository root with .NET SDK 8.0.428, Node 24.24.0 and Python 3.12.16,
 | `python3 tools/check_foundation.py`, `python3 -m unittest discover -s tests -p 'test_*.py' -v`, `python3 tools/verify_family_references.py` | PASS · structure, 51 tests and 18 reference inventory entries |
 
 The earlier dry run had ten Node failures from Git LFS pointers and one incorrect test expectation for an already modified offline file. The merged checkout passed all 436 Node tests after verifying the sizes and SHA-256 digests of all 239 LFS paths. No thresholds were lowered. No Editor, player, browser play, Blender, physical input, audio, packaging or device performance was verified.
+
+## Repeat verification and private review tools
+
+The source at `b757ec293d1e9284ebd90f2c905e8f8d80ac74c2` had both merges. Neither was repeated. On December 21 the Debian host again had no Windows session, GPU device or Unity installation. Lenovo configuration, activation, module availability, all Editor and player checks, SD-095 criteria 1 and 2, nine video files and every performance field are **NOT TESTED**. No visual defects or performance values can be established from these runs.
+
+- All 239 LFS files matched their expected size and SHA-256 after `git lfs pull origin` and `git lfs fsck --objects HEAD`. Both parity runs above reproduced their previous counts.
+- The five C# suites above passed again, 445/445. For each project, the rerun added `--logger "trx;LogFileName=<suite>.trx" --results-directory <private-test-folder>` to the listed test command. The [sanitized totals](managed.json) are separate from Unity XML. Raw files remain local.
+- Three compile projects concatenated a NuGet root without a trailing separator. Explicit separators restored all four reference builds with zero errors or warnings. The checks use older reference assemblies and stubs. They cannot validate the pinned Editor, shaders or player.
+- All 448 Node tests passed locally, including 12 for timing, build identity, video QA and SD-095 comparison. The media tests use disposable patterns. They do not create game evidence. The serial runner passed synthetic success and failure checks with PowerShell 7 on Linux. Windows PowerShell and the actual Unity calls remain unexecuted.
+- Offline Chromium checked the eight selectors, comparison and recording views at widths of 1350 and 390 pixels with no external requests. The [Windows instructions](../../../tools/phase0/README.md) cover the missing device runs, hashes and local-only evidence. The dashboard correctly showed zero builds, measurements and captures.
+
+Additional commands from the repository root after the tooling changes
+
+~~~sh
+dotnet build tools/unity/dogfight-compile/DogfightCompile.csproj -c Release --no-incremental --nologo
+dotnet build tools/unity/playground-compile/PlaygroundCompile.csproj -c Release --no-incremental --nologo
+dotnet build tools/unity/contact-compile/ContactCompile.csproj -c Release --no-incremental --nologo
+dotnet build tools/unity/contact-compile/ContactCompile.csproj -c Release --no-restore --no-incremental --nologo -p:DefineConstants=UNITY_WEBGL
+npm run typecheck
+npm run test:unit
+for name in assets launch-assets town-drive-art town-drive-reference dogfight-assets heroic-dragon violet-dragon oscar-dragon oscar-mechanical dogfight-audio-v002
+do
+  node tools/unity/prepare-$name.mjs --verify
+done
+node tools/phase0/media.mjs inspect
+node tools/phase0/review.mjs
+~~~
 
 ## Next run on the Lenovo
 

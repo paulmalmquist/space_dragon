@@ -8,6 +8,8 @@
 
 ## Which version should I open?
 
+**Phase 0 · SD-148.** [Windows runner and offline dashboard](tools/phase0/README.md) for the eight integrated Unity scenes. [Scene receipts](docs/reports/2026-12-21-phase-0/README.md) distinguish engine-free test counts, player tests, frame times and footage. The Windows run remains pending.
+
 **Production review · SD-112.** [Record Space Dragon.cmd](Record%20Space%20Dragon.cmd) builds the [Unity Windows journey](docs/reports/2026-12-19-native-immersion.md), runs the rehearsal with a dedicated save and opens the private gallery and movies folder. [Review Space Dragon.cmd](Review%20Space%20Dragon.cmd) runs just the 17-view rehearsal. Both use the same player target. Keep older browser comparisons separate.
 
 | Question | Start here | What the result tells us |

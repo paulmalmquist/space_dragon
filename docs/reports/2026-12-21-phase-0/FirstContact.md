@@ -2,12 +2,16 @@
 
 [Phase 0 receipt · December 21, 2026](README.md) · `Generated/FirstContact.unity`
 
-**VERIFIED outside Unity** · 49/49 passed. Progress 8, storage interruption 10, house plan 13, contact plan 4, Space Blocks 12 and frame sampler arithmetic 2. The storage shim cannot verify Unity serialization or PlayerPrefs.
+**VERIFIED outside Unity** · [TRX rerun on `b757ec2`](managed.json) matched `80ccdcc`. 49/49 passed. Progress 8, storage interruption 10, house plan 13, contact plan 4, Space Blocks 12 and frame sampler arithmetic 2. The storage shim cannot verify Unity serialization or PlayerPrefs.
 
-**Unity NOT TESTED** · 0 tests executed, 0 frame samples, p50/p95/p99 unavailable. No input, build, capture or human review.
+**Unity NOT TESTED** · 0 tests executed. No player run or video. 0 frame samples, FPS and p50/p95/p99 unavailable. No human review.
 
 ## Next run
 
-Use `tools/unity/run.ps1 -Action setup`, then `test`, then `windows`. Open `Builds/Windows/SpaceDragon.exe`. Compare waiting, leaving the desk early and Go together. Find the pod, scan, return to the map, reload and confirm one discovery. Inspect the 15-view house tour, walk through the garage and bring Assembly home across both floors. Reopen the save to check the note plays once.
+[Windows commands](../../../tools/phase0/README.md) · Planned video `01-First-Contact.mp4`
 
-Measure the opening separately with `tools/unity/benchmark-windows.ps1`. Also sample the patio threshold and Assembly return during normal play. Record where the player first needs help.
+Compare watching launch night, leaving the desk early and choosing Go together. Check the patio doorway, pod scan, map and 15-view house tour. Walk through the garage and bring Assembly back across both floors. Reload to confirm one discovery and one installation.
+
+**Coverage gap.** The [Unity progress model](../../../unity/SpaceDragon/Assets/SpaceDragon/Runtime/FirstContactProgress.cs) stores the pod, scan and map. It has no five-suit checkpoint. The [illustrated introductions](../2026-12-18-first-contact.md) ran in the browser. Check the Windows sequence explicitly before assigning Unity coverage. Do not add missing story beats in Phase 0.
+
+The Windows benchmark covers arrival. Time the patio threshold and Assembly return separately. Record where a child first needs help.

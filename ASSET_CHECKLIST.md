@@ -6,6 +6,8 @@
 
 **December 18, 2026 · [SD-020 and SD-024](ideas/INBOX.md#home-and-neighborhood-asset-reviews-december-18-2026).** Modeling the house and neighborhood is confirmed. The review order below is proposed. We have footage and a separate Town Drive study. The [browser house tour](docs/reports/2026-12-18-house-tour.md) shows an estimated layout. H01–H07 await Paul’s layout, art and release review.
 
+**December 21, 2026 · SD-148.** The owner requested private recordings from all eight Unity scenes. For H01–H07 and N06 the next evidence is the live house route, boarding, steering and recovery. See the [capture guide](tools/phase0/capture.md). No footage received and no change to asset approvals.
+
 ## First review to prepare
 
 Show Paul the **same three views** as a reference frame, a rough model and a third-person game view. Use plain shapes first so moving a wall is cheap. Where the footage misses an angle, show the nearest view and mark what we guessed.

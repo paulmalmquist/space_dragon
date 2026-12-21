@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src 'self' file:; media-src 'self' file:">
+<title>Space Dragon · Phase 0 review</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--bg:#0a101b;--line:#283547;--ink:#f1f5fa;--muted:#a0b2c8;--warm:#ffb063;--green:#63ddbf;--mono:ui-monospace,Consolas,monospace}
+body{background:var(--bg);color:var(--ink);font:15px/1.5 "Segoe UI",system-ui,sans-serif;margin:0}
+main,header,footer{max-width:1340px;margin:auto;padding:0 4vw}
+header,footer,.line{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header,footer{padding-block:22px}
+header svg{width:34px;vertical-align:middle;color:var(--warm);margin-right:8px}
+header b{letter-spacing:.16em;font-size:14px}
+main{padding-top:22px}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(32px,4.2vw,55px);letter-spacing:-.05em;line-height:1.15}
+h2{font-size:24px;letter-spacing:-.035em}
+h3{font-size:17px}
+p{color:#c5d1e0;margin:9px 0}
+small,.muted,footer{color:var(--muted);font-size:13px}
+.tag,code,.section,dt{font:12px/1.5 var(--mono);letter-spacing:.04em;overflow-wrap:anywhere}
+.section,dt{text-transform:uppercase;color:var(--muted)}
+.tag{color:var(--warm);border:1px solid #805638;padding:6px 10px;border-radius:6px}
+#counts,dl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:24px 0 6px}
+#counts{border-block:1px solid var(--line);padding:20px 0}
+#counts div{padding-left:22px;border-left:1px solid var(--line)}
+#counts div:first-child{border:0;padding-left:0}
+strong{font-weight:600;font-variant-numeric:tabular-nums}
+#counts strong{font-size:32px;line-height:1.2;display:block;letter-spacing:-.04em}
+b{font-weight:600}
+.pass{color:var(--green)}.warn{color:var(--warm)}
+nav{display:flex;gap:24px;margin:23px 0 20px;border-bottom:1px solid var(--line)}
+button{font:inherit;color:inherit;cursor:pointer;background:none;border:none;padding:0}
+button:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+nav button{padding:12px 0;border-bottom:2px solid transparent;color:var(--muted);font-weight:600}
+nav button[aria-pressed=true]{color:var(--ink);border-color:var(--warm)}
+#grid{display:grid;grid-template-columns:1.15fr 1fr;gap:24px}
+aside,article{min-width:0}
+article,.panel{border:1px solid var(--line);border-radius:14px;padding:22px;background:#101a29;overflow-wrap:anywhere}
+.row{width:100%;display:grid;grid-template-columns:1.85fr .9fr .9fr;align-items:center;text-align:left;gap:8px;padding:13px 10px;border:1px solid transparent;border-bottom-color:var(--line);font-size:14px}
+.row em{font:12px var(--mono);font-style:normal;margin-right:12px;color:var(--muted)}
+.row span{font:12px var(--mono)}
+.row[aria-pressed=true]{background:#1d2a3c;border:1px solid #3b516b;border-radius:8px}
+.row[aria-pressed=true] em{color:var(--warm)}
+button:hover{color:white;background:#162234}
+.line+h2{margin-top:6px}
+.bar{border-top:1px solid var(--line);padding-top:15px;margin-top:15px}
+dl{gap:12px;grid-template-columns:repeat(3,1fr);margin:13px 0}
+dd{margin:4px 0;font-weight:600;font-size:14px}
+.prompt{border-left:2px solid var(--warm);padding-left:13px;margin-top:16px}
+.prompt p{margin-bottom:0;color:var(--ink)}
+video{display:block;max-width:100%;width:100%;border-radius:8px;margin:12px 0;background:black}
+.chart{display:block;width:100%;margin:8px 0}
+.compare{display:grid;grid-template-columns:1.35fr 2fr 96px 96px;text-align:left;gap:12px;width:100%;padding:13px 0;border-bottom:1px solid var(--line);align-items:center;font-variant-numeric:tabular-nums}
+.track{display:block;background:#26364b;border-radius:4px;overflow:hidden}
+.track i{display:block;height:8px;background:var(--green)}
+.track i.slow{background:var(--warm)}
+#foot{margin-top:24px;border-top:1px solid var(--line);padding-top:17px}
+@media(max-width:960px){#grid{grid-template-columns:1fr}.row{grid-template-columns:1.7fr 1fr .8fr;padding:11px 6px}}
+@media(max-width:630px){main{padding-top:6px}header{gap:4px}header code{display:none}#counts{grid-template-columns:1fr 1fr;row-gap:18px}#counts div:nth-child(3){padding:0;border:0}#counts strong{font-size:26px}.section,dt,.row span,.row em{font-size:11px}.row{font-size:13px;gap:3px;padding-inline:2px;grid-template-columns:1.9fr 1fr .65fr}.row em{margin-right:5px}article,.panel{padding:15px}.compare{grid-template-columns:1.5fr 1fr 58px 50px;font-size:12px;gap:6px}dl{grid-template-columns:repeat(2,1fr)}nav{gap:17px;font-size:14px}}
+</style>
+</head>
+<body>
+<header><b><svg aria-hidden="true" viewBox="0 0 48 48" fill="currentColor"><path d="M38 13L22 4 4 14l7 17 10 8-8-12-2-10 11-6 8 3-5 3 7 1 8 8 4-5-8-5z"/><path d="M17 24l7-7-2 5 9 4 9 3-17 15 4-9-9-6 9 2z"/></svg>SPACE DRAGON</b><code id="source" class="muted"></code></header>
+<main>
+<div class="line"><h1>Phase 0 review</h1><span class="tag">Owner playtest pending</span></div>
+<p id="status"></p><div id="warnings" class="warn"></div>
+<div id="counts"></div>
+<small id="managed"></small>
+<nav aria-label="Report views"><button>Scenes</button><button>Frame times</button><button>Recordings</button></nav>
+<section id="view"></section>
+<div id="foot"><b>Owner playtest</b><p>Play the journey, Luke’s Arena with Dad, and Dogfight. Record what the family tries first, where someone needs help and what they choose to repeat.</p></div>
+</main>
+<footer><span>Unity 6000.6.7f1 &nbsp; / &nbsp; URP 17.6.0</span><span>Local review only &nbsp; · &nbsp; Release approval pending</span></footer>
+<script>
+'use strict';
+const D=/*REPORT*/;
+const el=id=>document.getElementById(id);
+const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=(n,s='')=>Number.isFinite(n)?n.toFixed(1)+s:'NOT TESTED';
+const ratio=r=>r?.total?r.passed+' / '+r.total:'—';
+const num=i=>String(i+1).padStart(2,'0');
+const ready=m=>m?.status==='ready';
+const rows=D.scenes, core=Object.values(D.managed.cases);
+const total=k=>core.reduce((a,x)=>a+x[k],0);
+const built=rows.filter(r=>r.native.build==='BUILT').length;
+const measured=rows.filter(r=>r.timing).length;
+const recorded=rows.filter(r=>ready(r.movie)).length;
+const cases=(r,empty='NOT TESTED')=>r?.total?ratio(r):empty;
+const entries=list=>'<dl>'+list.map(([name,value])=>'<div><dt>'+esc(name)+'</dt><dd>'+esc(value??'NOT TESTED')+'</dd></div>').join('')+'</dl>';
+el('source').textContent='integrate/story-to-build  /  '+D.revision.slice(0,10);
+el('source').title=D.revision;
+el('status').textContent=D.run?'Windows preflight · '+D.preflight+'   /   Run '+D.run:'No matching Windows run. Unity tests, gameplay and performance are NOT TESTED.';
+el('warnings').textContent=D.warnings.join(' ');
+el('counts').innerHTML=[[total('passed')+' / '+total('total'),'Engine-free C# tests'],[built+' / 8','Scenes built'],[measured+' / 8','Scenes measured'],[recorded+' / 8','Reviewed recordings']].map(([n,l],i)=>'<div><strong class="'+(!i&&total('passed')===total('total')?'pass':'')+'">'+n+'</strong><span class="muted">'+l+'</span></div>').join('');
+el('managed').textContent='C# run · '+D.managed.environment+' · '+D.managed.revision.slice(0,8)+' · Includes '+D.managed.cases.shared.passed+' shared traversal tests. Launch and orbit count once.';
+function movie(m){
+  if(!ready(m))return '<p class="muted">'+esc(({missing:'No recording yet',unchecked:'Footage awaiting review',invalid:'Recording failed inspection',mismatch:'Recording from another build'})[m?.status]||'Recording unavailable')+'</p>';
+  return '<video preload="none" controls playsinline poster="'+esc(m.thumbnail)+'" src="'+esc(m.path)+'"></video><small>'+esc(m.width)+' × '+esc(m.height)+' · '+fmt(m.encodedFps,' fps encoded')+' · '+fmt(m.duration,' s')+' · '+(m.audio?'Audio track':'Silent')+'</small>';
+}
+function chart(t,title,combat){
+  if(!t)return '';
+  const h=Math.max(40,t.worst)*1.08, y=n=>100-100*n/h;
+  const path=t.peaks.map((n,i)=>i*500/(t.peaks.length-1)+','+y(n)).join(' ');
+  return '<div class="bar"><h3>'+title+'</h3><small>'+esc([t.backend,t.resolution,t.quality].join(' · '))+'</small>'+
+    '<svg class="chart" viewBox="0 0 500 104" role="img" aria-label="Frame times in sequence with 33 millisecond guide"><line x2="500" y1="'+y(33)+'" y2="'+y(33)+'" stroke="#ffb063" stroke-dasharray="5 4"/><polyline points="'+path+'" stroke="#63ddbf" stroke-width="1.8" fill="none"/></svg>'+
+    '<small>Peak per '+t.stride+' frame(s) · dashed line at 33 ms</small>'+
+    entries([['Avg FPS',fmt(t.fps)],['Median',fmt(t.median,' ms')],['p95',fmt(t.p95,' ms')],['p99',fmt(t.p99,' ms')],['Worst',fmt(t.worst,' ms')],['Duration',fmt(t.seconds,' s')],['Frames',t.count],['Over 33 ms',t.over33],['Over 50 ms',t.over50],['Load',fmt(t.loadMs,' ms')],['End RAM',fmt(t.memoryMiB,' MiB')],['CPU incl. delay',fmt(t.cpuSeconds,' s')]])+
+    (combat&&t.p95>=33?'<b class="warn">Combat p95 exceeds or equals 33 ms.</b>':'')+'</div>';
+}
+let selected=0;
+function scene(i){
+  selected=i;
+  const r=rows[i],n=r.native,t=r.timing;
+  document.querySelectorAll('.row[data-i]').forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)));
+  const card=el('detail');
+  card.innerHTML='<div class="line"><span class="section warn">'+num(i)+' &nbsp; '+esc(r.category)+'</span><span class="section">'+esc(n.build)+'</span></div><h2>'+esc(r.name)+'</h2><small>'+esc(r.course)+'</small>'+
+    movie(r.movie)+'<p>'+esc(r.task)+'</p>'+
+    '<div class="bar">'+entries([['Engine-free C#',cases(r.core,'Shared')],['Unity tests',cases(n,r.id==='OrbitLab'?'Shared':'NOT TESTED')],['Play p95',fmt(t?.p95,' ms')]])+'</div>'+
+    (n.buildId?'<code>Build '+esc(n.buildId.slice(0,12))+'</code>':'')+
+    (r.web?'<p>Unity Web build · '+esc(r.web.build)+'</p>':'')+
+    [n.error,r.web?.error].filter(Boolean).map(s=>'<p class="warn">'+esc(s)+'</p>').join('')+
+    '<p class="muted">'+esc(r.note)+'</p><div class="prompt"><span class="section">Watch for</span><p>'+esc(r.question)+'</p></div>'+
+    chart(t,'Real-time play',r.category==='Combat')+chart(r.transition,'Transition',false);
+}
+function show(tab){
+  document.querySelectorAll('nav button').forEach((b,i)=>b.setAttribute('aria-pressed',String(i===tab)));
+  const view=el('view');
+  if(tab===0){
+    view.innerHTML='<div id="grid"><aside><div class="row section"><b>Scene</b><span>Windows</span><span>C# tests</span></div>'+
+      rows.map((r,i)=>'<button class="row" data-i="'+i+'" aria-controls="detail"><b><em>'+num(i)+'</em>'+esc(r.name)+'</b><span class="'+(r.native.build==='BUILT'?'pass':r.native.error?'warn':'muted')+'">'+esc(r.native.build)+'</span><span class="'+(r.core?.total&&r.core.passed===r.core.total?'pass':'muted')+'">'+cases(r.core,'Shared')+'</span></button>').join('')+
+      '</aside><article id="detail" aria-live="polite"></article></div>';
+    scene(selected);
+  }else if(tab===1){
+    const max=Math.max(40,...rows.map(r=>r.timing?.p95||0));
+    view.innerHTML='<div class="panel"><h2>Real-time play</h2><p>'+(measured?'Select a scene for frame-time peaks and transitions.':'No player frames sampled. All timings are NOT TESTED.')+'</p>'+
+      '<div class="compare section"><b>Scene</b><span>p95 · ms</span><span>p95</span><span>Avg FPS</span></div>'+
+      rows.map((r,i)=>'<button class="compare" data-i="'+i+'"><b>'+esc(r.name)+'</b><span>'+(r.timing?'<span class="track"><i class="'+(r.timing.p95>=33?'slow':'')+'" style="width:'+r.timing.p95/max*100+'%"></i></span>':'—')+'</span><span>'+(r.timing?fmt(r.timing.p95):'—')+'</span><span>'+(r.timing?fmt(r.timing.fps):'—')+'</span></button>').join('')+
+      '<p class="muted">Combat target · p95 below 33 ms. Loading, transitions and recording passes are excluded.</p>'+
+      (D.hardware?entries(Object.entries(D.hardware)):'<small>Lenovo hardware and settings unavailable.</small>')+'</div>';
+  }else{
+    view.innerHTML='<div class="panel"><h2>Phase 0 highlights</h2>'+movie(D.highlights)+
+      '<p class="muted">Only reviewed player recordings from the matching revision appear here.</p>'+
+      rows.map((r,i)=>'<div class="bar"><h3>'+num(i)+' &nbsp; '+esc(r.name)+'</h3>'+movie(r.movie)+'</div>').join('')+'</div>';
+  }
+  view.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>{
+    selected=Number(b.dataset.i);
+    if(tab===0)scene(selected);else show(0);
+    if(tab!==0||matchMedia('(max-width:960px)').matches)el('detail').scrollIntoView({block:'start'});
+  });
+}
+document.querySelectorAll('nav button').forEach((b,i)=>b.onclick=()=>show(i));
+show(0);
+</script>
+</body>
+</html>

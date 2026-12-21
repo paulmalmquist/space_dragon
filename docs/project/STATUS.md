@@ -1,6 +1,6 @@
 # Current project state
 
-**SD-148 · Phase 0 in progress · December 21, 2026.** [Eight scene receipts](../reports/2026-12-21-phase-0/README.md). The merged revision `80ccdcc` passed 445 C# tests outside Unity and 436 Node unit tests. No Unity run, player capture or timing sample exists for this revision. Next, run the pinned Editor on the Lenovo, then record the first family play session. No new gameplay or family media.
+**SD-148 · Phase 0 in progress · December 21, 2026.** [Eight scene receipts](../reports/2026-12-21-phase-0/README.md). The merged revision `80ccdcc` passed 445 C# tests outside Unity and 436 Node unit tests. No Unity run, player capture or timing sample exists for this revision. The repeat on `b757ec2` passed the same 445 checks and all 239 Git LFS file checks. [Windows review tools](../../tools/phase0/README.md) are ready for their first device run. Measure gameplay separately from recording it. Collect family play notes after that run. No new gameplay or family media.
 
 **SD-113 · December 19, 2026.** The [family minivan](../reports/2026-12-19-native-immersion.md#inside-the-minivan) has new trim, cabin props and a display power cycle in Unity C#. Inspect the open door and occupied seat in the Windows player. Both source photos remain private.
 

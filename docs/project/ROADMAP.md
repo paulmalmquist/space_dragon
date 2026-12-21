@@ -1,6 +1,6 @@
 # What comes next
 
-**SD-148 · December 21, 2026.** The [story-to-build handoff](../plans/STORY_TO_BUILD_HANDOFF.md) is the ordered path now. The [Phase 0 integration](../reports/2026-12-21-phase-0/README.md) brings together the journey and Relay Run. Run all eight scenes on the Lenovo before Paul reviews the journey, Arena and Dogfight. Later phases build the campaign spine, the family kit, the Act I mission template, the dragon, the off-Earth foundation and the Market Moon slice, each with its own test lab.
+**SD-148 · December 21, 2026.** The [story-to-build handoff](../plans/STORY_TO_BUILD_HANDOFF.md) is the ordered path now. The [Phase 0 integration](../reports/2026-12-21-phase-0/README.md) brings together the journey and Relay Run. Use the [Windows runner and review dashboard](../../tools/phase0/README.md) to collect eight real player recordings, timings and a private highlights reel before Paul reviews the journey, Arena and Dogfight. Later phases build the campaign spine, the family kit, the Act I mission template, the dragon, the off-Earth foundation and the Market Moon slice, each with its own test lab.
 
 **SD-113 · December 19, 2026.** Compare [the cabin](../reports/2026-12-19-native-immersion.md#inside-the-minivan) against both views during the same SD-112 player review. Check map clearance and look for wheel or shadow separation at the raised crossing.
 
