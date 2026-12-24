@@ -2,7 +2,7 @@
 
 Built and photographed on GitHub's computers. No laptop was on.
 
-December 24, 2026, 5:47 p.m. Eastern · [the run](https://github.com/paulmalmquist/space_dragon/actions/runs/51679868382)
+December 24, 2026, 5:51 p.m. Eastern · [the run](https://github.com/paulmalmquist/space_dragon/actions/runs/51680482026)
 
 ## New models, not in the game yet
 
@@ -16,7 +16,7 @@ December 24, 2026, 5:47 p.m. Eastern · [the run](https://github.com/paulmalmqui
 | Shelves and books | 7,636 | Both AI judges chose the new one | Identical |
 | Traffic SUV | 9,888 | Both AI judges chose the new one | Identical |
 
-Made by the [asset night shift](https://github.com/paulmalmquist/space_dragon/blob/main/docs/plans/ASSET_NIGHT_SHIFT.md), on `art/night-shift` at `d3736c0`. "Identical" means a clean machine made the same model, file for file. Putting them in the game takes Unity, which can't run here.
+Made by the [asset night shift](https://github.com/paulmalmquist/space_dragon/blob/main/docs/plans/ASSET_NIGHT_SHIFT.md), on `art/night-shift` at `d3736c0`. "Identical" means a clean machine made the same model, file for file. The pictures on the left are copies rebuilt from the game's code, not screenshots. Putting them in the game takes Unity, which can't run here.
 
 ## What's in the game today
 
