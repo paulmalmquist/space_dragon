@@ -42,39 +42,48 @@ footer{margin-top:44px;color:#92a3bf;font-size:14px}
 <a href="../">Space Dragon</a>
 <h1>New models</h1>
 <p>Drag across a picture to turn today's version into the new one. They aren't in the game yet.</p>
-<figure class="pair"><div class="frame"><img src="home-sofa-new.jpg" width="1024" height="690" draggable="false" alt="Sofa, the new version"><img class="was" src="home-sofa-today.jpg" width="1024" height="690" draggable="false" alt="Sofa, as it is in the game today"><i></i><span class="l">Today</span><span class="r">New</span><input type="range" min="0" max="100" value="50" aria-label="Compare: Sofa"></div><figcaption><b>Sofa</b>Both AI judges chose the new one</figcaption></figure>
-<figure class="pair"><div class="frame"><img src="home-tv-new.jpg" width="1024" height="832" draggable="false" loading="lazy" alt="TV and console, the new version"><img class="was" src="home-tv-today.jpg" width="1024" height="832" draggable="false" loading="lazy" alt="TV and console, as it is in the game today"><i></i><span class="l">Today</span><span class="r">New</span><input type="range" min="0" max="100" value="50" aria-label="Compare: TV and console"></div><figcaption><b>TV and console</b>Both AI judges chose the new one</figcaption></figure>
-<figure class="pair"><div class="frame"><img src="home-desk-new.jpg" width="1024" height="690" draggable="false" loading="lazy" alt="Desk and computer, the new version"><img class="was" src="home-desk-today.jpg" width="1024" height="690" draggable="false" loading="lazy" alt="Desk and computer, as it is in the game today"><i></i><span class="l">Today</span><span class="r">New</span><input type="range" min="0" max="100" value="50" aria-label="Compare: Desk and computer"></div><figcaption><b>Desk and computer</b>Both AI judges chose the new one</figcaption></figure>
-<figure class="pair"><div class="frame"><img src="home-shelves-new.jpg" width="816" height="968" draggable="false" loading="lazy" alt="Shelves and books, the new version"><img class="was" src="home-shelves-today.jpg" width="816" height="968" draggable="false" loading="lazy" alt="Shelves and books, as it is in the game today"><i></i><span class="l">Today</span><span class="r">New</span><input type="range" min="0" max="100" value="50" aria-label="Compare: Shelves and books"></div><figcaption><b>Shelves and books</b>Both AI judges chose the new one</figcaption></figure>
-<figure class="pair"><div class="frame"><img src="traffic-suv-new.jpg" width="1024" height="690" draggable="false" loading="lazy" alt="Traffic SUV, the new version"><img class="was" src="traffic-suv-today.jpg" width="1024" height="690" draggable="false" loading="lazy" alt="Traffic SUV, as it is in the game today"><i></i><span class="l">Today</span><span class="r">New</span><input type="range" min="0" max="100" value="50" aria-label="Compare: Traffic SUV"></div><figcaption><b>Traffic SUV</b>Both AI judges chose the new one</figcaption></figure>
+<div id="pairs"></div>
 <h2>In the game today</h2>
 <p>Everything in one plain light, so it's easy to see what looks least real. Orange means it needs work.</p>
-<div class="now">
-<figure><img src="sedan.jpg" width="600" height="480" loading="lazy" alt=""><figcaption><b>Traffic sedan</b><span class="fix">flat colors, no textures</span></figcaption></figure>
-<figure><img src="suv.jpg" width="600" height="480" loading="lazy" alt=""><figcaption><b>Traffic SUV</b><span class="fix">flat colors, no textures</span></figcaption></figure>
-<figure><img src="van.jpg" width="600" height="480" loading="lazy" alt=""><figcaption><b>Traffic van</b><span class="fix">flat colors, no textures</span></figcaption></figure>
-<figure><img src="minivan.jpg" width="600" height="480" loading="lazy" alt=""><figcaption><b>Family minivan</b><span class="fix">137,276 triangles, too heavy</span></figcaption></figure>
-<figure><img src="drone.jpg" width="600" height="480" loading="lazy" alt=""><figcaption><b>Enemy drone</b><span class="fix">flat colors, no textures</span></figcaption></figure>
-<figure><img src="pod.jpg" width="600" height="480" loading="lazy" alt=""><figcaption><b>Rescue pod</b>6,376 triangles</figcaption></figure>
-<figure><img src="royal-palm.jpg" width="600" height="480" loading="lazy" alt=""><figcaption><b>Royal palm</b>8,864 triangles</figcaption></figure>
-<figure><img src="fan-palm.jpg" width="600" height="480" loading="lazy" alt=""><figcaption><b>Fan palm</b>8,592 triangles</figcaption></figure>
-<figure><img src="clipped-hedge.jpg" width="600" height="480" loading="lazy" alt=""><figcaption><b>Clipped hedge</b>4,452 triangles</figcaption></figure>
-<figure><img src="canopy.jpg" width="600" height="480" loading="lazy" alt=""><figcaption><b>Shade tree</b><span class="fix">44,809 triangles, too heavy</span></figcaption></figure>
-<figure><img src="woman.jpg" width="600" height="480" loading="lazy" alt=""><figcaption><b>Pedestrian, woman</b>8,940 triangles</figcaption></figure>
-<figure><img src="man.jpg" width="600" height="480" loading="lazy" alt=""><figcaption><b>Pedestrian, man</b>6,740 triangles</figcaption></figure>
-</div>
-<footer>Updated December 24 at 6:31 p.m. Eastern. The "today" side of each pair is a copy rebuilt from the game's code, not a screenshot. <a href="https://github.com/paulmalmquist/space_dragon/tree/asset-workshop">Details on GitHub</a></footer>
+<div id="today" class="now"></div>
+<footer>Updated <span id="when"></span>. The "today" side of each pair is a copy rebuilt from the game's code, not a screenshot. <a href="https://github.com/paulmalmquist/space_dragon/tree/asset-workshop">Details on GitHub</a></footer>
 </main>
+<script type="application/json" id="built-in">{"stamp": 1798155217, "when": "December 24 at 6:33 p.m. Eastern", "pairs": [{"name": "home-sofa", "title": "Sofa", "line": "Both AI judges chose the new one", "w": 1024, "h": 690}, {"name": "home-tv", "title": "TV and console", "line": "Both AI judges chose the new one", "w": 1024, "h": 832}, {"name": "home-desk", "title": "Desk and computer", "line": "Both AI judges chose the new one", "w": 1024, "h": 690}, {"name": "home-shelves", "title": "Shelves and books", "line": "Both AI judges chose the new one", "w": 816, "h": 968}, {"name": "traffic-suv", "title": "Traffic SUV", "line": "Both AI judges chose the new one", "w": 1024, "h": 690}], "today": [{"name": "sedan", "title": "Traffic sedan", "line": "flat colors, no textures", "fix": true, "w": 600, "h": 480}, {"name": "suv", "title": "Traffic SUV", "line": "flat colors, no textures", "fix": true, "w": 600, "h": 480}, {"name": "van", "title": "Traffic van", "line": "flat colors, no textures", "fix": true, "w": 600, "h": 480}, {"name": "minivan", "title": "Family minivan", "line": "137,276 triangles, too heavy", "fix": true, "w": 600, "h": 480}, {"name": "drone", "title": "Enemy drone", "line": "flat colors, no textures", "fix": true, "w": 600, "h": 480}, {"name": "pod", "title": "Rescue pod", "line": "6,376 triangles", "fix": false, "w": 600, "h": 480}, {"name": "royal-palm", "title": "Royal palm", "line": "8,864 triangles", "fix": false, "w": 600, "h": 480}, {"name": "fan-palm", "title": "Fan palm", "line": "8,592 triangles", "fix": false, "w": 600, "h": 480}, {"name": "clipped-hedge", "title": "Clipped hedge", "line": "4,452 triangles", "fix": false, "w": 600, "h": 480}, {"name": "canopy", "title": "Shade tree", "line": "44,809 triangles, too heavy", "fix": true, "w": 600, "h": 480}, {"name": "woman", "title": "Pedestrian, woman", "line": "8,940 triangles", "fix": false, "w": 600, "h": 480}, {"name": "man", "title": "Pedestrian, man", "line": "6,740 triangles", "fix": false, "w": 600, "h": 480}]}</script>
 <script>
-document.querySelectorAll('.frame').forEach(frame=>{
-  const range=frame.querySelector('input'),show=v=>{v=Math.min(100,Math.max(0,v));range.value=v;frame.style.setProperty('--at',v+'%')};
+// Shows the list this page was built with, then asks GitHub for a newer one. Railway isn't told about new
+// commits, so this is what keeps the page current. If GitHub can't be reached, the built-in list stays.
+const LIVE='https://raw.githubusercontent.com/paulmalmquist/space_dragon/family-site/models/',find=id=>document.getElementById(id),plain=/^[a-z0-9-]+$/;
+const make=(tag,name,text)=>{const e=document.createElement(tag);if(name)e.className=name;if(text)e.textContent=text;return e};
+const photo=(from,name,item,alt)=>{const i=make('img');i.src=from+name+'.jpg';i.width=item.w;i.height=item.h;i.alt=alt;i.loading='lazy';i.draggable=false;return i};
+function pair(item,from){
+  const figure=make('figure','pair'),frame=make('div','frame'),range=make('input'),caption=make('figcaption');
+  const was=photo(from,item.name+'-today',item,item.title+', as it is in the game today');was.className='was';
+  Object.assign(range,{type:'range',min:0,max:100,value:50});range.setAttribute('aria-label','Compare: '+item.title);
+  frame.append(photo(from,item.name+'-new',item,item.title+', the new version'),was,make('i'),make('span','l','Today'),make('span','r','New'),range);
+  const show=v=>{v=Math.min(100,Math.max(0,v));range.value=v;frame.style.setProperty('--at',v+'%')};
   const at=e=>{const box=frame.getBoundingClientRect();show((e.clientX-box.left)/box.width*100)};
   let on=false;
   frame.addEventListener('pointerdown',e=>{on=true;frame.setPointerCapture(e.pointerId);if(e.pointerType==='mouse')at(e)});
   frame.addEventListener('pointermove',e=>{if(on)at(e)});
-  ['pointerup','pointercancel'].forEach(n=>frame.addEventListener(n,e=>{if(on&&n==='pointerup')at(e);on=false}));
+  for(const n of['pointerup','pointercancel'])frame.addEventListener(n,e=>{if(on&&n==='pointerup')at(e);on=false});
   range.addEventListener('input',()=>show(+range.value));
-});
+  caption.append(make('b','',item.title),item.line);figure.append(frame,caption);return figure;
+}
+function single(item,from){
+  const figure=make('figure'),caption=make('figcaption');
+  caption.append(make('b','',item.title),make('span',item.fix?'fix':'',item.line));
+  figure.append(photo(from,item.name,item,''),caption);return figure;
+}
+function show(list,from){
+  const good=items=>items.filter(i=>plain.test(i.name));
+  find('pairs').replaceChildren(...good(list.pairs).map(i=>pair(i,from)));
+  if(!list.pairs.length)find('pairs').append(make('p','','None are waiting right now.'));
+  find('today').replaceChildren(...good(list.today).map(i=>single(i,from)));
+  find('when').textContent=list.when;
+}
+const built=JSON.parse(find('built-in').textContent);
+show(built,'');
+fetch(LIVE+'models.json',{cache:'no-cache'}).then(r=>r.ok?r.json():built).then(list=>{if(list.stamp>built.stamp)show(list,LIVE)}).catch(()=>{});
 </script>
 </body>
 </html>
