@@ -121,6 +121,21 @@ Receipt: **SD-100** · CONFIRMED musical direction. The [decision](../docs/decis
 
 ## Captured and connected
 
+### December 24, 2026 — Better story, tests and levels (SD-150)
+
+Source: owner, Space Dragon chat.
+
+> Let's read through the existing narrative plan and my commands and figure out some better approaches to story telling, more involved testing of the ideas and more interesting levels. Please propose those tests and changes to code as prompts I can fly into Astra 6.3
+
+**SD-150 · CONFIRMED request; story changes, levels, tests and prompts PROPOSED · planned.** [The plan](../docs/plans/STORY_AND_LEVEL_TESTS.md) and [seven prompts](../docs/plans/astra/README.md):
+
+- five story changes: one button for holding hands and letting go, an Offer that tempts the player, "real or copy?", asking the dragon his name, and keeping the promises the story makes;
+- a different shape for every world;
+- a four-step way to test an idea before anyone builds it, from bedtime reading to Unity;
+- a [rough try with pretend players](../docs/reports/2026-12-24-pretend-players/README.md) in Luke's Arena, which found that one button wins the ring and the stealth yard doesn't need stealth.
+
+Reading it all again also turned up three slips in the [front-to-back narrative](../docs/story/SPACE_DRAGON_FRONT_TO_BACK.md), now fixed: the self-checkout and the alligator's first fight are back, and the Hollow is the only one of *Morrow's* machines with nobody inside. No canon changed. Next: Paul sends prompts 1 to 5 and picks which story changes go in.
+
 ### December 21, 2026 — Story-to-build handoff (SD-148)
 
 Source: owner, Space Dragon chat, 1:49 p.m. and 1:51 p.m.
