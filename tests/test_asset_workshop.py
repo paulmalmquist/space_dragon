@@ -3,6 +3,7 @@ import datetime
 import importlib.util
 import json
 from pathlib import Path
+import struct
 import tempfile
 import unittest
 
@@ -22,8 +23,8 @@ def load(name):
 sheet, rebuild = load("sheet"), load("rebuild")
 
 
-def report(result="CANDIDATE", reason="both sessions agreed", again=True, changed=()):
-    return {"slot": "home.sofa", "commit": "abc1234", "rebuilt": again, "changed_files": list(changed) if again else None,
+def report(result="CANDIDATE", reason="both sessions agreed", again=True, changed=(), same=True):
+    return {"slot": "home.sofa", "commit": "abc1234", "rebuilt": again, "changed_files": list(changed) if again else None, "same_shape": same,
             "verdict": {"result": result, "reason": reason, "triangles": [10736, 5178, 2078]}}
 
 
@@ -51,6 +52,20 @@ class Rebuild(unittest.TestCase):
             self.assertEqual(rebuild.differences(kept, again), ["lod0.bin", "lod9.gltf", "wood.jpg"])
 
 
+    def test_shape_ignores_textures_and_notices_a_moved_point(self):
+        def model(folder, x, uv):
+            folder.mkdir(exist_ok=True)
+            (folder / "lod0.bin").write_bytes(struct.pack("<2f3f", uv, uv, x, 0, 0))
+            (folder / "lod0.gltf").write_text(json.dumps({
+                "meshes": [{"primitives": [{"attributes": {"POSITION": 0}}]}], "accessors": [{"bufferView": 0, "count": 1}],
+                "bufferViews": [{"buffer": 0, "byteOffset": 8, "byteLength": 12}], "buffers": [{"uri": "lod0.bin"}]}), encoding="utf-8")
+            return rebuild.shape(folder)
+        with tempfile.TemporaryDirectory() as temp:
+            first = model(Path(temp) / "a", 1.0, 0.1)
+            self.assertEqual(first, model(Path(temp) / "b", 1.0, 0.9))
+            self.assertNotEqual(first, model(Path(temp) / "c", 1.001, 0.1))
+
+
 class Page(unittest.TestCase):
     def words(self, models=(), reports=(), env=None):
         return sheet.words(list(models), list(reports), LISTED, NOW, env or {})
@@ -71,7 +86,8 @@ class Page(unittest.TestCase):
         self.assertIn("| Sofa | 10,736 | Both AI judges chose the new one | Identical |", self.words(reports=[report()]))
         self.assertIn("The judges kept the old one: too shiny", self.words(reports=[report("KEEP ORIGINAL", "too shiny")]))
         self.assertIn("On hold: stale votes", self.words(reports=[report("HOLD", "stale votes")]))
-        self.assertIn("1 file came out different", self.words(reports=[report(changed=["lod0.bin"])]))
+        self.assertIn("| Same shape, texture packed differently |", self.words(reports=[report(changed=["lod0.bin"])]))
+        self.assertIn("| It came out a different shape |", self.words(reports=[report(changed=["lod0.bin"], same=False)]))
         self.assertIn("It couldn't be rebuilt", self.words(reports=[report(again=False)]))
 
     def test_flat_and_heavy_models_are_flagged(self):

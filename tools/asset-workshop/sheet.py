@@ -31,8 +31,9 @@ def judged(report):
 def rebuilt(report):
     if not report["rebuilt"]:
         return "It couldn't be rebuilt"
-    changed = len(report["changed_files"])
-    return "Identical" if not changed else f"{changed} file{'s' * (changed > 1)} came out different"
+    if not report["changed_files"]:
+        return "Identical"
+    return "Same shape, texture packed differently" if report["same_shape"] else "It came out a different shape"
 
 
 def flags(model, heavy):

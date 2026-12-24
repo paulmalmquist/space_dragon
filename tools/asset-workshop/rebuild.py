@@ -25,6 +25,20 @@ def differences(kept, rebuilt):
     return sorted(name for name in a.keys() | b.keys() if a.get(name) != b.get(name))
 
 
+def shape(folder):
+    """A fingerprint of every point in every level of the model. Textures don't count."""
+    mark = hashlib.sha256()
+    for path in sorted(folder.glob("*.gltf")):
+        scene = json.loads(path.read_text(encoding="utf-8"))
+        for part in (p for mesh in scene["meshes"] for p in mesh["primitives"]):
+            spots = scene["accessors"][part["attributes"]["POSITION"]]
+            view = scene["bufferViews"][spots["bufferView"]]
+            start = view.get("byteOffset", 0) + spots.get("byteOffset", 0)
+            data = (folder / scene["buffers"][view["buffer"]]["uri"]).read_bytes()
+            mark.update(data[start:start + view.get("byteStride", 12) * spots["count"]])
+    return mark.hexdigest()
+
+
 def shift(art, *arguments):
     """Run the night shift's own command. Its answer is the last line that is JSON."""
     ran = subprocess.run([sys.executable, "tools/night_shift/shift.py", "job", *arguments], cwd=art, capture_output=True, text=True)
@@ -43,9 +57,10 @@ def main(art, slot, out):
     work = next(iter(set((art / "artifacts/night-shift").glob("*")) - before), None)
     folder = out / slot
     folder.mkdir(parents=True, exist_ok=True)
-    changed = None
+    changed, same_shape = None, False
     if work and (work / "candidate/lod0.gltf").is_file():
-        changed = differences(art / "assets/game/night-shift/v1" / brief["id"], work / "candidate")
+        kept = art / "assets/game/night-shift/v1" / brief["id"]
+        changed, same_shape = differences(kept, work / "candidate"), shape(kept) == shape(work / "candidate")
         shutil.copytree(work / "candidate", folder / "model", dirs_exist_ok=True)
         for name in ("before.jpg", "after.jpg"):
             if (work / "views" / name).is_file():
@@ -54,7 +69,7 @@ def main(art, slot, out):
         shutil.copy(work / "blender.log", folder)
     commit = subprocess.run(["git", "rev-parse", "--short=7", "HEAD"], cwd=art, capture_output=True, text=True).stdout.strip()
     report = {"slot": slot, "commit": commit, "about": brief["brief"], "verdict": verdict, "rebuilt": changed is not None,
-              "changed_files": changed, "rebuild_says": again.get("reason"), "seconds": seconds}
+              "changed_files": changed, "same_shape": same_shape, "rebuild_says": again.get("reason"), "seconds": seconds}
     (folder / "report.json").write_text(json.dumps(report, indent=1) + "\n", encoding="utf-8")
     print(json.dumps(report))
     return 0 if report["rebuilt"] else 1
