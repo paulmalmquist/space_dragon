@@ -22,7 +22,7 @@ Paul can reply in one sentence, for example, *Keep the stairs, move the sofa bac
 
 ## Review queue
 
-Show one short clip and matched views per group. **Layout** records Paul’s judgment of proportions and placement. **Look** records his judgment of the finished appearance in play. **Game** records a passed test in the connected Unity player. Replace each open entry with a dated link to the decision or test. List exceptions by ID.
+Show one short clip and matched views per group. **Layout** records Paul’s judgment of proportions and placement. **Look** links to the night shift pictures for delegated art and records Paul's judgment for protected items. **Game** records a passed test in the connected Unity player. Replace each open entry with a dated link to the decision or test. List exceptions by ID.
 
 | Group | What to show | Layout | Look | Game |
 | --- | --- | --- | --- | --- |
@@ -30,6 +30,7 @@ Show one short clip and matched views per group. **Layout** records Paul’s jud
 | B · H07–H10 | [Kitchen, hall, garage, drive and front entry](docs/reports/2026-12-18-launch-and-street.md) | In review | Open | H07–H09 connected in browser · Unity player pending · H10 open |
 | C · N01–N06 | Court, water view, gate and return home | Open | Open | Open |
 | D · N08–N09 | Home Depot exterior, parking, crossing and aisle 55 | Source in Unity | Open | Review from the van and on foot |
+| SD-151 · H02–03 furniture and stock traffic SUV | [Five paired Blender views](docs/reports/2026-12-24-night-shift/README.md#pictures) | Unchanged | [night shift](docs/reports/2026-12-24-night-shift/README.md) | Off · Unity pending |
 
 ### Group A checklist
 
@@ -93,6 +94,7 @@ Append a row for each review. Cite a dated [inbox note](ideas/INBOX.md) or revie
 
 | Date and IDs | Revision and evidence | Paul’s decision | Game result and next action |
 | --- | --- | --- | --- |
+| 2026-12-24 · H02, H03, traffic SUV | [Five static candidates](docs/reports/2026-12-24-night-shift/README.md) | [Delegated look review](docs/decisions/2026-12-24-assets-without-review.md) | All slots at zero. Verify motion, interaction and scene limits on the Lenovo. |
 | 2026-12-19 · N06 | [SD-113 open driver door and center stack](docs/world/REFERENCE_LOG.md#nr-11--minivan-cockpit) | References supplied. Visual approval open. | Compare boarding, roll to a stop and reboarding in the same player. |
 | 2026-12-19 · H09, N01–06, N08–09 | [SD-112 street, vegetation, materials, sunlight, vehicles and parking](docs/reports/2026-12-19-native-immersion.md) | Awaiting player capture | Check front step, median, pond edge, van and store approach against existing references in motion. Flag visible repetition or clipping by timestamp. |
 | 2026-12-18 · H09, N01, N06–09 | [SD-111 light, vehicle motion, wildlife and reboarding](docs/reports/2026-12-18-unity-immersion.md) | Awaiting native review | Compare entry glazing, wheel contact, birds, cabin sound, fragment light and the return through the same door. |

@@ -1,0 +1,76 @@
+{
+  "slot": "home.tv",
+  "version": 1,
+  "route": "build",
+  "costUSD": 0,
+  "author": "Space Dragon project, Codex procedural source",
+  "license": "Original project work for Space Dragon. No third-party model.",
+  "source": {
+    "path": "assets/source/night-shift/v1/furniture.py",
+    "sha256": "1e609d81d0170daae34cc6e6aeb588558bab37cb1a328f437c8236e8fbdaa331"
+  },
+  "reference": "ContactHome.cs / TV and console, H03",
+  "materials": [
+    {
+      "id": "oak_veneer_01",
+      "url": "https://polyhaven.com/a/oak_veneer_01",
+      "authors": {
+        "Jenelle van Heerden": "All"
+      },
+      "sourceDimensionsMillimetres": [
+        1830.0000429153442,
+        1830.0000429153442
+      ],
+      "license": "CC0-1.0",
+      "files": {
+        "assets/drive/materials/wood-albedo.webp": "f834f2b30095a046ca78a5bfec502d76f6e6c1a04afaaf4f7f6931cbb9765804"
+      }
+    }
+  ],
+  "conversion": "Static glTF 2.0, right-handed Y up, meters, centered at floor. Three independent levels.",
+  "briefHash": "2043cefa4e86fe38b3d412c82826ef7f7e36912498bdc2433a4a3ce9870fbe2b",
+  "files": {
+    "lod0.bin": "cbb034edfc6a42c8c4e06cfc1146ce8068094c18f36fbf71347a525acaa54c93",
+    "lod0.gltf": "66af1731019a78e652012660547ca9311dfff59a8f07f4f31cf154f6a217c388",
+    "lod1.bin": "2ec5c9acb3d359b29372d1c7152ab05730765c27c872a01d361837e5d541ca53",
+    "lod1.gltf": "d0b3686aab1f3ae21b542db8ed1b6c76fa216b099aec2bf35ab1d115b0fd1cda",
+    "lod2.bin": "0060ad6ec1e0b65a4bc1cbb3167f1858f1436d9220b7f4aff6d359b2cd792c18",
+    "lod2.gltf": "1087bb1af2043be617ea2124c3557e643111c21b9ca74b7d60859ff3a34ec1fa",
+    "wood-grain.jpg": "1fba6231da03f58c2e93ac63298498047589f2746bd20520882b241b65791225"
+  },
+  "levels": [
+    {
+      "triangles": 6300,
+      "textures": {
+        "wood-grain.jpg": [
+          768,
+          768
+        ]
+      },
+      "shells": 77,
+      "geometryBytes": 226752
+    },
+    {
+      "triangles": 3210,
+      "textures": {
+        "wood-grain.jpg": [
+          768,
+          768
+        ]
+      },
+      "shells": 77,
+      "geometryBytes": 160056
+    },
+    {
+      "triangles": 1610,
+      "textures": {
+        "wood-grain.jpg": [
+          768,
+          768
+        ]
+      },
+      "shells": 77,
+      "geometryBytes": 82812
+    }
+  ]
+}

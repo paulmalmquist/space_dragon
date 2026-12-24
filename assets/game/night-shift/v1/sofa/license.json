@@ -1,0 +1,91 @@
+{
+  "slot": "home.sofa",
+  "version": 1,
+  "route": "build",
+  "costUSD": 0,
+  "author": "Space Dragon project, Codex procedural source",
+  "license": "Original project work for Space Dragon. No third-party model.",
+  "source": {
+    "path": "assets/source/night-shift/v1/sofa.py",
+    "sha256": "41cd4a85637196564db8247144ceca282e0309b22a738d1ef7b2a97846cdb985"
+  },
+  "reference": "ContactHome.cs / Workstation and lounge, H03",
+  "materials": [
+    {
+      "id": "rough_linen",
+      "url": "https://polyhaven.com/a/rough_linen",
+      "authors": {
+        "colormass": "Photography",
+        "Rico Cilliers": "Processing"
+      },
+      "sourceDimensionsMillimetres": [
+        270.7081392676629,
+        271.29998803138733
+      ],
+      "license": "CC0-1.0",
+      "files": {
+        "assets/drive/materials/fabric-albedo.webp": "c67c1a105370e9c0729cabf9bece0d91071cb1d7d815a778789baef1b4ede6d0",
+        "assets/drive/materials/fabric-normal.webp": "b7e5f830e3c968ee35a5ee107616caed5c121e2a7258db6ea824deab750466fe"
+      }
+    }
+  ],
+  "conversion": "Static glTF 2.0, right-handed Y up, meters, centered at floor. Three independent levels.",
+  "briefHash": "e00b051ccd9a9cd053c2fab82c3f04c0fa343348cd170aa79915fba89e50a07c",
+  "files": {
+    "albedo.jpg": "7b534615022eb1de622329f6923dd246d814f634a469fb68257e5fe1706f0a70",
+    "lod0.bin": "9b6e9771b7bb64cb8db238bb0f47265872ad66c91d962cad4fc8f211c58c604e",
+    "lod0.gltf": "76d6e25876a8d64dc716d1f2dbbcafe4166bb52cb0398be0932355c487296cdb",
+    "lod1.bin": "b603df404ec38f2bbf01ccdaea0f0777041f4e5af606cc81788634718f029ca3",
+    "lod1.gltf": "5823cee21a24ef54a6f3e6ed239fa6a630d9e566fb0cd4685ac7e135636169e8",
+    "lod2.bin": "d152b894270ec42a8aa2015675b0c1f68741509ca668e4934d834c553fe20c36",
+    "lod2.gltf": "98ed837f3cc35f1d6d12deeda92f4df10923bf967f7de1d05cc44ef8b46cd31e",
+    "normal.jpg": "2ce44c2420e5491678c4e6701c320e88be62eb5861206cbb26ae9747379331b9"
+  },
+  "levels": [
+    {
+      "triangles": 10736,
+      "textures": {
+        "normal.jpg": [
+          1536,
+          1536
+        ],
+        "albedo.jpg": [
+          1536,
+          1536
+        ]
+      },
+      "shells": 16,
+      "geometryBytes": 281672
+    },
+    {
+      "triangles": 5178,
+      "textures": {
+        "normal.jpg": [
+          1536,
+          1536
+        ],
+        "albedo.jpg": [
+          1536,
+          1536
+        ]
+      },
+      "shells": 16,
+      "geometryBytes": 143556
+    },
+    {
+      "triangles": 2078,
+      "textures": {
+        "normal.jpg": [
+          1536,
+          1536
+        ],
+        "albedo.jpg": [
+          1536,
+          1536
+        ]
+      },
+      "shells": 16,
+      "geometryBytes": 64508
+    }
+  ]
+}
