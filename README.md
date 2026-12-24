@@ -2,7 +2,7 @@
 
 Built and photographed on GitHub's computers. No laptop was on.
 
-December 24, 2026, 5:38 p.m. Eastern · [the run](https://github.com/paulmalmquist/space_dragon/actions/runs/51679246334)
+December 24, 2026, 5:42 p.m. Eastern · [the run](https://github.com/paulmalmquist/space_dragon/actions/runs/51679487921)
 
 ## New models, not in the game yet
 
@@ -20,6 +20,21 @@ Made by the [asset night shift](https://github.com/paulmalmquist/space_dragon/bl
 
 ## What's in the game today
 
-Not photographed this time: Traffic sedan, Traffic SUV, Traffic van, Family minivan, Enemy drone, Rescue pod, Royal palm, Fan palm, Clipped hedge, Shade tree, Pedestrian, woman, Pedestrian, man.
+![Every model the workshop may photograph, in the same plain light](today.jpg)
+
+| | Triangles | Textures | Largest | Needs work |
+| --- | ---: | ---: | ---: | --- |
+| Traffic sedan | 18,060 | 0 |  | flat colors, no textures |
+| Traffic SUV | 18,180 | 0 |  | flat colors, no textures |
+| Traffic van | 18,180 | 0 |  | flat colors, no textures |
+| Family minivan | 137,276 | 5 | 1026 px | 137,276 triangles, too heavy |
+| Enemy drone | 23,744 | 0 |  | flat colors, no textures |
+| Rescue pod | 6,376 | 1 | 256 px |  |
+| Royal palm | 8,864 | 3 | 2048 px |  |
+| Fan palm | 8,592 | 4 | 2048 px |  |
+| Clipped hedge | 4,452 | 6 | 1024 px |  |
+| Shade tree | 44,809 | 8 | 1024 px | 44,809 triangles, too heavy |
+| Pedestrian, woman | 8,940 | 5 | 1024 px |  |
+| Pedestrian, man | 6,740 | 4 | 1024 px |  |
 
 "Too heavy" means over 25,000 triangles up close, a starting limit for the family laptop. The family, the dragon, the house and the street are never in here. Furniture that Unity draws in code isn't either, because only Unity can photograph it. [How the workshop works](https://github.com/paulmalmquist/space_dragon/blob/main/tools/asset-workshop/README.md).
