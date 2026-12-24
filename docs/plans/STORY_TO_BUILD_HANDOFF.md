@@ -3,6 +3,7 @@
 **For:** Astra, the coding agent picking up Space Dragon on Paul's Windows machine (the Lenovo, with the pinned Unity Editor).
 **Written:** December 21, 2026, against `main@038e7ec`, `codex/first-contact-journey@cf24d5b` and `codex/relay-run@4062f16`.
 **Tracking:** SD-148 ([inbox](../../ideas/INBOX.md#december-21-2026--story-to-build-handoff-sd-148)). Dad's blade and Dojo are SD-149 ([brief](DADS_DOJO_BRIEF.md)).
+**Updated December 24, 2026 (SD-150):** new ideas now get tested before they're built. [Better story, better levels, and how to test them](STORY_AND_LEVEL_TESTS.md) proposes a shape for each world and a test for each idea, and [seven prompts](astra/README.md) carry it out. Prompt 1 finishes Phase 0, prompt 5 is Phase 1, and prompt 7 starts Dad's Dojo. The build order below hasn't changed.
 **Status:** the owner's request is CONFIRMED. The component list, build order, lab designs and defaults below are PROPOSED. Change them if the code shows a better path, and record why.
 
 **Owner request (verbatim, December 21, 2026):**
