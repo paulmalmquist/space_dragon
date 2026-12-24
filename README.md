@@ -2,7 +2,7 @@
 
 Built and photographed on GitHub's computers. No laptop was on.
 
-December 24, 2026, 5:42 p.m. Eastern · [the run](https://github.com/paulmalmquist/space_dragon/actions/runs/51679487921)
+December 24, 2026, 5:47 p.m. Eastern · [the run](https://github.com/paulmalmquist/space_dragon/actions/runs/51679868382)
 
 ## New models, not in the game yet
 
@@ -10,7 +10,7 @@ December 24, 2026, 5:42 p.m. Eastern · [the run](https://github.com/paulmalmqui
 
 | | Triangles up close | The judges | Rebuilt from nothing |
 | --- | ---: | --- | --- |
-| Sofa | 10,736 | Both AI judges chose the new one | 5 files came out different |
+| Sofa | 10,736 | Both AI judges chose the new one | Same shape, texture packed differently |
 | TV and console | 6,300 | Both AI judges chose the new one | Identical |
 | Desk and computer | 15,636 | Both AI judges chose the new one | Identical |
 | Shelves and books | 7,636 | Both AI judges chose the new one | Identical |
