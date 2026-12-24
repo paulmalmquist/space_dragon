@@ -1,78 +1,82 @@
-"""The asset workshop has to be able to say no. No Blender or network needed."""
+"""The asset workshop's rules and its page. No Blender, Pillow or network needed."""
+import datetime
 import importlib.util
 import json
 from pathlib import Path
-import struct
 import tempfile
 import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
-spec = importlib.util.spec_from_file_location("workshop_make", ROOT / "tools/asset-workshop/make.py")
-make = importlib.util.module_from_spec(spec)
-spec.loader.exec_module(make)
-JOBS = json.loads((ROOT / "tools/asset-workshop/jobs.json").read_text(encoding="utf-8"))
+TOOLS = ROOT / "tools/asset-workshop"
+LISTED = json.loads((TOOLS / "models.json").read_text(encoding="utf-8"))
+NOW = datetime.datetime(2026, 12, 24, 18, 5)
 
 
-def png(path, size):
-    path.write_bytes(b"\x89PNG\r\n\x1a\n" + struct.pack(">I", 13) + b"IHDR" + struct.pack(">II", size, size))
+def load(name):
+    spec = importlib.util.spec_from_file_location(f"workshop_{name}", TOOLS / f"{name}.py")
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
 
 
-class Workshop(unittest.TestCase):
-    def setUp(self):
-        self.temp = tempfile.TemporaryDirectory()
-        self.addCleanup(self.temp.cleanup)
-        self.folder, self.materials = Path(self.temp.name) / "sofa", Path(self.temp.name) / "materials"
-        (self.materials / "wool").mkdir(parents=True)
-        self.folder.mkdir()
-        for name, size in (("before", 1000), ("after", 1000), ("sofa-albedo", 2048)):
-            png(self.folder / f"{name}.png", size)
-        self.facts(6848)
-        self.license("CC0-1.0")
+sheet, rebuild = load("sheet"), load("rebuild")
 
-    def facts(self, triangles):
-        (self.folder / "after.json").write_text(json.dumps({"triangles": triangles}), encoding="utf-8")
 
-    def license(self, name):
-        (self.materials / "wool/license.json").write_text(json.dumps({"license": name}), encoding="utf-8")
+def report(result="CANDIDATE", reason="both sessions agreed", again=True, changed=()):
+    return {"slot": "home.sofa", "commit": "abc1234", "rebuilt": again, "changed_files": list(changed) if again else None,
+            "verdict": {"result": result, "reason": reason, "triangles": [10736, 5178, 2078]}}
 
-    def reasons(self):
-        return make.problems(self.folder, self.materials, ["wool"], JOBS["limits"])
 
-    def test_a_good_model_has_no_problems(self):
-        self.assertEqual(self.reasons(), [])
-
-    def test_too_many_triangles(self):
-        self.facts(480_000)
-        self.assertEqual(self.reasons(), ["480,000 triangles is over the limit of 25,000"])
-
-    def test_no_triangle_count(self):
-        self.facts(None)
-        self.assertEqual(self.reasons(), ["it doesn't say how many triangles it has"])
-
-    def test_oversized_texture(self):
-        png(self.folder / "sofa-albedo.png", 4096)
-        self.assertEqual(self.reasons(), ["sofa-albedo.png is bigger than 2048 pixels"])
-
-    def test_missing_license(self):
-        (self.materials / "wool/license.json").unlink()
-        self.assertEqual(self.reasons(), ["no license record for wool"])
-
-    def test_wrong_license(self):
-        self.license("CC-BY-NC-4.0")
-        self.assertEqual(self.reasons(), ["wool isn't CC0"])
-
-    def test_missing_picture(self):
-        (self.folder / "after.png").unlink()
-        self.assertEqual(self.reasons(), ["after.png is missing"])
-
-    def test_the_job_list_points_at_real_files_and_skips_the_protected_list(self):
-        names = [j["name"] for j in JOBS["look"] + JOBS["make"]]
+class Models(unittest.TestCase):
+    def test_every_listed_model_is_real_and_none_is_protected(self):
+        names = [m["name"] for m in LISTED["models"]]
         self.assertEqual(len(names), len(set(names)))
-        for job in JOBS["look"]:
-            self.assertTrue((ROOT / job["file"]).is_file(), job["file"])
-            self.assertNotRegex(job["file"].lower(), r"dragon-|playground-kid|home-|junction|road-chunk|terrain")
-        for job in JOBS["make"]:
-            self.assertTrue((ROOT / job["script"]).is_file(), job["script"])
+        for model in LISTED["models"]:
+            self.assertTrue((ROOT / model["file"]).is_file(), model["file"])
+            self.assertNotRegex(model["file"].lower(), r"dragon-|playground-kid|home-|junction|road-chunk|terrain|photo")
+
+
+class Rebuild(unittest.TestCase):
+    def test_it_notices_changed_missing_and_extra_files_but_not_the_license_card(self):
+        with tempfile.TemporaryDirectory() as temp:
+            kept, again = Path(temp) / "kept", Path(temp) / "again"
+            for folder in (kept, again):
+                folder.mkdir()
+                (folder / "lod0.bin").write_bytes(b"shape")
+                (folder / "license.json").write_text(folder.name, encoding="utf-8")
+            self.assertEqual(rebuild.differences(kept, again), [])
+            (again / "lod0.bin").write_bytes(b"shapes")
+            (kept / "wood.jpg").write_bytes(b"wood")
+            (again / "lod9.gltf").write_text("{}", encoding="utf-8")
+            self.assertEqual(rebuild.differences(kept, again), ["lod0.bin", "lod9.gltf", "wood.jpg"])
+
+
+class Page(unittest.TestCase):
+    def words(self, models=(), reports=(), env=None):
+        return sheet.words(list(models), list(reports), LISTED, NOW, env or {})
+
+    def test_an_empty_run_says_so(self):
+        text = self.words()
+        self.assertIn("Nothing came back this time.", text)
+        self.assertIn("Not photographed this time: Traffic sedan", text)
+        self.assertNotIn("new.jpg", text)
+        self.assertNotIn("No laptop was on", text)
+
+    def test_only_github_may_say_no_laptop_was_on(self):
+        text = self.words(env={"GITHUB_RUN_ID": "7", "GITHUB_REPOSITORY": "someone/game"})
+        self.assertIn("No laptop was on.", text)
+        self.assertIn("December 24, 2026, 6:05 p.m. Eastern · [the run](https://github.com/someone/game/actions/runs/7)", text)
+
+    def test_the_judges_and_the_rebuild_are_reported_as_they_were(self):
+        self.assertIn("| Sofa | 10,736 | Both AI judges chose the new one | Identical |", self.words(reports=[report()]))
+        self.assertIn("The judges kept the old one: too shiny", self.words(reports=[report("KEEP ORIGINAL", "too shiny")]))
+        self.assertIn("On hold: stale votes", self.words(reports=[report("HOLD", "stale votes")]))
+        self.assertIn("1 file came out different", self.words(reports=[report(changed=["lod0.bin"])]))
+        self.assertIn("It couldn't be rebuilt", self.words(reports=[report(again=False)]))
+
+    def test_flat_and_heavy_models_are_flagged(self):
+        car = {"name": "suv", "title": "Traffic SUV", "triangles": 137276, "textures": 0, "largest_texture": 0}
+        self.assertIn("| flat colors, no textures, 137,276 triangles, too heavy |", self.words(models=[car]))
 
 
 if __name__ == "__main__":

@@ -1,14 +1,16 @@
 name: Asset workshop
 
-# Builds and photographs the game's 3D models on GitHub's own computers, so no laptop has to be on.
-# Standard runners are free for a public repository. What it can and can't do: tools/asset-workshop/README.md
+# Rebuilds the night shift's new 3D models and photographs today's on GitHub's own computers, so no laptop
+# has to be on. Standard runners are free for a public repository. More: tools/asset-workshop/README.md
 
 on:
   push:
     paths:
       - 'tools/asset-workshop/**'
       - '.github/workflows/asset-workshop.yml'
-      - 'docs/reports/2026-12-24-sofa-trial/*.py'
+      - 'tools/night_shift/**'
+      - 'assets/game/night-shift/**'
+      - 'assets/source/night-shift/**'
   workflow_dispatch:
 
 permissions:
@@ -19,7 +21,72 @@ concurrency:
   group: asset-workshop
   cancel-in-progress: false
 
+env:
+  # On an art branch, use that branch's models. Anywhere else, use the night shift's.
+  ART: ${{ startsWith(github.ref, 'refs/heads/art/') && github.ref || 'refs/heads/art/night-shift' }}
+
 jobs:
+  plan:
+    name: List the new models
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      slots: ${{ steps.briefs.outputs.slots }}
+    steps:
+      - name: Check out the night shift's briefs
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          ref: ${{ env.ART }}
+          persist-credentials: false
+          sparse-checkout: tools/night_shift
+      - name: Read them
+        id: briefs
+        run: python3 -c "import json; print('slots=' + json.dumps(list(json.load(open('tools/night_shift/briefs.json')))))" >> "$GITHUB_OUTPUT"
+
+  make:
+    name: Rebuild ${{ matrix.slot }}
+    needs: plan
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        slot: ${{ fromJSON(needs.plan.outputs.slots) }}
+    steps:
+      - name: Check out the workshop
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          path: workshop
+          persist-credentials: false
+          sparse-checkout: tools/asset-workshop
+      - name: Check out the night shift
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          ref: ${{ env.ART }}
+          path: art
+          persist-credentials: false
+      - name: Reuse Blender from an earlier run
+        uses: actions/cache@caa296126883cff596d87d8935842f9db880ef25 # v5
+        with:
+          path: ~/blender/*.tar.xz
+          key: blender-${{ hashFiles('workshop/tools/asset-workshop/get-blender.sh') }}
+      - name: Set up Blender
+        run: |
+          bash workshop/tools/asset-workshop/get-blender.sh >> "$GITHUB_PATH"
+          pip install --quiet --disable-pip-version-check --break-system-packages numpy==2.5.3 pillow==13.0.0
+      - name: Rebuild it from nothing, then check it
+        env:
+          SLOT: ${{ matrix.slot }}
+        run: python3 workshop/tools/asset-workshop/rebuild.py art "$SLOT" out
+      - name: Keep the model and its pictures
+        if: always()
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: make-${{ matrix.slot }}
+          path: out
+          if-no-files-found: ignore
+          retention-days: 14
+
   look:
     name: Photograph today's models
     runs-on: ubuntu-24.04
@@ -34,7 +101,7 @@ jobs:
         run: |
           python3 - >> "$GITHUB_OUTPUT" <<'PY'
           import hashlib, json, pathlib
-          files = sorted(m["file"] for m in json.load(open("tools/asset-workshop/jobs.json"))["look"])
+          files = sorted(m["file"] for m in json.load(open("tools/asset-workshop/models.json"))["models"])
           print("files=" + ",".join(files))
           print("set=" + hashlib.sha256(b"".join(pathlib.Path(f).read_bytes() for f in files)).hexdigest()[:16])
           PY
@@ -46,15 +113,18 @@ jobs:
           key: workshop-models-${{ steps.models.outputs.set }}
           restore-keys: workshop-models-
       - name: Download only what is missing
-        run: git lfs install --local && git lfs pull --include="${{ steps.models.outputs.files }}"
-      - name: Set up Python
-        uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        env:
+          FILES: ${{ steps.models.outputs.files }}
+        run: git lfs install --local && git lfs pull --include="$FILES"
+      - name: Reuse Blender from an earlier run
+        uses: actions/cache@caa296126883cff596d87d8935842f9db880ef25 # v5
         with:
-          python-version: '3.13'
-      - name: Install Blender
-        run: pip install --quiet --disable-pip-version-check -r tools/asset-workshop/requirements.txt
+          path: ~/blender/*.tar.xz
+          key: blender-${{ hashFiles('tools/asset-workshop/get-blender.sh') }}
+      - name: Set up Blender
+        run: bash tools/asset-workshop/get-blender.sh >> "$GITHUB_PATH"
       - name: Take the pictures
-        run: python tools/asset-workshop/look.py out/look
+        run: blender -b --factory-startup --python-exit-code 1 -P tools/asset-workshop/look.py -- out/look
       - name: Keep the pictures
         if: always()
         uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
@@ -64,46 +134,21 @@ jobs:
           if-no-files-found: ignore
           retention-days: 14
 
-  make:
-    name: Build and check new models
-    runs-on: ubuntu-24.04
-    timeout-minutes: 60
-    steps:
-      - name: Check out repository
-        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
-        with:
-          persist-credentials: false
-      - name: Set up Python
-        uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
-        with:
-          python-version: '3.13'
-      - name: Install Blender
-        run: pip install --quiet --disable-pip-version-check -r tools/asset-workshop/requirements.txt
-      - name: Build the models
-        run: python tools/asset-workshop/make.py out/make
-      - name: Keep the models and pictures
-        if: always()
-        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
-        with:
-          name: make
-          path: out/make
-          if-no-files-found: ignore
-          retention-days: 14
-
   show:
     name: Update the page
-    needs: [look, make]
+    needs: [make, look]
     if: ${{ !cancelled() }}
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     permissions:
       contents: write # only to add a commit to the asset-workshop branch
     steps:
-      - name: Check out the tools
+      - name: Check out the workshop
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
         with:
+          path: workshop
           persist-credentials: false
-          path: tools
+          sparse-checkout: tools/asset-workshop
       - name: Collect the results
         uses: actions/download-artifact@018cc2cf5baa6db3ef3c5f8a56943fffe632ef53 # v6
         with:
@@ -114,10 +159,16 @@ jobs:
         run: |
           pip install --quiet --disable-pip-version-check --break-system-packages pillow==13.0.0
           address="https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
-          git clone --quiet --depth 1 --branch asset-workshop "$address" page 2>/dev/null || { git init --quiet --initial-branch asset-workshop page; git -C page remote add origin "$address"; }
+          if git ls-remote --exit-code --heads "$address" asset-workshop >/dev/null; then
+            git clone --quiet --depth 1 --branch asset-workshop "$address" page
+          else
+            git init --quiet --initial-branch asset-workshop page && git -C page remote add origin "$address"
+          fi
           rm -f page/*.jpg
-          python3 tools/tools/asset-workshop/sheet.py out/look out/make page
+          python3 workshop/tools/asset-workshop/sheet.py out/look out page
           cd page
           git add --all .
-          git -c user.name="Asset workshop" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit --quiet -m "Pictures from ${GITHUB_REF_NAME} at ${GITHUB_SHA::7}" || { echo "Nothing changed."; exit 0; }
+          if git diff --cached --quiet; then echo "Nothing changed."; exit 0; fi
+          git -c user.name="Asset workshop" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+            commit --quiet -m "Pictures from ${GITHUB_REF_NAME} at ${GITHUB_SHA::7}"
           git push --quiet origin asset-workshop

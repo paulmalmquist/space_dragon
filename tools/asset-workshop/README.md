@@ -1,43 +1,37 @@
 # Asset workshop
 
-It builds new 3D models and photographs the ones already in the game, on GitHub's own computers. No laptop has to be on. It's free, because this repository is public.
+It rebuilds the [asset night shift](../../docs/plans/ASSET_NIGHT_SHIFT.md)'s new 3D models and photographs the ones already in the game, on GitHub's own computers. No laptop has to be on. It's free, because this repository is public.
 
-**[See the latest pictures](https://github.com/paulmalmquist/space_dragon/tree/asset-workshop)** · [Why it's set up this way](../../docs/decisions/2026-12-24-cloud-not-laptop.md) · [The night shift it works for](../../docs/plans/ASSET_NIGHT_SHIFT.md)
+**[See the latest pictures](https://github.com/paulmalmquist/space_dragon/tree/asset-workshop)** · [Why it's set up this way](../../docs/decisions/2026-12-24-cloud-not-laptop.md)
 
 ## What happens
 
-Push a change to this folder, or open **Actions → Asset workshop → Run workflow** on GitHub. Then:
+It starts when somebody pushes a change to the night shift's models or tools, or to this folder. To start it by hand on GitHub: **Actions → Asset workshop → Run workflow**.
 
-1. One machine photographs every model listed under `look` in [jobs.json](jobs.json), all in the same plain light, and counts triangles and textures.
-2. Another builds every model listed under `make` from its script. It checks the triangles, the texture sizes and the license of every material.
-3. The results replace the page on the `asset-workshop` branch. Everything a script made is also kept with the run for 14 days.
+1. **Rebuild.** One machine for each new model on `art/night-shift`. It runs the night shift's own command, `tools/night_shift/shift.py job <name> --make build`, with nothing left over from earlier runs. Then [rebuild.py](rebuild.py) compares every model file with the saved one.
+2. **Photograph.** Another machine takes a picture of each model in [models.json](models.json), all in the same plain light, and counts triangles and textures. That shows what looks least real.
+3. **Show.** The results replace the page on the `asset-workshop` branch. The models and pictures also stay with the run for 14 days.
 
-A model that breaks a limit is turned down, and the page says why.
+How models are made, checked and judged belongs to the night shift's tools. This folder only runs them somewhere else.
 
-## Add a model
-
-1. Write a script in `tools/asset-workshop/recipes/`. It's called twice, as `script before|after REPO MATERIALS OUT`. Each time it saves `before.png` or `after.png`, and a `.json` of the same name with at least `triangles`. Anything else it saves in `OUT` is kept too, so put the model itself there.
-2. Add it under `make` in [jobs.json](jobs.json). `materials` are [Poly Haven](https://polyhaven.com/) names. They're downloaded with a license record.
-3. Try it first, with Python 3.13, from the top of the repository:
+## Run it on a Linux computer
 
 ```sh
-pip install -r tools/asset-workshop/requirements.txt pillow
-python tools/asset-workshop/make.py artifacts/workshop/make sofa
-python tools/asset-workshop/look.py artifacts/workshop/look drone
-python tools/asset-workshop/sheet.py artifacts/workshop/look artifacts/workshop/make artifacts/workshop/page
+export BLENDER="$(bash tools/asset-workshop/get-blender.sh)/blender"
+"$BLENDER" -b --factory-startup --python-exit-code 1 -P tools/asset-workshop/look.py -- artifacts/workshop/look drone
+python3 tools/asset-workshop/rebuild.py <a checkout of art/night-shift> home.tv artifacts/workshop/make
+python3 tools/asset-workshop/sheet.py artifacts/workshop/look artifacts/workshop/make artifacts/workshop/page
 ```
-
-The [sofa](../../docs/reports/2026-12-24-sofa-trial/sofa.py) is the example to copy from.
 
 ## What it can't do
 
-- **Say whether something looks good.** That's the night shift's judge.
-- **Open Unity.** Unity's free license isn't allowed on rented machines, except Unity's own. So nothing here is in the game yet, and furniture that Unity draws in code can't be photographed.
+- **Judge.** A machine picture is never identical twice on different computers, so the judges' votes belong to the pictures they saw. The page repeats those votes. It doesn't hold new ones.
+- **Open Unity.** Unity's free license isn't allowed on rented machines, except Unity's own. So nothing here is in the game, and furniture that Unity draws in code can't be photographed.
 - **Run an AI 3D generator.** These machines have no graphics card.
 - **Tell how fast the game runs on the family laptop.**
 
 ## Rules
 
-- Nothing on [Paul's protected list](../../docs/decisions/2026-12-24-assets-without-review.md#what-it-doesnt-change) goes in `jobs.json`. A test checks the file names.
+- Nothing on [Paul's protected list](../../docs/decisions/2026-12-24-assets-without-review.md#what-it-doesnt-change) goes in `models.json`. A test checks the file names.
 - No keys, passwords or private photos. Every run, picture and log here is public.
 - Only the last step can write to the repository, and it writes only to the `asset-workshop` branch.

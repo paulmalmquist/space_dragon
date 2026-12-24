@@ -1,10 +1,10 @@
 """Photograph models that are already in the game, in the same plain light, and write down the facts.
 
-    python tools/asset-workshop/look.py OUT            every model listed under "look" in jobs.json
-    python tools/asset-workshop/look.py OUT drone suv  only those
+    blender -b -P tools/asset-workshop/look.py -- OUT            every model in models.json
+    blender -b -P tools/asset-workshop/look.py -- OUT drone suv  only those
 
 For each model it writes OUT/<name>.png and OUT/<name>.json. It reads the game's files and changes
-none of them. Runs with `pip install -r tools/asset-workshop/requirements.txt`; no Blender window.
+none of them. It also runs without Blender's program, as `python look.py OUT`, after `pip install bpy`.
 """
 import json
 import math
@@ -126,12 +126,13 @@ def photograph(model, out):
 
 
 if __name__ == "__main__":
-    folder = pathlib.Path(sys.argv[1]).resolve()
+    target, *names = sys.argv[sys.argv.index("--") + 1 if "--" in sys.argv else 1:]
+    folder = pathlib.Path(target).resolve()
     folder.mkdir(parents=True, exist_ok=True)
-    listed = json.loads((HERE / "jobs.json").read_text(encoding="utf-8"))["look"]
-    unknown = set(sys.argv[2:]) - {m["name"] for m in listed}
+    listed = json.loads((HERE / "models.json").read_text(encoding="utf-8"))["models"]
+    unknown = set(names) - {m["name"] for m in listed}
     if unknown:
-        raise SystemExit(f"Not in jobs.json: {', '.join(sorted(unknown))}")
+        raise SystemExit(f"Not in models.json: {', '.join(sorted(unknown))}")
     for item in listed:
-        if not sys.argv[2:] or item["name"] in sys.argv[2:]:
+        if not names or item["name"] in names:
             photograph(item, folder)
