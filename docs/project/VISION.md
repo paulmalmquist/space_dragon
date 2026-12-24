@@ -66,7 +66,7 @@ The owner also supplied a home anchor and requested the surrounding streets and 
 
 **Asset proof:** the original rescue-pod candidate passes Blender → GLB → ETC1S KTX2 → actual browser loading with preserved lid/clip names and self-hosted decoding. [Its receipt](../reports/2026-10-29-pod-asset.md) records technical results. The Dogfight dragon now has a [verified local pipeline](../engineering/DRAGON_ASSET_CONTRACT.md) with preserved source/rollback, Blender clips, named attachments, separate collision and measured browser comparisons (SD-060). Neither technical result supplies human art approval; family characters still need their reference and likeness reviews.
 
-The player's browser renders and runs the game. Keep the planned `paulmalmquist.com/space-dragon` prefix and existing homepage when integration becomes possible. Actual website source/routing/deployment and Railway services remain unverified. Local saves come first; backend expansion needs a concrete requirement.
+The player's browser renders and runs the game. Keep the planned `paulmalmquist.com/space-dragon` prefix and existing homepage when integration becomes possible. Actual website source/routing/deployment remains unverified. Since December 24, Railway hosts a small [family website](../../tools/family-site/README.md), not the game. Local saves come first; backend expansion needs a concrete requirement.
 
 ## What remains open
 

@@ -2,7 +2,7 @@
 
 **For:** Paul, then Astra. **Written:** December 24, 2026, against `main@3930351` and `integrate/story-to-build@d51f877`.
 **Tracking:** SD-151 ([inbox](../../ideas/INBOX.md#december-24-2026--better-3d-assets-without-paul-sd-151), [decision](../decisions/2026-12-24-assets-without-review.md)) and SD-152 ([it runs in the cloud](../decisions/2026-12-24-cloud-not-laptop.md)).
-**Status:** Paul's request is CONFIRMED. The design is PROPOSED. Astra has built the cloud half and [five new models](https://github.com/paulmalmquist/space_dragon/blob/art/night-shift/docs/reports/2026-12-24-night-shift/README.md) on `art/night-shift`. GitHub's computers [rebuild and photograph them](../reports/2026-12-24-asset-workshop/README.md). None of it is in the game yet.
+**Status:** Paul's request is CONFIRMED. The design is PROPOSED. Astra has built the cloud half and [five new models](https://github.com/paulmalmquist/space_dragon/blob/art/night-shift/docs/reports/2026-12-24-night-shift/README.md) on `art/night-shift`. GitHub's computers [rebuild and photograph them](../reports/2026-12-24-asset-workshop/README.md), and the [family's website](https://space-dragon-production.up.railway.app/models/) shows each one beside today's. None of it is in the game yet.
 
 **Owner request (verbatim, December 24, 2026):**
 
@@ -12,7 +12,7 @@
 
 Every night, computers in the cloud take the same pictures of the game and find the thing that looks least real. They make a better one, put it in, and take the pictures again. If the new one doesn't look better, or it's too heavy, the old one goes back by itself. The laptop can be off.
 
-Paul approves nothing. There's a before-and-after sheet if he wants to look, and "undo the sofa" is enough to undo the sofa.
+Paul approves nothing. There's a [before-and-after page](https://space-dragon-production.up.railway.app/models/) if he wants to look, and "undo the sofa" is enough to undo the sofa.
 
 ![The living-room sofa today, above a realistic version made by script](../reports/2026-12-24-sofa-trial/before-after.jpg)
 

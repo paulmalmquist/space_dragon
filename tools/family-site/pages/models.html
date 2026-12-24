@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<base href="/models/">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0a1226">
+<title>New models · Space Dragon</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23203554'/%3E%3Cpath d='M16 5l3 8 8 3-8 3-3 8-3-8-8-3 8-3z' fill='%23ffdc8d'/%3E%3C/svg%3E">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#0a1226 radial-gradient(ellipse 120% 620px at 50% 0,#203554,#0a1226 76%) no-repeat;color:#fff4cf;font:17px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif;padding:max(20px,env(safe-area-inset-top)) 18px 48px}
+main{max-width:860px;margin:auto}
+a{color:#96ead7;outline-offset:4px}
+h1{font:700 clamp(36px,8vw,60px)/1.05 Georgia,"Times New Roman",serif;letter-spacing:-.035em;margin:18px 0 10px}
+h2{font:700 clamp(26px,5vw,36px)/1.15 Georgia,"Times New Roman",serif;margin:56px 0 8px}
+p{margin:0 0 14px;color:#c3cfe3;max-width:60ch}
+figure{margin:0}
+.pair{margin:26px 0 34px}
+.frame{position:relative;overflow:hidden;border-radius:20px;background:#1b2944;touch-action:pan-y;cursor:ew-resize;user-select:none;-webkit-user-select:none;--at:50%}
+.frame img{display:block;width:100%;height:auto;pointer-events:none}
+.frame .was{position:absolute;inset:0;height:100%;object-fit:cover;clip-path:inset(0 calc(100% - var(--at)) 0 0)}
+.frame i{position:absolute;top:0;bottom:0;left:var(--at);width:3px;margin-left:-1.5px;background:#fff4cf;pointer-events:none}
+.frame i::after{content:"\2194";position:absolute;top:50%;left:50%;width:46px;height:46px;margin:-23px;border-radius:50%;background:#fff4cf;color:#282136;font:700 24px/45px system-ui,sans-serif;text-align:center;box-shadow:0 3px 14px #0007}
+.frame span{position:absolute;bottom:12px;background:#0a1226cc;border-radius:99px;padding:4px 13px;font-size:14px;font-weight:650;pointer-events:none}
+.frame .l{left:12px}.frame .r{right:12px}
+.frame input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;pointer-events:none}
+.frame:focus-within{outline:3px solid #ffe083;outline-offset:3px}
+figcaption{padding:10px 4px 0;color:#c3cfe3}
+figcaption b{display:block;color:#fff4cf;font:700 22px/1.25 Georgia,"Times New Roman",serif}
+.now{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:18px 12px;margin-top:20px}
+.now img{display:block;width:100%;height:auto;border-radius:14px}
+.now figcaption{font-size:14px;line-height:1.4;padding-top:7px}
+.now figcaption b{font:650 16px/1.3 system-ui,-apple-system,"Segoe UI",sans-serif}
+.fix{color:#ffbf8a}
+footer{margin-top:44px;color:#92a3bf;font-size:14px}
+</style>
+</head>
+<body>
+<main>
+<a href="../">Space Dragon</a>
+<h1>New models</h1>
+<p>Drag across a picture to turn today's version into the new one. They aren't in the game yet.</p>
+<div id="pairs"></div>
+<h2>In the game today</h2>
+<p>Everything in one plain light, so it's easy to see what looks least real. Orange means it needs work.</p>
+<div id="today" class="now"></div>
+<footer>Updated <span id="when"></span>. The "today" side of each pair is a copy rebuilt from the game's code, not a screenshot. <a href="{{source}}">Details on GitHub</a></footer>
+</main>
+<script type="application/json" id="built-in">{{list}}</script>
+<script>
+// Shows the list this page was built with, then asks GitHub for a newer one. Railway isn't told about new
+// commits, so this is what keeps the page current. If GitHub can't be reached, the built-in list stays.
+const LIVE='{{live}}',find=id=>document.getElementById(id),plain=/^[a-z0-9-]+$/;
+const make=(tag,name,text)=>{const e=document.createElement(tag);if(name)e.className=name;if(text)e.textContent=text;return e};
+const photo=(from,name,item,alt)=>{const i=make('img');i.src=from+name+'.jpg';i.width=item.w;i.height=item.h;i.alt=alt;i.loading='lazy';i.draggable=false;return i};
+function pair(item,from){
+  const figure=make('figure','pair'),frame=make('div','frame'),range=make('input'),caption=make('figcaption');
+  const was=photo(from,item.name+'-today',item,item.title+', as it is in the game today');was.className='was';
+  Object.assign(range,{type:'range',min:0,max:100,value:50});range.setAttribute('aria-label','Compare: '+item.title);
+  frame.append(photo(from,item.name+'-new',item,item.title+', the new version'),was,make('i'),make('span','l','Today'),make('span','r','New'),range);
+  const show=v=>{v=Math.min(100,Math.max(0,v));range.value=v;frame.style.setProperty('--at',v+'%')};
+  const at=e=>{const box=frame.getBoundingClientRect();show((e.clientX-box.left)/box.width*100)};
+  let on=false;
+  frame.addEventListener('pointerdown',e=>{on=true;frame.setPointerCapture(e.pointerId);if(e.pointerType==='mouse')at(e)});
+  frame.addEventListener('pointermove',e=>{if(on)at(e)});
+  for(const n of['pointerup','pointercancel'])frame.addEventListener(n,e=>{if(on&&n==='pointerup')at(e);on=false});
+  range.addEventListener('input',()=>show(+range.value));
+  caption.append(make('b','',item.title),item.line);figure.append(frame,caption);return figure;
+}
+function single(item,from){
+  const figure=make('figure'),caption=make('figcaption');
+  caption.append(make('b','',item.title),make('span',item.fix?'fix':'',item.line));
+  figure.append(photo(from,item.name,item,''),caption);return figure;
+}
+function show(list,from){
+  const good=items=>items.filter(i=>plain.test(i.name));
+  find('pairs').replaceChildren(...good(list.pairs).map(i=>pair(i,from)));
+  if(!list.pairs.length)find('pairs').append(make('p','','None are waiting right now.'));
+  find('today').replaceChildren(...good(list.today).map(i=>single(i,from)));
+  find('when').textContent=list.when;
+}
+const built=JSON.parse(find('built-in').textContent);
+show(built,'');
+fetch(LIVE+'models.json',{cache:'no-cache'}).then(r=>r.ok?r.json():built).then(list=>{if(list.stamp>built.stamp)show(list,LIVE)}).catch(()=>{});
+</script>
+</body>
+</html>

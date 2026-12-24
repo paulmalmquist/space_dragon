@@ -38,7 +38,7 @@ A public check of `https://paulmalmquist.com/space-dragon` returned **404**, wit
 
 A sibling folder `C:\Projects\Paul-malmquist` was inspected read-only. Its README describes an unrelated Toptal travel dashboard, its frontend uses Angular 21.2, and its origin is a Toptal screening repository. It is not evidence of the intended personal website's implementation and was not changed. The actual host website's source remains unidentified. The new game foundation can run and be reviewed independently while that is resolved.
 
-Railway account configuration, existing services, public asset hosting, credentials, capacity, costs, and actual deployment routing have **not been verified or changed**. A Railway backend remains the requested direction for future services, while gameplay/rendering run in the player's browser. The local checkpoint foundation can precede cloud synchronization.
+**Update, December 24:** Railway hosts a small [family website](../tools/family-site/README.md), with one toy and pictures of new models (SD-152). For the game itself, public asset hosting, capacity, costs, and actual deployment routing have **not been verified or changed**. A Railway backend remains the requested direction for future services, while gameplay/rendering run in the player's browser. The local checkpoint foundation can precede cloud synchronization.
 
 ## Decisions still needing creative or integration input
 

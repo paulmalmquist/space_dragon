@@ -42,7 +42,7 @@ Add Town Drive once First Contact works. Leave the other scenes for later.
 Stop and ask Paul before:
 
 - anything that costs money or wants a payment card;
-- putting a playable version at a public address. Until he picks a place, the build is a download attached to the run;
+- putting a playable version of the game at a public address. The [family's website](../../../tools/family-site/README.md) on Railway is the place for it. Until he says yes, the build is a download attached to the run;
 - building anything else on top of a scene. When First Contact opens in a browser for the first time, that's news. Tell him.
 
 ## Prove it

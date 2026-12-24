@@ -56,7 +56,7 @@ Use [the art pipeline](ASSET_PIPELINE.md) for source folders, export contracts, 
 | Spector.js | Add when inspecting a concrete WebGL scene. Its WebGL inspection is distinct from WebGPU tooling. |
 | Havok | Add when the chosen gameplay needs physics; the initial interactions do not. |
 | Mixamo / motion capture / scanning | Evaluate for a specific animation or physical object. A custom dragon needs a suitable custom rig. |
-| Railway / asset storage | Plan against the actual website and asset sizes. No cloud service, paid plan, database, or public deployment was created. SD-152 [weighed Railway for asset work](decisions/2026-12-24-cloud-not-laptop.md) and used GitHub's computers instead. Railway stays an option for a play link or online saves. |
+| Railway / asset storage | Plan against the actual website and asset sizes. Since December 24, Railway hosts the [family's website](../tools/family-site/README.md): one toy, and pictures of new models. [Rebuilding models](decisions/2026-12-24-cloud-not-laptop.md) runs on GitHub's computers instead (SD-152). The game, its assets and its saves aren't hosted anywhere, and no database exists. |
 
 No extra sculpting suite, GPU purchase, paid subscription, or system-wide Node/Python upgrade is needed to begin.
 

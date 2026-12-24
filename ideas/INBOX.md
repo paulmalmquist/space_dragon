@@ -129,7 +129,13 @@ Source: owner, Space Dragon chat, 4:57 p.m., two messages.
 >
 > Or another cloud computing service so we don’t need desktop plugged in
 
-**SD-152 · CONFIRMED direction; the arrangement PROPOSED · in-progress.** [The decision](../docs/decisions/2026-12-24-cloud-not-laptop.md) says where each part of the [night shift](../docs/plans/ASSET_NIGHT_SHIFT.md) runs now. GitHub's computers do the building and photographing, free, and that [works](../docs/reports/2026-12-24-asset-workshop/README.md): Astra's five new models were rebuilt there with no laptop on. Railway has no graphics cards and would cost money for the same work, so it's kept in mind for a play link instead.
+**SD-152 · CONFIRMED direction; the arrangement PROPOSED · in-progress.** [The decision](../docs/decisions/2026-12-24-cloud-not-laptop.md) says where each part of the [night shift](../docs/plans/ASSET_NIGHT_SHIFT.md) runs now. GitHub's computers do the building and photographing, free, and that [works](../docs/reports/2026-12-24-asset-workshop/README.md): Astra's five new models were rebuilt there with no laptop on. Railway has no graphics cards and would charge for the same work.
+
+Same chat, 5:52 p.m., after that answer suggested Railway for a link where the family can play:
+
+> Use Railway for this
+
+The [family's website](https://space-dragon-production.up.railway.app) is [live on Railway](../docs/reports/2026-12-24-family-site/README.md). It has the first toy to play, and each new model beside today's.
 
 Getting the models into the game needs Unity, and the free license only stretches to Unity's own build service. Next: Paul's [one-time setup](../docs/plans/astra/9-unity-in-the-cloud.md#pauls-setup-once), then [prompt 9](../docs/plans/astra/9-unity-in-the-cloud.md). Also open: who works nights.
 

@@ -6,11 +6,11 @@ It rebuilds the [asset night shift](../../docs/plans/ASSET_NIGHT_SHIFT.md)'s new
 
 ## What happens
 
-It starts when somebody pushes a change to the night shift's models or tools, or to this folder. To start it by hand on GitHub: **Actions → Asset workshop → Run workflow**.
+It starts when somebody pushes a change to the night shift's models or tools, to this folder, or to the [family's website](../family-site/README.md). To start it by hand on GitHub: **Actions → Asset workshop → Run workflow**.
 
 1. **Rebuild.** One machine for each new model on `art/night-shift`. It runs the night shift's own command, `tools/night_shift/shift.py job <name> --make build`, with nothing left over from earlier runs. Then [rebuild.py](rebuild.py) compares every model file with the saved one.
 2. **Photograph.** Another machine takes a picture of each model in [models.json](models.json), all in the same plain light, and counts triangles and textures. That shows what looks least real.
-3. **Show.** The results replace the page on the `asset-workshop` branch. The models and pictures also stay with the run for 14 days.
+3. **Show.** The results replace the page on the `asset-workshop` branch, and the family's website shows each new model beside today's. The models and pictures also stay with the run for 14 days.
 
 How models are made, checked and judged belongs to the night shift's tools. This folder only runs them somewhere else.
 
@@ -34,4 +34,4 @@ python3 tools/asset-workshop/sheet.py artifacts/workshop/look artifacts/workshop
 
 - Nothing on [Paul's protected list](../../docs/decisions/2026-12-24-assets-without-review.md#what-it-doesnt-change) goes in `models.json`. A test checks the file names.
 - No keys, passwords or private photos. Every run, picture and log here is public.
-- Only the last step can write to the repository, and it writes only to the `asset-workshop` branch.
+- Only the last step can write to the repository, and it writes only to the `asset-workshop` and `family-site` branches.

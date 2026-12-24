@@ -152,7 +152,7 @@ Each one is short on purpose. Astra 6.3 works best when it's told the outcome, t
 | # | Prompt | Where | When |
 | --- | --- | --- | --- |
 | 1 | [Get it playable](astra/1-get-it-playable.md) | The Lenovo | Now |
-| 2 | [Toy box one](astra/2-toy-box-one.md): the Hand, the Offer, loud and quiet | Cloud | Now |
+| 2 | [Toy box one](astra/2-toy-box-one.md): the Hand, the Offer, loud and quiet | Cloud | Built. [Play it](https://space-dragon-production.up.railway.app) on any phone, tablet or computer |
 | 3 | [Pretend players](astra/3-pretend-players.md), and three fixes to Luke's Arena | Cloud | Now |
 | 4 | [Cold readers](astra/4-cold-readers.md) and a story checker | Cloud | Now |
 | 5 | [The story's memory](astra/5-story-memory.md): a save that remembers what this family did | Cloud | Now |
