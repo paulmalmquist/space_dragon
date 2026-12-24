@@ -1,0 +1,22 @@
+{
+ "about": "What the asset workshop photographs (look) and builds (make). See README.md. Nothing on Paul's protected list belongs here.",
+ "limits": {"triangles": 25000, "texture": 2048},
+ "look": [
+  {"name": "sedan", "title": "Traffic sedan", "file": "unity/SpaceDragon/Assets/SpaceDragon/TownDrive/Imported/Meshes/traffic-sedan.glb"},
+  {"name": "suv", "title": "Traffic SUV", "file": "unity/SpaceDragon/Assets/SpaceDragon/TownDrive/Imported/Meshes/traffic-suv.glb"},
+  {"name": "van", "title": "Traffic van", "file": "unity/SpaceDragon/Assets/SpaceDragon/TownDrive/Imported/Meshes/traffic-van.glb"},
+  {"name": "minivan", "title": "Family minivan", "file": "unity/SpaceDragon/Assets/SpaceDragon/TownDrive/Imported/Meshes/minivan-detailed.glb"},
+  {"name": "drone", "title": "Enemy drone", "turn": 212, "file": "unity/SpaceDragon/Assets/SpaceDragon/Dogfight/Imported/drone.glb"},
+  {"name": "pod", "title": "Rescue pod", "file": "unity/SpaceDragon/Assets/SpaceDragon/Imported/rescue-pod-v002.glb"},
+  {"name": "royal-palm", "title": "Royal palm", "file": "unity/SpaceDragon/Assets/SpaceDragon/TownDrive/Art/v004/Models/royal-palm-v004.glb"},
+  {"name": "fan-palm", "title": "Fan palm", "file": "unity/SpaceDragon/Assets/SpaceDragon/TownDrive/Art/v004/Models/fan-palm-v004.glb"},
+  {"name": "clipped-hedge", "title": "Clipped hedge", "file": "unity/SpaceDragon/Assets/SpaceDragon/TownDrive/Art/v004/Models/clipped-hedge-v004.glb"},
+  {"name": "canopy", "title": "Shade tree", "file": "unity/SpaceDragon/Assets/SpaceDragon/TownDrive/Imported/Meshes/vegetation-canopy.glb"},
+  {"name": "woman", "title": "Pedestrian, woman", "file": "unity/SpaceDragon/Assets/SpaceDragon/TownDrive/Imported/Meshes/pedestrians/adult-female.glb"},
+  {"name": "man", "title": "Pedestrian, man", "file": "unity/SpaceDragon/Assets/SpaceDragon/TownDrive/Imported/Meshes/pedestrians/adult-male.glb"}
+ ],
+ "make": [
+  {"name": "sofa", "title": "Living-room sofa", "was": "solid colors", "now": "scanned wool",
+   "materials": ["poly_wool_herringbone"], "script": "docs/reports/2026-12-24-sofa-trial/sofa.py"}
+ ]
+}

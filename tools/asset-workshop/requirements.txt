@@ -1,0 +1,2 @@
+# Python 3.13. bpy is Blender without its window; the sofa trial used this exact version.
+bpy==5.3.1

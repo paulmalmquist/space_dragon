@@ -77,7 +77,19 @@ jobs:
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
         with:
           persist-credentials: false
-          lfs: true
+      # Models are 282 MB, and GitHub allows this account 10 GB of them a month. Keep a copy between
+      # runs, so only a new or changed model is downloaded.
+      - name: Name this set of models
+        id: models
+        run: echo "set=$(git lfs ls-files --long | cut -d' ' -f1 | sort | sha256sum | cut -c1-16)" >> "$GITHUB_OUTPUT"
+      - name: Reuse models from an earlier run
+        uses: actions/cache@caa296126883cff596d87d8935842f9db880ef25 # v5
+        with:
+          path: .git/lfs
+          key: models-${{ steps.models.outputs.set }}
+          restore-keys: models-
+      - name: Download only the models that are missing
+        run: git lfs install --local && git lfs pull
       - name: Set up Node 24
         uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
         with:
