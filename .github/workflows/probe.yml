@@ -1,0 +1,25 @@
+name: Cloud probe
+
+on:
+  push:
+    branches: ['cloud/probe']
+
+permissions:
+  contents: read
+
+jobs:
+  probe:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: What this machine has
+        run: |
+          nproc; free -g | head -2; df -h / | tail -1; python3 --version; fc-list | wc -l
+          for h in https://api.polyhaven.com/types https://ambientcg.com https://huggingface.co; do printf '%s ' "$h"; curl -s -o /dev/null -m 15 -w '%{http_code}\n' "$h"; done
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.13'
+      - name: Install Blender
+        run: |
+          start=$(date +%s); pip install --quiet --disable-pip-version-check bpy==5.3.1; echo "Blender installed in $(( $(date +%s) - start )) s"
+          python -c "import bpy; print('Blender', bpy.app.version_string)"
