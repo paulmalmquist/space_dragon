@@ -121,6 +121,16 @@ Receipt: **SD-100** · CONFIRMED musical direction. The [decision](../docs/decis
 
 ## Captured and connected
 
+### December 24, 2026 — Better 3D assets without Paul (SD-151)
+
+Source: owner, Space Dragon chat, 4:16 p.m.
+
+> Design a workflow to generate better more realistic 3D assets without my involvement and inject them into the game
+
+**SD-151 · CONFIRMED goal and delegation; the workflow PROPOSED · planned.** [The decision](../docs/decisions/2026-12-24-assets-without-review.md) records what Paul handed over and what stays his. [The asset night shift](../docs/plans/ASSET_NIGHT_SHIFT.md) is the design: each night the Lenovo finds what looks least real, makes a better one, puts it in, and takes it back out if it isn't better. [Prompt 8](../docs/plans/astra/8-asset-night-shift.md) builds it.
+
+One object went through a [trial](../docs/reports/2026-12-24-sofa-trial/README.md): the opening's sofa, rebuilt by script for free, light enough for the Lenovo. It isn't in the game. Next: Astra starts part one in the cloud.
+
 ### December 24, 2026 — Better story, tests and levels (SD-150)
 
 Source: owner, Space Dragon chat.
