@@ -2,11 +2,13 @@ name: Asset workshop
 
 # Rebuilds the night shift's new 3D models and photographs today's on GitHub's own computers, so no laptop
 # has to be on. Standard runners are free for a public repository. More: tools/asset-workshop/README.md
+# It also builds the family's website, which Railway hosts from the family-site branch: tools/family-site/README.md
 
 on:
   push:
     paths:
       - 'tools/asset-workshop/**'
+      - 'tools/family-site/**'
       - '.github/workflows/asset-workshop.yml'
       - 'tools/night_shift/**'
       - 'assets/game/night-shift/**'
@@ -135,40 +137,48 @@ jobs:
           retention-days: 14
 
   show:
-    name: Update the page
+    name: Update the pages
     needs: [make, look]
     if: ${{ !cancelled() }}
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     permissions:
-      contents: write # only to add a commit to the asset-workshop branch
+      contents: write # only to add commits to the asset-workshop and family-site branches
     steps:
-      - name: Check out the workshop
+      - name: Check out the tools
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
         with:
           path: workshop
           persist-credentials: false
-          sparse-checkout: tools/asset-workshop
+          sparse-checkout: |
+            tools/asset-workshop
+            tools/family-site
       - name: Collect the results
         uses: actions/download-artifact@018cc2cf5baa6db3ef3c5f8a56943fffe632ef53 # v6
         with:
           path: out
-      - name: Lay out the page and publish it
+      - name: Lay out both pages
+        run: |
+          pip install --quiet --disable-pip-version-check --break-system-packages pillow==13.0.0
+          python3 workshop/tools/asset-workshop/sheet.py out/look out new/asset-workshop
+          python3 workshop/tools/family-site/build.py out/look out new/family-site
+      - name: Publish them
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          pip install --quiet --disable-pip-version-check --break-system-packages pillow==13.0.0
           address="https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
-          if git ls-remote --exit-code --heads "$address" asset-workshop >/dev/null; then
-            git clone --quiet --depth 1 --branch asset-workshop "$address" page
-          else
-            git init --quiet --initial-branch asset-workshop page && git -C page remote add origin "$address"
-          fi
-          rm -f page/*.jpg
-          python3 workshop/tools/asset-workshop/sheet.py out/look out page
-          cd page
-          git add --all .
-          if git diff --cached --quiet; then echo "Nothing changed."; exit 0; fi
-          git -c user.name="Asset workshop" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
-            commit --quiet -m "Pictures from ${GITHUB_REF_NAME} at ${GITHUB_SHA::7}"
-          git push --quiet origin asset-workshop
+          for branch in asset-workshop family-site; do
+            if git ls-remote --exit-code --heads "$address" "$branch" >/dev/null; then
+              git clone --quiet --depth 1 --branch "$branch" "$address" "old/$branch"
+            else
+              git init --quiet --initial-branch "$branch" "old/$branch" && git -C "old/$branch" remote add origin "$address"
+            fi
+            python3 workshop/tools/asset-workshop/settle.py "old/$branch" "new/$branch"
+            find "old/$branch" -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
+            cp -a "new/$branch/." "old/$branch/"
+            git -C "old/$branch" add --all .
+            if git -C "old/$branch" diff --cached --quiet; then echo "$branch: nothing changed"; continue; fi
+            git -C "old/$branch" -c user.name="Asset workshop" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+              commit --quiet -m "From ${GITHUB_REF_NAME} at ${GITHUB_SHA::7}"
+            git -C "old/$branch" push --quiet origin "$branch"
+          done

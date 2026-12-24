@@ -1,0 +1,8 @@
+{
+ "about": "Toys the family site may show. Each is one exact, checked file. To publish a newer one, change its commit and sha256 here.",
+ "little-lights": {
+  "commit": "1104e8a0edd8e641ac0175ec40c10962dd31a6bd",
+  "file": "toys/Little-Lights.html",
+  "sha256": "4fa8d040e41b98691df046a50d02fc2d5d3219a05e7223c696934ab179728d35"
+ }
+}
