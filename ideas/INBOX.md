@@ -131,7 +131,7 @@ Source: owner, Space Dragon chat, 4:57 p.m., two messages.
 
 **SD-152 · CONFIRMED direction; the arrangement PROPOSED · in-progress.** [The decision](../docs/decisions/2026-12-24-cloud-not-laptop.md) says where each part of the [night shift](../docs/plans/ASSET_NIGHT_SHIFT.md) runs now. GitHub's computers do the building and photographing, free, and that [works](../docs/reports/2026-12-24-asset-workshop/README.md): Astra's five new models were rebuilt there with no laptop on. Railway has no graphics cards and would cost money for the same work, so it's kept in mind for a play link instead.
 
-Getting the models into the game needs Unity, and the free license only stretches to Unity's own build service. Next: Paul's [ten-minute setup](../docs/plans/astra/9-unity-in-the-cloud.md#pauls-setup-once), then [prompt 9](../docs/plans/astra/9-unity-in-the-cloud.md). Also open: who works nights.
+Getting the models into the game needs Unity, and the free license only stretches to Unity's own build service. Next: Paul's [one-time setup](../docs/plans/astra/9-unity-in-the-cloud.md#pauls-setup-once), then [prompt 9](../docs/plans/astra/9-unity-in-the-cloud.md). Also open: who works nights.
 
 ### December 24, 2026 — Better 3D assets without Paul (SD-151)
 

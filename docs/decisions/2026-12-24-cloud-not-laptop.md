@@ -4,7 +4,7 @@ December 24, 2026 · SD-152 · [Inbox](../../ideas/INBOX.md#december-24-2026--th
 
 > Can we get something working through railway
 >
-> Or another cloud computing service so we don't need desktop plugged in
+> Or another cloud computing service so we don’t need desktop plugged in
 
 ## What Paul decided (CONFIRMED)
 

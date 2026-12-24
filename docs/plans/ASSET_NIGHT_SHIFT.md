@@ -87,7 +87,7 @@ Today every scene names its model files directly, or draws the furniture in code
 
 ## What it needs from Paul, once
 
-1. [Ten minutes to set up Unity's build service](astra/9-unity-in-the-cloud.md#pauls-setup-once). The new models can't get into the game without it.
+1. [Setting up Unity's build service](astra/9-unity-in-the-cloud.md#pauls-setup-once). Without it, new models can only get into the game on the Lenovo.
 2. A decision about [who works nights](../decisions/2026-12-24-cloud-not-laptop.md#open).
 3. If he ever wants AI-made creatures: a small prepaid budget.
 

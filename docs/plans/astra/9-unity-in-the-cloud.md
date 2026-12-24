@@ -60,7 +60,7 @@ Stop and ask Paul before:
 
 ## Paul's setup, once
 
-About ten minutes at any computer.
+Any computer with a browser will do. It doesn't have to be the Lenovo.
 
 1. Sign in at [cloud.unity.com](https://cloud.unity.com) with the Unity account the laptop uses. Create a project called Space Dragon.
 2. Open **Build Automation**, then its settings, then **Source control**. Pick GitHub, and give it a token that can only read this repository. (On GitHub: **Settings → Developer settings → Fine-grained tokens**. Choose only `space_dragon`, and **Contents: Read-only**.)
