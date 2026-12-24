@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<base href="/models/">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#0a1226">
@@ -41,24 +42,48 @@ footer{margin-top:44px;color:#92a3bf;font-size:14px}
 <a href="../">Space Dragon</a>
 <h1>New models</h1>
 <p>Drag across a picture to turn today's version into the new one. They aren't in the game yet.</p>
-{{pairs}}
+<div id="pairs"></div>
 <h2>In the game today</h2>
 <p>Everything in one plain light, so it's easy to see what looks least real. Orange means it needs work.</p>
-<div class="now">
-{{today}}
-</div>
-<footer>Updated {{when}}. The "today" side of each pair is a copy rebuilt from the game's code, not a screenshot. <a href="{{source}}">Details on GitHub</a></footer>
+<div id="today" class="now"></div>
+<footer>Updated <span id="when"></span>. The "today" side of each pair is a copy rebuilt from the game's code, not a screenshot. <a href="{{source}}">Details on GitHub</a></footer>
 </main>
+<script type="application/json" id="built-in">{{list}}</script>
 <script>
-document.querySelectorAll('.frame').forEach(frame=>{
-  const range=frame.querySelector('input'),show=v=>{v=Math.min(100,Math.max(0,v));range.value=v;frame.style.setProperty('--at',v+'%')};
+// Shows the list this page was built with, then asks GitHub for a newer one. Railway isn't told about new
+// commits, so this is what keeps the page current. If GitHub can't be reached, the built-in list stays.
+const LIVE='{{live}}',find=id=>document.getElementById(id),plain=/^[a-z0-9-]+$/;
+const make=(tag,name,text)=>{const e=document.createElement(tag);if(name)e.className=name;if(text)e.textContent=text;return e};
+const photo=(from,name,item,alt)=>{const i=make('img');i.src=from+name+'.jpg';i.width=item.w;i.height=item.h;i.alt=alt;i.loading='lazy';i.draggable=false;return i};
+function pair(item,from){
+  const figure=make('figure','pair'),frame=make('div','frame'),range=make('input'),caption=make('figcaption');
+  const was=photo(from,item.name+'-today',item,item.title+', as it is in the game today');was.className='was';
+  Object.assign(range,{type:'range',min:0,max:100,value:50});range.setAttribute('aria-label','Compare: '+item.title);
+  frame.append(photo(from,item.name+'-new',item,item.title+', the new version'),was,make('i'),make('span','l','Today'),make('span','r','New'),range);
+  const show=v=>{v=Math.min(100,Math.max(0,v));range.value=v;frame.style.setProperty('--at',v+'%')};
   const at=e=>{const box=frame.getBoundingClientRect();show((e.clientX-box.left)/box.width*100)};
   let on=false;
   frame.addEventListener('pointerdown',e=>{on=true;frame.setPointerCapture(e.pointerId);if(e.pointerType==='mouse')at(e)});
   frame.addEventListener('pointermove',e=>{if(on)at(e)});
-  ['pointerup','pointercancel'].forEach(n=>frame.addEventListener(n,e=>{if(on&&n==='pointerup')at(e);on=false}));
+  for(const n of['pointerup','pointercancel'])frame.addEventListener(n,e=>{if(on&&n==='pointerup')at(e);on=false});
   range.addEventListener('input',()=>show(+range.value));
-});
+  caption.append(make('b','',item.title),item.line);figure.append(frame,caption);return figure;
+}
+function single(item,from){
+  const figure=make('figure'),caption=make('figcaption');
+  caption.append(make('b','',item.title),make('span',item.fix?'fix':'',item.line));
+  figure.append(photo(from,item.name,item,''),caption);return figure;
+}
+function show(list,from){
+  const good=items=>items.filter(i=>plain.test(i.name));
+  find('pairs').replaceChildren(...good(list.pairs).map(i=>pair(i,from)));
+  if(!list.pairs.length)find('pairs').append(make('p','','None are waiting right now.'));
+  find('today').replaceChildren(...good(list.today).map(i=>single(i,from)));
+  find('when').textContent=list.when;
+}
+const built=JSON.parse(find('built-in').textContent);
+show(built,'');
+fetch(LIVE+'models.json',{cache:'no-cache'}).then(r=>r.ok?r.json():built).then(list=>{if(list.stamp>built.stamp)show(list,LIVE)}).catch(()=>{});
 </script>
 </body>
 </html>

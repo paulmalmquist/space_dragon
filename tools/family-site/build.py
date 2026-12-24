@@ -2,12 +2,12 @@
 
     python tools/family-site/build.py LOOK MAKE SITE
 
-LOOK and MAKE are the asset workshop's results. SITE gets plain files, ready to host anywhere: no server,
-no tracking and nothing from another site. Toys are published only as the exact file named in toys.json.
+LOOK and MAKE are the asset workshop's results. SITE gets plain files, ready to host anywhere: no server
+and no tracking. Toys are published only as the exact file named in toys.json. The models page also asks GitHub
+for the newest list when it's opened, because the host isn't told about new commits.
 """
 import datetime
 import hashlib
-import html
 import json
 import os
 import pathlib
@@ -66,38 +66,28 @@ def main(look, make, site):
     models = site / "models"
     models.mkdir(parents=True, exist_ok=True)
 
-    pairs, cover = [], "little-lights.jpg"
-    slots = list(listed["titles"])
+    pairs, slots = [], list(listed["titles"])
     for report in sorted(read(make, "report.json"), key=lambda r: slots.index(r["slot"]) if r["slot"] in slots else 99):
         shots = [next(iter(make.rglob(f"{report['slot']}/{n}.jpg")), None) for n in ("before", "after")]
-        if not all(shots):
-            continue
-        title, name = html.escape(listed["titles"].get(report["slot"], report["slot"])), report["slot"].replace(".", "-")
-        size = [picture(shot, models / f"{name}-{side}.jpg", 1024) for shot, side in zip(shots, ("today", "new"))][1]
-        if not pairs:
-            cover = f"{name}-new.jpg"
-        box = f'width="{size[0]}" height="{size[1]}" draggable="false"' + (' loading="lazy"' if pairs else "")
-        pairs.append(f'<figure class="pair"><div class="frame"><img src="{name}-new.jpg" {box} alt="{title}, the new version">'
-                     f'<img class="was" src="{name}-today.jpg" {box} alt="{title}, as it is in the game today"><i></i>'
-                     f'<span class="l">Today</span><span class="r">New</span><input type="range" min="0" max="100" value="50" aria-label="Compare: {title}"></div>'
-                     f'<figcaption><b>{title}</b>{html.escape(judged(report))}</figcaption></figure>')
+        if all(shots):
+            name = report["slot"].replace(".", "-")
+            size = [picture(shot, models / f"{name}-{side}.jpg", 1024) for shot, side in zip(shots, ("today", "new"))][1]
+            pairs.append({"name": name, "title": listed["titles"].get(report["slot"], report["slot"]), "line": judged(report), "w": size[0], "h": size[1]})
 
-    order = [m["name"] for m in listed["models"]]
-    today = []
+    today, order = [], [m["name"] for m in listed["models"]]
     for model in sorted(read(look, "*.json"), key=lambda m: order.index(m["name"])):
         size = picture(look / f"{model['name']}.png", models / f"{model['name']}.jpg", 600)
         wrong = ", ".join(flags(model, listed["heavy"]))
-        note = f'<span class="fix">{html.escape(wrong)}</span>' if wrong else f"{model['triangles']:,} triangles"
-        today.append(f'<figure><img src="{model["name"]}.jpg" width="{size[0]}" height="{size[1]}" loading="lazy" alt="">'
-                     f'<figcaption><b>{html.escape(model["title"])}</b>{note}</figcaption></figure>')
+        today.append({"name": model["name"], "title": model["title"], "line": wrong or f"{model['triangles']:,} triangles", "fix": bool(wrong), "w": size[0], "h": size[1]})
 
     now = datetime.datetime.now(zoneinfo.ZoneInfo("America/New_York"))
-    when = f"{now:%B} {now.day} at {now.hour % 12 or 12}:{now:%M} {'a.m.' if now.hour < 12 else 'p.m.'} Eastern"
-    repo = f"https://github.com/{os.environ.get('GITHUB_REPOSITORY', 'paulmalmquist/space_dragon')}"
-    (models / "index.html").write_text(fill("models.html", pairs="\n".join(pairs) or "<p>None are ready right now.</p>",
-        today="\n".join(today) or "<p>No pictures this time.</p>", when=when, source=f"{repo}/tree/asset-workshop"), encoding="utf-8")
-    (site / "index.html").write_text(fill("home.html", cover=cover if pairs else "../little-lights.jpg",
-        count=f"{len(pairs)} new models" if len(pairs) != 1 else "one new model"), encoding="utf-8")
+    shown = {"stamp": int(now.timestamp()), "when": f"{now:%B} {now.day} at {now.hour % 12 or 12}:{now:%M} {'a.m.' if now.hour < 12 else 'p.m.'} Eastern",
+             "pairs": pairs, "today": today}
+    (models / "models.json").write_text(json.dumps(shown, indent=1) + "\n", encoding="utf-8")
+    repo = os.environ.get("GITHUB_REPOSITORY", "paulmalmquist/space_dragon")
+    (models / "index.html").write_text(fill("models.html", list=json.dumps(shown).replace("<", "\\u003c"),
+        live=f"https://raw.githubusercontent.com/{repo}/family-site/models/", source=f"https://github.com/{repo}/tree/asset-workshop"), encoding="utf-8")
+    (site / "index.html").write_text(fill("home.html", cover=f"{pairs[0]['name']}-new.jpg" if pairs else "../little-lights.jpg"), encoding="utf-8")
 
     for name, pinned in json.loads((HERE / "toys.json").read_text(encoding="utf-8")).items():
         if name != "about":

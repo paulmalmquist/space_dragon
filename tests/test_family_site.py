@@ -36,13 +36,14 @@ class FamilySite(unittest.TestCase):
             self.assertRegex(toy["commit"], r"^[0-9a-f]{40}$")
             self.assertRegex(toy["sha256"], r"^[0-9a-f]{64}$")
 
-    def test_pages_stay_out_of_search_and_load_nothing_from_other_sites(self):
+    def test_pages_stay_out_of_search_and_only_the_models_page_asks_github(self):
         self.assertIn("X-Robots-Tag: noindex", build.HEADERS)
         for page in sorted((SITE / "pages").glob("*.html")):
             text = page.read_text(encoding="utf-8")
             self.assertIn('content="noindex,nofollow"', text, page.name)
             self.assertEqual(re.findall(r'(?:src|srcset|action)="(?:https?:)?//', text), [], page.name)
-            self.assertNotRegex(text, r"@import|url\(\s*['\"]?https?:|fetch\(|sendBeacon|<iframe", page.name)
+            self.assertNotRegex(text, r"@import|url\(\s*['\"]?https?:|sendBeacon|<iframe|innerHTML", page.name)
+            self.assertEqual(re.findall(r"fetch\(([^,)]*)", text), ["LIVE+'models.json'"] if page.name == "models.html" else [], page.name)
 
 
 if __name__ == "__main__":
