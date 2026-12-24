@@ -1,6 +1,6 @@
 # Prompts for Astra 6.3
 
-**Tracking:** SD-150 · [the plan behind them](../STORY_AND_LEVEL_TESTS.md) · December 24, 2026
+**Tracking:** SD-150 to SD-152 · [the plan behind them](../STORY_AND_LEVEL_TESTS.md) · December 24, 2026
 
 **To send one:** start a new Codex thread on this repo and paste its line. Pasting the whole file works too.
 
@@ -13,11 +13,12 @@
 | 5 | `Read docs/plans/astra/5-story-memory.md on main and do it.` | Cloud | Now |
 | 6 | `Read docs/plans/astra/6-toy-box-two.md on main and do it.` | Cloud | After the family plays toy box one |
 | 7 | `Read docs/plans/astra/7-night-watch.md on main and do it.` | The Lenovo, **Local** | After Paul plays the scenes from prompt 1 and says go |
-| 8 | `Read docs/plans/astra/8-asset-night-shift.md on main and do it.` | Part one in the cloud; part two on the Lenovo, **Local** | Part one now; part two once prompt 1 has the game running |
+| 8 | `Read docs/plans/astra/8-asset-night-shift.md on main and do it.` | Cloud | Part one is done. Part two after prompt 9 |
+| 9 | `Read docs/plans/astra/9-unity-in-the-cloud.md on main and do it.` | Cloud | After [Paul's Unity setup](9-unity-in-the-cloud.md#pauls-setup-once) |
 
-Prompts 1 to 5 and part one of 8 can run at the same time. They work in different folders and on different branches.
+Prompts 1 to 5 can run at the same time. They work in different folders and on different branches.
 
-**Local matters for 1, 7 and part two of 8.** The last Unity run started on a cloud machine with no Unity on it, so nothing could be opened.
+**Local matters for 1 and 7.** The last Unity run started on a cloud machine with no Unity on it, so nothing could be opened.
 
 ## Rules every prompt shares
 

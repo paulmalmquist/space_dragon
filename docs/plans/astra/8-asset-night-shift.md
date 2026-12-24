@@ -1,6 +1,6 @@
 # 8. The asset night shift
 
-**Part one runs in the cloud, now. Part two runs on the Lenovo, in the Codex app with Local selected, once [prompt 1](1-get-it-playable.md) has the game running.** Do the part that fits the machine you're on. Branch: `art/night-shift`. The [shared rules](README.md#rules-every-prompt-shares) apply, with one exception, in part two.
+**Part one is done.** Astra pushed it to `art/night-shift` on December 24. **Part two no longer needs the Lenovo** ([SD-152](../../decisions/2026-12-24-cloud-not-laptop.md)): [prompt 9](9-unity-in-the-cloud.md) puts the models in the game first, and part two below follows it, in the cloud. Where this page says Lenovo or Windows player, read the web version of the game, except for real speed. Branch: `art/night-shift`. The [shared rules](README.md#rules-every-prompt-shares) apply, with one exception, in part two.
 
 ## The goal
 
@@ -22,8 +22,8 @@ The game's 3D assets get more realistic every night without Paul. The workflow f
 
 ## Part two: put it to work
 
-- Connect the slots, take the first set of pictures, and set each scene's limits from what the Lenovo really does.
-- Run one full night while you watch. Then make it a scheduled task that uses its own worktree. Give Paul one short list of the exact commands it needs to run without asking, and nothing broader. It skips the night if the laptop is on battery, somebody is using it, or Unity is already open.
+- Use the slots, pictures and minute budget from [prompt 9](9-unity-in-the-cloud.md). Set each scene's limits from what the Lenovo really does, the first time somebody opens the web version there.
+- Run one full night in the cloud while you watch. Then it runs every night, started by whoever [Paul picks](../../decisions/2026-12-24-cloud-not-laptop.md#open). It skips the night if Unity's free minutes are nearly used up or another run is still going.
 - **The exception to the shared rules:** changes that contain only new asset files, the slot list and the log, and that pass every check, merge themselves into `integrate/story-to-build`. Anything else waits for Paul. Nothing goes to `main`.
 - Keep one before-and-after sheet up to date at `docs/reports/night-shift/latest.jpg`, readable on a phone, with a plain line under each pair.
 

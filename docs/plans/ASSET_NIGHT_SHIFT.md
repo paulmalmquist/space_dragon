@@ -1,8 +1,8 @@
 # The asset night shift
 
 **For:** Paul, then Astra. **Written:** December 24, 2026, against `main@3930351` and `integrate/story-to-build@d51f877`.
-**Tracking:** SD-151 ([inbox](../../ideas/INBOX.md#december-24-2026--better-3d-assets-without-paul-sd-151), [decision](../decisions/2026-12-24-assets-without-review.md)).
-**Status:** Paul's request is CONFIRMED. The design is PROPOSED. Nothing is built yet except [one trial](../reports/2026-12-24-sofa-trial/README.md).
+**Tracking:** SD-151 ([inbox](../../ideas/INBOX.md#december-24-2026--better-3d-assets-without-paul-sd-151), [decision](../decisions/2026-12-24-assets-without-review.md)) and SD-152 ([it runs in the cloud](../decisions/2026-12-24-cloud-not-laptop.md)).
+**Status:** Paul's request is CONFIRMED. The design is PROPOSED. Astra has built the cloud half and [five new models](https://github.com/paulmalmquist/space_dragon/blob/art/night-shift/docs/reports/2026-12-24-night-shift/README.md) on `art/night-shift`. GitHub's computers [rebuild and photograph them](../reports/2026-12-24-asset-workshop/README.md). None of it is in the game yet.
 
 **Owner request (verbatim, December 24, 2026):**
 
@@ -10,7 +10,7 @@
 
 ## The idea
 
-Every night, the Lenovo takes the same pictures of the game and finds the thing that looks least real. It makes a better one, puts it in, and takes the pictures again. If the new one doesn't look better, or it slows the game down, the old one goes back by itself.
+Every night, computers in the cloud take the same pictures of the game and find the thing that looks least real. They make a better one, put it in, and take the pictures again. If the new one doesn't look better, or it's too heavy, the old one goes back by itself. The laptop can be off.
 
 Paul approves nothing. There's a before-and-after sheet if he wants to look, and "undo the sofa" is enough to undo the sofa.
 
@@ -27,7 +27,7 @@ Paul approves nothing. There's a before-and-after sheet if he wants to look, and
 
 ## One night, step by step
 
-1. **Look.** Take the same fixed pictures in the Windows player, every time.
+1. **Look.** Take the same fixed pictures in the web version of the game, every time.
 2. **Pick.** A judge names what looks least real in each picture. Things that are bigger on screen and seen more often count for more. The top one that isn't protected is tonight's job. Light and materials can be the job too, not only objects.
 3. **Brief.** Half a page: what it is, its real-world size, what it's made of, how close the camera gets, what can't change, and its limits.
 4. **Make.** Up to three candidates, by the routes below.
@@ -35,8 +35,8 @@ Paul approves nothing. There's a before-and-after sheet if he wants to look, and
 6. **Check the facts.** Right size. Within its triangle and texture limits. No holes or loose pieces. License on file. Opens in Unity. Nothing about collisions or movement changed. One failure, and it's out.
 7. **Judge the look.** See [the judge](#the-judge). A loser goes back with the reason. After three tries, that job is parked and the next one starts.
 8. **Swap it in.** See [how a new thing gets in](#how-a-new-thing-gets-into-the-game).
-9. **Prove it.** Take the pictures again, run the tests, and measure the frame time. Keep it only if the whole picture looks better, every test passes, and the game is no slower than its limit. Otherwise the old one goes back.
-10. **Write it down.** What changed, why, where it came from, its license, what it cost, and the two pictures. Only winners go in the repo. Rejected tries stay on the laptop and are cleared out weekly.
+9. **Prove it.** Take the pictures again, run the tests, and add up the scene's weight. Keep it only if the whole picture looks better, every test passes, and the scene is inside its limit. Otherwise the old one goes back. The real speed gets measured the next time somebody opens the game on the Lenovo, and anything that made it too slow goes back then.
+10. **Write it down.** What changed, why, where it came from, its license, what it cost, and the two pictures. Only winners go in the repo. Rejected tries stay with the cloud run for two weeks, and then they're gone.
 
 **It finishes one place before starting the next.** One realistic sofa in a room of flat boxes looks worse than either. The opening living room comes first.
 
@@ -87,10 +87,9 @@ Today every scene names its model files directly, or draws the furniture in code
 
 ## What it needs from Paul, once
 
-1. The game running on the Lenovo ([prompt 1](astra/1-get-it-playable.md)). Without that, there's nothing to take pictures of.
-2. The laptop left on at night, plugged in, with the Codex app open.
-3. Permission for this one scheduled task to use the network and run Unity and Blender without asking. OpenAI's page calls full access an elevated risk, so allow only the commands the night shift lists.
-4. If he ever wants AI-made creatures: a small prepaid budget.
+1. [Ten minutes to set up Unity's build service](astra/9-unity-in-the-cloud.md#pauls-setup-once). The new models can't get into the game without it.
+2. A decision about [who works nights](../decisions/2026-12-24-cloud-not-laptop.md#open).
+3. If he ever wants AI-made creatures: a small prepaid budget.
 
 ## Limits to start with
 
@@ -106,9 +105,9 @@ These are starting points. The first measurements on the Lenovo replace them.
 
 ## Order of work
 
-1. **Now, in the cloud:** the slot list, the finishing script, the fact checks, the judge and its exam, and the first room's candidates. All of it switched off.
-2. **On the Lenovo, once [prompt 1](astra/1-get-it-playable.md) has the game running:** connect the slots, take the first set of pictures, and run one night with Astra watching.
-3. **Then every night,** as a scheduled task in the Codex app. If the laptop is off, that night is skipped and nothing breaks.
+1. **Done, December 24:** the slot list, the finishing script, the fact checks, the judge and its exam, and the first five models, all switched off. The [asset workshop](../../tools/asset-workshop/README.md) rebuilds and photographs them on GitHub.
+2. **Next, once Paul has set up Unity's build service:** [prompt 9](astra/9-unity-in-the-cloud.md) builds the web version in the cloud, connects the slots and takes the first pictures of the real game.
+3. **Then every night,** in the cloud. If a night is skipped, nothing breaks.
 
 **Likely first jobs,** though the pictures decide: the opening room's sofa, TV and console, desk and computer, then shelves and books. After that, the traffic cars, the family minivan, the enemy drone, and the poles, mailboxes and bins along the street. The rescue pod gets new surfaces only. Its shape and moving parts stay.
 
@@ -129,5 +128,5 @@ These are starting points. The first measurements on the Lenovo replace them.
 - [The trial](../reports/2026-12-24-sofa-trial/README.md), and the game's own files at the commits above.
 - Poly Haven's [license](https://polyhaven.com/license) and [API terms](https://github.com/Poly-Haven/Public-API/blob/master/ToS.md).
 - TRELLIS.2's [requirements and license](https://github.com/microsoft/TRELLIS.2).
-- Codex [scheduled tasks](https://learn.chatgpt.com/docs/automations?surface=codex).
+- Codex [scheduled tasks](https://learn.chatgpt.com/docs/automations?surface=codex). Where each part runs, and why, is in [the cloud decision](../decisions/2026-12-24-cloud-not-laptop.md).
 - Linked where they're used: the generator test, the prices and the study of AI judges.

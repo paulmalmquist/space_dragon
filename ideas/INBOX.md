@@ -121,6 +121,18 @@ Receipt: **SD-100** · CONFIRMED musical direction. The [decision](../docs/decis
 
 ## Captured and connected
 
+### December 24, 2026 — The cloud instead of the laptop (SD-152)
+
+Source: owner, Space Dragon chat, 4:57 p.m., two messages.
+
+> Can we get something working through railway
+>
+> Or another cloud computing service so we don’t need desktop plugged in
+
+**SD-152 · CONFIRMED direction; the arrangement PROPOSED · in-progress.** [The decision](../docs/decisions/2026-12-24-cloud-not-laptop.md) says where each part of the [night shift](../docs/plans/ASSET_NIGHT_SHIFT.md) runs now. GitHub's computers do the building and photographing, free, and that [works](../docs/reports/2026-12-24-asset-workshop/README.md): Astra's five new models were rebuilt there with no laptop on. Railway has no graphics cards and would cost money for the same work, so it's kept in mind for a play link instead.
+
+Getting the models into the game needs Unity, and the free license only stretches to Unity's own build service. Next: Paul's [ten-minute setup](../docs/plans/astra/9-unity-in-the-cloud.md#pauls-setup-once), then [prompt 9](../docs/plans/astra/9-unity-in-the-cloud.md). Also open: who works nights.
+
 ### December 24, 2026 — Better 3D assets without Paul (SD-151)
 
 Source: owner, Space Dragon chat, 4:16 p.m.
@@ -129,7 +141,7 @@ Source: owner, Space Dragon chat, 4:16 p.m.
 
 **SD-151 · CONFIRMED goal and delegation; the workflow PROPOSED · planned.** [The decision](../docs/decisions/2026-12-24-assets-without-review.md) records what Paul handed over and what stays his. [The asset night shift](../docs/plans/ASSET_NIGHT_SHIFT.md) is the design: each night the Lenovo finds what looks least real, makes a better one, puts it in, and takes it back out if it isn't better. [Prompt 8](../docs/plans/astra/8-asset-night-shift.md) builds it.
 
-One object went through a [trial](../docs/reports/2026-12-24-sofa-trial/README.md): the opening's sofa, rebuilt by script for free, light enough for the Lenovo. It isn't in the game. Next: Astra starts part one in the cloud.
+One object went through a [trial](../docs/reports/2026-12-24-sofa-trial/README.md): the opening's sofa, rebuilt by script for free, light enough for the Lenovo. It isn't in the game. Astra then built part one in the cloud: five new models, checked and judged, on `art/night-shift`. Next: SD-152, above.
 
 ### December 24, 2026 — Better story, tests and levels (SD-150)
 
