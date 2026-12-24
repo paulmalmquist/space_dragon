@@ -8,6 +8,8 @@
 
 **December 21, 2026 · SD-148.** The owner requested private recordings from all eight Unity scenes. For H01–H07 and N06 the next evidence is the live house route, boarding, steering and recovery. See the [capture guide](tools/phase0/capture.md). No footage received and no change to asset approvals.
 
+**December 24, 2026 · [SD-151](docs/decisions/2026-12-24-assets-without-review.md).** Paul handed over the look review for anything not on the protected list. [The asset night shift](docs/plans/ASSET_NIGHT_SHIFT.md) decides those, and their **Look** entry says "night shift" with a link to the pictures. Layout, the family, the dragon and anything he's already chosen stay with him.
+
 ## First review to prepare
 
 Show Paul the **same three views** as a reference frame, a rough model and a third-person game view. Use plain shapes first so moving a wall is cheap. Where the footage misses an angle, show the nearest view and mark what we guessed.

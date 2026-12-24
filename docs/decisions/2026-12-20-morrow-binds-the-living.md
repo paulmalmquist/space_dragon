@@ -26,7 +26,7 @@ Then, 10:48 a.m. (SD-147):
 | **One living thing is left in each:** a whisker, a freckle or a hum. Lyla's tilted visor can see the sleeper inside. Asking a stand-in something personal reaches them. | PROPOSED |
 | **Every win is a rescue.** When a bound machine powers down (beaten, given nothing to do, ignored or Unplugged), its gold cracks and falls away, and whoever was inside comes out blinking, as if from a nap. Small, newly bound creatures come free at once. Long-bound ones, such as the merchants, wake with Maria's *Evigila* or when the world's element is freed. | PROPOSED |
 | **The Fitted and the acolytes aren't bound.** They chose their gold and wear it, as before: the Whisper, the Mask. Morrow chose it for himself, part by part. The bound are everyone and everything else. | PROPOSED |
-| **The Hollow is the only machine with nobody inside:** Morrow's own empty body. | PROPOSED |
+| **The Hollow is the only one of Morrow's machines with nobody inside:** his own empty body. (Earth's built robots are empty too; see the next row.) | PROPOSED |
 | **Earth's machines are built, not bound.** The neighbor's robot iguanas and mosquito drones have nobody inside, so Luna can unplug and replug them. They're already mechanical animals, which hints at whose offer she'll take. | PROPOSED |
 
 ## Who they were (PROPOSED)

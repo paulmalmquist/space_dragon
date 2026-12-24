@@ -83,6 +83,10 @@ The store was bright and smelled like oranges. A cashier in a pineapple shirt me
 
 "…Probably not," said Maria.
 
+Luna had stopped at the self-checkout. She'd always wanted to use the self-checkout. She held up a banana that wasn't theirs, and the machine said, in a bright, friendly voice, "*Let me do that for you.*"
+
+"I do it MYSELF," said Luna, and scanned the banana herself.
+
 The pod in the banana display was cracked open, and it was empty. Something had ridden down inside it with the dragon's piece, and whatever it was had climbed out and run.
 
 The scan could tell them something small and frightened was hiding in the store, but not where. Luna knew. She walked straight past every aisle to the bread, crouched down between the sourdough and the rye, and pointed into the dark gap under the bottom shelf.
@@ -246,6 +250,8 @@ Then, because it was his dad's work, they did the thing his dad's work does. The
 "—two… one… *ZERO!*"
 
 "WE GOT TO ZERO!" Luke shouted. Paul was grinning so wide his helmet barely fit.
+
+Then the ground rumbled. Out of the drainage tunnel under the stand climbed a robot alligator, plated in armor from snout to tail and three times as long as the buggy. It had to be the neighbor's. It put its head down and charged, straight at the piece. Luke's line caught it by the tail and swung it around until it slammed into a sand dune, dizzy, and for a second the plates on its back came open and something inside glowed like a coal. Luke held the plates apart. Paul walked up and gave the glow one solid *bonk* with his glove. The alligator rolled over with its legs in the air and let out a long, sad *boooop*. It wasn't hurt. It was just off.
 
 That night, the dragon's body stood complete over the house, six notes humming, and stopped one short. Its eyes stayed dark. The Core turned and pointed across the street.
 
@@ -1211,7 +1217,7 @@ The last mission is played as the grown kids, overpowered on purpose. They have 
 
 It ends the way the first answer started. Grown Luna pats her chest, the same gesture she made at three. And this time the Hollow understands, because it has just watched two parents let go. It powers down the way every machine in the game does: sparks, a slump, its lights fading.
 
-And when its gold cracks open, there's nobody inside. It's the only machine in the whole story with no one in it. Lyla checks anyway. "Empty," she says. Morrow was never in there. He'd already gone up to be a star.
+And when its gold cracks open, there's nobody inside. It's the only one of Morrow's machines with no one in it. Lyla checks anyway. "Empty," she says. Morrow was never in there. He'd already gone up to be a star.
 
 ### Two endings
 
