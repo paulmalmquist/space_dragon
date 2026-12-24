@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <InvariantGlobalization>true</InvariantGlobalization>
+    <NuGetAudit>false</NuGetAudit>
+    <Rules>../../../unity/SpaceDragon/Assets/SpaceDragon/Runtime/Dogfight</Rules>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="Program.cs" />
+    <Compile Include="../../unity/dogfight-statetest/Shim/UnityMathShim.cs" />
+    <Rule Include="FlightState;EnemyPilot;RolePilotState;DogfightTuning;EnemyRoleState;BreathState;PerfectRollState;CombatGeometry" />
+    <Compile Include="@(Rule->'$(Rules)/%(Identity).cs')" />
+  </ItemGroup>
+</Project>
