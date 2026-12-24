@@ -112,7 +112,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          pip install --quiet --disable-pip-version-check --break-system-packages pillow==13.0.0.post1
+          pip install --quiet --disable-pip-version-check --break-system-packages pillow==13.0.0
           address="https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
           git clone --quiet --depth 1 --branch asset-workshop "$address" page 2>/dev/null || { git init --quiet --initial-branch asset-workshop page; git -C page remote add origin "$address"; }
           rm -f page/*.jpg
