@@ -168,7 +168,7 @@ jobs:
         run: |
           address="https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
           for branch in asset-workshop family-site; do
-            if git ls-remote --exit-code --heads "$address" "$branch" >/dev/null; then
+            if git ls-remote --exit-code "$address" "refs/heads/$branch" >/dev/null; then
               git clone --quiet --depth 1 --branch "$branch" "$address" "old/$branch"
             else
               git init --quiet --initial-branch "$branch" "old/$branch" && git -C "old/$branch" remote add origin "$address"
