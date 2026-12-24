@@ -42,6 +42,10 @@ jobs:
           persist-credentials: false
       - name: Report the .NET SDK
         run: dotnet --version
+      - name: Keep campaign saves from every schema readable
+        run: dotnet test tools/unity/campaign/tests/CampaignTests.csproj --configuration Release --nologo
+      - name: Rehearse three fictional campaigns through Day 47
+        run: dotnet run --project tools/unity/campaign/families/ThreeFamilies.csproj --configuration Release
       - name: Walk from home and recover the garden piece in the Unity C# simulation
         run: dotnet test tools/unity/town-journey-tests/TownJourneyTests.csproj --configuration Release --nologo
       - name: Check the launch and orbit handoff state outside Unity

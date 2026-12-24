@@ -1,0 +1,7 @@
+{
+  "name": "SpaceDragon.Campaign.Core",
+  "rootNamespace": "SpaceDragon.Campaign.Core",
+  "references": [],
+  "autoReferenced": false,
+  "noEngineReferences": true
+}
