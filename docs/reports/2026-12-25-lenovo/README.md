@@ -7,3 +7,5 @@ SD-154 · [Get it playable](../../plans/astra/1-get-it-playable.md) · integrati
 Native checks use `powershell.exe -NoProfile -ExecutionPolicy Bypass -File tools/phase0/run-windows.ps1 -Scenes Dogfight`, then `node tools/phase0/next.mjs --run`. Local evidence root is `artifacts/phase-0-review`. Only summaries go to Git. FPS counts Unity updates in unrecorded runs, excluding pauses and transitions. Films are independent rehearsals. Family play and physical controllers are NOT TESTED. No human REVIEWED status or release approval.
 
 ## Windows results
+
+- **Dogfight** BUILT, receipt aba44af6313c · 371/371 Unity checks · run 20261225-224342-163-34812. Native rehearsal and timing pending.
