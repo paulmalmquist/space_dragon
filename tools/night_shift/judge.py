@@ -16,6 +16,13 @@ from exam import CASES
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 REPORT = ROOT / 'docs/reports/2026-12-24-night-shift'
+
+
+def report_for(brief):
+    """Each batch keeps its own pictures and votes."""
+    return ROOT/'docs/reports'/brief['report'] if 'report' in brief else REPORT
+
+
 BRIEFS = json.loads((HERE/'briefs.json').read_text())
 EXAM = {key: v[1] for key, v in CASES.items()}
 RUBRIC = ('Check identity first, then realism, then fit with surroundings. '

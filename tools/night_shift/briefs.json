@@ -28,5 +28,25 @@
     "brief": "Unbranded modern town SUV with dark glass, painted steel, alloy wheels and roof rails. No plate markings. Preserve the traffic footprint, paint and brake channels.",
     "source": "src/game/drive/traffic-visuals.ts / traffic SUV", "anchor": [0,0,0], "forward": "+Z",
     "camera": "close pass in traffic", "scan": null
+  },
+  "dogfight.fighter": {
+    "id": "fighter", "size": [3.31748, 2.72, 0.875], "close": true, "merge": true, "report": "2026-12-24-night-shift-two",
+    "brief": "One of Morrow's little gold fighters, seen in space: a small, friendly-looking gold machine shaped like a swift. Swept wings, a short forked tail, round amber eyes, two amber engines. It should read as a mechanical bird. No lettering.",
+    "source": "Dogfight/Imported/drone.glb", "anchor": [0,-0.43,0.03], "forward": "-Z",
+    "camera": "chased and passed at close range, drawn three times this size", "scan": null
+  },
+  "traffic.sedan": {
+    "id": "sedan", "size": [2.26,4.786,1.533], "close": true, "merge": true, "report": "2026-12-24-night-shift-two",
+    "brief": "Unbranded modern town sedan with dark glass, dark red paint, alloy wheels and slim lamps. No badges, lettering or plate markings. Preserve the traffic footprint, paint and brake channels.",
+    "source": "src/game/drive/traffic-visuals.ts / traffic sedan", "anchor": [0,0,0.009], "forward": "+Z",
+    "mounts": [{"what": "the spoiler from TownDriveFleetRacks.cs", "x": 0.47, "z": [-2.08], "y": [0.882,0.985]}],
+    "camera": "close pass in traffic", "scan": null
+  },
+  "traffic.van": {
+    "id": "van", "size": [2.36,5.036,2.0597], "close": true, "merge": true, "report": "2026-12-24-night-shift-two",
+    "brief": "Unbranded modern people carrier with tall dark windows, blue-grey paint, alloy wheels and roof rails. No badges, lettering or plate markings. Preserve the traffic footprint, paint and brake channels.",
+    "source": "src/game/drive/traffic-visuals.ts / traffic van", "anchor": [0,0,0.009], "forward": "+Z",
+    "mounts": [{"what": "the roof rack from TownDriveFleetRacks.cs", "x": 0.755, "z": [0.26,-1.36], "y": [1.986,2.112]}],
+    "camera": "close pass in traffic", "scan": null
   }
 }

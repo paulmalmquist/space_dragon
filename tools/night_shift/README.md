@@ -1,6 +1,6 @@
 # Asset night shift · cloud dry run
 
-The [receipt](../../docs/reports/2026-12-24-night-shift/README.md) has pictures, votes and measured counts. The [decision](../../docs/decisions/2026-12-24-assets-without-review.md) limits the entire workflow. No command here enables a scene, starts Unity, requests a new account, downloads a model, runs a generator, publishes or schedules anything.
+The receipts for the [first](../../docs/reports/2026-12-24-night-shift/README.md) and [second](../../docs/reports/2026-12-24-night-shift-two/README.md) batches have pictures, votes and measured counts. The [decision](../../docs/decisions/2026-12-24-assets-without-review.md) limits the entire workflow. No command here enables a scene, starts Unity, requests a new account, downloads a model, runs a generator, publishes or schedules anything.
 
 ## Run one brief
 
@@ -26,13 +26,23 @@ The cloud dry run accepts only a disabled manifest with all active versions zero
 
 ## Inputs and finishing
 
-The allowlist comprises H02 desk and bookcase, H03 seating and television, and one stock traffic SUV. Protected targets fail before Blender starts. Do not add the family, real faces, dragon, layout, instructional or readable content, approved designs or gameplay mechanisms. The five masters use original [procedural geometry](../../assets/source/night-shift/v1/) and existing CC0 scans where indicated on their cards. The television and monitor never carry live content. Unity retains the signal display, button, lights, colliders, navigation, rig and game state.
+The allowlist comprises H02 desk and bookcase, H03 seating and television, three stock traffic cars, and the Dogfight's enemy fighter. Protected targets fail before Blender starts. Do not add the family, real faces, dragon, layout, instructional or readable content, approved designs or gameplay mechanisms. The masters use original [procedural geometry](../../assets/source/night-shift/v1/) and existing CC0 scans where indicated on their cards. The television and monitor never carry live content. Unity retains the signal display, button, lights, colliders, navigation, rig and game state.
 
 `--make find --scan <local-directory>` accepts a locally available static Poly Haven glTF in the [trial fetcher](../../docs/reports/2026-12-24-sofa-trial/fetch.py) format. Stage only verified free, nonprotected material. This reads the attribution, page, license, byte counts and SHA-256 of the source and each dependency. It does not authenticate an author's claim of ownership. Unsupported formats, external URIs and bad hashes fail closed. No network fallback. `--make generate` is a disabled socket with no provider or credential path.
 
 The finisher works in metres and checks the incoming shape before allowing small normalization corrections. It grounds the center, bakes transforms, transfers fine cloth detail to texture maps, preserves discrete parts while simplifying, then opens all levels again in Blender. The separate reader checks packed arrays, actual triangles, winding, welded boundaries, loose vertices, support groups, dimensions, pivots, texture decoding, bindings, tier limits and material channels. The support check uses overlapping shell bounds with a 5 mm tolerance, including an exception for the wall-mounted TV. It cannot prove surface contact or absence of interpenetration. Only static triangle meshes are eligible.
 
+## Adding a model
+
+1. Add a brief to [briefs.json](briefs.json), with today's exact size. `report` names the batch's folder under `docs/reports`. `merge` joins the finished parts by material, so 172 parts reach the game as ten. `mounts` lists the spots where the game attaches something, such as a roof rack, and how high the model has to be there.
+2. Add the slot to `ALLOWED` and `MASTERS` in [facts.py](facts.py), to [slots.json](../../assets/game/night-shift/slots.json), and to the size table in `NightShiftSlots.cs`.
+3. Write the builder in [the sources](../../assets/source/night-shift/v1/). [forge.py](../../assets/source/night-shift/v1/forge.py) unrolls closed parts, packs one sheet, and works out wear, dirt and fine relief on it. [fighter.py](../../assets/source/night-shift/v1/fighter.py) and [cars.py](../../assets/source/night-shift/v1/cars.py) show how. Rebuild today's version there too, and measure it against the game's file.
+4. Give it a set and a camera in [studio.py](studio.py).
+5. Run `shift.py job <slot> --make build`. It stops at HOLD, because nobody has voted. Copy the model and its four pictures into place. Look at all three distances, and from behind too, because the judges only see the front. Then hold the vote.
+
 ## Blind readers
+
+[ballots.py](ballots.py) holds a vote between two agent sessions that see only unlabeled pictures. It adds one pair that ought to lose: the right brief beside the wrong car. If a model changes after the vote, `ballots.py again` asks the same sessions afresh, and `close` refuses to count until they've answered.
 
 `python tools/night_shift/exam.py artifacts/night-shift/exam` builds four reconstructions of dated choices and six controls. Keep answer keys and maker metadata outside reader context. The recorded run used two fresh, independent agent sessions, each seeing only anonymous briefs and pictures from [judge.py](judge.py). No human looked at these as a playtest. The saved ballots are normalized to a = original and b = candidate for objects, and a or b = the file stem for exam items. The first side map explains the left and right references in the reasons. The second round reverses the pictures and shuffles pair order. Both orders must be right for a point. Each reader needs 9/10 before seeing any job. An identity mismatch wins over better realism. A flip on any criterion discards that vote. A tie on realism or context retains the old model.
 

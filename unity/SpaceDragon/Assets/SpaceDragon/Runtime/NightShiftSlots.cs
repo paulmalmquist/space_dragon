@@ -18,7 +18,10 @@ namespace SpaceDragon.FirstContact
             ["home.tv"] = new Vector3(1.837f, 2.0495f, .312f),
             ["home.desk"] = new Vector3(2.6f, 1.72f, 1.10f),
             ["home.shelves"] = new Vector3(1.424f, 2.375f, .2785f),
-            ["traffic.suv"] = new Vector3(2.340f, 1.862f, 4.736f)
+            ["traffic.suv"] = new Vector3(2.340f, 1.862f, 4.736f),
+            ["dogfight.fighter"] = new Vector3(3.31748f, .875f, 2.72f),
+            ["traffic.sedan"] = new Vector3(2.260f, 1.533f, 4.786f),
+            ["traffic.van"] = new Vector3(2.360f, 2.0597f, 5.036f)
         };
 
         [Serializable] private sealed class Manifest

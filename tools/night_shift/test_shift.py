@@ -7,8 +7,8 @@ import unittest
 
 import numpy as np
 
-from facts import GAME, check, brief_for, array
-from judge import REPORT, decide, qualify, write
+from facts import GAME, check, brief_for, array, inspect
+from judge import REPORT, decide, qualify, report_for, write
 from shift import MODEL, SLOTS, read, effective, rollback, performance, build, scan_input, verdict
 
 
@@ -242,6 +242,74 @@ class Rejection(unittest.TestCase):
             passed,reason = decide(votes,MODEL,self.slot,votes['pairs'][self.slot])
             self.assertFalse(passed)
             self.assertIn('order flip' if choice=='a' else 'realism', reason)
+
+
+
+class SecondBatch(unittest.TestCase):
+    """The gold fighter, the sedan and the van. Different readers, so a different exam and their own votes."""
+    slots = ('dogfight.fighter', 'traffic.sedan', 'traffic.van')
+
+    def setUp(self):
+        self.report = report_for(brief_for(self.slots[0]))
+        self.votes = read(self.report/'votes.json')
+
+    def judged(self, slot, votes):
+        name = brief_for(slot)['id']
+        return verdict(slot, GAME/'v1'/name, self.report/'views'/name, votes, votes['model'])
+
+    def test_each_one_won_its_own_vote(self):
+        for slot in self.slots:
+            found = self.judged(slot, self.votes)
+            self.assertEqual('CANDIDATE', found['result'], found['reason'])
+
+    def test_the_wrong_car_was_turned_down(self):
+        won, why = decide(self.votes, self.votes['model'], 'decoy', self.votes['pairs']['decoy'])
+        self.assertFalse(won)
+        self.assertIn('outside brief', why)
+
+    def test_votes_never_carry_over(self):
+        with self.assertRaisesRegex(ValueError, 'new asset'):
+            self.judged('traffic.sedan', read(REPORT/'votes.json'))
+
+    def test_glass_stays_flat_in_the_lighter_copies(self):
+        # Simplifying once blurred the hard edges, and every far-away window reflected like crumpled foil.
+        for name in ('sedan', 'van'):
+            for level in (0, 1, 2):
+                path = GAME/'v1'/name/f'lod{level}.gltf'
+                doc, blob = read(path), path.with_suffix('.bin').read_bytes()
+                for part in (p for m in doc['meshes'] for p in m['primitives']
+                             if doc['materials'][p['material']]['name'] == 'drive.traffic.glass'):
+                    points, normals = (array(doc, blob, part['attributes'][k], 'VEC3') for k in ('POSITION', 'NORMAL'))
+                    faces = array(doc, blob, part['indices'], 'SCALAR').reshape(-1, 3)
+                    a, b, c = points[faces].astype(float).transpose(1, 0, 2)
+                    across = np.cross(b-a, c-a)
+                    area = np.linalg.norm(across, axis=1)
+                    lean = np.einsum('ij,ikj->ik', across/area[:, None], normals[faces]).min(axis=1)
+                    self.assertGreater(area[lean > .8].sum()/area.sum(), .97, f'{name} level {level}')
+
+    def test_racks_and_spoilers_land_on_the_cars(self):
+        # The first van's rails were in the wrong place, and the game's ladders would have hung in the air.
+        for slot in ('traffic.sedan', 'traffic.van'):
+            brief = brief_for(slot)
+            path = GAME/'v1'/brief['id']/'lod0.gltf'
+            inspect(path, brief)
+            for wrong in (dict(brief['mounts'][0], x=.93), dict(brief['mounts'][0], y=[2.5, 2.6])):
+                with self.assertRaisesRegex(ValueError, 'would not sit'):
+                    inspect(path, dict(brief, mounts=[wrong]))
+
+    def test_brake_lights_are_a_part_of_their_own(self):
+        with TemporaryDirectory() as folder:
+            car = Path(folder)/'van'
+            shutil.copytree(GAME/'v1/van', car)
+            doc = read(car/'lod0.gltf')
+            brakes = next(m for m in doc['meshes'] if m['name'] == 'drive.traffic.brake')
+            doc['meshes'].remove(brakes)
+            next(m for m in doc['meshes'] if m['name'] == 'drive.traffic.rubber')['primitives'] += brakes['primitives']
+            doc['nodes'] = [{'name': m['name'], 'mesh': i} for i, m in enumerate(doc['meshes'])]
+            doc['scenes'][0]['nodes'] = list(range(len(doc['nodes'])))
+            write(car/'lod0.gltf', doc)
+            with self.assertRaisesRegex(ValueError, 'brake lights share a part'):
+                inspect(car/'lod0.gltf', brief_for('traffic.van'))
 
 
 if __name__=='__main__':

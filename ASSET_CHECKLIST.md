@@ -31,6 +31,7 @@ Show one short clip and matched views per group. **Layout** records Paul’s jud
 | C · N01–N06 | Court, water view, gate and return home | Open | Open | Open |
 | D · N08–N09 | Home Depot exterior, parking, crossing and aisle 55 | Source in Unity | Open | Review from the van and on foot |
 | SD-151 · H02–03 furniture and stock traffic SUV | [Five paired Blender views](docs/reports/2026-12-24-night-shift/README.md#pictures) | Unchanged | [night shift](docs/reports/2026-12-24-night-shift/README.md) | Off · Unity pending |
+| SD-151 · Dogfight enemy fighter, traffic sedan and van | [Three paired Blender views](docs/reports/2026-12-24-night-shift-two/README.md#pictures) | Same sizes | [night shift](docs/reports/2026-12-24-night-shift-two/README.md) · fighter design PROPOSED | Off · Unity pending |
 
 ### Group A checklist
 
@@ -94,6 +95,7 @@ Append a row for each review. Cite a dated [inbox note](ideas/INBOX.md) or revie
 
 | Date and IDs | Revision and evidence | Paul’s decision | Game result and next action |
 | --- | --- | --- | --- |
+| 2026-12-24 · Dogfight enemy, traffic sedan, traffic van | [Three candidates](docs/reports/2026-12-24-night-shift-two/README.md) | [Delegated look review](docs/decisions/2026-12-24-assets-without-review.md) | All slots at zero. Measure many cars at once on the Lenovo, and watch the fighter in a real chase. |
 | 2026-12-24 · H02, H03, traffic SUV | [Five static candidates](docs/reports/2026-12-24-night-shift/README.md) | [Delegated look review](docs/decisions/2026-12-24-assets-without-review.md) | All slots at zero. Verify motion, interaction and scene limits on the Lenovo. |
 | 2026-12-19 · N06 | [SD-113 open driver door and center stack](docs/world/REFERENCE_LOG.md#nr-11--minivan-cockpit) | References supplied. Visual approval open. | Compare boarding, roll to a stop and reboarding in the same player. |
 | 2026-12-19 · H09, N01–06, N08–09 | [SD-112 street, vegetation, materials, sunlight, vehicles and parking](docs/reports/2026-12-19-native-immersion.md) | Awaiting player capture | Check front step, median, pond edge, van and store approach against existing references in motion. Flag visible repetition or clipping by timestamp. |

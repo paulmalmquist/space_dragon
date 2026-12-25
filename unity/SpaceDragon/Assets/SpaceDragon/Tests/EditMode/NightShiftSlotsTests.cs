@@ -8,7 +8,8 @@ namespace SpaceDragon.FirstContact.Tests
         private const string On = @"{""enabled"":true,""slots"":[
             {""name"":""home.sofa"",""version"":1},
             {""name"":""home.tv""},{""name"":""home.desk""},
-            {""name"":""home.shelves""},{""name"":""traffic.suv""}]}";
+            {""name"":""home.shelves""},{""name"":""traffic.suv""},{""name"":""dogfight.fighter""},
+            {""name"":""traffic.sedan""},{""name"":""traffic.van""}]}";
 
         [TestCase("off", false)]
         [TestCase("zero", false)]

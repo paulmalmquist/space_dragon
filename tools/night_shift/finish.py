@@ -38,6 +38,12 @@ def author(key, old, work):
     elif key == 'traffic':
         import traffic
         traffic.build(old)
+    elif key == 'fighter':
+        import fighter
+        fighter.build(old, work)
+    elif key in ('sedan', 'van'):
+        import cars
+        cars.build(key, old, work)
     else:
         import furniture
         furniture.build(key, old)
@@ -117,7 +123,19 @@ def solid(mesh):
     return ok
 
 
-def simplify(parts, ratio):
+def crisp(mesh, angle=.62):
+    """Simplifying forgets which edges were hard. Mark them again, or flat glass reflects like crumpled foil."""
+    bm = bmesh.new()
+    bm.from_mesh(mesh)
+    for f in bm.faces:
+        f.smooth = True
+    for e in bm.edges:
+        e.smooth = e.calc_face_angle(0) < angle
+    bm.to_mesh(mesh)
+    bm.free()
+
+
+def simplify(parts, ratio, careful=False):
     # Reduce each solid independently so that a cap, a foot or a key
     # cannot disappear inside a larger component. Fall back per solid.
     scene = bpy.context.scene
@@ -129,7 +147,9 @@ def simplify(parts, ratio):
         tris = len(obj.data.loop_triangles)
         if tris > 16 and not obj.name.startswith(('Tail fitment', 'Rear marker')):
             mod = copy.modifiers.new('Distance', 'DECIMATE')
-            mod.ratio = max(ratio, 12 / tris)
+            # Big skins carry the reflections, so they keep more of their shape.
+            keep = ratio ** .6 if careful and tris > 1000 else ratio
+            mod.ratio = max(keep, (20 if careful else 12) / tris)
             mod.use_collapse_triangulate = True
     graph = bpy.context.evaluated_depsgraph_get()
     reduced = [bpy.data.meshes.new_from_object(o.evaluated_get(graph)) for o in copies]
@@ -137,9 +157,37 @@ def simplify(parts, ratio):
         copy.modifiers.clear()
         if solid(mesh):
             copy.data = mesh
+            if careful:
+                crisp(mesh)
         else:
             copy.data = obj.data.copy()
     return copies
+
+
+def gather(parts):
+    """One object per material, so the game draws a model in a few goes and not a few hundred.
+
+    Separate objects matter too: the game switches brake lights by hiding the part that wears only that material.
+    """
+    worn = {o.name: o.material_slots[o.data.polygons[0].material_index].material.name for o in parts}
+    joined = []
+    for material in sorted(set(worn.values())):
+        same = []
+        for o in parts:
+            if worn[o.name] == material:
+                same.append(o.copy())
+                same[-1].data = o.data.copy()
+                bpy.context.scene.collection.objects.link(same[-1])
+        bpy.ops.object.select_all(action='DESELECT')
+        for o in same:
+            o.select_set(True)
+        bpy.context.view_layer.objects.active = same[0]
+        if len(same) > 1:
+            bpy.ops.object.join()
+        bpy.ops.object.material_slot_remove_unused()
+        same[0].name = same[0].data.name = material
+        joined.append(same[0])
+    return joined
 
 
 def export(parts, path):
@@ -214,13 +262,15 @@ def finish(brief, out, work, scan=None):
     if bad:
         raise ValueError('open, loose or inverted: ' + str(bad))
     for i, ratio in enumerate((1, .48, .19)):
-        level = simplify(parts, ratio) if i else parts
+        level = simplify(parts, ratio, brief.get('merge')) if i else parts
         if i:
             align(level, brief['size'], .08)
-        export(level, out / f'lod{i}.gltf')
-        if i:
-            for o in level:
-                bpy.data.objects.remove(o, do_unlink=True)
+        together = gather(level) if brief.get('merge') else level
+        export(together, out / f'lod{i}.gltf')
+        for o in (together if together is not level else [])+(level if i else []):
+            bpy.data.objects.remove(o, do_unlink=True)
+        for unused in [m for m in bpy.data.meshes if m.users == 0] if brief.get('merge') else []:
+            bpy.data.meshes.remove(unused)
     for i in (2, 1, 0):
         readback(out / f'lod{i}.gltf')
         print('REOPENED', key, i, sum(len(o.data.loop_triangles) for o in meshes()))

@@ -11,7 +11,9 @@ from judge import BRIEFS, ROOT, digest, stamp, write
 GAME = ROOT/'assets/game/night-shift'
 SOURCE = ROOT/'assets/source/night-shift/v1'
 MATERIALS = ROOT/'public/assets/drive/materials'
-ALLOWED = frozenset(('home.sofa','home.tv','home.desk','home.shelves','traffic.suv'))
+ALLOWED = frozenset(('home.sofa','home.tv','home.desk','home.shelves','traffic.suv',
+                     'dogfight.fighter','traffic.sedan','traffic.van'))
+MASTERS = {'sofa':'sofa', 'traffic':'traffic', 'fighter':'fighter', 'sedan':'cars', 'van':'cars'}     # the rest are furniture
 
 
 def require(condition, reason):
@@ -106,6 +108,29 @@ def connected(boxes, wall_tv):
     require(reached.all(), 'loose component at ' + str(lo[~reached][:2]))
 
 
+def top(skin, x, z):
+    """Height of the highest surface at this spot, or None."""
+    a, b, c = skin.astype(float).transpose(1,0,2)
+    area = (b[:,2]-c[:,2])*(a[:,0]-c[:,0])+(c[:,0]-b[:,0])*(a[:,2]-c[:,2])
+    flat = np.abs(area) > 1.e-12
+    a, b, c, area = a[flat], b[flat], c[flat], area[flat]
+    u = ((b[:,2]-c[:,2])*(x-c[:,0])+(c[:,0]-b[:,0])*(z-c[:,2]))/area
+    v = ((c[:,2]-a[:,2])*(x-c[:,0])+(a[:,0]-c[:,0])*(z-c[:,2]))/area
+    under = (u>=0)&(v>=0)&(u+v<=1)
+    return float((u*a[:,1]+v*b[:,1]+(1-u-v)*c[:,1])[under].max()) if under.any() else None
+
+
+def fits(skin, mounts):
+    # The game adds racks and spoilers at fixed spots. The model has to reach them without swallowing them.
+    for mount in mounts:
+        low, high = mount['y']
+        for x in (mount['x'], -mount['x']):
+            for z in mount['z']:
+                height = top(skin, x, z)
+                require(height is not None and low <= height <= high,
+                        f"{mount['what']} would not sit on the model: {height and round(height,3)}, wanted {low} to {high}")
+
+
 def inspect(path, brief):
     budget, pixels = limits(brief)
     try:
@@ -129,10 +154,12 @@ def inspect(path, brief):
     require(len(textures) <= 4 and len(blob) <= 8*1024*1024, 'memory budget')
     for tex in doc.get('textures',[]):
         require(0 <= tex['source'] < len(textures), 'missing texture')
-    if brief['id']=='traffic':
-        names = {m['name'] for m in doc['materials']}
+    names = {m['name'] for m in doc['materials']}
+    if brief['id']=='fighter':
+        require('Amber reactor' in names, 'engine glow channel')
+    if brief['id'] in ('traffic','sedan','van'):
         require(all('drive.traffic.'+part in names for part in ('paint','brake','alloy')), 'traffic channels')
-    boxes, total = [], 0
+    boxes, total, skin = [], 0, []
     for mesh in doc['meshes']:
         points, faces, offset = [], [], 0
         for p in mesh['primitives']:
@@ -157,6 +184,7 @@ def inspect(path, brief):
             require(total <= budget, 'triangle limit')
             require(indices.max()<len(verts) and len(np.unique(indices))==len(verts), 'loose or invalid vertex')
             points.append(verts)
+            skin.append(verts[indices])
             faces.append(indices.astype(np.int64)+offset)
             offset += len(verts)
         boxes.extend(shells(np.concatenate(points), np.concatenate(faces)))
@@ -165,6 +193,10 @@ def inspect(path, brief):
     require(np.allclose((high-low)[[0,2,1]], brief['size'],atol=.001), 'wrong size')
     require(max(abs(low[1]),abs(low[0]+high[0]),abs(low[2]+high[2])) <= .001, 'wrong pivot')
     connected(boxes, brief['id']=='tv')
+    if brief['id'] in ('traffic','sedan','van'):
+        lights = [m for m in doc['meshes'] if any(doc['materials'][p['material']]['name']=='drive.traffic.brake' for p in m['primitives'])]
+        require(all(len(m['primitives'])==1 for m in lights), 'brake lights share a part, so the game cannot switch them')
+    fits(np.concatenate(skin), brief.get('mounts',[]))
     return dict(triangles=total, textures=textures, shells=len(boxes), geometryBytes=len(blob))
 
 
@@ -188,9 +220,12 @@ def inventory(folder):
 def license_card(slot, folder, scan=None):
     brief = brief_for(slot)
     name = brief['id']
-    master = SOURCE/({'sofa':'sofa','traffic':'traffic'}.get(name,'furniture')+'.py')
-    return dict(slot=slot, version=1, route='find' if scan else 'build', costUSD=0,
-                author=scan['authors'] if scan else 'Space Dragon project, Codex procedural source',
+    master = SOURCE/(MASTERS.get(name,'furniture')+'.py')
+    maker = 'Claude' if 'report' in brief else 'Codex'
+    shared = SOURCE/'forge.py'
+    helpers = {'helpers':[{'path':shared.relative_to(ROOT).as_posix(),'sha256':digest(shared)}]} if 'report' in brief and not scan else {}
+    return dict(helpers, slot=slot, version=1, route='find' if scan else 'build', costUSD=0,
+                author=scan['authors'] if scan else f'Space Dragon project, {maker} procedural source',
                 license='CC0-1.0' if scan else 'Original project work for Space Dragon. No third-party model.',
                 source=scan if scan else {'path':master.relative_to(ROOT).as_posix(),'sha256':digest(master)},
                 reference=brief['source'], materials=[] if scan else provenance(brief),

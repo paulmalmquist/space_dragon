@@ -10,12 +10,13 @@ import subprocess
 import sys
 import tempfile
 
-from judge import (HERE, ROOT, REPORT, BRIEFS, decide, digest, fingerprints,
-                   qualify, run_readers, stamp, views, write)
+from judge import (HERE, ROOT, BRIEFS, decide, digest, fingerprints,
+                   qualify, report_for, run_readers, stamp, views, write)
 from facts import ALLOWED, GAME, brief_for, check, limits, require
 
 SLOTS = GAME/'slots.json'
 MODEL = 'gpt-6.3-astra'
+JUDGES = {'2026-12-24-night-shift-two': 'claude-opus-5-6'}      # who voted on each later batch
 FRONT = ROOT/'artifacts/night-shift'
 
 
@@ -144,22 +145,24 @@ def verdict(slot, folder, pictures, record, model, scan=None):
 
 def job(args, slot):
     brief = brief_for(slot)
+    report = report_for(brief)
+    model = args.model or JUDGES.get(brief.get('report'), MODEL)
     FRONT.mkdir(parents=True,exist_ok=True)
     work = Path(tempfile.mkdtemp(prefix=brief['id']+'-',dir=FRONT))
     try:
-        folder, pictures, scan = GAME/'v1'/brief['id'], REPORT/'views'/brief['id'], None
+        folder, pictures, scan = GAME/'v1'/brief['id'], report/'views'/brief['id'], None
         if args.make:
             folder, pictures, scan = build(slot,args.make,args.scan,work)
         if args.reader:
             card = check(slot,folder,scan=scan)
             subprocess.run([sys.executable,str(HERE/'exam.py'),str(work/'exam')],check=True)
-            record = run_readers(args.reader,args.model,'space-dragon-builder',{slot:views(pictures)},
+            record = run_readers(args.reader,model,'space-dragon-builder',{slot:views(pictures)},
                                  {slot:brief['brief']},work/'readers',work/'exam')
             record['assets']={slot:stamp(card)}
             write(work/'votes.json',record)
         else:
-            record = read(REPORT/'votes.json')
-        result = verdict(slot,folder,pictures,record,args.model,scan)
+            record = read(report/'votes.json')
+        result = verdict(slot,folder,pictures,record,model,scan)
     except (OSError,ValueError,TypeError,KeyError,IndexError,subprocess.SubprocessError) as e:
         result = dict(slot=slot,result='HOLD',reason=str(e),versionInGame=0)
     write(work/'result.json',dict(result,utc=datetime.now(timezone.utc).isoformat(),brief=brief,
@@ -176,7 +179,7 @@ def main():
     run.add_argument('--make',choices=['build','find','generate'],help='rebuild into artifacts before judging')
     run.add_argument('--scan',type=Path)
     run.add_argument('--reader',type=Path,help='codex or an absolute path to a local blind-session executable')
-    run.add_argument('--model',default=os.environ.get('NIGHT_SHIFT_MODEL',MODEL))
+    run.add_argument('--model',default=os.environ.get('NIGHT_SHIFT_MODEL'),help='default: whoever voted on that batch')
     actions.add_parser('undo').add_argument('slot',choices=sorted(ALLOWED))
     actions.add_parser('off')
     args = p.parse_args()
