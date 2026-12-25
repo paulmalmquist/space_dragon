@@ -1,4 +1,8 @@
-# Sound design · First Contact, Town Drive and Arena
+# Sound design · Scenes and musical identities
+
+**05 · Ripple** · [Test record](../../docs/reports/2026-12-25-identity-audio/README.md) · [Comparison](identity.py)
+
+One seven-note phrase changes from a wooden mallet at 0 seconds to a blend at 5 seconds and a liquid synth at 10 seconds. The provisional character identity and its MIDI guide are an isolated part of MUS-01. Pass 04 still waits for the Dogfight milestone.
 
 **03 · Arena with Dad** · [Test record](../../docs/reports/2026-12-25-arena-audio/README.md) · [Comparison](arena.py)
 
@@ -22,7 +26,7 @@ On the next sound-design request, or a general build nudge when playable work is
 | 02 · ready to audition | Home to the van | [Matched open and closing cabin edits](../../docs/reports/2026-12-25-town-drive-audio/README.md) passed four offline checks. Blind listening and speaker checks remain open. |
 | 03 · ready to audition | Arena with Dad | [Four offline checks](../../docs/reports/2026-12-25-arena-audio/README.md) detected all three rhythms in stereo and mono. Listening and player checks remain open. |
 | 04 · next when eligible | Oscar in flight | Check the existing roar, beam and warnings against cruise and boost. Preserve protected layers. Keep licensed recordings on the local machine and out of standalone exports. Wait for the Dogfight milestone before changing it. |
-| 05 | Musical identities | Carry a single recognizable phrase from wood to an electronic voice as powers develop. Match levels across the three stages. Follow the [music plan](../../docs/audio/MUSIC_PLAN.md) and keep proposals separate from canon. |
+| 05 · ready to audition | Musical identities | [Five offline checks](../../docs/reports/2026-12-25-identity-audio/README.md) cover one proposed voice across three stages. [MUS-01](../../docs/audio/MUSIC_PLAN.md) still needs its separate SOS candidates, story comparison and listening evidence. |
 
 ## Reproduce the comparisons
 
@@ -35,6 +39,8 @@ python3 -m unittest discover -s tools/sound-design -p 'test_departure.py' -v
 python3 tools/sound-design/departure.py --out artifacts/sound/home-to-van-02
 python3 -m unittest discover -s tools/sound-design -p 'test_arena.py' -v
 python3 tools/sound-design/arena.py --out artifacts/sound/arena-03
+python3 -m unittest discover -s tools/sound-design -p 'test_identity.py' -v
+python3 tools/sound-design/identity.py --out artifacts/sound/identity-05
 ```
 
 - [baseline.py](baseline.py) checks the reviewed C# source digest and reveal timing before compiling the existing pure PCM renderer in isolation. If the source changes, review its enum, timing and gain rules before accepting a new digest.
