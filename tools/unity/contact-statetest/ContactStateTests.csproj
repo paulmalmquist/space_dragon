@@ -25,6 +25,8 @@
     <Compile Include="$(SpaceDragonAssets)/Tests/EditMode/ContactFrameSamplerTests.cs" />
     <Compile Include="StorageShim.cs" />
     <Compile Include="InterruptedJourneyTests.cs" />
+    <Compile Include="$(SpaceDragonAssets)/Runtime/ContactMotion.cs" />
+    <Compile Include="ContactMotionTests.cs" />
     <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.11.1" />
     <PackageReference Include="NUnit" Version="3.14.0" />
     <PackageReference Include="NUnit3TestAdapter" Version="4.6.0" />

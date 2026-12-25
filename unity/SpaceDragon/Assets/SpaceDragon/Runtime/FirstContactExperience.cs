@@ -229,7 +229,10 @@ namespace SpaceDragon.FirstContact
             public bool toggleSound;
             public int reviewStep;
             public bool metrics;
-            public bool Neutral => movement.sqrMagnitude < 0.01f && look.sqrMagnitude < 0.01f && !interactHeld;
+            // Scripted journeys supply semantic vectors instead of devices.
+            public bool? directionsReleased;
+            public bool Neutral => !interactHeld && (directionsReleased ??
+                (movement.sqrMagnitude < .01f && look.sqrMagnitude < .01f));
         }
 
         private Controls ReadControls(float seconds)
@@ -238,12 +241,15 @@ namespace SpaceDragon.FirstContact
             if (journey != null) return JourneyControls(seconds);
 #endif
             var input = new Controls();
+            var motion = new ContactMotion();
             var keyboard = Keyboard.current;
             if (keyboard != null)
             {
-                input.movement.x = (keyboard.dKey.isPressed || keyboard.rightArrowKey.isPressed ? 1 : 0) - (keyboard.aKey.isPressed || keyboard.leftArrowKey.isPressed ? 1 : 0);
-                input.movement.y = (keyboard.wKey.isPressed || keyboard.upArrowKey.isPressed ? 1 : 0) - (keyboard.sKey.isPressed || keyboard.downArrowKey.isPressed ? 1 : 0);
-                input.look.x = ((keyboard.eKey.isPressed ? 1 : 0) - (keyboard.qKey.isPressed ? 1 : 0)) * 90 * seconds;
+                motion.AddKeys(keyboard.dKey.isPressed || keyboard.rightArrowKey.isPressed,
+                    keyboard.aKey.isPressed || keyboard.leftArrowKey.isPressed,
+                    keyboard.wKey.isPressed || keyboard.upArrowKey.isPressed,
+                    keyboard.sKey.isPressed || keyboard.downArrowKey.isPressed,
+                    keyboard.eKey.isPressed, keyboard.qKey.isPressed, seconds);
                 input.interact = keyboard.spaceKey.wasPressedThisFrame || keyboard.enterKey.wasPressedThisFrame;
                 input.interactHeld = keyboard.spaceKey.isPressed || keyboard.enterKey.isPressed;
                 input.pause = keyboard.escapeKey.wasPressedThisFrame;
@@ -257,22 +263,25 @@ namespace SpaceDragon.FirstContact
             if (gamepad != null)
             {
                 Vector2 stick = gamepad.leftStick.ReadValue();
-                input.movement += stick;
+                Vector2 aim = gamepad.rightStick.ReadValue();
+                motion.AddSticks(stick.x, stick.y, aim.x, aim.y, seconds);
                 if (Mathf.Abs(stick.x) < .3f) stickArmed = true;
                 if (tour.Active && stickArmed && Mathf.Abs(stick.x) > .6f)
                 {
                     stickArmed = false;
                     input.reviewStep = Math.Sign(stick.x);
                 }
-                input.look += gamepad.rightStick.ReadValue() * (100 * seconds);
                 input.interact |= gamepad.buttonSouth.wasPressedThisFrame;
                 input.interactHeld |= gamepad.buttonSouth.isPressed;
                 input.pause |= gamepad.startButton.wasPressedThisFrame;
                 input.recenter |= gamepad.rightStickButton.wasPressedThisFrame;
             }
             var mouse = Mouse.current;
-            if (mouse != null && mouse.rightButton.isPressed) input.look += Vector2.ClampMagnitude(mouse.delta.ReadValue(), 150) * 0.16f;
-            input.movement = Vector2.ClampMagnitude(input.movement, 1);
+            bool dragging = mouse != null && mouse.rightButton.isPressed;
+            input.directionsReleased = !motion.Held && !dragging;
+            input.movement = Vector2.ClampMagnitude(new Vector2(motion.Side, motion.Forward), 1);
+            input.look = new Vector2(motion.Yaw, motion.Pitch);
+            if (dragging) input.look += Vector2.ClampMagnitude(mouse.delta.ReadValue(), 150) * 0.16f;
             return input;
         }
 

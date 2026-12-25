@@ -12,13 +12,14 @@ Use disposable saves. Run a clean build and check the actual Unity test count, t
 
 ### 1 · First Contact
 
-[House · yard · Assembly](unity/SpaceDragon/Assets/SpaceDragon/Generated/FirstContact.unity) · [Route receipt](docs/reports/2026-12-21-phase-0/FirstContact.md) · 119 assigned files
+[House · yard · Assembly](unity/SpaceDragon/Assets/SpaceDragon/Generated/FirstContact.unity) · [Route receipt](docs/reports/2026-12-21-phase-0/FirstContact.md) · 120 assigned files
 
 Player target under `unity/SpaceDragon/Builds/` · `Windows/SpaceDragon.exe`
 
 - [ ] Start at the desk, interrupt launch night, then take the full sequence. Reach the patio and pod from both starts without clipping or an arrow.
 - [ ] Scan once and return inside. Reload the map, then complete Space Blocks. Quit and reload again. Expect one discovery, one installation and one note.
 - [ ] Walk the house tour and both floors in both directions. Check furniture clearance, camera and the light change at the patio. Record the missing five-suit checkpoint separately.
+- [ ] Hold W and S through resume. Release just S and check that the player stays still. Repeat with A and D when Space Blocks opens, then oppose a key with the stick. Only a fresh press after release should move or select.
 
 ### 2 · Town Drive
 
@@ -29,7 +30,7 @@ Player target under `unity/SpaceDragon/Builds/` · `TownDriveWindows/TownDrive.e
 - [ ] Run all 17 views from the hall. Board, wake the dash, steer and brake. The wheel clears the sightline, mirrors move correctly and road noise changes inside.
 - [ ] Take the court, gate and main road in chase and cabin views. Check the turn, lake, traffic, curb contact and parking at driving speed.
 - [ ] Cross to the garden center, find aisle 55 by sight, collect once and reboard. Return to Jog Road. Verify traffic resumes and the piece does not duplicate. No install here.
-- [ ] In chase view at 16:9 and 4:3, turn both ways and look out with Q and E. Keep the lane and van visible. Stop, check each side, then reset mid-turn while paused. Compare steady mode (M) and cabin view.
+- [ ] In chase view at 16:9 and 4:3, turn both ways and look out with Q and E. Keep the lane and van visible. Stop, check each side, then reset mid-turn while paused. Compare steady mode (M) and cabin view. In square and 9:16 windows, check both sides for clipping and recenter while paused.
 
 ### 3 · Luke’s Playground
 
@@ -88,7 +89,7 @@ Player target under `unity/SpaceDragon/Builds/` · `LaunchWindows/SpaceDragonLau
 
 ## Asset groups
 
-2970 unique tracked files in 32 groups. Counts include scripts, settings, source records and comparison assets. Shared files appear once here. Scene assignments identify where to retest a change. They do not establish runtime use. The [offline index](tools/environments/README.md) lists individual files.
+2971 unique tracked files in 32 groups. Counts include scripts, settings, source records and comparison assets. Shared files appear once here. Scene assignments identify where to retest a change. They do not establish runtime use. The [offline index](tools/environments/README.md) lists individual files.
 
 For each affected group, check rights and source, scale, pivots, collisions, material and sound at player distance, reverse travel, performance and rollback. Preserve metadata. Respect [protected items](docs/decisions/2026-12-24-assets-without-review.md).
 
@@ -104,7 +105,7 @@ For each affected group, check rights and source, scale, pivots, collisions, mat
 - [ ] **Houses & departure** · 427 · TownDrive
 - [ ] **Launch & playback** · 29 · LaunchLab, OrbitLab
 - [ ] **Launch inserts** · 4 · LaunchLab, OrbitLab
-- [ ] **Opening & house** · 70 · FirstContact
+- [ ] **Opening & house** · 71 · FirstContact
 - [ ] **Orbit handoff** · 4 · LaunchLab, OrbitLab
 - [ ] **Orbit scenery** · 32 · Dogfight
 - [ ] **Oscar hull & equipment** · 252 · Dogfight

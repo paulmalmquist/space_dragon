@@ -102,6 +102,59 @@ namespace SpaceDragon.TownDrive.Runtime.Tests
             Assert.That(view.Shorten, Is.Zero);
         }
 
+        [Test] public void PortraitLookGivesBothSidesRoomWithoutChangingTheForwardView()
+        {
+            var view = Cruise(10, .4);
+            foreach (double sign in new[] { -1.0, 1.0 })
+            {
+                view.Update(10, .68, sign * .25, .02, true, false, false, 9.0 / 16);
+                Assert.That(2.3 - view.Shorten, Is.EqualTo(1.0925).Within(1e-8));
+                Assert.That(view.Pullback, Is.InRange(.67, .68));
+                view.Update(10, .68, sign * .84, .02, true, false, false, 9.0 / 16);
+                Assert.That(view.Pullback, Is.InRange(2.66, 2.67));
+                view.Update(10, .68, sign * 1.48, .02, true, false, false, 9.0 / 16);
+                Assert.That(view.Shorten, Is.EqualTo(2.3).Within(1e-8));
+                Assert.That(view.Pullback, Is.InRange(3.17, 3.18));
+                view.Update(10, .68, 0, .02, true, false, false, 9.0 / 16);
+                Assert.That((view.Shorten, view.Pullback), Is.EqualTo((0.0, 0.0)));
+                Assert.That(view.AimX, Is.EqualTo(1.2).Within(1e-8));
+            }
+        }
+
+        [Test] public void PortraitArmEasesAndClearsWhenTheWindowWidensOrChaseEnds()
+        {
+            var view = new DriveChase();
+            double yaw = 0;
+            for (int i = 0; i < 60; i++)
+            {
+                double previous = view.Pullback;
+                yaw = DriveChase.Look(yaw, 1.48, 1.0 / 60);
+                view.Update(0, 0, yaw, 1.0 / 60, true, false, false, 9.0 / 16);
+                Assert.That(view.Pullback - previous, Is.InRange(0.0, .31));
+            }
+            view.Update(0, 0, 1.48, .02, true, false, false, 1);
+            Assert.That(view.Pullback, Is.Zero);
+            Assert.That(2.3 - view.Shorten, Is.InRange(.88, .90));
+            foreach (double aspect in new[] { 4.0 / 3, 1.4, 16.0 / 9 })
+            {
+                view.Update(0, 0, 1.48, .02, true, false, false, aspect);
+                Assert.That(view.Pullback, Is.Zero);
+                Assert.That(view.Shorten, Is.EqualTo(.299 * Math.Max(0, (1.5 - aspect) * 6)).Within(1e-8));
+            }
+            view.Update(0, 0, 1.48, .02, true, false, false, 9.0 / 16);
+            view.Update(0, 0, 1.48, .02, true, true, false, 9.0 / 16);
+            Assert.That(view.Pullback, Is.GreaterThan(3));
+            view.Update(0, 0, 0, 0, true, true, true, 9.0 / 16);
+            Assert.That((view.Shorten, view.Pullback), Is.EqualTo((0.0, 0.0)));
+            view.Update(0, 0, 1.48, 0, true, true, true, 9.0 / 16);
+            Assert.That(view.Pullback, Is.GreaterThan(3));
+            view.Update(0, 0, 1.48, 0, true, true, false, 16.0 / 9);
+            Assert.That((view.Shorten, view.Pullback), Is.EqualTo((0.0, 0.0)));
+            view.Update(0, 0, 1.48, .02, true, false, false, 9.0 / 16);
+            view.Update(0, 0, 1.48, .02, false, true, false, 9.0 / 16);
+            Assert.That((view.Shorten, view.Pullback), Is.EqualTo((0.0, 0.0)));
+        }
+
         [Test] public void ChaseLookHasNoSingleFrameSnapAndEasesAtEveryRefreshRate()
         {
             foreach (int hz in new[] { 30, 60, 120 })

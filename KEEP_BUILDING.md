@@ -4,6 +4,8 @@
 
 **Next playable goal** · Get the journey from home, Luke’s Arena with Dad and Dogfight running on the Lenovo. One nudge is enough. The agent handles the setup, retries, recordings and technical checks.
 
+**December 25 · Resume controls and side looks** · [FirstContact-4 and TownDrive-4](docs/reports/2026-12-25-controls/README.md) cover held controls after pause and the van in narrow windows. These changes are on this branch only. Keep the first live run on integration.
+
 **December 25 · Town Drive camera** · [Matched bend and side-view checks](docs/reports/2026-12-25-drive-camera/README.md) cover a chase camera candidate on this branch. TownDrive-4 stays open for a Windows run. The first live route remains First Contact on integration.
 
 **December 25 · Checkpoint recovery** · [First Contact](docs/reports/2026-12-25-contact-recovery/README.md) and [Town Drive](docs/reports/2026-12-25-drive-recovery/README.md) have engine-free save fixes on this branch only. The portable helper checks new [Dogfight recordings](docs/reports/2026-12-25-dogfight-capture/README.md) independently. Running the helper on integration leaves those player sources unchanged. Keep the native run tied to the exact revision built.

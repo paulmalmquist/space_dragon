@@ -15,7 +15,7 @@ namespace SpaceDragon.TownDrive.Runtime
             var heading=Quaternion.Euler(0,(float)(pose.yaw*Mathf.Rad2Deg),0);
             var looking=heading*Quaternion.Euler(0,(float)(lookYaw*Mathf.Rad2Deg),0);
             if(cabin)return new TownDriveCameraFrame{position=origin+heading*DriverEye,rotation=looking,fieldOfView=64.17f};
-            var position=origin+looking*new Vector3(0,(float)(3.55+chase.Rise),(float)(-8.2-framedSpeed*1.4));
+            var position=origin+looking*new Vector3(0,(float)(3.55+chase.Rise),(float)(-8.2-framedSpeed*1.4-chase.Pullback));
             var target = origin + heading * new Vector3((float)chase.AimX, 1.05f, (float)(2.3 - chase.Shorten));
             return new TownDriveCameraFrame{position=position,rotation=Quaternion.LookRotation(target-position,Vector3.up),fieldOfView=(float)((.88+framedSpeed*.08)*Mathf.Rad2Deg)};
         }
