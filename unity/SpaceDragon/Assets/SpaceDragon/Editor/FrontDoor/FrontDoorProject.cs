@@ -39,8 +39,36 @@ namespace SpaceDragon.FrontDoor.Editor
             public ulong bytes;
         }
 
+        static void PrepareTitlePictures()
+        {
+            // GUID-only metadata can import these as six-face cubemaps. The title
+            // loads Texture2D resources and uses the original icon atlas UVs.
+            const string folder = "Assets/SpaceDragon/Runtime/FrontDoor/Resources/";
+            foreach (string file in new[] { "DoorYard.jpg", "DoorMorning.jpg", "DoorPlan.png",
+                                            "DoorOscar.png", "DoorMark.png", "DoorIcons.png" })
+            {
+                string path = folder + file;
+                var importer = AssetImporter.GetAtPath(path) as TextureImporter;
+                if (importer == null) throw new BuildFailedException("Missing title picture " + path);
+                if (importer.textureType != TextureImporterType.Default ||
+                    importer.textureShape != TextureImporterShape.Texture2D ||
+                    importer.npotScale != TextureImporterNPOTScale.None ||
+                    importer.alphaSource != TextureImporterAlphaSource.FromInput)
+                {
+                    importer.textureType = TextureImporterType.Default;
+                    importer.textureShape = TextureImporterShape.Texture2D;
+                    importer.npotScale = TextureImporterNPOTScale.None;
+                    importer.alphaSource = TextureImporterAlphaSource.FromInput;
+                    importer.SaveAndReimport();
+                }
+                if (AssetDatabase.LoadAssetAtPath<Texture2D>(path) == null)
+                    throw new BuildFailedException("Expected a 2D title picture at " + path);
+            }
+        }
+
         static void GenerateScenes()
         {
+            PrepareTitlePictures();
             // These generators verify their inputs and regenerate their own scene
             // data. First Contact creates the shared renderer needed by the rest.
             FirstContactProject.Setup();
