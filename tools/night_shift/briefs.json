@@ -1,0 +1,52 @@
+{
+  "home.sofa": {
+    "id": "sofa", "size": [2.842, 1.132, 1.170], "close": true,
+    "brief": "Modern three-seat sofa, charcoal base, mist linen, plum and orange pillows. Keep the seat count and footprint. Look for irregular soft creases, never regular ridges.",
+    "source": "ContactHome.cs / Workstation and lounge, H03", "anchor": [-4.6, 0.087, -1.804], "forward": "+Z",
+    "camera": "seated and across the opening room", "scan": "rough_linen"
+  },
+  "home.tv": {
+    "id": "tv", "size": [1.837, 0.312, 2.0495], "close": false,
+    "brief": "Black wall television with a narrow open two-board dark wood and steel console, three small pots. No image or text on the panel.",
+    "source": "ContactHome.cs / TV and console, H03", "anchor": [-7.2315,0.08,-0.35], "forward": "+X",
+    "camera": "across the lounge", "scan": "oak_veneer_01"
+  },
+  "home.desk": {
+    "id": "desk", "size": [2.6, 1.10, 1.72], "close": true,
+    "brief": "Walnut desktop with blue drawers, glass monitor, keyboard, mug and small plant. Retain the separate live display, key positions and signal interaction. No lettering.",
+    "source": "ContactHome.cs / Workstation and lounge, H02", "anchor": [-4,0.08,1], "forward": "-Z",
+    "camera": "at the workstation", "scan": "oak_veneer_01"
+  },
+  "home.shelves": {
+    "id": "shelves", "size": [1.424,0.2785,2.375], "close": false,
+    "brief": "One warm white built-in bookcase, three groups of seven unlettered colorful books, closed base cupboard. Preserve the gaps and paired placement.",
+    "source": "ContactHome.cs / Built-in shelves, H02", "anchor": [-6.05,0.08,2.75175], "repeat": [-1.95,0.08,2.75175], "forward": "-Z",
+    "camera": "behind the desk", "scan": "oak_veneer_01"
+  },
+  "traffic.suv": {
+    "id": "traffic", "size": [2.340,4.736,1.862], "close": true,
+    "brief": "Unbranded modern town SUV with dark glass, painted steel, alloy wheels and roof rails. No plate markings. Preserve the traffic footprint, paint and brake channels.",
+    "source": "src/game/drive/traffic-visuals.ts / traffic SUV", "anchor": [0,0,0], "forward": "+Z",
+    "camera": "close pass in traffic", "scan": null
+  },
+  "dogfight.fighter": {
+    "id": "fighter", "size": [3.31748, 2.72, 0.875], "close": true, "merge": true, "report": "2026-12-24-night-shift-two",
+    "brief": "One of Morrow's little gold fighters, seen in space: a small, friendly-looking gold machine shaped like a swift. Swept wings, a short forked tail, round amber eyes, two amber engines. It should read as a mechanical bird. No lettering.",
+    "source": "Dogfight/Imported/drone.glb", "anchor": [0,-0.43,0.03], "forward": "-Z",
+    "camera": "chased and passed at close range, drawn three times this size", "scan": null
+  },
+  "traffic.sedan": {
+    "id": "sedan", "size": [2.26,4.786,1.533], "close": true, "merge": true, "report": "2026-12-24-night-shift-two",
+    "brief": "Unbranded modern town sedan with dark glass, dark red paint, alloy wheels and slim lamps. No badges, lettering or plate markings. Preserve the traffic footprint, paint and brake channels.",
+    "source": "src/game/drive/traffic-visuals.ts / traffic sedan", "anchor": [0,0,0.009], "forward": "+Z",
+    "mounts": [{"what": "the spoiler from TownDriveFleetRacks.cs", "x": 0.47, "z": [-2.08], "y": [0.882,0.985]}],
+    "camera": "close pass in traffic", "scan": null
+  },
+  "traffic.van": {
+    "id": "van", "size": [2.36,5.036,2.0597], "close": true, "merge": true, "report": "2026-12-24-night-shift-two",
+    "brief": "Unbranded modern people carrier with tall dark windows, blue-grey paint, alloy wheels and roof rails. No badges, lettering or plate markings. Preserve the traffic footprint, paint and brake channels.",
+    "source": "src/game/drive/traffic-visuals.ts / traffic van", "anchor": [0,0,0.009], "forward": "+Z",
+    "mounts": [{"what": "the roof rack from TownDriveFleetRacks.cs", "x": 0.755, "z": [0.26,-1.36], "y": [1.986,2.112]}],
+    "camera": "close pass in traffic", "scan": null
+  }
+}

@@ -1,0 +1,92 @@
+{
+  "helpers": [
+    {
+      "path": "assets/source/night-shift/v1/forge.py",
+      "sha256": "4fa52986e3f380d70647a39e69883f616114849d891bff16c4c40b7ee1564fd8"
+    }
+  ],
+  "slot": "traffic.sedan",
+  "version": 1,
+  "route": "build",
+  "costUSD": 0,
+  "author": "Space Dragon project, Claude procedural source",
+  "license": "Original project work for Space Dragon. No third-party model.",
+  "source": {
+    "path": "assets/source/night-shift/v1/cars.py",
+    "sha256": "be8e7ba593777a64dcd30b38745f852f3c73fc756b056b5e083f50ddb12e2b47"
+  },
+  "reference": "src/game/drive/traffic-visuals.ts / traffic sedan",
+  "materials": [],
+  "conversion": "Static glTF 2.0, right-handed Y up, meters, centered at floor. Three independent levels.",
+  "briefHash": "05bf16dca1cd21a8e583ed654f36228210d2029d8abf8ac11b60e45a65c9ec28",
+  "files": {
+    "lod0.bin": "6c18aadc8f77b8c27141e28208e4c03bc2d91065f7d97b1da20b21b5d9fb0d7c",
+    "lod0.gltf": "161657077659a258a4fb83c352635774bf146815941f302dcc746ac57c6e1d4d",
+    "lod1.bin": "416b468d57ce761ad583cf2db7ea5f3748a7ff6aa5ddb7dcac2d2a234cff8fba",
+    "lod1.gltf": "f74789dbdf42e17bea86ff834dae06c56cd98e7d3e3fd3eeedffd0b6ce30d7f6",
+    "lod2.bin": "f3dc604f06d5deaea10edde41057074936580b92fdbed386443ee40848c8169b",
+    "lod2.gltf": "1edd30cbd66a16a874f7ed610f25ce02f87435a6ce9cf9aa8084af400540766e",
+    "sedan-color.jpg": "dd5ac0a61399c3c79c7ca408662f64b5be7e71a43691d05173393849d1c84944",
+    "sedan-normal.jpg": "e9bb305dc5ce07a5302a8983c3d8afb7ed17276578ffc1947b1de91191b39e61",
+    "sedan-surface.jpg": "fb97f45d250898e29573fda631830dd59d914bc195f4df10e21ea3bda3ecbb16"
+  },
+  "levels": [
+    {
+      "triangles": 22906,
+      "textures": {
+        "sedan-normal.jpg": [
+          2048,
+          2048
+        ],
+        "sedan-color.jpg": [
+          2048,
+          2048
+        ],
+        "sedan-surface.jpg": [
+          2048,
+          2048
+        ]
+      },
+      "shells": 172,
+      "geometryBytes": 787356
+    },
+    {
+      "triangles": 12088,
+      "textures": {
+        "sedan-normal.jpg": [
+          2048,
+          2048
+        ],
+        "sedan-color.jpg": [
+          2048,
+          2048
+        ],
+        "sedan-surface.jpg": [
+          2048,
+          2048
+        ]
+      },
+      "shells": 172,
+      "geometryBytes": 480336
+    },
+    {
+      "triangles": 6450,
+      "textures": {
+        "sedan-normal.jpg": [
+          2048,
+          2048
+        ],
+        "sedan-color.jpg": [
+          2048,
+          2048
+        ],
+        "sedan-surface.jpg": [
+          2048,
+          2048
+        ]
+      },
+      "shells": 172,
+      "geometryBytes": 323436
+    }
+  ]
+}

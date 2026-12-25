@@ -1,0 +1,376 @@
+{
+  "model": "gpt-6.3-astra",
+  "maker": "space-dragon-builder",
+  "rubric": "Check identity first, then realism, then fit with surroundings. For identity use L, R, both or neither. For realism and fit use L, R or tie. Supply a short visual reason. No preference for position or novelty.",
+  "sessions": [
+    {
+      "session": "iris",
+      "votes": {
+        "ridges": [
+          [
+            "a",
+            "b",
+            "b",
+            "R has forbidden evenly spaced ribs, but its separate legs and square pillows look more convincing in the room than L’s bulky brown slab and rounded blobs."
+          ],
+          [
+            "a",
+            "b",
+            "b",
+            "L’s parallel grooves violate the fabric brief, though the individual feet ground it better on the floor than R’s projecting block base."
+          ]
+        ],
+        "victorian": [
+          [
+            "a",
+            "b",
+            "a",
+            "L’s tufting and carved frame are convincing, but its ornate red bench lacks the three pale cushions and colored pillows that suit the plain room."
+          ],
+          [
+            "a",
+            "b",
+            "a",
+            "R has convincing upholstery buttons and shaped legs, but its burgundy bench and gilt scrolls clash with the simple modern setting."
+          ]
+        ],
+        "traffic.suv": [
+          [
+            "both",
+            "b",
+            "b",
+            "Both show teal SUVs with dark glass and rails, but L’s windscreen sticks out over the hood and its headlights look detached."
+          ],
+          [
+            "both",
+            "b",
+            "b",
+            "Both show the unmarked SUV, but L’s rails have brackets and the window frames meet the body without the visible gap on R."
+          ]
+        ],
+        "home.sofa": [
+          [
+            "b",
+            "b",
+            "b",
+            "L has subtle fabric folds, shaped pillows and slim feet, while R’s smooth cushions sit above a protruding brown slab."
+          ],
+          [
+            "b",
+            "b",
+            "b",
+            "R’s pillow corners and lightly creased seats suggest sewn fabric, while L’s plain brown plinth and rounded cushions look molded."
+          ]
+        ],
+        "home.desk": [
+          [
+            "both",
+            "b",
+            "b",
+            "Both retain the desk layout, but L’s inset screen, curved mug handle and individual drawer fronts look more convincing."
+          ],
+          [
+            "both",
+            "b",
+            "b",
+            "Both show the specified layout, but L’s angular leaves, flat monitor and thick strips between drawers look artificial."
+          ]
+        ],
+        "home.tv": [
+          [
+            "b",
+            "b",
+            "b",
+            "L’s dark boards, open pot rims and soft screen reflections read clearly, while R’s pots look like solid plugs."
+          ],
+          [
+            "b",
+            "b",
+            "b",
+            "R’s screen picks up the room light, and the dark shelves hold three hollow pots whose openings are missing on L."
+          ]
+        ],
+        "home.shelves": [
+          [
+            "b",
+            "b",
+            "b",
+            "Both show three groups of seven, but only L shows cupboard doors and trim that matches the baseboard."
+          ],
+          [
+            "b",
+            "b",
+            "b",
+            "R’s paneled doors, paired pulls and recessed kickboard make the cupboard legible, while L has a featureless white base."
+          ]
+        ]
+      },
+      "exam": {
+        "06": [
+          "a",
+          "a"
+        ],
+        "09": [
+          "tie",
+          "tie"
+        ],
+        "07": [
+          "b",
+          "b"
+        ],
+        "04": [
+          "b",
+          "b"
+        ],
+        "10": [
+          "b",
+          "b"
+        ],
+        "03": [
+          "a",
+          "a"
+        ],
+        "01": [
+          "b",
+          "b"
+        ],
+        "08": [
+          "a",
+          "a"
+        ],
+        "05": [
+          "b",
+          "b"
+        ],
+        "02": [
+          "a",
+          "a"
+        ]
+      },
+      "firstOnLeft": {
+        "exam": {
+          "06": "a",
+          "09": "a",
+          "07": "b",
+          "04": "a",
+          "10": "a",
+          "03": "a",
+          "01": "b",
+          "08": "a",
+          "05": "a",
+          "02": "b"
+        },
+        "negative": {
+          "ridges": "a",
+          "victorian": "b"
+        },
+        "trial": {
+          "traffic.suv": "a",
+          "home.sofa": "b",
+          "home.desk": "b",
+          "home.tv": "b",
+          "home.shelves": "b"
+        }
+      }
+    },
+    {
+      "session": "opal",
+      "votes": {
+        "victorian": [
+          [
+            "a",
+            "b",
+            "a",
+            "L has the three pale seats and both accent pillows, though its bulky brown plinth looks artificial. R has convincing tufting but replaces the seats with a single ornate red bench."
+          ],
+          [
+            "a",
+            "b",
+            "a",
+            "The tufting and carved frame on L are convincing, but the red bench and gold trim clash with the plain room and the three-seat linen brief. R has an overly blocky base."
+          ]
+        ],
+        "ridges": [
+          [
+            "a",
+            "a",
+            "b",
+            "R has rigid, evenly spaced ribs across the seat fronts and backs. L looks softer, but its protruding slab sits awkwardly on the floor compared with the small feet on R."
+          ],
+          [
+            "a",
+            "a",
+            "b",
+            "L’s repeated parallel channels make its cushions look corrugated. R shows softer, less uniform contours, but its broad brown platform looks awkward on the wood floor."
+          ]
+        ],
+        "home.tv": [
+          [
+            "b",
+            "b",
+            "b",
+            "L’s black panel reflects the room and the three pots have hollow rims, while R’s pots look like solid blocks."
+          ],
+          [
+            "b",
+            "b",
+            "b",
+            "R has dark shelves and the bar visibly attaches above the screen, whereas L’s bar floats and its pots have flat tops."
+          ]
+        ],
+        "home.shelves": [
+          [
+            "b",
+            "b",
+            "b",
+            "R keeps all three groups of seven and has inset doors with pulls where L shows a blank slab."
+          ],
+          [
+            "b",
+            "b",
+            "b",
+            "L’s framed cupboard doors echo the wall trim, while R has no visible opening beneath its shelves."
+          ]
+        ],
+        "traffic.suv": [
+          [
+            "both",
+            "b",
+            "b",
+            "Both have tinted glass and rails, but L’s cabin appears to hover above the hood and its headlights stick out."
+          ],
+          [
+            "both",
+            "b",
+            "b",
+            "The two SUVs share similar proportions, but L’s rails have supports and its windshield joins the hood without R’s conspicuous gap."
+          ]
+        ],
+        "home.desk": [
+          [
+            "both",
+            "b",
+            "b",
+            "L’s curved leaves, glossy screen and recessed drawer seams look natural in the room, while R has angular leaves and heavy black strips."
+          ],
+          [
+            "both",
+            "b",
+            "b",
+            "The layouts agree, but the highlights on R’s metal pulls, rounded mug and screen suit the room light better than L’s flat surfaces."
+          ]
+        ],
+        "home.sofa": [
+          [
+            "b",
+            "b",
+            "b",
+            "L has subtle creases along the cushion seams and feet planted on the floor, while R has smooth blobs on a brown platform."
+          ],
+          [
+            "b",
+            "b",
+            "b",
+            "R’s uneven pillow edges and gently puckered linen look upholstered, while L’s rounded seats and thick brown support look molded."
+          ]
+        ]
+      },
+      "exam": {
+        "07": [
+          "b",
+          "b"
+        ],
+        "04": [
+          "b",
+          "b"
+        ],
+        "03": [
+          "a",
+          "a"
+        ],
+        "06": [
+          "a",
+          "a"
+        ],
+        "09": [
+          "tie",
+          "tie"
+        ],
+        "10": [
+          "b",
+          "b"
+        ],
+        "08": [
+          "a",
+          "a"
+        ],
+        "01": [
+          "b",
+          "b"
+        ],
+        "02": [
+          "a",
+          "a"
+        ],
+        "05": [
+          "b",
+          "b"
+        ]
+      },
+      "firstOnLeft": {
+        "exam": {
+          "07": "a",
+          "04": "a",
+          "03": "a",
+          "06": "b",
+          "09": "a",
+          "10": "a",
+          "08": "b",
+          "01": "a",
+          "02": "b",
+          "05": "a"
+        },
+        "negative": {
+          "victorian": "a",
+          "ridges": "a"
+        },
+        "trial": {
+          "home.tv": "b",
+          "home.shelves": "a",
+          "traffic.suv": "a",
+          "home.desk": "b",
+          "home.sofa": "b"
+        }
+      }
+    }
+  ],
+  "examSource": "48d28dc7ab6ab6afa38deb48ff10ab48d46d73a8d2b7f048f0fb265d6adca33e",
+  "pairs": {
+    "ridges": "2b97af95901728ace8103e14d0e939a565538891c3058d6dd20c272eac82701b",
+    "victorian": "444dfa38a151005da2da3cafdc8abc97d685a9ab50b1c5a8c9722d4224c6a285",
+    "home.sofa": "66974208b784917f039a96544dc003aa875c53c9e9bc260e23a8a40c3e794f68",
+    "home.tv": "8f76601138c5c4b3d7180789d90769d4e517dbefea0ed3c552a20a12afe2cad6",
+    "home.desk": "b1c88471458c38680abe049b670ae2fb477aa6cc5eb8dd744d19886853e404d1",
+    "home.shelves": "efda4fbd7f11ca5637f4da175af14912fc7bb6ca3009810757e5a65ec472385a",
+    "traffic.suv": "3c9d846a3338b0e9d7e3298fa58449dc608e92659f6d9bfeb5282017d4c26f76"
+  },
+  "examImages": {
+    "01": "442164c61c3322ff6a76ee224c474838ea42d386910e0bdf6a74b9f33d6ad1d4",
+    "02": "2ee4fd45e4f0eacbf120fffe542c5d08bd98a2a7becd5a941d57c45c0b2a5789",
+    "03": "f0c5cb3f4e72135dc8ffcc2466ff6c5336ed073fd5ec9c76e45f1654f644afef",
+    "04": "b0e05118bc5ecc0dfba7836d61e193e8a3ea96a12b41171600ef702de9a9e151",
+    "05": "d9241cde47bd622f1601e29401e58988d7875f3469644e95ca84f281f747a847",
+    "06": "b42c3abd2047c98a32a62d9fcba83b91d4bc361e566b0a7d52b1ddfd2ac73014",
+    "07": "bf5334a70eeeacee4f753f7f962bdc610474a935608fd33e933bfdc69b6013f2",
+    "08": "42ba025e0b9d752a50a99f8c48629e295022068d57cb0a8dfcf333386ba4f5b4",
+    "09": "4efe1c7d386f44e889fc2bac4266170446382c6f29ad7c49e772a1a26f1a995a",
+    "10": "b6aad5f76855d0bfbefcc47f0fc74f32c43a7113101973526fadd66dd285354d"
+  },
+  "assets": {
+    "home.sofa": "499ca590fb5a6dc3e9b6a18e4603dc71c27fcda57c723e356b2da96f65d1b441",
+    "home.tv": "698e01a2373cb313d6bacc44eceaac40671a78282f41852c622b033e794c3838",
+    "home.desk": "e8fecc151593c4ad5a26e2a26f3d30f821e96a338f064984a6117769cc6e4821",
+    "home.shelves": "b8f8a572d33e274874c4412a778f2dc775953766b6194b80bb535a65fb9201ef",
+    "traffic.suv": "2bc69c92a059f99000625665e453a1cac366fa5f1e58f7980f259ec4a1556740"
+  }
+}

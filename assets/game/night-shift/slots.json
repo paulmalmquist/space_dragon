@@ -1,0 +1,13 @@
+{
+  "enabled": false,
+  "slots": [
+    {"name": "home.sofa", "version": 0, "fallback": 0, "previous": 0},
+    {"name": "home.tv", "version": 0, "fallback": 0, "previous": 0},
+    {"name": "home.desk", "version": 0, "fallback": 0, "previous": 0},
+    {"name": "home.shelves", "version": 0, "fallback": 0, "previous": 0},
+    {"name": "traffic.suv", "version": 0, "fallback": 0, "previous": 0},
+    {"name": "dogfight.fighter", "version": 0, "fallback": 0, "previous": 0},
+    {"name": "traffic.sedan", "version": 0, "fallback": 0, "previous": 0},
+    {"name": "traffic.van", "version": 0, "fallback": 0, "previous": 0}
+  ]
+}
