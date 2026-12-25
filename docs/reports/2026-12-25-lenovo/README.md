@@ -13,3 +13,5 @@ Native checks use `powershell.exe -NoProfile -ExecutionPolicy Bypass -File tools
 - **Dogfight Web** BUILT, receipt ba43856bd4bb · 371/371 Unity checks · run 20261225-224342-163-34812. Browser play NOT TESTED in this pass.
 
 - **Dogfight** unrecorded autopilot check failed. 1280x720, 3835 frames in 63.98 s, 59.9 fps, p95 17.00 ms, p99 17.22 ms, 2 over 33 ms.
+
+- **FrontDoor** FAILED, build did not complete · no separate EditMode suite · run 20261225-230535-355-43696. Three launches . No timings.
