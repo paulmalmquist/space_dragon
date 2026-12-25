@@ -32,6 +32,7 @@ namespace SpaceDragon.Campaign.Families
                 string piece = slot.Number == 1 ? "core" : slot.Number == 8 ? "bridge" : slot.Id;
                 edit.Recover(piece);
                 edit.Install(piece);
+                edit.Reward(piece, "sos-note");
             }
 
             if (slot.World == "hatchery")
@@ -107,6 +108,20 @@ namespace SpaceDragon.Campaign.Families
                 edit.Stamp(slot.World);
         }
 
+        // Simulate quitting before the return and retrying the handoff. Later chapters
+        // are saved objectives here, not claims that those scenes have been built.
+        private static void CheckReturn(FrontDoorCampaign door, Mission slot, string checkpoint, int cards)
+        {
+            var saved = door.State;
+            int installed = Math.Min(8, Day(slot));
+            if (saved == null || saved.MissionId != slot.Id || saved.Checkpoint != checkpoint ||
+                saved.Party?.Leader != slot.Party?.Leader || saved.Party?.Sidekick != slot.Party?.Sidekick ||
+                saved.Party?.Support != slot.Party?.Support || door.Title.Day != Day(slot) ||
+                door.Title.Recovered != installed || door.Title.Pieces != installed ||
+                door.Title.Notes != installed || saved.Cards.InOrder.Count() != cards)
+                throw new InvalidDataException("Lost a family checkpoint or repeated a reward in " + slot.Id);
+        }
+
         private static CampaignState Play(Route route)
         {
             var directory = Directory.CreateTempSubdirectory("dragon-rehearsal-");
@@ -115,12 +130,29 @@ namespace SpaceDragon.Campaign.Families
                 var start = new DateTimeOffset(2026, 12, 24, 12, 0, 0, TimeSpan.Zero);
                 var now = start;
                 var store = new CampaignStore(directory.FullName, () => now);
-                store.Create();
+                FrontDoorCampaign Open() => new FrontDoorCampaign(directory.FullName, () => now);
+                Open().Begin();
                 foreach (var slot in MissionRegistry.All)
                 {
                     int day = Day(slot);
                     now = slot.World == "secret" ? start.AddYears(4) : start.AddDays(day - 1);
                     var prior = store.Load();
+                    bool actOne = slot.World == "earth" || slot.World == "crossing";
+                    if (actOne)
+                    {
+                        store.Update(edit =>
+                        {
+                            edit.Sunrise(day);
+                            edit.Begin(slot.Id);
+                            Choices(edit, slot, route);
+                            edit.Checkpoint("return");
+                        });
+                        var resumed = Open();
+                        CheckReturn(resumed, slot, "return", slot.Chapter.Value - 1);
+                        if (resumed.Title.DayCard != (day > prior.DayCount))
+                            throw new InvalidDataException("Wrong sunrise for " + slot.Id);
+                        resumed.AcknowledgeDay();
+                    }
                     store.Update(edit =>
                     {
                         for (int d = prior.DayCount + 1; d <= day; d++) edit.Sunrise(d);
@@ -128,6 +160,12 @@ namespace SpaceDragon.Campaign.Families
                         Choices(edit, slot, route);
                         edit.Finish();
                     });
+                    if (actOne)
+                    {
+                        var resumed = Open();
+                        CheckReturn(resumed, slot, "complete", slot.Chapter.Value);
+                        if (resumed.Title.DayCard) throw new InvalidDataException("Repeated sunrise in " + slot.Id);
+                    }
                 }
 
                 var saved = store.Load();
