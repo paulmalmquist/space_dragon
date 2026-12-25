@@ -10,7 +10,12 @@ namespace UnityEngine
     {
         private static readonly JsonSerializerOptions Options = new JsonSerializerOptions { IncludeFields = true };
         public static string ToJson<T>(T value) => JsonSerializer.Serialize(value, Options);
-        public static T FromJson<T>(string json) => JsonSerializer.Deserialize<T>(json, Options);
+        public static T FromJson<T>(string json)
+        {
+            try { return JsonSerializer.Deserialize<T>(json, Options); }
+            // Match the exception caught at Unity's JsonUtility boundary for malformed JSON.
+            catch (JsonException error) { throw new ArgumentException("Invalid JSON.", nameof(json), error); }
+        }
     }
 
     // The tests inject an in-memory store. Never read the player's preferences.

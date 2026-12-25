@@ -4,7 +4,9 @@
 
 **Next playable goal** · Get the journey from home, Luke’s Arena with Dad and Dogfight running on the Lenovo. One nudge is enough. The agent handles the setup, retries, recordings and technical checks.
 
-**Current checkpoint · December 24** · Both gameplay branches have landed on [integration](https://github.com/paulmalmquist/space_dragon/tree/integrate/story-to-build). The [cloud checks](docs/reports/2026-12-24-keep-building/README.md) passed. The [latest recorded Unity run](docs/reports/2026-12-21-phase-0/README.md) has zero tested frames. The next missing evidence is a real player. An empty cloud folder says nothing about files on the Lenovo.
+**December 25 · Checkpoint recovery** · [First Contact](docs/reports/2026-12-25-contact-recovery/README.md) and [Town Drive](docs/reports/2026-12-25-drive-recovery/README.md) have engine-free save fixes on this branch only. The portable helper checks new [Dogfight recordings](docs/reports/2026-12-25-dogfight-capture/README.md) independently. Running the helper on integration leaves those player sources unchanged. Keep the native run tied to the exact revision built.
+
+**Integration checkpoint · December 24** · Both gameplay branches have landed on [integration](https://github.com/paulmalmquist/space_dragon/tree/integrate/story-to-build). The [cloud checks](docs/reports/2026-12-24-keep-building/README.md) passed. The [latest recorded Unity run](docs/reports/2026-12-21-phase-0/README.md) has zero tested frames. The next missing evidence is a real player. An empty cloud folder says nothing about files on the Lenovo.
 
 ## On each nudge
 

@@ -18,10 +18,17 @@ namespace SpaceDragon.TownDrive.Runtime.Tests
         private sealed class Memory : ITownDrivePreferences
         {
             private readonly Dictionary<string, string> values = new Dictionary<string, string>();
-            public int PieceWrites;
-            public string Read(string key) => values.TryGetValue(key, out var value) ? value : null;
+            public int PieceWrites, Writes;
+            public string DropKey, UnreadableKey;
+            public string Read(string key)
+            {
+                if (key == UnreadableKey) throw new InvalidOperationException("Synthetic read failure");
+                return values.TryGetValue(key, out var value) ? value : null;
+            }
             public void Write(string key, string value)
             {
+                Writes++;
+                if (key == DropKey) return;
                 if (key == DriveGardenSave.Key) PieceWrites++;
                 values[key] = value;
             }
@@ -62,6 +69,142 @@ namespace SpaceDragon.TownDrive.Runtime.Tests
             obstacles = colliders.ToArray();
             memory = new Memory();
             drive = Load();
+        }
+
+        private DriveState AtLeg(int index)
+        {
+            var state = drive.Simulation.CreateState();
+            state.visited = Array.ConvertAll(data.route.checkpoints, point => point.id);
+            Array.Resize(ref state.visited, index + 1);
+            state.checkpointId = state.visited[index];
+            return drive.Simulation.Reset(state);
+        }
+
+        [Test]
+        public void UnreadableBackupProtectsWritesButAllowsTheGoodRoadCheckpoint()
+        {
+            var writer = new TownDriveSave(memory, drive.Simulation);
+            Assert.That(writer.Save(AtLeg(2), true), Is.True);
+            int writes = memory.Writes;
+            memory.UnreadableKey = TownDriveSave.BackupKey;
+            var restored = new TownDriveSave(memory, drive.Simulation);
+            Assert.That(restored.Load().checkpointId, Is.EqualTo("leg-2"));
+            Assert.That(restored.ResumeGardenRoute, Is.True);
+            Assert.That(restored.WritesProtected, Is.True);
+            Assert.That(restored.Save(AtLeg(3)), Is.False);
+            Assert.That(memory.Writes, Is.EqualTo(writes));
+        }
+
+        [TestCase(2)]
+        [TestCase(1)]
+        public void StaleSessionCannotRollBackALaterRoadCheckpoint(int oldLeg)
+        {
+            var writer = new TownDriveSave(memory, drive.Simulation);
+            Assert.That(writer.Save(AtLeg(2)), Is.True);
+            var older = new TownDriveSave(memory, drive.Simulation);
+            Assert.That(older.Load().checkpointId, Is.EqualTo("leg-2"));
+            Assert.That(writer.Save(AtLeg(3)), Is.True);
+            var main = memory.Read(TownDriveSave.Key);
+            var backup = memory.Read(TownDriveSave.BackupKey);
+            int writes = memory.Writes;
+            Assert.That(older.Save(AtLeg(oldLeg)), Is.False);
+            Assert.That(older.WritesProtected, Is.True);
+            Assert.That(memory.Writes, Is.EqualTo(writes));
+            Assert.That(memory.Read(TownDriveSave.Key), Is.EqualTo(main));
+            Assert.That(memory.Read(TownDriveSave.BackupKey), Is.EqualTo(backup));
+            Assert.That(Load().State.checkpointId, Is.EqualTo("leg-3"));
+        }
+
+        [TestCase(TownDriveSave.Key)]
+        [TestCase(TownDriveSave.BackupKey)]
+        public void DroppedRoadWriteKeepsPreviousCheckpointAndAllowsRetry(string dropped)
+        {
+            var save = new TownDriveSave(memory, drive.Simulation);
+            Assert.That(save.Save(AtLeg(2), true), Is.True);
+            string previous = memory.Read(TownDriveSave.Key);
+            memory.DropKey = dropped;
+            Assert.That(save.Save(AtLeg(3)), Is.False);
+            Assert.That(memory.Read(TownDriveSave.Key), Is.EqualTo(previous));
+            var recovered = Load();
+            Assert.That(recovered.State.checkpointId, Is.EqualTo("leg-2"));
+            Assert.That(recovered.Guide?.Enabled, Is.True);
+
+            memory.DropKey = null;
+            Assert.That(save.Save(AtLeg(3)), Is.True);
+            Assert.That(memory.Read(TownDriveSave.BackupKey), Is.EqualTo(previous));
+            int writes = memory.Writes;
+            Assert.That(save.Save(AtLeg(3)), Is.True);
+            Assert.That(memory.Writes, Is.EqualTo(writes));
+            Assert.That(Load().State.checkpointId, Is.EqualTo("leg-3"));
+        }
+
+        [Test] public void RetryReturnToRoadClearsGuideWithoutAwardingTheFindTwice()
+        {
+            var save = new TownDriveSave(memory, drive.Simulation);
+            Assert.That(save.Save(AtLeg(2), true), Is.True);
+            drive = Load();
+            RunTo(() => drive.Guide.Arrived, 210, gas, 3);
+            Assert.That(drive.VisitGarden(), Is.True);
+            RunTo(() => drive.OnStoreWalk, 50, default, 3);
+            RunTo(() => drive.Garden.Close, 34, gas, 3);
+            Assert.That(drive.Interact(), Is.True);
+            RunTo(() => drive.Garden.CanBeginReturn, 3, default, 3);
+            Assert.That(drive.Interact(), Is.True);
+            RunTo(() => drive.Garden.AtVan, 36, default, 3);
+            Assert.That(drive.Interact(), Is.True);
+            RunTo(() => drive.ReadyForRoad, 50, default, 3);
+            Assert.That(drive.ReturnToVan(), Is.True);
+            // LeaveStore saves the guide change while the road checkpoint is still leg-2.
+            memory.DropKey = TownDriveSave.Key;
+            Assert.That(save.Save(drive.State, drive.Guide?.Enabled == true), Is.False);
+            memory.DropKey = null;
+            Assert.That(save.Save(drive.State, drive.Guide?.Enabled == true), Is.True);
+            var restored = Load();
+            Assert.That(restored.Guide, Is.Null);
+            Assert.That(restored.State.checkpointId, Is.EqualTo("leg-2"));
+            Assert.That(restored.Find.Saved, Is.True);
+            Assert.That(restored.Find.Record(), Is.True);
+            Assert.That(memory.PieceWrites, Is.EqualTo(1));
+        }
+
+        [TestCase(TownDriveSave.Key, "larger")]
+        [TestCase(TownDriveSave.BackupKey, "larger")]
+        [TestCase(TownDriveSave.Key, "future")]
+        [TestCase(TownDriveSave.BackupKey, "future")]
+        public void UnknownRoadDataPreventsRotationEvenOnRepeatedSave(string slot, string format)
+        {
+            var save = new TownDriveSave(memory, drive.Simulation);
+            var leg = AtLeg(2);
+            Assert.That(save.Save(AtLeg(1)), Is.True);
+            Assert.That(save.Save(leg), Is.True);
+            string payload = format == "larger"
+                ? "{\"version\":1,\"extra\":\"" + new string('x', 16384) + "\"}"
+                : "{\"version\":42,\"visited\":{\"new\":true}}";
+            memory.Write(slot, payload);
+            int writes = memory.Writes;
+            Assert.That(save.Save(leg), Is.False);
+            Assert.That(save.WritesProtected, Is.True);
+            var reopened = new TownDriveSave(memory, drive.Simulation);
+            reopened.Load();
+            Assert.That(reopened.WritesProtected, Is.True);
+            Assert.That(reopened.Save(AtLeg(3)), Is.False);
+            Assert.That(memory.Writes, Is.EqualTo(writes));
+            Assert.That(memory.Read(slot), Is.EqualTo(payload));
+        }
+
+        [Test] public void TruncatedPrimaryFallsBackToGuidedCheckpointAndKeepsTheBackupOnRepair()
+        {
+            var save = new TownDriveSave(memory, drive.Simulation);
+            Assert.That(save.Save(AtLeg(2), true), Is.True);
+            Assert.That(save.Save(AtLeg(3)), Is.True);
+            string backup = memory.Read(TownDriveSave.BackupKey);
+            memory.Write(TownDriveSave.Key, "{corrupt");
+            var restored = Load();
+            Assert.That(restored.State.checkpointId, Is.EqualTo("leg-2"));
+            Assert.That(restored.Guide?.Enabled, Is.True);
+            restored.SetAssist(true);
+            Assert.That(memory.Read(TownDriveSave.BackupKey), Is.EqualTo(backup));
+            Assert.That(Load().State.assist, Is.True);
         }
 
         private void RunTo(Func<bool> done, int seconds, DriveInput input, int step)

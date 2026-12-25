@@ -23,7 +23,8 @@ namespace SpaceDragon.TownDrive.Runtime
         public bool WritesProtected { get; private set; }
         private readonly ITownDrivePreferences store;
         private readonly DriveSimulation simulation;
-        private string lastWritten;
+        // A failed flush can leave the new value visible to this process.
+        private string lastSeen, pendingWrite;
         public TownDriveSave(ITownDrivePreferences store, DriveSimulation simulation) { this.store = store; this.simulation = simulation; }
         public bool Valid(TownDriveCheckpointSave save)
         {
@@ -31,48 +32,113 @@ namespace SpaceDragon.TownDrive.Runtime
             for(int i=0;i<save.visited.Length;i++)if(save.visited[i]!=simulation.Route.Data.checkpoints[i].id)return false;
             return save.completed ? save.visited.Length==simulation.Route.Data.checkpoints.Length&&save.checkpointId=="home" : save.checkpointId==save.visited[save.visited.Length-1];
         }
-        private TownDriveCheckpointSave Parse(string json)
+        // Check the version before interpreting fields that might change shape in another build.
+        [Serializable] private sealed class Header { public int version = 0; }
+        private TownDriveCheckpointSave Inspect(string json)
         {
-            if(string.IsNullOrWhiteSpace(json)||json.Length>16384)return null;
-            try{return JsonUtility.FromJson<TownDriveCheckpointSave>(json);}catch(ArgumentException){return null;}
+            if (string.IsNullOrEmpty(json)) return null;
+            try
+            {
+                if (json.Length > 16384 || JsonUtility.FromJson<Header>(json)?.version > 1)
+                {
+                    WritesProtected = true;
+                    Status = "Newer or oversized save kept — this drive is temporary";
+                    return null;
+                }
+                return JsonUtility.FromJson<TownDriveCheckpointSave>(json);
+            }
+            catch (ArgumentException) { return null; }
         }
         public DriveState Load()
         {
             Restored = ResumeGardenRoute = false;
-            var initial=simulation.CreateState();
+            lastSeen = pendingWrite = null;
+            var initial = simulation.CreateState();
             try
             {
-                string raw=store.Read(Key);var save=Parse(raw);
-                if(save!=null&&save.version>1){WritesProtected=true;Status="Newer save kept — this drive is temporary";return initial;}
-                if(!Valid(save))
+                string raw = store.Read(Key);
+                var save = Inspect(raw);
+                if (WritesProtected) return initial;
+                lastSeen = raw;
+                TownDriveCheckpointSave backup;
+                try { backup = Inspect(store.Read(BackupKey)); }
+                catch (Exception) when (Valid(save))
                 {
-                    var backup=Parse(store.Read(BackupKey));
-                    if(backup!=null&&backup.version>1){WritesProtected=true;Status="Newer backup kept — this drive is temporary";return initial;}
-                    if(Valid(backup)){save=backup;Status="Recovered previous checkpoint";}
-                    else{Status=string.IsNullOrEmpty(raw)?"Ready":"Invalid save kept — starting at home";return initial;}
+                    // A readable primary can still be played without risking the backup.
+                    WritesProtected = true;
+                    Status = "Backup unavailable — this drive is temporary";
+                    backup = null;
                 }
-                else{lastWritten=raw;Status="Checkpoint restored";}
+                if (Valid(save))
+                {
+                    if (!WritesProtected) Status = "Checkpoint restored";
+                }
+                else
+                {
+                    if (WritesProtected) return initial;
+                    if (!Valid(backup))
+                    {
+                        Status = string.IsNullOrEmpty(raw) ? "Ready" : "Invalid save kept — starting at home";
+                        return initial;
+                    }
+                    save = backup;
+                    Status = "Recovered previous checkpoint";
+                }
                 Restored = true;
                 ResumeGardenRoute = save.gardenRoute && !save.completed;
-                initial.checkpointId=save.checkpointId;initial.visited=(string[])save.visited.Clone();initial.completed=save.completed;initial.assist=save.assist;
+                initial.checkpointId = save.checkpointId;
+                initial.visited = (string[])save.visited.Clone();
+                initial.completed = save.completed;
+                initial.assist = save.assist;
                 return simulation.Reset(initial);
             }
-            catch(Exception){WritesProtected=true;Status="Storage unavailable — this drive is temporary";return initial;}
+            catch (Exception) { WritesProtected = true; Status = "Storage unavailable — this drive is temporary"; return initial; }
         }
+
+        private bool WriteAndCheck(string key, string value)
+        {
+            store.Write(key, value);
+            store.Flush();
+            if (store.Read(key) == value) return true;
+            Status = "Save unavailable — progress is temporary";
+            return false;
+        }
+
         public bool Save(DriveState state, bool gardenRoute = false)
         {
-            if(WritesProtected)return false;
-            var save=new TownDriveCheckpointSave{version=1,routeId=simulation.Route.Data.id,checkpointId=state.checkpointId,visited=state.visited,completed=state.completed,assist=state.assist,gardenRoute=gardenRoute};
-            if(!Valid(save))throw new ArgumentException("Cannot save invalid drive progress.",nameof(state));
-            string json=JsonUtility.ToJson(save);if(json==lastWritten)return true;
+            if (WritesProtected) return false;
+            var save = new TownDriveCheckpointSave
+            {
+                version = 1, routeId = simulation.Route.Data.id, checkpointId = state.checkpointId,
+                visited = state.visited, completed = state.completed, assist = state.assist, gardenRoute = gardenRoute
+            };
+            if (!Valid(save)) throw new ArgumentException("Cannot save invalid drive progress.", nameof(state));
+            string json = JsonUtility.ToJson(save);
             try
             {
-                string previous=store.Read(Key);var existing=Parse(previous);var backup=Parse(store.Read(BackupKey));
-                if((existing!=null&&existing.version>1)||(backup!=null&&backup.version>1)){WritesProtected=true;Status="Newer save kept — this drive is temporary";return false;}
-                if(Valid(existing)&&previous!=json)store.Write(BackupKey,previous);
-                store.Write(Key,json);store.Flush();lastWritten=json;Status="Checkpoint saved";return true;
+                string previous = store.Read(Key);
+                var existing = Inspect(previous);
+                Inspect(store.Read(BackupKey));
+                if (WritesProtected) return false;
+                if (previous != lastSeen && (pendingWrite == null || previous != pendingWrite))
+                {
+                    WritesProtected = true;
+                    Status = "Checkpoint changed — this drive is temporary";
+                    return false;
+                }
+                if (previous == json && pendingWrite == null) return true;
+
+                // Preserve a known-good checkpoint before replacing it. A failed attempt must be retryable.
+                if (Valid(existing) && previous != json && !WriteAndCheck(BackupKey, previous)) return false;
+                lastSeen = previous;
+                pendingWrite = json;
+                if (!WriteAndCheck(Key, json)) return false;
+                lastSeen = json;
+                pendingWrite = null;
+                Status = "Checkpoint saved";
+                return true;
             }
-            catch(Exception){Status="Save unavailable — progress is temporary";return false;}
+            catch (Exception) { Status = "Save unavailable — progress is temporary"; return false; }
         }
     }
 }
