@@ -1,24 +1,38 @@
 # Prompts for Astra 6.3
 
-**Tracking:** SD-150 to SD-152 · [the plan behind them](../STORY_AND_LEVEL_TESTS.md) · December 24, 2026
+**Tracking:** SD-150 to SD-154 · [the plan behind them](../STORY_AND_LEVEL_TESTS.md) · updated December 25, 2026
 
 **To send one:** start a new Codex thread on this repo and paste its line. Pasting the whole file works too.
 
+**Send these two next. They can run at the same time.**
+
 | # | Paste this | Where to start it | When |
 | --- | --- | --- | --- |
-| 1 | `Read docs/plans/astra/1-get-it-playable.md on main and do it.` | The Lenovo, in the Codex app, with **Local** selected | Now |
-| 2 | `Read docs/plans/astra/2-toy-box-one.md on main and do it.` | Cloud | Now |
-| 3 | `Read docs/plans/astra/3-pretend-players.md on main and do it.` | Cloud | Now |
-| 4 | `Read docs/plans/astra/4-cold-readers.md on main and do it.` | Cloud | Now |
-| 5 | `Read docs/plans/astra/5-story-memory.md on main and do it.` | Cloud | Now |
+| 1 | `Read docs/plans/astra/1-get-it-playable.md on main and do it.` | The Lenovo, in the Codex app, with **Local** selected | Now. Leave the laptop plugged in and awake |
+| 10 | `Read docs/plans/astra/10-the-front-door.md on main and do it.` | Cloud | Now. It replaces "keep building" |
+
+**These wait for something.**
+
+| # | Paste this | Where to start it | When |
+| --- | --- | --- | --- |
 | 6 | `Read docs/plans/astra/6-toy-box-two.md on main and do it.` | Cloud | After the family plays toy box one |
 | 7 | `Read docs/plans/astra/7-night-watch.md on main and do it.` | The Lenovo, **Local** | After Paul plays the scenes from prompt 1 and says go |
 | 8 | `Read docs/plans/astra/8-asset-night-shift.md on main and do it.` | Cloud | Part one is done. Part two after prompt 9 |
 | 9 | `Read docs/plans/astra/9-unity-in-the-cloud.md on main and do it.` | Cloud | After [Paul's Unity setup](9-unity-in-the-cloud.md#pauls-setup-once) |
 
-Prompts 1 to 5 can run at the same time. They work in different folders and on different branches.
+**Done:** [2, toy box one](2-toy-box-one.md) · [3, pretend players](3-pretend-players.md) · [4, cold readers](4-cold-readers.md) · [5, the story's memory](5-story-memory.md)
 
-**Local matters for 1 and 7.** The last Unity run started on a cloud machine with no Unity on it, so nothing could be opened.
+**Local matters for 1 and 7.** Only the Lenovo has Unity, so a cloud thread can't open the game.
+
+## Where finished work goes
+
+Eight finished branches were waiting side by side, and nobody could play any of them. From December 25, there's one place for finished work:
+
+| Branch | What's in it | Who moves it |
+| --- | --- | --- |
+| `build/together` | Everything finished, passing every check that doesn't need Unity | Whoever finishes something, by merging it in |
+| `integrate/story-to-build` | The last version that Unity built on the Lenovo | Only a run on the Lenovo |
+| `main` | The plans, the story and these prompts | Paul, and agents for documents and tools |
 
 ## Rules every prompt shares
 
@@ -26,9 +40,11 @@ Prompts 1 to 5 can run at the same time. They work in different folders and on d
 
 **Starting**
 
-- Fetch first. Make your branch from `origin/integrate/story-to-build`, then merge `origin/main` into it. The integration branch has the game; main has these prompts and the latest story. (Prompt 1 works on `integrate/story-to-build` itself, and merges main into it.)
-- If the idea ledger conflicts in that merge, keep every row and use main's next unused ID.
-- Push your own branch. Don't merge it into anything. Paul decides after reading your report. (Prompt 8 has one exception, for art.)
+- Fetch first. Make your branch from `origin/build/together`. It has the game, and it already has main. (Prompt 1 works on `integrate/story-to-build` itself.)
+- If the idea ledger conflicts in a merge, keep every row and use main's next unused ID.
+- **When your work is done and every check passes, merge it into `build/together` and push.** Merge, never force. If a check fails there, fix it or take your merge back out the same day. Anything that changes how the game plays or looks beyond what the prompt asks for goes in switched off, and Paul picks. `main`, releases and publishing stay his.
+- **Save as you go.** Push a short result after each piece of work. A whole evening on the Lenovo was lost from view because its report was saved for last.
+- **Don't polish what nobody has played.** Fix a scene when it blocks something, or when Paul or the kids got stuck. Otherwise take the next prompt.
 - Other prompts may be running. Leave the inbox, the ledger, the order of operations, status, roadmap and story files alone, and list what should change in your receipt under "Tracking updates."
 
 **Limits**
