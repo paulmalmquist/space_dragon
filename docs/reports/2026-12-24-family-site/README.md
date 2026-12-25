@@ -7,6 +7,7 @@ December 24, 2026 · SD-152 · [The decision](../../decisions/2026-12-24-cloud-n
 | Check | Result | What happened |
 | --- | --- | --- |
 | Open it at its public address | PASS, simulated | Chrome at phone, tablet and computer sizes. Dragging a picture compares the two models, swiping still scrolls the page, and no picture is missing. |
+| Open it on an iPhone and an iPad | PASS, simulated | The same files in Safari's engine, at iPhone and iPad sizes. All three games start, and their buttons fit on the screen. |
 | Play the right toy | PASS | The file's fingerprint matches the one tested on `test/toybox-1`. |
 | The microphone game | PASS, simulated | Nothing turns on until a grown-up agrees, and it turns off on leaving. Nothing was sent or saved. When the microphone is refused, the toy switches to the big button. |
 | New models show up by themselves | PASS | A newer list on GitHub reached the page within about five minutes, with nothing done on Railway. |
