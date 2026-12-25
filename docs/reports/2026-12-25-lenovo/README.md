@@ -25,3 +25,6 @@ Native checks use `powershell.exe -NoProfile -ExecutionPolicy Bypass -File tools
 - **LukeArena** BUILT, receipt 3c1450a2060d · 9/9 Unity checks · run 20261225-230535-355-43696. Native rehearsal and timing pending.
 
 - **RelayRun** BUILT, receipt 46e3c067b8b9 · 6/6 Unity checks · run 20261225-230535-355-43696. Native rehearsal and timing pending.
+
+- **LaunchLab** BUILT, receipt f1a4ebfb94ea · 14/14 Unity checks · run 20261225-230535-355-43696. Native rehearsal and timing pending.
+- **OrbitLab** BUILT, receipt f1a4ebfb94ea · shares LaunchLab · run 20261225-230535-355-43696. Native rehearsal and timing pending.
