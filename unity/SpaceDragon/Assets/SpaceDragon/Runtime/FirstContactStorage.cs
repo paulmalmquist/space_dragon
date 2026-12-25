@@ -28,6 +28,9 @@ namespace SpaceDragon.FirstContact
         // Compare the actual stored text, including legacy fields and formatting.
         // A failed flush can leave our attempted value visible in PlayerPrefs.
         private string lastSeen, pendingWrite;
+        // Keep a failed snapshot separate from the value actually sent to the store.
+        // A failed read must never give us permission to overwrite another session.
+        private string retryPayload;
         public string Notice { get; private set; } = "Candidate progress saves on this device.";
 
         public FirstContactStorage(IContactPreferenceStore preferenceStore) { store = preferenceStore; }
@@ -47,6 +50,7 @@ namespace SpaceDragon.FirstContact
 
         public FirstContactCheckpoint Load()
         {
+            retryPayload = null;
             try
             {
                 lastSeen = ReadSlot();
@@ -72,6 +76,18 @@ namespace SpaceDragon.FirstContact
         public bool Save(FirstContactCheckpoint checkpoint)
         {
             if (!writable || !FirstContactProgress.IsValidCheckpoint(checkpoint)) return false;
+            try { retryPayload = JsonUtility.ToJson(checkpoint); }
+            catch (Exception)
+            {
+                Notice = "Progress remains in this session; device storage could not be saved.";
+                return false;
+            }
+            return RetryPending();
+        }
+
+        public bool RetryPending()
+        {
+            if (!writable || retryPayload == null) return false;
             try
             {
                 string current = ReadSlot();
@@ -82,7 +98,7 @@ namespace SpaceDragon.FirstContact
                     return false;
                 }
 
-                string payload = JsonUtility.ToJson(checkpoint);
+                string payload = retryPayload;
                 lastSeen = current;
                 pendingWrite = payload;
                 store.Write(SaveKey, payload);
@@ -93,7 +109,7 @@ namespace SpaceDragon.FirstContact
                     return false;
                 }
                 lastSeen = payload;
-                pendingWrite = null;
+                retryPayload = pendingWrite = null;
                 Notice = "Unity candidate checkpoint saved.";
                 return true;
             }

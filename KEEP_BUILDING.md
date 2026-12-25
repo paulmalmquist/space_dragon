@@ -6,6 +6,8 @@
 
 **December 25 · One build** · Every finished branch is joined on `build/together`, and [the receipt](docs/reports/2026-12-25-one-build/README.md) says what was checked. It also found that the Lenovo had already built six of the seven players on December 21 from `d51f877`, and that its autopilot had played them. **Stop polishing scenes nobody has played.** Fix a problem there only if it blocks the next build or the front door.
 
+**December 25 · Interrupted saves** · [FirstContact-10 and TownDrive-8](docs/reports/2026-12-25-checkpoint-retries/README.md) cover a fitted block lost at suspension and a guide or pickup lost on the return from aisle 55. Start native work at the desk with both reloads on integration. Then test interrupted saves on disposable progress in a player containing the fix.
+
 **December 25 · Drive navigator** · [TownDrive-7](docs/reports/2026-12-25-drive-navigator/README.md) keeps Pause clear of the street and signal, and separates reversing from the instructions to proceed. In a player with the change, check the first stop, reverse near a queue and park with a save warning at 320 × 180. Start native work at the desk with both First Contact reloads on integration.
 
 **December 25 · Drive pause** · [TownDrive-6](docs/reports/2026-12-25-drive-pause/README.md) separates Resume from the road, garden and departure controls. Verify Route guide, Steady camera and canceling New drive on disposable progress. Check the live navigator separately at 320 × 180. Native work starts at the desk with both First Contact reloads on integration.

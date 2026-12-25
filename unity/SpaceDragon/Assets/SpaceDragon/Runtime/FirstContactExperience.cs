@@ -710,9 +710,14 @@ namespace SpaceDragon.FirstContact
 #endif
             if (nativeBenchmarkRun) return;
             // Walk already pauses the story. Focus and suspension can return in either order.
+            bool entering = inactive && !blocked;
             blocked = inactive;
             if (walk != null) suppressInputUntilNeutral = true;
-            if (inactive) SetPaused(true);
+            if (!inactive || !initialized) return;
+            if (!progress.Paused) SetPaused(true);
+            // Focus loss and suspension are separate chances to finish a failed save.
+            // Repeated reports of the same inactive state do not issue writes.
+            else if (entering && !benchmarkMode) storage.RetryPending();
         }
         private void OnApplicationQuit()
         {

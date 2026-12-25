@@ -76,8 +76,8 @@ namespace SpaceDragon.FirstContact.Tests
             public readonly Dictionary<string, string> Values = new Dictionary<string, string>();
             public int Writes;
             public int Flushes;
-            public bool FailWrites, DropWrites, FailFlush;
-            public bool HasKey(string key) => Values.ContainsKey(key);
+            public bool FailWrites, DropWrites, FailFlush, FailReads;
+            public bool HasKey(string key) => FailReads ? throw new InvalidOperationException("Synthetic read failure") : Values.ContainsKey(key);
             public string Read(string key) => Values[key];
             public void Write(string key, string value)
             {
@@ -206,6 +206,50 @@ namespace SpaceDragon.FirstContact.Tests
             Assert.That(storage.Save(checkpoint), Is.True);
             Assert.That(new FirstContactStorage(slot).Load().podRewardCount, Is.EqualTo(1));
             Assert.That(slot.Flushes, Is.EqualTo(2));
+        }
+
+        [TestCase("read")]
+        [TestCase("write")]
+        [TestCase("drop")]
+        [TestCase("flush")]
+        public void OnlyAnInterruptedSaveRetriesTheCapturedProgress(string fault)
+        {
+            var slot = new MemoryStore();
+            var storage = new FirstContactStorage(slot);
+            var journey = FirstContactProgress.Restore(storage.Load());
+            Assert.That(storage.RetryPending(), Is.False);
+            Assert.That(slot.Writes, Is.Zero);
+            journey.SkipReveal();
+            journey.TryOpenPod(true);
+            var checkpoint = journey.CreateCheckpoint();
+            slot.FailReads = fault == "read";
+            slot.FailWrites = fault == "write";
+            slot.DropWrites = fault == "drop";
+            slot.FailFlush = fault == "flush";
+            Assert.That(storage.Save(checkpoint), Is.False);
+            checkpoint.podRewardCount = 0;
+            slot.FailReads = slot.FailWrites = slot.DropWrites = slot.FailFlush = false;
+            Assert.That(storage.RetryPending(), Is.True);
+            int writes = slot.Writes, flushes = slot.Flushes;
+            Assert.That(storage.RetryPending(), Is.False);
+            Assert.That(slot.Writes, Is.EqualTo(writes));
+            Assert.That(slot.Flushes, Is.EqualTo(flushes));
+            Assert.That(new FirstContactStorage(slot).Load().podRewardCount, Is.EqualTo(1));
+        }
+
+        [Test]
+        public void AFailedReadDoesNotAllowReplacingChangedProgressOnRetry()
+        {
+            var slot = new MemoryStore();
+            var storage = new FirstContactStorage(slot);
+            var checkpoint = storage.Load();
+            slot.FailReads = true;
+            Assert.That(storage.Save(checkpoint), Is.False);
+            slot.FailReads = false;
+            slot.Values[FirstContactStorage.SaveKey] = "{\"schemaVersion\":99}";
+            Assert.That(storage.RetryPending(), Is.False);
+            Assert.That(storage.RetryPending(), Is.False);
+            Assert.That(slot.Writes, Is.Zero);
         }
 
         [Test]

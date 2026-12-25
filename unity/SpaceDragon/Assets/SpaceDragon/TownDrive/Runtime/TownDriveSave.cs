@@ -24,7 +24,10 @@ namespace SpaceDragon.TownDrive.Runtime
         private readonly ITownDrivePreferences store;
         private readonly DriveSimulation simulation;
         // A failed flush can leave the new value visible to this process.
-        private string lastSeen, pendingWrite;
+        private string lastSeen, pendingWrite, lastBackup, pendingBackup;
+        // Keep a failed snapshot separate from the value actually sent to the store.
+        // A failed read must never give us permission to overwrite another session.
+        private string retryPayload;
         public TownDriveSave(ITownDrivePreferences store, DriveSimulation simulation) { this.store = store; this.simulation = simulation; }
         public bool Valid(TownDriveCheckpointSave save)
         {
@@ -52,7 +55,7 @@ namespace SpaceDragon.TownDrive.Runtime
         public DriveState Load()
         {
             Restored = ResumeGardenRoute = false;
-            lastSeen = pendingWrite = null;
+            lastSeen = pendingWrite = lastBackup = pendingBackup = retryPayload = null;
             var initial = simulation.CreateState();
             try
             {
@@ -61,7 +64,11 @@ namespace SpaceDragon.TownDrive.Runtime
                 if (WritesProtected) return initial;
                 lastSeen = raw;
                 TownDriveCheckpointSave backup;
-                try { backup = Inspect(store.Read(BackupKey)); }
+                try
+                {
+                    lastBackup = store.Read(BackupKey);
+                    backup = Inspect(lastBackup);
+                }
                 catch (Exception) when (Valid(save))
                 {
                     // A readable primary can still be played without risking the backup.
@@ -113,28 +120,50 @@ namespace SpaceDragon.TownDrive.Runtime
                 visited = state.visited, completed = state.completed, assist = state.assist, gardenRoute = gardenRoute
             };
             if (!Valid(save)) throw new ArgumentException("Cannot save invalid drive progress.", nameof(state));
-            string json = JsonUtility.ToJson(save);
+            retryPayload = JsonUtility.ToJson(save);
+            return RetryPending();
+        }
+
+        public bool RetryPending()
+        {
+            if (WritesProtected || retryPayload == null) return false;
+            string json = retryPayload;
             try
             {
                 string previous = store.Read(Key);
                 var existing = Inspect(previous);
-                Inspect(store.Read(BackupKey));
+                string backup = store.Read(BackupKey);
+                Inspect(backup);
                 if (WritesProtected) return false;
-                if (previous != lastSeen && (pendingWrite == null || previous != pendingWrite))
+                if ((previous != lastSeen && (pendingWrite == null || previous != pendingWrite)) ||
+                    (backup != lastBackup && (pendingBackup == null || backup != pendingBackup)))
                 {
                     WritesProtected = true;
                     Status = "Checkpoint changed — this drive is temporary";
                     return false;
                 }
-                if (previous == json && pendingWrite == null) return true;
+                if (previous == json && pendingWrite == null)
+                {
+                    retryPayload = null;
+                    Status = "Checkpoint saved";
+                    return true;
+                }
 
                 // Preserve a known-good checkpoint before replacing it. A failed attempt must be retryable.
-                if (Valid(existing) && previous != json && !WriteAndCheck(BackupKey, previous)) return false;
+                // A dropped primary may already have a verified backup. An
+                // unconfirmed flush still needs to complete before proceeding.
+                if (Valid(existing) && previous != json && (backup != previous || pendingBackup != null))
+                {
+                    pendingBackup = previous;
+                    if (!WriteAndCheck(BackupKey, previous)) return false;
+                    lastBackup = previous;
+                    pendingBackup = null;
+                }
                 lastSeen = previous;
                 pendingWrite = json;
                 if (!WriteAndCheck(Key, json)) return false;
                 lastSeen = json;
-                pendingWrite = null;
+                retryPayload = pendingWrite = null;
                 Status = "Checkpoint saved";
                 return true;
             }

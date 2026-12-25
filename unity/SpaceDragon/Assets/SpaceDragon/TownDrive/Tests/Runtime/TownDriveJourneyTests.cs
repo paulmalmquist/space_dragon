@@ -18,7 +18,8 @@ namespace SpaceDragon.TownDrive.Runtime.Tests
         private sealed class Memory : ITownDrivePreferences
         {
             private readonly Dictionary<string, string> values = new Dictionary<string, string>();
-            public int PieceWrites, Writes;
+            public int PieceWrites, Writes, Flushes;
+            public int FailFlushAt;
             public string DropKey, UnreadableKey;
             public string Read(string key)
             {
@@ -32,7 +33,10 @@ namespace SpaceDragon.TownDrive.Runtime.Tests
                 if (key == DriveGardenSave.Key) PieceWrites++;
                 values[key] = value;
             }
-            public void Flush() { }
+            public void Flush()
+            {
+                if (++Flushes == FailFlushAt) throw new IOException("Interrupted flush");
+            }
             public DriveGardenSave Journal() => new DriveGardenSave(Read, Write, Flush);
         }
 
@@ -135,6 +139,75 @@ namespace SpaceDragon.TownDrive.Runtime.Tests
             int writes = memory.Writes;
             Assert.That(save.Save(AtLeg(3)), Is.True);
             Assert.That(memory.Writes, Is.EqualTo(writes));
+            Assert.That(Load().State.checkpointId, Is.EqualTo("leg-3"));
+        }
+
+        [TestCase(TownDriveSave.Key)]
+        [TestCase(TownDriveSave.BackupKey)]
+        public void FailedReturnCannotReplaceAnotherSessionsProgress(string slot)
+        {
+            var writer = new TownDriveSave(memory, drive.Simulation);
+            Assert.That(writer.Save(AtLeg(2), true), Is.True);
+            memory.DropKey = TownDriveSave.Key;
+            Assert.That(writer.Save(AtLeg(2)), Is.False);
+            memory.DropKey = null;
+            var other = new Memory();
+            Assert.That(new TownDriveSave(other, drive.Simulation).Save(AtLeg(3)), Is.True);
+            memory.Write(slot, other.Read(TownDriveSave.Key));
+            string primary = memory.Read(TownDriveSave.Key), backup = memory.Read(TownDriveSave.BackupKey);
+            int writes = memory.Writes;
+            Assert.That(writer.RetryPending(), Is.False);
+            Assert.That(writer.WritesProtected, Is.True);
+            Assert.That(writer.RetryPending(), Is.False);
+            Assert.That(memory.Writes, Is.EqualTo(writes));
+            Assert.That(memory.Read(TownDriveSave.Key), Is.EqualTo(primary));
+            Assert.That(memory.Read(TownDriveSave.BackupKey), Is.EqualTo(backup));
+        }
+
+        [TestCase("read")]
+        [TestCase("primary")]
+        [TestCase("backup")]
+        [TestCase("backup flush")]
+        [TestCase("primary flush")]
+        public void OnlyFailedRoadSavesRetryWithTheirOriginalGuideAndCheckpoint(string fault)
+        {
+            var writer = new TownDriveSave(memory, drive.Simulation);
+            Assert.That(writer.RetryPending(), Is.False);
+            Assert.That(memory.Writes, Is.Zero);
+            Assert.That(writer.Save(AtLeg(1)), Is.True);
+            var previous = memory.Read(TownDriveSave.Key);
+            if (fault == "read") memory.UnreadableKey = TownDriveSave.Key;
+            if (fault == "primary") memory.DropKey = TownDriveSave.Key;
+            if (fault == "backup") memory.DropKey = TownDriveSave.BackupKey;
+            if (fault == "backup flush") memory.FailFlushAt = memory.Flushes + 1;
+            if (fault == "primary flush") memory.FailFlushAt = memory.Flushes + 2;
+            var target = AtLeg(2);
+            Assert.That(writer.Save(target, true), Is.False);
+            target.checkpointId = target.visited[2] = "invalidated";
+            memory.DropKey = memory.UnreadableKey = null;
+            int attempts = memory.Writes;
+            Assert.That(writer.RetryPending(), Is.True);
+            if (fault == "primary")
+                Assert.That(memory.Writes, Is.EqualTo(attempts + 1), "Do not rotate a verified backup twice.");
+            int writes = memory.Writes, flushes = memory.Flushes;
+            Assert.That(writer.RetryPending(), Is.False);
+            Assert.That(memory.Writes, Is.EqualTo(writes));
+            Assert.That(memory.Flushes, Is.EqualTo(flushes));
+            Assert.That(memory.Read(TownDriveSave.BackupKey), Is.EqualTo(previous));
+            var restored = Load();
+            Assert.That(restored.State.checkpointId, Is.EqualTo("leg-2"));
+            Assert.That(restored.Guide?.Enabled, Is.True);
+        }
+
+        [Test]
+        public void ANewRoadSaveSupersedesTheFailedSnapshot()
+        {
+            var writer = new TownDriveSave(memory, drive.Simulation);
+            memory.DropKey = TownDriveSave.Key;
+            Assert.That(writer.Save(AtLeg(2), true), Is.False);
+            memory.DropKey = null;
+            Assert.That(writer.Save(AtLeg(3)), Is.True);
+            Assert.That(writer.RetryPending(), Is.False);
             Assert.That(Load().State.checkpointId, Is.EqualTo("leg-3"));
         }
 
