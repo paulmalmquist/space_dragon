@@ -232,8 +232,15 @@ namespace SpaceDragon.Playground
                 bool looking = mouse.rightButton.isPressed || Cursor.lockState == CursorLockMode.Locked;
                 if (looking) input.look += Vector2.ClampMagnitude(mouse.delta.ReadValue(), 150) * 0.16f;
                 // A click on the play view captures the mouse; Escape gives it back.
-                if (!paused && mouse.leftButton.wasPressedThisFrame && Cursor.lockState != CursorLockMode.Locked && mouse.position.ReadValue().x > 380 * UiScale)
-                { Cursor.lockState = CursorLockMode.Locked; Cursor.visible = false; }
+                if (!paused && !input.pausePressed && mouse.leftButton.wasPressedThisFrame && Cursor.lockState != CursorLockMode.Locked)
+                {
+                    Vector2 point = mouse.position.ReadValue();
+                    if (Hud.CanCapture(point.x, point.y, promptHeight))
+                    {
+                        Cursor.lockState = CursorLockMode.Locked;
+                        Cursor.visible = false;
+                    }
+                }
             }
             input.move = Vector2.ClampMagnitude(input.move, 1);
             return input;
@@ -977,7 +984,10 @@ namespace SpaceDragon.Playground
         }
 
         // ---------- HUD ----------
-        private float UiScale => Mathf.Max(0.75f, Screen.height / 720f);
+        private readonly GUIContent promptContent = new GUIContent();
+        private float promptHeight = 44;
+        private PracticeHudLayout Hud => new PracticeHudLayout(Screen.width, Screen.height,
+            arena: true, paused: paused, notice: saveNotice.Length > 0);
         private static string Stars(int earned, int possible)
         {
             // Plain characters every built-in font has: * earned, o still possible on this try, - out of reach.
@@ -1032,14 +1042,13 @@ namespace SpaceDragon.Playground
         {
             if (!initialized) return;
             EnsureStyles();
-            float scale = UiScale;
-            GUI.matrix = Matrix4x4.Scale(new Vector3(scale, scale, 1));
-            float width = Screen.width / scale, height = Screen.height / scale;
+            var hud = Hud;
+            GUI.matrix = Matrix4x4.Scale(new Vector3(hud.Scale, hud.Scale, 1));
             var state = session.State;
             var progress = state.progress;
             var rules = layout.rules;
 
-            GUILayout.BeginArea(new Rect(16, 16, 350, paused ? 440 : 212), GUI.skin.box);
+            GUILayout.BeginArea(new Rect(PracticeHudLayout.Margin, PracticeHudLayout.Margin, hud.PanelWidth, hud.PanelHeight), GUI.skin.box);
             GUILayout.Label("LUKE'S ARENA", titleStyle);
             int lapStars = state.lapTime <= rules.courseGold ? 3 : state.lapTime <= rules.courseSilver ? 2 : 1;
             GUILayout.Label("Course  " + Stars(progress.courseStars, state.trial == TrialId.Course && state.lap.Count > 0 ? lapStars : 3), bodyStyle);
@@ -1055,7 +1064,8 @@ namespace SpaceDragon.Playground
             if (paused)
             {
                 GUILayout.Label("Paused. Nobody gets hurt and nothing can be lost.", bodyStyle);
-                GUILayout.Label("WASD / arrows or left stick: move\nSPACE or A: jump · SHIFT or a trigger: sprint, tether in the air\nF or X: the one-button action · G or Y: pounce\nT or B: ask Dad. In his ring he throws you; anywhere else he stuns a robot\nWalk into a lit wall to climb it\nMouse, Q/E or right stick: look · R: recenter", bodyStyle);
+                if (!confirmReset)
+                    GUILayout.Label("WASD / arrows / left stick   Move\nSPACE / A   Jump     SHIFT / trigger   Sprint or tether in the air\nF / X   Action     G / Y   Pounce\nT / B   Stand near Dad for a throw. Step back for a stun.\nWalk into a lit wall to climb\nMouse / Q / E / right stick   Look     R   Recenter", bodyStyle);
                 if (GUILayout.Button("Carry on · Escape / Start", buttonStyle)) SetPaused(false);
                 if (!confirmReset) { if (GUILayout.Button("Clear my stars…", buttonStyle)) confirmReset = true; }
                 else
@@ -1072,8 +1082,9 @@ namespace SpaceDragon.Playground
 
             if (!paused)
             {
-                const float promptWidth = 640;
-                GUI.Box(new Rect((width - promptWidth) / 2, height - 76, promptWidth, 44), Prompt(), promptStyle);
+                promptContent.text = Prompt();
+                promptHeight = Mathf.Max(44, Mathf.Ceil(promptStyle.CalcHeight(promptContent, hud.PromptWidth)) + 4);
+                GUI.Box(new Rect(hud.PromptX, hud.PromptY(promptHeight), hud.PromptWidth, promptHeight), promptContent, promptStyle);
             }
         }
 

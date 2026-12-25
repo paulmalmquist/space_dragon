@@ -44,6 +44,9 @@ test('reopen every practice route that shares an edited save path',()=>{
   assert.deepEqual(impact([root+'Playground/Runtime/ArenaGame.cs']),['LukeArena']);
   assert.deepEqual(impact([root+'Traversal/Core/RelayRunProgress.cs']),['RelayRun']);
 });
+test('send shared practice HUD changes to all three movement scenes',()=>{
+  assert.deepEqual(impact([root+'Traversal/Core/PracticeHudLayout.cs']),['LukePlayground','LukeArena','RelayRun']);
+});
 test('route model, script, audio and shader changes to the right retest',()=>{
   assert.deepEqual(impact([root+'Dogfight/Imported/dragon-oscar-v001.glb'] ),['Dogfight']);
   assert.equal(route(root+'TownDrive/Imported/Meshes/minivan-detailed.glb').label,'Van & cockpit');

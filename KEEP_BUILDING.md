@@ -4,6 +4,8 @@
 
 **Next playable goal** · Get the journey from home, Luke’s Arena with Dad and Dogfight running on the Lenovo. One nudge is enough. The agent handles the setup, retries, recordings and technical checks.
 
+**December 25 · Practice HUD** · [Narrow windows and mouse look](docs/reports/2026-12-25-practice-hud/README.md) cover the two shared layouts on this branch. Verify text and button input in the three traversal players when available. Keep the integration run separate.
+
 **December 25 · Practice recovery** · [Playground, Arena and Relay checks](docs/reports/2026-12-25-practice-recovery/README.md) cover backup protection, reset, combined stars and rooftop recovery on this branch. The three new Windows checks stay open. Start native work with First Contact on integration.
 
 **December 25 · Resume controls and side looks** · [FirstContact-4 and TownDrive-4](docs/reports/2026-12-25-controls/README.md) cover held controls after pause and the van in narrow windows. These changes are on this branch only. Keep the first live run on integration.

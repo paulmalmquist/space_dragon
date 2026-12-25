@@ -243,8 +243,15 @@ namespace SpaceDragon.Playground
                 bool looking = mouse.rightButton.isPressed || Cursor.lockState == CursorLockMode.Locked;
                 if (looking) input.look += Vector2.ClampMagnitude(mouse.delta.ReadValue(), 150) * 0.16f;
                 // A click on the play view captures the mouse; Escape gives it back.
-                if (!paused && mouse.leftButton.wasPressedThisFrame && Cursor.lockState != CursorLockMode.Locked && mouse.position.ReadValue().x > 360 * UiScale)
-                { Cursor.lockState = CursorLockMode.Locked; Cursor.visible = false; }
+                if (!paused && !input.pausePressed && mouse.leftButton.wasPressedThisFrame && Cursor.lockState != CursorLockMode.Locked)
+                {
+                    Vector2 point = mouse.position.ReadValue();
+                    if (Hud.CanCapture(point.x, point.y, promptHeight))
+                    {
+                        Cursor.lockState = CursorLockMode.Locked;
+                        Cursor.visible = false;
+                    }
+                }
             }
             input.move = Vector2.ClampMagnitude(input.move, 1);
             return input;
@@ -511,7 +518,10 @@ namespace SpaceDragon.Playground
         }
 
         // ---------- HUD ----------
-        private float UiScale => Mathf.Max(0.75f, Screen.height / 720f);
+        private readonly GUIContent promptContent = new GUIContent();
+        private float promptHeight = 44;
+        private PracticeHudLayout Hud => new PracticeHudLayout(Screen.width, Screen.height,
+            arena: false, paused: paused, notice: saveNotice.Length > 0);
 
         private string Prompt()
         {
@@ -553,11 +563,10 @@ namespace SpaceDragon.Playground
         {
             if (!initialized) return;
             EnsureStyles();
-            float scale = UiScale;
-            GUI.matrix = Matrix4x4.Scale(new Vector3(scale, scale, 1));
-            float width = Screen.width / scale, height = Screen.height / scale;
+            var hud = Hud;
+            GUI.matrix = Matrix4x4.Scale(new Vector3(hud.Scale, hud.Scale, 1));
 
-            GUILayout.BeginArea(new Rect(16, 16, 330, paused ? 330 : 150), GUI.skin.box);
+            GUILayout.BeginArea(new Rect(PracticeHudLayout.Margin, PracticeHudLayout.Margin, hud.PanelWidth, hud.PanelHeight), GUI.skin.box);
             GUILayout.Label(IsRelay ? "RELAY RUN" : "LUKE'S PLAYGROUND", titleStyle);
             if (IsRelay)
             {
@@ -574,7 +583,8 @@ namespace SpaceDragon.Playground
             {
                 GUILayout.Label("Paused.", bodyStyle);
                 if (IsRelay) routeAssist = GUILayout.Toggle(routeAssist, "Guide forward movement toward the next signal");
-                GUILayout.Label("WASD / arrows or left stick: move\nSPACE or A: jump, again in the air to hop\nSHIFT or a trigger: sprint, tether in the air\nMouse, Q/E or right stick: look · R: recenter", bodyStyle);
+                if (!confirmReset)
+                    GUILayout.Label("WASD / arrows / left stick   Move\nSPACE / A   Jump, then tap again to hop\nSHIFT / trigger   Sprint or tether in the air\nMouse / Q / E / right stick   Look     R   Recenter", bodyStyle);
                 if (GUILayout.Button("Resume · Escape / Start", buttonStyle)) SetPaused(false);
                 if (!confirmReset) { if (GUILayout.Button(IsRelay ? "Replay Relay Run…" : "Reset practice sparks…", buttonStyle)) confirmReset = true; }
                 else
@@ -594,8 +604,9 @@ namespace SpaceDragon.Playground
 
             if (!paused)
             {
-                const float promptWidth = 520;
-                GUI.Box(new Rect((width - promptWidth) / 2, height - 76, promptWidth, 44), Prompt(), promptStyle);
+                promptContent.text = Prompt();
+                promptHeight = Mathf.Max(44, Mathf.Ceil(promptStyle.CalcHeight(promptContent, hud.PromptWidth)) + 4);
+                GUI.Box(new Rect(hud.PromptX, hud.PromptY(promptHeight), hud.PromptWidth, promptHeight), promptContent, promptStyle);
             }
         }
 
