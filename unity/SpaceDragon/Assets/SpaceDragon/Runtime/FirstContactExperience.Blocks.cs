@@ -179,6 +179,9 @@ namespace SpaceDragon.FirstContact
         private void OpenBoard(bool practice)
         {
             movement.Stop();
+            // Reaching the bin on foot ends the approach offer, even on a repeat visit.
+            guideOffered = false;
+            hintTime = 0;
             if (!practice && progress.SetBlocksPutAway(false)) SaveCheckpoint();
             board = new ContactShapeBoard(progress, practice);
             if (blockPanel == null) blockPanel = new ContactBlockPanel();

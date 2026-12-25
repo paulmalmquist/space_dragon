@@ -95,6 +95,26 @@ namespace SpaceDragon.FirstContact
             Debug.Log($"[Phase0Contact] PASS restored {stage} pod={saved.PodRewardCount} installed={saved.InstallCount} notes={saved.SosNotesRestored}");
         }
 
+        // Reload rehearsal only. Walk back by hand after requesting directions.
+        private IEnumerable<Controls> RevisitBin()
+        {
+            CloseBoard();
+            foreach (var input in Rest(.2f)) yield return input;
+            float until = journeySeconds + 3;
+            while (AtMissionTarget() && journeySeconds < until)
+                yield return new Controls { movement = Vector2.down * .6f };
+            RequireJourney(!AtMissionTarget(), "Could not step back from the bin");
+            yield return ActionKey;
+            RequireJourney(guideOffered && !AtMissionTarget(), "First press should only face the bin");
+            foreach (var input in Rest(.2f)) yield return input;
+            foreach (var input in ForwardTo(AtMissionTarget, 3)) yield return input;
+            RequireJourney(AtMissionTarget(), "Could not return to the bin on foot");
+            yield return ActionKey;
+            RequireJourney(board != null && !guideOffered && hintTime <= 0, "Stale directions after reopening the puzzle");
+            RequireJourney(!progress.BlocksPutAway && progress.FittedShapes == 0 && progress.HelpedShapes == 0,
+                "Reopening the puzzle changed progress");
+        }
+
         private IEnumerable<Controls> ReviewContact()
         {
             bool reloadScene = Array.IndexOf(Environment.GetCommandLineArgs(), "-phase0Reload") >= 0;
@@ -177,6 +197,8 @@ namespace SpaceDragon.FirstContact
             foreach (var input in ForwardTo(AtMissionTarget, 5)) yield return input;
             yield return ActionKey;
             RequireJourney(board != null, "Puzzle unavailable");
+            if (reloadScene)
+                foreach (var input in RevisitBin()) yield return input;
             Debug.Log("[P0] SEGMENT blocks");
             foreach (var input in Rest(1.2f)) yield return input;
             // First try a mismatch and one hint. Match the remaining outlines independently.
