@@ -1,4 +1,8 @@
-# Sound design · First Contact and Town Drive
+# Sound design · First Contact, Town Drive and Arena
+
+**03 · Arena with Dad** · [Test record](../../docs/reports/2026-12-25-arena-audio/README.md) · [Comparison](arena.py)
+
+Two rising bells for a successful assist, one padded landing and three quick metallic taps for an optional parry concept. The edit folds to mono at 6.65 seconds. The Arena has no parry event.
 
 **02 · Home to the van** · [Test record](../../docs/reports/2026-12-25-town-drive-audio/README.md) · [Comparison](departure.py)
 
@@ -16,8 +20,8 @@ On the next sound-design request, or a general build nudge when playable work is
 | --- | --- | --- |
 | 01 · ready to audition | First Contact | Eleven original replacements match the current generated clip lengths. Listen to the same 22.5-second edit twice. The second pass starts at 23.5 seconds. |
 | 02 · ready to audition | Home to the van | [Matched open and closing cabin edits](../../docs/reports/2026-12-25-town-drive-audio/README.md) passed four offline checks. Blind listening and speaker checks remain open. |
-| 03 · next | Arena with Dad | Give a successful assist, a tether landing and a parry distinct rhythms. Compare the cues in action and folded into mono. Preserve visual equivalents and soft recovery. |
-| 04 | Oscar in flight | Check the existing roar, beam and warnings against cruise and boost. Preserve protected layers. Keep licensed recordings on the local machine and out of standalone exports. Wait for the Dogfight milestone before changing it. |
+| 03 · ready to audition | Arena with Dad | [Four offline checks](../../docs/reports/2026-12-25-arena-audio/README.md) detected all three rhythms in stereo and mono. Listening and player checks remain open. |
+| 04 · next when eligible | Oscar in flight | Check the existing roar, beam and warnings against cruise and boost. Preserve protected layers. Keep licensed recordings on the local machine and out of standalone exports. Wait for the Dogfight milestone before changing it. |
 | 05 | Musical identities | Carry a single recognizable phrase from wood to an electronic voice as powers develop. Match levels across the three stages. Follow the [music plan](../../docs/audio/MUSIC_PLAN.md) and keep proposals separate from canon. |
 
 ## Reproduce the comparisons
@@ -29,6 +33,8 @@ python3 -m unittest discover -s tools/sound-design -p 'test_sound.py' -v
 python3 tools/sound-design/audition.py --out artifacts/sound/first-contact-01
 python3 -m unittest discover -s tools/sound-design -p 'test_departure.py' -v
 python3 tools/sound-design/departure.py --out artifacts/sound/home-to-van-02
+python3 -m unittest discover -s tools/sound-design -p 'test_arena.py' -v
+python3 tools/sound-design/arena.py --out artifacts/sound/arena-03
 ```
 
 - [baseline.py](baseline.py) checks the reviewed C# source digest and reveal timing before compiling the existing pure PCM renderer in isolation. If the source changes, review its enum, timing and gain rules before accepting a new digest.
