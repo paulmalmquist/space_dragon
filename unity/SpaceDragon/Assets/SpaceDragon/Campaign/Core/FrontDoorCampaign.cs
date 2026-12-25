@@ -64,6 +64,11 @@ namespace SpaceDragon.Campaign.Core
             if (active == null && !new[] { "a.save", "b.save", "c.save" }
                 .Any(name => File.Exists(Path.Combine(root, name)))) return;
 
+            Restore();
+        }
+
+        private void Restore()
+        {
             try { Present(store.Load()); }
             catch (InvalidDataException) { NeedsRecovery = true; }
             catch (NotSupportedException) { NeedsRecovery = true; }
@@ -85,7 +90,15 @@ namespace SpaceDragon.Campaign.Core
         {
             if (NeedsRecovery) throw new InvalidOperationException("Keep the original campaign for recovery.");
             CheckSlot();
-            if (State == null) Present(store.Create());
+            if (State != null) return;
+            try { Present(store.Create()); }
+            catch (InvalidOperationException)
+            {
+                // A previous Create may have written one complete copy before I/O
+                // failed. On a retry, use it rather than trying to overwrite it.
+                Restore();
+                if (NeedsRecovery) throw new InvalidDataException("Could not recover the first save.");
+            }
         }
 
         public void AcknowledgeDay()

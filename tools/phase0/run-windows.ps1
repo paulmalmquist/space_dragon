@@ -20,13 +20,15 @@ $xmlDir = Join-Path $review "TestResults/$runId"
 $receipts = Join-Path $review "BuildReceipts/$runId"
 $summary = Join-Path $review 'BuildReceipts/windows.json'
 $ids = @('FirstContact','TownDrive','LukePlayground','LukeArena','RelayRun','Dogfight','LaunchLab','OrbitLab')
+# Story has its own three-process rehearsal, outside the eight timed routes.
+$choices = @('FrontDoor') + $ids
 # Windows PowerShell -File passes a comma-separated list as a single string.
-$selected = if ($Scenes) { @($Scenes -split ',' | ForEach-Object { $_.Trim() }) } else { $ids }
+$selected = if ($Scenes) { @($Scenes -split ',' | ForEach-Object { $_.Trim() }) } else { $choices }
 foreach ($id in $selected) {
-    if ($id -notin $ids) { throw "Unknown scene '$id'. Choose from $($ids -join ', ')." }
+    if ($id -notin $choices) { throw "Unknown scene '$id'. Choose from $($choices -join ', ')." }
 }
 if ('LaunchLab' -in $selected -or 'OrbitLab' -in $selected) { $selected = @($selected) + @('LaunchLab','OrbitLab') }
-$selected = @($ids | Where-Object { $_ -in $selected })
+$selected = @($choices | Where-Object { $_ -in $selected })
 if ($UseRecordLauncher -and 'TownDrive' -notin $selected) { throw '-UseRecordLauncher needs TownDrive.' }
 $gate = [Threading.Mutex]::new($false, 'Local\SpaceDragonPhase0')
 $locked = $false
@@ -41,7 +43,7 @@ foreach ($id in $ids) {
 }
 $entries.Dogfight.web = New-Entry 'Dogfight' 'WebGL'
 $report = [ordered]@{schema=1; revision=$null; runId=$runId; hardware=$null; editor=$pin
-    preflight='NOT TESTED'; selected=$selected; scenes=@($entries.Values)}
+    preflight='NOT TESTED'; selected=$selected; scenes=@($entries.Values); frontDoor=(New-Entry 'FrontDoor')}
 
 function Save-Summary([switch]$ArchiveOnly) {
     $report.scenes = @($entries.Values)
@@ -56,6 +58,7 @@ function Restore-Unselected {
     if ($last.schema -ne 1 -or $last.preflight -ne 'PASS' -or $last.revision -ne $report.revision -or
         $last.editor -ne $pin -or !$last.scenes) { return }
     $report.previousRunId = $last.runId
+    if ('FrontDoor' -notin $selected -and $last.frontDoor) { $report.frontDoor = $last.frontDoor }
     foreach ($old in $last.scenes) {
         if ($old.id -notin $ids -or $old.id -in $selected -or $old.target -ne 'StandaloneWindows64') { continue }
         # Preserve the original receipt paths and hashes. The dashboard independently
@@ -69,7 +72,7 @@ function Restore-Unselected {
 function Assert-Idle {
     # The Windows Store CLI and persistent licensing helpers also run as unity.exe.
     # Exempt only that known CLI binary. Unknown paths and all Editors remain busy.
-    $busy = Get-Process -Name Unity,SpaceDragon,TownDrive,LukePlayground,LukeArena,RelayRun,SpaceDragonDogfight,SpaceDragonLaunch -ErrorAction SilentlyContinue |
+    $busy = Get-Process -Name Unity,SpaceDragonStory,SpaceDragon,TownDrive,LukePlayground,LukeArena,RelayRun,SpaceDragonDogfight,SpaceDragonLaunch -ErrorAction SilentlyContinue |
         Where-Object { $_.Name -ne 'Unity' -or $_.Path -notmatch '\\WindowsApps\\UnityTechnologies\.UnityCLI_[^\\]+\\app\\unity\.exe$' }
     if ($busy) { throw 'Close the active Unity Editor or Space Dragon player. No process was stopped.' }
 }
@@ -83,7 +86,8 @@ function Test-UnityOutput([string]$line) {
     if ($line.StartsWith(' M')) {
         # SaveAndReimport expands tracked two-line metadata stubs on first use.
         # Only accept a known importer appended to the original, unchanged GUID.
-        if ($path -match '^unity/SpaceDragon/Assets/SpaceDragon/(?:(?:Dogfight|LaunchLab|Playground|TownDrive)/)?Imported/.+\.(?:png|jpg|gltf|glb|wav)\.meta$') {
+        if ($path -match '^unity/SpaceDragon/Assets/SpaceDragon/(?:(?:Dogfight|LaunchLab|Playground|TownDrive)/)?Imported/.+\.(?:png|jpg|gltf|glb|wav)\.meta$' -or
+            $path -match '^unity/SpaceDragon/Assets/SpaceDragon/Runtime/FrontDoor/Resources/Door\w+\.(?:png|jpg)\.meta$') {
             $stub = @(git show "HEAD:$path")
             if ($LASTEXITCODE -ne 0 -or $stub.Count -ne 2 -or $stub[0] -cne 'fileFormatVersion: 2' -or
                 $stub[1] -cnotmatch '^guid: [a-f0-9]{32}$') { return $false }
@@ -97,7 +101,7 @@ function Test-UnityOutput([string]$line) {
     return $false
 }
 function Assert-SourceClean {
-    $changes = @(git -c core.quotepath=false status --porcelain=v1 --untracked-files=all -- unity/SpaceDragon tools/unity tools/phase0 'Record Space Dragon.cmd' 'Start Space Dragon.cmd')
+    $changes = @(git -c core.quotepath=false status --porcelain=v1 --untracked-files=all -- unity/SpaceDragon tools/unity tools/phase0 tools/play 'Play Space Dragon.cmd' 'Run Phase 0.cmd' 'Record Space Dragon.cmd' 'Start Space Dragon.cmd')
     if ($LASTEXITCODE -ne 0) { throw 'Cannot check Unity source status.' }
     $authored = @($changes | Where-Object { !(Test-UnityOutput $_) })
     if ($authored.Count) { throw "Uncommitted source changes. Preserve them before running: $($authored -join ', ')" }
@@ -246,6 +250,33 @@ function Invoke-RecordLauncher($log) {
     if ($null -eq $code -or $code -ne 0) { throw "Record Space Dragon.cmd failed ($code). See $log" }
 }
 
+function Invoke-FrontDoor {
+    $row = $report.frontDoor
+    $stage = 'build'
+    $row.logs += "Logs/$runId/FrontDoor.log"
+    $row.logs += "Logs/$runId/FrontDoor-editor.log"
+    $log = Join-Path $logs 'FrontDoor.log'
+    Write-Host 'Building Space Dragon Story and rehearsing three launches.'
+    try {
+        Assert-Idle
+        if (!$report.StandaloneWindows64) { throw 'Windows module missing.' }
+        $since = [DateTime]::UtcNow
+        & "$root/tools/unity/run-front-door.ps1" -EditorPath $EditorPath -Log "$logs/FrontDoor-editor.log" *>&1 | Tee-Object -FilePath $log
+        Save-Build $row 'FrontDoorWindows/SpaceDragonStory.exe' $since
+        $stage = 'rehearsal'
+        Assert-Idle
+        & node tools/phase0/front-door.mjs $runId *>&1 | Tee-Object -FilePath $log -Append
+        if ($LASTEXITCODE -ne 0) { throw 'Story rehearsal did not finish all three launches.' }
+        foreach ($step in 1,2,3) { $row.logs += "Logs/$runId/FrontDoor/$step.log" }
+        $row.rehearsal = 'PASS'
+    } catch {
+        $row.error = "$stage did not complete"
+        if ($stage -eq 'build') { $row.build = 'FAILED' } else { $row.rehearsal = 'FAILED' }
+        "$_ $($_.ScriptStackTrace)" | Out-File -FilePath $log -Append
+        Write-Warning "FrontDoor $($row.error). See $log"
+    } finally { Save-Summary }
+}
+
 function Invoke-Entry($row, $wrapper, $output, $prefix = '', $cases = '*') {
     $stage = 'setup'
     $started = [DateTime]::UtcNow
@@ -340,6 +371,16 @@ try {
     }
     Save-Summary
     $started = [DateTime]::UtcNow
+    if ('Dogfight' -in $selected -or 'FrontDoor' -in $selected) {
+        foreach ($key in 'ASSET','TEXTURES','MECHANICAL','SKINNING') {
+            $var = 'SPACE_DRAGON_DOGFIGHT_' + $key
+            $previous[$var] = [Environment]::GetEnvironmentVariable($var)
+            [Environment]::SetEnvironmentVariable($var, $null)
+        }
+        $env:SPACE_DRAGON_DOGFIGHT_ASSET = 'oscar-v001'
+        $env:SPACE_DRAGON_DOGFIGHT_TEXTURES = 'bc7'
+    }
+    if ('FrontDoor' -in $selected) { Invoke-FrontDoor }
     if ('FirstContact' -in $selected) { Invoke-Entry $entries.FirstContact run Windows/SpaceDragon.exe }
     if ('TownDrive' -in $selected) { Invoke-Entry $entries.TownDrive run-town-journey TownDriveWindows/TownDrive.exe }
     if ('LukePlayground' -in $selected) {
@@ -352,13 +393,6 @@ try {
         Invoke-Entry $entries.RelayRun run-playground RelayRun/Windows/RelayRun.exe 'relay-' '*.RelayRunTests.*'
     }
     if ('Dogfight' -in $selected) {
-        foreach ($key in 'ASSET','TEXTURES','MECHANICAL','SKINNING') {
-            $var = 'SPACE_DRAGON_DOGFIGHT_' + $key
-            $previous[$var] = [Environment]::GetEnvironmentVariable($var)
-            [Environment]::SetEnvironmentVariable($var, $null)
-        }
-        $env:SPACE_DRAGON_DOGFIGHT_ASSET = 'oscar-v001'
-        $env:SPACE_DRAGON_DOGFIGHT_TEXTURES = 'bc7'
         Invoke-Entry $entries.Dogfight run-dogfight DogfightWindows/SpaceDragonDogfight.exe
         Invoke-Entry $entries.Dogfight.web run-dogfight DogfightWeb
     }
@@ -378,7 +412,8 @@ try {
     }
     & node tools/phase0/review.mjs
     if ($LASTEXITCODE -ne 0) { throw 'Dashboard generation failed.' }
-    if (('Dogfight' -in $selected -and $entries.Dogfight.web.error) -or
+    if (('FrontDoor' -in $selected -and $report.frontDoor.error) -or
+        ('Dogfight' -in $selected -and $entries.Dogfight.web.error) -or
         @($entries.Values | Where-Object { $_.id -in $selected -and $_.error }).Count) {
         throw "Some operations did not complete. Inspect $summary"
     }

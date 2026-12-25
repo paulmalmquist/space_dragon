@@ -6,6 +6,7 @@ import { join, resolve } from 'node:path';
 import { parseArgs } from 'node:util';
 import { mediaFiles, readMedia } from './media.mjs';
 import { contactTiming, contactReload } from './next.mjs';
+import { player as storyPlayer, verify as verifyStory } from './front-door.mjs';
 import { exe, readTiming, summarize } from './measure.mjs';
 
 const repo = resolve(import.meta.dirname, '../..');
@@ -136,7 +137,7 @@ function localBuild(root, item, id, target) {
     const info = JSON.parse(bytes.toString('utf8').replace(/^\uFEFF/, ''));
     if (createHash('sha256').update(bytes).digest('hex') !== buildId || info.result !== 'Succeeded' ||
         info.unityVersion !== '6000.6.7f1' || info.target !== target ||
-        info.output !== (target === 'WebGL' ? 'Builds/DogfightWeb' : 'Builds/' + exe[id])) throw Error();
+        info.output !== (target === 'WebGL' ? 'Builds/DogfightWeb' : 'Builds/' + (id==='FrontDoor' ? storyPlayer : exe[id]))) throw Error();
     return {...counts,build,buildId,error};
   } catch { return {...counts,build:'UNVERIFIED',error:'Missing or mismatched build receipt.'}; }
 }
@@ -204,10 +205,21 @@ export function review(root, revision, unityTree) {
         'Logs/'+windows?.runId+'/'+id+'-StandaloneWindows64.log']),
       timing:timing('play'),transition:timing('transition'),movie:clip(i+1,native.buildId)};
   });
+  const extra = checks(windows?.checks), story = windows?.frontDoor;
+  if (story && story.build !== 'NOT TESTED') {
+    const check = {name:'Space Dragon Story · Start, return home, reopen and continue',passed:false};
+    try {
+      const receipt = localBuild(root,story,'FrontDoor','StandaloneWindows64');
+      if (windows.preflight!=='PASS' || receipt.build!=='BUILT' || receipt.error) throw Error();
+      verifyStory(root,story,read(join(root,story.receipt)));
+      check.passed = true;
+    } catch { warnings.push('Space Dragon Story · Check the combined build and three launch logs.'); }
+    extra.push(check);
+  }
   return { revision, scenes, managed, warnings, highlights:clip(0), run:windows?.runId,
     blocker:typeof windows?.blocker === 'string' ? windows.blocker : null,
-    checks:checks(windows?.checks),issues:strings(windows?.issues),
-    logs:localFiles(root,[...strings(windows?.logs),'BuildReceipts/windows.json','TestResults/managed.json',
+    checks:extra,issues:strings(windows?.issues),
+    logs:localFiles(root,[...strings(windows?.logs),...strings(story?.logs),story?.receipt,'BuildReceipts/windows.json','TestResults/managed.json',
       'Logs/'+windows?.runId+'/preflight.log','Logs/'+windows?.runId+'/import.log']),
     hardware:windows?.hardware, preflight:windows?.preflight ?? 'NOT TESTED' };
 }

@@ -7,6 +7,7 @@ import { dirname, join } from 'node:path';
 import { outcomes, requirePassed } from '../tools/phase0/player.mjs';
 import { exe } from '../tools/phase0/measure.mjs';
 import { review } from '../tools/phase0/review.mjs';
+import { player, rehearse } from '../tools/phase0/front-door.mjs';
 import { plan, setAside, townCases, watchDogfightFilm, watchFilm } from '../tools/phase0/next.mjs';
 
 const revision = 'a'.repeat(40);
@@ -76,9 +77,9 @@ const journey=[...approach,map,...mission,finish];
 const reload=[...approach,map,transition,map,...mission,transition,done,finish];
 const stamp=events=>['[P0] READY',...events,'[P0] DONE'].map((e,i)=>i.toFixed(5)+' '+e);
 
-test('cold start plans seven players for eight scenes without writing a report',t=>{
+test('cold start plans Story followed by seven standalone players without writing a report',t=>{
   const {repo}=fixture(t);
-  assert.deepEqual(plan(repo,revision).build,[first,'TownDrive','LukePlayground','LukeArena','RelayRun','Dogfight','LaunchLab']);
+  assert.deepEqual(plan(repo,revision).build,['FrontDoor',first,'TownDrive','LukePlayground','LukeArena','RelayRun','Dogfight','LaunchLab']);
   assert.deepEqual(plan(repo,revision).play,[]);
 });
 test('wrong revision, failed preflight and ambiguous reports stop before a build',t=>{
@@ -373,7 +374,7 @@ test('a fresh start keeps the last players and evidence, then plans every build'
   assert.equal(first,join(repo,'../Space Dragon players/2026-12-25-aaaaaaa'));
   assert(existsSync(join(first,'Builds/Windows/SpaceDragon.exe')));
   assert.equal(JSON.parse(readFileSync(join(first,'evidence/BuildReceipts/windows.json'),'utf8')).revision,report.revision);
-  assert.equal(plan(repo,'b'.repeat(40)).build.length,7);
+  assert.equal(plan(repo,'b'.repeat(40)).build.length,8);
   build();
   next();
   assert.equal(setAside(repo,day),first+'-2');
@@ -399,4 +400,86 @@ test('a fresh start moves a linked evidence folder, not what it holds, and undoe
   const target=setAside(repo,day);
   assert(lstatSync(join(target,'evidence')).isSymbolicLink());
   assert(existsSync(join(home,'BuildReceipts/test/FirstContact.json')));
+});
+
+function storyFixture(t) {
+  const {repo,put,report,next} = fixture(t);
+  const builds = join(repo,'unity/SpaceDragon/Builds');
+  const root = join(repo,'artifacts/phase-0-review');
+  const folder = join(root,'Logs/test');
+  mkdirSync(folder,{recursive:true});
+  const receipt = 'BuildReceipts/test/FrontDoor-StandaloneWindows64.json';
+  const info = {target,unityVersion:editor,result:'Succeeded',output:'Builds/'+player,bytes:100,
+    buildGuid:'0123456789abcdef0123456789abcdef',
+    scenes:['FrontDoor','FirstContact','TownDrive','LukePlayground','LukeArena',
+      'RelayRun','Dogfight','LaunchLab','OrbitLab'].map(id=>'Assets/'+id+'.unity')};
+  const install = () => {
+    put(player,'test',builds);
+    put(player.replace('.exe','_Data/globalgamemanagers'),'test',builds);
+    put(join(dirname(player),'UnityPlayer.dll'),'test',builds);
+    put(join(dirname(player),'build-receipt.json'),info,builds);
+    report.frontDoor = {id:'FrontDoor',runId:'test',build:'BUILT',target,receipt,buildId:put(receipt,info)};
+  };
+  const proof = step=>'[FrontDoor] BUILD '+info.buildGuid+'\r\n[FrontDoor] PASS '+step+'\r\n';
+  return {repo,report,root,folder,info,install,proof,next};
+}
+
+test('Story reopens the same disposable save in three distinct processes and rechecks every log',t=>{
+  const {repo,report,root,folder,install,proof,next} = storyFixture(t);
+  install();
+  const calls = [];
+  const launch = (file,args,options) => {
+    const step = args[args.indexOf('-frontDoorRehearsal')+1];
+    assert.equal(file,join(repo,'unity/SpaceDragon/Builds',player));
+    assert.equal(options.cwd,dirname(file));
+    assert(!args.includes('-phase0Probe'));
+    const save = options.env.SD_FRONT_DOOR_OUTPUT;
+    assert.equal(save,join(folder,'FrontDoor/saves'));
+    const marker = join(save,'mock-save');
+    if (step==='1') assert(!existsSync(marker));
+    else assert.equal(readFileSync(marker,'utf8'),String(Number(step)-1));
+    writeFileSync(marker,step);
+    writeFileSync(args[args.indexOf('-logFile')+1],proof(step));
+    calls.push(step);
+    return {status:0};
+  };
+  rehearse(repo,'test',launch);
+  assert.deepEqual(calls,['1','2','3']);
+  assert.throws(()=>rehearse(repo,'test',launch),/EEXIST/);
+  assert.match(next().blocked.join(),/missing story rehearsal/);
+  report.frontDoor.rehearsal='PASS';
+  assert.equal(next().frontDoor,'PASS');
+  assert(!next().build.includes('FrontDoor'));
+  assert.equal(review(root,revision).checks[0].passed,true);
+  const second = join(folder,'FrontDoor/2.log');
+  for (const invalid of ['', proof(1), proof(2)+proof(2), proof(2).replace('0123','4321'), proof(2)+'[FrontDoor] FAIL',
+    'NullReferenceException: component\n'+proof(2),'Shader error in URP\n'+proof(2)]) {
+    writeFileSync(second,invalid);
+    assert.match(next().blocked.join(),/FrontDoor/);
+    assert.equal(review(root,revision).checks[0].passed,false);
+  }
+});
+
+test('Story halts on an early close, nonzero exit, or a player missing Orbit',t=>{
+  for (const issue of ['early-close','exit-code','missing-scene']) {
+    const {repo,info,install,proof} = storyFixture(t);
+    if (issue==='missing-scene') info.scenes.pop();
+    install();
+    let attempts = 0;
+    const launch = (_,args) => {
+      attempts++;
+      writeFileSync(args[args.indexOf('-logFile')+1],issue==='early-close' ? '' : proof(1));
+      return {status:issue==='exit-code' ? 1 : 0};
+    };
+    assert.throws(()=>rehearse(repo,'test',launch),/story/);
+    assert.equal(attempts,issue==='missing-scene'?0:1);
+  }
+});
+
+test('Story preserves an existing player even when the archive is missing its receipt',t=>{
+  const {report,install,next} = storyFixture(t);
+  install();
+  delete report.frontDoor;
+  assert.match(next().blocked.join(),/preserve existing story build/);
+  assert(!next().build.includes('FrontDoor'));
 });

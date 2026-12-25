@@ -4,6 +4,7 @@ param([string]$Repo = (Join-Path $PSScriptRoot '../..'), [switch]$List)
 $ErrorActionPreference = 'Stop'
 $Repo = (Resolve-Path -LiteralPath $Repo).Path
 $games = @(
+  @{ name = 'Space Dragon Story'; exe = 'FrontDoorWindows/SpaceDragonStory.exe' }
   @{ name = 'Home, the van and the garden center'; exe = 'TownDriveWindows/TownDrive.exe'; receipt = 'town-drive-build-receipt.json' }
   @{ name = "Luke's Arena with Dad"; exe = 'Arena/Windows/LukeArena.exe' }
   @{ name = 'Dogfight'; exe = 'DogfightWindows/SpaceDragonDogfight.exe' }

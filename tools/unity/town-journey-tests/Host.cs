@@ -22,7 +22,7 @@ namespace UnityEngine
     internal static class PlayerPrefs
     {
         public static bool HasKey(string key) => throw new NotSupportedException();
-        public static string GetString(string key) => throw new NotSupportedException();
+        public static string GetString(string key, string fallback = "") => throw new NotSupportedException();
         public static void SetString(string key, string value) => throw new NotSupportedException();
         public static void Save() => throw new NotSupportedException();
     }

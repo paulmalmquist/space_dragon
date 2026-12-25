@@ -114,6 +114,29 @@ namespace SpaceDragon.TownDrive.Runtime
         [DllImport("__Internal")] private static extern void TownDriveReceiveSnapshot(string json);
 #endif
         public TownDriveSession Session=>session;
+        private ITownDrivePreferences storyStore;
+        private Func<bool> storyReturn;
+        private Func<Rect, Rect> storyLayout;
+        private bool returnPending;
+        public bool StoryReady => ready && storyStore != null;
+
+        public void UseStorySlot(ITownDrivePreferences store, bool lessMotion, Func<bool> returned, Func<Rect, Rect> layout)
+        {
+            if (session != null) throw new InvalidOperationException("Set the story slot before Start.");
+            storyStore = store ?? throw new ArgumentNullException(nameof(store));
+            storyReturn = returned ?? throw new ArgumentNullException(nameof(returned));
+            storyLayout = layout;
+            steadyCamera = lessMotion;
+        }
+
+        public void SetStoryMotion(bool lessMotion) => steadyCamera = lessMotion;
+        public void FlushStory()
+        {
+            if (!StoryReady) return;
+            RetryPendingSaves();
+            if (returnPending && session.Find.Saved && storyReturn()) returnPending = false;
+        }
+
         public void ConfigurePipeline(RenderPipelineAsset pipeline)=>townDrivePipeline=pipeline;
         public void Configure(TextAsset data,Transform car,Camera camera,GameObject[] traffic,GameObject[] pedestrians,AnimationClip[] walks,DriveObstacle[] obstacles=null)
         {
@@ -131,7 +154,7 @@ namespace SpaceDragon.TownDrive.Runtime
                 }
                 if(playerRoot==null||driveCamera==null)throw new InvalidOperationException("Town Drive scene has no car or camera binding.");
                 var data=TownDriveJson.Load(routeData);var simulation=new DriveSimulation(new DriveRoute(data.route));
-                ITownDrivePreferences preferences = JourneyPreferences();
+                ITownDrivePreferences preferences = storyStore ?? JourneyPreferences();
                 save = new TownDriveSave(preferences, simulation);
                 var find = new DriveGardenSave(preferences.Read, preferences.Write, preferences.Flush);
                 session = new TownDriveSession(data, save.Load(), sceneObstacles, find);
@@ -227,10 +250,10 @@ namespace SpaceDragon.TownDrive.Runtime
             if(keyboard!=null)
             {
                 if (keyboard.mKey.wasPressedThisFrame) steadyCamera = !steadyCamera;
-                bool escape = keyboard.escapeKey.wasPressedThisFrame;
+                bool escape = storyStore == null && keyboard.escapeKey.wasPressedThisFrame;
                 bool use = keyboard.fKey.wasPressedThisFrame;
                 if (session.Garden != null && escape && !session.Paused) { LeaveStore(); return; }
-                if (escape || keyboard.pKey.wasPressedThisFrame) TogglePause();
+                if (escape || (storyStore == null && keyboard.pKey.wasPressedThisFrame)) TogglePause();
                 else if (session.Garden != null) {
                     if (!session.Paused && (use || keyboard.spaceKey.wasPressedThisFrame)) UseGarden();
                     GardenLook(keyboard);
@@ -310,7 +333,11 @@ namespace SpaceDragon.TownDrive.Runtime
         }
         private void OnApplicationFocus(bool focused) { if (!focused) SuspendDrive(); }
         private void OnApplicationPause(bool paused) { if (paused) SuspendDrive(); }
-        private void OnApplicationQuit() => RetryPendingSaves();
+        private void OnApplicationQuit()
+        {
+            if (StoryReady) FlushStory();
+            else RetryPendingSaves();
+        }
 
         private void SuspendDrive()
         {
@@ -624,8 +651,12 @@ namespace SpaceDragon.TownDrive.Runtime
             }
             DrawJourney();
             DrawTransition();
+            if (returnPending && GUI.Button(new Rect(Screen.width * .5f - 144, Screen.height * .5f, 288, 46),
+                "Trip not saved. Try again")) FlushStory();
             var hud = new TownDriveHudLayout(Screen.width, Screen.height, TownDriveHudLayout.HasNotice(save.Status));
-            if (GUI.Button(new Rect(hud.PauseX, 18, hud.PauseWidth, 30), "Pause")) TogglePause();
+            var pause = new Rect(hud.PauseX, 18, hud.PauseWidth, 30);
+            if (storyLayout != null) pause = storyLayout(pause);
+            if (GUI.Button(pause, "Pause")) TogglePause();
         }
 
         private GUIStyle pauseText;

@@ -78,9 +78,17 @@ namespace SpaceDragon.TownDrive.Runtime
         private void LeaveStore()
         {
             bool continuous = session.ReadyForRoad && session.LotConnected;
+            // Pause / Escape can also call LeaveStore. Only the full walk back,
+            // reboarding and drive out count towards the story.
+            bool returned = StoryReady && session.ReadyForRoad && session.Garden.Collected && session.Garden.AtVan;
             if (!session.ReturnToVan()) return;
             gardenSound?.Stop();
             OnCheckpointChanged(session.State);
+            if (returned)
+            {
+                returnPending = true;
+                FlushStory();
+            }
             nursery?.Show(false);
             driverHinge?.Pose(0);
             cabin = returnCabin;

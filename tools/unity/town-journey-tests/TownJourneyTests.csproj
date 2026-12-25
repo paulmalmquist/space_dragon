@@ -8,6 +8,8 @@
     <!-- Compile production sources in place. No fork of the game simulation. -->
     <Compile Include="$(Root)/Core/*.cs;$(Root)/UnityRuntime/TownDriveJson.cs" />
     <Compile Include="$(Root)/Runtime/TownDriveSession.cs;$(Root)/Runtime/TownDriveSave.cs" />
+    <Compile Include="$(Root)/../Runtime/FrontDoor/StoryBridgeStore.cs" />
+    <Compile Include="$(Root)/../Runtime/FirstContactStorage.cs;$(Root)/../Runtime/FirstContactProgress.cs;$(Root)/../Runtime/ContactBlocks.cs" />
     <Compile Include="$(Root)/Runtime/TownDriveCockpitGeometry.cs;$(Root)/Tests/Runtime/TownDriveCockpitTests.cs" />
     <Compile Include="$(Root)/Runtime/TownDriveFleet.cs;$(Root)/Tests/Runtime/TownDriveFleetTests.cs" />
     <Compile Include="$(Root)/Tests/EditMode/TownDriveCoreTests.cs" />

@@ -386,7 +386,7 @@ namespace SpaceDragon.Playground
             for (double end = time + 1.5; time < end;) yield return default;
             DontDestroyOnLoad(gameObject);
             SceneManager.sceneLoaded += SummitLoaded;
-            SceneManager.LoadScene(0);
+            SceneManager.LoadScene(park.gameObject.scene.buildIndex);
             for (double end = time + 2; time < end;) yield return default;
             bool restored = park.Session != game && park.Session.SparkCount == 4 && park.Session.IsCollected(RelayRunData.Receiver)
                 && Hero.groundId == "tower" && !relay.Aboard;

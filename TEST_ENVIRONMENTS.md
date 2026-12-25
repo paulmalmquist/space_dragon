@@ -1,8 +1,8 @@
 # Space Dragon · Test environments
 
-**First run** · Start First Contact at the desk. Return from the yard, quit twice and check the map and installation. Then drive to aisle 55. [Runbook](tools/phase0/README.md) · [How to update this list](tools/environments/README.md)
+**First run** · Open Space Dragon Story from the play menu. Start from the picture, follow the signal and return home. Close and reopen the game. Continue after sunrise and check the saved map. Quit mid-scene and resume without a second reward. [Runbook](tools/phase0/README.md) · [How to update this list](tools/environments/README.md)
 
-Eight scenes share seven Windows players. Five scenes are tracked directly. Setup generates the three traversal scenes. Every box below is a test to perform. The [evidence log](docs/reports/2026-12-25-environments/README.md) keeps source checks separate from live play.
+The combined Story player has a generated title and all eight scenes. Seven standalone Windows programs keep their own checks. Setup generates the three traversal scenes. Every box below is a test to perform. The [evidence log](docs/reports/2026-12-25-environments/README.md) keeps source checks separate from live play.
 
 [Native routes](#native-routes) · [Asset groups](#asset-groups) · [Home and town](#home-and-town) · [Campaign](#campaign) · [Practice](#practice) · [Cross-scene checks](#cross-scene-checks) · [Completion](#completion)
 
@@ -12,7 +12,7 @@ Use disposable saves. Run a clean build and check the actual Unity test count, t
 
 ### 1 · First Contact
 
-[House · yard · Assembly](unity/SpaceDragon/Assets/SpaceDragon/Generated/FirstContact.unity) · [Route receipt](docs/reports/2026-12-21-phase-0/FirstContact.md) · 167 assigned files
+[House · yard · Assembly](unity/SpaceDragon/Assets/SpaceDragon/Generated/FirstContact.unity) · [Route receipt](docs/reports/2026-12-21-phase-0/FirstContact.md) · 183 assigned files
 
 Player target under `unity/SpaceDragon/Builds/` · `Windows/SpaceDragon.exe`
 
@@ -29,7 +29,7 @@ Player target under `unity/SpaceDragon/Builds/` · `Windows/SpaceDragon.exe`
 
 ### 2 · Town Drive
 
-[Front door · van · aisle 55](unity/SpaceDragon/Assets/SpaceDragon/TownDrive/Generated/TownDrive.unity) · [Route receipt](docs/reports/2026-12-21-phase-0/TownDrive.md) · 2348 assigned files
+[Front door · van · aisle 55](unity/SpaceDragon/Assets/SpaceDragon/TownDrive/Generated/TownDrive.unity) · [Route receipt](docs/reports/2026-12-21-phase-0/TownDrive.md) · 2364 assigned files
 
 Player target under `unity/SpaceDragon/Builds/` · `TownDriveWindows/TownDrive.exe`
 
@@ -45,7 +45,7 @@ Player target under `unity/SpaceDragon/Builds/` · `TownDriveWindows/TownDrive.e
 
 ### 3 · Luke’s Playground
 
-[Playset · swing · rooftop](unity/SpaceDragon/Assets/SpaceDragon/Playground/Editor/LukePlaygroundScene.cs) · [Route receipt](docs/reports/2026-12-21-phase-0/LukePlayground.md) · 59 assigned files
+[Playset · swing · rooftop](unity/SpaceDragon/Assets/SpaceDragon/Playground/Editor/LukePlaygroundScene.cs) · [Route receipt](docs/reports/2026-12-21-phase-0/LukePlayground.md) · 75 assigned files
 
 Player target under `unity/SpaceDragon/Builds/` · `Playground/Windows/LukePlayground.exe`
 
@@ -56,7 +56,7 @@ Player target under `unity/SpaceDragon/Builds/` · `Playground/Windows/LukePlayg
 
 ### 4 · Luke’s Arena
 
-[Ability course · ring · stealth yard](unity/SpaceDragon/Assets/SpaceDragon/Playground/Editor/LukeArenaScene.cs) · [Route receipt](docs/reports/2026-12-21-phase-0/LukeArena.md) · 67 assigned files
+[Ability course · ring · stealth yard](unity/SpaceDragon/Assets/SpaceDragon/Playground/Editor/LukeArenaScene.cs) · [Route receipt](docs/reports/2026-12-21-phase-0/LukeArena.md) · 83 assigned files
 
 Player target under `unity/SpaceDragon/Builds/` · `Arena/Windows/LukeArena.exe`
 
@@ -67,7 +67,7 @@ Player target under `unity/SpaceDragon/Builds/` · `Arena/Windows/LukeArena.exe`
 
 ### 5 · Relay Run
 
-[District · bridge · return flight](unity/SpaceDragon/Assets/SpaceDragon/Playground/Editor/RelayRunScene.cs) · [Route receipt](docs/reports/2026-12-21-phase-0/RelayRun.md) · 68 assigned files
+[District · bridge · return flight](unity/SpaceDragon/Assets/SpaceDragon/Playground/Editor/RelayRunScene.cs) · [Route receipt](docs/reports/2026-12-21-phase-0/RelayRun.md) · 84 assigned files
 
 Player target under `unity/SpaceDragon/Builds/` · `RelayRun/Windows/RelayRun.exe`
 
@@ -78,7 +78,7 @@ Player target under `unity/SpaceDragon/Builds/` · `RelayRun/Windows/RelayRun.ex
 
 ### 6 · Dogfight
 
-[Oscar · weapons · repair](unity/SpaceDragon/Assets/SpaceDragon/Dogfight/Generated/Dogfight.unity) · [Route receipt](docs/reports/2026-12-21-phase-0/Dogfight.md) · 481 assigned files
+[Oscar · weapons · repair](unity/SpaceDragon/Assets/SpaceDragon/Dogfight/Generated/Dogfight.unity) · [Route receipt](docs/reports/2026-12-21-phase-0/Dogfight.md) · 497 assigned files
 
 Player target under `unity/SpaceDragon/Builds/` · `DogfightWindows/SpaceDragonDogfight.exe`
 
@@ -88,7 +88,7 @@ Player target under `unity/SpaceDragon/Builds/` · `DogfightWindows/SpaceDragonD
 
 ### 7 · Launch Lab
 
-[Pad · flight sequence · skip](unity/SpaceDragon/Assets/SpaceDragon/LaunchLab/Generated/LaunchLab.unity) · [Route receipt](docs/reports/2026-12-21-phase-0/LaunchLab.md) · 62 assigned files
+[Pad · flight sequence · skip](unity/SpaceDragon/Assets/SpaceDragon/LaunchLab/Generated/LaunchLab.unity) · [Route receipt](docs/reports/2026-12-21-phase-0/LaunchLab.md) · 78 assigned files
 
 Player target under `unity/SpaceDragon/Builds/` · `LaunchWindows/SpaceDragonLaunch.exe`
 
@@ -98,7 +98,7 @@ Player target under `unity/SpaceDragon/Builds/` · `LaunchWindows/SpaceDragonLau
 
 ### 8 · Orbit Lab
 
-[Additive scene · steering · replay](unity/SpaceDragon/Assets/SpaceDragon/LaunchLab/Generated/OrbitLab.unity) · [Route receipt](docs/reports/2026-12-21-phase-0/OrbitLab.md) · 47 assigned files
+[Additive scene · steering · replay](unity/SpaceDragon/Assets/SpaceDragon/LaunchLab/Generated/OrbitLab.unity) · [Route receipt](docs/reports/2026-12-21-phase-0/OrbitLab.md) · 63 assigned files
 
 Player target under `unity/SpaceDragon/Builds/` · `LaunchWindows/SpaceDragonLaunch.exe`
 
@@ -108,7 +108,7 @@ Player target under `unity/SpaceDragon/Builds/` · `LaunchWindows/SpaceDragonLau
 
 ## Asset groups
 
-3063 unique tracked files in 37 groups. Counts include scripts, settings, source records and comparison assets. Shared files appear once here. Scene assignments identify where to retest a change. They do not establish runtime use. The [offline index](tools/environments/README.md) lists individual files.
+3079 unique tracked files in 38 groups. Counts include scripts, settings, source records and comparison assets. Shared files appear once here. Scene assignments identify where to retest a change. They do not establish runtime use. The [offline index](tools/environments/README.md) lists individual files.
 
 For each affected group, check rights and source, scale, pivots, collisions, material and sound at player distance, reverse travel, performance and rollback. Preserve metadata. Respect [protected items](docs/decisions/2026-12-24-assets-without-review.md).
 
@@ -142,6 +142,7 @@ For each affected group, check rights and source, scale, pivots, collisions, mat
 - [ ] **Shared renderer & instrumentation** · 6 · FirstContact, TownDrive, LukePlayground, LukeArena, RelayRun, Dogfight, LaunchLab, OrbitLab
 - [ ] **Signal & suit sound bank** · 9 · FirstContact
 - [ ] **Stealth & assistance** · 7 · LukeArena
+- [ ] **Story title, saves & scene changes** · 16 · FirstContact, TownDrive, LukePlayground, LukeArena, RelayRun, Dogfight, LaunchLab, OrbitLab
 - [ ] **Suit sound bank** · 6 · FirstContact, LukeArena
 - [ ] **Surfaces & lighting** · 1317 · TownDrive
 - [ ] **Town comparison** · 36 · TownDrive
@@ -309,7 +310,7 @@ These are the 24 review questions, linked to current test targets or comparison 
 
 ## Completion
 
-- [ ] **Native evidence** — Build and boot all seven players serially, time all eight routes, inspect all eight separate captures and finish both Dogfight browser paths.
+- [ ] **Native evidence** — Run the three-launch Story rehearsal, build and boot the seven standalone players serially, time all eight routes, inspect all eight separate captures and finish both Dogfight browser paths.
 - [ ] **First family play** — Open journey, Arena with Dad and Dogfight from a closed desktop. Keep actual observations private. Fix first-run problems before adding presentation.
 - [ ] **Continue** — Resume the correct mission after restart, interrupted save and upgrade. Repeat pickup, installation and assistance without duplicate progress, practice leakage or false mastery.
 - [ ] **Campaign** — Exercise the approved route from the opening through Viera. Play Market Moon M1 before M2. Revisit rescued machines and confirm persistent changes. Resolve draft content before treating it as required.

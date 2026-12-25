@@ -88,7 +88,7 @@ namespace SpaceDragon.FirstContact
 
         private void CheckSave(BlocksStage stage)
         {
-            var saved = FirstContactProgress.Restore(new FirstContactStorage(new JourneyStore()).Load());
+            var saved = FirstContactProgress.Restore(new FirstContactStorage(storyStore ?? new JourneyStore()).Load());
             RequireJourney(saved.PodRewardCount == 1 && saved.ScanStored && saved.MapOnline && saved.Stage == stage &&
                 saved.InstallCount == progress.InstallCount && saved.SosNotesRestored == progress.SosNotesRestored &&
                 saved.HelpedShapes == progress.HelpedShapes && saved.FittedShapes == progress.FittedShapes, "Checkpoint changed on reload");
@@ -117,12 +117,12 @@ namespace SpaceDragon.FirstContact
 
         private IEnumerable<Controls> ReviewContact()
         {
-            bool reloadScene = Array.IndexOf(Environment.GetCommandLineArgs(), "-phase0Reload") >= 0;
+            bool reloadScene = storyStore == null && Array.IndexOf(Environment.GetCommandLineArgs(), "-phase0Reload") >= 0;
             if (reloadStep == 0)
             {
                 Debug.Log("[P0] READY");
                 Debug.Log("[P0] SEGMENT transition");
-                yield return new Controls { toggleSound = true };
+                yield return new Controls { toggleSound = storyStore == null };
                 foreach (var input in Rest(.25f)) yield return input;
                 Debug.Log("[P0] SEGMENT launch");
                 if (reloadScene)
@@ -166,12 +166,17 @@ namespace SpaceDragon.FirstContact
                 foreach (var input in Rest(.6f)) yield return input;
                 yield return ActionKey;
                 CheckSave(BlocksStage.Map);
+                if (StoryRehearsing)
+                {
+                    StoryRehearsing = false;
+                    yield break;
+                }
                 foreach (var input in Rest(2.2f)) yield return input;
                 if (reloadScene)
                 {
                     reloadStep = 1;
                     Debug.Log("[P0] SEGMENT transition");
-                    SceneManager.LoadScene(0);
+                    SceneManager.LoadScene(gameObject.scene.buildIndex);
                     while (true) yield return default;
                 }
             }
@@ -297,7 +302,7 @@ namespace SpaceDragon.FirstContact
             {
                 reloadStep = 2;
                 Debug.Log("[P0] SEGMENT transition");
-                SceneManager.LoadScene(0);
+                SceneManager.LoadScene(gameObject.scene.buildIndex);
                 while (true) yield return default;
             }
         }

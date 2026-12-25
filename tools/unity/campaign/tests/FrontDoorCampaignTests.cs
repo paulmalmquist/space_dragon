@@ -45,6 +45,20 @@ namespace SpaceDragon.Campaign.Tests
             Assert.That(Open().State.Checkpoint, Is.EqualTo("arrival"));
         }
 
+        [Test]
+        public void RetryingTheFirstStartCanUseAnInterruptedFirstWrite()
+        {
+            var door = Open();
+            var saved = new CampaignStore(Root, () => now).Create();
+            File.Delete(Directory.GetFiles(Root, "*.save").First());
+            now = now.AddDays(1);
+            door.Begin();
+            Assert.That(door.State.Recovered);
+            Assert.That(door.State.StartedUtc, Is.EqualTo(saved.StartedUtc));
+            Assert.That(door.State.Generation, Is.EqualTo(saved.Generation));
+            Assert.That(door.Title.Next, Is.EqualTo(Opening));
+        }
+
         // Each bit omits an earlier callback. Terminal scene proof must still restore
         // everything on the next launch, even if the process died at the handoff.
         [Test]

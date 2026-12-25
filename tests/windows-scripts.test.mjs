@@ -9,6 +9,7 @@ import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { townCases } from '../tools/phase0/next.mjs';
 import { exe } from '../tools/phase0/measure.mjs';
+import { player } from '../tools/phase0/front-door.mjs';
 
 const shell = ['pwsh', process.env.PWSH_PATH].filter(Boolean)
   .find(name => spawnSync(name, ['-NoProfile', '-Command', 'exit 0']).status === 0);
@@ -17,11 +18,12 @@ const pwsh = (...args) => execFileSync(shell, ['-NoProfile', ...args], { encodin
 
 test('the play menu knows every player the runner builds', () => {
   const menu = readFileSync('tools/play/menu.ps1', 'utf8');
+  assert.equal(menu.match(/exe = '([^']+)'/)[1], player);
   for (const file of new Set(Object.values(exe))) assert(menu.includes("'" + file + "'"), file);
 });
 
 test('every Windows script can be read', { skip }, () => {
-  const files = execFileSync('git', ['ls-files', '-z', '*.ps1'], { encoding: 'utf8' }).split('\0').filter(Boolean);
+  const files = execFileSync('git', ['ls-files', '--cached', '--others', '--exclude-standard', '-z', '*.ps1'], { encoding: 'utf8' }).split('\0').filter(Boolean);
   assert(files.length > 10);
   const list = files.map(f => "'" + resolve(f).replaceAll("'", "''") + "'").join(',');
   const found = pwsh('-Command', `foreach ($f in @(${list})) { $t = $null; $e = $null
@@ -43,7 +45,7 @@ test('the play menu opens the newest finished game and skips a failed build', { 
   const now = join(parent, 'game/unity/SpaceDragon/Builds');
   const before = join(parent, 'Space Dragon players/2026-12-21-d51f877/Builds');
   const put = (folder, id, result, when) => {
-    const file = join(folder, exe[id]);
+    const file = join(folder, id==='FrontDoor' ? player : exe[id]);
     mkdirSync(dirname(file), { recursive: true });
     writeFileSync(file, 'player');
     const receipt = join(dirname(file), id === 'TownDrive' ? 'town-drive-build-receipt.json' : 'build-receipt.json');
@@ -51,15 +53,17 @@ test('the play menu opens the newest finished game and skips a failed build', { 
     utimesSync(receipt, when, when);
   };
   const monday = new Date(2026, 11, 21, 17, 29), friday = new Date(2026, 11, 25, 12, 5);
+  put(now, 'FrontDoor', 'Succeeded', friday);
   put(now, 'TownDrive', 'Succeeded', friday);
   put(before, 'TownDrive', 'Succeeded', monday);
   put(now, 'LukeArena', 'Failed', friday);
   put(before, 'LukeArena', 'Succeeded', monday);
   const menu = pwsh('-File', 'tools/play/menu.ps1', '-Repo', join(parent, 'game'), '-List');
   const line = name => menu.split(/\r?\n/).find(l => l.includes(name));
+  assert.match(line('Space Dragon Story'), /^  1 .*built Dec 25, 12:05 PM/);
   assert.match(line('garden center'), /built Dec 25, 12:05 PM/);
   assert.match(line('Arena with Dad'), /built Dec 21, 5:29 PM/);
   assert.match(line('Dogfight'), /not built yet/);
-  // Orbit opens from Liftoff, so eight scenes make seven lines.
-  assert.equal(menu.match(/^ {2}\d /gm).length, new Set(Object.values(exe)).size);
+  // Story first, then seven standalone programs. Orbit opens from Liftoff.
+  assert.equal(menu.match(/^ {2}\d /gm).length, 1 + new Set(Object.values(exe)).size);
 });
