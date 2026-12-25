@@ -38,14 +38,16 @@ namespace SpaceDragon.FirstContact
             try
             {
                 if (journey.MoveNext()) return journey.Current;
-                Debug.Log("[Phase0Contact] PASS journey");
+                if (storyStore == null) Debug.Log("[Phase0Contact] PASS journey");
+                else Debug.Log("[FrontDoor] Opening reached the saved map.");
             }
             catch (Exception error)
             {
                 Debug.LogError($"[Phase0Contact] FAIL t={journeySeconds:F2} stage={progress.Stage} position={player.transform.position} {error}");
+                if (StoryRehearsing) Application.Quit(1);
             }
             journeyDone = true;
-            Debug.Log("[P0] DONE");
+            if (storyStore == null) Debug.Log("[P0] DONE");
             return default;
         }
 

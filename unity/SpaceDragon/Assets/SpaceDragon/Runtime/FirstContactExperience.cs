@@ -148,7 +148,8 @@ namespace SpaceDragon.FirstContact
             if (movement != null) movement.ReducedMotion = lessMotion;
         }
 
-        public void FlushStory() { if (StoryReady) SaveCheckpoint(); }
+        public bool FlushStory() => !StoryReady || SaveCheckpoint();
+        public bool StoryViewOpen => walk != null || tour.Active;
 
         public void ResumeStory()
         {
@@ -294,7 +295,7 @@ namespace SpaceDragon.FirstContact
                     keyboard.eKey.isPressed, keyboard.qKey.isPressed, seconds);
                 input.interact = keyboard.spaceKey.wasPressedThisFrame || keyboard.enterKey.wasPressedThisFrame;
                 input.interactHeld = keyboard.spaceKey.isPressed || keyboard.enterKey.isPressed;
-                input.pause = storyStore == null && keyboard.escapeKey.wasPressedThisFrame;
+                input.pause = (storyStore == null || StoryViewOpen) && keyboard.escapeKey.wasPressedThisFrame;
                 input.recenter = keyboard.rKey.wasPressedThisFrame;
                 input.reviewStep = (keyboard.rightArrowKey.wasPressedThisFrame ? 1 : 0)
                     - (keyboard.leftArrowKey.wasPressedThisFrame ? 1 : 0);
@@ -315,7 +316,7 @@ namespace SpaceDragon.FirstContact
                 }
                 input.interact |= gamepad.buttonSouth.wasPressedThisFrame;
                 input.interactHeld |= gamepad.buttonSouth.isPressed;
-                input.pause |= storyStore == null && gamepad.startButton.wasPressedThisFrame;
+                input.pause |= (storyStore == null || StoryViewOpen) && gamepad.startButton.wasPressedThisFrame;
                 input.recenter |= gamepad.rightStickButton.wasPressedThisFrame;
             }
             var mouse = Mouse.current;
@@ -690,9 +691,9 @@ namespace SpaceDragon.FirstContact
             metrics.Reset();
         }
 
-        private void SaveCheckpoint()
+        private bool SaveCheckpoint()
         {
-            if (!initialized || nativeBenchmarkRun || benchmarkMode || (progress.Phase == ContactPhase.Reveal && !progress.PodOpened)) return;
+            if (!initialized || nativeBenchmarkRun || benchmarkMode || (progress.Phase == ContactPhase.Reveal && !progress.PodOpened)) return true;
             var checkpoint = progress.CreateCheckpoint();
             Vector3 location = player.transform.position;
             // School sets live outside the original house's safe position envelope.
@@ -702,8 +703,9 @@ namespace SpaceDragon.FirstContact
                 checkpoint.hasPosition = true;
                 checkpoint.playerX = location.x; checkpoint.playerY = location.y; checkpoint.playerZ = location.z;
             }
-            if (storage.Save(checkpoint) && storyStore != null)
-                StoryCheckpoint = FirstContactProgress.Restore(checkpoint);
+            if (!storage.Save(checkpoint)) return false;
+            if (storyStore != null) StoryCheckpoint = FirstContactProgress.Restore(checkpoint);
+            return true;
         }
 
         public string CaptureSnapshotJson()

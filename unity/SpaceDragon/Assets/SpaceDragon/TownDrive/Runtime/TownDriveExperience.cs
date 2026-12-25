@@ -130,11 +130,12 @@ namespace SpaceDragon.TownDrive.Runtime
         }
 
         public void SetStoryMotion(bool lessMotion) => steadyCamera = lessMotion;
-        public void FlushStory()
+        public bool FlushStory()
         {
-            if (!StoryReady) return;
+            if (!StoryReady) return true;
             RetryPendingSaves();
             if (returnPending && session.Find.Saved && storyReturn()) returnPending = false;
+            return !returnPending && !save.WritePending && (!session.Find.Found || session.Find.Saved);
         }
 
         public void ConfigurePipeline(RenderPipelineAsset pipeline)=>townDrivePipeline=pipeline;

@@ -100,7 +100,7 @@ namespace SpaceDragon.FrontDoor
                 if (step == (rehearsal == 2 ? 2 : 1))
                 {
                     if (!contact) return;
-                    if (title.DayCard || route != FrontDoorRoute.Blocks || !StoryBridge.Map ||
+                    if (title.DayCard || route != FrontDoorRoute.Blocks || !StoryBridge.AtMap ||
                         StoryBridge.Installed) { Fail("wrong scene checkpoint"); return; }
                     if (rehearsal == 3) { Tap(DoorAction.Pause); return; }
                     // Second process exits mid-scene. The next cold start must

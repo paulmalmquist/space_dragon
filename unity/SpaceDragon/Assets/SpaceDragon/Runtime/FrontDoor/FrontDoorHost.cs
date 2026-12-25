@@ -137,8 +137,10 @@ namespace SpaceDragon.FrontDoor
 
         void Home()
         {
-            StoryBridge.SetPaused(true);
-            StoryBridge.Flush();
+            // Leave the scene alive on failed writes. Its in-memory checkpoint
+            // remains available for another tap on Home.
+            if (panel == DoorPanel.Playing) Pause();
+            if (!StoryBridge.Flush()) { SaveWarning(); return; }
             SaveProgress();
             loading = true;
             SceneManager.LoadSceneAsync(TitleScene, LoadSceneMode.Single);
@@ -209,8 +211,9 @@ namespace SpaceDragon.FrontDoor
         {
             if (action == DoorAction.None || loading) return;
             if (campaign == null) { OpenTitle(); return; }
-            if (retrySave)
+            if (retrySave && (action == DoorAction.Home || action == DoorAction.Play))
             {
+                if (inGame && action == DoorAction.Home && !StoryBridge.Flush()) { SaveWarning(); return; }
                 SaveProgress();
                 retrySave = false;
                 problem = null;
@@ -293,7 +296,7 @@ namespace SpaceDragon.FrontDoor
             if (keys?.escapeKey.wasPressedThisFrame == true || pad?.startButton.wasPressedThisFrame == true ||
                 (panel != DoorPanel.Playing && pad?.buttonEast.wasPressedThisFrame == true))
             {
-                Select(DoorAction.Back);
+                if (panel != DoorPanel.Playing || !StoryBridge.ViewOpen) Select(DoorAction.Back);
                 return;
             }
             var buttons = DoorMenu.Buttons(panel, inGame);

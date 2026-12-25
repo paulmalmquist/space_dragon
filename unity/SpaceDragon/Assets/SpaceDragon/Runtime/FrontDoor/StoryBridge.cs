@@ -25,6 +25,8 @@ namespace SpaceDragon.FrontDoor
             drive == null || drive.StoryReady);
         private static FirstContactProgress Checkpoint =>
             contact != null && contact.StoryReady ? contact.StoryCheckpoint : null;
+        public static bool ViewOpen => contact != null && contact.StoryViewOpen;
+        public static bool AtMap => Map && Checkpoint.Stage == BlocksStage.Map;
         public static bool Pod => Checkpoint?.PodOpened == true;
         public static bool Map => Checkpoint?.MapOnline == true && !contact.StoryRehearsing;
         public static bool Assembly => Checkpoint?.CarryingAssembly == true;
@@ -138,11 +140,8 @@ namespace SpaceDragon.FrontDoor
             }
         }
 
-        public static void Flush()
-        {
-            if (contact != null) contact.FlushStory();
-            if (drive != null) drive.FlushStory();
-        }
+        public static bool Flush() => (contact == null || contact.FlushStory()) &&
+            (drive == null || drive.FlushStory());
 
         public static void Clear()
         {
