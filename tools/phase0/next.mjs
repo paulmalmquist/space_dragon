@@ -104,7 +104,8 @@ function driver(root, logs, id, mode, info) {
   const path = logs?.findLast(p=>pattern.test(p));
   assert(path,'missing '+mode+' logs');
   const run = read(join(root,path));
-  assert(run.complete === true && run.recording === false && run.fixedStep === false && run.guid &&
+  const film = mode === 'film';
+  assert(run.complete === true && run.recording === film && run.fixedStep === film && run.guid &&
     (!info.buildGuid || guid(run.guid) === guid(info.buildGuid)), 'wrong or incomplete player run');
   const log = readFileSync(join(root,dirname(path),'player.log'),'utf8');
   assert(!/^(?:.*?Exception:|Shader error in)/m.test(log),'inspect the player error');
@@ -112,6 +113,27 @@ function driver(root, logs, id, mode, info) {
   assert(checks.length && checks.every(c=>c.passed),'inspect failed or missing route checks');
   validateRoute(run.events,id,mode);
   return run.guid;
+}
+
+// The portable helper can run against an older player launcher that accepts
+// incomplete Dogfight recordings. Only consider evidence from this invocation.
+export function watchDogfightFilm(repo) {
+  const root = join(repo,'artifacts/phase-0-review');
+  const report = read(join(root,'BuildReceipts/windows.json'));
+  assert(typeof report.runId === 'string' && /^[A-Za-z0-9_-]+$/.test(report.runId),'invalid recording run');
+  const info = validateBuild(root,join(repo,'unity/SpaceDragon/Builds'),
+    report.scenes.find(s=>s.id==='Dogfight'),'Dogfight');
+  const timing = read(join(root,'Performance/Dogfight.json'));
+  const dir = 'Logs/'+report.runId;
+  const takes = () => !existsSync(join(root,dir)) ? [] : readdirSync(join(root,dir),{withFileTypes:true})
+    .filter(d=>d.isDirectory() && /^Dogfight-film-[A-Za-z0-9_-]+$/.test(d.name)).map(d=>d.name);
+  const before = new Set(takes());
+  return () => {
+    const fresh = takes().filter(name=>!before.has(name));
+    assert.equal(fresh.length,1,'expected one new Dogfight recording log');
+    const recorded = driver(root,[dir+'/'+fresh[0]+'/run.json'],'Dogfight','film',info);
+    assert.equal(guid(recorded),guid(timing.guid),'different timing and recording players');
+  };
 }
 
 function timed(root, row, info, revision) {
@@ -243,7 +265,15 @@ function windows(revision) {
       const next = [...state.play,...state.film].find(job=>!attempted.has(job.join('/')));
       if (!next) break;
       attempted.add(next.join('/'));
+      const inspect = next[0]==='Dogfight' && next[1]==='film' ? watchDogfightFilm(process.cwd()) : null;
       if (!run(process.execPath,'tools/phase0/player.mjs',...next)) ok = false;
+      else if (inspect) {
+        try { inspect(); }
+        catch (error) {
+          ok = false;
+          console.error('Check the new Dogfight recording before using it:',error.message);
+        }
+      }
     }
     if (ids.some(id=>existsSync(join(root,video(id)))))
       ok = run(process.execPath,'tools/phase0/media.mjs','inspect') && ok;

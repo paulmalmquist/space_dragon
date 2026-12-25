@@ -5,7 +5,7 @@ import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { exe } from '../tools/phase0/measure.mjs';
-import { plan } from '../tools/phase0/next.mjs';
+import { plan, watchDogfightFilm } from '../tools/phase0/next.mjs';
 
 const revision = 'a'.repeat(40);
 const first = 'FirstContact';
@@ -210,4 +210,34 @@ test('observed Dogfight counters need the end of the encounter before DONE',t=>{
   assert.deepEqual(next().measured,[]);
   run('Dogfight','time',[actions,'[P0] DOGFIGHT final {}']);
   assert.deepEqual(next().measured,['Dogfight']);
+});
+
+test('the portable helper checks a fresh Dogfight film independently of timing or older takes',t=>{
+  const {repo,build,run,put,next}=fixture(t);
+  const id='Dogfight', action='[P0] DOGFIGHT t=5 lasers=4 hits=2 rolls=1 breath=1 damage=1 repaired=1 camera=1 kills=1';
+  const end='[P0] DOGFIGHT final {}';
+  build(id);
+  run(id,'time',[action,end]);
+  assert.deepEqual(next().film,[[id,'film']]);
+  function take(name,messages,options={}) {
+    const folder='Logs/test/Dogfight-film-'+name+'/';
+    put(folder+'player.log','');
+    put(folder+'run.json',{complete:true,recording:true,fixedStep:true,guid:'abc',
+      events:['0.00000 [P0] READY',...messages.map(e=>'1.00000 '+e),'2.00000 [P0] DONE'],...options});
+  }
+  take('old',[action,end]);
+  const inspect=watchDogfightFilm(repo);
+  assert.throws(inspect,/one new/);
+  take('new',[action.replace('hits=2','hits=0'),end]);
+  assert.throws(inspect,/route checks/);
+  take('new',[action,end],{recording:false,fixedStep:false});
+  assert.throws(inspect,/incomplete player run/);
+  take('new',[action,end],{guid:'other'});
+  assert.throws(inspect,/incomplete player run/);
+  take('new',[action]);
+  assert.throws(inspect,/route marker/);
+  take('new',[action,end]);
+  assert.doesNotThrow(inspect);
+  take('extra',[action,end]);
+  assert.throws(inspect,/one new/);
 });

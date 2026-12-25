@@ -117,6 +117,13 @@ async function resources(pid, folder) {
   }
 }
 
+// Keep diagnostic logs and timings even for a failed run. Never encode it.
+export function requirePassed(routes, errors, folder) {
+  assert(!errors.length && routes.length &&
+    routes.every(checks=>checks.length && checks.every(c=>c.passed===true)),
+    'Review driver failure. See '+folder);
+}
+
 async function play(id, mode) {
   assert(process.platform==='win32' && Object.hasOwn(drivers,id),'Use a Windows scene ID. OrbitLab runs with LaunchLab.');
   assert(['time','film','reload'].includes(mode));
@@ -158,7 +165,7 @@ async function play(id, mode) {
   const logs = ['player.log','run.json','intervals.csv'].map(name=>join(folder,name).slice(root.length+1).replaceAll('\\','/'));
   if (existsSync(join(folder,'resources.json'))) logs.push(logs[0].replace('player.log','resources.json'));
   const errors = readFileSync(join(folder,'player.log'),'utf8').match(/^(?:.*?Exception:|Shader error in).*$/gm) ?? [];
-  let failed = errors.length>0;
+  const routes = [];
   for (const scene of id==='LaunchLab'?[id,'OrbitLab']:[id]) {
     const checks = outcomes(run,scene);
     const row = report.scenes.find(s=>s.id===scene);
@@ -167,7 +174,7 @@ async function play(id, mode) {
     if (scene==='FirstContact') issues.push('The Unity route goes from the pod to the scan. No five-suit sequence is implemented.');
     if (scene==='LukePlayground') issues.push('No climbable wall in this playset. Check the wall in Arena and the Relay district.');
     console.log(scene,checks);
-    if (scene!=='Dogfight' && (!checks.length || checks.some(c=>!c.passed))) failed = true;
+    routes.push(checks);
     if (mode==='time') {
       assert(!run.recording && !run.fixedStep);
       const {backend,quality,resolution,loadMs,guid,gpu,cpuSeconds,memoryMiB} = run;
@@ -186,7 +193,7 @@ async function play(id, mode) {
     }
   }
   save(summary,report);
-  assert(!failed,'Review driver failure. See '+folder);
+  requirePassed(routes,errors,folder);
   if (mode==='film') encode(folder,run,csv.trim().split(/\r?\n/),id);
 }
 if (import.meta.main) await play(process.argv[2],process.argv[3]);

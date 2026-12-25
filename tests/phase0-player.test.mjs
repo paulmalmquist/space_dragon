@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { intervals, outcomes } from '../tools/phase0/player.mjs';
+import { intervals, outcomes, requirePassed } from '../tools/phase0/player.mjs';
 
 test('native samples separate launch from additive orbit, pause and handoff', () => {
   const csv = 'launchLive,15.1\r\nlaunchVideo,21\r\npause,700\r\ntransition,82\r\norbitFlight,24\r\norbitFlight,20\r\n';
@@ -26,4 +26,19 @@ test('driver outcomes stay with their own scene and preserve failures', () => {
   assert.equal(outcomes({events:['2.12345 [Phase0Luke] FAIL leap t=2.10']},'LukeArena')[0].passed,false);
   const native = outcomes({events:['3.00000 [P0] DOGFIGHT t=3 lasers=12 hits=0 rolls=1']},'Dogfight');
   assert.deepEqual(native.slice(0,3).map(c=>c.passed),[true,false,true]);
+});
+
+test('before encoding require every observed combat action, no driver errors and no empty checks',()=>{
+  const encounter = '3.00000 [P0] DOGFIGHT t=3 lasers=3 hits=1 rolls=1 breath=1 damage=1 repaired=1 camera=1 kills=1';
+  const sample = event => outcomes({events:['0.00000 [P0] READY',event,
+    '6.00000 [P0] DOGFIGHT final {}','6.01000 [P0] DONE']},'Dogfight');
+  const valid = sample(encounter);
+  assert.doesNotThrow(()=>requirePassed([valid],[],'take'));
+  for (const action of ['lasers','hits','rolls','breath','damage','repaired','camera','kills']) {
+    const absent = sample(encounter.replace(new RegExp(action+'=\\d+'),action+'=0'));
+    assert.throws(()=>requirePassed([absent],[],'take'),/Review driver failure/);
+  }
+  assert.throws(()=>requirePassed([valid],['Exception: failed'],'take'),/Review driver failure/);
+  assert.throws(()=>requirePassed([valid,[]],[],'take'),/Review driver failure/);
+  assert.throws(()=>requirePassed([],[],'take'),/Review driver failure/);
 });

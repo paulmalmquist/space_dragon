@@ -64,7 +64,7 @@ foreach ($scene in $players) {
 node tools/phase0/player.mjs FirstContact reload
 ```
 
-Use `node tools/phase0/player.mjs LukeArena time` for a single rerun. First Contact's separate `reload` run tests early skip, replay and two scene reloads with a temporary save key. Check for one pod reward, one installation and one restored note. LaunchLab enters OrbitLab additively and writes both results. Run `LaunchLab` once per mode. Town Drive's real-time trip uses an isolated save and the normal frame loop. Read the gameplay checks even when a command exits successfully, especially Dogfight's observed encounter counters.
+Use `node tools/phase0/player.mjs LukeArena time` for a single rerun. First Contact's separate `reload` run tests early skip, replay and two scene reloads with a temporary save key. Check for one pod reward, one installation and one restored note. LaunchLab enters OrbitLab additively and writes both results. Run `LaunchLab` once per mode. Town Drive's real-time trip uses an isolated save and the normal frame loop. Read the gameplay checks after each command. The helper branch's player script rejects a missing Dogfight action after saving the diagnostic results. Older integration launchers may still exit successfully.
 
 ### What the timings measure
 
@@ -105,6 +105,8 @@ foreach ($scene in 'FirstContact','LukePlayground','LukeArena','RelayRun','Dogfi
 }
 node tools/phase0/media.mjs inspect
 ```
+
+**Dogfight** · Timing and film are separate encounters. The [recording checks](../../docs/reports/2026-12-25-dogfight-capture/README.md) require lasers, hits, rolls, breath, damage, repairs, camera response and a defeated target during the recording. The helper branch's launcher stops before encoding on a failed check. With the older integration launcher, the portable helper checks the new film log after the process exits. A failed recording may already exist. Preserve it with its logs, diagnose the missing action and archive the take locally before retrying. A movie on disk only prevents an overwrite.
 
 These captures use the built player's rendered frames and Unity game mix when available. They request 720p and encode at 30 fps. First Contact, both Luke scenes, Relay Run, Town Drive and Dogfight use a fixed capture clock. LaunchLab uses the media clock and recorded frame timestamps for the video insert. Keep the microphone and webcam disabled. [Window capture](capture.md) is an alternative for manual play.
 
