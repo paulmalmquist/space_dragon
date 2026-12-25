@@ -310,7 +310,10 @@ namespace SpaceDragon.FirstContact
             if (benchmarkMode) return;
             if (suppressInputUntilNeutral)
             {
-                if (input.Neutral) suppressInputUntilNeutral = false;
+                // A direction pressed during the scan response belongs to the scanner.
+                // Wait for release when the walk home actually becomes available.
+                bool answering = turningHome && progress.Phase == ContactPhase.Play && answerTime > seconds;
+                if (!answering && input.Neutral) suppressInputUntilNeutral = false;
                 input = new Controls();
             }
             if (progress.Phase == ContactPhase.Reveal)
@@ -519,6 +522,7 @@ namespace SpaceDragon.FirstContact
                 sound?.Scan();
                 answerTime = reducedMotion ? 0 : 1.1f;
                 turningHome = true;
+                suppressInputUntilNeutral = true;
                 hintTime = 0;
                 return;
             }
@@ -526,6 +530,7 @@ namespace SpaceDragon.FirstContact
             {
                 SaveCheckpoint();
                 pod.SetOpen(true);
+                suppressInputUntilNeutral = true;
                 hintTime = 0;
                 sound?.Open();
                 movement.Stop();
@@ -780,7 +785,13 @@ namespace SpaceDragon.FirstContact
                 DrawSessionControls();
                 return;
             }
-            float height = progress.Paused ? (MissionAvailable ? 348 : 292) : InScanner ? 148 : 110;
+            if (progress.Phase == ContactPhase.Play && !progress.Paused && InScanner)
+            {
+                DrawScanner();
+                DrawSessionControls();
+                return;
+            }
+            float height = progress.Paused ? (MissionAvailable ? 348 : 292) : 110;
             height += showMetrics ? 52 : 0;
             float y = Mathf.Max(10, Screen.height - height - 18);
             Color prior = GUI.color;
@@ -805,27 +816,65 @@ namespace SpaceDragon.FirstContact
                 GUILayout.Label(storage.Notice);
             }
             else if (progress.Phase == ContactPhase.Reveal) GUILayout.Label("Space or Cross to skip", captionStyle);
-            else if (InScanner)
-            {
-                GUILayout.BeginHorizontal();
-                for (int i = 0; i < 3; i++)
-                {
-                    string name = i == 0 ? "Bar" : i == 1 ? "Diamond" : "Wave";
-                    if (GUILayout.Button(panel == i ? "[ " + name + " ]" : name))
-                    {
-                        panel = i;
-                        TryInteract();
-                    }
-                }
-                GUILayout.EndHorizontal();
-                GUILayout.Label("Left / right to aim     Space or Cross to scan", captionStyle);
-            }
+            else if (progress.ScanStored && !progress.MapOnline && !turningHome && suppressInputUntilNeutral)
+                GUILayout.Label("Release held controls to walk.", captionStyle);
             else GUILayout.Label(progress.MapOnline ? "First Contact complete. Space to replay the signal."
                 : (progress.ScanStored ? NearDesk : NearPod()) ? "Space or Cross to interact"
                 : "WASD or left stick to walk     R to face forward", captionStyle);
             if (showMetrics) GUILayout.Label(metricLabel);
             GUILayout.EndArea();
             DrawSessionControls();
+        }
+
+        private GUIStyle scanTitle, scanGuide, scanButton;
+        private readonly GUIContent scanText = new GUIContent();
+
+        private void ScanLabel(Rect area, string text, GUIStyle style, int size)
+        {
+            scanText.text = text;
+            style.fontSize = size;
+            while (style.fontSize > 11 && style.CalcHeight(scanText, area.width) > area.height)
+                style.fontSize--;
+            GUI.Label(area, scanText, style);
+        }
+
+        private void DrawScanner()
+        {
+            if (scanTitle == null)
+            {
+                scanTitle = new GUIStyle(titleStyle) { wordWrap = true, alignment = TextAnchor.MiddleCenter, padding = new RectOffset() };
+                scanGuide = new GUIStyle(captionStyle) { wordWrap = true, alignment = TextAnchor.MiddleCenter, padding = new RectOffset() };
+                scanButton = new GUIStyle(GUI.skin.button) { padding = new RectOffset(3, 3, 0, 2) };
+            }
+            var layout = new ContactScanLayout(Screen.width, Screen.height, showMetrics);
+            int left = layout.ContentLeft, width = layout.ContentWidth;
+            Color prior = GUI.color;
+            GUI.color = new Color(.015f, .045f, .09f, .96f);
+            GUI.DrawTexture(new Rect(ContactScanLayout.Left, layout.Top, layout.Width, layout.Height), Texture2D.whiteTexture);
+            GUI.color = prior;
+            ScanLabel(new Rect(left, layout.Top + 3, width, layout.TitleHeight), Objective(), scanTitle, 20);
+
+            scanButton.fontSize = layout.ChoiceWidth < 100 ? 12 : 14;
+            for (int i = 0; i < 3; i++)
+            {
+                string name = i == 0 ? "Bar" : i == 1 ? "Diamond" : "Wave";
+                var choice = new Rect(layout.ChoiceLeft(i), layout.ChoiceTop, layout.ChoiceWidth, layout.ChoiceHeight);
+                bool selected = panel == i;
+                if (GUI.Button(choice, selected ? "[ " + name + " ]" : name, scanButton))
+                {
+                    panel = i;
+                    TryInteract();
+                }
+                if (!selected) continue;
+                GUI.color = new Color(.36f, .94f, .98f);
+                GUI.DrawTexture(new Rect(choice.x + 3, choice.yMax - 4, choice.width - 6, 3), Texture2D.whiteTexture);
+                GUI.color = prior;
+            }
+            string guide = suppressInputUntilNeutral ? "Release held controls to aim." :
+                "Left / right to aim     Space or Cross to scan";
+            ScanLabel(new Rect(left, layout.GuideTop, width, layout.GuideHeight), guide, scanGuide, 13);
+            if (showMetrics)
+                ScanLabel(new Rect(left, layout.MetricsTop, width, layout.MetricsHeight), metricLabel, scanGuide, 13);
         }
 
         private void DrawSessionControls()

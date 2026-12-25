@@ -4,6 +4,8 @@
 
 **Next playable goal** · Get the journey from home, Luke’s Arena with Dad and Dogfight running on the Lenovo. One nudge is enough. The agent handles the setup, retries, recordings and technical checks.
 
+**December 25 · Pod scanner** · [FirstContact-6](docs/reports/2026-12-25-pod-controls/README.md) keeps held steering out of scan choices and the walk back. The next small-window defect is a house-walk button under the mission panel at 320 × 180. Verify the scanner in a player containing this change. The first integration run still starts at the desk.
+
 **December 25 · Orbit controls** · [LaunchLab-3 and OrbitLab-3](docs/reports/2026-12-25-orbit-controls/README.md) cover a smaller flight panel and a steering fix after a cut or pause. In a player containing this change, check visibility and partial releases during the shared launch and replay. The first integration run still starts at the desk.
 
 **December 25 · First Contact rehearsal** · [Reload and house tour checks](docs/reports/2026-12-25-contact-rehearsal/README.md) now catch incomplete runs. Start on Windows with the portable helper and the integration player. Check both loads, all 15 views and a single installation and SOS note. Keep logs private.

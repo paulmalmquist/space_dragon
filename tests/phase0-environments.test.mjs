@@ -53,6 +53,11 @@ test('rehearse both sides of the launch handoff after a steering or panel change
     'Tests/EditMode/LaunchLab/LaunchSessionTests.cs'])
     assert.deepEqual(impact([root+path]),['LaunchLab','OrbitLab']);
 });
+test('keep the scanner, release controls and scanner rehearsal together',()=>{
+  for (const file of ['FirstContactExperience.cs','FirstContactExperience.Journey.cs',
+    'ContactMotion.cs','ContactScanLayout.cs','ContactScanLayout.cs.meta'])
+    assert.deepEqual(impact([root+'Runtime/'+file]),['FirstContact']);
+});
 test('keep Space Blocks feedback on the First Contact route',()=>{
   for (const path of ['Runtime/ContactBlocks.cs','Runtime/ContactBlockPanel.cs',
     'Runtime/FirstContactExperience.Blocks.cs','Tests/EditMode/ContactBlocksTests.cs'])

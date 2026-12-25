@@ -12,7 +12,7 @@ Use disposable saves. Run a clean build and check the actual Unity test count, t
 
 ### 1 · First Contact
 
-[House · yard · Assembly](unity/SpaceDragon/Assets/SpaceDragon/Generated/FirstContact.unity) · [Route receipt](docs/reports/2026-12-21-phase-0/FirstContact.md) · 120 assigned files
+[House · yard · Assembly](unity/SpaceDragon/Assets/SpaceDragon/Generated/FirstContact.unity) · [Route receipt](docs/reports/2026-12-21-phase-0/FirstContact.md) · 121 assigned files
 
 Player target under `unity/SpaceDragon/Builds/` · `Windows/SpaceDragon.exe`
 
@@ -21,6 +21,7 @@ Player target under `unity/SpaceDragon/Builds/` · `Windows/SpaceDragon.exe`
 - [ ] Walk the house tour and both floors in both directions. Check furniture clearance, camera and the light change at the patio. Record the missing five-suit checkpoint separately.
 - [ ] Hold W and S through resume. Release just S and check that the player stays still. Repeat with A and D when Space Blocks opens, then oppose a key with the stick. Only a fresh press after release should move or select.
 - [ ] In Space Blocks, choose the circle and try the triangle outline. Only the circle should float back. Correct it immediately and check the hint clears. Repeat with keys, Less motion and Archive. Replay must leave the installation and note counts unchanged.
+- [ ] Open the pod while holding a direction. Release, miss once and aim at Diamond. Hold right through the answer. Check the return walk waits for a fresh press. Repeat with Less motion and a controller. At 320 × 180, read the retry hint and click each choice with measurements enabled.
 
 ### 2 · Town Drive
 
@@ -98,7 +99,7 @@ Player target under `unity/SpaceDragon/Builds/` · `LaunchWindows/SpaceDragonLau
 
 ## Asset groups
 
-2976 unique tracked files in 32 groups. Counts include scripts, settings, source records and comparison assets. Shared files appear once here. Scene assignments identify where to retest a change. They do not establish runtime use. The [offline index](tools/environments/README.md) lists individual files.
+2977 unique tracked files in 32 groups. Counts include scripts, settings, source records and comparison assets. Shared files appear once here. Scene assignments identify where to retest a change. They do not establish runtime use. The [offline index](tools/environments/README.md) lists individual files.
 
 For each affected group, check rights and source, scale, pivots, collisions, material and sound at player distance, reverse travel, performance and rollback. Preserve metadata. Respect [protected items](docs/decisions/2026-12-24-assets-without-review.md).
 
@@ -114,7 +115,7 @@ For each affected group, check rights and source, scale, pivots, collisions, mat
 - [ ] **Houses & departure** · 427 · TownDrive
 - [ ] **Launch & playback** · 30 · LaunchLab, OrbitLab
 - [ ] **Launch inserts** · 4 · LaunchLab, OrbitLab
-- [ ] **Opening & house** · 71 · FirstContact
+- [ ] **Opening & house** · 72 · FirstContact
 - [ ] **Orbit handoff** · 4 · LaunchLab, OrbitLab
 - [ ] **Orbit scenery** · 32 · Dogfight
 - [ ] **Oscar hull & equipment** · 252 · Dogfight

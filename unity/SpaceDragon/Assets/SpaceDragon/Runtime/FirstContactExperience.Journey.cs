@@ -124,15 +124,22 @@ namespace SpaceDragon.FirstContact
                 yield return ActionKey;
                 RequireJourney(InScanner && progress.PodRewardCount == 1, "Pod did not open");
                 Debug.Log("[P0] SEGMENT scan");
-                foreach (var input in Rest(2.1f)) yield return input;
+                // Carry a held action into the scanner. Direction input must wait for release.
+                foreach (var _ in Rest(.3f))
+                    yield return new Controls { movement = Vector2.right, interactHeld = true };
+                RequireJourney(panel == 0 && suppressInputUntilNeutral, "Pod input changed the scan choice");
+                foreach (var input in Rest(1.8f)) yield return input;
                 yield return ActionKey;
                 RequireJourney(!progress.ScanStored && missedPulses == 1, "Wrong scan advanced");
                 foreach (var input in Rest(1.5f)) yield return input;
-                yield return new Controls { movement = Vector2.right };
-                foreach (var input in Rest(1.2f)) yield return input;
-                yield return ActionKey;
+                // Select once and keep holding right through confirmation and the camera turn.
+                foreach (var _ in Rest(1.2f)) yield return new Controls { movement = Vector2.right };
+                yield return new Controls { movement = Vector2.right, interact = true, interactHeld = true };
                 RequireJourney(progress.ScanStored, "Diamond did not register");
-                foreach (var input in Rest(2)) yield return input;
+                foreach (var _ in Rest(1.5f)) yield return new Controls { movement = Vector2.right };
+                RequireJourney(!turningHome && suppressInputUntilNeutral, "Scan direction leaked into walking");
+                foreach (var input in Rest(.5f)) yield return input;
+                RequireJourney(!suppressInputUntilNeutral, "Walking stayed blocked after release");
                 Debug.Log("[P0] SEGMENT computer");
                 foreach (var input in ForwardTo(() => NearDesk, 8)) yield return input;
                 RequireJourney(NearDesk, "Could not return to the computer");

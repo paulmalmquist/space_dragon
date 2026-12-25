@@ -26,11 +26,19 @@ namespace SpaceDragon.FirstContact
         {
             // ReadValue already applies the device processors. Keep the existing
             // movement tolerance and apply it to the unscaled look stick as well.
-            Held |= x * x + y * y >= .01f || lookX * lookX + lookY * lookY >= .01f;
-            Side += x;
-            Forward += y;
-            Yaw += lookX * (100 * seconds);
-            Pitch += lookY * (100 * seconds);
+            // A stick that counts as released must not move the player or camera.
+            if (x * x + y * y >= .01f)
+            {
+                Held = true;
+                Side += x;
+                Forward += y;
+            }
+            if (lookX * lookX + lookY * lookY >= .01f)
+            {
+                Held = true;
+                Yaw += lookX * (100 * seconds);
+                Pitch += lookY * (100 * seconds);
+            }
         }
     }
 }
