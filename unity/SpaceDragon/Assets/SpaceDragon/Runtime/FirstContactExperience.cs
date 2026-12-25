@@ -700,13 +700,19 @@ namespace SpaceDragon.FirstContact
 #endif
         }
 
-        private void OnApplicationFocus(bool focused) { if (!focused) OnApplicationPause(true); }
-        private void OnApplicationPause(bool paused)
+        private void OnApplicationFocus(bool focused) => WindowActivity(!focused, ref walkUnfocused);
+        private void OnApplicationPause(bool paused) => WindowActivity(paused, ref walkSuspended);
+
+        private void WindowActivity(bool inactive, ref bool blocked)
         {
 #if UNITY_STANDALONE_WIN && !UNITY_EDITOR
             if (journey != null) return;
 #endif
-            if (paused && !nativeBenchmarkRun) SetPaused(true);
+            if (nativeBenchmarkRun) return;
+            // Walk already pauses the story. Focus and suspension can return in either order.
+            blocked = inactive;
+            if (walk != null) suppressInputUntilNeutral = true;
+            if (inactive) SetPaused(true);
         }
         private void OnApplicationQuit()
         {

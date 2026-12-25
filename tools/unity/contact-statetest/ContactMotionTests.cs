@@ -146,6 +146,52 @@ namespace SpaceDragon.FirstContact.Tests
             }
         }
 
+        [Test]
+        public void FollowCentersTheWalkerAboveBothRowsOfControls()
+        {
+            foreach (int height in new[] { 180, 200, 240, 299, 300, 360, 720, 844, 1080 })
+            {
+                var layout = new ContactWalkLayout(height);
+                Assert.That(layout.ButtonTop, Is.GreaterThanOrEqualTo(layout.Top + 38));
+                Assert.That(layout.RowStep, Is.GreaterThan(layout.ButtonHeight));
+                Assert.That(layout.ButtonTop + layout.RowStep + layout.ButtonHeight, Is.LessThanOrEqualTo(layout.Top + layout.Height));
+                Assert.That(layout.Top + layout.Height, Is.LessThanOrEqualTo(height - 4f));
+                foreach (float size in new[] { 3.3f, 6.5f })
+                {
+                    float pixelsPerUnit = height / (2 * size);
+                    float feet = height * .5f - layout.CameraDrop(size) * pixelsPerUnit;
+                    Assert.That(feet, Is.EqualTo(layout.Top / 2).Within(.001f));
+                    // Allow 1.2 metres above the feet and the radius of the base below.
+                    Assert.That(feet - 1.2f * pixelsPerUnit, Is.Positive);
+                    Assert.That(feet + .36f * pixelsPerUnit, Is.LessThan(layout.Top));
+                }
+            }
+        }
+
+        [Test]
+        public void OverviewReservesThePanelBeforeFittingEitherRotatedFloor()
+        {
+            foreach (var (width, height) in new[] { (320, 180), (390, 844), (640, 240), (1280, 720), (3840, 1080) })
+            foreach (var (w, d) in new[] { (19f, 30f), (14f, 25.5f) })
+            foreach (int pitch in new[] { 43, 58, 82 })
+            for (int yaw = 0; yaw < 360; yaw += 15)
+            {
+                var layout = new ContactWalkLayout(height);
+                float aspect = (float)width / height;
+                double angle = yaw * System.Math.PI / 180;
+                float c = (float)System.Math.Abs(System.Math.Cos(angle));
+                float s = (float)System.Math.Abs(System.Math.Sin(angle));
+                float x = w * c + d * s;
+                float y = (w * s + d * c) * (float)System.Math.Sin(pitch * System.Math.PI / 180);
+                float size = layout.OverviewSize(x, y, aspect);
+                float scale = height / (2 * size);
+                float center = height * .5f - layout.CameraDrop(size) * scale;
+                Assert.That((x + 3.5f) * scale, Is.LessThan(width * .5f));
+                Assert.That(center - (y + 3.5f) * scale, Is.Positive);
+                Assert.That(center + (y + 3.5f) * scale, Is.LessThan(layout.Top));
+            }
+        }
+
         [Test] public void MixedInputsKeepTheirExistingSignsAndSpeeds()
         {
             ContactMotion frame = default;

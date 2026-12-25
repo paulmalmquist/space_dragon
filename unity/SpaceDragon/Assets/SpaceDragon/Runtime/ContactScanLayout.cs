@@ -38,6 +38,33 @@ namespace SpaceDragon.FirstContact
         }
     }
 
+    /// <summary>The cutaway and its controls share the same visible area.</summary>
+    internal readonly struct ContactWalkLayout
+    {
+        public readonly bool Compact;
+        public readonly float Top, Height, ButtonTop, ButtonHeight, RowStep, ViewFraction;
+
+        public ContactWalkLayout(int height)
+        {
+            Compact = height < 300;
+            Top = Math.Max(8, height - (Compact ? 94 : 142));
+            Height = Compact ? 90 : 130;
+            ButtonTop = Top + (Compact ? 38 : 56);
+            ButtonHeight = Compact ? 24 : 30;
+            RowStep = Compact ? 27 : 35;
+            ViewFraction = Math.Min(1f, Top / Math.Max(1, height));
+        }
+
+        // Fit the rotated floor in the unobstructed part of the orthographic view.
+        public float OverviewSize(float halfWidth, float halfHeight, float aspect)
+        {
+            const float margin = 3.7f; // Plan feet around the furniture and markers.
+            return Math.Max((halfWidth + margin) / aspect, (halfHeight + margin) / ViewFraction);
+        }
+
+        public float CameraDrop(float size) => size * (1 - ViewFraction);
+    }
+
     /// <summary>Reserve the three choices independently of the variable-length retry hint.</summary>
     public readonly struct ContactScanLayout
     {

@@ -134,9 +134,14 @@ namespace SpaceDragon.FirstContact
             float angle = yaw * Mathf.Deg2Rad;
             float c = Mathf.Abs(Mathf.Cos(angle)), s = Mathf.Abs(Mathf.Sin(angle));
             float w = upper ? 14 : 19, d = upper ? 25.5f : 30;
-            float scene = Mathf.Max((w * c + d * s) / viewer.aspect, (w * s + d * c) * Mathf.Sin(pitch * Mathf.Deg2Rad));
-            viewer.orthographicSize = wide ? (scene + 3.7f) * Foot : Mathf.Max(3.3f, 2.6f / viewer.aspect);
-            viewer.transform.SetPositionAndRotation(PlanOrigin + center - orbit * Vector3.forward * 26, orbit);
+            var layout = new ContactWalkLayout(Screen.height);
+            float size = wide
+                ? layout.OverviewSize(w * c + d * s, (w * s + d * c) * Mathf.Sin(pitch * Mathf.Deg2Rad), viewer.aspect) * Foot
+                : Mathf.Max(3.3f, 2.6f / viewer.aspect);
+            viewer.orthographicSize = size;
+            // Shift along screen up so turning never slides the marker behind the panel.
+            var offset = orbit * new Vector3(0, -layout.CameraDrop(size), -26);
+            viewer.transform.SetPositionAndRotation(PlanOrigin + center + offset, orbit);
         }
     }
 }

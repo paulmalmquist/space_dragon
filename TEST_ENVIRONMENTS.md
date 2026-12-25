@@ -23,6 +23,7 @@ Player target under `unity/SpaceDragon/Builds/` · `Windows/SpaceDragon.exe`
 - [ ] In Space Blocks, choose the circle and try the triangle outline. Only the circle should float back. Correct it immediately and check the hint clears. Repeat with keys, Less motion and Archive. Replay must leave the installation and note counts unchanged.
 - [ ] Open the pod while holding a direction. Release, miss once and aim at Diamond. Hold right through the answer. Check the return walk waits for a fresh press. Repeat with Less motion and a controller. At 320 × 180, read the retry hint and click each choice with measurements enabled.
 - [ ] At 320 × 180 and 640 × 240, read the opening and return hints. Toggle F3 before and after installation. Open Walk and return. Check that the title never opens Walk, that Pause scrolls to the last setting, and that Help, Lift together and Put away are reachable in Space Blocks and Archive. Repeat at 1280 × 720.
+- [ ] Hold W while opening Walk. Use the stairs and switch views before releasing. The floor and marker must follow the buttons without drifting, including after switching windows. Turn both floors in Overview at 320 × 180, 390 × 844 and 1280 × 720. Keep the whole floor above the controls. At the porch, check the return from Pause and from installation.
 
 ### 2 · Town Drive
 
