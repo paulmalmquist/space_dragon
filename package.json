@@ -56,7 +56,8 @@
     "unity:dogfight": "node tools/unity/serve-dogfight.mjs",
     "unity:dogfight:verify": "node tools/unity/verify-dogfight.mjs",
     "unity:dogfight:statetest": "dotnet test tools/unity/dogfight-statetest/DogfightStateTests.csproj --nologo",
-    "unity:dogfight:compile": "dotnet build tools/unity/dogfight-compile/DogfightCompile.csproj --nologo"
+    "unity:dogfight:compile": "dotnet build tools/unity/dogfight-compile/DogfightCompile.csproj --nologo",
+    "unity:journey:compile": "dotnet build tools/unity/journey-compile/JourneyCompile.csproj --nologo"
   },
   "dependencies": {
     "@babylonjs/core": "9.33.0",

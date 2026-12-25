@@ -326,7 +326,7 @@ function managed() {
     ok = run('dotnet','test','tools/unity/'+name,'-c','Release','--nologo') && ok;
   }
   ok = run('dotnet','run','--project','tools/unity/traversal-parity/harness','-c','Release') && ok;
-  for (const name of ['contact-compile','playground-compile','dogfight-compile']) {
+  for (const name of ['contact-compile','playground-compile','dogfight-compile','journey-compile']) {
     ok = run('dotnet','build','tools/unity/'+name,'-c','Release','--nologo') && ok;
   }
   ok = run('dotnet','build','tools/unity/contact-compile','-c','Release','--nologo',

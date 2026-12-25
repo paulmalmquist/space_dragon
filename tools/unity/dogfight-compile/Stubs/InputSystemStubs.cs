@@ -1,4 +1,4 @@
-// Compile-only shapes of the Input System members the Dogfight runtime reads. Not shipped.
+// Compile-only shapes of the Input System members the Dogfight, Town Drive and launch read. Not shipped.
 // They return nothing useful: this project checks that the code compiles, it never runs it.
 using System.Collections.Generic;
 
@@ -34,8 +34,8 @@ namespace UnityEngine.InputSystem
         public static Keyboard current => null;
         public Controls.AnyKeyControl anyKey;
         public IEnumerable<Controls.KeyControl> allKeys => new Controls.KeyControl[0];
-        public Controls.KeyControl aKey, bKey, dKey, eKey, fKey, mKey, qKey, rKey, sKey, tKey, wKey, xKey, zKey;
-        public Controls.KeyControl digit1Key, digit2Key, digit3Key, f1Key;
+        public Controls.KeyControl aKey, bKey, cKey, dKey, eKey, fKey, mKey, pKey, qKey, rKey, sKey, tKey, wKey, xKey, zKey;
+        public Controls.KeyControl digit1Key, digit2Key, digit3Key, f1Key, f3Key;
         public Controls.KeyControl spaceKey, enterKey, escapeKey, tabKey, leftShiftKey, rightShiftKey;
         public Controls.KeyControl leftArrowKey, rightArrowKey, upArrowKey, downArrowKey;
     }

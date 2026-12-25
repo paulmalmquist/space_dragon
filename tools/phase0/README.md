@@ -9,7 +9,7 @@ The agent runs [next.mjs](next.mjs) from the game repository root using Node 24.
 | Command | Scope |
 | --- | --- |
 | `node tools/phase0/next.mjs --plan` | List missing builds, unfinished rehearsals, captures and problems for the checked-out revision. |
-| `node tools/phase0/next.mjs --check` | Run Phase 0 tests, five .NET 8 suites, traversal comparisons and four reference compiles. No Editor. |
+| `node tools/phase0/next.mjs --check` | Run Phase 0 tests, five .NET 8 suites, traversal comparisons and five reference compiles, now including Town Drive and the launch. No Editor. |
 | `node tools/phase0/next.mjs --fresh` | Before building a new revision, move the last players and their evidence to `Space Dragon players` beside the checkout. Nothing is deleted and those games still open. |
 | `node tools/phase0/next.mjs --run` | On the prepared Lenovo, run the existing launchers for missing scenes, rehearse built players serially, test the First Contact reloads, then capture and inspect movies and refresh the dashboard. |
 

@@ -1,4 +1,4 @@
-// Compile-only shapes of the SRP Core and URP members the playground generator sets. Not shipped.
+// Compile-only shapes of the SRP Core and URP members the playground generator and Town Drive use. Not shipped.
 namespace UnityEngine.Rendering
 {
     public class VolumeParameter<T> { public void Override(T value) { } }
@@ -25,7 +25,10 @@ namespace UnityEngine.Rendering.Universal
     public class Vignette : VolumeComponent { public ClampedFloatParameter intensity, smoothness; }
     public class ScriptableRendererData : ScriptableObject { }
     public class UniversalRendererData : ScriptableRendererData { }
-    public abstract class UniversalRenderPipeline : RenderPipeline { }
+    public abstract class UniversalRenderPipeline : RenderPipeline
+    {
+        public class SingleCameraRequest { public RenderTexture destination; }
+    }
     public class UniversalRenderPipelineAsset : RenderPipelineAsset
     {
         public float shadowDistance { get; set; }
@@ -36,7 +39,17 @@ namespace UnityEngine.Rendering.Universal
         public int maxAdditionalLightsCount { get; set; }
         public override RenderPipeline CreatePipeline() => null;
     }
-    public class UniversalAdditionalCameraData : MonoBehaviour { public bool renderPostProcessing; public AntialiasingMode antialiasing; }
+    public class UniversalAdditionalLightData : MonoBehaviour { public Vector2 lightCookieSize, lightCookieOffset; }
+    public enum CameraRenderType { Base, Overlay }
+    public enum CameraOverrideOption { Off, On, UsePipelineSettings }
+    public class UniversalAdditionalCameraData : MonoBehaviour
+    {
+        public bool renderPostProcessing, renderShadows;
+        public AntialiasingMode antialiasing;
+        public CameraRenderType renderType;
+        public CameraOverrideOption requiresDepthOption, requiresColorOption;
+        public LayerMask volumeLayerMask;
+    }
     public static class CameraExtensions
     {
         public static UniversalAdditionalCameraData GetUniversalAdditionalCameraData(this Camera camera) => null;

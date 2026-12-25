@@ -1,0 +1,33 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!--
+    Compiles Town Drive and the launch outside the Editor. contact-compile, playground-compile
+    and dogfight-compile leave these two out, so a C# mistake here first showed up on the Lenovo.
+    UnityEngine comes from the public 2021.3 reference modules. The Input System, URP and
+    Cinemachine are small hand-written stubs of the members used, shared with the other checks.
+    It proves the code compiles against those shapes. It runs nothing, and it does not prove a
+    Unity 6 import, a build or anything visual.
+  -->
+  <PropertyGroup>
+    <TargetFramework>netstandard2.1</TargetFramework>
+    <LangVersion>9.0</LangVersion>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <NoWarn>$(NoWarn);CS0649;CS0169;CS0414;MSB3277;MSB3243</NoWarn>
+    <DefineConstants>$(DefineConstants);UNITY_STANDALONE_WIN</DefineConstants>
+    <IsPackable>false</IsPackable>
+    <SpaceDragonAssets>$(MSBuildThisFileDirectory)../../../unity/SpaceDragon/Assets/SpaceDragon</SpaceDragonAssets>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageDownload Include="UnityEngine.Modules" Version="[2021.3.33]" />
+    <Reference Include="$(NuGetPackageRoot)/unityengine.modules/2021.3.33/lib/net45/*.dll" Private="false" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="$(SpaceDragonAssets)/TownDrive/Core/*.cs" Link="TownDrive/Core/%(Filename)%(Extension)" />
+    <Compile Include="$(SpaceDragonAssets)/TownDrive/UnityRuntime/*.cs" Link="TownDrive/UnityRuntime/%(Filename)%(Extension)" />
+    <Compile Include="$(SpaceDragonAssets)/TownDrive/Runtime/*.cs" Link="TownDrive/Runtime/%(Filename)%(Extension)" />
+    <Compile Include="$(SpaceDragonAssets)/Runtime/*.cs" Link="FirstContact/%(Filename)%(Extension)" />
+    <Compile Include="$(SpaceDragonAssets)/Runtime/LaunchLab/*.cs" Link="LaunchLab/%(Filename)%(Extension)" />
+    <Compile Include="../dogfight-compile/Stubs/InputSystemStubs.cs" Link="Stubs/InputSystemStubs.cs" />
+    <Compile Include="../playground-compile/Stubs/RenderPipelineStubs.cs" Link="Stubs/RenderPipelineStubs.cs" />
+    <Compile Include="Stubs/*.cs" />
+  </ItemGroup>
+</Project>
