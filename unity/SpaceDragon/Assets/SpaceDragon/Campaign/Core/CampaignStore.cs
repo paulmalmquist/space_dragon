@@ -60,9 +60,15 @@ namespace SpaceDragon.Campaign.Core
         {
             var best = slots[0].State;
             if (best == null) throw new InvalidDataException("No readable campaign. Keep the original files.");
-            if (slots[1].Revision == best.Generation &&
-                !CampaignCodec.Encode(best).SequenceEqual(CampaignCodec.Encode(slots[1].State)))
-                throw new InvalidDataException("Conflicting saves at the same generation.");
+            // Compare every copy tied for newest before applying edits. After
+            // a restore even the spare can contain a different checkpoint.
+            if (slots[1].Revision == best.Generation)
+            {
+                byte[] expected = CampaignCodec.Encode(best);
+                for (int i = 1; i < slots.Length && slots[i].Revision == best.Generation; i++)
+                    if (!expected.SequenceEqual(CampaignCodec.Encode(slots[i].State)))
+                        throw new InvalidDataException("Conflicting saves at the same generation.");
+            }
             best.Recovered = slots.Any(s => s.Damaged) || slots[1].Revision != best.Generation;
             return best;
         }

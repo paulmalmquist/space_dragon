@@ -34,6 +34,8 @@ Resume at the saved mission, checkpoint and roles. A repeated begin on an active
 
 ## Recovery
 
+[December 25 recovery checks](../../../docs/reports/2026-12-25-campaign-recovery/README.md) cover a lost file at every mission pickup and ties among all three copies. When several readable copies tie for the highest generation, they must describe the same state. If any of them disagree, both Load and Update report a conflict before running a callback or replacing files. Preserve all copies for recovery. Older copies cannot overrule a single complete newer generation.
+
 Three local files rotate. Never choose by file modification time. Each holds a generation, schema, sorted UTF-8 facts and a SHA-256 checksum covering header and payload. Digests detect damage. This is local storage, with no anti-cheat or cloud backup. The reader rejects oversized, duplicate, invalid and inconsistent facts. An unknown newer schema blocks writes. Migration happens in memory until the next successful save.
 
 Each commit writes the two oldest slots in turn, flushes each to disk, opens it again and checks it. The newest previous file stays untouched throughout. On a torn write the highest complete generation wins, even if only one copy landed. If storage fails, report that the save was interrupted and reload before retrying. Never display success on an exception. If `Recovered` is true, tell the player a backup or a single good copy was used. If nothing validates, preserve all originals and surface the error. No automatic reset or erase operation exists.

@@ -150,6 +150,105 @@ namespace SpaceDragon.Campaign.Tests
             Assert.That(Open().Load().Recovered);
         }
 
+        // Exercise the real rotating writer across the full registry. Overwrite
+        // one file after each pickup, then replay the pickup after reopening.
+        [TestCase("a")]
+        [TestCase("b")]
+        [TestCase("c")]
+        public void LostCopyBetweenPickupAndInstallKeepsProgressAcrossTheRoute(string lost)
+        {
+            Open().Create();
+            int n = 0;
+            foreach (var mission in MissionRegistry.All)
+            {
+                string key = mission.Id + ".pickup";
+                var saved = Open().Update(e => {
+                    e.Begin(mission.Id);
+                    e.Recover(key);
+                    e.Reward(key, "part");
+                    e.Checkpoint("return");
+                });
+                File.WriteAllText(Slot(lost), "interrupted");
+                var recovered = Open().Load();
+                Assert.That(recovered.Recovered, Is.True);
+                Assert.That(recovered.Generation, Is.EqualTo(saved.Generation));
+                Assert.That(recovered.MissionId, Is.EqualTo(mission.Id));
+                Assert.That(recovered.Checkpoint, Is.EqualTo("return"));
+                Assert.That(recovered.Inventory.Installed(key), Is.False);
+                Open().Update(e => {
+                    Assert.That(e.Recover(key), Is.False);
+                    Assert.That(e.Reward(key, "part"), Is.False);
+                    e.Install(key);
+                    e.Finish();
+                });
+                var next = Open().Load();
+                Assert.That(next.Recovered, Is.False);
+                Assert.That(next.Inventory.Installed(key), Is.True);
+                Assert.That(next.Inventory.Count("part"), Is.EqualTo(++n));
+                Assert.That(next.Cards.InOrder, Is.EqualTo(MissionRegistry.All.Take(n).Select(m => m.Id)));
+            }
+        }
+
+        // An interrupted restore can put a different but individually valid
+        // save in any of the three slots. Never use filename order as a tiebreak.
+        [TestCase("a", false)]
+        [TestCase("b", false)]
+        [TestCase("c", false)]
+        [TestCase("a", true)]
+        [TestCase("b", true)]
+        [TestCase("c", true)]
+        public void ConflictingNewestCopyPreservesAllSlots(string different, bool writing)
+        {
+            var names = new[] { "a", "b", "c" };
+            var common = Fixture("v2");
+            var alternate = Changed("checkpoint=nest", "checkpoint=return");
+            foreach (var name in names)
+                File.WriteAllBytes(Slot(name), name == different ? alternate : common);
+            bool callback = false;
+            if (writing)
+                Assert.Throws<InvalidDataException>(() => Open().Update(e => {
+                    callback = true;
+                    e.Reward("extra", "shell");
+                }));
+            else
+                Assert.Throws<InvalidDataException>(() => Open().Load());
+            Assert.That(callback, Is.False);
+            foreach (var name in names)
+                Assert.That(File.ReadAllBytes(Slot(name)), Is.EqualTo(name == different ? alternate : common));
+        }
+
+        [Test]
+        public void MatchingThirdCopyCanContinueAndReplayWithoutDoubleReward()
+        {
+            foreach (var name in new[] { "a", "b", "c" })
+                File.WriteAllBytes(Slot(name), Fixture("v2"));
+            var before = Open().Load();
+            Assert.That(before.Recovered, Is.False);
+            Open().Update(e => {
+                Assert.That(e.Reward("trade", "shell", 3), Is.False);
+                e.Checkpoint("return");
+            });
+            var resumed = Open().Load();
+            Assert.That(resumed.Generation, Is.EqualTo(before.Generation + 1));
+            Assert.That(resumed.Checkpoint, Is.EqualTo("return"));
+            Assert.That(resumed.Inventory.Count("shell"), Is.EqualTo(3));
+        }
+
+        [Test]
+        public void OnlyNewestGenerationDecidesAfterInterruptedRotation()
+        {
+            File.WriteAllBytes(Slot("a"), Fixture("v2"));
+            File.WriteAllBytes(Slot("b"), Changed("checkpoint=nest", "checkpoint=return"));
+            File.WriteAllBytes(Slot("c"), Changed("SDC/2/3", "SDC/2/4"));
+            var newest = Open().Load();
+            Assert.That(newest.Recovered);
+            Assert.That(newest.Generation, Is.EqualTo(4));
+            Assert.That(newest.Checkpoint, Is.EqualTo("nest"));
+            Open().Update(e => e.Checkpoint("return"));
+            Assert.That(Open().Load().Recovered, Is.False);
+            Assert.That(Open().Load().Generation, Is.EqualTo(5));
+        }
+
         [Test]
         public void NeverOverwriteANewerSchemaOrSilentlyPickBetweenConflicts()
         {
