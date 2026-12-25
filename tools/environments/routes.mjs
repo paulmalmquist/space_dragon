@@ -107,6 +107,7 @@ export function route(path) {
       return assign('Shared movement & avatar',...movement);
     }
     if (/^Campaign\//.test(p)) return assign('Campaign memory',home,town,relay);
+    if (/NightShiftSlots/.test(p)) return assign('Night-shift switches',home,town,fight);
     if (/^Generated\/|^Imported\/|Contact|PodPresentation|PodMaterial|WebGLTemplates\/SpaceDragon|SpaceDragonBridge/.test(p))
       return assign(/pod|signal|projection/i.test(p)?'Pod, SOS & projection':'Opening & house',home);
     if (/^PhaseZeroProbe|^Plugins\/|^DefaultVolume|^UniversalRender|^Editor\/Gltf|\.asmdef$/.test(p))
@@ -118,6 +119,13 @@ export function route(path) {
   if (/^pod\//.test(p)) return assign('Pod comparison',home);
   if (/^(dogfight|dragons|environments\/near-orbit)/.test(p)) return assign('Flight reference',fight);
   if (/^cinematics/.test(p)) return assign('Launch inserts',...ascent);
+  // Night-shift stand-ins. Every one is switched off, so these routes say where to look once one is on.
+  if (/^night-shift\//.test(p)) {
+    if (/\/(traffic|sedan|van|cars)\b/.test(p)) return assign('Night-shift traffic, off',town);
+    if (/\/fighter\b/.test(p)) return assign('Night-shift fighter, off',fight);
+    if (/\/(sofa|tv|desk|shelves|furniture)\b/.test(p)) return assign('Night-shift furniture, off',home);
+    return assign('Night-shift switches',home,town,fight);
+  }
   if (/^audio\//.test(p)) {
     if (/sonniss|dragon_cruise|dragon_thruster/i.test(p)) return assign('Flight sound bank',fight,launch);
     if (/luke_|parry|paul_|maria_|luna_|lyla_/.test(p)) return assign('Suit sound bank',home,arena);
