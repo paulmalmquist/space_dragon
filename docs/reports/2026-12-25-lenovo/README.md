@@ -52,3 +52,5 @@ Native checks use `powershell.exe -NoProfile -ExecutionPolicy Bypass -File tools
 ## Affected players only · 6ab27b4
 
 The first run completed six timings and six films from the first five successful players, counting Orbit separately. The archived local path is `Space Dragon players/2026-12-25-d9d1006`. Those five players are unchanged. After `node tools/phase0/next.mjs --fresh` the menu still selected them. The subsequent command is `powershell.exe -NoProfile -ExecutionPolicy Bypass -File tools/phase0/run-windows.ps1 -Scenes FrontDoor,TownDrive,Dogfight -UseRecordLauncher`, followed by separate `node tools/phase0/player.mjs` calls for Dogfight time, TownDrive time and Dogfight film. Results below supersede the three first-run failures only where successful.
+
+- **FrontDoor** BUILT, rehearsal did not complete · no separate EditMode suite · run 20261225-233853-201-35704. Three launches FAILED. No timings.
