@@ -36,6 +36,23 @@ namespace SpaceDragon.TownDrive.Editor.Tests
         Transform Node(string name) => nodes.Single(node => node.name == name);
 
         [Test]
+        public void PipelineRestoreSurvivesSceneUnload()
+        {
+            var path = AssetDatabase.GenerateUniqueAssetPath(TownDriveProject.Generated + "/RestoreTest.asset");
+            Assert.That(AssetDatabase.CopyAsset(TownDriveProject.PipelinePath, path), Is.True);
+            try
+            {
+                var original = AssetDatabase.LoadAssetAtPath<RenderPipelineAsset>(path);
+                var saved = new TownDriveProject.SavedPipeline(original);
+                Resources.UnloadAsset(original);
+                Assert.That(original == null, Is.True);
+                Assert.That(AssetDatabase.GetAssetPath(saved.Resolve()), Is.EqualTo(path));
+                Assert.That(new TownDriveProject.SavedPipeline(null).Resolve(), Is.Null);
+            }
+            finally { AssetDatabase.DeleteAsset(path); }
+        }
+
+        [Test]
         public void DetailedGeometryAndExplicitRuntimeBindingsSurviveSceneSerialization()
         {
             Assert.That(receipt.result, Is.EqualTo("Succeeded"));

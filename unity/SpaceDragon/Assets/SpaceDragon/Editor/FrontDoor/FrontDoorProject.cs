@@ -75,13 +75,13 @@ namespace SpaceDragon.FrontDoor.Editor
             var previousScenes = EditorBuildSettings.scenes;
             string product = PlayerSettings.productName, template = PlayerSettings.WebGL.template;
             var deformation = PlayerSettings.meshDeformation;
-            var previousDefault = GraphicsSettings.defaultRenderPipeline;
+            var previousDefault = new TownDriveProject.SavedPipeline(GraphicsSettings.defaultRenderPipeline);
             int selected = QualitySettings.GetQualityLevel();
-            var previous = new RenderPipelineAsset[QualitySettings.names.Length];
+            var previous = new TownDriveProject.SavedPipeline[QualitySettings.names.Length];
             var weights = new SkinWeights[previous.Length];
             for (int i = 0; i < previous.Length; i++)
             {
-                previous[i] = QualitySettings.GetRenderPipelineAssetAt(i);
+                previous[i] = new TownDriveProject.SavedPipeline(QualitySettings.GetRenderPipelineAssetAt(i));
                 QualitySettings.SetQualityLevel(i, false);
                 weights[i] = QualitySettings.skinWeights;
             }
@@ -135,11 +135,11 @@ namespace SpaceDragon.FrontDoor.Editor
                 for (int i = 0; i < previous.Length; i++)
                 {
                     QualitySettings.SetQualityLevel(i, false);
-                    QualitySettings.renderPipeline = previous[i];
+                    QualitySettings.renderPipeline = previous[i].Resolve();
                     QualitySettings.skinWeights = weights[i];
                 }
                 QualitySettings.SetQualityLevel(selected, false);
-                GraphicsSettings.defaultRenderPipeline = previousDefault;
+                GraphicsSettings.defaultRenderPipeline = previousDefault.Resolve();
             }
         }
     }
