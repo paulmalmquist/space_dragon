@@ -102,6 +102,11 @@ namespace SpaceDragon.Dogfight
         sealed class Bolt { public int Id; public Vector3 Position,Velocity; public float Life,Damage; public bool Hostile; public Transform Visual; }
         sealed class MissileView { public int Id; public HomingMissile State; public string Target; public bool Hostile,Seeker=true; public int RollAtLaunch; public Transform Visual; }
 #if DEVELOPMENT_BUILD || UNITY_EDITOR
+        // Opt-in, development-only Unity Update timings. Flush at the end instead of
+        // serializing a growing list into the regular four-per-second Web snapshots.
+        List<float> reviewFrames;
+        double reviewPrevious, reviewMilliseconds;
+        float[] completedReviewFrames;
         bool fixtureQuiet, fixtureTarget,fixtureWaveTargets; float fixtureHitDelay=-1; DragonSystem fixtureHitSystem;
 #endif
 
@@ -137,6 +142,9 @@ namespace SpaceDragon.Dogfight
             try { draws=ProfilerRecorder.StartNew(ProfilerCategory.Render,"Draw Calls Count"); triangles=ProfilerRecorder.StartNew(ProfilerCategory.Render,"Triangles Count"); } catch(Exception) { }
             initialized=true;RestartEncounter();
             Application.targetFrameRate=60; QualitySettings.vSyncCount=0;
+#if UNITY_STANDALONE_WIN && DEVELOPMENT_BUILD && !UNITY_EDITOR
+            BeginPhaseZeroPilot();
+#endif
         }
 
         public void RestartEncounter()
@@ -158,6 +166,7 @@ namespace SpaceDragon.Dogfight
             SpawnWave();
 #if DEVELOPMENT_BUILD || UNITY_EDITOR
             fixtureQuiet=fixtureTarget=fixtureWaveTargets=false;fixtureHitDelay=-1;
+            reviewPrevious=0;
 #endif
             playerRoot.SetPositionAndRotation(Flight.Position,Flight.Rotation); MoveCamera(1,true); SetPaused(false);
             GetComponent<DogfightHud>()?.ResetClock();
@@ -169,6 +178,23 @@ namespace SpaceDragon.Dogfight
         {
             if(!initialized) return;
             float now=Time.realtimeSinceStartup; if(previousFrame>0) { frameTimes[frameIndex++%frameTimes.Length]=(now-previousFrame)*1000;frameCount=Math.Min(frameCount+1,frameTimes.Length); } previousFrame=now;
+#if DEVELOPMENT_BUILD || UNITY_EDITOR
+            if (reviewFrames != null)
+            {
+                double stamp = Time.realtimeSinceStartupAsDouble;
+                if (Paused || Dead || Won || Quiet) reviewPrevious = 0;
+                else
+                {
+                    if (reviewPrevious > 0 && reviewFrames.Count < 20000)
+                    {
+                        double interval = (stamp - reviewPrevious) * 1000;
+                        reviewFrames.Add((float)interval);
+                        reviewMilliseconds += interval;
+                    }
+                    reviewPrevious = stamp;
+                }
+            }
+#endif
             PollController(Mathf.Min(Time.unscaledDeltaTime,.05f));
             var keyboard=Keyboard.current;var mouse=Mouse.current;
             if(keyboard!=null && keyboard.escapeKey.wasPressedThisFrame) TogglePause();
@@ -616,6 +642,9 @@ namespace SpaceDragon.Dogfight
             public int laserBeamsFired,playerBoltsActive,propulsionTriangles,wingMaterialCount;
             public Vector3 lastLaserLeftOrigin,lastLaserRightOrigin,lastLaserLeftSocket,lastLaserRightSocket,lastLaserLeftEnd,lastLaserRightEnd,laserLeft,laserRight,laserVisualLeft,laserVisualRight;
 #if DEVELOPMENT_BUILD || UNITY_EDITOR
+            public float[] phaseZeroFramesMs;
+            public double phaseZeroDurationMs;
+            public string phaseZeroQuality;
             public string skinWeightsStatus,runtimeQualitySkinWeights;
             public int maxMeshInfluences,skinnedMeshCount,unreadableSkinMeshes;
             public long totalPositiveInfluences; public bool allRendererQualityAuto;
@@ -663,6 +692,9 @@ namespace SpaceDragon.Dogfight
                 lastPlasmaRecorded=lastPlasmaRecorded,lastPlasmaOrigin=lastPlasmaOrigin,lastPlasmaMuzzle=lastPlasmaMuzzle,
                 enemies=new EnemySnapshot[enemies.Count],debris=new SalvageSnapshot[salvage.Items.Count]};
 #if DEVELOPMENT_BUILD || UNITY_EDITOR
+            s.phaseZeroDurationMs = reviewMilliseconds;
+            s.phaseZeroFramesMs = completedReviewFrames;
+            s.phaseZeroQuality = QualitySettings.names[QualitySettings.GetQualityLevel()];
             var skinEvidence=presentation.SkinWeights;
             s.skinWeightsStatus=skinEvidence.status; s.runtimeQualitySkinWeights=skinEvidence.runtimeQualitySkinWeights;
             s.maxMeshInfluences=skinEvidence.maxMeshInfluences; s.skinnedMeshCount=skinEvidence.skinnedMeshCount;
@@ -693,6 +725,19 @@ namespace SpaceDragon.Dogfight
         {
 #if DEVELOPMENT_BUILD || UNITY_EDITOR
             if(!initialized)return;
+            if (action == "timing:begin")
+            {
+                reviewFrames = new List<float>(5000);
+                completedReviewFrames = null;
+                reviewPrevious = reviewMilliseconds = 0;
+                return;
+            }
+            if (action == "timing:end")
+            {
+                completedReviewFrames = reviewFrames?.ToArray();
+                reviewFrames = null;
+                return;
+            }
             qaCondition=action;if(CombatQaFixture(action))return;
             if(action=="quiet"){fixtureQuiet=true;ClearProjectiles();}
             else if(action=="target"){fixtureQuiet=true;fixtureTarget=true;ClearProjectiles();aim=Vector2.zero;pointerActive=false;MouseAimMode=true;}

@@ -6,6 +6,8 @@ import {
   climbReach, crouchDrop, locomotionWeights, strideCyclesPerSecond,
 } from '../src/game/hero/person-motion.ts';
 
+import { TUNING } from '../src/game/traversal/tuning.ts';
+
 interface ClipReport { id: string; durationSeconds: number; naturalSpeedMetresPerSecond: number; loopClosureDegrees: number; channels: number; legRatio: number; }
 interface Provenance {
   license: string; likeness: string; upstreamCommit: string;
@@ -44,8 +46,9 @@ test('the stride matches ground speed inside a comfortable band', () => {
   assert.ok(Math.abs(fast - MOTION.maxStrideRate / sprint.duration) < 1e-9, 'legs never blur past the cap');
   const slow = strideCyclesPerSecond([0, 0, 0, 1], 0.1);
   assert.ok(Math.abs(slow - MOTION.minStrideRate / sprint.duration) < 1e-9);
-  // The game's run speed sits on the sprint loop without sliding.
-  assert.ok(Math.abs(4.6 / sprint.speed - 1) < 0.01);
+  const sprintCycles = strideCyclesPerSecond(locomotionWeights(TUNING.sprintSpeed), TUNING.sprintSpeed);
+  const metresPerCycle = sprint.speed * sprint.duration;
+  assert.ok(Math.abs(sprintCycles * metresPerCycle - TUNING.sprintSpeed) < 1e-9, 'authored stride covers the ground travelled at full sprint');
 });
 
 test('the landing crouch lowers the hips by exactly what the bent legs give up', () => {

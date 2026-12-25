@@ -25,6 +25,7 @@ namespace UnityEngine.Rendering.Universal
     public class Vignette : VolumeComponent { public ClampedFloatParameter intensity, smoothness; }
     public class ScriptableRendererData : ScriptableObject { }
     public class UniversalRendererData : ScriptableRendererData { }
+    public abstract class UniversalRenderPipeline : RenderPipeline { }
     public class UniversalRenderPipelineAsset : RenderPipelineAsset
     {
         public float shadowDistance { get; set; }

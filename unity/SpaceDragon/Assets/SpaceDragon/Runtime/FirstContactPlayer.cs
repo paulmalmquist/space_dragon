@@ -1,26 +1,68 @@
 using UnityEngine;
 
+[assembly: System.Runtime.CompilerServices.InternalsVisibleTo("SpaceDragon.FirstContact.Tests")]
+
 namespace SpaceDragon.FirstContact
 {
-    /// <summary>Movement and camera presentation. The controller never awards or saves progress.</summary>
+    /// <summary>Locomotion and flat-screen shoulder camera. No reward or checkpoint ownership.</summary>
     internal sealed class FirstContactPlayer
     {
+        // Full input matches the stand-in's authored run in metres per second.
+        private const float RunSpeed = 2.275f;
+        private const float Acceleration = 20f;
+        private const float Braking = 30f;
+        private const float BasePitch = 13f;
+        private const float Reach = 2.61f;
+        private const float Shoulder = .715f;
+        private const float LensRadius = .14f;
         private readonly CharacterController body;
         private readonly Camera camera;
         private readonly Vector3 spawn;
         private readonly RaycastHit[] cameraHits = new RaycastHit[24];
+        private readonly Renderer[] avatar;
+        private readonly Bounds? podEnvelope;
+        private Vector3 velocity;
         private float verticalSpeed;
-        private float yaw = 70;
-        private float pitch = 22;
+        private float yaw;
+        private float pitch = BasePitch;
+        private float yawCorrection, pitchCorrection;
+        private float turnProgress = 1, remainingTurn, turnDuration = .18f;
+        private float pivotY;
+        private float boom = Reach;
+        private float side = Shoulder;
+        private bool hidden;
+        private Quaternion? objectiveFacing;
+        private Vector3? previousEye;
+        private Quaternion aimOffset = Quaternion.identity;
         public bool Moving { get; private set; }
-        public Vector3 Focus => body.transform.position + Vector3.up * 1.35f;
-        public Vector3 DesiredCameraPosition => Focus - Quaternion.Euler(pitch, yaw, 0) * Vector3.forward * 5.4f;
+        public bool ReducedMotion { get; set; }
 
-        public FirstContactPlayer(CharacterController character, Camera gameplayCamera)
+        public FirstContactPlayer(CharacterController character, Camera gameplayCamera, Transform pod = null, Behaviour follower = null)
         {
             body = character;
             camera = gameplayCamera;
             spawn = character.transform.position;
+            yaw = character.transform.eulerAngles.y;
+            pivotY = spawn.y + 1.24f;
+            avatar = character.GetComponentsInChildren<Renderer>(true);
+            // The licensed follower has its own root. Include it as well as
+            // the proxy so the active character always gets the same lens rule.
+            if (follower != null)
+            {
+                var parts = follower.GetComponentsInChildren<Renderer>(true);
+                var combined = new Renderer[avatar.Length + parts.Length];
+                avatar.CopyTo(combined, 0);
+                parts.CopyTo(combined, avatar.Length);
+                avatar = combined;
+            }
+            if (pod != null)
+            {
+                // The walk collider ends below the opening lid. Reserve its full sweep
+                // for the lens so the return view cannot look through the raised panel.
+                var envelope = new Bounds(pod.position + Vector3.up * 1.12f, new Vector3(2.13f, 2.24f, 1.285f));
+                envelope.Expand(2 * LensRadius);
+                podEnvelope = envelope;
+            }
         }
 
         public ContactPositionRestoreResult RestorePosition(Vector3 position)
@@ -30,50 +72,198 @@ namespace SpaceDragon.FirstContact
                 : ContactSpawnValidation.TryPlace(body, spawn)
                     ? ContactPositionRestoreResult.RecoveredToSpawn
                     : ContactPositionRestoreResult.NoSafePosition;
-            verticalSpeed = 0;
-            Moving = false;
+            Stop();
             return result;
         }
 
-        public void Stop() { Moving = false; verticalSpeed = 0; }
-        public void Recenter() { yaw = body.transform.eulerAngles.y; pitch = 22; }
+        public void Stop()
+        {
+            Moving = false;
+            verticalSpeed = 0;
+            velocity = Vector3.zero;
+            HideAvatar(false);
+        }
+
+        // Change the steering frame immediately. Only the view eases through
+        // the angle, so pressing forward after recenter always travels straight.
+        private void Aim(float heading)
+        {
+            aimOffset = Quaternion.Slerp(Quaternion.identity, aimOffset, remainingTurn);
+            // The scanner frames the projection using its own view. Start
+            // the orbit at that actual eye, including its off-axis aim.
+            // The same collision sweeps still run throughout the handoff.
+            var lens = camera.transform;
+            if (previousEye.HasValue && (lens.position - previousEye.Value).sqrMagnitude > .0001f)
+            {
+                var pivot = body.transform.position;
+                pivot.y = pivotY;
+                var toPivot = pivot - lens.position;
+                if (toPivot.sqrMagnitude > .0001f)
+                {
+                    var orbit = Quaternion.LookRotation(toPivot);
+                    aimOffset = Quaternion.Inverse(orbit) * lens.rotation;
+                    yaw = orbit.eulerAngles.y;
+                    pitch = Mathf.DeltaAngle(0, orbit.eulerAngles.x);
+                    remainingTurn = 0;
+                    boom = toPivot.magnitude;
+                    side = 0;
+                }
+            }
+            yawCorrection = Mathf.DeltaAngle(heading, yaw + yawCorrection * remainingTurn);
+            pitchCorrection = pitchCorrection * remainingTurn + pitch - BasePitch;
+            turnDuration = .18f + .14f * Mathf.Deg2Rad * Mathf.Max(Mathf.Abs(yawCorrection), Mathf.Abs(pitchCorrection));
+            turnProgress = 0;
+            remainingTurn = 1;
+            yaw = heading;
+            pitch = BasePitch;
+        }
+
+        public void Recenter() => Aim((objectiveFacing ?? body.transform.rotation).eulerAngles.y);
+
+        public void FaceObjective(Vector3 target)
+        {
+            Stop();
+            var direction = target - body.transform.position;
+            direction.y = 0;
+            if (direction.sqrMagnitude < .0001f) return;
+            var facing = Quaternion.LookRotation(direction);
+            objectiveFacing = facing;
+            Aim(facing.eulerAngles.y);
+        }
 
         public void Tick(Vector2 movement, Vector2 lookDegrees, float seconds)
         {
-            yaw += lookDegrees.x;
-            pitch = Mathf.Clamp(pitch - lookDegrees.y, 8, 50);
+            yaw = Mathf.DeltaAngle(0, yaw + lookDegrees.x);
+            pitch = Mathf.Clamp(pitch - lookDegrees.y, -6, 45);
             var direction = Quaternion.Euler(0, yaw, 0) * new Vector3(movement.x, 0, movement.y);
             if (direction.sqrMagnitude > 1) direction.Normalize();
+            var target = direction * RunSpeed;
+            float acceleration = Vector3.Dot(velocity, target - velocity) < 0 ? Braking : Acceleration;
+            var previous = velocity;
+            velocity = Vector3.MoveTowards(previous, target, acceleration * seconds);
+            // Integrate the ramp plus any remaining constant-speed fraction.
+            // This keeps braking distance stable across display rates.
+            var change = velocity - previous;
+            var travel = velocity * seconds - change * (.5f * change.magnitude / acceleration);
             if (body.isGrounded && verticalSpeed < 0) verticalSpeed = -2;
             verticalSpeed = Mathf.Max(-20, verticalSpeed - 18 * seconds);
             var before = body.transform.position;
-            body.Move((direction * 3.2f + Vector3.up * verticalSpeed) * seconds);
+            var flags = body.Move(travel + Vector3.up * (verticalSpeed * seconds));
             var planarTravel = body.transform.position - before;
             planarTravel.y = 0;
-            Moving = planarTravel.sqrMagnitude > 0.000001f;
-            if (direction.sqrMagnitude > 0.01f)
-                body.transform.rotation = Quaternion.Slerp(body.transform.rotation, Quaternion.LookRotation(direction), 1 - Mathf.Exp(-12 * seconds));
+            Moving = planarTravel.sqrMagnitude > .000001f;
+            // Forget momentum into a jamb. Releasing a key cannot launch the
+            // player sideways when the wall ends.
+            if ((flags & CollisionFlags.Sides) != 0 && seconds > 0)
+                velocity = Vector3.ClampMagnitude(planarTravel / seconds, velocity.magnitude);
+            if (direction.sqrMagnitude > .01f)
+            {
+                objectiveFacing = null;
+                var facing = Moving && (flags & CollisionFlags.Sides) != 0 ? planarTravel : direction;
+                body.transform.rotation = Quaternion.Slerp(body.transform.rotation, Quaternion.LookRotation(facing), 1 - Mathf.Exp(-16 * seconds));
+            }
             if (body.transform.position.y < -2) RestorePosition(spawn);
             UpdateCamera(seconds);
         }
 
+        private void HideAvatar(bool value)
+        {
+            if (hidden == value) return;
+            hidden = value;
+            // Keep animation and the collision body running when the lens
+            // is backed into the actor. Never enable a disabled fallback.
+            foreach (var part in avatar) if (part != null) part.forceRenderingOff = value;
+        }
+
+        private float ClearFraction(Vector3 pivot, Vector3 arm)
+        {
+            float length = arm.magnitude;
+            if (length < .0001f) return 1;
+            var hits = cameraHits;
+            int count = Physics.SphereCastNonAlloc(pivot, LensRadius, arm / length, hits,
+                length, ~0, QueryTriggerInteraction.Ignore);
+            if (count == hits.Length)
+            {
+                // A full nonalloc result can omit the nearest collider.
+                hits = Physics.SphereCastAll(pivot, LensRadius, arm / length, length, ~0, QueryTriggerInteraction.Ignore);
+                count = hits.Length;
+            }
+            float available = length;
+            if (podEnvelope.HasValue && podEnvelope.Value.IntersectRay(new Ray(pivot, arm / length), out float lid))
+                available = Mathf.Min(available, lid);
+            for (int index = 0; index < count; index++)
+            {
+                var hit = hits[index];
+                if (hit.collider == body || hit.transform.IsChildOf(body.transform)) continue;
+                available = Mathf.Min(available, Mathf.Max(0, hit.distance - .02f));
+            }
+            return available / length;
+        }
+
         public void UpdateCamera(float seconds, bool snap = false)
         {
-            Vector3 focus = Focus;
-            Vector3 desired = DesiredCameraPosition;
-            Vector3 ray = desired - focus;
-            float distance = ray.magnitude;
-            // Ignore the controlled body while shortening the camera against environment colliders.
-            int hitCount = Physics.SphereCastNonAlloc(focus, 0.16f, ray.normalized, cameraHits, distance, ~0, QueryTriggerInteraction.Ignore);
-            for (int index = 0; index < hitCount; index++)
+            if (objectiveFacing.HasValue)
             {
-                RaycastHit hit = cameraHits[index];
-                if (hit.collider == body || hit.transform.IsChildOf(body.transform)) continue;
-                distance = Mathf.Min(distance, Mathf.Max(0.5f, hit.distance - 0.12f));
+                // A turn toward the next objective starts with the body. A
+                // fresh movement input takes over on that same tick.
+                var facing = objectiveFacing.Value;
+                var orientationNow = body.transform.rotation;
+                if (snap || ReducedMotion || Quaternion.Angle(orientationNow, facing) < .5f)
+                {
+                    body.transform.rotation = facing;
+                    objectiveFacing = null;
+                }
+                else body.transform.rotation = Quaternion.Slerp(orientationNow, facing, 1 - Mathf.Exp(-14 * seconds));
             }
-            desired = focus + ray.normalized * distance;
-            camera.transform.position = snap ? desired : Vector3.Lerp(camera.transform.position, desired, 1 - Mathf.Exp(-12 * seconds));
-            camera.transform.rotation = Quaternion.LookRotation(focus - camera.transform.position, Vector3.up);
+            // Ease both ends of the view turn. A 180-degree handoff takes
+            // 0.62 seconds, without a high initial angular velocity.
+            turnProgress = snap || ReducedMotion ? 1 : Mathf.Min(1, turnProgress + seconds / turnDuration);
+            remainingTurn = 1 - Mathf.SmoothStep(0, 1, turnProgress);
+            var orientation = Quaternion.Euler(pitch + pitchCorrection * remainingTurn, yaw + yawCorrection * remainingTurn, 0);
+            var right = orientation * Vector3.right;
+            var back = orientation * Vector3.back;
+            var pivot = body.transform.position;
+            pivotY = Mathf.Lerp(pivotY, pivot.y + 1.24f, snap ? 1 : 1 - Mathf.Exp(-16 * seconds));
+            pivot.y = pivotY;
+
+            // Retract immediately. Ease only the release, then sweep again
+            // from the actor every frame. Interpolating the eye between two
+            // valid poses could cut through the corner of the door frame.
+            float recover = snap ? 1 : 1 - Mathf.Exp(-6 * seconds);
+            boom = Mathf.Lerp(boom, Reach, recover);
+            side = Mathf.Lerp(side, Shoulder, recover);
+            float clear = ClearFraction(pivot, back * boom + right * side);
+            if (clear < 1)
+            {
+                float center = ClearFraction(pivot, back * boom);
+                if (center >= clear)
+                {
+                    boom *= center;
+                    side = Mathf.Min(side, boom * .63f);
+                    // A doorway may fit a centered view but not a shoulder.
+                    if (ClearFraction(pivot, back * boom + right * side) < 1)
+                    {
+                        float low = 0, high = side;
+                        for (int i = 0; i < 5; i++)
+                        {
+                            float trial = (low + high) * .5f;
+                            if (ClearFraction(pivot, back * boom + right * trial) < 1) high = trial;
+                            else low = trial;
+                        }
+                        side = low;
+                    }
+                }
+                else { boom *= clear; side *= clear; }
+            }
+            var displacement = back * boom + right * side;
+            HideAvatar(displacement.magnitude < (hidden ? .50f : .38f));
+            // Bias the aim over the right shoulder, keeping the signal just
+            // clear of the silhouette without changing the input heading.
+            var look = right * (side * .72f) - displacement;
+            var rotation = look.sqrMagnitude > .00001f ? Quaternion.LookRotation(look) : orientation;
+            if (remainingTurn > 0) rotation *= Quaternion.Slerp(Quaternion.identity, aimOffset, remainingTurn);
+            previousEye = pivot + displacement;
+            camera.transform.SetPositionAndRotation(previousEye.Value, rotation);
         }
     }
 }

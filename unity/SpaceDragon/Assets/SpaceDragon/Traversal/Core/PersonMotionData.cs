@@ -10,7 +10,7 @@ namespace SpaceDragon.Traversal
         public static readonly string[] ClipIds = { "idle", "walk", "run", "sprint" };
         public static readonly double[] ClipSpeeds = { 0.0, 0.799, 2.275, 4.613 };
         public static readonly double[] ClipDurations = { 11.6667, 1.2, 0.7333, 0.6 };
-        public const double MaxStrideRate = 1.45, MinStrideRate = 0.55, BlendRate = 9.0, AirBlendRate = 12.0, SwingBlendRate = 10.0;
+        public const double MaxStrideRate = 1.8, MinStrideRate = 0.55, BlendRate = 9.0, AirBlendRate = 12.0, SwingBlendRate = 10.0;
         public const double LandBend = 40.0, LandRecover = 3.6, LegLength = 0.6286;
         public const double BlinkSeconds = 0.14, BlinkEveryMin = 2.4, BlinkEveryMax = 5.6;
         public const double ClimbBlendRate = 12.0, ClimbCyclesPerMetre = 0.85, StanceBlendRate = 10.0;
@@ -133,8 +133,8 @@ namespace SpaceDragon.Traversal
             new MotionSample { speed = 4.6, idle = 0.0, walk = 0.0, run = 0.005560307955517874, sprint = 0.9944396920444821, stride = 1.6646103483941175 },
             new MotionSample { speed = 4.613, idle = 0.0, walk = 0.0, run = 0.0, sprint = 1.0, stride = 1.6666666666666667 },
             new MotionSample { speed = 6.0, idle = 0.0, walk = 0.0, run = 0.0, sprint = 1.0, stride = 2.167786689789725 },
-            new MotionSample { speed = 8.2, idle = 0.0, walk = 0.0, run = 0.0, sprint = 1.0, stride = 2.4166666666666665 },
-            new MotionSample { speed = 30.0, idle = 0.0, walk = 0.0, run = 0.0, sprint = 1.0, stride = 2.4166666666666665 },
+            new MotionSample { speed = 8.2, idle = 0.0, walk = 0.0, run = 0.0, sprint = 1.0, stride = 2.96264180937929 },
+            new MotionSample { speed = 30.0, idle = 0.0, walk = 0.0, run = 0.0, sprint = 1.0, stride = 3.0 },
         };
         public static readonly double[] CrouchEnvelopes = { 0.0, 0.25, 0.5, 1.0 };
         public static readonly double[] CrouchDrops = { 0.0, 0.00954984645652604, 0.037909218573977964, 0.14706446305541043 };

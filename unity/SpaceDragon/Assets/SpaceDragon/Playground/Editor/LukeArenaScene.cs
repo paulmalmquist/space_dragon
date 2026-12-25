@@ -354,7 +354,7 @@ namespace SpaceDragon.Playground.Editor
             string folder = target == BuildTarget.WebGL ? output : Path.GetDirectoryName(output);
             Directory.CreateDirectory(folder);
             // Only this scene is passed; the shared build settings list is left as it was.
-            var report = BuildPipeline.BuildPlayer(new BuildPlayerOptions { scenes = new[] { ArenaScenePath }, target = target, locationPathName = output, options = BuildOptions.StrictMode });
+            var report = BuildWithPlaygroundPipeline(ArenaScenePath, target, output);
             if (report.summary.result != BuildResult.Succeeded)
                 throw new BuildFailedException("Luke's Arena " + target + " build failed: " + report.summary.result);
             File.WriteAllText(folder + "/build-receipt.json", JsonUtility.ToJson(new BuildEvidence

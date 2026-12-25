@@ -191,6 +191,8 @@ namespace SpaceDragon.Playground.Editor
                 bool normal = path.EndsWith("-normal.png", StringComparison.Ordinal);
                 bool color = path.EndsWith("-color.png", StringComparison.Ordinal);
                 importer.textureType = normal ? TextureImporterType.NormalMap : TextureImporterType.Default;
+                // Unity can infer a cubemap for these atlases. Both glTFast and URP require 2D maps.
+                importer.textureShape = TextureImporterShape.Texture2D;
                 importer.sRGBTexture = color;
                 importer.mipmapEnabled = true;
                 importer.wrapMode = TextureWrapMode.Repeat;
@@ -248,16 +250,16 @@ namespace SpaceDragon.Playground.Editor
             return material;
         }
 
-        static PersonAvatar BuildHero(GameObject prefab, AnimationClip[] clips, SetupEvidence evidence, List<string> notes)
+        static PersonAvatar BuildHero(GameObject prefab, AnimationClip[] clips, SetupEvidence evidence, List<string> notes, GameObject root = null)
         {
-            var root = new GameObject("PlaygroundKid");
+            if (root == null) root = new GameObject("PlaygroundKid");
             var body = new GameObject("PlaygroundKid.body");
             body.transform.SetParent(root.transform, false);
             var instance = (GameObject)PrefabUtility.InstantiatePrefab(prefab);
+            instance.transform.SetParent(body.transform, false);
             instance.name = "PlaygroundKid.model";
             // Plain objects from here on: the scene owns its materials and pose.
             PrefabUtility.UnpackPrefabInstance(instance, PrefabUnpackMode.Completely, InteractionMode.AutomatedAction);
-            instance.transform.SetParent(body.transform, false);
             // The baked loops drive the bones directly; importer playback components would fight them.
             foreach (var animator in instance.GetComponentsInChildren<Animator>(true)) Object.DestroyImmediate(animator);
             foreach (var legacy in instance.GetComponentsInChildren<Animation>(true)) Object.DestroyImmediate(legacy);
@@ -430,7 +432,7 @@ namespace SpaceDragon.Playground.Editor
             return camera;
         }
 
-        static void BuildGameplay(TraversalWorld world, PersonAvatar hero, Camera camera, RenderPipelineAsset pipeline, Palette palette)
+        static void BuildGameplay(TraversalWorld world, PersonAvatar hero, Camera camera, RenderPipelineAsset pipeline, Palette palette, RelayRunDistrict relay = null)
         {
             var root = new GameObject("Playground.gameplay");
             var diamond = DiamondMesh();
@@ -447,6 +449,12 @@ namespace SpaceDragon.Playground.Editor
                 renderer.sharedMaterial = palette.sparkGlow;
                 renderer.shadowCastingMode = ShadowCastingMode.Off;
                 renderer.receiveShadows = false;
+                if (relay != null)
+                {
+                    bool receiver = spot.id == RelayRunData.Receiver;
+                    spark.transform.position += Vector3.up * (receiver ? 0.8f : 0f);
+                    spark.transform.localScale = receiver ? new Vector3(0.55f, 0.72f, 0.55f) : new Vector3(0.48f, 0.62f, 0.48f);
+                }
                 sparkVisuals[index] = spark.transform;
             }
             foreach (var anchor in world.anchors)
@@ -476,7 +484,44 @@ namespace SpaceDragon.Playground.Editor
             voice.spatialBlend = 0;
             var game = gameObject.AddComponent<PlaygroundGame>();
             game.Configure(hero, camera, tether, reticle.transform, sparkVisuals, pipeline, voice);
+            game.UseRelayDistrict(relay);
             EditorUtility.SetDirty(game);
+        }
+
+        /// <summary>
+        /// Called by the First Contact generator, after its URP is current.
+        /// Only the editor assemblies link. The scene keeps an independent
+        /// follower and the original controller, collider and capsule fallback.
+        /// </summary>
+        public static Behaviour TryDressContactPlayer(Transform target, Renderer proxy, Transform screen, Transform pod, Transform lid)
+        {
+            var root = new GameObject("PlaygroundKid.for.FirstContact");
+            try
+            {
+                Folder(Generated); Folder(MaterialFolder);
+                var notes = new List<string>();
+                ConfigureHeroTextures();
+                var prefab = ImportHero(notes);
+                var clips = AssetDatabase.LoadAllAssetsAtPath(HeroPath).OfType<AnimationClip>()
+                    .Where(clip => !clip.name.StartsWith("__preview__", StringComparison.Ordinal)).ToArray();
+                var avatar = BuildHero(prefab, clips, new SetupEvidence(), notes, root);
+                var body = target.GetComponent<CharacterController>();
+                float offset = body == null ? 0 : body.height * 0.5f - body.center.y;
+                var follower = root.AddComponent<PersonFollower>();
+                follower.Configure(avatar, target, offset);
+                follower.ConfigureContact(proxy, screen, pod, lid);
+                root.transform.SetPositionAndRotation(target.position - Vector3.up * offset, target.rotation);
+                proxy.enabled = false;
+                if (notes.Count > 0) Debug.LogWarning("First Contact stand-in: " + string.Join(" | ", notes));
+                return follower;
+            }
+            catch (Exception error)
+            {
+                Object.DestroyImmediate(root);
+                proxy.enabled = true;
+                Debug.LogWarning("First Contact kept its capsule because the stand-in could not be imported. " + error);
+                return null;
+            }
         }
 
         // ---------- Optional: the same stand-in for another scene's proxy player ----------
@@ -527,6 +572,45 @@ namespace SpaceDragon.Playground.Editor
             public double durationSeconds;
         }
 
+        // Setup restores the shared project settings. Keep URP selected during the actual
+        // build too, or Unity can strip its shaders and global settings before Awake runs.
+        static BuildReport BuildWithPlaygroundPipeline(string scene, BuildTarget target, string output)
+        {
+            var pipeline = AssetDatabase.LoadAssetAtPath<UniversalRenderPipelineAsset>(PipelinePath)
+                ?? throw new BuildFailedException("Missing generated pipeline at " + PipelinePath);
+            var previousDefault = GraphicsSettings.defaultRenderPipeline;
+            int selected = QualitySettings.GetQualityLevel();
+            var previous = new RenderPipelineAsset[QualitySettings.names.Length];
+            for (int i = 0; i < previous.Length; i++) previous[i] = QualitySettings.GetRenderPipelineAssetAt(i);
+            try
+            {
+                GraphicsSettings.defaultRenderPipeline = pipeline;
+                for (int i = 0; i < previous.Length; i++)
+                {
+                    QualitySettings.SetQualityLevel(i, false);
+                    QualitySettings.renderPipeline = pipeline;
+                }
+                QualitySettings.SetQualityLevel(selected, false);
+                if (GraphicsSettings.GetSettingsForRenderPipeline<UniversalRenderPipeline>() == null)
+                    throw new BuildFailedException("URP global settings are missing from Graphics Settings.");
+                return BuildPipeline.BuildPlayer(new BuildPlayerOptions
+                {
+                    scenes = new[] { scene }, target = target, locationPathName = output, options = BuildOptions.StrictMode,
+                });
+            }
+            finally
+            {
+                for (int i = 0; i < previous.Length; i++)
+                {
+                    if (QualitySettings.GetRenderPipelineAssetAt(i) != pipeline) continue;
+                    QualitySettings.SetQualityLevel(i, false);
+                    QualitySettings.renderPipeline = previous[i];
+                }
+                QualitySettings.SetQualityLevel(selected, false);
+                if (GraphicsSettings.defaultRenderPipeline == pipeline) GraphicsSettings.defaultRenderPipeline = previousDefault;
+            }
+        }
+
         static void Build(BuildTarget target, string output)
         {
             if (EditorUserBuildSettings.activeBuildTarget != target)
@@ -535,7 +619,7 @@ namespace SpaceDragon.Playground.Editor
             string folder = target == BuildTarget.WebGL ? output : Path.GetDirectoryName(output);
             Directory.CreateDirectory(folder);
             // Only this scene is passed; the shared build settings list is left as it was.
-            var report = BuildPipeline.BuildPlayer(new BuildPlayerOptions { scenes = new[] { ScenePath }, target = target, locationPathName = output, options = BuildOptions.StrictMode });
+            var report = BuildWithPlaygroundPipeline(ScenePath, target, output);
             if (report.summary.result != BuildResult.Succeeded)
                 throw new BuildFailedException("Luke's Playground " + target + " build failed: " + report.summary.result);
             File.WriteAllText(folder + "/build-receipt.json", JsonUtility.ToJson(new BuildEvidence

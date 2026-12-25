@@ -3,12 +3,18 @@ import type { Page } from '@playwright/test';
 import { readFile, mkdir, writeFile } from 'node:fs/promises';
 import { createInitialState, nextAction, transition } from '../src/game/state.ts';
 import type { GameState, Phase } from '../src/game/state.ts';
+import { EXPLORATION_SAVE_KEY, EXPLORATION_BACKUP_KEY } from '../src/game/exploration-save.ts';
+import { createExplorationState } from '../src/game/navigation.ts';
+import type { ExplorationState } from '../src/game/navigation.ts';
 
 const saveKey = 'space-dragon.checkpoint.v2';
 const backupKey = 'space-dragon.checkpoint.v2.backup';
 const legacyKey = 'space-dragon.checkpoint.v1';
 interface Snapshot {
   state: GameState;
+  exploration: ExplorationState;
+  walking: 'signal' | 'archive' | null;
+  navigation: { enabled: boolean; hero: { x: number } };
   selectedTarget: number;
   paused: boolean;
   started: boolean;
@@ -73,6 +79,7 @@ test('resumes a draft First Contact suit checkpoint and saves the current format
 });
 
 test('renders the compressed pod and completes First Contact with keyboard checkpoints', async ({ page }) => {
+  test.setTimeout(210_000);
   const errors: string[] = [];
   const externalRequests: string[] = [];
   page.on('pageerror', error => errors.push(error.message));
@@ -91,7 +98,14 @@ test('renders the compressed pod and completes First Contact with keyboard check
   }
   await expect(page.locator('#suit-card')).toContainText('Paul');
   await page.screenshot({ path: 'artifacts/first-contact-suit.png', fullPage: true });
+  // Keep capture cost out of the 12-second idle-help clock. A software
+  // renderer can spend longer than that encoding a full-page screenshot.
+  // Automatic assistance has its own clock-driven tests below.
+  const clockStart = Date.now();
+  await page.clock.install({ time: clockStart });
+  await page.clock.pauseAt(clockStart + 60_000);
   await revealSuits(page);
+  await page.clock.runFor(160);
   await page.screenshot({ path: 'artifacts/first-contact-scan.png', fullPage: true });
   const before = await snapshot(page);
   expect(before.state.suits).toEqual(['paul', 'maria', 'luke', 'luna', 'lyla']);
@@ -106,13 +120,15 @@ test('renders the compressed pod and completes First Contact with keyboard check
   await page.keyboard.press('Space');
   await phase(page, 'archive');
   expect((await snapshot(page)).state.scanAssisted).toBe(false);
+  await page.clock.resume();
   await expect(page.locator('#archive-card')).toBeVisible();
   await page.keyboard.press('Enter');
   await phase(page, 'map');
   await expect(page.locator('#town-map')).toBeVisible();
   await page.screenshot({ path: 'artifacts/first-contact-map.png', fullPage: true });
   const complete = (await snapshot(page)).state;
-  for (let i = 0; i < 3; i++) await page.keyboard.press('Space');
+  // Repeating the prompt stays at the map. Space now starts Space Blocks.
+  for (let i = 0; i < 3; i++) await page.keyboard.press('h');
   expect((await snapshot(page)).state).toEqual(complete);
   await page.reload();
   await page.locator('#begin-quiet').click();
@@ -131,6 +147,68 @@ test('renders the compressed pod and completes First Contact with keyboard check
   await writeFile('artifacts/browser-smoke-state.json', JSON.stringify({
     automationRenderer: 'Chromium / SwiftShader; not a hardware benchmark', state: before,
   }, null, 2));
+});
+
+test('walks to the pod and carries a restored scan home without changing practice progress', async ({ page }) => {
+  // Two real walks and three scene loads can take much longer on software rendering.
+  test.setTimeout(270_000);
+  await page.setViewportSize({ width: 1024, height: 680 });
+  const practice = createExplorationState();
+  practice.collected.push('training-module');
+  const savedPractice = JSON.stringify(practice);
+  await seedSaves(page, { [EXPLORATION_SAVE_KEY]: savedPractice, 'space-dragon.visual-quality.v1': 'low' });
+  const checkPractice = async () => {
+    expect((await snapshot(page)).exploration).toEqual(practice);
+    expect(await page.evaluate(key => localStorage.getItem(key), EXPLORATION_SAVE_KEY)).toBe(savedPractice);
+    expect(await page.evaluate(key => localStorage.getItem(key), EXPLORATION_BACKUP_KEY)).toBeNull();
+  };
+  const walkThroughDoor = async (leg: 'signal' | 'archive') => {
+    // Observe the hero crossing the jamb before the next scene places them at its landmark.
+    await expect.poll(async () => {
+      const { walking, navigation } = await snapshot(page);
+      const crossed = leg === 'signal' ? navigation.hero.x > -.5 : navigation.hero.x < -.5;
+      return walking === leg && !navigation.enabled && crossed;
+    }, { timeout: 90_000, intervals: [50, 100] }).toBe(true);
+    await expect(page.locator('body')).toHaveAttribute('data-phase', leg === 'signal' ? 'backyard' : 'map', { timeout: 60_000 });
+    expect((await snapshot(page)).walking).toBeNull();
+  };
+
+  await begin(page);
+  await expect(page.locator('#game')).toHaveAttribute('data-asset-loaded', 'true', { timeout: 30_000 });
+  await page.keyboard.press('Space');
+  await phase(page, 'signal');
+  await page.keyboard.down('w');
+  try { await walkThroughDoor('signal'); }
+  finally { await page.keyboard.up('w'); }
+  await page.keyboard.press('Space');
+  await phase(page, 'suits');
+  await revealSuits(page);
+  await page.keyboard.press('ArrowRight');
+  await page.keyboard.press('Space');
+  await phase(page, 'archive');
+  const archived = (await snapshot(page)).state;
+  expect(archived.suits).toEqual(['paul', 'maria', 'luke', 'luna', 'lyla']);
+  expect(archived.flags).toMatchObject({ archiveCardSymbol: true, mapRevealed: false });
+  await checkPractice();
+
+  await page.reload();
+  await page.locator('#begin-quiet').click();
+  await phase(page, 'archive');
+  expect((await snapshot(page)).state).toEqual(archived);
+  await page.locator('#walk-forward').hover();
+  await page.mouse.down();
+  try { await walkThroughDoor('archive'); }
+  finally { await page.mouse.up(); }
+  await expect(page.locator('#town-map')).toBeVisible();
+  const complete = (await snapshot(page)).state;
+  expect(complete.flags).toMatchObject({ archiveCardSymbol: true, mapRevealed: true });
+  await checkPractice();
+  await page.reload();
+  await page.locator('#begin-quiet').click();
+  await phase(page, 'map');
+  await expect(page.locator('#town-map')).toBeVisible();
+  expect((await snapshot(page)).state).toEqual(complete);
+  await checkPractice();
 });
 
 test('suit introduction resumes midway without skipping or duplicating a suit', async ({ page }) => {

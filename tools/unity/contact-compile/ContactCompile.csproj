@@ -1,0 +1,24 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Compile-only check of the First Contact runtime and EditMode sources. Matches the
+       other reference checks in tools/unity. We use the 2021.3 UnityEngine modules and a
+       hand-written input surface. Check the Windows benchmark path by default. Build with
+       -p:DefineConstants=UNITY_WEBGL to check the Web bridge instead. Neither compile runs
+       Unity, exercises physics or tests player performance. -->
+  <PropertyGroup>
+    <TargetFramework>netstandard2.1</TargetFramework>
+    <LangVersion>9.0</LangVersion>
+    <DefineConstants>$(DefineConstants);UNITY_STANDALONE_WIN</DefineConstants>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <NoWarn>$(NoWarn);CS0649</NoWarn>
+    <IsPackable>false</IsPackable>
+    <SpaceDragonAssets>$(MSBuildThisFileDirectory)../../../unity/SpaceDragon/Assets/SpaceDragon</SpaceDragonAssets>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageDownload Include="UnityEngine.Modules" Version="[2021.3.33]" />
+    <Reference Include="$(NuGetPackageRoot)/unityengine.modules/2021.3.33/lib/net45/*.dll" Private="false" />
+    <PackageReference Include="NUnit" Version="3.14.0" />
+    <Compile Include="$(SpaceDragonAssets)/Runtime/*.cs" Link="Runtime/%(Filename)%(Extension)" />
+    <Compile Include="$(SpaceDragonAssets)/Tests/EditMode/*.cs" Link="Tests/%(Filename)%(Extension)" />
+    <Compile Include="InputShape.cs" />
+  </ItemGroup>
+</Project>

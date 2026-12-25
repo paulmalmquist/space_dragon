@@ -1,5 +1,6 @@
 import { copyGameState, createInitialState, isGameState, nextAction, SUIT_ORDER, transition } from './state.ts';
 import type { GameState } from './state.ts';
+import { preservesMission } from './space-blocks.ts';
 
 export const SAVE_KEY = 'space-dragon.checkpoint.v2';
 export const BACKUP_SAVE_KEY = 'space-dragon.checkpoint.v2.backup';
@@ -18,8 +19,12 @@ function parsed(raw: string | null): unknown {
 }
 
 function futureVersion(value: unknown): boolean {
-  return typeof value === 'object' && value !== null && 'version' in value &&
-    typeof value.version === 'number' && value.version > 2;
+  if (typeof value !== 'object' || value === null || !('version' in value)) return false;
+  if (typeof value.version === 'number' && value.version > 2) return true;
+  if (value.version !== 2 || !('mission' in value)) return false;
+  const mission = value.mission;
+  return typeof mission === 'object' && mission !== null && 'version' in mission &&
+    typeof mission.version === 'number' && mission.version > 1;
 }
 
 /** Conservative migration: old pod progress gets the new suit/scan sequence, never unseen rewards. */
@@ -35,7 +40,7 @@ export function migrateLegacyCheckpoint(value: unknown): GameState | null {
 
 /** PR #15 used the same v2 key with a different shape in its playable draft. */
 function migrateDraftCheckpoint(value: unknown): GameState | null {
-  if (typeof value !== 'object' || value === null) return null;
+  if (typeof value !== 'object' || value === null || 'mission' in value) return null;
   const { version, step, demonstrated, scan, scanHelp } = value as Record<string, unknown>;
   if (version !== 2 || typeof demonstrated !== 'number' || !Number.isInteger(demonstrated) ||
       typeof scanHelp !== 'boolean') return null;
@@ -114,11 +119,16 @@ export function saveCheckpoint(state: GameState, storage?: SaveStorage, options:
     if (futureVersion(previous) && !options.allowOverwriteUnsupported) {
       return 'A checkpoint from a newer build is preserved. This visit will not replace it; choose Start again to begin a new save.';
     }
+    const validPrevious = isGameState(previous);
+    if (!options.allowOverwriteUnsupported && validPrevious && previous.mission &&
+        !preservesMission(previous.mission, state.mission)) {
+      return 'Another visit saved mission progress. Reload to continue from that checkpoint.';
+    }
     const serialized = JSON.stringify(copyGameState(state));
     if (raw === serialized) return 'Checkpoint saved on this device.';
     // Corrupt input must not replace a usable backup. Deliberately replacing a future
     // save or migrating a preview keeps the original bytes as a recovery copy.
-    if (raw && (isGameState(previous) || futureVersion(previous) || migrateDraftCheckpoint(previous))) {
+    if (raw && (validPrevious || futureVersion(previous) || migrateDraftCheckpoint(previous))) {
       target.setItem(BACKUP_SAVE_KEY, raw);
     }
     target.setItem(SAVE_KEY, serialized);

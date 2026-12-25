@@ -1,0 +1,39 @@
+{
+  "revision": "b757ec293d1e9284ebd90f2c905e8f8d80ac74c2",
+  "unityTree": "9522ee4980d9101ce918d40d0808014f6d1c9c15",
+  "environment": "Debian 13 \u00b7 .NET 8.0.428",
+  "cases": {
+    "FirstContact": {
+      "passed": 49,
+      "total": 49
+    },
+    "TownDrive": {
+      "passed": 71,
+      "total": 71
+    },
+    "LukePlayground": {
+      "passed": 10,
+      "total": 10
+    },
+    "LukeArena": {
+      "passed": 9,
+      "total": 9
+    },
+    "RelayRun": {
+      "passed": 5,
+      "total": 5
+    },
+    "shared": {
+      "passed": 12,
+      "total": 12
+    },
+    "Dogfight": {
+      "passed": 281,
+      "total": 281
+    },
+    "LaunchLab": {
+      "passed": 8,
+      "total": 8
+    }
+  }
+}

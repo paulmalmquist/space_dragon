@@ -31,6 +31,17 @@ try {
   page.on('request',request=>{if(/^https?:/.test(request.url()) && new URL(request.url()).origin!==new URL(url).origin)report.externalRequests.push(request.url());});
   const snapshot=()=>page.evaluate(()=>window.__SPACE_DRAGON_UNITY__.snapshot());
   const send=(method,value)=>page.evaluate(({method,value})=>window.__SPACE_DRAGON_UNITY__.send(method,value),{method,value});
+  // The web template polls twice a second. Refresh while a key is down so
+  // the player stops inside the interaction radius even on a fast machine.
+  const holdUntil=async(key,expected)=>{
+    await page.keyboard.down(key);
+    try {
+      await expect.poll(async()=>{
+        await send('RequestSnapshot');
+        return snapshot();
+      },{timeout:8000,intervals:[100]}).toMatchObject(expected);
+    } finally { await page.keyboard.up(key); }
+  };
   await page.goto(url);
   await page.waitForFunction(()=>window.__SPACE_DRAGON_UNITY__?.latestSnapshot?.ready && window.__SPACE_DRAGON_UNITY__.latestSnapshot.controlsReady, null, { timeout:180000 });
   report.initial=await snapshot();
@@ -58,17 +69,29 @@ try {
   await page.locator('#unity-canvas').focus();
   await expect.poll(async()=>{const state=await snapshot();return state.controlsReady && !state.benchmarkMode;}).toBe(true);
   const initialPosition=(await snapshot()).playerPosition;
-  await page.keyboard.down('w');
-  try { await expect.poll(async()=>(await snapshot()).nearPod,{timeout:8000,intervals:[200]}).toBe(true); }
-  finally { await page.keyboard.up('w'); }
+  await holdUntil('w',{nearPod:true});
   const moved=await snapshot();
   expect(Math.hypot(moved.playerPosition.x-initialPosition.x,moved.playerPosition.z-initialPosition.z)).toBeGreaterThan(0.5);
   await page.keyboard.press('Space');
   await expect.poll(async()=>(await snapshot()).podRewardCount).toBe(1);
   await page.waitForTimeout(1000);
   await page.locator('#unity-canvas').screenshot({path:path.join(output,'pod-open-play.png')});
+  expect(await snapshot()).toMatchObject({scanPanel:0,scanStored:false,mapOnline:false});
+  await holdUntil('ArrowRight',{scanPanel:1,scanStored:false});
+  await page.keyboard.press('Space');
+  // Wait for the automatic turn toward home before asking the player to move.
+  await expect.poll(snapshot).toMatchObject({scanStored:true,controlsReady:true,mapOnline:false});
+  report.scanned=await snapshot();
+  expect(report.scanned.nearDesk).toBe(false);
   for(let i=0;i<3;i++)await page.keyboard.press('Space');
-  expect((await snapshot()).podRewardCount).toBe(1);
+  await holdUntil('w',{nearDesk:true});
+  expect(await snapshot()).toMatchObject({podRewardCount:1,scanStored:true,mapOnline:false});
+  await page.keyboard.press('Space');
+  await expect.poll(snapshot).toMatchObject({podRewardCount:1,mapOnline:true});
+  // Capture the desk after the camera has settled. Progress was asserted above.
+  await page.waitForTimeout(650);
+  report.linked=await snapshot();
+  await page.locator('#unity-canvas').screenshot({path:path.join(output,'home-map-linked.png')});
   await page.keyboard.press('Escape');
   await expect.poll(async()=>(await snapshot()).paused).toBe(true);
   const pausedPosition=(await snapshot()).playerPosition;
@@ -80,12 +103,14 @@ try {
   await expect.poll(async()=>(await snapshot()).controlsReady).toBe(false);
   await send('SkipReveal');
   await expect.poll(async()=>(await snapshot()).controlsReady).toBe(true);
-  expect((await snapshot()).podRewardCount).toBe(1);
+  expect(await snapshot()).toMatchObject({podRewardCount:1,scanStored:true,mapOnline:true});
   await page.reload();
   await page.waitForFunction(()=>window.__SPACE_DRAGON_UNITY__?.latestSnapshot?.ready && window.__SPACE_DRAGON_UNITY__.latestSnapshot.controlsReady, null, { timeout:180000 });
   report.restored=await snapshot();
   expect(report.restored.podRewardCount).toBe(1);
   expect(report.restored.podOpened).toBe(true);
+  expect(report.restored.scanStored).toBe(true);
+  expect(report.restored.mapOnline).toBe(true);
   expect(report.errors).toEqual([]);expect(report.externalRequests).toEqual([]);
   report.result='PASS';
 } catch(error){

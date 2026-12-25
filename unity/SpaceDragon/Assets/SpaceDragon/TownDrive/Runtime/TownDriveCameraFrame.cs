@@ -8,7 +8,7 @@ namespace SpaceDragon.TownDrive.Runtime
         public Vector3 position;
         public Quaternion rotation;
         public float fieldOfView;
-        public static readonly Vector3 DriverEye = new Vector3(-.46f,1.42f,.42f);
+        public static readonly Vector3 DriverEye = new Vector3((float)DriveParking.SeatX, (float)DriveParking.SeatY, (float)DriveParking.SeatZ);
         public static TownDriveCameraFrame At(DrivePose pose,bool cabin,double lookYaw,double framedSpeed)
         {
             var origin=new Vector3((float)pose.x,0,(float)pose.z);

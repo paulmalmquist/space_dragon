@@ -57,7 +57,7 @@ namespace SpaceDragon.LaunchLab
     }
 
     /// <summary>Isolated launch rehearsal. No First Contact, campaign or learner storage access.</summary>
-    public sealed class LaunchLabExperience : MonoBehaviour
+    public sealed partial class LaunchLabExperience : MonoBehaviour
     {
 #if UNITY_WEBGL && !UNITY_EDITOR
         [DllImport("__Internal")] private static extern void SDPublishSnapshot(string json);
@@ -162,6 +162,9 @@ namespace SpaceDragon.LaunchLab
                 initializationError = error.Message;
                 Debug.LogError("LaunchLab: " + initializationError, this);
             }
+#if UNITY_STANDALONE_WIN && !UNITY_EDITOR
+            StartPhaseZeroReview();
+#endif
         }
 
         public void StartLaunch() => Begin(LaunchMode.InEngine, "", false);

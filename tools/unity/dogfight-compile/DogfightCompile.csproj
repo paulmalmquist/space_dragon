@@ -32,8 +32,8 @@
   <ItemGroup>
     <PackageDownload Include="UnityEngine.Modules" Version="[2021.3.33]" />
     <PackageDownload Include="Unity3D.SDK" Version="[2021.1.14.1]" />
-    <Reference Include="$(NuGetPackageRoot)unityengine.modules/2021.3.33/lib/net45/*.dll" Private="false" />
-    <Reference Include="$(NuGetPackageRoot)unity3d.sdk/2021.1.14.1/lib/UnityEditor.dll" Private="false" />
+    <Reference Include="$(NuGetPackageRoot)/unityengine.modules/2021.3.33/lib/net45/*.dll" Private="false" />
+    <Reference Include="$(NuGetPackageRoot)/unity3d.sdk/2021.1.14.1/lib/UnityEditor.dll" Private="false" />
     <PackageReference Include="NUnit" Version="3.14.0" />
   </ItemGroup>
   <ItemGroup>

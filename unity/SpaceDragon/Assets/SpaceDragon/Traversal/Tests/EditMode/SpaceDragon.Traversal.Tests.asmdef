@@ -1,7 +1,7 @@
 {
   "name": "SpaceDragon.Traversal.Tests",
   "rootNamespace": "SpaceDragon.Traversal.Tests",
-  "references": ["SpaceDragon.Traversal.Core"],
+  "references": ["SpaceDragon.Traversal.Core", "SpaceDragon.Playground"],
   "includePlatforms": ["Editor"],
   "optionalUnityReferences": ["TestAssemblies"],
   "autoReferenced": false

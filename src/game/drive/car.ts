@@ -7,6 +7,7 @@ import { PBRMaterial } from '@babylonjs/core/Materials/PBR/pbrMaterial';
 import { DynamicTexture } from '@babylonjs/core/Materials/Textures/dynamicTexture';
 import { Texture } from '@babylonjs/core/Materials/Textures/texture';
 import type { Scene } from '@babylonjs/core/scene';
+import type { TurnGuide } from './route-guide';
 import { MINIVAN_DIMENSIONS } from './minivan-config';
 import { smoothDriveSteering } from './presentation';
 import '@babylonjs/core/Meshes/instancedMesh';
@@ -26,6 +27,19 @@ export function createDriveCar(scene: Scene) {
   const cabinDetails = new TransformNode('drive.car.cabin-detail', scene);
   cabinDetails.parent = root;
   const cabinDetailGroups = [cabinDetails];
+  // All moving pieces use the body coordinate system at rest. The nested
+  // inverse translation keeps material batching independent of the pivot.
+  const hinge = new TransformNode('drive.car.driver-hinge', scene);
+  hinge.parent = root;
+  hinge.position.set(-.94, 0, 1.32);
+  const door = new TransformNode('drive.car.driver-door', scene);
+  door.parent = hinge;
+  door.position.copyFrom(hinge.position).negateInPlace();
+  const jamb = new TransformNode('drive.car.driver-jamb', scene);
+  jamb.parent = root;
+  jamb.setEnabled(false);
+  const doorFrom = .11, doorTo = 1.25;
+  let doorOpen = false;
   let buildingCabin = false;
   let cabinActive = false;
   // Body panels and privacy glass conceal these small fittings in exterior views.
@@ -86,17 +100,23 @@ export function createDriveCar(scene: Scene) {
       }
     }
     mesh.material = mat; mesh.parent = parent; mesh.isPickable = false;
-    mesh.receiveShadows = true; allMeshes.push(mesh);
+    // A street shadow texel spans 10.7 cm, visibly patterning close white
+    // panels. Keep paint as a caster and leave all other receivers active.
+    mesh.receiveShadows = mat !== paint; allMeshes.push(mesh);
     return mesh;
   }
-  function surface(name: string, nu: number, nv: number, point: (u: number, v: number) => Vector3, mat: PBRMaterial, parent: TransformNode = root) {
+  function surface(name: string, nu: number, nv: number, point: (u: number, v: number) => Vector3,
+    mat: PBRMaterial, parent: TransformNode = root, reverseWinding = false) {
     const positions: number[] = []; const uvs: number[] = []; const indices: number[] = [];
     for (let j = 0; j <= nv; j++) for (let i = 0; i <= nu; i++) {
       const p = point(i / nu, j / nv); positions.push(p.x, p.y, p.z); uvs.push(i / nu, j / nv);
     }
     for (let j = 0; j < nv; j++) for (let i = 0; i < nu; i++) {
       const a = j * (nu + 1) + i; const b = a + nu + 1;
-      indices.push(a, b, a + 1, a + 1, b, b + 1);
+      // Two-sided lighting hides inward normals in the colour pass, but the
+      // shadow caster still shifts along them and stripes the painted panels.
+      if (reverseWinding) indices.push(a, a + 1, b, a + 1, b + 1, b);
+      else indices.push(a, b, a + 1, a + 1, b, b + 1);
     }
     const data = new VertexData(); data.positions = positions; data.indices = indices; data.uvs = uvs;
     const normals: number[] = []; VertexData.ComputeNormals(positions, indices, normals); data.normals = normals;
@@ -145,16 +165,23 @@ export function createDriveCar(scene: Scene) {
     const data=new VertexData();data.positions=positions;data.normals=normals;data.uvs=uvs;data.indices=indices;
     const mesh=new Mesh(name,targetScene);data.applyToMesh(mesh);return mesh;
   }
-  function smallBox(name: string, x: number, y: number, z: number, w: number, h: number, d: number, mat: PBRMaterial) {
+  function smallBox(name: string, x: number, y: number, z: number, w: number, h: number, d: number, mat: PBRMaterial, parent: TransformNode = root) {
     const mesh=MeshBuilder.CreateBox(`drive.car.${name}`,{width:w,height:h,depth:d},scene);
-    mesh.position.set(x,y,z);return attach(mesh,mat);
+    mesh.position.set(x,y,z);return attach(mesh,mat,parent);
   }
   const blend = (a: number, b: number, t: number) => a + (b - a) * t;
   const profile = [
-    [-2.606,0,1.10],[-2.58,.55,1.105],[-2.51,.80,1.115],[-2.40,.955,1.12],[-1.80,.994,1.10],[-1.2,.997,1.02],
+    [-2.40,.955,1.12],[-1.80,.994,1.10],[-1.2,.997,1.02],
     [-.75,.997,1.04],[-.35,.994,1.12],[.50,.988,1.13],[1.45,.971,1.12],[2.15,.954,1.01],[2.40,.94,.93],[2.51,.80,.885],[2.58,.55,.85],[2.606,0,.835],
   ];
+  const rearTip = -MINIVAN_DIMENSIONS.length / 2;
+  const [rearJoin, rearWidth, rearTop] = profile[0];
   function shape(z: number) {
+    // A continuous rounded corner between the broad liftgate and each flank.
+    if (z < rearJoin) {
+      const t = Math.min(1, (rearJoin - z) / (rearJoin - rearTip));
+      return { width: rearWidth * Math.sqrt(1 - t * t), top: blend(rearTop, 1.10, t) };
+    }
     let i = 0; while (i < profile.length - 2 && profile[i + 1][0] < z) i++;
     const a = profile[i]; const b = profile[i+1]; const t = Math.max(0, Math.min(1,(z-a[0])/(b[0]-a[0])));
     const e = t*t*(3-2*t); return {width:blend(a[1],b[1],e),top:blend(a[2],b[2],e)};
@@ -167,17 +194,74 @@ export function createDriveCar(scene: Scene) {
   surface('sculpted-hood',32,32,(u,v)=> {
     const z=blend(1.47,2.606,v); const s=shape(z); const x=u*2-1;
     return new Vector3(x*s.width,s.top-.075*Math.abs(x)**3+.016*Math.cos(x*Math.PI),z);
-  },paint);
+  },paint,root,true);
+  // Divide the continuous skin along the actual shut lines. Leave the
+  // rocker, fender and wheel arch on the van when the door swings away.
+  const hem = (z: number) => .35 + Math.max(0, z - .95) * 1.35;
+  function outside(side:number, z:number, height:number) {
+    const lower=archBottom(z), s=shape(z);
+    const t=(height-lower)/(s.top-lower);
+    return new Vector3(side*s.width*(.965+.035*Math.sin(t*Math.PI/2)),height,z);
+  }
+  function edge(z:number, t:number) {
+    return outside(-1,z,blend(hem(z),shape(z).top,t));
+  }
   for(const side of [-1,1]) {
-    surface(`coachwork-wheel-arches.${side}`,144,12,(u,v)=> {
-      const z=blend(-2.606,2.606,u);const s=shape(z);
-      return new Vector3(side*s.width*(.965+.035*Math.sin(v*Math.PI/2)),blend(archBottom(z),s.top,v),z);
-    },paint);
-    surface(`window-shoulder.${side}`,100,4,(u,v)=> {
-      const z=blend(-2.51,1.51,u);const s=shape(z);
+    // Sample the rear by angle so the broad liftgate has a smooth crown.
+    const sideEnd=side<0?doorFrom:MINIVAN_DIMENSIONS.length/2;
+    const count=side<0?92:160;
+    surface(`coachwork-wheel-arches.${side}`,count,12,(u,v)=> {
+      const t=u*count;
+      const z=t<20 ? blend(rearJoin,rearTip,Math.cos(t*Math.PI/40))
+        : blend(rearJoin,sideEnd,(t-20)/(count-20));
+      return outside(side,z,blend(archBottom(z),shape(z).top,v));
+    },paint,root,side===1);
+    if(side<0) {
+      surface('driver-front-wing',40,12,(u,v)=>{
+        const z=blend(doorTo,MINIVAN_DIMENSIONS.length/2,u);
+        return outside(side,z,blend(archBottom(z),shape(z).top,v));
+      },paint);
+      surface('driver-rocker',42,4,(u,v)=>{
+        const z=blend(doorFrom,doorTo,u);
+        return outside(side,z,blend(archBottom(z),hem(z),v));
+      },paint);
+      surface('driver-outer-skin',42,12,(u,v)=>edge(blend(doorFrom,doorTo,u),v),paint,door);
+      // Wrap the edges back to the interior card. The hem climbs above
+      // the wheel well, leaving a fixed painted sill and a rubber step.
+      for(const z of [doorFrom,doorTo]){
+        surface('driver-skin-return',2,12,(u,v)=>{
+          const p=edge(z,v);p.x=blend(p.x,-.889,u);return p;
+        },paint,door,z===doorFrom);
+        line('driver-shut-line',Array.from({length:13},(_,i)=>edge(z,i/12).add(new Vector3(-.002,0,0))),.0038,seam,door);
+      }
+      surface('driver-under-edge',42,2,(u,v)=>{
+        const p=edge(blend(doorFrom,doorTo,u),0);p.x=blend(p.x,-.88,v);return p;
+      },paint,door,true);
+      surface('driver-inner-panel',42,6,(u,v)=>{
+        const p=edge(blend(doorFrom,doorTo,u),v);p.x=-.892;return p;
+      },black,door,true);
+      line('driver-under-seal',Array.from({length:43},(_,i)=>edge(blend(doorFrom,doorTo,i/42),0)),.004,seam,door);
+      roundedBox('driver-step',-.898,.35,.537,.15,.072,.87,.016,paint,jamb);
+      roundedBox('driver-step-insert',-.89,.387,.526,.097,.018,.7,.008,black,jamb);
+      roundedBox('driver-scuff-plate',-.89,.398,.526,.053,.006,.49,.003,chrome,jamb);
+      roundedBox('driver-b-post',-.909,.745,.057,.106,.758,.1,.023,paint,jamb);
+      roundedBox('driver-hinge-face',-.888,.932,1.28,.14,.385,.077,.018,paint,jamb);
+      for(const y of [.817,1.012])roundedBox('driver-hinge',-.913,y,1.249,.052,.067,.06,.009,chrome,jamb);
+      roundedBox('driver-striker',-.902,.851,.108,.041,.052,.034,.008,chrome,jamb);
+      line('driver-weatherstrip',[
+        new Vector3(-.91,1.12,.105),new Vector3(-.908,.46,.105),
+        new Vector3(-.903,.41,.16),new Vector3(-.9,.408,.948),
+        new Vector3(-.91,.76,doorTo),new Vector3(-.91,1.13,doorTo)
+      ],.017,rubber,jamb);
+    }
+    const shoulders: [number,number,number,TransformNode][] = side<0
+      ? [[-2.51,doorFrom,66,root],[doorFrom,doorTo,30,door],[doorTo,1.51,7,root]]
+      : [[-2.51,1.51,100,root]];
+    for(const [start,end,n,parent] of shoulders)surface(`window-shoulder.${side}`,n,4,(u,v)=>{
+      const z=blend(start,end,u),s=shape(z);
       const inset=z>1?.10:z<-2?.065:.035;
       return new Vector3(side*(s.width-v*inset),s.top+.01*Math.sin(v*Math.PI),z);
-    },paint);
+    },paint,parent,side===1);
     for(const z of [-1.47,1.53]) {
       const arc=Array.from({length:37},(_,i)=> {
         const a=i*Math.PI/36;const q=z+Math.cos(a)*.423;
@@ -189,18 +273,24 @@ export function createDriveCar(scene: Scene) {
     line(`door-sill.${side}`,[new Vector3(side*.965,.29,-1.01),new Vector3(side*.967,.29,1.08)],.025,black);
     line(`chrome-rocker.${side}`,[new Vector3(side*.984,.32,-1.05),new Vector3(side*.98,.32,1.10)],.011,chrome);
     // Front door plus the long sliding passenger door; seams follow the formed lower body.
-    for(const z of [.11,1.40]) line(`front-door-seam.${side}.${z}`,[new Vector3(side*(shape(z).width+.004),shape(z).top,z),new Vector3(side*.988,.85,z),new Vector3(side*.974,.36,z-.035)],.004,seam);
+    if(side>0)for(const z of [.11,1.40]) line(`front-door-seam.${side}.${z}`,[new Vector3(side*(shape(z).width+.004),shape(z).top,z),new Vector3(side*.988,.85,z),new Vector3(side*.974,.36,z-.035)],.004,seam);
     line(`sliding-door-seam.${side}`,[new Vector3(side*.992,1.04,-1.21),new Vector3(side*1.001,.89,-1.25),new Vector3(side*.997,.78,-1.10),new Vector3(side*.977,.36,-1.04),new Vector3(side*.978,.35,.075)],.0045,seam);
-    line(`front-door-lower-gap.${side}`,[new Vector3(side*.975,.35,.10),new Vector3(side*.975,.35,1.12)],.004,seam);
+    if(side>0)line(`front-door-lower-gap.${side}`,[new Vector3(side*.975,.35,.10),new Vector3(side*.975,.35,1.12)],.004,seam);
     line(`sliding-track-recess.${side}`,[new Vector3(side*.999,1.005,-.87),new Vector3(side*1.0,1.005,-1.34),new Vector3(side*.955,1.09,-2.40)],.017,black);
     line(`sliding-track-rail.${side}`,[new Vector3(side*1.003,1.008,-1.05),new Vector3(side*1.004,1.008,-1.33),new Vector3(side*.96,1.09,-2.37)],.004,chrome);
     for(const z of [.27,-.25]) {
-      roundedBox(`handle-recess.${side}.${z}`,side*.994,1.006,z,.012,.052,.19,.016,seam);
-      roundedBox(`chrome-door-handle.${side}.${z}`,side*1.007,1.01,z,.027,.025,.165,.010,chrome);
+      const handleParent=side<0&&z>0?door:root;
+      roundedBox(`handle-recess.${side}.${z}`,side*.994,1.006,z,.012,.052,.19,.016,seam,handleParent);
+      roundedBox(`chrome-door-handle.${side}.${z}`,side*1.007,1.01,z,.027,.025,.165,.010,chrome,handleParent);
     }
-    line(`lower-door-sculpture.${side}`,Array.from({length:34},(_,i)=> {
-      const z=blend(-1.04,1.08,i/33);return new Vector3(side*(shape(z).width*.996),.47+.052*Math.sin(i/33*Math.PI),z);
-    }),.0055,chrome);
+    function lowerTrim(from:number,to:number,parent:TransformNode) {
+      line(`lower-door-sculpture.${side}`,Array.from({length:18},(_,i)=>{
+        const z=blend(from,to,i/17);
+        return new Vector3(side*(shape(z).width*.996),.47+.052*Math.sin((z+1.04)/2.12*Math.PI),z);
+      }),.0055,chrome,parent);
+    }
+    lowerTrim(-1.04,doorFrom,root);
+    lowerTrim(doorFrom,1.034,side<0?door:root);
     line(`hood-shut-line.${side}`,[new Vector3(side*.77,1.126,1.49),new Vector3(side*.78,1.076,1.88),new Vector3(side*.75,.97,2.49)],.004,seam);
     roundedBox(`fuel-flap.${side}`,side*.994,.887,-1.94,.006,.16,.19,.026,paint);
   }
@@ -224,7 +314,6 @@ export function createDriveCar(scene: Scene) {
   roundedBox('rear-license-inset',0,.877,-2.618,.51,.19,.027,.022,black);
   roundedBox('rear-blank-plate',0,.887,-2.638,.40,.103,.009,.007,chrome);
   line('tailgate-bright-bar',[new Vector3(-.65,1.05,-2.58),new Vector3(0,1.055,-2.639),new Vector3(.65,1.05,-2.58)],.016,chrome);
-  line('tailgate-lower-seam',Array.from({length:33},(_,i)=>{const x=blend(-.80,.80,i/32);return new Vector3(x,.54,-2.61+.17*Math.abs(x/.80)**3);}),.004,seam);
   for(const side of [-1,1]) {
     roundedBox(`headlamp-housing.${side}`,side*.719,.86,2.49,.43,.135,.13,.042,black).rotation.y=-side*.16;
     roundedBox(`headlamp-reflector.${side}`,side*.714,.867,2.55,.39,.094,.04,.025,lamp).rotation.y=-side*.16;
@@ -247,11 +336,11 @@ export function createDriveCar(scene: Scene) {
   surface('crowned-roof',32,46,(u,v)=> {
     const z=blend(-2.25,.75,v);const width=.79+.035*Math.sin(v*Math.PI);const x=u*2-1;
     return new Vector3(x*width,blend(1.695,1.712,v)+.026*Math.sin(v*Math.PI)+.038*(1-x*x),z);
-  },paint);
+  },paint,root,true);
   surface('sunroof-frame',16,18,(u,v)=> {
     const z=blend(-.36,.60,v);const x=(u*2-1)*.57;
     return new Vector3(x,1.720+.055*(1-(x/.81)**2)+.009*Math.sin((z+2.25)/3*Math.PI),z);
-  },black);
+  },black,root,true);
   surface('closed-sunroof-glass',16,18,(u,v)=> {
     const z=blend(-.33,.57,v);const x=(u*2-1)*.54;
     return new Vector3(x,1.725+.055*(1-(x/.81)**2)+.009*Math.sin((z+2.25)/3*Math.PI),z);
@@ -269,24 +358,59 @@ export function createDriveCar(scene: Scene) {
     line(`D-pillar.${side}`,[d0,d1],.056,paint);
     line(`roof-side-rail.${side}`,[a1,b1,c1,d1],.028,paint);
     line(`roof-rain-gutter.${side}`,[a1,b1,c1,d1].map(p=>p.add(new Vector3(side*.012,.015,0))),.006,black);
-    const belt=[a0,b0,new Vector3(side*.967,1.11,-.52),new Vector3(side*.98,1.026,-.95),c0,d0];
-    line(`black-window-belt.${side}`,belt,.020,black);
-    line(`chrome-window-belt.${side}`,belt.map(p=>p.add(new Vector3(side*.012,-.017,0))),.008,chrome);
+    function belt(points: Vector3[],parent: TransformNode) {
+      line(`black-window-belt.${side}`,points,.020,black,parent);
+      line(`chrome-window-belt.${side}`,points.map(p=>p.add(new Vector3(side*.012,-.017,0))),.008,chrome,parent);
+    }
+    belt([b0,new Vector3(side*.967,1.11,-.52),new Vector3(side*.98,1.026,-.95),c0,d0],root);
+    if(side<0) {
+      // The small triangular light ahead of the mirror remains on the
+      // A-pillar. Its rear edge and the moving window share a straight run.
+      const split=(a0.z-doorTo)/(a0.z-a1.z);
+      const vent=Vector3.Lerp(a0,b0,(a0.z-doorTo)/(a0.z-b0.z));
+      const tip=Vector3.Lerp(a0,a1,split);
+      const latchLow=Vector3.Lerp(b0,a0,.035);
+      const latchHigh=Vector3.Lerp(b1,a1,.036);
+      const frameTip=tip.add(new Vector3(-.016,-.021,-.018));
+      const frameTop=a1.add(new Vector3(-.015,-.028,-.018));
+      belt([a0,vent],root);
+      belt([vent,latchLow],door);
+      belt([latchLow,b0],root);
+      line('driver-window-surround',[vent,frameTip,frameTop,latchHigh,latchLow],.018,black,door);
+      line('driver-bright-surround',[frameTip,frameTop,latchHigh].map(p=>p.add(new Vector3(-.016,0,0))),.005,chrome,door);
+      const data=new VertexData();
+      data.positions=[...a0.asArray(),...vent.asArray(),...tip.asArray()];
+      data.indices=[0,1,2];data.uvs=[0,0,1,0,1,1];
+      const normals:number[]=[];
+      VertexData.ComputeNormals(data.positions,data.indices,normals);data.normals=normals;
+      const fixed=new Mesh('drive.car.driver-quarter-light',scene);
+      data.applyToMesh(fixed);attach(fixed,glass);
+      surface('front-window.-1',20,16,(u,v)=>{
+        const t=1/3;
+        const lead=v<t?Vector3.Lerp(vent,frameTip,v/t):Vector3.Lerp(frameTip,frameTop,(v-t)/(1-t));
+        const p=Vector3.Lerp(Vector3.Lerp(latchLow,latchHigh,v),lead,u);
+        p.x-=.009*Math.sin(u*Math.PI)*Math.sin(v*Math.PI);return p;
+      },glass,door);
+    } else belt([a0,b0],root);
     for(const [name,lowA,lowB,highA,highB,mat] of [
       ['front',a0,b0,a1,b1,glass],['sliding',b0,c0,b1,c1,privacyGlass],['quarter',c0,d0,c1,d1,privacyGlass],
-    ] as const) surface(`${name}-window.${side}`,24,16,(u,v)=> {
-      const lower=Vector3.Lerp(lowA,lowB,.025+u*.95);const upper=Vector3.Lerp(highA,highB,.025+u*.95);
-      if(name==='sliding') lower.y=shape(lower.z).top+.006;
-      const p=Vector3.Lerp(lower,upper,.035+v*.93);p.x+=side*.009*Math.sin(u*Math.PI)*Math.sin(v*Math.PI);return p;
-    },mat);
+    ] as const) {
+      if(side<0&&name==='front')continue;
+      surface(`${name}-window.${side}`,24,16,(u,v)=> {
+        const lower=Vector3.Lerp(lowA,lowB,.025+u*.95);const upper=Vector3.Lerp(highA,highB,.025+u*.95);
+        if(name==='sliding') lower.y=shape(lower.z).top+.006;
+        const p=Vector3.Lerp(lower,upper,.035+v*.93);p.x+=side*.009*Math.sin(u*Math.PI)*Math.sin(v*Math.PI);return p;
+      },mat);
+    }
     // Inner pillar trim is offset into the cabin, not floating in front of the windshield.
     line(`inner-A-pillar.${side}`,[a0.add(new Vector3(-side*.034,0,-.02)),a1.add(new Vector3(-side*.025,-.02,-.025))],.032,headliner);
     line(`inner-B-pillar.${side}`,[b0.add(new Vector3(-side*.04,0,0)),b1.add(new Vector3(-side*.03,-.02,0))],.034,headliner);
     line(`inner-C-pillar.${side}`,[c0.add(new Vector3(-side*.04,0,0)),c1.add(new Vector3(-side*.03,-.02,0))],.033,headliner);
-    line(`mirror-arm.${side}`,[new Vector3(side*.90,1.12,1.15),new Vector3(side*1.08,1.18,1.10)],.030,black);
-    roundedBox(`mirror-shell.${side}`,side*1.09,1.20,1.05,.25,.16,.26,.065,paint);
-    roundedBox(`mirror-face.${side}`,side*1.09,1.20,.925,.208,.117,.012,.036,mirror);
-    roundedBox(`mirror-indicator.${side}`,side*1.10,1.175,1.18,.19,.017,.009,.006,led);
+    const mirrorParent=side<0?door:root;
+    line(`mirror-arm.${side}`,[new Vector3(side*.90,1.12,1.15),new Vector3(side*1.08,1.18,1.10)],.030,black,mirrorParent);
+    roundedBox(`mirror-shell.${side}`,side*1.09,1.20,1.05,.25,.16,.26,.065,paint,mirrorParent);
+    roundedBox(`mirror-face.${side}`,side*1.09,1.20,.925,.208,.117,.012,.036,mirror,mirrorParent);
+    roundedBox(`mirror-indicator.${side}`,side*1.10,1.175,1.18,.19,.017,.009,.006,led,mirrorParent);
   }
   line('windshield-upper-seal',[new Vector3(-.79,1.714,.75),new Vector3(0,1.727,.78),new Vector3(.79,1.714,.75)],.013,black);
   line('windshield-lower-seal',[new Vector3(-.87,1.12,1.52),new Vector3(0,1.136,1.555),new Vector3(.87,1.12,1.52)],.017,black);
@@ -310,19 +434,28 @@ export function createDriveCar(scene: Scene) {
   for(const side of [-1,1]) {
     // Two-tone door cards, padded armrest, pocket, bright release, switches and speaker mesh.
     for(const [name,z,length] of [['front',.72,1.20],['sliding',-.64,1.21],['rear',-1.85,1.01]] as const) {
+      const mobile=side<0&&name==='front';
+      const parent=mobile?door:root;
       const x=side*(name==='rear'?.85:.884);
-      roundedBox(`door-card.${side}.${name}`,x,.757,z,.085,.58,length,.045,leather);
-      roundedBox(`door-upper-cap.${side}.${name}`,x-side*.006,1.04,z,.098,.10,length-.025,.025,dash);
-      roundedBox(`door-armrest.${side}.${name}`,x-side*.055,.83,z,.13,.09,length*.62,.032,leather);
-      roundedBox(`door-pocket.${side}.${name}`,x-side*.048,.55,z,.045,.13,length*.69,.025,black);
-      line(`door-inlay.${side}.${name}`,[new Vector3(x-side*.052,.944,z-length*.38),new Vector3(x-side*.052,.944,z+length*.38)],.009,chrome);
+      if(mobile) {
+        // The card sweeps up towards the wheel arch with the painted skin.
+        surface('driver-card',32,14,(u,v)=>{
+          const depth=blend(.12,1.218,u), height=blend(Math.max(.467,hem(depth)+.016),1.047,v);
+          const bevel=Math.min(1,24*Math.min(u,1-u),12*Math.min(v,1-v));
+          return new Vector3(-.893+.052*Math.sin(bevel*Math.PI/2),height,depth);
+        },leather,parent,true);
+      } else roundedBox(`door-card.${side}.${name}`,x,.757,z,.085,.58,length,.045,leather,parent);
+      roundedBox(`door-upper-cap.${side}.${name}`,x-side*.006,1.04,mobile?.67:z,.098,.10,mobile?1.095:length-.025,.025,dash,parent);
+      roundedBox(`door-armrest.${side}.${name}`,x-side*.055,.83,z,.13,.09,length*.62,.032,leather,parent);
+      roundedBox(`door-pocket.${side}.${name}`,x-side*.048,.55,z,.045,.13,length*.69,.025,black,parent);
+      line(`door-inlay.${side}.${name}`,[new Vector3(x-side*.052,.944,z-length*.38),new Vector3(x-side*.052,.944,z+length*.38)],.009,chrome,parent);
       if(name!=='rear') {
-        roundedBox(`inside-handle-pocket.${side}.${name}`,x-side*.052,.945,z+.23,.018,.055,.15,.015,black);
-        roundedBox(`inside-chrome-handle.${side}.${name}`,x-side*.064,.948,z+.24,.022,.020,.11,.009,chrome);
-        for(let i=0;i<(name==='front'&&side<0?4:1);i++) roundedBox(`window-switch.${side}.${name}.${i}`,x-side*.07,.887,z+.04-i*.05,.048,.015,.033,.005,black);
+        roundedBox(`inside-handle-pocket.${side}.${name}`,x-side*.052,.945,z+.23,.018,.055,.15,.015,black,parent);
+        roundedBox(`inside-chrome-handle.${side}.${name}`,x-side*.064,.948,z+.24,.022,.020,.11,.009,chrome,parent);
+        for(let i=0;i<(name==='front'&&side<0?4:1);i++) roundedBox(`window-switch.${side}.${name}.${i}`,x-side*.07,.887,z+.04-i*.05,.048,.015,.033,.005,black,parent);
       }
       // Grille perforations are geometry merged into one material batch.
-      for(let row=0;row<5;row++) for(let col=0;col<7;col++) smallBox(`speaker-slot.${side}.${name}.${row}.${col}`,x-side*.047,.60+row*.015,z+length*.34+col*.014,.006,.004,.007,seam);
+      for(let row=0;row<5;row++) for(let col=0;col<7;col++) smallBox(`speaker-slot.${side}.${name}.${row}.${col}`,x-side*.047,.60+row*.015,z+length*(mobile?.20:.34)+col*.014,.006,.004,.007,seam,parent);
     }
     for(const z of [-.42,-1.52]) {
       line(`grab-handle.${side}.${z}`,[new Vector3(side*.76,1.61,z-.085),new Vector3(side*.73,1.58,z-.065),new Vector3(side*.73,1.58,z+.065),new Vector3(side*.76,1.61,z+.085)],.012,headliner);
@@ -406,7 +539,7 @@ export function createDriveCar(scene: Scene) {
   }
   roundedBox('rear-entertainment-housing',0,1.672,-.55,.44,.04,.26,.015,dash);
   roundedBox('rear-entertainment-folded-screen',0,1.647,-.55,.39,.012,.21,.009,black);
-  line('rearview-mirror-stem',[new Vector3(0,1.67,.82),new Vector3(0,1.55,1.05)],.012,black);
+  line('rearview-mirror-stem',[new Vector3(0,1.727,.78),new Vector3(0,1.67,1.03),new Vector3(0,1.58,1.064)],.012,black);
   roundedBox('rearview-mirror',0,1.55,1.046,.28,.09,.035,.023,black);
   roundedBox('rearview-reflector',0,1.55,1.024,.254,.068,.008,.017,mirror);
   for(const x of [-.49,-.32]) roundedBox(`pedal.${x}`,x,.47,1.08,.09,.10,.025,.013,black).rotation.x=-.35;
@@ -434,16 +567,45 @@ export function createDriveCar(scene: Scene) {
   const instruments=screen('digital-instruments',-.46,1.16,1.073,.415,.142,{width:768,height:256});
   const navigation=screen('navigation-screen',.075,1.229,1.083,.286,.164,{width:640,height:360});
   const labels=screen('climate-display',.075,1.021,.959,.154,.043,{width:384,height:96});
-  const navigationContext=navigation.getContext();
-  navigationContext.fillStyle='#172129';navigationContext.fillRect(0,0,640,360);
-  navigationContext.fillStyle='#25353d';navigationContext.fillRect(7,46,626,263);
-  navigationContext.strokeStyle='#46535b';navigationContext.lineWidth=14;
-  for(let i=0;i<7;i++){navigationContext.beginPath();navigationContext.moveTo(60+i*91,50);navigationContext.lineTo(10+i*95,307);navigationContext.stroke();}
-  for(let i=0;i<4;i++){navigationContext.beginPath();navigationContext.moveTo(7,86+i*64);navigationContext.lineTo(630,48+i*71);navigationContext.stroke();}
-  navigationContext.strokeStyle='#6cbdbf';navigationContext.lineWidth=11;navigationContext.beginPath();navigationContext.moveTo(326,300);navigationContext.lineTo(350,211);navigationContext.lineTo(355,119);navigationContext.lineTo(510,102);navigationContext.stroke();
-  navigationContext.fillStyle='#eef7f7';navigationContext.beginPath();navigationContext.moveTo(342,222);navigationContext.lineTo(327,258);navigationContext.lineTo(351,251);navigationContext.lineTo(364,260);navigationContext.fill();
-  navigationContext.font='24px sans-serif';navigationContext.fillText('Town Drive',18,31);navigationContext.font='18px sans-serif';navigationContext.fillText('HOME',20,340);navigationContext.fillText('MAP',181,340);navigationContext.fillText('AUDIO',321,340);navigationContext.fillText('SETTINGS',470,340);
-  navigationContext.font='17px sans-serif';navigationContext.fillText('Local route',460,31);navigation.update();
+  // Composite the same heading-up canvas used by chase view onto the
+  // dashboard material. No additional scene, observer or GPU readback.
+  const gps = navigation.getContext() as CanvasRenderingContext2D;
+  // Upload the display before waiting on scene readiness. Route updates begin after boot.
+  gps.fillStyle='#0d2329';gps.fillRect(0,0,640,360);navigation.update();
+  const directionMarks = {
+    right: new Path2D('M11 40V24Q11 15 20 15H38M29 6L38 15L29 24'),
+    left: new Path2D('M37 40V24Q37 15 28 15H10M19 6L10 15L19 24'),
+    around: new Path2D('M37 39V19a12 12 0 0 0-24 0v12M5 23l8 8 8-8'),
+    home: new Path2D('M6 22L24 7L42 22M12 18v21h24V18M21 39V28h6v11'),
+  };
+  let lastNavigation = '';
+  function displayNavigation(map: HTMLCanvasElement, revision: number, guide: TurnGuide) {
+    const key = revision + '/' + guide.index + '/' + guide.instruction;
+    if (lastNavigation === key) return;
+    lastNavigation = key;
+    gps.fillStyle = '#1d4144';
+    gps.fillRect(0,0,640,360);
+    // Keep map proportions and leave the car just below centre.
+    gps.drawImage(map,0,-51,640,431);
+    gps.fillStyle = '#0d2329';
+    gps.fillRect(0,0,640,73);
+    gps.fillRect(0,302,640,58);
+    gps.save();
+    gps.translate(14,12);
+    gps.strokeStyle = '#ffcf73';
+    gps.lineWidth = 5;
+    gps.lineCap = 'round';
+    gps.lineJoin = 'round';
+    gps.stroke(directionMarks[guide.action]);
+    gps.restore();
+    gps.fillStyle = '#fff1cf';
+    gps.font = 'bold 42px sans-serif';
+    gps.fillText(guide.instruction,81,52,540);
+    gps.font = 'bold 33px sans-serif';
+    gps.fillStyle = '#d7f6f3';
+    gps.fillText(guide.street,19,343,608);
+    navigation.update();
+  }
   const labelContext=labels.getContext();labelContext.fillStyle='#101b22';labelContext.fillRect(0,0,384,96);labelContext.fillStyle='#d6f0f3';labelContext.font='38px sans-serif';labelContext.fillText('72°   AUTO   72°',12,60);labels.update();
   let lastInstrumentKey='';let displayElapsed=.25;
   function paintInstruments(speed:number,throttle:number,brake:number,paused:boolean) {
@@ -478,7 +640,7 @@ export function createDriveCar(scene: Scene) {
     if(list.length<2)continue;
     for(const mesh of list){mesh.parent=null;mesh.computeWorldMatrix(true);}
     const merged=Mesh.MergeMeshes(list,true,true)!;merged.name=`drive.car.batch.${parent.name}.${mat.name}`;
-    merged.parent=parent;merged.material=mat;merged.isPickable=false;merged.receiveShadows=true;
+    merged.parent=parent;merged.material=mat;merged.isPickable=false;merged.receiveShadows=mat!==paint;
   }
   // Shared wheel meshes are hardware instanced across four independently spinning roots.
   const wheels: TransformNode[] = [];
@@ -548,11 +710,20 @@ export function createDriveCar(scene: Scene) {
   let disposed = false;
   for (const group of cabinDetailGroups) group.setEnabled(false);
   return {
-    root, wheels, ready: Promise.resolve(),
+    root: Object.assign(root, { displayNavigation }), wheels, ready: Promise.resolve(),
+    setDriverDoor(amount: number) {
+      const fraction=Number.isFinite(amount)?Math.max(0,Math.min(1,amount)):0;
+      hinge.rotation.y=fraction*(66*Math.PI/180);
+      const open=fraction>0;
+      if(open===doorOpen)return;
+      doorOpen=open;
+      jamb.setEnabled(open);
+      for(const group of cabinDetailGroups)group.setEnabled(cabinActive||open);
+    },
     setCabinView(active: boolean) {
       if (active === cabinActive) return;
       cabinActive = active;
-      for (const group of cabinDetailGroups) group.setEnabled(active);
+      for (const group of cabinDetailGroups) group.setEnabled(active || doorOpen);
       if (active) displayElapsed = .25;
       driverHeadrest.setEnabled(!active);
       // The low-opacity inside surface preserves the driving sightline; the exterior catches daylight.

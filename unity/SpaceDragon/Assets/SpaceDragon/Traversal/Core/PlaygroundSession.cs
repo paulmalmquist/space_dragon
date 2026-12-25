@@ -52,14 +52,17 @@ namespace SpaceDragon.Traversal
         public bool MayWriteSave { get; private set; } = true;
 
         readonly TraversalTuning tuning;
+        readonly Func<TraversalWorld, HeroState, ISet<string>, bool> collect;
         readonly HashSet<string> collected = new HashSet<string>(StringComparer.Ordinal);
         double accumulator;
         bool pendingJump;
 
-        public PlaygroundSession(TraversalWorld world, TraversalTuning tuning = null)
+        public PlaygroundSession(TraversalWorld world, TraversalTuning tuning = null,
+            Func<TraversalWorld, HeroState, ISet<string>, bool> collect = null)
         {
             World = world ?? throw new ArgumentNullException(nameof(world));
             this.tuning = tuning ?? TraversalTuning.Default;
+            this.collect = collect ?? PracticeSparks.Collect;
             Place(world.spawn.x, world.spawn.z, world.spawn.yaw);
         }
 
@@ -112,7 +115,7 @@ namespace SpaceDragon.Traversal
                 }
                 Hero = HeroSimulation.Step(World, Hero, new HeroInput { moveX = moveX, moveZ = moveZ, jump = jump, power = powerHeld }, TraversalTuning.Step, tuning);
                 FrameEvents |= Hero.events;
-                if (PracticeSparks.Collect(World, Hero, collected)) FoundSpark = true;
+                if (collect(World, Hero, collected)) FoundSpark = true;
                 accumulator -= TraversalTuning.Step;
             }
             UpdateCandidate(powerHeld);

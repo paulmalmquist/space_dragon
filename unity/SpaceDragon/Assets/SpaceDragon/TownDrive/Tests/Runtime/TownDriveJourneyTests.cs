@@ -1,0 +1,285 @@
+using System;
+using System.Collections.Generic;
+using System.IO;
+using NUnit.Framework;
+using UnityEngine;
+using SpaceDragon.TownDrive.UnityRuntime;
+
+namespace SpaceDragon.TownDrive.Runtime.Tests
+{
+    public sealed class TownDriveJourneyTests
+    {
+        [Serializable] public sealed class Street
+        {
+            public DriveObstacle[] obstacles = Array.Empty<DriveObstacle>();
+            public DrivePose[] parkedVehicles = Array.Empty<DrivePose>();
+        }
+
+        private sealed class Memory : ITownDrivePreferences
+        {
+            private readonly Dictionary<string, string> values = new Dictionary<string, string>();
+            public int PieceWrites;
+            public string Read(string key) => values.TryGetValue(key, out var value) ? value : null;
+            public void Write(string key, string value)
+            {
+                if (key == DriveGardenSave.Key) PieceWrites++;
+                values[key] = value;
+            }
+            public void Flush() { }
+            public DriveGardenSave Journal() => new DriveGardenSave(Read, Write, Flush);
+        }
+
+        private readonly DriveInput gas = new DriveInput { throttle = 1 };
+        private TownDriveData data;
+        private DriveObstacle[] obstacles;
+        private TownDriveSession drive;
+        private Memory memory;
+
+        private TownDriveSession Load()
+        {
+            var save = new TownDriveSave(memory, new DriveSimulation(new DriveRoute(data.route)));
+            var session = new TownDriveSession(data, save.Load(), obstacles, memory.Journal());
+            if (save.ResumeGardenRoute) session.SetJourneyGuide(true);
+            session.CheckpointChanged += state => save.Save(state, session.Guide?.Enabled == true);
+            return session;
+        }
+
+        [SetUp] public void Import()
+        {
+            var root = Path.Combine(Application.dataPath, "SpaceDragon", "TownDrive");
+            data = TownDriveJson.Parse(File.ReadAllText(Path.Combine(root, "Data", "town-drive-v001.json")));
+            var scene = JsonUtility.FromJson<Street>(File.ReadAllText(Path.Combine(root,"Imported","town-drive-scene-v001.json")));
+            Assert.That(scene.obstacles.Length, Is.Positive);
+            Assert.That(scene.parkedVehicles.Length, Is.Positive);
+            var closure = new HashSet<string>();
+            foreach (var o in data.closureObstacles) closure.Add(o.id);
+            var colliders = new List<DriveObstacle>();
+            foreach (var o in scene.obstacles) if (!closure.Contains(o.id)) colliders.Add(o);
+            foreach (var parked in scene.parkedVehicles)
+                for (int i = -1; i <= 1; i++)
+                    colliders.Add(new DriveObstacle { id = "parked", radius = .9,
+                        x = parked.x + i * 1.1 * Math.Sin(parked.yaw), z = parked.z + i * 1.1 * Math.Cos(parked.yaw) });
+            obstacles = colliders.ToArray();
+            memory = new Memory();
+            drive = Load();
+        }
+
+        private void RunTo(Func<bool> done, int seconds, DriveInput input, int step)
+        {
+            int frames = 0;
+            while (!done() && frames++ * step < 60 * seconds)
+            {
+                drive.Advance(DriveSimulation.StepSeconds * step, input);
+                if (drive.State.bonkSeconds > 0) Assert.Fail("Contact at " + drive.State.routeS);
+            }
+            Assert.That(done(), Is.True, "Stalled at " + drive.State.routeS + " m, " + drive.State.checkpointId);
+        }
+
+        [TestCase(false)] [TestCase(true)]
+        public void BothForecourtLanesClearTheBarricadesAndImportedStaticBodies(bool returning)
+        {
+            var road = new DrivePose { x = -648.616, z = 180.47, yaw = 0 };
+            var lane = new DrivePlazaLane(road, returning);
+            Assert.That(lane.Connected, Is.True);
+            Assert.That(lane.Duration, Is.InRange(20d, 45d));
+            var bay = new DriveParking(0);
+            var first = lane.At(0, out _);
+            var last = lane.At(lane.Duration, out _);
+            var gate = returning ? last : first;
+            var stall = returning ? first : last;
+            Assert.That(gate.x, Is.EqualTo(road.x));
+            Assert.That(gate.z, Is.EqualTo(road.z));
+            Assert.That(gate.yaw, Is.EqualTo(road.yaw));
+            Assert.That(gate.speed, Is.Zero);
+            Assert.That(stall.x, Is.EqualTo(DrivePlazaLane.InX));
+            Assert.That(stall.z, Is.EqualTo(DrivePlazaLane.OriginZ + (returning ? DriveParking.ParkedZ : bay.VanZ)));
+            Assert.That(stall.yaw, Is.Zero);
+            Assert.That(stall.speed, Is.EqualTo(returning ? 0 : bay.Speed));
+            var bodies = new List<DriveObstacle>();
+            foreach (var o in data.closureObstacles) if (o.z>145 && o.x < -565) bodies.Add(o);
+            foreach (var o in obstacles) if (o.z>145 && o.x < -565) bodies.Add(o);
+            double previousHeight = 0;
+            var previous = first;
+            double clearance = double.PositiveInfinity;
+            bool crossing=false;
+            for (int i=1;i<=Math.Ceiling(60*lane.Duration);i++)
+            {
+                var p = lane.At(i/60d, out double steer);
+                double dx=p.x-previous.x,dz=p.z-previous.z;
+                double turn = Math.Atan2(Math.Sin(p.yaw-previous.yaw),Math.Cos(p.yaw-previous.yaw));
+                double height = DrivePlazaLane.Height(p.x,p.z);
+                if (p.z>234 && p.z<237)
+                {
+                    crossing=true;
+                    if (p.x < -616 || height < .2) Assert.Fail("Not on the raised crossing");
+                }
+                if (!(dx*dx+dz*dz < .13*.13 && Math.Abs(steer)<=1 && Math.Abs(turn)<.025 &&
+                      Math.Abs(p.speed-previous.speed)<.048 && Math.Abs(height-previousHeight)<.021))
+                    Assert.Fail("Discontinuity at tick "+i+" ("+p.x+", "+p.z+")");
+                // Swept minivan footprint, including extra clearance at the mirrors.
+                double c=Math.Cos(p.yaw),s=Math.Sin(p.yaw);
+                foreach (var o in bodies)
+                {
+                    double u=o.x-p.x,v=o.z-p.z;
+                    double side=Math.Max(0,Math.Abs(u*c-v*s)-1.13);
+                    double end=Math.Max(0,Math.Abs(u*s+v*c)-2.606);
+                    clearance=Math.Min(clearance,Math.Sqrt(side*side+end*end)-o.radius);
+                }
+                previousHeight = height;
+                previous=p;
+            }
+            Assert.That(crossing,Is.True);
+            Assert.That(clearance,Is.GreaterThan(.15));
+            TestContext.WriteLine($"Lane {lane.Duration:F2}s, minimum imported proxy clearance {clearance:F2}m");
+        }
+
+        [Test] public void LateOrWrongWayStopsJoinTheApronWithoutCrossingTheClosure()
+        {
+            foreach(var point in new[] { new DrivePose{x=-699,z=241,yaw=-1.57},new DrivePose{x=-648,z=180,yaw=Math.PI} })
+            {
+                var arrival=new DrivePlazaLane(point,false);
+                var exit=new DrivePlazaLane(point,true);
+                Assert.That(arrival.Connected || exit.Connected,Is.False);
+                Assert.That(arrival.At(0,out _).z,Is.EqualTo(DrivePlazaLane.InCut));
+                Assert.That(exit.At(exit.Duration,out _).z,Is.EqualTo(DrivePlazaLane.OutCut));
+            }
+        }
+
+        [Test] public void VanStopsBeforeTheDriverStepsThroughTheOpenDoor()
+        {
+            var first = new DriveParking(0);
+            Assert.That(first.EyeX, Is.EqualTo(DriveParking.VanX + DriveParking.SeatX));
+            var last = first;
+            for (int i = 1; i <= 552; i++)
+            {
+                var pose = new DriveParking(i / 120.0);
+                Assert.That(pose.VanZ, Is.InRange(last.VanZ, DriveParking.ParkedZ));
+                Assert.That(pose.Speed, Is.InRange(0d, last.Speed));
+                double x = pose.EyeX - DriveParking.VanX, z = pose.EyeZ - pose.VanZ;
+                if (x < -.8 && x > -1.12)
+                {
+                    Assert.That(pose.Speed, Is.Zero);
+                    Assert.That(pose.Door, Is.EqualTo(1));
+                    Assert.That(z, Is.InRange(.20, 1.20));
+                    Assert.That(pose.EyeY, Is.LessThan(1.43));
+                }
+                // Closest point on the leaf, from hinge to trailing edge.
+                double angle = pose.Door * 66 * Math.PI / 180;
+                double dx = x + .99, dz = z - 1.34;
+                double u = Math.Max(0, Math.Min(1.245, -dx * Math.Sin(angle) - dz * Math.Cos(angle)));
+                double sx = dx + u * Math.Sin(angle), sz = dz + u * Math.Cos(angle);
+                Assert.That(sx * sx + sz * sz, Is.GreaterThan(.18 * .18));
+                Assert.That(Math.Abs(pose.EyeX - last.EyeX), Is.LessThan(.04));
+                Assert.That(Math.Abs(pose.EyeZ - last.EyeZ), Is.LessThan(.05));
+                last = pose;
+            }
+            Assert.That(last.Door, Is.Zero);
+            Assert.That(last.EyeX, Is.Zero.Within(.0001));
+            Assert.That(last.EyeZ, Is.EqualTo(DriveGarden.StartZ).Within(.0001));
+        }
+
+        [TestCase(1, false)]
+        [TestCase(2, false)] // 30 Hz player capture, two simulation steps per frame
+        [TestCase(3, false)]
+        [TestCase(3, true)]
+        [TestCase(6, false)]
+        public void FromFrontDoorToShelfWithRealTraffic(int step, bool reload)
+        {
+            Assert.That(drive.WalkFromHome(), Is.True);
+            RunTo(() => drive.Departure.AtDoor, 6, gas, step);
+            Assert.That(drive.Interact(), Is.True);
+            RunTo(() => drive.Departure.AtVan, 22, gas, step);
+            Assert.That(drive.Interact(), Is.True);
+            RunTo(() => drive.Departure.SeatTime > 1.12, 2, gas, step);
+            Assert.That(drive.CabinPowered, Is.False);
+            RunTo(() => drive.Departure.Phase == DeparturePhase.Driveway, 4, gas, step);
+            Assert.That(drive.State.speed, Is.Zero);
+            drive.Advance(step * DriveSimulation.StepSeconds, default);
+            Assert.That(drive.CabinPowered, Is.True);
+            RunTo(() => drive.Guide.AtStop, 20, gas, step);
+            Assert.That(drive.Guide.WaitingForRelease, Is.True);
+            if (reload) drive.Advance(.1, gas);
+            Assert.That(drive.State.speed, Is.Zero);
+            drive.Advance(step * DriveSimulation.StepSeconds, default);
+            RunTo(() => drive.State.checkpointId == "leg-1", 130, gas, step);
+            if (reload)
+            {
+                drive = Load();
+                Assert.That(drive.State.checkpointId, Is.EqualTo("leg-1"));
+                Assert.That(drive.Guide?.Enabled, Is.True);
+            }
+            RunTo(() => drive.Guide.Arrived, 210, gas, step);
+            Assert.That(drive.State.visited, Is.EqualTo(new[]{"home","leg-1","leg-2"}));
+            Assert.That(drive.State.speed, Is.Zero);
+            Assert.That(drive.CanVisit, Is.True);
+            var parked = drive.State.Clone();
+            double trafficTime = drive.Traffic.ElapsedSeconds;
+            Assert.That(drive.VisitGarden(), Is.True);
+            Assert.That(drive.LotDrive, Is.True);
+            if (!reload) Assert.That(drive.LotConnected, Is.True);
+            RunTo(() => drive.OnStoreWalk, 50, default, step);
+            Assert.That(drive.LotDrive, Is.False);
+            Assert.That(drive.CabinPowered, Is.False);
+            Assert.That(drive.Garden.Z, Is.LessThan(-12.5));
+            RunTo(() => drive.Garden.Close && drive.Garden.Z >= 31, 34, gas, step);
+            Assert.That(memory.PieceWrites, Is.Zero);
+            Assert.That(drive.Interact(), Is.True);
+            Assert.That(drive.Interact(), Is.False);
+            Assert.That(drive.Find.Saved, Is.True);
+            RunTo(() => drive.Garden.CanBeginReturn, 3, default, step);
+            Assert.That(drive.Interact(), Is.True);
+            RunTo(() => drive.Garden.AtVan, 36, default, step);
+            Assert.That(drive.Interact(), Is.True);
+            Assert.That(drive.Reboarding, Is.True);
+            Assert.That(drive.OnStoreWalk, Is.False);
+            RunTo(() => drive.Parking.Door > .99, 2, default, step);
+            drive.SetPaused(true);
+            Assert.That(drive.CabinPowered, Is.False);
+            var board = drive.BoardSeconds;
+            drive.Advance(.1, gas);
+            Assert.That(drive.BoardSeconds, Is.EqualTo(board));
+            drive.SetPaused(false);
+            Assert.That(drive.Interact(), Is.False);
+            RunTo(() => drive.LotDrive, 4, gas, step);
+            if (!reload) Assert.That(drive.LotConnected, Is.True);
+            Assert.That(drive.CabinPowered, Is.True);
+            var laneStart = drive.LotPose;
+            drive.SetPaused(true);
+            drive.Advance(.1, gas);
+            Assert.That(drive.LotPose, Is.EqualTo(laneStart));
+            drive.SetPaused(false);
+            RunTo(() => drive.ReadyForRoad, 50, gas, step);
+            if (drive.LotConnected)
+            {
+                Assert.That(drive.LotPose.x, Is.EqualTo(parked.x));
+                Assert.That(drive.LotPose.z, Is.EqualTo(parked.z));
+                Assert.That(drive.LotPose.yaw, Is.EqualTo(parked.yaw));
+            }
+            Assert.That(drive.Parking.Door, Is.Zero);
+            Assert.That(drive.Parking.Speed, Is.Zero);
+            Assert.That(drive.Parking.VanZ, Is.EqualTo(DriveParking.ParkedZ));
+            Assert.That(drive.Parking.EyeX, Is.EqualTo(DriveParking.VanX + DriveParking.SeatX));
+            Assert.That(drive.Parking.EyeZ, Is.EqualTo(DriveParking.ParkedZ + DriveParking.SeatZ));
+            Assert.That(memory.PieceWrites, Is.EqualTo(1));
+            Assert.That(drive.ReturnToVan(), Is.True);
+            Assert.That(drive.Reboarding, Is.False);
+            Assert.That(drive.Traffic.ElapsedSeconds, Is.EqualTo(trafficTime));
+            Assert.That(drive.State.x, Is.EqualTo(parked.x));
+            Assert.That(drive.State.z, Is.EqualTo(parked.z));
+            Assert.That(drive.State.yaw, Is.EqualTo(parked.yaw));
+            Assert.That(drive.State.elapsedSeconds, Is.EqualTo(parked.elapsedSeconds));
+            Assert.That(drive.State.visited, Is.EqualTo(parked.visited));
+            Assert.That(drive.VisitGarden(), Is.True);
+            Assert.That(drive.Garden.PreviouslyFound, Is.True);
+            RunTo(() => drive.OnStoreWalk, 50, default, step);
+            drive.Interact();
+            RunTo(() => drive.Garden.Close, 36, default, step);
+            Assert.That(drive.Interact(), Is.True);
+            Assert.That(memory.PieceWrites, Is.EqualTo(1));
+            var restored = Load();
+            Assert.That(restored.Find.Found, Is.True);
+            Assert.That(restored.State.checkpointId, Is.EqualTo("leg-2"));
+            TestContext.WriteLine($"Store at {parked.routeS:F2} m after {parked.elapsedSeconds:F1} s, {obstacles.Length} imported proxies, {drive.Traffic.Vehicles.Length} traffic, zero contacts, one saved piece.");
+        }
+    }
+}

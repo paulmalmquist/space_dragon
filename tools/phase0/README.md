@@ -1,0 +1,103 @@
+# Space Dragon · Phase 0 review
+
+Run these commands in Windows PowerShell from the root of `integrate/story-to-build`. Check the [Windows prerequisites](windows.md) first. Use the existing `unity/SpaceDragon` project, keep one Editor or player active at a time and use separate practice saves. See the [eight scene receipts](../../docs/reports/2026-12-21-phase-0/README.md) for routes and missing coverage. Automated input verifies behavior in the built game. The owner and family playtests stay separate.
+
+## 1. Build and test
+
+For a complete run that exercises both [Run Phase 0.cmd](../../Run%20Phase%200.cmd) and [Record Space Dragon.cmd](../../Record%20Space%20Dragon.cmd), run
+
+```powershell
+& '.\Run Phase 0.cmd' -UseRecordLauncher
+```
+
+The first launcher imports the pinned project, runs the setup, test and build wrappers in sequence and opens the dashboard on success. The Record launcher builds Town Drive once with development hooks, runs the 87 EditMode and 14 scene checks and captures the 17-view journey with game audio when available. The runner suppresses the extra gallery windows. Without `-UseRecordLauncher` the runner calls the same movie script directly. A separate double-click on Record makes a new build and changes the live receipt.
+
+For staged runs or retries, the following three groups cover all eight scenes. Run each group separately. Use these commands **instead of** repeating the complete run above.
+
+```powershell
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File tools/phase0/run-windows.ps1 -Scenes FirstContact,LukePlayground,LukeArena,RelayRun,LaunchLab
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File tools/phase0/run-windows.ps1 -Scenes TownDrive -UseRecordLauncher
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File tools/phase0/run-windows.ps1 -Scenes Dogfight
+```
+
+Check the exit code and scene logs after each group. Continue independent checks when one fails. Selecting either launch scene includes OrbitLab and LaunchLab in the same player. Dogfight builds both native and Web players. An unselected scene keeps its previous evidence only after a successful preflight with the same Git revision and Editor version. A selected scene gets a fresh result. Archive any existing take before recording its replacement. Keep the tested checkout at that revision until player runs finish.
+
+## 2. Run the Windows players
+
+Start with `BuildReceipts/windows.json` under `artifacts/phase-0-review`. Choose scene IDs with a successful Windows build. The commands below start each player, supply automated input and wait for it to exit. Keep the game in focus and leave recording tools closed during timing. A failed command leaves the per-run logs for diagnosis.
+
+```powershell
+$players = 'FirstContact','TownDrive','LukePlayground','LukeArena','RelayRun','Dogfight','LaunchLab'
+foreach ($scene in $players) {
+    node tools/phase0/player.mjs $scene time
+    if ($LASTEXITCODE) { Write-Warning "$scene timing needs review" }
+}
+node tools/phase0/player.mjs FirstContact reload
+```
+
+Use `node tools/phase0/player.mjs LukeArena time` for a single rerun. First Contact's separate `reload` run tests early skip, replay and two scene reloads with a temporary save key. Check for one pod reward, one installation and one restored note. LaunchLab enters OrbitLab additively and writes both results. Run `LaunchLab` once per mode. Town Drive's real-time trip uses an isolated save and the normal frame loop. Read the gameplay checks even when a command exits successfully, especially Dogfight's observed encounter counters.
+
+### What the timings measure
+
+The `time` pass requests a 1280 × 720 window. Record the actual resolution, quality and renderer from the player. The instrumented Unity player measures wall-clock intervals between updates with frame capture and fixed-step playback disabled. It excludes pauses and separates transitions, boarding and reboarding. The launch scenes share process metrics and transition evidence. OrbitLab has no independent cold start.
+
+Check elapsed sample time and aim for 60 seconds of representative play where applicable. Cover a shorter cinematic in full. Record FPS, median, p95, p99, worst frame time, counts strictly above 33 and 50 ms, elapsed time and frame count. FPS uses the full retained interval sum. The chart displays peaks in groups, while percentiles use every retained frame. Compare sustained combat p95 with the **below 33 ms** target.
+
+Unity reports startup to the driver’s ready marker and total process CPU seconds. Where Windows exposes process counters, the timing pass also stores peak working set and `resources.json` samples. GPU 3D usage is the average of the busiest matching 3D engine at each sample for the player PID. It covers the process run and is separate from GPU frame time. Record visible hitches, defects and power-mode changes separately. Mark unavailable measurements **NOT TESTED**. Never derive gameplay performance from an encoded video or the fixed-clock journey.
+
+### Optional independent measurement
+
+For manual play, open the matching executable without a recorder or automated route. Use the [PresentMon console](https://github.com/GameTechDev/PresentMon/blob/main/README-ConsoleApplication.md) with v1 metrics. Replace the example settings with the actual values.
+
+```powershell
+node tools/phase0/measure.mjs LukeArena --realtime-only --backend D3D11 --quality High --resolution 1920x1080 --delay 5 --seconds 60 --section play --presentmon C:\Tools\PresentMon.exe
+```
+
+Return focus before sampling. Use `--section transition` for a separate handoff and `--load-ms` only with an independently timed load. This path checks the executable, receipt, PID and one swap chain. It discards the first interval at the sample boundary and measures time between presents. CPU seconds include the focus delay and memory is the final working set. The dashboard prefers matching Unity data for each section, then checks for matching PresentMon data.
+
+## 3. Verify Dogfight in the browser
+
+Follow the [SD-095 guide](dogfight.md) for the reference build and comparison requirements. With the integrated development Web player and matched, frozen v002 reports and probes in `TestResults/legacy`, run
+
+```powershell
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File tools/phase0/verify-flight.ps1
+```
+
+Inspect the actual renderer and each suite under `TestResults/Dogfight/<run>`. Review the event canvases on both WebGPU and WebGL2. The comparison with four effects off retains the nine earlier upgrades. Keep the all-off legacy baseline separate. Missing reference data or renderer fallback leaves the affected check open.
+
+## 4. Record and review
+
+Run a separate capture pass for successful players. The Town Drive launcher already records its own movie. LaunchLab produces both launch and orbit clips.
+
+```powershell
+foreach ($scene in 'FirstContact','LukePlayground','LukeArena','RelayRun','Dogfight','LaunchLab') {
+    node tools/phase0/player.mjs $scene film
+    if ($LASTEXITCODE) { Write-Warning "$scene capture needs review" }
+}
+node tools/phase0/media.mjs inspect
+```
+
+These captures use the built player's rendered frames and Unity game mix when available. They request 720p and encode at 30 fps. First Contact, both Luke scenes, Relay Run, Town Drive and Dogfight use a fixed capture clock. LaunchLab uses the media clock and recorded frame timestamps for the video insert. Keep the microphone and webcam disabled. [Window capture](capture.md) is an alternative for manual play.
+
+[Inspect and review the movies](media.md) before marking any take ready. Check motion, colors, scene identity, private content and sound. Keep all individual takes. Build the 120–240 second highlights reel from verified ranges on the tested revision and review the finished reel separately.
+
+## 5. Check the evidence and open the dashboard
+
+The private review folder is `artifacts/phase-0-review`. Keep it together so its offline links work.
+
+| Folder | Evidence |
+| --- | --- |
+| `BuildReceipts` | Active `windows.json`, archived run summaries and receipt files. The build ID is the SHA-256 of the receipt. |
+| `TestResults` | Fresh test XML by run and target, browser reports and optional `managed.json` for the matching revision and Unity tree. |
+| `Logs` | Preflight and wrapper logs, per-player `player.log`, `run.json`, `intervals.csv`, captured frames, mixer output and `media.json`. |
+| `Performance` | Current Unity intervals and checks by scene, plus any separate PresentMon CSV and metadata pairs. |
+| `Videos`, `Screenshots`, `Highlights` | Full player recordings, generated thumbnails and the reviewed reel. Original Town Drive evidence stays in `artifacts/unity-town-journey`. |
+
+```powershell
+node tools/phase0/review.mjs
+Start-Process .\artifacts\phase-0-review\index.html
+```
+
+For an archived review, pass `--root` with the review directory and `--revision` with its full tested Git SHA. The dashboard checks matching receipts, measurements and reviewed media. It labels the [documented managed suite](../../docs/reports/2026-12-21-phase-0/managed.json) separately when a matching local result is unavailable.
+
+Update the eight receipts with the exact commands, build IDs, test counts, timings, defects, fixes and limitations. Commit only tooling, tests, documentation and sanitized results. Keep raw evidence local. Phase 0 ends at the owner playtest gate for the journey, Luke’s Arena with Dad and Dogfight. Leave Phase 1 closed.

@@ -13,26 +13,148 @@ namespace SpaceDragon.TownDrive.Runtime
         public DriveState State {get;private set;}
         public DriveState Previous {get;private set;}
         public bool Paused {get;private set;}
+        public DriveDeparture Departure { get; private set; }
+        public DriveJourneyGuide Guide { get; private set; }
+        public DriveGarden Garden { get; private set; }
+        public DriveGardenSave Find { get; }
+        public const double ParkAndExitSeconds = DriveParking.Duration;
+        public double ArrivalSeconds { get; private set; }
+        public const double BoardDuration = 3.55;
+        public bool Reboarding { get; private set; }
+        public double BoardSeconds { get; private set; }
+        private DrivePlazaLane approach, departure;
+        public double ApproachDuration => approach?.Duration ?? 0;
+        public double ExitDuration => departure?.Duration ?? 0;
+        public bool ReadyForRoad => Reboarding && BoardSeconds >= BoardDuration + ExitDuration;
+        public bool LotDrive => Garden != null && (Reboarding ? BoardSeconds >= BoardDuration : ArrivalSeconds < ApproachDuration);
+        // Both boarding clocks stop when paused. On the return trip the
+        // parking clock runs backwards, so the same threshold wakes the dash.
+        public bool CabinPowered => (Departure == null || Departure.SeatTime >= 1.90)
+            && (Garden == null || LotDrive || ParkingSeconds < 2.18);
+        public bool LotConnected => (Reboarding ? departure : approach)?.Connected == true;
+        public DrivePose LotPose {get; private set;}
+        public double LotSteer {get; private set;}
+        public double LotHeight => DrivePlazaLane.Height(LotPose.x, LotPose.z);
+        public bool OnStoreWalk => Garden != null && !Reboarding && ArrivalSeconds >= ApproachDuration + ParkAndExitSeconds;
+        // The last few metres and the open door retain their own local time.
+        public double ParkingSeconds => Reboarding ? Math.Max(1.8, ParkAndExitSeconds - BoardSeconds * .9)
+            : Math.Max(0, ArrivalSeconds - ApproachDuration);
+        public DriveParking Parking => new DriveParking(ParkingSeconds, Reboarding);
+        private void UpdateLotPose()
+        {
+            var lane = Reboarding ? departure : approach;
+            LotPose = lane.At(Reboarding ? BoardSeconds - BoardDuration : ArrivalSeconds, out double steering);
+            LotSteer = steering;
+        }
+
+        public bool ByStore => Departure == null && Garden == null && DriveGarden.Nearby(Simulation.Route, State);
+        public bool CanVisit => ByStore && !Paused && DriveGarden.CanEnter(Simulation.Route, State)
+            && (Guide == null || !Guide.Enabled || Guide.Arrived || State.routeS > Guide.ArrivalS + 8);
+        public bool AtHome => Garden == null && State.checkpointId == "home" && Departure == null && Math.Abs(State.speed) < .15 &&
+            Math.Abs(State.x - Data.route.spawn.x) < 5 && Math.Abs(State.z - Data.route.spawn.z) < 5;
+        public void SetJourneyGuide(bool enabled)
+        {
+            if (Garden != null || Departure != null || State.completed) return;
+            Guide = enabled ? new DriveJourneyGuide(Simulation, Data.config) : null;
+        }
+        public bool WalkFromHome()
+        {
+            if (!AtHome) return false;
+            Departure = new DriveDeparture(Simulation.Route);
+            State = Departure.Park(State);
+            Guide = new DriveJourneyGuide(Simulation, Data.config);
+            SetPaused(false);
+            return true;
+        }
+        // The road simulation is suspended in the store. Preserve the exact
+        // checkpoint, clock, NPCs and pose. Only residual crawl is removed.
+        public bool VisitGarden()
+        {
+            if (!CanVisit) return false;
+            State = State.Clone();
+            State.speed = State.velocityX = State.velocityZ = 0;
+            approach = new DrivePlazaLane(State.Pose(), false, Traffic);
+            departure = new DrivePlazaLane(State.Pose(), true, Traffic);
+            ArrivalSeconds = 0;
+            UpdateLotPose();
+            Garden = new DriveGarden(Find.Found);
+            Snap();
+            return true;
+        }
+
+        public bool ReturnToVan()
+        {
+            if (Garden == null) return false;
+            Garden = null;
+            approach = departure = null;
+            Reboarding = false;
+            BoardSeconds = ArrivalSeconds = 0;
+            Guide = null;
+            SetPaused(false);
+            return true;
+        }
+
+        public bool Interact()
+        {
+            if (Paused) return false;
+            if (Departure != null) return Departure.Use();
+            if (!OnStoreWalk) return false;
+            if (Garden.Collected)
+            {
+                if (!Garden.Returning) return Garden.BeginReturn();
+                if (Garden.AtVan) Reboarding = true;
+                else Garden.ToggleReturnAssist();
+                return true;
+            }
+            if (!Garden.Use()) return false;
+            Find.Record();
+            return true;
+        }
         public int TickCount {get;private set;}
         public double Accumulator {get;private set;}
         public double DroppedSeconds {get;private set;}
         public event Action<DriveState> CheckpointChanged;
-        private readonly DriveObstacle[] statics;
-        private readonly List<DriveObstacle> obstacles = new List<DriveObstacle>(512);
-        public TownDriveSession(TownDriveData data, DriveState initial=null, DriveObstacle[] sceneObstacles=null)
+        private readonly int staticCount;
+        private readonly List<DriveObstacle> obstacles;
+        public TownDriveSession(TownDriveData data, DriveState initial=null, DriveObstacle[] sceneObstacles=null, DriveGardenSave find=null)
         {
+            Find = find ?? new DriveGardenSave(null, null, null);
             Data=data;Simulation=new DriveSimulation(new DriveRoute(data.route));State=initial??Simulation.CreateState();Previous=State.Clone();
             Traffic=new DriveTraffic(Simulation.Route,64,State.elapsedSeconds);Pedestrians=new DrivePedestrians(Simulation.Route);
-            var all=new List<DriveObstacle>(data.closureObstacles??Array.Empty<DriveObstacle>());if(sceneObstacles!=null)all.AddRange(sceneObstacles);statics=all.ToArray();
+            var closures=data.closureObstacles??Array.Empty<DriveObstacle>();
+            staticCount=closures.Length+(sceneObstacles?.Length??0);
+            obstacles=new List<DriveObstacle>(staticCount+Traffic.Vehicles.Length*3);
+            obstacles.AddRange(closures);
+            if(sceneObstacles!=null)obstacles.AddRange(sceneObstacles);
         }
         public void SetPaused(bool paused)
         {
+            if (paused) Garden?.StopWalking();
             Paused=paused;Snap();
         }
         public void Snap(){Previous=State.Clone();Accumulator=0;}
-        public void Reset(){State=Simulation.Reset(State);Snap();}
+        public void Reset()
+        {
+            if (Garden != null) return;
+            if (Guide != null) Guide = new DriveJourneyGuide(Simulation, Data.config) { Enabled = Guide.Enabled };
+            if (Departure != null)
+            {
+                Departure = new DriveDeparture(Simulation.Route);
+                State = Departure.Park(State);
+            }
+            else State = Simulation.Reset(State);
+            Snap();
+        }
+        public void QuickDrive()
+        {
+            if (Departure == null) return;
+            Departure = null;
+            Guide = null;
+            Reset();
+            SetPaused(false);
+        }
         public void SetAssist(bool assist){State=State.Clone();State.assist=assist;CheckpointChanged?.Invoke(State);}
-        public void FreshStart(){State=Simulation.CreateState(State.assist);Traffic=new DriveTraffic(Simulation.Route);Snap();CheckpointChanged?.Invoke(State);}
+        public void FreshStart(){Guide=null;Garden=null;approach=departure=null;Reboarding=false;BoardSeconds=ArrivalSeconds=0;Departure=null;State=Simulation.CreateState(State.assist);Traffic=new DriveTraffic(Simulation.Route);Snap();CheckpointChanged?.Invoke(State);}
         public int Advance(double frameSeconds,DriveInput input)
         {
             if(Paused||input.paused)return 0;
@@ -40,13 +162,45 @@ namespace SpaceDragon.TownDrive.Runtime
             double elapsed=Math.Min(.1,frameSeconds);DroppedSeconds+=Math.Max(0,frameSeconds-elapsed);Accumulator+=elapsed;int ticks=0;
             while(Accumulator+1e-12>=DriveSimulation.StepSeconds)
             {
-                Previous=State;Traffic.AdvanceTo(State);obstacles.Clear();obstacles.AddRange(statics);Traffic.AppendCollisionProxies(obstacles,State.x,State.z);
-                State=Simulation.Step(State,input,Data.config,obstacles.ToArray());Traffic.AdvanceTo(State);TickCount++;ticks++;Accumulator=Math.Max(0,Accumulator-DriveSimulation.StepSeconds);
+                if (Garden != null)
+                {
+                    if (Reboarding)
+                    {
+                        BoardSeconds = Math.Min(BoardDuration + ExitDuration, BoardSeconds + DriveSimulation.StepSeconds);
+                        if (LotDrive) UpdateLotPose();
+                    }
+                    else if (OnStoreWalk) Garden.Step(input);
+                    else
+                    {
+                        ArrivalSeconds = Math.Min(ApproachDuration + ParkAndExitSeconds, ArrivalSeconds + DriveSimulation.StepSeconds);
+                        UpdateLotPose();
+                    }
+                    ticks++;
+                    Accumulator = Math.Max(0, Accumulator - DriveSimulation.StepSeconds);
+                    continue;
+                }
+                Previous = State;
+                Traffic.AdvanceTo(State);
+                if (Departure != null)
+                {
+                    State = Departure.Step(State, input);
+                    if (Departure.Phase == DeparturePhase.Street) Departure = null;
+                }
+                else
+                {
+                    // Keep the imported scene in place. Refresh only moving bodies.
+                    obstacles.RemoveRange(staticCount,obstacles.Count-staticCount);
+                    Traffic.AppendCollisionProxies(obstacles,State.x,State.z);
+                    State = Guide == null ? Simulation.Step(State, input, Data.config, obstacles)
+                        : Guide.Step(State, input, Traffic, obstacles);
+                }
+                Traffic.AdvanceTo(State);TickCount++;ticks++;Accumulator=Math.Max(0,Accumulator-DriveSimulation.StepSeconds);
                 if(State.checkpointId!=Previous.checkpointId||State.completed!=Previous.completed||State.visited.Length!=Previous.visited.Length)CheckpointChanged?.Invoke(State);
             }
             return ticks;
         }
-        public DrivePose Presentation()=>DrivePresentation.Interpolate(Previous,State,Accumulator/DriveSimulation.StepSeconds,Paused);
+        public DrivePose Presentation() => Garden != null ? State.Pose()
+            : DrivePresentation.Interpolate(Previous,State,Accumulator/DriveSimulation.StepSeconds,Paused);
     }
     /// <summary>After pause/focus/reset, a held driving key must return neutral before it can re-arm.</summary>
     public sealed class TownDriveInputLatch

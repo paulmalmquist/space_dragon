@@ -11,21 +11,32 @@ import { penetration, play } from './helpers/traversal.ts';
 const world = LUKE_PLAYGROUND;
 const near = (hero: HeroState, spark: { x: number; y: number; z: number }) => Math.hypot(hero.x - spark.x, hero.y + 0.9 - spark.y, hero.z - spark.z);
 
-test("Luke's Playground extends the home block without changing it", () => {
+test("Luke's Playground retains its single-room house and narrow patio beside the ramp", () => {
   assert.equal(world.id, 'luke-playground-v001');
-  assert.equal(world.solids.length, HOME_BLOCK.solids.length + 4);
+  // Both versions share the same east-facing room, yard and terrain.
+  // The playground retains its own shell, and its original street and ramp.
+  const practiceBase = world.solids.slice(0, -4);
+  const shared = HOME_BLOCK.solids.slice(HOME_BLOCK.solids.findIndex(s => s.id === 'house-east-south'))
+    .filter(s => s.id !== 'street-hydrant' && s.id !== 'street-stop-post');
   assert.equal(world.anchors.length, HOME_BLOCK.anchors.length + 1);
   assert.equal(world.sparks.length, 14);
-  assert.deepEqual(world.solids.slice(0, HOME_BLOCK.solids.length), HOME_BLOCK.solids);
+  assert.deepEqual(practiceBase.slice(0, 4).map(s => [s.id, s.minX, s.maxX, s.minZ, s.maxZ]), [
+    ['home-floor', -7.5, -.5, -3, 3], ['house-west', -17.5, -7.4, -3.1, 9.1],
+    ['house-north', -7.6, -.4, 2.9, 9.1], ['house-south', -7.6, -.4, -3.1, -2.9],
+  ]);
+  assert.deepEqual(practiceBase.slice(4), shared.map(s =>
+    s.id === 'patio' ? { ...s, minZ: -1.5, maxZ: 1.5 } : s));
+  assert.equal(supportAt(HOME_BLOCK, 1, -3.8, 0, TUNING.stepHeight).id, 'patio');
+  assert.equal(supportAt(world, 1, -3.8, 0.4, 0).id, 'playset-ramp');
   assert.deepEqual(world.spawn, HOME_BLOCK.spawn);
   for (const list of [world.solids, world.anchors, world.sparks]) assert.equal(new Set(list.map(item => item.id)).size, list.length, 'ids are unique');
   // The playset keeps clear of the things already in the yard.
   const overlaps = (a: { minX: number; maxX: number; minZ: number; maxZ: number }, b: { minX: number; maxX: number; minZ: number; maxZ: number }) =>
     a.minX < b.maxX && a.maxX > b.minX && a.minZ < b.maxZ && a.maxZ > b.minZ;
-  const added = world.solids.slice(HOME_BLOCK.solids.length);
-  for (const piece of added) for (const other of HOME_BLOCK.solids) {
+  const added = world.solids.slice(practiceBase.length);
+  for (const piece of [...added, PLAYSET.sandbox]) for (const other of practiceBase) {
     if (other.kind === 'roof') continue;
-    assert.ok(!overlaps(piece, other), `${piece.id} overlaps ${other.id}`);
+    assert.ok(!overlaps(piece, other), `${'id' in piece ? piece.id : 'sandbox'} overlaps ${other.id}`);
   }
   // The spawn is still indoors and the straight path from the door to the gate is open.
   assert.ok(isStandable(world, world.spawn.x, world.spawn.z, TUNING.radius, TUNING.stepHeight, TUNING.height, TUNING.placeReach));

@@ -8,15 +8,22 @@ import { createHash } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { allOffCase, assertFeel, combatFlags as flagNames, compareV002 } from '../phase0/feel.mjs';
 
 const repo = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const url = new URL(process.env.SPACE_DRAGON_DOGFIGHT_URL || 'http://127.0.0.1:5207/space-dragon-dogfight/');
 assert(['localhost', '127.0.0.1', '[::1]'].includes(url.hostname), 'Only a local Dogfight player may be tested.');
 assert(['http:', 'https:'].includes(url.protocol), 'Serve the built player over HTTP.');
-const output = path.resolve(process.argv[2] || path.join(repo, 'artifacts/unity/combat-upgrades'));
+const forceWebGL2 = process.env.SPACE_DRAGON_DOGFIGHT_WEBGL2 === '1';
+const feelOff = process.env.SPACE_DRAGON_DOGFIGHT_FEEL_OFF === '1';
+const referencePath = process.env.SPACE_DRAGON_DOGFIGHT_V002_REPORT;
+assert(!referencePath || feelOff, 'A v002 reference requires SPACE_DRAGON_DOGFIGHT_FEEL_OFF=1.');
+assert(!feelOff || (process.env.SPACE_DRAGON_DOGFIGHT_BASELINE !== '1' && !process.env.SPACE_DRAGON_COMBAT_CASE_FILTER),
+  'Run the isolated SD-095 checks separately from baseline or case-filtered checks.');
+const outputBase = path.resolve(process.argv[2] || path.join(repo, 'artifacts/unity/combat-upgrades'));
+const output = feelOff ? path.join(outputBase, forceWebGL2 ? 'feel-off-webgl2' : 'feel-off-webgpu') : outputBase;
 const runId = new Date().toISOString().replace(/[:.]/g, '-');
 const runOutput = path.join(output, 'runs', runId);
-const forceWebGL2 = process.env.SPACE_DRAGON_DOGFIGHT_WEBGL2 === '1';
 const delay = ms => new Promise(resolve => setTimeout(resolve, ms));
 const sha = bytes => createHash('sha256').update(bytes).digest('hex');
 const distance = (a, b) => Math.hypot(a.x - b.x, a.y - b.y, a.z - b.z);
@@ -24,7 +31,6 @@ const living = state => state.enemies.filter(enemy => !enemy.dead);
 const enemyAt = (state, id) => state.enemies.find(enemy => enemy.id === id);
 const inputs = ['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Shift', 'Tab', 'Enter', 'Space', 'Escape', 'F1',
   ...'abcdefghijklmnopqrstuvwxyz', ...'0123456789'];
-const flagNames = ['perfectRoll', 'enemyRoles', 'clawFinisher', 'wingman', 'rockWeapons', 'multiTargetBreath', 'repairCode', 'comeback', 'independentBank'];
 const report = {
   runId, startedAt: new Date().toISOString(), url: url.href, viewport: [1366, 768], forceWebGL2,
   command: process.argv.join(' '), result: 'RUNNING',
@@ -38,6 +44,11 @@ const report = {
   cases: [], fixtures: [], trace: [], screenshots: [], artifacts: [], console: [], consoleErrors: [], pageErrors: [],
   externalRequests: [], requestFailures: [], transfers: [],
 };
+if (feelOff) report.feelComparison = {
+  scope: 'SD-095 four switches off, nine combat upgrades on. Event checkpoints only. Visual parity and frame-locked replay NOT TESTED.',
+  checkedSnapshots: 0, restored: false, v002: 'NOT TESTED',
+};
+let checkingFeel = false;
 let browser, context, page, reportTimer, currentCase = 'startup', reportWrite = Promise.resolve();
 const networkTasks = [];
 const cases = [];
@@ -78,6 +89,10 @@ async function snapshot() {
     if (api.lastSnapshotError) throw new Error(api.lastSnapshotError);
     return api.snapshot ? api.snapshot() : api.latestSnapshot;
   });
+  if (checkingFeel && state?.scene) {
+    assertFeel(state, false);
+    report.feelComparison.checkedSnapshots++;
+  }
   if (state?.scene) report.trace.push({ case: currentCase, wallMs: Date.now(), elapsed: state.elapsed,
     paused: state.paused, dead: state.dead, hull: state.hull, evasion: state.evasion, boostEnergy: state.boostEnergy,
     perfectRolls: state.perfectRolls, slowRemaining: state.slowRemaining, rolls: state.rolls, finishers: state.finishers,
@@ -124,15 +139,18 @@ function assertFlags(state, enabled) {
 async function restart(condition = 'quiet', enabled = true) {
   await releaseInputs();
   await page.locator('#unity-canvas').focus();
+  assert(!feelOff || enabled, 'The all-off fixture is outside the isolated SD-095 run.');
+  const action = feelOff ? 'feel:off' : enabled ? 'upgrades:on' : 'upgrades:off';
+  checkingFeel = feelOff;
   // Same browser operation prevents an exposed combat frame between reset and isolation.
-  await page.evaluate(({ condition, enabled }) => {
+  await page.evaluate(({ condition, action }) => {
     const api = window.__SPACE_DRAGON_DOGFIGHT__;
     api.send('SetReducedMotion', 'false');
-    api.send('QaFixture', enabled ? 'upgrades:on' : 'upgrades:off');
+    api.send('QaFixture', action);
     if (condition) api.send('QaFixture', condition);
     api.send('RequestSnapshot');
-  }, { condition, enabled });
-  report.fixtures.push({ case: currentCase, action: enabled ? 'upgrades:on' : 'upgrades:off', resetsEncounter: true, wallMs: Date.now() });
+  }, { condition, action });
+  report.fixtures.push({ case: currentCase, action, resetsEncounter: true, wallMs: Date.now() });
   if (condition) report.fixtures.push({ case: currentCase, action: condition, afterRestart: true, wallMs: Date.now() });
   const state = await waitState(s => !s.dead && !s.paused && s.hull === 100 && s.kills === 0 && s.rolls === 0 &&
     s.perfectRolls === 0 && s.finishers === 0 && s.wingmanRuns === 0, 'complete combat reset', 30000, true);
@@ -657,6 +675,11 @@ try {
     'ControllerInputState', 'DogfightController'])
     await artifact(`unity/SpaceDragon/Assets/SpaceDragon/Runtime/Dogfight/${name}.cs`);
   await artifact('tools/unity/verify-combat-upgrades.mjs');
+  if (feelOff) {
+    assert.equal(report.buildReceipt.presentationVersion, 'combat-feel-v001');
+    await artifact('tools/phase0/feel.mjs');
+    await artifact('unity/SpaceDragon/Assets/SpaceDragon/Runtime/Dogfight/DogfightFeel.cs');
+  }
   const served = await fetch(new URL('build-receipt.json', url)); assert(served.ok, 'Player server must expose its exact build receipt.');
   report.servedBuildReceipt = JSON.parse(await served.text());
   assert.deepEqual(report.servedBuildReceipt, report.buildReceipt, 'Served and locally measured build receipts must match.');
@@ -704,6 +727,10 @@ try {
     'repairCodeIndex', 'repairCodeExpected', 'comebackLetterIndex', 'comebackRemaining', 'comebackProtection'])
     assert.equal(typeof report.initial[field], 'number', `The fresh build must expose ${field}.`);
   assertFlags(report.initial, true);
+  if (feelOff) {
+    assertFeel(report.initial, true);
+    assert.equal(report.initial.graphics, forceWebGL2 ? 'OpenGLES3' : 'WebGPU', 'Expected backend must be active.');
+  }
   if (forceWebGL2) assert.equal(report.initial.graphics, 'OpenGLES3', 'Explicit WebGL2 run must use its actual backend.');
   report.renderer = { graphics: report.initial.graphics, device: report.initial.device,
     softwareReported: /swiftshader|llvmpipe|software rasterizer/i.test(report.initial.device || '') };
@@ -712,7 +739,12 @@ try {
   await page.locator('#unity-canvas').focus();
   await page.evaluate(() => localStorage.setItem('combat-upgrades-verification-sentinel', 'retain'));
   const storageBefore = await page.evaluate(() => ({ ...localStorage }));
-  const selectedCases = process.env.SPACE_DRAGON_COMBAT_CASE_FILTER
+  // Preserve the sound opt-in from the otherwise excluded all-off boundary in v002.
+  if (feelOff) {
+    await send('SetSoundEnabled', 'true');
+    await waitState(s => s.sound, 'explicit sound opt-in');
+  }
+  const selectedCases = feelOff ? cases.filter(item => item.name !== allOffCase) : process.env.SPACE_DRAGON_COMBAT_CASE_FILTER
     ? cases.filter(item => item.name.includes(process.env.SPACE_DRAGON_COMBAT_CASE_FILTER)) : cases;
   report.caseFilter = process.env.SPACE_DRAGON_COMBAT_CASE_FILTER || null;
   report.expectedCases = selectedCases.map(item => item.name);
@@ -731,10 +763,29 @@ try {
     scope: 'Isolated verification context only; no learner records or unrelated origins inspected.' };
   assert.deepEqual(storageAfter, storageBefore, 'Encounter upgrades preserve localStorage.');
   report.final = await snapshot();
+  if (feelOff && referencePath) {
+    const bytes = await readFile(referencePath);
+    report.feelComparison.referenceSha256 = sha(bytes);
+    report.feelComparison.v002 = 'COMPARISON FAILED';
+    report.feelComparison.v002 = compareV002(report, JSON.parse(bytes));
+  }
 } catch (error) { report.fatal = String(error.stack || error); console.error(error); }
 finally {
   clearInterval(reportTimer);
   try { await releaseInputs(); } catch { /* Preserve the original runtime failure. */ }
+  if (checkingFeel) {
+    checkingFeel = false;
+    currentCase = 'restore';
+    try {
+      await fixture('feel:on');
+      const restored = await snapshot();
+      assertFeel(restored, true);
+      report.feelComparison.restored = true;
+    } catch (error) {
+      report.feelComparison.restoreError = String(error);
+      report.fatal ||= String(error.stack || error);
+    }
+  }
   await Promise.allSettled(networkTasks);
   report.finishedAt = new Date().toISOString();
   report.result = !report.fatal && report.cases.length === report.expectedCases?.length && report.cases.every(entry => entry.result === 'PASS') &&

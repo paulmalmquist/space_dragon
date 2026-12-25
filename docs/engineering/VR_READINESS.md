@@ -56,9 +56,13 @@ All modes share one campaign, one save, one learner profile and the same rules. 
 | Chase-camera lag and smoothing | Third-person follow | Not used in the cockpit; any third-person VR view uses a stable, rigidly attached comfort camera |
 | Hits and camera shake | View shake | Cockpit or HUD flash and controller haptics; the head never shakes |
 | Crash tumble and destruction view (asteroids crash) | Tumbling chase view | Fade to black or a fixed external viewpoint; never tumble the head |
+| Two-level home and Space Blocks (SD-106) | Tabletop cutaway, floor swap, fixed paired action cameras and an installation projection | Use a stable tabletop origin and convert plan feet to metres. Let the player request a floor swap. Keep the ramp and scan movement on the characters. |
+| Wet road review (SD-107) | Chase framing anticipates turns and reversing. Dashboard retains the seat eye. | Disable camera lead, auto framing and roll at the driver eye. Verify subtitles, glare and mirror sightlines at seat scale. |
+| Home review and launch night (SD-105) | Pause tour uses fixed views. A monitor push and yard cut precede a skippable return to the player. | Keep head tracking independent of the screen camera. Show the feed and fixed views on a virtual screen, and stage the pod in world space. Preserve player position and the save. No XR implementation or device test yet. |
 | Launch and cutscenes (SD-038) | Camera handoff | Fade, staging around the seated player, or virtual screen (R7) |
 | On-foot running, jumping, falling, alley-oops (SD-011) | Third-person movement | Later: teleport or dash, smooth locomotion with vignette, snap turn |
 | Luke's tether or web swinging (PROPOSED power in [planet draft](../story/PLANET_MISSIONS_AND_SOS_COMPOSITION.md)) | Browser traversal reference and Unity traversal slice (SD-087/088) | Highest risk; needs dedicated design before the VR adventure. Listing it here does not make the power canon |
+| [Town Drive round trip](../reports/2026-12-18-unity-immersion.md) (SD-111) | Desktop head bob, suspension, shelf aim, guided return and reboarding | M removes bob and cabin lean and steadies FOV. Preserve independent tracked head pose in XR. Replace guided turns and boarding camera moves with accessible transitions. Check both eyes through the new pane. No XR test yet. |
 | Town Drive minivan (SD-046) | Chase or cabin view | Seated cabin eye exists; hold the view still on reset and fade between views |
 
 ## Platform path (PROPOSED)
@@ -83,6 +87,8 @@ Start only when all of these hold:
 **Exit evidence:** a named headset and PC; sustained frame-time measurements; an adult comfort session with stop criteria; letter legibility; flat-mode regression checks. The full VR adventure follows only after on-foot gameplay exists in Unity and has its own locomotion design.
 
 ## Review checklist
+
+**SD-108 · Town Drive departure.** The native prototype uses a guided desktop path, an animated duck into the seat, a cabin camera and positional cues. Keep the tracked head independent of that desktop choreography in any future headset port. Test stationary boarding, seated recenter, horizon stability and hand reach before enabling it in XR. No headset or XR build was tested. [Evidence](../reports/2026-12-18-drive-from-home.md).
 
 Use this for Unity changes that touch camera, input, UI, shaders, cinematics or view motion. Passing it means the code was reviewed against the standard. It is not VR verification.
 
