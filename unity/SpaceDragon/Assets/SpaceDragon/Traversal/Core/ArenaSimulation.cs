@@ -247,7 +247,13 @@ namespace SpaceDragon.Traversal
             // Landing. Small robots are pinned or finished; a big one is a springboard.
             bool finishing = state.pounceQuiet || robot.hold > 0 || robot.mode == RobotMode.Recover;
             state.events |= ArenaEvent.Impact | ArenaEvent.Bounce;
-            if (profile.large)
+            if (layout.teamRing && state.trial == TrialId.Ring && robot.stunned && robot.hold > 0)
+            {
+                // Dad held the target and Luke reached it before the stun wore off.
+                state.experimentTeam = true;
+                Resolve(state, robot, false);
+            }
+            else if (profile.large)
             {
                 if (finishing) { robot.sparks -= 1; if (robot.sparks <= 0) Resolve(state, robot, state.pounceQuiet); }
             }
@@ -394,6 +400,23 @@ namespace SpaceDragon.Traversal
             {
                 robot.unseen += dt;
                 if (robot.unseen > rules.awareGrace) robot.awareness = Math.Max(0, robot.awareness - rules.awareDecay * (targetable ? 1 : 4) * dt);
+            }
+            // Fast footfalls turn the light once per visit. It must have a clear line
+            // through the crates. Slowing down, hiding or already being caught disarms it.
+            if (layout.watchOpenGround && targetable && robot.kind == RobotKind.Sentry &&
+                state.trial == TrialId.Stealth && state.catches == 0 && !state.vaultTaken &&
+                (robot.mode == RobotMode.Patrol || robot.mode == RobotMode.Curious) &&
+                state.experimentRun >= .35 &&
+                layout.hides.Length > 0 && state.hideId == layout.hides[0].id)
+            {
+                double dx = hero.x - robot.x, dz = hero.z - robot.z;
+                if (dx*dx + dz*dz < profile.sight*profile.sight &&
+                    SightLine(world, robot.x, robot.y + profile.eye, robot.z, hero.x, hero.y + rules.heroCentre, hero.z))
+                {
+                    robot.yaw = Math.Atan2(dx, dz);
+                    robot.awareness = Math.Min(1, robot.awareness + 3 * dt);
+                    robot.unseen = 0;
+                }
             }
             if (robot.kind == RobotKind.Drone) robot.y = Math.Min(profile.hover, robot.y + (robot.mode == RobotMode.Strike ? 0 : 2.5 * dt));
 
@@ -759,6 +782,7 @@ namespace SpaceDragon.Traversal
                 robot.awareness = 1; robot.lastSeenX = hero.x; robot.lastSeenZ = hero.z;
             }
             double dx = toX - hero.x, dy = toY - hero.y, dz = toZ - hero.z;
+            if (layout.teamRing && state.trial == TrialId.Ring) state.experimentTeam = true;
             state.diveIds = ids;
             state.oop = OopPhase.Dive; state.oopTime = 0;
             state.oopDuration = Clamp(Math.Sqrt(dx * dx + dy * dy + dz * dz) / rules.diveSpeed, rules.diveShort, rules.diveLong);
@@ -882,7 +906,7 @@ namespace SpaceDragon.Traversal
                 // A finished or never-started ring begins again at wave one; an unfinished wave carries on.
                 if (state.wave < 1 || state.wave > layout.waves)
                 {
-                    state.wave = 1; state.ringHits = 0; state.ringBonks = 0;
+                    state.wave = 1; state.experimentTeam = false; state.ringHits = 0; state.ringBonks = 0;
                     for (int index = 0; index < state.robots.Length; index++) if (layout.robots[index].trial == TrialId.Ring) state.robots[index] = FreshRobot(layout, layout.robots[index]);
                 }
                 state.waveTimer = layout.rules.waveDelay;
@@ -952,8 +976,14 @@ namespace SpaceDragon.Traversal
                     {
                         state.progress.ringBest = Math.Max(state.progress.ringBest, state.wave);
                         state.wave += 1;
-                        if (state.wave > layout.waves) { state.events |= ArenaEvent.Trial; Award(state, TrialId.Ring, state.ringBonks > 0 ? 1 : state.ringHits > 0 ? 2 : 3); }
-                        else state.waveTimer = rules.waveDelay;
+                        if (state.wave > layout.waves)
+                        {
+                            state.events |= ArenaEvent.Trial;
+                            int stars = state.ringBonks > 0 ? 1 : state.ringHits > 0 ? 2 : 3;
+                            if (layout.teamRing && !state.experimentTeam) stars = Math.Min(stars, 2);
+                            Award(state, TrialId.Ring, stars);
+                        }
+                        else state.waveTimer = layout.teamRing && state.experimentTeam ? rules.waveDelay * .25 : rules.waveDelay;
                     }
                 }
             }
@@ -1032,6 +1062,11 @@ namespace SpaceDragon.Traversal
             }
         }
 
+        // The floodlight can retain the exact hero snapshot for many steps.
+        // Its original notifications only belong to the tick that created it.
+        internal static HeroEvent StepHeroEvents(ArenaState previous, ArenaState current) =>
+            ReferenceEquals(previous.hero, current.hero) ? HeroEvent.None : current.hero.events;
+
         /// <summary>Advance one fixed step. The input state is never mutated.</summary>
         public static ArenaState Step(ArenaLayout layout, ArenaState previous, ArenaInput input, double dt = TraversalTuning.Step)
         {
@@ -1100,6 +1135,34 @@ namespace SpaceDragon.Traversal
                 }
             }
 
+            if (layout.answerPresses)
+            {
+                // Read fresh button edges even during a hold, dive or recovery. A
+                // simultaneous unrelated event must never swallow another button.
+                var e = state.events;
+                var h = StepHeroEvents(previous, state);
+                bool dive = previous.oop == OopPhase.Hang && (e & ArenaEvent.Dive) != 0;
+                if (actionPressed && !dive && (pouncePressed || (e & (ArenaEvent.Snare | ArenaEvent.Pounce)) == 0))
+                    state.experimentAnswers |= ArenaAnswer.ActionSpark;
+                if (pouncePressed && !dive && (e & ArenaEvent.Pounce) == 0) state.experimentAnswers |= ArenaAnswer.PounceSpark;
+                if (sidekickPressed && !dive && (e & (ArenaEvent.Toss | ArenaEvent.Stun)) == 0) state.experimentAnswers |= ArenaAnswer.DadWave;
+                if (input.jump && !previous.experimentJump && (h & (HeroEvent.Jump | HeroEvent.Hop)) == 0) state.experimentAnswers |= ArenaAnswer.JumpSpark;
+                if (input.power && !previous.experimentPower && (h & (HeroEvent.Attach | HeroEvent.Climb)) == 0) state.experimentAnswers |= ArenaAnswer.PowerSpark;
+                state.experimentJump = input.jump;
+                state.experimentPower = input.power;
+            }
+
+            if (layout.watchOpenGround && state.trial == TrialId.Stealth)
+            {
+                // Ignore impulses, landings and single-frame accelerations. Only sustained
+                // running in the open draws the light. A pause always clears the charge.
+                var h = state.hero;
+                double fast = .9 * TraversalTuning.Default.runSpeed;
+                if (h.mode == HeroMode.Ground && state.held <= 0 && state.bonk <= 0 &&
+                    h.vx * h.vx + h.vz * h.vz > fast * fast)
+                    state.experimentRun = Math.Min(1, previous.experimentRun + dt);
+            }
+
             // Robots notice and bother Luke only inside their own trial: stepping out of a zone is always safe.
             bool targetable = state.bonk <= 0 && state.held <= 0;
             // While Luke floats at the top of an alley-oop the robots below move in slow motion with him.
@@ -1132,6 +1195,7 @@ namespace SpaceDragon.Traversal
                 pounceFromX = source.pounceFromX, pounceFromY = source.pounceFromY, pounceFromZ = source.pounceFromZ, pounceQuiet = source.pounceQuiet,
                 snareId = source.snareId, targetId = source.targetId, targetQuiet = source.targetQuiet, trial = source.trial, away = source.away,
                 lap = source.lap, lapTime = source.lapTime, lapRest = source.lapRest, wave = source.wave, waveTimer = source.waveTimer,
+                experimentJump = source.experimentJump, experimentPower = source.experimentPower, experimentTeam = source.experimentTeam,
                 ringHits = source.ringHits, ringBonks = source.ringBonks, seen = source.seen, catches = source.catches, vaultTaken = source.vaultTaken,
                 hideId = source.hideId, progress = source.progress, events = source.events,
                 sidekick = source.sidekick, sidekickHeld = source.sidekickHeld, oop = source.oop, oopTime = source.oopTime, oopDuration = source.oopDuration,

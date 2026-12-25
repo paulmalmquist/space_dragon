@@ -27,6 +27,15 @@ namespace SpaceDragon.Traversal
         Toss = 65536, Hang = 131072, Dive = 262144, Stun = 524288, Zip = 1048576,
     }
 
+    // Optional presentation answers are outside the recorded gameplay event vocabulary.
+    [Flags]
+    public enum ArenaAnswer
+    {
+        None = 0,
+        ActionSpark = 1, PounceSpark = 2, DadWave = 4,
+        JumpSpark = 8, PowerSpark = 16,
+    }
+
     [Serializable] public sealed class ArenaZone { public TrialId id; public double minX, maxX, minZ, maxZ; }
     [Serializable] public sealed class Waypoint { public double x, z, wait; }
     [Serializable]
@@ -84,6 +93,8 @@ namespace SpaceDragon.Traversal
     [Serializable]
     public sealed class ArenaLayout
     {
+        // Optional lab comparisons. Leave all three off for the original recorded runs.
+        public bool answerPresses, teamRing, watchOpenGround;
         public TraversalWorld world;
         public RobotSpec[] robots;
         public ArenaPickup[] pickups;
@@ -200,6 +211,8 @@ namespace SpaceDragon.Traversal
         public double waveTimer;
         /// <summary>Hits and bonks taken since this run at the ring began.</summary>
         public int ringHits, ringBonks;
+        public double experimentRun;
+        public bool experimentTeam, experimentJump, experimentPower;
         /// <summary>Whether anything in the stealth yard noticed Luke on this attempt.</summary>
         public bool seen;
         /// <summary>Times the floodlight has caught Luke on this attempt; each one buys a longer dark spell.</summary>
@@ -215,6 +228,7 @@ namespace SpaceDragon.Traversal
         public string[] diveIds = new string[0];
         public ArenaProgress progress = new ArenaProgress();
         public ArenaEvent events;
+        public ArenaAnswer experimentAnswers;
 
         public RobotState FindRobot(string robotId)
         {
