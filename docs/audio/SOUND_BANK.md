@@ -2,7 +2,11 @@
 
 **Production plan — October 30, 2026**
 
-## Current deliverable
+## First Contact · December 24, 2026
+
+[SD-153](../../tools/sound-design/README.md) adds an offline alternative for the eleven existing Unity First Contact events. The original bank below and licensed Dogfight material remain separate.
+
+## Original starter deliverable
 
 - 16 newly synthesized, original, mono WAV cues in `assets/game/audio/starter/`, with manifest, source generator and local audition page.
 - These are **sound-design candidates**, not professional recordings and not production-approved.

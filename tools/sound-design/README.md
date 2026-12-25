@@ -1,0 +1,37 @@
+# Sound design · First Contact
+
+**01 · The pod answers** · [SD-153](../../ideas/INBOX.md#sound-design-workstream) · [Test record](../../docs/reports/2026-12-24-sound-design/README.md)
+
+The signal has three notes, G, E and A. They break up in the receiver. A low thump, the rattle of a shell and a handful of falling grit put the pod in the yard. When the latch releases, the same notes ring through clearly. The scanner, wooden blocks and installation each have a different attack. A missed scan stays silent.
+
+## Next sound pass
+
+On the next sound-design request, or a general build nudge when playable work is waiting on Unity, fetch the current `audio/sound-design` and integration heads. Take the first open item below. Keep each pass reproducible and leave the next action here. Preserve the earlier mix and compare at matched loudness. A short WAV and a tested finding are enough for Paul. No asset-approval request or unattended schedule.
+
+| Order | Moment | Action and evidence |
+| --- | --- | --- |
+| 01 · ready to audition | First Contact | Eleven original replacements match the current generated clip lengths. Listen to the same 22.5-second edit twice. The second pass starts at 23.5 seconds. |
+| 02 · next | Home to the van | Trace the existing Town Drive departure events. Make walking outdoors, sitting down and shutting the door distinguishable with eyes closed. Compare open and closed cabin filtering using original sound. Keep navigation cues clear. |
+| 03 | Arena with Dad | Give a successful assist, a tether landing and a parry distinct rhythms. Compare the cues in action and folded into mono. Preserve visual equivalents and soft recovery. |
+| 04 | Oscar in flight | Check the existing roar, beam and warnings against cruise and boost. Preserve protected layers. Keep licensed recordings on the local machine and out of standalone exports. Wait for the Dogfight milestone before changing it. |
+| 05 | Musical identities | Carry a single recognizable phrase from wood to an electronic voice as powers develop. Match levels across the three stages. Follow the [music plan](../../docs/audio/MUSIC_PLAN.md) and keep proposals separate from canon. |
+
+## Reproduce the comparison
+
+From the repository root use Python 3.12 with NumPy 2.3.5 and SciPy 1.17.0, .NET SDK 8 and FFmpeg 7.1 with loudnorm. The tools write only to a fresh output and a temporary .NET project. The following commands do not install packages.
+
+```sh
+python3 -m unittest discover -s tools/sound-design -p 'test_sound.py' -v
+python3 tools/sound-design/audition.py --out artifacts/sound/first-contact-01
+```
+
+- [baseline.py](baseline.py) checks the reviewed C# source digest and reveal timing before compiling the existing pure PCM renderer in isolation. If the source changes, review its enum, timing and gain rules before accepting a new digest.
+- [bank.py](bank.py) generates all eleven mono clips from resonant modes, oscillators and filtered noise. There are no recordings, third-party samples, private inputs or voices.
+- [audition.py](audition.py) applies the same event edit, master, pitch changes and room-to-yard blend to both banks. It approximates movement, panning and resampling. It measures both WAV halves with FFmpeg, applies one constant gain per side and exports the comparison, four aligned stems, a MIDI pitch guide and a clip manifest.
+- [test_sound.py](test_sound.py) checks reproducibility, event coverage, loop boundaries, fades, invalid inputs, stem reconstruction, the MIDI container, level matching and mono compatibility. The midrange check uses a 270–4600 Hz filter. It cannot establish how a physical phone sounds.
+
+## Player test after the existing play gate
+
+The Windows build and first family play have priority. Keep this material outside the Unity tree until the project permits a test. For a reversible trial, select the replacement bank at [ContactSound.Sync](../../unity/SpaceDragon/Assets/SpaceDragon/Runtime/ContactSound.cs) after opt-in. Default to the current renderer. Verify every manifest entry and sample count before switching. On any missing or invalid clip use the complete original bank.
+
+Preserve the 0.48 master, one voice per cue, four-second proximity cooldown, footstep pitch and pan, block retrigger, pause and disposal. Trigger from gameplay events, never the audition clock. Compare normal, muted, skipped, interrupted and reloaded journeys with identical progress. Check real speakers and headphones, confirm that voices stop on pause, and measure allocation and first-use hitching. Keep any recordings private. Do not change rewards, saves, input, story or game timing to accommodate a sound.

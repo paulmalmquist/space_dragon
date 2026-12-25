@@ -4,6 +4,14 @@ Write below in whatever order it occurs to you. Plain text is enough. You can al
 
 ## New thoughts
 
+### Sound design workstream
+
+December 24, 2026 · SD-153 · Owner
+
+> Get a work stream going for sound design
+
+CONFIRMED request · in-progress. [Queue and source](../tools/sound-design/README.md) and [first comparison](../docs/reports/2026-12-24-sound-design/README.md). The team handles routine choices. Existing banks remain in place. Next, make the transition to the closed van audible.
+
 ### October 31, 2026 — design for VR now, build it later (SD-096)
 
 Source: owner, repo-attached Space Dragon chat. The message is written in an advisor's voice and was sent by the owner for action. Its "visual references" line and source-marker characters referred to images that did not arrive with the message; no images were received. Original wording, with those markers removed:
