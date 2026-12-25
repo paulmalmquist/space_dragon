@@ -16,6 +16,10 @@ A fresh session picks the work up from this page. Read it first, then the newest
 
 > The other thing is making the motion smooth and lifelike. We have railway up for certain operations here which you should be aware of.
 
+> I'm watching the dogfight demo and the barrel roll isn't very smooth, sounds are all pretty lo fi 8 bit. Needs to be smoothed without my involvement
+
+And his "Yeah" to this chase camera for the Dogfight, proposed in the channel the same evening: behind the ship and a little above it, with the ship in the lower third; the camera trails a little on turns and catches up; it banks only part of the way with the ship, so the horizon stays mostly steady in a barrel roll; the field of view widens and the camera falls back on boost; a light shake only on hits and near misses. A cockpit view on a toggle comes later.
+
 What that changes:
 
 - **Quality comes before Paul plays.** The rule "don't polish what nobody has played" in the [Astra prompts](astra/README.md) no longer blocks quality work on existing scenes. It still blocks new story or levels on top of a scene.
@@ -83,6 +87,8 @@ GTA V pictures stay out of this repository, because it's public and they're not 
 
 | # | Job | Where | State |
 | --- | --- | --- | --- |
+| 0 | **Dogfight feel and sound** (Paul, December 25): smooth barrel roll, the chase camera he said yes to, and realistic sound in place of the 8-bit beeps | Cloud for code and tests, Lenovo to rebuild and listen | Code merged December 25; waiting for a Lenovo rebuild |
+| 0b | Dogfight sound from recordings: swap the synthesized flight bed and whoosh for real jet, wind and engine recordings from the Sonniss library already on the Lenovo, where they sound better | Lenovo, prompt 11 | Written December 25 |
 | 1 | Render settings above, as a "photoreal" look tier in the scene generators, switched off | Lenovo, prompt 11 | Written December 25 |
 | 2 | Connect the eight finished models through the slot list, and switch on the ones that win in the real game | Lenovo, prompt 11 | Written December 25 |
 | 3 | Fix what Monday's autopilot saw: the P that stays lit while driving, the road edge at the garden center turn, the small dark dragon in orbit, the color jump where the launch video cuts in | Lenovo, prompt 11 | Written December 25 |
@@ -103,7 +109,7 @@ Every new file gets a line here and a `license.json` beside it. No license, no e
 
 | Date | Thing | Source | License |
 | --- | --- | --- | --- |
-| | | | |
+| December 25 | Dogfight flight bed, roll whoosh, cockpit chimes and weapon thump | Made in code by `DogfightSynth.cs` (filtered noise and sine partials), no outside files | Original to this project |
 
 ## Railway
 
@@ -129,6 +135,8 @@ Nothing is waiting on him for quality work, except starting the Lenovo runs:
 Newest at the bottom. One entry per cycle.
 
 **December 25, cycle 1.** Read the repo and set this loop up. Found that no scene uses ambient occlusion, every scene grades in low dynamic range, the house has soft 1024 shadows and old light probes, and none of the eight finished models is in the game, because the slot list is connected to nothing. Wrote [prompt 11](astra/11-photoreal-on-the-lenovo.md) for the Lenovo to fix all three, and the motion targets. Read the Railway project: it's the family's website only. This machine can't reach Blender's or Poly Haven's download sites, so models are made through the asset workshop on GitHub from now on. No game change, so nothing new to play.
+
+**December 25, Dogfight.** Paul watched the Dogfight that Astra built on the Lenovo today and found the barrel roll rough and the sound 8-bit. Causes found in the code: a perfect roll dropped the game to 40% speed in one frame and jumped back 0.35 s later; the camera never leaned with the ship; and outside boost there was no engine or air sound at all, so the beeps made in code were most of what you heard. Changed, each behind its own switch in `DogfightTuning` and on by default: the slowdown eases in and out; the camera follows part of the bank, sways a little through a roll and trails a little more on turns; a flight bed plays the whole time, a whoosh follows every roll, soft chimes replace the beeps, and enemy arrivals use recordings. Checked outside Unity: 289 Dogfight rule tests (8 new) and the compile check pass. NOT TESTED: how any of it looks or sounds, until the Lenovo rebuilds the Dogfight.
 
 ## Tracking updates
 
