@@ -117,4 +117,4 @@ try {
 if ($changedShared.Count) { throw 'Shared Unity settings/package changes require review before this operation can be accepted.' }
 Write-Output "Town Drive $Action passed. Log: $logPath"
 if ($Action -in @('BuildWeb','BuildWindows')) { Write-Output "Development semantic review hooks: $([bool]$ReviewBuild)" }
-if ($Action -eq 'TestScene') { Write-Output "Fourteen scene acceptance tests passed: $testPath" }
+if ($Action -eq 'TestScene') { Write-Output "$expected scene acceptance tests passed: $testPath" }
