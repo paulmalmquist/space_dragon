@@ -15,6 +15,28 @@ const digest = data => createHash('sha256').update(data).digest('hex');
 const check = (ok, why) => { if (!ok) throw Error(why); };
 const json = path => JSON.parse(readFileSync(path, 'utf8').replace(/^\uFEFF/, ''));
 
+// Raw observations are separate from the route and identity checks.
+const marker = /^\d+\.\d+ \[(?:P0|Phase0\w+)\] (PASS|FAIL) (.*)/;
+
+export function driverOutcomes(run, id) {
+  const checks = [];
+  for (const event of run.events) {
+    const m = marker.exec(event);
+    if (!m) continue;
+    if (id === 'LaunchLab' && m[2].startsWith('orbit.')) continue;
+    if (id === 'OrbitLab' && !m[2].startsWith('orbit.')) continue;
+    checks.push({name:m[2].split(' t=')[0],passed:m[1]==='PASS'});
+  }
+  if (id === 'Dogfight') {
+    const counters = run.events.filter(e => e.includes('[P0] DOGFIGHT t='));
+    for (const key of ['lasers','hits','rolls','breath','damage','repaired','camera','kills']) {
+      const peak = Math.max(0,...counters.map(e => Number(e.match(new RegExp(' '+key+'=(\\d+)'))?.[1] ?? 0)));
+      checks.push({ name:key+' observed in native encounter',passed:peak>0 });
+    }
+  }
+  return checks;
+}
+
 export function summarize(frames) {
   check(frames.length >= 2 && frames.every(n => Number.isFinite(n) && n > 0), 'Invalid frame intervals');
   const sorted = [...frames].sort((a, b) => a - b);

@@ -4,8 +4,10 @@ import { createHash } from 'node:crypto';
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
+import { outcomes, requirePassed } from '../tools/phase0/player.mjs';
 import { exe } from '../tools/phase0/measure.mjs';
-import { plan, watchDogfightFilm } from '../tools/phase0/next.mjs';
+import { review } from '../tools/phase0/review.mjs';
+import { plan, watchDogfightFilm, watchFilm } from '../tools/phase0/next.mjs';
 
 const revision = 'a'.repeat(40);
 const first = 'FirstContact';
@@ -25,9 +27,9 @@ function fixture(t) {
   const scenes = Object.keys(exe).map(id=>({id,build:'NOT TESTED',target}));
   const row = id=>scenes.find(s=>s.id===id);
   const report = {schema:1,editor,revision,runId:'test',scenes,preflight:'PASS'};
-  function build(id=first) {
+  function build(id=first,buildGuid='abc') {
     const base = join(repo,'unity/SpaceDragon/Builds');
-    const info = {target,unityVersion:editor,result:'Succeeded',output:'Builds/'+exe[id],buildGuid:'abc',bytes:100};
+    const info = {target,unityVersion:editor,result:'Succeeded',output:'Builds/'+exe[id],buildGuid,bytes:100};
     const receipt = 'BuildReceipts/test/'+id+'.json';
     const total = id==='TownDrive' ? 101 : 1;
     Object.assign(row(id),{receipt,buildId:put(receipt,info),build:'BUILT',passed:total,total});
@@ -36,11 +38,11 @@ function fixture(t) {
     put(join(dirname(exe[id]),'UnityPlayer.dll'),'test',base);
     put(join(dirname(exe[id]),id==='TownDrive'?'town-drive-build-receipt.json':'build-receipt.json'),info,base);
   }
-  function run(id,mode,events,log='') {
+  function run(id,mode,events,log='',options={}) {
     const folder = 'Logs/test/'+(id==='OrbitLab'?'LaunchLab':id)+'-'+mode+'-12345/';
     const path = folder+'run.json';
     put(path,{complete:true,recording:false,fixedStep:false,guid:'abc',
-      events:['0.00000 [P0] READY',...events.map(e=>'1.00000 '+e),'2.00000 [P0] DONE']});
+      events:stamp(events),...options});
     put(folder+'player.log',log);
     const proof = {scene:id,buildId:row(id).buildId,guid:'abc',revision,source:'Unity',fixedStep:false,
       recording:false,frames:[12,18],checks:[{name:'route',passed:true}],logs:[path]};
@@ -54,7 +56,18 @@ const map='[Phase0Contact] PASS restored Map pod=1 installed=0 notes=0';
 const cubby='[Phase0Contact] PASS restored Cubby pod=1 installed=0 notes=0';
 const done='[Phase0Contact] PASS restored Complete pod=1 installed=1 notes=1';
 const finish='[Phase0Contact] PASS journey';
-const journey=[map,cubby,done,finish];
+const segment=name=>'[P0] SEGMENT '+name;
+const tour='lounge dining kitchen hall garage workshop porch front street workstation threshold lanai pool lakeside lawn'
+  .split(' ').map(id=>'[Phase0Contact] VIEW '+id);
+const transition=segment('transition');
+const approach=['transition','launch','patio','scan','computer'].map(segment);
+const mission=[transition,segment('classroom'),segment('blocks'),cubby,
+  ...['cubby','transition','Ramp','Scan','Slip','Catch','Piece','Carry','transition','house','upstairs','install'].map(segment),
+  done,segment('pause'),...tour,segment('resumed')];
+const journey=[...approach,map,...mission,finish];
+const reload=[...approach,map,transition,map,...mission,transition,done,finish];
+const stamp=events=>['[P0] READY',...events,'[P0] DONE'].map((e,i)=>i.toFixed(5)+' '+e);
+
 test('cold start plans seven players for eight scenes without writing a report',t=>{
   const {repo}=fixture(t);
   assert.deepEqual(plan(repo,revision).build,[first,'TownDrive','LukePlayground','LukeArena','RelayRun','Dogfight','LaunchLab']);
@@ -80,7 +93,7 @@ test('resume uses timing then both save reloads, preserves an existing take',t=>
   assert.deepEqual(next().play,[[first,'reload']]);
   run(first,'reload',journey);
   assert.match(next().blocked.join(),/both checkpoint/);
-  run(first,'reload',[map,map,cubby,done,done,finish]);
+  run(first,'reload',reload);
   assert.deepEqual(next().film,[[first,'film']]);
   put('Videos/01-First-Contact.mp4','existing');
   assert.deepEqual(next().film,[]);
@@ -164,9 +177,16 @@ test('a repeated reward or reversed save sequence cannot qualify a reload',t=>{
   const {next,build,run}=fixture(t);
   build();
   run(first,'time',journey);
-  for (const invalid of [[map,done,cubby,map,done,finish],
-      [map,map,cubby,done,done.replace('notes=1','notes=2'),done,finish],
-      [map,map,cubby,done,done]]) {
+  for (const invalid of [
+    reload.map((e,i)=>i===reload.indexOf(map)?done:e),
+    reload.map((e,i)=>i===reload.lastIndexOf(done)?done.replace('notes=1','notes=2'):e),
+    reload.slice(0,-1),
+    reload.filter((e,i)=>i!==reload.indexOf(map)+1),
+    reload.filter((e,i)=>i!==reload.lastIndexOf(done)-1),
+    reload.filter(e=>e!==tour[6]),reload.filter(e=>!tour.includes(e)),
+    reload.map(e=>e===tour[3]?tour[4]:e),
+    reload.filter(e=>e!==segment('upstairs'))
+  ]) {
     run(first,'reload',invalid);
     assert.match(next().blocked.join(),/checkpoint/);
     assert.deepEqual(next().film,[]);
@@ -240,4 +260,83 @@ test('the portable helper checks a fresh Dogfight film independently of timing o
   assert.doesNotThrow(inspect);
   take('extra',[action,end]);
   assert.throws(inspect,/one new/);
+});
+
+test('the direct launcher checks the full Contact route before accepting or encoding it',()=>{
+  const accept=(mode,events,id='abc')=>{
+    const run={complete:true,recording:mode==='film',fixedStep:mode==='film',guid:id,events:stamp(events)};
+    requirePassed([outcomes(run,first,mode,'abc')],[],'synthetic');
+  };
+  for (const mode of ['time','film','reload']) {
+    const good=mode==='reload'?reload:journey;
+    assert.doesNotThrow(()=>accept(mode,good));
+    for (const bad of [[map],good.filter(e=>e!==tour[7]),good.slice(0,-1),
+      [...good,'[Phase0Contact] FAIL journey'],mode==='reload'?journey:reload])
+      assert.throws(()=>accept(mode,bad),/driver failure/);
+    if (mode!=='time') assert.throws(()=>accept(mode,good,'other'),/driver failure/);
+  }
+});
+
+test('one clock can share a frame, but must advance through both reloads and the tour',t=>{
+  const {build,next,run}=fixture(t);
+  build();
+  run(first,'time',journey);
+  const raw=stamp(reload);
+  const same=(i,start=i-1)=>raw.map((e,j)=>j>=start && j<=i?e.replace(/^\S+/,raw[start].split(' ')[0]):e);
+  for(const events of [same(reload.lastIndexOf(map)+1),same(reload.lastIndexOf(done)+1),
+    same(reload.indexOf(tour[4])+1),same(raw.length-1,0),raw.map((e,i)=>i===13?'0.50000 '+e.split(' ').slice(1).join(' '):e)]) {
+    run(first,'reload',reload,'',{events});
+    assert.match(next().blocked.join(),/clock|interval/);
+    assert.deepEqual(next().film,[]);
+  }
+  for (const i of [1,reload.indexOf(cubby)+2,raw.length-1]) {
+    run(first,'reload',reload,'',{events:same(i)});
+    assert.deepEqual(next().film,[[first,'film']]);
+  }
+});
+
+test('match reload and new recording against the timed player even without a receipt GUID',t=>{
+  const {repo,build,next,run,put}=fixture(t);
+  build(first,null);
+  run(first,'time',journey);
+  run(first,'reload',reload,'',{guid:'other'});
+  assert.match(next().blocked.join(),/different players/);
+  run(first,'reload',reload,'',{guid:'A-BC'});
+  assert.deepEqual(next().film,[[first,'film']]);
+  const take=(name,events,guid='abc')=>{
+    const folder='Logs/test/FirstContact-film-'+name+'/';
+    put(folder+'player.log','');
+    put(folder+'run.json',{complete:true,recording:true,fixedStep:true,guid,events:stamp(events)});
+  };
+  take('older',journey);
+  const inspect=watchFilm(repo,first);
+  assert.throws(inspect,/one new/);
+  take('new',journey,'other');
+  assert.throws(inspect,/different players/);
+  take('new',journey.filter(e=>e!==tour[2]));
+  assert.throws(inspect,/tour order/);
+  take('new',journey);
+  assert.doesNotThrow(inspect);
+  take('another',journey);
+  assert.throws(inspect,/one new/);
+});
+
+test('the offline report rechecks the reload logs before displaying a cached pass',t=>{
+  const {repo,build,next,run,row}=fixture(t);
+  const root=join(repo,'artifacts/phase-0-review');
+  const replay=events=>{
+    run(first,'reload',events);
+    row(first).checks=[{name:'Reload · journey',passed:true}];
+    next();
+    return review(root,revision).scenes[0].verification[0].passed;
+  };
+  build(first,null);
+  run(first,'time',journey);
+  assert.equal(replay(reload),true);
+  assert.equal(replay(reload.filter(e=>e!==tour[0])),false);
+  assert.equal(replay([map,map,cubby,done,done,finish]),false);
+  assert.equal(replay(reload),true);
+  row(first).logs=['Logs/test/FirstContact-reload-missing/run.json'];
+  next();
+  assert.equal(review(root,revision).scenes[0].verification[0].passed,false);
 });

@@ -3,14 +3,17 @@
 import assert from 'node:assert/strict';
 import { execFileSync, spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
-import { existsSync, mkdirSync, readFileSync, readdirSync, rmdirSync, statSync } from 'node:fs';
+import { existsSync, lstatSync, mkdirSync, readFileSync, readdirSync, rmdirSync, statSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
-const local = name => import(pathToFileURL(resolve('tools/phase0',name+'.mjs')));
-const { exe, summarize } = await local('measure');
+const folder = !import.meta.main && existsSync(join(import.meta.dirname,'measure.mjs'))
+  ? import.meta.dirname : resolve('tools/phase0');
+const local = name => import(pathToFileURL(join(folder,name+'.mjs')));
+const { exe, summarize, driverOutcomes } = await local('measure');
 const { mediaFiles } = await local('media');
-const { outcomes } = await local('player');
+// The integration checkout still exports its event reader from player.mjs.
+const outcomes = driverOutcomes ?? (await local('player')).outcomes;
 const ids = Object.keys(exe);
 const players = ids.filter(id => id !== 'OrbitLab');
 const editor = '6000.6.7f1';
@@ -67,27 +70,68 @@ const milestones = {
     /^\[P0\] PASS orbit\.singleHandoff\.fallback$/, /^\[P0\] PASS orbit\.continuity\.fallback$/],
 };
 
-function validateRoute(events, id, mode) {
+function routeEvents(events) {
+  let previous = -1;
+  const times = [];
   const messages = events.map(e=>{
-    const prefix = /^\d+\.\d+ /.exec(e);
+    const prefix = /^(\d+\.\d+) /.exec(e);
     assert(prefix,'missing route timestamp');
+    const time = Number(prefix[1]);
+    assert(Number.isFinite(time) && time>=previous,'invalid route clock');
+    times.push(time);
+    previous = time;
     return e.slice(prefix[0].length);
   });
   const ready = messages.indexOf('[P0] READY'), done = messages.indexOf('[P0] DONE');
   assert(ready >= 0 && ready < done && ready === messages.lastIndexOf('[P0] READY') &&
     done === messages.lastIndexOf('[P0] DONE'),'check route start and finish');
-  const route = messages.slice(ready+1,done);
-  if (id === 'FirstContact') {
-    const map = 'restored Map pod=1 installed=0 notes=0';
-    const cubby = 'restored Cubby pod=1 installed=0 notes=0';
-    const end = 'restored Complete pod=1 installed=1 notes=1';
-    const prefix = '[Phase0Contact] PASS ';
-    const saved = route.filter(e=>e.startsWith(prefix+'restored ') || e===prefix+'journey')
-      .map(e=>e.slice(prefix.length));
-    assert.deepEqual(saved,mode==='reload' ? [map,map,cubby,end,end,'journey'] : [map,cubby,end,'journey'],
-      mode==='reload' ? 'check both checkpoint reloads and their order' : 'check journey save sequence');
-    return;
+  return {route:messages.slice(ready+1,done),times:times.slice(ready+1,done)};
+}
+
+// FirstContactExperience.Journey.cs calls CheckSave both before and after
+// loading the scene. The probe survives both loads and keeps one clock.
+const tour = ['lounge','dining','kitchen','hall','garage','workshop','porch','front',
+  'street','workstation','threshold','lanai','pool','lakeside','lawn'];
+export function verifyContact(run, mode, timingGuid) {
+  const film = mode==='film', reload = mode==='reload';
+  assert(film || reload || mode==='time','unknown First Contact run');
+  assert(run.complete===true && run.recording===film && run.fixedStep===film &&
+    typeof run.guid==='string' && guid(run.guid).trim(),'incomplete First Contact player run');
+  if (mode!=='time') assert(typeof timingGuid==='string' && guid(run.guid)===guid(timingGuid),
+    'First Contact timing and rehearsal used different players');
+  const {route,times} = routeEvents(run.events);
+  assert(run.events.length===route.length+2,'unexpected events outside the First Contact run');
+  const map = '[Phase0Contact] PASS restored Map pod=1 installed=0 notes=0';
+  const cubby = '[Phase0Contact] PASS restored Cubby pod=1 installed=0 notes=0';
+  const end = '[Phase0Contact] PASS restored Complete pod=1 installed=1 notes=1';
+  const segment = name => '[P0] SEGMENT '+name;
+  const transition = segment('transition');
+  const views = tour.map(name=>'[Phase0Contact] VIEW '+name);
+  const expected = [
+    ...['transition','launch','patio','scan','computer'].map(segment), map,
+    ...(reload ? [transition,map] : []),
+    transition,segment('classroom'),segment('blocks'),cubby,segment('cubby'),transition,
+    ...['Ramp','Scan','Slip','Catch','Piece','Carry'].map(segment),transition,
+    segment('house'),segment('upstairs'),segment('install'),end,
+    segment('pause'),...views,segment('resumed'),
+    ...(reload ? [transition,end] : []),'[Phase0Contact] PASS journey'
+  ];
+  assert(route.length===expected.length && expected.every((message,i)=>route[i]===message),
+    reload ? 'check both checkpoint reloads, route and tour order' : 'check journey save sequence and tour order');
+  // READY and the first segment can coincide. Different views and scene
+  // loads have explicit waits in the driver and cannot share one instant.
+  for (const view of views) {
+    const at = route.indexOf(view);
+    assert(times[at+1]>times[at],'missing house tour interval');
   }
+  if (reload) for (const marker of [map,end]) {
+    const at = route.lastIndexOf(marker);
+    assert(times[at]>times[at-1],'missing checkpoint reload interval');
+  }
+}
+
+function validateRoute(events, id) {
+  const {route} = routeEvents(events);
   let step = 0;
   for (const mark of milestones[id]) {
     while (step < route.length && !mark.test(route[step])) step++;
@@ -98,11 +142,19 @@ function validateRoute(events, id, mode) {
 
 // Check the actual run, including engine errors. A timing digest by itself
 // only shows that intervals were collected, even on a failed encounter.
-function driver(root, logs, id, mode, info) {
+function driver(root, logs, id, mode, info, timingGuid) {
   const name = id === 'OrbitLab' ? 'LaunchLab' : id;
   const pattern = new RegExp('^Logs/[A-Za-z0-9_-]+/'+name+'-'+mode+'-[A-Za-z0-9_-]+/run[.]json$');
   const path = logs?.findLast(p=>pattern.test(p));
   assert(path,'missing '+mode+' logs');
+  // In an archived review, never follow a linked log out of the evidence folder.
+  let dir = root;
+  for (const part of path.split('/').slice(0,-1)) {
+    dir = join(dir,part);
+    assert(lstatSync(dir).isDirectory(),'invalid player log folder');
+  }
+  for (const file of ['run.json','player.log'])
+    assert(lstatSync(join(dir,file)).isFile(),'invalid player log file');
   const run = read(join(root,path));
   const film = mode === 'film';
   assert(run.complete === true && run.recording === film && run.fixedStep === film && run.guid &&
@@ -111,28 +163,33 @@ function driver(root, logs, id, mode, info) {
   assert(!/^(?:.*?Exception:|Shader error in)/m.test(log),'inspect the player error');
   const checks = outcomes(run,id);
   assert(checks.length && checks.every(c=>c.passed),'inspect failed or missing route checks');
-  validateRoute(run.events,id,mode);
+  if (id==='FirstContact') verifyContact(run,mode,timingGuid);
+  else validateRoute(run.events,id);
   return run.guid;
 }
 
-// The portable helper can run against an older player launcher that accepts
-// incomplete Dogfight recordings. Only consider evidence from this invocation.
-export function watchDogfightFilm(repo) {
+// An older launcher can report success on incomplete recordings. Only
+// consider evidence from this invocation. Never replace an existing take.
+export const watchDogfightFilm = repo => watchFilm(repo,'Dogfight');
+export function watchFilm(repo,id) {
+  assert(id==='Dogfight' || id==='FirstContact','unsupported film check');
   const root = join(repo,'artifacts/phase-0-review');
   const report = read(join(root,'BuildReceipts/windows.json'));
   assert(typeof report.runId === 'string' && /^[A-Za-z0-9_-]+$/.test(report.runId),'invalid recording run');
-  const info = validateBuild(root,join(repo,'unity/SpaceDragon/Builds'),
-    report.scenes.find(s=>s.id==='Dogfight'),'Dogfight');
-  const timing = read(join(root,'Performance/Dogfight.json'));
+  const row = report.scenes.find(s=>s.id===id);
+  const info = validateBuild(root,join(repo,'unity/SpaceDragon/Builds'),row,id);
+  const timingGuid = id==='FirstContact' ? contactTiming(root,row,info,report.revision)
+    : read(join(root,'Performance/Dogfight.json')).guid;
+  const pattern = new RegExp('^'+id+'-film-[A-Za-z0-9_-]+$');
   const dir = 'Logs/'+report.runId;
   const takes = () => !existsSync(join(root,dir)) ? [] : readdirSync(join(root,dir),{withFileTypes:true})
-    .filter(d=>d.isDirectory() && /^Dogfight-film-[A-Za-z0-9_-]+$/.test(d.name)).map(d=>d.name);
+    .filter(d=>d.isDirectory() && pattern.test(d.name)).map(d=>d.name);
   const before = new Set(takes());
   return () => {
     const fresh = takes().filter(name=>!before.has(name));
-    assert.equal(fresh.length,1,'expected one new Dogfight recording log');
-    const recorded = driver(root,[dir+'/'+fresh[0]+'/run.json'],'Dogfight','film',info);
-    assert.equal(guid(recorded),guid(timing.guid),'different timing and recording players');
+    assert.equal(fresh.length,1,'expected one new '+id+' recording log');
+    const recorded = driver(root,[dir+'/'+fresh[0]+'/run.json'],id,'film',info,timingGuid);
+    assert.equal(guid(recorded),guid(timingGuid),'different timing and recording players');
   };
 }
 
@@ -149,7 +206,19 @@ function timed(root, row, info, revision) {
   summarize(m.frames);
   assert(m.checks?.length && m.checks.every(c=>c.passed === true),'check the timed route');
   assert.equal(driver(root,m.logs,row.id,'time',info),m.guid,'wrong timing GUID');
-  return true;
+  return m.guid;
+}
+
+export function contactTiming(root,row,info,revision) {
+  assert(row.id==='FirstContact','expected First Contact');
+  const identity = timed(root,row,info,revision);
+  assert(identity,'run First Contact timing first');
+  return identity;
+}
+
+export function contactReload(root,row,info,timingGuid) {
+  assert(row.id==='FirstContact' && row.checks?.length && row.checks.every(c=>c.passed===true),'failed reload');
+  return driver(root,row.logs,row.id,'reload',info,timingGuid);
 }
 
 export function plan(repo, revision) {
@@ -194,8 +263,7 @@ export function plan(repo, revision) {
       measured.push(...scenes);
       if (id==='FirstContact') {
         if (!current.checks?.length) { play.push([id,'reload']); continue; }
-        assert(current.checks.every(c=>c.passed === true),'failed reload');
-        driver(root,current.logs,id,'reload',info);
+        contactReload(root,current,info,done[0]);
       }
       const takes = scenes.map(s=>existsSync(join(root,video(s))));
       if (takes.every(Boolean)) continue; // Never infer review or replace a take.
@@ -265,13 +333,14 @@ function windows(revision) {
       const next = [...state.play,...state.film].find(job=>!attempted.has(job.join('/')));
       if (!next) break;
       attempted.add(next.join('/'));
-      const inspect = next[0]==='Dogfight' && next[1]==='film' ? watchDogfightFilm(process.cwd()) : null;
+      const inspect = next[1]==='film' && ['FirstContact','Dogfight'].includes(next[0])
+        ? watchFilm(process.cwd(),next[0]) : null;
       if (!run(process.execPath,'tools/phase0/player.mjs',...next)) ok = false;
       else if (inspect) {
         try { inspect(); }
         catch (error) {
           ok = false;
-          console.error('Check the new Dogfight recording before using it:',error.message);
+          console.error('Check the new '+next[0]+' recording before using it:',error.message);
         }
       }
     }

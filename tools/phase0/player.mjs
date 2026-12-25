@@ -6,7 +6,8 @@ import { promisify } from 'node:util';
 import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, statSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
-import { exe, summarize } from './measure.mjs';
+import { exe, summarize, driverOutcomes } from './measure.mjs';
+import { verifyContact, contactTiming } from './next.mjs';
 import { mediaFiles } from './media.mjs';
 import assert from 'node:assert/strict';
 
@@ -22,22 +23,16 @@ const drivers = {
   LukePlayground:['-phase0Luke'], LukeArena:['-phase0Luke'], RelayRun:['-phase0Luke'],
   Dogfight:['-phase0Route','dogfight'], LaunchLab:['-phase0Route','launch']
 };
-const marker = /^\d+\.\d+ \[(?:P0|Phase0\w+)\] (PASS|FAIL) (.*)/;
-
-export function outcomes(run, id) {
-  const checks = [];
-  for (const event of run.events) {
-    const m = marker.exec(event);
-    if (!m) continue;
-    if (id === 'LaunchLab' && m[2].startsWith('orbit.')) continue;
-    if (id === 'OrbitLab' && !m[2].startsWith('orbit.')) continue;
-    checks.push({name:m[2].split(' t=')[0],passed:m[1]==='PASS'});
-  }
-  if (id === 'Dogfight') {
-    const counters = run.events.filter(e => e.includes('[P0] DOGFIGHT t='));
-    for (const key of ['lasers','hits','rolls','breath','damage','repaired','camera','kills']) {
-      const peak = Math.max(0,...counters.map(e => Number(e.match(new RegExp(' '+key+'=(\\d+)'))?.[1] ?? 0)));
-      checks.push({ name:key+' observed in native encounter',passed:peak>0 });
+// Preserve diagnostic events even if the route is incomplete.
+export function outcomes(run, id, mode = 'time', timingGuid) {
+  const checks = driverOutcomes(run,id);
+  if (id === 'FirstContact') {
+    const name = 'First Contact route and player identity';
+    try {
+      verifyContact(run,mode,timingGuid);
+      checks.push({name,passed:true});
+    } catch (error) {
+      checks.push({name,passed:false,detail:error.message});
     }
   }
   return checks;
@@ -143,6 +138,9 @@ async function play(id, mode) {
     for (const scene of id==='LaunchLab'?[id,'OrbitLab']:[id])
       assert(!existsSync(join(root,mediaFiles[ids.indexOf(scene)+1])),'Archive previous recording before a new take');
   }
+  const info = load(receipt);
+  const timingGuid = id==='FirstContact' && mode!=='time'
+    ? contactTiming(root,build,info,revision) : undefined;
   const takes = join(root,'Logs',report.runId);
   mkdirSync(takes,{recursive:true});
   const folder = mkdtempSync(join(takes,id+'-'+mode+'-'));
@@ -159,7 +157,6 @@ async function play(id, mode) {
   assert.equal(status,0,'Player failed. Check '+folder);
   const run = load(join(folder,'run.json'));
   assert(run.complete && run.guid && run.recording===(mode==='film'));
-  const info = load(receipt);
   if (info.buildGuid) assert.equal(info.buildGuid.replaceAll('-','').toLowerCase(),run.guid.replaceAll('-','').toLowerCase());
   const csv = readFileSync(join(folder,'intervals.csv'),'utf8');
   const logs = ['player.log','run.json','intervals.csv'].map(name=>join(folder,name).slice(root.length+1).replaceAll('\\','/'));
@@ -167,7 +164,7 @@ async function play(id, mode) {
   const errors = readFileSync(join(folder,'player.log'),'utf8').match(/^(?:.*?Exception:|Shader error in).*$/gm) ?? [];
   const routes = [];
   for (const scene of id==='LaunchLab'?[id,'OrbitLab']:[id]) {
-    const checks = outcomes(run,scene);
+    const checks = outcomes(run,scene,mode,timingGuid);
     const row = report.scenes.find(s=>s.id===scene);
     assert.equal(row.buildId,build.buildId);
     const issues = errors.map(e=>e.split(':')[0]);

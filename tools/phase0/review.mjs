@@ -5,6 +5,7 @@ import { closeSync, existsSync, lstatSync, mkdirSync, openSync, readFileSync, re
 import { join, resolve } from 'node:path';
 import { parseArgs } from 'node:util';
 import { mediaFiles, readMedia } from './media.mjs';
+import { contactTiming, contactReload } from './next.mjs';
 import { exe, readTiming, summarize } from './measure.mjs';
 
 const repo = resolve(import.meta.dirname, '../..');
@@ -177,11 +178,26 @@ export function review(root, revision, unityTree) {
       }
       catch { warnings.push(name + ' · Recheck the ' + section + ' timing files.'); return null; }
     }
+    let verification = checks(row?.checks);
+    if (id==='FirstContact' && (verification.some(c=>c.name.startsWith('Reload · ')) ||
+        strings(row?.logs).some(s=>s.includes('/FirstContact-reload-')))) {
+      // The older launcher may have recorded passing rows for a partial replay.
+      // Re-read the same raw events as the portable planner before showing a pass.
+      try {
+        if (!native.buildId || !player?.play) throw Error();
+        const info = read(join(root,row.receipt));
+        contactReload(root,row,info,contactTiming(root,row,info,revision));
+      } catch {
+        warnings.push('First Contact · Check the timing and both reload logs for this build.');
+        verification = [{name:'First Contact reload evidence',passed:false,
+          detail:'Missing, failed or mismatched timing or reload. Keep the original logs.'}];
+      }
+    }
     let views = [];
     try { if (id==='Dogfight' ? web?.buildId : native.buildId) views = stills(root,id); }
     catch { warnings.push(name + ' · Local reference images could not be read.'); }
     return {id,name,category,course,task,question,note,core:managed.cases[id],native,web,views,
-      segments:player?.segments ?? [],checks:player?.checks ?? [],verification:checks(row?.checks),
+      segments:player?.segments ?? [],checks:player?.checks ?? [],verification,
       issues:[...strings(row?.issues),...(player?.issues ?? [])],
       logs:localFiles(root,[...strings(row?.logs),...(player?.logs ?? []),native.buildId && row?.receipt,
         web?.buildId && row?.web?.receipt,player && 'Performance/'+id+'.json',

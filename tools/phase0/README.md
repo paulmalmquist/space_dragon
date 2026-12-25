@@ -66,6 +66,8 @@ node tools/phase0/player.mjs FirstContact reload
 
 Use `node tools/phase0/player.mjs LukeArena time` for a single rerun. First Contact's separate `reload` run tests early skip, replay and two scene reloads with a temporary save key. Check for one pod reward, one installation and one restored note. LaunchLab enters OrbitLab additively and writes both results. Run `LaunchLab` once per mode. Town Drive's real-time trip uses an isolated save and the normal frame loop. Read the gameplay checks after each command. The helper branch's player script rejects a missing Dogfight action after saving the diagnostic results. Older integration launchers may still exit successfully.
 
+For First Contact, time the full route first. The [portable helper](../../docs/reports/2026-12-25-contact-rehearsal/README.md) matches the player identity across timing, reload and a fresh film. It checks the ordered tour of 15 views and requires separate loads at Map and Complete during reload. A partial run can leave a successful exit code or a video on older integration builds. Preserve the original logs and take. Resolve the failed check before using that recording.
+
 ### What the timings measure
 
 The `time` pass requests a 1280 × 720 window. Record the actual resolution, quality and renderer from the player. The instrumented Unity player measures wall-clock intervals between updates with frame capture and fixed-step playback disabled. It excludes pauses and separates transitions, boarding and reboarding. The launch scenes share process metrics and transition evidence. OrbitLab has no independent cold start.

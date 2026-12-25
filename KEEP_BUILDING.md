@@ -4,6 +4,8 @@
 
 **Next playable goal** · Get the journey from home, Luke’s Arena with Dad and Dogfight running on the Lenovo. One nudge is enough. The agent handles the setup, retries, recordings and technical checks.
 
+**December 25 · First Contact rehearsal** · [Reload and house tour checks](docs/reports/2026-12-25-contact-rehearsal/README.md) now catch incomplete runs. Start on Windows with the portable helper and the integration player. Check both loads, all 15 views and a single installation and SOS note. Keep logs private.
+
 **December 25 · Space Blocks** · [FirstContact-5](docs/reports/2026-12-25-space-blocks/README.md) covers a mismatch that animated the wrong block. Check pointer and directional retries, reduced motion and Archive in a player containing this change. The first integration run still starts at the desk.
 
 **December 25 · Practice HUD** · [Narrow windows and mouse look](docs/reports/2026-12-25-practice-hud/README.md) cover the two shared layouts on this branch. Verify text and button input in the three traversal players when available. Keep the integration run separate.
