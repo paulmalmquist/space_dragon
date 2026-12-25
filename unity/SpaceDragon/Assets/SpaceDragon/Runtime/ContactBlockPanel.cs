@@ -58,8 +58,10 @@ namespace SpaceDragon.FirstContact
             bounce = Mathf.Max(0, bounce - seconds);
             flash = Mathf.Max(0, flash - seconds);
         }
-        public void Return(int shape) { returned = shape; bounce = .48f; }
-        public void Sparkle(int shape) { fitted = shape; flash = .64f; }
+        private const float ReturnSeconds = .48f;
+        public void CancelReturn() { bounce = 0; }
+        public void Return(int shape) { returned = shape; bounce = ReturnSeconds; }
+        public void Sparkle(int shape) { CancelReturn(); fitted = shape; flash = .64f; }
 
         public int Draw(ContactShapeBoard board, bool lessMotion)
         {
@@ -103,7 +105,12 @@ namespace SpaceDragon.FirstContact
                     bool dim = shape == 4 || (board.HintLevel >= 2 && !hint && !placed);
                     float size = gap * .65f;
                     if (hint && !lessMotion && board.HintLevel >= 3) left += Mathf.Sin(age * 9) * 3;
-                    if (!lessMotion && !outline && shape == returned && bounce > 0) y += gap * bounce * bounce * 3.4f;
+                    if (!lessMotion && !outline && shape == returned && bounce > 0)
+                    {
+                        // Ease home inside the tile so the matching row stays visible.
+                        float t = bounce / ReturnSeconds;
+                        y += gap * .12f * t * t * (3 - 2 * t);
+                    }
                     if (!lessMotion && placed && shape == fitted && flash > 0) size += gap * .18f * Mathf.Sin(flash * 4.9f);
                     Ink(new Rect(left + (gap - size) * .5f, y + (gap - size) * .5f, size, size),
                         icons[shape + (outline && !placed ? 5 : 0)], placed ? Finish : dim ? Color.gray : held || hint ? Gold : outline ? Color.white : Azure);

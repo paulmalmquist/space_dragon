@@ -4,7 +4,8 @@ export const routes = {
     'Start at the desk, interrupt launch night, then take the full sequence. Reach the patio and pod from both starts without clipping or an arrow.',
     'Scan once and return inside. Reload the map, then complete Space Blocks. Quit and reload again. Expect one discovery, one installation and one note.',
     'Walk the house tour and both floors in both directions. Check furniture clearance, camera and the light change at the patio. Record the missing five-suit checkpoint separately.',
-    'Hold W and S through resume. Release just S and check that the player stays still. Repeat with A and D when Space Blocks opens, then oppose a key with the stick. Only a fresh press after release should move or select.'
+    'Hold W and S through resume. Release just S and check that the player stays still. Repeat with A and D when Space Blocks opens, then oppose a key with the stick. Only a fresh press after release should move or select.',
+    'In Space Blocks, choose the circle and try the triangle outline. Only the circle should float back. Correct it immediately and check the hint clears. Repeat with keys, Less motion and Archive. Replay must leave the installation and note counts unchanged.'
   ]],
   TownDrive: ['Town Drive','Front door · van · aisle 55','TownDrive/Generated/TownDrive.unity',[
     'Run all 17 views from the hall. Board, wake the dash, steer and brake. The wheel clears the sightline, mirrors move correctly and road noise changes inside.',

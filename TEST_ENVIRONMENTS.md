@@ -20,6 +20,7 @@ Player target under `unity/SpaceDragon/Builds/` · `Windows/SpaceDragon.exe`
 - [ ] Scan once and return inside. Reload the map, then complete Space Blocks. Quit and reload again. Expect one discovery, one installation and one note.
 - [ ] Walk the house tour and both floors in both directions. Check furniture clearance, camera and the light change at the patio. Record the missing five-suit checkpoint separately.
 - [ ] Hold W and S through resume. Release just S and check that the player stays still. Repeat with A and D when Space Blocks opens, then oppose a key with the stick. Only a fresh press after release should move or select.
+- [ ] In Space Blocks, choose the circle and try the triangle outline. Only the circle should float back. Correct it immediately and check the hint clears. Repeat with keys, Less motion and Archive. Replay must leave the installation and note counts unchanged.
 
 ### 2 · Town Drive
 

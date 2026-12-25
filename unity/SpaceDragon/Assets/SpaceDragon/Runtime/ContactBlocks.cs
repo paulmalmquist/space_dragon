@@ -163,11 +163,21 @@ namespace SpaceDragon.FirstContact
 
         public FitResult Confirm() => HintLevel == 4 ? Place(HintShape, HintShape) : Choose(Focus, ChoosingSlot);
 
-        public FitResult Choose(int shape, bool outline)
+        public FitResult Choose(int shape, bool outline) => Choose(shape, outline, out _);
+
+        /// <summary>Return the block that actually moved, even when the clicked outline differs.</summary>
+        public FitResult Choose(int shape, bool outline, out int movedBlock)
         {
+            movedBlock = -1;
             if (session.Paused || session.BlocksPutAway || session.Phase != ContactPhase.Play || session.Stage != BlocksStage.Sort ||
                 !session.AvailableShape(shape)) return FitResult.Ignored;
-            if (outline) return ChoosingSlot ? Place(Selected, shape) : FitResult.Ignored;
+            if (outline)
+            {
+                if (!ChoosingSlot) return FitResult.Ignored;
+                // Place changes the selection on both a match and a retry.
+                movedBlock = Selected;
+                return Place(movedBlock, shape);
+            }
             Selected = shape;
             cursor = 0;
             if (!session.AvailableShape(Focus)) Move(1);

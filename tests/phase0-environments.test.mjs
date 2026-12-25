@@ -47,6 +47,11 @@ test('reopen every practice route that shares an edited save path',()=>{
 test('send shared practice HUD changes to all three movement scenes',()=>{
   assert.deepEqual(impact([root+'Traversal/Core/PracticeHudLayout.cs']),['LukePlayground','LukeArena','RelayRun']);
 });
+test('keep Space Blocks feedback on the First Contact route',()=>{
+  for (const path of ['Runtime/ContactBlocks.cs','Runtime/ContactBlockPanel.cs',
+    'Runtime/FirstContactExperience.Blocks.cs','Tests/EditMode/ContactBlocksTests.cs'])
+    assert.deepEqual(impact([root+path]),['FirstContact']);
+});
 test('route model, script, audio and shader changes to the right retest',()=>{
   assert.deepEqual(impact([root+'Dogfight/Imported/dragon-oscar-v001.glb'] ),['Dogfight']);
   assert.equal(route(root+'TownDrive/Imported/Meshes/minivan-detailed.glb').label,'Van & cockpit');

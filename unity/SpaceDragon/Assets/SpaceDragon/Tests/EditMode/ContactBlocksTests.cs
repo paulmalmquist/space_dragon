@@ -113,6 +113,43 @@ namespace SpaceDragon.FirstContact.Tests
             Assert.That(permutations, Is.EqualTo(24));
         }
 
+        [TestCase(false)]
+        [TestCase(true)]
+        public void PointerFeedbackStaysWithTheHeldBlockAcrossEveryOutline(bool archive)
+        {
+            for (int held = 0; held < 4; held++)
+            for (int column = 0; column < 4; column++)
+            {
+                var p = AtBin();
+                var board = new ContactShapeBoard(p, archive);
+                int target = ContactShapeBoard.Outline(column);
+                Assert.AreEqual(FitResult.Ignored, board.Choose(target, true, out int moved));
+                Assert.AreEqual(-1, moved);
+                Assert.AreEqual(FitResult.Ignored, board.Choose(held, false, out moved));
+                Assert.AreEqual(-1, moved);
+                Assert.AreEqual(FitResult.Ignored, board.Choose(4, true, out moved));
+                Assert.AreEqual(-1, moved);
+                Assert.AreEqual(held, board.Selected);
+
+                bool match = held == target;
+                Assert.AreEqual(match ? FitResult.Fitted : FitResult.Retry, board.Choose(target, true, out moved));
+                Assert.AreEqual(held, moved);
+                if (!match)
+                {
+                    Assert.AreEqual(0, board.Mask);
+                    Assert.AreEqual(held, board.HintShape);
+                    Assert.AreEqual(1, board.HintLevel);
+                    board.Choose(held, false);
+                    Assert.AreEqual(FitResult.Fitted, board.Choose(held, true, out moved));
+                    Assert.AreEqual(held, moved);
+                }
+                Assert.AreEqual(1 << held, board.Mask);
+                Assert.AreEqual(archive ? 0 : 1 << held, p.FittedShapes);
+                Assert.AreEqual(archive || match ? 0 : 1 << held, p.HelpedShapes);
+                Assert.AreEqual(BlocksStage.Sort, p.Stage);
+            }
+        }
+
         [Test]
         public void HelpIsGentleAndAssistanceSurvivesCancelAndReload()
         {

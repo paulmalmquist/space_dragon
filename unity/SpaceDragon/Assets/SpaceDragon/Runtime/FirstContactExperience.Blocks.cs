@@ -199,7 +199,11 @@ namespace SpaceDragon.FirstContact
         {
             blockPanel.Tick(seconds);
             bool pointed = Mathf.Abs(input.movement.x) > .48f;
-            if (pointed && !selecting) board.Move(input.movement.x > 0 ? 1 : -1);
+            if (pointed && !selecting)
+            {
+                blockPanel.CancelReturn();
+                board.Move(input.movement.x > 0 ? 1 : -1);
+            }
             selecting = pointed;
             if (input.recenter) AskForHelp();
             else if (input.interact) ConfirmBlock();
@@ -218,7 +222,11 @@ namespace SpaceDragon.FirstContact
 
         private void FinishChoice(FitResult result, int shape)
         {
-            if (result == FitResult.Ignored) return;
+            if (result == FitResult.Ignored)
+            {
+                if (board.ChoosingSlot) blockPanel.CancelReturn();
+                return;
+            }
             if (result == FitResult.Retry) blockPanel.Return(shape);
             else
             {
@@ -299,7 +307,11 @@ namespace SpaceDragon.FirstContact
                     case ContactBlockPanel.Confirm: ConfirmBlock(); break;
                     case ContactBlockPanel.Close: CloseBoard(); break;
                     default:
-                        if (choice >= 0) FinishChoice(board.Choose(choice % 4, choice >= 4), choice % 4);
+                        if (choice >= 0)
+                        {
+                            var result = board.Choose(choice % 4, choice >= 4, out int block);
+                            FinishChoice(result, block);
+                        }
                         break;
                 }
                 return;
