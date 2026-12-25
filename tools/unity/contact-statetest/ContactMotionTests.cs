@@ -97,6 +97,55 @@ namespace SpaceDragon.FirstContact.Tests
             }
         }
 
+        [Test]
+        public void WalkAndSessionControlsStayClearOfTheOpeningAndMissionPanels()
+        {
+            foreach (int width in new[] { 320, 390, 429, 430, 439, 440, 640, 800, 1280 })
+            foreach (int height in new[] { 180, 192, 205, 215, 240, 259, 292, 360, 480, 720 })
+            foreach (bool metrics in new[] { false, true })
+            foreach (int panel in new[] { 110, 137, 292, 348 })
+            {
+                int content = panel + (metrics ? 52 : 0);
+                var layout = new ContactPanelLayout(width, height, content, panel == 137 ? 16 : 18);
+                Assert.That(layout.Top, Is.GreaterThanOrEqualTo(52f));
+                Assert.That(layout.Top + layout.Height, Is.LessThanOrEqualTo(height - 4f));
+                Assert.That(layout.Scroll, Is.EqualTo(layout.Height < content));
+                if (panel > 137) continue; // Pause offers the walk inside the menu.
+                Assert.That(layout.WalkWidth, Is.GreaterThanOrEqualTo(81f));
+                Assert.That(layout.WalkTop + 31, Is.LessThanOrEqualTo(layout.Top - 4));
+                if (layout.WalkTop < 52)
+                    Assert.That(16 + layout.WalkWidth, Is.LessThanOrEqualTo(width - 215 - 8f));
+                if (panel == 137)
+                {
+                    // The mission action spans y=80..109, even with measurements enabled.
+                    Assert.That(layout.Height, Is.GreaterThanOrEqualTo(109f));
+                    Assert.That(content - layout.Height, Is.LessThanOrEqualTo(80f));
+                }
+            }
+        }
+
+        [Test]
+        public void HelpAndPutAwayStayBelowThePuzzleAndOnScreen()
+        {
+            foreach (int width in new[] { 320, 390, 480, 640, 1280 })
+            foreach (int height in new[] { 180, 216, 240, 258, 259, 260, 320, 360, 720 })
+            {
+                var layout = new ContactBoardLayout(width, height);
+                Assert.That(layout.Compact, Is.EqualTo(height < 259));
+                Assert.That(layout.Top, Is.GreaterThanOrEqualTo(52f));
+                Assert.That(layout.Top + layout.Height, Is.LessThanOrEqualTo((float)height));
+                Assert.That(layout.Gap - 6, Is.GreaterThanOrEqualTo(26f));
+                Assert.That(layout.Gap * 5, Is.LessThanOrEqualTo(layout.Width - 24 + .001f));
+                Assert.That(layout.Grid + 2 * layout.Gap - 3, Is.LessThanOrEqualTo(layout.Controls));
+                Assert.That(layout.Controls + 34, Is.LessThanOrEqualTo(layout.Top + layout.Height));
+                if (!layout.Compact)
+                {
+                    Assert.That(layout.Grid, Is.EqualTo(layout.Top + 56));
+                    Assert.That(layout.Controls, Is.EqualTo(layout.Top + layout.Height - 77));
+                }
+            }
+        }
+
         [Test] public void MixedInputsKeepTheirExistingSignsAndSpeeds()
         {
             ContactMotion frame = default;

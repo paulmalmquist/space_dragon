@@ -4,7 +4,9 @@
 
 **Next playable goal** · Get the journey from home, Luke’s Arena with Dad and Dogfight running on the Lenovo. One nudge is enough. The agent handles the setup, retries, recordings and technical checks.
 
-**December 25 · Pod scanner** · [FirstContact-6](docs/reports/2026-12-25-pod-controls/README.md) keeps held steering out of scan choices and the walk back. The next small-window defect is a house-walk button under the mission panel at 320 × 180. Verify the scanner in a player containing this change. The first integration run still starts at the desk.
+**December 25 · Short windows** · [FirstContact-7](docs/reports/2026-12-25-short-window/README.md) keeps Walk clear of the mission and the puzzle actions on screen at 320 × 180 in layout tests. In a player containing this revision, check the hints, scrolling and clicks through Archive. The first integration run still starts at the desk and includes both reloads.
+
+**December 25 · Pod scanner** · [FirstContact-6](docs/reports/2026-12-25-pod-controls/README.md) keeps held steering out of scan choices and the walk back. A clean checkout passed 71 managed tests and 51 Phase 0 tests. Verify the scanner in a player containing this change. The first integration run still starts at the desk.
 
 **December 25 · Orbit controls** · [LaunchLab-3 and OrbitLab-3](docs/reports/2026-12-25-orbit-controls/README.md) cover a smaller flight panel and a steering fix after a cut or pause. In a player containing this change, check visibility and partial releases during the shared launch and replay. The first integration run still starts at the desk.
 

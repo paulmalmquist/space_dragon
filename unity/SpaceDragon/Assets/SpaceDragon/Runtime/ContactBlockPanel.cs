@@ -7,6 +7,7 @@ namespace SpaceDragon.FirstContact
     internal sealed class ContactBlockPanel : System.IDisposable
     {
         public const int Help = -2, Confirm = -3, Close = -4;
+        public const string ControlGuide = "Left / right to choose     Space or Cross to lift     R for help";
         private readonly Texture2D[] icons = new Texture2D[10];
         private static readonly Color Azure = new Color(.4f, .88f, 1);
         private static readonly Color Gold = new Color(1, .76f, .29f);
@@ -65,10 +66,9 @@ namespace SpaceDragon.FirstContact
 
         public int Draw(ContactShapeBoard board, bool lessMotion)
         {
-            float w = Mathf.Min(566, Screen.width - 24);
-            float gap = Mathf.Min((w - 24) / 5, Mathf.Max(32, (Screen.height - 196) * .5f));
-            float h = gap * 2 + 143;
-            float x = (Screen.width - w) / 2, top = Mathf.Max(52, (Screen.height - h) / 2);
+            var layout = new ContactBoardLayout(Screen.width, Screen.height);
+            float w = layout.Width, gap = layout.Gap, h = layout.Height;
+            float x = layout.Left, top = layout.Top;
             Color previous = GUI.color;
             void Ink(Rect area, Texture image, Color color)
             {
@@ -79,11 +79,15 @@ namespace SpaceDragon.FirstContact
             int choice = -1;
             Ink(new Rect(x, top, w, h), Texture2D.whiteTexture, new Color(.016f, .04f, .09f, .97f));
             Ink(new Rect(x, top, w, 3), Texture2D.whiteTexture, Azure);
-            GUI.Label(new Rect(x + 14, top + 10, w - 28, 22), board.Practice ? "ARCHIVE    /    Space Blocks" : "LYLA + LUNA    /    Space Blocks");
+            if (!layout.Compact)
+                GUI.Label(new Rect(x + 14, top + 10, w - 28, 22), board.Practice ? "ARCHIVE    /    Space Blocks" : "LYLA + LUNA    /    Space Blocks");
             string prompt = board.HintLevel == 4 ? "One tap and we can lift it together."
                 : bounce > 0 ? "Back it comes. Let’s try another outline."
                 : board.ChoosingSlot ? "Find the outline that fits." : "Pick a block.";
-            GUI.Label(new Rect(x + 14, top + 33, w - 28, 25), prompt);
+            if (layout.Compact)
+                GUI.Label(new Rect(x + 10, top + 4, w - 20, 20), prompt);
+            else
+                GUI.Label(new Rect(x + 14, top + 33, w - 28, 25), prompt);
             for (int row = 0; row < 2; row++)
             {
                 for (int i = 0; i < (row == 0 ? 4 : 5); i++)
@@ -95,7 +99,7 @@ namespace SpaceDragon.FirstContact
                     bool hint = board.HintLevel > 0 && shape == board.HintShape;
                     bool held = !outline && shape == board.Selected;
                     float left = x + (w - gap * 5) * .5f + gap * i;
-                    float y = top + 56 + row * gap;
+                    float y = layout.Grid + row * gap;
                     var tile = new Rect(left + 3, y + 3, gap - 6, gap - 6);
                     Ink(tile, Texture2D.whiteTexture, focused ? Azure : held || hint ? Gold : new Color(.12f, .2f, .29f));
                     Ink(new Rect(left + 6, y + 6, gap - 12, gap - 12), Texture2D.whiteTexture, new Color(.03f, .09f, .16f));
@@ -116,11 +120,12 @@ namespace SpaceDragon.FirstContact
                         icons[shape + (outline && !placed ? 5 : 0)], placed ? Finish : dim ? Color.gray : held || hint ? Gold : outline ? Color.white : Azure);
                 }
             }
-            float controls = top + h - 77;
+            float controls = layout.Controls;
             if (GUI.Button(new Rect(x + 12, controls, w * .6f - 16, 34), board.HintLevel == 4 ? "Lift together" : "R   /   Help me"))
                 choice = board.HintLevel == 4 ? Confirm : Help;
             if (GUI.Button(new Rect(x + w * .6f, controls, w * .4f - 12, 34), "Put away")) choice = Close;
-            GUI.Label(new Rect(x + 14, controls + 39, w - 28, 28), "Left / right to choose     Space or Cross to lift     R for help");
+            if (!layout.Compact)
+                GUI.Label(new Rect(x + 14, controls + 39, w - 28, 28), ControlGuide);
             return choice;
         }
 

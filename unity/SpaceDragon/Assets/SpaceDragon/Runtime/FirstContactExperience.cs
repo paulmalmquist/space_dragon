@@ -746,7 +746,8 @@ namespace SpaceDragon.FirstContact
         }
 
         private GUIStyle titleStyle;
-        private GUIStyle captionStyle;
+        private GUIStyle captionStyle, compactHeading;
+        private Vector2 contactScroll, missionScroll;
         private void OnGUI()
         {
             if (!initialized || benchmarkMode || nativeBenchmarkRun) return;
@@ -755,6 +756,7 @@ namespace SpaceDragon.FirstContact
                 titleStyle = new GUIStyle(GUI.skin.label) { fontSize = 22, fontStyle = FontStyle.Bold, alignment = TextAnchor.MiddleLeft };
                 captionStyle = new GUIStyle(GUI.skin.label) { fontSize = 13, alignment = TextAnchor.MiddleLeft };
                 captionStyle.normal.textColor = new Color(.61f, .92f, 1f);
+                compactHeading = new GUIStyle(titleStyle) { fontSize = 16, padding = new RectOffset(), wordWrap = true };
             }
             if (walk != null) { DrawWalk(); return; }
             float width = Mathf.Min(470, Screen.width - 32);
@@ -771,17 +773,21 @@ namespace SpaceDragon.FirstContact
                 if (GUI.Button(new Rect(39 + size * 2, top + 54, size, 29), "Exit   /   Esc")) CloseTour();
                 return;
             }
+            bool mission = MissionAvailable && !progress.Paused && progress.Phase == ContactPhase.Play;
+            float contentHeight = progress.Paused ? (MissionAvailable ? 348 : 292) : mission ? 137 : 110;
+            contentHeight += showMetrics ? 52 : 0;
+            var layout = new ContactPanelLayout(Screen.width, Screen.height, contentHeight, mission ? 16 : 18);
             if (planData != null && !progress.Paused && board == null &&
                 (progress.Phase == ContactPhase.Reveal || progress.Stage == BlocksStage.Install || progress.BuilderBugsUnlocked))
             {
-                float top = Screen.width < 440 ? 52 : 16;
-                if (GUI.Button(new Rect(16, top, 191, 31),
-                    progress.Phase == ContactPhase.Reveal ? "Walk through home   /   R" : "Walk through home"))
+                string walkLabel = progress.Phase == ContactPhase.Reveal ? "Walk through home   /   R" : "Walk through home";
+                if (layout.WalkWidth < 191) walkLabel = progress.Phase == ContactPhase.Reveal ? "Walk  /  R" : "Walk";
+                if (GUI.Button(new Rect(16, layout.WalkTop, layout.WalkWidth, 31), walkLabel))
                 { BeginWalk(); return; }
             }
-            if (MissionAvailable && !progress.Paused && progress.Phase == ContactPhase.Play)
+            if (mission)
             {
-                DrawMission(width);
+                DrawMission(width, layout, contentHeight);
                 DrawSessionControls();
                 return;
             }
@@ -791,9 +797,7 @@ namespace SpaceDragon.FirstContact
                 DrawSessionControls();
                 return;
             }
-            float height = progress.Paused ? (MissionAvailable ? 348 : 292) : 110;
-            height += showMetrics ? 52 : 0;
-            float y = Mathf.Max(10, Screen.height - height - 18);
+            float height = layout.Height, y = layout.Top;
             Color prior = GUI.color;
             GUI.color = new Color(.015f,.045f,.09f,.87f);
             GUI.DrawTexture(new Rect(16, y, width, height), Texture2D.whiteTexture);
@@ -801,13 +805,17 @@ namespace SpaceDragon.FirstContact
             GUI.DrawTexture(new Rect(16, y, 3, height), Texture2D.whiteTexture);
             GUI.color = prior;
             GUILayout.BeginArea(new Rect(32, y + 6, width - 32, height - 8));
-            GUILayout.Label("S P A C E   D R A G O N     /     FIRST CONTACT", captionStyle);
-            GUILayout.Label(Objective(), titleStyle);
+            bool narrow = Screen.width < 440;
+            bool scroll = layout.Scroll || narrow;
+            if (scroll) contactScroll = GUILayout.BeginScrollView(contactScroll);
+            else contactScroll = Vector2.zero;
+            GUILayout.Label(narrow ? "SPACE DRAGON · FIRST CONTACT" : "S P A C E   D R A G O N     /     FIRST CONTACT", captionStyle);
+            GUILayout.Label(Objective(), narrow ? compactHeading : titleStyle);
             if (progress.Paused)
             {
                 if (GUILayout.Button("Resume   /   Esc")) SetPaused(false);
-                if (planData != null && GUILayout.Button("Walk through home   /   Two levels")) BeginWalk();
-                if (home != null && GUILayout.Button("House tour   /   R or right stick press")) OpenTour();
+                if (planData != null && GUILayout.Button(narrow ? "Walk through home" : "Walk through home   /   Two levels")) BeginWalk();
+                if (home != null && GUILayout.Button(narrow ? "House tour   /   R" : "House tour   /   R or right stick press")) OpenTour();
                 if (MissionAvailable) DrawMissionPause();
                 if (!progress.AtSchool && board == null && GUILayout.Button("Replay arrival")) { SetPaused(false); ReplayReveal(); }
                 reducedMotion = GUILayout.Toggle(reducedMotion, "Less motion");
@@ -818,24 +826,26 @@ namespace SpaceDragon.FirstContact
             else if (progress.Phase == ContactPhase.Reveal) GUILayout.Label("Space or Cross to skip", captionStyle);
             else if (progress.ScanStored && !progress.MapOnline && !turningHome && suppressInputUntilNeutral)
                 GUILayout.Label("Release held controls to walk.", captionStyle);
-            else GUILayout.Label(progress.MapOnline ? "First Contact complete. Space to replay the signal."
+            else GUILayout.Label(progress.MapOnline
+                ? (narrow ? "Space to replay the signal" : "First Contact complete. Space to replay the signal.")
                 : (progress.ScanStored ? NearDesk : NearPod()) ? "Space or Cross to interact"
-                : "WASD or left stick to walk     R to face forward", captionStyle);
+                : (narrow ? "WASD or stick · R to face forward" : "WASD or left stick to walk     R to face forward"), captionStyle);
             if (showMetrics) GUILayout.Label(metricLabel);
+            if (scroll) GUILayout.EndScrollView();
             GUILayout.EndArea();
             DrawSessionControls();
         }
 
         private GUIStyle scanTitle, scanGuide, scanButton;
-        private readonly GUIContent scanText = new GUIContent();
+        private readonly GUIContent fittedText = new GUIContent();
 
-        private void ScanLabel(Rect area, string text, GUIStyle style, int size)
+        private void FitLabel(Rect area, string text, GUIStyle style, int size)
         {
-            scanText.text = text;
+            fittedText.text = text;
             style.fontSize = size;
-            while (style.fontSize > 11 && style.CalcHeight(scanText, area.width) > area.height)
+            while (style.fontSize > 11 && style.CalcHeight(fittedText, area.width) > area.height)
                 style.fontSize--;
-            GUI.Label(area, scanText, style);
+            GUI.Label(area, fittedText, style);
         }
 
         private void DrawScanner()
@@ -852,7 +862,7 @@ namespace SpaceDragon.FirstContact
             GUI.color = new Color(.015f, .045f, .09f, .96f);
             GUI.DrawTexture(new Rect(ContactScanLayout.Left, layout.Top, layout.Width, layout.Height), Texture2D.whiteTexture);
             GUI.color = prior;
-            ScanLabel(new Rect(left, layout.Top + 3, width, layout.TitleHeight), Objective(), scanTitle, 20);
+            FitLabel(new Rect(left, layout.Top + 3, width, layout.TitleHeight), Objective(), scanTitle, 20);
 
             scanButton.fontSize = layout.ChoiceWidth < 100 ? 12 : 14;
             for (int i = 0; i < 3; i++)
@@ -872,9 +882,9 @@ namespace SpaceDragon.FirstContact
             }
             string guide = suppressInputUntilNeutral ? "Release held controls to aim." :
                 "Left / right to aim     Space or Cross to scan";
-            ScanLabel(new Rect(left, layout.GuideTop, width, layout.GuideHeight), guide, scanGuide, 13);
+            FitLabel(new Rect(left, layout.GuideTop, width, layout.GuideHeight), guide, scanGuide, 13);
             if (showMetrics)
-                ScanLabel(new Rect(left, layout.MetricsTop, width, layout.MetricsHeight), metricLabel, scanGuide, 13);
+                FitLabel(new Rect(left, layout.MetricsTop, width, layout.MetricsHeight), metricLabel, scanGuide, 13);
         }
 
         private void DrawSessionControls()

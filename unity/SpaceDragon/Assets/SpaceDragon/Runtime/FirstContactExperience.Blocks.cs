@@ -243,13 +243,16 @@ namespace SpaceDragon.FirstContact
 
         private void DrawMissionPause()
         {
-            if (progress.Stage == BlocksStage.Sort && GUILayout.Button("Adult help   /   Fit all remaining blocks together"))
+            bool narrow = Screen.width < 440;
+            if (board != null && new ContactBoardLayout(Screen.width, Screen.height).Compact)
+                GUILayout.Label(ContactBlockPanel.ControlGuide);
+            if (progress.Stage == BlocksStage.Sort && GUILayout.Button(narrow ? "Adult help   /   Fit all blocks" : "Adult help   /   Fit all remaining blocks together"))
             {
                 SetPaused(false);
                 if (progress.FinishTogether()) { sound.Block(3); OnMissionAdvanced(); }
             }
             else if (board != null && GUILayout.Button("Put blocks away")) { SetPaused(false); CloseBoard(); }
-            else if (progress.BuilderBugsUnlocked && board == null && GUILayout.Button("Archive   /   Play Space Blocks again"))
+            else if (progress.BuilderBugsUnlocked && board == null && GUILayout.Button(narrow ? "Play Space Blocks again" : "Archive   /   Play Space Blocks again"))
             {
                 SetPaused(false);
                 OpenBoard(true);
@@ -296,7 +299,9 @@ namespace SpaceDragon.FirstContact
             }
         }
 
-        private void DrawMission(float width)
+        private GUIStyle missionHeading, missionCaption;
+
+        private void DrawMission(float width, ContactPanelLayout layout, float contentHeight)
         {
             if (board != null)
             {
@@ -316,20 +321,35 @@ namespace SpaceDragon.FirstContact
                 }
                 return;
             }
-            float height = showMetrics ? 189 : 137;
-            float x = 28, top = Mathf.Max(10, Screen.height - height - 16);
+            if (missionHeading == null)
+            {
+                missionHeading = new GUIStyle(titleStyle) { wordWrap = true, padding = new RectOffset() };
+                missionCaption = new GUIStyle(captionStyle) { wordWrap = true, padding = new RectOffset() };
+            }
+            float x = 28, top = layout.Top;
             Color prev = GUI.color;
             GUI.color = new Color(.016f, .048f, .097f, .95f);
-            GUI.DrawTexture(new Rect(16, top, width, height), Texture2D.whiteTexture);
+            GUI.DrawTexture(new Rect(16, top, width, layout.Height), Texture2D.whiteTexture);
             GUI.color = prev;
+            if (layout.Scroll)
+            {
+                // Keep the action in the initial viewport and let the guide and stats scroll.
+                missionScroll = GUI.BeginScrollView(new Rect(16, top, width, layout.Height),
+                    missionScroll, new Rect(0, 0, width - 24, contentHeight), false, true);
+                top = 0;
+                x = 12;
+                width -= 24;
+            }
+            else missionScroll = Vector2.zero;
             width -= 24;
-            GUI.Label(new Rect(x, top + 3, width, 20), "S P A C E   B L O C K S     /     " +
-                (progress.InClassroom ? "CLASSROOM" : progress.AtSchool ? "PLAYGROUND" : "HOME"), captionStyle);
-            GUI.Label(new Rect(x, top + 24, width, 30), MissionTitle(), titleStyle);
-            GUI.Label(new Rect(x, top + 55, width, 21), MissionDetail(), captionStyle);
+            FitLabel(new Rect(x, top, width, 18), "S P A C E   B L O C K S     /     " +
+                (progress.InClassroom ? "CLASSROOM" : progress.AtSchool ? "PLAYGROUND" : "HOME"), missionCaption, 13);
+            FitLabel(new Rect(x, top + 18, width, 32), MissionTitle(), missionHeading, 22);
+            FitLabel(new Rect(x, top + 50, width, 30), MissionDetail(), missionCaption, 13);
             bool complete = progress.BuilderBugsUnlocked;
             bool reached = AtMissionTarget();
-            string action = unstick > 0 ? "Follow the robot" : complete ? (NearPod() ? "Play the first note again" : "Archive   /   Play Space Blocks again") :
+            string archive = width < 300 ? "Play Space Blocks again" : "Archive   /   Play Space Blocks again";
+            string action = unstick > 0 ? "Follow the robot" : complete ? (NearPod() ? "Play the first note again" : archive) :
                 reached ? (progress.Stage == BlocksStage.Map ? "Visit the preschool" : "Together   /   Action") :
                 guideOffered ? "Go together" : "Face the marker";
             if (GUI.Button(new Rect(x, top + 80, width, 29), action))
@@ -337,11 +357,14 @@ namespace SpaceDragon.FirstContact
                 if (complete && !NearPod()) OpenBoard(true);
                 else TryInteract();
             }
-            GUI.Label(new Rect(x, top + 110, width, 21),
-                complete ? "Pause for the archive. Visit the Core to hear its song."
+            bool brief = layout.Height < 137 || width < 360;
+            string guide = complete
+                ? (brief ? "Pause for Archive · Visit the Core" : "Pause for the archive. Visit the Core to hear its song.")
                 : reached ? "Space, Enter or Cross   /   Action"
-                : "Walk forward   /   R to face the goal   /   Space for help", captionStyle);
-            if (showMetrics) GUI.Label(new Rect(x, top + 134, width, 50), metricLabel);
+                : (brief ? "Walk · R to face goal · Space for help" : "Walk forward   /   R to face the goal   /   Space for help");
+            FitLabel(new Rect(x, top + 109, width, Mathf.Min(28, layout.Height - 109)), guide, missionCaption, 13);
+            if (showMetrics) FitLabel(new Rect(x, top + 137, width, 52), metricLabel, missionCaption, 13);
+            if (layout.Scroll) GUI.EndScrollView();
         }
     }
 }
