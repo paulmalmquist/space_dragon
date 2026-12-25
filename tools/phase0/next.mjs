@@ -12,6 +12,8 @@ const folder = !import.meta.main && existsSync(join(import.meta.dirname,'measure
 const local = name => import(pathToFileURL(join(folder,name+'.mjs')));
 const { exe, summarize, driverOutcomes } = await local('measure');
 const { mediaFiles } = await local('media');
+// Keep the portable helper usable from an older checkout without a story player.
+const story = existsSync(join(folder,'front-door.mjs')) ? await local('front-door') : null;
 // The integration checkout still exports its event reader from player.mjs.
 const outcomes = driverOutcomes ?? (await local('player')).outcomes;
 const ids = Object.keys(exe);
@@ -34,12 +36,12 @@ export function townCases(builds) {
 }
 
 function validateBuild(root, builds, row, id, web = false) {
-  const output = web ? 'DogfightWeb' : exe[id];
+  const output = web ? 'DogfightWeb' : id==='FrontDoor' ? story.player : exe[id];
   const target = web ? 'WebGL' : 'StandaloneWindows64';
   const folder = join(builds,web ? output : dirname(output));
   const file = id === 'TownDrive' ? 'town-drive-build-receipt.json' : 'build-receipt.json';
   assert(row?.id === id && row.build === 'BUILT' && !row.error && row.target === target, 'check the build log');
-  if (id !== 'OrbitLab') {
+  if (id !== 'OrbitLab' && id !== 'FrontDoor') {
     assert(Number.isInteger(row.total) && row.total > 0 && row.passed === row.total, 'check Unity tests');
     if (id === 'TownDrive') {
       const expected = townCases(builds);
@@ -246,6 +248,19 @@ export function plan(repo, revision) {
       'missing or duplicate scene');
   }
   const row = id => report?.scenes.find(r=>r.id===id);
+  if (story) {
+    const current = report?.frontDoor;
+    try {
+      if (!current || (current.build==='NOT TESTED' && !current.error && !current.receipt && !current.rehearsal)) {
+        assert(!existsSync(join(builds,dirname(story.player))),'preserve existing story build first');
+        build.push('FrontDoor');
+      } else {
+        const info = validateBuild(root,builds,current,'FrontDoor');
+        story.verify(root,current,info);
+        result.frontDoor = 'PASS';
+      }
+    } catch (e) { blocked.push('FrontDoor: '+e.message); }
+  }
   for (const id of players) {
     const scenes = group(id);
     try {
@@ -322,9 +337,10 @@ function managed() {
   const tests = readdirSync('tests').filter(n=>/^phase0-.*\.test\.mjs$/.test(n)).map(n=>'tests/'+n);
   assert(tests.length,'No Phase 0 tests found');
   let ok = run(process.execPath,'--test',...tests);
-  for (const name of ['contact-statetest','town-journey-tests','traversal-parity/editmode','dogfight-statetest','launch-statetest']) {
+  for (const name of ['campaign/tests','contact-statetest','town-journey-tests','traversal-parity/editmode','dogfight-statetest','launch-statetest']) {
     ok = run('dotnet','test','tools/unity/'+name,'-c','Release','--nologo') && ok;
   }
+  ok = run('dotnet','run','--project','tools/unity/campaign/families','-c','Release') && ok;
   ok = run('dotnet','run','--project','tools/unity/traversal-parity/harness','-c','Release') && ok;
   for (const name of ['contact-compile','playground-compile','dogfight-compile','journey-compile']) {
     ok = run('dotnet','build','tools/unity/'+name,'-c','Release','--nologo') && ok;
@@ -336,7 +352,7 @@ function managed() {
 }
 const git = (...args)=>execFileSync('git',args,{encoding:'utf8'}).trim();
 const idle = () => run('powershell.exe','-NoProfile','-NonInteractive','-Command',
-  'if (Get-Process Unity,SpaceDragon,TownDrive,LukePlayground,LukeArena,RelayRun,SpaceDragonDogfight,SpaceDragonLaunch -ErrorAction SilentlyContinue | Where-Object { $_.Name -ne "Unity" -or $_.Path -notlike "*\\WindowsApps\\UnityTechnologies.UnityCLI_*\\app\\unity.exe" }) { exit 1 }; exit 0');
+  'if (Get-Process Unity,SpaceDragonStory,SpaceDragon,TownDrive,LukePlayground,LukeArena,RelayRun,SpaceDragonDogfight,SpaceDragonLaunch -ErrorAction SilentlyContinue | Where-Object { $_.Name -ne "Unity" -or $_.Path -notlike "*\\WindowsApps\\UnityTechnologies.UnityCLI_*\\app\\unity.exe" }) { exit 1 }; exit 0');
 function windows(revision) {
   assert(process.platform==='win32','Use --check here. Native runs require the Lenovo.');
   const guard = () => {
@@ -348,7 +364,7 @@ function windows(revision) {
   // A documentation update on main does not invalidate a tested player.
   // Check changes introduced on main since the common base, not integration-only files.
   const changes = git('diff','--name-only','HEAD...origin/main','--','unity/SpaceDragon',
-    'tools/phase0','tools/unity','Run Phase 0.cmd','Record Space Dragon.cmd');
+    'tools/phase0','tools/unity','tools/play','Play Space Dragon.cmd','Run Phase 0.cmd','Record Space Dragon.cmd');
   assert(!changes,'Reconcile new Unity or runner changes before starting');
   const root = resolve('artifacts/phase-0-review');
   const lock = join(root,'next.lock');

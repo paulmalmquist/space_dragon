@@ -120,6 +120,46 @@ namespace SpaceDragon.FirstContact
 
         public bool IsVisualReady => initialized && reflectionReady;
 
+        // Optional host injection between Awake and Start. A standalone launch
+        // continues to use the original store and the scene's own controls.
+        private IContactPreferenceStore storyStore;
+        private Func<Rect, Rect> storyLayout;
+        private bool storySound;
+        public FirstContactProgress StoryCheckpoint { get; private set; }
+        public bool StoryReady => initialized && storyStore != null;
+        public bool StoryRehearsing { get; private set; }
+
+        public void UseStorySlot(IContactPreferenceStore store, bool audio, bool lessMotion, bool rehearse, Func<Rect, Rect> layout)
+        {
+            if (initialized) throw new InvalidOperationException("Set the story slot before Start.");
+            storyStore = store ?? throw new ArgumentNullException(nameof(store));
+            storyLayout = layout;
+            SetStoryOptions(audio, lessMotion);
+#if UNITY_STANDALONE_WIN && !UNITY_EDITOR
+            StoryRehearsing = rehearse && Array.IndexOf(Environment.GetCommandLineArgs(), "-frontDoorRehearsal") >= 0;
+#endif
+        }
+
+        public void SetStoryOptions(bool audio, bool lessMotion)
+        {
+            storySound = audio;
+            sound?.SetEnabled(audio);
+            reducedMotion = lessMotion;
+            if (movement != null) movement.ReducedMotion = lessMotion;
+        }
+
+        public bool FlushStory() => !StoryReady || SaveCheckpoint();
+        public bool StoryViewOpen => walk != null || tour.Active;
+
+        public void ResumeStory()
+        {
+            if (!StoryReady) return;
+            // Focus loss can also open this scene's own pause panel. Returning
+            // to a house walk or a camera tour should keep that view intact.
+            if (walk == null && !tour.Active) SetPaused(false);
+            suppressInputUntilNeutral = true;
+        }
+
         public void Configure(CharacterController character, Transform podTransform, Transform lid, Camera camera, Animator animator = null, AnimationClip clip = null)
         {
             player = character; podRoot = podTransform; podLid = lid; gameplayCamera = camera;
@@ -138,9 +178,10 @@ namespace SpaceDragon.FirstContact
                 return;
             }
             gameplayFov = gameplayCamera.fieldOfView;
-            IContactPreferenceStore preferences = new ContactPlayerPrefsStore();
+            IContactPreferenceStore preferences = storyStore ?? new ContactPlayerPrefsStore();
 #if UNITY_STANDALONE_WIN && !UNITY_EDITOR
-            if (!nativeBenchmarkRun && Array.IndexOf(Environment.GetCommandLineArgs(), "-phase0Journey") >= 0)
+            if (StoryRehearsing) journey = ReviewContact().GetEnumerator();
+            else if (storyStore == null && !nativeBenchmarkRun && Array.IndexOf(Environment.GetCommandLineArgs(), "-phase0Journey") >= 0)
             {
                 Application.runInBackground = true;
                 preferences = new JourneyStore();
@@ -150,6 +191,7 @@ namespace SpaceDragon.FirstContact
             storage = new FirstContactStorage(preferences);
             var checkpoint = nativeBenchmarkRun ? new FirstContactCheckpoint() : storage.Load();
             progress = FirstContactProgress.Restore(checkpoint);
+            if (storyStore != null) StoryCheckpoint = FirstContactProgress.Restore(checkpoint);
             if (!nativeBenchmarkRun)
             {
                 home = ContactHome.Install(transform, gameplayCamera);
@@ -162,6 +204,7 @@ namespace SpaceDragon.FirstContact
                 projection = new ContactProjection(podRoot, gameplayCamera);
             }
             movement = new FirstContactPlayer(player, gameplayCamera, podRoot, playerPose);
+            if (storyStore != null) SetStoryOptions(storySound, reducedMotion);
             if (checkpoint.hasPosition)
             {
                 var restored = movement.RestorePosition(new Vector3(checkpoint.playerX, checkpoint.playerY, checkpoint.playerZ));
@@ -252,7 +295,7 @@ namespace SpaceDragon.FirstContact
                     keyboard.eKey.isPressed, keyboard.qKey.isPressed, seconds);
                 input.interact = keyboard.spaceKey.wasPressedThisFrame || keyboard.enterKey.wasPressedThisFrame;
                 input.interactHeld = keyboard.spaceKey.isPressed || keyboard.enterKey.isPressed;
-                input.pause = keyboard.escapeKey.wasPressedThisFrame;
+                input.pause = (storyStore == null || StoryViewOpen) && keyboard.escapeKey.wasPressedThisFrame;
                 input.recenter = keyboard.rKey.wasPressedThisFrame;
                 input.reviewStep = (keyboard.rightArrowKey.wasPressedThisFrame ? 1 : 0)
                     - (keyboard.leftArrowKey.wasPressedThisFrame ? 1 : 0);
@@ -273,7 +316,7 @@ namespace SpaceDragon.FirstContact
                 }
                 input.interact |= gamepad.buttonSouth.wasPressedThisFrame;
                 input.interactHeld |= gamepad.buttonSouth.isPressed;
-                input.pause |= gamepad.startButton.wasPressedThisFrame;
+                input.pause |= (storyStore == null || StoryViewOpen) && gamepad.startButton.wasPressedThisFrame;
                 input.recenter |= gamepad.rightStickButton.wasPressedThisFrame;
             }
             var mouse = Mouse.current;
@@ -648,9 +691,9 @@ namespace SpaceDragon.FirstContact
             metrics.Reset();
         }
 
-        private void SaveCheckpoint()
+        private bool SaveCheckpoint()
         {
-            if (!initialized || nativeBenchmarkRun || benchmarkMode || (progress.Phase == ContactPhase.Reveal && !progress.PodOpened)) return;
+            if (!initialized || nativeBenchmarkRun || benchmarkMode || (progress.Phase == ContactPhase.Reveal && !progress.PodOpened)) return true;
             var checkpoint = progress.CreateCheckpoint();
             Vector3 location = player.transform.position;
             // School sets live outside the original house's safe position envelope.
@@ -660,7 +703,9 @@ namespace SpaceDragon.FirstContact
                 checkpoint.hasPosition = true;
                 checkpoint.playerX = location.x; checkpoint.playerY = location.y; checkpoint.playerZ = location.z;
             }
-            storage.Save(checkpoint);
+            if (!storage.Save(checkpoint)) return false;
+            if (storyStore != null) StoryCheckpoint = FirstContactProgress.Restore(checkpoint);
+            return true;
         }
 
         public string CaptureSnapshotJson()
@@ -722,7 +767,7 @@ namespace SpaceDragon.FirstContact
         private void OnApplicationQuit()
         {
 #if UNITY_STANDALONE_WIN && !UNITY_EDITOR
-            if (journey != null) { JourneyStore.Cleanup(); return; }
+            if (journey != null && storyStore == null) { JourneyStore.Cleanup(); return; }
 #endif
             SaveCheckpoint();
         }
@@ -900,9 +945,11 @@ namespace SpaceDragon.FirstContact
 
         private void DrawSessionControls()
         {
-            if (GUI.Button(new Rect(Screen.width - 215, 16, 105, 30), sound.Enabled ? "M   Sound on" : "M   Sound off"))
+            var controls = new Rect(Screen.width - 215, 16, 199, 30);
+            if (storyLayout != null) controls = storyLayout(controls);
+            if (GUI.Button(new Rect(controls.x, controls.y, 105, 30), sound.Enabled ? "M   Sound on" : "M   Sound off"))
                 ToggleSound();
-            if (GUI.Button(new Rect(Screen.width - 102, 16, 86, 30), progress.Paused ? "Resume" : "Pause")) SetPaused(!progress.Paused);
+            if (GUI.Button(new Rect(controls.x + 113, controls.y, 86, 30), progress.Paused ? "Resume" : "Pause")) SetPaused(!progress.Paused);
         }
     }
 }

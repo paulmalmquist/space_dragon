@@ -9,13 +9,13 @@ The agent runs [next.mjs](next.mjs) from the game repository root using Node 24.
 | Command | Scope |
 | --- | --- |
 | `node tools/phase0/next.mjs --plan` | List missing builds, unfinished rehearsals, captures and problems for the checked-out revision. |
-| `node tools/phase0/next.mjs --check` | Run Phase 0 tests, five .NET 8 suites, traversal comparisons and five reference compiles, now including Town Drive and the launch. No Editor. |
+| `node tools/phase0/next.mjs --check` | Run Phase 0 tests, six .NET 8 suites including the campaign, three fictional family runs, traversal comparisons and five reference compiles. No Editor. |
 | `node tools/phase0/next.mjs --fresh` | Before building a new revision, move the last players and their evidence to `Space Dragon players` beside the checkout. Nothing is deleted and those games still open. |
-| `node tools/phase0/next.mjs --run` | On the prepared Lenovo, run the existing launchers for missing scenes, rehearse built players serially, test the First Contact reloads, then capture and inspect movies and refresh the dashboard. |
+| `node tools/phase0/next.mjs --run` | On the prepared Lenovo, build and rehearse the missing Story player, run the standalone launchers for missing scenes, rehearse built players serially, test the First Contact reloads, then capture and inspect movies and refresh the dashboard. |
 
 **A new revision starts with `--fresh`.** The plan stops when the evidence on disk belongs to another revision, and it never builds over a player that is already there. Close every game and any File Explorer window showing `Builds` first, or Windows refuses the move. Then run `--plan` and `--run`.
 
-**To play,** double-click [Play Space Dragon.cmd](../../Play%20Space%20Dragon.cmd). It lists every finished Windows game with its build date and opens the newest one. While new players build, it opens the ones that were set aside. `powershell.exe -NoProfile -ExecutionPolicy Bypass -File tools/play/menu.ps1 -List` prints the same list for an agent.
+**To play,** double-click [Play Space Dragon.cmd](../../Play%20Space%20Dragon.cmd). Choose **1 · Space Dragon Story** to open the combined game. The seven standalone programs follow it. While new players build, it opens the ones that were set aside. `powershell.exe -NoProfile -ExecutionPolicy Bypass -File tools/play/menu.ps1 -List` prints the same list for an agent.
 
 Use the details below for diagnosis or a targeted retry. The helper never switches branches, merges code, starts a server, or overwrites a movie. It checks the integration tip and changes to Unity or runner files on main. An interrupted helper may leave `artifacts/phase-0-review/next.lock`. Confirm the old process has stopped before removing that empty directory. For a failed scene, read its logs, repair it and use the existing scene selector. Run the helper again to resume.
 
@@ -31,13 +31,16 @@ For a complete run that exercises both [Run Phase 0.cmd](../../Run%20Phase%200.c
 
 The first launcher imports the pinned project, runs the setup, test and build wrappers in sequence and opens the dashboard on success. The Record launcher builds Town Drive once with development hooks, runs every EditMode and scene case in the Town Drive sources and captures the 17-view journey with game audio when available. The runner suppresses the extra gallery windows. Without `-UseRecordLauncher` the runner calls the same movie script directly. A separate double-click on Record makes a new build and changes the live receipt.
 
-For staged runs or retries, the following three groups cover all eight scenes. Run each group separately. Use these commands **instead of** repeating the complete run above.
+For staged runs or retries, the following four groups cover the combined Story player and its eight standalone scenes. Run each group separately. Use these commands **instead of** repeating the complete run above.
 
 ```powershell
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File tools/phase0/run-windows.ps1 -Scenes FrontDoor
 powershell.exe -NoProfile -ExecutionPolicy Bypass -File tools/phase0/run-windows.ps1 -Scenes FirstContact,LukePlayground,LukeArena,RelayRun,LaunchLab
 powershell.exe -NoProfile -ExecutionPolicy Bypass -File tools/phase0/run-windows.ps1 -Scenes TownDrive -UseRecordLauncher
 powershell.exe -NoProfile -ExecutionPolicy Bypass -File tools/phase0/run-windows.ps1 -Scenes Dogfight
 ```
+
+The first command alone generates all scenes, builds the combined Windows game and rehearses the title flow. The [Windows notes](windows.md) explain the three launches and evidence.
 
 Check the exit code and scene logs after each group. Continue independent checks when one fails. Selecting either launch scene includes OrbitLab and LaunchLab in the same player. Dogfight builds both native and Web players. An unselected scene keeps its previous evidence only after a successful preflight with the same Git revision and Editor version. A selected scene gets a fresh result. Archive any existing take before recording its replacement. Keep the tested checkout at that revision until player runs finish.
 

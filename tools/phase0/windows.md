@@ -16,7 +16,17 @@ To run a subset and exercise the real `Record Space Dragon.cmd` launcher once, u
 powershell -NoProfile -ExecutionPolicy Bypass -File tools/phase0/run-windows.ps1 -Scenes FirstContact,TownDrive,LukePlayground -UseRecordLauncher
 ```
 
-Other IDs are `LukeArena`, `RelayRun`, `Dogfight`, `LaunchLab` and `OrbitLab`. Selecting either launch scene includes both. Omit `-Scenes` to run all eight. The launcher switch requires Town Drive and suppresses the automatic review windows. On a retry the runner archives the previous summary, carries forward unselected entries only from a successful preflight on the same revision and Editor version, and keeps their original run IDs. A failed preflight on that revision gets its own archived summary and leaves the prior successful summary in place.
+Other IDs are `FrontDoor`, `LukeArena`, `RelayRun`, `Dogfight`, `LaunchLab` and `OrbitLab`. Selecting either launch scene includes both. Omit `-Scenes` to build Story and run all eight standalone scenes. The launcher switch requires Town Drive and suppresses the automatic review windows. On a retry the runner archives the previous summary, carries forward unselected entries only from a successful preflight on the same revision and Editor version, and keeps their original run IDs. A failed preflight on that revision gets its own archived summary and leaves the prior successful summary in place.
+
+For only the combined game and its automatic rehearsal, run
+
+```powershell
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File tools/phase0/run-windows.ps1 -Scenes FrontDoor
+```
+
+This regenerates the opening, town, practice scenes and launch with its additive orbit. A generated title is first in `Builds/FrontDoorWindows/SpaceDragonStory.exe`. Each quality level has URP and full skin weights during the build. The script includes the reviewed launch videos and credits beside the executable. The existing seven player folders stay separate.
+
+Three consecutive launches share a new disposable save under `Logs/<runId>/FrontDoor/saves` in the private review. The runner requires all three exits, the matching Unity build ID and the correct step in each log. See `frontDoor` in `BuildReceipts/windows.json` and **Preflight and verification** on the dashboard. This rehearsal has no frame-time or film claims. Keep failures with their logs and set aside the Story build before a retry.
 
 The runner checks LFS working files against their SHA-256 hashes, prepares missing dependencies, imports the pinned project and runs setup, EditMode tests and player builds serially. Independent entries continue after a scene failure. OrbitLab shares the LaunchLab player. Only scene-specific cases count on shared traversal and launch test runs. The XML keeps all cases. Dogfight builds Windows and Web. A Web build alone leaves the browser and combat comparison checks pending.
 

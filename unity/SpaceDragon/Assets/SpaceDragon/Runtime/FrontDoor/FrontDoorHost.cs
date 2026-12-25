@@ -1,0 +1,325 @@
+using System;
+using System.IO;
+using SpaceDragon.Campaign.Core;
+using UnityEngine;
+using UnityEngine.InputSystem;
+using UnityEngine.SceneManagement;
+
+[assembly: UnityEngine.Scripting.AlwaysLinkAssembly]
+
+namespace SpaceDragon.FrontDoor
+{
+    [DefaultExecutionOrder(-1000)]
+    public sealed partial class FrontDoorHost : MonoBehaviour
+    {
+        const string TitleScene = "FrontDoor";
+        const string Pref = "space-dragon.front-door.";
+        FrontDoorCampaign campaign;
+        FrontDoorRoute route;
+        DoorPanel panel;
+        string root, problem;
+        int focus, rehearsal;
+        bool inGame, loading, resuming, lessMotion, words, sound, retrySave;
+        CursorLockMode oldLock;
+        bool oldVisible;
+        float oldTimeScale;
+        GameObject yard;
+        AudioSource song;
+
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
+        static void Boot()
+        {
+            if (SceneManager.GetActiveScene().name != TitleScene || FindObjectOfType<FrontDoorHost>() != null) return;
+            var host = new GameObject("Space Dragon");
+            DontDestroyOnLoad(host);
+            host.AddComponent<FrontDoorHost>();
+        }
+
+        void Awake()
+        {
+            string[] args = Environment.GetCommandLineArgs();
+            root = Path.Combine(Application.persistentDataPath, "story");
+            if (!PrepareRehearsal(args)) return;
+            sound = rehearsal != 0 || PlayerPrefs.GetInt(Pref + "sound", 1) == 1;
+            lessMotion = rehearsal != 0 || PlayerPrefs.GetInt(Pref + "steady", 0) == 1;
+            words = rehearsal == 0 && Array.IndexOf(args, "-frontDoorNoWords") < 0 &&
+                    PlayerPrefs.GetInt(Pref + "words", 1) == 1;
+            LoadPictures();
+            song = gameObject.AddComponent<AudioSource>();
+            song.playOnAwake = false;
+            song.spatialBlend = 0;
+            SceneManager.sceneLoaded += Arrived;
+            OpenTitle();
+        }
+
+        void OnDestroy()
+        {
+            SceneManager.sceneLoaded -= Arrived;
+            StoryBridge.Clear();
+            if (song != null && song.clip != null) Destroy(song.clip);
+        }
+
+        void OpenTitle()
+        {
+            if (yard == null)
+            {
+                yard = new GameObject("Backyard", typeof(Camera), typeof(AudioListener));
+                var camera = yard.GetComponent<Camera>();
+                camera.clearFlags = CameraClearFlags.SolidColor;
+                camera.cullingMask = 0;
+                camera.backgroundColor = new Color(.025f, .043f, .1f);
+            }
+            inGame = loading = resuming = retrySave = false;
+            Time.timeScale = 1;
+            AudioListener.pause = false;
+            AudioListener.volume = sound ? 1 : 0;
+            Show(DoorPanel.Title);
+            try
+            {
+                campaign = new FrontDoorCampaign(root);
+                problem = campaign.NeedsRecovery ? "Save unreadable. Your old files are safe." :
+                    campaign.State?.Recovered == true ? "Recovered a backup" : null;
+                Sing();
+            }
+            catch (Exception e) when (StorageError(e))
+            {
+                campaign = null;
+                SaveWarning();
+            }
+        }
+
+        // Initial title is opened in Awake. Subsequent titles are fresh single
+        // scene loads. Launch's additive OrbitLab must never reset the host.
+        void Arrived(Scene scene, LoadSceneMode mode)
+        {
+            if (mode != LoadSceneMode.Single || !loading) return;
+            if (scene.name == TitleScene)
+            {
+                StoryBridge.Clear();
+                OpenTitle();
+                return;
+            }
+            loading = false;
+            inGame = true;
+            Show(DoorPanel.Playing);
+        }
+
+        void Enter(FrontDoorRoute next)
+        {
+            route = next;
+            string slot = Path.Combine(root, "scenes", campaign.SlotId);
+            StoryBridge.Configure(slot, sound, lessMotion, rehearsal == 1 && next == FrontDoorRoute.Opening);
+            song.Stop();
+            yard.SetActive(false);
+            loading = true;
+            SceneManager.LoadSceneAsync(DoorMenu.Scene(next), LoadSceneMode.Single);
+        }
+
+        void SaveProgress()
+        {
+            if (!inGame || campaign.Title.Next != route || !StoryBridge.Ready) return;
+            switch (route)
+            {
+                case FrontDoorRoute.Opening:
+                    if (StoryBridge.Map) campaign.Record(route, FrontDoorMilestone.Map);
+                    else if (StoryBridge.Pod) campaign.Record(route, FrontDoorMilestone.Pod);
+                    break;
+                case FrontDoorRoute.Blocks:
+                    if (StoryBridge.Installed) campaign.Record(route, FrontDoorMilestone.Installed);
+                    else if (StoryBridge.Assembly) campaign.Record(route, FrontDoorMilestone.Assembly);
+                    break;
+                case FrontDoorRoute.Drive:
+                    if (StoryBridge.Returned) campaign.Record(route, FrontDoorMilestone.Returned);
+                    else if (StoryBridge.Pickup) campaign.Record(route, FrontDoorMilestone.Pickup);
+                    break;
+            }
+        }
+
+        void Home()
+        {
+            // Leave the scene alive on failed writes. Its in-memory checkpoint
+            // remains available for another tap on Home.
+            if (panel == DoorPanel.Playing) Pause();
+            if (!StoryBridge.Flush()) { SaveWarning(); return; }
+            SaveProgress();
+            loading = true;
+            SceneManager.LoadSceneAsync(TitleScene, LoadSceneMode.Single);
+        }
+
+        static bool StorageError(Exception e) => e is IOException || e is InvalidDataException ||
+            e is UnauthorizedAccessException || e is NotSupportedException;
+
+        void SaveWarning()
+        {
+            problem = "Could not save. Try again.";
+            retrySave = true;
+            if (rehearsal != 0) Fail("storage");
+        }
+
+        void OnApplicationQuit()
+        {
+            if (!inGame || loading) return;
+            try { StoryBridge.Flush(); SaveProgress(); }
+            catch (Exception e) when (StorageError(e)) { Debug.LogWarning("[FrontDoor] Checkpoint not written."); }
+        }
+
+        void Show(DoorPanel next)
+        {
+            panel = next;
+            focus = 0;
+            if (panel != DoorPanel.Playing)
+            {
+                Cursor.lockState = CursorLockMode.None;
+                Cursor.visible = true;
+            }
+        }
+
+        void Pause()
+        {
+            oldVisible = Cursor.visible;
+            oldLock = Cursor.lockState;
+            oldTimeScale = Time.timeScale;
+            StoryBridge.SetPaused(true);
+            AudioListener.pause = true;
+            Time.timeScale = 0;
+            Show(DoorPanel.Paused);
+        }
+
+        void Resume()
+        {
+            resuming = false;
+            StoryBridge.SetPaused(false);
+            Time.timeScale = oldTimeScale;
+            AudioListener.pause = false;
+            Cursor.lockState = oldLock;
+            Cursor.visible = oldVisible;
+            Show(DoorPanel.Playing);
+        }
+
+        void OptionsChanged()
+        {
+            AudioListener.volume = sound ? 1 : 0;
+            StoryBridge.SetOptions(sound, lessMotion);
+            if (rehearsal != 0) return;
+            PlayerPrefs.SetInt(Pref + "sound", sound ? 1 : 0);
+            PlayerPrefs.SetInt(Pref + "steady", lessMotion ? 1 : 0);
+            PlayerPrefs.SetInt(Pref + "words", words ? 1 : 0);
+            PlayerPrefs.Save();
+        }
+
+        void Select(DoorAction action)
+        {
+            if (action == DoorAction.None || loading) return;
+            if (campaign == null) { OpenTitle(); return; }
+            if (retrySave && (action == DoorAction.Home || action == DoorAction.Play))
+            {
+                if (inGame && action == DoorAction.Home && !StoryBridge.Flush()) { SaveWarning(); return; }
+                SaveProgress();
+                retrySave = false;
+                problem = null;
+            }
+            switch (action)
+            {
+                case DoorAction.Play:
+                    if (inGame) { resuming = true; return; }
+                    if (campaign.NeedsRecovery) { Show(DoorPanel.Options); return; }
+                    campaign.Begin();
+                    if (campaign.Title.DayCard && panel != DoorPanel.Morning) Show(DoorPanel.Morning);
+                    else { campaign.AcknowledgeDay(); Enter(campaign.Title.Next); }
+                    break;
+                case DoorAction.Options: Show(DoorPanel.Options); break;
+                case DoorAction.Pause: Pause(); break;
+                case DoorAction.Home: Home(); break;
+                case DoorAction.Back:
+                    var dest = DoorMenu.BackFrom(panel, inGame);
+                    if (dest == DoorPanel.Playing) resuming = true;
+                    else if (dest == DoorPanel.Paused && panel == DoorPanel.Playing) Pause();
+                    else Show(dest);
+                    break;
+                case DoorAction.Sound:
+                    sound = !sound;
+                    OptionsChanged();
+                    if (!inGame && sound) Sing();
+                    break;
+                case DoorAction.Motion: lessMotion = !lessMotion; OptionsChanged(); break;
+                case DoorAction.Words: words = !words; OptionsChanged(); break;
+                case DoorAction.Controls: Show(DoorPanel.Controls); break;
+                case DoorAction.Practice: Show(DoorPanel.Practice); break;
+                case DoorAction.Reset: Show(DoorPanel.Confirm); break;
+                case DoorAction.Confirm:
+                    if (panel != DoorPanel.Confirm || inGame) return;
+                    campaign.StartOver();
+                    OpenTitle();
+                    break;
+                case DoorAction.Playground: Enter(FrontDoorRoute.Playground); break;
+                case DoorAction.Arena: Enter(FrontDoorRoute.Arena); break;
+                case DoorAction.Relay: Enter(FrontDoorRoute.Relay); break;
+                case DoorAction.Dogfight: Enter(FrontDoorRoute.Dogfight); break;
+                case DoorAction.Launch: Enter(FrontDoorRoute.Launch); break;
+                case DoorAction.Quit: Application.Quit(); break;
+            }
+        }
+
+        void Update()
+        {
+            try
+            {
+                if (rehearsal != 0 && Time.realtimeSinceStartup > 600) { Fail("timeout"); return; }
+                if (loading) return;
+                if (resuming)
+                {
+                    if (Gamepad.current?.startButton.isPressed != true &&
+                        Gamepad.current?.buttonSouth.isPressed != true &&
+                        Mouse.current?.leftButton.isPressed != true) Resume();
+                    return;
+                }
+                if (panel == DoorPanel.Playing && StoryBridge.Ready && !retrySave)
+                {
+                    SaveProgress();
+                    if ((route == FrontDoorRoute.Opening || route == FrontDoorRoute.Blocks ||
+                        route == FrontDoorRoute.Drive) && campaign.Title.Next != route)
+                    {
+                        Home();
+                        return;
+                    }
+                }
+                if (rehearsal != 0) Rehearse();
+                else ReadInput();
+            }
+            catch (Exception e) when (StorageError(e)) { SaveWarning(); }
+        }
+
+        void ReadInput()
+        {
+            var keys = Keyboard.current;
+            var pad = Gamepad.current;
+            if (keys?.escapeKey.wasPressedThisFrame == true || pad?.startButton.wasPressedThisFrame == true ||
+                (panel != DoorPanel.Playing && pad?.buttonEast.wasPressedThisFrame == true))
+            {
+                if (panel != DoorPanel.Playing || !StoryBridge.ViewOpen) Select(DoorAction.Back);
+                return;
+            }
+            var buttons = DoorMenu.Buttons(panel, inGame);
+            var mouse = Mouse.current;
+            if (mouse != null && Cursor.lockState != CursorLockMode.Locked)
+            {
+                var pos = mouse.position.ReadValue();
+                var local = new Vector2(pos.x - Screen.width / 2f, Screen.height / 2f - pos.y) / Scale;
+                var hit = DoorMenu.Hit(panel, inGame, local.x + 640, local.y + 360);
+                if (hit != DoorAction.None && mouse.leftButton.wasPressedThisFrame) { Select(hit); return; }
+                if (mouse.delta.ReadValue().sqrMagnitude > 0)
+                    for (int i = 0; i < buttons.Length; ++i)
+                        if (buttons[i].Action == hit) focus = i;
+            }
+            if (panel == DoorPanel.Playing) return;
+            if (keys?.rightArrowKey.wasPressedThisFrame == true || keys?.downArrowKey.wasPressedThisFrame == true ||
+                keys?.tabKey.wasPressedThisFrame == true || pad?.dpad.right.wasPressedThisFrame == true ||
+                pad?.dpad.down.wasPressedThisFrame == true) focus = (focus + 1) % buttons.Length;
+            if (keys?.leftArrowKey.wasPressedThisFrame == true || keys?.upArrowKey.wasPressedThisFrame == true ||
+                pad?.dpad.left.wasPressedThisFrame == true || pad?.dpad.up.wasPressedThisFrame == true)
+                focus = (focus + buttons.Length - 1) % buttons.Length;
+            if (keys?.enterKey.wasPressedThisFrame == true || keys?.spaceKey.wasPressedThisFrame == true ||
+                pad?.buttonSouth.wasPressedThisFrame == true) Select(buttons[focus].Action);
+        }
+    }
+}

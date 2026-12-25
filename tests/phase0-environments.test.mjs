@@ -30,6 +30,17 @@ test('keep reference inputs and gallery output out of the game index',()=>{
   assert.equal(route('ship/flight-after.jpg'),undefined);
   assert.equal(route('artifacts/phase-0-review/Logs/log.txt'),undefined);
 });
+test('Story title art, builds and menu changes cover every hosted route',()=>{
+  for (const path of ['Editor/FrontDoor/FrontDoorProject.cs','Runtime/FrontDoor/FrontDoorHost.cs',
+    'Runtime/FrontDoor/Resources/DoorOscar.png','Runtime/FrontDoor/Resources/DoorMorning.jpg',
+    'Campaign/Core/FrontDoorCampaign.cs','Campaign/Core/DoorMenu.cs']) {
+    const asset = root+path;
+    assert.match(route(asset).label,/^Story title/);
+    assert.deepEqual(impact([asset,asset+'.meta']),Object.keys(exe));
+  }
+  for (const tool of ['tools/unity/run-front-door.ps1','tools/phase0/front-door.mjs',
+    'tools/play/menu.ps1','Play Space Dragon.cmd']) assert.deepEqual(impact([tool]),Object.keys(exe));
+});
 test('send an edited shared avatar to all three movement scenes only',()=>{
   const hero=root+'Playground/Imported/Characters/playground-kid.gltf';
   assert.deepEqual(impact([hero,hero+'.meta']),['LukePlayground','LukeArena','RelayRun']);

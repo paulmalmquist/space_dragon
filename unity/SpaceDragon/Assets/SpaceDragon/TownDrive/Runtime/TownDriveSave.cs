@@ -28,6 +28,7 @@ namespace SpaceDragon.TownDrive.Runtime
         // Keep a failed snapshot separate from the value actually sent to the store.
         // A failed read must never give us permission to overwrite another session.
         private string retryPayload;
+        public bool WritePending => retryPayload != null;
         public TownDriveSave(ITownDrivePreferences store, DriveSimulation simulation) { this.store = store; this.simulation = simulation; }
         public bool Valid(TownDriveCheckpointSave save)
         {

@@ -1,6 +1,6 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <!--
-    Compiles Town Drive and the launch outside the Editor. contact-compile, playground-compile
+    Compiles the front door, Town Drive and the launch outside the Editor. contact-compile, playground-compile
     and dogfight-compile leave these two out, so a C# mistake here first showed up on the Lenovo.
     UnityEngine comes from the public 2021.3 reference modules. The Input System, URP and
     Cinemachine are small hand-written stubs of the members used, shared with the other checks.
@@ -21,6 +21,8 @@
     <Reference Include="$(NuGetPackageRoot)/unityengine.modules/2021.3.33/lib/net45/*.dll" Private="false" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="$(SpaceDragonAssets)/Campaign/Core/*.cs" Link="Campaign/Core/%(Filename)%(Extension)" />
+    <Compile Include="$(SpaceDragonAssets)/Runtime/FrontDoor/*.cs" Link="FrontDoor/%(Filename)%(Extension)" />
     <Compile Include="$(SpaceDragonAssets)/TownDrive/Core/*.cs" Link="TownDrive/Core/%(Filename)%(Extension)" />
     <Compile Include="$(SpaceDragonAssets)/TownDrive/UnityRuntime/*.cs" Link="TownDrive/UnityRuntime/%(Filename)%(Extension)" />
     <Compile Include="$(SpaceDragonAssets)/TownDrive/Runtime/*.cs" Link="TownDrive/Runtime/%(Filename)%(Extension)" />

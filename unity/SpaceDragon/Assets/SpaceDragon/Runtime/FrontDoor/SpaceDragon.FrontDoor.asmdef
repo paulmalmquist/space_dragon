@@ -1,0 +1,10 @@
+{
+  "name": "SpaceDragon.FrontDoor",
+  "rootNamespace": "SpaceDragon.FrontDoor",
+  "references": [
+    "Unity.InputSystem", "SpaceDragon.Campaign.Core", "SpaceDragon.FirstContact",
+    "SpaceDragon.TownDrive.Core", "SpaceDragon.TownDrive.Runtime",
+    "SpaceDragon.TownDrive.Unity", "SpaceDragon.LaunchLab"
+  ],
+  "autoReferenced": true
+}

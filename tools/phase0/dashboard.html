@@ -161,7 +161,7 @@ el('source').textContent='integrate/story-to-build  /  '+D.revision.slice(0,10);
 el('source').title=D.revision;
 el('status').textContent='Windows preflight · '+D.preflight+(D.run?'   /   Run '+D.run:'')+'   /   Automated verification';
 el('warning').textContent=D.warnings.join(' ');
-el('counts').innerHTML=[[total('passed')+' / '+total('total'),'Engine-free C# tests'],[built+' / 8','Scenes built'],[measured+' / 8','Scenes measured'],[recorded+' / 8','Player recordings']].map(([n,l],i)=>'<div><strong class="'+(!i&&total('passed')===total('total')?'pass':'')+'">'+n+'</strong><span class="muted">'+l+'</span></div>').join('');
+el('counts').innerHTML=[[total('passed')+' / '+total('total'),'Engine-free C# tests'],[built+' / 8','Standalone scenes built'],[measured+' / 8','Scenes measured'],[recorded+' / 8','Player recordings']].map(([n,l],i)=>'<div><strong class="'+(!i&&total('passed')===total('total')?'pass':'')+'">'+n+'</strong><span class="muted">'+l+'</span></div>').join('');
 el('managed').textContent='C# run · '+D.managed.environment+' · '+D.managed.revision.slice(0,10)+' · Includes '+D.managed.cases.shared.passed+' shared traversal cases. Launch and orbit count once.';
 function movie(m){
   if(!ready(m))return '<p class="muted">'+esc(({missing:'No player recording',unchecked:'Footage awaiting inspection',invalid:'Recording failed inspection',mismatch:'Recording from another build'})[m?.status]||'Recording unavailable')+'</p>';
@@ -222,7 +222,7 @@ function overview(){
   const slow=rows.filter(r=>r.category==='Combat'&&r.timing?.p95>=33);
   for(const r of slow) notes.push(r.name+' · Combat p95 was '+fmt(r.timing.p95,' ms')+'. The target is below 33 ms.');
   const banner=D.blocker||D.preflight==='FAILED'||!built;
-  const open=banner?'<div class="alert"><h3>'+(D.preflight==='FAILED'?'Windows preflight stopped':built?'Partial player review':'Unity player evidence pending')+'</h3><p>'+esc(D.blocker||'No matching player build was verified. Gameplay, footage and performance remain untested.')+'</p>'+links(D.logs)+'</div>':'';
+  const open=banner?'<div class="alert"><h3>'+(D.preflight==='FAILED'?'Windows preflight stopped':built?'Partial player review':'Standalone player evidence pending')+'</h3><p>'+esc(D.blocker||'No matching standalone player is verified. The Story rehearsal appears under Preflight and verification.')+'</p>'+links(D.logs)+'</div>':'';
   const reel=ready(D.highlights)?'<div id="grid"><article><div class="line"><h2>Phase 0 highlights</h2><span class="label">Unity gameplay</span></div>'+movie(D.highlights)+'</article><article><h3>Review notes</h3>'+list(notes.slice(0,3))+'<div class="prompt"><span class="label">Owner playtest</span><p>Try the journey, the Arena with Dad, and Dogfight before work continues.</p></div><p><button class="link" data-tab="3">Browse all recordings →</button></p></article></div>':'';
   return open+reel+'<article><div class="line heading"><h2>Scene results</h2><small>Select a scene for details</small></div>'+
     table(['Scene','C# tests','Unity tests','Windows','Play checks','Avg FPS','p95 · ms','Video'],rows.map((r,i)=>[

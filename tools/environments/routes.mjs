@@ -82,6 +82,10 @@ export function route(path) {
   const p=path.slice(root.length).replace(/^SpaceDragon\//,'');
   const assign=(label,...ids)=>({label,ids});
   if (root===roots[0]) {
+    // Story hosts every route. Check before the ship rule, as the title also
+    // has an Oscar picture and is shared with the other seven scenes.
+    if (/^(?:(?:Editor|Runtime)\/FrontDoor\/|Campaign\/Core\/(?:FrontDoorCampaign|DoorMenu)\.cs$)/.test(p))
+      return assign('Story title, saves & scene changes',...all);
     if (/^(TownDrive|WebGLTemplates\/TownDrive)\//.test(p)) {
       const label=[
         [/Garden|Nursery|Fragment|Storefront|Parking/i,'Garden center & pickup'],

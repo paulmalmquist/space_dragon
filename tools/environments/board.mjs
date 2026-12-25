@@ -77,7 +77,7 @@ export function assemble({revision,files}) {
   assert.equal(exe.OrbitLab,exe.LaunchLab);
   const rows=inventory(files);
   const globalInputs=[...files].filter(([p])=>p.startsWith('unity/SpaceDragon/Packages/') ||
-    ['Run Phase 0.cmd','Record Space Dragon.cmd'].includes(p) ||
+    ['Run Phase 0.cmd','Record Space Dragon.cmd','Play Space Dragon.cmd'].includes(p) || p.startsWith('tools/play/') ||
     p.startsWith('unity/SpaceDragon/ProjectSettings/') || p.startsWith('tools/phase0/') ||
     p.startsWith('tools/unity/') || p.startsWith(roots[0]) && p.endsWith('.meta') && !files.has(p.slice(0,-5)))
     .sort(([a],[b])=>a.localeCompare(b,'en'));
@@ -158,8 +158,8 @@ export function impact(paths) {
 }
 export function markdown(d) {
   const out=['# Space Dragon · Test environments','',
-    '**First run** · Start First Contact at the desk. Return from the yard, quit twice and check the map and installation. Then drive to aisle 55. [Runbook](tools/phase0/README.md) · [How to update this list](tools/environments/README.md)','',
-    'Eight scenes share seven Windows players. Five scenes are tracked directly. Setup generates the three traversal scenes. Every box below is a test to perform. The [evidence log](docs/reports/2026-12-25-environments/README.md) keeps source checks separate from live play.','',
+    '**First run** · Open Space Dragon Story from the play menu. Start from the picture, follow the signal and return home. Close and reopen the game. Continue after sunrise and check the saved map. Quit mid-scene and resume without a second reward. [Runbook](tools/phase0/README.md) · [How to update this list](tools/environments/README.md)','',
+    'The combined Story player has a generated title and all eight scenes. Seven standalone Windows programs keep their own checks. Setup generates the three traversal scenes. Every box below is a test to perform. The [evidence log](docs/reports/2026-12-25-environments/README.md) keeps source checks separate from live play.','',
     '[Native routes](#native-routes) · [Asset groups](#asset-groups) · [Home and town](#home-and-town) · [Campaign](#campaign) · [Practice](#practice) · [Cross-scene checks](#cross-scene-checks) · [Completion](#completion)','',
     '## Native routes','',
     'Use disposable saves. Run a clean build and check the actual Unity test count, the timed route and a separate private capture for every scene. Check controls, camera, collision and sound at player height. Keep practice rewards isolated.',''];
@@ -197,7 +197,7 @@ export function markdown(d) {
   return out.join('\n')+'\n';
 }
 export const gates=[
-  {name:'Native evidence',check:'Build and boot all seven players serially, time all eight routes, inspect all eight separate captures and finish both Dogfight browser paths.'},
+  {name:'Native evidence',check:'Run the three-launch Story rehearsal, build and boot the seven standalone players serially, time all eight routes, inspect all eight separate captures and finish both Dogfight browser paths.'},
   {name:'First family play',check:'Open journey, Arena with Dad and Dogfight from a closed desktop. Keep actual observations private. Fix first-run problems before adding presentation.'},
   {name:'Continue',check:'Resume the correct mission after restart, interrupted save and upgrade. Repeat pickup, installation and assistance without duplicate progress, practice leakage or false mastery.'},
   {name:'Campaign',check:'Exercise the approved route from the opening through Viera. Play Market Moon M1 before M2. Revisit rescued machines and confirm persistent changes. Resolve draft content before treating it as required.'},
@@ -212,7 +212,7 @@ if(import.meta.main){
   if(v.list)for(const [id,row] of Object.entries(data.checks)) console.log(row.state,id,row.fingerprint);
   if(v.since){
     assert(!v.tree && commit.test(v.since),'Use a local checkout and a full commit ID');
-    const paths=git('diff','--no-renames','--name-only','-z',v.since,src.revision,'--',...roots,'unity/SpaceDragon/Packages','unity/SpaceDragon/ProjectSettings','tools/phase0','tools/unity','Run Phase 0.cmd','Record Space Dragon.cmd').split('\0').filter(Boolean);
+    const paths=git('diff','--no-renames','--name-only','-z',v.since,src.revision,'--',...roots,'unity/SpaceDragon/Packages','unity/SpaceDragon/ProjectSettings','tools/phase0','tools/unity','tools/play','Run Phase 0.cmd','Record Space Dragon.cmd','Play Space Dragon.cmd').split('\0').filter(Boolean);
     console.log('Retest',impact(paths).join(', ')||'no tracked input changes');
   }
   assert(!(v.write&&v.check),'Use --check or --write');
