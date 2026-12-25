@@ -1147,6 +1147,8 @@ namespace SpaceDragon.Traversal
             foreach (var item in layout.pickups) if (item.trial == TrialId.Course && (a.course.Contains(item.id) || b.course.Contains(item.id))) merged.course.Add(item.id);
             merged.courseBest = a.courseBest > 0 && b.courseBest > 0 ? Math.Min(a.courseBest, b.courseBest) : Math.Max(a.courseBest, b.courseBest);
             merged.courseStars = Math.Max(a.courseStars, b.courseStars);
+            // Five distinct pickups also earn the first star across visits. No timed award here.
+            if (merged.course.Count == layout.CourseSparkCount) merged.courseStars = Math.Max(1, merged.courseStars);
             merged.ringStars = Math.Max(a.ringStars, b.ringStars); merged.ringBest = Math.Max(a.ringBest, b.ringBest);
             merged.stealthStars = Math.Max(a.stealthStars, b.stealthStars); merged.quiet = Math.Max(a.quiet, b.quiet);
             return merged;

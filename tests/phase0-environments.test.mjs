@@ -37,6 +37,13 @@ test('send an edited shared avatar to all three movement scenes only',()=>{
   assert.deepEqual(impact([root+'LaunchLab/Generated/OrbitStars.asset']),['LaunchLab','OrbitLab']);
   assert.deepEqual(impact(['unity/SpaceDragon/ProjectSettings/ProjectSettings.asset']),Object.keys(exe));
 });
+test('reopen every practice route that shares an edited save path',()=>{
+  for (const path of ['Playground/Runtime/PlaygroundGame.cs','Traversal/Core/PlaygroundSession.cs'])
+    assert.deepEqual(impact([root+path]),['LukePlayground','RelayRun']);
+  assert.deepEqual(impact([root+'Traversal/Core/PracticeSavePair.cs.meta']),['LukePlayground','LukeArena','RelayRun']);
+  assert.deepEqual(impact([root+'Playground/Runtime/ArenaGame.cs']),['LukeArena']);
+  assert.deepEqual(impact([root+'Traversal/Core/RelayRunProgress.cs']),['RelayRun']);
+});
 test('route model, script, audio and shader changes to the right retest',()=>{
   assert.deepEqual(impact([root+'Dogfight/Imported/dragon-oscar-v001.glb'] ),['Dogfight']);
   assert.equal(route(root+'TownDrive/Imported/Meshes/minivan-detailed.glb').label,'Van & cockpit');

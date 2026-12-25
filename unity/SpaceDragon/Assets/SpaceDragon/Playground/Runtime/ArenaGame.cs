@@ -65,6 +65,7 @@ namespace SpaceDragon.Playground
         private ArenaLayout layout;
         private ArenaSession session;
         private IPlaygroundStore store;
+        private PracticeSavePair savePair;
         private string saveNotice = "", toast = "";
         private bool paused, confirmReset, initialized;
         private float toastTime, clock, lifted;
@@ -154,39 +155,25 @@ namespace SpaceDragon.Playground
         // ---------- Saving: stars and counters only ----------
         private void LoadSave()
         {
-            var status = session.Restore(store.Read(SaveKey));
-            if (status == ArenaSaveStatus.Unreadable)
-            {
-                // An unreadable save falls back to the last one that was known to be good.
-                var recovered = session.Restore(store.Read(BackupKey));
-                saveNotice = recovered == ArenaSaveStatus.Restored ? "Your last arena save could not be read. An earlier one was restored." : "Your arena save could not be read. Starting fresh.";
-                if (recovered != ArenaSaveStatus.Restored) session.Restore(null);
-            }
-            else if (status == ArenaSaveStatus.Newer) saveNotice = "These stars are from a newer build. They are kept safe and will not be changed.";
+            savePair = new PracticeSavePair(SaveKey, BackupKey, store.Read, store.Write, store.Flush, session.CheckSave);
+            var status = session.Restore(savePair.Load());
+            if (savePair.Notice.Length > 0) saveNotice = savePair.Notice;
+            else if (savePair.UsedBackup) saveNotice = "An earlier arena save was restored.";
+            else if (status == ArenaSaveStatus.Unreadable) saveNotice = "Your arena save could not be read. Starting fresh.";
             else saveNotice = "";
         }
 
         private void SaveNow()
         {
-            if (session == null || store == null) return;
-            string current = store.Read(SaveKey);
-            string text = session.SaveText(current);
-            if (text == null || text == current) return;
-            ArenaSession.Decode(layout, current, out var status);
-            if (status == ArenaSaveStatus.Restored) store.Write(BackupKey, current);
-            store.Write(SaveKey, text);
-            store.Flush();
+            if (session == null || savePair == null || !session.MayWriteSave) return;
+            if (!savePair.Save(session.SaveText, session.HasScores)) saveNotice = savePair.Notice;
         }
 
         private void ResetStars()
         {
-            string current = store.Read(SaveKey);
-            string text = session.ResetText();
-            if (text == null) { saveNotice = "These stars are from a newer build and were left alone."; return; }
-            ArenaSession.Decode(layout, current, out var status);
-            if (status == ArenaSaveStatus.Restored) store.Write(BackupKey, current);
-            store.Write(SaveKey, text);
-            store.Flush();
+            string text = ArenaSession.Encode(layout, new ArenaProgress());
+            if (!savePair.Save(_ => text)) { saveNotice = savePair.Notice; return; }
+            session.Restore(text);
             saveNotice = "Stars cleared.";
             cameraYaw = (float)session.State.hero.yaw;
             cameraReady = false;

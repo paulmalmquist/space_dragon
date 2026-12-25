@@ -157,6 +157,19 @@ namespace SpaceDragon.Traversal
             return ordered.ToArray();
         }
 
+        private bool MissingSignal(PlaygroundSave save) =>
+            World.id == "relay-run" && Array.IndexOf(save.collected, RelayRunData.Receiver) >= 0 &&
+            Array.Exists(World.sparks, spot => Array.IndexOf(save.collected, spot.id) < 0);
+
+        public PracticeRecord CheckSave(string text)
+        {
+            var save = Decode(text, out var status);
+            if (status == PlaygroundSaveStatus.Fresh) return PracticeRecord.Empty;
+            if (status == PlaygroundSaveStatus.Newer) return PracticeRecord.Newer;
+            return save == null || save.world != World.id || MissingSignal(save)
+                ? PracticeRecord.Damaged : PracticeRecord.Good;
+        }
+
         /// <summary>Applies stored text. Unknown sparks are dropped and an unusable position falls back to the spawn.</summary>
         public PlaygroundSaveStatus Restore(string text)
         {
@@ -170,6 +183,8 @@ namespace SpaceDragon.Traversal
                 return save == null ? status : PlaygroundSaveStatus.Unreadable;
             }
             foreach (var spark in World.sparks) if (Array.IndexOf(save.collected, spark.id) >= 0) collected.Add(spark.id);
+            // With no intact backup, keep real signals without unlocking an unearned flight.
+            if (MissingSignal(save)) collected.Remove(RelayRunData.Receiver);
             bool usable = TraversalGeometry.Finite(save.x) && TraversalGeometry.Finite(save.z) && TraversalGeometry.Finite(save.yaw) &&
                 TraversalGeometry.IsStandable(World, save.x, save.z, tuning);
             if (usable) Place(save.x, save.z, save.yaw);
@@ -210,7 +225,7 @@ namespace SpaceDragon.Traversal
             if (!int.TryParse(lines[0].Substring(prefix.Length), NumberStyles.None, CultureInfo.InvariantCulture, out int version) || version < 1) return null;
             if (version > PlaygroundSave.CurrentVersion) { status = PlaygroundSaveStatus.Newer; return null; }
             var save = new PlaygroundSave { version = version };
-            bool hasWorld = false, hasX = false, hasZ = false, hasYaw = false;
+            bool hasWorld = false, hasCollected = false, hasX = false, hasZ = false, hasYaw = false;
             for (int index = 1; index < lines.Length; index++)
             {
                 int split = lines[index].IndexOf('=');
@@ -218,14 +233,22 @@ namespace SpaceDragon.Traversal
                 string key = lines[index].Substring(0, split), value = lines[index].Substring(split + 1);
                 switch (key)
                 {
-                    case "world": save.world = value; hasWorld = value.Length > 0; break;
+                    case "world":
+                        if (hasWorld || value.Length == 0) return null;
+                        hasWorld = true;
+                        save.world = value;
+                        break;
                     case "x": hasX = Number(value, out save.x); break;
                     case "z": hasZ = Number(value, out save.z); break;
                     case "yaw": hasYaw = Number(value, out save.yaw); break;
-                    case "collected": save.collected = value.Length == 0 ? Array.Empty<string>() : value.Split(','); break;
+                    case "collected":
+                        if (hasCollected) return null;
+                        hasCollected = true;
+                        save.collected = value.Length == 0 ? Array.Empty<string>() : value.Split(',');
+                        break;
                 }
             }
-            if (!hasWorld) return null;
+            if (!hasWorld || !hasCollected) return null;
             // A damaged position still keeps the sparks: Restore falls back to the spawn.
             if (!hasX || !hasZ || !hasYaw) { save.x = double.NaN; save.z = double.NaN; save.yaw = double.NaN; }
             status = PlaygroundSaveStatus.Restored;

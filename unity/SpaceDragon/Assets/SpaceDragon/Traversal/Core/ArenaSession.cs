@@ -158,6 +158,21 @@ namespace SpaceDragon.Traversal
             return Encode(Layout, merged);
         }
 
+        public PracticeRecord CheckSave(string text)
+        {
+            Decode(Layout, text, out var status);
+            if (status == ArenaSaveStatus.Fresh) return PracticeRecord.Empty;
+            if (status == ArenaSaveStatus.Newer) return PracticeRecord.Newer;
+            return status == ArenaSaveStatus.Restored ? PracticeRecord.Good : PracticeRecord.Damaged;
+        }
+
+        // Never let an idle visit merge its old rewards back over a deliberate clear.
+        public bool HasScores(string text)
+        {
+            var p = Decode(Layout, text, out _);
+            return p != null && (p.course.Count > 0 || p.ringBest > 0 || p.quiet > 0 || p.stealthStars > 0);
+        }
+
         /// <summary>Starts a fresh visit from stored text. Unusable text is ignored; a newer build's save is preserved.</summary>
         public ArenaSaveStatus Restore(string text)
         {

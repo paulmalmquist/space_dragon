@@ -14,15 +14,18 @@ export const routes = {
   ]],
   LukePlayground: ['Luke’s Playground','Playset · swing · rooftop','Playground/Generated/LukePlayground.unity',[
     'Sprint past the desk, grab, swing and release. The landing stays visible and momentum carries through release.',
-    'Miss a tether on purpose, recover and land on the house roof. Return with sparks. Compare the same jump in Relay Run. Use Arena for the climbable wall.'
+    'Miss a tether on purpose, recover and land on the house roof. Return with sparks. Compare the same jump in Relay Run. Use Arena for the climbable wall.',
+    'Reload with sparks after a broken primary. Try a reset with a newer backup. Keep both copies, show the warning and leave the current sparks alone.'
   ]],
   LukeArena: ['Luke’s Arena','Ability course · ring · stealth yard','Playground/Generated/LukeArena.unity',[
     'Climb and recover from a miss. In the ring, press T near Dad for a throw and farther away for a stun. Check that the two cues are distinct.',
-    'Enter the stealth yard. Dad stops at the gate. Confirm quiet takedown, warning, safe retry and pickup. Keep the vault as a future station.'
+    'Enter the stealth yard. Dad stops at the gate. Confirm quiet takedown, warning, safe retry and pickup. Keep the vault as a future station.',
+    'Combine two visits with all five pickups. Reload with a course star and no invented time. Clear the stars, save from the older visit and verify the clear survives.'
   ]],
   RelayRun: ['Relay Run','District · bridge · return flight','Playground/Generated/RelayRun.unity',[
     'Collect three signals and swing under the bridge. Climb to the summit, pause and reload. All signals persist in practice only.',
-    'Board the dragon and fly home missing every ring. Check that the goal stays visible across the camera switch and the practice save never grants a campaign reward.'
+    'Board the dragon and fly home missing every ring. Check that the goal stays visible across the camera switch and the practice save never grants a campaign reward.',
+    'Reload a rooftop save with a missing signal. Recover an intact backup or keep only the real signals. Flight and gate scores require all three signals and the receiver.'
   ]],
   Dogfight: ['Dogfight','Oscar · weapons · repair','Dogfight/Generated/Dogfight.unity',[
     'Check the selected hull and two wing mounts from chase and cockpit views. Roll, dodge, hit with both lasers, charge breath, take damage and repair while steering.',
@@ -87,7 +90,8 @@ export function route(path) {
     if (/^(Playground|Traversal)\//.test(p)) {
       if (/Arena/.test(p)) return assign('Stealth & assistance',arena);
       if (/Relay/.test(p)) return assign('District & signals',relay);
-      if (/LukePlaygroundScene|PlaygroundGame|PlaygroundSession|PlaygroundCoreTests|LukePlaygroundData/.test(p))
+      if (/PlaygroundGame|PlaygroundSession/.test(p)) return assign('Playset & movement',play,relay);
+      if (/LukePlaygroundScene|PlaygroundCoreTests|LukePlaygroundData/.test(p))
         return assign('Playset & movement',play);
       return assign('Shared movement & avatar',...movement);
     }

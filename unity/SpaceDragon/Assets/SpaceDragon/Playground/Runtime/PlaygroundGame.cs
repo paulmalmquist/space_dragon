@@ -69,6 +69,7 @@ namespace SpaceDragon.Playground
         private TraversalWorld world;
         private PlaygroundSession session;
         private IPlaygroundStore store;
+        private PracticeSavePair savePair;
         private PlaygroundSave lastGood;
         private string saveNotice = "";
         private bool paused, confirmReset, initialized;
@@ -148,19 +149,12 @@ namespace SpaceDragon.Playground
         // ---------- Saving ----------
         private void LoadSave()
         {
-            string primary = store.Read(ActiveSaveKey);
+            savePair = new PracticeSavePair(ActiveSaveKey, ActiveBackupKey, store.Read, store.Write, store.Flush, session.CheckSave);
+            string primary = savePair.Load();
             var status = session.Restore(primary);
-            if (status == PlaygroundSaveStatus.Unreadable)
-            {
-                // An unreadable save falls back to the last one that was known to be good.
-                primary = store.Read(ActiveBackupKey);
-                var recovered = session.Restore(primary);
-                saveNotice = recovered == PlaygroundSaveStatus.Restored || recovered == PlaygroundSaveStatus.RecoveredPosition
-                    ? "Your last practice save could not be read. An earlier one was restored."
-                    : "Your practice save could not be read. Starting fresh.";
-                if (recovered == PlaygroundSaveStatus.Unreadable || recovered == PlaygroundSaveStatus.Newer) session.Reset();
-            }
-            else if (status == PlaygroundSaveStatus.Newer) saveNotice = "This save is from a newer build. It is kept safe and will not be changed.";
+            if (savePair.Notice.Length > 0) saveNotice = savePair.Notice;
+            else if (savePair.UsedBackup) saveNotice = "An earlier practice save was restored.";
+            else if (status == PlaygroundSaveStatus.Unreadable) saveNotice = "Your practice save could not be read. Starting fresh.";
             else if (status == PlaygroundSaveStatus.RecoveredPosition) saveNotice = IsRelay ? "Signals restored. Back at the plaza." : "Sparks restored. You start back in the living room.";
             else saveNotice = "";
             if (IsRelay && session.IsCollected(RelayRunData.Receiver))
@@ -180,32 +174,30 @@ namespace SpaceDragon.Playground
 
         private void SaveNow()
         {
-            if (session == null || store == null || !session.MayWriteSave) return;
+            if (session == null || savePair == null || !session.MayWriteSave) return;
             var save = session.Snapshot(lastGood);
-            lastGood = save;
             string text = PlaygroundSession.Encode(save);
             if (IsRelay && district != null) savedRelayBest = district.Best;
-            if (IsRelay && savedRelayBest >= 0) text += "gates=" + savedRelayBest + "\n";
-            string current = store.Read(ActiveSaveKey);
-            if (current == text) return;
-            PlaygroundSession.Decode(current, out var status);
-            if (status == PlaygroundSaveStatus.Restored) store.Write(ActiveBackupKey, current);
-            store.Write(ActiveSaveKey, text);
-            store.Flush();
+            if (IsRelay && session.IsCollected(RelayRunData.Receiver) && savedRelayBest >= 0)
+                text += "gates=" + savedRelayBest + "\n";
+            if (savePair.Save(_ => text)) lastGood = save;
+            else saveNotice = savePair.Notice;
         }
 
         private void ResetPractice()
         {
+            var fresh = new PlaygroundSave { world = world.id, x = world.spawn.x, z = world.spawn.z, yaw = world.spawn.yaw };
+            if (!savePair.Save(_ => PlaygroundSession.Encode(fresh))) { saveNotice = savePair.Notice; return; }
             session.Reset();
             if (IsRelay)
             {
+                savedRelayBest = -1;
                 district.Restore(-1);
                 avatar.gameObject.SetActive(true);
             }
-            lastGood = null;
+            lastGood = fresh;
             saveNotice = IsRelay ? "Relay reset." : "Practice reset.";
             celebration = 0;
-            SaveNow();
             RefreshSparks();
             cameraYaw = (float)session.Hero.yaw;
             cameraReady = false;

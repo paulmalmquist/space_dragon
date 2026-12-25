@@ -34,30 +34,33 @@ Player target under `unity/SpaceDragon/Builds/` · `TownDriveWindows/TownDrive.e
 
 ### 3 · Luke’s Playground
 
-[Playset · swing · rooftop](unity/SpaceDragon/Assets/SpaceDragon/Playground/Editor/LukePlaygroundScene.cs) · [Route receipt](docs/reports/2026-12-21-phase-0/LukePlayground.md) · 55 assigned files
+[Playset · swing · rooftop](unity/SpaceDragon/Assets/SpaceDragon/Playground/Editor/LukePlaygroundScene.cs) · [Route receipt](docs/reports/2026-12-21-phase-0/LukePlayground.md) · 57 assigned files
 
 Player target under `unity/SpaceDragon/Builds/` · `Playground/Windows/LukePlayground.exe`
 
 - [ ] Sprint past the desk, grab, swing and release. The landing stays visible and momentum carries through release.
 - [ ] Miss a tether on purpose, recover and land on the house roof. Return with sparks. Compare the same jump in Relay Run. Use Arena for the climbable wall.
+- [ ] Reload with sparks after a broken primary. Try a reset with a newer backup. Keep both copies, show the warning and leave the current sparks alone.
 
 ### 4 · Luke’s Arena
 
-[Ability course · ring · stealth yard](unity/SpaceDragon/Assets/SpaceDragon/Playground/Editor/LukeArenaScene.cs) · [Route receipt](docs/reports/2026-12-21-phase-0/LukeArena.md) · 63 assigned files
+[Ability course · ring · stealth yard](unity/SpaceDragon/Assets/SpaceDragon/Playground/Editor/LukeArenaScene.cs) · [Route receipt](docs/reports/2026-12-21-phase-0/LukeArena.md) · 65 assigned files
 
 Player target under `unity/SpaceDragon/Builds/` · `Arena/Windows/LukeArena.exe`
 
 - [ ] Climb and recover from a miss. In the ring, press T near Dad for a throw and farther away for a stun. Check that the two cues are distinct.
 - [ ] Enter the stealth yard. Dad stops at the gate. Confirm quiet takedown, warning, safe retry and pickup. Keep the vault as a future station.
+- [ ] Combine two visits with all five pickups. Reload with a course star and no invented time. Clear the stars, save from the older visit and verify the clear survives.
 
 ### 5 · Relay Run
 
-[District · bridge · return flight](unity/SpaceDragon/Assets/SpaceDragon/Playground/Editor/RelayRunScene.cs) · [Route receipt](docs/reports/2026-12-21-phase-0/RelayRun.md) · 56 assigned files
+[District · bridge · return flight](unity/SpaceDragon/Assets/SpaceDragon/Playground/Editor/RelayRunScene.cs) · [Route receipt](docs/reports/2026-12-21-phase-0/RelayRun.md) · 60 assigned files
 
 Player target under `unity/SpaceDragon/Builds/` · `RelayRun/Windows/RelayRun.exe`
 
 - [ ] Collect three signals and swing under the bridge. Climb to the summit, pause and reload. All signals persist in practice only.
 - [ ] Board the dragon and fly home missing every ring. Check that the goal stays visible across the camera switch and the practice save never grants a campaign reward.
+- [ ] Reload a rooftop save with a missing signal. Recover an intact backup or keep only the real signals. Flight and gate scores require all three signals and the receiver.
 
 ### 6 · Dogfight
 
@@ -89,7 +92,7 @@ Player target under `unity/SpaceDragon/Builds/` · `LaunchWindows/SpaceDragonLau
 
 ## Asset groups
 
-2971 unique tracked files in 32 groups. Counts include scripts, settings, source records and comparison assets. Shared files appear once here. Scene assignments identify where to retest a change. They do not establish runtime use. The [offline index](tools/environments/README.md) lists individual files.
+2973 unique tracked files in 32 groups. Counts include scripts, settings, source records and comparison assets. Shared files appear once here. Scene assignments identify where to retest a change. They do not establish runtime use. The [offline index](tools/environments/README.md) lists individual files.
 
 For each affected group, check rights and source, scale, pivots, collisions, material and sound at player distance, reverse travel, performance and rollback. Preserve metadata. Respect [protected items](docs/decisions/2026-12-24-assets-without-review.md).
 
@@ -110,11 +113,11 @@ For each affected group, check rights and source, scale, pivots, collisions, mat
 - [ ] **Orbit scenery** · 32 · Dogfight
 - [ ] **Oscar hull & equipment** · 252 · Dogfight
 - [ ] **Planting & wildlife** · 120 · TownDrive
-- [ ] **Playset & movement** · 5 · LukePlayground
+- [ ] **Playset & movement** · 5 · LukePlayground, RelayRun
 - [ ] **Pod comparison** · 16 · FirstContact
 - [ ] **Pod, SOS & projection** · 7 · FirstContact
 - [ ] **Roads & crossings** · 104 · TownDrive
-- [ ] **Shared movement & avatar** · 31 · LukePlayground, LukeArena, RelayRun
+- [ ] **Shared movement & avatar** · 33 · LukePlayground, LukeArena, RelayRun
 - [ ] **Shared renderer & instrumentation** · 6 · FirstContact, TownDrive, LukePlayground, LukeArena, RelayRun, Dogfight, LaunchLab, OrbitLab
 - [ ] **Signal & suit sound bank** · 9 · FirstContact
 - [ ] **Stealth & assistance** · 7 · LukeArena
