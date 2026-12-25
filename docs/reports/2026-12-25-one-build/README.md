@@ -48,6 +48,10 @@ Every record on GitHub says no Unity run happened. One did. On Monday, December 
 - every game script compiled against the engine and package files copied from Monday's own build, for the game and for the Editor. Nothing new broke compared with the version Unity really built on Monday.
 - every model, sound and generated-code check that the Windows scripts run before they open Unity, for all seven games, the Dogfight included
 
+**On GitHub, too.** Every check passed on `70c002e`: [the game and code checks](https://github.com/paulmalmquist/space_dragon/actions/runs/51811656679), which play the five browser games start to finish as a visitor would get them, and [the controller checks](https://github.com/paulmalmquist/space_dragon/actions/runs/51811656691).
+
+**The Lenovo's steps were rehearsed on Linux,** up to the moment Unity opens: take the new version, set the last games aside, plan all seven builds, and open an old game from the menu in the meantime.
+
 **NOT TESTED:** opening this version in Unity, building it, or playing it.
 
 ## 3. What would have stopped the next run
