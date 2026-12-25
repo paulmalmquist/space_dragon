@@ -1,0 +1,225 @@
+// Run at the game checkout root. This file can also live outside the checkout.
+// Use that checkout's scene names, drivers and validators, never another build's.
+import assert from 'node:assert/strict';
+import { execFileSync, spawnSync } from 'node:child_process';
+import { createHash } from 'node:crypto';
+import { existsSync, mkdirSync, readFileSync, readdirSync, rmdirSync, statSync } from 'node:fs';
+import { dirname, join, resolve } from 'node:path';
+import { pathToFileURL } from 'node:url';
+
+const local = name => import(pathToFileURL(resolve('tools/phase0',name+'.mjs')));
+const { exe, summarize } = await local('measure');
+const { mediaFiles } = await local('media');
+const { outcomes } = await local('player');
+const ids = Object.keys(exe);
+const players = ids.filter(id => id !== 'OrbitLab');
+const editor = '6000.6.7f1';
+const branch = 'integrate/story-to-build';
+const digest = bytes => createHash('sha256').update(bytes).digest('hex');
+const decode = bytes => JSON.parse(bytes.toString('utf8').replace(/^\uFEFF/,''));
+const read = path => decode(readFileSync(path));
+const guid = value => value.replaceAll('-','').toLowerCase();
+const video = id => mediaFiles[ids.indexOf(id)+1];
+const group = id => id === 'LaunchLab' ? [id,'OrbitLab'] : [id];
+
+function validateBuild(root, builds, row, id, web = false) {
+  const output = web ? 'DogfightWeb' : exe[id];
+  const target = web ? 'WebGL' : 'StandaloneWindows64';
+  const folder = join(builds,web ? output : dirname(output));
+  const file = id === 'TownDrive' ? 'town-drive-build-receipt.json' : 'build-receipt.json';
+  assert(row?.id === id && row.build === 'BUILT' && !row.error && row.target === target, 'check the build log');
+  if (id !== 'OrbitLab') {
+    assert(Number.isInteger(row.total) && row.total > 0 && row.passed === row.total, 'check Unity tests');
+    if (id === 'TownDrive') assert(row.total === 101,'check the 87 EditMode and 14 scene cases');
+  }
+  assert(/^BuildReceipts\/[\w-]+\/[\w-]+\.json$/.test(row.receipt),'invalid receipt path');
+  const bytes = readFileSync(join(root,row.receipt));
+  assert(digest(bytes) === row.buildId && digest(readFileSync(join(folder,file))) === row.buildId,
+    'archived and installed receipts must match');
+  const info = decode(bytes);
+  assert(info.target === target && info.result === 'Succeeded' && info.unityVersion === editor &&
+    info.bytes > 0 && info.output === 'Builds/'+output,'check target, output and Editor');
+  const files = web ? ['index.html'] : [output.split('/').at(-1),'UnityPlayer.dll',
+    output.split('/').at(-1).replace(/\.exe$/,'_Data/globalgamemanagers')];
+  const present = name => {
+    const s = statSync(join(folder,name),{throwIfNoEntry:false});
+    return s?.isFile() && s.size > 0;
+  };
+  assert(files.every(present),'incomplete player');
+  if (web) assert(readdirSync(join(folder,'Build')).some(n=>/\.wasm/.test(n) && present('Build/'+n)),'missing wasm');
+  return info;
+}
+
+// Check the actual run, including engine errors. A timing digest by itself
+// only shows that intervals were collected, even on a failed encounter.
+function driver(root, logs, id, mode, info) {
+  const name = id === 'OrbitLab' ? 'LaunchLab' : id;
+  const pattern = new RegExp('^Logs/[A-Za-z0-9_-]+/'+name+'-'+mode+'-[A-Za-z0-9_-]+/run[.]json$');
+  const path = logs?.findLast(p=>pattern.test(p));
+  assert(path,'missing '+mode+' logs');
+  const run = read(join(root,path));
+  assert(run.complete === true && run.recording === false && run.fixedStep === false && run.guid &&
+    (!info.buildGuid || guid(run.guid) === guid(info.buildGuid)), 'wrong or incomplete player run');
+  const log = readFileSync(join(root,dirname(path),'player.log'),'utf8');
+  assert(!/^(?:.*?Exception:|Shader error in)/m.test(log),'inspect the player error');
+  const checks = outcomes(run,id);
+  assert(checks.length && checks.every(c=>c.passed) && run.events.some(e=>e.endsWith('[P0] DONE')),
+    'inspect failed or missing route checks');
+  if (mode === 'reload') {
+    for (const checkpoint of ['Map pod=1 installed=0 notes=0','Complete pod=1 installed=1 notes=1']) {
+      assert(checks.filter(c=>c.name === 'restored '+checkpoint).length === 2,'check both checkpoint reloads');
+    }
+  }
+  return run.guid;
+}
+
+function timed(root, row, info, revision) {
+  if (row.timingSha256 == null) {
+    assert(!existsSync(join(root,'Performance',row.id+'.json')),'archive unlinked timing first');
+    return false;
+  }
+  const bytes = readFileSync(join(root,'Performance',row.id+'.json'));
+  assert(digest(bytes) === row.timingSha256,'changed timing');
+  const m = decode(bytes);
+  assert(m.scene === row.id && m.revision === revision && m.buildId === row.buildId &&
+    m.source === 'Unity' && m.recording === false && m.fixedStep === false,'wrong measurement');
+  summarize(m.frames);
+  assert(m.checks?.length && m.checks.every(c=>c.passed === true),'check the timed route');
+  assert.equal(driver(root,m.logs,row.id,'time',info),m.guid,'wrong timing GUID');
+  return true;
+}
+
+export function plan(repo, revision) {
+  const root = join(repo,'artifacts/phase-0-review');
+  const builds = join(repo,'unity/SpaceDragon/Builds');
+  const summary = join(root,'BuildReceipts/windows.json');
+  const report = existsSync(summary) ? read(summary) : null;
+  const build = [], play = [], film = [], blocked = [], measured = [];
+  const result = {build,play,film,blocked,measured};
+  if (report) {
+    assert(report.schema === 1 && report.revision === revision && report.editor === editor &&
+      report.preflight === 'PASS' && /^[\w-]+$/.test(report.runId) && report.runId,'archive mismatched or failed preflight evidence first');
+    assert(report.scenes.length === ids.length && ids.every(id=>report.scenes.some(r=>r.id===id)),
+      'missing or duplicate scene');
+  }
+  const row = id => report?.scenes.find(r=>r.id===id);
+  for (const id of players) {
+    const scenes = group(id);
+    try {
+      const current = row(id);
+      if (!report || scenes.every(s=>row(s).build==='NOT TESTED' && !row(s).error && !row(s).receipt && !row(s).timingSha256)) {
+        assert(!existsSync(join(builds,exe[id])) && !scenes.some(s=>existsSync(join(root,video(s))) || existsSync(join(root,'Performance',s+'.json'))) &&
+          !(id==='Dogfight' && existsSync(join(builds,'DogfightWeb/index.html'))),'preserve existing player or recordings first');
+        build.push(id);
+        continue;
+      }
+      const info = validateBuild(root,builds,current,id);
+      if (id==='Dogfight') {
+        try { validateBuild(root,builds,current.web,id,true); }
+        catch (e) { blocked.push('Dogfight Web: '+e.message); }
+      }
+      if (id==='LaunchLab') {
+        assert(row('OrbitLab').buildId===current.buildId,'check shared Orbit receipt');
+        validateBuild(root,builds,row('OrbitLab'),'OrbitLab');
+      }
+      const done = scenes.map(s=>timed(root,row(s),info,revision));
+      if (!done.every(Boolean)) {
+        assert(!done.some(Boolean),'inspect partial launch timing');
+        play.push([id,'time']);
+        continue;
+      }
+      measured.push(...scenes);
+      if (id==='FirstContact') {
+        if (!current.checks?.length) { play.push([id,'reload']); continue; }
+        assert(current.checks.every(c=>c.passed === true),'failed reload');
+        driver(root,current.logs,id,'reload',info);
+      }
+      const takes = scenes.map(s=>existsSync(join(root,video(s))));
+      if (takes.every(Boolean)) continue; // Never infer review or replace a take.
+      assert(id!=='TownDrive' && !takes.some(Boolean),'recover the rehearsal or archive the partial takes');
+      film.push([id,'film']);
+    } catch (e) { blocked.push(id+': '+e.message); }
+  }
+  return result;
+}
+
+function run(command,...args) {
+  const child = spawnSync(command,args,{windowsVerbatimArguments:command==='cmd.exe',stdio:['ignore','inherit','inherit']});
+  if (child.error) throw child.error;
+  return child.status === 0;
+}
+function managed() {
+  const tests = readdirSync('tests').filter(n=>/^phase0-.*\.test\.mjs$/.test(n)).map(n=>'tests/'+n);
+  assert(tests.length,'No Phase 0 tests found');
+  let ok = run(process.execPath,'--test',...tests);
+  for (const name of ['contact-statetest','town-journey-tests','traversal-parity/editmode','dogfight-statetest','launch-statetest']) {
+    ok = run('dotnet','test','tools/unity/'+name,'-c','Release','--nologo') && ok;
+  }
+  ok = run('dotnet','run','--project','tools/unity/traversal-parity/harness','-c','Release') && ok;
+  for (const name of ['contact-compile','playground-compile','dogfight-compile']) {
+    ok = run('dotnet','build','tools/unity/'+name,'-c','Release','--nologo') && ok;
+  }
+  ok = run('dotnet','build','tools/unity/contact-compile','-c','Release','--nologo',
+    '--no-restore','--no-incremental','-p:DefineConstants=UNITY_WEBGL') && ok;
+  if (!ok) process.exitCode = 1;
+  console.log('Engine-free checks only. Unity players and family play remain separate.');
+}
+const git = (...args)=>execFileSync('git',args,{encoding:'utf8'}).trim();
+function windows(revision) {
+  assert(process.platform==='win32','Use --check here. Native runs require the Lenovo.');
+  const guard = () => {
+    assert(git('branch','--show-current')===branch && git('rev-parse','HEAD')===revision,'check the integration checkout');
+    assert(run('powershell.exe','-NoProfile','-NonInteractive','-Command',
+      'if (Get-Process Unity,SpaceDragon,TownDrive,LukePlayground,LukeArena,RelayRun,SpaceDragonDogfight,SpaceDragonLaunch -ErrorAction SilentlyContinue | Where-Object { $_.Name -ne "Unity" -or $_.Path -notlike "*\\WindowsApps\\UnityTechnologies.UnityCLI_*\\app\\unity.exe" }) { exit 1 }; exit 0'),
+      'another Editor or player is active');
+  };
+  guard();
+  git('merge-base','--is-ancestor','origin/'+branch,revision);
+  // A documentation update on main does not invalidate a tested player.
+  // Check changes introduced on main since the common base, not integration-only files.
+  const changes = git('diff','--name-only','HEAD...origin/main','--','unity/SpaceDragon',
+    'tools/phase0','tools/unity','Run Phase 0.cmd','Record Space Dragon.cmd');
+  assert(!changes,'Reconcile new Unity or runner changes before starting');
+  const root = resolve('artifacts/phase-0-review');
+  const lock = join(root,'next.lock');
+  mkdirSync(root,{recursive:true});
+  mkdirSync(lock);
+  try {
+    const snapshot = () => plan(process.cwd(),revision);
+    const initial = snapshot();
+    const attempted = new Set();
+    let ok = true;
+    if (initial.build.length) {
+      guard();
+      // Only IDs from the fixed list above can reach cmd.exe.
+      const args = ' -Scenes '+initial.build.join(',')+(initial.build.includes('TownDrive')?' -UseRecordLauncher':'');
+      ok = run('cmd.exe','/d','/s','/c','call "Run Phase 0.cmd"'+args);
+      if (!existsSync(join(root,'BuildReceipts/windows.json'))) throw Error('Check the build logs');
+    }
+    for (;;) {
+      guard();
+      const state = snapshot();
+      const next = [...state.play,...state.film].find(job=>!attempted.has(job.join('/')));
+      if (!next) break;
+      attempted.add(next.join('/'));
+      if (!run(process.execPath,'tools/phase0/player.mjs',...next)) ok = false;
+    }
+    if (ids.some(id=>existsSync(join(root,video(id)))))
+      ok = run(process.execPath,'tools/phase0/media.mjs','inspect') && ok;
+    ok = run(process.execPath,'tools/phase0/review.mjs') && ok;
+    const end = snapshot();
+    console.log(end);
+    if (!ok || end.blocked.length || end.build.length || end.play.length || end.film.length) process.exitCode = 1;
+    console.log('Check recordings and Dogfight browser evidence separately. No play signoff.');
+  } finally { rmdirSync(lock); }
+}
+if (import.meta.main) {
+  const mode = process.argv[2] ?? '--plan';
+  assert(process.argv.length <= 3 && ['--plan','--check','--run'].includes(mode),'Use --plan, --check or --run');
+  if (mode==='--check') managed();
+  else {
+    const revision = git('rev-parse','HEAD');
+    if (mode==='--run') windows(revision);
+    else console.log({revision,platform:process.platform,...plan(process.cwd(),revision)});
+  }
+}

@@ -1,0 +1,27 @@
+# Keep building Space Dragon
+
+**Next playable goal** · Get the journey from home, Luke’s Arena with Dad and Dogfight running on the Lenovo. One nudge is enough. The agent handles the setup, retries, recordings and technical checks.
+
+**Current checkpoint · December 24** · Both gameplay branches have landed on [integration](https://github.com/paulmalmquist/space_dragon/tree/integrate/story-to-build). The [cloud checks](docs/reports/2026-12-24-keep-building/README.md) passed. The [latest recorded Unity run](docs/reports/2026-12-21-phase-0/README.md) has zero tested frames. The next missing evidence is a real player. An empty cloud folder says nothing about files on the Lenovo.
+
+## On each nudge
+
+1. Fetch current heads. Read [the project rules](AGENTS.md), [the current milestone](docs/plans/CURRENT_MILESTONE.md), the newest integration receipt and the matching local build records when available. Preserve local edits. Check the current branches before acting on this snapshot. Never replay completed merges.
+2. Choose the first unfinished, authorized step below. Execute it, fix first-run failures, and continue independent checks. Keep the work on its designated branch. Treat an old test result as historical when the tested sources change.
+3. Leave one next action with the tested revision and evidence link in this handoff or the designated task receipt. Keep raw logs, recordings, family observations and machine identifiers off GitHub. Report what the player can actually do in fewer than 150 words.
+
+## Pick up the game
+
+| Where | Agent action | Evidence before moving on |
+| --- | --- | --- |
+| Lenovo with the pinned Editor | Follow [Get it playable](docs/plans/astra/1-get-it-playable.md) on integration. Use the [resume command](tools/phase0/README.md#resume-from-a-nudge) to run the unfinished work. Keep one Editor or player active. | Eight scenes in seven players, real test counts, timing and route checks. Launch and Orbit share a build. |
+| Cloud without Unity | Check the latest game changes against [the engine-free checks](tools/phase0/README.md#resume-from-a-nudge). Fix independently reproducible problems within this milestone. If unchanged and passing, use the saved evidence. | C# checks can prove state and checkpoint behavior. They cannot establish pictures, controls or frame rate. |
+| Unity Build Automation already configured by the owner | Follow [the cloud build plan](docs/plans/astra/9-unity-in-the-cloud.md) on its own branch. Start with First Contact and verify that a browser can draw it. | Require the existing setup and free allowance. Never send keys to chat or install the Editor on cloud runners. |
+
+After the native run, verify [both Dogfight browser paths](tools/phase0/dogfight.md), inspect each capture and check the three launch paths from a closed desktop. Return the exact playable files in order. Mark automated input explicitly. Stop at the [first family play](docs/plans/STORY_AND_LEVEL_TESTS.md#4-how-to-test-an-idea-before-building-it) before extending the scenes. A routine nudge cannot supply play observations.
+
+## What comes after that
+
+- **Continue the story.** Reconcile the [existing campaign memory work](https://github.com/paulmalmquist/space_dragon/tree/build/campaign-memory) before writing more save code. Prove in the player that one recovery survives a restart, with no duplicate reward. Follow the [phase order](docs/plans/STORY_TO_BUILD_HANDOFF.md).
+- **Bring Oscar into play.** Keep [Blender comparisons](https://github.com/paulmalmquist/space_dragon/tree/ship-gallery/ship) separate. Once SD-095 passes its prerequisites and appearance work is in scope, try a switchable nozzle detail on the current geometry. The two engines together have a 1,120-triangle contract. Preserve the rig, flight and fallback. Compare matched rear views and combat frame times in the same game build before choosing anything.
+- **Stay focused.** Leave later labs, sites, deployment and paid compute alone unless specifically requested. Continue existing art studies under their own rules. No art signoff is needed from Paul.

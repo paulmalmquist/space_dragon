@@ -99,7 +99,7 @@ function playerEvidence(root, scene, revision, buildId, hash) {
   const path = join(root, 'Performance', scene + '.json');
   if (!buildId || !existsSync(path)) return null;
   const bytes = readFileSync(path);
-  if (hash && createHash('sha256').update(bytes).digest('hex') !== hash) throw Error('Timing file changed');
+  if (createHash('sha256').update(bytes).digest('hex') !== hash) throw Error('Timing digest missing or changed');
   const m = JSON.parse(bytes.toString('utf8').replace(/^\uFEFF/, ''));
   if (m.scene !== scene || m.revision !== revision || m.buildId !== buildId || m.source !== 'Unity' ||
       m.recording !== false || m.fixedStep !== false) throw Error('Mismatched or non-real-time player data');

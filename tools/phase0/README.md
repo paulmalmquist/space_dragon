@@ -2,6 +2,35 @@
 
 Run these commands in Windows PowerShell from the root of `integrate/story-to-build`. Check the [Windows prerequisites](windows.md) first. Use the existing `unity/SpaceDragon` project, keep one Editor or player active at a time and use separate practice saves. See the [eight scene receipts](../../docs/reports/2026-12-21-phase-0/README.md) for routes and missing coverage. Automated input verifies behavior in the built game. The owner and family playtests stay separate.
 
+## Resume from a nudge
+
+The agent runs [next.mjs](next.mjs) from the game repository root using Node 24. The default plan reads the local build and timing records without launching anything.
+
+| Command | Scope |
+| --- | --- |
+| `node tools/phase0/next.mjs --plan` | List missing builds, unfinished rehearsals, captures and problems for the checked-out revision. |
+| `node tools/phase0/next.mjs --check` | Run Phase 0 tests, five .NET 8 suites, traversal comparisons and four reference compiles. No Editor. |
+| `node tools/phase0/next.mjs --run` | On the prepared Lenovo, run the existing launchers for missing scenes, rehearse built players serially, test the First Contact reloads, then capture and inspect movies and refresh the dashboard. |
+
+**Using the helper before it lands on integration.** Follow [the branch instructions](../../docs/plans/astra/1-get-it-playable.md) first. Fetch the helper branch, inspect the file, then run this in PowerShell at the integration root. It copies only the helper to a fresh temporary folder. Existing scripts and the game stay on integration. Standalone fixes to the dashboard and preflight on the helper branch apply only where those files are present.
+
+```powershell
+git fetch origin build/keep-building
+if ($LASTEXITCODE) { throw 'Fetch failed' }
+$helper = Join-Path ([IO.Path]::GetTempPath()) ([guid]::NewGuid().ToString())
+git show origin/build/keep-building:tools/phase0/next.mjs
+if ($LASTEXITCODE) { throw 'Check the helper ref' }
+node -e "require('fs').writeFileSync(process.argv[1],require('child_process').execFileSync('git',['show','origin/build/keep-building:tools/phase0/next.mjs']),{flag:'wx'})" "$helper.mjs"
+if ($LASTEXITCODE) { throw 'Could not stage helper' }
+node "$helper.mjs" --plan
+if ($LASTEXITCODE) { throw 'Resolve the plan error first' }
+node "$helper.mjs" --run
+```
+
+Use the details below for diagnosis or a targeted retry. The helper never switches branches, merges code, starts a server, or overwrites a movie. It checks the integration tip and changes to Unity or runner files on main. Archive unmatched evidence before a fresh run. An interrupted helper may leave `artifacts/phase-0-review/next.lock`. Confirm the old process has stopped before removing that empty directory. For a failed scene, read its logs, repair it and use the existing scene selector. Run the helper again to resume.
+
+A measured route can still have a failed check. The helper reads the driver logs and rejects failed routes, missing encounter counters and incomplete reloads. A movie on disk only prevents a retake. Complete the browser comparison, playback, privacy inspection and owner play separately.
+
 ## 1. Build and test
 
 For a complete run that exercises both [Run Phase 0.cmd](../../Run%20Phase%200.cmd) and [Record Space Dragon.cmd](../../Record%20Space%20Dragon.cmd), run

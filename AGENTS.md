@@ -1,5 +1,7 @@
 # Space Dragon — agent operating rules
 
+For a general request to **keep building Space Dragon**, fetch first and use [the playable game handoff](KEEP_BUILDING.md). A specific task keeps its own scope.
+
 ## Start with the task, not the entire archive
 
 **[SD-110](docs/decisions/2026-12-18-unity-authority.md) · Production authority.** Implement new gameplay in C# in the existing Unity project first. The Windows player is the review target. Preserve browser labs for comparison and features awaiting migration. Never use a browser capture or a managed test as evidence of a Unity player run. See [the Town Drive checks](docs/reports/2026-12-18-unity-journey.md).

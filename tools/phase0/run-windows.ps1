@@ -333,7 +333,7 @@ try {
         $report.blocker = $_.Exception.Message
         "$_ $($_.ScriptStackTrace)" | Out-File "$logs/preflight.log"
         # A failed retry must not replace evidence from a successful preflight.
-        Save-Summary -ArchiveOnly:([bool]$report.previousRunId)
+        Save-Summary -ArchiveOnly:(Test-Path -LiteralPath $summary -PathType Leaf)
         Write-Warning "Failed preflight archived under $receipts. See $logs/preflight.log"
         throw
     }

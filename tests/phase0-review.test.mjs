@@ -126,6 +126,10 @@ test('Unity measurements use raw intervals from matching real-time runs only',t=
   assert.equal(s.segments[0].count,2);
   assert.equal(s.checks[0].passed,true);
   assert.deepEqual(s.issues,['Check threshold']);
+  delete row.timingSha256;
+  writeFileSync(join(receipts,'windows.json'),JSON.stringify(win));
+  assert.equal(read().timing,null);
+  save({});
   writeFileSync(join(root,'Performance',scene+'.json'),JSON.stringify(evidence)+' ');
   assert.equal(read().timing,null);
   for (const invalid of [{revision:'stale'},{buildId:'unknown'},{scene:'TownDrive'},{source:'FFmpeg'},
