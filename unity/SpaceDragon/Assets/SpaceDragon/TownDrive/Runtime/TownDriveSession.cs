@@ -203,6 +203,34 @@ namespace SpaceDragon.TownDrive.Runtime
         public DrivePose Presentation() => Garden != null ? State.Pose()
             : DrivePresentation.Interpolate(Previous,State,Accumulator/DriveSimulation.StepSeconds,Paused);
     }
+    /// <summary>Shared by the road, departure and garden menus. No scrolling hides an action.</summary>
+    public readonly struct TownDrivePauseLayout
+    {
+        public readonly float Left, Top, Width, Height, X, Inner, Half, RightX;
+        public readonly float Header, StatusTop, StatusHeight, ButtonHeight, Step, ResumeWidth;
+        public float Row(int index) => StatusTop + StatusHeight + index * Step;
+
+        public TownDrivePauseLayout(int width, int height)
+        {
+            Width = Math.Min(392, width - 16);
+            Height = Math.Min(312, height - 8);
+            Left = (width - Width) * .5f;
+            Top = (height - Height) * .5f;
+            X = Left + 10;
+            Inner = Width - 20;
+            Half = (Inner - 8) * .5f;
+            RightX = X + Half + 8;
+            ResumeWidth = 96;
+            // Reserve two lines each for a storage warning and the key guide at 320 × 180.
+            float room = Math.Min(1, Math.Max(0, (Height - 172) / 112));
+            ButtonHeight = 24 + (int)(10 * room);
+            Step = ButtonHeight + 3 + (int)(5 * room);
+            Header = Top + 5 + (int)(9 * room);
+            StatusTop = Header + ButtonHeight + 2;
+            StatusHeight = 30 + (int)(10 * room);
+        }
+    }
+
     /// <summary>After pause/focus/reset, a held driving key must return neutral before it can re-arm.</summary>
     public sealed class TownDriveInputLatch
     {

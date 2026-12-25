@@ -579,59 +579,108 @@ namespace SpaceDragon.TownDrive.Runtime
         {
             if(titleStyle==null){titleStyle=new GUIStyle(GUI.skin.label){fontSize=23,fontStyle=FontStyle.Bold};bodyStyle=new GUIStyle(GUI.skin.label){fontSize=14,wordWrap=true};}
             if(!ready){GUI.Box(new Rect(18,18,Math.Min(Screen.width-36,560),100),"");GUI.Label(new Rect(32,28,530,80),string.IsNullOrEmpty(error)?"Preparing Town Drive…":"Town Drive could not start: "+error,bodyStyle);return;}
-            var state = session.State;
+            if (session.Paused) { DrawPauseMenu(); return; }
             if (session.Garden == null)
             {
-                if (!session.Paused && session.Departure==null) navigator.Draw(session, renderedPose.speed, save.Status);
+                if (session.Departure == null) navigator.Draw(session, renderedPose.speed, save.Status);
                 DrawDeparture(session.Departure);
             }
             DrawJourney();
-            if (!session.Paused) DrawTransition();
-            if(GUI.Button(new Rect(Screen.width-110,18,94,30),session.Paused?"Resume":"Pause"))TogglePause();
-            if(!session.Paused)return;
-            float x=Screen.width/2f-180,y=Screen.height/2f-176;GUI.Box(new Rect(x,y,360,352),"");
-            if (GUI.Button(new Rect(x+22, y+307, 316, 32), steadyCamera ? "Steady camera on   ·   M" : "Steady camera off   ·   M"))
-                steadyCamera = !steadyCamera;
+            DrawTransition();
+            if (GUI.Button(new Rect(Screen.width - 110, 18, 94, 30), "Pause")) TogglePause();
+        }
+
+        private GUIStyle pauseText;
+        private readonly GUIContent menuContent = new GUIContent();
+
+        private void PauseLabel(Rect rect, string text, GUIStyle style, int size)
+        {
+            menuContent.text = text;
+            style.fontSize = size;
+            while (style.fontSize > 11 && style.CalcHeight(menuContent, rect.width) > rect.height)
+                style.fontSize--;
+            GUI.Label(rect, menuContent, style);
+        }
+
+        private void DrawPauseMenu()
+        {
+            var box = new TownDrivePauseLayout(Screen.width, Screen.height);
+            if (pauseText == null)
+            {
+                pauseText = new GUIStyle(bodyStyle) { alignment = TextAnchor.MiddleLeft, padding = new RectOffset() };
+                titleStyle.alignment = TextAnchor.MiddleLeft;
+                titleStyle.padding = new RectOffset();
+                titleStyle.wordWrap = true;
+            }
+            Shade(new Rect(box.Left, box.Top, box.Width, box.Height), new Color(.026f, .084f, .105f, .97f));
+            Shade(new Rect(box.Left, box.Top, 3, box.Height), new Color(.34f, .89f, .77f));
+            Rect Full(int row) => new Rect(box.X, box.Row(row), box.Inner, box.ButtonHeight);
+            Rect Left(int row) => new Rect(box.X, box.Row(row), box.Half, box.ButtonHeight);
+            Rect Right(int row) => new Rect(box.RightX, box.Row(row), box.Half, box.ButtonHeight);
+            void Help(int row, string text)
+            {
+                float y = box.Row(row);
+                PauseLabel(new Rect(box.X, y, box.Inner, box.Top + box.Height - y - 2), text, pauseText, 14);
+            }
+            string title = session.Garden != null ? "Garden center" : session.Departure != null ? "Departure paused" : "Drive paused";
+            PauseLabel(new Rect(box.X, box.Header, box.Inner - box.ResumeWidth - 8, box.ButtonHeight), title, titleStyle,
+                box.ButtonHeight < 30 || box.Width < 360 ? 17 : 22);
+            if (GUI.Button(new Rect(box.X + box.Inner - box.ResumeWidth, box.Header, box.ResumeWidth, box.ButtonHeight), "Resume · P"))
+            {
+                Resume();
+                return;
+            }
+
+            Rect status = new Rect(box.X, box.StatusTop, box.Inner, box.StatusHeight);
+            string steady = steadyCamera ? "Steady cam · On" : "Steady cam · Off";
             if (session.Garden != null)
             {
-                GUI.Label(new Rect(x+22,y+12,310,31),"Garden center",titleStyle);
-                if (GUI.Button(new Rect(x+22,y+65,316,34),"Continue")) Resume();
-                if (GUI.Button(new Rect(x+22,y+110,316,34),"Return to the van")) LeaveStore();
-                GUI.Label(new Rect(x+22,y+172,316,98),"W / S walk    A / D step aside    Q / E look\nSpace or F to follow, collect, walk back and get in. Esc skips the return.",bodyStyle);
+                PauseLabel(status, "After resuming, Esc skips the return.", pauseText, 14);
+                if (GUI.Button(Full(0), "Return to the van")) { LeaveStore(); return; }
+                if (GUI.Button(Full(1), steady)) steadyCamera = !steadyCamera;
+                Help(2, "W / S walk   ·   A / D step aside   ·   Q / E look\nSpace or F to follow, collect, walk back and get in.");
                 return;
             }
-            if(session.Departure!=null)
+            if (session.Departure != null)
             {
-                GUI.Label(new Rect(x+22,y+12,310,31),"Departure paused",titleStyle);
-                if(GUI.Button(new Rect(x+22,y+65,316,34),"Continue"))Resume();
-                if(GUI.Button(new Rect(x+22,y+110,316,34),"Restart the walk")){ResetCheckpoint();Resume();}
-                if(GUI.Button(new Rect(x+22,y+155,316,34),"Quick drive"))QuickDrive();
-                GUI.Label(new Rect(x+22,y+204,316,82),"W / S walk     A / D step aside     Drag to look\nSpace or F to use a door     R to start over",bodyStyle);
+                PauseLabel(status, "P or Esc to resume   ·   M steady camera", pauseText, 14);
+                if (GUI.Button(Left(0), "Restart the walk")) { ResetCheckpoint(); Resume(); return; }
+                if (GUI.Button(Right(0), "Quick drive")) { QuickDrive(); return; }
+                if (GUI.Button(Full(1), steady)) steadyCamera = !steadyCamera;
+                Help(2, "W / S walk   ·   A / D step aside   ·   Drag to look\nSpace or F to use a door   ·   R to start over");
                 return;
             }
-            GUI.Label(new Rect(x+22,y+12,310,31),"Drive paused",titleStyle);
-            GUI.Label(new Rect(x+22,y+42,316,23),save.Status,bodyStyle);
-            GUI.Label(new Rect(x+22,y+229,316,78),
-                "WASD / arrows to drive     Space to brake\nC camera     Q / E look     R reset     F assist\nEsc or P to resume",bodyStyle);
-            if(GUI.Button(new Rect(x+22,y+65,316,32),"Resume driving"))Resume();
-            if(GUI.Button(new Rect(x+22,y+105,152,32),cabin?"Chase camera":"Cabin camera"))CycleCamera();
-            if(GUI.Button(new Rect(x+186,y+105,152,32),session.Guide!=null?(session.Guide.Enabled?"Route guide: on":"Route guide: off"):(state.assist?"Assist: on":"Assist: off")))ToggleAssist();
-            if(GUI.Button(new Rect(x+22,y+145,316,32),"Return to saved checkpoint"))ResetCheckpoint();
-            bool showWalk=session.AtHome&&!confirmFreshStart;
-            if(showWalk&&GUI.Button(new Rect(x+22,y+185,152,32),"Walk from home")){WalkFromHome();return;}
-            var start=showWalk?new Rect(x+186,y+185,152,32):new Rect(x+22,y+185,316,32);
-            if(GUI.Button(start,confirmFreshStart?"Confirm new drive from home":"Start a new drive"))
+
+            PauseLabel(status, save.Status, pauseText, 14);
+            if (confirmFreshStart)
             {
-                if(!confirmFreshStart){confirmFreshStart=true;return;}
-                ReleaseInput();
-                session.FreshStart();
-                entry?.Show(false);
-                departureSound?.Stop();
-                leftHome=false;
-                confirmFreshStart=false;
-                WalkFromHome();
+                PauseLabel(Full(0), "Start a new drive from home?", pauseText, 15);
+                if (GUI.Button(Right(1), "Cancel")) confirmFreshStart = false;
+                if (GUI.Button(Left(1), "Confirm restart"))
+                {
+                    ReleaseInput();
+                    session.FreshStart();
+                    entry?.Show(false);
+                    departureSound?.Stop();
+                    leftHome = false;
+                    confirmFreshStart = false;
+                    WalkFromHome();
+                }
+                return;
             }
+            if (GUI.Button(Left(0), cabin ? "Chase camera" : "Cabin camera")) CycleCamera();
+            string guide = session.Guide != null ? (session.Guide.Enabled ? "Route guide: on" : "Route guide: off")
+                : (session.State.assist ? "Assist: on" : "Assist: off");
+            if (GUI.Button(Right(0), guide)) ToggleAssist();
+            bool atHome = session.AtHome;
+            if (GUI.Button(atHome ? Left(1) : Full(1), atHome ? "Go to checkpoint" : "Return to saved checkpoint")) ResetCheckpoint();
+            if (atHome && GUI.Button(Right(1), "Walk from home")) { WalkFromHome(); return; }
+            if (GUI.Button(Left(2), steady)) steadyCamera = !steadyCamera;
+            if (GUI.Button(Right(2), "New drive")) confirmFreshStart = true;
+            string action = session.ByStore ? "F park at stop" : session.Guide != null ? "F route guide" : "F assist";
+            Help(3, "WASD / arrows · Space brake · Q/E look\nC camera · R reset · " + action + " · M steady");
         }
+
         private void OnDestroy()
         {
 #if DEVELOPMENT_BUILD && UNITY_STANDALONE_WIN && !UNITY_EDITOR
