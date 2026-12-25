@@ -12,7 +12,7 @@ Use disposable saves. Run a clean build and check the actual Unity test count, t
 
 ### 1 · First Contact
 
-[House · yard · Assembly](unity/SpaceDragon/Assets/SpaceDragon/Generated/FirstContact.unity) · [Route receipt](docs/reports/2026-12-21-phase-0/FirstContact.md) · 121 assigned files
+[House · yard · Assembly](unity/SpaceDragon/Assets/SpaceDragon/Generated/FirstContact.unity) · [Route receipt](docs/reports/2026-12-21-phase-0/FirstContact.md) · 167 assigned files
 
 Player target under `unity/SpaceDragon/Builds/` · `Windows/SpaceDragon.exe`
 
@@ -28,7 +28,7 @@ Player target under `unity/SpaceDragon/Builds/` · `Windows/SpaceDragon.exe`
 
 ### 2 · Town Drive
 
-[Front door · van · aisle 55](unity/SpaceDragon/Assets/SpaceDragon/TownDrive/Generated/TownDrive.unity) · [Route receipt](docs/reports/2026-12-21-phase-0/TownDrive.md) · 2308 assigned files
+[Front door · van · aisle 55](unity/SpaceDragon/Assets/SpaceDragon/TownDrive/Generated/TownDrive.unity) · [Route receipt](docs/reports/2026-12-21-phase-0/TownDrive.md) · 2348 assigned files
 
 Player target under `unity/SpaceDragon/Builds/` · `TownDriveWindows/TownDrive.exe`
 
@@ -64,7 +64,7 @@ Player target under `unity/SpaceDragon/Builds/` · `Arena/Windows/LukeArena.exe`
 
 ### 5 · Relay Run
 
-[District · bridge · return flight](unity/SpaceDragon/Assets/SpaceDragon/Playground/Editor/RelayRunScene.cs) · [Route receipt](docs/reports/2026-12-21-phase-0/RelayRun.md) · 62 assigned files
+[District · bridge · return flight](unity/SpaceDragon/Assets/SpaceDragon/Playground/Editor/RelayRunScene.cs) · [Route receipt](docs/reports/2026-12-21-phase-0/RelayRun.md) · 68 assigned files
 
 Player target under `unity/SpaceDragon/Builds/` · `RelayRun/Windows/RelayRun.exe`
 
@@ -75,7 +75,7 @@ Player target under `unity/SpaceDragon/Builds/` · `RelayRun/Windows/RelayRun.ex
 
 ### 6 · Dogfight
 
-[Oscar · weapons · repair](unity/SpaceDragon/Assets/SpaceDragon/Dogfight/Generated/Dogfight.unity) · [Route receipt](docs/reports/2026-12-21-phase-0/Dogfight.md) · 465 assigned files
+[Oscar · weapons · repair](unity/SpaceDragon/Assets/SpaceDragon/Dogfight/Generated/Dogfight.unity) · [Route receipt](docs/reports/2026-12-21-phase-0/Dogfight.md) · 481 assigned files
 
 Player target under `unity/SpaceDragon/Builds/` · `DogfightWindows/SpaceDragonDogfight.exe`
 
@@ -105,11 +105,12 @@ Player target under `unity/SpaceDragon/Builds/` · `LaunchWindows/SpaceDragonLau
 
 ## Asset groups
 
-2977 unique tracked files in 32 groups. Counts include scripts, settings, source records and comparison assets. Shared files appear once here. Scene assignments identify where to retest a change. They do not establish runtime use. The [offline index](tools/environments/README.md) lists individual files.
+3063 unique tracked files in 37 groups. Counts include scripts, settings, source records and comparison assets. Shared files appear once here. Scene assignments identify where to retest a change. They do not establish runtime use. The [offline index](tools/environments/README.md) lists individual files.
 
 For each affected group, check rights and source, scale, pivots, collisions, material and sound at player distance, reverse travel, performance and rollback. Preserve metadata. Respect [protected items](docs/decisions/2026-12-24-assets-without-review.md).
 
 - [ ] **Assembly & travel sound** · 2 · FirstContact, LaunchLab
+- [ ] **Campaign memory** · 6 · FirstContact, TownDrive, RelayRun
 - [ ] **Combat sound** · 12 · Dogfight
 - [ ] **Combat, HUD & hazards** · 104 · Dogfight
 - [ ] **District & signals** · 6 · RelayRun
@@ -121,6 +122,10 @@ For each affected group, check rights and source, scale, pivots, collisions, mat
 - [ ] **Houses & departure** · 427 · TownDrive
 - [ ] **Launch & playback** · 30 · LaunchLab, OrbitLab
 - [ ] **Launch inserts** · 4 · LaunchLab, OrbitLab
+- [ ] **Night-shift fighter, off** · 11 · Dogfight
+- [ ] **Night-shift furniture, off** · 35 · FirstContact
+- [ ] **Night-shift switches** · 5 · FirstContact, TownDrive, Dogfight
+- [ ] **Night-shift traffic, off** · 29 · TownDrive
 - [ ] **Opening & house** · 72 · FirstContact
 - [ ] **Orbit handoff** · 4 · LaunchLab, OrbitLab
 - [ ] **Orbit scenery** · 32 · Dogfight
