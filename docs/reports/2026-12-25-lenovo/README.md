@@ -21,3 +21,5 @@ Native checks use `powershell.exe -NoProfile -ExecutionPolicy Bypass -File tools
 - **TownDrive** FAILED, build, tests and 17-view movie did not complete · Unity count unavailable · run 20261225-230535-355-43696. Check the movie log.
 
 - **LukePlayground** BUILT, receipt 0def5d54f61c · 10/10 Unity checks · run 20261225-230535-355-43696. Native rehearsal and timing pending.
+
+- **LukeArena** BUILT, receipt 3c1450a2060d · 9/9 Unity checks · run 20261225-230535-355-43696. Native rehearsal and timing pending.
