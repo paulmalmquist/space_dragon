@@ -32,7 +32,7 @@ Every record on GitHub says no Unity run happened. One did. On Monday, December 
 
 | Branch | What it adds | On in the game? |
 | --- | --- | --- |
-| `build/keep-building` | This week's fixes to saves, held keys, the van camera, small windows and Space Blocks, plus the [test checklist](../../../TEST_ENVIRONMENTS.md) | Yes |
+| `build/keep-building`, through `4d71baf` | This week's fixes to saves, held keys, the van camera, small windows and Space Blocks, plus the [test checklist](../../../TEST_ENVIRONMENTS.md) | Yes |
 | `build/campaign-memory` | The story's memory: days, missions, rewards, choices | Not yet. The front door will use it |
 | `test/pretend-players` | Three experiments with the Arena | Off |
 | `test/story-checker`, `test/toybox-1` | The story checker and Little Lights | Separate from the game |
@@ -41,7 +41,7 @@ Every record on GitHub says no Unity run happened. One did. On Monday, December 
 
 **VERIFIED here, without Unity:**
 
-- 98 Town Drive, 75 First Contact, 64 movement and arena, 281 Dogfight, 12 launch and 78 campaign tests, all passing
+- 112 Town Drive, 80 First Contact, 64 movement and arena, 281 Dogfight, 12 launch and 78 campaign tests, all passing
 - 494 Node tests, with the real models downloaded
 - the C# and browser movement rules still agree, step for step
 - the foundation, Python and family-photo checks
@@ -54,7 +54,7 @@ Every record on GitHub says no Unity run happened. One did. On Monday, December 
 
 Rehearsing the Lenovo's scripts against Monday's real files turned up two dead stops. Both are fixed here.
 
-1. **A number written down by hand.** The Windows runner insisted on exactly 87 Town Drive tests. This build has 114, so a perfect run would have been reported as a failure. The expected number is now [counted from the tests themselves](../../../tools/unity/Get-TownDriveCases.ps1). Checked against Monday's results: it accepts them with Monday's tests, and refuses them with today's, naming the two groups that are short.
+1. **A number written down by hand.** The Windows runner insisted on exactly 87 Town Drive tests. This build has 128, so a perfect run would have been reported as a failure. The expected number is now [counted from the tests themselves](../../../tools/unity/Get-TownDriveCases.ps1). Checked against Monday's results: it accepts them with Monday's tests, and refuses them with today's, naming the two groups that are short.
 2. **No way to start over.** The helper refuses to build over a finished game or another version's evidence, so it would have refused all six. `node tools/phase0/next.mjs --fresh` now moves both to `Space Dragon players` beside the checkout. Nothing is deleted.
 
 Also new:
