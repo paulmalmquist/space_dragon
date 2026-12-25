@@ -4,7 +4,9 @@
 
 **Next playable goal** · Get the journey from home, Luke’s Arena with Dad and Dogfight running on the Lenovo. One nudge is enough. The agent handles the setup, retries, recordings and technical checks.
 
-**December 25 · Drive pause** · [TownDrive-6](docs/reports/2026-12-25-drive-pause/README.md) separates Resume from the road, garden and departure controls. Verify Route guide, Steady camera and canceling New drive on disposable progress. The live navigator still needs a separate check for overlaps at 320 × 180. Native work starts at the desk with both First Contact reloads on integration.
+**December 25 · Drive navigator** · [TownDrive-7](docs/reports/2026-12-25-drive-navigator/README.md) keeps Pause clear of the street and signal, and separates reversing from the instructions to proceed. In a player with the change, check the first stop, reverse near a queue and park with a save warning at 320 × 180. Start native work at the desk with both First Contact reloads on integration.
+
+**December 25 · Drive pause** · [TownDrive-6](docs/reports/2026-12-25-drive-pause/README.md) separates Resume from the road, garden and departure controls. Verify Route guide, Steady camera and canceling New drive on disposable progress. Check the live navigator separately at 320 × 180. Native work starts at the desk with both First Contact reloads on integration.
 
 **December 25 · Garden follow** · [TownDrive-5](docs/reports/2026-12-25-garden-follow/README.md) covers walking to the shelf with W held when follow starts. Check release, manual takeover, pickup and replay with a player containing this fix. Start native work at the desk with both First Contact reloads.
 

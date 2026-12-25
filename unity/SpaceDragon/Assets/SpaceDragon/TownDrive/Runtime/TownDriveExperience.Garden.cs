@@ -221,14 +221,17 @@ namespace SpaceDragon.TownDrive.Runtime
             if (session.Paused) return;
             DriveGarden garden = session.Garden;
             DriveJourneyGuide guide = session.Guide;
-            if (garden == null && session.Departure != null) return;
+            if (garden == null && (session.Departure != null || session.AtHome)) return;
             if (searchHeadline == null)
             {
                 searchHeadline = new GUIStyle(bodyStyle) {fontSize=19, fontStyle=FontStyle.Bold, alignment=TextAnchor.MiddleCenter};
                 searchDetail = new GUIStyle(bodyStyle) {alignment=TextAnchor.MiddleCenter};
             }
             float w = Mathf.Min(492, Screen.width - 26), x = (Screen.width - w) * .5f;
-            float y = Screen.height - (garden != null ? 106 : 136);
+            var hud = new TownDriveHudLayout(Screen.width, Screen.height, TownDriveHudLayout.HasNotice(save.Status));
+            bool tight = garden == null && hud.Compact;
+            float y = garden != null ? Screen.height - 106 : hud.RoadTop;
+            float height = garden != null ? 78 : hud.RoadHeight;
             string title, hint;
             bool button = false;
             float signal = 0;
@@ -269,35 +272,50 @@ namespace SpaceDragon.TownDrive.Runtime
                 hint = session.Find.Found ? "Piece found   ·   Replay the garden walk" : "Follow the signal into the garden center";
                 button = true;
             }
-            else if (guide != null && guide.Enabled)
+            else if (DriveGuidance.GuideActive(session.State, guide))
             {
                 if (guide.AtStop && !guide.WaitingForTraffic)
                 {
-                    title = guide.WaitingForRelease ? "Stop sign   ·   Release W" : "Look both ways   ·   Press W";
+                    title = guide.WaitingForRelease ? "Stop sign · Release pedals" : "Look both ways   ·   Press W";
                     hint = "Right onto Green Island Boulevard";
                 }
                 else if (guide.WaitingForTraffic)
                 {
-                    title = "Waiting for a safe gap";
-                    hint = "Hold W to continue when clear";
+                    bool reverse = TownDriveHudLayout.Reversing(renderedPose.speed);
+                    title = reverse ? "Traffic ahead" : "Waiting for a safe gap";
+                    hint = reverse ? "Check behind the van" : "Hold W to continue when clear";
                 }
                 else if (session.ByStore) { title = "Home Depot ahead"; hint = "Slow to a stop for the garden center"; }
                 else return;
             }
             else if (session.ByStore) { title = "Home Depot ahead"; hint = "Stop to visit the garden center"; }
             else return;
-            Shade(new Rect(x,y,w,78),new Color(.026f,.084f,.105f,.94f));
-            Shade(new Rect(x,y,4,78),new Color(1,.52f,.15f));
+            Shade(new Rect(x,y,w,height),new Color(.026f,.084f,.105f,.94f));
+            Shade(new Rect(x,y,4,height),new Color(1,.52f,.15f));
+            if (garden == null && hud.SideBySide)
+            {
+                // Keep a strip of road visible between the navigator and a save notice.
+                float half = (w - 22) * .5f;
+                var action = new Rect(x + 8, y + 3, half, 32);
+                if (button)
+                {
+                    if (GUI.Button(action, storeError == null ? "Park · F" : "Retry parking · F")) ParkAtStore();
+                }
+                else FitHudLabel(action, title, searchHeadline, 13);
+                FitHudLabel(new Rect(x + 14 + half, y + 2, half, 34), hint, searchDetail, 12);
+                return;
+            }
+            float titleY = y + (tight ? 3 : 6), titleHeight = tight ? 28 : 34;
             if (button)
             {
-                if (GUI.Button(new Rect(x+12,y+6,w-24,34), title))
+                if (GUI.Button(new Rect(x+12,titleY,w-24,titleHeight), title))
                 {
                     if (garden == null) ParkAtStore();
                     else UseGarden();
                 }
             }
-            else GUI.Label(new Rect(x+10,y+6,w-20,34), title, searchHeadline);
-            GUI.Label(new Rect(x+8,y+41,w-16,28),hint,searchDetail);
+            else FitHudLabel(new Rect(x+10,titleY,w-20,titleHeight), title, searchHeadline, tight ? 15 : 19);
+            FitHudLabel(new Rect(x+8,titleY+titleHeight+1,w-16,tight ? 24 : 33),hint,searchDetail,tight ? 12 : 14);
             if (signal > 0) Shade(new Rect(x,y+75,w*signal,3),new Color(.79f,.56f,1));
         }
 

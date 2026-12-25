@@ -587,13 +587,14 @@ namespace SpaceDragon.TownDrive.Runtime
             }
             DrawJourney();
             DrawTransition();
-            if (GUI.Button(new Rect(Screen.width - 110, 18, 94, 30), "Pause")) TogglePause();
+            var hud = new TownDriveHudLayout(Screen.width, Screen.height, TownDriveHudLayout.HasNotice(save.Status));
+            if (GUI.Button(new Rect(hud.PauseX, 18, hud.PauseWidth, 30), "Pause")) TogglePause();
         }
 
         private GUIStyle pauseText;
         private readonly GUIContent menuContent = new GUIContent();
 
-        private void PauseLabel(Rect rect, string text, GUIStyle style, int size)
+        private void FitHudLabel(Rect rect, string text, GUIStyle style, int size)
         {
             menuContent.text = text;
             style.fontSize = size;
@@ -620,10 +621,10 @@ namespace SpaceDragon.TownDrive.Runtime
             void Help(int row, string text)
             {
                 float y = box.Row(row);
-                PauseLabel(new Rect(box.X, y, box.Inner, box.Top + box.Height - y - 2), text, pauseText, 14);
+                FitHudLabel(new Rect(box.X, y, box.Inner, box.Top + box.Height - y - 2), text, pauseText, 14);
             }
             string title = session.Garden != null ? "Garden center" : session.Departure != null ? "Departure paused" : "Drive paused";
-            PauseLabel(new Rect(box.X, box.Header, box.Inner - box.ResumeWidth - 8, box.ButtonHeight), title, titleStyle,
+            FitHudLabel(new Rect(box.X, box.Header, box.Inner - box.ResumeWidth - 8, box.ButtonHeight), title, titleStyle,
                 box.ButtonHeight < 30 || box.Width < 360 ? 17 : 22);
             if (GUI.Button(new Rect(box.X + box.Inner - box.ResumeWidth, box.Header, box.ResumeWidth, box.ButtonHeight), "Resume · P"))
             {
@@ -635,7 +636,7 @@ namespace SpaceDragon.TownDrive.Runtime
             string steady = steadyCamera ? "Steady cam · On" : "Steady cam · Off";
             if (session.Garden != null)
             {
-                PauseLabel(status, "After resuming, Esc skips the return.", pauseText, 14);
+                FitHudLabel(status, "After resuming, Esc skips the return.", pauseText, 14);
                 if (GUI.Button(Full(0), "Return to the van")) { LeaveStore(); return; }
                 if (GUI.Button(Full(1), steady)) steadyCamera = !steadyCamera;
                 Help(2, "W / S walk   ·   A / D step aside   ·   Q / E look\nSpace or F to follow, collect, walk back and get in.");
@@ -643,7 +644,7 @@ namespace SpaceDragon.TownDrive.Runtime
             }
             if (session.Departure != null)
             {
-                PauseLabel(status, "P or Esc to resume   ·   M steady camera", pauseText, 14);
+                FitHudLabel(status, "P or Esc to resume   ·   M steady camera", pauseText, 14);
                 if (GUI.Button(Left(0), "Restart the walk")) { ResetCheckpoint(); Resume(); return; }
                 if (GUI.Button(Right(0), "Quick drive")) { QuickDrive(); return; }
                 if (GUI.Button(Full(1), steady)) steadyCamera = !steadyCamera;
@@ -651,10 +652,10 @@ namespace SpaceDragon.TownDrive.Runtime
                 return;
             }
 
-            PauseLabel(status, save.Status, pauseText, 14);
+            FitHudLabel(status, save.Status, pauseText, 14);
             if (confirmFreshStart)
             {
-                PauseLabel(Full(0), "Start a new drive from home?", pauseText, 15);
+                FitHudLabel(Full(0), "Start a new drive from home?", pauseText, 15);
                 if (GUI.Button(Right(1), "Cancel")) confirmFreshStart = false;
                 if (GUI.Button(Left(1), "Confirm restart"))
                 {

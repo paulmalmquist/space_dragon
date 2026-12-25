@@ -139,6 +139,26 @@ namespace SpaceDragon.TownDrive.Runtime.Tests
         }
 
         [Test]
+        public void RoadActionsStayBelowNavigationAndClearOfTheSaveNotice()
+        {
+            foreach (int width in new[] { 320, 360, 390, 498, 505, 506, 640, 1280, 1920 })
+            foreach (int height in new[] { 180, 200, 239, 240, 260, 299, 300, 360, 720, 844 })
+            foreach (bool notice in new[] { false, true })
+            {
+                var hud = new TownDriveHudLayout(width, height, notice);
+                Assert.That(hud.NavX + hud.NavWidth + 6, Is.LessThanOrEqualTo(hud.PauseX));
+                Assert.That(hud.PauseX + hud.PauseWidth, Is.LessThanOrEqualTo(width - 6f));
+                float bottom = hud.NavY + hud.NavHeight;
+                Assert.That(bottom + 34, Is.LessThanOrEqualTo(hud.RoadTop));
+                Assert.That(bottom + 34, Is.LessThanOrEqualTo(hud.HomeTop));
+                float limit = notice ? hud.FooterTop - 4 : height - 6;
+                Assert.That(hud.RoadTop + hud.RoadHeight, Is.LessThanOrEqualTo(limit));
+                Assert.That(hud.HomeTop + (hud.SideBySide ? 38 : 58), Is.LessThanOrEqualTo(limit));
+                Assert.That(hud.FooterTop + hud.FooterHeight, Is.LessThanOrEqualTo(height - 6));
+            }
+        }
+
+        [Test]
         public void PauseMenuSeparatesResumeAndActionsEvenInShortWindows()
         {
             foreach (int width in new[] { 320, 360, 390, 408, 640, 1280 })

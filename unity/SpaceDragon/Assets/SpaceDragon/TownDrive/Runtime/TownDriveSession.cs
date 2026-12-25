@@ -203,6 +203,38 @@ namespace SpaceDragon.TownDrive.Runtime
         public DrivePose Presentation() => Garden != null ? State.Pose()
             : DrivePresentation.Interpolate(Previous,State,Accumulator/DriveSimulation.StepSeconds,Paused);
     }
+    /// <summary>Screen space for the route, pause target and the current action.</summary>
+    public readonly struct TownDriveHudLayout
+    {
+        public readonly bool Compact;
+        public readonly float NavX, NavY, NavWidth, NavHeight, PauseX, PauseWidth;
+        public readonly float RoadTop, RoadHeight, HomeTop, FooterTop, FooterHeight;
+        public readonly bool SideBySide;
+
+        public static bool Reversing(double displayedSpeed) => displayedSpeed < -.05;
+
+        public static bool HasNotice(string status) =>
+            status != "Ready" && status != "Checkpoint saved" && status != "Checkpoint restored";
+
+        public TownDriveHudLayout(int width, int height, bool notice)
+        {
+            Compact = width < 506 || height < 300;
+            NavX = NavY = Compact ? 6 : 16;
+            NavWidth = Compact ? Math.Min(368, width - 84) : 368;
+            NavHeight = Compact ? 62 : 108;
+            PauseWidth = width < 506 ? 66 : 94;
+            PauseX = width - PauseWidth - (width < 506 ? 6 : 16);
+            FooterHeight = Compact ? 30 : 29;
+            FooterTop = height - (Compact ? 36 : 45);
+            // Home and the road prompts share the lower slot. Storage warnings
+            // keep their own row even when a stop or parking action is visible.
+            SideBySide = height < 240 && notice;
+            RoadHeight = SideBySide ? 38 : Compact ? 58 : 78;
+            RoadTop = Compact ? (notice ? FooterTop - 4 : height - 6) - RoadHeight : height - 136;
+            HomeTop = Compact ? RoadTop : height - 115;
+        }
+    }
+
     /// <summary>Shared by the road, departure and garden menus. No scrolling hides an action.</summary>
     public readonly struct TownDrivePauseLayout
     {
