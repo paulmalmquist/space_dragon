@@ -2,7 +2,7 @@
 
 **For:** Paul, then Astra. **Written:** December 24, 2026, against `main@3930351` and `integrate/story-to-build@d51f877`.
 **Tracking:** SD-151 ([inbox](../../ideas/INBOX.md#december-24-2026--better-3d-assets-without-paul-sd-151), [decision](../decisions/2026-12-24-assets-without-review.md)) and SD-152 ([it runs in the cloud](../decisions/2026-12-24-cloud-not-laptop.md)).
-**Status:** Paul's request is CONFIRMED. The design is PROPOSED. Astra has built the cloud half and [five new models](https://github.com/paulmalmquist/space_dragon/blob/art/night-shift/docs/reports/2026-12-24-night-shift/README.md) on `art/night-shift`. GitHub's computers [rebuild and photograph them](../reports/2026-12-24-asset-workshop/README.md), and the [family's website](https://space-dragon-production.up.railway.app/models/) shows each one beside today's. None of it is in the game yet.
+**Status:** Paul's request is CONFIRMED. The design is PROPOSED. Astra has built the cloud half and [five new models](https://github.com/paulmalmquist/space_dragon/blob/art/night-shift/docs/reports/2026-12-24-night-shift/README.md) on `art/night-shift`, and Claude has added [three more](https://github.com/paulmalmquist/space_dragon/blob/art/night-shift/docs/reports/2026-12-24-night-shift-two/README.md). GitHub's computers [rebuild and photograph them](../reports/2026-12-24-asset-workshop/README.md), and the [family's website](https://space-dragon-production.up.railway.app/models/) shows each one beside today's. None of it is in the game yet.
 
 **Owner request (verbatim, December 24, 2026):**
 
@@ -32,7 +32,7 @@ Paul approves nothing. There's a [before-and-after page](https://space-dragon-pr
 3. **Brief.** Half a page: what it is, its real-world size, what it's made of, how close the camera gets, what can't change, and its limits.
 4. **Make.** Up to three candidates, by the routes below.
 5. **Finish.** A script fixes the scale and the pivot, moves fine detail into textures, and makes lighter versions for farther away.
-6. **Check the facts.** Right size. Within its triangle and texture limits. No holes or loose pieces. License on file. Opens in Unity. Nothing about collisions or movement changed. One failure, and it's out.
+6. **Check the facts.** Right size. Within its triangle and texture limits. No holes or loose pieces. License on file. Opens in Unity. Nothing about collisions or movement changed. Whatever the game adds to it still works, such as roof racks and brake lights. One failure, and it's out.
 7. **Judge the look.** See [the judge](#the-judge). A loser goes back with the reason. After three tries, that job is parked and the next one starts.
 8. **Swap it in.** See [how a new thing gets in](#how-a-new-thing-gets-into-the-game).
 9. **Prove it.** Take the pictures again, run the tests, and add up the scene's weight. Keep it only if the whole picture looks better, every test passes, and the scene is inside its limit. Otherwise the old one goes back. The real speed gets measured the next time somebody opens the game on the Lenovo, and anything that made it too slow goes back then.
@@ -88,7 +88,7 @@ Today every scene names its model files directly, or draws the furniture in code
 ## What it needs from Paul, once
 
 1. [Setting up Unity's build service](astra/9-unity-in-the-cloud.md#pauls-setup-once). Without it, new models can only get into the game on the Lenovo.
-2. A decision about [who works nights](../decisions/2026-12-24-cloud-not-laptop.md#open).
+2. A yes or no to [running every night by itself](../decisions/2026-12-24-cloud-not-laptop.md#open).
 3. If he ever wants AI-made creatures: a small prepaid budget.
 
 ## Limits to start with
@@ -105,11 +105,13 @@ These are starting points. The first measurements on the Lenovo replace them.
 
 ## Order of work
 
-1. **Done, December 24:** the slot list, the finishing script, the fact checks, the judge and its exam, and the first five models, all switched off. The [asset workshop](../../tools/asset-workshop/README.md) rebuilds and photographs them on GitHub.
+1. **Done, December 24:** the slot list, the finishing script, the fact checks, the judge and its exam, and the first eight models, all switched off. The [asset workshop](../../tools/asset-workshop/README.md) rebuilds and photographs them on GitHub.
 2. **Next, once Paul has set up Unity's build service:** [prompt 9](astra/9-unity-in-the-cloud.md) builds the web version in the cloud, connects the slots and takes the first pictures of the real game.
 3. **Then every night,** in the cloud. If a night is skipped, nothing breaks.
 
-**Likely first jobs,** though the pictures decide: the opening room's sofa, TV and console, desk and computer, then shelves and books. After that, the traffic cars, the family minivan, the enemy drone, and the poles, mailboxes and bins along the street. The rescue pod gets new surfaces only. Its shape and moving parts stay.
+**Made so far:** the opening room's sofa, TV and console, desk and computer, and shelves and books, then all three traffic cars and the Dogfight's enemy.
+
+**Likely next,** though the pictures decide: the poles, mailboxes and bins along the street, and a lighter shade tree. The rescue pod gets new surfaces only. Its shape and moving parts stay. Paul picked the family minivan himself, so it's left alone.
 
 ## What could go wrong
 
@@ -117,6 +119,7 @@ These are starting points. The first measurements on the Lenovo replace them.
 | --- | --- |
 | Prettier, but wrong | "Is it the right thing?" comes first, and so does the brief |
 | Objects that don't match each other | One room at a time, one shared set of materials, and a judge who sees the whole picture |
+| A model that looks right and doesn't fit the game | A check at every spot where the game attaches something |
 | A judge that's easily fooled | The exam, two judges, swapped pictures, and ties keep the old one |
 | A game that gets slower bit by bit | A limit for each scene as well as each object |
 | Something you can't walk past anymore | Collisions and sizes never change, and the tests run every night |
