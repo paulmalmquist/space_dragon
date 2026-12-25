@@ -34,6 +34,22 @@ Tested source SHA-256, relative to `unity/SpaceDragon/Assets/SpaceDragon/TownDri
     79d2db38e9e58c993b5d2d1f4d6fbf5b0b4360dbb5be3dbecf2a720d2a69bc96  Runtime/TownDriveExperience.cs
     97b8e72709a14b29501beb385edce7a66a82f3b320a2577e90302deb6312f292  Tests/Runtime/TownDriveRideTests.cs
 
+## Guided trip at [571dde1](https://github.com/paulmalmquist/space_dragon/commit/571dde10b9e76e00112a8ceffcfa83e77dd8db2c)
+
+Two fresh TownDriveSession instances used the tracked town-drive-v001 data, built-in traffic and closure obstacles, with no extra scene obstacles. Starting at the road spawn, enable the journey guide and apply full throttle except while WaitingForRelease. Advance both sessions by 1 / Hz until arrival. Feed only the first session’s interpolated pose to DriveRide and DriveChase after each advance, with no manual orbit. Compare the complete DriveState including visited checkpoints after every pair of advances.
+
+| Sampling | Compared states | Peak extra horizontal aim | Largest aim change per sample |
+| --- | ---: | ---: | ---: |
+| 30 Hz | 4,161 | 6.189° | 0.144° |
+| 60 Hz | 8,322 | 6.183° | 0.072° |
+| 120 Hz | 16,644 | 6.183° | 0.036° |
+
+All three runs stopped at route distance 1,356.80 m after 8,322 simulation ticks, on leg 2 with the store visit available. Zero state differences. These are sampling rates in a Linux test harness. They say nothing about real-time rendering performance.
+
+Project the detailed van body and four moving wheel hulls using the filtered camera orientation, pullback and vertical field of view. Exclude the shadow plane and interior detail. Across 29,127 poses, the minimum side margin was 36.20% of width at 16:9 and 31.60% at 4:3. Minimum bottom clearance was 17.48% of height. No clipping in these forward projections.
+
+For the right turn at the intersection, compare 101–108 seconds of the road run. The closest horizontal gap between the projected ground bounds of the van and the two median meshes including edging was about 0.13 m at the exit. Check that edge in the player. Bounds do not test contact physics. The matched private Blender replay samples every third pose of the 60 Hz trace, omitting other traffic and the HUD. It is separate from the left-bend stills above.
+
 ## Reference studies
 
 | Creator demo | Source inspected | Use |
