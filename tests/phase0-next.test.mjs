@@ -1,21 +1,23 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { createHash } from 'node:crypto';
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, lstatSync, mkdirSync, mkdtempSync, readFileSync, renameSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { outcomes, requirePassed } from '../tools/phase0/player.mjs';
 import { exe } from '../tools/phase0/measure.mjs';
 import { review } from '../tools/phase0/review.mjs';
-import { plan, watchDogfightFilm, watchFilm } from '../tools/phase0/next.mjs';
+import { plan, setAside, townCases, watchDogfightFilm, watchFilm } from '../tools/phase0/next.mjs';
 
 const revision = 'a'.repeat(40);
 const first = 'FirstContact';
 const target = 'StandaloneWindows64';
 const editor = '6000.6.7f1';
 function fixture(t) {
-  const repo = mkdtempSync(join(tmpdir(),'sd-resume-'));
-  t.after(()=>rmSync(repo,{recursive:true,force:true}));
+  // Its own parent folder, because players that are set aside land beside the checkout.
+  const parent = mkdtempSync(join(tmpdir(),'sd-resume-')), repo = join(parent,'game');
+  mkdirSync(repo);
+  t.after(()=>rmSync(parent,{recursive:true,force:true}));
   const root = join(repo,'artifacts/phase-0-review');
   function put(path,value,dir=root) {
     const file = join(dir,path);
@@ -31,7 +33,13 @@ function fixture(t) {
     const base = join(repo,'unity/SpaceDragon/Builds');
     const info = {target,unityVersion:editor,result:'Succeeded',output:'Builds/'+exe[id],buildGuid,bytes:100};
     const receipt = 'BuildReceipts/test/'+id+'.json';
-    const total = id==='TownDrive' ? 101 : 1;
+    // Three EditMode cases and one scene case. The expected total is read from these files.
+    if (id==='TownDrive') {
+      const tests = '../Assets/SpaceDragon/TownDrive/Tests/';
+      put(tests+'Runtime/RideTests.cs','[Test] void A(){} [TestCase(1)] [TestCase(2)] void B(int n){}',base);
+      put(tests+'Scene/SceneTests.cs','[Test] void C(){} // [Tested elsewhere]',base);
+    }
+    const total = id==='TownDrive' ? 4 : 1;
     Object.assign(row(id),{receipt,buildId:put(receipt,info),build:'BUILT',passed:total,total});
     put(exe[id],'test',base);
     put(exe[id].replace('.exe','_Data/globalgamemanagers'),'test',base);
@@ -339,4 +347,56 @@ test('the offline report rechecks the reload logs before displaying a cached pas
   row(first).logs=['Logs/test/FirstContact-reload-missing/run.json'];
   next();
   assert.equal(review(root,revision).scenes[0].verification[0].passed,false);
+});
+
+test('Town Drive expects every case in its own sources, however many there are',t=>{
+  const {repo,build,next,row,put}=fixture(t);
+  const base=join(repo,'unity/SpaceDragon/Builds');
+  build('TownDrive');
+  assert.equal(townCases(base),4);
+  assert.deepEqual(next().play,[['TownDrive','time']]);
+  // A new test makes yesterday's player incomplete. It must be named, never skipped.
+  put('../Assets/SpaceDragon/TownDrive/Tests/Runtime/MoreTests.cs','[Test] void D(){}',base);
+  assert.match(next().blocked.join(),/TownDrive: check the Town Drive cases\. 4 ran and the sources hold 5/);
+  Object.assign(row('TownDrive'),{total:5,passed:5});
+  assert.deepEqual(next().play,[['TownDrive','time']]);
+});
+
+test('a fresh start keeps the last players and evidence, then plans every build',t=>{
+  const {repo,report,build,next,put}=fixture(t);
+  const day=new Date('2026-12-25T15:00:00Z'), shelf=join(repo,'../Space Dragon players');
+  assert.equal(setAside(join(repo,'empty'),day),null);
+  build();
+  next();
+  assert.throws(()=>plan(repo,'b'.repeat(40)),/archive mismatched/);
+  const first=setAside(repo,day);
+  assert.equal(first,join(repo,'../Space Dragon players/2026-12-25-aaaaaaa'));
+  assert(existsSync(join(first,'Builds/Windows/SpaceDragon.exe')));
+  assert.equal(JSON.parse(readFileSync(join(first,'evidence/BuildReceipts/windows.json'),'utf8')).revision,report.revision);
+  assert.equal(plan(repo,'b'.repeat(40)).build.length,7);
+  build();
+  next();
+  assert.equal(setAside(repo,day),first+'-2');
+  assert.equal(setAside(repo,day),null);
+  put('../../unity/SpaceDragon/Builds/loose.txt','an unfinished build');
+  assert.equal(setAside(repo,day),join(shelf,'2026-12-25-unknown'));
+});
+
+test('a fresh start moves a linked evidence folder, not what it holds, and undoes a blocked move',t=>{
+  const {repo,build}=fixture(t);
+  const shelf=join(repo,'../Space Dragon players'), day=new Date('2026-12-26T15:00:00Z');
+  build();
+  const evidence=join(repo,'artifacts/phase-0-review'), home=join(repo,'private');
+  renameSync(evidence,home);
+  symlinkSync(home,evidence,'junction');
+  const blocked=(from,to)=>{
+    if (from===evidence) throw Error('EBUSY');
+    renameSync(from,to);
+  };
+  assert.throws(()=>setAside(repo,day,blocked),/Nothing was moved\. Close any File Explorer window/);
+  assert(existsSync(join(repo,'unity/SpaceDragon/Builds/Windows/SpaceDragon.exe')));
+  assert(!existsSync(join(shelf,'2026-12-26-unknown')));
+  const target=setAside(repo,day);
+  assert(lstatSync(join(target,'evidence')).isSymbolicLink());
+  assert(existsSync(join(home,'BuildReceipts/test/FirstContact.json')));
 });

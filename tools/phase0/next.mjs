@@ -3,7 +3,7 @@
 import assert from 'node:assert/strict';
 import { execFileSync, spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
-import { existsSync, lstatSync, mkdirSync, readFileSync, readdirSync, rmdirSync, statSync } from 'node:fs';
+import { existsSync, lstatSync, mkdirSync, readFileSync, readdirSync, renameSync, rmdirSync, statSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
@@ -25,6 +25,14 @@ const guid = value => value.replaceAll('-','').toLowerCase();
 const video = id => mediaFiles[ids.indexOf(id)+1];
 const group = id => id === 'LaunchLab' ? [id,'OrbitLab'] : [id];
 
+// Count Town Drive's EditMode and scene cases from this checkout's own sources, as
+// tools/unity/Get-TownDriveCases.ps1 does. New tests then need no number changed here.
+export function townCases(builds) {
+  const tests = join(builds,'../Assets/SpaceDragon/TownDrive/Tests');
+  return readdirSync(tests,{recursive:true}).filter(name=>/Tests\.cs$/.test(name))
+    .reduce((sum,name)=>sum+[...readFileSync(join(tests,name),'utf8').matchAll(/\[(?:Test|TestCase)\b/g)].length,0);
+}
+
 function validateBuild(root, builds, row, id, web = false) {
   const output = web ? 'DogfightWeb' : exe[id];
   const target = web ? 'WebGL' : 'StandaloneWindows64';
@@ -33,7 +41,10 @@ function validateBuild(root, builds, row, id, web = false) {
   assert(row?.id === id && row.build === 'BUILT' && !row.error && row.target === target, 'check the build log');
   if (id !== 'OrbitLab') {
     assert(Number.isInteger(row.total) && row.total > 0 && row.passed === row.total, 'check Unity tests');
-    if (id === 'TownDrive') assert(row.total === 101,'check the 87 EditMode and 14 scene cases');
+    if (id === 'TownDrive') {
+      const expected = townCases(builds);
+      assert(row.total === expected,'check the Town Drive cases. '+row.total+' ran and the sources hold '+expected);
+    }
   }
   assert(/^BuildReceipts\/[\w-]+\/[\w-]+\.json$/.test(row.receipt),'invalid receipt path');
   const bytes = readFileSync(join(root,row.receipt));
@@ -274,6 +285,34 @@ export function plan(repo, revision) {
   return result;
 }
 
+// A new revision cannot reuse the last one's players or evidence, and plan() refuses to
+// replace them. Move both to one folder beside the checkout. Nothing is deleted, and the
+// last players still open from there while the next ones build.
+export function setAside(repo, now = new Date(), move = renameSync) {
+  const builds = join(repo,'unity/SpaceDragon/Builds'), evidence = join(repo,'artifacts/phase-0-review');
+  // The evidence folder may be a link to a private one. Move the link, never what it holds.
+  const moves = [[builds,'Builds'],[evidence,'evidence']].filter(([from])=>lstatSync(from,{throwIfNoEntry:false}));
+  if (!moves.length) return null;
+  let revision = 'unknown';
+  try { revision = /^[a-f0-9]{40}$/.exec(read(join(evidence,'BuildReceipts/windows.json')).revision)[0].slice(0,7); } catch {}
+  const shelf = resolve(repo,'../Space Dragon players'), name = now.toISOString().slice(0,10)+'-'+revision;
+  let target = join(shelf,name);
+  for (let n = 2; existsSync(target); n++) target = join(shelf,name+'-'+n);
+  mkdirSync(target,{recursive:true});
+  const moved = [];
+  try {
+    for (const [from,to] of moves) {
+      move(from,join(target,to));
+      moved.push([from,join(target,to)]);
+    }
+  } catch (error) {
+    for (const [from,to] of moved.reverse()) move(to,from);
+    rmdirSync(target);
+    throw Error('Nothing was moved. Close any File Explorer window or game that is using '+builds+' and try again. '+error.message);
+  }
+  return target;
+}
+
 function run(command,...args) {
   const child = spawnSync(command,args,{windowsVerbatimArguments:command==='cmd.exe',stdio:['ignore','inherit','inherit']});
   if (child.error) throw child.error;
@@ -296,13 +335,13 @@ function managed() {
   console.log('Engine-free checks only. Unity players and family play remain separate.');
 }
 const git = (...args)=>execFileSync('git',args,{encoding:'utf8'}).trim();
+const idle = () => run('powershell.exe','-NoProfile','-NonInteractive','-Command',
+  'if (Get-Process Unity,SpaceDragon,TownDrive,LukePlayground,LukeArena,RelayRun,SpaceDragonDogfight,SpaceDragonLaunch -ErrorAction SilentlyContinue | Where-Object { $_.Name -ne "Unity" -or $_.Path -notlike "*\\WindowsApps\\UnityTechnologies.UnityCLI_*\\app\\unity.exe" }) { exit 1 }; exit 0');
 function windows(revision) {
   assert(process.platform==='win32','Use --check here. Native runs require the Lenovo.');
   const guard = () => {
     assert(git('branch','--show-current')===branch && git('rev-parse','HEAD')===revision,'check the integration checkout');
-    assert(run('powershell.exe','-NoProfile','-NonInteractive','-Command',
-      'if (Get-Process Unity,SpaceDragon,TownDrive,LukePlayground,LukeArena,RelayRun,SpaceDragonDogfight,SpaceDragonLaunch -ErrorAction SilentlyContinue | Where-Object { $_.Name -ne "Unity" -or $_.Path -notlike "*\\WindowsApps\\UnityTechnologies.UnityCLI_*\\app\\unity.exe" }) { exit 1 }; exit 0'),
-      'another Editor or player is active');
+    assert(idle(),'another Editor or player is active');
   };
   guard();
   git('merge-base','--is-ancestor','origin/'+branch,revision);
@@ -355,8 +394,13 @@ function windows(revision) {
 }
 if (import.meta.main) {
   const mode = process.argv[2] ?? '--plan';
-  assert(process.argv.length <= 3 && ['--plan','--check','--run'].includes(mode),'Use --plan, --check or --run');
+  assert(process.argv.length <= 3 && ['--plan','--check','--run','--fresh'].includes(mode),'Use --plan, --check, --run or --fresh');
   if (mode==='--check') managed();
+  else if (mode==='--fresh') {
+    if (process.platform==='win32') assert(idle(),'another Editor or player is active');
+    const target = setAside(process.cwd());
+    console.log(target ? 'The last players still open from '+join(target,'Builds') : 'Nothing to set aside.');
+  }
   else {
     const revision = git('rev-parse','HEAD');
     if (mode==='--run') windows(revision);

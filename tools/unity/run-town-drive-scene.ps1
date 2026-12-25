@@ -76,9 +76,10 @@ try {
     if (-not (Test-Path -LiteralPath $testPath) -or (Get-Item -LiteralPath $testPath).LastWriteTimeUtc -lt $runStarted) { throw 'Town Drive scene test results are missing or stale.' }
     [xml]$results = Get-Content -LiteralPath $testPath
     $cases = @($results.SelectNodes('//test-case'))
-    if ($results.'test-run'.result -ne 'Passed' -or $cases.Count -ne 14 -or
+    $expected = (& (Join-Path $PSScriptRoot 'Get-TownDriveCases.ps1')).scene
+    if ($results.'test-run'.result -ne 'Passed' -or $cases.Count -ne $expected -or
         @($cases | Where-Object { $_.result -ne 'Passed' -or $_.fullname -notlike 'SpaceDragon.TownDrive.Editor.Tests.TownDriveSceneTests.*' }).Count -ne 0) {
-      throw "All fourteen Town Drive scene acceptance cases must pass. See $testPath"
+      throw "All $expected Town Drive scene acceptance cases must pass. See $testPath"
     }
   } else {
     $receiptRelative = switch ($Action) {

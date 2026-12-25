@@ -10,24 +10,14 @@ The agent runs [next.mjs](next.mjs) from the game repository root using Node 24.
 | --- | --- |
 | `node tools/phase0/next.mjs --plan` | List missing builds, unfinished rehearsals, captures and problems for the checked-out revision. |
 | `node tools/phase0/next.mjs --check` | Run Phase 0 tests, five .NET 8 suites, traversal comparisons and four reference compiles. No Editor. |
+| `node tools/phase0/next.mjs --fresh` | Before building a new revision, move the last players and their evidence to `Space Dragon players` beside the checkout. Nothing is deleted and those games still open. |
 | `node tools/phase0/next.mjs --run` | On the prepared Lenovo, run the existing launchers for missing scenes, rehearse built players serially, test the First Contact reloads, then capture and inspect movies and refresh the dashboard. |
 
-**Using the helper before it lands on integration.** Follow [the branch instructions](../../docs/plans/astra/1-get-it-playable.md) first. Fetch the helper branch, inspect the file, then run this in PowerShell at the integration root. It copies only the helper to a fresh temporary folder. Existing scripts and the game stay on integration. Standalone fixes to the dashboard and preflight on the helper branch apply only where those files are present.
+**A new revision starts with `--fresh`.** The plan stops when the evidence on disk belongs to another revision, and it never builds over a player that is already there. Close every game and any File Explorer window showing `Builds` first, or Windows refuses the move. Then run `--plan` and `--run`.
 
-```powershell
-git fetch origin build/keep-building
-if ($LASTEXITCODE) { throw 'Fetch failed' }
-$helper = Join-Path ([IO.Path]::GetTempPath()) ([guid]::NewGuid().ToString())
-git show origin/build/keep-building:tools/phase0/next.mjs
-if ($LASTEXITCODE) { throw 'Check the helper ref' }
-node -e "require('fs').writeFileSync(process.argv[1],require('child_process').execFileSync('git',['show','origin/build/keep-building:tools/phase0/next.mjs']),{flag:'wx'})" "$helper.mjs"
-if ($LASTEXITCODE) { throw 'Could not stage helper' }
-node "$helper.mjs" --plan
-if ($LASTEXITCODE) { throw 'Resolve the plan error first' }
-node "$helper.mjs" --run
-```
+**To play,** double-click [Play Space Dragon.cmd](../../Play%20Space%20Dragon.cmd). It lists every finished Windows game with its build date and opens the newest one. While new players build, it opens the ones that were set aside. `powershell.exe -NoProfile -ExecutionPolicy Bypass -File tools/play/menu.ps1 -List` prints the same list for an agent.
 
-Use the details below for diagnosis or a targeted retry. The helper never switches branches, merges code, starts a server, or overwrites a movie. It checks the integration tip and changes to Unity or runner files on main. Archive unmatched evidence before a fresh run. An interrupted helper may leave `artifacts/phase-0-review/next.lock`. Confirm the old process has stopped before removing that empty directory. For a failed scene, read its logs, repair it and use the existing scene selector. Run the helper again to resume.
+Use the details below for diagnosis or a targeted retry. The helper never switches branches, merges code, starts a server, or overwrites a movie. It checks the integration tip and changes to Unity or runner files on main. An interrupted helper may leave `artifacts/phase-0-review/next.lock`. Confirm the old process has stopped before removing that empty directory. For a failed scene, read its logs, repair it and use the existing scene selector. Run the helper again to resume.
 
 A measured route can still have a failed check. The helper reads the driver logs and rejects failed routes, missing encounter counters and incomplete reloads. A movie on disk only prevents a retake. Complete the browser comparison, playback, privacy inspection and owner play separately.
 
@@ -39,7 +29,7 @@ For a complete run that exercises both [Run Phase 0.cmd](../../Run%20Phase%200.c
 & '.\Run Phase 0.cmd' -UseRecordLauncher
 ```
 
-The first launcher imports the pinned project, runs the setup, test and build wrappers in sequence and opens the dashboard on success. The Record launcher builds Town Drive once with development hooks, runs the 87 EditMode and 14 scene checks and captures the 17-view journey with game audio when available. The runner suppresses the extra gallery windows. Without `-UseRecordLauncher` the runner calls the same movie script directly. A separate double-click on Record makes a new build and changes the live receipt.
+The first launcher imports the pinned project, runs the setup, test and build wrappers in sequence and opens the dashboard on success. The Record launcher builds Town Drive once with development hooks, runs every EditMode and scene case in the Town Drive sources and captures the 17-view journey with game audio when available. The runner suppresses the extra gallery windows. Without `-UseRecordLauncher` the runner calls the same movie script directly. A separate double-click on Record makes a new build and changes the live receipt.
 
 For staged runs or retries, the following three groups cover all eight scenes. Run each group separately. Use these commands **instead of** repeating the complete run above.
 

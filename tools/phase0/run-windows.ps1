@@ -270,10 +270,11 @@ function Invoke-Entry($row, $wrapper, $output, $prefix = '', $cases = '*') {
             } finally {
                 Save-Build $row $output $started
                 Import-Cases $row 'unity-town-drive' 'editmode-results-*.xml' $started
-                if ($row.total -ne 87) { throw 'Town Drive requires 87 EditMode checks.' }
+                $inventory = & "$root/tools/unity/Get-TownDriveCases.ps1"
+                if ($row.total -ne $inventory.editMode) { throw "Town Drive requires $($inventory.editMode) EditMode checks. $($row.total) ran." }
                 Import-Cases $row 'unity-town-drive-scene' 'scene-tests-*.xml' $started
             }
-            if ($row.total -ne 101) { throw 'Town Drive requires 87 EditMode and 14 scene checks.' }
+            if ($row.total -ne $inventory.total) { throw "Town Drive requires $($inventory.editMode) EditMode and $($inventory.scene) scene checks. $($row.total) ran." }
             $stage = 'movie assembly'
             $takes = @(Get-ChildItem "$art/unity-town-journey" -Directory | Where-Object { $_.CreationTimeUtc -ge $started })
             if ($takes.Count -ne 1) { throw 'Expected one new Town Drive rehearsal.' }

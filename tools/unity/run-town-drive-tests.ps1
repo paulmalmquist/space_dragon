@@ -39,29 +39,19 @@ if (-not (Test-Path -LiteralPath $resultPath) -or (Get-Item -LiteralPath $result
 [xml]$results = Get-Content -LiteralPath $resultPath
 $run = $results.'test-run'
 $cases = @($results.SelectNodes('//test-case'))
-$coreCases = @($cases | Where-Object { $_.fullname -like 'SpaceDragon.TownDrive.Tests.TownDriveCoreTests.*' })
-$adapterCases = @($cases | Where-Object { $_.fullname -like 'SpaceDragon.TownDrive.UnityRuntime.Tests.TownDriveJsonTests.*' })
-$runtimeCases = @($cases | Where-Object { $_.fullname -like 'SpaceDragon.TownDrive.Runtime.Tests.TownDriveRuntimeTests.*' })
-$departureCases = @($cases | Where-Object { $_.fullname -like 'SpaceDragon.TownDrive.Runtime.Tests.TownDriveDepartureTests.*' })
-$gardenCases = @($cases | Where-Object { $_.fullname -like 'SpaceDragon.TownDrive.Runtime.Tests.TownDriveGardenTests.*' })
-$guideCases = @($cases | Where-Object { $_.fullname -like 'SpaceDragon.TownDrive.Runtime.Tests.TownDriveJourneyGuideTests.*' })
-$journeyCases = @($cases | Where-Object { $_.fullname -like 'SpaceDragon.TownDrive.Runtime.Tests.TownDriveJourneyTests.*' })
-$rideCases = @($cases | Where-Object { $_.fullname -like 'SpaceDragon.TownDrive.Runtime.Tests.TownDriveRideTests.*' })
-$fleetCases = @($cases | Where-Object { $_.fullname -like 'SpaceDragon.TownDrive.Runtime.Tests.TownDriveFleetTests.*' })
-$plantingCases = @($cases | Where-Object { $_.fullname -like 'SpaceDragon.TownDrive.Runtime.Tests.TownDrivePlantingTests.*' })
-$surfaceCases = @($cases | Where-Object { $_.fullname -like 'SpaceDragon.TownDrive.Runtime.Tests.TownDriveSurfacesTests.*' })
-$daylightCases = @($cases | Where-Object { $_.fullname -like 'SpaceDragon.TownDrive.Runtime.Tests.TownDriveDaylightTests.*' })
-$cockpitCases = @($cases | Where-Object { $_.fullname -like 'SpaceDragon.TownDrive.Runtime.Tests.TownDriveCockpitTests.*' })
-# Keep the expected inventory explicit so a missing assembly cannot look like a pass.
-$expected = 87
+# Read the expected inventory from the test sources so a missing assembly or class
+# cannot look like a pass, and a new test does not need a number changed here.
+$inventory = & (Join-Path $PSScriptRoot 'Get-TownDriveCases.ps1')
+$expected = $inventory.editMode
+$short = @($inventory.classes | Where-Object { !$_.scene } | ForEach-Object {
+  $class = $_
+  $ran = @($cases | Where-Object { $_.classname -like "*.$($class.name)" }).Count
+  if ($ran -ne $class.cases) { "$($class.name) ran $ran of $($class.cases)" }
+})
 if ($run.result -ne 'Passed' -or [int]$run.total -ne $expected -or [int]$run.passed -ne $expected -or
     [int]$run.failed -ne 0 -or [int]$run.skipped -ne 0 -or [int]$run.inconclusive -ne 0 -or
-    $cases.Count -ne $expected -or $coreCases.Count -ne 14 -or $adapterCases.Count -ne 2 -or $runtimeCases.Count -ne 6 -or
-    $departureCases.Count -ne 8 -or $gardenCases.Count -ne 19 -or $guideCases.Count -ne 7 -or
-    $journeyCases.Count -ne 9 -or $rideCases.Count -ne 8 -or $fleetCases.Count -ne 2 -or
-    $plantingCases.Count -ne 2 -or $surfaceCases.Count -ne 3 -or $daylightCases.Count -ne 2 -or
-    $cockpitCases.Count -ne 5 -or
+    $cases.Count -ne $expected -or $short.Count -ne 0 -or
     @($cases | Where-Object { $_.result -ne 'Passed' }).Count -ne 0) {
-  throw "Town Drive tests did not report all $expected expected EditMode cases passing. See $resultPath"
+  throw "Town Drive tests did not report all $expected expected EditMode cases passing. $($short -join '; ') See $resultPath"
 }
 Write-Output "Town Drive EditMode tests passed: $($results.'test-run'.total). Results: $resultPath; log: $logPath"
