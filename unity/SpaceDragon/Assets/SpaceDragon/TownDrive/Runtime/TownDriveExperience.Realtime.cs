@@ -22,7 +22,6 @@ namespace SpaceDragon.TownDrive.Runtime
             {
                 Debug.Log("[Phase0Town] Resuming after a focus pause");
                 Resume();
-                controls = inputLatch.Filter(default);
                 return;
             }
             realtimeAge += Math.Min(lastFrameSeconds, .1f);
@@ -31,7 +30,7 @@ namespace SpaceDragon.TownDrive.Runtime
                 Verify(realtimeAge < 460, "Timed out before returning to Jog Road.");
                 if (realtimeJourney.MoveNext())
                 {
-                    controls = inputLatch.Filter(realtimeJourney.Current);
+                    controls = realtimeJourney.Current;
                     return;
                 }
                 Debug.Log("[Phase0Town] PASS journey");

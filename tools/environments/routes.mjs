@@ -20,7 +20,8 @@ export const routes = {
     'Hold W and press Space to follow the path to aisle 55. Release and check the walk continues. Try F and the pointer too. A fresh W press takes over, and Stop holds still. Collect only at the shelf. Pause on the return, reboard and replay without a second find.',
     'Pause at home, on the road and in the garden at 320 × 180, 390 × 844 and 1280 × 720. Check the save notice and Steady camera. Route guide or Assist must toggle without resuming. Select New drive, repeat at the same spot and cancel. Keep the original progress.',
     'Drive at 320 × 180, 640 × 240 and 1280 × 720. Check the street and signal beside Pause, the stop sign before the first turn, the gap in traffic and the parking prompt. Toggle F away from the store. Reverse near stopped traffic and check the heading when guidance returns. Read a temporary-save warning alongside a prompt. Repeat in the cabin.',
-    'On a disposable trip, interrupt the aisle pickup or road save. Restore storage before pausing or quitting after reboarding. Reload at the same checkpoint with one piece and the guide off. A newer save or backup must stay untouched.'
+    'On a disposable trip, interrupt the aisle pickup or road save. Restore storage before pausing or quitting after reboarding. Reload at the same checkpoint with one piece and the guide off. A newer save or backup must stay untouched.',
+    'Hold W during the last second of parking. Stay at the van until release. Try A and D together, release one, then both. Check that a new press moves immediately, Q and E together give no turn, and Space starts follow. Repeat after pausing and on the return to the road.'
   ]],
   LukePlayground: ['Luke’s Playground','Playset · swing · rooftop','Playground/Generated/LukePlayground.unity',[
     'Sprint past the desk, grab, swing and release. The landing stays visible and momentum carries through release.',

@@ -267,11 +267,32 @@ namespace SpaceDragon.TownDrive.Runtime
     public sealed class TownDriveInputLatch
     {
         private bool waiting;
-        public void Clear()=>waiting=true;
-        public DriveInput Filter(DriveInput input,bool physicalDrivingKeyHeld=false)
+        public bool WaitingForRelease { get; private set; }
+
+        public static int LookAxis(bool left, bool right) => (right ? 1 : 0) - (left ? 1 : 0);
+
+        public void Clear()
         {
-            bool active=physicalDrivingKeyHeld||input.throttle!=0||input.brake!=0||input.steer!=0||input.handbrake;
-            if(waiting){if(!active)waiting=false;return new DriveInput();}return input;
+            waiting = true;
+            WaitingForRelease = false;
+        }
+
+        public DriveInput FilterFor(TownDriveSession session, DriveInput input, bool physicalDrivingKeyHeld = false)
+        {
+            // One frame can contain the final parking tick and several walking ticks.
+            // Sample before Advance so a late key cannot spill into those first steps.
+            // A neutral final sample already counts as a release.
+            if (session.Garden != null && !session.OnStoreWalk && !session.Reboarding) Clear();
+            return Filter(input, physicalDrivingKeyHeld);
+        }
+
+        public DriveInput Filter(DriveInput input, bool physicalDrivingKeyHeld = false)
+        {
+            if (!waiting) return input;
+            waiting = physicalDrivingKeyHeld || input.throttle != 0 || input.brake != 0 ||
+                input.steer != 0 || input.handbrake;
+            WaitingForRelease = waiting;
+            return default;
         }
     }
 }
