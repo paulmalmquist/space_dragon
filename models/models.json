@@ -1,7 +1,28 @@
 {
- "stamp": 1798162167,
- "when": "December 24 at 8:29 p.m. Eastern",
+ "stamp": 1798169285,
+ "when": "December 24 at 10:28 p.m. Eastern",
  "pairs": [
+  {
+   "name": "dogfight-fighter",
+   "title": "Enemy fighter",
+   "line": "Both AI judges chose the new one",
+   "w": 1024,
+   "h": 690
+  },
+  {
+   "name": "traffic-sedan",
+   "title": "Traffic sedan",
+   "line": "Both AI judges chose the new one",
+   "w": 1024,
+   "h": 690
+  },
+  {
+   "name": "traffic-van",
+   "title": "Traffic van",
+   "line": "Both AI judges chose the new one",
+   "w": 1024,
+   "h": 690
+  },
   {
    "name": "home-sofa",
    "title": "Sofa",
