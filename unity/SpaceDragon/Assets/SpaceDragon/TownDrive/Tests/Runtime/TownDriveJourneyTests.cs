@@ -256,9 +256,7 @@ namespace SpaceDragon.TownDrive.Runtime.Tests
             }
         }
 
-        [TestCase(false)]
-        [TestCase(true)]
-        public void StartingGardenFollowWaitsForReleaseWithoutTakingThePiece(bool space)
+        private void BeginParking()
         {
             var pose = drive.Simulation.Route.LanePoseAt(1356.85);
             var parked = AtLeg(2);
@@ -268,12 +266,75 @@ namespace SpaceDragon.TownDrive.Runtime.Tests
             parked.yaw = pose.yaw;
             drive = new TownDriveSession(data, parked, obstacles, memory.Journal());
             Assert.That(drive.VisitGarden(), Is.True);
+        }
+
+        [TestCase(1)]
+        [TestCase(2)]
+        [TestCase(3)]
+        [TestCase(6)]
+        public void LateMovementDuringParkingWaitsForReleaseEvenAcrossASingleFrame(int ticks)
+        {
+            BeginParking();
+            var latch = new TownDriveInputLatch();
+            latch.Clear();
+            latch.FilterFor(drive, default);
+            double step = DriveSimulation.StepSeconds;
+            double end = drive.ApproachDuration + TownDriveSession.ParkAndExitSeconds;
+            RunTo(() => end - drive.ArrivalSeconds <= step, 50, default, 1);
+            Assert.That(drive.OnStoreWalk, Is.False);
+            drive.Advance(step * ticks, latch.FilterFor(drive, gas, true));
+            Assert.That(drive.OnStoreWalk, Is.True);
+            Assert.That(latch.WaitingForRelease, Is.True);
+            Assert.That(drive.Garden.Z, Is.EqualTo(DriveGarden.StartZ));
+            // Opposite keys can cancel the axis while both are still down.
+            drive.Advance(step, latch.FilterFor(drive, default, true));
+            drive.Advance(step, latch.FilterFor(drive, new DriveInput { steer = 1 }, true));
+            Assert.That(drive.Garden.X, Is.Zero);
+            Assert.That(drive.Garden.Stride, Is.Zero);
+            drive.Advance(step, latch.FilterFor(drive, default));
+            Assert.That(latch.WaitingForRelease, Is.False);
+            drive.Advance(step, latch.FilterFor(drive, gas, true));
+            Assert.That(drive.Garden.Z, Is.GreaterThan(DriveGarden.StartZ));
+            Assert.That(memory.PieceWrites, Is.Zero);
+        }
+
+        [Test]
+        public void FinalNeutralParkingFrameAllowsImmediateWalking()
+        {
+            BeginParking();
+            var latch = new TownDriveInputLatch();
+            double step = DriveSimulation.StepSeconds;
+            double end = drive.ApproachDuration + TownDriveSession.ParkAndExitSeconds;
+            RunTo(() => end - drive.ArrivalSeconds <= 3 * step, 50, default, 1);
+            drive.Advance(step, latch.FilterFor(drive, gas));
+            Assert.That(latch.WaitingForRelease, Is.True);
+            drive.Advance(3 * step, latch.FilterFor(drive, default));
+            Assert.That(drive.OnStoreWalk, Is.True);
+            Assert.That(latch.WaitingForRelease, Is.False);
+            drive.Advance(step, latch.FilterFor(drive, gas, true));
+            Assert.That(drive.Garden.Walking, Is.True);
+        }
+
+        [Test]
+        public void OpposingLookKeysCancelAndEitherSideStillWorksAlone()
+        {
+            Assert.That(TownDriveInputLatch.LookAxis(true, true), Is.Zero);
+            Assert.That(TownDriveInputLatch.LookAxis(false, false), Is.Zero);
+            Assert.That(TownDriveInputLatch.LookAxis(true, false), Is.EqualTo(-1));
+            Assert.That(TownDriveInputLatch.LookAxis(false, true), Is.EqualTo(1));
+        }
+
+        [TestCase(false)]
+        [TestCase(true)]
+        public void StartingGardenFollowWaitsForReleaseWithoutTakingThePiece(bool space)
+        {
+            BeginParking();
             RunTo(() => drive.OnStoreWalk, 50, default, 3);
             var latch = new TownDriveInputLatch();
             void Step(DriveInput raw, bool use = false)
             {
                 if (use && drive.Interact()) latch.Clear();
-                drive.Advance(DriveSimulation.StepSeconds, latch.Filter(raw));
+                drive.Advance(DriveSimulation.StepSeconds, latch.FilterFor(drive, raw));
             }
             Step(gas);
             Step(new DriveInput { throttle = 1, handbrake = space }, true);

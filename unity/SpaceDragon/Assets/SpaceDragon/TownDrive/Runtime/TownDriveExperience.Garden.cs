@@ -102,6 +102,7 @@ namespace SpaceDragon.TownDrive.Runtime
         {
             if (session.Paused || !(session.LotDrive || session.OnStoreWalk)) return;
             var mouse = Mouse.current;
+            int look = TownDriveInputLatch.LookAxis(keys.qKey.isPressed, keys.eKey.isPressed);
             float dt = Mathf.Min(.1f, lastFrameSeconds);
             if (session.LotDrive)
             {
@@ -114,7 +115,7 @@ namespace SpaceDragon.TownDrive.Runtime
                 else
                 {
                     float blend = 1 - Mathf.Exp(-5 * dt);
-                    lotPan = Mathf.Lerp(lotPan, keys.qKey.isPressed ? -78 : keys.eKey.isPressed ? 78 : 0, blend);
+                    lotPan = Mathf.Lerp(lotPan, look * 78, blend);
                     lotPitch = Mathf.Lerp(lotPitch, 0, blend);
                 }
                 return;
@@ -125,8 +126,8 @@ namespace SpaceDragon.TownDrive.Runtime
                 gardenPan = Mathf.Clamp(gardenPan + motion.x * .115f, -160, 160);
                 gardenPitch = Mathf.Clamp(gardenPitch - motion.y * .115f, -55, 52);
             }
-            else if (keys.qKey.isPressed || keys.eKey.isPressed)
-                gardenPan = Mathf.Clamp(gardenPan + (keys.qKey.isPressed ? -1 : 1) * 100 * dt, -160, 160);
+            else if (look != 0)
+                gardenPan = Mathf.Clamp(gardenPan + look * 100 * dt, -160, 160);
             else if (session.Garden.Walking || session.Garden.Close || (session.Garden.Returning && session.Garden.ReturnTurn < 1))
             {
                 float w = 1 - Mathf.Exp(-3.4f * dt);
@@ -261,6 +262,8 @@ namespace SpaceDragon.TownDrive.Runtime
                         ? (session.Find.Saved ? "Saved on this device" : "Saved for this session") + (garden.CanBeginReturn ? "   ·   Space to walk back" : "")
                         : garden.Close ? "Space or F to collect" : "W / S walk    A / D step aside    Drag to look    Space to follow";
                     if (garden.PreviouslyFound && !garden.Collected && !garden.Automatic && garden.Z < 0) hint = "Piece already found   ·   Replay the search with W";
+                    if (inputLatch.WaitingForRelease && !garden.Automatic && !garden.Close && !garden.Collected)
+                        hint = "Release held keys, then press W to walk";
                     signal = (float)garden.Signal;
                     button = !garden.Collected || garden.CanBeginReturn || garden.Returning;
                     if (GUI.Button(new Rect(16, 18, 174, 32), "Skip to road  ·  Esc")) { LeaveStore(); return; }

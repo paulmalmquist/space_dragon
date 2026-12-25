@@ -214,10 +214,12 @@ namespace SpaceDragon.TownDrive.Runtime
             frameSamples[frameSampleIndex]=lastFrameSeconds*1000;frameSampleIndex=(frameSampleIndex+1)%frameSamples.Length;
             frameSampleCount=Math.Min(frameSamples.Length,frameSampleCount+1);
             var keyboard=Keyboard.current;
+            bool hasInput = keyboard != null, physicalDrivingKeyHeld = false;
 #if DEVELOPMENT_BUILD && UNITY_STANDALONE_WIN && !UNITY_EDITOR
             if (realtimeJourney != null)
             {
                 keyboard = null;
+                hasInput = true;
                 ReadJourneyPedals();
             }
             else
@@ -242,16 +244,22 @@ namespace SpaceDragon.TownDrive.Runtime
                         if (!session.ByStore) ToggleAssist();
                     }
                 }
-                var raw=new DriveInput {throttle=Down(keyboard.wKey,keyboard.upArrowKey)?1:0,brake=Down(keyboard.sKey,keyboard.downArrowKey)?1:0,
+                controls=new DriveInput {throttle=Down(keyboard.wKey,keyboard.upArrowKey)?1:0,brake=Down(keyboard.sKey,keyboard.downArrowKey)?1:0,
                     steer=(Down(keyboard.dKey,keyboard.rightArrowKey)?1:0)-(Down(keyboard.aKey,keyboard.leftArrowKey)?1:0),handbrake=keyboard.spaceKey.isPressed};
-                bool physicalDrivingKeyHeld=Down(keyboard.wKey,keyboard.upArrowKey)||Down(keyboard.sKey,keyboard.downArrowKey)||
+                physicalDrivingKeyHeld=Down(keyboard.wKey,keyboard.upArrowKey)||Down(keyboard.sKey,keyboard.downArrowKey)||
                     Down(keyboard.aKey,keyboard.leftArrowKey)||Down(keyboard.dKey,keyboard.rightArrowKey)||keyboard.spaceKey.isPressed;
-                controls=inputLatch.Filter(raw,physicalDrivingKeyHeld);lookInput=session.Paused?0:(keyboard.eKey.isPressed?1:0)-(keyboard.qKey.isPressed?1:0);
+                lookInput = session.Paused ? 0 : TownDriveInputLatch.LookAxis(keyboard.qKey.isPressed, keyboard.eKey.isPressed);
             }
             else{controls=new DriveInput();lookInput=0;}
 #if UNITY_EDITOR || DEVELOPMENT_BUILD
-            if(reviewInputActive)controls=reviewInput;
+            if (reviewInputActive)
+            {
+                controls = reviewInput;
+                physicalDrivingKeyHeld = false;
+                hasInput = true;
+            }
 #endif
+            if (hasInput) controls = inputLatch.FilterFor(session, controls, physicalDrivingKeyHeld);
             if(keyboard!=null && session.Garden == null)WalkInput(keyboard);
             if(session.Paused){controls=new DriveInput();lookInput=0;}
             session.Advance(lastFrameSeconds,controls);

@@ -4,6 +4,8 @@
 
 **Next playable goal** · Get the journey from home, Luke’s Arena with Dad and Dogfight running on the Lenovo. One nudge is enough. The agent handles the setup, retries, recordings and technical checks.
 
+**December 25 · Getting out of the van** · [TownDrive-9](docs/reports/2026-12-25-parking-controls/README.md) keeps late driving input from starting a walk. Check the release hint, fresh movement and Q plus E together while parking and on foot. First run the desk and both First Contact reloads on integration, then use a player containing this change.
+
 **December 25 · Interrupted saves** · [FirstContact-10 and TownDrive-8](docs/reports/2026-12-25-checkpoint-retries/README.md) cover a fitted block lost at suspension and a guide or pickup lost on the return from aisle 55. Start native work at the desk with both reloads on integration. Then test interrupted saves on disposable progress in a player containing the fix.
 
 **December 25 · Drive navigator** · [TownDrive-7](docs/reports/2026-12-25-drive-navigator/README.md) keeps Pause clear of the street and signal, and separates reversing from the instructions to proceed. In a player with the change, check the first stop, reverse near a queue and park with a save warning at 320 × 180. Start native work at the desk with both First Contact reloads on integration.
