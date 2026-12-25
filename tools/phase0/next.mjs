@@ -50,6 +50,52 @@ function validateBuild(root, builds, row, id, web = false) {
   return info;
 }
 
+// These milestones come from the native Phase Zero drivers. The same pad
+// drives three different worlds. Their common success markers cannot tell
+// us which world was exercised. Launch and Orbit share one event stream.
+const milestones = {
+  TownDrive: [/^\[Phase0Town\] PASS journey$/],
+  LukePlayground: [/^\[Phase0Luke\] PASS landed on the house roof t=/,
+    /^\[Phase0Luke\] PASS home with [1-9]\d* sparks t=/],
+  LukeArena: [/^\[Phase0Luke\] PASS quiet takedown t=/,
+    /^\[Phase0Luke\] PASS existing yard pickup t=/],
+  RelayRun: [/^\[Phase0Luke\] PASS summit scene reload with all signals t=/,
+    /^\[Phase0Luke\] PASS separate relay practice save status=Restored /],
+  Dogfight: [/^\[P0\] DOGFIGHT t=/, /^\[P0\] DOGFIGHT final /],
+  LaunchLab: [/^\[P0\] PASS launch\.blenderPlayback$/, /^\[P0\] PASS launch\.missingMediaLiveRecovery$/],
+  OrbitLab: [/^\[P0\] PASS orbit\.steering$/, /^\[P0\] PASS orbit\.replayRestored$/,
+    /^\[P0\] PASS orbit\.singleHandoff\.fallback$/, /^\[P0\] PASS orbit\.continuity\.fallback$/],
+};
+
+function validateRoute(events, id, mode) {
+  const messages = events.map(e=>{
+    const prefix = /^\d+\.\d+ /.exec(e);
+    assert(prefix,'missing route timestamp');
+    return e.slice(prefix[0].length);
+  });
+  const ready = messages.indexOf('[P0] READY'), done = messages.indexOf('[P0] DONE');
+  assert(ready >= 0 && ready < done && ready === messages.lastIndexOf('[P0] READY') &&
+    done === messages.lastIndexOf('[P0] DONE'),'check route start and finish');
+  const route = messages.slice(ready+1,done);
+  if (id === 'FirstContact') {
+    const map = 'restored Map pod=1 installed=0 notes=0';
+    const cubby = 'restored Cubby pod=1 installed=0 notes=0';
+    const end = 'restored Complete pod=1 installed=1 notes=1';
+    const prefix = '[Phase0Contact] PASS ';
+    const saved = route.filter(e=>e.startsWith(prefix+'restored ') || e===prefix+'journey')
+      .map(e=>e.slice(prefix.length));
+    assert.deepEqual(saved,mode==='reload' ? [map,map,cubby,end,end,'journey'] : [map,cubby,end,'journey'],
+      mode==='reload' ? 'check both checkpoint reloads and their order' : 'check journey save sequence');
+    return;
+  }
+  let step = 0;
+  for (const mark of milestones[id]) {
+    while (step < route.length && !mark.test(route[step])) step++;
+    assert(step < route.length,'missing or out-of-order route marker '+mark);
+    step++;
+  }
+}
+
 // Check the actual run, including engine errors. A timing digest by itself
 // only shows that intervals were collected, even on a failed encounter.
 function driver(root, logs, id, mode, info) {
@@ -63,13 +109,8 @@ function driver(root, logs, id, mode, info) {
   const log = readFileSync(join(root,dirname(path),'player.log'),'utf8');
   assert(!/^(?:.*?Exception:|Shader error in)/m.test(log),'inspect the player error');
   const checks = outcomes(run,id);
-  assert(checks.length && checks.every(c=>c.passed) && run.events.some(e=>e.endsWith('[P0] DONE')),
-    'inspect failed or missing route checks');
-  if (mode === 'reload') {
-    for (const checkpoint of ['Map pod=1 installed=0 notes=0','Complete pod=1 installed=1 notes=1']) {
-      assert(checks.filter(c=>c.name === 'restored '+checkpoint).length === 2,'check both checkpoint reloads');
-    }
-  }
+  assert(checks.length && checks.every(c=>c.passed),'inspect failed or missing route checks');
+  validateRoute(run.events,id,mode);
   return run.guid;
 }
 

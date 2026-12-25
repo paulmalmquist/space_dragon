@@ -1,5 +1,7 @@
 # Keep building Space Dragon
 
+**Start with the [test environments](TEST_ENVIRONMENTS.md).** Follow [the checklist workflow](tools/environments/README.md) for every improvement. Match the changed asset or level to its route, reproduce one problem, keep a small fix only after its regression and adjacent routes pass, and attach the tested revision and evidence. Reopen affected checks after a change. The first live check is First Contact through two reloads. The [December 25 receipt](docs/reports/2026-12-25-environments/README.md) records the new scene validation and current limits.
+
 **Next playable goal** · Get the journey from home, Luke’s Arena with Dad and Dogfight running on the Lenovo. One nudge is enough. The agent handles the setup, retries, recordings and technical checks.
 
 **Current checkpoint · December 24** · Both gameplay branches have landed on [integration](https://github.com/paulmalmquist/space_dragon/tree/integrate/story-to-build). The [cloud checks](docs/reports/2026-12-24-keep-building/README.md) passed. The [latest recorded Unity run](docs/reports/2026-12-21-phase-0/README.md) has zero tested frames. The next missing evidence is a real player. An empty cloud folder says nothing about files on the Lenovo.

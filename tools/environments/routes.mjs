@@ -1,0 +1,112 @@
+// These are retest assignments. A path is not proof that a particular build loads it.
+export const routes = {
+  FirstContact: ['First Contact','House · yard · Assembly','Generated/FirstContact.unity',[
+    'Start at the desk, interrupt launch night, then take the full sequence. Reach the patio and pod from both starts without clipping or an arrow.',
+    'Scan once and return inside. Reload the map, then complete Space Blocks. Quit and reload again. Expect one discovery, one installation and one note.',
+    'Walk the house tour and both floors in both directions. Check furniture clearance, camera and the light change at the patio. Record the missing five-suit checkpoint separately.'
+  ]],
+  TownDrive: ['Town Drive','Front door · van · aisle 55','TownDrive/Generated/TownDrive.unity',[
+    'Run all 17 views from the hall. Board, wake the dash, steer and brake. The wheel clears the sightline, mirrors move correctly and road noise changes inside.',
+    'Take the court, gate and main road in chase and cabin views. Check the turn, lake, traffic, curb contact and parking at driving speed.',
+    'Cross to the garden center, find aisle 55 by sight, collect once and reboard. Return to Jog Road. Verify traffic resumes and the piece does not duplicate. No install here.'
+  ]],
+  LukePlayground: ['Luke’s Playground','Playset · swing · rooftop','Playground/Generated/LukePlayground.unity',[
+    'Sprint past the desk, grab, swing and release. The landing stays visible and momentum carries through release.',
+    'Miss a tether on purpose, recover and land on the house roof. Return with sparks. Compare the same jump in Relay Run. Use Arena for the climbable wall.'
+  ]],
+  LukeArena: ['Luke’s Arena','Ability course · ring · stealth yard','Playground/Generated/LukeArena.unity',[
+    'Climb and recover from a miss. In the ring, press T near Dad for a throw and farther away for a stun. Check that the two cues are distinct.',
+    'Enter the stealth yard. Dad stops at the gate. Confirm quiet takedown, warning, safe retry and pickup. Keep the vault as a future station.'
+  ]],
+  RelayRun: ['Relay Run','District · bridge · return flight','Playground/Generated/RelayRun.unity',[
+    'Collect three signals and swing under the bridge. Climb to the summit, pause and reload. All signals persist in practice only.',
+    'Board the dragon and fly home missing every ring. Check that the goal stays visible across the camera switch and the practice save never grants a campaign reward.'
+  ]],
+  Dogfight: ['Dogfight','Oscar · weapons · repair','Dogfight/Generated/Dogfight.unity',[
+    'Check the selected hull and two wing mounts from chase and cockpit views. Roll, dodge, hit with both lasers, charge breath, take damage and repair while steering.',
+    'Spell under live flight control. Verify target, hit and repair cues with a reduced HUD and no autopilot. Check sustained combat p95 below 33 ms outside capture.',
+    'Run SD-095 separately on WebGPU and WebGL2. Compare the 11-case baseline, 20 selected cases and four event checkpoints against the matching backend. Check framing separately.'
+  ]],
+  LaunchLab: ['Launch Lab','Pad · flight sequence · skip','LaunchLab/Generated/LaunchLab.unity',[
+    'Watch the insert and live Timeline. Try early skip, pause, resume and replay. Test missing video. The live fallback reaches the handoff without losing input.',
+    'Compare launch pose, speed and sound at the transition. Measure handoff cost separately from steady flight.'
+  ]],
+  OrbitLab: ['Orbit Lab','Additive scene · steering · replay','LaunchLab/Generated/OrbitLab.unity',[
+    'Enter from Launch Lab by watching and skipping. Wait for readiness, then assert one control transfer with continuous velocity, pose and camera.',
+    'Steer, boost, pause and replay. Confirm orbit is visible in its own take, with a separate timing sample and the same build ID as launch.'
+  ]]
+};
+
+const [home,town,play,arena,relay,fight,launch,orbit] = Object.keys(routes);
+const all=Object.keys(routes), movement=[play,arena,relay], ascent=[launch,orbit];
+export const reviews=[
+  [home],[home,town],[home,town],all,
+  [home,...movement],[home,town],[town],[town,relay],
+  movement,[arena,play],[arena,home],[arena],
+  [home,launch,fight],ascent,[fight],[fight,relay],
+  [home],[home,...ascent],all,[home,fight],
+  [home,town,relay],all,all,all
+];
+export const menuNames=['First Contact','Map and travel','Mission rehearsal','Full campaign',
+  'Family and suits','House and backyard','Neighborhood and van','Destinations and planets',
+  'Movement and camera','Suit powers','Family teamwork','Ground encounters',
+  'Dragon workshop','Flight and landing','Space combat and repair','Tunnel Run',
+  'Story and dialogue','Cinematic transitions','Music and sound','Learning and assistance',
+  'Save and recovery','Art and asset approval','Device and comfort','Build and release'];
+
+export const roots=['unity/SpaceDragon/Assets/','assets/game/','assets/source/','public/assets/'];
+export function route(path) {
+  const root=roots.find(s=>path.startsWith(s));
+  if(!root || path.endsWith('.meta')) return;
+  const p=path.slice(root.length).replace(/^SpaceDragon\//,'');
+  const assign=(label,...ids)=>({label,ids});
+  if (root===roots[0]) {
+    if (/^(TownDrive|WebGLTemplates\/TownDrive)\//.test(p)) {
+      const label=[
+        [/Garden|Nursery|Fragment|Storefront|Parking/i,'Garden center & pickup'],
+        [/Cabin|Minivan|drive\.car\.|Cockpit|Fleet|Boarding|Ride|Vehicle/i,'Van & cockpit'],
+        [/Foliage|Palm|Hedge|Plant|Vegetation|Tree|Wildlife/i,'Planting & wildlife'],
+        [/Pedestrian|Traffic/i,'Traffic & pedestrians'],
+        [/Residential|Roof|Home-|Stucco|Departure/i,'Houses & departure'],
+        [/Junction|Road|Chunk|Signal|Intersection/i,'Roads & crossings'],
+        [/Surface|Material|Texture|Lighting|Daylight|\.shader/i,'Surfaces & lighting']
+      ].find(([pattern])=>pattern.test(p))?.[1];
+      return assign(label||'Town scene & journey',town);
+    }
+    if (/(^|\/)Dogfight(\/|Bridge)/.test(p) || /Oscar/.test(p)) {
+      if (/Audio|\.wav$/i.test(p)) return assign('Combat sound',fight);
+      if (/Oscar/i.test(p)) return assign('Oscar hull & equipment',fight);
+      if (/Dragon|Violet|Heroic|Wing/i.test(p)) return assign('Flight models & wings',fight);
+      if (/Planet|EnvironmentArt|Asteroid|Nebula|Stars/i.test(p)) return assign('Orbit scenery',fight);
+      return assign('Combat, HUD & hazards',fight);
+    }
+    if (/LaunchLab|LaunchSession|LaunchPresentation/.test(p))
+      return assign(/Orbit/.test(p)?'Orbit handoff':'Launch & playback',...ascent);
+    if (/^(Playground|Traversal)\//.test(p)) {
+      if (/Arena/.test(p)) return assign('Stealth & assistance',arena);
+      if (/Relay/.test(p)) return assign('District & signals',relay);
+      if (/LukePlaygroundScene|PlaygroundGame|PlaygroundSession|PlaygroundCoreTests|LukePlaygroundData/.test(p))
+        return assign('Playset & movement',play);
+      return assign('Shared movement & avatar',...movement);
+    }
+    if (/^Campaign\//.test(p)) return assign('Campaign memory',home,town,relay);
+    if (/^Generated\/|^Imported\/|Contact|PodPresentation|PodMaterial|WebGLTemplates\/SpaceDragon|SpaceDragonBridge/.test(p))
+      return assign(/pod|signal|projection/i.test(p)?'Pod, SOS & projection':'Opening & house',home);
+    if (/^PhaseZeroProbe|^Plugins\/|^DefaultVolume|^UniversalRender|^Editor\/Gltf|\.asmdef$/.test(p))
+      return assign('Shared renderer & instrumentation',...all);
+    throw Error('Assign a test environment for '+path);
+  }
+  if (/^(drive|town-drive)\//.test(p)) return assign('Town comparison',town);
+  if (/^playground\//.test(p)) return assign('Traversal comparison',...movement);
+  if (/^pod\//.test(p)) return assign('Pod comparison',home);
+  if (/^(dogfight|dragons|environments\/near-orbit)/.test(p)) return assign('Flight reference',fight);
+  if (/^cinematics/.test(p)) return assign('Launch inserts',...ascent);
+  if (/^audio\//.test(p)) {
+    if (/sonniss|dragon_cruise|dragon_thruster/i.test(p)) return assign('Flight sound bank',fight,launch);
+    if (/luke_|parry|paul_|maria_|luna_|lyla_/.test(p)) return assign('Suit sound bank',home,arena);
+    if (/dragon_awaken|portal_open/.test(p)) return assign('Assembly & travel sound',home,launch);
+    return assign('Signal & suit sound bank',home);
+  }
+  if (['manifest.json','README.md'].includes(p)) return assign('Export index',...all);
+  throw Error('Assign a test environment for '+path);
+}

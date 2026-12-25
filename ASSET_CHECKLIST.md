@@ -1,5 +1,7 @@
 # Space Dragon asset checklist
 
+**December 25 · [Asset groups and test routes](TEST_ENVIRONMENTS.md#asset-groups)** · [File index](tools/environments/README.md) · [Evidence](docs/reports/2026-12-25-environments/README.md). H01–H10 and N01–N09 retain their original IDs. Test N06 from the last outdoor footstep to the cabin door closing, then again on reboarding. Compare the [offline sound study](https://github.com/paulmalmquist/space_dragon/blob/cf8e87968decd341f1ca1a3a77f7032b8af082eb/docs/reports/2026-12-25-town-drive-audio/README.md) separately. No look, layout or player approval changed.
+
 **Start with the view from the computer.** When the crash interrupts the SOS, can the player recognize home, find the backyard and get back inside without an arrow?
 
 [Production priority 5](ORDER_OF_OPERATIONS.md#5-environment) · [Home walkthrough](docs/REFERENCE_HOME_VIDEO.md) · [Neighborhood map](docs/world/NEIGHBORHOOD_MAP.md) · [How to make and export assets](docs/ASSET_PIPELINE.md)

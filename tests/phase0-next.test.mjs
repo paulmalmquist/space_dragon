@@ -29,17 +29,18 @@ function fixture(t) {
     const base = join(repo,'unity/SpaceDragon/Builds');
     const info = {target,unityVersion:editor,result:'Succeeded',output:'Builds/'+exe[id],buildGuid:'abc',bytes:100};
     const receipt = 'BuildReceipts/test/'+id+'.json';
-    Object.assign(row(id),{receipt,buildId:put(receipt,info),build:'BUILT',passed:1,total:1});
+    const total = id==='TownDrive' ? 101 : 1;
+    Object.assign(row(id),{receipt,buildId:put(receipt,info),build:'BUILT',passed:total,total});
     put(exe[id],'test',base);
     put(exe[id].replace('.exe','_Data/globalgamemanagers'),'test',base);
     put(join(dirname(exe[id]),'UnityPlayer.dll'),'test',base);
-    put(join(dirname(exe[id]),'build-receipt.json'),info,base);
+    put(join(dirname(exe[id]),id==='TownDrive'?'town-drive-build-receipt.json':'build-receipt.json'),info,base);
   }
   function run(id,mode,events,log='') {
     const folder = 'Logs/test/'+(id==='OrbitLab'?'LaunchLab':id)+'-'+mode+'-12345/';
     const path = folder+'run.json';
     put(path,{complete:true,recording:false,fixedStep:false,guid:'abc',
-      events:events.map(e=>'1.00000 '+e).concat('2.00000 [P0] DONE')});
+      events:['0.00000 [P0] READY',...events.map(e=>'1.00000 '+e),'2.00000 [P0] DONE']});
     put(folder+'player.log',log);
     const proof = {scene:id,buildId:row(id).buildId,guid:'abc',revision,source:'Unity',fixedStep:false,
       recording:false,frames:[12,18],checks:[{name:'route',passed:true}],logs:[path]};
@@ -49,7 +50,11 @@ function fixture(t) {
   function next() { put('BuildReceipts/windows.json',report); return plan(repo,revision); }
   return {repo,report,row,put,build,run,next};
 }
-const journey = ['[Phase0Contact] PASS journey'];
+const map='[Phase0Contact] PASS restored Map pod=1 installed=0 notes=0';
+const cubby='[Phase0Contact] PASS restored Cubby pod=1 installed=0 notes=0';
+const done='[Phase0Contact] PASS restored Complete pod=1 installed=1 notes=1';
+const finish='[Phase0Contact] PASS journey';
+const journey=[map,cubby,done,finish];
 test('cold start plans seven players for eight scenes without writing a report',t=>{
   const {repo}=fixture(t);
   assert.deepEqual(plan(repo,revision).build,[first,'TownDrive','LukePlayground','LukeArena','RelayRun','Dogfight','LaunchLab']);
@@ -73,11 +78,9 @@ test('resume uses timing then both save reloads, preserves an existing take',t=>
   assert(!next().build.includes(first));
   run(first,'time',journey);
   assert.deepEqual(next().play,[[first,'reload']]);
-  const map='[Phase0Contact] PASS restored Map pod=1 installed=0 notes=0';
-  const done='[Phase0Contact] PASS restored Complete pod=1 installed=1 notes=1';
-  run(first,'reload',[map,done,...journey]);
+  run(first,'reload',journey);
   assert.match(next().blocked.join(),/both checkpoint/);
-  run(first,'reload',[map,map,done,done,...journey]);
+  run(first,'reload',[map,map,cubby,done,done,finish]);
   assert.deepEqual(next().film,[[first,'film']]);
   put('Videos/01-First-Contact.mp4','existing');
   assert.deepEqual(next().film,[]);
@@ -121,11 +124,90 @@ test('one Launch player covers both scenes and protects partial captures',t=>{
   build('LaunchLab');
   build('OrbitLab');
   assert.deepEqual(next().play,[['LaunchLab','time']]);
-  const checks=['[P0] PASS launch.skip','[P0] PASS orbit.pose'];
+  const checks=['[P0] PASS launch.blenderPlayback','[P0] PASS orbit.steering',
+    '[P0] PASS orbit.replayRestored','[P0] PASS orbit.singleHandoff.fallback',
+    '[P0] PASS orbit.continuity.fallback','[P0] PASS launch.missingMediaLiveRecovery'];
   run('LaunchLab','time',checks);
   assert.match(next().blocked.join(),/partial launch/);
   run('OrbitLab','time',checks);
   assert.deepEqual(next().film,[['LaunchLab','film']]);
   put('Videos/08-OrbitLab.mp4','preserve');
   assert.match(next().blocked.join(),/partial takes/);
+});
+
+test('a passing journey belongs to its own player and must include the final check',t=>{
+  const {next,build,run}=fixture(t);
+  build();
+  build('TownDrive');
+  const town=['[Phase0Town] PASS journey'];
+  run(first,'time',town);
+  run('TownDrive','time',journey);
+  assert.deepEqual(next().measured,[]);
+  run(first,'time',journey.slice(0,-1));
+  run('TownDrive','time',town);
+  assert.deepEqual(next().measured,['TownDrive']);
+  run(first,'time',journey);
+  assert.deepEqual(next().measured,[first,'TownDrive']);
+});
+
+test('a second READY or premature DONE cannot splice two journeys',t=>{
+  const {next,build,run}=fixture(t);
+  build();
+  for (const marker of ['[P0] READY','[P0] DONE']) {
+    run(first,'time',[map,cubby,marker,done,finish]);
+    assert.match(next().blocked.join(),/route start and finish/);
+    assert.deepEqual(next().measured,[]);
+  }
+});
+
+test('a repeated reward or reversed save sequence cannot qualify a reload',t=>{
+  const {next,build,run}=fixture(t);
+  build();
+  run(first,'time',journey);
+  for (const invalid of [[map,done,cubby,map,done,finish],
+      [map,map,cubby,done,done.replace('notes=1','notes=2'),done,finish],
+      [map,map,cubby,done,done]]) {
+    run(first,'reload',invalid);
+    assert.match(next().blocked.join(),/checkpoint/);
+    assert.deepEqual(next().film,[]);
+  }
+});
+
+test('the shared pad needs the correct route for each of its three scenes',t=>{
+  const {next,build,run}=fixture(t);
+  const pad=(...names)=>['stand-in bound',...names,'speed-dependent camera response']
+    .map(name=>'[Phase0Luke] PASS '+name+' t=9.23 at=1,2,3');
+  const paths={
+    LukePlayground:pad('landed on the house roof','home with 4 sparks'),
+    LukeArena:pad('quiet takedown','existing yard pickup'),
+    RelayRun:pad('summit scene reload with all signals','separate relay practice save status=Restored world=relay signals=4 bestSaved=True playgroundTouched=False arenaTouched=False')
+  };
+  const ids=Object.keys(paths);
+  for (const [i,id] of ids.entries()) {
+    build(id);
+    run(id,'time',paths[ids[(i+1)%3]]);
+  }
+  assert.deepEqual(next().measured,[]);
+  for (const id of ids) run(id,'time',paths[id]);
+  assert.deepEqual(next().measured,ids);
+});
+
+test('a shared player cannot clear launch and orbit with only an early handoff',t=>{
+  const {next,build,run}=fixture(t);
+  for (const id of ['LaunchLab','OrbitLab']) {
+    build(id);
+    run(id,'time',['[P0] PASS launch.soundCue','[P0] PASS orbit.singleHandoff.live']);
+  }
+  assert.deepEqual(next().measured,[]);
+  assert.deepEqual(next().film,[]);
+});
+
+test('observed Dogfight counters need the end of the encounter before DONE',t=>{
+  const {next,build,run}=fixture(t);
+  build('Dogfight');
+  const actions='[P0] DOGFIGHT t=5 lasers=4 hits=2 rolls=1 breath=1 damage=1 repaired=1 camera=1 kills=1';
+  run('Dogfight','time',[actions]);
+  assert.deepEqual(next().measured,[]);
+  run('Dogfight','time',[actions,'[P0] DOGFIGHT final {}']);
+  assert.deepEqual(next().measured,['Dogfight']);
 });

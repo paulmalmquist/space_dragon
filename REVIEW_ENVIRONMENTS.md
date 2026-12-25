@@ -1,5 +1,7 @@
 # Space Dragon review environments
 
+**December 25 · [Current checklist](TEST_ENVIRONMENTS.md)** · [Search files by scene](tools/environments/README.md). The review menu below includes earlier prototype routes. Use the current story order for campaign rehearsal. The Passenger precedes Space Blocks. The garden center is an extra stop.
+
 [Production order](ORDER_OF_OPERATIONS.md#2-engine) · [Opening playtest](docs/reports/2026-12-18-first-contact.md) · [SD-103 request](ideas/INBOX.md#review-environment-cleanup-and-sync)
 
 **December 18, 2026** · Inventory complete from source. Build alignment and retirement of stale copies are open.
