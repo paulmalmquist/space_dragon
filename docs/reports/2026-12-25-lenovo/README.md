@@ -30,3 +30,5 @@ Native checks use `powershell.exe -NoProfile -ExecutionPolicy Bypass -File tools
 - **OrbitLab** BUILT, receipt f1a4ebfb94ea · shares LaunchLab · run 20261225-230535-355-43696. Native rehearsal and timing pending.
 
 - **FirstContact** unrecorded autopilot finished (5 checks). 1280x720, 39010 frames in 86.89 s, 449.0 fps, p95 3.61 ms, p99 4.33 ms, 1 over 33 ms.
+
+- **LukePlayground** unrecorded autopilot finished (7 checks). 1280x720, 20241 frames in 76.13 s, 265.9 fps, p95 5.20 ms, p99 5.72 ms, 0 over 33 ms.
