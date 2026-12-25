@@ -36,3 +36,6 @@ Native checks use `powershell.exe -NoProfile -ExecutionPolicy Bypass -File tools
 - **LukeArena** unrecorded autopilot finished (11 checks). 1280x720, 21492 frames in 69.34 s, 309.9 fps, p95 4.11 ms, p99 4.77 ms, 0 over 33 ms.
 
 - **RelayRun** unrecorded autopilot finished (17 checks). 1280x720, 12618 frames in 66.92 s, 188.6 fps, p95 7.11 ms, p99 7.87 ms, 0 over 33 ms.
+
+- **LaunchLab** unrecorded autopilot finished (7 checks). 1280x720, 8195 frames in 23.92 s, 342.6 fps, p95 3.86 ms, p99 4.40 ms, 0 over 33 ms.
+- **OrbitLab** unrecorded autopilot finished (13 checks). 1280x720, 25377 frames in 62.01 s, 409.3 fps, p95 3.31 ms, p99 3.76 ms, 0 over 33 ms.
