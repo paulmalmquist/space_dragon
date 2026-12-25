@@ -138,6 +138,53 @@ namespace SpaceDragon.TownDrive.Runtime.Tests
             Assert.That(Load().State.checkpointId, Is.EqualTo("leg-3"));
         }
 
+        [TestCase(false)]
+        [TestCase(true)]
+        public void StartingGardenFollowWaitsForReleaseWithoutTakingThePiece(bool space)
+        {
+            var pose = drive.Simulation.Route.LanePoseAt(1356.85);
+            var parked = AtLeg(2);
+            parked.routeS = pose.s;
+            parked.x = pose.x;
+            parked.z = pose.z;
+            parked.yaw = pose.yaw;
+            drive = new TownDriveSession(data, parked, obstacles, memory.Journal());
+            Assert.That(drive.VisitGarden(), Is.True);
+            RunTo(() => drive.OnStoreWalk, 50, default, 3);
+            var latch = new TownDriveInputLatch();
+            void Step(DriveInput raw, bool use = false)
+            {
+                if (use && drive.Interact()) latch.Clear();
+                drive.Advance(DriveSimulation.StepSeconds, latch.Filter(raw));
+            }
+            Step(gas);
+            Step(new DriveInput { throttle = 1, handbrake = space }, true);
+            double start = drive.Garden.Z;
+            for (int i = 0; i < 30; i++) Step(gas);
+            for (int i = 0; i < 90; i++) Step(default);
+            Assert.That(drive.Garden.Automatic, Is.True);
+            Assert.That(drive.Garden.Z, Is.GreaterThan(start + 3));
+            Assert.That(memory.PieceWrites, Is.Zero);
+            Step(gas);
+            Assert.That(drive.Garden.Automatic, Is.False, "A fresh press takes over");
+            Step(default);
+            Step(default, true);
+            Step(default);
+            Step(gas, true);
+            Assert.That(drive.Garden.Automatic, Is.False, "Stop also consumes held movement");
+            double stopped = drive.Garden.Z;
+            Step(gas);
+            Assert.That(drive.Garden.Z, Is.EqualTo(stopped));
+            Step(default);
+            Step(default, true);
+            RunTo(() => drive.Garden.Close, 34, default, 3);
+            Assert.That(drive.Garden.Automatic || drive.Garden.Collected, Is.False);
+            Assert.That(memory.PieceWrites, Is.Zero);
+            Assert.That(drive.Interact(), Is.True);
+            Assert.That(drive.Interact(), Is.False);
+            Assert.That(memory.PieceWrites, Is.EqualTo(1));
+        }
+
         [Test] public void RetryReturnToRoadClearsGuideWithoutAwardingTheFindTwice()
         {
             var save = new TownDriveSave(memory, drive.Simulation);
