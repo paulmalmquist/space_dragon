@@ -1,8 +1,8 @@
-# Space Dragon · New study kept
+# Space Dragon · Previous study kept
 
-2026-12-24 · Blender comparison · Game unchanged
+2026-12-25 · Blender comparison · Game unchanged
 
-The wings now have fitted metal panels. Segmented exhausts surround a recessed blue ring on each engine.
+Rougher wing panels with slightly wider seams looked less dented beside the engines. Both readers preferred their realism in both orders but rated the engine fit equal, so the previous finish stays.
 
 The first picture in each pair is the previous study. The second is the challenger.
 
@@ -36,7 +36,7 @@ The first picture in each pair is the previous study. The second is the challeng
 
 ![Flight after](flight-after.jpg)
 
-Both readers passed the visual exam. Both preferred the challenger in both orders.
+Both readers passed the visual exam. The challenger did not win both votes in both orders.
 
 [Review and source credits](review.json)
 

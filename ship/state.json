@@ -12,13 +12,19 @@
     "stripe": 2.59,
     "trim": 0.032
   },
-  "last": "2026-12-24",
+  "last": "2026-12-25",
   "reviews": [
     {
       "date": "2026-12-24",
       "trial": "78ef90074e3b007cec44b54eebe355743b6fee3244c8688db6fead5c57f75c20",
       "kept": true,
       "next": "At the far wing tip the shine still hides several seams. Test slightly rougher alloy under the same lights and preserve the narrow glow."
+    },
+    {
+      "date": "2026-12-25",
+      "trial": "9787e1261883ab415cb57a9d17ff6110e9eb755626d9ab1f90040c2697bf0ce2",
+      "kept": false,
+      "next": "The red stripe fades into the pale far wing in flight. Test a slightly wider stripe at the current gloss and check that it stays distinct past the engine without covering the panel joints."
     }
   ],
   "enabled": true,
