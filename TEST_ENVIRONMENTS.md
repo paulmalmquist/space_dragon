@@ -25,6 +25,7 @@ Player target under `unity/SpaceDragon/Builds/` · `Windows/SpaceDragon.exe`
 - [ ] At 320 × 180 and 640 × 240, read the opening and return hints. Toggle F3 before and after installation. Open Walk and return. Check that the title never opens Walk, that Pause scrolls to the last setting, and that Help, Lift together and Put away are reachable in Space Blocks and Archive. Repeat at 1280 × 720.
 - [ ] Hold W while opening Walk. Use the stairs and switch views before releasing. The floor and marker must follow the buttons without drifting, including after switching windows. Turn both floors in Overview at 320 × 180, 390 × 844 and 1280 × 720. Keep the whole floor above the controls. At the porch, check the return from Pause and from installation.
 - [ ] Put Space Blocks away. Step back and ask for directions once. Walk back manually, reopen and put away again. Step away. One press should face the bin and the next should move together. Keep fitted blocks and hints across a reload. Check Archive replay separately.
+- [ ] In a disposable test profile, interrupt a Space Blocks save. Restore storage between focus loss and suspension, then reload before a normal quit. Repeat in the opposite order. Keep the fitted block and hint without a second pod reward.
 
 ### 2 · Town Drive
 
@@ -39,6 +40,7 @@ Player target under `unity/SpaceDragon/Builds/` · `TownDriveWindows/TownDrive.e
 - [ ] Hold W and press Space to follow the path to aisle 55. Release and check the walk continues. Try F and the pointer too. A fresh W press takes over, and Stop holds still. Collect only at the shelf. Pause on the return, reboard and replay without a second find.
 - [ ] Pause at home, on the road and in the garden at 320 × 180, 390 × 844 and 1280 × 720. Check the save notice and Steady camera. Route guide or Assist must toggle without resuming. Select New drive, repeat at the same spot and cancel. Keep the original progress.
 - [ ] Drive at 320 × 180, 640 × 240 and 1280 × 720. Check the street and signal beside Pause, the stop sign before the first turn, the gap in traffic and the parking prompt. Toggle F away from the store. Reverse near stopped traffic and check the heading when guidance returns. Read a temporary-save warning alongside a prompt. Repeat in the cabin.
+- [ ] On a disposable trip, interrupt the aisle pickup or road save. Restore storage before pausing or quitting after reboarding. Reload at the same checkpoint with one piece and the guide off. A newer save or backup must stay untouched.
 
 ### 3 · Luke’s Playground
 

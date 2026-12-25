@@ -362,6 +362,61 @@ namespace SpaceDragon.TownDrive.Runtime.Tests
         }
 
         [TestCase("read")] [TestCase("write")] [TestCase("flush")] [TestCase("dropped")]
+        public void PendingPickupSurvivesAnInterruptionWithoutAnotherAward(string fault)
+        {
+            string memory = null, disk = null;
+            int accepted = 0, flushes = 0;
+            string touched = null;
+            var journal = new DriveGardenSave(
+                _ => fault == "read" ? throw new IOException() : memory,
+                (key, value) =>
+                {
+                    touched = key;
+                    if (fault == "write") throw new IOException();
+                    if (fault == "dropped") return;
+                    memory = value;
+                    accepted++;
+                },
+                () =>
+                {
+                    if (fault == "flush") throw new IOException();
+                    disk = memory;
+                    flushes++;
+                });
+            Assert.That(journal.RetryPending(), Is.False);
+            Assert.That(journal.Record(), Is.False);
+            Assert.That(journal.Found, Is.True);
+            Assert.That(journal.Saved, Is.False);
+            Assert.That(disk, Is.Null);
+            fault = null;
+            Assert.That(journal.RetryPending(), Is.True);
+            int confirmed = flushes;
+            Assert.That(journal.Record(), Is.True);
+            Assert.That(journal.RetryPending(), Is.False);
+            Assert.That(touched, Is.EqualTo(DriveGardenSave.Key));
+            Assert.That(accepted, Is.EqualTo(1));
+            Assert.That(flushes, Is.EqualTo(confirmed));
+            Assert.That(new DriveGardenSave(_ => disk, null, null).Saved, Is.True);
+        }
+
+        [TestCase("")]
+        [TestCase("future format")]
+        public void AReplacedMarkerStopsThePendingPickup(string replacement)
+        {
+            string current = null;
+            int attempts = 0;
+            var journal = new DriveGardenSave(_ => current, (key, value) => attempts++, () => { });
+            Assert.That(journal.Record(), Is.False);
+            current = replacement;
+            Assert.That(journal.RetryPending(), Is.False);
+            current = null;
+            Assert.That(journal.RetryPending(), Is.False);
+            Assert.That(attempts, Is.EqualTo(1));
+            Assert.That(journal.Found, Is.True);
+            Assert.That(journal.Saved, Is.False);
+        }
+
+        [TestCase("read")] [TestCase("write")] [TestCase("flush")] [TestCase("dropped")]
         public void StorageFailuresNeverClaimDurabilityOrBlockRecovery(string failure)
         {
             int attempts = 0;

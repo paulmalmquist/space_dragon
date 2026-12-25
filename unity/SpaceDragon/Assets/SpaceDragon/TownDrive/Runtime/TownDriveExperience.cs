@@ -194,7 +194,18 @@ namespace SpaceDragon.TownDrive.Runtime
                 if (CheckingJourney) Application.Quit(1);
             }
         }
-        private void OnCheckpointChanged(DriveState state) => save.Save(state, session.Guide?.Enabled == true);
+        private void OnCheckpointChanged(DriveState state)
+        {
+            session.Find.RetryPending();
+            save.Save(state, session.Guide?.Enabled == true);
+        }
+
+        private void RetryPendingSaves()
+        {
+            if (!ready || CheckingJourney) return;
+            session.Find.RetryPending();
+            save.RetryPending();
+        }
         private static bool Down(UnityEngine.InputSystem.Controls.ButtonControl a,UnityEngine.InputSystem.Controls.ButtonControl b)=>a.isPressed||b.isPressed;
         private void Update()
         {
@@ -254,7 +265,15 @@ namespace SpaceDragon.TownDrive.Runtime
             reviewInputActive=false;reviewInput=new DriveInput();
 #endif
         }
-        public void TogglePause(){if(!ready)return;confirmFreshStart=false;ReleaseInput();session.SetPaused(!session.Paused);Render(0);}
+        public void TogglePause()
+        {
+            if (!ready) return;
+            confirmFreshStart = false;
+            ReleaseInput();
+            session.SetPaused(!session.Paused);
+            if (session.Paused) RetryPendingSaves();
+            Render(0);
+        }
         public void Resume(){if(ready&&session.Paused)TogglePause();}
         public void ResetCheckpoint()
         {
@@ -281,8 +300,18 @@ namespace SpaceDragon.TownDrive.Runtime
             }
             else session.SetAssist(!session.State.assist);
         }
-        private void OnApplicationFocus(bool focused){if(!focused&&ready&&!CheckingJourney){ReleaseInput();session.SetPaused(true);Render(0,true);}}
-        private void OnApplicationPause(bool paused){if(paused&&ready&&!CheckingJourney){ReleaseInput();session.SetPaused(true);Render(0,true);}}
+        private void OnApplicationFocus(bool focused) { if (!focused) SuspendDrive(); }
+        private void OnApplicationPause(bool paused) { if (paused) SuspendDrive(); }
+        private void OnApplicationQuit() => RetryPendingSaves();
+
+        private void SuspendDrive()
+        {
+            if (!ready || CheckingJourney) return;
+            ReleaseInput();
+            session.SetPaused(true);
+            RetryPendingSaves();
+            Render(0, true);
+        }
         private void ApplyCabinVisibility()
         {
             if(headrest!=null)headrest.gameObject.SetActive(!cabin);

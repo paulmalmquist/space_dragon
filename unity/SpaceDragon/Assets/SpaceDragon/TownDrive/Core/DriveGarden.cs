@@ -189,6 +189,7 @@ namespace SpaceDragon.TownDrive
         private readonly Action flush;
         public bool Found { get; private set; }
         public bool Saved { get; private set; }
+        private bool retry, needsFlush;
 
         public DriveGardenSave(Func<string, string> read, Action<string, string> write, Action flush)
         {
@@ -203,17 +204,35 @@ namespace SpaceDragon.TownDrive
         {
             if (Found) return Saved;
             Found = true;
-            if (read == null || write == null || flush == null) return false;
+            retry = true;
+            return RetryPending();
+        }
+
+        public bool RetryPending()
+        {
+            if (!retry || read == null || write == null || flush == null) return false;
             try
             {
                 string current = read(Key);
+                if (current != null && current != Marker)
+                {
+                    retry = false;
+                    return false;
+                }
                 if (current == null)
                 {
+                    needsFlush = true;
                     write(Key, Marker);
+                }
+                // A previous flush may have failed with the marker still in memory.
+                if (needsFlush)
+                {
                     flush();
+                    needsFlush = false;
                     current = read(Key);
                 }
                 Saved = current == Marker;
+                retry = current == null;
             }
             catch (Exception) { Saved = false; }
             return Saved;
