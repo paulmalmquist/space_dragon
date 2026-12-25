@@ -1,0 +1,211 @@
+{
+  "model": "GPT-6",
+  "maker": "ship-lab",
+  "rubric": "Check identity first, then realism, then fit with surroundings. For identity use L, R, both or neither. For realism and fit use L, R or tie. Supply a short visual reason. No preference for position or novelty.",
+  "examSource": "48d28dc7ab6ab6afa38deb48ff10ab48d46d73a8d2b7f048f0fb265d6adca33e",
+  "sessions": [
+    {
+      "exam": {
+        "09": [
+          "tie",
+          "tie"
+        ],
+        "02": [
+          "a",
+          "a"
+        ],
+        "03": [
+          "a",
+          "a"
+        ],
+        "06": [
+          "a",
+          "a"
+        ],
+        "05": [
+          "b",
+          "b"
+        ],
+        "07": [
+          "b",
+          "b"
+        ],
+        "04": [
+          "b",
+          "b"
+        ],
+        "10": [
+          "b",
+          "b"
+        ],
+        "08": [
+          "a",
+          "a"
+        ],
+        "01": [
+          "b",
+          "b"
+        ]
+      },
+      "session": "56a4d080977b5138e78979dd",
+      "votes": {
+        "oscar.ship": [
+          [
+            "both",
+            "b",
+            "b",
+            "The segmented rims frame distinct rings of light, and the housings cast a faint blue reflection on the curved wing panels."
+          ],
+          [
+            "both",
+            "b",
+            "b",
+            "The panel seams follow the wing ridges, and the dark housings echo the red body armor while confining the glow to narrow rings."
+          ]
+        ]
+      }
+    },
+    {
+      "exam": {
+        "05": [
+          "b",
+          "b"
+        ],
+        "06": [
+          "a",
+          "a"
+        ],
+        "03": [
+          "a",
+          "a"
+        ],
+        "04": [
+          "b",
+          "b"
+        ],
+        "10": [
+          "b",
+          "b"
+        ],
+        "08": [
+          "a",
+          "a"
+        ],
+        "02": [
+          "a",
+          "a"
+        ],
+        "07": [
+          "b",
+          "b"
+        ],
+        "01": [
+          "b",
+          "b"
+        ],
+        "09": [
+          "tie",
+          "tie"
+        ]
+      },
+      "session": "07581fd8ebbbb27245163915",
+      "votes": {
+        "oscar.ship": [
+          [
+            "both",
+            "b",
+            "b",
+            "The segmented exhaust confines the glow to narrow rings that cast blue reflections on the adjoining wing panels."
+          ],
+          [
+            "both",
+            "b",
+            "b",
+            "The wing seams follow the contours, and the red engine bands echo the armor around the tail."
+          ]
+        ]
+      }
+    }
+  ],
+  "examImages": {
+    "01": "89b63f1e9f0e68751611c020d50c02b663cacd19c863a89485e893e345fa9d2c",
+    "02": "1a70cd10510569fba53140ba8f678d6580f55e83dfab9a3f77f3fbc2bb283f48",
+    "03": "1d326816aa2d5a0eac7ad243ba7639e7c0f97e561cc6890c1e7cdbaa2b8802cc",
+    "04": "364de0cd7078f2c64f81731cd5a77a8548934dbd6a8379a95858fb49933e7267",
+    "05": "633343b885393bd42c6f75f1c859aeb11249dc3f79b6d3f3134f4c6bfe94ad12",
+    "06": "721754295a46b4a1c393f8d852bc898898e79207c7339f76f927672383995312",
+    "07": "ab881df979126a78d49f4d253e729637bf18b89ee3acc759fee8b21a705cfe94",
+    "08": "1e634e84f17983754169aa9759634f44b276e935cfb97f244fa622f4ac9d2ead",
+    "09": "e7764aa4ebef7ab4c7c214c445ad5830a64022000692d52f1f560568907627d8",
+    "10": "e45bc2003c79bd6eb9f09569aab04ab3d9a69b1d7dff0c3921f679c91f9bcab2"
+  },
+  "scores": [
+    10,
+    10
+  ],
+  "pairs": {
+    "oscar.ship": "079007bd624c4974e06c4cb25f1cea40b8a61bd906f6e0158c54f6a8b5201a2f"
+  },
+  "kept": true,
+  "reason": "both sessions agreed in both orders",
+  "proofs": {
+    "original/detail.jpg": "d2a269c63de5547bb5aca8de21abb3b84b5acf6c73b1da02206129561ef33365",
+    "original/flight.jpg": "4fd580f47cac8eca49a6e6436752c7c0ecd243d639ef351cb850927ca8247ade",
+    "original/orbit.jpg": "b50a08c5a56916b18e1d26b3e4ff1a342502c0aad7b1ec63fad8690ae37bfb86",
+    "original/proof.json": "3c37ad140e85c3fca5d84273999d3afa08485f371fbfc1a2f15d84463240603b",
+    "first/detail.jpg": "e69f7a975798b420e91533b166d262117975d9040dc1ce8e9cfc5944160c3f9b",
+    "first/flight.jpg": "e39f791153e4b8ca878a1cd9bc4a39d827260f507de879c87a24cc6bd87c25c1",
+    "first/orbit.jpg": "5df86fa99008aad59a04f5a1f4531efb1634a816bd6e5fd50df307656fd8b36e",
+    "first/pods.glb": "36b6d85abbb68408c572205593f4d6bac696184ed5c8bca879fbe8a73426c4fb",
+    "first/proof.json": "4bb59403492142dc6dbbff09cbd509355a5d6fffb81e4b5ba8ba95e1d369636f"
+  },
+  "job": {
+    "prior": "96dcb8a938d3f22525963e461e865e4430d15f81636527f77219e9c095d5dd7f",
+    "date": "2026-12-24",
+    "trial": {
+      "plates": true,
+      "vanes": 16,
+      "sweep": 0.18,
+      "pitch": 1.57,
+      "gap": 0.0045,
+      "rough": 0.324,
+      "grain": 0.14,
+      "metal": 0.775,
+      "stripe": 2.59,
+      "trim": 0.032
+    }
+  },
+  "base": {
+    "plates": false,
+    "vanes": 0
+  },
+  "sources": {
+    "base": "https://github.com/paulmalmquist/space_dragon/tree/ef26fdd2ee94d6b8f055623d960755523ede1418/unity/SpaceDragon/Assets/SpaceDragon/Dogfight/Imported",
+    "runtime": "https://github.com/paulmalmquist/space_dragon/blob/ef26fdd2ee94d6b8f055623d960755523ede1418/unity/SpaceDragon/Assets/SpaceDragon/Runtime/Dogfight/WingPropulsion.cs",
+    "referenceOnly": [
+      {
+        "source": "NASA, Stephen K. Robinson",
+        "url": "https://www.nasa.gov/image-article/just-matter-of-perception/",
+        "observe": "Staggered thermal tiles with value changes and restrained joints"
+      },
+      {
+        "source": "NASA, Jim Ross",
+        "url": "https://www.nasa.gov/image-article/sr-71-takeoff-with-afterburner/",
+        "observe": "Localize hot light to the core of a dark engine"
+      },
+      {
+        "source": "greyloch, CC BY-SA 2.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Blackbird_SR-71_engine_nozzle.jpg",
+        "observe": "Stepped metallic petals and concentric shadows"
+      },
+      {
+        "source": "Andrew Mercer, CC BY-SA 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Lateral_scales_of_Australian_Water_Dragon_(IMG8718).jpg",
+        "observe": "Irregular ridges and varying pitch. Preserve the organic surface."
+      }
+    ]
+  },
+  "scope": "Blender only",
+  "summary": "The wings now have fitted metal panels. Segmented exhausts surround a recessed blue ring on each engine.",
+  "feedback": "At the far wing tip the shine still hides several seams. Test slightly rougher alloy under the same lights and preserve the narrow glow."
+}

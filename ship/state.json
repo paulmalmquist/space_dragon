@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "current": {
+    "plates": true,
+    "vanes": 16,
+    "sweep": 0.18,
+    "pitch": 1.57,
+    "gap": 0.0045,
+    "rough": 0.324,
+    "grain": 0.14,
+    "metal": 0.775,
+    "stripe": 2.59,
+    "trim": 0.032
+  },
+  "last": "2026-12-24",
+  "reviews": [
+    {
+      "date": "2026-12-24",
+      "trial": "78ef90074e3b007cec44b54eebe355743b6fee3244c8688db6fead5c57f75c20",
+      "kept": true,
+      "next": "At the far wing tip the shine still hides several seams. Test slightly rougher alloy under the same lights and preserve the narrow glow."
+    }
+  ],
+  "enabled": true,
+  "previous": {
+    "plates": false,
+    "vanes": 0
+  }
+}
