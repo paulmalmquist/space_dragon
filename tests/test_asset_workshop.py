@@ -23,8 +23,9 @@ def load(name):
 sheet, rebuild = load("sheet"), load("rebuild")
 
 
-def report(result="CANDIDATE", reason="both sessions agreed", again=True, changed=(), same=True):
+def report(result="CANDIDATE", reason="both sessions agreed", again=True, changed=(), same=True, moved=None):
     return {"slot": "home.sofa", "commit": "abc1234", "rebuilt": again, "changed_files": list(changed) if again else None, "same_shape": same,
+            "visible_change": moved,
             "verdict": {"result": result, "reason": reason, "triangles": [10736, 5178, 2078]}}
 
 
@@ -65,6 +66,19 @@ class Rebuild(unittest.TestCase):
             self.assertEqual(first, model(Path(temp) / "b", 1.0, 0.9))
             self.assertNotEqual(first, model(Path(temp) / "c", 1.001, 0.1))
 
+    @unittest.skipUnless(all(importlib.util.find_spec(name) for name in ("PIL", "numpy")), "needs pillow and numpy")
+    def test_rounding_is_told_apart_from_a_different_texture(self):
+        from PIL import Image
+        with tempfile.TemporaryDirectory() as temp:
+            kept, again = Path(temp) / "kept", Path(temp) / "again"
+            for folder, red in ((kept, 90), (again, 94)):
+                folder.mkdir()
+                Image.new("RGB", (40, 40), (red, 90, 90)).save(folder / "wood.png")
+            self.assertEqual(rebuild.visible(kept, again, ["wood.png"]), 0)
+            Image.new("RGB", (40, 40), (140, 90, 90)).save(again / "wood.png")
+            self.assertEqual(rebuild.visible(kept, again, ["wood.png"]), 1)
+            self.assertIsNone(rebuild.visible(kept, again, ["lod0.bin", "wood.png"]))
+
 
 class Page(unittest.TestCase):
     def words(self, models=(), reports=(), env=None):
@@ -87,6 +101,8 @@ class Page(unittest.TestCase):
         self.assertIn("The judges kept the old one: too shiny", self.words(reports=[report("KEEP ORIGINAL", "too shiny")]))
         self.assertIn("On hold: stale votes", self.words(reports=[report("HOLD", "stale votes")]))
         self.assertIn("| Same shape, texture packed differently |", self.words(reports=[report(changed=["lod0.bin"])]))
+        self.assertIn("| Same shape, texture packed differently |", self.words(reports=[report(changed=["wood.jpg"], moved=.2)]))
+        self.assertIn("| Same to the eye |", self.words(reports=[report(changed=["wood.jpg"], moved=.000008)]))
         self.assertIn("| It came out a different shape |", self.words(reports=[report(changed=["lod0.bin"], same=False)]))
         self.assertIn("It couldn't be rebuilt", self.words(reports=[report(again=False)]))
 

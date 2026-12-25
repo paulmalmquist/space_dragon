@@ -20,7 +20,7 @@ Later that day, when the workshop was running on GitHub and Railway had been sug
 
 | Part | Where | Cost | Today |
 | --- | --- | --- | --- |
-| Make a new model and judge it | An AI's own cloud computer | Part of the AI's plan | Works. Astra made and judged [five](https://github.com/paulmalmquist/space_dragon/blob/art/night-shift/docs/reports/2026-12-24-night-shift/README.md) this way. |
+| Make a new model and judge it | An AI's own cloud computer | Part of the AI's plan | Works. Astra made and judged [five](https://github.com/paulmalmquist/space_dragon/blob/art/night-shift/docs/reports/2026-12-24-night-shift/README.md) this way, and Claude [three](https://github.com/paulmalmquist/space_dragon/blob/art/night-shift/docs/reports/2026-12-24-night-shift-two/README.md). |
 | Rebuild it, check it and photograph it | GitHub's computers: the [asset workshop](../../tools/asset-workshop/README.md) | [Free](https://docs.github.com/en/actions/reference/runners/github-hosted-runners) for a public repository | Works. |
 | Put it in the game, test it and build it | Unity's own build service | [Free](https://discussions.unity.com/t/is-mac-build-100-free-minutes-for-unity-build-after-q1-of-2026-every-month-or-only-once/1696004) for 200 Windows and 100 Linux minutes a month | Needs a one-time setup by Paul, then [prompt 9](../plans/astra/9-unity-in-the-cloud.md) |
 | Play the first toy, and see each new model beside today's | Railway: the [family's website](../../tools/family-site/README.md) | A few cents a month | [Live](https://space-dragon-production.up.railway.app). |
@@ -56,5 +56,5 @@ The laptop runs Unity Personal, the free license. As we read [Unity's terms](htt
 ## Open
 
 - **Paul's setup of Unity's build service.**
-- **Who works nights.** Astra can work in the cloud with the laptop off, but a scheduled task that works on a project's files [needs the computer on](https://learn.chatgpt.com/docs/automations.md). Either Paul starts Astra when he wants a batch, or a Claude scheduled task takes the night, since those run in the cloud. OpenAI is also rolling out an always-on agent it calls a dot, on some plans. Railway can run an AI on a schedule too, billed by use.
+- **Whether it runs every night by itself.** On December 24, Claude offered to take the night shift. Paul said, "Just continue work now," so it made a batch that evening, and nothing is scheduled. A Claude scheduled task could take every night, since those run in the cloud. Astra can work in the cloud with the laptop off, but its scheduled tasks on a project's files [need the computer on](https://learn.chatgpt.com/docs/automations.md). OpenAI is also rolling out an always-on agent it calls a dot, on some plans. Railway can run an AI on a schedule too, billed by use.
 - **Whether the game goes on the website too,** once Unity's web version builds in the cloud. Anyone with the link can open what's on it.

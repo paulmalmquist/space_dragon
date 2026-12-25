@@ -137,7 +137,13 @@ Same chat, 5:52 p.m., after that answer suggested Railway for a link where the f
 
 The [family's website](https://space-dragon-production.up.railway.app) is [live on Railway](../docs/reports/2026-12-24-family-site/README.md). It has the first toy to play, and each new model beside today's.
 
-Getting the models into the game needs Unity, and the free license only stretches to Unity's own build service. Next: Paul's [one-time setup](../docs/plans/astra/9-unity-in-the-cloud.md#pauls-setup-once), then [prompt 9](../docs/plans/astra/9-unity-in-the-cloud.md). Also open: who works nights.
+Getting the models into the game needs Unity, and the free license only stretches to Unity's own build service. Next: Paul's [one-time setup](../docs/plans/astra/9-unity-in-the-cloud.md#pauls-setup-once), then [prompt 9](../docs/plans/astra/9-unity-in-the-cloud.md).
+
+Same chat, 7:45 p.m., after an offer to take the night shift, starting that night:
+
+> Just continue work now
+
+Claude read that as "start right away" and made [three more models](https://github.com/paulmalmquist/space_dragon/blob/art/night-shift/docs/reports/2026-12-24-night-shift-two/README.md): the Dogfight's little gold fighter, a sedan and a van. They're on the [models page](https://space-dragon-production.up.railway.app/models/), and none is in the game. Nothing was set to run by itself. Still open: whether it should, every night.
 
 ### December 24, 2026 — Better 3D assets without Paul (SD-151)
 

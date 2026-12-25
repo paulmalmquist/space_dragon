@@ -1,7 +1,7 @@
 {
  "about": "Models already in the game that the workshop photographs. Nothing on Paul's protected list belongs here.",
  "heavy": 25000,
- "titles": {"home.sofa": "Sofa", "home.tv": "TV and console", "home.desk": "Desk and computer", "home.shelves": "Shelves and books", "traffic.suv": "Traffic SUV"},
+ "titles": {"dogfight.fighter": "Enemy fighter", "traffic.sedan": "Traffic sedan", "traffic.van": "Traffic van", "home.sofa": "Sofa", "home.tv": "TV and console", "home.desk": "Desk and computer", "home.shelves": "Shelves and books", "traffic.suv": "Traffic SUV"},
  "models": [
   {"name": "sedan", "title": "Traffic sedan", "file": "unity/SpaceDragon/Assets/SpaceDragon/TownDrive/Imported/Meshes/traffic-sedan.glb"},
   {"name": "suv", "title": "Traffic SUV", "file": "unity/SpaceDragon/Assets/SpaceDragon/TownDrive/Imported/Meshes/traffic-suv.glb"},

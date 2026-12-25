@@ -25,6 +25,21 @@ def differences(kept, rebuilt):
     return sorted(name for name in a.keys() | b.keys() if a.get(name) != b.get(name))
 
 
+def visible(kept, rebuilt, names):
+    """The share of pixels, in the worst texture, that moved more than anyone could miss. None if it isn't only textures."""
+    import numpy as np
+    from PIL import Image
+    worst = 0.0
+    for name in names:
+        if not all((folder / name).is_file() for folder in (kept, rebuilt)) or not name.endswith((".jpg", ".png")):
+            return None
+        a, b = (np.asarray(Image.open(folder / name).convert("RGB"), np.int16) for folder in (kept, rebuilt))
+        if a.shape != b.shape:
+            return None
+        worst = max(worst, float((np.abs(a - b).max(axis=-1) > 8).mean()))
+    return worst
+
+
 def shape(folder):
     """A fingerprint of every point in every level of the model. Textures don't count."""
     mark = hashlib.sha256()
@@ -57,10 +72,11 @@ def main(art, slot, out):
     work = next(iter(set((art / "artifacts/night-shift").glob("*")) - before), None)
     folder = out / slot
     folder.mkdir(parents=True, exist_ok=True)
-    changed, same_shape = None, False
+    changed, same_shape, moved = None, False, None
     if work and (work / "candidate/lod0.gltf").is_file():
         kept = art / "assets/game/night-shift/v1" / brief["id"]
         changed, same_shape = differences(kept, work / "candidate"), shape(kept) == shape(work / "candidate")
+        moved = visible(kept, work / "candidate", changed)
         shutil.copytree(work / "candidate", folder / "model", dirs_exist_ok=True)
         for name in ("before.jpg", "after.jpg"):
             if (work / "views" / name).is_file():
@@ -69,7 +85,7 @@ def main(art, slot, out):
         shutil.copy(work / "blender.log", folder)
     commit = subprocess.run(["git", "rev-parse", "--short=7", "HEAD"], cwd=art, capture_output=True, text=True).stdout.strip()
     report = {"slot": slot, "commit": commit, "about": brief["brief"], "verdict": verdict, "rebuilt": changed is not None,
-              "changed_files": changed, "same_shape": same_shape, "rebuild_says": again.get("reason"), "seconds": seconds}
+              "changed_files": changed, "same_shape": same_shape, "visible_change": moved, "rebuild_says": again.get("reason"), "seconds": seconds}
     (folder / "report.json").write_text(json.dumps(report, indent=1) + "\n", encoding="utf-8")
     print(json.dumps(report))
     return 0 if report["rebuilt"] else 1

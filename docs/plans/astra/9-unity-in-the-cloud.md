@@ -30,7 +30,9 @@ Answer these before building anything around them. If either answer is no, stop 
 
 - **One workflow** checks the prepared files, starts a build at Unity, waits, downloads it, opens it, takes the fixed pictures and reports. It's started by hand or by the night shift, never by every push.
 - **One build shows both looks.** The game reads the slot list when it starts, so the same build can show the old sofa and the new one. That halves the minutes.
-- **Connect the five new models** in First Contact and Town Drive, switched off by default, with version 0 behind every one.
+- **Connect the eight new models** in First Contact, Town Drive and Dogfight, switched off by default, with version 0 behind every one. For the [three newest](https://github.com/paulmalmquist/space_dragon/blob/art/night-shift/docs/reports/2026-12-24-night-shift-two/README.md):
+  - The cars keep the material names that Unity uses for paint, wheels and brake lights. Racks and spoilers were checked against `TownDriveFleetRacks.cs`.
+  - Swap the fighter in before `SpawnWave` makes the enemy three times bigger. The slot loader refuses any other scale and keeps the old one.
 - **Pictures of the real game,** old beside new, on the workshop's page. The night shift's judge looks at those now, not only at Blender's.
 - **A speed check that needs nothing installed.** Opening the build on the Lenovo with one extra word in the address shows its frame time after a minute, on that screen only. It sends nothing anywhere.
 - **A minute budget.** Every report says what the build used and what's left. Stop for the month at 150 Windows or 80 Linux minutes.

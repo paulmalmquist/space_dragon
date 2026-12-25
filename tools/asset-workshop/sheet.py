@@ -33,7 +33,10 @@ def rebuilt(report):
         return "It couldn't be rebuilt"
     if not report["changed_files"]:
         return "Identical"
-    return "Same shape, texture packed differently" if report["same_shape"] else "It came out a different shape"
+    if not report["same_shape"]:
+        return "It came out a different shape"
+    moved = report.get("visible_change")
+    return "Same shape, texture packed differently" if moved is None or moved > .001 else "Same to the eye"
 
 
 def flags(model, heavy):
@@ -57,6 +60,7 @@ def words(models, reports, listed, now, env):
             text += [f"| {listed['titles'].get(r['slot'], r['slot'])} | {format(triangles[0], ',') if triangles else ''} | {judged(r)} | {rebuilt(r)} |"]
         text += ["", f"Made by the [asset night shift]({repo}/blob/main/docs/plans/ASSET_NIGHT_SHIFT.md), on `art/night-shift` at "
                  f"`{reports[0].get('commit', '')}`. \"Identical\" means a clean machine made the same model, file for file. "
+                 "\"Same to the eye\" means it rounded a few texture pixels differently. "
                  "The pictures on the left are copies rebuilt from the game's code, not screenshots. "
                  "Putting them in the game takes Unity, which can't run here.", ""]
     else:

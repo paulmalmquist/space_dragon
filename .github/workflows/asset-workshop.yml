@@ -162,7 +162,16 @@ jobs:
           pip install --quiet --disable-pip-version-check --break-system-packages pillow==13.0.0
           python3 workshop/tools/asset-workshop/sheet.py out/look out new/asset-workshop
           python3 workshop/tools/family-site/build.py out/look out new/family-site
+      # Only main may change what the family sees. Any other branch keeps its pages with the run.
+      - name: Keep a branch's pages with the run
+        if: ${{ github.ref != 'refs/heads/main' }}
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: pages
+          path: new
+          retention-days: 14
       - name: Publish them
+        if: ${{ github.ref == 'refs/heads/main' }}
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
