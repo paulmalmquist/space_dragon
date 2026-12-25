@@ -20,6 +20,10 @@
 
 After the native run, verify [both Dogfight browser paths](tools/phase0/dogfight.md), inspect each capture and check the three launch paths from a closed desktop. Return the exact playable files in order. Mark automated input explicitly. Stop at the [first family play](docs/plans/STORY_AND_LEVEL_TESTS.md#4-how-to-test-an-idea-before-building-it) before extending the scenes. A routine nudge cannot supply play observations.
 
+## Sound design in parallel
+
+[Sound design](https://github.com/paulmalmquist/space_dragon/blob/audio/sound-design/tools/sound-design/README.md) has its own branch, `audio/sound-design`. On a sound request or when a build nudge is waiting on Unity, check that queue and complete the next offline pass. Keep the playable work first. Send a short matched WAV when there is something new to hear. A nudge does not switch sounds in the game.
+
 ## What comes after that
 
 - **Continue the story.** Reconcile the [existing campaign memory work](https://github.com/paulmalmquist/space_dragon/tree/build/campaign-memory) before writing more save code. Prove in the player that one recovery survives a restart, with no duplicate reward. Follow the [phase order](docs/plans/STORY_TO_BUILD_HANDOFF.md).
