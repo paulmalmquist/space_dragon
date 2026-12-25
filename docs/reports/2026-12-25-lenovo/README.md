@@ -17,3 +17,5 @@ Native checks use `powershell.exe -NoProfile -ExecutionPolicy Bypass -File tools
 - **FrontDoor** FAILED, build did not complete · no separate EditMode suite · run 20261225-230535-355-43696. Three launches . No timings.
 
 - **FirstContact** BUILT, receipt 5b46e0019602 · 66/66 Unity checks · run 20261225-230535-355-43696. Native rehearsal and timing pending.
+
+- **TownDrive** FAILED, build, tests and 17-view movie did not complete · Unity count unavailable · run 20261225-230535-355-43696. Check the movie log.
