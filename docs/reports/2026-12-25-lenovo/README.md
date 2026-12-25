@@ -1,0 +1,9 @@
+# Lenovo Windows run · December 25, 2026
+
+SD-154 · [Get it playable](../../plans/astra/1-get-it-playable.md) · integration checkout fast-forwarded from `d51f877` to `d9d1006f5a718b3be785348088b1b75c642c0471`. Windows 11, Lenovo 82XM, Radeon integrated graphics, driver 31.0.21914.9003, Unity 6000.6.7f1, Node 24.15.0. One Editor at a time.
+
+**IMPLEMENTED** Desktop shortcut to `Play Space Dragon.cmd`. **VERIFIED** After `node tools/phase0/next.mjs --fresh`, the menu listed all six December 21 builds. Choosing 3 via the shortcut opened the archived Arena in a responsive window. The archive and evidence remain under `Space Dragon players/2026-12-25-d51f877` beside the checkout. The shortcut tries newer successful receipts first.
+
+Native checks use `powershell.exe -NoProfile -ExecutionPolicy Bypass -File tools/phase0/run-windows.ps1 -Scenes Dogfight`, then `node tools/phase0/next.mjs --run`. Local evidence root is `artifacts/phase-0-review`. Only summaries go to Git. FPS counts Unity updates in unrecorded runs, excluding pauses and transitions. Films are independent rehearsals. Family play and physical controllers are NOT TESTED. No human REVIEWED status or release approval.
+
+## Windows results
