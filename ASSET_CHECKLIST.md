@@ -8,7 +8,7 @@
 
 **December 21, 2026 · SD-148.** The owner requested private recordings from all eight Unity scenes. For H01–H07 and N06 the next evidence is the live house route, boarding, steering and recovery. See the [capture guide](tools/phase0/capture.md). No footage received and no change to asset approvals.
 
-**December 24, 2026 · [SD-151](docs/decisions/2026-12-24-assets-without-review.md).** Paul handed over the look review for anything not on the protected list. [The asset night shift](docs/plans/ASSET_NIGHT_SHIFT.md) decides those, and their **Look** entry says "night shift" with a link to the pictures. Layout, the family, the dragon and anything he's already chosen stay with him.
+**December 24, 2026 · [SD-151](docs/decisions/2026-12-24-assets-without-review.md).** Paul handed over the look review for anything not on the protected list. [The asset night shift](docs/plans/ASSET_NIGHT_SHIFT.md) decides those, and their **Look** entry says "night shift" with a link to the pictures. Layout, the family and earlier choices stay protected. Paul subsequently delegated the dragon spaceship’s nightly appearance studies only. The playable dragon stays as chosen.
 
 ## First review to prepare
 
@@ -30,6 +30,7 @@ Show one short clip and matched views per group. **Layout** records Paul’s jud
 | B · H07–H10 | [Kitchen, hall, garage, drive and front entry](docs/reports/2026-12-18-launch-and-street.md) | In review | Open | H07–H09 connected in browser · Unity player pending · H10 open |
 | C · N01–N06 | Court, water view, gate and return home | Open | Open | Open |
 | D · N08–N09 | Home Depot exterior, parking, crossing and aisle 55 | Source in Unity | Open | Review from the van and on foot |
+| SD-086 · dragon spaceship, study only | [Before and after](https://github.com/paulmalmquist/space_dragon/tree/ship-gallery/ship) | Original anatomy and sockets | [Delegated study](docs/reports/2026-12-24-ship-lab/README.md) | Off · batch and verify in Unity |
 | SD-151 · H02–03 furniture and stock traffic SUV | [Five paired Blender views](docs/reports/2026-12-24-night-shift/README.md#pictures) | Unchanged | [night shift](docs/reports/2026-12-24-night-shift/README.md) | Off · Unity pending |
 
 ### Group A checklist
