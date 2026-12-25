@@ -1,34 +1,43 @@
 # 1. Get it playable
 
-**Run this on the Lenovo, in the Codex app, with Local selected.** Branch: `integrate/story-to-build`. The [shared rules](README.md#rules-every-prompt-shares) apply.
+**Run this on the Lenovo, in the Codex app, with Local selected.** Checkout: `C:\Projects\sd-phase0`, on `integrate/story-to-build`. The [shared rules](README.md#rules-every-prompt-shares) apply.
 
 ## The goal
 
-Paul can double-click a file on this laptop and play three things with his kids: the journey from home, Luke's Arena with Dad, and the Dogfight. Every scene merged this month gets opened in Unity for the first time since the merge.
+There's one icon on Paul's desktop, called **Space Dragon**. He double-clicks it, picks a number, and plays this week's version of the journey from home, Luke's Arena with Dad, or the Dogfight.
 
 ## First, check where you are
 
-Last time, this job ran on a Linux cloud machine without Unity. If this isn't Windows with Unity 6000.6.7f1 installed and activated, stop now and tell Paul in one line. Don't prepare anything else.
+If this isn't Windows with Unity 6000.6.7f1 installed and activated, stop now and tell Paul in one line. Don't prepare anything else.
 
-## Read first
+## Where this stands
 
-All on `integrate/story-to-build`:
+- **Your run on Monday, December 21, worked.** Six of the seven games were built here from `d51f877`, and your autopilot played them. The session ended before anything was saved to GitHub, so nobody knew until Claude found them on December 25. [What it left](https://github.com/paulmalmquist/space_dragon/blob/build/together/docs/reports/2026-12-25-one-build/README.md).
+- **The Dogfight has never been built in this checkout.** It's one of the three Paul wants most.
+- **Everything finished since then is joined on `build/together`.** It passes every check that doesn't need Unity.
+- **Drive C had 25 GB free on December 25.** Reuse this checkout. A second one needs its own copy of Unity's library.
 
-- `docs/reports/2026-12-21-phase-0/README.md`: where Phase 0 stopped.
-- `tools/phase0/README.md` and `tools/phase0/windows.md`: the runner is already written.
-- Phase 0 in [the handoff](../STORY_TO_BUILD_HANDOFF.md).
+## Do it in this order
+
+1. **Take the new version.** Fetch, then `git merge --ff-only origin/build/together`. This checkout matched its last commit exactly on December 25. If Git won't fast-forward, find out why before touching anything.
+2. **Keep Monday's games.** Close every game, and any File Explorer window showing `Builds`. Run `node tools/phase0/next.mjs --fresh`. It moves them to `C:\Projects\Space Dragon players`, where they still open.
+3. **Make the icon now.** Put a shortcut to `Play Space Dragon.cmd` on the desktop and check that it opens Monday's games. From here on, Paul always has something to play.
+4. **Build the Dogfight first,** with `tools/phase0/run-windows.ps1 -Scenes Dogfight`. Then `node tools/phase0/next.mjs --run` builds and rehearses the rest.
+5. **Save as you go.** After each game, commit a short result to the receipt and push. Monday's work was lost because the report was left for last.
+
+Keep the laptop awake while you work without changing Paul's power settings. If he opens a game while you're building, let him play. Wait for him to close it before you time or record anything.
 
 ## Done looks like
 
-- All eight scenes are set up, tested, built and opened on this laptop with `Run Phase 0.cmd`. The receipts show real Unity test counts and frame times where they now show zeros.
+- All seven games are built from `build/together`, their Unity tests pass, and the receipts show real counts and frame times.
 - First-run breaks are fixed, and nothing else. No new features, no polish, no redesign.
-- The journey, the Arena and the Dogfight have each been played from start to finish in the built Windows player, not the Editor, and you've watched a recording of each. Where you can't work the controls yourself, run the automatic rehearsal and say so. Write down every place a five-year-old would get stuck.
-- Paul has the exact file to double-click for each of the three.
+- The journey, the Arena and the Dogfight have each been played from start to finish in the built game, and you've watched a recording of each. The automatic rehearsal counts if you say so. Write down every place a five-year-old would get stuck.
+- `integrate/story-to-build` is pushed. It's now the last version Unity built. Merge your fixes back into `build/together` too.
 
 ## Check it
 
-Close everything. Start each of the three by following only the instructions you wrote for Paul. If a step needs something you didn't write down, fix the instructions.
+Close everything. Start each of the three from the desktop icon, doing only what the menu says. If a step needs something the menu doesn't say, fix the menu.
 
 ## Then stop
 
-This is an owner gate. Don't build on top of these scenes until Paul has played them. In your message, give him the three files in the order to play them, and point him to "When the family plays" in [the plan](../STORY_AND_LEVEL_TESTS.md#4-how-to-test-an-idea-before-building-it).
+This is an owner gate. Don't build on top of these scenes until Paul has played them. Tell him the icon is ready and which three to play first. Ask him two things: which part would the kids play again, and where did they get stuck?

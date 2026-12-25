@@ -80,7 +80,7 @@ Today every scene names its model files directly, or draws the furniture in code
 ## How Paul stays out of it, and stays in charge
 
 - **What it can never touch** is in [the decision](../decisions/2026-12-24-assets-without-review.md#what-it-doesnt-change): the family, the dragon, the shape of the house and street, anything kids read or learn from, and anything Paul has already chosen. If he says he doesn't like something, it goes to the top of the job list instead.
-- **Art-only changes merge themselves** into `integrate/story-to-build`. They never go to `main` or a release.
+- **Art-only changes merge themselves** into `build/together` ([SD-154](../decisions/2026-12-25-one-shared-build.md)). They never go to `main` or a release.
 - **Undo** works by name, at any time.
 - **Off** is one line in the slot list.
 - **It only speaks up** if it's stuck three nights in a row, hasn't been able to run for a week, or needs something that's Paul's to decide.

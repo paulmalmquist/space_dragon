@@ -24,7 +24,7 @@ The game's 3D assets get more realistic every night without Paul. The workflow f
 
 - Use the slots, pictures and minute budget from [prompt 9](9-unity-in-the-cloud.md). Set each scene's limits from what the Lenovo really does, the first time somebody opens the web version there.
 - Run one full night in the cloud while you watch. Then it runs every night, started by whoever [Paul picks](../../decisions/2026-12-24-cloud-not-laptop.md#open). It skips the night if Unity's free minutes are nearly used up or another run is still going.
-- **The exception to the shared rules:** changes that contain only new asset files, the slot list and the log, and that pass every check, merge themselves into `integrate/story-to-build`. Anything else waits for Paul. Nothing goes to `main`.
+- **The exception to the shared rules:** changes that contain only new asset files, the slot list and the log, and that pass every check, merge themselves into `build/together`. Anything else waits for Paul. Nothing goes to `main`.
 - Keep one before-and-after sheet up to date at `docs/reports/night-shift/latest.jpg`, readable on a phone, with a plain line under each pair.
 
 ## Prove it can say no

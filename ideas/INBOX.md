@@ -121,6 +121,24 @@ Receipt: **SD-100** · CONFIRMED musical direction. The [decision](../docs/decis
 
 ## Captured and connected
 
+### December 25, 2026 — One build, and the Lenovo (SD-154)
+
+Source: owner, Space Dragon chat, 10:04 a.m.
+
+> What are we up to now? Did you see what Astra pushed? Any improvements to workflow and progressing the game development
+
+Same chat, 10:13 a.m., and then he let Claude read `C:\Projects\sd-phase0`:
+
+> Lenovo on
+
+**SD-154 · CONFIRMED request; the new way of working PROPOSED and in use · in-progress.** [The decision](../docs/decisions/2026-12-25-one-shared-build.md):
+
+- Eight finished branches are joined on `build/together`, and they [pass every check without Unity](https://github.com/paulmalmquist/space_dragon/blob/build/together/docs/reports/2026-12-25-one-build/README.md).
+- The Lenovo already had six of the seven games, built and played by Astra's autopilot on Monday, December 21. Nobody had been told. Paul can play those now.
+- Two things that would have stopped the next Lenovo run are fixed.
+
+Next: [prompt 1](../docs/plans/astra/1-get-it-playable.md) builds the joined version on the Lenovo, and [prompt 10](../docs/plans/astra/10-the-front-door.md) makes it one game with a title screen. Still open: the family playing.
+
 ### December 24, 2026 — The cloud instead of the laptop (SD-152)
 
 Source: owner, Space Dragon chat, 4:57 p.m., two messages.
