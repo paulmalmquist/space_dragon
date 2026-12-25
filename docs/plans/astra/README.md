@@ -4,12 +4,13 @@
 
 **To send one:** start a new Codex thread on this repo and paste its line. Pasting the whole file works too.
 
-**Send these two next. They can run at the same time.**
+**Send these next. 1 and 10 can run at the same time, and 11 follows 1 on the Lenovo.**
 
 | # | Paste this | Where to start it | When |
 | --- | --- | --- | --- |
 | 1 | `Read docs/plans/astra/1-get-it-playable.md on main and do it.` | The Lenovo, in the Codex app, with **Local** selected | Now. Leave the laptop plugged in and awake |
 | 10 | `Read docs/plans/astra/10-the-front-door.md on main and do it.` | Cloud | Now. It replaces "keep building" |
+| 11 | `Read docs/plans/astra/11-photoreal-on-the-lenovo.md on build/together and do it.` | The Lenovo, **Local**, in the same thread as 1 | Right after prompt 1. Paul asked for it on December 25 |
 
 **These wait for something.**
 
@@ -44,7 +45,7 @@ Eight finished branches were waiting side by side, and nobody could play any of 
 - If the idea ledger conflicts in a merge, keep every row and use main's next unused ID.
 - **When your work is done and every check passes, merge it into `build/together` and push.** Merge, never force. If a check fails there, fix it or take your merge back out the same day. Anything that changes how the game plays or looks beyond what the prompt asks for goes in switched off, and Paul picks. `main`, releases and publishing stay his.
 - **Save as you go.** Push a short result after each piece of work. A whole evening on the Lenovo was lost from view because its report was saved for last.
-- **Don't polish what nobody has played.** Fix a scene when it blocks something, or when Paul or the kids got stuck. Otherwise take the next prompt.
+- **Don't polish what nobody has played.** Fix a scene when it blocks something, or when Paul or the kids got stuck. Otherwise take the next prompt. **Exception from December 25:** Paul asked for quality first, so look and motion work on existing scenes goes ahead under [the quality loop](../quality-loop.md). New story and levels still wait for him.
 - Other prompts may be running. Leave the inbox, the ledger, the order of operations, status, roadmap and story files alone, and list what should change in your receipt under "Tracking updates."
 
 **Limits**

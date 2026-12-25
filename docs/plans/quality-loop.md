@@ -1,0 +1,139 @@
+# The quality loop
+
+**Started:** December 25, 2026 · **Branch:** `build/together` · **Run by:** the Claude session for the Space Dragon channel, twice a day · **Tracking:** proposed SD-155 (not yet in the ledger; see "Tracking updates" at the end)
+
+A fresh session picks the work up from this page. Read it first, then the newest entry in the log at the bottom.
+
+## What Paul asked for (CONFIRMED, December 25, 2026)
+
+> I want you to just orchestrate the agents to make the game higher quality before we get to my experience
+
+> The instruction I gave to start was photo realistic, gta V level (not 6) is reasonable
+
+> You don't need me to be able to achieve that
+
+> Just keep upgrading the 3D assets and work around whatever problems you might have
+
+> The other thing is making the motion smooth and lifelike. We have railway up for certain operations here which you should be aware of.
+
+What that changes:
+
+- **Quality comes before Paul plays.** The rule "don't polish what nobody has played" in the [Astra prompts](astra/README.md) no longer blocks quality work on existing scenes. It still blocks new story or levels on top of a scene.
+- **The look bar is photoreal, at the level of GTA V** (2013 consoles, 2015 PC), not GTA VI. "Photoreal" here means believable light, materials and scale, not film quality.
+- **The pick is delegated.** Look changes still arrive switched off, then the Lenovo's fixed views, the frame-time gate and the night shift's blind judges decide whether they switch on. Paul isn't asked.
+- **3D assets and smooth, lifelike motion are the two main lines of work.** Work around blockers. Stop only for something truly his: money, his accounts, `main`, releases and publishing.
+
+Everything else in [AGENTS.md](../../AGENTS.md), the [shared prompt rules](astra/README.md#rules-every-prompt-shares) and the [protected list](../decisions/2026-12-24-assets-without-review.md#what-it-doesnt-change) still holds: no family likeness, the dragon and the house layout are not touched, nothing about the kids leaves the laptop, and no purchases or new accounts.
+
+## The bar, as things a machine can check
+
+GTA V's look comes from a handful of things working together: soft contact shadows where objects meet, real sky light, wet or worn materials that catch reflections, believable scale, and dense small detail on the street. Each line below is a target for the Unity scenes on the Day 1 to Day 2 route (First Contact with the house and Space Blocks, then Town Drive), with what the game does today.
+
+| Area | Today (read from the generated settings, December 25) | Target |
+| --- | --- | --- |
+| Rendering path | Forward, in First Contact and Town Drive | Forward+, so lamps, screens and car lights can all cast light |
+| Contact shadows | No ambient occlusion in any renderer | URP screen-space ambient occlusion, about half resolution |
+| Color | Grading mode set to low dynamic range | High dynamic range grading, ACES, white balance for the time of day |
+| Shadows, house | 35 m, 2 cascades, 1024 map | 2048 map, soft shadows on high; the room is small, so distance can stay short |
+| Shadows, street | 120 m, 4 cascades, 2048 map | Keep; add contact detail with ambient occlusion and decals |
+| Indirect light | Old light probes; no probe volumes | Adaptive probe volumes baked for the house and the street |
+| Reflections | Probe blending off | Blending and box projection on for rooms; one probe per room |
+| Surfaces | Much of the house is solid color; the SUV and drone have no texture maps | Every surface the camera gets near has color, normal and roughness maps from a scanned or procedural source |
+| Texture detail | Not measured | About 5 pixels a centimetre up close indoors, about 2.5 on the street |
+| Sky | Generated | A free scanned sky for day and night, used for light and reflections too |
+| Film effects | None | Subtle vignette and lens flare. Motion blur, depth of field, grain and chromatic aberration stay optional (VR rule R8) |
+| Frame time on the Lenovo | 60 a second in small windows | 95% of frames under 16.7 ms at 1366 × 768 in the house, under 33 ms on the street, or a lower tier switches on |
+
+### Motion
+
+Motion counts as much as the picture. A still frame can look real and still feel like a toy when it moves.
+
+| Area | Target |
+| --- | --- |
+| Frame pacing | No frame over 33 ms in a one-minute sample on the route, and the slowest 1% under 25 ms |
+| Physics | Fixed-step physics with interpolation on everything the camera follows, so a car or the hero never stutters between steps |
+| Camera | Follows on a damped spring in late update, never snaps except on a cut, and settles without wobble |
+| Walking and running | Blended starts, stops and turns, with no feet sliding over the floor and feet that meet steps and slopes |
+| Transitions | Every animation change blends over about 0.15 to 0.25 seconds unless it's meant to be sudden, like a hit |
+| Cars | Body roll, pitch on braking and wheels that turn at the speed the car moves |
+
+GTA V pictures stay out of this repository, because it's public and they're not ours. A judge compares against the written targets above, and anyone who wants to hold a screenshot beside the game does that on the laptop.
+
+## Who does what
+
+| Work | Where | Why there |
+| --- | --- | --- |
+| New and better models, materials and skies | Cloud. Push to an `art/<name>` branch; the [asset workshop](../../tools/asset-workshop/README.md) rebuilds and photographs them on GitHub | GitHub's machines can download Blender and Poly Haven. This channel's own machine can't |
+| Judging a model | Two fresh agent sessions, through [the night shift's blind ballots](../../tools/night_shift/README.md#blind-readers) | The maker never judges |
+| Render settings, connecting the models, building, frame times | The Lenovo, [prompt 11](astra/11-photoreal-on-the-lenovo.md), after [prompt 1](astra/1-get-it-playable.md) | Only the Lenovo has Unity. Unity's free license isn't allowed on GitHub's machines |
+| A smoothness meter: jumps in speed, camera and turning, read from the recorded movement runs | Cloud | The movement rules already run outside Unity, step for step, with recorded runs |
+| One program with a title screen | Cloud, [prompt 10](astra/10-the-front-door.md), on `build/front-door` | Already under way |
+
+## One cycle
+
+1. **Read** this page, `git log` on `build/together`, the newest receipts under `docs/reports`, and GitHub's latest runs. Don't trust the log without checking.
+2. **Pick one job** from the backlog below, top first, unless a receipt shows something broken on the route. Broken beats prettier.
+3. **Do it on its own branch.** Models on `art/<name>`, everything else on `quality/<name>`. Pull first. Never rewrite another agent's branch.
+4. **Prove it** with every check that runs without Unity, and for models, the workshop's rebuild, photographs and blind vote.
+5. **Merge into `build/together`** only when every check passes there. Look changes go in switched off.
+6. **Write a line in the log below,** with the source and license of anything new.
+7. **Tell the channel** in two or three lines: what improved, what the checks say, and whether there's anything new to play and how. "Nothing new to play" is a fine answer.
+
+## Backlog, Day 1 to Day 2 route first
+
+| # | Job | Where | State |
+| --- | --- | --- | --- |
+| 1 | Render settings above, as a "photoreal" look tier in the scene generators, switched off | Lenovo, prompt 11 | Written December 25 |
+| 2 | Connect the eight finished models through the slot list, and switch on the ones that win in the real game | Lenovo, prompt 11 | Written December 25 |
+| 3 | Fix what Monday's autopilot saw: the P that stays lit while driving, the road edge at the garden center turn, the small dark dragon in orbit, the color jump where the launch video cuts in | Lenovo, prompt 11 | Written December 25 |
+| 4 | A smoothness meter over the recorded hero, arena and drive runs, as a check that fails on new jumps | Cloud, `quality/smooth-meter` | Next |
+| 4b | Motion on the Lenovo: interpolation, the camera spring, blends, foot sliding, frame pacing | Lenovo, prompt 11 | Written December 25 |
+| 4c | The street's poles, mailboxes and bins | Cloud, `art/street-props` | Next |
+| 5 | A lighter shade tree | Cloud, `art/shade-tree` | Waiting |
+| 6 | New surfaces for the rescue pod, same shape and moving parts | Cloud, `art/pod-surfaces` | Waiting |
+| 7 | Free scanned skies for day and night in the house and street | Cloud for the files, Lenovo to connect | Waiting |
+| 8 | The rest of the living room, so one real sofa doesn't sit among flat boxes | Cloud | Waiting |
+| 9 | Space Blocks' set dressing | Cloud | Waiting |
+
+Protected and never on this list: the family and anything that looks like them, the dragon, the shape of the house and street, anything kids read or learn from, the family minivan, and anything Paul has already chosen.
+
+## Sources and licenses of new things
+
+Every new file gets a line here and a `license.json` beside it. No license, no entry.
+
+| Date | Thing | Source | License |
+| --- | --- | --- | --- |
+| | | | |
+
+## Railway
+
+Paul's Railway project **Space Dragon** has one service, `space-dragon`, in production. It is [the family's website](../../tools/family-site/README.md) and nothing else, read on December 25:
+
+- It builds from the `family-site` branch, pinned to one commit (`b6def52` on December 25), with a health check at `/models/`.
+- Half a processor, a quarter gigabyte of memory, and it sleeps when nobody visits. No variables, no volumes, one address.
+- It shares a monthly spending limit with Paul's other Railway projects.
+
+How the loop uses it: the workshop's pictures already reach the models page by themselves. When a new model wins its vote, its pictures show there, so Paul can look if he wants. Pointing Railway at a newer commit of `family-site` follows the steps in the site's README, and only for pages and toys that have passed their checks. A playable game goes there only once Paul says yes to that.
+
+What it isn't for: building models or the game. Railway's sandboxes and cloud agents could run Blender, but they'd be new paid resources on his shared limit, so the loop doesn't start any without his yes. GitHub's machines do that work for free.
+
+## What only Paul can do
+
+Nothing is waiting on him for quality work, except starting the Lenovo runs:
+
+- **Paste prompt 1, then prompt 11, into Codex on the Lenovo with Local selected,** and leave it plugged in and awake. No other agent can open Unity.
+- **Optional:** the [Unity cloud setup](astra/9-unity-in-the-cloud.md#pauls-setup-once) would let the loop build the game with the laptop off. It needs his Unity account, so only he can do it.
+
+## Log
+
+Newest at the bottom. One entry per cycle.
+
+**December 25, cycle 1.** Read the repo and set this loop up. Found that no scene uses ambient occlusion, every scene grades in low dynamic range, the house has soft 1024 shadows and old light probes, and none of the eight finished models is in the game, because the slot list is connected to nothing. Wrote [prompt 11](astra/11-photoreal-on-the-lenovo.md) for the Lenovo to fix all three, and the motion targets. Read the Railway project: it's the family's website only. This machine can't reach Blender's or Poly Haven's download sites, so models are made through the asset workshop on GitHub from now on. No game change, so nothing new to play.
+
+## Tracking updates
+
+Other prompts may be running, so the shared tracking files weren't edited. When it's safe:
+
+- Ledger: add SD-155, "Quality before Paul plays; GTA V photoreal bar; 3D assets first", with Paul's five messages above.
+- Inbox: add those five messages under December 25.
+- Astra prompt rules on `main`: the "don't polish what nobody has played" line now has an exception for quality work, as above.
