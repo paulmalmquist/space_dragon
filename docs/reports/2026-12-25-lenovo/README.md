@@ -9,3 +9,5 @@ Native checks use `powershell.exe -NoProfile -ExecutionPolicy Bypass -File tools
 ## Windows results
 
 - **Dogfight** BUILT, receipt aba44af6313c · 371/371 Unity checks · run 20261225-224342-163-34812. Native rehearsal and timing pending.
+
+- **Dogfight Web** BUILT, receipt ba43856bd4bb · 371/371 Unity checks · run 20261225-224342-163-34812. Browser play NOT TESTED in this pass.
