@@ -53,6 +53,60 @@ namespace SpaceDragon.TownDrive.Runtime.Tests
             Assert.That(normal.TurnId, Is.EqualTo("jog-lantana"));
         }
 
+        [Test]
+        public void TrafficAndStopCuesYieldToManualDrivingAndTheEndOfTheGuide()
+        {
+            var state = Lane(DriveDeparture.JoinS, 3.45);
+            for (int i = 0; i < 120; i++) state = guide.Step(state, Gas, null, null);
+            DriveGuidance Cue() => new DriveGuidance(sim.Route, state, null, guide);
+            Assert.That(Cue().Guided, Is.True);
+            Assert.That(Cue().HoldPrompt, Is.EqualTo("Stop sign"));
+            guide.Enabled = false;
+            Assert.That(Cue().Guided, Is.False);
+            Assert.That(Cue().HoldPrompt, Is.Empty);
+            guide.Enabled = true;
+            state = guide.Step(state, default, null, null);
+            Assert.That(Cue().HoldPrompt, Is.EqualTo("Stop sign"));
+            var traffic = new DriveTraffic(sim.Route, 1);
+            traffic.Vehicles[0].s = data.route.trafficBridge.toS - 4;
+            state = guide.Step(state, Gas, traffic, null);
+            Assert.That(Cue().HoldPrompt, Is.EqualTo("Wait for traffic"));
+            traffic.Vehicles[0].s += 24;
+            state = guide.Step(state, Gas, traffic, null);
+            Assert.That(Cue().HoldPrompt, Is.Empty);
+            state = Lane(guide.ArrivalS + 8, 0);
+            Assert.That(Cue().Guided, Is.True);
+            state = Lane(guide.ArrivalS + 8.1, 0);
+            Assert.That(Cue().Guided || Cue().ToStore, Is.False);
+            Assert.That(Cue().Progress, Is.EqualTo(state.routeS / sim.Route.Length).Within(.001));
+        }
+
+        [Test]
+        public void RestoringGuidanceBesideAQueueKeepsReverseVisible()
+        {
+            var session = new TownDriveSession(data, Lane(760, 0));
+            session.SetJourneyGuide(true);
+            session.Guide.Enabled = false;
+            for (int i = 0; i < 15; i++)
+                session.Advance(DriveSimulation.StepSeconds, new DriveInput { brake = 1 });
+            var lead = session.Traffic.Vehicles[0];
+            lead.s = session.State.routeS + 7.5;
+            lead.speed = 0;
+            session.Guide.Enabled = true;
+            for (int i = 0; i < 5; i++)
+            {
+                session.Advance(DriveSimulation.StepSeconds, default);
+                var cue = new DriveGuidance(sim.Route, session.State, session.Traffic, session.Guide);
+                Assert.That(cue.HoldPrompt, Is.EqualTo("Wait for traffic"));
+                Assert.That(TownDriveHudLayout.Reversing(session.Presentation().speed), Is.True);
+            }
+            session.Guide.Enabled = false;
+            session.Advance(DriveSimulation.StepSeconds, default);
+            Assert.That(session.Guide.WaitingForTraffic, Is.False);
+            Assert.That(TownDriveHudLayout.Reversing(session.Presentation().speed), Is.True);
+            Assert.That(TownDriveHudLayout.Reversing(0), Is.False);
+        }
+
         [Test] public void HeldPedalStopsAtStarpassAndPauseCannotReleaseIt()
         {
             var state = Lane(DriveDeparture.JoinS, 3.45);

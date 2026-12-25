@@ -203,6 +203,66 @@ namespace SpaceDragon.TownDrive.Runtime
         public DrivePose Presentation() => Garden != null ? State.Pose()
             : DrivePresentation.Interpolate(Previous,State,Accumulator/DriveSimulation.StepSeconds,Paused);
     }
+    /// <summary>Screen space for the route, pause target and the current action.</summary>
+    public readonly struct TownDriveHudLayout
+    {
+        public readonly bool Compact;
+        public readonly float NavX, NavY, NavWidth, NavHeight, PauseX, PauseWidth;
+        public readonly float RoadTop, RoadHeight, HomeTop, FooterTop, FooterHeight;
+        public readonly bool SideBySide;
+
+        public static bool Reversing(double displayedSpeed) => displayedSpeed < -.05;
+
+        public static bool HasNotice(string status) =>
+            status != "Ready" && status != "Checkpoint saved" && status != "Checkpoint restored";
+
+        public TownDriveHudLayout(int width, int height, bool notice)
+        {
+            Compact = width < 506 || height < 300;
+            NavX = NavY = Compact ? 6 : 16;
+            NavWidth = Compact ? Math.Min(368, width - 84) : 368;
+            NavHeight = Compact ? 62 : 108;
+            PauseWidth = width < 506 ? 66 : 94;
+            PauseX = width - PauseWidth - (width < 506 ? 6 : 16);
+            FooterHeight = Compact ? 30 : 29;
+            FooterTop = height - (Compact ? 36 : 45);
+            // Home and the road prompts share the lower slot. Storage warnings
+            // keep their own row even when a stop or parking action is visible.
+            SideBySide = height < 240 && notice;
+            RoadHeight = SideBySide ? 38 : Compact ? 58 : 78;
+            RoadTop = Compact ? (notice ? FooterTop - 4 : height - 6) - RoadHeight : height - 136;
+            HomeTop = Compact ? RoadTop : height - 115;
+        }
+    }
+
+    /// <summary>Shared by the road, departure and garden menus. No scrolling hides an action.</summary>
+    public readonly struct TownDrivePauseLayout
+    {
+        public readonly float Left, Top, Width, Height, X, Inner, Half, RightX;
+        public readonly float Header, StatusTop, StatusHeight, ButtonHeight, Step, ResumeWidth;
+        public float Row(int index) => StatusTop + StatusHeight + index * Step;
+
+        public TownDrivePauseLayout(int width, int height)
+        {
+            Width = Math.Min(392, width - 16);
+            Height = Math.Min(312, height - 8);
+            Left = (width - Width) * .5f;
+            Top = (height - Height) * .5f;
+            X = Left + 10;
+            Inner = Width - 20;
+            Half = (Inner - 8) * .5f;
+            RightX = X + Half + 8;
+            ResumeWidth = 96;
+            // Reserve two lines each for a storage warning and the key guide at 320 × 180.
+            float room = Math.Min(1, Math.Max(0, (Height - 172) / 112));
+            ButtonHeight = 24 + (int)(10 * room);
+            Step = ButtonHeight + 3 + (int)(5 * room);
+            Header = Top + 5 + (int)(9 * room);
+            StatusTop = Header + ButtonHeight + 2;
+            StatusHeight = 30 + (int)(10 * room);
+        }
+    }
+
     /// <summary>After pause/focus/reset, a held driving key must return neutral before it can re-arm.</summary>
     public sealed class TownDriveInputLatch
     {

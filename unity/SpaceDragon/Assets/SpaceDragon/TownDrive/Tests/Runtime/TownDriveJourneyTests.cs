@@ -138,6 +138,51 @@ namespace SpaceDragon.TownDrive.Runtime.Tests
             Assert.That(Load().State.checkpointId, Is.EqualTo("leg-3"));
         }
 
+        [Test]
+        public void RoadActionsStayBelowNavigationAndClearOfTheSaveNotice()
+        {
+            foreach (int width in new[] { 320, 360, 390, 498, 505, 506, 640, 1280, 1920 })
+            foreach (int height in new[] { 180, 200, 239, 240, 260, 299, 300, 360, 720, 844 })
+            foreach (bool notice in new[] { false, true })
+            {
+                var hud = new TownDriveHudLayout(width, height, notice);
+                Assert.That(hud.NavX + hud.NavWidth + 6, Is.LessThanOrEqualTo(hud.PauseX));
+                Assert.That(hud.PauseX + hud.PauseWidth, Is.LessThanOrEqualTo(width - 6f));
+                float bottom = hud.NavY + hud.NavHeight;
+                Assert.That(bottom + 34, Is.LessThanOrEqualTo(hud.RoadTop));
+                Assert.That(bottom + 34, Is.LessThanOrEqualTo(hud.HomeTop));
+                float limit = notice ? hud.FooterTop - 4 : height - 6;
+                Assert.That(hud.RoadTop + hud.RoadHeight, Is.LessThanOrEqualTo(limit));
+                Assert.That(hud.HomeTop + (hud.SideBySide ? 38 : 58), Is.LessThanOrEqualTo(limit));
+                Assert.That(hud.FooterTop + hud.FooterHeight, Is.LessThanOrEqualTo(height - 6));
+            }
+        }
+
+        [Test]
+        public void PauseMenuSeparatesResumeAndActionsEvenInShortWindows()
+        {
+            foreach (int width in new[] { 320, 360, 390, 408, 640, 1280 })
+            foreach (int height in new[] { 180, 200, 240, 270, 292, 320, 360, 720, 844 })
+            {
+                var box = new TownDrivePauseLayout(width, height);
+                Assert.That(box.Left, Is.GreaterThanOrEqualTo(8f));
+                Assert.That(box.Left + box.Width, Is.LessThanOrEqualTo(width - 8f));
+                Assert.That(box.Top, Is.GreaterThanOrEqualTo(4f));
+                Assert.That(box.Top + box.Height, Is.LessThanOrEqualTo(height - 4f));
+                Assert.That(box.Inner - box.ResumeWidth - 8, Is.GreaterThanOrEqualTo(180f));
+                Assert.That(box.Header + box.ButtonHeight, Is.LessThanOrEqualTo(box.StatusTop));
+                Assert.That(box.StatusHeight, Is.GreaterThanOrEqualTo(30f));
+                Assert.That(box.StatusTop + box.StatusHeight, Is.LessThanOrEqualTo(box.Row(0)));
+                Assert.That(box.Half, Is.GreaterThanOrEqualTo(138f));
+                Assert.That(box.X + box.Half, Is.LessThan(box.RightX));
+                Assert.That(box.RightX + box.Half, Is.EqualTo(box.X + box.Inner));
+                Assert.That(box.ButtonHeight, Is.GreaterThanOrEqualTo(24f));
+                for (int i = 0; i < 3; i++)
+                    Assert.That(box.Row(i) + box.ButtonHeight, Is.LessThan(box.Row(i + 1)));
+                Assert.That(box.Row(3) + 28, Is.LessThanOrEqualTo(box.Top + box.Height - 2));
+            }
+        }
+
         [TestCase(false)]
         [TestCase(true)]
         public void StartingGardenFollowWaitsForReleaseWithoutTakingThePiece(bool space)

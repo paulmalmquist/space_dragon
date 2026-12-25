@@ -160,9 +160,24 @@ namespace SpaceDragon.TownDrive.Runtime
             {
                 if(!session.Paused&&session.AtHome)
                 {
-                    float x=Mathf.Max(14,(Screen.width-304)*.5f);
-                    if(GUI.Button(new Rect(x,Screen.height-115,304,34),"Walk from home  ·  Enter"))WalkFromHome();
-                    GUI.Label(new Rect(x,Screen.height-81,304,24),departureError??"Quick drive  ·  W",bodyStyle);
+                    var hud = new TownDriveHudLayout(Screen.width, Screen.height, TownDriveHudLayout.HasNotice(save.Status));
+                    float width = Mathf.Min(304, Screen.width - 24), x = (Screen.width - width) * .5f;
+                    if (hud.Compact)
+                        Shade(new Rect(x - 4, hud.HomeTop, width + 8, hud.RoadHeight), new Color(.025f, .063f, .09f, .93f));
+                    if (hud.SideBySide)
+                    {
+                        if (GUI.Button(new Rect(x, hud.HomeTop + 4, 166, 30), "Walk · Enter")) WalkFromHome();
+                        FitHudLabel(new Rect(x + 172, hud.HomeTop, width - 172, 38),
+                            departureError == null ? "Quick drive · W" : "Walk unavailable · W to drive", bodyStyle, 13);
+                        bodyStyle.fontSize = 14;
+                        return;
+                    }
+                    if (GUI.Button(new Rect(x, hud.HomeTop + (hud.Compact ? 3 : 0), width, hud.Compact ? 28 : 34), "Walk from home  ·  Enter"))
+                        WalkFromHome();
+                    string detailText = departureError ?? "Quick drive  ·  W";
+                    if (hud.Compact && departureError != null) detailText = "Walk unavailable · W to drive";
+                    FitHudLabel(new Rect(x, hud.HomeTop + 34, width, 24), detailText, bodyStyle, 14);
+                    bodyStyle.fontSize = 14;
                 }
                 return;
             }
@@ -199,8 +214,13 @@ namespace SpaceDragon.TownDrive.Runtime
             {
                 if(GUI.Button(new Rect(x0+12,y+8,w-24,35),prompt))session.Interact();
             }
-            else GUI.Label(new Rect(x0+10,y+8,w-20,35),prompt,walkPrompt);
-            GUI.Label(new Rect(x0+10,y+42,w-20,31),detail,walkDetail);
+            else FitHudLabel(new Rect(x0+10,y+8,w-20,35),prompt,walkPrompt,19);
+            if (w < 400)
+            {
+                if (path.Phase == DeparturePhase.Driveway) detail = "W gas · S brake · Follow the route";
+                else if (path.Phase != DeparturePhase.Boarding) detail = "W/S walk · A/D step · Drag to look · R reset";
+            }
+            FitHudLabel(new Rect(x0+10,y+44,w-20,31),detail,walkDetail,14);
         }
     }
 }

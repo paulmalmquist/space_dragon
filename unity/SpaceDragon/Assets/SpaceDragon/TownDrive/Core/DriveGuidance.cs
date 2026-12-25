@@ -8,20 +8,25 @@ namespace SpaceDragon.TownDrive
     {
         public readonly string TurnId, Direction, Destination, SignalPhase;
         public readonly double Metres, SignalMetres, Progress;
-        public readonly bool Turning, SlowDown, WrongWay, ToStore;
+        public readonly bool Turning, SlowDown, WrongWay, ToStore, Guided;
+        public readonly string HoldPrompt;
+
+        public static bool GuideActive(DriveState state, DriveJourneyGuide guide) =>
+            guide?.Enabled == true && state.routeS <= guide.ArrivalS + 8;
 
         public DriveGuidance(DriveRoute route, DriveState state, DriveTraffic traffic, DriveJourneyGuide guide = null)
         {
             double s = DriveMath.Wrap(state.routeS, route.Length);
             double speed = Math.Abs(state.speed);
-            bool guided = guide?.Enabled == true && s <= guide.ArrivalS + 8;
-            Progress = guided ? Math.Min(1, s / guide.ArrivalS) : state.completed ? 1 : s / route.Length;
+            Guided = GuideActive(state, guide);
+            HoldPrompt = !Guided ? "" : guide.WaitingForTraffic ? "Wait for traffic" : guide.AtStop ? "Stop sign" : "";
+            Progress = Guided ? Math.Min(1, s / guide.ArrivalS) : state.completed ? 1 : s / route.Length;
             TurnId = Direction = SignalPhase = "";
             Destination = state.completed ? "Home again" : "Home driveway";
             Metres = state.completed ? 0 : route.Length - s;
             SignalMetres = -1;
             ToStore = Turning = SlowDown = WrongWay = false;
-            if (state.completed && !guided) return;
+            if (state.completed && !Guided) return;
 
             var center = route.PointAtDistance(s);
             WrongWay = state.speed > 1 && Math.Abs(DriveMath.AngleDelta(state.yaw, center.yaw)) > 2.25;
@@ -30,7 +35,7 @@ namespace SpaceDragon.TownDrive
                 if (s >= turn.exitS) continue;
                 // The garden stop comes before the Lantana turn. Point to
                 // that stop until the visit ends or the driver goes manual.
-                if (guided && turn.approachS > guide.ArrivalS)
+                if (Guided && turn.approachS > guide.ArrivalS)
                 {
                     ToStore = true;
                     Destination = "Home Depot  ·  Garden center";

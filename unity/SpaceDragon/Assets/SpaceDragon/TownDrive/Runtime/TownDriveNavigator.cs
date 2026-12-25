@@ -12,7 +12,8 @@ namespace SpaceDragon.TownDrive.Runtime
         private static readonly Color Mint = new Color(.35f, .95f, .81f);
         private static readonly Color Honey = new Color(1, .765f, .4f);
         private static readonly Color Coral = new Color(1, .52f, .46f);
-        private GUIStyle speed, heading, street, small;
+        private GUIStyle speed, heading, street, small, note;
+        private readonly GUIContent content = new GUIContent();
 
         private static GUIStyle Type(int size, bool bold)
         {
@@ -32,22 +33,31 @@ namespace SpaceDragon.TownDrive.Runtime
             GUI.color = before;
         }
 
-        private static void Label(float x, float y, float w, float h, string text, Color color, GUIStyle style)
+        private void Label(float x, float y, float w, float h, string text, Color color, GUIStyle style)
         {
             style.normal.textColor = color;
-            GUI.Label(new Rect(x, y, w, h), text, style);
+            content.text = text;
+            int size = style.fontSize;
+            while (style.fontSize > 11 && (style.wordWrap
+                ? style.CalcHeight(content, w) > h
+                : style.CalcSize(content).x > w || style.CalcHeight(content, w) > h))
+                style.fontSize--;
+            GUI.Label(new Rect(x, y, w, h), content, style);
+            style.fontSize = size;
         }
 
-        private static void Arrow(float x, float y, int sign, Color color)
+        private static void Arrow(float x, float y, int sign, Color color, float scale = 1)
         {
             // Mirror the same hooked arrow. Avoid dependence on font symbols.
             var before = GUI.matrix;
             void Line(float x1, float y1, float x2, float y2)
             {
+                x1 *= scale; x2 *= scale; y1 *= scale; y2 *= scale;
                 var start = new Vector2(x + sign * x1, y + y1);
                 var delta = new Vector2(sign * (x2 - x1), y2 - y1);
                 GUIUtility.RotateAroundPivot(Mathf.Atan2(delta.y, delta.x) * Mathf.Rad2Deg, start);
-                Fill(start.x - 1, start.y - 2, delta.magnitude + 2, 4, color);
+                float thickness = scale < 1 ? 2 : 4;
+                Fill(start.x - 1, start.y - thickness / 2, delta.magnitude + 2, thickness, color);
                 GUI.matrix = before;
             }
             Line(-10, 15, -10, -7);
@@ -65,60 +75,82 @@ namespace SpaceDragon.TownDrive.Runtime
                 heading = Type(19, true);
                 street = Type(15, true);
                 small = Type(13, false);
+                note = Type(13, false);
+                note.wordWrap = true;
             }
             var drive = session.State;
             var route = session.Simulation.Route;
             var cue = new DriveGuidance(route, drive, session.Traffic, session.Guide);
-            var before = GUI.matrix;
-            float scale = Mathf.Clamp((Screen.width - 130) / 368f, .63f, 1);
-            GUI.matrix = before * Matrix4x4.Scale(new Vector3(scale, scale, 1));
-            const int x = 16, y = 16, w = 368;
-            Fill(x, y, w, 108, Slate);
-            Fill(x + 74, y + 13, 1, 46, new Color(.23f, .34f, .4f));
-            Fill(x + 12, y + 68, w - 24, 1, new Color(.23f, .34f, .4f));
-            Fill(x, y + 105, w, 3, new Color(.18f, .34f, .38f));
-            Fill(x, y + 105, w * (float)cue.Progress, 3, Mint);
+            bool warning = TownDriveHudLayout.HasNotice(saveStatus);
+            var box = new TownDriveHudLayout(Screen.width, Screen.height, warning);
+            bool compact = box.Compact;
+            float x = box.NavX, y = box.NavY, w = box.NavWidth;
+            float divider = compact ? 47 : 74, split = compact ? 40 : 68;
+            float barY = y + box.NavHeight - 3;
+            Fill(x, y, w, box.NavHeight, Slate);
+            var rule = new Color(.23f, .34f, .4f);
+            Fill(x + divider, y + (compact ? 5 : 13), 1, compact ? 30 : 46, rule);
+            Fill(x + 6, y + split, w - 12, 1, rule);
+            Fill(x, barY, w, 3, new Color(.18f, .34f, .38f));
+            Fill(x, barY, w * (float)cue.Progress, 3, Mint);
+
             int mph = (int)Math.Round(Math.Abs(displayedSpeed) * 2.236936);
-            bool reverse = displayedSpeed < -.05;
-            Label(x + 13, y + 5, 60, 37, mph.ToString(), cue.SlowDown ? Honey : Color.white, speed);
-            Label(x + 14, y + 39, 60, 20, reverse ? "REV" : "MPH", reverse ? Honey : Ice, small);
+            bool reverse = TownDriveHudLayout.Reversing(displayedSpeed);
             bool recovery = cue.WrongWay || drive.stuckSeconds > .5;
-            bool guided = session.Guide?.Enabled == true;
-            bool complete = drive.completed && !guided;
-            bool turn = !complete && !recovery && !reverse && cue.Direction.Length != 0;
+            bool complete = drive.completed && !cue.Guided;
+            bool hold = cue.HoldPrompt.Length > 0;
+            bool turn = !hold && !complete && !recovery && !reverse && cue.Direction.Length != 0;
+            // Traffic can be waiting ahead while the van still rolls backward.
+            // Keep the lower warning visible without hiding the current motion.
             string prompt = complete ? "Route complete" : recovery ? "Find the road" : reverse ? "Reversing" :
-                cue.ToStore ? (session.Guide.Arrived ? "You’re here" : "Stop in " + Math.Max(1, (int)Math.Round(cue.Metres)) + " m") :
+                hold ? cue.HoldPrompt : cue.ToStore ? (session.Guide.Arrived ? "You’re here" : "Stop in " + Math.Max(1, (int)Math.Round(cue.Metres)) + " m") :
                 turn ? (cue.Direction == "left" ? "Left" : "Right") +
                     (cue.Turning ? " now" : " in " + Math.Max(1, (int)Math.Round(cue.Metres)) + " m") : "Straight ahead";
-            string road = recovery ? "R to return to the checkpoint" : reverse ? route.LabelAt(drive.routeS) : cue.Destination;
-            float left = x + (turn ? 130 : 90);
-            Color highlight = recovery || cue.SlowDown ? Honey : Mint;
-            if (turn) Arrow(x + 102, y + 34, cue.Direction == "left" ? -1 : 1, highlight);
-            Label(left, y + 8, x + w - left - 8, 25, prompt, highlight, heading);
-            Label(left, y + 34, x + w - left - 8, 24, road, Color.white, street);
+            string road = recovery ? (compact ? "R to checkpoint" : "R to return to the checkpoint")
+                : reverse ? route.LabelAt(drive.routeS) : compact && cue.ToStore ? "Home Depot · Garden" : cue.Destination;
+            Color highlight = hold || recovery || cue.SlowDown ? Honey : Mint;
+
+            // Use native pixels for small screens. The arrow takes just the first
+            // line so a long street name can use the entire second line.
+            speed.fontSize = compact ? 19 : 31;
+            heading.fontSize = compact ? 14 : 19;
+            street.fontSize = compact ? 12 : 15;
+            small.fontSize = compact ? 11 : 13;
+            Label(x + (compact ? 6 : 13), y + (compact ? 1 : 5), compact ? 40 : 60, compact ? 23 : 35,
+                mph.ToString(), cue.SlowDown ? Honey : Color.white, speed);
+            Label(x + (compact ? 6 : 14), y + (compact ? 24 : 40), compact ? 40 : 60, compact ? 15 : 20,
+                reverse ? "REV" : "MPH", reverse ? Honey : Ice, small);
+            float left = x + (compact ? (turn ? 78 : 53) : (turn ? 130 : 90));
+            float streetLeft = compact ? x + 53 : left;
+            if (turn) Arrow(x + (compact ? 63 : 102), y + (compact ? 11 : 34),
+                cue.Direction == "left" ? -1 : 1, highlight, compact ? .5f : 1);
+            Label(left, y + (compact ? 1 : 8), x + w - left - 6, compact ? 20 : 25, prompt, highlight, heading);
+            Label(streetLeft, y + (compact ? 21 : 34), x + w - streetLeft - 6, compact ? 18 : 24, road, Color.white, street);
+
             bool signal = cue.SignalMetres >= 0;
             string status = complete ? "Home again" : signal ? "Signal " + cue.SignalPhase :
-                guided ? "Home Depot" : cue.SlowDown ? "Ease off" : drive.assist ? "Assist on" : "F for assist";
+                session.CanVisit ? "F to park" : cue.Guided ? "Home Depot" : cue.SlowDown ? "Ease off" :
+                session.ByStore ? "Store ahead" : session.Guide != null ? (session.Guide.Enabled ? "Guide ended" : "F route guide") :
+                drive.assist ? "Assist on" : "F for assist";
             Color statusColor = signal ? cue.SignalPhase == "green" ? Mint : cue.SignalPhase == "red" ? Coral : Honey :
                 cue.SlowDown ? Honey : Ice;
-            Label(x + 13, y + 74, 245, 23, route.LabelAt(drive.routeS), Ice, small);
-            Label(x + 260, y + 74, 104, 23, status, statusColor, small);
-            bool warning = saveStatus != "Ready" && saveStatus != "Checkpoint saved" && saveStatus != "Checkpoint restored";
-            // Keep the windshield clear when another interaction is already
-            // teaching the next action, or when cruising on a guided trip.
-            if (!warning && (session.ByStore || (guided && (mph >= 2 || session.Guide.AtStop || session.Guide.WaitingForTraffic))))
-            {
-                GUI.matrix = before;
-                return;
-            }
-            string footer = warning ? saveStatus : guided ? "W drive    S brake    F route guide" : mph < 2 ?
-                "WASD / arrows drive    Space handbrake    C camera    Q / E look    R reset    F assist    Esc pause" :
-                "C camera     Q / E look     R reset     Esc controls";
-            float bar = Mathf.Min(Screen.width / scale - 32, warning ? 345 : mph < 2 ? 582 : 303);
-            float bottom = Screen.height / scale - 45;
-            Fill(x, bottom, bar, 29, Slate);
-            Label(x + 10, bottom, bar - 16, 29, footer, warning ? Honey : Ice, small);
-            GUI.matrix = before;
+            float row = y + (compact ? 41 : 74), line = compact ? 17 : 23;
+            float statusWidth = compact ? 78 : 104;
+            float statusX = x + w - statusWidth - 4;
+            float nameX = x + (compact ? 5 : 13);
+            Label(nameX, row, statusX - nameX - 3, line, route.LabelAt(drive.routeS), Ice, small);
+            Label(statusX, row, statusWidth, line, status, statusColor, small);
+
+            // Notices stay visible even while the lower action panel is in use.
+            if (!warning && (session.ByStore || hold || (compact && session.AtHome) || (cue.Guided && mph >= 2))) return;
+            string action = session.Guide == null ? "F assist" : "F route guide";
+            string footer = warning ? saveStatus : compact ? "WASD · Space brake · R reset · Esc pause" :
+                cue.Guided ? "W drive    S brake    F route guide" : mph < 2 ?
+                "WASD / arrows · Space brake · C camera · Q/E look · R reset · " + action + " · Esc pause" :
+                "C camera · Q/E look · R reset · Esc controls";
+            float bar = Mathf.Min(Screen.width - 2 * x, warning ? 460 : compact ? 320 : mph < 2 ? 582 : 318);
+            Fill(x, box.FooterTop, bar, box.FooterHeight, Slate);
+            Label(x + 8, box.FooterTop, bar - 16, box.FooterHeight, footer, warning ? Honey : Ice, note);
         }
     }
 }
