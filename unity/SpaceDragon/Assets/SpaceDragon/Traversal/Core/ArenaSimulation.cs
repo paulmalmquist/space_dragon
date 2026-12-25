@@ -1062,6 +1062,11 @@ namespace SpaceDragon.Traversal
             }
         }
 
+        // The floodlight can retain the exact hero snapshot for many steps.
+        // Its original notifications only belong to the tick that created it.
+        internal static HeroEvent StepHeroEvents(ArenaState previous, ArenaState current) =>
+            ReferenceEquals(previous.hero, current.hero) ? HeroEvent.None : current.hero.events;
+
         /// <summary>Advance one fixed step. The input state is never mutated.</summary>
         public static ArenaState Step(ArenaLayout layout, ArenaState previous, ArenaInput input, double dt = TraversalTuning.Step)
         {
@@ -1135,7 +1140,7 @@ namespace SpaceDragon.Traversal
                 // Read fresh button edges even during a hold, dive or recovery. A
                 // simultaneous unrelated event must never swallow another button.
                 var e = state.events;
-                var h = state.hero.events;
+                var h = StepHeroEvents(previous, state);
                 bool dive = previous.oop == OopPhase.Hang && (e & ArenaEvent.Dive) != 0;
                 if (actionPressed && !dive && (pouncePressed || (e & (ArenaEvent.Snare | ArenaEvent.Pounce)) == 0))
                     state.experimentAnswers |= ArenaAnswer.ActionSpark;

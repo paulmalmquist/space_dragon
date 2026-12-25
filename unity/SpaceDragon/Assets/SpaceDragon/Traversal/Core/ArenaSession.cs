@@ -42,6 +42,7 @@ namespace SpaceDragon.Traversal
 
         double accumulator;
         int pendingJump, pendingAction, pendingPounce, pendingSidekick;
+        bool pendingFrozenTap;
 
         public ArenaSession(ArenaLayout layout, ArenaProgress progress = null)
         {
@@ -62,7 +63,13 @@ namespace SpaceDragon.Traversal
         public SidekickAsk Sidekick => ArenaSimulation.SidekickFor(Layout, State);
 
         /// <summary>Presses seen between frames. Each is delivered as a real edge on a later step.</summary>
-        public void PressJump() { if (pendingJump < 2) pendingJump++; }
+        public void PressJump()
+        {
+            if (pendingJump < 2) pendingJump++;
+            // The frozen hero may still be holding the jump that led to the catch.
+            // Answer a physical tap without consuming or changing the movement queue.
+            if (Layout.answerPresses && State.held > 0) pendingFrozenTap = true;
+        }
         public void PressAction() { if (pendingAction < 2) pendingAction++; }
         public void PressPounce() { if (pendingPounce < 2) pendingPounce++; }
         public void PressSidekick() { if (pendingSidekick < 2) pendingSidekick++; }
@@ -75,6 +82,7 @@ namespace SpaceDragon.Traversal
             settled.actionHeld = false; settled.pounceHeld = false; settled.sidekickHeld = false;
             State = settled; Previous = settled; FrameAnswers = ArenaAnswer.None;
             accumulator = 0;
+            pendingFrozenTap = false;
             pendingJump = pendingAction = pendingPounce = pendingSidekick = 0;
         }
 
@@ -103,7 +111,10 @@ namespace SpaceDragon.Traversal
                 });
                 FrameEvents |= State.events;
                 FrameAnswers |= State.experimentAnswers;
-                FrameHeroEvents |= State.hero.events;
+                if (pendingFrozenTap) FrameAnswers |= ArenaAnswer.JumpSpark;
+                pendingFrozenTap = false;
+                FrameHeroEvents |= Layout.answerPresses
+                    ? ArenaSimulation.StepHeroEvents(Previous, State) : State.hero.events;
                 accumulator -= TraversalTuning.Step;
             }
             UpdateCandidate(powerHeld);
@@ -169,6 +180,7 @@ namespace SpaceDragon.Traversal
             State = ArenaSimulation.Create(Layout, progress);
             Previous = State;
             accumulator = 0;
+            pendingFrozenTap = false;
             pendingJump = pendingAction = pendingPounce = pendingSidekick = 0;
             CandidateAnchorId = "";
             FrameEvents = ArenaEvent.None; FrameAnswers = ArenaAnswer.None; FrameHeroEvents = HeroEvent.None;
@@ -182,6 +194,7 @@ namespace SpaceDragon.Traversal
             State = ArenaSimulation.Create(Layout, null);
             Previous = State;
             accumulator = 0;
+            pendingFrozenTap = false;
             return Encode(Layout, State.progress);
         }
 

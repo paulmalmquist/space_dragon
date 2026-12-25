@@ -27,9 +27,10 @@ internal static class Program
         for(int tick=0;tick<300*120;tick++)
         {
             var input=mind.Next(layout,state,tick*Dt);
+            var previous=state;
             state=ArenaSimulation.Step(layout,state,input);
             var e=state.events;
-            var h=state.hero.events;
+            var h=ArenaSimulation.StepHeroEvents(previous,state);
             var a=state.experimentAnswers;
             void Count(bool edge, bool success) {
                 if(!edge) return;
