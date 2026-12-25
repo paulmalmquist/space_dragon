@@ -11,7 +11,10 @@ export default defineConfig({
   testMatch: ['production.spec.ts', 'navigation.production.spec.ts', 'dogfight.production.spec.ts', 'drive.production.spec.ts', 'arena.production.spec.ts'],
   fullyParallel: false,
   workers: 1,
-  timeout: process.env.CI ? 90_000 : 45_000,
+  timeout: process.env.CI ? 180_000 : 45_000,
+  // GitHub's machines draw the 3D pictures in software, and one frame can take seconds.
+  // The usual 5-second wait failed good code there. A real failure still fails, later.
+  expect: { timeout: process.env.CI ? 20_000 : 5_000 },
   reporter: 'list',
   outputDir: 'artifacts/production-test-results',
   use: {
