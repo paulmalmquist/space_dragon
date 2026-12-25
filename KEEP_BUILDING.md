@@ -2,7 +2,9 @@
 
 **Start with the [test environments](TEST_ENVIRONMENTS.md).** Follow [the checklist workflow](tools/environments/README.md) for every improvement. Match the changed asset or level to its route, reproduce one problem, keep a small fix only after its regression and adjacent routes pass, and attach the tested revision and evidence. Reopen affected checks after a change. The first live check is First Contact through two reloads. The [December 25 receipt](docs/reports/2026-12-25-environments/README.md) records the new scene validation and current limits.
 
-**Next playable goal** · Get the journey from home, Luke’s Arena with Dad and Dogfight running on the Lenovo. One nudge is enough. The agent handles the setup, retries, recordings and technical checks.
+**Next playable goal** · Two jobs, and neither waits for the other. On the Lenovo, [build this version](docs/plans/astra/1-get-it-playable.md), Dogfight first. In the cloud, [one game with a front door](https://github.com/paulmalmquist/space_dragon/blob/main/docs/plans/astra/10-the-front-door.md) instead of seven separate ones. One nudge is enough. The agent handles the setup, retries, recordings and technical checks.
+
+**December 25 · One build** · Every finished branch is joined on `build/together`, and [the receipt](docs/reports/2026-12-25-one-build/README.md) says what was checked. It also found that the Lenovo had already built six of the seven players on December 21 from `d51f877`, and that its autopilot had played them. **Stop polishing scenes nobody has played.** Fix a problem there only if it blocks the next build or the front door.
 
 **December 25 · Drive navigator** · [TownDrive-7](docs/reports/2026-12-25-drive-navigator/README.md) keeps Pause clear of the street and signal, and separates reversing from the instructions to proceed. In a player with the change, check the first stop, reverse near a queue and park with a save warning at 320 × 180. Start native work at the desk with both First Contact reloads on integration.
 
@@ -34,7 +36,7 @@
 
 **December 25 · Checkpoint recovery** · [First Contact](docs/reports/2026-12-25-contact-recovery/README.md) and [Town Drive](docs/reports/2026-12-25-drive-recovery/README.md) have engine-free save fixes on this branch only. The portable helper checks new [Dogfight recordings](docs/reports/2026-12-25-dogfight-capture/README.md) independently. Running the helper on integration leaves those player sources unchanged. Keep the native run tied to the exact revision built.
 
-**Integration checkpoint · December 24** · Both gameplay branches have landed on [integration](https://github.com/paulmalmquist/space_dragon/tree/integrate/story-to-build). The [cloud checks](docs/reports/2026-12-24-keep-building/README.md) passed. The [latest recorded Unity run](docs/reports/2026-12-21-phase-0/README.md) has zero tested frames. The next missing evidence is a real player. An empty cloud folder says nothing about files on the Lenovo.
+**Three branches, in order** · `build/together` holds finished work that passes every check without Unity. Start new branches there, and merge back when the checks pass. `integrate/story-to-build` is the last version Unity built on the Lenovo, and only a Lenovo run moves it forward. `main` holds the plans and prompts. Never force-push any of them.
 
 ## On each nudge
 
@@ -46,8 +48,8 @@
 
 | Where | Agent action | Evidence before moving on |
 | --- | --- | --- |
-| Lenovo with the pinned Editor | Follow [Get it playable](docs/plans/astra/1-get-it-playable.md) on integration. Use the [resume command](tools/phase0/README.md#resume-from-a-nudge) to run the unfinished work. Keep one Editor or player active. | Eight scenes in seven players, real test counts, timing and route checks. Launch and Orbit share a build. |
-| Cloud without Unity | Check the latest game changes against [the engine-free checks](tools/phase0/README.md#resume-from-a-nudge). Fix independently reproducible problems within this milestone. If unchanged and passing, use the saved evidence. | C# checks can prove state and checkpoint behavior. They cannot establish pictures, controls or frame rate. |
+| Lenovo with the pinned Editor | Follow the newest [Get it playable](https://github.com/paulmalmquist/space_dragon/blob/main/docs/plans/astra/1-get-it-playable.md) on integration. Use the [resume command](tools/phase0/README.md#resume-from-a-nudge) to run the unfinished work. Keep one Editor or player active. | Eight scenes in seven players, real test counts, timing and route checks. Launch and Orbit share a build. |
+| Cloud without Unity | Build [the front door](https://github.com/paulmalmquist/space_dragon/blob/main/docs/plans/astra/10-the-front-door.md) from `build/together`. Run [the engine-free checks](tools/phase0/README.md#resume-from-a-nudge) before merging back. | C# checks can prove state, saves and that the code compiles. They cannot establish pictures, controls or frame rate. |
 | Unity Build Automation already configured by the owner | Follow [the cloud build plan](docs/plans/astra/9-unity-in-the-cloud.md) on its own branch. Start with First Contact and verify that a browser can draw it. | Require the existing setup and free allowance. Never send keys to chat or install the Editor on cloud runners. |
 
 After the native run, verify [both Dogfight browser paths](tools/phase0/dogfight.md), inspect each capture and check the three launch paths from a closed desktop. Return the exact playable files in order. Mark automated input explicitly. Stop at the [first family play](docs/plans/STORY_AND_LEVEL_TESTS.md#4-how-to-test-an-idea-before-building-it) before extending the scenes. A routine nudge cannot supply play observations.

@@ -2,6 +2,8 @@
 
 December 21, 2026 · [SD-148 handoff](../../plans/STORY_TO_BUILD_HANDOFF.md) · [Review environments](../../../REVIEW_ENVIRONMENTS.md)
 
+**Correction, December 25.** A second session later that day did run on the Lenovo. It built and rehearsed six of the seven players, then stopped before saving its report. [What it left](../2026-12-25-one-build/README.md). The page below describes the first, Linux-only session.
+
 **Blocked before the first Unity run.** This machine runs Debian 13 on x86-64. It has no Unity Editor, active Windows session or connection to the Lenovo. No Editor started. The project pins Unity 6000.6.7f1 (b22767f04f04) and URP 17.6.0. No player was built or profiled. No human play has been reported for this revision.
 
 | Scene receipt | Engine-free C# passed | Unity tests run | Frames sampled | p95 ms |
