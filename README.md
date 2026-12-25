@@ -2,7 +2,7 @@
 
 Built and photographed on GitHub's computers. No laptop was on.
 
-December 24, 2026, 10:28 p.m. Eastern · [the run](https://github.com/paulmalmquist/space_dragon/actions/runs/51716515890)
+December 24, 2026, 10:35 p.m. Eastern · [the run](https://github.com/paulmalmquist/space_dragon/actions/runs/51717309762)
 
 ## New models, not in the game yet
 
@@ -10,16 +10,16 @@ December 24, 2026, 10:28 p.m. Eastern · [the run](https://github.com/paulmalmqu
 
 | | Triangles up close | The judges | Rebuilt from nothing |
 | --- | ---: | --- | --- |
-| Enemy fighter | 23,092 | Both AI judges chose the new one | Same shape, texture packed differently |
+| Enemy fighter | 23,092 | Both AI judges chose the new one | Same to the eye |
 | Traffic sedan | 22,906 | Both AI judges chose the new one | Identical |
-| Traffic van | 22,782 | Both AI judges chose the new one | Same shape, texture packed differently |
+| Traffic van | 22,782 | Both AI judges chose the new one | Same to the eye |
 | Sofa | 10,736 | Both AI judges chose the new one | Same shape, texture packed differently |
 | TV and console | 6,300 | Both AI judges chose the new one | Identical |
 | Desk and computer | 15,636 | Both AI judges chose the new one | Identical |
 | Shelves and books | 7,636 | Both AI judges chose the new one | Identical |
 | Traffic SUV | 9,888 | Both AI judges chose the new one | Identical |
 
-Made by the [asset night shift](https://github.com/paulmalmquist/space_dragon/blob/main/docs/plans/ASSET_NIGHT_SHIFT.md), on `art/night-shift` at `8e7a457`. "Identical" means a clean machine made the same model, file for file. The pictures on the left are copies rebuilt from the game's code, not screenshots. Putting them in the game takes Unity, which can't run here.
+Made by the [asset night shift](https://github.com/paulmalmquist/space_dragon/blob/main/docs/plans/ASSET_NIGHT_SHIFT.md), on `art/night-shift` at `8e7a457`. "Identical" means a clean machine made the same model, file for file. "Same to the eye" means it rounded a few texture pixels differently. The pictures on the left are copies rebuilt from the game's code, not screenshots. Putting them in the game takes Unity, which can't run here.
 
 ## What's in the game today
 
