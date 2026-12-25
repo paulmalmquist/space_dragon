@@ -1,4 +1,8 @@
-# Sound design · First Contact
+# Sound design · First Contact and Town Drive
+
+**02 · Home to the van** · [Test record](../../docs/reports/2026-12-25-town-drive-audio/README.md) · [Comparison](departure.py)
+
+Listen for the last outdoor steps, the weight landing on the seat and the door shutting. The second edit starts at 8.75 seconds. Only the exterior filter and level change as the door shuts. Both edits use original synthesis and a two-tone diagnostic signal. The navigator still gives visual directions.
 
 **01 · The pod answers** · [SD-153](../../ideas/INBOX.md#sound-design-workstream) · [Test record](../../docs/reports/2026-12-24-sound-design/README.md)
 
@@ -11,18 +15,20 @@ On the next sound-design request, or a general build nudge when playable work is
 | Order | Moment | Action and evidence |
 | --- | --- | --- |
 | 01 · ready to audition | First Contact | Eleven original replacements match the current generated clip lengths. Listen to the same 22.5-second edit twice. The second pass starts at 23.5 seconds. |
-| 02 · next | Home to the van | Trace the existing Town Drive departure events. Make walking outdoors, sitting down and shutting the door distinguishable with eyes closed. Compare open and closed cabin filtering using original sound. Keep navigation cues clear. |
-| 03 | Arena with Dad | Give a successful assist, a tether landing and a parry distinct rhythms. Compare the cues in action and folded into mono. Preserve visual equivalents and soft recovery. |
+| 02 · ready to audition | Home to the van | [Matched open and closing cabin edits](../../docs/reports/2026-12-25-town-drive-audio/README.md) passed four offline checks. Blind listening and speaker checks remain open. |
+| 03 · next | Arena with Dad | Give a successful assist, a tether landing and a parry distinct rhythms. Compare the cues in action and folded into mono. Preserve visual equivalents and soft recovery. |
 | 04 | Oscar in flight | Check the existing roar, beam and warnings against cruise and boost. Preserve protected layers. Keep licensed recordings on the local machine and out of standalone exports. Wait for the Dogfight milestone before changing it. |
 | 05 | Musical identities | Carry a single recognizable phrase from wood to an electronic voice as powers develop. Match levels across the three stages. Follow the [music plan](../../docs/audio/MUSIC_PLAN.md) and keep proposals separate from canon. |
 
-## Reproduce the comparison
+## Reproduce the comparisons
 
 From the repository root use Python 3.12 with NumPy 2.3.5 and SciPy 1.17.0, .NET SDK 8 and FFmpeg 7.1 with loudnorm. The tools write only to a fresh output and a temporary .NET project. The following commands do not install packages.
 
 ```sh
 python3 -m unittest discover -s tools/sound-design -p 'test_sound.py' -v
 python3 tools/sound-design/audition.py --out artifacts/sound/first-contact-01
+python3 -m unittest discover -s tools/sound-design -p 'test_departure.py' -v
+python3 tools/sound-design/departure.py --out artifacts/sound/home-to-van-02
 ```
 
 - [baseline.py](baseline.py) checks the reviewed C# source digest and reveal timing before compiling the existing pure PCM renderer in isolation. If the source changes, review its enum, timing and gain rules before accepting a new digest.
