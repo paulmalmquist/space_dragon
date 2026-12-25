@@ -38,11 +38,13 @@ export const routes = {
   ]],
   LaunchLab: ['Launch Lab','Pad · flight sequence · skip','LaunchLab/Generated/LaunchLab.unity',[
     'Watch the insert and live Timeline. Try early skip, pause, resume and replay. Test missing video. The live fallback reaches the handoff without losing input.',
-    'Compare launch pose, speed and sound at the transition. Measure handoff cost separately from steady flight.'
+    'Compare launch pose, speed and sound at the transition. Measure handoff cost separately from steady flight.',
+    'Use reduced motion at 640 × 360 and 800 × 600. Keep the dragon in view with and without stats. Pause before and after a skip. Skip should disappear during handoff and stay hidden in flight.'
   ]],
   OrbitLab: ['Orbit Lab','Additive scene · steering · replay','LaunchLab/Generated/OrbitLab.unity',[
     'Enter from Launch Lab by watching and skipping. Wait for readiness, then assert one control transfer with continuous velocity, pose and camera.',
-    'Steer, boost, pause and replay. Confirm orbit is visible in its own take, with a separate timing sample and the same build ID as launch.'
+    'Steer, boost, pause and replay. Confirm orbit is visible in its own take, with a separate timing sample and the same build ID as launch.',
+    'Hold A and D through the cut or resume. Release just one, then repeat with W and S and a key against the stick. Fly straight until all are released. Check the prompt clears and a fresh turn and boost work after replay.'
   ]]
 };
 

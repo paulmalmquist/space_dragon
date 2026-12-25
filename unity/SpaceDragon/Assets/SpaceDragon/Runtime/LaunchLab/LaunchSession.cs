@@ -5,6 +5,30 @@ namespace SpaceDragon.LaunchLab
     public enum LaunchMode { InEngine, BlenderURL, AIURL }
     public enum LaunchPhase { Idle, Preparing, Timeline, PreparingVideo, PlayingVideo, Handoff, Flight, Failed, Exited }
 
+    /// <summary>Keep release information before combining opposing steering inputs.</summary>
+    public struct LaunchSteering
+    {
+        public float X { get; private set; }
+        public float Y { get; private set; }
+        public bool Held { get; private set; }
+
+        public void AddDirections(bool right, bool left, bool up, bool down)
+        {
+            Held |= right || left || up || down;
+            X += (right ? 1 : 0) - (left ? 1 : 0);
+            Y += (up ? 1 : 0) - (down ? 1 : 0);
+        }
+
+        public void AddStick(float x, float y)
+        {
+            // A sample inside the original release tolerance must not also turn the ship.
+            if (x * x + y * y < 0.02f) return;
+            Held = true;
+            X += x;
+            Y += y;
+        }
+    }
+
     /// <summary>Transient rehearsal state. No renderer, storage, campaign state or rewards.</summary>
     public sealed class LaunchSession
     {
@@ -25,8 +49,11 @@ namespace SpaceDragon.LaunchLab
         public double MediaTime { get; private set; }
         public string Notice { get; private set; } = "Choose a launch rehearsal.";
         public int HandoffCount { get; private set; }
+        public bool CanSkip => Phase == LaunchPhase.Preparing || Phase == LaunchPhase.Timeline ||
+            Phase == LaunchPhase.PreparingVideo || Phase == LaunchPhase.PlayingVideo;
         public bool ControlsReady => Phase == LaunchPhase.Flight && !Paused && !inputBlocked;
         public bool WantsVideoPlayback => Phase == LaunchPhase.PreparingVideo && VideoPrepared && !Paused;
+        private const string ReleasePrompt = "Release held controls, then steer.";
         private bool inputBlocked = true;
         private double waitingSeconds;
         private double sinceVideoProgress;
@@ -152,7 +179,7 @@ namespace SpaceDragon.LaunchLab
 
         public void RequestSkip()
         {
-            if (Phase == LaunchPhase.Idle || Phase == LaunchPhase.Flight || Phase == LaunchPhase.Failed || Phase == LaunchPhase.Exited) return;
+            if (!CanSkip) return;
             SequenceTime = Duration;
             EnterHandoff();
         }
@@ -170,13 +197,15 @@ namespace SpaceDragon.LaunchLab
             HandoffCount++;
             Phase = LaunchPhase.Flight;
             inputBlocked = true;
-            Notice = "Release held controls, then steer.";
+            Notice = ReleasePrompt;
             return true;
         }
 
         public void ObserveNeutralInput(bool neutral)
         {
-            if (Phase == LaunchPhase.Flight && !Paused && neutral) inputBlocked = false;
+            if (Phase != LaunchPhase.Flight || Paused || !inputBlocked || !neutral) return;
+            inputBlocked = false;
+            Notice = "Flight controls ready.";
         }
 
         public void SetPaused(bool paused)
@@ -184,6 +213,7 @@ namespace SpaceDragon.LaunchLab
             if (Phase == LaunchPhase.Idle || Phase == LaunchPhase.Exited) return;
             Paused = paused;
             inputBlocked = true;
+            if (Phase == LaunchPhase.Flight) Notice = ReleasePrompt;
         }
 
         public void Fail(int generation, string reason)

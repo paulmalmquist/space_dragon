@@ -78,25 +78,27 @@ Player target under `unity/SpaceDragon/Builds/` · `DogfightWindows/SpaceDragonD
 
 ### 7 · Launch Lab
 
-[Pad · flight sequence · skip](unity/SpaceDragon/Assets/SpaceDragon/LaunchLab/Generated/LaunchLab.unity) · [Route receipt](docs/reports/2026-12-21-phase-0/LaunchLab.md) · 61 assigned files
+[Pad · flight sequence · skip](unity/SpaceDragon/Assets/SpaceDragon/LaunchLab/Generated/LaunchLab.unity) · [Route receipt](docs/reports/2026-12-21-phase-0/LaunchLab.md) · 62 assigned files
 
 Player target under `unity/SpaceDragon/Builds/` · `LaunchWindows/SpaceDragonLaunch.exe`
 
 - [ ] Watch the insert and live Timeline. Try early skip, pause, resume and replay. Test missing video. The live fallback reaches the handoff without losing input.
 - [ ] Compare launch pose, speed and sound at the transition. Measure handoff cost separately from steady flight.
+- [ ] Use reduced motion at 640 × 360 and 800 × 600. Keep the dragon in view with and without stats. Pause before and after a skip. Skip should disappear during handoff and stay hidden in flight.
 
 ### 8 · Orbit Lab
 
-[Additive scene · steering · replay](unity/SpaceDragon/Assets/SpaceDragon/LaunchLab/Generated/OrbitLab.unity) · [Route receipt](docs/reports/2026-12-21-phase-0/OrbitLab.md) · 46 assigned files
+[Additive scene · steering · replay](unity/SpaceDragon/Assets/SpaceDragon/LaunchLab/Generated/OrbitLab.unity) · [Route receipt](docs/reports/2026-12-21-phase-0/OrbitLab.md) · 47 assigned files
 
 Player target under `unity/SpaceDragon/Builds/` · `LaunchWindows/SpaceDragonLaunch.exe`
 
 - [ ] Enter from Launch Lab by watching and skipping. Wait for readiness, then assert one control transfer with continuous velocity, pose and camera.
 - [ ] Steer, boost, pause and replay. Confirm orbit is visible in its own take, with a separate timing sample and the same build ID as launch.
+- [ ] Hold A and D through the cut or resume. Release just one, then repeat with W and S and a key against the stick. Fly straight until all are released. Check the prompt clears and a fresh turn and boost work after replay.
 
 ## Asset groups
 
-2975 unique tracked files in 32 groups. Counts include scripts, settings, source records and comparison assets. Shared files appear once here. Scene assignments identify where to retest a change. They do not establish runtime use. The [offline index](tools/environments/README.md) lists individual files.
+2976 unique tracked files in 32 groups. Counts include scripts, settings, source records and comparison assets. Shared files appear once here. Scene assignments identify where to retest a change. They do not establish runtime use. The [offline index](tools/environments/README.md) lists individual files.
 
 For each affected group, check rights and source, scale, pivots, collisions, material and sound at player distance, reverse travel, performance and rollback. Preserve metadata. Respect [protected items](docs/decisions/2026-12-24-assets-without-review.md).
 
@@ -110,7 +112,7 @@ For each affected group, check rights and source, scale, pivots, collisions, mat
 - [ ] **Flight sound bank** · 13 · Dogfight, LaunchLab
 - [ ] **Garden center & pickup** · 128 · TownDrive
 - [ ] **Houses & departure** · 427 · TownDrive
-- [ ] **Launch & playback** · 29 · LaunchLab, OrbitLab
+- [ ] **Launch & playback** · 30 · LaunchLab, OrbitLab
 - [ ] **Launch inserts** · 4 · LaunchLab, OrbitLab
 - [ ] **Opening & house** · 71 · FirstContact
 - [ ] **Orbit handoff** · 4 · LaunchLab, OrbitLab

@@ -102,6 +102,8 @@ namespace SpaceDragon.LaunchLab
         private float transitionCover;
         private bool reducedMotion;
         private bool showMeasurements;
+        private GUIStyle headingStyle, hintStyle;
+        private Vector2 menuScroll;
         private bool hideInterface;
         private AudioSource launchAudioSource;
         private bool soundEnabled;
@@ -314,17 +316,22 @@ namespace SpaceDragon.LaunchLab
             public bool action;
             public bool actionHeld;
             public bool pause;
-            public bool Neutral => steer.sqrMagnitude < 0.02f && !boost && !actionHeld;
+            public bool steeringHeld;
+            public bool Neutral => !steeringHeld && !boost && !actionHeld;
         }
 
         private static InputFrame ReadInput()
         {
             var input = new InputFrame();
+            var steering = new LaunchSteering();
             var keyboard = Keyboard.current;
             if (keyboard != null)
             {
-                input.steer.x = (keyboard.dKey.isPressed || keyboard.rightArrowKey.isPressed ? 1 : 0) - (keyboard.aKey.isPressed || keyboard.leftArrowKey.isPressed ? 1 : 0);
-                input.steer.y = (keyboard.wKey.isPressed || keyboard.upArrowKey.isPressed ? 1 : 0) - (keyboard.sKey.isPressed || keyboard.downArrowKey.isPressed ? 1 : 0);
+                steering.AddDirections(
+                    keyboard.dKey.isPressed || keyboard.rightArrowKey.isPressed,
+                    keyboard.aKey.isPressed || keyboard.leftArrowKey.isPressed,
+                    keyboard.wKey.isPressed || keyboard.upArrowKey.isPressed,
+                    keyboard.sKey.isPressed || keyboard.downArrowKey.isPressed);
                 input.boost = keyboard.leftShiftKey.isPressed || keyboard.rightShiftKey.isPressed;
                 input.action = keyboard.spaceKey.wasPressedThisFrame || keyboard.enterKey.wasPressedThisFrame;
                 input.actionHeld = keyboard.spaceKey.isPressed || keyboard.enterKey.isPressed;
@@ -333,13 +340,15 @@ namespace SpaceDragon.LaunchLab
             var gamepad = Gamepad.current;
             if (gamepad != null)
             {
-                input.steer += gamepad.leftStick.ReadValue();
+                var stick = gamepad.leftStick.ReadValue();
+                steering.AddStick(stick.x, stick.y);
                 input.boost |= gamepad.rightTrigger.ReadValue() > 0.5f;
                 input.action |= gamepad.buttonSouth.wasPressedThisFrame;
                 input.actionHeld |= gamepad.buttonSouth.isPressed;
                 input.pause |= gamepad.startButton.wasPressedThisFrame;
             }
-            input.steer = Vector2.ClampMagnitude(input.steer, 1);
+            input.steeringHeld = steering.Held;
+            input.steer = Vector2.ClampMagnitude(new Vector2(steering.X, steering.Y), 1);
             return input;
         }
 
@@ -463,8 +472,7 @@ namespace SpaceDragon.LaunchLab
 
         public void SkipCinematic()
         {
-            if (!initialized || session.Phase == LaunchPhase.Idle || session.Phase == LaunchPhase.Exited ||
-                session.Phase == LaunchPhase.Flight || session.Phase == LaunchPhase.Failed) return;
+            if (!initialized || !session.CanSkip) return;
             session.RequestSkip();
             transitionCover = 0.25f;
             DisposeVideo();
@@ -564,6 +572,57 @@ namespace SpaceDragon.LaunchLab
             if (ownsOrbit && orbitLoaded) SceneManager.UnloadSceneAsync(orbitScene);
         }
 
+        private string MeasurementText()
+        {
+            var measured = metrics.Snapshot(gameplayCamera);
+            return $"Median {measured.frames.medianFrameMs:F1} ms   p95 {measured.frames.p95FrameMs:F1} ms\n" +
+                $"{measured.frames.sampleCount} frames   {measured.cameraPixelWidth} × {measured.cameraPixelHeight}   {measured.graphicsApi}";
+        }
+
+        private static void Fill(Rect rect, Color color)
+        {
+            Color previous = GUI.color;
+            GUI.color = color;
+            GUI.DrawTexture(rect, Texture2D.whiteTexture);
+            GUI.color = previous;
+        }
+
+        private void DrawFlightStrip()
+        {
+            var panel = new LaunchPanel(session, Screen.width, Screen.height);
+            if (headingStyle == null)
+            {
+                hintStyle = new GUIStyle(GUI.skin.label) { fontSize = 13, alignment = TextAnchor.MiddleLeft, wordWrap = false };
+                hintStyle.normal.textColor = Color.white;
+                headingStyle = new GUIStyle(hintStyle) { fontStyle = FontStyle.Bold };
+            }
+            var accent = panel.Waiting ? new Color(1f, .8f, .42f) : new Color(.48f, .92f, 1f);
+            var backdrop = new Color(.025f, .07f, .13f, .94f);
+            int m = panel.Margin;
+            Fill(new Rect(m, m, panel.Width, LaunchPanel.Height), backdrop);
+            Fill(new Rect(m, m, 3, 44), accent);
+            headingStyle.normal.textColor = accent;
+            GUI.Label(new Rect(m + 10, m + 2, panel.Width - 16, 20), panel.Heading, headingStyle);
+            GUI.Label(new Rect(m + 10, m + 22, panel.Width - 16, 20), panel.Hint, hintStyle);
+
+            Rect Button(int i) => new Rect(panel.ButtonLeft(i), m + 44, panel.ButtonWidth, 32);
+            // Keep the same four button slots while the destination loads.
+            bool enabledBefore = GUI.enabled;
+            GUI.enabled = enabledBefore && (panel.Replay || panel.Skip);
+            bool primary = GUI.Button(Button(0), panel.Replay ? "Replay" : panel.Skip ? "Skip" : "Wait");
+            GUI.enabled = enabledBefore;
+            if (primary && panel.Replay) ReplayCinematic();
+            else if (primary && panel.Skip) SkipCinematic();
+            if (GUI.Button(Button(1), "Pause")) SetPaused(true);
+            if (GUI.Button(Button(2), "Menu")) ReturnToMenu();
+            if (GUI.Button(Button(3), showMeasurements ? "Hide" : "Stats")) showMeasurements = !showMeasurements;
+            if (showMeasurements)
+            {
+                Fill(new Rect(m, panel.StatsTop, panel.Width, LaunchPanel.StatsHeight), backdrop);
+                GUI.Label(new Rect(m + 8, panel.StatsTop, panel.Width - 16, LaunchPanel.StatsHeight), MeasurementText(), hintStyle);
+            }
+        }
+
         private void OnGUI()
         {
             if (session.Phase == LaunchPhase.PlayingVideo && video != null && session.VideoFirstFrame && video.texture != null)
@@ -573,7 +632,14 @@ namespace SpaceDragon.LaunchLab
             }
             if (transitionCover > 0) GUI.DrawTexture(new Rect(0, 0, Screen.width, Screen.height), Texture2D.blackTexture);
             if (hideInterface && initialized && !session.Paused && session.Phase != LaunchPhase.Failed) return;
+            if (initialized && !session.Paused && (session.CanSkip ||
+                session.Phase == LaunchPhase.Handoff || session.Phase == LaunchPhase.Flight))
+            {
+                DrawFlightStrip();
+                return;
+            }
             GUILayout.BeginArea(new Rect(18, 18, Mathf.Min(435, Screen.width - 36), Mathf.Min(410, Screen.height - 36)), GUI.skin.box);
+            menuScroll = GUILayout.BeginScrollView(menuScroll);
             GUILayout.Label("SPACE DRAGON · LAUNCH REHEARSAL");
             if (!initialized) GUILayout.Label(initializationError.Length > 0 ? initializationError : "Preparing the dragon…");
             else if (session.Phase == LaunchPhase.Idle || session.Phase == LaunchPhase.Exited || session.Phase == LaunchPhase.Failed)
@@ -594,30 +660,15 @@ namespace SpaceDragon.LaunchLab
             {
                 GUILayout.Label("Paused. Release held controls before continuing.");
                 if (GUILayout.Button("Resume · Escape")) SetPaused(false);
-                if (GUILayout.Button("Skip cinematic after resume")) SkipCinematic();
-                if (GUILayout.Button("Return to launch menu")) ReturnToMenu();
-            }
-            else
-            {
-                GUILayout.Label(session.Notice);
-                if (session.Phase == LaunchPhase.Flight)
-                {
-                    GUILayout.Label("WASD / arrows: steer · Shift: boost · Escape: pause");
-                    if (GUILayout.Button("Replay launch, then return here")) ReplayCinematic();
-                }
-                else if (GUILayout.Button("Skip to safe flight · Space")) SkipCinematic();
-                if (GUILayout.Button("Pause · Escape")) SetPaused(true);
+                if (session.CanSkip && GUILayout.Button("Skip cinematic after resume")) SkipCinematic();
                 if (GUILayout.Button("Return to launch menu")) ReturnToMenu();
             }
             if (initialized)
             {
                 showMeasurements = GUILayout.Toggle(showMeasurements, "Show measurements");
-                if (showMeasurements)
-                {
-                    var measured = metrics.Snapshot(gameplayCamera);
-                    GUILayout.Label($"{measured.frames.sampleCount} frames · median {measured.frames.medianFrameMs:F1} ms · p95 {measured.frames.p95FrameMs:F1} ms\n{measured.cameraPixelWidth} × {measured.cameraPixelHeight} · {measured.graphicsApi}");
-                }
+                if (showMeasurements) GUILayout.Label(MeasurementText());
             }
+            GUILayout.EndScrollView();
             GUILayout.EndArea();
         }
     }

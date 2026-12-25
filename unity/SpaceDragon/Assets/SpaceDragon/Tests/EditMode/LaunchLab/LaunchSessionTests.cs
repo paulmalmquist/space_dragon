@@ -49,6 +49,111 @@ namespace SpaceDragon.LaunchLab.Tests
         }
 
         [Test]
+        public void OpposedControlsRequireFullReleaseAtHandoffAndAfterPause()
+        {
+            foreach (bool vertical in new[] { false, true })
+            foreach (bool mixed in new[] { false, true })
+            {
+                var session = new LaunchSession();
+                int run = session.Begin(LaunchMode.InEngine);
+                session.MarkDestinationReady(run);
+                session.RequestSkip();
+                Assert.That(session.TryCompleteHandoff(), Is.True);
+                for (int pass = 0; pass < 2; pass++)
+                {
+                    if (pass > 0)
+                    {
+                        session.SetPaused(true);
+                        session.ObserveNeutralInput(true);
+                        session.SetPaused(false);
+                    }
+
+                    var opposed = new LaunchSteering();
+                    opposed.AddDirections(!vertical, !vertical && !mixed, vertical, vertical && !mixed);
+                    if (mixed) opposed.AddStick(vertical ? 0 : -1, vertical ? -1 : 0);
+                    Assert.That(opposed.X, Is.Zero);
+                    Assert.That(opposed.Y, Is.Zero);
+                    session.ObserveNeutralInput(!opposed.Held);
+                    var single = new LaunchSteering();
+                    single.AddDirections(!vertical, false, vertical, false);
+                    session.ObserveNeutralInput(!single.Held);
+                    Assert.That(session.ControlsReady, Is.False, "Letting go of one control is not a fresh press.");
+                    Assert.That(new LaunchPanel(session, 640, 360).Waiting, Is.True);
+                    Assert.That(session.Notice, Does.Contain("Release"));
+
+                    session.ObserveNeutralInput(!new LaunchSteering().Held);
+                    session.ObserveNeutralInput(!single.Held);
+                    Assert.That(session.ControlsReady, Is.True, "Turning after release should stay enabled.");
+                    Assert.That(new LaunchPanel(session, 640, 360).Waiting, Is.False);
+                    Assert.That(session.Notice, Does.Not.Contain("Release"));
+                    Assert.That(session.HandoffCount, Is.EqualTo(1));
+                }
+            }
+        }
+
+        [Test]
+        public void StickSamplesThatReleaseSteeringCannotAlsoTurnTheDragon()
+        {
+            var steering = new LaunchSteering();
+            steering.AddStick(0.1f, 0.09f);
+            Assert.That(steering.Held, Is.False);
+            Assert.That(steering.X, Is.Zero);
+            Assert.That(steering.Y, Is.Zero);
+            steering.AddStick(0.1f, -0.11f);
+            Assert.That(steering.Held, Is.True);
+            Assert.That(steering.X, Is.EqualTo(0.1f));
+            Assert.That(steering.Y, Is.EqualTo(-0.11f));
+        }
+
+        [Test]
+        public void SkipDisappearsWhileWaitingForOrbitAndNeverReturnsInFlight()
+        {
+            var session = new LaunchSession();
+            int run = session.Begin(LaunchMode.BlenderURL);
+            session.MarkLaunchReady(run);
+            session.FailVideo(run, "test");
+            session.SetPaused(true);
+            Assert.That(session.CanSkip, Is.True);
+            session.RequestSkip();
+            var waiting = new LaunchPanel(session, 800, 600);
+            Assert.That(waiting.Skip || waiting.Replay, Is.False);
+            Advance(session, 1);
+            Assert.That(session.TryCompleteHandoff(), Is.False);
+            session.MarkDestinationReady(run);
+            session.SetPaused(false);
+            Assert.That(session.TryCompleteHandoff(), Is.True);
+            Assert.That(new LaunchPanel(session, 800, 600).Replay, Is.True);
+            session.SetPaused(true);
+            Assert.That(session.CanSkip, Is.False);
+            session.RequestSkip();
+            Assert.That(session.Phase, Is.EqualTo(LaunchPhase.Flight));
+            Assert.That(session.Paused, Is.True);
+        }
+
+        [Test]
+        public void ActiveControlsAndStatsLeaveTheFlightPathOpen()
+        {
+            var session = new LaunchSession();
+            session.Begin(LaunchMode.InEngine);
+            foreach (int width in new[] { 320, 390, 640, 800, 1280, 1920 })
+            foreach (int height in new[] { 180, 360, 600, 844, 1080 })
+            {
+                var p = new LaunchPanel(session, width, height);
+                Assert.That(p.Margin + p.Width, Is.LessThanOrEqualTo(width));
+                Assert.That(p.Margin + LaunchPanel.Height, Is.LessThan(height * 0.5));
+                // At 50 degrees vertical FOV the steady camera places the root near 59.1% height.
+                Assert.That(p.StatsTop, Is.GreaterThan(height * 0.60));
+                Assert.That(p.StatsTop + LaunchPanel.StatsHeight, Is.LessThanOrEqualTo(height));
+                Assert.That(p.ButtonWidth, Is.GreaterThanOrEqualTo(72));
+                for (int i = 0; i < 4; i++)
+                {
+                    int end = p.ButtonLeft(i) + p.ButtonWidth;
+                    Assert.That(end, Is.LessThan(i == 3 ? p.Margin + p.Width : p.ButtonLeft(i + 1)));
+                }
+            }
+        }
+
+        [Test]
         public void HybridRequiresFirstFrameThenUsesLiveEnding()
         {
             var state = new LaunchSession();
