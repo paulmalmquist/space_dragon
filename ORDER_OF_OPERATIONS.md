@@ -145,7 +145,9 @@ The [opening route](docs/reports/2026-12-18-first-contact.md) covers H01–H06. 
 - [ ] Tune pictured instructions, narrated prompts, repeat, hints and supported completion. Use letters, numbers, reading and arithmetic where the mission gives them a purpose. Preserve steering and dodging in the designated [live spelling mode](docs/decisions/2026-10-30-live-spelling-flight.md).
 - [ ] Test two local learner profiles. Keep learner, avatar and action assistance independent. Help advances the same story without recording independent mastery. [Learning rules](docs/learning/LEARNING_RULES.md)
 
-### 13. Music
+### 13. Music and sound design
+
+- [ ] [SD-153 · Sound design](tools/sound-design/README.md) runs alongside Phase 0. First Contact has an offline comparison. Next, make the van door audibly close off the yard. Keep changes out of the player until the existing play gate.
 
 - [ ] Audition the SOS in Ableton as a broken phrase, a recognizable melody and an answer. Compare the draft seven-note idea with a simpler one. Let each recovered part add something the player can replay.
 - [ ] Give all five characters recognizable motifs. As powers develop, [morph each instrument into a synth](docs/decisions/2026-10-30-powers-to-synth.md). Test the finale with room for a response, and give essential cues a visual equivalent. [Score plan](docs/audio/MUSIC_PLAN.md)
@@ -199,6 +201,7 @@ Paul can send a sentence, a scene, a correction, a reference or a playtest obser
 
 | Date | Source | Change | Next review |
 | --- | --- | --- | --- |
+| 2026-12-24 | [SD-153](ideas/INBOX.md#sound-design-workstream) | Started an offline effects queue alongside music. Playable priorities stay in place. | [Compare the opening](docs/reports/2026-12-24-sound-design/README.md), then the van interior. |
 | 2026-12-21 | [SD-148 evidence request](ideas/INBOX.md#phase-0-execution) | Added serial Windows checks and offline review tools. Linux checks leave all eight player runs pending. No priority change. | [Lenovo run and recordings](tools/phase0/README.md) |
 | 2026-12-21 | [SD-148 follow-up](ideas/INBOX.md#phase-0-execution) | Paul confirmed both branches were idle. Merged the journey and then Relay Run. Test the combined build before extending unplayed scenes. | [Windows verification and play notes](docs/reports/2026-12-21-phase-0/README.md) |
 | 2026-12-19 | [SD-113](ideas/INBOX.md#minivan-cockpit-references) | Added N06 to the same rehearsal. Priorities unchanged. | Compare the driver doorway and the center stack in one build. |
