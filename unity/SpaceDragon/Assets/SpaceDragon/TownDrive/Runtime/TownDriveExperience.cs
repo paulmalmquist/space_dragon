@@ -69,6 +69,7 @@ namespace SpaceDragon.TownDrive.Runtime
         private TownDrivePlanting planting;
         private TownDriveSurfaces surfaces;
         private bool steadyCamera;
+        private DriveChase chase;
         private readonly List<(DrivePedestrian person, DrivePedestrianPose pose, double distance)> nearby
             = new List<(DrivePedestrian, DrivePedestrianPose, double)>();
         private readonly Dictionary<Transform,Quaternion> wheelBases=new Dictionary<Transform,Quaternion>();
@@ -255,7 +256,20 @@ namespace SpaceDragon.TownDrive.Runtime
         }
         public void TogglePause(){if(!ready)return;confirmFreshStart=false;ReleaseInput();session.SetPaused(!session.Paused);Render(0);}
         public void Resume(){if(ready&&session.Paused)TogglePause();}
-        public void ResetCheckpoint(){if(!ready || session.Garden!=null)return;ReleaseInput();session.Reset();if(session.Departure!=null){ResetWalkView();return;}visualSteer=0;Render(0,true);RequestSnapshot();}
+        public void ResetCheckpoint()
+        {
+            if (!ready || session.Garden != null) return;
+            ReleaseInput();
+            session.Reset();
+            if (session.Departure != null) { ResetWalkView(); return; }
+            // Teleporting from the pause menu must discard the previous turn.
+            // Ordinary focus loss also requests a snap but keeps the same pose.
+            chase = default;
+            framedSpeed = visualSteer = 0;
+            ride.Update(session.State.Pose(), 0, false, true, false);
+            Render(0, true);
+            RequestSnapshot();
+        }
         public void CycleCamera(){if(!ready||session.Departure!=null||session.Garden!=null)return;cabin=!cabin;lookYaw=0;lookInput=0;ApplyCabinVisibility();Render(0);}
         public void ToggleAssist()
         {
@@ -364,8 +378,11 @@ namespace SpaceDragon.TownDrive.Runtime
             double displayedSpeed = session.LotDrive ? session.LotPose.speed :
                 session.Garden == null ? renderedPose.speed : session.Parking.Speed;
             if (!session.Paused) returnFade = Mathf.Max(0, returnFade - (float)dt * 2.3f);
+            bool roadChase = !steadyCamera && !cabin && session.Garden == null && session.Departure == null;
             double weight=snap?1:1-Math.Exp(-Math.Min(.1,dt)*14);
-            lookYaw+=(lookInput*1.48-lookYaw)*weight;framedSpeed+=(Math.Min(1,Math.Abs(renderedPose.speed)/25)-framedSpeed)*(snap?1:1-Math.Exp(-Math.Min(.1,dt)*7));
+            lookYaw = roadChase && !snap ? DriveChase.Look(lookYaw, lookInput * 1.48, dt)
+                : lookYaw + (lookInput * 1.48 - lookYaw) * weight;
+            if (!session.Paused) framedSpeed+=(Math.Min(1,Math.Abs(renderedPose.speed)/25)-framedSpeed)*(snap?1:1-Math.Exp(-Math.Min(.1,dt)*7));
             double targetSteer = session.LotDrive ? session.LotSteer : session.Garden != null ? 0 :
                 session.Departure?.WheelTurn ?? session.Guide?.Steering ?? controls.steer;
             visualSteer=snap?targetSteer:DrivePresentation.SmoothSteering(visualSteer,targetSteer,dt,session.Paused);
@@ -373,7 +390,8 @@ namespace SpaceDragon.TownDrive.Runtime
             PoseVan(position, rotation, dt, snap);
             foreach(var wheel in spinWheels)wheel.localRotation=wheelBases[wheel]*Quaternion.AngleAxis((float)(wheelSpin*Mathf.Rad2Deg),Vector3.right);
             if(steeringWheel!=null)steeringWheel.localRotation=steeringBase*Quaternion.AngleAxis((float)(-visualSteer*2.25*Mathf.Rad2Deg),Vector3.forward);
-            var frame=TownDriveCameraFrame.At(renderedPose,cabin,lookYaw,steadyCamera ? 0 : framedSpeed);
+            chase.Update(renderedPose.speed, ride.RollDegrees, lookYaw, dt, roadChase, session.Paused, snap, driveCamera.aspect);
+            var frame=TownDriveCameraFrame.At(renderedPose,cabin,lookYaw,steadyCamera ? 0 : framedSpeed,chase);
             if (cabin && session.Garden == null)
             {
                 frame.position = playerRoot.TransformPoint(TownDriveCameraFrame.DriverEye);

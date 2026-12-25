@@ -18,6 +18,128 @@ namespace SpaceDragon.TownDrive.Runtime.Tests
             Assert.That(ride.LiftMetres, Is.Zero);
         }
 
+        private static DriveChase Cruise(double speed, double rate, int hz = 60)
+        {
+            var ride = new DriveRide();
+            var chase = new DriveChase();
+            for (int i = 0; i < 6 * hz; i++)
+            {
+                Sample(ride, speed, Math.IEEERemainder(3 + rate * i / hz, Math.PI * 2), 1.0 / hz);
+                chase.Update(speed, ride.RollDegrees, 0, 1.0 / hz, true, false, false);
+            }
+            return chase;
+        }
+
+        [Test] public void ChaseFramesTheInsideOfEachBendWithoutMovingStraightAheadAim()
+        {
+            var left = Cruise(10, -.4);
+            var right = Cruise(10, .4);
+            Assert.That(left.AimX, Is.EqualTo(-1.2).Within(1e-8));
+            Assert.That(right.AimX, Is.EqualTo(1.2).Within(1e-8));
+            Assert.That(left.Rise, Is.EqualTo(.85).Within(1e-8));
+            Assert.That(right.Rise, Is.EqualTo(left.Rise));
+            Assert.That(Cruise(10, 0).AimX, Is.Zero);
+            Assert.That(Cruise(5, .2).AimX, Is.EqualTo(.153).Within(1e-8));
+            Assert.That(Cruise(5, .2).Rise, Is.EqualTo(.425).Within(1e-8));
+        }
+
+        [Test] public void ChaseDoesNotStartInReverseOrAtWalkingPace()
+        {
+            foreach (double speed in new[] { -8.0, 0, 1.5, 2 })
+            {
+                var view = Cruise(speed, .4);
+                Assert.That((view.Rise, view.AimX), Is.EqualTo((0.0, 0.0)));
+            }
+        }
+
+        [Test] public void ChaseHoldsDuringPauseAndClearsOnResetOrModeChange()
+        {
+            var view = Cruise(10, .4);
+            var held = (view.Rise, view.AimX);
+            view.Update(0, 0, 0, 1, true, true, true);
+            Assert.That((view.Rise, view.AimX), Is.EqualTo(held));
+            view.Update(5, 1, 0, 0, true, false, true);
+            Assert.That((view.Rise, view.AimX), Is.EqualTo((.425, 0.0)));
+            view.Update(10, 1, 0, .1, true, false, false);
+            view.Update(10, 1, 0, 0, false, true, false);
+            Assert.That((view.Rise, view.AimX), Is.EqualTo((0.0, 0.0)));
+        }
+
+        [Test] public void ChaseYieldsToManualLookAndChangesDirectionGradually()
+        {
+            var view = Cruise(10, .4);
+            view.Update(10, -1, 0, 1.0 / 30, true, false, false);
+            Assert.That(view.AimX, Is.InRange(.5, .7));
+            for (int i = 0; i < 120; i++) view.Update(10, -1, -1.48, 1.0 / 60, true, false, false);
+            Assert.That(Math.Abs(view.AimX), Is.LessThan(1e-7));
+            for (int i = 0; i < 120; i++) view.Update(10, -1, 0, 1.0 / 60, true, false, false);
+            Assert.That(view.AimX, Is.EqualTo(-1.2).Within(1e-7));
+            for (int i = 0; i < 240; i++) view.Update(-4, 1, 0, 1.0 / 60, true, false, false);
+            Assert.That(Math.Abs(view.AimX) + view.Rise, Is.LessThan(1e-6));
+        }
+
+        [Test] public void ChaseReleasesEvenOnTheFirstFrameLookingOutOfABend()
+        {
+            var view = Cruise(10, .4);
+            view.Update(10, .68, -.125, 1.0 / 60, true, false, false);
+            Assert.That(view.AimX, Is.EqualTo(.6).Within(1e-8));
+            view.Update(10, .68, -.25, 1.0 / 60, true, false, false);
+            Assert.That(view.AimX, Is.Zero);
+            view.Update(10, .68, 1.48, 1.0 / 60, true, false, false);
+            Assert.That(view.AimX, Is.Zero);
+        }
+
+        [Test] public void NarrowSideViewKeepsTheAimCloserToTheVanOnlyDuringManualLook()
+        {
+            var view = new DriveChase();
+            view.Update(0, 0, 1.48, .02, true, false, false, 4.0 / 3);
+            Assert.That(2.3 - view.Shorten, Is.EqualTo(2.001).Within(1e-8));
+            view.Update(0, 0, -1.48, .02, true, false, false, 16.0 / 9);
+            Assert.That(view.Shorten, Is.Zero);
+            view.Update(0, 0, 0, .02, true, false, false, 4.0 / 3);
+            Assert.That(view.Shorten, Is.Zero);
+            view.Update(0, 0, 1.48, .02, false, false, false, 4.0 / 3);
+            Assert.That(view.Shorten, Is.Zero);
+        }
+
+        [Test] public void ChaseLookHasNoSingleFrameSnapAndEasesAtEveryRefreshRate()
+        {
+            foreach (int hz in new[] { 30, 60, 120 })
+            {
+                double yaw = 0;
+                var view = Cruise(10, .4);
+                for (int i = 0; i < hz / 2; i++)
+                {
+                    double next = DriveChase.Look(yaw, -1.48, 1.0 / hz);
+                    Assert.That(yaw - next, Is.InRange(0, 4.0 / hz + 1e-10));
+                    yaw = next;
+                    view.Update(10, .68, yaw, 1.0 / hz, true, false, false);
+                    if (i == 0) Assert.That(view.AimX, Is.GreaterThan(.55));
+                }
+                double arrival = (1.48 - 4.0 / 14) / 4;
+                Assert.That(yaw, Is.EqualTo(-1.48 + 4.0 / 14 * Math.Exp(-14 * (.5 - arrival))).Within(1e-9));
+                Assert.That(view.AimX, Is.Zero);
+                Assert.That(DriveChase.Look(yaw, 1.48, 0), Is.EqualTo(yaw).Within(1e-10));
+            }
+        }
+
+        [Test] public void ChaseDampingMatchesAcrossFrameRatesAndLimitsHitches()
+        {
+            foreach (int hz in new[] { 30, 60, 120 })
+            {
+                var view = new DriveChase();
+                for (int i = 0; i < hz / 5; i++) view.Update(10, .5, 0, 1.0 / hz, true, false, false);
+                Assert.That(view.Rise, Is.EqualTo(.85 * (1 - Math.Exp(-.8))).Within(1e-10));
+                Assert.That(view.AimX, Is.EqualTo(.9 * (1 - Math.Exp(-1.8))).Within(1e-10));
+            }
+            var hitch = new DriveChase();
+            hitch.Update(50, 100, 0, 2, true, false, false);
+            Assert.That(hitch.AimX, Is.EqualTo(1.2 * (1 - Math.Exp(-.9))).Within(1e-10));
+            hitch.Update(double.NaN, double.PositiveInfinity, double.NaN, .1, true, false, false);
+            Assert.That(hitch.Rise, Is.InRange(0.0, .85));
+            Assert.That(hitch.AimX, Is.InRange(0.0, 1.2));
+        }
+
         [Test] public void BrakingLowersNoseThenComesToRest()
         {
             var ride = new DriveRide();

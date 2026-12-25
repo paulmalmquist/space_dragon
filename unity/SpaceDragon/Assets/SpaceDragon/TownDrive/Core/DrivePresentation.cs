@@ -23,4 +23,48 @@ namespace SpaceDragon.TownDrive
             return previous + ((DriveMath.Finite(desired) ? DriveMath.Clamp(desired, -1, 1) : 0) - previous) * (1 - Math.Exp(-elapsed * 14));
         }
     }
+
+    /// <summary>Extra framing for forward road travel only. All distances in metres.</summary>
+    public struct DriveChase
+    {
+        private double turnAim;
+        public double Rise { get; private set; }
+        public double AimX { get; private set; }
+
+        public double Shorten { get; private set; }
+
+        // Limit the orbit before the existing exponential ease takes over.
+        // Integrate the boundary crossing so a long frame cannot skip the ease.
+        public static double Look(double previous, double target, double dt)
+        {
+            const double rate = 4, ease = 14;
+            double seconds = DriveMath.Clean(dt, 0, .1);
+            double error = target - previous;
+            double linear = DriveMath.Clamp((Math.Abs(error) - rate / ease) / rate, 0, seconds);
+            double remaining = error - Math.Sign(error) * rate * linear;
+            return target - remaining * Math.Exp(-ease * (seconds - linear));
+        }
+
+        public void Update(double speed, double rollDegrees, double lookYaw, double dt, bool enabled, bool paused, bool snap, double aspect = 16.0 / 9)
+        {
+            if (!enabled) { this = default; return; }
+            if (paused) return;
+
+            // The sprung body leans away from a bend. Its signed roll tells us
+            // which way the van actually turned, even with steering assist.
+            double amount = DriveMath.Clean((speed - 2) / 6, 0, 1);
+            double rise = .85 * amount;
+            double aim = DriveMath.Clean(rollDegrees * 1.8, -1.2, 1.2) * amount;
+            double seconds = DriveMath.Clean(dt, 0, .1);
+            // Ease elevation more slowly than the turn. Never inherit a bend on reset.
+            Rise += (rise - Rise) * (snap ? 1 : 1 - Math.Exp(-4 * seconds));
+            turnAim = snap ? 0 : turnAim + (aim - turnAim) * (1 - Math.Exp(-9 * seconds));
+            // Look yaw is already eased by the input handler. Do not lag behind
+            // that orbit or the van drifts to the edge when looking out of a turn.
+            AimX = turnAim * DriveMath.Clean(1 - Math.Abs(lookYaw) / .25, 0, 1);
+            // Bring the aim point closer to the van during a side look at 4:3.
+            double narrow = DriveMath.Clean((1.5 - aspect) * 6, 0, 1);
+            Shorten = .299 * narrow * DriveMath.Clean(Math.Abs(lookYaw) / .65, 0, 1);
+        }
+    }
 }

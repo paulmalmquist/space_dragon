@@ -8,7 +8,8 @@ export const routes = {
   TownDrive: ['Town Drive','Front door · van · aisle 55','TownDrive/Generated/TownDrive.unity',[
     'Run all 17 views from the hall. Board, wake the dash, steer and brake. The wheel clears the sightline, mirrors move correctly and road noise changes inside.',
     'Take the court, gate and main road in chase and cabin views. Check the turn, lake, traffic, curb contact and parking at driving speed.',
-    'Cross to the garden center, find aisle 55 by sight, collect once and reboard. Return to Jog Road. Verify traffic resumes and the piece does not duplicate. No install here.'
+    'Cross to the garden center, find aisle 55 by sight, collect once and reboard. Return to Jog Road. Verify traffic resumes and the piece does not duplicate. No install here.',
+    'In chase view at 16:9 and 4:3, turn both ways and look out with Q and E. Keep the lane and van visible. Stop, check each side, then reset mid-turn while paused. Compare steady mode (M) and cabin view.'
   ]],
   LukePlayground: ['Luke’s Playground','Playset · swing · rooftop','Playground/Generated/LukePlayground.unity',[
     'Sprint past the desk, grab, swing and release. The landing stays visible and momentum carries through release.',
