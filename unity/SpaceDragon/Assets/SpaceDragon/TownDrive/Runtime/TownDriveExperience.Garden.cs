@@ -251,12 +251,13 @@ namespace SpaceDragon.TownDrive.Runtime
                 else
                 {
                     title = garden.Hint;
-                    hint = garden.Returning
-                        ? (garden.AtVan ? "Space or F to get in" : garden.Automatic ? "Space to stop   ·   W / S to take over" : "W to walk   ·   Space to follow the path")
+                    hint = garden.Automatic ? "Space / F to stop · W / S to walk"
+                        : garden.Returning
+                        ? (garden.AtVan ? "Space or F to get in" : "W to walk   ·   Space to follow the path")
                         : garden.Collected
                         ? (session.Find.Saved ? "Saved on this device" : "Saved for this session") + (garden.CanBeginReturn ? "   ·   Space to walk back" : "")
                         : garden.Close ? "Space or F to collect" : "W / S walk    A / D step aside    Drag to look    Space to follow";
-                    if (garden.PreviouslyFound && !garden.Collected && garden.Z < 0) hint = "Piece already found   ·   Replay the search with W";
+                    if (garden.PreviouslyFound && !garden.Collected && !garden.Automatic && garden.Z < 0) hint = "Piece already found   ·   Replay the search with W";
                     signal = (float)garden.Signal;
                     button = !garden.Collected || garden.CanBeginReturn || garden.Returning;
                     if (GUI.Button(new Rect(16, 18, 174, 32), "Skip to road  ·  Esc")) { LeaveStore(); return; }

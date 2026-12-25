@@ -106,8 +106,9 @@ namespace SpaceDragon.TownDrive.Runtime
                 else Garden.ToggleReturnAssist();
                 return true;
             }
-            if (!Garden.Use()) return false;
-            Find.Record();
+            // Use reports pickup only. Toggling follow also consumes the current input,
+            // so a held walking key cannot immediately cancel the new choice.
+            if (Garden.Use()) Find.Record();
             return true;
         }
         public int TickCount {get;private set;}

@@ -6,13 +6,17 @@ export const routes = {
     'Walk the house tour and both floors in both directions. Check furniture clearance, camera and the light change at the patio. Record the missing five-suit checkpoint separately.',
     'Hold W and S through resume. Release just S and check that the player stays still. Repeat with A and D when Space Blocks opens, then oppose a key with the stick. Only a fresh press after release should move or select.',
     'In Space Blocks, choose the circle and try the triangle outline. Only the circle should float back. Correct it immediately and check the hint clears. Repeat with keys, Less motion and Archive. Replay must leave the installation and note counts unchanged.',
-    'Open the pod while holding a direction. Release, miss once and aim at Diamond. Hold right through the answer. Check the return walk waits for a fresh press. Repeat with Less motion and a controller. At 320 × 180, read the retry hint and click each choice with measurements enabled.'
+    'Open the pod while holding a direction. Release, miss once and aim at Diamond. Hold right through the answer. Check the return walk waits for a fresh press. Repeat with Less motion and a controller. At 320 × 180, read the retry hint and click each choice with measurements enabled.',
+    'At 320 × 180 and 640 × 240, read the opening and return hints. Toggle F3 before and after installation. Open Walk and return. Check that the title never opens Walk, that Pause scrolls to the last setting, and that Help, Lift together and Put away are reachable in Space Blocks and Archive. Repeat at 1280 × 720.',
+    'Hold W while opening Walk. Use the stairs and switch views before releasing. The floor and marker must follow the buttons without drifting, including after switching windows. Turn both floors in Overview at 320 × 180, 390 × 844 and 1280 × 720. Keep the whole floor above the controls. At the porch, check the return from Pause and from installation.',
+    'Put Space Blocks away. Step back and ask for directions once. Walk back manually, reopen and put away again. Step away. One press should face the bin and the next should move together. Keep fitted blocks and hints across a reload. Check Archive replay separately.'
   ]],
   TownDrive: ['Town Drive','Front door · van · aisle 55','TownDrive/Generated/TownDrive.unity',[
     'Run all 17 views from the hall. Board, wake the dash, steer and brake. The wheel clears the sightline, mirrors move correctly and road noise changes inside.',
     'Take the court, gate and main road in chase and cabin views. Check the turn, lake, traffic, curb contact and parking at driving speed.',
     'Cross to the garden center, find aisle 55 by sight, collect once and reboard. Return to Jog Road. Verify traffic resumes and the piece does not duplicate. No install here.',
-    'In chase view at 16:9 and 4:3, turn both ways and look out with Q and E. Keep the lane and van visible. Stop, check each side, then reset mid-turn while paused. Compare steady mode (M) and cabin view. In square and 9:16 windows, check both sides for clipping and recenter while paused.'
+    'In chase view at 16:9 and 4:3, turn both ways and look out with Q and E. Keep the lane and van visible. Stop, check each side, then reset mid-turn while paused. Compare steady mode (M) and cabin view. In square and 9:16 windows, check both sides for clipping and recenter while paused.',
+    'Hold W and press Space to follow the path to aisle 55. Release and check the walk continues. Try F and the pointer too. A fresh W press takes over, and Stop holds still. Collect only at the shelf. Pause on the return, reboard and replay without a second find.'
   ]],
   LukePlayground: ['Luke’s Playground','Playset · swing · rooftop','Playground/Generated/LukePlayground.unity',[
     'Sprint past the desk, grab, swing and release. The landing stays visible and momentum carries through release.',

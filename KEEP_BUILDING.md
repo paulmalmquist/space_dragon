@@ -4,7 +4,15 @@
 
 **Next playable goal** · Get the journey from home, Luke’s Arena with Dad and Dogfight running on the Lenovo. One nudge is enough. The agent handles the setup, retries, recordings and technical checks.
 
-**December 25 · Pod scanner** · [FirstContact-6](docs/reports/2026-12-25-pod-controls/README.md) keeps held steering out of scan choices and the walk back. The next small-window defect is a house-walk button under the mission panel at 320 × 180. Verify the scanner in a player containing this change. The first integration run still starts at the desk.
+**December 25 · Garden follow** · [TownDrive-5](docs/reports/2026-12-25-garden-follow/README.md) covers walking to the shelf with W held when follow starts. Check release, manual takeover, pickup and replay with a player containing this fix. Start native work at the desk with both First Contact reloads.
+
+**December 25 · Return to the bin** · [FirstContact-9](docs/reports/2026-12-25-bin-return/README.md) clears old walking directions when the puzzle opens. The reload rehearsal now also steps away from the bin, asks for directions and returns on foot. Check the first and second presses in a player containing the fix. Start native work with the desk and both reloads on integration.
+
+**December 25 · House walk** · [FirstContact-8](docs/reports/2026-12-25-house-walk/README.md) keeps the floor and marker clear of the buttons and lets the view follow stair clicks while held movement stays blocked. Check both floors, focus return and the porch in a player containing this change. Start native work with both reloads on integration.
+
+**December 25 · Short windows** · [FirstContact-7](docs/reports/2026-12-25-short-window/README.md) keeps Walk clear of the mission and the puzzle actions on screen at 320 × 180 in layout tests. In a player containing this revision, check the hints, scrolling and clicks through Archive. The first integration run still starts at the desk and includes both reloads.
+
+**December 25 · Pod scanner** · [FirstContact-6](docs/reports/2026-12-25-pod-controls/README.md) keeps held steering out of scan choices and the walk back. A clean checkout passed 71 managed tests and 51 Phase 0 tests. Verify the scanner in a player containing this change. The first integration run still starts at the desk.
 
 **December 25 · Orbit controls** · [LaunchLab-3 and OrbitLab-3](docs/reports/2026-12-25-orbit-controls/README.md) cover a smaller flight panel and a steering fix after a cut or pause. In a player containing this change, check visibility and partial releases during the shared launch and replay. The first integration run still starts at the desk.
 
