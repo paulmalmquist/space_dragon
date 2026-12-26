@@ -171,6 +171,8 @@ namespace SpaceDragon.TownDrive.Editor
             var runtime = new GameObject("TownDriveRuntime").AddComponent<TownDriveExperience>();
             runtime.Configure(routeAsset, player.transform, camera, traffic, people.ToArray(), walks.ToArray(), obstacles.ToArray());
             runtime.ConfigurePipeline(pipeline);
+            if (SpaceDragon.NightShift.Editor.NightShiftBuilder.Attach(runtime.gameObject, "traffic."))
+                runtime.ConfigureParkedModels(parkedRoot.transform, manifest.parkedVehicles.Select(p => p.kind).ToArray());
 
             EditorSceneManager.SaveScene(scene, ScenePath);
             BakeStreet(camera, world, data.route.samples);

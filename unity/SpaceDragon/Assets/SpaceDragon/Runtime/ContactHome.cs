@@ -11,6 +11,8 @@ namespace SpaceDragon.FirstContact
     internal sealed partial class ContactHome : MonoBehaviour
     {
         private Camera viewer;
+        private NightShiftModels night;
+        private readonly List<NightShiftSlots.Swap> furniture = new List<NightShiftSlots.Swap>();
         private Material palette;
         private readonly List<Object> owned = new List<Object>();
         private Renderer display;
@@ -40,6 +42,7 @@ namespace SpaceDragon.FirstContact
             var home = new GameObject("Home.Detail").AddComponent<ContactHome>();
             home.transform.SetParent(owner, true);
             home.viewer = camera;
+            owner.TryGetComponent(out home.night);
             home.oldSky = camera.backgroundColor;
             if (camera.clearFlags == CameraClearFlags.SolidColor)
                 camera.backgroundColor = new Color(.066f, .121f, .212f);
@@ -354,6 +357,21 @@ namespace SpaceDragon.FirstContact
             }
         }
 
+        // Keep the original mixed draw batches when no replacement is available.
+        // Only dedicated children can be hidden. The live LCD, rug, lights, window,
+        // navigation and interactable colliders stay in the original hierarchy.
+        private Batch Split(string slot, Batch shared) =>
+            night != null && night.Has(slot) ? new Batch() : shared;
+
+        private GameObject Dress(string slot, GameObject piece, Vector3 position, float yaw)
+        {
+            if (night == null) return piece;
+            var swap = night.Apply(slot, piece.transform.parent, position, yaw, new[] { piece.GetComponent<MeshRenderer>() });
+            if (swap == null) return piece;
+            furniture.Add(swap);
+            return swap.Model.transform.parent.gameObject;
+        }
+
         private void Build(Transform environment, Material source, Renderer monitor)
         {
             var colors = new[] { "adaea6","f3ebd7","75462c","262932","d69a59","375469","be6f49","274938",
@@ -382,55 +400,61 @@ namespace SpaceDragon.FirstContact
             AddContactShading();
 
             var room = new Batch();
+            var desk = Split("home.desk", room);
+            var sofa = Split("home.sofa", room);
             // The original upright has a collider, so keep it legible from the floor.
             room.Round(Paint.Steel, new Vector3(-3.6f, .111f, -1.1f), .139f, .123f, .046f);
             room.Round(Paint.Gold, new Vector3(-3.6f, .179f, -1.1f), .055f, .034f, .104f);
-            room.Box(Paint.Walnut, -4, Top - .037f, 1, 2.6f, .074f, 1.10f);
-            room.Box(Paint.Onyx, -4, MonitorY, 1.28f, 1.245f, .72f, .065f);
-            room.Box(Paint.Steel, -4, Top + .081f, 1.30f, .089f, .161f, .085f);
-            room.Box(Paint.Steel, -4, Top + .012f, 1.28f, .39f, .024f, .225f);
-            room.Box(Paint.Onyx, -4, Top + .015f, .70f, 1, .03f, .35f);
+            desk.Box(Paint.Walnut, -4, Top - .037f, 1, 2.6f, .074f, 1.10f);
+            desk.Box(Paint.Onyx, -4, MonitorY, 1.28f, 1.245f, .72f, .065f);
+            desk.Box(Paint.Steel, -4, Top + .081f, 1.30f, .089f, .161f, .085f);
+            desk.Box(Paint.Steel, -4, Top + .012f, 1.28f, .39f, .024f, .225f);
+            desk.Box(Paint.Onyx, -4, Top + .015f, .70f, 1, .03f, .35f);
             room.Box(Paint.Blue, -4, .084f, -.39f, 3.53f, .007f, 1.59f);
             foreach (int sign in new[] { -1, 1 })
             {
                 room.Box(Paint.Gold, -4, .089f, -.39f + sign * .71f, 3.375f, .007f, .018f);
                 room.Box(Paint.Gold, -4 + sign * 1.68f, .089f, -.39f, .018f, .007f, 1.42f);
                 float x = -4 + sign;
-                room.Box(Paint.Blue, x, .48f, 1, .55f, .80f, 1.013f);
+                desk.Box(Paint.Blue, x, .48f, 1, .55f, .80f, 1.013f);
                 for (int i = 0; i < 4; i++)
                 {
-                    room.Box(Paint.Steel, x, .19f + i * .191f, .48f, .49f, .012f, .03f);
-                    room.Box(Paint.Gold, x, .278f + i * .191f, .478f, .18f, .017f, .048f);
+                    desk.Box(Paint.Steel, x, .19f + i * .191f, .48f, .49f, .012f, .03f);
+                    desk.Box(Paint.Gold, x, .278f + i * .191f, .478f, .18f, .017f, .048f);
                 }
             }
             for (int i = 0; i < 6; i++)
                 room.Box(i % 2 == 0 ? Paint.Gold : Paint.Terracotta, -5.31f + i * .525f, .089f, -.39f, .28f, .006f, .28f, 0, 45);
             for (int i = 0; i < 13; i++) for (int j = 0; j < 4; j++)
-                room.Box(Paint.Linen, -4.42f + i * .07f, Top + .036f, .596f + j * .07f, .06f, .012f, .056f);
-            room.Round(Paint.Bark, new Vector3(-4.914f, Top + .003f, .785f), .089f, .089f, .006f);
-            room.Round(Paint.Terracotta, new Vector3(-4.92f, Top + .087f, .775f), .059f, .071f, .164f);
-            room.Round(Paint.Steel, new Vector3(-4.92f, Top + .17f, .775f), .064f, .064f, .003f);
-            room.Box(Paint.Terracotta, -5.031f, Top + .09f, .775f, .019f, .109f, .031f);
-            room.Box(Paint.Terracotta, -5.008f, Top + .137f, .775f, .057f, .019f, .031f);
-            room.Box(Paint.Terracotta, -5.008f, Top + .038f, .775f, .057f, .019f, .031f);
-            room.Round(Paint.Terracotta, new Vector3(-3.03f, Top + .007f, 1.025f), .127f, .134f, .014f);
-            room.Round(Paint.Linen, new Vector3(-3.03f, Top + .122f, 1.025f), .095f, .127f, .219f);
-            room.Round(Paint.Bark, new Vector3(-3.03f, Top + .233f, 1.025f), .116f, .116f, .004f);
-            room.Rosette(new Vector3(-3.03f, Top + .235f, 1.025f), .44f, 16);
+                desk.Box(Paint.Linen, -4.42f + i * .07f, Top + .036f, .596f + j * .07f, .06f, .012f, .056f);
+            desk.Round(Paint.Bark, new Vector3(-4.914f, Top + .003f, .785f), .089f, .089f, .006f);
+            desk.Round(Paint.Terracotta, new Vector3(-4.92f, Top + .087f, .775f), .059f, .071f, .164f);
+            desk.Round(Paint.Steel, new Vector3(-4.92f, Top + .17f, .775f), .064f, .064f, .003f);
+            desk.Box(Paint.Terracotta, -5.031f, Top + .09f, .775f, .019f, .109f, .031f);
+            desk.Box(Paint.Terracotta, -5.008f, Top + .137f, .775f, .057f, .019f, .031f);
+            desk.Box(Paint.Terracotta, -5.008f, Top + .038f, .775f, .057f, .019f, .031f);
+            desk.Round(Paint.Terracotta, new Vector3(-3.03f, Top + .007f, 1.025f), .127f, .134f, .014f);
+            desk.Round(Paint.Linen, new Vector3(-3.03f, Top + .122f, 1.025f), .095f, .127f, .219f);
+            desk.Round(Paint.Bark, new Vector3(-3.03f, Top + .233f, 1.025f), .116f, .116f, .004f);
+            desk.Rosette(new Vector3(-3.03f, Top + .235f, 1.025f), .44f, 16);
             // Charcoal sectional with the plum and orange throws from the stair view.
-            room.Box(Paint.Cocoa, -4.60f, .182f, -1.83f, 2.64f, .19f, .96f);
-            room.Cushion(Paint.Granite, new Vector3(-4.6f, .412f, -1.82f), new Vector3(1.40f, .19f, .55f));
+            sofa.Box(Paint.Cocoa, -4.60f, .182f, -1.83f, 2.64f, .19f, .96f);
+            sofa.Cushion(Paint.Granite, new Vector3(-4.6f, .412f, -1.82f), new Vector3(1.40f, .19f, .55f));
             for (int i = 0; i < 3; i++)
             {
                 float x = -5.412f + .812f * i;
-                room.Cushion(Paint.Mist, new Vector3(x, .647f, -1.696f), new Vector3(.406f, .101f, .458f));
-                room.Cushion(Paint.Mist, new Vector3(x, .931f, -2.185f), new Vector3(.41f, .326f, .165f));
+                sofa.Cushion(Paint.Mist, new Vector3(x, .647f, -1.696f), new Vector3(.406f, .101f, .458f));
+                sofa.Cushion(Paint.Mist, new Vector3(x, .931f, -2.185f), new Vector3(.41f, .326f, .165f));
             }
             foreach (int sign in Sides)
-                room.Cushion(Paint.Granite, new Vector3(-4.6f + sign * 1.298f, .741f, -1.81f), new Vector3(.123f, .253f, .535f));
-            room.Cushion(Paint.Plum, new Vector3(-3.928f, .895f, -1.89f), new Vector3(.226f, .182f, .137f), -12);
-            room.Cushion(Paint.Orange, new Vector3(-4.198f, .841f, -1.675f), new Vector3(.189f, .116f, .172f), 8);
+                sofa.Cushion(Paint.Granite, new Vector3(-4.6f + sign * 1.298f, .741f, -1.81f), new Vector3(.123f, .253f, .535f));
+            sofa.Cushion(Paint.Plum, new Vector3(-3.928f, .895f, -1.89f), new Vector3(.226f, .182f, .137f), -12);
+            sofa.Cushion(Paint.Orange, new Vector3(-4.198f, .841f, -1.675f), new Vector3(.189f, .116f, .172f), 8);
             room.Finish(this, "Workstation and lounge");
+            if (desk != room)
+                Dress("home.desk", desk.Finish(this, "home.desk.v0"), new Vector3(-4, .08f, 1), 180);
+            if (sofa != room)
+                Dress("home.sofa", sofa.Finish(this, "home.sofa.v0"), new Vector3(-4.6f, .087f, -1.804f), 0);
 
             var overhead = new Batch();
             overhead.Box(Paint.Plaster, -4, 2.642f, 0, 7.1f, .11f, 6.13f);
@@ -444,21 +468,30 @@ namespace SpaceDragon.FirstContact
             north.Box(Paint.Ink, -4, 1.54f, 2.764f, 2.13f, 1.664f, .047f);
             for (int i = 0; i < 8; i++) north.Box(Paint.Ivory, -4, .831f + i * .209f, 2.715f, 2.1f, .159f, .029f);
             var bindings = new[] { Paint.Gold, Paint.Terracotta, Paint.Turquoise, Paint.Rose, Paint.Linen };
+            bool separateShelves = night != null && night.Has("home.shelves");
+            if (separateShelves) shelves = north.Finish(this, "Built-in shelves");
             foreach (var x in new[] { -6.05f, -1.95f })
             {
-                north.Box(Paint.Steel, x, 1.30f, 2.861f, 1.38f, 2.31f, .06f);
-                north.Box(Paint.Linen, x, .48f, 2.745f, 1.39f, .80f, .23f);
+                var shelf = separateShelves ? new Batch() : north;
+                shelf.Box(Paint.Steel, x, 1.30f, 2.861f, 1.38f, 2.31f, .06f);
+                shelf.Box(Paint.Linen, x, .48f, 2.745f, 1.39f, .80f, .23f);
                 foreach (var shift in new[] { -.68f, .68f })
-                    north.Box(Paint.Linen, x + shift, 1.27f, 2.757f, .064f, 2.356f, .221f);
-                for (int i = 0; i < 4; i++) north.Box(Paint.Linen, x, .89f + i * .51f, 2.735f, 1.324f, .052f, .245f);
+                    shelf.Box(Paint.Linen, x + shift, 1.27f, 2.757f, .064f, 2.356f, .221f);
+                for (int i = 0; i < 4; i++) shelf.Box(Paint.Linen, x, .89f + i * .51f, 2.735f, 1.324f, .052f, .245f);
                 for (int i = 0; i < 3; i++) for (int b = 0; b < 7; b++)
                 {
                     float h = .2f + ((i * 7 + b * 3) % 9) * .024f;
-                    north.Box(bindings[(i + b) % bindings.Length], x + (i == 1 ? .09f : -.56f) + b * .077f,
+                    shelf.Box(bindings[(i + b) % bindings.Length], x + (i == 1 ? .09f : -.56f) + b * .077f,
                         .917f + i * .51f + h * .5f, 2.711f, .071f, h, .17f);
                 }
+                if (separateShelves)
+                {
+                    var piece = shelf.Finish(this, "home.shelves.v0");
+                    piece.transform.SetParent(shelves.transform, false);
+                    Dress("home.shelves", piece, new Vector3(x, .08f, 2.75175f), 180);
+                }
             }
-            shelves = north.Finish(this, "Built-in shelves");
+            if (!separateShelves) shelves = north.Finish(this, "Built-in shelves");
             var south = new Batch();
             south.Box(Paint.Plaster, -4, 1.62f, -3, 7, 1.94f, .2f);
             BuildStair(south);
@@ -479,6 +512,7 @@ namespace SpaceDragon.FirstContact
                 west.Round(bindings[i], new Vector3(-7.202f, .259f, -.214f + i * .213f), .058f, .083f, .176f);
             side = west.Finish(this, "TV and console");
             side.transform.localPosition = new Vector3(0, 0, -.35f);
+            side = Dress("home.tv", side, new Vector3(-7.2315f, .08f, -.35f), 90);
             var east = new Batch();
             var cover = new Batch();
             foreach (int sign in new[] { -1, 1 })
