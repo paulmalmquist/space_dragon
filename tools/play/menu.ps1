@@ -26,6 +26,8 @@ function Find-Player($game) {
   $receiptName = if ($game.receipt) { $game.receipt } else { 'build-receipt.json' }
   foreach ($folder in $folders) {
     $exe = Join-Path $folder $game.exe
+    # Keep the last playable copy available during side-by-side quality trials.
+    if (Test-Path -LiteralPath (Join-Path (Split-Path -Parent $exe) '.quality-trial') -PathType Leaf) { continue }
     $receipt = Join-Path (Split-Path -Parent $exe) $receiptName
     if (!(Test-Path -LiteralPath $exe -PathType Leaf) -or !(Test-Path -LiteralPath $receipt -PathType Leaf)) { continue }
     # Unity writes the receipt last. An unfinished or failed build is skipped.
