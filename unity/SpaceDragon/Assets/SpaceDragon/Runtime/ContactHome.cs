@@ -24,12 +24,12 @@ namespace SpaceDragon.FirstContact
         private GameObject shelves, stairs, side, patioDoor, awning, ceiling;
         private Color oldSky;
 
-        public static ContactHome Install(Transform owner, Camera camera)
+        public static ContactHome Install(Transform owner, Camera camera, Transform environment = null, GameObject[] lamps = null)
         {
             if (owner == null || camera == null || owner.Find("Home.Detail") != null) return null;
-            Transform environment = null;
-            foreach (var root in owner.gameObject.scene.GetRootGameObjects())
-                if (root.name == "FirstContact.Environment") { environment = root.transform; break; }
+            if (environment == null)
+                foreach (var root in owner.gameObject.scene.GetRootGameObjects())
+                    if (root.name == "FirstContact.Environment") { environment = root.transform; break; }
             if (environment == null) return null;
             var keyboard = environment.Find("computer.keyboard");
             var screen = environment.Find("computer.signal-screen");
@@ -43,7 +43,7 @@ namespace SpaceDragon.FirstContact
             home.oldSky = camera.backgroundColor;
             if (camera.clearFlags == CameraClearFlags.SolidColor)
                 camera.backgroundColor = new Color(.066f, .121f, .212f);
-            home.PrepareSurfaces(environment);
+            home.PrepareSurfaces(environment, lamps);
             home.Build(environment, keyboard.GetComponent<Renderer>().sharedMaterial, screen.GetComponent<Renderer>());
             home.LateUpdate();
             return home;
@@ -345,7 +345,8 @@ namespace SpaceDragon.FirstContact
                 mesh.RecalculateBounds();
                 mesh.RecalculateNormals();
                 if (plaster.Count + oak.Count > 0) mesh.RecalculateTangents();
-                mesh.UploadMeshData(true);
+                // The editor's temporary APV scene still needs the CPU-side mesh.
+                mesh.UploadMeshData(Application.isPlaying);
                 var piece = new GameObject(name);
                 piece.transform.SetParent(owner.transform, false);
                 piece.AddComponent<MeshFilter>().sharedMesh = mesh;
@@ -366,7 +367,7 @@ namespace SpaceDragon.FirstContact
                 ColorUtility.TryParseHtmlString("#" + colors[i], out var color);
                 strip.SetPixel(i, 0, color);
             }
-            strip.Apply(false, true);
+            strip.Apply(false, Application.isPlaying);
             palette = new Material(source) { name = "Home painted details" };
             owned.Add(palette);
             palette.SetTexture("_BaseMap", strip); palette.SetColor("_BaseColor", Color.white);
@@ -587,7 +588,7 @@ namespace SpaceDragon.FirstContact
             return surface;
         }
 
-        private void PrepareSurfaces(Transform environment)
+        private void PrepareSurfaces(Transform environment, GameObject[] lamps)
         {
             oldClearFlags = viewer.clearFlags;
             var sky = RenderSettings.skybox;
@@ -625,7 +626,7 @@ namespace SpaceDragon.FirstContact
                 originals.Add((face, face.sharedMaterial));
                 face.sharedMaterial = replacement;
             }
-            foreach (var root in gameObject.scene.GetRootGameObjects())
+            foreach (var root in lamps ?? gameObject.scene.GetRootGameObjects())
             {
                 var lamp = root.GetComponent<Light>();
                 if (lamp == null || (root.name != "home.light" && root.name != "arrival.light")) continue;
@@ -935,7 +936,7 @@ namespace SpaceDragon.FirstContact
             panel.triangles = new[] { 0, 1, 2, 0, 2, 3 };
             panel.RecalculateNormals();
             panel.RecalculateTangents();
-            panel.UploadMeshData(true);
+            panel.UploadMeshData(Application.isPlaying);
             var obj = new GameObject("Workstation signal");
             obj.transform.SetParent(transform, false);
             obj.transform.localPosition = new Vector3(-4, MonitorY, 1.244f);
@@ -1009,7 +1010,7 @@ namespace SpaceDragon.FirstContact
                     if (Mathf.Abs(v - wave) < 2) color = new Color32(136, 241, 255, 255);
                     pixels[y * 384 + x] = color;
                 }
-            texture.SetPixels32(pixels); texture.Apply(true, true);
+            texture.SetPixels32(pixels); texture.Apply(true, Application.isPlaying);
             var signal = new Material(previousDisplay) { name = "Home signal" };
             owned.Add(signal);
             signal.SetTexture("_BaseMap", texture);

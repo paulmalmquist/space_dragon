@@ -3,9 +3,11 @@ using NUnit.Framework;
 using SpaceDragon.Look;
 using SpaceDragon.Look.Editor;
 using UnityEditor;
+using UnityEditor.SceneManagement;
 using UnityEngine;
 using UnityEngine.Rendering;
 using UnityEngine.Rendering.Universal;
+using UnityEngine.SceneManagement;
 
 namespace SpaceDragon.FirstContact.Tests
 {
@@ -23,6 +25,97 @@ namespace SpaceDragon.FirstContact.Tests
             Assert.That(look.Enabled, Is.EqualTo(enabled));
             Assert.That(look.Lite, Is.EqualTo(lite));
             Assert.That(look.Asset("House"), Is.EqualTo(enabled ? "House-" + setting + ".asset" : "House.asset"));
+        }
+
+        [TestCase(true)]
+        [TestCase(false)]
+        public void AbsentTierLeavesTheRendererPipelineAndGradeUntouched(bool house)
+        {
+            var renderer = ScriptableObject.CreateInstance<UniversalRendererData>();
+            var pipeline = UniversalRenderPipelineAsset.Create(renderer);
+            var profile = ScriptableObject.CreateInstance<VolumeProfile>();
+            var light = new GameObject("Test key").AddComponent<Light>();
+            try
+            {
+                pipeline.shadowDistance = house ? 35 : 120;
+                pipeline.mainLightShadowmapResolution = house ? 1024 : 2048;
+                var look = new PhotorealLook(null, house);
+                var beforeRenderer = EditorJsonUtility.ToJson(renderer);
+                var beforePipeline = EditorJsonUtility.ToJson(pipeline);
+                var beforeProfile = EditorJsonUtility.ToJson(profile);
+                Assert.That(look.Pipeline(pipeline, renderer, null), Is.SameAs(pipeline));
+                look.Grade(profile, light);
+                Assert.That(EditorJsonUtility.ToJson(renderer), Is.EqualTo(beforeRenderer));
+                Assert.That(EditorJsonUtility.ToJson(pipeline), Is.EqualTo(beforePipeline));
+                Assert.That(EditorJsonUtility.ToJson(profile), Is.EqualTo(beforeProfile));
+                Assert.That(light.GetComponent<LensFlareComponentSRP>(), Is.Null);
+            }
+            finally
+            {
+                Object.DestroyImmediate(light.gameObject);
+                Object.DestroyImmediate(profile);
+                Object.DestroyImmediate(pipeline);
+                Object.DestroyImmediate(renderer);
+            }
+        }
+
+        [Test]
+        public void HouseBakeUsesTheFurnishedCopyAndRestoresOnInterruption()
+        {
+            var previous = SceneManager.GetActiveScene();
+            var fixture = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Additive);
+            Material original = null;
+            try
+            {
+                Assert.That(SceneManager.SetActiveScene(fixture), Is.True);
+                var world = new GameObject("FirstContact.Environment");
+                var owner = new GameObject("Fixture owner");
+                original = new Material(Shader.Find("Universal Render Pipeline/Lit"));
+                foreach (var name in new[] { "home.floor", "home.back-wall", "home.side-wall", "home.practical-lamp",
+                    "computer.keyboard", "computer.signal-screen", "computer.desk", "desk.leg.1", "home.sofa", "yard.patio" })
+                {
+                    var part = GameObject.CreatePrimitive(PrimitiveType.Cube);
+                    part.name = name;
+                    part.transform.SetParent(world.transform, false);
+                    part.GetComponent<Renderer>().sharedMaterial = original;
+                }
+                var key = new GameObject("home.light").AddComponent<Light>();
+                key.intensity = 22;
+                new GameObject("arrival.light").AddComponent<Light>();
+                var clone = Object.Instantiate(world);
+                Assert.Throws<System.OperationCanceledException>(() =>
+                {
+                    using var stage = ContactHouseBake.Dress(owner.transform, clone);
+                    foreach (var name in new[] { "home.side-wall", "computer.desk", "desk.leg.1", "home.sofa" })
+                    {
+                        Assert.That(world.transform.Find(name).GetComponent<Renderer>().enabled, Is.True);
+                        Assert.That(clone.transform.Find(name).GetComponent<Renderer>().enabled, Is.False);
+                    }
+                    Assert.That(clone.transform.Find("Home.Detail/Workstation and lounge").gameObject.activeInHierarchy, Is.True);
+                    Assert.That(clone.transform.Find("Home.Detail/Room ceiling").gameObject.activeInHierarchy, Is.True);
+                    Assert.That(clone.transform.Find("home.floor").GetComponent<Renderer>().sharedMaterial.name, Is.EqualTo("Warm stoneware"));
+                    Assert.That(world.transform.Find("home.floor").GetComponent<Renderer>().sharedMaterial, Is.SameAs(original));
+                    var lamp = clone.transform.Find("home.light").GetComponent<Light>();
+                    Assert.That(lamp.intensity, Is.EqualTo(4.8f));
+                    Assert.That(lamp.transform.position, Is.EqualTo(new Vector3(-3.6f, 2.29f, -1.1f)));
+                    var bulbs = clone.GetComponentsInChildren<Light>();
+                    Assert.That(bulbs.Length, Is.EqualTo(7));
+                    foreach (var bulb in bulbs) Assert.That(bulb.lightmapBakeType, Is.EqualTo(LightmapBakeType.Mixed));
+                    throw new System.OperationCanceledException();
+                });
+                Assert.That(key.intensity, Is.EqualTo(22));
+                Assert.That(key.transform.position, Is.EqualTo(Vector3.zero));
+                Assert.That(owner.transform.childCount, Is.Zero);
+                Assert.That(clone.GetComponentsInChildren<Light>(), Is.Empty);
+                Assert.That(clone.transform.childCount, Is.EqualTo(world.transform.childCount));
+                Assert.That(fixture.rootCount, Is.EqualTo(5));
+            }
+            finally
+            {
+                SceneManager.SetActiveScene(previous);
+                EditorSceneManager.CloseScene(fixture, true);
+                if (original != null) Object.DestroyImmediate(original);
+            }
         }
 
         [TestCase(true, "full", 35)]

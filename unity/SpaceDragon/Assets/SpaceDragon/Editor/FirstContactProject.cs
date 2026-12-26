@@ -153,7 +153,7 @@ namespace SpaceDragon.Editor
             if (Look.Enabled)
                 AdaptiveProbeBake.Generate(scene, camera, environment.gameObject,
                     new[] { new Bounds(new Vector3(-6, 2, 2), new Vector3(36, 6, 17)) },
-                    ContactHouseBake.AddShell);
+                    clone => ContactHouseBake.Dress(experience.transform, clone));
             EditorBuildSettings.scenes = new[] { new EditorBuildSettingsScene(ScenePath, true) };
             AssetDatabase.SaveAssets();
             WriteSetupReceipt(pod, clip, emissionCorrections, pose != null);
