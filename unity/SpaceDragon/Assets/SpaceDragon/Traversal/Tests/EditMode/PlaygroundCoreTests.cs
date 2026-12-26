@@ -89,6 +89,20 @@ namespace SpaceDragon.Traversal.Tests
         }
 
         [Test]
+        public void ContactStridePausesWhileBlendingOutAndMatchesTheMovingLoops()
+        {
+            var weights = new double[] { .4, .3, .3, 0 };
+            double metres = (.799 * 1.2 + 2.275 * .7333) / 2;
+            Assert.AreEqual(0, PersonMotion.ContactCyclesPerSecond(weights, 0));
+            Assert.AreEqual(.1 / metres, PersonMotion.ContactCyclesPerSecond(weights, .1), 1e-10);
+            Assert.AreEqual(1, PersonMotion.ContactCyclesPerSecond(weights, metres), 1e-10);
+            PersonMotion.LocomotionWeights(2.275, weights);
+            Assert.AreEqual(1 / .7333, PersonMotion.ContactCyclesPerSecond(weights, 2.275), 1e-10);
+            PersonMotion.LocomotionWeights(0, weights);
+            Assert.AreEqual(0, PersonMotion.ContactCyclesPerSecond(weights, .1));
+        }
+
+        [Test]
         public void MotionRulesReproduceTheReferenceSamples()
         {
             var weights = new double[PersonMotion.ClipCount];

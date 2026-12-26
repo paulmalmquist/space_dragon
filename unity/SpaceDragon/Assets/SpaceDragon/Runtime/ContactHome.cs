@@ -8,6 +8,7 @@ namespace SpaceDragon.FirstContact
     /// The original room, fence, furniture and trigger colliders
     /// remain in place except for the west wall, now the way into the kitchen.
     /// </summary>
+    [DefaultExecutionOrder(100)] // Evaluate removable walls after the late shoulder/plan eye.
     internal sealed partial class ContactHome : MonoBehaviour
     {
         private Camera viewer;
@@ -1063,10 +1064,9 @@ namespace SpaceDragon.FirstContact
             instrument.SetTexture("_EmissionMap", layer);
         }
 
-        public void SetMapActive(bool active)
+        public void PrepareMap()
         {
-            if (showingMap == active) return;
-            if (active && mapTexture == null)
+            if (mapTexture == null)
             {
                 mapTexture = new Texture2D(384, 216, TextureFormat.RGBA32, true) { name = "Town map" };
                 owned.Add(mapTexture);
@@ -1100,6 +1100,12 @@ namespace SpaceDragon.FirstContact
                     }
                 mapTexture.SetPixels32(pixels); mapTexture.Apply(true, true);
             }
+        }
+
+        public void SetMapActive(bool active)
+        {
+            if (showingMap == active) return;
+            if (active) PrepareMap();
             showingMap = active;
             showingLaunch = false;
             Texture2D layer = active ? mapTexture : signalTexture;

@@ -19,7 +19,7 @@ namespace SpaceDragon.Playground
         [SerializeField] private Quaternion closedLid;
 
         private Vector3 last;
-        private bool started, wasOpen;
+        private bool started, wasOpen, contactMotion;
         private float greeting;
 
         public void Configure(PersonAvatar person, Transform follow, float originAboveFeet)
@@ -33,7 +33,13 @@ namespace SpaceDragon.Playground
             closedLid = lid == null ? Quaternion.identity : lid.localRotation;
         }
 
-        private void OnEnable() { started = false; }
+        private void OnEnable()
+        {
+            contactMotion = proxy != null && System.Environment.GetEnvironmentVariable("SD_HOUSE_MOTION") == "1";
+            // A pause disables the follower. Preserve the planted shoe and
+            // blend state on resume, with the normal snap for large restores.
+            if (!contactMotion) started = false;
+        }
 
         private void LateUpdate()
         {
@@ -50,7 +56,7 @@ namespace SpaceDragon.Playground
 
             // First Contact caps simulation delta at 50 ms. Use the same
             // interval for strides on slow frames, and snap on a restore.
-            float seconds = Mathf.Min(Time.deltaTime, 0.05f);
+            float seconds = Mathf.Min(contactMotion ? Time.unscaledDeltaTime : Time.deltaTime, 0.05f);
             Vector3 feet = target.position - Vector3.up * feetOffset;
             bool snap = !started || (feet - last).sqrMagnitude > 1;
             Vector3 velocity = !snap && seconds > 1e-5f ? (feet - last) / seconds : Vector3.zero;
@@ -59,6 +65,7 @@ namespace SpaceDragon.Playground
             {
                 position = feet, yaw = target.eulerAngles.y * Mathf.Deg2Rad, mode = HeroMode.Ground,
                 velocity = new Vector3(velocity.x, 0, velocity.z),
+                contactMotion = contactMotion,
             };
 
             // Observe the actual hinge, including the imported open clip.

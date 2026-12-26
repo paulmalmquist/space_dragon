@@ -203,7 +203,21 @@ namespace SpaceDragon.FirstContact
                 sound = new ContactSound(gameObject);
                 projection = new ContactProjection(podRoot, gameplayCamera);
             }
-            movement = new FirstContactPlayer(player, gameplayCamera, podRoot, playerPose);
+            bool smoothMotion = !nativeBenchmarkRun && Environment.GetEnvironmentVariable("SD_HOUSE_MOTION") == "1";
+            movement = new FirstContactPlayer(player, gameplayCamera, podRoot, playerPose, smoothMotion);
+            if (smoothMotion && home != null)
+            {
+                // Rasterizing the map and icons and building both floor meshes
+                // on the action frame stalls the trip. Cache the same presentation
+                // objects during scene loading, without opening any interaction.
+                home.PrepareMap();
+                blockPanel = new ContactBlockPanel();
+                if (planData != null)
+                {
+                    home.OpenPlan(planData);
+                    home.ClosePlan();
+                }
+            }
             if (storyStore != null) SetStoryOptions(storySound, reducedMotion);
             if (checkpoint.hasPosition)
             {
@@ -435,6 +449,17 @@ namespace SpaceDragon.FirstContact
                     $"{stats.cameraPixelWidth} × {stats.cameraPixelHeight} · draws {(stats.drawCallsAvailable ? stats.previousCompletedFrameDrawCalls.ToString() : "unavailable")}";
                 nextMetricUpdate = Time.unscaledTime + 0.5f;
             }
+        }
+
+        private void LateUpdate()
+        {
+            if (!initialized || benchmarkMode || tour.Active) return;
+            if (walk != null)
+            {
+                if (movement.SmoothFollow && !walkUnfocused && !walkSuspended)
+                    home.FramePlan(walk, walkYaw, walkPitch, walkHeading, walkWide, Mathf.Min(.05f, Time.unscaledDeltaTime));
+            }
+            else if (!progress.Paused) movement.LateUpdate();
         }
 
         private void PrepareReveal()
