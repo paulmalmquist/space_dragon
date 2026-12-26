@@ -231,7 +231,7 @@ namespace SpaceDragon.FirstContact
             Listen();
             Watchful();
             if (paused) return;
-            Advance(Mathf.Min(Time.deltaTime, 1 / 15f), true);
+            Move(Mathf.Min(Time.deltaTime, 1 / 15f), true);
         }
 
         // ---- hands on the controls ---------------------------------------------
