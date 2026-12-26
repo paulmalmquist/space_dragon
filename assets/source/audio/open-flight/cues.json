@@ -1,0 +1,164 @@
+{
+ "made_with": "ffmpeg version 6.1.1-3ubuntu5 Copyright (c) 2000-2023 the FFmpeg developers",
+ "rate": 48000,
+ "loop_rms_db": -19.0,
+ "peak_limit": 0.5,
+ "cues": [
+  {
+   "id": "air-slow-loop",
+   "file": "air-slow-loop.wav",
+   "sha256": "d9c67255c89e0b66d87328e36ea3459c534b43a36dc65a1f5c6658fe2365fb55",
+   "bytes": 960044,
+   "loop": true,
+   "why": "Real storm wind with the steadiest 10 seconds of the recording; a low, soft rush for cruising speed.",
+   "original": {
+    "file": "storm-arwen.flac",
+    "page": "https://opengameart.org/content/storm-arwen-2022",
+    "url": "https://opengameart.org/sites/default/files/storm_arwen_2022.flac",
+    "author": "Tsorthan Grove",
+    "license": "CC BY 4.0",
+    "source": "OpenGameArt",
+    "sha256": "ca24175b6ee7e180d64f393988d07c7d48e89714072cd1ffde6af768bbbab1df"
+   },
+   "cut": {
+    "start": 101.75,
+    "seconds": 10.0,
+    "filters": "highpass=f=45:p=2,lowpass=f=9000,equalizer=f=1800:t=q:w=1:g=2,acompressor=threshold=-30dB:ratio=2:attack=80:release=600:makeup=1",
+    "crossfade": 0.6
+   },
+   "measured": {
+    "seconds": 10.0,
+    "peak": 0.5,
+    "rms_db": -19.18,
+    "level_spread_db": 3.17,
+    "seam_step": 0.01221,
+    "step_p999": 0.04901,
+    "seam_level_jump_db": 0.75
+   }
+  },
+  {
+   "id": "air-fast-loop",
+   "file": "air-fast-loop.wav",
+   "sha256": "cbce0c3827cdc3fa0e8bf37f1a9f3fa3e628cb6748fa2147c7b735e9fcd5ae83",
+   "bytes": 576044,
+   "loop": true,
+   "why": "Strong gusting wind, gusts evened out and brightened a little so the top speed sounds like air tearing past.",
+   "original": {
+    "file": "oga-strong-wind.mp3",
+    "page": "https://opengameart.org/content/strong-wind-blowing",
+    "url": "https://opengameart.org/sites/default/files/strong%20wind%20blowing_0.mp3",
+    "author": "Flixberry Entertainment",
+    "license": "CC BY 4.0",
+    "source": "OpenGameArt",
+    "sha256": "261f8a92a9e9c76f8e2f7fa343f583a466511def26f2ff366048931c37f5b542"
+   },
+   "cut": {
+    "start": 6.75,
+    "seconds": 6.0,
+    "filters": "highpass=f=110:p=2,equalizer=f=3500:t=q:w=1.2:g=3,lowpass=f=12000,acompressor=threshold=-26dB:ratio=3:attack=60:release=500:makeup=1",
+    "crossfade": 0.5
+   },
+   "measured": {
+    "seconds": 6.0,
+    "peak": 0.5,
+    "rms_db": -20.51,
+    "level_spread_db": 2.98,
+    "seam_step": 0.01627,
+    "step_p999": 0.07907,
+    "seam_level_jump_db": 1.18
+   }
+  },
+  {
+   "id": "engine-loop",
+   "file": "engine-loop.wav",
+   "sha256": "c6fc4c764c47401715b7f8cd233d10860c341222d12078dfb9e956aa1aa385a8",
+   "bytes": 768044,
+   "loop": true,
+   "why": "A real Saab J35D Draken jet running steadily while taxiing: the turbine whine near 1.6 and 2.1 kHz over its roar.",
+   "original": {
+    "file": "wws-draken-start-taxi.ogg",
+    "page": "https://commons.wikimedia.org/wiki/File:WWS_SaabJ35DDrakenstartengineandtaxiing.ogg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/4/49/WWS_SaabJ35DDrakenstartengineandtaxiing.ogg",
+    "author": "Work With Sounds  / Torsten Nilsson",
+    "license": "CC BY 4.0",
+    "source": "Wikimedia Commons",
+    "sha256": "4162d7c726e51f507b953bcfd032e70d91e0aaee2f0ac593d9192d9442c084e4"
+   },
+   "cut": {
+    "start": 93.5,
+    "seconds": 8.0,
+    "filters": "highpass=f=55:p=2,lowpass=f=14000",
+    "crossfade": 0.5
+   },
+   "measured": {
+    "seconds": 8.0,
+    "peak": 0.5,
+    "rms_db": -19.54,
+    "level_spread_db": 0.78,
+    "seam_step": 0.00989,
+    "step_p999": 0.08887,
+    "seam_level_jump_db": 0.21
+   }
+  },
+  {
+   "id": "roll-air",
+   "file": "roll-air.wav",
+   "sha256": "0139cc75603d51414cdbf1073cda29af28bab3d15b24c6ae1edc4f3cc11db7bb",
+   "bytes": 144044,
+   "loop": false,
+   "why": "The first of two real Draken fly-bys, cut so its loudest moment falls mid-roll, like the synthesized whoosh it replaces.",
+   "original": {
+    "file": "wws-draken-passes.ogg",
+    "page": "https://commons.wikimedia.org/wiki/File:WWS_SaabJ35DDraken8211passingtwotimes.ogg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/5/5c/WWS_SaabJ35DDraken8211passingtwotimes.ogg",
+    "author": "Work With Sounds  / Torsten Nilsson",
+    "license": "CC BY 4.0",
+    "source": "Wikimedia Commons",
+    "sha256": "56adda772ca255ff60fe18ab93880e23c368fc70ff65a54260070aab33037f62"
+   },
+   "cut": {
+    "start": 12.8,
+    "seconds": 1.5,
+    "filters": "highpass=f=90:p=2,lowpass=f=13000",
+    "attack": 0.35,
+    "release": 0.55
+   },
+   "measured": {
+    "seconds": 1.5,
+    "peak": 0.5,
+    "rms_db": -17.67,
+    "level_spread_db": 14.8
+   }
+  },
+  {
+   "id": "brake-air",
+   "file": "brake-air.wav",
+   "sha256": "73af0c56f8e70f234c108d4038a56909d1b0bae5cc0b7a27003b816ebc3ffa24",
+   "bytes": 105644,
+   "loop": false,
+   "why": "A recorded compressed-air release for the air brakes opening on a hard brake.",
+   "original": {
+    "file": "oga-gas-leak.ogg",
+    "page": "https://opengameart.org/content/compressed-gas-leak-sfx",
+    "url": "https://opengameart.org/sites/default/files/compressed_gas_leak_0.ogg",
+    "author": "0new4y",
+    "license": "CC0",
+    "source": "OpenGameArt",
+    "sha256": "a57a2afb823a8cd764ea6df98d119d86725a3da5523ff217744ab6794e0b8f4b"
+   },
+   "cut": {
+    "start": 0.0,
+    "seconds": 1.1,
+    "filters": "highpass=f=300:p=2,lowpass=f=9000",
+    "attack": 0.02,
+    "release": 0.45
+   },
+   "measured": {
+    "seconds": 1.1,
+    "peak": 0.5,
+    "rms_db": -18.65,
+    "level_spread_db": 5.16
+   }
+  }
+ ]
+}
