@@ -12,7 +12,7 @@ Use disposable saves. Run a clean build and check the actual Unity test count, t
 
 ### 1 · First Contact
 
-[House · yard · Assembly](unity/SpaceDragon/Assets/SpaceDragon/Generated/FirstContact.unity) · [Route receipt](docs/reports/2026-12-21-phase-0/FirstContact.md) · 183 assigned files
+[House · yard · Assembly](unity/SpaceDragon/Assets/SpaceDragon/Generated/FirstContact.unity) · [Route receipt](docs/reports/2026-12-21-phase-0/FirstContact.md) · 326 assigned files
 
 Player target under `unity/SpaceDragon/Builds/` · `Windows/SpaceDragon.exe`
 
@@ -26,6 +26,7 @@ Player target under `unity/SpaceDragon/Builds/` · `Windows/SpaceDragon.exe`
 - [ ] Hold W while opening Walk. Use the stairs and switch views before releasing. The floor and marker must follow the buttons without drifting, including after switching windows. Turn both floors in Overview at 320 × 180, 390 × 844 and 1280 × 720. Keep the whole floor above the controls. At the porch, check the return from Pause and from installation.
 - [ ] Put Space Blocks away. Step back and ask for directions once. Walk back manually, reopen and put away again. Step away. One press should face the bin and the next should move together. Keep fitted blocks and hints across a reload. Check Archive replay separately.
 - [ ] In a disposable test profile, interrupt a Space Blocks save. Restore storage between focus loss and suspension, then reload before a normal quit. Repeat in the opposite order. Keep the fitted block and hint without a second pod reward.
+- [ ] Play chapter one from the title to bed, once by itself and once by hand (docs/plans/astra/12-play-the-first-night.md). Listen to every voice. Note the frame rate of each scene. The older checks above run with -storyOff.
 
 ### 2 · Town Drive
 
@@ -78,7 +79,7 @@ Player target under `unity/SpaceDragon/Builds/` · `RelayRun/Windows/RelayRun.ex
 
 ### 6 · Dogfight
 
-[Oscar · weapons · repair](unity/SpaceDragon/Assets/SpaceDragon/Dogfight/Generated/Dogfight.unity) · [Route receipt](docs/reports/2026-12-21-phase-0/Dogfight.md) · 497 assigned files
+[Oscar · weapons · repair](unity/SpaceDragon/Assets/SpaceDragon/Dogfight/Generated/Dogfight.unity) · [Route receipt](docs/reports/2026-12-21-phase-0/Dogfight.md) · 501 assigned files
 
 Player target under `unity/SpaceDragon/Builds/` · `DogfightWindows/SpaceDragonDogfight.exe`
 
@@ -108,14 +109,15 @@ Player target under `unity/SpaceDragon/Builds/` · `LaunchWindows/SpaceDragonLau
 
 ## Asset groups
 
-3079 unique tracked files in 38 groups. Counts include scripts, settings, source records and comparison assets. Shared files appear once here. Scene assignments identify where to retest a change. They do not establish runtime use. The [offline index](tools/environments/README.md) lists individual files.
+3226 unique tracked files in 39 groups. Counts include scripts, settings, source records and comparison assets. Shared files appear once here. Scene assignments identify where to retest a change. They do not establish runtime use. The [offline index](tools/environments/README.md) lists individual files.
 
 For each affected group, check rights and source, scale, pivots, collisions, material and sound at player distance, reverse travel, performance and rollback. Preserve metadata. Respect [protected items](docs/decisions/2026-12-24-assets-without-review.md).
 
 - [ ] **Assembly & travel sound** · 2 · FirstContact, LaunchLab
 - [ ] **Campaign memory** · 6 · FirstContact, TownDrive, RelayRun
+- [ ] **Chapter one, The Hum** · 143 · FirstContact
 - [ ] **Combat sound** · 12 · Dogfight
-- [ ] **Combat, HUD & hazards** · 104 · Dogfight
+- [ ] **Combat, HUD & hazards** · 108 · Dogfight
 - [ ] **District & signals** · 6 · RelayRun
 - [ ] **Export index** · 3 · FirstContact, TownDrive, LukePlayground, LukeArena, RelayRun, Dogfight, LaunchLab, OrbitLab
 - [ ] **Flight models & wings** · 29 · Dogfight
