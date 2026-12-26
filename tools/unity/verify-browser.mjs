@@ -7,13 +7,19 @@ if (!['localhost','127.0.0.1'].includes(new URL(url).hostname)) throw new Error(
 const output = path.resolve(process.argv[2] || 'artifacts/unity/browser');
 await mkdir(output, { recursive:true });
 const fallback = process.env.SPACE_DRAGON_FORCE_WEBGL === '1';
+const recordClip = process.env.SPACE_DRAGON_WEB_CLIP === '1';
 // Chromium's GPU-service feature switch leaves WebGL hardware rendering available.
 // https://chromium.googlesource.com/chromium/src/+/refs/heads/main/gpu/config/gpu_finch_features.cc
 const browser = await chromium.launch({ channel:'chrome', headless:true, args:fallback ? ['--disable-features=WebGPUService'] : [] });
-const report = { browser:browser.version(), forceWebGL:fallback, samples:[], errors:[], externalRequests:[],
-  scope:'Native Chrome short static-camera samples and actual keyboard flow. Memory domains are labeled separately; no process/GPU VRAM or sustained performance claim.' };
+const report = { browser:browser.version(), forceWebGL:fallback, samples:[], screenshots:[], errors:[], externalRequests:[],
+  scope:'Browser media and functional checks only. Judge lighting, materials and frame time in the Windows player.' };
 try {
   const page = await browser.newPage({ viewport:{width:1366,height:900},deviceScaleFactor:1 });
+  const canvas=page.locator('#unity-canvas');
+  const screenshot=async file=>{
+    await canvas.screenshot({path:path.join(output,file)});
+    report.screenshots.push(file);
+  };
   const cdp=await page.context().newCDPSession(page);
   await cdp.send('Network.enable');
   await cdp.send('Network.setCacheDisabled',{cacheDisabled:true});
@@ -63,11 +69,29 @@ try {
     expect(measured.performance.frames.sampleCount).toBeGreaterThan(30);
     expect(measured.podRewardCount).toBe(0);
     report.samples.push({shot,measurement:measured});
-    await page.locator('#unity-canvas').screenshot({path:path.join(output,`${shot}.png`)});
+    await screenshot(`${shot}.png`);
   }
   await send('SetBenchmarkMode','play');
-  await page.locator('#unity-canvas').focus();
+  await canvas.focus();
   await expect.poll(async()=>{const state=await snapshot();return state.controlsReady && !state.benchmarkMode;}).toBe(true);
+  // Capture only gameplay pixels. No desktop, browser chrome or audio input.
+  const clip=recordClip ? await canvas.evaluateHandle(element=>{
+    const stream=element.captureStream(30);
+    const recorder=new MediaRecorder(stream,{mimeType:'video/webm'});
+    const chunks=[];
+    recorder.ondataavailable=event=>chunks.push(event.data);
+    recorder.start();
+    return ()=>new Promise((resolve,reject)=>{
+      recorder.onerror=event=>reject(event.error);
+      recorder.onstop=()=>{
+        const reader=new FileReader();
+        reader.onerror=()=>reject(reader.error);
+        reader.onload=()=>resolve(reader.result.split(',')[1]);
+        reader.readAsDataURL(new Blob(chunks,{type:recorder.mimeType}));
+      };
+      recorder.stop();
+    }).finally(()=>stream.getTracks().forEach(track=>track.stop()));
+  }) : null;
   const initialPosition=(await snapshot()).playerPosition;
   await holdUntil('w',{nearPod:true});
   const moved=await snapshot();
@@ -75,7 +99,7 @@ try {
   await page.keyboard.press('Space');
   await expect.poll(async()=>(await snapshot()).podRewardCount).toBe(1);
   await page.waitForTimeout(1000);
-  await page.locator('#unity-canvas').screenshot({path:path.join(output,'pod-open-play.png')});
+  await screenshot('pod-open-play.png');
   expect(await snapshot()).toMatchObject({scanPanel:0,scanStored:false,mapOnline:false});
   await holdUntil('ArrowRight',{scanPanel:1,scanStored:false});
   await page.keyboard.press('Space');
@@ -91,7 +115,15 @@ try {
   // Capture the desk after the camera has settled. Progress was asserted above.
   await page.waitForTimeout(650);
   report.linked=await snapshot();
-  await page.locator('#unity-canvas').screenshot({path:path.join(output,'home-map-linked.png')});
+  await screenshot('home-map-linked.png');
+  if(clip){
+    const file='pod-to-map.webm';
+    const video=Buffer.from(await clip.evaluate(stop=>stop()),'base64');
+    await clip.dispose();
+    if(!video.length)throw new Error('Empty First Contact canvas recording.');
+    await writeFile(path.join(output,file),video);
+    report.clip={file,bytes:video.length,audio:false};
+  }
   await page.keyboard.press('Escape');
   await expect.poll(async()=>(await snapshot()).paused).toBe(true);
   const pausedPosition=(await snapshot()).playerPosition;

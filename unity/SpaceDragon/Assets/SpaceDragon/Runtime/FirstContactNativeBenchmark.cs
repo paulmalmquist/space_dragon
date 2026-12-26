@@ -2,6 +2,7 @@ using UnityEngine;
 #if UNITY_STANDALONE_WIN && !UNITY_EDITOR
 using System;
 using System.Collections;
+using System.Collections.Generic;
 using System.IO;
 using UnityEngine.Rendering;
 #endif
@@ -16,6 +17,8 @@ namespace SpaceDragon.FirstContact
         private const double SampleSeconds = 10;
         private static readonly string[] Arguments = Environment.GetCommandLineArgs();
         public static bool Requested => Array.IndexOf(Arguments, Flag) >= 0;
+        private static readonly bool HomeReview = Array.IndexOf(Arguments, "--home-review") >= 0;
+        private static string ReportName => HomeReview ? "native-home-measurements.json" : "native-arrival-measurements.json";
         private string outputFolder;
         private readonly Report report = new Report();
 
@@ -32,6 +35,9 @@ namespace SpaceDragon.FirstContact
             public int vSyncCount;
             public double requestedRunSeconds = SampleSeconds;
             public double observedRunSeconds;
+            public int homeFrameCount;
+            public double homeP95Ms;
+            public bool homeWithinBudget;
             public string persistence = "Disabled: no candidate checkpoint reads, writes, or rewards in this explicit benchmark run.";
             public string screenshot = "NOT CAPTURED";
             public string failure;
@@ -57,7 +63,7 @@ namespace SpaceDragon.FirstContact
                 if (!Path.IsPathFullyQualified(supplied) || !Directory.Exists(supplied))
                     throw new ArgumentException("The benchmark output must be an existing absolute folder.");
                 outputFolder = Path.GetFullPath(supplied);
-                if (File.Exists(Path.Combine(outputFolder, "native-arrival-measurements.json")) || File.Exists(Path.Combine(outputFolder, "native-arrival.png")))
+                if (File.Exists(Path.Combine(outputFolder, ReportName)) || File.Exists(Path.Combine(outputFolder, "native-arrival.png")))
                     throw new IOException("Benchmark output already exists. Select a fresh task folder to preserve the earlier run.");
             }
             catch (Exception error)
@@ -98,13 +104,35 @@ namespace SpaceDragon.FirstContact
             }
 
             experience.SetPaused(false);
-            experience.SetBenchmarkMode("arrival");
+            experience.SetBenchmarkMode(HomeReview ? "home" : "arrival");
+            if (HomeReview)
+            {
+                report.scope = "Windows home camera, 1366 x 768. Full-minute frame intervals determine p95. The snapshot reports a rolling window.";
+                report.requestedRunSeconds = 60;
+                yield return new WaitForSecondsRealtime(2);
+            }
             // Let the changed camera submit before starting a fresh, explicitly warmup-filtered sample.
             yield return null;
             experience.ResetMeasurement();
-            double sampleStarted = Time.realtimeSinceStartupAsDouble;
-            while (Time.realtimeSinceStartupAsDouble - sampleStarted < SampleSeconds) yield return null;
-            report.observedRunSeconds = Time.realtimeSinceStartupAsDouble - sampleStarted;
+            var intervals = HomeReview ? new List<double>(4096) : null;
+            double sampleStarted = Time.realtimeSinceStartupAsDouble, previous = sampleStarted;
+            while (previous - sampleStarted < report.requestedRunSeconds)
+            {
+                yield return null;
+                double now = Time.realtimeSinceStartupAsDouble;
+                if (HomeReview)
+                {
+                    if (Screen.width != 1366 || Screen.height != 768 || Application.isBatchMode ||
+                        !Application.isFocused || SystemInfo.graphicsDeviceType != GraphicsDeviceType.Direct3D11)
+                    {
+                        FinishFailure("Home review needs a focused 1366 x 768 Direct3D 11 player for the full minute.");
+                        yield break;
+                    }
+                    intervals.Add((now - previous) * 1000.0);
+                }
+                previous = now;
+            }
+            report.observedRunSeconds = previous - sampleStarted;
             report.snapshot = JsonUtility.FromJson<FirstContactRuntimeSnapshot>(experience.CaptureSnapshotJson());
             if (report.snapshot == null || !report.snapshot.ready || report.snapshot.paused || report.snapshot.performance == null ||
                 report.snapshot.performance.frames == null || report.snapshot.performance.frames.sampleCount < 30)
@@ -118,6 +146,21 @@ namespace SpaceDragon.FirstContact
                 yield break;
             }
 
+            if (HomeReview)
+            {
+                if (!report.snapshot.benchmarkMode || report.snapshot.benchmarkShot != "home")
+                {
+                    FinishFailure("Home camera was not active.");
+                    yield break;
+                }
+                intervals.Sort();
+                report.homeFrameCount = intervals.Count;
+                report.homeP95Ms = intervals[(int)Math.Ceiling(intervals.Count * .95) - 1];
+                report.homeWithinBudget = report.homeP95Ms < 16.7;
+                report.result = "PASS: home sample recorded. See homeWithinBudget for the frame-time verdict.";
+                WriteReportAndQuit(0);
+                yield break;
+            }
             // This is a standalone Player, where end-of-frame coroutines run in batch mode.
             // Readback occurs after the saved measurement snapshot and cannot inflate its frame statistics.
             yield return new WaitForEndOfFrame();
@@ -160,7 +203,7 @@ namespace SpaceDragon.FirstContact
         {
             try
             {
-                string filePath = Path.Combine(outputFolder, "native-arrival-measurements.json");
+                string filePath = Path.Combine(outputFolder, ReportName);
                 using (var file = new StreamWriter(new FileStream(filePath, FileMode.CreateNew, FileAccess.Write)))
                     file.Write(JsonUtility.ToJson(report, true));
                 Debug.Log("SPACE_DRAGON_NATIVE_BENCHMARK " + report.result + " " + filePath);
