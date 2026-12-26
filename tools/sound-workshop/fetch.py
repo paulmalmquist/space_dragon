@@ -59,6 +59,15 @@ def main(sources_path, folder):
             name = source["id"] + extension
             open(os.path.join(folder, name), "wb").write(data)
             entry["file"] = name
+        # Keep the page as the site served it today, so its license can be read later without trusting a scraper.
+        if source.get("page"):
+            try:
+                os.makedirs(os.path.join(folder, "pages"), exist_ok=True)
+                page = download(source["page"])
+                open(os.path.join(folder, "pages", source["id"] + ".html"), "wb").write(page)
+                entry["page_sha256"] = hashlib.sha256(page).hexdigest()
+            except Exception as error:  # noqa: BLE001
+                entry["page_error"] = repr(error)
         receipt.append(entry); print("ok", source["id"], entry["download_bytes"])
         time.sleep(1)
     json.dump({"made": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "files": receipt},
