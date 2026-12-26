@@ -62,27 +62,32 @@ namespace SpaceDragon.FirstContact.Tests
         [Test]
         public void HouseBakeUsesTheFurnishedCopyAndRestoresOnInterruption()
         {
-            var previous = SceneManager.GetActiveScene();
-            var fixture = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Additive);
+            // The test runner can already have an untitled, unsaved scene.
+            // Place our five roots in a preview without saving or closing that scene.
+            var fixture = EditorSceneManager.NewPreviewScene();
+            GameObject Place(GameObject item)
+            {
+                SceneManager.MoveGameObjectToScene(item, fixture);
+                return item;
+            }
             Material original = null;
             try
             {
-                Assert.That(SceneManager.SetActiveScene(fixture), Is.True);
-                var world = new GameObject("FirstContact.Environment");
-                var owner = new GameObject("Fixture owner");
+                var world = Place(new GameObject("FirstContact.Environment"));
+                var owner = Place(new GameObject("Fixture owner"));
                 original = new Material(Shader.Find("Universal Render Pipeline/Lit"));
                 foreach (var name in new[] { "home.floor", "home.back-wall", "home.side-wall", "home.practical-lamp",
                     "computer.keyboard", "computer.signal-screen", "computer.desk", "desk.leg.1", "home.sofa", "yard.patio" })
                 {
-                    var part = GameObject.CreatePrimitive(PrimitiveType.Cube);
+                    var part = Place(GameObject.CreatePrimitive(PrimitiveType.Cube));
                     part.name = name;
                     part.transform.SetParent(world.transform, false);
                     part.GetComponent<Renderer>().sharedMaterial = original;
                 }
-                var key = new GameObject("home.light").AddComponent<Light>();
+                var key = Place(new GameObject("home.light")).AddComponent<Light>();
                 key.intensity = 22;
-                new GameObject("arrival.light").AddComponent<Light>();
-                var clone = Object.Instantiate(world);
+                Place(new GameObject("arrival.light")).AddComponent<Light>();
+                var clone = Place(Object.Instantiate(world));
                 Assert.Throws<System.OperationCanceledException>(() =>
                 {
                     using var stage = ContactHouseBake.Dress(owner.transform, clone);
@@ -112,8 +117,7 @@ namespace SpaceDragon.FirstContact.Tests
             }
             finally
             {
-                SceneManager.SetActiveScene(previous);
-                EditorSceneManager.CloseScene(fixture, true);
+                EditorSceneManager.ClosePreviewScene(fixture);
                 if (original != null) Object.DestroyImmediate(original);
             }
         }
