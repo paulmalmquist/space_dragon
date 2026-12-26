@@ -80,6 +80,7 @@ namespace SpaceDragon.TownDrive.Runtime
                 Portal();
                 Submit("Garden center · shade and annuals");
                 AccessLanes(true);
+                if (Environment.GetEnvironmentVariable("SD_TOWN_FIXES") == "1") RoadBend();
                 Lot();
                 Submit("Forecourt · parking and lights");
                 var texture = new Texture2D(16,16,TextureFormat.RGBA32,false)
@@ -345,6 +346,48 @@ namespace SpaceDragon.TownDrive.Runtime
                 Box(Orange,sign.x,1.84f,sign.z,5.18f,1.48f,.14f);
                 Box(Green,sign.x,1.84f,sign.z-.09f,5,.13f*10,.07f);
                 Sign("GARDEN",sign.x,1.84f,sign.z-.131f,3.65f,.96f);
+            }
+
+            // Scenery beyond the closed Lantana arm. Continue the existing road
+            // section tangent to its end, curving behind a stand of roadside trees.
+            // Keep the crossing, barricades, route and physical boundaries intact.
+            void RoadBend()
+            {
+                const float radius = 105f;
+                Vector3 At(float s, float offset, float y)
+                {
+                    float angle = s / radius;
+                    return new Vector3(40.634f + (radius + offset) * Mathf.Sin(angle), y,
+                        -107.5f - radius + (radius + offset) * Mathf.Cos(angle));
+                }
+                for (int i = 0; i < 28; i++)
+                {
+                    float a = i * 6, b = a + 6;
+                    void Strip(int color, float offset, float width, float y, float length = 6f)
+                    {
+                        float near = offset - width * .5f, far = offset + width * .5f;
+                        Face(color, At(a, near, y), At(a, far, y),
+                            At(a + length, far, y), At(a + length, near, y));
+                    }
+                    Strip(0x333842, 0, 26, .023f);
+                    Strip(0x627044, 0, 5, .14f);
+                    for (int side = -1; side <= 1; side += 2)
+                    {
+                        Strip(Concrete, side * 13.14f, .28f, .18f);
+                        Strip(Concrete, side * 17.1f, 2, .13f);
+                        Strip(White, side * 12.45f, .13f, .034f);
+                        if (i % 2 == 0)
+                        {
+                            Strip(White, side * 6, .13f, .036f, 4.5f);
+                            Strip(White, side * 9.5f, .13f, .036f, 4.5f);
+                        }
+                        var p = At(b, side * (21 + i % 4), 0);
+                        float crown = 3 + i % 3 * .6f;
+                        Round(0x574535, p.x, -.1f, p.z, .26f, .16f, crown + 1);
+                        Round(0x354828, p.x, crown - 1, p.z, 1.8f, 3.5f, 2);
+                        Round(i % 2 == 0 ? 0x586833 : 0x4c612d, p.x, crown + 1, p.z, 3.5f, .9f, 2.4f);
+                    }
+                }
             }
 
             void Pavement()
