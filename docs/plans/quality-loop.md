@@ -146,6 +146,8 @@ Newest at the bottom. One entry per cycle.
 
 **December 25, the first night.** Not one of the loop's cycles: a note from the story thread. Paul asked for the game itself ([SD-156](../decisions/2026-12-25-just-make-the-game.md)), so chapter one now plays straight through in Unity with its own people, house, yard, suits, town and light ([how it's built](../engineering/THE_HUM.md)). On the Day 1 route it takes the place of the old First Contact scene, so render settings and models for that scene don't show in it. Its files are in `unity/SpaceDragon/StoryData`, and its code is in `Runtime/Story`. The story thread looks after both, so leave a note here before changing them. The Dogfight, Town Drive, street props and skies are still the loop's.
 
+**December 26, Oscar braking jets.** The four forward plumes now start in the engine casings and point away from the intakes. [The regression checks](../reports/2026-12-26-oscar-brake-jets/README.md) cover each jet and the clearance at the nose. All 297 Dogfight rules passed. The Unity visual check is open. The fix uses the existing propulsion switch and original project geometry.
+
 ## Tracking updates
 
 SD-155 is in the ledger and the inbox now, pointing here for Paul's words. Still to do when it's safe:
