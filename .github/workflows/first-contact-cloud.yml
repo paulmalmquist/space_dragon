@@ -1,0 +1,27 @@
+name: First Contact cloud
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [fix/first-contact-webgl-player]
+
+permissions:
+  contents: read
+
+jobs:
+  logs:
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[unity-logs]')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          sparse-checkout: tools/unity/cloud
+      - name: Read only the compiler diagnostics for WebGL builds 1 to 3
+        env:
+          UNITY_KEY_ID: ${{ secrets.UNITY_KEY_ID }}
+          UNITY_SECRET_KEY: ${{ secrets.UNITY_SECRET_KEY }}
+          UNITY_ORG_ID: ${{ secrets.UNITY_ORG_ID }}
+          UNITY_PROJECT_ID: ${{ secrets.UNITY_PROJECT_ID }}
+        run: python3 -B tools/unity/cloud/uba.py logs
