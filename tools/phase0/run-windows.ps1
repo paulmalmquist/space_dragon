@@ -111,7 +111,10 @@ function Test-Prerequisites {
     Assert-Idle
     $report.revision = (git rev-parse HEAD)
     if ($LASTEXITCODE -ne 0 -or $report.revision -notmatch '^[a-f0-9]{40}$') { throw 'Cannot identify Git revision.' }
-    if ((git branch --show-current) -ne 'integrate/story-to-build') { throw 'Use the integrate/story-to-build branch.' }
+    $branch = git branch --show-current
+    if ($branch -notin 'integrate/story-to-build','quality/photoreal') {
+        throw 'Use integrate/story-to-build or the Lenovo quality/photoreal checkout.'
+    }
     Restore-Unselected
     Assert-SourceClean
 

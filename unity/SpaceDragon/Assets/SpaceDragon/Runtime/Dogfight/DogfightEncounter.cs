@@ -128,6 +128,23 @@ namespace SpaceDragon.Dogfight
         {
             if(playerRoot==null || model==null || tuning==null || gameCamera==null) { Debug.LogError("Dogfight scene is missing generated references"); enabled=false;return; }
             tuning=Instantiate(tuning); // Encounter-local QA/options never mutate the project asset.
+#if UNITY_STANDALONE_WIN && DEVELOPMENT_BUILD && !UNITY_EDITOR
+            var args = Environment.GetCommandLineArgs();
+            if (Array.IndexOf(args, "-phase0Probe") >= 0)
+            {
+                // Identical player and assets for all paired measurements. Order is roll, camera, sound.
+                int i = Array.IndexOf(args, "-flightEffects");
+                if (i >= 0 && i + 1 < args.Length && args[i + 1].Length == 3 &&
+                    args[i + 1].Trim('0', '1').Length == 0)
+                {
+                    string effects = args[i + 1];
+                    tuning.EnableSmoothSlowMotion = effects[0] == '1';
+                    tuning.EnableCameraLean = effects[1] == '1';
+                    tuning.EnableRealisticAudio = effects[2] == '1';
+                }
+                Debug.Log($"[FlightReview] roll={tuning.EnableSmoothSlowMotion} camera={tuning.EnableCameraLean} audio={tuning.EnableRealisticAudio}");
+            }
+#endif
             Tactics=new TacticalState(tuning); Flight=new FlightState(FlightSettings); Breath=new BreathState(); salvage=new SalvageField(tuning);
             presentation=gameObject.AddComponent<DragonPresentation>(); presentation.Configure(visualMotion,model,flightClip,glideClip,boostClip,UseAuthoredArmor,UseOrganicDragon,MeasuredDragonProfile,UseSpacecraftDragon);
             damageVfx=gameObject.AddComponent<DamageVfx>(); damageVfx.Configure(playerRoot,presentation);
