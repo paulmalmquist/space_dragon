@@ -91,8 +91,9 @@ namespace SpaceDragon.Dogfight
                     {
                         // Retro jets near the nose, angled forward and outward; they fire only when braking.
                         var retro=Render(mount.transform,"Exhaust retro jet "+(k==0?"upper":"lower"),cone,retroMaterial,false);
-                        retro.transform.localPosition=new Vector3((side==0?-1:1)*.16f,k==0?.12f:-.12f,.42f);
-                        retro.transform.localRotation=Quaternion.Euler(k==0?-12:12,side==0?-150:150,0);
+                        var pose=PropulsionLook.BrakeJetPose(port:side==0,upper:k==0);
+                        retro.transform.localPosition=pose.position;
+                        retro.transform.localRotation=pose.rotation;
                         retros[side*2+k]=retro;
                         // Air brakes hinged at the rear of the nacelle, opening above and below.
                         var hinge=Child("Air brake hinge "+(k==0?"upper":"lower"),mount.transform,new Vector3(0,k==0?.21f:-.21f,-.30f));

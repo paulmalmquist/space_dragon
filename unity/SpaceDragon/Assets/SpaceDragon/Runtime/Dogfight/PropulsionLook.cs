@@ -29,6 +29,17 @@ namespace SpaceDragon.Dogfight
         public float Heat { get; private set; } = .3f;
         bool wasBoosting;
 
+        /// <summary>One forward braking plume in the local frame of its wing engine.</summary>
+        public static (Vector3 position, Quaternion rotation) BrakeJetPose(bool port, bool upper)
+        {
+            float lateral = port ? -1f : 1f, vertical = upper ? 1f : -1f;
+            // Seat the source at radius 0.14 m, just inside the tapered shell at z=0.42.
+            var origin = new Vector3(lateral * .112f, vertical * .084f, .42f);
+            // The shared exhaust mesh extends down -Z. Aim that axis forward and away from the intake.
+            var direction = new Vector3(lateral * .49f, vertical * .21f, .85f);
+            return (origin, Quaternion.FromToRotation(Vector3.back, direction));
+        }
+
         public void Reset() { Mode = PropulsionMode.Cruise; Thrust = .55f; Ignition = Afterburn = Retro = Flaps = 0; Heat = .3f; wasBoosting = false; }
 
         /// <param name="speed01">Flight speed from slowest to fastest boost, 0 to 1, the flight sound's value.</param>

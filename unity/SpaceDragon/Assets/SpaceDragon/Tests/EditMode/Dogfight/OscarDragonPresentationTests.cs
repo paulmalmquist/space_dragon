@@ -195,6 +195,32 @@ namespace SpaceDragon.Dogfight.Tests
             Assert.That(view.PropulsionLevel,Is.EqualTo(.6f));Assert.AreEqual(Quaternion.identity,motion.localRotation);
         }
 
+        [Test] public void BrakeJetsClearBothIntakesAndFadeOnRelease()
+        {
+            AddSpacecraftSockets();
+            view.Configure(motion,model,clips[0],clips[1],clips[2],rigProfile:Profile(),spacecraft:true);
+            view.SetPropulsionLook(true,false);
+            view.SetPropulsion(.3f,false,true,true);
+            view.Tick(.1f,.1f,false,0,0,0,0);
+            foreach(var nozzle in new[]{view.NozzleLeft,view.NozzleRight})
+            {
+                foreach(string name in new[]{"Exhaust retro jet upper","Exhaust retro jet lower"})
+                {
+                    var jet=nozzle.parent.Find(name);
+                    Assert.NotNull(jet);
+                    Assert.True(jet.GetComponent<Renderer>().enabled);
+                    var axis=jet.localRotation*Vector3.back;
+                    Assert.Greater(axis.z,0f);
+                    Assert.Greater(axis.x*jet.localPosition.x,0f);
+                    Assert.Greater(axis.y*jet.localPosition.y,0f);
+                }
+            }
+            view.SetPropulsion(.5f,false,false,true);
+            for(int i=1;i<=10;i++)view.Tick(.1f,.1f+i*.1f,false,0,0,0,0);
+            foreach(var renderer in model.GetComponentsInChildren<Renderer>(true))
+                if(renderer.name.StartsWith("Exhaust retro jet",StringComparison.Ordinal))Assert.False(renderer.enabled);
+        }
+
         [Test] public void SpacecraftAttachmentsFollowWingsWithoutPhysicsAndCleanupAllowsOriginalFlightRollback()
         {
             AddSpacecraftSockets();

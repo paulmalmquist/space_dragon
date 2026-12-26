@@ -1,4 +1,5 @@
 using NUnit.Framework;
+using UnityEngine;
 
 namespace SpaceDragon.Dogfight.Tests
 {
@@ -10,6 +11,30 @@ namespace SpaceDragon.Dogfight.Tests
             look = look ?? new PropulsionLook();
             for (int i = 0; i < seconds * 60; i++) look.Tick(1f / 60, speed, boost, brake);
             return look;
+        }
+
+        [TestCase(true, true)]
+        [TestCase(true, false)]
+        [TestCase(false, true)]
+        [TestCase(false, false)]
+        public void BrakeJetLeavesTheCasingAndFlaresAwayFromTheNose(bool port, bool upper)
+        {
+            var (origin, rotation) = PropulsionLook.BrakeJetPose(port, upper);
+            var axis = rotation * Vector3.back; // PlumeMesh extends along local -Z.
+            Assert.That(axis.z, Is.GreaterThan(.8f));
+            Assert.That(port ? -axis.x : axis.x, Is.GreaterThan(.3f));
+            Assert.That(upper ? axis.y : -axis.y, Is.GreaterThan(.15f));
+
+            // The casing tapers from 0.23 m at z=0.22 to 0.12 m at z=0.50.
+            float shell = Mathf.Lerp(.23f, .12f, (origin.z - .22f) / .28f);
+            float radius = new Vector2(origin.x, origin.y).magnitude;
+            Assert.That(radius, Is.InRange(shell - .02f, shell), "No floating emitter");
+            // A tilted plume cuts a wider ellipse in a constant-Z slice.
+            float clearance = .18f * .32f / axis.z;
+            var shoulder = origin + axis * ((.50f - origin.z) / axis.z);
+            var lip = origin + axis * ((.65f - origin.z) / axis.z);
+            Assert.That(new Vector2(shoulder.x, shoulder.y).magnitude, Is.GreaterThan(.12f + clearance));
+            Assert.That(new Vector2(lip.x, lip.y).magnitude, Is.GreaterThan(.085f + clearance));
         }
 
         [Test] public void BoostCruiseAndBrakeAreClearlyDifferent()
