@@ -50,6 +50,30 @@ namespace SpaceDragon.TownDrive.Runtime.Tests
             Assert.That(DriveGarden.Nearby(route, state), Is.False);
         }
 
+        [Test] public void ForecourtRendersBetweenTicksWithoutChangingTheLaneOrItsClock()
+        {
+            var data = LoadRoute();
+            var p = new DriveRoute(data.route).LanePoseAt(1356.85);
+            var visit = new TownDriveSession(data, new DriveState {
+                routeS = p.s, x = p.x, z = p.z, yaw = p.yaw, checkpointId = "leg-2"
+            });
+            Assert.That(visit.VisitGarden(), Is.True);
+            const double tick = DriveSimulation.StepSeconds;
+            for (int i = 0; i < 120; i++) visit.Advance(tick, default);
+            var previous = visit.LotPose;
+            visit.Advance(tick, default);
+            double time = visit.ArrivalSeconds;
+            var current = visit.LotPose;
+            visit.Advance(tick * .5, default);
+            var middle = visit.PresentLot(out _);
+            Assert.That(visit.ArrivalSeconds, Is.EqualTo(time));
+            Assert.That(visit.LotPose.x, Is.EqualTo(current.x));
+            double Travel(DrivePose a, DrivePose b) => Math.Sqrt((a.x-b.x)*(a.x-b.x) + (a.z-b.z)*(a.z-b.z));
+            Assert.That(Travel(previous, middle) / Travel(previous, current), Is.InRange(.45, .55));
+            visit.SetPaused(true);
+            Assert.That(Travel(visit.PresentLot(out _), current), Is.Zero);
+        }
+
         [Test] public void InterruptedArrivalAndFindWithBlockedStorageKeepRoadAndTrafficFrozen()
         {
             var data = LoadRoute();

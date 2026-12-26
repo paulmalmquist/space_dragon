@@ -17,6 +17,11 @@ namespace SpaceDragon.FirstContact
         private const float LensRadius = .14f;
         private readonly CharacterController body;
         private readonly Camera camera;
+        private readonly bool smoothMotion;
+        private float pendingSeconds, boomVelocity, sideVelocity;
+        private Vector3 followPivot, followVelocity;
+        private float lensYaw, lensPitch, yawRate, pitchRate;
+        public bool SmoothFollow => smoothMotion && !ReducedMotion && !camera.stereoEnabled;
         private readonly Vector3 spawn;
         private readonly RaycastHit[] cameraHits = new RaycastHit[24];
         private readonly Renderer[] avatar;
@@ -37,13 +42,18 @@ namespace SpaceDragon.FirstContact
         public bool Moving { get; private set; }
         public bool ReducedMotion { get; set; }
 
-        public FirstContactPlayer(CharacterController character, Camera gameplayCamera, Transform pod = null, Behaviour follower = null)
+        public FirstContactPlayer(CharacterController character, Camera gameplayCamera, Transform pod = null,
+            Behaviour follower = null, bool smoothMotion = false)
         {
             body = character;
             camera = gameplayCamera;
+            this.smoothMotion = smoothMotion;
             spawn = character.transform.position;
             yaw = character.transform.eulerAngles.y;
+            lensYaw = yaw;
+            lensPitch = pitch;
             pivotY = spawn.y + 1.24f;
+            followPivot = spawn + Vector3.up * 1.24f;
             avatar = character.GetComponentsInChildren<Renderer>(true);
             // The licensed follower has its own root. Include it as well as
             // the proxy so the active character always gets the same lens rule.
@@ -78,6 +88,7 @@ namespace SpaceDragon.FirstContact
 
         public void Stop()
         {
+            pendingSeconds = 0;
             Moving = false;
             verticalSpeed = 0;
             velocity = Vector3.zero;
@@ -89,6 +100,13 @@ namespace SpaceDragon.FirstContact
         private void Aim(float heading)
         {
             aimOffset = Quaternion.Slerp(Quaternion.identity, aimOffset, remainingTurn);
+            if (SmoothFollow && remainingTurn == 0)
+            {
+                // Start recentering at the displayed angle, including any
+                // residual look lag. Input adopts the requested heading below.
+                yaw = lensYaw;
+                pitch = lensPitch;
+            }
             // The scanner frames the projection using its own view. Start
             // the orbit at that actual eye, including its off-axis aim.
             // The same collision sweeps still run throughout the handoff.
@@ -107,6 +125,9 @@ namespace SpaceDragon.FirstContact
                     remainingTurn = 0;
                     boom = toPivot.magnitude;
                     side = 0;
+                    followPivot = pivot;
+                    followVelocity = Vector3.zero;
+                    boomVelocity = sideVelocity = 0;
                 }
             }
             yawCorrection = Mathf.DeltaAngle(heading, yaw + yawCorrection * remainingTurn);
@@ -162,8 +183,9 @@ namespace SpaceDragon.FirstContact
                 var facing = Moving && (flags & CollisionFlags.Sides) != 0 ? planarTravel : direction;
                 body.transform.rotation = Quaternion.Slerp(body.transform.rotation, Quaternion.LookRotation(facing), 1 - Mathf.Exp(-16 * seconds));
             }
-            if (body.transform.position.y < -2) RestorePosition(spawn);
-            UpdateCamera(seconds);
+            bool recovery = body.transform.position.y < -2;
+            if (recovery) RestorePosition(spawn);
+            UpdateCamera(seconds, recovery && smoothMotion);
         }
 
         private void HideAvatar(bool value)
@@ -215,23 +237,70 @@ namespace SpaceDragon.FirstContact
                 }
                 else body.transform.rotation = Quaternion.Slerp(orientationNow, facing, 1 - Mathf.Exp(-14 * seconds));
             }
+            // Keep steering and the character's turn in Update. Authored cuts
+            // need their exact eye now (the arrival even reads it back).
+            pendingSeconds = SmoothFollow && !snap ? seconds : 0;
+            if (pendingSeconds <= 0) PresentCamera(seconds, snap);
+        }
+
+        public void LateUpdate()
+        {
+            if (pendingSeconds <= 0) return;
+            PresentCamera(pendingSeconds, false);
+            pendingSeconds = 0;
+        }
+
+        private void PresentCamera(float seconds, bool snap)
+        {
             // Ease both ends of the view turn. A 180-degree handoff takes
             // 0.62 seconds, without a high initial angular velocity.
             turnProgress = snap || ReducedMotion ? 1 : Mathf.Min(1, turnProgress + seconds / turnDuration);
             remainingTurn = 1 - Mathf.SmoothStep(0, 1, turnProgress);
-            var orientation = Quaternion.Euler(pitch + pitchCorrection * remainingTurn, yaw + yawCorrection * remainingTurn, 0);
+            bool spring = SmoothFollow && !snap && seconds > 0;
+            float targetYaw = yaw + yawCorrection * remainingTurn;
+            float targetPitch = pitch + pitchCorrection * remainingTurn;
+            if (spring && remainingTurn == 0)
+            {
+                lensYaw = Mathf.SmoothDampAngle(lensYaw, targetYaw, ref yawRate, .055f, Mathf.Infinity, seconds);
+                lensPitch = Mathf.SmoothDamp(lensPitch, targetPitch, ref pitchRate, .055f, Mathf.Infinity, seconds);
+            }
+            else
+            {
+                lensYaw = targetYaw;
+                lensPitch = targetPitch;
+                yawRate = pitchRate = 0;
+            }
+            var orientation = Quaternion.Euler(lensPitch, lensYaw, 0);
             var right = orientation * Vector3.right;
             var back = orientation * Vector3.back;
-            var pivot = body.transform.position;
-            pivotY = Mathf.Lerp(pivotY, pivot.y + 1.24f, snap ? 1 : 1 - Mathf.Exp(-16 * seconds));
-            pivot.y = pivotY;
+            var pivot = body.transform.position + Vector3.up * 1.24f;
+            if (spring)
+            {
+                // Spring the pivot, never the already-swept eye. Verify the
+                // short trail as well so a jamb can't get between it and us.
+                var next = Vector3.SmoothDamp(followPivot, pivot, ref followVelocity, .075f, Mathf.Infinity, seconds);
+                var trail = next - pivot;
+                float clearance = ClearFraction(pivot, trail);
+                if (clearance < 1) followVelocity = Vector3.zero;
+                pivot += trail * clearance;
+            }
+            else
+            {
+                followVelocity = Vector3.zero;
+                boomVelocity = sideVelocity = 0;
+                pivot.y = Mathf.Lerp(pivotY, pivot.y, snap ? 1 : 1 - Mathf.Exp(-16 * seconds));
+            }
+            followPivot = pivot;
+            pivotY = pivot.y;
 
             // Retract immediately. Ease only the release, then sweep again
             // from the actor every frame. Interpolating the eye between two
             // valid poses could cut through the corner of the door frame.
             float recover = snap ? 1 : 1 - Mathf.Exp(-6 * seconds);
-            boom = Mathf.Lerp(boom, Reach, recover);
-            side = Mathf.Lerp(side, Shoulder, recover);
+            boom = spring ? Mathf.SmoothDamp(boom, Reach, ref boomVelocity, .17f, Mathf.Infinity, seconds)
+                : Mathf.Lerp(boom, Reach, recover);
+            side = spring ? Mathf.SmoothDamp(side, Shoulder, ref sideVelocity, .17f, Mathf.Infinity, seconds)
+                : Mathf.Lerp(side, Shoulder, recover);
             float clear = ClearFraction(pivot, back * boom + right * side);
             if (clear < 1)
             {
@@ -254,6 +323,8 @@ namespace SpaceDragon.FirstContact
                     }
                 }
                 else { boom *= clear; side *= clear; }
+                // No stored spring energy when the obstruction ends.
+                boomVelocity = sideVelocity = 0;
             }
             var displacement = back * boom + right * side;
             HideAvatar(displacement.magnitude < (hidden ? .50f : .38f));

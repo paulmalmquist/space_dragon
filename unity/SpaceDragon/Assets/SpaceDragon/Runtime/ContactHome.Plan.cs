@@ -9,6 +9,8 @@ namespace SpaceDragon.FirstContact
         private const float Foot = .3048f;
         private GameObject planSet, planWalker, planStar;
         private readonly GameObject[] planLevels = new GameObject[2];
+        private Vector3 planCenter, planVelocity;
+        private float planSizeVelocity, markerTurn;
 
         // Build the detached cutaway only on demand. Each level is one mesh with
         // a point-sampled swatch strip, even when many props share the same paint.
@@ -116,17 +118,21 @@ namespace SpaceDragon.FirstContact
 
         public void ClosePlan() { if (planSet != null) planSet.SetActive(false); }
 
-        public void FramePlan(ContactPlanWalk walk, float yaw, float pitch, float facing, bool wide)
+        public void FramePlan(ContactPlanWalk walk, float yaw, float pitch, float facing, bool wide, float seconds = 0)
         {
             bool upper = walk.Level == 1;
             if (planLevels[1].activeSelf != upper || planLevels[0].activeSelf == upper)
             {
+                seconds = 0; // Floor change is a cut.
                 planLevels[0].SetActive(!upper);
                 planLevels[1].SetActive(upper);
                 planStar.SetActive(!upper);
             }
             var point = new Vector3(walk.Feet.x, 0, -walk.Feet.d) * Foot;
+            if ((point - planWalker.transform.localPosition).sqrMagnitude > 1) seconds = 0; // Room shortcut.
             planWalker.transform.localPosition = point;
+            if (seconds > 0)
+                facing = Mathf.SmoothDampAngle(planWalker.transform.localEulerAngles.y, facing, ref markerTurn, .085f, Mathf.Infinity, seconds);
             planWalker.transform.localRotation = Quaternion.Euler(0, facing, 0);
             var center = wide ? new Vector3(upper ? 14 : 19, 1, upper ? -25.5f : -30) * Foot : point;
             // A rotated rectangle must fit in both axes, including on portrait screens.
@@ -138,6 +144,17 @@ namespace SpaceDragon.FirstContact
             float size = wide
                 ? layout.OverviewSize(w * c + d * s, (w * s + d * c) * Mathf.Sin(pitch * Mathf.Deg2Rad), viewer.aspect) * Foot
                 : Mathf.Max(3.3f, 2.6f / viewer.aspect);
+            if (seconds > 0)
+            {
+                center = Vector3.SmoothDamp(planCenter, center, ref planVelocity, .10f, Mathf.Infinity, seconds);
+                size = Mathf.SmoothDamp(viewer.orthographicSize, size, ref planSizeVelocity, .10f, Mathf.Infinity, seconds);
+            }
+            else
+            {
+                planVelocity = Vector3.zero;
+                planSizeVelocity = markerTurn = 0;
+            }
+            planCenter = center;
             viewer.orthographicSize = size;
             // Shift along screen up so turning never slides the marker behind the panel.
             var offset = orbit * new Vector3(0, -layout.CameraDrop(size), -26);

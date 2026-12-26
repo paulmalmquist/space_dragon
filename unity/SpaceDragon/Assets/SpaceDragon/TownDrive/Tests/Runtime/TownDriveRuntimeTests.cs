@@ -16,6 +16,49 @@ namespace SpaceDragon.TownDrive.Runtime.Tests
             data=TownDriveJson.Parse(File.ReadAllText(Path.Combine(Application.dataPath,"SpaceDragon","TownDrive","Data","town-drive-v001.json")));
             simulation=new DriveSimulation(new DriveRoute(data.route));
         }
+        [Test] public void ShoeCalibrationIgnoresTheAirborneHalfAndUsesTheScaleOfTheRig()
+        {
+            var samples = new Vector3[TownDrivePedestrianGrounding.FrameCount];
+            for (int i = 0; i < samples.Length; ++i)
+                samples[i] = i < 30 ? Vector3.back * (i * .02f) : Vector3.up * .1f;
+            Assert.That(TownDrivePedestrianGrounding.MeasuredStride(samples, samples), Is.EqualTo(1.2f).Within(.001));
+            var profile = new TownDrivePedestrianGrounding();
+            var person = new DrivePedestrian { heightScale = .96, speed = 1.5 };
+            Assert.That(profile.Phase(person, .48), Is.EqualTo(.5).Within(1e-6));
+        }
+
+        [Test] public void AWalkingHandoffBlendsIntoBoardingAndEndsBeforeTheDuck()
+        {
+            var spring = new TownDriveCameraSpring();
+            var walk = new TownDriveCameraFrame { rotation = Quaternion.identity, fieldOfView = 69 };
+            var boarding = new TownDriveCameraFrame { position = Vector3.right, rotation = Quaternion.identity, fieldOfView = 64 };
+            spring.Follow(walk, 0, false, true);
+            Assert.That(spring.Board(boarding, 0, false, 0).position, Is.EqualTo(walk.position));
+            Assert.That(spring.Board(boarding, .016f, false, .1f).position.x, Is.InRange(.5f, .95f));
+            Assert.That(spring.Board(boarding, .016f, false, .2f).position.x, Is.EqualTo(1f).Within(.001));
+        }
+
+        [Test] public void ChaseSpringTakesTheShortTurnFreezesAndCutsToTheExactSeat()
+        {
+            var spring = new TownDriveCameraSpring();
+            var start = new TownDriveCameraFrame { rotation = Quaternion.Euler(0, 359, 0), fieldOfView = 60 };
+            var target = new TownDriveCameraFrame { position = Vector3.forward, rotation = Quaternion.Euler(0, 1, 0), fieldOfView = 65 };
+            spring.Follow(start, .016f, false, true);
+            var first = spring.Follow(target, .016f, false, false);
+            Assert.That(first.position.z, Is.InRange(.001f, .999f));
+            Assert.That(Quaternion.Angle(first.rotation, target.rotation), Is.LessThan(2f));
+            Assert.That(spring.Follow(target, .1f, true, false).position, Is.EqualTo(first.position));
+            for (int i = 0; i < 60; i++)
+            {
+                var next = spring.Follow(target, 1f / 60, false, false);
+                Assert.That(next.position.z, Is.InRange(first.position.z, 1f));
+                first = next;
+            }
+            Assert.That(first.position.z, Is.EqualTo(1f).Within(.001));
+            var seat = TownDriveCameraFrame.At(default, true, 0, 0);
+            Assert.That(spring.Follow(seat, 0, false, true).position, Is.EqualTo(TownDriveCameraFrame.DriverEye));
+        }
+
         [Test] public void FrameCadencePreservesFixedTicksAndSharedCabinEye()
         {
             var a=new TownDriveSession(data);var b=new TownDriveSession(data);

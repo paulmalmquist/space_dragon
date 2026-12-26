@@ -14,6 +14,7 @@ namespace SpaceDragon.Playground
         public float yaw;
         public HeroMode mode;
         public Vector3 velocity;
+        internal bool contactMotion;
         public HeroEvent events;
         public float impact;
         public bool hasAnchor;
@@ -67,6 +68,9 @@ namespace SpaceDragon.Playground
         private float glance, nod, gesture;
         private float blink, nextBlink = 2.2f;
         private uint blinkSeed = 7;
+        private Transform plantedFoot;
+        private Vector3 plantedAt, plantOffset;
+        private float plantLift;
 
         public bool Bound => bound;
         public float Swing => swing;
@@ -204,16 +208,23 @@ namespace SpaceDragon.Playground
             // Loop weights follow ground speed; in the air the legs settle to the standing loop.
             if (grounded) PersonMotion.LocomotionWeights(planar, wanted);
             else { wanted[0] = 1; wanted[1] = wanted[2] = wanted[3] = 0; }
+            // The house stand-in reaches 95% of the next pose in 0.20 seconds.
+            double blendRate = !grounded ? PersonMotionData.AirBlendRate : frame.contactMotion ? 15 : PersonMotionData.BlendRate;
             double total = 0;
             for (int index = 0; index < weights.Length; index++)
             {
-                weights[index] = snap ? wanted[index] : PersonMotion.Damp(weights[index], wanted[index], grounded ? PersonMotionData.BlendRate : PersonMotionData.AirBlendRate, dt);
+                weights[index] = snap ? wanted[index] : PersonMotion.Damp(weights[index], wanted[index], blendRate, dt);
                 total += weights[index];
             }
             for (int index = 0; index < weights.Length; index++) weights[index] /= total;
             float idleDuration = library.clips[0].duration;
             idleTime = Mathf.Repeat(idleTime + dt, idleDuration);
-            if (grounded) stride = Mathf.Repeat(stride + dt * (float)PersonMotion.StrideCyclesPerSecond(weights, planar), 1);
+            if (grounded)
+            {
+                double cycles = frame.contactMotion ? PersonMotion.ContactCyclesPerSecond(weights, planar)
+                    : PersonMotion.StrideCyclesPerSecond(weights, planar);
+                stride = Mathf.Repeat(stride + dt * (float)cycles, 1);
+            }
 
             if ((frame.events & HeroEvent.Land) != 0) squash = Mathf.Min(1, 0.4f + frame.impact / 20);
             squash = Mathf.Max(0, squash - dt * (float)PersonMotionData.LandRecover);
@@ -321,6 +332,7 @@ namespace SpaceDragon.Playground
                 float sole = Mathf.Min(heel, Mathf.Min(leftToe.position.y, rightToe.position.y)) - frame.position.y;
                 float support = 1 - (float)(weights[2] + weights[3]) * Mathf.SmoothStep(0, 1, (sole - 0.025f) / 0.055f);
                 body.localPosition -= Vector3.up * (Mathf.Clamp(sole, -0.045f, 0.035f) * support);
+                if (frame.contactMotion) PlantShoe(frame.position, snap, dt);
             }
             PresentAttention(frame, right, ahead, planar, dt, snap, grounded, idleDuration);
 
@@ -367,6 +379,48 @@ namespace SpaceDragon.Playground
             SetShapes(browShapes, awe * 0.45f);
             SetShapes(jawShapes, awe * 0.16f + Mathf.Min(1, joy) * 0.1f);
             SetShapes(smileShapes, Mathf.Min(1, joy) * 0.8f + awe * 0.25f);
+        }
+
+        // Hold the lower shoe through weight transfer. Hysteresis keeps
+        // nearly level feet from trading support every frame. Corrections
+        // are limited to the visual body, never the controller or its yaw.
+        private void PlantShoe(Vector3 feet, bool snap, float dt)
+        {
+            if (snap) { plantedFoot = null; plantOffset = Vector3.zero; }
+            float left = Mathf.Min(leftAnkle.position.y - .0803f, leftToe.position.y);
+            float right = Mathf.Min(rightAnkle.position.y - .0803f, rightToe.position.y);
+            bool useLeft = left < right + (plantedFoot == leftToe ? .014f : plantedFoot == rightToe ? -.014f : 0);
+            var foot = useLeft ? leftToe : rightToe;
+            float height = useLeft ? left : right;
+            float lift = 0;
+            if (height > feet.y + .045f)
+            {
+                // The run includes a short airborne interval.
+                plantedFoot = null;
+                plantOffset *= Mathf.Exp(-18 * dt);
+            }
+            else
+            {
+                if (plantedFoot != foot)
+                {
+                    plantedFoot = foot;
+                    plantedAt = foot.position + plantOffset;
+                }
+                Vector3 error = plantedAt - foot.position;
+                error.y = 0;
+                plantOffset = Vector3.ClampMagnitude(error, .05f);
+                // Probe only a shallow patch around the support foot. The
+                // existing controller floor remains the fallback on a lift.
+                var origin = foot.position + plantOffset;
+                origin.y = feet.y + .16f;
+                if (Physics.Raycast(origin, Vector3.down, out var hit, .32f, ~0, QueryTriggerInteraction.Ignore)
+                    && hit.normal.y > .7f && !(hit.collider is CharacterController))
+                {
+                    lift = Mathf.Clamp(hit.point.y - height, -.045f, .045f);
+                }
+            }
+            plantLift = snap ? lift : Damp(plantLift, lift, 24, dt);
+            body.position += plantOffset + Vector3.up * plantLift;
         }
 
         // Match the angular limits and peripheral falloff in contact-pose.ts.
