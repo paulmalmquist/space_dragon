@@ -22,7 +22,7 @@ namespace SpaceDragon.FrontDoor
         bool inGame, loading, resuming, lessMotion, words, sound, retrySave;
         CursorLockMode oldLock;
         bool oldVisible;
-        float oldTimeScale;
+        float oldTimeScale, retryAt;
         GameObject yard;
         AudioSource song;
 
@@ -139,9 +139,8 @@ namespace SpaceDragon.FrontDoor
         {
             // Leave the scene alive on failed writes. Its in-memory checkpoint
             // remains available for another tap on Home.
-            if (panel == DoorPanel.Playing) Pause();
-            if (!StoryBridge.Flush()) { SaveWarning(); return; }
-            SaveProgress();
+            bool saved = panel == DoorPanel.Playing ? Pause() : TryCheckpoint();
+            if (!saved) return;
             loading = true;
             SceneManager.LoadSceneAsync(TitleScene, LoadSceneMode.Single);
         }
@@ -149,18 +148,36 @@ namespace SpaceDragon.FrontDoor
         static bool StorageError(Exception e) => e is IOException || e is InvalidDataException ||
             e is UnauthorizedAccessException || e is NotSupportedException;
 
+        // A scene must be durable before its campaign milestone can advance.
+        // A failed attempt leaves the live scene available for play and retry.
+        bool TryCheckpoint()
+        {
+            try
+            {
+                if (StoryBridge.Flush())
+                {
+                    SaveProgress();
+                    if (retrySave) { retrySave = false; problem = null; }
+                    return true;
+                }
+            }
+            catch (Exception e) when (StorageError(e)) { }
+            SaveWarning();
+            return false;
+        }
+
         void SaveWarning()
         {
             problem = "Could not save. Try again.";
             retrySave = true;
+            retryAt = Time.realtimeSinceStartup + 2f;
             if (rehearsal != 0) Fail("storage");
         }
 
         void OnApplicationQuit()
         {
             if (!inGame || loading) return;
-            try { StoryBridge.Flush(); SaveProgress(); }
-            catch (Exception e) when (StorageError(e)) { Debug.LogWarning("[FrontDoor] Checkpoint not written."); }
+            if (!TryCheckpoint()) Debug.LogWarning("[FrontDoor] Checkpoint not written.");
         }
 
         void Show(DoorPanel next)
@@ -174,7 +191,7 @@ namespace SpaceDragon.FrontDoor
             }
         }
 
-        void Pause()
+        bool Pause()
         {
             oldVisible = Cursor.visible;
             oldLock = Cursor.lockState;
@@ -183,11 +200,13 @@ namespace SpaceDragon.FrontDoor
             AudioListener.pause = true;
             Time.timeScale = 0;
             Show(DoorPanel.Paused);
+            return TryCheckpoint();
         }
 
         void Resume()
         {
             resuming = false;
+            if (retrySave) TryCheckpoint();
             StoryBridge.SetPaused(false);
             Time.timeScale = oldTimeScale;
             AudioListener.pause = false;
@@ -211,19 +230,13 @@ namespace SpaceDragon.FrontDoor
         {
             if (action == DoorAction.None || loading) return;
             if (campaign == null) { OpenTitle(); return; }
-            if (retrySave && (action == DoorAction.Home || action == DoorAction.Play))
-            {
-                if (inGame && action == DoorAction.Home && !StoryBridge.Flush()) { SaveWarning(); return; }
-                SaveProgress();
-                retrySave = false;
-                problem = null;
-            }
             switch (action)
             {
                 case DoorAction.Play:
                     if (inGame) { resuming = true; return; }
                     if (campaign.NeedsRecovery) { Show(DoorPanel.Options); return; }
                     campaign.Begin();
+                    if (retrySave) { retrySave = false; problem = null; }
                     if (campaign.Title.DayCard && panel != DoorPanel.Morning) Show(DoorPanel.Morning);
                     else { campaign.AcknowledgeDay(); Enter(campaign.Title.Next); }
                     break;
@@ -268,15 +281,21 @@ namespace SpaceDragon.FrontDoor
                 if (loading) return;
                 if (resuming)
                 {
-                    if (Gamepad.current?.startButton.isPressed != true &&
+                    // Consume the whole menu gesture before enabling the scene.
+                    if (Keyboard.current?.escapeKey.isPressed != true &&
+                        Keyboard.current?.enterKey.isPressed != true &&
+                        Keyboard.current?.spaceKey.isPressed != true &&
+                        Gamepad.current?.buttonEast.isPressed != true &&
+                        Gamepad.current?.startButton.isPressed != true &&
                         Gamepad.current?.buttonSouth.isPressed != true &&
                         Mouse.current?.leftButton.isPressed != true) Resume();
                     return;
                 }
-                if (panel == DoorPanel.Playing && StoryBridge.Ready && !retrySave)
+                if (panel == DoorPanel.Playing && StoryBridge.Ready)
                 {
-                    SaveProgress();
-                    if ((route == FrontDoorRoute.Opening || route == FrontDoorRoute.Blocks ||
+                    if (!retrySave) SaveProgress();
+                    else if (Time.realtimeSinceStartup >= retryAt) TryCheckpoint();
+                    if (!retrySave && (route == FrontDoorRoute.Opening || route == FrontDoorRoute.Blocks ||
                         route == FrontDoorRoute.Drive) && campaign.Title.Next != route)
                     {
                         Home();

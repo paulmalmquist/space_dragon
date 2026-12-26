@@ -315,13 +315,12 @@ namespace SpaceDragon.FirstContact
         protected IEnumerator Holding(Func<Vector3> at, float seconds, Action<float> what, string hint = null, float sink = .35f, float patience = 9)
         {
             var mine = Ask("space", at, true);
-            float t = 0; bool hinted = hint == null, helping = false; float waiting = 0;
+            float t = 0; bool hinted = hint == null; var assist = new StoryAssist();
             while (t < 1)
             {
+                bool helping = assist.Step(step, Down, patience, seconds);
                 bool now = Down || helping;
-                if (!now) waiting += step; else if (held) waiting = 0;
-                if (!hinted && waiting > 4.5f) { hinted = true; Talk(hint); }
-                if (waiting > patience) helping = true;
+                if (!hinted && assist.Idle > 4.5f) { hinted = true; Talk(hint); }
                 t = Mathf.Clamp01(t + step * (now ? 1 / seconds : -sink / seconds));
                 mine.fill = t;
                 what(t);

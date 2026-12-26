@@ -132,6 +132,28 @@ namespace SpaceDragon.TownDrive.Runtime.Tests
             Assert.That(state.speed, Is.GreaterThan(0));
         }
 
+        [Test] public void AutomaticRecoveryAtHomeRequiresAnotherStopBeforeMerging()
+        {
+            // The first checkpoint is after the court. Getting stuck before it
+            // brings the van back to the driveway with the guide still active.
+            var state = Lane(75, 0);
+            var blocked = new[] { new DriveObstacle {
+                x = state.x + 2 * Math.Sin(state.yaw), z = state.z + 2 * Math.Cos(state.yaw), radius = 1
+            } };
+            for (int i = 0; i < 180 && state.routeS > 5; ++i)
+                state = guide.Step(state, Gas, null, blocked);
+            Assert.That(state.routeS, Is.Zero, "A blocked van must return to its home checkpoint.");
+            Assert.That(state.checkpointId, Is.EqualTo("home"));
+
+            for (int i = 0; i < 300; ++i) state = guide.Step(state, Gas, null, null);
+            Assert.That(state.routeS, Is.EqualTo(data.route.turns[0].approachS).Within(.25));
+            Assert.That(guide.AtStop && guide.WaitingForRelease, Is.True);
+            Assert.That(state.speed, Is.Zero);
+            state = guide.Step(state, default, null, null);
+            state = guide.Step(state, Gas, null, null);
+            Assert.That(state.speed, Is.GreaterThan(0));
+        }
+
         [Test] public void GuideOffIsIdenticalToNormalDrivingAndManualSteeringHasPriority()
         {
             var state = Lane(75, 6);

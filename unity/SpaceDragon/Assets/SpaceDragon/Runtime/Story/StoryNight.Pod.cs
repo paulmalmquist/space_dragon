@@ -195,7 +195,8 @@ namespace SpaceDragon.FirstContact
             Watch(lyla, () => Vector3.zero);
             Drift(() => new View(new Vector3(4.05f, 1.32f, 1.55f), pod.position + new Vector3(-.05f, 1.22f, -.05f), 40), 1.5f, .4f);
             foreach (var one in new[] { paul, maria, luke, luna }) Watch(one, () => ghost.root.position);
-            Vector2 at = new Vector2(-.46f, .20f), speed = Vector2.zero; int found = 0; float hold = 0, alone = 0; bool hinted = false;
+            Vector2 at = new Vector2(-.46f, .20f), speed = Vector2.zero; int found = 0; float hold = 0; bool hinted = false;
+            var assist = new StoryAssist();
             Vector3 middle() => pod.position + new Vector3(0, 1.28f, 0);
             Vector3 Where() => middle() + lens.transform.right * at.x + lens.transform.up * at.y;
             Watch(lyla, Where); Point(lyla, Where);
@@ -226,10 +227,10 @@ namespace SpaceDragon.FirstContact
                 var goal = new Vector2(Vector3.Dot(target, lens.transform.right), Vector3.Dot(target, lens.transform.up));
                 wish = Vector2.ClampMagnitude((goal - at) * 6, 1);
                 var push = Steer; bool moving = push.magnitude > .15f;
-                alone = moving ? 0 : alone + step;
+                bool helping = assist.Step(step, moving, 10, 4);
                 if (moving && ask == mine && mine.age > 1.2f) Asked();
-                if (!hinted && alone > 6) { hinted = true; Talk("h06"); }
-                if (alone > 10) push = wish * .6f;                        // it finds its own way in the end
+                if (!hinted && assist.Idle > 6) { hinted = true; Talk("h06"); }
+                if (helping) push = wish * .6f;
                 // It leans toward what matters, and never overshoots by much.
                 var need = goal - at; float near = Mathf.Clamp01(1 - need.magnitude / .30f);
                 speed = Vector2.Lerp(speed, push * .85f + need * (2.2f * near + (hold > 0 ? 3 : 0)), 1 - Mathf.Exp(-9 * step));
@@ -240,6 +241,7 @@ namespace SpaceDragon.FirstContact
                 {
                     hold = 0; voice.Play("ding", .9f, 1 + .12f * found); voice.Play("note" + (found * 2 + 1), .6f);
                     fx.Burst(ghost.Spot(Missing[found]), 34, Color.Lerp(Ice, Gold, .3f), 1.3f, .008f, .8f, 0, 2.4f, .04f);
+                    assist.NextTarget();
                     int which = found++;
                     Go(Over(.9f, t => { if (which == 0) ghost.Tail = t; else if (which == 1) ghost.Wing = t; else ghost.Legs = t; }));
                     lyla.Feel("smile", 1);

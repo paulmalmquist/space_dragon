@@ -28,6 +28,8 @@
     <Compile Include="$(SpaceDragonAssets)/Runtime/ContactMotion.cs" />
     <Compile Include="$(SpaceDragonAssets)/Runtime/ContactScanLayout.cs" />
     <Compile Include="ContactMotionTests.cs" />
+    <Compile Include="$(SpaceDragonAssets)/Runtime/Story/StorySession.cs" />
+    <Compile Include="StorySessionTests.cs" />
     <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.11.1" />
     <PackageReference Include="NUnit" Version="3.14.0" />
     <PackageReference Include="NUnit3TestAdapter" Version="4.6.0" />

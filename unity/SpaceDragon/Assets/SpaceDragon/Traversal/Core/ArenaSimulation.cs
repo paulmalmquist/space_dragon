@@ -438,7 +438,8 @@ namespace SpaceDragon.Traversal
                     if (robot.kind == RobotKind.Sentry)
                     {
                         // The floodlight's catch: Luke is held for a moment and set down out of sight. Nothing is lost.
-                        if (targetable && state.pounceId.Length == 0 && state.oop == OopPhase.None)
+                        if (targetable && state.pounceId.Length == 0 && state.oop == OopPhase.None &&
+                            TrialAt(layout, hero.x, hero.z) == spec.trial)
                         {
                             state.held = rules.holdSeconds; state.seen = true; state.catches += 1; state.events |= ArenaEvent.Caught;
                             var still = hero.Clone();
@@ -499,7 +500,9 @@ namespace SpaceDragon.Traversal
                     double ox = hero.x - robot.x, oz = hero.z - robot.z;
                     double reach = profile.hit + TraversalTuning.Default.radius;
                     bool overlapping = ox * ox + oz * oz < reach * reach && hero.y < robot.y + profile.height + 0.3 && hero.y + TraversalTuning.Default.height > robot.y;
-                    if (overlapping && targetable) HitLuke(layout, state, robot, robot.strikeX, robot.strikeZ);
+                    // The exit grace period keeps the attempt alive, but a strike must stop at the line.
+                    if (overlapping && targetable && TrialAt(layout, hero.x, hero.z) == spec.trial)
+                        HitLuke(layout, state, robot, robot.strikeX, robot.strikeZ);
                     if (blocked || robot.travelled >= robot.timer || (overlapping && targetable))
                     {
                         robot.mode = RobotMode.Recover;
@@ -1104,6 +1107,7 @@ namespace SpaceDragon.Traversal
                     if (hide == null && layout.hides.Length > 0) hide = layout.hides[0];
                     state.held = 0; state.mercy = rules.mercy; state.events |= ArenaEvent.Release;
                     state.hero = hide != null ? HeroSimulation.Create(world, hide.x, hide.z, hide.yaw) : HeroSimulation.Create(world, world.spawn.x, world.spawn.z, world.spawn.yaw);
+                    state.hero.jumpHeld = input.jump; // Holding through the catch is not a second press.
                 }
             }
             else if (state.pounceId.Length > 0) StepPounce(layout, state, dt);

@@ -14,7 +14,9 @@ One continuous scene, about six minutes, from the title to bed. It runs inside t
 | Sound off and on | M | |
 | Words on screen | C | |
 
-Nothing has to be read and nothing can be lost. Every wait finishes by itself. If nobody presses anything after the title, the chapter still reaches the end, in about seven minutes. The game remembers the last scene and starts there next time.
+Nothing has to be read and nothing can be lost. Every wait finishes by itself. If nobody presses anything after the title, the chapter still reaches the end, in about seven minutes. The game remembers the last scene, including Goodnight, and starts there next time. A completed chapter resets to the start.
+
+A right trigger press works at the title and on prompts. Holding it keeps a lift going. Repeated taps still get help. The scanner assists after ten idle seconds or fourteen seconds of unsuccessful steering. After an assisted find, the next target gives the player four seconds to aim independently. Staying idle keeps help on.
 
 ## What happens, in order
 
@@ -58,7 +60,7 @@ Nothing has to be read and nothing can be lost. Every wait finishes by itself. I
 
 ## Checking it
 
-These switches go on the player's command line.
+These switches go on the player's command line. They leave the normal checkpoint alone. A live peek can read that checkpoint. Film and snapshot runs play automatically.
 
 | Switch | What it does |
 | --- | --- |

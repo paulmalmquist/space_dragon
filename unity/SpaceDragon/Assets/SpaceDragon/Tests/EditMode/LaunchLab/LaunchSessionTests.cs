@@ -173,6 +173,31 @@ namespace SpaceDragon.LaunchLab.Tests
         }
 
         [Test]
+        public void FrequentMediaSamplesStillCountAsProgressUntilPlaybackReallyStalls()
+        {
+            var state = new LaunchSession();
+            foreach (bool stall in new[] { false, true })
+            {
+                int run = state.Begin(LaunchMode.BlenderURL);
+                state.MarkLaunchReady(run);
+                state.MarkVideoPrepared(run);
+                Advance(state, 3.1);
+                state.ObserveVideoFrame(run, 0);
+                const int hz = 240;
+                for (int i = 1; i <= 7 * hz; i++)
+                {
+                    state.Tick(1d / hz);
+                    state.ObserveVideoTime(run, stall && i > hz / 2 ? 0.5 : (double)i / hz);
+                    if (i == 6 * hz + hz / 4) Assert.That(state.VideoFallback, Is.False);
+                }
+                Assert.That(state.VideoFallback, Is.EqualTo(stall));
+                Assert.That(state.Phase, Is.EqualTo(LaunchPhase.Timeline));
+                if (!stall) Assert.That(state.SequenceTime, Is.EqualTo(LaunchSession.VideoEnd));
+                Assert.That(state.HandoffCount, Is.Zero);
+            }
+        }
+
+        [Test]
         public void FailedAndStalledVideosFallBackWithoutUnlockingFlight()
         {
             foreach (bool began in new[] { false, true })
@@ -225,6 +250,28 @@ namespace SpaceDragon.LaunchLab.Tests
             var reloaded = new LaunchSession();
             Assert.That(reloaded.Phase, Is.EqualTo(LaunchPhase.Idle));
             Assert.That(reloaded.HandoffCount, Is.Zero);
+        }
+
+        [Test]
+        public void OrbitTimeoutStillAcceptsLaunchAfterFocusLoss()
+        {
+            var state = new LaunchSession();
+            int failed = state.Begin(LaunchMode.InEngine);
+            state.RequestSkip();
+            Advance(state, LaunchSession.PrepareTimeout + 0.1);
+            Assert.That(state.Phase, Is.EqualTo(LaunchPhase.Failed));
+            state.SetPaused(true);
+            Assert.That(state.AtLaunchMenu, Is.True);
+            Assert.That(state.Paused, Is.False, "The retry menu has no Resume button.");
+
+            int retry = state.Begin(LaunchMode.InEngine);
+            Assert.That(state.AtLaunchMenu, Is.False);
+            state.MarkDestinationReady(failed);
+            state.RequestSkip();
+            Assert.That(state.TryCompleteHandoff(), Is.False);
+            state.MarkDestinationReady(retry);
+            Assert.That(state.TryCompleteHandoff(), Is.True);
+            Assert.That(state.HandoffCount, Is.EqualTo(1));
         }
 
         [Test]

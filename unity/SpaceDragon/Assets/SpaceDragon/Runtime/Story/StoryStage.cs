@@ -1,7 +1,6 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
-using System.Globalization;
 using System.IO;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -15,6 +14,7 @@ namespace SpaceDragon.FirstContact
     /// </summary>
     internal abstract partial class StoryStage : MonoBehaviour
     {
+        private static readonly StorySession Session = new StorySession(Environment.GetCommandLineArgs());
         private static readonly string[] Turned = { "-phase0Journey", "-frontDoorRehearsal", "-firstContactBenchmark", "-storyOff" };
 
         /// <summary>The story runs wherever its files are, unless an older test asked for the older flow.</summary>
@@ -32,9 +32,7 @@ namespace SpaceDragon.FirstContact
         /// <summary>Opens the book where the family stopped.</summary>
         public static void Begin(Camera lens, Transform hero)
         {
-            string say = StoryShots.Argument("-storyChapter");
-            bool watching = say != null || StoryShots.Argument("-storyFilm") != null || StoryShots.Argument("-storySnap") != null || StoryShots.Argument("-storyAuto") != null;
-            int chapter = say != null ? int.Parse(say, CultureInfo.InvariantCulture) : watching ? 1 : PlayerPrefs.GetInt(SavedChapter, 1);
+            int chapter = Session.Chapter(PlayerPrefs.GetInt(SavedChapter, 1));
             Open(new StoryCompany { lens = lens, hero = hero }, chapter, true);
         }
         private const string SavedChapter = "SpaceDragon.Story.Chapter";
@@ -132,10 +130,7 @@ namespace SpaceDragon.FirstContact
         {
             cover = 1;
             film = StoryShots.Argument("-storyFilm"); snap = StoryShots.Argument("-storySnap");
-            auto = StoryShots.Argument("-storyAuto") != null;
-            string say = StoryShots.Argument("-storyBeat");
-            int from = say == null || !withTitle ? -1 : int.Parse(say, CultureInfo.InvariantCulture);
-            bool jump = from >= 0;
+            auto = Session.Automatic;
             if (!company.gathered)
             {
                 QualitySettings.skinWeights = SkinWeights.FourBones;
@@ -161,7 +156,7 @@ namespace SpaceDragon.FirstContact
                 if (voice[name].Seconds < 4 && voice[name].clip == null) { voice.Ready(name); if (!Watched && Time.realtimeSinceStartup - lastFrame > .02f) { yield return null; lastFrame = Time.realtimeSinceStartup; } }
             if (Watched) { voice.Mute = true; OpenFilm(); }
             ready = true;
-            if (from < 0) from = auto || Watched || !withTitle ? 0 : Mathf.Clamp(PlayerPrefs.GetInt(Saved, 0), 0, Scenes.Length - 2);
+            int from = Session.StartBeat(withTitle, PlayerPrefs.GetInt(Saved, 0), Scenes.Length, out bool jump);
             Go(Play(from, jump));
         }
         private float lastFrame; private int paintFrom, picturesFrom;
@@ -177,11 +172,11 @@ namespace SpaceDragon.FirstContact
             for (int b = from; b < scenes.Length; b++)
             {
                 Mark(b);
-                if (!auto) { PlayerPrefs.SetInt(SavedChapter, chapter); PlayerPrefs.SetInt(Saved, b); PlayerPrefs.Save(); }
+                if (Session.CanSave) { PlayerPrefs.SetInt(SavedChapter, chapter); PlayerPrefs.SetInt(Saved, b); PlayerPrefs.Save(); }
                 yield return scenes[b]();
             }
             Note("end");
-            if (!auto) { PlayerPrefs.SetInt(Saved, 0); PlayerPrefs.SetInt(SavedChapter, chapter < Chapters ? chapter + 1 : 1); PlayerPrefs.Save(); }
+            if (Session.CanSave) { PlayerPrefs.SetInt(Saved, 0); PlayerPrefs.SetInt(SavedChapter, chapter < Chapters ? chapter + 1 : 1); PlayerPrefs.Save(); }
             if (Watched && StoryShots.Argument("-storyLoop") == null) { filming = false; Application.Quit(); yield break; }
             Strike();
             handedOn = true;
@@ -254,14 +249,14 @@ namespace SpaceDragon.FirstContact
                 if (keys.upArrowKey.isPressed || keys.wKey.isPressed) way.y += 1;
                 if (keys.downArrowKey.isPressed || keys.sKey.isPressed) way.y -= 1;
                 if (any || way != Vector2.zero) pad = false;
-                if (keys.mKey.wasPressedThisFrame) voice.Master = voice.Master > 0 ? 0 : 1;
+                if (keys.mKey.wasPressedThisFrame) voice.ToggleSound();
                 if (keys.cKey.wasPressedThisFrame) words = !words;
                 if (keys.escapeKey.wasPressedThisFrame) { if (paused) Application.Quit(); else Hold(true); return; }
             }
             if (mouse != null) { now |= mouse.leftButton.wasPressedThisFrame; down |= mouse.leftButton.isPressed; }
             if (stick != null)
             {
-                bool any = stick.buttonSouth.wasPressedThisFrame;
+                bool any = stick.buttonSouth.wasPressedThisFrame || stick.rightTrigger.wasPressedThisFrame;
                 now |= any; down |= stick.buttonSouth.isPressed || stick.rightTrigger.isPressed;
                 var lean = stick.leftStick.ReadValue(); if (lean.magnitude < .22f) lean = stick.dpad.ReadValue();
                 if (lean.magnitude > .22f) { way += lean; pad = true; }
@@ -275,7 +270,7 @@ namespace SpaceDragon.FirstContact
 
         private void Hold(bool on)
         {
-            paused = on; held = pressed = false;
+            paused = on; held = pressed = false; steer = Vector2.zero;
             AudioListener.pause = on;
         }
         private void OnApplicationFocus(bool on) { if (!on && ready && !Watched && !Application.runInBackground && beat > 0) Hold(true); }

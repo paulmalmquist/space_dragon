@@ -55,7 +55,11 @@ namespace SpaceDragon.TownDrive
             double brake = DriveMath.Clean(input.brake, 0, 1);
             // Require one neutral tick at the sign, then a deliberate press.
             bool neutral = gas == 0 && brake == 0 && !input.handbrake;
-            if (state.routeS > firstStop + 2) leftStop = true;
+            // A stuck van can respawn at home without replacing this guide.
+            // Re-arm on the approach, keeping a margin around the stop line
+            // so a deliberate restart from the sign stays cleared.
+            if (state.routeS < firstStop - 2) leftStop = false;
+            else if (state.routeS > firstStop + 2) leftStop = true;
             if (AtStop && neutral) WaitingForRelease = false;
             if (AtStop && !WaitingForRelease && gas > 0 && brake == 0 && !input.handbrake)
             {

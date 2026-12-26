@@ -148,6 +148,8 @@ Newest at the bottom. One entry per cycle.
 
 **December 26, Oscar braking jets.** The four forward plumes now start in the engine casings and point away from the intakes. [The regression checks](../reports/2026-12-26-oscar-brake-jets/README.md) cover each jet and the clearance at the nose. All 297 Dogfight rules passed. The Unity visual check is open. The fix uses the existing propulsion switch and original project geometry.
 
+**December 26, whole game.** This [pass](../reports/2026-12-26-whole-game/README.md) includes controls, scanner assistance and checkpoint recovery in `Runtime/Story`. StoryData, dialogue and chapter order stay as written.
+
 ## Tracking updates
 
 SD-155 is in the ledger and the inbox now, pointing here for Paul's words. Still to do when it's safe:

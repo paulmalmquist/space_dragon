@@ -65,10 +65,13 @@ namespace SpaceDragon.Traversal
         /// <summary>Presses seen between frames. Each is delivered as a real edge on a later step.</summary>
         public void PressJump()
         {
+            if (State.held > 0)
+            {
+                // A tap during a catch can give feedback, but must not queue a jump from hiding.
+                pendingFrozenTap = Layout.answerPresses;
+                return;
+            }
             if (pendingJump < 2) pendingJump++;
-            // The frozen hero may still be holding the jump that led to the catch.
-            // Answer a physical tap without consuming or changing the movement queue.
-            if (Layout.answerPresses && State.held > 0) pendingFrozenTap = true;
         }
         public void PressAction() { if (pendingAction < 2) pendingAction++; }
         public void PressPounce() { if (pendingPounce < 2) pendingPounce++; }
@@ -110,11 +113,11 @@ namespace SpaceDragon.Traversal
                     moveX = moveX, moveZ = moveZ, jump = jump, power = powerHeld, action = action, pounce = pounce, sidekick = sidekick, aimX = aimX, aimZ = aimZ,
                 });
                 FrameEvents |= State.events;
+                if ((State.events & ArenaEvent.Caught) != 0) pendingJump = 0;
                 FrameAnswers |= State.experimentAnswers;
                 if (pendingFrozenTap) FrameAnswers |= ArenaAnswer.JumpSpark;
                 pendingFrozenTap = false;
-                FrameHeroEvents |= Layout.answerPresses
-                    ? ArenaSimulation.StepHeroEvents(Previous, State) : State.hero.events;
+                FrameHeroEvents |= ArenaSimulation.StepHeroEvents(Previous, State);
                 accumulator -= TraversalTuning.Step;
             }
             UpdateCandidate(powerHeld);

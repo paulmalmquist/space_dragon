@@ -121,7 +121,7 @@ namespace SpaceDragon.FrontDoor
             if (launch != null) launch.SetPaused(value);
             if (value)
             {
-                Flush();
+                // The host checkpoints once the pause controls are available.
                 foreach (var root in SceneManager.GetActiveScene().GetRootGameObjects())
                 foreach (var script in root.GetComponentsInChildren<MonoBehaviour>())
                 {

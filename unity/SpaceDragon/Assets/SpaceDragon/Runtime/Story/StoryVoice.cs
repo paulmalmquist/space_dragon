@@ -28,8 +28,18 @@ namespace SpaceDragon.FirstContact
         private readonly List<AudioSource> pool = new List<AudioSource>();
         private readonly Dictionary<string, Layer> layers = new Dictionary<string, Layer>();
         private readonly GameObject home;
-        public float Master = 1, Duck = 1;
-        public bool Mute;
+        public float Duck = 1;
+        public bool Mute; // Offline capture skips playback entirely.
+        private bool silenced;
+
+        public void ToggleSound()
+        {
+            // Keep every clip in sync, including dialogue already under way.
+            silenced = !silenced;
+            foreach (var source in pool) source.mute = silenced;
+            foreach (var layer in layers.Values) layer.source.mute = silenced;
+        }
+
         private double clock;
         public StreamWriter Log;           // for filming: what sounded, and when
 
@@ -101,7 +111,8 @@ namespace SpaceDragon.FirstContact
                 free.playOnAwake = false; free.spatialBlend = 0;
                 pool.Add(free);
             }
-            free.clip = Clip(take); free.volume = volume * Master; free.pitch = pitch; free.panStereo = pan; free.loop = false;
+            free.clip = Clip(take); free.volume = volume; free.pitch = pitch; free.panStereo = pan; free.loop = false;
+            free.mute = silenced;
             free.Play();
         }
 
@@ -115,6 +126,7 @@ namespace SpaceDragon.FirstContact
                 layer = new Layer { source = home.AddComponent<AudioSource>(), name = name };
                 layer.source.playOnAwake = false; layer.source.spatialBlend = 0; layer.source.volume = 0;
                 layer.source.clip = Clip(this[name]); layer.source.loop = loop; layer.source.pitch = pitch;
+                layer.source.mute = silenced;
                 if (!Mute) layer.source.Play();
                 layers[name] = layer;
             }
@@ -134,7 +146,7 @@ namespace SpaceDragon.FirstContact
                 var layer = pair.Value;
                 layer.now = Mathf.MoveTowards(layer.now, layer.goal, layer.speed * seconds);
                 bool music = pair.Key.StartsWith("m_");
-                if (layer.source != null) layer.source.volume = layer.now * Master * (music ? Duck : 1);
+                if (layer.source != null) layer.source.volume = layer.now * (music ? Duck : 1);
                 if (layer.now <= 0 && layer.goal <= 0) (done = done ?? new List<string>()).Add(pair.Key);
             }
             if (done != null) foreach (string name in done) { UnityEngine.Object.Destroy(layers[name].source); layers.Remove(name); }

@@ -203,8 +203,7 @@ namespace SpaceDragon.LaunchLab
         private void Begin(LaunchMode mode, string url, bool replay)
         {
             if (!initialized) return;
-            bool active = session.Phase != LaunchPhase.Idle && session.Phase != LaunchPhase.Exited && session.Phase != LaunchPhase.Failed && session.Phase != LaunchPhase.Flight;
-            if (active && !replay) return;
+            if (!session.AtLaunchMenu && session.Phase != LaunchPhase.Flight && !replay) return;
             if (session.Phase == LaunchPhase.Flight) replayReturn = flight.Capture();
             else if (!replay) replayReturn = null;
             DisposeVideo();
@@ -229,6 +228,7 @@ namespace SpaceDragon.LaunchLab
             metrics.SetPaused(false);
             metrics.Reset();
             EnsureOrbitLoading();
+            if (session.Phase == LaunchPhase.Failed) return;
             if (mode != LaunchMode.InEngine)
             {
                 if (reducedMotion) session.FailVideo(generation, "Reduced motion uses the steady live camera.");
@@ -372,7 +372,7 @@ namespace SpaceDragon.LaunchLab
             if (session.Paused) return;
             float seconds = Mathf.Min(Time.unscaledDeltaTime, 0.05f);
             transitionCover = Mathf.Max(0, transitionCover - seconds);
-            if (session.Phase == LaunchPhase.Idle || session.Phase == LaunchPhase.Exited)
+            if (session.AtLaunchMenu)
             {
                 if (input.action) StartLaunch();
                 return;
@@ -642,7 +642,7 @@ namespace SpaceDragon.LaunchLab
             menuScroll = GUILayout.BeginScrollView(menuScroll);
             GUILayout.Label("SPACE DRAGON · LAUNCH REHEARSAL");
             if (!initialized) GUILayout.Label(initializationError.Length > 0 ? initializationError : "Preparing the dragon…");
-            else if (session.Phase == LaunchPhase.Idle || session.Phase == LaunchPhase.Exited || session.Phase == LaunchPhase.Failed)
+            else if (session.AtLaunchMenu)
             {
                 if (session.Phase == LaunchPhase.Failed) GUILayout.Label(session.Notice);
                 GUILayout.Label("A 12-second launch, followed by safe flight. No campaign progress is changed.");

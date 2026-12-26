@@ -35,7 +35,7 @@ namespace SpaceDragon.Dogfight
         readonly float deadzone, triggerThreshold, repairHoldSeconds;
         ControllerSample previous;
         ControllerContext context;
-        bool contextKnown, repairConsumed;
+        bool contextKnown, repairConsumed, repairLeftHeld, repairRightHeld;
         float repairHeld;
         int deviceId;
         public bool Connected { get; private set; }
@@ -52,7 +52,7 @@ namespace SpaceDragon.Dogfight
         }
 
         public void RequireRelease()
-        { Armed = false; repairHeld = 0; repairConsumed = false; previous = default; }
+        { Armed = false; repairHeld = 0; repairConsumed = repairLeftHeld = repairRightHeld = false; previous = default; }
 
         // An encounter restart must not pretend the still-connected device disconnected.
         public void Reset()
@@ -114,6 +114,10 @@ namespace SpaceDragon.Dogfight
                 result.CenterAim = sample.RightStickPress && !previous.RightStickPress;
                 result.Zoom = sample.LeftTrigger >= triggerThreshold;
                 result.Boost = sample.South; result.Break = sample.East;
+                // A direction pressed for repair stays reserved until that button is released,
+                // even if Share/Create comes up first. Steering stays live throughout.
+                repairLeftHeld = sample.Left && (repairLeftHeld || (sample.Select && left));
+                repairRightHeld = sample.Right && (repairRightHeld || (sample.Select && right));
                 if (sample.Select)
                 {
                     if (Finite(dt) && dt > 0) repairHeld += dt;
@@ -129,7 +133,7 @@ namespace SpaceDragon.Dogfight
                 else
                 {
                     repairHeld = 0; repairConsumed = false;
-                    result.Throttle = (sample.Right ? 1 : 0) - (sample.Left ? 1 : 0);
+                    result.Throttle = (sample.Right && !repairRightHeld ? 1 : 0) - (sample.Left && !repairLeftHeld ? 1 : 0);
                     result.Assist = up; result.Wingman = down;
                 }
                 if (!result.RepairSelector)
