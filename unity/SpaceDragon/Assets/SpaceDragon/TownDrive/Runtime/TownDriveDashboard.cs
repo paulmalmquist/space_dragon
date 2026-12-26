@@ -11,6 +11,8 @@ namespace SpaceDragon.TownDrive.Runtime
         private readonly Texture2D texture;
         private readonly Material material;
         private readonly Mesh mesh;
+        private readonly bool livePark = Environment.GetEnvironmentVariable("SD_TOWN_FIXES") == "1";
+        private bool parked = true;
         private readonly Color32[] pixels=new Color32[128*72];
         private static readonly int[] Digits={63,6,91,79,102,109,125,7,127,111};
         private static readonly Color32 Background=new Color32(12,18,25,255),Foreground=new Color32(239,248,255,255);
@@ -45,8 +47,27 @@ namespace SpaceDragon.TownDrive.Runtime
             if((bits&32)!=0)Rect(x,y+23,4,17);
             if((bits&64)!=0)Rect(x+4,y+20,16,4);
         }
-        public void Update(double metresPerSecond)
+        public void Update(double metresPerSecond, bool inPark = true)
         {
+            if (livePark && parked != inPark)
+            {
+                // The source 768 x 256 dial has a permanent P at (272, 207).
+                // Mask just that lamp with a blank corner of the live speed texture.
+                // Keep it in the same draw call and leave the imported dial intact.
+                parked = inPark;
+                mesh.Clear();
+                mesh.vertices = new[] {
+                    new Vector3(-.062f,-.031f,0), new Vector3(.062f,-.031f,0),
+                    new Vector3(.062f,.031f,0), new Vector3(-.062f,.031f,0),
+                    new Vector3(-.072f,-.066f,0), new Vector3(-.049f,-.066f,0),
+                    new Vector3(-.049f,-.043f,0), new Vector3(-.072f,-.043f,0)
+                };
+                mesh.uv = new[] { Vector2.zero, Vector2.right, Vector2.one, Vector2.up,
+                    Vector2.zero, Vector2.zero, Vector2.zero, Vector2.zero };
+                mesh.triangles = parked ? new[]{0,2,1,0,3,2} : new[]{0,2,1,0,3,2,4,6,5,4,7,6};
+                mesh.RecalculateNormals();
+                mesh.RecalculateBounds();
+            }
             int mph=(int)Math.Round(Math.Abs(metresPerSecond)*2.236936);mph=Math.Max(0,Math.Min(99,mph));if(mph==Mph)return;Mph=mph;
             for(int i=0;i<pixels.Length;i++)pixels[i]=Background;
             if(mph<10)DrawDigit(mph,52);else{DrawDigit(mph/10,36);DrawDigit(mph%10,68);}
