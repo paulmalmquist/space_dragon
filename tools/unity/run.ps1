@@ -28,6 +28,10 @@ try {
   $logPath = Join-Path $artifactPath "$Action-$runStamp.log"
   $resultPath = Join-Path $artifactPath "editmode-results-$runStamp.xml"
   $arguments = @('-batchmode','-nographics','-projectPath',$projectPath,'-logFile',$logPath)
+  # The opt-in probe baker needs a graphics device even in batch mode.
+  if ($Action -ne 'test' -and $env:SD_HOUSE_LOOK -in @('full','lite')) {
+    $arguments = $arguments | Where-Object { $_ -ne '-nographics' }
+  }
   switch ($Action) {
     'setup' { $arguments += @('-quit','-executeMethod','SpaceDragon.Editor.FirstContactProject.Setup') }
     'test' { $arguments += @('-runTests','-testPlatform','EditMode','-assemblyNames','SpaceDragon.FirstContact.Tests','-testResults',$resultPath) }

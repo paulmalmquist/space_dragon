@@ -1,0 +1,11 @@
+{
+  "name": "SpaceDragon.Look.Editor",
+  "rootNamespace": "SpaceDragon.Look.Editor",
+  "references": [
+    "SpaceDragon.Look",
+    "Unity.RenderPipelines.Core.Editor",
+    "Unity.RenderPipelines.Core.Runtime",
+    "Unity.RenderPipelines.Universal.Runtime"
+  ],
+  "includePlatforms": ["Editor"]
+}

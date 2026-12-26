@@ -173,6 +173,7 @@ namespace SpaceDragon.TownDrive.Editor
             runtime.ConfigurePipeline(pipeline);
 
             EditorSceneManager.SaveScene(scene, ScenePath);
+            BakeStreet(camera, world, data.route.samples);
             pipelineScope.Dispose();
             AssetDatabase.SaveAssets();
             var differences = SharedDifferences(sharedBefore);
