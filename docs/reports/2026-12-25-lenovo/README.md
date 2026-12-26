@@ -62,3 +62,5 @@ The first run completed six timings and six films from the first five successful
 - **Dogfight Web** BUILT, receipt fa3bbdae89ac · 371/371 Unity checks · run 20261225-233853-201-35704. Browser play NOT TESTED in this pass.
 
 - **Dogfight** unrecorded autopilot finished (8 checks). 1280x720, 3835 frames in 63.96 s, 60.0 fps, p95 16.98 ms, p99 17.09 ms, 2 over 33 ms.
+
+- **TownDrive** unrecorded autopilot finished (1 checks). 1280x720, 32108 frames in 247.19 s, 129.9 fps, p95 11.66 ms, p99 12.79 ms, 0 over 33 ms.
