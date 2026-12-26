@@ -56,15 +56,17 @@ namespace SpaceDragon.FirstContact
         }
 
 #if UNITY_EDITOR
-        // Scene generation only. A trial promotes a copy of the zero list in memory.
-        public static string Trial(string json, string prefix, List<string> selected)
+        // Scene generation only. Only the explicit all-on comparison overrides
+        // the saved selections. Other builds respect off and per-slot rollback.
+        public static string ForScene(string json, string prefix, List<string> selected, bool trial)
         {
             var list = Read(json);
             if (list == null || (prefix != "home." && prefix != "traffic." && prefix != "dogfight.")) return null;
-            list.enabled = true;
+            if (trial) list.enabled = true;
             foreach (var entry in list.slots)
             {
-                entry.version = entry.name.StartsWith(prefix, StringComparison.Ordinal) ? 1 : 0;
+                bool supported = trial || (list.enabled && entry.version == 1);
+                entry.version = supported && entry.name.StartsWith(prefix, StringComparison.Ordinal) ? 1 : 0;
                 if (entry.version == 1) selected.Add(entry.name);
             }
             return JsonUtility.ToJson(list);
