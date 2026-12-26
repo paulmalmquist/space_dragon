@@ -6,14 +6,17 @@
 //   node tools/clip/clip.mjs compare [old new]  Side by side of the newest two clips (or two clip folders)
 //   node tools/clip/clip.mjs both              film, then compare
 //   node tools/clip/clip.mjs list              The clips on this machine, newest first
+//   node tools/clip/clip.mjs publish RESULTS   Copy the newest side by side into a lenovo/results
+//                                              worktree under docs/reports/clips, with a phone index
 //
-// Clips stay in the ignored artifacts/clips folder. Set SPACE_DRAGON_CLIP_SHARE to a folder
-// (for example one that syncs to a phone) to get a copy of each side by side there.
+// Clips are made in the ignored artifacts/clips folder. Paul said on December 26 that privacy
+// doesn't matter for them, so publish puts each side by side on the public repo's
+// lenovo/results branch. Set SPACE_DRAGON_CLIP_SHARE to a folder to get a copy there too.
 // Needs ffmpeg and ffprobe on PATH, or FFMPEG_PATH and FFPROBE_PATH.
 import { execFileSync, spawn } from 'node:child_process';
 import { once } from 'node:events';
 import { createHash } from 'node:crypto';
-import { copyFileSync, existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
+import { copyFileSync, existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { basename, dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -118,6 +121,30 @@ export function sideBySideArgs({ before, after, beforeLabel, afterLabel, out, fo
     ...(audio.length ? ['-c:a', 'aac', '-b:a', '160k'] : []), '-movflags', '+faststart', out];
 }
 
+// A small animated WebP of the side by side. GitHub shows it playing right in the clips list
+// on a phone, while the MP4 link only downloads there. GitHub's image proxy stops near 5 MB.
+export const PREVIEW_LIMIT = 4.8 * 1024 * 1024;
+export function previewArgs({ video, out, quality = 50, width = 768, seconds = CLIP_SECONDS }) {
+  return ['-nostdin', '-n', '-v', 'error', '-i', video, '-t', String(seconds), '-an',
+    '-vf', `fps=10,scale=${width}:-2:flags=lanczos`, '-c:v', 'libwebp_anim', '-lossless', '0',
+    '-q:v', String(quality), '-compression_level', '5', '-loop', '0', out];
+}
+
+function makePreview(video, out, seconds) {
+  for (const [quality, width] of [[50, 768], [35, 640], [25, 512]]) {
+    try {
+      execFileSync(ffmpeg(), previewArgs({ video, out, quality, width, seconds }), { stdio: 'inherit', windowsHide: true });
+    } catch (error) {
+      console.warn('No animated preview (ffmpeg needs libwebp):', error.message);
+      return null;
+    }
+    if (statSync(out).size <= PREVIEW_LIMIT) return out;
+    rmSync(out);
+  }
+  console.warn('The preview stayed over 5 MB; the clips list will show the link only.');
+  return null;
+}
+
 export function encodeArgs({ start, seconds, audio, rate, channels, out }) {
   const input = ['-framerate', String(FPS), '-i', '%06d.jpg'];
   if (audio) input.push('-f', 'f32le', '-ar', String(rate), '-ac', String(channels), '-i', audio);
@@ -216,8 +243,10 @@ export function compare(before, after) {
     seconds: Math.min(before.seconds ?? CLIP_SECONDS, after.seconds ?? CLIP_SECONDS),
     afterAudio: hasAudio(afterVideo), beforeAudio: hasAudio(beforeVideo),
   }), { stdio: 'inherit', windowsHide: true });
+  const seconds = Math.min(before.seconds ?? CLIP_SECONDS, after.seconds ?? CLIP_SECONDS);
+  const preview = makePreview(out, out.replace(/\.mp4$/, '.webp'), seconds);
   const record = { before: { commit: before.commit, codeWord: before.codeWord }, after: { commit: after.commit, codeWord: after.codeWord },
-    madeAt: new Date().toISOString(), video: basename(out), videoSha256: sha(out) };
+    madeAt: new Date().toISOString(), video: basename(out), videoSha256: sha(out), preview: preview ? basename(preview) : null };
   save(join(after.folder, 'side-by-side.json'), record);
   console.log('Side by side:', out);
   const share = process.env.SPACE_DRAGON_CLIP_SHARE;
@@ -230,6 +259,66 @@ export function compare(before, after) {
     save(join(after.folder, 'side-by-side.json'), record);
   }
   return { ...record, out };
+}
+
+// Where the clips are listed for a phone: the GitHub page of docs/reports/clips on lenovo/results.
+export const RESULTS_BRANCH = 'lenovo/results';
+export const CLIPS_DIR = 'docs/reports/clips';
+
+export function repoSlug(remote) {
+  const match = /github\.com[:/]([^/\s]+\/[^/\s]+?)(?:\.git)?\/?$/.exec(remote || '');
+  return match ? match[1] : 'paulmalmquist/space_dragon';
+}
+
+export const clipsPage = slug => `https://github.com/${slug}/tree/${RESULTS_BRANCH}/${CLIPS_DIR}`;
+// GitHub serves an LFS video through /raw/, which a phone browser plays.
+export const rawUrl = (slug, folder, file) => `https://github.com/${slug}/raw/${RESULTS_BRANCH}/${CLIPS_DIR}/${folder}/${file}`;
+
+export function clipIndex(entries, slug) {
+  const rows = [...entries].sort((a, b) => (b.madeAt || '').localeCompare(a.madeAt || '')).map(e => {
+    const word = c => c.codeWord || c.commit.slice(0, 7);
+    const title = `## ${word(e.before)} to ${word(e.after)}, ${(e.madeAt || '').slice(0, 10)}`;
+    const line = `[Full video with sound](${rawUrl(slug, e.folder, e.video)}) · commits \`${e.before.commit.slice(0, 7)}\` to \`${e.after.commit.slice(0, 7)}\``;
+    return [title, '', ...(e.preview ? [`![${word(e.before)} on the left, ${word(e.after)} on the right](${e.folder}/${e.preview})`, ''] : []), line, ''].join('\n');
+  });
+  return ['# Before-and-after build clips', '',
+    'Newest first. Each clip flies the same 30-second Dogfight path on two builds: the earlier one on the left, the new one on the right. The moving picture plays here without sound. The full video has the new build\'s sound, and a phone may download it before playing. How they are made: [tools/clip](../../../tools/clip/README.md).', '',
+    ...(rows.length ? rows : ['No clips yet.', ''])].join('\n');
+}
+
+export function publish(results, record = null) {
+  const target = resolve(results);
+  if (!existsSync(join(target, '.git'))) fail('Give the lenovo/results worktree, for example ..\\sd-results.');
+  let branch = 'a detached commit';
+  try { branch = execFileSync('git', ['symbolic-ref', '--short', 'HEAD'], { cwd: target, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim(); } catch { }
+  if (branch !== RESULTS_BRANCH) fail(target + ' is on ' + branch + ', not ' + RESULTS_BRANCH + '.');
+  let source = record;
+  if (!source) {
+    const newest = listClips().find(c => existsSync(join(c.folder, 'side-by-side.json')));
+    if (!newest) fail('No side by side yet. Run compare first.');
+    source = { ...load(join(newest.folder, 'side-by-side.json')), folder: newest.folder };
+  }
+  const word = c => (c.codeWord || c.commit.slice(0, 7)).toLowerCase().replace(/[^a-z0-9]+/g, '-');
+  const name = `${(source.madeAt || new Date().toISOString()).slice(0, 10)}-${word(source.before)}-to-${word(source.after)}`;
+  const dir = join(target, CLIPS_DIR, name);
+  if (existsSync(join(dir, 'side-by-side.mp4'))) fail('Already published: ' + dir);
+  mkdirSync(dir, { recursive: true });
+  copyFileSync(join(source.folder, source.video), join(dir, 'side-by-side.mp4'));
+  const hasPreview = source.preview && existsSync(join(source.folder, source.preview));
+  if (hasPreview) copyFileSync(join(source.folder, source.preview), join(dir, 'preview.webp'));
+  const entry = { before: source.before, after: source.after, madeAt: source.madeAt, video: 'side-by-side.mp4', videoSha256: source.videoSha256,
+    preview: hasPreview ? 'preview.webp' : null };
+  save(join(dir, 'side-by-side.json'), entry);
+  const slug = repoSlug(execFileSync('git', ['remote', 'get-url', 'origin'], { cwd: target, encoding: 'utf8' }).trim());
+  const entries = readdirSync(join(target, CLIPS_DIR))
+    .filter(f => existsSync(join(target, CLIPS_DIR, f, 'side-by-side.json')))
+    .map(f => ({ ...load(join(target, CLIPS_DIR, f, 'side-by-side.json')), folder: f }));
+  writeFileSync(join(target, CLIPS_DIR, 'README.md'), clipIndex(entries, slug));
+  console.log('Published into', dir);
+  console.log('Commit and push', CLIPS_DIR + '/' + name, 'and', CLIPS_DIR + '/README.md', 'on', RESULTS_BRANCH + '.');
+  console.log('Phone page:', clipsPage(slug));
+  console.log('This clip:', rawUrl(slug, name, 'side-by-side.mp4'));
+  return { dir, name, page: clipsPage(slug), url: rawUrl(slug, name, 'side-by-side.mp4') };
 }
 
 const folderClip = folder => ({ ...load(join(resolve(folder), 'clip.json')), folder: resolve(folder) });
@@ -251,7 +340,11 @@ async function main([command, ...rest]) {
     if (!before) { console.log('First clip on this machine. The next build gets a side by side.'); return; }
     return compare(before, after);
   }
-  fail('Use film, compare, both or list.');
+  if (command === 'publish') {
+    if (!rest[0]) fail('Give the lenovo/results worktree folder.');
+    return publish(rest[0]);
+  }
+  fail('Use film, compare, both, list or publish.');
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {

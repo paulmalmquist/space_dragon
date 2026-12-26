@@ -12,7 +12,7 @@ If this isn't Windows with a Dogfight player at `unity/SpaceDragon/Builds/Dogfig
 
 ## Do it in this order
 
-1. **Find a share folder.** Look for a Google Drive or OneDrive folder on this laptop that is already signed in, such as `G:\My Drive` or `%USERPROFILE%\OneDrive`. If there is one, use a `Space Dragon clips` folder inside it: `$env:SPACE_DRAGON_CLIP_SHARE = '<that folder>'`. Don't sign in to anything or install anything for this. If there's none, leave it unset and say so in the result.
+1. **Optional: a share folder.** Look for a Google Drive or OneDrive folder on this laptop that is already signed in, such as `G:\My Drive` or `%USERPROFILE%\OneDrive`. If there is one, use a `Space Dragon clips` folder inside it: `$env:SPACE_DRAGON_CLIP_SHARE = '<that folder>'`. Don't sign in to anything or install anything for this. If there's none, leave it unset and say so in the result.
 2. **Make the clip.**
    ```powershell
    node tools/clip/clip.mjs both
@@ -31,8 +31,13 @@ If this isn't Windows with a Dogfight player at `unity/SpaceDragon/Builds/Dogfig
    ```
    Say in the result that this first pair only roughly lines up. From the next build on, both halves fly the same path.
 4. **Watch the side by side yourself** before telling anyone about it. Reject it if a half is black, frozen or the wrong scene, if the labels are wrong, or if anything private is in view.
-5. **Push a short line to `lenovo/results`**: the two code words and commits, the clip's file name and SHA-256 from `side-by-side.json`, where it was copied, and the restarts from each `clip.json`. **Don't commit or upload the video itself.** The repository is public, and Paul hasn't said yes to publishing clips. If his yes is later written in [the quality loop](../quality-loop.md#the-before-and-after-clip), follow what it says there.
+5. **Put it on GitHub.** Paul said on December 26, when asked whether clips could go on the public repo: "Don't care about privacy here". Use the `lenovo/results` worktree from prompt 1. If there isn't one: `git fetch origin lenovo/results` and `git worktree add ..\sd-results lenovo/results`. Pull it, then from this checkout:
+   ```powershell
+   node tools/clip/clip.mjs publish ..\sd-results
+   ```
+   It copies the newest side by side and its animated preview into `docs/reports/clips/<date>-<old>-to-<new>/` and rewrites the list in `docs/reports/clips/README.md`. If `compare` said there's no preview, install nothing: say so in the result, and the list shows the link only. In the worktree, add only that folder and the README, commit and push. Check with `git lfs ls-files` that the video went in as LFS, as `.gitattributes` says for every `.mp4`. The preview stays a normal file.
+6. **Push a short line to `lenovo/results`** with the two code words and commits, the clip's link that `publish` printed, and the restarts from each `clip.json`. The page Paul opens on his phone is https://github.com/paulmalmquist/space_dragon/tree/lenovo/results/docs/reports/clips.
 
 ## Done means
 
-A side by side for this build is in the share folder, or in `artifacts/clips` with the reason there's no share folder, and its line is on `lenovo/results`. NOT TESTED until this runs: the clip pilot inside a real player.
+A side by side for this build is on `lenovo/results` under `docs/reports/clips`, listed in its README, with a line about it. NOT TESTED until this runs: the clip pilot inside a real player.
