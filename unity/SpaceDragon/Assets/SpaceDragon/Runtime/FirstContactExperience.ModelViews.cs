@@ -34,12 +34,12 @@ namespace SpaceDragon.FirstContact
             var room = home.transform;
             // Look past the standing player. Use the same centre points for the
             // mixed baseline batches and for the separately mounted trial pieces.
-            var desk = new Vector3(-4, 1.01f, .96f);
-            shots.Add("home.desk", "near", room, new Vector3(-5.22f, 1.54f, -1.08f), desk, 53);
-            shots.Add("home.desk", "room", room, new Vector3(-1.82f, 1.45f, -1.14f), desk, 48);
+            var desk = new Vector3(-4, .75f, .96f);
+            shots.Add("home.desk", "near", room, new Vector3(-5.22f, 1.54f, -1.08f), desk, 59);
+            shots.Add("home.desk", "room", room, new Vector3(-1.82f, 1.45f, -1.14f), desk, 53);
 
-            var sofa = new Vector3(-4.6f, .71f, -1.80f);
-            shots.Add("home.sofa", "near", room, new Vector3(-5.80f, 1.39f, .28f), sofa, 49);
+            var sofa = new Vector3(-4.6f, .53f, -1.80f);
+            shots.Add("home.sofa", "near", room, new Vector3(-5.80f, 1.39f, .28f), sofa, 53);
             shots.Add("home.sofa", "room", room, new Vector3(-1.36f, 1.51f, -.29f), sofa, 43);
 
             var screen = new Vector3(-7.23f, 1.12f, -.35f);
