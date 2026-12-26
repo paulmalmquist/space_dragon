@@ -1,0 +1,11 @@
+/home/user/space_dragon/tools/unity/buildstamp/compile/bin/Debug/netstandard2.1/BuildStampCompile.deps.json
+/home/user/space_dragon/tools/unity/buildstamp/compile/bin/Debug/netstandard2.1/BuildStampCompile.dll
+/home/user/space_dragon/tools/unity/buildstamp/compile/bin/Debug/netstandard2.1/BuildStampCompile.pdb
+/home/user/space_dragon/tools/unity/buildstamp/compile/obj/Debug/netstandard2.1/BuildStampCompile.csproj.AssemblyReference.cache
+/home/user/space_dragon/tools/unity/buildstamp/compile/obj/Debug/netstandard2.1/BuildStampCompile.GeneratedMSBuildEditorConfig.editorconfig
+/home/user/space_dragon/tools/unity/buildstamp/compile/obj/Debug/netstandard2.1/BuildStampCompile.AssemblyInfoInputs.cache
+/home/user/space_dragon/tools/unity/buildstamp/compile/obj/Debug/netstandard2.1/BuildStampCompile.AssemblyInfo.cs
+/home/user/space_dragon/tools/unity/buildstamp/compile/obj/Debug/netstandard2.1/BuildStampCompile.csproj.CoreCompileInputs.cache
+/home/user/space_dragon/tools/unity/buildstamp/compile/obj/Debug/netstandard2.1/BuildStampCompile.sourcelink.json
+/home/user/space_dragon/tools/unity/buildstamp/compile/obj/Debug/netstandard2.1/BuildStampCompile.dll
+/home/user/space_dragon/tools/unity/buildstamp/compile/obj/Debug/netstandard2.1/BuildStampCompile.pdb

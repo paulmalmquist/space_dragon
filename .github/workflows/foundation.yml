@@ -70,6 +70,10 @@ jobs:
         run: dotnet build tools/unity/story-compile/StoryCompile.csproj --nologo
       - name: Compile Town Drive and the launch against reference assemblies
         run: dotnet build tools/unity/journey-compile/JourneyCompile.csproj --nologo
+      - name: Check the build stamp's code word and What's new list outside Unity
+        run: dotnet test tools/unity/buildstamp/tests/BuildStampTests.csproj --nologo
+      - name: Compile the build stamp against reference assemblies
+        run: dotnet build tools/unity/buildstamp/compile/BuildStampCompile.csproj --nologo
 
   game:
     runs-on: ubuntu-24.04

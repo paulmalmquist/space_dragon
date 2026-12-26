@@ -1,0 +1,17 @@
+# What's new in this build, shown in every Space Dragon scene (Runtime/BuildStamp).
+# Each quality cycle that changes the game: pick a new code word, move the old one to
+# "earlier", set "since" and replace the list. Plain words, one change a line, at most 12.
+# Rules: docs/plans/quality-loop.md#code-words. Check: dotnet test tools/unity/buildstamp/tests
+code word: COMET
+since: the Lenovo rebuild of the mecha Dogfight dragon on December 25
+earlier:
+- Dogfight: the dragon's tilt eases through quick left-right steer reversals instead of snapping.
+- Dogfight: the chase camera stays steady when the frame rate wobbles.
+- Dogfight: holding B fires Oscar's four braking jets from inside the engine casings, clear of the intakes.
+- Dogfight: letting go of Share or Create after picking a repair no longer changes your speed.
+- Story: chapter one, The Hum, plays from the title to bed, and the picture comes up instead of staying black.
+- Story: if a save fails, play goes on and the game tries again. Resume waits for the controls.
+- Town Drive: if the van gets stuck and goes home, the guide waits for a fresh stop before merging again.
+- Luke's Arena: Luke stays safe at the hub, and a catch clears jumps you pressed early.
+- Launch and Orbit: Enter tries a failed trip again after a timeout or a lost window.
+- Every scene: this code word in the corner, and F2 opens this list.

@@ -1,0 +1,6 @@
+{
+  "name": "SpaceDragon.BuildStamp",
+  "rootNamespace": "SpaceDragon.BuildStamp",
+  "references": ["Unity.InputSystem"],
+  "autoReferenced": true
+}

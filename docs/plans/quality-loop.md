@@ -82,8 +82,23 @@ GTA V pictures stay out of this repository, because it's public and they're not 
 3. **Do it on its own branch.** Models on `art/<name>`, everything else on `quality/<name>`. Pull first. Never rewrite another agent's branch.
 4. **Prove it** with every check that runs without Unity, and for models, the workshop's rebuild, photographs and blind vote.
 5. **Merge into `build/together`** only when every check passes there. Look changes go in switched off.
-6. **Write a line in the log below,** with the source and license of anything new.
-7. **Tell the channel** in two or three lines: what improved, what the checks say, and whether there's anything new to play and how. "Nothing new to play" is a fine answer.
+6. **Give the build a new code word** when the cycle changed anything a player can see, hear or feel, as [Code words](#code-words) says. Docs-only cycles keep the current one.
+7. **Write a line in the log below,** with the code word, and the source and license of anything new.
+8. **Tell the channel** in two or three lines: the code word, what improved, what the checks say, and whether there's anything new to play and how. "Nothing new to play" is a fine answer.
+
+## Code words
+
+Paul asked on December 26: "Ok in the test lab when I watch it.. can you put a code word and list of enhancements I can expect". So every Unity player shows a small stamp in its lower-left corner, the code word and the short commit, for example `COMET · 62d6ad4 · F2 what's new`. F2 opens **What's new**, the list for that code word. The list also shows by itself for about 12 seconds the first time a new code word starts on a computer, and never in a run started with command-line options, so captures and checks stay clean. `-noBuildStamp` hides it all.
+
+- **The one file to edit:** [`SpaceDragonBuildNotes.txt`](../../unity/SpaceDragon/Assets/SpaceDragon/Runtime/BuildStamp/Resources/SpaceDragonBuildNotes.txt). The code and the commit need nothing else. The Editor writes the commit at build time into a file Git ignores.
+- **When the game changes,** pick a new code word: one word, 3 to 12 capital letters, easy to say out loud, space-themed if you like, never a family name. Move the old word to the front of `earlier`. Set `since` to the last code word, or to the last Lenovo rebuild if that's older. Replace the list with everything a player would notice since then, in plain words, one line each, up to 12, the scene first ("Dogfight: ..."). Leave out what only tests or docs see.
+- **Check it:** `dotnet test tools/unity/buildstamp/tests`. It fails on a reused word, an empty or overlong list, or a line too long for the panel.
+- **Scheduled runs that can't push:** put the notes change in the same patch as the game change, so whichever session pushes ships both. If two patches each picked a word, the one pushed last keeps its word and folds the other list into its own.
+- **Telling Paul:** name the code word when a build is ready on the Lenovo, so he can check the corner of the screen before he plays.
+
+| Code word | Commit on `build/together` | Since | Lenovo rebuild |
+| --- | --- | --- | --- |
+| COMET | first stamped build, December 26 | The mecha Dogfight rebuild, December 25 | Waiting |
 
 ## Backlog, Day 1 to Day 2 route first
 
@@ -151,6 +166,8 @@ Newest at the bottom. One entry per cycle.
 **December 26, whole game.** This [pass](../reports/2026-12-26-whole-game/README.md) includes controls, scanner assistance and checkpoint recovery in `Runtime/Story`. StoryData, dialogue and chapter order stay as written.
 
 **December 26, smoothness meter.** New check, `SmoothnessMeterTests`: it flies one scripted Dogfight run at 30, 60, 144 and 240 frames a second and on uneven frames, and fails when a jolt grows with the frame rate (a snap) or the camera's trail changes with the frame length (shake). It found two. The dragon's tilt snapped on a quick steer reversal, because the bank filter changed its tilt speed in one frame: at 240 frames a second the old filter jolts more than 2.5 times harder than at 60. Fixed with a critically damped spring (`FlightState.SmoothBank`, rate 1.7 times `BankResponse`, no overshoot). The chase camera shook when frame lengths wobbled, because its blend trails a moving seat by a distance that depends on the frame length. Fixed with the exact lag formula for a seat that moved in a straight line over the frame (`ChaseCameraState.Follow`): two half frames now land where one whole frame does, and the trail spread on alternating 1/40 and 1/160 s frames is under half the old one. Both behind switches in `DogfightTuning`, `EnableSmoothBank` and `EnableExactCameraFollow`, on by default. One older test pins the old filter's exact numbers, so it now runs with the switch off, and a new one checks the spring. Checked outside Unity: 328 Dogfight rule tests (9 new) and the Dogfight, pretend-player and journey compile checks pass. NOT TESTED: the feel in the real game, until the Lenovo rebuilds the Dogfight. Saving: this run's push was refused because the scheduled run still isn't allowed to write to the repo, so the change waits as a patch for a session that can push. Nothing new to play from this run.
+
+**December 26, code words.** Paul asked for a code word and a list of what to expect when he watches a build. Every player now shows the code word and commit in its corner, and F2 opens What's new ([how it works](#code-words)). First code word **COMET**, covering everything since the mecha Dogfight rebuild: the smoother bank and steadier camera, the seated braking jets, the repair throttle fix, chapter one, save retries, the Town Drive, Arena and launch fixes, and the stamp itself. Checked outside Unity: 22 build stamp tests and its compile check. NOT TESTED: the stamp and panel in Unity and on screen, until the Lenovo rebuilds.
 
 ## Tracking updates
 

@@ -12,7 +12,7 @@ Use disposable saves. Run a clean build and check the actual Unity test count, t
 
 ### 1 · First Contact
 
-[House · yard · Assembly](unity/SpaceDragon/Assets/SpaceDragon/Generated/FirstContact.unity) · [Route receipt](docs/reports/2026-12-21-phase-0/FirstContact.md) · 330 assigned files
+[House · yard · Assembly](unity/SpaceDragon/Assets/SpaceDragon/Generated/FirstContact.unity) · [Route receipt](docs/reports/2026-12-21-phase-0/FirstContact.md) · 335 assigned files
 
 Player target under `unity/SpaceDragon/Builds/` · `Windows/SpaceDragon.exe`
 
@@ -30,7 +30,7 @@ Player target under `unity/SpaceDragon/Builds/` · `Windows/SpaceDragon.exe`
 
 ### 2 · Town Drive
 
-[Front door · van · aisle 55](unity/SpaceDragon/Assets/SpaceDragon/TownDrive/Generated/TownDrive.unity) · [Route receipt](docs/reports/2026-12-21-phase-0/TownDrive.md) · 2364 assigned files
+[Front door · van · aisle 55](unity/SpaceDragon/Assets/SpaceDragon/TownDrive/Generated/TownDrive.unity) · [Route receipt](docs/reports/2026-12-21-phase-0/TownDrive.md) · 2369 assigned files
 
 Player target under `unity/SpaceDragon/Builds/` · `TownDriveWindows/TownDrive.exe`
 
@@ -46,7 +46,7 @@ Player target under `unity/SpaceDragon/Builds/` · `TownDriveWindows/TownDrive.e
 
 ### 3 · Luke’s Playground
 
-[Playset · swing · rooftop](unity/SpaceDragon/Assets/SpaceDragon/Playground/Editor/LukePlaygroundScene.cs) · [Route receipt](docs/reports/2026-12-21-phase-0/LukePlayground.md) · 75 assigned files
+[Playset · swing · rooftop](unity/SpaceDragon/Assets/SpaceDragon/Playground/Editor/LukePlaygroundScene.cs) · [Route receipt](docs/reports/2026-12-21-phase-0/LukePlayground.md) · 80 assigned files
 
 Player target under `unity/SpaceDragon/Builds/` · `Playground/Windows/LukePlayground.exe`
 
@@ -57,7 +57,7 @@ Player target under `unity/SpaceDragon/Builds/` · `Playground/Windows/LukePlayg
 
 ### 4 · Luke’s Arena
 
-[Ability course · ring · stealth yard](unity/SpaceDragon/Assets/SpaceDragon/Playground/Editor/LukeArenaScene.cs) · [Route receipt](docs/reports/2026-12-21-phase-0/LukeArena.md) · 83 assigned files
+[Ability course · ring · stealth yard](unity/SpaceDragon/Assets/SpaceDragon/Playground/Editor/LukeArenaScene.cs) · [Route receipt](docs/reports/2026-12-21-phase-0/LukeArena.md) · 88 assigned files
 
 Player target under `unity/SpaceDragon/Builds/` · `Arena/Windows/LukeArena.exe`
 
@@ -68,7 +68,7 @@ Player target under `unity/SpaceDragon/Builds/` · `Arena/Windows/LukeArena.exe`
 
 ### 5 · Relay Run
 
-[District · bridge · return flight](unity/SpaceDragon/Assets/SpaceDragon/Playground/Editor/RelayRunScene.cs) · [Route receipt](docs/reports/2026-12-21-phase-0/RelayRun.md) · 84 assigned files
+[District · bridge · return flight](unity/SpaceDragon/Assets/SpaceDragon/Playground/Editor/RelayRunScene.cs) · [Route receipt](docs/reports/2026-12-21-phase-0/RelayRun.md) · 89 assigned files
 
 Player target under `unity/SpaceDragon/Builds/` · `RelayRun/Windows/RelayRun.exe`
 
@@ -79,7 +79,7 @@ Player target under `unity/SpaceDragon/Builds/` · `RelayRun/Windows/RelayRun.ex
 
 ### 6 · Dogfight
 
-[Oscar · weapons · repair](unity/SpaceDragon/Assets/SpaceDragon/Dogfight/Generated/Dogfight.unity) · [Route receipt](docs/reports/2026-12-21-phase-0/Dogfight.md) · 501 assigned files
+[Oscar · weapons · repair](unity/SpaceDragon/Assets/SpaceDragon/Dogfight/Generated/Dogfight.unity) · [Route receipt](docs/reports/2026-12-21-phase-0/Dogfight.md) · 507 assigned files
 
 Player target under `unity/SpaceDragon/Builds/` · `DogfightWindows/SpaceDragonDogfight.exe`
 
@@ -89,7 +89,7 @@ Player target under `unity/SpaceDragon/Builds/` · `DogfightWindows/SpaceDragonD
 
 ### 7 · Launch Lab
 
-[Pad · flight sequence · skip](unity/SpaceDragon/Assets/SpaceDragon/LaunchLab/Generated/LaunchLab.unity) · [Route receipt](docs/reports/2026-12-21-phase-0/LaunchLab.md) · 78 assigned files
+[Pad · flight sequence · skip](unity/SpaceDragon/Assets/SpaceDragon/LaunchLab/Generated/LaunchLab.unity) · [Route receipt](docs/reports/2026-12-21-phase-0/LaunchLab.md) · 83 assigned files
 
 Player target under `unity/SpaceDragon/Builds/` · `LaunchWindows/SpaceDragonLaunch.exe`
 
@@ -99,7 +99,7 @@ Player target under `unity/SpaceDragon/Builds/` · `LaunchWindows/SpaceDragonLau
 
 ### 8 · Orbit Lab
 
-[Additive scene · steering · replay](unity/SpaceDragon/Assets/SpaceDragon/LaunchLab/Generated/OrbitLab.unity) · [Route receipt](docs/reports/2026-12-21-phase-0/OrbitLab.md) · 63 assigned files
+[Additive scene · steering · replay](unity/SpaceDragon/Assets/SpaceDragon/LaunchLab/Generated/OrbitLab.unity) · [Route receipt](docs/reports/2026-12-21-phase-0/OrbitLab.md) · 68 assigned files
 
 Player target under `unity/SpaceDragon/Builds/` · `LaunchWindows/SpaceDragonLaunch.exe`
 
@@ -109,15 +109,16 @@ Player target under `unity/SpaceDragon/Builds/` · `LaunchWindows/SpaceDragonLau
 
 ## Asset groups
 
-3230 unique tracked files in 39 groups. Counts include scripts, settings, source records and comparison assets. Shared files appear once here. Scene assignments identify where to retest a change. They do not establish runtime use. The [offline index](tools/environments/README.md) lists individual files.
+3236 unique tracked files in 40 groups. Counts include scripts, settings, source records and comparison assets. Shared files appear once here. Scene assignments identify where to retest a change. They do not establish runtime use. The [offline index](tools/environments/README.md) lists individual files.
 
 For each affected group, check rights and source, scale, pivots, collisions, material and sound at player distance, reverse travel, performance and rollback. Preserve metadata. Respect [protected items](docs/decisions/2026-12-24-assets-without-review.md).
 
 - [ ] **Assembly & travel sound** · 2 · FirstContact, LaunchLab
+- [ ] **Build stamp & what’s new** · 5 · FirstContact, TownDrive, LukePlayground, LukeArena, RelayRun, Dogfight, LaunchLab, OrbitLab
 - [ ] **Campaign memory** · 6 · FirstContact, TownDrive, RelayRun
 - [ ] **Chapter one, The Hum** · 147 · FirstContact
 - [ ] **Combat sound** · 12 · Dogfight
-- [ ] **Combat, HUD & hazards** · 108 · Dogfight
+- [ ] **Combat, HUD & hazards** · 109 · Dogfight
 - [ ] **District & signals** · 6 · RelayRun
 - [ ] **Export index** · 3 · FirstContact, TownDrive, LukePlayground, LukeArena, RelayRun, Dogfight, LaunchLab, OrbitLab
 - [ ] **Flight models & wings** · 29 · Dogfight
