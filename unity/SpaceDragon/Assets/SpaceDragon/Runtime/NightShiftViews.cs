@@ -180,6 +180,18 @@ namespace SpaceDragon.FirstContact
             {
                 image.ReadPixels(new Rect(0, 0, report.width, report.height), 0, 0, false);
                 image.Apply(false);
+                // An occluded swap chain can return a black system buffer
+                // without throwing. Never let a blank capture pass review.
+                var pixels = image.GetPixels32();
+                bool visible = false;
+                for (int i = 0; i < pixels.Length; i += 31)
+                {
+                    var pixel = pixels[i];
+                    if (pixel.r < 16 && pixel.g < 16 && pixel.b < 16) continue;
+                    visible = true;
+                    break;
+                }
+                if (!visible) throw new InvalidOperationException("Empty player frame. Keep the review window visible.");
                 byte[] png = image.EncodeToPNG();
                 using var output = File.Open(Path.Combine(directory, name), FileMode.CreateNew, FileAccess.Write);
                 output.Write(png, 0, png.Length);
