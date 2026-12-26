@@ -21,3 +21,7 @@ I reviewed roll sequences and listened to the mix in each. The softer roll entry
 **Sonniss** — [Local GDC 2026 inventory and license evidence](../../../assets/source/audio/sonniss-gdc-2026/README.md) and [existing cue sources](../../../assets/source/audio/sonniss-gdc-2026/dogfight-cues-v002.json). Auditioned AEROJet_Blast Off Clean, AEROJet_Unidentified Encounter, AEROInt_Airplane Interior Small Plane Cruise Altitude Calm Flight 01 and WINDDsgn_Wind, Rush, Whoosh, Long x5 01. The first is already used as a surge. The second swells like a blast, the cruise is plainly a prop plane and the wind has a pronounced second tail after the roll. No better loop or one-shot found. No new samples, chime edits or license changes.
 
 Remote 60fbc75 extended the plan during testing. A second build and comparison below cover propulsion and panels. The first three-bit run alone does not verify those additions.
+
+## 1 · Scene generators
+
+03deb0e adds independent SD_HOUSE_LOOK / SD_TOWN_LOOK selections, off unless full or lite. Per-scene cloned URP renderer and pipeline, Forward+, half-resolution SSAO in full and quarter with shorter shadows in lite, HDR grading, ACES, time-of-day white balance, vignette and flare. House adds five room probes, box projection, blending and 2048 soft shadows. The APV-only path requests graphics and checks fresh probe data, falling back to legacy lighting on failure. Ten tier checks added. Build and bake evidence follows separately. Space Blocks shares the house pipeline. Story still has its own renderer.
