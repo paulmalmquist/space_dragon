@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("BuildStampTests")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+62d6ad4884b29dd5c4bebf4681176ff3bf3e2278")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+460e571c321d7495d0f82ac267037963c96136b7")]
 [assembly: System.Reflection.AssemblyProductAttribute("BuildStampTests")]
 [assembly: System.Reflection.AssemblyTitleAttribute("BuildStampTests")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
