@@ -6,31 +6,23 @@
   "sessions": [
     {
       "exam": {
-        "04": [
-          "b",
-          "b"
-        ],
-        "03": [
-          "a",
-          "a"
-        ],
-        "10": [
-          "b",
-          "b"
-        ],
         "09": [
           "tie",
           "tie"
-        ],
-        "01": [
-          "b",
-          "b"
         ],
         "02": [
           "a",
           "a"
         ],
+        "03": [
+          "a",
+          "a"
+        ],
         "05": [
+          "b",
+          "b"
+        ],
+        "04": [
           "b",
           "b"
         ],
@@ -42,32 +34,56 @@
           "b",
           "b"
         ],
+        "01": [
+          "b",
+          "b"
+        ],
         "06": [
           "a",
           "a"
+        ],
+        "10": [
+          "b",
+          "b"
         ]
       },
-      "session": "8b16a2950ec73d15a390b585",
+      "session": "63e1760bee9d50c1501f349d",
       "votes": {
         "oscar.ship": [
           [
             "both",
-            "b",
             "tie",
-            "Both keep the spread silhouette. R's broader highlights make the wing panels look more like formed metal across views. L looks heavily dimpled beside the engine. The housings sit equally snugly on the wing, with similar blue-white rings and local reflections."
+            "tie",
+            "The red wing stripe is wider on the right, but both ships show the same panel reflections, housing contact and bright ring around a dark engine center."
           ],
           [
             "both",
-            "b",
             "tie",
-            "Both retain the same wing sweep and body proportions. In the rear view L's stripe crosses smoothly shaded plates, while the broken reflections on R make the leading edge look crumpled. Both show the same contact shadow under the dark engine segments and a narrow blue glow."
+            "tie",
+            "The left wing stripe is broader, but both housings sit equally snugly against the wing ridge and cast the same small blue reflections onto the panels."
           ]
         ]
       }
     },
     {
       "exam": {
-        "04": [
+        "08": [
+          "a",
+          "a"
+        ],
+        "06": [
+          "a",
+          "a"
+        ],
+        "03": [
+          "a",
+          "a"
+        ],
+        "02": [
+          "a",
+          "a"
+        ],
+        "01": [
           "b",
           "b"
         ],
@@ -75,53 +91,37 @@
           "b",
           "b"
         ],
-        "01": [
-          "b",
-          "b"
-        ],
-        "02": [
-          "a",
-          "a"
+        "09": [
+          "tie",
+          "tie"
         ],
         "10": [
           "b",
           "b"
         ],
-        "09": [
-          "tie",
-          "tie"
-        ],
-        "06": [
-          "a",
-          "a"
-        ],
         "05": [
           "b",
           "b"
         ],
-        "03": [
-          "a",
-          "a"
-        ],
-        "08": [
-          "a",
-          "a"
+        "04": [
+          "b",
+          "b"
         ]
       },
-      "session": "fd4187788b15a05eafbfae0f",
+      "session": "804f1bab002f94b14917a3fe",
       "votes": {
         "oscar.ship": [
           [
             "both",
-            "b",
             "tie",
-            "Both preserve the wing span and dragon silhouette. R's broader highlights make the wing plates look less dented, especially beside the engine and across the near wing in the rear view. The housings sit equally snugly and the blue-white rings look equally localized."
+            "tie",
+            "Both preserve the spread wings and show the same tight blue-white rings casting a small blue reflection on the panels below each housing."
           ],
           [
             "both",
-            "b",
             "tie",
-            "The horns, tail, wing tips and engine positions match. In L the panels crossing the red stripe read as solid sheets. R shows bright ripples along the leading edge and seams that give it a foil-like look. Both show a contact shadow under the casing and a small blue reflection directly below it."
+            "tie",
+            "Both show the same wing contours and snug engine mounts, with equally shallow-looking blue-white rings inside the dark rims."
           ]
         ]
       }
@@ -129,14 +129,14 @@
   ],
   "examImages": {
     "01": "89b63f1e9f0e68751611c020d50c02b663cacd19c863a89485e893e345fa9d2c",
-    "02": "1a70cd10510569fba53140ba8f678d6580f55e83dfab9a3f77f3fbc2bb283f48",
-    "03": "1d326816aa2d5a0eac7ad243ba7639e7c0f97e561cc6890c1e7cdbaa2b8802cc",
-    "04": "364de0cd7078f2c64f81731cd5a77a8548934dbd6a8379a95858fb49933e7267",
-    "05": "633343b885393bd42c6f75f1c859aeb11249dc3f79b6d3f3134f4c6bfe94ad12",
-    "06": "721754295a46b4a1c393f8d852bc898898e79207c7339f76f927672383995312",
+    "02": "c004ef1ac674a3c5fbdb5816c413232c5ce2d50bd2c760b3b3cb3462b459302d",
+    "03": "088cac16cddfd266788447c6f6442016bf6a83e4903a8dc485c5a5b36ff285aa",
+    "04": "6308e9da8e4f5251621a5d924de82ab131a84878186d1423890d7387ac9694a9",
+    "05": "9c14d2f9e5274b56e9bc85fb9b50d19b8d5dfb17a629225661cc0741a7882733",
+    "06": "fb79a03aed414d191afbcc5acdd727426e2dbe7c48e9d91f9ededdd3e2428c9d",
     "07": "ab881df979126a78d49f4d253e729637bf18b89ee3acc759fee8b21a705cfe94",
-    "08": "1e634e84f17983754169aa9759634f44b276e935cfb97f244fa622f4ac9d2ead",
-    "09": "e7764aa4ebef7ab4c7c214c445ad5830a64022000692d52f1f560568907627d8",
+    "08": "0c1e5885414794cd9d17450dde0cbe9cdd4b36038280c5107942c683130ae0d6",
+    "09": "16dbeec8628ae90a1553d64045d122f1ba43e2201a70a35ad396a11e05d1545b",
     "10": "e45bc2003c79bd6eb9f09569aab04ab3d9a69b1d7dff0c3921f679c91f9bcab2"
   },
   "scores": [
@@ -144,36 +144,36 @@
     10
   ],
   "pairs": {
-    "oscar.ship": "9be7c2d7c04cd1951dd6881719530fbcdb349bc1045869dc028c220978b6d285"
+    "oscar.ship": "a46a507da028ff00c96ee3271b7be5dfa6323a0779d2a26faecf9bfe6420fa67"
   },
   "kept": false,
-  "reason": "context: Both keep the spread silhouette. R's broader highlights make the wing panels look more like formed metal across views. L looks heavily dimpled beside the engine. The housings sit equally snugly on the wing, with similar blue-white rings and local reflections.",
+  "reason": "realism: The red wing stripe is wider on the right, but both ships show the same panel reflections, housing contact and bright ring around a dark engine center.",
   "proofs": {
-    "original/detail.jpg": "601b61b3c446fb5dc124d153f52fa8299aff00a8eb514238a00248eac50c9c1a",
-    "original/flight.jpg": "7fda7eb9a4844816c14db22de6118659f68b1e74ea30cb59d75213027e9e357d",
-    "original/orbit.jpg": "6a5a86e3c4b2e0e592ab56692e20ea876d183e35f5d1d3ad98de1d26ccfac897",
+    "original/detail.jpg": "f6b916531e847b4a8b31054e3e8f967bf9a8e9c57e8f4088322b2fc10f9af186",
+    "original/flight.jpg": "6b0abbc103e6c1388929c0b14ad701a9bb3fbebe7027ff7644c184d7a833f448",
+    "original/orbit.jpg": "f6a6e6de6ef600da4b1685971bd15eba4757f0ca9688eef145db1df6cb6f255e",
     "original/pods.glb": "36b6d85abbb68408c572205593f4d6bac696184ed5c8bca879fbe8a73426c4fb",
     "original/proof.json": "4bb59403492142dc6dbbff09cbd509355a5d6fffb81e4b5ba8ba95e1d369636f",
-    "first/detail.jpg": "2caa739972cbc56190ee62da76c240b6ea17506d94bfc91cdcb7331f5144054a",
-    "first/flight.jpg": "73b18bb6bec076c8988644c75e786277f705f59cdd2c30be240c12fbaeb631f0",
-    "first/orbit.jpg": "f85212a1795b5f59f5a63ef0d3c4eb4c07b0d376e6f5980147e76d8d1dd2b176",
+    "first/detail.jpg": "be1c51e2f229e158f0e2c3608df7993d86191699d42622ac0ddaa4c8b80fd59a",
+    "first/flight.jpg": "64ee63368719ac22d81739a2d7dc3818cfbbf0573c8dc90d59e9cc16b24d8fa1",
+    "first/orbit.jpg": "16a86e5d5a9f4b78542bbe66bcf80951a75c604834e247375bfa83afb32f1b67",
     "first/pods.glb": "36b6d85abbb68408c572205593f4d6bac696184ed5c8bca879fbe8a73426c4fb",
-    "first/proof.json": "9a7ea2185a1a9f5a34beb4ab4ec108c3646e23e3f849902f163523133e7d38b1"
+    "first/proof.json": "c0580ce8f54a6874f38326283d9fcb97c3d8ae678aa6c3c380d9a07b442192e8"
   },
   "job": {
-    "prior": "3d1daa6d5a86bacc64ec1eb64fe45e0253de631816c871a4b19d2c3c29728798",
-    "date": "2026-12-25",
+    "prior": "7f3ca6d10b38015929dc2995cc67a3961774cd949730fe9ddfb70e06290aae24",
+    "date": "2026-12-26",
     "trial": {
       "plates": true,
       "vanes": 16,
       "sweep": 0.18,
       "pitch": 1.57,
-      "gap": 0.00525,
-      "rough": 0.414,
+      "gap": 0.0045,
+      "rough": 0.324,
       "grain": 0.14,
       "metal": 0.775,
       "stripe": 2.59,
-      "trim": 0.032
+      "trim": 0.046
     }
   },
   "base": {
@@ -215,6 +215,6 @@
     ]
   },
   "scope": "Blender only",
-  "summary": "Rougher wing panels with slightly wider seams looked less dented beside the engines. Both readers preferred their realism in both orders but rated the engine fit equal, so the previous finish stays.",
-  "feedback": "The red stripe fades into the pale far wing in flight. Test a slightly wider stripe at the current gloss and check that it stays distinct past the engine without covering the panel joints."
+  "summary": "The wider red stripe stands out on the near wing but still fades on the far wing in flight. Both readers scored realism and engine fit as ties in both orders, so the narrower stripe stays.",
+  "feedback": "The bright ring looks shallow inside the dark engine rim. Test 12 vanes instead of 16 with the same glow. Check whether the wider dark spaces between lit segments give the nozzle more depth in the rear view and close-up."
 }

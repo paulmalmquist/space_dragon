@@ -12,7 +12,7 @@
     "stripe": 2.59,
     "trim": 0.032
   },
-  "last": "2026-12-25",
+  "last": "2026-12-26",
   "reviews": [
     {
       "date": "2026-12-24",
@@ -25,6 +25,12 @@
       "trial": "9787e1261883ab415cb57a9d17ff6110e9eb755626d9ab1f90040c2697bf0ce2",
       "kept": false,
       "next": "The red stripe fades into the pale far wing in flight. Test a slightly wider stripe at the current gloss and check that it stays distinct past the engine without covering the panel joints."
+    },
+    {
+      "date": "2026-12-26",
+      "trial": "b8f8ded15466c064e7ef6c20a4178d97aaab05e7b30967db1b501d079f9aab7e",
+      "kept": false,
+      "next": "The bright ring looks shallow inside the dark engine rim. Test 12 vanes instead of 16 with the same glow. Check whether the wider dark spaces between lit segments give the nozzle more depth in the rear view and close-up."
     }
   ],
   "enabled": true,

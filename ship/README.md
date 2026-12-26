@@ -1,8 +1,8 @@
 # Space Dragon · Previous study kept
 
-2026-12-25 · Blender comparison · Game unchanged
+2026-12-26 · Blender comparison · Game unchanged
 
-Rougher wing panels with slightly wider seams looked less dented beside the engines. Both readers preferred their realism in both orders but rated the engine fit equal, so the previous finish stays.
+The wider red stripe stands out on the near wing but still fades on the far wing in flight. Both readers scored realism and engine fit as ties in both orders, so the narrower stripe stays.
 
 The first picture in each pair is the previous study. The second is the challenger.
 
