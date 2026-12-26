@@ -58,3 +58,5 @@ The first run completed six timings and six films from the first five successful
 - **TownDrive** BUILT, receipt b0eb499574ca · 149/149 Unity checks · run 20261225-233853-201-35704. 17-view rehearsal completed. Timing pending.
 
 - **Dogfight** BUILT, receipt 597f9eed105b · 371/371 Unity checks · run 20261225-233853-201-35704. Native rehearsal and timing pending.
+
+- **Dogfight Web** BUILT, receipt fa3bbdae89ac · 371/371 Unity checks · run 20261225-233853-201-35704. Browser play NOT TESTED in this pass.
