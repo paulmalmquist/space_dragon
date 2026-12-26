@@ -5,3 +5,19 @@ The [first-run receipt](../2026-12-25-lenovo/README.md) records the playable bas
 ## 0 · Dogfight
 
 Rebuilt the Windows Dogfight from ff402e7 with the December 25 flight changes. Unity passed 379 of 379 tests. A development probe can exercise the three switches on the same binary. Timing and recording are separate.
+
+First comparison, before the SD-155 update. The Web build also succeeded. Five unrecorded 64 s runs at 1280 × 720 all completed 8/8 action checks, approximately 60 fps, zero intervals over 33 ms. Independent films each completed four waves and restarted. Only the camera-off timed run reached a win before the clock ended. The others completed the timed rehearsal. Folder names are flight-time- and flight-film- followed by the switch bits. Each clip.mp4 and roll.jpg is local.
+
+| Roll / camera / audio | Frames | p95 ms | p99 ms | Slow 1% ms |
+|---|---:|---:|---:|---:|
+| 111 | 3839 | 16.969 | 17.171 | 17.318 |
+| 011 | 3839 | 17.019 | 17.240 | 17.396 |
+| 101 | 3838 | 16.991 | 17.183 | 17.333 |
+| 110 | 3839 | 16.977 | 17.098 | 17.237 |
+| 000 | 3839 | 17.048 | 17.259 | 17.409 |
+
+I reviewed roll sequences and listened to the mix in each. The softer roll entry and slight lean keep the horizon readable, the air rush fills the roll and the quieter cockpit cues are easier to distinguish from fire. The all-on mix averaged −23.7 dBFS versus −21.8 with the new audio off. No p95 regression, but these sub-millisecond differences are too small to establish a speed gain.
+
+**Sonniss** — [Local GDC 2026 inventory and license evidence](../../../assets/source/audio/sonniss-gdc-2026/README.md) and [existing cue sources](../../../assets/source/audio/sonniss-gdc-2026/dogfight-cues-v002.json). Auditioned AEROJet_Blast Off Clean, AEROJet_Unidentified Encounter, AEROInt_Airplane Interior Small Plane Cruise Altitude Calm Flight 01 and WINDDsgn_Wind, Rush, Whoosh, Long x5 01. The first is already used as a surge. The second swells like a blast, the cruise is plainly a prop plane and the wind has a pronounced second tail after the roll. No better loop or one-shot found. No new samples, chime edits or license changes.
+
+Remote 60fbc75 extended the plan during testing. A second build and comparison below cover propulsion and panels. The first three-bit run alone does not verify those additions.
