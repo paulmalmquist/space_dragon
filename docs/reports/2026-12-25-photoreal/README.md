@@ -74,3 +74,18 @@ Additional checks before SD-155 landed included 499 JS tests, foundation, 62 Pyt
 | Street | 153/153 | 1/1 | 6206 | 12.18 / 13.70 | 1 | 15.20 | 30170 | 12.09 / 14.03 | 4.46 s / 591 MiB |
 
 Completed both autopilots and the separate movies. The house had 33.63 ms at launch and 41.62 ms at the computer, plus a 45.08 ms cut. The street had 63.36 ms at 22.33 s driving plus an 88.07 ms transition at 166.02 s. House tour uses the 15 named markers in 01-First-Contact.mp4 plus 0.4 s. The 17 original PNGs are in 20261226-014304-376 beside the separate movie data. The fixed drive views are 1280 × 720 as in the original recorder, both timing runs are 1366 × 768. All 20 baseline model-camera images captured. The shelves close-up is very dark.
+
+### Launch and orbit · select both fixes
+
+46b1c89. Launch passed 14/14 Unity cases after the fixture fix. Two unrecorded routes and two separate recordings passed all seven launch and thirteen orbit checks per pass. 1280 × 720. Launch p95 3.68 → 3.72 ms (8648 → 8519 frames), orbit 3.00 → 3.43 (27650 → 24461). Zero frames over 33 ms in either run. The larger lit dragon costs 0.43 ms at p95. No motion-speedup claim. Files are 07-LaunchLab.mp4 and 08-OrbitLab.mp4 from both takes.
+
+Both blinded readers chose the revised view in both orders for all four sequences. These are time-ordered frame samples, not family play or real-time headset review. K and T explained their choices as follows.
+
+| Sequence | K | T |
+|---|---|---|
+| Entry | The deck brightens gradually despite brief double shadows in frames 8–9. | The ground brightens smoothly despite brief ghosting around the posts. |
+| Exit | The sky darkens and the wings deepen in color gradually across frames 3–6. | The planet emerges over several frames without a sudden jump in wing color. |
+| Orbit | The dragon stays near center as the wing highlights shift through the bank. | The closer camera keeps the wings and tail distinct through the steep bank. |
+| Bank | The closer view keeps the spine and wings readable against black space. | Highlights reveal the spine and wing edges against black space. |
+
+Both fixes selected for the next default build. The video and the live pad are still different shots. A post and a double shadow remain briefly visible during the dissolve. Best view so far is the bank against dark space about 35 seconds into the orbit take.
