@@ -534,7 +534,9 @@ namespace SpaceDragon.Dogfight
             foreach(var enemy in enemies)if(!HullHeld(enemy.Visual))enemy.RoleVisual?.Tick(enemy.Combat,elapsed,ReducedMotion);
             var burst=Breath.Burst;bool beamActive=burst!=null&&burst.Stage=="beam";
             float jaw=burst==null?(!UseSpacecraftDragon&&fireClock>0?-.18f:-.025f):burst.Stage=="windup"?-.04f-.30f*Mathf.SmoothStep(0,1,burst.Progress):-.36f;
-            presentation.SetPropulsion(Mathf.InverseLerp(20,100,Flight.Speed),Flight.Boosting,Flight.BreakActive,ReducedMotion);
+            presentation.SetPropulsionLook(tuning.EnablePropulsionStates,tuning.EnableMechaPanels);
+            // With engine states on, the engines read the same speed value as the flight sound.
+            presentation.SetPropulsion(tuning.EnablePropulsionStates?Mathf.InverseLerp(20,148,Flight.Speed):Mathf.InverseLerp(20,100,Flight.Speed),Flight.Boosting,Flight.BreakActive,ReducedMotion);
             presentation.Tick(dt,elapsed,Flight.Boosting,Flight.Bank,Flight.RollAngle,jaw,Flight.YawRate);
             finisherFeedback.Tick(dt,ReducedMotion);if(dt>0)visualMotion.localPosition+=finisherFeedback.VisualLungeOffset;
             var allyTarget=enemies.Find(e=>e.Id==wingman.TargetId&&!e.Dead);

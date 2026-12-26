@@ -155,7 +155,7 @@ try {
       'actual isolated inspection scene ready', 240000);
     assert.equal(ready.model, oscar ? 'DragonOscar.v001.Authored.Inspection' : organic ? 'DragonViolet.v007.Organic.Inspection' : 'DragonHeroic.v005.Authored.Inspection');
     const spacecraft=url.searchParams.get('presentation')==='spacecraft';
-    if(spacecraft){assert.equal(ready.presentation,'spacecraft');assert.equal(ready.wingMaterialCount,2);assert.equal(ready.propulsionTriangles,1120);}
+    if(spacecraft){assert.equal(ready.presentation,'spacecraft');assert.equal(ready.wingMaterialCount,2);assert.equal(ready.propulsionTriangles,2368);}
     assert.equal(ready.modelTriangles, (report.modelContract.instanceTriangles || report.modelContract.triangles) + (report.mechanicalContract?.triangles || 0)+(spacecraft?ready.propulsionTriangles:0));
     assert.equal(ready.combatActive, false); assert.equal(ready.savesWritten, false);
     assert.equal(ready.width, 1200); assert.equal(ready.height, 800);

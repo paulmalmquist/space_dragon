@@ -82,6 +82,10 @@ namespace SpaceDragon.Dogfight
         public float HudAimRadius = 140f;
         [Header("Smooth motion and sound pass (SD-155) — presentation only, all optional")]
         public bool EnableSmoothSlowMotion = true, EnableCameraLean = true, EnableRealisticAudio = true;
+        [Tooltip("Boost, cruise and brake shown in the wing engines: ignition, shock rings, heat haze, retro jets and air brakes.")]
+        public bool EnablePropulsionStates = true;
+        [Tooltip("Armor panel seams, plate shading and a few glowing vents on the dragon's body and wings.")]
+        public bool EnableMechaPanels = true;
         [Tooltip("Seconds to ease into and out of the perfect-roll slowdown instead of switching speed in one frame.")]
         public float PerfectRollEaseInSeconds = .06f, PerfectRollEaseOutSeconds = .16f;
         [Tooltip("Share of the ship's bank the chase camera follows, and its sway through a roll, in radians per radian.")]

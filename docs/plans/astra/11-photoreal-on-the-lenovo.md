@@ -21,7 +21,7 @@ Paul's direction on December 25 changes one shared rule: quality work on existin
 ## Do it in this order
 
 0. **Rebuild the Dogfight first,** with `tools/phase0/run-windows.ps1 -Scenes Dogfight`, so Paul can watch the new roll, camera and sound. Then:
-   - Listen and watch with every new switch on, then with each one off: `EnableSmoothSlowMotion`, `EnableCameraLean`, `EnableRealisticAudio` in `DogfightTuning`. Keep a switch on only if the autopilot's run still finishes and the frame times don't get worse.
+   - Listen and watch with every new switch on, then with each one off: `EnableSmoothSlowMotion`, `EnableCameraLean`, `EnableRealisticAudio`, `EnablePropulsionStates` and `EnableMechaPanels` in `DogfightTuning`. If the dragon renders pink or the panels look wrong, the mecha shader is the first suspect: fix it, or switch `EnableMechaPanels` off and say why. Keep a switch on only if the autopilot's run still finishes and the frame times don't get worse.
    - Where the Sonniss library on this laptop has a better jet pass, wind or engine loop than the synthesized flight bed or roll whoosh in `DogfightSynth.cs`, use the recording instead: same loudness, same names, the source file and its license in the receipt. Leave the cockpit chimes as they are.
    - Push a short line to `lenovo/results` saying the Dogfight is rebuilt.
 1. **The look tier.** Add a "photoreal" tier to the scene generators for First Contact (`Editor/FirstContactProject.cs`) and Town Drive (`TownDrive/Editor/TownDriveLighting.cs` and its pipeline asset). Space Blocks lives inside First Contact. Leave the generated assets to the generators. Never edit them by hand. The tier sets:
