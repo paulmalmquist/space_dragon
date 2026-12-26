@@ -136,8 +136,16 @@ def kenney():
 def main(path):
     import os
     os.makedirs(os.path.dirname(path), exist_ok=True)
-    result = {"made": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "commons": commons(),
-              "opengameart": opengameart(), "kenney": kenney()}
+    # DISCOVER may narrow a run: "commons: <words>" lines search only those words on Commons.
+    marker = os.path.join(os.path.dirname(os.path.abspath(__file__)), "DISCOVER")
+    asked = [l.split(":", 1)[1].strip() for l in open(marker, encoding="utf-8") if l.startswith("commons:")] if os.path.exists(marker) else []
+    if asked:
+        COMMONS_QUERIES[:] = asked
+        result = {"made": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "commons": commons(), "opengameart": [], "kenney": []}
+        path = path.replace(".json", "-commons.json")
+    else:
+        result = {"made": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "commons": commons(),
+                  "opengameart": opengameart(), "kenney": kenney()}
     with open(path, "w", encoding="utf-8") as handle:
         json.dump(result, handle, indent=1, ensure_ascii=False)
     print("commons", len(result["commons"]), "open", sum(c["open"] for c in result["commons"]))

@@ -1,0 +1,305 @@
+{
+ "note": "Recordings to audition for the Dogfight flight sound (SD-157). Only licenses that allow game use with no payment or account.",
+ "sources": [
+  {
+   "id": "wws-draken-passes",
+   "source": "Wikimedia Commons",
+   "page": "https://commons.wikimedia.org/wiki/File:WWS_SaabJ35DDraken8211passingtwotimes.ogg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/5/5c/WWS_SaabJ35DDraken8211passingtwotimes.ogg",
+   "license": "CC BY 4.0",
+   "author": "Work With Sounds  / Torsten Nilsson"
+  },
+  {
+   "id": "wws-draken-start-taxi",
+   "source": "Wikimedia Commons",
+   "page": "https://commons.wikimedia.org/wiki/File:WWS_SaabJ35DDrakenstartengineandtaxiing.ogg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/4/49/WWS_SaabJ35DDrakenstartengineandtaxiing.ogg",
+   "license": "CC BY 4.0",
+   "author": "Work With Sounds  / Torsten Nilsson"
+  },
+  {
+   "id": "commons-howling-wind",
+   "source": "Wikimedia Commons",
+   "page": "https://commons.wikimedia.org/wiki/File:Howling_wind.ogg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/2/2d/Howling_wind.ogg",
+   "license": "CC0",
+   "author": "Tvabutzku1234"
+  },
+  {
+   "id": "oga-wind-whoosh-loop",
+   "source": "OpenGameArt",
+   "page": "https://opengameart.org/content/wind-whoosh-loop",
+   "url": "https://opengameart.org/sites/default/files/wind%20woosh%20loop.ogg",
+   "license": "CC0",
+   "author": "SketchMan3",
+   "licenses_offered": [
+    "CC0"
+   ]
+  },
+  {
+   "id": "oga-jet-takeoff",
+   "source": "OpenGameArt",
+   "page": "https://opengameart.org/content/jet-engine-takeoff",
+   "url": "https://opengameart.org/sites/default/files/engine_takeoff.wav",
+   "license": "CC BY 3.0",
+   "author": "dklon",
+   "licenses_offered": [
+    "CC-BY 3.0"
+   ]
+  },
+  {
+   "id": "oga-fighter-flyby",
+   "source": "OpenGameArt",
+   "page": "https://opengameart.org/content/fighter-engine-flyby",
+   "url": "https://opengameart.org/sites/default/files/engine1.wav",
+   "license": "CC BY 3.0",
+   "author": "dklon",
+   "licenses_offered": [
+    "CC-BY 3.0"
+   ]
+  },
+  {
+   "id": "oga-rocket-engine",
+   "source": "OpenGameArt",
+   "page": "https://opengameart.org/content/rocket-engine",
+   "url": "https://opengameart.org/sites/default/files/rocket_engine.001.wav",
+   "license": "CC0",
+   "author": "theMinesAreShakin",
+   "licenses_offered": [
+    "CC0"
+   ]
+  },
+  {
+   "id": "oga-swishes",
+   "source": "OpenGameArt",
+   "page": "https://opengameart.org/content/swishes-sound-pack",
+   "url": "https://opengameart.org/sites/default/files/swishes.zip",
+   "license": "CC0",
+   "author": "artisticdude",
+   "licenses_offered": [
+    "CC0"
+   ]
+  },
+  {
+   "id": "oga-rustltd-wind-1",
+   "source": "OpenGameArt",
+   "page": "https://opengameart.org/content/wind1",
+   "url": "https://opengameart.org/sites/default/files/wind1.wav",
+   "license": "CC0",
+   "author": "Luke.RUSTLTD",
+   "licenses_offered": [
+    "CC0"
+   ]
+  },
+  {
+   "id": "oga-rustltd-wind-2",
+   "source": "OpenGameArt",
+   "page": "https://opengameart.org/content/wind1",
+   "url": "https://opengameart.org/sites/default/files/wind2.wav",
+   "license": "CC0",
+   "author": "Luke.RUSTLTD",
+   "licenses_offered": [
+    "CC0"
+   ]
+  },
+  {
+   "id": "oga-rustltd-wind-3",
+   "source": "OpenGameArt",
+   "page": "https://opengameart.org/content/wind1",
+   "url": "https://opengameart.org/sites/default/files/wind3.wav",
+   "license": "CC0",
+   "author": "Luke.RUSTLTD",
+   "licenses_offered": [
+    "CC0"
+   ]
+  },
+  {
+   "id": "oga-rustltd-wind-4",
+   "source": "OpenGameArt",
+   "page": "https://opengameart.org/content/wind1",
+   "url": "https://opengameart.org/sites/default/files/wind4.wav",
+   "license": "CC0",
+   "author": "Luke.RUSTLTD",
+   "licenses_offered": [
+    "CC0"
+   ]
+  },
+  {
+   "id": "oga-rustltd-wind-5",
+   "source": "OpenGameArt",
+   "page": "https://opengameart.org/content/wind1",
+   "url": "https://opengameart.org/sites/default/files/wind5.wav",
+   "license": "CC0",
+   "author": "Luke.RUSTLTD",
+   "licenses_offered": [
+    "CC0"
+   ]
+  },
+  {
+   "id": "oga-space-winds",
+   "source": "OpenGameArt",
+   "page": "https://opengameart.org/content/space-winds",
+   "url": "https://opengameart.org/sites/default/files/space-wind_0.mp3",
+   "license": "CC0",
+   "author": "aquinn",
+   "licenses_offered": [
+    "CC0"
+   ]
+  },
+  {
+   "id": "oga-strong-wind",
+   "source": "OpenGameArt",
+   "page": "https://opengameart.org/content/strong-wind-blowing",
+   "url": "https://opengameart.org/sites/default/files/strong%20wind%20blowing_0.mp3",
+   "license": "CC BY 4.0",
+   "author": "Flixberry Entertainment",
+   "licenses_offered": [
+    "CC-BY 3.0",
+    "CC-BY 4.0"
+   ]
+  },
+  {
+   "id": "oga-mild-wind",
+   "source": "OpenGameArt",
+   "page": "https://opengameart.org/content/mild-wind-background-noise",
+   "url": "https://opengameart.org/sites/default/files/wind%20background%20noise%202.wav",
+   "license": "CC0",
+   "author": "Bashar3A",
+   "licenses_offered": [
+    "CC0"
+   ]
+  },
+  {
+   "id": "storm-arwen",
+   "source": "OpenGameArt",
+   "page": "https://opengameart.org/content/storm-arwen-2022",
+   "url": "https://opengameart.org/sites/default/files/storm_arwen_2022.flac",
+   "license": "CC0",
+   "author": "Tsorthan Grove",
+   "licenses_offered": [
+    "CC0"
+   ]
+  },
+  {
+   "id": "oga-windy-ambient",
+   "source": "OpenGameArt",
+   "page": "https://opengameart.org/content/windy-ambient-noise",
+   "url": "https://opengameart.org/sites/default/files/windy_ambiance_0.ogg",
+   "license": "CC0",
+   "author": "Some Weirdo",
+   "licenses_offered": [
+    "CC0"
+   ]
+  },
+  {
+   "id": "oga-gas-leak",
+   "source": "OpenGameArt",
+   "page": "https://opengameart.org/content/compressed-gas-leak-sfx",
+   "url": "https://opengameart.org/sites/default/files/compressed_gas_leak_0.ogg",
+   "license": "CC0",
+   "author": "0new4y",
+   "licenses_offered": [
+    "CC0"
+   ]
+  },
+  {
+   "id": "oga-yofrankie-fly",
+   "source": "OpenGameArt",
+   "page": "https://opengameart.org/content/fly-launch-jet-yo-frankie",
+   "url": "https://opengameart.org/sites/default/files/sfx_fly.flac",
+   "license": "CC BY 3.0",
+   "author": "Blender Foundation",
+   "licenses_offered": [
+    "CC-BY 3.0"
+   ]
+  },
+  {
+   "id": "oga-air-whoosh",
+   "source": "OpenGameArt",
+   "page": "https://opengameart.org/content/air-whoosh",
+   "url": "https://opengameart.org/sites/default/files/whoosh2_0.wav",
+   "license": "CC0",
+   "author": "pyranostudios",
+   "licenses_offered": [
+    "CC0"
+   ]
+  },
+  {
+   "id": "oga-lax-landing-1",
+   "source": "OpenGameArt",
+   "page": "https://opengameart.org/content/lax-airport-landing-sound-la-city-sounds",
+   "url": "https://opengameart.org/sites/default/files/LAX%20Aiport%20Landing%20Sound%20Two.WAV",
+   "license": "CC BY 4.0",
+   "author": "freetousesounds",
+   "licenses_offered": [
+    "CC-BY 4.0"
+   ]
+  },
+  {
+   "id": "oga-lax-landing-2",
+   "source": "OpenGameArt",
+   "page": "https://opengameart.org/content/lax-airport-landing-sound-la-city-sounds",
+   "url": "https://opengameart.org/sites/default/files/LAX%20Airport%20LAnding%20Sound%20One.WAV",
+   "license": "CC BY 4.0",
+   "author": "freetousesounds",
+   "licenses_offered": [
+    "CC-BY 4.0"
+   ]
+  },
+  {
+   "id": "oga-thruster",
+   "source": "OpenGameArt",
+   "page": "https://opengameart.org/content/thruster",
+   "url": "https://opengameart.org/sites/default/files/space_ship_0.ogg",
+   "license": "CC0",
+   "author": "EZduzziteh",
+   "licenses_offered": [
+    "CC0"
+   ]
+  },
+  {
+   "id": "oga-bell-dings-1",
+   "source": "OpenGameArt",
+   "page": "https://opengameart.org/content/bell-dingschimes",
+   "url": "https://opengameart.org/sites/default/files/bell_ding1.wav",
+   "license": "CC0",
+   "author": "PWL",
+   "licenses_offered": [
+    "CC0"
+   ]
+  },
+  {
+   "id": "oga-bell-dings-2",
+   "source": "OpenGameArt",
+   "page": "https://opengameart.org/content/bell-dingschimes",
+   "url": "https://opengameart.org/sites/default/files/bell_ding2.wav",
+   "license": "CC0",
+   "author": "PWL",
+   "licenses_offered": [
+    "CC0"
+   ]
+  },
+  {
+   "id": "oga-bell-dings-3",
+   "source": "OpenGameArt",
+   "page": "https://opengameart.org/content/bell-dingschimes",
+   "url": "https://opengameart.org/sites/default/files/bell_ding3.wav",
+   "license": "CC0",
+   "author": "PWL",
+   "licenses_offered": [
+    "CC0"
+   ]
+  },
+  {
+   "id": "oga-bell-dings-4",
+   "source": "OpenGameArt",
+   "page": "https://opengameart.org/content/bell-dingschimes",
+   "url": "https://opengameart.org/sites/default/files/bell_ding4.wav",
+   "license": "CC0",
+   "author": "PWL",
+   "licenses_offered": [
+    "CC0"
+   ]
+  }
+ ]
+}
