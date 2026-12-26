@@ -13,6 +13,19 @@ namespace SpaceDragon.FirstContact.Tests
             {""name"":""traffic.sedan""},{""name"":""traffic.van""}]}";
 
 #if UNITY_EDITOR
+        [Test]
+        public void NormalBuildUsesOnlyTheSelectedSlotAndRespectsTheKillSwitch()
+        {
+            var selected = new List<string>();
+            NightShiftSlots.ForScene(On, "home.", selected, false);
+            Assert.That(selected, Is.EqualTo(new[] { "home.sofa" }));
+            selected.Clear();
+            NightShiftSlots.ForScene(On.Replace("true", "false"), "home.", selected, false);
+            Assert.That(selected, Is.Empty);
+            NightShiftSlots.ForScene(On, "traffic.", selected, false);
+            Assert.That(selected, Is.Empty);
+        }
+
         [TestCase("home.", 4)]
         [TestCase("traffic.", 3)]
         [TestCase("dogfight.", 1)]
@@ -20,7 +33,7 @@ namespace SpaceDragon.FirstContact.Tests
         {
             string original = On.Replace("true", "false").Replace(":1", ":0");
             var selected = new List<string>();
-            var trial = NightShiftSlots.Trial(original, prefix, selected);
+            var trial = NightShiftSlots.ForScene(original, prefix, selected, true);
             Assert.That(selected.Count, Is.EqualTo(count));
             Assert.That(selected.TrueForAll(name => name.StartsWith(prefix, System.StringComparison.Ordinal)), Is.True);
             Assert.That(original, Does.Contain("\"enabled\":false"));

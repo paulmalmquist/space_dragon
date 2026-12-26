@@ -34,12 +34,13 @@ namespace SpaceDragon.NightShift.Editor
 
         public static bool Attach(GameObject owner, string prefix)
         {
-            if (Environment.GetEnvironmentVariable("SD_NIGHT_MODELS") != "1") return false;
+            string mode = Environment.GetEnvironmentVariable("SD_NIGHT_MODELS");
+            if (!string.IsNullOrEmpty(mode) && mode != "1") return false;
             try
             {
                 string root = Path.GetFullPath(Path.Combine(Application.dataPath, "../../../assets/game/night-shift"));
                 var names = new List<string>();
-                string json = NightShiftSlots.Trial(File.ReadAllText(Path.Combine(root, "slots.json")), prefix, names);
+                string json = NightShiftSlots.ForScene(File.ReadAllText(Path.Combine(root, "slots.json")), prefix, names, mode == "1");
                 if (json == null) throw new InvalidDataException("Invalid night shift manifest");
                 var prefabs = new List<GameObject>();
                 foreach (string name in names)
