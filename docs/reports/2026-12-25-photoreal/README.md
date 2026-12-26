@@ -31,3 +31,7 @@ Remote 60fbc75 extended the plan during testing. A second build and comparison b
 26f0cfa and 6c04856 connect eight slots through NightShiftSlots with separate static three-level prefabs and retain v0 originals. SD_NIGHT_MODELS=1 trials the eight without changing slots.json. Geometry and card hashes checked across 24 exports. Checked paint, wheel and lamp roles in the import logic and sampled the three vehicle roof surfaces. The trial SUV has 10 mm more rubber pad depth to meet its distant roof. Fighter replacement precedes wave scaling. Matched Windows model cameras use -nightShiftViews followed by an absolute, fresh local directory. No family save is used. Planned pairs are home.{sofa,tv,desk,shelves}, traffic.{sedan,suv,van} and dogfight.fighter.
 
 Two fresh GPT-6 agent sessions independently scored 10/10 each in the Blender night-shift calibration. Each point requires both shuffled orders. Only anonymous local images and briefs reach the readers. This is automated visual review, not a family playtest.
+
+## 3 · Four visual issues
+
+3f1c8ce trials a mask over the permanent park lamp while driving and a continuation of the closed road and walk around a planted bend. It leaves drive limits and the imported van alone. SD_TOWN_FIXES=1. SD_LAUNCH_FIXES=1 trials a closer orbit chase with short-range sky bounce and a 320 ms media-clock dissolve over the running launch timeline. No change to flight physics or the dragon. Check road.png, turn-in.png, 07-LaunchLab.mp4 and 08-OrbitLab.mp4.
