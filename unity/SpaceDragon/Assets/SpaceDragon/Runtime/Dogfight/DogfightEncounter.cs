@@ -132,17 +132,19 @@ namespace SpaceDragon.Dogfight
             var args = Environment.GetCommandLineArgs();
             if (Array.IndexOf(args, "-phase0Probe") >= 0)
             {
-                // Identical player and assets for all paired measurements. Order is roll, camera, sound.
+                // Compare one player. Order is roll, camera, sound, engine states, panels.
                 int i = Array.IndexOf(args, "-flightEffects");
-                if (i >= 0 && i + 1 < args.Length && args[i + 1].Length == 3 &&
+                if (i >= 0 && i + 1 < args.Length && args[i + 1].Length == 5 &&
                     args[i + 1].Trim('0', '1').Length == 0)
                 {
                     string effects = args[i + 1];
                     tuning.EnableSmoothSlowMotion = effects[0] == '1';
                     tuning.EnableCameraLean = effects[1] == '1';
                     tuning.EnableRealisticAudio = effects[2] == '1';
+                    tuning.EnablePropulsionStates = effects[3] == '1';
+                    tuning.EnableMechaPanels = effects[4] == '1';
                 }
-                Debug.Log($"[FlightReview] roll={tuning.EnableSmoothSlowMotion} camera={tuning.EnableCameraLean} audio={tuning.EnableRealisticAudio}");
+                Debug.Log($"[FlightReview] roll={tuning.EnableSmoothSlowMotion} camera={tuning.EnableCameraLean} audio={tuning.EnableRealisticAudio} engines={tuning.EnablePropulsionStates} panels={tuning.EnableMechaPanels}");
             }
 #endif
             Tactics=new TacticalState(tuning); Flight=new FlightState(FlightSettings); Breath=new BreathState(); salvage=new SalvageField(tuning);
