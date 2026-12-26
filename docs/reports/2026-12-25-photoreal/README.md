@@ -63,3 +63,14 @@ I watched the roll sequences and listened to all seven mixes. The panel seams an
 Local files are flight-time-*, warm-*, flight-film-*/clip.mp4 and roll.jpg, plus boost11111.jpg, boost11101.jpg and boost11110.jpg. The first hidden-window fighter capture gave three black frames and a ReadPixels warning despite exit 0. Discarded. Visible retry produced real near, rear and orbit shots. 88f021c now rejects blank captures. Individual slot and global rollback are honored at build time outside explicit trials. 06e8530 bakes the runtime room dressing and seven practical lights on an isolated copy.
 
 Additional checks before SD-155 landed included 499 JS tests, foundation, 62 Python cases (2 skipped) and all 18 reference checksums.
+
+## 5 · Windows evidence
+
+**Baseline**. fcd581e street, 46b1c89 house. These differ by the isolated house fixture only. Unity initially caught three stale test calls after the slot API change. Fixed the test calls. The interruption test then tried to open a second scene beside an unsaved one (88/89). Isolated that test in a preview. No game scene or user work was saved to resolve it. The broad Launch runner also saw that test fail even though its own 14 passed.
+
+| 1366 × 768, all off | Tests | Checks | 60 s frames | p95 / p99 ms | >33 | Slow 1% ms | Route frames | Route p95 / slow 1% ms | Load / memory |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| House | 89/89 | 5/5 | 22945 | 3.99 / 4.79 | 2 | 5.77 | 35973 | 3.88 / 5.43 | 2.94 s / 305 MiB |
+| Street | 153/153 | 1/1 | 6206 | 12.18 / 13.70 | 1 | 15.20 | 30170 | 12.09 / 14.03 | 4.46 s / 591 MiB |
+
+Completed both autopilots and the separate movies. The house had 33.63 ms at launch and 41.62 ms at the computer, plus a 45.08 ms cut. The street had 63.36 ms at 22.33 s driving plus an 88.07 ms transition at 166.02 s. House tour uses the 15 named markers in 01-First-Contact.mp4 plus 0.4 s. The 17 original PNGs are in 20261226-014304-376 beside the separate movie data. The fixed drive views are 1280 × 720 as in the original recorder, both timing runs are 1366 × 768. All 20 baseline model-camera images captured. The shelves close-up is very dark.
