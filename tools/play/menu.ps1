@@ -45,11 +45,21 @@ function Show-Menu {
     Write-Host ('  {0}  {1,-38} {2}' -f ($i + 1), $games[$i].name, $when)
   }
   Write-Host ''
+  Write-Host '  Story     Arrows choose. Enter starts. WASD moves. Space acts.'
+  Write-Host '  Home      Enter chooses the walk. W moves. Space opens the door or boards.'
+  Write-Host '            W drives. A/D steer. S brakes. Release W after boarding and'
+  Write-Host '            at the stop sign, then press W again.'
+  Write-Host '            F parks at the store. Tap Space to follow, collect and return.'
+  Write-Host '  Arena     Hold W into the middle ring. T asks Dad to toss you. F dives.'
+  Write-Host '  Dogfight  Move the mouse to fly and aim. Hold left click to shoot.'
+  Write-Host '            F1 helps with words. Aim until locked, then Space for breath.'
+  Write-Host ''
+  Write-Host '  Alt+F4 closes the game and returns here.'
 }
 Show-Menu
 if ($List) { return }
 while ($true) {
-  $choice = (Read-Host '  Type a number, or Q to quit').Trim()
+  $choice = (Read-Host '  Type a number or Q to quit, then press Enter').Trim()
   if ($choice -match '^[qQ]$') { return }
   if ($choice -notmatch '^[1-9]$' -or [int]$choice -gt $games.Count) { Write-Host "  Pick 1 to $($games.Count)."; continue }
   $player = Find-Player $games[[int]$choice - 1]

@@ -53,15 +53,38 @@ namespace SpaceDragon.TownDrive.Editor
             return pipeline;
         }
 
+        // Opening a single scene can unload a previous pipeline even though a
+        // managed reference survives. Resolve the same asset when restoring it.
+        public readonly struct SavedPipeline
+        {
+            readonly GlobalObjectId id;
+            readonly RenderPipelineAsset transient;
+
+            public SavedPipeline(RenderPipelineAsset asset)
+            {
+                id = asset == null ? default : GlobalObjectId.GetGlobalObjectIdSlow(asset);
+                transient = id.identifierType == 0 ? asset : null;
+            }
+
+            public RenderPipelineAsset Resolve()
+            {
+                if (id.identifierType == 0) return transient;
+                var asset = GlobalObjectId.GlobalObjectIdentifierToObjectSlow(id) as RenderPipelineAsset;
+                if (asset == null) throw new InvalidOperationException("Cannot restore render pipeline " + id);
+                return asset;
+            }
+        }
+
         sealed class TownDrivePipelineScope : IDisposable
         {
-            readonly RenderPipelineAsset pipeline, previousDefault, previousQuality;
+            readonly RenderPipelineAsset pipeline;
+            readonly SavedPipeline previousDefault, previousQuality;
             bool disposed;
             public TownDrivePipelineScope(RenderPipelineAsset owned)
             {
                 pipeline = owned ?? throw new ArgumentNullException(nameof(owned));
-                previousDefault = GraphicsSettings.defaultRenderPipeline;
-                previousQuality = QualitySettings.renderPipeline;
+                previousDefault = new SavedPipeline(GraphicsSettings.defaultRenderPipeline);
+                previousQuality = new SavedPipeline(QualitySettings.renderPipeline);
                 try
                 {
                     GraphicsSettings.defaultRenderPipeline = pipeline;
@@ -79,8 +102,8 @@ namespace SpaceDragon.TownDrive.Editor
                 disposed = true;
                 // Restore only values still owned by this scope. Never overwrite
                 // a setting another operation changed while the scope was open.
-                if (QualitySettings.renderPipeline == pipeline) QualitySettings.renderPipeline = previousQuality;
-                if (GraphicsSettings.defaultRenderPipeline == pipeline) GraphicsSettings.defaultRenderPipeline = previousDefault;
+                if (QualitySettings.renderPipeline == pipeline) QualitySettings.renderPipeline = previousQuality.Resolve();
+                if (GraphicsSettings.defaultRenderPipeline == pipeline) GraphicsSettings.defaultRenderPipeline = previousDefault.Resolve();
                 ResetGltfPipelineCaches();
             }
         }

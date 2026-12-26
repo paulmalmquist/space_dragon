@@ -81,15 +81,17 @@ namespace SpaceDragon.Dogfight
                         keys.Add((Key)((int)Key.A + Breath.ExpectedLetter.Value - 'A'));
                         nextSpell = time + .37f;
                     }
-                    if (time >= nextRepair && !Tactics.IsRepairing && Tactics.RepairsRemaining > 0 &&
-                        Tactics.Salvage > 0 && Mathf.Min(Tactics.Hull, Mathf.Min(Tactics.Weapons, Tactics.Propulsion)) < 76)
+                    // Even one ordinary hit can be repaired. Wait for the actual selector
+                    // before choosing the most damaged system, at either playback rate.
+                    float low = Mathf.Min(Tactics.Hull, Mathf.Min(Tactics.Weapons, Tactics.Propulsion));
+                    if (time >= nextRepair && low < tuning.MaxSystemHealth && !Tactics.IsRepairing &&
+                        Tactics.RepairsRemaining > 0 && Tactics.Salvage > 0)
                     {
                         keys.Add(Key.Tab);
                         if (RepairSelectorOpen)
                         {
-                            float low = Mathf.Min(Tactics.Hull, Mathf.Min(Tactics.Weapons, Tactics.Propulsion));
                             keys.Add(low == Tactics.Hull ? Key.Digit1 : low == Tactics.Propulsion ? Key.Digit2 : Key.Digit3);
-                            nextRepair = time + 12;
+                            nextRepair = time + .5f; // Release Tab before retrying an interrupted repair.
                         }
                     }
                     else if (combatArmed)
@@ -111,17 +113,19 @@ namespace SpaceDragon.Dogfight
                         if (elapsed > 4 && wingman.CooldownRemaining == 0 && !wingman.Running) keys.Add(Key.T);
                     }
                 }
+                int repairsBefore = Tactics.RepairsCompleted;
                 InputSystem.QueueStateEvent(keyboard, new KeyboardState(keys.ToArray()));
                 InputSystem.QueueStateEvent(mouse, new MouseState { position = pointer, buttons = (ushort)(fire ? 1 : 0) });
                 yield return null;
                 time += Time.unscaledDeltaTime;
-                if (time >= nextLog)
+                // A win can reset the encounter before the next five-second sample.
+                if (time >= nextLog || Tactics.RepairsCompleted > repairsBefore)
                 {
                     Debug.Log($"[P0] DOGFIGHT t={time:F1} runs={restarts + 1} wave={waveState.Index + 1} " +
                               $"lasers={laserBeamsFired} hits={ordinaryHits} rolls={Flight.RollSerial} breath={Breath.BurstsResolved} " +
                               $"missiles={missileHits} damage={damageHits} repaired={Tactics.RepairsCompleted} " +
                               $"boost={Flight.Boosting} camera={cameraImpact.Serial} kills={enemiesDestroyed}");
-                    nextLog += 5;
+                    if (time >= nextLog) nextLog += 5;
                 }
             }
             Debug.Log("[P0] SEGMENT transition");
