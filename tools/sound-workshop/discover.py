@@ -45,7 +45,7 @@ KENNEY_PAGES = [
 ]
 
 
-def get(url, tries=3):
+def get(url, tries=4):
     for attempt in range(tries):
         try:
             request = urllib.request.Request(url, headers={"User-Agent": AGENT})
@@ -54,7 +54,8 @@ def get(url, tries=3):
         except Exception as error:  # noqa: BLE001 - report and carry on
             if attempt == tries - 1:
                 return "ERROR " + repr(error)
-            time.sleep(2 + attempt * 3)
+            # Commons asks unnamed clients to slow down; wait it out rather than give up.
+            time.sleep((25 if "429" in repr(error) else 3) * (attempt + 1))
 
 
 def strip(text):
@@ -91,7 +92,7 @@ def commons():
                 "description": strip(meta.get("ImageDescription", {}).get("value"))[:300],
                 "open": bool(OPEN.match(license_name.replace("Public domain", "public domain"))),
             }
-        time.sleep(1)
+        time.sleep(5)
     return list(found.values())
 
 
@@ -133,6 +134,8 @@ def kenney():
 
 
 def main(path):
+    import os
+    os.makedirs(os.path.dirname(path), exist_ok=True)
     result = {"made": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "commons": commons(),
               "opengameart": opengameart(), "kenney": kenney()}
     with open(path, "w", encoding="utf-8") as handle:

@@ -24,7 +24,7 @@ jobs:
   gather:
     name: Find and download recordings
     runs-on: ubuntu-24.04
-    timeout-minutes: 20
+    timeout-minutes: 40
     permissions:
       contents: write # only to add the downloaded originals and receipts to the branch that ran
     steps:
