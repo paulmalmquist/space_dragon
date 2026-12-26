@@ -17,7 +17,7 @@ namespace SpaceDragon.FirstContact
         private const double SampleSeconds = 10;
         private static readonly string[] Arguments = Environment.GetCommandLineArgs();
         public static bool Requested => Array.IndexOf(Arguments, Flag) >= 0;
-        private static readonly bool HomeReview = Array.IndexOf(Arguments, "--home-review") >= 0;
+        internal static readonly bool HomeReview = Requested && Array.IndexOf(Arguments, "--home-review") >= 0;
         private static string ReportName => HomeReview ? "native-home-measurements.json" : "native-arrival-measurements.json";
         private string outputFolder;
         private readonly Report report = new Report();
@@ -75,7 +75,9 @@ namespace SpaceDragon.FirstContact
             if (!validArguments) yield break;
 
             Application.runInBackground = true;
-            Application.targetFrameRate = 60;
+            // Measure render headroom without the 60 Hz limiter or v-sync wait.
+            if (HomeReview) QualitySettings.vSyncCount = 0;
+            Application.targetFrameRate = HomeReview ? -1 : 60;
             report.capturedUtc = DateTime.UtcNow.ToString("O");
             report.operatingSystem = SystemInfo.operatingSystem;
             report.processor = SystemInfo.processorType;
@@ -107,7 +109,12 @@ namespace SpaceDragon.FirstContact
             experience.SetBenchmarkMode(HomeReview ? "home" : "arrival");
             if (HomeReview)
             {
-                report.scope = "Windows home camera, 1366 x 768. Full-minute frame intervals determine p95. The snapshot reports a rolling window.";
+                if (!experience.HomeDetailReady)
+                {
+                    FinishFailure("The detailed home was missing or the player did not start at the desk.");
+                    yield break;
+                }
+                report.scope = "Windows desk view inside the detailed home, uncapped, 1366 x 768. Full-minute frame intervals determine p95. The snapshot reports a rolling window.";
                 report.requestedRunSeconds = 60;
                 yield return new WaitForSecondsRealtime(2);
             }
@@ -148,7 +155,7 @@ namespace SpaceDragon.FirstContact
 
             if (HomeReview)
             {
-                if (!report.snapshot.benchmarkMode || report.snapshot.benchmarkShot != "home")
+                if (!experience.HomeDetailReady || !report.snapshot.benchmarkMode || report.snapshot.benchmarkShot != "home")
                 {
                     FinishFailure("Home camera was not active.");
                     yield break;
@@ -217,6 +224,7 @@ namespace SpaceDragon.FirstContact
         }
 #else
         public static bool Requested => false;
+        internal static bool HomeReview => false;
 #endif
     }
 }

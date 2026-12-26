@@ -119,6 +119,7 @@ namespace SpaceDragon.FirstContact
         private Quaternion introEndRotation;
 
         public bool IsVisualReady => initialized && reflectionReady;
+        internal bool HomeDetailReady => home != null && home.isActiveAndEnabled && NearDesk;
 
         // Optional host injection between Awake and Start. A standalone launch
         // continues to use the original store and the scene's own controls.
@@ -192,7 +193,7 @@ namespace SpaceDragon.FirstContact
             var checkpoint = nativeBenchmarkRun ? new FirstContactCheckpoint() : storage.Load();
             progress = FirstContactProgress.Restore(checkpoint);
             if (storyStore != null) StoryCheckpoint = FirstContactProgress.Restore(checkpoint);
-            if (!nativeBenchmarkRun)
+            if (!nativeBenchmarkRun || FirstContactNativeBenchmark.HomeReview)
             {
                 home = ContactHome.Install(transform, gameplayCamera);
                 home?.SetMapActive(progress.MapOnline);
@@ -683,6 +684,13 @@ namespace SpaceDragon.FirstContact
             if (!initialized || (shot != "home" && shot != "arrival" && shot != "reveal")) return;
             EnableBenchmarkMode(true);
             benchmarkShot = shot;
+            if (FirstContactNativeBenchmark.HomeReview && shot == "home")
+            {
+                // Measure the opening desk view inside the installed house.
+                gameplayCamera.transform.SetPositionAndRotation(introPosition, introRotation);
+                metrics.Reset();
+                return;
+            }
             // Match the Babylon scene's numerical orbit and vertical field of view.
             // Renderer screenshots must still be checked before claiming visual equivalence.
             float alpha = shot == "reveal" ? -Mathf.PI / 2.2f : -Mathf.PI / 2.6f;

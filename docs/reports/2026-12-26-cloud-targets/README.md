@@ -29,7 +29,7 @@ Keep the extracted player and its data folder together. View the home and yard l
 ./tools/unity/benchmark-windows.ps1 -PlayerPath 'C:\Games\FirstContact\SpaceDragon.exe' -HomeReview
 ```
 
-The home check warms up, measures a full minute at 1366 × 768, and writes native-home-measurements.json locally. Use homeP95Ms and homeWithinBudget (below 16.7 ms), not the rolling snapshot or capture frame rate. The ten-second arrival diagnostic remains available without -HomeReview. These are fixed views, not a human playthrough.
+The home check requires the detailed house and a desk spawn. It warms up the interior desk view, measures a full minute at 1366 × 768 with the frame cap and v-sync off, and writes native-home-measurements.json locally. Use homeP95Ms and homeWithinBudget (below 16.7 ms), not the rolling snapshot or capture frame rate. The ten-second arrival diagnostic remains available without -HomeReview. These are fixed views, not a human playthrough.
 
 **NOT TESTED at configuration time** — Unity cloud player exports, browser playback and physical Windows performance. The clip recorder was tested separately on a moving canvas, without a Unity player. No human **REVIEWED** status or release approval.
 
