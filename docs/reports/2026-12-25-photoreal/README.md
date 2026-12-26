@@ -35,3 +35,9 @@ Two fresh GPT-6 agent sessions independently scored 10/10 each in the Blender ni
 ## 3 · Four visual issues
 
 3f1c8ce trials a mask over the permanent park lamp while driving and a continuation of the closed road and walk around a planted bend. It leaves drive limits and the imported van alone. SD_TOWN_FIXES=1. SD_LAUNCH_FIXES=1 trials a closer orbit chase with short-range sky bounce and a 320 ms media-clock dissolve over the running launch timeline. No change to flight physics or the dragon. Check road.png, turn-in.png, 07-LaunchLab.mp4 and 08-OrbitLab.mp4.
+
+## 4 · Motion and pacing
+
+83c16f7 adds SD_HOUSE_MOTION=1 and SD_TOWN_MOTION=1. Neither followed target is a Rigidbody. The house uses a CharacterController, the van already has a 60 Hz simulation. Changes include late damped follow, explicit cut handling, interpolated forecourt positions, grounded distance-based gait and pedestrian stride sampling. Expensive map, nursery and audio setup moves earlier. Verify load cost as well as play. Nine motion cases added. A separate 1366 × 768 mode measures through the first frame crossing one minute of play. Slowest 1% means the mean of the worst ceil(N/100) intervals. Pauses, boarding and cuts are separated and checked for stalls.
+
+The combined code passed 59 Phase 0 checks and 669 managed cases with next.mjs --check. Local Roslyn also compiled five affected Windows runtime assemblies against installed Unity references. Native Unity runs, timings and blind decisions follow.
