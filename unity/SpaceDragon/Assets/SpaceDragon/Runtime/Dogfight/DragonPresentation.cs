@@ -204,6 +204,9 @@ namespace SpaceDragon.Dogfight
         public void SetPaused(bool value) => paused = value;
         public void SetPropulsion(float thrust01, bool boosting, bool braking, bool reducedMotion)
             => wingPropulsion?.SetDemand(thrust01,boosting,braking,reducedMotion);
+        /// <summary>SD-155: engine states and mecha surfaces, from DogfightTuning. Spacecraft mode only.</summary>
+        public void SetPropulsionLook(bool engineStates, bool mecha) => wingPropulsion?.SetLook(engineStates,mecha);
+        public PropulsionLook PropulsionLook => wingPropulsion?.Look;
 
 #if DEVELOPMENT_BUILD || UNITY_EDITOR
         void CaptureSkinWeights()

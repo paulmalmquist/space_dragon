@@ -1,0 +1,56 @@
+using NUnit.Framework;
+
+namespace SpaceDragon.Dogfight.Tests
+{
+    /// <summary>SD-155: boost, cruise and brake read differently in the wing engines.</summary>
+    public sealed class PropulsionLookTests
+    {
+        static PropulsionLook Run(float seconds, float speed, bool boost, bool brake, PropulsionLook look = null)
+        {
+            look = look ?? new PropulsionLook();
+            for (int i = 0; i < seconds * 60; i++) look.Tick(1f / 60, speed, boost, brake);
+            return look;
+        }
+
+        [Test] public void BoostCruiseAndBrakeAreClearlyDifferent()
+        {
+            var cruise = Run(2, .5f, false, false); var boost = Run(2, 1, true, false); var brake = Run(2, .3f, false, true);
+            Assert.That(boost.Thrust, Is.GreaterThan(cruise.Thrust * 1.8f));
+            Assert.That(brake.Thrust, Is.LessThan(cruise.Thrust * .5f));
+            Assert.That(boost.Afterburn, Is.GreaterThan(.95f)); Assert.That(cruise.Afterburn, Is.LessThan(.01f));
+            Assert.That(brake.Retro, Is.GreaterThan(.95f)); Assert.That(brake.Flaps, Is.GreaterThan(.95f));
+            Assert.That(cruise.Retro + cruise.Flaps + boost.Retro + boost.Flaps, Is.LessThan(.01f));
+            Assert.That(boost.Heat, Is.GreaterThan(cruise.Heat)); Assert.That(boost.Mode, Is.EqualTo(PropulsionMode.Boost));
+            Assert.That(brake.Mode, Is.EqualTo(PropulsionMode.Brake)); Assert.That(cruise.Mode, Is.EqualTo(PropulsionMode.Cruise));
+        }
+
+        [Test] public void FasterCruiseBurnsHarderOnTheSameSpeedValueAsTheSound()
+        {
+            Assert.That(Run(2, 1, false, false).Thrust, Is.GreaterThan(Run(2, 0, false, false).Thrust + .3f));
+        }
+
+        [Test] public void BoostLightsWithOneIgnitionKickThatFades()
+        {
+            var look = Run(1, .5f, false, false);
+            look.Tick(1f / 60, 1, true, false);
+            Assert.That(look.Ignition, Is.GreaterThan(.9f));
+            Run(.5f, 1, true, false, look);
+            Assert.That(look.Ignition, Is.Zero, "fades while boost holds, and doesn't relight");
+            Run(.5f, .5f, false, false, look); look.Tick(1f / 60, 1, true, false);
+            Assert.That(look.Ignition, Is.GreaterThan(.9f), "relights on the next boost");
+        }
+
+        [Test] public void ChangesSpoolRatherThanSwitchAndIgnoreBadInput()
+        {
+            var look = Run(2, .5f, false, false);
+            float before = look.Flaps; look.Tick(1f / 60, .5f, false, true);
+            Assert.That(look.Flaps - before, Is.GreaterThan(0).And.LessThan(.2f), "air brakes open over several frames");
+            float thrust = look.Thrust;
+            look.Tick(float.NaN, float.NaN, false, false); look.Tick(-1, 2, true, false);
+            Assert.That(look.Thrust, Is.EqualTo(thrust));
+            look.Tick(1f / 60, float.NaN, false, false);
+            Assert.That(float.IsNaN(look.Thrust), Is.False);
+            look.Reset(); Assert.That(look.Retro + look.Flaps + look.Afterburn + look.Ignition, Is.Zero);
+        }
+    }
+}
