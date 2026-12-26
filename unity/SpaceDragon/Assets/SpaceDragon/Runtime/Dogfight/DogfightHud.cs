@@ -520,7 +520,9 @@ namespace SpaceDragon.Dogfight
             Fill(new Rect(0,0,width,height),new Color(.005f,.015f,.025f,.72f));
             bool hasCredit = encounter.DragonAttribution != null;
             float helpExtra=UsingController?88:0;
-            float panelHeight = (hasCredit ? 676 : 548)+helpExtra;
+            // SD-157: the recorded flight sounds' CC BY credit, shown whenever they play.
+            float soundCredit = encounter.HasRecordedFlightSound ? 24 : 0;
+            float panelHeight = (hasCredit ? 676 : 548)+helpExtra+soundCredit;
             var r = new Rect(width/2-250,height/2-panelHeight/2,500,panelHeight); Panel(r,encounter.Dead?Red:Cyan,.98f);
             string heading = encounter.Dead?"DRAGON DISABLED":"FLIGHT PAUSED";
             Text(new Rect(r.x+20,r.y+24,r.width-40,40),heading,encounter.Dead?Amber:Cyan,overlayTitle);
@@ -551,13 +553,16 @@ namespace SpaceDragon.Dogfight
                 Text(new Rect(r.x+25,r.y+464,r.width-50,21),"T WINGMAN  /  F1 HELP  /  ESC PAUSE OR RESUME",Muted,small);
             }
             Text(new Rect(r.x+30,r.y+501+helpExtra,r.width-60,26),"Local lab. Campaign progress and family saves stay separate.",Muted,small);
+            if (soundCredit > 0)
+                Text(new Rect(r.x+25,r.y+526+helpExtra,r.width-50,22),"Flight sounds: Work With Sounds / T. Nilsson, Flixberry · CC BY 4.0 · edited",Muted,small);
             if (hasCredit)
             {
-                Text(new Rect(r.x+25,r.y+539+helpExtra,r.width-50,22),"Free Dragon Character 3D by Oscar Creativo",Cyan,small);
-                Text(new Rect(r.x+25,r.y+562+helpExtra,r.width-50,22),"OSCAR CREATIVO · CC BY 4.0 · Modified for Space Dragon",Muted,small);
-                if (GUI.Button(new Rect(r.x+25,r.y+603+helpExtra,218,36),"ORIGINAL MODEL / CREDIT",button))
+                float y0 = r.y+helpExtra+soundCredit;
+                Text(new Rect(r.x+25,y0+539,r.width-50,22),"Free Dragon Character 3D by Oscar Creativo",Cyan,small);
+                Text(new Rect(r.x+25,y0+562,r.width-50,22),"OSCAR CREATIVO · CC BY 4.0 · Modified for Space Dragon",Muted,small);
+                if (GUI.Button(new Rect(r.x+25,y0+603,218,36),"ORIGINAL MODEL / CREDIT",button))
                     Application.OpenURL("https://sketchfab.com/3d-models/free-dragon-character-3d-by-oscar-creativo-443971c0f42a49e5bedc0bfe2b544407");
-                if (GUI.Button(new Rect(r.x+257,r.y+603+helpExtra,218,36),"CC BY 4.0 LICENSE",button))
+                if (GUI.Button(new Rect(r.x+257,y0+603,218,36),"CC BY 4.0 LICENSE",button))
                     Application.OpenURL("https://creativecommons.org/licenses/by/4.0/");
             }
         }

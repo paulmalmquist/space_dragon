@@ -88,6 +88,8 @@ namespace SpaceDragon.Dogfight
         public bool EnableMechaPanels = true;
         [Tooltip("The dragon's bank eases through a quick steer reversal on a spring instead of snapping its tilt speed.")]
         public bool EnableSmoothBank = true;
+        [Tooltip("SD-157: recorded slow air, fast air and engine loops crossfaded by speed, and a recorded roll and air-brake rush. Off plays the code-made DogfightSynth layer.")]
+        public bool EnableRecordedFlightSound = true;
         [Tooltip("The chase camera keeps the same trail on uneven frames, so it doesn't shake when the frame rate wobbles.")]
         public bool EnableExactCameraFollow = true;
         [Tooltip("Seconds to ease into and out of the perfect-roll slowdown instead of switching speed in one frame.")]

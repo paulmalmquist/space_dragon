@@ -129,6 +129,14 @@ Receipt: **SD-100** · CONFIRMED musical direction. The [decision](../docs/decis
 
 ## Captured and connected
 
+### December 26, 2026 — Real recorded sound (SD-157)
+
+Source: owner, space-dragon channel, 4:55 p.m. Claude offered four ideas; the fourth was real recorded sound in place of the code-made engines, wind and impacts, from free libraries recorded by professionals. Paul's answer, word for word:
+
+> All four
+
+**SD-157 · CONFIRMED direction; sources, mix and levels PROPOSED · in-progress.** Five openly licensed recordings now replace the Dogfight's code-made air, engine, roll and air-brake sounds, with the old sound kept behind a switch. [Credits](../unity/SpaceDragon/Assets/SpaceDragon/Dogfight/Imported/AudioOpen/AUDIO_CREDITS.md) · [receipt](../docs/reports/2026-12-26-recorded-flight-sound/README.md). Next: the Lenovo rebuilds and listens ([prompt 13](../docs/plans/astra/13-hear-the-recorded-flight.md)).
+
 ### December 25, 2026 — Just make the game (SD-156)
 
 Source: owner, Space Dragon chat, 11:24 a.m., two messages.

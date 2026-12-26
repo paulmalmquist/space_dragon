@@ -336,6 +336,9 @@ namespace SpaceDragon.Dogfight.Editor
             host.Configure(player, motion, dragon.transform, dronePrefab, camera, tuning,
                 Clip("Flight"), Clip("Glide"), Clip("Boost"),
                 Audio("dragon-roar"), Audio("fire-breath"), Audio("machine-blast"), Audio("metal-impact"), Audio("jet-surge"));
+            // SD-157: openly licensed flight recordings (credits: AudioOpen/AUDIO_CREDITS.md). A missing file keeps that layer code-made.
+            host.ConfigureFlightSound(OpenAudio("air-slow-loop", true), OpenAudio("air-fast-loop", true), OpenAudio("engine-loop", true),
+                OpenAudio("roll-air", false), OpenAudio("brake-air", false));
             EditorUtility.SetDirty(host);
             EditorSceneManager.MarkSceneDirty(scene);
             if (!EditorSceneManager.SaveScene(scene, ScenePath)) throw new IOException("Failed to save generated Dogfight scene.");
@@ -671,6 +674,21 @@ namespace SpaceDragon.Dogfight.Editor
             importer.forceToMono = false; // Preserve the authored width of the v002 layered cues.
             var settings = importer.defaultSampleSettings; settings.loadType = AudioClipLoadType.DecompressOnLoad;
             settings.compressionFormat = AudioCompressionFormat.PCM; settings.sampleRateSetting = AudioSampleRateSetting.PreserveSampleRate;
+            importer.defaultSampleSettings = settings; importer.SaveAndReimport();
+            return AssetDatabase.LoadAssetAtPath<AudioClip>(path) ?? throw new InvalidDataException("Audio import failed: " + path);
+        }
+
+        static AudioClip OpenAudio(string id, bool loop)
+        {
+            var path = Imported + "/AudioOpen/" + id + ".wav";
+            var importer = AssetImporter.GetAtPath(path) as AudioImporter;
+            if (importer == null) { Debug.LogWarning("Recorded flight sound missing, using the code-made layer: " + path); return null; }
+            importer.forceToMono = true; importer.loadInBackground = false;
+            var settings = importer.defaultSampleSettings;
+            // Loops are small mono masters; Vorbis keeps the player build light without an audible change at this quality.
+            settings.loadType = loop ? AudioClipLoadType.CompressedInMemory : AudioClipLoadType.DecompressOnLoad;
+            settings.compressionFormat = AudioCompressionFormat.Vorbis; settings.quality = .7f;
+            settings.sampleRateSetting = AudioSampleRateSetting.PreserveSampleRate;
             importer.defaultSampleSettings = settings; importer.SaveAndReimport();
             return AssetDatabase.LoadAssetAtPath<AudioClip>(path) ?? throw new InvalidDataException("Audio import failed: " + path);
         }

@@ -21,14 +21,22 @@ namespace SpaceDragon.Dogfight
         readonly float[] transientGains = new float[TransientVoices];
         readonly List<AudioClip> synthesized = new List<AudioClip>();
         readonly Dictionary<string,AudioClip> tones = new Dictionary<string,AudioClip>();
-        AudioSource alarmVoice, engineVoice, breathVoice, roarVoice, bedVoice, whooshVoice;
+        AudioSource alarmVoice, engineVoice, breathVoice, roarVoice, bedVoice, whooshVoice, fastAirVoice, turbineVoice;
         AudioClip roar, breath, blast, metal, boost, bed, whoosh;
-        bool initialized, optedIn, paused, cautionPlayed, realistic;
+        // SD-157: openly licensed recordings in place of the code-made bed and whoosh.
+        AudioClip slowAirClip, fastAirClip, turbineClip, rollAirClip, brakeAirClip;
+        readonly FlightSoundMix flightMix = new FlightSoundMix();
+        bool initialized, optedIn, paused, cautionPlayed, realistic, recordedFlight, wasBraking;
         int nextVoice, rollCount;
         float alarmClock, fireClock, lockClock, hitClock, engineGain, roarGain, bedGain, whooshGain;
         /// <summary>SD-155: a flight bed under everything, a whoosh on every roll, and soft chimes
         /// in place of chip-style beeps. Off restores the earlier mix exactly.</summary>
         public bool Realistic => realistic;
+        /// <summary>SD-157: recorded slow air, fast air and engine loops, crossfaded by speed, plus a recorded
+        /// roll and air-brake rush. Off, or any recording missing, falls back to DogfightSynth's layer.</summary>
+        public bool RecordedFlight => realistic && recordedFlight && HasRecordedFlightCues;
+        public bool HasRecordedFlightCues => slowAirClip != null && fastAirClip != null && turbineClip != null;
+        public FlightSoundMix FlightMix => flightMix;
         DogfightAlarm alarm;
         public bool SoundEnabled => optedIn;
         public bool IsPaused => paused;
@@ -45,6 +53,8 @@ namespace SpaceDragon.Dogfight
                 if (roarVoice != null && roarVoice.isPlaying) count++;
                 if (bedVoice != null && bedVoice.isPlaying) count++;
                 if (whooshVoice != null && whooshVoice.isPlaying) count++;
+                if (fastAirVoice != null && fastAirVoice.isPlaying) count++;
+                if (turbineVoice != null && turbineVoice.isPlaying) count++;
                 foreach (var source in transients) if (source != null && source.isPlaying) count++;
                 return count;
             }
@@ -52,9 +62,10 @@ namespace SpaceDragon.Dogfight
         public bool HasAllRecordedCues => roar != null && breath != null && blast != null && metal != null && boost != null;
         public bool HasUpgradedRecordedCues => HasAllRecordedCues && roar.name.Contains("v002") && breath.name.Contains("v002")
             && blast.name.Contains("v002") && metal.name.Contains("v002") && boost.name.Contains("v002");
-        public string CueStatus => HasUpgradedRecordedCues ? "Five layered licensed Sonniss v002 cues; protected roar/beam, ducking and peak headroom; human mix review pending"
+        public string CueStatus => (RecordedFlight ? "Recorded flight loops (open licenses, see AUDIO_CREDITS); " : "Code-made flight bed; ")
+            + (HasUpgradedRecordedCues ? "Five layered licensed Sonniss v002 cues; protected roar/beam, ducking and peak headroom; human mix review pending"
             : HasAllRecordedCues ? "Legacy recorded cues with improved weapon layers and protected mix; v002 asset bindings still required"
-            : "Missing recorded cue(s); synthesized prototype fallback; human mix review pending";
+            : "Missing recorded cue(s); synthesized prototype fallback; human mix review pending");
 
         public void Configure(AudioClip roarClip, AudioClip breathClip, AudioClip blastClip, AudioClip metalClip, AudioClip boostClip)
         {
@@ -74,6 +85,8 @@ namespace SpaceDragon.Dogfight
             roarVoice = Voice("Protected dragon roar"); roarVoice.priority = 72;
             bedVoice = Voice("Flight air and engine bed"); bedVoice.loop = true; bedVoice.priority = 150;
             whooshVoice = Voice("Barrel roll air"); whooshVoice.priority = 120;
+            fastAirVoice = Voice("Fast air loop"); fastAirVoice.loop = true; fastAirVoice.priority = 150;
+            turbineVoice = Voice("Engine loop"); turbineVoice.loop = true; turbineVoice.priority = 155;
             // These are authored synthetic UI effects, deliberately not family voices.
             tones.Add("caution", Tone("Synthetic caution", .22f, 650, 650, .5f, 1));
             tones.Add("critical", Tone("Synthetic system critical", .38f, 420, 420, .65f, 2));
@@ -86,6 +99,15 @@ namespace SpaceDragon.Dogfight
             tones.Add("repair", Tone("Synthetic completed repair", .35f, 530, 1060, .4f, 3));
             initialized = true;
         }
+        /// <summary>Hand over the recorded flight set (SD-157). Any clip may be null; that layer then stays code-made.</summary>
+        public void ConfigureRecordedFlight(AudioClip slowAir, AudioClip fastAir, AudioClip engine, AudioClip rollAir, AudioClip brakeAir)
+        {
+            EnsureInitialized(); StopAll();
+            slowAirClip = slowAir; fastAirClip = fastAir; turbineClip = engine; rollAirClip = rollAir; brakeAirClip = brakeAir;
+            ResetEncounter();
+        }
+        /// <summary>Recorded flight loops on or off (DogfightTuning.EnableRecordedFlightSound). Only heard with the realistic layer on.</summary>
+        public void UseRecordedFlight(bool value) { EnsureInitialized(); StopAll(); recordedFlight = value; ResetEncounter(); }
         /// <summary>Switch the realistic layer on or off. Call after Configure.</summary>
         public void UseRealisticSound(bool value)
         {
@@ -162,9 +184,11 @@ namespace SpaceDragon.Dogfight
             : value == DogfightAlarm.Incoming ? .48f : value == DogfightAlarm.Critical ? 2.4f : float.PositiveInfinity;
 
         public void Tick(float dt, bool boosting) => Tick(dt, boosting, boosting ? 1 : .5f, -1);
-        /// <param name="speed01">Flight speed from slowest to fastest boost, 0 to 1.</param>
+        public void Tick(float dt, bool boosting, float speed01, float rollProgress) => Tick(dt, boosting, speed01, rollProgress, false);
+        /// <param name="speed01">Flight speed from slowest to fastest boost, 0 to 1: the same value the engine flames read.</param>
         /// <param name="rollProgress">0 to 1 through an active roll, or negative when none is running.</param>
-        public void Tick(float dt, bool boosting, float speed01, float rollProgress)
+        /// <param name="braking">The hard brake is held. Starts the recorded air-brake rush once per press.</param>
+        public void Tick(float dt, bool boosting, float speed01, float rollProgress, bool braking)
         {
             if (!CanPlay || dt <= 0 || float.IsNaN(dt) || float.IsInfinity(dt)) return;
             dt = Mathf.Min(dt,.25f); fireClock = Mathf.Max(0,fireClock-dt);
@@ -191,13 +215,22 @@ namespace SpaceDragon.Dogfight
                 if (engineGain <= .001f) engineVoice.Stop();
             }
             if (breathVoice.isPlaying) roarGain = Mathf.MoveTowards(roarGain,.23f,dt*2.8f);
-            if (realistic && bed != null)
+            if (RecordedFlight)
+            {
+                flightMix.Tick(dt, speed01, boosting, braking);
+                StartLoop(bedVoice, slowAirClip, 0); StartLoop(fastAirVoice, fastAirClip, 1); StartLoop(turbineVoice, turbineClip, 2);
+                bedGain = flightMix.SlowAirGain; bedVoice.pitch = flightMix.SlowAirPitch;
+                fastAirVoice.pitch = flightMix.FastAirPitch; turbineVoice.pitch = flightMix.EnginePitch;
+                if (braking && !wasBraking && brakeAirClip != null) Play(brakeAirClip, .55f, 1);
+            }
+            else if (realistic && bed != null)
             {
                 if (!bedVoice.isPlaying) { bedVoice.clip = bed; bedVoice.Play(); }
                 float speed = float.IsNaN(speed01) ? 0 : Mathf.Clamp01(speed01);
                 bedGain = Mathf.MoveTowards(bedGain, .16f + .16f * speed + (boosting ? .07f : 0), dt * .6f);
                 bedVoice.pitch = Mathf.MoveTowards(bedVoice.pitch, .84f + .28f * speed + (boosting ? .05f : 0), dt * .5f);
             }
+            wasBraking = braking;
             if (whooshVoice.isPlaying)
                 whooshGain = rollProgress < 0 ? Mathf.MoveTowards(whooshGain, 0, dt * 6) : .62f;
             UpdateMix();
@@ -223,9 +256,10 @@ namespace SpaceDragon.Dogfight
         /// <summary>Air rushing over the wings for one barrel roll. Realistic layer only.</summary>
         public void PlayRoll()
         {
-            if (!CanPlay || !realistic || whoosh == null) return;
+            var clip = RecordedFlight && rollAirClip != null ? rollAirClip : whoosh;
+            if (!CanPlay || !realistic || clip == null) return;
             // Alternate a touch of pitch so repeated rolls don't sound copied.
-            rollCount++; whooshVoice.Stop(); whooshVoice.clip = whoosh; whooshVoice.pitch = rollCount % 2 == 0 ? .97f : 1.03f;
+            rollCount++; whooshVoice.Stop(); whooshVoice.clip = clip; whooshVoice.pitch = rollCount % 2 == 0 ? .97f : 1.03f;
             whooshGain = .62f; whooshVoice.volume = 0; whooshVoice.Play(); UpdateMix();
         }
         public void PlayPerfectRoll()
@@ -316,6 +350,9 @@ namespace SpaceDragon.Dogfight
             if (roarVoice.isPlaying) sum += roarGain;
             if (breathVoice.isPlaying) sum += 1;
             if (bedVoice.isPlaying) sum += bedGain*background;
+            bool recorded = RecordedFlight;
+            if (recorded && fastAirVoice.isPlaying) sum += flightMix.FastAirGain*background;
+            if (recorded && turbineVoice.isPlaying) sum += flightMix.EngineGain*background;
             if (whooshVoice.isPlaying) sum += whooshGain*background;
             float effectGain = masterVolume*effectsVolume*duck;
             // All prepared recordings peak below0.54 and local synth below0.65.
@@ -331,6 +368,16 @@ namespace SpaceDragon.Dogfight
             breathVoice.volume = effectGain;
             bedVoice.volume = bedGain*background*effectGain;
             whooshVoice.volume = whooshGain*background*effectGain;
+            fastAirVoice.volume = recorded ? flightMix.FastAirGain*background*effectGain : 0;
+            turbineVoice.volume = recorded ? flightMix.EngineGain*background*effectGain : 0;
+        }
+        /// <summary>Start a loop once, each at its own point in the file so equal-length loops never line up.</summary>
+        static void StartLoop(AudioSource voice, AudioClip clip, int layer)
+        {
+            if (voice.isPlaying && voice.clip == clip) return;
+            voice.Stop(); voice.clip = clip; voice.volume = 0;
+            voice.timeSamples = Mathf.Clamp((int)(clip.samples * FlightSoundMix.StartOffset(layer)), 0, Mathf.Max(0, clip.samples - 1));
+            voice.Play();
         }
         void StopAll()
         {
@@ -341,7 +388,9 @@ namespace SpaceDragon.Dogfight
             if (roarVoice != null) roarVoice.Stop();
             if (bedVoice != null) { bedVoice.Stop(); bedVoice.volume = 0; }
             if (whooshVoice != null) whooshVoice.Stop();
-            engineGain = roarGain = bedGain = whooshGain = 0;
+            if (fastAirVoice != null) { fastAirVoice.Stop(); fastAirVoice.volume = 0; }
+            if (turbineVoice != null) { turbineVoice.Stop(); turbineVoice.volume = 0; }
+            engineGain = roarGain = bedGain = whooshGain = 0; flightMix.Reset(); wasBraking = false;
         }
         void ReplaceTone(string key, AudioClip clip)
         {

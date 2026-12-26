@@ -12,6 +12,7 @@
 | 1 | `Read docs/plans/astra/1-get-it-playable.md on main and do it.` | The Lenovo, in the Codex app, with **Local** selected | Now. Leave the laptop plugged in and awake |
 | 10 | `Read docs/plans/astra/10-the-front-door.md on main and do it.` | Cloud | Now. It replaces "keep building" |
 | 11 | `Read docs/plans/astra/11-photoreal-on-the-lenovo.md on build/together and do it.` | The Lenovo, **Local**, in the same thread as 1 | Right after prompt 1. Paul asked for it on December 25 |
+| 13 | `Read docs/plans/astra/13-hear-the-recorded-flight.md on build/together and do it.` | The Lenovo, **Local**, in the same thread | With the next Dogfight rebuild. Paul asked for recorded sound on December 26 |
 
 **These wait for something.**
 

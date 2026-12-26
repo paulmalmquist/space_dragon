@@ -35,6 +35,7 @@ namespace SpaceDragon.Dogfight
         [SerializeField] DogfightTuning tuning;
         [SerializeField] AnimationClip flightClip, glideClip, boostClip;
         [SerializeField] AudioClip roarClip, breathClip, blastClip, metalClip, surgeClip;
+        [SerializeField] AudioClip slowAirClip, fastAirClip, engineLoopClip, rollAirClip, brakeAirClip;
         [Header("Flight and scene tuning")]
         public FlightTuning FlightSettings = new FlightTuning();
         public Material RockMaterial, ProjectileMaterial, EnemyProjectileMaterial, SalvageMaterial;
@@ -114,12 +115,17 @@ namespace SpaceDragon.Dogfight
             AnimationClip flight,AnimationClip glide,AnimationClip boost,AudioClip roar,AudioClip breath,AudioClip blast,AudioClip metal,AudioClip surge)
         { playerRoot=root;visualMotion=motion;model=imported;dronePrefab=enemy;gameCamera=camera;tuning=settings;
           flightClip=flight;glideClip=glide;boostClip=boost;roarClip=roar;breathClip=breath;blastClip=blast;metalClip=metal;surgeClip=surge; }
+        /// <summary>SD-157: the recorded flight set. Any clip left null keeps that layer code-made.</summary>
+        public void ConfigureFlightSound(AudioClip slowAir,AudioClip fastAir,AudioClip engine,AudioClip rollAir,AudioClip brakeAir)
+        { slowAirClip=slowAir;fastAirClip=fastAir;engineLoopClip=engine;rollAirClip=rollAir;brakeAirClip=brakeAir; }
 
         public bool UseAuthoredArmor;
         public bool UseOrganicDragon;
         public bool UseSpacecraftDragon;
         public DragonRigProfile MeasuredDragonProfile;
         public TextAsset DragonAttribution;
+        /// <summary>SD-157: the recorded flight loops are playing (credits in Dogfight/Imported/AudioOpen/AUDIO_CREDITS.md).</summary>
+        public bool HasRecordedFlightSound => sound!=null && sound.RecordedFlight;
         public string DragonTextureMode="source";
         public Transform ImportedDragon => model;
         public string DragonProfileId => !string.IsNullOrEmpty(MeasuredDragonProfile?.id) ? MeasuredDragonProfile.id : UseOrganicDragon ? "violet-organic-15" : "mechanical-9";
@@ -131,7 +137,7 @@ namespace SpaceDragon.Dogfight
             Tactics=new TacticalState(tuning); Flight=new FlightState(FlightSettings); Breath=new BreathState(); salvage=new SalvageField(tuning);
             presentation=gameObject.AddComponent<DragonPresentation>(); presentation.Configure(visualMotion,model,flightClip,glideClip,boostClip,UseAuthoredArmor,UseOrganicDragon,MeasuredDragonProfile,UseSpacecraftDragon);
             damageVfx=gameObject.AddComponent<DamageVfx>(); damageVfx.Configure(playerRoot,presentation);
-            sound=gameObject.AddComponent<DogfightAudio>(); sound.Configure(roarClip,breathClip,blastClip,metalClip,surgeClip); sound.UseRealisticSound(tuning.EnableRealisticAudio);
+            sound=gameObject.AddComponent<DogfightAudio>(); sound.Configure(roarClip,breathClip,blastClip,metalClip,surgeClip); sound.ConfigureRecordedFlight(slowAirClip,fastAirClip,engineLoopClip,rollAirClip,brakeAirClip); sound.UseRecordedFlight(tuning.EnableRecordedFlightSound); sound.UseRealisticSound(tuning.EnableRealisticAudio);
             var hud=gameObject.AddComponent<DogfightHud>(); hud.Configure(this);
             weaponVfx=gameObject.AddComponent<ShipWeaponsVfx>();weaponVfx.Configure(presentation.MuzzleTransform,LaserLeft,LaserRight);
             mouthLight=new GameObject("Restrained breath illumination").AddComponent<Light>(); mouthLight.type=LightType.Point;mouthLight.range=12;mouthLight.color=new Color(1,.22f,.035f);mouthLight.enabled=false;
@@ -542,7 +548,7 @@ namespace SpaceDragon.Dogfight
             var allyTarget=enemies.Find(e=>e.Id==wingman.TargetId&&!e.Dead);
             wingmanVisual.Tick(dt,Flight,wingman,allyTarget!=null?(Vector3?)allyTarget.Position:null,wingmanBeamEndpoint,ReducedMotion);
             for(int i=0;i<3;i++)damageVfx.SetDamage(((DragonSystem)i).ToString().ToLowerInvariant(),1-Tactics.GetHealth((DragonSystem)i)/tuning.MaxSystemHealth);
-            damageVfx.SetRepairProgress(Tactics.RepairProgress);damageVfx.Tick(dt);sound.Tick(dt,Flight.Boosting&&!Dead,Dead?0:Mathf.InverseLerp(20,148,Flight.Speed),Flight.RollActive?Flight.RollElapsed/Mathf.Max(.0001f,Flight.Tuning.RollDuration):-1);
+            damageVfx.SetRepairProgress(Tactics.RepairProgress);damageVfx.Tick(dt);sound.Tick(dt,Flight.Boosting&&!Dead,Dead?0:Mathf.InverseLerp(20,148,Flight.Speed),Flight.RollActive?Flight.RollElapsed/Mathf.Max(.0001f,Flight.Tuning.RollDuration):-1,Flight.BreakActive&&!Dead);
             sound.SetAlarm(Dead?DogfightAlarm.None:(DogfightAlarm)(int)Tactics.HighestWarning);
             mouthLight.enabled=burst!=null;mouthLight.transform.position=Muzzle;mouthLight.intensity=beamActive?2.2f:burst==null?0:burst.Progress*2.5f;
             breathBeamEnds.Clear();
