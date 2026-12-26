@@ -86,6 +86,10 @@ namespace SpaceDragon.Dogfight
         public bool EnablePropulsionStates = true;
         [Tooltip("Armor panel seams, plate shading and a few glowing vents on the dragon's body and wings.")]
         public bool EnableMechaPanels = true;
+        [Tooltip("The dragon's bank eases through a quick steer reversal on a spring instead of snapping its tilt speed.")]
+        public bool EnableSmoothBank = true;
+        [Tooltip("The chase camera keeps the same trail on uneven frames, so it doesn't shake when the frame rate wobbles.")]
+        public bool EnableExactCameraFollow = true;
         [Tooltip("Seconds to ease into and out of the perfect-roll slowdown instead of switching speed in one frame.")]
         public float PerfectRollEaseInSeconds = .06f, PerfectRollEaseOutSeconds = .16f;
         [Tooltip("Share of the ship's bank the chase camera follows, and its sway through a roll, in radians per radian.")]

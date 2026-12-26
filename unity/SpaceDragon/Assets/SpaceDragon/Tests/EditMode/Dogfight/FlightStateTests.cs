@@ -53,7 +53,9 @@ namespace SpaceDragon.Dogfight.Tests
         public void IndependentBankHoldsAndReleasesThroughExistingSmoothing(int direction)
         {
             const float dt = 1f / 60;
-            var flight = new FlightState();
+            // Pins the older first-order filter exactly; the spring that replaces it is checked below
+            // and in SmoothnessMeterTests.
+            var flight = new FlightState { SmoothBank = false };
             float target = direction * 65 * Mathf.Deg2Rad;
             var input = new FlightInput(Vector2.zero, independentBankRadians: target);
             flight.Tick(dt, input);
@@ -69,6 +71,23 @@ namespace SpaceDragon.Dogfight.Tests
             Assert.That(flight.Bank, Is.Zero.Within(.0001));
             Assert.That(flight.Forward, Is.EqualTo(Vector3.forward));
             Assert.That(flight.Position.x, Is.Zero); Assert.That(flight.Position.y, Is.Zero);
+        }
+
+        [TestCase(1)]
+        [TestCase(-1)]
+        public void IndependentBankHoldsAndReleasesThroughTheSmoothBankSpring(int direction)
+        {
+            const float dt = 1f / 60;
+            var flight = new FlightState();
+            float target = direction * 65 * Mathf.Deg2Rad;
+            var input = new FlightInput(Vector2.zero, independentBankRadians: target);
+            flight.Tick(dt, input);
+            Assert.That(Mathf.Sign(flight.Bank), Is.EqualTo(direction));
+            Assert.That(Mathf.Abs(flight.Bank), Is.LessThan(Mathf.Abs(target)));
+            Advance(flight, 2, input);
+            Assert.That(flight.Bank, Is.EqualTo(target).Within(.0001));
+            Advance(flight, 2);
+            Assert.That(flight.Bank, Is.Zero.Within(.0001));
         }
 
         [TestCase(-1)] [TestCase(1)]

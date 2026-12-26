@@ -18,9 +18,13 @@ namespace SpaceDragon.Dogfight
         // Presentation only (SD-155). The encounter copies these from DogfightTuning.
         public bool LeanEnabled = true;
         public float BankFollow = .3f, RollSway = .2f, LeanResponse = 7f;
+        /// <summary>Presentation only. On: the follow solves the lag exactly for a target that moved in a
+        /// straight line during the frame, so uneven frames don't change how far the camera trails and the
+        /// view doesn't shake. Off: the older per-frame blend. Copied from DogfightTuning.EnableExactCameraFollow.</summary>
+        public bool ExactFollow = true;
         // Heavier follow on turns: the camera trails the ship's turn a little and catches up.
         public const float TurnResponse = 6f, LookResponse = 8f;
-        Vector3 look, up = Vector3.up, previousAnchor;
+        Vector3 look, up = Vector3.up, previousAnchor, previousSeat, previousAim;
         float leanVelocity;
         bool hasAnchor;
         public void Tick(float dt, FlightState flight, bool snap=false, bool zoom=false, bool reducedMotion=false, Vector3? wreckAnchor=null)
@@ -28,18 +32,28 @@ namespace SpaceDragon.Dogfight
             if(flight==null||float.IsNaN(dt)||float.IsInfinity(dt)||dt<0)return;
             Anchor=wreckAnchor??(flight.Position-flight.RollOffset);
             snap|=!hasAnchor;
-            if(!snap&&dt>0){Vector3 delta=Anchor-previousAnchor;Position+=delta;look+=delta;}
+            if(!snap&&dt>0){Vector3 delta=Anchor-previousAnchor;Position+=delta;look+=delta;previousSeat+=delta;previousAim+=delta;}
             if(snap||dt>0){previousAnchor=Anchor;hasAnchor=true;}
             float normal=Mathf.InverseLerp(54,88,flight.Speed),boost=Mathf.InverseLerp(88,148,flight.Speed);
             float setback=reducedMotion?0:.4f*normal+.7f*boost;
             float response=snap?1:1-Mathf.Exp(-TurnResponse*dt);
-            Position=Vector3.Lerp(Position,Anchor-flight.Forward*(CruiseDistance+setback)+flight.Up*CruiseHeight,response);
-            look=Vector3.Lerp(look,Anchor+flight.Forward*LookAhead+flight.Up*LookHeight,snap?1:1-Mathf.Exp(-LookResponse*dt));
+            Vector3 seat=Anchor-flight.Forward*(CruiseDistance+setback)+flight.Up*CruiseHeight,aim=Anchor+flight.Forward*LookAhead+flight.Up*LookHeight;
+            if(snap){Position=seat;look=aim;}
+            else if(ExactFollow&&dt>0){Position=Follow(Position,previousSeat,seat,TurnResponse,dt);look=Follow(look,previousAim,aim,LookResponse,dt);}
+            else{Position=Vector3.Lerp(Position,seat,response);look=Vector3.Lerp(look,aim,1-Mathf.Exp(-LookResponse*dt));}
+            if(snap||dt>0){previousSeat=seat;previousAim=aim;}
             up=Vector3.Lerp(up,flight.Up,response).normalized;
             UpdateLean(dt,flight,snap,reducedMotion||wreckAnchor.HasValue);
             Rotation=Quaternion.LookRotation(look-Position,up)*Quaternion.AngleAxis(Lean*Mathf.Rad2Deg,Vector3.forward);
             float fov=zoom?40:reducedMotion?61:61+5*normal+8*boost;
             FieldOfView=Mathf.Lerp(FieldOfView,fov,snap?1:1-Mathf.Exp(-7*dt));
+        }
+        /// <summary>Exact first-order follow of a target that moved in a straight line from <paramref name="from"/>
+        /// to <paramref name="to"/> over the frame. Two half frames land where one whole frame does.</summary>
+        internal static Vector3 Follow(Vector3 current,Vector3 from,Vector3 to,float rate,float dt)
+        {
+            float decay=Mathf.Exp(-rate*dt),carry=(1-decay)/(rate*dt);
+            return to+(current-from)*decay-(to-from)*carry;
         }
         void UpdateLean(float dt,FlightState flight,bool snap,bool still)
         {
