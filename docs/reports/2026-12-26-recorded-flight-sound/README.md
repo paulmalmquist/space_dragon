@@ -29,7 +29,7 @@ Picks were made by measurement, not by ear: steady 0.25-second loudness over the
 | --- | --- | --- |
 | `dotnet test tools/unity/dogfight-statetest/DogfightStateTests.csproj` | PASS | 333 of 333, five new in `FlightSoundMixTests`: equal-power handover at every speed, engine rises with the flames' speed value, same sweep at 30/60/144/240 Hz, no snap on a quarter-second frame, first frame starts at the target. Stand-in math, not Unity |
 | `dotnet build tools/unity/dogfight-compile` | PASS | 0 warnings, 0 errors against the public 2021.3 reference assemblies. `DogfightProject.cs` (Editor) is not in this build |
-| `python3 tools/sound-workshop/prepare.py --check` | PASS | All five cues rebuild byte for byte from the untouched originals, each checked against its SHA-256 |
+| `python3 tools/sound-workshop/prepare.py --check` | PASS | All five cues rebuild byte for byte from the untouched originals, each checked against its SHA-256, here and on GitHub's machine (workshop run 52018217531, FFmpeg 6.1.1 on both). The game cues were saved by that run, because Git LFS uploads don't work from the channel's machine |
 | `python3 -m unittest discover -s tests -p 'test_*.py'` | PASS | 66 tests, four new: each cue is the file its receipt names, licenses allowed, every author credited in the file and on the pause panel, loops seamless with headroom, generator loads each cue |
 | `python3 tools/check_foundation.py` | PASS | Structure and skill mirrors only |
 | Unity import, scene generation, EditMode tests, player build | NOT TESTED | Needs the Lenovo, [prompt 13](../../plans/astra/13-hear-the-recorded-flight.md) |
