@@ -27,3 +27,7 @@ assets/reference/seele/
 assets/game/local/
 art/local/
 .tools/
+
+# Build stamp commit, written by the Unity Editor at build time (Editor/BuildStamp).
+unity/SpaceDragon/Assets/SpaceDragon/Runtime/BuildStamp/Resources/SpaceDragonBuildCommit.txt
+unity/SpaceDragon/Assets/SpaceDragon/Runtime/BuildStamp/Resources/SpaceDragonBuildCommit.txt.meta

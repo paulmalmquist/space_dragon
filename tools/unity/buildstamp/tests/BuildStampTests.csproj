@@ -1,0 +1,24 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!--
+    Runs the build stamp's rules outside Unity, and checks the checked-in build notes:
+    one new code word, at least one change, every line short enough for the panel.
+    It does not open Unity or draw the stamp; that needs the pinned Editor and a player.
+  -->
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <LangVersion>9.0</LangVersion>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <IsPackable>false</IsPackable>
+    <BuildStamp>$(MSBuildThisFileDirectory)../../../../unity/SpaceDragon/Assets/SpaceDragon/Runtime/BuildStamp</BuildStamp>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="$(BuildStamp)/BuildNotes.cs" Link="Runtime/BuildNotes.cs" />
+    <Compile Include="BuildNotesTests.cs" />
+    <None Include="$(BuildStamp)/Resources/SpaceDragonBuildNotes.txt" Link="SpaceDragonBuildNotes.txt" CopyToOutputDirectory="PreserveNewest" />
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.11.1" />
+    <PackageReference Include="NUnit" Version="3.14.0" />
+    <PackageReference Include="NUnit3TestAdapter" Version="4.6.0" />
+  </ItemGroup>
+</Project>

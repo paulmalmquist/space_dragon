@@ -17,4 +17,4 @@ The originals behind the Dogfight's recorded flight sound, downloaded on Decembe
 
 Considered and set aside: the Sonniss GDC 2026 bundle (its license forbids supplying the sounds as files in this public repository), Freesound (downloads need an account), and Kenney's packs (the download links weren't on the pages the workshop read). Candidates kept for later: an InspectorJ Boeing fly-by (CC BY 4.0) and the Japan Ministry of Defense radar detection tones (CC BY 4.0), which could become real lock and missile warnings.
 
-Human listening is NOT REVIEWED. These files are in the repository only; they reach the game when the Lenovo rebuilds the Dogfight ([prompt 13](../../../../docs/plans/astra/13-hear-the-recorded-flight.md)).
+Human listening is NOT REVIEWED. These files are in the repository only; they reach the game when the Lenovo rebuilds the Dogfight ([prompt 14](../../../../docs/plans/astra/14-hear-the-recorded-flight.md)).

@@ -86,6 +86,8 @@ export function route(path) {
   if (root===roots[0]) {
     // Story hosts every route. Check before the ship rule, as the title also
     // has an Oscar picture and is shared with the other seven scenes.
+    // The code word and What's new panel start themselves in every player.
+    if (/^(?:Editor|Runtime)\/BuildStamp\//.test(p)) return assign('Build stamp & what’s new',...all);
     if (/^(?:(?:Editor|Runtime)\/FrontDoor\/|Campaign\/Core\/(?:FrontDoorCampaign|DoorMenu)\.cs$)/.test(p))
       return assign('Story title, saves & scene changes',...all);
     if (/^(TownDrive|WebGLTemplates\/TownDrive)\//.test(p)) {

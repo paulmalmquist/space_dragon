@@ -337,12 +337,12 @@ function managed() {
   const tests = readdirSync('tests').filter(n=>/^phase0-.*\.test\.mjs$/.test(n)).map(n=>'tests/'+n);
   assert(tests.length,'No Phase 0 tests found');
   let ok = run(process.execPath,'--test',...tests);
-  for (const name of ['campaign/tests','contact-statetest','town-journey-tests','traversal-parity/editmode','dogfight-statetest','launch-statetest']) {
+  for (const name of ['campaign/tests','contact-statetest','town-journey-tests','traversal-parity/editmode','dogfight-statetest','launch-statetest','buildstamp/tests']) {
     ok = run('dotnet','test','tools/unity/'+name,'-c','Release','--nologo') && ok;
   }
   ok = run('dotnet','run','--project','tools/unity/campaign/families','-c','Release') && ok;
   ok = run('dotnet','run','--project','tools/unity/traversal-parity/harness','-c','Release') && ok;
-  for (const name of ['contact-compile','playground-compile','dogfight-compile','journey-compile']) {
+  for (const name of ['contact-compile','playground-compile','dogfight-compile','journey-compile','buildstamp/compile']) {
     ok = run('dotnet','build','tools/unity/'+name,'-c','Release','--nologo') && ok;
   }
   ok = run('dotnet','build','tools/unity/contact-compile','-c','Release','--nologo',

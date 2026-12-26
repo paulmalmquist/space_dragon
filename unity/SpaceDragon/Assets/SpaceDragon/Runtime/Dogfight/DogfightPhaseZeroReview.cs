@@ -16,7 +16,10 @@ namespace SpaceDragon.Dogfight
         {
             var args = Environment.GetCommandLineArgs();
             var index = Array.IndexOf(args, "-phase0Route");
-            if (index < 0 || index + 1 >= args.Length || args[index + 1] != "dogfight") return;
+            if (index < 0 || index + 1 >= args.Length) return;
+            if (args[index + 1] == "clip") { StartCoroutine(FlyClipPath(ClipPath(args))); return; }
+            if (args[index + 1] != "dogfight") return;
+            BeginPathRecording(args);
             StartCoroutine(FlyPhaseZero());
         }
 
@@ -116,6 +119,7 @@ namespace SpaceDragon.Dogfight
                 int repairsBefore = Tactics.RepairsCompleted;
                 InputSystem.QueueStateEvent(keyboard, new KeyboardState(keys.ToArray()));
                 InputSystem.QueueStateEvent(mouse, new MouseState { position = pointer, buttons = (ushort)(fire ? 1 : 0) });
+                RecordPathFrame(keys, pointer, fire);
                 yield return null;
                 time += Time.unscaledDeltaTime;
                 // A win can reset the encounter before the next five-second sample.
@@ -130,6 +134,7 @@ namespace SpaceDragon.Dogfight
             }
             Debug.Log("[P0] SEGMENT transition");
             Debug.Log("[P0] DOGFIGHT final " + SnapshotJson());
+            SaveRecordedPath();
             InputSystem.RemoveDevice(mouse);
             InputSystem.RemoveDevice(keyboard);
             Debug.Log("[P0] DONE");

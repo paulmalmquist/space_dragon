@@ -1,0 +1,31 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!--
+    Compiles the build stamp's runtime overlay and its Editor commit writer against the
+    public UnityEngine 2021.3 reference modules and the UnityEditor 2021.1 SDK, to catch C#
+    errors early. The Input System is a small stub (Stubs/). It runs nothing and does not
+    prove a Unity 6 import, a build or anything drawn: those need the pinned Editor.
+  -->
+  <PropertyGroup>
+    <TargetFramework>netstandard2.1</TargetFramework>
+    <LangVersion>9.0</LangVersion>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <NoWarn>$(NoWarn);MSB3277;MSB3243</NoWarn>
+    <DefineConstants>$(DefineConstants);UNITY_EDITOR</DefineConstants>
+    <Assets>$(MSBuildThisFileDirectory)../../../../unity/SpaceDragon/Assets/SpaceDragon</Assets>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageDownload Include="UnityEngine.Modules" Version="[2021.3.33]" />
+    <PackageDownload Include="Unity3D.SDK" Version="[2021.1.14.1]" />
+    <Reference Include="$(NuGetPackageRoot)/unityengine.modules/2021.3.33/lib/net45/*.dll" Private="false" />
+    <Reference Include="$(NuGetPackageRoot)/unity3d.sdk/2021.1.14.1/lib/UnityEditor.dll" Private="false" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="$(Assets)/Runtime/BuildStamp/*.cs" Link="Runtime/%(Filename)%(Extension)" />
+    <Compile Include="$(Assets)/Editor/BuildStamp/*.cs" Link="Editor/%(Filename)%(Extension)" />
+    <Compile Include="Stubs/*.cs" />
+  </ItemGroup>
+</Project>
