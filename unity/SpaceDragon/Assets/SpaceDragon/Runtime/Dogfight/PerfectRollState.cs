@@ -70,6 +70,44 @@ namespace SpaceDragon.Dogfight
             if (!FlightState.Finite(realDt) || realDt <= 0) return;
             slowRemaining = Math.Max(0, slowRemaining - realDt);
         }
+        /// <summary>Combat speed right now, 1 when no slowdown is running. With smoothing on, it eases
+        /// into and out of the slowdown rather than switching in one frame (SD-155).</summary>
+        public float TimeScale
+        {
+            get
+            {
+                if (slowRemaining <= 0) return 1;
+                float target = FlightState.Finite(tuning.PerfectRollTimeScale) ? Mathf.Clamp01(tuning.PerfectRollTimeScale) : 1;
+                if (!tuning.EnableSmoothSlowMotion) return target;
+                return Mathf.Lerp(1, target, EaseWeight(slowRemaining));
+            }
+        }
+        float EaseWeight(double remaining)
+        {
+            double total = FlightState.Finite(tuning.PerfectRollSlowSeconds) ? Math.Max(0, tuning.PerfectRollSlowSeconds) : 0;
+            double elapsed = Math.Max(0, total - remaining);
+            float easeIn = Positive(tuning.PerfectRollEaseInSeconds), easeOut = Positive(tuning.PerfectRollEaseOutSeconds);
+            float entry = easeIn > 0 ? Mathf.SmoothStep(0, 1, (float)(elapsed / easeIn)) : 1;
+            float exit = easeOut > 0 ? Mathf.SmoothStep(0, 1, (float)(remaining / easeOut)) : 1;
+            return Mathf.Min(entry, exit);
+        }
+        static float Positive(float value) => FlightState.Finite(value) && value > 0 ? value : 0;
+
+        /// <summary>Combat seconds that pass during the next realDt real seconds, before Tick.
+        /// Integrates the eased curve, so a slow frame never skips the ease.</summary>
+        public float CombatSeconds(float realDt)
+        {
+            if (!FlightState.Finite(realDt) || realDt <= 0) return 0;
+            if (slowRemaining <= 0) return realDt;
+            float slowPart = (float)Math.Min(realDt, slowRemaining);
+            float target = FlightState.Finite(tuning.PerfectRollTimeScale) ? Mathf.Clamp01(tuning.PerfectRollTimeScale) : 1;
+            if (!tuning.EnableSmoothSlowMotion) return slowPart * target + realDt - slowPart;
+            const int samples = 8;
+            double sum = 0, step = slowPart / (double)samples;
+            for (int i = 0; i < samples; i++)
+                sum += Mathf.Lerp(1, target, EaseWeight(slowRemaining - (i + .5) * step)) * step;
+            return (float)sum + realDt - slowPart;
+        }
         public void ClearSlowMotion() => slowRemaining = 0;
         public void Pause() => ClearSlowMotion();
         public void Reset() { harmless.Clear(); Serial = 0; slowRemaining = 0; }

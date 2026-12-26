@@ -131,7 +131,7 @@ namespace SpaceDragon.Dogfight
             Tactics=new TacticalState(tuning); Flight=new FlightState(FlightSettings); Breath=new BreathState(); salvage=new SalvageField(tuning);
             presentation=gameObject.AddComponent<DragonPresentation>(); presentation.Configure(visualMotion,model,flightClip,glideClip,boostClip,UseAuthoredArmor,UseOrganicDragon,MeasuredDragonProfile,UseSpacecraftDragon);
             damageVfx=gameObject.AddComponent<DamageVfx>(); damageVfx.Configure(playerRoot,presentation);
-            sound=gameObject.AddComponent<DogfightAudio>(); sound.Configure(roarClip,breathClip,blastClip,metalClip,surgeClip);
+            sound=gameObject.AddComponent<DogfightAudio>(); sound.Configure(roarClip,breathClip,blastClip,metalClip,surgeClip); sound.UseRealisticSound(tuning.EnableRealisticAudio);
             var hud=gameObject.AddComponent<DogfightHud>(); hud.Configure(this);
             weaponVfx=gameObject.AddComponent<ShipWeaponsVfx>();weaponVfx.Configure(presentation.MuzzleTransform,LaserLeft,LaserRight);
             mouthLight=new GameObject("Restrained breath illumination").AddComponent<Light>(); mouthLight.type=LightType.Point;mouthLight.range=12;mouthLight.color=new Color(1,.22f,.035f);mouthLight.enabled=false;
@@ -534,13 +534,15 @@ namespace SpaceDragon.Dogfight
             foreach(var enemy in enemies)if(!HullHeld(enemy.Visual))enemy.RoleVisual?.Tick(enemy.Combat,elapsed,ReducedMotion);
             var burst=Breath.Burst;bool beamActive=burst!=null&&burst.Stage=="beam";
             float jaw=burst==null?(!UseSpacecraftDragon&&fireClock>0?-.18f:-.025f):burst.Stage=="windup"?-.04f-.30f*Mathf.SmoothStep(0,1,burst.Progress):-.36f;
-            presentation.SetPropulsion(Mathf.InverseLerp(20,100,Flight.Speed),Flight.Boosting,Flight.BreakActive,ReducedMotion);
+            presentation.SetPropulsionLook(tuning.EnablePropulsionStates,tuning.EnableMechaPanels);
+            // With engine states on, the engines read the same speed value as the flight sound.
+            presentation.SetPropulsion(tuning.EnablePropulsionStates?Mathf.InverseLerp(20,148,Flight.Speed):Mathf.InverseLerp(20,100,Flight.Speed),Flight.Boosting,Flight.BreakActive,ReducedMotion);
             presentation.Tick(dt,elapsed,Flight.Boosting,Flight.Bank,Flight.RollAngle,jaw,Flight.YawRate);
             finisherFeedback.Tick(dt,ReducedMotion);if(dt>0)visualMotion.localPosition+=finisherFeedback.VisualLungeOffset;
             var allyTarget=enemies.Find(e=>e.Id==wingman.TargetId&&!e.Dead);
             wingmanVisual.Tick(dt,Flight,wingman,allyTarget!=null?(Vector3?)allyTarget.Position:null,wingmanBeamEndpoint,ReducedMotion);
             for(int i=0;i<3;i++)damageVfx.SetDamage(((DragonSystem)i).ToString().ToLowerInvariant(),1-Tactics.GetHealth((DragonSystem)i)/tuning.MaxSystemHealth);
-            damageVfx.SetRepairProgress(Tactics.RepairProgress);damageVfx.Tick(dt);sound.Tick(dt,Flight.Boosting&&!Dead);
+            damageVfx.SetRepairProgress(Tactics.RepairProgress);damageVfx.Tick(dt);sound.Tick(dt,Flight.Boosting&&!Dead,Dead?0:Mathf.InverseLerp(20,148,Flight.Speed),Flight.RollActive?Flight.RollElapsed/Mathf.Max(.0001f,Flight.Tuning.RollDuration):-1);
             sound.SetAlarm(Dead?DogfightAlarm.None:(DogfightAlarm)(int)Tactics.HighestWarning);
             mouthLight.enabled=burst!=null;mouthLight.transform.position=Muzzle;mouthLight.intensity=beamActive?2.2f:burst==null?0:burst.Progress*2.5f;
             breathBeamEnds.Clear();
@@ -563,6 +565,7 @@ namespace SpaceDragon.Dogfight
         void MoveCamera(float dt,bool snap)
         {
             bool zoom=((Mouse.current!=null&&Mouse.current.rightButton.isPressed)||ControllerZoomHeld)&&!RepairSelectorOpen;
+            chaseCamera.LeanEnabled=tuning.EnableCameraLean;chaseCamera.BankFollow=tuning.CameraBankFollow;chaseCamera.RollSway=tuning.CameraRollSway;chaseCamera.LeanResponse=tuning.CameraLeanResponse;
             chaseCamera.Tick(dt,Flight,snap,zoom,ReducedMotion,Dead||comeback.Active?(Vector3?)playerRoot.position:null);
             // The impact offset is added last and removed before the next step reads the camera.
             if(cameraImpact!=null){if(snap)cameraImpact.Clear();else cameraImpact.Tick(dt,ReducedMotion);}

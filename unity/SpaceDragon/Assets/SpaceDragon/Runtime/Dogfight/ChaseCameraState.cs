@@ -12,7 +12,16 @@ namespace SpaceDragon.Dogfight
         public Quaternion Rotation { get; private set; } = Quaternion.identity;
         public float FieldOfView { get; private set; } = 61;
         public Vector3 Anchor { get; private set; }
+        /// <summary>Radians the camera leans about its view axis: part of the ship's bank,
+        /// and a gentle sway through a barrel roll. The horizon stays mostly steady.</summary>
+        public float Lean { get; private set; }
+        // Presentation only (SD-155). The encounter copies these from DogfightTuning.
+        public bool LeanEnabled = true;
+        public float BankFollow = .3f, RollSway = .2f, LeanResponse = 7f;
+        // Heavier follow on turns: the camera trails the ship's turn a little and catches up.
+        public const float TurnResponse = 6f, LookResponse = 8f;
         Vector3 look, up = Vector3.up, previousAnchor;
+        float leanVelocity;
         bool hasAnchor;
         public void Tick(float dt, FlightState flight, bool snap=false, bool zoom=false, bool reducedMotion=false, Vector3? wreckAnchor=null)
         {
@@ -23,13 +32,25 @@ namespace SpaceDragon.Dogfight
             if(snap||dt>0){previousAnchor=Anchor;hasAnchor=true;}
             float normal=Mathf.InverseLerp(54,88,flight.Speed),boost=Mathf.InverseLerp(88,148,flight.Speed);
             float setback=reducedMotion?0:.4f*normal+.7f*boost;
-            float response=snap?1:1-Mathf.Exp(-9*dt);
+            float response=snap?1:1-Mathf.Exp(-TurnResponse*dt);
             Position=Vector3.Lerp(Position,Anchor-flight.Forward*(CruiseDistance+setback)+flight.Up*CruiseHeight,response);
-            look=Vector3.Lerp(look,Anchor+flight.Forward*LookAhead+flight.Up*LookHeight,snap?1:1-Mathf.Exp(-11*dt));
+            look=Vector3.Lerp(look,Anchor+flight.Forward*LookAhead+flight.Up*LookHeight,snap?1:1-Mathf.Exp(-LookResponse*dt));
             up=Vector3.Lerp(up,flight.Up,response).normalized;
-            Rotation=Quaternion.LookRotation(look-Position,up);
+            UpdateLean(dt,flight,snap,reducedMotion||wreckAnchor.HasValue);
+            Rotation=Quaternion.LookRotation(look-Position,up)*Quaternion.AngleAxis(Lean*Mathf.Rad2Deg,Vector3.forward);
             float fov=zoom?40:reducedMotion?61:61+5*normal+8*boost;
             FieldOfView=Mathf.Lerp(FieldOfView,fov,snap?1:1-Mathf.Exp(-7*dt));
+        }
+        void UpdateLean(float dt,FlightState flight,bool snap,bool still)
+        {
+            float bank=FlightState.Finite(flight.Bank)?flight.Bank:0,roll=FlightState.Finite(flight.RollAngle)?flight.RollAngle:0;
+            // Sine of the roll, not the roll itself: the camera sways and returns, and never follows a full turn.
+            float target=still||!LeanEnabled?0:Mathf.Clamp(BankFollow*bank+RollSway*Mathf.Sin(roll),-.5f,.5f);
+            if(snap||dt<=0||LeanResponse<=0){if(snap){Lean=target;leanVelocity=0;}return;}
+            // Critically damped spring: no overshoot, no wobble, and the same result at any frame rate.
+            float offset=Lean-target,decay=Mathf.Exp(-LeanResponse*dt),carry=(leanVelocity+LeanResponse*offset)*dt;
+            leanVelocity=(leanVelocity-LeanResponse*carry)*decay;
+            Lean=target+(offset+carry)*decay;
         }
     }
 }

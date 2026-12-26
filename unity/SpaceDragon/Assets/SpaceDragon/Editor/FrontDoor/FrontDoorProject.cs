@@ -39,8 +39,36 @@ namespace SpaceDragon.FrontDoor.Editor
             public ulong bytes;
         }
 
+        static void PrepareTitlePictures()
+        {
+            // GUID-only metadata can import these as six-face cubemaps. The title
+            // loads Texture2D resources and uses the original icon atlas UVs.
+            const string folder = "Assets/SpaceDragon/Runtime/FrontDoor/Resources/";
+            foreach (string file in new[] { "DoorYard.jpg", "DoorMorning.jpg", "DoorPlan.png",
+                                            "DoorOscar.png", "DoorMark.png", "DoorIcons.png" })
+            {
+                string path = folder + file;
+                var importer = AssetImporter.GetAtPath(path) as TextureImporter;
+                if (importer == null) throw new BuildFailedException("Missing title picture " + path);
+                if (importer.textureType != TextureImporterType.Default ||
+                    importer.textureShape != TextureImporterShape.Texture2D ||
+                    importer.npotScale != TextureImporterNPOTScale.None ||
+                    importer.alphaSource != TextureImporterAlphaSource.FromInput)
+                {
+                    importer.textureType = TextureImporterType.Default;
+                    importer.textureShape = TextureImporterShape.Texture2D;
+                    importer.npotScale = TextureImporterNPOTScale.None;
+                    importer.alphaSource = TextureImporterAlphaSource.FromInput;
+                    importer.SaveAndReimport();
+                }
+                if (AssetDatabase.LoadAssetAtPath<Texture2D>(path) == null)
+                    throw new BuildFailedException("Expected a 2D title picture at " + path);
+            }
+        }
+
         static void GenerateScenes()
         {
+            PrepareTitlePictures();
             // These generators verify their inputs and regenerate their own scene
             // data. First Contact creates the shared renderer needed by the rest.
             FirstContactProject.Setup();
@@ -75,13 +103,13 @@ namespace SpaceDragon.FrontDoor.Editor
             var previousScenes = EditorBuildSettings.scenes;
             string product = PlayerSettings.productName, template = PlayerSettings.WebGL.template;
             var deformation = PlayerSettings.meshDeformation;
-            var previousDefault = GraphicsSettings.defaultRenderPipeline;
+            var previousDefault = new TownDriveProject.SavedPipeline(GraphicsSettings.defaultRenderPipeline);
             int selected = QualitySettings.GetQualityLevel();
-            var previous = new RenderPipelineAsset[QualitySettings.names.Length];
+            var previous = new TownDriveProject.SavedPipeline[QualitySettings.names.Length];
             var weights = new SkinWeights[previous.Length];
             for (int i = 0; i < previous.Length; i++)
             {
-                previous[i] = QualitySettings.GetRenderPipelineAssetAt(i);
+                previous[i] = new TownDriveProject.SavedPipeline(QualitySettings.GetRenderPipelineAssetAt(i));
                 QualitySettings.SetQualityLevel(i, false);
                 weights[i] = QualitySettings.skinWeights;
             }
@@ -135,11 +163,11 @@ namespace SpaceDragon.FrontDoor.Editor
                 for (int i = 0; i < previous.Length; i++)
                 {
                     QualitySettings.SetQualityLevel(i, false);
-                    QualitySettings.renderPipeline = previous[i];
+                    QualitySettings.renderPipeline = previous[i].Resolve();
                     QualitySettings.skinWeights = weights[i];
                 }
                 QualitySettings.SetQualityLevel(selected, false);
-                GraphicsSettings.defaultRenderPipeline = previousDefault;
+                GraphicsSettings.defaultRenderPipeline = previousDefault.Resolve();
             }
         }
     }

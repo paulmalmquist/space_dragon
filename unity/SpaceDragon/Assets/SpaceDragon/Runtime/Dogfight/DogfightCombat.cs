@@ -25,7 +25,7 @@ namespace SpaceDragon.Dogfight
         float independentBankInput;
         bool pendingMissile,pendingBreath;
         public float CurrentCombatTimeScale => !ReducedMotion && finisher != null && finisher.IsFrozen ? 0 :
-            !ReducedMotion && perfectRoll != null && perfectRoll.SlowRemaining > 0 ? Mathf.Clamp01(tuning.PerfectRollTimeScale) : 1f;
+            !ReducedMotion && perfectRoll != null && perfectRoll.SlowRemaining > 0 ? perfectRoll.TimeScale : 1f;
         public string CombatFlags => $"perfectRoll={tuning.EnablePerfectRoll};enemyRoles={tuning.EnableEnemyRoles};clawFinisher={tuning.EnableClawFinisher};wingman={tuning.EnableWingman};rockWeapons={tuning.EnableRockWeapons};multiTargetBreath={tuning.EnableMultiTargetBreath};repairCode={tuning.EnableRepairCode};comeback={tuning.EnableComeback};independentBank={tuning.EnableIndependentBank}";
 
         void InitializeCombatUpgrades()
@@ -59,11 +59,7 @@ namespace SpaceDragon.Dogfight
             finisher.Tick(realDt);
             realDt-=frozen;
             float scaled = realDt;
-            if (!ReducedMotion && perfectRoll.SlowRemaining > 0)
-            {
-                float slowPart = Mathf.Min(realDt,perfectRoll.SlowRemaining);
-                scaled = slowPart * CurrentCombatTimeScale + realDt - slowPart;
-            }
+            if (!ReducedMotion && perfectRoll.SlowRemaining > 0) scaled = perfectRoll.CombatSeconds(realDt);
             perfectRoll.Tick(realDt);
             return scaled;
         }
@@ -120,6 +116,7 @@ namespace SpaceDragon.Dogfight
                     tuning.MissileLifetimeSeconds-missile.State.Age));
             int before = perfectRoll.Serial;
             if (!perfectRoll.TryRoll(Flight,direction,rollThreats)) return;
+            sound.PlayRoll();
             foreach(var enemy in enemies)if(enemy.Combat.ShakeOff()){Message("Grappler shaken off — stunned");enemy.Pilot.BreakLock();}
             if (perfectRoll.Serial != before)
             {

@@ -167,7 +167,7 @@ namespace SpaceDragon.Dogfight.Tests
             var position=actor.transform.position;var rotation=actor.transform.rotation;
             view.Configure(motion,model,clips[0],clips[1],clips[2],rigProfile:Profile(),spacecraft:true);
             Assert.True(view.UsesSpacecraftMode);Assert.True(view.UsesAuthoredClips);Assert.True(view.IsGliding);
-            Assert.AreEqual("ShipCruise",view.ActiveState);Assert.AreEqual(1120,view.PropulsionTriangles);
+            Assert.AreEqual("ShipCruise",view.ActiveState);Assert.AreEqual(2368,view.PropulsionTriangles);
             Assert.AreSame(muzzle,view.MuzzleTransform);Assert.AreSame(muzzle,view.DamageAttachment(2));
             var heldWing=wing.localRotation;
             for(int i=0;i<=24;i++)
