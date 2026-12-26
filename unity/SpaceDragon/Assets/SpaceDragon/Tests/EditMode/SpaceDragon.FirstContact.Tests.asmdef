@@ -1,7 +1,13 @@
 {
   "name": "SpaceDragon.FirstContact.Tests",
   "rootNamespace": "SpaceDragon.FirstContact.Tests",
-  "references": ["SpaceDragon.FirstContact"],
+  "references": [
+    "SpaceDragon.FirstContact",
+    "SpaceDragon.Look.Editor",
+    "SpaceDragon.Look",
+    "Unity.RenderPipelines.Core.Runtime",
+    "Unity.RenderPipelines.Universal.Runtime"
+  ],
   "includePlatforms": ["Editor"],
   "optionalUnityReferences": ["TestAssemblies"],
   "autoReferenced": false

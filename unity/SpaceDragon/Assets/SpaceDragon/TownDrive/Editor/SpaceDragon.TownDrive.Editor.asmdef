@@ -3,6 +3,8 @@
   "rootNamespace": "SpaceDragon.TownDrive.Editor",
   "references": [
     "SpaceDragon.TownDrive.Core",
+    "SpaceDragon.Look.Editor",
+    "SpaceDragon.NightShift.Editor",
     "SpaceDragon.TownDrive.Unity",
     "SpaceDragon.TownDrive.Runtime",
     "glTFast",
