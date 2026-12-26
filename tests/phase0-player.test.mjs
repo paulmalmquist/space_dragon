@@ -1,6 +1,19 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { intervals, outcomes, requirePassed } from '../tools/phase0/player.mjs';
+import { intervals, outcomes, qualitySample, requirePassed } from '../tools/phase0/player.mjs';
+
+test('Lenovo quality minute includes its crossing frame and separates the whole route tail', () => {
+  const frames = [...Array(5999).fill(10), 40, 70];
+  const {minute,route} = qualitySample(frames);
+  assert.equal(minute.count,6000);
+  assert.equal(minute.slowestPercentMean,10.5);
+  assert.equal(minute.over33,1);
+  assert.equal(route.over33,2);
+  assert.equal(route.worst,70);
+  assert.equal(route.slowestPercentMean,(40 + 70 + 59 * 10) / 61);
+  assert.equal(frames[0],10);
+  assert.throws(()=>qualitySample(frames.slice(0,5999)),/minute/);
+});
 
 test('native samples separate launch from additive orbit, pause and handoff', () => {
   const csv = 'launchLive,15.1\r\nlaunchVideo,21\r\npause,700\r\ntransition,82\r\norbitFlight,24\r\norbitFlight,20\r\n';

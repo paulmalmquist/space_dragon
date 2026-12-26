@@ -14,3 +14,8 @@
 **/Recordings/
 # Burst emits native/WebAssembly intermediates beside the project during builds.
 /SpaceDragon/Data/
+# The source manifest, export cards and GLBs live under assets/game/night-shift.
+/SpaceDragon/Assets/SpaceDragon/Generated/NightShift/
+/SpaceDragon/Assets/SpaceDragon/Generated/NightShift.meta
+/SpaceDragon/Assets/SpaceDragon/Generated/FirstContactProbes*.bytes*
+/SpaceDragon/Assets/SpaceDragon/TownDrive/Generated/TownDriveProbes*.bytes*
