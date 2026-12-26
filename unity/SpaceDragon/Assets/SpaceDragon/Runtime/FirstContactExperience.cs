@@ -203,6 +203,9 @@ namespace SpaceDragon.FirstContact
                 sound = new ContactSound(gameObject);
                 projection = new ContactProjection(podRoot, gameplayCamera);
             }
+            string pictures = StoryShots.Argument("-storyShots");
+            if (pictures != null) { StartCoroutine(StoryShots.Take(gameplayCamera, pictures, player.transform)); return; }
+            if (storyStore == null && StoryNight.Wanted) { StoryNight.Begin(gameplayCamera, player.transform); return; }
             movement = new FirstContactPlayer(player, gameplayCamera, podRoot, playerPose);
             if (storyStore != null) SetStoryOptions(storySound, reducedMotion);
             if (checkpoint.hasPosition)

@@ -1,0 +1,86 @@
+using System.Collections.Generic;
+using UnityEngine;
+
+namespace SpaceDragon.FirstContact
+{
+    /// <summary>
+    /// Materials for the story, copied from ones the scene already ships so the
+    /// engine keeps the shader versions they need.
+    /// </summary>
+    internal sealed class StoryPaint
+    {
+        private readonly Material skin, glow, plain;
+        private readonly Shader projected, shade;
+        private readonly List<Object> owned = new List<Object>();
+
+        public StoryPaint(Transform hero, Transform environment)
+        {
+            foreach (var renderer in hero.GetComponentsInChildren<Renderer>(true))
+                foreach (var material in renderer.sharedMaterials)
+                    if (material != null && material.IsKeywordEnabled("_NORMALMAP") && material.IsKeywordEnabled("_METALLICSPECGLOSSMAP")) skin = material;
+            foreach (var renderer in environment.GetComponentsInChildren<Renderer>(true))
+            {
+                var material = renderer.sharedMaterial;
+                if (material == null || material.shader == null || !material.shader.name.EndsWith("/Lit")) continue;
+                if (material.IsKeywordEnabled("_EMISSION")) glow = glow ? glow : material;
+                else if (material.IsKeywordEnabled("_NORMALMAP")) skin = skin ? skin : material;
+                else plain = plain ? plain : material;
+            }
+            projected = Resources.Load<Shader>("ContactProjection");
+            shade = Resources.Load<Shader>("ContactShade");
+        }
+
+        public bool Ready => skin != null && glow != null && plain != null && projected != null;
+
+        private T Own<T>(T thing) where T : Object { owned.Add(thing); return thing; }
+
+        /// <summary>Color, bumps and shine, all from pictures.</summary>
+        public Material Textured(string color, string bumps, string shine, float smooth = 1, float bump = 1)
+        {
+            var paint = Own(new Material(skin) { name = color });
+            paint.SetTexture("_BaseMap", StoryFiles.Picture(color));
+            paint.SetColor("_BaseColor", Color.white);
+            paint.SetTexture("_BumpMap", StoryFiles.Picture(bumps, true));
+            paint.SetFloat("_BumpScale", bump);
+            paint.SetTexture("_MetallicGlossMap", StoryFiles.Picture(shine, true));
+            paint.SetFloat("_Smoothness", smooth);
+            paint.SetFloat("_Metallic", 0);
+            paint.SetTextureScale("_BaseMap", Vector2.one); paint.SetTextureOffset("_BaseMap", Vector2.zero);
+            return paint;
+        }
+
+        public Material Flat(string name, Color color, float smooth = .3f, float metal = 0, Texture picture = null)
+        {
+            var paint = Own(new Material(plain) { name = name });
+            paint.SetTexture("_BaseMap", picture);
+            paint.SetColor("_BaseColor", color);
+            paint.SetFloat("_Smoothness", smooth); paint.SetFloat("_Metallic", metal);
+            paint.SetTextureScale("_BaseMap", Vector2.one); paint.SetTextureOffset("_BaseMap", Vector2.zero);
+            return paint;
+        }
+
+        public Material Lit(string name, Color color, Color light, float smooth = .4f, float metal = 0, Texture picture = null, Texture lightPicture = null)
+        {
+            var paint = Own(new Material(glow) { name = name });
+            paint.SetTexture("_BaseMap", picture);
+            paint.SetColor("_BaseColor", color);
+            paint.SetTexture("_EmissionMap", lightPicture);
+            paint.SetColor("_EmissionColor", light);
+            paint.SetFloat("_Smoothness", smooth); paint.SetFloat("_Metallic", metal);
+            paint.SetTextureScale("_BaseMap", Vector2.one); paint.SetTextureOffset("_BaseMap", Vector2.zero);
+            return paint;
+        }
+
+        /// <summary>Light with no surface: ribbons, sparks, screens in the air.</summary>
+        public Material Air(string name)
+        {
+            var paint = Own(new Material(projected) { name = name });
+            paint.SetVector("_SignalState", new Vector4(0, 1e5f, -1e5f, 0));
+            return paint;
+        }
+
+        public Material Shade(string name) => Own(new Material(shade) { name = name });
+        public T Keep<T>(T thing) where T : Object => Own(thing);
+        public void Release() { foreach (var thing in owned) if (thing != null) Object.Destroy(thing); owned.Clear(); }
+    }
+}
