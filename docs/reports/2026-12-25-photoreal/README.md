@@ -45,3 +45,21 @@ The combined code passed 59 Phase 0 checks and 669 managed cases with next.mjs -
 ### Updated Dogfight · SD-155
 
 Rebuilt first with the additional 60fbc75 engine and panel work from build/together, including the review-only five-switch selector in d633f66. Native and Web builds succeeded. Unity passed 383/383 cases in the Windows pass and again in the Web pass. These are the same tests, not 766 distinct checks. No Web gameplay claim.
+
+Each bit is roll, camera, audio, engine states, panels in that order. Same native build 96ef7fe4770b42619903a0588e55c09b, 1280 × 720, 64 seconds. The second timing pass reversed the order. All 14 timed and 7 movie rehearsals finished with 8/8 action checks. W means the four-wave victory was also observed within that specific sample. A dash means no victory observed before the clock ended.
+
+| Bits | p95 forward / reverse (ms) | p99 forward / reverse (ms) | Victory forward / reverse / film |
+|---|---:|---:|---|
+| 11111 | 17.042 / 17.038 | 17.186 / 17.239 | W / – / W |
+| 01111 | 17.036 / 17.019 | 17.155 / 17.225 | W / – / W |
+| 10111 | 17.041 / 17.030 | 17.239 / 17.158 | W / W / – |
+| 11011 | 16.969 / 16.986 | 17.103 / 17.098 | – / W / W |
+| 11101 | 17.045 / 17.035 | 17.224 / 17.174 | – / – / – |
+| 11110 | 16.994 / 16.972 | 17.189 / 17.085 | – / – / W |
+| 00000 | 16.984 / 16.967 | 17.114 / 17.177 | – / W / – |
+
+I watched the roll sequences and listened to all seven mixes. The panel seams and orange highlights are visible with no pink shader failure. The boost shots show a bright blue-white core. The first all-on pass had a 41.90 ms frame at index 128. No other interval exceeded 33 ms. Hold panels for the next build. Removing them improved p95 on both passes, bringing mean p95 to 16.98 ms, even with all off at two decimals. With all five on, disabling audio also improved p95. Check audio separately without panels before final selection.
+
+Local files are flight-time-*, warm-*, flight-film-*/clip.mp4 and roll.jpg, plus boost11111.jpg, boost11101.jpg and boost11110.jpg. The first hidden-window fighter capture gave three black frames and a ReadPixels warning despite exit 0. Discarded. Visible retry produced real near, rear and orbit shots. 88f021c now rejects blank captures. Individual slot and global rollback are honored at build time outside explicit trials. 06e8530 bakes the runtime room dressing and seven practical lights on an isolated copy.
+
+Additional checks before SD-155 landed included 499 JS tests, foundation, 62 Python cases (2 skipped) and all 18 reference checksums.
