@@ -22,6 +22,7 @@ If this isn't Windows with a Dogfight player at `unity/SpaceDragon/Builds/Dogfig
    ```powershell
    $env:SPACE_DRAGON_DOGFIGHT_EXE = '<that folder>\DogfightWindows\SpaceDragonDogfight.exe'
    $env:SPACE_DRAGON_CLIP_ROUTE = 'dogfight'
+   # Players built before the code word stamp have no build-code-word.json beside them. Name their commit:
    $env:SPACE_DRAGON_CLIP_COMMIT = '<the commit it was built from, from its run or receipt>'
    node tools/clip/clip.mjs film
    Remove-Item Env:SPACE_DRAGON_DOGFIGHT_EXE, Env:SPACE_DRAGON_CLIP_ROUTE, Env:SPACE_DRAGON_CLIP_COMMIT

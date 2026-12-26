@@ -28,6 +28,17 @@ const save = (file, value) => writeFileSync(file, JSON.stringify(value, null, 2)
 const sha = file => createHash('sha256').update(readFileSync(file)).digest('hex');
 const fail = why => { throw new Error(why); };
 const git = (...args) => execFileSync('git', args, { cwd: repo, encoding: 'utf8' }).trim();
+const tryGit = (...args) => { try { return git(...args); } catch { return null; } };
+
+// {codeWord, commit} written by Editor/BuildStamp/BuildStampWriter.cs after each build.
+export function readStamp(folder) {
+  const file = join(folder, 'build-code-word.json');
+  if (!existsSync(file)) return null;
+  try {
+    const data = load(file);
+    return typeof data.codeWord === 'string' ? { codeWord: data.codeWord, commit: typeof data.commit === 'string' ? data.commit : null } : null;
+  } catch { return null; }
+}
 
 export const CLIP_SECONDS = 30;
 export const FPS = 30;
@@ -143,9 +154,13 @@ export async function film(route = process.env.SPACE_DRAGON_CLIP_ROUTE || 'clip'
   if (!existsSync(receiptPath)) fail('The Dogfight player has no build receipt.');
   const receipt = load(receiptPath);
   if (receipt.developmentBuild !== true) fail('The clip pilot is in development builds only. Rebuild with run-dogfight.ps1.');
-  // Filming a player that was built from an older commit: name that commit.
-  const commit = process.env.SPACE_DRAGON_CLIP_COMMIT ? git('rev-parse', process.env.SPACE_DRAGON_CLIP_COMMIT) : git('rev-parse', 'HEAD');
-  if (!process.env.SPACE_DRAGON_CLIP_COMMIT && git('status', '--porcelain', '--', 'unity/SpaceDragon/Assets')) console.warn('Unity sources differ from HEAD; the clip is labeled with HEAD.');
+  // The build stamp writes build-code-word.json beside each player. It names the commit the
+  // player was built from, which beats HEAD for an older player set aside by next.mjs --fresh.
+  const stamp = readStamp(dirname(exe));
+  const stamped = stamp?.commit && stamp.commit !== 'local' ? tryGit('rev-parse', '--verify', stamp.commit + '^{commit}') : null;
+  const commit = process.env.SPACE_DRAGON_CLIP_COMMIT ? git('rev-parse', process.env.SPACE_DRAGON_CLIP_COMMIT) : stamped ?? git('rev-parse', 'HEAD');
+  if (stamp?.commit === 'local') console.warn('The player was built without Git; the clip is labeled with HEAD.');
+  if (!process.env.SPACE_DRAGON_CLIP_COMMIT && !stamped && git('status', '--porcelain', '--', 'unity/SpaceDragon/Assets')) console.warn('Unity sources differ from HEAD; the clip is labeled with HEAD.');
   const folder = join(archive(), `${new Date().toISOString().slice(0, 10)}-${commit.slice(0, 7)}`);
   if (existsSync(join(folder, 'dogfight.mp4'))) fail('This commit already has a clip: ' + folder + '. Move it aside to film again.');
   mkdirSync(folder, { recursive: true });
@@ -167,7 +182,7 @@ export async function film(route = process.env.SPACE_DRAGON_CLIP_ROUTE || 'clip'
   execFileSync(ffmpeg(), encodeArgs({ ...window, audio, rate: run.rate, channels: run.channels, out }),
     { cwd: frames, windowsHide: true, stdio: 'inherit' });
   const clip = {
-    commit, codeWord: codeWordFor(commit), filmedAt: new Date().toISOString(), route, seconds: window.seconds, path: window.path,
+    commit, codeWord: process.env.SPACE_DRAGON_CODE_WORD?.trim().toUpperCase() || stamp?.codeWord?.trim().toUpperCase() || codeWordFor(commit), filmedAt: new Date().toISOString(), route, seconds: window.seconds, path: window.path,
     restarts: window.restarts, resolution: run.resolution, backend: run.backend, gpu: run.gpu, quality: run.quality,
     buildCreatedUtc: receipt.createdUtc ?? null, buildReceiptSha256: sha(receiptPath), sound: Boolean(audio),
     playerErrors: errors.slice(0, 20), video: basename(out), videoSha256: sha(out), frames: basename(frames),

@@ -5,7 +5,7 @@ import { execFileSync } from 'node:child_process';
 import { mkdtempSync, mkdirSync, writeFileSync, existsSync, readFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { trimWindow, codeWordFor, labelLines, filterPath, sideBySideArgs, encodeArgs, listClips, previousClip, compare } from '../tools/clip/clip.mjs';
+import { readStamp, trimWindow, codeWordFor, labelLines, filterPath, sideBySideArgs, encodeArgs, listClips, previousClip, compare } from '../tools/clip/clip.mjs';
 
 const events = [
   '0.00000 [P0] READY',
@@ -111,4 +111,13 @@ test('an older player without the clip path can still give a first "before"', ()
   assert.equal(w.seconds, 30);
   assert.equal(w.path, 'reactive-pilot');
   assert.equal(w.restarts, 1);
+});
+
+test('reads the code word the build stamp writes beside each player', () => {
+  const folder = mkdtempSync(join(tmpdir(), 'stamp-'));
+  assert.equal(readStamp(folder), null);
+  writeFileSync(join(folder, 'build-code-word.json'), '\uFEFF{\n  "codeWord": "COMET",\n  "commit": "62d6ad4"\n}\n');
+  assert.deepEqual(readStamp(folder), { codeWord: 'COMET', commit: '62d6ad4' });
+  writeFileSync(join(folder, 'build-code-word.json'), 'not json');
+  assert.equal(readStamp(folder), null);
 });

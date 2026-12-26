@@ -29,12 +29,16 @@ node tools/clip/clip.mjs list
 | --- | --- |
 | `SPACE_DRAGON_CLIP_SHARE` | A folder that also gets a copy of each side by side, such as a Google Drive or OneDrive folder that shows on Paul's phone |
 | `SPACE_DRAGON_CODE_WORD` | Overrides the build's code word on the label |
-| `SPACE_DRAGON_CLIP_COMMIT` | Names the commit when the player was built from an older checkout |
+| `SPACE_DRAGON_CLIP_COMMIT` | Names the commit for a player built before the code word stamp |
 | `SPACE_DRAGON_CLIP_ROUTE=dogfight` | Films the older reactive autopilot instead, for a "before" from a player built without the clip path. It aims at enemies, so the halves only roughly line up |
 | `SPACE_DRAGON_CLIP_PATH` | Flies a recorded path file instead of the built-in one |
 | `SPACE_DRAGON_CLIP_FONT` | The label font, if the Windows fonts aren't found |
 
 To record a new path from the reactive autopilot, run the player with `-phase0Probe -phase0Route dogfight -phase0Film -phase0RecordPath C:\path\flight.csv`. Record it at the fixed film step, or the replay's timing differs. Spelling letters during a breath charge are saved only where they are flight keys, so check the replay.
+
+## Labels
+
+The label's code word and commit come from `build-code-word.json`, which the [build stamp](../../docs/plans/quality-loop.md#code-words) writes beside each player after a build. That also names the right commit for an older player kept in `Space Dragon players`. Without it, the clip uses the checkout's HEAD and `NO CODE WORD`.
 
 ## Where clips go
 
