@@ -23,11 +23,12 @@ node tools/clip/clip.mjs film      # film only
 node tools/clip/clip.mjs compare   # side by side of the newest clip and the one before it on the same path
 node tools/clip/clip.mjs compare artifacts/clips/OLD artifacts/clips/NEW
 node tools/clip/clip.mjs list
+node tools/clip/clip.mjs publish ..\sd-results   # into the lenovo/results worktree
 ```
 
 | Setting | What it does |
 | --- | --- |
-| `SPACE_DRAGON_CLIP_SHARE` | A folder that also gets a copy of each side by side, such as a Google Drive or OneDrive folder that shows on Paul's phone |
+| `SPACE_DRAGON_CLIP_SHARE` | A folder that also gets a copy of each side by side, such as a Google Drive or OneDrive folder |
 | `SPACE_DRAGON_CODE_WORD` | Overrides the build's code word on the label |
 | `SPACE_DRAGON_CLIP_COMMIT` | Names the commit for a player built before the code word stamp |
 | `SPACE_DRAGON_CLIP_ROUTE=dogfight` | Films the older reactive autopilot instead, for a "before" from a player built without the clip path. It aims at enemies, so the halves only roughly line up |
@@ -42,9 +43,9 @@ The label's code word and commit come from `build-code-word.json`, which the [bu
 
 ## Where clips go
 
-Each clip lives in `artifacts/clips/<date>-<commit>/`, which git ignores: `dogfight.mp4`, `clip.json` (commit, code word, path, restarts, player identity, any player errors), and after a comparison `side-by-side-<old>-to-<new>.mp4` with `side-by-side.json`. The side by side is 1920 × 540, 30 seconds, with the new build's sound. A clip is never overwritten.
+Each clip is made in `artifacts/clips/<date>-<commit>/`, which git ignores: `dogfight.mp4`, `clip.json` (commit, code word, path, restarts, player identity, any player errors), and after a comparison `side-by-side-<old>-to-<new>.mp4` with `side-by-side.json`. The side by side is 1920 × 540, 30 seconds, with the new build's sound, plus a silent animated WebP preview under 5 MB, which needs ffmpeg with libwebp. A clip is never overwritten.
 
-The repository is public, so the clip isn't committed or uploaded anywhere unless Paul says yes to that. Until then it stays on the Lenovo and in the share folder, if one is set.
+Then `node tools/clip/clip.mjs publish <lenovo/results worktree>` copies it to `docs/reports/clips/<date>-<old>-to-<new>/side-by-side.mp4` on the public `lenovo/results` branch (as LFS, like every `.mp4`) and rewrites the list in `docs/reports/clips/README.md`. Paul said on December 26 that privacy doesn't matter for these clips. He opens them on his phone at https://github.com/paulmalmquist/space_dragon/tree/lenovo/results/docs/reports/clips, where each preview plays right in the list. The full video's link may download first on a phone, because GitHub serves LFS videos as plain files. The preview is a normal git file, not LFS, as `.gitattributes` says for `.webp`.
 
 ## Checks
 

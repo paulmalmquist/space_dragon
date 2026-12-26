@@ -2,10 +2,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
-import { mkdtempSync, mkdirSync, writeFileSync, existsSync, readFileSync } from 'node:fs';
+import { mkdtempSync, mkdirSync, writeFileSync, existsSync, readFileSync, statSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { readStamp, trimWindow, codeWordFor, labelLines, filterPath, sideBySideArgs, encodeArgs, listClips, previousClip, compare } from '../tools/clip/clip.mjs';
+import { publish, clipIndex, repoSlug, readStamp, trimWindow, codeWordFor, labelLines, filterPath, sideBySideArgs, encodeArgs, listClips, previousClip, compare } from '../tools/clip/clip.mjs';
 
 const events = [
   '0.00000 [P0] READY',
@@ -102,6 +102,7 @@ test('ffmpeg makes a labeled side by side from two clips', { skip: !hasFfmpeg &&
   assert.equal(video.height, 540);
   assert.ok(probe.streams.some(s => s.codec_type === 'audio'));
   assert.match(readFileSync(join(clips[0].folder, 'label-before.txt'), 'utf8'), /BEFORE {2}COMET/);
+  if (result.preview) assert.ok(statSync(join(clips[0].folder, result.preview)).size < 4.8 * 1024 * 1024);
 });
 
 test('an older player without the clip path can still give a first "before"', () => {
@@ -120,4 +121,39 @@ test('reads the code word the build stamp writes beside each player', () => {
   assert.deepEqual(readStamp(folder), { codeWord: 'COMET', commit: '62d6ad4' });
   writeFileSync(join(folder, 'build-code-word.json'), 'not json');
   assert.equal(readStamp(folder), null);
+});
+
+test('the phone index lists clips newest first with links that play', () => {
+  const text = clipIndex([
+    { before: { commit: 'aaaaaaa1', codeWord: 'COMET' }, after: { commit: 'bbbbbbb2', codeWord: 'NOVA' }, madeAt: '2026-12-27T01:00:00Z', folder: '2026-12-27-comet-to-nova', video: 'side-by-side.mp4', preview: 'preview.webp' },
+    { before: { commit: 'ccccccc3' }, after: { commit: 'aaaaaaa1', codeWord: 'COMET' }, madeAt: '2026-12-26T01:00:00Z', folder: '2026-12-26-ccccccc-to-comet', video: 'side-by-side.mp4' },
+  ], 'paulmalmquist/space_dragon');
+  assert.ok(text.indexOf('COMET to NOVA') < text.indexOf('ccccccc to COMET'));
+  assert.match(text, /!\[COMET on the left, NOVA on the right\]\(2026-12-27-comet-to-nova\/preview\.webp\)/);
+  assert.match(text, /\(https:\/\/github\.com\/paulmalmquist\/space_dragon\/raw\/lenovo\/results\/docs\/reports\/clips\/2026-12-27-comet-to-nova\/side-by-side\.mp4\)/);
+  assert.equal(repoSlug('git@github.com:someone/thing.git'), 'someone/thing');
+});
+
+test('publish copies the newest side by side into a lenovo/results worktree', () => {
+  const root = mkdtempSync(join(tmpdir(), 'publish-'));
+  const results = join(root, 'results');
+  mkdirSync(results);
+  const git = (...a) => execFileSync('git', a, { cwd: results, stdio: 'ignore' });
+  git('init', '-q', '-b', 'lenovo/results');
+  git('remote', 'add', 'origin', 'https://github.com/paulmalmquist/space_dragon.git');
+  const clipFolder = join(root, 'archive', '2026-12-27-bbbbbbb');
+  mkdirSync(clipFolder, { recursive: true });
+  writeFileSync(join(clipFolder, 'dogfight.mp4'), 'x');
+  writeFileSync(join(clipFolder, 'side-by-side-comet-to-nova.mp4'), 'video');
+  writeFileSync(join(clipFolder, 'clip.json'), JSON.stringify({ commit: 'bbbbbbb222', codeWord: 'NOVA', filmedAt: '2026-12-27T01:00:00Z', path: 'p' }));
+  writeFileSync(join(clipFolder, 'side-by-side.json'), JSON.stringify({ before: { commit: 'aaaaaaa111', codeWord: 'COMET' }, after: { commit: 'bbbbbbb222', codeWord: 'NOVA' }, madeAt: '2026-12-27T02:00:00Z', video: 'side-by-side-comet-to-nova.mp4', videoSha256: 'abc' }));
+  process.env.SPACE_DRAGON_CLIP_ARCHIVE = join(root, 'archive');
+  try {
+    const result = publish(results);
+    assert.equal(result.name, '2026-12-27-comet-to-nova');
+    assert.equal(readFileSync(join(result.dir, 'side-by-side.mp4'), 'utf8'), 'video');
+    assert.match(readFileSync(join(results, 'docs/reports/clips/README.md'), 'utf8'), /COMET to NOVA/);
+    assert.equal(result.page, 'https://github.com/paulmalmquist/space_dragon/tree/lenovo/results/docs/reports/clips');
+    assert.throws(() => publish(results), /Already published/);
+  } finally { delete process.env.SPACE_DRAGON_CLIP_ARCHIVE; }
 });
