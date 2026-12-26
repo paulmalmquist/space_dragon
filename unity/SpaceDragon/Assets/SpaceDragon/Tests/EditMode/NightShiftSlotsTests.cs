@@ -46,9 +46,9 @@ namespace SpaceDragon.FirstContact.Tests
         public void TrialRejectsDuplicateNamesAndProtectedTargets()
         {
             var selected = new List<string>();
-            Assert.That(NightShiftSlots.Trial(On.Replace("home.tv", "home.sofa"), "home.", selected), Is.Null);
-            Assert.That(NightShiftSlots.Trial(On.Replace("home.tv", "home.family"), "home.", selected), Is.Null);
-            Assert.That(NightShiftSlots.Trial(On, "dragon.", selected), Is.Null);
+            Assert.That(NightShiftSlots.ForScene(On.Replace("home.tv", "home.sofa"), "home.", selected, true), Is.Null);
+            Assert.That(NightShiftSlots.ForScene(On.Replace("home.tv", "home.family"), "home.", selected, true), Is.Null);
+            Assert.That(NightShiftSlots.ForScene(On, "dragon.", selected, true), Is.Null);
             Assert.That(selected, Is.Empty);
         }
 

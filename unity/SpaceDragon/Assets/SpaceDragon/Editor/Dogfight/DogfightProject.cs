@@ -309,6 +309,8 @@ namespace SpaceDragon.Dogfight.Editor
                 AssetDatabase.CreateAsset(tuning, tuningPath);
             }
             tuning.EnsureCombatDefaults();
+            // Existing generated assets may still serialize the initial all-on trial.
+            tuning.EnableMechaPanels = Environment.GetEnvironmentVariable("SD_MECHA_PANELS") == "1";
             // Persist newly declared fields as well as the versioned combat migration.
             // Marking dirty preserves every existing value; it does not reset tuning.
             EditorUtility.SetDirty(tuning);
