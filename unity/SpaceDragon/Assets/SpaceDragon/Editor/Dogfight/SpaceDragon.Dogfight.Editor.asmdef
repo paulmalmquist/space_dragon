@@ -3,6 +3,7 @@
   "rootNamespace": "SpaceDragon.Dogfight.Editor",
   "references": [
     "SpaceDragon.Dogfight",
+    "SpaceDragon.NightShift.Editor",
     "glTFast",
     "Unity.Collections",
     "Unity.RenderPipelines.Core.Runtime",

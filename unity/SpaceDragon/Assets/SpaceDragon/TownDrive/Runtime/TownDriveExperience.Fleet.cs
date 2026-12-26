@@ -8,10 +8,73 @@ namespace SpaceDragon.TownDrive.Runtime
     {
         private readonly TownDriveFleetRacks fleet = new TownDriveFleetRacks();
 
+        [SerializeField] private Transform parkedModels;
+        [SerializeField] private string[] parkedKinds;
+        private FirstContact.NightShiftModels nightModels;
+        private readonly List<FirstContact.NightShiftSlots.Swap> parkedSwaps = new();
+
+        public void ConfigureParkedModels(Transform root, string[] kinds)
+        {
+            parkedModels = root;
+            parkedKinds = kinds;
+        }
+
+        private static bool Brake(Material m) =>
+            m != null && m.name.StartsWith("drive.traffic.brake", StringComparison.Ordinal);
+
+        private FirstContact.NightShiftSlots.Swap ReplaceBody(GameObject model, string kind)
+        {
+            if (nightModels == null || !nightModels.Has("traffic." + kind)) return null;
+            // Activate the new pool entry before asking TryApply to validate its direct children.
+            model.SetActive(true);
+            return nightModels.Apply("traffic." + kind, model.transform,
+                new Vector3(0, 0, kind == "suv" ? 0 : .009f), 0, model.GetComponentsInChildren<MeshRenderer>(true));
+        }
+
+        private void BindParkedModels()
+        {
+            if (!TryGetComponent(out nightModels) || parkedModels == null ||
+                parkedKinds == null || parkedKinds.Length != parkedModels.childCount) return;
+            for (int i = 0; i < parkedKinds.Length; i++)
+            {
+                var car = parkedModels.GetChild(i).gameObject;
+                if (!nightModels.Has("traffic." + parkedKinds[i])) continue;
+                var originals = car.GetComponentsInChildren<MeshRenderer>(true);
+                Material paint = null;
+                var lamps = new List<MeshRenderer>();
+                foreach (var part in originals)
+                {
+                    var material = part.sharedMaterial;
+                    if (Brake(material)) lamps.Add(part);
+                    if (material != null && material.name.StartsWith("drive.traffic.paint", StringComparison.Ordinal))
+                        paint = material;
+                }
+                if (paint == null || !paint.HasProperty("baseColorFactor") || lamps.Count == 0) continue;
+                bool lit = lamps[0].enabled;
+                foreach (var lamp in lamps) lamp.enabled = true;
+                var swap = ReplaceBody(car, parkedKinds[i]);
+                if (swap == null)
+                {
+                    foreach (var lamp in lamps) lamp.enabled = lit;
+                    continue;
+                }
+                parkedSwaps.Add(swap);
+                var block = new MaterialPropertyBlock();
+                block.SetColor("baseColorFactor", paint.GetColor("baseColorFactor"));
+                foreach (var part in swap.Model.GetComponentsInChildren<MeshRenderer>())
+                {
+                    if (Brake(part.sharedMaterial)) part.enabled = lit;
+                    if (part.sharedMaterial.name.StartsWith("drive.traffic.paint", StringComparison.Ordinal))
+                        part.SetPropertyBlock(block);
+                }
+            }
+        }
+
         private sealed class TrafficAppearance
         {
             public readonly List<Renderer> brakes = new List<Renderer>();
             public Renderer equipment;
+            public FirstContact.NightShiftSlots.Swap bodySwap;
 
             public void Present(bool braking, double distanceSquared)
             {
@@ -26,15 +89,16 @@ namespace SpaceDragon.TownDrive.Runtime
         }
 
         // Called once when the existing traffic pool instantiates this vehicle.
-        // Both imported LODs use the same finish without cloning their materials.
+        // All LODs use the same finish without cloning their materials.
         private TrafficAppearance BindTrafficAppearance(GameObject model, DriveTrafficVehicle vehicle)
         {
             var look = TownDriveFleet.Select(vehicle);
-            var appearance = new TrafficAppearance();
+            var appearance = new TrafficAppearance { bodySwap = ReplaceBody(model, vehicle.kind) };
             ColorUtility.TryParseHtmlString(look.Paint, out var paint);
             ColorUtility.TryParseHtmlString(look.Alloy, out var alloy);
             var block = new MaterialPropertyBlock();
-            foreach (var renderer in model.GetComponentsInChildren<Renderer>(true))
+            var bodyModel = appearance.bodySwap?.Model ?? model;
+            foreach (var renderer in bodyModel.GetComponentsInChildren<Renderer>(true))
             {
                 var materials = renderer.sharedMaterials;
                 for (int i = 0; i < materials.Length; i++)
@@ -54,7 +118,9 @@ namespace SpaceDragon.TownDrive.Runtime
                     renderer.SetPropertyBlock(block, i);
                 }
             }
-            appearance.equipment = fleet.Attach(model.transform, look.Equipment);
+            // Attach to the vehicle root, independent of the body's LOD and 9 mm datum offset.
+            appearance.equipment = fleet.Attach(model.transform, look.Equipment,
+                appearance.bodySwap != null && vehicle.kind == "suv");
             return appearance;
         }
     }

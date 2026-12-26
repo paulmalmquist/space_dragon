@@ -336,6 +336,7 @@ namespace SpaceDragon.Dogfight.Editor
             host.Configure(player, motion, dragon.transform, dronePrefab, camera, tuning,
                 Clip("Flight"), Clip("Glide"), Clip("Boost"),
                 Audio("dragon-roar"), Audio("fire-breath"), Audio("machine-blast"), Audio("metal-impact"), Audio("jet-surge"));
+            SpaceDragon.NightShift.Editor.NightShiftBuilder.Attach(host.gameObject, "dogfight.");
             EditorUtility.SetDirty(host);
             EditorSceneManager.MarkSceneDirty(scene);
             if (!EditorSceneManager.SaveScene(scene, ScenePath)) throw new IOException("Failed to save generated Dogfight scene.");

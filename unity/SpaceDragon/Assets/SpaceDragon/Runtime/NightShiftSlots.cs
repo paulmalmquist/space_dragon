@@ -6,7 +6,7 @@ using Object = UnityEngine.Object;
 namespace SpaceDragon.FirstContact
 {
     /// <summary>
-    /// Opt-in presentation only. No scene hooks, implicit asset lookup or game state.
+    /// Opt-in presentation only. No implicit asset lookup or game state.
     /// Give each instance its own handle, even when two anchors share a slot.
     /// </summary>
     public static class NightShiftSlots
@@ -36,24 +36,45 @@ namespace SpaceDragon.FirstContact
             public int version = 0, fallback = 0, previous = 0;
         }
 
-        private static int Version(string json, string name)
+        private static Manifest Read(string json)
         {
             var list = JsonUtility.FromJson<Manifest>(json);
-            if (list == null || !list.enabled || list.slots == null || list.slots.Length != Sizes.Count) return 0;
+            if (list?.slots == null || list.slots.Length != Sizes.Count) return null;
             var seen = new HashSet<string>(StringComparer.Ordinal);
-            int version = 0;
+            foreach (var entry in list.slots)
+                if (entry == null || string.IsNullOrEmpty(entry.name) || !Sizes.ContainsKey(entry.name) ||
+                    !seen.Add(entry.name) || entry.fallback != 0 || entry.version < 0 || entry.previous < 0) return null;
+            return list;
+        }
+
+        private static int Version(string json, string name)
+        {
+            var list = Read(json);
+            if (list == null || !list.enabled) return 0;
+            foreach (var entry in list.slots) if (entry.name == name) return entry.version;
+            return 0;
+        }
+
+#if UNITY_EDITOR
+        // Scene generation only. A trial promotes a copy of the zero list in memory.
+        public static string Trial(string json, string prefix, List<string> selected)
+        {
+            var list = Read(json);
+            if (list == null || (prefix != "home." && prefix != "traffic." && prefix != "dogfight.")) return null;
+            list.enabled = true;
             foreach (var entry in list.slots)
             {
-                if (entry == null || string.IsNullOrEmpty(entry.name) || !Sizes.ContainsKey(entry.name) ||
-                    !seen.Add(entry.name) || entry.fallback != 0 || entry.version < 0 || entry.previous < 0) return 0;
-                if (entry.name == name) version = entry.version;
+                entry.version = entry.name.StartsWith(prefix, StringComparison.Ordinal) ? 1 : 0;
+                if (entry.version == 1) selected.Add(entry.name);
             }
-            return version;
+            return JsonUtility.ToJson(list);
         }
+#endif
 
         public sealed class Swap : IDisposable
         {
             private GameObject model;
+            public GameObject Model => model;
             private readonly Renderer[] originals;
 
             internal Swap(GameObject model, Renderer[] originals)
@@ -120,6 +141,18 @@ namespace SpaceDragon.FirstContact
             }
         }
 
+        private static bool SupportsShader(Shader shader)
+        {
+            if (shader == null || shader.name == "Hidden/InternalErrorShader") return false;
+#if UNITY_EDITOR
+            // Setup runs with -nographics. Only a graphics device can answer this
+            // query. Every actual swap in play (Editor or player) must still pass it.
+            if (!Application.isPlaying && SystemInfo.graphicsDeviceType == UnityEngine.Rendering.GraphicsDeviceType.Null)
+                return true;
+#endif
+            return shader.isSupported;
+        }
+
         private static bool Valid(GameObject prefab, Vector3 size, int layer, int budget)
         {
             var group = prefab.GetComponent<LODGroup>();
@@ -165,8 +198,7 @@ namespace SpaceDragon.FirstContact
                     {
                         var material = materials[i];
                         uint count = mesh.GetIndexCount(i);
-                        if (material == null || material.shader == null || !material.shader.isSupported ||
-                            material.shader.name == "Hidden/InternalErrorShader" ||
+                        if (material == null || !SupportsShader(material.shader) ||
                             mesh.GetTopology(i) != MeshTopology.Triangles || count == 0 || count % 3 != 0 ||
                             count / 3 > budget - triangles) return false;
                         triangles += (int)(count / 3);

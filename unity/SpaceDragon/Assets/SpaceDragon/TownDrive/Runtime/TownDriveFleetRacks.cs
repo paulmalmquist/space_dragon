@@ -11,12 +11,12 @@ namespace SpaceDragon.TownDrive.Runtime
     /// The fittings stay inside each body's plan view and have no physics components.</summary>
     internal sealed class TownDriveFleetRacks : IDisposable
     {
-        private readonly Dictionary<Fit, Mesh> parts = new Dictionary<Fit, Mesh>();
+        private readonly Dictionary<(Fit, bool), Mesh> parts = new();
         private Material finish;
         private Texture2D atlas;
         private bool initialized;
 
-        public Renderer Attach(Transform body, Fit fitting)
+        public Renderer Attach(Transform body, Fit fitting, bool revisedSuv = false)
         {
             if (fitting == Fit.Stock) return null;
             if (!initialized)
@@ -37,10 +37,10 @@ namespace SpaceDragon.TownDrive.Runtime
                 }
             }
             if (finish == null) return null;
-            if (!parts.TryGetValue(fitting, out var mesh))
+            if (!parts.TryGetValue((fitting, revisedSuv), out var mesh))
             {
-                mesh = new Builder().Build(fitting);
-                parts.Add(fitting, mesh);
+                mesh = new Builder().Build(fitting, revisedSuv);
+                parts.Add((fitting, revisedSuv), mesh);
             }
             var child = new GameObject("Traffic." + fitting) { layer = body.gameObject.layer };
             child.transform.SetParent(body, false);
@@ -73,7 +73,7 @@ namespace SpaceDragon.TownDrive.Runtime
             private readonly List<Vector2> uvs = new List<Vector2>();
             private readonly List<int> indices = new List<int>();
 
-            public Mesh Build(Fit type)
+            public Mesh Build(Fit type, bool revisedSuv)
             {
                 if (type == Fit.SedanLip)
                 {
@@ -95,7 +95,10 @@ namespace SpaceDragon.TownDrive.Runtime
                         Box(Metal, 0,top-.028f,z,x*2+.24f,.056f,.075f);
                         for (int side = -1; side <= 1; side += 2)
                         {
-                            Box(Rubber, side*x,top-.102f,z,.094f,.127f,.14f);
+                            // The revised SUV's far roof drops to 1.783 m at a rear foot.
+                            // Extend only the rubber pad down 10 mm. Bar height is unchanged.
+                            float extra = revisedSuv ? .01f : 0;
+                            Box(Rubber, side*x,top-.102f-extra*.5f,z,.094f,.127f+extra,.14f);
                             Box(Rubber, side*(x+.105f),top-.027f,z,.055f,.067f,.09f);
                         }
                     }

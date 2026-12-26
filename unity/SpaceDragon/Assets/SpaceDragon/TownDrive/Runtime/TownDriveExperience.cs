@@ -179,6 +179,7 @@ namespace SpaceDragon.TownDrive.Runtime
                 dashboard=TownDriveDashboard.Create(playerRoot);
                 cockpit=new TownDriveCockpit(playerRoot,steeringWheel,dashboard?.Root);
                 rearView=playerRoot.GetComponent<TownDriveRearView>();
+                BindParkedModels();
                 BindFrontGlazing();BindSignalMaterials();driveCamera.nearClipPlane=.06f;driveCamera.farClipPlane=620;
                 BuildStorefront();
                 surfaces = new TownDriveSurfaces(transform);
