@@ -19,10 +19,10 @@ namespace SpaceDragon.Look.Editor
         // The generators have already saved the scene without any probe data.
         // Save again only after the APV-only baker has written fresh SH and bricks.
         public static void Generate(Scene scene, Camera camera, GameObject world, IReadOnlyList<Bounds> areas,
-            Action<Transform, Material> houseShell = null)
+            Func<GameObject, IDisposable> dressHouse = null)
         {
             var pipeline = (UniversalRenderPipelineAsset)GraphicsSettings.currentRenderPipeline;
-            bool house = houseShell != null;
+            bool house = dressHouse != null;
             var timer = System.Diagnostics.Stopwatch.StartNew();
             GameObject root = null;
             var sun = RenderSettings.sun;
@@ -67,12 +67,13 @@ namespace SpaceDragon.Look.Editor
                 }
 
                 int contributors;
-                var temporary = new GameObject("Temporary baking geometry");
-                temporary.transform.SetParent(world.transform, false);
+                // The original room contains benchmark proxies and player collision.
+                // Only the dressed copy receives ContributeGI during a house bake.
+                var geometry = house ? Object.Instantiate(world) : world;
                 try
                 {
-                    if (house) houseShell(temporary.transform, world.transform.Find("home.back-wall").GetComponent<MeshRenderer>().sharedMaterial);
-                    contributors = MarkContributors(world, house, changes);
+                    using var dressing = dressHouse?.Invoke(geometry);
+                    contributors = MarkContributors(geometry, house, changes);
                     if (contributors == 0) throw new InvalidDataException("No eligible GI contributors.");
                     Debug.Log($"SPACE_DRAGON_APV starting {scene.name} volumes={areas.Count} contributors={contributors}");
                     var started = DateTime.UtcNow;
@@ -87,7 +88,18 @@ namespace SpaceDragon.Look.Editor
                             throw new InvalidDataException("Missing, empty or stale APV output: " + file.Name);
                     }
                 }
-                finally { Object.DestroyImmediate(temporary); }
+                finally { if (house) Object.DestroyImmediate(geometry); }
+                if (house)
+                {
+                    // Core 17.6 records all scene lights in the Lighting Data Asset.
+                    // Drop temporary bulb references after the indirect bake.
+                    var lighting = Lightmapping.GetLightingDataAssetForScene(scene);
+                    if (lighting != null && lighting != originalData)
+                    {
+                        lighting.SetLights(scene.GetRootGameObjects().SelectMany(go => go.GetComponentsInChildren<Light>()).ToArray());
+                        EditorUtility.SetDirty(lighting);
+                    }
+                }
                 EditorSceneManager.MarkSceneDirty(scene);
                 if (!EditorSceneManager.SaveScene(scene)) throw new IOException("Cannot save the baked scene.");
                 Debug.Log($"SPACE_DRAGON_APV baked {scene.name} seconds={timer.Elapsed.TotalSeconds:F1} " +
@@ -173,10 +185,9 @@ namespace SpaceDragon.Look.Editor
                     if (!group.name.StartsWith("TownDrive.Asset.", StringComparison.Ordinal) ||
                         renderer.bounds.size.sqrMagnitude < 9) continue;
                 }
-                else if (renderer.name == "home.side-wall") continue; // Replaced by the open kitchen partition.
                 var go = renderer.gameObject;
                 var flags = GameObjectUtility.GetStaticEditorFlags(go);
-                changes.Add((renderer, flags, renderer.receiveGI));
+                if (!house) changes.Add((renderer, flags, renderer.receiveGI));
                 GameObjectUtility.SetStaticEditorFlags(go, flags | StaticEditorFlags.ContributeGI);
                 renderer.receiveGI = ReceiveGI.LightProbes;
                 count++;

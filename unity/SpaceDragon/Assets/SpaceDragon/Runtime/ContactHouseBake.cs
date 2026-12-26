@@ -1,34 +1,80 @@
 #if UNITY_EDITOR
+using System;
+using System.Collections.Generic;
 using UnityEngine;
+using Object = UnityEngine.Object;
 
 namespace SpaceDragon.FirstContact
 {
-    // The player assembles this wing at Start. Supply the same shell to the
-    // editor's light baker without installing the player, story or colliders.
-    public static class ContactHouseBake
+    // Run the player's own dressing on the baker's clone. The existing owner
+    // supplies any selected Night Shift models. No player Start or save access.
+    public sealed class ContactHouseBake : IDisposable
     {
-        public static void AddShell(Transform temporary, Material plaster)
+        ContactHome detail;
+        readonly GameObject eye;
+        readonly List<GameObject> lamps = new();
+
+        ContactHouseBake() => eye = new GameObject("Temporary house view");
+
+        public static ContactHouseBake Dress(Transform owner, GameObject clone)
         {
-            void Box(Vector3 center, Vector3 size)
+            if (Application.isPlaying || owner.Find("Home.Detail") != null ||
+                clone.name == "FirstContact.Environment" || owner.gameObject.scene != clone.scene)
+                throw new InvalidOperationException("Expected an isolated copy of the generated room.");
+            var bake = new ContactHouseBake();
+            try
             {
-                var box = GameObject.CreatePrimitive(PrimitiveType.Cube);
-                box.transform.SetParent(temporary, false);
-                box.transform.position = center;
-                box.transform.localScale = size;
-                Object.DestroyImmediate(box.GetComponent<Collider>());
-                box.GetComponent<MeshRenderer>().sharedMaterial = plaster;
+                foreach (var root in clone.scene.GetRootGameObjects())
+                {
+                    if (root.name != "home.light" && root.name != "arrival.light") continue;
+                    var lamp = Object.Instantiate(root, clone.transform, true);
+                    lamp.name = root.name;
+                    bake.lamps.Add(lamp);
+                }
+                if (bake.lamps.Count != 2) throw new InvalidOperationException("Missing house or arrival light.");
+
+                // Stand in the lounge so the camera cutaway hides no walls. Skip
+                // the player's camera-only sky material and never render this view.
+                var camera = bake.eye.AddComponent<Camera>();
+                camera.enabled = false;
+                camera.clearFlags = CameraClearFlags.Skybox;
+                camera.transform.position = new Vector3(-4, 1.4f, 0);
+                bake.detail = ContactHome.Install(owner, camera, clone.transform, bake.lamps.ToArray())
+                    ?? throw new InvalidOperationException("The generated room could not be dressed for APV.");
+                bake.detail.transform.SetParent(clone.transform, true);
+                // IndirectOnly keeps direct light dynamic, including the impact flash.
+                foreach (var light in clone.GetComponentsInChildren<Light>())
+                    light.lightmapBakeType = LightmapBakeType.Mixed;
+                return bake;
             }
-            foreach (var p in ContactHousePlan.Parts)
+            catch
             {
-                if (p.Surface == ContactHousePlan.Kind.Prop) continue;
-                var min = new Vector3(p.X0, p.Y0, p.Z0);
-                var max = new Vector3(p.X1, p.Y1, p.Z1);
-                Box((min + max) * .5f, max - min);
+                // Install can throw between creating Home.Detail and returning it.
+                bake.detail ??= owner.Find("Home.Detail")?.GetComponent<ContactHome>();
+                bake.Dispose();
+                throw;
             }
-            // The generated lounge has low proxy walls until ContactHome.Build.
-            Box(new Vector3(-4, 2.642f, 0), new Vector3(7.1f, .11f, 6.13f));
-            foreach (float z in new[] { -3f, 3f })
-                Box(new Vector3(-4, 1.62f, z), new Vector3(7, 1.94f, .2f));
+        }
+
+        public void Dispose()
+        {
+            if (detail != null) detail.ReleaseBakeData();
+            foreach (var lamp in lamps) if (lamp != null) Object.DestroyImmediate(lamp);
+            if (eye != null) Object.DestroyImmediate(eye);
+        }
+    }
+
+    internal sealed partial class ContactHome
+    {
+        internal void ReleaseBakeData()
+        {
+            // No play-mode end-of-frame cleanup in batch mode. Detach the
+            // transient materials and meshes from the normal OnDestroy path.
+            var transient = owned.ToArray();
+            owned.Clear();
+            RestoreSurfaces();
+            DestroyImmediate(gameObject);
+            foreach (var item in transient) if (item != null) DestroyImmediate(item);
         }
     }
 }
