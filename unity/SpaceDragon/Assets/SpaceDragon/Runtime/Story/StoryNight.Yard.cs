@@ -8,7 +8,6 @@ namespace SpaceDragon.FirstContact
     /// <summary>The back yard: a fallen fence, a glow, and what it gives each of them.</summary>
     internal sealed partial class StoryNight
     {
-        private static readonly Color Ice = new Color(.36f, .78f, 1), Gold = new Color(1, .62f, .20f), Ember = new Color(1, .16f, .06f), Violet = new Color(.70f, .42f, 1), Rose = new Color(1, .42f, .70f);
         private Transform fence, pod, heart, ringA, ringB; private readonly Transform[] petals = new Transform[6];
         private Material heartPaint, petalPaint, bowlPaint;
         private float podGlow = .5f, podOpen, fenceTilt = 32, podHum;
@@ -112,11 +111,6 @@ namespace SpaceDragon.FirstContact
             HideLimbs();
         }
 
-        private void Stand(StoryRig who, Vector3 where, Vector3 toward)
-        {
-            var way = toward - where;
-            Put(who, where.x, where.z, Mathf.Atan2(way.x, way.z) * Mathf.Rad2Deg);
-        }
 
         /// <summary>Leaves the living room for good. From here on it is only light in a doorway.</summary>
         private void GoOutside()
@@ -130,38 +124,7 @@ namespace SpaceDragon.FirstContact
         // ---- everybody outside, holding hands ---------------------------------------------
 
         private static readonly Vector3[] WayOut = { new Vector3(-3.3f, 0, -.62f), new Vector3(-2.2f, 0, -.32f), new Vector3(-1.3f, 0, -.05f), new Vector3(-.4f, 0, 0), new Vector3(1.0f, 0, .05f), new Vector3(2.1f, 0, .45f), new Vector3(2.95f, 0, 1.15f), new Vector3(3.55f, 0, 1.75f) };
-        private static float Length(Vector3[] path) { float sum = 0; for (int i = 1; i < path.Length; i++) sum += (path[i] - path[i - 1]).magnitude; return sum; }
-        private static Vector3 Along(Vector3[] path, float far, out Vector3 way)
-        {
-            far = Mathf.Max(far, -3);
-            if (far < 0) { way = (path[1] - path[0]).normalized; return path[0] + way * far; }
-            for (int i = 1; i < path.Length; i++)
-            {
-                float d = (path[i] - path[i - 1]).magnitude;
-                if (far <= d || i == path.Length - 1)
-                {
-                    // Round the corners by leaning toward the next stretch.
-                    float t = Mathf.Min(far / d, 1); var a = (path[i] - path[i - 1]).normalized;
-                    var before = i > 1 ? (path[i - 1] - path[i - 2]).normalized : a; var next = i < path.Length - 1 ? (path[i + 1] - path[i]).normalized : a;
-                    way = Vector3.Slerp((before + a).normalized, (a + next).normalized, Ease(t)).normalized;
-                    return Vector3.Lerp(path[i - 1], path[i], t);
-                }
-                far -= d;
-            }
-            way = Vector3.forward; return path[path.Length - 1];
-        }
 
-        /// <summary>Walks toward a moving place, with feet that match.</summary>
-        private void Follow(StoryRig who, Vector3 place, Vector3 along, float pace, float most = 2.6f)
-        {
-            var need = place - who.root.position; need.y = 0;
-            var go = along * pace + need * 3.2f;
-            if (pace < .05f && need.magnitude < .07f) go = Vector3.zero;
-            who.Move(Vector3.ClampMagnitude(go, most), step, false);
-            var face = go.magnitude > .25f ? Vector3.Slerp(along, go.normalized, .35f) : along;
-            face.y = 0;
-            if (face.sqrMagnitude > .001f) who.root.rotation = Quaternion.RotateTowards(who.root.rotation, Quaternion.LookRotation(face), 240 * step);
-        }
 
         private void Walkers(float far, float pace, float spread = 1)
         {
@@ -335,10 +298,10 @@ namespace SpaceDragon.FirstContact
                 var hand = paul.Bone(left ? "L Hand" : "R Hand").position; var from = pod.position + new Vector3(left ? -.15f : .1f, .55f, 0);
                 for (int k = 0; k < 3; k++)
                 {
-                    var path = new Vector3[18]; float turn = t * 3 + k * 2.1f + (left ? 0 : 1);
+                    var path = new Vector3[46]; float turn = t * 3 + k * 2.1f + (left ? 0 : 1);
                     for (int i = 0; i < path.Length; i++)
                     {
-                        float u = i / 17f; var p = Vector3.Lerp(from, hand, u);
+                        float u = i / 45f; var p = Vector3.Lerp(from, hand, u);
                         float wide = (.10f + .05f * k) * Mathf.Sin(u * Mathf.PI);
                         path[i] = p + new Vector3(Mathf.Cos(turn + u * 7), .6f + Mathf.Sin(turn * 1.1f + u * 6), Mathf.Sin(turn + u * 7)) * wide;
                     }

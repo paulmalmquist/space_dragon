@@ -16,27 +16,6 @@ namespace SpaceDragon.FirstContact
 
         // ---- a small film reel -----------------------------------------------------
 
-        private sealed class Reel
-        {
-            private readonly byte[] data; private readonly int[] at, size; public readonly int fps; private int shown = -1;
-            public int Count => at.Length;
-            public Reel(string name)
-            {
-                data = StoryFiles.Bytes(name);
-                int n = BitConverter.ToInt32(data, 4); fps = BitConverter.ToInt32(data, 8);
-                at = new int[n]; size = new int[n]; int p = 12;
-                for (int i = 0; i < n; i++) { size[i] = BitConverter.ToInt32(data, p); at[i] = p + 4; p += 4 + size[i]; }
-            }
-            public void Show(int frame, Texture2D on)
-            {
-                frame = Mathf.Clamp(frame, 0, at.Length - 1);
-                if (frame == shown) return;
-                shown = frame;
-                var bytes = new byte[size[frame]]; Buffer.BlockCopy(data, at[frame], bytes, 0, bytes.Length);
-                ImageConversion.LoadImage(on, bytes, false);
-            }
-            public void Again() => shown = -1;
-        }
 
         private Reel stream, signal;
         private Texture2D screenPicture, mapPicture;
@@ -72,27 +51,7 @@ namespace SpaceDragon.FirstContact
             var box = rugFloor.AddComponent<BoxCollider>(); box.center = new Vector3(-4, .097f - .1f, -.4f); box.size = new Vector3(7, .2f, 5.6f);
         }
 
-        private Transform Thing(string name, Mesh mesh, params Material[] looks)
-        {
-            var thing = new GameObject(name); thing.transform.SetParent(stage, false);
-            thing.AddComponent<MeshFilter>().sharedMesh = mesh; thing.AddComponent<MeshRenderer>().sharedMaterials = looks;
-            return thing.transform;
-        }
 
-        /// <summary>A flat picture facing back along its own forward.</summary>
-        private MeshRenderer Pane(string name, Vector3 at, Vector2 size, Quaternion turn, Material look)
-        {
-            var mesh = paint.Keep(new Mesh { name = name });
-            float x = size.x / 2, y = size.y / 2;
-            mesh.vertices = new[] { new Vector3(-x, -y, 0), new Vector3(x, -y, 0), new Vector3(x, y, 0), new Vector3(-x, y, 0) };
-            mesh.uv = new[] { new Vector2(0, 0), new Vector2(1, 0), new Vector2(1, 1), new Vector2(0, 1) };
-            mesh.normals = new[] { Vector3.back, Vector3.back, Vector3.back, Vector3.back };
-            mesh.triangles = new[] { 0, 2, 1, 0, 3, 2 };
-            var thing = Thing(name, mesh, look);
-            thing.SetPositionAndRotation(at, turn);
-            var renderer = thing.GetComponent<MeshRenderer>(); renderer.shadowCastingMode = ShadowCastingMode.Off;
-            return renderer;
-        }
 
         /// <summary>A wooden block with soft edges and one picture on every side.</summary>
         private static Mesh Block(float size, float edge)
@@ -138,6 +97,7 @@ namespace SpaceDragon.FirstContact
             look.ShadowReach(22);
             look.grade.postExposure.value = .5f; look.grade.contrast.value = 6; look.grade.saturation.value = 4;
             look.bloom.intensity.value = .32f; look.edge.intensity.value = .24f;
+            room["walls+hall"].enabled = true;
             Lamps(1);
         }
         private void Lamps(float level)
@@ -164,7 +124,7 @@ namespace SpaceDragon.FirstContact
         // ---- the title ----------------------------------------------------------------
 
         /// <summary>The yard at night, the lit house, the name of the game, and one button.</summary>
-        private IEnumerator TitleOnly(int from)
+        protected override IEnumerator TitleOnly(int from)
         {
             Mark(-1);
             SetRoom();
@@ -242,7 +202,6 @@ namespace SpaceDragon.FirstContact
 
         // ---- ten, nine, eight ------------------------------------------------------------
 
-        private void Smile(float much, params StoryRig[] who) { foreach (var one in who) one.Feel("smile", much); }
         private float count0; private int number;
 
         private IEnumerator Countdown()

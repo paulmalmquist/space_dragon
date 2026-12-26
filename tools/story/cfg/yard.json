@@ -9,7 +9,7 @@
   "moon"
  ],
  "black": 0.0002,
- "range": 3,
+ "range": 1.25,
  "skip": [],
  "thin": {
   "garden_gnome": 0.25,
@@ -222,6 +222,5 @@
   0.013,
   0.02,
   0.036
- ],
- "drop_shards": 1
+ ]
 }

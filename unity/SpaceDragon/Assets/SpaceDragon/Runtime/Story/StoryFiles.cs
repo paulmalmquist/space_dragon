@@ -20,6 +20,7 @@ namespace SpaceDragon.FirstContact
 #endif
         public static bool Present => File.Exists(Path.Combine(Folder, "motion.sda"));
         private static readonly Dictionary<string, Texture2D> pictures = new Dictionary<string, Texture2D>();
+        private static readonly List<string> opened = new List<string>();        // in the order they were asked for
 
         public static byte[] Bytes(string name) => File.ReadAllBytes(Path.Combine(Folder, name));
         public static bool Has(string name) => File.Exists(Path.Combine(Folder, name));
@@ -32,14 +33,16 @@ namespace SpaceDragon.FirstContact
             picture.anisoLevel = 8;
             if (!keep && picture.width % 4 == 0 && picture.height % 4 == 0) picture.Compress(!data);
             picture.Apply(false, !keep);
-            pictures[name] = picture;
+            pictures[name] = picture; opened.Add(name);
             return picture;
         }
 
-        public static void Forget()
+        public static int Count => opened.Count;
+        public static void Forget(int since = 0)
         {
-            foreach (var picture in pictures.Values) if (picture != null) UnityEngine.Object.Destroy(picture);
-            pictures.Clear();
+            for (int i = since; i < opened.Count; i++)
+                if (pictures.TryGetValue(opened[i], out var picture)) { if (picture != null) UnityEngine.Object.Destroy(picture); pictures.Remove(opened[i]); }
+            opened.RemoveRange(since, opened.Count - since);
         }
 
         /// <summary>Reads the little files made by tools/story, front to back.</summary>

@@ -42,7 +42,9 @@ Nothing has to be read and nothing can be lost. Every wait finishes by itself. I
 
 | File | What it holds |
 | --- | --- |
-| `StoryNight.*.cs` | The scenes, one file per part of the night, plus the clock, controls, camera and prompts |
+| `StoryStage.*.cs` | What every chapter is made of: the clock, controls, talking, walking, camera, prompts and fades. A chapter is a class that adds its places and scenes |
+| `StoryCompany` | What chapters share and hand on: the five people, their suits, light and sound |
+| `StoryNight.*.cs` | Chapter one: its scenes, one file per part of the night |
 | `StoryRig`, `StoryCast` | The five people: recorded motion, and looking, reaching, holding hands and talking on top |
 | `StorySuit` | Suits that grow from where the light first touches |
 | `StorySet`, `StoryProps`, `StoryLook` | Places with light worked out beforehand, loose things, and live light, lens and color |
@@ -50,7 +52,7 @@ Nothing has to be read and nothing can be lost. Every wait finishes by itself. I
 | `StoryVoice` | Voices with mouth shapes, music and sound |
 | `StoryPaint`, `StoryFiles` | Materials copied from ones the scene already ships, so the engine keeps the shader versions they need. The file readers |
 
-`Advance` moves everything by one step of time. It doesn't use Unity's own animation or coroutines, so the chapter can be run faster than real time, stopped anywhere and photographed.
+`Advance` moves everything by one step of time, and `Move` does the fades and then that. It doesn't use Unity's own animation or coroutines, so the chapter can be run faster than real time, stopped anywhere and photographed.
 
 **Don't add serialized fields to MonoBehaviours that already ship** when testing a new DLL in an old player: a release player can't read a changed layout.
 
@@ -61,6 +63,8 @@ These switches go on the player's command line.
 | Switch | What it does |
 | --- | --- |
 | `-storyAuto 1` | Plays itself |
+| `-storyPeek folder` | Saves what is on screen every three seconds while the game runs normally. **Do this before giving a version to anyone.** The two switches below step the clock themselves, and once hid a black screen |
+| `-storyChapter 1` | Starts at that chapter |
 | `-storyBeat 5` | Starts at scene 5 from the table |
 | `-storySnap "2.5,8,30" -storyOut folder` | Runs to those seconds as fast as it can and saves a picture at each |
 | `-storyFilm 12 -storyFrom 0 -storyUntil 60 -storyOut folder` | Saves every frame at 12 a second |

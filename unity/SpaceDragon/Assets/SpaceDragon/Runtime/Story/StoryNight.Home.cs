@@ -49,7 +49,6 @@ namespace SpaceDragon.FirstContact
             Reflect(new Vector3(-3.2f, 1.4f, -.2f), 14, 1);
         }
 
-        private static Vector3 OnScreen(float u, float v) => new Vector3(-4 + (u - .5f) * 1.2f, 1.44f + (v - .5f) * .69f, 1.262f);
 
         private IEnumerator Home()
         {
@@ -170,6 +169,7 @@ namespace SpaceDragon.FirstContact
             // Up, over the roof, over the whole sleeping town.
             town.Show(true); yard["far"].enabled = false; water.gameObject.SetActive(true); light.Add(Water); light.Add(TownLights); marksUp = 0;
             look.Air(300, 3200, new Color(.024f, .036f, .064f), 5000);
+            room["walls+hall"].enabled = false;                 // it stands outside the roof
             look.key.cullingMask = ~(1 << Indoors);
             Drift(Slide(new View(new Vector3(7.5f, 3.4f, 5.5f), new Vector3(-1, 2.2f, -.2f), 48), new View(new Vector3(23, 15, 26), new Vector3(-6, 3, -10), 50), 15), 4.5f, .3f);
             foreach (var one in cast.all) one.root.gameObject.SetActive(false);
@@ -195,7 +195,7 @@ namespace SpaceDragon.FirstContact
         }
 
         /// <summary>Puts everything back the way it was before the rocket.</summary>
-        private void StrikeAll()
+        protected override void Strike()
         {
             TuckIn(false); look.Out("moonroom"); look.Out("pod"); look.Out("fill");
             light.Clear(); after.Clear(); marksUp = 0; pink = 0; puddle.enabled = false; Slick(0); fx.sparks.Clear(); falls.Clear(); clasps.Clear(); free.Clear(); tempo = 1;

@@ -81,6 +81,12 @@ namespace SpaceDragon.FirstContact
 
         public Material Shade(string name) => Own(new Material(shade) { name = name });
         public T Keep<T>(T thing) where T : Object => Own(thing);
-        public void Release() { foreach (var thing in owned) if (thing != null) Object.Destroy(thing); owned.Clear(); }
+        public int Count => owned.Count;
+        /// <summary>Lets go of everything made since then. A chapter does this on its way out.</summary>
+        public void Release(int since = 0)
+        {
+            for (int i = since; i < owned.Count; i++) if (owned[i] != null) Object.Destroy(owned[i]);
+            owned.RemoveRange(since, owned.Count - since);
+        }
     }
 }

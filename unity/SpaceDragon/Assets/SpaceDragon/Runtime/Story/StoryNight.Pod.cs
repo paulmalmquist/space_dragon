@@ -25,31 +25,6 @@ namespace SpaceDragon.FirstContact
             cardA = Card("ui_card_sign.jpg"); cardB = Card("ui_card_paul.jpg");
         }
 
-        private Transform Card(string picture)
-        {
-            // A rounded picture in the air, a little larger than a real one.
-            const float w = .25f, h = .3125f, r = .030f; const int n = 6;
-            var v = new List<Vector3> { Vector3.zero }; var u = new List<Vector2> { new Vector2(.5f, .5f) }; var f = new List<int>();
-            foreach (var (cx, cy, a0) in new[] { (w / 2 - r, h / 2 - r, 0f), (-w / 2 + r, h / 2 - r, 90f), (-w / 2 + r, -h / 2 + r, 180f), (w / 2 - r, -h / 2 + r, 270f) })
-                for (int i = 0; i <= n; i++) { float a = (a0 + 90f * i / n) * Mathf.Deg2Rad; var p = new Vector3(cx + r * Mathf.Cos(a), cy + r * Mathf.Sin(a), 0); v.Add(p); u.Add(new Vector2(.5f + p.x / w, .5f + p.y / h)); }
-            int k = v.Count - 1;
-            for (int i = 0; i < k; i++) { f.AddRange(new[] { 0, 1 + (i + 1) % k, 1 + i }); f.AddRange(new[] { 0, 1 + i, 1 + (i + 1) % k }); }
-            var mesh = paint.Keep(new Mesh { name = picture }); mesh.SetVertices(v); mesh.SetUVs(0, u); mesh.SetTriangles(f, 0); mesh.RecalculateBounds();
-            var normals = new Vector3[v.Count]; for (int i = 0; i < normals.Length; i++) normals[i] = Vector3.back; mesh.normals = normals;
-            var card = Thing("Story." + picture, mesh, paint.Lit(picture, Color.black, Color.white * .95f, .2f, 0, null, StoryFiles.Picture(picture)));
-            card.GetComponent<MeshRenderer>().shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
-            card.gameObject.SetActive(false);
-            return card;
-        }
-        private void ShowCard(Transform card, float much, Vector3 at)
-        {
-            card.gameObject.SetActive(much > .01f);
-            if (much <= .01f) return;
-            float pop = 1 + .18f * Mathf.Sin(Mathf.Clamp01(much) * Mathf.PI) * (much < 1 ? 1 : 0);
-            card.localScale = Vector3.one * (Ease(much) * pop);
-            card.SetPositionAndRotation(at + Vector3.up * .012f * Mathf.Sin((float)clock * 1.7f + at.x), Quaternion.LookRotation(at - lens.transform.position) * Quaternion.Euler(0, 6 * Mathf.Sin((float)clock * 1.1f), 0));
-            fx.Glow(card.position + (card.position - lens.transform.position).normalized * .03f, .24f * much, Ice * .22f);
-        }
 
         private void Hologram()
         {
@@ -191,22 +166,6 @@ namespace SpaceDragon.FirstContact
             yield return Scan();
         }
 
-        private readonly Dictionary<StoryRig, Action> pointing = new Dictionary<StoryRig, Action>();
-        private void Point(StoryRig who, Func<Vector3> at, bool left = false)
-        {
-            StopPointing(who);
-            Action hold = () =>
-            {
-                var arm = left ? who.left : who.right; var shoulder = who.Bone(left ? "L UpperArm" : "R UpperArm").position; var way = (at() - shoulder).normalized;
-                arm.To(shoulder + way * who.height * .285f); arm.hand = who.HandTurn(left, way, Vector3.down); arm.gripGoal = 0; arm.speed = 4;
-            };
-            pointing[who] = hold; after.Add(hold);
-        }
-        private void StopPointing(StoryRig who)
-        {
-            if (!pointing.TryGetValue(who, out var old)) return;
-            after.Remove(old); pointing.Remove(who); who.left.Rest(); who.right.Rest();
-        }
 
         private void Curl(float much)
         {
@@ -214,10 +173,10 @@ namespace SpaceDragon.FirstContact
             var from = heart.position; var to = lyla.Bone("R Hand").position + (lyla.Bone("R Hand").position - lyla.Bone("R Forearm").position).normalized * .06f; float t = (float)clock;
             for (int k = 0; k < 3; k++)
             {
-                var path = new Vector3[22];
+                var path = new Vector3[46];
                 for (int i = 0; i < path.Length; i++)
                 {
-                    float u = i / 21f * much; var p = Vector3.Lerp(from, to, u) + Vector3.up * (.34f * Mathf.Sin(u * Mathf.PI));
+                    float u = i / 45f * much; var p = Vector3.Lerp(from, to, u) + Vector3.up * (.34f * Mathf.Sin(u * Mathf.PI));
                     float w = (.03f + .05f * k) * Mathf.Sin(u * Mathf.PI), a = t * 3.2f + u * 9 + k * 2.1f;
                     path[i] = p + new Vector3(Mathf.Cos(a), Mathf.Sin(a * 1.1f), Mathf.Sin(a)) * w;
                 }

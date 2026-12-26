@@ -27,6 +27,7 @@ namespace UnityEngine.Rendering.Universal
         public float shadowDistance { get; set; }
         public float renderScale { get; set; }
         public int maxAdditionalLightsCount { get; set; }
+        public int mainLightShadowmapResolution { get; set; }
         public override RenderPipeline CreatePipeline() => null;
     }
     public class UniversalAdditionalCameraData : MonoBehaviour { public bool renderPostProcessing; public AntialiasingMode antialiasing; public AntialiasingQuality antialiasingQuality; }

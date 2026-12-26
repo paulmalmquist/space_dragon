@@ -8,33 +8,20 @@ using UnityEngine;
 namespace SpaceDragon.FirstContact
 {
     /// <summary>The few flat things on screen: the title, one button at a time, bars, a fade. And a camera for filming.</summary>
-    internal sealed partial class StoryNight
+    internal abstract partial class StoryStage
     {
-        private readonly Dictionary<string, Texture2D> flat = new Dictionary<string, Texture2D>();
-        private float cover = 1, coverGoal = 1, coverSpeed = 1, bars, barsGoal, titleShow, titleGoal, spin;
-        private string banner; private float bannerShow, bannerGoal, bannerY = .5f, bannerSize = .30f;
-        private Color coverColor = Color.black;
-        private GUIStyle captionStyle;
+        protected Dictionary<string, Texture2D> flat;
+        protected float cover = 1, coverGoal = 1, coverSpeed = 1, bars, barsGoal, titleShow, titleGoal, spin;
+        protected string banner; private float bannerShow, bannerGoal, bannerY = .5f, bannerSize = .30f;
+        protected Color coverColor = Color.black;
+        protected GUIStyle captionStyle;
 
-        private void LoadPictures()
-        {
-            foreach (string name in new[] { "title", "chapter", "next", "space", "arrows", "forward", "a", "stick", "dot", "plate", "mark" })
-                flat[name] = StoryFiles.Picture("ui_" + name + ".png", false, true);
-            foreach (var one in flat.Values) { one.wrapMode = TextureWrapMode.Clamp; one.filterMode = FilterMode.Trilinear; }
-            if (StoryFiles.Has("lines.txt"))
-                foreach (string line in File.ReadAllLines(Path.Combine(StoryFiles.Folder, "lines.txt")))
-                {
-                    int tab = line.IndexOf('\t');
-                    if (tab > 0) captions[line.Substring(0, tab)] = line.Substring(tab + 1);
-                }
-        }
+        protected void Fade(float to, float seconds, Color? color = null) { coverGoal = to; coverSpeed = Mathf.Abs(to - cover) / Mathf.Max(.01f, seconds); if (color.HasValue) coverColor = color.Value; }
+        protected IEnumerator Fading(float to, float seconds) { Fade(to, seconds); yield return Wait(seconds); }
+        protected void Bars(bool on) => barsGoal = on ? 1 : 0;
+        protected void Banner(string name, float size = .3f, float y = .5f) { if (name != null) { banner = name; bannerSize = size; bannerY = y; } bannerGoal = name == null ? 0 : 1; }
 
-        private void Fade(float to, float seconds, Color? color = null) { coverGoal = to; coverSpeed = Mathf.Abs(to - cover) / Mathf.Max(.01f, seconds); if (color.HasValue) coverColor = color.Value; }
-        private IEnumerator Fading(float to, float seconds) { Fade(to, seconds); yield return Wait(seconds); }
-        private void Bars(bool on) => barsGoal = on ? 1 : 0;
-        private void Banner(string name, float size = .3f, float y = .5f) { if (name != null) { banner = name; bannerSize = size; bannerY = y; } bannerGoal = name == null ? 0 : 1; }
-
-        private void FlatTick(float seconds)
+        protected void FlatTick(float seconds)
         {
             cover = Mathf.MoveTowards(cover, coverGoal, coverSpeed * seconds);
             bars = Mathf.MoveTowards(bars, barsGoal, seconds * 1.6f);
@@ -42,7 +29,7 @@ namespace SpaceDragon.FirstContact
             bannerShow = Mathf.MoveTowards(bannerShow, bannerGoal, seconds * 1.1f);
         }
 
-        private void Paint(string name, float x, float y, float w, float h, float alpha, float turn = 0)
+        protected void Paint(string name, float x, float y, float w, float h, float alpha, float turn = 0)
         {
             if (alpha <= .003f) return;
             var old = GUI.matrix; var tint = GUI.color;
@@ -51,15 +38,15 @@ namespace SpaceDragon.FirstContact
             GUI.DrawTexture(new Rect(x - w / 2, y - h / 2, w, h), flat[name]);
             GUI.color = tint; GUI.matrix = old;
         }
-        private static void Fill(Rect area, Color color)
+        protected static void Fill(Rect area, Color color)
         {
             if (color.a <= .003f) return;
             var tint = GUI.color; GUI.color = color; GUI.DrawTexture(area, Texture2D.whiteTexture); GUI.color = tint;
         }
 
-        private void OnGUI()
+        protected void OnGUI()
         {
-            if (Event.current.type != EventType.Repaint || flat.Count == 0) return;
+            if (Event.current.type != EventType.Repaint || flat == null || handedOn) return;
             float w = Screen.width, h = Screen.height, u = h / 720f;
             GUI.depth = -50;
             float bar = Ease(bars) * h * .085f;
@@ -91,7 +78,7 @@ namespace SpaceDragon.FirstContact
             }
         }
 
-        private void Prompt(Request one, float w, float h, float u)
+        protected void Prompt(Request one, float w, float h, float u)
         {
             if (one == null) return;
             float alpha = one.gone ? 1 - one.leave / .35f : Mathf.Clamp01(one.age * 4);
@@ -115,7 +102,7 @@ namespace SpaceDragon.FirstContact
                 }
         }
 
-        private void Caption(float w, float h, float u, float bar)
+        protected void Caption(float w, float h, float u, float bar)
         {
             string text = null;
             foreach (var one in speaking) if (captions.TryGetValue(one.id, out string line)) text = text == null ? line : text + "  " + line;
@@ -131,13 +118,13 @@ namespace SpaceDragon.FirstContact
 
         // ---- filming, from the command line only ------------------------------------------
 
-        private string film, snap, filmFolder; private bool filming; private int filmed, waiting; private float filmStep = 1 / 30f; private List<float> stops; private bool busy;
+        protected string film, snap, filmFolder; private bool filming; private int filmed, waiting; private float filmStep = 1 / 30f; private List<float> stops; private bool busy;
 
-        private void OpenFilm()
+        protected void OpenFilm()
         {
             filmFolder = StoryShots.Argument("-storyOut");
             Directory.CreateDirectory(filmFolder);
-            notes?.Dispose(); notes = new StreamWriter(Path.Combine(filmFolder, "cues.txt")) { AutoFlush = true };
+            company.notes?.Dispose(); company.notes = new StreamWriter(Path.Combine(filmFolder, "cues.txt")) { AutoFlush = true };
             voice.Log = new StreamWriter(Path.Combine(filmFolder, "sound.txt")) { AutoFlush = true };
             if (film != null) filmStep = 1 / float.Parse(film, CultureInfo.InvariantCulture);
             if (snap != null) { stops = new List<float>(); foreach (string s in snap.Split(',')) if (s.Length > 0) stops.Add(float.Parse(s, CultureInfo.InvariantCulture)); }
@@ -146,18 +133,18 @@ namespace SpaceDragon.FirstContact
             string sharp = StoryShots.Argument("-storyScale"); if (sharp != null) { look.Scale = float.Parse(sharp, CultureInfo.InvariantCulture); look.Plain = true; }
             filming = true;
         }
-        private float filmEnd, filmFrom;
+        protected float filmEnd, filmFrom;
 
-        private void Film()
+        protected void Film()
         {
             if (busy || !filming) return;
             StartCoroutine(snap != null ? Snapping() : Filming());
         }
 
         // Anything that moves faster than a body can, written down with the time it happened.
-        private static readonly string[] Watched = { "Pelvis", "Head", "L Hand", "R Hand", "L Foot", "R Foot" };
-        private readonly Vector3[,] lastAt = new Vector3[5, 6], lastBy = new Vector3[5, 6]; private int seenFor; private Func<View> lastShot;
-        private void Jumps(float seconds)
+        protected static readonly string[] Joints = { "Pelvis", "Head", "L Hand", "R Hand", "L Foot", "R Foot" };
+        protected readonly Vector3[,] lastAt = new Vector3[5, 6], lastBy = new Vector3[5, 6]; private int seenFor; private Func<View> lastShot;
+        protected void Jumps(float seconds)
         {
             bool cut = lastShot != shot && blend >= 1; lastShot = shot; seenFor++;
             if (seconds <= 0) return;
@@ -171,15 +158,15 @@ namespace SpaceDragon.FirstContact
             for (int i = 0; i < 5; i++)
                 for (int k = 0; k < 6; k++)
                 {
-                    var one = cast.all[i]; var at = one.Bone(Watched[k]).position; var by = (at - lastAt[i, k]) / seconds; float jerk = (by - lastBy[i, k]).magnitude * tempo;
-                    if (seenFor > 3 && !cut && one.root.gameObject.activeSelf && jerk > (k == 0 ? 3.2f : k == 1 ? 4.5f : 8.5f) && cover < .98f) Note(FormattableString.Invariant($"jump {one.name} {Watched[k]} {jerk:F1} ({one.Playing} {one.PlayingTime:F2} arms {one.left.weight:F2} {one.right.weight:F2})"));
+                    var one = cast.all[i]; var at = one.Bone(Joints[k]).position; var by = (at - lastAt[i, k]) / seconds; float jerk = (by - lastBy[i, k]).magnitude * tempo;
+                    if (seenFor > 3 && !cut && one.root.gameObject.activeSelf && jerk > (k == 0 ? 3.2f : k == 1 ? 4.5f : 8.5f) && cover < .98f) Note(FormattableString.Invariant($"jump {one.name} {Joints[k]} {jerk:F1} ({one.Playing} {one.PlayingTime:F2} arms {one.left.weight:F2} {one.right.weight:F2})"));
                     lastAt[i, k] = at; lastBy[i, k] = by;
                 }
         }
 
-        private void Move(float seconds, bool draw) { FlatTick(seconds); Advance(seconds, draw); }
+        protected void Move(float seconds, bool draw) { FlatTick(seconds); Advance(seconds, draw); }
 
-        private IEnumerator Snapping()
+        protected IEnumerator Snapping()
         {
             busy = true;
             const float tick = 1 / 30f;
@@ -198,7 +185,7 @@ namespace SpaceDragon.FirstContact
             Application.Quit();
         }
 
-        private IEnumerator Filming()
+        protected IEnumerator Filming()
         {
             busy = true;
             lens.enabled = false;
@@ -214,7 +201,25 @@ namespace SpaceDragon.FirstContact
             Application.Quit();
         }
 
-        private void Save(string name)
+        /// <summary>
+        /// What somebody playing sees, every few seconds, while the game runs exactly as it does for them.
+        /// The other pictures step the clock themselves, so they can't show that the screen is dark.
+        /// </summary>
+        private IEnumerator Peeking(string folder)
+        {
+            filmFolder = folder;
+            Directory.CreateDirectory(folder);
+            float every = Time.realtimeSinceStartup;
+            while (true)
+            {
+                while (Time.realtimeSinceStartup < every) yield return null;
+                every = Time.realtimeSinceStartup + 3;
+                yield return new WaitForEndOfFrame();
+                Save(string.Format(CultureInfo.InvariantCulture, "p_{0:00000}_b{1}_{2:000.0}", filmed++, beat, clock));
+            }
+        }
+
+        protected void Save(string name)
         {
             var picture = ScreenCapture.CaptureScreenshotAsTexture();
             File.WriteAllBytes(Path.Combine(filmFolder, name + ".jpg"), ImageConversion.EncodeToJPG(picture, 90));

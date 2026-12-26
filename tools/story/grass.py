@@ -1,7 +1,7 @@
 # Real blades for the lawn close to where things happen. Each one borrows the color
 # and the painted light of the ground it grows from.
 import sys, struct, math, numpy as np
-O='/home/claude/story/out/'; sys.path.insert(0,'/home/claude/story/tools')
+O='/home/claude/story/out/'; sys.path.insert(0,'/home/claude/story/tools'); from landing import torn
 def load(f):
     b=open(f,'rb').read(); n=struct.unpack('<i',b[4:8])[0]; o=8; G={}
     for _ in range(n):
@@ -14,11 +14,11 @@ def ground(x,z):
     d=np.hypot(x-5.55,z-3.75); dent=np.where(d<1.02,-.15*np.maximum(0,1-(d/1.02)**2),0); rim=.055*np.exp(-((d-1.12)/.17)**2); lump=.012*np.sin(x*1.7+z*.6)+.010*np.sin(z*2.3-x*.9); edge=np.where(np.abs(z)<4,np.clip((x-2.9)/.8,0,1),1); return -.10+dent+rim+lump*edge
 lawn=up&(np.abs(mid[:,1]-ground(mid[:,0],mid[:,2]))<.02); F=F[lawn]; T=T[lawn]; print('lawn triangles',len(F))
 e1=T[:,1]-T[:,0]; e2=T[:,2]-T[:,0]; area=np.abs(e1[:,0]*e2[:,2]-e1[:,2]*e2[:,0])/2; c=T.mean(1); r=np.random.default_rng(3)
-d=np.hypot(c[:,0]-5.55,c[:,2]-3.75); want=np.where((c[:,0]>2.2)&(c[:,0]<10.0)&(np.abs(c[:,2])<5.3),1.0,.0)*np.where(d<1.05,0,1)*np.exp(-np.maximum(0,np.hypot(c[:,0]-4.8,(c[:,2]-1.4)*.8)-2.6)/3.2)
+d=np.hypot(c[:,0]-5.55,c[:,2]-3.75); want=np.where((c[:,0]>2.2)&(c[:,0]<10.0)&(np.abs(c[:,2])<5.3),1.0,.0)*np.where(d<.8,0,1)*np.exp(-np.maximum(0,np.hypot(c[:,0]-4.8,(c[:,2]-1.4)*.8)-2.6)/3.2)
 w=area*want; w/=w.sum(); N=int(sys.argv[1]) if len(sys.argv)>1 else 70000; k=r.choice(len(F),N,p=w); a=r.random((N,2)); a=np.where(a.sum(1,keepdims=True)>1,1-a,a); b=np.stack([1-a.sum(1),a[:,0],a[:,1]],1); base=(T[k]*b[...,None]).sum(1); uv=(U[F[k]]*b[...,None]).sum(1)
 x,z=base[:,0],base[:,2]; off=((x<2.84)&(np.abs(z)<1.55))|((x<2.48)&(z>=1.5)&(z<3.9))|((x<1.55)&(z<=-1.5)&(z>-2.7))
 for sx in (1.4,2.65,3.9): off|=(np.abs(x-sx)<.38)&(np.abs(z+2.7)<.42)
-dd=np.hypot(x-5.55,z-3.75); off|=dd<1.05+.12*np.sin(np.arctan2(z-3.75,x-5.55)*7)+r.normal(0,.05,N); px,pz=(x-3.78)/.78,(z-1.02)/.62; off|=px*px+pz*pz<1
+dd=np.hypot(x-5.55,z-3.75); off|=torn(x,z)+r.normal(0,.12,N)>.34; px,pz=(x-3.78)/.78,(z-1.02)/.62; off|=px*px+pz*pz<1
 way=np.array([(3.78,1.02),(4.05,1.55),(4.45,2.05),(4.72,2.52),(4.86,2.86)])
 for (a0,b0),(a1,b1) in zip(way[:-1],way[1:]):
     dx,dz=a1-a0,b1-b0; t=np.clip(((x-a0)*dx+(z-b0)*dz)/(dx*dx+dz*dz),0,1); off|=np.hypot(x-a0-t*dx,z-b0-t*dz)<.23

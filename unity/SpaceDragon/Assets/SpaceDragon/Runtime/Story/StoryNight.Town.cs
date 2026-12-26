@@ -26,7 +26,7 @@ namespace SpaceDragon.FirstContact
             float t = (float)clock; var by = new Vector2(t * .021f, t * .013f);
             waterPaint.SetTextureOffset("_BaseMap", by); waterPaint.SetTextureOffset("_BumpMap", by);
         }
-        private void Arrange(int from)
+        protected override void Arrange(int from)
         {
             SetRoom(); Outside(from > 1); cover = 0; coverGoal = 0;
             if (from < 3) return;

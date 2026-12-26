@@ -2,8 +2,9 @@
 #   python3 compose.py <plan.json> [gain]
 import sys, json, struct, os, numpy as np, cv2
 plan=json.load(open(sys.argv[1])); name=plan['name']; D=f'/home/claude/story/work/{name}/'; O='/home/claude/story/out/'; K=float(sys.argv[2]) if len(sys.argv)>2 else plan.get('gain',1.0); S=plan.get('range',3.0); which=sys.argv[3] if len(sys.argv)>3 else ''
+rng0=np.random.default_rng(7)
 def enc(x): x=np.clip(x,0,1); return np.where(x<=.0031308,x*12.92,1.055*np.power(x,1/2.4)-.055)
-def save(n,x,q=93): cv2.imwrite(O+n,(np.clip(x,0,1)*255+.5).astype(np.uint8)[::-1,:,::-1],[cv2.IMWRITE_JPEG_QUALITY,q,cv2.IMWRITE_JPEG_SAMPLING_FACTOR,cv2.IMWRITE_JPEG_SAMPLING_FACTOR_422])
+def save(n,x,q=93): cv2.imwrite(O+n,(np.clip(x,0,1)*255+rng0.random(x.shape[:2])[...,None]).astype(np.uint8)[::-1,:,::-1],[cv2.IMWRITE_JPEG_QUALITY,q,cv2.IMWRITE_JPEG_SAMPLING_FACTOR,cv2.IMWRITE_JPEG_SAMPLING_FACTOR_444])
 def fill(x,mask,it=24):
     """Spread colors a little past the edge of every island."""
     k=np.ones((3,3),np.uint8); m=mask.astype(np.uint8)
@@ -40,15 +41,18 @@ for g in plan['groups']:
     v=out[out.sum(-1)>1e-5]; print(n,'median',np.round(np.median(v,0),3),'p95',np.round(np.percentile(v,95,axis=0),3))
     save(f'{name}_{n}{which}_l.jpg',enc(out/S),92)
     if not which: a=cv2.resize(c,(size//2,size//2),interpolation=cv2.INTER_AREA); save(f'{name}_{n}_c.jpg',enc(a),88)
-    z=np.load(D+n+'.geo.npz'); uv=np.load(D+n+'.uv.npz')['uv'].reshape(-1,2); f=z['f']; vi=f.reshape(-1); pos=z['v']; pos=np.stack([-pos[:,0],pos[:,2],-pos[:,1]],-1); nr=z['n']; nr=np.stack([-nr[:,0],nr[:,2],-nr[:,1]],-1)
-    q=np.concatenate([vi[:,None],np.round(nr*63).astype(int),np.round(uv*65535).astype(int)],1); _,first,inv=np.unique(q,axis=0,return_index=True,return_inverse=True); inv=inv.reshape(-1,3)[:,[0,2,1]]
-    if plan.get('drop_shards') and n=='leaves':
-        T=pos[f]; far=(T.mean(1)[:,0]>10.3)&(T.mean(1)[:,1]<3)&(np.linalg.norm(T[:,1]-T[:,0],axis=1)>.30); inv=inv[~far]; keep=~far; print('  dropped',far.sum())
-    else: keep=slice(None)
-    rough=z['rough'][z['m']][keep]; cls=np.where(rough>.6,0,np.where(rough>.33,1,2)); P=pos[vi[first]].astype('<f4'); N=np.clip(np.round(nr[first]*127),-127,127).astype(np.int8); U=np.clip(np.round(uv[first]*65535),0,65535).astype('<u2')
-    b.append(struct.pack('<B',len(n))+n.encode()); b.append(struct.pack('<ii',len(first),3)); b.append(P.tobytes()); b.append(np.concatenate([N,np.zeros((len(N),1),np.int8)],1).tobytes()); b.append(U.tobytes())
-    for k in range(3): t=inv[cls==k].astype('<u4'); b.append(struct.pack('<i',t.size)); b.append(t.tobytes())
-    made+=1; print('  verts',len(first),'tris',len(inv))
+    z=np.load(D+n+'.geo.npz'); uv=np.load(D+n+'.uv.npz')['uv'].reshape(-1,2); f=z['f']; pos=z['v']; pos=np.stack([-pos[:,0],pos[:,2],-pos[:,1]],-1); nr=z['n']; nr=np.stack([-nr[:,0],nr[:,2],-nr[:,1]],-1); shine=z['rough'][z['m']]
+    # Some triangles go in a piece of their own, so the game can put them away: "split": {"walls": {"hall": [x0,y0,z0,x1,y1,z1]}}
+    corner=pos[f]; left=np.ones(len(f),bool); pieces=[]
+    for part,box in plan.get('split',{}).get(n,{}).items():
+        inside=(corner>=np.array(box[:3])).all((1,2))&(corner<=np.array(box[3:])).all((1,2))&left; left&=~inside; pieces.append((n+'+'+part,inside))
+    for part,mask in [(n,left)]+pieces:
+        tri=np.repeat(mask,3); vi=f[mask].reshape(-1); N3,U3=nr[tri],uv[tri]
+        q=np.concatenate([vi[:,None],np.round(N3*63).astype(int),np.round(U3*65535).astype(int)],1); _,first,inv=np.unique(q,axis=0,return_index=True,return_inverse=True); inv=inv.reshape(-1,3)[:,[0,2,1]]
+        rough=shine[mask]; cls=np.where(rough>.6,0,np.where(rough>.33,1,2)); P=pos[vi[first]].astype('<f4'); N=np.clip(np.round(N3[first]*127),-127,127).astype(np.int8); U=np.clip(np.round(U3[first]*65535),0,65535).astype('<u2')
+        b.append(struct.pack('<B',len(part))+part.encode()); b.append(struct.pack('<ii',len(first),3)); b.append(P.tobytes()); b.append(np.concatenate([N,np.zeros((len(N),1),np.int8)],1).tobytes()); b.append(U.tobytes())
+        for k in range(3): t=inv[cls==k].astype('<u4'); b.append(struct.pack('<i',t.size)); b.append(t.tobytes())
+        made+=1; print('  ',part,'verts',len(first),'tris',len(inv))
 b[1]=struct.pack('<i',made); data=b''.join(b)
 if not which: open(O+name+'.sds','wb').write(data)
 print('WROTE',name,len(data))

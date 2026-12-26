@@ -10,7 +10,6 @@ namespace SpaceDragon.FirstContact
     {
         private const float PlayX = 7.55f, PlayZ = -3.15f;
         private static readonly float PlayY = Grass(PlayX, PlayZ);
-        private float tempo = 1;
 
         // ---- things falling out of the sky, far away ------------------------------------------
 
@@ -357,13 +356,6 @@ namespace SpaceDragon.FirstContact
             }
             slick = Sheet("Story.slick", v, f, slickPaint, out slickMesh);
             puddle.enabled = slick.enabled = false;
-        }
-        private MeshRenderer Sheet(string name, List<Vector3> v, List<int> f, Material look_, out Mesh mesh)
-        {
-            mesh = paint.Keep(new Mesh { name = name }); mesh.SetVertices(v); mesh.SetTriangles(f, 0); mesh.RecalculateNormals(); mesh.RecalculateBounds();
-            if (mesh.normals[0].y < 0) { var t = mesh.triangles; for (int i = 0; i < t.Length; i += 3) (t[i + 1], t[i + 2]) = (t[i + 2], t[i + 1]); mesh.triangles = t; mesh.RecalculateNormals(); }
-            var pane = Thing(name, mesh, look_).GetComponent<MeshRenderer>(); pane.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
-            return pane;
         }
         private void Slick(float much)
         {

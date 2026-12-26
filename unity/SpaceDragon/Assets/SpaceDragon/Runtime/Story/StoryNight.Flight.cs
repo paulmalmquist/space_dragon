@@ -8,40 +8,13 @@ namespace SpaceDragon.FirstContact
     /// <summary>Everybody's first time off the ground, all the way around town and home again.</summary>
     internal sealed partial class StoryNight
     {
-        /// <summary>A smooth way through the air, measured in metres.</summary>
-        private sealed class Way
-        {
-            private readonly Vector3[] p; private readonly float[] far; private const int Fine = 24;
-            public float Total => far[far.Length - 1];
-            public Way(params Vector3[] points)
-            {
-                p = points; far = new float[(p.Length - 1) * Fine + 1];
-                var last = p[0];
-                for (int i = 1; i < far.Length; i++) { var now = Raw(i / (float)Fine); far[i] = far[i - 1] + (now - last).magnitude; last = now; }
-            }
-            private Vector3 Raw(float t)
-            {
-                int i = Mathf.Clamp((int)t, 0, p.Length - 2); float u = t - i;
-                Vector3 a = p[Mathf.Max(i - 1, 0)], b = p[i], c = p[i + 1], d = p[Mathf.Min(i + 2, p.Length - 1)];
-                return .5f * (2 * b + (c - a) * u + (2 * a - 5 * b + 4 * c - d) * (u * u) + (3 * b - a - 3 * c + d) * (u * u * u));
-            }
-            public Vector3 At(float s)
-            {
-                s = Mathf.Clamp(s, 0, Total);
-                int low = 0, high = far.Length - 1;
-                while (high - low > 1) { int mid = (low + high) / 2; if (far[mid] <= s) low = mid; else high = mid; }
-                return Raw((low + (s - far[low]) / Mathf.Max(1e-4f, far[high] - far[low])) / Fine);
-            }
-            public Vector3 Toward(float s) => (At(s + 2.5f) - At(s - 2.5f)).normalized;
-            public float Point(int i) => far[Mathf.Min(i * Fine, far.Length - 1)];
-        }
 
         private static readonly Vector3 LiftSpot = new Vector3(5.0f, 0, 1.15f);
         private readonly Way sky1 = new Way(new Vector3(5.0f, 2.5f, 1.15f), new Vector3(4.2f, 11, 9), new Vector3(-12, 17, 42), new Vector3(-46, 14, 74), new Vector3(-54, 8, 96), new Vector3(-24, 3.7f, 104), new Vector3(14, 3.2f, 84), new Vector3(42, 3.2f, 52), new Vector3(64, 3.6f, 18), new Vector3(90, 7.5f, -5),
             new Vector3(118, 17, -31), new Vector3(140, 21, -78), new Vector3(152, 22, -122), new Vector3(170, 22, -180), new Vector3(184, 19, -236), new Vector3(160, 13, -274), new Vector3(112, 11, -281), new Vector3(62, 12, -288), new Vector3(18, 17, -290), new Vector3(-28, 23, -250), new Vector3(-54, 26, -188), new Vector3(-46, 29, -120), new Vector3(-18, 29, -60), new Vector3(2, 21, -20), new Vector3(5.2f, 9, -4), new Vector3(5.0f, 2.2f, 1.6f));
 
         private readonly float[] seat = { -1.98f, -.92f, 0, .86f, 1.72f };                 // Luke, Paul, Lyla, Maria, Luna
-        private Vector3 flockAt, flockWay = Vector3.forward; private float flockBank, flockTilt, flockPitch, thrust, wobble = 1; private bool flying;
+        private Vector3 flockAt; private float flockBank, flockPitch, thrust, wobble = 1;
         private StoryRig[] line;
 
         private Vector3 Seat(int i, out Quaternion frame)
@@ -145,6 +118,7 @@ namespace SpaceDragon.FirstContact
         private void SkyLight()
         {
             look.Air(420, 3800, new Color(.030f, .044f, .075f), 5200);
+            room["walls+hall"].enabled = false;
             look.Key(new Vector3(-.78f, -.50f, .36f), new Color(.60f, .76f, 1), .95f);
             look.key.cullingMask = ~(1 << Indoors);
             look.ShadowReach(14);

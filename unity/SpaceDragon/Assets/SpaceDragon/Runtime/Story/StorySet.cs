@@ -13,11 +13,12 @@ namespace SpaceDragon.FirstContact
         public readonly Transform root;
         private readonly Dictionary<string, Material[]> looks = new Dictionary<string, Material[]>();
         private readonly Dictionary<string, MeshRenderer> parts = new Dictionary<string, MeshRenderer>();
-        private const float Range = 3;
+        private readonly float range;              // the brightest light its pictures can hold
         private static readonly float[] Shine = { .06f, .42f, .74f };
 
-        public StorySet(string name, Transform parent, StoryPaint paint, bool castShadows, float response, string pictures = null)
+        public StorySet(string name, Transform parent, StoryPaint paint, bool castShadows, float response, string pictures = null, float range = 3)
         {
+            this.range = range;
             root = new GameObject("Story.set." + name).transform;
             root.SetParent(parent, false);
             var file = new StoryFiles.Reader(StoryFiles.Bytes(name + ".sds"), "SDT1");
@@ -37,14 +38,15 @@ namespace SpaceDragon.FirstContact
                 for (int i = 0; i < verts; i++) uv[i] = new Vector2(at[i * 2] / 65535f, at[i * 2 + 1] / 65535f);
                 mesh.uv = uv;
                 mesh.subMeshCount = subs;
-                var glow = StoryFiles.Picture($"{pictures ?? name + "_" + part}_l.jpg");
-                var color = StoryFiles.Picture($"{pictures ?? name + "_" + part}_c.jpg");
+                string sheet = pictures ?? name + "_" + part.Split('+')[0];      // "walls+hall" is painted on the same sheet as "walls"
+                var glow = StoryFiles.Picture(sheet + "_l.jpg");
+                var color = StoryFiles.Picture(sheet + "_c.jpg");
                 var materials = new Material[subs];
                 for (int s = 0; s < subs; s++)
                 {
                     var faces = file.Many<int>(file.One<int>());
                     mesh.SetTriangles(faces, s, false);
-                    materials[s] = paint.Lit($"{name}.{part}.{s}", Color.white * response, Color.white * Range, Shine[s], 0, color, glow);
+                    materials[s] = paint.Lit($"{name}.{part}.{s}", Color.white * response, Color.white * range, Shine[s], 0, color, glow);
                 }
                 mesh.RecalculateBounds();
                 mesh.UploadMeshData(true);
@@ -69,7 +71,7 @@ namespace SpaceDragon.FirstContact
         /// <summary>Turns every baked lamp up or down together.</summary>
         public void Glow(Color tint)
         {
-            foreach (var set in looks.Values) foreach (var look in set) look.SetColor("_EmissionColor", tint * Range);
+            foreach (var set in looks.Values) foreach (var look in set) look.SetColor("_EmissionColor", tint * range);
         }
 
         public void Swap(string part, Texture lit) { foreach (var look in looks[part]) look.SetTexture("_EmissionMap", lit); }

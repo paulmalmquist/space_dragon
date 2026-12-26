@@ -16,7 +16,7 @@ namespace SpaceDragon.FirstContact
         private readonly Camera lens;
         private readonly UniversalRenderPipelineAsset pipeline;
         private readonly float oldShadows, oldScale = 1;
-        private readonly int oldLights;
+        private readonly int oldLights, oldShadowMap;
         public readonly Light key;                 // the one light that casts shadows
         private readonly VolumeProfile profile;
         public readonly ColorAdjustments grade;
@@ -35,8 +35,8 @@ namespace SpaceDragon.FirstContact
             pipeline = GraphicsSettings.currentRenderPipeline as UniversalRenderPipelineAsset;
             if (pipeline != null)
             {
-                oldShadows = pipeline.shadowDistance; oldScale = pipeline.renderScale; oldLights = pipeline.maxAdditionalLightsCount;
-                pipeline.maxAdditionalLightsCount = 8;
+                oldShadows = pipeline.shadowDistance; oldScale = pipeline.renderScale; oldLights = pipeline.maxAdditionalLightsCount; oldShadowMap = pipeline.mainLightShadowmapResolution;
+                pipeline.maxAdditionalLightsCount = 8; pipeline.mainLightShadowmapResolution = 2048;
             }
             foreach (var lamp in Object.FindObjectsByType<Light>(FindObjectsInactive.Include, FindObjectsSortMode.None))
                 if (lamp.type == LightType.Directional) key = lamp; else house.Add(lamp);
@@ -117,7 +117,7 @@ namespace SpaceDragon.FirstContact
 
         public void Restore()
         {
-            if (pipeline != null) { pipeline.shadowDistance = oldShadows; pipeline.renderScale = oldScale; pipeline.maxAdditionalLightsCount = oldLights; }
+            if (pipeline != null) { pipeline.shadowDistance = oldShadows; pipeline.renderScale = oldScale; pipeline.maxAdditionalLightsCount = oldLights; pipeline.mainLightShadowmapResolution = oldShadowMap; }
             Object.Destroy(profile);
         }
     }

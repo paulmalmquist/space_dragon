@@ -6,36 +6,24 @@ using UnityEngine;
 namespace SpaceDragon.FirstContact
 {
     /// <summary>Talking, looking, walking, holding hands: what every scene needs.</summary>
-    internal sealed partial class StoryNight
+    internal abstract partial class StoryStage
     {
         // ---- the ground -------------------------------------------------------
 
-        public const float Lawn = -.10f;
-        public static Vector3 Landing => new Vector3(5.55f, -.25f, 3.75f);
+        /// <summary>How high the ground is here. Every chapter knows its own places.</summary>
+        protected abstract float Floor(float x, float z);
 
-        /// <summary>The same lawn the yard was built with, dent and all.</summary>
-        private static float Grass(float x, float z)
-        {
-            float d = Mathf.Sqrt((x - 5.55f) * (x - 5.55f) + (z - 3.75f) * (z - 3.75f));
-            float dent = d < 1.02f ? -.15f * (1 - d / 1.02f * (d / 1.02f)) : 0;
-            float rim = .055f * Mathf.Exp(-((d - 1.12f) / .17f) * ((d - 1.12f) / .17f));
-            float lump = .012f * Mathf.Sin(x * 1.7f + z * .6f) + .010f * Mathf.Sin(z * 2.3f - x * .9f);
-            float edge = Mathf.Abs(z) < 4 ? Mathf.Clamp01((x - 2.9f) / .8f) : 1;
-            return Lawn + dent + rim + lump * edge;
-        }
-
-        private static float Floor(float x, float z)
+        /// <summary>The living room's floor, its rug, and the patio outside.</summary>
+        protected static float HomeFloor(float x, float z)
         {
             if (x < -.52f) return x > -5.8f && x < -2.2f && z > -1.32f && z < .48f ? .097f : .080f;
-            if (x < -.15f) return .075f;
-            if (x < 2.8f && Mathf.Abs(z) < 1.5f || x < 2.44f && z >= 1.5f && z < 3.82f || x < 1.5f && z <= -1.5f && z > -2.6f) return -.02f;
-            return Grass(x, z);
+            return x < -.15f ? .075f : -.02f;
         }
 
-        private readonly HashSet<StoryRig> free = new HashSet<StoryRig>();      // anyone whose height the scene sets itself
-        private readonly Dictionary<StoryRig, float> raised = new Dictionary<StoryRig, float>();
+        protected readonly HashSet<StoryRig> free = new HashSet<StoryRig>();      // anyone whose height the scene sets itself
+        protected readonly Dictionary<StoryRig, float> raised = new Dictionary<StoryRig, float>();
 
-        private void Ground(float seconds)
+        protected void Ground(float seconds)
         {
             foreach (var one in cast.all)
             {
@@ -48,7 +36,7 @@ namespace SpaceDragon.FirstContact
             }
         }
 
-        private void Put(StoryRig who, float x, float z, float turn, string clip = null, float up = 0, float rate = 1)
+        protected void Put(StoryRig who, float x, float z, float turn, string clip = null, float up = 0, float rate = 1)
         {
             free.Remove(who); raised[who] = up;
             who.root.SetPositionAndRotation(new Vector3(x, Floor(x, z) + up, z), Quaternion.Euler(0, turn, 0));
@@ -60,23 +48,15 @@ namespace SpaceDragon.FirstContact
 
         // ---- talking -----------------------------------------------------------
 
-        private sealed class Spoken { public StoryRig who; public string id; public float at, length; }
-        private readonly List<Spoken> speaking = new List<Spoken>();
-        private readonly Dictionary<string, string> captions = new Dictionary<string, string>();
+        protected sealed class Spoken { public StoryRig who; public string id; public float at, length; }
+        protected readonly List<Spoken> speaking = new List<Spoken>();
+        protected Dictionary<string, string> captions;
 
-        private StoryRig Speaker(string id)
-        {
-            switch (id[0])
-            {
-                case 'l': return luke; case 'm': return maria; case 'p': return paul; case 'u': return luna; case 'y': return lyla;
-                case 'c': return id[3] == 'a' ? luke : id[3] == 'b' ? maria : paul;
-                case 'h': return id == "h01" || id == "h04" ? luke : id == "h02" || id == "h06" ? maria : id == "h03" ? paul : luna;
-            }
-            return null;
-        }
+        /// <summary>Whose line it is. Nobody means someone telling the story, or a voice from a machine.</summary>
+        protected abstract StoryRig Speaker(string id);
 
         /// <summary>Somebody says a line. Returns how long it takes.</summary>
-        private float Talk(string id, float volume = 1)
+        protected float Talk(string id, float volume = 1)
         {
             var who = Speaker(id);
             if (who != null) speaking.RemoveAll(s => s.who == who);
@@ -92,9 +72,9 @@ namespace SpaceDragon.FirstContact
             Note("say " + id);
             return length;
         }
-        private IEnumerator Say(string id, float rest = .15f, float volume = 1) { yield return Wait(Talk(id, volume) + rest); }
+        protected IEnumerator Say(string id, float rest = .15f, float volume = 1) { yield return Wait(Talk(id, volume) + rest); }
 
-        private void Speech(float seconds)
+        protected void Speech(float seconds)
         {
             for (int i = speaking.Count - 1; i >= 0; i--)
             {
@@ -107,27 +87,27 @@ namespace SpaceDragon.FirstContact
 
         // ---- looking -------------------------------------------------------------
 
-        private readonly Dictionary<StoryRig, Func<Vector3>> watching = new Dictionary<StoryRig, Func<Vector3>>();
-        private void Watch(StoryRig who, Func<Vector3> what) { if (what == null) watching.Remove(who); else watching[who] = what; }
-        private void Watch(StoryRig who, StoryRig other) => watching[who] = () => other.Eyes;
-        private void Watch(StoryRig who, Vector3 place) => watching[who] = () => place;
-        private void AllWatch(Func<Vector3> what, params StoryRig[] but) { foreach (var one in cast.all) if (Array.IndexOf(but, one) < 0) Watch(one, what); }
-        private void AllWatch(StoryRig who) { foreach (var one in cast.all) if (one != who) Watch(one, who); }
-        private void Attention()
+        protected readonly Dictionary<StoryRig, Func<Vector3>> watching = new Dictionary<StoryRig, Func<Vector3>>();
+        protected void Watch(StoryRig who, Func<Vector3> what) { if (what == null) watching.Remove(who); else watching[who] = what; }
+        protected void Watch(StoryRig who, StoryRig other) => watching[who] = () => other.Eyes;
+        protected void Watch(StoryRig who, Vector3 place) => watching[who] = () => place;
+        protected void AllWatch(Func<Vector3> what, params StoryRig[] but) { foreach (var one in cast.all) if (Array.IndexOf(but, one) < 0) Watch(one, what); }
+        protected void AllWatch(StoryRig who) { foreach (var one in cast.all) if (one != who) Watch(one, who); }
+        protected void Attention()
         {
             foreach (var one in cast.all) one.gaze = watching.TryGetValue(one, out var what) ? what() : (Vector3?)null;
         }
 
         // ---- walking ---------------------------------------------------------------
 
-        private readonly Dictionary<StoryRig, Routine> errand = new Dictionary<StoryRig, Routine>();
-        private Routine Send(StoryRig who, IEnumerator where)
+        protected readonly Dictionary<StoryRig, Routine> errand = new Dictionary<StoryRig, Routine>();
+        protected Routine Send(StoryRig who, IEnumerator where)
         {
             if (errand.TryGetValue(who, out var old)) old.Stop();
             return errand[who] = Go(where);
         }
-        private Routine Walk(StoryRig who, float x, float z, float pace, Vector3? face = null) => Send(who, Walking(who, new Vector3(x, 0, z), pace, face));
-        private IEnumerator Walking(StoryRig who, Vector3 to, float pace, Vector3? face)
+        protected Routine Walk(StoryRig who, float x, float z, float pace, Vector3? face = null) => Send(who, Walking(who, new Vector3(x, 0, z), pace, face));
+        protected IEnumerator Walking(StoryRig who, Vector3 to, float pace, Vector3? face)
         {
             if (who.gaitIdle != who.Playing) who.Stand(.25f);
             float left = 30;
@@ -145,8 +125,8 @@ namespace SpaceDragon.FirstContact
             who.Move(Vector3.zero, step);
             if (face.HasValue) yield return Turning(who, face.Value - who.root.position, .45f);
         }
-        private Routine Turn(StoryRig who, Vector3 toward, float seconds = .5f) => Send(who, Turning(who, toward - who.root.position, seconds));
-        private IEnumerator Turning(StoryRig who, Vector3 way, float seconds)
+        protected Routine Turn(StoryRig who, Vector3 toward, float seconds = .5f) => Send(who, Turning(who, toward - who.root.position, seconds));
+        protected IEnumerator Turning(StoryRig who, Vector3 way, float seconds)
         {
             way.y = 0;
             if (way.sqrMagnitude < .0001f) yield break;
@@ -157,13 +137,13 @@ namespace SpaceDragon.FirstContact
 
         // ---- holding hands ---------------------------------------------------------
 
-        private sealed class Clasp { public StoryRig a, b; public bool aLeft, bLeft; public float swing; }
-        private readonly List<Clasp> clasps = new List<Clasp>();
-        private void Hold(StoryRig a, bool aLeft, StoryRig b, bool bLeft)
+        protected sealed class Clasp { public StoryRig a, b; public bool aLeft, bLeft; public float swing; }
+        protected readonly List<Clasp> clasps = new List<Clasp>();
+        protected void Hold(StoryRig a, bool aLeft, StoryRig b, bool bLeft)
         {
             clasps.Add(new Clasp { a = a, aLeft = aLeft, b = b, bLeft = bLeft, swing = fx.Chance(0, 6) });
         }
-        private void LetGo(StoryRig who = null)
+        protected void LetGo(StoryRig who = null)
         {
             foreach (var one in clasps)
                 if (who == null || one.a == who || one.b == who)
@@ -173,17 +153,17 @@ namespace SpaceDragon.FirstContact
                 }
             clasps.RemoveAll(c => who == null || c.a == who || c.b == who);
         }
-        private bool Holding(StoryRig who) { foreach (var c in clasps) if (c.a == who || c.b == who) return true; return false; }
+        protected bool Holding(StoryRig who) { foreach (var c in clasps) if (c.a == who || c.b == who) return true; return false; }
 
         /// <summary>How high two joined hands hang: low between equals, up at a small one's shoulder beside a tall one.</summary>
-        private static float Low(float high, float low, float reachA, float reachB)
+        protected static float Low(float high, float low, float reachA, float reachB)
         {
             float equal = low - Mathf.Min(reachA, reachB) * .74f, beside = Mathf.Max(high - Mathf.Max(reachA, reachB) * .93f, low + Mathf.Min(reachA, reachB) * .15f);
             return Mathf.Lerp(equal, beside, Mathf.SmoothStep(0, 1, Mathf.InverseLerp(.10f, .40f, high - low)));
         }
 
         /// <summary>Hands meet where both arms can reach, a little nearer the smaller one's shoulder.</summary>
-        private void Hands()
+        protected void Hands()
         {
             foreach (var one in clasps)
             {
@@ -210,8 +190,8 @@ namespace SpaceDragon.FirstContact
 
         // ---- soft shade under feet ---------------------------------------------------
 
-        private float shade = 1;
-        private void Shades()
+        protected float shade = 1;
+        protected void Shades()
         {
             if (shade <= 0) return;
             foreach (var one in cast.all)
@@ -237,28 +217,28 @@ namespace SpaceDragon.FirstContact
 
         // ---- the camera ----------------------------------------------------------------
 
-        private struct View
+        protected struct View
         {
             public Vector3 eye, aim; public float fov, stop; public Vector3? sharp;
             public View(Vector3 eye, Vector3 aim, float fov = 42, float stop = 0, Vector3? sharp = null) { this.eye = eye; this.aim = aim; this.fov = fov; this.stop = stop; this.sharp = sharp; }
         }
-        private Func<View> shot = () => new View(new Vector3(8.5f, 2, 1.5f), Vector3.up);
-        private View now, from;
-        private float blend = 1, blendTime = 1, shotAge, shake, hand = .5f, seed, faces;
+        protected Func<View> shot = () => new View(new Vector3(8.5f, 2, 1.5f), Vector3.up);
+        protected View now, from;
+        protected float blend = 1, blendTime = 1, shotAge, shake, hand = .5f, seed, faces;
 
-        private void Cut(Func<View> to, float handheld = .5f) { shot = to; blend = 1; shotAge = 0; hand = handheld; seed += 17.3f; Reach(); Note("cut"); }
+        protected void Cut(Func<View> to, float handheld = .5f) { shot = to; blend = 1; shotAge = 0; hand = handheld; seed += 17.3f; Reach(); Note("cut"); }
         /// <summary>Shadows only as far as this shot needs them, so they stay crisp up close.</summary>
-        private void Reach() { if (yard == null) return; var v = shot(); look.ShadowReach(Mathf.Clamp((v.aim - v.eye).magnitude * 2.4f + 4, 8, 26)); }
-        private void Cut(Vector3 eye, Vector3 aim, float fov = 42, float stop = 0, float handheld = .5f) { var v = new View(eye, aim, fov, stop); Cut(() => v, handheld); }
+        protected void Reach() { if (!shadows) return; var v = shot(); look.ShadowReach(Mathf.Clamp((v.aim - v.eye).magnitude * 2.4f + 4, 8, 26)); }
+        protected void Cut(Vector3 eye, Vector3 aim, float fov = 42, float stop = 0, float handheld = .5f) { var v = new View(eye, aim, fov, stop); Cut(() => v, handheld); }
         /// <summary>A shot that slowly travels while it lasts.</summary>
-        private void Push(View a, View b, float seconds, float handheld = .5f) => Cut(Slide(a, b, seconds), handheld);
-        private Func<View> Slide(View a, View b, float seconds)
+        protected void Push(View a, View b, float seconds, float handheld = .5f) => Cut(Slide(a, b, seconds), handheld);
+        protected Func<View> Slide(View a, View b, float seconds)
         {
             float start = (float)clock;
             return () => Mix(a, b, Ease(Mathf.Clamp01(((float)clock - start) / seconds)));
         }
-        private void Drift(Func<View> to, float seconds, float handheld = .5f) { from = now; shot = to; blend = 0; blendTime = seconds; hand = handheld; Note("drift"); }
-        private static View Mix(View a, View b, float t)
+        protected void Drift(Func<View> to, float seconds, float handheld = .5f) { from = now; shot = to; blend = 0; blendTime = seconds; hand = handheld; Note("drift"); }
+        protected static View Mix(View a, View b, float t)
         {
             var eye = Vector3.Lerp(a.eye, b.eye, t);
             var way = Vector3.Slerp((a.aim - a.eye).normalized, (b.aim - b.eye).normalized, t);
@@ -267,7 +247,7 @@ namespace SpaceDragon.FirstContact
                 a.sharp.HasValue || b.sharp.HasValue ? Vector3.Lerp(a.sharp ?? a.aim, b.sharp ?? b.aim, t) : (Vector3?)null);
         }
 
-        private void Frame(float seconds)
+        protected void Frame(float seconds)
         {
             shotAge += seconds;
             var to = shot();
@@ -298,26 +278,26 @@ namespace SpaceDragon.FirstContact
 
         // ---- asking for a button --------------------------------------------------------
 
-        private sealed class Request { public string icon; public Func<Vector3> at; public float age, fill, press; public bool hold, gone; public float leave; }
-        private Request ask, last;
+        protected sealed class Request { public string icon; public Func<Vector3> at; public float age, fill, press; public bool hold, gone; public float leave; }
+        protected Request ask, last;
 
-        private Request Ask(string icon, Func<Vector3> at = null, bool hold = false)
+        protected Request Ask(string icon, Func<Vector3> at = null, bool hold = false)
         {
             return ask = new Request { icon = icon, at = at, hold = hold };
         }
-        private void Asked() { if (ask != null) { last = ask; last.gone = true; ask = null; } }
-        private void TickAsk(float seconds)
+        protected void Asked() { if (ask != null) { last = ask; last.gone = true; ask = null; } }
+        protected void TickAsk(float seconds)
         {
             if (ask != null) { ask.age += seconds; ask.press = Mathf.MoveTowards(ask.press, held ? 1 : 0, seconds * 9); }
             if (last != null) { last.leave += seconds; if (last.leave > .35f) last = null; }
         }
 
-        private bool Press => pressed || auto && ask != null && !ask.hold && ask.age > .8f;
-        private bool Down => held || auto && ask != null && ask.age > .6f;
-        private Vector2 Steer => auto ? wish : steer;
+        protected bool Press => pressed || auto && ask != null && !ask.hold && ask.age > .8f;
+        protected bool Down => held || auto && ask != null && ask.age > .6f;
+        protected Vector2 Steer => auto ? wish : steer;
 
         /// <summary>Waits for the button. A small hint comes first, and later the story goes on by itself.</summary>
-        private IEnumerator Button(Func<Vector3> at, string hint = null, float patience = 13)
+        protected IEnumerator Button(Func<Vector3> at, string hint = null, float patience = 13)
         {
             pressed = false;
             var mine = Ask("space", at);
@@ -332,7 +312,7 @@ namespace SpaceDragon.FirstContact
         }
 
         /// <summary>Holding the button moves something along. Letting go lets it sink back a little.</summary>
-        private IEnumerator Holding(Func<Vector3> at, float seconds, Action<float> what, string hint = null, float sink = .35f, float patience = 9)
+        protected IEnumerator Holding(Func<Vector3> at, float seconds, Action<float> what, string hint = null, float sink = .35f, float patience = 9)
         {
             var mine = Ask("space", at, true);
             float t = 0; bool hinted = hint == null, helping = false; float waiting = 0;
@@ -352,22 +332,8 @@ namespace SpaceDragon.FirstContact
 
         // ---- reflections --------------------------------------------------------------------
 
-        private void Mirror()
-        {
-            mirror = FindFirstObjectByType<ReflectionProbe>(FindObjectsInactive.Include);
-            RenderSettings.defaultReflectionMode = UnityEngine.Rendering.DefaultReflectionMode.Custom;
-            StoryEngine.Reflect(sky.map);
-            RenderSettings.reflectionIntensity = 1;
-            if (mirror == null) return;
-            mirror.enabled = true; mirror.mode = UnityEngine.Rendering.ReflectionProbeMode.Realtime;
-            mirror.refreshMode = UnityEngine.Rendering.ReflectionProbeRefreshMode.ViaScripting;
-            mirror.timeSlicingMode = UnityEngine.Rendering.ReflectionProbeTimeSlicingMode.AllFacesAtOnce;
-            mirror.clearFlags = UnityEngine.Rendering.ReflectionProbeClearFlags.Skybox;
-            mirror.cullingMask = ~(1 << StoryLook.Actors);
-            mirror.importance = 100; mirror.boxProjection = false; mirror.nearClipPlane = .1f; mirror.farClipPlane = 900;
-        }
         /// <summary>What shiny things near this place should mirror.</summary>
-        private void Reflect(Vector3 at, float size, float power = 1)
+        protected void Reflect(Vector3 at, float size, float power = 1)
         {
             if (mirror == null) return;
             mirror.transform.position = at; mirror.size = Vector3.one * size; mirror.center = Vector3.zero; mirror.intensity = power;
