@@ -129,6 +129,28 @@ Receipt: **SD-100** · CONFIRMED musical direction. The [decision](../docs/decis
 
 ## Captured and connected
 
+### December 25, 2026 — Just make the game (SD-156)
+
+Source: owner, Space Dragon chat, 11:24 a.m., two messages.
+
+> Those mini games are not helpful and not really part of the overall vision
+
+> Just please make the game
+
+Same chat, 7:24 p.m.:
+
+> I flew in instructions to codex local to playtesr
+
+**SD-156 · CONFIRMED direction; how it's carried out PROPOSED · in-progress.** The game is the story, played from the beginning. [The decision](../docs/decisions/2026-12-25-just-make-the-game.md) says what that stops: practice rooms, toy boxes and a menu of separate programs aren't offered as things to play. Their code and tests stay.
+
+[Chapter one, "The Hum"](../docs/engineering/THE_HUM.md), now plays from the title to bed as one scene in Unity, about six minutes. [What was checked, and what wasn't](../docs/reports/2026-12-25-first-night/README.md). A playable copy is on the Lenovo, and [Codex has a brief to test it](../docs/plans/astra/12-play-the-first-night.md), so Paul has nothing to pass along. Still open: a person playing it, and anyone hearing it.
+
+### December 25, 2026 — Quality before Paul plays (SD-155)
+
+Source: owner, the quality loop's thread. His five messages, and his "Yeah" to the chase camera, are recorded word for word in [the quality loop](../docs/plans/quality-loop.md#what-paul-asked-for-confirmed-december-25-2026).
+
+**SD-155 · CONFIRMED direction · in-progress.** Raise the quality without him: photoreal, at about GTA V's level, better 3D assets, smooth and lifelike motion, and a Dogfight that rolls smoothly, sounds real and shows its engines. The quality loop keeps its own log and backlog.
+
 ### December 25, 2026 — One build, and the Lenovo (SD-154)
 
 Source: owner, Space Dragon chat, 10:04 a.m.

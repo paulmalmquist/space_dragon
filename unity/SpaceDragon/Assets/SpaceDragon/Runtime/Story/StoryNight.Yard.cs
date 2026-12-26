@@ -87,7 +87,7 @@ namespace SpaceDragon.FirstContact
             look.Lamp("porch", new Vector3(-.10f, 2.15f, 1.31f), new Color(1, .68f, .38f), 2.6f, 6, true);
             look.Lamp("door", new Vector3(-1.5f, 2.35f, 0), new Color(1, .70f, .42f), 3.4f, 8, true);
             faces = .95f;
-            look.Lamp("play", new Vector3(5.4f, 3.0f, -1.6f), new Color(.52f, .68f, 1), 1.5f, 6, true);
+            look.Lamp("play", new Vector3(5.4f, 3.0f, -1.6f), new Color(.55f, .70f, 1), 4.2f, 7, true);
             look.Lamp("string", new Vector3(3.3f, 1.9f, 4.7f), new Color(1, .70f, .40f), 1.1f, 5, true);
             look.Lamp("string2", new Vector3(1.9f, 2.4f, .6f), new Color(1, .70f, .40f), 1.5f, 5, true);
         }
@@ -322,7 +322,7 @@ namespace SpaceDragon.FirstContact
             paul.Feel("smile", .5f);
             yield return Say("p05", .35f);
             luke.Stand(.4f);
-            Walk(paul, 4.35f, 2.75f, 1.2f, Landing);
+            Walk(paul, 4.52f, 4.38f, 1.2f, MariaSpot);
         }
 
         /// <summary>Light climbing out of the pod to a pair of hands.</summary>

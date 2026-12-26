@@ -18,7 +18,7 @@ namespace SpaceDragon.FirstContact
 
         private void LoadPictures()
         {
-            foreach (string name in new[] { "title", "chapter", "next", "space", "arrows", "forward", "a", "stick", "dot", "ring", "plate", "mark", "card" })
+            foreach (string name in new[] { "title", "chapter", "next", "space", "arrows", "forward", "a", "stick", "dot", "plate", "mark" })
                 flat[name] = StoryFiles.Picture("ui_" + name + ".png", false, true);
             foreach (var one in flat.Values) { one.wrapMode = TextureWrapMode.Clamp; one.filterMode = FilterMode.Trilinear; }
             if (StoryFiles.Has("lines.txt"))
@@ -97,7 +97,7 @@ namespace SpaceDragon.FirstContact
             float alpha = one.gone ? 1 - one.leave / .35f : Mathf.Clamp01(one.age * 4);
             string icon = one.icon == "space" ? pad ? "a" : "space" : one.icon == "arrows" ? pad ? "stick" : "arrows" : one.icon == "forward" ? pad ? "stick" : "forward" : one.icon;
             float size = (one.icon == "arrows" ? 128 : 108) * u;
-            float x = w * .5f, y = h * .80f;
+            float x = w * .5f, y = h * .87f;
             if (one.at != null)
             {
                 var p = lens.WorldToViewportPoint(one.at());
@@ -143,6 +143,7 @@ namespace SpaceDragon.FirstContact
             if (snap != null) { stops = new List<float>(); foreach (string s in snap.Split(',')) if (s.Length > 0) stops.Add(float.Parse(s, CultureInfo.InvariantCulture)); }
             string until = StoryShots.Argument("-storyUntil"); filmEnd = until == null ? 99999 : float.Parse(until, CultureInfo.InvariantCulture);
             string since = StoryShots.Argument("-storyFrom"); filmFrom = since == null ? 0 : float.Parse(since, CultureInfo.InvariantCulture);
+            string sharp = StoryShots.Argument("-storyScale"); if (sharp != null) { look.Scale = float.Parse(sharp, CultureInfo.InvariantCulture); look.Plain = true; }
             filming = true;
         }
         private float filmEnd, filmFrom;
@@ -160,6 +161,13 @@ namespace SpaceDragon.FirstContact
         {
             bool cut = lastShot != shot && blend >= 1; lastShot = shot; seenFor++;
             if (seconds <= 0) return;
+            // Hands that are supposed to be holding each other, and aren't.
+            if (((int)(clock * 30)) % 15 == 0)
+                foreach (var one in clasps)
+                {
+                    float apart = (one.a.Bone(one.aLeft ? "L Hand" : "R Hand").position - one.b.Bone(one.bLeft ? "L Hand" : "R Hand").position).magnitude;
+                    if (apart > .17f && one.a.right.weight + one.a.left.weight > .95f) Note(FormattableString.Invariant($"apart {one.a.name} {one.b.name} {apart:F2}"));
+                }
             for (int i = 0; i < 5; i++)
                 for (int k = 0; k < 6; k++)
                 {

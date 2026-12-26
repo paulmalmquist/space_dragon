@@ -1,5 +1,7 @@
 # Current milestone
 
+**SD-156 · Chapter one · December 25.** Paul: "Just please make the game." [Chapter one, "The Hum"](../engineering/THE_HUM.md), comes first, then [chapter two, The Passenger](../story/storybook/CH02_THE_PASSENGER.md). Exit: the Lenovo plays the first night at 60 frames a second with its sound heard and [every problem found](astra/12-play-the-first-night.md) fixed, and a fresh Unity build from `build/together` does the same.
+
 **SD-148 · Phase 0 · December 21.** The [handoff](STORY_TO_BUILD_HANDOFF.md) remains active. Both merges are complete on `integrate/story-to-build`. The [eight receipts](../reports/2026-12-21-phase-0/README.md) cover engine-free checks. Run Unity 6000.6.7f1 on the Lenovo, one Editor at a time. Record test counts, frame times and eight videos in the [local dashboard](../../tools/phase0/README.md). Review the highlights before Paul and the kids play the journey, Arena with Dad and Dogfight. SD-088, SD-093, SD-094 and SD-095 remain open.
 
 ## Earlier milestones and review routes

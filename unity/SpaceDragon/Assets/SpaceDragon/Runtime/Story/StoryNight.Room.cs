@@ -138,7 +138,7 @@ namespace SpaceDragon.FirstContact
             look.ShadowReach(22);
             look.grade.postExposure.value = .5f; look.grade.contrast.value = 6; look.grade.saturation.value = 4;
             look.bloom.intensity.value = .32f; look.edge.intensity.value = .24f;
-            Lamps(lampLevel);
+            Lamps(1);
         }
         private void Lamps(float level)
         {
@@ -427,12 +427,12 @@ namespace SpaceDragon.FirstContact
         /// <summary>The tower comes down the way a real one would.</summary>
         private void Topple()
         {
-            Physics.simulationMode = SimulationMode.Script;
+            StoryEngine.StepPhysicsOurselves();
             for (int i = 0; i < built; i++)
             {
                 var hit = cubes[i].gameObject.AddComponent<BoxCollider>(); hit.size = Vector3.one * Cube;
                 var body = cubes[i].gameObject.AddComponent<Rigidbody>(); body.mass = .06f;
-                body.linearVelocity = new Vector3(-.10f - .13f * i, .25f, .05f * i) * (.6f + .1f * i); body.angularVelocity = fx.Scatter() * 5;
+                StoryEngine.Throw(body, new Vector3(-.10f - .13f * i, .25f, .05f * i) * (.6f + .1f * i)); body.angularVelocity = fx.Scatter() * 5;
                 loose.Add(body);
             }
             int clacks = 0;

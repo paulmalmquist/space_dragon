@@ -8,12 +8,16 @@ using UnityEngine;
 namespace SpaceDragon.FirstContact
 {
     /// <summary>
-    /// The story's people, motion, pictures and sounds, read from
-    /// StreamingAssets/Story. tools/story in the repository makes every file.
+    /// The story's people, motion, pictures and sounds. They sit in unity/SpaceDragon/StoryData,
+    /// and a Windows build carries them in StreamingAssets/Story. tools/story makes every file.
     /// </summary>
     internal static class StoryFiles
     {
+#if UNITY_EDITOR
+        public static string Folder => Path.Combine(Path.GetDirectoryName(Application.dataPath), "StoryData");
+#else
         public static string Folder => Path.Combine(Application.streamingAssetsPath, "Story");
+#endif
         public static bool Present => File.Exists(Path.Combine(Folder, "motion.sda"));
         private static readonly Dictionary<string, Texture2D> pictures = new Dictionary<string, Texture2D>();
 

@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Compile-only check of the chapter in Runtime/Story, with the First Contact runtime it
+       starts from. Uses the 2021.3 UnityEngine modules and small hand-written shapes for the
+       parts of Unity 6 and its render pipeline the chapter touches. It doesn't run anything. -->
+  <PropertyGroup>
+    <TargetFramework>netstandard2.1</TargetFramework>
+    <LangVersion>9.0</LangVersion>
+    <DefineConstants>$(DefineConstants);UNITY_STANDALONE_WIN</DefineConstants>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <NoWarn>$(NoWarn);CS0649;CS0618;CS0414</NoWarn>
+    <IsPackable>false</IsPackable>
+    <SpaceDragonAssets>$(MSBuildThisFileDirectory)../../../unity/SpaceDragon/Assets/SpaceDragon</SpaceDragonAssets>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageDownload Include="UnityEngine.Modules" Version="[2021.3.33]" />
+    <Reference Include="$(NuGetPackageRoot)/unityengine.modules/2021.3.33/lib/net45/*.dll" Private="false" />
+    <Compile Include="$(SpaceDragonAssets)/Runtime/*.cs" Link="Runtime/%(Filename)%(Extension)" />
+    <Compile Include="$(SpaceDragonAssets)/Runtime/Story/*.cs" Exclude="$(SpaceDragonAssets)/Runtime/Story/StoryEngine.cs" Link="Story/%(Filename)%(Extension)" />
+    <Compile Include="../contact-compile/InputShape.cs" Link="Shapes/InputShape.cs" />
+    <Compile Include="*.cs" />
+  </ItemGroup>
+</Project>

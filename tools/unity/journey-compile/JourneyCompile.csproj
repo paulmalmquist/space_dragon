@@ -28,6 +28,7 @@
     <Compile Include="$(SpaceDragonAssets)/TownDrive/Runtime/*.cs" Link="TownDrive/Runtime/%(Filename)%(Extension)" />
     <Compile Include="$(SpaceDragonAssets)/Runtime/*.cs" Link="FirstContact/%(Filename)%(Extension)" />
     <Compile Include="$(SpaceDragonAssets)/Runtime/LaunchLab/*.cs" Link="LaunchLab/%(Filename)%(Extension)" />
+    <Compile Include="../contact-compile/StoryShape.cs" Link="Stubs/StoryShape.cs" />
     <Compile Include="../dogfight-compile/Stubs/InputSystemStubs.cs" Link="Stubs/InputSystemStubs.cs" />
     <Compile Include="../playground-compile/Stubs/RenderPipelineStubs.cs" Link="Stubs/RenderPipelineStubs.cs" />
     <Compile Include="Stubs/*.cs" />

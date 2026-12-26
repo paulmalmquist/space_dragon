@@ -237,7 +237,7 @@ namespace SpaceDragon.FirstContact
         {
             var suit = suits[luke];
             luke.Feel("smile", 0); luke.Feel("wide", 1); luke.Feel("browUp", 1);
-            Cut(() => new View(new Vector3(9.62f, 1.25f, -1.10f), new Vector3(8.40f, 1.55f, -3.05f), 54), .5f);
+            Cut(() => new View(new Vector3(9.70f, 1.35f, -.95f), new Vector3(8.40f, 1.86f, -3.05f), 56), .5f);
             Talk("l06"); voice.Play("creak", .5f, 1.4f);
             luke.left.Rest(); luke.right.Rest(); luke.leftFoot.Rest(); luke.rightFoot.Rest(); luke.left.gripGoal = luke.right.gripGoal = 0;
             luke.Play("f.funnyrun", .3f, .8f);
@@ -399,7 +399,7 @@ namespace SpaceDragon.FirstContact
             for (int i = 0; i < n; i++)
             {
                 float a = fx.Chance(0, Mathf.PI * 2), out_ = fx.Chance(.5f, 1.7f) * much;
-                fx.sparks.Add(new StoryFx.Spark { at = at + new Vector3(Mathf.Sin(a), 0, Mathf.Cos(a)) * .16f, speed = new Vector3(Mathf.Sin(a) * out_, fx.Chance(1.2f, 3.1f) * Mathf.Sqrt(much), Mathf.Cos(a) * out_), color = tint * fx.Chance(.35f, .9f), size = fx.Chance(.003f, .010f), life = fx.Chance(.6f, 1.1f), fall = 6.5f, drag = .35f, streak = i % 3 == 0 ? 0 : .022f, floor = at.y });
+                fx.sparks.Add(new StoryFx.Spark { at = at + new Vector3(Mathf.Sin(a), 0, Mathf.Cos(a)) * .16f, speed = new Vector3(Mathf.Sin(a) * out_, fx.Chance(1.2f, 3.1f) * Mathf.Sqrt(much), Mathf.Cos(a) * out_), color = tint * fx.Chance(.35f, .9f), size = fx.Chance(.003f, .009f), life = fx.Chance(.6f, 1.1f), fall = 6.5f, drag = .35f, streak = i % 2 == 0 ? 0 : .012f, floor = at.y });
             }
             ripple = 0;
         }

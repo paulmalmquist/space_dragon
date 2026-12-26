@@ -20,5 +20,6 @@
     <Compile Include="$(SpaceDragonAssets)/Runtime/*.cs" Link="Runtime/%(Filename)%(Extension)" />
     <Compile Include="$(SpaceDragonAssets)/Tests/EditMode/*.cs" Link="Tests/%(Filename)%(Extension)" />
     <Compile Include="InputShape.cs" />
+    <Compile Include="StoryShape.cs" />
   </ItemGroup>
 </Project>

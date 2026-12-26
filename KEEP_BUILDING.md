@@ -1,5 +1,7 @@
 # Keep building Space Dragon
 
+**On the Lenovo, first: [play the first night](docs/plans/astra/12-play-the-first-night.md).** Chapter one of the story now plays from the title to bed. A copy is already at `C:\Projects\sd-phase0\artifacts\first-night`. On December 25 Paul asked for the game itself instead of practice rooms ([SD-156](docs/decisions/2026-12-25-just-make-the-game.md)), so this comes before the separate scenes below.
+
 **Start with the [test environments](TEST_ENVIRONMENTS.md).** Follow [the checklist workflow](tools/environments/README.md) for every improvement. Match the changed asset or level to its route, reproduce one problem, keep a small fix only after its regression and adjacent routes pass, and attach the tested revision and evidence. Reopen affected checks after a change. The first live check is First Contact through two reloads. The [December 25 receipt](docs/reports/2026-12-25-environments/README.md) records the new scene validation and current limits.
 
 **Next playable goal** · Two jobs, and neither waits for the other. On the Lenovo, [build this version](docs/plans/astra/1-get-it-playable.md), Dogfight first. In the cloud, [one game with a front door](https://github.com/paulmalmquist/space_dragon/blob/main/docs/plans/astra/10-the-front-door.md) instead of seven separate ones. One nudge is enough. The agent handles the setup, retries, recordings and technical checks.

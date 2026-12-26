@@ -17,9 +17,9 @@ namespace UnityEngine.InputSystem
     public class Keyboard
     {
         public static Keyboard current => null;
-        public Controls.KeyControl aKey, dKey, wKey, sKey, qKey, eKey, rKey, mKey;
+        public Controls.KeyControl aKey, cKey, dKey, wKey, sKey, qKey, eKey, rKey, mKey;
         public Controls.KeyControl leftArrowKey, rightArrowKey, upArrowKey, downArrowKey;
-        public Controls.KeyControl spaceKey, enterKey, escapeKey, f3Key;
+        public Controls.KeyControl spaceKey, enterKey, numpadEnterKey, escapeKey, f3Key;
     }
 
     public class Gamepad
@@ -27,13 +27,14 @@ namespace UnityEngine.InputSystem
         public static Gamepad current => null;
         public string displayName => "";
         public Controls.StickControl leftStick, rightStick;
-        public Controls.ButtonControl buttonSouth, startButton, rightStickButton;
+        public Controls.Vector2Control dpad;
+        public Controls.ButtonControl buttonSouth, startButton, rightStickButton, rightTrigger;
     }
 
     public class Mouse
     {
         public static Mouse current => null;
-        public Controls.ButtonControl rightButton;
+        public Controls.ButtonControl leftButton, rightButton;
         public Controls.DeltaControl delta;
     }
 }

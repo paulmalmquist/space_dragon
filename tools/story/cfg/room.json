@@ -1,0 +1,222 @@
+{
+ "name": "room",
+ "blend": "/home/claude/story/work/room.blend",
+ "color": 4096,
+ "light": 1280,
+ "samples": 40,
+ "bounces": 5,
+ "skip": [],
+ "thin": {
+  "cardboard": 0.22,
+  "potted_plant_01": 0.3,
+  "book_ency": 0.4,
+  "wicker": 0.5,
+  "dining": 0.6,
+  "hanging": 0.4
+ },
+ "groups": [
+  {
+   "name": "floor",
+   "take": [
+    [
+     "football",
+     0.9
+    ],
+    [
+     "standing",
+     1.0
+    ],
+    [
+     "floor.west",
+     0.45
+    ],
+    [
+     "floor",
+     1.0
+    ],
+    [
+     "rug",
+     1.5
+    ],
+    [
+     "desk",
+     1.5
+    ],
+    [
+     "ped",
+     0.8
+    ],
+    [
+     "drawer",
+     0.8
+    ],
+    [
+     "pull",
+     1.0
+    ],
+    [
+     "mon",
+     0.9
+    ],
+    [
+     "stand",
+     0.9
+    ],
+    [
+     "foot",
+     0.9
+    ],
+    [
+     "key",
+     1.5
+    ],
+    [
+     "mouse",
+     1.5
+    ],
+    [
+     "mug",
+     1.5
+    ],
+    [
+     "modesty",
+     0.5
+    ],
+    [
+     "dining",
+     1.0
+    ],
+    [
+     "potted_plant_04",
+     1.2
+    ]
+   ]
+  },
+  {
+   "name": "walls",
+   "take": [
+    [
+     "wall_clock",
+     1.6
+    ],
+    [
+     "wall",
+     0.85
+    ],
+    [
+     "east",
+     1.0
+    ],
+    [
+     "ceiling",
+     0.5
+    ],
+    [
+     "crown",
+     1.1
+    ],
+    [
+     "baseboard",
+     1.1
+    ],
+    [
+     "header",
+     1.5
+    ],
+    [
+     "jamb",
+     1.5
+    ],
+    [
+     "sill",
+     1.3
+    ],
+    [
+     "mull",
+     1.4
+    ],
+    [
+     "case.back",
+     0.7
+    ],
+    [
+     "case",
+     1.4
+    ],
+    [
+     "slat",
+     0.8
+    ],
+    [
+     "blind",
+     0.7
+    ],
+    [
+     "win",
+     1.0
+    ],
+    [
+     "Stair",
+     1.0
+    ],
+    [
+     "Front_rooms",
+     0.4
+    ],
+    [
+     "Kitchen",
+     0.55
+    ]
+   ],
+   "light": 1792,
+   "samples": 56
+  },
+  {
+   "name": "props",
+   "take": [
+    [
+     "sofa",
+     1.35
+    ],
+    [
+     "cardboard",
+     0.75
+    ],
+    [
+     "label",
+     2.0
+    ],
+    [
+     "potted",
+     0.35
+    ],
+    [
+     "leaves",
+     0.35
+    ],
+    [
+     "lamp",
+     1.0
+    ],
+    [
+     "book",
+     0.7
+    ],
+    [
+     "pages",
+     0.5
+    ],
+    [
+     "TV_and",
+     0.8
+    ]
+   ]
+  }
+ ],
+ "black": 0.0002,
+ "ambient": [
+  0.03,
+  0.024,
+  0.02
+ ]
+}

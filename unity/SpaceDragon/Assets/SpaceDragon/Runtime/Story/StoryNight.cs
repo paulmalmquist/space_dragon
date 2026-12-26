@@ -184,7 +184,7 @@ namespace SpaceDragon.FirstContact
                 }
                 if (!auto) { PlayerPrefs.SetInt(Saved, 0); PlayerPrefs.Save(); }
                 Note("end");
-                if (film != null || snap != null) { filming = false; Application.Quit(); yield break; }
+                if ((film != null || snap != null) && StoryShots.Argument("-storyLoop") == null) { filming = false; Application.Quit(); yield break; }
                 StrikeAll();
                 from = 0;
                 yield return TitleOnly(0);

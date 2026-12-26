@@ -40,7 +40,7 @@ namespace SpaceDragon.FirstContact
         private readonly Way sky1 = new Way(new Vector3(5.0f, 2.5f, 1.15f), new Vector3(4.2f, 11, 9), new Vector3(-12, 17, 42), new Vector3(-46, 14, 74), new Vector3(-54, 8, 96), new Vector3(-24, 3.7f, 104), new Vector3(14, 3.2f, 84), new Vector3(42, 3.2f, 52), new Vector3(64, 3.6f, 18), new Vector3(90, 7.5f, -5),
             new Vector3(118, 17, -31), new Vector3(140, 21, -78), new Vector3(152, 22, -122), new Vector3(170, 22, -180), new Vector3(184, 19, -236), new Vector3(160, 13, -274), new Vector3(112, 11, -281), new Vector3(62, 12, -288), new Vector3(18, 17, -290), new Vector3(-28, 23, -250), new Vector3(-54, 26, -188), new Vector3(-46, 29, -120), new Vector3(-18, 29, -60), new Vector3(2, 21, -20), new Vector3(5.2f, 9, -4), new Vector3(5.0f, 2.2f, 1.6f));
 
-        private readonly float[] seat = { -2.26f, -1.05f, 0, 1.0f, 2.0f };                 // Luke, Paul, Lyla, Maria, Luna
+        private readonly float[] seat = { -1.98f, -.92f, 0, .86f, 1.72f };                 // Luke, Paul, Lyla, Maria, Luna
         private Vector3 flockAt, flockWay = Vector3.forward; private float flockBank, flockTilt, flockPitch, thrust, wobble = 1; private bool flying;
         private StoryRig[] line;
 
@@ -56,7 +56,8 @@ namespace SpaceDragon.FirstContact
         private void Flock()
         {
             float t = (float)clock;
-            look.Lamp("flock", flockAt + Vector3.up * 2.1f - flockWay * (2.6f * flockTilt) + flockWay * (2.4f * (1 - flockTilt)), new Color(.74f, .84f, 1), 5.5f, 9, true);
+            var near = (lens.transform.position - flockAt).normalized;       // from the side we see them from
+            look.Lamp("flock", flockAt + near * 2.7f + Vector3.up * 1.7f + lens.transform.right * -1.1f, new Color(.78f, .86f, 1), 9, 10, true);
             for (int i = 0; i < 5; i++)
             {
                 var who = line[i]; float hip = who.leg;
@@ -201,7 +202,7 @@ namespace SpaceDragon.FirstContact
             yield return Say("l11", 0);
             AllWatch(luke); Watch(luke, paul);
             all = true; voice.Play("thruston", .7f, .85f); voice.Hold("thrust", .30f, 1);
-            Cut(Slide(new View(new Vector3(7.35f, 1.05f, 1.20f), new Vector3(4.45f, 1.05f, 2.95f), 50), new View(new Vector3(7.55f, 1.15f, 1.00f), new Vector3(4.45f, 1.15f, 2.95f), 50), 6), .6f);
+            Cut(Slide(new View(new Vector3(7.05f, 1.20f, 4.55f), new Vector3(4.60f, 1.08f, 2.85f), 50), new View(new Vector3(7.25f, 1.10f, 4.45f), new Vector3(4.70f, 1.15f, 2.55f), 52), 8), .6f);
             foreach (var one in cast.all) { one.Feel("wide", .9f); one.Feel("browUp", .7f); }
             Watch(paul, () => paul.root.position + paul.root.forward * .5f); Watch(luna, maria); Watch(maria, luna); Watch(lyla, paul);
             yield return Wait(.55f);
@@ -214,11 +215,11 @@ namespace SpaceDragon.FirstContact
             flying = true; flockWay = Vector3.forward; flockTilt = 0; flockBank = 0;
             var begin = new Vector3[5]; var was = new Quaternion[5];
             for (int i = 0; i < 5; i++) { begin[i] = line[i].root.position; was[i] = line[i].root.rotation; line[i].left.Rest(); line[i].right.Rest(); if (line[i].Playing != "m.breathe" && line[i].Playing != "f.idle") line[i].Play(i < 2 ? "m.breathe" : "f.idle", .5f); }
-            Cut(Slide(new View(new Vector3(3.55f, .95f, 4.55f), new Vector3(5.0f, 1.10f, 1.15f), 58), new View(new Vector3(3.75f, .80f, 4.45f), new Vector3(5.0f, 1.20f, 1.15f), 56), 6), .5f);
             float base_ = Floor(LiftSpot.x, LiftSpot.z) + .95f;
             flockAt = LiftSpot + Vector3.up * (base_ + .25f);
             Hold(luke, false, paul, true); Hold(paul, false, lyla, true); Hold(lyla, false, maria, true); Hold(maria, false, luna, true);
             yield return Over(1.5f, t => { Flock(); for (int i = 0; i < 5; i++) { float e = Ease(Mathf.Clamp01(t * 1.25f - i * .04f)); var p = line[i].root.position; var q = line[i].root.rotation; line[i].root.SetPositionAndRotation(Vector3.Lerp(begin[i], p, e), Quaternion.Slerp(was[i], q, e)); } });
+            Cut(Slide(new View(new Vector3(2.95f, .80f, 4.30f), new Vector3(5.05f, 1.22f, 1.15f), 57), new View(new Vector3(3.10f, .66f, 4.20f), new Vector3(5.05f, 1.36f, 1.15f), 56), 6), .5f);
             AllWatch(() => lens.transform.position + Vector3.up * .6f);
             Watch(luna, maria); Watch(maria, luna);
             float bounce = 0;
@@ -245,14 +246,14 @@ namespace SpaceDragon.FirstContact
             int[] near = { 4, 6, 9, 11, 14, 17, 20 }; float[] aside = { 1.6f, -2.2f, 2.0f, -2.4f, 2.2f, -2.0f, 1.8f }, above = { .5f, .8f, -.6f, 1.2f, .6f, 1.4f, -.8f };
             for (int i = 0; i < 7; i++) { float s0 = sky1.Point(near[i]); var toward = sky1.Toward(s0); gates.Add(new Gate { s = s0, at = sky1.At(s0) + Vector3.Cross(Vector3.up, toward).normalized * aside[i] + Vector3.up * above[i], way = toward, note = i }); }
             // Up past the roof.
-            Cut(() => new View(new Vector3(2.4f, 1.0f, 5.05f), flockAt, 60), .8f);
+            Cut(() => new View(new Vector3(3.15f, .85f, 4.25f), flockAt, 60), .8f);
             float s = 0, speed = 2.2f; Vector2 off = Vector2.zero, pushing = Vector2.zero; flockTilt = 0;
             var smooth = flockWay; int next = 0;
             Vector3 cam = Vector3.zero, camWay = Vector3.forward;
             Func<View> chase = () =>
             {
                 var side = Vector3.Cross(Vector3.up, camWay).normalized;
-                return new View(cam - camWay * 4.5f + Vector3.up * 1.45f, cam + camWay * 9 + Vector3.up * .1f, 58);
+                return new View(cam - camWay * 3.9f + Vector3.up * 1.25f, cam + camWay * 9 + Vector3.up * .15f, 58);
             };
             var cues = new List<(float at, Action what)>
             {
@@ -270,7 +271,7 @@ namespace SpaceDragon.FirstContact
                 (sky1.Point(18) + 20, () => { Cut(() => { var side = Vector3.Cross(Vector3.up, camWay).normalized; return new View(cam + camWay * 3.2f - side * 1.9f + Vector3.up * .35f, cam - side * 1.45f + Vector3.up * .05f, 44); }, .6f); Watch(luke, () => flockAt + Vector3.up * 40 + smooth * 20); }),
                 (sky1.Point(18) + 26, () => { Talk("l14"); After(1.25f, () => { Watch(paul, luke); Watch(luke, paul); Talk("p11"); }); }),
                 (sky1.Point(19) + 16, () => { Cut(chase, .8f); AllWatch(() => flockAt + smooth * 30 - Vector3.up * 6); }),
-                (sky1.Point(23) + 2, () => { Cut(() => new View(new Vector3(8.75f, 1.05f, 2.55f), flockAt * .8f + new Vector3(5, 1.2f, 1.4f) * .2f, 56), .7f); YardLight(); town.Show(true); }),
+                (sky1.Point(23) + 12, () => { Cut(() => new View(new Vector3(8.75f, 1.05f, 2.55f), flockAt * .8f + new Vector3(5, 1.2f, 1.4f) * .2f, 56), .7f); YardLight(); town.Show(true); }),
             };
             float total = sky1.Total;
             while (s < total - .4f)
@@ -306,7 +307,7 @@ namespace SpaceDragon.FirstContact
                     if (!one.done && s >= one.s)
                     {
                         one.done = true; bool through = (flockAt - one.at).magnitude < 4.2f;
-                        voice.Play("note" + one.note, through ? .85f : .35f); if (through) { voice.Play("ding", .35f, .8f + .06f * one.note); fx.Burst(flockAt + smooth * 3, 60, Color.Lerp(Ice, Gold, one.note / 6f), 7, .035f, 1.1f, 0, 1.6f, .03f); }
+                        voice.Play("note" + one.note, through ? .85f : .35f); if (through) { voice.Play("ding", .35f, .8f + .06f * one.note); fx.Burst(flockAt + smooth * 3, 90, Color.Lerp(Ice, Gold, one.note / 6f) * .8f, 7, .075f, 1.2f, .6f, 1.5f); }
                     }
                 // Low over the lake, ten boots leave ten lines in the water.
                 if (flockAt.y < 5.2f && s > 60 && s < total * .5f && map.Wet(flockAt.x, flockAt.z))

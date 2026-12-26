@@ -1,6 +1,6 @@
 # The quality loop
 
-**Started:** December 25, 2026 · **Branch:** `build/together` · **Run by:** the Claude session for the Space Dragon channel, twice a day · **Tracking:** proposed SD-155 (not yet in the ledger; see "Tracking updates" at the end)
+**Started:** December 25, 2026 · **Branch:** `build/together` · **Run by:** the Claude session for the Space Dragon channel, twice a day · **Tracking:** SD-155
 
 A fresh session picks the work up from this page. Read it first, then the newest entry in the log at the bottom.
 
@@ -144,10 +144,10 @@ Newest at the bottom. One entry per cycle.
 
 **December 26, Dogfight dragon.** Paul asked for a more mecha dragon and for boost and braking to show in the engines. Before, boost and brake only changed the plume's length by a little. Now, each behind its own switch in `DogfightTuning` and on by default: boost lights with a short ignition swell, the plumes lengthen, widen and whiten, three shock rings breathe along each plume and a warm heat haze builds; braking dims the plumes, fires four forward retro jets and opens four air-brake plates on the wing engines; cruise burns harder as speed rises, on the same speed value as the flight sound. The body's plates, not the eyes, teeth, tongue or horns, take an alloy finish over the dragon's own color, with armor panel seams, a slight shade change between plates and a few vents that glow hotter with engine heat. The wing engines' triangle count goes from 1,120 to 2,368. Checked outside Unity: 293 Dogfight rule tests (4 new), the compile check, and the new shader code compiled on its own. NOT TESTED: the shader inside Unity, and how any of it looks, until the Lenovo rebuilds the Dogfight.
 
+**December 25, the first night.** Not one of the loop's cycles: a note from the story thread. Paul asked for the game itself ([SD-156](../decisions/2026-12-25-just-make-the-game.md)), so chapter one now plays straight through in Unity with its own people, house, yard, suits, town and light ([how it's built](../engineering/THE_HUM.md)). On the Day 1 route it takes the place of the old First Contact scene, so render settings and models for that scene don't show in it. Its files are in `unity/SpaceDragon/StoryData`, and its code is in `Runtime/Story`. The story thread looks after both, so leave a note here before changing them. The Dogfight, Town Drive, street props and skies are still the loop's.
+
 ## Tracking updates
 
-Other prompts may be running, so the shared tracking files weren't edited. When it's safe:
+SD-155 is in the ledger and the inbox now, pointing here for Paul's words. Still to do when it's safe:
 
-- Ledger: add SD-155, "Quality before Paul plays; GTA V photoreal bar; 3D assets first", with Paul's five messages above.
-- Inbox: add those five messages under December 25.
 - Astra prompt rules on `main`: the "don't polish what nobody has played" line now has an exception for quality work, as above.

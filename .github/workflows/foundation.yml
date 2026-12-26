@@ -66,6 +66,8 @@ jobs:
         run: dotnet build tools/unity/contact-compile/ContactCompile.csproj --nologo
       - name: Compile the First Contact WebGL path against reference assemblies
         run: dotnet build tools/unity/contact-compile/ContactCompile.csproj --nologo --no-restore --no-incremental -p:DefineConstants=UNITY_WEBGL
+      - name: Compile chapter one against reference assemblies
+        run: dotnet build tools/unity/story-compile/StoryCompile.csproj --nologo
       - name: Compile Town Drive and the launch against reference assemblies
         run: dotnet build tools/unity/journey-compile/JourneyCompile.csproj --nologo
 

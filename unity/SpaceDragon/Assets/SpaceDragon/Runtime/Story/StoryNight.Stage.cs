@@ -356,7 +356,7 @@ namespace SpaceDragon.FirstContact
         {
             mirror = FindFirstObjectByType<ReflectionProbe>(FindObjectsInactive.Include);
             RenderSettings.defaultReflectionMode = UnityEngine.Rendering.DefaultReflectionMode.Custom;
-            RenderSettings.customReflectionTexture = sky.map;
+            StoryEngine.Reflect(sky.map);
             RenderSettings.reflectionIntensity = 1;
             if (mirror == null) return;
             mirror.enabled = true; mirror.mode = UnityEngine.Rendering.ReflectionProbeMode.Realtime;

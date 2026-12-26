@@ -1,6 +1,11 @@
-using System; using System.Collections; using System.Collections.Generic; using UnityEngine;
+using System;
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+
 namespace SpaceDragon.FirstContact
 {
+    /// <summary>The lake and canals, and picking the night up again partway through.</summary>
     internal sealed partial class StoryNight
     {
         private Material waterPaint;
@@ -30,7 +35,7 @@ namespace SpaceDragon.FirstContact
             Stand(luna, LunaSpot, Landing); Stand(maria, MariaSpot, Landing); Stand(lyla, LylaSpot, Landing); Stand(paul, PaulSpot, Landing); Stand(luke, LukeSpot, Landing);
             AllWatch(() => PodHeart);
             voice.Hold("m_yard", .45f, 1);
-            if (from > 3) { SetFence(87); podGlow = .8f; suits[paul].Show(suits[paul].reach); Stand(paul, new Vector3(4.35f, 0, 2.75f), Landing); }
+            if (from > 3) { SetFence(87); podGlow = .8f; suits[paul].Show(suits[paul].reach); Stand(paul, new Vector3(4.52f, 0, 4.38f), MariaSpot); }
             if (from > 4) suits[maria].Show(suits[maria].reach);
             if (from > 5) suits[luke].Show(suits[luke].reach);
             if (from > 6) { suits[luna].Show(suits[luna].reach); puddle.enabled = true; pink = 1; PuddleLook(); Slick(1); Stand(luna, new Vector3(4.86f, 0, 2.86f), Landing); Put(paul, 3.80f, 3.45f, 90); Put(maria, 3.12f, 2.92f, 90); Put(lyla, 3.22f, 2.22f, 80); Put(luke, 2.72f, 1.78f, 70); }

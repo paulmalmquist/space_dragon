@@ -457,12 +457,26 @@ namespace SpaceDragon.Editor
                 locationPathName = output, options = BuildOptions.StrictMode });
             if (report.summary.result != BuildResult.Succeeded)
                 throw new BuildFailedException("Space Dragon " + target + " build failed: " + report.summary.result);
+            if (target == BuildTarget.StandaloneWindows64) PackStory(output);
             File.WriteAllText((target == BuildTarget.WebGL ? output : Path.GetDirectoryName(output)) + "/build-receipt.json",
                 JsonUtility.ToJson(new BuildEvidence { unityVersion = Application.unityVersion, target = target.ToString(),
                     output = output, bytes = report.summary.totalSize, durationSeconds = report.summary.totalTime.TotalSeconds,
                     result = report.summary.result.ToString() }, true));
             Debug.Log("SPACE_DRAGON_BUILD_OK " + output);
         }
+
+        /// <summary>
+        /// Chapter one's people, places and sounds. They live beside Assets, so the other
+        /// scenes' builds don't carry them, and go into the player that opens with it.
+        /// </summary>
+        static void PackStory(string player)
+        {
+            if (!Directory.Exists("StoryData")) throw new BuildFailedException("Missing StoryData, the files chapter one is told with.");
+            var story = Path.Combine(Path.GetDirectoryName(player), Path.GetFileNameWithoutExtension(player) + "_Data/StreamingAssets/Story");
+            Directory.CreateDirectory(story);
+            foreach (var file in Directory.GetFiles("StoryData")) File.Copy(file, Path.Combine(story, Path.GetFileName(file)), true);
+        }
+
         [Serializable] class BuildEvidence
         {
             public string unityVersion, target, output, result;

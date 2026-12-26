@@ -1,0 +1,74 @@
+# Chapter one, "The Hum": how it's built and checked
+
+SD-156 · [Decision](../decisions/2026-12-25-just-make-the-game.md) · [The chapter as written](../story/storybook/CH01_THE_HUM.md) · Code in `unity/SpaceDragon/Assets/SpaceDragon/Runtime/Story`
+
+One continuous scene, about six minutes, from the title to bed. It runs inside the First Contact player.
+
+## Playing it
+
+| | Keyboard | Controller |
+| --- | --- | --- |
+| Do it, or hold | Space, Enter or the mouse button | A, or the right trigger |
+| Go, steer, point | Arrow keys or WASD | Left stick |
+| Pause | Esc. Space goes on, Esc again closes the game | Start |
+| Sound off and on | M | |
+| Words on screen | C | |
+
+Nothing has to be read and nothing can be lost. Every wait finishes by itself. If nobody presses anything after the title, the chapter still reaches the end, in about seven minutes. The game remembers the last scene and starts there next time.
+
+## What happens, in order
+
+| # | Scene | What the player does |
+| --- | --- | --- |
+| 0 | Title over the back yard, then in through the door | Press |
+| 1 | The countdown. The picture breaks up, a low note, something lands | Each press puts a block on Lyla's tower |
+| 2 | Everybody walks out holding hands | Go forward |
+| 3 | Dad lifts the fence. The armor climbs up his arms | Hold |
+| 4 | The pod hisses, Luna runs to Mom, and the shield goes up | Hold |
+| 5 | Luke runs, climbs, leans too far and slips. Four silver limbs catch him | Go forward, then press |
+| 6 | Luna finds a puddle | Press three times |
+| 7 | The pod opens. Half a dragon stands up in the light. Lyla asks why, then scans it, and the town map unfolds | Point at the sparkly part, three times |
+| 8 | First flight, hand in hand: the lake, the school, the big road and home | Hold to lift off, then steer through seven rings |
+| 9 | The Core on its blanket, seven new places on the map | Press |
+| 10 | Night night | Pat it, three times |
+
+## How it starts
+
+`FirstContactExperience.Start` hands over to `StoryNight` when the chapter's files are there. They live in `unity/SpaceDragon/StoryData`, beside `Assets`, so the other scenes' builds don't carry them. The Editor reads them from there, and `FirstContactProject.BuildWindows` copies them into the player. The older First Contact flow still runs with `-storyOff`, `-phase0Journey`, `-frontDoorRehearsal` or `-firstContactBenchmark`, inside the front door, and in the browser build, which can't read those files.
+
+**Open:** the front door (`StoryBridge`) still opens the older flow. Connecting it needs `StoryNight` to report "pod opened" and "map saved" through `FirstContactProgress`.
+
+## The code
+
+| File | What it holds |
+| --- | --- |
+| `StoryNight.*.cs` | The scenes, one file per part of the night, plus the clock, controls, camera and prompts |
+| `StoryRig`, `StoryCast` | The five people: recorded motion, and looking, reaching, holding hands and talking on top |
+| `StorySuit` | Suits that grow from where the light first touches |
+| `StorySet`, `StoryProps`, `StoryLook` | Places with light worked out beforehand, loose things, and live light, lens and color |
+| `StoryFx`, `StoryGhost` | Everything made of light, including the dragon and the town map |
+| `StoryVoice` | Voices with mouth shapes, music and sound |
+| `StoryPaint`, `StoryFiles` | Materials copied from ones the scene already ships, so the engine keeps the shader versions they need. The file readers |
+
+`Advance` moves everything by one step of time. It doesn't use Unity's own animation or coroutines, so the chapter can be run faster than real time, stopped anywhere and photographed.
+
+**Don't add serialized fields to MonoBehaviours that already ship** when testing a new DLL in an old player: a release player can't read a changed layout.
+
+## Checking it
+
+These switches go on the player's command line.
+
+| Switch | What it does |
+| --- | --- |
+| `-storyAuto 1` | Plays itself |
+| `-storyBeat 5` | Starts at scene 5 from the table |
+| `-storySnap "2.5,8,30" -storyOut folder` | Runs to those seconds as fast as it can and saves a picture at each |
+| `-storyFilm 12 -storyFrom 0 -storyUntil 60 -storyOut folder` | Saves every frame at 12 a second |
+
+`cues.txt` in the output folder lists every line, cut and scene with its time. It also lists `jump` whenever a head, hand, foot or hip changes speed faster than a body can. A clean run has jumps only at scene changes.
+
+While someone plays, `story-notes.txt` beside the game records frame rate, the slowest frame and drawing scale every two seconds. It stays on that computer. If the rate drops under 46 a second for four seconds, the game draws a little less sharply and skips lens blur.
+
+## Making the files again
+
+[tools/story](../../tools/story/README.md) makes everything in `unity/SpaceDragon/StoryData`: people, motion, suits, places, town, voices, sound and flat pictures. Sources and licenses are in the [notice](../../unity/SpaceDragon/StoryData/NOTICE.md) beside the files.

@@ -1,0 +1,19 @@
+// The door from First Contact into the chapter, for checks that leave Runtime/Story out.
+// The chapter itself is compiled by tools/unity/story-compile.
+using System.Collections;
+using UnityEngine;
+
+namespace SpaceDragon.FirstContact
+{
+    internal static class StoryShots
+    {
+        public static string Argument(string flag) => null;
+        public static IEnumerator Take(Camera lens, string list, Transform hero) { yield break; }
+    }
+
+    internal static class StoryNight
+    {
+        public static bool Wanted => false;
+        public static void Begin(Camera lens, Transform hero) { }
+    }
+}

@@ -10,7 +10,8 @@ export const routes = {
     'At 320 × 180 and 640 × 240, read the opening and return hints. Toggle F3 before and after installation. Open Walk and return. Check that the title never opens Walk, that Pause scrolls to the last setting, and that Help, Lift together and Put away are reachable in Space Blocks and Archive. Repeat at 1280 × 720.',
     'Hold W while opening Walk. Use the stairs and switch views before releasing. The floor and marker must follow the buttons without drifting, including after switching windows. Turn both floors in Overview at 320 × 180, 390 × 844 and 1280 × 720. Keep the whole floor above the controls. At the porch, check the return from Pause and from installation.',
     'Put Space Blocks away. Step back and ask for directions once. Walk back manually, reopen and put away again. Step away. One press should face the bin and the next should move together. Keep fitted blocks and hints across a reload. Check Archive replay separately.',
-    'In a disposable test profile, interrupt a Space Blocks save. Restore storage between focus loss and suspension, then reload before a normal quit. Repeat in the opposite order. Keep the fitted block and hint without a second pod reward.'
+    'In a disposable test profile, interrupt a Space Blocks save. Restore storage between focus loss and suspension, then reload before a normal quit. Repeat in the opposite order. Keep the fitted block and hint without a second pod reward.',
+    'Play chapter one from the title to bed, once by itself and once by hand (docs/plans/astra/12-play-the-first-night.md). Listen to every voice. Note the frame rate of each scene. The older checks above run with -storyOff.'
   ]],
   TownDrive: ['Town Drive','Front door · van · aisle 55','TownDrive/Generated/TownDrive.unity',[
     'Run all 17 views from the hall. Board, wake the dash, steer and brake. The wheel clears the sightline, mirrors move correctly and road noise changes inside.',
@@ -75,12 +76,13 @@ export const menuNames=['First Contact','Map and travel','Mission rehearsal','Fu
   'Story and dialogue','Cinematic transitions','Music and sound','Learning and assistance',
   'Save and recovery','Art and asset approval','Device and comfort','Build and release'];
 
-export const roots=['unity/SpaceDragon/Assets/','assets/game/','assets/source/','public/assets/'];
+export const roots=['unity/SpaceDragon/Assets/','assets/game/','assets/source/','public/assets/','unity/SpaceDragon/StoryData/'];
 export function route(path) {
   const root=roots.find(s=>path.startsWith(s));
   if(!root || path.endsWith('.meta')) return;
   const p=path.slice(root.length).replace(/^SpaceDragon\//,'');
   const assign=(label,...ids)=>({label,ids});
+  if (root===roots[4] || /^Runtime\/Story\//.test(p)) return assign('Chapter one, The Hum',home);
   if (root===roots[0]) {
     // Story hosts every route. Check before the ship rule, as the title also
     // has an Oscar picture and is shared with the other seven scenes.
