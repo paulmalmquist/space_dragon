@@ -2,6 +2,10 @@
 
 **Run this in the cloud, after [Paul's setup](#pauls-setup-once).** Branch: `build/unity-cloud`. The [shared rules](README.md#rules-every-prompt-shares) apply. By doing the setup, Paul approves Unity's build service on its free minutes. If the four keys aren't there yet, say so in one line and stop.
 
+## Which target to use
+
+The [two manual targets](../../reports/2026-12-26-cloud-targets/README.md) use the same `build/together` revision. **First Contact WebGL** supplies gameplay screenshots, clips and the family site. **First Contact Windows x64** on a physical GPU is the reference for lighting, materials and frame time. Use `-storyOff` on Windows to compare the same First Contact route as the web player. A browser frame rate cannot pass the Windows quality check. Keep publishing separate from capture.
+
 ## The goal
 
 The game gets built, opened and photographed with the Lenovo off. The night shift sees its new models in the real game, and Paul can open the latest version in a browser.
@@ -34,7 +38,7 @@ Answer these before building anything around them. If either answer is no, stop 
   - The cars keep the material names that Unity uses for paint, wheels and brake lights. Racks and spoilers were checked against `TownDriveFleetRacks.cs`.
   - Swap the fighter in before `SpawnWave` makes the enemy three times bigger. The slot loader refuses any other scale and keeps the old one.
 - **Pictures of the real game,** old beside new, on the workshop's page. The night shift's judge looks at those now, not only at Blender's.
-- **A speed check that needs nothing installed.** Opening the build on the Lenovo with one extra word in the address shows its frame time after a minute, on that screen only. It sends nothing anywhere.
+- **A native speed check.** Run the Windows player on the Lenovo with the home review switch. The full minute of frame intervals stays on that machine.
 - **A minute budget.** Every report says what the build used and what's left. Stop for the month at 150 Windows or 80 Linux minutes.
 
 Add Town Drive once First Contact works. Leave the other scenes for later.
