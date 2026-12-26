@@ -25,3 +25,9 @@ Remote 60fbc75 extended the plan during testing. A second build and comparison b
 ## 1 · Scene generators
 
 03deb0e adds independent SD_HOUSE_LOOK / SD_TOWN_LOOK selections, off unless full or lite. Per-scene cloned URP renderer and pipeline, Forward+, half-resolution SSAO in full and quarter with shorter shadows in lite, HDR grading, ACES, time-of-day white balance, vignette and flare. House adds five room probes, box projection, blending and 2048 soft shadows. The APV-only path requests graphics and checks fresh probe data, falling back to legacy lighting on failure. Ten tier checks added. Build and bake evidence follows separately. Space Blocks shares the house pipeline. Story still has its own renderer.
+
+## 2 · Model connections
+
+26f0cfa and 6c04856 connect eight slots through NightShiftSlots with separate static three-level prefabs and retain v0 originals. SD_NIGHT_MODELS=1 trials the eight without changing slots.json. Geometry and card hashes checked across 24 exports. Checked paint, wheel and lamp roles in the import logic and sampled the three vehicle roof surfaces. The trial SUV has 10 mm more rubber pad depth to meet its distant roof. Fighter replacement precedes wave scaling. Matched Windows model cameras use -nightShiftViews followed by an absolute, fresh local directory. No family save is used. Planned pairs are home.{sofa,tv,desk,shelves}, traffic.{sedan,suv,van} and dogfight.fighter.
+
+Two fresh GPT-6 agent sessions independently scored 10/10 each in the Blender night-shift calibration. Each point requires both shuffled orders. Only anonymous local images and briefs reach the readers. This is automated visual review, not a family playtest.
