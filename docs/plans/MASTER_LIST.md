@@ -34,7 +34,7 @@ Values are from the receipts linked in each row's section, read on December 27, 
 | 5 | [LY-01 to LY-03](#g11--lylas-scan-across-her-chapters) Lyla's scan marks weak spots and reveals enemy and area information | 9 | Not built. The only scan is The Hum's pod scan: point at the sparkly part three times, with help after ten idle seconds | Every enemy type has a weak spot the scan marks; every enemy and every chapter's open area gives its information as pictures and sound, never text | Write the scan's rules and tests outside Unity on top of The Hum's scanner, ready for CH03's first machine and CH06, where Lyla leads |
 | 6 | [FC-03](#g2--first-contact-older-route-house-pod-and-space-blocks) / [TD-06](#g3--town-drive) Photoreal look tier on by default | 6 | Built behind `SD_HOUSE_LOOK` and `SD_TOWN_LOOK`, off. Every default scene still has no ambient occlusion and grades in low dynamic range | Tier on, after the fixed views win a blind vote and frame time holds | Lenovo: bake, capture the 17 fixed views on and off, run the blind ballots |
 | 7 | [FC-04](#g2--first-contact-older-route-house-pod-and-space-blocks) / [TD-08](#g3--town-drive) / [DF-08](#g5--dogfight) Eight winning models in the game | 6 | 8 of 8 won blind votes in Blender staging, 0 of 8 switched on | Each one wins again in the real game view and switches on | `SD_NIGHT_MODELS=1` trial captures on the Lenovo, then a vote per slot |
-| 8 | [DF-10](#g5--dogfight) Dogfight before-and-after clip | 6 | 0 side by sides. The only clips are First Contact WebGL previews | One 30-second side by side per Dogfight build ([quality loop](quality-loop.md#the-before-and-after-clip)) | Prompt 13 after the next Dogfight rebuild, or a cloud Dogfight target |
+| 8 | [DF-10](#g5--dogfight) Dogfight before-and-after clip | 6 | 0 side by sides. First Contact has a Windows movie and archived WebGL previews | One 30-second side by side per Dogfight build ([quality loop](quality-loop.md#the-before-and-after-clip)) | Prompt 13 after the next Dogfight rebuild, or a cloud Dogfight target |
 | 9 | [DF-06](#g5--dogfight) Recorded flight sound heard | 6 | Five licensed cues in the code, never played in a build | Heard in a build, no 8-bit cue left in flight, mix within 2 dB of the December 25 all-on mix (−23.7 dBFS) *(proposed)* | Prompt 14 with the next Dogfight rebuild |
 | 10 | [TD-01](#g3--town-drive) Street frame spikes | 6 | p95 12.18 ms, but one 63.36 ms frame at 22.33 s and an 88.07 ms transition | No frame over 33 ms in a one-minute sample, slowest 1% under 25 ms ([quality loop](quality-loop.md#motion)) | Find what loads at 22 s; move it earlier (prompt 11 already started this with `SD_TOWN_MOTION`) |
 | 11 | [FC-05](#g2--first-contact-older-route-house-pod-and-space-blocks) / [TD-15](#g3--town-drive) Texture detail | 6 | No tool | About 5 pixels a centimetre indoors up close, 2.5 on the street ([quality loop](quality-loop.md#the-bar-as-things-a-machine-can-check)) | A texel-density check over the scene exports, outside Unity |
@@ -105,8 +105,8 @@ CH02 The Passenger, the first mission, has no scene yet. That's story work, not 
 | **M3** Engine-free rule tests and parity harnesses | Game rules step for step | Cloud and GitHub | 346 Dogfight, 101 First Contact, 128 town journey, 22 stamp, others |
 | **M4** Unity EditMode tests | The same in the real engine | Lenovo, cloud build | Last counts December 25 |
 | **M5** Blind ballots ([night shift](../../tools/night_shift/README.md)) | Two fresh agent readers pick between shuffled before and after views, in both orders | Cloud | Readers 10/10 on calibration |
-| **M6** Cloud WebGL verify ([cloud targets](../reports/2026-12-26-cloud-targets/README.md)) | Pod, scan, desk, pause, reload, one reward; five stills and a silent clip | GitHub and Unity Build Automation | First Contact only |
-| **M7** Clip tool ([clip](../../tools/clip/README.md)) | Fixed 30-second routes, side by side by code word | Lenovo; offline 60-step recorder (ORBIT) on Windows | First Contact WebGL previews only |
+| **M6** Cloud WebGL verify ([cloud targets](../reports/2026-12-26-cloud-targets/README.md)) | Pod, scan, desk, pause, reload, one reward and stamped stills | GitHub and Unity Build Automation | First Contact only |
+| **M7** Clip tool ([clip](../../tools/clip/README.md)) | Scripted 2–3 minute gameplay clips at 60 fps and separate 30-second comparisons | Unity Windows | [First Contact ORBIT](../reports/2026-12-27-offline-capture/README.md) through the town map |
 | **M8** First-night checks ([receipt](../reports/2026-12-25-first-night/README.md)) | Plays itself, idle run, body-part jumps, speech recognizer on every line | Wine, no graphics card | December 25 |
 | **M9** Human play | Feel, fun, being stuck, sound | The family's computer | Not yet. Kept separate from M1 to M8 always |
 | **Missing** | Texture density, foot sliding, camera spring outside the Dogfight, loudness per scene, picture contrast of the hero | Nowhere | See the gap table |
@@ -292,8 +292,8 @@ The places where the game is built, measured, watched and judged.
 | --- | --- | --- | --- | --- |
 | RV2-01 | WebGL builds pass | Each push to the target builds | #1 to #3 failed on compile errors; #4 to #6 passed | MEETS |
 | RV2-02 | Windows target timed | M1 numbers from a cloud Windows player | Configured; no timing in a receipt | NOT MEASURED |
-| RV2-03 | Scenes covered | Every gameplay environment has a target | First Contact only (older route) | BELOW |
-| RV2-04 | Inside the monthly limit | Under 150 build minutes a month | 13 minutes on the three failed builds, rounded up; total for #4 to #6 not recorded | NOT MEASURED |
+| RV2-03 | Scenes covered | Every gameplay environment has a target | First Contact only. WebGL uses the older route and Windows #2 plays The Hum | BELOW |
+| RV2-04 | Inside the monthly limit | Under 150 build minutes a month | [77 minutes used through Windows #2](../reports/2026-12-27-offline-capture/README.md), 73 left | MEETS |
 
 ### R3 · Before-and-after clips
 
@@ -302,8 +302,8 @@ The places where the game is built, measured, watched and judged.
 | ID | Sub-feature | Standard | Today | Status |
 | --- | --- | --- | --- | --- |
 | RV3-01 | Dogfight side by side | One per Dogfight build, 1920 × 540 at 30 fps, 30 s | 0 | NOT BUILT |
-| RV3-02 | First Contact preview | One per cloud web build | 3 (COMET, PULSAR, AURORA); 12 fps previews, about 13.5 s, software renderer | MEETS (preview) |
-| RV3-03 | Full-speed recording | 60 fixed steps a second with sound (ORBIT) | Built on `capture/offline-60`; no Windows run in a receipt | NOT MEASURED |
+| RV3-02 | First Contact preview | Retain earlier browser previews and use new WebGL builds for stills | COMET, PULSAR and AURORA remain available | ARCHIVED |
+| RV3-03 | First Contact offline recording | 2–3 minutes at 60 fixed steps a second with game sound | [ORBIT · Windows #2](../reports/2026-12-27-offline-capture/README.md) · 9,607 frames, 160.117 seconds, bedroom through map | MEETS (capture) |
 
 ### R4 · Code word stamp
 
