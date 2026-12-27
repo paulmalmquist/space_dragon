@@ -9,7 +9,8 @@ namespace SpaceDragon.TownDrive.Runtime
         // The standalone Windows launcher opts in. The existing campaign
         // journey, lab, ECHO recording and v001 comparison keep their slots.
         private bool PrologueRequested => storyStore == null
-            && Array.IndexOf(Environment.GetCommandLineArgs(), "-townPrologue") >= 0
+            && (Array.IndexOf(Environment.GetCommandLineArgs(), "-townPrologue") >= 0 ||
+                string.Equals(Environment.GetEnvironmentVariable("SD_TOWN_MAP"), "v002", StringComparison.OrdinalIgnoreCase))
             && !string.Equals(Environment.GetEnvironmentVariable("SD_TOWN_MAP"), "v001", StringComparison.OrdinalIgnoreCase);
 
         private TownDriveAfternoonView afternoonView;
@@ -154,7 +155,7 @@ namespace SpaceDragon.TownDrive.Runtime
                 if (!run.Progress.CanDrive) Verify(session.State.speed == 0 && run.Parked, "Belt lock failed.");
                 if (run.Phase == AfternoonPhase.Buckling && run.Belt.elapsed >= 2 && Math.Abs(run.Belt.Tongue - .5) < .06)
                     Verify(session.Interact(), "Missed belt action.");
-                if (run.CanSkip(session.State.routeS) && skipped != run.Stop && run.Seconds > 6)
+                if (run.CanSkip(session.State.routeS) && skipped != run.Stop && run.Seconds > 8.5)
                 {
                     skipped = run.Stop;
                     NextApproach();

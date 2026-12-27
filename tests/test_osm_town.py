@@ -11,6 +11,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools" / "osm_town"))
 sys.path.insert(0, str(ROOT / "tools" / "osm_town" / "fixtures"))
 import check  # noqa: E402
+import drive  # noqa: E402
 import make_tiny_town  # noqa: E402
 import osm_town  # noqa: E402
 
@@ -20,6 +21,25 @@ def build(raw=None, config=None):
 
 
 class LayoutTests(unittest.TestCase):
+    def test_access_lanes_match_only_their_own_unnamed_ways(self):
+        roads = [{"id": 8, "points": [[0, 3], [10, 3]], "name": ""},
+                 {"id": 9, "points": [[0, 0], [10, 0]], "name": ""}]
+        span = {"fromS": 0, "toS": 10, "label": "Access lane", "wayIds": [8], "invented": False}
+        data = {"route": {"length": 10, "streetSpans": [span],
+                          "samples": [{"x": i, "z": 0, "s": i} for i in range(11)]}}
+        result = osm_town.compare_with_drive({"roads": roads}, data)["spans"][0]
+        self.assertEqual(3, result["offsetP95M"])
+        span["wayIds"] = [99]
+        self.assertFalse(osm_town.compare_with_drive({"roads": roads}, data)["spans"][0]["mapped"])
+
+    def test_turnarounds_have_no_heading_flip_and_fit_the_aisle(self):
+        path, delta, radius = drive.curve((0, 0), (0, 20), (0, 0))
+        self.assertLess(radius, 3)
+        self.assertAlmostEqual(delta, -math.pi)
+        headings = [drive.yaw(p, q) for p, q in zip(path, path[1:])]
+        self.assertTrue(all(abs(drive.angle(a, b)) < .3 for a, b in zip(headings, headings[1:])))
+        self.assertTrue(all(osm_town.polyline_distance(p, [(0, 0), (0, 20)]) < 3 for p in path))
+
     def test_same_input_gives_the_same_layout(self):
         self.assertEqual(build()["contentHash"], build()["contentHash"])
 

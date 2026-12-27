@@ -173,6 +173,8 @@ namespace SpaceDragon.TownDrive
                 {
                     if(leader.id==vehicle.id||leader.direction!=vehicle.direction)continue;
                     double gap=Ahead(vehicle.s,leader.s,vehicle.direction);if(gap>110)continue;
+                    // Let one driver leave a shared stop line first when two mapped lanes merge.
+                    if (route.Data.mappedSignalS != null && gap == 0 && string.CompareOrdinal(vehicle.id, leader.id) < 0) continue;
                     if(Math.Abs(LaneOffset(leader.s,vehicle.lane)-LaneOffset(leader.s,leader.lane))>2.15)continue;Limit(gap-7.6,leader.speed);
                 }
                 if(onRoad)

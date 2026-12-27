@@ -225,7 +225,11 @@ namespace SpaceDragon.TownDrive
                 foreach (var car in traffic.Vehicles)
                 {
                     double ahead = car.s - s;
-                    if (ahead <= 0 || ahead > 75 || car.direction < 0 || car.lane != 0 || gap < 18) continue;
+                    if (ahead <= 0 || ahead > 75 || car.direction < 0 || gap < 18) continue;
+                    // Mapped traffic keeps its original lane index at a merge.
+                    // Follow the physical lane that DriveTraffic renders here.
+                    var road = route.Data.sections[route.PointAtDistance(car.s).sectionIndex];
+                    if (road.oneWay && Math.Min(road.lanes - 1, car.lane) != road.lanes / 2) continue;
                     limit = Math.Min(limit, Math.Max(0, car.speed + (ahead - 8) / 1.5));
                 }
             }

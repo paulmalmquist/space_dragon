@@ -26,6 +26,30 @@ namespace SpaceDragon.TownDrive.Runtime.Tests
         }
 
         [Test]
+        public void TwoDriversLeavingTheSameStopLineCanMerge()
+        {
+            var route = new DriveRoute(data.route);
+            var traffic = new DriveTraffic(route, 2);
+            var section = Array.Find(data.route.sections, r => !r.oneWay && r.endS - r.startS > 140);
+            Assert.That(section, Is.Not.Null);
+            for (int i = 0; i < 2; ++i)
+            {
+                var car = traffic.Vehicles[i];
+                car.s = section.startS + 24;
+                car.lane = i;
+                car.speed = 0;
+            }
+            var parked = new DriveState { x = 100000, z = 100000 };
+            for (int i = 0; i < 200; ++i)
+            {
+                parked.elapsedSeconds += .1;
+                traffic.AdvanceTo(parked);
+                if (Math.Abs(traffic.Vehicles[0].s - traffic.Vehicles[1].s) >= 7.5) return;
+            }
+            Assert.Fail("Both drivers waited for the other after the light changed.");
+        }
+
+        [Test]
         public void DriveFromTheHallThroughBothPickupsWithTheActualPilotControls()
         {
             var session = Open();
@@ -44,7 +68,7 @@ namespace SpaceDragon.TownDrive.Runtime.Tests
                     Assert.That(session.Interact(), Is.True);
                     ++presses;
                 }
-                if (trip.CanSkip(session.State.routeS) && trip.Seconds > 6)
+                if (trip.CanSkip(session.State.routeS) && trip.Seconds > 8.5)
                 {
                     Assert.That(session.SkipToApproach(), Is.True);
                     ++skipped;

@@ -494,7 +494,9 @@ namespace SpaceDragon.TownDrive.Runtime
             planting?.Tick(frame.position, leftHome && entry != null, session.Paused ? 0 : (float)dt);
             bool close = cabin || (frame.position-playerRoot.position).sqrMagnitude < 25;
             cockpit.Show(close, session.CabinPowered);
-            dashboard?.Update(displayedSpeed);
+            bool inPark = (session.Departure?.OnFoot == true || session.Garden != null && !session.LotDrive ||
+                afternoonView != null && Math.Abs(session.State.speed) < .01) && Math.Abs(displayedSpeed) < .01;
+            dashboard?.Update(displayedSpeed, inPark);
             TickMappedRoad();
             if (session.Garden == null) RenderPopulation();
             roadSound?.Tick(trafficSnapshot, session.Departure, displayedSpeed, cabin,
