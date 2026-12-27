@@ -155,7 +155,8 @@ def build(member):
         trim = material('paul.trim', (.05, 0, 0), emit=(1, 0, 0), strength=2.5)
         parts.append(band('paul.brow', size, WRAP - .08, lambda a: visor_edges(a)[1] + .01, lambda a: visor_edges(a)[1] + .03, 1.016, trim, .002, up=2))
     elif member == 'maria':
-        trim = material('maria.trim', (.6, .5, .9), emit=(.78, .65, 1), strength=4)
+        # A soft glow: the collar sits at the neck, and a bright one would light whatever is under it.
+        trim = material('maria.trim', (.6, .5, .9), emit=(.78, .65, 1), strength=1.5)
         parts.append(ring('maria.collar', neck_r * size[0] * .9, neck_r * size[1] * .9, neck_z, .007, trim))
     elif member == 'luke':
         trim = material('luke.gold', (.9, .62, .2), metallic=1.0, rough=.18)
