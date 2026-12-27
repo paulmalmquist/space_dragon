@@ -280,13 +280,26 @@ export const clipsPage = slug => `https://github.com/${slug}/tree/${RESULTS_BRAN
 export const rawUrl = (slug, folder, file) => `https://github.com/${slug}/raw/${RESULTS_BRANCH}/${CLIPS_DIR}/${folder}/${file}`;
 
 export function clipIndex(entries, slug) {
-  const rows = [...entries].sort((a, b) => (b.madeAt || '').localeCompare(a.madeAt || '')).map(e => {
+  const ordered = [...entries].sort((a, b) => (b.madeAt || '').localeCompare(a.madeAt || ''));
+  const latest = new Map();
+  for (const e of ordered) {
+    const scene = e.engine === 'Unity WebGL' ? 'First Contact' : e.after ? 'Dogfight' : sceneNames.get(e.scene);
+    if (!scene || latest.has(scene) || !e.video) continue;
+    const build = e.after || e;
+    const engine = e.engine === 'Unity WebGL' ? 'WebGL' : 'Windows';
+    const file = engine === 'WebGL' && e.preview ? e.preview : e.video;
+    const label = [engine, build.codeWord, build.commit.slice(0, 7), e.fps === 60 ? '60 fps' : ''].filter(Boolean);
+    latest.set(scene, `[${label.join(' · ')}](${rawUrl(slug, e.folder, file)})`);
+  }
+  const scenes = [...sceneNames.values(), 'Relay Run', 'Luke’s Playground', 'Luke’s Arena', 'Launch Lab', 'Orbit Lab'];
+  const rows = ordered.map(e => {
     if (e.engine === 'Unity Windows' && sceneNames.has(e.scene)) {
       const commit = `[${e.commit.slice(0, 12)}](https://github.com/${slug}/commit/${e.commit})`;
       return [
         `## ${sceneNames.get(e.scene)} · ${e.codeWord} · Unity Windows · ${e.madeAt.slice(0, 10)}`, '',
         `**[Watch at 60 fps with recorded game sound](${rawUrl(slug, e.folder, e.video)})**`, '',
-        `${e.width} × ${e.height} · ${e.frames.toLocaleString('en-US')} frames · Unity ${e.unityVersion} · ${commit}`, '',
+        `${Math.floor(e.frames / 3600)}m ${Math.floor(e.frames / 60) % 60}s · ${e.width} × ${e.height} · ${e.frames.toLocaleString('en-US')} frames · Unity ${e.unityVersion} · ${commit}`, '',
+        ...(e.sheet ? [`![${e.codeWord} · Unity Windows · ${e.commit.slice(0, 12)} · gameplay](${e.folder}/${e.sheet})`, ''] : []),
       ].join('\n');
     }
     if (e.engine === 'Unity WebGL') {
@@ -313,7 +326,11 @@ export function clipIndex(entries, slug) {
     return [title, '', ...(e.preview ? [`![${word(e.before)} on the left, ${word(e.after)} on the right](${e.folder}/${e.preview})`, ''] : []), line, ''].join('\n');
   });
   return ['# Space Dragon gameplay clips and screenshots', '',
-    'Newest first. Dogfight comparisons show the earlier build on the left and the new build on the right. A phone may download the full video before playing.', '',
+    'Unity recordings only. Three.js Dogfight and the Babylon.js labs are separate browser references.', '',
+    '| Scene | Latest Unity video here |', '| --- | --- |',
+    ...scenes.map(scene => `| ${scene} | ${latest.get(scene) || 'No Unity video here'} |`), '',
+    'These are scripted captures. Match the scene, engine and revision before comparing builds. Playback speed does not measure frame time.', '',
+    'All captures below are ordered by recording time (UTC). A newer screenshot does not replace an older video.', '',
     ...(rows.length ? rows : ['No clips yet.', ''])].join('\n');
 }
 
@@ -339,7 +356,7 @@ function refreshIndex(target, slug) {
   writeFileSync(join(root, 'README.md'), clipIndex(entries, slug));
 }
 
-export function publishOffline(results, capture, expectedCommit) {
+export function publishOffline(results, capture, expectedCommit, selection) {
   const { target, slug } = resultsWorktree(results);
   const { name, entry, file } = offlineCapture(resolve(capture), expectedCommit);
   const dir = join(target, CLIPS_DIR, name);
@@ -350,6 +367,20 @@ export function publishOffline(results, capture, expectedCommit) {
     const out = join(dir, entry.video);
     copyFileSync(file, out);
     verifyMovieHash(out, entry);
+    if (selection !== undefined) {
+      // Always decode the reviewed frames from the verified movie itself.
+      const frames = selection.split(',').map(Number);
+      if (frames.length !== 24 || frames.some((n, i) =>
+        !Number.isInteger(n) || n < 0 || n >= entry.frames || (i && n <= frames[i - 1])))
+        fail('Select 24 increasing frame numbers from the verified film.');
+      const select = frames.map(n => `eq(n,${n})`).join('+');
+      entry.sheet = entry.video.replace(/\.mp4$/, '-contact-sheet.jpg');
+      entry.sheetFrames = frames;
+      const jpg = join(dir, entry.sheet);
+      execFileSync(ffmpeg(), ['-nostdin', '-n', '-v', 'error', '-i', out, '-vf',
+        `select='${select}',scale=320:180,tile=4x6`, '-frames:v', '1', '-q:v', '2', jpg], { windowsHide: true });
+      entry.sha256[entry.sheet] = sha(jpg);
+    }
     save(join(dir, 'offline.json'), entry);
     refreshIndex(target, slug);
   } catch (error) {
@@ -439,8 +470,8 @@ async function main([command, ...rest]) {
     return;
   }
   if (command === 'publish-offline') {
-    if (rest.length < 2 || rest.length > 3) fail('Use publish-offline <lenovo/results worktree> <capture folder> [full commit].');
-    return publishOffline(rest[0], rest[1], rest[2]);
+    if (rest.length < 2 || rest.length > 4) fail('Use publish-offline <lenovo/results worktree> <capture folder> [full commit] [24 comma-separated frame numbers].');
+    return publishOffline(...rest);
   }
   fail('Use film, compare, both, list, publish, publish-web, verify-offline or publish-offline.');
 }
