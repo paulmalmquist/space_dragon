@@ -392,7 +392,7 @@ def verify_windows(archive, revision):
         raise Stop("Missing Windows build stamp.")
     stamp = json.loads(archive.read(stamps[0]).decode("utf-8-sig"))
     if stamp.get("commit") != revision or not re.fullmatch("[A-Z]{3,12}", stamp.get("codeWord", "")):
-        raise Stop("Windows player revision differs from the WebGL export.")
+        raise Stop("Windows player revision differs from the requested commit.")
     prefix = stamps[0][:-len("build-code-word.json")]
     players = [name for name in files if name.startswith(prefix) and name.lower().endswith(".exe")
                and "/" not in name[len(prefix):] and name[:-4] + "_Data/globalgamemanagers" in files]
@@ -401,6 +401,7 @@ def verify_windows(archive, revision):
     if players[0][:-4] + "_Data/StreamingAssets/Story/motion.sda" not in files:
         raise Stop("Missing Windows chapter motion.")
     print(f"Verified {stamp['codeWord']} · Unity Windows x64 · {revision[:12]} · player, data and chapter")
+    return players[0], stamp
 
 
 def matching_web_revision(client, number):
@@ -509,14 +510,20 @@ def main():
     native = commands.add_parser("windows")
     native.add_argument("--web-number", type=int, required=True)
     native.add_argument("--output", type=Path, required=True)
-    for command in ("build", "fetch"):
+    for command in ("build", "fetch", "film", "refilm"):
         run = commands.add_parser(command)
         run.add_argument("--revision", required=True)
         run.add_argument("--output", type=Path, required=True)
-        if command == "fetch":
+        if command in ("fetch", "refilm"):
             run.add_argument("--number", type=int, required=True)
     args = parser.parse_args()
     client = Unity(os.environ)
+    if args.command in ("film", "refilm"):
+        client.select(WINDOWS)
+        if args.command == "film" and (os.environ.get("GITHUB_REF") != "refs/heads/" + BRANCH or
+                                      args.revision != os.environ.get("GITHUB_SHA") or
+                                      os.environ.get("GITHUB_RUN_ATTEMPT") != "1"):
+            raise Stop("Film only submits the integration branch workflow commit once.")
     if args.command == "logs":
         if args.number is None:
             logs(client)
@@ -524,7 +531,7 @@ def main():
             diagnostics(client, args.number)
         else:
             raise Stop("Expected a positive build number.")
-    elif args.command == "fetch":
+    elif args.command in ("fetch", "refilm"):
         fetch(client, args.revision, args.output, args.number)
     elif args.command == "inspect":
         failed = False

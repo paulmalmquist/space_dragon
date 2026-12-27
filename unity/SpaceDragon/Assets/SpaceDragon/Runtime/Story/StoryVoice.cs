@@ -18,10 +18,11 @@ namespace SpaceDragon.FirstContact
             public string name;
             public int rate, channels, samples, at, mouthAt, mouths;
             public AudioClip clip;
+            public float[] decoded;
             public float Seconds => samples / (float)rate;
         }
 
-        private sealed class Layer { public AudioSource source; public float goal, now, speed, level; public string name; }
+        private sealed class Layer { public Track track; public AudioSource source; public float goal, now, speed, level; public string name; }
 
         private readonly byte[] pack;
         private readonly Dictionary<string, Take> takes = new Dictionary<string, Take>();
@@ -37,7 +38,7 @@ namespace SpaceDragon.FirstContact
             // Keep every clip in sync, including dialogue already under way.
             silenced = !silenced;
             foreach (var source in pool) source.mute = silenced;
-            foreach (var layer in layers.Values) layer.source.mute = silenced;
+            foreach (var layer in layers.Values) if (layer.source != null) layer.source.mute = silenced;
         }
 
         private double clock;
@@ -48,6 +49,7 @@ namespace SpaceDragon.FirstContact
 
         public StoryVoice(Transform stage)
         {
+            if (OfflineFilm.Requested("first-contact")) OfflineFilm.MixStory = Mix;
             home = new GameObject("Story.sound");
             home.transform.SetParent(stage, false);
             pack = StoryFiles.Bytes("sounds.snd");
@@ -71,7 +73,7 @@ namespace SpaceDragon.FirstContact
 
         private AudioClip Clip(Take take)
         {
-            if (take.clip != null) return take.clip;
+            if (take.clip != null || take.decoded != null) return take.clip;
             var sound = new float[take.samples * take.channels];
             for (int c = 0; c < take.channels; c++)
             {
@@ -88,6 +90,7 @@ namespace SpaceDragon.FirstContact
                     sound[i * take.channels + c] = value / 32768f;
                 }
             }
+            if (OfflineFilm.Requested("first-contact")) { take.decoded = sound; return null; }
             take.clip = AudioClip.Create(take.name, take.samples, take.channels, take.rate, false);
             if (take.clip != null) take.clip.SetData(sound, 0);
             return take.clip;
@@ -103,6 +106,12 @@ namespace SpaceDragon.FirstContact
             if (take == null) { Debug.LogWarning("No sound called " + name); return; }
             Log?.WriteLine(FormattableString.Invariant($"{clock:F3} play {name} {volume:F3} {pitch:F3} {pan:F2}"));
             if (Mute) return;
+            if (OfflineFilm.Requested("first-contact"))
+            {
+                Clip(take);
+                tracks.Add(new Track { take = take, gain = volume, pitch = pitch, pan = pan });
+                return;
+            }
             AudioSource free = null;
             foreach (var source in pool) if (!source.isPlaying) { free = source; break; }
             if (free == null)
@@ -123,16 +132,27 @@ namespace SpaceDragon.FirstContact
             if (!layers.TryGetValue(name, out var layer))
             {
                 if (volume <= 0) return;
-                layer = new Layer { source = home.AddComponent<AudioSource>(), name = name };
-                layer.source.playOnAwake = false; layer.source.spatialBlend = 0; layer.source.volume = 0;
-                layer.source.clip = Clip(this[name]); layer.source.loop = loop; layer.source.pitch = pitch;
-                layer.source.mute = silenced;
-                if (!Mute) layer.source.Play();
+                layer = new Layer { name = name };
+                if (OfflineFilm.Requested("first-contact"))
+                {
+                    Clip(this[name]);
+                    layer.track = new Track { take = this[name], loop = loop };
+                    tracks.Add(layer.track);
+                }
+                else
+                {
+                    layer.source = home.AddComponent<AudioSource>();
+                    layer.source.playOnAwake = false; layer.source.spatialBlend = 0; layer.source.volume = 0;
+                    layer.source.clip = Clip(this[name]); layer.source.loop = loop; layer.source.pitch = pitch;
+                    layer.source.mute = silenced;
+                    if (!Mute) layer.source.Play();
+                }
                 layers[name] = layer;
             }
             Log?.WriteLine(FormattableString.Invariant($"{clock:F3} hold {name} {volume:F3} {seconds:F3} {pitch:F3} {(loop ? 1 : 0)}"));
             layer.goal = volume; layer.speed = Mathf.Abs(volume - layer.now) / Mathf.Max(seconds, .01f);
-            layer.source.pitch = pitch;
+            if (layer.track != null) layer.track.pitch = pitch;
+            else layer.source.pitch = pitch;
         }
 
         public void Hush(float seconds = 1) { foreach (string name in new List<string>(layers.Keys)) Hold(name, 0, seconds); }
@@ -146,10 +166,55 @@ namespace SpaceDragon.FirstContact
                 var layer = pair.Value;
                 layer.now = Mathf.MoveTowards(layer.now, layer.goal, layer.speed * seconds);
                 bool music = pair.Key.StartsWith("m_");
-                if (layer.source != null) layer.source.volume = layer.now * (music ? Duck : 1);
+                float gain = layer.now * (music ? Duck : 1);
+                if (layer.track != null) layer.track.gain = gain;
+                else if (layer.source != null) layer.source.volume = gain;
                 if (layer.now <= 0 && layer.goal <= 0) (done = done ?? new List<string>()).Add(pair.Key);
             }
-            if (done != null) foreach (string name in done) { UnityEngine.Object.Destroy(layers[name].source); layers.Remove(name); }
+            if (done != null) foreach (string name in done)
+            {
+                if (layers[name].track != null) tracks.Remove(layers[name].track);
+                else UnityEngine.Object.Destroy(layers[name].source);
+                layers.Remove(name);
+            }
+        }
+
+        // The same takes, cues, pitch, fades and dialogue ducking as the live
+        // sources. Render 800 stereo sample pairs per step, independent of the
+        // audio device clock (hosted runners can have no output device at all).
+        private sealed class Track
+        {
+            public Take take;
+            public bool loop;
+            public double cursor;
+            public float pitch, gain, pan;
+        }
+        private readonly List<Track> tracks = new List<Track>();
+        private void Mix(float[] buffer)
+        {
+            for (int n = tracks.Count - 1; n >= 0; --n)
+            {
+                Track t = tracks[n];
+                Take sample = t.take;
+                double increment = sample.rate * (double)t.pitch / 48000;
+                float left = t.gain * Mathf.Clamp01(1 - t.pan), right = t.gain * Mathf.Clamp01(1 + t.pan);
+                for (int i = 0; i < buffer.Length; i += 2)
+                {
+                    if (t.cursor >= sample.samples)
+                    {
+                        if (!t.loop) { tracks.RemoveAt(n); break; }
+                        t.cursor -= sample.samples;
+                    }
+                    int index = (int)t.cursor;
+                    float f = (float)(t.cursor - index);
+                    int a = index * sample.channels;
+                    int b = index + 1 < sample.samples ? a + sample.channels : t.loop ? 0 : a;
+                    buffer[i] += left * Mathf.Lerp(sample.decoded[a], sample.decoded[b], f);
+                    if (sample.channels > 1) { a++; b++; }
+                    buffer[i + 1] += right * Mathf.Lerp(sample.decoded[a], sample.decoded[b], f);
+                    t.cursor += increment;
+                }
+            }
         }
 
         public void Pause(bool on) { AudioListener.pause = on; }

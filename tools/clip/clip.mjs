@@ -9,6 +9,8 @@
 //   node tools/clip/clip.mjs publish RESULTS   Copy the newest side by side into a lenovo/results
 //                                              worktree under docs/reports/clips, with a phone index
 //   node tools/clip/clip.mjs publish-web RESULTS CAPTURE   Index the verified First Contact WebGL run
+//   node tools/clip/clip.mjs verify-offline CAPTURE [COMMIT]   Validate one 60 fps Windows film
+//   node tools/clip/clip.mjs publish-offline RESULTS CAPTURE [COMMIT]   Validate, copy and index it
 //
 // Clips are made in the ignored artifacts/clips folder. Paul said on December 26 that privacy
 // doesn't matter for them, so publish puts each side by side on the public repo's
@@ -21,6 +23,7 @@ import { copyFileSync, existsSync, mkdirSync, mkdtempSync, readdirSync, readFile
 import { basename, dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { webCapture } from './web-capture.mjs';
+import { offlineCapture, sceneNames, verifyMovieHash } from './offline-capture.mjs';
 
 const repo = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
 export const archive = () => process.env.SPACE_DRAGON_CLIP_ARCHIVE || join(repo, 'artifacts/clips');
@@ -278,6 +281,14 @@ export const rawUrl = (slug, folder, file) => `https://github.com/${slug}/raw/${
 
 export function clipIndex(entries, slug) {
   const rows = [...entries].sort((a, b) => (b.madeAt || '').localeCompare(a.madeAt || '')).map(e => {
+    if (e.engine === 'Unity Windows' && sceneNames.has(e.scene)) {
+      const commit = `[${e.commit.slice(0, 12)}](https://github.com/${slug}/commit/${e.commit})`;
+      return [
+        `## ${sceneNames.get(e.scene)} · ${e.codeWord} · Unity Windows · ${e.madeAt.slice(0, 10)}`, '',
+        `**[Watch at 60 fps with recorded game sound](${rawUrl(slug, e.folder, e.video)})**`, '',
+        `${e.width} × ${e.height} · ${e.frames.toLocaleString('en-US')} frames · Unity ${e.unityVersion} · ${commit}`, '',
+      ].join('\n');
+    }
     if (e.engine === 'Unity WebGL') {
       const label = `${e.codeWord} · Unity WebGL`;
       const views = ['Home', 'Arrival camera', 'Close camera', 'Pod scan', 'Map linked'];
@@ -319,12 +330,36 @@ function refreshIndex(target, slug) {
   const root = join(target, CLIPS_DIR);
   const entries = [];
   for (const folder of readdirSync(root)) {
-    for (const record of ['side-by-side.json', 'first-contact.json']) {
+    for (const record of ['side-by-side.json', 'first-contact.json', 'offline.json']) {
       const file = join(root, folder, record);
       if (existsSync(file)) entries.push({ ...load(file), folder });
     }
   }
   writeFileSync(join(root, 'README.md'), clipIndex(entries, slug));
+}
+
+export function publishOffline(results, capture, expectedCommit) {
+  const { target, slug } = resultsWorktree(results);
+  const { name, entry, file } = offlineCapture(resolve(capture), expectedCommit);
+  const dir = join(target, CLIPS_DIR, name);
+  if (existsSync(dir)) fail('Already published: ' + dir);
+  mkdirSync(dirname(dir), { recursive: true });
+  mkdirSync(dir);
+  try {
+    const out = join(dir, entry.video);
+    copyFileSync(file, out);
+    verifyMovieHash(out, entry);
+    save(join(dir, 'offline.json'), entry);
+    refreshIndex(target, slug);
+  } catch (error) {
+    rmSync(dir, { recursive: true, force: true });
+    throw error;
+  }
+  const url = rawUrl(slug, name, entry.video);
+  console.log('Prepared', dir, 'and the clips README on', RESULTS_BRANCH);
+  console.log('Phone page:', clipsPage(slug));
+  console.log('This clip:', url);
+  return { dir, name, page: clipsPage(slug), url };
 }
 
 export function publishWeb(results, capture, expectedCommit) {
@@ -396,7 +431,17 @@ async function main([command, ...rest]) {
     if (rest.length !== 2) fail('Use publish-web <lenovo/results worktree> <capture folder>.');
     return publishWeb(rest[0], rest[1], process.env.SPACE_DRAGON_WEB_COMMIT);
   }
-  fail('Use film, compare, both, list, publish or publish-web.');
+  if (command === 'verify-offline') {
+    if (rest.length < 1 || rest.length > 2) fail('Use verify-offline <capture folder> [full commit].');
+    const { entry } = offlineCapture(resolve(rest[0]), rest[1]);
+    console.log('Verified', entry.video, entry.frames, 'frames at 60 fps with recorded game sound.');
+    return;
+  }
+  if (command === 'publish-offline') {
+    if (rest.length < 2 || rest.length > 3) fail('Use publish-offline <lenovo/results worktree> <capture folder> [full commit].');
+    return publishOffline(rest[0], rest[1], rest[2]);
+  }
+  fail('Use film, compare, both, list, publish, publish-web, verify-offline or publish-offline.');
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {

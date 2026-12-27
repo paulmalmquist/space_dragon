@@ -263,6 +263,16 @@ namespace SpaceDragon.TownDrive.Runtime
         }
     }
 
+    // The whole trip takes nearly five minutes. For the offline cut, keep the
+    // driveway, stop sign, both checkpoints and store approach at normal speed.
+    // Only the recorder pauses. Traffic, collisions and driver inputs keep ticking.
+    internal static class TownDriveRoadFilm
+    {
+        internal static bool Include(double metres) =>
+            metres < 42 || (metres >= 380 && metres < 450) ||
+            (metres >= 885 && metres < 970) || metres >= 1300;
+    }
+
     /// <summary>After pause/focus/reset, a held driving key must return neutral before it can re-arm.</summary>
     public sealed class TownDriveInputLatch
     {

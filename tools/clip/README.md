@@ -1,5 +1,25 @@
 # Space Dragon gameplay captures
 
+## Two to three minutes of Unity Windows gameplay at 60 fps
+
+The offline recorder saves one picture for every game step and the game’s own sound. A slow machine can take longer than the movie to record it. The resulting 60 fps describe playback. Measure real-time performance separately.
+
+Give the verifier the folder containing `movie.mp4` and `report.json` from the same capture. Supply the full revision from the Unity build to check the player stamp. Use Node 24, ffprobe and ffmpeg with H.264 and AAC support.
+
+```sh
+node tools/clip/clip.mjs verify-offline artifacts/film "$BUILD_COMMIT"
+node tools/clip/clip.mjs publish-offline ../sd-results artifacts/film "$BUILD_COMMIT"
+```
+
+`verify-offline` reads the files locally. It checks the build, movie hash, dimensions, frame count and ordered events for each route. First Contact starts in the bedroom and reaches the completed map. Town Drive goes to the store and returns. Dogfight reaches victory and restarts.
+
+The [verifier](offline-capture.mjs) checks each picture timestamp, allows H.264 frames to arrive out of display order and checks the AAC sample clock through the final frame. It decodes the movie to catch a blank or frozen third and silent audio. The source of the sound comes from the recorder’s report, either Unity AudioRenderer or the chapter’s Unity StoryVoice mix. Listen and watch to check how the sound matches the action.
+
+- The report records a passing Windows player, scene, Unity version, UTC capture time, build code word, full revision, dimensions, frame rate, frame count, event names and frames, audio details and the SHA-256 of `movie.mp4`.
+- The movie has exactly 7,200–10,800 H.264 frames at 60 fps, 16:9 at 640 × 360 or larger, and one 48 kHz stereo AAC track with 800 samples per channel per frame. Use `-pix_fmt yuv420p -movie_timescale 48000` to preserve exact durations.
+
+`publish-offline` repeats the checks, verifies the copied bytes and refreshes the phone index in the local `lenovo/results` worktree. Only the labeled MP4 and `offline.json` receipt go in the new folder under `docs/reports/clips`. The receipt retains the actual markers. Previous movies, comparisons and WebGL entries stay in the index. The command makes no commit or push.
+
 ## First Contact in Unity WebGL
 
 Extract one [cloud build](../../docs/reports/2026-12-26-cloud-targets/README.md) into an empty `unity/SpaceDragon/Builds/Web`. Keep `build-code-word.json` beside `index.html`. Serve the player with `node tools/unity/serve.mjs`. In a second shell, use the build's full Git revision from Unity for `SPACE_DRAGON_WEB_COMMIT` to check the served stamp against that build.
@@ -17,7 +37,7 @@ Watch the silent pod-to-map clip and look at the five stills. Check that the gam
 node tools/clip/clip.mjs publish-web ../sd-results artifacts/unity/first-contact-web
 ```
 
-The command checks the saved game state after reload, matches the media hashes, and uses ffmpeg and ffprobe to reject blank or frozen captures and unexpected audio. Each filename includes the player's code word, Unity WebGL and the short revision. The six original files and `first-contact.json` go into a new folder under `docs/reports/clips`. Both publishing commands keep First Contact and Dogfight together in the index. Commit and push only the new folder and the updated clips README on `lenovo/results`. The local report, failure images and playable download stay out of the public index.
+The command checks the saved game state after reload, matches the media hashes, and uses ffmpeg and ffprobe to reject blank or frozen captures and unexpected audio. Each filename includes the player's code word, Unity WebGL and the short revision. The six original files and `first-contact.json` go into a new folder under `docs/reports/clips`. All publishing commands keep the scenes together in the index. Commit and push only the new folder and the updated clips README on `lenovo/results`. The local report, failure images and playable download stay out of the public index.
 
 ## Dogfight in Unity Windows
 
@@ -69,6 +89,8 @@ Each clip is made in `artifacts/clips/<date>-<commit>/`, which git ignores: `dog
 Then `node tools/clip/clip.mjs publish <lenovo/results worktree>` copies it to `docs/reports/clips/<date>-<old>-to-<new>/side-by-side.mp4` on the public `lenovo/results` branch (as LFS, like every `.mp4`) and rewrites the list in `docs/reports/clips/README.md`. Paul said on December 26 that privacy doesn't matter for these clips. He opens them on his phone at https://github.com/paulmalmquist/space_dragon/tree/lenovo/results/docs/reports/clips, where each preview plays right in the list. The full video's link may download first on a phone, because GitHub serves LFS videos as plain files. The preview is a normal git file, not LFS, as `.gitattributes` says for `.webp`.
 
 ## Checks
+
+`node --test tests/offline-clip.test.mjs` tests all three event sequences, gaps and drift, and the index. With ffmpeg and ffprobe it also tests frozen pictures, silent audio and a full two-minute synthetic movie in a disposable folder.
 
 `node --test tests/build-clip.test.mjs` checks the trim, the labels, the ffmpeg arguments and the archive, and makes a real side by side from two test videos where ffmpeg is installed. The flight rules run in `tools/unity/dogfight-statetest`. NOT TESTED outside Unity: the clip pilot inside the player, and whether two builds' halves line up frame for frame.
 

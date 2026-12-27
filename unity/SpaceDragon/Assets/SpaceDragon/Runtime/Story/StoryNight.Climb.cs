@@ -284,6 +284,7 @@ namespace SpaceDragon.FirstContact
                 suit.Show(suit.reach * (.45f + .55f * t));
             });
             suit.Show(suit.reach);
+            Recorded("suit-luke", suit.On && mine.age < 5);
             // Hanging there. Perfectly fine. Thinking about it.
             Cut(() => new View(new Vector3(9.85f, .62f, -2.72f), luke.Bone("Spine2").position + new Vector3(.14f, .02f, 0), 50), .5f);
             Watch(luke, () => limbs[0].k1.position);
@@ -453,6 +454,7 @@ namespace SpaceDragon.FirstContact
                 if (t < .85f) fx.sparks.Add(new StoryFx.Spark { at = at + Vector3.up * (drop + .02f), speed = fx.Scatter() * .7f + Vector3.up * .9f - way * .8f, color = new Color(1.2f, .28f, .7f) * .5f, size = fx.Chance(.008f, .018f), life = .7f, fall = 5, drag = .5f, floor = at.y + drop });
             });
             suit.Show(suit.reach);
+            Recorded("suit-luna", suit.On && pink == 1);
             luna.left.Rest(); luna.right.Rest();
             fx.Burst(luna.Bone("Spine1").position, 36, Rose * 1.2f, 1.8f, .012f, .7f, .6f, 2.5f, .04f);
             yield return Wait(.25f);

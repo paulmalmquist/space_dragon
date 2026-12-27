@@ -210,6 +210,11 @@ namespace SpaceDragon.FirstContact
             // Only the native player and the Editor have the chapter files and shot list.
             string pictures = StoryShots.Argument("-storyShots");
             if (pictures != null) { StartCoroutine(StoryShots.Take(gameplayCamera, pictures, player.transform)); return; }
+            if (storyStore == null && OfflineFilm.Requested("first-contact"))
+            {
+                StartCoroutine(FromBedroom());
+                return;
+            }
             if (storyStore == null && StoryNight.Wanted) { StoryNight.Begin(gameplayCamera, player.transform); return; }
 #endif
             movement = new FirstContactPlayer(player, gameplayCamera, podRoot, playerPose);
@@ -808,7 +813,7 @@ namespace SpaceDragon.FirstContact
         private void WindowActivity(bool inactive, ref bool blocked)
         {
 #if UNITY_STANDALONE_WIN && !UNITY_EDITOR
-            if (journey != null) return;
+            if (journey != null || OfflineFilm.Requested("first-contact")) return;
 #endif
             if (nativeBenchmarkRun) return;
             // Walk already pauses the story. Focus and suspension can return in either order.
@@ -824,6 +829,7 @@ namespace SpaceDragon.FirstContact
         private void OnApplicationQuit()
         {
 #if UNITY_STANDALONE_WIN && !UNITY_EDITOR
+            if (OfflineFilm.Requested("first-contact")) return;
             if (journey != null && storyStore == null) { JourneyStore.Cleanup(); return; }
 #endif
             SaveCheckpoint();

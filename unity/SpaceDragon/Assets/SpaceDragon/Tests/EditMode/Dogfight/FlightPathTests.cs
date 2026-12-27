@@ -7,6 +7,70 @@ namespace SpaceDragon.Dogfight.Tests
     /// <summary>The fixed flight behind each build's before-and-after clip.</summary>
     public sealed class FlightPathTests
     {
+        [Test] public void FilmRequiresAnActualMultiWaveWinAndRestart()
+        {
+            var tuning = UnityEngine.ScriptableObject.CreateInstance<DogfightTuning>();
+            try
+            {
+                var waves = new WaveState(tuning);
+                var events = new System.Collections.Generic.List<string>();
+                var progress = new FlightFilmProgress(events.Add);
+                progress.Observe(waves, 1, 0, 0, false);
+                progress.Observe(waves, 1, 0, 0, true);
+                waves.Reset();
+                progress.Restarted(waves, 100);
+                Assert.That(events, Is.EqualTo(new[] { "first-shot", "loss" }));
+
+                for (int i = 0; i < waves.Count; i++)
+                {
+                    progress.Observe(waves, 3, 1, 1, false);
+                    waves.Tick(3, true);
+                }
+                Assert.That(waves.Won, Is.True);
+                progress.Observe(waves, 3, 1, 1, false);
+                progress.Restarted(waves, 8000); // Still on the victory screen.
+                Assert.That(progress.CanFinish(10600), Is.False);
+                waves.Reset();
+                progress.Restarted(waves, 8100);
+                Assert.That(events, Is.EqualTo(new[] { "first-shot", "loss", "first-hit", "first-roll",
+                    "wave-two", "final-wave", "victory", "restart" }));
+                Assert.That(progress.CanFinish(8101), Is.False);
+                Assert.That(progress.CanFinish(8220), Is.True);
+                Assert.That(progress.CanFinish(60 * 170), Is.True);
+            }
+            finally { UnityEngine.Object.DestroyImmediate(tuning); }
+        }
+
+        [Test] public void SingleWaveAndMissingRollCannotPassAnOfflineFlight()
+        {
+            var tuning = UnityEngine.ScriptableObject.CreateInstance<DogfightTuning>();
+            try
+            {
+                tuning.EnableEnemyRoles = false;
+                var waves = new WaveState(tuning);
+                var progress = new FlightFilmProgress(_ => { });
+                waves.Tick(1, true);
+                progress.Observe(waves, 1, 1, 0, false);
+                waves.Reset();
+                progress.Restarted(waves, 300);
+                Assert.That(progress.CanFinish(10500), Is.False);
+                tuning.EnableEnemyRoles = true;
+                waves.Reset();
+                for (int i = 0; i < waves.Count; i++)
+                {
+                    progress.Observe(waves, 4, 2, 0, false);
+                    waves.Tick(3, true);
+                }
+                Assert.That(waves.Won, Is.True);
+                progress.Observe(waves, 4, 2, 0, false);
+                waves.Reset();
+                progress.Restarted(waves, 5000);
+                Assert.That(progress.CanFinish(5120), Is.False);
+                Assert.That(progress.CanFinish(10500), Is.False);
+            }
+            finally { UnityEngine.Object.DestroyImmediate(tuning); }
+        }
+
         [Test] public void ChoreographyIsThirtySecondsAtThirtyFrames()
         {
             var path = FlightPath.Choreography();

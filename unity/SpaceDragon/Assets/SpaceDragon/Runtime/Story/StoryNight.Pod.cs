@@ -88,6 +88,7 @@ namespace SpaceDragon.FirstContact
             voice.Play("unfold", .9f);
             yield return Over(2.7f, t => { SetPod(t); podGlow = Mathf.Lerp(.8f, 1.35f, t); if (fx.Chance() < .5f) fx.sparks.Add(new StoryFx.Spark { at = heart.position + fx.Scatter() * .2f, speed = Vector3.up * fx.Chance(.3f, .9f) + fx.Scatter() * .2f, color = Ice * .5f, size = fx.Chance(.003f, .009f), life = 1.6f, drag = .6f, wander = 1.2f, floor = float.NegativeInfinity }); });
             SetPod(1);
+            Recorded("pod-open", pod.gameObject.activeSelf && podOpen == 1);
             // Half a dragon.
             voice.Hold("m_wonder", .6f, 1.5f);
             ghost.Show(true); ghost.Reveal = 0; ghost.Tail = ghost.Wing = ghost.Legs = 0; ghost.Power = 1; ghostTurn = 58;
@@ -123,6 +124,7 @@ namespace SpaceDragon.FirstContact
             lyla.Feel("wide", 1); lyla.Feel("smile", .9f);
             yield return Over(1.5f, t => { suit.Show(suit.reach * t); if (t > .5f) curl = 1 - (t - .5f) * 2; });
             suit.Show(suit.reach); curl = 0; light.Remove(ribbon);
+            Recorded("suit-lyla", suit.On && ghost.Reveal == 1);
             fx.Burst(lyla.Bone("Spine2").position, 26, new Color(.8f, .95f, 1.1f), 1.4f, .009f, .7f, .1f, 2.5f, .04f);
             // Ding. Her first card.
             Watch(lyla, () => sign);
@@ -243,6 +245,7 @@ namespace SpaceDragon.FirstContact
                     fx.Burst(ghost.Spot(Missing[found]), 34, Color.Lerp(Ice, Gold, .3f), 1.3f, .008f, .8f, 0, 2.4f, .04f);
                     assist.NextTarget();
                     int which = found++;
+                    Recorded(which == 0 ? "scan-tail" : which == 1 ? "scan-wing" : "scan-legs", !helping);
                     Go(Over(.9f, t => { if (which == 0) ghost.Tail = t; else if (which == 1) ghost.Wing = t; else ghost.Legs = t; }));
                     lyla.Feel("smile", 1);
                     if (found == 3) break;
@@ -265,7 +268,9 @@ namespace SpaceDragon.FirstContact
             AllWatch(() => map.root.position);
             marked = 0;
             yield return Wait(.5f);
+            Recorded("map-revealed", found == 3 && mapShow == 1 && map.root.gameObject.activeSelf);
             for (int i = 0; i < 7; i++) { marked = i + 1; voice.Play("note" + i, .55f); fx.Burst(map.Spot(Places[i], .03f), 10, Ice, .5f, .006f, .5f); yield return Wait(.24f); }
+            Recorded("map-complete", marked == 7 && map.root.gameObject.activeSelf);
             yield return Wait(.3f);
             Cut(Slide(new View(new Vector3(6.75f, 1.32f, 4.30f), new Vector3(4.75f, 1.0f, 2.85f), 46), new View(new Vector3(6.65f, 1.30f, 4.22f), new Vector3(4.75f, 1.02f, 2.85f), 44), 5), .4f);
             Point(luke, () => map.root.position);

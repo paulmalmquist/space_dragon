@@ -547,6 +547,75 @@ namespace SpaceDragon.TownDrive.Runtime.Tests
             Assert.That(last.EyeZ, Is.EqualTo(DriveGarden.StartZ).Within(.0001));
         }
 
+        [Test]
+        public void OfflineLoopWithRealTraffic()
+        {
+            int frame = 0, recorded = 0, cuts = 0;
+            bool filming = true;
+            var latch = new TownDriveInputLatch();
+            // ReadJourneyPedals accounts for the current frame before sampling input.
+            double time = 1f / 60;
+            void To(Func<bool> done, DriveInput input = default)
+            {
+                while (!done())
+                {
+                    if (++frame > 60 * 460) Assert.Fail("Trip timed out.");
+                    time += 1f / 60;
+                    bool include = TownDriveRoadFilm.Include(drive.State.routeS);
+                    if (filming && !include) cuts++;
+                    filming = include;
+                    if (filming) recorded++;
+                    var control = latch.FilterFor(drive, input);
+                    drive.Advance(1f / 60, control);
+                    if (drive.State.bonkSeconds > 0) Assert.Fail("Road contact.");
+                }
+                Assert.That(TownDriveRoadFilm.Include(drive.State.routeS), Is.True,
+                    $"Omitted milestone at {drive.State.routeS:F1} m");
+            }
+            Assert.That(drive.WalkFromHome(), Is.True);
+            latch.Clear();
+            To(() => time >= .8);
+            var path = drive.Departure;
+            To(() => path.AtDoor, gas);
+            Assert.That(drive.Interact(), Is.True);
+            To(() => path.AtVan, gas);
+            Assert.That(drive.Interact(), Is.True);
+            To(() => path.Phase != DeparturePhase.Boarding, gas);
+            To(() => !path.WaitingForPedals);
+            To(() => path.Phase == DeparturePhase.Street, gas);
+            To(() => drive.Guide.WaitingForRelease, gas);
+            To(() => !drive.Guide.WaitingForRelease);
+            To(() => drive.State.checkpointId == "leg-1", gas);
+            To(() => drive.State.checkpointId == "leg-2", gas);
+            To(() => drive.Guide.Arrived, gas);
+            var road = drive.State.Clone();
+            Assert.That(drive.VisitGarden(), Is.True);
+            latch.Clear();
+            To(() => drive.OnStoreWalk);
+            var garden = drive.Garden;
+            To(() => garden.Z >= 31.4, gas);
+            double wait = time + 1.3;
+            To(() => time >= wait);
+            Assert.That(drive.Interact(), Is.True);
+            latch.Clear();
+            To(() => garden.Time - garden.FoundAt >= 1.8);
+            Assert.That(drive.Interact(), Is.True);
+            latch.Clear();
+            To(() => garden.AtVan);
+            Assert.That(drive.Interact(), Is.True);
+            latch.Clear();
+            To(() => drive.ReadyForRoad);
+            Assert.That(drive.ReturnToVan(), Is.True);
+            Assert.That(drive.State.elapsedSeconds, Is.EqualTo(road.elapsedSeconds));
+            Assert.That(memory.PieceWrites, Is.EqualTo(1));
+            wait = time + 1.5;
+            To(() => time >= wait);
+            Assert.That(cuts, Is.EqualTo(3));
+            Assert.That(recorded, Is.InRange(7201, 10799)); // Complete also records its final frame.
+            Assert.That(drive.DroppedSeconds, Is.Zero);
+            TestContext.WriteLine($"Recorded {recorded} of {frame} ticks before the end frame.");
+        }
+
         [TestCase(1, false)]
         [TestCase(2, false)] // 30 Hz player capture, two simulation steps per frame
         [TestCase(3, false)]

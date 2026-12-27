@@ -13,6 +13,7 @@ namespace SpaceDragon.FirstContact
 
     internal static class StoryNight
     {
+        public static System.Action<float> Bedroom(Transform parent) => null;
         public static bool Wanted => false;
         public static void Begin(Camera lens, Transform hero) { }
     }

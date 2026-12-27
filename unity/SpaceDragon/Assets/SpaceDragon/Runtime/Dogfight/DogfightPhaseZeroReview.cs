@@ -1,4 +1,4 @@
-#if UNITY_STANDALONE_WIN && DEVELOPMENT_BUILD && !UNITY_EDITOR
+#if UNITY_STANDALONE_WIN && !UNITY_EDITOR
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -10,6 +10,53 @@ namespace SpaceDragon.Dogfight
 {
     public sealed partial class DogfightEncounter
     {
+        IEnumerator offlinePilot;
+        FlightFilmProgress flightFilm;
+        bool flightStarted;
+
+        // Step from Update so the capture clock and queued device input stay in
+        // lockstep even if reading a frame takes much longer than 1/60 second.
+        bool StepOfflineFlight()
+        {
+            try
+            {
+                if (!flightStarted)
+                {
+                    flightStarted = true;
+                    OfflineFilm.Begin();
+                    flightFilm.Once("flight");
+                }
+                if (Quiet) throw new InvalidOperationException("Combat fixture active.");
+                if (OfflineFilm.Frame >= 179 * 60 || !offlinePilot.MoveNext())
+                    throw new InvalidOperationException("No complete Dogfight victory and restart.");
+                return true;
+            }
+            catch (Exception error)
+            {
+                (offlinePilot as IDisposable)?.Dispose();
+                offlinePilot = null;
+                OfflineFilm.Fail(error.Message);
+                return false;
+            }
+        }
+
+        // Observe the combat that the normal Update just resolved. The event
+        // and the frame showing it get the same index, including the final step.
+        void LateUpdate()
+        {
+            if (offlinePilot == null) return;
+            flightFilm.Observe(waveState, shotsFired, ordinaryHits, Flight.RollSerial, Dead);
+            if (Flight.Boosting) flightFilm.Once("boost");
+            if (Tactics.RepairsCompleted > 0) flightFilm.Once("repair");
+            if (missileHits > 0) flightFilm.Once("missile-hit");
+            if (Breath.BurstsResolved > 0) flightFilm.Once("breath");
+            if (!flightFilm.CanFinish(OfflineFilm.Frame)) return;
+            (offlinePilot as IDisposable)?.Dispose();
+            offlinePilot = null;
+            OfflineFilm.Complete();
+        }
+
+#if DEVELOPMENT_BUILD
         // Review-only pilot. Keyboard and mouse events go through Update and the
         // normal weapon/flight rules. There are no target, health or clock fixtures.
         void BeginPhaseZeroPilot()
@@ -22,23 +69,43 @@ namespace SpaceDragon.Dogfight
             BeginPathRecording(args);
             StartCoroutine(FlyPhaseZero());
         }
+#endif
 
-        IEnumerator FlyPhaseZero()
+        IEnumerator FlyPhaseZero(bool offline = false)
         {
             InputSystem.RegisterLayout(@"{""name"":""Phase0FlightKeyboard"",""extend"":""Keyboard"",""runInBackground"":""enabled""}");
             InputSystem.RegisterLayout(@"{""name"":""Phase0FlightMouse"",""extend"":""Mouse"",""runInBackground"":""enabled""}");
             var keyboard = (Keyboard)InputSystem.AddDevice("Phase0FlightKeyboard");
-            var mouse = (Mouse)InputSystem.AddDevice("Phase0FlightMouse");
+            Mouse mouse = null;
+            try
+            {
+                mouse = (Mouse)InputSystem.AddDevice("Phase0FlightMouse");
+                var inputs = FlightInputs(keyboard, mouse, offline);
+                while (inputs.MoveNext()) yield return inputs.Current;
+            }
+            finally
+            {
+                if (mouse != null) InputSystem.RemoveDevice(mouse);
+                InputSystem.RemoveDevice(keyboard);
+            }
+        }
+
+        IEnumerator FlightInputs(Keyboard keyboard, Mouse mouse, bool offline)
+        {
             var keys = new List<Key>(8);
             SetSoundEnabled("true");
             yield return null;
             if (!MouseAimMode) SetMouseMode();
-            yield return new WaitForSecondsRealtime(.75f);
+            if (offline)
+            {
+                for (int i = 0; i < 45; i++) yield return null;
+            }
+            else yield return new WaitForSecondsRealtime(.75f);
             Debug.Log("[P0] READY");
             Debug.Log("[P0] SEGMENT combat");
             float time = 0, nextRoll = 3, nextSpell = .35f, nextRepair = 4, nextMissile = 0, nextLog = 3;
             int restarts = 0;
-            while (time < 64)
+            while (offline || time < 64)
             {
                 keys.Clear();
                 bool fire = false;
@@ -48,7 +115,17 @@ namespace SpaceDragon.Dogfight
                 {
                     Debug.Log("[P0] SEGMENT transition");
                     Debug.Log("[P0] DOGFIGHT restart " + SnapshotJson());
+                    if (offline)
+                    {
+                        // Release the buttons, show the victory or crash, then
+                        // use the same restart as the player's menu.
+                        InputSystem.QueueStateEvent(keyboard, new KeyboardState());
+                        InputSystem.QueueStateEvent(mouse, new MouseState { position = pointer });
+                        int hold = Dead ? 270 : 120;
+                        for (int i = 0; i < hold; i++) yield return null;
+                    }
                     RestartEncounter();
+                    if (offline) flightFilm.Restarted(waveState, OfflineFilm.Frame);
                     restarts++;
                     InputSystem.QueueStateEvent(keyboard, new KeyboardState());
                     InputSystem.QueueStateEvent(mouse, new MouseState { position = pointer });
@@ -119,9 +196,11 @@ namespace SpaceDragon.Dogfight
                 int repairsBefore = Tactics.RepairsCompleted;
                 InputSystem.QueueStateEvent(keyboard, new KeyboardState(keys.ToArray()));
                 InputSystem.QueueStateEvent(mouse, new MouseState { position = pointer, buttons = (ushort)(fire ? 1 : 0) });
-                RecordPathFrame(keys, pointer, fire);
+#if DEVELOPMENT_BUILD
+                if (!offline) RecordPathFrame(keys, pointer, fire);
+#endif
                 yield return null;
-                time += Time.unscaledDeltaTime;
+                time += offline ? 1f / 60 : Time.unscaledDeltaTime;
                 // A win can reset the encounter before the next five-second sample.
                 if (time >= nextLog || Tactics.RepairsCompleted > repairsBefore)
                 {
@@ -134,9 +213,9 @@ namespace SpaceDragon.Dogfight
             }
             Debug.Log("[P0] SEGMENT transition");
             Debug.Log("[P0] DOGFIGHT final " + SnapshotJson());
+#if DEVELOPMENT_BUILD
             SaveRecordedPath();
-            InputSystem.RemoveDevice(mouse);
-            InputSystem.RemoveDevice(keyboard);
+#endif
             Debug.Log("[P0] DONE");
         }
     }

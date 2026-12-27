@@ -5,6 +5,52 @@ using System.Text;
 
 namespace SpaceDragon.Dogfight
 {
+    /// <summary>Offline evidence comes from resolved game events, never the keys the pilot requested.</summary>
+    internal sealed class FlightFilmProgress
+    {
+        readonly Action<string> mark;
+        readonly HashSet<string> seen = new HashSet<string>();
+        bool awaitingReset;
+        int restartFrame;
+
+        internal FlightFilmProgress(Action<string> mark) { this.mark = mark; }
+
+        internal void Once(string eventName)
+        {
+            if (seen.Add(eventName)) mark(eventName);
+        }
+
+        internal void Observe(WaveState waves, int shots, int hits, int rolls, bool dead)
+        {
+            if (shots > 0) Once("first-shot");
+            if (hits > 0) Once("first-hit");
+            if (rolls > 0) Once("first-roll");
+            if (waves.Index == 1) Once("wave-two");
+            if (waves.Index > 1 && waves.Index == waves.Count - 1) Once("final-wave");
+            if (dead) Once("loss");
+            if (!dead && waves.Won)
+            {
+                Once("victory");
+                awaitingReset = true;
+            }
+        }
+
+        internal void Restarted(WaveState waves, int frame)
+        {
+            if (!awaitingReset || waves.Won || waves.Index != 0) return;
+            awaitingReset = false;
+            restartFrame = frame;
+            Once("restart");
+        }
+
+        // Prefer a cut back to fresh combat after a victory. If a later wave
+        // runs long, finish in flight only if a complete loop was already seen.
+        internal bool CanFinish(int frame) => frame >= 120 * 60 &&
+            frame - restartFrame >= 120 && (frame - restartFrame == 120 || frame >= 170 * 60) &&
+            seen.Contains("first-shot") && seen.Contains("first-hit") && seen.Contains("first-roll") &&
+            seen.Contains("wave-two") && seen.Contains("final-wave") && seen.Contains("restart");
+    }
+
     /// <summary>One captured frame of player input for the before-and-after build clip.</summary>
     public struct PathFrame : IEquatable<PathFrame>
     {
