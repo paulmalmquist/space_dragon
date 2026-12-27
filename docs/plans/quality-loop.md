@@ -104,6 +104,7 @@ Paul asked on December 26: "Ok in the test lab when I watch it.. can you put a c
 | --- | --- | --- | --- |
 | COMET | first stamped build, December 26 | The mecha Dogfight rebuild, December 25 | Waiting |
 | NEBULA | Town Drive spring steering, December 27 | AURORA | Waiting |
+| ZENITH | Practice retired from the title, December 27 | ORBIT | Waiting |
 
 ## The before-and-after clip
 
@@ -201,3 +202,5 @@ SD-155 is in the ledger and the inbox now, pointing here for Paul's words. Still
 **December 27, ORBIT.** The Windows recorder takes one picture per 1/60 second of gameplay and keeps the game's sound. Use the [offline clip checks](../../tools/clip/README.md) for the full First Contact chapter through the map. Town Drive and Dogfight have separate scripted routes for their future cloud players. Use the WebGL run for stills and state checks. Measure live speed separately.
 
 **December 27, the master list.** Paul asked for a master list of play and review environments with measurable standards tied to his story and vision, and for candidates for deprecation. [The master list](MASTER_LIST.md) has 10 gameplay and 14 review environments, 89 parts with a number each, a ranked gap table and 14 candidates for deprecation, none acted on. Steps 2, 3 and 5 of a cycle now pick from the gap table and record values before and after. The three biggest gaps: chapter one doesn't lead into Day 2 (the title and the web build still open the older route), the last Lenovo build is 99 commits old, and nothing measures foot sliding. Docs only, so the code word stays NEBULA. Nothing new to play.
+
+**December 27, retiring what doesn't serve the story (code word ZENITH).** Paul retired 12 of the master list's 14 deprecation candidates. The title's Practice button is gone, `Play Space Dragon.cmd` opens Space Dragon Story directly (`-All` for the old menu), and the retired documents say so at the top ([decision](../decisions/2026-12-27-retire-side-environments.md)). Checked outside Unity: 108 campaign tests (one new check), the journey compile, the WebGL player check and the build stamp tests. NOT TESTED: the title in a real build. Nothing new to play until the next rebuild.

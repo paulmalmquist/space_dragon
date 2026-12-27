@@ -67,6 +67,10 @@ namespace SpaceDragon.Campaign.Tests
         {
             var duringPlay = DoorMenu.Buttons(DoorPanel.Options, true).ToArray().Select(b => b.Action);
             Assert.That(duringPlay, Does.Not.Contain(DoorAction.Practice));
+            var atTitle = DoorMenu.Buttons(DoorPanel.Options, false).ToArray().Select(b => b.Action);
+            Assert.That(atTitle, Does.Not.Contain(DoorAction.Practice), "Practice was retired on December 27");
+            Assert.That(atTitle, Does.Contain(DoorAction.Reset));
+            Assert.That(atTitle, Does.Contain(DoorAction.Quit));
             Assert.That(duringPlay, Does.Not.Contain(DoorAction.Reset));
             Assert.That(duringPlay, Does.Contain(DoorAction.Words));
             Assert.That(DoorMenu.BackFrom(DoorPanel.Options, true), Is.EqualTo(DoorPanel.Paused));

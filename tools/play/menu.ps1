@@ -1,6 +1,9 @@
-# Windows PowerShell 5.1. One menu for every finished Windows game. It builds and changes nothing.
-# Start it with "Play Space Dragon.cmd". -List prints what it found and stops.
-param([string]$Repo = (Join-Path $PSScriptRoot '../..'), [switch]$List)
+# Windows PowerShell 5.1. Opens Space Dragon Story, the one game. It builds and changes nothing.
+# Start it with "Play Space Dragon.cmd". Paul retired the menu of separate scene programs on
+# December 27 (docs/plans/MASTER_LIST.md, D2), so -All shows it only for diagnosis.
+# If the Story player isn't built yet, the menu comes up instead, so the shortcut always opens something.
+# -List prints what it found and stops.
+param([string]$Repo = (Join-Path $PSScriptRoot '../..'), [switch]$List, [switch]$All)
 $ErrorActionPreference = 'Stop'
 $Repo = (Resolve-Path -LiteralPath $Repo).Path
 $games = @(
@@ -55,6 +58,16 @@ function Show-Menu {
   Write-Host '            F1 helps with words. Aim until locked, then Space for breath.'
   Write-Host ''
   Write-Host '  Alt+F4 closes the game and returns here.'
+}
+if (!$List -and !$All) {
+  $story = Find-Player $games[0]
+  if ($story) {
+    Write-Host '  Opening Space Dragon Story.'
+    Start-Process -FilePath $story.path -WorkingDirectory (Split-Path -Parent $story.path) -Wait
+    return
+  }
+  Write-Host ''
+  Write-Host '  Space Dragon Story is not built yet, so here are the separate scenes.'
 }
 Show-Menu
 if ($List) { return }

@@ -40,8 +40,8 @@ namespace SpaceDragon.Campaign.Core
                 new DoorButton(DoorAction.Options, 890, 364) },
             new[] { Back, new DoorButton(DoorAction.Sound, 310, 230), new DoorButton(DoorAction.Motion, 530, 230),
                 new DoorButton(DoorAction.Words, 750, 230), new DoorButton(DoorAction.Controls, 970, 230),
-                new DoorButton(DoorAction.Practice, 420, 474), new DoorButton(DoorAction.Reset, 640, 474),
-                new DoorButton(DoorAction.Quit, 860, 474) },
+                // Practice was retired on December 27 (SD-156, master list D3): the story is the game.
+                new DoorButton(DoorAction.Reset, 530, 474), new DoorButton(DoorAction.Quit, 750, 474) },
             new[] { Back, new DoorButton(DoorAction.Playground, 196, 366), new DoorButton(DoorAction.Arena, 418, 366),
                 new DoorButton(DoorAction.Relay, 640, 366), new DoorButton(DoorAction.Dogfight, 862, 366),
                 new DoorButton(DoorAction.Launch, 1084, 366) },

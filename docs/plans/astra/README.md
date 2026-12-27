@@ -15,11 +15,12 @@
 | 13 | `Read docs/plans/astra/13-build-clip-on-the-lenovo.md on build/together and do it.` | The Lenovo, **Local**, in the thread that rebuilt the Dogfight | After every Dogfight rebuild. Paul said yes on December 26 |
 | 14 | `Read docs/plans/astra/14-hear-the-recorded-flight.md on build/together and do it.` | The Lenovo, **Local**, in the same thread | With the next Dogfight rebuild. Paul asked for recorded sound on December 26 |
 
+**Retired December 27 (master list D13):** prompts 2 to 6. Prompt 6 is never to be run.
+
 **These wait for something.**
 
 | # | Paste this | Where to start it | When |
 | --- | --- | --- | --- |
-| 6 | `Read docs/plans/astra/6-toy-box-two.md on main and do it.` | Cloud | After the family plays toy box one |
 | 7 | `Read docs/plans/astra/7-night-watch.md on main and do it.` | The Lenovo, **Local** | After Paul plays the scenes from prompt 1 and says go |
 | 8 | `Read docs/plans/astra/8-asset-night-shift.md on main and do it.` | Cloud | Part one is done. Part two after prompt 9 |
 | 9 | `Read docs/plans/astra/9-unity-in-the-cloud.md on main and do it.` | Cloud | After [Paul's Unity setup](9-unity-in-the-cloud.md#pauls-setup-once) |

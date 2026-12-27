@@ -2,8 +2,7 @@
 # Each quality cycle that changes the game: pick a new code word, move the old one to
 # "earlier", set "since" and replace the list. Plain words, one change a line, at most 12.
 # Rules: docs/plans/quality-loop.md#code-words. Check: dotnet test tools/unity/buildstamp/tests
-code word: ORBIT
-since: NEBULA
-earlier: NEBULA, AURORA, PULSAR, COMET
-- The Windows player can record scripted gameplay at 60 frames per second with the game's sound.
-- First Contact follows the walk downstairs, the landing, each suit and the pod scan through the town map.
+code word: ZENITH
+since: ORBIT
+earlier: ORBIT, NEBULA, AURORA, PULSAR, COMET
+- Title: the Grown-ups page no longer has Practice. The story is the game.

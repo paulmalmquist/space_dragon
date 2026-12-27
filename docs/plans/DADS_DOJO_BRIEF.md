@@ -1,5 +1,7 @@
 # Dad's Blade: AAA movement brief and the Dojo test lab
 
+**Retired as a separate lab, December 27 (master list D8).** The blade gets built in the chapter that uses it (SD-156). Keep this brief's feel targets and gold-only rule for that chapter.
+
 **Updated December 21, 2026 (SD-148, SD-149):** this brief was written in the Space Dragon chat on November 26 and kept in the claude.ai Project. It's now in the repo so the coding agent can read it.
 - **Intake is done.** The owner's request is recorded as **SD-149** in the [inbox](../../ideas/INBOX.md#november-26-2026--dads-blade-and-the-dojo-sd-149). The "SD-101" mentioned in §0 below went to Relay Run on another branch.
 - **What changed since November:**

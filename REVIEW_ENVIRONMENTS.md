@@ -1,5 +1,7 @@
 # Space Dragon review environments
 
+**December 27 · The [master list](docs/plans/MASTER_LIST.md) is the one list of play and review environments, with their standards and gaps.** Paul retired the overlapping registers (D10): this page keeps only its commands and hand checks. Also retired on December 27: the proposed review menu below (D9) and keeping the browser builds in step with Unity (D4, D6). The browser builds stay as frozen references and rollback.
+
 **December 25 · [Current checklist](TEST_ENVIRONMENTS.md)** · [Search files by scene](tools/environments/README.md). The review menu below includes earlier prototype routes. Use the current story order for campaign rehearsal. The Passenger precedes Space Blocks. The garden center is an extra stop.
 
 [Production order](ORDER_OF_OPERATIONS.md#2-engine) · [Opening playtest](docs/reports/2026-12-18-first-contact.md) · [SD-103 request](ideas/INBOX.md#review-environment-cleanup-and-sync)
@@ -26,6 +28,8 @@
 | How does the new city movement feel? | [**Relay Run**](docs/reports/2026-12-17-relay-run.md) | Review the same revision as Playground. Keep its practice save and play notes separate. |
 
 ## Proposed review menu
+
+**Retired December 27 (master list D9).** Paul asked for one program (SD-156), so this menu won't be built. Kept as history.
 
 **One launcher, six sections and 24 review options.** Each option opens a specific scene, camera, encounter, test or save. Reuse the same game code and assets. Keep a normal **Play** button for the family. A separate **Review** button opens this menu with a disposable profile. The menu is a proposal under [SD-103](ideas/INBOX.md#proposed-review-menu), and the [current commands](#browser-offline-and-hosted-builds) remain the way to open each existing build.
 
