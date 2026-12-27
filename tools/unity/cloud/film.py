@@ -52,11 +52,12 @@ def diagnostics(log):
             print(found[1])
 
 
-def record(executable, folder, scene, width):
+def record(executable, folder, scene, width, *, software=True):
     if width < 640 or width % 32:
         raise ValueError("Expected a 16:9 recording width divisible by 32")
     log = folder / "player.log"
-    cmd = [str(executable), "-force-d3d11", "-force-driver-type-warp", "-screen-fullscreen", "0",
+    driver = ["-force-d3d11", "-force-driver-type-warp"] if software else []
+    cmd = [str(executable), *driver, "-screen-fullscreen", "0",
            "-screen-width", str(width), "-screen-height", str(width * 9 // 16),
            "-popupwindow", "-logFile", str(log), "-offlineFilm", scene, "-filmOutput", str(folder)]
     started = last = time.monotonic()
@@ -68,6 +69,8 @@ def record(executable, folder, scene, width):
                 now = time.monotonic()
                 captured = sum(1 for _ in (folder / "frames").glob("*.jpg"))
                 if captured != count:
+                    if count // 1200 != captured // 1200 and os.environ.get("GITHUB_ACTIONS"):
+                        print(f"::notice title=Offline capture::{captured} frames after {int(now-started)} seconds")
                     count, last = captured, now
                     print(f"{count} frames in {int(now-started)} s", flush=True)
                 if now - last > 300 or now - started > 265 * 60:
@@ -95,17 +98,7 @@ def encode(folder, scene, stamp):
         raise ValueError("Expected exactly one game mix per picture")
     movie = folder / "movie.mp4"
     title = f"{stamp['codeWord']} · Unity Windows · {stamp['commit']} · {scene}"
-    # A frame sequence is the input clock. No wall-clock sampling, duplicated
-    # pictures, interpolation, synthetic filler, time stretching or audio padding.
-    subprocess.run([os.getenv("FFMPEG_PATH", "ffmpeg"), "-nostdin", "-v", "error", "-xerror", "-n",
-                    "-framerate", "60", "-start_number", "0", "-i", str(frames / "%06d.jpg"),
-                    "-f", "f32le", "-ar", str(rate), "-ac", str(channels), "-i", str(audio),
-                    "-map", "0:v:0", "-map", "1:a:0", "-fps_mode", "passthrough",
-                    "-c:v", "libx264", "-pix_fmt", "yuv420p", "-preset", "medium", "-crf", "17",
-                    "-maxrate", "3700k", "-bufsize", "7400k", "-c:a", "aac", "-b:a", "160k",
-                    "-af", "aresample=48000,alimiter=limit=0.95:level=false:latency=true",
-                    "-ac", "2", "-movie_timescale", "48000", "-metadata", "title=" + title,
-                    "-movflags", "+faststart", str(movie)], check=True)
+    mux(frames, audio, rate, channels, movie, title)
     report = {k: take[k] for k in ("unityVersion", "scene", "platform", "width", "height", "frames", "markers")}
     report.update(result="PASS", engine="Unity Windows", fps=60,
                   madeAt=datetime.now(timezone.utc).isoformat(timespec="milliseconds").replace("+00:00", "Z"),
@@ -114,6 +107,23 @@ def encode(folder, scene, stamp):
                   sha256={"movie.mp4": hashlib.sha256(movie.read_bytes()).hexdigest()})
     (folder / "report.json").write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
     print(title, n, "frames", movie.stat().st_size, "bytes")
+
+
+def mux(frames, audio, rate, channels, movie, title):
+    # A frame sequence is the input clock. No wall-clock sampling, duplicated
+    # pictures, interpolation, synthetic filler, time stretching or audio padding.
+    subprocess.run([os.getenv("FFMPEG_PATH", "ffmpeg"), "-nostdin", "-v", "error", "-xerror", "-n",
+                    "-framerate", "60", "-start_number", "0", "-i", str(frames / "%06d.jpg"),
+                    "-f", "f32le", "-ar", str(rate), "-ac", str(channels), "-i", str(audio),
+                    "-map", "0:v:0", "-map", "1:a:0", "-fps_mode", "passthrough",
+                    # ReadPixels JPEG is full range. Convert the pixels as well
+                    # as the flag, or the encoded stream can remain yuvj420p.
+                    "-vf", "scale=in_range=full:out_range=tv,format=yuv420p", "-color_range", "tv",
+                    "-c:v", "libx264", "-pix_fmt", "yuv420p", "-preset", "medium", "-crf", "17",
+                    "-maxrate", "3700k", "-bufsize", "7400k", "-c:a", "aac", "-b:a", "160k",
+                    "-af", "aresample=48000,alimiter=limit=0.95:level=false:latency=true",
+                    "-ac", "2", "-movie_timescale", "48000", "-metadata", "title=" + title,
+                    "-movflags", "+faststart", str(movie)], check=True)
 
 
 def package(folder, revision):
@@ -130,15 +140,36 @@ def package(folder, revision):
             raise ValueError("Movie exceeds transfer budget")
 
 
+def film_player(executable, folder, revision, scene, width):
+    """Use the same capture with an extracted player, including future scene targets."""
+    stamp = json.loads((executable.parent / "build-code-word.json").read_text(encoding="utf-8-sig"))
+    if (not re.fullmatch("[a-f0-9]{40}", revision) or stamp.get("commit") != revision or
+            not re.fullmatch("[A-Z]{3,12}", stamp.get("codeWord", "")) or
+            executable.suffix.lower() != ".exe" or not executable.is_file()):
+        raise ValueError("Expected the stamped Windows player for the requested build")
+    folder.mkdir(parents=True, exist_ok=False)
+    record(executable, folder, scene, width, software=False)
+    encode(folder, scene, stamp)
+    subprocess.run(["node", "tools/clip/clip.mjs", "verify-offline", str(folder), revision], check=True)
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("operation", choices=["record", "encode", "package"])
+    parser.add_argument("operation", choices=["record", "encode", "package", "player"])
     parser.add_argument("revision")
     parser.add_argument("--width", type=int, default=960)
+    parser.add_argument("--scene", choices=["first-contact", "town-drive", "dogfight"], default="first-contact")
+    parser.add_argument("--player", type=Path)
     args = parser.parse_args()
-    scene = "first-contact"
+    scene = args.scene
     folder = Path("artifacts/film").resolve()
-    if args.operation == "record":
+    if args.operation == "player":
+        if not args.player:
+            parser.error("Specify the path to the extracted player using --player")
+        film_player(args.player.resolve(), folder / (scene + "-" + args.revision[:12]), args.revision, scene, args.width)
+    elif scene != "first-contact" or args.player:
+        parser.error("The configured Unity cloud archive contains only First Contact")
+    elif args.operation == "record":
         exe, stamp = unpack(Path("native.zip"), args.revision, folder / "player")
         record(exe, folder, scene, args.width)
     elif args.operation == "encode":

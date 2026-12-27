@@ -10,7 +10,7 @@ await mkdir(output, { recursive:true });
 const software = process.env.SPACE_DRAGON_WEB_SOFTWARE === '1';
 const fallback = software || process.env.SPACE_DRAGON_FORCE_WEBGL === '1';
 const bundled = software || process.env.SPACE_DRAGON_WEB_CHROMIUM === '1';
-const recordClip = process.env.SPACE_DRAGON_WEB_CLIP === '1';
+const captureStills = fallback && (software || Boolean(process.env.SPACE_DRAGON_WEB_COMMIT));
 const args = fallback ? ['--disable-features=WebGPUService,WebGPU'] : [];
 if (software) args.push('--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader');
 const browser = await chromium.launch({ channel:bundled ? undefined : 'chrome', headless:true, args });
@@ -86,7 +86,7 @@ try {
     expect(report.webglRenderer || report.initial.performance.renderer).toMatch(/swiftshader/i);
   }
   // Bind the capture to the actual served player, even if the checkout has moved.
-  if(recordClip && fallback){
+  if(captureStills){
     const response=await page.request.get(new URL('build-code-word.json',page.url()).href,{maxRedirects:0});
     expect(response.status(),'Missing player build-code-word.json').toBe(200);
     report.build=webStamp(await response.json(),process.env.SPACE_DRAGON_WEB_COMMIT);
@@ -115,7 +115,7 @@ try {
   }
   // Use the actual player's controls as a capability check when replaying
   // earlier builds. A failed v1 load reports v0, never a second "after" photo.
-  if(recordClip && await page.locator('#shot option[value="home.sofa.v1"]').count()){
+  if(captureStills && await page.locator('#shot option[value="home.sofa.v1"]').count()){
     report.comparisons=[];
     for (const slot of ['sofa','tv','desk','shelves']){
       const pair={slot};
@@ -142,24 +142,6 @@ try {
   await send('SetBenchmarkMode','play');
   await canvas.focus();
   await poll(async()=>{const state=await snapshot();return state.controlsReady && !state.benchmarkMode;}).toBe(true);
-  // Capture only gameplay pixels. No desktop, browser chrome or audio input.
-  const clip=recordClip ? await canvas.evaluateHandle(element=>{
-    const stream=element.captureStream(30);
-    const recorder=new MediaRecorder(stream,{mimeType:'video/webm'});
-    const chunks=[];
-    recorder.ondataavailable=event=>chunks.push(event.data);
-    recorder.start();
-    return ()=>new Promise((resolve,reject)=>{
-      recorder.onerror=event=>reject(event.error);
-      recorder.onstop=()=>{
-        const reader=new FileReader();
-        reader.onerror=()=>reject(reader.error);
-        reader.onload=()=>resolve(reader.result.split(',')[1]);
-        reader.readAsDataURL(new Blob(chunks,{type:recorder.mimeType}));
-      };
-      recorder.stop();
-    }).finally(()=>stream.getTracks().forEach(track=>track.stop()));
-  }) : null;
   await stage('Walking to the pod');
   const initialPosition=(await snapshot()).playerPosition;
   await holdUntil('w',{nearPod:true});
@@ -186,15 +168,6 @@ try {
   await settle(650);
   report.linked=await snapshot();
   await screenshot('home-map-linked.png');
-  if(clip){
-    const file='pod-to-map.webm';
-    const video=Buffer.from(await clip.evaluate(stop=>stop()),'base64');
-    await clip.dispose();
-    if(!video.length)throw new Error('Empty First Contact canvas recording.');
-    await writeFile(path.join(output,file),video);
-    report.clip={file,bytes:video.length,audio:false};
-    report.sha256[file]=sha256(video);
-  }
   await page.keyboard.press('Escape');
   await poll(async()=>(await snapshot()).paused).toBe(true);
   const pausedPosition=(await snapshot()).playerPosition;

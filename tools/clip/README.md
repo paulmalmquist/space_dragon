@@ -11,7 +11,11 @@ node tools/clip/clip.mjs verify-offline artifacts/film "$BUILD_COMMIT"
 node tools/clip/clip.mjs publish-offline ../sd-results artifacts/film "$BUILD_COMMIT"
 ```
 
-`verify-offline` reads the files locally. It checks the build, movie hash, dimensions, frame count and ordered events for each route. First Contact starts in the bedroom and reaches the completed map. Town Drive goes to the store and returns. Dogfight reaches victory and restarts.
+`verify-offline` reads the files locally. It checks the build, movie hash, dimensions, frame count and ordered events for each route.
+
+- First Contact starts in the bedroom, goes downstairs and reaches the completed map.
+- Town Drive keeps both walks, both guided parking lanes, the stop sign, the two road checkpoints, the store pickup and the return home. The recorder pauses from 42 to 380 metres, 450 to 885 metres and 970 to 1,300 metres along the main road. The player continues to simulate and render through all three cuts. The 60 Hz simulation test estimates about 177.4 seconds of footage.
+- Dogfight records continuously through several enemy waves, victory and restart.
 
 The [verifier](offline-capture.mjs) checks each picture timestamp, allows H.264 frames to arrive out of display order and checks the AAC sample clock through the final frame. It decodes the movie to catch a blank or frozen third and silent audio. The source of the sound comes from the recorder’s report, either Unity AudioRenderer or the chapter’s Unity StoryVoice mix. Listen and watch to check how the sound matches the action.
 
@@ -26,18 +30,20 @@ Extract one [cloud build](../../docs/reports/2026-12-26-cloud-targets/README.md)
 
 ```sh
 export SPACE_DRAGON_WEB_COMMIT="<full SHA from Unity>"
-SPACE_DRAGON_WEB_SOFTWARE=1 SPACE_DRAGON_WEB_CLIP=1 node tools/unity/verify-browser.mjs artifacts/unity/first-contact-web
+SPACE_DRAGON_WEB_SOFTWARE=1 node tools/unity/verify-browser.mjs artifacts/unity/first-contact-web
 ```
 
-Software mode uses Playwright's Chromium and checks that SwiftShader rendered the player. For Chrome on a GPU replace `SPACE_DRAGON_WEB_SOFTWARE=1` with `SPACE_DRAGON_FORCE_WEBGL=1`. Add `SPACE_DRAGON_WEB_CHROMIUM=1` to select Playwright's Chromium on a GPU. These browser checks cannot establish Windows performance.
+Software mode uses Playwright's Chromium and checks that SwiftShader rendered the player. It always reads the build stamp. For Chrome on a GPU replace `SPACE_DRAGON_WEB_SOFTWARE=1` with `SPACE_DRAGON_FORCE_WEBGL=1` and keep `SPACE_DRAGON_WEB_COMMIT` set to capture stamped stills. Add `SPACE_DRAGON_WEB_CHROMIUM=1` to select Playwright's Chromium on a GPU. These browser checks cannot establish Windows performance.
 
-Watch the silent pod-to-map clip and look at the five stills. Check that the game is visible, the labels match and nothing private appears. After a passing run, prepare the [phone page](https://github.com/paulmalmquist/space_dragon/tree/lenovo/results/docs/reports/clips) in a separate, up-to-date worktree on `lenovo/results`.
+Look at the five canvas stills and, when available, all four original and candidate furniture pairs. Check that the game is visible, the labels match and nothing private appears. After a passing run, prepare the [phone page](https://github.com/paulmalmquist/space_dragon/tree/lenovo/results/docs/reports/clips) in a separate, up-to-date worktree on `lenovo/results`.
 
 ```sh
 node tools/clip/clip.mjs publish-web ../sd-results artifacts/unity/first-contact-web
 ```
 
-The command checks the saved game state after reload, matches the media hashes, and uses ffmpeg and ffprobe to reject blank or frozen captures and unexpected audio. Each filename includes the player's code word, Unity WebGL and the short revision. The six original files and `first-contact.json` go into a new folder under `docs/reports/clips`. All publishing commands keep the scenes together in the index. Commit and push only the new folder and the updated clips README on `lenovo/results`. The local report, failure images and playable download stay out of the public index.
+The command checks the saved game state after reload, verifies each PNG against the capture hash and uses ffmpeg to reject blank pictures. Each filename includes the player's code word, Unity WebGL and the short revision. The five or thirteen PNGs and `first-contact.json` go into a new folder under `docs/reports/clips`. Commit and push only the new folder and the updated clips README on `lenovo/results`. The local report, failure images and playable download stay out of the public index.
+
+New WebGL runs capture stills only. The index preserves earlier WebM and preview links. If an older report declares a silent pod-to-map recording, the publisher still checks the file, hash, motion and tracks before copying the original WebM. It never generates a new speed-adjusted preview.
 
 ## Dogfight in Unity Windows
 
@@ -93,5 +99,3 @@ Then `node tools/clip/clip.mjs publish <lenovo/results worktree>` copies it to `
 `node --test tests/offline-clip.test.mjs` tests all three event sequences, gaps and drift, and the index. With ffmpeg and ffprobe it also tests frozen pictures, silent audio and a full two-minute synthetic movie in a disposable folder.
 
 `node --test tests/build-clip.test.mjs` checks the trim, the labels, the ffmpeg arguments and the archive, and makes a real side by side from two test videos where ffmpeg is installed. The flight rules run in `tools/unity/dogfight-statetest`. NOT TESTED outside Unity: the clip pilot inside the player, and whether two builds' halves line up frame for frame.
-
-A full comparison run also includes four original and candidate pairs in the same build. Each file and both videos carry the player code word, Unity WebGL and the source revision. The original silent WebM keeps software-renderer timings. A separate MP4 preview shows the same frames, one per tick at 12 fps, for viewing on a phone. Playback speed in this preview is not a performance measurement.

@@ -292,10 +292,11 @@ export function clipIndex(entries, slug) {
     if (e.engine === 'Unity WebGL') {
       const label = `${e.codeWord} · Unity WebGL`;
       const views = ['Home', 'Arrival camera', 'Close camera', 'Pod scan', 'Map linked'];
+      const video = e.video ? `[Pod to map · silent video](${rawUrl(slug, e.folder, e.video)}) · ` : '';
       return [
         `## First Contact · ${label} · ${e.madeAt.slice(0, 10)}`, '',
         ...(e.preview ? [`**[Watch the short clip](${rawUrl(slug, e.folder, e.preview)})** · Same frames at 12 fps. The original below shows the speed of software rendering.`, ''] : []),
-        `[Pod to map · silent video](${rawUrl(slug, e.folder, e.video)}) · Unity ${e.unityVersion} · [${e.commit.slice(0, 12)}](https://github.com/${slug}/commit/${e.commit})`, '',
+        `${video}Unity ${e.unityVersion} · [${e.commit.slice(0, 12)}](https://github.com/${slug}/commit/${e.commit})`, '',
         `![${label} · Map linked](${e.folder}/${e.screenshots.at(-1)})`, '',
         e.screenshots.map((file, i) => `[${views[i]}](${e.folder}/${file})`).join(' · '), '',
         ...(e.comparisons?.length ? [
@@ -374,7 +375,7 @@ export function publishWeb(results, capture, expectedCommit) {
   refreshIndex(target, slug);
   console.log('Prepared', dir, 'and the clips README on', RESULTS_BRANCH);
   console.log('Phone page:', clipsPage(slug));
-  return { dir, name, page: clipsPage(slug), url: rawUrl(slug, name, entry.video) };
+  return { dir, name, page: clipsPage(slug), url: rawUrl(slug, name, entry.video ?? entry.screenshots.at(-1)) };
 }
 
 export function publish(results, record = null) {
