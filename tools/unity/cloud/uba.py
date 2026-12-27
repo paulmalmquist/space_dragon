@@ -92,6 +92,9 @@ class Unity:
         try:
             return self.http.open(req, timeout=30)
         except urllib.error.HTTPError as e:
+            # Unity returns signed download links as a JSON string, with no Location.
+            if e.code == 303 and method == "GET" and "/download/" in req.full_url:
+                return e
             if method == "GET" and e.code in (408, 429, 500, 502, 503, 504):
                 error = Retry(f"Temporary Unity API error {e.code}.")
                 after = e.headers.get("Retry-After")
@@ -293,15 +296,30 @@ def download(client, item, revision, output):
     if item["buildStatus"] != "success" or item.get("lastBuiltRevision") != revision:
         raise Stop("No verified successful build for this revision.")
     print(f"Downloading First Contact WebGL #{item['build']} · {revision[:12]}")
-    # The status GET uses internalUrls=false. Never send service credentials to storage.
+    # Some storage providers supply a direct signed URL. Others wrap it in a
+    # Unity API download resource. Never forward API credentials to storage.
     link = item["links"]["download_primary"]
-    url = urllib.parse.urlsplit(link["href"])
-    if (link.get("redirect") or url.scheme != "https" or url.username is not None
-            or url.port not in (None, 443)
-            or not re.fullmatch(r"([\w.-]+\.)?(storage\.googleapis\.com|blob\.core\.windows\.net)",
-                                url.hostname or "")):
-        raise Stop("Unexpected storage URL for primary build archive.")
-    with client.http.open(link["href"], timeout=90) as source, output.open("xb") as dest:
+    href = link["href"]
+    if link.get("redirect"):
+        endpoint = f"{client.builds}/{item['build']}/download/"
+        filename = urllib.parse.urlsplit(href).path.rsplit("/", 1)[-1]
+        if not re.fullmatch(r"[a-zA-Z0-9_.%+-]+", filename) or filename.startswith("."):
+            raise Stop("Unexpected primary archive file name.")
+        with client.request(endpoint + filename) as response:
+            if response.status != 303:
+                raise Stop("Expected Unity to issue a signed download URL.")
+            href = json.load(response)
+    url = urllib.parse.urlsplit(href)
+    domains = ("storage.googleapis.com", "blob.core.windows.net", "unity3dusercontent.com",
+               "unity3d.com", "unity.com", "amazonaws.com", "cloudflarestorage.com")
+    host = url.hostname or ""
+    if (url.scheme != "https" or url.username is not None or url.port not in (None, 443)
+            or not any(host == domain or host.endswith("." + domain) for domain in domains)):
+        provider = ".".join(host.split(".")[-2:])
+        if not re.fullmatch(r"[a-z]{2,32}\.[a-z]{2,10}", provider):
+            provider = "unknown"
+        raise Stop(f"Unexpected storage provider ({provider}) for primary build archive.")
+    with client.http.open(href, timeout=90) as source, output.open("xb") as dest:
         try:
             while chunk := source.read(1024 * 1024):
                 if dest.tell() + len(chunk) > 2 * 1024**3:

@@ -226,6 +226,17 @@ class Builds(unittest.TestCase):
             self.run_build(*start(), response(item(lastBuiltRevision="0"*40)), history(item()))
         self.assertFalse(self.output.exists())
 
+    def test_internal_download_uses_only_the_selected_project_then_drops_authorization(self):
+        link = {"href": "https://example.org/other/Player.zip", "redirect": True}
+        source = HTTPError("private", 303, "private", {}, io.BytesIO(json.dumps(URL).encode()))
+        self.api.http.open.side_effect = [source, response(b"not zip")]
+        with self.assertRaises(zipfile.BadZipFile):
+            uba.download(self.api, item(links={"download_primary": link}), SHA, self.output)
+        req, signed = self.requests()
+        self.assertEqual(req.full_url, uba.API + self.api.builds + "/4/download/Player.zip")
+        self.assertEqual(signed, URL)
+        self.assertNotIn("signature", self.out.getvalue())
+
     def test_unexpected_host_never_requested(self):
         with self.assertRaises(uba.Stop):
             uba.download(self.api, item(links={"download_primary": {"href": "https://example.org/"}}),
