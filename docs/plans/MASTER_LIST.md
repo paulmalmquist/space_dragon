@@ -136,7 +136,7 @@ The places the family plays. Ordered by the story.
 | HUM-08 | First flight through seven rings (scene 8) | Camera follows on a spring, no snap outside cuts | A meter like M2 | No meter for story flight | NO TOOL |
 | HUM-09 | Voices and mix | Every line transcribed correctly by a recognizer; dialogue at least 6 dB over the music *(proposed)* | M8 | Recognizer passed every line; nobody has listened | MEETS OUTSIDE UNITY (words) · NOT MEASURED (mix) |
 | HUM-10 | Nothing to read, nothing to lose | An idle player still reaches the end | M8 | 398.7 s with no presses | MEETS OUTSIDE UNITY |
-| HUM-11 | Leads into Day 2 | The title opens The Hum. Finishing it saves the pod and map so Day 2 follows | M3, M6 | [120 contact checks](../reports/2026-12-27-daybreak/README.md) include a failed installation write and retry. Windows #3 opened the saved map twice after bedtime | MEETS · Windows #3 |
+| HUM-11 | Leads into Day 2 | The title opens The Hum. Finishing it saves the pod and map so Day 2 follows | M3, M6 | [120 contact checks](../reports/2026-12-27-daybreak/README.md) include a failed installation write and retry. Windows #3 and [WebGL #7](https://github.com/paulmalmquist/space_dragon/actions/runs/52057315100) each reopened the saved map after bedtime | MEETS · BOTH PLAYERS |
 | HUM-12 | Real keyboard in every scene | Keyboard alone finishes scenes 0 to 10 | Keyboard run | Scenes 0 to 4 passed at about 10 frames a second; 5 to 10 not tested | NOT MEASURED |
 
 ### G2 · First Contact, older route: house, pod and Space Blocks
@@ -250,7 +250,7 @@ The places the family plays. Ordered by the story.
 | ID | Sub-feature | Standard | Measured by | Today | Status |
 | --- | --- | --- | --- | --- | --- |
 | TT-01 | Opens and resumes | Three launches open the title and resume the last stop | M1 rehearsal | Two failed runs on December 25 → [three Windows launches passed](../reports/2026-12-27-daybreak/README.md) | MEETS · Windows #3 |
-| TT-02 | Title leads to The Hum | Same as HUM-11 | M3 | DAYBREAK verified the route through bedtime and the Day 2 map | MEETS · Windows #3 |
+| TT-02 | Title leads to The Hum | Same as HUM-11 | M3 | DAYBREAK verified the route through bedtime and the Day 2 map | MEETS · Windows #3 and WebGL #7 |
 | TT-03 | Code word in the corner, F2 for what's new | Show scene, platform, code word and revision in captures. Hide the automatic change list during scripted play | M3 and player frames | 22 stamp tests pass. PULSAR shows its code word and Unity WebGL. VECTOR adds the active scene and awaits a player check | MEETS OUTSIDE UNITY |
 | TT-04 | No practice menu | Nothing offered to play but the story (SD-156) | M3 (`FrontDoorMenuTests`) | Practice button removed December 27; 108 campaign tests pass; not seen in a build | MEETS OUTSIDE UNITY |
 
@@ -293,10 +293,10 @@ The places where the game is built, measured, watched and judged.
 
 | ID | Sub-feature | Standard | Today | Status |
 | --- | --- | --- | --- | --- |
-| RV2-01 | WebGL builds pass | Each requested manual build passes | #1 to #3 failed on compile errors; #4 to #6 passed | MEETS |
-| RV2-02 | Windows target timed | M1 numbers from a cloud Windows player | Configured; no timing in a receipt | NOT MEASURED |
-| RV2-03 | Scenes covered | Every gameplay environment has a target | [Windows #3](https://github.com/paulmalmquist/space_dragon/actions/runs/52057192393) verified the shared title, The Hum, Town Drive and Dogfight. WebGL pending | BELOW |
-| RV2-04 | Inside the monthly limit | Under 150 build minutes a month | [77 minutes used through Windows #2](../reports/2026-12-27-offline-capture/README.md), 73 left | MEETS |
+| RV2-01 | WebGL builds pass | Each requested manual build passes | #1 to #3 failed on compile errors; #4 to [#7](https://github.com/paulmalmquist/space_dragon/actions/runs/52057315100) passed | MEETS |
+| RV2-02 | Windows target timed | M1 numbers from a cloud Windows player | [6,178 intervals](../reports/2026-12-27-hum-timing/README.md) in a 512 × 288 software run. The Lenovo still needs a hardware sample | REFERENCE ONLY |
+| RV2-03 | Scenes covered | Every gameplay environment has a target | [Windows #3](https://github.com/paulmalmquist/space_dragon/actions/runs/52057192393) verified the shared title, The Hum, Town Drive and Dogfight. WebGL #7 played The Hum through Day 2 | BELOW |
+| RV2-04 | Inside the monthly limit | Under 150 build minutes a month | [104 minutes through WebGL #7](https://github.com/paulmalmquist/space_dragon/actions/runs/52061503296), 46 left | MEETS |
 
 ### R3 · Before-and-after clips
 
@@ -305,7 +305,7 @@ The places where the game is built, measured, watched and judged.
 | ID | Sub-feature | Standard | Today | Status |
 | --- | --- | --- | --- | --- |
 | RV3-01 | Dogfight side by side | One per Dogfight build, 1920 × 540 at 30 fps, 30 s | 0 | NOT BUILT |
-| RV3-02 | First Contact preview | Retain earlier browser previews and use new WebGL builds for stills | Earlier runs remain available. DAYBREAK accepts eight verified chapter views | PUBLISHER TESTED |
+| RV3-02 | First Contact preview | Retain earlier browser previews and use new WebGL builds for stills | [Eight DAYBREAK stills](https://github.com/paulmalmquist/space_dragon/tree/lenovo/results/docs/reports/clips/2026-12-27T05-14-15-067Z-DAYBREAK-Unity-WebGL-963629259ce4-first-contact) show the title through the saved Day 2 map. Earlier previews remain available | MEETS |
 | RV3-03 | First Contact offline recording | 2–3 minutes at 60 fixed steps a second with game sound | [ORBIT · Windows #2](../reports/2026-12-27-offline-capture/README.md) · 9,607 frames, 160.117 seconds, bedroom through map | MEETS (capture) |
 | RV3-04 | The Hum through Day 2 | 2–3 minutes at 60 fixed steps with sound and 29 chapter markers | Older take ends at the map. SUNRISE capture code follows the flight, bedtime and sunrise | NOT MEASURED |
 | RV3-05 | Town Drive full trip | 2–3 minutes at 60 fixed steps with sound and moving spring steering | Windows #3 entered the hall and stopped before frame zero. 0 verified movies | NOT MEASURED |
@@ -440,3 +440,5 @@ Left for the inbox and ledger's writers, so two sessions don't take the same num
 **DAYBREAK · December 27 UTC · Windows #3.** [One successful build](https://github.com/paulmalmquist/space_dragon/actions/runs/52057192393) at 9636292 verified the title and all three gameplay routes in the archive. RV2-03 advances from one verified scene to three. [Town Drive](https://github.com/paulmalmquist/space_dragon/actions/runs/52059106748) and [Dogfight](https://github.com/paulmalmquist/space_dragon/actions/runs/52059110265) both reached their first gameplay event then stopped at the first listener read. RV3-05 and RV3-06 have no usable take yet.
 
 **December 27 UTC · Windows #3.** DAYBREAK passed the [Windows rehearsal](https://github.com/paulmalmquist/space_dragon/actions/runs/52059117056) with two cold restarts, one sunrise and a playable map. HUM-11 drops from 3 to 0. TT-01 and TT-02 pass in the player. HUM-02 remains at 9 for hardware timing. ECHO checks 800 stereo samples per picture before encoding. The ten original flight and combat WAVs passed the decoder and sample count check. No new assets or licenses.
+
+**DAYBREAK · December 27 UTC · WebGL #7.** [The player](https://github.com/paulmalmquist/space_dragon/actions/runs/52057315100) at 9636292 opened The Hum from the title, restored flight and reopened the Day 2 map with one note and one piece. [Eight checked stills](https://github.com/paulmalmquist/space_dragon/tree/lenovo/results/docs/reports/clips/2026-12-27T05-14-15-067Z-DAYBREAK-Unity-WebGL-963629259ce4-first-contact) are in the gallery alongside the previous captures. RV3-02 advances from a publisher test to a real player result.
