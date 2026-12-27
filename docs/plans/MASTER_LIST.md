@@ -30,7 +30,7 @@ Values are from the receipts linked in each row's section, read on December 27, 
 | Rank | Part | Gap | Today | Standard | Next action |
 | ---: | --- | ---: | --- | --- | --- |
 | 1 | [RV1-03](#r1--the-lenovo-windows-players-and-phase-0) The Lenovo build is current | 9 | The last Lenovo build (`integrate/story-to-build` 5d4d031, December 25) is 99 commits behind `build/together` | The newest code word is built and timed on the Lenovo within a day of its merge *(proposed)* | Paul starts prompt 1 then 11 on the Lenovo, for a hardware sample. The configured cloud Windows target uses a software renderer |
-| 2 | [HUM-02](#g1--chapter-one-the-hum) Chapter one frame time | 9 | Live Windows meter ready. No physical sample yet | 95% of frames under 16.7 ms at 1366 × 768 indoors, none over 33 ms in a minute ([quality loop](quality-loop.md#the-bar-as-things-a-machine-can-check)) | Run Phase 0 FrontDoor on the Lenovo. Keep the software rehearsal separate |
+| 2 | [HUM-02](#g1--chapter-one-the-hum) Chapter one frame time | 9 | 6,178 live intervals on Windows software rendering. No physical sample yet | 95% of frames under 16.7 ms at 1366 × 768 indoors, none over 33 ms in a minute ([quality loop](quality-loop.md#the-bar-as-things-a-machine-can-check)) | Run Phase 0 FrontDoor on the Lenovo. Keep the software rehearsal separate |
 | 3 | [LY-01 to LY-03](#g11--lylas-scan-across-her-chapters) Lyla's scan marks weak spots and reveals enemy and area information | 6 | Rules cover five machines of two types and 12 area targets in CH03 and CH06. No playable scan in those chapters yet | Every enemy type has a weak spot the scan marks; every enemy and every chapter's open area gives its information as pictures and sound, never text | Bind the first playground iguana to a ring, tell and sound. Check how the cues read in play |
 | 4 | [HUM-04](#g1--chapter-one-the-hum) Feet stay planted | 6 | [SOLSTICE](../reports/2026-12-27-solstice/README.md) at 60 fps reduced the worst slide from 7.75 to 1.94 cm. At 30 fps it fell from 10.41 to 1.99 cm, uneven from 10.10 to 2.06 cm | Planted feet move under 2 cm per step outside cuts *(proposed)* | Check Maria’s threshold crossing and the extra stutter in the uneven run |
 | 5 | [FC-03](#g2--first-contact-older-route-house-pod-and-space-blocks) / [TD-06](#g3--town-drive) Photoreal look tier on by default | 6 | Built behind `SD_HOUSE_LOOK` and `SD_TOWN_LOOK`, off. Every default scene still has no ambient occlusion and grades in low dynamic range | Tier on, after the fixed views win a blind vote and frame time holds | Lenovo: bake, capture the 17 fixed views on and off, run the blind ballots |
@@ -43,10 +43,9 @@ Values are from the receipts linked in each row's section, read on December 27, 
 | 12 | [TD-12](#g3--town-drive) Town Drive cloud build and clip | 6 | Windows #3 passed. The listener stopped at the first audio frame | Same as the Dogfight: a side by side per build | Record the complete trip on the shared Windows export |
 | 13 | [DF-05](#g5--dogfight) Mecha armor panels | 6 | Visible with no shader failure, but held: turning them off improved p95 on both Lenovo passes | Panels on with p95 no worse than all-off plus 0.1 ms *(proposed)* | Measure audio without panels separately, as the Lenovo asked, then cut the panel cost |
 | 14 | [PG-03](#g6--lukes-playground) / [AR-05](#g7--lukes-arena) Hero and arena smoothness meters | 6 | Arena C# replay at 240 versus 60 Hz gives 2× peak dodge acceleration and 8× for the lunge. PG-03 still open | Jolt does not grow with frame rate, as the Dogfight and Town Drive meters require | Isolate interpolation around attack transitions |
-| 15 | [HUM-11](#g1--chapter-one-the-hum) Chapter one leads into Day 2 | 3 | SUNRISE connects the title, saves and web export. [Save recovery and chapter checks](../reports/2026-12-27-daybreak/README.md) pass. Player verification pending | The title opens The Hum, and finishing it saves "pod opened" and "map saved" so Day 2 follows | Check a cold reload, sunrise and the saved map in the stamped player |
-| 16 | [DF-01](#g5--dogfight) Dogfight frame pacing | 3 | p95 17.04 ms, 1 frame of 41.90 ms in the all-on run | None over 33 ms in a minute | Find the frame at index 128 on the next rebuild |
-| 17 | [LO-03](#g4--launch-and-orbit) / [LO-04](#g4--launch-and-orbit) Launch fixes on by default | 3 | Both won 4 of 4 blind sequences in both orders, still trial switches | Default on | Switch on in the next Lenovo build |
-| 18 | [TD-04](#g3--town-drive) Look-around orbit (Q and E) | 2 | Chase view peaks at 180.56 rad/s² at 240 Hz and 175.90 on uneven frames. The old orbit peaked at 1,920 at 240 Hz | Same meter as the steering: peak jolt under the spring's ceiling at every frame rate | Try Q and E in the road chase view in a Windows player |
+| 15 | [DF-01](#g5--dogfight) Dogfight frame pacing | 3 | p95 17.04 ms, 1 frame of 41.90 ms in the all-on run | None over 33 ms in a minute | Find the frame at index 128 on the next rebuild |
+| 16 | [LO-03](#g4--launch-and-orbit) / [LO-04](#g4--launch-and-orbit) Launch fixes on by default | 3 | Both won 4 of 4 blind sequences in both orders, still trial switches | Default on | Switch on in the next Lenovo build |
+| 17 | [TD-04](#g3--town-drive) Look-around orbit (Q and E) | 2 | Chase view peaks at 180.56 rad/s² at 240 Hz and 175.90 on uneven frames. The old orbit peaked at 1,920 at 240 Hz | Same meter as the steering: peak jolt under the spring's ceiling at every frame rate | Try Q and E in the road chase view in a Windows player |
 
 ## What each part serves
 
@@ -128,7 +127,7 @@ The places the family plays. Ordered by the story.
 | ID | Sub-feature | Standard | Measured by | Today | Status |
 | --- | --- | --- | --- | --- | --- |
 | HUM-01 | Plays from title to bed | Eleven scenes in order, no errors, under seven minutes when it plays itself | M8 | 317.9 s, no errors | MEETS OUTSIDE UNITY (Wine) |
-| HUM-02 | Frame time | 95% under 16.7 ms at 1366 × 768, none over 33 ms in a minute | M1 | [Live Windows meter](../reports/2026-12-27-hum-timing/README.md) covers 11 beats. No target device sample yet | NOT MEASURED |
+| HUM-02 | Frame time | 95% under 16.7 ms at 1366 × 768, none over 33 ms in a minute | M1 | [Live Windows meter](../reports/2026-12-27-hum-timing/README.md) recorded 11 beats at 512 × 288 with software rendering. No target device sample yet | HARDWARE NOT MEASURED |
 | HUM-03 | Bodies move smoothly | No sudden speed change in heads, hands, feet or hips except at cuts | M8 | "A few small ones are left inside scenes"; count not recorded | BELOW (small) |
 | HUM-04 | Feet stay planted | Under 2 cm of slide per planted step *(proposed)* | M2 walk meter (`tools/unity/walk-meter/run.sh`) | [SOLSTICE](../reports/2026-12-27-solstice/README.md) at 60 fps cut total slide from 2.98 to 0.97 m, peak from 7.75 to 1.94 cm. Uneven 2.06 cm, 240 fps 2.59 cm. Compare with `-storyOldMotion landings` | BELOW (outside Unity) |
 | HUM-05 | Countdown and landing (scenes 1 to 2) | The screen breaks up and the landing reads; judged against the look bar | M5 on the Windows build | Read by one agent from frame strips only | NOT MEASURED |
@@ -137,7 +136,7 @@ The places the family plays. Ordered by the story.
 | HUM-08 | First flight through seven rings (scene 8) | Camera follows on a spring, no snap outside cuts | A meter like M2 | No meter for story flight | NO TOOL |
 | HUM-09 | Voices and mix | Every line transcribed correctly by a recognizer; dialogue at least 6 dB over the music *(proposed)* | M8 | Recognizer passed every line; nobody has listened | MEETS OUTSIDE UNITY (words) · NOT MEASURED (mix) |
 | HUM-10 | Nothing to read, nothing to lose | An idle player still reaches the end | M8 | 398.7 s with no presses | MEETS OUTSIDE UNITY |
-| HUM-11 | Leads into Day 2 | The title opens The Hum. Finishing it saves the pod and map so Day 2 follows | M3, M6 | [120 contact checks](../reports/2026-12-27-daybreak/README.md) include a failed installation write and retry. The map waits for bedtime before advancing | MEETS OUTSIDE UNITY |
+| HUM-11 | Leads into Day 2 | The title opens The Hum. Finishing it saves the pod and map so Day 2 follows | M3, M6 | [120 contact checks](../reports/2026-12-27-daybreak/README.md) include a failed installation write and retry. Windows #3 opened the saved map twice after bedtime | MEETS · Windows #3 |
 | HUM-12 | Real keyboard in every scene | Keyboard alone finishes scenes 0 to 10 | Keyboard run | Scenes 0 to 4 passed at about 10 frames a second; 5 to 10 not tested | NOT MEASURED |
 
 ### G2 · First Contact, older route: house, pod and Space Blocks
@@ -250,8 +249,8 @@ The places the family plays. Ordered by the story.
 
 | ID | Sub-feature | Standard | Measured by | Today | Status |
 | --- | --- | --- | --- | --- | --- |
-| TT-01 | Opens and resumes | Three launches open the title and resume the last stop | M1 rehearsal | "Three launches FAILED" in both December 25 runs | BELOW |
-| TT-02 | Title leads to The Hum | Same as HUM-11 | M3 | Older route → SUNRISE opens The Hum through the campaign slot | MEETS OUTSIDE UNITY |
+| TT-01 | Opens and resumes | Three launches open the title and resume the last stop | M1 rehearsal | Two failed runs on December 25 → [three Windows launches passed](../reports/2026-12-27-daybreak/README.md) | MEETS · Windows #3 |
+| TT-02 | Title leads to The Hum | Same as HUM-11 | M3 | DAYBREAK verified the route through bedtime and the Day 2 map | MEETS · Windows #3 |
 | TT-03 | Code word in the corner, F2 for what's new | Show scene, platform, code word and revision in captures. Hide the automatic change list during scripted play | M3 and player frames | 22 stamp tests pass. PULSAR shows its code word and Unity WebGL. VECTOR adds the active scene and awaits a player check | MEETS OUTSIDE UNITY |
 | TT-04 | No practice menu | Nothing offered to play but the story (SD-156) | M3 (`FrontDoorMenuTests`) | Practice button removed December 27; 108 campaign tests pass; not seen in a build | MEETS OUTSIDE UNITY |
 
@@ -439,3 +438,5 @@ Left for the inbox and ledger's writers, so two sessions don't take the same num
 **SOLSTICE · December 27 UTC · HUM-04.** At 60 fps the worst slide fell from 7.75 to 1.94 cm and total slide from 2.98 to 0.97 m. A step on uneven frames still slips 2.06 cm. The uneven run has four stutters, up from three. The gap stays at 6 against the 2 cm target. [Measurements and comparison switch](../reports/2026-12-27-solstice/README.md). No new assets or licenses.
 
 **DAYBREAK · December 27 UTC · Windows #3.** [One successful build](https://github.com/paulmalmquist/space_dragon/actions/runs/52057192393) at 9636292 verified the title and all three gameplay routes in the archive. RV2-03 advances from one verified scene to three. [Town Drive](https://github.com/paulmalmquist/space_dragon/actions/runs/52059106748) and [Dogfight](https://github.com/paulmalmquist/space_dragon/actions/runs/52059110265) both reached their first gameplay event then stopped at the first listener read. RV3-05 and RV3-06 have no usable take yet.
+
+**December 27 UTC · Windows #3.** DAYBREAK passed the [Windows rehearsal](https://github.com/paulmalmquist/space_dragon/actions/runs/52059117056) with two cold restarts, one sunrise and a playable map. HUM-11 drops from 3 to 0. TT-01 and TT-02 pass in the player. HUM-02 remains at 9 for hardware timing. ECHO checks 800 stereo samples per picture before encoding. The ten original flight and combat WAVs passed the decoder and sample count check. No new assets or licenses.

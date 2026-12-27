@@ -25,6 +25,24 @@ All 48 cloud runner tests passed. The WebGL preflight checked 14 player assembli
 
 The [live timing procedure](../2026-12-27-hum-timing/README.md) and the [offline movie checks](../../../tools/clip/README.md) serve different purposes. The last verified bedroom-to-map film remains in the [results library](https://github.com/paulmalmquist/space_dragon/tree/lenovo/results/docs/reports/clips).
 
+## VERIFIED in the Unity Windows player
+
+[Build 3](https://github.com/paulmalmquist/space_dragon/actions/runs/52057192393) exported DAYBREAK at [963629259ce4](https://github.com/paulmalmquist/space_dragon/commit/963629259ce4497c2c355c055f705f91214e2fea). The export used 12 minutes and left 61 of the project's 150-minute cap before the next WebGL run. The [Windows rehearsal](https://github.com/paulmalmquist/space_dragon/actions/runs/52059117056) fetched this exact archive. The workflow's runner code came from 75c5b13. It reused one disposable save across three Windows processes with the same Unity build ID.
+
+| Launch | Observed result |
+| ---: | --- |
+| 1 | From a fresh title through all eleven beats, including flight and bedtime. The title returned with Day 2, one installed piece and one restored note. |
+| 2 | The sunrise appeared. Play opened a usable Space Blocks map with the pod and scan saved. The process exited there. |
+| 3 | A second cold start skipped the sunrise, opened the same map, paused and returned home with the same reward counts. |
+
+The original summary archive matched SHA-256 `1a55d0db16d792797c6f28f2a730cd6fa4cb479b57197ec4a630080d74902e98`. [Timing by beat](../2026-12-27-hum-timing/README.md) is from a live software run. It has no connection to the movie clock.
+
 ## REVIEWED and NOT TESTED
 
-No human play review. The simulations use managed stand-ins for Unity objects. No measured laptop frame rates or real player results are implied here. The next checks are the WebGL reload and the three Windows launches from a pinned export. No new assets, licenses, accounts or services.
+Automated play only. No human review or measured laptop frame rates. The installation retry and landing changes are newer than this export. The browser reload is a separate check. No new assets, licenses, accounts or services.
+
+## ECHO follow-up · offline sound
+
+Both non-chapter films stopped in `ReadListener` on DAYBREAK before a first picture was written. [Town Drive](https://github.com/paulmalmquist/space_dragon/actions/runs/52059106748) reached the hall. [Dogfight](https://github.com/paulmalmquist/space_dragon/actions/runs/52059110265) started the recorded loops. The chapter used its separate StoryVoice path.
+
+ECHO renders the two scenes' own sound events into 800 stereo pairs per step. All ten original WAVs passed the production decoder and emitted the expected number of blocks with audible output overall in a local check. The software Town Drive harness advanced the route and all three sound layers over 17,692 ticks with Unity components and rendering replaced by stand-ins. All 7,046 omitted road ticks advanced the mix. The other 10,646 ticks retained 8,516,800 stereo pairs, enough for 177.43 seconds. The encoder now rejects a missing sample pair, a substituted channel layout or a changed clock before FFmpeg starts. These are simulations and checks on source recordings. The two real player captures still need verification.

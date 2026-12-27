@@ -110,6 +110,36 @@ class Film(unittest.TestCase):
             (self.folder / "mix.f32le").write_bytes(b"")
             film.encode(self.folder, take["scene"], self.stamp)
 
+    def test_scene_mix_requires_the_fixed_step_pcm_before_conversion(self):
+        take = dict(source="Unity GameVoices", frames=7200, channels=2, rate=48000, platform="WindowsPlayer",
+                    unityVersion="6000.6.7f1", width=960, height=540, markers=[])
+        receipt = self.folder / "take.json"
+        images = [Path(f"{i:06d}.jpg") for i in range(take["frames"])]
+        samples = take["frames"] * 800
+        for scene in ("town-drive", "dogfight"):
+            take["scene"] = scene
+            for bad in (dict(scene="first-contact"), dict(rate=44100), dict(channels=1)):
+                wrong = {**take, **bad}
+                receipt.write_text(json.dumps(wrong))
+                with self.assertRaisesRegex(ValueError, "Unity GameVoices"):
+                    film.encode(self.folder, wrong["scene"], self.stamp)
+            receipt.write_text(json.dumps(take))
+            with patch.object(Path, "glob", return_value=images), patch.object(film, "mux") as mux:
+                with (self.folder / "mix.f32le").open("wb") as pcm:
+                    pcm.truncate((samples - 1) * 8)
+                with self.assertRaisesRegex(ValueError, "one game mix"):
+                    film.encode(self.folder, scene, self.stamp)
+                mux.assert_not_called()
+                with (self.folder / "mix.f32le").open("wb") as pcm:
+                    pcm.truncate(samples * 8)
+                (self.folder / "movie.mp4").write_bytes(b"test")
+                with contextlib.redirect_stdout(io.StringIO()):
+                    film.encode(self.folder, scene, self.stamp)
+                mux.assert_called_once()
+            report = json.loads((self.folder / "report.json").read_bytes())
+            self.assertEqual(report["audio"], dict(source="Unity GameVoices", sampleRate=48000,
+                                                    samples=samples, channels=2))
+
     @unittest.skipUnless(shutil.which("ffmpeg") and shutil.which("ffprobe"), "FFmpeg required")
     def test_full_range_jpegs_and_partial_last_aac_packet(self):
         frames = self.folder / "frames"

@@ -154,6 +154,10 @@ def encode(folder, scene, stamp):
     if (take["scene"] != scene or take["platform"] != "WindowsPlayer" or not 7200 <= n <= (25200 if chapter else 10800)
             or channels not in (1, 2) or not 22050 <= rate <= 96000):
         raise ValueError("Wrong scene, platform, duration or audio format")
+    # Validate the fixed-step PCM before FFmpeg can resample or upmix it.
+    if take.get("source") == "Unity GameVoices" and (
+            scene not in ("town-drive", "dogfight") or rate != 48000 or channels != 2):
+        raise ValueError("Unity GameVoices requires Town Drive or Dogfight and stereo 48 kHz PCM")
     frames = folder / "frames"
     if sorted(p.name for p in frames.glob("*.jpg")) != [f"{i:06d}.jpg" for i in range(n)]:
         raise ValueError("Missing or extra render")
