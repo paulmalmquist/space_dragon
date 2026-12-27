@@ -16,7 +16,7 @@ Use disposable saves. Run a clean build and check the actual Unity test count, t
 
 ### 1 · First Contact
 
-[House · yard · Assembly](unity/SpaceDragon/Assets/SpaceDragon/Generated/FirstContact.unity) · [Route receipt](docs/reports/2026-12-21-phase-0/FirstContact.md) · 419 assigned files
+[House · yard · Assembly](unity/SpaceDragon/Assets/SpaceDragon/Generated/FirstContact.unity) · [Route receipt](docs/reports/2026-12-21-phase-0/FirstContact.md) · 420 assigned files
 
 Player target under `unity/SpaceDragon/Builds/` · `Windows/SpaceDragon.exe`
 
@@ -61,7 +61,7 @@ Player target under `unity/SpaceDragon/Builds/` · `Playground/Windows/LukePlayg
 
 ### 4 · Luke’s Arena
 
-[Ability course · ring · stealth yard](unity/SpaceDragon/Assets/SpaceDragon/Playground/Editor/LukeArenaScene.cs) · [Route receipt](docs/reports/2026-12-21-phase-0/LukeArena.md) · 90 assigned files
+[Ability course · ring · stealth yard](unity/SpaceDragon/Assets/SpaceDragon/Playground/Editor/LukeArenaScene.cs) · [Route receipt](docs/reports/2026-12-21-phase-0/LukeArena.md) · 91 assigned files
 
 Player target under `unity/SpaceDragon/Builds/` · `Arena/Windows/LukeArena.exe`
 
@@ -114,14 +114,14 @@ Player target under `unity/SpaceDragon/Builds/` · `LaunchWindows/SpaceDragonLau
 
 ## Asset groups
 
-3334 unique tracked files in 43 groups. Counts include scripts, settings, source records and comparison assets. Shared files appear once here. Scene assignments identify where to retest a change. They do not establish runtime use. The [offline index](tools/environments/README.md) lists individual files.
+3336 unique tracked files in 43 groups. Counts include scripts, settings, source records and comparison assets. Shared files appear once here. Scene assignments identify where to retest a change. They do not establish runtime use. The [offline index](tools/environments/README.md) lists individual files.
 
 For each affected group, check rights and source, scale, pivots, collisions, material and sound at player distance, reverse travel, performance and rollback. Preserve metadata. Respect [protected items](docs/decisions/2026-12-24-assets-without-review.md).
 
 - [ ] **Assembly & travel sound** · 2 · FirstContact, LaunchLab
 - [ ] **Build stamp & what’s new** · 6 · FirstContact, TownDrive, LukePlayground, LukeArena, RelayRun, Dogfight, LaunchLab, OrbitLab
 - [ ] **Campaign memory** · 6 · FirstContact, TownDrive, RelayRun
-- [ ] **Chapter one, The Hum** · 151 · FirstContact
+- [ ] **Chapter one, The Hum** · 152 · FirstContact
 - [ ] **Cloud export** · 1 · FirstContact, TownDrive, Dogfight
 - [ ] **Combat sound** · 18 · Dogfight
 - [ ] **Combat, HUD & hazards** · 114 · Dogfight
@@ -150,7 +150,7 @@ For each affected group, check rights and source, scale, pivots, collisions, mat
 - [ ] **Shared movement & avatar** · 35 · LukePlayground, LukeArena, RelayRun
 - [ ] **Shared renderer & instrumentation** · 6 · FirstContact, TownDrive, LukePlayground, LukeArena, RelayRun, Dogfight, LaunchLab, OrbitLab
 - [ ] **Signal & suit sound bank** · 24 · FirstContact
-- [ ] **Stealth & assistance** · 7 · LukeArena
+- [ ] **Stealth & assistance** · 8 · LukeArena
 - [ ] **Story title, saves & scene changes** · 17 · FirstContact, TownDrive, LukePlayground, LukeArena, RelayRun, Dogfight, LaunchLab, OrbitLab
 - [ ] **Suit sound bank** · 6 · FirstContact, LukeArena
 - [ ] **Surfaces & lighting** · 1317 · TownDrive
