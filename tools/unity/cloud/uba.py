@@ -326,8 +326,8 @@ def download(client, item, revision, output):
                     raise Stop("Expected Unity to issue a signed download URL.")
                 href = json.load(response)
     url = urllib.parse.urlsplit(href)
-    domains = ("storage.googleapis.com", "blob.core.windows.net", "unity3dusercontent.com",
-               "unity3d.com", "unity.com", "amazonaws.com", "cloudflarestorage.com")
+    # Unity Version Control serves this project's archives from Plastic SCM.
+    domains = ("plasticscm.com", "storage.googleapis.com", "blob.core.windows.net")
     host = url.hostname or ""
     if (url.scheme != "https" or url.username is not None or url.port not in (None, 443)
             or not any(host == domain or host.endswith("." + domain) for domain in domains)):

@@ -229,14 +229,15 @@ class Builds(unittest.TestCase):
     def test_internal_download_uses_only_the_selected_project_then_drops_authorization(self):
         link = {"href": "https://example.org/other/not-a-filename", "redirect": True}
         artifact = {"primary": True, "files": [{"filename": "Player.zip", "redirect": True}]}
-        source = HTTPError("private", 303, "private", {}, io.BytesIO(json.dumps(URL).encode()))
+        plastic = "https://download.plasticscm.com/archive?signature=private"
+        source = HTTPError("private", 303, "private", {}, io.BytesIO(json.dumps(plastic).encode()))
         self.api.http.open.side_effect = [response([artifact]), source, response(b"not zip")]
         with self.assertRaises(zipfile.BadZipFile):
             uba.download(self.api, item(links={"download_primary": link}), SHA, self.output)
         metadata, req, signed = self.requests()
         self.assertEqual(metadata.full_url, uba.API + self.api.builds + "/4/artifacts?internalUrls=false")
         self.assertEqual(req.full_url, uba.API + self.api.builds + "/4/download/Player.zip")
-        self.assertEqual(signed, URL)
+        self.assertEqual(signed, plastic)
         self.assertNotIn("signature", self.out.getvalue())
 
     def test_unexpected_host_never_requested(self):
