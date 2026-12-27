@@ -2,6 +2,15 @@
 
 **Run this in the cloud, after [Paul's setup](#pauls-setup-once).** Branch: `build/unity-cloud`. The [shared rules](README.md#rules-every-prompt-shares) apply. By doing the setup, Paul approves Unity's build service on its free minutes. If the four keys aren't there yet, say so in one line and stop.
 
+## Build budget first
+
+Paul, December 27: "Ok don't build as often then just make adjustments in a way that we can improve with fewer builds", and build "after you feel you've reached a milestone". Every request follows the [cloud build budget](../quality-loop.md#cloud-build-budget):
+
+- Prove the change outside Unity and fix compile errors with `dotnet run --project tools/unity/web-player-check` or on the Lenovo. Never iterate by rebuilding in the cloud.
+- Batch merged work on the [waiting list](../quality-loop.md#waiting-for-next-cloud-build). Start one build per milestone, at most one per target a day, and only on free minutes.
+- Reuse an existing player (`fetch`, `refilm`, `rehearse`, `photos`) before asking for a new one.
+- Never buy minutes, add a card or change Build Automation settings, auto-build included. They stay off.
+
 ## Which target to use
 
 The [two manual targets](../../reports/2026-12-26-cloud-targets/README.md) use the same `build/together` revision. **First Contact WebGL** supplies gameplay screenshots, clips and the family site. **First Contact Windows x64** on a physical GPU is the reference for lighting, materials and frame time. Use `-storyOff` on Windows to compare the same First Contact route as the web player. A browser frame rate cannot pass the Windows quality check. Keep publishing separate from capture.
@@ -32,14 +41,14 @@ Answer these before building anything around them. If either answer is no, stop 
 
 ## Then build it
 
-- **One workflow** checks the prepared files, starts a build at Unity, waits, downloads it, opens it, takes the fixed pictures and reports. It's started by hand or by the night shift, never by every push.
+- **One workflow** checks the prepared files, starts a build at Unity, waits, downloads it, opens it, takes the fixed pictures and reports. It's started by hand at a milestone, never by every push and never on a schedule.
 - **One build shows both looks.** The game reads the slot list when it starts, so the same build can show the old sofa and the new one. That halves the minutes.
 - **Connect the eight new models** in First Contact, Town Drive and Dogfight, switched off by default, with version 0 behind every one. For the [three newest](https://github.com/paulmalmquist/space_dragon/blob/art/night-shift/docs/reports/2026-12-24-night-shift-two/README.md):
   - The cars keep the material names that Unity uses for paint, wheels and brake lights. Racks and spoilers were checked against `TownDriveFleetRacks.cs`.
   - Swap the fighter in before `SpawnWave` makes the enemy three times bigger. The slot loader refuses any other scale and keeps the old one.
 - **Pictures of the real game,** old beside new, on the workshop's page. The night shift's judge looks at those now, not only at Blender's.
 - **A native speed check.** Run the Windows player on the Lenovo with the home review switch. The full minute of frame intervals stays on that machine.
-- **A minute budget.** Every report says what the build used and what's left. Stop for the month at 150 Windows or 80 Linux minutes.
+- **A minute budget.** Every report says what the build used and what's left. Stop for the month at 150 Windows or 80 Linux minutes, and don't start a job that the remaining minutes can't finish.
 
 Add Town Drive once First Contact works. Leave the other scenes for later.
 

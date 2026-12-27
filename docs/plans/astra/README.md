@@ -23,7 +23,7 @@
 | --- | --- | --- | --- |
 | 7 | `Read docs/plans/astra/7-night-watch.md on main and do it.` | The Lenovo, **Local** | After Paul plays the scenes from prompt 1 and says go |
 | 8 | `Read docs/plans/astra/8-asset-night-shift.md on main and do it.` | Cloud | Part one is done. Part two after prompt 9 |
-| 9 | `Read docs/plans/astra/9-unity-in-the-cloud.md on main and do it.` | Cloud | After [Paul's Unity setup](9-unity-in-the-cloud.md#pauls-setup-once) |
+| 9 | `Read docs/plans/astra/9-unity-in-the-cloud.md on build/together and do it.` | Cloud | After [Paul's Unity setup](9-unity-in-the-cloud.md#pauls-setup-once) |
 
 **Done:** [2, toy box one](2-toy-box-one.md) · [3, pretend players](3-pretend-players.md) · [4, cold readers](4-cold-readers.md) · [5, the story's memory](5-story-memory.md)
 
@@ -58,6 +58,7 @@ Eight finished branches were waiting side by side, and nobody could play any of 
 - No family likeness, photos or voices in anything playable. Nobody is hurt, and weapons only ever strike the gold.
 - Never record the kids' voices or faces, and never upload or commit anything about them. Play notes stay on the family's computer.
 - No purchases, new outside services, deployments or force-pushes. One Unity Editor at a time.
+- **Unity cloud builds follow the [cloud build budget](../quality-loop.md#cloud-build-budget)** (Paul, December 27: "don't build as often"). Fix compile errors locally or on the Lenovo first, never by rebuilding in the cloud. Batch changes and start one build per milestone, at most one per target a day, only on free minutes. Never buy minutes or change the dashboard.
 - No franchise names, moves, costumes or sounds.
 - The story belongs to Paul. If an idea would change it, say so in your receipt and leave the story as it is.
 
