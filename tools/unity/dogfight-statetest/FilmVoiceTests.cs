@@ -16,10 +16,17 @@ public class FilmVoiceTests
         OfflineFilm.Reset();
     }
 
-    static AudioClip Cue(string name)
+    static AudioClip Cue(string name, int channels = 1)
     {
-        var clip = AudioClip.Create(name, 4800, 1, 48000, false);
-        clip.SetData(Enumerable.Repeat(.25f, clip.samples).ToArray(), 0);
+        var clip = AudioClip.Create(name, 4800, channels, 48000, false);
+        clip.SetData(Enumerable.Repeat(.25f, clip.samples * channels).ToArray(), 0);
+        if (OfflineFilm.GameMix)
+        {
+            OfflineFilm.Recordings.Add(clip, (clip.Buffer, channels));
+            // No native PCM and no device-dependent sample metadata.
+            clip.Buffer = null;
+            clip.samples = clip.frequency = clip.channels = 0;
+        }
         return clip;
     }
 
@@ -30,11 +37,9 @@ public class FilmVoiceTests
         OfflineFilm.GameMix = film;
         var game = new DogfightAudio();
         var loops = new[] { Cue("slow"), Cue("fast"), Cue("engine") };
-        foreach (var clip in loops)
-        {
-            OfflineFilm.LoopData.Add(clip, clip.Buffer);
-            clip.Buffer = null; // Simulate compressed clips with no GetData.
-        }
+        game.Configure(Cue("roar-v002", 2), Cue("breath-v002", 2), Cue("blast-v002", 2),
+            Cue("metal-v002", 2), Cue("boost-v002", 2));
+        Assert.True(game.HasUpgradedRecordedCues);
         var roll = Cue("roll");
         var brake = Cue("brake");
         game.ConfigureRecordedFlight(loops[0], loops[1], loops[2], roll, brake);
@@ -75,6 +80,14 @@ public class FilmVoiceTests
     }
 
     [Test]
+    public void UnregisteredSoundCannotSilentlyFallBackToDeviceReads()
+    {
+        var missing = Cue("unregistered");
+        OfflineFilm.GameMix = true;
+        Assert.Throws<InvalidOperationException>(() => { FilmSample sample = missing; });
+    }
+
+    [Test]
     public void RoadOneShotTracksTheListenerAndKeepsTheGamesLinearRolloff()
     {
         OfflineFilm.GameMix = true;
@@ -106,14 +119,15 @@ namespace SpaceDragon
         public static bool GameMix;
         public static Transform Ear;
         public static event Action<float[]> RenderVoices;
-        public static readonly Dictionary<AudioClip, float[]> LoopData = new Dictionary<AudioClip, float[]>();
+        public static readonly Dictionary<AudioClip, (float[] data, int channels)> Recordings =
+            new Dictionary<AudioClip, (float[] data, int channels)>();
         public static void Mix(float[] output) => RenderVoices?.Invoke(output);
         public static void Reset()
         {
             GameMix = false;
             Ear = new Transform();
             RenderVoices = null;
-            LoopData.Clear();
+            Recordings.Clear();
         }
     }
 }
