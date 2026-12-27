@@ -18,6 +18,23 @@ namespace SpaceDragon.FirstContact.Tests
                 if (work.Current is IEnumerator nested) Load(nested);
         }
 
+        [Test]
+        public void LeavingDuringTheFallRestoresAutomaticPhysics()
+        {
+            var night = new GameObject("Tower").AddComponent<StoryNight>();
+            var initial = Physics.simulationMode;
+            try
+            {
+                // The shim only names Script. Use another value to test restoration.
+                Physics.simulationMode = (SimulationMode)123;
+                typeof(StoryStage).GetMethod("BeginFall", Hidden).Invoke(night, null);
+                Assert.That(Physics.simulationMode, Is.EqualTo(SimulationMode.Script));
+                typeof(StoryStage).GetMethod("OnDestroy", Hidden).Invoke(night, null);
+                Assert.That(Physics.simulationMode, Is.EqualTo((SimulationMode)123));
+            }
+            finally { Physics.simulationMode = initial; }
+        }
+
         [TestCase(true)]
         [TestCase(false)]
         public void OpeningFinishesAfterTheFlightAndBedtime(bool record)
@@ -46,6 +63,8 @@ namespace SpaceDragon.FirstContact.Tests
             var stage = StoryStage.BeginHosted(lens, new GameObject("Hero").transform, opening);
             var type = typeof(StoryStage);
             var update = type.GetMethod("Update", Hidden);
+            var initialMode = Physics.simulationMode;
+            Physics.simulationMode = (SimulationMode)123;
             int frames = 0;
             try
             {
@@ -66,6 +85,7 @@ namespace SpaceDragon.FirstContact.Tests
                     }
                     frames++;
                 }
+                Assert.That(Physics.simulationMode, Is.EqualTo((SimulationMode)123));
                 Assert.That(OfflineFilm.Trouble, Is.Null, $"beat {stage.CurrentBeat} at frame {frames}");
                 Assert.That(done && save.OpeningComplete && save.PodRewardCount == 1);
                 Assert.That(beats, Is.EqualTo(new[] {1,2,3,4,5,6,7,8,9,10}));
@@ -77,6 +97,7 @@ namespace SpaceDragon.FirstContact.Tests
                 OfflineFilm.Taking = false;
                 OfflineFilm.MixStory = null;
                 type.GetMethod("OnDestroy", Hidden).Invoke(stage, null);
+                Physics.simulationMode = initialMode;
             }
         }
     }

@@ -397,7 +397,7 @@ namespace SpaceDragon.FirstContact
         /// <summary>The tower comes down the way a real one would.</summary>
         private void Topple()
         {
-            StoryEngine.StepPhysicsOurselves();
+            BeginFall();
             for (int i = 0; i < built; i++)
             {
                 var hit = cubes[i].gameObject.AddComponent<BoxCollider>(); hit.size = Vector3.one * Cube;
@@ -417,6 +417,7 @@ namespace SpaceDragon.FirstContact
                 }
                 foreach (var body in loose) if (body != null) Destroy(body);
                 loose.Clear();
+                EndFall();
             }
         }
     }

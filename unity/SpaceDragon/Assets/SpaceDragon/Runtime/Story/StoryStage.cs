@@ -442,6 +442,20 @@ namespace SpaceDragon.FirstContact
             watched = 0; frames = 0; worst = 0;
         }
 
-        private void OnDestroy() { if (!handedOn) company?.Release(); }
+        // Manual simulation belongs to the falling tower alone. A return to
+        // the title can unload the room in the middle of that routine.
+        private Action restorePhysics;
+        protected void BeginFall() => restorePhysics ??= StoryEngine.StepPhysicsOurselves();
+        protected void EndFall()
+        {
+            restorePhysics?.Invoke();
+            restorePhysics = null;
+        }
+
+        private void OnDestroy()
+        {
+            EndFall();
+            if (!handedOn) company?.Release();
+        }
     }
 }
