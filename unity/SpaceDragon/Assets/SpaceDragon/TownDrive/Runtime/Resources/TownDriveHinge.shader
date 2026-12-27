@@ -6,6 +6,7 @@ Shader "Hidden/SpaceDragon/TownDriveHinge"
     {
         _BaseColor("Paint", Color) = (1,1,1,1)
         _Moving("Moving leaf", Float) = 0
+        _Access("Driver, slider or hatch", Float) = 0
         _CarX("Car X", Vector) = (1,0,0,0)
         _CarY("Car Y", Vector) = (0,1,0,0)
         _CarZ("Car Z", Vector) = (0,0,1,0)
@@ -24,7 +25,7 @@ Shader "Hidden/SpaceDragon/TownDriveHinge"
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Lighting.hlsl"
             CBUFFER_START(UnityPerMaterial)
                 float4 _BaseColor, _CarX, _CarY, _CarZ;
-                float _Moving;
+                float _Moving, _Access;
             CBUFFER_END
             struct Input { float4 vertex : POSITION; float3 normal : NORMAL; };
             struct Output { float4 positionCS : SV_POSITION; float3 normalWS : TEXCOORD0; float3 car : TEXCOORD1; float3 world : TEXCOORD2; };
@@ -42,7 +43,10 @@ Shader "Hidden/SpaceDragon/TownDriveHinge"
                 float3 p = i.car;
                 bool panel = p.x < -.805 && p.z > .095 && p.z < 1.34 && p.y > .335 && p.y < 1.125;
                 bool mirror = p.x < -.92 && p.z > .88 && p.z < 1.25 && p.y >= 1.125 && p.y < 1.31;
-                if ((panel || mirror) != (_Moving > .5)) discard;
+                bool slider = p.x > .75 && p.z < .055 && p.z > -1.18 && p.y > .335 && p.y < 1.68;
+                bool hatch = p.z < -2.26 && abs(p.x) < .76 && p.y > .52 && p.y < 1.715;
+                bool leaf = _Access > 1.5 ? hatch : _Access > .5 ? slider : (panel || mirror);
+                if (leaf != (_Moving > .5)) discard;
                 half3 v = GetWorldSpaceNormalizeViewDir(i.world);
                 half3 n = normalize(i.normalWS);
                 if (dot(n,v) < 0) n = -n;
