@@ -4,7 +4,7 @@ Unity recordings only. Three.js Dogfight and the Babylon.js labs are separate br
 
 | Scene | Latest Unity video here |
 | --- | --- |
-| First Contact | [Windows · ORBIT · a471c25 · 60 fps](https://github.com/paulmalmquist/space_dragon/raw/lenovo/results/docs/reports/clips/2026-12-27T03-02-35-822Z-ORBIT-Unity-Windows-a471c2500f11-first-contact-60fps/ORBIT-Unity-Windows-a471c2500f11-first-contact-60fps.mp4) |
+| The Hum | [Windows · DAYBREAK · 9636292 · 60 fps](https://github.com/paulmalmquist/space_dragon/raw/lenovo/results/docs/reports/clips/2026-12-27T06-17-13-230Z-DAYBREAK-Unity-Windows-963629259ce4-the-hum-60fps/DAYBREAK-Unity-Windows-963629259ce4-the-hum-60fps.mp4) |
 | Town Drive | No Unity video here |
 | Dogfight | No Unity video here |
 | Relay Run | No Unity video here |
@@ -16,6 +16,20 @@ Unity recordings only. Three.js Dogfight and the Babylon.js labs are separate br
 These are scripted captures. Match the scene, engine and revision before comparing builds. Playback speed does not measure frame time.
 
 All captures below are ordered by recording time (UTC). A newer screenshot does not replace an older video.
+
+## The Hum to Day 2 · DAYBREAK · Unity Windows · 2026-12-27
+
+**[Watch at 60 fps with recorded game sound](https://github.com/paulmalmquist/space_dragon/raw/lenovo/results/docs/reports/clips/2026-12-27T06-17-13-230Z-DAYBREAK-Unity-Windows-963629259ce4-the-hum-60fps/DAYBREAK-Unity-Windows-963629259ce4-the-hum-60fps.mp4)**
+
+2m 45s · 960 × 540 · 9,959 frames · Unity 6000.6.7f1 · [963629259ce4](https://github.com/paulmalmquist/space_dragon/commit/963629259ce4497c2c355c055f705f91214e2fea)
+
+Selected moments from the title, all five suits, the map, seven rings, bedtime and the next morning.
+
+[Free Dragon Character 3D by Oscar Creativo](https://sketchfab.com/3d-models/free-dragon-character-3d-by-oscar-creativo-443971c0f42a49e5bedc0bfe2b544407) · modified for Space Dragon · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+
+Map data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright) · [Chapter credits and licenses](https://github.com/paulmalmquist/space_dragon/blob/963629259ce4497c2c355c055f705f91214e2fea/unity/SpaceDragon/StoryData/NOTICE.md)
+
+![DAYBREAK · Unity Windows · 963629259ce4 · gameplay](2026-12-27T06-17-13-230Z-DAYBREAK-Unity-Windows-963629259ce4-the-hum-60fps/DAYBREAK-Unity-Windows-963629259ce4-the-hum-60fps-contact-sheet.jpg)
 
 ## First Contact · The Hum · DAYBREAK · Unity WebGL · 2026-12-27
 

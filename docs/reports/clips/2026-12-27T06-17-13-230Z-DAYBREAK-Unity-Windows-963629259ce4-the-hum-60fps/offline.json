@@ -1,0 +1,169 @@
+{
+  "codeWord": "DAYBREAK",
+  "commit": "963629259ce4497c2c355c055f705f91214e2fea",
+  "engine": "Unity Windows",
+  "platform": "WindowsPlayer",
+  "scene": "first-contact",
+  "unityVersion": "6000.6.7f1",
+  "madeAt": "2026-12-27T06:17:13.230Z",
+  "fps": 60,
+  "width": 960,
+  "height": 540,
+  "frames": 9959,
+  "audio": {
+    "source": "Unity StoryVoice",
+    "sampleRate": 48000,
+    "channels": 2,
+    "samples": 7967200
+  },
+  "markers": [
+    {
+      "name": "title",
+      "frame": 0
+    },
+    {
+      "name": "opening-room",
+      "frame": 120
+    },
+    {
+      "name": "tower-built",
+      "frame": 1105
+    },
+    {
+      "name": "pod-arrived",
+      "frame": 1405
+    },
+    {
+      "name": "yard",
+      "frame": 1765
+    },
+    {
+      "name": "suit-paul",
+      "frame": 2305
+    },
+    {
+      "name": "suit-maria",
+      "frame": 2725
+    },
+    {
+      "name": "suit-luke",
+      "frame": 3265
+    },
+    {
+      "name": "suit-luna",
+      "frame": 3865
+    },
+    {
+      "name": "pod-open",
+      "frame": 4165
+    },
+    {
+      "name": "suit-lyla",
+      "frame": 4585
+    },
+    {
+      "name": "scan-tail",
+      "frame": 4945
+    },
+    {
+      "name": "scan-wing",
+      "frame": 5042
+    },
+    {
+      "name": "scan-legs",
+      "frame": 5124
+    },
+    {
+      "name": "map-revealed",
+      "frame": 5294
+    },
+    {
+      "name": "map-complete",
+      "frame": 5399
+    },
+    {
+      "name": "takeoff",
+      "frame": 5819
+    },
+    {
+      "name": "ring-1",
+      "frame": 6299
+    },
+    {
+      "name": "ring-2",
+      "frame": 6539
+    },
+    {
+      "name": "ring-3",
+      "frame": 6779
+    },
+    {
+      "name": "ring-4",
+      "frame": 7019
+    },
+    {
+      "name": "ring-5",
+      "frame": 7259
+    },
+    {
+      "name": "ring-6",
+      "frame": 7499
+    },
+    {
+      "name": "ring-7",
+      "frame": 7739
+    },
+    {
+      "name": "landed",
+      "frame": 8099
+    },
+    {
+      "name": "town-selected",
+      "frame": 8459
+    },
+    {
+      "name": "goodnight",
+      "frame": 8879
+    },
+    {
+      "name": "next-chapter",
+      "frame": 9599
+    },
+    {
+      "name": "day-2",
+      "frame": 9839
+    }
+  ],
+  "video": "DAYBREAK-Unity-Windows-963629259ce4-the-hum-60fps.mp4",
+  "sha256": {
+    "DAYBREAK-Unity-Windows-963629259ce4-the-hum-60fps.mp4": "9f0c9269cefdfec1ffa515923ba3232dade11d8d7ea0029f3a931254b2daed40",
+    "DAYBREAK-Unity-Windows-963629259ce4-the-hum-60fps-contact-sheet.jpg": "96a4f1ec93317987828ca7c499e829d4c7a7c194290a338717f79ea6aef0b9e0"
+  },
+  "sheet": "DAYBREAK-Unity-Windows-963629259ce4-the-hum-60fps-contact-sheet.jpg",
+  "sheetFrames": [
+    0,
+    286,
+    608,
+    1114,
+    1458,
+    1800,
+    2290,
+    2690,
+    3240,
+    3860,
+    4150,
+    4550,
+    4880,
+    5090,
+    5335,
+    5475,
+    5800,
+    6320,
+    6760,
+    7248,
+    7750,
+    8130,
+    8888,
+    9932
+  ]
+}
