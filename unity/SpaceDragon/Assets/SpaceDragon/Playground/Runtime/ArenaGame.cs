@@ -64,6 +64,12 @@ namespace SpaceDragon.Playground
 
         private ArenaLayout layout;
         private ArenaSession session;
+        private string BuddyName => session.WithMaria ? "Mom" : "Dad";
+        private Transform partyDome, lukeShield, buddyShield;
+        internal bool DomeVisible => partyDome != null && partyDome.gameObject.activeInHierarchy;
+#if UNITY_STANDALONE_WIN && !UNITY_EDITOR
+        internal int ReviewHz { get; set; }
+#endif
         private IPlaygroundStore store;
         private PracticeSavePair savePair;
         private string saveNotice = "", toast = "";
@@ -122,7 +128,7 @@ namespace SpaceDragon.Playground
                 ownsPipeline = true;
             }
             layout = LukeArenaData.Create();
-            session = new ArenaSession(layout);
+            session = new ArenaSession(layout, withMaria: Array.IndexOf(Environment.GetCommandLineArgs(), "-arenaMaria") >= 0);
         }
 
         private void Start()
@@ -183,6 +189,7 @@ namespace SpaceDragon.Playground
         // ---------- Input ----------
         private struct Controls
         {
+            public bool blockLuke, blockBuddy;
             public Vector2 move, look;
             public bool jumpPressed, jumpHeld, power, actionPressed, actionHeld, pouncePressed, pounceHeld, sidekickPressed, sidekickHeld, pausePressed, recenter;
         }
@@ -207,6 +214,8 @@ namespace SpaceDragon.Playground
                 input.sidekickHeld = keyboard.tKey.isPressed || keyboard.lKey.isPressed;
                 input.pausePressed = keyboard.escapeKey.wasPressedThisFrame || keyboard.pKey.wasPressedThisFrame;
                 input.recenter = keyboard.rKey.wasPressedThisFrame;
+                input.blockLuke = keyboard.cKey.wasPressedThisFrame;
+                input.blockBuddy = keyboard.vKey.wasPressedThisFrame;
             }
             var gamepad = Gamepad.current;
             if (gamepad != null)
@@ -225,6 +234,8 @@ namespace SpaceDragon.Playground
                 input.pounceHeld |= gamepad.buttonNorth.isPressed;
                 input.pausePressed |= gamepad.startButton.wasPressedThisFrame;
                 input.recenter |= gamepad.rightStickButton.wasPressedThisFrame;
+                input.blockLuke |= gamepad.dpad.left.wasPressedThisFrame;
+                input.blockBuddy |= gamepad.dpad.right.wasPressedThisFrame;
             }
             var mouse = Mouse.current;
             if (mouse != null)
@@ -263,6 +274,9 @@ namespace SpaceDragon.Playground
         {
             if (!initialized) return;
             float seconds = Mathf.Min(Time.unscaledDeltaTime, (float)TraversalTuning.MaxFrameSeconds);
+#if UNITY_STANDALONE_WIN && !UNITY_EDITOR
+            if (ReviewHz > 0) seconds = 1f / ReviewHz;
+#endif
             var input = ReadControls(seconds);
             if (input.pausePressed) SetPaused(!paused);
             if (paused) return;
@@ -285,7 +299,7 @@ namespace SpaceDragon.Playground
             if (input.actionPressed) session.PressAction();
             if (input.pouncePressed) session.PressPounce();
             if (input.sidekickPressed) session.PressSidekick();
-            session.Advance(seconds, moveX, moveZ, input.jumpHeld, input.power, input.actionHeld, input.pounceHeld, steering ? moveX : Math.Sin(cameraYaw), steering ? moveZ : Math.Cos(cameraYaw), input.sidekickHeld);
+            session.Advance(seconds, moveX, moveZ, input.jumpHeld, input.power, input.actionHeld, input.pounceHeld, steering ? moveX : Math.Sin(cameraYaw), steering ? moveZ : Math.Cos(cameraYaw), input.sidekickHeld, input.blockLuke, input.blockBuddy);
             React();
             Present(seconds, false);
         }
@@ -485,7 +499,7 @@ namespace SpaceDragon.Playground
         {
             var view = new SidekickView();
             var armour = art.dark;
-            var trim = art.sidekick != null ? art.sidekick : art.eyeAlert;
+            var trim = session.WithMaria ? art.eyeCalm : art.sidekick != null ? art.sidekick : art.eyeAlert;
             view.root = new GameObject("Sidekick").transform;
             view.root.SetParent(parent, false);
             view.body = Pivot("body", view.root, Vector3.zero);
@@ -500,6 +514,7 @@ namespace SpaceDragon.Playground
             Part(PrimitiveType.Cube, "chest-trim-right", chest, trim, new Vector3(0.13f, 0.07f, 0.158f), new Vector3(0.016f, 0.22f, 0.014f), false);
             // A sheathed katana slung across the back, grip over the right shoulder. A straight stand-in.
             var sword = Pivot("katana", chest, new Vector3(0.02f, 0.06f, -0.2f));
+            sword.gameObject.SetActive(!session.WithMaria);
             sword.localRotation = Quaternion.Euler(0, 0, -34.4f);
             Part(PrimitiveType.Cube, "scabbard", sword, art.dark, new Vector3(0, -0.12f, 0), new Vector3(0.046f, 0.62f, 0.03f));
             Part(PrimitiveType.Cylinder, "guard", sword, art.dark, new Vector3(0, 0.2f, 0), new Vector3(0.09f, 0.009f, 0.074f));
@@ -584,6 +599,9 @@ namespace SpaceDragon.Playground
             catchBeam.sharedMaterial = art.beam; catchBeam.shadowCastingMode = ShadowCastingMode.Off; catchBeam.receiveShadows = false;
             catchBeam.enabled = false;
             dad = BuildSidekick(root);
+            partyDome = Shield("Party", root, true);
+            lukeShield = Shield("Luke", root, false);
+            buddyShield = Shield("Buddy", root, false);
         }
 
         // ---------- Drawing ----------
@@ -712,6 +730,7 @@ namespace SpaceDragon.Playground
             }
 
             PresentSidekick(state, before, alpha, seconds, snap, position);
+            PresentGuards(position, state.sidekick.present);
             if (state.oop == OopPhase.Dive) { reachPoint = new Vector3((float)state.oopToX, (float)state.oopToY - 0.15f, (float)state.oopToZ); hasReach = true; }
 
             // ----- Floodlight: a real light, bright where it looks and dark while it rests -----
@@ -803,6 +822,48 @@ namespace SpaceDragon.Playground
         {
             if (!string.IsNullOrEmpty(id)) foreach (var view in robots) if (view.spec.id == id) return view;
             return null;
+        }
+
+        private Transform Shield(string label, Transform parent, bool dome)
+        {
+            var root = Pivot(label + ".shield", parent, Vector3.zero);
+            var glow = dome ? art.eyeCalm : art.star;
+            Circle("foot", root, 1, .055f, glow).transform.localRotation = Quaternion.Euler(90, 0, 0);
+            int ribs = dome ? 4 : 2;
+            for (int i = 0; i < ribs; ++i)
+            {
+                var arc = Circle("arch", root, 1, .038f, glow);
+                arc.loop = false;
+                arc.positionCount = 15; // upper half of the 28-point circle
+                arc.transform.localRotation = Quaternion.Euler(0, 180f * i / ribs, 0);
+            }
+            root.gameObject.SetActive(false);
+            return root;
+        }
+
+        private void PresentGuards(Vector3 luke, bool hasBuddy)
+        {
+            var buddy = dad.root.position;
+            bool all = session.PartyDome && hasBuddy;
+            Show(partyDome.gameObject, all);
+            Show(lukeShield.gameObject, !all && session.LukeShield);
+            Show(buddyShield.gameObject, !all && hasBuddy && session.BuddyShield);
+            if (all)
+            {
+                // Bound both drawn avatars, even during a toss or when the sidekick is at the gate.
+                Vector3 span = buddy - luke;
+                float floor = Mathf.Min(luke.y, buddy.y);
+                span.y = 0;
+                partyDome.position = new Vector3((luke.x + buddy.x) * .5f, floor + .06f, (luke.z + buddy.z) * .5f);
+                partyDome.rotation = span.sqrMagnitude > .001f ? Quaternion.LookRotation(span) : Quaternion.identity;
+                partyDome.localScale = new Vector3(2.5f, 3.1f + Mathf.Abs(buddy.y - luke.y), 2 + span.magnitude * .65f);
+            }
+            else
+            {
+                lukeShield.position = luke + Vector3.up * .06f;
+                buddyShield.position = buddy + Vector3.up * .06f;
+                lukeShield.localScale = buddyShield.localScale = new Vector3(.9f, 2.45f, .9f);
+            }
         }
 
         private static void Show(GameObject item, bool visible) { if (item.activeSelf != visible) item.SetActive(visible); }
@@ -1008,7 +1069,7 @@ namespace SpaceDragon.Playground
             if (state.held > 0) return "Caught in the light.";
             if (state.oop == OopPhase.Hang) return "Up high! F to dive, or just wait.";
             if (state.oop != OopPhase.None) return "Rocket Toss!";
-            string buddy = session.Sidekick == SidekickAsk.Oop ? "T · Dad throws you" : session.Sidekick == SidekickAsk.Stun ? "T · Dad stuns it" : "";
+            string buddy = session.Sidekick == SidekickAsk.Oop ? "T · " + BuddyName + " throws you" : session.Sidekick == SidekickAsk.Stun ? "T · " + BuddyName + " stuns it" : "";
             string action = session.Action == ActionKind.Quiet ? "F · quiet pounce (it cannot see you)" : session.Action == ActionKind.Pounce ? "F · pounce" : session.Action == ActionKind.Snare ? "F · snare" : "";
             if (state.hero.mode == HeroMode.Climb) return "Push toward the wall to climb · SPACE to jump off";
             if (state.trial == TrialId.Course)
@@ -1061,14 +1122,14 @@ namespace SpaceDragon.Playground
             if (state.sidekick.present)
             {
                 var ask = session.Sidekick;
-                GUILayout.Label("Dad (T)  " + (ask == SidekickAsk.Oop ? "throw me!" : ask == SidekickAsk.Stun ? "stun it" : state.sidekick.mode == SidekickMode.Wait ? "on watch at the gate" : state.sidekick.cooldown > 0 ? "resting" : "following"), bodyStyle);
+                GUILayout.Label(BuddyName + " (T)  " + (ask == SidekickAsk.Oop ? "throw me!" : ask == SidekickAsk.Stun ? "stun it" : state.sidekick.mode == SidekickMode.Wait ? "on watch at the gate" : state.sidekick.cooldown > 0 ? "resting" : "following"), bodyStyle);
             }
             if (saveNotice.Length > 0) GUILayout.Label(saveNotice, bodyStyle);
             if (paused)
             {
                 GUILayout.Label("Paused. Nobody gets hurt and nothing can be lost.", bodyStyle);
                 if (!confirmReset)
-                    GUILayout.Label("WASD / arrows / left stick   Move\nSPACE / A   Jump     SHIFT / trigger   Sprint or tether in the air\nF / X   Action     G / Y   Pounce\nT / B   Stand near Dad for a throw. Step back for a stun.\nWalk into a lit wall to climb\nMouse / Q / E / right stick   Look     R   Recenter", bodyStyle);
+                    GUILayout.Label("WASD / arrows / left stick   Move\nSPACE / A   Jump     SHIFT / trigger   Sprint or tether in the air\nF / X   Action     G / Y   Pounce\nT / B   Stand near " + BuddyName + " for a throw. Step back for a stun.\nC / left D-pad   Luke blocks     V / right D-pad   " + (session.WithMaria ? "Mom covers both" : "Dad blocks") + "\nWalk into a lit wall to climb\nMouse / Q / E / right stick   Look     R   Recenter", bodyStyle);
                 if (GUILayout.Button("Carry on · Escape / Start", buttonStyle)) SetPaused(false);
                 if (!confirmReset) { if (GUILayout.Button("Clear my stars…", buttonStyle)) confirmReset = true; }
                 else

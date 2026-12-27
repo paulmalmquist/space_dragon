@@ -12,6 +12,7 @@
   </PropertyGroup>
   <ItemGroup>
     <!-- Compile the actual Unity core: the harness contains no replacement physics. -->
+    <ProjectReference Include="../../campaign/core/SpaceDragon.Campaign.Core.csproj" />
     <Compile Include="$(TraversalRoot)/Core/*.cs" Link="TraversalCore/%(Filename)%(Extension)" />
     <Compile Include="Program.cs" />
     <Content Include="$(TraversalRoot)/Tests/EditMode/Fixtures/traversal-fixtures-v001.json" Link="traversal-fixtures-v001.json" CopyToOutputDirectory="PreserveNewest" />
