@@ -35,7 +35,7 @@ Values are from the receipts linked in each row's section, read on December 27, 
 | 4 | [HUM-04](#g1--chapter-one-the-hum) Feet stay planted | 6 | [SOLSTICE](../reports/2026-12-27-solstice/README.md) at 60 fps reduced the worst slide from 7.75 to 1.94 cm. At 30 fps it fell from 10.41 to 1.99 cm, uneven from 10.10 to 2.06 cm | Planted feet move under 2 cm per step outside cuts *(proposed)* | Check Maria’s threshold crossing and the extra stutter in the uneven run |
 | 5 | [FC-03](#g2--first-contact-older-route-house-pod-and-space-blocks) / [TD-06](#g3--town-drive) Photoreal look tier on by default | 6 | Built behind `SD_HOUSE_LOOK` and `SD_TOWN_LOOK`, off. Every default scene still has no ambient occlusion and grades in low dynamic range | Tier on, after the fixed views win a blind vote and frame time holds | Lenovo: bake, capture the 17 fixed views on and off, run the blind ballots |
 | 6 | [TD-07](#g3--town-drive) Poles, mailboxes and bins | 6 | Five props built and photographed (mailbox, bin, street light, white fence, garden centre fence), merged in QUASAR, all off | Each wins its blind vote and switches on | Hold the M5 vote on the five (`tools/night_shift`), then `shift.py on <slot>` for each winner |
-| 7 | [FC-04](#g2--first-contact-older-route-house-pod-and-space-blocks) / [TD-08](#g3--town-drive) / [DF-08](#g5--dogfight) Eight winning models in the game | 6 | 8 of 8 won blind votes in Blender staging, 0 of 8 switched on | Each one wins again in the real game view and switches on | `SD_NIGHT_MODELS=1` trial captures on the Lenovo, then a vote per slot |
+| 7 | [FC-04](#g2--first-contact-older-route-house-pod-and-space-blocks) / [TD-08](#g3--town-drive) / [DF-08](#g5--dogfight) Eight winning models in the game | 6 | 8 of 8 seen in Unity. [Seven preferred](../reports/2026-12-27-beacon/README.md), original desk retained, 0 switched on | Each one wins again in the real game view and switches on | `SD_NIGHT_MODELS=1` trial captures on the Lenovo, then a vote per slot |
 | 8 | [DF-10](#g5--dogfight) Dogfight before-and-after clip | 6 | ECHO is the first verified Windows baseline. 0 comparisons | One 30-second side by side per Dogfight build ([quality loop](quality-loop.md#the-before-and-after-clip)) | Record the same path in the next changed Dogfight build |
 | 9 | [TD-01](#g3--town-drive) Street frame spikes | 6 | p95 12.18 ms, but one 63.36 ms frame at 22.33 s and an 88.07 ms transition | No frame over 33 ms in a one-minute sample, slowest 1% under 25 ms ([quality loop](quality-loop.md#motion)) | Find what loads at 22 s; move it earlier (prompt 11 already started this with `SD_TOWN_MOTION`) |
 | 10 | [FC-05](#g2--first-contact-older-route-house-pod-and-space-blocks) / [TD-15](#g3--town-drive) Texture detail | 6 | The Hum room median 0.587 px/cm (0.294 estimated on web). The 439 sampled street strips reach 4.923 px/cm at the median | About 5 pixels a centimetre indoors up close, 2.5 on the street ([quality loop](quality-loop.md#the-bar-as-things-a-machine-can-check)) | Inspect the closest chapter props in a player before spending more texture memory. Check buildings separately |
@@ -169,7 +169,7 @@ The places the family plays. Ordered by the story.
 | TD-05 | Van body roll, brake dive, wheels | Wheels turn at the car's speed; no slip at the driveway | M3; M5 on a clip | Lean, dive and camera already exact for any frame length (read December 27); slip not measured | MEETS OUTSIDE UNITY · NOT MEASURED |
 | TD-06 | Photoreal look tier on the street | As FC-03, street version | M5, M1 | `SD_TOWN_LOOK`, off | OFF |
 | TD-07 | Poles, mailboxes and bins | Textured, grounded, win a blind vote | M5 | Five props with three levels of detail and licence cards, photographed before and after ([views](../reports/2026-12-27-street-props/views/)); merged in QUASAR; no vote yet, all at version 0 | OFF |
-| TD-08 | Traffic: sedan, SUV, van | Win a vote in the game view | M5 | Won in staging; off | OFF |
+| TD-08 | Traffic: sedan, SUV, van | Win a vote in the game view | M5 | [BEACON](../reports/2026-12-27-beacon/README.md) · three of three preferred in both orders. Native speed gate pending | OFF |
 | TD-09 | Known visual faults: P lamp lit while driving, road edge at the garden center turn | Gone in the fixed views | M5 | Trial `SD_TOWN_FIXES`, not voted | OFF |
 | TD-10 | Finding home and aisle 55 by sight | A new player finds the shelf without the guide (N09) | M9 | Not played | NOT MEASURED |
 | TD-11 | Road and cabin sound | Road noise changes inside the van | M9, recording | [Town Drive audio](../reports/2026-12-25-town-drive-audio/README.md) built; not listened to | NOT MEASURED |
@@ -204,7 +204,7 @@ The places the family plays. Ordered by the story.
 | DF-05 | More mecha armor | Seams, plate shade and vents visible, with no frame cost over 0.1 ms p95 *(proposed)* | M1, M5 | Visible, no pink shader; held because removing panels improved p95 on both passes | BELOW |
 | DF-06 | Recorded engine, wind and air brake | Heard in a build with no 8-bit cue left in flight | M9, recording | [ECHO](../reports/2026-12-27-cloud-films/README.md#echo--dogfight) played all five flight recordings. Mean −23.3 dBFS against −23.7. Live device listening pending | MEETS ON FILM |
 | DF-07 | Hit, threat and repair cues | Readable with the HUD reduced; repair observed in the rehearsal | M1 checks; SD-095 comparison | Repair check failed on December 25, input fixed since; SD-095's two exit criteria open | BELOW |
-| DF-08 | Enemy fighter model | Wins a vote in the game view, connected before wave scaling | M5 | Won in staging; off | OFF |
+| DF-08 | Enemy fighter model | Wins a vote in the game view, connected before wave scaling | M5 | [BEACON](../reports/2026-12-27-beacon/README.md) · both readers preferred it in both orders. Native speed gate pending | OFF |
 | DF-09 | Live spelling while steering | No pause, autopilot or immunity during prompts | M3; M9 | Rules pass; never played | MEETS OUTSIDE UNITY |
 | DF-10 | Before-and-after clip | One 30-second side by side per build | M7 | 0 Unity Dogfight comparisons. The first verified baseline is ECHO | NOT BUILT |
 | DF-11 | Rule tests | All pass | M3, M4 | 358 of 358 managed on VECTOR. The 383 Unity results on December 25 cover an earlier build | MEETS OUTSIDE UNITY |
@@ -294,9 +294,9 @@ The places where the game is built, measured, watched and judged.
 | ID | Sub-feature | Standard | Today | Status |
 | --- | --- | --- | --- | --- |
 | RV2-01 | WebGL builds pass | Each requested manual build passes | #1 to #3 failed on compile errors; #4 to [#7](https://github.com/paulmalmquist/space_dragon/actions/runs/52057315100) passed | MEETS |
-| RV2-02 | Windows target timed | M1 numbers from a cloud Windows player | [6,178 intervals](../reports/2026-12-27-hum-timing/README.md) in a 512 × 288 software run. The Lenovo still needs a hardware sample | REFERENCE ONLY |
+| RV2-02 | Windows target timed | M1 numbers from a cloud Windows player | [6,178 intervals](../reports/2026-12-27-hum-timing/README.md) at 512 × 288. [BEACON desk](../reports/2026-12-27-beacon/README.md) · 169 WARP intervals at 1366 × 768, p95 379.91 ms. Physical check pending | REFERENCE ONLY |
 | RV2-03 | Scenes covered | Every gameplay environment has a target | [Windows #3](https://github.com/paulmalmquist/space_dragon/actions/runs/52057192393) verified the shared title, The Hum, Town Drive and Dogfight. WebGL #7 played The Hum through Day 2 | BELOW |
-| RV2-04 | Inside the monthly limit | Under 150 build minutes a month | [114 minutes through Windows #4](https://github.com/paulmalmquist/space_dragon/actions/runs/52062998557), 36 left | MEETS |
+| RV2-04 | Inside the monthly limit | Under 150 build minutes a month | [124 minutes through Windows #5](https://github.com/paulmalmquist/space_dragon/actions/runs/52071619172), 26 left at that point | MEETS |
 
 ### R3 · Before-and-after clips
 
@@ -337,7 +337,7 @@ The places where the game is built, measured, watched and judged.
 | ID | Sub-feature | Standard | Today | Status |
 | --- | --- | --- | --- | --- |
 | RV7-01 | Candidates made | One new model per cycle on the backlog *(proposed)* | 8 candidates from December 24; none since | BELOW |
-| RV7-02 | Candidates in the game | Every winner tried in the game view | [4 of 8](../reports/2026-12-27-first-contact-webgl/README.md) photographed in AURORA. The other four have a [Windows camera check](../../tools/unity/cloud/README.md#compare-moving-vehicles) | PARTIAL |
+| RV7-02 | Candidates in the game | Every winner tried in the game view | [8 of 8](../reports/2026-12-27-beacon/README.md) seen and judged in Unity. Seven candidates preferred, original desk kept | MEETS (review) |
 | RV7-03 | Readers qualify | 10 of 10 on calibration, both orders | 10 of 10 each | MEETS |
 
 ### R8 · Sound workshop
@@ -452,3 +452,5 @@ Left for the inbox and ledger's writers, so two sessions don't take the same num
 **APERTURE · December 27 · DF-02.** [The aim zoom check](../reports/2026-12-27-oscar-aim-zoom/README.md) keeps more of Oscar in frame and bounds lens acceleration. The measured status stays outside Unity. Next player check covers both rolls, brake turns and the reticle against nearby asteroids.
 
 **ECHO · December 27 UTC · RV3-06 and DF-06.** [Dogfight](../reports/2026-12-27-cloud-films/README.md#echo--dogfight) is the first verified Windows combat loop with live game events rendered to stereo. RV3-06 meets the movie target. DF-06 falls from 6 to 3 pending live listening. DF-10 needs a second build.
+
+**BEACON · December 27 UTC · TD-08, DF-08, RV7-02 and RV2.** [Windows #5](../reports/2026-12-27-beacon/README.md) takes Unity review coverage from four to eight. Seven preferred and zero switched on. The adoption gap stays at 6. The full-minute desk check ran on WARP only.

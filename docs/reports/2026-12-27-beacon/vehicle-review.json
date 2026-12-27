@@ -1,0 +1,274 @@
+{
+  "model": "GPT-6",
+  "maker": "Windows photo integration",
+  "rubric": "Check identity first, then realism, then fit with surroundings. For identity use L, R, both or neither. For realism and fit use L, R or tie. Supply a short visual reason. No preference for position or novelty.",
+  "examSource": "48d28dc7ab6ab6afa38deb48ff10ab48d46d73a8d2b7f048f0fb265d6adca33e",
+  "sessions": [
+    {
+      "session": "traffic_one",
+      "exam": {
+        "01": [
+          "b",
+          "b"
+        ],
+        "09": [
+          "tie",
+          "tie"
+        ],
+        "07": [
+          "b",
+          "b"
+        ],
+        "05": [
+          "b",
+          "b"
+        ],
+        "10": [
+          "b",
+          "b"
+        ],
+        "08": [
+          "a",
+          "a"
+        ],
+        "03": [
+          "a",
+          "a"
+        ],
+        "06": [
+          "a",
+          "a"
+        ],
+        "04": [
+          "b",
+          "b"
+        ],
+        "02": [
+          "a",
+          "a"
+        ]
+      },
+      "votes": {
+        "traffic.suv": [
+          [
+            "both",
+            "b",
+            "b",
+            "Both read as SUVs. R has clearer roof rails, a grille and lamps set into the nose, and rounded panels that catch the street light more naturally."
+          ],
+          [
+            "both",
+            "b",
+            "b",
+            "Both are tall SUVs with dark glass. L's substantial grille, slim lights and wheels under the arches look more plausible alongside the other traffic."
+          ]
+        ],
+        "dogfight.fighter": [
+          [
+            "b",
+            "b",
+            "b",
+            "L's gold feather plates, beak and amber eyes form a convincing mechanical bird. The long wings give its banking pose a clear silhouette in space."
+          ],
+          [
+            "b",
+            "b",
+            "b",
+            "R's round eyes, pointed beak and swept gold wings read as a swift. Metallic joints and glints along the wings make the craft convincing against the stars."
+          ]
+        ],
+        "traffic.van": [
+          [
+            "both",
+            "b",
+            "b",
+            "Both have tall passenger cabins. R's sloping windshield, sliding door handles and sculpted nose suggest a production van, and its tires sit more convincingly on the verge."
+          ],
+          [
+            "both",
+            "b",
+            "b",
+            "Both have tall side windows and long passenger cabins. L's rounded roof, sliding doors and inset wheels give it a convincing minivan stance beside the road."
+          ]
+        ],
+        "traffic.sedan": [
+          [
+            "both",
+            "b",
+            "b",
+            "Both are red sedans in the neutral view. L's curved roof, flush lamps and multi-spoke wheels look more modern, with smoother sunlight across the hood in town."
+          ],
+          [
+            "both",
+            "b",
+            "b",
+            "Both show the sedan profile and dark glazing. R's inset headlights and rounded windshield frame look more plausible, and the hood reflects the daylight more naturally."
+          ]
+        ]
+      },
+      "firstOnLeft": {
+        "votes": {
+          "traffic.suv": "a",
+          "dogfight.fighter": "b",
+          "traffic.van": "a",
+          "traffic.sedan": "b"
+        }
+      }
+    },
+    {
+      "session": "traffic_two",
+      "exam": {
+        "10": [
+          "b",
+          "b"
+        ],
+        "05": [
+          "b",
+          "b"
+        ],
+        "07": [
+          "b",
+          "b"
+        ],
+        "04": [
+          "b",
+          "b"
+        ],
+        "02": [
+          "a",
+          "a"
+        ],
+        "09": [
+          "tie",
+          "tie"
+        ],
+        "01": [
+          "b",
+          "b"
+        ],
+        "06": [
+          "a",
+          "a"
+        ],
+        "03": [
+          "a",
+          "a"
+        ],
+        "08": [
+          "a",
+          "a"
+        ]
+      },
+      "votes": {
+        "traffic.sedan": [
+          [
+            "both",
+            "b",
+            "b",
+            "Both read as red sedans. R has a curved roof and flush lamps, while the projecting light strips on L stand out at street level."
+          ],
+          [
+            "both",
+            "b",
+            "b",
+            "Both have four doors and a separate trunk. The headlights and glass on L follow the contours of the body, with more convincing daylight reflections."
+          ]
+        ],
+        "traffic.suv": [
+          [
+            "both",
+            "b",
+            "b",
+            "Both have the high roof and rack. The grille wraps into the lamps on R, and its molded arches frame the tires convincingly on the road."
+          ],
+          [
+            "both",
+            "b",
+            "b",
+            "Both are tall SUVs carrying boards. The broad grille and fitted bumper on L look complete from the street, while R has exposed panel edges."
+          ]
+        ],
+        "traffic.van": [
+          [
+            "b",
+            "b",
+            "b",
+            "The short hood, long cabin and paired door handles distinguish R as a minivan. L looks like a square SUV with lamps sticking out."
+          ],
+          [
+            "b",
+            "b",
+            "b",
+            "L has the sloping nose, tall passenger compartment and sliding door of a people carrier. The rack sits naturally above the curved roof. R looks more like a wagon."
+          ]
+        ],
+        "dogfight.fighter": [
+          [
+            "b",
+            "b",
+            "b",
+            "Only L has a gold beaked face, round eyes and swept wings. Layered metal feathers catch the light against space, though the engines are dark."
+          ],
+          [
+            "b",
+            "b",
+            "b",
+            "The beak, amber eyes and feather joints on R make a credible mechanical bird. Its gold edges stand out against the sky, though the underside is very dark."
+          ]
+        ]
+      },
+      "firstOnLeft": {
+        "votes": {
+          "traffic.sedan": "a",
+          "traffic.suv": "a",
+          "traffic.van": "a",
+          "dogfight.fighter": "b"
+        }
+      }
+    }
+  ],
+  "examImages": {
+    "01": "442164c61c3322ff6a76ee224c474838ea42d386910e0bdf6a74b9f33d6ad1d4",
+    "02": "2ee4fd45e4f0eacbf120fffe542c5d08bd98a2a7becd5a941d57c45c0b2a5789",
+    "03": "f0c5cb3f4e72135dc8ffcc2466ff6c5336ed073fd5ec9c76e45f1654f644afef",
+    "04": "b0e05118bc5ecc0dfba7836d61e193e8a3ea96a12b41171600ef702de9a9e151",
+    "05": "d9241cde47bd622f1601e29401e58988d7875f3469644e95ca84f281f747a847",
+    "06": "b42c3abd2047c98a32a62d9fcba83b91d4bc361e566b0a7d52b1ddfd2ac73014",
+    "07": "bf5334a70eeeacee4f753f7f962bdc610474a935608fd33e933bfdc69b6013f2",
+    "08": "42ba025e0b9d752a50a99f8c48629e295022068d57cb0a8dfcf333386ba4f5b4",
+    "09": "4efe1c7d386f44e889fc2bac4266170446382c6f29ad7c49e772a1a26f1a995a",
+    "10": "b6aad5f76855d0bfbefcc47f0fc74f32c43a7113101973526fadd66dd285354d"
+  },
+  "pairs": {
+    "traffic.sedan": "2232256487b5a964e2baae6d90b36463a280d4cd35b669a00dbf8a19ea8d8c5d",
+    "traffic.suv": "bfcc31c9b8db4367b6916bf1e2df717b72572a54985e0476d907a24353ace4ab",
+    "traffic.van": "7cc9bb873e3a7c59749f1301787fa4d40b0462f13252b1cd8db8e250519516d1",
+    "dogfight.fighter": "5c6b708941656aa0ed99d99f48a5919e7abd3564eae19f457830f7afd271979d"
+  },
+  "capture": {
+    "codeWord": "BEACON",
+    "engine": "Unity Windows",
+    "unityVersion": "6000.6.7f1",
+    "commit": "4c2b66fe2edc78f1b908e26c679f7662c8b5175e",
+    "madeAt": "2026-12-27T07:12:26.737Z",
+    "manifest": "2026-12-27T07-12-26-737Z-BEACON-Unity-Windows-4c2b66fe2edc-slot-review/slot-review.json"
+  },
+  "decisions": {
+    "traffic.sedan": [
+      true,
+      "both sessions agreed in both orders"
+    ],
+    "traffic.suv": [
+      true,
+      "both sessions agreed in both orders"
+    ],
+    "traffic.van": [
+      true,
+      "both sessions agreed in both orders"
+    ],
+    "dogfight.fighter": [
+      true,
+      "both sessions agreed in both orders"
+    ]
+  }
+}

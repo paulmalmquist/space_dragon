@@ -15,7 +15,8 @@ from film import diagnostics, unpack
 from uba import SHA
 
 SLOTS = ("traffic.sedan", "traffic.suv", "traffic.van", "dogfight.fighter")
-SIZE = (1280, 720)
+# Use the verified film dimensions even on a small Windows runner desktop.
+SIZE = (960, 540)
 POSE = ("position", "angle", "eye", "direction")
 
 
@@ -24,7 +25,7 @@ def read_frame(root, slot, version):
     scene = "Dogfight" if slot == SLOTS[-1] else "TownDrive"
     if (view["slot"] != slot or view["scene"] != scene or not view["id"] or
             view["replaced"] is not bool(version) or not UUID(view["guid"]).int or
-            view["graphicsApi"] != "Direct3D11" or view["fov"] != 35):
+            view["graphicsApi"] != "Direct3D11" or not math.isclose(view["fov"], 35, abs_tol=.001)):
         raise ValueError(f"{slot} v{version} did not show the requested model and view")
     image = (root / "frame.png").read_bytes()
     if (image[:16] != b"\x89PNG\r\n\x1a\n\x00\x00\x00\rIHDR" or
@@ -64,7 +65,19 @@ def shoot(player, root, slot, version, reverse):
         if result.returncode:
             raise ValueError("Player stopped")
         return read_frame(root, slot, version)
-    except Exception:
+    except Exception as error:
+        print(f"Capture check stopped ({type(error).__name__})")
+        image = root / "frame.png"
+        if image.is_file() and image.stat().st_size >= 24:
+            with image.open("rb") as stream:
+                print("PNG dimensions", *struct.unpack(">II", stream.read(24)[16:24]))
+        pose = root / "view.json"
+        if pose.is_file():
+            view = json.loads(pose.read_bytes())
+            print("Requested slot", view.get("slot") == slot, "ID", bool(view.get("id")),
+                  "mount", view.get("replaced") is bool(version), "D3D11", view.get("graphicsApi") == "Direct3D11",
+                  "35 degrees", view.get("fov") == 35)
+
         diagnostics(log)
         if log.is_file():
             for stage in re.findall(r"^Slot photo stopped at (launch|mount|timeout|frame)$",
