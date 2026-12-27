@@ -6,6 +6,10 @@ December 27, 2026 · SD-152 · [Phase 9](../../plans/astra/9-unity-in-the-cloud.
 
 Unity WebGL #6 built successfully on `ef583274d845`. The browser opened the pod, stored the scan, connected the desk and reloaded with one reward and the map online. The 13.5-second phone preview shows the 162 recorded frames at 12 fps. The full silent recording preserves the actual timing on a software renderer.
 
+## Later verification
+
+[WebGL #8](../2026-12-27-beacon/README.md#aperture-webgl-8) completed The Hum with three reloads. [All eight model pairs](../2026-12-27-beacon/README.md) now have real Unity views. Town Drive and Dogfight share the existing Windows export with First Contact. The [offline recordings](../2026-12-27-cloud-films/README.md) use a 60 Hz game clock and synchronized sound. The timings and open items below describe the earlier AURORA run.
+
 ## What failed
 
 [Compiler diagnostics from all three Unity logs](https://github.com/paulmalmquist/space_dragon/actions/runs/52028251640/job/160868241351) were read with the existing project service account. Only C# identifiers and source locations were retained. Unity's error totals include repeated lines and messages outside the compiler.

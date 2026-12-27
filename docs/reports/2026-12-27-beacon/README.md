@@ -52,3 +52,21 @@ Two independent AI readers scored 10/10 each on the calibration exam, including 
 The [first run](https://github.com/paulmalmquist/space_dragon/actions/runs/52073245922) reached the desk but failed the display gate. On the [retry](https://github.com/paulmalmquist/space_dragon/actions/runs/52073537325), Windows reported that the player window had been limited to 1024 × 768 twice during startup. The runner sized only the foreground Unity window to 1366 × 768. The player independently required that size, focus, Direct3D 11, the detailed home and an empty checkpoint.
 
 The uncapped minute recorded **169 frames, p95 379.91 ms, all 169 over 33 ms**. The software renderer misses the performance target. The recomputed p95 matched the player. All individual intervals stayed on that disposable machine. FC-01 still needs a physical Lenovo minute under the same display conditions. Leave the seven candidates off until the physical comparisons and remaining design gates pass.
+
+## APERTURE WebGL 8
+
+[Unity build and browser run](https://github.com/paulmalmquist/space_dragon/actions/runs/52073839898) · [Eight gameplay screenshots](https://github.com/paulmalmquist/space_dragon/tree/lenovo/results/docs/reports/clips/2026-12-27T07-37-10-062Z-APERTURE-Unity-WebGL-8774d5340173-first-contact) · [Source](https://github.com/paulmalmquist/space_dragon/commit/8774d5340173def0f22936f9c47a4e21e682a8b4)
+
+The corrected title shows the entire Play button at frame 2. The bottom left of each picture identifies the scene, APERTURE, `8774d53` and Unity WebGL. The automatic announcement obscured one of eight views in #7 and none in #8. The new flight view shows the family crossing the water. All eight PNGs downloaded from `lenovo/results` at `55dbd739` matched the recording artifact byte for byte.
+
+Chromium used SwiftShader at 640 × 360. The game paused and resumed in the living room and played all 11 beats. Three cold starts checked different saved states.
+
+| Reload | What came back |
+| --- | --- |
+| Mid-flight | First playable beat 8 at frame 39 with zero pieces. The flight photo followed at 32.24 seconds of the beat. |
+| After bedtime | Day 2 with one note and one piece. The sunrise card led to Space Blocks. |
+| From Space Blocks | The map opened directly with the same rewards. The card stayed dismissed. |
+
+The browser reported zero errors and zero requests outside the local player. This tests scripted capture. Scrolling the regular F2 panel and judging lighting on a physical display remain separate checks.
+
+WebGL #8 used 14 Windows host minutes after rounding. Windows #5 had brought usage to 124 minutes. The new total is **138 of 150**, leaving 12 under the project stop. Reuse the existing exports for review.
