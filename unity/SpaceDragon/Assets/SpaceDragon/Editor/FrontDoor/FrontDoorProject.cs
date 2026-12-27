@@ -19,7 +19,7 @@ namespace SpaceDragon.FrontDoor.Editor
     // own build indices stay independent, including the two-scene launch player.
     public static class FrontDoorProject
     {
-        const string Title = FirstContactProject.Generated + "/FrontDoor.unity";
+        public const string Title = FirstContactProject.Generated + "/FrontDoor.unity";
         const string Folder = "Builds/FrontDoorWindows";
         const string Output = Folder + "/SpaceDragonStory.exe";
         const BuildTarget Target = BuildTarget.StandaloneWindows64;
@@ -66,9 +66,18 @@ namespace SpaceDragon.FrontDoor.Editor
             }
         }
 
-        static void GenerateScenes()
+        public static void GenerateTitle()
         {
             PrepareTitlePictures();
+            // FrontDoorHost bootstraps only when this scene opens. Keep the title
+            // free of duplicate cameras, listeners and persistent scene objects.
+            var title = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
+            if (!EditorSceneManager.SaveScene(title, Title)) throw new IOException("Cannot save " + Title);
+            AssetDatabase.SaveAssets();
+        }
+
+        static void GenerateScenes()
+        {
             // These generators verify their inputs and regenerate their own scene
             // data. First Contact creates the shared renderer needed by the rest.
             FirstContactProject.Setup();
@@ -79,11 +88,7 @@ namespace SpaceDragon.FrontDoor.Editor
             DogfightProject.Setup();
             LaunchLabProject.Setup();
 
-            // FrontDoorHost bootstraps only when this scene opens. Keep the title
-            // free of duplicate cameras, listeners and persistent scene objects.
-            var title = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
-            if (!EditorSceneManager.SaveScene(title, Title)) throw new IOException("Cannot save " + Title);
-            AssetDatabase.SaveAssets();
+            GenerateTitle();
             foreach (var path in Scenes)
                 if (AssetDatabase.LoadAssetAtPath<SceneAsset>(path) == null)
                     throw new BuildFailedException("Missing generated scene " + path);
@@ -94,6 +99,27 @@ namespace SpaceDragon.FrontDoor.Editor
             var asset = AssetDatabase.LoadAssetAtPath<UniversalRenderPipelineAsset>(path);
             if (asset == null) throw new BuildFailedException("Missing generated URP asset " + path);
             return asset;
+        }
+
+        public static void ConfigureWindowsRenderer()
+        {
+            int selected = QualitySettings.GetQualityLevel();
+            PlayerSettings.meshDeformation = MeshDeformation.GPUBatched;
+            // Unity strips URP resources during the build if no active quality
+            // level uses them. Selecting a pipeline in Awake is too late.
+            Pipeline(TownDriveProject.PipelinePath);
+            Pipeline(DogfightProject.Generated + "/DogfightURP.asset");
+            var basePipeline = Pipeline(FirstContactProject.Generated + "/FirstContactURP.asset");
+            GraphicsSettings.defaultRenderPipeline = basePipeline;
+            for (int i = 0; i < QualitySettings.names.Length; i++)
+            {
+                QualitySettings.SetQualityLevel(i, false);
+                QualitySettings.renderPipeline = basePipeline;
+                QualitySettings.skinWeights = SkinWeights.Unlimited; // Oscar's original weights
+            }
+            QualitySettings.SetQualityLevel(selected, false);
+            if (GraphicsSettings.GetSettingsForRenderPipeline<UniversalRenderPipeline>() == null)
+                throw new BuildFailedException("Missing URP global settings in Graphics Settings.");
         }
 
         public static void BuildWindows()
@@ -119,24 +145,9 @@ namespace SpaceDragon.FrontDoor.Editor
                 GenerateScenes();
                 EditorBuildSettings.scenes = Scenes.Select(path => new EditorBuildSettingsScene(path, true)).ToArray();
                 PlayerSettings.productName = "Space Dragon Story";
-                PlayerSettings.meshDeformation = MeshDeformation.GPUBatched;
-                // Unity strips URP resources during the build if no active quality
-                // level uses them. Selecting a pipeline in Awake is too late.
                 Pipeline(LukePlaygroundProject.PipelinePath);
-                Pipeline(TownDriveProject.PipelinePath);
-                Pipeline(DogfightProject.Generated + "/DogfightURP.asset");
                 Pipeline(LaunchLabProject.Generated + "/LaunchURP.asset");
-                var basePipeline = Pipeline(FirstContactProject.Generated + "/FirstContactURP.asset");
-                GraphicsSettings.defaultRenderPipeline = basePipeline;
-                for (int i = 0; i < previous.Length; i++)
-                {
-                    QualitySettings.SetQualityLevel(i, false);
-                    QualitySettings.renderPipeline = basePipeline;
-                    QualitySettings.skinWeights = SkinWeights.Unlimited; // Oscar's original weights
-                }
-                QualitySettings.SetQualityLevel(selected, false);
-                if (GraphicsSettings.GetSettingsForRenderPipeline<UniversalRenderPipeline>() == null)
-                    throw new BuildFailedException("Missing URP global settings in Graphics Settings.");
+                ConfigureWindowsRenderer();
 
                 Directory.CreateDirectory(Folder);
                 var report = BuildPipeline.BuildPlayer(new BuildPlayerOptions
@@ -145,6 +156,7 @@ namespace SpaceDragon.FrontDoor.Editor
                 });
                 if (report.summary.result != BuildResult.Succeeded)
                     throw new BuildFailedException("Space Dragon Story build failed: " + report.summary.result);
+                FirstContactProject.PackStory(Output);
                 // The runner publishes the receipt after verifying and copying the movie and notices.
                 File.WriteAllText(Folder + "/pending-receipt.json", JsonUtility.ToJson(new Receipt
                 {

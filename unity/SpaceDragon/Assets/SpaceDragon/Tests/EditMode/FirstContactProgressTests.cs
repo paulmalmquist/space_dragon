@@ -112,17 +112,32 @@ namespace SpaceDragon.FirstContact.Tests
         [Test]
         public void FutureSaveAndMalformedSaveStayUntouched()
         {
-            foreach (string original in new[] { "{\"schemaVersion\":99}", "not json" })
+            foreach (string original in new[] { "{\"schemaVersion\":99}", "not json", "{}", "{\"humBeat\":6}" })
             {
                 var store = new MemoryStore();
                 store.Values[FirstContactStorage.SaveKey] = original;
                 var storage = new FirstContactStorage(store);
                 var checkpoint = storage.Load();
+                Assert.That(storage.Blocked, Is.True);
                 Assert.That(checkpoint.podRewardCount, Is.Zero);
                 Assert.That(storage.Save(checkpoint), Is.False);
                 Assert.That(store.Values[FirstContactStorage.SaveKey], Is.EqualTo(original));
                 Assert.That(store.Writes, Is.Zero);
             }
+        }
+
+        [Test]
+        public void AnUnreadableSlotMustBeReopenedBeforeItCanStartTheChapter()
+        {
+            var store = new MemoryStore { FailReads = true };
+            Assert.That(FirstContactStorage.CanResumeStory(store, false), Is.False);
+            var old = new FirstContactStorage(store);
+            var initial = old.Load();
+            Assert.That(old.Blocked, Is.True);
+            store.FailReads = false;
+            Assert.That(FirstContactStorage.CanResumeStory(store, false), Is.True);
+            Assert.That(old.Save(initial), Is.False);
+            Assert.That(store.Writes, Is.Zero);
         }
 
         [Test]

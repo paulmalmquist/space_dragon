@@ -29,24 +29,24 @@ Values are from the receipts linked in each row's section, read on December 27, 
 
 | Rank | Part | Gap | Today | Standard | Next action |
 | ---: | --- | ---: | --- | --- | --- |
-| 1 | [HUM-11](#g1--chapter-one-the-hum) Chapter one leads into Day 2 | 9 | Not connected. The title and the cloud web build both open the older First Contact route | The title opens The Hum, and finishing it saves "pod opened" and "map saved" so Day 2 follows | Report both through `FirstContactProgress` from `StoryNight`, point `StoryBridge` at it, and make the cloud WebGL target run it |
-| 2 | [RV1-03](#r1--the-lenovo-windows-players-and-phase-0) The Lenovo build is current | 9 | The last Lenovo build (`integrate/story-to-build` 5d4d031, December 25) is 99 commits behind `build/together` | The newest code word is built and timed on the Lenovo within a day of its merge *(proposed)* | Paul starts prompt 1 then 11 on the Lenovo, or finishes the [cloud setup](astra/9-unity-in-the-cloud.md#pauls-setup-once) for a Windows target. Only he can |
-| 3 | [HUM-02](#g1--chapter-one-the-hum) Chapter one frame time | 9 | Not measured. Its only full run was under Wine with no graphics card | 95% of frames under 16.7 ms at 1366 × 768 indoors, none over 33 ms in a minute ([quality loop](quality-loop.md#the-bar-as-things-a-machine-can-check)) | Time The Hum with the Phase 0 runner on the next Lenovo or cloud Windows build |
-| 4 | [LY-01 to LY-03](#g11--lylas-scan-across-her-chapters) Lyla's scan marks weak spots and reveals enemy and area information | 9 | Not built. The only scan is The Hum's pod scan: point at the sparkly part three times, with help after ten idle seconds | Every enemy type has a weak spot the scan marks; every enemy and every chapter's open area gives its information as pictures and sound, never text | Write the scan's rules and tests outside Unity on top of The Hum's scanner, ready for CH03's first machine and CH06, where Lyla leads |
-| 5 | [HUM-04](#g1--chapter-one-the-hum) Feet stay planted | 6 | Walk meter (QUASAR, outside Unity): planted feet slide 3.0 m over all of chapter one at 60 frames a second, worst single slide 7.7 cm (was 35.8 m and 73 cm). 10.4 cm worst at 30 and on uneven frames | Planted feet move under 2 cm per step outside cuts *(proposed)* | Find the steps over 2 cm with `tools/unity/walk-meter` (Peek.cs prints each joint), then tighten the meter's bar from 8 cm toward 2 |
-| 6 | [FC-03](#g2--first-contact-older-route-house-pod-and-space-blocks) / [TD-06](#g3--town-drive) Photoreal look tier on by default | 6 | Built behind `SD_HOUSE_LOOK` and `SD_TOWN_LOOK`, off. Every default scene still has no ambient occlusion and grades in low dynamic range | Tier on, after the fixed views win a blind vote and frame time holds | Lenovo: bake, capture the 17 fixed views on and off, run the blind ballots |
-| 7 | [TD-07](#g3--town-drive) Poles, mailboxes and bins | 6 | Five props built and photographed (mailbox, bin, street light, white fence, garden centre fence), merged in QUASAR, all off | Each wins its blind vote and switches on | Hold the M5 vote on the five (`tools/night_shift`), then `shift.py on <slot>` for each winner |
-| 8 | [FC-04](#g2--first-contact-older-route-house-pod-and-space-blocks) / [TD-08](#g3--town-drive) / [DF-08](#g5--dogfight) Eight winning models in the game | 6 | 8 of 8 won blind votes in Blender staging, 0 of 8 switched on | Each one wins again in the real game view and switches on | `SD_NIGHT_MODELS=1` trial captures on the Lenovo, then a vote per slot |
-| 9 | [DF-10](#g5--dogfight) Dogfight before-and-after clip | 6 | 0 Unity Dogfight comparisons. First Contact has a Windows movie and archived WebGL previews | One 30-second side by side per Dogfight build ([quality loop](quality-loop.md#the-before-and-after-clip)) | Prompt 13 after the next Dogfight rebuild, or a cloud Dogfight target |
-| 10 | [DF-06](#g5--dogfight) Recorded flight sound heard | 6 | Five licensed cues in the code, never played in a build | Heard in a build, no 8-bit cue left in flight, mix within 2 dB of the December 25 all-on mix (−23.7 dBFS) *(proposed)* | Prompt 14 with the next Dogfight rebuild |
-| 11 | [TD-01](#g3--town-drive) Street frame spikes | 6 | p95 12.18 ms, but one 63.36 ms frame at 22.33 s and an 88.07 ms transition | No frame over 33 ms in a one-minute sample, slowest 1% under 25 ms ([quality loop](quality-loop.md#motion)) | Find what loads at 22 s; move it earlier (prompt 11 already started this with `SD_TOWN_MOTION`) |
-| 12 | [FC-05](#g2--first-contact-older-route-house-pod-and-space-blocks) / [TD-15](#g3--town-drive) Texture detail | 6 | No tool | About 5 pixels a centimetre indoors up close, 2.5 on the street ([quality loop](quality-loop.md#the-bar-as-things-a-machine-can-check)) | A texel-density check over the scene exports, outside Unity |
-| 13 | [TD-12](#g3--town-drive) Town Drive cloud build and clip | 6 | No cloud target, so no clip | Same as the Dogfight: a side by side per build | Add a Town Drive target once a Windows cloud target exists |
-| 14 | [DF-05](#g5--dogfight) Mecha armor panels | 6 | Visible with no shader failure, but held: turning them off improved p95 on both Lenovo passes | Panels on with p95 no worse than all-off plus 0.1 ms *(proposed)* | Measure audio without panels separately, as the Lenovo asked, then cut the panel cost |
-| 15 | [PG-03](#g6--lukes-playground) / [AR-05](#g7--lukes-arena) Hero and arena smoothness meters | 6 | Not built | Jolt does not grow with frame rate, as the Dogfight and Town Drive meters require | Backlog 4 in the quality loop, after the walk meter |
-| 16 | [TD-04](#g3--town-drive) Look-around orbit (Q and E) | 4 | Starts at full speed in one frame (read from code, December 27) | Same meter as the steering: peak jolt under the spring's ceiling at every frame rate | A critically damped spring, as NEBULA did for the steering |
-| 17 | [DF-01](#g5--dogfight) Dogfight frame pacing | 3 | p95 17.04 ms, 1 frame of 41.90 ms in the all-on run | None over 33 ms in a minute | Find the frame at index 128 on the next rebuild |
-| 18 | [LO-03](#g4--launch-and-orbit) / [LO-04](#g4--launch-and-orbit) Launch fixes on by default | 3 | Both won 4 of 4 blind sequences in both orders, still trial switches | Default on | Switch on in the next Lenovo build |
+| 1 | [RV1-03](#r1--the-lenovo-windows-players-and-phase-0) The Lenovo build is current | 9 | The last Lenovo build (`integrate/story-to-build` 5d4d031, December 25) is 99 commits behind `build/together` | The newest code word is built and timed on the Lenovo within a day of its merge *(proposed)* | Paul starts prompt 1 then 11 on the Lenovo, for a hardware sample. The configured cloud Windows target uses a software renderer |
+| 2 | [HUM-02](#g1--chapter-one-the-hum) Chapter one frame time | 9 | Live Windows meter ready. No physical sample yet | 95% of frames under 16.7 ms at 1366 × 768 indoors, none over 33 ms in a minute ([quality loop](quality-loop.md#the-bar-as-things-a-machine-can-check)) | Run Phase 0 FrontDoor on the Lenovo. Keep the software rehearsal separate |
+| 3 | [LY-01 to LY-03](#g11--lylas-scan-across-her-chapters) Lyla's scan marks weak spots and reveals enemy and area information | 6 | Rules cover five machines of two types and 12 area targets in CH03 and CH06. No playable scan in those chapters yet | Every enemy type has a weak spot the scan marks; every enemy and every chapter's open area gives its information as pictures and sound, never text | Bind the first playground iguana to a ring, tell and sound. Check how the cues read in play |
+| 4 | [HUM-04](#g1--chapter-one-the-hum) Feet stay planted | 6 | Walk meter (QUASAR, outside Unity): planted feet slide 3.0 m over all of chapter one at 60 frames a second, worst single slide 7.7 cm (was 35.8 m and 73 cm). 10.4 cm worst at 30 and on uneven frames | Planted feet move under 2 cm per step outside cuts *(proposed)* | Find the steps over 2 cm with `tools/unity/walk-meter` (Peek.cs prints each joint), then tighten the meter's bar from 8 cm toward 2 |
+| 5 | [FC-03](#g2--first-contact-older-route-house-pod-and-space-blocks) / [TD-06](#g3--town-drive) Photoreal look tier on by default | 6 | Built behind `SD_HOUSE_LOOK` and `SD_TOWN_LOOK`, off. Every default scene still has no ambient occlusion and grades in low dynamic range | Tier on, after the fixed views win a blind vote and frame time holds | Lenovo: bake, capture the 17 fixed views on and off, run the blind ballots |
+| 6 | [TD-07](#g3--town-drive) Poles, mailboxes and bins | 6 | Five props built and photographed (mailbox, bin, street light, white fence, garden centre fence), merged in QUASAR, all off | Each wins its blind vote and switches on | Hold the M5 vote on the five (`tools/night_shift`), then `shift.py on <slot>` for each winner |
+| 7 | [FC-04](#g2--first-contact-older-route-house-pod-and-space-blocks) / [TD-08](#g3--town-drive) / [DF-08](#g5--dogfight) Eight winning models in the game | 6 | 8 of 8 won blind votes in Blender staging, 0 of 8 switched on | Each one wins again in the real game view and switches on | `SD_NIGHT_MODELS=1` trial captures on the Lenovo, then a vote per slot |
+| 8 | [DF-10](#g5--dogfight) Dogfight before-and-after clip | 6 | 0 Unity Dogfight comparisons. First Contact has a Windows movie and archived WebGL previews | One 30-second side by side per Dogfight build ([quality loop](quality-loop.md#the-before-and-after-clip)) | Keep the first verified cloud take as the baseline. Compare with the next build |
+| 9 | [DF-06](#g5--dogfight) Recorded flight sound heard | 6 | Five licensed cues in the code, never played in a build | Heard in a build, no 8-bit cue left in flight, mix within 2 dB of the December 25 all-on mix (−23.7 dBFS) *(proposed)* | Prompt 14 with the next Dogfight rebuild |
+| 10 | [TD-01](#g3--town-drive) Street frame spikes | 6 | p95 12.18 ms, but one 63.36 ms frame at 22.33 s and an 88.07 ms transition | No frame over 33 ms in a one-minute sample, slowest 1% under 25 ms ([quality loop](quality-loop.md#motion)) | Find what loads at 22 s; move it earlier (prompt 11 already started this with `SD_TOWN_MOTION`) |
+| 11 | [FC-05](#g2--first-contact-older-route-house-pod-and-space-blocks) / [TD-15](#g3--town-drive) Texture detail | 6 | The Hum room median 0.587 px/cm (0.294 estimated on web). The 439 sampled street strips reach 4.923 px/cm at the median | About 5 pixels a centimetre indoors up close, 2.5 on the street ([quality loop](quality-loop.md#the-bar-as-things-a-machine-can-check)) | Inspect the closest chapter props in a player before spending more texture memory. Check buildings separately |
+| 12 | [TD-12](#g3--town-drive) Town Drive cloud build and clip | 6 | Windows recording target wired. No verified clip yet | Same as the Dogfight: a side by side per build | Record the complete trip on the shared Windows export |
+| 13 | [DF-05](#g5--dogfight) Mecha armor panels | 6 | Visible with no shader failure, but held: turning them off improved p95 on both Lenovo passes | Panels on with p95 no worse than all-off plus 0.1 ms *(proposed)* | Measure audio without panels separately, as the Lenovo asked, then cut the panel cost |
+| 14 | [PG-03](#g6--lukes-playground) / [AR-05](#g7--lukes-arena) Hero and arena smoothness meters | 6 | Not built | Jolt does not grow with frame rate, as the Dogfight and Town Drive meters require | Backlog 4 in the quality loop, after the walk meter |
+| 15 | [HUM-11](#g1--chapter-one-the-hum) Chapter one leads into Day 2 | 3 | SUNRISE connects the title, saves and web export. [Save recovery and chapter checks](../reports/2026-12-27-daybreak/README.md) pass. Player verification pending | The title opens The Hum, and finishing it saves "pod opened" and "map saved" so Day 2 follows | Check a cold reload, sunrise and the saved map in the stamped player |
+| 16 | [DF-01](#g5--dogfight) Dogfight frame pacing | 3 | p95 17.04 ms, 1 frame of 41.90 ms in the all-on run | None over 33 ms in a minute | Find the frame at index 128 on the next rebuild |
+| 17 | [LO-03](#g4--launch-and-orbit) / [LO-04](#g4--launch-and-orbit) Launch fixes on by default | 3 | Both won 4 of 4 blind sequences in both orders, still trial switches | Default on | Switch on in the next Lenovo build |
+| 18 | [TD-04](#g3--town-drive) Look-around orbit (Q and E) | 2 | Chase view peaks at 180.56 rad/s² at 240 Hz and 175.90 on uneven frames. The old orbit peaked at 1,920 at 240 Hz | Same meter as the steering: peak jolt under the spring's ceiling at every frame rate | Try Q and E in the road chase view in a Windows player |
 
 ## What each part serves
 
@@ -105,10 +105,10 @@ CH02 The Passenger, the first mission, has no scene yet. That's story work, not 
 | --- | --- | --- | --- |
 | **M1** Phase 0 timed autopilot ([runner](../../tools/phase0/README.md)) | p95, p99, frames over 33 ms, slowest 1%, load time, memory | Lenovo only | Last run December 25 |
 | **M2** Smoothness meters (`SmoothnessMeterTests`, `TownDriveSmoothnessTests`, walk meter) | Peak jolt at 30, 60, 144 and 240 frames a second and on uneven frames; fails when it grows with frame rate. The walk meter adds foot slide, feet under the floor, turn speed and shoulder drift over all of chapter one | Cloud, outside Unity | Dogfight, Town Drive steering, chapter one walking |
-| **M3** Engine-free rule tests and parity harnesses | Game rules step for step | Cloud and GitHub | 358 Dogfight (VECTOR), 101 First Contact, 128 town journey, 22 stamp, others |
+| **M3** Engine-free rule tests and parity harnesses | Game rules step for step | Cloud and GitHub | 358 Dogfight (VECTOR), 108 First Contact, 129 town journey, 22 stamp, others |
 | **M4** Unity EditMode tests | The same in the real engine | Lenovo, cloud build | Last counts December 25 |
 | **M5** Blind ballots ([night shift](../../tools/night_shift/README.md)) | Two fresh agent readers pick between shuffled before and after views, in both orders | Cloud | Readers 10/10 on calibration |
-| **M6** Cloud WebGL verify ([cloud targets](../reports/2026-12-26-cloud-targets/README.md)) | Pod, scan, desk, pause, reload, one reward and stamped stills | GitHub and Unity Build Automation | First Contact only |
+| **M6** Cloud WebGL verify ([runner](../../tools/unity/verify-hum.mjs)) | Title, pause, eleven beats, Day 2 after reload, one note and saved map | GitHub and Unity Build Automation | Older First Contact passed through WebGL #6. The Hum awaits its first export |
 | **M7** Clip tool ([clip](../../tools/clip/README.md)) | Scripted 2–3 minute gameplay clips at 60 fps and separate 30-second comparisons | Unity Windows | [First Contact ORBIT](../reports/2026-12-27-offline-capture/README.md) through the town map |
 | **M8** First-night checks ([receipt](../reports/2026-12-25-first-night/README.md)) | Plays itself, idle run, body-part jumps, speech recognizer on every line | Wine, no graphics card | December 25 |
 | **M10** Screenshot judge ([tool](../../tools/screenshot_judge/README.md)) | Pixel scores for lighting, shadow contact and texture detail per screenshot; the same shot across builds; each original and candidate pair in a build's clip folder. Can only switch a losing swap off | Cloud, outside Unity | [First run](../reports/2026-12-27-screenshot-judge/README.md) on COMET, PULSAR and AURORA |
@@ -128,7 +128,7 @@ The places the family plays. Ordered by the story.
 | ID | Sub-feature | Standard | Measured by | Today | Status |
 | --- | --- | --- | --- | --- | --- |
 | HUM-01 | Plays from title to bed | Eleven scenes in order, no errors, under seven minutes when it plays itself | M8 | 317.9 s, no errors | MEETS OUTSIDE UNITY (Wine) |
-| HUM-02 | Frame time | 95% under 16.7 ms at 1366 × 768, none over 33 ms in a minute | M1 | Not measured | NOT MEASURED |
+| HUM-02 | Frame time | 95% under 16.7 ms at 1366 × 768, none over 33 ms in a minute | M1 | [Live Windows meter](../reports/2026-12-27-hum-timing/README.md) covers 11 beats. No target device sample yet | NOT MEASURED |
 | HUM-03 | Bodies move smoothly | No sudden speed change in heads, hands, feet or hips except at cuts | M8 | "A few small ones are left inside scenes"; count not recorded | BELOW (small) |
 | HUM-04 | Feet stay planted | Under 2 cm of slide per planted step *(proposed)* | M2 walk meter (`tools/unity/walk-meter/run.sh`) | Chapter one at 60 fps: 3.0 m of slide in all, worst 7.7 cm in one step (was 35.8 m, worst 73 cm); shoulders within 2.7 cm of the collarbone (was 19.2 cm); old motion with `-storyOldMotion all` (QUASAR, December 27) | BELOW (outside Unity) |
 | HUM-05 | Countdown and landing (scenes 1 to 2) | The screen breaks up and the landing reads; judged against the look bar | M5 on the Windows build | Read by one agent from frame strips only | NOT MEASURED |
@@ -137,12 +137,12 @@ The places the family plays. Ordered by the story.
 | HUM-08 | First flight through seven rings (scene 8) | Camera follows on a spring, no snap outside cuts | A meter like M2 | No meter for story flight | NO TOOL |
 | HUM-09 | Voices and mix | Every line transcribed correctly by a recognizer; dialogue at least 6 dB over the music *(proposed)* | M8 | Recognizer passed every line; nobody has listened | MEETS OUTSIDE UNITY (words) · NOT MEASURED (mix) |
 | HUM-10 | Nothing to read, nothing to lose | An idle player still reaches the end | M8 | 398.7 s with no presses | MEETS OUTSIDE UNITY |
-| HUM-11 | Leads into Day 2 | The title opens The Hum; finishing it saves "pod opened" and "map saved" so the title's Day 2 follows | M3, M6 | Not connected; the title and the cloud web build open the older route | NOT BUILT |
+| HUM-11 | Leads into Day 2 | The title opens The Hum. Finishing it saves the pod and map so Day 2 follows | M3, M6 | Disconnected → [108 contact tests](https://github.com/paulmalmquist/space_dragon/actions/runs/52052694732/job/160947239428) including seven new cases. The map waits for bedtime before advancing | MEETS OUTSIDE UNITY |
 | HUM-12 | Real keyboard in every scene | Keyboard alone finishes scenes 0 to 10 | Keyboard run | Scenes 0 to 4 passed at about 10 frames a second; 5 to 10 not tested | NOT MEASURED |
 
 ### G2 · First Contact, older route: house, pod and Space Blocks
 
-**What it is:** the house, yard, pod, scanner, Space Blocks and map in `FirstContact.unity`, which still runs with `-storyOff` and is what the title and the cloud WebGL build open. **Purpose:** the house the whole Earth act starts and ends in, and Space Blocks. **Serves:** CH03, the house hub ("Home is the hub", [storybook](../story/storybook/README.md)), V2, P1, P2. Its opening is superseded as Day 1 by G1 ([candidate D1](#candidates-for-deprecation)).
+**What it is:** the house, yard, pod, scanner, Space Blocks and map in `FirstContact.unity`, which remains available for standalone Windows diagnostics with `-storyOff`. The title uses the saved map for Day 2. **Purpose:** the house the whole Earth act starts and ends in, and Space Blocks. **Serves:** CH03, the house hub ("Home is the hub", [storybook](../story/storybook/README.md)), V2, P1, P2. Its opening is superseded as Day 1 by G1 ([candidate D1](#candidates-for-deprecation)).
 
 | ID | Sub-feature | Standard | Measured by | Today | Status |
 | --- | --- | --- | --- | --- | --- |
@@ -150,7 +150,7 @@ The places the family plays. Ordered by the story.
 | FC-02 | Load and memory | Under 5 s and 512 MiB on the Lenovo *(proposed)* | M1 | 2.94 s, 305 MiB | MEETS |
 | FC-03 | Photoreal look tier | Ambient occlusion, high dynamic range with ACES, five room probes, 2048 soft shadows; on after a blind vote | M5, M1 | Built behind `SD_HOUSE_LOOK`, off; bake evidence pending | OFF |
 | FC-04 | Living-room models: sofa, TV, desk, shelves | Each wins a blind vote in the game view, then switches on | M5 | Won in Blender staging (both readers, both orders); game-view stills exist in the AURORA clip folder; not voted; off | OFF |
-| FC-05 | Texture detail | About 5 px per cm up close | None yet | No tool | NO TOOL |
+| FC-05 | Texture detail | About 5 px per cm up close | [Export check](../reports/2026-12-27-scene-density/README.md) | The Hum room 0.587 px/cm median across 135,470 triangles. Web estimate 0.294. No rendered sample | BELOW |
 | FC-06 | Every fixed view lit | No fixed view too dark to read *(proposed: judged by M5)* | M5 | The shelves close-up is "very dark" (Lenovo, December 25) | BELOW |
 | FC-07 | Pod, scan and map in the browser | Pod, scan, desk, pause, reload with one reward | M6 | Passed on WebGL #6 (AURORA, `ef58327`) | MEETS (software renderer) |
 | FC-08 | Space Blocks shapes and save | One installation and one note after replay; help clears | M3, M4 | 101 First Contact rule tests, 66 Unity; the Lenovo flagged matching shapes to number keys and the cubby as places a child may need help | MEETS OUTSIDE UNITY · human NOT MEASURED |
@@ -166,7 +166,7 @@ The places the family plays. Ordered by the story.
 | TD-01 | Street frame pacing | None over 33 ms in a minute; slowest 1% under 25 ms | M1 | p95 12.18 ms, slowest 1% 15.20; one 63.36 ms frame at 22.33 s and an 88.07 ms transition | BELOW |
 | TD-02 | Load and memory | Under 5 s and 768 MiB *(proposed)* | M1 | 4.46 s, 591 MiB | MEETS |
 | TD-03 | Steering wheel and front tyres | Peak jolt under the spring's ceiling (1,133) at every frame rate | M2 | 512, 762, 960, 1,026 at 30, 60, 144, 240 (NEBULA) | MEETS OUTSIDE UNITY |
-| TD-04 | Look-around orbit, Q and E | Same as TD-03 | M2 | Starts at full speed in one frame | BELOW (no number yet) |
+| TD-04 | Look-around orbit, Q and E | Same as TD-03 | M2 | [Managed test](https://github.com/paulmalmquist/space_dragon/actions/runs/52054590500/job/160953296586) peaks at 130.88, 156.50, 174.77 and 180.56 rad/s² at 30, 60, 144 and 240 Hz. Uneven 175.90. All below 190.40 | MEETS OUTSIDE UNITY |
 | TD-05 | Van body roll, brake dive, wheels | Wheels turn at the car's speed; no slip at the driveway | M3; M5 on a clip | Lean, dive and camera already exact for any frame length (read December 27); slip not measured | MEETS OUTSIDE UNITY · NOT MEASURED |
 | TD-06 | Photoreal look tier on the street | As FC-03, street version | M5, M1 | `SD_TOWN_LOOK`, off | OFF |
 | TD-07 | Poles, mailboxes and bins | Textured, grounded, win a blind vote | M5 | Five props with three levels of detail and licence cards, photographed before and after ([views](../reports/2026-12-27-street-props/views/)); merged in QUASAR; no vote yet, all at version 0 | OFF |
@@ -174,10 +174,10 @@ The places the family plays. Ordered by the story.
 | TD-09 | Known visual faults: P lamp lit while driving, road edge at the garden center turn | Gone in the fixed views | M5 | Trial `SD_TOWN_FIXES`, not voted | OFF |
 | TD-10 | Finding home and aisle 55 by sight | A new player finds the shelf without the guide (N09) | M9 | Not played | NOT MEASURED |
 | TD-11 | Road and cabin sound | Road noise changes inside the van | M9, recording | [Town Drive audio](../reports/2026-12-25-town-drive-audio/README.md) built; not listened to | NOT MEASURED |
-| TD-12 | Cloud build and clip | A side by side per build | M6, M7 | No Town Drive target | NOT BUILT |
+| TD-12 | Cloud build and clip | A side by side per build | M6, M7 | No target → selectable Windows target with 158 pinned inputs. No comparison yet | BELOW |
 | TD-13 | Rule tests | All pass | M3, M4 | 128 journey and 6 state tests; 14 of 14 parity groups; 149 Unity on December 25 | MEETS |
 | TD-14 | Day and night skies | Free scanned skies used for light and reflections | M5 | Backlog 7, not started | NOT BUILT |
-| TD-15 | Texture detail | About 2.5 px per cm on the street | None yet | No tool | NO TOOL |
+| TD-15 | Texture detail | About 2.5 px per cm on the street | [Export check](../reports/2026-12-27-scene-density/README.md) | 4.923 px/cm median. All sampled horizontal road, verge, sidewalk, curb top and gutter area across 44 chunks meets the target. Buildings unmeasured | PARTIAL |
 | TD-16 | Shade tree | A lighter tree that wins a vote | M5 | Backlog 5, waiting | NOT BUILT |
 
 ### G4 · Launch and Orbit
@@ -251,7 +251,7 @@ The places the family plays. Ordered by the story.
 | ID | Sub-feature | Standard | Measured by | Today | Status |
 | --- | --- | --- | --- | --- | --- |
 | TT-01 | Opens and resumes | Three launches open the title and resume the last stop | M1 rehearsal | "Three launches FAILED" in both December 25 runs | BELOW |
-| TT-02 | Title leads to The Hum | Same as HUM-11 | M3 | Opens the older route | NOT BUILT |
+| TT-02 | Title leads to The Hum | Same as HUM-11 | M3 | Older route → SUNRISE opens The Hum through the campaign slot | MEETS OUTSIDE UNITY |
 | TT-03 | Code word in the corner, F2 for what's new | Show scene, platform, code word and revision in captures. Hide the automatic change list during scripted play | M3 and player frames | 22 stamp tests pass. PULSAR shows its code word and Unity WebGL. VECTOR adds the active scene and awaits a player check | MEETS OUTSIDE UNITY |
 | TT-04 | No practice menu | Nothing offered to play but the story (SD-156) | M3 (`FrontDoorMenuTests`) | Practice button removed December 27; 108 campaign tests pass; not seen in a build | MEETS OUTSIDE UNITY |
 
@@ -265,12 +265,12 @@ The places the family plays. Ordered by the story.
 
 | ID | Sub-feature | Standard | Measured by | Today | Status |
 | --- | --- | --- | --- | --- | --- |
-| LY-01 | Marks weak spots | Every enemy type in a chapter has at least one weak spot on its gold that one scan marks with a picture and sound cue, and the mark stays until the spot is hit or the enemy is freed *(proposed)* | M3 rule test over each chapter's enemy list | No enemy has a weak spot | NOT BUILT |
-| LY-02 | Reveals enemy information | A scan shows each enemy's tell and who is held inside the gold (SD-147) as pictures and sound | M3; M5 judges whether the picture reads | Not built | NOT BUILT |
-| LY-03 | Reveals area information | Each chapter's open area has at least three scan targets: a hidden route, a mechanism or a place to remember ("things for Lyla to scan", [storybook](../story/storybook/README.md)) *(proposed: three)* | M3 count per chapter | The Hum has one target, the pod's hologram (three points on it) | BELOW |
+| LY-01 | Marks weak spots | Every enemy type in a chapter has at least one weak spot on its gold that one scan marks with a picture and sound cue, and the mark stays until the spot is hit or the enemy is freed *(proposed)* | M3 rule test over each chapter's enemy list | [Rules](../../unity/SpaceDragon/Assets/SpaceDragon/Runtime/Story/LylaScanner.cs) mark four robot iguanas and a drone swarm separately until a hit or release. No scene bindings | PARTIAL |
+| LY-02 | Reveals enemy information | A scan shows each enemy's tell and who is held inside the gold (SD-147) as pictures and sound | M3; M5 judges whether the picture reads | Five sets of tell and empty-machine cue IDs plus the later Core symbol. No pictures or sounds connected | PARTIAL |
+| LY-03 | Reveals area information | Each chapter's open area has at least three scan targets: a hidden route, a mechanism or a place to remember ("things for Lyla to scan", [storybook](../story/storybook/README.md)) *(proposed: three)* | M3 count per chapter | Three targets each on the walk, in the classroom, on the playground and in the parking lot. Only The Hum’s pod is playable | PARTIAL |
 | LY-04 | Never stuck, nothing to read | Help finds the target after ten idle seconds; assisted and independent scans give the same result | M3, M8 | The Hum's scanner helps after ten idle seconds or fourteen seconds of unsuccessful steering ([how it's built](../engineering/THE_HUM.md)) | MEETS OUTSIDE UNITY |
 | LY-05 | Feels instant | The mark appears within 0.3 s of the press, with a scan ring the player can follow *(proposed)* | A timing check like M2 | No tool | NO TOOL |
-| LY-06 | Only authored targets | Scanning anything else gives a small "nothing here" sound and no answer, so it isn't a solve-everything button | M3 | The Hum has a single target, so nothing else can answer (inferred from the scene list) | NOT MEASURED |
+| LY-06 | Only authored targets | Scanning anything else gives a small "nothing here" sound and no answer, so it isn't a solve-everything button | M3 | [Rule tests](../../tools/unity/contact-statetest/LylaScannerTests.cs) check an unknown point and a cleared robot. The “nothing here” cue needs sound | PARTIAL |
 | LY-07 | Shared Sight | Lyla's scan rings show for Luna too, through walls | M3 | Planned in the team-ups | NOT BUILT |
 
 ## Review environments
@@ -296,7 +296,7 @@ The places where the game is built, measured, watched and judged.
 | --- | --- | --- | --- | --- |
 | RV2-01 | WebGL builds pass | Each requested manual build passes | #1 to #3 failed on compile errors; #4 to #6 passed | MEETS |
 | RV2-02 | Windows target timed | M1 numbers from a cloud Windows player | Configured; no timing in a receipt | NOT MEASURED |
-| RV2-03 | Scenes covered | Every gameplay environment has a target | First Contact only. WebGL uses the older route and Windows #2 plays The Hum | BELOW |
+| RV2-03 | Scenes covered | Every gameplay environment has a target | One → three selectable scene targets under the existing Windows configuration, plus The Hum on WebGL. The new exports await verification | BELOW |
 | RV2-04 | Inside the monthly limit | Under 150 build minutes a month | [77 minutes used through Windows #2](../reports/2026-12-27-offline-capture/README.md), 73 left | MEETS |
 
 ### R3 · Before-and-after clips
@@ -306,8 +306,11 @@ The places where the game is built, measured, watched and judged.
 | ID | Sub-feature | Standard | Today | Status |
 | --- | --- | --- | --- | --- |
 | RV3-01 | Dogfight side by side | One per Dogfight build, 1920 × 540 at 30 fps, 30 s | 0 | NOT BUILT |
-| RV3-02 | First Contact preview | Retain earlier browser previews and use new WebGL builds for stills | COMET, PULSAR and AURORA remain available | ARCHIVED |
+| RV3-02 | First Contact preview | Retain earlier browser previews and use new WebGL builds for stills | Earlier runs remain available. DAYBREAK accepts eight verified chapter views | PUBLISHER TESTED |
 | RV3-03 | First Contact offline recording | 2–3 minutes at 60 fixed steps a second with game sound | [ORBIT · Windows #2](../reports/2026-12-27-offline-capture/README.md) · 9,607 frames, 160.117 seconds, bedroom through map | MEETS (capture) |
+| RV3-04 | The Hum through Day 2 | 2–3 minutes at 60 fixed steps with sound and 29 chapter markers | Older take ends at the map. SUNRISE capture code follows the flight, bedtime and sunrise | NOT MEASURED |
+| RV3-05 | Town Drive full trip | 2–3 minutes at 60 fixed steps with sound and moving spring steering | Pilot covers the round trip, 0 verified movies | NOT MEASURED |
+| RV3-06 | Dogfight victory and restart | 2–3 minutes at 60 fixed steps with the five recorded flight sounds | Pilot checks playing loops, brake and roll, 0 verified movies | NOT MEASURED |
 
 ### R4 · Code word stamp
 
@@ -352,7 +355,7 @@ The places where the game is built, measured, watched and judged.
 
 ### R11 · Review registers
 
-**What it is:** [REVIEW_ENVIRONMENTS.md](../../REVIEW_ENVIRONMENTS.md), [TEST_ENVIRONMENTS.md](../../TEST_ENVIRONMENTS.md), `npm run review:status`, and this page. **Purpose:** know what exists and what to check. **Serves:** P11. Since December 27 this page is the one list ([D10](#candidates-for-deprecation)). **VECTOR** · `node tools/environments/board.mjs --check` now covers all eight scenes and 3,275 files. The cloud export maps to First Contact, and offline recording covers First Contact, Town Drive and Dogfight.
+**What it is:** [REVIEW_ENVIRONMENTS.md](../../REVIEW_ENVIRONMENTS.md), [TEST_ENVIRONMENTS.md](../../TEST_ENVIRONMENTS.md), `npm run review:status`, and this page. **Purpose:** know what exists and what to check. **Serves:** P11. Since December 27 this page is the one list ([D10](#candidates-for-deprecation)). **SUNRISE** · `node tools/environments/board.mjs --check` now covers all eight scenes and 3,334 files. The cloud export maps to the chapter, Town Drive and Dogfight, and offline recording covers First Contact, Town Drive and Dogfight.
 
 ### R12 · Story readers and pretend players
 
@@ -372,7 +375,7 @@ Paul asked for these on December 27 and retired all but D7 and D14 the same even
 
 | # | Candidate | Why | What replaces it | What would be lost |
 | --- | --- | --- | --- | --- |
-| D1 | RETIRED · **The older First Contact opening** as the way into Day 1 (desk, pod, scanner, map with `-storyOff`) | Two chapter ones exist. The title and the cloud web build still open this one, not The Hum (SD-156) | G1 The Hum, once HUM-11 connects it | The house tour views, the overhead map and the 101 rule tests' opening cases. Space Blocks (CH03) stays as a part to reuse |
+| D1 | RETIRED · **The older First Contact opening** as the way into Day 1 (desk, pod, scanner, map with `-storyOff`) | Two chapter ones exist. SUNRISE replaces this opening in the shared title and web export (SD-156) | G1 The Hum, via HUM-11 | The house tour views, the overhead map and the 101 rule tests' opening cases. Space Blocks (CH03) stays as a part to reuse |
 | D2 | RETIRED · **The desktop play menu** of seven separate Windows programs | SD-156: "One program. Nobody picks a scene from a list" | G9, the title in one player | A quick way to open one scene for diagnosis. Keep the programs as build targets for the Lenovo only |
 | D3 | RETIRED · **Practice corner and toy boxes:** the title's Practice games, toy box one ("Little Lights"), and prompt 6 (toy box two, not started) | Paul: "Those mini games are not helpful and not really part of the overall vision" | The story chapters | The toy's quiet-moment and help-without-blame experiments; their notes stay in the [toy box receipt](../reports/2026-12-24-toy-box-one/README.md) |
 | D4 | RETIRED · **The browser game builds:** Babylon First Contact, Walk around, House tour, and the browser Arena, Drive and Relay | Unity owns production (SD-072, SD-110). Keeping both in step is the drift REVIEW_ENVIRONMENTS warns about | The Unity scenes and the cloud WebGL build | The fastest no-install route to try a change, and a rollback for behavior. The npm browser tests would shrink |
@@ -412,3 +415,21 @@ Left for the inbox and ledger's writers, so two sessions don't take the same num
 **VECTOR · December 27 UTC** · [DF-03 and TT-03 checks](../reports/2026-12-26-vector/README.md) on [ca0061d](https://github.com/paulmalmquist/space_dragon/commit/ca0061dc484b8ee756b459d86b00319515c20780). Seven failures on the previous roll code fell to zero in 358 managed cases. Five browser routes now label their engine at both tested sizes. The Unity Dogfight comparison count remains zero until the player is rebuilt. No new art or audio.
 
 **QUASAR · December 27, 2026.** Three quality jobs merged. HUM-04 now has a tool: the walk meter plays all of chapter one outside Unity, and planted feet slide 3.0 m in all instead of 35.8 m, worst step 7.7 cm instead of 73 cm; still above the 2 cm standard, so BELOW and rank 5. TD-07 moves from NOT BUILT to OFF: five street props built and photographed, waiting on their blind vote (rank 7). New tool M10, the screenshot judge: on AURORA's living-room pairs it scores the sofa a WIN (shadow contact 0 to 91), the TV a WIN, the desk a TIE and the shelves MIXED (texture up, lighting down); none of the four is on, so nothing switched off. Across builds it flags shadow contact drops in `arrival` and `reveal` from PULSAR to AURORA for a look. NOT TESTED in Unity: the walking, the props and the judge on Windows captures.
+
+**SUNRISE · December 27 UTC.** HUM-11 drops from 9 to 3. The title and web export now use The Hum, with scene checkpoints through bedtime and one Day 2 sunrise. The [managed checks](https://github.com/paulmalmquist/space_dragon/actions/runs/52052694732/job/160947239428) cover interrupted saves and duplicate rewards. Player evidence is separate.
+
+**SUNRISE · December 27 UTC · Cloud scenes.** RV2-03 now covers three recording routes in code. [The manual export](../../tools/unity/cloud/README.md) verifies the scene list and credits. TD-12 and DF-10 remain open until real captures exist.
+
+**SUNRISE · December 27 UTC · Offline film.** RV3-04 to RV3-06 distinguish three full routes from the older ORBIT take and 30-second comparisons. [Capture verification](../../tools/clip/README.md) includes marker order, timestamps, sound, movement and the player stamp.
+
+**SUNRISE · December 27 UTC · LY-01 to LY-03.** The gap falls from 9 to 6 for partial coverage in [nine rule cases](../../tools/unity/contact-statetest/LylaScannerTests.cs). Two chapters now have scan definitions. The remaining chapters, visual cues, sound and in-game timing are open.
+
+**SUNRISE · December 27 UTC · FC-05 and TD-15.** [First measurements](../reports/2026-12-27-scene-density/README.md) replace “no tool”. The combined gap stays at 6 because the room falls short of 5 px/cm. The sampled street surfaces clear 2.5 before mip selection.
+
+**SUNRISE · December 27 UTC · TD-04 and HUM-11.** Q and E now ease into the existing chase orbit speed limit. The Day 2 test waits for a live home, playable map and neutral input. The tower gives back the physics clock when it falls or the family exits early.
+
+**SUNRISE · December 27 UTC · TD-04 and LY-01 to LY-03.** TD-04 falls from 4 to 2. All ten steering and orbit tests pass. [117 contact tests](https://github.com/paulmalmquist/space_dragon/actions/runs/52054358175/job/160952552522) now include the nine scan cases.
+
+**December 27 UTC · HUM-02.** Zero timed chapter routes became one instrumented Windows rehearsal with eleven beats. Six new checks cover the clock data and the three-launch procedure. The gap stays at 9 pending the physical Windows measurement. No new assets or licenses. [Method and limits](../reports/2026-12-27-hum-timing/README.md).
+
+**DAYBREAK · December 27 UTC · HUM-11, TT-02 and RV3-02.** [Save and media checks](../reports/2026-12-27-daybreak/README.md) cover invalid files, the waiting sunrise, a mid-fall exit and the eight browser views. First Contact, Town and chapter tests rose from 249 to 265. The handoff gap stays at 3 until a player passes. No new art or audio.

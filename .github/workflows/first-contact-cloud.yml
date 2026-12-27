@@ -5,18 +5,23 @@ on:
     inputs:
       operation:
         type: choice
-        options: [inspect, logs, build, fetch, windows, film, refilm]
+        options: [inspect, logs, windows-logs, build, fetch, windows, export, film, refilm, rehearse]
         default: inspect
+      scene:
+        description: Scene for film or refilm in the shared Windows player
+        type: choice
+        options: [first-contact, town-drive, dogfight]
+        default: first-contact
       film_width:
         description: Windows offline capture width
         type: choice
         options: ['960', '768', '640', '1280']
         default: '960'
       build_number:
-        description: WebGL build number for fetch, windows or logs. Windows build number for refilm.
+        description: WebGL build number for fetch, windows or logs. Windows build number for refilm or rehearse.
         type: string
       revision:
-        description: Full commit of the existing player for fetch or refilm
+        description: Full commit of the existing player for fetch, refilm or rehearse
         type: string
 
 permissions:
@@ -24,7 +29,7 @@ permissions:
 
 jobs:
   read:
-    if: inputs.operation == 'inspect' || inputs.operation == 'logs'
+    if: inputs.operation == 'inspect' || inputs.operation == 'logs' || inputs.operation == 'windows-logs'
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:
@@ -41,7 +46,9 @@ jobs:
           UNITY_ORG_ID: ${{ secrets.UNITY_ORG_ID }}
           UNITY_PROJECT_ID: ${{ secrets.UNITY_PROJECT_ID }}
         run: |
-          if [[ "$OPERATION" == logs && -n "$BUILD_NUMBER" ]]; then
+          if [[ "$OPERATION" == windows-logs ]]; then
+            python3 -B tools/unity/cloud/uba.py logs --windows --number "$BUILD_NUMBER"
+          elif [[ "$OPERATION" == logs && -n "$BUILD_NUMBER" ]]; then
             python3 -B tools/unity/cloud/uba.py logs --number "$BUILD_NUMBER"
           else
             python3 -B tools/unity/cloud/uba.py "$OPERATION"
@@ -50,12 +57,12 @@ jobs:
   player:
     if: >-
       inputs.operation == 'fetch' ||
-      (github.ref == 'refs/heads/build/together' && (inputs.operation == 'build' || inputs.operation == 'windows'))
+      (github.ref == 'refs/heads/build/together' && (inputs.operation == 'build' || inputs.operation == 'windows' || inputs.operation == 'export'))
     concurrency:
       group: ${{ inputs.operation != 'fetch' && 'first-contact-cloud' || format('first-contact-fetch-{0}', inputs.build_number) }}
       cancel-in-progress: false
     runs-on: ubuntu-24.04
-    timeout-minutes: 75
+    timeout-minutes: 150
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
@@ -64,6 +71,8 @@ jobs:
             tools/unity
             tools/clip
             assets/game/night-shift
+            assets/source/audio/open-flight
+            assets/source/audio/sonniss-gdc-2026
             tools/night_shift
             unity/SpaceDragon/Assets
             unity/SpaceDragon/Packages
@@ -80,20 +89,30 @@ jobs:
           python3 -B tools/night_shift/stage_unity.py --verify
           dotnet run --project tools/unity/web-player-check
           python3 -B -m unittest discover -s tools/unity/cloud
+      - name: Verify the Town Drive and Dogfight exports
+        if: (inputs.operation == 'windows' || inputs.operation == 'export')
+        run: bash tools/unity/cloud/check-windows.sh
       - name: Prepare the matching Windows player on the existing native target
-        if: inputs.operation == 'windows'
+        if: (inputs.operation == 'windows' || inputs.operation == 'export')
         env:
           UNITY_KEY_ID: ${{ secrets.UNITY_KEY_ID }}
           UNITY_SECRET_KEY: ${{ secrets.UNITY_SECRET_KEY }}
           UNITY_ORG_ID: ${{ secrets.UNITY_ORG_ID }}
           UNITY_PROJECT_ID: ${{ secrets.UNITY_PROJECT_ID }}
           WEB_NUMBER: ${{ inputs.build_number }}
+          OPERATION: ${{ inputs.operation }}
         shell: bash
         run: |
           test "$GITHUB_RUN_ATTEMPT" = 1
-          python3 -u tools/unity/cloud/uba.py windows --web-number "$WEB_NUMBER" --output native.zip | tee usage.txt
+          if [[ "$OPERATION" == export ]]; then
+            # Use the film submission's exact-revision guard. Require both extra
+            # scenes in the resulting archive before offering it for refilm.
+            python3 -u tools/unity/cloud/uba.py film --revision "$GITHUB_SHA" --scene dogfight --output native.zip | tee usage.txt
+          else
+            python3 -u tools/unity/cloud/uba.py windows --web-number "$WEB_NUMBER" --output native.zip | tee usage.txt
+          fi
       - name: Get the exact Unity WebGL player within the project budget
-        if: inputs.operation != 'windows'
+        if: inputs.operation != 'windows' && inputs.operation != 'export'
         env:
           UNITY_KEY_ID: ${{ secrets.UNITY_KEY_ID }}
           UNITY_SECRET_KEY: ${{ secrets.UNITY_SECRET_KEY }}
@@ -117,29 +136,34 @@ jobs:
           python3 tools/unity/cloud/unpack.py player.zip "$REVISION"
           echo "SPACE_DRAGON_WEB_COMMIT=$REVISION" >> "$GITHUB_ENV"
         shell: bash
-      - name: Play the web build through the desk and reload in software Chromium
-        if: inputs.operation != 'windows'
+      - name: Play The Hum and reload the Day 2 map in software Chromium
+        if: inputs.operation != 'windows' && inputs.operation != 'export'
         env:
           SPACE_DRAGON_WEB_SOFTWARE: '1'
+          SPACE_DRAGON_REQUIRE_HUM: ${{ inputs.operation == 'build' && '1' || '0' }}
         run: |
           npx --no-install playwright install --with-deps chromium
           node tools/unity/serve.mjs &
           server=$!
           trap 'kill "$server" || true' EXIT
           curl -fsS --retry 30 --retry-connrefused --retry-delay 1 http://127.0.0.1:5194/space-dragon-unity/ -o /dev/null
-          timeout --kill-after=15s 25m node tools/unity/verify-browser.mjs artifacts/unity/first-contact-web
-      - name: Verify the rendered shell and selected furniture areas
-        if: inputs.operation != 'windows'
+          timeout --kill-after=15s 105m node tools/unity/verify-browser.mjs artifacts/unity/first-contact-web
+      - name: Verify the chapter frames or the archived First Contact views
+        if: inputs.operation != 'windows' && inputs.operation != 'export'
         id: frames
         shell: bash
         run: |
           folder=artifacts/unity/first-contact-web
-          node tools/unity/check-first-contact-frames.mjs "$folder" | tee "$folder/frame-check.json"
+          if jq -e '.route == "The Hum"' "$folder/report.json" >/dev/null; then
+            node tools/unity/check-hum-frames.mjs "$folder" | tee "$folder/frame-check.json"
+          else
+            node tools/unity/check-first-contact-frames.mjs "$folder" | tee "$folder/frame-check.json"
+          fi
       - name: Summarize the Unity run
         if: always()
         run: |
           if [[ "${{ steps.frames.outcome }}" == failure ]]; then
-            echo 'Rendered frame check failed. See the shell and furniture check above.' >> "$GITHUB_STEP_SUMMARY"
+            echo 'Rendered frame check failed. See the frame check above.' >> "$GITHUB_STEP_SUMMARY"
           fi
           echo '## First Contact · Unity' >> "$GITHUB_STEP_SUMMARY"
           if test -e usage.txt; then grep -E '^(Project this month|First Contact (WebGL|Windows x64) #|Matching WebGL|Verified [A-Z]+ · Unity|Build [0-9]+ ·)' usage.txt >> "$GITHUB_STEP_SUMMARY" || true; fi
@@ -167,6 +191,8 @@ jobs:
             tools/unity
             tools/clip
             assets/game/night-shift
+            assets/source/audio/open-flight
+            assets/source/audio/sonniss-gdc-2026
             tools/night_shift
             unity/SpaceDragon/Assets
             unity/SpaceDragon/Packages
@@ -182,6 +208,8 @@ jobs:
           python3 -B tools/night_shift/stage_unity.py --verify
           dotnet run --project tools/unity/web-player-check
           python3 -B -m unittest discover -s tools/unity/cloud
+      - name: Verify the Town Drive and Dogfight exports
+        run: bash tools/unity/cloud/check-windows.sh
 
   film:
     needs: check-film
@@ -189,12 +217,13 @@ jobs:
       !cancelled() && ((inputs.operation == 'film' && needs.check-film.result == 'success') ||
       inputs.operation == 'refilm')
     concurrency:
-      group: first-contact-cloud
+      group: ${{ inputs.operation == 'refilm' && format('refilm-{0}', inputs.scene) || 'first-contact-cloud' }}
       cancel-in-progress: false
     runs-on: windows-2025
     timeout-minutes: 350
     env:
       PYTHONUTF8: '1'
+      SCENE: ${{ inputs.scene || 'first-contact' }}
       REVISION: ${{ inputs.operation == 'film' && github.sha || inputs.revision }}
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
@@ -225,17 +254,17 @@ jobs:
         run: |
           $extra = @()
           if ($env:OPERATION -eq 'refilm') { $extra = @('--number', $env:BUILD_NUMBER) }
-          python -u tools/unity/cloud/uba.py $env:OPERATION --revision $env:REVISION --output native.zip @extra | Tee-Object usage.txt
+          python -u tools/unity/cloud/uba.py $env:OPERATION --scene $env:SCENE --revision $env:REVISION --output native.zip @extra | Tee-Object usage.txt
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-          Get-Content usage.txt | Where-Object { $_ -match '^(Project this month|Build [0-9]+ ·|Verified [A-Z]+ · Unity|First Contact Windows x64 #)' } >> $env:GITHUB_STEP_SUMMARY
-      - name: Play from the bedroom to the completed map at one step per picture
+          Get-Content usage.txt | Where-Object { $_ -match '^(Recording target ·|Project this month|Build [0-9]+ ·|Verified [A-Z]+ · Unity|First Contact Windows x64 #)' } >> $env:GITHUB_STEP_SUMMARY
+      - name: Play the selected scene at one step per picture
         env:
           FILM_WIDTH: ${{ inputs.film_width || '960' }}
-        run: python -u tools/unity/cloud/film.py record $env:REVISION --width $env:FILM_WIDTH
+        run: python -u tools/unity/cloud/film.py record $env:REVISION --scene $env:SCENE --width $env:FILM_WIDTH
       - name: Encode the 60 fps film and the game soundtrack
-        run: python -u tools/unity/cloud/film.py encode $env:REVISION
+        run: python -u tools/unity/cloud/film.py encode $env:REVISION --scene $env:SCENE
       - name: Verify gameplay markers and every picture and sound timestamp
-        run: python -u tools/unity/cloud/film.py package $env:REVISION
+        run: python -u tools/unity/cloud/film.py package $env:REVISION --scene $env:SCENE
       - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
         with:
           name: film-0
@@ -267,5 +296,42 @@ jobs:
           name: film-3
           path: artifacts/film/movie.part3
           compression-level: 0
+          retention-days: 7
+          if-no-files-found: error
+
+  rehearse:
+    if: inputs.operation == 'rehearse'
+    runs-on: windows-2025
+    timeout-minutes: 45
+    concurrency:
+      group: first-contact-rehearsal-${{ inputs.build_number }}
+      cancel-in-progress: false
+    env:
+      PYTHONUTF8: '1'
+      REVISION: ${{ inputs.revision }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            tools/unity/cloud
+            tools/phase0
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
+        with:
+          node-version: '24'
+      - name: Download an existing stamped Windows build without requesting another export
+        env:
+          UNITY_KEY_ID: ${{ secrets.UNITY_KEY_ID }}
+          UNITY_SECRET_KEY: ${{ secrets.UNITY_SECRET_KEY }}
+          UNITY_ORG_ID: ${{ secrets.UNITY_ORG_ID }}
+          UNITY_PROJECT_ID: ${{ secrets.UNITY_PROJECT_ID }}
+          BUILD_NUMBER: ${{ inputs.build_number }}
+        run: python -u tools/unity/cloud/uba.py refilm --number $env:BUILD_NUMBER --revision $env:REVISION --output native.zip
+      - name: Play through bedtime and reopen the campaign twice
+        run: python -u tools/unity/cloud/chapter.py $env:REVISION
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: unity-windows-chapter
+          path: artifacts/chapter/report.json
           retention-days: 7
           if-no-files-found: error

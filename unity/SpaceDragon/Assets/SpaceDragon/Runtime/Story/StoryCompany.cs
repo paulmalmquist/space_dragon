@@ -48,7 +48,9 @@ namespace SpaceDragon.FirstContact
         public void Words(string file)
         {
             if (!StoryFiles.Has(file)) return;
-            foreach (string line in File.ReadAllLines(Path.Combine(StoryFiles.Folder, file)))
+            using var input = new StreamReader(new MemoryStream(StoryFiles.Bytes(file)));
+            string line;
+            while ((line = input.ReadLine()) != null)
             {
                 int tab = line.IndexOf('\t');
                 if (tab > 0) captions[line.Substring(0, tab)] = line.Substring(tab + 1);
@@ -59,12 +61,20 @@ namespace SpaceDragon.FirstContact
         public IEnumerator Gather()
         {
             Transform environment = null;
-            foreach (var root in hero.gameObject.scene.GetRootGameObjects()) if (root.name == "FirstContact.Environment") environment = root.transform;
+            var roots = hero.gameObject.scene.GetRootGameObjects();
+            foreach (var root in roots) if (root.name == "FirstContact.Environment") environment = root.transform;
             paint = new StoryPaint(hero, environment);
             stage = new GameObject("Story").transform;
-            foreach (var renderer in UnityEngine.Object.FindObjectsByType<Renderer>(FindObjectsInactive.Include, FindObjectsSortMode.None)) renderer.enabled = false;
-            foreach (var wall in UnityEngine.Object.FindObjectsByType<Collider>(FindObjectsInactive.Include, FindObjectsSortMode.None)) wall.enabled = false;
-            foreach (var source in UnityEngine.Object.FindObjectsByType<AudioSource>(FindObjectsInactive.Include, FindObjectsSortMode.None)) source.mute = true;
+            // Only replace the First Contact room. The title, its music and
+            // other persistent objects outlive this scene.
+            foreach (var root in roots)
+            {
+                foreach (var renderer in root.transform.GetComponentsInChildren<Renderer>(true)) renderer.enabled = false;
+                foreach (var wall in root.transform.GetComponentsInChildren<Collider>(true)) wall.enabled = false;
+                foreach (var source in root.transform.GetComponentsInChildren<AudioSource>(true)) source.mute = true;
+                foreach (var probe in root.transform.GetComponentsInChildren<ReflectionProbe>(true))
+                    if (mirror == null) mirror = probe;
+            }
             yield return null;
             voice = StoryNight.OpeningVoice ?? new StoryVoice(stage);
             yield return null;
@@ -91,7 +101,6 @@ namespace SpaceDragon.FirstContact
 
         private void Mirror()
         {
-            mirror = UnityEngine.Object.FindFirstObjectByType<ReflectionProbe>(FindObjectsInactive.Include);
             RenderSettings.defaultReflectionMode = UnityEngine.Rendering.DefaultReflectionMode.Custom;
             StoryEngine.Reflect(sky.map);
             RenderSettings.reflectionIntensity = 1;
@@ -107,7 +116,7 @@ namespace SpaceDragon.FirstContact
         public void Release()
         {
             notes?.Dispose(); notes = null;
-            look?.Restore(); paint?.Release(); StoryFiles.Forget();
+            look?.Restore(); voice?.Release(); paint?.Release(); StoryFiles.Forget();
         }
     }
 }

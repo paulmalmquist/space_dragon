@@ -9,6 +9,6 @@
   ],
   "autoReferenced": false,
   "defineConstraints": [
-    "UNITY_EDITOR || UNITY_STANDALONE_WIN"
+    "UNITY_EDITOR || UNITY_STANDALONE_WIN || UNITY_WEBGL"
   ]
 }

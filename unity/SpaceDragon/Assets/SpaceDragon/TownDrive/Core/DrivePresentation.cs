@@ -63,11 +63,53 @@ namespace SpaceDragon.TownDrive
         public double Shorten { get; private set; }
         public double Pullback { get; private set; }
 
-        // Limit the orbit before the existing exponential ease takes over.
-        // Integrate the boundary crossing so a long frame cannot skip the ease.
+        public static bool SpringOrbit = true;
+        public const double LookLimit = 1.48, LookSpeed = 4, LookSpringRate = 14 * 1.7;
+
+        // Q/E road orbit, in radians. A critically damped spring is two equal
+        // exponential filters in series. Cap the first filter at 4 rad/s so the
+        // second one eases into the same speed limit even on a full reversal.
+        public static double Look(double previous, ref double velocity, double target, double dt)
+        {
+            double seconds = DriveMath.Clean(dt, 0, .1);
+            previous = DriveMath.Clean(previous, -LookLimit, LookLimit);
+            target = DriveMath.Clean(target, -LookLimit, LookLimit);
+            velocity = DriveMath.Clean(velocity, -LookSpeed, LookSpeed);
+            if (seconds <= 0) return previous;
+            if (!SpringOrbit)
+            {
+                double next = Look(previous, target, seconds);
+                velocity = (next - previous) / seconds;
+                return next;
+            }
+
+            // The first filter leads the shown angle by velocity / rate.
+            // Integrate its constant-speed part up to the exact crossing,
+            // including when that falls partway through a frame.
+            const double rate = LookSpringRate;
+            velocity = DriveMath.Clamp(velocity, (-LookLimit - previous) * rate, (LookLimit - previous) * rate);
+            double gap = target - (previous + velocity / rate);
+            double linear = DriveMath.Clamp((Math.Abs(gap) - LookSpeed / rate) / LookSpeed, 0, seconds);
+            if (linear > 0)
+            {
+                double speed = Math.Sign(gap) * LookSpeed, start = velocity;
+                velocity = speed + (start - speed) * Math.Exp(-rate * linear);
+                previous += speed * linear + (start - velocity) / rate;
+                seconds -= linear;
+                if (seconds <= 0) return previous;
+            }
+
+            // Inside the cap both filters ease freely, just like the wheel.
+            double offset = previous - target, decay = Math.Exp(-rate * seconds);
+            double carry = (velocity + rate * offset) * seconds;
+            velocity = (velocity - rate * carry) * decay;
+            return target + (offset + carry) * decay;
+        }
+
+        // Original speed-limited orbit for comparisons and rollback.
         public static double Look(double previous, double target, double dt)
         {
-            const double rate = 4, ease = 14;
+            const double rate = LookSpeed, ease = 14;
             double seconds = DriveMath.Clean(dt, 0, .1);
             double error = target - previous;
             double linear = DriveMath.Clamp((Math.Abs(error) - rate / ease) / rate, 0, seconds);

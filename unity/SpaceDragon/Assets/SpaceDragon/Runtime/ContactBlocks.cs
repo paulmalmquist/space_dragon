@@ -59,7 +59,7 @@ namespace SpaceDragon.FirstContact
             return data.fittedShapes == AllShapes;
         }
 
-        private bool CanAct => Phase == ContactPhase.Play && !Paused && MapOnline;
+        private bool CanAct => Phase == ContactPhase.Play && !Paused && OpeningComplete;
         public bool TryMissionAction(BlocksStage expected, bool reached)
         {
             if (!CanAct || !reached || Stage != expected || Stage == BlocksStage.Sort || Stage == BlocksStage.Complete)

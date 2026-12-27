@@ -83,8 +83,8 @@ namespace SpaceDragon.FrontDoor
             }
             if (rehearsal == 1)
             {
-                // The real First Contact checks drive the walk, pod, scan and
-                // desk. A plain save edit cannot satisfy this round.
+                // Rehearse The Hum with its normal prompts and idle help through
+                // the flight and bedtime. A map reveal alone cannot return home.
                 if (!home) return;
                 if (!tomorrow || !title.DayCard) { Fail("first return"); return; }
             }
@@ -102,6 +102,7 @@ namespace SpaceDragon.FrontDoor
                     if (!contact) return;
                     if (title.DayCard || route != FrontDoorRoute.Blocks || !StoryBridge.AtMap ||
                         StoryBridge.Installed) { Fail("wrong scene checkpoint"); return; }
+                    if (!StoryBridge.PlayableMap) return;
                     if (rehearsal == 3) { Tap(DoorAction.Pause); return; }
                     // Second process exits mid-scene. The next cold start must
                     // restore the same map without a second sunrise or note.

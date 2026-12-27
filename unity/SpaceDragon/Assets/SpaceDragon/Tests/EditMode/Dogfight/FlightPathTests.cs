@@ -34,6 +34,11 @@ namespace SpaceDragon.Dogfight.Tests
                 progress.Restarted(waves, 8100);
                 Assert.That(events, Is.EqualTo(new[] { "first-shot", "loss", "first-hit", "first-roll",
                     "wave-two", "final-wave", "victory", "restart" }));
+                Assert.That(progress.CanFinish(8220), Is.False, "The complete loop alone cannot certify the audio.");
+                progress.Once("recorded-loops");
+                progress.Once("recorded-roll");
+                Assert.That(progress.CanFinish(8220), Is.False, "Missing the air brake.");
+                progress.Once("recorded-brake");
                 Assert.That(progress.CanFinish(8101), Is.False);
                 Assert.That(progress.CanFinish(8220), Is.True);
                 Assert.That(progress.CanFinish(60 * 170), Is.True);

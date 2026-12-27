@@ -126,16 +126,32 @@ namespace SpaceDragon.FirstContact
         // continues to use the original store and the scene's own controls.
         private IContactPreferenceStore storyStore;
         private Func<Rect, Rect> storyLayout;
-        private bool storySound;
+        private bool storySound, humOpening;
+#if UNITY_EDITOR || UNITY_STANDALONE_WIN || UNITY_WEBGL
+        private StoryStage night;
+        public int StoryBeat => night != null ? night.CurrentBeat : -1;
+        public float StoryBeatSeconds => night != null ? night.BeatSeconds : 0;
+#else
+        public int StoryBeat => -1;
+        public float StoryBeatSeconds => 0;
+#endif
+        public bool StoryWritePending { get; private set; }
+        public bool StorySaveBlocked => storyStore != null && storage?.Blocked == true;
         public FirstContactProgress StoryCheckpoint { get; private set; }
-        public bool StoryReady => initialized && storyStore != null;
+        public bool StoryReady => storyStore != null && !StorySaveBlocked && (initialized || (humOpening && StoryCheckpoint != null));
+        // On a cold Day 2 resume, the durable map flag can precede the
+        // installed house and the release of the input that opened the scene.
+        public bool StoryMapReady => StoryReady && initialized && !humOpening && MissionAvailable &&
+            home.isActiveAndEnabled && progress.Stage == BlocksStage.Map && progress.Phase == ContactPhase.Play &&
+            !progress.Paused && !suppressInputUntilNeutral;
         public bool StoryRehearsing { get; private set; }
 
-        public void UseStorySlot(IContactPreferenceStore store, bool audio, bool lessMotion, bool rehearse, Func<Rect, Rect> layout)
+        public void UseStorySlot(IContactPreferenceStore store, bool audio, bool lessMotion, bool opening, bool rehearse, Func<Rect, Rect> layout)
         {
             if (initialized) throw new InvalidOperationException("Set the story slot before Start.");
             storyStore = store ?? throw new ArgumentNullException(nameof(store));
             storyLayout = layout;
+            humOpening = opening;
             SetStoryOptions(audio, lessMotion);
 #if UNITY_STANDALONE_WIN && !UNITY_EDITOR
             StoryRehearsing = rehearse && Array.IndexOf(Environment.GetCommandLineArgs(), "-frontDoorRehearsal") >= 0;
@@ -148,14 +164,37 @@ namespace SpaceDragon.FirstContact
             sound?.SetEnabled(audio);
             reducedMotion = lessMotion;
             if (movement != null) movement.ReducedMotion = lessMotion;
+#if UNITY_EDITOR || UNITY_STANDALONE_WIN || UNITY_WEBGL
+            if (night != null) night.SetMotion(lessMotion);
+#endif
         }
 
-        public bool FlushStory() => !StoryReady || SaveCheckpoint();
+        public bool FlushStory() => !StorySaveBlocked && (!StoryReady || (humOpening ? SaveNight() : SaveCheckpoint()));
+
+        // Publish only a checkpoint that survived write, flush and read-back.
+        // A later beat includes any earlier unsaved events. Retry from the
+        // live state so a failed write never jumps the campaign ahead.
+        private bool SaveNight()
+        {
+            if (!StoryWritePending) return true;
+            var checkpoint = progress.CreateCheckpoint();
+            if (!storage.Save(checkpoint)) return false;
+            StoryCheckpoint = FirstContactProgress.Restore(checkpoint);
+            StoryWritePending = false;
+            return true;
+        }
+
+        private void RecordNight(bool changed)
+        {
+            if (!changed) return;
+            StoryWritePending = true;
+            SaveNight();
+        }
         public bool StoryViewOpen => walk != null || tour.Active;
 
         public void ResumeStory()
         {
-            if (!StoryReady) return;
+            if (!StoryReady || humOpening) return;
             // Focus loss can also open this scene's own pause panel. Returning
             // to a house walk or a camera tour should keep that view intact.
             if (walk == null && !tour.Active) SetPaused(false);
@@ -182,8 +221,7 @@ namespace SpaceDragon.FirstContact
             gameplayFov = gameplayCamera.fieldOfView;
             IContactPreferenceStore preferences = storyStore ?? new ContactPlayerPrefsStore();
 #if UNITY_STANDALONE_WIN && !UNITY_EDITOR
-            if (StoryRehearsing) journey = ReviewContact().GetEnumerator();
-            else if (storyStore == null && !nativeBenchmarkRun && Array.IndexOf(Environment.GetCommandLineArgs(), "-phase0Journey") >= 0)
+            if (storyStore == null && !nativeBenchmarkRun && Array.IndexOf(Environment.GetCommandLineArgs(), "-phase0Journey") >= 0)
             {
                 Application.runInBackground = true;
                 preferences = new JourneyStore();
@@ -192,6 +230,7 @@ namespace SpaceDragon.FirstContact
 #endif
             storage = new FirstContactStorage(preferences);
             var checkpoint = nativeBenchmarkRun ? new FirstContactCheckpoint() : storage.Load();
+            if (StorySaveBlocked) return;
             progress = FirstContactProgress.Restore(checkpoint);
             if (storyStore != null) StoryCheckpoint = FirstContactProgress.Restore(checkpoint);
             if (!nativeBenchmarkRun || FirstContactNativeBenchmark.HomeReview)
@@ -216,6 +255,28 @@ namespace SpaceDragon.FirstContact
                 return;
             }
             if (storyStore == null && StoryNight.Wanted) { StoryNight.Begin(gameplayCamera, player.transform); return; }
+#endif
+#if UNITY_EDITOR || UNITY_STANDALONE_WIN || UNITY_WEBGL
+            if (humOpening)
+            {
+                // A quit after saving the night but before updating the campaign
+                // needs only the normal bridge retry, never a second playthrough.
+                if (progress.OpeningComplete) return;
+                var opening = new StoryOpening
+                {
+                    StartBeat = progress.ResumeHum(), Rehearse = StoryRehearsing, LessMotion = reducedMotion,
+#if UNITY_STANDALONE_WIN && !UNITY_EDITOR
+                    Capture = OfflineFilm.Requested("first-contact"),
+#endif
+                    EnterBeat = b => RecordNight(progress.StartHumBeat(b)),
+                    Pod = () => RecordNight(progress.OpenHumPod()),
+                    Scan = () => RecordNight(progress.StoreHumScan()),
+                    Map = () => RecordNight(progress.RevealHumMap()),
+                    Finish = () => RecordNight(progress.FinishHum())
+                };
+                night = StoryNight.BeginHosted(gameplayCamera, player.transform, opening);
+                return;
+            }
 #endif
             movement = new FirstContactPlayer(player, gameplayCamera, podRoot, playerPose);
             if (storyStore != null) SetStoryOptions(storySound, reducedMotion);

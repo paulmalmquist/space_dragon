@@ -5,7 +5,7 @@ namespace SpaceDragon.FirstContact
 {
     internal static class StoryEngine
     {
-        public static void StepPhysicsOurselves() { }
+        public static System.Action StepPhysicsOurselves() => () => { };
         public static void Throw(Rigidbody body, Vector3 speed) { }
         public static void Reflect(Texture sky) { }
     }

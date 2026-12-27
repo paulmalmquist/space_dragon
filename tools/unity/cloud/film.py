@@ -8,15 +8,16 @@ from pathlib import Path, PurePosixPath
 import re
 import shutil
 import subprocess
+import tempfile
 import time
 from zipfile import ZipFile
 
-from uba import verify_windows
+from uba import SCENES, verify_windows
 
 
-def unpack(source, revision, output):
+def unpack(source, revision, output, scene="first-contact"):
     with ZipFile(source) as archive:
-        executable, stamp = verify_windows(archive, revision)
+        executable, stamp = verify_windows(archive, revision, scene)
         if sum(i.file_size for i in archive.infolist()) > 6 * 1024**3:
             raise ValueError("Windows export too large")
         output.mkdir(parents=True, exist_ok=False)
@@ -62,11 +63,19 @@ def record(executable, folder, scene, width, *, software=True):
            "-popupwindow", "-logFile", str(log), "-offlineFilm", scene, "-filmOutput", str(folder)]
     started = last = time.monotonic()
     count = -1
+    step = folder / "step.txt"
+    last_step = None
     with subprocess.Popen(cmd, cwd=executable.parent) as game:
         try:
             while game.poll() is None:
                 time.sleep(15)
                 now = time.monotonic()
+                if shutil.disk_usage(folder).free < 1024**3:
+                    raise OSError("Less than 1 GiB free for recording and encoding")
+                # Unity keeps simulating during road cuts and scene loads. On
+                # software rendering these can take more than five minutes.
+                if step.is_file() and (progress := step.stat().st_mtime_ns) != last_step:
+                    last, last_step = now, progress
                 captured = sum(1 for _ in (folder / "frames").glob("*.jpg"))
                 if captured != count:
                     if count // 1200 != captured // 1200 and os.environ.get("GITHUB_ACTIONS"):
@@ -84,10 +93,59 @@ def record(executable, folder, scene, width, *, software=True):
             raise ValueError(f"Incomplete player capture, exit {game.returncode}")
 
 
+# Seconds to keep on either side of actual gameplay events. Preserve the
+# uninterrupted scan and take a pass through every ring at original speed.
+CHAPTER_WINDOWS = {
+    "title": (0, 3), "opening-room": (0, 17), "tower-built": (1, 2), "pod-arrived": (3, 3),
+    "yard": (3, 2), "suit-paul": (7, 2), "suit-maria": (5, 3), "suit-luke": (6, 3),
+    "suit-luna": (7, 2), "pod-open": (3, 2), "suit-lyla": (5, 3),
+    "scan-tail": (3, 2), "scan-wing": (1, 2), "scan-legs": (1, 2),
+    "map-revealed": (2, 2), "map-complete": (1, 3), "takeoff": (4, 6),
+    **{f"ring-{i}": (2, 2) for i in range(1, 8)},
+    "landed": (4, 3), "town-selected": (3, 2), "goodnight": (5, 3),
+    "next-chapter": (9, 4), "day-2": (0, 3),
+}
+
+
+def chapter_cut(take):
+    """Map every marker to a frame in the final film. Never synthesize or stretch time."""
+    total = take["frames"]
+    marks = take["markers"]
+    if (take["source"] != "Unity StoryVoice" or take["rate"] != 48000 or take["channels"] != 2 or
+            [m["name"] for m in marks] != list(CHAPTER_WINDOWS) or marks[0]["frame"] != 0):
+        raise ValueError("Expected The Hum from title through Day 2 with the chapter mix")
+    spans = []
+    previous = 0
+    for marker in marks:
+        frame = marker["frame"]
+        if type(frame) is not int or not previous <= frame < total:
+            raise ValueError("Invalid chapter marker frame")
+        previous = frame
+        before, after = CHAPTER_WINDOWS[marker["name"]]
+        start, stop = max(0, frame - 60 * before), min(total, frame + 60 * after)
+        # The next window can extend back before the previous one started.
+        while spans and start <= spans[-1][1]:
+            a, b = spans.pop()
+            start, stop = min(start, a), max(stop, b)
+        spans.append((start, stop))
+
+    length = 0
+    for start, stop in spans:
+        for marker in marks:
+            if start <= marker["frame"] < stop:
+                marker["frame"] += length - start
+        length += stop - start
+    if not 7200 <= length <= 10800:
+        raise ValueError("Chapter cut outside two to three minutes")
+    take["frames"] = length
+    return spans
+
+
 def encode(folder, scene, stamp):
     take = json.loads((folder / "take.json").read_text(encoding="utf-8-sig"))
     n, channels, rate = take["frames"], take["channels"], take["rate"]
-    if (take["scene"] != scene or take["platform"] != "WindowsPlayer" or not 7200 <= n <= 10800
+    chapter = scene == "first-contact" and (take.get("markers") or [{}])[0].get("name") == "title"
+    if (take["scene"] != scene or take["platform"] != "WindowsPlayer" or not 7200 <= n <= (25200 if chapter else 10800)
             or channels not in (1, 2) or not 22050 <= rate <= 96000):
         raise ValueError("Wrong scene, platform, duration or audio format")
     frames = folder / "frames"
@@ -97,8 +155,11 @@ def encode(folder, scene, stamp):
     if audio.stat().st_size != n * rate // 60 * channels * 4:
         raise ValueError("Expected exactly one game mix per picture")
     movie = folder / "movie.mp4"
-    title = f"{stamp['codeWord']} · Unity Windows · {stamp['commit']} · {scene}"
-    mux(frames, audio, rate, channels, movie, title)
+    spans = chapter_cut(take) if chapter else []
+    n = take["frames"]
+    label = "The Hum to Day 2" if chapter else scene
+    title = f"{stamp['codeWord']} · Unity Windows · {stamp['commit']} · {label}"
+    mux(frames, audio, rate, channels, movie, title, spans)
     report = {k: take[k] for k in ("unityVersion", "scene", "platform", "width", "height", "frames", "markers")}
     report.update(result="PASS", engine="Unity Windows", fps=60,
                   madeAt=datetime.now(timezone.utc).isoformat(timespec="milliseconds").replace("+00:00", "Z"),
@@ -109,7 +170,22 @@ def encode(folder, scene, stamp):
     print(title, n, "frames", movie.stat().st_size, "bytes")
 
 
-def mux(frames, audio, rate, channels, movie, title):
+def mux(frames, audio, rate, channels, movie, title, spans=()):
+    if spans:
+        # Keep the raw sequence untouched. Hard links share its bytes on the
+        # same volume. Seek the exact 800 stereo float pairs per retained frame.
+        with tempfile.TemporaryDirectory(dir=frames.parent) as temp:
+            selected = Path(temp)
+            soundtrack = selected / "mix.f32le"
+            frame = 0
+            with audio.open("rb") as src, soundtrack.open("xb") as dest:
+                for a, b in spans:
+                    src.seek(a * 800 * 2 * 4)
+                    dest.write(src.read((b - a) * 800 * 2 * 4))
+                    for index in range(a, b):
+                        os.link(frames / f"{index:06d}.jpg", selected / f"{frame:06d}.jpg")
+                        frame += 1
+            return mux(selected, soundtrack, rate, channels, movie, title)
     # A frame sequence is the input clock. No wall-clock sampling, duplicated
     # pictures, interpolation, synthetic filler, time stretching or audio padding.
     subprocess.run([os.getenv("FFMPEG_PATH", "ffmpeg"), "-nostdin", "-v", "error", "-xerror", "-n",
@@ -126,7 +202,9 @@ def mux(frames, audio, rate, channels, movie, title):
                     "-movflags", "+faststart", str(movie)], check=True)
 
 
-def package(folder, revision):
+def package(folder, revision, scene):
+    if json.loads((folder / "report.json").read_bytes())["scene"] != scene:
+        raise ValueError("Unexpected recording target")
     subprocess.run(["node", "tools/clip/clip.mjs", "verify-offline", str(folder), revision], check=True)
     # Small transfers work with the GitHub connector. Each part is an exact
     # byte range of the same verified MP4, reassembled before publishing.
@@ -158,7 +236,7 @@ if __name__ == "__main__":
     parser.add_argument("operation", choices=["record", "encode", "package", "player"])
     parser.add_argument("revision")
     parser.add_argument("--width", type=int, default=960)
-    parser.add_argument("--scene", choices=["first-contact", "town-drive", "dogfight"], default="first-contact")
+    parser.add_argument("--scene", choices=SCENES, default="first-contact")
     parser.add_argument("--player", type=Path)
     args = parser.parse_args()
     scene = args.scene
@@ -167,14 +245,14 @@ if __name__ == "__main__":
         if not args.player:
             parser.error("Specify the path to the extracted player using --player")
         film_player(args.player.resolve(), folder / (scene + "-" + args.revision[:12]), args.revision, scene, args.width)
-    elif scene != "first-contact" or args.player:
-        parser.error("The configured Unity cloud archive contains only First Contact")
+    elif args.player:
+        parser.error("Only player mode accepts --player")
     elif args.operation == "record":
-        exe, stamp = unpack(Path("native.zip"), args.revision, folder / "player")
+        exe, stamp = unpack(Path("native.zip"), args.revision, folder / "player", scene)
         record(exe, folder, scene, args.width)
     elif args.operation == "encode":
         with ZipFile("native.zip") as archive:
-            _, stamp = verify_windows(archive, args.revision)
+            _, stamp = verify_windows(archive, args.revision, scene)
         encode(folder, scene, stamp)
     else:
-        package(folder, args.revision)
+        package(folder, args.revision, scene)

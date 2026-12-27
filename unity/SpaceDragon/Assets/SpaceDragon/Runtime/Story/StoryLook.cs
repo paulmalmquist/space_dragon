@@ -38,7 +38,8 @@ namespace SpaceDragon.FirstContact
                 oldShadows = pipeline.shadowDistance; oldScale = pipeline.renderScale; oldLights = pipeline.maxAdditionalLightsCount; oldShadowMap = pipeline.mainLightShadowmapResolution;
                 pipeline.maxAdditionalLightsCount = 8; pipeline.mainLightShadowmapResolution = 2048;
             }
-            foreach (var lamp in Object.FindObjectsByType<Light>(FindObjectsInactive.Include, FindObjectsSortMode.None))
+            foreach (var root in lens.gameObject.scene.GetRootGameObjects())
+            foreach (var lamp in root.transform.GetComponentsInChildren<Light>(true))
                 if (lamp.type == LightType.Directional) key = lamp; else house.Add(lamp);
             var holder = new GameObject("Story.grade").AddComponent<Volume>();
             holder.transform.SetParent(stage, false);
@@ -118,6 +119,8 @@ namespace SpaceDragon.FirstContact
         public void Restore()
         {
             if (pipeline != null) { pipeline.shadowDistance = oldShadows; pipeline.renderScale = oldScale; pipeline.maxAdditionalLightsCount = oldLights; pipeline.mainLightShadowmapResolution = oldShadowMap; }
+            Object.Destroy(grade); Object.Destroy(warmth); Object.Destroy(focus); Object.Destroy(edge);
+            Object.Destroy(bloom); Object.Destroy(split); Object.Destroy(grain);
             Object.Destroy(profile);
         }
     }

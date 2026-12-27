@@ -40,7 +40,7 @@ powershell.exe -NoProfile -ExecutionPolicy Bypass -File tools/phase0/run-windows
 powershell.exe -NoProfile -ExecutionPolicy Bypass -File tools/phase0/run-windows.ps1 -Scenes Dogfight
 ```
 
-The first command alone generates all scenes, builds the combined Windows game and rehearses the title flow. The [Windows notes](windows.md) explain the three launches and evidence.
+The first command alone generates all scenes, builds the combined Windows game and rehearses the title flow. The [Windows notes](windows.md) explain the three launches, live chapter timing and evidence.
 
 Check the exit code and scene logs after each group. Continue independent checks when one fails. Selecting either launch scene includes OrbitLab and LaunchLab in the same player. Dogfight builds both native and Web players. An unselected scene keeps its previous evidence only after a successful preflight with the same Git revision and Editor version. A selected scene gets a fresh result. Archive any existing take before recording its replacement. Keep the tested checkout at that revision until player runs finish.
 

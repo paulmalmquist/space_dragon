@@ -29,7 +29,11 @@ namespace SpaceDragon.FirstContact
             maria.Gaits("f.idle", "f.stroll", "f.walk", "f.run");
             luna.Gaits("f.idle2", "f.funnywalk", "f.funnywalk", "f.funnyrun");
             lyla.Gaits("f.idle", "f.stroll", "f.funnywalk", "f.funnyrun");
-            foreach (var one in all) one.Stand(0);
+            foreach (var one in all)
+            {
+                paint.Keep(one.skin.sharedMesh);
+                one.Stand(0);
+            }
         }
 
         public void Tick(float seconds) { foreach (var one in all) if (one.root.gameObject.activeSelf) one.Tick(seconds); }

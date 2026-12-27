@@ -22,7 +22,7 @@ import { createHash } from 'node:crypto';
 import { copyFileSync, existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { basename, dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { webCapture } from './web-capture.mjs';
+import { humViews, webCapture } from './web-capture.mjs';
 import { offlineCapture, sceneNames, verifyMovieHash } from './offline-capture.mjs';
 
 const repo = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
@@ -304,9 +304,12 @@ export function clipIndex(entries, slug) {
   const ordered = [...entries].sort((a, b) => (b.madeAt || '').localeCompare(a.madeAt || ''));
   const kinds = new Map(ordered.map(entry => [entry, captureKind(entry)]));
   const latest = new Map();
+  const chapter = e => e.scene === 'first-contact' && e.markers?.[0]?.name === 'title';
+  let opening = 'First Contact';
   for (const e of ordered) {
     const scene = e.engine === 'Unity WebGL' ? 'First Contact' : e.after ? 'Dogfight' : sceneNames.get(e.scene);
     if (!scene || latest.has(scene) || !e.video) continue;
+    if (chapter(e)) opening = 'The Hum';
     const build = e.after || e;
     const engine = e.engine === 'Unity WebGL' ? 'WebGL' : 'Windows';
     const file = engine === 'WebGL' && e.preview ? e.preview : e.video;
@@ -317,24 +320,43 @@ export function clipIndex(entries, slug) {
   const rows = ordered.map(e => {
     const kind = kinds.get(e);
     if (kind === 'offline') {
+      const source = `https://github.com/${slug}/blob/${e.commit}/unity/SpaceDragon`;
+      const assets = source + '/Assets/SpaceDragon';
+      const map = 'Map data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright)';
+      const dragon = '[Free Dragon Character 3D by Oscar Creativo](https://sketchfab.com/3d-models/free-dragon-character-3d-by-oscar-creativo-443971c0f42a49e5bedc0bfe2b544407) · modified for Space Dragon · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)';
       const commit = `[${e.commit.slice(0, 12)}](https://github.com/${slug}/commit/${e.commit})`;
       return [
-        `## ${sceneNames.get(e.scene)} · ${e.codeWord} · Unity Windows · ${e.madeAt.slice(0, 10)}`, '',
+        `## ${chapter(e) ? 'The Hum to Day 2' : sceneNames.get(e.scene)} · ${e.codeWord} · Unity Windows · ${e.madeAt.slice(0, 10)}`, '',
         `**[Watch at 60 fps with recorded game sound](${rawUrl(slug, e.folder, e.video)})**`, '',
         `${Math.floor(e.frames / 3600)}m ${Math.floor(e.frames / 60) % 60}s · ${e.width} × ${e.height} · ${e.frames.toLocaleString('en-US')} frames · Unity ${e.unityVersion} · ${commit}`, '',
+        ...(chapter(e) ? [
+          'Selected moments from the title, all five suits, the map, seven rings, bedtime and the next morning.', '',
+          dragon, '',
+          `${map} · [Chapter credits and licenses](${source}/StoryData/NOTICE.md)`, '',
+        ] : []),
+        ...(e.scene === 'town-drive' ? [
+          'The cabin view shows the NEBULA steering spring. Three stretches of open road are omitted.', '',
+          `${map} · [Microsoft Rocketbox](${assets}/TownDrive/Imported/Sources~/pedestrians/LICENSE-Microsoft-Rocketbox.txt) · [Poly Haven](${assets}/TownDrive/Art/v002/LICENSE.txt)`, '',
+        ] : []),
+        ...(e.scene === 'dogfight' ? [
+          dragon, '',
+          `[Earth imagery](${assets}/Dogfight/Imported/PlanetSatellite-v001/planet-satellite-v001-NOTICE.txt) · NASA Earth Observatory, NASA Goddard Space Flight Center, Reto Stockli and GEBCO`, '',
+          `[Edited flight recordings and licenses](${assets}/Dogfight/Imported/AudioOpen/AUDIO_CREDITS.md) · Work With Sounds / Torsten Nilsson, Flixberry Entertainment, Tsorthan Grove and 0new4y`, '',
+        ] : []),
         ...(e.sheet ? [`![${e.codeWord} · Unity Windows · ${e.commit.slice(0, 12)} · gameplay](${e.folder}/${e.sheet})`, ''] : []),
       ].join('\n');
     }
     if (kind === 'web') {
       const label = `${e.codeWord} · Unity WebGL`;
-      const views = ['Home', 'Arrival camera', 'Close camera', 'Pod scan', 'Map linked'];
+      const hum = e.route === 'The Hum';
+      const views = hum ? Object.values(humViews) : ['Home', 'Arrival camera', 'Close camera', 'Pod scan', 'Map linked'];
       const video = e.video ? `[Pod to map · silent video](${rawUrl(slug, e.folder, e.video)}) · ` : '';
       return [
-        `## First Contact · ${label} · ${e.madeAt.slice(0, 10)}`, '',
+        `## First Contact · ${hum ? 'The Hum · ' : ''}${label} · ${e.madeAt.slice(0, 10)}`, '',
         ...(!e.video ? ['**Screenshots only**', ''] : []),
         ...(e.preview ? [`**[Watch the short clip](${rawUrl(slug, e.folder, e.preview)})** · Same frames at 12 fps. The original below shows the speed of software rendering.`, ''] : []),
         `${video}Unity ${e.unityVersion} · [${e.commit.slice(0, 12)}](https://github.com/${slug}/commit/${e.commit})`, '',
-        `![${label} · Map linked](${e.folder}/${e.screenshots.at(-1)})`, '',
+        `![${label} · ${views.at(-1)}](${e.folder}/${e.screenshots.at(-1)})`, '',
         e.screenshots.map((file, i) => `[${views[i]}](${e.folder}/${file})`).join(' · '), '',
         ...(e.comparisons?.length ? [
           '### Furniture in the same build', '', '| Original | Candidate |', '| --- | --- |',
@@ -353,7 +375,7 @@ export function clipIndex(entries, slug) {
   return ['# Space Dragon gameplay clips and screenshots', '',
     'Unity recordings only. Three.js Dogfight and the Babylon.js labs are separate browser references.', '',
     '| Scene | Latest Unity video here |', '| --- | --- |',
-    ...scenes.map(scene => `| ${scene} | ${latest.get(scene) || 'No Unity video here'} |`), '',
+    ...scenes.map(scene => `| ${scene === 'First Contact' ? opening : scene} | ${latest.get(scene) || 'No Unity video here'} |`), '',
     'These are scripted captures. Match the scene, engine and revision before comparing builds. Playback speed does not measure frame time.', '',
     'All captures below are ordered by recording time (UTC). A newer screenshot does not replace an older video.', '',
     ...(rows.length ? rows : ['No clips yet.', ''])].join('\n');

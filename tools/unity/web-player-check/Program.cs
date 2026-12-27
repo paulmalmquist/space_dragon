@@ -69,9 +69,9 @@ CSharpCompilation Compile(string name, bool native = false)
     if (name is "SpaceDragon.LaunchLab" or "SpaceDragon.TownDrive.Runtime")
         shapes.Add("journey-compile/Stubs/JourneyStubs.cs");
     if (native && name == "SpaceDragon.Dogfight") shapes.Add("dogfight-compile/Stubs/FlightInputStubs.cs");
-    if (native && name == story) shapes.Add("story-compile/StoryEngine.cs");
+    if (name == story) shapes.Add("story-compile/StoryEngine.cs");
     IEnumerable<string> sources = files[name];
-    if (native && name == story) sources = sources.Where(p => Path.GetFileName(p) != "StoryEngine.cs");
+    if (name == story) sources = sources.Where(p => Path.GetFileName(p) != "StoryEngine.cs");
     if (name == tests)
     {
         // Test code must bind across the real friend boundary, never in the player.
@@ -94,8 +94,9 @@ CSharpCompilation Compile(string name, bool native = false)
 }
 
 var players = definitions.Values.Where(a => a.Enabled("WebGL", web)).ToList();
-if (!players.Contains(definitions[contact]) || players.Contains(definitions[story]))
-    Error("WebGL requires First Contact without the native story assembly.");
+if (!players.Contains(definitions[contact]) || !players.Contains(definitions[story]) ||
+    !players.Contains(definitions["SpaceDragon.FrontDoor"]))
+    Error("WebGL requires the title, First Contact and The Hum.");
 if (!definitions[story].Enabled("WindowsStandalone64", windows) ||
     !definitions[story].Enabled("Editor", new[] { "UNITY_EDITOR", "UNITY_WEBGL" }))
     Error("The chapter must remain available to Windows players and the Editor.");
@@ -107,11 +108,12 @@ if (players.Contains(definitions["SpaceDragon.OfflineFilm"]) ||
     Error("Offline capture must be available on Windows and excluded from WebGL.");
 foreach (var asm in players) Compile(asm.name);
 Compile(tests);
+Compile("SpaceDragon.FrontDoor", native: true);
 Compile(contact, native: true);
 Compile("SpaceDragon.TownDrive.Runtime", native: true);
 Compile("SpaceDragon.Dogfight", native: true);
 Console.WriteLine($"WebGL: {players.Count} player assemblies, {players.Sum(a => files[a.name].Count)} sources. " +
-    $"Also checked Windows First Contact, Story, Town Drive, Dogfight, offline capture and the Dogfight test boundary. {failures} errors.");
+    $"Also checked Windows Front Door, First Contact, Story, Town Drive, Dogfight, offline capture and the Dogfight test boundary. {failures} errors.");
 return failures == 0 ? 0 : 1;
 
 sealed class Assembly

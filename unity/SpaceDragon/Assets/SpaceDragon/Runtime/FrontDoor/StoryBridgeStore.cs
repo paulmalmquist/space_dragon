@@ -32,7 +32,20 @@ namespace SpaceDragon.FrontDoor
             }
         }
 
-        public bool HasKey(string key) => File.Exists(Location(key));
+        public bool HasKey(string key)
+        {
+            string path = Location(key);
+            // File.Exists also returns false for inaccessible files. Only an
+            // absent checkpoint should look like the start of a new chapter.
+            try
+            {
+                if ((File.GetAttributes(path) & FileAttributes.Directory) != 0)
+                    throw new InvalidDataException("Scene checkpoint is a directory.");
+                return true;
+            }
+            catch (FileNotFoundException) { return false; }
+            catch (DirectoryNotFoundException) { return false; }
+        }
 
         public string Read(string key)
         {
@@ -41,6 +54,11 @@ namespace SpaceDragon.FrontDoor
             if (new FileInfo(path).Length > 65536) throw new InvalidDataException("Oversized scene checkpoint.");
             return File.ReadAllText(path);
         }
+
+#if UNITY_WEBGL && !UNITY_EDITOR
+        [System.Runtime.InteropServices.DllImport("__Internal")]
+        private static extern int SDReplaceCheckpoint(string source, string destination);
+#endif
 
         public void Write(string key, string value)
         {
@@ -55,8 +73,14 @@ namespace SpaceDragon.FrontDoor
                     output.Write(bytes, 0, bytes.Length);
                     output.Flush(true);
                 }
+#if UNITY_WEBGL && !UNITY_EDITOR
+                // Emscripten supports an atomic rename over an existing file.
+                // File.Replace needs native platform APIs outside the web player.
+                if (SDReplaceCheckpoint(scratch, path) == 0) throw new IOException("Could not commit scene checkpoint.");
+#else
                 if (File.Exists(path)) File.Replace(scratch, path, null);
                 else File.Move(scratch, path);
+#endif
             }
             finally
             {

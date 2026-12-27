@@ -38,6 +38,11 @@ def main():
             print("PASS", ", ".join(expected) or "clean player")
 
         check()
+        mirror = copy / runtime.parent / "TownDrive/Runtime/TownDriveRearView.cs"
+        original = mirror.read_text()
+        mirror.write_text(original.replace("#if UNITY_STANDALONE_WIN && !UNITY_EDITOR", "#if true"))
+        check("TownDriveRearView.cs", "CS0103", "OfflineFilm")
+        mirror.write_text(original)
         camera = copy / runtime / "Dogfight/ChaseCameraState.cs"
         original = camera.read_text()
         camera.write_text(original.replace('InternalsVisibleTo("SpaceDragon.Dogfight.Tests")',
@@ -46,6 +51,10 @@ def main():
         camera.write_text(original)
         story = copy / runtime / "Story/SpaceDragon.Story.asmdef"
         original = story.read_text()
+        asm = json.loads(original)
+        asm["defineConstraints"] = ["UNITY_EDITOR || UNITY_STANDALONE_WIN"]
+        story.write_text(json.dumps(asm))
+        check("WebGL requires the title, First Contact and The Hum")
         asm = json.loads(original)
         asm["references"] = ["Unity.InputSystem"]
         story.write_text(json.dumps(asm))

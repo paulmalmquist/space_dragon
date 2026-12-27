@@ -132,6 +132,15 @@ namespace SpaceDragon.FirstContact
             shade = 1;
             Cut(Slide(new View(new Vector3(8.9f, 1.15f, 2.9f), new Vector3(-1.2f, 2.35f, -.4f), 47), new View(new Vector3(8.3f, 1.5f, 1.9f), new Vector3(-1.2f, 2.2f, -.3f), 45), 40), .35f);
             screenPower = 1;
+            if (opening != null)
+            {
+                // Play was pressed on the shared title. Keep the establishing
+                // shot and narration without asking for the same press twice.
+                now = shot(); // The first drift starts before Frame has run.
+                voice.Hold("amb_night", .5f, 2);
+                Fade(0, 1.6f);
+                yield break;
+            }
             voice.Hold("amb_night", .5f, 2); voice.Hold("m_title", .7f, 2);
             Fade(0, 1.6f);
             yield return Wait(.8f);
@@ -389,7 +398,7 @@ namespace SpaceDragon.FirstContact
         /// <summary>The tower comes down the way a real one would.</summary>
         private void Topple()
         {
-            StoryEngine.StepPhysicsOurselves();
+            BeginFall();
             for (int i = 0; i < built; i++)
             {
                 var hit = cubes[i].gameObject.AddComponent<BoxCollider>(); hit.size = Vector3.one * Cube;
@@ -409,6 +418,7 @@ namespace SpaceDragon.FirstContact
                 }
                 foreach (var body in loose) if (body != null) Destroy(body);
                 loose.Clear();
+                EndFall();
             }
         }
     }

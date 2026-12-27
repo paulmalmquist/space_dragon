@@ -121,7 +121,8 @@ export function route(path) {
       return assign('Shared movement & avatar',...movement);
     }
     if (/^Campaign\//.test(p)) return assign('Campaign memory',home,town,relay);
-    if (p==='Editor/SpaceDragonCloud.cs') return assign('Cloud export',home);
+    if (p==='Editor/SpaceDragonWebStory.cs') return assign('WebGL chapter files',home);
+    if (p==='Editor/SpaceDragonCloud.cs') return assign('Cloud export',home,town,fight);
     if (p.startsWith('Runtime/OfflineFilm/')) return assign('Windows gameplay recording',home,town,fight);
     if (p.startsWith('Runtime/NightShift/') || p==='Editor/NightShiftImport.cs' || /NightShiftSlots/.test(p))
       return assign('Night-shift switches',home,town,fight);

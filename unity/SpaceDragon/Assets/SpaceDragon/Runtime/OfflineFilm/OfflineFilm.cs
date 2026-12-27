@@ -30,7 +30,7 @@ namespace SpaceDragon
         string folder;
         Texture2D screen;
         Stream audio;
-        bool rolling, complete, finished, rendering;
+        bool rolling, complete, finished, rendering, heardListener;
         int previous = -1;
         float[] pcm;
         byte[] bytes;
@@ -134,8 +134,30 @@ namespace SpaceDragon
                     yield break;
                 }
                 previous = Time.frameCount;
-                if (rendering) ReadListener(); // Advance the mix even on omitted stretches of road.
-                if (!rolling) continue;
+                if (rendering)
+                {
+                    ReadListener(); // Advance the mix even on omitted stretches of road.
+                    // Both routes have sound within the first ten seconds. A
+                    // headless listener can start successfully and deliver zeroes.
+                    if (!heardListener)
+                    {
+                        foreach (var sample in pcm)
+                            if (Mathf.Abs(sample) > .00001f) { heardListener = true; break; }
+                        if (!heardListener && Frame >= Rate * 10)
+                        {
+                            Fail("No game audio in the first ten seconds");
+                            yield break;
+                        }
+                    }
+                }
+                if (!rolling)
+                {
+                    // A cut can last more than five wall-clock minutes under WARP.
+                    // Distinguish the live simulation from a stalled player.
+                    if (previous % 120 == 0)
+                        File.WriteAllText(Path.Combine(folder, "step.txt"), previous.ToString());
+                    continue;
+                }
                 if (run.source == "Unity StoryVoice")
                 {
                     Array.Clear(pcm, 0, pcm.Length);
@@ -147,7 +169,10 @@ namespace SpaceDragon
                 string path = Path.Combine(folder, "frames", Frame.ToString("D6") + ".jpg");
                 File.WriteAllBytes(path, screen.EncodeToJPG(95));
                 ++Frame;
-                if (Frame >= Rate * 180 && !complete) Fail("Scene exceeded three minutes");
+                // Capture all of The Hum for frame-accurate cuts at real chapter
+                // events. Only the raw take can exceed three minutes.
+                int limit = scene == "first-contact" ? 420 : 180;
+                if (Frame >= Rate * limit && !complete) Fail("Scene exceeded capture limit");
                 if (!complete) continue;
                 if (Frame < Rate * 120) { Fail("Scene shorter than two minutes"); yield break; }
                 run.frames = Frame;

@@ -217,6 +217,7 @@ namespace SpaceDragon.FirstContact
             Watch(luna, () => new Vector3(5, 30, 20)); AllWatch(() => flockAt + new Vector3(0, 9, 7));
             float start = flockAt.y, high = start;
             yield return Holding(() => flockAt + Vector3.up * .95f, 2.0f, t => { high = Mathf.Lerp(start, 2.5f, t * t * (3 - 2 * t)); flockAt = new Vector3(LiftSpot.x, high, LiftSpot.z); thrust = 1 + .8f * t; voice.Hold("thrust", .30f + .35f * t, .2f, 1 + .25f * t); Flock(); }, null, .5f, 5);
+            Recorded("takeoff", flying && high >= 2.49f);
             yield return Aloft();
         }
 
@@ -296,6 +297,7 @@ namespace SpaceDragon.FirstContact
                     if (!one.done && s >= one.s)
                     {
                         one.done = true; bool through = (flockAt - one.at).magnitude < 4.2f;
+                        Recorded("ring-" + (one.note + 1), through);
                         voice.Play("note" + one.note, through ? .85f : .35f); if (through) { voice.Play("ding", .35f, .8f + .06f * one.note); fx.Burst(flockAt + smooth * 3, 90, Color.Lerp(Ice, Gold, one.note / 6f) * .8f, 7, .075f, 1.2f, .6f, 1.5f); }
                     }
                 // Low over the lake, ten boots leave ten lines in the water.
@@ -317,6 +319,7 @@ namespace SpaceDragon.FirstContact
             voice.Hold("thrust", 0, .2f);
             for (int i = 0; i < 5; i++) { voice.Play("grass" + i % 4, .4f, fx.Chance(.9f, 1.1f)); free.Remove(line[i]); var p = line[i].root.position; line[i].root.rotation = Quaternion.Euler(0, line[i].root.eulerAngles.y, 0); }
             thrust = 0; light.Remove(Boots); flying = false; look.Out("flock");
+            Recorded("landed", gates.Count == 7 && gates.TrueForAll(gate => gate.done));
             foreach (var one in cast.all) { one.Feel("smile", 1); one.Stand(.4f); }
             AllWatch(maria); Watch(maria, paul); Watch(paul, luna);
             yield return Wait(1.3f);

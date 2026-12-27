@@ -46,6 +46,8 @@ jobs:
         run: dotnet test tools/unity/campaign/tests/CampaignTests.csproj --configuration Release --nologo
       - name: Rehearse three fictional campaigns through Day 47
         run: dotnet run --project tools/unity/campaign/families/ThreeFamilies.csproj --configuration Release
+      - name: Check the steering used in the Town Drive recording at every frame rate
+        run: dotnet test tools/unity/town-drive-statetest/TownDriveStateTests.csproj --configuration Release --nologo --logger "console;verbosity=normal"
       - name: Walk from home and recover the garden piece in the Unity C# simulation
         run: dotnet test tools/unity/town-journey-tests/TownJourneyTests.csproj --configuration Release --nologo
       - name: Check the launch and orbit handoff state outside Unity
@@ -84,6 +86,8 @@ jobs:
         run: dotnet build tools/unity/story-compile/StoryCompile.csproj --nologo
       - name: Watch the family walk, turn and gesture through chapter one outside Unity
         run: tools/unity/walk-meter/run.sh
+      - name: Follow The Hum through bedtime with the recording pilot and idle help
+        run: dotnet test tools/unity/chapter-tests/ChapterTests.csproj -c Release --nologo --logger "console;verbosity=normal"
       - name: Compile Town Drive and the launch against reference assemblies
         run: dotnet build tools/unity/journey-compile/JourneyCompile.csproj --nologo
       - name: Compile the street props' Editor import against reference assemblies
