@@ -61,7 +61,7 @@ Player target under `unity/SpaceDragon/Builds/` · `Playground/Windows/LukePlayg
 
 ### 4 · Luke’s Arena
 
-[Ability course · ring · stealth yard](unity/SpaceDragon/Assets/SpaceDragon/Playground/Editor/LukeArenaScene.cs) · [Route receipt](docs/reports/2026-12-21-phase-0/LukeArena.md) · 90 assigned files
+[Ability course · ring · stealth yard](unity/SpaceDragon/Assets/SpaceDragon/Playground/Editor/LukeArenaScene.cs) · [Route receipt](docs/reports/2026-12-21-phase-0/LukeArena.md) · 91 assigned files
 
 Player target under `unity/SpaceDragon/Builds/` · `Arena/Windows/LukeArena.exe`
 
@@ -150,7 +150,7 @@ For each affected group, check rights and source, scale, pivots, collisions, mat
 - [ ] **Shared movement & avatar** · 35 · LukePlayground, LukeArena, RelayRun
 - [ ] **Shared renderer & instrumentation** · 6 · FirstContact, TownDrive, LukePlayground, LukeArena, RelayRun, Dogfight, LaunchLab, OrbitLab
 - [ ] **Signal & suit sound bank** · 24 · FirstContact
-- [ ] **Stealth & assistance** · 7 · LukeArena
+- [ ] **Stealth & assistance** · 8 · LukeArena
 - [ ] **Story title, saves & scene changes** · 17 · FirstContact, TownDrive, LukePlayground, LukeArena, RelayRun, Dogfight, LaunchLab, OrbitLab
 - [ ] **Suit sound bank** · 6 · FirstContact, LukeArena
 - [ ] **Surfaces & lighting** · 1317 · TownDrive
