@@ -19,7 +19,7 @@ namespace SpaceDragon.Review
         {
             public string guid, backend, quality, resolution, gpu;
             public bool recording, fixedStep, complete;
-            public int rate, channels, pictures;
+            public int rate, channels, pictures, pictureFps = 30;
             public double loadMs, duration, cpuSeconds, memoryMiB;
             public List<string> events = new List<string>();
         }
@@ -50,7 +50,9 @@ namespace SpaceDragon.Review
             p.run.recording = Array.IndexOf(args, "-phase0Film") >= 0;
             // LaunchLab's native VideoPlayer runs on actual media time.
             p.run.fixedStep = p.run.recording && Array.IndexOf(args, "launch") < 0;
-            if (p.run.fixedStep) Time.captureFramerate = 30;
+            int route = Array.IndexOf(args, "-phase0Route");
+            if (route >= 0 && route + 1 < args.Length && args[route + 1] == "boarding") p.run.pictureFps = 60;
+            if (p.run.fixedStep) Time.captureFramerate = p.run.pictureFps;
             Application.runInBackground = true;
             Application.logMessageReceived += p.Observe;
             if (p.run.recording) p.StartCoroutine(p.Film());
@@ -73,7 +75,7 @@ namespace SpaceDragon.Review
             }
             if (s.StartsWith("[P0] SEGMENT ")) segment = s.Substring(13).Trim();
             if (s == "[P0] DONE") finished = Now;
-            double t = run.fixedStep ? run.pictures / 30.0 : Now;
+            double t = run.fixedStep ? run.pictures / (double)run.pictureFps : Now;
             run.events.Add(t.ToString("F5", CultureInfo.InvariantCulture) + " " + s);
         }
 
@@ -97,7 +99,7 @@ namespace SpaceDragon.Review
             enabled = false;
             StopAllCoroutines();
             Release();
-            run.duration = run.fixedStep ? run.pictures / 30.0 : now;
+            run.duration = run.fixedStep ? run.pictures / (double)run.pictureFps : now;
             try
             {
                 using (var process = System.Diagnostics.Process.GetCurrentProcess())
@@ -141,7 +143,7 @@ namespace SpaceDragon.Review
                     throw new InvalidOperationException("Resolution changed during recording");
                 double at = Now;
                 if (ownsAudio) CaptureMix();
-                if (run.fixedStep || run.pictures <= at * 30)
+                if (run.fixedStep || run.pictures <= at * run.pictureFps)
                 {
                     screen.ReadPixels(new Rect(0, 0, screen.width, screen.height), 0, 0, false);
                     string name = run.pictures.ToString("D6") + ".jpg";
