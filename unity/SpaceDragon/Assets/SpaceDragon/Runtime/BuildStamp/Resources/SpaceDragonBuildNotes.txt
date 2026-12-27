@@ -14,6 +14,6 @@ earlier: HALO, APERTURE, BEACON, ECHO, SOLSTICE, DAYBREAK, SUNRISE, QUASAR, VECT
 - Day 2: The map remembers the scan. A failed installation save retries automatically.
 - The Hum: Feet slide less when the family stops walking, especially near the pod.
 - The Hum: Leaving during the falling tower restores normal physics.
-- Town Drive: The wheel, tyres and Q or E look-around ease in gently.
+- Town Drive: New mailboxes, bins, street lights and garden-centre fence; easier wheel and Q or E look.
 - Dogfight: Hear recorded flight sounds and see Oscar roll toward the wing you drop.
 - Town Drive and Dogfight: The recorder mixes game sounds in step with each picture.
