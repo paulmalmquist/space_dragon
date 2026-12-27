@@ -36,6 +36,24 @@ namespace SpaceDragon.Dogfight
         /// roll and air-brake rush. Off, or any recording missing, falls back to DogfightSynth's layer.</summary>
         public bool RecordedFlight => realistic && recordedFlight && HasRecordedFlightCues;
         public bool HasRecordedFlightCues => slowAirClip != null && fastAirClip != null && turbineClip != null;
+#if UNITY_STANDALONE_WIN && !UNITY_EDITOR
+        // Observe the live voices, not just the presence of assets or pilot input.
+        static bool Playing(AudioSource source, AudioClip clip) =>
+            clip != null && source.clip == clip && source.isPlaying && source.volume > 0;
+        internal bool RecordedLoopsPlaying => RecordedFlight && Playing(bedVoice, slowAirClip)
+            && Playing(fastAirVoice, fastAirClip) && Playing(turbineVoice, turbineClip);
+        internal bool RecordedRollPlaying => RecordedFlight && Playing(whooshVoice, rollAirClip);
+        internal bool RecordedBrakePlaying
+        {
+            get
+            {
+                if (RecordedFlight)
+                    foreach (var voice in transients)
+                        if (Playing(voice, brakeAirClip)) return true;
+                return false;
+            }
+        }
+#endif
         public FlightSoundMix FlightMix => flightMix;
         DogfightAlarm alarm;
         public bool SoundEnabled => optedIn;
