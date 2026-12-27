@@ -162,6 +162,26 @@ namespace SpaceDragon.Dogfight
         {
             if(playerRoot==null || model==null || tuning==null || gameCamera==null) { Debug.LogError("Dogfight scene is missing generated references"); enabled=false;return; }
             tuning=Instantiate(tuning); // Encounter-local QA/options never mutate the project asset.
+#if UNITY_STANDALONE_WIN && DEVELOPMENT_BUILD && !UNITY_EDITOR
+            // Review only. Compare one build without changing the serialized tuning.
+            var reviewArgs = Environment.GetCommandLineArgs();
+            if (Array.IndexOf(reviewArgs, "-phase0Probe") >= 0)
+            {
+                int index = Array.IndexOf(reviewArgs, "-flightEffects");
+                if (index >= 0 && index + 1 < reviewArgs.Length)
+                {
+                    string bits = reviewArgs[index + 1];
+                    if (bits.Length != 5 || bits.Trim('0', '1').Length != 0)
+                        throw new ArgumentException("Expected five flight effects flags.");
+                    tuning.EnableSmoothSlowMotion = bits[0] == '1';
+                    tuning.EnableCameraLean = bits[1] == '1';
+                    tuning.EnableRealisticAudio = bits[2] == '1';
+                    tuning.EnablePropulsionStates = bits[3] == '1';
+                    tuning.EnableMechaPanels = bits[4] == '1';
+                }
+                Debug.Log($"[FlightReview] roll={tuning.EnableSmoothSlowMotion} camera={tuning.EnableCameraLean} audio={tuning.EnableRealisticAudio} engines={tuning.EnablePropulsionStates} panels={tuning.EnableMechaPanels}");
+            }
+#endif
             Tactics=new TacticalState(tuning); Flight=new FlightState(FlightSettings); Breath=new BreathState(); salvage=new SalvageField(tuning);
             presentation=gameObject.AddComponent<DragonPresentation>(); presentation.Configure(visualMotion,model,flightClip,glideClip,boostClip,UseAuthoredArmor,UseOrganicDragon,MeasuredDragonProfile,UseSpacecraftDragon);
             damageVfx=gameObject.AddComponent<DamageVfx>(); damageVfx.Configure(playerRoot,presentation);
