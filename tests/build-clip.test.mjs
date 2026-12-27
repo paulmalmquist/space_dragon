@@ -259,7 +259,8 @@ test('both publishers preserve the other engine and only copy verified canvas me
   const index = () => readFileSync(join(results, 'docs/reports/clips/README.md'), 'utf8');
   assert.match(index(), /COMET to NOVA · Unity Windows/);
   assert.match(index(), /ORBIT · Unity WebGL/);
-  assert.ok(index().indexOf('ORBIT') < index().indexOf('NOVA'));
+  const history = () => index().slice(index().indexOf('## '));
+  assert.ok(history().indexOf('ORBIT') < history().indexOf('NOVA'));
   const files = readdirSync(published.dir);
   assert.equal(files.length, 7);
   const manifest = readFileSync(join(published.dir, 'first-contact.json'), 'utf8');
@@ -270,7 +271,7 @@ test('both publishers preserve the other engine and only copy verified canvas me
     assert.equal(JSON.parse(manifest).sha256[labeled], sha256(readFileSync(join(published.dir, labeled))));
   }
   windows('MOON', '2026-12-29T01:00:00Z');
-  assert.ok(index().indexOf('MOON') < index().indexOf('ORBIT'));
+  assert.ok(history().indexOf('MOON') < history().indexOf('ORBIT'));
   assert.match(index(), /ORBIT · Unity WebGL/);
   assert.throws(() => publishWeb(results, root), /Already published/);
 
@@ -316,5 +317,6 @@ test('both publishers preserve the other engine and only copy verified canvas me
   assert.match(index(), /Furniture in the same build/);
   assert.doesNotMatch(index(), /12fps|undefined|failure\.png/);
   assert.equal(index().match(/silent video/g)?.length, 1);
+  assert.ok(index().includes('| First Contact | [WebGL · ORBIT · bbbbbbb](' + published.url + ') |'));
   assert.match(index(), /ORBIT-Unity-WebGL-bbbbbbbbbbbb-home.shelves.v1.png/);
 });

@@ -1,6 +1,6 @@
 # Space Dragon — agent operating rules
 
-For a general request to **keep building Space Dragon**, fetch first and use [the playable game handoff](KEEP_BUILDING.md). A specific task keeps its own scope.
+For a general request to **keep building Space Dragon**, fetch first and start from [the master list](docs/plans/MASTER_LIST.md) and [the quality loop](docs/plans/quality-loop.md). The older [playable game handoff](KEEP_BUILDING.md) is history (retired December 27). A specific task keeps its own scope.
 
 ## Start with the task, not the entire archive
 

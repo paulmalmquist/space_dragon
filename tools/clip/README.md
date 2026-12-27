@@ -22,7 +22,7 @@ The [verifier](offline-capture.mjs) checks each picture timestamp, allows H.264 
 - The report records a passing Windows player, scene, Unity version, UTC capture time, build code word, full revision, dimensions, frame rate, frame count, event names and frames, audio details and the SHA-256 of `movie.mp4`.
 - The movie has exactly 7,200–10,800 H.264 frames at 60 fps, 16:9 at 640 × 360 or larger, and one 48 kHz stereo AAC track with 800 samples per channel per frame. Use `-pix_fmt yuv420p -movie_timescale 48000` to preserve exact durations.
 
-`publish-offline` repeats the checks, verifies the copied bytes and refreshes the phone index in the local `lenovo/results` worktree. Only the labeled MP4 and `offline.json` receipt go in the new folder under `docs/reports/clips`. The receipt retains the actual markers. Previous movies, comparisons and WebGL entries stay in the index. The command makes no commit or push.
+`publish-offline` repeats the checks, verifies the copied bytes and refreshes the phone index in the local `lenovo/results` worktree. The labeled MP4 and `offline.json` receipt go in the new folder under `docs/reports/clips`. For a contact sheet, supply a final argument after the commit with 24 increasing, comma-separated frame numbers starting from zero. The tool decodes those frames from the verified MP4 and records the selection and JPEG hash. The scene list links each latest movie even if a newer run only has screenshots. The receipt retains the actual markers. Previous movies, comparisons and WebGL entries stay in the index. The command makes no commit or push.
 
 ## First Contact in Unity WebGL
 

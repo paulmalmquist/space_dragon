@@ -81,13 +81,13 @@ def main(look, make, site):
     repo = os.environ.get("GITHUB_REPOSITORY", "paulmalmquist/space_dragon")
     (models / "index.html").write_text(fill("models.html", list=json.dumps(shown).replace("<", "\\u003c"),
         live=f"https://raw.githubusercontent.com/{repo}/family-site/models/", source=f"https://github.com/{repo}/tree/asset-workshop"), encoding="utf-8")
-    (site / "index.html").write_text(fill("home.html", cover=f"{pairs[0]['name']}-new.jpg" if pairs else "../little-lights.jpg"), encoding="utf-8")
+    cover = f"{pairs[0]['name']}-new.jpg" if pairs else (f"{today[0]['name']}.jpg" if today else "")
+    (site / "index.html").write_text(fill("home.html", cover=cover), encoding="utf-8")
 
     for name, pinned in json.loads((HERE / "toys.json").read_text(encoding="utf-8")).items():
         if name != "about":
             (site / name).mkdir(exist_ok=True)
             (site / name / "index.html").write_bytes(toy(name, pinned))
-    shutil.copy(HERE / "pages/little-lights.jpg", site)
     shutil.copy(HERE / "pages/404.html", site)
     (site / "robots.txt").write_text(ROBOTS, encoding="utf-8")
     files = [p for p in site.rglob("*") if p.is_file() and ".git" not in p.parts]

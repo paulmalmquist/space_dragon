@@ -4,6 +4,8 @@
 
 A fresh session picks the work up from this page. Read it first, then the newest entry in the log at the bottom.
 
+**Since December 27, every cycle works from the [master list](MASTER_LIST.md).** Paul asked for "measurable progress and standards" tied to his story and vision. The master list names every play and review environment, breaks each into parts with a number to reach, and ranks the gaps. The backlog below is kept as history and for jobs that only the Lenovo can do.
+
 ## What Paul asked for (CONFIRMED, December 25, 2026)
 
 > I want you to just orchestrate the agents to make the game higher quality before we get to my experience
@@ -77,14 +79,15 @@ GTA V pictures stay out of this repository, because it's public and they're not 
 
 ## One cycle
 
-1. **Read** this page, `git log` on `build/together`, the newest receipts under `docs/reports`, and GitHub's latest runs. Don't trust the log without checking.
-2. **Pick one job** from the backlog below, top first, unless a receipt shows something broken on the route. Broken beats prettier.
-3. **Do it on its own branch.** Models on `art/<name>`, everything else on `quality/<name>`. Pull first. Never rewrite another agent's branch.
-4. **Prove it** with every check that runs without Unity, and for models, the workshop's rebuild, photographs and blind vote.
-5. **Merge into `build/together`** only when every check passes there. Look changes go in switched off.
-6. **Give the build a new code word** when the cycle changed anything a player can see, hear or feel, as [Code words](#code-words) says. Docs-only cycles keep the current one.
-7. **Write a line in the log below,** with the code word, and the source and license of anything new.
-8. **Tell the channel** in two or three lines: the code word, what improved, what the checks say, and whether there's anything new to play and how. "Nothing new to play" is a fine answer.
+1. **Read** this page, the [master list](MASTER_LIST.md), `git log` on `build/together`, the newest receipts under `docs/reports`, and GitHub's latest runs. Don't trust the log without checking.
+2. **Pick one job from the top of the [gap table](MASTER_LIST.md#the-gap-table),** highest gap first, skipping rows that wait on Paul or the Lenovo when this cycle can't move them. A receipt that shows something broken on the route still comes first. Broken beats prettier. Check that no other session's branch already holds the job.
+3. **Measure before.** Run the tool named in the part's row and write down the value. If no tool can measure it, building the tool is the job.
+4. **Do it on its own branch.** Models on `art/<name>`, everything else on `quality/<name>`. Pull first. Never rewrite another agent's branch.
+5. **Measure after, and prove it** with every check that runs without Unity, and for models, the workshop's rebuild, photographs and blind vote. Write the before and after values, the status and the new gap score in the part's row on the master list, re-sort the gap table, and add a line to its change log.
+6. **Merge into `build/together`** only when every check passes there. Look changes go in switched off.
+7. **Give the build a new code word** when the cycle changed anything a player can see, hear or feel, as [Code words](#code-words) says. Docs-only cycles keep the current one.
+8. **Write a line in the log below,** with the code word, the before and after values, and the source and license of anything new.
+9. **Tell the channel** in two or three lines: the code word, what improved, what the checks say, and whether there's anything new to play and how. "Nothing new to play" is a fine answer.
 
 ## Code words
 
@@ -101,6 +104,7 @@ Paul asked on December 26: "Ok in the test lab when I watch it.. can you put a c
 | --- | --- | --- | --- |
 | COMET | first stamped build, December 26 | The mecha Dogfight rebuild, December 25 | Waiting |
 | NEBULA | Town Drive spring steering, December 27 | AURORA | Waiting |
+| ZENITH | Practice retired from the title, December 27 | ORBIT | Waiting |
 
 ## The before-and-after clip
 
@@ -112,6 +116,8 @@ Paul said yes on December 26 to a 30-second side by side for each build. **Every
 - **Where it goes:** on the public `lenovo/results` branch, under `docs/reports/clips`, with a list Paul opens on his phone at https://github.com/paulmalmquist/space_dragon/tree/lenovo/results/docs/reports/clips. Asked whether clips could go on the public repo, Paul said on December 26: "Don't care about privacy here".
 
 ## Backlog, Day 1 to Day 2 route first
+
+Kept from December 25. The [gap table](MASTER_LIST.md#the-gap-table) now decides the order; each job below is a part on the master list.
 
 | # | Job | Where | State |
 | --- | --- | --- | --- |
@@ -194,3 +200,7 @@ SD-155 is in the ledger and the inbox now, pointing here for Paul's words. Still
 **December 27, Town Drive steering (code word NEBULA).** Motion cycle on the Day 1 to Day 2 route. Read the Town Drive's motion code first: the body's lean and dive, the chase camera's rise and turn aim and the car's in-between poses are already exact for any frame length, so they stay as they are. The one snap was the shown steering: the steering wheel and the front tyres followed the keys through a one-pole filter, so their turning speed jumped in a single frame whenever a key went down or the steering reversed. Measured with a new meter, `TownDriveSmoothnessTests`, which steers one scripted run (straight, hard right, a quick flick to hard left, straight) at 30, 60, 144 and 240 frames a second and on uneven frames. Before, the wheel's peak jolt was 671, 1,498, 3,842 and 6,528 (units of full lock per second squared), growing with the frame rate. After, with a critically damped spring (`DrivePresentation.SmoothSteering` with a carried speed, rate 1.7 times the old 14 per second, no overshoot), it is 512, 762, 960 and 1,026, settling under the spring's ceiling of 1,133, and the run ends in the same place at every rate and on alternating 1/40 and 1/160 s frames. Behind `DrivePresentation.SpringSteering`, on by default; off returns the old filter. Physics, checkpoints and the road are untouched: the shown steering never feeds back into the simulation. Checked outside Unity: the new Town Drive state tests (6, `npm run unity:drive:statetest`, new harness in `tools/unity/town-drive-statetest`), 128 town journey tests, the Town Drive parity harness (14 of 14), the journey compile check, which builds the Town Drive's Unity scripts, 346 Dogfight rule tests and 22 build stamp tests. NOT TESTED: the feel in the real game, until the Lenovo or the cloud build rebuilds the Town Drive; there is no Town Drive cloud target yet, so no clip either. Next: the look-around orbit (Q and E) still starts at full speed in one frame, then the hero and arena runs. Nothing new to play from this run.
 
 **December 27, ORBIT.** The Windows recorder takes one picture per 1/60 second of gameplay and keeps the game's sound. Use the [offline clip checks](../../tools/clip/README.md) for the full First Contact chapter through the map. Town Drive and Dogfight have separate scripted routes for their future cloud players. Use the WebGL run for stills and state checks. Measure live speed separately.
+
+**December 27, the master list.** Paul asked for a master list of play and review environments with measurable standards tied to his story and vision, and for candidates for deprecation. [The master list](MASTER_LIST.md) has 10 gameplay and 14 review environments, 89 parts with a number each, a ranked gap table and 14 candidates for deprecation, none acted on. Steps 2, 3 and 5 of a cycle now pick from the gap table and record values before and after. The three biggest gaps: chapter one doesn't lead into Day 2 (the title and the web build still open the older route), the last Lenovo build is 99 commits old, and nothing measures foot sliding. Docs only, so the code word stays NEBULA. Nothing new to play.
+
+**December 27, retiring what doesn't serve the story (code word ZENITH).** Paul retired 12 of the master list's 14 deprecation candidates. The title's Practice button is gone, `Play Space Dragon.cmd` opens Space Dragon Story directly (`-All` for the old menu), and the retired documents say so at the top ([decision](../decisions/2026-12-27-retire-side-environments.md)). Checked outside Unity: 108 campaign tests (one new check), the journey compile, the WebGL player check and the build stamp tests. NOT TESTED: the title in a real build. Nothing new to play until the next rebuild.

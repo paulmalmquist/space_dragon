@@ -204,6 +204,8 @@ Templates and content only. No new core system should be needed here. If one is,
 
 ## 4. Test environments
 
+**Retired December 27 (master list D8):** the separate labs below that were never built (Dad's Dojo, Family Training Grounds, the Gold Arena, the Quiet Room, the Dragon Hangar, the Galley and the Learning Stop Bench). Each ability is built in the chapter that needs it (SD-156). The **Campaign Harness** stays, because it's a test tool, not a place to play. Built scenes stay as code and tests.
+
 Every signature system gets a place to be tested on its own before it goes into a mission. That's the same pattern as the [Dojo brief](DADS_DOJO_BRIEF.md) for Dad's blade, applied to everyone. **Shared rules for every lab:**
 
 - **How labs are built:**

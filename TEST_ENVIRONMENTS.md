@@ -1,5 +1,7 @@
 # Space Dragon · Test environments
 
+**December 27 · The [master list](docs/plans/MASTER_LIST.md) is the one list of play and review environments, with their standards and gaps.** Paul retired the overlapping registers (D10): this page keeps only its commands and hand checks.
+
 **First run** · Open Space Dragon Story from the play menu. Start from the picture, follow the signal and return home. Close and reopen the game. Continue after sunrise and check the saved map. Quit mid-scene and resume without a second reward. [Runbook](tools/phase0/README.md) · [How to update this list](tools/environments/README.md)
 
 The combined Story player has a generated title and all eight scenes. Seven standalone Windows programs keep their own checks. Setup generates the three traversal scenes. Every box below is a test to perform. The [evidence log](docs/reports/2026-12-25-environments/README.md) keeps source checks separate from live play.
