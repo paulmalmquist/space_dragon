@@ -234,6 +234,12 @@ def stage():
     key = bpy.context.active_object
     key.name = 'key'
     key.data.energy, key.data.size = 110, 1.2
+    # A weak fill on the other side, also moving with the camera: the plain back of a dark shell otherwise
+    # goes flat (Maria's back view scored 44.1 on lighting against the 45 floor). Weak enough to keep the shape.
+    bpy.ops.object.light_add(type='AREA')
+    fill = bpy.context.active_object
+    fill.name = 'fill'
+    fill.data.energy, fill.data.size = 35, 1.6
     bpy.ops.object.camera_add()
     camera = bpy.context.active_object
     camera.data.lens = 70
@@ -246,6 +252,10 @@ def light_for(centre, turn):
     t, e = math.radians(turn - 40), math.radians(42)
     key.location = centre + Vector((math.sin(t) * math.cos(e), -math.cos(t) * math.cos(e), math.sin(e))) * 2.2
     key.rotation_euler = (centre - key.location).to_track_quat('-Z', 'Y').to_euler()
+    fill = bpy.data.objects['fill']
+    t, e = math.radians(turn + 70), math.radians(20)
+    fill.location = centre + Vector((math.sin(t) * math.cos(e), -math.cos(t) * math.cos(e), math.sin(e))) * 2.4
+    fill.rotation_euler = (centre - fill.location).to_track_quat('-Z', 'Y').to_euler()
 
 
 def aim(camera, centre, reach, turn, tilt, aspect=600 / 480, fill=1.15):
