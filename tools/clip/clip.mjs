@@ -22,7 +22,7 @@ import { createHash } from 'node:crypto';
 import { copyFileSync, existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { basename, dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { webCapture } from './web-capture.mjs';
+import { humViews, webCapture } from './web-capture.mjs';
 import { offlineCapture, sceneNames, verifyMovieHash } from './offline-capture.mjs';
 
 const repo = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
@@ -327,14 +327,15 @@ export function clipIndex(entries, slug) {
     }
     if (kind === 'web') {
       const label = `${e.codeWord} · Unity WebGL`;
-      const views = ['Home', 'Arrival camera', 'Close camera', 'Pod scan', 'Map linked'];
+      const hum = e.route === 'The Hum';
+      const views = hum ? Object.values(humViews) : ['Home', 'Arrival camera', 'Close camera', 'Pod scan', 'Map linked'];
       const video = e.video ? `[Pod to map · silent video](${rawUrl(slug, e.folder, e.video)}) · ` : '';
       return [
-        `## First Contact · ${label} · ${e.madeAt.slice(0, 10)}`, '',
+        `## First Contact · ${hum ? 'The Hum · ' : ''}${label} · ${e.madeAt.slice(0, 10)}`, '',
         ...(!e.video ? ['**Screenshots only**', ''] : []),
         ...(e.preview ? [`**[Watch the short clip](${rawUrl(slug, e.folder, e.preview)})** · Same frames at 12 fps. The original below shows the speed of software rendering.`, ''] : []),
         `${video}Unity ${e.unityVersion} · [${e.commit.slice(0, 12)}](https://github.com/${slug}/commit/${e.commit})`, '',
-        `![${label} · Map linked](${e.folder}/${e.screenshots.at(-1)})`, '',
+        `![${label} · ${views.at(-1)}](${e.folder}/${e.screenshots.at(-1)})`, '',
         e.screenshots.map((file, i) => `[${views[i]}](${e.folder}/${file})`).join(' · '), '',
         ...(e.comparisons?.length ? [
           '### Furniture in the same build', '', '| Original | Candidate |', '| --- | --- |',

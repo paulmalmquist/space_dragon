@@ -6,7 +6,7 @@ import { mkdtempSync, mkdirSync, writeFileSync, existsSync, readFileSync, readdi
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { publish, publishWeb, clipIndex, repoSlug, readStamp, trimWindow, dogfightIdentity, verifyLoggedBuild, labelLines, filterPath, sideBySideArgs, encodeArgs, listClips, previousClip, compare } from '../tools/clip/clip.mjs';
-import { sha256, webStamp } from '../tools/clip/web-capture.mjs';
+import { sha256, webCapture, webStamp } from '../tools/clip/web-capture.mjs';
 
 const events = [
   '0.00000 [P0] READY',
@@ -239,6 +239,88 @@ function webReport() {
     clip: { file: 'pod-to-map.webm', audio: false }, extra: 'private',
   };
 }
+
+function humReport() {
+  const report = webReport();
+  delete report.clip;
+  const title = { story:true, scene:'FrontDoor', panel:'Title', controlsReady:true, saveFailed:false };
+  const tomorrow = { ...title, day:2, next:'Blocks', pieces:1, notes:1, dayCard:true };
+  const screenshots = ['title.png', 'living-room.png', 'pod.png', 'map.png', 'flight.png', 'goodnight.png',
+    'day-two.png', 'blocks-map.png'];
+  return {
+    ...report, route:'The Hum', screenshots, sha256:Object.fromEntries(screenshots.map(file => [file, sha256(file)])),
+    initial:{ ...report.initial, ...title, day:1, next:'Opening', pieces:0, notes:0 },
+    samples:Array.from({length:11}, (_,beat) => ({beat, measurement:{ ...title, scene:'FirstContact', panel:'Playing',
+      beat, day:1, notes:0 }})),
+    pod:{ beat:7, podOpened:true, mapOnline:false }, map:{ beat:7, podOpened:true, mapOnline:true },
+    completed:tomorrow, restored:tomorrow,
+    blocks:{ ...tomorrow, scene:'FirstContact', panel:'Playing', dayCard:false, podOpened:true, mapOnline:true, atMap:true },
+  };
+}
+
+test('The Hum publisher requires the WebGL chapter, saved sunrise and eight distinct allowlisted shots', t => {
+  const root = mkdtempSync(join(tmpdir(), 'web-hum-check-'));
+  t.after(() => rmSync(root, { recursive: true, force: true }));
+  const report = humReport();
+  const reject = (change, reason = /passing Unity WebGL/, commit = report.build.commit) => {
+    writeFileSync(join(root, 'report.json'), JSON.stringify({ ...report, ...change }));
+    assert.throws(() => webCapture(root, commit), reason);
+  };
+  reject({ route:'unknown' });
+  reject({ result:'FAIL' });
+  reject({ externalRequests:['https://example.invalid'] });
+  reject({ forceWebGL:false });
+  reject({ samples:report.samples.slice(1) });
+  reject({ samples:report.samples.toReversed() });
+  reject({ map:report.pod });
+  reject({ completed:undefined });
+  reject({ restored:{ ...report.restored, dayCard:false } });
+  reject({ blocks:{ ...report.blocks, notes:2 } });
+  reject({ blocks:{ ...report.blocks, atMap:false } });
+  reject({}, /revision differs/, 'a'.repeat(40));
+  reject({ clip:webReport().clip }, /eight distinct/);
+  reject({ comparisons:[] }, /eight distinct/);
+  reject({ sha256:{ ...report.sha256, 'map.png':report.sha256['flight.png'] } }, /eight distinct/);
+  reject({ screenshots:[...report.screenshots, 'failure.png'] }, /eight ordered/);
+  reject({ screenshots:['../private.png', ...report.screenshots.slice(1)] }, /eight ordered/);
+  writeFileSync(join(root, 'title.png'), 'changed');
+  reject({}, /differs from the verified run/);
+});
+
+test('The Hum publishes only the eight labeled canvas images and a public receipt', { skip: !hasFfmpeg }, t => {
+  const root = mkdtempSync(join(tmpdir(), 'web-hum-publish-'));
+  t.after(() => rmSync(root, { recursive: true, force: true }));
+  execFileSync('git', ['init', '-q', '-b', 'lenovo/results'], { cwd:root });
+  execFileSync('git', ['remote', 'add', 'origin', 'https://github.com/example/game.git'], { cwd:root });
+  const report = humReport();
+  execFileSync('ffmpeg', ['-v', 'error', '-f', 'lavfi', '-i', 'testsrc2=size=96x54:r=2', '-frames:v', '8',
+    join(root, 'fixture-%d.png')]);
+  report.screenshots.forEach((file, i) => {
+    const image = readFileSync(join(root, `fixture-${i+1}.png`));
+    writeFileSync(join(root, file), image);
+    report.sha256[file] = sha256(image);
+  });
+  writeFileSync(join(root, 'report.json'), JSON.stringify(report));
+  writeFileSync(join(root, 'pod-to-map.webm'), 'leftover');
+  writeFileSync(join(root, 'failure.png'), 'private');
+  const result = publishWeb(root, root, report.build.commit);
+  const labels = report.screenshots.map(file => 'ORBIT-Unity-WebGL-bbbbbbbbbbbb-' + file);
+  assert.deepEqual(readdirSync(result.dir).sort(), [...labels, 'first-contact.json'].sort());
+  const receipt = readFileSync(join(result.dir, 'first-contact.json'), 'utf8');
+  assert.doesNotMatch(receipt, /private|leftover|video|preview|samples|restored/);
+  const entry = JSON.parse(receipt);
+  assert.equal(entry.route, 'The Hum');
+  assert.deepEqual(entry.screenshots, labels);
+  const index = readFileSync(join(root, 'docs/reports/clips/README.md'), 'utf8');
+  assert.match(index, /First Contact · The Hum · ORBIT · Unity WebGL/);
+  assert.match(index, /\[Day 2 map\]/);
+  assert.doesNotMatch(index, /undefined|Map linked|silent video/);
+  assert.ok(result.url.endsWith(labels.at(-1)));
+  for (const file of labels) {
+    assert.ok(index.includes(file));
+    assert.equal(entry.sha256[file], sha256(readFileSync(join(result.dir, file))));
+  }
+});
 
 test('older WebGL preview and original video links survive beside screenshot-only runs', () => {
   const entry = { madeAt: '2026-12-27T00:00:00.000Z', engine: 'Unity WebGL', unityVersion: '6000.6.7f1',
