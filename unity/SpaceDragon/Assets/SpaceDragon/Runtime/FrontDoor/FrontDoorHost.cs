@@ -30,6 +30,16 @@ namespace SpaceDragon.FrontDoor
         static void Boot()
         {
             if (SceneManager.GetActiveScene().name != TitleScene || FindObjectOfType<FrontDoorHost>() != null) return;
+#if UNITY_STANDALONE_WIN && !UNITY_EDITOR
+            // The two scene pilots must run without menu input, title music or
+            // a campaign slot. The Hum records the real title and day change.
+            if (OfflineFilm.Requested("town-drive") || OfflineFilm.Requested("dogfight"))
+            {
+                var route = OfflineFilm.Requested("town-drive") ? FrontDoorRoute.Drive : FrontDoorRoute.Dogfight;
+                SceneManager.LoadSceneAsync(DoorMenu.Scene(route), LoadSceneMode.Single);
+                return;
+            }
+#endif
             var host = new GameObject("Space Dragon");
             DontDestroyOnLoad(host);
             host.AddComponent<FrontDoorHost>();

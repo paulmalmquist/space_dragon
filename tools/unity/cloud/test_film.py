@@ -41,6 +41,34 @@ class Film(unittest.TestCase):
         with self.assertRaises(ValueError):
             film.film_player(executable, self.folder / "take", "0" * 40, "town-drive", 960)
 
+    def test_combined_player_requires_the_actual_scene_inventory_and_sound_credits(self):
+        assets = "bin/Game_Data/StreamingAssets/"
+        with self.assertRaisesRegex(uba.Stop, "older player"):
+            film.unpack(self.src, self.sha, self.out, "town-drive")
+        with ZipFile(self.src, "a") as z:
+            z.writestr(assets + "SpaceDragonCloudScenes.txt", "FrontDoor\r\nFirstContact\r\nTownDrive\r\nDogfight\r\n")
+        with self.assertRaisesRegex(uba.Stop, "credits"):
+            film.unpack(self.src, self.sha, self.out, "dogfight")
+        with ZipFile(self.src, "a") as z:
+            z.writestr(assets + "Credits/AUDIO_CREDITS.md", "license")
+        for scene in ("first-contact", "town-drive", "dogfight"):
+            with contextlib.redirect_stdout(io.StringIO()):
+                executable, stamp = film.unpack(self.src, self.sha, self.out / scene, scene)
+            self.assertEqual(executable.name, "Game.exe")
+            self.assertEqual(stamp, self.stamp)
+
+    def test_reject_swapped_scene_order(self):
+        with ZipFile(self.src, "a") as z:
+            z.writestr("bin/Game_Data/StreamingAssets/SpaceDragonCloudScenes.txt",
+                       "FirstContact\nFrontDoor\nTownDrive\nDogfight")
+        with self.assertRaisesRegex(uba.Stop, "scene inventory"):
+            film.unpack(self.src, self.sha, self.out, "dogfight")
+
+    def test_wrong_target_cannot_be_packaged(self):
+        (self.folder / "report.json").write_text(json.dumps({"scene": "first-contact"}))
+        with self.assertRaisesRegex(ValueError, "recording target"):
+            film.package(self.folder, self.sha, "town-drive")
+
     def test_no_escape(self):
         with ZipFile(self.src, "a") as z:
             z.writestr("bin/../leak", b"unwanted")

@@ -101,6 +101,27 @@ namespace SpaceDragon.FrontDoor.Editor
             return asset;
         }
 
+        public static void ConfigureWindowsRenderer()
+        {
+            int selected = QualitySettings.GetQualityLevel();
+            PlayerSettings.meshDeformation = MeshDeformation.GPUBatched;
+            // Unity strips URP resources during the build if no active quality
+            // level uses them. Selecting a pipeline in Awake is too late.
+            Pipeline(TownDriveProject.PipelinePath);
+            Pipeline(DogfightProject.Generated + "/DogfightURP.asset");
+            var basePipeline = Pipeline(FirstContactProject.Generated + "/FirstContactURP.asset");
+            GraphicsSettings.defaultRenderPipeline = basePipeline;
+            for (int i = 0; i < QualitySettings.names.Length; i++)
+            {
+                QualitySettings.SetQualityLevel(i, false);
+                QualitySettings.renderPipeline = basePipeline;
+                QualitySettings.skinWeights = SkinWeights.Unlimited; // Oscar's original weights
+            }
+            QualitySettings.SetQualityLevel(selected, false);
+            if (GraphicsSettings.GetSettingsForRenderPipeline<UniversalRenderPipeline>() == null)
+                throw new BuildFailedException("Missing URP global settings in Graphics Settings.");
+        }
+
         public static void BuildWindows()
         {
             if (!Application.isBatchMode || EditorUserBuildSettings.activeBuildTarget != Target)
@@ -124,24 +145,9 @@ namespace SpaceDragon.FrontDoor.Editor
                 GenerateScenes();
                 EditorBuildSettings.scenes = Scenes.Select(path => new EditorBuildSettingsScene(path, true)).ToArray();
                 PlayerSettings.productName = "Space Dragon Story";
-                PlayerSettings.meshDeformation = MeshDeformation.GPUBatched;
-                // Unity strips URP resources during the build if no active quality
-                // level uses them. Selecting a pipeline in Awake is too late.
                 Pipeline(LukePlaygroundProject.PipelinePath);
-                Pipeline(TownDriveProject.PipelinePath);
-                Pipeline(DogfightProject.Generated + "/DogfightURP.asset");
                 Pipeline(LaunchLabProject.Generated + "/LaunchURP.asset");
-                var basePipeline = Pipeline(FirstContactProject.Generated + "/FirstContactURP.asset");
-                GraphicsSettings.defaultRenderPipeline = basePipeline;
-                for (int i = 0; i < previous.Length; i++)
-                {
-                    QualitySettings.SetQualityLevel(i, false);
-                    QualitySettings.renderPipeline = basePipeline;
-                    QualitySettings.skinWeights = SkinWeights.Unlimited; // Oscar's original weights
-                }
-                QualitySettings.SetQualityLevel(selected, false);
-                if (GraphicsSettings.GetSettingsForRenderPipeline<UniversalRenderPipeline>() == null)
-                    throw new BuildFailedException("Missing URP global settings in Graphics Settings.");
+                ConfigureWindowsRenderer();
 
                 Directory.CreateDirectory(Folder);
                 var report = BuildPipeline.BuildPlayer(new BuildPlayerOptions

@@ -11,12 +11,12 @@ import subprocess
 import time
 from zipfile import ZipFile
 
-from uba import verify_windows
+from uba import SCENES, verify_windows
 
 
-def unpack(source, revision, output):
+def unpack(source, revision, output, scene="first-contact"):
     with ZipFile(source) as archive:
-        executable, stamp = verify_windows(archive, revision)
+        executable, stamp = verify_windows(archive, revision, scene)
         if sum(i.file_size for i in archive.infolist()) > 6 * 1024**3:
             raise ValueError("Windows export too large")
         output.mkdir(parents=True, exist_ok=False)
@@ -126,7 +126,9 @@ def mux(frames, audio, rate, channels, movie, title):
                     "-movflags", "+faststart", str(movie)], check=True)
 
 
-def package(folder, revision):
+def package(folder, revision, scene):
+    if json.loads((folder / "report.json").read_bytes())["scene"] != scene:
+        raise ValueError("Unexpected recording target")
     subprocess.run(["node", "tools/clip/clip.mjs", "verify-offline", str(folder), revision], check=True)
     # Small transfers work with the GitHub connector. Each part is an exact
     # byte range of the same verified MP4, reassembled before publishing.
@@ -158,7 +160,7 @@ if __name__ == "__main__":
     parser.add_argument("operation", choices=["record", "encode", "package", "player"])
     parser.add_argument("revision")
     parser.add_argument("--width", type=int, default=960)
-    parser.add_argument("--scene", choices=["first-contact", "town-drive", "dogfight"], default="first-contact")
+    parser.add_argument("--scene", choices=SCENES, default="first-contact")
     parser.add_argument("--player", type=Path)
     args = parser.parse_args()
     scene = args.scene
@@ -167,14 +169,14 @@ if __name__ == "__main__":
         if not args.player:
             parser.error("Specify the path to the extracted player using --player")
         film_player(args.player.resolve(), folder / (scene + "-" + args.revision[:12]), args.revision, scene, args.width)
-    elif scene != "first-contact" or args.player:
-        parser.error("The configured Unity cloud archive contains only First Contact")
+    elif args.player:
+        parser.error("Only player mode accepts --player")
     elif args.operation == "record":
-        exe, stamp = unpack(Path("native.zip"), args.revision, folder / "player")
+        exe, stamp = unpack(Path("native.zip"), args.revision, folder / "player", scene)
         record(exe, folder, scene, args.width)
     elif args.operation == "encode":
         with ZipFile("native.zip") as archive:
-            _, stamp = verify_windows(archive, args.revision)
+            _, stamp = verify_windows(archive, args.revision, scene)
         encode(folder, scene, stamp)
     else:
-        package(folder, args.revision)
+        package(folder, args.revision, scene)
