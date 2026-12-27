@@ -1,0 +1,169 @@
+{
+  "codeWord": "ECHO",
+  "commit": "e8cb95c454fad3384ae5307edd6c73e0ea3ad02e",
+  "engine": "Unity Windows",
+  "platform": "WindowsPlayer",
+  "scene": "first-contact",
+  "unityVersion": "6000.6.7f1",
+  "madeAt": "2026-12-27T07:42:09.368Z",
+  "fps": 60,
+  "width": 960,
+  "height": 540,
+  "frames": 9959,
+  "audio": {
+    "source": "Unity StoryVoice",
+    "sampleRate": 48000,
+    "channels": 2,
+    "samples": 7967200
+  },
+  "markers": [
+    {
+      "name": "title",
+      "frame": 0
+    },
+    {
+      "name": "opening-room",
+      "frame": 120
+    },
+    {
+      "name": "tower-built",
+      "frame": 1105
+    },
+    {
+      "name": "pod-arrived",
+      "frame": 1405
+    },
+    {
+      "name": "yard",
+      "frame": 1765
+    },
+    {
+      "name": "suit-paul",
+      "frame": 2305
+    },
+    {
+      "name": "suit-maria",
+      "frame": 2725
+    },
+    {
+      "name": "suit-luke",
+      "frame": 3265
+    },
+    {
+      "name": "suit-luna",
+      "frame": 3865
+    },
+    {
+      "name": "pod-open",
+      "frame": 4165
+    },
+    {
+      "name": "suit-lyla",
+      "frame": 4585
+    },
+    {
+      "name": "scan-tail",
+      "frame": 4945
+    },
+    {
+      "name": "scan-wing",
+      "frame": 5042
+    },
+    {
+      "name": "scan-legs",
+      "frame": 5124
+    },
+    {
+      "name": "map-revealed",
+      "frame": 5294
+    },
+    {
+      "name": "map-complete",
+      "frame": 5399
+    },
+    {
+      "name": "takeoff",
+      "frame": 5819
+    },
+    {
+      "name": "ring-1",
+      "frame": 6299
+    },
+    {
+      "name": "ring-2",
+      "frame": 6539
+    },
+    {
+      "name": "ring-3",
+      "frame": 6779
+    },
+    {
+      "name": "ring-4",
+      "frame": 7019
+    },
+    {
+      "name": "ring-5",
+      "frame": 7259
+    },
+    {
+      "name": "ring-6",
+      "frame": 7499
+    },
+    {
+      "name": "ring-7",
+      "frame": 7739
+    },
+    {
+      "name": "landed",
+      "frame": 8099
+    },
+    {
+      "name": "town-selected",
+      "frame": 8459
+    },
+    {
+      "name": "goodnight",
+      "frame": 8879
+    },
+    {
+      "name": "next-chapter",
+      "frame": 9599
+    },
+    {
+      "name": "day-2",
+      "frame": 9839
+    }
+  ],
+  "video": "ECHO-Unity-Windows-e8cb95c454fa-the-hum-60fps.mp4",
+  "sha256": {
+    "ECHO-Unity-Windows-e8cb95c454fa-the-hum-60fps.mp4": "edb964d271bb3c350d20fc416a46465e2602a7bb828ab049dd7cc601f96e2104",
+    "ECHO-Unity-Windows-e8cb95c454fa-the-hum-60fps-contact-sheet.jpg": "553b1b0c0d0299f8609d8bd9d69ecf5f6cdb954547faf6604e4b7b292394e2e5"
+  },
+  "sheet": "ECHO-Unity-Windows-e8cb95c454fa-the-hum-60fps-contact-sheet.jpg",
+  "sheetFrames": [
+    0,
+    310,
+    658,
+    1088,
+    1406,
+    1785,
+    2350,
+    2745,
+    3280,
+    3880,
+    4215,
+    4588,
+    4958,
+    5060,
+    5180,
+    5410,
+    5800,
+    6310,
+    6775,
+    7258,
+    7750,
+    8130,
+    8930,
+    9932
+  ]
+}

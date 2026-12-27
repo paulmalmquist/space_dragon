@@ -5,7 +5,7 @@ Unity recordings only. Three.js Dogfight and the Babylon.js labs are separate br
 | Scene | Latest Unity video here |
 | --- | --- |
 | First Contact | [Windows · ORBIT · a471c25 · 60 fps](https://github.com/paulmalmquist/space_dragon/raw/lenovo/results/docs/reports/clips/2026-12-27T03-02-35-822Z-ORBIT-Unity-Windows-a471c2500f11-first-contact-60fps/ORBIT-Unity-Windows-a471c2500f11-first-contact-60fps.mp4) |
-| The Hum | [Windows · DAYBREAK · 9636292 · 60 fps](https://github.com/paulmalmquist/space_dragon/raw/lenovo/results/docs/reports/clips/2026-12-27T06-17-13-230Z-DAYBREAK-Unity-Windows-963629259ce4-the-hum-60fps/DAYBREAK-Unity-Windows-963629259ce4-the-hum-60fps.mp4) |
+| The Hum | [Windows · ECHO · e8cb95c · 60 fps](https://github.com/paulmalmquist/space_dragon/raw/lenovo/results/docs/reports/clips/2026-12-27T07-42-09-368Z-ECHO-Unity-Windows-e8cb95c454fa-the-hum-60fps/ECHO-Unity-Windows-e8cb95c454fa-the-hum-60fps.mp4) |
 | Town Drive | No Unity video here |
 | Dogfight | [Windows · ECHO · e8cb95c · 60 fps](https://github.com/paulmalmquist/space_dragon/raw/lenovo/results/docs/reports/clips/2026-12-27T06-42-03-646Z-ECHO-Unity-Windows-e8cb95c454fa-dogfight-60fps/ECHO-Unity-Windows-e8cb95c454fa-dogfight-60fps.mp4) |
 | Relay Run | No Unity video here |
@@ -19,6 +19,20 @@ First Contact follows the bedroom route to the pod and map. The Hum opens in the
 These are scripted captures. Match the scene, engine and revision before comparing builds. Playback speed does not measure frame time.
 
 All captures below are ordered by recording time (UTC). A newer screenshot does not replace an older video.
+
+## The Hum to Day 2 · ECHO · Unity Windows · 2026-12-27
+
+**[Watch at 60 fps with recorded game sound](https://github.com/paulmalmquist/space_dragon/raw/lenovo/results/docs/reports/clips/2026-12-27T07-42-09-368Z-ECHO-Unity-Windows-e8cb95c454fa-the-hum-60fps/ECHO-Unity-Windows-e8cb95c454fa-the-hum-60fps.mp4)**
+
+2m 45s · 960 × 540 · 9,959 frames · Unity 6000.6.7f1 · [e8cb95c454fa](https://github.com/paulmalmquist/space_dragon/commit/e8cb95c454fad3384ae5307edd6c73e0ea3ad02e)
+
+Selected moments from the title, all five suits, the map, seven rings, bedtime and the next morning.
+
+[Free Dragon Character 3D by Oscar Creativo](https://sketchfab.com/3d-models/free-dragon-character-3d-by-oscar-creativo-443971c0f42a49e5bedc0bfe2b544407) · modified for Space Dragon · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+
+Map data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright) · [Chapter credits and licenses](https://github.com/paulmalmquist/space_dragon/blob/e8cb95c454fad3384ae5307edd6c73e0ea3ad02e/unity/SpaceDragon/StoryData/NOTICE.md)
+
+![ECHO · Unity Windows · e8cb95c454fa · gameplay](2026-12-27T07-42-09-368Z-ECHO-Unity-Windows-e8cb95c454fa-the-hum-60fps/ECHO-Unity-Windows-e8cb95c454fa-the-hum-60fps-contact-sheet.jpg)
 
 ## Town Drive and Dogfight · BEACON · Unity Windows · 4c2b66fe2edc
 
