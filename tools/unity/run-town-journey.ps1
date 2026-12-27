@@ -47,6 +47,7 @@ $busy = Get-CimInstance Win32_Process -Filter "Name='Unity.exe' OR Name='TownDri
   }
 }
 if ($busy) { throw 'Close this project in Unity and its Town Drive player before rebuilding.' }
+& "$repo/tools/unity/prepare-town-guide.ps1"
 
 function Get-AssetPointers {
   # Unity imports the shared Assets tree, including other scenes' model data.
