@@ -37,10 +37,10 @@ Values are from the receipts linked in each row's section, read on December 27, 
 | 6 | [TD-07](#g3--town-drive) Poles, mailboxes and bins | 6 | Five props built and photographed (mailbox, bin, street light, white fence, garden centre fence), merged in QUASAR, all off | Each wins its blind vote and switches on | Hold the M5 vote on the five (`tools/night_shift`), then `shift.py on <slot>` for each winner |
 | 7 | [FC-04](#g2--first-contact-older-route-house-pod-and-space-blocks) / [TD-08](#g3--town-drive) / [DF-08](#g5--dogfight) Eight winning models in the game | 6 | 8 of 8 won blind votes in Blender staging, 0 of 8 switched on | Each one wins again in the real game view and switches on | `SD_NIGHT_MODELS=1` trial captures on the Lenovo, then a vote per slot |
 | 8 | [DF-10](#g5--dogfight) Dogfight before-and-after clip | 6 | 0 Unity Dogfight comparisons. First Contact has a Windows movie and archived WebGL previews | One 30-second side by side per Dogfight build ([quality loop](quality-loop.md#the-before-and-after-clip)) | Keep the first verified cloud take as the baseline. Compare with the next build |
-| 9 | [DF-06](#g5--dogfight) Recorded flight sound heard | 6 | Five licensed cues in the code, never played in a build | Heard in a build, no 8-bit cue left in flight, mix within 2 dB of the December 25 all-on mix (−23.7 dBFS) *(proposed)* | Prompt 14 with the next Dogfight rebuild |
+| 9 | [DF-06](#g5--dogfight) Recorded flight sound heard | 6 | Windows #3 started all three flight loops but failed before writing audio | Heard in a build, no 8-bit cue left in flight, mix within 2 dB of the December 25 all-on mix (−23.7 dBFS) *(proposed)* | Prompt 14 with the next Dogfight rebuild |
 | 10 | [TD-01](#g3--town-drive) Street frame spikes | 6 | p95 12.18 ms, but one 63.36 ms frame at 22.33 s and an 88.07 ms transition | No frame over 33 ms in a one-minute sample, slowest 1% under 25 ms ([quality loop](quality-loop.md#motion)) | Find what loads at 22 s; move it earlier (prompt 11 already started this with `SD_TOWN_MOTION`) |
 | 11 | [FC-05](#g2--first-contact-older-route-house-pod-and-space-blocks) / [TD-15](#g3--town-drive) Texture detail | 6 | The Hum room median 0.587 px/cm (0.294 estimated on web). The 439 sampled street strips reach 4.923 px/cm at the median | About 5 pixels a centimetre indoors up close, 2.5 on the street ([quality loop](quality-loop.md#the-bar-as-things-a-machine-can-check)) | Inspect the closest chapter props in a player before spending more texture memory. Check buildings separately |
-| 12 | [TD-12](#g3--town-drive) Town Drive cloud build and clip | 6 | Windows recording target wired. No verified clip yet | Same as the Dogfight: a side by side per build | Record the complete trip on the shared Windows export |
+| 12 | [TD-12](#g3--town-drive) Town Drive cloud build and clip | 6 | Windows #3 passed. The listener stopped at the first audio frame | Same as the Dogfight: a side by side per build | Record the complete trip on the shared Windows export |
 | 13 | [DF-05](#g5--dogfight) Mecha armor panels | 6 | Visible with no shader failure, but held: turning them off improved p95 on both Lenovo passes | Panels on with p95 no worse than all-off plus 0.1 ms *(proposed)* | Measure audio without panels separately, as the Lenovo asked, then cut the panel cost |
 | 14 | [PG-03](#g6--lukes-playground) / [AR-05](#g7--lukes-arena) Hero and arena smoothness meters | 6 | Arena C# replay at 240 versus 60 Hz gives 2× peak dodge acceleration and 8× for the lunge. PG-03 still open | Jolt does not grow with frame rate, as the Dogfight and Town Drive meters require | Isolate interpolation around attack transitions |
 | 15 | [HUM-11](#g1--chapter-one-the-hum) Chapter one leads into Day 2 | 3 | SUNRISE connects the title, saves and web export. [Save recovery and chapter checks](../reports/2026-12-27-daybreak/README.md) pass. Player verification pending | The title opens The Hum, and finishing it saves "pod opened" and "map saved" so Day 2 follows | Check a cold reload, sunrise and the saved map in the stamped player |
@@ -174,7 +174,7 @@ The places the family plays. Ordered by the story.
 | TD-09 | Known visual faults: P lamp lit while driving, road edge at the garden center turn | Gone in the fixed views | M5 | Trial `SD_TOWN_FIXES`, not voted | OFF |
 | TD-10 | Finding home and aisle 55 by sight | A new player finds the shelf without the guide (N09) | M9 | Not played | NOT MEASURED |
 | TD-11 | Road and cabin sound | Road noise changes inside the van | M9, recording | [Town Drive audio](../reports/2026-12-25-town-drive-audio/README.md) built; not listened to | NOT MEASURED |
-| TD-12 | Cloud build and clip | A side by side per build | M6, M7 | No target → selectable Windows target with 158 pinned inputs. No comparison yet | BELOW |
+| TD-12 | Cloud build and clip | A side by side per build | M6, M7 | Windows #3 verified 158 inputs and the scene inventory. The hall marker fired but the audio read failed | BELOW |
 | TD-13 | Rule tests | All pass | M3, M4 | 128 journey and 6 state tests; 14 of 14 parity groups; 149 Unity on December 25 | MEETS |
 | TD-14 | Day and night skies | Free scanned skies used for light and reflections | M5 | Backlog 7, not started | NOT BUILT |
 | TD-15 | Texture detail | About 2.5 px per cm on the street | [Export check](../reports/2026-12-27-scene-density/README.md) | 4.923 px/cm median. All sampled horizontal road, verge, sidewalk, curb top and gutter area across 44 chunks meets the target. Buildings unmeasured | PARTIAL |
@@ -203,7 +203,7 @@ The places the family plays. Ordered by the story.
 | DF-03 | Barrel roll smoothness | Bank jolt doesn't grow with frame rate (the old filter jolted 2.5 times harder at 240 than at 60) | M2 | Spring passes. [VECTOR](../reports/2026-12-26-vector/README.md) reduced failures in the expanded managed suite from 7 to 0. Both arcs follow the dropped wing under steering at 30 and 120 Hz. Unity player check pending | MEETS OUTSIDE UNITY |
 | DF-04 | Boost and brake you can see | Plumes lengthen, whiten and ring on boost; retro jets and air brakes on braking | M3; M5 on stills | Lenovo saw "a bright blue-white core" on boost; reseated brake jets (December 26) not yet built | MEETS OUTSIDE UNITY · partly seen |
 | DF-05 | More mecha armor | Seams, plate shade and vents visible, with no frame cost over 0.1 ms p95 *(proposed)* | M1, M5 | Visible, no pink shader; held because removing panels improved p95 on both passes | BELOW |
-| DF-06 | Recorded engine, wind and air brake | Heard in a build with no 8-bit cue left in flight | M9, recording | Five licensed cues in code; never played in a build | NOT MEASURED |
+| DF-06 | Recorded engine, wind and air brake | Heard in a build with no 8-bit cue left in flight | M9, recording | Five licensed cues verified in #3. The three loops started. No sound was captured | NOT MEASURED |
 | DF-07 | Hit, threat and repair cues | Readable with the HUD reduced; repair observed in the rehearsal | M1 checks; SD-095 comparison | Repair check failed on December 25, input fixed since; SD-095's two exit criteria open | BELOW |
 | DF-08 | Enemy fighter model | Wins a vote in the game view, connected before wave scaling | M5 | Won in staging; off | OFF |
 | DF-09 | Live spelling while steering | No pause, autopilot or immunity during prompts | M3; M9 | Rules pass; never played | MEETS OUTSIDE UNITY |
@@ -296,7 +296,7 @@ The places where the game is built, measured, watched and judged.
 | --- | --- | --- | --- | --- |
 | RV2-01 | WebGL builds pass | Each requested manual build passes | #1 to #3 failed on compile errors; #4 to #6 passed | MEETS |
 | RV2-02 | Windows target timed | M1 numbers from a cloud Windows player | Configured; no timing in a receipt | NOT MEASURED |
-| RV2-03 | Scenes covered | Every gameplay environment has a target | One → three selectable scene targets under the existing Windows configuration, plus The Hum on WebGL. The new exports await verification | BELOW |
+| RV2-03 | Scenes covered | Every gameplay environment has a target | [Windows #3](https://github.com/paulmalmquist/space_dragon/actions/runs/52057192393) verified the shared title, The Hum, Town Drive and Dogfight. WebGL pending | BELOW |
 | RV2-04 | Inside the monthly limit | Under 150 build minutes a month | [77 minutes used through Windows #2](../reports/2026-12-27-offline-capture/README.md), 73 left | MEETS |
 
 ### R3 · Before-and-after clips
@@ -309,8 +309,8 @@ The places where the game is built, measured, watched and judged.
 | RV3-02 | First Contact preview | Retain earlier browser previews and use new WebGL builds for stills | Earlier runs remain available. DAYBREAK accepts eight verified chapter views | PUBLISHER TESTED |
 | RV3-03 | First Contact offline recording | 2–3 minutes at 60 fixed steps a second with game sound | [ORBIT · Windows #2](../reports/2026-12-27-offline-capture/README.md) · 9,607 frames, 160.117 seconds, bedroom through map | MEETS (capture) |
 | RV3-04 | The Hum through Day 2 | 2–3 minutes at 60 fixed steps with sound and 29 chapter markers | Older take ends at the map. SUNRISE capture code follows the flight, bedtime and sunrise | NOT MEASURED |
-| RV3-05 | Town Drive full trip | 2–3 minutes at 60 fixed steps with sound and moving spring steering | Pilot covers the round trip, 0 verified movies | NOT MEASURED |
-| RV3-06 | Dogfight victory and restart | 2–3 minutes at 60 fixed steps with the five recorded flight sounds | Pilot checks playing loops, brake and roll, 0 verified movies | NOT MEASURED |
+| RV3-05 | Town Drive full trip | 2–3 minutes at 60 fixed steps with sound and moving spring steering | Windows #3 entered the hall and stopped before frame zero. 0 verified movies | NOT MEASURED |
+| RV3-06 | Dogfight victory and restart | 2–3 minutes at 60 fixed steps with the five recorded flight sounds | Windows #3 started the three loops but captured no sound. 0 verified movies | NOT MEASURED |
 
 ### R4 · Code word stamp
 
@@ -355,7 +355,7 @@ The places where the game is built, measured, watched and judged.
 
 ### R11 · Review registers
 
-**What it is:** [REVIEW_ENVIRONMENTS.md](../../REVIEW_ENVIRONMENTS.md), [TEST_ENVIRONMENTS.md](../../TEST_ENVIRONMENTS.md), `npm run review:status`, and this page. **Purpose:** know what exists and what to check. **Serves:** P11. Since December 27 this page is the one list ([D10](#candidates-for-deprecation)). **SUNRISE** · `node tools/environments/board.mjs --check` now covers all eight scenes and 3,336 files. The cloud export maps to the chapter, Town Drive and Dogfight, and offline recording covers First Contact, Town Drive and Dogfight.
+**What it is:** [REVIEW_ENVIRONMENTS.md](../../REVIEW_ENVIRONMENTS.md), [TEST_ENVIRONMENTS.md](../../TEST_ENVIRONMENTS.md), `npm run review:status`, and this page. **Purpose:** know what exists and what to check. **Serves:** P11. Since December 27 this page is the one list ([D10](#candidates-for-deprecation)). **SUNRISE** · `node tools/environments/board.mjs --check` now covers all eight scenes and 3,338 files. The cloud export maps to the chapter, Town Drive and Dogfight, and offline recording covers First Contact, Town Drive and Dogfight.
 
 ### R12 · Story readers and pretend players
 
@@ -435,3 +435,5 @@ Left for the inbox and ledger's writers, so two sessions don't take the same num
 **DAYBREAK · December 27 UTC · HUM-11, TT-02 and RV3-02.** [Save and media checks](../reports/2026-12-27-daybreak/README.md) cover invalid files, the waiting sunrise, a mid-fall exit and the eight browser views. First Contact, Town and chapter tests rose from 249 to 265. The handoff gap stays at 3 until a player passes. No new art or audio.
 
 **SUNRISE · December 27 UTC · AR-05.** The new Arena meter compares the same windup, strike and dodge at four frame rates and one uneven cadence. The combined gap stays at 6. The managed run is above the acceleration growth limit.
+
+**DAYBREAK · December 27 UTC · Windows #3.** [One successful build](https://github.com/paulmalmquist/space_dragon/actions/runs/52057192393) at 9636292 verified the title and all three gameplay routes in the archive. RV2-03 advances from one verified scene to three. [Town Drive](https://github.com/paulmalmquist/space_dragon/actions/runs/52059106748) and [Dogfight](https://github.com/paulmalmquist/space_dragon/actions/runs/52059110265) both reached their first gameplay event then stopped at the first listener read. RV3-05 and RV3-06 have no usable take yet.
