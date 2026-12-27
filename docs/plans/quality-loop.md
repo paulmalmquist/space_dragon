@@ -187,3 +187,5 @@ Newest at the bottom. One entry per cycle.
 SD-155 is in the ledger and the inbox now, pointing here for Paul's words. Still to do when it's safe:
 
 - Astra prompt rules on `main`: the "don't polish what nobody has played" line now has an exception for quality work, as above.
+
+**December 27, First Contact in Unity WebGL.** PULSAR labels the web player and keeps the chapter on Windows. AURORA restores the visible rescue pod and adds original and candidate furniture views. The existing night shift exports and license cards are unchanged. The dashboard builds and the browser route passed. The [receipt](../reports/2026-12-27-first-contact-webgl/README.md) links the footage, comparison and outstanding native checks. No model was made the new default.
