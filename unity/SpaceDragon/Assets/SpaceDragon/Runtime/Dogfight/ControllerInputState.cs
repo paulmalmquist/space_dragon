@@ -144,8 +144,11 @@ namespace SpaceDragon.Dogfight
                 }
                 if (result.Zoom && independentBank)
                     result.BankDirection = (sample.LeftShoulder ? 1 : 0) - (sample.RightShoulder ? 1 : 0);
-                else if (sample.LeftShoulder && !previous.LeftShoulder) result.RollDirection = -1;
-                else if (sample.RightShoulder && !previous.RightShoulder) result.RollDirection = 1;
+                else if (sample.LeftShoulder != sample.RightShoulder)
+                {
+                    if (sample.LeftShoulder && !previous.LeftShoulder) result.RollDirection = -1;
+                    if (sample.RightShoulder && !previous.RightShoulder) result.RollDirection = 1;
+                }
             }
             previous = sample;
             return result;

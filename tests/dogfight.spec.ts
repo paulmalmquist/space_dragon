@@ -173,9 +173,16 @@ test('home launcher, retry, reload and return preserve existing checkpoints; ass
   await page.goto('./');
   await page.getByRole('button', { name: 'Play quietly', exact: true }).click();
   await page.keyboard.press('Space');
-  const saved = await page.evaluate(() => ({ ...localStorage }));
-  expect(Object.keys(saved)).toContain('space-dragon.checkpoint.v2');
+  // First Contact can legitimately save an idle hint while a slow browser
+  // waits for the link. Snapshot at the document boundary, before lab code runs.
+  await page.addInitScript(() => {
+    Object.defineProperty(window, '__checkpointOnEntry', { value: { ...localStorage } });
+  });
   await page.getByRole('link', { name: 'Dogfight Lab' }).click();
+  await expect(page).toHaveURL(/\/dogfight\//);
+  const saved = await page.evaluate(() => Reflect.get(window, '__checkpointOnEntry') as Record<string, string>);
+  expect(JSON.parse(saved['space-dragon.checkpoint.v2'])).toMatchObject({ phase: 'signal', flags: { signalSeen: true } });
+  expect(await page.evaluate(() => ({ ...localStorage }))).toEqual(saved);
   await expect(page.locator('#game')).toHaveAttribute('data-ready', 'true', { timeout: 30_000 });
   await page.keyboard.press('Enter');
   await page.keyboard.press('Escape');

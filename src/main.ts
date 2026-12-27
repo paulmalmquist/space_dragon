@@ -1,3 +1,4 @@
+import { labelReference } from './reference-label.ts';
 import './style.css';
 import { createHomeWalk } from './ui/home-walk';
 import { createAssemblyUI } from './ui/assembly-ui';
@@ -18,6 +19,8 @@ import { loadExploration, saveExploration } from './game/exploration-save';
 import { connectVisualControls } from './ui/visual-controls';
 import { createControllerInput } from './game/gamepad';
 import type { ControllerConnection } from './game/gamepad';
+
+labelReference('First Contact');
 
 document.querySelector<HTMLDivElement>('#app')!.innerHTML = `
   <header class="masthead">

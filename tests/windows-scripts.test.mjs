@@ -62,7 +62,7 @@ test('the play menu opens the newest finished game and skips a failed build', { 
   const line = name => menu.split(/\r?\n/).find(l => l.includes(name));
   assert.match(line('Space Dragon Story'), /^  1 .*built Dec 25, 12:05 PM/);
   assert.match(line('garden center'), /built Dec 25, 12:05 PM/);
-  assert.match(line('Arena with Dad'), /built Dec 21, 5:29 PM/);
+  assert.match(line('Arena with Dad'), /ARCHIVE UNSTAMPED built Dec 21, 5:29 PM/);
   assert.match(line('Dogfight'), /not built yet/);
   // The first steps and return key fit above the prompt in an 80x24 window.
   assert.match(menu, /Story +Arrows.*Enter/);
@@ -74,4 +74,74 @@ test('the play menu opens the newest finished game and skips a failed build', { 
   assert(rows.length < 24 && rows.every(row => row.length < 80));
   // Story first, then seven standalone programs. Orbit opens from Liftoff.
   assert.equal(menu.match(/^ {2}\d /gm).length, 1 + new Set(Object.values(exe)).size);
+});
+
+test('the Windows menu identifies each player separately, including archive and unknown builds', { skip }, t => {
+  const parent = mkdtempSync(join(tmpdir(), 'sd-labels-'));
+  t.after(() => rmSync(parent, { recursive: true, force: true }));
+  const repo = join(parent, 'game');
+  const local = join(repo, 'unity/SpaceDragon/Builds');
+  const archive = join(parent, 'Space Dragon players/earlier/Builds');
+  mkdirSync(local, { recursive: true });
+  const git = (...args) => execFileSync('git', args, { cwd: repo, encoding: 'utf8' }).trim();
+  git('init', '-q');
+  git('-c', 'user.name=Test', '-c', 'user.email=test@example.invalid', 'commit', '--allow-empty', '-qm', 'checkout');
+  const head = git('rev-parse', 'HEAD');
+  // Even two stamps with the same displayed prefix must compare all 40 digits.
+  const other = head.slice(0, -1) + (head.endsWith('0') ? '1' : '0');
+  function put(root, path, commit, overrides = {}) {
+    const folder = dirname(join(root, path));
+    mkdirSync(folder, { recursive: true });
+    writeFileSync(join(root, path), 'player');
+    writeFileSync(join(folder, 'build-receipt.json'), JSON.stringify({
+      result: 'Succeeded', target: 'StandaloneWindows64', output: 'Builds/' + path, ...overrides,
+    }));
+    writeFileSync(join(folder, 'build-code-word.json'), JSON.stringify({ codeWord: 'ORBIT', commit }));
+  }
+  put(local, player, head);
+  put(local, exe.RelayRun, other);
+  put(local, exe.Dogfight, head, { target: 'WebGL' });
+  put(archive, exe.Dogfight, other);
+  put(local, exe.LukeArena, head, { output: 'Builds/' + exe.Dogfight });
+  put(local, exe.FirstContact, 'local');
+  put(local, exe.LukePlayground, head.slice(0, 7));
+  put(local, exe.LaunchLab, head);
+  writeFileSync(join(dirname(join(local, exe.LaunchLab)), 'build-code-word.json'), '{');
+  const list = () => pwsh('-File', 'tools/play/menu.ps1', '-Repo', repo, '-List');
+  const menu = list();
+  assert(menu.includes('Unity Windows  |  checkout ' + head.slice(0, 8)));
+  assert.match(menu, /combined Story.*standalone players/);
+  assert.match(menu, /Space Dragon Story +SAME SHA ORBIT [0-9a-f]{8}/);
+  assert.match(menu, /Dogfight +ARCHIVE OTHER SHA ORBIT [0-9a-f]{8}/);
+  assert.match(menu, /Relay Run +OTHER SHA ORBIT [0-9a-f]{8}/);
+  assert.match(menu, /Arena with Dad +not built yet/);
+  assert.equal(menu.match(/UNSTAMPED built/g).length, 3);
+  assert(menu.trimEnd().split(/\r?\n/).every(row => row.length < 80));
+  rmSync(join(repo, '.git'), { recursive: true, force: true });
+  const offline = list();
+  const story = pwsh('-Command', `
+    function Read-Host { throw 'The shortcut must open Story directly' }
+    function Start-Process { Write-Host "Selected $args" }
+    & './tools/play/menu.ps1' -Repo '${repo.replaceAll("'", "''")}'
+  `);
+  assert.match(story, /Opening Space Dragon Story +\| +NO GIT ORBIT.*Selected .*SpaceDragonStory\.exe/s);
+  assert.match(offline, /Dogfight +ARCHIVE NO GIT ORBIT/);
+  assert.doesNotMatch(offline, /SAME SHA|OTHER SHA/);
+
+  // A rebuild can move the player between displaying the menu and pressing 4.
+  // Refresh the menu instead of silently launching the archived copy.
+  put(local, exe.Dogfight, head);
+  const psPath = path => "'" + path.replaceAll("'", "''") + "'";
+  const changed = pwsh('-Command', `
+    $global:asked = $false
+    function Read-Host {
+      if ($global:asked) { return 'q' }
+      $global:asked = $true
+      Rename-Item -LiteralPath ${psPath(join(local, exe.Dogfight))} -NewName 'pending.exe'
+      return '4'
+    }
+    function Start-Process { throw 'Launched a different build' }
+    & './tools/play/menu.ps1' -All -Repo ${psPath(repo)}
+  `);
+  assert.match(changed, /Dogfight +NO GIT ORBIT.*available build changed.*Dogfight +ARCHIVE NO GIT ORBIT/s);
 });

@@ -12,13 +12,27 @@
 
 ## Which version should I open?
 
+[**Watch Unity clips by scene**](https://github.com/paulmalmquist/space_dragon/tree/lenovo/results/docs/reports/clips) · [VECTOR roll and build checks](docs/reports/2026-12-26-vector/README.md)
+
+| What you want to check | Where to start | Identity and limits |
+| --- | --- | --- |
+| The Unity Dogfight roll | `Play Space Dragon.cmd -All` → 4 for diagnostics. The default shortcut opens Story. | Check **Dogfight · VECTOR** and the revision containing the fix, or a later build containing it. A launch date alone cannot identify the player. |
+| Lighting, materials or frame time | The matching Unity Windows player on the target GPU | Measure during live play with capture off. Offline recording fixes the simulation step. |
+| Web screenshots, web clips and the family site | An actual Unity WebGL export with a matching build stamp | The configured cloud scene is First Contact. Its existing movies are silent. New automated web checks currently take stills. Web delivery does not establish Windows performance. |
+| Windows movies | The verified recording from the named scene and revision | Scripted films include their own playback rate. The results branch can hold captures from cloud machines too. |
+| Historical mechanics | Browser development and preview servers, standalone HTML | Dogfight uses Three.js. First Contact, Town Drive, Arena and Relay Run use Babylon.js. The persistent **Reference** label identifies these labs. Each origin or offline copy may have a separate save. |
+
+Match **scene, engine, code word and revision** before treating any two results as the same build. F2 displays the change list in Unity. **SAME SHA** compares the installed revision to the local checkout only. **OTHER SHA** flags a different revision. **ARCHIVE** means a saved player from the shelf. **UNSTAMPED** and **NO GIT** leave a comparison unverified. No local menu label proves a build is the newest on GitHub. Existing copies need a rebuild to display new labels.
+
+The earlier inventory below describes the old entry points and remaining device checks.
+
 **Phase 0 · SD-148.** [Windows runner and offline dashboard](tools/phase0/README.md) for the eight integrated Unity scenes. [Scene receipts](docs/reports/2026-12-21-phase-0/README.md) distinguish engine-free test counts, player tests, frame times and footage. The Windows run remains pending.
 
 **Production review · SD-112.** [Record Space Dragon.cmd](Record%20Space%20Dragon.cmd) builds the [Unity Windows journey](docs/reports/2026-12-19-native-immersion.md), runs the rehearsal with a dedicated save and opens the private gallery and movies folder. [Review Space Dragon.cmd](Review%20Space%20Dragon.cmd) runs just the 17-view rehearsal. Both use the same player target. Keep older browser comparisons separate.
 
 | Question | Start here | What the result tells us |
 | --- | --- | --- |
-| Can a child follow the signal and get home? | **First Contact** desktop HTML or browser root | [Story through Assembly](docs/reports/2026-12-18-space-blocks.md), one restored note and a saved installation. |
+| Can a child follow the signal and get home? | Unity First Contact for the current game. Desktop HTML or the browser root for the historical reference | [Story through Assembly](docs/reports/2026-12-18-space-blocks.md), one restored note and a saved installation. |
 | Does the house feel familiar? | **Explore home** for both floors, **House tour** for the 15 close-ups, **Walk around** for practice | Confirm the measured footprint before revising the older practice geometry. |
 | Can I walk from inside to the driver’s seat? | [Windows Town Drive](docs/reports/2026-12-18-unity-journey.md) via `Start Space Dragon.cmd` | Fresh start in the hall. Open the door, round the van, board and release W. |
 | Can I find the piece at Home Depot? | Same Unity session, hold W with the guide and press F at the stop near Jog and Lantana | Check the assisted parking, crossing, plant tables, aisle 55, pickup and return to the van. |

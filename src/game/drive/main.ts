@@ -1,3 +1,4 @@
+import { labelReference } from '../../reference-label.ts';
 import { Departure, threshold, walkLength } from './departure';
 import { parkedDrive, stepDriveway, stepFirstBend, drivewayGuide } from './driveway';
 import { createThresholdAudio } from './threshold-audio';
@@ -20,6 +21,8 @@ import { createInset, driveFeedback, roadName, turnGuide } from './route-guide';
 import { createPowertrain } from './powertrain';
 import { NEIGHBORHOOD_CONTEXT } from './neighborhood-context';
 import { DRIVE_JUNCTIONS } from './junctions';
+
+labelReference('Town Drive');
 
 const $ = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T;
 document.querySelector('#app')!.innerHTML = `<div class="drive-shell">

@@ -20,6 +20,26 @@ namespace SpaceDragon.Dogfight.Tests
             Assert.That(camera.FieldOfView,Is.EqualTo(74).Within(.1f));
             camera.Tick(0,flight,true,true);Assert.That(camera.FieldOfView,Is.EqualTo(40));
         }
+        [TestCase(-1, false)] [TestCase(1, false)] [TestCase(-1, true)] [TestCase(1, true)]
+        public void ZoomDuringARollKeepsTheDragonCenterInViewWithoutFollowingTheLoop(int direction, bool reduced)
+        {
+            var flight = new FlightState();
+            var camera = new ChaseCameraState();
+            camera.Tick(0, flight, true, false, reduced);
+            flight.RequestRoll(direction);
+            for (int i = 0; i < 100; ++i)
+            {
+                flight.Tick(1f / 60, default);
+                camera.Tick(1f / 60, flight, false, true, reduced);
+                var view = Quaternion.Inverse(camera.Rotation) * (flight.Position - camera.Position);
+                double halfHeight = view.z * System.Math.Tan(camera.FieldOfView * Mathf.Deg2Rad * .5);
+                Assert.That(System.Math.Abs(view.y), Is.LessThan(halfHeight));
+                Assert.That(camera.Anchor.x, Is.Zero.Within(.001f));
+                Assert.That(camera.Anchor.y, Is.Zero.Within(.001f));
+                if (reduced) Assert.That(camera.Lean, Is.Zero);
+            }
+            Assert.That(flight.RollsCompleted, Is.EqualTo(1));
+        }
         [Test] public void CorkscrewDoesNotShakeCameraAnchorAndReducedMotionKeepsLens()
         {
             var flight=new FlightState();var camera=new ChaseCameraState();flight.RequestRoll(1);

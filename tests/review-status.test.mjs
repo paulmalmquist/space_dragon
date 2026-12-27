@@ -52,6 +52,8 @@ test('review status compares content, ignores private files and leaves the works
   assert.equal(report.unity.every(p => p.status === 'missing'), true);
   report.checkout.branch = 'user/<script>';
   const page = reportPage(report);
+  assert.match(page, /Story<\/th>.*Windows only/);
+  assert.match(page, /Three\.js/);
   assert.match(page, /user\/&lt;script&gt;/);
   assert.doesNotMatch(page, /<script>|PRIVATE_/);
   assert.equal(page.match(/<a href=/g).length, 6);
@@ -113,6 +115,9 @@ test('native receipts cannot prove revision parity by timestamps alone', t => {
   assert.equal(native().status, 'mismatch');
   write(receipt, record);
   assert.equal(native().status, 'unknown');
+  assert.equal(native().label, 'Unstamped');
+  write(prefix + 'Builds/Windows/build-code-word.json', { codeWord: 'VECTOR', commit: 'a'.repeat(40) });
+  assert.equal(native().label, 'VECTOR · aaaaaaaa');
   utimesSync(join(root, receipt), 1, 1);
   assert.equal(native().status, 'stale');
 });

@@ -66,6 +66,17 @@ namespace SpaceDragon.Dogfight.Tests
             Assert.That(repeated.Fire && repeated.Boost && repeated.Break, Is.True, "Continuous controls stay held; deliberate calls do not repeat.");
         }
 
+        [Test] public void OppositeShouldersDoNotChooseASideOrSpendOnRelease()
+        {
+            var state = Armed(); var sample = Neutral;
+            sample.LeftShoulder = sample.RightShoulder = true;
+            Assert.That(state.Read(sample, .02f, ControllerContext.Flight).RollDirection, Is.Zero);
+            sample.RightShoulder = false;
+            Assert.That(state.Read(sample, .02f, ControllerContext.Flight).RollDirection, Is.Zero);
+            Release(state);
+            Assert.That(state.Read(sample, .02f, ControllerContext.Flight).RollDirection, Is.EqualTo(-1));
+        }
+
         [TestCase(true, -1)] [TestCase(false, 1)]
         public void ShoulderRollsAreFreshPressesAndZoomModifierBanksWithoutRolling(bool left, int roll)
         {

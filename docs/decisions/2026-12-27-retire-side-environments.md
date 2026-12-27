@@ -23,7 +23,7 @@ Retired means no longer offered, built or kept in step. Code and history stay in
 | D5 | Relay Run as its own program | Gone from the title (it was in Practice) and from the default shortcut | Folding its district and bridge swing into the Playground or chapter 4 |
 | D8 | Separate ability labs that were never built | Marked in the handoff and the Dojo brief. The Campaign Harness stays | Nothing |
 | D9 | The proposed 24-option review menu | Marked in REVIEW_ENVIRONMENTS | Nothing |
-| D10 | Three overlapping scene lists | The master list is the one list. REVIEW_ENVIRONMENTS and TEST_ENVIRONMENTS say so at the top and keep their commands and hand checks | TEST_ENVIRONMENTS can't be regenerated until a file added on December 27 gets a scene in `tools/environments/routes.mjs` |
+| D10 | Three overlapping scene lists | The master list is the one list. REVIEW_ENVIRONMENTS and TEST_ENVIRONMENTS say so at the top and keep their commands and hand checks | Resolved in [VECTOR](../reports/2026-12-26-vector/README.md). The generated checklist passes again |
 | D11, D12 | Merged and old side branches | 24 branches checked and listed | GitHub refused the deletion from this session. `feat/town-drive-lab` is kept: two of its files exist nowhere else |
 | D13 | Finished prompts and "keep building" | Prompts 2 to 6 and KEEP_BUILDING.md say retired at the top; AGENTS.md points general work at the master list | Kept in place, not moved, because the generated checklist links prompt 5 |
 

@@ -45,7 +45,8 @@ export const routes = {
   Dogfight: ['Dogfight','Oscar · weapons · repair','Dogfight/Generated/Dogfight.unity',[
     'Check the selected hull and two wing mounts from chase and cockpit views. Roll, dodge, hit with both lasers, charge breath, take damage and repair while steering.',
     'Spell under live flight control. Verify target, hit and repair cues with a reduced HUD and no autopilot. Check sustained combat p95 below 33 ms outside capture.',
-    'Run SD-095 separately on WebGPU and WebGL2. Compare the 11-case baseline, 20 selected cases and four event checkpoints against the matching backend. Check framing separately.'
+    'Run SD-095 separately on WebGPU and WebGL2. Compare the 11-case baseline, 20 selected cases and four event checkpoints against the matching backend. Check framing separately.',
+    'Check the Unity Dogfight stamp first. Tap Q then E separately in chase view, steer through each roll and repeat with zoom engaged mid-roll. Watch the wing and travel turn the same way with a level horizon and a clean exit. Repeat with the controller, reduced motion and after a pause.'
   ]],
   LaunchLab: ['Launch Lab','Pad · flight sequence · skip','LaunchLab/Generated/LaunchLab.unity',[
     'Watch the insert and live Timeline. Try early skip, pause, resume and replay. Test missing video. The live fallback reaches the handoff without losing input.',
@@ -120,7 +121,10 @@ export function route(path) {
       return assign('Shared movement & avatar',...movement);
     }
     if (/^Campaign\//.test(p)) return assign('Campaign memory',home,town,relay);
-    if (/NightShiftSlots/.test(p)) return assign('Night-shift switches',home,town,fight);
+    if (p==='Editor/SpaceDragonCloud.cs') return assign('Cloud export',home);
+    if (p.startsWith('Runtime/OfflineFilm/')) return assign('Windows gameplay recording',home,town,fight);
+    if (p.startsWith('Runtime/NightShift/') || p==='Editor/NightShiftImport.cs' || /NightShiftSlots/.test(p))
+      return assign('Night-shift switches',home,town,fight);
     if (/^Generated\/|^Imported\/|Contact|PodPresentation|PodMaterial|WebGLTemplates\/SpaceDragon|SpaceDragonBridge/.test(p))
       return assign(/pod|signal|projection/i.test(p)?'Pod, SOS & projection':'Opening & house',home);
     if (/^PhaseZeroProbe|^Plugins\/|^DefaultVolume|^UniversalRender|^Editor\/Gltf|\.asmdef$/.test(p))
