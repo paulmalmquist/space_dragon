@@ -7,7 +7,7 @@ Unity recordings only. Three.js Dogfight and the Babylon.js labs are separate br
 | First Contact | [Windows · ORBIT · a471c25 · 60 fps](https://github.com/paulmalmquist/space_dragon/raw/lenovo/results/docs/reports/clips/2026-12-27T03-02-35-822Z-ORBIT-Unity-Windows-a471c2500f11-first-contact-60fps/ORBIT-Unity-Windows-a471c2500f11-first-contact-60fps.mp4) |
 | The Hum | [Windows · DAYBREAK · 9636292 · 60 fps](https://github.com/paulmalmquist/space_dragon/raw/lenovo/results/docs/reports/clips/2026-12-27T06-17-13-230Z-DAYBREAK-Unity-Windows-963629259ce4-the-hum-60fps/DAYBREAK-Unity-Windows-963629259ce4-the-hum-60fps.mp4) |
 | Town Drive | No Unity video here |
-| Dogfight | No Unity video here |
+| Dogfight | [Windows · ECHO · e8cb95c · 60 fps](https://github.com/paulmalmquist/space_dragon/raw/lenovo/results/docs/reports/clips/2026-12-27T06-42-03-646Z-ECHO-Unity-Windows-e8cb95c454fa-dogfight-60fps/ECHO-Unity-Windows-e8cb95c454fa-dogfight-60fps.mp4) |
 | Relay Run | No Unity video here |
 | Luke’s Playground | No Unity video here |
 | Luke’s Arena | No Unity video here |
@@ -19,6 +19,20 @@ First Contact follows the bedroom route to the pod and map. The Hum opens in the
 These are scripted captures. Match the scene, engine and revision before comparing builds. Playback speed does not measure frame time.
 
 All captures below are ordered by recording time (UTC). A newer screenshot does not replace an older video.
+
+## Dogfight · ECHO · Unity Windows · 2026-12-27
+
+**[Watch at 60 fps with recorded game sound](https://github.com/paulmalmquist/space_dragon/raw/lenovo/results/docs/reports/clips/2026-12-27T06-42-03-646Z-ECHO-Unity-Windows-e8cb95c454fa-dogfight-60fps/ECHO-Unity-Windows-e8cb95c454fa-dogfight-60fps.mp4)**
+
+2m 41s · 960 × 540 · 9,662 frames · Unity 6000.6.7f1 · [e8cb95c454fa](https://github.com/paulmalmquist/space_dragon/commit/e8cb95c454fad3384ae5307edd6c73e0ea3ad02e)
+
+[Free Dragon Character 3D by Oscar Creativo](https://sketchfab.com/3d-models/free-dragon-character-3d-by-oscar-creativo-443971c0f42a49e5bedc0bfe2b544407) · modified for Space Dragon · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+
+[Earth imagery](https://github.com/paulmalmquist/space_dragon/blob/e8cb95c454fad3384ae5307edd6c73e0ea3ad02e/unity/SpaceDragon/Assets/SpaceDragon/Dogfight/Imported/PlanetSatellite-v001/planet-satellite-v001-NOTICE.txt) · NASA Earth Observatory, NASA Goddard Space Flight Center, Reto Stockli and GEBCO
+
+[Edited flight recordings and licenses](https://github.com/paulmalmquist/space_dragon/blob/e8cb95c454fad3384ae5307edd6c73e0ea3ad02e/unity/SpaceDragon/Assets/SpaceDragon/Dogfight/Imported/AudioOpen/AUDIO_CREDITS.md) · Work With Sounds / Torsten Nilsson, Flixberry Entertainment, Tsorthan Grove and 0new4y
+
+![ECHO · Unity Windows · e8cb95c454fa · gameplay](2026-12-27T06-42-03-646Z-ECHO-Unity-Windows-e8cb95c454fa-dogfight-60fps/ECHO-Unity-Windows-e8cb95c454fa-dogfight-60fps-contact-sheet.jpg)
 
 ## The Hum to Day 2 · DAYBREAK · Unity Windows · 2026-12-27
 

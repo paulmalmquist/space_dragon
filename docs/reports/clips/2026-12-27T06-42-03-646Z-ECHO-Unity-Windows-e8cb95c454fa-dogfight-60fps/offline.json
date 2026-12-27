@@ -1,0 +1,113 @@
+{
+  "codeWord": "ECHO",
+  "commit": "e8cb95c454fad3384ae5307edd6c73e0ea3ad02e",
+  "engine": "Unity Windows",
+  "platform": "WindowsPlayer",
+  "scene": "dogfight",
+  "unityVersion": "6000.6.7f1",
+  "madeAt": "2026-12-27T06:42:03.646Z",
+  "fps": 60,
+  "width": 960,
+  "height": 540,
+  "frames": 9662,
+  "audio": {
+    "source": "Unity GameVoices",
+    "sampleRate": 48000,
+    "channels": 2,
+    "samples": 7729600
+  },
+  "markers": [
+    {
+      "name": "flight",
+      "frame": 0
+    },
+    {
+      "name": "recorded-loops",
+      "frame": 1
+    },
+    {
+      "name": "first-shot",
+      "frame": 47
+    },
+    {
+      "name": "first-hit",
+      "frame": 47
+    },
+    {
+      "name": "recorded-brake",
+      "frame": 139
+    },
+    {
+      "name": "first-roll",
+      "frame": 228
+    },
+    {
+      "name": "recorded-roll",
+      "frame": 229
+    },
+    {
+      "name": "breath",
+      "frame": 282
+    },
+    {
+      "name": "repair",
+      "frame": 538
+    },
+    {
+      "name": "boost",
+      "frame": 539
+    },
+    {
+      "name": "wave-two",
+      "frame": 834
+    },
+    {
+      "name": "missile-hit",
+      "frame": 1267
+    },
+    {
+      "name": "final-wave",
+      "frame": 2129
+    },
+    {
+      "name": "victory",
+      "frame": 3076
+    },
+    {
+      "name": "restart",
+      "frame": 3197
+    }
+  ],
+  "video": "ECHO-Unity-Windows-e8cb95c454fa-dogfight-60fps.mp4",
+  "sha256": {
+    "ECHO-Unity-Windows-e8cb95c454fa-dogfight-60fps.mp4": "e62259037c538bf575bb85e5e7049fa93085b890bfc7bf26d1f657de3e27f933",
+    "ECHO-Unity-Windows-e8cb95c454fa-dogfight-60fps-contact-sheet.jpg": "64ff52bbf54822ea8c43fd19e83d6ac7fd90c18f130477d64956a7f8d3f952ac"
+  },
+  "sheet": "ECHO-Unity-Windows-e8cb95c454fa-dogfight-60fps-contact-sheet.jpg",
+  "sheetFrames": [
+    25,
+    90,
+    154,
+    248,
+    310,
+    553,
+    861,
+    1050,
+    1286,
+    1895,
+    2158,
+    2472,
+    3030,
+    3120,
+    3242,
+    3620,
+    4030,
+    4830,
+    5385,
+    6145,
+    7085,
+    7742,
+    9050,
+    9600
+  ]
+}
