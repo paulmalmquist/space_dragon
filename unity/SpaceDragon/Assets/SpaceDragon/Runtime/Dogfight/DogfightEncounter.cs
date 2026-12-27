@@ -36,6 +36,19 @@ namespace SpaceDragon.Dogfight
         [SerializeField] AnimationClip flightClip, glideClip, boostClip;
         [SerializeField] AudioClip roarClip, breathClip, blastClip, metalClip, surgeClip;
         [SerializeField] AudioClip slowAirClip, fastAirClip, engineLoopClip, rollAirClip, brakeAirClip;
+#if UNITY_EDITOR || UNITY_STANDALONE_WIN
+        // GetData cannot read compressed-in-memory loops. The generated Windows
+        // scene can retain the exact source PCM without modifying the importer.
+        [SerializeField, HideInInspector] byte[] slowAirMaster, fastAirMaster, engineMaster;
+#if UNITY_EDITOR
+        public void KeepFlightLoopsForFilm(byte[] slow, byte[] fast, byte[] engine)
+        {
+            slowAirMaster = slow;
+            fastAirMaster = fast;
+            engineMaster = engine;
+        }
+#endif
+#endif
         [Header("Flight and scene tuning")]
         public FlightTuning FlightSettings = new FlightTuning();
         public Material RockMaterial, ProjectileMaterial, EnemyProjectileMaterial, SalvageMaterial;
@@ -137,6 +150,14 @@ namespace SpaceDragon.Dogfight
             Tactics=new TacticalState(tuning); Flight=new FlightState(FlightSettings); Breath=new BreathState(); salvage=new SalvageField(tuning);
             presentation=gameObject.AddComponent<DragonPresentation>(); presentation.Configure(visualMotion,model,flightClip,glideClip,boostClip,UseAuthoredArmor,UseOrganicDragon,MeasuredDragonProfile,UseSpacecraftDragon);
             damageVfx=gameObject.AddComponent<DamageVfx>(); damageVfx.Configure(playerRoot,presentation);
+#if UNITY_STANDALONE_WIN && !UNITY_EDITOR
+            if (OfflineFilm.GameMix)
+            {
+                OfflineFilm.RegisterLoop(slowAirClip, slowAirMaster);
+                OfflineFilm.RegisterLoop(fastAirClip, fastAirMaster);
+                OfflineFilm.RegisterLoop(engineLoopClip, engineMaster);
+            }
+#endif
             sound=gameObject.AddComponent<DogfightAudio>(); sound.Configure(roarClip,breathClip,blastClip,metalClip,surgeClip); sound.ConfigureRecordedFlight(slowAirClip,fastAirClip,engineLoopClip,rollAirClip,brakeAirClip); sound.UseRecordedFlight(tuning.EnableRecordedFlightSound); sound.UseRealisticSound(tuning.EnableRealisticAudio);
             var hud=gameObject.AddComponent<DogfightHud>(); hud.Configure(this);
             weaponVfx=gameObject.AddComponent<ShipWeaponsVfx>();weaponVfx.Configure(presentation.MuzzleTransform,LaserLeft,LaserRight);

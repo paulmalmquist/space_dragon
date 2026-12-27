@@ -2,6 +2,11 @@ using System;
 using System.Collections.Generic;
 using UnityEngine;
 using Object = UnityEngine.Object;
+#if UNITY_STANDALONE_WIN && !UNITY_EDITOR
+// Bind the existing sound events and controls to the selected film or player output.
+using AudioSource = SpaceDragon.FilmVoice;
+using AudioClip = SpaceDragon.FilmSample;
+#endif
 
 namespace SpaceDragon.TownDrive.Runtime
 {
@@ -32,6 +37,9 @@ namespace SpaceDragon.TownDrive.Runtime
         public TownDriveRoadSound(Transform host, Transform listener)
         {
             this.listener = listener;
+#if UNITY_STANDALONE_WIN && !UNITY_EDITOR
+            if (OfflineFilm.GameMix) OfflineFilm.Ear = listener;
+#endif
             try
             {
                 for (int i = 0; i < clips.Length; i++)
@@ -45,7 +53,11 @@ namespace SpaceDragon.TownDrive.Runtime
                     bool moving = i >= 3;
                     var node = new GameObject(moving ? "Road · passing vehicle " + (i - 2) : "Road · " + (Layer)i);
                     node.transform.SetParent(moving ? host : listener, false);
+#if UNITY_STANDALONE_WIN && !UNITY_EDITOR
+                    var source = sources[i] = new FilmVoice(node);
+#else
                     var source = sources[i] = node.AddComponent<AudioSource>();
+#endif
                     source.playOnAwake = false;
                     source.clip = clips[moving ? (int)Layer.Passing : i];
                     source.loop = true;
@@ -59,7 +71,9 @@ namespace SpaceDragon.TownDrive.Runtime
                     source.rolloffMode = AudioRolloffMode.Linear;
                     source.minDistance = Range;
                     source.maxDistance = Range + 2;
-#if !UNITY_WEBGL
+#if UNITY_STANDALONE_WIN && !UNITY_EDITOR
+                    if (!OfflineFilm.GameMix) filters[i - 3] = node.AddComponent<AudioLowPassFilter>();
+#elif !UNITY_WEBGL
                     filters[i - 3] = node.AddComponent<AudioLowPassFilter>();
 #endif
                 }
@@ -222,7 +236,10 @@ namespace SpaceDragon.TownDrive.Runtime
                 float tone = car.kind == "van" ? .83f : car.kind == "suv" ? .92f : 1;
                 float pitch = tone * (.82f + Mathf.Min(.46f, (float)car.speed * .024f)) * 343 / (343 + radial);
                 float level = candidate.gain * (1 - .63f * enclosure);
-#if !UNITY_WEBGL
+#if UNITY_STANDALONE_WIN && !UNITY_EDITOR
+                if (OfflineFilm.GameMix) voice.LowPass = Mathf.Lerp(7400, 1100, enclosure);
+                else filters[k].cutoffFrequency = Mathf.Lerp(7400, 1100, enclosure);
+#elif !UNITY_WEBGL
                 filters[k].cutoffFrequency = Mathf.Lerp(7400, 1100, enclosure);
 #endif
                 Mix(voice, level, pitch, 1 - Mathf.Exp(-17 * dt));

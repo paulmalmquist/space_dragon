@@ -2,6 +2,10 @@
 
 [Cloud workflow](../../../.github/workflows/first-contact-cloud.yml) · [Current plan](../../../docs/plans/astra/9-unity-in-the-cloud.md) · [Capture and review](../../clip/README.md)
 
+## Sound on the recording runner
+
+The first Town Drive and Dogfight attempts on Windows #3 reached their initial gameplay events but stopped in `AudioRenderer` before picture zero. Use a player that supports `-filmGameMix` for these two scenes. The workflow supplies `--game-mix` to the recorder automatically. The player mixes the active sound engines’ voices in 800 stereo pairs per game step. Speed, pitch, brake, roll, road, pedestrian and action cues follow gameplay. Distance, pan and filtering are approximations of the device mix. Ordinary Windows play continues to use the native audio sources. The Hum uses its existing StoryVoice mix and can still be retrieved from #3. Do not publish game sound files, isolated samples, executables, saves or raw logs.
+
 ## SUNRISE targets
 
 The two manual Unity configurations still run one at a time. Both start with the shared story title. WebGL follows The Hum to the saved map and stops before Town Drive. Windows includes the title, The Hum, Town Drive and Dogfight. The three recording targets select scenes in **one** stamped Windows export. This saves build minutes and keeps all recordings on the same code. There are no new dashboard configurations or player uploads.

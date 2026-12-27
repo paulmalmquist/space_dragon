@@ -1,6 +1,11 @@
 using System;
 using UnityEngine;
 using Object = UnityEngine.Object;
+#if UNITY_STANDALONE_WIN && !UNITY_EDITOR
+// Bind the existing sound events and controls to the selected film or player output.
+using AudioSource = SpaceDragon.FilmVoice;
+using AudioClip = SpaceDragon.FilmSample;
+#endif
 
 namespace SpaceDragon.TownDrive.Runtime
 {
@@ -47,7 +52,11 @@ namespace SpaceDragon.TownDrive.Runtime
         {
             var node=new GameObject("Departure · "+name);
             node.transform.SetParent(root,false);
+#if UNITY_STANDALONE_WIN && !UNITY_EDITOR
+            var output = new FilmVoice(node);
+#else
             var output=node.AddComponent<AudioSource>();
+#endif
             output.playOnAwake=false;
             output.loop=loop;
             output.spatialBlend=0;

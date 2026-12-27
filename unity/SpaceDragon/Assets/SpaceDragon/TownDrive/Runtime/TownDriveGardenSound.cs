@@ -1,6 +1,11 @@
 using System;
 using UnityEngine;
 using Object = UnityEngine.Object;
+#if UNITY_STANDALONE_WIN && !UNITY_EDITOR
+// Bind the existing sound events and controls to the selected film or player output.
+using AudioSource = SpaceDragon.FilmVoice;
+using AudioClip = SpaceDragon.FilmSample;
+#endif
 
 namespace SpaceDragon.TownDrive.Runtime
 {
@@ -54,7 +59,11 @@ namespace SpaceDragon.TownDrive.Runtime
             var node = new GameObject("Garden · " + cue);
             node.transform.SetParent(parent, false);
             node.transform.localPosition = offset;
+#if UNITY_STANDALONE_WIN && !UNITY_EDITOR
+            var source = sources[index] = new FilmVoice(node);
+#else
             var source = sources[index] = node.AddComponent<AudioSource>();
+#endif
             source.playOnAwake = false;
             source.loop = cue == Cue.Breeze || cue == Cue.Fan || cue == Cue.Motor;
             source.dopplerLevel = 0;

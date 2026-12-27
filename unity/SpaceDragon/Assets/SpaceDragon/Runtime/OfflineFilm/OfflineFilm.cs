@@ -36,8 +36,23 @@ namespace SpaceDragon
         byte[] bytes;
 
         // The chapter can render its own decoded takes, including on a machine
-        // without a sound device. Other scenes use Unity's listener mix.
+        // without a sound device. Other scenes default to Unity's listener mix.
         public static Action<float[]> MixStory;
+
+        // Select before the sound engines create their first source. Never swap
+        // clocks or fill missing samples in the middle of a take.
+        public static bool GameMix { get; private set; }
+        public static event Action<float[]> RenderVoices;
+        public static Transform Ear;
+        internal static readonly Dictionary<AudioClip, float[]> LoopData = new Dictionary<AudioClip, float[]>();
+        bool heardGame;
+
+        public static void RegisterLoop(AudioClip clip, byte[] wav)
+        {
+            if (clip == null || clip.channels != 1 || clip.frequency != FilmTrack.Rate)
+                throw new InvalidDataException("Missing recorded flight loop");
+            LoopData.Add(clip, FilmTrack.FlightLoop(wav, clip.samples));
+        }
 
 #if UNITY_STANDALONE_WIN && !UNITY_EDITOR
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
@@ -54,6 +69,7 @@ namespace SpaceDragon
                 return;
             }
             scene = args[i + 1];
+            GameMix = scene != "first-contact" && Array.IndexOf(args, "-filmGameMix") >= 0;
             Time.timeScale = 1;
             Time.captureDeltaTime = Time.fixedDeltaTime = Step;
             QualitySettings.vSyncCount = 0;
@@ -88,9 +104,9 @@ namespace SpaceDragon
             run.width = Screen.width; run.height = Screen.height;
             screen = new Texture2D(run.width, run.height, TextureFormat.RGB24, false);
             audio = File.Open(Path.Combine(folder, "mix.f32le"), FileMode.CreateNew, FileAccess.Write);
-            if (scene == "first-contact")
+            if (scene == "first-contact" || GameMix)
             {
-                run.source = "Unity StoryVoice";
+                run.source = GameMix ? "Unity GameVoices" : "Unity StoryVoice";
                 run.rate = 48000;
                 run.channels = 2;
                 Allocate(2 * (run.rate / Rate));
@@ -132,6 +148,25 @@ namespace SpaceDragon
                 {
                     Fail("Lost a step or changed resolution");
                     yield break;
+                }
+                if (GameMix)
+                {
+                    Array.Clear(pcm, 0, pcm.Length);
+                    RenderVoices?.Invoke(pcm);
+                    foreach (float value in pcm)
+                    {
+                        if (float.IsNaN(value) || float.IsInfinity(value))
+                        {
+                            Fail("Invalid game sample");
+                            yield break;
+                        }
+                        heardGame |= Mathf.Abs(value) > 1e-6f;
+                    }
+                    if (Frame >= Rate * 5 && !heardGame)
+                    {
+                        Fail("Missing game voices");
+                        yield break;
+                    }
                 }
                 previous = Time.frameCount;
                 if (rendering)
@@ -205,6 +240,9 @@ namespace SpaceDragon
             finished = true;
             Application.logMessageReceived -= Observe;
             if (rendering) AudioRenderer.Stop();
+            RenderVoices = null;
+            Ear = null;
+            LoopData.Clear();
             audio?.Dispose();
         }
     }
