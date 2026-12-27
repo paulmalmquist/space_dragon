@@ -1,6 +1,6 @@
 # The family's website
 
-A small website to open on any phone, tablet or computer. The front page plays **Little Lights**. A second page shows each new 3D model beside today's: drag across the picture to compare them.
+A small website to open on any phone, tablet or computer. Little Lights came off on December 27, 2026, at Paul's word. The front page links to one page, which shows each new 3D model beside today's: drag across the picture to compare them.
 
 Railway hosts it from the `family-site` branch, at **[space-dragon-production.up.railway.app](https://space-dragon-production.up.railway.app)**. Anyone with the link can open it, and search engines are asked to skip it.
 
