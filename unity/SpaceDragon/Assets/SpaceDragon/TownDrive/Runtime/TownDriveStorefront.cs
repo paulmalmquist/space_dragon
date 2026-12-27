@@ -445,6 +445,15 @@ namespace SpaceDragon.TownDrive.Runtime
                 Box(Stucco,20,4.3f,22,22,8.6f,39);
                 Box(Orange,20,7.68f,2.4f,22,.57f,.32f);
                 Box(Steel,20,8.68f,22,22.4f,.21f,39.4f);
+                for(int i=0;i<10;i++)
+                {
+                    var at=new Vector3(9.1f+TownDriveStreetProps.GardenBay*(i+.5f),0,.24f);
+                    if(!TownDriveStreetProps.Place(TownDriveStreetProps.GardenFence,parent,at,Vector3.back)) { OldFence(); break; }
+                }
+            }
+
+            void OldFence()
+            {
                 for(int j=0;j<=40;j++)
                     Box(Steel,9.1f+.53f*j,2.67f,.24f,j%4==0?.13f:.052f,5.34f,.13f);
                 for(int j=1;j<6;j+=2) Box(Steel,19.7f,j,.24f,21.4f,.076f,.23f);

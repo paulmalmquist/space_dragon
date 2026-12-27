@@ -22,6 +22,8 @@ namespace SpaceDragon.Dogfight
             {
                 if (!flightStarted)
                 {
+                    if (!HasRecordedFlightSound || rollAirClip == null || brakeAirClip == null)
+                        throw new InvalidOperationException("Missing recorded flight sound.");
                     flightStarted = true;
                     OfflineFilm.Begin();
                     flightFilm.Once("flight");
@@ -46,6 +48,9 @@ namespace SpaceDragon.Dogfight
         {
             if (offlinePilot == null) return;
             flightFilm.Observe(waveState, shotsFired, ordinaryHits, Flight.RollSerial, Dead);
+            if (sound.RecordedLoopsPlaying) flightFilm.Once("recorded-loops");
+            if (sound.RecordedRollPlaying) flightFilm.Once("recorded-roll");
+            if (sound.RecordedBrakePlaying) flightFilm.Once("recorded-brake");
             if (Flight.Boosting) flightFilm.Once("boost");
             if (Tactics.RepairsCompleted > 0) flightFilm.Once("repair");
             if (missileHits > 0) flightFilm.Once("missile-hit");
@@ -183,7 +188,9 @@ namespace SpaceDragon.Dogfight
                             keys.Add(Flight.RollSerial % 2 == 0 ? Key.Q : Key.E);
                             nextRoll = time + 6;
                         }
-                        else if (Tactics.IncomingLockedMissile && Mathf.Abs(turn) > .21f) keys.Add(Key.B);
+                        // Give the recording a short brake even with no incoming missile.
+                        else if ((offline && time >= 1.5f && time < 2.1f) ||
+                            (Tactics.IncomingLockedMissile && Mathf.Abs(turn) > .21f)) keys.Add(Key.B);
                         if (Breath.Phase == BreathPhase.Ready && Breath.LockedIds.Length > 0) keys.Add(Key.Space);
                         else if (Tactics.HasConfirmedLock && Tactics.MissileCharges > 0 && time >= nextMissile)
                         {

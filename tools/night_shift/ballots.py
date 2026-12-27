@@ -32,12 +32,15 @@ MAKER = 'space-dragon-builder'
 
 
 def questions(batch, slots):
-    """The real pairs, plus one that has to be turned down: the right brief beside the wrong car."""
+    """The real pairs, plus one that has to be turned down: the right brief beside the wrong car or the wrong fence."""
     shown = {slot: views(ROOT/'docs/reports'/batch/'views'/BRIEFS[slot]['id']) for slot in slots}
     briefs = {slot: BRIEFS[slot]['brief'] for slot in slots}
     if {'traffic.sedan', 'traffic.van'} <= set(slots):
         shown['decoy'] = [shown['traffic.sedan'][0], shown['traffic.van'][1]]
         briefs['decoy'] = briefs['traffic.sedan']
+    if {'street.fence', 'garden.fence'} <= set(slots):
+        shown['decoy'] = [shown['street.fence'][0], shown['garden.fence'][1]]
+        briefs['decoy'] = briefs['street.fence']
     return shown, briefs
 
 

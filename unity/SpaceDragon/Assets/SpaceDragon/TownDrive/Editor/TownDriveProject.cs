@@ -42,6 +42,7 @@ namespace SpaceDragon.TownDrive.Editor
             VerifyExportFiles(manifest);
             VerifyArtInputs();
             ConfigureTextureImports(manifest);
+            var streetProps = TownDriveStreetPropsImport.Prepare();
             var routeAsset = AssetDatabase.LoadAssetAtPath<TextAsset>(DataPath) ?? throw new FileNotFoundException("Town Drive route export is missing.", DataPath);
             var data = TownDriveJson.Load(routeAsset);
             var sourceCounts = JsonUtility.FromJson<SourceCounts>(routeAsset.text);
@@ -196,7 +197,7 @@ namespace SpaceDragon.TownDrive.Editor
                 wheelSteerNodes = player.GetComponentsInChildren<Transform>(true).Count(node => node.name.StartsWith(manifest.minivan.wheelSteerPrefix, StringComparison.Ordinal)),
                 wheelSpinNodes = player.GetComponentsInChildren<Transform>(true).Count(node => node.name.StartsWith(manifest.minivan.wheelSpinPrefix, StringComparison.Ordinal)),
                 driverEye = driverEye, importedAssets = evidence.ToArray(), anchors = anchorEvidence, materials = materialEvidence,
-                sharedConfigurationDifferences = differences
+                sharedConfigurationDifferences = differences, streetProps = streetProps
             };
             Directory.CreateDirectory("Builds");
             File.WriteAllText(ReceiptPath, JsonUtility.ToJson(receipt, true));

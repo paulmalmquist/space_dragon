@@ -104,3 +104,62 @@ class Film(unittest.TestCase):
         self.assertEqual(picture["nb_frames"], "17")
         self.assertEqual(sound["duration_ts"], 17 * 800)
         self.assertEqual(sound["time_base"], "1/48000")
+
+    def chapter(self):
+        # Opening offsets from ORBIT. Later events are synthetic timings,
+        # including a whole lap over town, landing, bedtime and the day card.
+        positions = [0, 120, 1105, 1993, 2882, 3679, 4287, 5520, 6654, 7123, 7643,
+                     8707, 8804, 8886, 9056, 9161, 9820, 10450, 10720, 11200, 11750,
+                     12300, 13000, 13500, 15100, 15700, 16500, 18100, 18400]
+        return dict(source="Unity StoryVoice", frames=18520, rate=48000, channels=2, markers=[
+            dict(frame=i, name=name) for i, name in zip(positions, film.CHAPTER_WINDOWS, strict=True)
+        ])
+
+    def test_chapter_cut_preserves_every_marker_at_normal_speed(self):
+        take = self.chapter()
+        spans = film.chapter_cut(take)
+        kept = [n for start, end in spans for n in range(start, end)]
+        self.assertTrue(7200 <= len(kept) <= 10800)
+        self.assertEqual(kept, sorted(set(kept)))
+        self.assertEqual(len(kept), take["frames"])
+        self.assertEqual(kept[-1], self.chapter()["frames"] - 1)
+        for before, after in zip(self.chapter()["markers"], take["markers"]):
+            self.assertEqual(before["frame"], kept[after["frame"]], before["name"])
+        self.assertTrue(set(range(8707, 9162)).issubset(kept))
+
+    def test_chapter_cut_rejects_skips_and_backwards_events(self):
+        for index in range(len(film.CHAPTER_WINDOWS)):
+            take = self.chapter()
+            del take["markers"][index]
+            with self.assertRaisesRegex(ValueError, "Day 2"):
+                film.chapter_cut(take)
+        take = self.chapter()
+        take["markers"][2]["frame"] = 1
+        with self.assertRaisesRegex(ValueError, "marker"):
+            film.chapter_cut(take)
+
+    @unittest.skipUnless(shutil.which("ffmpeg") and shutil.which("ffprobe"), "FFmpeg required")
+    def test_picture_and_pcm_use_identical_frame_windows(self):
+        from array import array
+        frames = self.folder / "frames"
+        frames.mkdir()
+        audio = self.folder / "mix.f32le"
+        movie = self.folder / "movie.mp4"
+        # Silence/black, then omitted material, then a bright tone. The first
+        # bright pixel and the onset of the tone must still coincide.
+        subprocess.run(["ffmpeg", "-v", "error", "-f", "lavfi", "-i",
+                        "color=black:size=96x54:rate=60,drawbox=color=white:t=fill:enable='gte(n,18)'",
+                        "-frames:v", "30", "-threads", "1", "-start_number", "0", str(frames / "%06d.jpg")],
+                       check=True)
+        tone = array("f", [.5, .5, .0, .0, -.5, -.5, .0, .0] * 200 * 12)
+        audio.write_bytes(bytes(18 * 800 * 2 * 4) + tone.tobytes())
+        film.mux(frames, audio, 48000, 2, movie, "Cut test", [(0, 6), (15, 27)])
+        read = lambda *args: subprocess.check_output(["ffmpeg", "-v", "error", "-i", str(movie), *args, "-"])
+        pixels = read("-vf", "scale=1:1,format=gray", "-f", "rawvideo")
+        self.assertEqual([x > 128 for x in pixels], [False] * 9 + [True] * 9)
+        samples = array("f", read("-f", "f32le", "-ac", "1"))
+        onset = next(i for i, x in enumerate(samples) if abs(x) > .1)
+        self.assertLess(abs(onset - 9 * 800), 8)
+        streams = json.loads(subprocess.check_output(
+            ["ffprobe", "-v", "error", "-show_streams", "-of", "json", str(movie)]))["streams"]
+        self.assertEqual(streams[1]["duration_ts"], 18 * 800)

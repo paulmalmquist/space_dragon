@@ -6,13 +6,13 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { publish, publishOffline } from '../tools/clip/clip.mjs';
+import { publish, publishOffline, clipIndex } from '../tools/clip/clip.mjs';
 import { offlineEntry, checkTimeline, verifyMovie } from '../tools/clip/offline-capture.mjs';
 
 const routes = {
   'first-contact': 'bedroom downstairs opening-room tower-built pod-arrived yard suit-paul suit-maria suit-luke suit-luna pod-open suit-lyla scan-tail scan-wing scan-legs map-revealed map-complete',
-  'town-drive': 'hall front-door boarding street stop-sign leg-one leg-two store nursery pickup walk-back reboarding returned',
-  'dogfight': 'flight first-roll first-shot first-hit wave-two loss final-wave victory restart',
+  'town-drive': 'hall front-door boarding spring-steering street stop-sign leg-one leg-two store nursery pickup walk-back reboarding returned',
+  'dogfight': 'flight first-roll first-shot first-hit recorded-loops recorded-roll recorded-brake wave-two loss final-wave victory restart',
 };
 const commit = 'abcdef12'.repeat(5);
 const fixture = (scene = 'first-contact') => ({
@@ -54,6 +54,26 @@ test('the three routes require their real beats in order, including bedroom and 
   assert.doesNotThrow(() => offlineEntry(report));
   [report.markers[2], report.markers[3]] = [report.markers[3], report.markers[2]];
   assert.throws(() => offlineEntry(report), /first-hit/);
+});
+
+test('The Hum requires a whole title-to-morning loop while preserving the ORBIT diagnostic', () => {
+  const report = fixture();
+  const names = ['title', ...routes['first-contact'].split(' ').slice(2), 'takeoff',
+    'ring-1', 'ring-2', 'ring-3', 'ring-4', 'ring-5', 'ring-6', 'ring-7', 'landed',
+    'town-selected', 'goodnight', 'next-chapter', 'day-2'];
+  report.markers = names.map((name, frame) => ({ name, frame }));
+  const entry = offlineEntry(report, commit);
+  assert.match(entry.video, /-the-hum-60fps/);
+  for (const marker of report.markers)
+    assert.throws(() => offlineEntry({ ...report, markers: report.markers.filter(m => m !== marker) }));
+  report.markers.at(-1).frame = report.frames;
+  assert.throws(() => offlineEntry(report), /markers/);
+  const index = clipIndex([entry, offlineEntry(fixture('dogfight')), offlineEntry(fixture('town-drive'))], 'example/game');
+  assert.match(index, /The Hum to Day 2 · EMBER · Unity Windows/);
+  assert.match(index, /The Hum \| \[Windows · EMBER/);
+  assert.match(index, /Oscar Creativo/);
+  assert.ok(index.includes('/blob/' + commit + '/unity/SpaceDragon/Assets/SpaceDragon/Dogfight/Imported/AudioOpen/AUDIO_CREDITS.md'));
+  assert.match(index, /NEBULA steering/);
 });
 
 test('packet timestamps catch uneven frame spacing and audio gaps despite unchanged average rates', () => {

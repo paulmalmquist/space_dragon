@@ -1,0 +1,92 @@
+{
+  "helpers": [
+    {
+      "path": "assets/source/night-shift/v1/forge.py",
+      "sha256": "4fa52986e3f380d70647a39e69883f616114849d891bff16c4c40b7ee1564fd8"
+    }
+  ],
+  "slot": "street.pole",
+  "version": 1,
+  "route": "build",
+  "costUSD": 0,
+  "author": "Space Dragon project, Claude procedural source",
+  "license": "Original project work for Space Dragon. No third-party model.",
+  "source": {
+    "path": "assets/source/night-shift/v1/street.py",
+    "sha256": "39604c630262d29ae64ba9f0a74a7221baab5fe71124e3f8bde1f8b2c67cc0d7"
+  },
+  "reference": "TownDriveStreetscape.cs / Lamp",
+  "materials": [],
+  "conversion": "Static glTF 2.0, right-handed Y up, meters, centered at floor. Three independent levels.",
+  "briefHash": "2415492f623d847ced806fbffabf8ec82bedb99d2867debfbf433393df6ad5ef",
+  "files": {
+    "lod0.bin": "14df5f5149790e4c5dfff3b6b9abd77e9b0f0b0f5f9c8ca0a8e1cf9adb595e5f",
+    "lod0.gltf": "76725981b412324000a77cdfbbc007e0e1d93210fac6c666c5e933982093ac77",
+    "lod1.bin": "6d1b0881dfc4656321bc77203fc6649cf13e117abc4be0732d11f76af0e57fb1",
+    "lod1.gltf": "0029752d3f938b9f5434006a22ab19d72f80030b623ed25c3f6eb350dba54a37",
+    "lod2.bin": "b688bd5c4dff065476547b3c499fe56778f3316d0faec287f398f37aa2ca10d2",
+    "lod2.gltf": "7a6fe243cdd4ffa2b54de4c72b1bc76c73ddc07a3f8a875b5dc9bfb8a23807d9",
+    "pole-color.jpg": "1c42869692376ff8851e76d3cb989e724799f35595e60b27d51213a858948741",
+    "pole-normal.jpg": "5d388500759d6edd30f0a6476d53a989ddc1ba2c6c818c64f09aaabcedc20b81",
+    "pole-surface.jpg": "cb900105a1eb16b3f89988d7452f1a5eecdd0d2102268d5fd762e78e5e1378cd"
+  },
+  "levels": [
+    {
+      "triangles": 3924,
+      "textures": {
+        "pole-normal.jpg": [
+          1024,
+          1024
+        ],
+        "pole-color.jpg": [
+          1024,
+          1024
+        ],
+        "pole-surface.jpg": [
+          1024,
+          1024
+        ]
+      },
+      "shells": 43,
+      "geometryBytes": 152920
+    },
+    {
+      "triangles": 1930,
+      "textures": {
+        "pole-normal.jpg": [
+          1024,
+          1024
+        ],
+        "pole-color.jpg": [
+          1024,
+          1024
+        ],
+        "pole-surface.jpg": [
+          1024,
+          1024
+        ]
+      },
+      "shells": 43,
+      "geometryBytes": 89116
+    },
+    {
+      "triangles": 1092,
+      "textures": {
+        "pole-normal.jpg": [
+          1024,
+          1024
+        ],
+        "pole-color.jpg": [
+          1024,
+          1024
+        ],
+        "pole-surface.jpg": [
+          1024,
+          1024
+        ]
+      },
+      "shells": 43,
+      "geometryBytes": 62072
+    }
+  ]
+}

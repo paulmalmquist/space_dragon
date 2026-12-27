@@ -48,5 +48,35 @@
     "source": "src/game/drive/traffic-visuals.ts / traffic van", "anchor": [0,0,0.009], "forward": "+Z",
     "mounts": [{"what": "the roof rack from TownDriveFleetRacks.cs", "x": 0.755, "z": [0.26,-1.36], "y": [1.986,2.112]}],
     "camera": "close pass in traffic", "scan": null
+  },
+  "street.mailbox": {
+    "id": "mailbox", "list": "street", "size": [0.31, 0.57, 1.5265], "close": false, "merge": true, "report": "2026-12-27-street-props",
+    "brief": "A suburban American mailbox beside the road, on a white-painted timber post with a brace. A rounded dark teal metal box, its closed door towards the road, the red flag up. A small concrete pad. No lettering, numbers or badges.",
+    "source": "TownDriveStreetscape.cs / Mailbox", "anchor": [0, 0.025, 0.06], "forward": "+Z",
+    "camera": "driving past at the verge, and walking out of the house", "scan": null
+  },
+  "street.bin": {
+    "id": "bin", "list": "street", "size": [0.65, 0.68, 1.0245], "close": false, "merge": true, "report": "2026-12-27-street-props",
+    "brief": "A two-wheeled household garbage cart, dark green with a lighter green lid, put out at the road with its lid shut. A plain blank sticker. No lettering, numbers or badges.",
+    "source": "TownDriveStreetscape.cs / Collection", "anchor": [0, 0.025, -0.038], "forward": "+Z",
+    "camera": "driving past at the verge", "scan": null
+  },
+  "street.pole": {
+    "id": "pole", "list": "street", "size": [0.48, 1.375, 7.507], "close": false, "merge": true, "report": "2026-12-27-street-props",
+    "brief": "One street light beside a suburban Florida road in daylight, switched off. A tapered grey metal pole on a round concrete footing, a short arm towards the road, one flat lamp head. No lettering.",
+    "source": "TownDriveStreetscape.cs / Lamp", "anchor": [0, 0.025, 0.448], "forward": "+Z",
+    "camera": "driving under it", "scan": null
+  },
+  "street.fence": {
+    "id": "fence", "list": "street", "size": [3.172, 0.172, 1.5], "close": false, "merge": true, "report": "2026-12-27-street-props",
+    "brief": "The white post-and-rail fence beside the gate of a Florida neighborhood, well kept. Square white posts three meters apart and two level white rails. No lettering.",
+    "source": "src/game/drive/neighborhood-world.ts / gate fence", "anchor": [0, 0, 0], "forward": "+Z",
+    "camera": "driving through the gate", "scan": null
+  },
+  "garden.fence": {
+    "id": "pickets", "list": "street", "size": [2.35, 0.23, 5.34], "close": false, "merge": true, "report": "2026-12-27-street-props",
+    "brief": "The tall dark steel fence around the outdoor plants of a garden center. Upright bars between square posts, with level rails, over five meters high. The plants show through it. No lettering.",
+    "source": "TownDriveStorefront.cs / Warehouse, east wing", "anchor": [0, 0, 0], "forward": "+Z",
+    "camera": "arriving and parking at the garden center", "scan": null
   }
 }

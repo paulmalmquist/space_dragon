@@ -83,7 +83,7 @@ namespace SpaceDragon.TownDrive.Editor
         public TownDriveAssetEvidence[] importedAssets;
         public TownDriveAnchorEvidence[] anchors;
         public TownDriveMaterialEvidence[] materials;
-        public string[] sharedConfigurationDifferences;
+        public string[] sharedConfigurationDifferences, streetProps;
     }
     [Serializable] public sealed class TownDriveAssetEvidence
     { public string id, path, sha256; public int meshes, sourceMeshes, expectedImportedMeshes, normalMappedMeshes; public long triangles, sourceTriangles, expectedImportedTriangles; }

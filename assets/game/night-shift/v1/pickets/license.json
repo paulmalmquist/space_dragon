@@ -1,0 +1,92 @@
+{
+  "helpers": [
+    {
+      "path": "assets/source/night-shift/v1/forge.py",
+      "sha256": "4fa52986e3f380d70647a39e69883f616114849d891bff16c4c40b7ee1564fd8"
+    }
+  ],
+  "slot": "garden.fence",
+  "version": 1,
+  "route": "build",
+  "costUSD": 0,
+  "author": "Space Dragon project, Claude procedural source",
+  "license": "Original project work for Space Dragon. No third-party model.",
+  "source": {
+    "path": "assets/source/night-shift/v1/street.py",
+    "sha256": "39604c630262d29ae64ba9f0a74a7221baab5fe71124e3f8bde1f8b2c67cc0d7"
+  },
+  "reference": "TownDriveStorefront.cs / Warehouse, east wing",
+  "materials": [],
+  "conversion": "Static glTF 2.0, right-handed Y up, meters, centered at floor. Three independent levels.",
+  "briefHash": "67adcc5168aea34fa87649fe93efe147681c1033809b24e6bacfbe6ca7d19ab4",
+  "files": {
+    "lod0.bin": "5bbd99531d340cf945412ba7c9871a659a92911a5ff55e10cb0bbfabad2e5293",
+    "lod0.gltf": "b84b62832588a1344f59db6064f1e22f59f92f8d01263c19033ac609cf7104f2",
+    "lod1.bin": "6ad78177ce0282794a28681b56f12f13f214e702fbbc029453685fa5ede71068",
+    "lod1.gltf": "1eebbb33f3a48e7df84daad10e90aaffb105d51ad224d539ec32d4ba0e3b7ff0",
+    "lod2.bin": "f5b62d9c0299a059b7197179a603ca2956b6f225012eb22fdfa6fb94b7cca9d8",
+    "lod2.gltf": "f6d039d1ed6dc76fb7435c16ba1ae1a2d6ca269ebd00e1f79ea284fa4479a371",
+    "pickets-color.jpg": "5dadbd410f677ba24f753f6531492d0a901849fd16457685e8833f8870f3a088",
+    "pickets-normal.jpg": "6794aa44ed7ad393a38bf7b5cbbb5377e417491b87bb99b45114041ac37487e9",
+    "pickets-surface.jpg": "eb884f5cb5e99aae760bc40e7814e12bfe035787e0661746f1ba1ec13caaa23d"
+  },
+  "levels": [
+    {
+      "triangles": 4196,
+      "textures": {
+        "pickets-normal.jpg": [
+          1024,
+          1024
+        ],
+        "pickets-color.jpg": [
+          1024,
+          1024
+        ],
+        "pickets-surface.jpg": [
+          1024,
+          1024
+        ]
+      },
+      "shells": 88,
+      "geometryBytes": 222552
+    },
+    {
+      "triangles": 2076,
+      "textures": {
+        "pickets-normal.jpg": [
+          1024,
+          1024
+        ],
+        "pickets-color.jpg": [
+          1024,
+          1024
+        ],
+        "pickets-surface.jpg": [
+          1024,
+          1024
+        ]
+      },
+      "shells": 88,
+      "geometryBytes": 139368
+    },
+    {
+      "triangles": 1764,
+      "textures": {
+        "pickets-normal.jpg": [
+          1024,
+          1024
+        ],
+        "pickets-color.jpg": [
+          1024,
+          1024
+        ],
+        "pickets-surface.jpg": [
+          1024,
+          1024
+        ]
+      },
+      "shells": 88,
+      "geometryBytes": 123928
+    }
+  ]
+}
