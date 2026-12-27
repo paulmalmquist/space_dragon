@@ -27,6 +27,8 @@ ATTRIBUTION = "© OpenStreetMap contributors · ODbL"
 ATTRIBUTION_URL = "https://www.openstreetmap.org/copyright"
 
 PRIVATE_AMENITIES = {"school", "kindergarten", "childcare", "college", "prep_school"}
+# A building's type alone can point at a school, so these become plain buildings.
+PRIVATE_BUILDING_KINDS = {"school", "kindergarten", "college", "university", "childcare"}
 
 # FDOT Design Manual 210.2 lane widths and MUTCD-era defaults. "default" marks every value the
 # map did not supply, so the check can report how much of the layout is measured.
@@ -138,7 +140,7 @@ class Graph:
 
     def nearest(self, point, allowed=None):
         best = None
-        for node in sorted(self.edges):
+        for node in sorted(self.edges, key=str):
             if allowed is not None and node not in allowed:
                 continue
             d = math.dist(point, self.coords[node])
@@ -147,10 +149,10 @@ class Graph:
         return best
 
     def fastest(self, start, goal):
-        queue = [(0.0, 0.0, start, None)]
-        seen = {}
+        queue = [(0.0, 0, 0.0, start, None)]
+        seen, count = {}, 0
         while queue:
-            seconds, metres, node, prev = heapq.heappop(queue)
+            seconds, _, metres, node, prev = heapq.heappop(queue)
             if node in seen:
                 continue
             seen[node] = (prev, metres, seconds)
@@ -161,7 +163,8 @@ class Graph:
                 return list(reversed(path)), metres, seconds
             for nxt, m, s, _ in self.edges.get(node, []):
                 if nxt not in seen:
-                    heapq.heappush(queue, (seconds + s, metres + m, nxt, node))
+                    count += 1
+                    heapq.heappush(queue, (seconds + s, count, metres + m, nxt, node))
         return None
 
     def reachable(self, start):
@@ -258,7 +261,9 @@ def build_layout(raw: dict, config: dict, repo_root: Path) -> dict:
             }
             roads.append(road)
             road_points[e["id"]] = pts
-            nodes = e.get("nodes") or list(range(len(pts)))
+            # Shared OSM node ids join the network. Without them (an answer printed without node
+            # lists), points that coincide to the centimetre join instead.
+            nodes = e.get("nodes") if len(e.get("nodes") or []) == len(pts) else [("xz", round(x, 2), round(z, 2)) for x, z in pts]
             if tags.get("oneway") == "-1":
                 nodes, pts = list(reversed(nodes)), list(reversed(pts))
             speed = road["maxspeedMph"] * 0.44704
@@ -278,7 +283,8 @@ def build_layout(raw: dict, config: dict, repo_root: Path) -> dict:
                 levels = parse_float(tags.get("building:levels"))
                 height = parse_float(tags.get("height"))
                 buildings.append({
-                    "id": e["id"], "kind": tags.get("building", "yes"),
+                    "id": e["id"],
+                    "kind": "yes" if tags.get("building") in PRIVATE_BUILDING_KINDS else tags.get("building", "yes"),
                     "levels": int(levels) if levels else None,
                     "height": r2(height if height else (levels * 3.2 if levels else 4.5)),
                     "heightSource": "osm" if height else ("levels" if levels else "default"),
@@ -337,6 +343,7 @@ def build_layout(raw: dict, config: dict, repo_root: Path) -> dict:
             route["legs"].append({"from": a, "to": b, "found": False})
             continue
         path, metres, seconds = found
+        straight = math.dist(graph.coords[attach[a]], graph.coords[attach[b]])
         names = []
         for n1, n2 in zip(path, path[1:]):
             road = next(r for nb, _, _, r in graph.edges[n1] if nb == n2)
@@ -344,10 +351,18 @@ def build_layout(raw: dict, config: dict, repo_root: Path) -> dict:
             if not names or names[-1] != name:
                 names.append(name)
         route["legs"].append({"from": a, "to": b, "found": True, "lengthM": r2(metres),
-                              "seconds": r2(seconds), "streets": names,
+                              "seconds": r2(seconds), "straightM": r2(straight), "streets": names,
                               "points": [[r2(c) for c in graph.coords[n]] for n in path]})
         route["lengthM"] = r2(route["lengthM"] + metres)
         route["seconds"] = r2(route["seconds"] + seconds)
+
+    # Mapped speed limit per street name, by the longest mapped length, for DriveSignage.PostedMph.
+    by_name = {}
+    for r in roads:
+        if r["name"] and r["speedSource"] == "osm":
+            tally = by_name.setdefault(r["name"], {})
+            tally[r["maxspeedMph"]] = tally.get(r["maxspeedMph"], 0.0) + polyline_length(r["points"])
+    street_limits = {name: max(sorted(t.items()), key=lambda kv: kv[1])[0] for name, t in sorted(by_name.items())}
 
     xs = [p[0] for r in roads for p in r["points"]] or [0.0]
     zs = [p[1] for r in roads for p in r["points"]] or [0.0]
@@ -362,7 +377,7 @@ def build_layout(raw: dict, config: dict, repo_root: Path) -> dict:
         "sourceElements": len(elements),
         "extent": {"minX": r2(min(xs)), "maxX": r2(max(xs)), "minZ": r2(min(zs)), "maxZ": r2(max(zs))},
         "roads": roads, "buildings": buildings, "water": water,
-        "trafficSignals": signals, "stopSigns": stop_signs,
+        "trafficSignals": signals, "stopSigns": stop_signs, "streetLimitsMph": street_limits,
         "stops": stops, "privacy": exclusion_report, "route": route,
     }
     layout["contentHash"] = sha256({k: v for k, v in layout.items() if k != "contentHash"})

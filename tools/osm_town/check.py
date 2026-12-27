@@ -43,7 +43,9 @@ def run(layout: dict, min_roads: int = 1, deny: list[str] | None = None) -> dict
     keys = [k for _, k, _ in walk(layout)]
     check("no address tags", not any(str(k).startswith("addr") for k in keys))
     text = json.dumps(layout, ensure_ascii=False).lower()
-    check("no school features", '"amenity"' not in text and "kindergarten" not in text)
+    kinds = {b["kind"] for b in layout["buildings"]}
+    check("no school features", '"amenity"' not in text and not (kinds & osm_town.PRIVATE_BUILDING_KINDS)
+          and "kindergarten" not in text)
     hits = sum(1 for word in (deny or []) if word and word.lower() in text)
     check("local deny list", hits == 0, f"{len(deny or [])} entries, {hits} found")
     schools = [s for s in layout["stops"] if s["role"].startswith("school")]
@@ -62,6 +64,10 @@ def run(layout: dict, min_roads: int = 1, deny: list[str] | None = None) -> dict
     route = layout["route"]
     check("every stop reached", route["complete"] and all(leg["found"] for leg in route["legs"]),
           f"{len(route['legs'])} legs, {route['lengthM']} m, {route['seconds']} s at mapped or default limits")
+    check("route no shorter than straight lines",
+          all(leg["lengthM"] + 1 >= leg["straightM"] for leg in route["legs"] if leg["found"]),
+          "; ".join(f"{leg['from']}→{leg['to']} {leg['lengthM']:.0f} m road / {leg['straightM']:.0f} m straight"
+                    for leg in route["legs"] if leg["found"]))
     missing = [s["role"] for s in layout["stops"] if s.get("missing")]
     check("every stop found", not missing, f"missing roles: {missing}")
 
@@ -73,7 +79,11 @@ def run(layout: dict, min_roads: int = 1, deny: list[str] | None = None) -> dict
     measures = {"roadKm": round(total / 1000, 2), "speedMappedShare": share("speedSource"),
                 "lanesMappedShare": share("lanesSource"), "buildings": len(layout["buildings"]),
                 "buildingsWithHeight": sum(1 for b in layout["buildings"] if b["heightSource"] != "default"),
-                "trafficSignals": len(layout["trafficSignals"]), "stopSigns": len(layout["stopSigns"])}
+                "trafficSignals": len(layout["trafficSignals"]), "stopSigns": len(layout["stopSigns"]),
+                "streetLimitsMph": layout.get("streetLimitsMph", {})}
+    route_names = {n for leg in route["legs"] for n in leg.get("streets", [])}
+    measures["routeStreetLimitsMph"] = {n: v for n, v in measures["streetLimitsMph"].items() if n in route_names}
+    measures.pop("streetLimitsMph")
     if "driveComparison" in layout:
         dc = layout["driveComparison"]
         measures["driveInventedShare"] = dc["inventedShare"]

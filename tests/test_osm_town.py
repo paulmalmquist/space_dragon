@@ -69,6 +69,11 @@ class LayoutTests(unittest.TestCase):
         elm = next(r for r in layout["roads"] if r["name"] == "Elm Lane")
         self.assertEqual(elm["speedSource"], "default")
 
+    def test_mapped_limits_by_street_name(self):
+        limits = build()["streetLimitsMph"]
+        self.assertEqual(limits["Main Street"], 40.0)
+        self.assertNotIn("Elm Lane", limits)
+
     def test_one_way_streets_are_routed_one_way(self):
         raw = {"elements": [
             {"type": "way", "id": 1, "nodes": [1, 2], "tags": {"highway": "residential", "oneway": "yes"},
@@ -83,6 +88,25 @@ class LayoutTests(unittest.TestCase):
         self.assertIsNotNone(graph.fastest(1, 2))
         self.assertIsNone(graph.fastest(2, 1))
         self.assertTrue(layout["roads"][0]["oneway"])
+
+    def test_without_node_lists_coinciding_points_join_the_network(self):
+        raw = make_tiny_town.town()
+        for e in raw["elements"]:
+            e.pop("nodes", None)
+        layout = build(raw=raw)
+        self.assertTrue(layout["route"]["complete"])
+        self.assertTrue(check.run(layout, 5)["pass"])
+        self.assertEqual(layout["route"]["lengthM"], build()["route"]["lengthM"])
+
+    def test_a_school_building_becomes_a_plain_building(self):
+        raw = make_tiny_town.town()
+        raw["elements"].append(make_tiny_town.way([(0, 900), (20, 900), (20, 920), (0, 920), (0, 900)], {"building": "school"}))
+        kinds = {b["kind"] for b in build(raw=raw)["buildings"]}
+        self.assertNotIn("school", kinds)
+
+    def test_every_leg_is_at_least_its_straight_line(self):
+        for leg in build()["route"]["legs"]:
+            self.assertGreaterEqual(leg["lengthM"] + 1, leg["straightM"])
 
     def test_missing_errand_is_reported_not_invented(self):
         config = copy.deepcopy(make_tiny_town.CONFIG)

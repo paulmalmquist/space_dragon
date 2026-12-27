@@ -30,7 +30,7 @@ def query(bbox: dict) -> str:
   nwr["shop"~"^(supermarket|doityourself|hardware|garden_centre|department_store)$"]{b};
   node["highway"~"^(traffic_signals|stop)$"]{b};
 );
-out geom tags;"""
+out body geom;"""
 
 
 def main() -> int:
