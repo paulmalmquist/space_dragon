@@ -2,6 +2,10 @@
 
 [Cloud workflow](../../../.github/workflows/first-contact-cloud.yml) · [Current plan](../../../docs/plans/astra/9-unity-in-the-cloud.md) · [Capture and review](../../clip/README.md)
 
+## Build budget
+
+Read the [cloud build budget](../../../docs/plans/quality-loop.md#cloud-build-budget) before `build`, `windows`, `export` or `film`; each one starts a new Unity build. Paul asked on December 27 for fewer builds, one per milestone. Prove changes outside Unity first and fix compile errors locally or on the Lenovo, never by rebuilding here. Batch on the [waiting list](../../../docs/plans/quality-loop.md#waiting-for-next-cloud-build), one build per target a day at most. `inspect`, `logs`, `fetch`, `refilm`, `rehearse`, `photos` and `home-check` spend no build minutes. Both targets must stay manual: the client refuses a target with auto-build, a schedule or Cloud Content Delivery switched on.
+
 ## Sound on the recording runner
 
 The first Town Drive and Dogfight attempts on Windows #3 reached their initial gameplay events but stopped in `AudioRenderer` before picture zero. Use a player that supports `-filmGameMix` for these two scenes. The workflow supplies `--game-mix` to the recorder automatically. The player mixes the active sound engines’ voices in 800 stereo pairs per game step. Speed, pitch, brake, roll, road, pedestrian and action cues follow gameplay. Distance, pan and filtering are approximations of the device mix. Ordinary Windows play continues to use the native audio sources. The Hum uses its existing StoryVoice mix and can still be retrieved from #3. Do not publish game sound files, isolated samples, executables, saves or raw logs.
@@ -47,13 +51,13 @@ gh run list --workflow first-contact-cloud.yml --limit 5
 
 Inspect shows the two targets and the current month's project minutes. Logs reads builds 1–3, reducing repeated C# errors to unique locations, codes and identifiers. Add `-f build_number=4` for a single log. Category matches outside the C# diagnostics are clues only. Use the actual result to decide if a build passed.
 
-After merging the fix, request one WebGL export explicitly. The workflow checks the 19 prepared assets, the WebGL assembly boundaries and the automation tests. It submits the GitHub run's exact commit on `build/together`. A normal push does not start a build.
+After merging a fix that the checks above have proven, and only at a milestone, request one WebGL export explicitly. The workflow checks the 19 prepared assets, the WebGL assembly boundaries and the automation tests. It submits the GitHub run's exact commit on `build/together`. A normal push does not start a build.
 
 ```sh
 gh workflow run first-contact-cloud.yml --ref build/together -f operation=build
 ```
 
-Both targets are Windows-hosted. The project's starting balance was [0 of 200 Windows minutes](../../../docs/reports/2026-12-26-cloud-targets/README.md). The service account can read the project's combined build history, including deleted builds. It cannot verify other projects' usage. Count each duration rounded up and stop at 150 minutes for the month. The client waits for a running job, reserves three minutes for cancellation, and caps the next job at the lesser of 35 minutes and the remaining budget after that reserve. It never replays an ambiguous submission. If interrupted, inspect the queue before any further request.
+Both targets are Windows-hosted. The project's starting balance was [0 of 200 Windows minutes](../../../docs/reports/2026-12-26-cloud-targets/README.md). The service account can read the project's combined build history, including deleted builds. It cannot verify other projects' usage. Count each duration rounded up and stop at 150 minutes for the month. The client waits for a running job, reserves three minutes for cancellation, and caps the next job at the lesser of 35 minutes and the remaining budget after that reserve. It refuses to start when fewer than 15 minutes remain after the reserve, since recent exports took 10 to 14 minutes and a capped job is cancelled unfinished. It never replays an ambiguous submission. If interrupted, inspect the queue before any further request.
 
 ## Replay the same export
 

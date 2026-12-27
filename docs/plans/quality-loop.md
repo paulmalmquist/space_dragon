@@ -6,6 +6,40 @@ A fresh session picks the work up from this page. Read it first, then the newest
 
 **Since December 27, every cycle works from the [master list](MASTER_LIST.md).** Paul asked for "measurable progress and standards" tied to his story and vision. The master list names every play and review environment, breaks each into parts with a number to reach, and ranks the gaps. The backlog below is kept as history and for jobs that only the Lenovo can do.
 
+## Cloud build budget
+
+**Read this before any Unity Build Automation request.** Overnight on December 26 to 27, the cloud builds used most of the month's free Windows minutes. Paul, December 27 (CONFIRMED):
+
+> Ok don't build as often then just make adjustments in a way that we can improve with fewer builds
+
+And, on when to build:
+
+> After you feel you've reached a milestone
+
+**The rules**
+
+1. **A normal cycle starts no cloud build.** Prove each change outside Unity first: the C# compile checks (`dotnet run --project tools/unity/web-player-check`), the engine-free state and meter tests, the cloud tests and the browser suites.
+2. **Fix compile errors before the cloud sees them,** with those checks or on the Lenovo. Never iterate by rebuilding in the cloud. WebGL #1 to #3 failed on compile errors that a local check would have caught.
+3. **Batch.** Merged work that only a player can show goes on the waiting list below. Take it off when a build includes it.
+4. **One build per milestone, and the agent judges the milestone.** A milestone is reached when the waiting list, taken together, would let at least one ranked part of the [master list's gap table](MASTER_LIST.md#the-gap-table) get a new number that only a player can give, or would show Paul something new to play. Examples: a Dogfight change that needs DF-10's before-and-after clip, a Town Drive change for TD-04 or TD-12, a model that needs FC-04's in-game vote, a new code word whose What's new list a player should see. One small change, or docs and tools alone, is not a milestone.
+5. **At most one build per target per day.** One Windows x64 export covers all three recording routes (First Contact, Town Drive, Dogfight). Build WebGL only when the change is in First Contact or the family site needs it.
+6. **Reuse before rebuilding.** `fetch`, `refilm`, `rehearse` and `photos` read an existing player and spend no build minutes. `build`, `windows`, `export` and `film` each start a new build.
+7. **Only on free minutes.** Inspect the budget first (`operation=inspect`). The workflow stops for the month at 150 of the 200 free Windows minutes, and since December 27 it also refuses a job when fewer than 15 minutes remain after its 3-minute reserve, because recent exports took 10 to 14 minutes and a capped job is cancelled half-built. Never buy minutes, add a card, or change Build Automation settings in the Unity dashboard. Those are Paul's.
+
+**What the free tier allows.** Unity's [plans page](https://unity.com/products/pricing-updates) lists, for the free Personal plan, 200 Windows minutes (Micro machine), 100 Linux minutes (Micro) and 100 Mac minutes (Standard), with 2 concurrent builds. Unity's [free plan page](https://docs.unity.com/en-us/devops/pricing/free-plan) says it emails the organization owner at 50%, 75% and 90% of the allowance, and that going over the free limit locks the DevOps project to read only until the plan is upgraded. Neither page says on which day the minutes reset. The workflow counts by calendar month in UTC; the dashboard's **Manage organization → Usage allowance** is the authority.
+
+**Used so far (December 2026, from the workflow's own budget lines).** 138 of 150 project minutes, so 138 of the 200 free Windows minutes, 12 left under the cap: WebGL #1 to #8 and Windows x64 #1 to #5. The last two were [Windows #5](https://github.com/paulmalmquist/space_dragon/actions/runs/52071619172) (10 minutes, 114 → 124) and [WebGL #8](https://github.com/paulmalmquist/space_dragon/actions/runs/52073839898) (14 minutes, 124 → 138). Twelve minutes is less than one whole build, so **no more cloud builds this month.** The next one waits for the January allowance and a milestone.
+
+### Waiting for next cloud build
+
+Newest last. Remove a line when a build includes it, with the build number.
+
+| Since | What | Target | Built in |
+| --- | --- | --- | --- |
+| December 27 | APERTURE: Oscar's aim zoom eases in and keeps the ship in frame (`ChaseCameraState`, `DogfightTuning`). In WebGL #8's source, but the web player has no Dogfight, so no player has shown it | Windows x64 (Dogfight route) | Waiting |
+
+Already built, so not waiting: NEBULA steering and the ECHO sound mix (Windows #4, filmed), QUASAR's walk meter (an outside-Unity tool) and its street props (all at version 0, so a build would show nothing new until one wins its vote).
+
 ## What Paul asked for (CONFIRMED, December 25, 2026)
 
 > I want you to just orchestrate the agents to make the game higher quality before we get to my experience
@@ -84,7 +118,7 @@ GTA V pictures stay out of this repository, because it's public and they're not 
 3. **Measure before.** Run the tool named in the part's row and write down the value. If no tool can measure it, building the tool is the job.
 4. **Do it on its own branch.** Models on `art/<name>`, everything else on `quality/<name>`. Pull first. Never rewrite another agent's branch.
 5. **Measure after, and prove it** with every check that runs without Unity, and for models, the workshop's rebuild, photographs and blind vote. Write the before and after values, the status and the new gap score in the part's row on the master list, re-sort the gap table, and add a line to its change log.
-6. **Merge into `build/together`** only when every check passes there. Look changes go in switched off.
+6. **Merge into `build/together`** only when every check passes there. Look changes go in switched off. If only a player can show the change, add it to [Waiting for next cloud build](#waiting-for-next-cloud-build). Start a cloud build only under the [cloud build budget](#cloud-build-budget), at a milestone.
 7. **Give the build a new code word** when the cycle changed anything a player can see, hear or feel, as [Code words](#code-words) says. Docs-only cycles keep the current one.
 8. **Write a line in the log below,** with the code word, the before and after values, and the source and license of anything new.
 9. **Tell the channel** in two or three lines: the code word, what improved, what the checks say, and whether there's anything new to play and how. "Nothing new to play" is a fine answer.

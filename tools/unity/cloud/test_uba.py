@@ -173,6 +173,7 @@ class Builds(unittest.TestCase):
             [target(), response([{"buildtargetid": "other-target"}])],
             [target(), *targets(), history(item(billableTimeInSeconds=None))],
             [target(), *targets(), history(item(billableTimeInSeconds=147*60))],
+            [target(), *targets(), history(item(billableTimeInSeconds=134*60))],
             [target(), *targets(), history(item(), total=2), history(item(), total=2)],
         ):
             with self.assertRaises(uba.Stop):

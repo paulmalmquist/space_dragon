@@ -31,6 +31,9 @@ CONFIG = ("UNITY_KEY_ID", "UNITY_SECRET_KEY", "UNITY_ORG_ID", "UNITY_PROJECT_ID"
 DONE = {"success", "failure", "canceled"}
 ACTIVE = {"created", "queued", "assignedToBuilder", "sentToBuilder", "started", "restarted", "processing"}
 LIMIT = 150
+# Recent exports took 10 to 14 billed minutes. A job capped below this is
+# cancelled before it finishes, which spends minutes and returns no player.
+MIN_JOB = 15
 
 
 class Stop(Exception):
@@ -312,6 +315,9 @@ def preflight(client):
             time.sleep(30)
     if available <= 0:
         raise Stop("Monthly project stop reached or insufficient cancellation reserve.")
+    if available < MIN_JOB:
+        raise Stop(f"Only {available} minutes after the reserve, under the {MIN_JOB} a whole build needs. "
+                   "Wait for next month's allowance.")
     return min(35, available) * 60
 
 
