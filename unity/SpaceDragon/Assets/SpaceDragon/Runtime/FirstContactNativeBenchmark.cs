@@ -38,6 +38,7 @@ namespace SpaceDragon.FirstContact
             public double requestedRunSeconds = SampleSeconds;
             public double observedRunSeconds;
             public int homeFrameCount;
+            public double[] homeIntervalsMs;
             public double homeP95Ms;
             public bool homeWithinBudget;
             public string persistence = "Disabled: no candidate checkpoint reads, writes, or rewards in this explicit benchmark run.";
@@ -194,6 +195,8 @@ namespace SpaceDragon.FirstContact
                     FinishFailure("Home camera was not active.");
                     yield break;
                 }
+                // Preserve order locally so a long frame can be traced to its exact time.
+                report.homeIntervalsMs = intervals.ToArray();
                 intervals.Sort();
                 report.homeFrameCount = intervals.Count;
                 report.homeP95Ms = intervals[(int)Math.Ceiling(intervals.Count * .95) - 1];

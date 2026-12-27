@@ -146,3 +146,9 @@ Choose **photos** on the manual First Contact workflow. Supply the number and fu
 The scene chooses a real moving traffic ID or the first fighter and reports whether the replacement mounted. Both passes use the same pivot, lens, random seed and renderer. Only the second process gets `-nightShiftSlot`. The check rejects a missing replacement, fallback cube, changed camera or pose, mismatched player, wrong size, duplicate frames or a missing subject. Normal gameplay keeps the originals.
 
 Inspect the eight PNGs in `unity-slot-review` for visibility and unintended changes. Keep only the verified manifest and these pictures in the `lenovo/results` checkout under `docs/reports/clips/<UTC>-<word>-Unity-Windows-<12-character commit>-slot-review`, using the manifest timestamp with colons and the decimal point replaced by hyphens. Rebuild the index with `node tools/clip/clip.mjs index <results checkout>`. The workshop checks the filenames and fingerprints and shows the newest complete set beside the WebGL furniture. A comparison alone grants no visual approval. The physical Windows frame budget still applies.
+
+## Exercise the Windows desk benchmark
+
+For the shared BEACON export or later, choose **home-check** with its existing Windows number and full commit. The runner requests the real home benchmark on WARP. It checks a focused Direct3D 11 window, the detailed desk, isolated progress, 60 uncapped seconds and an independent calculation of p95. The action reports the software timing separately and never uploads individual intervals. Passing this check verifies the launch and data. FC-01 requires the physical laptop.
+
+On the Lenovo the existing [benchmark script](../benchmark-windows.ps1) with `-HomeReview` retains the minute in `homeIntervalsMs` in the local `native-home-measurements.json`. Never send the raw report to the results branch.

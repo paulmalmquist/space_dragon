@@ -19,3 +19,9 @@ The local WebGL check requests `sdCapture=1`. That single launch skips the autom
 With the shared executable the benchmark looked for a home scene while the title was still the active scene. The explicit benchmark now bypasses the campaign, loads First Contact once and waits at most 60 seconds for the scene and its visuals together. Direct players keep their loaded scene. The benchmark rejects an offline recording clock and skips normal chapter startup, preferences and checkpoint writes.
 
 Two launcher wiring tests, the Journey reference build and 14 simulated iterator cases passed. The latter included missing and stalled scenes, a bad output folder and both direct and shared launches. The [one-minute procedure](../../../tools/unity/benchmark-windows.ps1) still needs a focused physical Windows player. Keep the raw intervals on the Lenovo.
+
+### Preserve the full minute
+
+The benchmark formerly sorted and discarded the list after computing p95. It now saves all frame intervals in chronological order in the machine-local home report before sorting. Both direct and shared-scene simulated launches returned 3,601 intervals totaling 60.017 simulated seconds. A second calculation matched the reported p95. The 58 cloud tests include rejections for incomplete samples, the wrong camera, capped clocks and mismatched summaries.
+
+The manual `home-check` run uses Direct3D 11 software rendering to exercise the same player entry point. It recomputes p95, prints only aggregates and discards the runner's temporary folder. Only a physical Lenovo run can settle FC-01.
