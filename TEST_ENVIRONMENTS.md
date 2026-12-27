@@ -16,7 +16,7 @@ Use disposable saves. Run a clean build and check the actual Unity test count, t
 
 ### 1 · First Contact
 
-[House · yard · Assembly](unity/SpaceDragon/Assets/SpaceDragon/Generated/FirstContact.unity) · [Route receipt](docs/reports/2026-12-21-phase-0/FirstContact.md) · 418 assigned files
+[House · yard · Assembly](unity/SpaceDragon/Assets/SpaceDragon/Generated/FirstContact.unity) · [Route receipt](docs/reports/2026-12-21-phase-0/FirstContact.md) · 419 assigned files
 
 Player target under `unity/SpaceDragon/Builds/` · `Windows/SpaceDragon.exe`
 
@@ -114,14 +114,14 @@ Player target under `unity/SpaceDragon/Builds/` · `LaunchWindows/SpaceDragonLau
 
 ## Asset groups
 
-3333 unique tracked files in 43 groups. Counts include scripts, settings, source records and comparison assets. Shared files appear once here. Scene assignments identify where to retest a change. They do not establish runtime use. The [offline index](tools/environments/README.md) lists individual files.
+3334 unique tracked files in 43 groups. Counts include scripts, settings, source records and comparison assets. Shared files appear once here. Scene assignments identify where to retest a change. They do not establish runtime use. The [offline index](tools/environments/README.md) lists individual files.
 
 For each affected group, check rights and source, scale, pivots, collisions, material and sound at player distance, reverse travel, performance and rollback. Preserve metadata. Respect [protected items](docs/decisions/2026-12-24-assets-without-review.md).
 
 - [ ] **Assembly & travel sound** · 2 · FirstContact, LaunchLab
 - [ ] **Build stamp & what’s new** · 6 · FirstContact, TownDrive, LukePlayground, LukeArena, RelayRun, Dogfight, LaunchLab, OrbitLab
 - [ ] **Campaign memory** · 6 · FirstContact, TownDrive, RelayRun
-- [ ] **Chapter one, The Hum** · 150 · FirstContact
+- [ ] **Chapter one, The Hum** · 151 · FirstContact
 - [ ] **Cloud export** · 1 · FirstContact, TownDrive, Dogfight
 - [ ] **Combat sound** · 18 · Dogfight
 - [ ] **Combat, HUD & hazards** · 114 · Dogfight

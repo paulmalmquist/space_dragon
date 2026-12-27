@@ -27,6 +27,7 @@ namespace SpaceDragon.FrontDoor
             contact != null && contact.StoryReady ? contact.StoryCheckpoint : null;
         public static bool ViewOpen => contact != null && contact.StoryViewOpen;
         public static bool AtMap => Map && Checkpoint.Stage == BlocksStage.Map;
+        public static bool PlayableMap => AtMap && contact.StoryMapReady;
         public static bool Pod => Checkpoint?.PodOpened == true;
         public static bool Map => Checkpoint?.MapOnline == true;
         public static bool FinishedOpening => Checkpoint?.OpeningComplete == true;

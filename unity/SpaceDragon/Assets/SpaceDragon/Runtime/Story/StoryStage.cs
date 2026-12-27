@@ -49,7 +49,6 @@ namespace SpaceDragon.FirstContact
             Open(new StoryCompany { lens = lens, hero = hero }, chapter, true, offline);
         }
         protected StoryOpening opening;
-        protected Action restorePhysics;
         private Action restoreSettings;
         internal int CurrentBeat => beat;
         internal float BeatSeconds => beatClock;
@@ -458,11 +457,20 @@ namespace SpaceDragon.FirstContact
             watched = 0; frames = 0; worst = 0;
         }
 
+        // Manual simulation belongs to the falling tower alone. A return to
+        // the title can unload the room in the middle of that routine.
+        private Action restorePhysics;
+        protected void BeginFall() => restorePhysics ??= StoryEngine.StepPhysicsOurselves();
+        protected void EndFall()
+        {
+            restorePhysics?.Invoke();
+            restorePhysics = null;
+        }
+
         private void OnDestroy()
         {
+            EndFall();
             if (handedOn) return;
-            // Home can be pressed while the tower is still falling.
-            restorePhysics?.Invoke();
             restoreSettings?.Invoke();
             company?.Release();
         }

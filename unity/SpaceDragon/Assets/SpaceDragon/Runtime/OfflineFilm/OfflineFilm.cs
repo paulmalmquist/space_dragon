@@ -30,7 +30,7 @@ namespace SpaceDragon
         string folder;
         Texture2D screen;
         Stream audio;
-        bool rolling, complete, finished, rendering;
+        bool rolling, complete, finished, rendering, heardListener;
         int previous = -1;
         float[] pcm;
         byte[] bytes;
@@ -134,7 +134,22 @@ namespace SpaceDragon
                     yield break;
                 }
                 previous = Time.frameCount;
-                if (rendering) ReadListener(); // Advance the mix even on omitted stretches of road.
+                if (rendering)
+                {
+                    ReadListener(); // Advance the mix even on omitted stretches of road.
+                    // Both routes have sound within the first ten seconds. A
+                    // headless listener can start successfully and deliver zeroes.
+                    if (!heardListener)
+                    {
+                        foreach (var sample in pcm)
+                            if (Mathf.Abs(sample) > .00001f) { heardListener = true; break; }
+                        if (!heardListener && Frame >= Rate * 10)
+                        {
+                            Fail("No game audio in the first ten seconds");
+                            yield break;
+                        }
+                    }
+                }
                 if (!rolling)
                 {
                     // A cut can last more than five wall-clock minutes under WARP.
