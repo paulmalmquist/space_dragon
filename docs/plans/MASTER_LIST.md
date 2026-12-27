@@ -308,6 +308,9 @@ The places where the game is built, measured, watched and judged.
 | RV3-01 | Dogfight side by side | One per Dogfight build, 1920 × 540 at 30 fps, 30 s | 0 | NOT BUILT |
 | RV3-02 | First Contact preview | Retain earlier browser previews and use new WebGL builds for stills | COMET, PULSAR and AURORA remain available | ARCHIVED |
 | RV3-03 | First Contact offline recording | 2–3 minutes at 60 fixed steps a second with game sound | [ORBIT · Windows #2](../reports/2026-12-27-offline-capture/README.md) · 9,607 frames, 160.117 seconds, bedroom through map | MEETS (capture) |
+| RV3-04 | The Hum through Day 2 | 2–3 minutes at 60 fixed steps with sound and 29 chapter markers | Older take ends at the map. SUNRISE capture code follows the flight, bedtime and sunrise | NOT MEASURED |
+| RV3-05 | Town Drive full trip | 2–3 minutes at 60 fixed steps with sound and moving spring steering | Pilot covers the round trip, 0 verified movies | NOT MEASURED |
+| RV3-06 | Dogfight victory and restart | 2–3 minutes at 60 fixed steps with the five recorded flight sounds | Pilot checks playing loops, brake and roll, 0 verified movies | NOT MEASURED |
 
 ### R4 · Code word stamp
 
@@ -352,7 +355,7 @@ The places where the game is built, measured, watched and judged.
 
 ### R11 · Review registers
 
-**What it is:** [REVIEW_ENVIRONMENTS.md](../../REVIEW_ENVIRONMENTS.md), [TEST_ENVIRONMENTS.md](../../TEST_ENVIRONMENTS.md), `npm run review:status`, and this page. **Purpose:** know what exists and what to check. **Serves:** P11. Since December 27 this page is the one list ([D10](#candidates-for-deprecation)). **VECTOR** · `node tools/environments/board.mjs --check` now covers all eight scenes and 3,275 files. The cloud export maps to First Contact, and offline recording covers First Contact, Town Drive and Dogfight.
+**What it is:** [REVIEW_ENVIRONMENTS.md](../../REVIEW_ENVIRONMENTS.md), [TEST_ENVIRONMENTS.md](../../TEST_ENVIRONMENTS.md), `npm run review:status`, and this page. **Purpose:** know what exists and what to check. **Serves:** P11. Since December 27 this page is the one list ([D10](#candidates-for-deprecation)). **SUNRISE** · `node tools/environments/board.mjs --check` now covers all eight scenes and 3,333 files. The cloud export maps to the chapter, Town Drive and Dogfight, and offline recording covers First Contact, Town Drive and Dogfight.
 
 ### R12 · Story readers and pretend players
 
@@ -416,3 +419,5 @@ Left for the inbox and ledger's writers, so two sessions don't take the same num
 **SUNRISE · December 27 UTC.** HUM-11 drops from 9 to 3. The title and web export now use The Hum, with scene checkpoints through bedtime and one Day 2 sunrise. The [managed checks](https://github.com/paulmalmquist/space_dragon/actions/runs/52052694732/job/160947239428) cover interrupted saves and duplicate rewards. Player evidence is separate.
 
 **SUNRISE · December 27 UTC · Cloud scenes.** RV2-03 now covers three recording routes in code. [The manual export](../../tools/unity/cloud/README.md) verifies the scene list and credits. TD-12 and DF-10 remain open until real captures exist.
+
+**SUNRISE · December 27 UTC · Offline film.** RV3-04 to RV3-06 distinguish three full routes from the older ORBIT take and 30-second comparisons. [Capture verification](../../tools/clip/README.md) includes marker order, timestamps, sound, movement and the player stamp.

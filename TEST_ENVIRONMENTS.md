@@ -16,7 +16,7 @@ Use disposable saves. Run a clean build and check the actual Unity test count, t
 
 ### 1 · First Contact
 
-[House · yard · Assembly](unity/SpaceDragon/Assets/SpaceDragon/Generated/FirstContact.unity) · [Route receipt](docs/reports/2026-12-21-phase-0/FirstContact.md) · 364 assigned files
+[House · yard · Assembly](unity/SpaceDragon/Assets/SpaceDragon/Generated/FirstContact.unity) · [Route receipt](docs/reports/2026-12-21-phase-0/FirstContact.md) · 418 assigned files
 
 Player target under `unity/SpaceDragon/Builds/` · `Windows/SpaceDragon.exe`
 
@@ -34,7 +34,7 @@ Player target under `unity/SpaceDragon/Builds/` · `Windows/SpaceDragon.exe`
 
 ### 2 · Town Drive
 
-[Front door · van · aisle 55](unity/SpaceDragon/Assets/SpaceDragon/TownDrive/Generated/TownDrive.unity) · [Route receipt](docs/reports/2026-12-21-phase-0/TownDrive.md) · 2378 assigned files
+[Front door · van · aisle 55](unity/SpaceDragon/Assets/SpaceDragon/TownDrive/Generated/TownDrive.unity) · [Route receipt](docs/reports/2026-12-21-phase-0/TownDrive.md) · 2432 assigned files
 
 Player target under `unity/SpaceDragon/Builds/` · `TownDriveWindows/TownDrive.exe`
 
@@ -83,7 +83,7 @@ Player target under `unity/SpaceDragon/Builds/` · `RelayRun/Windows/RelayRun.ex
 
 ### 6 · Dogfight
 
-[Oscar · weapons · repair](unity/SpaceDragon/Assets/SpaceDragon/Dogfight/Generated/Dogfight.unity) · [Route receipt](docs/reports/2026-12-21-phase-0/Dogfight.md) · 526 assigned files
+[Oscar · weapons · repair](unity/SpaceDragon/Assets/SpaceDragon/Dogfight/Generated/Dogfight.unity) · [Route receipt](docs/reports/2026-12-21-phase-0/Dogfight.md) · 578 assigned files
 
 Player target under `unity/SpaceDragon/Builds/` · `DogfightWindows/SpaceDragonDogfight.exe`
 
@@ -114,14 +114,14 @@ Player target under `unity/SpaceDragon/Builds/` · `LaunchWindows/SpaceDragonLau
 
 ## Asset groups
 
-3277 unique tracked files in 43 groups. Counts include scripts, settings, source records and comparison assets. Shared files appear once here. Scene assignments identify where to retest a change. They do not establish runtime use. The [offline index](tools/environments/README.md) lists individual files.
+3333 unique tracked files in 43 groups. Counts include scripts, settings, source records and comparison assets. Shared files appear once here. Scene assignments identify where to retest a change. They do not establish runtime use. The [offline index](tools/environments/README.md) lists individual files.
 
 For each affected group, check rights and source, scale, pivots, collisions, material and sound at player distance, reverse travel, performance and rollback. Preserve metadata. Respect [protected items](docs/decisions/2026-12-24-assets-without-review.md).
 
 - [ ] **Assembly & travel sound** · 2 · FirstContact, LaunchLab
 - [ ] **Build stamp & what’s new** · 6 · FirstContact, TownDrive, LukePlayground, LukeArena, RelayRun, Dogfight, LaunchLab, OrbitLab
 - [ ] **Campaign memory** · 6 · FirstContact, TownDrive, RelayRun
-- [ ] **Chapter one, The Hum** · 148 · FirstContact
+- [ ] **Chapter one, The Hum** · 150 · FirstContact
 - [ ] **Cloud export** · 1 · FirstContact, TownDrive, Dogfight
 - [ ] **Combat sound** · 18 · Dogfight
 - [ ] **Combat, HUD & hazards** · 114 · Dogfight
@@ -136,13 +136,13 @@ For each affected group, check rights and source, scale, pivots, collisions, mat
 - [ ] **Launch inserts** · 4 · LaunchLab, OrbitLab
 - [ ] **Night-shift fighter, off** · 11 · Dogfight
 - [ ] **Night-shift furniture, off** · 35 · FirstContact
-- [ ] **Night-shift switches** · 8 · FirstContact, TownDrive, Dogfight
+- [ ] **Night-shift switches** · 60 · FirstContact, TownDrive, Dogfight
 - [ ] **Night-shift traffic, off** · 29 · TownDrive
 - [ ] **Opening & house** · 76 · FirstContact
 - [ ] **Orbit handoff** · 4 · LaunchLab, OrbitLab
 - [ ] **Orbit scenery** · 32 · Dogfight
 - [ ] **Oscar hull & equipment** · 252 · Dogfight
-- [ ] **Planting & wildlife** · 120 · TownDrive
+- [ ] **Planting & wildlife** · 122 · TownDrive
 - [ ] **Playset & movement** · 5 · LukePlayground, RelayRun
 - [ ] **Pod comparison** · 16 · FirstContact
 - [ ] **Pod, SOS & projection** · 7 · FirstContact
