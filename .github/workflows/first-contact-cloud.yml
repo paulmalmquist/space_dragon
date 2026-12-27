@@ -5,10 +5,10 @@ on:
     inputs:
       operation:
         type: choice
-        options: [inspect, logs, build, fetch]
+        options: [inspect, logs, build, fetch, windows]
         default: inspect
       build_number:
-        description: Build number for fetch or for diagnostics on a specific run
+        description: WebGL number for fetch, matching Windows build or specific diagnostics
         type: string
       revision:
         description: Full commit of the existing WebGL player (fetch only)
@@ -45,9 +45,9 @@ jobs:
   player:
     if: >-
       inputs.operation == 'fetch' ||
-      (github.ref == 'refs/heads/build/together' && inputs.operation == 'build')
+      (github.ref == 'refs/heads/build/together' && (inputs.operation == 'build' || inputs.operation == 'windows'))
     concurrency:
-      group: ${{ inputs.operation == 'build' && 'first-contact-cloud' || format('first-contact-fetch-{0}', inputs.build_number) }}
+      group: ${{ inputs.operation != 'fetch' && 'first-contact-cloud' || format('first-contact-fetch-{0}', inputs.build_number) }}
       cancel-in-progress: false
     runs-on: ubuntu-24.04
     timeout-minutes: 75
@@ -68,14 +68,27 @@ jobs:
           cache: npm
       - run: npm ci --ignore-scripts
       - name: Check prepared First Contact files and player assembly boundaries
-        if: inputs.operation == 'build'
+        if: inputs.operation != 'fetch'
         run: |
           git lfs pull --include='unity/SpaceDragon/Assets/SpaceDragon/Imported/**'
           node tools/unity/prepare-assets.mjs --verify
           python3 -B tools/night_shift/stage_unity.py --verify
           dotnet run --project tools/unity/web-player-check
           python3 -B -m unittest discover -s tools/unity/cloud
+      - name: Prepare the matching Windows player on the existing native target
+        if: inputs.operation == 'windows'
+        env:
+          UNITY_KEY_ID: ${{ secrets.UNITY_KEY_ID }}
+          UNITY_SECRET_KEY: ${{ secrets.UNITY_SECRET_KEY }}
+          UNITY_ORG_ID: ${{ secrets.UNITY_ORG_ID }}
+          UNITY_PROJECT_ID: ${{ secrets.UNITY_PROJECT_ID }}
+          WEB_NUMBER: ${{ inputs.build_number }}
+        shell: bash
+        run: |
+          test "$GITHUB_RUN_ATTEMPT" = 1
+          python3 -u tools/unity/cloud/uba.py windows --web-number "$WEB_NUMBER" --output native.zip | tee usage.txt
       - name: Get the exact Unity WebGL player within the project budget
+        if: inputs.operation != 'windows'
         env:
           UNITY_KEY_ID: ${{ secrets.UNITY_KEY_ID }}
           UNITY_SECRET_KEY: ${{ secrets.UNITY_SECRET_KEY }}
@@ -100,6 +113,7 @@ jobs:
           echo "SPACE_DRAGON_WEB_COMMIT=$REVISION" >> "$GITHUB_ENV"
         shell: bash
       - name: Play the web build through the desk and reload in software Chromium
+        if: inputs.operation != 'windows'
         env:
           SPACE_DRAGON_WEB_SOFTWARE: '1'
           SPACE_DRAGON_WEB_CLIP: '1'
@@ -113,8 +127,8 @@ jobs:
       - name: Summarize the Unity run
         if: always()
         run: |
-          echo '## First Contact · Unity WebGL' >> "$GITHUB_STEP_SUMMARY"
-          if test -e usage.txt; then grep -E '^(Project this month|First Contact WebGL #|Build [0-9]+ ·)' usage.txt >> "$GITHUB_STEP_SUMMARY" || true; fi
+          echo '## First Contact · Unity' >> "$GITHUB_STEP_SUMMARY"
+          if test -e usage.txt; then grep -E '^(Project this month|First Contact (WebGL|Windows x64) #|Matching WebGL|Verified [A-Z]+ · Unity|Build [0-9]+ ·)' usage.txt >> "$GITHUB_STEP_SUMMARY" || true; fi
           if test -e artifacts/unity/first-contact-web/report.json; then
             jq -r '"Browser check · " + (.result // "INTERRUPTED") + " · " + (.stage // "player") + " · " + (.build.codeWord // "no stamp") + " · " + (.build.commit // "unverified")' artifacts/unity/first-contact-web/report.json >> "$GITHUB_STEP_SUMMARY"
           fi

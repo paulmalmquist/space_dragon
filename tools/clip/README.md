@@ -71,3 +71,5 @@ Then `node tools/clip/clip.mjs publish <lenovo/results worktree>` copies it to `
 ## Checks
 
 `node --test tests/build-clip.test.mjs` checks the trim, the labels, the ffmpeg arguments and the archive, and makes a real side by side from two test videos where ffmpeg is installed. The flight rules run in `tools/unity/dogfight-statetest`. NOT TESTED outside Unity: the clip pilot inside the player, and whether two builds' halves line up frame for frame.
+
+A full comparison run also includes four original and candidate pairs in the same build. Each file and both videos carry the player code word, Unity WebGL and the source revision. The original silent WebM keeps software-renderer timings. A separate MP4 preview shows the same frames, one per tick at 12 fps, for viewing on a phone. Playback speed in this preview is not a performance measurement.

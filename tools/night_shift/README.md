@@ -35,7 +35,7 @@ The finisher works in metres and checks the incoming shape before allowing small
 ## Adding a model
 
 1. Add a brief to [briefs.json](briefs.json), with today's exact size. `report` names the batch's folder under `docs/reports`. `merge` joins the finished parts by material, so 172 parts reach the game as ten. `mounts` lists the spots where the game attaches something, such as a roof rack, and how high the model has to be there.
-2. Add the slot to `ALLOWED` and `MASTERS` in [facts.py](facts.py), to [slots.json](../../assets/game/night-shift/slots.json), and to the size table in `NightShiftSlots.cs`.
+2. Add the slot to `ALLOWED` and `MASTERS` in [facts.py](facts.py), to [slots.json](../../assets/game/night-shift/slots.json), and to the size table in `Runtime/NightShift/NightShiftReview.cs`.
 3. Write the builder in [the sources](../../assets/source/night-shift/v1/). [forge.py](../../assets/source/night-shift/v1/forge.py) unrolls closed parts, packs one sheet, and works out wear, dirt and fine relief on it. [fighter.py](../../assets/source/night-shift/v1/fighter.py) and [cars.py](../../assets/source/night-shift/v1/cars.py) show how. Rebuild today's version there too, and measure it against the game's file.
 4. Give it a set and a camera in [studio.py](studio.py).
 5. Run `shift.py job <slot> --make build`. It stops at HOLD, because nobody has voted. Copy the model and its four pictures into place. Look at all three distances, and from behind too, because the judges only see the front. Then hold the vote.
