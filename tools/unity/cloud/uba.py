@@ -24,6 +24,7 @@ import zipfile
 API = "https://build-automation.services.api.unity.com/v2"
 TARGET = "first-contact-webgl"
 WINDOWS = "first-contact-windows-x64"
+SCENES = ("first-contact", "town-drive", "dogfight")
 BRANCH = "build/together"
 SHA = re.compile(r"[0-9a-f]{40}")
 CONFIG = ("UNITY_KEY_ID", "UNITY_SECRET_KEY", "UNITY_ORG_ID", "UNITY_PROJECT_ID")
@@ -64,6 +65,7 @@ class Unity:
         self.org = f"/orgs/{org}"
         self.project = f"{self.org}/projects/{project}"
         self.select(TARGET)
+        self.scene = "first-contact"
         self.http = urllib.request.build_opener(NoRedirect)
         self.redact = (*[env[key] for key in CONFIG], self.auth[6:])
 
@@ -131,6 +133,11 @@ LOCATION = re.compile(r"([\w.-]+\.cs)\((\d+),(\d+)\)\s*:\s*$")
 SYMBOL = re.compile(r"'([A-Za-z_][\w.]{0,95})'")
 FAILURES = {
     "pre-export hook": r"pre.?export|SpaceDragonCloud",
+    "Town Drive export": r"TownDriveProject|Town Drive|Source export hash/length mismatch",
+    "Dogfight export": r"DogfightProject|Oscar|Dogfight",
+    "recorded flight": r"flight recording|recorded flight sound",
+    "cloud scenes": r"cloud scene override",
+    "render pipeline": r"URP (?:global settings|asset)|renderer in the immutable base pipeline",
     "missing file or directory": r"FileNotFound|DirectoryNotFound|no such file|could not find file",
     "asset import": r"import failed|failed to import|glTFast",
     "scene list": r"scene override|scene .*could not be loaded|no scenes",
@@ -375,7 +382,7 @@ def download(client, item, revision, output):
             dest.close()
             with zipfile.ZipFile(output) as archive:
                 if client.target_id == WINDOWS:
-                    verify_windows(archive, revision)
+                    verify_windows(archive, revision, client.scene)
                 elif not any(Path(name).name == "index.html" for name in archive.namelist()):
                     raise Stop("Primary archive lacks a WebGL player.")
         except BaseException:
@@ -384,7 +391,7 @@ def download(client, item, revision, output):
             raise
 
 
-def verify_windows(archive, revision):
+def verify_windows(archive, revision, scene="first-contact"):
     # Inspect without executing or extracting anything from the Windows ZIP.
     files = {info.filename: info for info in archive.infolist() if info.file_size}
     stamps = [name for name in files if Path(name).name == "build-code-word.json"]
@@ -398,9 +405,23 @@ def verify_windows(archive, revision):
                and "/" not in name[len(prefix):] and name[:-4] + "_Data/globalgamemanagers" in files]
     if len(players) != 1 or prefix + "UnityPlayer.dll" not in files:
         raise Stop("Missing Windows executable, player library or data folder.")
-    if players[0][:-4] + "_Data/StreamingAssets/Story/motion.sda" not in files:
+    assets = players[0][:-4] + "_Data/StreamingAssets/"
+    if assets + "Story/motion.sda" not in files:
         raise Stop("Missing Windows chapter motion.")
-    print(f"Verified {stamp['codeWord']} · Unity Windows x64 · {revision[:12]} · player, data and chapter")
+    inventory = assets + "SpaceDragonCloudScenes.txt"
+    if inventory in files:
+        if (files[inventory].file_size > 256 or
+                archive.read(inventory).decode("utf-8-sig").splitlines() !=
+                ["FrontDoor", "FirstContact", "TownDrive", "Dogfight"]):
+            raise Stop("Unexpected cloud scene inventory.")
+        if assets + "Credits/AUDIO_CREDITS.md" not in files:
+            raise Stop("Missing recorded flight credits.")
+        scope = "title, chapter, Town Drive and Dogfight"
+    elif scene != "first-contact":
+        raise Stop("This older player only supports First Contact.")
+    else:
+        scope = "legacy chapter"
+    print(f"Verified {stamp['codeWord']} · Unity Windows x64 · {revision[:12]} · {scope}")
     return players[0], stamp
 
 
@@ -514,12 +535,16 @@ def main():
         run = commands.add_parser(command)
         run.add_argument("--revision", required=True)
         run.add_argument("--output", type=Path, required=True)
+        if command in ("film", "refilm"):
+            run.add_argument("--scene", choices=SCENES, default="first-contact")
         if command in ("fetch", "refilm"):
             run.add_argument("--number", type=int, required=True)
     args = parser.parse_args()
     client = Unity(os.environ)
     if args.command in ("film", "refilm"):
         client.select(WINDOWS)
+        client.scene = args.scene
+        print(f"Recording target · {args.scene}")
         if args.command == "film" and (os.environ.get("GITHUB_REF") != "refs/heads/" + BRANCH or
                                       args.revision != os.environ.get("GITHUB_SHA") or
                                       os.environ.get("GITHUB_RUN_ATTEMPT") != "1"):
