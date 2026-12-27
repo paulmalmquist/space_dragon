@@ -16,27 +16,34 @@ And, on when to build:
 
 > After you feel you've reached a milestone
 
-**The rules**
+**Paul's rules · December 27, effective immediately**
 
-1. **A normal cycle starts no cloud build.** Prove each change outside Unity first: the C# compile checks (`dotnet run --project tools/unity/web-player-check`), the engine-free state and meter tests, the cloud tests and the browser suites.
-2. **Fix compile errors before the cloud sees them,** with those checks or on the Lenovo. Never iterate by rebuilding in the cloud. WebGL #1 to #3 failed on compile errors that a local check would have caught.
-3. **Batch.** Merged work that only a player can show goes on the waiting list below. Take it off when a build includes it.
-4. **One build per milestone, and the agent judges the milestone.** A milestone is reached when the waiting list, taken together, would let at least one ranked part of the [master list's gap table](MASTER_LIST.md#the-gap-table) get a new number that only a player can give, or would show Paul something new to play. Examples: a Dogfight change that needs DF-10's before-and-after clip, a Town Drive change for TD-04 or TD-12, a model that needs FC-04's in-game vote, a new code word whose What's new list a player should see. One small change, or docs and tools alone, is not a milestone.
-5. **At most one build per target per day.** One Windows x64 export covers all three recording routes (First Contact, Town Drive, Dogfight). Build WebGL only when the change is in First Contact or the family site needs it.
-6. **Reuse before rebuilding.** `fetch`, `refilm`, `rehearse` and `photos` read an existing player and spend no build minutes. `build`, `windows`, `export` and `film` each start a new build.
-7. **Only on free minutes.** Inspect the budget first (`operation=inspect`). The workflow stops for the month at 150 of the 200 free Windows minutes, and since December 27 it also refuses a job when fewer than 15 minutes remain after its 3-minute reserve, because recent exports took 10 to 14 minutes and a capped job is cancelled half-built. Never buy minutes, add a card, or change Build Automation settings in the Unity dashboard. Those are Paul's.
+1. Batch on `build/together`. Never touch `main`. Keep [Waiting for next cloud build](#waiting-for-next-cloud-build) current as work lands.
+2. **Never start or retry a cloud build to diagnose an error.** Run the [non-Unity checks](../../tools/unity/cloud/README.md#before-a-build), including the C# assembly check, or test in the Lenovo Editor first. After a cloud failure, record the target, code word, revision, minutes and failure here. Reproduce and fix it on the Lenovo. Keep the fix in the queue for the next milestone. If a submission is ambiguous, inspect history and never resubmit it.
+3. **One request per milestone.** The agent judges whether the batch meets the [player test](MASTER_LIST.md#r2--unity-build-automation-cloud). Describe what Paul or the kids will notice in play. A new measurement, a compile fix or changes to tools alone do not qualify.
+4. **At most one build per target per UTC day.** A failed or cancelled attempt counts. One Windows x64 export covers The Hum, Town Drive and Dogfight. WebGL is a separate target. Both use the same pool of Windows minutes. First consider reusing a green player with `fetch`, `refilm`, `rehearse`, `photos` or `home-check`.
+5. **Free minutes only.** Never spend paid minutes, buy minutes, add accounts or keys, or change Build Automation settings. If pushes start Unity builds automatically, record the evidence in this log and tell Paul. Leave the setting unchanged.
+6. **After each successful milestone**, record the [60 fps offline movie](../../tools/clip/README.md) with game sound, code word, engine and commit on `lenovo/results` under `docs/reports/clips`. Use the existing Windows player for recording. Log the target, build number, code word, revision, included changes, minutes used, remaining budget and clip link here. Clear only the queue entries covered by that player. If recording is blocked, log why and reuse the export when possible.
+
+**Before requesting a build**, confirm the free Windows balance across the organization from the existing usage allowance and check the project history with `operation=inspect`. The project account cannot establish the organization balance. If either figure is unknown, keep batching. Never assume the allowance renewed when the calendar changed.
+
+| Request | Verified date (UTC) | Target | Code word | Verified free Windows minutes left | Project minutes left |
+| --- | --- | --- | --- | ---: | ---: |
+| Next build | — | — | — | Unknown | 12 |
+
+The [client](../../tools/unity/cloud/uba.py) reads this row for `build`, `windows`, `export` and `film`. Fill the row only for a tested milestone, using today’s UTC date in `YYYY-MM-DD` format, `WebGL` or `Windows x64`, the uppercase code word and whole minutes rounded down. The project balance must match the live history. Allow at least 15 minutes plus a 3-minute cancellation reserve in **both** balances. Clear the request after the attempt. Read-only operations stay available.
 
 **What the free tier allows.** Unity's [plans page](https://unity.com/products/pricing-updates) lists, for the free Personal plan, 200 Windows minutes (Micro machine), 100 Linux minutes (Micro) and 100 Mac minutes (Standard), with 2 concurrent builds. Unity's [free plan page](https://docs.unity.com/en-us/devops/pricing/free-plan) says it emails the organization owner at 50%, 75% and 90% of the allowance, and that going over the free limit locks the DevOps project to read only until the plan is upgraded. Neither page says on which day the minutes reset. The workflow counts by calendar month in UTC; the dashboard's **Manage organization → Usage allowance** is the authority.
 
-**Used so far (December 2026, from the workflow's own budget lines).** 138 of 150 project minutes, so 138 of the 200 free Windows minutes, 12 left under the cap: WebGL #1 to #8 and Windows x64 #1 to #5. The last two were [Windows #5](https://github.com/paulmalmquist/space_dragon/actions/runs/52071619172) (10 minutes, 114 → 124) and [WebGL #8](https://github.com/paulmalmquist/space_dragon/actions/runs/52073839898) (14 minutes, 124 → 138). Twelve minutes is less than one whole build, so **no more cloud builds this month.** The next one waits for the January allowance and a milestone.
+**December 2026 project total.** WebGL #1–8 and Windows x64 #1–5 used 138 of the project’s 150 minutes. The remaining 12 minutes fall below the 18-minute minimum. The last two were [Windows #5](https://github.com/paulmalmquist/space_dragon/actions/runs/52071619172) (10 minutes, 114 → 124) and [WebGL #8](https://github.com/paulmalmquist/space_dragon/actions/runs/52073839898) (14 minutes, 124 → 138). **No further December builds.** Wait for a verified allowance and a player-visible milestone.
 
 ### Waiting for next cloud build
 
-Newest last. Remove a line when a build includes it, with the build number.
+Newest last. Keep each entry here until the log identifies the successful build that covered it.
 
 | Since | What | Target | Built in |
 | --- | --- | --- | --- |
-| December 27 | APERTURE: Oscar's aim zoom eases in and keeps the ship in frame (`ChaseCameraState`, `DogfightTuning`). In WebGL #8's source, but the web player has no Dogfight, so no player has shown it | Windows x64 (Dogfight route) | Waiting |
+| December 27 | APERTURE · [DF-02](../reports/2026-12-27-oscar-aim-zoom/README.md). Aiming eases the camera in and keeps Oscar in frame during rolls. WebGL #8 has no Dogfight scene | Windows x64 (Dogfight route) | Waiting |
 
 Already built, so not waiting: NEBULA steering and the ECHO sound mix (Windows #4, filmed), QUASAR's walk meter (an outside-Unity tool) and its street props (all at version 0, so a build would show nothing new until one wins its vote).
 
@@ -205,7 +212,7 @@ What it isn't for: building models or the game. Railway's sandboxes and cloud ag
 Nothing is waiting on him for quality work, except starting the Lenovo runs:
 
 - **Paste prompt 1, then prompt 11, into Codex on the Lenovo with Local selected,** and leave it plugged in and awake. No other agent can open Unity.
-- **Optional:** the [Unity cloud setup](astra/9-unity-in-the-cloud.md#pauls-setup-once) would let the loop build the game with the laptop off. It needs his Unity account, so only he can do it.
+- The existing [manual cloud targets](astra/9-unity-in-the-cloud.md#pauls-setup-once) need no further setup. Keep work on the waiting list while the budget is closed.
 
 ## Log
 
@@ -307,3 +314,5 @@ SD-155 is in the ledger and the inbox now, pointing here for Paul's words. Still
 **ECHO · December 27 UTC · Town Drive.** The [garden center trip](../reports/2026-12-27-cloud-films/README.md#echo--town-drive) passed all 14 markers in 177.433 seconds. The engine, footsteps and pickup chime were audible. The van returned to Jog Road. The next comparison needs matched speeds and locations to measure the cabin effect.
 
 **ECHO · December 27 UTC · Steering and sound follow-up.** [TD-03 and TD-11](../reports/2026-12-27-cloud-films/README.md#echo--town-drive) confirm NEBULA was active at frame 1,282. Matching the 29–34 mph range puts the cabin sample 2.5 dB below the chase sample on another road. The player still needs a controlled comparison. All four new movie downloads matched their capture hashes, contact sheets and build labels. No extra build minutes, assets or licenses.
+
+**December 27 UTC · RV2-04 · Free minutes only.** The project has 12 minutes left against an 18-minute minimum. Organization balance unverified. No build requested, 0 Unity minutes used. Offline fixtures cover an unknown balance, the daily target limit, a previous failure, a busy queue, automatic targets and reuse of existing players. The [read-only inspection](https://github.com/paulmalmquist/space_dragon/actions/runs/52133304039) confirmed both Unity targets are manual and all 13 builds account for 138 minutes. APERTURE stays queued for Windows. No new assets or licenses.

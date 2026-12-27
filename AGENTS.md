@@ -2,6 +2,8 @@
 
 For a general request to **keep building Space Dragon**, fetch first and start from [the master list](docs/plans/MASTER_LIST.md) and [the quality loop](docs/plans/quality-loop.md). The older [playable game handoff](KEEP_BUILDING.md) is history (retired December 27). A specific task keeps its own scope.
 
+**Unity cloud builds.** Follow [Paul’s free-only rules](docs/plans/quality-loop.md#cloud-build-budget). Batch on `build/together`, maintain the [waiting list](docs/plans/quality-loop.md#waiting-for-next-cloud-build) and never touch `main`. A player-visible milestone and verified available free minutes are required. Never use cloud builds for troubleshooting or retries. Report automatic builds to Paul and log them without changing settings.
+
 ## Start with the task, not the entire archive
 
 **[SD-110](docs/decisions/2026-12-18-unity-authority.md) · Production authority.** Implement new gameplay in C# in the existing Unity project first. The Windows player is the review target. Preserve browser labs for comparison and features awaiting migration. Never use a browser capture or a managed test as evidence of a Unity player run. See [the Town Drive checks](docs/reports/2026-12-18-unity-journey.md).

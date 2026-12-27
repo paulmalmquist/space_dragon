@@ -68,6 +68,7 @@ jobs:
         with:
           persist-credentials: false
           sparse-checkout: |
+            docs/plans
             tools/unity
             tools/clip
             assets/game/night-shift
@@ -231,6 +232,7 @@ jobs:
         with:
           persist-credentials: false
           sparse-checkout: |
+            docs/plans
             tools/unity/cloud
             tools/clip
       - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38

@@ -1,15 +1,12 @@
 # 9. Unity without the laptop
 
-**Run this in the cloud, after [Paul's setup](#pauls-setup-once).** Branch: `build/unity-cloud`. The [shared rules](README.md#rules-every-prompt-shares) apply. By doing the setup, Paul approves Unity's build service on its free minutes. If the four keys aren't there yet, say so in one line and stop.
+**Use the existing manual targets on `build/together`.** Follow the [cloud build budget](../quality-loop.md#cloud-build-budget) before any request. No new accounts, keys, paid minutes or settings changes.
 
 ## Build budget first
 
-Paul, December 27: "Ok don't build as often then just make adjustments in a way that we can improve with fewer builds", and build "after you feel you've reached a milestone". Every request follows the [cloud build budget](../quality-loop.md#cloud-build-budget):
-
-- Prove the change outside Unity and fix compile errors with `dotnet run --project tools/unity/web-player-check` or on the Lenovo. Never iterate by rebuilding in the cloud.
-- Batch merged work on the [waiting list](../quality-loop.md#waiting-for-next-cloud-build). Start one build per milestone, at most one per target a day, and only on free minutes.
-- Reuse an existing player (`fetch`, `refilm`, `rehearse`, `photos`) before asking for a new one.
-- Never buy minutes, add a card or change Build Automation settings, auto-build included. They stay off.
+- Prove changes with the [non-Unity checks](../../../tools/unity/cloud/README.md#before-a-build) or on the Lenovo. After any cloud failure reproduce and fix it on the Lenovo, then batch it for the next milestone. Never retry the build.
+- Keep the [waiting list](../quality-loop.md#waiting-for-next-cloud-build) current. Request one build for a milestone the family would notice, at most one per target per UTC day. If the free minutes are unknown or insufficient, keep batching.
+- Reuse a successful export for checks and recordings. After a milestone, log the code word, changes, minutes and link to its 60 fps recording. If pushes trigger builds, log the evidence and tell Paul without changing the setting.
 
 ## Which target to use
 
@@ -32,9 +29,9 @@ The game gets built, opened and photographed with the Lenovo off. The night shif
 - `tools/unity/serve.mjs` and `verify-browser.mjs`, for opening First Contact's web build.
 - On `art/night-shift`: `tools/night_shift/README.md` and `NightShiftSlots.cs`, for connecting the slots.
 
-## First, the two unknowns
+## Original planning questions · resolved
 
-Answer these before building anything around them. If either answer is no, stop and tell Paul.
+The [verified exports](../../reports/2026-12-27-cloud-films/README.md) answer both questions. Reuse that evidence.
 
 1. Can Unity's service build **First Contact** for the web, and in how many minutes? That scene has the sofa, TV, desk and shelves. On the Lenovo, a warmed-up Dogfight web build took two minutes. The first one in the cloud will take much longer, so time the second one too.
 2. Can a browser without a graphics card draw that build well enough to photograph? GitHub's machines already play the older browser versions that way, slowly.
@@ -50,20 +47,16 @@ Answer these before building anything around them. If either answer is no, stop 
 - **A native speed check.** Run the Windows player on the Lenovo with the home review switch. The full minute of frame intervals stays on that machine.
 - **A minute budget.** Every report says what the build used and what's left. Stop for the month at 150 Windows or 80 Linux minutes, and don't start a job that the remaining minutes can't finish.
 
-Add Town Drive once First Contact works. Leave the other scenes for later.
+Town Drive and Dogfight now share the existing Windows export with The Hum.
 
 ## Owner gates
 
-Stop and ask Paul before:
-
-- anything that costs money or wants a payment card;
-- putting a playable version of the game at a public address. The [family's website](../../../tools/family-site/README.md) on Railway is the place for it. Until he says yes, the build is a download attached to the run;
-- building anything else on top of a scene. When First Contact opens in a browser for the first time, that's news. Tell him.
+Get Paul's approval before putting a playable version of the game at a public address or building anything else on top of a scene. Until publication is approved, keep the player as a download attached to the run. The [family website](../../../tools/family-site/README.md) remains separate.
 
 ## Prove it
 
 - With the laptop off, one command goes from a new model to pictures of it in the game.
-- A scene that's broken on purpose fails, and the first line of the report says why.
+- Exercise intentional failures only in offline tests. The first line of the report should say why the scene failed.
 - A missing or damaged model shows version 0.
 - In the old and new pictures from one build, only the new thing changed.
 - No key shows up in a log. Everything in this repository's runs is public.
@@ -75,10 +68,4 @@ Stop and ask Paul before:
 
 ## Paul's setup, once
 
-Any computer with a browser will do. It doesn't have to be the Lenovo.
-
-1. Sign in at [cloud.unity.com](https://cloud.unity.com) with the Unity account the laptop uses. Create a project called Space Dragon.
-2. Open **Build Automation**, then its settings, then **Source control**. Pick GitHub, and give it a token that can only read this repository. (On GitHub: **Settings → Developer settings → Fine-grained tokens**. Choose only `space_dragon`, and **Contents: Read-only**.)
-3. Under **Administration → Service Accounts**, make one called "Space Dragon builds". Give it the Build Automation role for this project only, and add a key.
-4. In this repository on GitHub, open **Settings → Secrets and variables → Actions**. Add `UNITY_KEY_ID`, `UNITY_SECRET_KEY`, `UNITY_ORG_ID` and `UNITY_PROJECT_ID`. Never paste them into a chat or a file.
-5. If Unity asks for a payment card, skip it and say so.
+Setup is complete. Use only the [two configured manual targets](../../reports/2026-12-26-cloud-targets/README.md) and existing service bindings. If they are unavailable, log the blocker and keep working offline.

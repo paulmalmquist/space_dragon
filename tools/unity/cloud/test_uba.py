@@ -1,6 +1,6 @@
 """Offline v2 fixtures. No service account or Unity Editor required."""
 import contextlib
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 import io
 import json
 from pathlib import Path
@@ -129,8 +129,27 @@ def targets():
     ]
 
 
+def budget_row(*, date=None, platform="WebGL", free="70", project="150", word="TEST"):
+    day = date or datetime.now(timezone.utc).date()
+    return f"| Next build | {day} | {platform} | {word} | {free} | {project} |"
+
+
+def write_budget(path, row):
+    path.write_text("## Cloud build budget\n" + row + "\n### Waiting for next cloud build\n", encoding="utf-8")
+
+
+def budget_file(t, folder, row):
+    path = Path(folder) / "quality-loop.md"
+    write_budget(path, row)
+    patcher = patch.object(uba, "BUDGET", path)
+    patcher.start()
+    t.addCleanup(patcher.stop)
+    return path
+
+
 def start():
-    return [target(), *targets(), history(item(build=1)), response([item(buildStatus="queued")], 202)]
+    previous = item(build=1, finished="2001-01-01T00:00:00Z")
+    return [target(), *targets(), history(previous), response([item(buildStatus="queued")], 202)]
 
 
 class Builds(unittest.TestCase):
@@ -139,6 +158,7 @@ class Builds(unittest.TestCase):
         tmp = tempfile.TemporaryDirectory()
         self.addCleanup(tmp.cleanup)
         self.output = Path(tmp.name) / "test.zip"
+        self.budget = budget_file(self, tmp.name, budget_row())
         self.capture = contextlib.redirect_stdout(io.StringIO())
         self.out = self.capture.__enter__()
         self.addCleanup(self.capture.__exit__, None, None, None)
@@ -171,14 +191,69 @@ class Builds(unittest.TestCase):
             [target(remoteCacheStrategy="boostdisk")],
             [target(machineTypeLabel="paid")], [target(ccdEnabled=True)],
             [target(), response([{"buildtargetid": "other-target"}])],
-            [target(), *targets(), history(item(billableTimeInSeconds=None))],
-            [target(), *targets(), history(item(billableTimeInSeconds=147*60))],
-            [target(), *targets(), history(item(billableTimeInSeconds=134*60))],
-            [target(), *targets(), history(item(), total=2), history(item(), total=2)],
+            [target(autoBuild=None)],
+            [target(), *targets(), history(item(buildtargetid=uba.WINDOWS, billableTimeInSeconds=None))],
+            [target(), *targets(), history(item(finished="2026-12-17T08:00:00"))],
+            [target(), *targets(), history(item(finished=None))],
+            [target(), *targets(), history(item(buildtargetid=uba.WINDOWS), total=2),
+             history(item(buildtargetid=uba.WINDOWS), total=2)],
         ):
             with self.assertRaises(uba.Stop):
                 self.run_build(*cases)
         self.assertTrue(all(r.get_method() == "GET" for r in self.requests()))
+
+    def test_project_cap_and_reserve_still_apply_with_verified_free_minutes(self):
+        for used in (134, 138, 147):
+            write_budget(self.budget, budget_row(project=str(uba.LIMIT-used)))
+            previous = item(buildtargetid=uba.WINDOWS, billableTimeInSeconds=used*60)
+            with self.subTest(used=used), self.assertRaisesRegex(uba.Stop, "reserve"):
+                self.run_build(target(), *targets(), history(previous))
+        self.assertTrue(all(r.get_method() == "GET" for r in self.requests()))
+
+    def test_missing_unknown_or_expired_budget_never_submits(self):
+        yesterday = datetime.now(timezone.utc).date() - timedelta(days=1)
+        valid = budget_row()
+        for entry in (None, "unverified", valid + "\n" + valid, budget_row(date=yesterday),
+                      budget_row(free="Unknown"), budget_row(free="17"), budget_row(free="201"),
+                      budget_row(project="149"), budget_row(platform="Windows x64"), budget_row(word="—")):
+            with self.subTest(entry=entry), self.assertRaises(uba.Stop):
+                if entry is None:
+                    self.budget.unlink()
+                else:
+                    write_budget(self.budget, entry)
+                self.run_build(*start()[:3])
+        self.assertTrue(all(r.get_method() == "GET" for r in self.requests()))
+
+    def test_organization_minutes_limit_the_deadline_even_with_room_in_the_project(self):
+        write_budget(self.budget, budget_row(free="18"))
+        self.api.http.open.side_effect = start()[:3]
+        self.assertEqual(uba.preflight(self.api, SHA), 15 * 60)
+
+    def test_same_target_today_including_failures_cancellations_and_deleted_builds(self):
+        for state in ("success", "failure", "canceled"):
+            with self.subTest(state=state), self.assertRaisesRegex(uba.Stop, "UTC day"):
+                self.run_build(target(), *targets(),
+                               history(item(buildtargetid=uba.WINDOWS), total=2),
+                               history(item(buildStatus=state, deleted=True, requestedRevision="0"*40), total=2))
+        self.assertTrue(all(r.get_method() == "GET" for r in self.requests()))
+
+    def test_previous_failed_revision_cannot_be_retried_tomorrow(self):
+        failed = item(buildStatus="failure", finished="2001-01-01T00:00:00Z")
+        with self.assertRaisesRegex(uba.Stop, "Lenovo"):
+            self.run_build(target(), *targets(), history(failed))
+        self.assertTrue(all(r.get_method() == "GET" for r in self.requests()))
+
+    @patch("uba.time.sleep")
+    def test_slot_taken_while_waiting_for_the_queue(self, sleep):
+        with self.assertRaisesRegex(uba.Stop, "UTC day"):
+            self.run_build(target(), *targets(), history(item(buildStatus="queued")), history(item()))
+        sleep.assert_called_once()
+        self.assertTrue(all(r.get_method() == "GET" for r in self.requests()))
+
+    def test_automatic_target_reports_instead_of_modifying_it(self):
+        with self.assertRaisesRegex(uba.Stop, "Paul"):
+            self.run_build(target(autoBuild=True))
+        self.assertEqual([r.get_method() for r in self.requests()], ["GET"])
 
     def test_combines_windows_hosted_targets_and_counts_deleted_builds(self):
         self.api.http.open.side_effect = [
@@ -212,8 +287,9 @@ class Builds(unittest.TestCase):
     @patch("uba.time.sleep")
     def test_busy_rechecks_cap_before_submission(self, sleep):
         with self.assertRaises(uba.Stop):
-            self.run_build(target(), *targets(), history(item(buildStatus="started")),
-                           history(item(billableTimeInSeconds=149*60)))
+            write_budget(self.budget, budget_row(project="1"))
+            self.run_build(target(), *targets(), history(item(buildStatus="started", buildtargetid=uba.WINDOWS)),
+                           history(item(buildtargetid=uba.WINDOWS, billableTimeInSeconds=149*60)))
         sleep.assert_called_once()
         self.assertTrue(all(r.get_method() == "GET" for r in self.requests()))
 
@@ -311,6 +387,7 @@ class WindowsReference(unittest.TestCase):
             response(self.archive()),
         ]
         with tempfile.TemporaryDirectory() as temp, contextlib.redirect_stdout(io.StringIO()) as out:
+            budget_file(self, temp, budget_row(platform="Windows x64", project="148"))
             revision = uba.matching_web_revision(api, 4)
             api.select(uba.WINDOWS)
             uba.build(api, revision, Path(temp) / "native.zip")

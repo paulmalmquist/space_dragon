@@ -4,7 +4,9 @@
 
 ## Build budget
 
-Read the [cloud build budget](../../../docs/plans/quality-loop.md#cloud-build-budget) before `build`, `windows`, `export` or `film`; each one starts a new Unity build. Paul asked on December 27 for fewer builds, one per milestone. Prove changes outside Unity first and fix compile errors locally or on the Lenovo, never by rebuilding here. Batch on the [waiting list](../../../docs/plans/quality-loop.md#waiting-for-next-cloud-build), one build per target a day at most. `inspect`, `logs`, `fetch`, `refilm`, `rehearse`, `photos` and `home-check` spend no build minutes. Both targets must stay manual: the client refuses a target with auto-build, a schedule or Cloud Content Delivery switched on.
+Read the [cloud build budget](../../../docs/plans/quality-loop.md#cloud-build-budget) before `build`, `windows`, `export` or `film`. Each requests a new build. Batch changes on `build/together` until the family would notice a difference in play. The agent records the tested milestone and verified free balance in the **Next build** row. The client checks the date, target and balances. An unknown balance blocks the request. It counts failed, cancelled and deleted jobs toward the daily target limit. It refuses to resubmit a failed revision even on a later day.
+
+Never use a cloud build to troubleshoot. After a failure, reproduce and fix it on the Lenovo and [queue the fix](../../../docs/plans/quality-loop.md#waiting-for-next-cloud-build) for the next milestone. Never change Unity settings or use paid minutes. Log any automatic builds and tell Paul. The read-only operations `inspect`, `logs`, `windows-logs`, `fetch`, `refilm`, `rehearse`, `photos` and `home-check` require no new build.
 
 ## Sound on the recording runner
 
@@ -14,7 +16,7 @@ The first Town Drive and Dogfight attempts on Windows #3 reached their initial g
 
 The two manual Unity configurations still run one at a time. Both start with the shared story title. WebGL follows The Hum to the saved map and stops before Town Drive. Windows includes the title, The Hum, Town Drive and Dogfight. The three recording targets select scenes in **one** stamped Windows export. This saves build minutes and keeps all recordings on the same code. There are no new dashboard configurations or player uploads.
 
-Use the export operation on the integration branch to build once without holding the Unity queue while recording. Check the usage, revision, scene inventory and result. Use the returned **Windows** build number and full SHA for every scene.
+Only after the milestone and budget checks pass, use the export operation on the integration branch to build once without holding the Unity queue while recording. Check the usage, revision, scene inventory and result. Use the returned **Windows** build number and full SHA for every scene.
 
 ```sh
 gh workflow run first-contact-cloud.yml --ref build/together -f operation=export
@@ -51,7 +53,7 @@ gh run list --workflow first-contact-cloud.yml --limit 5
 
 Inspect shows the two targets and the current month's project minutes. Logs reads builds 1–3, reducing repeated C# errors to unique locations, codes and identifiers. Add `-f build_number=4` for a single log. Category matches outside the C# diagnostics are clues only. Use the actual result to decide if a build passed.
 
-After merging a fix that the checks above have proven, and only at a milestone, request one WebGL export explicitly. The workflow checks the 19 prepared assets, the WebGL assembly boundaries and the automation tests. It submits the GitHub run's exact commit on `build/together`. A normal push does not start a build.
+For a verified WebGL milestone with enough free minutes, request one export explicitly. The workflow checks the 19 prepared assets, the WebGL assembly boundaries and the automation tests. It submits the GitHub run's exact commit on `build/together`. A normal push does not start a build.
 
 ```sh
 gh workflow run first-contact-cloud.yml --ref build/together -f operation=build

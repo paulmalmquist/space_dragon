@@ -289,14 +289,14 @@ The places where the game is built, measured, watched and judged.
 
 ### R2 · Unity Build Automation (cloud)
 
-**What it is:** two manual targets, First Contact WebGL and Windows x64, on `build/together` ([cloud targets](../reports/2026-12-26-cloud-targets/README.md)). **Purpose:** builds without the Lenovo. **Serves:** P8, P1 (SD-152: "so we don't need desktop plugged in"). **Builds follow the [cloud build budget](quality-loop.md#cloud-build-budget):** Paul asked on December 27 for fewer builds, one "after you feel you've reached a milestone". A milestone is when the [waiting list](quality-loop.md#waiting-for-next-cloud-build) would give a ranked gap-table part a new number that only a player can give, or show Paul something new to play. No cloud build iterates on compile errors.
+**What it is:** two manual targets, First Contact WebGL and Windows x64, on `build/together` ([cloud targets](../reports/2026-12-26-cloud-targets/README.md)). **Purpose:** builds without the Lenovo. **Serves:** P8, P1 (SD-152: "so we don't need desktop plugged in"). **Builds follow the [cloud build budget](quality-loop.md#cloud-build-budget):** Paul asked on December 27 for fewer builds, one "after you feel you've reached a milestone". A milestone is a [batch](quality-loop.md#waiting-for-next-cloud-build) with a change Paul or the kids would notice while playing. Name the moment and the difference the player will see, hear or feel. A measurement or compile fix alone does not qualify. Keep batching when the free balance is unknown or insufficient.
 
 | ID | Sub-feature | Standard | Today | Status |
 | --- | --- | --- | --- | --- |
 | RV2-01 | WebGL builds pass | Each requested manual build passes | #1 to #3 failed on compile errors. #4 through [#8](https://github.com/paulmalmquist/space_dragon/actions/runs/52073839898) passed | MEETS |
 | RV2-02 | Windows target timed | M1 numbers from a cloud Windows player | [6,178 intervals](../reports/2026-12-27-hum-timing/README.md) at 512 × 288. [BEACON desk](../reports/2026-12-27-beacon/README.md) · 169 WARP intervals at 1366 × 768, p95 379.91 ms. Physical check pending | REFERENCE ONLY |
 | RV2-03 | Scenes covered | Every gameplay environment has a target | [Windows #3](https://github.com/paulmalmquist/space_dragon/actions/runs/52057192393) verified the shared title, The Hum, Town Drive and Dogfight. WebGL #7 and #8 played The Hum through Day 2 | BELOW |
-| RV2-04 | Inside the monthly limit | Under 150 build minutes a month, one build per milestone, at most one per target a day | [138 minutes through WebGL #8](https://github.com/paulmalmquist/space_dragon/actions/runs/52073839898), 12 left, less than one whole build, so no more builds in December. Thirteen builds on December 26 and 27, three of them failed compiles | MEETS (minutes), BELOW (pace) |
+| RV2-04 | Inside the monthly limit | Free minutes only, project cap 150 per month, one request per player-visible milestone and at most one per target per UTC day | [138 minutes through WebGL #8](https://github.com/paulmalmquist/space_dragon/actions/runs/52133304039), 12 project minutes left, 18 needed. Organization balance unknown. December closed. Three of the first 13 builds failed to compile | MEETS (minutes), BELOW (pace) |
 
 ### R3 · Before-and-after clips
 
@@ -462,3 +462,5 @@ Left for the inbox and ledger's writers, so two sessions don't take the same num
 **ECHO · December 27 UTC · RV3-05, TD-11 and TD-12.** The [Town Drive movie](../reports/2026-12-27-cloud-films/README.md#echo--town-drive) reached Jog Road with the piece saved once. All four recording routes now have 60 fps movies with game audio. Town Drive and Dogfight each have a first baseline for comparison.
 
 **December 27 UTC · RV2-04, fewer cloud builds.** Paul: "Ok don't build as often then just make adjustments in a way that we can improve with fewer builds", then "After you feel you've reached a milestone". The [cloud build budget](quality-loop.md#cloud-build-budget) now governs every Unity Build Automation request, and the cloud client refuses a job that the remaining minutes can't finish. RV2-04's standard adds the pace. No game change, so the code word stays.
+
+**December 27 UTC · RV2-04.** The [budget rules](quality-loop.md#cloud-build-budget) now require a change the family would notice and a verified free balance. The client checks the daily target limit and blocks resubmission of failed revisions. No new build or change to the historical pace score.

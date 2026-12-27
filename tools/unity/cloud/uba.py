@@ -31,6 +31,7 @@ CONFIG = ("UNITY_KEY_ID", "UNITY_SECRET_KEY", "UNITY_ORG_ID", "UNITY_PROJECT_ID"
 DONE = {"success", "failure", "canceled"}
 ACTIVE = {"created", "queued", "assignedToBuilder", "sentToBuilder", "started", "restarted", "processing"}
 LIMIT = 150
+BUDGET = Path(__file__).resolve().parents[3] / "docs/plans/quality-loop.md"
 # Recent exports took 10 to 14 billed minutes. A job capped below this is
 # cancelled before it finishes, which spends minutes and returns no player.
 MIN_JOB = 15
@@ -213,10 +214,11 @@ def minutes(build):
     return math.ceil(seconds / 60)
 
 
-def remaining(client, *, report=False):
+def remaining(client, *, report=False, submitting=None):
     # The cap is project-wide. Include deleted builds, every platform and every
     # page. Charge a build straddling the UTC month boundary to both months.
-    month = datetime.now(timezone.utc).replace(day=1, hour=0, minute=0, second=0, microsecond=0)
+    today = datetime.now(timezone.utc).replace(hour=0, minute=0, second=0, microsecond=0)
+    month = today.replace(day=1)
     page, total, used, seen, active = 1, None, 0, set(), False
     while True:
         path = f"{client.project}/buildtargets/_all/builds?showDeleted=true&per_page=100&page={page}"
@@ -243,7 +245,20 @@ def remaining(client, *, report=False):
                 continue
             if status not in DONE:
                 raise Stop("Unknown previous build state.")
-            finished = datetime.fromisoformat(item["finished"].replace("Z", "+00:00"))
+            try:
+                finished = datetime.fromisoformat(item["finished"].replace("Z", "+00:00"))
+                if finished.tzinfo is None:
+                    raise ValueError
+            except (AttributeError, KeyError, ValueError):
+                raise Stop("Could not verify when a previous build finished.") from None
+            # Enforce only on the way to a POST. Inspection, downloads and
+            # post-build accounting must still work after the slot is used.
+            if submitting and identity[0] == client.target_id:
+                if finished >= today:
+                    raise Stop("This target already ran this UTC day. Keep batching.")
+                if status in ("failure", "canceled") and submitting in (
+                        item.get("requestedRevision"), item.get("lastBuiltRevision")):
+                    raise Stop("Do not retry this revision. Reproduce and fix it on the Lenovo.")
             if finished >= month:
                 used += minutes(item)
                 if report:
@@ -262,6 +277,8 @@ def remaining(client, *, report=False):
 def target_ready(client):
     target = client.get(client.target)
     settings = target["settings"]
+    if settings.get("autoBuild") is True:
+        raise Stop("Automatic builds detected. Log this and tell Paul. Leave the setting unchanged.")
     scm = settings["scm"]
     branch = scm.get("branch")
     if branch in (BRANCH, "build/unity-cloud"):
@@ -277,7 +294,7 @@ def target_ready(client):
         "cache": settings.get("remoteCacheStrategy") in ("none", "library", "inherit"),
         "pre-export": settings.get("advanced", {}).get("unity", {}).get("preExportMethod")
                       == "SpaceDragonCloud.PreExport",
-        "manual only": not settings.get("autoBuild") and not settings.get("ccdEnabled")
+        "manual only": settings.get("autoBuild") is False and not settings.get("ccdEnabled")
                        and not (settings.get("buildSchedule") or {}).get("isEnabled"),
     }
     errors = [label for label, valid in checks.items() if not valid]
@@ -299,20 +316,46 @@ def project_targets(client):
     print("Applying 150-minute project cap against the recorded 200-minute allowance.")
 
 
-def preflight(client):
+def free_minutes(client, project_left):
+    # Project credentials cannot see other projects' consumption. A fresh
+    # budget entry must name this milestone and agree with live project usage.
+    try:
+        text = BUDGET.read_text(encoding="utf-8")
+    except (OSError, UnicodeError):
+        raise Stop("Cannot read the cloud build budget. Keep batching.") from None
+    start, end = "## Cloud build budget", "### Waiting for next cloud build"
+    lines = text.splitlines()
+    if lines.count(start) != 1 or lines.count(end) != 1:
+        raise Stop("Missing or ambiguous cloud build budget. Keep batching.")
+    section = lines[lines.index(start)+1:lines.index(end)]
+    rows = [[cell.strip() for cell in line.strip().strip("|").split("|")]
+            for line in section if re.match(r"\s*\|\s*Next build\s*\|", line)]
+    if len(rows) != 1 or len(rows[0]) != 6:
+        raise Stop("Expected one next build entry in the cloud build budget.")
+    _, date, target, word, free, project = rows[0]
+    if (date != datetime.now(timezone.utc).date().isoformat() or target != client.label
+            or not re.fullmatch(r"[A-Z]+", word) or project != str(project_left)
+            or not re.fullmatch(r"[0-9]{1,3}", free) or int(free) > 200):
+        raise Stop("No current milestone with a verified free balance for this target. Keep batching.")
+    print(f"Milestone {word} · {client.label} · {free} verified free Windows minutes")
+    return int(free)
+
+
+def preflight(client, revision):
     target_ready(client)
     project_targets(client)
     # Allow three minutes for polling, cancellation and service-side cleanup.
     wait_until = time.monotonic() + 15 * 60
     while True:
         try:
-            available = remaining(client) - 3
+            project_left = remaining(client, submitting=revision)
             break
         except Busy:
             if time.monotonic() >= wait_until:
                 raise
             print("Waiting for the current Unity build to finish.", flush=True)
             time.sleep(30)
+    available = min(project_left, free_minutes(client, project_left)) - 3
     if available <= 0:
         raise Stop("Monthly project stop reached or insufficient cancellation reserve.")
     if available < MIN_JOB:
@@ -483,16 +526,16 @@ def fetch(client, revision, output, number):
 
 def build(client, revision, output):
     validate(revision, output)
-    seconds = preflight(client)
+    seconds = preflight(client, revision)
     deadline = time.monotonic() + seconds
     # Never retry a POST: a lost response does not prove Unity didn't enqueue it.
     with client.request(client.builds, "POST", {"commit": revision, "branch": BRANCH}) as response:
         if response.status != 202:
-            raise Stop("Unexpected build response. Check the queue before retrying.")
+            raise Stop("Unexpected build response. Inspect the queue. Do not resubmit.")
         [created] = json.load(response)
     number = created["build"]
     if type(number) is not int or number < 1 or created.get("error"):
-        raise Stop("No confirmed build number. Check the queue before retrying.")
+        raise Stop("No confirmed build number. Inspect the queue. Do not resubmit.")
     path = f"{client.builds}/{number}"
     previous = None
     try:
@@ -521,6 +564,7 @@ def build(client, revision, output):
     print(f"Build {number} · {minutes(item)} minutes rounded up")
     remaining(client)
     if status == "failure":
+        print("Do not rebuild in the cloud. Reproduce and fix on the Lenovo for the next milestone.")
         diagnostics(client, number)
     download(client, item, revision, output)
 
