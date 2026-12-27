@@ -134,15 +134,21 @@ test('a full two-minute fixture is indexed alongside older WebGL and Windows cap
   const side = { before: { codeWord: 'MOON', commit }, after: { codeWord: 'STAR', commit },
     madeAt: '2026-12-28T01:00:00.000Z', video: 'side-by-side.mp4' };
   writeFileSync(join(old, 'side-by-side.json'), JSON.stringify(side));
-  const { dir, url } = publishOffline(results, root, commit);
+  const selected = Array.from({ length: 24 }, (_, i) => i * 300);
+  const { dir, url } = publishOffline(results, root, commit, selected.join(','));
   const receipt = JSON.parse(readFileSync(join(dir, 'offline.json')));
-  assert.deepEqual(readdirSync(dir).sort(), [receipt.video, 'offline.json']);
+  assert.deepEqual(readdirSync(dir).sort(), [receipt.sheet, receipt.video, 'offline.json']);
+  assert.deepEqual(receipt.sheetFrames, selected);
+  assert.equal(receipt.sha256[receipt.sheet], createHash('sha256').update(readFileSync(join(dir, receipt.sheet))).digest('hex'));
   assert.ok(url.endsWith('/' + receipt.video));
   assert.deepEqual(receipt.markers, fixture().markers);
   assert.ok(!JSON.stringify(receipt).includes('local only'));
   assert.equal(receipt.sha256[receipt.video], report.sha256['movie.mp4']);
   const read = () => readFileSync(join(clips, 'README.md'), 'utf8');
   assert.match(read(), /First Contact · EMBER · Unity Windows/);
+  assert.ok(read().includes('| First Contact | [Windows · EMBER · abcdef1 · 60 fps](' + url + ') |'));
+  assert.ok(read().includes('| Town Drive | No Unity video here |'));
+  assert.ok(read().includes('| Dogfight | [Windows · STAR · abcdef1]('));
   assert.match(read(), /60 fps with recorded game sound/);
   assert.match(read(), /abcdef12abcd/);
   assert.ok(read().includes(url));
