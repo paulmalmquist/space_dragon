@@ -452,7 +452,7 @@ namespace SpaceDragon.FirstContact
             reach.weight = Mathf.MoveTowards(reach.weight, reach.goal, seconds * reach.speed);
             reach.grip = Mathf.MoveTowards(reach.grip, reach.gripGoal, seconds * 5);
             bool soft = StoryMoves.SoftChanges;
-            float w = Mathf.SmoothStep(0, 1, reach.weight);
+            float weight = Mathf.SmoothStep(0, 1, reach.weight), w = weight;
             if (soft)
             {
                 // An arm that changes its mind half way slows down before it turns back. A long way takes longer.
@@ -476,6 +476,15 @@ namespace SpaceDragon.FirstContact
             var held = c.rotation;
             float upperLength = (elbow - s).magnitude, lower = (wrist - elbow).magnitude;
             var to = soft ? Round(wrist - s, Aim(reach, s, seconds) - s, root.rotation * new Vector3(arm ? side * .4f : 0, -.2f, 1), w) : Vector3.Lerp(wrist, reach.target, w) - s;
+            if (soft && !arm && StoryMoves.HeldFeet && StoryMoves.SoftLandings)
+            {
+                // Tuck the foot on its way back from a guided pose, as in a
+                // step. A foot already in place needs no extra clearance.
+                float arc = Mathf.Min(.12f * Size, .22f * Flat(reach.target - wrist).magnitude);
+                float returning = Mathf.SmoothStep(0, 1, (w - weight) / .025f);
+                to += Flat(wrist - s - to) * (returning * Mathf.SmoothStep(0, 1, 1 - w / .15f));
+                to.y += arc * (4 * w * (1 - w)) * returning;
+            }
             float far = Mathf.Clamp(soft ? Mathf.Lerp(to.magnitude, Stretch(to.magnitude, upperLength + lower, .05f), arm ? 1 : w) : to.magnitude, Mathf.Abs(upperLength - lower) + .01f, (upperLength + lower) * .9985f);
             var along = to.normalized;
             Vector3 hint = reach.pole != Vector3.zero ? reach.pole

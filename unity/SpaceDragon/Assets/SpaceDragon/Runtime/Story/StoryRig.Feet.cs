@@ -214,7 +214,7 @@ namespace SpaceDragon.FirstContact
             public Vector3 hip, knee, bare, ankle, stands; public float standing; public Quaternion thighTurn, calfTurn, turn;    // stands: where it will be once the newest recording is all there is
             public readonly Vector3[] at = new Vector3[4]; public float low, heading;
             // What the foot itself does, in the world.
-            public bool down; public int point; public Vector3 pivot; public float yaw, age, firm;
+            public bool down, pushingOff; public int point; public Vector3 pivot; public float yaw, age, firm;
             public Vector3 slip, slipSpeed; public float twist, twistSpeed, height, heightSpeed, rise, gap, gapSpeed;   // how far that is from the recording
             public float slope, slopeSpeed;                                                            // how steeply the ground climbs from heel to ball
             public float treads;                                                                       // how much of a walk has it on the ground, and so moves it back under the body already
@@ -285,6 +285,7 @@ namespace SpaceDragon.FirstContact
                 foot.seenYaw += carried; foot.yaw += carried; foot.fromYaw += carried; foot.slip = Flat(carry * foot.slip);
             }
             var going = seconds > 0 ? walked / seconds : Vector3.zero; float turning = seconds > 0 ? turned / seconds : 0;
+            float heightChange = here.y - lastPlace.y;
             lastPlace = here; lastTurn = ahead; walked = Vector3.zero; turned = 0;
 
             // How much of the pose is walking, and how soon its feet come round again.
@@ -338,8 +339,8 @@ namespace SpaceDragon.FirstContact
                 {
                     // Slow horizontal travel as the heel comes down. Bound the
                     // adjustment by leg length even on a long frame.
-                    float brake = .65f * Mathf.SmoothStep(0, 1, 1 - (bears ? 0 : soon) / .037f);
-                    foot.slip += Vector3.ClampMagnitude(Flat(foot.seen - ankle - foot.slip), .08f * Size) * brake;
+                    float brake = .84f * Mathf.SmoothStep(0, 1, 1 - (bears ? 0 : soon) / .037f);
+                    foot.slip += Vector3.ClampMagnitude(Flat(foot.seen - ankle - foot.slip), .10f * Size) * brake;
                 }
                 if (cut) { foot.slip = foot.slipSpeed = Vector3.zero; foot.twist = foot.twistSpeed = foot.lift = 0; foot.step = -1; foot.down = false; }
                 if (foot.step >= 0 && (!upright || reach.weight > .0001f || walking > .6f && !bears && !ends)) { foot.step = -1; foot.age = 0; }
@@ -385,7 +386,15 @@ namespace SpaceDragon.FirstContact
                         ground += slope * Vector3.Dot(Flat(at - heel), along) / length;
                     }
                 }
+                // As the body steps down, keep a planted foot at its world
+                // height if that leaves it nearer the ground beneath it.
+                if (soften && !cut && !aloft && foot.down && Ground != null && Mathf.Abs(heightChange) < .08f)
+                {
+                    float prior = foot.height - heightChange;
+                    if (Mathf.Abs(ground - prior) < Mathf.Abs(ground - foot.height)) foot.height = prior;
+                }
                 foot.height = cut || aloft ? ground : Mathf.SmoothDamp(foot.height, ground, ref foot.heightSpeed, .05f, 99, seconds);
+                float previousSlope = foot.slope;
                 foot.slope = cut ? slope : Mathf.SmoothDamp(foot.slope, slope, ref foot.slopeSpeed, .05f, 99, seconds);
                 foot.firm = Mathf.MoveTowards(cut ? 1 : foot.firm, foot.down || foot.step >= 0 ? 1 : 0, seconds * 10);
                 // A sole that carries weight is on the ground. No sole is ever under it.
@@ -394,10 +403,22 @@ namespace SpaceDragon.FirstContact
                 if (aloft != wasAloft) foot.gap += foot.rise - rise;
                 foot.gap = cut ? 0 : Mathf.SmoothDamp(foot.gap, 0, ref foot.gapSpeed, .08f, 99, seconds);
                 foot.rise = rise + foot.gap;
+                // On a steep edge roll about the part of the sole carrying
+                // the weight. Ease in as the foot takes the load.
+                var axis = Spun(yaw + foot.heading + foot.twist) * Vector3.right;
+                Quaternion Tilt(float incline) => Quaternion.AngleAxis(-Mathf.Atan(incline) * Mathf.Rad2Deg * standing, axis);
+                var tilt = Tilt(foot.slope);
+                if (soften && foot.down && !cut && !aloft && previousSlope != foot.slope)
+                {
+                    var offset = Spun(foot.twist) * (ahead * (foot.at[foot.point] - foot.ankle));
+                    float steep = Mathf.InverseLerp(0, .12f, Mathf.Max(Mathf.Abs(previousSlope), Mathf.Abs(foot.slope)));
+                    var shift = Flat(Tilt(previousSlope) * offset - tilt * offset) * (Mathf.SmoothStep(0, 1, 2 * foot.firm) * steep);
+                    foot.pivot += shift; foot.slip += shift; at += shift;
+                }
                 if (seconds > 0) foot.speed = cut ? Vector3.zero : Flat(at - foot.seen) / seconds;
                 foot.seen = at; foot.seenYaw = yaw + foot.heading + foot.twist;
                 foot.goal = at + Vector3.up * (foot.rise * standing + foot.lift);
-                foot.goalTurn = Quaternion.AngleAxis(-Mathf.Atan(foot.slope) * Mathf.Rad2Deg * standing, Spun(yaw + foot.heading + foot.twist) * Vector3.right) * Spun(foot.twist) * ahead * foot.turn;
+                foot.goalTurn = tilt * Spun(foot.twist) * ahead * foot.turn;
             }
             wasAloft = aloft;
         }
@@ -431,8 +452,9 @@ namespace SpaceDragon.FirstContact
         /// <summary>One foot at a time, the one left further behind picks itself up.</summary>
         private void StepAfter(float walking, Track lead, float often, Vector3 here, Quaternion ahead, float yaw, float turning)
         {
-            // A quick turn starts with a quick foot.
-            float quick = Mathf.InverseLerp(60, 220, Mathf.Abs(turning)), far = Mathf.Lerp(.10f, .26f, walking) * Size, turn = Mathf.Lerp(Mathf.Lerp(27, 12, quick), 60, walking);
+            // A quick turn starts with a quick foot. As walking ends, bring the trailing foot in sooner.
+            float quick = Mathf.InverseLerp(60, 220, Mathf.Abs(turning)), turn = Mathf.Lerp(Mathf.Lerp(27, 12, quick), 60, walking);
+            float far = Mathf.Lerp(.10f, .26f, StoryMoves.SoftLandings && lead == null ? walking * .5f : walking) * Size;
             // The walk is about to lift this one anyway.
             bool Lifting(Foot foot) => walking > .5f && lead != null && lead.steps.Lifting(foot.side, lead.time) * walking < .14f * Mathf.Max(.2f, often);
             float Behind(Foot foot) => foot.down && !Lifting(foot) ? Mathf.Max(foot.slip.magnitude / far, Mathf.Abs(foot.twist) / turn) : 0;
@@ -446,7 +468,7 @@ namespace SpaceDragon.FirstContact
         {
             // Short legs are quick, and a long way takes longer.
             float far = Flat(root.position + root.rotation * foot.stands - from).magnitude;
-            foot.down = false; foot.age = 0; foot.step = 0;
+            foot.pushingOff = foot.down; foot.down = false; foot.age = 0; foot.step = 0;
             float duration = take * Mathf.Lerp(.72f, 1, Mathf.InverseLerp(.45f, 1, Size));
             foot.take = StoryMoves.SoftLandings ? Mathf.Max(Mathf.Max(duration, .19f), .75f * far) : Mathf.Max(duration, .6f * far);
             foot.from = from; foot.fromYaw = yaw; foot.pace = Vector3.ClampMagnitude(pace, 3); foot.gap += foot.lift; foot.lift = 0;
@@ -468,6 +490,20 @@ namespace SpaceDragon.FirstContact
             float goalYaw = natural - foot.heading + foot.standing + Mathf.Clamp(turning * soon, -55, 55);
             foot.slip = Flat(Vector3.Lerp(Flat(foot.from), goal, over) + foot.pace * (foot.take * part * (1 - part) * (1 - part) * (1 - part)) - ankle);
             foot.twist = Mathf.DeltaAngle(natural, foot.fromYaw + Mathf.DeltaAngle(foot.fromYaw, goalYaw) * over);
+            if (soften)
+            {
+                // Keep the pivot until push-off. Settle the incoming point
+                // of contact as the body continues to turn above it.
+                float settle = Mathf.SmoothStep(0, 1, Mathf.InverseLerp(.60f, .82f, part));
+                if (foot.pushingOff && part < .34f) settle = Mathf.SmoothStep(0, 1, Mathf.InverseLerp(.34f, .14f, part));
+                if (settle > 0 && (foot.pushingOff || foot.step > seconds))
+                {
+                    foot.twist += Mathf.DeltaAngle(natural + foot.twist, foot.seenYaw) * settle;
+                    foot.slip += Flat(foot.pivot - Touch(foot, foot.point, ankle, ahead)) * settle;
+                }
+                else foot.point = Lowest(foot);
+                foot.pivot = Touch(foot, foot.point, ankle, ahead);
+            }
             // The knee bends before the foot leaves the ground, and a straight leg bends a lot for a little height.
             float bends = Mathf.SmoothStep(0, 1, part / (soften ? .36f : .45f)) * Mathf.SmoothStep(0, 1, (1 - part) / (soften ? .30f : .40f));
             foot.lift = (.035f + .14f * Flat(goal - foot.from).magnitude) * Mathf.Min(1, Size + .15f) * bends * bends;
