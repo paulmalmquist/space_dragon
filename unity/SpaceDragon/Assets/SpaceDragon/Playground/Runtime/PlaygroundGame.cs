@@ -351,10 +351,9 @@ namespace SpaceDragon.Playground
                 district.Present(clock, session.IsCollected(RelayRunData.Receiver));
                 if (district.Aboard) { avatar.gameObject.SetActive(false); district.Fly(0, Vector2.zero, false, gameCamera); return; }
             }
-            var from = session.Previous;
-            float alpha = (float)session.Alpha;
-            var position = new Vector3(
-                (float)(from.x + (hero.x - from.x) * alpha), (float)(from.y + (hero.y - from.y) * alpha), (float)(from.z + (hero.z - from.z) * alpha));
+            // PG-03: the smooth drawn path (PlaygroundSession.SmoothShown), or the plain blend when it is off.
+            session.Shown(out float shownX, out float shownY, out float shownZ);
+            var position = new Vector3(shownX, shownY, shownZ);
             Anchor anchor = hero.tetherId.Length > 0 ? world.FindAnchor(hero.tetherId) : null;
             Vector3 anchorPoint = anchor == null ? Vector3.zero : new Vector3((float)anchor.x, (float)anchor.y, (float)anchor.z);
 

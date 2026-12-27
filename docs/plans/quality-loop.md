@@ -45,6 +45,7 @@ Newest last. Keep each entry here until the log identifies the successful build 
 | --- | --- | --- | --- |
 | December 27 | APERTURE · [DF-02](../reports/2026-12-27-oscar-aim-zoom/README.md). Aiming eases the camera in and keeps Oscar in frame during rolls. WebGL #8 has no Dogfight scene | Windows x64 (Dogfight route) | Waiting |
 | December 27 | SD-165 · [HUM-13](MASTER_LIST.md#g1--chapter-one-the-hum). The family's close look at the pod before the fence, 13 new lines. Voices are in `sounds.snd` | Windows x64 and WebGL (The Hum) | Waiting |
+| December 27 | METEOR · [PG-03](MASTER_LIST.md#g6--lukes-playground). Luke's Playground draws Luke on the smooth path and glides kerbs. On the Lenovo in [prompt 18](astra/18-cloud-upgrades-on-the-lenovo.md) | Windows x64 (Playground) | Waiting |
 
 Already built, so not waiting: NEBULA steering and the ECHO sound mix (Windows #4, filmed), QUASAR's walk meter (an outside-Unity tool) and its street props (all at version 0, so a build would show nothing new until one wins its vote).
 
@@ -155,6 +156,7 @@ Paul asked on December 26: "Ok in the test lab when I watch it.. can you put a c
 | ECHO | Game audio on the 60 fps picture clock for Town Drive and Dogfight | SOLSTICE | Waiting |
 | BEACON | [Readable build notes and clear title pictures](../reports/2026-12-27-beacon/README.md) | ECHO | Waiting |
 | HALO | Luke's Arena: eased robot lunges and a smooth drawn path at any frame rate, December 27 | ECHO | Waiting |
+| METEOR | Luke's Playground: smooth drawn path and kerb glide (PG-03), December 27 | ECHO | Waiting ([prompt 18](astra/18-cloud-upgrades-on-the-lenovo.md)) |
 
 ## The before-and-after clip
 
@@ -238,6 +240,8 @@ Newest at the bottom. One entry per cycle.
 
 **December 26, code words.** Paul asked for a code word and a list of what to expect when he watches a build. Every player now shows the code word and commit in its corner, and F2 opens What's new ([how it works](#code-words)). First code word **COMET**, covering everything since the mecha Dogfight rebuild: the smoother bank and steadier camera, the seated braking jets, the repair throttle fix, chapter one, save retries, the Town Drive, Arena and launch fixes, and the stamp itself. Checked outside Unity: 22 build stamp tests and its compile check. NOT TESTED: the stamp and panel in Unity and on screen, until the Lenovo rebuilds.
 **December 26, recorded flight sound (SD-157).** Paul said yes to replacing the Dogfight's code-made flight sound with real recordings. The Lenovo had already listened through the Sonniss bundle and found nothing better, and Sonniss files can't go in this public repository anyway, so a new [sound workshop](../../tools/sound-workshop/README.md) lists and downloads CC0 and CC BY recordings on GitHub's machines. Five cues, all mono 48 kHz, 2.5 MB together: the engine is a real Saab J35D Draken jet running while it taxis, and the roll is the same jet flying past (both Work With Sounds / Torsten Nilsson, Wikimedia Commons, CC BY 4.0); fast air is "Strong Wind Blowing" by Flixberry Entertainment (OpenGameArt, CC BY 4.0); slow air is "Storm Arwen 2022" by Tsorthan Grove (OpenGameArt, CC0, credited anyway); the air brake is "Compressed Gas Leak SFX" by 0new4y (OpenGameArt, CC0). Credits in `Dogfight/Imported/AudioOpen/AUDIO_CREDITS.md` and on the pause panel. Three loops play at once and `FlightSoundMix` crossfades them by speed on an equal-power curve; the engine reads the same speed value as the exhaust flames. Behind `EnableRecordedFlightSound`, on by default, with `DogfightSynth` as the fallback. Checked outside Unity: 346 Dogfight rule tests after merging the clip work (5 new), the Dogfight compile check, the repository tests (4 new), and the cues rebuild byte for byte. NOT TESTED: how it sounds in the game, until the Lenovo runs [prompt 14](astra/14-hear-the-recorded-flight.md). [Receipt](../reports/2026-12-26-recorded-flight-sound/README.md). Nothing new to play until that rebuild.
+
+**December 27, night, METEOR.** Paul asked to keep upgrading tonight. Took PG-03 from the gap table (rank 16, the first row the cloud could move alone): Luke's Playground had no meter. Built one (`PlaygroundSmoothnessTests`: sprint, jump, two swings, landing at 30, 60, 144, 240 Hz and uneven frames). Before: 9,792 m/s² at 240 Hz, 1.67× the 144 Hz value; the worst came from a kerb the rules climb in one fixed step, a 34 cm pop. After the Arena's drawn path plus a new kerb glide: 1,055 m/s², 1.07×, nothing sharper than the jump's own take-off. Rules and saves unchanged (parity 0 failures, 86 Traversal tests). Lenovo half in [prompt 18](astra/18-cloud-upgrades-on-the-lenovo.md). Nothing new of Paul's to play until the Lenovo builds it.
 
 ## Tracking updates
 

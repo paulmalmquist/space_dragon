@@ -64,9 +64,13 @@ namespace SpaceDragon.Traversal
         /// <summary>The drawn value of one coordinate. Matches ArenaGame.Present's float rounding.
         /// A jump of more than <paramref name="jump"/> between steps (a respawn or teleport) snaps instead.</summary>
         public static float Shown(double older, double before, double now, float alpha, double jump = 2)
+            => Shown(older, before, now, alpha, jump, SmoothShown);
+
+        /// <summary>The same drawn value with its own switch, shared by Luke's Playground (PG-03).</summary>
+        public static float Shown(double older, double before, double now, float alpha, double jump, bool smooth)
         {
             if (Math.Abs(now - before) > jump) return (float)now;
-            if (!SmoothShown || Math.Abs(before - older) > jump) return (float)(before + (now - before) * alpha);
+            if (!smooth || Math.Abs(before - older) > jump) return (float)(before + (now - before) * alpha);
             // Uniform quadratic B-spline: from the midpoint of older and before to the midpoint of before and now.
             double t = alpha, u = 1 - t;
             return (float)(.5 * u * u * older + (.5 + t * u) * before + .5 * t * t * now);

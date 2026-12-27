@@ -42,6 +42,8 @@ namespace SpaceDragon.Traversal
         public HeroState Hero { get; private set; }
         /// <summary>The state one fixed step earlier, for interpolated drawing.</summary>
         public HeroState Previous { get; private set; }
+        /// <summary>The state two fixed steps earlier. With Previous and Hero it shapes the smooth drawn path (PG-03).</summary>
+        public HeroState Older { get; private set; }
         /// <summary>Events raised by the steps taken in the latest Advance call.</summary>
         public HeroEvent FrameEvents { get; private set; }
         /// <summary>True when the latest Advance call found a spark; the caller saves at once.</summary>
@@ -72,13 +74,70 @@ namespace SpaceDragon.Traversal
         /// <summary>Fraction of a fixed step already elapsed; blend Previous toward Hero by this much.</summary>
         public double Alpha => Math.Max(0, Math.Min(1, accumulator / TraversalTuning.Step));
 
+        /// <summary>PG-03 switch. On, the hero is drawn along a quadratic B-spline through the last three
+        /// fixed steps, as in Luke's Arena (AR-05): drawn speed never jumps between frames, so drawn
+        /// acceleration stops growing with the frame rate. It draws half a step (about 4 ms) behind.
+        /// Off returns the plain linear blend.</summary>
+        public static bool SmoothShown = true;
+
+        /// <summary>PG-03 switch. On, a sudden change of floor height while running (a kerb or a step,
+        /// which the rules take in one fixed step) is drawn as a short critically damped glide instead
+        /// of a pop. The rules and the saved position never change.</summary>
+        public static bool SmoothSteps = true;
+        /// <summary>A grounded height change bigger than this in one fixed step counts as a step, not a slope.</summary>
+        public const double StepPop = 0.12;
+        /// <summary>Glide stiffness in radians a second: settled in about 0.2 s, peak 0.1 g per 10 cm.</summary>
+        public const double StepStiffness = 22;
+        /// <summary>The glide never hides more than this much height.</summary>
+        public const double StepLimit = 0.6;
+
+        double stepOffset, stepSpeed, drawnYOlder, drawnYBefore, drawnYNow;
+
+        /// <summary>Height still being glided toward the rules' floor, for tests and the camera.</summary>
+        public double StepOffset => stepOffset;
+
+        /// <summary>Where the hero is drawn this frame, the value PlaygroundGame.Present uses.</summary>
+        public void Shown(out float x, out float y, out float z)
+        {
+            float alpha = (float)Alpha;
+            x = ArenaSession.Shown(Older.x, Previous.x, Hero.x, alpha, 2, SmoothShown);
+            y = ArenaSession.Shown(drawnYOlder, drawnYBefore, drawnYNow, alpha, 2, SmoothShown);
+            z = ArenaSession.Shown(Older.z, Previous.z, Hero.z, alpha, 2, SmoothShown);
+        }
+
+        void ResetDrawnHeight(bool keepGlide)
+        {
+            if (!keepGlide) { stepOffset = 0; stepSpeed = 0; }
+            drawnYOlder = drawnYBefore = drawnYNow = Hero.y + stepOffset;
+        }
+
+        /// <summary>One fixed step of the step glide, exact for any step length.</summary>
+        void StepDrawnHeight(double h)
+        {
+            if (SmoothSteps && Previous.mode == HeroMode.Ground && Hero.mode == HeroMode.Ground)
+            {
+                double rise = Hero.y - Previous.y;
+                if (Math.Abs(rise) > StepPop) stepOffset -= rise;
+            }
+            if (!SmoothSteps) { stepOffset = 0; stepSpeed = 0; }
+            if (stepOffset != 0 || stepSpeed != 0)
+            {
+                double w = StepStiffness, e = Math.Exp(-w * h), c = stepSpeed + w * stepOffset;
+                double x = (stepOffset + c * h) * e, v = (stepSpeed - w * c * h) * e;
+                stepOffset = Math.Max(-StepLimit, Math.Min(StepLimit, x)); stepSpeed = v;
+                if (Math.Abs(stepOffset) < 1e-5 && Math.Abs(stepSpeed) < 1e-4) { stepOffset = 0; stepSpeed = 0; }
+            }
+            drawnYOlder = drawnYBefore; drawnYBefore = drawnYNow; drawnYNow = Hero.y + stepOffset;
+        }
+
         /// <summary>A jump press seen between frames. It is delivered as a real edge on the next step.</summary>
         public void PressJump() => pendingJump = true;
 
         public void Place(double x, double z, double yaw, double? height = null)
         {
             Hero = HeroSimulation.Create(World, x, z, yaw, height, tuning);
-            Previous = Hero;
+            Previous = Hero; Older = Hero;
+            ResetDrawnHeight(false);
             accumulator = 0;
             pendingJump = false;
             CandidateAnchorId = "";
@@ -89,7 +148,8 @@ namespace SpaceDragon.Traversal
         public void Settle()
         {
             Hero = HeroSimulation.Settle(Hero);
-            Previous = Hero;
+            Previous = Hero; Older = Hero;
+            ResetDrawnHeight(true);
             pendingJump = false;
         }
 
@@ -105,6 +165,7 @@ namespace SpaceDragon.Traversal
             accumulator += Math.Min(seconds, TraversalTuning.MaxFrameSeconds);
             while (accumulator >= TraversalTuning.Step)
             {
+                Older = Previous;
                 Previous = Hero;
                 // Deliver a latched press as a real edge: let go for one step if still held, then press.
                 bool jump = jumpHeld;
@@ -114,6 +175,7 @@ namespace SpaceDragon.Traversal
                     else { jump = true; pendingJump = false; }
                 }
                 Hero = HeroSimulation.Step(World, Hero, new HeroInput { moveX = moveX, moveZ = moveZ, jump = jump, power = powerHeld }, TraversalTuning.Step, tuning);
+                StepDrawnHeight(TraversalTuning.Step);
                 FrameEvents |= Hero.events;
                 if (collect(World, Hero, collected)) FoundSpark = true;
                 accumulator -= TraversalTuning.Step;
