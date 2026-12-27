@@ -44,7 +44,7 @@ Values are from the receipts linked in each row's section, read on December 27, 
 | 13 | [DF-05](#g5--dogfight) Mecha armor panels | 6 | Visible with no shader failure, but held: turning them off improved p95 on both Lenovo passes | Panels on with p95 no worse than all-off plus 0.1 ms *(proposed)* | Measure audio without panels separately, as the Lenovo asked, then cut the panel cost |
 | 14 | [PG-03](#g6--lukes-playground) / [AR-05](#g7--lukes-arena) Hero and arena smoothness meters | 6 | Not built | Jolt does not grow with frame rate, as the Dogfight and Town Drive meters require | Backlog 4 in the quality loop, after the walk meter |
 | 15 | [TD-04](#g3--town-drive) Look-around orbit (Q and E) | 4 | Starts at full speed in one frame (read from code, December 27) | Same meter as the steering: peak jolt under the spring's ceiling at every frame rate | A critically damped spring, as NEBULA did for the steering |
-| 16 | [HUM-11](#g1--chapter-one-the-hum) Chapter one leads into Day 2 | 3 | SUNRISE connects the title, saves and web export. Seven new managed cases pass. Player verification pending | The title opens The Hum, and finishing it saves "pod opened" and "map saved" so Day 2 follows | Check a cold reload, sunrise and the saved map in the stamped player |
+| 16 | [HUM-11](#g1--chapter-one-the-hum) Chapter one leads into Day 2 | 3 | SUNRISE connects the title, saves and web export. [Save recovery and chapter checks](../reports/2026-12-27-daybreak/README.md) pass. Player verification pending | The title opens The Hum, and finishing it saves "pod opened" and "map saved" so Day 2 follows | Check a cold reload, sunrise and the saved map in the stamped player |
 | 17 | [DF-01](#g5--dogfight) Dogfight frame pacing | 3 | p95 17.04 ms, 1 frame of 41.90 ms in the all-on run | None over 33 ms in a minute | Find the frame at index 128 on the next rebuild |
 | 18 | [LO-03](#g4--launch-and-orbit) / [LO-04](#g4--launch-and-orbit) Launch fixes on by default | 3 | Both won 4 of 4 blind sequences in both orders, still trial switches | Default on | Switch on in the next Lenovo build |
 
@@ -306,7 +306,7 @@ The places where the game is built, measured, watched and judged.
 | ID | Sub-feature | Standard | Today | Status |
 | --- | --- | --- | --- | --- |
 | RV3-01 | Dogfight side by side | One per Dogfight build, 1920 × 540 at 30 fps, 30 s | 0 | NOT BUILT |
-| RV3-02 | First Contact preview | Retain earlier browser previews and use new WebGL builds for stills | COMET, PULSAR and AURORA remain available | ARCHIVED |
+| RV3-02 | First Contact preview | Retain earlier browser previews and use new WebGL builds for stills | Earlier runs remain available. DAYBREAK accepts eight verified chapter views | PUBLISHER TESTED |
 | RV3-03 | First Contact offline recording | 2–3 minutes at 60 fixed steps a second with game sound | [ORBIT · Windows #2](../reports/2026-12-27-offline-capture/README.md) · 9,607 frames, 160.117 seconds, bedroom through map | MEETS (capture) |
 | RV3-04 | The Hum through Day 2 | 2–3 minutes at 60 fixed steps with sound and 29 chapter markers | Older take ends at the map. SUNRISE capture code follows the flight, bedtime and sunrise | NOT MEASURED |
 | RV3-05 | Town Drive full trip | 2–3 minutes at 60 fixed steps with sound and moving spring steering | Pilot covers the round trip, 0 verified movies | NOT MEASURED |
@@ -423,3 +423,5 @@ Left for the inbox and ledger's writers, so two sessions don't take the same num
 **SUNRISE · December 27 UTC · Offline film.** RV3-04 to RV3-06 distinguish three full routes from the older ORBIT take and 30-second comparisons. [Capture verification](../../tools/clip/README.md) includes marker order, timestamps, sound, movement and the player stamp.
 
 **December 27 UTC · HUM-02.** Zero timed chapter routes became one instrumented Windows rehearsal with eleven beats. Six new checks cover the clock data and the three-launch procedure. The gap stays at 9 pending the physical Windows measurement. No new assets or licenses. [Method and limits](../reports/2026-12-27-hum-timing/README.md).
+
+**DAYBREAK · December 27 UTC · HUM-11, TT-02 and RV3-02.** [Save and media checks](../reports/2026-12-27-daybreak/README.md) cover invalid files, the waiting sunrise, a mid-fall exit and the eight browser views. First Contact, Town and chapter tests rose from 239 to 255. The handoff gap stays at 3 until a player passes. No new art or audio.

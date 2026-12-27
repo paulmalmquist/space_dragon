@@ -30,7 +30,7 @@ The [verifier](offline-capture.mjs) checks each picture timestamp, allows H.264 
 
 ## The Hum in Unity WebGL
 
-The [cloud runner](../unity/cloud/README.md) verifies all eleven beats, one note, the Day 2 reload and the saved map. Check its eight stills with `node tools/unity/check-hum-frames.mjs <folder>`. The offline film comes from the Windows export of the same revision.
+The [cloud runner](../unity/cloud/README.md) verifies all eleven beats, one note, the Day 2 reload and the saved map. Check its eight stills with `node tools/unity/check-hum-frames.mjs <folder>`. Use `SPACE_DRAGON_WEB_COMMIT=<full-player-revision> node tools/clip/clip.mjs publish-web ../sd-results <folder>` for a passing chapter run. It publishes only the title, living room, pod, map, flight, Goodnight, sunrise and restored map in that order. Labels come from the player stamp. A chapter run cannot supply a comparison image or a silent movie. Keep the Windows film and its game audio in their own stamped folder.
 
 ## Archived First Contact in Unity WebGL
 
