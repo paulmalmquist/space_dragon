@@ -13,6 +13,7 @@ earlier: QUASAR, VECTOR, ZENITH, ORBIT, NEBULA, AURORA, PULSAR, COMET
 - Chapter one: the family eases into turns and gestures.
 - Chapter one: shoulders stay on the body when a head turns.
 - Town Drive: The wheel and front tyres ease into turns.
+- Town Drive: Hold Q or E in the chase view to look around with a gentler start.
 - Dogfight: Hear recorded flight sounds as you fly and boost.
 - Dogfight: Rolls follow your turn toward the wing you drop.
 - The corner label shows the scene, build and Unity player as you move between scenes.

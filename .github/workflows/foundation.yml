@@ -47,7 +47,7 @@ jobs:
       - name: Rehearse three fictional campaigns through Day 47
         run: dotnet run --project tools/unity/campaign/families/ThreeFamilies.csproj --configuration Release
       - name: Check the steering used in the Town Drive recording at every frame rate
-        run: dotnet test tools/unity/town-drive-statetest/TownDriveStateTests.csproj --configuration Release --nologo
+        run: dotnet test tools/unity/town-drive-statetest/TownDriveStateTests.csproj --configuration Release --nologo --logger "console;verbosity=normal"
       - name: Walk from home and recover the garden piece in the Unity C# simulation
         run: dotnet test tools/unity/town-journey-tests/TownJourneyTests.csproj --configuration Release --nologo
       - name: Check the launch and orbit handoff state outside Unity

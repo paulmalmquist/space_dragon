@@ -138,6 +138,11 @@ namespace SpaceDragon.FirstContact
         public bool StoryWritePending { get; private set; }
         public FirstContactProgress StoryCheckpoint { get; private set; }
         public bool StoryReady => storyStore != null && (initialized || (humOpening && StoryCheckpoint != null));
+        // On a cold Day 2 resume, the durable map flag can precede the
+        // installed house and the release of the input that opened the scene.
+        public bool StoryMapReady => StoryReady && initialized && !humOpening && MissionAvailable &&
+            home.isActiveAndEnabled && progress.Stage == BlocksStage.Map && progress.Phase == ContactPhase.Play &&
+            !progress.Paused && !suppressInputUntilNeutral;
         public bool StoryRehearsing { get; private set; }
 
         public void UseStorySlot(IContactPreferenceStore store, bool audio, bool lessMotion, bool opening, bool rehearse, Func<Rect, Rect> layout)

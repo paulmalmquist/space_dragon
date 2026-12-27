@@ -45,7 +45,7 @@ namespace SpaceDragon.FrontDoor
                 day = title?.Day ?? 0, dayCard = title?.DayCard == true, next = title?.Next.ToString(),
                 pieces = title?.Pieces ?? 0, notes = title?.Notes ?? 0,
                 beat = StoryBridge.StoryBeat, beatSeconds = StoryBridge.StoryBeatSeconds,
-                podOpened = StoryBridge.Pod, mapOnline = StoryBridge.Map, atMap = StoryBridge.AtMap
+                podOpened = StoryBridge.Pod, mapOnline = StoryBridge.Map, atMap = StoryBridge.PlayableMap
             }));
         }
     }

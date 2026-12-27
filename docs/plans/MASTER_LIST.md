@@ -43,7 +43,7 @@ Values are from the receipts linked in each row's section, read on December 27, 
 | 12 | [TD-12](#g3--town-drive) Town Drive cloud build and clip | 6 | Windows recording target wired. No verified clip yet | Same as the Dogfight: a side by side per build | Record the complete trip on the shared Windows export |
 | 13 | [DF-05](#g5--dogfight) Mecha armor panels | 6 | Visible with no shader failure, but held: turning them off improved p95 on both Lenovo passes | Panels on with p95 no worse than all-off plus 0.1 ms *(proposed)* | Measure audio without panels separately, as the Lenovo asked, then cut the panel cost |
 | 14 | [PG-03](#g6--lukes-playground) / [AR-05](#g7--lukes-arena) Hero and arena smoothness meters | 6 | Not built | Jolt does not grow with frame rate, as the Dogfight and Town Drive meters require | Backlog 4 in the quality loop, after the walk meter |
-| 15 | [TD-04](#g3--town-drive) Look-around orbit (Q and E) | 4 | Starts at full speed in one frame (read from code, December 27) | Same meter as the steering: peak jolt under the spring's ceiling at every frame rate | A critically damped spring, as NEBULA did for the steering |
+| 15 | [TD-04](#g3--town-drive) Look-around orbit (Q and E) | 4 | Chase view has a spring with the same 4 rad/s cap. The four new [tests](../../unity/SpaceDragon/Assets/SpaceDragon/TownDrive/Tests/EditMode/TownDriveSmoothnessTests.cs) include reversal and uneven frames | Same meter as the steering: peak jolt under the spring's ceiling at every frame rate | Confirm the 190.4 rad/s² ceiling on the managed run, then check the view in play |
 | 16 | [HUM-11](#g1--chapter-one-the-hum) Chapter one leads into Day 2 | 3 | SUNRISE connects the title, saves and web export. Seven new managed cases pass. Player verification pending | The title opens The Hum, and finishing it saves "pod opened" and "map saved" so Day 2 follows | Check a cold reload, sunrise and the saved map in the stamped player |
 | 17 | [DF-01](#g5--dogfight) Dogfight frame pacing | 3 | p95 17.04 ms, 1 frame of 41.90 ms in the all-on run | None over 33 ms in a minute | Find the frame at index 128 on the next rebuild |
 | 18 | [LO-03](#g4--launch-and-orbit) / [LO-04](#g4--launch-and-orbit) Launch fixes on by default | 3 | Both won 4 of 4 blind sequences in both orders, still trial switches | Default on | Switch on in the next Lenovo build |
@@ -166,7 +166,7 @@ The places the family plays. Ordered by the story.
 | TD-01 | Street frame pacing | None over 33 ms in a minute; slowest 1% under 25 ms | M1 | p95 12.18 ms, slowest 1% 15.20; one 63.36 ms frame at 22.33 s and an 88.07 ms transition | BELOW |
 | TD-02 | Load and memory | Under 5 s and 768 MiB *(proposed)* | M1 | 4.46 s, 591 MiB | MEETS |
 | TD-03 | Steering wheel and front tyres | Peak jolt under the spring's ceiling (1,133) at every frame rate | M2 | 512, 762, 960, 1,026 at 30, 60, 144, 240 (NEBULA) | MEETS OUTSIDE UNITY |
-| TD-04 | Look-around orbit, Q and E | Same as TD-03 | M2 | Starts at full speed in one frame | BELOW (no number yet) |
+| TD-04 | Look-around orbit, Q and E | Same as TD-03 | M2 | New spring. Formula replay at 240 Hz gives 180.56 rad/s² peak, down from 1,920 | C# CHECK PENDING |
 | TD-05 | Van body roll, brake dive, wheels | Wheels turn at the car's speed; no slip at the driveway | M3; M5 on a clip | Lean, dive and camera already exact for any frame length (read December 27); slip not measured | MEETS OUTSIDE UNITY · NOT MEASURED |
 | TD-06 | Photoreal look tier on the street | As FC-03, street version | M5, M1 | `SD_TOWN_LOOK`, off | OFF |
 | TD-07 | Poles, mailboxes and bins | Textured, grounded, win a blind vote | M5 | Five props with three levels of detail and licence cards, photographed before and after ([views](../reports/2026-12-27-street-props/views/)); merged in QUASAR; no vote yet, all at version 0 | OFF |
@@ -425,3 +425,5 @@ Left for the inbox and ledger's writers, so two sessions don't take the same num
 **SUNRISE · December 27 UTC · LY-01 to LY-03.** The gap falls from 9 to 6 for partial coverage in [nine rule cases](../../tools/unity/contact-statetest/LylaScannerTests.cs). Two chapters now have scan definitions. The remaining chapters, visual cues, sound and in-game timing are open.
 
 **SUNRISE · December 27 UTC · FC-05 and TD-15.** [First measurements](../reports/2026-12-27-scene-density/README.md) replace “no tool”. The combined gap stays at 6 because the room falls short of 5 px/cm. The sampled street surfaces clear 2.5 before mip selection.
+
+**SUNRISE · December 27 UTC · TD-04 and HUM-11.** Q and E now ease into the existing chase orbit speed limit. The Day 2 test waits for a live home, playable map and neutral input. The tower gives back the physics clock when it falls or the family exits early.
