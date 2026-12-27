@@ -26,6 +26,15 @@ namespace SpaceDragon.TownDrive.Runtime.Tests
         }
 
 #if UNITY_EDITOR
+        private static void AssertFinish(Color expected, Color actual)
+        {
+            // MaterialPropertyBlock converts between colour spaces on write/read.
+            // Allow rounding in that float conversion, including on dark paint.
+            for (int channel = 0; channel < 4; channel++)
+                Assert.That(actual[channel], Is.EqualTo(expected[channel]).Within(1e-6f),
+                    $"Traffic finish channel {channel}");
+        }
+
         [Test] public void ReviewLodsSharePaintAndAlloyButOnlyBrakeEmittersSwitch()
         {
             var root = new GameObject("Pooled traffic fixture");
@@ -59,9 +68,9 @@ namespace SpaceDragon.TownDrive.Runtime.Tests
                 foreach (var level in levels)
                 {
                     level.renderers[0].GetPropertyBlock(block, 0);
-                    Assert.AreEqual(paint.linear, block.GetColor("_BaseColor"));
+                    AssertFinish(paint.linear, block.GetColor("_BaseColor"));
                     level.renderers[1].GetPropertyBlock(block, 0);
-                    Assert.AreEqual(alloy.linear, block.GetColor("_BaseColor"));
+                    AssertFinish(alloy.linear, block.GetColor("_BaseColor"));
                 }
                 foreach (bool braking in new[] { false, true, false })
                 {
