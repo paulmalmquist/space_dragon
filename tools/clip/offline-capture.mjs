@@ -58,7 +58,8 @@ export function offlineEntry(report, expectedCommit) {
   if (fps !== 60 || !Number.isInteger(frames) || frames < 7200 || frames > 10800 ||
       !Number.isSafeInteger(width) || !Number.isSafeInteger(height) || width < 640 || height < 360 || width * 9 !== height * 16)
     throw new Error('Expected a 16:9 film at least 640×360, 2–3 minutes at 60 fps.');
-  const gameMix = audio?.source === 'Unity AudioRenderer' || (scene === 'first-contact' && audio?.source === 'Unity StoryVoice');
+  const gameMix = audio?.source === 'Unity AudioRenderer' ||
+    audio?.source === (scene === 'first-contact' ? 'Unity StoryVoice' : 'Unity GameVoices');
   if (!gameMix || audio.sampleRate !== 48000 || audio.channels !== 2 ||
       audio.samples !== frames * 800)
     throw new Error('Expected 800 stereo samples of the Unity game mix per frame.');

@@ -35,6 +35,10 @@ test('offline receipt pins player identity, film length and stereo sample clock'
   report.audio.source = 'Unity StoryVoice';
   assert.equal(offlineEntry(report).audio.source, 'Unity StoryVoice');
   assert.throws(() => offlineEntry({ ...fixture('town-drive'), audio: report.audio }), /game mix/);
+  report.audio.source = 'Unity GameVoices';
+  for (const scene of ['town-drive', 'dogfight'])
+    assert.equal(offlineEntry({ ...fixture(scene), audio: report.audio }).audio.source, 'Unity GameVoices');
+  assert.throws(() => offlineEntry(report), /game mix/);
 });
 
 test('the three routes require their real beats in order, including bedroom and back home', () => {
