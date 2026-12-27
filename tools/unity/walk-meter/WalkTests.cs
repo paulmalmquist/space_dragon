@@ -36,8 +36,8 @@ namespace SpaceDragon.FirstContact.Tests
         public void FeetStayWhereTheyArePut()
         {
             var walk = Play(null, Title, Goodnight, 60);
-            Assert.That(walk.Slid, Is.LessThan(2.2f), "metres that weight-bearing feet slid in the whole chapter, five people together");
-            Assert.That(walk.Slide.size, Is.LessThan(4.5f), $"centimetres one foot slid while it was down: {walk.Slide}");
+            Assert.That(walk.Slid, Is.LessThan(1.4f), "metres that weight-bearing feet slid in the whole chapter, five people together");
+            Assert.That(walk.Slide.size, Is.LessThan(2f), $"centimetres one foot slid while it was down: {walk.Slide}");
         }
 
         [Test, Category("whole")]
@@ -72,9 +72,9 @@ namespace SpaceDragon.FirstContact.Tests
         public void NothingSnaps(int first, int last)
         {
             var walk = Play(null, first, last, 240);
-            Assert.That(walk.Pop.size, Is.LessThan(2.5f), $"centimetres a joint jumped in one frame: {walk.Pop}");
+            Assert.That(walk.Pop.size, Is.LessThan(2f), $"centimetres a joint jumped in one frame: {walk.Pop}");
             Assert.That(walk.Turn.size, Is.LessThan(60f), $"degrees a second a turn started or stopped by in one frame: {walk.Turn}");
-            Assert.That(walk.Slide.size, Is.LessThan(8f), $"centimetres one foot slid while it was down: {walk.Slide}");
+            Assert.That(walk.Slide.size, Is.LessThan(3f), $"centimetres one foot slid while it was down: {walk.Slide}");
         }
 
         // ---- the same on every computer ------------------------------------------------------------
@@ -83,9 +83,10 @@ namespace SpaceDragon.FirstContact.Tests
         public void SlowAndUnevenFramesLookTheSame(int rate)
         {
             var walk = Play(null, Title, Goodnight, rate); var even = Play(null, Title, Goodnight, 60);
-            Assert.That(walk.Slid, Is.LessThan(2.8f), "metres that weight-bearing feet slid in the whole chapter");
-            Assert.That(walk.Slide.size, Is.LessThan(8f), $"centimetres one foot slid while it was down: {walk.Slide}");
+            Assert.That(walk.Slid, Is.LessThan(1.5f), "metres that weight-bearing feet slid in the whole chapter");
+            Assert.That(walk.Slide.size, Is.LessThan(2.4f), $"centimetres one foot slid while it was down: {walk.Slide}");
             Assert.That(walk.Under.size, Is.GreaterThan(-6f), $"centimetres under the floor: {walk.Under}");
+            Assert.That(walk.Stutters, Is.LessThanOrEqualTo(4), "steps that briefly reverse");
             Assert.That(walk.parts.Select(p => p.name), Is.EqualTo(even.parts.Select(p => p.name)), "the scenes");
             foreach (var (a, b) in walk.parts.Zip(even.parts, (a, b) => (a, b)))
             {
