@@ -1,0 +1,31 @@
+{
+  "madeAt": "2026-12-27T05:14:15.067Z",
+  "codeWord": "DAYBREAK",
+  "commit": "963629259ce4497c2c355c055f705f91214e2fea",
+  "scene": "first-contact",
+  "engine": "Unity WebGL",
+  "unityVersion": "6000.6.7f1",
+  "graphicsApi": "OpenGLES3",
+  "route": "The Hum",
+  "screenshots": [
+    "DAYBREAK-Unity-WebGL-963629259ce4-title.png",
+    "DAYBREAK-Unity-WebGL-963629259ce4-living-room.png",
+    "DAYBREAK-Unity-WebGL-963629259ce4-pod.png",
+    "DAYBREAK-Unity-WebGL-963629259ce4-map.png",
+    "DAYBREAK-Unity-WebGL-963629259ce4-flight.png",
+    "DAYBREAK-Unity-WebGL-963629259ce4-goodnight.png",
+    "DAYBREAK-Unity-WebGL-963629259ce4-day-two.png",
+    "DAYBREAK-Unity-WebGL-963629259ce4-blocks-map.png"
+  ],
+  "comparisons": [],
+  "sha256": {
+    "DAYBREAK-Unity-WebGL-963629259ce4-title.png": "35e44dbc21a5a56121db679e0a36c3bfe3580c83ef184afc4c3d415aef9507f8",
+    "DAYBREAK-Unity-WebGL-963629259ce4-living-room.png": "1ff30717ed7bfbb0a23b5c6bfe14d89b38c82456e83625ba707b4c59ac7102cd",
+    "DAYBREAK-Unity-WebGL-963629259ce4-pod.png": "71d4d576de1c4e9156517938d077b54f55fa9088225bec762e1ff30b01fd4f44",
+    "DAYBREAK-Unity-WebGL-963629259ce4-map.png": "e424aa0a8c191c2fbd709a877682bdba9fa8ccf54d549d207d05dde503aa973f",
+    "DAYBREAK-Unity-WebGL-963629259ce4-flight.png": "9a19c1d48558019a3b667a1d18c648bf081af0637ba1d22a597d5691ca751489",
+    "DAYBREAK-Unity-WebGL-963629259ce4-goodnight.png": "249e92583ffed2e6b1aeea715cdb345c9aa6c43750f0d4446aa1578ec0b4881a",
+    "DAYBREAK-Unity-WebGL-963629259ce4-day-two.png": "41882d952c455a5f772da8544799125e254b19e1026a0d0b2a7f3dc76cb065f2",
+    "DAYBREAK-Unity-WebGL-963629259ce4-blocks-map.png": "ddf57307ac2345e416fae3a3e813d2a1d00a492db94027376fbdd113c1c4c069"
+  }
+}

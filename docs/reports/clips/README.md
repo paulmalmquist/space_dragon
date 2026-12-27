@@ -17,6 +17,16 @@ These are scripted captures. Match the scene, engine and revision before compari
 
 All captures below are ordered by recording time (UTC). A newer screenshot does not replace an older video.
 
+## First Contact · The Hum · DAYBREAK · Unity WebGL · 2026-12-27
+
+**Screenshots only**
+
+Unity 6000.6.7f1 · [963629259ce4](https://github.com/paulmalmquist/space_dragon/commit/963629259ce4497c2c355c055f705f91214e2fea)
+
+![DAYBREAK · Unity WebGL · Day 2 map](2026-12-27T05-14-15-067Z-DAYBREAK-Unity-WebGL-963629259ce4-first-contact/DAYBREAK-Unity-WebGL-963629259ce4-blocks-map.png)
+
+[Title](2026-12-27T05-14-15-067Z-DAYBREAK-Unity-WebGL-963629259ce4-first-contact/DAYBREAK-Unity-WebGL-963629259ce4-title.png) · [Living room](2026-12-27T05-14-15-067Z-DAYBREAK-Unity-WebGL-963629259ce4-first-contact/DAYBREAK-Unity-WebGL-963629259ce4-living-room.png) · [Pod opened](2026-12-27T05-14-15-067Z-DAYBREAK-Unity-WebGL-963629259ce4-first-contact/DAYBREAK-Unity-WebGL-963629259ce4-pod.png) · [Map revealed](2026-12-27T05-14-15-067Z-DAYBREAK-Unity-WebGL-963629259ce4-first-contact/DAYBREAK-Unity-WebGL-963629259ce4-map.png) · [Flight](2026-12-27T05-14-15-067Z-DAYBREAK-Unity-WebGL-963629259ce4-first-contact/DAYBREAK-Unity-WebGL-963629259ce4-flight.png) · [Goodnight](2026-12-27T05-14-15-067Z-DAYBREAK-Unity-WebGL-963629259ce4-first-contact/DAYBREAK-Unity-WebGL-963629259ce4-goodnight.png) · [Day 2 sunrise](2026-12-27T05-14-15-067Z-DAYBREAK-Unity-WebGL-963629259ce4-first-contact/DAYBREAK-Unity-WebGL-963629259ce4-day-two.png) · [Day 2 map](2026-12-27T05-14-15-067Z-DAYBREAK-Unity-WebGL-963629259ce4-first-contact/DAYBREAK-Unity-WebGL-963629259ce4-blocks-map.png)
+
 ## First Contact · ORBIT · Unity Windows · 2026-12-27
 
 **[Watch at 60 fps with recorded game sound](https://github.com/paulmalmquist/space_dragon/raw/lenovo/results/docs/reports/clips/2026-12-27T03-02-35-822Z-ORBIT-Unity-Windows-a471c2500f11-first-contact-60fps/ORBIT-Unity-Windows-a471c2500f11-first-contact-60fps.mp4)**
