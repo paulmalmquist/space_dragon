@@ -17,9 +17,13 @@ namespace SpaceDragon.FirstContact
     {
         public static string Argument(string flag)
         {
+#if UNITY_WEBGL && !UNITY_EDITOR
+            return null;
+#else
             var all = Environment.GetCommandLineArgs();
             int at = Array.IndexOf(all, flag);
             return at >= 0 && at + 1 < all.Length ? all[at + 1] : null;
+#endif
         }
 
         public static IEnumerator Take(Camera lens, string list, Transform hero)

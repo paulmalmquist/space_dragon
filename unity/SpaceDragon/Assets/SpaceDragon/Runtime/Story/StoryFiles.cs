@@ -8,31 +8,57 @@ using UnityEngine;
 namespace SpaceDragon.FirstContact
 {
     /// <summary>
-    /// The story's people, motion, pictures and sounds. They sit in unity/SpaceDragon/StoryData,
-    /// and a Windows build carries them in StreamingAssets/Story. tools/story makes every file.
+    /// The story's people, motion, pictures and sounds. They sit in unity/SpaceDragon/StoryData.
+    /// Windows reads StreamingAssets/Story. WebGL reads Resources built from the same inputs
+    /// because File.ReadAllBytes cannot open a browser URL.
     /// </summary>
     internal static class StoryFiles
     {
+        public static bool Present => Has("motion.sda");
+        private static readonly Dictionary<string, Texture2D> pictures = new Dictionary<string, Texture2D>();
+        private static readonly List<string> opened = new List<string>();        // in the order they were asked for
+
+#if UNITY_WEBGL && !UNITY_EDITOR
+        private static string Key(string name) => "WebStory/" + name.Replace('.', '_');
+
+        public static byte[] Bytes(string name)
+        {
+            var source = Resources.Load<TextAsset>(Key(name));
+            if (source == null) throw new FileNotFoundException("Missing web story data", name);
+            try { return source.bytes; }
+            finally { Resources.UnloadAsset(source); }
+        }
+
+        public static bool Has(string name)
+        {
+            var source = Resources.Load<TextAsset>(Key(name));
+            if (source == null) return false;
+            Resources.UnloadAsset(source);
+            return true;
+        }
+#else
 #if UNITY_EDITOR
         public static string Folder => Path.Combine(Path.GetDirectoryName(Application.dataPath), "StoryData");
 #else
         public static string Folder => Path.Combine(Application.streamingAssetsPath, "Story");
 #endif
-        public static bool Present => File.Exists(Path.Combine(Folder, "motion.sda"));
-        private static readonly Dictionary<string, Texture2D> pictures = new Dictionary<string, Texture2D>();
-        private static readonly List<string> opened = new List<string>();        // in the order they were asked for
-
         public static byte[] Bytes(string name) => File.ReadAllBytes(Path.Combine(Folder, name));
         public static bool Has(string name) => File.Exists(Path.Combine(Folder, name));
+#endif
 
         public static Texture2D Picture(string name, bool data = false, bool keep = false)
         {
             if (pictures.TryGetValue(name, out var found) && found != null) return found;
+#if UNITY_WEBGL && !UNITY_EDITOR
+            var picture = Resources.Load<Texture2D>(Key(name));
+            if (picture == null) throw new FileNotFoundException("Missing web story picture", name);
+#else
             var picture = new Texture2D(2, 2, TextureFormat.RGBA32, true, data) { name = name };
             ImageConversion.LoadImage(picture, Bytes(name), false);
             picture.anisoLevel = 8;
             if (!keep && picture.width % 4 == 0 && picture.height % 4 == 0) picture.Compress(!data);
             picture.Apply(false, !keep);
+#endif
             pictures[name] = picture; opened.Add(name);
             return picture;
         }
@@ -41,7 +67,16 @@ namespace SpaceDragon.FirstContact
         public static void Forget(int since = 0)
         {
             for (int i = since; i < opened.Count; i++)
-                if (pictures.TryGetValue(opened[i], out var picture)) { if (picture != null) UnityEngine.Object.Destroy(picture); pictures.Remove(opened[i]); }
+            {
+                if (!pictures.TryGetValue(opened[i], out var picture)) continue;
+                pictures.Remove(opened[i]);
+                if (picture == null) continue;
+#if UNITY_WEBGL && !UNITY_EDITOR
+                Resources.UnloadAsset(picture);
+#else
+                UnityEngine.Object.Destroy(picture);
+#endif
+            }
             opened.RemoveRange(since, opened.Count - since);
         }
 

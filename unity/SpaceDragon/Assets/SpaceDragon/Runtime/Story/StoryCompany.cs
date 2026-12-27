@@ -48,7 +48,9 @@ namespace SpaceDragon.FirstContact
         public void Words(string file)
         {
             if (!StoryFiles.Has(file)) return;
-            foreach (string line in File.ReadAllLines(Path.Combine(StoryFiles.Folder, file)))
+            using var input = new StreamReader(new MemoryStream(StoryFiles.Bytes(file)));
+            string line;
+            while ((line = input.ReadLine()) != null)
             {
                 int tab = line.IndexOf('\t');
                 if (tab > 0) captions[line.Substring(0, tab)] = line.Substring(tab + 1);
