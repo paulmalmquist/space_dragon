@@ -56,6 +56,40 @@ It was warm. You could feel it from three steps away. And it was *breathing*: th
 
 "It's *glowing*," said Luke, who was not staying together at all.
 
+*(PROPOSED, SD-165, December 27: the close look below is new. Paul asked to extend the discovery and add exposition; the lines are drafts for him to keep or cut.)*
+
+Nobody touched it. They just looked, a little closer each time.
+
+In the seam that faced them, under the glow, there was a shape: a small circle, with a line curving back into it.
+
+"Look!" Luke said, pointing. "It's the shape from the computer!"
+
+"Same shape," said Paul. "Same as the screen."
+
+"Why?" said Lyla.
+
+Maria leaned in, and Luna leaned in with her. "It's warm," Maria said. "I can feel it from here."
+
+"It's sleeping," Luna whispered.
+
+The glow stuttered, dimmed, and came back slower. Maria's face changed. "I think it's hurt."
+
+Then they heard it. Under the sprinkler's hiss, very quietly, the pod was humming: the same almost-tune that had come through the speakers.
+
+"Is it from the rocket?" Luke asked.
+
+"No, bud," said Paul. "That's not from any rocket." He listened. "It's humming, like the computer did."
+
+"It sounds like it's asking for something," said Maria.
+
+"Who sent it?"
+
+Paul looked up at the sky, where it had come from. "Somebody a long way from here." He looked back at the pod in its dent, on their lawn, under their fence. "I don't think it was looking for us. We were just the closest."
+
+Maria looked at him, and then at the four of them, and then at the pod.
+
+"Well," she said. "We're here now."
+
 Paul got there first. He crouched, got his fingers under the fallen fence panel and lifted. The panel was heavier than it looked, and halfway up it was suddenly not heavy at all, because something warm had reached out of the glowing seams like a ribbon of light, and when it touched his hands it didn't let go. It spread up his arms, over his shoulders and across his chest in smooth black plates edged with a red glow, and Paul was holding the fence panel over his head like it was made of cardboard.
 
 "Okay," Paul said. "That's new."

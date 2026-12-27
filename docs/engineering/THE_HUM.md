@@ -30,7 +30,7 @@ A right trigger press works at the title and on prompts. Holding it keeps a lift
 | --- | --- | --- |
 | 0 | Title over the back yard, then in through the door | Press |
 | 1 | The countdown. The picture breaks up, a low note, something lands | Each press puts a block on Lyla's tower |
-| 2 | Everybody walks out holding hands | Go forward |
+| 2 | Everybody walks out holding hands. Then three close looks at the pod before anyone touches it: the shape from the screen, warm and hurt, its hum, and who might have sent it (`UpClose`, SD-165) | Go forward, then press three times. Each look goes on by itself |
 | 3 | Dad lifts the fence. The armor climbs up his arms | Hold |
 | 4 | The pod hisses, Luna runs to Mom, and the shield goes up | Hold |
 | 5 | Luke runs, climbs, leans too far and slips. Four silver limbs catch him | Go forward, then press |

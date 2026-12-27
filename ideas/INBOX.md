@@ -2123,3 +2123,12 @@ On whether the real school names can go in the public repository:
 > Use placeholders
 
 SD-159 · CONFIRMED direction; stops, rules and numbers PROPOSED · [Decision](../docs/decisions/2026-12-27-prologue-drive.md), [prologue plan](../docs/world/PROLOGUE_DRIVE.md), [master list TD-17 to TD-24](../docs/plans/MASTER_LIST.md#g3--town-drive), [ECHO street review](../docs/reports/2026-12-27-echo-street-review/README.md). The same message's party block, helmets and dragon boarding ideas are routed separately.
+
+## December 27, 2026 · A longer look at the pod (SD-165)
+
+Paul, the space-dragon channel, 12:50 PM ET:
+
+> Ok let’s also extend the scene of discovering the box and do some exposition there
+
+SD-165 · CONFIRMED request; the beat, the lines and the facts it sets up PROPOSED · The box is the pod in the back yard, The Hum's scene 2. Before Dad lifts the fence the family takes three looks and works out what it can: the shape from the screen, warm, asleep and hurt, the screen's tune, and that it wasn't sent to them ("We were just the closest"). [Script A1-01b](../docs/story/scripts/A1-00_FIRST_CONTACT.md#a1-01b--up-close-proposed-sd-165), [storybook](../docs/story/storybook/CH01_THE_HUM.md), [HUM-13](../docs/plans/MASTER_LIST.md#g1--chapter-one-the-hum), [Lenovo prompt 16](../docs/plans/astra/16-pod-up-close.md). Next: the voice workshop speaks the lines; the Lenovo checks the seam sign and the views; Paul keeps or cuts the lines.
+

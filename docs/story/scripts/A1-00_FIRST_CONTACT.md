@@ -100,6 +100,25 @@ A **shallow landing mark** on the grass glows faintly. The sprinkler line is cra
 >
 > LUKE: "It's *glowing*."
 
+## A1-01b — Up Close (PROPOSED, SD-165)
+
+**Source:** Paul, December 27, 2026: "Ok let's also extend the scene of discovering the box and do some exposition there." The lines are drafts for him to keep or cut. In the build: `UpClose()` in `StoryNight.Yard.cs`; standards HUM-13 in the [master list](../../plans/MASTER_LIST.md#g1--chapter-one-the-hum).
+
+Before anybody touches the pod, the family takes three looks, a little closer each time. Nobody touches it: Paul lifting the fence is what starts the suits.
+
+**[PLAY] Look closer** ×3. Any Action press. Each look finishes by itself (8 s for the first, 4.5 s after). **[HINT 2]** MARIA: "Go on. Take a closer look."
+
+| Look | What the player sees | What they learn | Lines |
+| --- | --- | --- | --- |
+| 1 | The symbol glowing in the seam that faces them | The pod and the transmission are one thing | LUKE: "Look! It's the shape from the computer!" / PAUL: "Same shape. Same as the screen." / LYLA: "Why?" |
+| 2 | Faces lit from below; the glow breathes, then stutters | It's warm, asleep and hurt (sets up Maria's healing and Five Together) | MARIA: "It's warm. I can feel it from here." / LUNA (whisper): "It's sleeping." / MARIA: "I think it's hurt." |
+| 3 | The pod between Lyla and Paul; its hum, faint | It hums the screen's tune and seems to ask for something. Not a rocket part | LUKE: "Is it from the rocket?" / PAUL: "No, bud. That's not from any rocket." / PAUL: "Listen. It's humming, like the computer did." / MARIA: "It sounds like it's asking for something." |
+| Close | Paul looks up at the sky, then back | Someone far away sent it, and not to them: "We weren't chosen. We were in range." | LUKE: "Who sent it?" / PAUL: "Somebody a long way from here." / PAUL: "I don't think it was looking for us. We were just the closest." / MARIA: "Well. We're here now." |
+
+**[MUSIC]** The Core's drone, faint; on look 3 its almost-tune at low level, gone again before the fence. Luna's "It's singing" later stays the moment it gets steadier.
+
+**Guardrails:** the family guesses; nobody understands the call yet (the passenger does that in [chapter 2](../storybook/CH02_THE_PASSENGER.md)). No mention of another universe, Morrow, the Long Note or the move. The Core doesn't talk.
+
 The suit reveals start here.
 
 ## A1-02 — Five Suits (full in the suit doc; production cues here)
