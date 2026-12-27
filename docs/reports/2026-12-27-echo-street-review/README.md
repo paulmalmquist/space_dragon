@@ -21,3 +21,30 @@ All five legs connected. The initial mapped path was 22,306.8 m with a 1,314.62 
 The OSM suite passed 20 cases, Town state 26 and Town Journey 144. A continuous engine-free drive exposed a tie at a lane merge. Both drivers stopped forever after errand two. Giving one driver priority at an exact tie let the trip finish all five arrivals in 1,563.7 simulated seconds with no shortcuts and three automatic buckles. A separate replay used three manual buckles and four optional skips. The tests use disposable progress.
 
 **NOT TESTED** Family play and release readiness.
+
+### Local EditMode rerun
+
+**VERIFIED** All 172 Town Drive EditMode cases passed in Unity 6000.6.7f1 on Windows at `adf7c18d`, using `tools/unity/run-town-drive-tests.ps1 -EditorPath <pinned Editor>`. At `9b6c6687`, 171 passed and the traffic paint check failed on an exact color comparison after a material property block round trip. The rerun checks each channel to within 0.000001, including alpha, at all three levels of detail. Rendering code was unchanged. The shared checkout had separate Story edits and generated Editor changes. This check covers the Town Drive assemblies only.
+
+I regenerated v002 from the same local December 27 download and matched the complete JSON data. The 20 Python tests and 26 state tests passed again. In the first isolated journey rerun, 82 cases could not find the fixture tree under the temporary folder. Putting the test output under the checkout resolved those setup failures and all 144 passed. Player timing and the two movies remain separate.
+
+### TD-18 · Sources by street
+
+For the December 27 snapshot, I checked the 548 directed edges from `drive.itinerary` against all 56 exported sections. **Tag** uses the mapped road segment. **Street** uses the speed covering the longest tagged distance under that street name. **Default** uses the December 27 [road class table](https://github.com/paulmalmquist/space_dragon/blob/build/together/tools/osm_town/osm_town.py). Lane counts are for the direction of travel. The [exporter](https://github.com/paulmalmquist/space_dragon/blob/build/together/tools/osm_town/drive.py) halves the count on two-way roads, rounds down and keeps at least one lane. Different sections of one street can have different values. These values describe the simulation. Actual posted limits have not been surveyed.
+
+| Street | Speed in mph and source | Lanes and source |
+| --- | --- | --- |
+| Access lanes | 15 or 35 default | 1 default |
+| Adonis Drive | 25 default | 1 default |
+| Cairnwell Drive | 25 default | 1 default |
+| Green Island Boulevard | 25 tag | 1 default |
+| Green Island Terrace | 25 default | 1 default |
+| Hagen Ranch Road | 45 tag or street | 1 tag |
+| Hypoluxo Road | 45 tag or street | 3 or 4 tag |
+| Jog Road | 45 tag or street | 2 default or 3–5 tag |
+| Le Chalet Boulevard | 30 or 40 tag, 40 street | 1–3 tag |
+| Starpass Court | 25 default | 1 default |
+| Theresa Road | 30 tag | 1 tag |
+| Thornhill Boulevard | 25 default | 1 default |
+
+Map data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), ODbL. To reproduce, follow [Export and compare the playable route](https://github.com/paulmalmquist/space_dragon/blob/build/together/tools/osm_town/README.md), then run `python -m unittest discover -s tests -p test_osm_town.py`, `dotnet test tools/unity/town-drive-statetest -c Release` and `dotnet test tools/unity/town-journey-tests -c Release` from the checkout.
