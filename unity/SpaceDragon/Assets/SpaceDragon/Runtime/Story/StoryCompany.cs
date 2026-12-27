@@ -66,7 +66,7 @@ namespace SpaceDragon.FirstContact
             foreach (var wall in UnityEngine.Object.FindObjectsByType<Collider>(FindObjectsInactive.Include, FindObjectsSortMode.None)) wall.enabled = false;
             foreach (var source in UnityEngine.Object.FindObjectsByType<AudioSource>(FindObjectsInactive.Include, FindObjectsSortMode.None)) source.mute = true;
             yield return null;
-            voice = new StoryVoice(stage);
+            voice = StoryNight.OpeningVoice ?? new StoryVoice(stage);
             yield return null;
             sky = new StorySky(lens, paint);
             yield return null;

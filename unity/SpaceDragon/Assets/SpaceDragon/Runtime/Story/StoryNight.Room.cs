@@ -215,6 +215,7 @@ namespace SpaceDragon.FirstContact
             // Everyone, from the desk side.
             Push(new View(new Vector3(-1.35f, 1.42f, .55f), new Vector3(-4.35f, .82f, -.45f), 44), new View(new Vector3(-1.75f, 1.36f, .45f), new Vector3(-4.35f, .82f, -.45f), 42), 9);
             Talk("s10", .8f);
+            Recorded("opening-room", screenPane.enabled && built == 3);
             luke.Play("m.excited", .4f); Smile(.8f, luke, luna); Smile(.5f, maria, paul, lyla);
             yield return Wait(.9f);
             Watch(luke, () => maria.Eyes);
@@ -234,6 +235,7 @@ namespace SpaceDragon.FirstContact
                 yield return OneBlock(n);
             }
             // Three. And everything stops.
+            Recorded("tower-built", built == 10);
             Talk("c03a"); After(.06f, () => Talk("c03b", .8f)); After(.13f, () => Talk("c03d", .75f)); Talk("s03", .7f);
             count0 = (float)clock;
             yield return Wait(.55f);
@@ -356,6 +358,7 @@ namespace SpaceDragon.FirstContact
             voice.Hold("longnote", 0, .5f);
             shake = 1;
             Outside(true);
+            Recorded("pod-arrived", pod.gameObject.activeSelf && podOpen == 0);
             Topple();
             foreach (var one in cast.all) { one.Feel("wide", .9f); one.lean = new Vector3(-7, 0, 0); }
             yield return Over(.5f, t => { flash = 1 - t; float dip = .55f + .45f * Mathf.Abs(Mathf.Sin(t * 19)); Lamps(Mathf.Lerp(dip, 1, t * t)); });

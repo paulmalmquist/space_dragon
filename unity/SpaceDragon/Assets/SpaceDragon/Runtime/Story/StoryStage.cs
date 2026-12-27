@@ -34,18 +34,20 @@ namespace SpaceDragon.FirstContact
         /// <summary>Opens the book where the family stopped.</summary>
         public static void Begin(Camera lens, Transform hero)
         {
-            int chapter = Session.Chapter(PlayerPrefs.GetInt(SavedChapter, 1));
-            Open(new StoryCompany { lens = lens, hero = hero }, chapter, true);
+            bool offline = OfflineFilm.Requested("first-contact");
+            int chapter = offline ? 1 : Session.Chapter(PlayerPrefs.GetInt(SavedChapter, 1));
+            Open(new StoryCompany { lens = lens, hero = hero }, chapter, true, offline);
         }
         private const string SavedChapter = "SpaceDragon.Story.Chapter";
         private const int Chapters = 1;
 
-        private static void Open(StoryCompany company, int chapter, bool title)
+        private static void Open(StoryCompany company, int chapter, bool title, bool offline = false)
         {
             if (chapter < 1 || chapter > Chapters) chapter = 1;
             var home = new GameObject("Story.chapter." + chapter);
             StoryStage next = home.AddComponent<StoryNight>();
             next.company = company; next.chapter = chapter; next.withTitle = title;
+            next.offline = offline;
         }
 
         // ---- what every chapter brings ------------------------------------------
@@ -131,20 +133,26 @@ namespace SpaceDragon.FirstContact
         private IEnumerator Start()
         {
             cover = 1;
-            film = StoryShots.Argument("-storyFilm"); snap = StoryShots.Argument("-storySnap");
-            auto = Session.Automatic;
+            if (!offline)
+            {
+                film = StoryShots.Argument("-storyFilm"); snap = StoryShots.Argument("-storySnap");
+                auto = Session.Automatic;
+            }
             if (!company.gathered)
             {
                 QualitySettings.skinWeights = SkinWeights.FourBones;
                 QualitySettings.anisotropicFiltering = AnisotropicFiltering.ForceEnable;
-                Application.runInBackground = Watched;
+                Application.runInBackground = Watched || offline;
                 if (Watched) Application.logMessageReceived += (message, where, kind) => { if (kind == LogType.Exception) Application.Quit(); };
                 company.Pictures();
                 flat = company.flat; captions = company.captions;
                 yield return null;
                 yield return company.Gather();
-                string peek = StoryShots.Argument("-storyPeek"); if (peek != null) StartCoroutine(Peeking(peek));
-                OpenNotes();
+                if (!offline)
+                {
+                    string peek = StoryShots.Argument("-storyPeek"); if (peek != null) StartCoroutine(Peeking(peek));
+                    OpenNotes();
+                }
             }
             flat = company.flat; captions = company.captions;
             lens = company.lens; paint = company.paint; cast = company.cast; look = company.look; sky = company.sky; fx = company.fx;
@@ -158,6 +166,7 @@ namespace SpaceDragon.FirstContact
                 if (voice[name].Seconds < 4 && voice[name].clip == null) { voice.Ready(name); if (!Watched && Time.realtimeSinceStartup - lastFrame > .02f) { yield return null; lastFrame = Time.realtimeSinceStartup; } }
             if (Watched) { voice.Mute = true; OpenFilm(); }
             ready = true;
+            if (offline) { Go(Play(CountdownBeat, true)); yield break; }
             int from = Session.StartBeat(withTitle, PlayerPrefs.GetInt(Saved, 0), Scenes.Length, out bool jump);
             Go(Play(from, jump));
         }
@@ -174,11 +183,12 @@ namespace SpaceDragon.FirstContact
             for (int b = from; b < scenes.Length; b++)
             {
                 Mark(b);
-                if (Session.CanSave) { PlayerPrefs.SetInt(SavedChapter, chapter); PlayerPrefs.SetInt(Saved, b); PlayerPrefs.Save(); }
+                if (!offline && Session.CanSave) { PlayerPrefs.SetInt(SavedChapter, chapter); PlayerPrefs.SetInt(Saved, b); PlayerPrefs.Save(); }
                 yield return scenes[b]();
+                if (offline && b == UnfoldBeat) { takeFinished = true; yield break; }
             }
             Note("end");
-            if (Session.CanSave) { PlayerPrefs.SetInt(Saved, 0); PlayerPrefs.SetInt(SavedChapter, chapter < Chapters ? chapter + 1 : 1); PlayerPrefs.Save(); }
+            if (!offline && Session.CanSave) { PlayerPrefs.SetInt(Saved, 0); PlayerPrefs.SetInt(SavedChapter, chapter < Chapters ? chapter + 1 : 1); PlayerPrefs.Save(); }
             if (Watched && StoryShots.Argument("-storyLoop") == null) { filming = false; Application.Quit(); yield break; }
             Strike();
             handedOn = true;
@@ -223,7 +233,8 @@ namespace SpaceDragon.FirstContact
         private void Update()
         {
             spin += Time.unscaledDeltaTime;
-            if (!ready || handedOn) return;
+            if (!ready || handedOn || takeFinished) return;
+            if (offline) { RecordFrame(); return; }
             if (Watched) { Film(); return; }
             Listen();
             Watchful();
@@ -237,6 +248,63 @@ namespace SpaceDragon.FirstContact
         protected bool pressed, held, auto, pad, calm, words;
         protected Vector2 steer, wish;
         protected float idle;
+
+        // First Contact records the continuous stretch from the first playable
+        // room to the end of the town map. The title and flight are outside it.
+        private const int CountdownBeat = 1, ClimbBeat = 5, UnfoldBeat = 7;
+        private bool offline, rolling, takeFinished;
+        private int forwardBeat, taps, holds, walks;
+        private Request answered;
+
+        protected void Recorded(string name, bool reached)
+        {
+            if (!offline) return;
+            if (reached) OfflineFilm.Mark(name);
+            else
+            {
+                ready = false;
+                OfflineFilm.Fail("First Contact missed " + name);
+            }
+        }
+
+        private void RecordFrame()
+        {
+            if (!rolling) { OfflineFilm.Begin(); rolling = true; }
+
+            // Supply the same edges, held button and stick as Listen(). A forward
+            // prompt disappears on the first step, long before the walk is over.
+            pressed = held = false;
+            if (ask != null && ask.age >= .55f)
+            {
+                if (ask.icon == "forward" && forwardBeat != beat)
+                {
+                    forwardBeat = beat;
+                    walks++;
+                }
+                // Luke's catch accepts the press after a slow-motion tumble.
+                if (ask.icon == "space" && (beat != ClimbBeat || ask.age >= 1.30f))
+                {
+                    held = ask.hold;
+                    if (answered != ask)
+                    {
+                        answered = ask;
+                        if (held) holds++;
+                        else { pressed = held = true; taps++; }
+                    }
+                }
+            }
+            // Follow the last frame's target direction through Scan's normal
+            // acceleration and dwell checks, even after the arrow hint fades.
+            steer = beat == UnfoldBeat ? wish : beat == forwardBeat ? Vector2.up : Vector2.zero;
+            Move(1f / 60f, true);
+            if (!ready || !takeFinished) return;
+
+            // Seven blocks, one catch and three hops, plus the lift, shield
+            // and both walks. The ordinary timeouts must not finish the take.
+            if (taps != 11 || holds != 2 || walks != 2)
+                OfflineFilm.Fail("First Contact missed a scripted interaction.");
+            else OfflineFilm.Complete();
+        }
 
         private void Listen()
         {

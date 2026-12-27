@@ -7,6 +7,15 @@ namespace SpaceDragon.FirstContact
     /// <summary>Chapter one, "The Hum": the first night, played straight through.</summary>
     internal sealed partial class StoryNight : StoryStage
     {
+        // Start the chapter's own room ambience on the upstairs walk.
+        internal static StoryVoice OpeningVoice { get; private set; }
+        internal static Action<float> Bedroom(Transform parent)
+        {
+            OpeningVoice = new StoryVoice(parent);
+            OpeningVoice.Hold("amb_room", .4f, 2);
+            return OpeningVoice.Tick;
+        }
+
         private StorySet room, yard, blades, town;
 
         protected override Func<IEnumerator>[] Scenes => new Func<IEnumerator>[] { Title, Countdown, WalkOut, Lift, Shield, Climb, Puddle, Unfold, Fly, Home, Goodnight };

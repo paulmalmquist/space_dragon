@@ -148,8 +148,16 @@ namespace SpaceDragon.Dogfight
             try { draws=ProfilerRecorder.StartNew(ProfilerCategory.Render,"Draw Calls Count"); triangles=ProfilerRecorder.StartNew(ProfilerCategory.Render,"Triangles Count"); } catch(Exception) { }
             initialized=true;RestartEncounter();
             Application.targetFrameRate=60; QualitySettings.vSyncCount=0;
-#if UNITY_STANDALONE_WIN && DEVELOPMENT_BUILD && !UNITY_EDITOR
-            BeginPhaseZeroPilot();
+#if UNITY_STANDALONE_WIN && !UNITY_EDITOR
+            if (OfflineFilm.Requested("dogfight"))
+            {
+                Application.targetFrameRate = -1;
+                flightFilm = new FlightFilmProgress(OfflineFilm.Mark);
+                offlinePilot = FlyPhaseZero(true);
+            }
+#if DEVELOPMENT_BUILD
+            else BeginPhaseZeroPilot();
+#endif
 #endif
         }
 
@@ -201,12 +209,20 @@ namespace SpaceDragon.Dogfight
                 }
             }
 #endif
-            PollController(Mathf.Min(Time.unscaledDeltaTime,.05f));
+            float frameDelta = Mathf.Min(Time.unscaledDeltaTime,.05f);
+#if UNITY_STANDALONE_WIN && !UNITY_EDITOR
+            if (offlinePilot != null)
+            {
+                frameDelta = 1f / 60;
+                if (!StepOfflineFlight()) return;
+            }
+#endif
+            PollController(frameDelta);
             var keyboard=Keyboard.current;var mouse=Mouse.current;
             if(keyboard!=null && keyboard.escapeKey.wasPressedThisFrame) TogglePause();
             if(Paused) return;
             RestoreChaseCamera();
-            float dt=CombatDelta(Mathf.Min(Time.unscaledDeltaTime,.05f)); toastTime=Mathf.Max(0,toastTime-dt);
+            float dt=CombatDelta(frameDelta); toastTime=Mathf.Max(0,toastTime-dt);
             if(comeback.Active){TickComeback(keyboard,dt);return;}
             if(Dead) { deathTime+=dt;playerRoot.position+=wreckVelocity*dt;wreckVelocity*=Mathf.Exp(-dt*.8f);damageVfx.Tick(dt);if(!ReducedMotion)visualMotion.Rotate(dt*9,0,dt*24);TickFeelBackground(dt);MoveCamera(dt,false);return; }
             UpdatePointer(mouse); bool fire=false,launch=false,breathFire=false;
