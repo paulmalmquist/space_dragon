@@ -7,10 +7,13 @@ namespace SpaceDragon.TownDrive.Runtime
 {
     /// <summary>First journey set dressing. All pieces are static, uncollidable
     /// and independent of the driving clock. One paint atlas, one renderer per
-    /// cluster of lots. Only the distance check runs during play.</summary>
+    /// cluster of lots, and a model of its own for each prop the asset workshop
+    /// has won. Only the distance check runs during play.</summary>
     internal sealed class TownDriveStreetscape : IDisposable
     {
         readonly List<(MeshRenderer renderer, Mesh mesh, bool walkOnly)> batches = new List<(MeshRenderer, Mesh, bool)>();
+        readonly List<(GameObject model, Vector3 at)> props = new List<(GameObject, Vector3)>();
+        readonly Dictionary<(Material, int), Material> cans = new Dictionary<(Material, int), Material>();
         readonly GameObject root;
         readonly Texture2D atlas;
         readonly Material paint;
@@ -42,6 +45,12 @@ namespace SpaceDragon.TownDrive.Runtime
                 bool visible = (!walkOnly || homeWalk) && mesh.bounds.SqrDistance(eye) <= reach * reach;
                 if (renderer.enabled != visible) renderer.enabled = visible;
             }
+            foreach (var (model, at) in props)
+            {
+                float reach = model.activeSelf ? 205 : 180;
+                bool visible = (at - eye).sqrMagnitude <= reach * reach;
+                if (model.activeSelf != visible) model.SetActive(visible);
+            }
         }
 
         static void Release(Object value)
@@ -56,7 +65,10 @@ namespace SpaceDragon.TownDrive.Runtime
             if (root) root.SetActive(false);
             foreach (var pair in batches) Release(pair.mesh);
             batches.Clear();
+            props.Clear();
             Release(root);
+            foreach (var paint in cans.Values) Release(paint);
+            cans.Clear();
             Release(paint);
             Release(atlas);
         }
@@ -120,6 +132,11 @@ namespace SpaceDragon.TownDrive.Runtime
                 Place(274, Cabinet);
                 Place(-303, Hydrant);
                 Place(351, Lamp);
+                foreach (var (at, front) in TownDriveStreetProps.GateBays())
+                {
+                    Frame(at, front);
+                    if (!Prop(TownDriveStreetProps.GateFence)) break;
+                }
                 Place(-357, Cabinet);
                 Submit("Winston Trails · gate");
 
@@ -147,8 +164,21 @@ namespace SpaceDragon.TownDrive.Runtime
                 owner.atlas.Apply(false,true);
             }
 
+            // A workshop model in the current frame, or null for today's shape. Its pivot is the
+            // middle of its footprint, `z` metres nearer the road than the frame's own origin.
+            GameObject Prop(string slot, float z = 0, float x = 0, float turn = 0)
+            {
+                var at = origin + xAxis*x + zAxis*z;
+                var model = TownDriveStreetProps.Place(slot, owner.root.transform, at, Quaternion.AngleAxis(turn, Vector3.up)*zAxis);
+                if (!model) return null;
+                model.SetActive(false);
+                owner.props.Add((model, at));
+                return model;
+            }
+
             void Submit(string name, bool walkOnly = false)
             {
+                if (vertices.Count == 0) return; // models only
                 var go = new GameObject(name);
                 go.transform.SetParent(owner.root.transform,false);
                 var mesh = new Mesh { name = name };
@@ -268,6 +298,13 @@ namespace SpaceDragon.TownDrive.Runtime
 
             void Mailbox(int enamel, bool raised)
             {
+                var model = Prop(TownDriveStreetProps.Mailbox, .060f);
+                if (model)
+                {
+                    TownDriveStreetProps.Paint(model, "street.paint", enamel, owner.cans);
+                    if (!raised) TownDriveStreetProps.LowerFlag(model);
+                    return;
+                }
                 Box(Sand,0,.03f,0,.31f,.06f,.32f);
                 Box(Chalk,0,.58f,-.10f,.115f,1.10f,.115f);
                 Box(Chalk,0,1.06f,.04f,.14f,.085f,.53f);
@@ -287,6 +324,14 @@ namespace SpaceDragon.TownDrive.Runtime
             {
                 void Bin(float x,int color,int lid)
                 {
+                    // Nobody lines a bin up perfectly.
+                    var model = Prop(TownDriveStreetProps.Bin, -.038f, x, 4*Mathf.Sin(origin.x*3+x*9));
+                    if (model)
+                    {
+                        TownDriveStreetProps.Paint(model, "street.paint", color, owner.cans);
+                        TownDriveStreetProps.Paint(model, "street.lid", lid, owner.cans);
+                        return;
+                    }
                     Box(color,x,.52f,0,.55f,.81f,.54f);
                     Box(Charcoal,x,.93f,0,.57f,.042f,.56f);
                     Box(lid,x,.984f,0,.602f,.081f,.59f);
@@ -343,6 +388,7 @@ namespace SpaceDragon.TownDrive.Runtime
             {
                 // Set the post back so the whole arm clears the curb.
                 origin-=zAxis*.39f;
+                if (Prop(TownDriveStreetProps.Pole, .448f)) return;
                 Post(Sand,0,0,0,.26f,.24f);
                 Post(Iron,0,0,.26f,.59f,.162f);
                 Tube(Alloy,new Vector3(0,.59f,0),new Vector3(0,7.25f,0),.112f,.064f);

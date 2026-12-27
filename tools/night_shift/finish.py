@@ -14,6 +14,7 @@ SOURCE = ROOT / 'assets/source/night-shift/v1'
 SURFACES = ROOT / 'public/assets/drive/materials'
 sys.path[:0] = [str(HERE), str(SOURCE)]
 from exam import strip_comments
+STREET = {'mailbox', 'bin', 'pole', 'fence', 'pickets'}
 
 
 def reset():
@@ -44,6 +45,9 @@ def author(key, old, work):
     elif key in ('sedan', 'van'):
         import cars
         cars.build(key, old, work)
+    elif key in STREET:
+        import street
+        street.build(key, old, work)
     else:
         import furniture
         furniture.build(key, old)

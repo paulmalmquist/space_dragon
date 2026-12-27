@@ -1,0 +1,92 @@
+{
+  "helpers": [
+    {
+      "path": "assets/source/night-shift/v1/forge.py",
+      "sha256": "4fa52986e3f380d70647a39e69883f616114849d891bff16c4c40b7ee1564fd8"
+    }
+  ],
+  "slot": "street.bin",
+  "version": 1,
+  "route": "build",
+  "costUSD": 0,
+  "author": "Space Dragon project, Claude procedural source",
+  "license": "Original project work for Space Dragon. No third-party model.",
+  "source": {
+    "path": "assets/source/night-shift/v1/street.py",
+    "sha256": "39604c630262d29ae64ba9f0a74a7221baab5fe71124e3f8bde1f8b2c67cc0d7"
+  },
+  "reference": "TownDriveStreetscape.cs / Collection",
+  "materials": [],
+  "conversion": "Static glTF 2.0, right-handed Y up, meters, centered at floor. Three independent levels.",
+  "briefHash": "4f48da85e7c721d4fe605b5731a249f1781a95e5bd5b0a9a0f9228024c9fb217",
+  "files": {
+    "bin-color.jpg": "00a07c645eb36e9173914be72fe59d22346890ed15211b6951374c7ef26d0716",
+    "bin-normal.jpg": "aee4149da6cc453176d56ba5d0ef145530e3e2a8c799493a1a8ef42049ecc283",
+    "bin-surface.jpg": "b6aca02ec884de59fe4f58673faadab15e2e9ce6a24b10a46c6b618d76db79c4",
+    "lod0.bin": "cfe12ae547f855023e2250767a67bdee079a48601451d1161542fc93cc2270c7",
+    "lod0.gltf": "c263e4439a0b55b9e3decd7b48acab6cddf0464d780b97637e2bfce32f3fd540",
+    "lod1.bin": "3a63c9b07b2e7b77587d2c5255c2d47b35a9f0584501b6a5a0a51554bd01ab98",
+    "lod1.gltf": "e84f0fae42566a3437126291c50fee73946ba40751fb0c1152c07aeb1204cd3a",
+    "lod2.bin": "61d9be853d94fef17d2ee1570dce08d5db150817d363e5c6e26d3d6a1e89aaae",
+    "lod2.gltf": "fca4b88dc723acf245e836187f34191e8bdc5347e0f075bd5a9660ee17649836"
+  },
+  "levels": [
+    {
+      "triangles": 3808,
+      "textures": {
+        "bin-normal.jpg": [
+          1024,
+          1024
+        ],
+        "bin-color.jpg": [
+          1024,
+          1024
+        ],
+        "bin-surface.jpg": [
+          1024,
+          1024
+        ]
+      },
+      "shells": 20,
+      "geometryBytes": 124512
+    },
+    {
+      "triangles": 1888,
+      "textures": {
+        "bin-normal.jpg": [
+          1024,
+          1024
+        ],
+        "bin-color.jpg": [
+          1024,
+          1024
+        ],
+        "bin-surface.jpg": [
+          1024,
+          1024
+        ]
+      },
+      "shells": 20,
+      "geometryBytes": 65536
+    },
+    {
+      "triangles": 892,
+      "textures": {
+        "bin-normal.jpg": [
+          1024,
+          1024
+        ],
+        "bin-color.jpg": [
+          1024,
+          1024
+        ],
+        "bin-surface.jpg": [
+          1024,
+          1024
+        ]
+      },
+      "shells": 20,
+      "geometryBytes": 42184
+    }
+  ]
+}

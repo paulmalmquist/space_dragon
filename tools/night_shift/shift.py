@@ -12,11 +12,12 @@ import tempfile
 
 from judge import (HERE, ROOT, BRIEFS, decide, digest, fingerprints,
                    qualify, report_for, run_readers, stamp, views, write)
-from facts import ALLOWED, GAME, brief_for, check, limits, require
+from facts import ALLOWED, GAME, STREET, brief_for, check, limits, require
 
 SLOTS = GAME/'slots.json'
+STREET_SLOTS = GAME/'street.json'       # the Town Drive's props, on only where they won their vote
 MODEL = 'gpt-6.3-astra'
-JUDGES = {'2026-12-24-night-shift-two': 'claude-opus-5-6'}      # who voted on each later batch
+JUDGES = {'2026-12-24-night-shift-two': 'claude-opus-5-6', '2026-12-27-street-props': 'claude'}      # who voted on each later batch
 FRONT = ROOT/'artifacts/night-shift'
 
 
@@ -25,9 +26,9 @@ def read(path):
 
 
 def validate_list(data):
-    require(type(data['enabled']) is bool and len(data['slots']) == len(ALLOWED), 'invalid slot list')
     rows = {row['name']:row for row in data['slots']}
-    require(set(rows)==ALLOWED, 'protected, duplicate or missing slot')
+    require(type(data['enabled']) is bool and len(data['slots']) == len(rows), 'invalid slot list')
+    require(set(rows) in (ALLOWED-STREET, STREET), 'protected, duplicate or missing slot')
     for row in rows.values():
         require(row['fallback']==0 and all(type(row[k]) is int and row[k]>=0
                 for k in ('version','previous','fallback')), 'invalid version')
@@ -46,15 +47,39 @@ def effective(manifest, slot, resolve):
     return 0
 
 
+def list_for(slot):
+    return STREET_SLOTS if slot in STREET else SLOTS
+
+
 def rollback(path, slot=None):
+    def undo(data, rows):
+        if slot is None:
+            data['enabled'] = False
+        else:
+            row = rows[slot]
+            row['version'], row['previous'] = row['previous'], 0
+    change(path, undo)
+
+
+def switch(path, slot, version):
+    """Put one street prop on or off. Only a prop that won its vote may go on."""
+    def turn(data, rows):
+        row = rows[slot]
+        if row['version'] != version:
+            row['version'], row['previous'] = version, row['version']
+    require(slot in STREET, 'only the street props have switches')
+    if version:
+        brief = brief_for(slot)
+        report = report_for(brief)
+        won = verdict(slot, GAME/'v1'/brief['id'], report/'views'/brief['id'], read(report/'votes.json'), JUDGES[brief['report']])
+        require(version == 1 and won['result'] == 'CANDIDATE', 'it has not won its vote: '+won['reason'])
+    change(path, turn)
+
+
+def change(path, how):
     original = path.read_bytes()
     data = json.loads(original)
-    rows = validate_list(data)
-    if slot is None:
-        data['enabled'] = False
-    else:
-        row = rows[slot]
-        row['version'], row['previous'] = row['previous'], 0
+    how(data, validate_list(data))
     if data == json.loads(original):
         return
     with tempfile.NamedTemporaryFile(dir=path.parent, delete=False) as tmp:
@@ -140,7 +165,8 @@ def verdict(slot, folder, pictures, record, model, scan=None):
     passed, why = decide(record,model,slot,pair)
     return dict(slot=slot, result='CANDIDATE' if passed else 'KEEP ORIGINAL', reason=why,
                 engine='Blender preview only', triangles=[l['triangles'] for l in card['levels']],
-                exam=scores, model=model, costUSD=0, versionInGame=0, unity='NOT TESTED')
+                exam=scores, model=model, costUSD=0, versionInGame=validate_list(read(list_for(slot)))[slot]['version'],
+                unity='NOT TESTED')
 
 
 def job(args, slot):
@@ -180,6 +206,7 @@ def main():
     run.add_argument('--scan',type=Path)
     run.add_argument('--reader',type=Path,help='codex or an absolute path to a local blind-session executable')
     run.add_argument('--model',default=os.environ.get('NIGHT_SHIFT_MODEL'),help='default: whoever voted on that batch')
+    actions.add_parser('on',help='show a street prop that won its vote').add_argument('slot',choices=sorted(STREET))
     actions.add_parser('undo').add_argument('slot',choices=sorted(ALLOWED))
     actions.add_parser('off')
     args = p.parse_args()
@@ -192,7 +219,12 @@ def main():
         # Run every requested check even if an earlier slot was held.
         outcomes = [job(args,s) for s in slots]
         return 0 if all(outcomes) else 1
-    rollback(SLOTS,getattr(args,'slot',None))
+    if args.action=='on':
+        switch(STREET_SLOTS,args.slot,1)
+        print('Showing',args.slot)
+        return 0
+    for path in [list_for(args.slot)] if args.action=='undo' else (SLOTS,STREET_SLOTS):
+        rollback(path,getattr(args,'slot',None))
     print('Restored',getattr(args,'slot','all slots'))
 
 
