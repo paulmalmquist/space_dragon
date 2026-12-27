@@ -5,6 +5,7 @@ API reference: https://docs.unity.com/en-us/oas-build-automation-client/2.0.0
 import argparse
 import base64
 from datetime import datetime, timezone
+from email.utils import parsedate_to_datetime
 import http.client
 import json
 import math
@@ -73,11 +74,37 @@ class Unity:
         req.add_unredirected_header("Authorization", self.auth)
         if data is not None:
             req.add_header("Content-Type", "application/json")
+        # A running build can briefly rate-limit access to logs. Reissue only GETs.
+        for attempt in range(3):
+            try:
+                return self._open(req, method)
+            except Retry as error:
+                if method != "GET" or attempt == 2:
+                    raise
+                delay = getattr(error, "retry_after", None)
+                if delay is None:
+                    delay = 15 * (attempt + 1)
+                if delay > 60:
+                    raise Stop("Unity requested a longer wait. Retry this read later.") from None
+                time.sleep(delay)
+
+    def _open(self, req, method):
         try:
             return self.http.open(req, timeout=30)
         except urllib.error.HTTPError as e:
+            # Unity returns signed download links as a JSON string, with no Location.
+            if e.code == 303 and method == "GET" and "/download/" in req.full_url:
+                return e
             if method == "GET" and e.code in (408, 429, 500, 502, 503, 504):
-                raise Retry(f"Temporary Unity API error {e.code}.") from None
+                error = Retry(f"Temporary Unity API error {e.code}.")
+                after = e.headers.get("Retry-After")
+                if after:
+                    try:
+                        error.retry_after = (int(after) if after.isdigit() else
+                                             max(1, math.ceil(parsedate_to_datetime(after).timestamp() - time.time())))
+                    except (TypeError, ValueError, OverflowError):
+                        pass
+                raise error from None
             raise Stop(f"Unity API returned HTTP {e.code}.") from None
         except OSError:
             raise Retry("Could not reach Unity API.") from None
@@ -111,13 +138,19 @@ FAILURES = {
 
 
 def diagnostics(client, number):
-    errors, classes = set(), set()
+    errors, classes, models = set(), set(), set()
     count = 0
     with client.request(f"{client.builds}/{number}/log?redirect=none&withHtml=false") as response:
         if response.status != 200:
             raise Stop("Unity did not return the requested plain-text log.")
         for raw in response:
             line = raw.decode("utf-8", "replace")
+            # Report only fixed importer outcomes, never arbitrary log text.
+            marker = re.search(r"Night shift (staged|kept) (home\.(?:sofa|tv|desk|shelves)|traffic\.(?:suv|sedan|van)|dogfight\.fighter)\b", line)
+            if marker:
+                models.add(marker[2] + " " + marker[1])
+            if "No night shift staging." in line or "Night shift kept all originals." in line:
+                models.add("No valid staging inventory")
             match = ERROR.search(line)
             if not match:
                 if re.search(r"error|exception|fail|abort|fatal", line, re.I):
@@ -136,7 +169,9 @@ def diagnostics(client, number):
         print("  " + entry)
     if classes:
         print("Other log indicators · " + ", ".join(sorted(classes)))
-    if not errors and not classes:
+    if models:
+        print("Night shift import · " + ", ".join(sorted(models)))
+    if not errors and not classes and not models:
         raise Stop("No recognized error category found in this log.")
 
 
@@ -265,19 +300,65 @@ def preflight(client):
     return min(35, available) * 60
 
 
+def open_archive(client, href):
+    # Unity Version Control uses regional Plastic SCM HTTPS ports. Validate
+    # every storage redirect separately, without any Unity API headers.
+    for _ in range(4):
+        url = urllib.parse.urlsplit(href)
+        host = url.hostname or ""
+        plastic = host == "plasticscm.com" or host.endswith(".plasticscm.com")
+        storage = any(host == domain or host.endswith("." + domain)
+                      for domain in ("storage.googleapis.com", "blob.core.windows.net"))
+        if (url.scheme != "https" or url.username is not None or
+                not (plastic or (storage and url.port in (None, 443)))):
+            provider = ".".join(host.split(".")[-2:])
+            if not re.fullmatch(r"[a-z]{2,32}\.[a-z]{2,10}", provider):
+                provider = "unknown"
+            raise Stop(f"Unexpected storage provider ({provider}) for primary build archive.")
+        try:
+            return client.http.open(href, timeout=90)
+        except urllib.error.HTTPError as error:
+            with error:
+                if error.code not in (301, 302, 303, 307, 308) or not error.headers.get("Location"):
+                    raise Stop(f"Unity archive storage returned HTTP {error.code}.") from None
+                href = urllib.parse.urljoin(href, error.headers["Location"])
+    raise Stop("Too many Unity archive redirects.")
+
+
 def download(client, item, revision, output):
     if item["buildStatus"] != "success" or item.get("lastBuiltRevision") != revision:
         raise Stop("No verified successful build for this revision.")
     print(f"Downloading First Contact WebGL #{item['build']} · {revision[:12]}")
-    # The status GET uses internalUrls=false. Never send service credentials to storage.
+    # Some storage providers supply a direct signed URL. Others wrap it in a
+    # Unity API download resource. Never forward API credentials to storage.
     link = item["links"]["download_primary"]
-    url = urllib.parse.urlsplit(link["href"])
-    if (link.get("redirect") or url.scheme != "https" or url.username is not None
-            or url.port not in (None, 443)
-            or not re.fullmatch(r"([\w.-]+\.)?(storage\.googleapis\.com|blob\.core\.windows\.net)",
-                                url.hostname or "")):
-        raise Stop("Unexpected storage URL for primary build archive.")
-    with client.http.open(link["href"], timeout=90) as source, output.open("xb") as dest:
+    href = link["href"]
+    if link.get("redirect") or href.startswith("/"):
+        # The last URL component can be a file token. Use the primary artifact's
+        # filename from Unity, not the last segment of a signed or tokenized URL.
+        base = f"{client.builds}/{item['build']}"
+        artifacts = item["links"].get("artifacts") or client.get(base + "/artifacts?internalUrls=false")
+        primary = [a for a in artifacts if a.get("primary") or a.get("key") == "primary"]
+        if len(primary) != 1:
+            raise Stop("Unity did not identify a unique primary archive.")
+        files = primary[0].get("files") or []
+        if len(files) > 1:
+            files = [f for f in files if (f.get("filename") or "").lower().endswith(".zip")]
+        if len(files) != 1:
+            raise Stop("Expected one WebGL ZIP in the primary artifact.")
+        file = files[0]
+        href = file.get("href") or ""
+        print(f"Verified primary archive metadata · {int(file.get('size') or 0)} bytes")
+        if file.get("redirect") or not href.startswith("https://"):
+            filename = file["filename"]
+            if not filename or "/" in filename or "\\" in filename or filename.startswith("."):
+                raise Stop("Unexpected primary archive file name.")
+            path = base + "/download/" + urllib.parse.quote(filename, safe="")
+            with client.request(path) as response:
+                if response.status != 303:
+                    raise Stop("Expected Unity to issue a signed download URL.")
+                href = json.load(response)
+    with open_archive(client, href) as source, output.open("xb") as dest:
         try:
             while chunk := source.read(1024 * 1024):
                 if dest.tell() + len(chunk) > 2 * 1024**3:
@@ -299,7 +380,7 @@ def validate(revision, output):
 
 
 def status_for(client, number, revision, *, existing=False):
-    item = client.get(f"{client.builds}/{number}?internalUrls=false")
+    item = client.get(f"{client.builds}/{number}")
     if (item["build"] != number or item["buildtargetid"] != TARGET
             or item["buildStatus"] not in ACTIVE | DONE):
         raise Stop("Unexpected build, branch, revision or status.")
@@ -406,6 +487,8 @@ def main():
                     remaining(client, report=True)
                 else:
                     check(client)
+            except Busy:
+                print("A build is running. The displayed total excludes unfinished builds.")
             except Exception as error:
                 failed = True
                 print(check.__name__, error if isinstance(error, Stop) else "Unexpected API response.")

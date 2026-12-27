@@ -24,6 +24,16 @@ namespace SpaceDragon.TownDrive.Runtime
             Equipment = equipment;
         }
 
+        // NPC visual anchors in tools/night_shift/briefs.json, in metres along +Z.
+        // Never derive a resource name from a player vehicle or an unknown kind.
+        internal static (string slot, float forward) ReviewBody(string kind) => kind switch
+        {
+            "sedan" => ("traffic.sedan", .009f),
+            "suv" => ("traffic.suv", 0f),
+            "van" => ("traffic.van", .009f),
+            _ => (null, 0f)
+        };
+
         public static TownDriveFleet Select(DriveTrafficVehicle car)
         {
             // The source palette repeats every eight cars while direction alternates.

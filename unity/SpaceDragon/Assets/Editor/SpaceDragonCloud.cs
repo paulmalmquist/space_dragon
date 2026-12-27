@@ -16,6 +16,7 @@ public sealed class SpaceDragonCloud : BuildPlayerProcessor
             throw new BuildFailedException("First Contact requires WebGL or Windows x64.");
 
         FirstContactProject.Setup();
+        NightShiftImport.Prepare();
         SessionState.SetBool(FirstContactBuild, true);
     }
 

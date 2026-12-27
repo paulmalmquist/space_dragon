@@ -2,8 +2,8 @@
 # Each quality cycle that changes the game: pick a new code word, move the old one to
 # "earlier", set "since" and replace the list. Plain words, one change a line, at most 12.
 # Rules: docs/plans/quality-loop.md#code-words. Check: dotnet test tools/unity/buildstamp/tests
-code word: PULSAR
-since: COMET
-earlier: COMET
-- First Contact in the browser opens on the rescue pod route. The Hum stays in the Windows player.
-- The corner label shows Unity WebGL or Unity Windows beside the code word and commit.
+code word: AURORA
+since: PULSAR
+earlier: PULSAR, COMET
+- First Contact has close-up views of the sofa, TV, desk and shelves under Local comparison tools.
+- Choose original or candidate for each view. Return to Play for the original room.

@@ -66,6 +66,10 @@ jobs:
         run: dotnet build tools/unity/contact-compile/ContactCompile.csproj --nologo
       - name: Reproduce the WebGL compiler regressions across real assembly boundaries
         run: python3 tools/unity/web-player-check/regressions.py
+      - name: Verify the disabled night shift assets and reject damaged inputs
+        run: |
+          python3 -B tools/night_shift/stage_unity.py --verify
+          python3 -B tools/night_shift/test_stage_unity.py -v
       - name: Check Unity Automation limits and log handling without contacting Unity
         run: python3 -B -m unittest discover -s tools/unity/cloud -v
       - name: Compile the First Contact WebGL path against reference assemblies

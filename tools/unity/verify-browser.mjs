@@ -100,6 +100,31 @@ try {
     report.samples.push({shot,measurement:measured});
     await screenshot(`${shot}.png`);
   }
+  // Use the actual player's controls as a capability check when replaying
+  // earlier builds. A failed v1 load reports v0, never a second "after" photo.
+  if(recordClip && await page.locator('#shot option[value="home.sofa.v1"]').count()){
+    report.comparisons=[];
+    for (const slot of ['sofa','tv','desk','shelves']){
+      const pair={slot};
+      for(const version of ['v0','v1']){
+        const shot='home.'+slot+'.'+version;
+        await send('SetBenchmarkMode',shot);
+        await poll(async()=>(await snapshot()).benchmarkShot).toBe(shot);
+        await settle(500);
+        const state=await snapshot();
+        expect(state.podRewardCount).toBe(0);
+        const view={eye:state.cameraPosition,angles:state.cameraEuler};
+        if(version==='v0') pair.view=view;
+        else expect(view).toEqual(pair.view);
+        pair[version]=shot+'.png';
+        await screenshot(pair[version]);
+      }
+      expect(report.sha256[pair.v0],slot+' must change in the installed view').not.toBe(report.sha256[pair.v1]);
+      await send('SetBenchmarkMode','home.'+slot+'.v0');
+      await poll(async()=>(await snapshot()).benchmarkShot).toBe('home.'+slot+'.v0');
+      report.comparisons.push(pair);
+    }
+  }
   await send('SetBenchmarkMode','play');
   await canvas.focus();
   await poll(async()=>{const state=await snapshot();return state.controlsReady && !state.benchmarkMode;}).toBe(true);

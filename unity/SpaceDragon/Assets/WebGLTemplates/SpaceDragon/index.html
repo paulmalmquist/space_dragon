@@ -7,7 +7,16 @@
 <body><header><h1>SPACE DRAGON</h1><small>UNITY · FIRST CONTACT CANDIDATE</small></header>
 <main><div id="loading" role="status">Loading the backyard… 0%</div><canvas id="unity-canvas" width="1280" height="720" tabindex="0" aria-label="Space Dragon Unity backyard"></canvas><p id="error" role="alert" hidden></p>
 <details id="review"><summary>Local comparison tools</summary><div class="controls">
-<label>Camera <select id="shot"><option value="play">Play</option><option value="home">Home</option><option value="arrival">Arrival</option><option value="reveal">Pod detail</option></select></label>
+<label>Camera <select id="shot"><option value="play">Play</option><option value="home">Home</option><option value="arrival">Arrival</option><option value="reveal">Pod detail</option>
+<option value="home.sofa.v0">Sofa · original</option>
+<option value="home.sofa.v1">Sofa · candidate</option>
+<option value="home.tv.v0">TV · original</option>
+<option value="home.tv.v1">TV · candidate</option>
+<option value="home.desk.v0">Desk · original</option>
+<option value="home.desk.v1">Desk · candidate</option>
+<option value="home.shelves.v0">Shelves · original</option>
+<option value="home.shelves.v1">Shelves · candidate</option>
+</select></label>
 <button id="reset-sample">New sample</button><button id="save-sample">Save measurements</button></div><pre id="metrics"></pre></details>
 </main><footer>Original pod · provisional environment and character · local engine comparison. WASD/arrows or left stick to move. Space/Enter or Cross to interact. Escape/Options pauses.</footer>
 <script>

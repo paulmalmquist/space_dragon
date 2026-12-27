@@ -180,6 +180,8 @@ test('WebGL publication needs the results branch, passing player state and exact
     assert.throws(() => publishWeb(root, root), reason);
     assert.ok(!existsSync(join(root, 'docs')));
   };
+  check({ ...webReport(), comparisons: [] }, /Incomplete set/);
+  check({ ...webReport(), comparisons: Array(4).fill({slot:'sofa', v0:'home.sofa.v0.png', v1:'home.sofa.v1.png'}) }, /identical furniture/);
   check({ ...webReport(), result: 'FAIL' }, /passing Unity WebGL/);
   check({ ...webReport(), restored: {} }, /passing Unity WebGL/);
   check({ ...webReport(), initial: { performance: { graphicsApi: 'WebGPU' } } }, /passing Unity WebGL/);
@@ -251,4 +253,21 @@ test('both publishers preserve the other engine and only copy verified canvas me
   assert.ok(index().indexOf('MOON') < index().indexOf('ORBIT'));
   assert.match(index(), /ORBIT · Unity WebGL/);
   assert.throws(() => publishWeb(results, root), /Already published/);
+
+  report.madeAt = '2026-12-30T01:00:00.000Z';
+  const changed = fixture('smptebars=size=96x54', ['-frames:v', '1', '-c:v', 'png', '-f', 'image2pipe']);
+  report.comparisons = ['sofa', 'tv', 'desk', 'shelves'].map(slot => {
+    const v0='home.'+slot+'.v0.png', v1='home.'+slot+'.v1.png';
+    report.screenshots.push(v0, v1);
+    for(const [file, pixels] of [[v0,still],[v1,changed]]){
+      writeFileSync(join(root,file),pixels);
+      report.sha256[file]=sha256(pixels);
+    }
+    return {slot, v0, v1};
+  });
+  writeFileSync(join(root,'report.json'), JSON.stringify(report));
+  const review = publishWeb(results, root);
+  assert.equal(readdirSync(review.dir).length, 15);
+  assert.match(index(), /Furniture in the same build/);
+  assert.match(index(), /ORBIT-Unity-WebGL-bbbbbbbbbbbb-home.shelves.v1.png/);
 });

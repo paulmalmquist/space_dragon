@@ -51,9 +51,39 @@ class Logs(unittest.TestCase):
         self.assertEqual(api.http.open.call_count, 3)
         self.assertNotIn("private", out.getvalue())
 
+    @patch("uba.time.sleep")
+    def test_rate_limited_log_read_honors_retry_after(self, sleep):
+        api = client()
+        api.http.open.side_effect = [
+            HTTPError("private", 429, "private", {"Retry-After": "49"}, None),
+            response(b"Game.cs(1,2): error CS0246: 'UnityEditor'"),
+        ]
+        with contextlib.redirect_stdout(io.StringIO()):
+            uba.diagnostics(api, 1)
+        sleep.assert_called_once_with(49)
+
+    def test_failed_submission_never_repeats(self):
+        api = client()
+        api.http.open.side_effect = HTTPError("private", 503, "private", {}, None)
+        with self.assertRaises(uba.Stop):
+            api.request(api.builds, "POST", {"branch": uba.BRANCH})
+        api.http.open.assert_called_once()
+
     def test_missing_configuration_fails_closed(self):
         with self.assertRaises(uba.Stop):
             uba.Unity({})
+
+    def test_import_status_does_not_disclose_paths_or_identifiers(self):
+        api = client()
+        api.http.open.side_effect = [response(
+            b"Night shift staged home.sofa v1 (three levels, disabled).\n"
+            b"Night shift kept traffic.suv at version 0. /private/secret\n"
+            b"Night shift kept home.secret at version 0.\n")]
+        with contextlib.redirect_stdout(io.StringIO()) as out:
+            uba.diagnostics(api, 6)
+        self.assertIn("home.sofa staged", out.getvalue())
+        self.assertIn("traffic.suv kept", out.getvalue())
+        self.assertNotIn("secret", out.getvalue())
 
     def test_non_compiler_errors_never_print_raw_messages(self):
         api = client()
@@ -208,6 +238,27 @@ class Builds(unittest.TestCase):
             self.run_build(*start(), response(item(lastBuiltRevision="0"*40)), history(item()))
         self.assertFalse(self.output.exists())
 
+    def test_storage_redirects_are_revalidated_without_credentials(self):
+        redirect = HTTPError("private", 302, "private", {"Location": "https://example.org/"}, io.BytesIO())
+        self.api.http.open.side_effect = [redirect]
+        with self.assertRaisesRegex(uba.Stop, "storage provider"):
+            uba.open_archive(self.api, URL)
+        self.assertEqual(self.requests(), [URL])
+
+    def test_internal_download_uses_only_the_selected_project_then_drops_authorization(self):
+        link = {"href": "https://example.org/other/not-a-filename", "redirect": True}
+        artifact = {"primary": True, "files": [{"filename": "Player.zip", "redirect": True}]}
+        plastic = "https://download.plasticscm.com:8087/archive?signature=private"
+        source = HTTPError("private", 303, "private", {}, io.BytesIO(json.dumps(plastic).encode()))
+        self.api.http.open.side_effect = [response([artifact]), source, response(b"not zip")]
+        with self.assertRaises(zipfile.BadZipFile):
+            uba.download(self.api, item(links={"download_primary": link}), SHA, self.output)
+        metadata, req, signed = self.requests()
+        self.assertEqual(metadata.full_url, uba.API + self.api.builds + "/4/artifacts?internalUrls=false")
+        self.assertEqual(req.full_url, uba.API + self.api.builds + "/4/download/Player.zip")
+        self.assertEqual(signed, plastic)
+        self.assertNotIn("signature", self.out.getvalue())
+
     def test_unexpected_host_never_requested(self):
         with self.assertRaises(uba.Stop):
             uba.download(self.api, item(links={"download_primary": {"href": "https://example.org/"}}),
@@ -222,7 +273,7 @@ class Builds(unittest.TestCase):
             uba.fetch(self.api, SHA, self.output, 4)
         req, storage = self.requests()
         self.assertEqual(req.get_method(), "GET")
-        self.assertEqual(req.full_url, uba.API + self.api.builds + "/4?internalUrls=false")
+        self.assertEqual(req.full_url, uba.API + self.api.builds + "/4")
         self.assertEqual(storage, URL)
         self.assertFalse(self.output.exists())
 

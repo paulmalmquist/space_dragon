@@ -31,3 +31,8 @@ art/local/
 # Build stamp commit, written by the Unity Editor at build time (Editor/BuildStamp).
 unity/SpaceDragon/Assets/SpaceDragon/Runtime/BuildStamp/Resources/SpaceDragonBuildCommit.txt
 unity/SpaceDragon/Assets/SpaceDragon/Runtime/BuildStamp/Resources/SpaceDragonBuildCommit.txt.meta
+
+# Generated opt-in models and local offline import stage.
+unity/SpaceDragon/NightShiftStage/
+unity/SpaceDragon/Assets/SpaceDragon/Generated/NightShiftStage/
+unity/SpaceDragon/Assets/SpaceDragon/Generated/NightShiftStage.meta

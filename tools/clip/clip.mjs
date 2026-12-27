@@ -286,6 +286,12 @@ export function clipIndex(entries, slug) {
         `[Pod to map · silent video](${rawUrl(slug, e.folder, e.video)}) · Unity ${e.unityVersion} · [${e.commit.slice(0, 12)}](https://github.com/${slug}/commit/${e.commit})`, '',
         `![${label} · Map linked](${e.folder}/${e.screenshots.at(-1)})`, '',
         e.screenshots.map((file, i) => `[${views[i]}](${e.folder}/${file})`).join(' · '), '',
+        ...(e.comparisons?.length ? [
+          '### Furniture in the same build', '', '| Original | Candidate |', '| --- | --- |',
+          ...e.comparisons.map(({ slot, original, candidate }) =>
+            `| ![${label} · ${slot} · original](${e.folder}/${original}) | ![${label} · ${slot} · candidate](${e.folder}/${candidate}) |`),
+          '',
+        ] : []),
       ].join('\n');
     }
     const word = c => c.codeWord || c.commit.slice(0, 7);

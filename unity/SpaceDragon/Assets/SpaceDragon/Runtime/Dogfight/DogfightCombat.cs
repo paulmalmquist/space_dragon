@@ -124,6 +124,16 @@ namespace SpaceDragon.Dogfight
             }
         }
 
+        // The gold fighter is authored from its lowest point. Restore the drone's
+        // centre before scaling, so the pilot, role cues and wreck all share one pivot.
+        internal static GameObject MountFighter(GameObject fighter)
+        {
+            var hull = new GameObject("Fighter hull") { layer = fighter.layer };
+            fighter.transform.SetParent(hull.transform, false);
+            fighter.transform.localPosition = new Vector3(0, -.43f, .03f);
+            return hull;
+        }
+
         void SpawnWave(EnemyRole[] specifiedRoles=null)
         {
             ReleaseBlastHulls();
@@ -132,7 +142,9 @@ namespace SpaceDragon.Dogfight
             var roles=specifiedRoles??waveState.CurrentRoles;
             for(int i=0;i<roles.Length;i++)
             {
-                var obj=dronePrefab!=null?Instantiate(dronePrefab):GameObject.CreatePrimitive(PrimitiveType.Cube);
+                var obj = NightShiftReview.TryCreate("dogfight.fighter", null, out var fighter)
+                    ? MountFighter(fighter)
+                    : dronePrefab != null ? Instantiate(dronePrefab) : GameObject.CreatePrimitive(PrimitiveType.Cube);
                 obj.name="LAB PLACEHOLDER "+roles[i]+" "+(enemySequence+1);obj.transform.localScale=Vector3.one*3;
                 foreach(var collider in obj.GetComponentsInChildren<Collider>())Destroy(collider);
                 var state=new EnemyRoleState(roles[i],tuning);
