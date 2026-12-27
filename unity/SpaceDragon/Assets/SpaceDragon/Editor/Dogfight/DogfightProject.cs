@@ -973,4 +973,26 @@ namespace SpaceDragon.Dogfight.Editor
             }
         }
     }
+
+    // Populate only Unity's transient player scene copy. Never write a second
+    // set of WAVs, change the import settings or save loop data into scene YAML.
+    public sealed class FlightLoopBuild : IProcessSceneWithReport
+    {
+        public int callbackOrder => 0;
+
+        public void OnProcessScene(UnityEngine.SceneManagement.Scene scene, BuildReport report)
+        {
+            if (report == null || report.summary.platform != BuildTarget.StandaloneWindows64 ||
+                scene.path != DogfightProject.ScenePath) return;
+            var host = scene.GetRootGameObjects().Select(root => root.GetComponent<DogfightEncounter>())
+                .FirstOrDefault(encounter => encounter != null);
+            if (host == null) return;
+            const string loops = DogfightProject.Imported + "/AudioOpen/";
+            var slow = loops + "air-slow-loop.wav";
+            var fast = loops + "air-fast-loop.wav";
+            var engine = loops + "engine-loop.wav";
+            if (File.Exists(slow) && File.Exists(fast) && File.Exists(engine))
+                host.KeepFlightLoopsForFilm(File.ReadAllBytes(slow), File.ReadAllBytes(fast), File.ReadAllBytes(engine));
+        }
+    }
 }

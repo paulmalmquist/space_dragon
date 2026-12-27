@@ -30,6 +30,30 @@ class Film(unittest.TestCase):
                 z.writestr("bin/" + name, b"fixture")
             z.writestr("build.log", "private")
 
+    def test_game_mix_is_opt_in_for_road_and_flight_only(self):
+        with patch.object(subprocess, "Popen", side_effect=InterruptedError) as start:
+            for scene in ("town-drive", "dogfight"):
+                for enabled in (False, True):
+                    with self.assertRaises(InterruptedError):
+                        film.record(self.out / "Game.exe", self.folder, scene, 640, game_mix=enabled)
+                    command = start.call_args.args[0]
+                    self.assertEqual("-filmGameMix" in command, enabled)
+                    self.assertEqual(command[command.index("-offlineFilm") + 1], scene)
+            with self.assertRaisesRegex(ValueError, "chapter"):
+                film.record(self.out / "Game.exe", self.folder, "first-contact", 640, game_mix=True)
+            self.assertEqual(start.call_count, 4)
+
+    def test_game_mix_rejects_a_player_that_ignored_the_switch(self):
+        with patch.object(subprocess, "Popen") as launch, patch.object(film, "diagnostics"):
+            player = launch.return_value.__enter__.return_value
+            player.poll.return_value = player.returncode = 0
+            take = self.folder / "take.json"
+            take.write_text('{"source":"Unity AudioRenderer"}')
+            with self.assertRaisesRegex(ValueError, "game voices"):
+                film.record(self.out / "Game.exe", self.folder, "dogfight", 640, game_mix=True)
+            take.write_text('{"source":"Unity GameVoices"}')
+            film.record(self.out / "Game.exe", self.folder, "dogfight", 640, game_mix=True)
+
     def test_only_pinned_player(self):
         with self.assertRaises(uba.Stop):
             film.unpack(self.src, "0" * 40, self.out)
