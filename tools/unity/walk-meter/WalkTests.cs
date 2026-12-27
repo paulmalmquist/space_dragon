@@ -38,6 +38,7 @@ namespace SpaceDragon.FirstContact.Tests
             var walk = Play(null, Title, Goodnight, 60);
             Assert.That(walk.Slid, Is.LessThan(1.4f), "metres that weight-bearing feet slid in the whole chapter, five people together");
             Assert.That(walk.Slide.size, Is.LessThan(2f), $"centimetres one foot slid while it was down: {walk.Slide}");
+            Assert.That(walk.Held, Is.GreaterThan(.9f), "part of all planted feet that moved under two centimetres before they were lifted; the goal is all of them");
         }
 
         [Test, Category("whole")]
@@ -93,7 +94,8 @@ namespace SpaceDragon.FirstContact.Tests
                 Assert.That(a.to - a.from, Is.EqualTo(b.to - b.from).Within(.5), $"seconds {a.name} takes");
                 for (int i = 0; i < 5; i++)
                 {
-                    TestContext.WriteLine($"{a.name} {a.who[i].Name} {(a.place[i] - b.place[i]).magnitude * 100:F1} cm {Mathf.DeltaAngle(a.facing[i], b.facing[i]):F1} degrees");
+                    Assert.That((a.place[i] - b.place[i]).magnitude * 100, Is.LessThan(3f), $"centimetres from where {a.who[i].Name} ends {a.name} at 60 frames a second");
+                    Assert.That(Mathf.Abs(Mathf.DeltaAngle(a.facing[i], b.facing[i])), Is.LessThan(3f), $"degrees from the way {a.who[i].Name} faces at the end of {a.name} at 60 frames a second");
                 }
             }
         }
@@ -135,6 +137,7 @@ namespace SpaceDragon.FirstContact.Tests
             var walk = Play("feet", WalkOut, WalkOut, 240);
             Assert.That(walk.Slid, Is.GreaterThan(5 * Play(null, WalkOut, WalkOut, 240).Slid), "the meter must catch the old sliding, or it proves nothing");
             Assert.That(walk.Slide.size, Is.GreaterThan(30f)); Assert.That(walk.Under.size, Is.LessThan(-8f));
+            Assert.That(walk.Held, Is.LessThan(.5f), "part of all planted feet that moved under two centimetres");
         }
 
         [Test, Category("old")]

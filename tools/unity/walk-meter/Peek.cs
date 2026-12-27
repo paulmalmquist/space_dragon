@@ -64,6 +64,28 @@ namespace SpaceDragon.FirstContact.Tests
             TestContext.Out.WriteLine($"{frames} frames from {from} to {chapter.Clock:F2} s, {file.Length / 1e6:F1} MB");
         }
 
+        /// <summary>Where every foot that carries weight touches the floor, a frame a line, into the file PRINTS names. prints.mjs draws it.</summary>
+        [Test] public void Prints()
+        {
+            StoryMoves.Old(Environment.GetEnvironmentVariable("OLD"));
+            double from = D("FROM", 0), to = D("TO", 1); var frames = Frames(V("RATE", "60")); int frame = 0;
+            var chapter = new Chapter(N("FIRST", 0)); using var file = new System.IO.StreamWriter(V("PRINTS", "prints.txt"));
+            var meters = chapter.family.Select((rig, i) => new Meter(rig, Chapter.Bodies[i], chapter.motion, p => chapter.Floor(rig, p))).ToArray();
+            var soles = chapter.family.Select(rig => new Soles(rig)).ToArray(); var at = new Vector3[2 * Soles.Points];
+            while (!chapter.Over && chapter.Clock < to)
+            {
+                chapter.Frame(frames(frame++));
+                for (int i = 0; i < 5; i++)
+                {
+                    if (!chapter.family[i].root.gameObject.activeSelf) continue;
+                    meters[i].Look(chapter.Step, chapter.Clock, "", chapter.Unseen); if (chapter.Clock < from) continue;
+                    soles[i].Read(at);
+                    for (int foot = 0; foot < 2; foot++)
+                        if (meters[i].bears[foot]) file.WriteLine(FormattableString.Invariant($"{frame} {chapter.family[i].name} {foot} {string.Join(" ", at.Skip(foot * Soles.Points).Take(Soles.Points).Select(p => FormattableString.Invariant($"{p.x:F4} {p.z:F4}")))}"));
+                }
+            }
+        }
+
         /// <summary>One joint of one person, and what its hand or foot reaches for.</summary>
         [Test] public void Joint()
         {
