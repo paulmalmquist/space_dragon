@@ -109,6 +109,7 @@ Paul asked on December 26: "Ok in the test lab when I watch it.. can you put a c
 | QUASAR | Walk meter, street props (off) and screenshot judge, December 27 | VECTOR | Waiting |
 | SUNRISE | The Hum through bedtime and the Day 2 sunrise | QUASAR | Waiting |
 | DAYBREAK | [Safe resume and installation retry](../reports/2026-12-27-daybreak/README.md) | SUNRISE | Waiting |
+| SOLSTICE | [Smoother last steps](../reports/2026-12-27-solstice/README.md) | DAYBREAK | Waiting |
 
 ## The before-and-after clip
 
@@ -234,3 +235,5 @@ SD-155 is in the ledger and the inbox now, pointing here for Paul's words. Still
 **December 27 UTC · HUM-02.** Zero timed chapter routes became one instrumented Windows rehearsal with eleven beats. Six new checks cover the clock data and the three-launch procedure. The gap stays at 9 pending the physical Windows measurement. No new assets or licenses. [Method and limits](../reports/2026-12-27-hum-timing/README.md).
 
 **DAYBREAK · December 27 UTC · HUM-11, TT-02 and RV3-02.** [Save and media checks](../reports/2026-12-27-daybreak/README.md) cover invalid files, the waiting sunrise, a mid-fall exit and the eight browser views. First Contact, Town and chapter tests rose from 249 to 266. The browser waits for a verified write before each of three reloads. The handoff gap stays at 3 until a player passes. No new art or audio.
+
+**SOLSTICE · December 27 UTC · HUM-04.** At 60 fps the worst slide fell from 7.7 to 3.7 cm and total slide from 3.0 to 1.7 m. The worst 30 fps step is still 7.1 cm. The gap stays at 6 against the 2 cm target. [Measurements and comparison switch](../reports/2026-12-27-solstice/README.md). No new assets or licenses.
