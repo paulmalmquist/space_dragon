@@ -83,6 +83,9 @@ test('The Hum requires a whole title-to-morning loop while preserving the ORBIT 
   const index = clipIndex([entry, offlineEntry(fixture('dogfight')), offlineEntry(fixture('town-drive'))], 'example/game');
   assert.match(index, /The Hum to Day 2 · EMBER · Unity Windows/);
   assert.match(index, /The Hum \| \[Windows · EMBER/);
+  const both = clipIndex([entry, { ...offlineEntry(fixture()), codeWord:'ORBIT' }], 'example/game').split('## ')[0];
+  assert.match(both, /First Contact \| \[Windows · ORBIT .*first-contact-60fps\.mp4/);
+  assert.match(both, /The Hum \| \[Windows · EMBER .*the-hum-60fps\.mp4/);
   assert.equal(index.match(/Oscar Creativo/g).length, 2);
   assert.equal(index.match(/OpenStreetMap contributors/g).length, 2);
   assert.ok(index.includes('/blob/' + commit + '/unity/SpaceDragon/StoryData/NOTICE.md'));

@@ -53,3 +53,19 @@ The recorded inputs use the normal prompts, movement, scanner steering and dwell
 ## Tracking updates
 
 **NOT TESTED** on the physical Lenovo GPU or as a continuous title-to-Day-2 save. Town Drive and Dogfight have separate Windows pilots, with no configured Unity cloud targets for those scenes. The managed Town Drive test keeps both walks, the parking lanes, stops, pickup and return while omitting three long stretches of driving from the recording. It estimates 177.4 seconds. The Dogfight pilot requires actual combat, victory and restart. Neither scene has a verified movie yet. When a player is available, use the [scene recording command](../../../tools/unity/cloud/README.md#record-the-windows-chapter-at-60-fps) and publish only a verified take under the actual build's stamp.
+
+## DAYBREAK through Day 2
+
+[Watch the chapter](https://github.com/paulmalmquist/space_dragon/raw/lenovo/results/docs/reports/clips/2026-12-27T06-17-13-230Z-DAYBREAK-Unity-Windows-963629259ce4-the-hum-60fps/DAYBREAK-Unity-Windows-963629259ce4-the-hum-60fps.mp4) · [24 moments and public manifest](https://github.com/paulmalmquist/space_dragon/tree/50b8b6d5ca0bd26551c103c13b5c64f59aa979a8/docs/reports/clips/2026-12-27T06-17-13-230Z-DAYBREAK-Unity-Windows-963629259ce4-the-hum-60fps)
+
+[Windows #3](https://github.com/paulmalmquist/space_dragon/actions/runs/52057192393) · Unity 6000.6.7f1 · DAYBREAK `963629259ce4`. The export used 12 Unity minutes, leaving 61 at that point. [The recording](https://github.com/paulmalmquist/space_dragon/actions/runs/52059113923) reused that exact player without another export. The runner's checkout was `75c5b13`. Later Windows #4 used 10 minutes, bringing the project to 114 of 150 after WebGL #7.
+
+| Verified in the scripted Windows capture | Result |
+| --- | --- |
+| Simulation | 18,129 pictures at 60 fixed steps per game second, drawn in 5,007 seconds on a software renderer |
+| Edited film | 9,959 frames at 960 × 540, 60 fps, 165.983 seconds. Cuts use game events. The selected sequences retain their original frame times. |
+| Chapter | 29 markers from the title through the living room, all five suits, pod, three scan targets, map, all seven rings, landing, bedtime and Day 2 |
+| Game sound | StoryVoice at 48 kHz stereo, 7,967,200 sample pairs. Decoded RMS −18.5 dBFS and peak −0.4 dBFS. The first two seconds on the title are quiet. |
+| Public file | 77,051,380 bytes. The downloaded MP4 matched SHA-256 `9f0c9269cefdfec1ffa515923ba3232dade11d8d7ea0029f3a931254b2daed40`. |
+
+The frame and sound timestamps passed the offline verifier. I checked a sample every six seconds plus the contact sheet and listened to the countdown, scan, flight and bedtime. The [earlier ORBIT film](https://github.com/paulmalmquist/space_dragon/tree/lenovo/results/docs/reports/clips) covers the bedroom through the map. Both routes have their own links at the top of the gallery. The chapter's launch and recovery tests are [separate](../2026-12-27-daybreak/README.md). No measured Lenovo playback or human review.

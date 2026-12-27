@@ -311,11 +311,12 @@ export function clipIndex(entries, slug) {
   const kinds = new Map(ordered.map(entry => [entry, captureKind(entry)]));
   const latest = new Map();
   const chapter = e => e.scene === 'first-contact' && e.markers?.[0]?.name === 'title';
-  let opening = 'First Contact';
   for (const e of ordered) {
-    const scene = e.engine === 'Unity WebGL' ? 'First Contact' : e.after ? 'Dogfight' : sceneNames.get(e.scene);
+    // Both routes use the same Unity scene. Keep a direct link to the
+    // bedroom-to-map trip even when a newer chapter starts at the title.
+    const scene = chapter(e) ? 'The Hum' : e.engine === 'Unity WebGL' ? 'First Contact' :
+      e.after ? 'Dogfight' : sceneNames.get(e.scene);
     if (!scene || latest.has(scene) || !e.video) continue;
-    if (chapter(e)) opening = 'The Hum';
     const build = e.after || e;
     const engine = e.engine === 'Unity WebGL' ? 'WebGL' : 'Windows';
     const file = engine === 'WebGL' && e.preview ? e.preview : e.video;
@@ -323,6 +324,7 @@ export function clipIndex(entries, slug) {
     latest.set(scene, `[${label.join(' · ')}](${rawUrl(slug, e.folder, file)})`);
   }
   const scenes = [...sceneNames.values(), 'Relay Run', 'Luke’s Playground', 'Luke’s Arena', 'Launch Lab', 'Orbit Lab'];
+  if (latest.has('The Hum')) scenes.splice(1, 0, 'The Hum');
   const rows = ordered.map(e => {
     const kind = kinds.get(e);
     if (kind === 'photos') {
@@ -393,7 +395,10 @@ export function clipIndex(entries, slug) {
   return ['# Space Dragon gameplay clips and screenshots', '',
     'Unity recordings only. Three.js Dogfight and the Babylon.js labs are separate browser references.', '',
     '| Scene | Latest Unity video here |', '| --- | --- |',
-    ...scenes.map(scene => `| ${scene === 'First Contact' ? opening : scene} | ${latest.get(scene) || 'No Unity video here'} |`), '',
+    ...scenes.map(scene => `| ${scene} | ${latest.get(scene) || 'No Unity video here'} |`), '',
+    ...(latest.has('The Hum') ? [
+      'First Contact follows the bedroom route to the pod and map. The Hum opens in the living room and continues through the rings, bedtime and Day 2.', '',
+    ] : []),
     'These are scripted captures. Match the scene, engine and revision before comparing builds. Playback speed does not measure frame time.', '',
     'All captures below are ordered by recording time (UTC). A newer screenshot does not replace an older video.', '',
     ...(rows.length ? rows : ['No clips yet.', ''])].join('\n');
