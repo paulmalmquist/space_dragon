@@ -186,9 +186,14 @@ test('WebGL publication needs the results branch, passing player state and exact
   check({ ...webReport(), restored: {} }, /passing Unity WebGL/);
   check({ ...webReport(), initial: { performance: { graphicsApi: 'WebGPU' } } }, /passing Unity WebGL/);
   check({ ...webReport(), screenshots: ['../private.png'] }, /five First Contact/);
-  check({ ...webReport(), clip: { file: 'private.webm' } }, /five First Contact/);
+  for (const clip of [null, { file: 'private.webm' }, { file: 'pod-to-map.webm', audio: true }])
+    check({ ...webReport(), clip }, /silent pod-to-map/);
+  check({ ...webReport(), clip: undefined, build: undefined }, /code word/);
+  check({ ...webReport(), clip: undefined, errors: ['failed'] }, /passing Unity WebGL/);
+  check({ ...webReport(), clip: undefined, externalRequests: ['https://example.invalid'] }, /passing Unity WebGL/);
   writeFileSync(join(root, 'home.png'), 'from another run');
   check(webReport(), /differs from the verified run/);
+  check({ ...webReport(), clip: undefined }, /differs from the verified run/);
 });
 
 function webReport() {
@@ -202,6 +207,20 @@ function webReport() {
   };
 }
 
+test('older WebGL preview and original video links survive beside screenshot-only runs', () => {
+  const entry = { madeAt: '2026-12-27T00:00:00.000Z', engine: 'Unity WebGL', unityVersion: '6000.6.7f1',
+    codeWord: 'OLD', commit: 'a'.repeat(40), folder: 'old', screenshots: ['map.png'] };
+  const index = clipIndex([
+    { ...entry, preview: 'pod-to-map-12fps.mp4', video: 'pod-to-map.webm' },
+    { ...entry, madeAt: '2026-12-28T00:00:00.000Z', folder: 'new', codeWord: 'NEW' },
+  ], 'example/game');
+  assert.ok(index.includes('https://github.com/example/game/raw/lenovo/results/docs/reports/clips/old/pod-to-map-12fps.mp4'));
+  assert.ok(index.includes('https://github.com/example/game/raw/lenovo/results/docs/reports/clips/old/pod-to-map.webm'));
+  const latest = index.split('## First Contact · OLD')[0];
+  assert.match(latest, /NEW · Unity WebGL · Map linked\]\(new\/map.png\)/);
+  assert.doesNotMatch(latest, /undefined|silent video|12 fps|short clip/);
+});
+
 test('both publishers preserve the other engine and only copy verified canvas media', { skip: !hasFfmpeg }, t => {
   // The entire scratch repository is disposable. No test picture enters a real results worktree.
   const root = mkdtempSync(join(tmpdir(), 'web-media-'));
@@ -212,6 +231,7 @@ test('both publishers preserve the other engine and only copy verified canvas me
   git('init', '-q', '-b', 'lenovo/results');
   git('remote', 'add', 'origin', 'https://github.com/paulmalmquist/space_dragon.git');
   const report = webReport();
+  report.software = true;
   const fixture = (filter, options) => execFileSync('ffmpeg',
     ['-v', 'error', '-f', 'lavfi', '-i', filter, ...options, 'pipe:1']);
   const still = fixture('testsrc2=size=96x54', ['-frames:v', '1', '-c:v', 'png', '-f', 'image2pipe']);
@@ -254,8 +274,26 @@ test('both publishers preserve the other engine and only copy verified canvas me
   assert.match(index(), /ORBIT · Unity WebGL/);
   assert.throws(() => publishWeb(results, root), /Already published/);
 
-  report.software = true;
+  // A new software run only records stills. A leftover video, old quick clip
+  // and unlisted diagnostics in the local folder must stay out of the result.
   report.madeAt = '2026-12-30T01:00:00.000Z';
+  delete report.sha256[report.clip.file];
+  delete report.clip;
+  writeFileSync(join(root, 'pod-to-map-12fps.mp4'), 'leftover');
+  writeFileSync(join(root, 'failure.png'), 'private');
+  const blank = fixture('color=c=black:size=96x54', ['-frames:v', '1', '-c:v', 'png', '-f', 'image2pipe']);
+  writeFileSync(join(root, 'home.png'), blank);
+  report.sha256['home.png'] = sha256(blank);
+  writeFileSync(join(root, 'report.json'), JSON.stringify(report));
+  assert.throws(() => publishWeb(results, root), /Blank or frozen capture: home.png/);
+  writeFileSync(join(root, 'home.png'), still);
+  report.sha256['home.png'] = sha256(still);
+  writeFileSync(join(root, 'report.json'), JSON.stringify(report));
+  const plain = publishWeb(results, root, report.build.commit);
+  assert.equal(readdirSync(plain.dir).length, 6);
+  assert.ok(plain.url.endsWith('ORBIT-Unity-WebGL-bbbbbbbbbbbb-home-map-linked.png'));
+  assert.doesNotMatch(readFileSync(join(plain.dir, 'first-contact.json'), 'utf8'), /video|preview|private/);
+  report.madeAt = '2026-12-31T01:00:00.000Z';
   const changed = fixture('smptebars=size=96x54', ['-frames:v', '1', '-c:v', 'png', '-f', 'image2pipe']);
   report.comparisons = ['sofa', 'tv', 'desk', 'shelves'].map(slot => {
     const v0='home.'+slot+'.v0.png', v1='home.'+slot+'.v1.png';
@@ -268,8 +306,15 @@ test('both publishers preserve the other engine and only copy verified canvas me
   });
   writeFileSync(join(root,'report.json'), JSON.stringify(report));
   const review = publishWeb(results, root);
-  assert.equal(readdirSync(review.dir).length, 16);
+  const entry = JSON.parse(readFileSync(join(review.dir, 'first-contact.json')));
+  const expected = report.screenshots.map(name => 'ORBIT-Unity-WebGL-bbbbbbbbbbbb-' + name);
+  assert.deepEqual(readdirSync(review.dir).sort(), [...expected, 'first-contact.json'].sort());
+  assert.deepEqual(Object.keys(entry.sha256).sort(), expected.sort());
+  assert.equal(entry.comparisons.length, 4);
+  assert.equal(entry.video, undefined);
+  assert.equal(entry.preview, undefined);
   assert.match(index(), /Furniture in the same build/);
-  assert.match(index(), /ORBIT-Unity-WebGL-bbbbbbbbbbbb-pod-to-map-12fps.mp4/);
+  assert.doesNotMatch(index(), /12fps|undefined|failure\.png/);
+  assert.equal(index().match(/silent video/g)?.length, 1);
   assert.match(index(), /ORBIT-Unity-WebGL-bbbbbbbbbbbb-home.shelves.v1.png/);
 });

@@ -1,5 +1,5 @@
 // Publication is deliberately narrower than the local report. Only a successful
-// First Contact WebGL run's fixed canvas PNGs and silent recording can leave it.
+// First Contact WebGL run's fixed canvas PNGs and optional silent recording can leave it.
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { lstatSync, readFileSync } from 'node:fs';
@@ -38,6 +38,7 @@ function checkPixels(name, data) {
   const frames = execFileSync(process.env.FFMPEG_PATH || 'ffmpeg',
     ['-xerror', ...input, '-vf', (moving ? 'fps=2,' : '') + 'scale=64:36,format=gray', '-f', 'rawvideo', 'pipe:1'], options);
   const size = 64 * 36;
+  if (!moving && frames.length !== size) throw new Error('Expected one canvas still: ' + name);
   let visible = false, changed = false;
   for (let i = 0; i < frames.length; i += size) {
     const frame = frames.subarray(i, i + size);
@@ -51,8 +52,8 @@ export function webCapture(folder, expectedCommit) {
   const report = JSON.parse(fileBytes(folder, 'report.json').toString('utf8'));
   const { unityVersion, graphicsApi, platform } = report.initial?.performance ?? {};
   if (report.result !== 'PASS' || report.forceWebGL !== true || graphicsApi !== 'OpenGLES3' ||
-      platform !== 'WebGLPlayer' || !/^\d+\.\d+\.\d+[abfp]\d+$/.test(unityVersion) ||
-      report.errors?.length !== 0 || report.externalRequests?.length !== 0 ||
+      platform !== 'WebGLPlayer' || typeof unityVersion !== 'string' || !/^\d+\.\d+\.\d+[abfp]\d+$/.test(unityVersion) ||
+      !Array.isArray(report.errors) || report.errors.length || !Array.isArray(report.externalRequests) || report.externalRequests.length ||
       report.restored?.podRewardCount !== 1 || report.restored.scanStored !== true || report.restored.mapOnline !== true)
     throw new Error('Expected a passing Unity WebGL First Contact run through the map reload.');
   const { codeWord, commit } = webStamp(report.build, expectedCommit);
@@ -76,14 +77,18 @@ export function webCapture(folder, expectedCommit) {
     }
   }
   const expected = [...shots, ...variants];
-  if (report.clip?.file !== video || report.clip.audio !== false ||
-      !Array.isArray(report.screenshots) || report.screenshots.length !== expected.length ||
+  if (!Array.isArray(report.screenshots) || report.screenshots.length !== expected.length ||
       !expected.every(file => report.screenshots.includes(file)))
-    throw new Error('Expected five First Contact stills and a silent pod-to-map.webm.');
+    throw new Error('Expected five First Contact stills and only the declared comparison pairs.');
+  // Never pick up a recording left over in a reused output directory. A
+  // declared recording must still pass all checks before any file can leave.
+  const recorded = report.clip !== undefined;
+  if (recorded && (report.clip?.file !== video || report.clip.audio !== false))
+    throw new Error('Expected a silent pod-to-map.webm.');
 
   const name = madeAt.replace(/[:.]/g, '-') + '-' + prefix + 'first-contact';
   const files = new Map(), hashes = {};
-  for (const file of [...expected, video]) {
+  for (const file of recorded ? [...expected, video] : expected) {
     const bytes = fileBytes(folder, file);
     const digest = sha256(bytes);
     if (digest !== report.sha256?.[file] || (file === video && report.clip.bytes !== bytes.length))
@@ -92,20 +97,8 @@ export function webCapture(folder, expectedCommit) {
     files.set(prefix + file, bytes);
     hashes[prefix + file] = digest;
   }
-  // The software renderer may need a second per frame. Preserve the full
-  // recording and offer the same decoded frames at 12 fps for phone review.
-  let preview;
-  if (report.software === true) {
-    preview = prefix + 'pod-to-map-12fps.mp4';
-    const bytes = execFileSync(process.env.FFMPEG_PATH || 'ffmpeg', [
-      '-v', 'error', '-xerror', '-f', 'webm', '-i', 'pipe:0', '-an', '-vf', 'settb=1/12,setpts=N',
-      '-r', '12', '-c:v', 'libx264', '-preset', 'fast', '-crf', '17', '-pix_fmt', 'yuv420p',
-      '-movflags', 'frag_keyframe+empty_moov+default_base_moof', '-f', 'mp4', 'pipe:1',
-    ], { input: files.get(prefix + video), maxBuffer: 32 * 1024 * 1024, windowsHide: true });
-    files.set(preview, bytes);
-    hashes[preview] = sha256(bytes);
-  }
-  const entry = { madeAt, codeWord, commit, preview, engine: 'Unity WebGL', unityVersion, graphicsApi,
-    video: prefix + video, screenshots: shots.map(file => prefix + file), comparisons, sha256: hashes };
+  const entry = { madeAt, codeWord, commit, engine: 'Unity WebGL', unityVersion, graphicsApi,
+    ...(recorded ? { video: prefix + video } : {}),
+    screenshots: shots.map(file => prefix + file), comparisons, sha256: hashes };
   return { name, entry, files };
 }

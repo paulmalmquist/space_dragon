@@ -44,7 +44,7 @@ gh run watch "$RUN_ID" --exit-status
 gh run download "$RUN_ID" --name "unity-webgl-$RUN_ID" --dir "artifacts/unity/$RUN_ID"
 ```
 
-A successful run checks the stamped player, starts a loopback server, opens Chromium with SwiftShader and verifies the actual Unity WebGL snapshot through the scan, map, pause and reload. It saves five canvas stills, one silent recording and a report. The runnable ZIP stays out of the public artifacts. Check the pixels and gameplay before [putting the media on lenovo/results](../../clip/README.md). A browser pass cannot establish the native frame budget.
+A successful run checks the stamped player, starts a loopback server, opens Chromium with SwiftShader and verifies the actual Unity WebGL snapshot through the scan, map, pause and reload. It saves five canvas stills, any available furniture pairs and a report. The runnable ZIP stays out of the public artifacts. Check the pixels and gameplay before [putting the media on lenovo/results](../../clip/README.md). A browser pass cannot establish the native frame budget.
 
 ## Compare furniture in the same export
 
@@ -68,6 +68,38 @@ gh workflow run first-contact-cloud.yml --ref build/together -f operation=window
 ```
 
 The workflow checks the executable, data, chapter and stamp inside the archive without launching it. The executable stays in Unity Build Automation. On the Lenovo, extract that build and use the [home benchmark](../../../docs/reports/2026-12-26-cloud-targets/README.md#review-the-native-player) with recording off. Keep the raw intervals on the laptop. Only a real hardware run can establish the 16.7 ms p95 target.
+
+## Record the Windows chapter at 60 fps
+
+Use **film** once on the integration branch for a new Windows build. It checks prepared files and player assemblies, uses the same existing Micro target and project limit, and pins the workflow commit. It does not require a second WebGL export. If a stamped player is already available, use **refilm** with the **Windows** build number and the full revision. This only reads the player from Unity. Both operations run the player in a window with software rendering on an ephemeral Windows runner. The Unity Editor stays on Unity's service.
+
+```sh
+gh workflow run first-contact-cloud.yml --ref build/together -f operation=film
+# Alternatively reuse the export, including after a recording or encoding error
+gh workflow run first-contact-cloud.yml --ref build/together -f operation=refilm \
+  -f build_number="$WINDOWS_NUMBER" -f revision="$COMMIT" -f film_width=960
+```
+
+The recorder uses one completed frame per 1/60 s of game time. The bedroom and stairs are the upper floor in Walk through home. Recording pauses during chapter loading and resumes at the living-room countdown. The chapter receives taps, holds, movement and scanner directions. All five suits, all three scan targets and the completed map must be reached. The chapter renders the original sound takes, with their pitch, pan, levels and ducking, directly into the offline mix. Each recorded frame has 800 stereo samples at 48 kHz. The runner converts the full-range JPEGs to limited-range H.264 and peak-limits the game mix before AAC encoding. Wall time on this runner says nothing about live player speed.
+
+For review, download every `film-*` artifact from the same successful run into a fresh folder. The parts are consecutive bytes of one verified file. The report contains its SHA-256 and frame numbers. Never publish individual parts, player files, raw takes or logs.
+
+```sh
+gh run download "$RUN_ID" --pattern 'film-*' --dir "artifacts/unity/$RUN_ID" --merge
+capture="artifacts/unity/$RUN_ID"
+cat "$capture"/movie.part* > "$capture/movie.mp4"
+node tools/clip/clip.mjs verify-offline "$capture" "$COMMIT"
+# After watching and listening
+node tools/clip/clip.mjs publish-offline ../sd-results "$capture" "$COMMIT"
+```
+
+An extracted, stamped scene player can also run the same recorder from Windows with Node 24, FFmpeg and FFprobe on PATH. Choose `first-contact`, `town-drive` or `dogfight` to match the actual player. The existing First Contact target cannot build either of the other scenes. Each requires its own scene player with the appropriate pilot and a working Unity listener mix. See the [routes and checks](../../clip/README.md).
+
+```powershell
+python tools/unity/cloud/film.py player $Commit --player $PlayerExe --scene $Scene --width 960
+```
+
+The new folder is `artifacts/film/<scene>-<short-commit>`. Keep the executable in its extracted directory beside its build stamp. Never capture a hardware benchmark with the film switch enabled.
 
 ## Check the rendered frames
 
