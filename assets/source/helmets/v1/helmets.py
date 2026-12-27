@@ -30,7 +30,7 @@ ADULT = (0.124, 0.148, 0.172)
 SCALE = {'paul': 1.0, 'maria': .96, 'luke': .88, 'luna': .84, 'lyla': .84}
 # Linear RGB. Paul black with red trim (SD-092); Maria purple and Luna pink (confirmed); Luke red, blue and gold
 # (the v0.1 candidate, not locked); Lyla pearl (placeholder, her colour is OPEN).
-SHELL = {'paul': (.012, .012, .014), 'maria': (.20, .06, .42), 'luke': (.50, .03, .03), 'luna': (.80, .25, .45), 'lyla': (.78, .78, .80)}
+SHELL = {'paul': (.012, .012, .014), 'maria': (.20, .06, .42), 'luke': (.34, .01, .015), 'luna': (.80, .25, .45), 'lyla': (.78, .78, .80)}
 VISOR_TINT = {'paul': (.05, .008, .008), 'maria': (.03, .02, .06), 'luke': (.01, .02, .05), 'luna': (.05, .02, .04), 'lyla': (.02, .03, .035)}
 # Turn and tilt in degrees. A product-shot height, high enough to see the floor meet the shell all round.
 VIEWS = {'front': (0, 18), 'three-quarter': (-38, 20), 'side': (90, 18), 'back': (150, 22)}
@@ -57,7 +57,7 @@ def visor_edges(angle):
     return VISOR[0] + .16 * side * side, VISOR[1] - .10 * side * side
 
 
-def band(name, size, reach, lower, upper, grow, mat, thickness, across=96, up=14):
+def band(name, size, reach, lower, upper, grow, mat, thickness, across=72, up=10):
     """A strip of the helmet's surface between two curves of height, built on its own grid so its edges are
     smooth curves instead of the sphere's stair steps. `reach` is how far it wraps each side of the front."""
     mesh = bpy.data.meshes.new(name)
@@ -219,7 +219,8 @@ def stage():
     bpy.ops.mesh.primitive_plane_add(size=400, location=(0, 0, 0))
     floor = bpy.context.active_object
     floor.name = 'floor'
-    floor.data.materials.append(material('floor', (.32, .32, .33), rough=.55, coat=0))
+    # A charcoal studio floor: the pale helmets need the contrast, and every shadow reads against it.
+    floor.data.materials.append(material('floor', (.11, .11, .115), rough=.55, coat=0))
     # A big soft light overhead, as in a product studio: the shell's shadow pools under it all the way round,
     # so the helmet sits on the floor from every side instead of only where a low sun throws its shadow.
     bpy.ops.object.light_add(type='AREA', location=(0, 0, 1.6))
