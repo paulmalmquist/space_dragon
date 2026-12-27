@@ -1,5 +1,7 @@
 # Keep building Space Dragon
 
+**Retired December 27 (master list D13).** For general work, start from the [master list](docs/plans/MASTER_LIST.md) and the [quality loop](docs/plans/quality-loop.md). The notes below are kept as history.
+
 **On the Lenovo, first: [play the first night](docs/plans/astra/12-play-the-first-night.md).** Chapter one of the story now plays from the title to bed. A copy is already at `C:\Projects\sd-phase0\artifacts\first-night`. On December 25 Paul asked for the game itself instead of practice rooms ([SD-156](docs/decisions/2026-12-25-just-make-the-game.md)), so this comes before the separate scenes below.
 
 **Start with the [test environments](TEST_ENVIRONMENTS.md).** Follow [the checklist workflow](tools/environments/README.md) for every improvement. Match the changed asset or level to its route, reproduce one problem, keep a small fix only after its regression and adjacent routes pass, and attach the tested revision and evidence. Reopen affected checks after a change. The first live check is First Contact through two reloads. The [December 25 receipt](docs/reports/2026-12-25-environments/README.md) records the new scene validation and current limits.

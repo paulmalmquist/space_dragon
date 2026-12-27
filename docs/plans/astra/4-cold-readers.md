@@ -1,5 +1,7 @@
 # 4. Cold readers and a story checker
 
+**Retired December 27 (master list D13):** done. Don't run this prompt. Kept in place as history, because the generated checklist links some of these files.
+
 **Run this in the cloud.** Branch: `test/story-checker`. The [shared rules](README.md#rules-every-prompt-shares) apply.
 
 ## The goal

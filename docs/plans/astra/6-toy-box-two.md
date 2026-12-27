@@ -1,5 +1,7 @@
 # 6. Toy box two: levels that aren't all the same
 
+**Retired December 27 (master list D13):** not needed (SD-156: "Those mini games are not helpful"). Don't run this prompt. Kept in place as history, because the generated checklist links some of these files.
+
 **Run this in the cloud, after the family has played toy box one.** Branch: `test/toybox-2`, from `test/toybox-1`. The [shared rules](README.md#rules-every-prompt-shares) apply.
 
 ## The goal
