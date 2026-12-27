@@ -31,7 +31,9 @@ class FamilySite(unittest.TestCase):
 
     def test_every_toy_is_pinned_to_one_commit_and_one_file(self):
         toys = {k: v for k, v in json.loads((SITE / "toys.json").read_text(encoding="utf-8")).items() if k != "about"}
-        self.assertTrue(toys)
+        # No toys since December 27: Paul took Little Lights off. Any toy added later must still be pinned.
+        self.assertNotIn("little-lights", toys)
+        self.assertNotIn("little-lights", (SITE / "pages/home.html").read_text(encoding="utf-8"))
         for toy in toys.values():
             self.assertRegex(toy["commit"], r"^[0-9a-f]{40}$")
             self.assertRegex(toy["sha256"], r"^[0-9a-f]{64}$")
