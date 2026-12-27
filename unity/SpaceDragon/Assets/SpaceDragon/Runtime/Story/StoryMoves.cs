@@ -11,6 +11,8 @@ namespace SpaceDragon.FirstContact
     {
         /// <summary>A foot that carries weight stays where it was put down. One that can't takes a step.</summary>
         public static bool HeldFeet = true;
+        /// <summary>Finish the swing before taking weight, including the last step of a walk.</summary>
+        public static bool SoftLandings = true;
         /// <summary>People turn toward where they're going, then go. Turns start and end gently.</summary>
         public static bool EasyTurns = true;
         /// <summary>One walk runs into another at the same point in the stride, and slow walking takes shorter steps.</summary>
@@ -22,11 +24,12 @@ namespace SpaceDragon.FirstContact
 
         static StoryMoves() => Old(StoryShots.Argument("-storyOldMotion"));
 
-        /// <summary>Goes back to how it was: "all", or any of feet, turns, steps, changes and shoulders. Nothing turns everything on.</summary>
+        /// <summary>Goes back to how it was: "all", or any of feet, landings, turns, steps, changes and shoulders. Nothing turns everything on.</summary>
         public static void Old(string parts)
         {
             bool Now(string part) => parts == null || parts != "all" && Array.IndexOf(parts.Split(','), part) < 0;
             HeldFeet = Now("feet"); EasyTurns = Now("turns"); EvenSteps = Now("steps"); SoftChanges = Now("changes"); SteadyShoulders = Now("shoulders");
+            SoftLandings = Now("landings");
         }
     }
 }

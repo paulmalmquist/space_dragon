@@ -295,6 +295,7 @@ namespace SpaceDragon.FirstContact
             aside = cut ? off : Mathf.Lerp(aside, off, 1 - Mathf.Exp(-10 * seconds));
 
             var last = stack[stack.Count - 1]; bool changed = last != newestWas && last.steps == null; newestWas = last;
+            bool soften = StoryMoves.SoftLandings;
             foreach (var foot in feet)
             {
                 Read(foot, top, newest); foot.stands = foot.ankle; foot.standing = foot.heading;
@@ -312,18 +313,39 @@ namespace SpaceDragon.FirstContact
                 float weight = 0; foot.treads = 0; bool flies = !cut && !foot.down && foot.step < 0;
                 foreach (var track in stack)
                 {
-                    if (!(track.steps != null ? track.steps.Down(foot.side, track.time) && !(flies && track.steps.Late(foot.side, track.time)) : track.clip.drift.sqrMagnitude < .04f && (walking > 0 || foot.low < .025f * Size))) continue;
-                    weight += track.share; if (track.steps != null) foot.treads += track.share;
+                    if (track.steps != null)
+                    {
+                        // A sole already skimming the ground can take weight a
+                        // little before the recorded stride reaches its mark.
+                        bool contact = track.steps.Down(foot.side, track.time) && !(flies && track.steps.Late(foot.side, track.time));
+                        bool arriving = soften && foot.low < .023f * Size && track.steps.Landing(foot.side, track.time) < .025f * cadence;
+                        if (!contact && !arriving) continue;
+                        foot.treads += track.share;
+                    }
+                    else if (!(track.clip.drift.sqrMagnitude < .04f && (walking > 0 || foot.low < .025f * Size))) continue;
+                    weight += track.share;
                 }
-                bool free = upright && reach.weight <= .0001f, stays = foot.down && ends;
+                // As a guided pose lets go, plant the support for the incoming
+                // stance while the last of the reach is still fading out.
+                bool releasing = soften && reach.goal <= 0 && reach.weight <= .5f;
+                bool free = upright && (reach.weight <= .0001f || releasing), stays = foot.down && ends;
                 bool bears = free && (weight > (foot.down ? .4f : .6f) || stays) && foot.low < (foot.down ? .05f : .03f) * Size;
 
                 var ankle = here + ahead * foot.ankle; float natural = yaw + foot.heading;
                 foot.age += seconds;
+                float soon = lead != null ? lead.steps.Landing(foot.side, lead.time) * walking / Mathf.Max(.2f, often) : .3f;
+                if (soften && flies && !ends && lead != null && walking > .5f && !aloft)
+                {
+                    // Slow horizontal travel as the heel comes down. Bound the
+                    // adjustment by leg length even on a long frame.
+                    float brake = .65f * Mathf.SmoothStep(0, 1, 1 - (bears ? 0 : soon) / .037f);
+                    foot.slip += Vector3.ClampMagnitude(Flat(foot.seen - ankle - foot.slip), .08f * Size) * brake;
+                }
                 if (cut) { foot.slip = foot.slipSpeed = Vector3.zero; foot.twist = foot.twistSpeed = foot.lift = 0; foot.step = -1; foot.down = false; }
                 if (foot.step >= 0 && (!upright || reach.weight > .0001f || walking > .6f && !bears && !ends)) { foot.step = -1; foot.age = 0; }
                 // The walk ended with this foot in the air. It finishes its step, to where it is going to stand. So does one that has to go somewhere else now.
-                if (!cut && (ends && free && foot.step < 0 && !foot.down && !bears && walking > .05f || changed && foot.step >= 0)) Begin(foot, .20f, foot.seen, foot.seenYaw, foot.speed);
+                if (!cut && (ends && free && foot.step < 0 && !foot.down && !bears && walking > .05f || changed && foot.step >= 0))
+                    Begin(foot, soften ? .26f : .20f, foot.seen, foot.seenYaw, foot.speed);
 
                 if (foot.step >= 0) StepOver(foot, ankle, natural, ahead, going, turning, seconds);
                 else if (bears)
@@ -335,7 +357,7 @@ namespace SpaceDragon.FirstContact
                 {
                     if (foot.down) { foot.down = false; foot.age = 0; }
                     // On its way through the air a foot finds its way back to the recording, before it lands.
-                    float soon = lead != null ? lead.steps.Landing(foot.side, lead.time) * walking / Mathf.Max(.2f, often) : .3f, ease = Mathf.Clamp(soon * .38f, .035f, .13f);
+                    float ease = Mathf.Clamp(soon * .38f, .035f, .13f);
                     foot.slip = Flat(Vector3.SmoothDamp(foot.slip, Vector3.zero, ref foot.slipSpeed, ease, 99, seconds));
                     foot.twist = Mathf.SmoothDamp(foot.twist, 0, ref foot.twistSpeed, ease, 9999, seconds);
                     // A foot that swings past clears the ground, also where two recordings meet and neither quite does.
@@ -424,7 +446,9 @@ namespace SpaceDragon.FirstContact
         {
             // Short legs are quick, and a long way takes longer.
             float far = Flat(root.position + root.rotation * foot.stands - from).magnitude;
-            foot.down = false; foot.age = 0; foot.step = 0; foot.take = Mathf.Max(take * Mathf.Lerp(.72f, 1, Mathf.InverseLerp(.45f, 1, Size)), .6f * far);
+            foot.down = false; foot.age = 0; foot.step = 0;
+            float duration = take * Mathf.Lerp(.72f, 1, Mathf.InverseLerp(.45f, 1, Size));
+            foot.take = StoryMoves.SoftLandings ? Mathf.Max(Mathf.Max(duration, .19f), .75f * far) : Mathf.Max(duration, .6f * far);
             foot.from = from; foot.fromYaw = yaw; foot.pace = Vector3.ClampMagnitude(pace, 3); foot.gap += foot.lift; foot.lift = 0;
         }
 
@@ -432,7 +456,10 @@ namespace SpaceDragon.FirstContact
         private void StepOver(Foot foot, Vector3 ankle, float natural, Quaternion ahead, Vector3 going, float turning, float seconds)
         {
             foot.step += seconds;
-            float part = Mathf.Clamp01(foot.step / foot.take), over = Mathf.Clamp01((part - .16f) / .74f);
+            // Finish the swing sooner and leave more of it clear of the ground.
+            bool soften = StoryMoves.SoftLandings;
+            float part = Mathf.Clamp01(foot.step / foot.take);
+            float over = Mathf.Clamp01(soften ? (part - .15f) / .68f : (part - .16f) / .74f);
             over *= over * over * (10 + over * (6 * over - 15));
             // It aims a little past the body, so the foot is still in a good place for a while after it lands.
             float soon = Mathf.Max(0, foot.take - foot.step) + .12f;
@@ -442,7 +469,7 @@ namespace SpaceDragon.FirstContact
             foot.slip = Flat(Vector3.Lerp(Flat(foot.from), goal, over) + foot.pace * (foot.take * part * (1 - part) * (1 - part) * (1 - part)) - ankle);
             foot.twist = Mathf.DeltaAngle(natural, foot.fromYaw + Mathf.DeltaAngle(foot.fromYaw, goalYaw) * over);
             // The knee bends before the foot leaves the ground, and a straight leg bends a lot for a little height.
-            float bends = Mathf.SmoothStep(0, 1, part / .45f) * Mathf.SmoothStep(0, 1, (1 - part) / .40f);
+            float bends = Mathf.SmoothStep(0, 1, part / (soften ? .36f : .45f)) * Mathf.SmoothStep(0, 1, (1 - part) / (soften ? .30f : .40f));
             foot.lift = (.035f + .14f * Flat(goal - foot.from).magnitude) * Mathf.Min(1, Size + .15f) * bends * bends;
             foot.slipSpeed = Vector3.zero; foot.twistSpeed = 0;
             if (part >= 1) Land(foot, ankle, natural, ahead);

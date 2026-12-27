@@ -483,6 +483,11 @@ namespace SpaceDragon.FirstContact
             // Blend the bend from the recording so elbows don't pop.
             var was = soft ? Quaternion.FromToRotation(wrist - s, along) * Vector3.ProjectOnPlane(elbow - s, (wrist - s).normalized) : Vector3.ProjectOnPlane(elbow - s, along);
             var bend = soft ? Elbow(reach, was, Vector3.ProjectOnPlane(hint, along), along, w, seconds) : Vector3.Slerp(was.sqrMagnitude > 1e-6f ? was.normalized : hint, Vector3.ProjectOnPlane(hint, along).normalized, w);
+            // When a guided foot returns to the floor, ease the knee back to
+            // the supporting leg's bend before the reach stops driving it.
+            if (soft && !arm && StoryMoves.HeldFeet && StoryMoves.SoftLandings &&
+                reach.goal == 0 && w < .15f && was.sqrMagnitude > 1e-6f)
+                bend = Vector3.Slerp(was.normalized, bend, Mathf.SmoothStep(0, 1, w / .15f));
             bend = Vector3.ProjectOnPlane(bend, along).normalized;
             float cos = Mathf.Clamp((upperLength * upperLength + far * far - lower * lower) / (2 * upperLength * far), -1, 1);
             var knee = s + along * (cos * upperLength) + bend * (Mathf.Sqrt(1 - cos * cos) * upperLength);
