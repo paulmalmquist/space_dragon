@@ -107,6 +107,7 @@ test('a receipt needs a revision and file, and an affected change reopens the ch
 });
 
 test('route capture and player identity checks to the scenes they actually cover', () => {
+  assert.deepEqual(impact([roots[0]+'Editor/SpaceDragonWebStory.cs']), ['FirstContact']);
   assert.deepEqual(impact([roots[0]+'Editor/SpaceDragonCloud.cs']), ['FirstContact']);
   for (const path of ['Runtime/OfflineFilm/OfflineFilm.cs','Editor/NightShiftImport.cs','Runtime/NightShift/NightShiftReview.cs'])
     assert.deepEqual(impact([root+path]), ['FirstContact','TownDrive','Dogfight']);
