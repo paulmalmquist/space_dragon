@@ -68,3 +68,7 @@ gh workflow run first-contact-cloud.yml --ref build/together -f operation=window
 ```
 
 The workflow checks the executable, data, chapter and stamp inside the archive without launching it. The executable stays in Unity Build Automation. On the Lenovo, extract that build and use the [home benchmark](../../../docs/reports/2026-12-26-cloud-targets/README.md#review-the-native-player) with recording off. Keep the raw intervals on the laptop. Only a real hardware run can establish the 16.7 ms p95 target.
+
+## Check the rendered frames
+
+Run `node tools/unity/check-first-contact-frames.mjs <capture-folder>` on the downloaded report and PNGs. The fixed reveal view must contain the cyan strip of the rescue pod. This catches the missing shell on COMET and PULSAR despite successful gameplay. For the furniture pairs the checker projects the measured camera and brief dimensions, verifies each instance changed and flags differences outside the expected areas. The left shelf is in deep shadow. Inspect the pictures before drawing any conclusions about lighting. The [first receipt](../../../docs/reports/2026-12-27-first-contact-webgl/README.md) records the positive and negative cases.
