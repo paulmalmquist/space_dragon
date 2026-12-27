@@ -1,0 +1,41 @@
+{
+  "commit": "4c2b66fe2edc78f1b908e26c679f7662c8b5175e",
+  "codeWord": "BEACON",
+  "madeAt": "2026-12-27T07:12:26.737Z",
+  "unityVersion": "6000.6.7f1",
+  "scene": "slot-review",
+  "engine": "Unity Windows",
+  "graphicsApi": "Direct3D11",
+  "sha256": {
+    "BEACON-Unity-Windows-4c2b66fe2edc-traffic.sedan.v0.png": "7dbbe5dba0f487dbc2984b3a8c8eb10f8b9be9c2fef4ff02a67b50259b3e0d5d",
+    "BEACON-Unity-Windows-4c2b66fe2edc-traffic.sedan.v1.png": "dfe268bb13fe5d6d14a35d44ade823be02bd7ddfc0ccef1aae2de41cf503f8ec",
+    "BEACON-Unity-Windows-4c2b66fe2edc-traffic.suv.v0.png": "2a9a1cf203cfda2e3124ab502e34c6907c62691227e45fd5b1e915ac31481599",
+    "BEACON-Unity-Windows-4c2b66fe2edc-traffic.suv.v1.png": "bb4c167750dca638b7730ccacafef8b06c702a12f59e24f6e6a224a85e3d01a2",
+    "BEACON-Unity-Windows-4c2b66fe2edc-traffic.van.v0.png": "dc252ff3ffcf35d1718be6bfe3a77c2a4e9a8d68a3823998e36c41903a9f4367",
+    "BEACON-Unity-Windows-4c2b66fe2edc-traffic.van.v1.png": "ceaef3c69a59cf7733c8f63b06c896587809a1263d7ac84bba850dd81c7231fa",
+    "BEACON-Unity-Windows-4c2b66fe2edc-dogfight.fighter.v0.png": "a6e92f6f47bbc7e9410a248a0bae369a767aea4433a84db888998973093a7e22",
+    "BEACON-Unity-Windows-4c2b66fe2edc-dogfight.fighter.v1.png": "e4de3e955e35a44bbe2bd101795ae5d5bce1c6a63b7fc859ea4540f64ea60d62"
+  },
+  "comparisons": [
+    {
+      "slot": "traffic.sedan",
+      "original": "BEACON-Unity-Windows-4c2b66fe2edc-traffic.sedan.v0.png",
+      "candidate": "BEACON-Unity-Windows-4c2b66fe2edc-traffic.sedan.v1.png"
+    },
+    {
+      "slot": "traffic.suv",
+      "original": "BEACON-Unity-Windows-4c2b66fe2edc-traffic.suv.v0.png",
+      "candidate": "BEACON-Unity-Windows-4c2b66fe2edc-traffic.suv.v1.png"
+    },
+    {
+      "slot": "traffic.van",
+      "original": "BEACON-Unity-Windows-4c2b66fe2edc-traffic.van.v0.png",
+      "candidate": "BEACON-Unity-Windows-4c2b66fe2edc-traffic.van.v1.png"
+    },
+    {
+      "slot": "dogfight.fighter",
+      "original": "BEACON-Unity-Windows-4c2b66fe2edc-dogfight.fighter.v0.png",
+      "candidate": "BEACON-Unity-Windows-4c2b66fe2edc-dogfight.fighter.v1.png"
+    }
+  ]
+}

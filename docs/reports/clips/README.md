@@ -20,6 +20,19 @@ These are scripted captures. Match the scene, engine and revision before compari
 
 All captures below are ordered by recording time (UTC). A newer screenshot does not replace an older video.
 
+## Town Drive and Dogfight · BEACON · Unity Windows · 4c2b66fe2edc
+
+Same player and camera for both versions. Candidates remain off in normal play.
+
+| Vehicle | Original | Candidate |
+| --- | --- | --- |
+| traffic.sedan | ![BEACON · Unity Windows · 4c2b66fe2edc · original](2026-12-27T07-12-26-737Z-BEACON-Unity-Windows-4c2b66fe2edc-slot-review/BEACON-Unity-Windows-4c2b66fe2edc-traffic.sedan.v0.png) | ![BEACON · Unity Windows · 4c2b66fe2edc · candidate](2026-12-27T07-12-26-737Z-BEACON-Unity-Windows-4c2b66fe2edc-slot-review/BEACON-Unity-Windows-4c2b66fe2edc-traffic.sedan.v1.png) |
+| traffic.suv | ![BEACON · Unity Windows · 4c2b66fe2edc · original](2026-12-27T07-12-26-737Z-BEACON-Unity-Windows-4c2b66fe2edc-slot-review/BEACON-Unity-Windows-4c2b66fe2edc-traffic.suv.v0.png) | ![BEACON · Unity Windows · 4c2b66fe2edc · candidate](2026-12-27T07-12-26-737Z-BEACON-Unity-Windows-4c2b66fe2edc-slot-review/BEACON-Unity-Windows-4c2b66fe2edc-traffic.suv.v1.png) |
+| traffic.van | ![BEACON · Unity Windows · 4c2b66fe2edc · original](2026-12-27T07-12-26-737Z-BEACON-Unity-Windows-4c2b66fe2edc-slot-review/BEACON-Unity-Windows-4c2b66fe2edc-traffic.van.v0.png) | ![BEACON · Unity Windows · 4c2b66fe2edc · candidate](2026-12-27T07-12-26-737Z-BEACON-Unity-Windows-4c2b66fe2edc-slot-review/BEACON-Unity-Windows-4c2b66fe2edc-traffic.van.v1.png) |
+| dogfight.fighter | ![BEACON · Unity Windows · 4c2b66fe2edc · original](2026-12-27T07-12-26-737Z-BEACON-Unity-Windows-4c2b66fe2edc-slot-review/BEACON-Unity-Windows-4c2b66fe2edc-dogfight.fighter.v0.png) | ![BEACON · Unity Windows · 4c2b66fe2edc · candidate](2026-12-27T07-12-26-737Z-BEACON-Unity-Windows-4c2b66fe2edc-slot-review/BEACON-Unity-Windows-4c2b66fe2edc-dogfight.fighter.v1.png) |
+
+Map data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright) · [Game assets and credits](https://github.com/paulmalmquist/space_dragon/tree/4c2b66fe2edc78f1b908e26c679f7662c8b5175e/unity/SpaceDragon/Assets/SpaceDragon)
+
 ## Dogfight · ECHO · Unity Windows · 2026-12-27
 
 **[Watch at 60 fps with recorded game sound](https://github.com/paulmalmquist/space_dragon/raw/lenovo/results/docs/reports/clips/2026-12-27T06-42-03-646Z-ECHO-Unity-Windows-e8cb95c454fa-dogfight-60fps/ECHO-Unity-Windows-e8cb95c454fa-dogfight-60fps.mp4)**
