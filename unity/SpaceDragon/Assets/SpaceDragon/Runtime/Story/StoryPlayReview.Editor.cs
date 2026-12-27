@@ -22,6 +22,7 @@ namespace SpaceDragon.FirstContact
         const string Scene = "Assets/SpaceDragon/Generated/FirstContact.unity";
         internal static string Mode { get; private set; }
         internal static Keyboard Keys { get; private set; }
+        static InputSettings original;
         static string ModeArg => StoryShots.Argument("-storyReview");
         static string Folder => StoryShots.Argument(ModeArg == "film" ? "-storyOut" : "-storyPeek");
 
@@ -29,7 +30,7 @@ namespace SpaceDragon.FirstContact
         {
             try
             {
-                if (Application.isBatchMode || EditorApplication.isPlayingOrWillChangePlaymode ||
+                if (SystemInfo.graphicsDeviceType == UnityEngine.Rendering.GraphicsDeviceType.Null || EditorApplication.isPlayingOrWillChangePlaymode ||
                     Array.IndexOf(Environment.GetCommandLineArgs(), "-quit") >= 0)
                     throw new InvalidOperationException("Use a graphical Editor without -quit for frame readback.");
                 if (StoryShots.Argument("-storyBeat") != "2" || StoryShots.Argument("-storySnap") != null ||
@@ -83,10 +84,17 @@ namespace SpaceDragon.FirstContact
             if (change == PlayModeStateChange.EnteredPlayMode)
             {
                 Mode = ModeArg;
-                EditorApplication.ExecuteMenuItem("Window/General/Game");
+                if (!Application.isBatchMode) EditorApplication.ExecuteMenuItem("Window/General/Game");
                 Application.runInBackground = true;
                 if (Mode == "press")
                 {
+                    // The graphical batch Editor has no focused Game tab. Use a
+                    // temporary settings instance so the project never changes.
+                    original = InputSystem.settings;
+                    var isolated = UnityEngine.Object.Instantiate(original);
+                    isolated.editorInputBehaviorInPlayMode = InputSettings.EditorInputBehaviorInPlayMode.AllDeviceInputAlwaysGoesToGameView;
+                    isolated.backgroundBehavior = InputSettings.BackgroundBehavior.IgnoreFocus;
+                    InputSystem.settings = isolated;
                     InputSystem.RegisterLayout(@"{""name"":""PodReviewKeyboard"",""extend"":""Keyboard"",""runInBackground"":""enabled""}");
                     Keys = (Keyboard)InputSystem.AddDevice("PodReviewKeyboard");
                 }
@@ -97,6 +105,8 @@ namespace SpaceDragon.FirstContact
                 Mode = null;
                 if (Keys != null && Keys.added) InputSystem.RemoveDevice(Keys);
                 Keys = null;
+                if (original) InputSystem.settings = original;
+                original = null;
             }
             if (change == PlayModeStateChange.EnteredEditMode)
             {
@@ -176,6 +186,8 @@ namespace SpaceDragon.FirstContact
                     }
                     if (reviewShot != null && reviewShot != shot)
                     {
+                        if (mode == "press" && reviewShots < 3 && answeredLook != null && answeredLook.age > 2)
+                            throw new InvalidOperationException("Input did not advance the look before auto-finish.");
                         reviewShot = shot;
                         Note("view " + ++reviewShots);
                     }
@@ -200,8 +212,33 @@ namespace SpaceDragon.FirstContact
 
         IEnumerator ReviewPicture(int index)
         {
-            yield return new WaitForEndOfFrame();
+            yield return CaptureBoundary();
             Save("view-" + index);
+        }
+
+        // A graphical batch Editor does not present a Game tab or send
+        // WaitForEndOfFrame. Read the live camera offscreen in that case.
+        Texture2D ReviewFrame()
+        {
+            var active = RenderTexture.active;
+            var target = lens.targetTexture;
+            var frame = RenderTexture.GetTemporary(1280, 720, 24, RenderTextureFormat.ARGB32);
+            try
+            {
+                lens.targetTexture = frame;
+                lens.Render();
+                RenderTexture.active = frame;
+                var texture = new Texture2D(frame.width, frame.height, TextureFormat.RGB24, false);
+                texture.ReadPixels(new Rect(0, 0, frame.width, frame.height), 0, 0);
+                texture.Apply();
+                return texture;
+            }
+            finally
+            {
+                lens.targetTexture = target;
+                RenderTexture.active = active;
+                RenderTexture.ReleaseTemporary(frame);
+            }
         }
     }
 }
