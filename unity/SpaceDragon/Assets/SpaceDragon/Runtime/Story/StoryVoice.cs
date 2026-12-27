@@ -47,9 +47,17 @@ namespace SpaceDragon.FirstContact
         private static readonly int[] Steps = { 7,8,9,10,11,12,13,14,16,17,19,21,23,25,28,31,34,37,41,45,50,55,60,66,73,80,88,97,107,118,130,143,157,173,190,209,230,253,279,307,337,371,408,449,494,544,598,658,724,796,876,963,1060,1166,1282,1411,1552,1707,1878,2066,2272,2499,2749,3024,3327,3660,4026,4428,4871,5358,5894,6484,7132,7845,8630,9493,10442,11487,12635,13899,15289,16818,18500,20350,22385,24623,27086,29794,32767 };
         private static readonly int[] Moves = { -1, -1, -1, -1, 2, 4, 6, 8 };
 
+#if UNITY_EDITOR || UNITY_STANDALONE_WIN
+        private static bool Recording => OfflineFilm.Requested("first-contact");
+#else
+        private static bool Recording => false;
+#endif
+
         public StoryVoice(Transform stage)
         {
-            if (OfflineFilm.Requested("first-contact")) OfflineFilm.MixStory = Mix;
+#if UNITY_EDITOR || UNITY_STANDALONE_WIN
+            if (Recording) OfflineFilm.MixStory = Mix;
+#endif
             home = new GameObject("Story.sound");
             home.transform.SetParent(stage, false);
             pack = StoryFiles.Bytes("sounds.snd");
@@ -90,7 +98,7 @@ namespace SpaceDragon.FirstContact
                     sound[i * take.channels + c] = value / 32768f;
                 }
             }
-            if (OfflineFilm.Requested("first-contact")) { take.decoded = sound; return null; }
+            if (Recording) { take.decoded = sound; return null; }
             take.clip = AudioClip.Create(take.name, take.samples, take.channels, take.rate, false);
             if (take.clip != null) take.clip.SetData(sound, 0);
             return take.clip;
@@ -106,7 +114,7 @@ namespace SpaceDragon.FirstContact
             if (take == null) { Debug.LogWarning("No sound called " + name); return; }
             Log?.WriteLine(FormattableString.Invariant($"{clock:F3} play {name} {volume:F3} {pitch:F3} {pan:F2}"));
             if (Mute) return;
-            if (OfflineFilm.Requested("first-contact"))
+            if (Recording)
             {
                 Clip(take);
                 tracks.Add(new Track { take = take, gain = volume, pitch = pitch, pan = pan });
@@ -133,7 +141,7 @@ namespace SpaceDragon.FirstContact
             {
                 if (volume <= 0) return;
                 layer = new Layer { name = name };
-                if (OfflineFilm.Requested("first-contact"))
+                if (Recording)
                 {
                     Clip(this[name]);
                     layer.track = new Track { take = this[name], loop = loop };

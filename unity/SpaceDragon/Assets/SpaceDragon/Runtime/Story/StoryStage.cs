@@ -16,8 +16,12 @@ namespace SpaceDragon.FirstContact
     /// </summary>
     internal abstract partial class StoryStage : MonoBehaviour
     {
+#if UNITY_WEBGL && !UNITY_EDITOR
+        private static readonly StorySession Session = new StorySession(Array.Empty<string>());
+#else
         private static readonly StorySession Session = new StorySession(Environment.GetCommandLineArgs());
         private static readonly string[] Turned = { "-phase0Journey", "-frontDoorRehearsal", "-firstContactBenchmark", "-storyOff" };
+#endif
 
         /// <summary>The story runs wherever its files are, unless an older test asked for the older flow.</summary>
         public static bool Wanted
@@ -25,8 +29,10 @@ namespace SpaceDragon.FirstContact
             get
             {
                 if (!StoryFiles.Present) return false;
+#if UNITY_EDITOR || UNITY_STANDALONE_WIN
                 var all = Environment.GetCommandLineArgs();
                 foreach (string flag in Turned) if (Array.IndexOf(all, flag) >= 0) return false;
+#endif
                 return true;
             }
         }
@@ -34,7 +40,11 @@ namespace SpaceDragon.FirstContact
         /// <summary>Opens the book where the family stopped.</summary>
         public static void Begin(Camera lens, Transform hero)
         {
+#if UNITY_EDITOR || UNITY_STANDALONE_WIN
             bool offline = OfflineFilm.Requested("first-contact");
+#else
+            const bool offline = false;
+#endif
             int chapter = offline ? 1 : Session.Chapter(PlayerPrefs.GetInt(SavedChapter, 1));
             Open(new StoryCompany { lens = lens, hero = hero }, chapter, true, offline);
         }
@@ -151,7 +161,9 @@ namespace SpaceDragon.FirstContact
                 if (!offline)
                 {
                     string peek = StoryShots.Argument("-storyPeek"); if (peek != null) StartCoroutine(Peeking(peek));
+#if UNITY_EDITOR || UNITY_STANDALONE_WIN
                     OpenNotes();
+#endif
                 }
             }
             flat = company.flat; captions = company.captions;
@@ -234,7 +246,9 @@ namespace SpaceDragon.FirstContact
         {
             spin += Time.unscaledDeltaTime;
             if (!ready || handedOn || takeFinished) return;
+#if UNITY_EDITOR || UNITY_STANDALONE_WIN
             if (offline) { RecordFrame(); return; }
+#endif
             if (Watched) { Film(); return; }
             Listen();
             Watchful();
@@ -258,6 +272,7 @@ namespace SpaceDragon.FirstContact
 
         protected void Recorded(string name, bool reached)
         {
+#if UNITY_EDITOR || UNITY_STANDALONE_WIN
             if (!offline) return;
             if (reached) OfflineFilm.Mark(name);
             else
@@ -265,8 +280,10 @@ namespace SpaceDragon.FirstContact
                 ready = false;
                 OfflineFilm.Fail("First Contact missed " + name);
             }
+#endif
         }
 
+#if UNITY_EDITOR || UNITY_STANDALONE_WIN
         private void RecordFrame()
         {
             if (!rolling) { OfflineFilm.Begin(); rolling = true; }
@@ -306,6 +323,7 @@ namespace SpaceDragon.FirstContact
             else OfflineFilm.Complete();
         }
 
+#endif
         private void Listen()
         {
             var keys = Keyboard.current; var stick = Gamepad.current; var mouse = Mouse.current;

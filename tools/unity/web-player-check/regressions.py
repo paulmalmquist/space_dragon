@@ -47,6 +47,10 @@ def main():
         story = copy / runtime / "Story/SpaceDragon.Story.asmdef"
         original = story.read_text()
         asm = json.loads(original)
+        asm["defineConstraints"] = ["UNITY_EDITOR || UNITY_STANDALONE_WIN"]
+        story.write_text(json.dumps(asm))
+        check("WebGL requires the title, First Contact and The Hum")
+        asm = json.loads(original)
         asm["references"] = ["Unity.InputSystem"]
         story.write_text(json.dumps(asm))
         check("StoryLook.cs", "CS0234", "CS0246")
