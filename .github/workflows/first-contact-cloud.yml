@@ -5,21 +5,25 @@ on:
     inputs:
       operation:
         type: choice
-        options: [inspect, logs, build]
+        options: [inspect, logs, build, fetch]
         default: inspect
+      build_number:
+        description: Build number for fetch or for diagnostics on a specific run
+        type: string
+      revision:
+        description: Full commit of the existing WebGL player (fetch only)
+        type: string
+  # Manual request on integration before this workflow is on the default branch.
+  # Ordinary pushes and retries must never start a Unity build.
   push:
-    branches: [fix/first-contact-webgl-player, build/together]
+    branches: [build/together, fix/first-contact-webgl-player]
 
 permissions:
   contents: read
 
-concurrency:
-  group: first-contact-cloud
-  cancel-in-progress: false
-
 jobs:
-  inspect:
-    if: inputs.operation == 'inspect' || contains(github.event.head_commit.message, '[unity-inspect]')
+  read:
+    if: inputs.operation == 'inspect' || inputs.operation == 'logs' || startsWith(github.event.head_commit.message, '[unity-inspect]')
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:
@@ -27,10 +31,99 @@ jobs:
         with:
           persist-credentials: false
           sparse-checkout: tools/unity/cloud
-      - name: Verify existing manual WebGL target and free build minutes
+      - name: Read the target and budget or historical diagnostics
+        env:
+          OPERATION: ${{ inputs.operation || 'inspect' }}
+          BUILD_NUMBER: ${{ inputs.build_number }}
+          UNITY_KEY_ID: ${{ secrets.UNITY_KEY_ID }}
+          UNITY_SECRET_KEY: ${{ secrets.UNITY_SECRET_KEY }}
+          UNITY_ORG_ID: ${{ secrets.UNITY_ORG_ID }}
+          UNITY_PROJECT_ID: ${{ secrets.UNITY_PROJECT_ID }}
+        run: |
+          if [[ "$OPERATION" == logs && -n "$BUILD_NUMBER" ]]; then
+            python3 -B tools/unity/cloud/uba.py logs --number "$BUILD_NUMBER"
+          else
+            python3 -B tools/unity/cloud/uba.py "$OPERATION"
+          fi
+
+  player:
+    if: >-
+      github.ref == 'refs/heads/build/together' &&
+      (inputs.operation == 'fetch' || inputs.operation == 'build' ||
+       startsWith(github.event.head_commit.message, '[unity-webgl]'))
+    concurrency:
+      group: first-contact-cloud
+      cancel-in-progress: false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            tools/unity
+            tools/clip
+            unity/SpaceDragon/Assets
+            unity/SpaceDragon/Packages
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
+        with:
+          node-version: '24'
+          cache: npm
+      - name: Check prepared First Contact files and player assembly boundaries
+        run: |
+          npm ci --ignore-scripts
+          git lfs pull --include='unity/SpaceDragon/Assets/SpaceDragon/Imported/**'
+          node tools/unity/prepare-assets.mjs --verify
+          dotnet run --project tools/unity/web-player-check
+          python3 -B -m unittest discover -s tools/unity/cloud
+      - name: Get the exact Unity WebGL player within the project budget
         env:
           UNITY_KEY_ID: ${{ secrets.UNITY_KEY_ID }}
           UNITY_SECRET_KEY: ${{ secrets.UNITY_SECRET_KEY }}
           UNITY_ORG_ID: ${{ secrets.UNITY_ORG_ID }}
           UNITY_PROJECT_ID: ${{ secrets.UNITY_PROJECT_ID }}
-        run: python3 -B tools/unity/cloud/uba.py inspect
+          OPERATION: ${{ inputs.operation || 'build' }}
+          BUILD_NUMBER: ${{ inputs.build_number }}
+          REVISION: ${{ inputs.revision }}
+        run: |
+          if [[ "$OPERATION" == fetch ]]; then
+            python3 -u tools/unity/cloud/uba.py fetch --number "$BUILD_NUMBER" --revision "$REVISION" --output player.zip
+          else
+            if [[ "$GITHUB_RUN_ATTEMPT" != 1 ]]; then
+              echo 'Check Unity history and use fetch. Never resubmit a build on a workflow retry.'
+              exit 1
+            fi
+            REVISION="$GITHUB_SHA"
+            python3 -u tools/unity/cloud/uba.py build --revision "$REVISION" --output player.zip | tee usage.txt
+            test -s player.zip
+          fi
+          python3 tools/unity/cloud/unpack.py player.zip "$REVISION"
+          echo "SPACE_DRAGON_WEB_COMMIT=$REVISION" >> "$GITHUB_ENV"
+        shell: bash
+      - name: Play the web build through the desk and reload in software Chromium
+        env:
+          SPACE_DRAGON_WEB_SOFTWARE: '1'
+          SPACE_DRAGON_WEB_CLIP: '1'
+        run: |
+          npx --no-install playwright install --with-deps chromium
+          node tools/unity/serve.mjs &
+          server=$!
+          trap 'kill "$server" || true' EXIT
+          curl -fsS --retry 30 --retry-connrefused --retry-delay 1 http://127.0.0.1:5194/space-dragon-unity/ -o /dev/null
+          node tools/unity/verify-browser.mjs artifacts/unity/first-contact-web
+      - name: Summarize the Unity run
+        if: always()
+        run: |
+          echo '## First Contact · Unity WebGL' >> "$GITHUB_STEP_SUMMARY"
+          if test -e usage.txt; then grep -E '^(Project this month|First Contact WebGL #|Build [0-9]+ ·)' usage.txt >> "$GITHUB_STEP_SUMMARY" || true; fi
+          if test -e artifacts/unity/first-contact-web/report.json; then
+            jq -r '"Browser check · " + .result + " · " + (.build.codeWord // "no stamp") + " · " + (.build.commit // "unverified")' artifacts/unity/first-contact-web/report.json >> "$GITHUB_STEP_SUMMARY"
+          fi
+      - name: Keep only the canvas captures and local test report
+        if: always() && hashFiles('artifacts/unity/first-contact-web/report.json') != ''
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: unity-webgl-${{ github.run_id }}
+          path: artifacts/unity/first-contact-web/
+          retention-days: 7
+          if-no-files-found: error

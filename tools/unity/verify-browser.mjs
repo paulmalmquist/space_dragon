@@ -1,23 +1,28 @@
 import { chromium, expect } from '@playwright/test';
 import { mkdir, writeFile } from 'node:fs/promises';
 import path from 'node:path';
+import { sha256, webStamp } from '../clip/web-capture.mjs';
 
 const url = process.env.SPACE_DRAGON_UNITY_URL || 'http://127.0.0.1:5194/space-dragon-unity/';
 if (!['localhost','127.0.0.1'].includes(new URL(url).hostname)) throw new Error('Use the local candidate server.');
 const output = path.resolve(process.argv[2] || 'artifacts/unity/browser');
 await mkdir(output, { recursive:true });
-const fallback = process.env.SPACE_DRAGON_FORCE_WEBGL === '1';
+const software = process.env.SPACE_DRAGON_WEB_SOFTWARE === '1';
+const fallback = software || process.env.SPACE_DRAGON_FORCE_WEBGL === '1';
+const bundled = software || process.env.SPACE_DRAGON_WEB_CHROMIUM === '1';
 const recordClip = process.env.SPACE_DRAGON_WEB_CLIP === '1';
-// Chromium's GPU-service feature switch leaves WebGL hardware rendering available.
-// https://chromium.googlesource.com/chromium/src/+/refs/heads/main/gpu/config/gpu_finch_features.cc
-const browser = await chromium.launch({ channel:'chrome', headless:true, args:fallback ? ['--disable-features=WebGPUService'] : [] });
-const report = { browser:browser.version(), forceWebGL:fallback, samples:[], screenshots:[], errors:[], externalRequests:[],
+const args = fallback ? ['--disable-features=WebGPUService,WebGPU'] : [];
+if (software) args.push('--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader');
+const browser = await chromium.launch({ channel:bundled ? undefined : 'chrome', headless:true, args });
+const report = { browser:browser.version(), forceWebGL:fallback, software, samples:[], screenshots:[], errors:[], externalRequests:[],
+  madeAt:new Date().toISOString(), sha256:{},
   scope:'Browser media and functional checks only. Judge lighting, materials and frame time in the Windows player.' };
 try {
   const page = await browser.newPage({ viewport:{width:1366,height:900},deviceScaleFactor:1 });
   const canvas=page.locator('#unity-canvas');
   const screenshot=async file=>{
-    await canvas.screenshot({path:path.join(output,file)});
+    const bytes=await canvas.screenshot({path:path.join(output,file)});
+    report.sha256[file]=sha256(bytes);
     report.screenshots.push(file);
   };
   const cdp=await page.context().newCDPSession(page);
@@ -45,12 +50,26 @@ try {
       await expect.poll(async()=>{
         await send('RequestSnapshot');
         return snapshot();
-      },{timeout:8000,intervals:[100]}).toMatchObject(expected);
+      },{timeout:software ? 30000 : 8000,intervals:[100]}).toMatchObject(expected);
     } finally { await page.keyboard.up(key); }
   };
   await page.goto(url);
   await page.waitForFunction(()=>window.__SPACE_DRAGON_UNITY__?.latestSnapshot?.ready && window.__SPACE_DRAGON_UNITY__.latestSnapshot.controlsReady, null, { timeout:180000 });
   report.initial=await snapshot();
+  if (software) {
+    report.webglRenderer=await canvas.evaluate(element=>{
+      const gl=element.getContext('webgl2');
+      const debug=gl?.getExtension('WEBGL_debug_renderer_info');
+      return debug ? gl.getParameter(debug.UNMASKED_RENDERER_WEBGL) : '';
+    });
+    expect(report.webglRenderer || report.initial.performance.renderer).toMatch(/swiftshader/i);
+  }
+  // Bind the capture to the actual served player, even if the checkout has moved.
+  if(recordClip && fallback){
+    const response=await page.request.get(new URL('build-code-word.json',page.url()).href,{maxRedirects:0});
+    expect(response.status(),'Missing player build-code-word.json').toBe(200);
+    report.build=webStamp(await response.json(),process.env.SPACE_DRAGON_WEB_COMMIT);
+  }
   report.webgpuAdapterAvailable=await page.evaluate(async()=>Boolean(navigator.gpu && await navigator.gpu.requestAdapter()));
   await Promise.all(pendingTransfers);
   report.network={scope:'Initial browser load through controls readiness, including the HTML document. Fresh context with HTTP cache disabled; actual HTTP encoding recorded per response. OS and driver caches are not cleared.',
@@ -62,6 +81,7 @@ try {
     await page.waitForTimeout(1200);
     await send('ResetMeasurement');
     await page.waitForTimeout(10000);
+    if(software) await expect.poll(async()=>(await snapshot()).performance.frames.sampleCount,{timeout:120000}).toBeGreaterThan(30);
     const measured=await snapshot();
     expect(measured.paused).toBe(false);
     expect(measured.ready).toBe(true);
@@ -123,6 +143,7 @@ try {
     if(!video.length)throw new Error('Empty First Contact canvas recording.');
     await writeFile(path.join(output,file),video);
     report.clip={file,bytes:video.length,audio:false};
+    report.sha256[file]=sha256(video);
   }
   await page.keyboard.press('Escape');
   await expect.poll(async()=>(await snapshot()).paused).toBe(true);

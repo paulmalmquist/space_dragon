@@ -5,6 +5,7 @@ API reference: https://docs.unity.com/en-us/oas-build-automation-client/2.0.0
 import argparse
 import base64
 from datetime import datetime, timezone
+import http.client
 import json
 import math
 import os
@@ -32,6 +33,18 @@ LIMIT = 150
 
 class Stop(Exception):
     """Only fixed, public-safe diagnostics may be printed by the CLI."""
+
+
+class Busy(Stop):
+    """Wait for a build started by someone else. Never cancel it."""
+
+
+class Retry(Stop):
+    """Transient read failure. Never replay a submission."""
+
+
+class Cancel(Stop):
+    """Only our deadline, signal or explicit revision mismatch cancels our build."""
 
 
 class NoRedirect(urllib.request.HTTPRedirectHandler):
@@ -63,13 +76,18 @@ class Unity:
         try:
             return self.http.open(req, timeout=30)
         except urllib.error.HTTPError as e:
+            if method == "GET" and e.code in (408, 429, 500, 502, 503, 504):
+                raise Retry(f"Temporary Unity API error {e.code}.") from None
             raise Stop(f"Unity API returned HTTP {e.code}.") from None
         except OSError:
-            raise Stop("Could not reach Unity API.") from None
+            raise Retry("Could not reach Unity API.") from None
 
     def get(self, path):
-        with self.request(path) as response:
-            return json.load(response)
+        try:
+            with self.request(path) as response:
+                return json.load(response)
+        except (OSError, http.client.IncompleteRead):
+            raise Retry("Interrupted Unity API response.") from None
 
 
 # Log lines can contain checkout URLs, service tokens, terminal escapes and Actions
@@ -77,10 +95,23 @@ class Unity:
 ERROR = re.compile(r"\berror (CS\d{4,5})\b", re.I)
 LOCATION = re.compile(r"([\w.-]+\.cs)\((\d+),(\d+)\)\s*:\s*$")
 SYMBOL = re.compile(r"'([A-Za-z_][\w.]{0,95})'")
+FAILURES = {
+    "pre-export hook": r"pre.?export|SpaceDragonCloud",
+    "missing file or directory": r"FileNotFound|DirectoryNotFound|no such file|could not find file",
+    "asset import": r"import failed|failed to import|glTFast",
+    "scene list": r"scene override|scene .*could not be loaded|no scenes",
+    "WebGL linker": r"undefined symbol|wasm-ld|linker command failed",
+    "IL2CPP": r"il2cpp",
+    "shader": r"shader error|shader compilation",
+    "source checkout": r"git lfs|smudge|checkout failed|authentication failed",
+    "resource exhaustion": r"out of memory|OutOfMemory|disk full|no space left|timed out",
+    "Unity license": r"licens(e|ing)",
+    "package resolution": r"resolving packages|package manager",
+}
 
 
 def diagnostics(client, number):
-    errors = set()
+    errors, classes = set(), set()
     count = 0
     with client.request(f"{client.builds}/{number}/log?redirect=none&withHtml=false") as response:
         if response.status != 200:
@@ -89,6 +120,9 @@ def diagnostics(client, number):
             line = raw.decode("utf-8", "replace")
             match = ERROR.search(line)
             if not match:
+                if re.search(r"error|exception|fail|abort|fatal", line, re.I):
+                    classes.update(label for label, pattern in FAILURES.items()
+                                   if re.search(pattern, line, re.I))
                 continue
             count += 1
             loc = LOCATION.search(line[:match.start()].replace("\\", "/"))
@@ -100,8 +134,10 @@ def diagnostics(client, number):
     print(f"Build {number} · {count} C# error lines · {len(errors)} distinct diagnostics")
     for entry in sorted(errors):
         print("  " + entry)
-    if not errors:
-        raise Stop("No usable C# diagnostic found in this log.")
+    if classes:
+        print("Other log indicators · " + ", ".join(sorted(classes)))
+    if not errors and not classes:
+        raise Stop("No recognized error category found in this log.")
 
 
 def logs(client):
@@ -150,9 +186,11 @@ def remaining(client, *, report=False):
             if identity in seen:
                 raise Stop("Duplicate build record. Could not verify complete history.")
             seen.add(identity)
-            if status not in DONE:
+            if status in ACTIVE:
                 active = True
                 continue
+            if status not in DONE:
+                raise Stop("Unknown previous build state.")
             finished = datetime.fromisoformat(item["finished"].replace("Z", "+00:00"))
             if finished >= month:
                 used += minutes(item)
@@ -165,7 +203,7 @@ def remaining(client, *, report=False):
         page += 1
     print(f"Project this month · {used}/{LIMIT} minutes used · {max(0, LIMIT-used)} left")
     if active:
-        raise Stop("Another build is active or its state is unknown.")
+        raise Busy("Another build is active.")
     return LIMIT - used
 
 
@@ -195,7 +233,7 @@ def target_ready(client):
     print("Existing manual First Contact WebGL Windows Micro target confirmed.")
 
 
-def free_tier(client):
+def project_plan(client):
     # The configured service account has project scope only. The project's
     # documented baseline was 0 of 200 Windows minutes before these targets ran.
     targets = client.get(client.project + "/buildtargets")
@@ -203,19 +241,28 @@ def free_tier(client):
     print(f"{len(targets)} Unity targets · WebGL {TARGET in ids} · Windows x64 {WINDOWS in ids}")
     if TARGET not in ids or ids - {TARGET, WINDOWS}:
         raise Stop("Unexpected project build targets.")
+    # A project plan label names the product, not the number of free minutes.
+    # Use the full _all history and the stricter local cap in preflight().
     plan = client.get(client.project + "/billingplan")["effective"]
-    if plan.get("label") in ("Personal", "Unity Personal", "Production Build", "Build Automation", "Free"):
-        print("Project plan · " + plan["label"])
-    if plan.get("buildingDisabled") or "free" not in plan.get("label", "").lower():
-        raise Stop("Free project plan unavailable or unverified.")
-    print("Unity confirms free project plan.")
+    if not plan or plan.get("buildingDisabled") or plan.get("apiAccess") is False:
+        raise Stop("Project plan unavailable or building disabled.")
+    print("Project enabled · applying 150-minute cap against the recorded 200-minute allowance.")
 
 
 def preflight(client):
     target_ready(client)
-    free_tier(client)
+    project_plan(client)
     # Allow three minutes for polling, cancellation and service-side cleanup.
-    available = remaining(client) - 3
+    wait_until = time.monotonic() + 15 * 60
+    while True:
+        try:
+            available = remaining(client) - 3
+            break
+        except Busy:
+            if time.monotonic() >= wait_until:
+                raise
+            print("Waiting for the current Unity build to finish.", flush=True)
+            time.sleep(30)
     if available <= 0:
         raise Stop("Monthly project stop reached or insufficient cancellation reserve.")
     return min(35, available) * 60
@@ -254,12 +301,26 @@ def validate(revision, output):
         raise Stop("Expected a full Git revision and a fresh archive path in an existing directory.")
 
 
-def status_for(client, number, revision):
+def status_for(client, number, revision, *, existing=False):
     item = client.get(f"{client.builds}/{number}?internalUrls=false")
     if (item["build"] != number or item["buildtargetid"] != TARGET
-            or item["scmBranch"] != BRANCH or item["requestedRevision"] != revision
             or item["buildStatus"] not in ACTIVE | DONE):
         raise Stop("Unexpected build, branch, revision or status.")
+    if existing:
+        # Dashboard starts at a branch head can omit requestedRevision.
+        # Download still requires an exact lastBuiltRevision match.
+        if item["scmBranch"] not in (BRANCH, "build/unity-cloud"):
+            raise Stop("Unexpected First Contact source branch.")
+    else:
+        queued = item["buildStatus"] in ("created", "queued", "assignedToBuilder", "sentToBuilder")
+        for key, expected in (("scmBranch", BRANCH), ("requestedRevision", revision)):
+            actual = item.get(key)
+            if not actual and queued:
+                continue
+            if not actual:
+                raise Stop("Build revision or branch not reported.")
+            if actual != expected:
+                raise Cancel("Unexpected build branch or requested revision.")
     return item
 
 
@@ -267,7 +328,7 @@ def fetch(client, revision, output, number):
     validate(revision, output)
     if number < 1:
         raise Stop("Expected a positive build number.")
-    download(client, status_for(client, number, revision), revision, output)
+    download(client, status_for(client, number, revision, existing=True), revision, output)
 
 
 def build(client, revision, output):
@@ -283,26 +344,30 @@ def build(client, revision, output):
     if type(number) is not int or number < 1 or created.get("error"):
         raise Stop("No confirmed build number. Check the queue before retrying.")
     path = f"{client.builds}/{number}"
-    completed, previous = False, None
+    previous = None
     try:
         while time.monotonic() < deadline:
-            item = status_for(client, number, revision)
+            try:
+                item = status_for(client, number, revision)
+            except Retry as error:
+                print(error, "Retrying status read.", flush=True)
+                time.sleep(30)
+                continue
             status = item["buildStatus"]
             if status != previous:
                 print(f"First Contact WebGL #{number} · {revision[:12]} · {status}", flush=True)
                 previous = status
             if status in DONE:
-                completed = True
                 break
             time.sleep(15)
         else:
-            raise Stop("Wall-time limit reached.")
-    finally:
-        if not completed:
-            print(f"Requesting cancellation of WebGL #{number}.", flush=True)
-            with client.request(path, "DELETE") as response:
-                if response.status != 204:
-                    raise Stop("Cancellation not acknowledged.")
+            raise Cancel("Wall-time limit reached.")
+    except Cancel:
+        print(f"Requesting cancellation of WebGL #{number}.", flush=True)
+        with client.request(path, "DELETE") as response:
+            if response.status != 204:
+                raise Stop("Cancellation not acknowledged.")
+        raise
     print(f"Build {number} · {minutes(item)} minutes rounded up")
     remaining(client)
     if status == "failure":
@@ -311,13 +376,13 @@ def build(client, revision, output):
 
 
 def interrupted(*_):
-    raise Stop("Interrupted.")
+    raise Cancel("Interrupted.")
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="command", required=True)
-    commands.add_parser("logs")
+    commands.add_parser("logs").add_argument("--number", type=int)
     commands.add_parser("inspect")
     for command in ("build", "fetch"):
         run = commands.add_parser(command)
@@ -328,12 +393,17 @@ def main():
     args = parser.parse_args()
     client = Unity(os.environ)
     if args.command == "logs":
-        logs(client)
+        if args.number is None:
+            logs(client)
+        elif args.number > 0:
+            diagnostics(client, args.number)
+        else:
+            raise Stop("Expected a positive build number.")
     elif args.command == "fetch":
         fetch(client, args.revision, args.output, args.number)
     elif args.command == "inspect":
         failed = False
-        for check in (target_ready, free_tier, remaining):
+        for check in (target_ready, project_plan, remaining):
             try:
                 if check is remaining:
                     remaining(client, report=True)
