@@ -1,0 +1,56 @@
+{
+  "madeAt": "2026-12-27T00:58:28.780Z",
+  "codeWord": "AURORA",
+  "commit": "ef583274d8452b03cb42ace0ad0423f4df3f096f",
+  "preview": "AURORA-Unity-WebGL-ef583274d845-pod-to-map-12fps.mp4",
+  "engine": "Unity WebGL",
+  "unityVersion": "6000.6.7f1",
+  "graphicsApi": "OpenGLES3",
+  "video": "AURORA-Unity-WebGL-ef583274d845-pod-to-map.webm",
+  "screenshots": [
+    "AURORA-Unity-WebGL-ef583274d845-home.png",
+    "AURORA-Unity-WebGL-ef583274d845-arrival.png",
+    "AURORA-Unity-WebGL-ef583274d845-reveal.png",
+    "AURORA-Unity-WebGL-ef583274d845-pod-open-play.png",
+    "AURORA-Unity-WebGL-ef583274d845-home-map-linked.png"
+  ],
+  "comparisons": [
+    {
+      "slot": "sofa",
+      "original": "AURORA-Unity-WebGL-ef583274d845-home.sofa.v0.png",
+      "candidate": "AURORA-Unity-WebGL-ef583274d845-home.sofa.v1.png"
+    },
+    {
+      "slot": "tv",
+      "original": "AURORA-Unity-WebGL-ef583274d845-home.tv.v0.png",
+      "candidate": "AURORA-Unity-WebGL-ef583274d845-home.tv.v1.png"
+    },
+    {
+      "slot": "desk",
+      "original": "AURORA-Unity-WebGL-ef583274d845-home.desk.v0.png",
+      "candidate": "AURORA-Unity-WebGL-ef583274d845-home.desk.v1.png"
+    },
+    {
+      "slot": "shelves",
+      "original": "AURORA-Unity-WebGL-ef583274d845-home.shelves.v0.png",
+      "candidate": "AURORA-Unity-WebGL-ef583274d845-home.shelves.v1.png"
+    }
+  ],
+  "sha256": {
+    "AURORA-Unity-WebGL-ef583274d845-home.png": "67b4107b863fcc4cd8f5c02ae4869eab231e09132d8002458e934a2945e027b4",
+    "AURORA-Unity-WebGL-ef583274d845-arrival.png": "52999e8e49e8eeeba3983ad168990434aeb38030235c1d2b9d3728315435d15c",
+    "AURORA-Unity-WebGL-ef583274d845-reveal.png": "07d4d1d84d41a574b4ae8c5d80e5b6f0370f8f8da6c939db43475e70b234caa3",
+    "AURORA-Unity-WebGL-ef583274d845-pod-open-play.png": "58883d654f37f51c3036b35e5aab60c95e7442d2658cbbeb3e69c6d2f7c79535",
+    "AURORA-Unity-WebGL-ef583274d845-home-map-linked.png": "94a9703478291c55f80c89f08c8b70f81bbd304fd450d989943477e276153c13",
+    "AURORA-Unity-WebGL-ef583274d845-home.sofa.v0.png": "750e27d3392ae66e5b45d3a327e169fc3ad84f088cf315afcee83adc4f3041ac",
+    "AURORA-Unity-WebGL-ef583274d845-home.sofa.v1.png": "22bbc07be599874ec66774bef299d5aa7cdf0d0a953a9c85bd8e8f4aeb0340f2",
+    "AURORA-Unity-WebGL-ef583274d845-home.tv.v0.png": "d3faec00558bb2949f1bf1c652576711ab9cb78c8ba296ad0e300dc623673da9",
+    "AURORA-Unity-WebGL-ef583274d845-home.tv.v1.png": "9e6073b82c45a369329158ef56938f4e7d341f628a193351ac69a5d7370d4072",
+    "AURORA-Unity-WebGL-ef583274d845-home.desk.v0.png": "0d31145e93c16c27d1171b4af4ecb6624e5d22e55a1fe444760962dcce1296e2",
+    "AURORA-Unity-WebGL-ef583274d845-home.desk.v1.png": "56be11d3aa68d4bc9665762514b6a2bbcd4420a6439824b1abe67d5f80654e0c",
+    "AURORA-Unity-WebGL-ef583274d845-home.shelves.v0.png": "0226c2309d904e563888f2ae6f0d67373d979df3e96583a6606faa5558956d7d",
+    "AURORA-Unity-WebGL-ef583274d845-home.shelves.v1.png": "fd1f17fde9d81c4969737bdf9bdcfb2fce699c543988c44358b4242ac0a1b7d4",
+    "AURORA-Unity-WebGL-ef583274d845-pod-to-map.webm": "8b1dd35af806805c3b497f04e85085060dde7dd00a0084d4f6a120eb67244feb",
+    "AURORA-Unity-WebGL-ef583274d845-pod-to-map-12fps.mp4": "b52efa243e72f5f50c0e5082bc2881a02fc04bd1c7884d0bf92c41d2971056f0"
+  }
+}

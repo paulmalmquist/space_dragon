@@ -2,6 +2,25 @@
 
 Newest first. Dogfight comparisons show the earlier build on the left and the new build on the right. A phone may download the full video before playing.
 
+## First Contact · AURORA · Unity WebGL · 2026-12-27
+
+**[Watch the short clip](https://github.com/paulmalmquist/space_dragon/raw/lenovo/results/docs/reports/clips/2026-12-27T00-58-28-780Z-AURORA-Unity-WebGL-ef583274d845-first-contact/AURORA-Unity-WebGL-ef583274d845-pod-to-map-12fps.mp4)** · Same frames at 12 fps. The original below shows the speed of software rendering.
+
+[Pod to map · silent video](https://github.com/paulmalmquist/space_dragon/raw/lenovo/results/docs/reports/clips/2026-12-27T00-58-28-780Z-AURORA-Unity-WebGL-ef583274d845-first-contact/AURORA-Unity-WebGL-ef583274d845-pod-to-map.webm) · Unity 6000.6.7f1 · [ef583274d845](https://github.com/paulmalmquist/space_dragon/commit/ef583274d8452b03cb42ace0ad0423f4df3f096f)
+
+![AURORA · Unity WebGL · Map linked](2026-12-27T00-58-28-780Z-AURORA-Unity-WebGL-ef583274d845-first-contact/AURORA-Unity-WebGL-ef583274d845-home-map-linked.png)
+
+[Home](2026-12-27T00-58-28-780Z-AURORA-Unity-WebGL-ef583274d845-first-contact/AURORA-Unity-WebGL-ef583274d845-home.png) · [Arrival camera](2026-12-27T00-58-28-780Z-AURORA-Unity-WebGL-ef583274d845-first-contact/AURORA-Unity-WebGL-ef583274d845-arrival.png) · [Close camera](2026-12-27T00-58-28-780Z-AURORA-Unity-WebGL-ef583274d845-first-contact/AURORA-Unity-WebGL-ef583274d845-reveal.png) · [Pod scan](2026-12-27T00-58-28-780Z-AURORA-Unity-WebGL-ef583274d845-first-contact/AURORA-Unity-WebGL-ef583274d845-pod-open-play.png) · [Map linked](2026-12-27T00-58-28-780Z-AURORA-Unity-WebGL-ef583274d845-first-contact/AURORA-Unity-WebGL-ef583274d845-home-map-linked.png)
+
+### Furniture in the same build
+
+| Original | Candidate |
+| --- | --- |
+| ![AURORA · Unity WebGL · sofa · original](2026-12-27T00-58-28-780Z-AURORA-Unity-WebGL-ef583274d845-first-contact/AURORA-Unity-WebGL-ef583274d845-home.sofa.v0.png) | ![AURORA · Unity WebGL · sofa · candidate](2026-12-27T00-58-28-780Z-AURORA-Unity-WebGL-ef583274d845-first-contact/AURORA-Unity-WebGL-ef583274d845-home.sofa.v1.png) |
+| ![AURORA · Unity WebGL · tv · original](2026-12-27T00-58-28-780Z-AURORA-Unity-WebGL-ef583274d845-first-contact/AURORA-Unity-WebGL-ef583274d845-home.tv.v0.png) | ![AURORA · Unity WebGL · tv · candidate](2026-12-27T00-58-28-780Z-AURORA-Unity-WebGL-ef583274d845-first-contact/AURORA-Unity-WebGL-ef583274d845-home.tv.v1.png) |
+| ![AURORA · Unity WebGL · desk · original](2026-12-27T00-58-28-780Z-AURORA-Unity-WebGL-ef583274d845-first-contact/AURORA-Unity-WebGL-ef583274d845-home.desk.v0.png) | ![AURORA · Unity WebGL · desk · candidate](2026-12-27T00-58-28-780Z-AURORA-Unity-WebGL-ef583274d845-first-contact/AURORA-Unity-WebGL-ef583274d845-home.desk.v1.png) |
+| ![AURORA · Unity WebGL · shelves · original](2026-12-27T00-58-28-780Z-AURORA-Unity-WebGL-ef583274d845-first-contact/AURORA-Unity-WebGL-ef583274d845-home.shelves.v0.png) | ![AURORA · Unity WebGL · shelves · candidate](2026-12-27T00-58-28-780Z-AURORA-Unity-WebGL-ef583274d845-first-contact/AURORA-Unity-WebGL-ef583274d845-home.shelves.v1.png) |
+
 ## First Contact · PULSAR · Unity WebGL · 2026-12-27
 
 **[Watch the short clip](https://github.com/paulmalmquist/space_dragon/raw/lenovo/results/docs/reports/clips/2026-12-27T00-35-26-197Z-PULSAR-Unity-WebGL-9d966aaec74d-first-contact/PULSAR-Unity-WebGL-9d966aaec74d-pod-to-map-12fps.mp4)** · Same frames at 12 fps. The original below shows the speed of software rendering.
