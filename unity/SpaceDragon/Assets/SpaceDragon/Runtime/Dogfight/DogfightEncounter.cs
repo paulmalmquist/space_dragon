@@ -632,8 +632,10 @@ namespace SpaceDragon.Dogfight
         }
         void MoveCamera(float dt,bool snap)
         {
-            bool zoom=((Mouse.current!=null&&Mouse.current.rightButton.isPressed)||ControllerZoomHeld)&&!RepairSelectorOpen;
+            bool zoom=!Dead&&!comeback.Active&&!RepairSelectorOpen&&
+                ((Mouse.current!=null&&Mouse.current.rightButton.isPressed)||ControllerZoomHeld);
             chaseCamera.LeanEnabled=tuning.EnableCameraLean;chaseCamera.BankFollow=tuning.CameraBankFollow;chaseCamera.RollSway=tuning.CameraRollSway;chaseCamera.LeanResponse=tuning.CameraLeanResponse;chaseCamera.ExactFollow=tuning.EnableExactCameraFollow;Flight.SmoothBank=tuning.EnableSmoothBank;
+            chaseCamera.SmoothAimZoom=tuning.EnableSmoothAimZoom;
             chaseCamera.Tick(dt,Flight,snap,zoom,ReducedMotion,Dead||comeback.Active?(Vector3?)playerRoot.position:null);
             // The impact offset is added last and removed before the next step reads the camera.
             if(cameraImpact!=null){if(snap)cameraImpact.Clear();else cameraImpact.Tick(dt,ReducedMotion);}

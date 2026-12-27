@@ -2,9 +2,10 @@
 # Each quality cycle that changes the game: pick a new code word, move the old one to
 # "earlier", set "since" and replace the list. Plain words, one change a line, at most 12.
 # Rules: docs/plans/quality-loop.md#code-words. Check: dotnet test tools/unity/buildstamp/tests
-code word: BEACON
+code word: APERTURE
 since: ECHO
-earlier: ECHO, SOLSTICE, DAYBREAK, SUNRISE, QUASAR, VECTOR, ZENITH, ORBIT, NEBULA, AURORA, PULSAR, COMET
+earlier: BEACON, ECHO, SOLSTICE, DAYBREAK, SUNRISE, QUASAR, VECTOR, ZENITH, ORBIT, NEBULA, AURORA, PULSAR, COMET
+- Dogfight: Aim zoom eases in and out and leaves more room around Oscar during a roll.
 - Title: Play opens The Hum. If a scene save cannot be read, you can safely retry.
 - Build notes scroll on small screens. Press F2 to keep them open or close them.
 - The Hum: Continue picks up the night where you left it.
@@ -14,6 +15,5 @@ earlier: ECHO, SOLSTICE, DAYBREAK, SUNRISE, QUASAR, VECTOR, ZENITH, ORBIT, NEBUL
 - The Hum: Leaving during the falling tower restores normal physics.
 - Town Drive: The wheel and front tyres ease into turns.
 - Town Drive: Hold Q or E in the chase view to look around with a gentler start.
-- Dogfight: Hear recorded flight sounds as you fly and boost.
-- Dogfight: Rolls follow your turn toward the wing you drop.
+- Dogfight: Hear recorded flight sounds and see Oscar roll toward the wing you drop.
 - Town Drive and Dogfight: The recorder mixes game sounds in step with each picture.
