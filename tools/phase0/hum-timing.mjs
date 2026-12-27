@@ -65,3 +65,5 @@ export function writeHumReport(folder, guid) {
   writeFileSync(join(folder, 'hum-timing.json'), JSON.stringify(result, null, 2) + '\n', {flag:'wx'});
   return result;
 }
+
+if (import.meta.main) writeHumReport(process.argv[2], process.argv[3]);
