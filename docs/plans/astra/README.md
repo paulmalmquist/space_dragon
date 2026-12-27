@@ -14,6 +14,7 @@
 | 11 | `Read docs/plans/astra/11-photoreal-on-the-lenovo.md on build/together and do it.` | The Lenovo, **Local**, in the same thread as 1 | Right after prompt 1. Paul asked for it on December 25 |
 | 13 | `Read docs/plans/astra/13-build-clip-on-the-lenovo.md on build/together and do it.` | The Lenovo, **Local**, in the thread that rebuilt the Dogfight | After every Dogfight rebuild. Paul said yes on December 26 |
 | 14 | `Read docs/plans/astra/14-hear-the-recorded-flight.md on build/together and do it.` | The Lenovo, **Local**, in the same thread | With the next Dogfight rebuild. Paul asked for recorded sound on December 26 |
+| 15 | `Read docs/plans/astra/15-boarding-and-party-guard.md on build/together and do it.` | The Lenovo, **Local** | With the next Dogfight rebuild. Paul asked for boarding, Mommy's party block and helmets on December 27 |
 
 **Retired December 27 (master list D13):** prompts 2 to 6. Prompt 6 is never to be run.
 
