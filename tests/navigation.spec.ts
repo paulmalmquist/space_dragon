@@ -1,5 +1,6 @@
 import { test, expect } from '@playwright/test';
 import type { Page } from '@playwright/test';
+import { startExploration } from './helpers/exploration';
 import { mkdir, writeFile } from 'node:fs/promises';
 import { EXPLORATION_SAVE_KEY } from '../src/game/exploration-save.ts';
 import { createInitialState, nextAction, transition } from '../src/game/state.ts';
@@ -23,12 +24,7 @@ const navigation = async (page: Page) => (await snapshot(page)).navigation;
 const storySaveKey = 'space-dragon.checkpoint.v2';
 
 async function begin(page: Page, keyboardStart = false) {
-  await page.goto('./');
-  if (keyboardStart) await page.keyboard.press('Enter');
-  else await page.locator('#begin-explore').click();
-  await expect(page.locator('body')).toHaveAttribute('data-mode', 'exploration');
-  await expect(page.locator('#game')).toHaveAttribute('data-rendered', 'true');
-  await page.locator('#game').focus();
+  await startExploration(page, keyboardStart);
   await expect.poll(async () => (await navigation(page)).enabled).toBe(true);
 }
 
@@ -44,7 +40,7 @@ async function walkAxis(page: Page, axis: 'x' | 'z', destination: number) {
     // Keep the spatial assertion and real held key; allow the observed movement to finish.
     const coordinate = expect.poll(async () => (await navigation(page)).state.player[axis], {
       message: `Holding ${key}: move ${axis} from ${initial.toFixed(3)} toward ${destination}`,
-      timeout: 20_000, intervals: [30, 50, 80],
+      timeout: process.env.CI ? 45_000 : 20_000, intervals: [30, 50, 80],
     });
     if (direction > 0) await coordinate.toBeGreaterThanOrEqual(destination - 0.14);
     else await coordinate.toBeLessThanOrEqual(destination + 0.14);
@@ -62,6 +58,7 @@ async function expectStopped(page: Page, before?: ExplorationState['player']) {
 }
 
 test('third-person movement stops at a wall and passes through the actual doorway', async ({ page }) => {
+  test.setTimeout(process.env.CI ? 150_000 : 90_000);
   const errors: string[] = [];
   page.on('pageerror', error => errors.push(error.message));
   await begin(page, true);
@@ -116,7 +113,7 @@ test('third-person movement stops at a wall and passes through the actual doorwa
 test('nearby actions and one practice pickup persist independently of the story checkpoint', async ({ page }) => {
   // This route includes two scene loads and a screenshot; hosted SwiftShader needs more
   // time than the short interaction cases. This remains a behavior test, not an FPS gate.
-  test.setTimeout(90_000);
+  test.setTimeout(process.env.CI ? 180_000 : 90_000);
   const story = JSON.stringify(createInitialState());
   await page.addInitScript(({ key, value }) => {
     if (!sessionStorage.getItem('navigation-story-seeded')) {

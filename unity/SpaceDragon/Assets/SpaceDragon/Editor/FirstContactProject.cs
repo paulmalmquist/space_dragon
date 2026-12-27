@@ -70,7 +70,7 @@ namespace SpaceDragon.Editor
             Box("computer.desk", new Vector3(2.6f, .18f, 1.1f), new Vector3(-4, 1.1f, 1), warm, environment);
             foreach (float x in new[] { -5f, -3f }) Box("desk.leg." + x, new Vector3(.12f, 1.1f, .8f), new Vector3(x, .55f, 1), dark, environment);
             Box("computer.display-frame", new Vector3(1.6f, 1, .14f), new Vector3(-4, 1.8f, 1.3f), dark, environment);
-            Box("computer.signal-screen", new Vector3(1.4f, .8f, .03f), new Vector3(-4, 1.8f, 1.21f), cyan, environment);
+            var signalScreen = Box("computer.signal-screen", new Vector3(1.4f, .8f, .03f), new Vector3(-4, 1.8f, 1.21f), cyan, environment);
             Box("computer.stand", new Vector3(.16f, .45f, .18f), new Vector3(-4, 1.3f, 1.3f), dark, environment);
             Box("computer.keyboard", new Vector3(1, .06f, .35f), new Vector3(-4, 1.23f, .7f), dark, environment);
             Box("home.sofa", new Vector3(2.8f, .6f, 1.1f), new Vector3(-4.6f, .4f, -1.8f), fabric, environment);
@@ -95,6 +95,7 @@ namespace SpaceDragon.Editor
             pod.name = "RescuePod.v002.same-original-export";
             pod.transform.position = new Vector3(3.5f, -.09f, 0);
             var emissionCorrections = PodMaterialParity.Apply(pod, PodPath, Generated);
+            ContactWebMaterials.Bind(pod, Generated);
             var lid = pod.GetComponentsInChildren<Transform>(true).FirstOrDefault(t => t.name == "hinge_pod_lid");
             if (lid == null) throw new InvalidDataException("Imported pod lost required hinge_pod_lid node.");
             var clip = AssetDatabase.LoadAllAssetsAtPath(PodPath).OfType<AnimationClip>().FirstOrDefault(c => c.name == "pod_open");
@@ -140,12 +141,15 @@ namespace SpaceDragon.Editor
             var experience = new GameObject("FirstContactCandidate").AddComponent<FirstContactExperience>();
             experience.Configure(controller, pod.transform, lid, camera, pod.GetComponentInChildren<Animator>(), clip);
             experience.ConfigureReflectionProbe(reflection);
+            var pose = SpaceDragon.Playground.Editor.LukePlaygroundProject.TryDressContactPlayer(
+                player.transform, capsule.GetComponent<Renderer>(), signalScreen.transform, pod.transform, lid);
+            experience.ConfigurePose(pose);
 
             EditorSceneManager.MarkSceneDirty(scene);
             if (!EditorSceneManager.SaveScene(scene, ScenePath)) throw new IOException("Failed to save generated scene.");
             EditorBuildSettings.scenes = new[] { new EditorBuildSettingsScene(ScenePath, true) };
             AssetDatabase.SaveAssets();
-            WriteSetupReceipt(pod, clip, emissionCorrections);
+            WriteSetupReceipt(pod, clip, emissionCorrections, pose != null);
             Debug.Log("SPACE_DRAGON_SETUP_OK " + ScenePath);
         }
 
@@ -416,11 +420,12 @@ namespace SpaceDragon.Editor
         [Serializable] class SetupEvidence
         {
             public string unityVersion, scene, podAsset, animation, createdUtc;
+            public bool genericStandInAttached;
             public int meshCount, triangles;
             public string[] graphicsAPIs, requiredNodes;
             public PodEmissionEvidence[] emissionCorrections;
         }
-        static void WriteSetupReceipt(GameObject pod, AnimationClip clip, PodEmissionEvidence[] emissionCorrections)
+        static void WriteSetupReceipt(GameObject pod, AnimationClip clip, PodEmissionEvidence[] emissionCorrections, bool standIn)
         {
             var meshes = pod.GetComponentsInChildren<MeshFilter>(true);
             var requiredNodes = new[] { "pod_root", "hinge_pod_lid", "pod_lid" };
@@ -431,7 +436,7 @@ namespace SpaceDragon.Editor
             if (triangles != 6376) throw new InvalidDataException("Pod triangle identity changed: expected 6376, imported " + triangles);
             var evidence = new SetupEvidence { unityVersion = Application.unityVersion, scene = ScenePath, podAsset = PodPath,
                 animation = clip.name, createdUtc = DateTime.UtcNow.ToString("O"), meshCount = meshes.Length,
-                triangles = triangles,
+                triangles = triangles, genericStandInAttached = standIn,
                 graphicsAPIs = PlayerSettings.GetGraphicsAPIs(BuildTarget.WebGL).Select(a => a.ToString()).ToArray(),
                 requiredNodes = requiredNodes, emissionCorrections = emissionCorrections };
             Directory.CreateDirectory("Builds");
@@ -453,12 +458,26 @@ namespace SpaceDragon.Editor
                 locationPathName = output, options = BuildOptions.StrictMode });
             if (report.summary.result != BuildResult.Succeeded)
                 throw new BuildFailedException("Space Dragon " + target + " build failed: " + report.summary.result);
+            if (target == BuildTarget.StandaloneWindows64) PackStory(output);
             File.WriteAllText((target == BuildTarget.WebGL ? output : Path.GetDirectoryName(output)) + "/build-receipt.json",
                 JsonUtility.ToJson(new BuildEvidence { unityVersion = Application.unityVersion, target = target.ToString(),
                     output = output, bytes = report.summary.totalSize, durationSeconds = report.summary.totalTime.TotalSeconds,
                     result = report.summary.result.ToString() }, true));
             Debug.Log("SPACE_DRAGON_BUILD_OK " + output);
         }
+
+        /// <summary>
+        /// Chapter one's people, places and sounds. They live beside Assets, so the other
+        /// scenes' builds don't carry them, and go into the player that opens with it.
+        /// </summary>
+        public static void PackStory(string player)
+        {
+            if (!Directory.Exists("StoryData")) throw new BuildFailedException("Missing StoryData, the files chapter one is told with.");
+            var story = Path.Combine(Path.GetDirectoryName(player), Path.GetFileNameWithoutExtension(player) + "_Data/StreamingAssets/Story");
+            Directory.CreateDirectory(story);
+            foreach (var file in Directory.GetFiles("StoryData")) File.Copy(file, Path.Combine(story, Path.GetFileName(file)), true);
+        }
+
         [Serializable] class BuildEvidence
         {
             public string unityVersion, target, output, result;

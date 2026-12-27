@@ -1,5 +1,7 @@
 # 3. Pretend players, and three fixes to Luke's Arena
 
+**Retired December 27 (master list D13):** done. Don't run this prompt. Kept in place as history, because the generated checklist links some of these files.
+
 **Run this in the cloud.** Branch: `test/pretend-players`. The [shared rules](README.md#rules-every-prompt-shares) apply.
 
 ## The goal

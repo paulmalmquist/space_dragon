@@ -101,8 +101,8 @@ namespace SpaceDragon.TownDrive.Editor
         static Material CabinMaterial(string original)
         {
             string grain = original.Contains("leather") ? "leather" : original.Contains("dashboard") ? "plastic" : "textile";
-            Color tint = original.Contains("leather") ? new Color(.56f,.52f,.46f) : original.Contains("dashboard") ? new Color(.105f,.115f,.125f) :
-                original.Contains("headliner") ? new Color(.66f,.64f,.59f) : original.Contains("carpet") ? new Color(.07f,.075f,.08f) : new Color(.34f,.31f,.27f);
+            Color tint = original.Contains("leather") ? new Color(.20f,.21f,.23f) : original.Contains("dashboard") ? new Color(.105f,.115f,.125f) :
+                original.Contains("headliner") ? new Color(.66f,.64f,.59f) : original.Contains("carpet") ? new Color(.07f,.075f,.08f) : new Color(.14f,.15f,.17f);
             string path = CabinArtRoot + "/" + SafeName(original) + ".mat";
             var material = AssetDatabase.LoadAssetAtPath<Material>(path);
             if (material == null) { material = new Material(Shader.Find("Universal Render Pipeline/Lit")); AssetDatabase.CreateAsset(material, path); }

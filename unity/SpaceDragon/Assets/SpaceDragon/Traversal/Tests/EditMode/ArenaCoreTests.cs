@@ -197,6 +197,66 @@ namespace SpaceDragon.Traversal.Tests
         }
 
         [Test]
+        public void CrossingTheRingLineStopsAHitBeforeTheTrialTimesOut()
+        {
+            double edge = Array.Find(layout.zones, zone => zone.id == TrialId.Ring).minZ;
+            var start = Run(Place(ArenaSimulation.Create(layout), 0, edge + 0.01, Math.PI), layout.rules.waveDelay + 0.1);
+            var robot = start.FindRobot("ring-iguana-a");
+            robot.x = 0; robot.z = edge + 0.55;
+            robot.mode = RobotMode.Strike; robot.strikeZ = -1; robot.timer = 1;
+
+            var inside = ArenaSimulation.Step(layout, start, default);
+            Assert.AreEqual(1, inside.ringHits, "the same lunge connects inside the ring");
+
+            start.hero.vz = -4;
+            var outside = ArenaSimulation.Step(layout, start, new ArenaInput { moveZ = -1 });
+            Assert.Less(outside.hero.z, edge);
+            Assert.AreEqual(TrialId.Ring, outside.trial, "a short step out keeps the current attempt");
+            Assert.AreEqual(0, outside.ringHits);
+            Assert.AreEqual(start.energy, outside.energy);
+            Assert.AreEqual(ArenaEvent.None, outside.events & (ArenaEvent.Hit | ArenaEvent.Bonk));
+            Assert.AreEqual(TrialId.None, Run(outside, layout.rules.leaveSeconds).trial);
+        }
+
+        [TestCase(false, false)]
+        [TestCase(false, true)]
+        [TestCase(true, false)]
+        [TestCase(true, true)]
+        public void AJumpCaughtByTheFloodlightOnlyPlaysOnce(bool feedback, bool keepHolding)
+        {
+            layout.answerPresses = feedback;
+            var session = new ArenaSession(layout);
+            Place(session.State, 14.4, -5.6, 0);
+            session.Advance(Step, 0, 0, false, false, false, false, 0, 1);
+            session.State.FindRobot("yard-floodlight").mode = RobotMode.Alert;
+            session.PressJump();
+            session.Advance(Step, 0, 0, true, false, false, false, 0, 1);
+            Assert.IsTrue((session.FrameEvents & ArenaEvent.Caught) != 0);
+            Assert.IsTrue((session.FrameHeroEvents & HeroEvent.Jump) != 0);
+            var caught = session.State.hero;
+            session.Advance(1.0 / 30, 0, 0, false, false, false, false, 0, 1);
+            Assert.Greater(session.State.held, 0);
+            Assert.AreEqual(HeroEvent.None, session.FrameHeroEvents);
+            Assert.IsTrue((caught.events & HeroEvent.Jump) != 0, "the takeoff tick remains intact");
+
+            // A second tap during the hold can give feedback, but cannot launch Luke from hiding.
+            session.PressJump();
+            session.Advance(Step, 0, 0, keepHolding, false, false, false, 0, 1);
+            Assert.AreEqual(feedback ? ArenaAnswer.JumpSpark : ArenaAnswer.None, session.FrameAnswers);
+            for (int i = 0; i < Steps(layout.rules.holdSeconds) + 2; i++)
+            {
+                session.Advance(Step, 0, 0, keepHolding, false, false, false, 0, 1);
+                Assert.AreEqual(HeroEvent.None, session.FrameHeroEvents);
+                Assert.AreEqual(ArenaAnswer.None, session.FrameAnswers);
+            }
+            Assert.AreEqual(0, session.State.held);
+            session.Advance(Step, 0, 0, false, false, false, false, 0, 1);
+            session.PressJump();
+            session.Advance(Step, 0, 0, false, false, false, false, 0, 1);
+            Assert.IsTrue((session.FrameHeroEvents & HeroEvent.Jump) != 0, "a new press works immediately");
+        }
+
+        [Test]
         public void AQuietTakedownNeedsARobotThatCannotSeeLuke()
         {
             // The near yard guard starts at its post facing east.

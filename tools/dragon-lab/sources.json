@@ -1,0 +1,10 @@
+{
+  "base": "https://github.com/paulmalmquist/space_dragon/tree/ef26fdd2ee94d6b8f055623d960755523ede1418/unity/SpaceDragon/Assets/SpaceDragon/Dogfight/Imported",
+  "runtime": "https://github.com/paulmalmquist/space_dragon/blob/ef26fdd2ee94d6b8f055623d960755523ede1418/unity/SpaceDragon/Assets/SpaceDragon/Runtime/Dogfight/WingPropulsion.cs",
+  "referenceOnly": [
+    {"source":"NASA, Stephen K. Robinson","url":"https://www.nasa.gov/image-article/just-matter-of-perception/","observe":"Staggered thermal tiles with value changes and restrained joints"},
+    {"source":"NASA, Jim Ross","url":"https://www.nasa.gov/image-article/sr-71-takeoff-with-afterburner/","observe":"Localize hot light to the core of a dark engine"},
+    {"source":"greyloch, CC BY-SA 2.0","url":"https://commons.wikimedia.org/wiki/File:Blackbird_SR-71_engine_nozzle.jpg","observe":"Stepped metallic petals and concentric shadows"},
+    {"source":"Andrew Mercer, CC BY-SA 4.0","url":"https://commons.wikimedia.org/wiki/File:Lateral_scales_of_Australian_Water_Dragon_(IMG8718).jpg","observe":"Irregular ridges and varying pitch. Preserve the organic surface."}
+  ]
+}

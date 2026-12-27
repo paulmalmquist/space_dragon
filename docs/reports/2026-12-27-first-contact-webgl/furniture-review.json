@@ -1,0 +1,274 @@
+{
+  "model": "GPT-6",
+  "maker": "First Contact integration",
+  "rubric": "Check identity first, then realism, then fit with surroundings. For identity use L, R, both or neither. For realism and fit use L, R or tie. Supply a short visual reason. No preference for position or novelty.",
+  "examSource": "48d28dc7ab6ab6afa38deb48ff10ab48d46d73a8d2b7f048f0fb265d6adca33e",
+  "sessions": [
+    {
+      "session": "reader_one",
+      "exam": {
+        "05": [
+          "b",
+          "b"
+        ],
+        "04": [
+          "b",
+          "b"
+        ],
+        "03": [
+          "a",
+          "a"
+        ],
+        "01": [
+          "b",
+          "b"
+        ],
+        "09": [
+          "tie",
+          "tie"
+        ],
+        "10": [
+          "b",
+          "b"
+        ],
+        "06": [
+          "a",
+          "a"
+        ],
+        "07": [
+          "b",
+          "b"
+        ],
+        "02": [
+          "a",
+          "a"
+        ],
+        "08": [
+          "a",
+          "a"
+        ]
+      },
+      "votes": {
+        "home.shelves": [
+          [
+            "b",
+            "b",
+            "b",
+            "Both keep the alternating book groups and gaps. Only L shows cupboard doors and pulls, which echo the desk hardware."
+          ],
+          [
+            "b",
+            "b",
+            "b",
+            "Both preserve the book groups, gaps and paired placement. R shows the closed cupboard doors, handles and trim, while L has an undivided slab at the base."
+          ]
+        ],
+        "home.sofa": [
+          [
+            "both",
+            "b",
+            "b",
+            "Both retain three seats and the two pillow colors. L has subtle creasing, seams and leaning pillows that look softer under the lamp."
+          ],
+          [
+            "both",
+            "b",
+            "b",
+            "Both show three seats and plum and orange pillows. R has soft, uneven cushion edges, visible seams and individual feet that ground it in the room."
+          ]
+        ],
+        "home.tv": [
+          [
+            "both",
+            "b",
+            "b",
+            "R has hollow pots, a mounted bar and receiver controls. The warm reflection makes the blank glass screen visible in the dark room."
+          ],
+          [
+            "both",
+            "b",
+            "b",
+            "L has visible pot interiors, receiver controls and brackets above the blank screen. The warm reflection catches the room light."
+          ]
+        ],
+        "home.desk": [
+          [
+            "both",
+            "b",
+            "b",
+            "Both show the signal and keyboard in place. L has a curved mug handle, finer drawer fittings and leaves that catch the room light. Interaction cannot be verified from stills."
+          ],
+          [
+            "both",
+            "b",
+            "b",
+            "Both keep the keyboard layout and visible signal. R has finer drawer pulls, curved leaves and believable reflections on the monitor and desk. Stills cannot confirm interaction."
+          ]
+        ]
+      },
+      "firstOnLeft": {
+        "votes": {
+          "home.shelves": "b",
+          "home.sofa": "b",
+          "home.tv": "a",
+          "home.desk": "b"
+        }
+      }
+    },
+    {
+      "session": "reader_two",
+      "exam": {
+        "05": [
+          "b",
+          "b"
+        ],
+        "06": [
+          "a",
+          "a"
+        ],
+        "04": [
+          "b",
+          "b"
+        ],
+        "02": [
+          "a",
+          "a"
+        ],
+        "09": [
+          "tie",
+          "tie"
+        ],
+        "10": [
+          "b",
+          "b"
+        ],
+        "01": [
+          "b",
+          "b"
+        ],
+        "03": [
+          "a",
+          "a"
+        ],
+        "08": [
+          "a",
+          "a"
+        ],
+        "07": [
+          "b",
+          "b"
+        ]
+      },
+      "votes": {
+        "home.shelves": [
+          [
+            "b",
+            "b",
+            "b",
+            "Both preserve the book groups and gaps. Only L clearly shows cupboard doors, with trim and pulls that echo the desk hardware."
+          ],
+          [
+            "b",
+            "b",
+            "b",
+            "Both keep the three groups and gaps. R clearly shows closed cupboard doors, and its trim and pulls complement the desk and wall molding."
+          ]
+        ],
+        "home.desk": [
+          [
+            "both",
+            "b",
+            "a",
+            "Both preserve the signal display and desk layout. L has more convincing glass, leaves and drawer pulls. R’s visible walnut grain and angular accessories better match the surrounding woodwork."
+          ],
+          [
+            "both",
+            "b",
+            "a",
+            "Both show the same signal and accessory layout. R has more convincing glass, foliage and hardware. L’s wood grain and angular forms match the surrounding shelving better."
+          ]
+        ],
+        "home.sofa": [
+          [
+            "both",
+            "b",
+            "b",
+            "Both retain three seats and both accent colors. L’s stitched edges, slight creases and separate feet look more natural under the stairs. Its pillows lose color in shadow."
+          ],
+          [
+            "both",
+            "b",
+            "b",
+            "Both have three seats and the two accent colors. R’s subtle creases and fabric seams catch the lamplight naturally, though the pillows fall into deep shadow."
+          ]
+        ],
+        "home.tv": [
+          [
+            "both",
+            "b",
+            "b",
+            "Both retain the blank screen, open console and three pots. L’s hollow pot rims, receiver dial and reflected room light give the dark arrangement more depth."
+          ],
+          [
+            "both",
+            "b",
+            "b",
+            "Both retain the blank panel, two boards and three pots. R’s open pot rims, receiver controls and reflected light make the assembly more legible in the dark room."
+          ]
+        ]
+      },
+      "firstOnLeft": {
+        "votes": {
+          "home.shelves": "b",
+          "home.desk": "b",
+          "home.sofa": "b",
+          "home.tv": "b"
+        }
+      }
+    }
+  ],
+  "examImages": {
+    "01": "442164c61c3322ff6a76ee224c474838ea42d386910e0bdf6a74b9f33d6ad1d4",
+    "02": "2ee4fd45e4f0eacbf120fffe542c5d08bd98a2a7becd5a941d57c45c0b2a5789",
+    "03": "f0c5cb3f4e72135dc8ffcc2466ff6c5336ed073fd5ec9c76e45f1654f644afef",
+    "04": "b0e05118bc5ecc0dfba7836d61e193e8a3ea96a12b41171600ef702de9a9e151",
+    "05": "d9241cde47bd622f1601e29401e58988d7875f3469644e95ca84f281f747a847",
+    "06": "b42c3abd2047c98a32a62d9fcba83b91d4bc361e566b0a7d52b1ddfd2ac73014",
+    "07": "bf5334a70eeeacee4f753f7f962bdc610474a935608fd33e933bfdc69b6013f2",
+    "08": "42ba025e0b9d752a50a99f8c48629e295022068d57cb0a8dfcf333386ba4f5b4",
+    "09": "4efe1c7d386f44e889fc2bac4266170446382c6f29ad7c49e772a1a26f1a995a",
+    "10": "b6aad5f76855d0bfbefcc47f0fc74f32c43a7113101973526fadd66dd285354d"
+  },
+  "pairs": {
+    "home.sofa": "89a043118362f88a4b1fbace3373ffaf0178edae5789e6c8f9b63da8c36d40fa",
+    "home.tv": "9c041c4659b052ae1733a19b613714d5938dbc84e34dd0f0cc7d3422de9ef2ac",
+    "home.desk": "3148c5210b66deb983a90ac6eef417342a37eb3b47c3ede2180d96d5fc5dde30",
+    "home.shelves": "fe1a22e1013a83da5fdec7711ca51fb618f080fadcda522798b658eb7f6f978b"
+  },
+  "capture": {
+    "codeWord": "AURORA",
+    "engine": "Unity WebGL",
+    "unityVersion": "6000.6.7f1",
+    "commit": "ef583274d8452b03cb42ace0ad0423f4df3f096f",
+    "madeAt": "2026-12-27T00:58:28.780Z",
+    "manifest": "2026-12-27T00-58-28-780Z-AURORA-Unity-WebGL-ef583274d845-first-contact/first-contact.json"
+  },
+  "decisions": {
+    "home.sofa": [
+      true,
+      "both sessions agreed in both orders"
+    ],
+    "home.tv": [
+      true,
+      "both sessions agreed in both orders"
+    ],
+    "home.desk": [
+      false,
+      "context: Both preserve the signal display and desk layout. L has more convincing glass, leaves and drawer pulls. R’s visible walnut grain and angular accessories better match the surrounding woodwork."
+    ],
+    "home.shelves": [
+      true,
+      "both sessions agreed in both orders"
+    ]
+  }
+}

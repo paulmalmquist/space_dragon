@@ -1,0 +1,92 @@
+{
+  "helpers": [
+    {
+      "path": "assets/source/night-shift/v1/forge.py",
+      "sha256": "4fa52986e3f380d70647a39e69883f616114849d891bff16c4c40b7ee1564fd8"
+    }
+  ],
+  "slot": "dogfight.fighter",
+  "version": 1,
+  "route": "build",
+  "costUSD": 0,
+  "author": "Space Dragon project, Claude procedural source",
+  "license": "Original project work for Space Dragon. No third-party model.",
+  "source": {
+    "path": "assets/source/night-shift/v1/fighter.py",
+    "sha256": "048bef04c7bfb727198ebf53d314269879889585f6bf267d05b0af2877a58eb6"
+  },
+  "reference": "Dogfight/Imported/drone.glb",
+  "materials": [],
+  "conversion": "Static glTF 2.0, right-handed Y up, meters, centered at floor. Three independent levels.",
+  "briefHash": "0bf29fd9be0d060c343c38d08816ca63868cdb3677b5909e5934e1141b95badc",
+  "files": {
+    "fighter-color.jpg": "5f82fefd46848b28c37865039fb0156a9bcb910978512688cd087ffa546d6a63",
+    "fighter-normal.jpg": "14f758593cec130957ab3075a42972ef6d9eda8112ff941a5826d78e251af236",
+    "fighter-surface.jpg": "125c528f09071c5bb2478aeb4778a410e62c15564b08757639cd268fd539c3d7",
+    "lod0.bin": "84c379535cf13ef87e3bf3c8391f10f7c7f436e2cf66dee18710f0be5b8ea4e8",
+    "lod0.gltf": "e26b67e4790677b5c2d5326cb24f35f6a2bba5f8a56ae06a908dfc926540879a",
+    "lod1.bin": "efb4d967f77bde5f34bc02e019ef3f090374206196d485d61db459d681969838",
+    "lod1.gltf": "e7ba38f6505e2648afde2bbf531527e25bdc68a3992a7074773d7bf44c1a5077",
+    "lod2.bin": "45f89fc1123b32be72a494878c4d92603d45a63edbd2a7ccb0b43b7437a2146c",
+    "lod2.gltf": "848f3114ec7fafce036f70eae047d97b1a84cae65f8679c99b17d8195a76dcdf"
+  },
+  "levels": [
+    {
+      "triangles": 23092,
+      "textures": {
+        "fighter-normal.jpg": [
+          2048,
+          2048
+        ],
+        "fighter-color.jpg": [
+          2048,
+          2048
+        ],
+        "fighter-surface.jpg": [
+          2048,
+          2048
+        ]
+      },
+      "shells": 212,
+      "geometryBytes": 835512
+    },
+    {
+      "triangles": 11002,
+      "textures": {
+        "fighter-normal.jpg": [
+          2048,
+          2048
+        ],
+        "fighter-color.jpg": [
+          2048,
+          2048
+        ],
+        "fighter-surface.jpg": [
+          2048,
+          2048
+        ]
+      },
+      "shells": 212,
+      "geometryBytes": 471980
+    },
+    {
+      "triangles": 5372,
+      "textures": {
+        "fighter-normal.jpg": [
+          2048,
+          2048
+        ],
+        "fighter-color.jpg": [
+          2048,
+          2048
+        ],
+        "fighter-surface.jpg": [
+          2048,
+          2048
+        ]
+      },
+      "shells": 212,
+      "geometryBytes": 292104
+    }
+  ]
+}

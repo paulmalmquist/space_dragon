@@ -153,6 +153,20 @@ jobs:
           sparse-checkout: |
             tools/asset-workshop
             tools/family-site
+      - name: Read existing Unity comparisons for the branch preview
+        if: ${{ github.ref != 'refs/heads/main' }}
+        continue-on-error: true
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          ref: lenovo/results
+          path: results
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /docs/reports/clips/*-slot-review/slot-review.json
+            /docs/reports/clips/*-slot-review/*-Unity-Windows-*-*.v[01].png
+            /docs/reports/clips/*-first-contact/first-contact.json
+            /docs/reports/clips/*-first-contact/*-Unity-WebGL-*-home.*.v[01].png
       - name: Collect the results
         uses: actions/download-artifact@018cc2cf5baa6db3ef3c5f8a56943fffe632ef53 # v6
         with:
@@ -160,7 +174,7 @@ jobs:
       - name: Lay out both pages
         run: |
           pip install --quiet --disable-pip-version-check --break-system-packages pillow==13.0.0
-          python3 workshop/tools/asset-workshop/sheet.py out/look out new/asset-workshop
+          python3 workshop/tools/asset-workshop/sheet.py out/look out new/asset-workshop results
           python3 workshop/tools/family-site/build.py out/look out new/family-site
       # Only main may change what the family sees. Any other branch keeps its pages with the run.
       - name: Keep a branch's pages with the run

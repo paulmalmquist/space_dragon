@@ -1,0 +1,62 @@
+name: Sound workshop
+
+# Finds and downloads free, openly licensed recordings (CC0, public domain, CC BY) on GitHub's own
+# machines, because the channel's machine can't reach the sound sites. It saves the untouched
+# originals and a receipt on the branch it ran from. Editing them into game cues happens elsewhere,
+# with tools/sound-workshop/prepare.py, which also runs here when PREPARE exists, because Git LFS
+# uploads only work from GitHub's machines. More: tools/sound-workshop/README.md
+
+on:
+  push:
+    branches: ['audio/**', 'claude/**']
+    paths:
+      - 'tools/sound-workshop/**'
+      - '.github/workflows/sound-workshop.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: sound-workshop-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  gather:
+    name: Find and download recordings
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    permissions:
+      contents: write # only to add the originals, the cues and their receipts to the branch that ran
+    steps:
+      - name: Check out the branch
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          lfs: false
+      - name: List candidates
+        if: hashFiles('tools/sound-workshop/DISCOVER') != ''
+        run: python3 tools/sound-workshop/discover.py assets/source/audio/open-flight/discovered.json
+      - name: Download the chosen recordings
+        if: hashFiles('tools/sound-workshop/sources.json') != ''
+        run: python3 tools/sound-workshop/fetch.py tools/sound-workshop/sources.json assets/source/audio/open-flight/raw
+      - name: Make the game cues
+        if: hashFiles('tools/sound-workshop/PREPARE') != ''
+        run: |
+          git lfs install --local
+          git lfs pull --include "assets/source/audio/open-flight/raw/*"
+          sudo apt-get update -q > /dev/null && sudo apt-get install -y -q ffmpeg > /dev/null
+          ffmpeg -version | head -1
+          pip install --quiet --disable-pip-version-check --break-system-packages numpy==2.5.3
+          python3 tools/sound-workshop/prepare.py
+          python3 tools/sound-workshop/prepare.py --check
+          git add unity/SpaceDragon/Assets/SpaceDragon/Dogfight/Imported/AudioOpen
+      - name: Save them to this branch
+        run: |
+          git lfs install --local
+          git config user.name "sound-workshop"
+          git config user.email "sound-workshop@users.noreply.github.com"
+          git add assets/source/audio/open-flight
+          if git diff --cached --quiet; then echo "Nothing new"; exit 0; fi
+          git commit -m "Sound workshop: recordings and receipt from run ${{ github.run_id }}"
+          git pull --rebase origin "${GITHUB_REF#refs/heads/}"
+          git push origin "HEAD:${GITHUB_REF#refs/heads/}"

@@ -25,7 +25,7 @@ namespace SpaceDragon.Dogfight
         float independentBankInput;
         bool pendingMissile,pendingBreath;
         public float CurrentCombatTimeScale => !ReducedMotion && finisher != null && finisher.IsFrozen ? 0 :
-            !ReducedMotion && perfectRoll != null && perfectRoll.SlowRemaining > 0 ? Mathf.Clamp01(tuning.PerfectRollTimeScale) : 1f;
+            !ReducedMotion && perfectRoll != null && perfectRoll.SlowRemaining > 0 ? perfectRoll.TimeScale : 1f;
         public string CombatFlags => $"perfectRoll={tuning.EnablePerfectRoll};enemyRoles={tuning.EnableEnemyRoles};clawFinisher={tuning.EnableClawFinisher};wingman={tuning.EnableWingman};rockWeapons={tuning.EnableRockWeapons};multiTargetBreath={tuning.EnableMultiTargetBreath};repairCode={tuning.EnableRepairCode};comeback={tuning.EnableComeback};independentBank={tuning.EnableIndependentBank}";
 
         void InitializeCombatUpgrades()
@@ -59,11 +59,7 @@ namespace SpaceDragon.Dogfight
             finisher.Tick(realDt);
             realDt-=frozen;
             float scaled = realDt;
-            if (!ReducedMotion && perfectRoll.SlowRemaining > 0)
-            {
-                float slowPart = Mathf.Min(realDt,perfectRoll.SlowRemaining);
-                scaled = slowPart * CurrentCombatTimeScale + realDt - slowPart;
-            }
+            if (!ReducedMotion && perfectRoll.SlowRemaining > 0) scaled = perfectRoll.CombatSeconds(realDt);
             perfectRoll.Tick(realDt);
             return scaled;
         }
@@ -120,11 +116,22 @@ namespace SpaceDragon.Dogfight
                     tuning.MissileLifetimeSeconds-missile.State.Age));
             int before = perfectRoll.Serial;
             if (!perfectRoll.TryRoll(Flight,direction,rollThreats)) return;
+            sound.PlayRoll();
             foreach(var enemy in enemies)if(enemy.Combat.ShakeOff()){Message("Grappler shaken off — stunned");enemy.Pilot.BreakLock();}
             if (perfectRoll.Serial != before)
             {
                 combatFeedback.PerfectRoll(); FeelPerfectRoll(); sound.PlayPerfectRoll(); Message("PERFECT ROLL — evasion restored");
             }
+        }
+
+        // The gold fighter is authored from its lowest point. Restore the drone's
+        // centre before scaling, so the pilot, role cues and wreck all share one pivot.
+        internal static GameObject MountFighter(GameObject fighter)
+        {
+            var hull = new GameObject("Fighter hull") { layer = fighter.layer };
+            fighter.transform.SetParent(hull.transform, false);
+            fighter.transform.localPosition = new Vector3(0, -.43f, .03f);
+            return hull;
         }
 
         void SpawnWave(EnemyRole[] specifiedRoles=null)
@@ -135,7 +142,10 @@ namespace SpaceDragon.Dogfight
             var roles=specifiedRoles??waveState.CurrentRoles;
             for(int i=0;i<roles.Length;i++)
             {
-                var obj=dronePrefab!=null?Instantiate(dronePrefab):GameObject.CreatePrimitive(PrimitiveType.Cube);
+                bool replaced = NightShiftReview.TryCreate("dogfight.fighter", null, out var fighter);
+                var obj = replaced
+                    ? MountFighter(fighter)
+                    : dronePrefab != null ? Instantiate(dronePrefab) : GameObject.CreatePrimitive(PrimitiveType.Cube);
                 obj.name="LAB PLACEHOLDER "+roles[i]+" "+(enemySequence+1);obj.transform.localScale=Vector3.one*3;
                 foreach(var collider in obj.GetComponentsInChildren<Collider>())Destroy(collider);
                 var state=new EnemyRoleState(roles[i],tuning);
@@ -145,6 +155,10 @@ namespace SpaceDragon.Dogfight
                 view.Visual.SetPositionAndRotation(view.Position,pilot.Rotation*Quaternion.Euler(0,180,0));
                 view.RoleVisual=new EnemyRoleVisual();view.RoleVisual.Setup(view.Visual,state.Role,tuning);
                 enemies.Add(view);
+#if UNITY_STANDALONE_WIN && !UNITY_EDITOR
+                if (view.CombatId == 0 && (replaced || dronePrefab != null) && SlotPhoto.Wants("dogfight.fighter"))
+                    photoFighter = (view, replaced);
+#endif
             }
             if(tuning.EnableEnemyRoles)
             {

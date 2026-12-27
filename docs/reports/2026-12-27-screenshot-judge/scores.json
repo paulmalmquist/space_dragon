@@ -1,0 +1,705 @@
+{
+ "builds": [
+  {
+   "word": "COMET",
+   "madeAt": "2026-12-27T00:23:17.857Z",
+   "commit": "880decf90008",
+   "shots": {
+    "home": {
+     "lighting": {
+      "score": 94.49613309352517,
+      "clipped": 0.0001,
+      "crushed": 0.0687,
+      "range": 0.578,
+      "midShape": 0.0411
+     },
+     "shadowContact": {
+      "score": 25.615484714508057,
+      "ratio": 0.972,
+      "columns": 209
+     },
+     "texture": {
+      "score": 79.2202716399513,
+      "detail": 0.0462,
+      "bald": 0.155,
+      "tiles": 5225
+     }
+    },
+    "arrival": {
+     "lighting": {
+      "score": 84.04184419980152,
+      "clipped": 0.0,
+      "crushed": 0.1197,
+      "range": 0.646,
+      "midShape": 0.0286
+     },
+     "shadowContact": {
+      "score": 36.81421995162964,
+      "ratio": 0.916,
+      "columns": 215
+     },
+     "texture": {
+      "score": 68.6360876216402,
+      "detail": 0.0368,
+      "bald": 0.145,
+      "tiles": 5153
+     }
+    },
+    "reveal": {
+     "lighting": {
+      "score": 82.47033169889193,
+      "clipped": 0.0014,
+      "crushed": 0.1465,
+      "range": 0.618,
+      "midShape": 0.0293
+     },
+     "shadowContact": {
+      "score": 25.37189245223999,
+      "ratio": 0.973,
+      "columns": 195
+     },
+     "texture": {
+      "score": 82.09117298536775,
+      "detail": 0.0474,
+      "bald": 0.106,
+      "tiles": 4677
+     }
+    },
+    "pod-open-play": {
+     "lighting": {
+      "score": 62.26262440058318,
+      "clipped": 0.0,
+      "crushed": 0.2503,
+      "range": 0.411,
+      "midShape": 0.0286
+     },
+     "shadowContact": {
+      "score": 24.945147037506104,
+      "ratio": 0.975,
+      "columns": 148
+     },
+     "texture": {
+      "score": 76.7695504879612,
+      "detail": 0.0457,
+      "bald": 0.219,
+      "tiles": 3676
+     }
+    },
+    "home-map-linked": {
+     "lighting": {
+      "score": 52.701032629067086,
+      "clipped": 0.0002,
+      "crushed": 0.3808,
+      "range": 0.358,
+      "midShape": 0.0234
+     },
+     "shadowContact": {
+      "score": 27.422709465026855,
+      "ratio": 0.963,
+      "columns": 122
+     },
+     "texture": {
+      "score": 80.70417801405667,
+      "detail": 0.0509,
+      "bald": 0.289,
+      "tiles": 3071
+     }
+    }
+   }
+  },
+  {
+   "word": "PULSAR",
+   "madeAt": "2026-12-27T00:35:26.197Z",
+   "commit": "9d966aaec74d",
+   "shots": {
+    "home": {
+     "lighting": {
+      "score": 94.49613309352517,
+      "clipped": 0.0001,
+      "crushed": 0.0687,
+      "range": 0.578,
+      "midShape": 0.0411
+     },
+     "shadowContact": {
+      "score": 25.615484714508057,
+      "ratio": 0.972,
+      "columns": 209
+     },
+     "texture": {
+      "score": 79.22065844926063,
+      "detail": 0.0462,
+      "bald": 0.155,
+      "tiles": 5225
+     }
+    },
+    "arrival": {
+     "lighting": {
+      "score": 84.04184419980152,
+      "clipped": 0.0,
+      "crushed": 0.1197,
+      "range": 0.646,
+      "midShape": 0.0286
+     },
+     "shadowContact": {
+      "score": 36.81421995162964,
+      "ratio": 0.916,
+      "columns": 215
+     },
+     "texture": {
+      "score": 68.6360876216402,
+      "detail": 0.0368,
+      "bald": 0.145,
+      "tiles": 5153
+     }
+    },
+    "reveal": {
+     "lighting": {
+      "score": 82.47033169889193,
+      "clipped": 0.0014,
+      "crushed": 0.1465,
+      "range": 0.618,
+      "midShape": 0.0293
+     },
+     "shadowContact": {
+      "score": 25.37189245223999,
+      "ratio": 0.973,
+      "columns": 195
+     },
+     "texture": {
+      "score": 82.09117298536775,
+      "detail": 0.0474,
+      "bald": 0.106,
+      "tiles": 4677
+     }
+    },
+    "pod-open-play": {
+     "lighting": {
+      "score": 72.61078540726842,
+      "clipped": 0.0,
+      "crushed": 0.2221,
+      "range": 0.432,
+      "midShape": 0.0354
+     },
+     "shadowContact": {
+      "score": 21.575088500976562,
+      "ratio": 0.992,
+      "columns": 120
+     },
+     "texture": {
+      "score": 76.06894634005138,
+      "detail": 0.046,
+      "bald": 0.253,
+      "tiles": 3950
+     }
+    },
+    "home-map-linked": {
+     "lighting": {
+      "score": 44.339296661994666,
+      "clipped": 0.0001,
+      "crushed": 0.4429,
+      "range": 0.273,
+      "midShape": 0.022
+     },
+     "shadowContact": {
+      "score": 24.089021682739258,
+      "ratio": 0.98,
+      "columns": 94
+     },
+     "texture": {
+      "score": 92.4486116119726,
+      "detail": 0.0625,
+      "bald": 0.252,
+      "tiles": 2773
+     }
+    }
+   }
+  },
+  {
+   "word": "AURORA",
+   "madeAt": "2026-12-27T00:58:28.780Z",
+   "commit": "ef583274d845",
+   "shots": {
+    "home": {
+     "lighting": {
+      "score": 95.03282374100719,
+      "clipped": 0.0009,
+      "crushed": 0.0612,
+      "range": 0.592,
+      "midShape": 0.0433
+     },
+     "shadowContact": {
+      "score": 25.12946844100952,
+      "ratio": 0.974,
+      "columns": 209
+     },
+     "texture": {
+      "score": 81.4253076967457,
+      "detail": 0.0481,
+      "bald": 0.155,
+      "tiles": 5263
+     }
+    },
+    "arrival": {
+     "lighting": {
+      "score": 87.36734153594044,
+      "clipped": 0.0012,
+      "crushed": 0.1118,
+      "range": 0.67,
+      "midShape": 0.0314
+     },
+     "shadowContact": {
+      "score": 17.58315086364746,
+      "ratio": 1.012,
+      "columns": 214
+     },
+     "texture": {
+      "score": 69.66329717847756,
+      "detail": 0.0377,
+      "bald": 0.143,
+      "tiles": 5210
+     }
+    },
+    "reveal": {
+     "lighting": {
+      "score": 86.8508385633822,
+      "clipped": 0.0041,
+      "crushed": 0.1422,
+      "range": 0.636,
+      "midShape": 0.0336
+     },
+     "shadowContact": {
+      "score": 21.714253425598145,
+      "ratio": 0.991,
+      "columns": 149
+     },
+     "texture": {
+      "score": 85.07992273028157,
+      "detail": 0.05,
+      "bald": 0.109,
+      "tiles": 4715
+     }
+    },
+    "pod-open-play": {
+     "lighting": {
+      "score": 75.75504102672605,
+      "clipped": 0.0015,
+      "crushed": 0.2063,
+      "range": 0.457,
+      "midShape": 0.0375
+     },
+     "shadowContact": {
+      "score": 0.0,
+      "ratio": 1.119,
+      "columns": 94
+     },
+     "texture": {
+      "score": 76.2888132441457,
+      "detail": 0.0471,
+      "bald": 0.287,
+      "tiles": 3939
+     }
+    },
+    "home-map-linked": {
+     "lighting": {
+      "score": 44.30164373056455,
+      "clipped": 0.0001,
+      "crushed": 0.4435,
+      "range": 0.273,
+      "midShape": 0.022
+     },
+     "shadowContact": {
+      "score": 25.07732629776001,
+      "ratio": 0.975,
+      "columns": 94
+     },
+     "texture": {
+      "score": 92.5054229934924,
+      "detail": 0.0626,
+      "bald": 0.25,
+      "tiles": 2766
+     }
+    }
+   }
+  }
+ ],
+ "drops": [
+  {
+   "shot": "home-map-linked",
+   "from": "COMET",
+   "to": "PULSAR",
+   "verdict": "MIXED",
+   "by": {
+    "lighting": "worse",
+    "shadowContact": "tie",
+    "texture": "better"
+   },
+   "better": [
+    "texture"
+   ],
+   "worse": [
+    "lighting"
+   ],
+   "scores": {
+    "lighting": [
+     52.701032629067086,
+     44.339296661994666
+    ],
+    "shadowContact": [
+     27.422709465026855,
+     24.089021682739258
+    ],
+    "texture": [
+     80.70417801405667,
+     92.4486116119726
+    ]
+   }
+  },
+  {
+   "shot": "arrival",
+   "from": "PULSAR",
+   "to": "AURORA",
+   "verdict": "LOSES",
+   "by": {
+    "lighting": "tie",
+    "shadowContact": "worse",
+    "texture": "tie"
+   },
+   "better": [],
+   "worse": [
+    "shadowContact"
+   ],
+   "scores": {
+    "lighting": [
+     84.04184419980152,
+     87.36734153594044
+    ],
+    "shadowContact": [
+     36.81421995162964,
+     17.58315086364746
+    ],
+    "texture": [
+     68.6360876216402,
+     69.66329717847756
+    ]
+   }
+  },
+  {
+   "shot": "pod-open-play",
+   "from": "PULSAR",
+   "to": "AURORA",
+   "verdict": "LOSES",
+   "by": {
+    "lighting": "tie",
+    "shadowContact": "worse",
+    "texture": "tie"
+   },
+   "better": [],
+   "worse": [
+    "shadowContact"
+   ],
+   "scores": {
+    "lighting": [
+     72.61078540726842,
+     75.75504102672605
+    ],
+    "shadowContact": [
+     21.575088500976562,
+     0.0
+    ],
+    "texture": [
+     76.06894634005138,
+     76.2888132441457
+    ]
+   }
+  }
+ ],
+ "swaps": [
+  {
+   "build": "AURORA",
+   "slot": "sofa",
+   "area": 0.396,
+   "verdict": "WINS",
+   "by": {
+    "lighting": "better",
+    "shadowContact": "better",
+    "texture": "tie"
+   },
+   "better": [
+    "lighting",
+    "shadowContact"
+   ],
+   "worse": [],
+   "scores": {
+    "lighting": [
+     69.84431304037571,
+     76.70136916277744
+    ],
+    "shadowContact": [
+     0.0,
+     90.57095766067505
+    ],
+    "texture": [
+     29.939290013247778,
+     30.655254912660673
+    ]
+   },
+   "detail": {
+    "original": {
+     "lighting": {
+      "score": 69.84431304037571,
+      "clipped": 0.0,
+      "crushed": 0.2685,
+      "range": 0.6,
+      "midShape": 0.0248
+     },
+     "shadowContact": {
+      "score": 0.0,
+      "ratio": 1.628,
+      "columns": 92
+     },
+     "texture": {
+      "score": 29.939290013247778,
+      "detail": 0.0126,
+      "bald": 0.493,
+      "tiles": 1621
+     }
+    },
+    "candidate": {
+     "lighting": {
+      "score": 76.70136916277744,
+      "clipped": 0.0,
+      "crushed": 0.1634,
+      "range": 0.629,
+      "midShape": 0.0248
+     },
+     "shadowContact": {
+      "score": 90.57095766067505,
+      "ratio": 0.647,
+      "columns": 77
+     },
+     "texture": {
+      "score": 30.655254912660673,
+      "detail": 0.0129,
+      "bald": 0.481,
+      "tiles": 1853
+     }
+    }
+   }
+  },
+  {
+   "build": "AURORA",
+   "slot": "tv",
+   "area": 0.304,
+   "verdict": "WINS",
+   "by": {
+    "lighting": "better",
+    "shadowContact": "unmeasured",
+    "texture": "unmeasured"
+   },
+   "better": [
+    "lighting"
+   ],
+   "worse": [],
+   "scores": {
+    "lighting": [
+     4.025026558983054,
+     10.954344018616458
+    ],
+    "shadowContact": [
+     null,
+     100.0
+    ],
+    "texture": [
+     null,
+     26.7942543298865
+    ]
+   },
+   "detail": {
+    "original": {
+     "lighting": {
+      "score": 4.025026558983054,
+      "clipped": 0.0,
+      "crushed": 0.9201,
+      "range": 0.021,
+      "midShape": 0.0023
+     },
+     "shadowContact": {
+      "score": null,
+      "ratio": null,
+      "columns": 0
+     },
+     "texture": {
+      "score": null,
+      "detail": null,
+      "bald": null,
+      "tiles": 2
+     }
+    },
+    "candidate": {
+     "lighting": {
+      "score": 10.954344018616458,
+      "clipped": 0.0016,
+      "crushed": 0.8257,
+      "range": 0.072,
+      "midShape": 0.005
+     },
+     "shadowContact": {
+      "score": 100.0,
+      "ratio": 0.266,
+      "columns": 25
+     },
+     "texture": {
+      "score": 26.7942543298865,
+      "detail": 0.0106,
+      "bald": 0.519,
+      "tiles": 133
+     }
+    }
+   }
+  },
+  {
+   "build": "AURORA",
+   "slot": "desk",
+   "area": 0.443,
+   "verdict": "TIE",
+   "by": {
+    "lighting": "tie",
+    "shadowContact": "tie",
+    "texture": "tie"
+   },
+   "better": [],
+   "worse": [],
+   "scores": {
+    "lighting": [
+     49.26541562299953,
+     46.71576930506323
+    ],
+    "shadowContact": [
+     0.0,
+     0.0
+    ],
+    "texture": [
+     95.57680444170265,
+     94.42948263642806
+    ]
+   },
+   "detail": {
+    "original": {
+     "lighting": {
+      "score": 49.26541562299953,
+      "clipped": 0.0007,
+      "crushed": 0.2487,
+      "range": 0.293,
+      "midShape": 0.0252
+     },
+     "shadowContact": {
+      "score": 0.0,
+      "ratio": 1.242,
+      "columns": 54
+     },
+     "texture": {
+      "score": 95.57680444170265,
+      "detail": 0.0699,
+      "bald": 0.147,
+      "tiles": 1621
+     }
+    },
+    "candidate": {
+     "lighting": {
+      "score": 46.71576930506323,
+      "clipped": 0.0007,
+      "crushed": 0.2702,
+      "range": 0.286,
+      "midShape": 0.0234
+     },
+     "shadowContact": {
+      "score": 0.0,
+      "ratio": 1.647,
+      "columns": 84
+     },
+     "texture": {
+      "score": 94.42948263642806,
+      "detail": 0.0869,
+      "bald": 0.186,
+      "tiles": 1411
+     }
+    }
+   }
+  },
+  {
+   "build": "AURORA",
+   "slot": "shelves",
+   "area": 0.123,
+   "verdict": "MIXED",
+   "by": {
+    "lighting": "worse",
+    "shadowContact": "worse",
+    "texture": "better"
+   },
+   "better": [
+    "texture"
+   ],
+   "worse": [
+    "lighting",
+    "shadowContact"
+   ],
+   "scores": {
+    "lighting": [
+     60.0188868574186,
+     54.49944064783448
+    ],
+    "shadowContact": [
+     7.510347366333008,
+     0.0
+    ],
+    "texture": [
+     87.15975427345771,
+     95.40536581341064
+    ]
+   },
+   "detail": {
+    "original": {
+     "lighting": {
+      "score": 60.0188868574186,
+      "clipped": 0.0,
+      "crushed": 0.2157,
+      "range": 0.338,
+      "midShape": 0.0297
+     },
+     "shadowContact": {
+      "score": 7.510347366333008,
+      "ratio": 1.062,
+      "columns": 33
+     },
+     "texture": {
+      "score": 87.15975427345771,
+      "detail": 0.0535,
+      "bald": 0.174,
+      "tiles": 557
+     }
+    },
+    "candidate": {
+     "lighting": {
+      "score": 54.49944064783448,
+      "clipped": 0.0,
+      "crushed": 0.2175,
+      "range": 0.296,
+      "midShape": 0.0277
+     },
+     "shadowContact": {
+      "score": 0.0,
+      "ratio": 1.121,
+      "columns": 31
+     },
+     "texture": {
+      "score": 95.40536581341064,
+      "detail": 0.0593,
+      "bald": 0.126,
+      "tiles": 594
+     }
+    }
+   }
+  }
+ ],
+ "actions": []
+}

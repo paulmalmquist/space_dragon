@@ -5,6 +5,8 @@ import { fileURLToPath } from 'node:url';
 import { ROUTE, lanePoseAt } from '../../src/game/drive/route.ts';
 import { createTrafficState, stepTraffic, trafficPose, trafficCollisionProxies, TRAFFIC_SIGNALS, signalPhase, advanceTrafficS } from '../../src/game/drive/traffic.ts';
 import { createPedestrianPopulation, pedestrianPosesAt } from '../../src/game/drive/pedestrians.ts';
+import { guardTownImport } from './guard-town-import.mjs';
+guardTownImport(process.argv.slice(2));
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'../..');
 const select=(o,keys)=>Object.fromEntries(keys.map(k=>[k,o[k]]));
 const vehicleKeys=['id','kind','s','speed','cruiseSpeed','direction','lane','colorIndex','braking'];

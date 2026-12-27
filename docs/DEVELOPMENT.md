@@ -1,6 +1,6 @@
 # Local development
 
-Paul can use chat, [the inbox](../ideas/INBOX.md), or the notebook opened by `Start Space Dragon.cmd`. Agents own the commands below. See [AGENTS.md](../AGENTS.md) and [current status](project/STATUS.md) first.
+Paul can use chat, [the inbox](../ideas/INBOX.md), or the notebook opened by `"Start Space Dragon.cmd" --browser`. Agents own the commands below. See [AGENTS.md](../AGENTS.md) and [current status](project/STATUS.md) first.
 
 ## Unity First Contact foundation
 

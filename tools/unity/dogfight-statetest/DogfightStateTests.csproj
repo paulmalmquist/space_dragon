@@ -2,8 +2,8 @@
   <!--
     Runs the Unity Dogfight state rules and their EditMode tests outside the Editor.
 
-    Only classes that hold rules and use nothing from the engine but math are listed here:
-    no MonoBehaviour, scene object, physics query, input device, shader or asset. The Unity
+    State classes use only engine math. The separate film audio tests also bind the
+    Windows voice adapter to call-recording stand-ins in FilmVoiceTests.cs. The Unity
     math types come from Shim/UnityMathShim.cs, a hand-written stand-in, because the public
     UnityEngine reference assemblies cannot execute outside the engine.
 
@@ -16,6 +16,7 @@
   <PropertyGroup>
     <TargetFramework>net8.0</TargetFramework>
     <LangVersion>9.0</LangVersion>
+    <DefineConstants>$(DefineConstants);UNITY_STANDALONE_WIN</DefineConstants>
     <Nullable>disable</Nullable>
     <ImplicitUsings>disable</ImplicitUsings>
     <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
@@ -25,11 +26,15 @@
     <DogfightTests>$(MSBuildThisFileDirectory)../../../unity/SpaceDragon/Assets/SpaceDragon/Tests/EditMode/Dogfight</DogfightTests>
   </PropertyGroup>
   <ItemGroup>
-    <StateClass Include="BreathState;CameraImpactState;ChaseCameraState;ClawFinisherState;CollisionImpact;CombatGeometry;ComebackState;DogfightTuning;EnemyPilot;EnemyRoleState;FlightState;HitConfirmState;HomingMissile;KillSequenceState;PerfectRollState;RepairCodeState;RocksWeaponState;RolePilotState;TacticalState;TargetLabelLayout;WaveState;WingLaserQuery;WingmanAttackPose;WingmanState" />
-    <StateTest Include="BreathStateTests;CameraImpactStateTests;ChaseCameraTests;ClawFinisherStateTests;CollisionImpactTests;CombatGeometryTests;ComebackStateTests;EnemyPilotTests;EnemyRoleStateTests;FlightStateTests;HitConfirmStateTests;HomingMissileTests;KillSequenceStateTests;MultiBreathTests;PerfectRollTests;RepairCodeStateTests;RocksWeaponStateTests;RolePilotStateTests;TacticalStateTests;TargetLabelLayoutTests;WaveStateTests;WingLaserQueryTests;WingmanAttackPoseTests;WingmanStateTests" />
+    <StateClass Include="BreathState;CameraImpactState;ChaseCameraState;ClawFinisherState;CollisionImpact;CombatGeometry;ComebackState;ControllerInputState;DogfightTuning;EnemyPilot;EnemyRoleState;FlightState;HitConfirmState;HomingMissile;KillSequenceState;PerfectRollState;RepairCodeState;RocksWeaponState;RolePilotState;TacticalState;TargetLabelLayout;ThreatBearing;WaveState;WingLaserQuery;WingmanAttackPose;WingmanState;DogfightSynth;PropulsionLook;FlightSoundMix;FlightPath" />
+    <StateTest Include="BreathStateTests;CameraImpactStateTests;ChaseCameraTests;ClawFinisherStateTests;CollisionImpactTests;CombatGeometryTests;ComebackStateTests;ControllerInputTests;EnemyPilotTests;EnemyRoleStateTests;FlightStateTests;HitConfirmStateTests;HomingMissileTests;KillSequenceStateTests;MultiBreathTests;PerfectRollTests;RepairCodeStateTests;RocksWeaponStateTests;RolePilotStateTests;TacticalStateTests;TargetLabelLayoutTests;ThreatBearingTests;WaveStateTests;WingLaserQueryTests;WingmanAttackPoseTests;WingmanStateTests;SmoothMotionTests;PropulsionLookTests;SmoothnessMeterTests;FlightPathTests;FlightSoundMixTests" />
     <Compile Include="@(StateClass->'$(DogfightRuntime)/%(Identity).cs')" Link="Runtime/%(Filename)%(Extension)" />
     <Compile Include="@(StateTest->'$(DogfightTests)/%(Identity).cs')" Link="Tests/%(Filename)%(Extension)" />
     <Compile Include="Shim/*.cs" />
+    <Compile Include="$(DogfightRuntime)/../OfflineFilm/FilmTrack.cs" Link="Runtime/FilmTrack.cs" />
+    <Compile Include="$(DogfightRuntime)/../OfflineFilm/FilmVoice.cs" Link="Runtime/FilmVoice.cs" />
+    <Compile Include="$(DogfightRuntime)/DogfightAudio.cs" Link="Runtime/DogfightAudio.cs" />
+    <Compile Include="FilmTrackTests.cs;FilmVoiceTests.cs" />
     <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.11.1" />
     <PackageReference Include="NUnit" Version="3.14.0" />
     <PackageReference Include="NUnit3TestAdapter" Version="4.6.0" />

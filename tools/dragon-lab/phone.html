@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b0b13">
+<meta name="color-scheme" content="dark">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<title>Nightly ship · Space Dragon</title>
+<style>
+* { box-sizing: border-box }
+:root { --accent: #c3adff; --rule: #302e3e; --muted: #b0adbf; --gutter: clamp(15px,4vw,42px) }
+body { margin: 0; background: radial-gradient(ellipse 70% 430px at 95% 0%, #211934 0%,transparent 92%), #0b0b13;
+       color: #f7f6fc; font: 16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif; min-height: 100vh }
+button { padding: 0; border: 0; background: transparent; color: inherit; font: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; touch-action: manipulation }
+button:focus-visible, #frame:has(input:focus-visible) { outline: 3px solid #95e8ff; outline-offset: -3px }
+button:active { opacity: .8 }
+svg { display: block; flex: none; fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; stroke-width: 1.7 }
+main { max-width: 1080px; margin: auto;
+  padding: max(18px, env(safe-area-inset-top)) max(var(--gutter),env(safe-area-inset-right)) max(30px, env(safe-area-inset-bottom)) max(var(--gutter),env(safe-area-inset-left)) }
+header, .wordmark, .heading, .toolbar, .tools, .modes, .icon, #status { display: flex; align-items: center }
+header, .heading, .toolbar { justify-content: space-between; gap: 12px }
+header { border-bottom: 1px solid var(--rule); padding: 0 0 16px }
+.wordmark { font-weight: 760; font-size: 12px; letter-spacing: .15em; gap: 8px; white-space: nowrap }
+.wordmark svg { color: var(--accent) }
+time { font-size: 13px; color: var(--muted); text-align: right; font-variant-numeric: tabular-nums }
+.heading { margin: 22px 0 18px; flex-wrap: wrap; row-gap: 7px }
+h1 { margin: 0; font-size: clamp(31px,5.2vw,46px); font-weight: 620; letter-spacing: -.055em; line-height: 1.1 }
+#status { color: var(--accent); font-size: 13px; font-weight: 560; gap: 8px; overflow-wrap: anywhere }
+#status::before { content: ""; flex: none; width: 6px; height: 6px; background: currentColor; border-radius: 100%; box-shadow: 0 0 12px #ba97ff99 }
+#status:empty { display: none }
+#window { position: relative; background: #05050a; border-radius: 14px; overflow: hidden; box-shadow: 0 0 0 1px #ffffff19 }
+#frame { position: relative; margin: auto; isolation: isolate; aspect-ratio: var(--ratio,1.77778); overflow: hidden;
+         -webkit-user-select: none; user-select: none; width: 100%; max-width: calc(66svh * var(--ratio,1.77778)) }
+#frame img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; pointer-events: none }
+#before { clip-path: inset(0 calc(100% - var(--cut)) 0 0) }
+[data-mode=before] #before { clip-path: none }
+[data-mode=after] #before, #viewer:not([data-mode=compare]) .split { display: none }
+#divider { position: absolute; left: var(--cut); width: 2px; top: 0; bottom: 0; transform: translateX(-50%);
+           background: white; box-shadow: 0 0 4px #0009 }
+#handle { position: absolute; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%;
+          left: clamp(17px,var(--cut),100% - 17px); top: max(28px,15%); transform: translate(-50%,-50%); background: #f6f3ff;
+          box-shadow: 0 1px 5px #0006; color: #1d162d }
+#frame:has(#slider:active) #handle { opacity: .35 }
+#slider { appearance: none; -webkit-appearance: none; position: absolute; inset: 0; margin: 0; height: 100%; width: 100%;
+          background: transparent; opacity: 0; cursor: ew-resize; touch-action: pan-y pinch-zoom }
+#slider::-webkit-slider-thumb { -webkit-appearance: none; width: 1px; height: 100% }
+#slider::-moz-range-thumb { width: 1px; height: 100%; border: none }
+.legend { position: absolute; top: 10px; padding: 4px 8px; border-radius: 5px; background: #090911bc;
+          color: white; font-size: 10px; font-weight: 650; letter-spacing: .11em; pointer-events: none }
+#left { left: 10px }
+#right { right: 10px }
+.toolbar { margin-top: 14px }
+.modes, .icon { border-radius: 12px; border: 1px solid #363342; background: #191923 }
+.modes { flex: 1; padding: 3px; max-width: 414px }
+.modes button { flex: 1 1 0; padding: 0 4px; min-height: 40px; border-radius: 9px; font-size: 14px; color: #d6d4df; font-weight: 540 }
+.modes button[aria-pressed=true] { background: var(--accent); color: #231637; font-weight: 650 }
+.tools { gap: 8px }
+.icon { justify-content: center; width: 48px; height: 48px }
+#zoom, #closeIcon { display: none }
+#views { display: flex; gap: 12px; overflow-x: auto; margin-top: 18px; padding: 2px 0 4px;
+         scroll-snap-type: x proximity; scrollbar-width: thin; scrollbar-color: var(--rule) transparent }
+#views:empty { display: none }
+#views button { width: min(145px,(100% - 24px) / 3); flex: none; align-self: start; border-radius: 10px; scroll-snap-align: start;
+                color: var(--muted); font-size: 13px; font-weight: 540; overflow-wrap: anywhere; line-height: 1.35 }
+#views img { display: block; width: 100%; aspect-ratio: 1.9; object-fit: contain; background: #05050a; margin-bottom: 6px;
+             border-radius: 10px; border: 2px solid #32313d; padding: 3px; opacity: .8 }
+#views button[aria-pressed=true] { color: var(--accent) }
+#views button[aria-pressed=true] img { border-color: var(--accent); opacity: 1 }
+footer { margin-top: 18px; border-top: 1px solid var(--rule); padding-top: 17px; max-width: 100%; overflow-wrap: anywhere }
+#revision { font: 600 12px/1.45 ui-monospace,SFMono-Regular,Consolas,monospace; letter-spacing: .055em; color: var(--accent) }
+p { margin: 6px 0 0; color: #d7d5e1; font-size: 15px; max-width: 68ch; line-height: 1.55 }
+.credit { margin-top: 20px; font-size: 12px; color: var(--muted); line-height: 1.65 }
+.credit a { color: #d1c4ea; text-underline-offset: 3px; text-decoration-color: #716189 }
+.expanded { overflow: hidden; background: #05050a }
+.expanded #viewer { display: grid; grid-template-rows: minmax(0,1fr) auto; position: fixed; inset: 0; z-index: 2; background: #05050a;
+                    padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left) }
+.expanded .toolbar { margin: 10px max(8px,3vw); gap: 8px; justify-content: center }
+.expanded #views, .expanded #openIcon, .expanded header, .expanded .heading, .expanded footer { display: none }
+.expanded #window { overflow: auto; overscroll-behavior: contain; border-radius: 0; box-shadow: none; display: flex; min-width: 0 }
+.expanded #frame { flex: none; max-width: none }
+.expanded #zoom { display: flex }
+.expanded #closeIcon { display: block }
+.zoomed #zoom { color: var(--accent); border-color: var(--accent) }
+.zoomed #handle { top: 50% }
+.zoomed #slider { clip-path: inset(0 max(0%,100% - var(--cut) - 25px) 0 max(0%,var(--cut) - 25px)) }
+.zoomed #window { cursor: grab }
+.zoomed #window:active { cursor: grabbing }
+@media (max-width: 374px) {
+  time { font-size: 12px }
+  .modes button { font-size: 13px }
+  .expanded .icon { width: 42px; height: 44px }
+  .tools { gap: 5px }
+}
+@media (max-height: 500px) and (orientation: landscape) {
+  main { padding-top: max(8px,env(safe-area-inset-top)) }
+  header { padding-bottom: 6px }
+  .heading { margin: 8px 0 }
+  h1 { font-size: 22px }
+  body:not(.expanded) #viewer { display: grid; grid-template-columns: minmax(0,1fr) max(42%,238px); gap: 14px; align-items: start }
+  body:not(.expanded) #window { grid-row: span 2 }
+  .toolbar, #views { margin: 0 }
+  .toolbar { gap: 6px }
+  .modes button { font-size: 12px }
+  .icon { width: 42px }
+}
+@media (hover:hover) {
+  .icon:hover, .modes button[aria-pressed=false]:hover { background: #2b2938 }
+  #views button:hover img { opacity: 1 }
+}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div class="wordmark">
+      <svg width="34" height="32" viewBox="0 0 40 36" aria-hidden="true" fill="none">
+        <path fill="currentColor" stroke="none" d="M1 3l18 6 9-7-3 7 9-2-4 5 9 5-3 5-7-4-10 1 6 5-15 10 5-8-8 2 8-9-10-7 11 2z"/>
+        <path fill="#130e21" stroke="none" d="M23 12l7 2-4 1zm-13-4 9 3 2 5z"/>
+      </svg>
+      SPACE DRAGON
+    </div>
+    <time id="date"></time>
+  </header>
+  <div class="heading"><h1>Nightly ship</h1><div id="status"></div></div>
+  <noscript>Open this preview in Safari or another browser with JavaScript enabled to compare the renders.</noscript>
+  <section id="viewer" data-mode="compare" aria-label="Ship comparison">
+    <div id="window">
+      <div id="frame" style="--cut:50%">
+        <img id="after" alt="" draggable="false">
+        <img id="before" alt="" draggable="false">
+        <span class="legend split" id="left">BEFORE</span>
+        <span class="legend split" id="right">AFTER</span>
+        <div class="split" id="divider"></div>
+        <div class="split" id="handle"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="m8 8-4 4 4 4m8-8 4 4-4 4"/></svg></div>
+        <input class="split" id="slider" type="range" min="0" max="100" value="50" aria-label="Reveal before image">
+      </div>
+    </div>
+    <div class="toolbar">
+      <div class="modes" role="group" aria-label="Display mode">
+        <button data-mode="before" aria-pressed="false">Before</button>
+        <button data-mode="compare" aria-pressed="true">Compare</button>
+        <button data-mode="after" aria-pressed="false">After</button>
+      </div>
+      <div class="tools">
+        <button class="icon" id="zoom" aria-label="Zoom in" aria-pressed="false">
+          <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M7 10h6"/><path id="plus" d="M10 7v6"/></svg>
+        </button>
+        <button class="icon" id="expand" aria-label="Expand comparison">
+          <svg id="openIcon" width="21" height="21" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6"/></svg>
+          <svg id="closeIcon" width="21" height="21" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19"/></svg>
+        </button>
+      </div>
+    </div>
+    <nav id="views" aria-label="Camera views"></nav>
+  </section>
+  <footer>
+    <div id="revision"></div>
+    <p id="summary"></p>
+    <div class="credit">
+      <a href="https://sketchfab.com/3d-models/free-dragon-character-3d-by-oscar-creativo-443971c0f42a49e5bedc0bfe2b544407" rel="noreferrer">Original dragon by OSCAR CREATIVO</a>
+      · <a href="https://creativecommons.org/licenses/by/4.0/" rel="noreferrer">CC BY 4.0</a><br>
+      Character FREE DRAGON By Oscar Creativo All rights reserved www.oscarcreativo.co<br>
+      Space Dragon adaptation · wing materials, armor and engines · Blender preview
+    </div>
+  </footer>
+</main>
+<script>
+"use strict";
+const data = {{DATA}};
+const el = id => document.getElementById(id);
+const frame = el('frame'), viewport = el('window'), slider = el('slider'), after = el('after'), before = el('before');
+const modes = document.querySelectorAll('button[data-mode]');
+let ratio = 16/9, expanded = false, zoomed = false;
+
+function resize() {
+  if (!expanded) { frame.style.width = ''; return; }
+  const fit = Math.min(viewport.clientWidth, viewport.clientHeight * ratio);
+  const width = zoomed ? Math.max(fit * 2, after.naturalWidth) : fit;
+  frame.style.width = width + 'px';
+  viewport.scrollLeft = (viewport.scrollWidth - viewport.clientWidth) / 2;
+  viewport.scrollTop = (viewport.scrollHeight - viewport.clientHeight) / 2;
+}
+
+function setZoom(enabled) {
+  zoomed = enabled;
+  document.body.classList.toggle('zoomed', enabled);
+  el('zoom').setAttribute('aria-pressed', enabled);
+  el('zoom').setAttribute('aria-label', enabled ? 'Zoom out' : 'Zoom in');
+  el('plus').style.display = enabled ? 'none' : '';
+  if (enabled) { slider.value = 50; setCut(); }
+  resize();
+}
+function expand(enabled) {
+  expanded = enabled;
+  document.body.classList.toggle('expanded', enabled);
+  el('expand').setAttribute('aria-label', enabled ? 'Close expanded comparison' : 'Expand comparison');
+  setZoom(false);
+  el('expand').focus({preventScroll: true});
+}
+el('expand').onclick = () => expand(!expanded);
+el('zoom').onclick = () => setZoom(!zoomed);
+window.addEventListener('resize', resize);
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape' && expanded) { if (zoomed) setZoom(false); else expand(false); }
+});
+
+// Touch uses native scrolling outside the handle. Mouse users can pan by dragging.
+let pan;
+viewport.onpointerdown = e => {
+  if (!zoomed || e.target === slider || e.pointerType !== 'mouse' || e.button !== 0) return;
+  pan = [e.clientX + viewport.scrollLeft, e.clientY + viewport.scrollTop];
+  viewport.setPointerCapture(e.pointerId);
+};
+viewport.onpointermove = e => {
+  if (pan) { viewport.scrollLeft = pan[0] - e.clientX; viewport.scrollTop = pan[1] - e.clientY; }
+};
+viewport.onlostpointercapture = () => { pan = null; };
+
+function setCut() {
+  const pct = Number(slider.value);
+  frame.style.setProperty('--cut', pct + '%');
+  slider.setAttribute('aria-valuetext', pct + '% before, ' + (100 - pct) + '% after');
+  el('left').hidden = pct < 28;
+  el('right').hidden = pct > 72;
+}
+slider.oninput = setCut;
+setCut();
+for (const button of modes) {
+  button.onclick = () => {
+    const mode = button.dataset.mode;
+    el('viewer').dataset.mode = mode;
+    for (const b of modes) b.setAttribute('aria-pressed', b === button);
+    if (mode === 'compare') {
+      slider.value = 50;
+      setCut();
+      if (zoomed) resize();
+    }
+  };
+}
+
+function select(index) {
+  const view = data.views[index];
+  after.alt = view.name + ' after';
+  before.alt = view.name + ' before';
+  after.onload = () => {
+    ratio = after.naturalWidth / after.naturalHeight;
+    frame.style.setProperty('--ratio', ratio);
+    resize();
+  };
+  before.src = view.before;
+  after.src = view.after;
+  Array.from(el('views').children).forEach((b,i) => b.setAttribute('aria-pressed', i === index));
+}
+for (const key of ['date','status','summary']) el(key).textContent = data[key] ?? '';
+el('revision').textContent = data.revision ?? '';
+data.views.forEach((view, i) => {
+  if (data.views.length < 2) return;
+  const button = document.createElement('button');
+  const thumb = document.createElement('img');
+  thumb.src = view.after;
+  thumb.alt = '';
+  button.append(thumb, document.createTextNode(view.name));
+  button.onclick = () => select(i);
+  el('views').append(button);
+});
+select(0);
+</script>
+</body>
+</html>

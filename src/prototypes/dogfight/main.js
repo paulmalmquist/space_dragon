@@ -1,3 +1,4 @@
+import { labelReference } from '../../reference-label.ts';
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
@@ -27,6 +28,8 @@ import { BreathPower, BREATH_CONFIG, RESERVED_FLIGHT_CODES } from './systems/bre
 import { CrashSequence, sweepAsteroidImpact, evaluateImpact } from './systems/crash.js';
 import { HUD } from './ui/hud.js';
 import './style.css';
+
+labelReference('Dogfight');
 
 const $ = id => document.getElementById(id);
 const assetBase = `${import.meta.env.BASE_URL}assets/dogfight/`;

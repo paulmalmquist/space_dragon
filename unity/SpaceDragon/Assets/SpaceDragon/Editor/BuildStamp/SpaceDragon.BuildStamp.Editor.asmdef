@@ -1,0 +1,7 @@
+{
+  "name": "SpaceDragon.BuildStamp.Editor",
+  "rootNamespace": "SpaceDragon.Editor.BuildStamp",
+  "references": ["SpaceDragon.BuildStamp"],
+  "includePlatforms": ["Editor"],
+  "autoReferenced": true
+}

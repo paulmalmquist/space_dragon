@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang=en>
+<head>
+<meta charset=utf-8>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="icon" href="data:,">
+<title>Little Lights • Toy box one</title>
+<style>
+*{box-sizing:border-box} [hidden]{display:none!important}
+body{margin:0;background:radial-gradient(ellipse at top,#203554,#0a1226 76%);color:#fff4cf;min-height:100dvh;font:15px system-ui,sans-serif;text-align:center}
+button,canvas{cursor:pointer;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+button{color:inherit;background:#263654;font:inherit;font-weight:650;border:0;border-radius:16px;padding:10px 14px}
+button:hover,button:focus-visible{background:#375574;outline:2px solid #ffe083}
+#shelf{max-width:980px;margin:auto;padding:6vh 16px}
+h1{font:bold clamp(40px,7vw,82px) Georgia;margin:12px auto 30px;letter-spacing:-.045em}
+small{letter-spacing:.26em;text-transform:uppercase;color:#84d4c4;font-size:12px;font-weight:700}
+#choices{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+article{background:#1b2944;border-radius:22px;overflow:hidden;padding-bottom:14px}
+article canvas{width:100%;display:block;cursor:auto}
+h2{font:600 21px Georgia;margin:18px 0}
+article button{margin:4px;width:88%;background:#314969}
+article button:first-of-type,#enable{background:#ffdc8d;color:#282136}
+p{color:#b9c6dd;line-height:1.65;max-width:545px;margin:24px auto}
+header,footer,nav{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:6px;padding:6px}
+header button,footer button{padding:7px 10px;font-size:13px;border-radius:10px}
+header{color:#bcd2de}footer{color:#a6bfd2;font-size:13px;max-width:980px;margin:auto}
+#scene{width:min(100%,max(46vw,calc((100dvh - 235px)*16/9)),1120px);border-radius:22px;display:block;margin:auto}
+nav{padding:14px 0;gap:3vw}
+nav button{border-radius:99px;background:#96ead7;color:#122139;min-width:clamp(72px,14vw,130px);height:clamp(66px,11vh,100px);box-shadow:0 6px #437b8b;transition:transform .1s}
+nav button:hover,nav button:focus-visible{background:#cbf9f2}
+nav #act{background:#ffdc89;box-shadow:0 6px #bd7946;width:min(46vw,220px)}
+nav button.down,nav #act.down{transform:translateY(5px) scale(.97);box-shadow:0 1px #876140;filter:brightness(1.2)}
+svg{width:46px;height:46px;vertical-align:middle}
+dialog{color:inherit;background:#172644;border:1px solid #456585;border-radius:22px;padding:24px;max-width:min(440px,92vw)}
+dialog::backdrop{background:#091020df}
+#status{font-size:12px;color:#92e5ca;min-height:16px}
+@media(max-width:700px){#choices{grid-template-columns:1fr}article canvas{float:left;width:40%;margin:8% 2%}article button{width:48%;padding:8px;font-size:14px}h2{font-size:17px;margin:12px}article{padding-bottom:6px}#shelf{padding-top:22px}header,footer{gap:4px}header button,footer button{font-size:12px}#scene{border-radius:8px}}
+@media(orientation:landscape) and (max-height:540px){#scene{width:min(73vw,calc((100dvh - 54px)*16/9));margin-left:1vw}nav{position:absolute;right:1vw;top:14vh;width:23vw;flex-direction:column;gap:12px}nav button,nav #act{width:20vw;height:20vh;min-width:0}svg{height:38px}}
+</style>
+</head>
+<body>
+<main id=shelf>
+<small>✦ &nbsp; Toy box one &nbsp; ✦</small><h1>Little Lights</h1>
+<section id=choices></section>
+<p>Grown-ups, choose a version. Try “Let’s see what happens.”<br>Space or the bottom face button plays. Use ← → on the street.<br>Tap the pictures in play or use the big buttons.</p>
+</main>
+<section id=play hidden>
+<header><button id=home>☰ Toys</button><span id=which></span><button id=again>↻ Restart</button><button id=help>Help along</button><button id=fallback hidden>Use button</button></header>
+<canvas id=scene width=960 height=540></canvas>
+<nav><button id=left aria-label="Step back"></button><button id=act aria-label="Play"></button><button id=right aria-label="Step right"></button></nav>
+<footer><span>Notes</span><span id=events></span><span>Again?</span><button data-note="yes">Yes</button><button data-note="no">No</button><button id=copy>Copy notes</button></footer>
+<div id=status aria-live=polite></div>
+</section>
+<dialog id=consent>
+<h2>For grown-ups</h2>
+<p>Use room loudness to paint? Ordinary talking is enough. Sound stays in this tab and is never recorded. Leaving the toy or hiding the page turns the microphone off.</p>
+<button id=enable>Turn on microphone</button> <button id=instead>Use button</button>
+</dialog>
+<script>
+'use strict';
+// LITTLE_LIGHTS_OFFLINE_V1
+/* bundle */
+</script>
+</body>
+</html>

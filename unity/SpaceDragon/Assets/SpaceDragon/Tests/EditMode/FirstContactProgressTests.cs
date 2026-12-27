@@ -71,20 +71,25 @@ namespace SpaceDragon.FirstContact.Tests
             }
         }
 
-        private sealed class MemoryStore : IContactPreferenceStore
+        internal sealed class MemoryStore : IContactPreferenceStore
         {
             public readonly Dictionary<string, string> Values = new Dictionary<string, string>();
             public int Writes;
             public int Flushes;
-            public bool FailWrites;
-            public bool HasKey(string key) => Values.ContainsKey(key);
+            public bool FailWrites, DropWrites, FailFlush, FailReads;
+            public bool HasKey(string key) => FailReads ? throw new InvalidOperationException("Synthetic read failure") : Values.ContainsKey(key);
             public string Read(string key) => Values[key];
             public void Write(string key, string value)
             {
                 if (FailWrites) throw new InvalidOperationException("Synthetic storage failure");
-                Values[key] = value; Writes++;
+                if (!DropWrites) Values[key] = value;
+                Writes++;
             }
-            public void Flush() { Flushes++; }
+            public void Flush()
+            {
+                Flushes++;
+                if (FailFlush) throw new InvalidOperationException("Synthetic flush failure");
+            }
         }
 
         [Test]
@@ -107,17 +112,174 @@ namespace SpaceDragon.FirstContact.Tests
         [Test]
         public void FutureSaveAndMalformedSaveStayUntouched()
         {
-            foreach (string original in new[] { "{\"schemaVersion\":99}", "not json" })
+            foreach (string original in new[] { "{\"schemaVersion\":99}", "not json", "{}", "{\"humBeat\":6}" })
             {
                 var store = new MemoryStore();
                 store.Values[FirstContactStorage.SaveKey] = original;
                 var storage = new FirstContactStorage(store);
                 var checkpoint = storage.Load();
+                Assert.That(storage.Blocked, Is.True);
                 Assert.That(checkpoint.podRewardCount, Is.Zero);
                 Assert.That(storage.Save(checkpoint), Is.False);
                 Assert.That(store.Values[FirstContactStorage.SaveKey], Is.EqualTo(original));
                 Assert.That(store.Writes, Is.Zero);
             }
+        }
+
+        [Test]
+        public void AnUnreadableSlotMustBeReopenedBeforeItCanStartTheChapter()
+        {
+            var store = new MemoryStore { FailReads = true };
+            Assert.That(FirstContactStorage.CanResumeStory(store, false), Is.False);
+            var old = new FirstContactStorage(store);
+            var initial = old.Load();
+            Assert.That(old.Blocked, Is.True);
+            store.FailReads = false;
+            Assert.That(FirstContactStorage.CanResumeStory(store, false), Is.True);
+            Assert.That(old.Save(initial), Is.False);
+            Assert.That(store.Writes, Is.Zero);
+        }
+
+        [Test]
+        public void AnOlderMapSessionCannotUndoAnInstallationOnQuit()
+        {
+            var slot = new MemoryStore();
+            var storage = new FirstContactStorage(slot);
+            var journey = FirstContactProgress.Restore(storage.Load());
+            journey.SkipReveal();
+            journey.TryOpenPod(true);
+            journey.TryStoreScan(true, 1);
+            journey.TryLinkMap(true);
+            Assert.That(storage.Save(journey.CreateCheckpoint()), Is.True);
+            var older = new FirstContactStorage(slot);
+            var map = older.Load();
+
+            for (var stage = BlocksStage.Map; stage < BlocksStage.Complete; stage++)
+            {
+                Assert.That(stage == BlocksStage.Sort ? journey.FinishTogether() :
+                    journey.TryMissionAction(stage, true), Is.True);
+                Assert.That(storage.Save(journey.CreateCheckpoint()), Is.True);
+            }
+
+            int writes = slot.Writes, flushes = slot.Flushes;
+            string complete = slot.Values[FirstContactStorage.SaveKey];
+            Assert.That(older.Save(map), Is.False);
+            Assert.That(older.Notice, Does.Contain("session"));
+            Assert.That(older.Save(map), Is.False);
+            Assert.That(slot.Writes, Is.EqualTo(writes));
+            Assert.That(slot.Flushes, Is.EqualTo(flushes));
+            Assert.That(slot.Values[FirstContactStorage.SaveKey], Is.EqualTo(complete));
+            var resumed = FirstContactProgress.Restore(new FirstContactStorage(slot).Load());
+            resumed.SkipReveal();
+            Assert.That(resumed.TryMissionAction(BlocksStage.Install, true), Is.False);
+            Assert.That(resumed.PodRewardCount, Is.EqualTo(1));
+            Assert.That(resumed.InstallCount, Is.EqualTo(1));
+            Assert.That(resumed.SosNotesRestored, Is.EqualTo(1));
+        }
+
+        [TestCase("{\"schemaVersion\":99}")]
+        [TestCase("invalid")]
+        public void UnreadOrReplacedSlotIsNeverOverwritten(string other)
+        {
+            var slot = new MemoryStore();
+            var session = new FirstContactStorage(slot);
+            var original = session.Load();
+            slot.Values[FirstContactStorage.SaveKey] = other;
+            Assert.That(session.Save(original), Is.False);
+            Assert.That(new FirstContactStorage(slot).Save(original), Is.False);
+            Assert.That(slot.Values[FirstContactStorage.SaveKey], Is.EqualTo(other));
+            Assert.That(slot.Writes, Is.Zero);
+            Assert.That(slot.Flushes, Is.Zero);
+        }
+
+        [Test]
+        public void RemovedCheckpointIsNotRecreatedByAnOldSession()
+        {
+            var slot = new MemoryStore();
+            var storage = new FirstContactStorage(slot);
+            var save = storage.Load();
+            Assert.That(storage.Save(save), Is.True);
+            slot.Values.Remove(FirstContactStorage.SaveKey);
+            Assert.That(storage.Save(save), Is.False);
+            Assert.That(slot.HasKey(FirstContactStorage.SaveKey), Is.False);
+            Assert.That(slot.Writes, Is.EqualTo(1));
+        }
+
+        [TestCase(false)]
+        [TestCase(true)]
+        public void FailedSaveCanRetryWithoutLosingThePod(bool failFlush)
+        {
+            var slot = new MemoryStore { DropWrites = !failFlush, FailFlush = failFlush };
+            var storage = new FirstContactStorage(slot);
+            var journey = FirstContactProgress.Restore(storage.Load());
+            journey.SkipReveal();
+            journey.TryOpenPod(true);
+            var checkpoint = journey.CreateCheckpoint();
+            Assert.That(storage.Save(checkpoint), Is.False);
+            Assert.That(storage.Notice, Does.Contain("session"));
+            slot.DropWrites = slot.FailFlush = false;
+            Assert.That(storage.Save(checkpoint), Is.True);
+            Assert.That(new FirstContactStorage(slot).Load().podRewardCount, Is.EqualTo(1));
+            Assert.That(slot.Flushes, Is.EqualTo(2));
+        }
+
+        [TestCase("read")]
+        [TestCase("write")]
+        [TestCase("drop")]
+        [TestCase("flush")]
+        public void OnlyAnInterruptedSaveRetriesTheCapturedProgress(string fault)
+        {
+            var slot = new MemoryStore();
+            var storage = new FirstContactStorage(slot);
+            var journey = FirstContactProgress.Restore(storage.Load());
+            Assert.That(storage.RetryPending(), Is.False);
+            Assert.That(slot.Writes, Is.Zero);
+            journey.SkipReveal();
+            journey.TryOpenPod(true);
+            var checkpoint = journey.CreateCheckpoint();
+            slot.FailReads = fault == "read";
+            slot.FailWrites = fault == "write";
+            slot.DropWrites = fault == "drop";
+            slot.FailFlush = fault == "flush";
+            Assert.That(storage.Save(checkpoint), Is.False);
+            checkpoint.podRewardCount = 0;
+            slot.FailReads = slot.FailWrites = slot.DropWrites = slot.FailFlush = false;
+            Assert.That(storage.RetryPending(), Is.True);
+            int writes = slot.Writes, flushes = slot.Flushes;
+            Assert.That(storage.RetryPending(), Is.False);
+            Assert.That(slot.Writes, Is.EqualTo(writes));
+            Assert.That(slot.Flushes, Is.EqualTo(flushes));
+            Assert.That(new FirstContactStorage(slot).Load().podRewardCount, Is.EqualTo(1));
+        }
+
+        [Test]
+        public void AFailedReadDoesNotAllowReplacingChangedProgressOnRetry()
+        {
+            var slot = new MemoryStore();
+            var storage = new FirstContactStorage(slot);
+            var checkpoint = storage.Load();
+            slot.FailReads = true;
+            Assert.That(storage.Save(checkpoint), Is.False);
+            slot.FailReads = false;
+            slot.Values[FirstContactStorage.SaveKey] = "{\"schemaVersion\":99}";
+            Assert.That(storage.RetryPending(), Is.False);
+            Assert.That(storage.RetryPending(), Is.False);
+            Assert.That(slot.Writes, Is.Zero);
+        }
+
+        [Test]
+        public void AFailedFlushCannotAuthorizeReplacingSomeoneElsesCheckpoint()
+        {
+            var slot = new MemoryStore { FailFlush = true };
+            var storage = new FirstContactStorage(slot);
+            var checkpoint = storage.Load();
+            Assert.That(storage.Save(checkpoint), Is.False);
+            slot.FailFlush = false;
+            const string future = "{\"schemaVersion\":99}";
+            slot.Values[FirstContactStorage.SaveKey] = future;
+            Assert.That(storage.Save(checkpoint), Is.False);
+            Assert.That(slot.Values[FirstContactStorage.SaveKey], Is.EqualTo(future));
+            Assert.That(slot.Writes, Is.EqualTo(1));
         }
 
         [Test]

@@ -1,0 +1,68 @@
+#if UNITY_EDITOR || UNITY_STANDALONE_WIN
+using System;
+using System.Collections;
+using UnityEngine;
+
+namespace SpaceDragon.FirstContact
+{
+    public sealed partial class FirstContactExperience
+    {
+        // Walk the upper floor in the game's cutaway before the chapter takes
+        // over. Live movement, collisions and the stairs action all run here.
+        IEnumerator FromBedroom()
+        {
+            if (!StoryNight.Wanted || planData == null || home == null)
+            {
+                OfflineFilm.Fail("Missing the home walk or chapter");
+                yield break;
+            }
+            BeginWalk();
+            int bedroom = Array.FindIndex(planData.floors[1].rooms, room => room.name == "Left bedroom");
+            if (walk == null || !walk.VisitStairs() || !walk.ChangeFloor() || !walk.VisitRoom(bedroom))
+            {
+                OfflineFilm.Fail("Bedroom unavailable");
+                yield break;
+            }
+            var ambience = StoryNight.Bedroom(transform);
+            const float dt = 1f / 60;
+            TickWalk(default, dt);
+            yield return null;
+            OfflineFilm.Begin();
+            OfflineFilm.Mark("bedroom");
+            for (int i = 0; i < 90; i++)
+            {
+                TickWalk(new Controls { look = new Vector2(.12f, -.08f) }, dt);
+                ambience(dt);
+                yield return null;
+            }
+            foreach (Vector2 point in new[] {
+                new Vector2(7.1f, 36), new Vector2(7.1f, 28), new Vector2(14, 28),
+                new Vector2(15.5f, 36), new Vector2(14.5f, 30), new Vector2(20.8f, 30) })
+            {
+                for (int i = 0; i < 160; ++i)
+                {
+                    Vector2 remaining = point - new Vector2(walk.Feet.x, walk.Feet.d);
+                    if (remaining.sqrMagnitude < .025f) break;
+                    var direction = Quaternion.Euler(0, -walkYaw, 0) * new Vector3(remaining.x, 0, -remaining.y).normalized;
+                    TickWalk(new Controls { movement = new Vector2(direction.x, direction.z) }, dt);
+                    ambience(dt);
+                    yield return null;
+                }
+                if (walk.Level == 1 && walk.OnStairs)
+                {
+                    TickWalk(new Controls { interact = true }, dt);
+                    if (walk.Level != 0) { OfflineFilm.Fail("Stairs unavailable"); yield break; }
+                    OfflineFilm.Mark("downstairs");
+                    ambience(dt);
+                    yield return null;
+                }
+            }
+            if (walk.Level != 0 || walk.Room != "Living") { OfflineFilm.Fail("Missed the living room"); yield break; }
+            for (int i = 0; i < 36; ++i) { ambience(dt); yield return null; }
+            OfflineFilm.Pause();
+            EndWalk(false);
+            StoryNight.Begin(gameplayCamera, player.transform);
+        }
+    }
+}
+#endif

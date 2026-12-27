@@ -1,0 +1,15 @@
+# Ship study 01 · 24 December 2026
+
+[First pictures](https://github.com/paulmalmquist/space_dragon/tree/417fa40baab5678af4a8fa96f92e2b6e06b57d1f/ship) · [Latest](https://github.com/paulmalmquist/space_dragon/tree/ship-gallery/ship) · [Run and undo](../../../tools/dragon-lab/README.md)
+
+**Owner scope.** Paul explicitly delegated the dragon spaceship's nightly visual iteration and judging. This is a narrow exception to the [protected list](../../decisions/2026-12-24-assets-without-review.md) for independent ship studies. It leaves the [chosen anatomy and glide](../../decisions/2026-11-01-dragon-shaped-spacecraft.md), source, rig, motion, family, other protected items, integration branch and release untouched.
+
+**IMPLEMENTED.** Blender reads the existing Oscar v001 and mechanical v004 exports, applies the held Glide at time zero and reconstructs the engine casings at the two wing sockets. The baseline is a matching Blender approximation of the runtime alloy and unboosted housings. Neither view includes Unity's moving exhaust or combat effects. The new recipe adds a staggered alloy finish, a thin stripe and segmented nozzle petals around concentric recessed emitters. See the [references](../../../tools/dragon-lab/sources.json) and [credits](../../../tools/dragon-lab/CREDIT.md). The wing shader is a fixed-pose study. The engine GLB is separate. It is not a runtime replacement.
+
+**VERIFIED.** Both LFS checksums matched. Compared three angles per version in Blender 4.3.2 Cycles at 1200 pixels wide and 16 samples. The first design draft had an unconvincing flat exhaust disc. The revised hardware won both blind comparisons in both orders. Each reader first scored 10/10 on the existing exam. [Ballots and digests](https://github.com/paulmalmquist/space_dragon/blob/417fa40baab5678af4a8fa96f92e2b6e06b57d1f/ship/review.json) include the actual observations. The separate pod export measures 11,504 triangles for the pair versus 720 for the reconstructed original. Its 182 individual mesh nodes need batching and lighter distance versions before any game trial. A second preparation rebuilt the accepted pod GLB byte for byte, then challenged the wing roughness. That rehearsal has no effect on the saved winner. Six offline test groups cover bounds, repetition, stale evidence, rejection, duplicate sessions and rollback of losing trials. Chromium checked the offline phone viewer at six viewport sizes and simulated touch interactions.
+
+**Human REVIEWED** remains open. No routine human decision is required for the studies. **NOT TESTED** in Unity, in a player, on a physical iPhone or Lenovo, or across consecutive unattended nights. The loop uses cloud task compute and the existing repository. No Railway service, agent, subscription, deployment or shared cap was changed.
+
+## Tracking updates
+
+SD-086, SD-151 and SD-152 cover this isolated lab. Preserve the global protected list and the default-off asset slots. Before any playable change, verify animation, shader parity, the complete scene and rendering cost in Unity.

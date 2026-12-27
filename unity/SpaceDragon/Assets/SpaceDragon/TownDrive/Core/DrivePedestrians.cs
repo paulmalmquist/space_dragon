@@ -15,12 +15,29 @@ namespace SpaceDragon.TownDrive
         public int appearance, side, sectionIndex;
         public double x, z, yaw, walkPhase, heightScale, speed;
     }
-    /// <summary>Port of the sidewalk-only distance-driven patrols; no wall-clock or collision actor.</summary>
+    /// <summary>Distance-driven sidewalk patrols with turns kept clear of driveway aprons.</summary>
     public sealed class DrivePedestrians
     {
         public readonly DrivePedestrian[] Population;
         private readonly DriveRoute route;
         private const double Radius = .34;
+        // A turn takes another .34 m beyond each end. Keep both the turn
+        // and a .29 m body off the garage apron, gate and road junctions.
+        private static (double start, double end) Sidewalk(int section, int slot, int side, double center)
+        {
+            if (section == 0)
+            {
+                // The two sides of the entrance boulevard have different gaps.
+                if (slot == 0) return side == 1 ? (121.5, 128.0) : (58.5, 66.7);
+                return side == 1 ? (251.5, 287.5) : (228.5, 248.3);
+            }
+            // Three homes per 100 m, garages staggered about 5 m from the
+            // lot centers. Walk in one of the clear gaps between aprons.
+            double middle = Math.Floor((center + side * 5) / 100) * 100 + 50 - side * 5;
+            double gap = middle + (center < middle ? -16.5 : 16.5);
+            return (gap - 10, gap + 10);
+        }
+
         public DrivePedestrians(DriveRoute route)
         {
             this.route = route;
@@ -36,10 +53,12 @@ namespace SpaceDragon.TownDrive
                     int serial = people.Count, index = slot % spans.Length;
                     var span = spans[index];
                     int slots = (int)Math.Ceiling((double)(perSide - index) / spans.Length);
-                    double slotLength = (span.toS - span.fromS) / slots, length = Math.Min(82, slotLength - 8);
-                    double start = span.fromS + (slot / spans.Length) * slotLength + (slotLength - length) / 2;
+                    double slotLength = (span.toS - span.fromS) / slots;
+                    double center = span.fromS + (slot / spans.Length + .5) * slotLength;
+                    var (start, end) = Sidewalk(section, slot, side, center);
+                    double length = end - start;
                     people.Add(new DrivePedestrian { id = "walker." + route.Data.sections[section].id + "." + slot + "." + (side == 1 ? "right" : "left"),
-                        sectionIndex = section, side = side, startS = start, endS = start + length,
+                        sectionIndex = section, side = side, startS = start, endS = end,
                         speed = 1.12 + (serial * 7 % 6) * .055,
                         phaseDistance = DriveMath.Wrap(serial * 37.19 + (side == -1 ? length : 0), 2 * length + 2 * Math.PI * Radius),
                         appearance = (serial + slot) % 2, heightScale = .96 + (serial % 5) * .02 });

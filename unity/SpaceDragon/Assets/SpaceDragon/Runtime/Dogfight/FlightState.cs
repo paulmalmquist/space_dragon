@@ -61,6 +61,15 @@ namespace SpaceDragon.Dogfight
         public float YawRate { get; private set; } // Radians/sec, positive right.
         public float PitchRate { get; private set; } // Radians/sec, positive up.
         public float Bank { get; private set; } // Radians, visual only.
+        /// <summary>Radians per second the visual bank is changing. Zero while a roll holds it.</summary>
+        public float BankVelocity => bankVelocity;
+        /// <summary>Presentation only. On: the visual bank follows a critically damped spring, so a quick
+        /// steer reversal eases through level instead of snapping its tilt speed in one frame.
+        /// The encounter copies this from DogfightTuning.EnableSmoothBank.</summary>
+        public bool SmoothBank = true;
+        /// <summary>Spring rate relative to BankResponse; 1.7 settles in about the same time as the old filter.</summary>
+        public const float SmoothBankRateScale = 1.7f;
+        private float bankVelocity;
         public float RollAngle { get; private set; } // Radians, visual only; never applied to Rotation.
         public bool Boosting { get; private set; }
         public bool BoostLocked { get; private set; }
@@ -80,7 +89,6 @@ namespace SpaceDragon.Dogfight
         public float BreakCooldown { get; private set; }
         public string LastManeuverRejection { get; private set; }
         private Vector3 cruiseVelocity;
-        private Quaternion rollBasis;
         private int rollDirection, breakDirection;
         private bool heldBreakMode, breakButtonHeld, breakExhaustedUntilRelease;
         private float rechargeDelay, evasionRechargeDelay, rollBank;
@@ -89,13 +97,21 @@ namespace SpaceDragon.Dogfight
         public FlightState(FlightTuning tuning = null) { Tuning = tuning ?? new FlightTuning(); Tuning.Validate(); Reset(); }
         internal static bool Finite(float value) => !float.IsNaN(value) && !float.IsInfinity(value);
         private static float Damp(float current, float target, float response, float dt) => Mathf.Lerp(current, target, 1 - Mathf.Exp(-response * dt));
+        // Exact step of a critically damped spring: no overshoot, and the same path at any frame rate.
+        internal static float Spring(float current, ref float velocity, float target, float rate, float dt)
+        {
+            if (dt <= 0 || rate <= 0) return current;
+            float offset = current - target, decay = Mathf.Exp(-rate * dt), carry = (velocity + rate * offset) * dt;
+            velocity = (velocity - rate * carry) * decay;
+            return target + (offset + carry) * decay;
+        }
 
         public void Reset()
         {
             Position = Vector3.zero; Rotation = Quaternion.identity; Speed = CruiseSpeed = Tuning.CruiseSpeed;
-            Velocity = cruiseVelocity = Vector3.forward * Speed; RollOffset = Vector3.zero; rollBasis = Quaternion.identity;
+            Velocity = cruiseVelocity = Vector3.forward * Speed; RollOffset = Vector3.zero;
             YawRate = PitchRate = Bank = RollAngle = RollElapsed = BreakElapsed = RollCooldown = BreakCooldown = 0;
-            rechargeDelay = evasionRechargeDelay = rollBank = 0; rollDirection = breakDirection = 0;
+            rechargeDelay = evasionRechargeDelay = rollBank = bankVelocity = 0; rollDirection = breakDirection = 0;
             BoostEnergy = Tuning.BoostCapacity; EvasionEnergy = Tuning.EvasionCapacity;
             Boosting = BoostLocked = RollActive = BreakActive = false;
             heldBreakMode = breakButtonHeld = breakExhaustedUntilRelease = false;
@@ -122,7 +138,7 @@ namespace SpaceDragon.Dogfight
             RollActive = BreakActive = Boosting = false;
             heldBreakMode = false;
             RollOffset = Vector3.zero; RollAngle = Bank = YawRate = PitchRate = RollElapsed = BreakElapsed = 0;
-            rollDirection = breakDirection = 0; rollBank = 0; rollBasis = Rotation;
+            rollDirection = breakDirection = 0; rollBank = 0; bankVelocity = 0;
         }
 
         private bool AcceptManeuver(int direction, float cost)
@@ -138,7 +154,7 @@ namespace SpaceDragon.Dogfight
         {
             if (!AcceptManeuver(direction, Tuning.RollCost)) return false;
             RollActive = true; RollElapsed = 0; rollDirection = direction; RollSerial++;
-            rollBasis = Rotation; rollBank = Bank; RollOffset = Vector3.zero; return true;
+            rollBank = Bank; bankVelocity = 0; RollOffset = Vector3.zero; return true;
         }
         public bool RequestBreak(int direction)
         {
@@ -278,7 +294,9 @@ namespace SpaceDragon.Dogfight
             // degrees; full revolutions remain the separately paid roll maneuver.
             if (!RollActive && Finite(input.IndependentBankRadians) && input.IndependentBankRadians != 0)
                 bankTarget = Mathf.Clamp(input.IndependentBankRadians, -Mathf.PI * .5f, Mathf.PI * .5f);
-            Bank = RollActive ? rollBank : Damp(Bank, bankTarget, Tuning.BankResponse, dt);
+            if (RollActive) { Bank = rollBank; bankVelocity = 0; }
+            else if (SmoothBank) Bank = Spring(Bank, ref bankVelocity, bankTarget, Tuning.BankResponse * SmoothBankRateScale, dt);
+            else { float before = Bank; Bank = Damp(Bank, bankTarget, Tuning.BankResponse, dt); bankVelocity = dt > 0 ? (Bank - before) / dt : 0; }
             UpdateRoll(dt); UpdateBreak(dt);
         }
         private void UpdateEvasion(float dt)
@@ -299,15 +317,28 @@ namespace SpaceDragon.Dogfight
         private void UpdateRoll(float dt)
         {
             if (!RollActive) { RollCooldown = Mathf.Max(0, RollCooldown - dt); return; }
+            float remaining = Tuning.RollDuration - RollElapsed;
             RollElapsed = Mathf.Min(Tuning.RollDuration, RollElapsed + dt);
             if (Tuning.RollDuration - RollElapsed < Epsilon) RollElapsed = Tuning.RollDuration;
             float t = RollElapsed / Tuning.RollDuration, eased = RollProgress(t);
             float angle = eased * Mathf.PI * 2; RollAngle = -rollDirection * angle;
-            Vector3 offset = t >= 1 ? Vector3.zero : rollBasis * new Vector3(rollDirection * Tuning.RollRadius * Mathf.Sin(angle), Tuning.RollRadius * (1 - Mathf.Cos(angle)), 0);
+            // Trace a loop on the requested side, clockwise for E and counterclockwise for Q.
+            // The outbound arc rises above the return arc. A shallow dip (10 cm at the
+            // default radius) keeps the center in view even if the pilot zooms mid-roll.
+            // Use the current steering frame so a tight turn cannot send the dodge aft.
+            float outwards = Tuning.RollRadius * (1 - Mathf.Cos(angle));
+            Vector3 offset = t >= 1 ? Vector3.zero : Rotation * new Vector3(
+                rollDirection * .75f * outwards, .5f * outwards + .3f * Tuning.RollRadius * Mathf.Sin(angle), 0);
             Vector3 delta = offset - RollOffset; Position += delta;
-            if (dt > 0) Velocity += delta / dt;
             RollOffset = offset;
-            if (t >= 1) { RollActive = false; RollAngle = 0; RollCooldown = Tuning.RollCooldown; RollsCompleted++; }
+            // The exit tangent is straight ahead. Do not carry the last chord's
+            // sideways velocity into targeting or charge cooldown for leftover time.
+            if (t < 1) Velocity += delta / dt;
+            else
+            {
+                RollActive = false; RollAngle = 0; RollsCompleted++;
+                RollCooldown = Mathf.Max(0, Tuning.RollCooldown - Mathf.Max(0, dt - remaining));
+            }
         }
         private void UpdateBreak(float dt)
         {

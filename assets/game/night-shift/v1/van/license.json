@@ -1,0 +1,92 @@
+{
+  "helpers": [
+    {
+      "path": "assets/source/night-shift/v1/forge.py",
+      "sha256": "4fa52986e3f380d70647a39e69883f616114849d891bff16c4c40b7ee1564fd8"
+    }
+  ],
+  "slot": "traffic.van",
+  "version": 1,
+  "route": "build",
+  "costUSD": 0,
+  "author": "Space Dragon project, Claude procedural source",
+  "license": "Original project work for Space Dragon. No third-party model.",
+  "source": {
+    "path": "assets/source/night-shift/v1/cars.py",
+    "sha256": "be8e7ba593777a64dcd30b38745f852f3c73fc756b056b5e083f50ddb12e2b47"
+  },
+  "reference": "src/game/drive/traffic-visuals.ts / traffic van",
+  "materials": [],
+  "conversion": "Static glTF 2.0, right-handed Y up, meters, centered at floor. Three independent levels.",
+  "briefHash": "9e4eb0a39231f74d029be1717a4e262b044be686fe54f15df0666550e29d9a18",
+  "files": {
+    "lod0.bin": "df8425ca51eb0d0d9c3b2a37a64302594d8b75a0fd338aea7eada7273ba0dada",
+    "lod0.gltf": "5025811641ec43984c324dcfe419feb579a7cd97289828ec48579ee514760b10",
+    "lod1.bin": "88cb0a9b89e87e59df80afd3de3f7bf3248a67341486a00efaca92e6da1c8a36",
+    "lod1.gltf": "b4c81bfa5da6ffe4e7f19c84ec2d78b4128583ff61022f5fa2dff72fb766e41c",
+    "lod2.bin": "21ab217ac42a09fbda8e117da4befdc05d77fcb4ad7d885a36bf85deee5c7fe5",
+    "lod2.gltf": "6d7a0406785ea48084820d2e4e64353811d070ff353b770037fe0c9089b332ae",
+    "van-color.jpg": "604371d5a18d45a04c739773ac5cd2f5ff2c29943be74c3a9a684c9e6c27ac3e",
+    "van-normal.jpg": "2fefec471b5858e3e7c7bd16b00c08dc7f22e7b25ba287261ca3327c2411d3c7",
+    "van-surface.jpg": "114852bebb26781a8ccddceea161061875949a33c532565f7647406e1ed698d2"
+  },
+  "levels": [
+    {
+      "triangles": 22782,
+      "textures": {
+        "van-normal.jpg": [
+          2048,
+          2048
+        ],
+        "van-color.jpg": [
+          2048,
+          2048
+        ],
+        "van-surface.jpg": [
+          2048,
+          2048
+        ]
+      },
+      "shells": 174,
+      "geometryBytes": 788436
+    },
+    {
+      "triangles": 12062,
+      "textures": {
+        "van-normal.jpg": [
+          2048,
+          2048
+        ],
+        "van-color.jpg": [
+          2048,
+          2048
+        ],
+        "van-surface.jpg": [
+          2048,
+          2048
+        ]
+      },
+      "shells": 174,
+      "geometryBytes": 477364
+    },
+    {
+      "triangles": 6452,
+      "textures": {
+        "van-normal.jpg": [
+          2048,
+          2048
+        ],
+        "van-color.jpg": [
+          2048,
+          2048
+        ],
+        "van-surface.jpg": [
+          2048,
+          2048
+        ]
+      },
+      "shells": 174,
+      "geometryBytes": 321048
+    }
+  ]
+}

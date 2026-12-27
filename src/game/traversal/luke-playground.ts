@@ -1,5 +1,5 @@
 import type { Anchor, Solid, SparkSpot, TraversalWorld } from './world.ts';
-import { HOME_BLOCK } from './home-block.ts';
+import { HOME_BLOCK, homeSolids } from './home-block.ts';
 
 /**
  * Luke's Playground: the practice home block plus a backyard playset. The story has Luke
@@ -47,7 +47,7 @@ export const PLAYSET_SPARKS: readonly SparkSpot[] = Object.freeze([
 export const LUKE_PLAYGROUND: TraversalWorld = Object.freeze({
   ...HOME_BLOCK,
   id: 'luke-playground-v001',
-  solids: Object.freeze([...HOME_BLOCK.solids, ...PLAYSET_SOLIDS]),
+  solids: Object.freeze([...homeSolids('playground'), ...PLAYSET_SOLIDS]),
   anchors: Object.freeze([...HOME_BLOCK.anchors, ...PLAYSET_ANCHORS]),
   sparks: Object.freeze([...HOME_BLOCK.sparks, ...PLAYSET_SPARKS]),
 });

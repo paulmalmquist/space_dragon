@@ -1,6 +1,11 @@
 using System;
 using System.Collections.Generic;
 using UnityEngine;
+#if UNITY_STANDALONE_WIN && !UNITY_EDITOR
+// Bind the existing sound events and controls to the selected film or player output.
+using AudioSource = SpaceDragon.FilmVoice;
+using AudioClip = SpaceDragon.FilmSample;
+#endif
 
 namespace SpaceDragon.Dogfight
 {
@@ -21,11 +26,40 @@ namespace SpaceDragon.Dogfight
         readonly float[] transientGains = new float[TransientVoices];
         readonly List<AudioClip> synthesized = new List<AudioClip>();
         readonly Dictionary<string,AudioClip> tones = new Dictionary<string,AudioClip>();
-        AudioSource alarmVoice, engineVoice, breathVoice, roarVoice;
-        AudioClip roar, breath, blast, metal, boost;
-        bool initialized, optedIn, paused, cautionPlayed;
-        int nextVoice;
-        float alarmClock, fireClock, lockClock, hitClock, engineGain, roarGain;
+        AudioSource alarmVoice, engineVoice, breathVoice, roarVoice, bedVoice, whooshVoice, fastAirVoice, turbineVoice;
+        AudioClip roar, breath, blast, metal, boost, bed, whoosh;
+        // SD-157: openly licensed recordings in place of the code-made bed and whoosh.
+        AudioClip slowAirClip, fastAirClip, turbineClip, rollAirClip, brakeAirClip;
+        readonly FlightSoundMix flightMix = new FlightSoundMix();
+        bool initialized, optedIn, paused, cautionPlayed, realistic, recordedFlight, wasBraking;
+        int nextVoice, rollCount;
+        float alarmClock, fireClock, lockClock, hitClock, engineGain, roarGain, bedGain, whooshGain;
+        /// <summary>SD-155: a flight bed under everything, a whoosh on every roll, and soft chimes
+        /// in place of chip-style beeps. Off restores the earlier mix exactly.</summary>
+        public bool Realistic => realistic;
+        /// <summary>SD-157: recorded slow air, fast air and engine loops, crossfaded by speed, plus a recorded
+        /// roll and air-brake rush. Off, or any recording missing, falls back to DogfightSynth's layer.</summary>
+        public bool RecordedFlight => realistic && recordedFlight && HasRecordedFlightCues;
+        public bool HasRecordedFlightCues => slowAirClip != null && fastAirClip != null && turbineClip != null;
+#if UNITY_STANDALONE_WIN && !UNITY_EDITOR
+        // Observe the live voices, not just the presence of assets or pilot input.
+        static bool Playing(AudioSource source, AudioClip clip) =>
+            clip != null && source.clip == clip && source.isPlaying && source.volume > 0 && (!OfflineFilm.GameMix || source.Audible);
+        internal bool RecordedLoopsPlaying => RecordedFlight && Playing(bedVoice, slowAirClip)
+            && Playing(fastAirVoice, fastAirClip) && Playing(turbineVoice, turbineClip);
+        internal bool RecordedRollPlaying => RecordedFlight && Playing(whooshVoice, rollAirClip);
+        internal bool RecordedBrakePlaying
+        {
+            get
+            {
+                if (RecordedFlight)
+                    foreach (var voice in transients)
+                        if (Playing(voice, brakeAirClip)) return true;
+                return false;
+            }
+        }
+#endif
+        public FlightSoundMix FlightMix => flightMix;
         DogfightAlarm alarm;
         public bool SoundEnabled => optedIn;
         public bool IsPaused => paused;
@@ -40,6 +74,10 @@ namespace SpaceDragon.Dogfight
                 if (engineVoice != null && engineVoice.isPlaying) count++;
                 if (breathVoice != null && breathVoice.isPlaying) count++;
                 if (roarVoice != null && roarVoice.isPlaying) count++;
+                if (bedVoice != null && bedVoice.isPlaying) count++;
+                if (whooshVoice != null && whooshVoice.isPlaying) count++;
+                if (fastAirVoice != null && fastAirVoice.isPlaying) count++;
+                if (turbineVoice != null && turbineVoice.isPlaying) count++;
                 foreach (var source in transients) if (source != null && source.isPlaying) count++;
                 return count;
             }
@@ -47,16 +85,17 @@ namespace SpaceDragon.Dogfight
         public bool HasAllRecordedCues => roar != null && breath != null && blast != null && metal != null && boost != null;
         public bool HasUpgradedRecordedCues => HasAllRecordedCues && roar.name.Contains("v002") && breath.name.Contains("v002")
             && blast.name.Contains("v002") && metal.name.Contains("v002") && boost.name.Contains("v002");
-        public string CueStatus => HasUpgradedRecordedCues ? "Five layered licensed Sonniss v002 cues; protected roar/beam, ducking and peak headroom; human mix review pending"
+        public string CueStatus => (RecordedFlight ? "Recorded flight loops (open licenses, see AUDIO_CREDITS); " : "Code-made flight bed; ")
+            + (HasUpgradedRecordedCues ? "Five layered licensed Sonniss v002 cues; protected roar/beam, ducking and peak headroom; human mix review pending"
             : HasAllRecordedCues ? "Legacy recorded cues with improved weapon layers and protected mix; v002 asset bindings still required"
-            : "Missing recorded cue(s); synthesized prototype fallback; human mix review pending";
+            : "Missing recorded cue(s); synthesized prototype fallback; human mix review pending");
 
-        public void Configure(AudioClip roarClip, AudioClip breathClip, AudioClip blastClip, AudioClip metalClip, AudioClip boostClip)
+        public void Configure(UnityEngine.AudioClip roarClip, UnityEngine.AudioClip breathClip, UnityEngine.AudioClip blastClip, UnityEngine.AudioClip metalClip, UnityEngine.AudioClip boostClip)
         {
             EnsureInitialized(); StopAll();
             roar = roarClip; breath = breathClip; blast = blastClip; metal = metalClip; boost = boostClip;
-            ReplaceTone("fire", WeaponCue("Recorded plasma body", blastClip, false));
-            ReplaceTone("launch", WeaponCue("Recorded missile ignition", boostClip, true));
+            ReplaceTone("fire", WeaponCue("Recorded plasma body", blast, false));
+            ReplaceTone("launch", WeaponCue("Recorded missile ignition", boost, true));
             ResetEncounter();
         }
         void EnsureInitialized()
@@ -67,6 +106,10 @@ namespace SpaceDragon.Dogfight
             engineVoice = Voice("Boost recording loop"); engineVoice.loop = true; engineVoice.priority = 160;
             breathVoice = Voice("Charged breath beam"); breathVoice.priority = 80;
             roarVoice = Voice("Protected dragon roar"); roarVoice.priority = 72;
+            bedVoice = Voice("Flight air and engine bed"); bedVoice.loop = true; bedVoice.priority = 150;
+            whooshVoice = Voice("Barrel roll air"); whooshVoice.priority = 120;
+            fastAirVoice = Voice("Fast air loop"); fastAirVoice.loop = true; fastAirVoice.priority = 150;
+            turbineVoice = Voice("Engine loop"); turbineVoice.loop = true; turbineVoice.priority = 155;
             // These are authored synthetic UI effects, deliberately not family voices.
             tones.Add("caution", Tone("Synthetic caution", .22f, 650, 650, .5f, 1));
             tones.Add("critical", Tone("Synthetic system critical", .38f, 420, 420, .65f, 2));
@@ -79,10 +122,62 @@ namespace SpaceDragon.Dogfight
             tones.Add("repair", Tone("Synthetic completed repair", .35f, 530, 1060, .4f, 3));
             initialized = true;
         }
+        /// <summary>Hand over the recorded flight set (SD-157). Any clip may be null; that layer then stays code-made.</summary>
+        public void ConfigureRecordedFlight(UnityEngine.AudioClip slowAir, UnityEngine.AudioClip fastAir, UnityEngine.AudioClip engine, UnityEngine.AudioClip rollAir, UnityEngine.AudioClip brakeAir)
+        {
+            EnsureInitialized(); StopAll();
+            slowAirClip = slowAir; fastAirClip = fastAir; turbineClip = engine; rollAirClip = rollAir; brakeAirClip = brakeAir;
+            ResetEncounter();
+        }
+        /// <summary>Recorded flight loops on or off (DogfightTuning.EnableRecordedFlightSound). Only heard with the realistic layer on.</summary>
+        public void UseRecordedFlight(bool value) { EnsureInitialized(); StopAll(); recordedFlight = value; ResetEncounter(); }
+        /// <summary>Switch the realistic layer on or off. Call after Configure.</summary>
+        public void UseRealisticSound(bool value)
+        {
+            EnsureInitialized(); StopAll();
+            realistic = value;
+            if (value)
+            {
+                // Same names and timing as the beeps they replace; only the sound changes.
+                ReplaceTone("caution", Clip("Cockpit caution chime", DogfightSynth.Chime(.30f, 660, 660, 1, .42f)));
+                ReplaceTone("critical", Clip("Cockpit system critical chime", DogfightSynth.Chime(.46f, 440, 392, 2, .5f)));
+                ReplaceTone("incoming", Clip("Cockpit incoming missile chime", DogfightSynth.Chime(.34f, 988, 880, 3, .46f)));
+                ReplaceTone("hull", Clip("Cockpit hull emergency chime", DogfightSynth.Chime(.6f, 330, 523, 3, .5f)));
+                ReplaceTone("lockStart", Clip("Cockpit lock tone", DogfightSynth.Chime(.16f, 784, 880, 1, .26f)));
+                ReplaceTone("locked", Clip("Cockpit lock confirmed", DogfightSynth.Chime(.28f, 1047, 1319, 2, .36f)));
+                ReplaceTone("repair", Clip("Cockpit repair complete", DogfightSynth.Chime(.42f, 523, 784, 3, .34f)));
+                ReplaceTone("fire", WeaponCue("Recorded plasma body over air thump", blast, false));
+                ReplaceTone("launch", WeaponCue("Recorded missile ignition over air thump", boost, true));
+                if (bed == null) bed = Clip("Flight air and engine bed", DogfightSynth.FlightBed());
+                if (whoosh == null) whoosh = Clip("Barrel roll air", DogfightSynth.RollWhoosh());
+            }
+            else
+            {
+                ReplaceTone("caution", Tone("Synthetic caution", .22f, 650, 650, .5f, 1));
+                ReplaceTone("critical", Tone("Synthetic system critical", .38f, 420, 420, .65f, 2));
+                ReplaceTone("incoming", Tone("Synthetic incoming missile", .30f, 1050, 850, .6f, 3));
+                ReplaceTone("hull", Tone("Synthetic hull emergency", .55f, 260, 620, .65f, 3));
+                ReplaceTone("lockStart", Tone("Synthetic lock acquisition", .13f, 700, 920, .35f, 1));
+                ReplaceTone("locked", Tone("Synthetic lock confirmed", .25f, 1000, 1480, .5f, 2));
+                ReplaceTone("repair", Tone("Synthetic completed repair", .35f, 530, 1060, .4f, 3));
+                ReplaceTone("fire", WeaponCue("Recorded plasma body", blast, false));
+                ReplaceTone("launch", WeaponCue("Recorded missile ignition", boost, true));
+            }
+            ResetEncounter();
+        }
+        AudioClip Clip(string name, float[] data)
+        {
+            var clip = AudioClip.Create(name, data.Length, 1, DogfightSynth.Rate, false); clip.SetData(data, 0); synthesized.Add(clip); return clip;
+        }
         AudioSource Voice(string name)
         {
             var obj = new GameObject(name); obj.transform.SetParent(transform,false);
-            var source = obj.AddComponent<AudioSource>(); source.playOnAwake = false;
+#if UNITY_STANDALONE_WIN && !UNITY_EDITOR
+            var source = new FilmVoice(obj);
+#else
+            var source = obj.AddComponent<AudioSource>();
+#endif
+            source.playOnAwake = false;
             source.spatialBlend = 0; source.volume = 0; source.priority = 128;
             source.dopplerLevel = 0; return source;
         }
@@ -116,7 +211,12 @@ namespace SpaceDragon.Dogfight
         public static float AlarmInterval(DogfightAlarm value) => value == DogfightAlarm.HullEmergency ? .78f
             : value == DogfightAlarm.Incoming ? .48f : value == DogfightAlarm.Critical ? 2.4f : float.PositiveInfinity;
 
-        public void Tick(float dt, bool boosting)
+        public void Tick(float dt, bool boosting) => Tick(dt, boosting, boosting ? 1 : .5f, -1);
+        public void Tick(float dt, bool boosting, float speed01, float rollProgress) => Tick(dt, boosting, speed01, rollProgress, false);
+        /// <param name="speed01">Flight speed from slowest to fastest boost, 0 to 1: the same value the engine flames read.</param>
+        /// <param name="rollProgress">0 to 1 through an active roll, or negative when none is running.</param>
+        /// <param name="braking">The hard brake is held. Starts the recorded air-brake rush once per press.</param>
+        public void Tick(float dt, bool boosting, float speed01, float rollProgress, bool braking)
         {
             if (!CanPlay || dt <= 0 || float.IsNaN(dt) || float.IsInfinity(dt)) return;
             dt = Mathf.Min(dt,.25f); fireClock = Mathf.Max(0,fireClock-dt);
@@ -143,6 +243,24 @@ namespace SpaceDragon.Dogfight
                 if (engineGain <= .001f) engineVoice.Stop();
             }
             if (breathVoice.isPlaying) roarGain = Mathf.MoveTowards(roarGain,.23f,dt*2.8f);
+            if (RecordedFlight)
+            {
+                flightMix.Tick(dt, speed01, boosting, braking);
+                StartLoop(bedVoice, slowAirClip, 0); StartLoop(fastAirVoice, fastAirClip, 1); StartLoop(turbineVoice, turbineClip, 2);
+                bedGain = flightMix.SlowAirGain; bedVoice.pitch = flightMix.SlowAirPitch;
+                fastAirVoice.pitch = flightMix.FastAirPitch; turbineVoice.pitch = flightMix.EnginePitch;
+                if (braking && !wasBraking && brakeAirClip != null) Play(brakeAirClip, .55f, 1);
+            }
+            else if (realistic && bed != null)
+            {
+                if (!bedVoice.isPlaying) { bedVoice.clip = bed; bedVoice.Play(); }
+                float speed = float.IsNaN(speed01) ? 0 : Mathf.Clamp01(speed01);
+                bedGain = Mathf.MoveTowards(bedGain, .16f + .16f * speed + (boosting ? .07f : 0), dt * .6f);
+                bedVoice.pitch = Mathf.MoveTowards(bedVoice.pitch, .84f + .28f * speed + (boosting ? .05f : 0), dt * .5f);
+            }
+            wasBraking = braking;
+            if (whooshVoice.isPlaying)
+                whooshGain = rollProgress < 0 ? Mathf.MoveTowards(whooshGain, 0, dt * 6) : .62f;
             UpdateMix();
         }
         public void PlayFire()
@@ -163,9 +281,19 @@ namespace SpaceDragon.Dogfight
             lockClock = .7f; Play(tones["lockStart"],.5f,1);
         }
         public void PlayLockConfirmed() { if (CanPlay) Play(tones["locked"],.65f,1); }
+        /// <summary>Air rushing over the wings for one barrel roll. Realistic layer only.</summary>
+        public void PlayRoll()
+        {
+            var clip = RecordedFlight && rollAirClip != null ? rollAirClip : whoosh;
+            if (!CanPlay || !realistic || clip == null) return;
+            // Alternate a touch of pitch so repeated rolls don't sound copied.
+            rollCount++; whooshVoice.Stop(); whooshVoice.clip = clip; whooshVoice.pitch = rollCount % 2 == 0 ? .97f : 1.03f;
+            whooshGain = .62f; whooshVoice.volume = 0; whooshVoice.Play(); UpdateMix();
+        }
         public void PlayPerfectRoll()
         {
             if (!CanPlay) return;
+            if (realistic) { Play(boost != null ? boost : tones["launch"],.5f,1.1f); return; }
             // Reuse the recorded surge as a short dodge whoosh and an existing
             // quiet confirmation tone; both stay within the bounded effects bus.
             Play(boost != null ? boost : tones["launch"],.65f,1.15f);
@@ -176,6 +304,18 @@ namespace SpaceDragon.Dogfight
             if(!CanPlay)return;
             // Distinct existing pulse shapes/pitches, no extra voices or imported
             // sounds. Caller announces role entry, never calls this every frame.
+            if(realistic)
+            {
+                // Recorded layers only: a metallic arrival rather than a chip-style blip.
+                switch(role)
+                {
+                    case EnemyRole.Fighter: Play(metal!=null?metal:tones["fire"],.24f,1.35f);break;
+                    case EnemyRole.Racer: Play(boost!=null?boost:tones["launch"],.3f,1.3f);break;
+                    case EnemyRole.Grappler: Play(metal!=null?metal:tones["repair"],.48f,.72f);break;
+                    case EnemyRole.Gunship: Play(blast!=null?blast:tones["launch"],.32f,.6f);break;
+                }
+                return;
+            }
             switch(role)
             {
                 case EnemyRole.Fighter: Play(tones["fire"],.28f,1);break;
@@ -237,6 +377,11 @@ namespace SpaceDragon.Dogfight
             if (engineVoice.isPlaying) sum += engineGain*background;
             if (roarVoice.isPlaying) sum += roarGain;
             if (breathVoice.isPlaying) sum += 1;
+            if (bedVoice.isPlaying) sum += bedGain*background;
+            bool recorded = RecordedFlight;
+            if (recorded && fastAirVoice.isPlaying) sum += flightMix.FastAirGain*background;
+            if (recorded && turbineVoice.isPlaying) sum += flightMix.EngineGain*background;
+            if (whooshVoice.isPlaying) sum += whooshGain*background;
             float effectGain = masterVolume*effectsVolume*duck;
             // All prepared recordings peak below0.54 and local synth below0.65.
             // A conservative0.8 peak bound leaves margin for sample interpolation.
@@ -249,6 +394,18 @@ namespace SpaceDragon.Dogfight
             engineVoice.volume = engineGain*background*effectGain;
             roarVoice.volume = roarGain*effectGain;
             breathVoice.volume = effectGain;
+            bedVoice.volume = bedGain*background*effectGain;
+            whooshVoice.volume = whooshGain*background*effectGain;
+            fastAirVoice.volume = recorded ? flightMix.FastAirGain*background*effectGain : 0;
+            turbineVoice.volume = recorded ? flightMix.EngineGain*background*effectGain : 0;
+        }
+        /// <summary>Start a loop once, each at its own point in the file so equal-length loops never line up.</summary>
+        static void StartLoop(AudioSource voice, AudioClip clip, int layer)
+        {
+            if (voice.isPlaying && voice.clip == clip) return;
+            voice.Stop(); voice.clip = clip; voice.volume = 0;
+            voice.timeSamples = Mathf.Clamp((int)(clip.samples * FlightSoundMix.StartOffset(layer)), 0, Mathf.Max(0, clip.samples - 1));
+            voice.Play();
         }
         void StopAll()
         {
@@ -257,7 +414,11 @@ namespace SpaceDragon.Dogfight
             if (engineVoice != null) { engineVoice.Stop(); engineVoice.volume = 0; }
             if (breathVoice != null) breathVoice.Stop();
             if (roarVoice != null) roarVoice.Stop();
-            engineGain = roarGain = 0;
+            if (bedVoice != null) { bedVoice.Stop(); bedVoice.volume = 0; }
+            if (whooshVoice != null) whooshVoice.Stop();
+            if (fastAirVoice != null) { fastAirVoice.Stop(); fastAirVoice.volume = 0; }
+            if (turbineVoice != null) { turbineVoice.Stop(); turbineVoice.volume = 0; }
+            engineGain = roarGain = bedGain = whooshGain = 0; flightMix.Reset(); wasBraking = false;
         }
         void ReplaceTone(string key, AudioClip clip)
         {
@@ -276,6 +437,7 @@ namespace SpaceDragon.Dogfight
                 if (recording.GetData(samples,0)) recorded = samples;
             }
             double phase = 0; uint seed = 51911; float filtered = 0, peak = 0;
+            float[] thump = realistic ? DogfightSynth.Thump(duration, missile ? 150 : 210, missile ? 55 : 70, missile ? 6113u : 7121u, rate, 1) : null;
             for (int i=0;i<data.Length;i++)
             {
                 float t = i/(float)rate, p = t/duration;
@@ -289,7 +451,8 @@ namespace SpaceDragon.Dogfight
                     int index = Mathf.Min(recording.samples-1,(int)(t*recording.frequency*(missile ? .9f : 1.2f)));
                     for (int c=0;c<recording.channels;c++) sample += recorded[index*recording.channels+c]/recording.channels;
                 }
-                float body = (float)(Math.Sin(phase)*.32+Math.Sin(phase*1.98)*.10)*Mathf.Exp(-t*(missile ? 7 : 15));
+                float body = realistic ? (thump != null && i < thump.Length ? thump[i]*.42f : 0)
+                    : (float)(Math.Sin(phase)*.32+Math.Sin(phase*1.98)*.10)*Mathf.Exp(-t*(missile ? 7 : 15));
                 float ignition = (noise-filtered)*.12f*Mathf.Exp(-t*65)+filtered*.20f*Mathf.Exp(-t*9);
                 float envelope = Mathf.Min(1,t/.0025f)*Mathf.Min(1,(duration-t)/.05f);
                 data[i] = (body+ignition+sample*.9f)*envelope;

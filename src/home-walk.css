@@ -1,0 +1,47 @@
+body.in-house #home-walk { visibility:visible; }
+body.in-house .play-area > :not(#home-walk,#game),body.in-house .play-area::after {visibility:hidden}
+body.in-house .play-area {min-height:460px}
+body.in-house .masthead {opacity:.6}
+#begin-house {padding:0;margin:0;color:#85ecdf;display:block;min-height:36px}
+#begin-house small {color:#adc3ce;border-left:1px solid #aacdd480;padding-left:10px;margin-left:8px;font-size:10px;text-transform:uppercase;letter-spacing:.11em}
+#home-walk {position:absolute;inset:0;z-index:13;outline:none;cursor:crosshair;touch-action:manipulation;--aqua:#91f4e1;--paper:#fff6e5;--soft:#adc6d3;color:var(--paper);background:radial-gradient(ellipse at 56% 48%,transparent 32%,#03101c44 62%,#06101beb 105%);user-select:none}
+#home-walk button {cursor:pointer;color:inherit;border-radius:6px;background:#0c2130e6;padding:10px 15px;border:1px solid #aacdd43d;font-size:13px;line-height:1.25}
+#home-walk button:hover {border-color:var(--aqua);color:var(--aqua)}
+#home-walk small {font-size:10px;letter-spacing:.2em;font-weight:750;color:var(--aqua)}
+#home-walk .house-intro,#home-walk .house-options,#home-walk .house-guide,#home-walk .house-route {position:absolute;z-index:2;cursor:auto}
+.house-intro,.house-guide {left:var(--edge)}
+.house-intro,.house-options {top:5%}
+.house-options,.house-route {right:var(--edge);display:flex;align-items:flex-end;flex-direction:column;gap:9px}
+.house-guide,.house-route {bottom:5%}
+.house-intro {width:24%;max-width:300px}
+#home-place {font-size:clamp(23px,3.2vw,52px);margin:6px 0 20px;line-height:1.01;letter-spacing:-.055em}
+.level-picker {display:flex;gap:4px}
+#home-walk .level-picker button {padding:10px clamp(10px,1.2vw,18px);font-weight:600}
+#home-walk .level-picker [aria-pressed=true] {background:var(--aqua);color:#0c2234}
+#home-area {font-size:12px;color:var(--soft);margin:12px 0 18px}
+#home-spots {display:flex;flex-direction:column;align-items:flex-start;gap:0}
+#home-spots button {border:none;background:none;text-align:left;padding:0;color:var(--soft);height:clamp(22px,4.25vh,38px);font-size:clamp(12px,1.12vw,17px);display:flex;align-items:center;gap:12px}
+#home-spots button::before {content:"";width:5px;height:5px;border:1px solid #7795a6;border-radius:50%}
+#home-spots button[aria-current=true] {color:var(--aqua);font-weight:bold}
+#home-spots button[aria-current=true]::before {background:var(--aqua);box-shadow:0 0 12px var(--aqua)}
+#home-walk .house-guide {font-size:13px;color:#eeeedd;line-height:1.8}
+.house-guide span {display:block}
+.house-guide span+span {font-size:11px;color:var(--soft)}
+#home-walk #home-goal,#home-walk #home-step {position:absolute;top:0;left:0;display:grid;place-items:center;width:29px;height:29px;padding:0;color:#122639;font-weight:800;font-size:17px;border-radius:50%;background:var(--aqua);border:2px solid #133341;box-shadow:0 0 0 3px #80c0ca48,0 3px 8px #0019}
+#home-walk #home-goal {background:#ffd382;box-shadow:0 0 0 4px #ffc65768,0 0 14px #f79e16}
+#home-walk #home-action {background:#ffd69a;color:#142231;min-width:157px;font-weight:bold;padding:14px 20px}
+#home-walk .house-route small {color:#ffda97;font-size:9px;letter-spacing:.13em}
+#home-walk.following #home-spots {display:none}
+#home-walk.following .house-intro {filter:drop-shadow(0 1px 5px #050d18);text-shadow:0 1px 6px #04121a,0 2px 3px #04121a}
+@media(max-height:620px){#home-area{margin:8px 0} #home-place{margin:4px 0 10px} #home-walk .house-guide{font-size:11px}}
+@media(max-aspect-ratio: 6/5),(max-width:760px){
+ #home-walk .house-intro {width:auto;max-width:none;right:var(--edge);top:14px;pointer-events:none}
+ #home-walk .house-options {top:12px;flex-direction:row-reverse;z-index:3}
+ #home-walk .house-options button,#home-walk .level-picker button {padding:8px 11px;font-size:12px;pointer-events:auto}
+ #home-place {font-size:23px;margin:3px 0 10px;max-width:56%}
+ #home-spots,#home-area,.house-guide span+span {display:none}
+ .house-guide,.house-route {bottom:15px}
+ #home-walk .house-guide {max-width:39%;font-size:11px;line-height:1.4}
+ #home-walk .house-route small {font-size:8px}
+}
+@media(max-height:550px) and (min-aspect-ratio:6/5) {#home-spots button {height:21px}.house-intro{top:3%}#home-walk .house-guide span+span{display:none}}

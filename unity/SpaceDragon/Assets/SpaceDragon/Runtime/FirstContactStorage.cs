@@ -23,11 +23,30 @@ namespace SpaceDragon.FirstContact
     public sealed class FirstContactStorage
     {
         public const string SaveKey = "space-dragon.unity.first-contact.v1";
+        // A new checkpoint defaults to v1. An existing file must explicitly
+        // declare its schema before we can use or replace it.
+        [Serializable] private sealed class Header { public int schemaVersion = 0; }
         private readonly IContactPreferenceStore store;
         private bool writable = true;
+        public bool Blocked => !writable;
+        // Compare the actual stored text, including legacy fields and formatting.
+        // A failed flush can leave our attempted value visible in PlayerPrefs.
+        private string lastSeen, pendingWrite;
+        // Keep a failed snapshot separate from the value actually sent to the store.
+        // A failed read must never give us permission to overwrite another session.
+        private string retryPayload;
         public string Notice { get; private set; } = "Candidate progress saves on this device.";
 
         public FirstContactStorage(IContactPreferenceStore preferenceStore) { store = preferenceStore; }
+
+        // Check before creating a campaign or acknowledging the morning card.
+        // A new Day 1 can have no scene file. Day 2 needs a finished opening.
+        public static bool CanResumeStory(IContactPreferenceStore preferences, bool requireMap)
+        {
+            var storage = new FirstContactStorage(preferences);
+            var checkpoint = storage.Load();
+            return !storage.Blocked && (!requireMap || FirstContactProgress.Restore(checkpoint).OpeningComplete);
+        }
 
         public void ReportPositionRecovery(bool safeSpawnFound)
         {
@@ -36,12 +55,22 @@ namespace SpaceDragon.FirstContact
                 : "Saved place and starting place are blocked. Pod progress is retained; position recovery is unavailable.";
         }
 
+        private string ReadSlot()
+        {
+            if (!store.HasKey(SaveKey)) return null;
+            return store.Read(SaveKey) ?? throw new InvalidOperationException("Missing checkpoint value.");
+        }
+
         public FirstContactCheckpoint Load()
         {
+            retryPayload = null;
             try
             {
-                if (!store.HasKey(SaveKey)) return new FirstContactCheckpoint();
-                var checkpoint = JsonUtility.FromJson<FirstContactCheckpoint>(store.Read(SaveKey));
+                lastSeen = ReadSlot();
+                pendingWrite = null;
+                if (lastSeen == null) return new FirstContactCheckpoint();
+                var checkpoint = JsonUtility.FromJson<Header>(lastSeen)?.schemaVersion == 1
+                    ? JsonUtility.FromJson<FirstContactCheckpoint>(lastSeen) : null;
                 if (!FirstContactProgress.IsValidCheckpoint(checkpoint))
                 {
                     writable = false;
@@ -61,10 +90,40 @@ namespace SpaceDragon.FirstContact
         public bool Save(FirstContactCheckpoint checkpoint)
         {
             if (!writable || !FirstContactProgress.IsValidCheckpoint(checkpoint)) return false;
+            try { retryPayload = JsonUtility.ToJson(checkpoint); }
+            catch (Exception)
+            {
+                Notice = "Progress remains in this session; device storage could not be saved.";
+                return false;
+            }
+            return RetryPending();
+        }
+
+        public bool RetryPending()
+        {
+            if (!writable || retryPayload == null) return false;
             try
             {
-                store.Write(SaveKey, JsonUtility.ToJson(checkpoint));
+                string current = ReadSlot();
+                if (current != lastSeen && (pendingWrite == null || current != pendingWrite))
+                {
+                    writable = false;
+                    Notice = "The saved checkpoint changed. This session is temporary.";
+                    return false;
+                }
+
+                string payload = retryPayload;
+                lastSeen = current;
+                pendingWrite = payload;
+                store.Write(SaveKey, payload);
                 store.Flush();
+                if (ReadSlot() != payload)
+                {
+                    Notice = "Progress remains in this session. The checkpoint could not be verified.";
+                    return false;
+                }
+                lastSeen = payload;
+                retryPayload = pendingWrite = null;
                 Notice = "Unity candidate checkpoint saved.";
                 return true;
             }

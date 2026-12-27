@@ -25,6 +25,10 @@ namespace SpaceDragon.Playground
         /// <summary>A point the right hand reaches toward, such as a snared robot.</summary>
         public bool hasReach;
         public Vector3 reach;
+        /// <summary>Presentation focus. A short interaction reaches toward this point.</summary>
+        public bool hasFocus;
+        public Vector3 focus;
+        public float interaction;
     }
 
     /// <summary>
@@ -48,7 +52,7 @@ namespace SpaceDragon.Playground
         private struct Shape { public SkinnedMeshRenderer skin; public int index; public float full; }
 
         private Transform[] bones = Array.Empty<Transform>();
-        private Transform hips, grip, head;
+        private Transform hips, grip, head, chest, leftAnkle, rightAnkle, leftToe, rightToe;
         private Turn[][] poses = Array.Empty<Turn[]>();
         private Arm[] arms = Array.Empty<Arm>();
         private Shape[] blinkShapes, wideShapes, smileShapes, jawShapes, browShapes;
@@ -59,7 +63,8 @@ namespace SpaceDragon.Playground
         private float idleTime, stride, yaw, lastYaw, lean, roll;
         private float swing, airborne, rising, squash, joy, awe;
         private float climb, climbPhase, dizzy, lifted, reach, sway;
-        private Vector3 reachPoint;
+        private Vector3 reachPoint, interestPoint;
+        private float glance, nod, gesture;
         private float blink, nextBlink = 2.2f;
         private uint blinkSeed = 7;
 
@@ -130,6 +135,11 @@ namespace SpaceDragon.Playground
             arms = armList.ToArray();
             named.TryGetValue(PersonMotionData.GripBone, out grip);
             named.TryGetValue(PersonMotionData.HeadBone, out head);
+            named.TryGetValue("Bip01 Spine1", out chest);
+            named.TryGetValue("Bip01 L Foot", out leftAnkle);
+            named.TryGetValue("Bip01 R Foot", out rightAnkle);
+            named.TryGetValue("Bip01 L Toe0", out leftToe);
+            named.TryGetValue("Bip01 R Toe0", out rightToe);
 
             blinkShapes = Shapes("EyeBlinkLeft", "EyeBlinkRight");
             wideShapes = Shapes("EyeWideLeft", "EyeWideRight");
@@ -303,6 +313,17 @@ namespace SpaceDragon.Playground
                     turn.bone.rotation = Quaternion.AngleAxis(degrees, axis) * turn.bone.rotation;
                 }
             }
+            if (grounded && airborne < 0.1f && climb < 0.1f && lifted < 0.1f &&
+                leftAnkle != null && rightAnkle != null && leftToe != null && rightToe != null)
+            {
+                // Same support plane as contact-pose.ts. Only adjust the mesh.
+                float heel = Mathf.Min(leftAnkle.position.y, rightAnkle.position.y) - 0.0803f;
+                float sole = Mathf.Min(heel, Mathf.Min(leftToe.position.y, rightToe.position.y)) - frame.position.y;
+                float support = 1 - (float)(weights[2] + weights[3]) * Mathf.SmoothStep(0, 1, (sole - 0.025f) / 0.055f);
+                body.localPosition -= Vector3.up * (Mathf.Clamp(sole, -0.045f, 0.035f) * support);
+            }
+            PresentAttention(frame, right, ahead, planar, dt, snap, grounded, idleDuration);
+
             if (frame.hasAnchor && swing > 0.02f)
             {
                 foreach (var arm in arms)
@@ -339,13 +360,56 @@ namespace SpaceDragon.Playground
             }
             blink = Mathf.Max(0, blink - dt);
             float lid = Mathf.Sin(Mathf.Min(1, blink / (float)PersonMotionData.BlinkSeconds) * Mathf.PI);
-            awe = Damp(awe, frame.mode == HeroMode.Swing || lifted > 0.5f || (frame.mode == HeroMode.Air && Mathf.Abs(frame.velocity.y) > 6) ? 1 : 0, 6, dt);
+            awe = Damp(awe, frame.mode == HeroMode.Swing || lifted > 0.5f || (frame.mode == HeroMode.Air && Mathf.Abs(frame.velocity.y) > 6) ? 1 : gesture * 0.65f, 6, dt);
             joy = Mathf.Max(0, joy - dt * 0.45f);
             SetShapes(blinkShapes, lid);
             SetShapes(wideShapes, awe * 0.6f * (1 - lid));
             SetShapes(browShapes, awe * 0.45f);
             SetShapes(jawShapes, awe * 0.16f + Mathf.Min(1, joy) * 0.1f);
             SetShapes(smileShapes, Mathf.Min(1, joy) * 0.8f + awe * 0.25f);
+        }
+
+        // Match the angular limits and peripheral falloff in contact-pose.ts.
+        private void PresentAttention(in PersonFrame frame, Vector3 right, Vector3 ahead, float speed,
+            float dt, bool snap, bool grounded, float idleDuration)
+        {
+            float turn = Mathf.DeltaAngle(yaw * Mathf.Rad2Deg, frame.yaw * Mathf.Rad2Deg) * Mathf.Deg2Rad;
+            float x = grounded ? Mathf.Clamp(turn * 0.45f, -0.22f, 0.22f) : 0, y = 0, touch = 0;
+            if (grounded && frame.hasFocus && !frame.hasReach && frame.dizzy <= 0 && frame.lifted <= 0)
+            {
+                interestPoint = frame.focus;
+                Vector3 delta = frame.focus - frame.position;
+                float bearing = Mathf.Atan2(Vector3.Dot(delta, right), Vector3.Dot(delta, ahead));
+                float distance = new Vector2(delta.x, delta.z).magnitude;
+                float attention = (1 - Mathf.SmoothStep(0, 1, (Mathf.Abs(bearing) - 1.05f) / 1.2f))
+                    * Mathf.SmoothStep(0, 1, distance / 0.28f) * (1 - Mathf.SmoothStep(0, 1, (speed - 1.2f) / 3.4f));
+                x = Mathf.Clamp(bearing, -0.85f, 0.85f) * attention;
+                y = Mathf.Clamp(Mathf.Atan2(1.32f - delta.y, distance), -0.52f, 0.42f) * attention;
+                touch = Mathf.Clamp01(frame.interaction) * attention * (1 - Mathf.SmoothStep(0, 1, (Mathf.Abs(bearing) - 0.62f) / 0.65f));
+            }
+            glance = snap ? x : Damp(glance, x, 12, dt);
+            nod = snap ? y : Damp(nod, y, 10, dt);
+            gesture = snap ? touch : Damp(gesture, touch, 14, dt);
+            float breath = Mathf.Sin(idleTime / idleDuration * Mathf.PI * 6) * 0.013f * (float)weights[0];
+            ApplyAttentionTurn(chest, glance * 0.24f, nod * 0.2f + gesture * 0.085f - breath, right);
+            ApplyAttentionTurn(head, glance * 0.76f, nod * 0.8f - gesture * 0.085f + breath * 0.6f, right);
+            if (gesture <= 0.01f || frame.hasReach || !grounded) return;
+            for (int index = 0; index < Mathf.Min(2, arms.Length); index++)
+            {
+                var arm = arms[index];
+                Vector3 from = arm.tip.position - arm.bone.position, to = interestPoint - arm.bone.position;
+                if (from.sqrMagnitude < 1e-10f || to.sqrMagnitude < 1e-10f) continue;
+                var aim = Quaternion.FromToRotation(from, to);
+                float weight = index == 0 ? gesture * 0.76f : gesture;
+                arm.bone.rotation = Quaternion.Slerp(Quaternion.identity, aim, weight) * arm.bone.rotation;
+            }
+        }
+
+        private static void ApplyAttentionTurn(Transform joint, float horizontal, float vertical, Vector3 right)
+        {
+            if (joint == null) return;
+            joint.rotation = Quaternion.AngleAxis(horizontal * Mathf.Rad2Deg, Vector3.up)
+                * Quaternion.AngleAxis(vertical * Mathf.Rad2Deg, right) * joint.rotation;
         }
     }
 }

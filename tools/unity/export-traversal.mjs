@@ -38,7 +38,7 @@ lines.push('// Do not edit by hand: change the TypeScript level and run the expo
 lines.push('// </auto-generated>');
 lines.push('namespace SpaceDragon.Traversal');
 lines.push('{');
-lines.push('    /// <summary>The practice home block: a generic, fictional house, yard, lake edge and street.</summary>');
+lines.push('    /// <summary>The practice home block with modeled rooms, yard, lake edge and street.</summary>');
 lines.push('    public static class HomeBlockData');
 lines.push('    {');
 lines.push(`        public const string WorldId = ${quote(HOME_BLOCK.id)};`);
@@ -112,6 +112,10 @@ const scenarios = [
   record('walk-doorway-wall-and-slide', { x: -2, z: -1.5, yaw: 0 }, [
     { steps: seconds(1), moveX: 1 }, { steps: seconds(0.5), moveX: 0, moveZ: 1 }, { steps: seconds(1.6), moveX: 1, moveZ: 0.2 },
     { steps: seconds(0.6), moveX: -0.4, moveZ: -1 }, { steps: seconds(0.4), moveX: 0, moveZ: 0 }], 10),
+  record('kitchen-to-front-walk-and-back', { x: -10, z: .9, yaw: -Math.PI / 2 }, [
+    { steps: seconds(2.2), moveX: -1 }, { steps: seconds(2.2), moveX: 1 }, { steps: seconds(.5), moveX: 0 }], 12),
+  record('hall-to-garage-and-driveway', { x: -15.35, z: .9, yaw: 0 }, [
+    { steps: seconds(1.35), moveZ: 1 }, { steps: seconds(1.6), moveX: -1, moveZ: 0 }, { steps: seconds(.5), moveX: 0 }], 12),
   record('jump-tap-hold-hop-and-buffer', { x: 4, z: -8, yaw: 0 }, [
     { steps: 6, jump: true }, { steps: seconds(0.7), jump: false }, { steps: seconds(0.35), jump: true }, { steps: 6, jump: false },
     { steps: 12, jump: true, moveX: 0.6, moveZ: 0.8 }, { steps: seconds(0.9), jump: false }, { steps: 8, jump: true }, { steps: seconds(0.6), jump: false, moveX: 0, moveZ: 0 }], 6),
@@ -150,7 +154,7 @@ const anchorQueries = [
 ].map(([x, y, z, dirX, dirZ, exclude]) => ({ x, y, z, dirX, dirZ, exclude, expected: selectAnchor(HOME_BLOCK, air(x, y, z), dirX, dirZ, exclude)?.id ?? '' }));
 const supportQueries = [[-2, -1.5, 0, 0.36], [28, 0, 0, 0.8], [30, 10, 0, 0.36], [-9, 2, 6, 0.8], [7.7, 3.1, 0.34, 0.36], [16, 0, 0, 0.36], [-9, 19, 6, 0.8], [3.5, 0, 0, 0.36], [3.5, 0, 3, 0.36]]
   .map(([x, z, feet, reach]) => { const s = supportAt(HOME_BLOCK, x, z, feet, reach); return { x, z, feet, reach, height: s.height, id: s.id, bounce: s.bounce }; });
-const standableQueries = [[-2, -1.5], [-4, 1], [-12, 3], [3.5, 0], [-20, 5.4], [30, 10], [28, 0], [200, 0], [7.7, 3.1], [24, 23.6], [6, -2.2], [-0.5, 0]]
+const standableQueries = [[-13.4, .9], [-17.4, .7], [-15.35, 3], [-17.4, 7.14], [-10.95, 5.75], [-12.65, 8.3], [-2, -1.5], [-4, 1], [-12, 3], [3.5, 0], [-20, 5.4], [30, 10], [28, 0], [200, 0], [7.7, 3.1], [24, 23.6], [6, -2.2], [-0.5, 0]]
   .map(([x, z]) => ({ x, z, expected: isStandable(HOME_BLOCK, x, z, TUNING.radius, TUNING.stepHeight, TUNING.height, TUNING.placeReach) }));
 const boomQueries = [[-2, 1.4, 0, -9, 1.4, 0, false], [-2, 1.4, 0, -9, 3.4, 0, true], [-2, 1.4, 0, -9, 3.4, 0, false], [-2, 1.4, 0, -9, 0.5, 0, true],
   [12.6, 2, 1, 12.6, 2, 6, false], [20, 6, -20, 24, 8, -24, false], [1, 1.4, 0, 5, 2.4, 0.2, false], [-9, 6.5, 1, -9, 8, -4, false]]

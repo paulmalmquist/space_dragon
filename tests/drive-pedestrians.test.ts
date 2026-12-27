@@ -1,7 +1,9 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { createPedestrianPopulation, pedestrianPosesAt, PEDESTRIAN_BODY_RADIUS, PEDESTRIAN_TURN_RADIUS } from '../src/game/drive/pedestrians.ts';
-import { nearestRoutePoint, ROUTE, SAFE_PEDESTRIAN_SPANS } from '../src/game/drive/route.ts';
+import { junctionInteriorContains, junctionRoadContains } from '../src/game/drive/junctions.ts';
+import { NEIGHBORHOOD_CONTEXT, neighborhoodContextRoadContains, neighborhoodWaterContains } from '../src/game/drive/neighborhood-context.ts';
+import { pointAtDistance, nearestRoutePoint, ROUTE, SAFE_PEDESTRIAN_SPANS } from '../src/game/drive/route.ts';
 
 test('anonymous pedestrian population is deterministic, bounded and distributed on both sides of every section', () => {
   const people = createPedestrianPopulation();
@@ -66,6 +68,42 @@ test('rounded endpoint turns and phase wraps keep feet moving forward without te
       const forward = (b.x - a.x) * Math.sin(a.yaw) + (b.z - a.z) * Math.cos(a.yaw);
       assert.ok(forward > travelled * .999);
       assert.ok(b.walkPhase >= 0 && b.walkPhase < 1);
+    }
+  }
+});
+
+test('complete walking circuits stay on connected pavement between driveway aprons and side streets', () => {
+  for (const person of createPedestrianPopulation()) {
+    const r = PEDESTRIAN_BODY_RADIUS;
+    const distance = 2 * (person.endS - person.startS + Math.PI * PEDESTRIAN_TURN_RADIUS);
+    const step = .2 / person.speed;
+    let previous = pedestrianPosesAt(0, [person])[0];
+    for (let time = step; time <= distance / person.speed + step; time += step) {
+      const pose = pedestrianPosesAt(time, [person])[0];
+      // A tangent discontinuity moves both feet laterally in a single frame.
+      assert.ok(Math.hypot(pose.x - previous.x, pose.z - previous.z) <= .2001, person.id);
+      previous = pose;
+      const p = pointAtDistance(pose.s);
+      assert.ok(!junctionInteriorContains(p.x,p.z,1.5), person.id);
+      assert.ok(!junctionRoadContains(pose.x,pose.z,r), person.id);
+      assert.ok(!neighborhoodContextRoadContains(pose.x,pose.z,r), person.id);
+      assert.ok(!neighborhoodWaterContains(pose.x,pose.z,r), person.id);
+      if (person.sectionIndex === 0) {
+        for (const lot of NEIGHBORHOOD_CONTEXT.lots) {
+          const dx = pose.x - lot.x, dz = pose.z - lot.z;
+          if (Math.abs(dx)>35 || Math.abs(dz)>35) continue;
+          const x = dx*Math.cos(lot.yaw) - dz*Math.sin(lot.yaw);
+          const z = dx*Math.sin(lot.yaw) + dz*Math.cos(lot.yaw);
+          // Include the widest facade and the full range of setbacks.
+          assert.ok(x<.6-r || x>8.3+r || z> -5+r || z< -8-lot.driveLength-r, person.id);
+        }
+      } else {
+        const local = pose.s % 100;
+        assert.ok(Math.abs(local - 2) > 5.65 + r, person.id);
+        for (const home of [17,50,83]) {
+          assert.ok(Math.abs(local - home + person.side * 5) > 3.4 + r, person.id);
+        }
+      }
     }
   }
 });

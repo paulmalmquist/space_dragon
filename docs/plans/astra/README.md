@@ -4,18 +4,23 @@
 
 **To send one:** start a new Codex thread on this repo and paste its line. Pasting the whole file works too.
 
-**Send these two next. They can run at the same time.**
+**Send these next. 1 and 10 can run at the same time, and 11 follows 1 on the Lenovo.**
 
 | # | Paste this | Where to start it | When |
 | --- | --- | --- | --- |
+| 12 | `Read docs/plans/astra/12-play-the-first-night.md on build/together and do it.` | The Lenovo, **Local**, in whatever thread is running | First. A thread that reads this page can start without being told |
 | 1 | `Read docs/plans/astra/1-get-it-playable.md on main and do it.` | The Lenovo, in the Codex app, with **Local** selected | Now. Leave the laptop plugged in and awake |
 | 10 | `Read docs/plans/astra/10-the-front-door.md on main and do it.` | Cloud | Now. It replaces "keep building" |
+| 11 | `Read docs/plans/astra/11-photoreal-on-the-lenovo.md on build/together and do it.` | The Lenovo, **Local**, in the same thread as 1 | Right after prompt 1. Paul asked for it on December 25 |
+| 13 | `Read docs/plans/astra/13-build-clip-on-the-lenovo.md on build/together and do it.` | The Lenovo, **Local**, in the thread that rebuilt the Dogfight | After every Dogfight rebuild. Paul said yes on December 26 |
+| 14 | `Read docs/plans/astra/14-hear-the-recorded-flight.md on build/together and do it.` | The Lenovo, **Local**, in the same thread | With the next Dogfight rebuild. Paul asked for recorded sound on December 26 |
+
+**Retired December 27 (master list D13):** prompts 2 to 6. Prompt 6 is never to be run.
 
 **These wait for something.**
 
 | # | Paste this | Where to start it | When |
 | --- | --- | --- | --- |
-| 6 | `Read docs/plans/astra/6-toy-box-two.md on main and do it.` | Cloud | After the family plays toy box one |
 | 7 | `Read docs/plans/astra/7-night-watch.md on main and do it.` | The Lenovo, **Local** | After Paul plays the scenes from prompt 1 and says go |
 | 8 | `Read docs/plans/astra/8-asset-night-shift.md on main and do it.` | Cloud | Part one is done. Part two after prompt 9 |
 | 9 | `Read docs/plans/astra/9-unity-in-the-cloud.md on main and do it.` | Cloud | After [Paul's Unity setup](9-unity-in-the-cloud.md#pauls-setup-once) |
@@ -44,7 +49,7 @@ Eight finished branches were waiting side by side, and nobody could play any of 
 - If the idea ledger conflicts in a merge, keep every row and use main's next unused ID.
 - **When your work is done and every check passes, merge it into `build/together` and push.** Merge, never force. If a check fails there, fix it or take your merge back out the same day. Anything that changes how the game plays or looks beyond what the prompt asks for goes in switched off, and Paul picks. `main`, releases and publishing stay his.
 - **Save as you go.** Push a short result after each piece of work. A whole evening on the Lenovo was lost from view because its report was saved for last.
-- **Don't polish what nobody has played.** Fix a scene when it blocks something, or when Paul or the kids got stuck. Otherwise take the next prompt.
+- **Don't polish what nobody has played.** Fix a scene when it blocks something, or when Paul or the kids got stuck. Otherwise take the next prompt. **Exception from December 25:** Paul asked for quality first, so look and motion work on existing scenes goes ahead under [the quality loop](../quality-loop.md). New story and levels still wait for him.
 - Other prompts may be running. Leave the inbox, the ledger, the order of operations, status, roadmap and story files alone, and list what should change in your receipt under "Tracking updates."
 
 **Limits**

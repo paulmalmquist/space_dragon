@@ -10,6 +10,8 @@ test('built dogfight launches directly with local models; mouse fires and zooms 
   page.on('response', response => { if (response.status() >= 400) failures.push(response.url()); });
   page.on('request', request => { if (/^https?:/.test(request.url()) && new URL(request.url()).origin !== origin) external.push(request.url()); });
   await page.goto('dogfight/?qa');
+  await expect(page.locator('#reference-build')).toHaveText(/^Reference · Dogfight · Three\.js · ([0-9a-f]{8}|Local edits|Unstamped)$/);
+  await expect(page.locator('#reference-build')).toHaveCSS('pointer-events', 'none');
   await expect(page.locator('#game')).toHaveAttribute('data-rendered', 'true', { timeout: 30_000 });
   await expect(page.locator('body')).toHaveAttribute('data-state', 'ready');
   expect(await page.evaluate(() => '__SPACE_DRAGON_DOGFIGHT__' in window || '__spaceDragonQA' in window)).toBe(false);

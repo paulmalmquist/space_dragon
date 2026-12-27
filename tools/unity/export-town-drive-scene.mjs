@@ -8,6 +8,8 @@ import { execFileSync } from 'node:child_process';
 import sharp from 'sharp';
 import { expectedImportedCounts } from './export-town-drive-scene.counts.mjs';
 import { prepareUnityPedestrians, verifyPedestrianConversion } from './export-town-drive-scene.pedestrians.mjs';
+import { guardTownImport } from './guard-town-import.mjs';
+guardTownImport(process.argv.slice(2));
 const root=process.cwd(),out=path.join(root,'unity/SpaceDragon/Assets/SpaceDragon/TownDrive/Imported');
 const args=process.argv.slice(2),value=name=>args[args.indexOf(name)+1],port=Number(args.includes('--port')?value('--port'):5281);
 const digest=bytes=>createHash('sha256').update(bytes).digest('hex'),files=new Map(),materials=new Map();

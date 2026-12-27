@@ -1,0 +1,97 @@
+n01	The rocket was going to launch at seven fifteen, and Luke had been counting since six.
+n02	Half the house was already in boxes. Soon it would be somebody else's. Nobody talked about that much. Tonight, there was a rocket.
+s10	T minus ten.
+l00	Everybody count!
+c10a	Ten!
+c10b	Ten!
+c10d	Ten.
+c09a	Nine!
+c09b	Nine!
+c09d	Nine.
+c08a	Eight!
+c08b	Eight!
+c08d	Eight.
+c07a	Seven!
+c07b	Seven!
+c07d	Seven.
+c06a	Six!
+c06b	Six!
+c06d	Six.
+c05a	Five!
+c05b	Five!
+c05d	Five.
+c04a	Four!
+c04b	Four!
+c04d	Four.
+c03a	Three!
+c03b	Three!
+c03d	Three.
+y7a	Seven!
+y7b	Seven.
+y7c	Seven!
+s03	Three.
+l01	What's that?
+p01	I don't know. I didn't open it.
+y01	Why?
+m01	Paul?
+m02	Did you turn it off?
+p02	It's off.
+u01	Uh oh.
+l02	Something landed! In our backyard!
+m03	Okay. We go together. Everybody hold hands.
+l03	It's glowing!
+m04	Everybody stay together.
+p03	Hang on. Let me get this off of it.
+p04	Okay. That's new.
+l04	Dad! You're Iron…
+p05	Let's not say it yet.
+u02	Mama!
+m05	I've got you.
+u03	Mama, you're purple!
+m06	I'm purple. Are you okay?
+l05	There's more of them! I'm going to see where they go!
+m07	Luke, careful!
+l06	Whoa!
+l07	I have extra arms!
+p06	I see that.
+l08	I'm like Spider…
+p07	Not yet!
+l09	I saw where they went! Lots of places. One went right by my school!
+u04	Splash!
+u05	Wheee!
+u06	Again!
+u07	It's singing.
+y02	Why?
+y03	Why dragon?
+y04	Why Daddy?
+p08	Okay. I guess I'm in the archive now.
+y05	Why is it a robot?
+p09	I think it made us what we'd build, if we had to be brave.
+m08	It's trying to show us something. Lyla, can you look at it?
+y06	Look, look!
+l10	That's our town.
+l11	Dad. Dad! My feet are…
+p10	Okay. Okay. Nobody panic.
+m09	Everybody hold on to somebody!
+u08	Boing! Boing!
+l12	We're flying! We're really flying!
+y07	Our house is little.
+m10	Look. The moon's in the water.
+l13	There's my school! And there's one of them, right there!
+l14	Higher!
+p11	Not tonight, bud.
+p12	Well. Looks like we've got a different kind of shopping list.
+m11	And that one's somewhere we already go.
+y08	Our school!
+u09	Mine!
+p13	Tomorrow. Tonight, it's bedtime.
+u10	Night night.
+n03	Then the house was dark and quiet. Almost.
+n04	If anyone had been awake to listen, very late, they might have heard it. One steady note, that didn't belong to the Core at all.
+n05	Nobody was awake. Nobody heard.
+h01	Lyla, put another one on!
+h02	Stay close, everyone. Let's go look.
+h03	It's stuck. Help me lift!
+h04	Up here!
+h05	Puddle!
+h06	Point at the sparkly part, sweetheart.

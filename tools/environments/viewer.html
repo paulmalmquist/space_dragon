@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Space Dragon · Test environments</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f5f1;color:#192d35;font:15px/1.5 system-ui,sans-serif}
+main,header>div{max-width:1140px;margin:auto;padding:25px clamp(15px,4vw,42px)}
+header{background:radial-gradient(ellipse at 96% 140%,#2b605e,transparent 65%),#10232d;color:white;overflow:hidden}
+header>div{position:relative;padding-block:30px 34px}header svg{position:absolute;right:0;top:0;height:100%;width:42%;opacity:.92;pointer-events:none}
+header p, .mono, small, label{font:600 11px/1.5 ui-monospace,monospace;letter-spacing:1.3px;text-transform:uppercase}
+header p{color:#a6edcb;margin:0 0 14px}h1{font-size:clamp(30px,4vw,47px);letter-spacing:-1.8px;line-height:1.12;margin:0 0 13px}
+header .stats{color:#d4e3e5;position:relative;font-size:14px}
+button,input,select{font:inherit;color:inherit;border:1px solid #c6cfcb;background:white;border-radius:8px;padding:9px 13px;max-width:100%}
+button,select,summary{cursor:pointer}button:hover{background:#e4f4ef}button:focus-visible,summary:focus-visible,input:focus,select:focus{outline:3px solid #e5994a;outline-offset:1px}
+nav{display:flex;gap:5px;flex-wrap:wrap;margin:0 0 22px}nav button{font-weight:650;background:transparent;border-color:transparent}nav button[aria-pressed=true],.solid{background:#173d43;color:white}.solid:hover{background:#23545c}
+main{padding-top:16px}.lead{display:flex;justify-content:space-between;gap:18px;align-items:center;border-top:2px solid #337567;padding:17px 0 21px}
+h2{margin:0;font-size:23px;letter-spacing:-.7px}h3{font-size:17px;margin:0;line-height:1.4}
+p{margin:5px 0;color:#495d61}small,.mono,label{color:#206557}strong{font-weight:650}
+#tools{display:flex;gap:8px;margin:0 0 18px;flex-wrap:wrap}input{flex:1;min-width:150px}select{flex-shrink:1}
+#list{display:grid;gap:10px}.card,details{border:1px solid #d6dfda;background:white;border-radius:12px;overflow:hidden}
+.card{padding:16px 19px}.row{display:flex;gap:15px;align-items:center}.grow{flex:1;min-width:0}
+.num{color:#376e67;background:#e7f4ed;display:grid;place-items:center;border-radius:50%;height:40px;width:40px;font:600 15px monospace}
+summary{padding:16px 19px;list-style:none}summary::-webkit-details-marker{display:none}summary:hover{background:#f5faf7}
+summary p{font-size:14px;margin:2px 0 0}summary:after{content:'+';color:#45706b;font-size:22px}details[open] summary:after{content:'−'}
+.inside{padding:0 19px 17px}a{color:#175f55;text-underline-offset:3px}.muted{font-size:13px;color:#586972}
+.tag{color:#7c5126;background:#fff4db;font:600 11px/1.6 ui-monospace,monospace;display:inline-block;padding:2px 7px;border-radius:5px;letter-spacing:.4px;text-transform:uppercase}
+.ok{background:#d5f2df;color:#165338}.check{display:flex;align-items:start;gap:12px;padding:13px 0;border-top:1px solid #e6ece8}
+.check input{margin:3px 0 0;min-width:18px;height:18px;flex:none;accent-color:#207766}
+.check p{margin:0}.item{font-weight:650;margin:5px 0 2px}code{font:13px/1.55 ui-monospace,monospace;overflow-wrap:anywhere}
+.actions{display:flex;align-items:center;gap:15px;flex-wrap:wrap;margin-top:12px;font-size:14px}
+.file{padding:12px 16px}.file p{margin:3px 0;overflow-wrap:anywhere}.file summary{padding:0}
+.file a{font-weight:650;overflow-wrap:anywhere}footer{padding:20px 0;font-size:13px;color:#52676b;border-top:1px solid #d7e1da;margin-top:25px}
+#count{margin:0 0 12px}#mark{margin-top:8px}#more{justify-self:center}#reset{border:0;background:none;text-decoration:underline;font-size:13px;padding:5px}
+@media(max-width:680px){header svg{opacity:.17;width:60%}header>div{padding-block:22px}nav button{padding:7px 8px;font-size:14px}nav{gap:1px;margin-bottom:14px}.lead{display:block}.lead button{margin-top:9px}.num{width:31px;height:31px;font-size:13px}.row{gap:10px}summary,.card{padding:13px}.inside{padding:0 13px 14px}.row>.tag{display:none}select{font-size:14px}input{font-size:16px}.stats{max-width:300px}h2{font-size:21px}}
+</style>
+<header><div>
+<svg aria-hidden="true" viewBox="0 0 380 180" fill="none">
+<g transform="rotate(-19 208 88)" stroke="#8ac9ba"><ellipse cx="205" cy="95" rx="175" ry="46" opacity=".55"/><ellipse cx="205" cy="95" rx="151" ry="90" opacity=".2"/><circle cx="205" cy="95" r="67" stroke-width="1" opacity=".7"/><ellipse cx="205" cy="95" rx="50" ry="67" opacity=".25"/><path d="M138 95h134M205 28v134" opacity=".25"/><circle cx="67" cy="67" r="4" fill="#ffc57e" stroke="none"/><circle cx="343" cy="123" r="3" fill="#bcffe1"/></g>
+<path d="M70 42h9m-4-4v9m223 88h14m-7-7v14" stroke="#cef5ed"/><path d="m168 113 63-49-22 59-9-21z" fill="#bdf1d6"/><path d="m200 102 31-38-22 59z" fill="#548983"/></svg>
+<p>Space Dragon &nbsp; / &nbsp; Phase 0</p><h1>Test environments</h1><div class="stats" id="stats"></div>
+</div></header>
+<main><nav id="tabs" aria-label="Checklist"></nav>
+<section id="intro"></section><div id="tools"></div>
+<p id="count" class="mono" aria-live="polite"></p><div id="list"></div>
+<footer><strong id="ver"></strong><div id="mark"></div>Checkmarks are local working notes. Only a recorded test can change a result. <button id="reset">Clear notes</button><div>Source assignments include shared dependencies and comparison files. Unity playback and family review remain separate.</div></footer></main>
+<script type="application/json" id="snapshot">@@BOARD@@</script>
+<script>
+'use strict';
+const D=JSON.parse(document.getElementById('snapshot').textContent);
+const el=id=>document.getElementById(id), byId=id=>D.scenes.find(s=>s.id===id);
+const safe=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const link=(path,title)=>'<a rel="noreferrer" target="_blank" href="https://github.com/paulmalmquist/space_dragon/blob/'+D.revision+'/'+path.split('/').map(encodeURIComponent).join('/')+'">'+safe(title)+'</a>';
+const fmt=n=>n.toLocaleString('en-US'),names=ids=>ids.map(id=>byId(id).name).join(' · ');
+const pages=['Scenes','Files','Home & town','Campaign','Practice','Quality'];
+const key='space-dragon-notes-v1-'+D.revision;
+let marks=new Set(),persist=true;
+try{marks=new Set(JSON.parse(localStorage.getItem(key)||'[]'))}catch{persist=false}
+let page=0,q='',filter='',kind='',limit=45;
+el('stats').textContent='8 scenes   /   7 players   /   '+fmt(D.rows.length)+' files   /   '+Object.keys(D.checks).length+' checks';
+el('ver').textContent='Source '+D.revision.slice(0,8)+' · '+Object.values(D.checks).filter(c=>c.state==='verified').length+' verified checklist items';
+function save(){
+ try{localStorage.setItem(key,JSON.stringify([...marks]))}catch{persist=false}
+ el('mark').textContent=marks.size+' marked '+(persist?'on this device':'for this session');
+}
+function status(id){
+ const c=D.checks[id];return '<span class="tag '+(c.state==='verified'?'ok':'')+'">'+safe(c.state)+'</span>'+(c.proof?' '+link(c.proof.receipt,'Evidence'):'')
+}
+function task(id,s){
+ return '<div class="check"><input type="checkbox" aria-label="Mark '+safe(id)+' locally" data-mark="'+safe(id)+'" '+(marks.has(id)?'checked':'')+'><div class="grow"><p>'+safe(s)+'</p></div></div>';
+}
+function scene(s,opened){
+ const groups=[...new Set(D.rows.filter(x=>x.ids.includes(s.id)).map(x=>x.label))];
+ return '<details '+(opened?'open':'')+'><summary class="row"><span class="num">0'+s.number+'</span><div class="grow"><h3>'+safe(s.name)+'</h3><p>'+safe(s.area)+'</p></div><span class="tag">'+fmt(s.count)+' files</span></summary><div class="inside">'+
+ s.checks.map((t,i)=>{const k=s.id+'-'+(i+1);return status(k)+task(k,t)}).join('')+
+ '<p class="muted">Windows build target</p><code>'+safe(s.player)+'</code><div class="actions"><button class="solid" data-files="'+s.id+'">See '+fmt(s.count)+' files</button>'+link(s.target,'Source')+link(s.receipt,'Route receipt')+'</div><details style="margin-top:14px"><summary class="row"><strong class="grow">Asset groups</strong>'+groups.length+'</summary><div class="inside">'+groups.map(g=>'<div>'+status('Group-'+g)+task('Group-'+g,g)+'</div>').join('')+'</div></details></div></details>';
+}
+const layers=['Unity','Game exports','Sources','Browser'];
+function file(r){
+ return '<div class="card file"><small>'+layers[r.layer]+' / '+safe(r.kind)+'</small><p>'+link(r.path,r.path.split('/').at(-1))+'</p><p class="muted">'+safe(r.label)+'</p><code>'+safe(r.path.replace('unity/SpaceDragon/Assets/SpaceDragon/','…/'))+'</code><div class="actions">'+r.ids.map(x=>'<button data-scene="'+x+'">'+safe(byId(x).name)+'</button>').join('')+'</div></div>';
+}
+function card(x) {
+ return '<article class="card"><small>'+safe(x.id)+' · '+safe(x.stage||x.start||(names(x.ids||[])||'Future arrival rehearsal'))+'</small> '+status(x.id)+'<h3 class="item">'+safe(x.name)+'</h3>'+
+ (x.lab?'<p class="muted">'+safe(x.lab)+' · '+link(x.source,x.authority)+'</p>':'')+task(x.id,x.check)+'</article>';
+}
+function select(id,options,initial){
+ return '<select aria-label="'+initial+'" id="'+id+'"><option value="">'+initial+'</option>'+options.map(([v,t])=>'<option value="'+safe(v)+'">'+safe(t)+'</option>').join('')+'</select>';
+}
+function content(){
+ const all=[D.scenes,D.rows,D.register,D.campaign.filter(x=>x.stage!=='Practice'),D.campaign.filter(x=>x.stage==='Practice'),[...D.gates.map((x,i)=>({...x,id:'Gate-'+(i+1),stage:'Completion'})),...D.menu]][page];
+ const rows=all.filter(x=>(!filter || x.stage===filter || x.id===filter || (x.ids||[]).includes(filter) || (page===4&&x.lab===filter)) && (!kind||x.kind===kind) &&
+   (!q||JSON.stringify(x).toLowerCase().includes(q)));
+ el('count').textContent=fmt(rows.length)+' '+(page===1?'files':page===0?'scenes':'items')+(rows.length>limit?' · showing '+limit:'');
+ el('list').innerHTML=rows.slice(0,limit).map((x,i)=>page===0?scene(x,i===0):page===1?file(x):card(x)).join('')+
+   (rows.length>limit?'<button id="more">Show more</button>':rows.length?'':'<p>No matches. Try another name or clear the filters.</p>');
+}
+function render(i,selected=''){
+ page=i;q='';filter=selected;kind='';limit=45;
+ el('tabs').innerHTML=pages.map((p,n)=>'<button data-tab="'+n+'" aria-pressed="'+(page===n)+'">'+p+'</button>').join('');
+ const [h,t]=[
+ ['Start at the desk','Run the two First Contact reloads, then take the van to aisle 55. The Windows player still needs a live run.'],
+ ['Find a file to retest','Select a scene to see its dependencies. Select a file’s scene button to open the route.'],
+ ['From the desk to the garden center','Check the outward and return paths. The school arrival is a future rehearsal.'],
+ ['Earth to Viera','The Passenger comes first. All 25 off-Earth slots have a test. Drafts and secret endings remain separate from playable content.'],
+ ['Practice stations','Use isolated saves. A proposed station is a test plan, with no campaign reward.'],
+ ['Before the game ships','Six completion checks and 24 review questions. An automated route cannot establish what a player understood.']
+ ][i];
+ el('intro').innerHTML='<div class="lead"><div><h2>'+h+'</h2><p>'+t+'</p></div>'+(selected?'<button data-tab="'+i+'">Show all</button>':'')+'</div>';
+ const opts=i===3||i===4?[...new Set(D.campaign.filter(x=>(x.stage==='Practice')===(i===4)).map(x=>i===3?x.stage:x.lab))].map(x=>[x,x]):D.scenes.map(s=>[s.id,s.name]);
+ el('tools').innerHTML='<input type="search" id="query" aria-label="Search this view" placeholder="'+(i===1?'Search files, groups or paths':'Search '+pages[i].toLowerCase())+'">'+
+ (i===5?'':select('filter',opts,i===3?'All worlds':i===4?'All stations':'All scenes'))+
+ (i===1?select('kind',[...new Set(D.rows.map(x=>x.kind))].sort().map(x=>[x,x]),'All types'):'');
+ if(el('filter'))el('filter').value=filter;
+ el('query').oninput=e=>{q=e.target.value.toLowerCase().trim();limit=45;content()};
+ if(el('filter'))el('filter').onchange=e=>{filter=e.target.value;limit=45;content()};
+ if(el('kind'))el('kind').onchange=e=>{kind=e.target.value;limit=45;content()};
+ content();window.scrollTo(0,0);
+}
+document.addEventListener('click',e=>{
+ const d=e.target.dataset;
+ if(d.tab!=null)render(Number(d.tab)); if(d.files)render(1,d.files);if(d.scene)render(0,d.scene);
+ if(e.target.id==='more'){limit+=80;content()}
+ if(e.target.id==='reset'&&marks.size&&confirm('Clear the local checkmarks for this version?')){marks.clear();save();content()}
+});
+document.addEventListener('change',e=>{
+ const k=e.target.dataset.mark;if(!k)return;
+ if(e.target.checked)marks.add(k);else marks.delete(k);
+ for(const input of document.querySelectorAll('[data-mark]'))if(input.dataset.mark===k)input.checked=e.target.checked;
+ save();
+});
+render(0);save();
+</script></html>

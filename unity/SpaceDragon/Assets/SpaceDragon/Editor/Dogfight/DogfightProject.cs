@@ -336,6 +336,9 @@ namespace SpaceDragon.Dogfight.Editor
             host.Configure(player, motion, dragon.transform, dronePrefab, camera, tuning,
                 Clip("Flight"), Clip("Glide"), Clip("Boost"),
                 Audio("dragon-roar"), Audio("fire-breath"), Audio("machine-blast"), Audio("metal-impact"), Audio("jet-surge"));
+            // SD-157: openly licensed flight recordings (credits: AudioOpen/AUDIO_CREDITS.md). A missing file keeps that layer code-made.
+            host.ConfigureFlightSound(OpenAudio("air-slow-loop", true), OpenAudio("air-fast-loop", true), OpenAudio("engine-loop", true),
+                OpenAudio("roll-air", false), OpenAudio("brake-air", false));
             EditorUtility.SetDirty(host);
             EditorSceneManager.MarkSceneDirty(scene);
             if (!EditorSceneManager.SaveScene(scene, ScenePath)) throw new IOException("Failed to save generated Dogfight scene.");
@@ -675,6 +678,21 @@ namespace SpaceDragon.Dogfight.Editor
             return AssetDatabase.LoadAssetAtPath<AudioClip>(path) ?? throw new InvalidDataException("Audio import failed: " + path);
         }
 
+        static AudioClip OpenAudio(string id, bool loop)
+        {
+            var path = Imported + "/AudioOpen/" + id + ".wav";
+            var importer = AssetImporter.GetAtPath(path) as AudioImporter;
+            if (importer == null) { Debug.LogWarning("Recorded flight sound missing, using the code-made layer: " + path); return null; }
+            importer.forceToMono = true; importer.loadInBackground = false;
+            var settings = importer.defaultSampleSettings;
+            // Loops are small mono masters; Vorbis keeps the player build light without an audible change at this quality.
+            settings.loadType = loop ? AudioClipLoadType.CompressedInMemory : AudioClipLoadType.DecompressOnLoad;
+            settings.compressionFormat = AudioCompressionFormat.Vorbis; settings.quality = .7f;
+            settings.sampleRateSetting = AudioSampleRateSetting.PreserveSampleRate;
+            importer.defaultSampleSettings = settings; importer.SaveAndReimport();
+            return AssetDatabase.LoadAssetAtPath<AudioClip>(path) ?? throw new InvalidDataException("Audio import failed: " + path);
+        }
+
         static void SetRendererDefaults(GameObject instance)
         {
             foreach (var renderer in instance.GetComponentsInChildren<Renderer>(true)) { renderer.shadowCastingMode = ShadowCastingMode.On; renderer.receiveShadows = true; }
@@ -953,6 +971,33 @@ namespace SpaceDragon.Dogfight.Editor
                 if (skinWeights != null && !CaptureSkinWeights().SequenceEqual(skinWeights))
                     throw new InvalidOperationException("Dogfight could not restore every quality level's skin-weight setting.");
             }
+        }
+    }
+
+    // Populate only Unity's transient player scene copy. Never write a second
+    // set of WAVs, change the import settings or save audio data into scene YAML.
+    public sealed class FlightRecordingBuild : IProcessSceneWithReport
+    {
+        public int callbackOrder => 0;
+
+        public void OnProcessScene(UnityEngine.SceneManagement.Scene scene, BuildReport report)
+        {
+            if (report == null || report.summary.platform != BuildTarget.StandaloneWindows64 ||
+                scene.path != DogfightProject.ScenePath) return;
+            var hosts = scene.GetRootGameObjects().SelectMany(root =>
+                root.GetComponentsInChildren<DogfightEncounter>(true)).ToArray();
+            if (hosts.Length != 1) throw new BuildFailedException("Dogfight requires exactly one encounter.");
+            hosts[0].KeepRecordingsForFilm(ReadRecording);
+        }
+
+        static byte[] ReadRecording(AudioClip clip, int channels)
+        {
+            if (clip == null) throw new BuildFailedException("Dogfight is missing a game recording.");
+            string folder = channels == 1 ? "/AudioOpen/" : "/AudioV002/";
+            string path = AssetDatabase.GetAssetPath(clip);
+            if (path != DogfightProject.Imported + folder + clip.name + ".wav" || !File.Exists(path))
+                throw new BuildFailedException("Unexpected Dogfight recording source.");
+            return File.ReadAllBytes(path);
         }
     }
 }

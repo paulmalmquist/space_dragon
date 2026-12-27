@@ -42,16 +42,62 @@ jobs:
           persist-credentials: false
       - name: Report the .NET SDK
         run: dotnet --version
+      - name: Keep campaign saves from every schema readable
+        run: dotnet test tools/unity/campaign/tests/CampaignTests.csproj --configuration Release --nologo
+      - name: Rehearse three fictional campaigns through Day 47
+        run: dotnet run --project tools/unity/campaign/families/ThreeFamilies.csproj --configuration Release
+      - name: Check the steering used in the Town Drive recording at every frame rate
+        run: dotnet test tools/unity/town-drive-statetest/TownDriveStateTests.csproj --configuration Release --nologo --logger "console;verbosity=normal"
+      - name: Walk from home and recover the garden piece in the Unity C# simulation
+        run: dotnet test tools/unity/town-journey-tests/TownJourneyTests.csproj --configuration Release --nologo
+      - name: Check the launch and orbit handoff state outside Unity
+        run: dotnet test tools/unity/launch-statetest/LaunchStateTests.csproj --configuration Release --nologo
       - name: Run the Dogfight state rules outside Unity
         run: dotnet test tools/unity/dogfight-statetest/DogfightStateTests.csproj --nologo
       - name: Compile the Dogfight runtime and tests against reference assemblies
         run: dotnet build tools/unity/dogfight-compile/DogfightCompile.csproj --nologo
       - name: Run the traversal and arena rules outside Unity
-        run: dotnet test tools/unity/traversal-parity/editmode/TraversalEditModeTests.csproj --nologo
+        run: dotnet test tools/unity/traversal-parity/editmode/TraversalEditModeTests.csproj --nologo --logger "console;verbosity=normal"
       - name: Check the hero rules against the recorded TypeScript runs
         run: dotnet run --project tools/unity/traversal-parity/harness/TraversalParity.csproj --configuration Release
       - name: Compile the playground and arena sources against reference assemblies
         run: dotnet build tools/unity/playground-compile/PlaygroundCompile.csproj --nologo
+      - name: Run First Contact checkpoint and recovery tests outside Unity
+        run: dotnet test tools/unity/contact-statetest/ContactStateTests.csproj --nologo
+      - name: Compile the First Contact Windows path against reference assemblies
+        run: dotnet build tools/unity/contact-compile/ContactCompile.csproj --nologo
+      - name: Reproduce the WebGL compiler regressions across real assembly boundaries
+        run: python3 tools/unity/web-player-check/regressions.py
+      - name: Verify the disabled night shift assets and reject damaged inputs
+        run: |
+          python3 -B tools/night_shift/stage_unity.py --verify
+          python3 -B tools/night_shift/test_stage_unity.py -v
+      - name: Allow a street prop in the game only if it won its blind vote
+        run: python3 -B tools/night_shift/test_street.py -v
+      - name: Check the screenshot judge scores known pictures the right way
+        run: |
+          pip install --quiet --disable-pip-version-check --break-system-packages numpy==2.5.3 pillow==13.0.0
+          python3 -B tools/screenshot_judge/test_judge.py -v
+      - name: Check Unity Automation limits and log handling without contacting Unity
+        run: python3 -B -m unittest discover -s tools/unity/cloud -v
+      - name: Compile the First Contact WebGL path against reference assemblies
+        run: dotnet build tools/unity/contact-compile/ContactCompile.csproj --nologo --no-restore --no-incremental -p:DefineConstants=UNITY_WEBGL
+      - name: Compile chapter one against reference assemblies
+        run: dotnet build tools/unity/story-compile/StoryCompile.csproj --nologo
+      - name: Watch the family walk, turn and gesture through chapter one outside Unity
+        run: tools/unity/walk-meter/run.sh
+      - name: Follow The Hum through bedtime with the recording pilot and idle help
+        run: dotnet test tools/unity/chapter-tests/ChapterTests.csproj -c Release --nologo --logger "console;verbosity=normal"
+      - name: Compile Town Drive and the launch against reference assemblies
+        run: dotnet build tools/unity/journey-compile/JourneyCompile.csproj --nologo
+      - name: Compile the street props' Editor import against reference assemblies
+        run: dotnet build tools/unity/street-props/compile/StreetPropsCompile.csproj --nologo
+      - name: Run the street props' import and placement without Unity
+        run: dotnet test tools/unity/street-props/tests/StreetPropsTests.csproj --nologo
+      - name: Check the build stamp's code word and What's new list outside Unity
+        run: dotnet test tools/unity/buildstamp/tests/BuildStampTests.csproj --nologo
+      - name: Compile the build stamp against reference assemblies
+        run: dotnet build tools/unity/buildstamp/compile/BuildStampCompile.csproj --nologo
 
   game:
     runs-on: ubuntu-24.04

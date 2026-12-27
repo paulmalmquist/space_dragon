@@ -1,5 +1,6 @@
 import { test, expect } from '@playwright/test';
 import type { Page } from '@playwright/test';
+import { startExploration } from './helpers/exploration';
 import { EXPLORATION_SAVE_KEY } from '../src/game/exploration-save.ts';
 import type { NavigationSnapshot } from '../src/game/scene.ts';
 
@@ -18,11 +19,7 @@ async function beginAt(page: Page, pose: { x: number; z: number; yaw: number }, 
     localStorage.setItem(key, value);
     sessionStorage.setItem('traversal-seeded', 'true');
   }, { key: EXPLORATION_SAVE_KEY, value: JSON.stringify({ version: 2, player: pose, collected }) });
-  await page.goto('./');
-  await page.locator('#begin-explore').click();
-  await expect(page.locator('body')).toHaveAttribute('data-mode', 'exploration');
-  await expect(page.locator('#game')).toHaveAttribute('data-rendered', 'true');
-  await page.locator('#game').focus();
+  await startExploration(page);
   await expect.poll(async () => (await navigation(page)).enabled).toBe(true);
   const start = await navigation(page);
   expect(start.state.player).toEqual(pose);

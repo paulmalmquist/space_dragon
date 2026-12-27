@@ -35,6 +35,35 @@ namespace SpaceDragon.Dogfight
         [SerializeField] DogfightTuning tuning;
         [SerializeField] AnimationClip flightClip, glideClip, boostClip;
         [SerializeField] AudioClip roarClip, breathClip, blastClip, metalClip, surgeClip;
+        [SerializeField] AudioClip slowAirClip, fastAirClip, engineLoopClip, rollAirClip, brakeAirClip;
+#if UNITY_EDITOR || UNITY_STANDALONE_WIN
+        // Only a temporary Windows build scene receives this data. Bind each
+        // master to the same object the live game passes to DogfightAudio.
+        [Serializable] struct FilmRecording
+        {
+            public AudioClip clip;
+            public int channels;
+            public byte[] wav;
+        }
+        [SerializeField, HideInInspector] FilmRecording[] filmRecordings;
+#if UNITY_EDITOR
+        public void KeepRecordingsForFilm(Func<AudioClip, int, byte[]> read)
+        {
+            FilmRecording Keep(AudioClip clip, int channels)
+            {
+                byte[] wav = read(clip, channels);
+                FilmTrack.DecodeRecording(wav, channels); // Reject invalid assets before player export.
+                return new FilmRecording { clip = clip, channels = channels, wav = wav };
+            }
+            filmRecordings = new[] {
+                Keep(slowAirClip, 1), Keep(fastAirClip, 1), Keep(engineLoopClip, 1),
+                Keep(rollAirClip, 1), Keep(brakeAirClip, 1),
+                Keep(roarClip, 2), Keep(breathClip, 2), Keep(blastClip, 2),
+                Keep(metalClip, 2), Keep(surgeClip, 2)
+            };
+        }
+#endif
+#endif
         [Header("Flight and scene tuning")]
         public FlightTuning FlightSettings = new FlightTuning();
         public Material RockMaterial, ProjectileMaterial, EnemyProjectileMaterial, SalvageMaterial;
@@ -102,6 +131,11 @@ namespace SpaceDragon.Dogfight
         sealed class Bolt { public int Id; public Vector3 Position,Velocity; public float Life,Damage; public bool Hostile; public Transform Visual; }
         sealed class MissileView { public int Id; public HomingMissile State; public string Target; public bool Hostile,Seeker=true; public int RollAtLaunch; public Transform Visual; }
 #if DEVELOPMENT_BUILD || UNITY_EDITOR
+        // Opt-in, development-only Unity Update timings. Flush at the end instead of
+        // serializing a growing list into the regular four-per-second Web snapshots.
+        List<float> reviewFrames;
+        double reviewPrevious, reviewMilliseconds;
+        float[] completedReviewFrames;
         bool fixtureQuiet, fixtureTarget,fixtureWaveTargets; float fixtureHitDelay=-1; DragonSystem fixtureHitSystem;
 #endif
 
@@ -109,12 +143,17 @@ namespace SpaceDragon.Dogfight
             AnimationClip flight,AnimationClip glide,AnimationClip boost,AudioClip roar,AudioClip breath,AudioClip blast,AudioClip metal,AudioClip surge)
         { playerRoot=root;visualMotion=motion;model=imported;dronePrefab=enemy;gameCamera=camera;tuning=settings;
           flightClip=flight;glideClip=glide;boostClip=boost;roarClip=roar;breathClip=breath;blastClip=blast;metalClip=metal;surgeClip=surge; }
+        /// <summary>SD-157: the recorded flight set. Any clip left null keeps that layer code-made.</summary>
+        public void ConfigureFlightSound(AudioClip slowAir,AudioClip fastAir,AudioClip engine,AudioClip rollAir,AudioClip brakeAir)
+        { slowAirClip=slowAir;fastAirClip=fastAir;engineLoopClip=engine;rollAirClip=rollAir;brakeAirClip=brakeAir; }
 
         public bool UseAuthoredArmor;
         public bool UseOrganicDragon;
         public bool UseSpacecraftDragon;
         public DragonRigProfile MeasuredDragonProfile;
         public TextAsset DragonAttribution;
+        /// <summary>SD-157: the recorded flight loops are playing (credits in Dogfight/Imported/AudioOpen/AUDIO_CREDITS.md).</summary>
+        public bool HasRecordedFlightSound => sound!=null && sound.RecordedFlight;
         public string DragonTextureMode="source";
         public Transform ImportedDragon => model;
         public string DragonProfileId => !string.IsNullOrEmpty(MeasuredDragonProfile?.id) ? MeasuredDragonProfile.id : UseOrganicDragon ? "violet-organic-15" : "mechanical-9";
@@ -126,7 +165,19 @@ namespace SpaceDragon.Dogfight
             Tactics=new TacticalState(tuning); Flight=new FlightState(FlightSettings); Breath=new BreathState(); salvage=new SalvageField(tuning);
             presentation=gameObject.AddComponent<DragonPresentation>(); presentation.Configure(visualMotion,model,flightClip,glideClip,boostClip,UseAuthoredArmor,UseOrganicDragon,MeasuredDragonProfile,UseSpacecraftDragon);
             damageVfx=gameObject.AddComponent<DamageVfx>(); damageVfx.Configure(playerRoot,presentation);
-            sound=gameObject.AddComponent<DogfightAudio>(); sound.Configure(roarClip,breathClip,blastClip,metalClip,surgeClip);
+#if UNITY_STANDALONE_WIN && !UNITY_EDITOR
+            if (OfflineFilm.GameMix)
+            {
+                if (filmRecordings == null || filmRecordings.Length != 10)
+                {
+                    OfflineFilm.Fail("Incomplete Dogfight recordings");
+                    return;
+                }
+                foreach (var take in filmRecordings)
+                    OfflineFilm.RegisterRecording(take.clip, take.wav, take.channels);
+            }
+#endif
+            sound=gameObject.AddComponent<DogfightAudio>(); sound.Configure(roarClip,breathClip,blastClip,metalClip,surgeClip); sound.ConfigureRecordedFlight(slowAirClip,fastAirClip,engineLoopClip,rollAirClip,brakeAirClip); sound.UseRecordedFlight(tuning.EnableRecordedFlightSound); sound.UseRealisticSound(tuning.EnableRealisticAudio);
             var hud=gameObject.AddComponent<DogfightHud>(); hud.Configure(this);
             weaponVfx=gameObject.AddComponent<ShipWeaponsVfx>();weaponVfx.Configure(presentation.MuzzleTransform,LaserLeft,LaserRight);
             mouthLight=new GameObject("Restrained breath illumination").AddComponent<Light>(); mouthLight.type=LightType.Point;mouthLight.range=12;mouthLight.color=new Color(1,.22f,.035f);mouthLight.enabled=false;
@@ -137,6 +188,17 @@ namespace SpaceDragon.Dogfight
             try { draws=ProfilerRecorder.StartNew(ProfilerCategory.Render,"Draw Calls Count"); triangles=ProfilerRecorder.StartNew(ProfilerCategory.Render,"Triangles Count"); } catch(Exception) { }
             initialized=true;RestartEncounter();
             Application.targetFrameRate=60; QualitySettings.vSyncCount=0;
+#if UNITY_STANDALONE_WIN && !UNITY_EDITOR
+            if (OfflineFilm.Requested("dogfight"))
+            {
+                Application.targetFrameRate = -1;
+                flightFilm = new FlightFilmProgress(OfflineFilm.Mark);
+                offlinePilot = FlyPhaseZero(true);
+            }
+#if DEVELOPMENT_BUILD
+            else BeginPhaseZeroPilot();
+#endif
+#endif
         }
 
         public void RestartEncounter()
@@ -158,6 +220,7 @@ namespace SpaceDragon.Dogfight
             SpawnWave();
 #if DEVELOPMENT_BUILD || UNITY_EDITOR
             fixtureQuiet=fixtureTarget=fixtureWaveTargets=false;fixtureHitDelay=-1;
+            reviewPrevious=0;
 #endif
             playerRoot.SetPositionAndRotation(Flight.Position,Flight.Rotation); MoveCamera(1,true); SetPaused(false);
             GetComponent<DogfightHud>()?.ResetClock();
@@ -169,12 +232,37 @@ namespace SpaceDragon.Dogfight
         {
             if(!initialized) return;
             float now=Time.realtimeSinceStartup; if(previousFrame>0) { frameTimes[frameIndex++%frameTimes.Length]=(now-previousFrame)*1000;frameCount=Math.Min(frameCount+1,frameTimes.Length); } previousFrame=now;
-            PollController(Mathf.Min(Time.unscaledDeltaTime,.05f));
+#if DEVELOPMENT_BUILD || UNITY_EDITOR
+            if (reviewFrames != null)
+            {
+                double stamp = Time.realtimeSinceStartupAsDouble;
+                if (Paused || Dead || Won || Quiet) reviewPrevious = 0;
+                else
+                {
+                    if (reviewPrevious > 0 && reviewFrames.Count < 20000)
+                    {
+                        double interval = (stamp - reviewPrevious) * 1000;
+                        reviewFrames.Add((float)interval);
+                        reviewMilliseconds += interval;
+                    }
+                    reviewPrevious = stamp;
+                }
+            }
+#endif
+            float frameDelta = Mathf.Min(Time.unscaledDeltaTime,.05f);
+#if UNITY_STANDALONE_WIN && !UNITY_EDITOR
+            if (offlinePilot != null)
+            {
+                frameDelta = 1f / 60;
+                if (!StepOfflineFlight()) return;
+            }
+#endif
+            PollController(frameDelta);
             var keyboard=Keyboard.current;var mouse=Mouse.current;
             if(keyboard!=null && keyboard.escapeKey.wasPressedThisFrame) TogglePause();
             if(Paused) return;
             RestoreChaseCamera();
-            float dt=CombatDelta(Mathf.Min(Time.unscaledDeltaTime,.05f)); toastTime=Mathf.Max(0,toastTime-dt);
+            float dt=CombatDelta(frameDelta); toastTime=Mathf.Max(0,toastTime-dt);
             if(comeback.Active){TickComeback(keyboard,dt);return;}
             if(Dead) { deathTime+=dt;playerRoot.position+=wreckVelocity*dt;wreckVelocity*=Mathf.Exp(-dt*.8f);damageVfx.Tick(dt);if(!ReducedMotion)visualMotion.Rotate(dt*9,0,dt*24);TickFeelBackground(dt);MoveCamera(dt,false);return; }
             UpdatePointer(mouse); bool fire=false,launch=false,breathFire=false;
@@ -212,7 +300,13 @@ namespace SpaceDragon.Dogfight
                 if(k.xKey.wasPressedThisFrame){aim=Vector2.zero;pointerActive=false;}
                 if(tuning.EnableIndependentBank&&m!=null&&m.rightButton.isPressed)
                     independentBankInput=((k.qKey.isPressed?1:0)-(k.eKey.isPressed?1:0))*tuning.IndependentBankDegrees*Mathf.Deg2Rad;
-                else {if(k.qKey.wasPressedThisFrame)RequestCombatRoll(-1);if(k.eKey.wasPressedThisFrame)RequestCombatRoll(1);}
+                else if(combatArmed)
+                {
+                    // Opposing inputs cancel, including two taps in one update.
+                    bool left=k.qKey.wasPressedThisFrame,right=k.eKey.wasPressedThisFrame;
+                    if(left&&!right&&!k.eKey.isPressed)RequestCombatRoll(-1);
+                    if(right&&!left&&!k.qKey.isPressed)RequestCombatRoll(1);
+                }
                 if(UseSpacecraftDragon)breakHeld=k.bKey.isPressed;
                 else if(k.bKey.wasPressedThisFrame){if(steer.x==0)Flight.RequestBreak();else Flight.RequestBreak(steer.x>0?1:-1);}
                 throttle=(k.rKey.isPressed?1:0)-(k.fKey.isPressed?1:0);boost=k.leftShiftKey.isPressed||k.rightShiftKey.isPressed;
@@ -228,7 +322,7 @@ namespace SpaceDragon.Dogfight
             if(!combatArmed)
             {
                 bool held=independentBankInput!=0||(m!=null&&(m.leftButton.isPressed||m.middleButton.isPressed)) || (k!=null&&(k.leftShiftKey.isPressed||k.rightShiftKey.isPressed||k.enterKey.isPressed||k.spaceKey.isPressed||k.bKey.isPressed||k.tKey.isPressed));
-                if(!held)combatArmed=true;
+                if(!held&&(k==null||(!k.qKey.isPressed&&!k.eKey.isPressed)))combatArmed=true;
                 fire=launch=breathFire=boost=breakHeld=false;independentBankInput=0;
             }
             if(steer==Vector2.zero && pointerActive && !MouseAimMode&&!RepairSelectorOpen) steer=Vector2.ClampMagnitude(pointer*1.18f,1);
@@ -508,13 +602,15 @@ namespace SpaceDragon.Dogfight
             foreach(var enemy in enemies)if(!HullHeld(enemy.Visual))enemy.RoleVisual?.Tick(enemy.Combat,elapsed,ReducedMotion);
             var burst=Breath.Burst;bool beamActive=burst!=null&&burst.Stage=="beam";
             float jaw=burst==null?(!UseSpacecraftDragon&&fireClock>0?-.18f:-.025f):burst.Stage=="windup"?-.04f-.30f*Mathf.SmoothStep(0,1,burst.Progress):-.36f;
-            presentation.SetPropulsion(Mathf.InverseLerp(20,100,Flight.Speed),Flight.Boosting,Flight.BreakActive,ReducedMotion);
+            presentation.SetPropulsionLook(tuning.EnablePropulsionStates,tuning.EnableMechaPanels);
+            // With engine states on, the engines read the same speed value as the flight sound.
+            presentation.SetPropulsion(tuning.EnablePropulsionStates?Mathf.InverseLerp(20,148,Flight.Speed):Mathf.InverseLerp(20,100,Flight.Speed),Flight.Boosting,Flight.BreakActive,ReducedMotion);
             presentation.Tick(dt,elapsed,Flight.Boosting,Flight.Bank,Flight.RollAngle,jaw,Flight.YawRate);
             finisherFeedback.Tick(dt,ReducedMotion);if(dt>0)visualMotion.localPosition+=finisherFeedback.VisualLungeOffset;
             var allyTarget=enemies.Find(e=>e.Id==wingman.TargetId&&!e.Dead);
             wingmanVisual.Tick(dt,Flight,wingman,allyTarget!=null?(Vector3?)allyTarget.Position:null,wingmanBeamEndpoint,ReducedMotion);
             for(int i=0;i<3;i++)damageVfx.SetDamage(((DragonSystem)i).ToString().ToLowerInvariant(),1-Tactics.GetHealth((DragonSystem)i)/tuning.MaxSystemHealth);
-            damageVfx.SetRepairProgress(Tactics.RepairProgress);damageVfx.Tick(dt);sound.Tick(dt,Flight.Boosting&&!Dead);
+            damageVfx.SetRepairProgress(Tactics.RepairProgress);damageVfx.Tick(dt);sound.Tick(dt,Flight.Boosting&&!Dead,Dead?0:Mathf.InverseLerp(20,148,Flight.Speed),Flight.RollActive?Flight.RollElapsed/Mathf.Max(.0001f,Flight.Tuning.RollDuration):-1,Flight.BreakActive&&!Dead);
             sound.SetAlarm(Dead?DogfightAlarm.None:(DogfightAlarm)(int)Tactics.HighestWarning);
             mouthLight.enabled=burst!=null;mouthLight.transform.position=Muzzle;mouthLight.intensity=beamActive?2.2f:burst==null?0:burst.Progress*2.5f;
             breathBeamEnds.Clear();
@@ -536,7 +632,10 @@ namespace SpaceDragon.Dogfight
         }
         void MoveCamera(float dt,bool snap)
         {
-            bool zoom=((Mouse.current!=null&&Mouse.current.rightButton.isPressed)||ControllerZoomHeld)&&!RepairSelectorOpen;
+            bool zoom=!Dead&&!comeback.Active&&!RepairSelectorOpen&&
+                ((Mouse.current!=null&&Mouse.current.rightButton.isPressed)||ControllerZoomHeld);
+            chaseCamera.LeanEnabled=tuning.EnableCameraLean;chaseCamera.BankFollow=tuning.CameraBankFollow;chaseCamera.RollSway=tuning.CameraRollSway;chaseCamera.LeanResponse=tuning.CameraLeanResponse;chaseCamera.ExactFollow=tuning.EnableExactCameraFollow;Flight.SmoothBank=tuning.EnableSmoothBank;
+            chaseCamera.SmoothAimZoom=tuning.EnableSmoothAimZoom;
             chaseCamera.Tick(dt,Flight,snap,zoom,ReducedMotion,Dead||comeback.Active?(Vector3?)playerRoot.position:null);
             // The impact offset is added last and removed before the next step reads the camera.
             if(cameraImpact!=null){if(snap)cameraImpact.Clear();else cameraImpact.Tick(dt,ReducedMotion);}
@@ -616,6 +715,9 @@ namespace SpaceDragon.Dogfight
             public int laserBeamsFired,playerBoltsActive,propulsionTriangles,wingMaterialCount;
             public Vector3 lastLaserLeftOrigin,lastLaserRightOrigin,lastLaserLeftSocket,lastLaserRightSocket,lastLaserLeftEnd,lastLaserRightEnd,laserLeft,laserRight,laserVisualLeft,laserVisualRight;
 #if DEVELOPMENT_BUILD || UNITY_EDITOR
+            public float[] phaseZeroFramesMs;
+            public double phaseZeroDurationMs;
+            public string phaseZeroQuality;
             public string skinWeightsStatus,runtimeQualitySkinWeights;
             public int maxMeshInfluences,skinnedMeshCount,unreadableSkinMeshes;
             public long totalPositiveInfluences; public bool allRendererQualityAuto;
@@ -663,6 +765,9 @@ namespace SpaceDragon.Dogfight
                 lastPlasmaRecorded=lastPlasmaRecorded,lastPlasmaOrigin=lastPlasmaOrigin,lastPlasmaMuzzle=lastPlasmaMuzzle,
                 enemies=new EnemySnapshot[enemies.Count],debris=new SalvageSnapshot[salvage.Items.Count]};
 #if DEVELOPMENT_BUILD || UNITY_EDITOR
+            s.phaseZeroDurationMs = reviewMilliseconds;
+            s.phaseZeroFramesMs = completedReviewFrames;
+            s.phaseZeroQuality = QualitySettings.names[QualitySettings.GetQualityLevel()];
             var skinEvidence=presentation.SkinWeights;
             s.skinWeightsStatus=skinEvidence.status; s.runtimeQualitySkinWeights=skinEvidence.runtimeQualitySkinWeights;
             s.maxMeshInfluences=skinEvidence.maxMeshInfluences; s.skinnedMeshCount=skinEvidence.skinnedMeshCount;
@@ -693,6 +798,19 @@ namespace SpaceDragon.Dogfight
         {
 #if DEVELOPMENT_BUILD || UNITY_EDITOR
             if(!initialized)return;
+            if (action == "timing:begin")
+            {
+                reviewFrames = new List<float>(5000);
+                completedReviewFrames = null;
+                reviewPrevious = reviewMilliseconds = 0;
+                return;
+            }
+            if (action == "timing:end")
+            {
+                completedReviewFrames = reviewFrames?.ToArray();
+                reviewFrames = null;
+                return;
+            }
             qaCondition=action;if(CombatQaFixture(action))return;
             if(action=="quiet"){fixtureQuiet=true;ClearProjectiles();}
             else if(action=="target"){fixtureQuiet=true;fixtureTarget=true;ClearProjectiles();aim=Vector2.zero;pointerActive=false;MouseAimMode=true;}

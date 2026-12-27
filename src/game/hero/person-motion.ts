@@ -23,8 +23,8 @@ export const LOCOMOTION: readonly LocomotionClip[] = Object.freeze([
 ] as const);
 
 export const MOTION = Object.freeze({
-  /** Legs never cycle faster than this multiple of the authored loop; faster travel glides slightly. */
-  maxStrideRate: 1.45,
+  /** Covers full grounded sprint (8.2 / 4.613) while capping extreme landing velocities. */
+  maxStrideRate: 1.8,
   minStrideRate: 0.55,
   /** How quickly loop weights follow the speed, per second. */
   blendRate: 9,

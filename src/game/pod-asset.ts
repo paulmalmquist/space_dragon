@@ -42,9 +42,10 @@ export async function loadPodAsset(scene: Scene) {
   });
   return {
     root, container, metrics,
-    setOpen(open: boolean) {
+    setOpen(open: boolean, animate = false) {
       if (animation) {
         animation.start(false, 1);
+        if (animate && open) return;
         animation.goToFrame(open ? animation.to : animation.from);
         animation.pause();
       }

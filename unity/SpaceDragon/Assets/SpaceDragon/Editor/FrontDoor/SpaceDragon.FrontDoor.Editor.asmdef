@@ -1,0 +1,14 @@
+{
+  "name": "SpaceDragon.FrontDoor.Editor",
+  "rootNamespace": "SpaceDragon.FrontDoor.Editor",
+  "references": [
+    "SpaceDragon.Editor",
+    "SpaceDragon.Dogfight.Editor",
+    "SpaceDragon.Playground.Editor",
+    "SpaceDragon.TownDrive.Editor",
+    "Unity.RenderPipelines.Core.Runtime",
+    "Unity.RenderPipelines.Universal.Runtime"
+  ],
+  "includePlatforms": ["Editor"],
+  "autoReferenced": true
+}

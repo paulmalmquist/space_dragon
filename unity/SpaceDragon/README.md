@@ -1,5 +1,7 @@
 # Space Dragon Unity production candidate
 
+**[SD-110 · Unity and C# are the production source of truth](../../docs/decisions/2026-12-18-unity-authority.md).** Start with [the Windows journey](../../docs/reports/2026-12-18-unity-journey.md). The older comparisons below describe individual scenes at their recorded revisions.
+
 The separate [Launch Lab](LAUNCH_LAB.md) adds the SD-073 live/video cinematic rehearsal and safe-flight handoff. Its build and verification commands are isolated from the First Contact comparison below.
 
 This is an isolated Unity First Contact candidate alongside the Babylon reference. It contains the same original rescue-pod v002 export, matching room/yard dimensions, a provisional capsule player and one local pod interaction. It does not read or migrate Babylon saves, replace the existing website, or deploy anything.
@@ -25,6 +27,12 @@ npm run unity:playground:play
 **Luke's Arena (SD-093)**, the abilities and stealth lab, is a second generated scene: `npm run unity:arena:setup`, `npm run unity:arena:windows`, `npm run unity:arena:play`, or **Space Dragon > Luke's Arena > Generate scene**. Generate the playground first. It is equally untested in Unity. Since SD-094 it includes Luke's sidekick, a placeholder figure with one button (`T`, `L` or B): a throw inside his ring, a stun elsewhere.
 
 Or, with the Editor open: **Space Dragon > Luke's Playground > Generate scene**, then Play. Controls, first-run checks and likely failure points are in the [runbook](../../docs/engineering/UNITY_PLAYGROUND_HANDOFF.md). Only `Assets/SpaceDragon/Playground/Generated` is written; other channels' scenes and settings are read, never edited.
+
+## First Contact changes on December 18
+
+The [opening playtest](../../docs/reports/2026-12-18-first-contact.md) adds the room, a direction change at the scanner and a persistent map. Run setup below or **Space Dragon → Generate First Contact candidate** to attach the Playground hero to the candidate. Check `genericStandInAttached` in the new setup receipt. An older scene or a missing rig can still show the capsule. The project uses the existing licensed generic child.
+
+After the intro, use W to approach, Space to open the pod, Right to pick the diamond and Space to store the scan. Wait for the camera to turn home. Walk to the computer and press Space again. M toggles sound. Test reloading at the open pod, after a scan and after the map connects. Prior comparison timings describe the older candidate.
 
 ## Reproduce the candidate
 

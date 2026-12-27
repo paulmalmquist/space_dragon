@@ -1,0 +1,25 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!--
+    Runs the Town Drive core rules and the EditMode tests that need nothing from the engine
+    outside the Editor. The core is plain C#, so no stand-in math is needed. A pass proves the
+    rules; it does not prove a scene, a build, or anything drawn: those need the pinned Editor.
+    Add a test file here only when it uses nothing from UnityEngine.
+  -->
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <LangVersion>9.0</LangVersion>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <IsPackable>false</IsPackable>
+    <TownDriveRoot>$(MSBuildThisFileDirectory)../../../unity/SpaceDragon/Assets/SpaceDragon/TownDrive</TownDriveRoot>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="$(TownDriveRoot)/Core/*.cs" Link="Core/%(Filename)%(Extension)" />
+    <StateTest Include="TownDriveSmoothnessTests" />
+    <Compile Include="@(StateTest->'$(TownDriveRoot)/Tests/EditMode/%(Identity).cs')" Link="Tests/%(Filename)%(Extension)" />
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.11.1" />
+    <PackageReference Include="NUnit" Version="3.14.0" />
+    <PackageReference Include="NUnit3TestAdapter" Version="4.6.0" />
+  </ItemGroup>
+</Project>

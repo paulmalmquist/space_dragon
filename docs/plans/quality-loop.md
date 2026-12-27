@@ -1,0 +1,275 @@
+# The quality loop
+
+**Started:** December 25, 2026 · **Branch:** `build/together` · **Run by:** the Claude session for the Space Dragon channel, twice a day · **Tracking:** SD-155
+
+A fresh session picks the work up from this page. Read it first, then the newest entry in the log at the bottom.
+
+**Since December 27, every cycle works from the [master list](MASTER_LIST.md).** Paul asked for "measurable progress and standards" tied to his story and vision. The master list names every play and review environment, breaks each into parts with a number to reach, and ranks the gaps. The backlog below is kept as history and for jobs that only the Lenovo can do.
+
+## What Paul asked for (CONFIRMED, December 25, 2026)
+
+> I want you to just orchestrate the agents to make the game higher quality before we get to my experience
+
+> The instruction I gave to start was photo realistic, gta V level (not 6) is reasonable
+
+> You don't need me to be able to achieve that
+
+> Just keep upgrading the 3D assets and work around whatever problems you might have
+
+> The other thing is making the motion smooth and lifelike. We have railway up for certain operations here which you should be aware of.
+
+> I'm watching the dogfight demo and the barrel roll isn't very smooth, sounds are all pretty lo fi 8 bit. Needs to be smoothed without my involvement
+
+And his "Yeah" to this chase camera for the Dogfight, proposed in the channel the same evening: behind the ship and a little above it, with the ship in the lower third; the camera trails a little on turns and catches up; it banks only part of the way with the ship, so the horizon stays mostly steady in a barrel roll; the field of view widens and the camera falls back on boost; a light shake only on hits and near misses. A cockpit view on a toggle comes later.
+
+> Need the dragon to bit a bit more mecha and show the variation in boosting and breaking through propulsion animation
+
+What that changes:
+
+- **Quality comes before Paul plays.** The rule "don't polish what nobody has played" in the [Astra prompts](astra/README.md) no longer blocks quality work on existing scenes. It still blocks new story or levels on top of a scene.
+- **The look bar is photoreal, at the level of GTA V** (2013 consoles, 2015 PC), not GTA VI. "Photoreal" here means believable light, materials and scale, not film quality.
+- **The pick is delegated.** Look changes still arrive switched off, then the Lenovo's fixed views, the frame-time gate and the night shift's blind judges decide whether they switch on. Paul isn't asked.
+- **3D assets and smooth, lifelike motion are the two main lines of work.** Work around blockers. Stop only for something truly his: money, his accounts, `main`, releases and publishing.
+
+Everything else in [AGENTS.md](../../AGENTS.md), the [shared prompt rules](astra/README.md#rules-every-prompt-shares) and the [protected list](../decisions/2026-12-24-assets-without-review.md#what-it-doesnt-change) still holds: no family likeness, the dragon and the house layout are not touched, nothing about the kids leaves the laptop, and no purchases or new accounts.
+
+## The bar, as things a machine can check
+
+GTA V's look comes from a handful of things working together: soft contact shadows where objects meet, real sky light, wet or worn materials that catch reflections, believable scale, and dense small detail on the street. Each line below is a target for the Unity scenes on the Day 1 to Day 2 route (First Contact with the house and Space Blocks, then Town Drive), with what the game does today.
+
+| Area | Today (read from the generated settings, December 25) | Target |
+| --- | --- | --- |
+| Rendering path | Forward, in First Contact and Town Drive | Forward+, so lamps, screens and car lights can all cast light |
+| Contact shadows | No ambient occlusion in any renderer | URP screen-space ambient occlusion, about half resolution |
+| Color | Grading mode set to low dynamic range | High dynamic range grading, ACES, white balance for the time of day |
+| Shadows, house | 35 m, 2 cascades, 1024 map | 2048 map, soft shadows on high; the room is small, so distance can stay short |
+| Shadows, street | 120 m, 4 cascades, 2048 map | Keep; add contact detail with ambient occlusion and decals |
+| Indirect light | Old light probes; no probe volumes | Adaptive probe volumes baked for the house and the street |
+| Reflections | Probe blending off | Blending and box projection on for rooms; one probe per room |
+| Surfaces | Much of the house is solid color; the SUV and drone have no texture maps | Every surface the camera gets near has color, normal and roughness maps from a scanned or procedural source |
+| Texture detail | Not measured | About 5 pixels a centimetre up close indoors, about 2.5 on the street |
+| Sky | Generated | A free scanned sky for day and night, used for light and reflections too |
+| Film effects | None | Subtle vignette and lens flare. Motion blur, depth of field, grain and chromatic aberration stay optional (VR rule R8) |
+| Frame time on the Lenovo | 60 a second in small windows | 95% of frames under 16.7 ms at 1366 × 768 in the house, under 33 ms on the street, or a lower tier switches on |
+
+### Motion
+
+Motion counts as much as the picture. A still frame can look real and still feel like a toy when it moves.
+
+| Area | Target |
+| --- | --- |
+| Frame pacing | No frame over 33 ms in a one-minute sample on the route, and the slowest 1% under 25 ms |
+| Physics | Fixed-step physics with interpolation on everything the camera follows, so a car or the hero never stutters between steps |
+| Camera | Follows on a damped spring in late update, never snaps except on a cut, and settles without wobble |
+| Walking and running | Blended starts, stops and turns, with no feet sliding over the floor and feet that meet steps and slopes |
+| Transitions | Every animation change blends over about 0.15 to 0.25 seconds unless it's meant to be sudden, like a hit |
+| Cars | Body roll, pitch on braking and wheels that turn at the speed the car moves |
+
+GTA V pictures stay out of this repository, because it's public and they're not ours. A judge compares against the written targets above, and anyone who wants to hold a screenshot beside the game does that on the laptop.
+
+## Who does what
+
+| Work | Where | Why there |
+| --- | --- | --- |
+| New and better models, materials and skies | Cloud. Push to an `art/<name>` branch; the [asset workshop](../../tools/asset-workshop/README.md) rebuilds and photographs them on GitHub | GitHub's machines can download Blender and Poly Haven. This channel's own machine can't |
+| Judging a model | Two fresh agent sessions, through [the night shift's blind ballots](../../tools/night_shift/README.md#blind-readers) | The maker never judges |
+| Render settings, connecting the models, building, frame times | The Lenovo, [prompt 11](astra/11-photoreal-on-the-lenovo.md), after [prompt 1](astra/1-get-it-playable.md) | Only the Lenovo has Unity. Unity's free license isn't allowed on GitHub's machines |
+| A smoothness meter: jumps in speed, camera and turning, read from the recorded movement runs | Cloud | The movement rules already run outside Unity, step for step, with recorded runs |
+| One program with a title screen | Cloud, [prompt 10](astra/10-the-front-door.md), on `build/front-door` | Already under way |
+
+## One cycle
+
+1. **Read** this page, the [master list](MASTER_LIST.md), `git log` on `build/together`, the newest receipts under `docs/reports`, and GitHub's latest runs. Don't trust the log without checking.
+2. **Pick one job from the top of the [gap table](MASTER_LIST.md#the-gap-table),** highest gap first, skipping rows that wait on Paul or the Lenovo when this cycle can't move them. A receipt that shows something broken on the route still comes first. Broken beats prettier. Check that no other session's branch already holds the job.
+3. **Measure before.** Run the tool named in the part's row and write down the value. If no tool can measure it, building the tool is the job.
+4. **Do it on its own branch.** Models on `art/<name>`, everything else on `quality/<name>`. Pull first. Never rewrite another agent's branch.
+5. **Measure after, and prove it** with every check that runs without Unity, and for models, the workshop's rebuild, photographs and blind vote. Write the before and after values, the status and the new gap score in the part's row on the master list, re-sort the gap table, and add a line to its change log.
+6. **Merge into `build/together`** only when every check passes there. Look changes go in switched off.
+7. **Give the build a new code word** when the cycle changed anything a player can see, hear or feel, as [Code words](#code-words) says. Docs-only cycles keep the current one.
+8. **Write a line in the log below,** with the code word, the before and after values, and the source and license of anything new.
+9. **Tell the channel** in two or three lines: the code word, what improved, what the checks say, and whether there's anything new to play and how. "Nothing new to play" is a fine answer.
+
+## Code words
+
+Paul asked on December 26: "Ok in the test lab when I watch it.. can you put a code word and list of enhancements I can expect". So every Unity player shows a small stamp in its lower-left corner, the code word and the short commit, for example `COMET · 62d6ad4 · F2 what's new`. F2 opens **What's new**, the list for that code word. The list also shows by itself for about 12 seconds the first time a new code word starts on a computer, and never in a run started with command-line options, so captures and checks stay clean. `-noBuildStamp` hides it all.
+
+- **The one file to edit:** [`SpaceDragonBuildNotes.txt`](../../unity/SpaceDragon/Assets/SpaceDragon/Runtime/BuildStamp/Resources/SpaceDragonBuildNotes.txt). The code and the commit need nothing else. The Editor writes the commit at build time into a file Git ignores.
+- **When the game changes,** pick a new code word: one word, 3 to 12 capital letters, easy to say out loud, space-themed if you like, never a family name. Move the old word to the front of `earlier`. Set `since` to the last code word, or to the last Lenovo rebuild if that's older. Replace the list with everything a player would notice since then, in plain words, one line each, up to 12, the scene first ("Dogfight: ..."). Leave out what only tests or docs see.
+- **Check it:** `dotnet test tools/unity/buildstamp/tests`. It fails on a reused word, an empty or overlong list, or a line too long for the panel.
+- **Scheduled runs that can't push:** put the notes change in the same patch as the game change, so whichever session pushes ships both. If two patches each picked a word, the one pushed last keeps its word and folds the other list into its own.
+- **Clips:** the Editor writes `build-code-word.json` (code word and commit) beside each player it builds, which is where `tools/clip/clip.mjs` looks for a clip's label.
+- **Telling Paul:** name the code word when a build is ready on the Lenovo, so he can check the corner of the screen before he plays.
+
+| Code word | Commit on `build/together` | Since | Lenovo rebuild |
+| --- | --- | --- | --- |
+| COMET | first stamped build, December 26 | The mecha Dogfight rebuild, December 25 | Waiting |
+| NEBULA | Town Drive spring steering, December 27 | AURORA | Waiting |
+| ZENITH | Practice retired from the title, December 27 | ORBIT | Waiting |
+| VECTOR | [Roll direction and scene labels](../reports/2026-12-26-vector/README.md) | ZENITH | Waiting |
+| QUASAR | Walk meter, street props (off) and screenshot judge, December 27 | VECTOR | Waiting |
+| SUNRISE | The Hum through bedtime and the Day 2 sunrise | QUASAR | Waiting |
+| DAYBREAK | [Safe resume and installation retry](../reports/2026-12-27-daybreak/README.md) | SUNRISE | Waiting |
+| SOLSTICE | [Smoother last steps](../reports/2026-12-27-solstice/README.md) | DAYBREAK | Waiting |
+| ECHO | Game audio on the 60 fps picture clock for Town Drive and Dogfight | SOLSTICE | Waiting |
+| BEACON | [Readable build notes and clear title pictures](../reports/2026-12-27-beacon/README.md) | ECHO | Waiting |
+
+## The before-and-after clip
+
+Paul said yes on December 26 to a 30-second side by side for each build. **Every cycle that changes the Dogfight expects one.**
+
+- **The cloud** keeps the flight and the tools working: `FlightPath.cs` and its tests, the clip pilot in `DogfightClipPilot.cs`, and [tools/clip](../../tools/clip/README.md). Don't change the built-in flight casually: a new path can't be compared with the clips before it. If a change must alter it, say so in the log.
+- **The Lenovo** makes the clip after every Dogfight rebuild, with [prompt 13](astra/13-build-clip-on-the-lenovo.md), and pushes a line about it to `lenovo/results`.
+- **Telling the channel:** a cycle that changed the Dogfight says the clip is waiting on the next Lenovo rebuild. Once a Lenovo line names a side by side, the channel tells Paul what to look for in it, with the code words and the link.
+- **Where it goes:** on the public `lenovo/results` branch, under `docs/reports/clips`, with a list Paul opens on his phone at https://github.com/paulmalmquist/space_dragon/tree/lenovo/results/docs/reports/clips. Asked whether clips could go on the public repo, Paul said on December 26: "Don't care about privacy here".
+
+## Backlog, Day 1 to Day 2 route first
+
+Kept from December 25. The [gap table](MASTER_LIST.md#the-gap-table) now decides the order; each job below is a part on the master list.
+
+| # | Job | Where | State |
+| --- | --- | --- | --- |
+| 0 | **Dogfight feel and sound** (Paul, December 25): smooth barrel roll, the chase camera he said yes to, and realistic sound in place of the 8-bit beeps | Cloud for code and tests, Lenovo to rebuild and listen | Code merged December 25; waiting for a Lenovo rebuild |
+| 0a | **Dogfight dragon more mecha, and boost and brake you can see** (Paul, December 26) | Cloud for code and tests, Lenovo to rebuild and look | Code merged December 26; waiting for a Lenovo rebuild |
+| 0b | Dogfight sound from recordings (Paul, December 26, SD-157): real jet, wind and air-brake recordings in place of the synthesized flight bed and whoosh. The Lenovo found nothing better in Sonniss on December 25, so these come from CC0 and CC BY sources through the [sound workshop](../../tools/sound-workshop/README.md) | Cloud for code and files, Lenovo to rebuild and listen, [prompt 14](astra/14-hear-the-recorded-flight.md) | Code and files merged December 26; waiting for a Lenovo rebuild |
+| 1 | Render settings above, as a "photoreal" look tier in the scene generators, switched off | Lenovo, prompt 11 | Written December 25 |
+| 2 | Connect the eight finished models through the slot list, and switch on the ones that win in the real game | Lenovo, prompt 11 | Written December 25 |
+| 3 | Fix what Monday's autopilot saw: the P that stays lit while driving, the road edge at the garden center turn, the small dark dragon in orbit, the color jump where the launch video cuts in | Lenovo, prompt 11 | Written December 25 |
+| 4 | A smoothness meter over the recorded hero, arena and drive runs, as a check that fails on new jumps | Cloud, `quality/smooth-meter` | Dogfight done December 26; Town Drive steering done December 27; drive look-around orbit, hero and arena next |
+| 4b | Motion on the Lenovo: interpolation, the camera spring, blends, foot sliding, frame pacing | Lenovo, prompt 11 | Written December 25 |
+| 4c | The street's poles, mailboxes and bins | Cloud, `art/street-props` | Next |
+| 5 | A lighter shade tree | Cloud, `art/shade-tree` | Waiting |
+| 6 | New surfaces for the rescue pod, same shape and moving parts | Cloud, `art/pod-surfaces` | Waiting |
+| 7 | Free scanned skies for day and night in the house and street | Cloud for the files, Lenovo to connect | Waiting |
+| 8 | The rest of the living room, so one real sofa doesn't sit among flat boxes | Cloud | Waiting |
+| 9 | Space Blocks' set dressing | Cloud | Waiting |
+
+Protected and never on this list: the family and anything that looks like them, the dragon, the shape of the house and street, anything kids read or learn from, the family minivan, and anything Paul has already chosen.
+
+## Sources and licenses of new things
+
+Every new file gets a line here and a `license.json` beside it. No license, no entry.
+
+| Date | Thing | Source | License |
+| --- | --- | --- | --- |
+| December 26 | Dogfight armor panel seams, vents, shock rings, heat haze, retro jets and air brakes | Made in code: `SpacecraftWing.shader` and `WingPropulsion.cs`, no outside files | Original to this project |
+| December 25 | Dogfight flight bed, roll whoosh, cockpit chimes and weapon thump | Made in code by `DogfightSynth.cs` (filtered noise and sine partials), no outside files | Original to this project |
+
+## Railway
+
+Paul's Railway project **Space Dragon** has one service, `space-dragon`, in production. It is [the family's website](../../tools/family-site/README.md) and nothing else, read on December 25:
+
+- It builds from the `family-site` branch, pinned to one commit (`b6def52` on December 25), with a health check at `/models/`.
+- Half a processor, a quarter gigabyte of memory, and it sleeps when nobody visits. No variables, no volumes, one address.
+- It shares a monthly spending limit with Paul's other Railway projects.
+
+How the loop uses it: the workshop's pictures already reach the models page by themselves. When a new model wins its vote, its pictures show there, so Paul can look if he wants. Pointing Railway at a newer commit of `family-site` follows the steps in the site's README, and only for pages and toys that have passed their checks. A playable game goes there only once Paul says yes to that.
+
+What it isn't for: building models or the game. Railway's sandboxes and cloud agents could run Blender, but they'd be new paid resources on his shared limit, so the loop doesn't start any without his yes. GitHub's machines do that work for free.
+
+## What only Paul can do
+
+Nothing is waiting on him for quality work, except starting the Lenovo runs:
+
+- **Paste prompt 1, then prompt 11, into Codex on the Lenovo with Local selected,** and leave it plugged in and awake. No other agent can open Unity.
+- **Optional:** the [Unity cloud setup](astra/9-unity-in-the-cloud.md#pauls-setup-once) would let the loop build the game with the laptop off. It needs his Unity account, so only he can do it.
+
+## Log
+
+Newest at the bottom. One entry per cycle.
+
+**December 25, cycle 1.** Read the repo and set this loop up. Found that no scene uses ambient occlusion, every scene grades in low dynamic range, the house has soft 1024 shadows and old light probes, and none of the eight finished models is in the game, because the slot list is connected to nothing. Wrote [prompt 11](astra/11-photoreal-on-the-lenovo.md) for the Lenovo to fix all three, and the motion targets. Read the Railway project: it's the family's website only. This machine can't reach Blender's or Poly Haven's download sites, so models are made through the asset workshop on GitHub from now on. No game change, so nothing new to play.
+
+**December 25, Dogfight.** Paul watched the Dogfight that Astra built on the Lenovo today and found the barrel roll rough and the sound 8-bit. Causes found in the code: a perfect roll dropped the game to 40% speed in one frame and jumped back 0.35 s later; the camera never leaned with the ship; and outside boost there was no engine or air sound at all, so the beeps made in code were most of what you heard. Changed, each behind its own switch in `DogfightTuning` and on by default: the slowdown eases in and out; the camera follows part of the bank, sways a little through a roll and trails a little more on turns; a flight bed plays the whole time, a whoosh follows every roll, soft chimes replace the beeps, and enemy arrivals use recordings. Checked outside Unity: 289 Dogfight rule tests (8 new) and the compile check pass. NOT TESTED: how any of it looks or sounds, until the Lenovo rebuilds the Dogfight.
+
+**December 26, Dogfight dragon.** Paul asked for a more mecha dragon and for boost and braking to show in the engines. Before, boost and brake only changed the plume's length by a little. Now, each behind its own switch in `DogfightTuning` and on by default: boost lights with a short ignition swell, the plumes lengthen, widen and whiten, three shock rings breathe along each plume and a warm heat haze builds; braking dims the plumes, fires four forward retro jets and opens four air-brake plates on the wing engines; cruise burns harder as speed rises, on the same speed value as the flight sound. The body's plates, not the eyes, teeth, tongue or horns, take an alloy finish over the dragon's own color, with armor panel seams, a slight shade change between plates and a few vents that glow hotter with engine heat. The wing engines' triangle count goes from 1,120 to 2,368. Checked outside Unity: 293 Dogfight rule tests (4 new), the compile check, and the new shader code compiled on its own. NOT TESTED: the shader inside Unity, and how any of it looks, until the Lenovo rebuilds the Dogfight.
+
+**December 25, the first night.** Not one of the loop's cycles: a note from the story thread. Paul asked for the game itself ([SD-156](../decisions/2026-12-25-just-make-the-game.md)), so chapter one now plays straight through in Unity with its own people, house, yard, suits, town and light ([how it's built](../engineering/THE_HUM.md)). On the Day 1 route it takes the place of the old First Contact scene, so render settings and models for that scene don't show in it. Its files are in `unity/SpaceDragon/StoryData`, and its code is in `Runtime/Story`. The story thread looks after both, so leave a note here before changing them. The Dogfight, Town Drive, street props and skies are still the loop's.
+
+**December 26, Oscar braking jets.** The four forward plumes now start in the engine casings and point away from the intakes. [The regression checks](../reports/2026-12-26-oscar-brake-jets/README.md) cover each jet and the clearance at the nose. All 297 Dogfight rules passed. The Unity visual check is open. The fix uses the existing propulsion switch and original project geometry.
+
+**December 26, whole game.** This [pass](../reports/2026-12-26-whole-game/README.md) includes controls, scanner assistance and checkpoint recovery in `Runtime/Story`. StoryData, dialogue and chapter order stay as written.
+
+**December 26, smoothness meter.** New check, `SmoothnessMeterTests`: it flies one scripted Dogfight run at 30, 60, 144 and 240 frames a second and on uneven frames, and fails when a jolt grows with the frame rate (a snap) or the camera's trail changes with the frame length (shake). It found two. The dragon's tilt snapped on a quick steer reversal, because the bank filter changed its tilt speed in one frame: at 240 frames a second the old filter jolts more than 2.5 times harder than at 60. Fixed with a critically damped spring (`FlightState.SmoothBank`, rate 1.7 times `BankResponse`, no overshoot). The chase camera shook when frame lengths wobbled, because its blend trails a moving seat by a distance that depends on the frame length. Fixed with the exact lag formula for a seat that moved in a straight line over the frame (`ChaseCameraState.Follow`): two half frames now land where one whole frame does, and the trail spread on alternating 1/40 and 1/160 s frames is under half the old one. Both behind switches in `DogfightTuning`, `EnableSmoothBank` and `EnableExactCameraFollow`, on by default. One older test pins the old filter's exact numbers, so it now runs with the switch off, and a new one checks the spring. Checked outside Unity: 328 Dogfight rule tests (9 new) and the Dogfight, pretend-player and journey compile checks pass. NOT TESTED: the feel in the real game, until the Lenovo rebuilds the Dogfight. Saving: this run's push was refused because the scheduled run still isn't allowed to write to the repo, so the change waits as a patch for a session that can push. Nothing new to play from this run.
+
+**December 26, before-and-after clip.** Paul said yes to a side by side for each build. The Dogfight now has a fixed 30-second flight (`FlightPath.Choreography`, 900 frames at 30 a second: both banks, both rolls, a boosted climb, braking, a hard turn, an S-curve, breath, a missile and the wingman). The development player flies it with `-phase0Route clip`, and the existing film mode fixes the step at 1/30 s, so two builds get the same keys at the same game times. `tools/clip/clip.mjs` films it, keeps one clip per commit, and puts the previous build and this one side by side at 1920 × 540, each half labeled with the code word and commit that the build stamp writes beside each player, with the new build's sound. The Lenovo step is [prompt 13](astra/13-build-clip-on-the-lenovo.md), and each side by side goes on the public `lenovo/results` branch under `docs/reports/clips` (Paul: "Don't care about privacy here"). Checked outside Unity: 341 Dogfight rule tests (10 new), the Dogfight compile check, the clip pilot compiled against stand-in input shapes, and 13 clip tool tests, including a real side by side from two test videos. NOT TESTED: the clip pilot in a real player. The first Lenovo pair only roughly lines up, because older players can't fly the clip path.
+
+**December 26, code words.** Paul asked for a code word and a list of what to expect when he watches a build. Every player now shows the code word and commit in its corner, and F2 opens What's new ([how it works](#code-words)). First code word **COMET**, covering everything since the mecha Dogfight rebuild: the smoother bank and steadier camera, the seated braking jets, the repair throttle fix, chapter one, save retries, the Town Drive, Arena and launch fixes, and the stamp itself. Checked outside Unity: 22 build stamp tests and its compile check. NOT TESTED: the stamp and panel in Unity and on screen, until the Lenovo rebuilds.
+**December 26, recorded flight sound (SD-157).** Paul said yes to replacing the Dogfight's code-made flight sound with real recordings. The Lenovo had already listened through the Sonniss bundle and found nothing better, and Sonniss files can't go in this public repository anyway, so a new [sound workshop](../../tools/sound-workshop/README.md) lists and downloads CC0 and CC BY recordings on GitHub's machines. Five cues, all mono 48 kHz, 2.5 MB together: the engine is a real Saab J35D Draken jet running while it taxis, and the roll is the same jet flying past (both Work With Sounds / Torsten Nilsson, Wikimedia Commons, CC BY 4.0); fast air is "Strong Wind Blowing" by Flixberry Entertainment (OpenGameArt, CC BY 4.0); slow air is "Storm Arwen 2022" by Tsorthan Grove (OpenGameArt, CC0, credited anyway); the air brake is "Compressed Gas Leak SFX" by 0new4y (OpenGameArt, CC0). Credits in `Dogfight/Imported/AudioOpen/AUDIO_CREDITS.md` and on the pause panel. Three loops play at once and `FlightSoundMix` crossfades them by speed on an equal-power curve; the engine reads the same speed value as the exhaust flames. Behind `EnableRecordedFlightSound`, on by default, with `DogfightSynth` as the fallback. Checked outside Unity: 346 Dogfight rule tests after merging the clip work (5 new), the Dogfight compile check, the repository tests (4 new), and the cues rebuild byte for byte. NOT TESTED: how it sounds in the game, until the Lenovo runs [prompt 14](astra/14-hear-the-recorded-flight.md). [Receipt](../reports/2026-12-26-recorded-flight-sound/README.md). Nothing new to play until that rebuild.
+
+## Tracking updates
+
+SD-155 is in the ledger and the inbox now, pointing here for Paul's words. Still to do when it's safe:
+
+- Astra prompt rules on `main`: the "don't polish what nobody has played" line now has an exception for quality work, as above.
+
+**December 27, First Contact in Unity WebGL.** PULSAR labels the web player and keeps the chapter on Windows. AURORA restores the visible rescue pod and adds original and candidate furniture views. The existing night shift exports and license cards are unchanged. The dashboard builds and the browser route passed. The [receipt](../reports/2026-12-27-first-contact-webgl/README.md) links the footage, comparison and outstanding native checks. No model was made the new default.
+
+**December 27, Town Drive steering (code word NEBULA).** Motion cycle on the Day 1 to Day 2 route. Read the Town Drive's motion code first: the body's lean and dive, the chase camera's rise and turn aim and the car's in-between poses are already exact for any frame length, so they stay as they are. The one snap was the shown steering: the steering wheel and the front tyres followed the keys through a one-pole filter, so their turning speed jumped in a single frame whenever a key went down or the steering reversed. Measured with a new meter, `TownDriveSmoothnessTests`, which steers one scripted run (straight, hard right, a quick flick to hard left, straight) at 30, 60, 144 and 240 frames a second and on uneven frames. Before, the wheel's peak jolt was 671, 1,498, 3,842 and 6,528 (units of full lock per second squared), growing with the frame rate. After, with a critically damped spring (`DrivePresentation.SmoothSteering` with a carried speed, rate 1.7 times the old 14 per second, no overshoot), it is 512, 762, 960 and 1,026, settling under the spring's ceiling of 1,133, and the run ends in the same place at every rate and on alternating 1/40 and 1/160 s frames. Behind `DrivePresentation.SpringSteering`, on by default; off returns the old filter. Physics, checkpoints and the road are untouched: the shown steering never feeds back into the simulation. Checked outside Unity: the new Town Drive state tests (6, `npm run unity:drive:statetest`, new harness in `tools/unity/town-drive-statetest`), 128 town journey tests, the Town Drive parity harness (14 of 14), the journey compile check, which builds the Town Drive's Unity scripts, 346 Dogfight rule tests and 22 build stamp tests. NOT TESTED: the feel in the real game, until the Lenovo or the cloud build rebuilds the Town Drive; there is no Town Drive cloud target yet, so no clip either. Next: the look-around orbit (Q and E) still starts at full speed in one frame, then the hero and arena runs. Nothing new to play from this run.
+
+**December 27, ORBIT.** The Windows recorder takes one picture per 1/60 second of gameplay and keeps the game's sound. Use the [offline clip checks](../../tools/clip/README.md) for the full First Contact chapter through the map. Town Drive and Dogfight have separate scripted routes for their future cloud players. Use the WebGL run for stills and state checks. Measure live speed separately.
+
+**December 27, the master list.** Paul asked for a master list of play and review environments with measurable standards tied to his story and vision, and for candidates for deprecation. [The master list](MASTER_LIST.md) has 10 gameplay and 14 review environments, 89 parts with a number each, a ranked gap table and 14 candidates for deprecation, none acted on. Steps 2, 3 and 5 of a cycle now pick from the gap table and record values before and after. The three biggest gaps: chapter one doesn't lead into Day 2 (the title and the web build still open the older route), the last Lenovo build is 99 commits old, and nothing measures foot sliding. Docs only, so the code word stays NEBULA. Nothing new to play.
+
+**December 27, retiring what doesn't serve the story (code word ZENITH).** Paul retired 12 of the master list's 14 deprecation candidates. The title's Practice button is gone, `Play Space Dragon.cmd` opens Space Dragon Story directly (`-All` for the old menu), and the retired documents say so at the top ([decision](../decisions/2026-12-27-retire-side-environments.md)). Checked outside Unity: 108 campaign tests (one new check), the journey compile, the WebGL player check and the build stamp tests. NOT TESTED: the title in a real build. Nothing new to play until the next rebuild.
+
+**VECTOR · December 27 UTC** · [DF-03 and TT-03 checks](../reports/2026-12-26-vector/README.md) on [ca0061d](https://github.com/paulmalmquist/space_dragon/commit/ca0061dc484b8ee756b459d86b00319515c20780). Seven failures on the previous roll code fell to zero in 358 managed cases. Five browser routes now label their engine at both tested sizes. The Unity Dogfight comparison count remains zero until the player is rebuilt. No new art or audio.
+
+**QUASAR · December 27, 2026 (night).** Took over three jobs from a session that stopped at its usage limit; its walk meter and street props were already pushed to `claude/gracious-carson-yulsi0` and `art/street-props`, so this run checked and merged them rather than redoing them. (1) **Walk meter** ([M2](MASTER_LIST.md#how-things-are-measured), `tools/unity/walk-meter/run.sh`): plays all of chapter one outside Unity at 30, 60 and 240 frames a second and on uneven frames. Before, feet slid 35.8 m in all, 73 cm in one go, hands jumped up to 89 cm in a frame, turns started at up to 520° a second and shoulders drifted 19.2 cm. After, at 60 fps: 3.0 m in all, worst step 7.7 cm, shoulders within 2.7 cm, turns peak 110° a second; at 240 fps nothing jumps more than 2 cm. Each part has a switch in `StoryMoves`, and `-storyOldMotion all` plays the old motion unchanged. The pick-up reach is covered by the same whole-chapter run. Still above the 2 cm standard, so HUM-04 stays BELOW. (2) **Street props**: mailbox, bin, street light, white fence and the garden centre's steel fence, three levels of detail each, from our own procedural source (`assets/source/night-shift/v1/street.py`, no third-party model, $0), photographed before and after in [the report](../reports/2026-12-27-street-props/views/). All at version 0 until each wins its blind vote. (3) **Screenshot judge** ([M10](../../tools/screenshot_judge/README.md)): first run on COMET, PULSAR and AURORA in [this report](../reports/2026-12-27-screenshot-judge/README.md). Living-room swaps: sofa WINS, TV WINS, desk TIE, shelves MIXED; none is on, so nothing switched off. One conflict fixed in merging: both branches fixed the same Dogfight-test timing flake, and `build/together`'s fix was kept. Checked outside Unity: every foundation and Unity C# step of the GitHub workflow (27 of 27, including the walk meter's 22 tests, 8 street prop tests and 8 judge tests) and 22 build stamp tests. NOT TESTED: any of it in Unity, the browser game suites (left to GitHub), and the props in a real scene. Nothing new to play until the next Lenovo or cloud build; then QUASAR shows in the corner.
+
+**SUNRISE · December 27 UTC · HUM-11 and TT-02.** The previous title and cloud web route both skipped The Hum. The shared title now saves the pod, scan, map and chapter beat in the selected slot, keeps flying after the map reveal, and hands off once after bedtime. Day 2 uses the existing Space Blocks map. The Passenger is still unwritten in the player. The Windows title now packs StoryData and WebGL imports its textures at up to 1024 pixels. [C# checks](https://github.com/paulmalmquist/space_dragon/actions/runs/52052694732/job/160947239428) passed, including 108 contact tests (101 before), 108 campaign, 129 town journey, six steering, 358 Dogfight and 22 stamp tests. Local checks passed for foundation, 70 Python tests, 18 reference hashes, 33 cloud tests, six staging tests, asset verification, 524 Node cases with four platform skips and the production build. No new assets or licenses. The [budget inspection](https://github.com/paulmalmquist/space_dragon/actions/runs/52052170418) found 77 of 150 minutes used. RV1-03 and HUM-02 still need the physical Lenovo. A film cannot measure live frame time.
+
+**SUNRISE · December 27 UTC · Phase 9 step 5.** The manual Windows export now selects three recording routes instead of one. The shared player includes the title, Town Drive with NEBULA steering and Dogfight with the five [open flight recordings](../../unity/SpaceDragon/Assets/SpaceDragon/Dogfight/Imported/AudioOpen/AUDIO_CREDITS.md). No new service configuration, asset or license. Checks outside Unity verified 158 town inputs, the five flight cues, Oscar, mechanical panels and the separate effect bank. Cloud tests grew from 33 to 40, including wrong-scene and damaged-input rejections. [Runbook](../../tools/unity/cloud/README.md). Build and playback remain separate gates.
+
+**SUNRISE · December 27 UTC · Offline film.** ORBIT ended at the map. The new scripted run checks a fresh title, the whole night and the saved sunrise. The edit keeps synchronized 1/60-second pictures and 800 stereo sample pairs around 29 markers. Town Drive must show the steering spring moving. Dogfight must play the jet, slow and fast air, brake and roll, reach victory and restart. The separate 30-second comparison path is unchanged. The [24 clip checks](../../tests/offline-clip.test.mjs) and 43 cloud tests passed locally, including a picture and sound cut test. No new art, sound files or licenses. The older clip stays in the index. A real take needs each stamped player route.
+
+**SUNRISE · December 27 UTC · LY-01 to LY-03.** Beyond the single playable pod scan, CH03 and CH06 now have rules for 12 area clues, five machine targets and the separate inside scan. The rules reuse The Hum’s help timing. Nine new tests cover those rules outside Unity. No new player-facing content, assets or licenses. Pictures, sounds, later chapters and play checks remain open.
+
+**SUNRISE · December 27 UTC · FC-05 and TD-15.** The [density check](../reports/2026-12-27-scene-density/README.md) and four tests turn two unknowns into measured medians. The Hum room has 0.587 base-color pixels per centimetre against 5. The 44 road chunks have 4.923 on sampled strips against 2.5. Player close-ups and buildings need their own checks. No asset or license change.
+
+**SUNRISE · December 27 UTC · Gate rehearsal.** Both the hands-off run and the full 60-step recording pilot [finished the chapter](https://github.com/paulmalmquist/space_dragon/actions/runs/52053820767/job/160950860276) with one reward. The 27 in-chapter events predict about 162 seconds in the final edit. The Day 2 gate now requires live controls, and an early exit releases manual physics. The mirror uses game time during recording. A silent listener stops the take after ten seconds. No new assets or licenses.
+
+**SUNRISE · December 27 UTC · TD-04.** The old chase orbit jumped to 4 rad/s on frame one. Q and E now share the steering spring’s settling rate while preserving the 4 rad/s speed cap. Formula replay at 240 Hz reduced peak acceleration from 1,920 to 180.56 rad/s². Added four managed tests. No change to cabin steering or the road pilot. No new assets or licenses.
+
+**SUNRISE · December 27 UTC · Hardware gaps.** TD-01 remains open. A 60-step replay places the driveway-to-street handoff at 22.38 seconds near the Lenovo’s 22.33-second spike. The December 25 receipt has no load trace. Check the navigator and first street frame separately from the 88 ms store transition on a live drive. The physical Lenovo and a matched vote are also missing for the look tiers, winning models and armor panels. No look switch changed.
+
+**SUNRISE · December 27 UTC · Recheck.** [Ten drive tests](https://github.com/paulmalmquist/space_dragon/actions/runs/52054590500/job/160953296586) passed. Peak orbit acceleration at 240 Hz fell from 1,920 to 180.56 rad/s² with a 190.4 ceiling. The later WebGL assembly check caught a Windows-only reference in the mirror clock. Isolated the clock to Windows before submitting any Unity work. [All 117 contact tests](https://github.com/paulmalmquist/space_dragon/actions/runs/52054358175/job/160952552522) pass. The clip index now links the existing chapter, dragon, Earth, flight sound and map credits. No new media or licenses.
+
+**December 27 UTC · HUM-02.** Zero timed chapter routes became one instrumented Windows rehearsal with eleven beats. Six new checks cover the clock data and the three-launch procedure. The gap stays at 9 pending the physical Windows measurement. No new assets or licenses. [Method and limits](../reports/2026-12-27-hum-timing/README.md).
+
+**DAYBREAK · December 27 UTC · HUM-11, TT-02 and RV3-02.** [Save and media checks](../reports/2026-12-27-daybreak/README.md) cover invalid files, the waiting sunrise, a mid-fall exit and the eight browser views. First Contact, Town and chapter tests rose from 249 to 266. The browser waits for a verified write before each of three reloads. The handoff gap stays at 3 until a player passes. No new art or audio.
+
+**SUNRISE · December 27 UTC · AR-05.** An [Arena test](../../unity/SpaceDragon/Assets/SpaceDragon/Traversal/Tests/EditMode/ArenaSmoothnessTests.cs) replays a standing hit and a clean sidestep at 30, 60, 144 and 240 Hz plus uneven frames. The [managed run](https://github.com/paulmalmquist/space_dragon/actions/runs/52055158415/job/160955144559) shows 2× peak acceleration for the dodge and 8× for the lunge at 240 versus 60 Hz. The regression checks protect the current upper bounds. The separate 1.25× target is still missed. No gameplay, art or license change.
+
+**DAYBREAK · December 27 UTC · Integration.** The [full SUNRISE checks](https://github.com/paulmalmquist/space_dragon/actions/runs/52054862032) passed before DAYBREAK brought the title, chapter, camera and three recording targets into the shared branch. An earlier browser run hit a 20-second help-message timeout. The same test passed on the later revision. The generated environment board missed the chapter timing file at 9636292. Counting that file and the Arena meter brings the total to 3,336. No new assets or licenses.
+
+**SOLSTICE · December 27 UTC · HUM-04.** At 60 fps the worst slide fell from 7.75 to 1.94 cm and total slide from 2.98 to 0.97 m. A step on uneven frames still slips 2.06 cm. The uneven run has four stutters, up from three. The gap stays at 6 against the 2 cm target. [Measurements and comparison switch](../reports/2026-12-27-solstice/README.md). No new assets or licenses.
+
+**DAYBREAK · December 27 UTC · Windows #3 green.** [The 9636292 export](https://github.com/paulmalmquist/space_dragon/actions/runs/52057192393) took 12 minutes on the existing free allowance, 89 of 150 project minutes used before the web run. The stamp and archive covered all three routes. [Town Drive](https://github.com/paulmalmquist/space_dragon/actions/runs/52059106748) marked the hall. [Dogfight](https://github.com/paulmalmquist/space_dragon/actions/runs/52059110265) marked flight and the three recorded loops. Both stopped in OfflineFilm.ReadListener with InvalidOperationException at frame zero. No silent movie was published. The chapter records separately.
+
+**ECHO · December 27 UTC · Sound recovery.** The two affected recording pilots now feed the same clips and live sound events to an offline stereo mix on the picture clock. The film report requires Unity GameVoices. Pan and low-pass filtering approximate the native mix. Ordinary play uses the original Unity output. The [five flight recordings](../../unity/SpaceDragon/Assets/SpaceDragon/Dogfight/Imported/AudioOpen/AUDIO_CREDITS.md) and existing effect bank keep their licenses. No new media, drivers or audio settings.
+
+**December 27 UTC · Windows #3.** DAYBREAK passed the [Windows rehearsal](https://github.com/paulmalmquist/space_dragon/actions/runs/52059117056) with two cold restarts, one sunrise and a playable map. HUM-11 drops from 3 to 0. TT-01 and TT-02 pass in the player. HUM-02 remains at 9 for hardware timing. ECHO checks 800 stereo samples per picture before encoding. The ten original flight and combat WAVs passed the decoder and sample count check. No new assets or licenses.
+
+**DAYBREAK · December 27 UTC · Browser verification.** [WebGL #7](https://github.com/paulmalmquist/space_dragon/actions/runs/52057315100) at 9636292 passed all eleven beats, pause, a reload during flight and two Day 2 restarts. The sunrise appeared once, with one piece and one note. [Eight images](https://github.com/paulmalmquist/space_dragon/tree/lenovo/results/docs/reports/clips/2026-12-27T05-14-15-067Z-DAYBREAK-Unity-WebGL-963629259ce4-first-contact) passed the local frame and hash checks before publication at ccac039. The 15-minute build brought the project to 104 of 150 minutes. Browser software rendering is a route check. The synchronized movie uses the Windows export of that same commit. No new source assets or licenses.
+
+**DAYBREAK · December 27 UTC · RV3-04.** [The Hum](../reports/2026-12-27-cloud-films/README.md) now reaches Day 2 on film. All 29 events, 9,959 picture timestamps and 7,967,200 stereo pairs passed. Sampled the picture and sound at the tower, scan and flight. The 77,051,380-byte MP4 retrieved from Git LFS matched the original capture hash. The earlier ORBIT route remains in the index. Existing chapter assets and licenses only.
+
+**ECHO · December 27 UTC · Windows #4.** [The export](https://github.com/paulmalmquist/space_dragon/actions/runs/52062998557) at e8cb95c took 10 minutes. The stamp, title, chapter, drive and combat inventory passed. [All combined checks](https://github.com/paulmalmquist/space_dragon/actions/runs/52062986570) passed. The three films reuse that executable. The project has 36 minutes left under its cap.
+
+**BEACON · December 27 UTC · TT-03.** The [DAYBREAK title](../reports/2026-12-27-beacon/README.md) had a clipped announcement over Play. Web captures now request only the stamp. The regular F2 panel scrolls above it. The stamp tests grew from 22 to 29. No new assets.
+
+**BEACON · December 27 UTC · Phase 9 vehicle photos.** The [Windows comparison](../../tools/unity/cloud/README.md#compare-moving-vehicles) checks identical pivots, subject and camera and requires a real v1 mount. The workshop now accepts a verified set of four Windows pairs alongside the four AURORA WebGL pairs. 55 cloud tests, 74 foundation tests and 27 clip tests passed. No new assets or changes to defaults.
+
+**APERTURE · December 27 · Dogfight aim zoom.** [DF-02](../reports/2026-12-27-oscar-aim-zoom/README.md) puts the lens and camera position on a smooth transition. The lowest projected ship center in either roll rises from 1.0% to 18.5% of the frame. Peak 240 Hz lens acceleration falls from 34,870 to 2,895°/s². All 377 managed Dogfight checks pass. New art and audio were unnecessary. The matched Unity clip is pending.
+
+**ECHO · December 27 UTC · Dogfight.** The [published movie](../reports/2026-12-27-cloud-films/README.md#echo--dogfight) at 57b4c9f has 9,662 frames. The game mixer verified both air layers, jet, brake and roll. The first victory and restart occurred at frames 3,076 and 3,197. Mean −23.3 dBFS, 0.4 dB from the reference. The Git LFS download matched the original hash. The live listening check remains open. DF-10 has its first baseline and cannot form a side by side from the failed DAYBREAK take. Existing recordings and credits only.
+
+**BEACON · December 27 UTC · Player checks.** [The missing four pairs](../reports/2026-12-27-beacon/README.md) all passed the reversed blind vote in Unity. Eight of eight now have game views. No new models or licenses. The software desk sample at 1366 × 768 had 169 frames and p95 379.91 ms. No candidate switched on.
+
+**ECHO · December 27 UTC · The Hum.** [Two Windows films](../reports/2026-12-27-cloud-films/README.md#echo--the-hum) now cover the title through sunrise. All 29 events line up. The second movie passed the picture and audio clocks and a fresh Git LFS download. The combined sound track cannot prove the 6 dB speech margin. The live Windows rehearsal takes HUM-01 from a Wine result to 342.73 seconds in the player. The [repository comparison](https://github.com/paulmalmquist/space_dragon/compare/5d4d031...7ee0763) takes the known Lenovo lag from 99 to 222 commits. Hardware timing is still blocked. No new assets, licenses or Unity build minutes.
+
+**APERTURE · December 27 UTC · Title and flight.** [Eight WebGL views](../reports/2026-12-27-beacon/README.md#aperture-webgl-8) passed. Play and the corner label are visible together. The second chapter recording also [matched all 28 audible event timings](../reports/2026-12-27-cloud-films/README.md#echo--the-hum). Reuse the existing exports with 12 minutes left under the project limit.
+
+**ECHO · December 27 UTC · Town Drive.** The [garden center trip](../reports/2026-12-27-cloud-films/README.md#echo--town-drive) passed all 14 markers in 177.433 seconds. The engine, footsteps and pickup chime were audible. The van returned to Jog Road. The next comparison needs matched speeds and locations to measure the cabin effect.
+
+**ECHO · December 27 UTC · Steering and sound follow-up.** [TD-03 and TD-11](../reports/2026-12-27-cloud-films/README.md#echo--town-drive) confirm NEBULA was active at frame 1,282. Matching the 29–34 mph range puts the cabin sample 2.5 dB below the chase sample on another road. The player still needs a controlled comparison. All four new movie downloads matched their capture hashes, contact sheets and build labels. No extra build minutes, assets or licenses.

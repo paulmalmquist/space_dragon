@@ -52,6 +52,9 @@ namespace SpaceDragon.Dogfight
         }
         void OnGUI()
         {
+#if UNITY_STANDALONE_WIN && !UNITY_EDITOR
+            if (SlotPhoto.Active) return;
+#endif
             if (encounter == null || encounter.Tactics == null || encounter.Flight == null || encounter.Breath == null) return;
             Styles(); scale = Mathf.Clamp(Screen.height/900f,.5f,2); width = Screen.width/scale; height = Screen.height/scale;
             Matrix4x4 prior = GUI.matrix; Color priorColor = GUI.color;
@@ -115,8 +118,16 @@ namespace SpaceDragon.Dogfight
         {
             var warning = encounter.Tactics.HighestWarning;
             float acquired = 0; bool enemyLocked = false;
+            EnemyView tracker = null;
             if (encounter.Enemies != null) foreach (var enemy in encounter.Enemies)
-                if (!enemy.Dead) { acquired = Mathf.Max(acquired,enemy.TargetProgress); enemyLocked |= enemy.Locked; }
+            {
+                if (enemy.Dead) continue;
+                if (tracker == null || (enemy.Locked && !tracker.Locked) ||
+                    (enemy.Locked == tracker.Locked && enemy.TargetProgress > tracker.TargetProgress))
+                    tracker = enemy;
+                acquired = Mathf.Max(acquired,enemy.TargetProgress);
+                enemyLocked |= enemy.Locked;
+            }
             string message; Color color; bool showLockProgress = false;
             if (warning == TacticalWarning.HullImminent) { message = "HULL FAILURE IMMINENT  —  BREAK AWAY / REPAIR"; color = Red; }
             else if (warning == TacticalWarning.IncomingMissile) { message = UsingController?"INCOMING MISSILE — L1 / R1 ROLL · CIRCLE TURN":"INCOMING MISSILE  —  Q / E ROLL  ·  HOLD B TURN"; color = Red; }
@@ -126,8 +137,18 @@ namespace SpaceDragon.Dogfight
             else if (warning == TacticalWarning.Caution && warningAge < 3) { message = UsingController?"SYSTEM CAUTION — HOLD SHARE / CREATE":"SYSTEM CAUTION  —  HOLD TAB TO INSPECT"; color = Amber; }
             else return;
             var rect = new Rect(width/2-235,55,470,53); Panel(rect,color,.88f);
-            Text(new Rect(rect.x+12,rect.y+7,rect.width-24,26),message,color,center);
+            // Keep the direction beside its instruction, clear of the aiming reticle.
+            var bearing = clarity ? ThreatBearing.Locate(encounter.Flight.Position, encounter.Flight.Rotation,
+                encounter.IncomingThreatWorld, showLockProgress ? tracker?.Position : null) : default;
+            if (bearing.Label != null && (showLockProgress || warning == TacticalWarning.IncomingMissile))
+            {
+                DrawBearing(rect, bearing, color);
+                if (bearing.Missile) message = UsingController ? "MISSILE  /  L1 OR R1 TO ROLL" : "MISSILE  /  Q OR E TO ROLL";
+                Text(new Rect(rect.x+145,rect.y+7,rect.width-153,26),message,color,center);
+            }
+            else Text(new Rect(rect.x+12,rect.y+7,rect.width-24,26),message,color,center);
             if (showLockProgress) Bar(new Rect(rect.x+25,rect.y+40,rect.width-50,4),enemyLocked?1:acquired,color);
+            if (bearing.Label != null && warning == TacticalWarning.IncomingMissile) return;
             if (encounter.IncomingThreatWorld.HasValue && encounter.GameCamera != null)
             {
                 var p = encounter.GameCamera.WorldToViewportPoint(encounter.IncomingThreatWorld.Value);
@@ -137,6 +158,22 @@ namespace SpaceDragon.Dogfight
                 Diamond(point,10,Red,3); Text(new Rect(point.x-42,point.y+14,84,24),"MISSILE",Red,center);
             }
         }
+        void DrawBearing(Rect rect, ThreatBearing bearing, Color color)
+        {
+            Vector2 direction = bearing.Direction;
+            Vector2 side = new Vector2(-direction.y, direction.x) * 7;
+            Vector2 tip = new Vector2(rect.x + 28, rect.y + 21) + direction * (bearing.Missile ? 9 : 5);
+            // Double chevron at launch. Shape carries the escalation without flashing.
+            for (int i=0; i < (bearing.Missile ? 2 : 1); i++)
+            {
+                Vector2 back = tip - direction * 9;
+                Line(back + side, tip, color, 3);
+                Line(tip, back - side, color, 3);
+                tip = back;
+            }
+            Text(new Rect(rect.x+42,rect.y+7,102,26),bearing.Label,color,center);
+        }
+
         void DrawAim()
         {
             Vector2 p = new Vector2((encounter.AimScreen.x*.5f+.5f)*width,(.5f-encounter.AimScreen.y*.5f)*height);
@@ -486,7 +523,9 @@ namespace SpaceDragon.Dogfight
             Fill(new Rect(0,0,width,height),new Color(.005f,.015f,.025f,.72f));
             bool hasCredit = encounter.DragonAttribution != null;
             float helpExtra=UsingController?88:0;
-            float panelHeight = (hasCredit ? 676 : 548)+helpExtra;
+            // SD-157: the recorded flight sounds' CC BY credit, shown whenever they play.
+            float soundCredit = encounter.HasRecordedFlightSound ? 24 : 0;
+            float panelHeight = (hasCredit ? 676 : 548)+helpExtra+soundCredit;
             var r = new Rect(width/2-250,height/2-panelHeight/2,500,panelHeight); Panel(r,encounter.Dead?Red:Cyan,.98f);
             string heading = encounter.Dead?"DRAGON DISABLED":"FLIGHT PAUSED";
             Text(new Rect(r.x+20,r.y+24,r.width-40,40),heading,encounter.Dead?Amber:Cyan,overlayTitle);
@@ -517,13 +556,16 @@ namespace SpaceDragon.Dogfight
                 Text(new Rect(r.x+25,r.y+464,r.width-50,21),"T WINGMAN  /  F1 HELP  /  ESC PAUSE OR RESUME",Muted,small);
             }
             Text(new Rect(r.x+30,r.y+501+helpExtra,r.width-60,26),"Local lab. Campaign progress and family saves stay separate.",Muted,small);
+            if (soundCredit > 0)
+                Text(new Rect(r.x+25,r.y+526+helpExtra,r.width-50,22),"Flight sounds: Work With Sounds / T. Nilsson, Flixberry · CC BY 4.0 · edited",Muted,small);
             if (hasCredit)
             {
-                Text(new Rect(r.x+25,r.y+539+helpExtra,r.width-50,22),"Free Dragon Character 3D by Oscar Creativo",Cyan,small);
-                Text(new Rect(r.x+25,r.y+562+helpExtra,r.width-50,22),"OSCAR CREATIVO · CC BY 4.0 · Modified for Space Dragon",Muted,small);
-                if (GUI.Button(new Rect(r.x+25,r.y+603+helpExtra,218,36),"ORIGINAL MODEL / CREDIT",button))
+                float y0 = r.y+helpExtra+soundCredit;
+                Text(new Rect(r.x+25,y0+539,r.width-50,22),"Free Dragon Character 3D by Oscar Creativo",Cyan,small);
+                Text(new Rect(r.x+25,y0+562,r.width-50,22),"OSCAR CREATIVO · CC BY 4.0 · Modified for Space Dragon",Muted,small);
+                if (GUI.Button(new Rect(r.x+25,y0+603,218,36),"ORIGINAL MODEL / CREDIT",button))
                     Application.OpenURL("https://sketchfab.com/3d-models/free-dragon-character-3d-by-oscar-creativo-443971c0f42a49e5bedc0bfe2b544407");
-                if (GUI.Button(new Rect(r.x+257,r.y+603+helpExtra,218,36),"CC BY 4.0 LICENSE",button))
+                if (GUI.Button(new Rect(r.x+257,y0+603,218,36),"CC BY 4.0 LICENSE",button))
                     Application.OpenURL("https://creativecommons.org/licenses/by/4.0/");
             }
         }

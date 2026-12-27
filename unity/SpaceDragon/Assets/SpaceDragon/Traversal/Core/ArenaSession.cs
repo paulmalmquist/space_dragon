@@ -33,6 +33,7 @@ namespace SpaceDragon.Traversal
         public ArenaState Previous { get; private set; }
         /// <summary>Events raised by the steps taken in the latest Advance call.</summary>
         public ArenaEvent FrameEvents { get; private set; }
+        public ArenaAnswer FrameAnswers { get; private set; }
         public HeroEvent FrameHeroEvents { get; private set; }
         /// <summary>The anchor a tether would take right now, or an empty string.</summary>
         public string CandidateAnchorId { get; private set; } = "";
@@ -41,6 +42,7 @@ namespace SpaceDragon.Traversal
 
         double accumulator;
         int pendingJump, pendingAction, pendingPounce, pendingSidekick;
+        bool pendingFrozenTap;
 
         public ArenaSession(ArenaLayout layout, ArenaProgress progress = null)
         {
@@ -61,7 +63,16 @@ namespace SpaceDragon.Traversal
         public SidekickAsk Sidekick => ArenaSimulation.SidekickFor(Layout, State);
 
         /// <summary>Presses seen between frames. Each is delivered as a real edge on a later step.</summary>
-        public void PressJump() { if (pendingJump < 2) pendingJump++; }
+        public void PressJump()
+        {
+            if (State.held > 0)
+            {
+                // A tap during a catch can give feedback, but must not queue a jump from hiding.
+                pendingFrozenTap = Layout.answerPresses;
+                return;
+            }
+            if (pendingJump < 2) pendingJump++;
+        }
         public void PressAction() { if (pendingAction < 2) pendingAction++; }
         public void PressPounce() { if (pendingPounce < 2) pendingPounce++; }
         public void PressSidekick() { if (pendingSidekick < 2) pendingSidekick++; }
@@ -72,8 +83,9 @@ namespace SpaceDragon.Traversal
             var settled = ShallowCopy(State);
             settled.hero = HeroSimulation.Settle(State.hero);
             settled.actionHeld = false; settled.pounceHeld = false; settled.sidekickHeld = false;
-            State = settled; Previous = settled;
+            State = settled; Previous = settled; FrameAnswers = ArenaAnswer.None;
             accumulator = 0;
+            pendingFrozenTap = false;
             pendingJump = pendingAction = pendingPounce = pendingSidekick = 0;
         }
 
@@ -83,7 +95,7 @@ namespace SpaceDragon.Traversal
         /// </summary>
         public void Advance(double seconds, double moveX, double moveZ, bool jumpHeld, bool powerHeld, bool actionHeld, bool pounceHeld, double aimX, double aimZ, bool sidekickHeld = false)
         {
-            FrameEvents = ArenaEvent.None;
+            FrameEvents = ArenaEvent.None; FrameAnswers = ArenaAnswer.None;
             FrameHeroEvents = HeroEvent.None;
             if (!(seconds > 0) || double.IsInfinity(seconds)) return;
             accumulator += Math.Min(seconds, TraversalTuning.MaxFrameSeconds);
@@ -101,7 +113,11 @@ namespace SpaceDragon.Traversal
                     moveX = moveX, moveZ = moveZ, jump = jump, power = powerHeld, action = action, pounce = pounce, sidekick = sidekick, aimX = aimX, aimZ = aimZ,
                 });
                 FrameEvents |= State.events;
-                FrameHeroEvents |= State.hero.events;
+                if ((State.events & ArenaEvent.Caught) != 0) pendingJump = 0;
+                FrameAnswers |= State.experimentAnswers;
+                if (pendingFrozenTap) FrameAnswers |= ArenaAnswer.JumpSpark;
+                pendingFrozenTap = false;
+                FrameHeroEvents |= ArenaSimulation.StepHeroEvents(Previous, State);
                 accumulator -= TraversalTuning.Step;
             }
             UpdateCandidate(powerHeld);
@@ -134,6 +150,7 @@ namespace SpaceDragon.Traversal
                 pounceFromX = source.pounceFromX, pounceFromY = source.pounceFromY, pounceFromZ = source.pounceFromZ, pounceQuiet = source.pounceQuiet,
                 snareId = source.snareId, targetId = source.targetId, targetQuiet = source.targetQuiet, trial = source.trial, away = source.away,
                 lap = source.lap, lapTime = source.lapTime, lapRest = source.lapRest, wave = source.wave, waveTimer = source.waveTimer,
+                experimentTeam = source.experimentTeam,
                 ringHits = source.ringHits, ringBonks = source.ringBonks, seen = source.seen, catches = source.catches, vaultTaken = source.vaultTaken,
                 hideId = source.hideId, progress = source.progress, events = ArenaEvent.None,
                 sidekick = source.sidekick, sidekickHeld = source.sidekickHeld, oop = source.oop, oopTime = source.oopTime, oopDuration = source.oopDuration,
@@ -158,6 +175,21 @@ namespace SpaceDragon.Traversal
             return Encode(Layout, merged);
         }
 
+        public PracticeRecord CheckSave(string text)
+        {
+            Decode(Layout, text, out var status);
+            if (status == ArenaSaveStatus.Fresh) return PracticeRecord.Empty;
+            if (status == ArenaSaveStatus.Newer) return PracticeRecord.Newer;
+            return status == ArenaSaveStatus.Restored ? PracticeRecord.Good : PracticeRecord.Damaged;
+        }
+
+        // Never let an idle visit merge its old rewards back over a deliberate clear.
+        public bool HasScores(string text)
+        {
+            var p = Decode(Layout, text, out _);
+            return p != null && (p.course.Count > 0 || p.ringBest > 0 || p.quiet > 0 || p.stealthStars > 0);
+        }
+
         /// <summary>Starts a fresh visit from stored text. Unusable text is ignored; a newer build's save is preserved.</summary>
         public ArenaSaveStatus Restore(string text)
         {
@@ -166,9 +198,10 @@ namespace SpaceDragon.Traversal
             State = ArenaSimulation.Create(Layout, progress);
             Previous = State;
             accumulator = 0;
+            pendingFrozenTap = false;
             pendingJump = pendingAction = pendingPounce = pendingSidekick = 0;
             CandidateAnchorId = "";
-            FrameEvents = ArenaEvent.None; FrameHeroEvents = HeroEvent.None;
+            FrameEvents = ArenaEvent.None; FrameAnswers = ArenaAnswer.None; FrameHeroEvents = HeroEvent.None;
             return status;
         }
 
@@ -179,6 +212,7 @@ namespace SpaceDragon.Traversal
             State = ArenaSimulation.Create(Layout, null);
             Previous = State;
             accumulator = 0;
+            pendingFrozenTap = false;
             return Encode(Layout, State.progress);
         }
 

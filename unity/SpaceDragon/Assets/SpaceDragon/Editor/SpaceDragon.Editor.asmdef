@@ -3,6 +3,7 @@
   "rootNamespace": "SpaceDragon.Editor",
   "references": [
     "SpaceDragon.FirstContact",
+    "SpaceDragon.Playground.Editor",
     "SpaceDragon.LaunchLab",
     "Unity.Cinemachine",
     "Unity.Timeline",

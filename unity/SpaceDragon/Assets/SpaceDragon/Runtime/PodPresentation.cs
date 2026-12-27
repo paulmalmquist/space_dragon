@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 namespace SpaceDragon.FirstContact
@@ -14,11 +15,17 @@ namespace SpaceDragon.FirstContact
         private readonly int animatorState;
         private float openness;
         private bool targetOpen;
+        private readonly List<(Transform part, Vector3 landed)> shell = new List<(Transform, Vector3)>();
         public string Mode { get; }
 
         public PodPresentation(Transform podRoot, Transform lidHinge, Animator podAnimator, AnimationClip importedClip, Vector3 lidOpenEuler)
         {
             root = podRoot;
+            // The generated collision-proxy and logical interaction root stay at
+            // the landing site. Only the imported visual branches can descend.
+            foreach (Transform child in root)
+                if (child.GetComponentInChildren<Collider>(true) == null && child.GetComponentInChildren<Renderer>(true) != null)
+                    shell.Add((child, child.localPosition));
             hinge = lidHinge;
             animator = podAnimator;
             clip = importedClip;
@@ -34,6 +41,14 @@ namespace SpaceDragon.FirstContact
             Mode = clip != null ? "imported pod_open clip" : playableAnimator ? "pod_open Animator state" : hinge != null ? "configured hinge fallback" : "no lid animation available";
             if (animator != null) animator.enabled = playableAnimator && clip == null;
             if (animator != null && animator.enabled) animator.speed = 0;
+        }
+
+        public void SetDescentOffset(Vector3 worldOffset)
+        {
+            if (root == null) return;
+            var offset = root.InverseTransformVector(worldOffset);
+            foreach (var piece in shell)
+                if (piece.part != null) piece.part.localPosition = piece.landed + offset;
         }
 
         public void SetOpen(bool open, bool immediate = false)

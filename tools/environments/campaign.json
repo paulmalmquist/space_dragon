@@ -1,0 +1,749 @@
+[
+  {
+    "id": "CH01",
+    "stage": "Earth",
+    "name": "The Hum",
+    "lab": "First Contact · house and yard",
+    "check": "Follow the signal from the living-room computer to the pod. Check five suit reveals and distinct first flights without requiring five simultaneous players.",
+    "authority": "mixed",
+    "source": "docs/story/storybook/README.md"
+  },
+  {
+    "id": "CH02",
+    "stage": "Earth",
+    "name": "The Passenger",
+    "lab": "Mission rehearsal · grocery",
+    "check": "Find the bread-aisle hiding spot, soothe the passenger and hear the SOS answered. Return home and verify translation survives reload.",
+    "authority": "mixed",
+    "source": "docs/story/storybook/README.md"
+  },
+  {
+    "id": "CH03",
+    "stage": "Earth",
+    "name": "Space Blocks",
+    "lab": "Mission rehearsal · preschool",
+    "check": "Distinguish the familiar blocks, gum up a built robot and Unplug it. Replug it without creating a rescue or duplicating the Builder Bugs.",
+    "authority": "mixed",
+    "source": "docs/story/storybook/README.md"
+  },
+  {
+    "id": "CH04",
+    "stage": "Earth",
+    "name": "Rooftop Stars",
+    "lab": "Mission rehearsal · school roof",
+    "check": "Tether to the familiar skylight, wait for the shield and return with the star map. Check that the ledge allows a safe retry.",
+    "authority": "proposed",
+    "source": "docs/story/storybook/README.md"
+  },
+  {
+    "id": "CH05",
+    "stage": "Earth",
+    "name": "Heavy Haul",
+    "lab": "Mission rehearsal · warehouse",
+    "check": "Brace the pod with planted boots and guide it down the rolling stairs. Release and recover the grip without losing the pod.",
+    "authority": "proposed",
+    "source": "docs/story/storybook/README.md"
+  },
+  {
+    "id": "CH06",
+    "stage": "Earth",
+    "name": "Parking Lot Chase",
+    "lab": "Mission rehearsal · parking lot",
+    "check": "Use the cart-return roof cue to steer toward the wings. Resume the chase after a wrong turn and install the wings only once.",
+    "authority": "proposed",
+    "source": "docs/story/storybook/README.md"
+  },
+  {
+    "id": "CH07",
+    "stage": "Earth",
+    "name": "Countdown",
+    "lab": "Mission rehearsal · fictional test site",
+    "check": "Climb with flight restricted, follow the gauge cues and get to shelter. Check that missing the first cue leaves a safe path to the engine.",
+    "authority": "proposed",
+    "source": "docs/story/storybook/README.md"
+  },
+  {
+    "id": "CH08",
+    "stage": "Earth",
+    "name": "Across the Street",
+    "lab": "Mission rehearsal · garden",
+    "check": "Use Splat on the built alligator. Recover the Bridge without an alley-oop and check its installation on return.",
+    "authority": "proposed",
+    "source": "docs/story/storybook/README.md"
+  },
+  {
+    "id": "EARTH-GC",
+    "stage": "Earth",
+    "name": "Garden-center recovery",
+    "lab": "Town Drive · van and garden center",
+    "check": "Drive from the house, recover the piece and return. Keep its role and position open so the rehearsal cannot replace the grocery opener.",
+    "authority": "mixed",
+    "source": "docs/plans/STORY_TO_BUILD_HANDOFF.md"
+  },
+  {
+    "id": "CH09",
+    "stage": "Earth",
+    "name": "The Answer",
+    "lab": "Dragon Hangar → Dogfight Lab",
+    "check": "Complete assembly, fly the Builder Bug rings and enter the street encounter. Only the pilot steers and the crossing waits for the SOS decision.",
+    "authority": "mixed",
+    "source": "docs/plans/STORY_TO_BUILD_HANDOFF.md"
+  },
+  {
+    "id": "CH10",
+    "stage": "Travel",
+    "name": "The Crossing",
+    "lab": "Quiet Room · Lantern Rock",
+    "check": "Compare ordinary boost with universe crossing. Check the color inversion, frozen clock and sound restoring color without advancing another mission.",
+    "authority": "mixed",
+    "source": "docs/story/SPACE_DRAGON_FRONT_TO_BACK.md"
+  },
+  {
+    "id": "LANE-P1",
+    "stage": "Travel",
+    "name": "The Gravel Run",
+    "lab": "Dogfight Lab · asteroid field",
+    "check": "Track the Sweeper by roar and release a star-swift from a gold fighter. Enter the bazaar with all five Market Moon slots intact.",
+    "authority": "proposed",
+    "source": "docs/story/SPACE_DRAGON_FRONT_TO_BACK.md"
+  },
+  {
+    "id": "LANE-P2",
+    "stage": "Travel",
+    "name": "The Fog",
+    "lab": "Dogfight Lab · nebula",
+    "check": "Follow the roar echo through fog. Check the awakened wingmate responds to a turn and the passenger recognizes the destination.",
+    "authority": "proposed",
+    "source": "docs/story/SPACE_DRAGON_FRONT_TO_BACK.md"
+  },
+  {
+    "id": "LANE-P3",
+    "stage": "Travel",
+    "name": "Hatchlings and the Shardstorm",
+    "lab": "Dogfight Lab · escort",
+    "check": "Dislodge a grappling drone, see its captive fly clear and clip a crystal. The sound should signal contact without ending the run.",
+    "authority": "proposed",
+    "source": "docs/story/SPACE_DRAGON_FRONT_TO_BACK.md"
+  },
+  {
+    "id": "LANE-P4",
+    "stage": "Travel",
+    "name": "The Sweeper Picket",
+    "lab": "Dogfight Lab · squadron",
+    "check": "Break through the fighters to the shielded gunship. Check three wingmates fly in support and the freed creatures leave safely.",
+    "authority": "proposed",
+    "source": "docs/story/SPACE_DRAGON_FRONT_TO_BACK.md"
+  },
+  {
+    "id": "LANE-V1A",
+    "stage": "Travel",
+    "name": "The Temptation",
+    "lab": "Mission rehearsal · Forge beacon",
+    "check": "Complete the beacon without five active characters. Resume after the Bridge is taken and check the crossing is unavailable while the Viera lane stays open.",
+    "authority": "proposed",
+    "source": "docs/story/SPACE_DRAGON_FRONT_TO_BACK.md"
+  },
+  {
+    "id": "LANE-V1B",
+    "stage": "Travel",
+    "name": "The long lane",
+    "lab": "Dogfight Lab · net",
+    "check": "Cut four anchors, revisit one and confirm the net opens once. Keep the encounter outside Viera’s five mission slots.",
+    "authority": "proposed",
+    "source": "docs/story/SPACE_DRAGON_FRONT_TO_BACK.md"
+  },
+  {
+    "id": "LANE-V1C",
+    "stage": "Travel",
+    "name": "Waystation and Drift",
+    "lab": "Mission rehearsal · convoy",
+    "check": "Wake the band, dock with a drifting ship and free its pilot. Reload and check the rescued ship joins the tow only once.",
+    "authority": "proposed",
+    "source": "docs/story/SPACE_DRAGON_FRONT_TO_BACK.md"
+  },
+  {
+    "id": "LANE-V1D",
+    "stage": "Travel",
+    "name": "Battle of the Mooring Ring",
+    "lab": "Dogfight Lab · Barge",
+    "check": "Break the grapple arms and watch the convoy separate safely. Confirm the route into Farport opens without an extra planet.",
+    "authority": "proposed",
+    "source": "docs/story/SPACE_DRAGON_FRONT_TO_BACK.md"
+  },
+  {
+    "id": "P1-M1",
+    "stage": "Market Moon",
+    "name": "Bells in the Gold",
+    "lab": "Mission rehearsal · outer bazaar",
+    "check": "Launch the visor scout, replay and rebuild a stall, then Ask a stand-in. Reload with one bell keepsake. Require the family play gate before M2.",
+    "authority": "proposed",
+    "source": "docs/story/worlds/P1_MARKET_MOON.md"
+  },
+  {
+    "id": "P1-M2",
+    "stage": "Market Moon",
+    "name": "The Lantern",
+    "lab": "Arena vault → docks",
+    "check": "Shield the stealth route, reverse a hold and tip both pans. Check the sorting crab emerges, the vault stays open and the wand wakes one merchant.",
+    "authority": "proposed",
+    "source": "docs/story/worlds/P1_MARKET_MOON.md"
+  },
+  {
+    "id": "P1-M3",
+    "stage": "Market Moon",
+    "name": "The Canal Gates",
+    "lab": "Twin link course → sluices",
+    "check": "Separate the twins at a gate, share sight and swap banks. Turn all three wheels and revisit to find the ship afloat.",
+    "authority": "proposed",
+    "source": "docs/story/worlds/P1_MARKET_MOON.md"
+  },
+  {
+    "id": "P1-M4",
+    "stage": "Market Moon",
+    "name": "The Escort",
+    "lab": "Gold Arena → cart route",
+    "check": "Let the Collector grab the cart. Free it with Water Rope and shield, then complete the race with every blanket intact.",
+    "authority": "proposed",
+    "source": "docs/story/worlds/P1_MARKET_MOON.md"
+  },
+  {
+    "id": "P1-M5",
+    "stage": "Market Moon",
+    "name": "The Handshake",
+    "lab": "Mission rehearsal · Great Scale",
+    "check": "Free the bell mechanism, give the bell away and check the tide returns. Persist the first stamp and new suit effect through reload.",
+    "authority": "proposed",
+    "source": "docs/story/worlds/P1_MARKET_MOON.md"
+  },
+  {
+    "id": "P2-M1",
+    "stage": "Hatchery",
+    "name": "The Cold Nests",
+    "lab": "Gold Arena · nest tree",
+    "check": "Scan a nest-sitter and an egg. Wake the bound bird while the cold egg remains unbound.",
+    "authority": "proposed",
+    "source": "docs/story/SPACE_DRAGON_FRONT_TO_BACK.md"
+  },
+  {
+    "id": "P2-M2",
+    "stage": "Hatchery",
+    "name": "Warm Hands",
+    "lab": "Family Training Grounds · nest",
+    "check": "Build a sticky nest and float each rolling egg into it. Verify the helpers become warm-bees and settle at the nest.",
+    "authority": "proposed",
+    "source": "docs/story/SPACE_DRAGON_FRONT_TO_BACK.md"
+  },
+  {
+    "id": "P2-M3",
+    "stage": "Hatchery",
+    "name": "The Hatching Schedule",
+    "lab": "Visor lookout · nesting ring",
+    "check": "Compare heartbeat recordings and rebuild the ring. Check the schedule boards go dark and ready nests remain distinguishable.",
+    "authority": "proposed",
+    "source": "docs/story/SPACE_DRAGON_FRONT_TO_BACK.md"
+  },
+  {
+    "id": "P2-M4",
+    "stage": "Hatchery",
+    "name": "The Passenger’s Way",
+    "lab": "Mission rehearsal · nesting cliffs",
+    "check": "Follow the familiar song away from the signposted route. Wake the parent and verify the passenger remains with the nest on departure.",
+    "authority": "proposed",
+    "source": "docs/story/SPACE_DRAGON_FRONT_TO_BACK.md"
+  },
+  {
+    "id": "P2-M5",
+    "stage": "Hatchery",
+    "name": "Listen",
+    "lab": "Quiet Room · Great Gauge",
+    "check": "Replay the heartbeats, shelter the nests and wait for the first hatch. Verify warmth returns and Bloom changes the existing ability effects.",
+    "authority": "proposed",
+    "source": "docs/story/SPACE_DRAGON_FRONT_TO_BACK.md"
+  },
+  {
+    "id": "P3-M1",
+    "stage": "Climbing Spires",
+    "name": "Silent lift",
+    "lab": "Mission rehearsal · lift shaft",
+    "check": "Spot the repeating lift and record its occupant. Check the climb remains available while the rescue is unresolved.",
+    "authority": "proposed",
+    "source": "ORDER_OF_OPERATIONS.md"
+  },
+  {
+    "id": "P3-M2",
+    "stage": "Climbing Spires",
+    "name": "Wind ascent",
+    "lab": "Playground · exposed climb",
+    "check": "Chain climbing, vault and tether above an updraft. Miss a ledge and recover without losing the last safe perch.",
+    "authority": "proposed",
+    "source": "ORDER_OF_OPERATIONS.md"
+  },
+  {
+    "id": "P3-M3",
+    "stage": "Climbing Spires",
+    "name": "Tower echo",
+    "lab": "Quiet Room · resonators",
+    "check": "Compare a saved pattern to the tower, then strike the resonators in order. Confirm the gust returns and frees a sky-ray.",
+    "authority": "proposed",
+    "source": "ORDER_OF_OPERATIONS.md"
+  },
+  {
+    "id": "P3-M4",
+    "stage": "Climbing Spires",
+    "name": "Rescue line",
+    "lab": "Playground · high ledges",
+    "check": "Anchor the rescue line and have the partner cross. Interrupt the approach and confirm both can rejoin from a safe ledge.",
+    "authority": "proposed",
+    "source": "ORDER_OF_OPERATIONS.md"
+  },
+  {
+    "id": "P3-M5",
+    "stage": "Climbing Spires",
+    "name": "Great Turbine",
+    "lab": "Mission rehearsal · summit",
+    "check": "Pause at the overlook without penalty, then ring the last pattern. Verify the winds return and Gale enables a glide.",
+    "authority": "proposed",
+    "source": "docs/story/SPACE_DRAGON_FRONT_TO_BACK.md"
+  },
+  {
+    "id": "P4-M1",
+    "stage": "Forge Ring",
+    "name": "Gold Hands",
+    "lab": "Gold Arena · workshop",
+    "check": "Scan the gold hands and release a shipwright. Reload the workshop and check the freed helper is available only once.",
+    "authority": "proposed",
+    "source": "docs/story/SPACE_DRAGON_FRONT_TO_BACK.md"
+  },
+  {
+    "id": "P4-M2",
+    "stage": "Forge Ring",
+    "name": "By Hand",
+    "lab": "Mission rehearsal · foundry",
+    "check": "Work the bellows manually at uneven intervals. Check the salamanders emerge unharmed and the forge warms.",
+    "authority": "proposed",
+    "source": "docs/story/SPACE_DRAGON_FRONT_TO_BACK.md"
+  },
+  {
+    "id": "P4-M3",
+    "stage": "Forge Ring",
+    "name": "The Blueprints",
+    "lab": "Visor lookout · shipwrights’ hall",
+    "check": "Reveal the familiar design and wake the shipwright. Verify Song-breath restores color without committing to a dragon origin.",
+    "authority": "proposed",
+    "source": "docs/story/SPACE_DRAGON_FRONT_TO_BACK.md"
+  },
+  {
+    "id": "P4-M4",
+    "stage": "Forge Ring",
+    "name": "The Strike Run",
+    "lab": "Dogfight Lab · trench",
+    "check": "Follow turn calls and free the fire-sprites in the draft trench route. Confirm the last sentry opens access to the fire.",
+    "authority": "open",
+    "source": "docs/story/SPACE_DRAGON_FRONT_TO_BACK.md"
+  },
+  {
+    "id": "P4-M5",
+    "stage": "Forge Ring",
+    "name": "The First Fire",
+    "lab": "Gold Arena · Certainty Engine",
+    "check": "Use the tether, shield and goo to release the chains. Confirm the fourth dragon wakes and Ember changes effects on the same controls.",
+    "authority": "proposed",
+    "source": "docs/story/SPACE_DRAGON_FRONT_TO_BACK.md"
+  },
+  {
+    "id": "V1-M1",
+    "stage": "Viera",
+    "name": "Landfall and Outfitters’ Row",
+    "lab": "Mission rehearsal · Farport",
+    "check": "Land with the dragon asleep and Ask the outfitters about their craft. Check their answers differ and travel through the Quiet opens.",
+    "authority": "proposed",
+    "source": "docs/story/SPACE_DRAGON_FRONT_TO_BACK.md"
+  },
+  {
+    "id": "V1-M2",
+    "stage": "Viera",
+    "name": "Departure Halls",
+    "lab": "Mission rehearsal · terminal",
+    "check": "Question the stalled board and help travelers finish their goodbyes. Verify the terminal changes without mandatory reading.",
+    "authority": "proposed",
+    "source": "docs/story/SPACE_DRAGON_FRONT_TO_BACK.md"
+  },
+  {
+    "id": "V1-M3",
+    "stage": "Viera",
+    "name": "Rest Garden",
+    "lab": "Quiet Room · Heartnote",
+    "check": "Listen beneath the note, shelter the Hush, then sing and rest. Verify the Bridge returns and the dragon wakes without a microphone requirement.",
+    "authority": "proposed",
+    "source": "docs/story/SPACE_DRAGON_FRONT_TO_BACK.md"
+  },
+  {
+    "id": "V1-M4",
+    "stage": "Viera",
+    "name": "Great Launch and Last Hold",
+    "lab": "Dogfight Lab → Gold Arena",
+    "check": "Free ships held at launch, then locate the living scale. Verify only gold takes hits and the Heartnote can be released.",
+    "authority": "proposed",
+    "source": "docs/story/SPACE_DRAGON_FRONT_TO_BACK.md"
+  },
+  {
+    "id": "V1-M5",
+    "stage": "Viera",
+    "name": "Final Landing",
+    "lab": "Mission rehearsal · new home",
+    "check": "Finish Viera’s fifth slot. Save, exit and continue in the new home with 25 off-Earth missions complete and no sixth planet.",
+    "authority": "confirmed",
+    "source": "docs/story/CAMPAIGN_STRUCTURE.md"
+  },
+  {
+    "id": "E2-M1",
+    "stage": "Earth · secret act",
+    "name": "The last frame",
+    "lab": "Campaign Harness · postcredits",
+    "check": "Keep the return off the normal map before the credits. In a separately unlocked save, revisit the SOS and reveal Earth in the final frame.",
+    "authority": "mixed",
+    "source": "docs/story/CAMPAIGN_STRUCTURE.md"
+  },
+  {
+    "id": "E2-M2",
+    "stage": "Earth · secret act",
+    "name": "Steer by him",
+    "lab": "Dogfight Lab · return lane",
+    "check": "Follow the Lodestar through the drones and descend toward the familiar street. Preserve Viera as home.",
+    "authority": "proposed",
+    "source": "docs/story/SPACE_DRAGON_FRONT_TO_BACK.md"
+  },
+  {
+    "id": "E2-M3",
+    "stage": "Earth · secret act",
+    "name": "The same day",
+    "lab": "Mission rehearsal · changed street",
+    "check": "Compare the familiar dusk with the changed street, free a neighbor and revisit. Verify the rescued state persists without a fixed elapsed-year requirement.",
+    "authority": "proposed",
+    "source": "docs/story/SPACE_DRAGON_FRONT_TO_BACK.md"
+  },
+  {
+    "id": "E2-M4",
+    "stage": "Earth · secret act",
+    "name": "The neighbor’s garden",
+    "lab": "Mission rehearsal · garden reprise",
+    "check": "Approach the garden again and verify the built robots now help. Use the Hush’s rest to reach home safely.",
+    "authority": "proposed",
+    "source": "docs/story/SPACE_DRAGON_FRONT_TO_BACK.md"
+  },
+  {
+    "id": "E2-M5",
+    "stage": "Earth · secret act",
+    "name": "Let time pass",
+    "lab": "Mission rehearsal · living room",
+    "check": "Wait at the choice without a timer. Release the hold, replay only earned keepsakes and verify the path to both endings without personal likeness assets.",
+    "authority": "mixed",
+    "source": "docs/story/SPACE_DRAGON_FRONT_TO_BACK.md"
+  },
+  {
+    "id": "END-A",
+    "stage": "Earth · secret act",
+    "name": "Let Them Grow",
+    "lab": "Campaign Harness · ending replay",
+    "check": "Choose the grown ending and return to Viera. Reload and check the archive retains the result and the other ending can still be reached.",
+    "authority": "proposed",
+    "source": "docs/story/SPACE_DRAGON_FRONT_TO_BACK.md"
+  },
+  {
+    "id": "END-B",
+    "stage": "Earth · secret act",
+    "name": "The Long Way",
+    "lab": "Campaign Harness · ending replay",
+    "check": "Choose the restored childhood and check that time moves. Replay both paths and verify neither ending overwrites the other.",
+    "authority": "proposed",
+    "source": "docs/story/SPACE_DRAGON_FRONT_TO_BACK.md"
+  },
+  {
+    "id": "LAB-CORE",
+    "stage": "Practice",
+    "name": "Campaign Harness",
+    "lab": "Campaign Harness",
+    "check": "Seed a mission, change days, interrupt the save and replay a reward. Ensure the last valid save loads and the reward exists once.",
+    "authority": "proposed",
+    "source": "docs/plans/STORY_TO_BUILD_HANDOFF.md"
+  },
+  {
+    "id": "LAB-FRONT",
+    "stage": "Practice",
+    "name": "Continue and practice",
+    "lab": "Campaign Harness · front door",
+    "check": "Start from the title, select a mission and quit mid-objective. Continue at the correct point and leave practice with story rewards unchanged.",
+    "authority": "proposed",
+    "source": "docs/plans/STORY_TO_BUILD_HANDOFF.md"
+  },
+  {
+    "id": "LAB-PARTY",
+    "stage": "Practice",
+    "name": "Party limits",
+    "lab": "Campaign Harness · roster",
+    "check": "Test a leader with one sidekick and an optional support member. A fourth member must stay outside the active party and only one character receives direct control.",
+    "authority": "mixed",
+    "source": "docs/story/CAMPAIGN_STRUCTURE.md"
+  },
+  {
+    "id": "LAB-RECALL",
+    "stage": "Practice",
+    "name": "Campaign memory",
+    "lab": "Campaign Harness · saved facts",
+    "check": "Load an older save and compare synthetic histories. Ensure help never becomes an Offer, keepsake dates persist and clock rollback cannot duplicate a reward.",
+    "authority": "proposed",
+    "source": "docs/plans/astra/5-story-memory.md"
+  },
+  {
+    "id": "LAB-DOJO-1",
+    "stage": "Practice",
+    "name": "Move Theater",
+    "lab": "Dad’s Dojo",
+    "check": "After separate approval, replay each move at normal and slow speed. Check the planted foot, contact pose and return to ready.",
+    "authority": "proposed",
+    "source": "docs/plans/DADS_DOJO_BRIEF.md"
+  },
+  {
+    "id": "LAB-DOJO-2",
+    "stage": "Practice",
+    "name": "Sparring Ring",
+    "lab": "Dad’s Dojo",
+    "check": "Replay a scripted feint and defense twice. Compare window timing and confirm only the gold shell receives contact.",
+    "authority": "proposed",
+    "source": "docs/plans/DADS_DOJO_BRIEF.md"
+  },
+  {
+    "id": "LAB-DOJO-3",
+    "stage": "Practice",
+    "name": "Standoff Line",
+    "lab": "Dad’s Dojo",
+    "check": "Hold through a feint, release on the real attack and compare with early release. Only the correct timing should add to the chain.",
+    "authority": "proposed",
+    "source": "docs/plans/DADS_DOJO_BRIEF.md"
+  },
+  {
+    "id": "LAB-DOJO-4",
+    "stage": "Practice",
+    "name": "Hallway Advance",
+    "lab": "Dad’s Dojo",
+    "check": "Advance through six turrets and return a deflection. Review the shot path, walking pace and target power-down.",
+    "authority": "proposed",
+    "source": "docs/plans/DADS_DOJO_BRIEF.md"
+  },
+  {
+    "id": "LAB-DOJO-5",
+    "stage": "Practice",
+    "name": "Gauntlet",
+    "lab": "Dad’s Dojo",
+    "check": "Alternate Push, Pull and a planted Grip in a mixed encounter. Check that an interrupted chain always returns control.",
+    "authority": "proposed",
+    "source": "docs/plans/DADS_DOJO_BRIEF.md"
+  },
+  {
+    "id": "LAB-VAULT",
+    "stage": "Practice",
+    "name": "The vault",
+    "lab": "Luke’s Arena",
+    "check": "After the play gate, enter through the vent. Compare visible and shielded approaches to a vision cone and recover after detection.",
+    "authority": "proposed",
+    "source": "docs/plans/STORY_TO_BUILD_HANDOFF.md"
+  },
+  {
+    "id": "LAB-SHIELD",
+    "stage": "Practice",
+    "name": "Shield and bubble",
+    "lab": "Family Training Grounds · Maria’s range",
+    "check": "Shield a moving partner, carry a passenger in the bubble and release one held dummy with the wand. Verify the second stays held.",
+    "authority": "proposed",
+    "source": "docs/plans/STORY_TO_BUILD_HANDOFF.md"
+  },
+  {
+    "id": "LAB-GOO",
+    "stage": "Practice",
+    "name": "Goo and Unplug",
+    "lab": "Family Training Grounds · Luna’s sandbox",
+    "check": "Compare slippery and sticky stripes on the same prop. Splat a built robot, unplug and reconnect it with no rescue credit.",
+    "authority": "proposed",
+    "source": "docs/plans/STORY_TO_BUILD_HANDOFF.md"
+  },
+  {
+    "id": "LAB-VISOR",
+    "stage": "Practice",
+    "name": "Scan, Ask and Rebuild",
+    "lab": "Family Training Grounds · Lyla’s lookout",
+    "check": "Compare a built robot with a bound one. Check the sleeper is visible only in gold and a replay ghost guides a single rebuild.",
+    "authority": "proposed",
+    "source": "docs/plans/STORY_TO_BUILD_HANDOFF.md"
+  },
+  {
+    "id": "LAB-TWINS",
+    "stage": "Practice",
+    "name": "Twin link",
+    "lab": "Family Training Grounds · separated gates",
+    "check": "Separate the twins, share sight, swap within the area and slip a hold. Check swapping cannot bypass an area boundary.",
+    "authority": "proposed",
+    "source": "docs/plans/STORY_TO_BUILD_HANDOFF.md"
+  },
+  {
+    "id": "LAB-FLIGHT",
+    "stage": "Practice",
+    "name": "Suit flight and holds",
+    "lab": "Family Training Grounds · flight course",
+    "check": "Try all five flight styles on the same route. Trigger sidekick help and free a held partner by touch. Keep launches out of Earth missions.",
+    "authority": "proposed",
+    "source": "docs/plans/STORY_TO_BUILD_HANDOFF.md"
+  },
+  {
+    "id": "LAB-LEARNING",
+    "stage": "Practice",
+    "name": "Learning Stop Bench",
+    "lab": "Learning Stop Bench",
+    "check": "Try each letter and number stop independently and with hints. Both paths should progress once and only unaided solutions may count toward mastery.",
+    "authority": "proposed",
+    "source": "docs/plans/STORY_TO_BUILD_HANDOFF.md"
+  },
+  {
+    "id": "LAB-DRAGON",
+    "stage": "Practice",
+    "name": "Assembly and wake",
+    "lab": "Dragon Hangar · LaunchLab",
+    "check": "Install each piece twice. Check a single new note and light change, then wake the dragon and fly the school rings.",
+    "authority": "proposed",
+    "source": "docs/plans/STORY_TO_BUILD_HANDOFF.md"
+  },
+  {
+    "id": "LAB-PLATES",
+    "stage": "Practice",
+    "name": "Plate transition",
+    "lab": "Dragon Hangar · LaunchLab",
+    "check": "Sweep the armor slider both ways under matched views. Check rig, pivots and propulsion stay aligned at the endpoints and halfway.",
+    "authority": "open",
+    "source": "docs/plans/STORY_TO_BUILD_HANDOFF.md"
+  },
+  {
+    "id": "LAB-SONAR",
+    "stage": "Practice",
+    "name": "Feeding and roar",
+    "lab": "Dragon Hangar · LaunchLab",
+    "check": "Feed one treat and test roar against a hidden obstacle. Check one inventory change and an echo that reveals its direction.",
+    "authority": "proposed",
+    "source": "docs/plans/STORY_TO_BUILD_HANDOFF.md"
+  },
+  {
+    "id": "LAB-GOLD-1",
+    "stage": "Practice",
+    "name": "Tidy-bot",
+    "lab": "Gold Arena",
+    "check": "Do the tidying by hand and verify a canal otter emerges. Reload and confirm the same rescue cannot be counted twice.",
+    "authority": "proposed",
+    "source": "docs/plans/STORY_TO_BUILD_HANDOFF.md"
+  },
+  {
+    "id": "LAB-GOLD-2",
+    "stage": "Practice",
+    "name": "Scales",
+    "lab": "Gold Arena",
+    "check": "Escape the hold, tip both pans and verify the sorting crab leaves the shell unharmed.",
+    "authority": "proposed",
+    "source": "docs/plans/STORY_TO_BUILD_HANDOFF.md"
+  },
+  {
+    "id": "LAB-GOLD-3",
+    "stage": "Practice",
+    "name": "Prompter",
+    "lab": "Gold Arena",
+    "check": "Ignore the route cue and check that a valid alternate path remains. Inspect the shell after the encounter and verify the release persists.",
+    "authority": "proposed",
+    "source": "docs/plans/STORY_TO_BUILD_HANDOFF.md"
+  },
+  {
+    "id": "LAB-GOLD-4",
+    "stage": "Practice",
+    "name": "Lock-keeper",
+    "lab": "Gold Arena",
+    "check": "Listen for the tick, block the slam and free a held partner. Revisit the gate and check the rescue persists.",
+    "authority": "proposed",
+    "source": "docs/plans/STORY_TO_BUILD_HANDOFF.md"
+  },
+  {
+    "id": "LAB-GOLD-5",
+    "stage": "Practice",
+    "name": "Collector",
+    "lab": "Gold Arena",
+    "check": "Wait for the claw sweep, allow a grab and break the hold. Confirm cargo never disappears while the cart is stopped.",
+    "authority": "proposed",
+    "source": "docs/plans/STORY_TO_BUILD_HANDOFF.md"
+  },
+  {
+    "id": "LAB-GOLD-6",
+    "stage": "Practice",
+    "name": "Stand-in",
+    "lab": "Gold Arena",
+    "check": "Use Ask and compare a stand-in with a long-bound merchant. Check that ending the imitation does not falsely count the merchant as awake.",
+    "authority": "proposed",
+    "source": "docs/plans/STORY_TO_BUILD_HANDOFF.md"
+  },
+  {
+    "id": "LAB-QUIET",
+    "stage": "Practice",
+    "name": "Sound and color",
+    "lab": "Quiet Room",
+    "check": "Compare silence, boost and roar in one area. Watch moths scatter, reload restored color and measure frame time while the effect runs.",
+    "authority": "proposed",
+    "source": "docs/plans/STORY_TO_BUILD_HANDOFF.md"
+  },
+  {
+    "id": "LAB-SONG",
+    "stage": "Practice",
+    "name": "Family chord",
+    "lab": "Quiet Room",
+    "check": "Use button input to play the chord and rest. Check that unhurried input works with the microphone off.",
+    "authority": "proposed",
+    "source": "docs/plans/STORY_TO_BUILD_HANDOFF.md"
+  },
+  {
+    "id": "LAB-GALLEY",
+    "stage": "Practice",
+    "name": "Walk, cook and share",
+    "lab": "The Galley",
+    "check": "Gather without combat, follow a picture recipe and hand off an item from the bag. Reload and verify ingredients and item were each consumed once.",
+    "authority": "proposed",
+    "source": "docs/plans/STORY_TO_BUILD_HANDOFF.md"
+  },
+  {
+    "id": "LAB-REHEARSE",
+    "stage": "Practice",
+    "name": "One complete recovery",
+    "lab": "Mission rehearsal",
+    "check": "Leave home, follow a familiar clue, solve the obstacle, retrieve and install the piece. Revisit and verify one Core word and one keepsake.",
+    "authority": "proposed",
+    "source": "docs/plans/STORY_TO_BUILD_HANDOFF.md"
+  },
+  {
+    "id": "LAB-LADDER",
+    "stage": "Practice",
+    "name": "World progression",
+    "lab": "Campaign Harness · world ladder",
+    "check": "Complete five slots, revisit a changed location and resume the next lane. Verify one stamp, one power change and no extra slot for travel.",
+    "authority": "proposed",
+    "source": "docs/plans/STORY_TO_BUILD_HANDOFF.md"
+  },
+  {
+    "id": "LAB-REPLAY",
+    "stage": "Practice",
+    "name": "Home replay",
+    "lab": "Campaign Harness · archive",
+    "check": "Enter and leave the remembered living room. Confirm the real save is unchanged and the flip-book contains only earned cards.",
+    "authority": "proposed",
+    "source": "docs/plans/STORY_TO_BUILD_HANDOFF.md"
+  },
+  {
+    "id": "LAB-NIGHT",
+    "stage": "Practice",
+    "name": "Night Watch",
+    "lab": "Mission rehearsal · Farport",
+    "check": "Only after its separate play and approval gates, compare walking and running, then check freed visitors join the watch instead of disappearing.",
+    "authority": "proposed",
+    "source": "docs/plans/STORY_AND_LEVEL_TESTS.md"
+  }
+]

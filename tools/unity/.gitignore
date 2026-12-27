@@ -1,0 +1,3 @@
+# Local .NET builds must leave the Unity rehearsal checkout clean.
+bin/
+obj/

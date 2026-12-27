@@ -1,4 +1,5 @@
 import { defineConfig } from 'vite';
+import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { ideaInboxPlugin } from './tools/dev-idea-inbox.ts';
 
@@ -7,7 +8,20 @@ const portSuffix = portArgument >= 0 ? process.argv[portArgument + 1] : undefine
 // Concurrent test servers on different ports each keep their own optimizer cache.
 const cacheSuffix = process.env.SPACE_DRAGON_TESTING === '1' ? (portSuffix && portSuffix !== '5175' ? `test-${portSuffix}` : 'test') : portSuffix ?? 'local';
 
-export default defineConfig({
+// A live dev server can change without restarting. Only stamp a fixed build
+// with a revision, and never expose a local path or branch in the browser.
+function labRevision() {
+  const git = (...args: string[]) => execFileSync('git', args,
+    { cwd: import.meta.dirname, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim();
+  try {
+    const hash = git('rev-parse', '--verify', 'HEAD');
+    return git('status', '--porcelain', '--', 'src', 'public', 'tools', '*.html', 'vite.config.ts', 'package*.json')
+      ? 'Local edits' : hash.slice(0, 8);
+  } catch { return 'Unstamped'; }
+}
+
+export default defineConfig(({ command, isPreview }) => ({
+  define: { __LAB_REVISION__: JSON.stringify(command === 'build' ? labRevision() : isPreview ? 'Preview' : 'Dev') },
   base: '/space-dragon/',
   // Independent dev/test ports must not invalidate one another's optimized shaders.
   cacheDir: `node_modules/.vite-${cacheSuffix}`,
@@ -34,9 +48,10 @@ export default defineConfig({
       input: {
         home: fileURLToPath(new URL('./index.html', import.meta.url)),
         drive: fileURLToPath(new URL('./drive/index.html', import.meta.url)),
+        relay: fileURLToPath(new URL('./relay/index.html', import.meta.url)),
         arena: fileURLToPath(new URL('./arena/index.html', import.meta.url)),
         dogfight: fileURLToPath(new URL('./dogfight/index.html', import.meta.url)),
       },
     },
   },
-});
+}));

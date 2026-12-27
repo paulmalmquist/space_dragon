@@ -5,6 +5,7 @@ import type { InstancedMesh } from '@babylonjs/core/Meshes/instancedMesh';
 import type { TransformNode } from '@babylonjs/core/Meshes/transformNode';
 import { PBRMaterial } from '@babylonjs/core/Materials/PBR/pbrMaterial';
 import type { Scene } from '@babylonjs/core/scene';
+import { plantTiers } from './drive-performance.ts';
 import type { ShadowGenerator } from '@babylonjs/core/Lights/Shadows/shadowGenerator';
 
 export type DriveVegetationKind = 'palm' | 'canopy' | 'hedge';
@@ -16,8 +17,6 @@ interface VegetationGroup {
 }
 const random = (seed: number) => { const n = Math.sin(seed * 127.1 + 67.3) * 43758.5453; return n - Math.floor(n); };
 const SOURCE_HEIGHT: Record<DriveVegetationKind, number> = { palm: 12, canopy: 3.406606, hedge: 0.856941 };
-const DETAIL_DISTANCE: Record<DriveVegetationKind, number> = { palm: 95, canopy: 72, hedge: 48 };
-const DISTANT_DISTANCE = 170;
 const SHADOW_DISTANCE = 55;
 
 /** Real CC0 textured plant geometry, local delivery, per-instance LOD and bounded nearby shadows. */
@@ -68,7 +67,7 @@ export async function createDriveVegetation(scene: Scene) {
         }
         if (distant) {
           // These separate materials cannot alter the approved near/mid tiers.
-          // At 170m the leaf colour/silhouette matters; tiny normal/specular and
+          // On distant foliage the leaf colour/silhouette matters; tiny normal/specular and
           // translucent detail adds shader work without resolvable surface detail.
           mesh.material.bumpTexture = null; mesh.material.metallicTexture = null;
           mesh.material.ambientTexture = null;
@@ -83,11 +82,11 @@ export async function createDriveVegetation(scene: Scene) {
     const distant = geometry.filter(mesh => mesh.name.includes('.distant.'));
     for (const mesh of near) {
       const low = far.find(candidate => candidate.name === mesh.name.replace('.near.', '.far.'));
-      if (low) mesh.addLODLevel(DETAIL_DISTANCE[kind], low);
+      if (low) mesh.addLODLevel(plantTiers[kind].near, low);
       const lowest = distant.find(candidate => candidate.name === mesh.name.replace('.near.', '.distant.'));
       // Palm fruit is smaller than a pixel here; its deliberately absent distant
       // part gets culled while the shared crown/trunk continue to render.
-      mesh.addLODLevel(DISTANT_DISTANCE, lowest ?? null);
+      mesh.addLODLevel(plantTiers[kind].mid, lowest ?? null);
       mesh.addLODLevel(390, null);
     }
     if (!near.length) throw new Error(`Vegetation asset ${kind} has no near geometry.`);
@@ -182,11 +181,12 @@ export async function createDriveVegetation(scene: Scene) {
       let estimatedMainTriangles = 0; let estimatedShadowTriangles = 0;
       for (const group of groups) {
         const distance = Math.hypot(group.x - viewerPosition.x, group.z - viewerPosition.z);
-        const lod = distance < DETAIL_DISTANCE[group.kind] ? 'near' : distance < DISTANT_DISTANCE ? 'far' : 'distant';
+        const tier = plantTiers[group.kind];
+        const lod = distance < tier.near ? 'near' : distance < tier.mid ? 'far' : 'distant';
         const counts = byKind[group.kind]; counts.plants++;
         if (distance >= 390) counts.beyondCull++;
         else { counts[lod]++; estimatedMainTriangles += sourceCounts[group.kind][lod]; }
-        if (group.casting) { counts.shadowPlants++; estimatedShadowTriangles += sourceCounts[group.kind][lod]; }
+        if (group.casting) { counts.shadowPlants++; estimatedShadowTriangles += sourceCounts[group.kind].far; }
       }
       return { loaded: true, models: kinds.length, sourceTriangles: sourceCounts, byKind,
       estimatedMainTriangles, estimatedShadowTriangles, triangleEstimateScope: 'Loaded plants within distance limits before camera-frustum culling',

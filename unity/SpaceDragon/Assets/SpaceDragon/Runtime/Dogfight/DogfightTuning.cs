@@ -80,6 +80,24 @@ namespace SpaceDragon.Dogfight
         public float HitConfirmSeconds = .12f, HitConfirmKillSeconds = .38f, HitConfirmBlockedSeconds = .22f;
         [Header("HUD clarity — how near the reticle an enemy must be to count as the one aimed at")]
         public float HudAimRadius = 140f;
+        [Header("Smooth motion and sound pass (SD-155) — presentation only, all optional")]
+        public bool EnableSmoothSlowMotion = true, EnableCameraLean = true, EnableRealisticAudio = true;
+        [Tooltip("Boost, cruise and brake shown in the wing engines: ignition, shock rings, heat haze, retro jets and air brakes.")]
+        public bool EnablePropulsionStates = true;
+        [Tooltip("Armor panel seams, plate shading and a few glowing vents on the dragon's body and wings.")]
+        public bool EnableMechaPanels = true;
+        [Tooltip("The dragon's bank eases through a quick steer reversal on a spring instead of snapping its tilt speed.")]
+        public bool EnableSmoothBank = true;
+        [Tooltip("SD-157: recorded slow air, fast air and engine loops crossfaded by speed, and a recorded roll and air-brake rush. Off plays the code-made DogfightSynth layer.")]
+        public bool EnableRecordedFlightSound = true;
+        [Tooltip("The chase camera keeps the same trail on uneven frames, so it doesn't shake when the frame rate wobbles.")]
+        public bool EnableExactCameraFollow = true;
+        [Tooltip("Eases aim zoom in and out while moving back along the sightline to keep Oscar in frame. Reduced motion skips the camera movement.")]
+        public bool EnableSmoothAimZoom = true;
+        [Tooltip("Seconds to ease into and out of the perfect-roll slowdown instead of switching speed in one frame.")]
+        public float PerfectRollEaseInSeconds = .06f, PerfectRollEaseOutSeconds = .16f;
+        [Tooltip("Share of the ship's bank the chase camera follows, and its sway through a roll, in radians per radian.")]
+        public float CameraBankFollow = .3f, CameraRollSway = .2f, CameraLeanResponse = 7f;
 
         /// <summary>Runs once for old serialized assets; subsequent setup preserves owner overrides.</summary>
         public bool EnsureCombatDefaults()

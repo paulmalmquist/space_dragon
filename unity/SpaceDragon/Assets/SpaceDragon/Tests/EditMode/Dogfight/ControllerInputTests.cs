@@ -1,8 +1,10 @@
 using System;
 using NUnit.Framework;
 using UnityEngine;
+#if UNITY_5_3_OR_NEWER
 using UnityEngine.InputSystem;
 using UnityEngine.InputSystem.LowLevel;
+#endif
 
 namespace SpaceDragon.Dogfight.Tests
 {
@@ -64,6 +66,17 @@ namespace SpaceDragon.Dogfight.Tests
             Assert.That(repeated.Fire && repeated.Boost && repeated.Break, Is.True, "Continuous controls stay held; deliberate calls do not repeat.");
         }
 
+        [Test] public void OppositeShouldersDoNotChooseASideOrSpendOnRelease()
+        {
+            var state = Armed(); var sample = Neutral;
+            sample.LeftShoulder = sample.RightShoulder = true;
+            Assert.That(state.Read(sample, .02f, ControllerContext.Flight).RollDirection, Is.Zero);
+            sample.RightShoulder = false;
+            Assert.That(state.Read(sample, .02f, ControllerContext.Flight).RollDirection, Is.Zero);
+            Release(state);
+            Assert.That(state.Read(sample, .02f, ControllerContext.Flight).RollDirection, Is.EqualTo(-1));
+        }
+
         [TestCase(true, -1)] [TestCase(false, 1)]
         public void ShoulderRollsAreFreshPressesAndZoomModifierBanksWithoutRolling(bool left, int roll)
         {
@@ -119,6 +132,32 @@ namespace SpaceDragon.Dogfight.Tests
             Assert.That(repeated.RepairChoice, Is.EqualTo(-1)); Assert.That(repeated.RepairSelector, Is.False);
             sample.Select = false;
             Assert.That(state.Read(sample, .02f, ControllerContext.Flight).Assist, Is.False, "Releasing Share does not reissue a held Up as assistance.");
+        }
+
+        [Test]
+        public void RepairDirectionCannotBecomeThrottleWhenShareIsReleasedFirst()
+        {
+            foreach (int direction in new[] { -1, 1 })
+            {
+                var state = Armed(); var sample = Neutral;
+                sample.Select = true;
+                state.Read(sample, .2f, ControllerContext.Flight);
+                sample.Left = direction < 0; sample.Right = direction > 0;
+                var choice = state.Read(sample, .02f, ControllerContext.Flight);
+                Assert.That(choice.RepairChoice, Is.EqualTo(direction < 0 ? 0 : 2));
+                sample.Select = false;
+                sample.LeftStick = Vector2.up;
+                for (int i = 0; i < 50; i++)
+                {
+                    var held = state.Read(sample, .02f, ControllerContext.Flight, repairing: true);
+                    Assert.That(held.Throttle, Is.Zero);
+                    Assert.That(held.Steer.y, Is.GreaterThan(0));
+                }
+
+                Release(state);
+                var fresh = state.Read(sample, .02f, ControllerContext.Flight, repairing: true);
+                Assert.That(fresh.Throttle, Is.EqualTo(direction));
+            }
         }
 
         [Test]
@@ -259,6 +298,7 @@ namespace SpaceDragon.Dogfight.Tests
             Assert.Throws<ArgumentException>(() => new ControllerInputState(.16f, .2f, -1));
         }
 
+#if UNITY_5_3_OR_NEWER
         [Test]
         public void SyntheticInputSystemGamepadReachesTheReaderWithStandardButtonPositions()
         {
@@ -293,5 +333,6 @@ namespace SpaceDragon.Dogfight.Tests
                 if (previous != null && previous.added) previous.MakeCurrent();
             }
         }
+#endif
     }
 }

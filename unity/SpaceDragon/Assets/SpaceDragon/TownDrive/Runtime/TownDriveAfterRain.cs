@@ -1,0 +1,111 @@
+using System;
+using System.Collections.Generic;
+using UnityEngine;
+using UnityEngine.SceneManagement;
+using Object = UnityEngine.Object;
+
+namespace SpaceDragon.TownDrive.Runtime
+{
+    /// <summary>Shared play-mode paint variants. No writes to scanned surfaces,
+    /// vegetation imports, light probes, shared pipeline assets or road geometry.</summary>
+    internal sealed class TownDriveAfterRain : IDisposable
+    {
+        private readonly Dictionary<Material, Material> paints = new Dictionary<Material, Material>();
+        private readonly List<(Renderer renderer, Material[] original)> bindings = new List<(Renderer, Material[])>();
+        private Material previousSky, cloudCover;
+        private Light key;
+        private Color oldSun, oldFog;
+        public int RoadCount { get; private set; }
+        public int GutterCount { get; private set; }
+        public int LeafCount { get; private set; }
+
+        public void ApplyLighting(Scene scene)
+        {
+            // Preserve the capture's azimuth, cloud detail and reflection source.
+            var sky = RenderSettings.skybox;
+            if (RenderSettings.sun != null && RenderSettings.sun.name == "TownDrive.Daylight.Sun" &&
+                RenderSettings.sun.gameObject.scene == scene && sky != null && sky.HasProperty("_Tint"))
+            {
+                previousSky = sky;
+                cloudCover = new Material(sky) { name = "TownDrive passing clouds" };
+                cloudCover.SetColor("_Tint", new Color(.409f, .457f, .515f, .5f));
+                RenderSettings.skybox = cloudCover;
+                key = RenderSettings.sun;
+                oldSun = key.color;
+                key.color = new Color(1, .94f, .845f);
+                oldFog = RenderSettings.fogColor;
+                RenderSettings.fogColor = new Color(.665f, .727f, .78f);
+            }
+        }
+
+        // Share the signal binding pass, including inactive LODs. One original
+        // slot array per changed renderer lets play mode restore every binding.
+        public void Bind(Renderer renderer, List<Material> slots, bool changed)
+        {
+            for (int i = 0; i < slots.Count; i++)
+            {
+                if (slots[i] == null) continue;
+                var variant = WetFinish(slots[i], renderer);
+                if (variant == null) continue;
+                slots[i] = variant;
+                changed = true;
+            }
+            if (!changed) return;
+            bindings.Add((renderer, renderer.sharedMaterials));
+            renderer.sharedMaterials = slots.ToArray();
+        }
+
+        private Material WetFinish(Material source, Renderer renderer)
+        {
+            // Sidewalks and gutters share a scan. Only the horizontal .018 m
+            // ribbon is drainage. Never recolour steps, building pads or walks.
+            switch (source.name)
+            {
+                case "drive.pbr.concrete.surface-art":
+                    var bounds = renderer.bounds;
+                    if (bounds.extents.y > .0005f || Mathf.Abs(bounds.center.y - .018f) > .0005f) return null;
+                    GutterCount++;
+                    return Variant(source, new Color(.39f, .45f, .5f), .31f);
+                case "drive.pbr.asphalt.surface-art":
+                    RoadCount++;
+                    return Variant(source, new Color(.83f, .867f, .89f), .57f);
+                case "TDv004.Hedge.PhotoLeaves":
+                    LeafCount++;
+                    return Variant(source, new Color(.862f, .954f, .922f), .78f);
+                case "TDv004.Palm.AuthoredLeaf":
+                    LeafCount++;
+                    return Variant(source, new Color(.93f, .98f, .91f), .61f);
+                default: return null;
+            }
+        }
+
+        private Material Variant(Material source, Color tint, float roughness)
+        {
+            if (paints.TryGetValue(source, out var variant)) return variant;
+            variant = new Material(source) { name = source.name + ".after-rain" };
+            // Modulate the scanned maps. Keep leaf alpha, UVs, normal maps,
+            // masking, double-sidedness and the source instancing settings.
+            if (source.HasProperty("baseColorFactor"))
+                variant.SetColor("baseColorFactor", source.GetColor("baseColorFactor") * tint);
+            if (source.HasProperty("roughnessFactor")) variant.SetFloat("roughnessFactor", roughness);
+            paints.Add(source, variant);
+            return variant;
+        }
+
+        public void Dispose()
+        {
+            foreach (var item in bindings)
+                if (item.renderer != null) item.renderer.sharedMaterials = item.original;
+            bindings.Clear();
+            foreach (var variant in paints.Values) Object.Destroy(variant);
+            paints.Clear();
+            if (key != null) key.color = oldSun;
+            if (cloudCover != null && RenderSettings.skybox == cloudCover)
+            {
+                RenderSettings.skybox = previousSky;
+                RenderSettings.fogColor = oldFog;
+            }
+            if (cloudCover != null) Object.Destroy(cloudCover);
+        }
+    }
+}

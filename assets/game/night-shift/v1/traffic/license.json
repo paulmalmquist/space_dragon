@@ -1,0 +1,44 @@
+{
+  "slot": "traffic.suv",
+  "version": 1,
+  "route": "build",
+  "costUSD": 0,
+  "author": "Space Dragon project, Codex procedural source",
+  "license": "Original project work for Space Dragon. No third-party model.",
+  "source": {
+    "path": "assets/source/night-shift/v1/traffic.py",
+    "sha256": "05dd6714f0e652411dedec83410eefb319b5acbb1d8ee0d0881926c7ebe71050"
+  },
+  "reference": "src/game/drive/traffic-visuals.ts / traffic SUV",
+  "materials": [],
+  "conversion": "Static glTF 2.0, right-handed Y up, meters, centered at floor. Three independent levels.",
+  "briefHash": "e7c8ef014015a4447abda775aeaea3de1eb235e38de5a626716b43abadad273c",
+  "files": {
+    "lod0.bin": "3b726087fa5e320b9bd8eed1bb65d38c0ed1b379f37d613550da963be09125b7",
+    "lod0.gltf": "14472c3de8d2377628bd9f20cbc59df573a54875204ab4e4e71403f90bd84fb6",
+    "lod1.bin": "98c7531d624af17ac074c5bf6868113d63a9f49e2d3792f1fb296e04d3374a8a",
+    "lod1.gltf": "a07b187bd41420094bdaca902c2af6e9cc46b1ec97288af7e60a1d2c1259dabb",
+    "lod2.bin": "6491596512351e83b56d2d659492782a998b93411792a5846e8822c74a52108f",
+    "lod2.gltf": "30ac13f7741c2d95a6cf08dd29adbd49ef6df461d1dd310837ddf248059edce7"
+  },
+  "levels": [
+    {
+      "triangles": 9888,
+      "textures": {},
+      "shells": 155,
+      "geometryBytes": 277512
+    },
+    {
+      "triangles": 5132,
+      "textures": {},
+      "shells": 155,
+      "geometryBytes": 160516
+    },
+    {
+      "triangles": 2928,
+      "textures": {},
+      "shells": 155,
+      "geometryBytes": 108652
+    }
+  ]
+}

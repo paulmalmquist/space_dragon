@@ -1,5 +1,7 @@
 # Architecture contract
 
+**[SD-110 · December 18, 2026](../decisions/2026-12-18-unity-authority.md).** Unity and C# are the source of truth. Use the [Town Drive journey](../reports/2026-12-18-unity-journey.md) as the implementation example. Browser behavior below is historical comparison material.
+
 **Forward production direction — SD-072:** use Unity/C# in the existing `unity/SpaceDragon` project, coordinated with its active writer. [Decision](../decisions/2026-10-31-unity-channel-alignment.md); [dragon/Dogfight migration contract](UNITY_DOGFIGHT_HANDOFF.md). The browser runtimes described below are the verified behavior baseline and rollback. Unity presentation/animation must observe independently owned game state; preserve semantic input, idempotent rewards and save boundaries. Unity import, player builds and browser flows require separate evidence; existing npm checks do not verify the Unity player.
 
 **Status:** development constraints plus a local prototype; full game/site architecture remains in development. See [the October 29 decision](../decisions/2026-10-29-local-foundation.md) and [current status](../project/STATUS.md).

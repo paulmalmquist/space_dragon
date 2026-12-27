@@ -1,0 +1,55 @@
+{
+ "note": "The originals the Dogfight flight cues are cut from (SD-157). fetch.py also saves each page, so the license can be read as the site states it.",
+ "sources": [
+  {
+   "id": "wws-draken-passes",
+   "source": "Wikimedia Commons",
+   "page": "https://commons.wikimedia.org/wiki/File:WWS_SaabJ35DDraken8211passingtwotimes.ogg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/5/5c/WWS_SaabJ35DDraken8211passingtwotimes.ogg",
+   "license": "CC BY 4.0",
+   "author": "Work With Sounds  / Torsten Nilsson"
+  },
+  {
+   "id": "wws-draken-start-taxi",
+   "source": "Wikimedia Commons",
+   "page": "https://commons.wikimedia.org/wiki/File:WWS_SaabJ35DDrakenstartengineandtaxiing.ogg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/4/49/WWS_SaabJ35DDrakenstartengineandtaxiing.ogg",
+   "license": "CC BY 4.0",
+   "author": "Work With Sounds  / Torsten Nilsson"
+  },
+  {
+   "id": "oga-strong-wind",
+   "source": "OpenGameArt",
+   "page": "https://opengameart.org/content/strong-wind-blowing",
+   "url": "https://opengameart.org/sites/default/files/strong%20wind%20blowing_0.mp3",
+   "license": "CC BY 4.0",
+   "author": "Flixberry Entertainment",
+   "licenses_offered": [
+    "CC-BY 3.0",
+    "CC-BY 4.0"
+   ]
+  },
+  {
+   "id": "storm-arwen",
+   "source": "OpenGameArt",
+   "page": "https://opengameart.org/content/storm-arwen-2022",
+   "url": "https://opengameart.org/sites/default/files/storm_arwen_2022.flac",
+   "license": "CC BY 4.0",
+   "author": "Tsorthan Grove",
+   "licenses_offered": [
+    "CC0"
+   ]
+  },
+  {
+   "id": "oga-gas-leak",
+   "source": "OpenGameArt",
+   "page": "https://opengameart.org/content/compressed-gas-leak-sfx",
+   "url": "https://opengameart.org/sites/default/files/compressed_gas_leak_0.ogg",
+   "license": "CC0",
+   "author": "0new4y",
+   "licenses_offered": [
+    "CC0"
+   ]
+  }
+ ]
+}

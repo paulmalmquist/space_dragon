@@ -1,0 +1,40 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    Plays chapter one without Unity and watches how the family walks, stands and turns.
+
+      dotnet test tools/unity/walk-meter/WalkMeter.csproj
+
+    Everything under Runtime/Story is the shipping code, compiled as it is, and it reads the
+    shipping people, recordings, places and sounds. Shim/ stands in for the engine: transforms and
+    meshes that behave, and lights, sound and screen text that do nothing. A pass here is not a
+    Unity run, and nothing is drawn.
+  -->
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <LangVersion>9.0</LangVersion>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <IsPackable>false</IsPackable>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <DefineConstants>$(DefineConstants);UNITY_EDITOR;UNITY_STANDALONE_WIN</DefineConstants>
+    <NoWarn>$(NoWarn);CS0649;CS0169;CS0414;CS0660;CS0661</NoWarn>
+    <Story>../../../unity/SpaceDragon/Assets/SpaceDragon/Runtime/Story</Story>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Include="$(Story)/*.cs" Link="Story/%(Filename)%(Extension)" />
+    <Compile Include="../dogfight-statetest/Shim/UnityMathShim.cs" Link="Shim/UnityMathShim.cs" />
+    <Compile Include="../contact-compile/InputShape.cs" Link="Shim/InputShape.cs" />
+    <Compile Include="Shim/*.cs" />
+    <Compile Include="*.cs" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.11.1" />
+    <PackageReference Include="NUnit" Version="3.14.0" />
+    <PackageReference Include="NUnit3TestAdapter" Version="4.6.0" />
+  </ItemGroup>
+
+</Project>

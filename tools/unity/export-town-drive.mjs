@@ -1,3 +1,4 @@
+import { guardTownImport } from './guard-town-import.mjs';
 import { createHash } from 'node:crypto';
 import { readFile, readdir, mkdir, writeFile } from 'node:fs/promises';
 import { resolve, relative, dirname, join } from 'node:path';
@@ -11,6 +12,7 @@ import { execFileSync } from 'node:child_process';
 const args = process.argv.slice(2);
 const option = name => { const i = args.indexOf(name); return i < 0 ? undefined : args[i + 1]; };
 const sourceRoot = resolve(option('--source-root') ?? process.cwd());
+guardTownImport(process.argv.slice(2));
 const outputRoot = resolve(option('--output-root') ?? process.cwd());
 const compareRoot = option('--compare-source-root');
 const referenceFingerprint = 'ebfd1afb10cbe59c88c0bd0143e5e4a77a15dec5d8f09c5628b38041317286da';

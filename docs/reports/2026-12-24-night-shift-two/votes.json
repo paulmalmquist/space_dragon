@@ -1,0 +1,334 @@
+{
+  "model": "claude-opus-5-6",
+  "maker": "space-dragon-builder",
+  "rubric": "Check identity first, then realism, then fit with surroundings. For identity use L, R, both or neither. For realism and fit use L, R or tie. Supply a short visual reason. No preference for position or novelty.",
+  "sessions": [
+    {
+      "session": "wren",
+      "firstOnLeft": {
+        "exam": {
+          "09": "a",
+          "05": "a",
+          "07": "a",
+          "03": "b",
+          "02": "b",
+          "04": "a",
+          "08": "a",
+          "10": "a",
+          "06": "a",
+          "01": "a"
+        },
+        "votes": {
+          "dogfight.fighter": "a",
+          "decoy": "b",
+          "traffic.van": "b",
+          "traffic.sedan": "a"
+        },
+        "again": {
+          "dogfight.fighter": "b",
+          "dogfight.fighter second try": "a"
+        },
+        "again-b": {
+          "traffic.van": "a",
+          "traffic.sedan": "a",
+          "decoy": "a"
+        },
+        "again-c": {
+          "decoy": "a",
+          "traffic.van": "b",
+          "traffic.sedan": "b"
+        }
+      },
+      "exam": {
+        "09": [
+          "tie",
+          "tie"
+        ],
+        "05": [
+          "b",
+          "b"
+        ],
+        "07": [
+          "b",
+          "b"
+        ],
+        "03": [
+          "a",
+          "a"
+        ],
+        "02": [
+          "a",
+          "a"
+        ],
+        "04": [
+          "b",
+          "b"
+        ],
+        "08": [
+          "a",
+          "a"
+        ],
+        "10": [
+          "b",
+          "b"
+        ],
+        "06": [
+          "a",
+          "a"
+        ],
+        "01": [
+          "b",
+          "b"
+        ]
+      },
+      "votes": {
+        "dogfight.fighter": [
+          [
+            "b",
+            "b",
+            "b",
+            "L is a gold mechanical bird with swept feathered wings, a beak, a forked tail and round amber eyes; R is a dark grey blob with paddle fins and one flat amber patch"
+          ],
+          [
+            "b",
+            "b",
+            "b",
+            "R is a gold bird-shaped machine with swept feathered wings, a dark beak, a forked tail and round amber eyes; L is a bulbous dark grey pod with paddle fins and a single amber patch"
+          ]
+        ],
+        "decoy": [
+          [
+            "a",
+            "b",
+            "b",
+            "Only L is a dark red sedan; R is a blue van with roof rails, though its clean window edges, continuous body and well-seated wheels look like a real parked vehicle, while L's lamps, front corners and windscreen stand off its body"
+          ],
+          [
+            "a",
+            "b",
+            "b",
+            "Only R is a dark red sedan; L is a blue van with roof rails, but its rounded one-piece body, neat glass and wheels under the arches look like a real vehicle on the road, while R looks assembled from loose flat panels"
+          ]
+        ],
+        "traffic.van": [
+          [
+            "both",
+            "b",
+            "b",
+            "Both are blue carriers with tall dark windows and roof rails; L has a rounded continuous body, clean glass edges and curved mounted rails, while R is a slab-sided box with a windscreen lifted off the bonnet and wheels poking out"
+          ],
+          [
+            "both",
+            "b",
+            "b",
+            "Both are blue carriers with tall dark windows and roof rails; R has rounded one-piece bodywork, neat glass and wheels under the arches, while L is boxy with a windscreen raised off the bonnet, overhanging block lamps and wheels outside the arches"
+          ]
+        ],
+        "traffic.sedan": [
+          [
+            "both",
+            "b",
+            "b",
+            "Both are dark red sedans with dark glass; L has a curved roof flowing into a boot, slim lamps and well-seated wheels, while R has flat slab lamps, loose front corners and wheels poking out"
+          ],
+          [
+            "both",
+            "b",
+            "b",
+            "Both are dark red sedans with dark glass; R has rounded bodywork, slim lamps and wheels under the arches, while L has sharp flat panels, block lamps overhanging the nose and wheels outside the arches"
+          ]
+        ],
+        "dogfight.fighter second try": [
+          [
+            "both",
+            "b",
+            "b",
+            "Both are the same gold bird apart from the neck; R has a collar of layered, shaded blue-grey feathers, while L has a flat pale jagged band that looks like a torn strip or a gap"
+          ],
+          [
+            "both",
+            "b",
+            "b",
+            "Both show the same gold mechanical bird; L's neck has overlapping blue-grey feathers with visible shading, while R's neck has a flat, pale, ragged strip that looks unfinished"
+          ]
+        ]
+      }
+    },
+    {
+      "session": "martin",
+      "firstOnLeft": {
+        "exam": {
+          "01": "a",
+          "07": "b",
+          "08": "a",
+          "09": "a",
+          "04": "b",
+          "02": "a",
+          "03": "b",
+          "05": "a",
+          "06": "a",
+          "10": "a"
+        },
+        "votes": {
+          "traffic.sedan": "a",
+          "dogfight.fighter": "a",
+          "traffic.van": "a",
+          "decoy": "a"
+        },
+        "again": {
+          "dogfight.fighter second try": "a",
+          "dogfight.fighter": "a"
+        },
+        "again-b": {
+          "traffic.sedan": "b",
+          "traffic.van": "b",
+          "decoy": "b"
+        },
+        "again-c": {
+          "traffic.van": "b",
+          "traffic.sedan": "b",
+          "decoy": "b"
+        }
+      },
+      "exam": {
+        "01": [
+          "b",
+          "b"
+        ],
+        "07": [
+          "b",
+          "b"
+        ],
+        "08": [
+          "a",
+          "a"
+        ],
+        "09": [
+          "tie",
+          "tie"
+        ],
+        "04": [
+          "b",
+          "b"
+        ],
+        "02": [
+          "a",
+          "a"
+        ],
+        "03": [
+          "a",
+          "a"
+        ],
+        "05": [
+          "b",
+          "b"
+        ],
+        "06": [
+          "a",
+          "a"
+        ],
+        "10": [
+          "b",
+          "b"
+        ]
+      },
+      "votes": {
+        "traffic.sedan": [
+          [
+            "both",
+            "b",
+            "b",
+            "Both are dark red four-door cars with dark glass, but L has rounded panels with fine seams, slim lensed lamps and wheels inside their arches, while R has blank lamp slabs, a hanging bumper strip and wheels that stick out."
+          ],
+          [
+            "both",
+            "b",
+            "b",
+            "Both are dark red four-door cars with dark glass, but R has a rounded body with fine door seams, slim lensed lamps and wheels tucked into their arches, while L has blank lamp slabs, a detached bumper strip and wheels that stand out from the body."
+          ]
+        ],
+        "dogfight.fighter": [
+          [
+            "b",
+            "b",
+            "b",
+            "R is a gold bird with swept feathered wings, round amber eyes, a beak and an engine pod, gliding above the planet; L is a smooth grey blob with one pink disc and no bird shape."
+          ],
+          [
+            "b",
+            "b",
+            "b",
+            "L is a gold bird with feathered swept wings, round amber eyes, a dark beak and an engine pod, flying above the planet; R is a smooth grey pod with one pink disc, no gold and no bird shape."
+          ]
+        ],
+        "traffic.van": [
+          [
+            "both",
+            "b",
+            "b",
+            "Both are blue-grey with tall dark windows and roof rails, but L has a smooth closed body, clean window edges, lensed lamps and rails on mounts, while R's cabin sits over a gap above the bonnet and its front corners are loose flat sheets."
+          ],
+          [
+            "both",
+            "b",
+            "b",
+            "Both are blue-grey with tall dark windows and roof rails, but R has a smooth closed body, neat window frames, wipers, lensed lamps and rails on mounts, while L is a flat-sided box with an open gap under its windscreen and loose front corners."
+          ]
+        ],
+        "decoy": [
+          [
+            "a",
+            "b",
+            "b",
+            "Only R is a dark red sedan, though its lamps, bumper and windscreen frame float off the body; L is a blue people carrier with roof rails, so the wrong car, but its closed body and planted tyres look like a real vehicle in the street."
+          ],
+          [
+            "a",
+            "b",
+            "b",
+            "Only L is a dark red sedan, though its lamp slabs and bumper strip hang off flat panels and its windscreen frame hovers over the bonnet; R is a blue people carrier, so the wrong car, but its smooth closed body and planted tyres look like a real vehicle on the street."
+          ]
+        ],
+        "dogfight.fighter second try": [
+          [
+            "both",
+            "b",
+            "b",
+            "Both are nearly the same gold mechanical bird with swept wings and round amber eyes, but L's neck has a flat, ragged white strip that looks like a hole, while R's has overlapping blue-grey feathers that take the scene's light and shade."
+          ],
+          [
+            "both",
+            "b",
+            "b",
+            "Both are gold mechanical birds with swept wings, amber eyes and an engine pod, and the visible difference is the neck: L has a ring of overlapping, shaded blue-grey feathers, while R has a flat, torn-looking white strip that stands out as a flaw against the dark sky."
+          ]
+        ]
+      }
+    }
+  ],
+  "examSource": "48d28dc7ab6ab6afa38deb48ff10ab48d46d73a8d2b7f048f0fb265d6adca33e",
+  "pairs": {
+    "dogfight.fighter": "e66e4d988ec89cf1f0c5ed7fe959794837a7190df9d33fd3a5fc935a7c7206d9",
+    "traffic.sedan": "1fd2f0b6f56363c904f4a4abf8bffbb42a5e68e4f7c5d909730d19a3d4b00d9c",
+    "traffic.van": "d9a99a3bb3b6f22d6604df5270e95aad75c7891ae7ce6beab2b13b26a7abd4c6",
+    "decoy": "89fd5d13e571c9816eeeeec161eada8609033f1171a8fae5d1bfed49426690ac",
+    "dogfight.fighter second try": "c481f217bde1364b9c061eccc82f5e99ce556f3529a39ce36df16fb43e9dddae"
+  },
+  "examImages": {
+    "01": "79906c9289c744cf03247a96ded7713c18908a77f72ed7134c68c046bc414f09",
+    "02": "4cc2f223ec3d49ba58d3bd76eb84f20dee9c9629d56a80a9c7026a5b199d394a",
+    "03": "088cac16cddfd266788447c6f6442016bf6a83e4903a8dc485c5a5b36ff285aa",
+    "04": "5b94fb5a74d5984f80b916b2279b06566260a79fd20c6812e60baedfabc6d4b6",
+    "05": "9c14d2f9e5274b56e9bc85fb9b50d19b8d5dfb17a629225661cc0741a7882733",
+    "06": "0494dc46914f3bc3693aa6e8c2a7a879decec200c94ca92a2ee64791810dfb91",
+    "07": "72c76eb1490069d7092dbd56a4e1422348b733dcbc29f66ddc52dca652cf1b73",
+    "08": "64fb30e36a9b902f84dc698091e8b2ee9fe8d0238c415cf815b184277df30129",
+    "09": "d9400eddc6410606d2343bad4ce8d45987d4e73f827682728e30e2549d51a2a5",
+    "10": "24891f54dc262a73eab8eca2b46bf0554d2a4db09de2d2b680b5281603d5bf7a"
+  },
+  "assets": {
+    "dogfight.fighter": "7d122b53f3cc51ff018b169b17b857a4e158280c25aa5e69118635dfcaca5fc9",
+    "traffic.sedan": "8beb9d89068cc6f7e1964c07d85455a436c81564caf686cafb797d4cce302131",
+    "traffic.van": "9089778728ef42cb3eb827be3ff4c7b54d8789f70262d12a4d5dc247d41006a4"
+  }
+}

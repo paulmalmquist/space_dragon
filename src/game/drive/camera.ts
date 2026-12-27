@@ -1,8 +1,10 @@
+import type { DepartureFrame } from './departure';
 import { FreeCamera } from '@babylonjs/core/Cameras/freeCamera';
 import { ArcRotateCamera } from '@babylonjs/core/Cameras/arcRotateCamera';
 import { Vector3 } from '@babylonjs/core/Maths/math';
 import type { Scene } from '@babylonjs/core/scene';
-import { driveCameraFrame } from './presentation';
+import { driveCameraFrame, driveChaseFrame, updateDriveChase } from './presentation';
+import type { DriveChaseMotion } from './presentation';
 
 export type DriveCameraMode = 'chase' | 'dashboard' | 'orbit';
 export interface DriveCameraPose { x: number; z: number; yaw: number; speed: number }
@@ -22,9 +24,7 @@ export function createDriveCamera(scene: Scene, canvas: HTMLCanvasElement, reduc
   orbit.panningSensibility = 0;
   orbit.inputs.removeByType('ArcRotateCameraKeyboardMoveInput');
   let mode: DriveCameraMode = 'chase';
-  let initialized = false;
-  let framedSpeed = 0;
-  const target = new Vector3();
+  let chase: DriveChaseMotion | undefined;
   let lookInput = 0;
   let lookYaw = 0;
   let lookPitch = 0;
@@ -39,7 +39,7 @@ export function createDriveCamera(scene: Scene, canvas: HTMLCanvasElement, reduc
     dragPointer = null; dragYaw = 0; dragPitch = 0; lookInput = 0;
   };
   const pointerDown = (event: PointerEvent) => {
-    if (mode === 'orbit' || event.button !== 0) return;
+    if (mode === 'orbit' || event.button !== 0 || dragPointer !== null) return;
     dragPointer = event.pointerId; pointerX = event.clientX; pointerY = event.clientY;
     canvas.setPointerCapture(event.pointerId); canvas.focus();
   };
@@ -54,34 +54,39 @@ export function createDriveCamera(scene: Scene, canvas: HTMLCanvasElement, reduc
   canvas.addEventListener('pointermove', pointerMove);
   canvas.addEventListener('pointerup', pointerUp);
   canvas.addEventListener('pointercancel', pointerUp);
+  canvas.addEventListener('lostpointercapture', pointerUp);
   window.addEventListener('blur', stopLooking);
   scene.activeCamera = follow;
   function setMode(next: DriveCameraMode) {
     mode = next;
-    initialized = false;
+    follow.minZ = .08;
+    chase = undefined;
     stopLooking(); lookYaw = 0; lookPitch = 0;
     orbit.detachControl();
     if (mode === 'orbit') { scene.activeCamera = orbit; orbit.attachControl(canvas, true); }
     else scene.activeCamera = follow;
   }
-  function update(pose: DriveCameraPose, dt: number, snap = false) {
+  function update(pose: DriveCameraPose, dt: number, snap = false, paused = false) {
     const elapsed = Number.isFinite(dt) ? clamp(dt, 0, .1) : 0;
-    const speed = Math.min(1, Math.abs(pose.speed) / 25);
     if (mode === 'orbit') { orbit.target.set(pose.x, 0.6, pose.z); return; }
-    const dashboard = mode === 'dashboard';
     const lookWeight = snap ? 1 : 1 - Math.exp(-elapsed * 14);
     lookYaw += (clamp(lookInput * 1.48 + dragYaw, -1.72, 1.72) - lookYaw) * lookWeight;
     lookPitch += (dragPitch - lookPitch) * lookWeight;
-    framedSpeed += (speed - framedSpeed) * (snap || !initialized ? 1 : 1 - Math.exp(-elapsed * 7));
-    const distance = 8.2 + (reducedMotion ? 0 : framedSpeed * 1.4);
-    const frame = driveCameraFrame(pose, dashboard ? 'dashboard' : 'chase', lookYaw, lookPitch, distance);
-    // The same interpolated pose anchors both the car and camera. Damping local
-    // distance/FOV above keeps acceleration gentle without a second position lag.
-    follow.position.set(frame.position.x, frame.position.y, frame.position.z);
-    target.set(frame.target.x, frame.target.y, frame.target.z);
-    follow.fov = dashboard ? 1.12 : 0.88 + (reducedMotion ? 0 : framedSpeed * 0.08);
-    follow.setTarget(target);
-    initialized = true;
+    let frame;
+    if (mode === 'dashboard') {
+      frame = driveCameraFrame(pose, 'dashboard', lookYaw, lookPitch);
+      follow.fov = 1.12;
+    } else {
+      chase = updateDriveChase(chase, pose, elapsed, { snap, paused, reducedMotion });
+      frame = driveChaseFrame(chase, lookYaw, lookPitch, scene.getEngine().getAspectRatio(follow));
+      follow.fov = frame.fov;
+    }
+    const { position, target } = frame;
+    follow.position.set(position.x, position.y, position.z);
+    // Babylon setTarget nudges position.z by 1 mm for an east-west gaze.
+    // Aim directly so crossing a cardinal heading cannot disturb either mount.
+    const dx = target.x - position.x, dz = target.z - position.z;
+    follow.rotation.set(Math.atan2(position.y - target.y, Math.hypot(dx, dz)), Math.atan2(dx, dz), 0);
   }
   return {
     get mode() { return mode; },
@@ -93,10 +98,17 @@ export function createDriveCamera(scene: Scene, canvas: HTMLCanvasElement, reduc
     setMode,
     cycle() { setMode(mode === 'chase' ? 'dashboard' : mode === 'dashboard' ? 'orbit' : 'chase'); return mode; },
     update,
+    onFoot(eye:DepartureFrame) {
+      follow.position.set(eye.x,eye.y,eye.z);
+      follow.rotation.set(eye.pitch-lookPitch,eye.yaw+lookYaw,0);
+      follow.fov=eye.fov;
+      follow.minZ=.04;
+    },
     snap(pose: DriveCameraPose) { update(pose, 0, true); },
     dispose() {
       stopLooking(); canvas.removeEventListener('pointerdown', pointerDown); canvas.removeEventListener('pointermove', pointerMove);
       canvas.removeEventListener('pointerup', pointerUp); canvas.removeEventListener('pointercancel', pointerUp);
+      canvas.removeEventListener('lostpointercapture', pointerUp);
       window.removeEventListener('blur', stopLooking); orbit.detachControl(); orbit.dispose(); follow.dispose();
     },
   };
