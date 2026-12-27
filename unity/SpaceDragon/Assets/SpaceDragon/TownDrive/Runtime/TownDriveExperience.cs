@@ -98,7 +98,7 @@ namespace SpaceDragon.TownDrive.Runtime
         private static readonly string[] BaseColors={"_BaseColor","_Color","baseColorFactor"};
         private static readonly string[] EmissiveColors={"_EmissionColor","emissiveFactor"};
         private bool cabin,ready,confirmFreshStart;
-        private double lookYaw,visualSteer,wheelSpin,framedSpeed;
+        private double lookYaw,visualSteer,visualSteerVelocity,wheelSpin,framedSpeed;
         private float lookInput,lastFrameSeconds;
         private readonly float[] frameSamples=new float[240];
         private int frameSampleCount,frameSampleIndex;
@@ -316,7 +316,7 @@ namespace SpaceDragon.TownDrive.Runtime
             // Teleporting from the pause menu must discard the previous turn.
             // Ordinary focus loss also requests a snap but keeps the same pose.
             chase = default;
-            framedSpeed = visualSteer = 0;
+            framedSpeed = visualSteer = visualSteerVelocity = 0;
             ride.Update(session.State.Pose(), 0, false, true, false);
             Render(0, true);
             RequestSnapshot();
@@ -450,7 +450,7 @@ namespace SpaceDragon.TownDrive.Runtime
             if (!session.Paused) framedSpeed+=(Math.Min(1,Math.Abs(renderedPose.speed)/25)-framedSpeed)*(snap?1:1-Math.Exp(-Math.Min(.1,dt)*7));
             double targetSteer = session.LotDrive ? session.LotSteer : session.Garden != null ? 0 :
                 session.Departure?.WheelTurn ?? session.Guide?.Steering ?? controls.steer;
-            visualSteer=snap?targetSteer:DrivePresentation.SmoothSteering(visualSteer,targetSteer,dt,session.Paused);
+            if(snap){visualSteer=targetSteer;visualSteerVelocity=0;}else visualSteer=DrivePresentation.SmoothSteering(visualSteer,ref visualSteerVelocity,targetSteer,dt,session.Paused);
             if(!session.Paused)wheelSpin=(wheelSpin+displayedSpeed*Math.Min(.1,dt)/.37)%(Math.PI*2);
             PoseVan(position, rotation, dt, snap);
             foreach(var wheel in spinWheels)wheel.localRotation=wheelBases[wheel]*Quaternion.AngleAxis((float)(wheelSpin*Mathf.Rad2Deg),Vector3.right);

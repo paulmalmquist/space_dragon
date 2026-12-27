@@ -45,7 +45,7 @@ namespace SpaceDragon.TownDrive.Runtime
         private void ResetWalkView()
         {
             ReleaseInput();
-            visualSteer=footPan=footPitch=0;
+            visualSteer=visualSteerVelocity=footPan=footPitch=0;
             cabin=false;
             confirmFreshStart=false;
             ApplyCabinVisibility();
