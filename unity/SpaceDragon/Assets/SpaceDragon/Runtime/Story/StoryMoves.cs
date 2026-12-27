@@ -1,0 +1,32 @@
+using System;
+
+namespace SpaceDragon.FirstContact
+{
+    /// <summary>
+    /// How the family moves. Every part can be turned off, to compare it with how it was:
+    /// SpaceDragon.exe -storyOldMotion all, or a list such as -storyOldMotion feet,turns.
+    /// tools/unity/walk-meter watches what each one does.
+    /// </summary>
+    internal static class StoryMoves
+    {
+        /// <summary>A foot that carries weight stays where it was put down. One that can't takes a step.</summary>
+        public static bool HeldFeet = true;
+        /// <summary>People turn toward where they're going, then go. Turns start and end gently.</summary>
+        public static bool EasyTurns = true;
+        /// <summary>One walk runs into another at the same point in the stride, and slow walking takes shorter steps.</summary>
+        public static bool EvenSteps = true;
+        /// <summary>Gestures, hands, nods and crouches ease from one to the next.</summary>
+        public static bool SoftChanges = true;
+        /// <summary>Shoulders stay on the body when the head turns.</summary>
+        public static bool SteadyShoulders = true;
+
+        static StoryMoves() => Old(StoryShots.Argument("-storyOldMotion"));
+
+        /// <summary>Goes back to how it was: "all", or any of feet, turns, steps, changes and shoulders. Nothing turns everything on.</summary>
+        public static void Old(string parts)
+        {
+            bool Now(string part) => parts == null || parts != "all" && Array.IndexOf(parts.Split(','), part) < 0;
+            HeldFeet = Now("feet"); EasyTurns = Now("turns"); EvenSteps = Now("steps"); SoftChanges = Now("changes"); SteadyShoulders = Now("shoulders");
+        }
+    }
+}

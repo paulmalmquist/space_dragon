@@ -34,6 +34,17 @@ async function seedSaves(page: Page, values: Record<string, string>) {
     sessionStorage.setItem('synthetic-save-seeded', 'true');
   }, values);
 }
+/** The first hint comes after 12 idle seconds and saves again, so a slow computer can miss what the save line said before. */
+async function rememberSaveLines(page: Page) {
+  await page.addInitScript(() => {
+    const lines: string[] = (window as unknown as { saveLines: string[] }).saveLines = [];
+    new MutationObserver(() => {
+      const line = document.querySelector('#save-status')?.textContent;
+      if (line && lines[lines.length - 1] !== line) lines.push(line);
+    }).observe(document, { subtree: true, childList: true, characterData: true });
+  });
+}
+const saveLines = (page: Page) => page.evaluate(() => (window as unknown as { saveLines: string[] }).saveLines.join('\n'));
 async function begin(page: Page, sound = false) {
   await page.goto('./');
   await page.locator(sound ? '#begin-sound' : '#begin-quiet').click();
@@ -332,9 +343,10 @@ for (const [step, expected] of [['computer', 'signal'], ['backyard', 'backyard']
   test(`upgrades legacy ${step} progress without inventing new rewards`, async ({ page }) => {
     const raw = JSON.stringify({ version: 1, step });
     await seedSaves(page, { [legacyKey]: raw });
+    await rememberSaveLines(page);
     await begin(page);
     await phase(page, expected);
-    await expect(page.locator('#save-status')).toContainText('upgraded');
+    await expect.poll(() => saveLines(page)).toContain('upgraded');
     expect((await snapshot(page)).state.suits).toEqual([]);
     await page.keyboard.press('Space');
     expect(await page.evaluate(key => localStorage.getItem(key), legacyKey)).toBe(raw);

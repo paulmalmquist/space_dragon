@@ -76,6 +76,8 @@ jobs:
         run: dotnet build tools/unity/contact-compile/ContactCompile.csproj --nologo --no-restore --no-incremental -p:DefineConstants=UNITY_WEBGL
       - name: Compile chapter one against reference assemblies
         run: dotnet build tools/unity/story-compile/StoryCompile.csproj --nologo
+      - name: Watch the family walk, turn and gesture through chapter one outside Unity
+        run: tools/unity/walk-meter/run.sh
       - name: Compile Town Drive and the launch against reference assemblies
         run: dotnet build tools/unity/journey-compile/JourneyCompile.csproj --nologo
       - name: Check the build stamp's code word and What's new list outside Unity

@@ -10,7 +10,7 @@ namespace SpaceDragon.FirstContact
     /// recordings can't know, such as where to look, whose hand to hold and what
     /// the mouth is saying.
     /// </summary>
-    internal sealed class StoryRig
+    internal sealed partial class StoryRig
     {
         public sealed class Reach
         {
@@ -18,6 +18,10 @@ namespace SpaceDragon.FirstContact
             public Quaternion? hand;
             public float goal, weight, speed = 5;
             public float grip, gripGoal;
+            // Seen from the shoulder: the last place asked for, where the hand was before that and how much of the way is left, the elbow, and the wrist.
+            internal bool begun; internal Vector3 last, lastSpeed, shown, was, bend; internal float left, leftSpeed;
+            internal Quaternion wrist = Quaternion.identity, wristLast = Quaternion.identity, wristWas = Quaternion.identity; internal float turned, wristLeft, wristSpeed;
+            internal Quaternion hold = Quaternion.identity, after = Quaternion.identity; internal float eased, easedSpeed, gone, goneSpeed, swing, takes; internal Vector3 twirl;
             public void To(Vector3 place, float amount = 1) { target = place; goal = amount; }
             public void Rest() { goal = 0; hand = null; }
         }
@@ -25,8 +29,9 @@ namespace SpaceDragon.FirstContact
         private sealed class Track
         {
             public StoryMotion.Clip clip;
-            public float time, speed = 1, weight, fade;
+            public float time, speed = 1, weight, fade, share;
             public bool loop;
+            public Steps steps;                                // only while the feet carry the body somewhere
         }
 
         public readonly string name;
@@ -46,8 +51,8 @@ namespace SpaceDragon.FirstContact
         private readonly float[] upper;
         private readonly Quaternion[] pose, mix, over;
         private readonly List<Track> stack = new List<Track>();
-        private Track gesture;
-        private float gestureWeight, gestureGoal;
+        private Track gesture, lastGesture;
+        private float gestureWeight, gestureGoal, lastGestureWeight;
         private readonly Dictionary<string, int> shape = new Dictionary<string, int>();
         private readonly Dictionary<string, float> face = new Dictionary<string, float>(), feeling = new Dictionary<string, float>();
         private readonly System.Random dice;
@@ -56,6 +61,7 @@ namespace SpaceDragon.FirstContact
         public Vector3 hipOffset;
         public Quaternion hipTilt = Quaternion.identity;
         public Vector3 lean;                      // degrees through the back: nod, twist, tip
+        private Vector3 seatNow, seatSpeed, leanNow, leanSpeed;
         public Vector3? gaze;
         public float gazeWeight = 1;
         public float headFollow = 1;
@@ -85,7 +91,7 @@ namespace SpaceDragon.FirstContact
             var file = new StoryFiles.Reader(StoryFiles.Bytes(body), "SDM3");
             int count = file.One<int>();
             names = new string[count]; bone = new Transform[count]; rest = new Quaternion[count];
-            stand = new Quaternion[count]; place = new Vector3[count];
+            stand = new Quaternion[count]; place = new Vector3[count]; home = new Vector3[count];
             var bind = new Matrix4x4[count];
             for (int i = 0; i < count; i++)
             {
@@ -96,7 +102,7 @@ namespace SpaceDragon.FirstContact
                 bone[i] = new GameObject(names[i]).transform;
                 bone[i].SetParent(above < 0 ? root : bone[above], false);
                 bone[i].localPosition = at; bone[i].localRotation = turn;
-                rest[i] = turn;
+                rest[i] = turn; home[i] = at;
                 stand[i] = above < 0 ? turn : stand[above] * turn;
                 place[i] = above < 0 ? at : place[above] + stand[above] * at;
                 bind[i] = Matrix4x4.TRS(place[i], stand[i], Vector3.one).inverse;
@@ -131,6 +137,7 @@ namespace SpaceDragon.FirstContact
                 upper[i] = n.Contains("Thigh") || n.Contains("Calf") || n.Contains("Foot") || n.Contains("Toe") || i == hips ? 0
                     : i == spine ? .2f : i == spine1 ? .5f : i == spine2 ? .85f : 1;
             }
+            FindFeet();
             pose = new Quaternion[motion.bones.Length]; mix = new Quaternion[motion.bones.Length]; over = new Quaternion[motion.bones.Length];
             blinkIn = 1 + 3 * (float)dice.NextDouble();
         }
@@ -239,28 +246,35 @@ namespace SpaceDragon.FirstContact
         /// <summary>Arms, back and head follow another recording while the legs keep going.</summary>
         public void Gesture(string clip, float amount = 1, float from = 0, float rate = 1, bool loop = true)
         {
+            if (StoryMoves.SoftChanges && gestureWeight > .001f) { lastGesture = gesture; lastGestureWeight = gestureWeight; gestureWeight = 0; }
             gesture = new Track { clip = motion[clip], loop = loop, time = from, speed = rate };
             gestureGoal = amount;
         }
         public void EndGesture() => gestureGoal = 0;
 
-        public void Gaits(string idle, string slow, string walk, string run) { gaitIdle = idle; gaitSlow = slow; gaitWalk = walk; gaitRun = run; }
+        public void Gaits(string idle, string slow, string walk, string run) 
+        {
+            gaitIdle = idle; gaitSlow = slow; gaitWalk = walk; gaitRun = run;
+            foreach (string clip in new[] { slow, walk, run }) StrideOf(clip);
+        }
 
         /// <summary>Carries the actor across the ground with feet that match the speed.</summary>
         public void Move(Vector3 wanted, float seconds, bool face = true)
         {
             wanted.y = 0;
             float goal = wanted.magnitude;
+            if (StoryMoves.EasyTurns) { Head(wanted, seconds, face); return; }
             speed = Mathf.MoveTowards(speed, goal, seconds * (goal > speed ? 4.5f : 7f));
-            if (goal > .01f && face)
-                root.rotation = Quaternion.RotateTowards(root.rotation, Quaternion.LookRotation(wanted), turnSpeed * seconds);
+            if (goal > .01f && face) Face(wanted, seconds, turnSpeed);
             var way = goal > .01f ? wanted / goal : root.forward;
-            root.position += way * (speed * seconds);
+            drive = way * speed;
+            root.position += way * (speed * seconds); walked += way * (speed * seconds);
             Step();
         }
 
         private void Step()
         {
+            if (StoryMoves.EvenSteps) { StepEvenly(); return; }
             float scale = leg / motion[gaitWalk].leg;
             string next = speed < .06f ? gaitIdle : speed < 1.02f * scale ? gaitSlow : speed < 2.1f * scale ? gaitWalk : gaitRun;
             if (next != gait)
@@ -269,13 +283,14 @@ namespace SpaceDragon.FirstContact
                 bool stepping = gait != null && gait != gaitIdle && stack.Count > 0;
                 if (stepping) { var old = stack[stack.Count - 1]; phase = Mathf.Repeat(old.time, old.clip.Seconds) / old.clip.Seconds; }
                 var clip = motion[next];
-                Blend(next, next == gaitIdle ? .28f : .22f, 1, true, stepping && next != gaitIdle ? phase * clip.Seconds : next == gaitIdle ? (float)dice.NextDouble() * clip.Seconds : 0);
+                var track = Blend(next, next == gaitIdle ? .28f : .22f, 1, true, stepping && next != gaitIdle ? phase * clip.Seconds : next == gaitIdle ? (float)dice.NextDouble() * clip.Seconds : 0);
+                if (next != gaitIdle) track.steps = StrideOf(next);
                 gait = next;
             }
             if (next != gaitIdle) stack[stack.Count - 1].speed = Mathf.Clamp(speed / Mathf.Max(.2f, motion[next].drift.magnitude * scale), .35f, 2.2f);
         }
 
-        public void Stand(float fade = .3f) { speed = 0; gait = gaitIdle; Blend(gaitIdle, fade, 1, true, (float)dice.NextDouble() * motion[gaitIdle].Seconds); }
+        public void Stand(float fade = .3f) { speed = 0; drive = Vector3.zero; gait = gaitIdle; Blend(gaitIdle, fade, 1, true, (float)dice.NextDouble() * motion[gaitIdle].Seconds); }
 
         // ---- feelings --------------------------------------------------------
 
@@ -287,11 +302,13 @@ namespace SpaceDragon.FirstContact
 
         public void Tick(float seconds)
         {
-            Vector3 seat = Vector3.zero;
+            Vector3 seat = Vector3.zero, top = Vector3.zero;
+            if (StoryMoves.EasyTurns) Coast(seconds);
+            if (StoryMoves.EvenSteps) Stride(seconds);
             for (int k = 0; k < stack.Count; k++)
             {
                 var track = stack[k];
-                track.time += seconds * track.speed;
+                if (track.steps == null || !StoryMoves.EvenSteps) track.time += seconds * track.speed;
                 if (track.weight < 1) track.weight = Mathf.Min(1, track.weight + seconds / Mathf.Max(track.fade, .001f));
             }
             // A finished fade hides everything under it.
@@ -300,11 +317,22 @@ namespace SpaceDragon.FirstContact
             {
                 var track = stack[k];
                 motion.Sample(track.clip, track.time, track.loop, k == 0 ? pose : mix, out var at);
-                at *= leg / track.clip.leg;
-                if (k == 0) { seat = at; continue; }
+                at *= leg / track.clip.leg; top = at;
+                if (k == 0) { seat = at; track.share = 1; continue; }
                 float w = Mathf.SmoothStep(0, 1, track.weight);
+                for (int under = 0; under < k; under++) stack[under].share *= 1 - w;
+                track.share = w;
                 seat = Vector3.Lerp(seat, at, w);
                 for (int i = 0; i < pose.Length; i++) pose[i] = Quaternion.Slerp(pose[i], mix[i], w);
+            }
+            if (StoryMoves.HeldFeet && stack.Count > 0) Plan(seat, top, stack.Count > 1 ? mix : pose, seconds);
+            if (lastGestureWeight > 0)
+            {
+                // The gesture before this one gives way as the new one comes in.
+                lastGestureWeight = Mathf.MoveTowards(lastGestureWeight, 0, seconds * 3.2f); lastGesture.time += seconds * lastGesture.speed;
+                motion.Sample(lastGesture.clip, lastGesture.time, lastGesture.loop, over, out _);
+                float gone = Mathf.SmoothStep(0, 1, lastGestureWeight);
+                for (int i = 0; i < bone.Length; i++) if (fromClip[i] >= 0 && upper[i] > 0) pose[fromClip[i]] = Quaternion.Slerp(pose[fromClip[i]], over[fromClip[i]], gone * upper[i]);
             }
             gestureWeight = Mathf.MoveTowards(gestureWeight, gesture == null ? 0 : gestureGoal, seconds * 3.2f);
             bool extra = gesture != null && gestureWeight > .001f;
@@ -322,14 +350,23 @@ namespace SpaceDragon.FirstContact
                 if (extra && upper[i] > 0) turn = Quaternion.Slerp(turn, over[c], g * upper[i]);
                 bone[i].localRotation = turn;
             }
-            if (stack.Count > 0) bone[hips].localPosition = seat + hipOffset;
-            if (hipTilt != Quaternion.identity) bone[hips].localRotation = hipTilt * bone[hips].localRotation;
-            if (lean != Vector3.zero)
+            if (StoryMoves.SteadyShoulders) { bone[armL[3]].localPosition = home[armL[3]]; bone[armR[3]].localPosition = home[armR[3]]; }
+            if (StoryMoves.SoftChanges && !cut)
             {
-                var part = Quaternion.Euler(lean / 3f);
+                seatNow = Vector3.SmoothDamp(seatNow, hipOffset, ref seatSpeed, .07f, 99, seconds);
+                leanNow = Vector3.SmoothDamp(leanNow, lean, ref leanSpeed, .07f, 9999, seconds);
+            }
+            else { seatNow = hipOffset; leanNow = lean; seatSpeed = leanSpeed = Vector3.zero; }
+            if (stack.Count > 0) bone[hips].localPosition = seat + seatNow;
+            if (hipTilt != Quaternion.identity) bone[hips].localRotation = hipTilt * bone[hips].localRotation;
+            if (leanNow != Vector3.zero)
+            {
+                var part = Quaternion.Euler(leanNow / 3f);
                 foreach (int i in new[] { spine, spine1, spine2 })
                     bone[i].rotation = root.rotation * part * Quaternion.Inverse(root.rotation) * bone[i].rotation;
             }
+            if (StoryMoves.HeldFeet && stack.Count > 0) Legs(seconds);
+            cutNow = cut; cut = false;
             Look(seconds);
             Limb(armL, left, seconds, true, -1);
             Limb(armR, right, seconds, true, 1);
@@ -348,6 +385,7 @@ namespace SpaceDragon.FirstContact
 
         // Where the head and eyes are pointed now, in degrees from straight ahead.
         private Vector2 headTurn, headSpeed, eyeTurn, eyeSpeed;
+        private readonly Quaternion[] nod = new Quaternion[2]; private bool nodding;      // neck and head as they were a moment ago
 
         /// <summary>The nearest a neck can get to looking that way. Something behind stays on the side it was on.</summary>
         private static Vector2 Limit(Vector3 aim, Quaternion frame, float side, float up, float down, float now)
@@ -386,9 +424,17 @@ namespace SpaceDragon.FirstContact
                     var by = Quaternion.Slerp(Quaternion.identity, want * Quaternion.Inverse(now), amount * (part == 0 ? .42f : .9f));
                     var joint = bone[part == 0 ? neck : head];
                     joint.rotation = by * joint.rotation;
+                    if (StoryMoves.SoftChanges)
+                    {
+                        // There are two ways round to look straight behind. A neck changes over in its own time.
+                        if (!cutNow && nodding) joint.localRotation = Quaternion.RotateTowards(nod[part], joint.localRotation, 480 * seconds);
+                        nod[part] = joint.localRotation;
+                    }
                     if (part == 0) { bone[armL[3]].SetPositionAndRotation(pl, ql); bone[armR[3]].SetPositionAndRotation(pr, qr); }
                 }
+                nodding = true;
             }
+            else nodding = false;
             // Eyes arrive first. The head follows.
             var frame = Quaternion.LookRotation(HeadForward, HeadUp);
             var seen = gaze.HasValue ? Limit(wish, frame, 27, 17, 20, eyeTurn.x) * gazeNow : Vector2.zero;
@@ -405,27 +451,122 @@ namespace SpaceDragon.FirstContact
         {
             reach.weight = Mathf.MoveTowards(reach.weight, reach.goal, seconds * reach.speed);
             reach.grip = Mathf.MoveTowards(reach.grip, reach.gripGoal, seconds * 5);
-            if (reach.weight <= .0001f) return;
+            bool soft = StoryMoves.SoftChanges;
             float w = Mathf.SmoothStep(0, 1, reach.weight);
+            if (soft)
+            {
+                // An arm that changes its mind half way slows down before it turns back. A long way takes longer.
+                float way = Mathf.InverseLerp(.10f, .60f, (reach.target - bone[chain[2]].position).magnitude);
+                reach.eased = cutNow ? w : Mathf.SmoothDamp(reach.eased, w, ref reach.easedSpeed, Mathf.Lerp(.035f, .085f, way), 99, seconds);
+                if (cutNow) { reach.easedSpeed = 0; reach.gone = 0; }
+                w = Mathf.Clamp01(reach.eased);
+            }
+            if (soft ? reach.weight <= .0001f && w < .001f : reach.weight <= .0001f)
+            {
+                if (reach.begun) { reach.gone = soft && !cutNow ? 1 : 0; reach.goneSpeed = 0; }
+                reach.begun = false;
+                if (reach.gone <= .001f) return;
+                // The hand comes back to the recording a moment after the arm.
+                reach.gone = Mathf.SmoothDamp(reach.gone, 0, ref reach.goneSpeed, .06f, 99, seconds);
+                bone[chain[2]].localRotation *= Quaternion.Slerp(Quaternion.identity, reach.after, reach.gone);
+                return;
+            }
             Transform a = bone[chain[0]], b = bone[chain[1]], c = bone[chain[2]];
             Vector3 s = a.position, elbow = b.position, wrist = c.position;
             var held = c.rotation;
             float upperLength = (elbow - s).magnitude, lower = (wrist - elbow).magnitude;
-            var goal = Vector3.Lerp(wrist, reach.target, w);
-            var to = goal - s;
-            float far = Mathf.Clamp(to.magnitude, Mathf.Abs(upperLength - lower) + .01f, (upperLength + lower) * .9985f);
+            var to = soft ? Round(wrist - s, Aim(reach, s, seconds) - s, root.rotation * new Vector3(arm ? side * .4f : 0, -.2f, 1), w) : Vector3.Lerp(wrist, reach.target, w) - s;
+            float far = Mathf.Clamp(soft ? Mathf.Lerp(to.magnitude, Stretch(to.magnitude, upperLength + lower, .05f), arm ? 1 : w) : to.magnitude, Mathf.Abs(upperLength - lower) + .01f, (upperLength + lower) * .9985f);
             var along = to.normalized;
             Vector3 hint = reach.pole != Vector3.zero ? reach.pole
                 : arm ? root.rotation * new Vector3(side * .55f, -1, -.45f) : root.rotation * new Vector3(side * .12f, .1f, 1);
             // Blend the bend from the recording so elbows don't pop.
-            var was = Vector3.ProjectOnPlane(elbow - s, along);
-            var bend = Vector3.Slerp(was.sqrMagnitude > 1e-6f ? was.normalized : hint, Vector3.ProjectOnPlane(hint, along).normalized, w);
+            var was = soft ? Quaternion.FromToRotation(wrist - s, along) * Vector3.ProjectOnPlane(elbow - s, (wrist - s).normalized) : Vector3.ProjectOnPlane(elbow - s, along);
+            var bend = soft ? Elbow(reach, was, Vector3.ProjectOnPlane(hint, along), along, w, seconds) : Vector3.Slerp(was.sqrMagnitude > 1e-6f ? was.normalized : hint, Vector3.ProjectOnPlane(hint, along).normalized, w);
             bend = Vector3.ProjectOnPlane(bend, along).normalized;
             float cos = Mathf.Clamp((upperLength * upperLength + far * far - lower * lower) / (2 * upperLength * far), -1, 1);
             var knee = s + along * (cos * upperLength) + bend * (Mathf.Sqrt(1 - cos * cos) * upperLength);
             a.rotation = Quaternion.FromToRotation(elbow - s, knee - s) * a.rotation;
             b.rotation = Quaternion.FromToRotation(c.position - b.position, s + along * far - b.position) * b.rotation;
-            c.rotation = reach.hand.HasValue ? Quaternion.Slerp(arm ? c.rotation : held, reach.hand.Value, w) : arm ? c.rotation : held;
+            if (soft) { c.rotation = Wrist(reach, arm ? c.rotation : held, w, seconds); reach.begun = true; }
+            else c.rotation = reach.hand.HasValue ? Quaternion.Slerp(arm ? c.rotation : held, reach.hand.Value, w) : arm ? c.rotation : held;
+        }
+
+        /// <summary>From one place to another round the joint, never through it. From behind or above, it goes past the front.</summary>
+        private static Vector3 Round(Vector3 from, Vector3 to, Vector3 front, float t)
+        {
+            if (t <= 0) return from;
+            if (t >= 1) return to;
+            float far = Mathf.Lerp(from.magnitude, to.magnitude, t), wide = Mathf.SmoothStep(0, 1, Mathf.InverseLerp(100, 150, Vector3.Angle(from, to)));
+            Vector3 a = from.normalized, b = to.normalized, way = wide < 1 ? Vector3.Slerp(a, b, t) : Vector3.zero;
+            if (wide > 0) { var c = front.normalized; way = Vector3.Slerp(wide < 1 ? way : c, Vector3.Slerp(Vector3.Slerp(a, c, t), Vector3.Slerp(c, b, t), t), wide); }
+            return way.normalized * far;
+        }
+
+        /// <summary>Something new to reach for isn't where the last thing was. The hand travels there.</summary>
+        private Vector3 Aim(Reach reach, Vector3 shoulder, float seconds)
+        {
+            var at = Quaternion.Inverse(root.rotation) * (reach.target - shoulder);
+            if (!reach.begun || cutNow) { reach.left = 0; reach.lastSpeed = Vector3.zero; }
+            else if (seconds > 0)
+            {
+                if ((at - reach.last - reach.lastSpeed * seconds).magnitude > .012f + seconds)
+                {
+                    reach.was = reach.shown; reach.left = 1; reach.leftSpeed = 0; reach.lastSpeed = Vector3.zero;
+                    reach.takes = Mathf.Lerp(.13f, .30f, Mathf.InverseLerp(20, 130, Vector3.Angle(reach.was, at)));       // further round takes longer
+                }
+                else reach.lastSpeed = (at - reach.last) / seconds;
+                reach.left = Mathf.SmoothDamp(reach.left, 0, ref reach.leftSpeed, reach.takes, 99, seconds);
+            }
+            reach.last = at;
+            reach.shown = reach.left > .0005f ? Vector3.Slerp(at, reach.was, reach.left) : at;
+            return shoulder + root.rotation * reach.shown;
+        }
+
+        /// <summary>Arms and legs get straight little by little. Locking and unlocking at full length is what makes a knee snap.</summary>
+        private static float Stretch(float far, float full, float part)
+        {
+            float give = full * part, from = full - give;
+            return far <= from ? far : from + give * (1 - Mathf.Exp((from - far) / give));
+        }
+
+        /// <summary>Which way an elbow or a knee points. It swings round the arm, and never changes sides at once.</summary>
+        private Vector3 Elbow(Reach reach, Vector3 was, Vector3 hint, Vector3 along, float w, float seconds)
+        {
+            if (was.sqrMagnitude < 1e-6f) was = hint;
+            var bend = Quaternion.AngleAxis(Vector3.SignedAngle(was, hint, along) * w, along) * was.normalized;
+            var last = Vector3.ProjectOnPlane(root.rotation * reach.bend, along);
+            if (reach.begun && !cutNow && last.sqrMagnitude > .01f)
+                bend = Quaternion.AngleAxis(Mathf.SmoothDamp(0, Vector3.SignedAngle(last, bend, along), ref reach.swing, .05f, 700, seconds), along) * last.normalized;
+            else reach.swing = 0;
+            reach.bend = Quaternion.Inverse(root.rotation) * bend;
+            return bend;
+        }
+
+        /// <summary>A hand that lets go keeps its turn while the arm comes down.</summary>
+        private Quaternion Wrist(Reach reach, Quaternion own, float w, float seconds)
+        {
+            bool turns = reach.hand.HasValue;
+            if (turns)
+            {
+                var want = Quaternion.Inverse(root.rotation) * reach.hand.Value;
+                if (!reach.begun || cutNow || reach.turned <= 0) reach.wristLeft = 0;
+                else if (Quaternion.Angle(want, reach.wristLast) > 4 + 240 * seconds) { reach.wristWas = reach.wrist; reach.wristLeft = 1; reach.wristSpeed = 0; }
+                reach.wristLeft = Mathf.SmoothDamp(reach.wristLeft, 0, ref reach.wristSpeed, .13f, 99, seconds);
+                reach.wristLast = want;
+                reach.wrist = reach.wristLeft > .0005f ? Quaternion.Slerp(want, reach.wristWas, reach.wristLeft) : want;
+            }
+            if (!reach.begun) reach.turned = turns ? 1 : 0;
+            else if (turns || reach.goal > 0) reach.turned = Mathf.MoveTowards(reach.turned, turns ? 1 : 0, seconds * reach.speed);
+            var now = Quaternion.Inverse(root.rotation) * (reach.turned <= 0 ? own : Quaternion.Slerp(own, root.rotation * reach.wrist, w * Mathf.SmoothStep(0, 1, reach.turned)));
+            // Whatever turn the last reach left in the hand, this one starts from.
+            if (!reach.begun || cutNow) { reach.hold = !cutNow && reach.gone > .001f ? Quaternion.Inverse(root.rotation) * own * Quaternion.Slerp(Quaternion.identity, reach.after, reach.gone) : now; reach.twirl = Vector3.zero; }
+            (now * Quaternion.Inverse(reach.hold)).ToAngleAxis(out float round, out var axis);
+            if (round > 180) round -= 360;
+            var by = Mathf.Abs(round) < .001f ? Vector3.zero : Vector3.SmoothDamp(Vector3.zero, axis * round, ref reach.twirl, .04f, 1200, seconds);
+            if (by.sqrMagnitude > 1e-9f) reach.hold = Quaternion.AngleAxis(by.magnitude, by.normalized) * reach.hold;
+            reach.after = Quaternion.Inverse(Quaternion.Inverse(root.rotation) * own) * reach.hold;
+            return root.rotation * reach.hold;
         }
 
         /// <summary>A turn for the hand bone that points the fingers one way and the palm another.</summary>
