@@ -39,7 +39,7 @@ namespace SpaceDragon.FrontDoor
             SDPublishSnapshot(JsonUtility.ToJson(new WebSnapshot
             {
                 frame = Time.frameCount, ready = ready, controlsReady = ready && !resuming,
-                saveFailed = retrySave || campaign == null || campaign.NeedsRecovery,
+                saveFailed = retrySave || sceneBlocked || StoryBridge.SaveBlocked || campaign == null || campaign.NeedsRecovery,
                 panel = panel.ToString(), paused = panel == DoorPanel.Paused,
                 scene = SceneManager.GetActiveScene().name,
                 day = title?.Day ?? 0, dayCard = title?.DayCard == true, next = title?.Next.ToString(),

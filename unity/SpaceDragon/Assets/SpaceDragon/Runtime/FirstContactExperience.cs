@@ -136,8 +136,9 @@ namespace SpaceDragon.FirstContact
         public float StoryBeatSeconds => 0;
 #endif
         public bool StoryWritePending { get; private set; }
+        public bool StorySaveBlocked => storyStore != null && storage?.Blocked == true;
         public FirstContactProgress StoryCheckpoint { get; private set; }
-        public bool StoryReady => storyStore != null && (initialized || (humOpening && StoryCheckpoint != null));
+        public bool StoryReady => storyStore != null && !StorySaveBlocked && (initialized || (humOpening && StoryCheckpoint != null));
         public bool StoryRehearsing { get; private set; }
 
         public void UseStorySlot(IContactPreferenceStore store, bool audio, bool lessMotion, bool opening, bool rehearse, Func<Rect, Rect> layout)
@@ -163,7 +164,7 @@ namespace SpaceDragon.FirstContact
 #endif
         }
 
-        public bool FlushStory() => !StoryReady || (humOpening ? SaveNight() : SaveCheckpoint());
+        public bool FlushStory() => !StorySaveBlocked && (!StoryReady || (humOpening ? SaveNight() : SaveCheckpoint()));
 
         // Publish only a checkpoint that survived write, flush and read-back.
         // A later beat includes any earlier unsaved events. Retry from the
@@ -224,6 +225,7 @@ namespace SpaceDragon.FirstContact
 #endif
             storage = new FirstContactStorage(preferences);
             var checkpoint = nativeBenchmarkRun ? new FirstContactCheckpoint() : storage.Load();
+            if (StorySaveBlocked) return;
             progress = FirstContactProgress.Restore(checkpoint);
             if (storyStore != null) StoryCheckpoint = FirstContactProgress.Restore(checkpoint);
             if (!nativeBenchmarkRun || FirstContactNativeBenchmark.HomeReview)

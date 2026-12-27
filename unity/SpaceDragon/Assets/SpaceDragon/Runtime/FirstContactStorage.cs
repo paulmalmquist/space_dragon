@@ -23,8 +23,12 @@ namespace SpaceDragon.FirstContact
     public sealed class FirstContactStorage
     {
         public const string SaveKey = "space-dragon.unity.first-contact.v1";
+        // A new checkpoint defaults to v1. An existing file must explicitly
+        // declare its schema before we can use or replace it.
+        [Serializable] private sealed class Header { public int schemaVersion = 0; }
         private readonly IContactPreferenceStore store;
         private bool writable = true;
+        public bool Blocked => !writable;
         // Compare the actual stored text, including legacy fields and formatting.
         // A failed flush can leave our attempted value visible in PlayerPrefs.
         private string lastSeen, pendingWrite;
@@ -34,6 +38,15 @@ namespace SpaceDragon.FirstContact
         public string Notice { get; private set; } = "Candidate progress saves on this device.";
 
         public FirstContactStorage(IContactPreferenceStore preferenceStore) { store = preferenceStore; }
+
+        // Check before creating a campaign or acknowledging the morning card.
+        // A new Day 1 can have no scene file. Day 2 needs a finished opening.
+        public static bool CanResumeStory(IContactPreferenceStore preferences, bool requireMap)
+        {
+            var storage = new FirstContactStorage(preferences);
+            var checkpoint = storage.Load();
+            return !storage.Blocked && (!requireMap || FirstContactProgress.Restore(checkpoint).OpeningComplete);
+        }
 
         public void ReportPositionRecovery(bool safeSpawnFound)
         {
@@ -56,7 +69,8 @@ namespace SpaceDragon.FirstContact
                 lastSeen = ReadSlot();
                 pendingWrite = null;
                 if (lastSeen == null) return new FirstContactCheckpoint();
-                var checkpoint = JsonUtility.FromJson<FirstContactCheckpoint>(lastSeen);
+                var checkpoint = JsonUtility.FromJson<Header>(lastSeen)?.schemaVersion == 1
+                    ? JsonUtility.FromJson<FirstContactCheckpoint>(lastSeen) : null;
                 if (!FirstContactProgress.IsValidCheckpoint(checkpoint))
                 {
                     writable = false;

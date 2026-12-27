@@ -103,7 +103,7 @@ namespace SpaceDragon.FirstContact
 
         public bool StartHumBeat(int next)
         {
-            if (Paused || OpeningComplete || next != HumBeat + 1 || next > Goodnight ||
+            if (Paused || OpeningComplete || (HumBeat == 0 && PodOpened) || next != HumBeat + 1 || next > Goodnight ||
                 (next > Unfold && !MapOnline)) return false;
             HumBeat = next;
             return true;
@@ -161,21 +161,21 @@ namespace SpaceDragon.FirstContact
 
         public bool TryStoreScan(bool inReach, int panel)
         {
-            if (Paused || Phase != ContactPhase.Play || !PodOpened || ScanStored || !inReach || panel != 1) return false;
+            if (HumBeat != 0 || Paused || Phase != ContactPhase.Play || !PodOpened || ScanStored || !inReach || panel != 1) return false;
             ScanStored = true;
             return true;
         }
 
         public bool TryLinkMap(bool atDesk)
         {
-            if (Paused || Phase != ContactPhase.Play || !ScanStored || MapOnline || !atDesk) return false;
+            if (HumBeat != 0 || Paused || Phase != ContactPhase.Play || !ScanStored || MapOnline || !atDesk) return false;
             MapOnline = true;
             return true;
         }
 
         public PodInteractionResult TryOpenPod(bool inReach)
         {
-            if (Paused || Phase != ContactPhase.Play) return PodInteractionResult.Unavailable;
+            if (Paused || Phase != ContactPhase.Play || (HumBeat != 0 && !OpeningComplete)) return PodInteractionResult.Unavailable;
             if (!inReach) return PodInteractionResult.OutOfReach;
             if (PodOpened) return PodInteractionResult.AlreadyOpened;
             PodOpened = true;

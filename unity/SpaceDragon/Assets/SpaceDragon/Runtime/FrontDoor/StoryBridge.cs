@@ -30,6 +30,7 @@ namespace SpaceDragon.FrontDoor
         public static bool Pod => Checkpoint?.PodOpened == true;
         public static bool Map => Checkpoint?.MapOnline == true;
         public static bool FinishedOpening => Checkpoint?.OpeningComplete == true;
+        public static bool SaveBlocked => contact != null && contact.StorySaveBlocked;
         public static bool WritePending => contact != null && contact.StoryWritePending;
         public static int StoryBeat => contact != null ? contact.StoryBeat : -1;
         public static float StoryBeatSeconds => contact != null ? contact.StoryBeatSeconds : 0;

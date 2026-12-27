@@ -1,6 +1,7 @@
 using System;
 using System.IO;
 using SpaceDragon.Campaign.Core;
+using SpaceDragon.FirstContact;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
@@ -13,6 +14,9 @@ namespace SpaceDragon.FrontDoor
     public sealed partial class FrontDoorHost : MonoBehaviour
     {
         const string TitleScene = "FrontDoor";
+        const string SceneWarning = "Scene save unavailable. Your files are safe. Try Play again.";
+        string SceneSlot => Path.Combine(root, "scenes", campaign.SlotId);
+        bool sceneBlocked;
         const string Pref = "space-dragon.front-door.";
         FrontDoorCampaign campaign;
         FrontDoorRoute route;
@@ -93,6 +97,7 @@ namespace SpaceDragon.FrontDoor
             {
                 campaign = new FrontDoorCampaign(root);
                 problem = campaign.NeedsRecovery ? "Save unreadable. Your old files are safe." :
+                    sceneBlocked ? SceneWarning :
                     campaign.State?.Recovered == true ? "Recovered a backup" : null;
                 Sing();
             }
@@ -122,8 +127,7 @@ namespace SpaceDragon.FrontDoor
         void Enter(FrontDoorRoute next)
         {
             route = next;
-            string slot = Path.Combine(root, "scenes", campaign.SlotId);
-            StoryBridge.Configure(slot, sound, lessMotion, next == FrontDoorRoute.Opening, rehearsal == 1);
+            StoryBridge.Configure(SceneSlot, sound, lessMotion, next == FrontDoorRoute.Opening, rehearsal == 1);
             song.Stop();
             yard.SetActive(false);
             loading = true;
@@ -250,6 +254,15 @@ namespace SpaceDragon.FrontDoor
                 case DoorAction.Play:
                     if (inGame) { resuming = true; return; }
                     if (campaign.NeedsRecovery) { Show(DoorPanel.Options); return; }
+                    var next = campaign.Title.Next;
+                    if ((next == FrontDoorRoute.Opening || next == FrontDoorRoute.Blocks) &&
+                        !FirstContactStorage.CanResumeStory(new StoryBridgeStore(SceneSlot), next == FrontDoorRoute.Blocks))
+                    {
+                        sceneBlocked = true;
+                        problem = SceneWarning;
+                        return;
+                    }
+                    if (sceneBlocked) { sceneBlocked = false; problem = null; }
                     campaign.Begin();
                     if (!Application.CanStreamedLevelBeLoaded(DoorMenu.Scene(campaign.Title.Next)))
                     {
@@ -282,6 +295,7 @@ namespace SpaceDragon.FrontDoor
                 case DoorAction.Confirm:
                     if (panel != DoorPanel.Confirm || inGame) return;
                     campaign.StartOver();
+                    sceneBlocked = false;
                     OpenTitle();
                     break;
                 case DoorAction.Playground: Enter(FrontDoorRoute.Playground); break;
@@ -299,6 +313,16 @@ namespace SpaceDragon.FrontDoor
             {
                 if (rehearsal != 0 && Time.realtimeSinceStartup > 600) { Fail("timeout"); return; }
                 if (loading) return;
+                // A replacement by another session, or a failed initial read,
+                // permanently protects this handle. Reopen from the title.
+                // Transient write failures still retry in the running scene.
+                if (inGame && StoryBridge.SaveBlocked)
+                {
+                    sceneBlocked = true;
+                    loading = true;
+                    SceneManager.LoadSceneAsync(TitleScene, LoadSceneMode.Single);
+                    return;
+                }
                 if (resuming)
                 {
                     // Consume the whole menu gesture before enabling the scene.

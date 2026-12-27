@@ -62,6 +62,7 @@ namespace SpaceDragon.FirstContact.Tests
                 storage.Load();
                 slot.Full = true;
                 Assert.That(storage.Save(night.CreateCheckpoint()), Is.False);
+                Assert.That(storage.Blocked, Is.False, "A transient fault can retry in this scene.");
                 Assert.That(FirstContactProgress.Restore(new FirstContactStorage(slot).Load()).OpeningComplete, Is.False);
                 slot.Full = false;
                 Assert.That(storage.RetryPending(), Is.True);
@@ -100,12 +101,38 @@ namespace SpaceDragon.FirstContact.Tests
         }
 
         [Test]
+        public void StandaloneControlsCannotSkipTheHostedPodOrStartSchoolDuringTheFlight()
+        {
+            var night = new FirstContactProgress();
+            night.SkipReveal();
+            for (int beat = 1; beat <= FirstContactProgress.Unfold; beat++)
+            {
+                Assert.That(night.StartHumBeat(beat), Is.True);
+                Assert.That(night.TryOpenPod(true), Is.EqualTo(PodInteractionResult.Unavailable));
+            }
+            Assert.That(night.OpenHumPod(), Is.True);
+            Assert.That(night.TryStoreScan(true, 1), Is.False);
+            Assert.That(night.StoreHumScan(), Is.True);
+            Assert.That(night.TryLinkMap(true), Is.False);
+            Assert.That(night.RevealHumMap(), Is.True);
+            for (int beat = FirstContactProgress.Unfold; beat <= FirstContactProgress.Goodnight; beat++)
+            {
+                if (beat > FirstContactProgress.Unfold) Assert.That(night.StartHumBeat(beat), Is.True);
+                Assert.That(night.TryMissionAction(BlocksStage.Map, true), Is.False);
+                Assert.That(FirstContactProgress.IsValidCheckpoint(night.CreateCheckpoint()), Is.True);
+            }
+            Assert.That(night.FinishHum(), Is.True);
+            Assert.That(night.TryMissionAction(BlocksStage.Map, true), Is.True);
+        }
+
+        [Test]
         public void RestoreLegacyOpeningWithoutReplayingACompletedMap()
         {
             var old = new FirstContactProgress();
             old.SkipReveal();
             old.TryOpenPod(true);
             var partial = FirstContactProgress.Restore(old.CreateCheckpoint());
+            Assert.That(partial.StartHumBeat(1), Is.False);
             Assert.That(partial.ResumeHum(), Is.EqualTo(FirstContactProgress.Unfold));
             Assert.That(partial.OpenHumPod(), Is.False);
             old.TryStoreScan(true, 1);
