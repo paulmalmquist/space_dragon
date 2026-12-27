@@ -38,7 +38,7 @@ namespace SpaceDragon.TownDrive.Runtime
             {
                 if (storyStore != null) throw new InvalidOperationException("Town Drive film requires the standalone scene.");
                 offlineJourney = true;
-                realtimeJourney = RealTimeTrip().GetEnumerator();
+                realtimeJourney = (PrologueRequested ? AfternoonTrip() : RealTimeTrip()).GetEnumerator();
                 return checkStore = new CheckStore();
             }
 #endif
@@ -67,7 +67,7 @@ namespace SpaceDragon.TownDrive.Runtime
             {
                 if (Array.IndexOf(args, "-phase0Journey") < 0) return new TownDrivePlayerPreferences();
                 Application.runInBackground = true;
-                realtimeJourney = RealTimeTrip().GetEnumerator();
+                realtimeJourney = (PrologueRequested ? AfternoonTrip() : RealTimeTrip()).GetEnumerator();
                 return checkStore = new CheckStore();
             }
             movieRequested = Array.IndexOf(args, "-journeyMovie") >= 0;
