@@ -4,12 +4,19 @@ API reference: https://docs.unity.com/en-us/oas-build-automation-client/2.0.0
 """
 import argparse
 import base64
+from datetime import datetime, timezone
 import json
+import math
 import os
+from pathlib import Path
 import re
+import signal
 import sys
+import time
 import urllib.error
+import urllib.parse
 import urllib.request
+import zipfile
 
 
 API = "https://build-automation.services.api.unity.com/v2"
@@ -17,6 +24,9 @@ TARGET = "first-contact-webgl"
 BRANCH = "build/together"
 SHA = re.compile(r"[0-9a-f]{40}")
 CONFIG = ("UNITY_KEY_ID", "UNITY_SECRET_KEY", "UNITY_ORG_ID", "UNITY_PROJECT_ID")
+DONE = {"success", "failure", "canceled"}
+ACTIVE = {"created", "queued", "assignedToBuilder", "sentToBuilder", "started", "restarted", "processing"}
+LIMIT = 150
 
 
 class Stop(Exception):
@@ -105,11 +115,219 @@ def logs(client):
         raise Stop("Could not verify all three failed builds.")
 
 
+def minutes(build):
+    seconds = build.get("billableTimeInSeconds")
+    if seconds is None:
+        seconds = build.get("totalTimeInSeconds")
+    if type(seconds) not in (int, float) or not math.isfinite(seconds) or seconds < 0:
+        raise Stop("Could not account for a previous build's minutes.")
+    return math.ceil(seconds / 60)
+
+
+def remaining(client, *, report=False):
+    # The cap is project-wide. Include deleted builds, every platform and every
+    # page. Charge a build straddling the UTC month boundary to both months.
+    month = datetime.now(timezone.utc).replace(day=1, hour=0, minute=0, second=0, microsecond=0)
+    page, total, used, seen = 1, None, 0, set()
+    while True:
+        path = f"{client.project}/buildtargets/_all/builds?showDeleted=true&per_page=100&page={page}"
+        with client.request(path) as response:
+            count = int(response.headers["Content-Range"].rsplit("/", 1)[1])
+            rows = json.load(response)
+        if (total is not None and total != count) or (not rows and count):
+            raise Stop("Could not verify complete build history.")
+        total = count
+        for item in rows:
+            identity = item["buildtargetid"], item["build"]
+            if identity in seen or item["buildStatus"] not in DONE:
+                raise Stop("Another build is active or build history is inconsistent.")
+            seen.add(identity)
+            finished = datetime.fromisoformat(item["finished"].replace("Z", "+00:00"))
+            if finished >= month:
+                used += minutes(item)
+                if report and item["buildtargetid"] == TARGET and type(item["build"]) is int:
+                    revision = item.get("lastBuiltRevision") or ""
+                    short = revision[:12] if SHA.fullmatch(revision) else "unverified revision"
+                    print(f"WebGL #{item['build']} · {short} · {item['buildStatus']} · {minutes(item)} min")
+        if len(seen) == total:
+            break
+        if len(seen) > total:
+            raise Stop("Unexpected build history size.")
+        page += 1
+    print(f"Project this month · {used}/{LIMIT} minutes used · {max(0, LIMIT-used)} left")
+    return LIMIT - used
+
+
+def target_ready(client):
+    target = client.get(client.target)
+    settings = target["settings"]
+    scm = settings["scm"]
+    branch = scm.get("branch")
+    if branch in (BRANCH, "build/unity-cloud"):
+        print(f"Target branch {branch} · request will pin {BRANCH}")
+    checks = {
+        "enabled WebGL target": target.get("enabled") is True and target.get("platform") == "webgl"
+                                and target.get("buildtargetid") == TARGET,
+        "branch": branch in (BRANCH, "build/unity-cloud"),
+        "project path": (scm.get("subdirectory") or "").strip("/") == "unity/SpaceDragon",
+        "Windows": settings.get("operatingSystemSelected") == "windows",
+        "Micro": re.fullmatch(r"win\w*_micro_v\d+", settings.get("machineTypeLabel") or ""),
+        "cache": settings.get("remoteCacheStrategy") in ("none", "library", "inherit"),
+        "pre-export": settings.get("advanced", {}).get("unity", {}).get("preExportMethod")
+                      == "SpaceDragonCloud.PreExport",
+        "manual only": not settings.get("autoBuild") and not settings.get("ccdEnabled")
+                       and not (settings.get("buildSchedule") or {}).get("isEnabled"),
+    }
+    errors = [label for label, valid in checks.items() if not valid]
+    if errors:
+        raise Stop("Unverified target settings · " + ", ".join(errors))
+    print("Existing manual First Contact WebGL Windows Micro target confirmed.")
+
+
+def free_tier(client):
+    tier = client.get(client.org + "/free-tier-status")
+    if tier.get("isFreeTier") is not True or tier.get("freeTierLimitReached") is not False:
+        raise Stop("Free Unity build allowance unavailable or unverified.")
+    print("Unity confirms free tier with available allowance.")
+
+
+def preflight(client):
+    target_ready(client)
+    free_tier(client)
+    # Allow three minutes for polling, cancellation and service-side cleanup.
+    available = remaining(client) - 3
+    if available <= 0:
+        raise Stop("Monthly project stop reached or insufficient cancellation reserve.")
+    return min(35, available) * 60
+
+
+def download(client, item, revision, output):
+    if item["buildStatus"] != "success" or item.get("lastBuiltRevision") != revision:
+        raise Stop("No verified successful build for this revision.")
+    print(f"Downloading First Contact WebGL #{item['build']} · {revision[:12]}")
+    # The status GET uses internalUrls=false. Never send service credentials to storage.
+    link = item["links"]["download_primary"]
+    url = urllib.parse.urlsplit(link["href"])
+    if (link.get("redirect") or url.scheme != "https" or url.username is not None
+            or url.port not in (None, 443)
+            or not re.fullmatch(r"([\w.-]+\.)?(storage\.googleapis\.com|blob\.core\.windows\.net)",
+                                url.hostname or "")):
+        raise Stop("Unexpected storage URL for primary build archive.")
+    with client.http.open(link["href"], timeout=90) as source, output.open("xb") as dest:
+        try:
+            while chunk := source.read(1024 * 1024):
+                if dest.tell() + len(chunk) > 2 * 1024**3:
+                    raise Stop("Player archive exceeded 2 GiB.")
+                dest.write(chunk)
+            dest.close()
+            with zipfile.ZipFile(output) as archive:
+                if not any(Path(name).name == "index.html" for name in archive.namelist()):
+                    raise Stop("Primary archive lacks a WebGL player.")
+        except BaseException:
+            dest.close()
+            output.unlink(missing_ok=True)
+            raise
+
+
+def validate(revision, output):
+    if not SHA.fullmatch(revision) or output.exists() or not output.parent.is_dir():
+        raise Stop("Expected a full Git revision and a fresh archive path in an existing directory.")
+
+
+def status_for(client, number, revision):
+    item = client.get(f"{client.builds}/{number}?internalUrls=false")
+    if (item["build"] != number or item["buildtargetid"] != TARGET
+            or item["scmBranch"] != BRANCH or item["requestedRevision"] != revision
+            or item["buildStatus"] not in ACTIVE | DONE):
+        raise Stop("Unexpected build, branch, revision or status.")
+    return item
+
+
+def fetch(client, revision, output, number):
+    validate(revision, output)
+    if number < 1:
+        raise Stop("Expected a positive build number.")
+    download(client, status_for(client, number, revision), revision, output)
+
+
+def build(client, revision, output):
+    validate(revision, output)
+    seconds = preflight(client)
+    deadline = time.monotonic() + seconds
+    # Never retry a POST: a lost response does not prove Unity didn't enqueue it.
+    with client.request(client.builds, "POST", {"commit": revision, "branch": BRANCH}) as response:
+        if response.status != 202:
+            raise Stop("Unexpected build response. Check the queue before retrying.")
+        [created] = json.load(response)
+    number = created["build"]
+    if type(number) is not int or number < 1 or created.get("error"):
+        raise Stop("No confirmed build number. Check the queue before retrying.")
+    path = f"{client.builds}/{number}"
+    completed, previous = False, None
+    try:
+        while time.monotonic() < deadline:
+            item = status_for(client, number, revision)
+            status = item["buildStatus"]
+            if status != previous:
+                print(f"First Contact WebGL #{number} · {revision[:12]} · {status}", flush=True)
+                previous = status
+            if status in DONE:
+                completed = True
+                break
+            time.sleep(15)
+        else:
+            raise Stop("Wall-time limit reached.")
+    finally:
+        if not completed:
+            print(f"Requesting cancellation of WebGL #{number}.", flush=True)
+            with client.request(path, "DELETE") as response:
+                if response.status != 204:
+                    raise Stop("Cancellation not acknowledged.")
+    print(f"Build {number} · {minutes(item)} minutes rounded up")
+    remaining(client)
+    if status == "failure":
+        diagnostics(client, number)
+    download(client, item, revision, output)
+
+
+def interrupted(*_):
+    raise Stop("Interrupted.")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("command", choices=["logs"])
-    parser.parse_args()
-    logs(Unity(os.environ))
+    commands = parser.add_subparsers(dest="command", required=True)
+    commands.add_parser("logs")
+    commands.add_parser("inspect")
+    for command in ("build", "fetch"):
+        run = commands.add_parser(command)
+        run.add_argument("--revision", required=True)
+        run.add_argument("--output", type=Path, required=True)
+        if command == "fetch":
+            run.add_argument("--number", type=int, required=True)
+    args = parser.parse_args()
+    client = Unity(os.environ)
+    if args.command == "logs":
+        logs(client)
+    elif args.command == "fetch":
+        fetch(client, args.revision, args.output, args.number)
+    elif args.command == "inspect":
+        failed = False
+        for check in (target_ready, free_tier, remaining):
+            try:
+                if check is remaining:
+                    remaining(client, report=True)
+                else:
+                    check(client)
+            except Exception as error:
+                failed = True
+                print(check.__name__, error if isinstance(error, Stop) else "Unexpected API response.")
+        if failed:
+            raise Stop("Preflight incomplete.")
+    else:
+        signal.signal(signal.SIGINT, interrupted)
+        signal.signal(signal.SIGTERM, interrupted)
+        build(client, args.revision, args.output)
 
 
 if __name__ == "__main__":
