@@ -9,30 +9,40 @@ public class FilmTrackTests
 {
     static float[] Block() => new float[1600];
 
-    [Test]
-    public void ReadsSignedMonoFlightFramesAndRejectsWrongFormats()
+    static byte[] Recording(short channels, params short[] values)
     {
         using var memory = new MemoryStream();
         using var writer = new BinaryWriter(memory);
         writer.Write(Encoding.ASCII.GetBytes("RIFF"));
-        writer.Write(42);
+        writer.Write(36 + values.Length * 2);
         writer.Write(Encoding.ASCII.GetBytes("WAVEfmt "));
         writer.Write(16);
         writer.Write((short)1);
-        writer.Write((short)1);
+        writer.Write(channels);
         writer.Write(48000);
-        writer.Write(96000);
-        writer.Write((short)2);
+        writer.Write(96000 * channels);
+        writer.Write((short)(2 * channels));
         writer.Write((short)16);
         writer.Write(Encoding.ASCII.GetBytes("data"));
-        writer.Write(6);
-        foreach (short value in new short[] { -32768, 0, 16384 }) writer.Write(value);
-        var wav = memory.ToArray();
-        Assert.That(FilmTrack.FlightLoop(wav, 3), Is.EqualTo(new[] { -1f, 0, .5f }));
-        Assert.Throws<ArgumentException>(() => FilmTrack.FlightLoop(wav, 4));
-        wav[22] = 2;
-        Assert.Throws<ArgumentException>(() => FilmTrack.FlightLoop(wav, 3));
-        Assert.Throws<ArgumentException>(() => FilmTrack.FlightLoop(new byte[131], 3));
+        writer.Write(values.Length * 2);
+        foreach (short value in values) writer.Write(value);
+        return memory.ToArray();
+    }
+
+    [Test]
+    public void ReadsFlightAndCombatPcmFromWavRatherThanDeviceMetadata()
+    {
+        var mono = Recording(1, -32768, 0, 16384);
+        var stereo = Recording(2, 8192, -32768, 0, 16384);
+        Assert.That(FilmTrack.DecodeRecording(mono, 1), Is.EqualTo(new[] { -1f, 0, .5f }));
+        Assert.That(FilmTrack.DecodeRecording(stereo, 2), Is.EqualTo(new[] { .25f, -1f, 0, .5f }));
+        Assert.Throws<ArgumentException>(() => FilmTrack.DecodeRecording(stereo, 1));
+        Assert.Throws<ArgumentException>(() => FilmTrack.DecodeRecording(stereo[..^4], 2));
+        Assert.Throws<ArgumentException>(() => FilmTrack.DecodeRecording(Recording(2, 1, 2, 3), 2));
+        Assert.Throws<ArgumentException>(() => FilmTrack.DecodeRecording(Recording(1, 0, 0), 1));
+        mono[24] = 0;
+        Assert.Throws<ArgumentException>(() => FilmTrack.DecodeRecording(mono, 1));
+        Assert.Throws<ArgumentException>(() => FilmTrack.DecodeRecording(new byte[131], 1));
     }
 
     [Test]

@@ -32,16 +32,12 @@ namespace SpaceDragon
         public static implicit operator FilmSample(AudioClip clip)
         {
             if (clip == null) return null;
-            var sample = new FilmSample(clip.name, clip.samples, clip.channels, clip.frequency, clip);
-            if (!OfflineFilm.GameMix) return sample;
-            if (OfflineFilm.LoopData.TryGetValue(clip, out var loop)) sample.Data = loop;
-            else
-            {
-                sample.Data = new float[checked(clip.samples * clip.channels)];
-                if (!clip.GetData(sample.Data, 0))
-                    throw new InvalidOperationException("Cannot read recorded game sound");
-            }
-            return sample;
+            if (!OfflineFilm.GameMix)
+                return new FilmSample(clip.name, clip.samples, clip.channels, clip.frequency, clip);
+            if (!OfflineFilm.Recordings.TryGetValue(clip, out var take))
+                throw new InvalidOperationException("Missing game recording");
+            return new FilmSample(clip.name, take.data.Length / take.channels, take.channels, FilmTrack.Rate, clip)
+                { Data = take.data };
         }
 
         // Destruction of generated clips still releases the ordinary player asset.
