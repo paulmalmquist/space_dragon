@@ -45,6 +45,26 @@ namespace SpaceDragon.FrontDoor
                         .22f * Mathf.Sin(2 * p) + .1f * Mathf.Exp(-13 * t) * Mathf.Sin(4.04f * p));
                 }
             }
+#if UNITY_STANDALONE_WIN && !UNITY_EDITOR
+            if (filming)
+            {
+                // This is the same earned note. Convert its 24 kHz mono samples
+                // to the chapter's 48 kHz stereo clock, independent of wall time.
+                int sample = 0;
+                OfflineFilm.MixStory = buffer =>
+                {
+                    for (int i = 0; i < buffer.Length && sample / 2 < signal.Length; i += 2, sample++)
+                    {
+                        int at = sample / 2;
+                        float value = signal[at];
+                        if ((sample & 1) != 0 && at + 1 < signal.Length)
+                            value = (value + signal[at + 1]) * .5f;
+                        buffer[i] = buffer[i + 1] = value;
+                    }
+                };
+                return;
+            }
+#endif
             song.clip = AudioClip.Create("Backyard", signal.Length, 1, rate, false);
             song.clip.SetData(signal, 0);
             song.Play();

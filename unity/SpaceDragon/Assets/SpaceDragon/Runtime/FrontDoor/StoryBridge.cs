@@ -18,7 +18,7 @@ namespace SpaceDragon.FrontDoor
         private static FirstContactExperience contact;
         private static TownDriveExperience drive;
         private static LaunchLabExperience launch;
-        private static bool sound, lessMotion, rehearse, returned, bound, paused;
+        private static bool sound, lessMotion, opening, rehearse, returned, bound, paused;
         private static readonly List<MonoBehaviour> suspended = new List<MonoBehaviour>();
 
         public static bool Ready => bound && (contact != null ? contact.StoryReady :
@@ -28,16 +28,21 @@ namespace SpaceDragon.FrontDoor
         public static bool ViewOpen => contact != null && contact.StoryViewOpen;
         public static bool AtMap => Map && Checkpoint.Stage == BlocksStage.Map;
         public static bool Pod => Checkpoint?.PodOpened == true;
-        public static bool Map => Checkpoint?.MapOnline == true && !contact.StoryRehearsing;
+        public static bool Map => Checkpoint?.MapOnline == true;
+        public static bool FinishedOpening => Checkpoint?.OpeningComplete == true;
+        public static bool WritePending => contact != null && contact.StoryWritePending;
+        public static int StoryBeat => contact != null ? contact.StoryBeat : -1;
+        public static float StoryBeatSeconds => contact != null ? contact.StoryBeatSeconds : 0;
         public static bool Assembly => Checkpoint?.CarryingAssembly == true;
         public static bool Installed => Checkpoint?.InstallCount == 1 && Checkpoint.SosNotesRestored == 1;
         public static bool Pickup => drive != null && drive.StoryReady && drive.Session.Find.Saved;
         public static bool Returned => Pickup && returned;
 
-        public static void Configure(string slot, bool sound, bool lessMotion, bool rehearseOpening = false)
+        public static void Configure(string slot, bool sound, bool lessMotion, bool playOpening, bool rehearseOpening = false)
         {
             Clear();
             store = new StoryBridgeStore(slot);
+            opening = playOpening;
             rehearse = rehearseOpening;
             SetOptions(sound, lessMotion);
             SceneManager.sceneLoaded += Bind;
@@ -55,7 +60,7 @@ namespace SpaceDragon.FrontDoor
                 if (drive == null) drive = root.GetComponentInChildren<TownDriveExperience>(true);
                 if (launch == null) launch = root.GetComponentInChildren<LaunchLabExperience>(true);
             }
-            if (contact != null) contact.UseStorySlot(store, sound, lessMotion, rehearse, AvoidPause);
+            if (contact != null) contact.UseStorySlot(store, sound, lessMotion, opening, rehearse, AvoidPause);
             if (drive != null)
             {
                 drive.UseStorySlot(store, lessMotion, RecordReturn, AvoidPause);
@@ -151,7 +156,7 @@ namespace SpaceDragon.FrontDoor
             drive = null;
             launch = null;
             store = null;
-            bound = returned = rehearse = paused = false;
+            bound = returned = opening = rehearse = paused = false;
         }
     }
 }

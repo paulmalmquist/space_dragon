@@ -3,6 +3,16 @@ using System.Globalization;
 
 namespace SpaceDragon.FirstContact
 {
+    // A hosted playthrough belongs to the title's selected campaign. Standalone
+    // previews and the film tools never read a family's campaign by accident.
+    internal sealed class StoryOpening
+    {
+        public int StartBeat;
+        public bool Rehearse, Capture, LessMotion;
+        public Action<int> EnterBeat;
+        public Action Pod, Scan, Map, Finish;
+    }
+
     /// <summary>Chapter selection and save policy for a single launch.</summary>
     internal sealed class StorySession
     {

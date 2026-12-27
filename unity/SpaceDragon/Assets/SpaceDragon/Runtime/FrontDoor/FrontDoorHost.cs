@@ -30,6 +30,16 @@ namespace SpaceDragon.FrontDoor
         static void Boot()
         {
             if (SceneManager.GetActiveScene().name != TitleScene || FindObjectOfType<FrontDoorHost>() != null) return;
+#if UNITY_STANDALONE_WIN && !UNITY_EDITOR
+            // The two scene pilots must run without menu input, title music or
+            // a campaign slot. The Hum records the real title and day change.
+            if (OfflineFilm.Requested("town-drive") || OfflineFilm.Requested("dogfight"))
+            {
+                var route = OfflineFilm.Requested("town-drive") ? FrontDoorRoute.Drive : FrontDoorRoute.Dogfight;
+                SceneManager.LoadSceneAsync(DoorMenu.Scene(route), LoadSceneMode.Single);
+                return;
+            }
+#endif
             var host = new GameObject("Space Dragon");
             DontDestroyOnLoad(host);
             host.AddComponent<FrontDoorHost>();
@@ -44,9 +54,18 @@ namespace SpaceDragon.FrontDoor
 #endif
             root = Path.Combine(Application.persistentDataPath, "story");
             if (!PrepareRehearsal(args)) return;
-            sound = rehearsal != 0 || PlayerPrefs.GetInt(Pref + "sound", 1) == 1;
-            lessMotion = rehearsal != 0 || PlayerPrefs.GetInt(Pref + "steady", 0) == 1;
-            words = rehearsal == 0 && Array.IndexOf(args, "-frontDoorNoWords") < 0 &&
+#if UNITY_STANDALONE_WIN && !UNITY_EDITOR
+            filming = OfflineFilm.Requested("first-contact");
+            if (filming)
+            {
+                // One disposable campaign. Never open or update a family slot.
+                root = Path.Combine(Application.temporaryCachePath, "film-" + Guid.NewGuid().ToString("N"));
+                Application.runInBackground = true;
+            }
+#endif
+            sound = filming || rehearsal != 0 || PlayerPrefs.GetInt(Pref + "sound", 1) == 1;
+            lessMotion = !filming && (rehearsal != 0 || PlayerPrefs.GetInt(Pref + "steady", 0) == 1);
+            words = !filming && rehearsal == 0 && Array.IndexOf(args, "-frontDoorNoWords") < 0 &&
                     PlayerPrefs.GetInt(Pref + "words", 1) == 1;
             LoadPictures();
             song = gameObject.AddComponent<AudioSource>();
@@ -76,6 +95,7 @@ namespace SpaceDragon.FrontDoor
             inGame = loading = resuming = retrySave = false;
             Time.timeScale = 1;
             AudioListener.pause = false;
+            song.mute = false;
             AudioListener.volume = sound ? 1 : 0;
             Show(DoorPanel.Title);
             try
@@ -112,7 +132,7 @@ namespace SpaceDragon.FrontDoor
         {
             route = next;
             string slot = Path.Combine(root, "scenes", campaign.SlotId);
-            StoryBridge.Configure(slot, sound, lessMotion, rehearsal == 1 && next == FrontDoorRoute.Opening);
+            StoryBridge.Configure(slot, sound, lessMotion, next == FrontDoorRoute.Opening, rehearsal == 1);
             song.Stop();
             yard.SetActive(false);
             loading = true;
@@ -125,7 +145,7 @@ namespace SpaceDragon.FrontDoor
             switch (route)
             {
                 case FrontDoorRoute.Opening:
-                    if (StoryBridge.Map) campaign.Record(route, FrontDoorMilestone.Map);
+                    if (StoryBridge.FinishedOpening) campaign.Record(route, FrontDoorMilestone.Map);
                     else if (StoryBridge.Pod) campaign.Record(route, FrontDoorMilestone.Pod);
                     break;
                 case FrontDoorRoute.Blocks:
@@ -143,7 +163,9 @@ namespace SpaceDragon.FrontDoor
         {
             // Leave the scene alive on failed writes. Its in-memory checkpoint
             // remains available for another tap on Home.
-            bool saved = panel == DoorPanel.Playing ? Pause() : TryCheckpoint();
+            // The recorder's fixed clock must keep ticking even on omitted
+            // loading frames. This scripted return needs no pause panel.
+            bool saved = !filming && panel == DoorPanel.Playing ? Pause() : TryCheckpoint();
             if (!saved) return;
             loading = true;
             SceneManager.LoadSceneAsync(TitleScene, LoadSceneMode.Single);
@@ -240,6 +262,11 @@ namespace SpaceDragon.FrontDoor
                     if (inGame) { resuming = true; return; }
                     if (campaign.NeedsRecovery) { Show(DoorPanel.Options); return; }
                     campaign.Begin();
+                    if (!Application.CanStreamedLevelBeLoaded(DoorMenu.Scene(campaign.Title.Next)))
+                    {
+                        problem = "This chapter continues in the Windows player.";
+                        return;
+                    }
                     if (retrySave) { retrySave = false; problem = null; }
                     if (campaign.Title.DayCard && panel != DoorPanel.Morning) Show(DoorPanel.Morning);
                     else { campaign.AcknowledgeDay(); Enter(campaign.Title.Next); }
@@ -297,6 +324,7 @@ namespace SpaceDragon.FrontDoor
                 }
                 if (panel == DoorPanel.Playing && StoryBridge.Ready)
                 {
+                    if (!retrySave && StoryBridge.WritePending) SaveWarning();
                     if (!retrySave) SaveProgress();
                     else if (Time.realtimeSinceStartup >= retryAt) TryCheckpoint();
                     if (!retrySave && (route == FrontDoorRoute.Opening || route == FrontDoorRoute.Blocks ||
@@ -306,10 +334,71 @@ namespace SpaceDragon.FrontDoor
                         return;
                     }
                 }
+#if UNITY_STANDALONE_WIN && !UNITY_EDITOR
+                if (filming) { FilmOpening(); return; }
+#endif
                 if (rehearsal != 0) Rehearse();
                 else ReadInput();
             }
             catch (Exception e) when (StorageError(e)) { SaveWarning(); }
+        }
+
+        bool filming;
+#if UNITY_STANDALONE_WIN && !UNITY_EDITOR
+        int titleStep, sunriseFrame;
+        void FilmOpening()
+        {
+            if (!PicturesReady || problem != null || campaign == null || campaign.NeedsRecovery)
+            {
+                OfflineFilm.Fail("Missing title pictures or disposable save");
+                return;
+            }
+            if (inGame || Time.frameCount < 10) return;
+            if (titleStep == 0)
+            {
+                if (panel != DoorPanel.Title || campaign.Title.Started)
+                {
+                    OfflineFilm.Fail("Expected a fresh title");
+                    return;
+                }
+                OfflineFilm.Begin();
+                OfflineFilm.Mark("title");
+                titleStep = 1;
+            }
+            else if (titleStep == 1 && OfflineFilm.Frame >= 120)
+            {
+                OfflineFilm.Pause();
+                Select(DoorAction.Play);
+                titleStep = 2;
+            }
+            else if (titleStep == 2)
+            {
+                var title = campaign.Title;
+                if (!title.DayCard || title.Day != 2 || title.Next != FrontDoorRoute.Blocks ||
+                    title.Notes != 1 || title.Pieces != 1)
+                {
+                    OfflineFilm.Fail("Missing campaign sunrise");
+                    return;
+                }
+                Select(DoorAction.Play);
+                if (panel != DoorPanel.Morning) { OfflineFilm.Fail("Missing morning card"); return; }
+                OfflineFilm.Resume();
+                OfflineFilm.Mark("day-2");
+                sunriseFrame = OfflineFilm.Frame;
+                titleStep = 3;
+            }
+            else if (titleStep == 3 && OfflineFilm.Frame - sunriseFrame >= 119)
+            {
+                OfflineFilm.Complete();
+                titleStep = 4;
+            }
+        }
+#endif
+
+        void OnApplicationFocus(bool focused)
+        {
+            if (!focused && inGame && !loading && panel == DoorPanel.Playing &&
+                route == FrontDoorRoute.Opening && !Application.runInBackground) Pause();
         }
 
         void ReadInput()

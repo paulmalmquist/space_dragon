@@ -74,7 +74,7 @@ namespace SpaceDragon.TownDrive.Runtime
             Verify(path.WaitingForPedals && cockpit.Lit && cabin, "Driver controls did not come online.");
             while (path.WaitingForPedals) yield return default;
             Debug.Log("[P0] SEGMENT driving");
-            bool stopped = false, street = false, recording = true;
+            bool stopped = false, street = false, recording = true, showedSteering = false;
             string checkpoint = session.State.checkpointId;
             while (!session.Guide.Arrived)
             {
@@ -97,6 +97,13 @@ namespace SpaceDragon.TownDrive.Runtime
                     if (recording) OfflineFilm.Resume();
                     else OfflineFilm.Pause();
                 }
+                // The spring must actually move the wheel in a retained cabin shot.
+                if (offlineJourney && recording && !showedSteering && cabin && steeringWheel != null &&
+                    DrivePresentation.SpringSteering && Math.Abs(visualSteerVelocity) > .01 && Math.Abs(visualSteer) > .01)
+                {
+                    showedSteering = true;
+                    FilmMark("spring-steering");
+                }
                 if (checkpoint != session.State.checkpointId)
                 {
                     checkpoint = session.State.checkpointId;
@@ -109,6 +116,7 @@ namespace SpaceDragon.TownDrive.Runtime
                 yield return release ? default : forward;
             }
             Verify(recording && street && stopped && session.CanVisit && session.State.checkpointId == "leg-2", "Missed stop or checkpoint.");
+            Verify(!offlineJourney || showedSteering, "Missing spring steering in the recorded drive.");
             var road = session.State.Clone();
             Debug.Log("[P0] SEGMENT transition");
             Verify(ParkAtStore() && session.LotConnected, "Missing guided lane.");

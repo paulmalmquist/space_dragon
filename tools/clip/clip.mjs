@@ -304,9 +304,12 @@ export function clipIndex(entries, slug) {
   const ordered = [...entries].sort((a, b) => (b.madeAt || '').localeCompare(a.madeAt || ''));
   const kinds = new Map(ordered.map(entry => [entry, captureKind(entry)]));
   const latest = new Map();
+  const chapter = e => e.scene === 'first-contact' && e.markers?.[0]?.name === 'title';
+  let opening = 'First Contact';
   for (const e of ordered) {
     const scene = e.engine === 'Unity WebGL' ? 'First Contact' : e.after ? 'Dogfight' : sceneNames.get(e.scene);
     if (!scene || latest.has(scene) || !e.video) continue;
+    if (chapter(e)) opening = 'The Hum';
     const build = e.after || e;
     const engine = e.engine === 'Unity WebGL' ? 'WebGL' : 'Windows';
     const file = engine === 'WebGL' && e.preview ? e.preview : e.video;
@@ -319,9 +322,15 @@ export function clipIndex(entries, slug) {
     if (kind === 'offline') {
       const commit = `[${e.commit.slice(0, 12)}](https://github.com/${slug}/commit/${e.commit})`;
       return [
-        `## ${sceneNames.get(e.scene)} · ${e.codeWord} · Unity Windows · ${e.madeAt.slice(0, 10)}`, '',
+        `## ${chapter(e) ? 'The Hum to Day 2' : sceneNames.get(e.scene)} · ${e.codeWord} · Unity Windows · ${e.madeAt.slice(0, 10)}`, '',
         `**[Watch at 60 fps with recorded game sound](${rawUrl(slug, e.folder, e.video)})**`, '',
         `${Math.floor(e.frames / 3600)}m ${Math.floor(e.frames / 60) % 60}s · ${e.width} × ${e.height} · ${e.frames.toLocaleString('en-US')} frames · Unity ${e.unityVersion} · ${commit}`, '',
+        ...(chapter(e) ? ['Selected moments from the title, all five suits, the map, seven rings, bedtime and the next morning.', ''] : []),
+        ...(e.scene === 'town-drive' ? ['The cabin view shows the NEBULA steering spring. Three stretches of open road are omitted.', ''] : []),
+        ...(e.scene === 'dogfight' ? [
+          '[Free Dragon Character 3D by Oscar Creativo](https://sketchfab.com/3d-models/free-dragon-character-3d-by-oscar-creativo-443971c0f42a49e5bedc0bfe2b544407) · modified for Space Dragon · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)',
+          `[Edited flight recordings and licenses](https://github.com/${slug}/blob/${e.commit}/unity/SpaceDragon/Assets/SpaceDragon/Dogfight/Imported/AudioOpen/AUDIO_CREDITS.md) · Work With Sounds / Torsten Nilsson, Flixberry Entertainment, Tsorthan Grove and 0new4y`, '',
+        ] : []),
         ...(e.sheet ? [`![${e.codeWord} · Unity Windows · ${e.commit.slice(0, 12)} · gameplay](${e.folder}/${e.sheet})`, ''] : []),
       ].join('\n');
     }
@@ -353,7 +362,7 @@ export function clipIndex(entries, slug) {
   return ['# Space Dragon gameplay clips and screenshots', '',
     'Unity recordings only. Three.js Dogfight and the Babylon.js labs are separate browser references.', '',
     '| Scene | Latest Unity video here |', '| --- | --- |',
-    ...scenes.map(scene => `| ${scene} | ${latest.get(scene) || 'No Unity video here'} |`), '',
+    ...scenes.map(scene => `| ${scene === 'First Contact' ? opening : scene} | ${latest.get(scene) || 'No Unity video here'} |`), '',
     'These are scripted captures. Match the scene, engine and revision before comparing builds. Playback speed does not measure frame time.', '',
     'All captures below are ordered by recording time (UTC). A newer screenshot does not replace an older video.', '',
     ...(rows.length ? rows : ['No clips yet.', ''])].join('\n');

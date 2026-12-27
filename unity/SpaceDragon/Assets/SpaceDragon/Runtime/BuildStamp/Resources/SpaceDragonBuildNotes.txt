@@ -2,13 +2,17 @@
 # Each quality cycle that changes the game: pick a new code word, move the old one to
 # "earlier", set "since" and replace the list. Plain words, one change a line, at most 12.
 # Rules: docs/plans/quality-loop.md#code-words. Check: dotnet test tools/unity/buildstamp/tests
-code word: QUASAR
-since: VECTOR
-earlier: VECTOR, ZENITH, ORBIT, NEBULA, AURORA, PULSAR, COMET
+code word: SUNRISE
+since: QUASAR
+earlier: QUASAR, VECTOR, ZENITH, ORBIT, NEBULA, AURORA, PULSAR, COMET
+- Title: Play opens The Hum in the living room.
+- The Hum: Continue picks up the night where you left it.
+- The Hum: Fly the rings and say goodnight to wake up on Day 2.
+- Day 2: The town map remembers the pod and Lyla's scan.
 - Chapter one: feet stay planted instead of sliding across the floor.
-- Chapter one: the family eases into turns and gestures, no snapping.
+- Chapter one: the family eases into turns and gestures.
 - Chapter one: shoulders stay on the body when a head turns.
-- Dogfight rolls follow your turn and loop toward the wing you drop.
-- Pressing left and right roll together cancels the input.
+- Town Drive: The wheel and front tyres ease into turns.
+- Dogfight: Hear recorded flight sounds as you fly and boost.
+- Dogfight: Rolls follow your turn toward the wing you drop.
 - The corner label shows the scene, build and Unity player as you move between scenes.
-- Title: the Grown-ups page no longer has Practice. The story is the game.

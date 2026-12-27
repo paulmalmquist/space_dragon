@@ -11,7 +11,7 @@ export const sceneNames = new Map([
 
 function checkRoute(scene, markers, frames) {
   if (!Array.isArray(markers) || markers.some((m, i) => typeof m?.name !== 'string' || !m.name.trim() ||
-      !Number.isInteger(m.frame) || m.frame < 0 || m.frame > frames || (i && markers[i - 1].frame > m.frame)))
+      !Number.isInteger(m.frame) || m.frame < 0 || m.frame >= frames || (i && markers[i - 1].frame > m.frame)))
     throw new Error('Invalid or out-of-order movie markers.');
   // Actions can share a frame. Dogfight has independent combat and wave events.
   const requireOrder = names => {
@@ -20,18 +20,24 @@ function checkRoute(scene, markers, frames) {
     if (next !== names.length) throw new Error(`Missing or out-of-order ${scene} marker: ${names[next]}`);
   };
   if (scene === 'first-contact') {
-    if (markers[0]?.name !== 'bedroom' || markers[0].frame !== 0)
-      throw new Error('First Contact must start in the bedroom at frame zero.');
-    requireOrder(['bedroom', 'downstairs', 'opening-room', 'tower-built', 'pod-arrived', 'yard', 'suit-paul',
+    const chapter = markers[0]?.name === 'title';
+    if ((!chapter && markers[0]?.name !== 'bedroom') || markers[0].frame !== 0)
+      throw new Error('Expected the title or archived bedroom opening at frame zero.');
+    const roomToMap = ['opening-room', 'tower-built', 'pod-arrived', 'yard', 'suit-paul',
       'suit-maria', 'suit-luke', 'suit-luna', 'pod-open', 'suit-lyla', 'scan-tail', 'scan-wing', 'scan-legs',
-      'map-revealed', 'map-complete']);
+      'map-revealed', 'map-complete'];
+    if (chapter) requireOrder(['title', ...roomToMap, 'takeoff', 'ring-1', 'ring-2', 'ring-3', 'ring-4',
+      'ring-5', 'ring-6', 'ring-7', 'landed', 'town-selected', 'goodnight', 'next-chapter', 'day-2']);
+    else requireOrder(['bedroom', 'downstairs', ...roomToMap]);
   } else if (scene === 'town-drive') {
     requireOrder(['hall', 'front-door', 'boarding', 'street', 'stop-sign', 'leg-one', 'leg-two', 'store',
       'nursery', 'pickup', 'walk-back', 'reboarding', 'returned']);
+    requireOrder(['boarding', 'spring-steering', 'store']);
   } else {
     if (markers[0]?.name !== 'flight') throw new Error('Dogfight must start in flight.');
     requireOrder(['first-shot', 'first-hit']);
     requireOrder(['first-roll']);
+    for (const cue of ['recorded-loops', 'recorded-roll', 'recorded-brake']) requireOrder([cue]);
     requireOrder(['wave-two', 'final-wave', 'victory', 'restart']);
   }
 }
@@ -59,7 +65,8 @@ export function offlineEntry(report, expectedCommit) {
   checkRoute(scene, markers, frames);
   const digest = report.sha256?.['movie.mp4'];
   if (typeof digest !== 'string' || !/^[0-9a-f]{64}$/.test(digest)) throw new Error('Missing movie hash.');
-  const video = `${codeWord}-Unity-Windows-${commit.slice(0, 12)}-${scene}-60fps.mp4`;
+  const label = scene === 'first-contact' && markers[0].name === 'title' ? 'the-hum' : scene;
+  const video = `${codeWord}-Unity-Windows-${commit.slice(0, 12)}-${label}-60fps.mp4`;
   return { codeWord, commit, engine, platform, scene, unityVersion, madeAt, fps, width, height, frames,
     audio: { source: audio.source, sampleRate: audio.sampleRate, channels: audio.channels, samples: audio.samples },
     markers: markers.map(({ name, frame }) => ({ name, frame })), video, sha256: { [video]: digest } };

@@ -89,6 +89,7 @@ namespace SpaceDragon.FirstContact
             yield return Over(2.7f, t => { SetPod(t); podGlow = Mathf.Lerp(.8f, 1.35f, t); if (fx.Chance() < .5f) fx.sparks.Add(new StoryFx.Spark { at = heart.position + fx.Scatter() * .2f, speed = Vector3.up * fx.Chance(.3f, .9f) + fx.Scatter() * .2f, color = Ice * .5f, size = fx.Chance(.003f, .009f), life = 1.6f, drag = .6f, wander = 1.2f, floor = float.NegativeInfinity }); });
             SetPod(1);
             Recorded("pod-open", pod.gameObject.activeSelf && podOpen == 1);
+            opening?.Pod();
             // Half a dragon.
             voice.Hold("m_wonder", .6f, 1.5f);
             ghost.Show(true); ghost.Reveal = 0; ghost.Tail = ghost.Wing = ghost.Legs = 0; ghost.Power = 1; ghostTurn = 58;
@@ -254,6 +255,7 @@ namespace SpaceDragon.FirstContact
             }
             Asked(); wish = Vector2.zero;
             light.Remove(aim); StopPointing(lyla);
+            opening?.Scan();
             // For a second it is whole.
             Cut(Slide(new View(new Vector3(3.55f, .80f, 1.35f), new Vector3(5.45f, 1.18f, 3.65f), 48), new View(new Vector3(3.85f, .85f, 1.65f), new Vector3(5.45f, 1.18f, 3.65f), 46), 3), .4f);
             AllWatch(() => ghost.root.position); foreach (var one in cast.all) { one.Feel("smile", .8f); one.Feel("wide", .5f); }
@@ -271,6 +273,7 @@ namespace SpaceDragon.FirstContact
             Recorded("map-revealed", found == 3 && mapShow == 1 && map.root.gameObject.activeSelf);
             for (int i = 0; i < 7; i++) { marked = i + 1; voice.Play("note" + i, .55f); fx.Burst(map.Spot(Places[i], .03f), 10, Ice, .5f, .006f, .5f); yield return Wait(.24f); }
             Recorded("map-complete", marked == 7 && map.root.gameObject.activeSelf);
+            opening?.Map();
             yield return Wait(.3f);
             Cut(Slide(new View(new Vector3(6.75f, 1.32f, 4.30f), new Vector3(4.75f, 1.0f, 2.85f), 46), new View(new Vector3(6.65f, 1.30f, 4.22f), new Vector3(4.75f, 1.02f, 2.85f), 44), 5), .4f);
             Point(luke, () => map.root.position);

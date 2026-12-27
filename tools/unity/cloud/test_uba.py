@@ -337,6 +337,25 @@ class WindowsReference(unittest.TestCase):
         with self.assertRaises(uba.Stop), contextlib.redirect_stdout(io.StringIO()):
             uba.target_ready(api)
 
+    def test_scene_replays_use_the_same_target_without_submissions(self):
+        for scene in ("town-drive", "dogfight"):
+            api = client()
+            api.select(uba.WINDOWS)
+            api.scene = scene
+            api.http.open.side_effect = [
+                response(item(buildtargetid=uba.WINDOWS)),
+                response(self.archive()),
+            ]
+            with tempfile.TemporaryDirectory() as temp, contextlib.redirect_stdout(io.StringIO()):
+                output = Path(temp) / "native.zip"
+                with self.assertRaisesRegex(uba.Stop, "older player"):
+                    uba.fetch(api, SHA, output, 4)
+                self.assertFalse(output.exists())
+            request, storage = [call.args[0] for call in api.http.open.call_args_list]
+            self.assertEqual(request.get_method(), "GET")
+            self.assertTrue(request.full_url.endswith("/first-contact-windows-x64/builds/4"))
+            self.assertEqual(storage, URL)
+
     def test_mismatch_or_incomplete_archive(self):
         for payload in (self.archive("0"*40), self.archive(omit="Game.exe"),
                         self.archive(omit="Game_Data/StreamingAssets/Story/motion.sda")):

@@ -17,9 +17,9 @@ node tools/clip/clip.mjs publish-offline ../sd-results artifacts/film "$BUILD_CO
 
 `verify-offline` reads the files locally. It checks the build, movie hash, dimensions, frame count and ordered events for each route.
 
-- First Contact starts in the bedroom, goes downstairs and reaches the completed map.
+- The Hum begins at the shared title with a disposable campaign. The chapter runs through the map, seven rings, landing, town choice, three bedtime taps and the Day 2 sunrise. The final edit keeps matching picture and audio intervals around all 29 markers. The older standalone bedroom recording still ends at the map.
 - Town Drive keeps both walks, both guided parking lanes, the stop sign, the two road checkpoints, the store pickup and the return home. The recorder pauses from 42 to 380 metres, 450 to 885 metres and 970 to 1,300 metres along the main road. The player continues to simulate and render through all three cuts. The 60 Hz simulation test estimates about 177.4 seconds of footage.
-- Dogfight records continuously through several enemy waves, victory and restart.
+- Dogfight records continuously through several enemy waves, victory and restart. Each take must include the playing engine and wind loops, a recorded roll and a recorded brake. Town Drive must show the spring steering moving in the cabin.
 
 The [verifier](offline-capture.mjs) checks each picture timestamp, allows H.264 frames to arrive out of display order and checks the AAC sample clock through the final frame. It decodes the movie to catch a blank or frozen third and silent audio. The source of the sound comes from the recorder’s report, either Unity AudioRenderer or the chapter’s Unity StoryVoice mix. Listen and watch to check how the sound matches the action.
 
@@ -28,7 +28,11 @@ The [verifier](offline-capture.mjs) checks each picture timestamp, allows H.264 
 
 `publish-offline` repeats the checks, verifies the copied bytes and refreshes the phone index in the local `lenovo/results` worktree. The labeled MP4 and `offline.json` receipt go in the new folder under `docs/reports/clips`. For a contact sheet, supply a final argument after the commit with 24 increasing, comma-separated frame numbers starting from zero. The tool decodes those frames from the verified MP4 and records the selection and JPEG hash. The scene list links each latest movie even if a newer run only has screenshots. The receipt retains the actual markers. Previous movies, comparisons and WebGL entries stay in the index. The command makes no commit or push.
 
-## First Contact in Unity WebGL
+## The Hum in Unity WebGL
+
+The [cloud runner](../unity/cloud/README.md) verifies all eleven beats, one note, the Day 2 reload and the saved map. Check its eight stills with `node tools/unity/check-hum-frames.mjs <folder>`. The offline film comes from the Windows export of the same revision.
+
+## Archived First Contact in Unity WebGL
 
 Extract one [cloud build](../../docs/reports/2026-12-26-cloud-targets/README.md) into an empty `unity/SpaceDragon/Builds/Web`. Keep `build-code-word.json` beside `index.html`. Serve the player with `node tools/unity/serve.mjs`. In a second shell, use the build's full Git revision from Unity for `SPACE_DRAGON_WEB_COMMIT` to check the served stamp against that build.
 

@@ -92,6 +92,7 @@ namespace SpaceDragon.FirstContact
             voice.Play("tick", .6f);
             yield return Say("m11", .1f);
             yield return Button(() => OnScreen(.588f, .683f) - Vector3.up * .15f, null, 7);
+            Recorded("town-selected", Press);
             voice.Play("ding", .8f);
             maria.EndGesture();
             Watch(lyla, () => OnScreen(.588f, .683f)); lyla.Feel("smile", 1); lyla.Feel("wide", .6f);
@@ -152,6 +153,7 @@ namespace SpaceDragon.FirstContact
                 fx.Burst(heart.position + Vector3.up * .1f, 5, Ice * .7f, .3f, .005f, .9f, -.1f);
                 yield return Wait(.16f);
             }
+            CheckChapterTake();
             luna.Feel("smile", .8f); luna.Feel("blinkL", .35f);
             yield return Wait(.3f);
             yield return Say("u10", .7f);
@@ -187,11 +189,13 @@ namespace SpaceDragon.FirstContact
             yield return Fading(1, 2.2f);
             light.Remove(gold);
             Banner("next", .20f, .5f); voice.Play("ding", .5f, .8f);
+            Recorded("next-chapter", banner == "next");
             yield return Wait(3.4f);
             Banner(null);
             yield return Wait(1.0f);
             voice.Hush(1.5f);
             yield return Wait(.6f);
+            EndChapterTake();
         }
 
         /// <summary>Puts everything back the way it was before the rocket.</summary>

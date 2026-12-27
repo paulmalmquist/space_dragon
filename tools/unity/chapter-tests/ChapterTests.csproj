@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <LangVersion>9.0</LangVersion>
+    <DefineConstants>$(DefineConstants);UNITY_EDITOR;UNITY_STANDALONE_WIN</DefineConstants>
+    <IsPackable>false</IsPackable>
+    <NoWarn>$(NoWarn);CS0649;CS0169;CS0414;CS0660;CS0661</NoWarn>
+    <Runtime>../../../unity/SpaceDragon/Assets/SpaceDragon/Runtime</Runtime>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="$(Runtime)/Story/*.cs" Link="Story/%(Filename)%(Extension)" />
+    <Compile Include="$(Runtime)/FirstContactProgress.cs;$(Runtime)/ContactBlocks.cs" />
+    <Compile Include="../walk-meter/Shim/*.cs" Link="Shim/%(Filename)%(Extension)" />
+    <Compile Include="../dogfight-statetest/Shim/UnityMathShim.cs;../contact-compile/InputShape.cs" />
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.11.1" />
+    <PackageReference Include="NUnit" Version="3.14.0" />
+    <PackageReference Include="NUnit3TestAdapter" Version="4.6.0" />
+  </ItemGroup>
+</Project>
