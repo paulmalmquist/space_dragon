@@ -1,6 +1,6 @@
 # Space Dragon · Phase 0 review
 
-Run these commands in Windows PowerShell from the root of `integrate/story-to-build`. Check the [Windows prerequisites](windows.md) first. Use the existing `unity/SpaceDragon` project, keep one Editor or player active at a time and use separate practice saves. See the [eight scene receipts](../../docs/reports/2026-12-21-phase-0/README.md) for routes and missing coverage. Automated input verifies behavior in the built game. The owner and family playtests stay separate.
+Run these commands in Windows PowerShell from the root of the game checkout. Fetch the latest refs first. Use `main` for the current Story rehearsal. The existing `integrate/story-to-build` checkout also works once it includes the current Unity and launcher changes. Check the [Windows prerequisites](windows.md) first. Use the existing `unity/SpaceDragon` project, keep one Editor or player active at a time and use separate practice saves. See the [eight scene receipts](../../docs/reports/2026-12-21-phase-0/README.md) for routes and missing coverage. Automated input verifies behavior in the built game. The owner and family playtests stay separate.
 
 ## Resume from a nudge
 
@@ -8,6 +8,7 @@ The agent runs [next.mjs](next.mjs) from the game repository root using Node 24.
 
 | Command | Scope |
 | --- | --- |
+| `node tools/phase0/next.mjs --revision` | Check the branch against its fetched remote and print the full commit. Both Windows launchers use this check. |
 | `node tools/phase0/next.mjs --plan` | List missing builds, unfinished rehearsals, captures and problems for the checked-out revision. |
 | `node tools/phase0/next.mjs --check` | Run Phase 0 tests, six .NET 8 suites including the campaign, three fictional family runs, traversal comparisons and five reference compiles. No Editor. |
 | `node tools/phase0/next.mjs --fresh` | Before building a new revision, move the last players and their evidence to `Space Dragon players` beside the checkout. Nothing is deleted and those games still open. |
@@ -15,9 +16,9 @@ The agent runs [next.mjs](next.mjs) from the game repository root using Node 24.
 
 **A new revision starts with `--fresh`.** The plan stops when the evidence on disk belongs to another revision, and it never builds over a player that is already there. Close every game and any File Explorer window showing `Builds` first, or Windows refuses the move. Then run `--plan` and `--run`.
 
-**To play,** double-click [Play Space Dragon.cmd](../../Play%20Space%20Dragon.cmd). Choose **1 · Space Dragon Story** to open the combined game. The seven standalone programs follow it. While new players build, it opens the ones that were set aside. `powershell.exe -NoProfile -ExecutionPolicy Bypass -File tools/play/menu.ps1 -List` prints the same list for an agent.
+**To play,** double-click [Play Space Dragon.cmd](../../Play%20Space%20Dragon.cmd). It opens Story when available. Pass `-All` to see the separate diagnostic players. While new players build, it opens the ones that were set aside. `powershell.exe -NoProfile -ExecutionPolicy Bypass -File tools/play/menu.ps1 -List` prints the same list for an agent.
 
-Use the details below for diagnosis or a targeted retry. The helper never switches branches, merges code, starts a server, or overwrites a movie. It checks the integration tip and changes to Unity or runner files on main. An interrupted helper may leave `artifacts/phase-0-review/next.lock`. Confirm the old process has stopped before removing that empty directory. For a failed scene, read its logs, repair it and use the existing scene selector. Run the helper again to resume.
+Use the details below for diagnosis or a targeted retry. The helper never switches branches, merges code, starts a server, or overwrites a movie. It rejects a detached checkout or a branch missing commits from its fetched tip. On the integration branch it also checks for Unity or launcher changes on `main`. An interrupted helper may leave `artifacts/phase-0-review/next.lock`. Confirm the old process has stopped before removing that empty directory. For a failed scene, read its logs, repair it and use the existing scene selector. Run the helper again to resume.
 
 A measured route can still have a failed check. The helper reads the driver logs and rejects failed routes, missing encounter counters and incomplete reloads. A movie on disk only prevents a retake. Complete the browser comparison, playback, privacy inspection and owner play separately.
 

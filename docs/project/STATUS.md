@@ -1,5 +1,7 @@
 # Current project state
 
+**December 27 · The Hum on main.** [Windows and WebGL](../reports/2026-12-27-daybreak/README.md) reached the playable Day 2 map and preserved progress across restarts. [ECHO](../reports/2026-12-27-cloud-films/README.md) recorded the chapter, Town Drive and Dogfight with game sound. The [Windows rehearsal](../../tools/phase0/windows.md) can now start from `main`. The player evidence belongs to the recorded revisions. The physical Lenovo run and The Passenger are still open.
+
 **December 26 · VECTOR** · [Dogfight and test environment checks](../reports/2026-12-26-vector/README.md). The Unity flight rules passed managed checks. The four-roll browser replay covers the Three.js reference. A stamped Unity Dogfight recording is pending.
 
 **SD-156 · December 25, 2026.** [Chapter one, "The Hum"](../engineering/THE_HUM.md), plays from the title to bed as one scene in Unity, about six minutes. IMPLEMENTED. VERIFIED by playing itself in the built player on a computer with no graphics card and no speakers, with [every scene looked at in pictures](../reports/2026-12-25-first-night/README.md). NOT TESTED: a person playing it, sound, frame rate on the Lenovo, a controller, and a fresh Unity build. A playable copy is on the Lenovo. The labs are no longer offered as things to play.

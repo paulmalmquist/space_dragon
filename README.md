@@ -2,6 +2,8 @@
 
 **[Watch Unity gameplay by scene](https://github.com/paulmalmquist/space_dragon/tree/lenovo/results/docs/reports/clips)** · [Identify a test build](REVIEW_ENVIRONMENTS.md#which-version-should-i-open). On Windows use [Play Space Dragon.cmd](Play%20Space%20Dragon.cmd) to start Story. For a Dogfight diagnostic, add `-All`, choose **4** and check the displayed revision. The web development menu opens the older Three.js and Babylon.js labs.
 
+Story opens **The Hum**. After bedtime, Play continues on the saved Space Blocks map on Day 2. [Watch the three recorded routes](docs/reports/2026-12-27-cloud-films/README.md) or [build Story from main on Windows](tools/phase0/windows.md). The Passenger is still ahead.
+
 A family of five accidentally receives rescue equipment sent with an SOS. They recover its scattered components around their familiar Florida town, assemble a giant mecha dragon, and choose to answer the call in another universe. Their supportive neighborhood cheers them on; a fictional across-the-street neighbor wants the dragon gone.
 
 **Town Drive diagnostics · Unity and C#.** On Windows, double-click [Start Space Dragon.cmd](Start%20Space%20Dragon.cmd) in a checkout with Unity 6000.6.7f1 installed and activated. It builds the current project and opens Town Drive. Double-click [Review Space Dragon.cmd](Review%20Space%20Dragon.cmd) to run the [17-view review](docs/reports/2026-12-19-native-immersion.md). For four MP4 clips from that player, use [Record Space Dragon.cmd](Record%20Space%20Dragon.cmd). The [home to Home Depot guide](docs/reports/2026-12-18-unity-journey.md) covers controls, first setup, checks and what remains unverified.

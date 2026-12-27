@@ -1,6 +1,6 @@
 # Phase 0 on the Windows review PC
 
-Use the `integrate/story-to-build` checkout. Close every Unity Editor and Space Dragon player. Keep local edits safe before running the generators. The runner rejects pending source edits in the Unity project, Unity tools, Phase 0 tools and launchers. It logs recognized generated assets, project settings and first-import metadata expansions that preserve the original GUID. Before a new revision, `node tools/phase0/next.mjs --fresh` keeps the last builds.
+Fetch from `origin` and use a current `main` checkout. Run `node tools/phase0/next.mjs --revision` to verify the branch and read the expected commit before opening Unity. An existing `integrate/story-to-build` checkout must also include the latest Unity and launcher changes on `main`. Close every Unity Editor and Space Dragon player. Keep local edits safe before running the generators. The runner rejects pending source edits in the Unity project, Unity tools, Phase 0 tools and launchers. It logs recognized generated assets, project settings and first-import metadata expansions that preserve the original GUID. Before a new revision, `node tools/phase0/next.mjs --fresh` keeps the last builds.
 
 Use Windows PowerShell 5.1, Git with Git LFS, Node 24 with npm, the .NET 8 SDK for engine-free checks, and FFmpeg with libx264 and ffprobe on PATH. Activate Unity 6000.6.7f1 in Hub with Windows and Web build support. Run from the repository root.
 

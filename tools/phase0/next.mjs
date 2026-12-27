@@ -19,7 +19,6 @@ const outcomes = driverOutcomes ?? (await local('player')).outcomes;
 const ids = Object.keys(exe);
 const players = ids.filter(id => id !== 'OrbitLab');
 const editor = '6000.6.7f1';
-const branch = 'integrate/story-to-build';
 const digest = bytes => createHash('sha256').update(bytes).digest('hex');
 const decode = bytes => JSON.parse(bytes.toString('utf8').replace(/^\uFEFF/,''));
 const read = path => decode(readFileSync(path));
@@ -353,19 +352,33 @@ function managed() {
 const git = (...args)=>execFileSync('git',args,{encoding:'utf8'}).trim();
 const idle = () => run('powershell.exe','-NoProfile','-NonInteractive','-Command',
   'if (Get-Process Unity,SpaceDragonStory,SpaceDragon,TownDrive,LukePlayground,LukeArena,RelayRun,SpaceDragonDogfight,SpaceDragonLaunch -ErrorAction SilentlyContinue | Where-Object { $_.Name -ne "Unity" -or $_.Path -notlike "*\\WindowsApps\\UnityTechnologies.UnityCLI_*\\app\\unity.exe" }) { exit 1 }; exit 0');
+// Shared by --run and the standalone PowerShell launcher. Use only fetched
+// remote refs so a rehearsal never changes the checkout or starts a network job.
+function checkCheckout(revision) {
+  const branch = git('branch','--show-current');
+  assert(branch==='main' || branch==='integrate/story-to-build','Use main or integrate/story-to-build.');
+  try {
+    git('merge-base','--is-ancestor','refs/remotes/origin/'+branch,revision);
+  } catch {
+    throw Error('Checkout is behind origin/'+branch+' or its history is missing. Fetch and check the branch.');
+  }
+  if (branch!=='main') {
+    // A documentation change alone on main does not invalidate a tested player.
+    const changes = git('diff','--name-only',revision+'...refs/remotes/origin/main','--',
+      'unity/SpaceDragon','tools/phase0','tools/unity','tools/play','Play Space Dragon.cmd',
+      'Run Phase 0.cmd','Record Space Dragon.cmd','Start Space Dragon.cmd');
+    assert(!changes,'Reconcile new Unity or runner changes before starting');
+  }
+  return branch;
+}
 function windows(revision) {
   assert(process.platform==='win32','Use --check here. Native runs require the Lenovo.');
+  const branch = checkCheckout(revision);
   const guard = () => {
-    assert(git('branch','--show-current')===branch && git('rev-parse','HEAD')===revision,'check the integration checkout');
+    assert(git('branch','--show-current')===branch && git('rev-parse','HEAD')===revision,'check the rehearsal checkout');
     assert(idle(),'another Editor or player is active');
   };
   guard();
-  git('merge-base','--is-ancestor','origin/'+branch,revision);
-  // A documentation update on main does not invalidate a tested player.
-  // Check changes introduced on main since the common base, not integration-only files.
-  const changes = git('diff','--name-only','HEAD...origin/main','--','unity/SpaceDragon',
-    'tools/phase0','tools/unity','tools/play','Play Space Dragon.cmd','Run Phase 0.cmd','Record Space Dragon.cmd');
-  assert(!changes,'Reconcile new Unity or runner changes before starting');
   const root = resolve('artifacts/phase-0-review');
   const lock = join(root,'next.lock');
   mkdirSync(root,{recursive:true});
@@ -410,7 +423,7 @@ function windows(revision) {
 }
 if (import.meta.main) {
   const mode = process.argv[2] ?? '--plan';
-  assert(process.argv.length <= 3 && ['--plan','--check','--run','--fresh'].includes(mode),'Use --plan, --check, --run or --fresh');
+  assert(process.argv.length <= 3 && ['--plan','--check','--run','--fresh','--revision'].includes(mode),'Use --plan, --check, --run, --fresh or --revision');
   if (mode==='--check') managed();
   else if (mode==='--fresh') {
     if (process.platform==='win32') assert(idle(),'another Editor or player is active');
@@ -419,7 +432,8 @@ if (import.meta.main) {
   }
   else {
     const revision = git('rev-parse','HEAD');
-    if (mode==='--run') windows(revision);
+    if (mode==='--revision') { checkCheckout(revision); console.log(revision); }
+    else if (mode==='--run') windows(revision);
     else console.log({revision,platform:process.platform,...plan(process.cwd(),revision)});
   }
 }

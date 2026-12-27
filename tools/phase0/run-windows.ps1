@@ -1,4 +1,4 @@
-# Windows PowerShell 5.1. Run from the integration checkout, outside the Editor.
+# Windows PowerShell 5.1. Run from the game checkout, outside the Editor.
 [CmdletBinding()]
 param(
     [string]$EditorPath,
@@ -109,9 +109,12 @@ function Assert-SourceClean {
 }
 function Test-Prerequisites {
     Assert-Idle
-    $report.revision = (git rev-parse HEAD)
-    if ($LASTEXITCODE -ne 0 -or $report.revision -notmatch '^[a-f0-9]{40}$') { throw 'Cannot identify Git revision.' }
-    if ((git branch --show-current) -ne 'integrate/story-to-build') { throw 'Use the integrate/story-to-build branch.' }
+    $report.node = (node --version)
+    if ($LASTEXITCODE -ne 0 -or $report.node -notmatch '^v24\.') { throw 'Install Node 24.' }
+    $report.revision = (node tools/phase0/next.mjs --revision)
+    if ($LASTEXITCODE -ne 0 -or $report.revision -notmatch '^[a-f0-9]{40}$') {
+        throw 'Cannot verify the checkout. Run node tools/phase0/next.mjs --revision for details.'
+    }
     Restore-Unselected
     Assert-SourceClean
 
@@ -124,8 +127,6 @@ function Test-Prerequisites {
         resolution = $(if ($screen) { "$($screen.CurrentHorizontalResolution)x$($screen.CurrentVerticalResolution)" })
         power = (powercfg.exe /getactivescheme | Out-String).Trim()
     }
-    $report.node = (node --version)
-    if ($LASTEXITCODE -ne 0 -or $report.node -notmatch '^v24\.') { throw 'Install Node 24.' }
     if (Get-Command dotnet -ErrorAction SilentlyContinue) {
         $report.dotnet = (dotnet --version)
         $report.net8 = [bool](dotnet --list-runtimes | Select-String '^Microsoft.NETCore.App 8\.')
