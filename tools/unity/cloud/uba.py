@@ -1,4 +1,4 @@
-"""Manual First Contact WebGL client. Never write Unity logs or credentials to disk.
+"""Manual First Contact client. Never write Unity logs or credentials to disk.
 
 API reference: https://docs.unity.com/en-us/oas-build-automation-client/2.0.0
 """
@@ -63,10 +63,17 @@ class Unity:
         self.auth = "Basic " + base64.b64encode(f"{key}:{secret}".encode()).decode()
         self.org = f"/orgs/{org}"
         self.project = f"{self.org}/projects/{project}"
-        self.target = f"{self.project}/buildtargets/{TARGET}"
-        self.builds = self.target + "/builds"
+        self.select(TARGET)
         self.http = urllib.request.build_opener(NoRedirect)
         self.redact = (*[env[key] for key in CONFIG], self.auth[6:])
+
+    def select(self, target_id):
+        if target_id not in (TARGET, WINDOWS):
+            raise Stop("Unknown First Contact target.")
+        self.target_id = target_id
+        self.label = "WebGL" if target_id == TARGET else "Windows x64"
+        self.target = f"{self.project}/buildtargets/{target_id}"
+        self.builds = self.target + "/builds"
 
     def request(self, path, method="GET", data=None):
         body = None if data is None else json.dumps(data).encode()
@@ -249,9 +256,10 @@ def target_ready(client):
     branch = scm.get("branch")
     if branch in (BRANCH, "build/unity-cloud"):
         print(f"Target branch {branch} · request will pin {BRANCH}")
+    platform = "webgl" if client.target_id == TARGET else "standalonewindows64"
     checks = {
-        "enabled WebGL target": target.get("enabled") is True and target.get("platform") == "webgl"
-                                and target.get("buildtargetid") == TARGET,
+        "enabled player target": target.get("enabled") is True and target.get("platform") == platform
+                                 and target.get("buildtargetid") == client.target_id,
         "branch": branch in (BRANCH, "build/unity-cloud"),
         "project path": (scm.get("subdirectory") or "").strip("/") == "unity/SpaceDragon",
         "Windows": settings.get("operatingSystemSelected") == "windows",
@@ -265,7 +273,7 @@ def target_ready(client):
     errors = [label for label, valid in checks.items() if not valid]
     if errors:
         raise Stop("Unverified target settings · " + ", ".join(errors))
-    print("Existing manual First Contact WebGL Windows Micro target confirmed.")
+    print(f"Existing manual First Contact {client.label} Windows Micro target confirmed.")
 
 
 def project_targets(client):
@@ -328,7 +336,7 @@ def open_archive(client, href):
 def download(client, item, revision, output):
     if item["buildStatus"] != "success" or item.get("lastBuiltRevision") != revision:
         raise Stop("No verified successful build for this revision.")
-    print(f"Downloading First Contact WebGL #{item['build']} · {revision[:12]}")
+    print(f"Downloading First Contact {client.label} #{item['build']} · {revision[:12]}")
     # Some storage providers supply a direct signed URL. Others wrap it in a
     # Unity API download resource. Never forward API credentials to storage.
     link = item["links"]["download_primary"]
@@ -345,7 +353,7 @@ def download(client, item, revision, output):
         if len(files) > 1:
             files = [f for f in files if (f.get("filename") or "").lower().endswith(".zip")]
         if len(files) != 1:
-            raise Stop("Expected one WebGL ZIP in the primary artifact.")
+            raise Stop("Expected one player ZIP in the primary artifact.")
         file = files[0]
         href = file.get("href") or ""
         print(f"Verified primary archive metadata · {int(file.get('size') or 0)} bytes")
@@ -366,12 +374,48 @@ def download(client, item, revision, output):
                 dest.write(chunk)
             dest.close()
             with zipfile.ZipFile(output) as archive:
-                if not any(Path(name).name == "index.html" for name in archive.namelist()):
+                if client.target_id == WINDOWS:
+                    verify_windows(archive, revision)
+                elif not any(Path(name).name == "index.html" for name in archive.namelist()):
                     raise Stop("Primary archive lacks a WebGL player.")
         except BaseException:
             dest.close()
             output.unlink(missing_ok=True)
             raise
+
+
+def verify_windows(archive, revision):
+    # Inspect without executing or extracting anything from the Windows ZIP.
+    files = {info.filename: info for info in archive.infolist() if info.file_size}
+    stamps = [name for name in files if Path(name).name == "build-code-word.json"]
+    if len(stamps) != 1 or files[stamps[0]].file_size > 2048:
+        raise Stop("Missing Windows build stamp.")
+    stamp = json.loads(archive.read(stamps[0]).decode("utf-8-sig"))
+    if stamp.get("commit") != revision or not re.fullmatch("[A-Z]{3,12}", stamp.get("codeWord", "")):
+        raise Stop("Windows player revision differs from the WebGL export.")
+    prefix = stamps[0][:-len("build-code-word.json")]
+    players = [name for name in files if name.startswith(prefix) and name.lower().endswith(".exe")
+               and "/" not in name[len(prefix):] and name[:-4] + "_Data/globalgamemanagers" in files]
+    if len(players) != 1 or prefix + "UnityPlayer.dll" not in files:
+        raise Stop("Missing Windows executable, player library or data folder.")
+    if players[0][:-4] + "_Data/StreamingAssets/Story/motion.sda" not in files:
+        raise Stop("Missing Windows chapter motion.")
+    print(f"Verified {stamp['codeWord']} · Unity Windows x64 · {revision[:12]} · player, data and chapter")
+
+
+def matching_web_revision(client, number):
+    # The native reference must follow an actual successful build on the
+    # integration branch. Never accept a free-form commit for a submission.
+    if number < 1 or client.target_id != TARGET:
+        raise Stop("Expected an existing WebGL build number.")
+    web = client.get(f"{client.builds}/{number}")
+    revision = web.get("lastBuiltRevision") or ""
+    if (web.get("build") != number or web.get("buildtargetid") != TARGET or
+            web.get("scmBranch") != BRANCH or web.get("buildStatus") != "success" or
+            not SHA.fullmatch(revision) or web.get("requestedRevision") != revision):
+        raise Stop("Expected a successful pinned WebGL export on build/together.")
+    print(f"Matching WebGL #{number} · {revision[:12]}")
+    return revision
 
 
 def validate(revision, output):
@@ -381,7 +425,7 @@ def validate(revision, output):
 
 def status_for(client, number, revision, *, existing=False):
     item = client.get(f"{client.builds}/{number}")
-    if (item["build"] != number or item["buildtargetid"] != TARGET
+    if (item["build"] != number or item["buildtargetid"] != client.target_id
             or item["buildStatus"] not in ACTIVE | DONE):
         raise Stop("Unexpected build, branch, revision or status.")
     if existing:
@@ -433,7 +477,7 @@ def build(client, revision, output):
                 continue
             status = item["buildStatus"]
             if status != previous:
-                print(f"First Contact WebGL #{number} · {revision[:12]} · {status}", flush=True)
+                print(f"First Contact {client.label} #{number} · {revision[:12]} · {status}", flush=True)
                 previous = status
             if status in DONE:
                 break
@@ -441,7 +485,7 @@ def build(client, revision, output):
         else:
             raise Cancel("Wall-time limit reached.")
     except Cancel:
-        print(f"Requesting cancellation of WebGL #{number}.", flush=True)
+        print(f"Requesting cancellation of {client.label} #{number}.", flush=True)
         with client.request(path, "DELETE") as response:
             if response.status != 204:
                 raise Stop("Cancellation not acknowledged.")
@@ -462,6 +506,9 @@ def main():
     commands = parser.add_subparsers(dest="command", required=True)
     commands.add_parser("logs").add_argument("--number", type=int)
     commands.add_parser("inspect")
+    native = commands.add_parser("windows")
+    native.add_argument("--web-number", type=int, required=True)
+    native.add_argument("--output", type=Path, required=True)
     for command in ("build", "fetch"):
         run = commands.add_parser(command)
         run.add_argument("--revision", required=True)
@@ -492,12 +539,24 @@ def main():
             except Exception as error:
                 failed = True
                 print(check.__name__, error if isinstance(error, Stop) else "Unexpected API response.")
+        # The native target is optional for WebGL. Check it without changing
+        # either saved configuration or submitting a second build.
+        try:
+            client.select(WINDOWS)
+            target_ready(client)
+        except (Stop, KeyError, TypeError) as error:
+            print("Windows x64 preflight ·", error if isinstance(error, Stop) else "Unexpected API response.")
         if failed:
             raise Stop("Preflight incomplete.")
     else:
         signal.signal(signal.SIGINT, interrupted)
         signal.signal(signal.SIGTERM, interrupted)
-        build(client, args.revision, args.output)
+        if args.command == "windows":
+            revision = matching_web_revision(client, args.web_number)
+            client.select(WINDOWS)
+        else:
+            revision = args.revision
+        build(client, revision, args.output)
 
 
 if __name__ == "__main__":

@@ -285,3 +285,60 @@ class Builds(unittest.TestCase):
             with self.assertRaises(uba.Stop):
                 uba.fetch(self.api, SHA, self.output, 4)
         self.assertTrue(all(r.get_method() == "GET" for r in self.requests()))
+
+
+class WindowsReference(unittest.TestCase):
+    @staticmethod
+    def archive(revision=SHA, omit=None):
+        data = io.BytesIO()
+        with zipfile.ZipFile(data, "w") as z:
+            z.writestr("player/build-code-word.json", json.dumps({"codeWord": "TEST", "commit": revision}))
+            for name in ("Game.exe", "UnityPlayer.dll", "Game_Data/globalgamemanagers",
+                         "Game_Data/StreamingAssets/Story/motion.sda"):
+                if name != omit:
+                    z.writestr("player/" + name, b"fixture")
+        return data.getvalue()
+
+    def test_matching_export_pins_native_submission_and_checks_the_player(self):
+        api = client()
+        native = json.load(target())
+        native.update(platform="standalonewindows64", buildtargetid=uba.WINDOWS)
+        api.http.open.side_effect = [
+            response(item()), response(native), *targets(), history(item()),
+            response([item(buildtargetid=uba.WINDOWS, buildStatus="queued")], 202),
+            response(item(buildtargetid=uba.WINDOWS)), history(item(), item(buildtargetid=uba.WINDOWS)),
+            response(self.archive()),
+        ]
+        with tempfile.TemporaryDirectory() as temp, contextlib.redirect_stdout(io.StringIO()) as out:
+            revision = uba.matching_web_revision(api, 4)
+            api.select(uba.WINDOWS)
+            uba.build(api, revision, Path(temp) / "native.zip")
+        [post] = [args.args[0] for args in api.http.open.call_args_list
+                  if not isinstance(args.args[0], str) and args.args[0].get_method() == "POST"]
+        self.assertTrue(post.full_url.endswith("/first-contact-windows-x64/builds"))
+        self.assertEqual(json.loads(post.data), {"branch": uba.BRANCH, "commit": SHA})
+        self.assertIn("Verified TEST · Unity Windows x64", out.getvalue())
+
+    def test_wrong_source_cannot_start_a_native_build(self):
+        for wrong in (item(scmBranch="other"), item(buildtargetid=uba.WINDOWS),
+                      item(buildStatus="started"), item(lastBuiltRevision="0"*40),
+                      item(build=1), item(requestedRevision="")):
+            api = client()
+            api.http.open.side_effect = [response(wrong)]
+            with self.assertRaises(uba.Stop):
+                uba.matching_web_revision(api, 4)
+            self.assertEqual(api.http.open.call_count, 1)
+            self.assertEqual(api.http.open.call_args.args[0].get_method(), "GET")
+
+    def test_wrong_target_does_not_submit(self):
+        api = client()
+        api.select(uba.WINDOWS)
+        api.http.open.side_effect = [target()]
+        with self.assertRaises(uba.Stop), contextlib.redirect_stdout(io.StringIO()):
+            uba.target_ready(api)
+
+    def test_mismatch_or_incomplete_archive(self):
+        for payload in (self.archive("0"*40), self.archive(omit="Game.exe"),
+                        self.archive(omit="Game_Data/StreamingAssets/Story/motion.sda")):
+            with zipfile.ZipFile(io.BytesIO(payload)) as archive, self.assertRaises(uba.Stop):
+                uba.verify_windows(archive, SHA)

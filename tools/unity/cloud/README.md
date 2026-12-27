@@ -45,3 +45,26 @@ gh run download "$RUN_ID" --name "unity-webgl-$RUN_ID" --dir "artifacts/unity/$R
 ```
 
 A successful run checks the stamped player, starts a loopback server, opens Chromium with SwiftShader and verifies the actual Unity WebGL snapshot through the scan, map, pause and reload. It saves five canvas stills, one silent recording and a report. The runnable ZIP stays out of the public artifacts. Check the pixels and gameplay before [putting the media on lenovo/results](../../clip/README.md). A browser pass cannot establish the native frame budget.
+
+## Compare furniture in the same export
+
+AURORA adds four pairs of original and candidate views under **Local comparison tools**. Use **Play** to put the originals back. The workflow recognizes the controls in the downloaded HTML and captures all eight additional images. A missing asset reports v0, which fails the request for a v1 screenshot. The browser also checks the matching camera poses and different frame hashes. Inspect both views before judging them.
+
+The existing night shift supplies the eight disabled assets and their provenance. The Editor verifies a pinned inventory during pre-export. The [offline staging check](../../night_shift/stage_unity.py) needs only Python. Use a separate scratch output for the optional standalone stage. Inputs inside the Unity project take priority over the root checkout.
+
+```sh
+python3 -B tools/night_shift/stage_unity.py --verify
+python3 -B tools/night_shift/test_stage_unity.py
+```
+
+The [workshop preview](../../asset-workshop/README.md) reads the newest complete, hash-checked set on `lenovo/results`. Review never changes live slots. The presentation-only switch `-nightShiftSlot home.desk` selects one imported slot on Windows. The other options are `home.sofa`, `home.shelves`, `home.tv`, `traffic.sedan`, `traffic.suv`, `traffic.van` and `dogfight.fighter`, each in its own prepared scene. A standalone Town Drive or Dogfight project must call `SpaceDragon.Editor.NightShiftImport.Prepare()` in the Editor after selecting URP and before export.
+
+## Prepare a matching Windows player
+
+The manual Windows operation uses the existing Windows x64 target. Pass the **WebGL** build number. It accepts only a successful pinned integration build, retrieves its revision from Unity, applies the shared cap and submits that revision. Replaying an ambiguous submission is unsafe. Inspect Unity history first.
+
+```sh
+gh workflow run first-contact-cloud.yml --ref build/together -f operation=windows -f build_number="$NUMBER"
+```
+
+The workflow checks the executable, data, chapter and stamp inside the archive without launching it. The executable stays in Unity Build Automation. On the Lenovo, extract that build and use the [home benchmark](../../../docs/reports/2026-12-26-cloud-targets/README.md#review-the-native-player) with recording off. Keep the raw intervals on the laptop. Only a real hardware run can establish the 16.7 ms p95 target.
