@@ -14,11 +14,11 @@ It starts when somebody pushes a change to the night shift's models or tools, to
 
 How models are made, checked and judged belongs to the night shift's tools. This folder only runs them somewhere else.
 
-## First Contact in the branch preview
+## First Contact, Town Drive and Dogfight in the branch preview
 
 Branch runs also read the furniture comparisons already published on [lenovo/results](https://github.com/paulmalmquist/space_dragon/tree/lenovo/results/docs/reports/clips). The page links to the original and candidate for the sofa, TV, desk and shelves, all from one Unity WebGL build. The pictures stay on that branch. The workshop only checks out the comparison PNGs and their [capture manifests](../clip/web-capture.mjs).
 
-The newest complete set wins. A missing file, wrong build label, changed hash, identical pair or symlink makes the workshop skip that entire set. When none qualify, the regular Blender page still works. Only branch previews include these links. The family's site and publication steps stay unchanged.
+The [Windows photo run](../unity/cloud/README.md#compare-moving-vehicles) adds the moving sedan, SUV, van and first enemy. Each vehicle pair comes from a single player with a matching subject and camera. Each engine keeps its newest complete set. A missing file, wrong build label, changed hash, identical pair or symlink makes the workshop skip that entire set. When none qualify, the regular Blender page still works. Only branch previews include these links. The family's site and publication steps stay unchanged.
 
 ## Run it on a Linux computer
 
@@ -39,7 +39,7 @@ Use a checkout of the build's source revision, Blender and an existing [night sh
 python3 tools/asset-workshop/review.py ../sd-results --commit "$(git rev-parse HEAD)" --reader "$READER" --model "$MODEL"
 ```
 
-The newest complete comparison must match the full source revision. Two independent readers take the night shift exam and then see the existing neutral Blender views alongside the real in-game PNGs, anonymously in both orders. The command prints a separate JSON receipt with build identity, image fingerprints and decisions. Temporary packets are removed on exit. The Blender votes and in-game defaults stay unchanged.
+The command reviews WebGL furniture by default. Append `--vehicles` for the four Windows pairs. The newest complete comparison for that engine must match the full source revision. Two independent readers take the night shift exam and then see the existing neutral Blender views alongside the real in-game PNGs, anonymously in both orders. The command prints a separate JSON receipt with build identity, image fingerprints and decisions. Temporary packets are removed on exit. The Blender votes and in-game defaults stay unchanged.
 
 ## What it can't do
 

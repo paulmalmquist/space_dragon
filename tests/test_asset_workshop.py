@@ -243,7 +243,7 @@ class InGameComparisons(unittest.TestCase):
 
     def test_separate_blind_review_uses_unchanged_anonymous_png_context(self):
         folder, manifest = self.fixture(26, "SAMPLE")
-        self.fixture(27, "NEWER", windows=True)
+        vehicles, windows = self.fixture(27, "NEWER", windows=True)
         expected = set(manifest["sha256"].values())
         work = self.root / "scratch"
         seen = []
@@ -258,6 +258,7 @@ class InGameComparisons(unittest.TestCase):
                 return
             self.assertEqual(cmd[:2], ["mock-reader", "exec"])
             self.assertNotIn("SAMPLE", kwargs["input"])
+            self.assertNotIn("NEWER", kwargs["input"])
             cwd = kwargs["cwd"]
             keys = json.loads(Path(cmd[cmd.index("--output-schema") + 1]).read_text())["required"]
             images = sorted(cwd.glob("image-*"))
@@ -278,8 +279,13 @@ class InGameComparisons(unittest.TestCase):
             with self.assertRaises(ValueError):
                 review.review(self.results, "0" * 40, "codex", "mock", work)
             receipt = review.review(self.results, manifest["commit"], "codex", "mock", work)
+            expected = set(windows["sha256"].values())
+            traffic = review.review(self.results, windows["commit"], "codex", "mock", self.root / "traffic",
+                                    sheet.VEHICLES)
+        self.assertEqual(traffic["capture"]["manifest"], vehicles.name + "/slot-review.json")
+        self.assertEqual(set(traffic["decisions"]), set(sheet.VEHICLES.slots))
         self.assertEqual(receipt["capture"]["manifest"], folder.name + "/first-contact.json")
-        self.assertEqual(len(seen), 4)
+        self.assertEqual(len(seen), 8)
         self.assertEqual(len(receipt["decisions"]), 4)
         self.assertTrue(all(not accepted for accepted, _ in receipt["decisions"].values()))
 
