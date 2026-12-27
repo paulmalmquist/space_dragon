@@ -1,6 +1,7 @@
 // One private family across three fresh processes. This is a persistence check,
 // independent of the eight standalone timing and film routes.
 import assert from 'node:assert/strict';
+import { writeHumReport } from './hum-timing.mjs';
 import { spawnSync } from 'node:child_process';
 import { lstatSync, mkdirSync, readFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
@@ -44,7 +45,7 @@ export function verify(root,row,info) {
   for (const step of steps) checkLog(folder,step,info);
 }
 
-export function rehearse(repo,runId,launch=spawnSync) {
+export function rehearse(repo,runId,launch=spawnSync, timeHum=false) {
   const file = join(repo,'unity/SpaceDragon/Builds',player);
   const info = JSON.parse(readFileSync(join(dirname(file),'build-receipt.json'),'utf8'));
   checkReceipt(info);
@@ -54,17 +55,21 @@ export function rehearse(repo,runId,launch=spawnSync) {
   mkdirSync(saves);
   for (const step of steps) {
     const args = ['-frontDoorRehearsal',String(step),'-logFile',join(folder,step+'.log'),
-      '-screen-fullscreen','0','-screen-width','1280','-screen-height','720'];
+      '-screen-fullscreen','0','-screen-width',timeHum ? '1366' : '1280','-screen-height',timeHum ? '768' : '720'];
+    if (timeHum && step === 1) args.push('-humTiming');
     const child = launch(file,args,{cwd:dirname(file),env:{...process.env,SD_FRONT_DOOR_OUTPUT:saves},
       timeout:900000,stdio:'ignore'});
     if (child.error) throw child.error;
     assert.equal(child.status,0,'story rehearsal failed at step '+step);
     checkLog(folder,step,info);
   }
+  if (timeHum) return writeHumReport(folder,info.buildGuid);
 }
 
 if (import.meta.main) {
   assert(process.platform==='win32' && process.argv.length===3,'Use the Windows runner with -Scenes FrontDoor.');
-  rehearse(resolve(import.meta.dirname,'../..'),process.argv[2]);
+  const timing = rehearse(resolve(import.meta.dirname,'../..'),process.argv[2],spawnSync,true);
+  console.log('The Hum', timing.result, '· indoor p95', timing.indoors.p95.toFixed(2),
+    'ms · first minute p99', timing.minute.p99.toFixed(2), 'ms · over 33 ms', timing.minute.over33);
   console.log('Space Dragon Story passed all three launches.');
 }

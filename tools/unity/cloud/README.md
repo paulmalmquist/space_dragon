@@ -78,6 +78,17 @@ python3 -B tools/night_shift/test_stage_unity.py
 
 The [workshop preview](../../asset-workshop/README.md) reads the newest complete, hash-checked set on `lenovo/results`. Review never changes live slots. The presentation-only switch `-nightShiftSlot home.desk` selects one imported slot on Windows. The other options are `home.sofa`, `home.shelves`, `home.tv`, `traffic.sedan`, `traffic.suv`, `traffic.van` and `dogfight.fighter`, each in its own prepared scene. A standalone Town Drive or Dogfight project must call `SpaceDragon.Editor.NightShiftImport.Prepare()` in the Editor after selecting URP and before export.
 
+## Recheck a completed Windows export
+
+Use the shared export number and the exact revision. This step only downloads the existing build.
+
+```sh
+gh workflow run first-contact-cloud.yml --ref build/together -f operation=rehearse \
+  -f build_number="$WINDOWS_NUMBER" -f revision="$COMMIT"
+```
+
+The Windows player must pass bedtime, the first sunrise and a second restart at the map. The runner checks each process exited successfully with the same build ID. Only a small JSON receipt leaves the runner. The disposable family save, logs and executable stay private. Players containing the live meter report per-beat cadence at 512 × 288 on software rendering. Older shared players report the three checks with no frame data. Use the [physical Windows run](../../phase0/windows.md) for the 1366 × 768 target.
+
 ## Prepare a matching Windows player
 
 The manual Windows operation uses the existing Windows x64 target. Pass the **WebGL** build number. It accepts only a successful pinned integration build, retrieves its revision from Unity, applies the shared cap and submits that revision. Replaying an ambiguous submission is unsafe. Inspect Unity history first.
