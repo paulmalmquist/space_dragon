@@ -1,0 +1,22 @@
+{
+  "comment": "Public area for the Town Drive's OpenStreetMap layout. The origin is the drive's existing origin, read from the file named below, so no new home location is written here. Schools are generic and placed by the pipeline, never at a real school (Paul, December 27, 2026: \"Use placeholders\"). A private copy of this file with other errands can live in tools/osm_town/private/, which git ignores.",
+  "origin": {"file": "src/game/drive/neighborhood-source.json"},
+  "bbox": {"south": 26.548, "west": -80.178, "north": 26.602, "east": -80.112},
+  "schoolExclusionM": 1000,
+  "schoolClearanceM": 45,
+  "schoolSpacingM": 800,
+  "homeClearanceM": 300,
+  "minRoads": 200,
+  "stops": {
+    "home": {"label": "Home"},
+    "errands": [
+      {"role": "errand-groceries", "label": "The grocery store", "tags": {"shop": "supermarket"}},
+      {"role": "errand-garden-center", "label": "The Home Depot garden center", "tags": {"shop": "doityourself"}, "nameContains": "Home Depot", "public": true}
+    ],
+    "genericSchools": [
+      {"role": "school-girls", "label": "The girls' school"},
+      {"role": "school-luke", "label": "Luke's school"}
+    ]
+  },
+  "route": {"order": ["home", "errand-groceries", "errand-garden-center", "school-girls", "school-luke", "home"]}
+}

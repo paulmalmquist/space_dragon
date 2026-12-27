@@ -38,3 +38,6 @@ unity/SpaceDragon/Assets/SpaceDragon/Generated/NightShiftStage/
 unity/SpaceDragon/Assets/SpaceDragon/Generated/NightShiftStage.meta
 unity/SpaceDragon/Assets/SpaceDragon/Generated/StreetProps/
 unity/SpaceDragon/Assets/SpaceDragon/Generated/StreetProps.meta
+
+# OpenStreetMap layout: private area configs, deny lists and raw downloads stay on the machine.
+tools/osm_town/private/
