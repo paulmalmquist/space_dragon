@@ -5,6 +5,7 @@ API reference: https://docs.unity.com/en-us/oas-build-automation-client/2.0.0
 import argparse
 import base64
 from datetime import datetime, timezone
+from email.utils import parsedate_to_datetime
 import http.client
 import json
 import math
@@ -73,11 +74,34 @@ class Unity:
         req.add_unredirected_header("Authorization", self.auth)
         if data is not None:
             req.add_header("Content-Type", "application/json")
+        # A running build can briefly rate-limit access to logs. Reissue only GETs.
+        for attempt in range(3):
+            try:
+                return self._open(req, method)
+            except Retry as error:
+                if method != "GET" or attempt == 2:
+                    raise
+                delay = getattr(error, "retry_after", None)
+                if delay is None:
+                    delay = 15 * (attempt + 1)
+                if delay > 60:
+                    raise Stop("Unity requested a longer wait. Retry this read later.") from None
+                time.sleep(delay)
+
+    def _open(self, req, method):
         try:
             return self.http.open(req, timeout=30)
         except urllib.error.HTTPError as e:
             if method == "GET" and e.code in (408, 429, 500, 502, 503, 504):
-                raise Retry(f"Temporary Unity API error {e.code}.") from None
+                error = Retry(f"Temporary Unity API error {e.code}.")
+                after = e.headers.get("Retry-After")
+                if after:
+                    try:
+                        error.retry_after = (int(after) if after.isdigit() else
+                                             max(1, math.ceil(parsedate_to_datetime(after).timestamp() - time.time())))
+                    except (TypeError, ValueError, OverflowError):
+                        pass
+                raise error from None
             raise Stop(f"Unity API returned HTTP {e.code}.") from None
         except OSError:
             raise Retry("Could not reach Unity API.") from None
@@ -406,6 +430,8 @@ def main():
                     remaining(client, report=True)
                 else:
                     check(client)
+            except Busy:
+                print("A build is running. The displayed total excludes unfinished builds.")
             except Exception as error:
                 failed = True
                 print(check.__name__, error if isinstance(error, Stop) else "Unexpected API response.")

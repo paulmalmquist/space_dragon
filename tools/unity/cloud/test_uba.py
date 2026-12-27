@@ -51,6 +51,24 @@ class Logs(unittest.TestCase):
         self.assertEqual(api.http.open.call_count, 3)
         self.assertNotIn("private", out.getvalue())
 
+    @patch("uba.time.sleep")
+    def test_rate_limited_log_read_honors_retry_after(self, sleep):
+        api = client()
+        api.http.open.side_effect = [
+            HTTPError("private", 429, "private", {"Retry-After": "49"}, None),
+            response(b"Game.cs(1,2): error CS0246: 'UnityEditor'"),
+        ]
+        with contextlib.redirect_stdout(io.StringIO()):
+            uba.diagnostics(api, 1)
+        sleep.assert_called_once_with(49)
+
+    def test_failed_submission_never_repeats(self):
+        api = client()
+        api.http.open.side_effect = HTTPError("private", 503, "private", {}, None)
+        with self.assertRaises(uba.Stop):
+            api.request(api.builds, "POST", {"branch": uba.BRANCH})
+        api.http.open.assert_called_once()
+
     def test_missing_configuration_fails_closed(self):
         with self.assertRaises(uba.Stop):
             uba.Unity({})
