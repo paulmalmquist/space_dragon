@@ -75,7 +75,9 @@ jobs:
       - name: Allow a street prop in the game only if it won its blind vote
         run: python3 -B tools/night_shift/test_street.py -v
       - name: Check the screenshot judge scores known pictures the right way
-        run: python3 -B tools/screenshot_judge/test_judge.py -v
+        run: |
+          pip install --quiet --disable-pip-version-check --break-system-packages numpy==2.5.3 pillow==13.0.0
+          python3 -B tools/screenshot_judge/test_judge.py -v
       - name: Check Unity Automation limits and log handling without contacting Unity
         run: python3 -B -m unittest discover -s tools/unity/cloud -v
       - name: Compile the First Contact WebGL path against reference assemblies
