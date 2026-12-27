@@ -5,6 +5,8 @@ using System.IO;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
+[assembly: System.Runtime.CompilerServices.InternalsVisibleTo("SpaceDragon.FirstContact")]
+
 namespace SpaceDragon.FirstContact
 {
     /// <summary>

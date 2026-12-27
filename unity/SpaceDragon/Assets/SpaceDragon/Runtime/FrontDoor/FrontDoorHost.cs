@@ -37,7 +37,11 @@ namespace SpaceDragon.FrontDoor
 
         void Awake()
         {
+#if UNITY_EDITOR || UNITY_STANDALONE_WIN
             string[] args = Environment.GetCommandLineArgs();
+#else
+            string[] args = Array.Empty<string>();
+#endif
             root = Path.Combine(Application.persistentDataPath, "story");
             if (!PrepareRehearsal(args)) return;
             sound = rehearsal != 0 || PlayerPrefs.GetInt(Pref + "sound", 1) == 1;

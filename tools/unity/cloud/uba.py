@@ -21,6 +21,7 @@ import zipfile
 
 API = "https://build-automation.services.api.unity.com/v2"
 TARGET = "first-contact-webgl"
+WINDOWS = "first-contact-windows-x64"
 BRANCH = "build/together"
 SHA = re.compile(r"[0-9a-f]{40}")
 CONFIG = ("UNITY_KEY_ID", "UNITY_SECRET_KEY", "UNITY_ORG_ID", "UNITY_PROJECT_ID")
@@ -128,7 +129,7 @@ def remaining(client, *, report=False):
     # The cap is project-wide. Include deleted builds, every platform and every
     # page. Charge a build straddling the UTC month boundary to both months.
     month = datetime.now(timezone.utc).replace(day=1, hour=0, minute=0, second=0, microsecond=0)
-    page, total, used, seen = 1, None, 0, set()
+    page, total, used, seen, active = 1, None, 0, set(), False
     while True:
         path = f"{client.project}/buildtargets/_all/builds?showDeleted=true&per_page=100&page={page}"
         with client.request(path) as response:
@@ -139,22 +140,32 @@ def remaining(client, *, report=False):
         total = count
         for item in rows:
             identity = item["buildtargetid"], item["build"]
-            if identity in seen or item["buildStatus"] not in DONE:
-                raise Stop("Another build is active or build history is inconsistent.")
+            status = item["buildStatus"]
+            if report and type(item["build"]) is int:
+                revision = item.get("lastBuiltRevision") or item.get("requestedRevision") or ""
+                short = revision[:12] if SHA.fullmatch(revision) else "unverified revision"
+                state = status if status in DONE | ACTIVE else "unknown"
+                name = identity[0] if identity[0] in (TARGET, WINDOWS) else "other target"
+                print(f"{name} #{item['build']} · {short} · {state}")
+            if identity in seen:
+                raise Stop("Duplicate build record. Could not verify complete history.")
             seen.add(identity)
+            if status not in DONE:
+                active = True
+                continue
             finished = datetime.fromisoformat(item["finished"].replace("Z", "+00:00"))
             if finished >= month:
                 used += minutes(item)
-                if report and item["buildtargetid"] == TARGET and type(item["build"]) is int:
-                    revision = item.get("lastBuiltRevision") or ""
-                    short = revision[:12] if SHA.fullmatch(revision) else "unverified revision"
-                    print(f"WebGL #{item['build']} · {short} · {item['buildStatus']} · {minutes(item)} min")
+                if report:
+                    print(f"  {minutes(item)} min")
         if len(seen) == total:
             break
         if len(seen) > total:
             raise Stop("Unexpected build history size.")
         page += 1
     print(f"Project this month · {used}/{LIMIT} minutes used · {max(0, LIMIT-used)} left")
+    if active:
+        raise Stop("Another build is active or its state is unknown.")
     return LIMIT - used
 
 
@@ -185,10 +196,19 @@ def target_ready(client):
 
 
 def free_tier(client):
-    tier = client.get(client.org + "/free-tier-status")
-    if tier.get("isFreeTier") is not True or tier.get("freeTierLimitReached") is not False:
-        raise Stop("Free Unity build allowance unavailable or unverified.")
-    print("Unity confirms free tier with available allowance.")
+    # The configured service account has project scope only. The project's
+    # documented baseline was 0 of 200 Windows minutes before these targets ran.
+    targets = client.get(client.project + "/buildtargets")
+    ids = {target["buildtargetid"] for target in targets}
+    print(f"{len(targets)} Unity targets · WebGL {TARGET in ids} · Windows x64 {WINDOWS in ids}")
+    if TARGET not in ids or ids - {TARGET, WINDOWS}:
+        raise Stop("Unexpected project build targets.")
+    plan = client.get(client.project + "/billingplan")["effective"]
+    if plan.get("label") in ("Personal", "Unity Personal", "Production Build", "Build Automation", "Free"):
+        print("Project plan · " + plan["label"])
+    if plan.get("buildingDisabled") or "free" not in plan.get("label", "").lower():
+        raise Stop("Free project plan unavailable or unverified.")
+    print("Unity confirms free project plan.")
 
 
 def preflight(client):
