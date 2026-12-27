@@ -39,10 +39,23 @@ The original summary archive matched SHA-256 `1a55d0db16d792797c6f28f2a730cd6fa4
 
 ## REVIEWED and NOT TESTED
 
-Automated play only. No human review or measured laptop frame rates. The installation retry and landing changes are newer than this export. The browser reload is a separate check. No new assets, licenses, accounts or services.
+Automated play only. No human review or measured laptop frame rates. The installation retry and landing changes are newer than this export. The browser reload is covered below. No new assets, licenses, accounts or services.
 
 ## ECHO follow-up · offline sound
 
 Both non-chapter films stopped in `ReadListener` on DAYBREAK before a first picture was written. [Town Drive](https://github.com/paulmalmquist/space_dragon/actions/runs/52059106748) reached the hall. [Dogfight](https://github.com/paulmalmquist/space_dragon/actions/runs/52059110265) started the recorded loops. The chapter used its separate StoryVoice path.
 
 ECHO renders the two scenes' own sound events into 800 stereo pairs per step. All ten original WAVs passed the production decoder and emitted the expected number of blocks with audible output overall in a local check. The software Town Drive harness advanced the route and all three sound layers over 17,692 ticks with Unity components and rendering replaced by stand-ins. All 7,046 omitted road ticks advanced the mix. The other 10,646 ticks retained 8,516,800 stereo pairs, enough for 177.43 seconds. The encoder now rejects a missing sample pair, a substituted channel layout or a changed clock before FFmpeg starts. These are simulations and checks on source recordings. The two real player captures still need verification.
+
+## WebGL #7 · verified in Chromium
+
+[Unity 6000.6.7f1](https://github.com/paulmalmquist/space_dragon/actions/runs/52057315100) exported the same 9636292 source as Windows #3. The player ran in software Chromium with OpenGLES3. All 11 chapter beats ran. The report had zero browser errors and zero external requests. The [eight images](https://github.com/paulmalmquist/space_dragon/tree/lenovo/results/docs/reports/clips/2026-12-27T05-14-15-067Z-DAYBREAK-Unity-WebGL-963629259ce4-first-contact) are direct canvas captures. The first includes the automatic release notes over the title.
+
+| Checkpoint | Observed result |
+| --- | --- |
+| First launch | Day 1 title, zero pieces and notes. Play opened The Hum. Pause held the chapter clock still. |
+| Mid-flight reload | Returned to beat 8 on Day 1 with the pod and map saved, still zero chapter rewards. |
+| After bedtime | Day 2 title, one piece, one note. Reload preserved the pending sunrise. |
+| Morning and next restart | Opened Space Blocks with controls ready, the home active and the map saved. Restart opened the same map without another sunrise or reward. |
+
+The Actions archive matched SHA-256 `4e7236c4275a6593d2ac3adf5d10dfe75000722c545fa26655f02e72db354016`. The local frame check returned eight pictures and eleven beats. The publisher checked each PNG against the player's hash. The public folder contains the pictures and the allowlisted receipt. Game builds, raw logs and saves stay out of the gallery.
