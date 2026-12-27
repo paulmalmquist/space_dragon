@@ -1,12 +1,16 @@
 #if UNITY_CLOUD_BUILD
 using System.IO;
+using System.Linq;
 using SpaceDragon.Editor;
+using SpaceDragon.FrontDoor.Editor;
 using UnityEditor;
 using UnityEditor.Build;
 
 public sealed class SpaceDragonCloud : BuildPlayerProcessor
 {
     const string FirstContactBuild = "SpaceDragonCloud.FirstContact";
+
+    static readonly string[] Scenes = { FrontDoorProject.Title, FirstContactProject.ScenePath };
 
     // Both cloud targets use this pre-export method. Unity owns the player build.
     public static void PreExport()
@@ -16,7 +20,11 @@ public sealed class SpaceDragonCloud : BuildPlayerProcessor
             throw new BuildFailedException("First Contact requires WebGL or Windows x64.");
 
         FirstContactProject.Setup();
+        if (target == BuildTarget.WebGL) SpaceDragonWebStory.Prepare();
         NightShiftImport.Prepare();
+        FrontDoorProject.GenerateTitle();
+        EditorBuildSettings.scenes = Scenes.Select(path => new EditorBuildSettingsScene(path, true)).ToArray();
+        PlayerSettings.productName = "Space Dragon Story";
         SessionState.SetBool(FirstContactBuild, true);
     }
 
@@ -26,9 +34,8 @@ public sealed class SpaceDragonCloud : BuildPlayerProcessor
         if (!SessionState.GetBool(FirstContactBuild, false)) return;
         SessionState.EraseBool(FirstContactBuild);
         var options = context.BuildPlayerOptions;
-        if (options.scenes == null || options.scenes.Length != 1 ||
-            options.scenes[0].Replace('\\', '/') != FirstContactProject.ScenePath)
-            throw new BuildFailedException("Expected only First Contact. Check the cloud scene override.");
+        if (options.scenes == null || !options.scenes.Select(path => path.Replace('\\', '/')).SequenceEqual(Scenes))
+            throw new BuildFailedException("Expected the title followed by First Contact. Check the cloud scene override.");
         if (options.target != BuildTarget.StandaloneWindows64) return;
 
         // StoryFiles.Present uses this file to choose chapter one at launch.

@@ -19,7 +19,7 @@ namespace SpaceDragon.FrontDoor.Editor
     // own build indices stay independent, including the two-scene launch player.
     public static class FrontDoorProject
     {
-        const string Title = FirstContactProject.Generated + "/FrontDoor.unity";
+        public const string Title = FirstContactProject.Generated + "/FrontDoor.unity";
         const string Folder = "Builds/FrontDoorWindows";
         const string Output = Folder + "/SpaceDragonStory.exe";
         const BuildTarget Target = BuildTarget.StandaloneWindows64;
@@ -66,9 +66,18 @@ namespace SpaceDragon.FrontDoor.Editor
             }
         }
 
-        static void GenerateScenes()
+        public static void GenerateTitle()
         {
             PrepareTitlePictures();
+            // FrontDoorHost bootstraps only when this scene opens. Keep the title
+            // free of duplicate cameras, listeners and persistent scene objects.
+            var title = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
+            if (!EditorSceneManager.SaveScene(title, Title)) throw new IOException("Cannot save " + Title);
+            AssetDatabase.SaveAssets();
+        }
+
+        static void GenerateScenes()
+        {
             // These generators verify their inputs and regenerate their own scene
             // data. First Contact creates the shared renderer needed by the rest.
             FirstContactProject.Setup();
@@ -79,11 +88,7 @@ namespace SpaceDragon.FrontDoor.Editor
             DogfightProject.Setup();
             LaunchLabProject.Setup();
 
-            // FrontDoorHost bootstraps only when this scene opens. Keep the title
-            // free of duplicate cameras, listeners and persistent scene objects.
-            var title = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
-            if (!EditorSceneManager.SaveScene(title, Title)) throw new IOException("Cannot save " + Title);
-            AssetDatabase.SaveAssets();
+            GenerateTitle();
             foreach (var path in Scenes)
                 if (AssetDatabase.LoadAssetAtPath<SceneAsset>(path) == null)
                     throw new BuildFailedException("Missing generated scene " + path);
