@@ -68,6 +68,7 @@ CSharpCompilation Compile(string name, bool native = false)
         shapes.Add(name == story ? "story-compile/EngineShape.cs" : rendering);
     if (name is "SpaceDragon.LaunchLab" or "SpaceDragon.TownDrive.Runtime")
         shapes.Add("journey-compile/Stubs/JourneyStubs.cs");
+    if (native && name == "SpaceDragon.Dogfight") shapes.Add("dogfight-compile/Stubs/FlightInputStubs.cs");
     if (native && name == story) shapes.Add("story-compile/StoryEngine.cs");
     IEnumerable<string> sources = files[name];
     if (native && name == story) sources = sources.Where(p => Path.GetFileName(p) != "StoryEngine.cs");
@@ -101,11 +102,16 @@ if (!definitions[story].Enabled("WindowsStandalone64", windows) ||
 if (!definitions[story].references.Contains("Unity.RenderPipelines.Core.Runtime") ||
     !modules.TryGetProperty("com.unity.render-pipelines.universal", out _))
     Error("StoryLook requires SRP Core and the Universal Render Pipeline package.");
+if (players.Contains(definitions["SpaceDragon.OfflineFilm"]) ||
+    !definitions["SpaceDragon.OfflineFilm"].Enabled("WindowsStandalone64", windows))
+    Error("Offline capture must be available on Windows and excluded from WebGL.");
 foreach (var asm in players) Compile(asm.name);
 Compile(tests);
 Compile(contact, native: true);
+Compile("SpaceDragon.TownDrive.Runtime", native: true);
+Compile("SpaceDragon.Dogfight", native: true);
 Console.WriteLine($"WebGL: {players.Count} player assemblies, {players.Sum(a => files[a.name].Count)} sources. " +
-    $"Also checked Windows First Contact, Story and the Dogfight test boundary. {failures} errors.");
+    $"Also checked Windows First Contact, Story, Town Drive, Dogfight, offline capture and the Dogfight test boundary. {failures} errors.");
 return failures == 0 ? 0 : 1;
 
 sealed class Assembly

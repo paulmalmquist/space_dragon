@@ -7,6 +7,11 @@ on:
         type: choice
         options: [inspect, logs, build, fetch, windows, film, refilm]
         default: inspect
+      film_width:
+        description: Windows offline capture width
+        type: choice
+        options: ['960', '768', '640', '1280']
+        default: '960'
       build_number:
         description: WebGL build number for fetch, windows or logs. Windows build number for refilm.
         type: string
@@ -207,6 +212,8 @@ jobs:
           if ((Get-FileHash ffmpeg.zip -Algorithm SHA256).Hash -ne 'e2aaeaa0fdbc397d4794828086424d4aaa2102cef1fb6874f6ffd29c0b88b673') { throw 'Unexpected FFmpeg archive' }
           Expand-Archive ffmpeg.zip -DestinationPath codecs
           (Resolve-Path 'codecs/ffmpeg-8.0.1-essentials_build/bin').Path >> $env:GITHUB_PATH
+      - name: Check JPEG conversion and exact AAC duration on this runner
+        run: python -B -m unittest discover -s tools/unity/cloud -p test_film.py
       - name: Build once or retrieve a completed Windows player by commit
         env:
           UNITY_KEY_ID: ${{ secrets.UNITY_KEY_ID }}
@@ -222,7 +229,9 @@ jobs:
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           Get-Content usage.txt | Where-Object { $_ -match '^(Project this month|Build [0-9]+ ·|Verified [A-Z]+ · Unity|First Contact Windows x64 #)' } >> $env:GITHUB_STEP_SUMMARY
       - name: Play from the bedroom to the completed map at one step per picture
-        run: python -u tools/unity/cloud/film.py record $env:REVISION
+        env:
+          FILM_WIDTH: ${{ inputs.film_width || '960' }}
+        run: python -u tools/unity/cloud/film.py record $env:REVISION --width $env:FILM_WIDTH
       - name: Encode the 60 fps film and the game soundtrack
         run: python -u tools/unity/cloud/film.py encode $env:REVISION
       - name: Verify gameplay markers and every picture and sound timestamp
