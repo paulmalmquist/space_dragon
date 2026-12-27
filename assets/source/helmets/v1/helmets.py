@@ -227,20 +227,24 @@ def stage():
     top = bpy.context.active_object
     top.name = 'top'
     top.data.energy, top.data.size = 120, 1.0
-    bpy.ops.object.light_add(type='AREA', location=(-1.2, -1.6, 1.4))
+    # The key light moves with the camera, 40 degrees to its left and above, as a product photographer would
+    # set it for every shot, so the back of a helmet is lit the way its front is.
+    bpy.ops.object.light_add(type='AREA')
     key = bpy.context.active_object
+    key.name = 'key'
     key.data.energy, key.data.size = 110, 1.2
-    key.rotation_euler = (math.radians(55), 0, math.radians(-37))
-    bpy.ops.object.light_add(type='AREA', location=(1.3, 1.5, 1.1))
-    rim = bpy.context.active_object
-    rim.name = 'rim'
-    rim.data.energy, rim.data.size = 70, 1.0
-    rim.rotation_euler = (math.radians(-55), 0, math.radians(-140))
     bpy.ops.object.camera_add()
     camera = bpy.context.active_object
     camera.data.lens = 70
     scene.camera = camera
     return camera, floor
+
+
+def light_for(centre, turn):
+    key = bpy.data.objects['key']
+    t, e = math.radians(turn - 40), math.radians(42)
+    key.location = centre + Vector((math.sin(t) * math.cos(e), -math.cos(t) * math.cos(e), math.sin(e))) * 2.2
+    key.rotation_euler = (centre - key.location).to_track_quat('-Z', 'Y').to_euler()
 
 
 def aim(camera, centre, reach, turn, tilt, aspect=600 / 480):
@@ -279,6 +283,7 @@ def main():
         centre, reach = (low + high) / 2, (high - low).length / 2
         for view, (turn, tilt) in VIEWS.items():
             aim(camera, centre, reach, turn, tilt)
+            light_for(centre, turn)
             bpy.context.scene.render.filepath = str(out / 'views' / f'{member}-{view}.png')
             bpy.ops.render.render(write_still=True)
     # All five, side by side, for Paul to see at once.
@@ -293,6 +298,7 @@ def main():
     scene.render.resolution_x, scene.render.resolution_y = 1400, 480
     camera.data.lens = 60
     aim(camera, (low + high) / 2, (high - low).length / 2, -12, 9, 1400 / 480)
+    light_for((low + high) / 2, -12)
     scene.render.filepath = str(out / 'lineup.png')
     bpy.ops.render.render(write_still=True)
     (out / 'facts.json').write_text(json.dumps(facts, indent=2))
