@@ -292,6 +292,31 @@ def preflight(client):
     return min(35, available) * 60
 
 
+def open_archive(client, href):
+    # Unity Version Control uses regional Plastic SCM HTTPS ports. Validate
+    # every storage redirect separately, without any Unity API headers.
+    for _ in range(4):
+        url = urllib.parse.urlsplit(href)
+        host = url.hostname or ""
+        plastic = host == "plasticscm.com" or host.endswith(".plasticscm.com")
+        storage = any(host == domain or host.endswith("." + domain)
+                      for domain in ("storage.googleapis.com", "blob.core.windows.net"))
+        if (url.scheme != "https" or url.username is not None or
+                not (plastic or (storage and url.port in (None, 443)))):
+            provider = ".".join(host.split(".")[-2:])
+            if not re.fullmatch(r"[a-z]{2,32}\.[a-z]{2,10}", provider):
+                provider = "unknown"
+            raise Stop(f"Unexpected storage provider ({provider}) for primary build archive.")
+        try:
+            return client.http.open(href, timeout=90)
+        except urllib.error.HTTPError as error:
+            with error:
+                if error.code not in (301, 302, 303, 307, 308) or not error.headers.get("Location"):
+                    raise Stop(f"Unity archive storage returned HTTP {error.code}.") from None
+                href = urllib.parse.urljoin(href, error.headers["Location"])
+    raise Stop("Too many Unity archive redirects.")
+
+
 def download(client, item, revision, output):
     if item["buildStatus"] != "success" or item.get("lastBuiltRevision") != revision:
         raise Stop("No verified successful build for this revision.")
@@ -325,17 +350,7 @@ def download(client, item, revision, output):
                 if response.status != 303:
                     raise Stop("Expected Unity to issue a signed download URL.")
                 href = json.load(response)
-    url = urllib.parse.urlsplit(href)
-    # Unity Version Control serves this project's archives from Plastic SCM.
-    domains = ("plasticscm.com", "storage.googleapis.com", "blob.core.windows.net")
-    host = url.hostname or ""
-    if (url.scheme != "https" or url.username is not None or url.port not in (None, 443)
-            or not any(host == domain or host.endswith("." + domain) for domain in domains)):
-        provider = ".".join(host.split(".")[-2:])
-        if not re.fullmatch(r"[a-z]{2,32}\.[a-z]{2,10}", provider):
-            provider = "unknown"
-        raise Stop(f"Unexpected storage provider ({provider}) for primary build archive.")
-    with client.http.open(href, timeout=90) as source, output.open("xb") as dest:
+    with open_archive(client, href) as source, output.open("xb") as dest:
         try:
             while chunk := source.read(1024 * 1024):
                 if dest.tell() + len(chunk) > 2 * 1024**3:

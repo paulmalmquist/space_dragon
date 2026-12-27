@@ -226,10 +226,17 @@ class Builds(unittest.TestCase):
             self.run_build(*start(), response(item(lastBuiltRevision="0"*40)), history(item()))
         self.assertFalse(self.output.exists())
 
+    def test_storage_redirects_are_revalidated_without_credentials(self):
+        redirect = HTTPError("private", 302, "private", {"Location": "https://example.org/"}, io.BytesIO())
+        self.api.http.open.side_effect = [redirect]
+        with self.assertRaisesRegex(uba.Stop, "storage provider"):
+            uba.open_archive(self.api, URL)
+        self.assertEqual(self.requests(), [URL])
+
     def test_internal_download_uses_only_the_selected_project_then_drops_authorization(self):
         link = {"href": "https://example.org/other/not-a-filename", "redirect": True}
         artifact = {"primary": True, "files": [{"filename": "Player.zip", "redirect": True}]}
-        plastic = "https://download.plasticscm.com/archive?signature=private"
+        plastic = "https://download.plasticscm.com:8087/archive?signature=private"
         source = HTTPError("private", 303, "private", {}, io.BytesIO(json.dumps(plastic).encode()))
         self.api.http.open.side_effect = [response([artifact]), source, response(b"not zip")]
         with self.assertRaises(zipfile.BadZipFile):
