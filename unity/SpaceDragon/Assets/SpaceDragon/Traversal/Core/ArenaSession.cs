@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Globalization;
 using System.Text;
+using SpaceDragon.Campaign.Core;
 
 namespace SpaceDragon.Traversal
 {
@@ -46,9 +47,21 @@ namespace SpaceDragon.Traversal
         int pendingJump, pendingAction, pendingPounce, pendingSidekick;
         bool pendingFrozenTap;
 
-        public ArenaSession(ArenaLayout layout, ArenaProgress progress = null)
+        readonly Party party;
+        PartyGuard guard;
+        public bool WithMaria => guard.HasPartyBlocker;
+        public bool PartyDome => domeRaised && guard.IsBlocking(PartyGuard.PartyBlocker);
+        bool domeRaised;
+        public bool LukeShield => guard.IsBlocking("luke");
+        public bool BuddyShield => guard.IsBlocking(guard.Members[1]);
+        public int PartySaves => guard.PartySaves;
+        public int SelfSaves => guard.SelfSaves;
+
+        public ArenaSession(ArenaLayout layout, ArenaProgress progress = null, bool withMaria = false)
         {
             Layout = layout ?? throw new ArgumentNullException(nameof(layout));
+            party = new Party("luke", withMaria ? PartyGuard.PartyBlocker : "paul");
+            guard = new PartyGuard(party);
             State = ArenaSimulation.Create(layout, progress);
             Previous = State; Older = State;
         }
@@ -111,12 +124,18 @@ namespace SpaceDragon.Traversal
         /// Advances by real seconds in fixed steps. Movement and aim are world-space intents on the
         /// ground plane. Frames longer than the cap run in slow motion instead of tunnelling.
         /// </summary>
-        public void Advance(double seconds, double moveX, double moveZ, bool jumpHeld, bool powerHeld, bool actionHeld, bool pounceHeld, double aimX, double aimZ, bool sidekickHeld = false)
+        public void Advance(double seconds, double moveX, double moveZ, bool jumpHeld, bool powerHeld, bool actionHeld, bool pounceHeld, double aimX, double aimZ, bool sidekickHeld = false, bool blockLuke = false, bool blockBuddy = false)
         {
             FrameEvents = ArenaEvent.None; FrameAnswers = ArenaAnswer.None;
             FrameHeroEvents = HeroEvent.None;
             if (!(seconds > 0) || double.IsInfinity(seconds)) return;
-            accumulator += Math.Min(seconds, TraversalTuning.MaxFrameSeconds);
+            // Raise on this rendered frame, even if no fixed step is due yet.
+            seconds = Math.Min(seconds, TraversalTuning.MaxFrameSeconds);
+            guard.Tick(seconds);
+            if (blockLuke) guard.Raise("luke");
+            if (blockBuddy && State.sidekick.present && guard.Raise(party.Sidekick))
+                domeRaised = WithMaria && guard.Shielded().Count == guard.Members.Count;
+            accumulator += seconds;
             while (accumulator >= TraversalTuning.Step)
             {
                 // A latched press reaches the rules as a real edge: released for one step if still held, then pressed.
@@ -127,10 +146,10 @@ namespace SpaceDragon.Traversal
                 if (pendingSidekick > 0) { if (State.sidekickHeld) sidekick = false; else { sidekick = true; pendingSidekick--; } }
                 Older = Previous;
                 Previous = State;
-                State = ArenaSimulation.Step(Layout, State, new ArenaInput
+                State = ArenaSimulation.StepGuarded(Layout, State, new ArenaInput
                 {
                     moveX = moveX, moveZ = moveZ, jump = jump, power = powerHeld, action = action, pounce = pounce, sidekick = sidekick, aimX = aimX, aimZ = aimZ,
-                });
+                }, TraversalTuning.Step, guard);
                 FrameEvents |= State.events;
                 if ((State.events & ArenaEvent.Caught) != 0) pendingJump = 0;
                 FrameAnswers |= State.experimentAnswers;
@@ -214,6 +233,7 @@ namespace SpaceDragon.Traversal
         {
             ArenaProgress progress = Decode(Layout, text, out ArenaSaveStatus status);
             MayWriteSave = status != ArenaSaveStatus.Newer;
+            guard = new PartyGuard(party);
             State = ArenaSimulation.Create(Layout, progress);
             Previous = State; Older = State;
             accumulator = 0;
@@ -229,6 +249,7 @@ namespace SpaceDragon.Traversal
         {
             if (!MayWriteSave) return null;
             State = ArenaSimulation.Create(Layout, null);
+            guard = new PartyGuard(party);
             Previous = State; Older = State;
             accumulator = 0;
             pendingFrozenTap = false;

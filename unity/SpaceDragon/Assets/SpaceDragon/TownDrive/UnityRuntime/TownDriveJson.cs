@@ -30,7 +30,10 @@ namespace SpaceDragon.TownDrive.UnityRuntime
         {
             if (string.IsNullOrWhiteSpace(json)) throw new ArgumentException("Town Drive route JSON is empty.", nameof(json));
             var data = Read<TownDriveData>(json);
-            if (data == null || data.schemaVersion != 1 || data.routeId != "town-drive-v1" ||
+            bool mapped = data?.schemaVersion == 2 && data.routeId == "town-drive-v2" &&
+                data.route?.prologueStops?.Length == 5 && data.route.mappedSignalS != null &&
+                data.route.mappedStopTurns != null && data.route.trafficBridge != null;
+            if (data == null || (!mapped && (data.schemaVersion != 1 || data.routeId != "town-drive-v1")) ||
                 data.route == null || data.route.id != data.routeId || data.config == null || !data.config.IsValid() ||
                 data.sourceFingerprint == null || data.sourceFingerprint.Length != 64 || data.closureObstacles == null)
                 throw new ArgumentException("Unsupported or incomplete Town Drive route data.", nameof(json));

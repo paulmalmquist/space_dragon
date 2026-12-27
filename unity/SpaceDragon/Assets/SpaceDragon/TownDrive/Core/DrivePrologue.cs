@@ -103,12 +103,13 @@ namespace SpaceDragon.TownDrive
             return true;
         }
 
-        /// <summary>Save as "v1|stop|rider=L|rider=O". A belt that was open restores open and
-        /// starts its help timer again; a latched one stays latched.</summary>
+        /// <summary>Save as "v1|stop|rider=L|rider=O". Optional help fields are
+        /// ignored by old readers. Open belts restart their timer on reload.</summary>
         public string Save()
         {
             var sb = new StringBuilder("v1|").Append(StopIndex);
             foreach (var r in aboard) sb.Append('|').Append(r).Append('=').Append(belts[r].state == BeltState.Latched ? 'L' : 'O');
+            foreach (var r in aboard) if (belts[r].assisted) sb.Append("|help=").Append(r);
             return sb.ToString();
         }
 
@@ -130,6 +131,10 @@ namespace SpaceDragon.TownDrive
             }
             foreach (var r in allowed)
                 if (!p.aboard.Contains(r)) { p.aboard.Add(r); p.belts[r] = new BuckleChallenge(); }
+            for (int i = 2; i < parts.Length; ++i)
+                if (parts[i].StartsWith("help=", StringComparison.Ordinal)
+                    && p.belts.TryGetValue(parts[i].Substring(5), out var belt) && belt.state == BeltState.Latched)
+                    belt.assisted = true;
             return p;
         }
     }

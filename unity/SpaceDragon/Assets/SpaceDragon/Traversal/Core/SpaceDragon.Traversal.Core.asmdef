@@ -1,7 +1,7 @@
 {
   "name": "SpaceDragon.Traversal.Core",
   "rootNamespace": "SpaceDragon.Traversal",
-  "references": [],
+  "references": ["SpaceDragon.Campaign.Core"],
   "autoReferenced": true,
   "noEngineReferences": true
 }

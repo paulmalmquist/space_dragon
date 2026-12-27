@@ -75,7 +75,7 @@ namespace SpaceDragon.TownDrive.Runtime
             var path=session.Departure;
             if(path==null)
             {
-                if(session.AtHome && keyboard.enterKey.wasPressedThisFrame)WalkFromHome();
+                if(session.Afternoon == null && session.AtHome && keyboard.enterKey.wasPressedThisFrame)WalkFromHome();
                 return;
             }
             if(path.Phase!=DeparturePhase.Walking)return;

@@ -26,6 +26,117 @@ namespace SpaceDragon.Dogfight
         // Fixed frame counts, never real-time waits, so the same frame starts the path.
         const int ClipSettleFrames = 23;
 
+        // -phase0Route boarding. Run the same input pilot capped, uncapped or at
+        // the film clock. No health, positioning, lock or enemy fixtures.
+        IEnumerator FlyBoarding(bool uncapped)
+        {
+            bool film = Time.captureDeltaTime > 0;
+            Application.targetFrameRate = uncapped || film ? -1 : 60;
+            var trace = new List<BoardingFrame>(film ? 3900 : 65536);
+            var route = new BoardingClipRoute();
+            InputSystem.RegisterLayout(@"{""name"":""BoardingKeyboard"",""extend"":""Keyboard"",""runInBackground"":""enabled""}");
+            InputSystem.RegisterLayout(@"{""name"":""BoardingMouse"",""extend"":""Mouse"",""runInBackground"":""enabled""}");
+            var keyboard = (Keyboard)InputSystem.AddDevice("BoardingKeyboard");
+            var mouse = (Mouse)InputSystem.AddDevice("BoardingMouse");
+            var deploy = new KeyboardState(Key.B);
+            var work = new KeyboardState(Key.Space);
+            var roll = new KeyboardState(Key.Q);
+            var assist = new KeyboardState(Key.F1);
+            try
+            {
+                SetSoundEnabled("true");
+                yield return null;
+                if (!MouseAimMode) SetMouseMode();
+                for (float t = 0; t < .75f; t += Time.unscaledDeltaTime) yield return null;
+                Debug.Log("[P0] READY");
+                Debug.Log("[P0] SEGMENT boarding");
+                double time = 0, settled = 0, nextRoll = 0;
+                while (time < 61)
+                {
+                    if (Paused) TogglePause();
+                    var enemy = boarding.Outside ? BoardingEnemy(boarding.TargetId) : null;
+                    if (!boarding.Outside)
+                        foreach (var candidate in enemies)
+                            if (!candidate.Dead) { enemy = candidate; break; }
+                    var pointer = new Vector2(.5f * Screen.width, .5f * Screen.height);
+                    if (!boarding.Outside && enemy != null)
+                    {
+                        var p = gameCamera.WorldToViewportPoint(enemy.Position);
+                        pointer = new Vector2(p.x * Screen.width, p.y * Screen.height);
+                    }
+                    bool locked = combatArmed && enemy != null && Tactics.HasConfirmedLock && Tactics.LockedTargetId == enemy.Id;
+                    float gap = enemy != null ? Vector3.Distance(boarding.Position, enemy.Position) : 0;
+                    var action = route.Next(boarding, locked, gap);
+                    var state = default(KeyboardState);
+                    if (comeback.Active) state = assist;
+                    else if (action == BoardingClipAction.Deploy || action == BoardingClipAction.Recall) state = deploy;
+                    else if (action == BoardingClipAction.Work) state = work;
+                    else if (route.Complete && settled >= 1.5 && time >= nextRoll && Flight.EvasionEnergy >= 50)
+                    {
+                        // Defend the dragon through the rest of the timed minute.
+                        state = roll;
+                        nextRoll = time + 3;
+                    }
+                    InputSystem.QueueStateEvent(keyboard, state);
+                    InputSystem.QueueStateEvent(mouse, new MouseState { position = pointer });
+                    yield return null;
+                    trace.Add(new BoardingFrame(this, action));
+                    time += Time.unscaledDeltaTime;
+                    if (route.Complete) settled += Time.unscaledDeltaTime;
+                    if (film && settled >= 1.5) break;
+                }
+                Debug.Log("[P0] SEGMENT transition");
+                Debug.Log($"[P0] BOARDING complete={route.Complete} recalled={route.Recalled} runs={boarding.Runs} " +
+                    $"dismantles={boarding.Dismantles} kills={enemiesDestroyed} phase={boarding.Phase} cap={Application.targetFrameRate}");
+                string folder = Environment.GetEnvironmentVariable("SD_PHASE0_OUTPUT");
+                if (!string.IsNullOrEmpty(folder) && Directory.Exists(folder))
+                    BoardingFrame.Save(Path.Combine(folder, "boarding.csv"), trace);
+                Debug.Log("[P0] DONE");
+            }
+            finally
+            {
+                InputSystem.RemoveDevice(mouse);
+                InputSystem.RemoveDevice(keyboard);
+            }
+        }
+
+        // Store value types during measurement. Format rows and write once the
+        // timed segment has ended. Film I/O is never active for a timed run.
+        float boardingCameraStep;
+        readonly struct BoardingFrame
+        {
+            readonly float dt, weight, progress;
+            readonly Vector3 camera, rendered;
+            readonly BoardingPhase phase;
+            readonly BoardingClipAction action;
+            readonly int runs, dismantles, kills;
+            readonly bool active;
+
+            public BoardingFrame(DogfightEncounter game, BoardingClipAction command)
+            {
+                dt = game.boardingCameraStep;
+                camera = game.boardingCamera.Position;
+                rendered = game.gameCamera.transform.position;
+                weight = game.boardingCamera.Weight;
+                progress = game.boarding.Progress;
+                phase = game.boarding.Phase;
+                runs = game.boarding.Runs;
+                dismantles = game.boarding.Dismantles;
+                kills = game.enemiesDestroyed;
+                active = !game.Paused && !game.Dead && !game.Won && !game.Quiet;
+                action = command;
+            }
+
+            public static void Save(string path, List<BoardingFrame> frames)
+            {
+                using var output = new StreamWriter(path, false);
+                output.WriteLine("dt,x,y,z,weight,phase,progress,runs,dismantles,kills,active,command,renderX,renderY,renderZ");
+                foreach (var f in frames)
+                    output.WriteLine(FormattableString.Invariant(
+                        $"{f.dt:R},{f.camera.x:R},{f.camera.y:R},{f.camera.z:R},{f.weight:R},{f.phase},{f.progress:R},{f.runs},{f.dismantles},{f.kills},{(f.active ? 1 : 0)},{f.action},{f.rendered.x:R},{f.rendered.y:R},{f.rendered.z:R}"));
+            }
+        }
+
         IEnumerator FlyClipPath(FlightPath path)
         {
             InputSystem.RegisterLayout(@"{""name"":""Phase0ClipKeyboard"",""extend"":""Keyboard"",""runInBackground"":""enabled""}");
