@@ -44,7 +44,23 @@ jobs:
       - name: Build and photograph
         run: blender -b --factory-startup --python-exit-code 1 -P assets/source/helmets/v1/helmets.py -- out
       - name: Judge every view
-        run: python3 tools/helmets/gate.py out | tee -a "$GITHUB_STEP_SUMMARY"
+        shell: bash
+        run: |
+          set -o pipefail
+          python3 tools/helmets/gate.py out | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Print a small line-up preview into the log
+        if: always()
+        # For reviewers whose network can read this log but not the artifact store. Decode between the markers.
+        run: |
+          python3 - <<'PY'
+          import base64, io, pathlib
+          from PIL import Image
+          path = pathlib.Path('out/lineup.png')
+          if path.exists():
+              im = Image.open(path).convert('RGB'); im.thumbnail((900, 320))
+              buf = io.BytesIO(); im.save(buf, 'JPEG', quality=82)
+              print('LINEUP_JPEG_BEGIN'); print(base64.b64encode(buf.getvalue()).decode()); print('LINEUP_JPEG_END')
+          PY
       - name: Keep the models and pictures
         if: always()
         uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6

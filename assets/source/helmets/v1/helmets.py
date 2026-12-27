@@ -32,7 +32,8 @@ SCALE = {'paul': 1.0, 'maria': .96, 'luke': .88, 'luna': .84, 'lyla': .84}
 # (the v0.1 candidate, not locked); Lyla pearl (placeholder, her colour is OPEN).
 SHELL = {'paul': (.012, .012, .014), 'maria': (.20, .06, .42), 'luke': (.50, .03, .03), 'luna': (.80, .25, .45), 'lyla': (.78, .78, .80)}
 VISOR_TINT = {'paul': (.05, .008, .008), 'maria': (.03, .02, .06), 'luke': (.01, .02, .05), 'luna': (.05, .02, .04), 'lyla': (.02, .03, .035)}
-VIEWS = {'front': (0, 8), 'three-quarter': (-38, 10), 'side': (90, 6), 'back': (150, 14)}
+# Turn and tilt in degrees. A product-shot height, high enough to see the floor meet the shell all round.
+VIEWS = {'front': (0, 18), 'three-quarter': (-38, 20), 'side': (90, 18), 'back': (150, 22)}
 SEGMENTS, RINGS = 56, 28
 NECK = -.62            # the neck opening, in unit-sphere height
 VISOR = (-.34, .27)    # bottom and top of the visor band, in unit-sphere height
@@ -92,7 +93,7 @@ def around(c):
 def ring(name, radius_x, radius_y, height, tube, mat):
     bpy.ops.mesh.primitive_torus_add(major_radius=1, minor_radius=tube, major_segments=48, minor_segments=8, location=(0, 0, height))
     obj = bpy.context.active_object
-    obj.name = name
+    obj.name = obj.data.name = name
     obj.scale = (radius_x, radius_y, 1)
     bpy.ops.object.transform_apply(scale=True)
     for p in obj.data.polygons:
@@ -128,7 +129,7 @@ def build(member):
         for side in (-1, 1):
             bpy.ops.mesh.primitive_uv_sphere_add(segments=24, ring_count=12, radius=1, location=(side * size[0] * .98, 0, .02 * s))
             pod = bpy.context.active_object
-            pod.name = 'luna.pod.' + ('left' if side < 0 else 'right')
+            pod.name = pod.data.name = 'luna.pod.' + ('left' if side < 0 else 'right')
             pod.scale = (.018 * s, .045 * s, .05 * s)
             bpy.ops.object.transform_apply(scale=True)
             for p in pod.data.polygons:
@@ -174,19 +175,21 @@ def stage():
     world = bpy.data.worlds.new('sky')
     world.use_nodes = True
     world.node_tree.nodes['Background'].inputs['Color'].default_value = (.42, .46, .52, 1)
-    world.node_tree.nodes['Background'].inputs['Strength'].default_value = .55
+    world.node_tree.nodes['Background'].inputs['Strength'].default_value = .8
     scene.world = world
     bpy.ops.mesh.primitive_plane_add(size=8, location=(0, 0, 0))
     floor = bpy.context.active_object
     floor.name = 'floor'
     floor.data.materials.append(material('floor', (.32, .32, .33), rough=.55, coat=0))
-    bpy.ops.object.light_add(type='SUN', location=(0, 0, 3))
-    sun = bpy.context.active_object
-    sun.data.energy, sun.data.angle = 3.0, math.radians(4)
-    sun.rotation_euler = (math.radians(38), 0, math.radians(-35))
+    # A big soft light overhead, as in a product studio: the shell's shadow pools under it all the way round,
+    # so the helmet sits on the floor from every side instead of only where a low sun throws its shadow.
+    bpy.ops.object.light_add(type='AREA', location=(0, 0, 1.6))
+    top = bpy.context.active_object
+    top.name = 'top'
+    top.data.energy, top.data.size = 120, 1.0
     bpy.ops.object.light_add(type='AREA', location=(-1.2, -1.6, 1.4))
     key = bpy.context.active_object
-    key.data.energy, key.data.size = 160, 1.2
+    key.data.energy, key.data.size = 110, 1.2
     key.rotation_euler = (math.radians(55), 0, math.radians(-37))
     bpy.ops.object.camera_add()
     camera = bpy.context.active_object
