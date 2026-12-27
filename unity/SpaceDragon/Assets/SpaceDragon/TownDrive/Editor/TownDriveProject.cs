@@ -26,6 +26,7 @@ namespace SpaceDragon.TownDrive.Editor
         public const string ScenePath = Generated + "/TownDrive.unity";
         public const string ManifestPath = Imported + "/town-drive-scene-v001.json";
         public const string DataPath = Root + "/Data/town-drive-v001.json";
+        public const string MappedDataPath = Root + "/Data/town-drive-v002.json";
         public const string ReceiptPath = "Builds/town-drive-scene-setup-receipt.json";
 
         [MenuItem("Space Dragon/Town Drive/Generate detailed scene")]
@@ -171,6 +172,10 @@ namespace SpaceDragon.TownDrive.Editor
                     z = parked.z + Math.Cos(parked.yaw) * along, radius = .9 });
             var runtime = new GameObject("TownDriveRuntime").AddComponent<TownDriveExperience>();
             runtime.Configure(routeAsset, player.transform, camera, traffic, people.ToArray(), walks.ToArray(), obstacles.ToArray());
+            var mapped = AssetDatabase.LoadAssetAtPath<TextAsset>(MappedDataPath)
+                ?? throw new FileNotFoundException("Town Drive mapped route export is missing.", MappedDataPath);
+            TownDriveJson.Load(mapped); // Fail setup here rather than halfway through a player run.
+            runtime.ConfigureMappedRoad(mapped);
             runtime.ConfigurePipeline(pipeline);
 
             EditorSceneManager.SaveScene(scene, ScenePath);
