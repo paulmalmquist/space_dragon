@@ -271,8 +271,14 @@ namespace SpaceDragon.FirstContact
             Watch(maria, paul); maria.Feel("smile", .55f); maria.Feel("browUp", .2f);
             voice.Hold("podsing", 0, 1.5f);
             Go(Over(.8f, t => signShown = 1 - t));
-            yield return Say("m15", .4f);
+            // Dad looks at the fence while she says it. That is next.
+            Watch(paul, () => FenceEdge(-.6f));
+            yield return Say("m15", .8f);
             signShown = 0; light.Remove(sign);
+            // A breath before Dad moves: all five and the glow, from the side. He steps off from a settled
+            // stance, which the walk meter checks in the scenes after this one.
+            Cut(Slide(new View(new Vector3(6.85f, 1.05f, 1.45f), new Vector3(4.60f, .72f, 2.85f), 46), new View(new Vector3(6.75f, 1.05f, 1.55f), new Vector3(4.60f, .74f, 2.85f), 44), 3), .4f);
+            yield return Wait(1.4f);
         }
         private IEnumerator FanOut()
         {

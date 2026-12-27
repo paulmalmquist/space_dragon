@@ -117,6 +117,8 @@ Before anybody touches the pod, the family takes three looks, a little closer ea
 
 **[MUSIC]** The Core's drone, faint; on look 3 its almost-tune at low level, gone again before the fence. Luna's "It's singing" later stays the moment it gets steadier.
 
+**[CINE]** After Maria's line, a 2.2-second held wide of all five and the glow, then Paul steps to the fence (A1-02).
+
 **Guardrails:** the family guesses; nobody understands the call yet (the passenger does that in [chapter 2](../storybook/CH02_THE_PASSENGER.md)). No mention of another universe, Morrow, the Long Note or the move. The Core doesn't talk.
 
 The suit reveals start here.
