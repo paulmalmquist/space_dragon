@@ -37,15 +37,30 @@ namespace SpaceDragon.Dogfight
         [SerializeField] AudioClip roarClip, breathClip, blastClip, metalClip, surgeClip;
         [SerializeField] AudioClip slowAirClip, fastAirClip, engineLoopClip, rollAirClip, brakeAirClip;
 #if UNITY_EDITOR || UNITY_STANDALONE_WIN
-        // GetData cannot read compressed-in-memory loops. The generated Windows
-        // scene can retain the exact source PCM without modifying the importer.
-        [SerializeField, HideInInspector] byte[] slowAirMaster, fastAirMaster, engineMaster;
-#if UNITY_EDITOR
-        public void KeepFlightLoopsForFilm(byte[] slow, byte[] fast, byte[] engine)
+        // Only a temporary Windows build scene receives this data. Bind each
+        // master to the same object the live game passes to DogfightAudio.
+        [Serializable] struct FilmRecording
         {
-            slowAirMaster = slow;
-            fastAirMaster = fast;
-            engineMaster = engine;
+            public AudioClip clip;
+            public int channels;
+            public byte[] wav;
+        }
+        [SerializeField, HideInInspector] FilmRecording[] filmRecordings;
+#if UNITY_EDITOR
+        public void KeepRecordingsForFilm(Func<AudioClip, int, byte[]> read)
+        {
+            FilmRecording Keep(AudioClip clip, int channels)
+            {
+                byte[] wav = read(clip, channels);
+                FilmTrack.DecodeRecording(wav, channels); // Reject invalid assets before player export.
+                return new FilmRecording { clip = clip, channels = channels, wav = wav };
+            }
+            filmRecordings = new[] {
+                Keep(slowAirClip, 1), Keep(fastAirClip, 1), Keep(engineLoopClip, 1),
+                Keep(rollAirClip, 1), Keep(brakeAirClip, 1),
+                Keep(roarClip, 2), Keep(breathClip, 2), Keep(blastClip, 2),
+                Keep(metalClip, 2), Keep(surgeClip, 2)
+            };
         }
 #endif
 #endif
@@ -153,9 +168,13 @@ namespace SpaceDragon.Dogfight
 #if UNITY_STANDALONE_WIN && !UNITY_EDITOR
             if (OfflineFilm.GameMix)
             {
-                OfflineFilm.RegisterLoop(slowAirClip, slowAirMaster);
-                OfflineFilm.RegisterLoop(fastAirClip, fastAirMaster);
-                OfflineFilm.RegisterLoop(engineLoopClip, engineMaster);
+                if (filmRecordings == null || filmRecordings.Length != 10)
+                {
+                    OfflineFilm.Fail("Incomplete Dogfight recordings");
+                    return;
+                }
+                foreach (var take in filmRecordings)
+                    OfflineFilm.RegisterRecording(take.clip, take.wav, take.channels);
             }
 #endif
             sound=gameObject.AddComponent<DogfightAudio>(); sound.Configure(roarClip,breathClip,blastClip,metalClip,surgeClip); sound.ConfigureRecordedFlight(slowAirClip,fastAirClip,engineLoopClip,rollAirClip,brakeAirClip); sound.UseRecordedFlight(tuning.EnableRecordedFlightSound); sound.UseRealisticSound(tuning.EnableRealisticAudio);

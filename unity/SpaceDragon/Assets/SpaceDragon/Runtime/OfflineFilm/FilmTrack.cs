@@ -31,21 +31,30 @@ namespace SpaceDragon
             cursor = offset;
         }
 
-        // The verified AudioOpen masters are canonical mono 48 kHz signed
-        // 16-bit little-endian WAVs. Reject other headers or mismatched lengths.
-        public static float[] FlightLoop(byte[] wav, int samples)
+        // The verified AudioOpen and AudioV002 masters are canonical mono
+        // and stereo PCM16. A silent driver may give a clip zero samples or
+        // a padded Vorbis duration, so read length and format from the WAV.
+        public static float[] DecodeRecording(byte[] wav, int channels)
         {
-            if (wav == null || wav.Length < 46 || wav.Length != 44L + samples * 2L ||
+            if (channels != 1 && channels != 2) throw new ArgumentException("Invalid recording layout");
+            int stride = channels * 2;
+            if (wav == null || wav.Length <= 44 || (wav.Length - 44) % stride != 0 ||
                 !BitConverter.IsLittleEndian || BitConverter.ToInt32(wav, 0) != 0x46464952 ||
                 BitConverter.ToInt32(wav, 4) != wav.Length - 8 || BitConverter.ToInt32(wav, 8) != 0x45564157 ||
                 BitConverter.ToInt32(wav, 12) != 0x20746d66 || BitConverter.ToInt32(wav, 16) != 16 ||
-                BitConverter.ToInt16(wav, 20) != 1 || BitConverter.ToInt16(wav, 22) != 1 ||
-                BitConverter.ToInt32(wav, 24) != Rate || BitConverter.ToInt32(wav, 28) != Rate * 2 ||
-                BitConverter.ToInt16(wav, 32) != 2 || BitConverter.ToInt16(wav, 34) != 16 ||
+                BitConverter.ToInt16(wav, 20) != 1 || BitConverter.ToInt16(wav, 22) != channels ||
+                BitConverter.ToInt32(wav, 24) != Rate || BitConverter.ToInt32(wav, 28) != Rate * stride ||
+                BitConverter.ToInt16(wav, 32) != stride || BitConverter.ToInt16(wav, 34) != 16 ||
                 BitConverter.ToInt32(wav, 36) != 0x61746164 || BitConverter.ToInt32(wav, 40) != wav.Length - 44)
                 throw new ArgumentException("Invalid flight sound");
-            var pcm = new float[samples];
-            for (int i = 0; i < samples; i++) pcm[i] = BitConverter.ToInt16(wav, 44 + 2 * i) / 32768f;
+            var pcm = new float[(wav.Length - 44) / 2];
+            bool audible = false;
+            for (int i = 0; i < pcm.Length; i++)
+            {
+                pcm[i] = BitConverter.ToInt16(wav, 44 + 2 * i) / 32768f;
+                audible |= pcm[i] != 0;
+            }
+            if (!audible) throw new ArgumentException("Silent flight sound");
             return pcm;
         }
 

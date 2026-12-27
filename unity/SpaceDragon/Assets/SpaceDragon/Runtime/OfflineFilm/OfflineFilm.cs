@@ -44,14 +44,14 @@ namespace SpaceDragon
         public static bool GameMix { get; private set; }
         public static event Action<float[]> RenderVoices;
         public static Transform Ear;
-        internal static readonly Dictionary<AudioClip, float[]> LoopData = new Dictionary<AudioClip, float[]>();
+        internal static readonly Dictionary<AudioClip, (float[] data, int channels)> Recordings =
+            new Dictionary<AudioClip, (float[] data, int channels)>();
         bool heardGame;
 
-        public static void RegisterLoop(AudioClip clip, byte[] wav)
+        public static void RegisterRecording(AudioClip clip, byte[] wav, int channels)
         {
-            if (clip == null || clip.channels != 1 || clip.frequency != FilmTrack.Rate)
-                throw new InvalidDataException("Missing recorded flight loop");
-            LoopData.Add(clip, FilmTrack.FlightLoop(wav, clip.samples));
+            if (clip == null) throw new InvalidDataException("Missing recorded flight sound");
+            Recordings.Add(clip, (FilmTrack.DecodeRecording(wav, channels), channels));
         }
 
 #if UNITY_STANDALONE_WIN && !UNITY_EDITOR
@@ -242,7 +242,7 @@ namespace SpaceDragon
             if (rendering) AudioRenderer.Stop();
             RenderVoices = null;
             Ear = null;
-            LoopData.Clear();
+            Recordings.Clear();
             audio?.Dispose();
         }
     }
