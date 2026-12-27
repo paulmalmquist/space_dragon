@@ -254,6 +254,7 @@ test('both publishers preserve the other engine and only copy verified canvas me
   assert.match(index(), /ORBIT · Unity WebGL/);
   assert.throws(() => publishWeb(results, root), /Already published/);
 
+  report.software = true;
   report.madeAt = '2026-12-30T01:00:00.000Z';
   const changed = fixture('smptebars=size=96x54', ['-frames:v', '1', '-c:v', 'png', '-f', 'image2pipe']);
   report.comparisons = ['sofa', 'tv', 'desk', 'shelves'].map(slot => {
@@ -267,7 +268,8 @@ test('both publishers preserve the other engine and only copy verified canvas me
   });
   writeFileSync(join(root,'report.json'), JSON.stringify(report));
   const review = publishWeb(results, root);
-  assert.equal(readdirSync(review.dir).length, 15);
+  assert.equal(readdirSync(review.dir).length, 16);
   assert.match(index(), /Furniture in the same build/);
+  assert.match(index(), /ORBIT-Unity-WebGL-bbbbbbbbbbbb-pod-to-map-12fps.mp4/);
   assert.match(index(), /ORBIT-Unity-WebGL-bbbbbbbbbbbb-home.shelves.v1.png/);
 });

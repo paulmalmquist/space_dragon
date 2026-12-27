@@ -49,7 +49,7 @@ def assess(payload, directory):
                     number += 1
                     camera = '' if exam else ('plain' if i==0 else 'context')
                     prompt.append(f'Image {number} = {side} {camera}')
-                    target = root/f'image-{number:02}.jpg'
+                    target = root/f'image-{number:02}{Path(image).suffix}'
                     shutil.copyfile(directory/image,target)
                     cmd.extend(['--image',target.name])
         subprocess.run(cmd+['-'],input='\n'.join(prompt),text=True,capture_output=True,

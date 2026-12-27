@@ -139,6 +139,7 @@ namespace SpaceDragon.Editor
                 var group = root.AddComponent<LODGroup>();
                 group.SetLODs(levels);
                 group.RecalculateBounds();
+                ContactWebMaterials.Bind(root, ModelPath(model));
                 if (PrefabUtility.SaveAsPrefabAsset(root, PrefabPath(model.slot)) == null)
                     throw new InvalidDataException("Could not save model prefab.");
                 Debug.Log("Night shift staged " + model.slot + " v1 (three levels, disabled).");

@@ -31,7 +31,7 @@ try {
   const canvas=page.locator('#unity-canvas');
   // Unity advances simulation by at most 50 ms per rendered frame. Allow a
   // software renderer time to finish the camera turn and accept fresh input.
-  const poll=read=>expect.poll(read,{timeout:software ? 120000 : 5000});
+  const poll=read=>expect.poll(read,{timeout:software ? 240000 : 5000});
   const screenshot=async file=>{
     const bytes=await canvas.screenshot({path:path.join(output,file)});
     report.sha256[file]=sha256(bytes);

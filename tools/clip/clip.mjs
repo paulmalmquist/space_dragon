@@ -280,9 +280,10 @@ export function clipIndex(entries, slug) {
   const rows = [...entries].sort((a, b) => (b.madeAt || '').localeCompare(a.madeAt || '')).map(e => {
     if (e.engine === 'Unity WebGL') {
       const label = `${e.codeWord} · Unity WebGL`;
-      const views = ['Home', 'Arrival', 'Pod detail', 'Open pod', 'Map linked'];
+      const views = ['Home', 'Arrival camera', 'Close camera', 'Pod scan', 'Map linked'];
       return [
         `## First Contact · ${label} · ${e.madeAt.slice(0, 10)}`, '',
+        ...(e.preview ? [`**[Watch the short clip](${rawUrl(slug, e.folder, e.preview)})** · Same frames at 12 fps. The original below shows the speed of software rendering.`, ''] : []),
         `[Pod to map · silent video](${rawUrl(slug, e.folder, e.video)}) · Unity ${e.unityVersion} · [${e.commit.slice(0, 12)}](https://github.com/${slug}/commit/${e.commit})`, '',
         `![${label} · Map linked](${e.folder}/${e.screenshots.at(-1)})`, '',
         e.screenshots.map((file, i) => `[${views[i]}](${e.folder}/${file})`).join(' · '), '',

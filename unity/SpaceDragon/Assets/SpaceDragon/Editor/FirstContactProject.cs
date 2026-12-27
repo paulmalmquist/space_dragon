@@ -95,6 +95,7 @@ namespace SpaceDragon.Editor
             pod.name = "RescuePod.v002.same-original-export";
             pod.transform.position = new Vector3(3.5f, -.09f, 0);
             var emissionCorrections = PodMaterialParity.Apply(pod, PodPath, Generated);
+            ContactWebMaterials.Bind(pod, Generated);
             var lid = pod.GetComponentsInChildren<Transform>(true).FirstOrDefault(t => t.name == "hinge_pod_lid");
             if (lid == null) throw new InvalidDataException("Imported pod lost required hinge_pod_lid node.");
             var clip = AssetDatabase.LoadAllAssetsAtPath(PodPath).OfType<AnimationClip>().FirstOrDefault(c => c.name == "pod_open");
