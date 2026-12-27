@@ -43,10 +43,10 @@ Values are from the receipts linked in each row's section, read on December 27, 
 | 12 | [TD-12](#g3--town-drive) Town Drive cloud build and clip | 6 | Windows recording target wired. No verified clip yet | Same as the Dogfight: a side by side per build | Record the complete trip on the shared Windows export |
 | 13 | [DF-05](#g5--dogfight) Mecha armor panels | 6 | Visible with no shader failure, but held: turning them off improved p95 on both Lenovo passes | Panels on with p95 no worse than all-off plus 0.1 ms *(proposed)* | Measure audio without panels separately, as the Lenovo asked, then cut the panel cost |
 | 14 | [PG-03](#g6--lukes-playground) / [AR-05](#g7--lukes-arena) Hero and arena smoothness meters | 6 | Not built | Jolt does not grow with frame rate, as the Dogfight and Town Drive meters require | Backlog 4 in the quality loop, after the walk meter |
-| 15 | [TD-04](#g3--town-drive) Look-around orbit (Q and E) | 4 | Chase view has a spring with the same 4 rad/s cap. The four new [tests](../../unity/SpaceDragon/Assets/SpaceDragon/TownDrive/Tests/EditMode/TownDriveSmoothnessTests.cs) include reversal and uneven frames | Same meter as the steering: peak jolt under the spring's ceiling at every frame rate | Confirm the 190.4 rad/s² ceiling on the managed run, then check the view in play |
-| 16 | [HUM-11](#g1--chapter-one-the-hum) Chapter one leads into Day 2 | 3 | SUNRISE connects the title, saves and web export. [Save recovery and chapter checks](../reports/2026-12-27-daybreak/README.md) pass. Player verification pending | The title opens The Hum, and finishing it saves "pod opened" and "map saved" so Day 2 follows | Check a cold reload, sunrise and the saved map in the stamped player |
-| 17 | [DF-01](#g5--dogfight) Dogfight frame pacing | 3 | p95 17.04 ms, 1 frame of 41.90 ms in the all-on run | None over 33 ms in a minute | Find the frame at index 128 on the next rebuild |
-| 18 | [LO-03](#g4--launch-and-orbit) / [LO-04](#g4--launch-and-orbit) Launch fixes on by default | 3 | Both won 4 of 4 blind sequences in both orders, still trial switches | Default on | Switch on in the next Lenovo build |
+| 15 | [HUM-11](#g1--chapter-one-the-hum) Chapter one leads into Day 2 | 3 | SUNRISE connects the title, saves and web export. [Save recovery and chapter checks](../reports/2026-12-27-daybreak/README.md) pass. Player verification pending | The title opens The Hum, and finishing it saves "pod opened" and "map saved" so Day 2 follows | Check a cold reload, sunrise and the saved map in the stamped player |
+| 16 | [DF-01](#g5--dogfight) Dogfight frame pacing | 3 | p95 17.04 ms, 1 frame of 41.90 ms in the all-on run | None over 33 ms in a minute | Find the frame at index 128 on the next rebuild |
+| 17 | [LO-03](#g4--launch-and-orbit) / [LO-04](#g4--launch-and-orbit) Launch fixes on by default | 3 | Both won 4 of 4 blind sequences in both orders, still trial switches | Default on | Switch on in the next Lenovo build |
+| 18 | [TD-04](#g3--town-drive) Look-around orbit (Q and E) | 2 | Chase view peaks at 180.56 rad/s² at 240 Hz and 175.90 on uneven frames. The old orbit peaked at 1,920 at 240 Hz | Same meter as the steering: peak jolt under the spring's ceiling at every frame rate | Try Q and E in the road chase view in a Windows player |
 
 ## What each part serves
 
@@ -166,7 +166,7 @@ The places the family plays. Ordered by the story.
 | TD-01 | Street frame pacing | None over 33 ms in a minute; slowest 1% under 25 ms | M1 | p95 12.18 ms, slowest 1% 15.20; one 63.36 ms frame at 22.33 s and an 88.07 ms transition | BELOW |
 | TD-02 | Load and memory | Under 5 s and 768 MiB *(proposed)* | M1 | 4.46 s, 591 MiB | MEETS |
 | TD-03 | Steering wheel and front tyres | Peak jolt under the spring's ceiling (1,133) at every frame rate | M2 | 512, 762, 960, 1,026 at 30, 60, 144, 240 (NEBULA) | MEETS OUTSIDE UNITY |
-| TD-04 | Look-around orbit, Q and E | Same as TD-03 | M2 | New spring. Formula replay at 240 Hz gives 180.56 rad/s² peak, down from 1,920 | C# CHECK PENDING |
+| TD-04 | Look-around orbit, Q and E | Same as TD-03 | M2 | [Managed test](https://github.com/paulmalmquist/space_dragon/actions/runs/52054590500/job/160953296586) peaks at 130.88, 156.50, 174.77 and 180.56 rad/s² at 30, 60, 144 and 240 Hz. Uneven 175.90. All below 190.40 | MEETS OUTSIDE UNITY |
 | TD-05 | Van body roll, brake dive, wheels | Wheels turn at the car's speed; no slip at the driveway | M3; M5 on a clip | Lean, dive and camera already exact for any frame length (read December 27); slip not measured | MEETS OUTSIDE UNITY · NOT MEASURED |
 | TD-06 | Photoreal look tier on the street | As FC-03, street version | M5, M1 | `SD_TOWN_LOOK`, off | OFF |
 | TD-07 | Poles, mailboxes and bins | Textured, grounded, win a blind vote | M5 | Five props with three levels of detail and licence cards, photographed before and after ([views](../reports/2026-12-27-street-props/views/)); merged in QUASAR; no vote yet, all at version 0 | OFF |
@@ -428,6 +428,8 @@ Left for the inbox and ledger's writers, so two sessions don't take the same num
 
 **SUNRISE · December 27 UTC · TD-04 and HUM-11.** Q and E now ease into the existing chase orbit speed limit. The Day 2 test waits for a live home, playable map and neutral input. The tower gives back the physics clock when it falls or the family exits early.
 
+**SUNRISE · December 27 UTC · TD-04 and LY-01 to LY-03.** TD-04 falls from 4 to 2. All ten steering and orbit tests pass. [117 contact tests](https://github.com/paulmalmquist/space_dragon/actions/runs/52054358175/job/160952552522) now include the nine scan cases.
+
 **December 27 UTC · HUM-02.** Zero timed chapter routes became one instrumented Windows rehearsal with eleven beats. Six new checks cover the clock data and the three-launch procedure. The gap stays at 9 pending the physical Windows measurement. No new assets or licenses. [Method and limits](../reports/2026-12-27-hum-timing/README.md).
 
-**DAYBREAK · December 27 UTC · HUM-11, TT-02 and RV3-02.** [Save and media checks](../reports/2026-12-27-daybreak/README.md) cover invalid files, the waiting sunrise, a mid-fall exit and the eight browser views. First Contact, Town and chapter tests rose from 239 to 255. The handoff gap stays at 3 until a player passes. No new art or audio.
+**DAYBREAK · December 27 UTC · HUM-11, TT-02 and RV3-02.** [Save and media checks](../reports/2026-12-27-daybreak/README.md) cover invalid files, the waiting sunrise, a mid-fall exit and the eight browser views. First Contact, Town and chapter tests rose from 249 to 265. The handoff gap stays at 3 until a player passes. No new art or audio.

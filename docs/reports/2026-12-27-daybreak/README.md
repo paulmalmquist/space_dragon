@@ -10,10 +10,12 @@ The story releases physics control after the tower falls and on an early exit. I
 
 | Check | Before | After |
 | --- | --- | --- |
-| First Contact state | 108 cases | 110 passed |
+| First Contact state | 117 cases | 119 passed |
 | Town and file-backed scene saves | 129 cases | 138 passed |
-| Chapter simulation | 2 cases | 7 passed, including an exit during the fall and re-entry from beats 8, 9 and 10 |
+| Chapter simulation | 3 cases | 8 passed, including an exit during the fall and re-entry from beats 8, 9 and 10 |
 | WebGL publisher | No accepted chapter shots | Eight exact views accepted in order in a test fixture, with the player's code word, engine and commit |
+
+The browser rehearsal now also closes the player during flight, reopens before Goodnight and checks that a second Day 2 restart bypasses the sunrise. Removing the Windows guard from the mirror reproduces CS0103 in the player preflight.
 
 The [live timing procedure](../2026-12-27-hum-timing/README.md) and the [offline movie checks](../../../tools/clip/README.md) serve different purposes. The last verified bedroom-to-map film remains in the [results library](https://github.com/paulmalmquist/space_dragon/tree/lenovo/results/docs/reports/clips).
 

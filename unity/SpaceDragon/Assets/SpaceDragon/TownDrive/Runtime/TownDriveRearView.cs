@@ -64,10 +64,10 @@ namespace SpaceDragon.TownDrive.Runtime
             if (!GeometryUtility.TestPlanesAABB(viewPlanes, surface.bounds)) return;
             if (!EnsureResources()) return;
             Active = true;
-            double now = Time.realtimeSinceStartupAsDouble;
-#if UNITY_STANDALONE_WIN && !UNITY_EDITOR
             // Software rendering can take seconds for a single game step.
             // Pace the offline mirror by game time, including cuts in the trip.
+            double now = Time.realtimeSinceStartupAsDouble;
+#if UNITY_STANDALONE_WIN && !UNITY_EDITOR
             if (OfflineFilm.Requested("town-drive")) now = Time.timeAsDouble;
 #endif
             if (now < nextCaptureAt) return;
