@@ -54,9 +54,18 @@ namespace SpaceDragon.FrontDoor
 #endif
             root = Path.Combine(Application.persistentDataPath, "story");
             if (!PrepareRehearsal(args)) return;
-            sound = rehearsal != 0 || PlayerPrefs.GetInt(Pref + "sound", 1) == 1;
-            lessMotion = rehearsal != 0 || PlayerPrefs.GetInt(Pref + "steady", 0) == 1;
-            words = rehearsal == 0 && Array.IndexOf(args, "-frontDoorNoWords") < 0 &&
+#if UNITY_STANDALONE_WIN && !UNITY_EDITOR
+            filming = OfflineFilm.Requested("first-contact");
+            if (filming)
+            {
+                // One disposable campaign. Never open or update a family slot.
+                root = Path.Combine(Application.temporaryCachePath, "film-" + Guid.NewGuid().ToString("N"));
+                Application.runInBackground = true;
+            }
+#endif
+            sound = filming || rehearsal != 0 || PlayerPrefs.GetInt(Pref + "sound", 1) == 1;
+            lessMotion = !filming && (rehearsal != 0 || PlayerPrefs.GetInt(Pref + "steady", 0) == 1);
+            words = !filming && rehearsal == 0 && Array.IndexOf(args, "-frontDoorNoWords") < 0 &&
                     PlayerPrefs.GetInt(Pref + "words", 1) == 1;
             LoadPictures();
             song = gameObject.AddComponent<AudioSource>();
@@ -154,7 +163,9 @@ namespace SpaceDragon.FrontDoor
         {
             // Leave the scene alive on failed writes. Its in-memory checkpoint
             // remains available for another tap on Home.
-            bool saved = panel == DoorPanel.Playing ? Pause() : TryCheckpoint();
+            // The recorder's fixed clock must keep ticking even on omitted
+            // loading frames. This scripted return needs no pause panel.
+            bool saved = !filming && panel == DoorPanel.Playing ? Pause() : TryCheckpoint();
             if (!saved) return;
             loading = true;
             SceneManager.LoadSceneAsync(TitleScene, LoadSceneMode.Single);
@@ -323,11 +334,66 @@ namespace SpaceDragon.FrontDoor
                         return;
                     }
                 }
+#if UNITY_STANDALONE_WIN && !UNITY_EDITOR
+                if (filming) { FilmOpening(); return; }
+#endif
                 if (rehearsal != 0) Rehearse();
                 else ReadInput();
             }
             catch (Exception e) when (StorageError(e)) { SaveWarning(); }
         }
+
+        bool filming;
+#if UNITY_STANDALONE_WIN && !UNITY_EDITOR
+        int titleStep, sunriseFrame;
+        void FilmOpening()
+        {
+            if (!PicturesReady || problem != null || campaign == null || campaign.NeedsRecovery)
+            {
+                OfflineFilm.Fail("Missing title pictures or disposable save");
+                return;
+            }
+            if (inGame || Time.frameCount < 10) return;
+            if (titleStep == 0)
+            {
+                if (panel != DoorPanel.Title || campaign.Title.Started)
+                {
+                    OfflineFilm.Fail("Expected a fresh title");
+                    return;
+                }
+                OfflineFilm.Begin();
+                OfflineFilm.Mark("title");
+                titleStep = 1;
+            }
+            else if (titleStep == 1 && OfflineFilm.Frame >= 120)
+            {
+                OfflineFilm.Pause();
+                Select(DoorAction.Play);
+                titleStep = 2;
+            }
+            else if (titleStep == 2)
+            {
+                var title = campaign.Title;
+                if (!title.DayCard || title.Day != 2 || title.Next != FrontDoorRoute.Blocks ||
+                    title.Notes != 1 || title.Pieces != 1)
+                {
+                    OfflineFilm.Fail("Missing campaign sunrise");
+                    return;
+                }
+                Select(DoorAction.Play);
+                if (panel != DoorPanel.Morning) { OfflineFilm.Fail("Missing morning card"); return; }
+                OfflineFilm.Resume();
+                OfflineFilm.Mark("day-2");
+                sunriseFrame = OfflineFilm.Frame;
+                titleStep = 3;
+            }
+            else if (titleStep == 3 && OfflineFilm.Frame - sunriseFrame >= 119)
+            {
+                OfflineFilm.Complete();
+                titleStep = 4;
+            }
+        }
+#endif
 
         void OnApplicationFocus(bool focused)
         {

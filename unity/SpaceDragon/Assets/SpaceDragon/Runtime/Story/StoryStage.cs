@@ -368,7 +368,7 @@ namespace SpaceDragon.FirstContact
 
         protected void EndChapterTake()
         {
-#if UNITY_EDITOR || UNITY_STANDALONE_WIN
+#if UNITY_STANDALONE_WIN && !UNITY_EDITOR
             if (!offline) return;
             OfflineFilm.Pause();
             OfflineFilm.MixStory = null;
