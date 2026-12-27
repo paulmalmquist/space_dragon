@@ -18,6 +18,23 @@ PREFIX = "[FrontDoor] "
 ERROR = re.compile(r"\bFAIL\b|Exception\b|Shader error in|No Render Pipeline Asset|Fatal error", re.I)
 
 
+# Only fixed messages originating in FrontDoorHost. A crash, an
+# unexpected message or a path must never echo the contents of a log.
+FAILURES = ("timeout", "storage", "chapter timing output", "unexpected cold start",
+            "first return", "incorrect reward", "missing sunrise", "wrong scene checkpoint",
+            "pause", "manual return", "title, pictures or save",
+            "expected a disposable Windows run directory")
+
+
+def failure_reason(log):
+    if log.is_file() and log.stat().st_size <= 32 * 1024**2:
+        lines = set(log.read_text(encoding="utf-8-sig", errors="replace").splitlines())
+        for reason in FAILURES:
+            if PREFIX + "FAIL " + reason in lines:
+                return reason
+    return "unknown player error"
+
+
 def proof(log, step):
     """Only evidence from the built-in rehearsal may pass. Never print player log lines."""
     if not log.is_file() or log.stat().st_size > 32 * 1024**2:
@@ -62,7 +79,7 @@ def rehearse(player, root):
         except subprocess.TimeoutExpired:
             raise Stop(f"Launch {step} timed out.") from None
         if result.returncode:
-            raise Stop(f"Launch {step} exited unsuccessfully.")
+            raise Stop(f"Launch {step} exited unsuccessfully ({failure_reason(log)}).")
         current = proof(log, step)
         if build is not None and current != build:
             raise Stop("The player build changed between launches.")

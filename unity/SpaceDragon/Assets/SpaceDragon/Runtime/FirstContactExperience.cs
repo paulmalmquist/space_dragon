@@ -169,26 +169,26 @@ namespace SpaceDragon.FirstContact
 #endif
         }
 
-        public bool FlushStory() => !StorySaveBlocked && (!StoryReady || (humOpening ? SaveNight() : SaveCheckpoint()));
+        public bool FlushStory() => !StorySaveBlocked && (!StoryReady ||
+            (humOpening ? !StoryWritePending || WriteCheckpoint(progress.CreateCheckpoint()) : SaveCheckpoint()));
 
-        // Publish only a checkpoint that survived write, flush and read-back.
-        // A later beat includes any earlier unsaved events. Retry from the
-        // live state so a failed write never jumps the campaign ahead.
-        private bool SaveNight()
+        // Both chapters publish only after write, flush and read-back. Keep
+        // the last verified milestone while the title retries from live state,
+        // even when the last action of the day was the one that failed.
+        private bool WriteCheckpoint(FirstContactCheckpoint checkpoint)
         {
-            if (!StoryWritePending) return true;
-            var checkpoint = progress.CreateCheckpoint();
-            if (!storage.Save(checkpoint)) return false;
-            StoryCheckpoint = FirstContactProgress.Restore(checkpoint);
-            StoryWritePending = false;
-            return true;
+            bool saved = storage.Save(checkpoint);
+            if (storyStore != null)
+            {
+                StoryWritePending = !saved && !storage.Blocked;
+                if (saved) StoryCheckpoint = FirstContactProgress.Restore(checkpoint);
+            }
+            return saved;
         }
 
         private void RecordNight(bool changed)
         {
-            if (!changed) return;
-            StoryWritePending = true;
-            SaveNight();
+            if (changed) WriteCheckpoint(progress.CreateCheckpoint());
         }
         public bool StoryViewOpen => walk != null || tour.Active;
 
@@ -826,9 +826,7 @@ namespace SpaceDragon.FirstContact
                 checkpoint.hasPosition = true;
                 checkpoint.playerX = location.x; checkpoint.playerY = location.y; checkpoint.playerZ = location.z;
             }
-            if (!storage.Save(checkpoint)) return false;
-            if (storyStore != null) StoryCheckpoint = FirstContactProgress.Restore(checkpoint);
-            return true;
+            return WriteCheckpoint(checkpoint);
         }
 
         public string CaptureSnapshotJson()
@@ -876,7 +874,9 @@ namespace SpaceDragon.FirstContact
 #if UNITY_STANDALONE_WIN && !UNITY_EDITOR
             if (journey != null || OfflineFilm.Requested("first-contact")) return;
 #endif
-            if (nativeBenchmarkRun) return;
+            // The disposable Windows launches run in the background. A focus
+            // change must not leave either Day 2 map waiting for human input.
+            if (nativeBenchmarkRun || StoryRehearsing) return;
             // Walk already pauses the story. Focus and suspension can return in either order.
             bool entering = inactive && !blocked;
             blocked = inactive;
@@ -885,7 +885,11 @@ namespace SpaceDragon.FirstContact
             if (!progress.Paused) SetPaused(true);
             // Focus loss and suspension are separate chances to finish a failed save.
             // Repeated reports of the same inactive state do not issue writes.
-            else if (entering && !benchmarkMode) storage.RetryPending();
+            else if (entering && !benchmarkMode)
+            {
+                if (storyStore == null) storage.RetryPending();
+                else if (StoryWritePending) FlushStory();
+            }
         }
         private void OnApplicationQuit()
         {

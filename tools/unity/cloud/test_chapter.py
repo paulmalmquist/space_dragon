@@ -96,6 +96,14 @@ class Chapter(unittest.TestCase):
         with self.assertRaises(Stop):
             chapter.proof(log, 2)
 
+    def test_failed_launch_exposes_only_known_rehearsal_diagnostics(self):
+        log = self.root / "private.log"
+        for message in ("timeout", "wrong scene checkpoint", "missing sunrise"):
+            log.write_text("private note\n[FrontDoor] FAIL " + message + "\n", encoding="utf-8")
+            self.assertEqual(chapter.failure_reason(log), message)
+        log.write_text("[FrontDoor] FAIL timeout private", encoding="utf-8")
+        self.assertEqual(chapter.failure_reason(log), "unknown player error")
+
     def test_wrong_revision_exit_or_timeout_cannot_publish(self):
         with patch.object(chapter.subprocess, "run") as launch, redirect_stdout(io.StringIO()):
             with self.assertRaises(Stop):

@@ -40,12 +40,12 @@ namespace SpaceDragon.FrontDoor
         public static bool Pickup => drive != null && drive.StoryReady && drive.Session.Find.Saved;
         public static bool Returned => Pickup && returned;
 
-        public static void Configure(string slot, bool sound, bool lessMotion, bool playOpening, bool rehearseOpening = false)
+        public static void Configure(string slot, bool sound, bool lessMotion, bool playOpening, bool rehearseStory = false)
         {
             Clear();
             store = new StoryBridgeStore(slot);
             opening = playOpening;
-            rehearse = rehearseOpening;
+            rehearse = rehearseStory;
             SetOptions(sound, lessMotion);
             SceneManager.sceneLoaded += Bind;
         }

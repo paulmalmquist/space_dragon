@@ -137,7 +137,7 @@ The places the family plays. Ordered by the story.
 | HUM-08 | First flight through seven rings (scene 8) | Camera follows on a spring, no snap outside cuts | A meter like M2 | No meter for story flight | NO TOOL |
 | HUM-09 | Voices and mix | Every line transcribed correctly by a recognizer; dialogue at least 6 dB over the music *(proposed)* | M8 | Recognizer passed every line; nobody has listened | MEETS OUTSIDE UNITY (words) · NOT MEASURED (mix) |
 | HUM-10 | Nothing to read, nothing to lose | An idle player still reaches the end | M8 | 398.7 s with no presses | MEETS OUTSIDE UNITY |
-| HUM-11 | Leads into Day 2 | The title opens The Hum. Finishing it saves the pod and map so Day 2 follows | M3, M6 | Disconnected → [108 contact tests](https://github.com/paulmalmquist/space_dragon/actions/runs/52052694732/job/160947239428) including seven new cases. The map waits for bedtime before advancing | MEETS OUTSIDE UNITY |
+| HUM-11 | Leads into Day 2 | The title opens The Hum. Finishing it saves the pod and map so Day 2 follows | M3, M6 | [120 contact checks](../reports/2026-12-27-daybreak/README.md) include a failed installation write and retry. The map waits for bedtime before advancing | MEETS OUTSIDE UNITY |
 | HUM-12 | Real keyboard in every scene | Keyboard alone finishes scenes 0 to 10 | Keyboard run | Scenes 0 to 4 passed at about 10 frames a second; 5 to 10 not tested | NOT MEASURED |
 
 ### G2 · First Contact, older route: house, pod and Space Blocks
@@ -432,4 +432,4 @@ Left for the inbox and ledger's writers, so two sessions don't take the same num
 
 **December 27 UTC · HUM-02.** Zero timed chapter routes became one instrumented Windows rehearsal with eleven beats. Six new checks cover the clock data and the three-launch procedure. The gap stays at 9 pending the physical Windows measurement. No new assets or licenses. [Method and limits](../reports/2026-12-27-hum-timing/README.md).
 
-**DAYBREAK · December 27 UTC · HUM-11, TT-02 and RV3-02.** [Save and media checks](../reports/2026-12-27-daybreak/README.md) cover invalid files, the waiting sunrise, a mid-fall exit and the eight browser views. First Contact, Town and chapter tests rose from 249 to 265. The handoff gap stays at 3 until a player passes. No new art or audio.
+**DAYBREAK · December 27 UTC · HUM-11, TT-02 and RV3-02.** [Save and media checks](../reports/2026-12-27-daybreak/README.md) cover invalid files, the waiting sunrise, a mid-fall exit and the eight browser views. First Contact, Town and chapter tests rose from 249 to 266. The browser waits for a verified write before each of three reloads. The handoff gap stays at 3 until a player passes. No new art or audio.

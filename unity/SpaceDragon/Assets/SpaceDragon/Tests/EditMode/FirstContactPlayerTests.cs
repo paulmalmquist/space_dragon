@@ -1,3 +1,4 @@
+using System.Reflection;
 using NUnit.Framework;
 using UnityEngine;
 
@@ -45,6 +46,71 @@ namespace SpaceDragon.FirstContact.Tests
 
         [TearDown]
         public void Teardown() => Object.DestroyImmediate(root);
+
+        // Exercise the real save and focus callbacks without installing the
+        // generated house, opening a family slot or running a Windows player.
+        private FirstContactExperience DayTwo(FirstContactProgress progress, FirstContactProgressTests.MemoryStore store)
+        {
+            actor.transform.position = new Vector3(-4, .1f, 0);
+            var scene = root.AddComponent<FirstContactExperience>();
+            scene.Configure(actor, pod, null, camera);
+            scene.UseStorySlot(store, false, false, false, false, null);
+            var storage = new FirstContactStorage(store);
+            storage.Load();
+            void Set(string name, object value) => typeof(FirstContactExperience)
+                .GetField(name, BindingFlags.NonPublic | BindingFlags.Instance).SetValue(scene, value);
+            Set("storage", storage);
+            Set("progress", progress);
+            Set("movement", movement);
+            Set("metrics", new FirstContactMetrics());
+            Set("initialized", true);
+            progress.SkipReveal();
+            Assert.That(scene.FlushStory(), Is.True);
+            return scene;
+        }
+
+        [Test]
+        public void FailedFinalInstallationRequestsRetryWithoutPublishingTheReward()
+        {
+            var store = new FirstContactProgressTests.MemoryStore();
+            var state = FirstContactProgress.Restore(new FirstContactCheckpoint
+            {
+                humBeat = FirstContactProgress.Finished, podOpened = true, podRewardCount = 1,
+                scanStored = true, mapOnline = true, blocksStage = (int)BlocksStage.Install,
+                fittedShapes = FirstContactProgress.AllShapes
+            });
+            var scene = DayTwo(state, store);
+            Assert.That(state.TryMissionAction(BlocksStage.Install, true), Is.True);
+            store.FailWrites = true;
+            Assert.That(scene.FlushStory(), Is.False);
+            Assert.That(scene.StoryWritePending, Is.True);
+            Assert.That(scene.StoryCheckpoint.InstallCount, Is.Zero);
+            store.FailWrites = false;
+            Assert.That(scene.FlushStory(), Is.True);
+            Assert.That(scene.StoryWritePending, Is.False);
+            Assert.That(scene.StoryCheckpoint.InstallCount, Is.EqualTo(1));
+            Assert.That(new FirstContactStorage(store).Load().blocksStage, Is.EqualTo((int)BlocksStage.Complete));
+        }
+
+        [TestCase(true)]
+        [TestCase(false)]
+        public void FocusAndSuspensionLeaveOnlyTheDisposableDayTwoMapRunning(bool rehearsal)
+        {
+            var store = new FirstContactProgressTests.MemoryStore();
+            var state = FirstContactProgress.Restore(new FirstContactCheckpoint
+            {
+                humBeat = FirstContactProgress.Finished, podOpened = true, podRewardCount = 1,
+                scanStored = true, mapOnline = true
+            });
+            var scene = DayTwo(state, store);
+            // The host sets this flag only after validating Windows rehearsal arguments.
+            typeof(FirstContactExperience).GetProperty(nameof(scene.StoryRehearsing)).SetValue(scene, rehearsal);
+            int before = store.Writes;
+            scene.SendMessage("OnApplicationFocus", false);
+            scene.SendMessage("OnApplicationPause", true);
+            Assert.That(state.Paused, Is.EqualTo(!rehearsal));
+            Assert.That(store.Writes, Is.EqualTo(before + (rehearsal ? 0 : 1)));
+        }
 
         [TestCase(0f)]
         [TestCase(-.60f)]

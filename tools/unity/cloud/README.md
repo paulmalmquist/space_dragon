@@ -63,7 +63,7 @@ gh run watch "$RUN_ID" --exit-status
 gh run download "$RUN_ID" --name "unity-webgl-$RUN_ID" --dir "artifacts/unity/$RUN_ID"
 ```
 
-A successful run checks the stamped player, starts a loopback server, opens Chromium with SwiftShader and checks the title, pause, eleven beats of The Hum, Day 2 after reload and the Space Blocks map. It keeps eight stills and a report. Historical exports still run the older checks. The runnable ZIP stays out of the public artifacts. Check the pixels and gameplay before [putting the media on lenovo/results](../../clip/README.md). A browser pass cannot establish the native frame budget.
+A successful run checks the stamped player, starts a loopback server, opens Chromium with SwiftShader and checks the title, pause, eleven beats of The Hum, Day 2 after reload and the Space Blocks map. Before the reloads in flight, after bedtime and at the reopened map, it checks the saved scene and all three campaign copies against IndexedDB. It keeps eight stills and a report. Historical exports still run the older checks. The runnable ZIP stays out of the public artifacts. Check the pixels and gameplay before [putting the media on lenovo/results](../../clip/README.md). A browser pass cannot establish the native frame budget.
 
 ## Compare furniture in the same export
 
