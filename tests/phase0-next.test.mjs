@@ -460,6 +460,31 @@ test('Story reopens the same disposable save in three distinct processes and rec
   }
 });
 
+test('The timed story checks all three logs before reporting live cadence', t => {
+  const {repo, folder, proof, install, info} = storyFixture(t);
+  install();
+  let launches = 0;
+  const launch = (_,args,options) => {
+    const step = ++launches;
+    assert.equal(args.includes('-humTiming'),step === 1);
+    assert.equal(args[args.indexOf('-screen-width')+1],'1366');
+    assert.equal(args[args.indexOf('-screen-height')+1],'768');
+    assert.equal(args.includes('-offlineFilm'),false);
+    assert.equal(existsSync(join(folder,'FrontDoor/hum-timing.json')),false);
+    if (step === 1) writeFileSync(join(options.env.SD_FRONT_DOOR_OUTPUT,'hum-frames.json'),JSON.stringify({
+      build:info.buildGuid, platform:'WindowsPlayer', graphics:'Direct3D11', renderer:'Test GPU',
+      width:1366, height:768, cap:-1, vsync:0, invalid:false,
+      frames:Array.from({length:4400},(_,i)=>({beat:Math.floor(i/400),frame:i+20,ms:16,scale:1}))
+    }));
+    writeFileSync(args[args.indexOf('-logFile')+1],proof(step));
+    return {status:0};
+  };
+  const live = rehearse(repo,'test',launch,true);
+  assert.equal(launches,3);
+  assert.equal(live.minute.p95,16);
+  assert.equal(live.route.count,4400);
+});
+
 test('Story halts on an early close, nonzero exit, or a player missing Orbit',t=>{
   for (const issue of ['early-close','exit-code','missing-scene']) {
     const {repo,info,install,proof} = storyFixture(t);
