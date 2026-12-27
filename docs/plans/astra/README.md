@@ -15,6 +15,7 @@
 | 13 | `Read docs/plans/astra/13-build-clip-on-the-lenovo.md on build/together and do it.` | The Lenovo, **Local**, in the thread that rebuilt the Dogfight | After every Dogfight rebuild. Paul said yes on December 26 |
 | 14 | `Read docs/plans/astra/14-hear-the-recorded-flight.md on build/together and do it.` | The Lenovo, **Local**, in the same thread | With the next Dogfight rebuild. Paul asked for recorded sound on December 26 |
 | 15 | `Read docs/plans/astra/15-prologue-drive.md on build/together and do it.` | The Lenovo, **Local** | Next Town Drive session. Paul made the drive the prologue on December 27 |
+| 16 | `Read docs/plans/astra/16-pod-up-close.md on build/together and do it.` | The Lenovo, **Local** | Next First Contact session, once the voice workshop has spoken the new lines. Paul asked to extend the pod discovery on December 27 |
 
 **Retired December 27 (master list D13):** prompts 2 to 6. Prompt 6 is never to be run.
 

@@ -46,6 +46,8 @@ namespace SpaceDragon.FirstContact.Tests
 
         private static void Finish(IEnumerator work) { while (work.MoveNext()) if (work.Current is IEnumerator inner) Finish(inner); }
 
+        /// <summary>The chapter itself, for a test that reads what it says.</summary>
+        public StoryStage Stage => night;
         public int Beat => (int)beat.GetValue(night);
         public string Scene_ => Beat < 0 ? "Title" : ((Func<IEnumerator>[])typeof(StoryStage).GetProperty("Scenes", Hidden).GetValue(night))[Beat].Method.Name;
         public double Clock => (double)clock.GetValue(night);

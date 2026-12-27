@@ -187,6 +187,92 @@ namespace SpaceDragon.FirstContact
             yield return Say("l03", .25f);
             Watch(maria, luke);
             yield return Say("m04", .3f);
+            yield return UpClose();
+        }
+
+        // ---- up close, before anybody touches it ----------------------------------------------------
+
+        /// <summary>The shape from the screen, glowing in the seam that faces them.</summary>
+        private static readonly Vector3 SeamSign = Landing + new Vector3(-.36f, .52f, -.34f);
+        private static Vector3 PodTop => PodHeart + Vector3.up * .62f;
+        private float signShown;
+
+        /// <summary>
+        /// Three looks, each a little closer, and what the family makes of them: it wears the shape
+        /// from the screen, it's warm and asleep and hurt, it hums the screen's tune, and whoever sent
+        /// it didn't send it to them. Nobody touches it yet. Each look waits for a press, and goes on
+        /// by itself.
+        /// </summary>
+        private IEnumerator UpClose()
+        {
+            Action sign = () =>
+            {
+                if (signShown <= .01f) return;
+                float pulse = .85f + .15f * Mathf.Sin((float)clock * 2.1f);
+                fx.Mark(SeamSign, lens.transform.right * .075f, lens.transform.up * .075f, .010f, Ice * (1.3f * pulse * signShown), signShown);
+                fx.Glow(SeamSign, .12f, Ice * (.25f * pulse * signShown));
+            };
+            light.Add(sign);
+            // One. The shape from the computer.
+            yield return Button(() => PodTop, "h07", 8);
+            Go(Over(.8f, t => signShown = t));
+            Push(new View(new Vector3(4.62f, .72f, 2.86f), SeamSign + new Vector3(.06f, -.05f, .06f), 36), new View(new Vector3(4.76f, .66f, 3.00f), SeamSign + new Vector3(.05f, -.04f, .05f), 33), 5, .4f);
+            AllWatch(() => SeamSign);
+            LetGo(luke);
+            luke.Feel("wide", .8f); luke.Feel("smile", .6f);
+            Point(luke, () => SeamSign);
+            yield return Wait(.5f);
+            yield return Say("l15", .2f);
+            paul.Feel("browUp", .6f);
+            yield return Say("p14", .25f);
+            StopPointing(luke);
+            Point(lyla, () => SeamSign, true);
+            yield return Say("y01", .4f);
+            StopPointing(lyla);
+            // Two. Warm, and breathing, and something is wrong with it.
+            yield return Button(() => PodTop, null, 4.5f);
+            Push(new View(new Vector3(5.20f, .60f, 2.70f), new Vector3(3.85f, .92f, 2.15f), 44), new View(new Vector3(5.10f, .62f, 2.62f), new Vector3(3.85f, .93f, 2.15f), 41), 6, .4f);
+            AllWatch(() => PodHeart + Vector3.up * .2f);
+            voice.Hold("podbreath", .35f, 1);
+            Go(Over(.8f, t => { float e = Ease(t); maria.lean = new Vector3(9 * e, 0, 0); luna.lean = new Vector3(10 * e, 0, 6 * e); }));
+            yield return Wait(.6f);
+            yield return Say("m12", .2f);
+            luna.Feel("smile", .5f);
+            yield return Say("u11", .3f, .8f);
+            Go(Over(.9f, t => podGlow = .5f - .32f * Mathf.Abs(Mathf.Sin(t * Mathf.PI * 3)) * (1 - t)));
+            maria.Feel("browUp", .7f); maria.Feel("smile", 0);
+            yield return Wait(.5f);
+            yield return Say("m13", .35f);
+            podGlow = .5f;
+            Go(Over(.6f, t => { float e = 1 - Ease(t); maria.lean = new Vector3(9 * e, 0, 0); luna.lean = new Vector3(10 * e, 0, 6 * e); }));
+            // Three. It hums the screen's tune, very quietly.
+            yield return Button(() => PodTop, null, 4.5f);
+            Push(new View(new Vector3(3.54f, .85f, 1.39f), new Vector3(5.55f, .38f, 3.75f), 40), new View(new Vector3(3.70f, .80f, 1.58f), new Vector3(5.55f, .38f, 3.75f), 38), 8, .4f);
+            voice.Hold("podsing", .18f, 1.5f); voice.Hold("podbreath", .10f, 1.5f);
+            yield return Wait(1.2f);
+            Watch(luke, paul); luke.Feel("browUp", .6f);
+            yield return Say("l16", .2f);
+            Watch(paul, luke); paul.Feel("smile", .3f);
+            yield return Say("p15", .3f);
+            Watch(paul, () => PodHeart + Vector3.up * .2f); paul.Feel("browUp", .4f);
+            yield return Say("p16", .4f);
+            maria.Feel("browUp", .5f);
+            yield return Say("m14", .5f);
+            // Who sent it. Not them, and not for them.
+            Watch(luke, paul);
+            Cut(() => new View(Vector3.Lerp(paul.Eyes, PodHeart + Vector3.up * .45f, .45f) + new Vector3(.12f, .04f, -.10f), paul.Eyes - Vector3.up * .06f, 36), .5f);
+            yield return Say("l17", .25f);
+            Watch(paul, () => paul.Eyes + new Vector3(.4f, 2.6f, .6f));
+            yield return Wait(.4f);
+            yield return Say("p17", .2f);
+            Watch(paul, () => PodHeart + Vector3.up * .2f); paul.Feel("smile", .2f); paul.Feel("browUp", .2f);
+            yield return Say("p18", .45f);
+            Cut(() => new View(Vector3.Lerp(maria.Eyes, PodHeart + Vector3.up * .45f, .45f) + new Vector3(.10f, .04f, -.12f), maria.Eyes - Vector3.up * .06f, 36), .5f);
+            Watch(maria, paul); maria.Feel("smile", .55f); maria.Feel("browUp", .2f);
+            voice.Hold("podsing", 0, 1.5f);
+            Go(Over(.8f, t => signShown = 1 - t));
+            yield return Say("m15", .4f);
+            signShown = 0; light.Remove(sign);
         }
         private IEnumerator FanOut()
         {

@@ -71,7 +71,7 @@ namespace SpaceDragon.FirstContact.Tests
                 Load((IEnumerator)type.GetMethod("Start", Hidden).Invoke(stage, null));
                 float dt = record ? 1f / 60 : 1f / 30;
                 int marks = 0;
-                while (!done && OfflineFilm.Trouble == null && frames * dt < 420)
+                while (!done && OfflineFilm.Trouble == null && frames * dt < 480)
                 {
                     Time.deltaTime = Time.unscaledDeltaTime = dt;
                     Time.time += dt;
@@ -85,6 +85,7 @@ namespace SpaceDragon.FirstContact.Tests
                     }
                     frames++;
                 }
+                TestContext.WriteLine($"{(record ? "film" : "idle")}: ended after {frames * dt:F1} s of game time");
                 Assert.That(Physics.simulationMode, Is.EqualTo((SimulationMode)123));
                 Assert.That(OfflineFilm.Trouble, Is.Null, $"beat {stage.CurrentBeat} at frame {frames}");
                 Assert.That(done && save.OpeningComplete && save.PodRewardCount == 1);

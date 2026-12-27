@@ -24,6 +24,19 @@
 ["m03","maria","Okay. We go together. Everybody hold hands."],
 ["l03","luke","It's glowing!"],
 ["m04","maria","Everybody stay together."],
+["l15","luke","Look! It's the shape from the computer!",{"pace":1.05}],
+["p14","paul","Same shape. Same as the screen."],
+["m12","maria","It's warm. I can feel it from here."],
+["u11","luna","It's sleeping."],
+["m13","maria","I think it's hurt."],
+["l16","luke","Is it from the rocket?"],
+["p15","paul","No, bud. That's not from any rocket."],
+["p16","paul","Listen. It's humming, like the computer did."],
+["m14","maria","It sounds like it's asking for something."],
+["l17","luke","Who sent it?"],
+["p17","paul","Somebody a long way from here."],
+["p18","paul","I don't think it was looking for us. We were just the closest."],
+["m15","maria","Well. We're here now."],
 ["p03","paul","Hang on. Let me get this off of it."],
 ["p04","paul","Okay. That's new."],
 ["l04","luke","Dad! You're Iron,",{"pace":1.08}],
@@ -77,5 +90,6 @@
 ["h03","paul","It's stuck. Help me lift!"],
 ["h04","luke","Up here!"],
 ["h05","luna","Puddle!"],
-["h06","maria","Point at the sparkly part, sweetheart."]
+["h06","maria","Point at the sparkly part, sweetheart."],
+["h07","maria","Go on. Take a closer look."]
 ]

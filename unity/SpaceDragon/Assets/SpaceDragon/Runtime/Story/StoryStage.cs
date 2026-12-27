@@ -365,9 +365,10 @@ namespace SpaceDragon.FirstContact
             Move(1f / 60f, true);
             if (!ready || !takeFinished) return;
 
-            // Seven blocks, one catch and three hops, plus the lift, shield
-            // and both walks. The ordinary timeouts must not finish the take.
-            if (taps != 11 || holds != 2 || walks != 2)
+            // Seven blocks, three looks at the pod, one catch and three hops,
+            // plus the lift, shield and both walks. The ordinary timeouts must
+            // not finish the take.
+            if (taps != 14 || holds != 2 || walks != 2)
                 OfflineFilm.Fail("First Contact missed a scripted interaction.");
             else OfflineFilm.Complete();
         }
@@ -378,7 +379,7 @@ namespace SpaceDragon.FirstContact
         {
             if (!offline) return;
             // Add the flight hold, a town selection and three goodnight taps.
-            Recorded("goodnight", taps == 15 && holds == 3 && walks == 2);
+            Recorded("goodnight", taps == 18 && holds == 3 && walks == 2);
         }
 
         protected void EndChapterTake()

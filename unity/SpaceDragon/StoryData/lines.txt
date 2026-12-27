@@ -41,6 +41,19 @@ l02	Something landed! In our backyard!
 m03	Okay. We go together. Everybody hold hands.
 l03	It's glowing!
 m04	Everybody stay together.
+l15	Look! It's the shape from the computer!
+p14	Same shape. Same as the screen.
+m12	It's warm. I can feel it from here.
+u11	It's sleeping.
+m13	I think it's hurt.
+l16	Is it from the rocket?
+p15	No, bud. That's not from any rocket.
+p16	Listen. It's humming, like the computer did.
+m14	It sounds like it's asking for something.
+l17	Who sent it?
+p17	Somebody a long way from here.
+p18	I don't think it was looking for us. We were just the closest.
+m15	Well. We're here now.
 p03	Hang on. Let me get this off of it.
 p04	Okay. That's new.
 l04	Dad! You're Iron…
@@ -95,3 +108,4 @@ h03	It's stuck. Help me lift!
 h04	Up here!
 h05	Puddle!
 h06	Point at the sparkly part, sweetheart.
+h07	Go on. Take a closer look.

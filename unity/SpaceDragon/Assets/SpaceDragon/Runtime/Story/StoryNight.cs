@@ -67,7 +67,7 @@ namespace SpaceDragon.FirstContact
             {
                 case 'l': return luke; case 'm': return maria; case 'p': return paul; case 'u': return luna; case 'y': return lyla;
                 case 'c': return id[3] == 'a' ? luke : id[3] == 'b' ? maria : paul;
-                case 'h': return id == "h01" || id == "h04" ? luke : id == "h02" || id == "h06" ? maria : id == "h03" ? paul : luna;
+                case 'h': return id == "h01" || id == "h04" ? luke : id == "h02" || id == "h06" || id == "h07" ? maria : id == "h03" ? paul : luna;
             }
             return null;
         }
