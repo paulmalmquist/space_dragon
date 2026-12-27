@@ -2109,3 +2109,16 @@ Routing receipt — **CONFIRMED** direction to implement the research. **PROPOSE
 > Ok the dogfight environment looks like the old one. Barrel roll needs fixing. Can you resolve all test environment ambiguity? Where are these videos located
 
 SD-086 and SD-103 continuation · CONFIRMED · [VECTOR checks](../docs/reports/2026-12-26-vector/README.md). The reported Dogfight footage was the Three.js reference. Verify the corrected flight in a stamped Unity Dogfight player.
+
+## December 27, 2026 · Mommy's block and supplies, helmets, and boarding from the dragon
+
+Paul, in the space-dragon channel, in the same message as the Town Drive prologue (handled in its own thread):
+
+> Next idea
+> Mommy's party mechanics block for the whole party, everyone else blocks for just themselves. Mommy is in charge of supplies before embarking on a mission.
+> Next idea:
+> Put helmets on everyone (more daft punk than power ranger looking)
+>
+> Let's get the mechanics ready for deploying a family member out of the dragon during a dogfight, docking onto an enemy, dismantling it and flying back into the dragon on demand. The camera would follow the family member
+
+SD-161 to SD-164 · CONFIRMED direction, treatment PROPOSED · [Decision](../docs/decisions/2026-12-27-party-block-supplies-helmets-boarding.md). Rules and tests are built outside Unity; boarding is switched off until a Lenovo player run, and helmets switch on only after Paul has seen them.
