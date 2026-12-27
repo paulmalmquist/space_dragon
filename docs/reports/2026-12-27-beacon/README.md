@@ -13,3 +13,9 @@ All [eight WebGL stills](https://github.com/paulmalmquist/space_dragon/tree/ccac
 The local WebGL check requests `sdCapture=1`. That single launch skips the automatic announcement without marking it read. It keeps the corner stamp and F2. Normal players can pin the announcement with F2 and scroll long notes above the stamp. New browser runs require the unobstructed stamp, check the first playable beat after restarting and photograph the resumed flight after 32 seconds. Older exports have no stamp probe, so the runner allows their notice to expire.
 
 **Verified outside Unity.** All 29 build note tests and 26 clip tests passed. The Editor reference build passed. The 14 WebGL assemblies compiled in the managed check and all six deliberate regressions were caught. Next check the title and flight against a fresh export. A software route check cannot establish hardware performance.
+
+## Windows home benchmark
+
+With the shared executable the benchmark looked for a home scene while the title was still the active scene. The explicit benchmark now bypasses the campaign, loads First Contact once and waits at most 60 seconds for the scene and its visuals together. Direct players keep their loaded scene. The benchmark rejects an offline recording clock and skips normal chapter startup, preferences and checkpoint writes.
+
+Two launcher wiring tests, the Journey reference build and 14 simulated iterator cases passed. The latter included missing and stalled scenes, a bad output folder and both direct and shared launches. The [one-minute procedure](../../../tools/unity/benchmark-windows.ps1) still needs a focused physical Windows player. Keep the raw intervals on the Lenovo.

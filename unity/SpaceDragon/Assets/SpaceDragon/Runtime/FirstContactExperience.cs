@@ -246,15 +246,19 @@ namespace SpaceDragon.FirstContact
                 projection = new ContactProjection(podRoot, gameplayCamera);
             }
 #if UNITY_EDITOR || UNITY_STANDALONE_WIN
-            // Only the native player and the Editor have the chapter files and shot list.
-            string pictures = StoryShots.Argument("-storyShots");
-            if (pictures != null) { StartCoroutine(StoryShots.Take(gameplayCamera, pictures, player.transform)); return; }
-            if (storyStore == null && OfflineFilm.Requested("first-contact"))
+            // A direct benchmark invocation must also bypass the saved chapter
+            // when the caller did not use the launcher's -storyOff switch.
+            if (!nativeBenchmarkRun)
             {
-                StartCoroutine(FromBedroom());
-                return;
+                string pictures = StoryShots.Argument("-storyShots");
+                if (pictures != null) { StartCoroutine(StoryShots.Take(gameplayCamera, pictures, player.transform)); return; }
+                if (storyStore == null && OfflineFilm.Requested("first-contact"))
+                {
+                    StartCoroutine(FromBedroom());
+                    return;
+                }
+                if (storyStore == null && StoryNight.Wanted) { StoryNight.Begin(gameplayCamera, player.transform); return; }
             }
-            if (storyStore == null && StoryNight.Wanted) { StoryNight.Begin(gameplayCamera, player.transform); return; }
 #endif
 #if UNITY_EDITOR || UNITY_STANDALONE_WIN || UNITY_WEBGL
             if (humOpening)
