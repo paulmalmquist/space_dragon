@@ -17,6 +17,23 @@ namespace SpaceDragon.Dogfight.Tests
         }
         [TearDown] public void Cleanup(){helper.Dispose();Object.DestroyImmediate(visual);Object.DestroyImmediate(tuning);}
 
+        [Test] public void ReviewFighterKeepsItsAnchorAndPilotFacingThroughTheWaveScale()
+        {
+            var fighter = visual;
+            fighter.transform.SetPositionAndRotation(Vector3.zero, Quaternion.identity);
+            visual = DogfightEncounter.MountFighter(fighter);
+            Assert.AreEqual(Vector3.one, visual.transform.lossyScale);
+            Assert.AreEqual(new Vector3(0, -.43f, .03f), fighter.transform.localPosition);
+            visual.transform.localScale = Vector3.one * 3;
+            visual.transform.rotation = Quaternion.Euler(0, 180, 0);
+            helper.Setup(visual.transform, EnemyRole.Gunship, tuning);
+            Assert.Less(Vector3.Distance(new Vector3(0, -1.29f, -.09f), fighter.transform.position), .0001f);
+            Assert.AreEqual(Vector3.one, fighter.transform.localScale);
+            Assert.Less(Vector3.Distance(Vector3.forward, helper.ForwardWorld), .0001f);
+            Assert.Greater(helper.OwnedRendererCount, 0);
+            Assert.AreEqual(0, visual.GetComponentsInChildren<Collider>(true).Length);
+        }
+
         [Test] public void FighterAndDisabledRoleFlagLeaveOriginalHierarchyAndMaterialUntouched()
         {
             var original=visual.GetComponent<Renderer>().sharedMaterial;

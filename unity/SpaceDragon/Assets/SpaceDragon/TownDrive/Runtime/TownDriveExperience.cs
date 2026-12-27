@@ -545,7 +545,11 @@ namespace SpaceDragon.TownDrive.Runtime
                 if(!trafficModels.TryGetValue(vehicle.id,out var model))
                 {
                     var template=TrafficTemplate(vehicle.kind);if(template==null)continue;
-                    model=Instantiate(template,transform);model.name=vehicle.id;DisableAutonomousAnimation(model);trafficModels.Add(vehicle.id,model);trafficAppearance.Add(vehicle.id,BindTrafficAppearance(model,vehicle));
+                    model=CreateTrafficModel(template,vehicle.kind);
+                    model.name=vehicle.id;
+                    DisableAutonomousAnimation(model);
+                    trafficModels.Add(vehicle.id,model);
+                    trafficAppearance.Add(vehicle.id,BindTrafficAppearance(model,vehicle));
                 }
                 activeTraffic.Add(vehicle.id);if(!model.activeSelf)model.SetActive(true);model.transform.SetPositionAndRotation(new Vector3((float)pose.x,0,(float)pose.z),Quaternion.Euler(0,(float)(pose.yaw*Mathf.Rad2Deg),0));
                 trafficAppearance[vehicle.id].Present(vehicle.braking, dx*dx+dz*dz);

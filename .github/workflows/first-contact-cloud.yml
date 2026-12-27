@@ -58,6 +58,8 @@ jobs:
           sparse-checkout: |
             tools/unity
             tools/clip
+            assets/game/night-shift
+            tools/night_shift
             unity/SpaceDragon/Assets
             unity/SpaceDragon/Packages
       - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
@@ -70,6 +72,7 @@ jobs:
         run: |
           git lfs pull --include='unity/SpaceDragon/Assets/SpaceDragon/Imported/**'
           node tools/unity/prepare-assets.mjs --verify
+          python3 -B tools/night_shift/stage_unity.py --verify
           dotnet run --project tools/unity/web-player-check
           python3 -B -m unittest discover -s tools/unity/cloud
       - name: Get the exact Unity WebGL player within the project budget

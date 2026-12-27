@@ -1,5 +1,5 @@
 // Publication is deliberately narrower than the local report. Only a successful
-// First Contact WebGL run's five canvas PNGs and silent recording can leave it.
+// First Contact WebGL run's fixed canvas PNGs and silent recording can leave it.
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { lstatSync, readFileSync } from 'node:fs';
@@ -59,15 +59,31 @@ export function webCapture(folder, expectedCommit) {
   const { madeAt } = report;
   if (!Number.isFinite(Date.parse(madeAt)) || new Date(madeAt).toISOString() !== madeAt)
     throw new Error('Missing capture time.');
+  const variants = [];
+  const comparisons = [];
+  const prefix = `${codeWord}-Unity-WebGL-${commit.slice(0, 12)}-`;
+  if (report.comparisons !== undefined) {
+    const slots = ['sofa', 'tv', 'desk', 'shelves'];
+    if (!Array.isArray(report.comparisons) || report.comparisons.length !== slots.length)
+      throw new Error('Incomplete set of furniture comparisons.');
+    for (const [i, slot] of slots.entries()) {
+      const a = 'home.' + slot + '.v0.png', b = 'home.' + slot + '.v1.png';
+      const pair = report.comparisons[i];
+      if (pair?.slot !== slot || pair.v0 !== a || pair.v1 !== b || report.sha256?.[a] === report.sha256?.[b])
+        throw new Error('Missing or identical furniture views for ' + slot);
+      variants.push(a, b);
+      comparisons.push({ slot, original: prefix + a, candidate: prefix + b });
+    }
+  }
+  const expected = [...shots, ...variants];
   if (report.clip?.file !== video || report.clip.audio !== false ||
-      !Array.isArray(report.screenshots) || report.screenshots.length !== shots.length ||
-      !shots.every(file => report.screenshots.includes(file)))
+      !Array.isArray(report.screenshots) || report.screenshots.length !== expected.length ||
+      !expected.every(file => report.screenshots.includes(file)))
     throw new Error('Expected five First Contact stills and a silent pod-to-map.webm.');
 
-  const prefix = `${codeWord}-Unity-WebGL-${commit.slice(0, 12)}-`;
   const name = madeAt.replace(/[:.]/g, '-') + '-' + prefix + 'first-contact';
   const files = new Map(), hashes = {};
-  for (const file of [...shots, video]) {
+  for (const file of [...expected, video]) {
     const bytes = fileBytes(folder, file);
     const digest = sha256(bytes);
     if (digest !== report.sha256?.[file] || (file === video && report.clip.bytes !== bytes.length))
@@ -77,6 +93,6 @@ export function webCapture(folder, expectedCommit) {
     hashes[prefix + file] = digest;
   }
   const entry = { madeAt, codeWord, commit, engine: 'Unity WebGL', unityVersion, graphicsApi,
-    video: prefix + video, screenshots: shots.map(file => prefix + file), sha256: hashes };
+    video: prefix + video, screenshots: shots.map(file => prefix + file), comparisons, sha256: hashes };
   return { name, entry, files };
 }

@@ -1,0 +1,45 @@
+{
+  "manifest": "463ae5a5e0aff8d93016f74228774be209588ea933b6a9e7059e1c464382604b",
+  "models": [
+    {
+      "slot": "home.sofa",
+      "folder": "sofa",
+      "sha256": "99a3cf80d0f9581a6c5efcde69d1f92717bde698b0865ff285c1940d4df5cc89"
+    },
+    {
+      "slot": "home.tv",
+      "folder": "tv",
+      "sha256": "061f847b8a1bf5209e4b49658c2612c692c55177af64270a011d362ccd54207f"
+    },
+    {
+      "slot": "home.desk",
+      "folder": "desk",
+      "sha256": "e1f2dc03f0df7cb9da74436bb7e58bf1bd39688a8276edc7e9f7baf6640adc46"
+    },
+    {
+      "slot": "home.shelves",
+      "folder": "shelves",
+      "sha256": "9c87612b49d2de7d63ba78986238cecaa4bf7003661954f4ea6cd1821941486e"
+    },
+    {
+      "slot": "traffic.suv",
+      "folder": "traffic",
+      "sha256": "5741c7be93bdd0a52e77b2b87b71a91d1cbbc5b9a6f58c8751d0c7d3ed118326"
+    },
+    {
+      "slot": "dogfight.fighter",
+      "folder": "fighter",
+      "sha256": "f0b40a5158557ce3570a63c2d26f0df681df98aee42cd9bb308ff16cf86d0328"
+    },
+    {
+      "slot": "traffic.sedan",
+      "folder": "sedan",
+      "sha256": "3701513e2c6b5ddb2bbe9b4c8fdaa973895fd62ea869cd1b25c8be52bdd485c1"
+    },
+    {
+      "slot": "traffic.van",
+      "folder": "van",
+      "sha256": "10607610af7eb68bb405fdae9bf21d7eb9c50427c4d8ffd1d702e8693e4f823d"
+    }
+  ]
+}

@@ -84,3 +84,7 @@ unity/SpaceDragon/Assets/SpaceDragon/TownDrive/Art/v004/source-receipt.json -tex
 unity/SpaceDragon/StoryData/** binary
 unity/SpaceDragon/StoryData/*.md -binary text eol=lf
 unity/SpaceDragon/StoryData/*.txt -binary text eol=lf
+
+# Cloud imports validate exact approved bytes on Windows and Linux.
+assets/game/night-shift/**/*.gltf text eol=lf
+assets/game/night-shift/**/*.bin binary

@@ -198,6 +198,7 @@ namespace SpaceDragon.FirstContact
             {
                 home = ContactHome.Install(transform, gameplayCamera);
                 home?.SetMapActive(progress.MapOnline);
+                if (NightShiftReview.Selected != null) RestoreSelectedFurniture();
                 if (home != null) ReadPlan();
                 player.enabled = false;
                 player.transform.SetPositionAndRotation(new Vector3(-4, .1f, 0), Quaternion.Euler(0, 90, 0));
@@ -597,6 +598,14 @@ namespace SpaceDragon.FirstContact
             pausedEye = gameplayCamera.transform.position;
             pausedAim = gameplayCamera.transform.rotation;
             pausedFov = gameplayCamera.fieldOfView;
+            HideForReview();
+            stickArmed = false;
+            tour.Open();
+            ShowView(0);
+        }
+
+        private void HideForReview()
+        {
             void Hide(Renderer part)
             {
                 if (part == null || part.forceRenderingOff) return;
@@ -608,9 +617,6 @@ namespace SpaceDragon.FirstContact
                 foreach (var part in playerPose.GetComponentsInChildren<Renderer>(true)) Hide(part);
             foreach (var part in podRoot.GetComponentsInChildren<Renderer>(true)) Hide(part);
             Hide(projection?.DrawingRenderer);
-            stickArmed = false;
-            tour.Open();
-            ShowView(0);
         }
 
         private void ShowView(int direction)
@@ -627,11 +633,16 @@ namespace SpaceDragon.FirstContact
         {
             if (!tour.Active) return;
             tour.Close();
-            foreach (var part in hiddenForTour) if (part != null) part.forceRenderingOff = false;
-            hiddenForTour.Clear();
+            RestoreReviewRenderers();
             if (gameplayCamera == null) return;
             gameplayCamera.fieldOfView = pausedFov;
             gameplayCamera.transform.SetPositionAndRotation(pausedEye, pausedAim);
+        }
+
+        private void RestoreReviewRenderers()
+        {
+            foreach (var part in hiddenForTour) if (part != null) part.forceRenderingOff = false;
+            hiddenForTour.Clear();
         }
 
         public void SetPaused(bool value)
@@ -654,6 +665,12 @@ namespace SpaceDragon.FirstContact
             if (!initialized) return;
             EndWalk(false);
             CloseTour();
+            if (benchmarkShot.StartsWith("home.", StringComparison.Ordinal))
+            {
+                RestoreReviewRenderers();
+                RestoreSelectedFurniture();
+                gameplayCamera.fieldOfView = gameplayFov;
+            }
             EndLaunch();
             benchmarkMode = enabled;
             projection?.SetBenchmarkMode(enabled);
@@ -674,7 +691,32 @@ namespace SpaceDragon.FirstContact
         public void SetBenchmarkMode(string mode)
         {
             if (mode == "play") EnableBenchmarkMode(false);
+            else if (mode != null && mode.StartsWith("home.", StringComparison.Ordinal)) ReviewFurniture(mode);
             else SetBenchmarkShot(mode);
+        }
+
+        private void RestoreSelectedFurniture()
+        {
+            home?.TryReviewFurniture(NightShiftReview.Selected, NightShiftReview.ManifestJson, NightShiftReview.Resolve);
+        }
+
+        // Use the same camera for both looks. Report the installed version,
+        // so a rejected candidate never masquerades as a successful comparison.
+        private void ReviewFurniture(string mode)
+        {
+            if (!initialized || home == null || mode.Length < 4) return;
+            string slot = mode.Substring(0, mode.Length - 3);
+            if ((mode != slot + ".v0" && mode != slot + ".v1") ||
+                !ContactHome.TryFurnitureView(slot, out var eye, out var target)) return;
+            EnableBenchmarkMode(true);
+            HideForReview();
+            gameplayCamera.fieldOfView = 45.8366f;
+            gameplayCamera.transform.SetPositionAndRotation(eye, Quaternion.LookRotation(target - eye));
+            bool candidate = mode == slot + ".v1";
+            string manifest = candidate ? NightShiftReview.ForReview(slot) : null;
+            bool installed = home.TryReviewFurniture(slot, manifest, NightShiftReview.Resolve);
+            benchmarkShot = slot + (installed ? ".v1" : ".v0");
+            metrics.Reset();
         }
 
         public void SetPausedFromString(string value)

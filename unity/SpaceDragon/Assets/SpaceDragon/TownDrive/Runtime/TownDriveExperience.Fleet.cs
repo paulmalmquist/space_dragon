@@ -8,7 +8,7 @@ namespace SpaceDragon.TownDrive.Runtime
     {
         private readonly TownDriveFleetRacks fleet = new TownDriveFleetRacks();
 
-        private sealed class TrafficAppearance
+        internal sealed class TrafficAppearance
         {
             public readonly List<Renderer> brakes = new List<Renderer>();
             public Renderer equipment;
@@ -25,9 +25,24 @@ namespace SpaceDragon.TownDrive.Runtime
             }
         }
 
-        // Called once when the existing traffic pool instantiates this vehicle.
-        // Both imported LODs use the same finish without cloning their materials.
-        private TrafficAppearance BindTrafficAppearance(GameObject model, DriveTrafficVehicle vehicle)
+        // The original template is left intact. Only the optional shell moves to its
+        // floor pivot; pose, roof hardware and spoiler stay in vehicle coordinates.
+        private GameObject CreateTrafficModel(GameObject template, string kind)
+        {
+            var (slot, forward) = TownDriveFleet.ReviewBody(kind);
+            if (slot == null || !NightShiftReview.TryCreate(slot, transform, out var shell))
+                return Instantiate(template, transform);
+
+            var vehicle = new GameObject(slot) { layer = shell.layer };
+            vehicle.transform.SetParent(transform, false);
+            shell.transform.SetParent(vehicle.transform, false);
+            shell.transform.localPosition = Vector3.forward * forward;
+            return vehicle;
+        }
+
+        // The same property blocks and independent brake emitters work across
+        // every LOD of either model, once per traffic ID, without cloning materials.
+        internal TrafficAppearance BindTrafficAppearance(GameObject model, DriveTrafficVehicle vehicle)
         {
             var look = TownDriveFleet.Select(vehicle);
             var appearance = new TrafficAppearance();

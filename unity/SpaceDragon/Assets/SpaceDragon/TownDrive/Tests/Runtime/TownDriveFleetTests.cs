@@ -15,6 +15,75 @@ namespace SpaceDragon.TownDrive.Runtime.Tests
             return new DriveTraffic(new DriveRoute(TownDriveJson.Parse(File.ReadAllText(file)).route));
         }
 
+        [TestCase("sedan", "traffic.sedan", .009f)]
+        [TestCase("suv", "traffic.suv", 0f)]
+        [TestCase("van", "traffic.van", .009f)]
+        [TestCase("minivan", null, 0f)]
+        [TestCase("unknown", null, 0f)]
+        public void ReviewUsesOnlyTheThreeStockTrafficAnchors(string kind, string slot, float forward)
+        {
+            Assert.That(TownDriveFleet.ReviewBody(kind), Is.EqualTo((slot, forward)));
+        }
+
+#if UNITY_EDITOR
+        [Test] public void ReviewLodsSharePaintAndAlloyButOnlyBrakeEmittersSwitch()
+        {
+            var root = new GameObject("Pooled traffic fixture");
+            var materials = new List<Material>();
+            Renderer Part(string role)
+            {
+                var part = GameObject.CreatePrimitive(PrimitiveType.Cube);
+                part.transform.SetParent(root.transform, false);
+                var renderer = part.GetComponent<Renderer>();
+                var material = new Material(renderer.sharedMaterial) { name = "drive.traffic." + role };
+                materials.Add(material);
+                renderer.sharedMaterial = material;
+                return renderer;
+            }
+
+            try
+            {
+                var host = root.AddComponent<TownDriveExperience>();
+                var car = System.Array.Find(Fleet().Vehicles, v => TownDriveFleet.Select(v).Equipment == Fit.Stock);
+                var finish = TownDriveFleet.Select(car);
+                ColorUtility.TryParseHtmlString(finish.Paint, out var paint);
+                ColorUtility.TryParseHtmlString(finish.Alloy, out var alloy);
+                var levels = new LOD[3];
+                for (int i = 0; i < levels.Length; i++)
+                    levels[i] = new LOD(.2f * (2-i), new[] { Part("paint"), Part("alloy"), Part("tail"), Part("brake") });
+                root.AddComponent<LODGroup>().SetLODs(levels);
+                var appearance = host.BindTrafficAppearance(root, car);
+                Assert.AreEqual(3, appearance.brakes.Count);
+                appearance.equipment = Part("rack");
+                var block = new MaterialPropertyBlock();
+                foreach (var level in levels)
+                {
+                    level.renderers[0].GetPropertyBlock(block, 0);
+                    Assert.AreEqual(paint.linear, block.GetColor("_BaseColor"));
+                    level.renderers[1].GetPropertyBlock(block, 0);
+                    Assert.AreEqual(alloy.linear, block.GetColor("_BaseColor"));
+                }
+                foreach (bool braking in new[] { false, true, false })
+                {
+                    appearance.Present(braking, 10 * 10);
+                    foreach (var level in levels)
+                    {
+                        Assert.IsTrue(level.renderers[2].enabled);
+                        Assert.AreEqual(braking, level.renderers[3].enabled);
+                    }
+                    Assert.IsTrue(appearance.equipment.enabled);
+                    appearance.Present(braking, 170 * 170);
+                    Assert.IsFalse(appearance.equipment.enabled);
+                }
+            }
+            finally
+            {
+                Object.DestroyImmediate(root);
+                foreach (var material in materials) Object.DestroyImmediate(material);
+            }
+        }
+#endif
+
         [Test] public void BothDirectionsSeeVariedTrafficAndOnlyCompatibleGear()
         {
             var inbound = new HashSet<string>();
