@@ -70,6 +70,8 @@ jobs:
         run: |
           python3 -B tools/night_shift/stage_unity.py --verify
           python3 -B tools/night_shift/test_stage_unity.py -v
+      - name: Allow a street prop in the game only if it won its blind vote
+        run: python3 -B tools/night_shift/test_street.py -v
       - name: Check Unity Automation limits and log handling without contacting Unity
         run: python3 -B -m unittest discover -s tools/unity/cloud -v
       - name: Compile the First Contact WebGL path against reference assemblies
@@ -80,6 +82,10 @@ jobs:
         run: tools/unity/walk-meter/run.sh
       - name: Compile Town Drive and the launch against reference assemblies
         run: dotnet build tools/unity/journey-compile/JourneyCompile.csproj --nologo
+      - name: Compile the street props' Editor import against reference assemblies
+        run: dotnet build tools/unity/street-props/compile/StreetPropsCompile.csproj --nologo
+      - name: Run the street props' import and placement without Unity
+        run: dotnet test tools/unity/street-props/tests/StreetPropsTests.csproj --nologo
       - name: Check the build stamp's code word and What's new list outside Unity
         run: dotnet test tools/unity/buildstamp/tests/BuildStampTests.csproj --nologo
       - name: Compile the build stamp against reference assemblies

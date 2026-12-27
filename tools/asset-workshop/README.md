@@ -8,7 +8,7 @@ It rebuilds the [asset night shift](../../docs/plans/ASSET_NIGHT_SHIFT.md)'s new
 
 It starts when somebody pushes a change to the night shift's models or tools, to this folder, or to the [family's website](../family-site/README.md). To start it by hand on GitHub: **Actions → Asset workshop → Run workflow**.
 
-1. **Rebuild.** One machine for each new model on `art/night-shift`. It runs the night shift's own command, `tools/night_shift/shift.py job <name> --make build`, with nothing left over from earlier runs. Then [rebuild.py](rebuild.py) compares every model file with the saved one.
+1. **Rebuild.** One machine for each new model on `art/night-shift`, or on the branch itself when its name starts with `art/`. It runs the night shift's own command, `tools/night_shift/shift.py job <name> --make build`, with nothing left over from earlier runs. Then [rebuild.py](rebuild.py) compares every model file with the saved one.
 2. **Photograph.** Another machine takes a picture of each model in [models.json](models.json), all in the same plain light, and counts triangles and textures. That shows what looks least real.
 3. **Show.** The results replace the page on the `asset-workshop` branch, and the family's website shows each new model beside today's. `titles` in [models.json](models.json) sets their names and order, newest first. Only a run from `main` changes those pages. A run from any other branch keeps its pages, models and pictures with the run for 14 days.
 

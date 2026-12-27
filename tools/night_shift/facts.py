@@ -11,9 +11,11 @@ from judge import BRIEFS, ROOT, digest, stamp, write
 GAME = ROOT/'assets/game/night-shift'
 SOURCE = ROOT/'assets/source/night-shift/v1'
 MATERIALS = ROOT/'public/assets/drive/materials'
-ALLOWED = frozenset(('home.sofa','home.tv','home.desk','home.shelves','traffic.suv',
-                     'dogfight.fighter','traffic.sedan','traffic.van'))
-MASTERS = {'sofa':'sofa', 'traffic':'traffic', 'fighter':'fighter', 'sedan':'cars', 'van':'cars'}     # the rest are furniture
+STREET = frozenset(('street.mailbox','street.bin','street.pole','street.fence','garden.fence'))      # switched by street.json
+ALLOWED = STREET | frozenset(('home.sofa','home.tv','home.desk','home.shelves','traffic.suv',
+                              'dogfight.fighter','traffic.sedan','traffic.van'))
+MASTERS = {'sofa':'sofa', 'traffic':'traffic', 'fighter':'fighter', 'sedan':'cars', 'van':'cars',
+           'mailbox':'street', 'bin':'street', 'pole':'street', 'fence':'street', 'pickets':'street'}      # the rest are furniture
 
 
 def require(condition, reason):

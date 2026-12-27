@@ -1,0 +1,10 @@
+{
+  "enabled": true,
+  "slots": [
+    {"name": "street.mailbox", "version": 0, "fallback": 0, "previous": 0},
+    {"name": "street.bin", "version": 0, "fallback": 0, "previous": 0},
+    {"name": "street.pole", "version": 0, "fallback": 0, "previous": 0},
+    {"name": "street.fence", "version": 0, "fallback": 0, "previous": 0},
+    {"name": "garden.fence", "version": 0, "fallback": 0, "previous": 0}
+  ]
+}
