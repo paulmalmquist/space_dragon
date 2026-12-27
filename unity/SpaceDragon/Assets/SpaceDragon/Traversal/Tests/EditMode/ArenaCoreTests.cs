@@ -89,6 +89,14 @@ namespace SpaceDragon.Traversal.Tests
         [Test]
         public void ScriptedRunsPassThroughTheSameMomentsAsTheTypeScriptRules()
         {
+            // The browser rules keep the old constant-speed lunge; the AR-05 eased lunge is Unity's own.
+            ArenaSimulation.EaseLunge = false;
+            try { CompareScriptedRunsWithTheTypeScriptRules(); }
+            finally { ArenaSimulation.EaseLunge = true; }
+        }
+
+        private void CompareScriptedRunsWithTheTypeScriptRules()
+        {
             Assert.GreaterOrEqual(LukeArenaData.Probes.Length, 15);
             int marks = 0;
             ArenaEvent reached = ArenaEvent.None;

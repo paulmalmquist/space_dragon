@@ -16,10 +16,10 @@ namespace SpaceDragon.Traversal.Tests
 
             public AxisMeter(double start) { position = (float)start; }
 
-            public void Sample(double before, double now, float alpha, double seconds)
+            public void Sample(double older, double before, double now, float alpha, double seconds)
             {
-                // Same float blend as ArenaGame.Present for uninterrupted movement.
-                double shown = (float)(before + (now - before) * alpha);
+                // Same drawn value as ArenaGame.Present for uninterrupted movement.
+                double shown = ArenaSession.Shown(older, before, now, alpha);
                 double speed = (shown - position) / seconds;
                 if (lastSeconds > 0)
                 {
@@ -68,8 +68,8 @@ namespace SpaceDragon.Traversal.Tests
                 var robot = session.State.FindRobot(Attacker);
                 struck |= robot.mode == RobotMode.Strike;
                 float alpha = (float)session.Alpha;
-                lateral.Sample(session.Previous.hero.x, session.State.hero.x, alpha, dt);
-                forward.Sample(session.Previous.FindRobot(Attacker).z, robot.z, alpha, dt);
+                lateral.Sample(session.Older.hero.x, session.Previous.hero.x, session.State.hero.x, alpha, dt);
+                forward.Sample(session.Older.FindRobot(Attacker).z, session.Previous.FindRobot(Attacker).z, robot.z, alpha, dt);
             }
             Assert.That(struck, Is.True, "the dodge must overlap a real lunge");
             Assert.That(session.State.FindRobot(Attacker).mode, Is.EqualTo(RobotMode.Recover));
@@ -86,18 +86,19 @@ namespace SpaceDragon.Traversal.Tests
             {
                 double dt = Uneven(i);
                 t += dt;
-                axis.Sample(0, 5 * t * t, 1, dt);
+                double x = 5 * t * t;
+                axis.Sample(x, x, x, 1, dt);
             }
             Assert.That(axis.Peak, Is.EqualTo(10).Within(.01));
         }
 
-        // Current measured upper bounds, rounded up to accommodate float positions.
-        // These stop regressions while the separate M2 target below is still missed.
-        [TestCase(30, 46.1, 202.6)]
-        [TestCase(60, 46.1, 270.1)]
-        [TestCase(144, 55.3, 1036.9)]
-        [TestCase(240, 92.1, 2160.2)]
-        [TestCase(0, 49.2, 528.1)]
+        // Measured upper bounds with the AR-05 smoothing on, rounded up to accommodate float positions.
+        // Before it, the peaks were dodge 46 → 92 and lunge 270 → 2,160 m/s² from 60 to 240 Hz.
+        [TestCase(30, 46.1, 146.0)]
+        [TestCase(60, 46.1, 152.0)]
+        [TestCase(144, 46.1, 153.0)]
+        [TestCase(240, 46.1, 163.0)]
+        [TestCase(0, 46.1, 150.5)]
         public void RingDodgeAndLungeStayWithinRecordedPeaks(int hz, double maxDodge, double maxLunge)
         {
             Measure(hz, false);
@@ -108,7 +109,7 @@ namespace SpaceDragon.Traversal.Tests
             Assert.That(peak.lunge, Is.InRange(1.0, maxLunge));
         }
 
-        [Test, Explicit("AR-05 is below target. Select this check to judge a smoothing change.")]
+        [Test]
         public void RingDodgeAndLungeMeetTheSmoothnessTarget()
         {
             var at60 = Measure(60, true);
@@ -118,6 +119,48 @@ namespace SpaceDragon.Traversal.Tests
             double lungeGrowth = at240.lunge / at60.lunge;
             Assert.That(Math.Max(dodgeGrowth, lungeGrowth), Is.LessThan(1.25),
                 $"AR-05 acceleration growth at 240 Hz: dodge {dodgeGrowth:F2}x, lunge {lungeGrowth:F2}x.");
+        }
+
+        [Test]
+        public void SwitchesOffReturnTheOldDrawnMotion()
+        {
+            ArenaSession.SmoothShown = false; ArenaSimulation.EaseLunge = false;
+            try
+            {
+                var at240 = Measure(240, true);
+                Assert.That(at240.dodge, Is.InRange(91.0, 92.1));
+                Assert.That(at240.lunge, Is.InRange(2100.0, 2160.2));
+            }
+            finally { ArenaSession.SmoothShown = true; ArenaSimulation.EaseLunge = true; }
+        }
+
+        [TestCase(1 / 120.0), TestCase(1 / 30.0)]
+        public void EasedLungeCoversItsWholeDistanceAndStops(double dt)
+        {
+            const double top = 9, distance = 2.4;
+            double travelled = 0, last = 0, seconds = 0;
+            while (travelled < distance - 1e-9)
+            {
+                double speed = ArenaSimulation.LungeSpeed(top, travelled, distance, dt);
+                Assert.That(speed, Is.GreaterThan(0).And.LessThanOrEqualTo(top));
+                Assert.That(Math.Abs(speed - last), Is.LessThanOrEqualTo(1.25 * top / ArenaSimulation.LungeRampSeconds * dt),
+                    "speed changes by about one ramp step at most");
+                travelled += speed * dt; last = speed; seconds += dt;
+                Assert.That(seconds, Is.LessThan(1), "the lunge must end");
+            }
+            Assert.That(travelled, Is.EqualTo(distance).Within(1e-9));
+            // A constant 9 m/s lunge takes 0.267 s; the ramps add about one ramp time.
+            if (dt < .01) Assert.That(seconds, Is.InRange(.26, .34));
+        }
+
+        [Test]
+        public void ShownPathSnapsOnTeleportsAndKeepsStillThingsStill()
+        {
+            Assert.That(ArenaSession.Shown(3, 3, 3, .37f), Is.EqualTo(3f));
+            Assert.That(ArenaSession.Shown(0, 0, 10, .5f), Is.EqualTo(10f), "a respawn snaps");
+            Assert.That(ArenaSession.Shown(-10, 0, 1, .5f), Is.EqualTo(.5f).Within(1e-6), "after a teleport, the plain blend");
+            // Constant speed: half a step behind the linear blend.
+            Assert.That(ArenaSession.Shown(0, 1, 2, .25f), Is.EqualTo(.75f).Within(1e-6));
         }
     }
 }

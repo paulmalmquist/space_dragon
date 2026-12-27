@@ -493,7 +493,7 @@ namespace SpaceDragon.Traversal
                 }
                 case RobotMode.Strike:
                 {
-                    double step = profile.strikeSpeed * dt;
+                    double step = LungeSpeed(profile.strikeSpeed, robot.travelled, robot.timer, dt) * dt;
                     if (robot.kind == RobotKind.Drone) robot.y = Math.Max(0.3, robot.y + robot.strikeY * step);
                     bool blocked = Shove(world, zone, robot, profile, robot.x + robot.strikeX * step, robot.z + robot.strikeZ * step);
                     robot.travelled += step;
@@ -529,6 +529,28 @@ namespace SpaceDragon.Traversal
                 default:
                     break;
             }
+        }
+
+        /// <summary>AR-05 switch. On, a lunge speeds up and slows down at a steady rate over about
+        /// <see cref="LungeRampSeconds"/> instead of jumping to full speed in one step. Off returns the old
+        /// constant-speed lunge.</summary>
+        public static bool EaseLunge = true;
+        public const double LungeRampSeconds = 0.06;
+
+        /// <summary>Lunge speed after <paramref name="travelled"/> of <paramref name="distance"/> metres: a
+        /// trapezoid in time, so acceleration is bounded by top speed over the ramp time at any frame rate.</summary>
+        public static double LungeSpeed(double top, double travelled, double distance, double dt)
+        {
+            if (!EaseLunge || top <= 0 || !(dt > 0)) return top;
+            double accel = top / LungeRampSeconds, least = accel * dt;
+            double left = Math.Max(0, distance - travelled);
+            // Steps that change speed by accel*dt each cover v²/2a + v·dt/2; solve that for v,
+            // one step up from the distance already covered and one step down to the end.
+            double half = least * .5;
+            double start = half + Math.Sqrt(half * half + 2 * accel * Math.Max(0, travelled));
+            double stop = Math.Max(least, Math.Sqrt(half * half + 2 * accel * left) - half);
+            // The last step lands on the end of the lunge instead of passing it.
+            return Math.Min(Math.Min(top, Math.Min(start, stop)), left / dt);
         }
 
         /// <summary>Push a point that is a circle's centre out of a box on the ground plane.</summary>

@@ -1,8 +1,8 @@
-# Prompt 16: the close look at the pod, on the Lenovo
+# Prompt 17: the close look at the pod, on the Lenovo
 
 **Tracking:** SD-165 · written December 27, 2026 · the Lenovo, **Local** · start from `build/together`
 
-**Paste:** `Read docs/plans/astra/16-pod-up-close.md on build/together and do it.`
+**Paste:** `Read docs/plans/astra/17-pod-up-close.md on build/together and do it.`
 
 Paul asked to "extend the scene of discovering the box and do some exposition there." In The Hum, after "Everybody stay together" and before Dad lifts the fence, the family now takes three close looks at the pod and works out what they can before anybody touches it. The cloud wrote the scene, the lines and the checks outside Unity; this is the Unity half. All rules from [this folder's README](README.md#rules-every-prompt-shares) hold. The standards are **HUM-13** in the [master list](../MASTER_LIST.md#g1--chapter-one-the-hum).
 

@@ -94,6 +94,10 @@ namespace SpaceDragon.Dogfight
         public bool EnableExactCameraFollow = true;
         [Tooltip("Eases aim zoom in and out while moving back along the sightline to keep Oscar in frame. Reduced motion skips the camera movement.")]
         public bool EnableSmoothAimZoom = true;
+        [Tooltip("SD-164: a family member leaves the dragon, docks onto an enemy, takes it apart and flies back, with the camera following them. Off until a Lenovo player run shows it working.")]
+        public bool EnableBoarding = false;
+        [Tooltip("SD-164 boarding numbers: hatch, flight, docking, dismantle time, help and return. PROPOSED.")]
+        public BoardingTuning Boarding = new BoardingTuning();
         [Tooltip("Seconds to ease into and out of the perfect-roll slowdown instead of switching speed in one frame.")]
         public float PerfectRollEaseInSeconds = .06f, PerfectRollEaseOutSeconds = .16f;
         [Tooltip("Share of the ship's bank the chase camera follows, and its sway through a roll, in radians per radian.")]

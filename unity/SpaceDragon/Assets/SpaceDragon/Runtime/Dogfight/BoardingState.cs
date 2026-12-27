@@ -1,0 +1,223 @@
+using System;
+using System.Collections.Generic;
+using UnityEngine;
+
+namespace SpaceDragon.Dogfight
+{
+    /// <summary>Where the family member is in one boarding run.</summary>
+    public enum BoardingPhase { Aboard, Deploying, Flying, Docking, Dismantling, Returning, Boarding }
+
+    /// <summary>Boarding numbers. PROPOSED (SD-164); the Lenovo tunes them in play.</summary>
+    [Serializable]
+    public sealed class BoardingTuning
+    {
+        /// <summary>Hatch under the dragon's neck, in the dragon's own frame (metres).</summary>
+        public Vector3 HatchOffset = new Vector3(0, -1.4f, 1.5f);
+        /// <summary>How hard the hatch pushes the member clear, and for how long.</summary>
+        public float DeployPush = 22f, DeploySeconds = .7f;
+        /// <summary>Closing speed toward the target, on top of its own speed. Steering bends the path.</summary>
+        public float FlySpeed = 60f, SteerSpeed = 18f;
+        /// <summary>The suit's thrusters: a critically damped spring on velocity, so speed never jumps.</summary>
+        public float Response = 5f;
+        /// <summary>Within this distance the member locks on and is drawn to the latch point.</summary>
+        public float DockRange = 16f, DockGain = 2.4f, LatchDistance = .6f;
+        /// <summary>Where the member clings to an enemy, in that enemy's frame. Above and behind its back.</summary>
+        public Vector3 LatchOffset = new Vector3(0, 1.6f, -1.2f);
+        /// <summary>Seconds of holding Work to take an enemy apart.</summary>
+        public float DismantleSeconds = 2.4f;
+        /// <summary>After this many idle seconds on the enemy, the suit helps; the help is slower and is recorded.</summary>
+        public float HelpSeconds = 5f, HelpRate = .2f;
+        /// <summary>Speed back to the hatch, on top of the dragon's own, so the member always catches up.</summary>
+        public float ReturnSpeed = 55f, BoardRange = 8f, BoardGain = 2.2f, AboardDistance = 1f;
+        /// <summary>The member rides at the hatch this long while it closes, so they arrive at the dragon's own
+        /// speed and the camera has already gone back to the chase view.</summary>
+        public float BoardSeconds = 1.1f;
+        /// <summary>A run left alone this long comes home by itself.</summary>
+        public float MaxRunSeconds = 30f;
+        /// <summary>How quickly the member turns to face where they're going (1/s).</summary>
+        public float FacingResponse = 6f;
+
+        internal void Validate()
+        {
+            float[] positive = { DeployPush, DeploySeconds, FlySpeed, Response, DockRange, DockGain, LatchDistance, DismantleSeconds,
+                HelpSeconds, HelpRate, ReturnSpeed, BoardRange, BoardGain, AboardDistance, BoardSeconds, MaxRunSeconds, FacingResponse };
+            foreach (float value in positive)
+                if (!FlightState.Finite(value) || value <= 0) throw new ArgumentException("Boarding tuning needs finite, positive values.");
+            if (!FlightState.Finite(SteerSpeed) || SteerSpeed < 0 || LatchDistance >= DockRange || AboardDistance >= BoardRange)
+                throw new ArgumentException("Boarding ranges are out of order.");
+        }
+    }
+
+    /// <summary>The dragon this frame: where the hatch is and how fast it's going.</summary>
+    public readonly struct BoardingDragon
+    {
+        public readonly Vector3 Position, Velocity;
+        public readonly Quaternion Rotation;
+        public BoardingDragon(Vector3 position, Vector3 velocity, Quaternion rotation) { Position = position; Velocity = velocity; Rotation = rotation; }
+        public static BoardingDragon From(FlightState flight) => new BoardingDragon(flight.Position, flight.Velocity, flight.Rotation);
+        public Vector3 Hatch(BoardingTuning tuning) => Position + Rotation * tuning.HatchOffset;
+    }
+
+    /// <summary>The enemy being boarded this frame, as the encounter sees it.</summary>
+    public readonly struct BoardingTarget
+    {
+        public readonly string Id;
+        public readonly Vector3 Position, Velocity;
+        public readonly Quaternion Rotation;
+        public readonly bool Alive;
+        public BoardingTarget(string id, Vector3 position, Vector3 velocity, Quaternion rotation, bool alive = true)
+        { Id = id; Position = position; Velocity = velocity; Rotation = rotation; Alive = alive; }
+    }
+
+    /// <summary>The deployed member's controls: steer on the way over, hold Work on the enemy, Recall any time.</summary>
+    public readonly struct BoardingInput
+    {
+        public readonly Vector2 Steer;
+        public readonly bool Work, Recall;
+        public BoardingInput(Vector2 steer, bool work = false, bool recall = false) { Steer = steer; Work = work; Recall = recall; }
+    }
+
+    /// <summary>
+    /// SD-164, Paul on December 27: deploy a family member out of the dragon during a dogfight, dock onto an
+    /// enemy, dismantle it, and fly back into the dragon on demand, with the camera following them.
+    /// Rules and motion only. The encounter adapter draws the member, applies the dismantle through the enemy's
+    /// own state, and switches the camera. Nobody can be hurt or lost: a lost target, a recall or a long run
+    /// always ends with the member flying home, and partial work on an enemy is kept.
+    /// Every phase change keeps the member's velocity continuous, so no frame rate shows a snap.
+    /// </summary>
+    public sealed class BoardingState
+    {
+        public readonly BoardingTuning Tuning;
+        readonly Dictionary<string, float> progressByTarget = new Dictionary<string, float>();
+        Vector3 acceleration, facing = Vector3.forward, dragonVelocity;
+        float phaseTime, runTime, idle;
+
+        public BoardingPhase Phase { get; private set; } = BoardingPhase.Aboard;
+        public string Member { get; private set; } = "";
+        public string TargetId { get; private set; } = "";
+        public Vector3 Position { get; private set; }
+        public Vector3 Velocity { get; private set; }
+        /// <summary>The direction the member faces, smoothed; the follow camera sits behind it.</summary>
+        public Vector3 Facing => facing;
+        /// <summary>Work done on the current target, 0 to 1.</summary>
+        public float Progress => progressByTarget.TryGetValue(TargetId, out var p) ? p : 0;
+        /// <summary>True once the suit's help has moved this target's work on. Help is not mastery.</summary>
+        public bool Helped { get; private set; }
+        public int Dismantles { get; private set; }
+        public string LastDismantledId { get; private set; } = "";
+        public int Runs { get; private set; }
+        public bool Outside => Phase != BoardingPhase.Aboard;
+        /// <summary>True while the member, not the dragon, is the one the player steers and the camera follows.</summary>
+        public bool FollowMember => Phase >= BoardingPhase.Deploying && Phase <= BoardingPhase.Returning;
+
+        public BoardingState(BoardingTuning tuning = null) { Tuning = tuning ?? new BoardingTuning(); Tuning.Validate(); }
+
+        /// <summary>Send a member out of the hatch toward a target. Only from aboard, one member at a time.</summary>
+        public bool Deploy(string member, string targetId, BoardingDragon dragon)
+        {
+            if (Phase != BoardingPhase.Aboard || string.IsNullOrWhiteSpace(member) || string.IsNullOrWhiteSpace(targetId) || !Finite(dragon.Position) || !Finite(dragon.Velocity)) return false;
+            Member = member; TargetId = targetId; Helped = false;
+            Position = dragon.Hatch(Tuning);
+            Velocity = dragonVelocity = dragon.Velocity; acceleration = Vector3.zero;
+            facing = dragon.Rotation * Vector3.forward;
+            Enter(BoardingPhase.Deploying); runTime = 0; idle = 0; Runs++;
+            return true;
+        }
+
+        /// <summary>Bring the member home now. Work done so far stays on the enemy.</summary>
+        public bool Recall()
+        {
+            if (Phase < BoardingPhase.Deploying || Phase > BoardingPhase.Dismantling) return false;
+            Enter(BoardingPhase.Returning);
+            return true;
+        }
+
+        public void Tick(float dt, BoardingDragon dragon, BoardingTarget? target, BoardingInput input)
+        {
+            if (Phase == BoardingPhase.Aboard || !FlightState.Finite(dt) || dt <= 0 || !Finite(dragon.Position) || !Finite(dragon.Velocity)) return;
+            phaseTime += dt; runTime += dt;
+            // The dragon's own acceleration, led by the thrusters' lag, so a boosting dragon is still caught.
+            Vector3 dragonLead = (dragon.Velocity - dragonVelocity) / dt * (2 / Tuning.Response);
+            dragonVelocity = dragon.Velocity;
+            bool targetHere = target.HasValue && target.Value.Alive && target.Value.Id == TargetId && Finite(target.Value.Position) && Finite(target.Value.Velocity);
+            if (input.Recall) Recall();
+            if (!targetHere && Phase >= BoardingPhase.Flying && Phase <= BoardingPhase.Dismantling) Enter(BoardingPhase.Returning);
+            if (runTime > Tuning.MaxRunSeconds && Phase >= BoardingPhase.Deploying && Phase <= BoardingPhase.Dismantling) Enter(BoardingPhase.Returning);
+
+            Vector3 desired = Velocity;
+            switch (Phase)
+            {
+                case BoardingPhase.Deploying:
+                    // Pushed down and clear of the hatch, still carried at the dragon's speed.
+                    desired = dragon.Velocity + dragon.Rotation * Vector3.down * Tuning.DeployPush;
+                    if (phaseTime >= Tuning.DeploySeconds) Enter(targetHere ? BoardingPhase.Flying : BoardingPhase.Returning);
+                    break;
+                case BoardingPhase.Flying:
+                {
+                    var t = target.Value; Vector3 latch = Latch(t), toward = latch - Position;
+                    float distance = toward.magnitude;
+                    if (distance <= Tuning.DockRange) { Enter(BoardingPhase.Docking); goto case BoardingPhase.Docking; }
+                    Vector3 direction = toward / distance, right = Vector3.Cross(Vector3.up, direction), up;
+                    if (right.sqrMagnitude < 1e-4f) right = Vector3.right;
+                    right = right.normalized; up = Vector3.Cross(direction, right);
+                    Vector2 steer = Vector2.ClampMagnitude(Finite(input.Steer) ? input.Steer : Vector2.zero, 1);
+                    desired = t.Velocity + direction * Tuning.FlySpeed + (right * steer.x + up * steer.y) * Tuning.SteerSpeed;
+                    break;
+                }
+                case BoardingPhase.Docking:
+                case BoardingPhase.Dismantling:
+                {
+                    var t = target.Value; Vector3 gap = Latch(t) - Position;
+                    desired = t.Velocity + Vector3.ClampMagnitude(gap * Tuning.DockGain, Tuning.FlySpeed);
+                    if (Phase == BoardingPhase.Docking) { if (gap.magnitude <= Tuning.LatchDistance) { Enter(BoardingPhase.Dismantling); idle = 0; } }
+                    else Work(dt, input.Work);
+                    break;
+                }
+                case BoardingPhase.Returning:
+                case BoardingPhase.Boarding:
+                {
+                    Vector3 gap = dragon.Hatch(Tuning) - Position; float distance = gap.magnitude;
+                    float gain = Phase == BoardingPhase.Boarding ? Tuning.BoardGain : Tuning.DockGain;
+                    // Never slower than the dragon, so the member always catches up, however hard it boosts.
+                    desired = dragon.Velocity + dragonLead + (distance > 1e-4f ? gap / distance : Vector3.zero) * Mathf.Min(Tuning.ReturnSpeed, distance * gain);
+                    if (Phase == BoardingPhase.Returning && distance <= Tuning.BoardRange) Enter(BoardingPhase.Boarding);
+                    else if (Phase == BoardingPhase.Boarding && distance <= Tuning.AboardDistance && phaseTime >= Tuning.BoardSeconds)
+                    { Enter(BoardingPhase.Aboard); Position = dragon.Hatch(Tuning); Velocity = dragon.Velocity; acceleration = Vector3.zero; return; }
+                    break;
+                }
+            }
+            Move(desired, dt);
+            Vector3 heading = Phase == BoardingPhase.Dismantling && target.HasValue ? target.Value.Position - Position : Velocity;
+            if (heading.sqrMagnitude > 1f) facing = Vector3.Lerp(facing, heading.normalized, 1 - Mathf.Exp(-Tuning.FacingResponse * dt)).normalized;
+        }
+
+        void Work(float dt, bool working)
+        {
+            float progress = Progress;
+            if (working) { progress += dt / Tuning.DismantleSeconds; idle = 0; }
+            else if ((idle += dt) >= Tuning.HelpSeconds) { progress += dt * Tuning.HelpRate; Helped = true; }
+            progressByTarget[TargetId] = Mathf.Min(1, progress);
+            if (progress < 1) return;
+            Dismantles++; LastDismantledId = TargetId; progressByTarget.Remove(TargetId);
+            Enter(BoardingPhase.Returning);
+        }
+
+        Vector3 Latch(BoardingTarget target) => target.Position + target.Rotation * Tuning.LatchOffset;
+
+        /// <summary>Critically damped velocity spring, exact for a target held through the frame, then a
+        /// trapezoid step. Velocity and acceleration stay continuous across every phase change.</summary>
+        void Move(Vector3 desired, float dt)
+        {
+            float rate = Tuning.Response, decay = Mathf.Exp(-rate * dt);
+            Vector3 before = Velocity, offset = Velocity - desired, carry = (acceleration + rate * offset) * dt;
+            acceleration = (acceleration - rate * carry) * decay;
+            Velocity = desired + (offset + carry) * decay;
+            Position += (before + Velocity) * (.5f * dt);
+        }
+
+        void Enter(BoardingPhase phase) { Phase = phase; phaseTime = 0; }
+
+        static bool Finite(Vector3 v) => FlightState.Finite(v.x) && FlightState.Finite(v.y) && FlightState.Finite(v.z);
+        static bool Finite(Vector2 v) => FlightState.Finite(v.x) && FlightState.Finite(v.y);
+    }
+}
