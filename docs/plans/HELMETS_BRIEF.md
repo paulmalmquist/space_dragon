@@ -42,7 +42,7 @@ Every shape, visor cut and colour scheme is original. Nothing is traced, modelle
 2. **Workshop:** push to `art/helmets`. [The helmet workshop](../../.github/workflows/helmet-workshop.yml) builds the five models, four views each and a line-up on GitHub's machines, free for this public repository, and keeps them as a run artifact for 14 days. Nothing is committed back.
 3. **Screenshot judge:** [gate.py](../../tools/helmets/gate.py) scores every view with the [screenshot judge](../../tools/screenshot_judge/README.md). Lighting at least 45 and shadow contact at least 40 on every view, and under 12,000 triangles per helmet *(proposed floors)*. Texture is reported, not gated: the judge rewards fine detail, and a smooth gloss shell is meant to be plain.
 4. **Paul:** passing the judge is not approval. Helmets are part of the suits, on the [protected list](../decisions/2026-12-24-assets-without-review.md#what-it-doesnt-change). Show Paul the line-up; he says which switch on.
-5. **Lenovo:** only after that, fit them to the suits' neck rings with the fold-up animation ([prompt 15](astra/15-boarding-and-party-guard.md), part C).
+5. **Lenovo:** only after that, fit them to the suits' neck rings with the fold-up animation ([prompt 16](astra/16-boarding-and-party-guard.md), part C).
 
 ## Results
 

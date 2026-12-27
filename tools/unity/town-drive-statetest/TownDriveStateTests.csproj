@@ -17,6 +17,10 @@
   <ItemGroup>
     <Compile Include="$(TownDriveRoot)/Core/*.cs" Link="Core/%(Filename)%(Extension)" />
     <StateTest Include="TownDriveSmoothnessTests" />
+    <StateTest Include="TownDrivePrologueTests" />
+    <StateTest Include="TownDriveSignageTests" />
+    <Compile Include="RealRouteSignageTests.cs" />
+    <None Include="$(TownDriveRoot)/Data/town-drive-v001.json" CopyToOutputDirectory="PreserveNewest" Link="town-drive-v001.json" />
     <Compile Include="@(StateTest->'$(TownDriveRoot)/Tests/EditMode/%(Identity).cs')" Link="Tests/%(Filename)%(Extension)" />
     <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.11.1" />
     <PackageReference Include="NUnit" Version="3.14.0" />

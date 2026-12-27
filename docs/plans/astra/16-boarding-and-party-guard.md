@@ -1,8 +1,8 @@
-# Prompt 15: dragon boarding, Mommy's party block and the helmets, on the Lenovo
+# Prompt 16: dragon boarding, Mommy's party block and the helmets, on the Lenovo
 
 **Tracking:** SD-161 to SD-164 · written December 27, 2026 · the Lenovo, **Local** · start from `build/together`
 
-**Paste:** `Read docs/plans/astra/15-boarding-and-party-guard.md on build/together and do it.`
+**Paste:** `Read docs/plans/astra/16-boarding-and-party-guard.md on build/together and do it.`
 
 Paul asked on December 27 for four things: Mommy's block covers the whole party while everyone else's covers only themselves; Mommy packs the supplies before a mission; helmets on everyone, sleek rather than toy-like; and, in the Dogfight, a family member who leaves the dragon, docks onto an enemy, takes it apart and flies back in on demand, with the camera following them. The cloud built the rules, the camera handoff and their meters outside Unity ([decision](../../decisions/2026-12-27-party-block-supplies-helmets-boarding.md)). Only Unity can put them on screen. All rules from [this folder's README](README.md#rules-every-prompt-shares) hold, including the [cloud build budget](../quality-loop.md#cloud-build-budget): build on the Lenovo, not in the cloud.
 

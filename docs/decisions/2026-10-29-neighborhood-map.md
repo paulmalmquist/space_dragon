@@ -6,7 +6,7 @@
 
 ## Owner direction
 
-> “id like a map the size of a small neighborhood and a microcosm of winsotn trails / lake worth all the way to target home depot, lake worth christian and manatee elementary. its ok to use real places”
+> “id like a map the size of a small neighborhood and a microcosm of winsotn trails / lake worth all the way to target home depot, [two schools, left out since December 27: Paul asked for placeholders, SD-159]. its ok to use real places”
 
 The owner then selected:
 
@@ -20,7 +20,7 @@ The owner then supplied a home address and requested the surrounding area and ne
 
 ## Decision and rationale
 
-Use a compact playable neighborhood that combines Winston Trails, Wellington South Target, Lake Worth II Home Depot at Jog/Lantana, Lake Worth Christian School and Manatee Elementary School. Include a few restaurant exteriors around the shopping pocket. Real place names and recognizable public-facing landmarks are allowed.
+Use a compact playable neighborhood that combines Winston Trails, Wellington South Target, Lake Worth II Home Depot at Jog/Lantana and two schools. Since December 27 the schools are invented placeholders, never real ones ([SD-159](2026-12-27-prologue-drive.md)). Include a few restaurant exteriors around the shopping pocket. Real place names and recognizable public-facing landmarks are allowed.
 
 Compress the area's destinations and connecting spaces to support the owner's bounded-world, AAA-like [quality direction](../engineering/GAME_FEEL.md). The goal is familiar places connected by enjoyable exploration. A literal city-scale road network, real-world travel distances and exact property-by-property reconstruction are outside this increment.
 

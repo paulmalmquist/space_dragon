@@ -1,0 +1,52 @@
+name: Town map from OpenStreetMap
+
+# Downloads the Town Drive area from OpenStreetMap on GitHub's machines (the cloud sandbox can't
+# reach it), builds the drive's layout and checks it. Only the filtered layout and the check report
+# are uploaded: the raw download, which lists every mapped school, stays on the runner and is
+# deleted with it. Map data © OpenStreetMap contributors, ODbL. More: tools/osm_town/README.md
+
+on:
+  push:
+    paths:
+      - 'tools/osm_town/**'
+      - '.github/workflows/osm-town.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: osm-town
+  cancel-in-progress: true
+
+jobs:
+  layout:
+    name: Build and check the town layout
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - name: Pipeline tests (invented town, no network)
+        run: python3 -m unittest tests/test_osm_town.py -v
+      - name: Download the area from OpenStreetMap
+        run: python3 tools/osm_town/fetch.py --config tools/osm_town/config/area.json --out "$RUNNER_TEMP/osm/raw.json"
+      - name: Build the layout and compare it with the current drive
+        run: >
+          python3 tools/osm_town/build.py --config tools/osm_town/config/area.json --raw "$RUNNER_TEMP/osm/raw.json"
+          --out "$RUNNER_TEMP/out/town-osm-layout.json"
+          --drive unity/SpaceDragon/Assets/SpaceDragon/TownDrive/Data/town-drive-v001.json
+      - name: Check the layout
+        run: >
+          python3 tools/osm_town/check.py --layout "$RUNNER_TEMP/out/town-osm-layout.json"
+          --min-roads 200 --report "$RUNNER_TEMP/out/town-osm-check.json"
+      - name: Remove the raw download
+        if: always()
+        run: rm -rf "$RUNNER_TEMP/osm"
+      - name: Upload the filtered layout
+        if: always()
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: town-osm-layout
+          path: ${{ runner.temp }}/out/
+          retention-days: 14
+          if-no-files-found: ignore
