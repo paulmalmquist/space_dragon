@@ -5,7 +5,7 @@ on:
     inputs:
       operation:
         type: choice
-        options: [inspect, logs, windows-logs, build, fetch, windows, export, film, refilm, rehearse]
+        options: [inspect, logs, windows-logs, build, fetch, windows, export, film, refilm, rehearse, photos]
         default: inspect
       scene:
         description: Scene for film or refilm in the shared Windows player
@@ -18,10 +18,10 @@ on:
         options: ['960', '768', '640', '1280']
         default: '960'
       build_number:
-        description: WebGL build number for fetch, windows or logs. Windows build number for refilm or rehearse.
+        description: WebGL build number for fetch, windows or logs. Windows build number for refilm, rehearse or photos.
         type: string
       revision:
-        description: Full commit of the existing player for fetch, refilm or rehearse
+        description: Full commit of the existing player for fetch, refilm, rehearse or photos
         type: string
 
 permissions:
@@ -304,7 +304,7 @@ jobs:
           if-no-files-found: error
 
   rehearse:
-    if: inputs.operation == 'rehearse'
+    if: inputs.operation == 'rehearse' || inputs.operation == 'photos'
     runs-on: windows-2025
     timeout-minutes: 45
     concurrency:
@@ -331,9 +331,21 @@ jobs:
           UNITY_PROJECT_ID: ${{ secrets.UNITY_PROJECT_ID }}
           BUILD_NUMBER: ${{ inputs.build_number }}
         run: python -u tools/unity/cloud/uba.py refilm --number $env:BUILD_NUMBER --revision $env:REVISION --output native.zip
+      - name: Photograph four matching pairs in the shared Windows player
+        if: inputs.operation == 'photos'
+        run: python -u tools/unity/cloud/photos.py $env:REVISION
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        if: inputs.operation == 'photos'
+        with:
+          name: unity-slot-review
+          path: artifacts/slot-review/
+          retention-days: 7
+          if-no-files-found: error
       - name: Play through bedtime and reopen the campaign twice
+        if: inputs.operation == 'rehearse'
         run: python -u tools/unity/cloud/chapter.py $env:REVISION
       - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        if: inputs.operation == 'rehearse'
         with:
           name: unity-windows-chapter
           path: artifacts/chapter/report.json

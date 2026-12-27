@@ -37,6 +37,7 @@ namespace SpaceDragon.FrontDoor
 #if UNITY_STANDALONE_WIN && !UNITY_EDITOR
             // The benchmark owns its scene load. Do not open a family campaign.
             if (FirstContactNativeBenchmark.Requested) return;
+            if (SlotPhoto.StartRequested()) return;
             // The two scene pilots must run without menu input, title music or
             // a campaign slot. The Hum records the real title and day change.
             if (OfflineFilm.Requested("town-drive") || OfflineFilm.Requested("dogfight"))

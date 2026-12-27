@@ -73,6 +73,19 @@ test('gallery distinguishes absent footage, stills and historical video for the 
     assert.throws(() => page([entry]), /inconsistent/);
 });
 
+test('a matched set of vehicle photos leaves the video index alone', () => {
+  const comparisons = ['traffic.sedan','traffic.suv','traffic.van','dogfight.fighter'].map(slot => ({
+    slot, original:'BEACON-Unity-Windows-aaaaaaaaaaaa-'+slot+'.v0.png',
+    candidate:'BEACON-Unity-Windows-aaaaaaaaaaaa-'+slot+'.v1.png',
+  }));
+  const entry = { folder:'test', engine:'Unity Windows', scene:'slot-review', codeWord:'BEACON',
+    commit:'a'.repeat(40), madeAt:'2026-12-27T06:00:00.000Z', comparisons };
+  const index = clipIndex([entry], 'example/game');
+  assert.match(index, /Town Drive \| No Unity video here/);
+  assert.match(index, /dogfight\.fighter\.v1\.png/);
+  assert.throws(() => clipIndex([{...entry,comparisons:comparisons.slice(1)}], 'example/game'));
+});
+
 test('labels say before or after, the code word, engine and commit', () => {
   const clip = { commit: 'abcdef1234567', codeWord: 'COMET', filmedAt: '2026-12-26T22:00:00Z' };
   assert.equal(labelLines('BEFORE', clip), 'BEFORE  COMET · Dogfight · Unity Windows\nabcdef1  2026-12-26');

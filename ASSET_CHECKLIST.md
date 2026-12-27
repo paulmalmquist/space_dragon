@@ -1,5 +1,7 @@
 # Space Dragon asset checklist
 
+December 27 · SD-151 and SD-155 · [Vehicle comparison](tools/unity/cloud/README.md#compare-moving-vehicles). Check the moving sedan, SUV, van and the first spawned fighter at their scene pivots. Review both orders before any selection and keep the native speed check separate.
+
 December 26 · [Dogfight roll review](docs/reports/2026-12-26-vector/README.md) · SD-086 and SD-103. The reported clip showed the earlier Three.js flight model. Check both Oscar wing mounts in Unity during rolls and zoom before judging the current hull. No asset replacements.
 
 **December 25 · [Asset groups and test routes](TEST_ENVIRONMENTS.md#asset-groups)** · [File index](tools/environments/README.md) · [Evidence](docs/reports/2026-12-25-environments/README.md). H01–H10 and N01–N09 retain their original IDs. Test N06 from the last outdoor footstep to the cabin door closing, then again on reboarding. Compare the [offline sound study](https://github.com/paulmalmquist/space_dragon/blob/cf8e87968decd341f1ca1a3a77f7032b8af082eb/docs/reports/2026-12-25-town-drive-audio/README.md) separately. No look, layout or player approval changed.

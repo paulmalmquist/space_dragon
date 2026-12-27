@@ -148,7 +148,7 @@ The places the family plays. Ordered by the story.
 | FC-01 | House frame pacing | None over 33 ms in a minute; 95% under 16.7 ms at 1366 × 768 | M1 | p95 3.99 ms, p99 4.79; 2 over 33 ms (33.63 at launch, 41.62 at the computer) plus a 45.08 ms cut ([Lenovo](https://github.com/paulmalmquist/space_dragon/blob/lenovo/results/docs/reports/2026-12-25-photoreal/README.md)) | BELOW (2 frames) |
 | FC-02 | Load and memory | Under 5 s and 512 MiB on the Lenovo *(proposed)* | M1 | 2.94 s, 305 MiB | MEETS |
 | FC-03 | Photoreal look tier | Ambient occlusion, high dynamic range with ACES, five room probes, 2048 soft shadows; on after a blind vote | M5, M1 | Built behind `SD_HOUSE_LOOK`, off; bake evidence pending | OFF |
-| FC-04 | Living-room models: sofa, TV, desk, shelves | Each wins a blind vote in the game view, then switches on | M5 | Won in Blender staging (both readers, both orders); game-view stills exist in the AURORA clip folder; not voted; off | OFF |
+| FC-04 | Living-room models: sofa, TV, desk, shelves | Each wins a blind vote in the game view, then switches on | M5 | [AURORA](../reports/2026-12-27-first-contact-webgl/README.md) · both readers chose sofa, TV and shelves. Keep the original desk. Hardware check pending | OFF |
 | FC-05 | Texture detail | About 5 px per cm up close | [Export check](../reports/2026-12-27-scene-density/README.md) | The Hum room 0.587 px/cm median across 135,470 triangles. Web estimate 0.294. No rendered sample | BELOW |
 | FC-06 | Every fixed view lit | No fixed view too dark to read *(proposed: judged by M5)* | M5 | The shelves close-up is "very dark" (Lenovo, December 25) | BELOW |
 | FC-07 | Pod, scan and map in the browser | Pod, scan, desk, pause, reload with one reward | M6 | Passed on WebGL #6 (AURORA, `ef58327`) | MEETS (software renderer) |
@@ -337,7 +337,7 @@ The places where the game is built, measured, watched and judged.
 | ID | Sub-feature | Standard | Today | Status |
 | --- | --- | --- | --- | --- |
 | RV7-01 | Candidates made | One new model per cycle on the backlog *(proposed)* | 8 candidates from December 24; none since | BELOW |
-| RV7-02 | Candidates in the game | Every winner tried in the game view | 0 of 8 | OFF |
+| RV7-02 | Candidates in the game | Every winner tried in the game view | [4 of 8](../reports/2026-12-27-first-contact-webgl/README.md) photographed in AURORA. The other four have a [Windows camera check](../../tools/unity/cloud/README.md#compare-moving-vehicles) | PARTIAL |
 | RV7-03 | Readers qualify | 10 of 10 on calibration, both orders | 10 of 10 each | MEETS |
 
 ### R8 · Sound workshop
@@ -442,3 +442,5 @@ Left for the inbox and ledger's writers, so two sessions don't take the same num
 **December 27 UTC · Windows #3.** DAYBREAK passed the [Windows rehearsal](https://github.com/paulmalmquist/space_dragon/actions/runs/52059117056) with two cold restarts, one sunrise and a playable map. HUM-11 drops from 3 to 0. TT-01 and TT-02 pass in the player. HUM-02 remains at 9 for hardware timing. ECHO checks 800 stereo samples per picture before encoding. The ten original flight and combat WAVs passed the decoder and sample count check. No new assets or licenses.
 
 **BEACON · December 27 UTC · TT-03, RV2 and RV3-02.** [DAYBREAK WebGL #7](../reports/2026-12-27-beacon/README.md) passed the route with three reloads. All eight PNGs matched the published media. One obscured title puts the build stamp below target. The new capture flag and scroll area need a player check.
+
+**BEACON · December 27 UTC · RV7-02, FC-04, TD-08 and DF-08.** Corrected the game view baseline from 0 to 4 based on the earlier AURORA vote. The [photo runner](../../tools/unity/cloud/README.md#compare-moving-vehicles) now checks the three moving traffic types and the first enemy. The gap stays at 6. All eight defaults stay off.

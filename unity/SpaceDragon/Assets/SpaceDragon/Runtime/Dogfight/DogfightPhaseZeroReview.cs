@@ -13,6 +13,7 @@ namespace SpaceDragon.Dogfight
         IEnumerator offlinePilot;
         FlightFilmProgress flightFilm;
         bool flightStarted;
+        (EnemyView enemy, bool replaced) photoFighter;
 
         // Step from Update so the capture clock and queued device input stay in
         // lockstep even if reading a frame takes much longer than 1/60 second.
@@ -46,6 +47,13 @@ namespace SpaceDragon.Dogfight
         // and the frame showing it get the same index, including the final step.
         void LateUpdate()
         {
+            // Wait for the normal flight update to pose the hull and its role cues.
+            var (enemy, replaced) = photoFighter;
+            if (enemy != null)
+            {
+                photoFighter = default;
+                SlotPhoto.Subject("dogfight.fighter", enemy.Id, enemy.Visual, gameCamera, replaced);
+            }
             if (offlinePilot == null) return;
             flightFilm.Observe(waveState, shotsFired, ordinaryHits, Flight.RollSerial, Dead);
             if (sound.RecordedLoopsPlaying) flightFilm.Once("recorded-loops");
