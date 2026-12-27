@@ -55,11 +55,18 @@ jobs:
           python3 - <<'PY'
           import base64, io, pathlib
           from PIL import Image
+          def show(name, im):
+              buf = io.BytesIO(); im.save(buf, 'JPEG', quality=80)
+              print(name + '_JPEG_BEGIN'); print(base64.b64encode(buf.getvalue()).decode()); print(name + '_JPEG_END')
           path = pathlib.Path('out/lineup.png')
           if path.exists():
-              im = Image.open(path).convert('RGB'); im.thumbnail((900, 320))
-              buf = io.BytesIO(); im.save(buf, 'JPEG', quality=82)
-              print('LINEUP_JPEG_BEGIN'); print(base64.b64encode(buf.getvalue()).decode()); print('LINEUP_JPEG_END')
+              im = Image.open(path).convert('RGB'); im.thumbnail((900, 320)); show('LINEUP', im)
+          views = sorted(pathlib.Path('out/views').glob('*.png'))
+          if views:
+              sheet = Image.new('RGB', (4 * 200, -(-len(views) // 4) * 160), 'white')
+              for i, v in enumerate(views):
+                  tile = Image.open(v).convert('RGB'); tile.thumbnail((200, 160)); sheet.paste(tile, (i % 4 * 200, i // 4 * 160))
+              show('VIEWS', sheet)
           PY
       - name: Keep the models and pictures
         if: always()

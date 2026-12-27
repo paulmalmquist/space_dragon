@@ -26,7 +26,7 @@ from mathutils import Vector
 
 ORDER = ('paul', 'maria', 'luke', 'luna', 'lyla')
 # Half-width, half-depth, half-height of a grown-up's helmet; children's are scaled down, never reshaped.
-ADULT = (0.125, 0.15, 0.158)
+ADULT = (0.124, 0.148, 0.172)
 SCALE = {'paul': 1.0, 'maria': .96, 'luke': .88, 'luna': .84, 'lyla': .84}
 # Linear RGB. Paul black with red trim (SD-092); Maria purple and Luna pink (confirmed); Luke red, blue and gold
 # (the v0.1 candidate, not locked); Lyla pearl (placeholder, her colour is OPEN).
@@ -35,18 +35,26 @@ VISOR_TINT = {'paul': (.05, .008, .008), 'maria': (.03, .02, .06), 'luke': (.01,
 # Turn and tilt in degrees. A product-shot height, high enough to see the floor meet the shell all round.
 VIEWS = {'front': (0, 18), 'three-quarter': (-38, 20), 'side': (90, 18), 'back': (150, 22)}
 SEGMENTS, RINGS = 56, 28
-NECK = -.62            # the neck opening, in unit-sphere height
-VISOR = (-.34, .27)    # bottom and top of the visor band, in unit-sphere height
+NECK = -.66            # the neck opening, in unit-sphere height
+VISOR = (-.40, .30)    # bottom and top of the visor at the front, in unit-sphere height
 WRAP = 1.72            # how far the visor wraps round each side from the front, in radians
 
 
 def shape(v, size):
-    """Unit sphere to helmet: an egg a little narrower at the jaw, with the chin brought slightly forward."""
+    """Unit sphere to helmet: a little narrower at the jaw with the chin brought forward, and a crown that's
+    slightly flatter than an egg's, so it reads as a helmet and not a ball."""
     x, y, z = v
-    jaw = max(0.0, -z)
-    x *= 1 - .16 * jaw
+    jaw, crown = max(0.0, -z), max(0.0, z)
+    x *= (1 - .16 * jaw) * (1 - .05 * crown)
     y = y * (1 - .05 * jaw) - .07 * jaw * (1 if y < 0 else 0)
+    z *= 1 - .07 * crown * crown
     return Vector((x * size[0], y * size[1], z * size[2]))
+
+
+def visor_edges(c):
+    """The visor is a face window, not a stripe: tallest at the front, narrowing as it wraps to the sides."""
+    side = min(1.0, abs(around(c)) / WRAP)
+    return VISOR[0] + .16 * side * side, VISOR[1] - .10 * side * side
 
 
 def material(name, colour, metallic=0.0, rough=.2, coat=1.0, emit=None, strength=0.0):
@@ -109,13 +117,13 @@ def build(member):
     visor = material(member + '.visor', VISOR_TINT[member], metallic=1.0, rough=.05, coat=1.0)
     parts = [
         region(member + '.shell', size, lambda c: c.z > NECK, 1.0, shell, .006 * s),
-        region(member + '.visor', size, lambda c: VISOR[0] < c.z < VISOR[1] and abs(around(c)) < WRAP and c.y < .2, 1.012, visor, .004 * s),
+        region(member + '.visor', size, lambda c: abs(around(c)) < WRAP and visor_edges(c)[0] < c.z < visor_edges(c)[1], 1.012, visor, .004 * s),
     ]
     neck_z, neck_r = NECK * size[2] + .004, math.sqrt(1 - NECK * NECK)
     trim = None
     if member == 'paul':
         trim = material('paul.trim', (.02, 0, 0), emit=(1, .04, .02), strength=6)
-        parts.append(region('paul.brow', size, lambda c: VISOR[1] < c.z < VISOR[1] + .035 and abs(around(c)) < WRAP - .1, 1.016, trim, .002))
+        parts.append(region('paul.brow', size, lambda c: abs(around(c)) < WRAP - .1 and visor_edges(c)[1] < c.z < visor_edges(c)[1] + .035, 1.016, trim, .002))
     elif member == 'maria':
         trim = material('maria.trim', (.6, .5, .9), emit=(.78, .65, 1), strength=4)
         parts.append(ring('maria.collar', neck_r * size[0] * .9, neck_r * size[1] * .9, neck_z, .007, trim))
@@ -138,7 +146,7 @@ def build(member):
             parts.append(pod)
     elif member == 'lyla':
         trim = material('lyla.scan', (.5, .55, .6), emit=(.85, .95, 1), strength=3)
-        parts.append(region('lyla.brow', size, lambda c: VISOR[1] + .05 < c.z < VISOR[1] + .075 and abs(around(c)) < .9, 1.014, trim, .002))
+        parts.append(region('lyla.brow', size, lambda c: abs(around(c)) < .9 and visor_edges(c)[1] + .05 < c.z < visor_edges(c)[1] + .075, 1.014, trim, .002))
     # Sit it on the floor on its neck opening.
     bpy.context.view_layer.update()
     low = min((o.matrix_world @ Vector(c)).z for o in parts for c in o.bound_box)
@@ -177,7 +185,8 @@ def stage():
     world.node_tree.nodes['Background'].inputs['Color'].default_value = (.42, .46, .52, 1)
     world.node_tree.nodes['Background'].inputs['Strength'].default_value = .8
     scene.world = world
-    bpy.ops.mesh.primitive_plane_add(size=8, location=(0, 0, 0))
+    # Big enough that its far edge sits above every view, so the only edge on the floor is the helmet's own.
+    bpy.ops.mesh.primitive_plane_add(size=400, location=(0, 0, 0))
     floor = bpy.context.active_object
     floor.name = 'floor'
     floor.data.materials.append(material('floor', (.32, .32, .33), rough=.55, coat=0))
@@ -191,6 +200,11 @@ def stage():
     key = bpy.context.active_object
     key.data.energy, key.data.size = 110, 1.2
     key.rotation_euler = (math.radians(55), 0, math.radians(-37))
+    bpy.ops.object.light_add(type='AREA', location=(1.3, 1.5, 1.1))
+    rim = bpy.context.active_object
+    rim.name = 'rim'
+    rim.data.energy, rim.data.size = 70, 1.0
+    rim.rotation_euler = (math.radians(-55), 0, math.radians(-140))
     bpy.ops.object.camera_add()
     camera = bpy.context.active_object
     camera.data.lens = 70
