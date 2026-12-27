@@ -6,7 +6,7 @@ Unity recordings only. Three.js Dogfight and the Babylon.js labs are separate br
 | --- | --- |
 | First Contact | [Windows · ORBIT · a471c25 · 60 fps](https://github.com/paulmalmquist/space_dragon/raw/lenovo/results/docs/reports/clips/2026-12-27T03-02-35-822Z-ORBIT-Unity-Windows-a471c2500f11-first-contact-60fps/ORBIT-Unity-Windows-a471c2500f11-first-contact-60fps.mp4) |
 | The Hum | [Windows · ECHO · e8cb95c · 60 fps](https://github.com/paulmalmquist/space_dragon/raw/lenovo/results/docs/reports/clips/2026-12-27T07-42-09-368Z-ECHO-Unity-Windows-e8cb95c454fa-the-hum-60fps/ECHO-Unity-Windows-e8cb95c454fa-the-hum-60fps.mp4) |
-| Town Drive | No Unity video here |
+| Town Drive | [Windows · ECHO · e8cb95c · 60 fps](https://github.com/paulmalmquist/space_dragon/raw/lenovo/results/docs/reports/clips/2026-12-27T08-28-31-433Z-ECHO-Unity-Windows-e8cb95c454fa-town-drive-60fps/ECHO-Unity-Windows-e8cb95c454fa-town-drive-60fps.mp4) |
 | Dogfight | [Windows · ECHO · e8cb95c · 60 fps](https://github.com/paulmalmquist/space_dragon/raw/lenovo/results/docs/reports/clips/2026-12-27T06-42-03-646Z-ECHO-Unity-Windows-e8cb95c454fa-dogfight-60fps/ECHO-Unity-Windows-e8cb95c454fa-dogfight-60fps.mp4) |
 | Relay Run | No Unity video here |
 | Luke’s Playground | No Unity video here |
@@ -19,6 +19,18 @@ First Contact follows the bedroom route to the pod and map. The Hum opens in the
 These are scripted captures. Match the scene, engine and revision before comparing builds. Playback speed does not measure frame time.
 
 All captures below are ordered by recording time (UTC). A newer screenshot does not replace an older video.
+
+## Town Drive · ECHO · Unity Windows · 2026-12-27
+
+**[Watch at 60 fps with recorded game sound](https://github.com/paulmalmquist/space_dragon/raw/lenovo/results/docs/reports/clips/2026-12-27T08-28-31-433Z-ECHO-Unity-Windows-e8cb95c454fa-town-drive-60fps/ECHO-Unity-Windows-e8cb95c454fa-town-drive-60fps.mp4)**
+
+2m 57s · 960 × 540 · 10,646 frames · Unity 6000.6.7f1 · [e8cb95c454fa](https://github.com/paulmalmquist/space_dragon/commit/e8cb95c454fad3384ae5307edd6c73e0ea3ad02e)
+
+The cabin view shows the NEBULA steering spring. Three stretches of open road are omitted.
+
+Map data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright) · [Microsoft Rocketbox](https://github.com/paulmalmquist/space_dragon/blob/e8cb95c454fad3384ae5307edd6c73e0ea3ad02e/unity/SpaceDragon/Assets/SpaceDragon/TownDrive/Imported/Sources~/pedestrians/LICENSE-Microsoft-Rocketbox.txt) · [Poly Haven](https://github.com/paulmalmquist/space_dragon/blob/e8cb95c454fad3384ae5307edd6c73e0ea3ad02e/unity/SpaceDragon/Assets/SpaceDragon/TownDrive/Art/v002/LICENSE.txt)
+
+![ECHO · Unity Windows · e8cb95c454fa · gameplay](2026-12-27T08-28-31-433Z-ECHO-Unity-Windows-e8cb95c454fa-town-drive-60fps/ECHO-Unity-Windows-e8cb95c454fa-town-drive-60fps-contact-sheet.jpg)
 
 ## The Hum to Day 2 · ECHO · Unity Windows · 2026-12-27
 
