@@ -36,7 +36,7 @@ VISOR_TINT = {'paul': (.05, .008, .008), 'maria': (.03, .02, .06), 'luke': (.01,
 VIEWS = {'front': (0, 18), 'three-quarter': (-38, 20), 'side': (90, 18), 'back': (150, 22)}
 SEGMENTS, RINGS = 56, 28
 NECK = -.66            # the neck opening, in unit-sphere height
-VISOR = (-.40, .30)    # bottom and top of the visor at the front, in unit-sphere height
+VISOR = (-.46, .34)    # bottom and top of the visor at the front, in unit-sphere height
 WRAP = 1.72            # how far the visor wraps round each side from the front, in radians
 
 
@@ -51,10 +51,40 @@ def shape(v, size):
     return Vector((x * size[0], y * size[1], z * size[2]))
 
 
-def visor_edges(c):
+def visor_edges(angle):
     """The visor is a face window, not a stripe: tallest at the front, narrowing as it wraps to the sides."""
-    side = min(1.0, abs(around(c)) / WRAP)
+    side = min(1.0, abs(angle) / WRAP)
     return VISOR[0] + .16 * side * side, VISOR[1] - .10 * side * side
+
+
+def band(name, size, reach, lower, upper, grow, mat, thickness, across=96, up=14):
+    """A strip of the helmet's surface between two curves of height, built on its own grid so its edges are
+    smooth curves instead of the sphere's stair steps. `reach` is how far it wraps each side of the front."""
+    mesh = bpy.data.meshes.new(name)
+    bm = bmesh.new()
+    rows = []
+    for i in range(across + 1):
+        a = -reach + 2 * reach * i / across
+        lo, hi = lower(a), upper(a)
+        row = []
+        for j in range(up + 1):
+            z = lo + (hi - lo) * j / up
+            r = math.sqrt(max(0.0, 1 - z * z))
+            row.append(bm.verts.new(shape(Vector((math.sin(a) * r, -math.cos(a) * r, z)), size) * grow))
+        rows.append(row)
+    for i in range(across):
+        for j in range(up):
+            bm.faces.new((rows[i][j], rows[i + 1][j], rows[i + 1][j + 1], rows[i][j + 1]))   # wound to face outward
+    bm.to_mesh(mesh)
+    bm.free()
+    for p in mesh.polygons:
+        p.use_smooth = True
+    obj = bpy.data.objects.new(name, mesh)
+    bpy.context.collection.objects.link(obj)
+    obj.data.materials.append(mat)
+    solid = obj.modifiers.new('thickness', 'SOLIDIFY')
+    solid.thickness, solid.offset = thickness, -1
+    return obj
 
 
 def material(name, colour, metallic=0.0, rough=.2, coat=1.0, emit=None, strength=0.0):
@@ -117,13 +147,13 @@ def build(member):
     visor = material(member + '.visor', VISOR_TINT[member], metallic=1.0, rough=.05, coat=1.0)
     parts = [
         region(member + '.shell', size, lambda c: c.z > NECK, 1.0, shell, .006 * s),
-        region(member + '.visor', size, lambda c: abs(around(c)) < WRAP and visor_edges(c)[0] < c.z < visor_edges(c)[1], 1.012, visor, .004 * s),
+        band(member + '.visor', size, WRAP, lambda a: visor_edges(a)[0], lambda a: visor_edges(a)[1], 1.012, visor, .004 * s),
     ]
     neck_z, neck_r = NECK * size[2] + .004, math.sqrt(1 - NECK * NECK)
     trim = None
     if member == 'paul':
-        trim = material('paul.trim', (.02, 0, 0), emit=(1, .04, .02), strength=6)
-        parts.append(region('paul.brow', size, lambda c: abs(around(c)) < WRAP - .1 and visor_edges(c)[1] < c.z < visor_edges(c)[1] + .035, 1.016, trim, .002))
+        trim = material('paul.trim', (.05, 0, 0), emit=(1, 0, 0), strength=2.5)
+        parts.append(band('paul.brow', size, WRAP - .08, lambda a: visor_edges(a)[1] + .01, lambda a: visor_edges(a)[1] + .03, 1.016, trim, .002, up=2))
     elif member == 'maria':
         trim = material('maria.trim', (.6, .5, .9), emit=(.78, .65, 1), strength=4)
         parts.append(ring('maria.collar', neck_r * size[0] * .9, neck_r * size[1] * .9, neck_z, .007, trim))
@@ -146,7 +176,7 @@ def build(member):
             parts.append(pod)
     elif member == 'lyla':
         trim = material('lyla.scan', (.5, .55, .6), emit=(.85, .95, 1), strength=3)
-        parts.append(region('lyla.brow', size, lambda c: abs(around(c)) < .9 and visor_edges(c)[1] + .05 < c.z < visor_edges(c)[1] + .075, 1.014, trim, .002))
+        parts.append(band('lyla.brow', size, .9, lambda a: visor_edges(a)[1] + .06, lambda a: visor_edges(a)[1] + .08, 1.014, trim, .002, up=2))
     # Sit it on the floor on its neck opening.
     bpy.context.view_layer.update()
     low = min((o.matrix_world @ Vector(c)).z for o in parts for c in o.bound_box)
@@ -214,8 +244,9 @@ def stage():
 
 def aim(camera, centre, reach, turn, tilt, aspect=600 / 480):
     angle = 2 * math.atan(36 / 2 / camera.data.lens) / aspect
-    distance = reach / math.tan(angle / 2) * .62
+    distance = reach / math.tan(angle / 2) * 1.15
     t, e = math.radians(turn), math.radians(tilt)
+    centre = centre + Vector((0, 0, -reach * .25))   # a little low, so the floor round the helmet is in the picture
     camera.location = centre + Vector((math.sin(t) * math.cos(e), -math.cos(t) * math.cos(e), math.sin(e))) * distance
     camera.rotation_euler = (centre - camera.location).to_track_quat('-Z', 'Y').to_euler()
 
