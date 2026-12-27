@@ -1,0 +1,139 @@
+using UnityEngine;
+using UnityEngine.InputSystem;
+
+namespace SpaceDragon.Dogfight
+{
+    public sealed partial class DogfightEncounter
+    {
+        BoardingState boarding;
+        BoardingCameraState boardingCamera;
+        BoardingInput boardingInput;
+        Transform boardingSuit;
+        bool boardingKeyHeld, boardingRecall, boardingTriggerHeld;
+
+        // A campaign host can supply its sidekick. The standalone lab has no party.
+        public string PartySidekickId { get; set; }
+        internal BoardingState Boarding => boarding;
+        internal bool FollowingMember => boarding != null && boarding.FollowMember;
+
+        void InitializeBoarding()
+        {
+#if UNITY_STANDALONE_WIN && DEVELOPMENT_BUILD && !UNITY_EDITOR
+            var args = System.Environment.GetCommandLineArgs();
+            int route = System.Array.IndexOf(args, "-phase0Route");
+            if (System.Array.IndexOf(args, "-enableBoarding") >= 0 ||
+                (route >= 0 && route + 1 < args.Length && args[route + 1] == "boarding"))
+                tuning.EnableBoarding = true; // Only the encounter-local copy.
+#endif
+            if (!tuning.EnableBoarding) return;
+
+            // Neutral lab placeholder. Use the scene's existing lit material and
+            // override just the colours on the renderers. No likeness or suit asset.
+            boardingSuit = new GameObject("Boarding suit / placeholder").transform;
+            boardingSuit.SetParent(transform, false);
+            boardingSuit.gameObject.SetActive(false);
+            var tint = new MaterialPropertyBlock();
+            void Part(string label, PrimitiveType shape, Vector3 scale, Vector3 offset, Color colour)
+            {
+                var part = Primitive(label, shape, RockMaterial, scale);
+                part.SetParent(boardingSuit, false);
+                part.localPosition = offset;
+                tint.SetColor("_BaseColor", colour);
+                tint.SetFloat("_Smoothness", .66f);
+                part.GetComponent<Renderer>().SetPropertyBlock(tint);
+            }
+            Color shell = new Color(.79f, .87f, .97f), glass = new Color(.02f, .11f, .18f);
+            Part("Suit", PrimitiveType.Capsule, new Vector3(.53f, .59f, .43f), Vector3.zero, shell);
+            Part("Helmet", PrimitiveType.Sphere, new Vector3(.49f, .51f, .52f), Vector3.up * .61f, shell);
+            Part("Visor", PrimitiveType.Sphere, new Vector3(.50f, .32f, .40f), new Vector3(0, .62f, .10f), glass);
+            Part("Pack", PrimitiveType.Cube, new Vector3(.38f, .48f, .19f), new Vector3(0, .06f, -.22f), glass);
+            Part("Pack stripe", PrimitiveType.Cube, new Vector3(.31f, .07f, .02f), new Vector3(0, .17f, -.32f), new Color(1, .46f, .07f));
+        }
+
+        void ResetBoarding()
+        {
+            if (!tuning.EnableBoarding) return;
+            boarding = new BoardingState(tuning.Boarding);
+            boardingCamera = new BoardingCameraState();
+            boardingInput = default;
+            boardingKeyHeld = boardingRecall = boardingTriggerHeld = false;
+            boardingSuit.gameObject.SetActive(false);
+        }
+
+        EnemyView BoardingEnemy(string id)
+        {
+            foreach (var enemy in enemies)
+                if (enemy.Id == id) return enemy;
+            return null;
+        }
+
+        // Read edges once per Update, before a break, a roll or a wingman run can
+        // start. B and D-pad down keep their usual roles without a lock.
+        void ReadBoardingCommand(Keyboard keyboard)
+        {
+            if (boarding == null) return;
+            if (keyboard == null || !keyboard.bKey.isPressed) boardingKeyHeld = false;
+            bool key = combatArmed && keyboard != null && keyboard.bKey.wasPressedThisFrame;
+            bool pad = ControllerArmed && controllerActions.Wingman;
+            if ((key || pad) && (boarding.Outside || Tactics.HasConfirmedLock))
+            {
+                boardingKeyHeld |= key;
+                controllerActions.Wingman = false;
+                if (boarding.Outside) boardingRecall = true;
+                else
+                {
+                    var enemy = BoardingEnemy(Tactics.LockedTargetId);
+                    if (enemy == null || enemy.Dead) return;
+                    // A shield blocks a finisher. Don't promise a dismantle until
+                    // the regular word-breath mechanic has broken that shield.
+                    if (enemy.Combat.ShieldIntact) Message("Break the shield with word breath before boarding");
+                    else boarding.Deploy(string.IsNullOrWhiteSpace(PartySidekickId) ? "luke" : PartySidekickId,
+                        enemy.Id, BoardingDragon.From(Flight));
+                }
+            }
+            // R2 held for Work must be released before it can fire a volley.
+            if (!controllerActions.Fire) boardingTriggerHeld = false;
+            else if (FollowingMember) boardingTriggerHeld = true;
+            else if (boardingTriggerHeld) controllerActions.Fire = false;
+        }
+
+        void TickBoarding(float dt)
+        {
+            if (boarding == null || !boarding.Outside) return;
+            // The deployed member stays with the original target even when the
+            // dragon's reticle moves, or the enemy disappears during approach.
+            var enemy = BoardingEnemy(boarding.TargetId);
+            BoardingTarget? target = null;
+            if (enemy != null)
+                target = new BoardingTarget(enemy.Id, enemy.Position, enemy.RolePilot.Velocity,
+                    enemy.RolePilot.Rotation, !enemy.Dead);
+            int before = boarding.Dismantles;
+            boarding.Tick(dt, BoardingDragon.From(Flight), target, boardingInput);
+            boardingRecall = false;
+            if (boarding.Dismantles > before && enemy != null)
+                DamageEnemy(enemy, enemy.Health, WeaponKind.Finisher, boarding.Position);
+        }
+
+        // Keep the hatch reachable during a comeback or the existing wreck drift,
+        // even though normal flight simulation has stopped.
+        void TickBoardingRecovery(float dt)
+        {
+            if (boarding == null || !boarding.Outside) return;
+            boarding.Tick(dt, new BoardingDragon(playerRoot.position, wreckVelocity, Flight.Rotation),
+                null, new BoardingInput(Vector2.zero, recall: true));
+        }
+
+        void PresentBoarding(float dt, bool snap)
+        {
+            if (boarding == null) return;
+#if UNITY_STANDALONE_WIN && DEVELOPMENT_BUILD && !UNITY_EDITOR
+            boardingCameraStep = dt;
+#endif
+            boardingCamera.Tick(dt, chaseCamera, boarding, snap, ReducedMotion);
+            if (boardingSuit.gameObject.activeSelf != boarding.Outside)
+                boardingSuit.gameObject.SetActive(boarding.Outside);
+            if (boarding.Outside)
+                boardingSuit.SetPositionAndRotation(boarding.Position, Quaternion.LookRotation(boarding.Facing));
+        }
+    }
+}
