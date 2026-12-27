@@ -44,10 +44,10 @@ jobs:
 
   player:
     if: >-
-      github.ref == 'refs/heads/build/together' &&
-      (inputs.operation == 'fetch' || inputs.operation == 'build')
+      inputs.operation == 'fetch' ||
+      (github.ref == 'refs/heads/build/together' && inputs.operation == 'build')
     concurrency:
-      group: first-contact-cloud
+      group: ${{ inputs.operation == 'build' && 'first-contact-cloud' || format('first-contact-fetch-{0}', inputs.build_number) }}
       cancel-in-progress: false
     runs-on: ubuntu-24.04
     timeout-minutes: 75
@@ -64,9 +64,10 @@ jobs:
         with:
           node-version: '24'
           cache: npm
+      - run: npm ci --ignore-scripts
       - name: Check prepared First Contact files and player assembly boundaries
+        if: inputs.operation == 'build'
         run: |
-          npm ci --ignore-scripts
           git lfs pull --include='unity/SpaceDragon/Assets/SpaceDragon/Imported/**'
           node tools/unity/prepare-assets.mjs --verify
           dotnet run --project tools/unity/web-player-check
