@@ -109,14 +109,14 @@ jobs:
           server=$!
           trap 'kill "$server" || true' EXIT
           curl -fsS --retry 30 --retry-connrefused --retry-delay 1 http://127.0.0.1:5194/space-dragon-unity/ -o /dev/null
-          node tools/unity/verify-browser.mjs artifacts/unity/first-contact-web
+          timeout --kill-after=15s 25m node tools/unity/verify-browser.mjs artifacts/unity/first-contact-web
       - name: Summarize the Unity run
         if: always()
         run: |
           echo '## First Contact · Unity WebGL' >> "$GITHUB_STEP_SUMMARY"
           if test -e usage.txt; then grep -E '^(Project this month|First Contact WebGL #|Build [0-9]+ ·)' usage.txt >> "$GITHUB_STEP_SUMMARY" || true; fi
           if test -e artifacts/unity/first-contact-web/report.json; then
-            jq -r '"Browser check · " + .result + " · " + (.build.codeWord // "no stamp") + " · " + (.build.commit // "unverified")' artifacts/unity/first-contact-web/report.json >> "$GITHUB_STEP_SUMMARY"
+            jq -r '"Browser check · " + (.result // "INTERRUPTED") + " · " + (.stage // "player") + " · " + (.build.codeWord // "no stamp") + " · " + (.build.commit // "unverified")' artifacts/unity/first-contact-web/report.json >> "$GITHUB_STEP_SUMMARY"
           fi
       - name: Keep only the canvas captures and local test report
         if: always() && hashFiles('artifacts/unity/first-contact-web/report.json') != ''
