@@ -8,6 +8,24 @@ namespace SpaceDragon.TownDrive.Runtime
     {
         private readonly TownDriveFleetRacks fleet = new TownDriveFleetRacks();
 
+#if UNITY_STANDALONE_WIN && !UNITY_EDITOR
+        private (string slot, Transform model, bool replaced) photoSubject;
+
+        private void LateUpdate()
+        {
+            // RenderPopulation has assigned the traffic ID, pose, paint, rack and brake state.
+            var (slot, model, replaced) = photoSubject;
+            if (model == null || !ready || !model.gameObject.activeInHierarchy) return;
+            photoSubject.model = null; // Keep the slot claimed for this scene.
+            // The close-up is on this NPC, not the usual view from the driveway.
+            var equipment = trafficAppearance[model.name].equipment;
+            if (equipment != null) equipment.enabled = true;
+            streetscape?.Tick(model.position);
+            planting?.Tick(model.position, false);
+            SlotPhoto.Subject(slot, model.name, model, driveCamera, replaced);
+        }
+#endif
+
         internal sealed class TrafficAppearance
         {
             public readonly List<Renderer> brakes = new List<Renderer>();
@@ -30,13 +48,20 @@ namespace SpaceDragon.TownDrive.Runtime
         private GameObject CreateTrafficModel(GameObject template, string kind)
         {
             var (slot, forward) = TownDriveFleet.ReviewBody(kind);
-            if (slot == null || !NightShiftReview.TryCreate(slot, transform, out var shell))
-                return Instantiate(template, transform);
-
-            var vehicle = new GameObject(slot) { layer = shell.layer };
-            vehicle.transform.SetParent(transform, false);
-            shell.transform.SetParent(vehicle.transform, false);
-            shell.transform.localPosition = Vector3.forward * forward;
+            bool replaced = NightShiftReview.TryCreate(slot, transform, out var shell);
+            GameObject vehicle;
+            if (replaced)
+            {
+                vehicle = new GameObject(slot) { layer = shell.layer };
+                vehicle.transform.SetParent(transform, false);
+                shell.transform.SetParent(vehicle.transform, false);
+                shell.transform.localPosition = Vector3.forward * forward;
+            }
+            else vehicle = Instantiate(template, transform);
+#if UNITY_STANDALONE_WIN && !UNITY_EDITOR
+            if (photoSubject.slot == null && slot != null && SlotPhoto.Wants(slot))
+                photoSubject = (slot, vehicle.transform, replaced);
+#endif
             return vehicle;
         }
 

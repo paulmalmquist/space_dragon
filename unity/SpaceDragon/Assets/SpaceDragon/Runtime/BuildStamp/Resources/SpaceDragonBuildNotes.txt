@@ -2,11 +2,11 @@
 # Each quality cycle that changes the game: pick a new code word, move the old one to
 # "earlier", set "since" and replace the list. Plain words, one change a line, at most 12.
 # Rules: docs/plans/quality-loop.md#code-words. Check: dotnet test tools/unity/buildstamp/tests
-code word: ECHO
-since: SOLSTICE
-earlier: SOLSTICE, DAYBREAK, SUNRISE, QUASAR, VECTOR, ZENITH, ORBIT, NEBULA, AURORA, PULSAR, COMET
-- Title: An unreadable scene save stays safe. You can return and retry.
-- Title: Play opens The Hum in the living room.
+code word: BEACON
+since: ECHO
+earlier: ECHO, SOLSTICE, DAYBREAK, SUNRISE, QUASAR, VECTOR, ZENITH, ORBIT, NEBULA, AURORA, PULSAR, COMET
+- Title: Play opens The Hum. If a scene save cannot be read, you can safely retry.
+- Build notes scroll on small screens. Press F2 to keep them open or close them.
 - The Hum: Continue picks up the night where you left it.
 - The Hum: Fly the rings and say goodnight to wake up on Day 2.
 - Day 2: The map remembers the scan. A failed installation save retries automatically.

@@ -153,7 +153,7 @@ jobs:
           sparse-checkout: |
             tools/asset-workshop
             tools/family-site
-      - name: Read existing First Contact comparisons for the branch preview
+      - name: Read existing Unity comparisons for the branch preview
         if: ${{ github.ref != 'refs/heads/main' }}
         continue-on-error: true
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
@@ -163,6 +163,8 @@ jobs:
           persist-credentials: false
           sparse-checkout-cone-mode: false
           sparse-checkout: |
+            /docs/reports/clips/*-slot-review/slot-review.json
+            /docs/reports/clips/*-slot-review/*-Unity-Windows-*-*.v[01].png
             /docs/reports/clips/*-first-contact/first-contact.json
             /docs/reports/clips/*-first-contact/*-Unity-WebGL-*-home.*.v[01].png
       - name: Collect the results

@@ -142,7 +142,8 @@ namespace SpaceDragon.Dogfight
             var roles=specifiedRoles??waveState.CurrentRoles;
             for(int i=0;i<roles.Length;i++)
             {
-                var obj = NightShiftReview.TryCreate("dogfight.fighter", null, out var fighter)
+                bool replaced = NightShiftReview.TryCreate("dogfight.fighter", null, out var fighter);
+                var obj = replaced
                     ? MountFighter(fighter)
                     : dronePrefab != null ? Instantiate(dronePrefab) : GameObject.CreatePrimitive(PrimitiveType.Cube);
                 obj.name="LAB PLACEHOLDER "+roles[i]+" "+(enemySequence+1);obj.transform.localScale=Vector3.one*3;
@@ -154,6 +155,10 @@ namespace SpaceDragon.Dogfight
                 view.Visual.SetPositionAndRotation(view.Position,pilot.Rotation*Quaternion.Euler(0,180,0));
                 view.RoleVisual=new EnemyRoleVisual();view.RoleVisual.Setup(view.Visual,state.Role,tuning);
                 enemies.Add(view);
+#if UNITY_STANDALONE_WIN && !UNITY_EDITOR
+                if (view.CombatId == 0 && (replaced || dronePrefab != null) && SlotPhoto.Wants("dogfight.fighter"))
+                    photoFighter = (view, replaced);
+#endif
             }
             if(tuning.EnableEnemyRoles)
             {

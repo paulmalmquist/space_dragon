@@ -138,3 +138,17 @@ The new folder is `artifacts/film/<scene>-<short-commit>`. Keep the executable i
 ## Check the rendered frames
 
 Run `node tools/unity/check-hum-frames.mjs <capture-folder>` for the chapter, or `node tools/unity/check-first-contact-frames.mjs <capture-folder>` for an archived export on the downloaded report and PNGs. The fixed reveal view must contain the cyan strip of the rescue pod. This catches the missing shell on COMET and PULSAR despite successful gameplay. For the furniture pairs the checker projects the measured camera and brief dimensions, verifies each instance changed and flags differences outside the expected areas. The left shelf is in deep shadow. Inspect the pictures before drawing any conclusions about lighting. The [first receipt](../../../docs/reports/2026-12-27-first-contact-webgl/README.md) records the positive and negative cases.
+
+## Compare moving vehicles
+
+Choose **photos** on the manual First Contact workflow. Supply the number and full commit of a Windows export with the BEACON camera. It downloads the existing player and uses no Unity build minutes. The executable stays on the runner. Each process starts a fresh scene at 60 fixed steps a second with the campaign and filming pilot disabled.
+
+The scene chooses a real moving traffic ID or the first fighter and reports whether the replacement mounted. Both passes use the same pivot, lens, random seed and renderer. Only the second process gets `-nightShiftSlot`. The check rejects a missing replacement, fallback cube, changed camera or pose, mismatched player, wrong size, duplicate frames or a missing subject. Normal gameplay keeps the originals.
+
+Inspect the eight PNGs in `unity-slot-review` for visibility and unintended changes. Keep only the verified manifest and these pictures in the `lenovo/results` checkout under `docs/reports/clips/<UTC>-<word>-Unity-Windows-<12-character commit>-slot-review`, using the manifest timestamp with colons and the decimal point replaced by hyphens. Rebuild the index with `node tools/clip/clip.mjs index <results checkout>`. The workshop checks the filenames and fingerprints and shows the newest complete set beside the WebGL furniture. A comparison alone grants no visual approval. The physical Windows frame budget still applies.
+
+## Exercise the Windows desk benchmark
+
+For the shared BEACON export or later, choose **home-check** with its existing Windows number and full commit. The runner requests the real home benchmark on WARP. It checks a focused Direct3D 11 window, the detailed desk, isolated progress, 60 uncapped seconds and an independent calculation of p95. The action reports the software timing separately and never uploads individual intervals. Passing this check verifies the launch and data. FC-01 requires the physical laptop.
+
+On the Lenovo the existing [benchmark script](../benchmark-windows.ps1) with `-HomeReview` retains the minute in `homeIntervalsMs` in the local `native-home-measurements.json`. Never send the raw report to the results branch.

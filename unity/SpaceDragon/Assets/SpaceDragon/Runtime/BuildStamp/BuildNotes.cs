@@ -99,6 +99,14 @@ namespace SpaceDragon.BuildStamp
         public static bool ShouldAnnounce(string lastSeen, string codeWord, bool scripted) =>
             !scripted && !string.Equals(lastSeen, codeWord, StringComparison.Ordinal);
 
+        // WebGL has no player command line. Opt in only on the runner URL.
+        // Never treat a fragment, filename or another parameter's value as a flag.
+        public static bool IsWebCapture(string address)
+        {
+            if (!Uri.TryCreate(address, UriKind.Absolute, out var uri) || uri.Query.Length < 2) return false;
+            return Array.IndexOf(uri.Query.Substring(1).Split('&'), "sdCapture=1") >= 0;
+        }
+
         // Any dash argument means a script or a runner started the player: the play menu
         // and the desktop icon start it with none. Unity's own window settings don't count.
         public static bool IsScripted(string[] args)

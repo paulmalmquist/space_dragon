@@ -293,6 +293,12 @@ function captureKind(e) {
       [e.before, e.after].every(s => /^[a-f0-9]{7,40}$/.test(s?.commit)))
     return 'comparison';
   if (!comparison && /^[a-f0-9]{40}$/.test(e.commit) && /^[A-Z]{3,12}$/.test(e.codeWord)) {
+    if (e.scene === 'slot-review' && e.engine === 'Unity Windows' && !e.video &&
+        e.comparisons?.length === 4 && ['traffic.sedan', 'traffic.suv', 'traffic.van', 'dogfight.fighter'].every((slot,i) => {
+          const pair = e.comparisons[i];
+          const name = e.codeWord + '-Unity-Windows-' + e.commit.slice(0,12) + '-' + slot;
+          return pair?.slot === slot && pair.original === name+'.v0.png' && pair.candidate === name+'.v1.png';
+        })) return 'photos';
     if (e.engine === 'Unity Windows' && sceneNames.has(e.scene) && e.video) return 'offline';
     if (e.engine === 'Unity WebGL' && (e.scene === undefined || e.scene === 'first-contact') &&
         e.screenshots?.length && (!e.preview || e.video)) return 'web';
@@ -305,11 +311,12 @@ export function clipIndex(entries, slug) {
   const kinds = new Map(ordered.map(entry => [entry, captureKind(entry)]));
   const latest = new Map();
   const chapter = e => e.scene === 'first-contact' && e.markers?.[0]?.name === 'title';
-  let opening = 'First Contact';
   for (const e of ordered) {
-    const scene = e.engine === 'Unity WebGL' ? 'First Contact' : e.after ? 'Dogfight' : sceneNames.get(e.scene);
+    // Both routes use the same Unity scene. Keep a direct link to the
+    // bedroom-to-map trip even when a newer chapter starts at the title.
+    const scene = chapter(e) ? 'The Hum' : e.engine === 'Unity WebGL' ? 'First Contact' :
+      e.after ? 'Dogfight' : sceneNames.get(e.scene);
     if (!scene || latest.has(scene) || !e.video) continue;
-    if (chapter(e)) opening = 'The Hum';
     const build = e.after || e;
     const engine = e.engine === 'Unity WebGL' ? 'WebGL' : 'Windows';
     const file = engine === 'WebGL' && e.preview ? e.preview : e.video;
@@ -317,8 +324,21 @@ export function clipIndex(entries, slug) {
     latest.set(scene, `[${label.join(' · ')}](${rawUrl(slug, e.folder, file)})`);
   }
   const scenes = [...sceneNames.values(), 'Relay Run', 'Luke’s Playground', 'Luke’s Arena', 'Launch Lab', 'Orbit Lab'];
+  if (latest.has('The Hum')) scenes.splice(1, 0, 'The Hum');
   const rows = ordered.map(e => {
     const kind = kinds.get(e);
+    if (kind === 'photos') {
+      const label = [e.codeWord, e.engine, e.commit.slice(0,12)].join(' · ');
+      return [
+        '## Town Drive and Dogfight · ' + label, '',
+        'Same player and camera for both versions. Candidates remain off in normal play.', '',
+        '| Vehicle | Original | Candidate |', '| --- | --- | --- |',
+        ...e.comparisons.map(({slot,original,candidate}) =>
+          '| '+slot+' | !['+label+' · original]('+e.folder+'/'+original+') | !['+label+' · candidate]('+e.folder+'/'+candidate+') |'),
+        '', 'Map data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright) · ' +
+          '[Game assets and credits](https://github.com/'+slug+'/tree/'+e.commit+'/unity/SpaceDragon/Assets/SpaceDragon)', '',
+      ].join('\n');
+    }
     if (kind === 'offline') {
       const source = `https://github.com/${slug}/blob/${e.commit}/unity/SpaceDragon`;
       const assets = source + '/Assets/SpaceDragon';
@@ -375,7 +395,10 @@ export function clipIndex(entries, slug) {
   return ['# Space Dragon gameplay clips and screenshots', '',
     'Unity recordings only. Three.js Dogfight and the Babylon.js labs are separate browser references.', '',
     '| Scene | Latest Unity video here |', '| --- | --- |',
-    ...scenes.map(scene => `| ${scene === 'First Contact' ? opening : scene} | ${latest.get(scene) || 'No Unity video here'} |`), '',
+    ...scenes.map(scene => `| ${scene} | ${latest.get(scene) || 'No Unity video here'} |`), '',
+    ...(latest.has('The Hum') ? [
+      'First Contact follows the bedroom route to the pod and map. The Hum opens in the living room and continues through the rings, bedtime and Day 2.', '',
+    ] : []),
     'These are scripted captures. Match the scene, engine and revision before comparing builds. Playback speed does not measure frame time.', '',
     'All captures below are ordered by recording time (UTC). A newer screenshot does not replace an older video.', '',
     ...(rows.length ? rows : ['No clips yet.', ''])].join('\n');
@@ -395,7 +418,7 @@ function refreshIndex(target, slug) {
   const root = join(target, CLIPS_DIR);
   const entries = [];
   for (const folder of readdirSync(root)) {
-    for (const record of ['side-by-side.json', 'first-contact.json', 'offline.json']) {
+    for (const record of ['side-by-side.json', 'first-contact.json', 'offline.json', 'slot-review.json']) {
       const file = join(root, folder, record);
       if (existsSync(file)) entries.push({ ...load(file), folder });
     }
