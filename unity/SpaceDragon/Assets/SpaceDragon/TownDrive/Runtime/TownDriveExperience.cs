@@ -155,7 +155,7 @@ namespace SpaceDragon.TownDrive.Runtime
                 }
                 if(playerRoot==null||driveCamera==null)throw new InvalidOperationException("Town Drive scene has no car or camera binding.");
                 var data=TownDriveJson.Load(routeData);var simulation=new DriveSimulation(new DriveRoute(data.route));
-                ITownDrivePreferences preferences = storyStore ?? JourneyPreferences();
+                ITownDrivePreferences preferences = JourneyPreferences();
                 save = new TownDriveSave(preferences, simulation);
                 var find = new DriveGardenSave(preferences.Read, preferences.Write, preferences.Flush);
                 session = new TownDriveSession(data, save.Load(), sceneObstacles, find);
@@ -215,6 +215,9 @@ namespace SpaceDragon.TownDrive.Runtime
                 error=exception.Message;
                 Debug.LogException(exception,this);
                 RequestSnapshot();
+#if UNITY_STANDALONE_WIN && !UNITY_EDITOR
+                if (OfflineFilm.Requested("town-drive")) OfflineFilm.Fail("Town Drive startup failed.");
+#endif
                 if (CheckingJourney) Application.Quit(1);
             }
         }
@@ -235,11 +238,14 @@ namespace SpaceDragon.TownDrive.Runtime
         {
             if(!ready || CheckingJourney)return;
             frames++;lastFrameSeconds=Time.unscaledDeltaTime;
+#if UNITY_STANDALONE_WIN && !UNITY_EDITOR
+            if (offlineJourney) lastFrameSeconds = 1f / 60;
+#endif
             frameSamples[frameSampleIndex]=lastFrameSeconds*1000;frameSampleIndex=(frameSampleIndex+1)%frameSamples.Length;
             frameSampleCount=Math.Min(frameSamples.Length,frameSampleCount+1);
             var keyboard=Keyboard.current;
             bool hasInput = keyboard != null, physicalDrivingKeyHeld = false;
-#if DEVELOPMENT_BUILD && UNITY_STANDALONE_WIN && !UNITY_EDITOR
+#if UNITY_STANDALONE_WIN && !UNITY_EDITOR
             if (realtimeJourney != null)
             {
                 keyboard = null;

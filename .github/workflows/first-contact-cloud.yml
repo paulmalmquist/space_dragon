@@ -5,13 +5,13 @@ on:
     inputs:
       operation:
         type: choice
-        options: [inspect, logs, build, fetch, windows]
+        options: [inspect, logs, build, fetch, windows, film, refilm]
         default: inspect
       build_number:
-        description: WebGL number for fetch, matching Windows build or specific diagnostics
+        description: WebGL build number for fetch, windows or logs. Windows build number for refilm.
         type: string
       revision:
-        description: Full commit of the existing WebGL player (fetch only)
+        description: Full commit of the existing player for fetch or refilm
         type: string
 
 permissions:
@@ -116,7 +116,6 @@ jobs:
         if: inputs.operation != 'windows'
         env:
           SPACE_DRAGON_WEB_SOFTWARE: '1'
-          SPACE_DRAGON_WEB_CLIP: '1'
         run: |
           npx --no-install playwright install --with-deps chromium
           node tools/unity/serve.mjs &
@@ -148,5 +147,116 @@ jobs:
         with:
           name: unity-webgl-${{ github.run_id }}
           path: artifacts/unity/first-contact-web/
+          retention-days: 7
+          if-no-files-found: error
+
+  check-film:
+    if: inputs.operation == 'film' && github.ref == 'refs/heads/build/together'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            tools/unity
+            tools/clip
+            assets/game/night-shift
+            tools/night_shift
+            unity/SpaceDragon/Assets
+            unity/SpaceDragon/Packages
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
+        with:
+          node-version: '24'
+          cache: npm
+      - name: Check prepared files, offline player and archive guards before spending minutes
+        run: |
+          npm ci --ignore-scripts
+          git lfs pull --include='unity/SpaceDragon/Assets/SpaceDragon/Imported/**'
+          node tools/unity/prepare-assets.mjs --verify
+          python3 -B tools/night_shift/stage_unity.py --verify
+          dotnet run --project tools/unity/web-player-check
+          python3 -B -m unittest discover -s tools/unity/cloud
+
+  film:
+    needs: check-film
+    if: >-
+      !cancelled() && ((inputs.operation == 'film' && needs.check-film.result == 'success') ||
+      inputs.operation == 'refilm')
+    concurrency:
+      group: first-contact-cloud
+      cancel-in-progress: false
+    runs-on: windows-2025
+    timeout-minutes: 350
+    env:
+      PYTHONUTF8: '1'
+      REVISION: ${{ inputs.operation == 'film' && github.sha || inputs.revision }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            tools/unity/cloud
+            tools/clip
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
+        with:
+          node-version: '24'
+      - name: Verify the pinned FFmpeg and FFprobe package
+        run: |
+          curl.exe -fsSL --retry 3 https://github.com/GyanD/codexffmpeg/releases/download/8.0.1/ffmpeg-8.0.1-essentials_build.zip -o ffmpeg.zip
+          if ((Get-FileHash ffmpeg.zip -Algorithm SHA256).Hash -ne 'e2aaeaa0fdbc397d4794828086424d4aaa2102cef1fb6874f6ffd29c0b88b673') { throw 'Unexpected FFmpeg archive' }
+          Expand-Archive ffmpeg.zip -DestinationPath codecs
+          (Resolve-Path 'codecs/ffmpeg-8.0.1-essentials_build/bin').Path >> $env:GITHUB_PATH
+      - name: Build once or retrieve a completed Windows player by commit
+        env:
+          UNITY_KEY_ID: ${{ secrets.UNITY_KEY_ID }}
+          UNITY_SECRET_KEY: ${{ secrets.UNITY_SECRET_KEY }}
+          UNITY_ORG_ID: ${{ secrets.UNITY_ORG_ID }}
+          UNITY_PROJECT_ID: ${{ secrets.UNITY_PROJECT_ID }}
+          OPERATION: ${{ inputs.operation }}
+          BUILD_NUMBER: ${{ inputs.build_number }}
+        run: |
+          $extra = @()
+          if ($env:OPERATION -eq 'refilm') { $extra = @('--number', $env:BUILD_NUMBER) }
+          python -u tools/unity/cloud/uba.py $env:OPERATION --revision $env:REVISION --output native.zip @extra | Tee-Object usage.txt
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          Get-Content usage.txt | Where-Object { $_ -match '^(Project this month|Build [0-9]+ ·|Verified [A-Z]+ · Unity|First Contact Windows x64 #)' } >> $env:GITHUB_STEP_SUMMARY
+      - name: Play from the bedroom to the completed map at one step per picture
+        run: python -u tools/unity/cloud/film.py record $env:REVISION
+      - name: Encode the 60 fps film and the game soundtrack
+        run: python -u tools/unity/cloud/film.py encode $env:REVISION
+      - name: Verify gameplay markers and every picture and sound timestamp
+        run: python -u tools/unity/cloud/film.py package $env:REVISION
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: film-0
+          path: |
+            artifacts/film/report.json
+            artifacts/film/movie.part0
+          compression-level: 0
+          retention-days: 7
+          if-no-files-found: error
+      - if: hashFiles('artifacts/film/movie.part1') != ''
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: film-1
+          path: artifacts/film/movie.part1
+          compression-level: 0
+          retention-days: 7
+          if-no-files-found: error
+      - if: hashFiles('artifacts/film/movie.part2') != ''
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: film-2
+          path: artifacts/film/movie.part2
+          compression-level: 0
+          retention-days: 7
+          if-no-files-found: error
+      - if: hashFiles('artifacts/film/movie.part3') != ''
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: film-3
+          path: artifacts/film/movie.part3
+          compression-level: 0
           retention-days: 7
           if-no-files-found: error

@@ -178,6 +178,7 @@ namespace SpaceDragon.FirstContact
             }
             Asked();
             // They spread out around it, still holding on.
+            Recorded("yard", out_ && crane && Steer.y > .3f);
             Go(FanOut());
             yield return Wait(1.6f);
             Push(new View(new Vector3(5.75f, .82f, 2.35f), new Vector3(3.75f, .98f, 2.05f), 46, 5, new Vector3(3.7f, 1, 2.1f)), new View(new Vector3(5.55f, .80f, 2.30f), new Vector3(3.75f, .98f, 2.02f), 43, 5, new Vector3(3.7f, 1, 2.1f)), 6);
@@ -269,6 +270,7 @@ namespace SpaceDragon.FirstContact
             });
             light.Remove(threads);
             suit.Show(suit.reach);
+            Recorded("suit-paul", suit.On && growing);
             voice.Play("shield", .35f, .7f);
             fx.Burst(paul.Bone("Spine2").position + paul.root.forward * .15f, 40, new Color(1.4f, .35f, .14f), 2.2f, .012f, .7f, .3f, 2.5f, .05f);
             podGlow = .8f;
@@ -388,6 +390,7 @@ namespace SpaceDragon.FirstContact
             float at = suit.Front;
             yield return Over(1.3f, t => { suit.Show(Mathf.Lerp(at, suit.reach, t)); mist = 1 - .75f * t; });
             suit.Show(suit.reach);
+            Recorded("suit-maria", suit.On && growing);
             yield return Over(.8f, t => { mist = .25f * (1 - t); podGlow = Mathf.Lerp(1.3f, .75f, t); });
             light.Remove(breath);
             Cut(() => new View(new Vector3(2.72f, .92f, 3.32f), new Vector3(3.56f, .70f, 2.48f), 40, 4, luna.Eyes), .4f);

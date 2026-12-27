@@ -8,7 +8,7 @@ namespace SpaceDragon.TownDrive.Runtime
 {
     public sealed partial class TownDriveExperience
     {
-#if DEVELOPMENT_BUILD && UNITY_STANDALONE_WIN && !UNITY_EDITOR
+#if UNITY_STANDALONE_WIN && !UNITY_EDITOR
         // Opt-in native rehearsal. All movement goes through the same input
         // model, session and presentation code. No player save is touched.
         private sealed class CheckStore : ITownDrivePreferences
@@ -23,6 +23,28 @@ namespace SpaceDragon.TownDrive.Runtime
             }
             public void Flush() { }
         }
+        private CheckStore checkStore;
+        private static void Verify(bool valid, string detail)
+        {
+            if (!valid) throw new InvalidOperationException(detail);
+        }
+#endif
+
+        private ITownDrivePreferences JourneyPreferences()
+        {
+#if UNITY_STANDALONE_WIN && !UNITY_EDITOR
+            if (OfflineFilm.Requested("town-drive"))
+            {
+                if (storyStore != null) throw new InvalidOperationException("Town Drive film requires the standalone scene.");
+                offlineJourney = true;
+                realtimeJourney = RealTimeTrip().GetEnumerator();
+                return checkStore = new CheckStore();
+            }
+#endif
+            return storyStore ?? DevelopmentPreferences();
+        }
+
+#if DEVELOPMENT_BUILD && UNITY_STANDALONE_WIN && !UNITY_EDITOR
         [Serializable] private sealed class JourneyReport
         {
             public bool success;
@@ -32,13 +54,12 @@ namespace SpaceDragon.TownDrive.Runtime
             public string unityVersion, buildGuid;
             public string device;
         }
-        private CheckStore checkStore;
         private bool CheckingJourney => checkStore != null && realtimeJourney == null;
         private string evidencePath;
         private bool movieRequested;
         private double CheckDelta => movieRequested ? 1.0 / JourneyFilm.Fps : .05;
         private int FramesFor(double seconds) => (int)Math.Ceiling(seconds / CheckDelta);
-        private ITownDrivePreferences JourneyPreferences()
+        private ITownDrivePreferences DevelopmentPreferences()
         {
             string[] args = Environment.GetCommandLineArgs();
             if (Array.IndexOf(args, "-journeySmoke") < 0)
@@ -61,11 +82,6 @@ namespace SpaceDragon.TownDrive.Runtime
         private void StartJourneyCheck()
         {
             if (CheckingJourney) StartCoroutine(RunJourneyCheck());
-        }
-
-        private static void Verify(bool valid, string detail)
-        {
-            if (!valid) throw new InvalidOperationException(detail);
         }
 
         private void Photo(string name)
@@ -366,7 +382,7 @@ namespace SpaceDragon.TownDrive.Runtime
         }
 #else
         private bool CheckingJourney => false;
-        private ITownDrivePreferences JourneyPreferences() => new TownDrivePlayerPreferences();
+        private ITownDrivePreferences DevelopmentPreferences() => new TownDrivePlayerPreferences();
         private void StartJourneyCheck() { }
 #endif
     }
