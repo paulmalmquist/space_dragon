@@ -52,3 +52,13 @@ Windows #4 captured **161.033 seconds** at 960 × 540. All 9,662 frames, 7,729,6
 The clip uses the [five licensed recordings](../../../unity/SpaceDragon/Assets/SpaceDragon/Dogfight/Imported/AudioOpen/AUDIO_CREDITS.md). The offline mixer follows in-game cues, pitch, levels and playheads. The ordinary Windows player uses Unity’s audio device. The offline spatial filtering is approximate. In samples near the brake, roll, combat and first restart the air rush, weapons and warning chimes were audible. FFmpeg measured −23.3 dBFS mean and −7.5 dBFS peak across the whole encoded movie. This is 0.4 dB above the December 25 reference mean. The takes differ. A matched speaker and headphone comparison remains open.
 
 The 74,824,590-byte MP4 retrieved from Git LFS at `57b4c9f` matched SHA-256 `e62259037c538bf575bb85e5e7049fa93085b890bfc7bf26d1f657de3e27f933`. Windows #3 had no usable audio for this scene, so this is the baseline for DF-10.
+
+## ECHO · The Hum
+
+[Play the movie](https://github.com/paulmalmquist/space_dragon/raw/lenovo/results/docs/reports/clips/2026-12-27T07-42-09-368Z-ECHO-Unity-Windows-e8cb95c454fa-the-hum-60fps/ECHO-Unity-Windows-e8cb95c454fa-the-hum-60fps.mp4) · [Contact sheet and receipt](https://github.com/paulmalmquist/space_dragon/tree/lenovo/results/docs/reports/clips/2026-12-27T07-42-09-368Z-ECHO-Unity-Windows-e8cb95c454fa-the-hum-60fps) · [Recorder run](https://github.com/paulmalmquist/space_dragon/actions/runs/52067642990)
+
+The shared ECHO Windows #4 player reproduced all 29 DAYBREAK events at the same frame numbers. Takeoff is at frame 5,819, ring seven at 7,739, Goodnight at 8,879 and sunrise at 9,839. The same viewing guide and synchronized cuts apply to both films. For the controls on the saved map after sunrise, see the [separate Windows and WebGL checks](../2026-12-27-daybreak/README.md).
+
+Unity 6000.6.7f1 recorded 9,959 pictures at 960 × 540 and 7,967,200 stereo sample pairs. Both streams run **165.983 seconds**. The countdown, scan and landing samples include voices, music and effects. The combined track measured −18.5 dBFS mean and −0.4 dBFS peak. Measuring the dialogue margin requires separate voice and backing tracks.
+
+The archive parts, reconstructed movie, published receipt and a fresh Git LFS download at `103e96e` passed their hash checks. The 77,018,208-byte MP4 has SHA-256 `edb964d271bb3c350d20fc416a46465e2602a7bb828ab049dd7cc601f96e2104`.

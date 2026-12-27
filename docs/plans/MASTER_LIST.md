@@ -29,7 +29,7 @@ Values are from the receipts linked in each row's section, read on December 27, 
 
 | Rank | Part | Gap | Today | Standard | Next action |
 | ---: | --- | ---: | --- | --- | --- |
-| 1 | [RV1-03](#r1--the-lenovo-windows-players-and-phase-0) The Lenovo build is current | 9 | The last Lenovo build (`integrate/story-to-build` 5d4d031, December 25) is 99 commits behind `build/together` | The newest code word is built and timed on the Lenovo within a day of its merge *(proposed)* | Paul starts prompt 1 then 11 on the Lenovo, for a hardware sample. The configured cloud Windows target uses a software renderer |
+| 1 | [RV1-03](#r1--the-lenovo-windows-players-and-phase-0) The Lenovo build is current | 9 | The last Lenovo build (`integrate/story-to-build` 5d4d031, December 25) is [222 commits behind](https://github.com/paulmalmquist/space_dragon/compare/5d4d031...7ee0763) the December 27 integration at `7ee0763` | The newest code word is built and timed on the Lenovo within a day of its merge *(proposed)* | Paul starts prompt 1 then 11 on the Lenovo, for a hardware sample. The configured cloud Windows target uses a software renderer |
 | 2 | [HUM-02](#g1--chapter-one-the-hum) Chapter one frame time | 9 | 6,178 live intervals on Windows software rendering. No physical sample yet | 95% of frames under 16.7 ms at 1366 × 768 indoors, none over 33 ms in a minute ([quality loop](quality-loop.md#the-bar-as-things-a-machine-can-check)) | Run Phase 0 FrontDoor on the Lenovo. Keep the software rehearsal separate |
 | 3 | [LY-01 to LY-03](#g11--lylas-scan-across-her-chapters) Lyla's scan marks weak spots and reveals enemy and area information | 6 | Rules cover five machines of two types and 12 area targets in CH03 and CH06. No playable scan in those chapters yet | Every enemy type has a weak spot the scan marks; every enemy and every chapter's open area gives its information as pictures and sound, never text | Bind the first playground iguana to a ring, tell and sound. Check how the cues read in play |
 | 4 | [HUM-04](#g1--chapter-one-the-hum) Feet stay planted | 6 | [SOLSTICE](../reports/2026-12-27-solstice/README.md) at 60 fps reduced the worst slide from 7.75 to 1.94 cm. At 30 fps it fell from 10.41 to 1.99 cm, uneven from 10.10 to 2.06 cm | Planted feet move under 2 cm per step outside cuts *(proposed)* | Check Maria’s threshold crossing and the extra stutter in the uneven run |
@@ -126,7 +126,7 @@ The places the family plays. Ordered by the story.
 
 | ID | Sub-feature | Standard | Measured by | Today | Status |
 | --- | --- | --- | --- | --- | --- |
-| HUM-01 | Plays from title to bed | Eleven scenes in order, no errors, under seven minutes when it plays itself | M8 | 317.9 s, no errors | MEETS OUTSIDE UNITY (Wine) |
+| HUM-01 | Plays from title to bed | Eleven scenes in order, no errors, under seven minutes when it plays itself | M8 | 317.9 s on Wine. [DAYBREAK Windows #3](../reports/2026-12-27-hum-timing/README.md) ran all 11 beats in 342.73 s. The title and saved map also passed | MEETS · Windows #3 |
 | HUM-02 | Frame time | 95% under 16.7 ms at 1366 × 768, none over 33 ms in a minute | M1 | [Live Windows meter](../reports/2026-12-27-hum-timing/README.md) recorded 11 beats at 512 × 288 with software rendering. No target device sample yet | HARDWARE NOT MEASURED |
 | HUM-03 | Bodies move smoothly | No sudden speed change in heads, hands, feet or hips except at cuts | M8 | "A few small ones are left inside scenes"; count not recorded | BELOW (small) |
 | HUM-04 | Feet stay planted | Under 2 cm of slide per planted step *(proposed)* | M2 walk meter (`tools/unity/walk-meter/run.sh`) | [SOLSTICE](../reports/2026-12-27-solstice/README.md) at 60 fps cut total slide from 2.98 to 0.97 m, peak from 7.75 to 1.94 cm. Uneven 2.06 cm, 240 fps 2.59 cm. Compare with `-storyOldMotion landings` | BELOW (outside Unity) |
@@ -134,7 +134,7 @@ The places the family plays. Ordered by the story.
 | HUM-06 | Suit-up moments: fence lift, shield, silver limbs (scenes 3 to 5) | Each suit's power reads from across the yard ([priority 3](../../ORDER_OF_OPERATIONS.md#3-character-design)); blind vote | M5 | Not judged | NOT MEASURED |
 | HUM-07 | Pod reveal and Lyla's scan (scene 7) | Pod lighting passes the look bar; the scan finishes with help after ten idle seconds | M5, M3 | Help timing in code; look not judged | MEETS OUTSIDE UNITY (help) · NOT MEASURED (look) |
 | HUM-08 | First flight through seven rings (scene 8) | Camera follows on a spring, no snap outside cuts | A meter like M2 | No meter for story flight | NO TOOL |
-| HUM-09 | Voices and mix | Every line transcribed correctly by a recognizer; dialogue at least 6 dB over the music *(proposed)* | M8 | Recognizer passed every line; nobody has listened | MEETS OUTSIDE UNITY (words) · NOT MEASURED (mix) |
+| HUM-09 | Voices and mix | Every line transcribed correctly by a recognizer; dialogue at least 6 dB over the music *(proposed)* | M8 | Recognizer passed every line. [ECHO samples](../reports/2026-12-27-cloud-films/README.md#echo--the-hum) include speech, music and effects. No separate dialogue level yet | MEETS OUTSIDE UNITY (words) · NOT MEASURED (mix) |
 | HUM-10 | Nothing to read, nothing to lose | An idle player still reaches the end | M8 | 398.7 s with no presses | MEETS OUTSIDE UNITY |
 | HUM-11 | Leads into Day 2 | The title opens The Hum. Finishing it saves the pod and map so Day 2 follows | M3, M6 | [120 contact checks](../reports/2026-12-27-daybreak/README.md) include a failed installation write and retry. Windows #3 and [WebGL #7](https://github.com/paulmalmquist/space_dragon/actions/runs/52057315100) each reopened the saved map after bedtime | MEETS · BOTH PLAYERS |
 | HUM-12 | Real keyboard in every scene | Keyboard alone finishes scenes 0 to 10 | Keyboard run | Scenes 0 to 4 passed at about 10 frames a second; 5 to 10 not tested | NOT MEASURED |
@@ -284,7 +284,7 @@ The places where the game is built, measured, watched and judged.
 | --- | --- | --- | --- | --- |
 | RV1-01 | Every scene builds | 9 of 9 players build (eight scenes plus the title) | 8 of 9: the title's rehearsal failed | BELOW |
 | RV1-02 | Every scene timed | M1 numbers for each scene on the current code word | Timed: G2, G3, G4, G5, G6, G7, G8. Not: G1, G9 | BELOW |
-| RV1-03 | The build is current | Newest code word built within a day of its merge *(proposed)* | 99 commits behind at the previous inventory. The Windows launcher now displays the installed revision and flags shelf copies. Check the actual stamp against the desired commit | BELOW |
+| RV1-03 | The build is current | Newest code word built within a day of its merge *(proposed)* | 222 commits behind at `7ee0763`, up from 99 at the previous inventory. The Windows launcher now displays the installed revision and flags shelf copies. Check the actual stamp against the desired commit | BELOW |
 | RV1-04 | Captures aren't blank | No black frames in any capture | Fixed after a black capture (`88f021c`) | MEETS |
 
 ### R2 · Unity Build Automation (cloud)
@@ -307,7 +307,7 @@ The places where the game is built, measured, watched and judged.
 | RV3-01 | Dogfight side by side | One per Dogfight build, 1920 × 540 at 30 fps, 30 s | 0 | NOT BUILT |
 | RV3-02 | First Contact preview | Retain earlier browser previews and use new WebGL builds for stills | [Eight DAYBREAK stills](https://github.com/paulmalmquist/space_dragon/tree/lenovo/results/docs/reports/clips/2026-12-27T05-14-15-067Z-DAYBREAK-Unity-WebGL-963629259ce4-first-contact) show the title through the saved Day 2 map. [The announcement obscures Play](../reports/2026-12-27-beacon/README.md) | PARTIAL |
 | RV3-03 | First Contact offline recording | 2–3 minutes at 60 fixed steps a second with game sound | [ORBIT · Windows #2](../reports/2026-12-27-offline-capture/README.md) · 9,607 frames, 160.117 seconds, bedroom through map | MEETS (capture) |
-| RV3-04 | The Hum through Day 2 | 2–3 minutes at 60 fixed steps with sound and 29 chapter markers | [DAYBREAK · Windows #3](../reports/2026-12-27-cloud-films/README.md) · 9,959 frames, 165.983 s, all 29 markers and stereo game audio | MEETS |
+| RV3-04 | The Hum through Day 2 | 2–3 minutes at 60 fixed steps with sound and 29 chapter markers | [DAYBREAK #3 and ECHO #4](../reports/2026-12-27-cloud-films/README.md#echo--the-hum) each verified 9,959 frames, 165.983 s, all 29 markers and stereo game audio | MEETS |
 | RV3-05 | Town Drive full trip | 2–3 minutes at 60 fixed steps with sound and moving spring steering | The #3 listener failed. ECHO #4 recording in progress | NOT MEASURED |
 | RV3-06 | Dogfight victory and restart | 2–3 minutes at 60 fixed steps with the five recorded flight sounds | [ECHO · Windows #4](../reports/2026-12-27-cloud-films/README.md#echo--dogfight) · 9,662 frames, 161.033 s, all 15 markers and stereo game audio | MEETS |
 
@@ -454,3 +454,5 @@ Left for the inbox and ledger's writers, so two sessions don't take the same num
 **ECHO · December 27 UTC · RV3-06 and DF-06.** [Dogfight](../reports/2026-12-27-cloud-films/README.md#echo--dogfight) is the first verified Windows combat loop with live game events rendered to stereo. RV3-06 meets the movie target. DF-06 falls from 6 to 3 pending live listening. DF-10 needs a second build.
 
 **BEACON · December 27 UTC · TD-08, DF-08, RV7-02 and RV2.** [Windows #5](../reports/2026-12-27-beacon/README.md) takes Unity review coverage from four to eight. Seven preferred and zero switched on. The adoption gap stays at 6. The full-minute desk check ran on WARP only.
+
+**ECHO · December 27 UTC · HUM-01 and RV3-04.** The [second chapter movie](../reports/2026-12-27-cloud-films/README.md#echo--the-hum) reached sunrise at the same frame as DAYBREAK. The earlier live Windows player completed all 11 beats in 342.73 seconds. The physical build is now 222 commits behind the sampled integration. RV1-03 stays at 9.
