@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!--
+    Compiles the Editor step that brings the street props in. No other check compiles Editor code, and a mistake
+    there would stop every build. UnityEngine comes from the public 2021.3 reference modules. EditorShape.cs is a
+    hand-written shape of the few Editor calls the step makes, all of them already used elsewhere in the project.
+    ../tests runs the same file against a pretend asset database. Neither is a Unity import.
+  -->
+  <PropertyGroup>
+    <TargetFramework>netstandard2.1</TargetFramework>
+    <LangVersion>9.0</LangVersion>
+    <Nullable>disable</Nullable>
+    <AssemblyName>SpaceDragon.StreetProps.CompileCheck</AssemblyName>
+    <DefineConstants>$(DefineConstants);UNITY_EDITOR</DefineConstants>
+    <NoWarn>$(NoWarn);CS0649;MSB3277;MSB3243</NoWarn>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageDownload Include="UnityEngine.Modules" Version="[2021.3.33]" />
+    <Reference Include="$(NuGetPackageRoot)/unityengine.modules/2021.3.33/lib/net45/*.dll" />
+    <Compile Include="../../../../unity/SpaceDragon/Assets/SpaceDragon/TownDrive/Editor/TownDriveStreetPropsImport.cs" Link="Editor/TownDriveStreetPropsImport.cs" />
+  </ItemGroup>
+</Project>

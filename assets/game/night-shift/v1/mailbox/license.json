@@ -1,0 +1,92 @@
+{
+  "helpers": [
+    {
+      "path": "assets/source/night-shift/v1/forge.py",
+      "sha256": "4fa52986e3f380d70647a39e69883f616114849d891bff16c4c40b7ee1564fd8"
+    }
+  ],
+  "slot": "street.mailbox",
+  "version": 1,
+  "route": "build",
+  "costUSD": 0,
+  "author": "Space Dragon project, Claude procedural source",
+  "license": "Original project work for Space Dragon. No third-party model.",
+  "source": {
+    "path": "assets/source/night-shift/v1/street.py",
+    "sha256": "39604c630262d29ae64ba9f0a74a7221baab5fe71124e3f8bde1f8b2c67cc0d7"
+  },
+  "reference": "TownDriveStreetscape.cs / Mailbox",
+  "materials": [],
+  "conversion": "Static glTF 2.0, right-handed Y up, meters, centered at floor. Three independent levels.",
+  "briefHash": "6734eae3874d484c3b40569f07eb1ffb2a3337db6e0e8ccc03523adf929a4b1e",
+  "files": {
+    "lod0.bin": "a34b8644ece0a0accedef891f4e4b484f49edee6dda520bc76db00b2a0302e64",
+    "lod0.gltf": "e626af033ab2c06c6732bb46e522b875305555875daef322550160a2dd2c1a55",
+    "lod1.bin": "3560911474b0288b0c4c3a24227ff5570b54fa83aba04a388333b877352f06ac",
+    "lod1.gltf": "030189ee1f297710a0ed85b53dac08cdc2e8a7767cd41b18ddde1d1cd9c9b014",
+    "lod2.bin": "b8bd599e0755a61efa6140585b9f7f762b6fcc41fd56b96433e2ce1334ad2f4f",
+    "lod2.gltf": "676049718f3ba1be80d1ae6c29523fd9dcaf754499f0e4e7bf22f36050a46224",
+    "mailbox-color.jpg": "06d9aec4123cf6b6fe8eb96ef822e73605fc04adec8b53c8d4ceb17d111b5e9c",
+    "mailbox-normal.jpg": "a0ffea62f45eaaa7508e1c05154a44689921e1abe335d1ac2fcf0d7c2703d0aa",
+    "mailbox-surface.jpg": "d32fdee5af05e3c8e712a50209fbe484746bd01d69f0d9c8a7b0eb0078f89a3f"
+  },
+  "levels": [
+    {
+      "triangles": 3242,
+      "textures": {
+        "mailbox-normal.jpg": [
+          1024,
+          1024
+        ],
+        "mailbox-color.jpg": [
+          1024,
+          1024
+        ],
+        "mailbox-surface.jpg": [
+          1024,
+          1024
+        ]
+      },
+      "shells": 23,
+      "geometryBytes": 119836
+    },
+    {
+      "triangles": 1720,
+      "textures": {
+        "mailbox-normal.jpg": [
+          1024,
+          1024
+        ],
+        "mailbox-color.jpg": [
+          1024,
+          1024
+        ],
+        "mailbox-surface.jpg": [
+          1024,
+          1024
+        ]
+      },
+      "shells": 23,
+      "geometryBytes": 67952
+    },
+    {
+      "triangles": 964,
+      "textures": {
+        "mailbox-normal.jpg": [
+          1024,
+          1024
+        ],
+        "mailbox-color.jpg": [
+          1024,
+          1024
+        ],
+        "mailbox-surface.jpg": [
+          1024,
+          1024
+        ]
+      },
+      "shells": 23,
+      "geometryBytes": 48536
+    }
+  ]
+}

@@ -26,7 +26,7 @@ The cloud dry run accepts only a disabled manifest with all active versions zero
 
 ## Inputs and finishing
 
-The allowlist comprises H02 desk and bookcase, H03 seating and television, three stock traffic cars, and the Dogfight's enemy fighter. Protected targets fail before Blender starts. Do not add the family, real faces, dragon, layout, instructional or readable content, approved designs or gameplay mechanisms. The masters use original [procedural geometry](../../assets/source/night-shift/v1/) and existing CC0 scans where indicated on their cards. The television and monitor never carry live content. Unity retains the signal display, button, lights, colliders, navigation, rig and game state.
+The allowlist comprises H02 desk and bookcase, H03 seating and television, three stock traffic cars, the Dogfight's enemy fighter, and the [street props](#street-props-the-ones-that-can-be-on). Protected targets fail before Blender starts. Do not add the family, real faces, dragon, layout, instructional or readable content, approved designs or gameplay mechanisms. The masters use original [procedural geometry](../../assets/source/night-shift/v1/) and existing CC0 scans where indicated on their cards. The television and monitor never carry live content. Unity retains the signal display, button, lights, colliders, navigation, rig and game state.
 
 `--make find --scan <local-directory>` accepts a locally available static Poly Haven glTF in the [trial fetcher](../../docs/reports/2026-12-24-sofa-trial/fetch.py) format. Stage only verified free, nonprotected material. This reads the attribution, page, license, byte counts and SHA-256 of the source and each dependency. It does not authenticate an author's claim of ownership. Unsupported formats, external URIs and bad hashes fail closed. No network fallback. `--make generate` is a disabled socket with no provider or credential path.
 
@@ -39,6 +39,22 @@ The finisher works in metres and checks the incoming shape before allowing small
 3. Write the builder in [the sources](../../assets/source/night-shift/v1/). [forge.py](../../assets/source/night-shift/v1/forge.py) unrolls closed parts, packs one sheet, and works out wear, dirt and fine relief on it. [fighter.py](../../assets/source/night-shift/v1/fighter.py) and [cars.py](../../assets/source/night-shift/v1/cars.py) show how. Rebuild today's version there too, and measure it against the game's file.
 4. Give it a set and a camera in [studio.py](studio.py).
 5. Run `shift.py job <slot> --make build`. It stops at HOLD, because nobody has voted. Copy the model and its four pictures into place. Look at all three distances, and from behind too, because the judges only see the front. Then hold the vote.
+
+## Street props, the ones that can be on
+
+The Town Drive's mailbox, bin, street light and two fences have [a list of their own](../../assets/game/night-shift/street.json). The eight models above stay off. A street prop that is on goes into the next Windows build, so it has to win its blind vote first.
+
+```sh
+python tools/night_shift/shift.py on street.pole
+python tools/night_shift/shift.py undo street.pole
+```
+
+- `on` refuses a prop without a win. [test_street.py](test_street.py) checks the list again on every push: the model that is on must be the exact one that won.
+- [TownDriveStreetPropsImport.cs](../../unity/SpaceDragon/Assets/SpaceDragon/TownDrive/Editor/TownDriveStreetPropsImport.cs) brings in whatever is on when the Town Drive scene is set up. If a model won't import, the game draws today's shape and the build log says why.
+- `SpaceDragon.exe -oldStreetProps` shows today's shapes for a comparison. Name some to change only those: `-oldStreetProps street.pole,street.bin`.
+- `dotnet test tools/unity/street-props/tests/StreetPropsTests.csproj` runs the import and the placement on the real models, without Unity.
+
+To add one, give its brief `"list": "street"` and add the slot to `STREET` in [facts.py](facts.py), to the list, and to `Known` in the Editor file.
 
 ## Blind readers
 

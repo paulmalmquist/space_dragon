@@ -13,7 +13,8 @@ import re
 ROOT = Path(__file__).resolve().parents[2]
 GAME = Path("assets/game/night-shift")
 INVENTORY = Path("tools/night_shift/unity-v1.json")
-BRIEFS = json.loads((ROOT / "tools/night_shift/briefs.json").read_text(encoding="utf-8"))
+BRIEFS = {slot: brief for slot, brief in json.loads((ROOT / "tools/night_shift/briefs.json").read_text(encoding="utf-8")).items()
+          if brief.get("list") != "street"}  # The street's props have a list of their own.
 CHANNELS = {"drive.traffic." + name for name in ("paint", "alloy", "tail", "rubber", "brake")}
 
 

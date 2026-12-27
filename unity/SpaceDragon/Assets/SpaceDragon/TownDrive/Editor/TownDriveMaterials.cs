@@ -40,7 +40,7 @@ namespace SpaceDragon.TownDrive.Editor
             }
         }
 
-        static void ConfigureGltfImport(string path, bool animated)
+        internal static void ConfigureGltfImport(string path, bool animated)
         {
             // Setup refreshed changed files synchronously. Reimport only absent
             // prefabs or changed importer settings; still validate every asset.

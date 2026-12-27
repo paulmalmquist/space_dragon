@@ -1,0 +1,92 @@
+{
+  "helpers": [
+    {
+      "path": "assets/source/night-shift/v1/forge.py",
+      "sha256": "4fa52986e3f380d70647a39e69883f616114849d891bff16c4c40b7ee1564fd8"
+    }
+  ],
+  "slot": "street.fence",
+  "version": 1,
+  "route": "build",
+  "costUSD": 0,
+  "author": "Space Dragon project, Claude procedural source",
+  "license": "Original project work for Space Dragon. No third-party model.",
+  "source": {
+    "path": "assets/source/night-shift/v1/street.py",
+    "sha256": "39604c630262d29ae64ba9f0a74a7221baab5fe71124e3f8bde1f8b2c67cc0d7"
+  },
+  "reference": "src/game/drive/neighborhood-world.ts / gate fence",
+  "materials": [],
+  "conversion": "Static glTF 2.0, right-handed Y up, meters, centered at floor. Three independent levels.",
+  "briefHash": "ba0992212f402474fec9cf9767ec4f26318fca907ce8fa0ecd3c87099b3db3e1",
+  "files": {
+    "fence-color.jpg": "a078039c9df3abc163d8e9c63eded724bebca719974cb380b0e5e131985f05fe",
+    "fence-normal.jpg": "561cd5fcc6c38663ae80b4c17ed875b3701bb04cd5d8a7143dc261ed007e34e7",
+    "fence-surface.jpg": "6dcd0d69a3e2eacb4147d453ff05dd3a119bce08f12395f9b205d988169230d3",
+    "lod0.bin": "d9e150b383af350d682f1670096c5f76f14c2d73a377024df478a1b3d6cc52fb",
+    "lod0.gltf": "b0d1962c59f9ece26706df87cc4c8886075377f5140a62f3b93db5bb24ee9b65",
+    "lod1.bin": "c641c0bc2c1ab3ac1ae1ee95941bcfd80a33984c19984d2184aa201f0b48547e",
+    "lod1.gltf": "0073437bcf33907fd5e44e3113e0c85146bc605604231c251e24474d773e5d4c",
+    "lod2.bin": "d04e16da66a9e3f2f10efd0e68f1ebb97fadfef6a0a1285e97701db361e41614",
+    "lod2.gltf": "9d608d6261b9dcde6b152529fa1cc73f0ecf92cfe8b5c57fff1865b425ddc0d4"
+  },
+  "levels": [
+    {
+      "triangles": 808,
+      "textures": {
+        "fence-normal.jpg": [
+          1024,
+          1024
+        ],
+        "fence-color.jpg": [
+          1024,
+          1024
+        ],
+        "fence-surface.jpg": [
+          1024,
+          1024
+        ]
+      },
+      "shells": 6,
+      "geometryBytes": 34096
+    },
+    {
+      "triangles": 380,
+      "textures": {
+        "fence-normal.jpg": [
+          1024,
+          1024
+        ],
+        "fence-color.jpg": [
+          1024,
+          1024
+        ],
+        "fence-surface.jpg": [
+          1024,
+          1024
+        ]
+      },
+      "shells": 6,
+      "geometryBytes": 18344
+    },
+    {
+      "triangles": 144,
+      "textures": {
+        "fence-normal.jpg": [
+          1024,
+          1024
+        ],
+        "fence-color.jpg": [
+          1024,
+          1024
+        ],
+        "fence-surface.jpg": [
+          1024,
+          1024
+        ]
+      },
+      "shells": 6,
+      "geometryBytes": 10176
+    }
+  ]
+}
