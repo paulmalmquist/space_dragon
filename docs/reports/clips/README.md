@@ -1,6 +1,21 @@
 # Space Dragon gameplay clips and screenshots
 
-Newest first. Dogfight comparisons show the earlier build on the left and the new build on the right. A phone may download the full video before playing.
+Unity recordings only. Three.js Dogfight and the Babylon.js labs are separate browser references.
+
+| Scene | Latest Unity video here |
+| --- | --- |
+| First Contact | [WebGL · AURORA · ef58327](https://github.com/paulmalmquist/space_dragon/raw/lenovo/results/docs/reports/clips/2026-12-27T00-58-28-780Z-AURORA-Unity-WebGL-ef583274d845-first-contact/AURORA-Unity-WebGL-ef583274d845-pod-to-map-12fps.mp4) |
+| Town Drive | No Unity video here |
+| Dogfight | No Unity video here |
+| Relay Run | No Unity video here |
+| Luke’s Playground | No Unity video here |
+| Luke’s Arena | No Unity video here |
+| Launch Lab | No Unity video here |
+| Orbit Lab | No Unity video here |
+
+These are scripted captures. Match the scene, engine and revision before comparing builds. Playback speed does not measure frame time.
+
+All captures below are ordered by recording time (UTC). A newer screenshot does not replace an older video.
 
 ## First Contact · AURORA · Unity WebGL · 2026-12-27
 
