@@ -114,7 +114,7 @@ Player target under `unity/SpaceDragon/Builds/` · `LaunchWindows/SpaceDragonLau
 
 ## Asset groups
 
-3335 unique tracked files in 43 groups. Counts include scripts, settings, source records and comparison assets. Shared files appear once here. Scene assignments identify where to retest a change. They do not establish runtime use. The [offline index](tools/environments/README.md) lists individual files.
+3336 unique tracked files in 43 groups. Counts include scripts, settings, source records and comparison assets. Shared files appear once here. Scene assignments identify where to retest a change. They do not establish runtime use. The [offline index](tools/environments/README.md) lists individual files.
 
 For each affected group, check rights and source, scale, pivots, collisions, material and sound at player distance, reverse travel, performance and rollback. Preserve metadata. Respect [protected items](docs/decisions/2026-12-24-assets-without-review.md).
 
