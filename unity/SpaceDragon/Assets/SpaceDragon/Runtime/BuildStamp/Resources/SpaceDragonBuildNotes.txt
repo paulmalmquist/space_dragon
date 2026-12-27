@@ -7,3 +7,4 @@ since: PULSAR
 earlier: PULSAR, COMET
 - First Contact has close-up views of the sofa, TV, desk and shelves under Local comparison tools.
 - Choose original or candidate for each view. Return to Play for the original room.
+- First Contact uses the room’s material shader for the rescue pod and furniture in the web player.

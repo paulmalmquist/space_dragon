@@ -61,7 +61,7 @@ def packet(pairs, briefs, directory, stage, seed):
             for side, index in [('L', first), ('R', 1-first)]:
                 item[side] = []
                 for n, source in enumerate(pairs[key][index]):
-                    target = folder / f'{token}-{side}{n}.jpg'
+                    target = folder / f'{token}-{side}{n}{source.suffix}'
                     shutil.copyfile(source, target)
                     item[side].append(target.name)
             manifest[token] = item

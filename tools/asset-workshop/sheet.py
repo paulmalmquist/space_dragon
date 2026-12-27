@@ -1,24 +1,96 @@
 """Turn the workshop's pictures and facts into one page that reads well on a phone.
 
-    python tools/asset-workshop/sheet.py LOOK MAKE PAGE
+    python tools/asset-workshop/sheet.py LOOK MAKE PAGE [RESULTS]
 
 LOOK and MAKE are the folders look.py and rebuild.py filled. Either may be missing or half done, and the
 page says so. PAGE gets README.md, new.jpg and today.jpg. Drawing the pictures needs Pillow.
+RESULTS is an optional checkout of lenovo/results. Only link to pictures there.
 """
 import datetime
+import hashlib
 import json
 import os
 import pathlib
+import re
 import sys
 import zoneinfo
 
 HERE = pathlib.Path(__file__).resolve().parent
 INK, SOFT, WARN, PAPER = (28, 31, 36), (98, 104, 112), (178, 74, 22), (246, 245, 242)
 COLUMN, GAP = 600, 14
+CLIPS = "docs/reports/clips"
 
 
 def read(folder, name):
     return [json.loads(p.read_text(encoding="utf-8")) for p in sorted(folder.rglob(name))] if folder.is_dir() else []
+
+
+def regular(path):
+    # Refuse links anywhere in the results checkout, including the parent folders.
+    return path == path.resolve(strict=True) and path.is_file()
+
+
+def furniture(folder):
+    """Check the published first-contact.json contract in tools/clip/web-capture.mjs."""
+    path = folder / "first-contact.json"
+    if not regular(path) or path.stat().st_size > 65536:
+        return None
+    capture = json.loads(path.read_text(encoding="utf-8"))
+    word, commit, made = capture["codeWord"], capture["commit"], capture["madeAt"]
+    if (capture["engine"] != "Unity WebGL" or capture["graphicsApi"] != "OpenGLES3"
+            or not re.fullmatch(r"[0-9]+\.[0-9]+\.[0-9]+[abfp][0-9]+", capture["unityVersion"])
+            or not re.fullmatch("[A-Z]{3,12}", word) or not re.fullmatch("[0-9a-f]{40}", commit)):
+        return None
+    stamp = datetime.datetime.strptime(made, "%Y-%m-%dT%H:%M:%S.%fZ")
+    prefix = f"{word}-Unity-WebGL-{commit[:12]}-"
+    if (made != stamp.isoformat(timespec="milliseconds") + "Z"
+            or folder.name != made.replace(":", "-").replace(".", "-") + "-" + prefix + "first-contact"):
+        return None
+    pairs = [dict(slot=slot, original=f"{prefix}home.{slot}.v0.png", candidate=f"{prefix}home.{slot}.v1.png")
+             for slot in ("sofa", "tv", "desk", "shelves")]
+    if capture["comparisons"] != pairs:
+        return None
+    hashes = capture["sha256"]
+    for pair in pairs:
+        if hashes[pair["original"]] == hashes[pair["candidate"]]:
+            return None
+        for name in (pair["original"], pair["candidate"]):
+            image = folder / name
+            if not regular(image):
+                return None
+            # The publisher already decoded and checked the frames. Verify the exact
+            # bytes here without running a decoder on input from another branch.
+            with image.open("rb") as stream:
+                header = stream.read(8)
+                if header != b"\x89PNG\r\n\x1a\n":
+                    return None
+                digest = hashlib.sha256(header)
+                for chunk in iter(lambda: stream.read(65536), b""):
+                    digest.update(chunk)
+            if digest.hexdigest() != hashes[name]:
+                return None
+    return capture
+
+
+def newest_furniture(results):
+    if results is None:
+        return None
+    clips = pathlib.Path(os.path.abspath(results)) / CLIPS
+    try:
+        if clips != clips.resolve(strict=True):
+            return None
+        # The canonical folder name begins with the UTC instant, down to milliseconds.
+        folders = sorted(clips.glob("*-first-contact"), reverse=True)
+    except (OSError, RuntimeError):
+        return None
+    for folder in folders:
+        try:
+            capture = furniture(folder)
+            if capture:
+                return folder, capture
+        except (OSError, RuntimeError, KeyError, TypeError, ValueError):
+            continue  # Missing or malformed run. Never combine pictures from two builds.
+    return None
 
 
 def judged(report):
@@ -44,14 +116,29 @@ def flags(model, heavy):
     return found + ([f"{model['triangles']:,} triangles, too heavy"] if model["triangles"] > heavy else [])
 
 
-def words(models, reports, listed, now, env):
+def words(models, reports, listed, now, env, comparison=None):
     """The page's text. `listed` is models.json; `models` and `reports` are what actually came back."""
     repo = f"{env.get('GITHUB_SERVER_URL', 'https://github.com')}/{env.get('GITHUB_REPOSITORY', 'paulmalmquist/space_dragon')}"
     run = env.get("GITHUB_RUN_ID")
     when = f"{now:%B} {now.day}, {now.year}, {now.hour % 12 or 12}:{now:%M} {'a.m.' if now.hour < 12 else 'p.m.'} Eastern"
     text = ["# Asset workshop", "",
             "Built and photographed on GitHub's computers. No laptop was on." if run else "A test on somebody's own computer.", "",
-            when + (f" · [the run]({repo}/actions/runs/{run})" if run else ""), "", "## New models, not in the game yet", ""]
+            when + (f" · [the run]({repo}/actions/runs/{run})" if run else ""), ""]
+    if comparison:
+        folder, capture = comparison
+        label = f"{capture['codeWord']} · Unity WebGL"
+        commit = capture["commit"]
+        base = f"{repo}/raw/lenovo/results/{CLIPS}/{folder.name}"
+        text += [f"## First Contact · {label}", "",
+                 f"{capture['madeAt'][:10]} · Unity {capture['unityVersion']} · [build {commit[:12]}]({repo}/commit/{commit})", "",
+                 "Each pair shows the same camera in one build. The originals remain on by default.", "",
+                 "| Furniture | Original | Candidate |", "| --- | --- | --- |"]
+        for pair in capture["comparisons"]:
+            title = listed["titles"]["home." + pair["slot"]]
+            text += [f"| {title} | ![{label} · {title} · original]({base}/{pair['original']}) "
+                     f"| ![{label} · {title} · candidate]({base}/{pair['candidate']}) |"]
+        text += ["", "The votes below cover the Blender pictures only.", ""]
+    text += ["## New models in Blender", ""]
     if reports:
         text += ["![Each new model beside the one in the game today](new.jpg)", "",
                  "| | Triangles up close | The judges | Rebuilt from nothing |", "| --- | ---: | --- | --- |"]
@@ -61,8 +148,7 @@ def words(models, reports, listed, now, env):
         text += ["", f"Made by the [asset night shift]({repo}/blob/main/docs/plans/ASSET_NIGHT_SHIFT.md), on `art/night-shift` at "
                  f"`{reports[0].get('commit', '')}`. \"Identical\" means a clean machine made the same model, file for file. "
                  "\"Same to the eye\" means it rounded a few texture pixels differently. "
-                 "The pictures on the left are copies rebuilt from the game's code, not screenshots. "
-                 "Putting them in the game takes Unity, which can't run here.", ""]
+                 "The pictures on the left show copies rebuilt from the game's code.", ""]
     else:
         text += ["Nothing came back this time. The run's log says why.", ""]
 
@@ -77,8 +163,8 @@ def words(models, reports, listed, now, env):
     if missing:
         text += [f"Not photographed this time: {', '.join(missing)}.", ""]
     text += [f"\"Too heavy\" means over {listed['heavy']:,} triangles up close, a starting limit for the family laptop. "
-             "The family, the dragon, the house and the street are never in here. Furniture that Unity draws in code isn't either, "
-             f"because only Unity can photograph it. [How the workshop works]({repo}/blob/main/tools/asset-workshop/README.md).", ""]
+             "This Blender inventory excludes the family, the dragon, the house, the street and furniture drawn in code. "
+             f"[How the workshop works]({repo}/blob/main/tools/asset-workshop/README.md).", ""]
     return "\n".join(text)
 
 
@@ -112,7 +198,7 @@ def stack(rows):
     return sheet
 
 
-def main(look, make, page):
+def main(look, make, page, results=None):
     from PIL import Image
     listed = json.loads((HERE / "models.json").read_text(encoding="utf-8"))
     order = [m["name"] for m in listed["models"]]
@@ -139,10 +225,10 @@ def main(look, make, page):
             rows += [[c[0] for c in cards[i:i + 2]], [c[1] for c in cards[i:i + 2]], [space]]
         stack(rows[:-1]).save(page / "today.jpg", quality=84)
     now = datetime.datetime.now(zoneinfo.ZoneInfo("America/New_York"))
-    (page / "README.md").write_text(words(models, reports, listed, now, os.environ), encoding="utf-8")
+    (page / "README.md").write_text(words(models, reports, listed, now, os.environ, newest_furniture(results)), encoding="utf-8")
 
 
 if __name__ == "__main__":
     folders = [pathlib.Path(a).resolve() for a in sys.argv[1:4]]
     folders[2].mkdir(parents=True, exist_ok=True)
-    main(*folders)
+    main(*folders, pathlib.Path(sys.argv[4]) if len(sys.argv) > 4 else None)

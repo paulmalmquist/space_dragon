@@ -1,11 +1,15 @@
 """The asset workshop's rules and its page. No Blender, Pillow or network needed."""
 import datetime
+import hashlib
 import importlib.util
 import json
 from pathlib import Path
 import struct
+import sys
 import tempfile
 import unittest
+from unittest.mock import patch
+import zlib
 
 ROOT = Path(__file__).resolve().parents[1]
 TOOLS = ROOT / "tools/asset-workshop"
@@ -21,6 +25,8 @@ def load(name):
 
 
 sheet, rebuild = load("sheet"), load("rebuild")
+with patch.object(sys, "path", [str(TOOLS), *sys.path]):
+    review = load("review")
 
 
 def report(result="CANDIDATE", reason="both sessions agreed", again=True, changed=(), same=True, moved=None):
@@ -109,6 +115,115 @@ class Page(unittest.TestCase):
     def test_flat_and_heavy_models_are_flagged(self):
         car = {"name": "suv", "title": "Traffic SUV", "triangles": 137276, "textures": 0, "largest_texture": 0}
         self.assertIn("| flat colors, no textures, 137,276 triangles, too heavy |", self.words(models=[car]))
+
+
+class FirstContact(unittest.TestCase):
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.root = Path(tmp.name).resolve()
+        self.results = self.root / "results"
+
+    def fixture(self, day, word):
+        def chunk(kind, data):
+            return struct.pack(">I", len(data)) + kind + data + struct.pack(">I", zlib.crc32(kind + data))
+        made = f"2026-12-{day}T03:04:05.678Z"
+        commit = "ab" * 20
+        prefix = f"{word}-Unity-WebGL-{commit[:12]}-"
+        folder = self.results / "docs/reports/clips" / f"2026-12-{day}T03-04-05-678Z-{prefix}first-contact"
+        folder.mkdir(parents=True)
+        manifest = dict(madeAt=made, commit=commit, codeWord=word, engine="Unity WebGL",
+                        unityVersion="6000.3.1f1", graphicsApi="OpenGLES3", comparisons=[], sha256={})
+        for i, slot in enumerate(("sofa", "tv", "desk", "shelves")):
+            pair = {"slot": slot}
+            for v, key in enumerate(("original", "candidate")):
+                name = pair[key] = f"{prefix}home.{slot}.v{v}.png"
+                pixels = bytes([0, i, v, 0, 255, 255, 255])
+                png = (b"\x89PNG\r\n\x1a\n" + chunk(b"IHDR", struct.pack(">2I5B", 2, 1, 8, 2, 0, 0, 0))
+                       + chunk(b"IDAT", zlib.compress(pixels)) + chunk(b"IEND", b""))
+                (folder / name).write_bytes(png)
+                manifest["sha256"][name] = hashlib.sha256(png).hexdigest()
+            manifest["comparisons"].append(pair)
+        (folder / "first-contact.json").write_text(json.dumps(manifest))
+        return folder, manifest
+
+    def test_newest_verified_run_only_and_links_stay_on_results(self):
+        self.assertIsNone(sheet.newest_furniture(self.results))
+        old = self.fixture(25, "FIRST")
+        latest = self.fixture(26, "SECOND")
+        self.assertEqual(sheet.newest_furniture(self.results), latest)
+        text = sheet.words([], [report()], LISTED, NOW, {"GITHUB_REPOSITORY": "example/game"}, latest)
+        self.assertEqual(text.count("https://github.com/example/game/raw/lenovo/results/docs/reports/clips/"), 8)
+        self.assertEqual(text.count("![SECOND · Unity WebGL"), 8)
+        self.assertIn("The votes below cover the Blender pictures only", text)
+        self.assertNotIn("FIRST", text)
+        (latest[0] / latest[1]["comparisons"][-1]["candidate"]).write_bytes(b"changed")
+        self.assertEqual(sheet.newest_furniture(self.results), old)
+
+    def test_no_partial_identical_mislabelled_or_injected_pairs(self):
+        folder, manifest = self.fixture(26, "SAMPLE")
+        path = folder / "first-contact.json"
+        pair = manifest["comparisons"][0]
+        for change in (dict(comparisons=[]), dict(engine="Unity Windows"), dict(codeWord="X](bad)"),
+                       dict(sha256={}), dict(comparisons=[dict(pair, original="../escape.png"),
+                                                         *manifest["comparisons"][1:]])):
+            path.write_text(json.dumps({**manifest, **change}))
+            self.assertIsNone(sheet.newest_furniture(self.results))
+        (folder / pair["candidate"]).write_bytes((folder / pair["original"]).read_bytes())
+        manifest["sha256"][pair["candidate"]] = manifest["sha256"][pair["original"]]
+        path.write_text(json.dumps(manifest))
+        self.assertIsNone(sheet.newest_furniture(self.results))
+        path.write_text("{")
+        self.assertIsNone(sheet.newest_furniture(self.results))
+
+    @unittest.skipIf(sys.platform == "win32", "symlinks may need elevation")
+    def test_reject_symlinks_even_when_bytes_match(self):
+        folder, manifest = self.fixture(26, "SAMPLE")
+        path = folder / manifest["comparisons"][0]["candidate"]
+        target = path.rename(self.root / "elsewhere.png")
+        path.symlink_to(target)
+        self.assertIsNone(sheet.newest_furniture(self.results))
+
+    def test_separate_blind_review_uses_unchanged_anonymous_png_context(self):
+        folder, manifest = self.fixture(26, "SAMPLE")
+        expected = set(manifest["sha256"].values())
+        work = self.root / "scratch"
+        seen = []
+
+        def stub(cmd, **kwargs):
+            if cmd[1] == str(review.judge.HERE / "exam.py"):
+                for case, (answer, _) in review.judge.CASES.items():
+                    exam = Path(cmd[2]) / case
+                    exam.mkdir(parents=True)
+                    for side in "ab":
+                        (exam / f"{side}.jpg").write_text("yes" if side == answer else "no")
+                return
+            self.assertEqual(cmd[:2], ["mock-reader", "exec"])
+            self.assertNotIn("SAMPLE", kwargs["input"])
+            cwd = kwargs["cwd"]
+            keys = json.loads(Path(cmd[cmd.index("--output-schema") + 1]).read_text())["required"]
+            images = sorted(cwd.glob("image-*"))
+            answers = {}
+            if len(keys) == 10:
+                for i, token in enumerate(keys):
+                    left, right = (p.read_text() for p in images[2*i:2*i+2])
+                    answers[token] = "tie" if left == right else "L" if left == "yes" else "R"
+            else:
+                self.assertEqual(len(images), 16)
+                self.assertEqual({review.judge.digest(p) for p in images if p.suffix == ".png"}, expected)
+                seen.append(keys)
+                answers = {token: dict(identity="both", realism="tie", context="tie", reason="fixture") for token in keys}
+            Path(cmd[cmd.index("--output-last-message") + 1]).write_text(json.dumps(answers))
+
+        with patch.object(sys, "path", [str(review.judge.HERE), *sys.path]), \
+                patch("shutil.which", return_value="mock-reader"), patch("subprocess.run", side_effect=stub):
+            with self.assertRaises(ValueError):
+                review.review(self.results, "0" * 40, "codex", "mock", work)
+            receipt = review.review(self.results, manifest["commit"], "codex", "mock", work)
+        self.assertEqual(receipt["capture"]["manifest"], folder.name + "/first-contact.json")
+        self.assertEqual(len(seen), 4)
+        self.assertEqual(len(receipt["decisions"]), 4)
+        self.assertTrue(all(not accepted for accepted, _ in receipt["decisions"].values()))
 
 
 if __name__ == "__main__":

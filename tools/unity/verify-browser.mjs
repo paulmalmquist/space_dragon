@@ -17,16 +17,26 @@ const browser = await chromium.launch({ channel:bundled ? undefined : 'chrome', 
 const report = { browser:browser.version(), forceWebGL:fallback, software, samples:[], screenshots:[], errors:[], externalRequests:[],
   madeAt:new Date().toISOString(), sha256:{},
   scope:'Browser media and functional checks only. Judge lighting, materials and frame time in the Windows player.' };
+const saveReport=()=>writeFile(path.join(output,'report.json'),JSON.stringify(report,null,2));
+const stage=async name=>{
+  if(!software)return;
+  report.stage=name;
+  console.log('First Contact · '+name);
+  await saveReport();
+};
 try {
+  await stage('Starting Chromium');
   const page = await browser.newPage({ viewport:{width:1366,height:900},deviceScaleFactor:1 });
+  if(software)page.setDefaultTimeout(120000);
   const canvas=page.locator('#unity-canvas');
   // Unity advances simulation by at most 50 ms per rendered frame. Allow a
   // software renderer time to finish the camera turn and accept fresh input.
-  const poll=read=>expect.poll(read,{timeout:software ? 120000 : 5000});
+  const poll=read=>expect.poll(read,{timeout:software ? 240000 : 5000});
   const screenshot=async file=>{
     const bytes=await canvas.screenshot({path:path.join(output,file)});
     report.sha256[file]=sha256(bytes);
     report.screenshots.push(file);
+    await stage('Captured '+file);
   };
   const cdp=await page.context().newCDPSession(page);
   await cdp.send('Network.enable');
@@ -62,9 +72,11 @@ try {
       },{timeout:software ? 120000 : 8000,intervals:[100]}).toMatchObject(expected);
     } finally { await page.keyboard.up(key); }
   };
+  await stage('Loading the player');
   await page.goto(url);
   await page.waitForFunction(()=>window.__SPACE_DRAGON_UNITY__?.latestSnapshot?.ready && window.__SPACE_DRAGON_UNITY__.latestSnapshot.controlsReady, null, { timeout:180000 });
   report.initial=await snapshot();
+  await stage('Controls ready');
   if (software) {
     report.webglRenderer=await canvas.evaluate(element=>{
       const gl=element.getContext('webgl2');
@@ -85,6 +97,7 @@ try {
     encodedBodyBytes:transfers.reduce((sum,entry)=>sum+entry.encodedBodyBytes,0),transferBytes:transfers.reduce((sum,entry)=>sum+entry.transferBytes,0),resources:[...transfers]};
   if(fallback) { expect(report.webgpuAdapterAvailable).toBe(false);expect(report.initial.performance.graphicsApi).toBe('OpenGLES3'); }
   for(const shot of ['home','arrival','reveal']){
+    await stage('Measuring '+shot);
     await send('SetPausedFromString','false');
     await send('SetBenchmarkMode',shot);
     await page.waitForTimeout(1200);
@@ -108,6 +121,7 @@ try {
       const pair={slot};
       for(const version of ['v0','v1']){
         const shot='home.'+slot+'.'+version;
+        await stage('Selecting '+shot);
         await send('SetBenchmarkMode',shot);
         await poll(async()=>(await snapshot()).benchmarkShot).toBe(shot);
         await settle(500);
@@ -146,6 +160,7 @@ try {
       recorder.stop();
     }).finally(()=>stream.getTracks().forEach(track=>track.stop()));
   }) : null;
+  await stage('Walking to the pod');
   const initialPosition=(await snapshot()).playerPosition;
   await holdUntil('w',{nearPod:true});
   const moved=await snapshot();
@@ -162,6 +177,7 @@ try {
   report.scanned=await snapshot();
   expect(report.scanned.nearDesk).toBe(false);
   for(let i=0;i<3;i++)await page.keyboard.press('Space');
+  await stage('Returning to the desk');
   await holdUntil('w',{nearDesk:true});
   expect(await snapshot()).toMatchObject({podRewardCount:1,scanStored:true,mapOnline:false});
   await page.keyboard.press('Space');
@@ -191,6 +207,7 @@ try {
   await send('SkipReveal');
   await poll(async()=>(await snapshot()).controlsReady).toBe(true);
   expect(await snapshot()).toMatchObject({podRewardCount:1,scanStored:true,mapOnline:true});
+  await stage('Checking the saved map on reload');
   await page.reload();
   await page.waitForFunction(()=>window.__SPACE_DRAGON_UNITY__?.latestSnapshot?.ready && window.__SPACE_DRAGON_UNITY__.latestSnapshot.controlsReady, null, { timeout:180000 });
   report.restored=await snapshot();
@@ -200,8 +217,10 @@ try {
   expect(report.restored.mapOnline).toBe(true);
   expect(report.errors).toEqual([]);expect(report.externalRequests).toEqual([]);
   report.result='PASS';
+  await stage('Map restored');
 } catch(error){
   report.result='FAIL';report.failure=String(error);
+  await saveReport();
   const page=browser.contexts()[0]?.pages()[0];
   if(page){
     report.lastSnapshot=await page.evaluate(()=>window.__SPACE_DRAGON_UNITY__?.snapshot()).catch(()=>null);
@@ -209,4 +228,4 @@ try {
   }
   throw error;
 }
-finally {await writeFile(path.join(output,'report.json'),JSON.stringify(report,null,2));await browser.close();}
+finally {await saveReport();await browser.close();}

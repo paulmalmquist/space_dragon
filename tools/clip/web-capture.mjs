@@ -32,7 +32,7 @@ function checkPixels(name, data) {
   const options = { input: data, windowsHide: true };
   if (moving) {
     const streams = execFileSync(process.env.FFPROBE_PATH || 'ffprobe',
-      [...input, '-show_entries', 'stream=codec_type', '-of', 'csv=p=0'], options);
+      [...input, '-count_frames', '-show_entries', 'stream=codec_type', '-of', 'csv=p=0'], options);
     if (streams.toString().trim() !== 'video') throw new Error('Expected one silent canvas video.');
   }
   const frames = execFileSync(process.env.FFMPEG_PATH || 'ffmpeg',
@@ -92,7 +92,20 @@ export function webCapture(folder, expectedCommit) {
     files.set(prefix + file, bytes);
     hashes[prefix + file] = digest;
   }
-  const entry = { madeAt, codeWord, commit, engine: 'Unity WebGL', unityVersion, graphicsApi,
+  // The software renderer may need a second per frame. Preserve the full
+  // recording and offer the same decoded frames at 12 fps for phone review.
+  let preview;
+  if (report.software === true) {
+    preview = prefix + 'pod-to-map-12fps.mp4';
+    const bytes = execFileSync(process.env.FFMPEG_PATH || 'ffmpeg', [
+      '-v', 'error', '-xerror', '-f', 'webm', '-i', 'pipe:0', '-an', '-vf', 'settb=1/12,setpts=N',
+      '-r', '12', '-c:v', 'libx264', '-preset', 'fast', '-crf', '17', '-pix_fmt', 'yuv420p',
+      '-movflags', 'frag_keyframe+empty_moov+default_base_moof', '-f', 'mp4', 'pipe:1',
+    ], { input: files.get(prefix + video), maxBuffer: 32 * 1024 * 1024, windowsHide: true });
+    files.set(preview, bytes);
+    hashes[preview] = sha256(bytes);
+  }
+  const entry = { madeAt, codeWord, commit, preview, engine: 'Unity WebGL', unityVersion, graphicsApi,
     video: prefix + video, screenshots: shots.map(file => prefix + file), comparisons, sha256: hashes };
   return { name, entry, files };
 }
