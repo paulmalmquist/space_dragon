@@ -26,6 +26,44 @@ namespace SpaceDragon.FirstContact.Tests
             foreach (var line in new Walk(Environment.GetEnvironmentVariable("OLD"), N("FIRST", 0), N("LAST", 10), Frames(V("RATE", "60"))).Report(N("LINES", 30))) TestContext.Out.WriteLine(line);
         }
 
+        /// <summary>Everybody's bones on every frame, and the ground they stand on, into the file FILM names. film.mjs draws it.</summary>
+        [Test] public void Film()
+        {
+            StoryMoves.Old(Environment.GetEnvironmentVariable("OLD"));
+            double from = D("FROM", 0), to = D("TO", 1); int rate = N("RATE", 60), every = N("EVERY", 2), shown = 0, frames = 0;
+            var chapter = new Chapter(N("FIRST", 0)); var body = new System.IO.MemoryStream(); var data = new System.IO.BinaryWriter(body);
+            void Put(Vector3 v) { data.Write(v.x); data.Write(v.y); data.Write(v.z); }
+            void Turn(Quaternion q) { data.Write(q.x); data.Write(q.y); data.Write(q.z); data.Write(q.w); }
+            var people = chapter.family.Select(rig =>
+            {
+                var mesh = rig.skin.sharedMesh; long at = body.Position; int[] parts = { mesh.GetTriangles(0).Length, mesh.GetTriangles(1).Length };
+                foreach (var v in mesh.vertices) Put(v);
+                foreach (var v in mesh.normals) Put(v);
+                foreach (var v in mesh.uv) { data.Write(v.x); data.Write(v.y); }
+                foreach (var w in mesh.boneWeights) { data.Write((float)w.boneIndex0); data.Write((float)w.boneIndex1); data.Write((float)w.boneIndex2); data.Write((float)w.boneIndex3); data.Write(w.weight0); data.Write(w.weight1); data.Write(w.weight2); data.Write(w.weight3); }
+                foreach (var bone in rig.Bones) { string label = bone.name.Replace("Bip01 ", ""); Put(rig.RestPlace(label)); Turn(rig.RestTurn(label)); }
+                for (int part = 0; part < 2; part++) foreach (int i in mesh.GetTriangles(part)) data.Write((float)i);
+                return new { rig.name, at, points = mesh.vertexCount, parts, bones = rig.Bones.Length };
+            }).ToArray();
+            float low = -20, step = .125f; int wide = 321; long ground = -1, film = -1;
+            while (!chapter.Over && chapter.Clock < to)
+            {
+                chapter.Frame(1f / rate);
+                if (chapter.Clock < from || shown++ % every != 0) continue;
+                if (ground < 0)
+                {
+                    ground = body.Position; for (int i = 0; i < wide * wide; i++) data.Write(chapter.Ground(new Vector3(low + i % wide * step, 0, low + i / wide * step)));
+                    film = body.Position;
+                }
+                frames++; data.Write((float)chapter.Clock); Put(chapter.Lens.position); Turn(chapter.Lens.rotation);
+                foreach (var rig in chapter.family) { data.Write(rig.root.gameObject.activeSelf ? 1f : 0); foreach (var bone in rig.Bones) { Put(bone.position); Turn(bone.rotation); } }
+            }
+            var head = System.Text.Json.JsonSerializer.SerializeToUtf8Bytes(new { people, ground = new { at = ground, low, step, wide }, film = new { at = film, frames, seconds = (float)every / rate } });
+            using var file = System.IO.File.Create(V("FILM", "film.bin")); var all = new System.IO.BinaryWriter(file);
+            all.Write(head.Length); all.Write(head); all.Write(new byte[(4 - head.Length % 4) % 4]); body.Position = 0; body.CopyTo(file);
+            TestContext.Out.WriteLine($"{frames} frames from {from} to {chapter.Clock:F2} s, {file.Length / 1e6:F1} MB");
+        }
+
         /// <summary>One joint of one person, and what its hand or foot reaches for.</summary>
         [Test] public void Joint()
         {

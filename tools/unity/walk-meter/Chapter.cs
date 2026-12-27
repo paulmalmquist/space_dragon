@@ -62,6 +62,9 @@ namespace SpaceDragon.FirstContact.Tests
             return (float)ground.Invoke(night, new object[] { at.x, at.z }) + up;
         }
 
+        /// <summary>How high the ground is here, before anyone is raised.</summary>
+        public float Ground(Vector3 at) => (float)ground.Invoke(night, new object[] { at.x, at.z });
+
         /// <summary>One frame of this length.</summary>
         public void Frame(float seconds)
         {
