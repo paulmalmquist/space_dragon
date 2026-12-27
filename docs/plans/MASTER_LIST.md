@@ -42,7 +42,7 @@ Values are from the receipts linked in each row's section, read on December 27, 
 | 11 | [FC-05](#g2--first-contact-older-route-house-pod-and-space-blocks) / [TD-15](#g3--town-drive) Texture detail | 6 | The Hum room median 0.587 px/cm (0.294 estimated on web). The 439 sampled street strips reach 4.923 px/cm at the median | About 5 pixels a centimetre indoors up close, 2.5 on the street ([quality loop](quality-loop.md#the-bar-as-things-a-machine-can-check)) | Inspect the closest chapter props in a player before spending more texture memory. Check buildings separately |
 | 12 | [TD-12](#g3--town-drive) Town Drive cloud build and clip | 6 | Windows recording target wired. No verified clip yet | Same as the Dogfight: a side by side per build | Record the complete trip on the shared Windows export |
 | 13 | [DF-05](#g5--dogfight) Mecha armor panels | 6 | Visible with no shader failure, but held: turning them off improved p95 on both Lenovo passes | Panels on with p95 no worse than all-off plus 0.1 ms *(proposed)* | Measure audio without panels separately, as the Lenovo asked, then cut the panel cost |
-| 14 | [PG-03](#g6--lukes-playground) / [AR-05](#g7--lukes-arena) Hero and arena smoothness meters | 6 | Not built | Jolt does not grow with frame rate, as the Dogfight and Town Drive meters require | Backlog 4 in the quality loop, after the walk meter |
+| 14 | [PG-03](#g6--lukes-playground) / [AR-05](#g7--lukes-arena) Hero and arena smoothness meters | 6 | Arena reference replay at 240 versus 60 Hz gives 2× peak dodge acceleration and 8× for the lunge. PG-03 still open | Jolt does not grow with frame rate, as the Dogfight and Town Drive meters require | Check the Arena roots on the managed test and isolate interpolation around attack transitions |
 | 15 | [HUM-11](#g1--chapter-one-the-hum) Chapter one leads into Day 2 | 3 | SUNRISE connects the title, saves and web export. Seven new managed cases pass. Player verification pending | The title opens The Hum, and finishing it saves "pod opened" and "map saved" so Day 2 follows | Check a cold reload, sunrise and the saved map in the stamped player |
 | 16 | [DF-01](#g5--dogfight) Dogfight frame pacing | 3 | p95 17.04 ms, 1 frame of 41.90 ms in the all-on run | None over 33 ms in a minute | Find the frame at index 128 on the next rebuild |
 | 17 | [LO-03](#g4--launch-and-orbit) / [LO-04](#g4--launch-and-orbit) Launch fixes on by default | 3 | Both won 4 of 4 blind sequences in both orders, still trial switches | Default on | Switch on in the next Lenovo build |
@@ -233,7 +233,7 @@ The places the family plays. Ordered by the story.
 | AR-02 | Hero visible in the yard | Hero stands out from the floor, contrast at least 3:1 *(proposed)* | None yet | The Lenovo saw the player "nearly disappears against the dark floor" | BELOW · NO TOOL |
 | AR-03 | Distinct cues | Throw and stun have different keys or clearly different cues | M5 on a clip | T changes meaning with distance | BELOW |
 | AR-04 | Sidekick help | Dad follows, helps, stops at the gate | M4 | 9 of 9 Unity | MEETS |
-| AR-05 | Arena smoothness meter | As PG-03 | M2 | Not built | NO TOOL |
+| AR-05 | Arena smoothness meter | As PG-03 | M2 | [Meter](../../unity/SpaceDragon/Assets/SpaceDragon/Traversal/Tests/EditMode/ArenaSmoothnessTests.cs) covers the first ring dodge and iguana strike. Reference peaks at 60 → 240 Hz are 46 → 92 m/s² and 270 → 2,160 m/s² | BELOW |
 
 ### G8 · Relay Run
 
@@ -325,7 +325,7 @@ The places where the game is built, measured, watched and judged.
 | RV5-01 | Dogfight bank and camera | DF-02, DF-03 | MEETS OUTSIDE UNITY |
 | RV5-02 | Town Drive steering | TD-03 | MEETS OUTSIDE UNITY |
 | RV5-03 | Town Drive look-around | TD-04 | BELOW |
-| RV5-04 | Hero walk, Arena, story flight, house camera | HUM-04, HUM-08, PG-03, AR-05, FC-09 | NO TOOL |
+| RV5-04 | Hero walk, Arena, story flight, house camera | HUM-04, HUM-08, PG-03, AR-05, FC-09 | PARTIAL · Arena dodge and lunge only |
 
 ### R6 · Engine-free tests and GitHub checks
 
@@ -355,7 +355,7 @@ The places where the game is built, measured, watched and judged.
 
 ### R11 · Review registers
 
-**What it is:** [REVIEW_ENVIRONMENTS.md](../../REVIEW_ENVIRONMENTS.md), [TEST_ENVIRONMENTS.md](../../TEST_ENVIRONMENTS.md), `npm run review:status`, and this page. **Purpose:** know what exists and what to check. **Serves:** P11. Since December 27 this page is the one list ([D10](#candidates-for-deprecation)). **SUNRISE** · `node tools/environments/board.mjs --check` now covers all eight scenes and 3,334 files. The cloud export maps to the chapter, Town Drive and Dogfight, and offline recording covers First Contact, Town Drive and Dogfight.
+**What it is:** [REVIEW_ENVIRONMENTS.md](../../REVIEW_ENVIRONMENTS.md), [TEST_ENVIRONMENTS.md](../../TEST_ENVIRONMENTS.md), `npm run review:status`, and this page. **Purpose:** know what exists and what to check. **Serves:** P11. Since December 27 this page is the one list ([D10](#candidates-for-deprecation)). **SUNRISE** · `node tools/environments/board.mjs --check` now covers all eight scenes and 3,335 files. The cloud export maps to the chapter, Town Drive and Dogfight, and offline recording covers First Contact, Town Drive and Dogfight.
 
 ### R12 · Story readers and pretend players
 
@@ -429,3 +429,5 @@ Left for the inbox and ledger's writers, so two sessions don't take the same num
 **SUNRISE · December 27 UTC · TD-04 and HUM-11.** Q and E now ease into the existing chase orbit speed limit. The Day 2 test waits for a live home, playable map and neutral input. The tower gives back the physics clock when it falls or the family exits early.
 
 **SUNRISE · December 27 UTC · TD-04 and LY-01 to LY-03.** TD-04 falls from 4 to 2. All ten steering and orbit tests pass. [117 contact tests](https://github.com/paulmalmquist/space_dragon/actions/runs/52054358175/job/160952552522) now include the nine scan cases.
+
+**SUNRISE · December 27 UTC · AR-05.** The new Arena meter compares the same windup, strike and dodge at four frame rates and one uneven cadence. The combined gap stays at 6. The reference run is above the acceleration growth limit.

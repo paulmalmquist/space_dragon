@@ -57,7 +57,7 @@ jobs:
       - name: Compile the Dogfight runtime and tests against reference assemblies
         run: dotnet build tools/unity/dogfight-compile/DogfightCompile.csproj --nologo
       - name: Run the traversal and arena rules outside Unity
-        run: dotnet test tools/unity/traversal-parity/editmode/TraversalEditModeTests.csproj --nologo
+        run: dotnet test tools/unity/traversal-parity/editmode/TraversalEditModeTests.csproj --nologo --logger "console;verbosity=normal"
       - name: Check the hero rules against the recorded TypeScript runs
         run: dotnet run --project tools/unity/traversal-parity/harness/TraversalParity.csproj --configuration Release
       - name: Compile the playground and arena sources against reference assemblies
