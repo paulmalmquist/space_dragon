@@ -22,6 +22,35 @@ namespace SpaceDragon.TownDrive
             double elapsed = DriveMath.Finite(dt) ? DriveMath.Clamp(dt, 0, .1) : 0;
             return previous + ((DriveMath.Finite(desired) ? DriveMath.Clamp(desired, -1, 1) : 0) - previous) * (1 - Math.Exp(-elapsed * 14));
         }
+
+        /// <summary>Quality loop switch: the shown steering eases with a critically damped spring,
+        /// so its turning speed never jumps in one frame when a key goes down or the wheel reverses.
+        /// Off falls back to the old one-pole filter.</summary>
+        public static bool SpringSteering = true;
+        /// <summary>Spring rate relative to the old filter's 14 per second; 1.7 settles in about the same time.</summary>
+        public const double SteeringSpringRate = 14 * 1.7;
+
+        /// <summary>Shown wheel angle (-1..1) with its turning speed carried between frames.
+        /// Exact for any frame length, so 30 and 240 frames a second land in the same place.</summary>
+        public static double SmoothSteering(double previous, ref double velocity, double desired, double dt, bool paused = false)
+        {
+            if (!SpringSteering)
+            {
+                double before = previous, next = SmoothSteering(previous, desired, dt, paused);
+                double step = DriveMath.Finite(dt) ? DriveMath.Clamp(dt, 0, .1) : 0;
+                velocity = step > 0 && !paused ? (next - before) / step : paused ? velocity : 0;
+                return next;
+            }
+            if (paused) return previous;
+            if (!DriveMath.Finite(velocity)) velocity = 0;
+            double elapsed = DriveMath.Finite(dt) ? DriveMath.Clamp(dt, 0, .1) : 0;
+            if (elapsed <= 0) return previous;
+            double target = DriveMath.Finite(desired) ? DriveMath.Clamp(desired, -1, 1) : 0;
+            double rate = SteeringSpringRate, offset = previous - target, decay = Math.Exp(-rate * elapsed);
+            double carry = (velocity + rate * offset) * elapsed;
+            velocity = (velocity - rate * carry) * decay;
+            return target + (offset + carry) * decay;
+        }
     }
 
     /// <summary>Extra framing for forward road travel only. All distances in metres.</summary>

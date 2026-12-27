@@ -57,6 +57,7 @@
     "unity:dogfight:verify": "node tools/unity/verify-dogfight.mjs",
     "unity:dogfight:statetest": "dotnet test tools/unity/dogfight-statetest/DogfightStateTests.csproj --nologo",
     "unity:dogfight:compile": "dotnet build tools/unity/dogfight-compile/DogfightCompile.csproj --nologo",
+    "unity:drive:statetest": "dotnet test tools/unity/town-drive-statetest/TownDriveStateTests.csproj --nologo",
     "unity:journey:compile": "dotnet build tools/unity/journey-compile/JourneyCompile.csproj --nologo"
   },
   "dependencies": {

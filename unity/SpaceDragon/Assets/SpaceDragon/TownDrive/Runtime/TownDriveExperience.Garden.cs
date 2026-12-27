@@ -94,7 +94,7 @@ namespace SpaceDragon.TownDrive.Runtime
             cabin = returnCabin;
             ApplyCabinVisibility();
             ReleaseInput();
-            visualSteer = 0;
+            visualSteer = visualSteerVelocity = 0;
             returnFade = continuous ? 0 : 1;
             Render(0, true);
             RequestSnapshot();

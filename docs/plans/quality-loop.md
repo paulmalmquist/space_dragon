@@ -100,6 +100,7 @@ Paul asked on December 26: "Ok in the test lab when I watch it.. can you put a c
 | Code word | Commit on `build/together` | Since | Lenovo rebuild |
 | --- | --- | --- | --- |
 | COMET | first stamped build, December 26 | The mecha Dogfight rebuild, December 25 | Waiting |
+| NEBULA | Town Drive spring steering, December 27 | AURORA | Waiting |
 
 ## The before-and-after clip
 
@@ -120,7 +121,7 @@ Paul said yes on December 26 to a 30-second side by side for each build. **Every
 | 1 | Render settings above, as a "photoreal" look tier in the scene generators, switched off | Lenovo, prompt 11 | Written December 25 |
 | 2 | Connect the eight finished models through the slot list, and switch on the ones that win in the real game | Lenovo, prompt 11 | Written December 25 |
 | 3 | Fix what Monday's autopilot saw: the P that stays lit while driving, the road edge at the garden center turn, the small dark dragon in orbit, the color jump where the launch video cuts in | Lenovo, prompt 11 | Written December 25 |
-| 4 | A smoothness meter over the recorded hero, arena and drive runs, as a check that fails on new jumps | Cloud, `quality/smooth-meter` | Dogfight part done December 26; hero, arena and drive runs next |
+| 4 | A smoothness meter over the recorded hero, arena and drive runs, as a check that fails on new jumps | Cloud, `quality/smooth-meter` | Dogfight done December 26; Town Drive steering done December 27; drive look-around orbit, hero and arena next |
 | 4b | Motion on the Lenovo: interpolation, the camera spring, blends, foot sliding, frame pacing | Lenovo, prompt 11 | Written December 25 |
 | 4c | The street's poles, mailboxes and bins | Cloud, `art/street-props` | Next |
 | 5 | A lighter shade tree | Cloud, `art/shade-tree` | Waiting |
@@ -189,3 +190,5 @@ SD-155 is in the ledger and the inbox now, pointing here for Paul's words. Still
 - Astra prompt rules on `main`: the "don't polish what nobody has played" line now has an exception for quality work, as above.
 
 **December 27, First Contact in Unity WebGL.** PULSAR labels the web player and keeps the chapter on Windows. AURORA restores the visible rescue pod and adds original and candidate furniture views. The existing night shift exports and license cards are unchanged. The dashboard builds and the browser route passed. The [receipt](../reports/2026-12-27-first-contact-webgl/README.md) links the footage, comparison and outstanding native checks. No model was made the new default.
+
+**December 27, Town Drive steering (code word NEBULA).** Motion cycle on the Day 1 to Day 2 route. Read the Town Drive's motion code first: the body's lean and dive, the chase camera's rise and turn aim and the car's in-between poses are already exact for any frame length, so they stay as they are. The one snap was the shown steering: the steering wheel and the front tyres followed the keys through a one-pole filter, so their turning speed jumped in a single frame whenever a key went down or the steering reversed. Measured with a new meter, `TownDriveSmoothnessTests`, which steers one scripted run (straight, hard right, a quick flick to hard left, straight) at 30, 60, 144 and 240 frames a second and on uneven frames. Before, the wheel's peak jolt was 671, 1,498, 3,842 and 6,528 (units of full lock per second squared), growing with the frame rate. After, with a critically damped spring (`DrivePresentation.SmoothSteering` with a carried speed, rate 1.7 times the old 14 per second, no overshoot), it is 512, 762, 960 and 1,026, settling under the spring's ceiling of 1,133, and the run ends in the same place at every rate and on alternating 1/40 and 1/160 s frames. Behind `DrivePresentation.SpringSteering`, on by default; off returns the old filter. Physics, checkpoints and the road are untouched: the shown steering never feeds back into the simulation. Checked outside Unity: the new Town Drive state tests (6, `npm run unity:drive:statetest`, new harness in `tools/unity/town-drive-statetest`), 128 town journey tests, the Town Drive parity harness (14 of 14), the journey compile check, which builds the Town Drive's Unity scripts, 346 Dogfight rule tests and 22 build stamp tests. NOT TESTED: the feel in the real game, until the Lenovo or the cloud build rebuilds the Town Drive; there is no Town Drive cloud target yet, so no clip either. Next: the look-around orbit (Q and E) still starts at full speed in one frame, then the hero and arena runs. Nothing new to play from this run.
