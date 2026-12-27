@@ -33,3 +33,22 @@ The Windows #3 take runs **165.983 seconds** at 960 × 540. It has 9,959 frames 
 All 29 markers passed. The edit keeps synchronized windows around the original events. Motion stays at its original speed. The reassembled MP4 matched the recording hash and a fresh Git LFS download from `lenovo/results` at `50b8b6d`. SHA-256 `9f0c9269cefdfec1ffa515923ba3232dade11d8d7ea0029f3a931254b2daed40`.
 
 The [chapter credits](../../../unity/SpaceDragon/StoryData/NOTICE.md) cover the modified dragon, maps, characters and voices. No raw audio, player binaries, save data or runner logs belong in the gallery.
+
+## ECHO · Dogfight
+
+[Play the movie](https://github.com/paulmalmquist/space_dragon/raw/lenovo/results/docs/reports/clips/2026-12-27T06-42-03-646Z-ECHO-Unity-Windows-e8cb95c454fa-dogfight-60fps/ECHO-Unity-Windows-e8cb95c454fa-dogfight-60fps.mp4) · [Contact sheet and receipt](https://github.com/paulmalmquist/space_dragon/tree/lenovo/results/docs/reports/clips/2026-12-27T06-42-03-646Z-ECHO-Unity-Windows-e8cb95c454fa-dogfight-60fps) · [Recorder run](https://github.com/paulmalmquist/space_dragon/actions/runs/52067609230)
+
+Windows #4 captured **161.033 seconds** at 960 × 540. All 9,662 frames, 7,729,600 stereo pairs and 15 event markers passed. The first combat loop ends with victory at 51.27 s and a restart at 53.28 s. The pilot continues fighting after that restart.
+
+| First event | Frame | What the player checked |
+| --- | ---: | --- |
+| Flight loops | 1 | Slow wind, fast wind and jet all contributed nonzero samples |
+| Air brake | 139 | The recorded hiss played on a braking input |
+| Roll | 229 | The jet fly-by played on the first barrel roll |
+| Repair and boost | 538–539 | Both actions occurred during combat |
+| Final wave | 2,129 | The encounter advanced through the preceding waves |
+| Victory and restart | 3,076–3,197 | The pilot won and returned to a new encounter |
+
+The clip uses the [five licensed recordings](../../../unity/SpaceDragon/Assets/SpaceDragon/Dogfight/Imported/AudioOpen/AUDIO_CREDITS.md). The offline mixer follows in-game cues, pitch, levels and playheads. The ordinary Windows player uses Unity’s audio device. The offline spatial filtering is approximate. In samples near the brake, roll, combat and first restart the air rush, weapons and warning chimes were audible. FFmpeg measured −23.3 dBFS mean and −7.5 dBFS peak across the whole encoded movie. This is 0.4 dB above the December 25 reference mean. The takes differ. A matched speaker and headphone comparison remains open.
+
+The 74,824,590-byte MP4 retrieved from Git LFS at `57b4c9f` matched SHA-256 `e62259037c538bf575bb85e5e7049fa93085b890bfc7bf26d1f657de3e27f933`. Windows #3 had no usable audio for this scene, so this is the baseline for DF-10.
