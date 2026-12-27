@@ -34,6 +34,16 @@ Map data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright
 
 ![ECHO · Unity Windows · e8cb95c454fa · gameplay](2026-12-27T07-42-09-368Z-ECHO-Unity-Windows-e8cb95c454fa-the-hum-60fps/ECHO-Unity-Windows-e8cb95c454fa-the-hum-60fps-contact-sheet.jpg)
 
+## First Contact · The Hum · APERTURE · Unity WebGL · 2026-12-27
+
+**Screenshots only**
+
+Unity 6000.6.7f1 · [8774d5340173](https://github.com/paulmalmquist/space_dragon/commit/8774d5340173def0f22936f9c47a4e21e682a8b4)
+
+![APERTURE · Unity WebGL · Day 2 map](2026-12-27T07-37-10-062Z-APERTURE-Unity-WebGL-8774d5340173-first-contact/APERTURE-Unity-WebGL-8774d5340173-blocks-map.png)
+
+[Title](2026-12-27T07-37-10-062Z-APERTURE-Unity-WebGL-8774d5340173-first-contact/APERTURE-Unity-WebGL-8774d5340173-title.png) · [Living room](2026-12-27T07-37-10-062Z-APERTURE-Unity-WebGL-8774d5340173-first-contact/APERTURE-Unity-WebGL-8774d5340173-living-room.png) · [Pod opened](2026-12-27T07-37-10-062Z-APERTURE-Unity-WebGL-8774d5340173-first-contact/APERTURE-Unity-WebGL-8774d5340173-pod.png) · [Map revealed](2026-12-27T07-37-10-062Z-APERTURE-Unity-WebGL-8774d5340173-first-contact/APERTURE-Unity-WebGL-8774d5340173-map.png) · [Flight](2026-12-27T07-37-10-062Z-APERTURE-Unity-WebGL-8774d5340173-first-contact/APERTURE-Unity-WebGL-8774d5340173-flight.png) · [Goodnight](2026-12-27T07-37-10-062Z-APERTURE-Unity-WebGL-8774d5340173-first-contact/APERTURE-Unity-WebGL-8774d5340173-goodnight.png) · [Day 2 sunrise](2026-12-27T07-37-10-062Z-APERTURE-Unity-WebGL-8774d5340173-first-contact/APERTURE-Unity-WebGL-8774d5340173-day-two.png) · [Day 2 map](2026-12-27T07-37-10-062Z-APERTURE-Unity-WebGL-8774d5340173-first-contact/APERTURE-Unity-WebGL-8774d5340173-blocks-map.png)
+
 ## Town Drive and Dogfight · BEACON · Unity Windows · 4c2b66fe2edc
 
 Same player and camera for both versions. Candidates remain off in normal play.

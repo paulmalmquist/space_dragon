@@ -1,0 +1,31 @@
+{
+  "madeAt": "2026-12-27T07:37:10.062Z",
+  "codeWord": "APERTURE",
+  "commit": "8774d5340173def0f22936f9c47a4e21e682a8b4",
+  "scene": "first-contact",
+  "engine": "Unity WebGL",
+  "unityVersion": "6000.6.7f1",
+  "graphicsApi": "OpenGLES3",
+  "route": "The Hum",
+  "screenshots": [
+    "APERTURE-Unity-WebGL-8774d5340173-title.png",
+    "APERTURE-Unity-WebGL-8774d5340173-living-room.png",
+    "APERTURE-Unity-WebGL-8774d5340173-pod.png",
+    "APERTURE-Unity-WebGL-8774d5340173-map.png",
+    "APERTURE-Unity-WebGL-8774d5340173-flight.png",
+    "APERTURE-Unity-WebGL-8774d5340173-goodnight.png",
+    "APERTURE-Unity-WebGL-8774d5340173-day-two.png",
+    "APERTURE-Unity-WebGL-8774d5340173-blocks-map.png"
+  ],
+  "comparisons": [],
+  "sha256": {
+    "APERTURE-Unity-WebGL-8774d5340173-title.png": "c4d4755e7dd7df2b8c8db8ef88b6d1988e6cd776412f8976f1d26471fb56f51d",
+    "APERTURE-Unity-WebGL-8774d5340173-living-room.png": "11520d8e5e83bbc35c36589a60e7f5e6505216fb3c414eddd0a0128a01dc7d5f",
+    "APERTURE-Unity-WebGL-8774d5340173-pod.png": "f23cb6e7aa36ef41fb763c6e5671c204344c2f7f0f40ff0e76b5317c43e04340",
+    "APERTURE-Unity-WebGL-8774d5340173-map.png": "a53bb7f24adc621e1a7fe46fe0d8d692b43fd258aee6d56dac22405d0051123e",
+    "APERTURE-Unity-WebGL-8774d5340173-flight.png": "089908db240ab3c7c72342be8cc3420c9a9eea665261ab1741bb33f967cd51d9",
+    "APERTURE-Unity-WebGL-8774d5340173-goodnight.png": "132d1b08476b4a4b0842da7d1289bf558b896c718ba78917c77d527c884e22bb",
+    "APERTURE-Unity-WebGL-8774d5340173-day-two.png": "771eacb3bf9ecd469298b335f1c8ae86dae49e15975e3e6b37ab01eba6e2c325",
+    "APERTURE-Unity-WebGL-8774d5340173-blocks-map.png": "a327924cd67b440ffe111beee3167b1bc18a57c87712d475fb99ecbfbb643f21"
+  }
+}
