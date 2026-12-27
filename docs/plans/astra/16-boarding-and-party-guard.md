@@ -53,6 +53,14 @@ Helmets are part of the suits, which are on Paul's protected list. Do this part 
 2. Fit each to its suit's neck ring. Fold-up and fold-down in under a second; down by default in story scenes, up for flight, hazards and combat.
 3. Check for clipping in the Dogfight chase view, the on-foot chase view and the arena camera.
 
+## Part E · Luke's Arena, HALO
+
+Code word HALO. Robots now ease into and out of their lunges, and Luke and the robots are drawn on a smooth path between fixed steps (`ArenaSimulation.EaseLunge`, `ArenaSession.SmoothShown`, both on). Nothing to wire: `ArenaGame.Present` already uses it.
+
+1. Run the Traversal EditMode tests in the Editor; `ArenaSmoothnessTests` must pass as it does outside Unity.
+2. Build Luke's Arena (`npm run unity:arena:windows`) and play the ring at the monitor's full refresh rate and at 60 (V-Sync on). Dodge an iguana lunge and stand in one. Note in the receipt whether the lunge reads as a lunge (it is about 60 ms longer than before) and whether anything looks late; the drawing is about 4 ms behind the rules.
+3. If something looks wrong, set either switch to false in a development build and say which one fixed it. Don't change the numbers.
+
 ## Receipt
 
 Write `docs/reports/2026-12-27-boarding/README.md` on `lenovo/results` with the build commit, code word if any, the numbers from Part A step 4 and Part B step 3, what looked wrong, and the clip link. Say in one line whether there's something new for Paul to play.

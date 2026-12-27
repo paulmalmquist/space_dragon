@@ -31,6 +31,8 @@ namespace SpaceDragon.Traversal
         public ArenaState State { get; private set; }
         /// <summary>The state one fixed step earlier, for interpolated drawing.</summary>
         public ArenaState Previous { get; private set; }
+        /// <summary>The state two fixed steps earlier. With Previous and State it shapes the smooth drawn path (AR-05).</summary>
+        public ArenaState Older { get; private set; }
         /// <summary>Events raised by the steps taken in the latest Advance call.</summary>
         public ArenaEvent FrameEvents { get; private set; }
         public ArenaAnswer FrameAnswers { get; private set; }
@@ -48,11 +50,27 @@ namespace SpaceDragon.Traversal
         {
             Layout = layout ?? throw new ArgumentNullException(nameof(layout));
             State = ArenaSimulation.Create(layout, progress);
-            Previous = State;
+            Previous = State; Older = State;
         }
 
         /// <summary>Fraction of a fixed step already elapsed; blend Previous toward State by this much.</summary>
         public double Alpha => Math.Max(0, Math.Min(1, accumulator / TraversalTuning.Step));
+
+        /// <summary>AR-05 switch. On, drawn positions follow a quadratic B-spline through the last three
+        /// fixed steps: speed never jumps between frames, so drawn acceleration no longer grows with the
+        /// frame rate. It draws half a step (about 4 ms) behind. Off returns the plain linear blend.</summary>
+        public static bool SmoothShown = true;
+
+        /// <summary>The drawn value of one coordinate. Matches ArenaGame.Present's float rounding.
+        /// A jump of more than <paramref name="jump"/> between steps (a respawn or teleport) snaps instead.</summary>
+        public static float Shown(double older, double before, double now, float alpha, double jump = 2)
+        {
+            if (Math.Abs(now - before) > jump) return (float)now;
+            if (!SmoothShown || Math.Abs(before - older) > jump) return (float)(before + (now - before) * alpha);
+            // Uniform quadratic B-spline: from the midpoint of older and before to the midpoint of before and now.
+            double t = alpha, u = 1 - t;
+            return (float)(.5 * u * u * older + (.5 + t * u) * before + .5 * t * t * now);
+        }
         public int TotalStars => State.progress.courseStars + State.progress.ringStars + State.progress.stealthStars;
         /// <summary>True when something worth keeping happened in the latest Advance call; the caller saves at once.</summary>
         public bool ShouldSave => (FrameEvents & (ArenaEvent.Star | ArenaEvent.Pickup | ArenaEvent.Quiet | ArenaEvent.Trial | ArenaEvent.Wave)) != 0;
@@ -83,7 +101,7 @@ namespace SpaceDragon.Traversal
             var settled = ShallowCopy(State);
             settled.hero = HeroSimulation.Settle(State.hero);
             settled.actionHeld = false; settled.pounceHeld = false; settled.sidekickHeld = false;
-            State = settled; Previous = settled; FrameAnswers = ArenaAnswer.None;
+            State = settled; Previous = settled; Older = settled; FrameAnswers = ArenaAnswer.None;
             accumulator = 0;
             pendingFrozenTap = false;
             pendingJump = pendingAction = pendingPounce = pendingSidekick = 0;
@@ -107,6 +125,7 @@ namespace SpaceDragon.Traversal
                 if (pendingAction > 0) { if (State.actionHeld) action = false; else { action = true; pendingAction--; } }
                 if (pendingPounce > 0) { if (State.pounceHeld) pounce = false; else { pounce = true; pendingPounce--; } }
                 if (pendingSidekick > 0) { if (State.sidekickHeld) sidekick = false; else { sidekick = true; pendingSidekick--; } }
+                Older = Previous;
                 Previous = State;
                 State = ArenaSimulation.Step(Layout, State, new ArenaInput
                 {
@@ -196,7 +215,7 @@ namespace SpaceDragon.Traversal
             ArenaProgress progress = Decode(Layout, text, out ArenaSaveStatus status);
             MayWriteSave = status != ArenaSaveStatus.Newer;
             State = ArenaSimulation.Create(Layout, progress);
-            Previous = State;
+            Previous = State; Older = State;
             accumulator = 0;
             pendingFrozenTap = false;
             pendingJump = pendingAction = pendingPounce = pendingSidekick = 0;
@@ -210,7 +229,7 @@ namespace SpaceDragon.Traversal
         {
             if (!MayWriteSave) return null;
             State = ArenaSimulation.Create(Layout, null);
-            Previous = State;
+            Previous = State; Older = State;
             accumulator = 0;
             pendingFrozenTap = false;
             return Encode(Layout, State.progress);

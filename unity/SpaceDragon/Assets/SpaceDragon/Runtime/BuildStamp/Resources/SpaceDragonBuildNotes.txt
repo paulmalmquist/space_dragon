@@ -2,9 +2,10 @@
 # Each quality cycle that changes the game: pick a new code word, move the old one to
 # "earlier", set "since" and replace the list. Plain words, one change a line, at most 12.
 # Rules: docs/plans/quality-loop.md#code-words. Check: dotnet test tools/unity/buildstamp/tests
-code word: APERTURE
+code word: HALO
 since: ECHO
-earlier: BEACON, ECHO, SOLSTICE, DAYBREAK, SUNRISE, QUASAR, VECTOR, ZENITH, ORBIT, NEBULA, AURORA, PULSAR, COMET
+earlier: APERTURE, BEACON, ECHO, SOLSTICE, DAYBREAK, SUNRISE, QUASAR, VECTOR, ZENITH, ORBIT, NEBULA, AURORA, PULSAR, COMET
+- Luke's Arena: Robots ease into and out of lunges; Luke and robots glide at any frame rate.
 - Dogfight: Aim zoom eases in and out and leaves more room around Oscar during a roll.
 - Title: Play opens The Hum. If a scene save cannot be read, you can safely retry.
 - Build notes scroll on small screens. Press F2 to keep them open or close them.
@@ -13,7 +14,6 @@ earlier: BEACON, ECHO, SOLSTICE, DAYBREAK, SUNRISE, QUASAR, VECTOR, ZENITH, ORBI
 - Day 2: The map remembers the scan. A failed installation save retries automatically.
 - The Hum: Feet slide less when the family stops walking, especially near the pod.
 - The Hum: Leaving during the falling tower restores normal physics.
-- Town Drive: The wheel and front tyres ease into turns.
-- Town Drive: Hold Q or E in the chase view to look around with a gentler start.
+- Town Drive: The wheel, tyres and Q or E look-around ease in gently.
 - Dogfight: Hear recorded flight sounds and see Oscar roll toward the wing you drop.
 - Town Drive and Dogfight: The recorder mixes game sounds in step with each picture.

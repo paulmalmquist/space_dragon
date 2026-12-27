@@ -64,7 +64,12 @@ internal static class Program
         layouts[1].answerPresses=true;
         layouts[2].teamRing=true;
         layouts[3].watchOpenGround=true;
-        if (Replay.Digest()!="672E12DF28556557CCBAE607B603BE9283C5768B0EB54CD567654A66C1AF0F07")
+        // The pinned replay predates the AR-05 eased lunge, so it runs with that switch off.
+        bool eased=ArenaSimulation.EaseLunge;
+        ArenaSimulation.EaseLunge=false;
+        string digest=Replay.Digest();
+        ArenaSimulation.EaseLunge=eased && Environment.GetEnvironmentVariable("SD_ARENA_OLD_LUNGE")!="1";
+        if (digest!="672E12DF28556557CCBAE607B603BE9283C5768B0EB54CD567654A66C1AF0F07")
             throw new Exception("Default replay diverged from d51f877 (.NET 8 Linux x64).");
         Console.WriteLine("level,player,setting,finished,median,three,presses,missed,quietMax,caught,hid,under120");
         foreach(bool yard in new[]{false,true})

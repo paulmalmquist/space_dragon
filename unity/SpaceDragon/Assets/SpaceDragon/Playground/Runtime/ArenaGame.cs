@@ -613,7 +613,9 @@ namespace SpaceDragon.Playground
             var from = teleported || snap ? hero : before.hero;
             // Held by the floodlight: lifted a little off the ground.
             lifted = snap ? 0 : Mathf.Lerp(lifted, state.held > 0 ? 1 : 0, 1 - Mathf.Exp(-8 * seconds));
-            var position = new Vector3(Blend(from.x, hero.x, alpha), Blend(from.y, hero.y, alpha) + lifted * 0.45f, Blend(from.z, hero.z, alpha));
+            // AR-05: the drawn path runs through the last three steps, so speed never jumps between frames.
+            var older = teleported || snap ? from : session.Older.hero;
+            var position = new Vector3(ArenaSession.Shown(older.x, from.x, hero.x, alpha), ArenaSession.Shown(older.y, from.y, hero.y, alpha) + lifted * 0.45f, ArenaSession.Shown(older.z, from.z, hero.z, alpha));
             var rules = layout.rules;
 
             // ----- Robots -----
@@ -625,6 +627,7 @@ namespace SpaceDragon.Playground
                 var view = robots[index];
                 var now = state.robots[index];
                 var was = before.robots[index];
+                var earlier = index < session.Older.robots.Length ? session.Older.robots[index] : was;
                 var profile = view.profile;
                 if (view.spec.kind == RobotKind.Sentry) flood = index;
                 bool active = now.InPlay;
@@ -638,7 +641,7 @@ namespace SpaceDragon.Playground
                 if (visible)
                 {
                     bool jumped = Math.Abs(now.x - was.x) + Math.Abs(now.z - was.z) > 2 || snap;
-                    float x = jumped ? (float)now.x : Blend(was.x, now.x, alpha), z = jumped ? (float)now.z : Blend(was.z, now.z, alpha), y = jumped ? (float)now.y : Blend(was.y, now.y, alpha);
+                    float x = jumped ? (float)now.x : ArenaSession.Shown(earlier.x, was.x, now.x, alpha), z = jumped ? (float)now.z : ArenaSession.Shown(earlier.z, was.z, now.z, alpha), y = jumped ? (float)now.y : ArenaSession.Shown(earlier.y, was.y, now.y, alpha);
                     float yaw = jumped ? (float)now.yaw : (float)was.yaw + Mathf.DeltaAngle((float)was.yaw * Mathf.Rad2Deg, (float)now.yaw * Mathf.Rad2Deg) * Mathf.Deg2Rad * alpha;
                     float slump = Mathf.Min(1, view.down * 2.5f);
                     view.root.position = new Vector3(x, y - (now.mode == RobotMode.Resolved ? Mathf.Max(0, view.down - 0.9f) * 1.4f : 0), z);
