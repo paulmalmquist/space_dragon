@@ -4,7 +4,7 @@ Unity recordings only. Three.js Dogfight and the Babylon.js labs are separate br
 
 | Scene | Latest Unity video here |
 | --- | --- |
-| First Contact | [WebGL · AURORA · ef58327](https://github.com/paulmalmquist/space_dragon/raw/lenovo/results/docs/reports/clips/2026-12-27T00-58-28-780Z-AURORA-Unity-WebGL-ef583274d845-first-contact/AURORA-Unity-WebGL-ef583274d845-pod-to-map-12fps.mp4) |
+| First Contact | [Windows · ORBIT · a471c25 · 60 fps](https://github.com/paulmalmquist/space_dragon/raw/lenovo/results/docs/reports/clips/2026-12-27T03-02-35-822Z-ORBIT-Unity-Windows-a471c2500f11-first-contact-60fps/ORBIT-Unity-Windows-a471c2500f11-first-contact-60fps.mp4) |
 | Town Drive | No Unity video here |
 | Dogfight | No Unity video here |
 | Relay Run | No Unity video here |
@@ -16,6 +16,14 @@ Unity recordings only. Three.js Dogfight and the Babylon.js labs are separate br
 These are scripted captures. Match the scene, engine and revision before comparing builds. Playback speed does not measure frame time.
 
 All captures below are ordered by recording time (UTC). A newer screenshot does not replace an older video.
+
+## First Contact · ORBIT · Unity Windows · 2026-12-27
+
+**[Watch at 60 fps with recorded game sound](https://github.com/paulmalmquist/space_dragon/raw/lenovo/results/docs/reports/clips/2026-12-27T03-02-35-822Z-ORBIT-Unity-Windows-a471c2500f11-first-contact-60fps/ORBIT-Unity-Windows-a471c2500f11-first-contact-60fps.mp4)**
+
+2m 40s · 960 × 540 · 9,607 frames · Unity 6000.6.7f1 · [a471c2500f11](https://github.com/paulmalmquist/space_dragon/commit/a471c2500f112b9f3982142a2d835b08a3f2a40f)
+
+![ORBIT · Unity Windows · a471c2500f11 · gameplay](2026-12-27T03-02-35-822Z-ORBIT-Unity-Windows-a471c2500f11-first-contact-60fps/ORBIT-Unity-Windows-a471c2500f11-first-contact-60fps-contact-sheet.jpg)
 
 ## First Contact · AURORA · Unity WebGL · 2026-12-27
 

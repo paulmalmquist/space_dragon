@@ -1,0 +1,121 @@
+{
+  "codeWord": "ORBIT",
+  "commit": "a471c2500f112b9f3982142a2d835b08a3f2a40f",
+  "engine": "Unity Windows",
+  "platform": "WindowsPlayer",
+  "scene": "first-contact",
+  "unityVersion": "6000.6.7f1",
+  "madeAt": "2026-12-27T03:02:35.822Z",
+  "fps": 60,
+  "width": 960,
+  "height": 540,
+  "frames": 9607,
+  "audio": {
+    "source": "Unity StoryVoice",
+    "sampleRate": 48000,
+    "channels": 2,
+    "samples": 7685600
+  },
+  "markers": [
+    {
+      "name": "bedroom",
+      "frame": 0
+    },
+    {
+      "name": "downstairs",
+      "frame": 305
+    },
+    {
+      "name": "opening-room",
+      "frame": 448
+    },
+    {
+      "name": "tower-built",
+      "frame": 1433
+    },
+    {
+      "name": "pod-arrived",
+      "frame": 2321
+    },
+    {
+      "name": "yard",
+      "frame": 3210
+    },
+    {
+      "name": "suit-paul",
+      "frame": 4007
+    },
+    {
+      "name": "suit-maria",
+      "frame": 4615
+    },
+    {
+      "name": "suit-luke",
+      "frame": 5848
+    },
+    {
+      "name": "suit-luna",
+      "frame": 6982
+    },
+    {
+      "name": "pod-open",
+      "frame": 7451
+    },
+    {
+      "name": "suit-lyla",
+      "frame": 7971
+    },
+    {
+      "name": "scan-tail",
+      "frame": 9035
+    },
+    {
+      "name": "scan-wing",
+      "frame": 9132
+    },
+    {
+      "name": "scan-legs",
+      "frame": 9214
+    },
+    {
+      "name": "map-revealed",
+      "frame": 9384
+    },
+    {
+      "name": "map-complete",
+      "frame": 9489
+    }
+  ],
+  "video": "ORBIT-Unity-Windows-a471c2500f11-first-contact-60fps.mp4",
+  "sha256": {
+    "ORBIT-Unity-Windows-a471c2500f11-first-contact-60fps.mp4": "25138870d58db2a76a8da962fb18ca02de6db353069a77f0ed0099a57c2c9df0",
+    "ORBIT-Unity-Windows-a471c2500f11-first-contact-60fps-contact-sheet.jpg": "61b2a1439627c30efbf437214aa83079c2294aafafb5b7fb24dc17fd05c47446"
+  },
+  "sheet": "ORBIT-Unity-Windows-a471c2500f11-first-contact-60fps-contact-sheet.jpg",
+  "sheetFrames": [
+    60,
+    350,
+    550,
+    1150,
+    1500,
+    2140,
+    2420,
+    3190,
+    3760,
+    4010,
+    4600,
+    5150,
+    5860,
+    6420,
+    6990,
+    7420,
+    7650,
+    7940,
+    8100,
+    8700,
+    9010,
+    9190,
+    9500,
+    9580
+  ]
+}
