@@ -233,7 +233,7 @@ def target_ready(client):
     print("Existing manual First Contact WebGL Windows Micro target confirmed.")
 
 
-def project_plan(client):
+def project_targets(client):
     # The configured service account has project scope only. The project's
     # documented baseline was 0 of 200 Windows minutes before these targets ran.
     targets = client.get(client.project + "/buildtargets")
@@ -241,17 +241,14 @@ def project_plan(client):
     print(f"{len(targets)} Unity targets · WebGL {TARGET in ids} · Windows x64 {WINDOWS in ids}")
     if TARGET not in ids or ids - {TARGET, WINDOWS}:
         raise Stop("Unexpected project build targets.")
-    # A project plan label names the product, not the number of free minutes.
-    # Use the full _all history and the stricter local cap in preflight().
-    plan = client.get(client.project + "/billingplan")["effective"]
-    if not plan or plan.get("buildingDisabled") or plan.get("apiAccess") is False:
-        raise Stop("Project plan unavailable or building disabled.")
-    print("Project enabled · applying 150-minute cap against the recorded 200-minute allowance.")
+    # Project-scoped service accounts cannot see the organization's billing
+    # balance. Count all project history below, including deleted builds.
+    print("Applying 150-minute project cap against the recorded 200-minute allowance.")
 
 
 def preflight(client):
     target_ready(client)
-    project_plan(client)
+    project_targets(client)
     # Allow three minutes for polling, cancellation and service-side cleanup.
     wait_until = time.monotonic() + 15 * 60
     while True:
@@ -403,7 +400,7 @@ def main():
         fetch(client, args.revision, args.output, args.number)
     elif args.command == "inspect":
         failed = False
-        for check in (target_ready, project_plan, remaining):
+        for check in (target_ready, project_targets, remaining):
             try:
                 if check is remaining:
                     remaining(client, report=True)

@@ -20,6 +20,9 @@ const report = { browser:browser.version(), forceWebGL:fallback, software, sampl
 try {
   const page = await browser.newPage({ viewport:{width:1366,height:900},deviceScaleFactor:1 });
   const canvas=page.locator('#unity-canvas');
+  // Unity advances simulation by at most 50 ms per rendered frame. Allow a
+  // software renderer time to finish the camera turn and accept fresh input.
+  const poll=read=>expect.poll(read,{timeout:software ? 120000 : 5000});
   const screenshot=async file=>{
     const bytes=await canvas.screenshot({path:path.join(output,file)});
     report.sha256[file]=sha256(bytes);
@@ -42,6 +45,12 @@ try {
   page.on('request',request=>{if(/^https?:/.test(request.url()) && new URL(request.url()).origin!==new URL(url).origin)report.externalRequests.push(request.url());});
   const snapshot=()=>page.evaluate(()=>window.__SPACE_DRAGON_UNITY__.snapshot());
   const send=(method,value)=>page.evaluate(({method,value})=>window.__SPACE_DRAGON_UNITY__.send(method,value),{method,value});
+  const settle=async milliseconds=>{
+    const start=(await snapshot()).frame;
+    await page.waitForTimeout(milliseconds);
+    if(software && Number.isInteger(start))
+      await poll(async()=>(await snapshot()).frame).toBeGreaterThanOrEqual(start+15);
+  };
   // The web template polls twice a second. Refresh while a key is down so
   // the player stops inside the interaction radius even on a fast machine.
   const holdUntil=async(key,expected)=>{
@@ -50,7 +59,7 @@ try {
       await expect.poll(async()=>{
         await send('RequestSnapshot');
         return snapshot();
-      },{timeout:software ? 30000 : 8000,intervals:[100]}).toMatchObject(expected);
+      },{timeout:software ? 120000 : 8000,intervals:[100]}).toMatchObject(expected);
     } finally { await page.keyboard.up(key); }
   };
   await page.goto(url);
@@ -81,7 +90,7 @@ try {
     await page.waitForTimeout(1200);
     await send('ResetMeasurement');
     await page.waitForTimeout(10000);
-    if(software) await expect.poll(async()=>(await snapshot()).performance.frames.sampleCount,{timeout:120000}).toBeGreaterThan(30);
+    if(software) await poll(async()=>(await snapshot()).performance.frames.sampleCount).toBeGreaterThan(30);
     const measured=await snapshot();
     expect(measured.paused).toBe(false);
     expect(measured.ready).toBe(true);
@@ -93,7 +102,7 @@ try {
   }
   await send('SetBenchmarkMode','play');
   await canvas.focus();
-  await expect.poll(async()=>{const state=await snapshot();return state.controlsReady && !state.benchmarkMode;}).toBe(true);
+  await poll(async()=>{const state=await snapshot();return state.controlsReady && !state.benchmarkMode;}).toBe(true);
   // Capture only gameplay pixels. No desktop, browser chrome or audio input.
   const clip=recordClip ? await canvas.evaluateHandle(element=>{
     const stream=element.captureStream(30);
@@ -117,23 +126,23 @@ try {
   const moved=await snapshot();
   expect(Math.hypot(moved.playerPosition.x-initialPosition.x,moved.playerPosition.z-initialPosition.z)).toBeGreaterThan(0.5);
   await page.keyboard.press('Space');
-  await expect.poll(async()=>(await snapshot()).podRewardCount).toBe(1);
-  await page.waitForTimeout(1000);
+  await poll(snapshot).toMatchObject({podRewardCount:1,controlsReady:true});
+  await settle(1000);
   await screenshot('pod-open-play.png');
   expect(await snapshot()).toMatchObject({scanPanel:0,scanStored:false,mapOnline:false});
   await holdUntil('ArrowRight',{scanPanel:1,scanStored:false});
   await page.keyboard.press('Space');
   // Wait for the automatic turn toward home before asking the player to move.
-  await expect.poll(snapshot).toMatchObject({scanStored:true,controlsReady:true,mapOnline:false});
+  await poll(snapshot).toMatchObject({scanStored:true,controlsReady:true,mapOnline:false});
   report.scanned=await snapshot();
   expect(report.scanned.nearDesk).toBe(false);
   for(let i=0;i<3;i++)await page.keyboard.press('Space');
   await holdUntil('w',{nearDesk:true});
   expect(await snapshot()).toMatchObject({podRewardCount:1,scanStored:true,mapOnline:false});
   await page.keyboard.press('Space');
-  await expect.poll(snapshot).toMatchObject({podRewardCount:1,mapOnline:true});
+  await poll(snapshot).toMatchObject({podRewardCount:1,mapOnline:true});
   // Capture the desk after the camera has settled. Progress was asserted above.
-  await page.waitForTimeout(650);
+  await settle(650);
   report.linked=await snapshot();
   await screenshot('home-map-linked.png');
   if(clip){
@@ -146,16 +155,16 @@ try {
     report.sha256[file]=sha256(video);
   }
   await page.keyboard.press('Escape');
-  await expect.poll(async()=>(await snapshot()).paused).toBe(true);
+  await poll(async()=>(await snapshot()).paused).toBe(true);
   const pausedPosition=(await snapshot()).playerPosition;
   await page.keyboard.down('w');await page.waitForTimeout(500);await page.keyboard.up('w');
   expect((await snapshot()).playerPosition).toEqual(pausedPosition);
   await page.keyboard.press('Escape');
-  await expect.poll(async()=>(await snapshot()).paused).toBe(false);
+  await poll(snapshot).toMatchObject({paused:false,controlsReady:true});
   await send('ReplayReveal');
-  await expect.poll(async()=>(await snapshot()).controlsReady).toBe(false);
+  await poll(async()=>(await snapshot()).controlsReady).toBe(false);
   await send('SkipReveal');
-  await expect.poll(async()=>(await snapshot()).controlsReady).toBe(true);
+  await poll(async()=>(await snapshot()).controlsReady).toBe(true);
   expect(await snapshot()).toMatchObject({podRewardCount:1,scanStored:true,mapOnline:true});
   await page.reload();
   await page.waitForFunction(()=>window.__SPACE_DRAGON_UNITY__?.latestSnapshot?.ready && window.__SPACE_DRAGON_UNITY__.latestSnapshot.controlsReady, null, { timeout:180000 });

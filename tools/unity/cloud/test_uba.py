@@ -93,15 +93,14 @@ def target(**changes):
                      "enabled": True, "settings": settings | changes})
 
 
-def plan(**changes):
+def targets():
     return [
         response([{"buildtargetid": uba.TARGET}, {"buildtargetid": uba.WINDOWS}]),
-        response({"effective": {"label": "Free", "buildingDisabled": False} | changes}),
     ]
 
 
 def start():
-    return [target(), *plan(), history(item(build=1)), response([item(buildStatus="queued")], 202)]
+    return [target(), *targets(), history(item(build=1)), response([item(buildStatus="queued")], 202)]
 
 
 class Builds(unittest.TestCase):
@@ -132,8 +131,8 @@ class Builds(unittest.TestCase):
         requests = self.requests()
         self.assertEqual(requests.pop(), URL)
         self.assertEqual([r.get_method() for r in requests].count("POST"), 1)
-        self.assertEqual(json.loads(requests[4].data), {"commit": SHA, "branch": "build/together"})
-        self.assertEqual(requests[4].full_url, uba.API + self.api.builds)
+        self.assertEqual(json.loads(requests[3].data), {"commit": SHA, "branch": "build/together"})
+        self.assertEqual(requests[3].full_url, uba.API + self.api.builds)
         self.assertEqual(self.output.read_bytes(), archive.getvalue())
         self.assertNotIn("signature", self.out.getvalue())
 
@@ -141,11 +140,10 @@ class Builds(unittest.TestCase):
         for cases in (
             [target(remoteCacheStrategy="boostdisk")],
             [target(machineTypeLabel="paid")], [target(ccdEnabled=True)],
-            [target(), *plan(apiAccess=False)], [target(), *plan(buildingDisabled=True)],
             [target(), response([{"buildtargetid": "other-target"}])],
-            [target(), *plan(), history(item(billableTimeInSeconds=None))],
-            [target(), *plan(), history(item(billableTimeInSeconds=147*60))],
-            [target(), *plan(), history(item(), total=2), history(item(), total=2)],
+            [target(), *targets(), history(item(billableTimeInSeconds=None))],
+            [target(), *targets(), history(item(billableTimeInSeconds=147*60))],
+            [target(), *targets(), history(item(), total=2), history(item(), total=2)],
         ):
             with self.assertRaises(uba.Stop):
                 self.run_build(*cases)
@@ -183,7 +181,7 @@ class Builds(unittest.TestCase):
     @patch("uba.time.sleep")
     def test_busy_rechecks_cap_before_submission(self, sleep):
         with self.assertRaises(uba.Stop):
-            self.run_build(target(), *plan(), history(item(buildStatus="started")),
+            self.run_build(target(), *targets(), history(item(buildStatus="started")),
                            history(item(billableTimeInSeconds=149*60)))
         sleep.assert_called_once()
         self.assertTrue(all(r.get_method() == "GET" for r in self.requests()))
@@ -191,7 +189,7 @@ class Builds(unittest.TestCase):
     @patch("uba.time.monotonic", side_effect=[0, 901])
     def test_busy_timeout_never_touches_existing_run(self, _):
         with self.assertRaises(uba.Busy):
-            self.run_build(target(), *plan(), history(item(buildStatus="started")))
+            self.run_build(target(), *targets(), history(item(buildStatus="started")))
         self.assertTrue(all(r.get_method() == "GET" for r in self.requests()))
 
     @patch("uba.time.sleep")

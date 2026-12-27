@@ -11,6 +11,7 @@ namespace SpaceDragon.FirstContact
     public sealed class FirstContactRuntimeSnapshot
     {
         public bool ready;
+        public int frame;
         public bool reflectionReady;
         public string reflectionStatus;
         public int reflectionCaptureRequests;
@@ -727,7 +728,7 @@ namespace SpaceDragon.FirstContact
             if (!initialized) return "{\"ready\":false}";
             return JsonUtility.ToJson(new FirstContactRuntimeSnapshot
             {
-                ready = reflectionReady, reflectionReady = reflectionReady, reflectionStatus = reflectionStatus,
+                frame = Time.frameCount, ready = reflectionReady, reflectionReady = reflectionReady, reflectionStatus = reflectionStatus,
                 reflectionCaptureRequests = reflectionCaptureRequests, reflectionCaptureMs = reflectionCaptureMs,
                 phase = progress.Phase.ToString(), paused = progress.Paused, benchmarkMode = benchmarkMode, benchmarkShot = benchmarkShot,
                 scanStored = progress.ScanStored, mapOnline = progress.MapOnline, nearDesk = NearDesk, scanPanel = panel,
