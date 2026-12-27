@@ -526,7 +526,9 @@ def interrupted(*_):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="command", required=True)
-    commands.add_parser("logs").add_argument("--number", type=int)
+    log = commands.add_parser("logs")
+    log.add_argument("--number", type=int)
+    log.add_argument("--windows", action="store_true")
     commands.add_parser("inspect")
     native = commands.add_parser("windows")
     native.add_argument("--web-number", type=int, required=True)
@@ -550,6 +552,10 @@ def main():
                                       os.environ.get("GITHUB_RUN_ATTEMPT") != "1"):
             raise Stop("Film only submits the integration branch workflow commit once.")
     if args.command == "logs":
+        if args.windows:
+            if not args.number or args.number < 1:
+                raise Stop("Expected a positive Windows build number.")
+            client.select(WINDOWS)
         if args.number is None:
             logs(client)
         elif args.number > 0:

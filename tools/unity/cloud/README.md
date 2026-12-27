@@ -1,6 +1,25 @@
-# First Contact cloud checks
+# Space Dragon cloud checks
 
 [Cloud workflow](../../../.github/workflows/first-contact-cloud.yml) · [Current plan](../../../docs/plans/astra/9-unity-in-the-cloud.md) · [Capture and review](../../clip/README.md)
+
+## SUNRISE targets
+
+The two manual Unity configurations still run one at a time. Both start with the shared story title. WebGL follows The Hum to the saved map and stops before Town Drive. Windows includes the title, The Hum, Town Drive and Dogfight. The three recording targets select scenes in **one** stamped Windows export. This saves build minutes and keeps all recordings on the same code. There are no new dashboard configurations or player uploads.
+
+Use the export operation on the integration branch to build once without holding the Unity queue while recording. Check the usage, revision, scene inventory and result. Use the returned **Windows** build number and full SHA for every scene.
+
+```sh
+gh workflow run first-contact-cloud.yml --ref build/together -f operation=export
+# After the completed Windows build
+for scene in first-contact town-drive dogfight; do
+  gh workflow run first-contact-cloud.yml --ref build/together -f operation=refilm \
+    -f scene="$scene" -f build_number="$WINDOWS_NUMBER" -f revision="$COMMIT" -f film_width=960
+done
+# Read sanitized Unity diagnostics for a failed export
+gh workflow run first-contact-cloud.yml --ref build/together -f operation=windows-logs -f build_number="$WINDOWS_NUMBER"
+```
+
+The recorder starts on a disposable save for the chapter. Each other target loads its scene without the title or a campaign. Verify every take separately. Only checked, credited clips belong in the results branch.
 
 ## Before a build
 
@@ -44,7 +63,7 @@ gh run watch "$RUN_ID" --exit-status
 gh run download "$RUN_ID" --name "unity-webgl-$RUN_ID" --dir "artifacts/unity/$RUN_ID"
 ```
 
-A successful run checks the stamped player, starts a loopback server, opens Chromium with SwiftShader and verifies the actual Unity WebGL snapshot through the scan, map, pause and reload. It saves five canvas stills, any available furniture pairs and a report. The runnable ZIP stays out of the public artifacts. Check the pixels and gameplay before [putting the media on lenovo/results](../../clip/README.md). A browser pass cannot establish the native frame budget.
+A successful run checks the stamped player, starts a loopback server, opens Chromium with SwiftShader and checks the title, pause, eleven beats of The Hum, Day 2 after reload and the Space Blocks map. It keeps eight stills and a report. Historical exports still run the older checks. The runnable ZIP stays out of the public artifacts. Check the pixels and gameplay before [putting the media on lenovo/results](../../clip/README.md). A browser pass cannot establish the native frame budget.
 
 ## Compare furniture in the same export
 
@@ -93,7 +112,7 @@ node tools/clip/clip.mjs verify-offline "$capture" "$COMMIT"
 node tools/clip/clip.mjs publish-offline ../sd-results "$capture" "$COMMIT"
 ```
 
-An extracted, stamped scene player can also run the same recorder from Windows with Node 24, FFmpeg and FFprobe on PATH. Choose `first-contact`, `town-drive` or `dogfight` to match the actual player. The existing First Contact target cannot build either of the other scenes. Each requires its own scene player with the appropriate pilot and a working Unity listener mix. See the [routes and checks](../../clip/README.md).
+An extracted, stamped scene player can also run the same recorder from Windows with Node 24, FFmpeg and FFprobe on PATH. Choose `first-contact`, `town-drive` or `dogfight` to match the actual player. Windows exports before SUNRISE carry only First Contact. A new shared export checks the scene inventory and the recorded flight credits. See the [routes and checks](../../clip/README.md).
 
 ```powershell
 python tools/unity/cloud/film.py player $Commit --player $PlayerExe --scene $Scene --width 960
@@ -103,4 +122,4 @@ The new folder is `artifacts/film/<scene>-<short-commit>`. Keep the executable i
 
 ## Check the rendered frames
 
-Run `node tools/unity/check-first-contact-frames.mjs <capture-folder>` on the downloaded report and PNGs. The fixed reveal view must contain the cyan strip of the rescue pod. This catches the missing shell on COMET and PULSAR despite successful gameplay. For the furniture pairs the checker projects the measured camera and brief dimensions, verifies each instance changed and flags differences outside the expected areas. The left shelf is in deep shadow. Inspect the pictures before drawing any conclusions about lighting. The [first receipt](../../../docs/reports/2026-12-27-first-contact-webgl/README.md) records the positive and negative cases.
+Run `node tools/unity/check-hum-frames.mjs <capture-folder>` for the chapter, or `node tools/unity/check-first-contact-frames.mjs <capture-folder>` for an archived export on the downloaded report and PNGs. The fixed reveal view must contain the cyan strip of the rescue pod. This catches the missing shell on COMET and PULSAR despite successful gameplay. For the furniture pairs the checker projects the measured camera and brief dimensions, verifies each instance changed and flags differences outside the expected areas. The left shelf is in deep shadow. Inspect the pictures before drawing any conclusions about lighting. The [first receipt](../../../docs/reports/2026-12-27-first-contact-webgl/README.md) records the positive and negative cases.

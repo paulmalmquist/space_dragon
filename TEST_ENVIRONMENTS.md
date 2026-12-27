@@ -34,7 +34,7 @@ Player target under `unity/SpaceDragon/Builds/` · `Windows/SpaceDragon.exe`
 
 ### 2 · Town Drive
 
-[Front door · van · aisle 55](unity/SpaceDragon/Assets/SpaceDragon/TownDrive/Generated/TownDrive.unity) · [Route receipt](docs/reports/2026-12-21-phase-0/TownDrive.md) · 2377 assigned files
+[Front door · van · aisle 55](unity/SpaceDragon/Assets/SpaceDragon/TownDrive/Generated/TownDrive.unity) · [Route receipt](docs/reports/2026-12-21-phase-0/TownDrive.md) · 2378 assigned files
 
 Player target under `unity/SpaceDragon/Builds/` · `TownDriveWindows/TownDrive.exe`
 
@@ -83,7 +83,7 @@ Player target under `unity/SpaceDragon/Builds/` · `RelayRun/Windows/RelayRun.ex
 
 ### 6 · Dogfight
 
-[Oscar · weapons · repair](unity/SpaceDragon/Assets/SpaceDragon/Dogfight/Generated/Dogfight.unity) · [Route receipt](docs/reports/2026-12-21-phase-0/Dogfight.md) · 525 assigned files
+[Oscar · weapons · repair](unity/SpaceDragon/Assets/SpaceDragon/Dogfight/Generated/Dogfight.unity) · [Route receipt](docs/reports/2026-12-21-phase-0/Dogfight.md) · 526 assigned files
 
 Player target under `unity/SpaceDragon/Builds/` · `DogfightWindows/SpaceDragonDogfight.exe`
 
@@ -122,7 +122,7 @@ For each affected group, check rights and source, scale, pivots, collisions, mat
 - [ ] **Build stamp & what’s new** · 6 · FirstContact, TownDrive, LukePlayground, LukeArena, RelayRun, Dogfight, LaunchLab, OrbitLab
 - [ ] **Campaign memory** · 6 · FirstContact, TownDrive, RelayRun
 - [ ] **Chapter one, The Hum** · 148 · FirstContact
-- [ ] **Cloud export** · 1 · FirstContact
+- [ ] **Cloud export** · 1 · FirstContact, TownDrive, Dogfight
 - [ ] **Combat sound** · 18 · Dogfight
 - [ ] **Combat, HUD & hazards** · 114 · Dogfight
 - [ ] **District & signals** · 6 · RelayRun

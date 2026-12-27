@@ -5,7 +5,7 @@ on:
     inputs:
       operation:
         type: choice
-        options: [inspect, logs, build, fetch, windows, film, refilm]
+        options: [inspect, logs, windows-logs, build, fetch, windows, export, film, refilm]
         default: inspect
       scene:
         description: Scene for film or refilm in the shared Windows player
@@ -29,7 +29,7 @@ permissions:
 
 jobs:
   read:
-    if: inputs.operation == 'inspect' || inputs.operation == 'logs'
+    if: inputs.operation == 'inspect' || inputs.operation == 'logs' || inputs.operation == 'windows-logs'
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:
@@ -46,7 +46,9 @@ jobs:
           UNITY_ORG_ID: ${{ secrets.UNITY_ORG_ID }}
           UNITY_PROJECT_ID: ${{ secrets.UNITY_PROJECT_ID }}
         run: |
-          if [[ "$OPERATION" == logs && -n "$BUILD_NUMBER" ]]; then
+          if [[ "$OPERATION" == windows-logs ]]; then
+            python3 -B tools/unity/cloud/uba.py logs --windows --number "$BUILD_NUMBER"
+          elif [[ "$OPERATION" == logs && -n "$BUILD_NUMBER" ]]; then
             python3 -B tools/unity/cloud/uba.py logs --number "$BUILD_NUMBER"
           else
             python3 -B tools/unity/cloud/uba.py "$OPERATION"
@@ -55,7 +57,7 @@ jobs:
   player:
     if: >-
       inputs.operation == 'fetch' ||
-      (github.ref == 'refs/heads/build/together' && (inputs.operation == 'build' || inputs.operation == 'windows'))
+      (github.ref == 'refs/heads/build/together' && (inputs.operation == 'build' || inputs.operation == 'windows' || inputs.operation == 'export'))
     concurrency:
       group: ${{ inputs.operation != 'fetch' && 'first-contact-cloud' || format('first-contact-fetch-{0}', inputs.build_number) }}
       cancel-in-progress: false
@@ -88,22 +90,29 @@ jobs:
           dotnet run --project tools/unity/web-player-check
           python3 -B -m unittest discover -s tools/unity/cloud
       - name: Verify the Town Drive and Dogfight exports
-        if: inputs.operation == 'windows'
+        if: (inputs.operation == 'windows' || inputs.operation == 'export')
         run: bash tools/unity/cloud/check-windows.sh
       - name: Prepare the matching Windows player on the existing native target
-        if: inputs.operation == 'windows'
+        if: (inputs.operation == 'windows' || inputs.operation == 'export')
         env:
           UNITY_KEY_ID: ${{ secrets.UNITY_KEY_ID }}
           UNITY_SECRET_KEY: ${{ secrets.UNITY_SECRET_KEY }}
           UNITY_ORG_ID: ${{ secrets.UNITY_ORG_ID }}
           UNITY_PROJECT_ID: ${{ secrets.UNITY_PROJECT_ID }}
           WEB_NUMBER: ${{ inputs.build_number }}
+          OPERATION: ${{ inputs.operation }}
         shell: bash
         run: |
           test "$GITHUB_RUN_ATTEMPT" = 1
-          python3 -u tools/unity/cloud/uba.py windows --web-number "$WEB_NUMBER" --output native.zip | tee usage.txt
+          if [[ "$OPERATION" == export ]]; then
+            # Use the film submission's exact-revision guard. Require both extra
+            # scenes in the resulting archive before offering it for refilm.
+            python3 -u tools/unity/cloud/uba.py film --revision "$GITHUB_SHA" --scene dogfight --output native.zip | tee usage.txt
+          else
+            python3 -u tools/unity/cloud/uba.py windows --web-number "$WEB_NUMBER" --output native.zip | tee usage.txt
+          fi
       - name: Get the exact Unity WebGL player within the project budget
-        if: inputs.operation != 'windows'
+        if: inputs.operation != 'windows' && inputs.operation != 'export'
         env:
           UNITY_KEY_ID: ${{ secrets.UNITY_KEY_ID }}
           UNITY_SECRET_KEY: ${{ secrets.UNITY_SECRET_KEY }}
@@ -128,7 +137,7 @@ jobs:
           echo "SPACE_DRAGON_WEB_COMMIT=$REVISION" >> "$GITHUB_ENV"
         shell: bash
       - name: Play The Hum and reload the Day 2 map in software Chromium
-        if: inputs.operation != 'windows'
+        if: inputs.operation != 'windows' && inputs.operation != 'export'
         env:
           SPACE_DRAGON_WEB_SOFTWARE: '1'
           SPACE_DRAGON_REQUIRE_HUM: ${{ inputs.operation == 'build' && '1' || '0' }}
@@ -140,7 +149,7 @@ jobs:
           curl -fsS --retry 30 --retry-connrefused --retry-delay 1 http://127.0.0.1:5194/space-dragon-unity/ -o /dev/null
           timeout --kill-after=15s 105m node tools/unity/verify-browser.mjs artifacts/unity/first-contact-web
       - name: Verify the chapter frames or the archived First Contact views
-        if: inputs.operation != 'windows'
+        if: inputs.operation != 'windows' && inputs.operation != 'export'
         id: frames
         shell: bash
         run: |
