@@ -2,7 +2,7 @@
 
 [Unity video index](https://github.com/paulmalmquist/space_dragon/tree/lenovo/results/docs/reports/clips) · [Identify the player](../../REVIEW_ENVIRONMENTS.md#which-version-should-i-open)
 
-The index lists the newest available movie for each of the eight routes, independently of newer screenshots. It can contain both cloud and local captures. Compare the scene, player, revision and playback rate. Three.js and Babylon.js are reference labs and stay outside the Unity gallery. Rebuild just the index with `node tools/clip/clip.mjs index ../sd-results` against a local `lenovo/results` worktree.
+The index lists the newest available movie for each route, independently of newer screenshots. It can contain both cloud and local captures. Compare the scene, player, revision and playback rate. Three.js and Babylon.js are reference labs and stay outside the Unity gallery. Rebuild just the index with `node tools/clip/clip.mjs index ../sd-results` against a local `lenovo/results` worktree.
 
 ## Two to three minutes of Unity Windows gameplay at 60 fps
 
@@ -18,7 +18,7 @@ node tools/clip/clip.mjs publish-offline ../sd-results artifacts/film "$BUILD_CO
 `verify-offline` reads the files locally. It checks the build, movie hash, dimensions, frame count and ordered events for each route.
 
 - The Hum begins at the shared title with a disposable campaign. The chapter runs through the map, seven rings, landing, town choice, three bedtime taps and the Day 2 sunrise. The final edit keeps matching picture and audio intervals around all 29 markers. The older standalone bedroom recording still ends at the map.
-- Town Drive keeps both walks, both guided parking lanes, the stop sign, the two road checkpoints, the store pickup and the return home. The recorder pauses from 42 to 380 metres, 450 to 885 metres and 970 to 1,300 metres along the main road. The player continues to simulate and render through all three cuts. The 60 Hz simulation test estimates about 177.4 seconds of footage.
+- Town Drive keeps both walks, both guided parking lanes, the stop sign, the two road checkpoints, the store pickup and the return to the Jog Road checkpoint. The recorder pauses from 42 to 380 metres, 450 to 885 metres and 970 to 1,300 metres along the main road. The player continues to simulate and render through all three cuts. The [verified ECHO trip](../../docs/reports/2026-12-27-cloud-films/README.md#echo--town-drive) runs 177.433 seconds at 60 fps.
 - Dogfight records continuously through several enemy waves, victory and restart. Each take must include the playing engine and wind loops, a recorded roll and a recorded brake. Town Drive must show the spring steering moving in the cabin.
 
 The [verifier](offline-capture.mjs) checks each picture timestamp, allows H.264 frames to arrive out of display order and checks the AAC sample clock through the final frame. It decodes the movie to catch a blank or frozen third and silent audio. The source of the sound comes from the recorder’s report, Unity AudioRenderer, the chapter’s Unity StoryVoice mix or the offline Unity GameVoices mix of Town Drive and Dogfight events. Listen and watch to check how the sound matches the action.
