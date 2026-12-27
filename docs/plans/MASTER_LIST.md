@@ -39,7 +39,7 @@ Values are from the receipts linked in each row's section, read on December 27, 
 | 8 | [DF-10](#g5--dogfight) Dogfight before-and-after clip | 6 | 0 Unity Dogfight comparisons. First Contact has a Windows movie and archived WebGL previews | One 30-second side by side per Dogfight build ([quality loop](quality-loop.md#the-before-and-after-clip)) | Keep the first verified cloud take as the baseline. Compare with the next build |
 | 9 | [DF-06](#g5--dogfight) Recorded flight sound heard | 6 | Five licensed cues in the code, never played in a build | Heard in a build, no 8-bit cue left in flight, mix within 2 dB of the December 25 all-on mix (−23.7 dBFS) *(proposed)* | Prompt 14 with the next Dogfight rebuild |
 | 10 | [TD-01](#g3--town-drive) Street frame spikes | 6 | p95 12.18 ms, but one 63.36 ms frame at 22.33 s and an 88.07 ms transition | No frame over 33 ms in a one-minute sample, slowest 1% under 25 ms ([quality loop](quality-loop.md#motion)) | Find what loads at 22 s; move it earlier (prompt 11 already started this with `SD_TOWN_MOTION`) |
-| 11 | [FC-05](#g2--first-contact-older-route-house-pod-and-space-blocks) / [TD-15](#g3--town-drive) Texture detail | 6 | No tool | About 5 pixels a centimetre indoors up close, 2.5 on the street ([quality loop](quality-loop.md#the-bar-as-things-a-machine-can-check)) | A texel-density check over the scene exports, outside Unity |
+| 11 | [FC-05](#g2--first-contact-older-route-house-pod-and-space-blocks) / [TD-15](#g3--town-drive) Texture detail | 6 | The Hum room median 0.587 px/cm (0.294 estimated on web). The 439 sampled street strips reach 4.923 px/cm at the median | About 5 pixels a centimetre indoors up close, 2.5 on the street ([quality loop](quality-loop.md#the-bar-as-things-a-machine-can-check)) | Inspect the closest chapter props in a player before spending more texture memory. Check buildings separately |
 | 12 | [TD-12](#g3--town-drive) Town Drive cloud build and clip | 6 | Windows recording target wired. No verified clip yet | Same as the Dogfight: a side by side per build | Record the complete trip on the shared Windows export |
 | 13 | [DF-05](#g5--dogfight) Mecha armor panels | 6 | Visible with no shader failure, but held: turning them off improved p95 on both Lenovo passes | Panels on with p95 no worse than all-off plus 0.1 ms *(proposed)* | Measure audio without panels separately, as the Lenovo asked, then cut the panel cost |
 | 14 | [PG-03](#g6--lukes-playground) / [AR-05](#g7--lukes-arena) Hero and arena smoothness meters | 6 | Not built | Jolt does not grow with frame rate, as the Dogfight and Town Drive meters require | Backlog 4 in the quality loop, after the walk meter |
@@ -150,7 +150,7 @@ The places the family plays. Ordered by the story.
 | FC-02 | Load and memory | Under 5 s and 512 MiB on the Lenovo *(proposed)* | M1 | 2.94 s, 305 MiB | MEETS |
 | FC-03 | Photoreal look tier | Ambient occlusion, high dynamic range with ACES, five room probes, 2048 soft shadows; on after a blind vote | M5, M1 | Built behind `SD_HOUSE_LOOK`, off; bake evidence pending | OFF |
 | FC-04 | Living-room models: sofa, TV, desk, shelves | Each wins a blind vote in the game view, then switches on | M5 | Won in Blender staging (both readers, both orders); game-view stills exist in the AURORA clip folder; not voted; off | OFF |
-| FC-05 | Texture detail | About 5 px per cm up close | None yet | No tool | NO TOOL |
+| FC-05 | Texture detail | About 5 px per cm up close | [Export check](../reports/2026-12-27-scene-density/README.md) | The Hum room 0.587 px/cm median across 135,470 triangles. Web estimate 0.294. No rendered sample | BELOW |
 | FC-06 | Every fixed view lit | No fixed view too dark to read *(proposed: judged by M5)* | M5 | The shelves close-up is "very dark" (Lenovo, December 25) | BELOW |
 | FC-07 | Pod, scan and map in the browser | Pod, scan, desk, pause, reload with one reward | M6 | Passed on WebGL #6 (AURORA, `ef58327`) | MEETS (software renderer) |
 | FC-08 | Space Blocks shapes and save | One installation and one note after replay; help clears | M3, M4 | 101 First Contact rule tests, 66 Unity; the Lenovo flagged matching shapes to number keys and the cubby as places a child may need help | MEETS OUTSIDE UNITY · human NOT MEASURED |
@@ -177,7 +177,7 @@ The places the family plays. Ordered by the story.
 | TD-12 | Cloud build and clip | A side by side per build | M6, M7 | No target → selectable Windows target with 158 pinned inputs. No comparison yet | BELOW |
 | TD-13 | Rule tests | All pass | M3, M4 | 128 journey and 6 state tests; 14 of 14 parity groups; 149 Unity on December 25 | MEETS |
 | TD-14 | Day and night skies | Free scanned skies used for light and reflections | M5 | Backlog 7, not started | NOT BUILT |
-| TD-15 | Texture detail | About 2.5 px per cm on the street | None yet | No tool | NO TOOL |
+| TD-15 | Texture detail | About 2.5 px per cm on the street | [Export check](../reports/2026-12-27-scene-density/README.md) | 4.923 px/cm median. All sampled horizontal road, verge, sidewalk, curb top and gutter area across 44 chunks meets the target. Buildings unmeasured | PARTIAL |
 | TD-16 | Shade tree | A lighter tree that wins a vote | M5 | Backlog 5, waiting | NOT BUILT |
 
 ### G4 · Launch and Orbit
@@ -423,3 +423,5 @@ Left for the inbox and ledger's writers, so two sessions don't take the same num
 **SUNRISE · December 27 UTC · Offline film.** RV3-04 to RV3-06 distinguish three full routes from the older ORBIT take and 30-second comparisons. [Capture verification](../../tools/clip/README.md) includes marker order, timestamps, sound, movement and the player stamp.
 
 **SUNRISE · December 27 UTC · LY-01 to LY-03.** The gap falls from 9 to 6 for partial coverage in [nine rule cases](../../tools/unity/contact-statetest/LylaScannerTests.cs). Two chapters now have scan definitions. The remaining chapters, visual cues, sound and in-game timing are open.
+
+**SUNRISE · December 27 UTC · FC-05 and TD-15.** [First measurements](../reports/2026-12-27-scene-density/README.md) replace “no tool”. The combined gap stays at 6 because the room falls short of 5 px/cm. The sampled street surfaces clear 2.5 before mip selection.
