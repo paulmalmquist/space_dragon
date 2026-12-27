@@ -4,6 +4,7 @@ Unity recordings only. Three.js Dogfight and the Babylon.js labs are separate br
 
 | Scene | Latest Unity video here |
 | --- | --- |
+| First Contact | [Windows · ORBIT · a471c25 · 60 fps](https://github.com/paulmalmquist/space_dragon/raw/lenovo/results/docs/reports/clips/2026-12-27T03-02-35-822Z-ORBIT-Unity-Windows-a471c2500f11-first-contact-60fps/ORBIT-Unity-Windows-a471c2500f11-first-contact-60fps.mp4) |
 | The Hum | [Windows · DAYBREAK · 9636292 · 60 fps](https://github.com/paulmalmquist/space_dragon/raw/lenovo/results/docs/reports/clips/2026-12-27T06-17-13-230Z-DAYBREAK-Unity-Windows-963629259ce4-the-hum-60fps/DAYBREAK-Unity-Windows-963629259ce4-the-hum-60fps.mp4) |
 | Town Drive | No Unity video here |
 | Dogfight | No Unity video here |
@@ -12,6 +13,8 @@ Unity recordings only. Three.js Dogfight and the Babylon.js labs are separate br
 | Luke’s Arena | No Unity video here |
 | Launch Lab | No Unity video here |
 | Orbit Lab | No Unity video here |
+
+First Contact follows the bedroom route to the pod and map. The Hum opens in the living room and continues through the rings, bedtime and Day 2.
 
 These are scripted captures. Match the scene, engine and revision before comparing builds. Playback speed does not measure frame time.
 
