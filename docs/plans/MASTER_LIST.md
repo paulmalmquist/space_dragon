@@ -31,18 +31,19 @@ Values are from the receipts linked in each row's section, read on December 27, 
 | 2 | [RV1-03](#r1--the-lenovo-windows-players-and-phase-0) The Lenovo build is current | 9 | The last Lenovo build (`integrate/story-to-build` 5d4d031, December 25) is 99 commits behind `build/together` | The newest code word is built and timed on the Lenovo within a day of its merge *(proposed)* | Paul starts prompt 1 then 11 on the Lenovo, or finishes the [cloud setup](astra/9-unity-in-the-cloud.md#pauls-setup-once) for a Windows target. Only he can |
 | 3 | [HUM-04](#g1--chapter-one-the-hum) Feet stay planted | 9 | No tool measures foot sliding | Planted feet move under 2 cm per step outside cuts *(proposed)* | A walk meter over the recorded cast motion. Another session's branch `claude/gracious-carson-yulsi0` has a "walk meter" in progress (inferred from its commit), so join it rather than start a second |
 | 4 | [HUM-02](#g1--chapter-one-the-hum) Chapter one frame time | 9 | Not measured. Its only full run was under Wine with no graphics card | 95% of frames under 16.7 ms at 1366 × 768 indoors, none over 33 ms in a minute ([quality loop](quality-loop.md#the-bar-as-things-a-machine-can-check)) | Time The Hum with the Phase 0 runner on the next Lenovo or cloud Windows build |
-| 5 | [FC-03](#g2--first-contact-older-route-house-pod-and-space-blocks) / [TD-06](#g3--town-drive) Photoreal look tier on by default | 6 | Built behind `SD_HOUSE_LOOK` and `SD_TOWN_LOOK`, off. Every default scene still has no ambient occlusion and grades in low dynamic range | Tier on, after the fixed views win a blind vote and frame time holds | Lenovo: bake, capture the 17 fixed views on and off, run the blind ballots |
-| 6 | [FC-04](#g2--first-contact-older-route-house-pod-and-space-blocks) / [TD-08](#g3--town-drive) / [DF-08](#g5--dogfight) Eight winning models in the game | 6 | 8 of 8 won blind votes in Blender staging, 0 of 8 switched on | Each one wins again in the real game view and switches on | `SD_NIGHT_MODELS=1` trial captures on the Lenovo, then a vote per slot |
-| 7 | [DF-10](#g5--dogfight) Dogfight before-and-after clip | 6 | 0 side by sides. The only clips are First Contact WebGL previews | One 30-second side by side per Dogfight build ([quality loop](quality-loop.md#the-before-and-after-clip)) | Prompt 13 after the next Dogfight rebuild, or a cloud Dogfight target |
-| 8 | [DF-06](#g5--dogfight) Recorded flight sound heard | 6 | Five licensed cues in the code, never played in a build | Heard in a build, no 8-bit cue left in flight, mix within 2 dB of the December 25 all-on mix (−23.7 dBFS) *(proposed)* | Prompt 14 with the next Dogfight rebuild |
-| 9 | [TD-01](#g3--town-drive) Street frame spikes | 6 | p95 12.18 ms, but one 63.36 ms frame at 22.33 s and an 88.07 ms transition | No frame over 33 ms in a one-minute sample, slowest 1% under 25 ms ([quality loop](quality-loop.md#motion)) | Find what loads at 22 s; move it earlier (prompt 11 already started this with `SD_TOWN_MOTION`) |
-| 10 | [FC-05](#g2--first-contact-older-route-house-pod-and-space-blocks) / [TD-15](#g3--town-drive) Texture detail | 6 | No tool | About 5 pixels a centimetre indoors up close, 2.5 on the street ([quality loop](quality-loop.md#the-bar-as-things-a-machine-can-check)) | A texel-density check over the scene exports, outside Unity |
-| 11 | [TD-12](#g3--town-drive) Town Drive cloud build and clip | 6 | No cloud target, so no clip | Same as the Dogfight: a side by side per build | Add a Town Drive target once a Windows cloud target exists |
-| 12 | [DF-05](#g5--dogfight) Mecha armor panels | 6 | Visible with no shader failure, but held: turning them off improved p95 on both Lenovo passes | Panels on with p95 no worse than all-off plus 0.1 ms *(proposed)* | Measure audio without panels separately, as the Lenovo asked, then cut the panel cost |
-| 13 | [PG-03](#g6--lukes-playground) / [AR-05](#g7--lukes-arena) Hero and arena smoothness meters | 6 | Not built | Jolt does not grow with frame rate, as the Dogfight and Town Drive meters require | Backlog 4 in the quality loop, after the walk meter |
-| 14 | [TD-04](#g3--town-drive) Look-around orbit (Q and E) | 4 | Starts at full speed in one frame (read from code, December 27) | Same meter as the steering: peak jolt under the spring's ceiling at every frame rate | A critically damped spring, as NEBULA did for the steering |
-| 15 | [DF-01](#g5--dogfight) Dogfight frame pacing | 3 | p95 17.04 ms, 1 frame of 41.90 ms in the all-on run | None over 33 ms in a minute | Find the frame at index 128 on the next rebuild |
-| 16 | [LO-03](#g4--launch-and-orbit) / [LO-04](#g4--launch-and-orbit) Launch fixes on by default | 3 | Both won 4 of 4 blind sequences in both orders, still trial switches | Default on | Switch on in the next Lenovo build |
+| 5 | [LY-01 to LY-03](#g11--lylas-scan-across-her-chapters) Lyla's scan marks weak spots and reveals enemy and area information | 9 | Not built. The only scan is The Hum's pod scan: point at the sparkly part three times, with help after ten idle seconds | Every enemy type has a weak spot the scan marks; every enemy and every chapter's open area gives its information as pictures and sound, never text | Write the scan's rules and tests outside Unity on top of The Hum's scanner, ready for CH03's first machine and CH06, where Lyla leads |
+| 6 | [FC-03](#g2--first-contact-older-route-house-pod-and-space-blocks) / [TD-06](#g3--town-drive) Photoreal look tier on by default | 6 | Built behind `SD_HOUSE_LOOK` and `SD_TOWN_LOOK`, off. Every default scene still has no ambient occlusion and grades in low dynamic range | Tier on, after the fixed views win a blind vote and frame time holds | Lenovo: bake, capture the 17 fixed views on and off, run the blind ballots |
+| 7 | [FC-04](#g2--first-contact-older-route-house-pod-and-space-blocks) / [TD-08](#g3--town-drive) / [DF-08](#g5--dogfight) Eight winning models in the game | 6 | 8 of 8 won blind votes in Blender staging, 0 of 8 switched on | Each one wins again in the real game view and switches on | `SD_NIGHT_MODELS=1` trial captures on the Lenovo, then a vote per slot |
+| 8 | [DF-10](#g5--dogfight) Dogfight before-and-after clip | 6 | 0 side by sides. The only clips are First Contact WebGL previews | One 30-second side by side per Dogfight build ([quality loop](quality-loop.md#the-before-and-after-clip)) | Prompt 13 after the next Dogfight rebuild, or a cloud Dogfight target |
+| 9 | [DF-06](#g5--dogfight) Recorded flight sound heard | 6 | Five licensed cues in the code, never played in a build | Heard in a build, no 8-bit cue left in flight, mix within 2 dB of the December 25 all-on mix (−23.7 dBFS) *(proposed)* | Prompt 14 with the next Dogfight rebuild |
+| 10 | [TD-01](#g3--town-drive) Street frame spikes | 6 | p95 12.18 ms, but one 63.36 ms frame at 22.33 s and an 88.07 ms transition | No frame over 33 ms in a one-minute sample, slowest 1% under 25 ms ([quality loop](quality-loop.md#motion)) | Find what loads at 22 s; move it earlier (prompt 11 already started this with `SD_TOWN_MOTION`) |
+| 11 | [FC-05](#g2--first-contact-older-route-house-pod-and-space-blocks) / [TD-15](#g3--town-drive) Texture detail | 6 | No tool | About 5 pixels a centimetre indoors up close, 2.5 on the street ([quality loop](quality-loop.md#the-bar-as-things-a-machine-can-check)) | A texel-density check over the scene exports, outside Unity |
+| 12 | [TD-12](#g3--town-drive) Town Drive cloud build and clip | 6 | No cloud target, so no clip | Same as the Dogfight: a side by side per build | Add a Town Drive target once a Windows cloud target exists |
+| 13 | [DF-05](#g5--dogfight) Mecha armor panels | 6 | Visible with no shader failure, but held: turning them off improved p95 on both Lenovo passes | Panels on with p95 no worse than all-off plus 0.1 ms *(proposed)* | Measure audio without panels separately, as the Lenovo asked, then cut the panel cost |
+| 14 | [PG-03](#g6--lukes-playground) / [AR-05](#g7--lukes-arena) Hero and arena smoothness meters | 6 | Not built | Jolt does not grow with frame rate, as the Dogfight and Town Drive meters require | Backlog 4 in the quality loop, after the walk meter |
+| 15 | [TD-04](#g3--town-drive) Look-around orbit (Q and E) | 4 | Starts at full speed in one frame (read from code, December 27) | Same meter as the steering: peak jolt under the spring's ceiling at every frame rate | A critically damped spring, as NEBULA did for the steering |
+| 16 | [DF-01](#g5--dogfight) Dogfight frame pacing | 3 | p95 17.04 ms, 1 frame of 41.90 ms in the all-on run | None over 33 ms in a minute | Find the frame at index 128 on the next rebuild |
+| 17 | [LO-03](#g4--launch-and-orbit) / [LO-04](#g4--launch-and-orbit) Launch fixes on by default | 3 | Both won 4 of 4 blind sequences in both orders, still trial switches | Default on | Switch on in the next Lenovo build |
 
 ## What each part serves
 
@@ -63,6 +64,7 @@ Every row below points to one of these by its tag.
 | **P9** | "Real recorded sound", from "All four" | SD-157, [ledger](../project/IDEA_LEDGER.md) |
 | **P10** | "Those mini games are not helpful and not really part of the overall vision" and "Just please make the game" | [Decision](../decisions/2026-12-25-just-make-the-game.md), SD-156 |
 | **P11** | The two December 27 asks above: measurable standards, and deprecation candidates "so we avoid this confusion" | This page |
+| **P12** | "Lyla scans weak spots and reveals information about enemies and areas" (December 27) | This page, [G11](#g11--lylas-scan-across-her-chapters) |
 
 ### The confirmed vision and story
 
@@ -90,6 +92,7 @@ Every row below points to one of these by its tag.
 | **CH09** The Answer: assembly, first flight, the street encounter | [Chapter 9](../story/storybook/CH09_THE_ANSWER.md) | G4 Launch and Orbit, G5 Dogfight |
 | **ACT II travel** The Gravel Run and the other lanes between worlds | [Front to back](../story/SPACE_DRAGON_FRONT_TO_BACK.md) | G5 Dogfight |
 | **ACT II vault** Luke's stealth among sleeping Tidy-bots | [Handoff test labs](STORY_TO_BUILD_HANDOFF.md#4-test-environments) | G7 Arena |
+| **Lyla's chapters** CH01 (scans the Core), CH03 (learns Scan), CH06 Parking Lot Chase (she leads; inside-scan), CH11 (scan from the sky in the first alley-oop), CH13 The Canal Gates (she leads) | [Storybook](../story/storybook/README.md), [suit abilities](../story/SUIT_REVEALS_AND_STARTING_ABILITIES.md) | G11, built inside each chapter |
 
 CH02 The Passenger, the first mission, has no scene yet. That's story work, not quality work, so it isn't in the gap table.
 
@@ -252,6 +255,20 @@ The places the family plays. Ordered by the story.
 
 **What it is:** a brief, never built ([brief](DADS_DOJO_BRIEF.md)). **Purpose:** Dad's blade and repulsors at an AAA bar. **Serves:** V9. SD-156 says abilities are built inside the chapter that uses them, so a separate Dojo is [candidate D8](#candidates-for-deprecation). No sub-features are measured until a chapter needs the blade.
 
+### G11 · Lyla's scan, across her chapters
+
+**What it is:** Lyla's suit ability, built inside the chapters that use it (SD-156), not a lab of its own. **Purpose:** in Paul's words (P12), "Lyla scans weak spots and reveals information about enemies and areas". **Serves:** P12; CH01, CH03, CH06, CH11 and CH13; the team-ups Lost and Found, Scout and Sneak and Shared Sight ([team-ups](../story/TEAM_UPS.md)); V4 (results as pictures and sound, never text, per the [suit abilities](../story/SUIT_REVEALS_AND_STARTING_ABILITIES.md)); V9 (weapons only strike the gold, so a weak spot is always on the gold).
+
+| ID | Sub-feature | Standard | Measured by | Today | Status |
+| --- | --- | --- | --- | --- | --- |
+| LY-01 | Marks weak spots | Every enemy type in a chapter has at least one weak spot on its gold that one scan marks with a picture and sound cue, and the mark stays until the spot is hit or the enemy is freed *(proposed)* | M3 rule test over each chapter's enemy list | No enemy has a weak spot | NOT BUILT |
+| LY-02 | Reveals enemy information | A scan shows each enemy's tell and who is held inside the gold (SD-147) as pictures and sound | M3; M5 judges whether the picture reads | Not built | NOT BUILT |
+| LY-03 | Reveals area information | Each chapter's open area has at least three scan targets: a hidden route, a mechanism or a place to remember ("things for Lyla to scan", [storybook](../story/storybook/README.md)) *(proposed: three)* | M3 count per chapter | The Hum has one target, the pod's hologram (three points on it) | BELOW |
+| LY-04 | Never stuck, nothing to read | Help finds the target after ten idle seconds; assisted and independent scans give the same result | M3, M8 | The Hum's scanner helps after ten idle seconds or fourteen seconds of unsuccessful steering ([how it's built](../engineering/THE_HUM.md)) | MEETS OUTSIDE UNITY |
+| LY-05 | Feels instant | The mark appears within 0.3 s of the press, with a scan ring the player can follow *(proposed)* | A timing check like M2 | No tool | NO TOOL |
+| LY-06 | Only authored targets | Scanning anything else gives a small "nothing here" sound and no answer, so it isn't a solve-everything button | M3 | The Hum has a single target, so nothing else can answer (inferred from the scene list) | NOT MEASURED |
+| LY-07 | Shared Sight | Lyla's scan rings show for Luna too, through walls | M3 | Planned in the team-ups | NOT BUILT |
+
 ## Review environments
 
 The places where the game is built, measured, watched and judged.
@@ -385,3 +402,5 @@ Left for the inbox and ledger's writers, so two sessions don't take the same num
 **December 27, 2026.** First version: 10 gameplay and 14 review environments, 89 sub-features with a standard in the tables, plus single standards for R4, R6 and R8, 16 ranked gaps and 14 deprecation candidates. Values read from the December 25 Lenovo receipts, the December 26 and 27 cloud receipts and the code. No game change.
 
 **December 27, 2026, later.** Paul retired 12 of the 14 candidates. The default shortcut now opens Space Dragon Story, the title's Practice button is gone, and the retired documents say so at the top ([decision](../decisions/2026-12-27-retire-side-environments.md)). TT-04 moves to MEETS OUTSIDE UNITY. GitHub refused this session's branch deletion, so the 24 branches are listed for Paul. No change to how the game looks or moves.
+
+**December 27, 2026, Lyla's scan.** Paul: "Lyla scans weak spots and reveals information about enemies and areas." Added as P12 and G11 with seven parts. The only scan in the game today is The Hum's pod scan. LY-01 to LY-03 enter the gap table at rank 5.
