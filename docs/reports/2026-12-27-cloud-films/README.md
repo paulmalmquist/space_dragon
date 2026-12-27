@@ -62,3 +62,5 @@ The shared ECHO Windows #4 player reproduced all 29 DAYBREAK events at the same 
 Unity 6000.6.7f1 recorded 9,959 pictures at 960 × 540 and 7,967,200 stereo sample pairs. Both streams run **165.983 seconds**. The countdown, scan and landing samples include voices, music and effects. The combined track measured −18.5 dBFS mean and −0.4 dBFS peak. Measuring the dialogue margin requires separate voice and backing tracks.
 
 The archive parts, reconstructed movie, published receipt and a fresh Git LFS download at `103e96e` passed their hash checks. The 77,018,208-byte MP4 has SHA-256 `edb964d271bb3c350d20fc416a46465e2602a7bb828ab049dd7cc601f96e2104`.
+
+The two chapter soundtracks also line up. After decoding each movie to mono at 48 kHz, the first second at every marker after the silent title had its strongest cross-correlation at zero samples of delay. The lowest normalized correlation across those 28 windows was 0.998. This checks repeatability between captures.

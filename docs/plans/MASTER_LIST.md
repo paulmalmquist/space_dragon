@@ -107,7 +107,7 @@ CH02 The Passenger, the first mission, has no scene yet. That's story work, not 
 | **M3** Engine-free rule tests and parity harnesses | Game rules step for step | Cloud and GitHub | 358 Dogfight (VECTOR), 108 First Contact, 129 town journey, 22 stamp, others |
 | **M4** Unity EditMode tests | The same in the real engine | Lenovo, cloud build | Last counts December 25 |
 | **M5** Blind ballots ([night shift](../../tools/night_shift/README.md)) | Two fresh agent readers pick between shuffled before and after views, in both orders | Cloud | Readers 10/10 on calibration |
-| **M6** Cloud WebGL verify ([runner](../../tools/unity/verify-hum.mjs)) | Title, pause, eleven beats, Day 2 after reload, one note and saved map | GitHub and Unity Build Automation | [WebGL #7](../reports/2026-12-27-daybreak/README.md) passed the title, full chapter and three reloads |
+| **M6** Cloud WebGL verify ([runner](../../tools/unity/verify-hum.mjs)) | Title, pause, eleven beats, Day 2 after reload, one note and saved map | GitHub and Unity Build Automation | [WebGL #8](../reports/2026-12-27-beacon/README.md#aperture-webgl-8) passed all 11 beats and three reloads |
 | **M7** Clip tool ([clip](../../tools/clip/README.md)) | Scripted 2–3 minute gameplay clips at 60 fps and separate 30-second comparisons | Unity Windows | [DAYBREAK](../reports/2026-12-27-cloud-films/README.md) through flight, bedtime and sunrise |
 | **M8** First-night checks ([receipt](../reports/2026-12-25-first-night/README.md)) | Plays itself, idle run, body-part jumps, speech recognizer on every line | Wine, no graphics card | December 25 |
 | **M10** Screenshot judge ([tool](../../tools/screenshot_judge/README.md)) | Pixel scores for lighting, shadow contact and texture detail per screenshot; the same shot across builds; each original and candidate pair in a build's clip folder. Can only switch a losing swap off | Cloud, outside Unity | [First run](../reports/2026-12-27-screenshot-judge/README.md) on COMET, PULSAR and AURORA |
@@ -250,8 +250,8 @@ The places the family plays. Ordered by the story.
 | ID | Sub-feature | Standard | Measured by | Today | Status |
 | --- | --- | --- | --- | --- | --- |
 | TT-01 | Opens and resumes | Three launches open the title and resume the last stop | M1 rehearsal | Two failed runs on December 25 → [three Windows launches passed](../reports/2026-12-27-daybreak/README.md) | MEETS · Windows #3 |
-| TT-02 | Title leads to The Hum | Same as HUM-11 | M3 | DAYBREAK verified the route through bedtime and the Day 2 map | MEETS · Windows #3 and WebGL #7 |
-| TT-03 | Code word in the corner, F2 for what's new | Show scene, platform, code word and revision in captures. Hide the automatic change list during scripted play | M3 and player frames | [DAYBREAK](../reports/2026-12-27-beacon/README.md) shows the correct corner labels in all eight frames. The notes covered Play once. BEACON passes 29 managed tests | BELOW |
+| TT-02 | Title leads to The Hum | Same as HUM-11 | M3 | DAYBREAK and APERTURE verified the route through bedtime and the Day 2 map | MEETS · Windows #3 and WebGL #7–8 |
+| TT-03 | Code word in the corner, F2 for what's new | Show scene, platform, code word and revision in captures. Hide the automatic change list during scripted play | M3 and player frames | [APERTURE](../reports/2026-12-27-beacon/README.md#aperture-webgl-8) shows the corner label in eight of eight frames. The automatic notes covered zero controls | MEETS (scripted capture) |
 | TT-04 | No practice menu | Nothing offered to play but the story (SD-156) | M3 (`FrontDoorMenuTests`) | Practice button removed December 27; 108 campaign tests pass; not seen in a build | MEETS OUTSIDE UNITY |
 
 ### G10 · Dad's Dojo
@@ -293,10 +293,10 @@ The places where the game is built, measured, watched and judged.
 
 | ID | Sub-feature | Standard | Today | Status |
 | --- | --- | --- | --- | --- |
-| RV2-01 | WebGL builds pass | Each requested manual build passes | #1 to #3 failed on compile errors; #4 to [#7](https://github.com/paulmalmquist/space_dragon/actions/runs/52057315100) passed | MEETS |
+| RV2-01 | WebGL builds pass | Each requested manual build passes | #1 to #3 failed on compile errors. #4 through [#8](https://github.com/paulmalmquist/space_dragon/actions/runs/52073839898) passed | MEETS |
 | RV2-02 | Windows target timed | M1 numbers from a cloud Windows player | [6,178 intervals](../reports/2026-12-27-hum-timing/README.md) at 512 × 288. [BEACON desk](../reports/2026-12-27-beacon/README.md) · 169 WARP intervals at 1366 × 768, p95 379.91 ms. Physical check pending | REFERENCE ONLY |
-| RV2-03 | Scenes covered | Every gameplay environment has a target | [Windows #3](https://github.com/paulmalmquist/space_dragon/actions/runs/52057192393) verified the shared title, The Hum, Town Drive and Dogfight. WebGL #7 played The Hum through Day 2 | BELOW |
-| RV2-04 | Inside the monthly limit | Under 150 build minutes a month | [124 minutes through Windows #5](https://github.com/paulmalmquist/space_dragon/actions/runs/52071619172), 26 left at that point | MEETS |
+| RV2-03 | Scenes covered | Every gameplay environment has a target | [Windows #3](https://github.com/paulmalmquist/space_dragon/actions/runs/52057192393) verified the shared title, The Hum, Town Drive and Dogfight. WebGL #7 and #8 played The Hum through Day 2 | BELOW |
+| RV2-04 | Inside the monthly limit | Under 150 build minutes a month | [138 minutes through WebGL #8](https://github.com/paulmalmquist/space_dragon/actions/runs/52073839898), 12 left | MEETS |
 
 ### R3 · Before-and-after clips
 
@@ -305,7 +305,7 @@ The places where the game is built, measured, watched and judged.
 | ID | Sub-feature | Standard | Today | Status |
 | --- | --- | --- | --- | --- |
 | RV3-01 | Dogfight side by side | One per Dogfight build, 1920 × 540 at 30 fps, 30 s | 0 | NOT BUILT |
-| RV3-02 | First Contact preview | Retain earlier browser previews and use new WebGL builds for stills | [Eight DAYBREAK stills](https://github.com/paulmalmquist/space_dragon/tree/lenovo/results/docs/reports/clips/2026-12-27T05-14-15-067Z-DAYBREAK-Unity-WebGL-963629259ce4-first-contact) show the title through the saved Day 2 map. [The announcement obscures Play](../reports/2026-12-27-beacon/README.md) | PARTIAL |
+| RV3-02 | First Contact preview | Retain earlier browser previews and use new WebGL builds for stills | [Eight APERTURE stills](https://github.com/paulmalmquist/space_dragon/tree/lenovo/results/docs/reports/clips/2026-12-27T07-37-10-062Z-APERTURE-Unity-WebGL-8774d5340173-first-contact) show Play, the family flying over water and the saved Day 2 map. Earlier previews retained | MEETS |
 | RV3-03 | First Contact offline recording | 2–3 minutes at 60 fixed steps a second with game sound | [ORBIT · Windows #2](../reports/2026-12-27-offline-capture/README.md) · 9,607 frames, 160.117 seconds, bedroom through map | MEETS (capture) |
 | RV3-04 | The Hum through Day 2 | 2–3 minutes at 60 fixed steps with sound and 29 chapter markers | [DAYBREAK #3 and ECHO #4](../reports/2026-12-27-cloud-films/README.md#echo--the-hum) each verified 9,959 frames, 165.983 s, all 29 markers and stereo game audio | MEETS |
 | RV3-05 | Town Drive full trip | 2–3 minutes at 60 fixed steps with sound and moving spring steering | The #3 listener failed. ECHO #4 recording in progress | NOT MEASURED |
@@ -456,3 +456,5 @@ Left for the inbox and ledger's writers, so two sessions don't take the same num
 **BEACON · December 27 UTC · TD-08, DF-08, RV7-02 and RV2.** [Windows #5](../reports/2026-12-27-beacon/README.md) takes Unity review coverage from four to eight. Seven preferred and zero switched on. The adoption gap stays at 6. The full-minute desk check ran on WARP only.
 
 **ECHO · December 27 UTC · HUM-01 and RV3-04.** The [second chapter movie](../reports/2026-12-27-cloud-films/README.md#echo--the-hum) reached sunrise at the same frame as DAYBREAK. The earlier live Windows player completed all 11 beats in 342.73 seconds. The physical build is now 222 commits behind the sampled integration. RV1-03 stays at 9.
+
+**APERTURE · December 27 UTC · TT-03, RV2 and RV3-02.** [WebGL #8](../reports/2026-12-27-beacon/README.md#aperture-webgl-8) reduced obstructed captures from one to zero in the same eight views. Three reloads kept flight, the Day 2 card and the saved map in order. Project use reached 138 of 150 minutes.
