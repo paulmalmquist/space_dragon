@@ -10,11 +10,15 @@ export async function verifyHum({ page, canvas, report, snapshot, stage, screens
   const tomorrow = { story:true, day:2, next:'Blocks', pieces:1, notes:1 };
   expect(report.initial).toMatchObject(first);
   expect(report.initial.performance.platform).toBe('WebGLPlayer');
+  // The menu accepts keys even when the build notes cover the entire title.
+  if (process.env.SPACE_DRAGON_REQUIRE_HUM === '1' || 'stampOnly' in report.initial)
+    expect(report.initial.stampOnly, 'Scripted play needs the corner stamp alone').toBe(true);
   const read = async () => {
     const state = await snapshot();
     expect(report.errors).toEqual([]);
     expect(report.externalRequests).toEqual([]);
     expect(state.saveFailed, 'The host reported a save failure').toBe(false);
+    if ('stampOnly' in report.initial) expect(state.stampOnly).toBe(true);
     return state;
   };
   const wait = async (expected, timeout=180000) => {
@@ -42,6 +46,12 @@ export async function verifyHum({ page, canvas, report, snapshot, stage, screens
     await expect.poll(() => canvas.evaluate(element => element.width), {timeout:60000}).toBe(640);
   }
   await stage('Playing The Hum from the story title');
+  if (!('stampOnly' in report.initial)) {
+    // Archived DAYBREAK players predate the query flag and 12 s notice probe.
+    await page.waitForTimeout(13000);
+  }
+  await expect.poll(async () => (await read()).frame, {timeout:60000}).toBeGreaterThan(report.initial.frame);
+  expect(await read()).toMatchObject(first);
   await screenshot('title.png');
   await play();
   const beats = ['chapter','countdown','walk-out','lift','shield','climb','puddle','unfold','flight','home','goodnight'];
@@ -67,7 +77,7 @@ export async function verifyHum({ page, canvas, report, snapshot, stage, screens
       await screenshot('map.png');
     }
     if (beat >= 8) expect(current).toMatchObject({podOpened:true, mapOnline:true});
-    if (beat === 8 || beat === 10) {
+    if (beat === 10) {
       await expect.poll(async () => (await read()).beatSeconds, {timeout:180000}).toBeGreaterThan(5);
       await screenshot(name+'.png');
     }
@@ -79,7 +89,22 @@ export async function verifyHum({ page, canvas, report, snapshot, stage, screens
       await restart(flight);
       await wait({...first, controlsReady:true, dayCard:false});
       await play();
-      report.resumedFlight = await wait({...expected, podOpened:true, mapOnline:true, pieces:0, paused:false}, 300000);
+      // A restart at the prologue must fail immediately, even if a quick
+      // player could reach flight again within the timeout.
+      await expect.poll(async () => {
+        const state = await read();
+        if (state.scene !== 'FirstContact' || state.panel !== 'Playing' || !state.controlsReady || !(state.beat >= 0))
+          return false;
+        report.resumedFlight = state;
+        return true;
+      }, {timeout:300000, intervals:[250, 500]}).toBe(true);
+      expect(report.resumedFlight).toMatchObject({...expected, podOpened:true, mapOnline:true, pieces:0, paused:false});
+      // Five seconds shows the family hovering in the yard. Wait for the
+      // resumed flight to be over the town before taking its still.
+      await expect.poll(async () => (await read()).beatSeconds, {timeout:600000}).toBeGreaterThan(32);
+      report.aloft = await read();
+      expect(report.aloft).toMatchObject(expected);
+      await screenshot('flight.png');
     }
   }
   const title = {...tomorrow, scene:'FrontDoor', panel:'Title', dayCard:true, controlsReady:true};

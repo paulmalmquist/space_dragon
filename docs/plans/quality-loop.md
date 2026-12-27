@@ -111,6 +111,7 @@ Paul asked on December 26: "Ok in the test lab when I watch it.. can you put a c
 | DAYBREAK | [Safe resume and installation retry](../reports/2026-12-27-daybreak/README.md) | SUNRISE | Waiting |
 | SOLSTICE | [Smoother last steps](../reports/2026-12-27-solstice/README.md) | DAYBREAK | Waiting |
 | ECHO | Game audio on the 60 fps picture clock for Town Drive and Dogfight | SOLSTICE | Waiting |
+| BEACON | [Readable build notes and clear title pictures](../reports/2026-12-27-beacon/README.md) | ECHO | Waiting |
 
 ## The before-and-after clip
 
@@ -248,3 +249,5 @@ SD-155 is in the ledger and the inbox now, pointing here for Paul's words. Still
 **ECHO · December 27 UTC · Sound recovery.** The two affected recording pilots now feed the same clips and live sound events to an offline stereo mix on the picture clock. The film report requires Unity GameVoices. Pan and low-pass filtering approximate the native mix. Ordinary play uses the original Unity output. The [five flight recordings](../../unity/SpaceDragon/Assets/SpaceDragon/Dogfight/Imported/AudioOpen/AUDIO_CREDITS.md) and existing effect bank keep their licenses. No new media, drivers or audio settings.
 
 **December 27 UTC · Windows #3.** DAYBREAK passed the [Windows rehearsal](https://github.com/paulmalmquist/space_dragon/actions/runs/52059117056) with two cold restarts, one sunrise and a playable map. HUM-11 drops from 3 to 0. TT-01 and TT-02 pass in the player. HUM-02 remains at 9 for hardware timing. ECHO checks 800 stereo samples per picture before encoding. The ten original flight and combat WAVs passed the decoder and sample count check. No new assets or licenses.
+
+**BEACON · December 27 UTC · TT-03.** The [DAYBREAK title](../reports/2026-12-27-beacon/README.md) had a clipped announcement over Play. Web captures now request only the stamp. The regular F2 panel scrolls above it. The stamp tests grew from 22 to 29. No new assets.

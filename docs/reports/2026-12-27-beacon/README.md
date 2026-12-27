@@ -1,0 +1,15 @@
+# BEACON · See Play on the title screen
+
+December 27, 2026 · TT-03, RV2, RV3-02
+
+## What the player showed
+
+[DAYBREAK WebGL #7](https://github.com/paulmalmquist/space_dragon/actions/runs/52057315100) used commit `963629259ce4`, Unity 6000.6.7f1 and 15 build minutes. Project usage reached 104 of 150, leaving 46 at that point. Chromium used SwiftShader. The script played all 11 beats of The Hum, paused and resumed in the living room, then restarted in flight before earning anything. The resumed player reported beat 8 at frame 32. The next reload kept Day 2 with one note and one piece. A third reload opened the playable map without a repeated sunrise or extra reward.
+
+All [eight WebGL stills](https://github.com/paulmalmquist/space_dragon/tree/ccac039f587b3cba6f098e41f92e8d76362cdee6/docs/reports/clips/2026-12-27T05-14-15-067Z-DAYBREAK-Unity-WebGL-963629259ce4-first-contact) matched the downloaded player evidence byte for byte. The corner shows the scene, word, revision and engine. At 640 × 360 the title reported ready at frame 2 with Play covered by the automatic announcement. Its last line ran over the stamp. The flight still at five seconds shows the yard before takeoff. These are real defects in the review sequence despite a successful run.
+
+## What changed
+
+The local WebGL check requests `sdCapture=1`. That single launch skips the automatic announcement without marking it read. It keeps the corner stamp and F2. Normal players can pin the announcement with F2 and scroll long notes above the stamp. New browser runs require the unobstructed stamp, check the first playable beat after restarting and photograph the resumed flight after 32 seconds. Older exports have no stamp probe, so the runner allows their notice to expire.
+
+**Verified outside Unity.** All 29 build note tests and 26 clip tests passed. The Editor reference build passed. The 14 WebGL assemblies compiled in the managed check and all six deliberate regressions were caught. Next check the title and flight against a fresh export. A software route check cannot establish hardware performance.

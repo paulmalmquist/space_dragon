@@ -277,6 +277,15 @@ test('The Hum publisher requires the WebGL chapter, saved sunrise and eight dist
   reject({ restored:{ ...report.restored, dayCard:false } });
   reject({ blocks:{ ...report.blocks, notes:2 } });
   reject({ blocks:{ ...report.blocks, atMap:false } });
+  const initial = { ...report.initial, stampOnly:true };
+  const resumedFlight = { ...report.samples[8].measurement, ...report.map, beat:8, pieces:0, stampOnly:true };
+  const aloft = { ...resumedFlight, beatSeconds:33 };
+  const current = { initial, resumedFlight, aloft, reopened:report.blocks };
+  reject({ ...current, initial:{ ...initial, stampOnly:false } });
+  reject({ ...current, resumedFlight:{ ...resumedFlight, beat:0 } });
+  reject({ ...current, aloft:{ ...aloft, beatSeconds:5 } });
+  reject({ ...current, reopened:{ ...report.blocks, dayCard:true } });
+  reject(current, /title.png/);
   reject({}, /revision differs/, 'a'.repeat(40));
   reject({ clip:webReport().clip }, /eight distinct/);
   reject({ comparisons:[] }, /eight distinct/);

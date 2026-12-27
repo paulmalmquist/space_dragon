@@ -74,7 +74,9 @@ try {
     } finally { await page.keyboard.up(key); }
   };
   await stage('Loading the player');
-  await page.goto(url);
+  const launch = new URL(url);
+  launch.searchParams.set('sdCapture', '1');
+  await page.goto(launch.href);
   await page.waitForFunction(()=>window.__SPACE_DRAGON_UNITY__?.latestSnapshot?.ready && window.__SPACE_DRAGON_UNITY__.latestSnapshot.controlsReady, null, { timeout:180000 });
   report.initial=await snapshot();
   await stage('Controls ready');

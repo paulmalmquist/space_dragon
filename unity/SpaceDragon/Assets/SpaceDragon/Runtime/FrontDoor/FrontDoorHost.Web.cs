@@ -22,7 +22,7 @@ namespace SpaceDragon.FrontDoor
         // Read-only snapshot. Nothing here can advance a beat or write a save.
         [Serializable] sealed class WebSnapshot
         {
-            public bool story = true, ready, controlsReady, paused, dayCard, podOpened, mapOnline, atMap, saveFailed;
+            public bool story = true, ready, controlsReady, stampOnly, paused, dayCard, podOpened, mapOnline, atMap, saveFailed;
             public int frame, beat, day, pieces, notes;
             public float beatSeconds;
             public string panel, scene, next;
@@ -39,6 +39,7 @@ namespace SpaceDragon.FrontDoor
             SDPublishSnapshot(JsonUtility.ToJson(new WebSnapshot
             {
                 frame = Time.frameCount, ready = ready, controlsReady = ready && !resuming,
+                stampOnly = BuildStamp.BuildStampOverlay.StampOnly,
                 saveFailed = retrySave || sceneBlocked || StoryBridge.SaveBlocked || campaign == null || campaign.NeedsRecovery,
                 panel = panel.ToString(), paused = panel == DoorPanel.Paused,
                 scene = SceneManager.GetActiveScene().name,
