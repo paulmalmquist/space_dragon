@@ -170,13 +170,19 @@ test('home launcher, retry, reload and return preserve existing checkpoints; ass
   const requests: string[] = [], failures: string[] = [];
   page.on('request', request => { if (/^https?:/.test(request.url())) requests.push(request.url()); });
   page.on('response', response => { if (response.status() >= 400) failures.push(`${response.status()} ${response.url()}`); });
+  // First Contact gives a hint after a few idle seconds, and a slow computer can still be clicking the link then.
+  // So note the checkpoint as the Dogfight finds it, before any of its own code runs.
+  await page.addInitScript(() => {
+    if (location.pathname.includes('dogfight') && !sessionStorage.getItem('found'))
+      sessionStorage.setItem('found', JSON.stringify({ ...localStorage }));
+  });
   await page.goto('./');
   await page.getByRole('button', { name: 'Play quietly', exact: true }).click();
   await page.keyboard.press('Space');
-  const saved = await page.evaluate(() => ({ ...localStorage }));
-  expect(Object.keys(saved)).toContain('space-dragon.checkpoint.v2');
   await page.getByRole('link', { name: 'Dogfight Lab' }).click();
   await expect(page.locator('#game')).toHaveAttribute('data-ready', 'true', { timeout: 30_000 });
+  const saved = await page.evaluate(() => JSON.parse(sessionStorage.getItem('found')!));
+  expect(Object.keys(saved)).toContain('space-dragon.checkpoint.v2');
   await page.keyboard.press('Enter');
   await page.keyboard.press('Escape');
   await page.getByRole('button', { name: 'Restart encounter', exact: false }).click();
