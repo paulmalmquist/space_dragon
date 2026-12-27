@@ -5,6 +5,7 @@ from pathlib import Path
 import subprocess
 import sys
 import tempfile
+import time
 
 from film import unpack
 from uba import SHA, Stop
@@ -41,17 +42,62 @@ def measure(data):
     return len(intervals), p95, sum(v > 33 for v in intervals)
 
 
+def fit_player(game):
+    """Fit just this process's borderless window on the disposable Windows runner.
+    Unity can clamp an initial -screen-width to the desktop. Never change the
+    desktop mode or relax the player's independent focus and resolution gate.
+    """
+    import ctypes as c
+    from ctypes import wintypes as win
+
+    user = c.windll.user32
+    user.GetForegroundWindow.restype = win.HWND
+    previous = None
+
+    @c.WINFUNCTYPE(win.BOOL, win.HWND, win.LPARAM)
+    def find(handle, _):
+        nonlocal previous
+        hwnd, pid = win.HWND(handle), win.DWORD()
+        user.GetWindowThreadProcessId(hwnd, c.byref(pid))
+        if pid.value != game.pid or not user.IsWindowVisible(hwnd):
+            return True
+        name = c.create_unicode_buffer(100)
+        user.GetClassNameW(hwnd, name, len(name))
+        rect = win.RECT()
+        if name.value != "UnityWndClass" or not user.GetClientRect(hwnd, c.byref(rect)):
+            return True
+        size = (rect.right, rect.bottom)
+        focused = user.GetForegroundWindow() == handle
+        if previous != (size, focused):
+            previous = (size, focused)
+            print("Unity window", *size, "foreground", focused, flush=True)
+        if size != (1366, 768):
+            user.SetWindowPos(hwnd, None, 0, 0, 1366, 768, 0x4004)  # async, keep Z-order
+        if not focused:
+            user.SetForegroundWindow(hwnd)
+        return False
+
+    deadline = time.monotonic() + 240
+    while game.poll() is None:
+        if time.monotonic() >= deadline:
+            game.kill()
+            raise Stop("Desk benchmark timed out.")
+        user.EnumWindows(find, 0)
+        time.sleep(.25)
+
+
 def check(revision):
     if not SHA.fullmatch(revision):
         raise Stop("Expected a full player revision.")
     with tempfile.TemporaryDirectory() as scratch:
         root = Path(scratch).resolve()
         player, stamp = unpack(Path("native.zip"), revision, root / "player")
-        result = subprocess.run([str(player), "-force-d3d11", "-force-driver-type-warp",
+        with subprocess.Popen([str(player), "-force-d3d11", "-force-driver-type-warp",
                                  "-screen-fullscreen", "0", "-screen-width", "1366", "-screen-height", "768",
                                  "-popupwindow", "-logFile", str(root / "player.log"), "-storyOff",
                                  "--space-dragon-benchmark", str(root), "--home-review"],
-                                cwd=player.parent, timeout=240, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+                                cwd=player.parent, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL) as result:
+            fit_player(result)
         path = root / "native-home-measurements.json"
         if not path.is_file() or path.stat().st_size > 8 * 1024**2:
             raise Stop("Missing or oversized home report.")
