@@ -66,7 +66,10 @@ namespace SpaceDragon.TownDrive.Runtime
             Active = true;
             // Software rendering can take seconds for a single game step.
             // Pace the offline mirror by game time, including cuts in the trip.
-            double now = OfflineFilm.Requested("town-drive") ? Time.timeAsDouble : Time.realtimeSinceStartupAsDouble;
+            double now = Time.realtimeSinceStartupAsDouble;
+#if UNITY_STANDALONE_WIN && !UNITY_EDITOR
+            if (OfflineFilm.Requested("town-drive")) now = Time.timeAsDouble;
+#endif
             if (now < nextCaptureAt) return;
             // A slow frame never queues a burst of missed mirror captures.
             nextCaptureAt = now + CaptureInterval;
