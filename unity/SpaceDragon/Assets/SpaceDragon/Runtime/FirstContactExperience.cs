@@ -11,6 +11,7 @@ namespace SpaceDragon.FirstContact
     public sealed class FirstContactRuntimeSnapshot
     {
         public bool ready;
+        public int frame;
         public bool reflectionReady;
         public string reflectionStatus;
         public int reflectionCaptureRequests;
@@ -119,6 +120,7 @@ namespace SpaceDragon.FirstContact
         private Quaternion introEndRotation;
 
         public bool IsVisualReady => initialized && reflectionReady;
+        internal bool HomeDetailReady => home != null && home.isActiveAndEnabled && NearDesk;
 
         // Optional host injection between Awake and Start. A standalone launch
         // continues to use the original store and the scene's own controls.
@@ -192,7 +194,7 @@ namespace SpaceDragon.FirstContact
             var checkpoint = nativeBenchmarkRun ? new FirstContactCheckpoint() : storage.Load();
             progress = FirstContactProgress.Restore(checkpoint);
             if (storyStore != null) StoryCheckpoint = FirstContactProgress.Restore(checkpoint);
-            if (!nativeBenchmarkRun)
+            if (!nativeBenchmarkRun || FirstContactNativeBenchmark.HomeReview)
             {
                 home = ContactHome.Install(transform, gameplayCamera);
                 home?.SetMapActive(progress.MapOnline);
@@ -203,9 +205,12 @@ namespace SpaceDragon.FirstContact
                 sound = new ContactSound(gameObject);
                 projection = new ContactProjection(podRoot, gameplayCamera);
             }
+#if UNITY_EDITOR || UNITY_STANDALONE_WIN
+            // Only the native player and the Editor have the chapter files and shot list.
             string pictures = StoryShots.Argument("-storyShots");
             if (pictures != null) { StartCoroutine(StoryShots.Take(gameplayCamera, pictures, player.transform)); return; }
             if (storyStore == null && StoryNight.Wanted) { StoryNight.Begin(gameplayCamera, player.transform); return; }
+#endif
             movement = new FirstContactPlayer(player, gameplayCamera, podRoot, playerPose);
             if (storyStore != null) SetStoryOptions(storySound, reducedMotion);
             if (checkpoint.hasPosition)
@@ -683,6 +688,13 @@ namespace SpaceDragon.FirstContact
             if (!initialized || (shot != "home" && shot != "arrival" && shot != "reveal")) return;
             EnableBenchmarkMode(true);
             benchmarkShot = shot;
+            if (FirstContactNativeBenchmark.HomeReview && shot == "home")
+            {
+                // Measure the opening desk view inside the installed house.
+                gameplayCamera.transform.SetPositionAndRotation(introPosition, introRotation);
+                metrics.Reset();
+                return;
+            }
             // Match the Babylon scene's numerical orbit and vertical field of view.
             // Renderer screenshots must still be checked before claiming visual equivalence.
             float alpha = shot == "reveal" ? -Mathf.PI / 2.2f : -Mathf.PI / 2.6f;
@@ -716,7 +728,7 @@ namespace SpaceDragon.FirstContact
             if (!initialized) return "{\"ready\":false}";
             return JsonUtility.ToJson(new FirstContactRuntimeSnapshot
             {
-                ready = reflectionReady, reflectionReady = reflectionReady, reflectionStatus = reflectionStatus,
+                frame = Time.frameCount, ready = reflectionReady, reflectionReady = reflectionReady, reflectionStatus = reflectionStatus,
                 reflectionCaptureRequests = reflectionCaptureRequests, reflectionCaptureMs = reflectionCaptureMs,
                 phase = progress.Phase.ToString(), paused = progress.Paused, benchmarkMode = benchmarkMode, benchmarkShot = benchmarkShot,
                 scanStored = progress.ScanStored, mapOnline = progress.MapOnline, nearDesk = NearDesk, scanPanel = panel,

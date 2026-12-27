@@ -1,10 +1,31 @@
-# Before-and-after build clip
+# Space Dragon gameplay captures
 
-Each new Dogfight build films the same 30-second flight, and the clip goes side by side with the previous build's. Each half is labeled with its build code word and commit, so you watch what changed instead of hunting for it.
+## First Contact in Unity WebGL
+
+Extract one [cloud build](../../docs/reports/2026-12-26-cloud-targets/README.md) into an empty `unity/SpaceDragon/Builds/Web`. Keep `build-code-word.json` beside `index.html`. Serve the player with `node tools/unity/serve.mjs`. In a second shell, use the build's full Git revision from Unity for `SPACE_DRAGON_WEB_COMMIT` to check the served stamp against that build.
+
+```sh
+export SPACE_DRAGON_WEB_COMMIT="<full SHA from Unity>"
+SPACE_DRAGON_WEB_SOFTWARE=1 SPACE_DRAGON_WEB_CLIP=1 node tools/unity/verify-browser.mjs artifacts/unity/first-contact-web
+```
+
+Software mode uses Playwright's Chromium and checks that SwiftShader rendered the player. For Chrome on a GPU replace `SPACE_DRAGON_WEB_SOFTWARE=1` with `SPACE_DRAGON_FORCE_WEBGL=1`. Add `SPACE_DRAGON_WEB_CHROMIUM=1` to select Playwright's Chromium on a GPU. These browser checks cannot establish Windows performance.
+
+Watch the silent pod-to-map clip and look at the five stills. Check that the game is visible, the labels match and nothing private appears. After a passing run, prepare the [phone page](https://github.com/paulmalmquist/space_dragon/tree/lenovo/results/docs/reports/clips) in a separate, up-to-date worktree on `lenovo/results`.
+
+```sh
+node tools/clip/clip.mjs publish-web ../sd-results artifacts/unity/first-contact-web
+```
+
+The command checks the saved game state after reload, matches the media hashes, and uses ffmpeg and ffprobe to reject blank or frozen captures and unexpected audio. Each filename includes the player's code word, Unity WebGL and the short revision. The six original files and `first-contact.json` go into a new folder under `docs/reports/clips`. Both publishing commands keep First Contact and Dogfight together in the index. Commit and push only the new folder and the updated clips README on `lenovo/results`. The local report, failure images and playable download stay out of the public index.
+
+## Dogfight in Unity Windows
+
+Each new Dogfight build films the same 30-second flight, and the clip goes side by side with the previous build's. Each half is labeled with its engine, build code word and commit.
 
 **Tracking:** SD-155, the [quality loop](../../docs/plans/quality-loop.md#the-before-and-after-clip) · Lenovo step in [Astra prompt 13](../../docs/plans/astra/13-build-clip-on-the-lenovo.md)
 
-## How the flight stays the same
+### How the flight stays the same
 
 - The flight is `FlightPath.Choreography()` in `Runtime/Dogfight/FlightPath.cs`: one input frame per game frame, 900 frames at 30 a second. It banks each way, rolls both ways, climbs on boost, brakes, turns hard, flies an S-curve and uses the breath, a missile and the wingman, firing in between. `FlightPathTests` pins it.
 - The development player flies it with `-phase0Route clip`. With `-phase0Film`, the existing [probe](../../unity/SpaceDragon/Assets/SpaceDragon/PhaseZeroProbe.cs) fixes the step at exactly 1/30 s and saves every frame and the game's own sound mix. The clip pilot waits a fixed number of frames, never real time, before it starts. So the old and the new build get the same keys at the same game times. Enemy waves use a seeded random number generator.
@@ -13,7 +34,7 @@ Each new Dogfight build films the same 30-second flight, and the clip goes side 
 
 What can still differ between the halves, and should: anything a change in the game itself caused, such as a new turn rate that takes the dragon somewhere else.
 
-## Commands
+### Commands
 
 Run on the Windows machine that built the Dogfight player, from the repository root, with Node 24 and ffmpeg (or `FFMPEG_PATH` and `FFPROBE_PATH`).
 
@@ -37,11 +58,11 @@ node tools/clip/clip.mjs publish ..\sd-results   # into the lenovo/results workt
 
 To record a new path from the reactive autopilot, run the player with `-phase0Probe -phase0Route dogfight -phase0Film -phase0RecordPath C:\path\flight.csv`. Record it at the fixed film step, or the replay's timing differs. Spelling letters during a breath charge are saved only where they are flight keys, so check the replay.
 
-## Labels
+### Labels
 
 The label's code word and commit come from `build-code-word.json`, which the [build stamp](../../docs/plans/quality-loop.md#code-words) writes beside each player after a build. That also names the right commit for an older player kept in `Space Dragon players`. Without it, the clip uses the checkout's HEAD and `NO CODE WORD`.
 
-## Where clips go
+### Where clips go
 
 Each clip is made in `artifacts/clips/<date>-<commit>/`, which git ignores: `dogfight.mp4`, `clip.json` (commit, code word, path, restarts, player identity, any player errors), and after a comparison `side-by-side-<old>-to-<new>.mp4` with `side-by-side.json`. The side by side is 1920 × 540, 30 seconds, with the new build's sound, plus a silent animated WebP preview under 5 MB, which needs ffmpeg with libwebp. A clip is never overwritten.
 

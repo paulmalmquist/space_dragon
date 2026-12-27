@@ -1,0 +1,236 @@
+"""Offline v2 fixtures. No service account or Unity Editor required."""
+import contextlib
+from datetime import datetime, timezone
+import io
+import json
+from pathlib import Path
+import tempfile
+import unittest
+from unittest.mock import Mock, patch
+from urllib.error import HTTPError
+import zipfile
+
+import uba
+
+
+def response(data, status=200, **headers):
+    body = io.BytesIO(data if isinstance(data, bytes) else json.dumps(data).encode())
+    body.status = status
+    body.headers = headers
+    return body
+
+
+def client():
+    api = uba.Unity(dict(zip(uba.CONFIG, ["key-id", "TopSecret", "org-example", "project-example"])))
+    api.http.open = Mock()
+    return api
+
+
+class Logs(unittest.TestCase):
+    def test_redacted_and_deduplicated(self):
+        api = client()
+        line = b"C:\\Users\\private\\Assets\\Game.cs(7,3): error CS0246: 'UnityEditor' ::error::\n"
+        data = (b"Authorization: Basic private\n" + line * 2 +
+                b"error CS0220: 'TopSecret'\nerror CS0270: https://example.org/?sig=secret\n")
+        api.http.open.side_effect = [response(data) for _ in range(3)]
+        with contextlib.redirect_stdout(io.StringIO()) as out:
+            uba.logs(api)
+        self.assertEqual(out.getvalue().count("Game.cs:7:3 CS0246 UnityEditor"), 3)
+        self.assertNotRegex(out.getvalue(), "private|::|TopSecret|https|secret")
+        for i, call in enumerate(api.http.open.call_args_list, 1):
+            req = call.args[0]
+            self.assertEqual(req.full_url, uba.API + api.builds + f"/{i}/log?redirect=none&withHtml=false")
+            self.assertEqual(req.get_method(), "GET")
+            self.assertEqual(req.get_header("Authorization"), api.auth)
+
+    def test_continues_after_error(self):
+        api = client()
+        api.http.open.side_effect = HTTPError("private", 403, "private", {}, None)
+        with contextlib.redirect_stdout(io.StringIO()) as out, self.assertRaises(uba.Stop):
+            uba.logs(api)
+        self.assertEqual(api.http.open.call_count, 3)
+        self.assertNotIn("private", out.getvalue())
+
+    def test_missing_configuration_fails_closed(self):
+        with self.assertRaises(uba.Stop):
+            uba.Unity({})
+
+    def test_non_compiler_errors_never_print_raw_messages(self):
+        api = client()
+        api.http.open.side_effect = [response(b"error: wasm-ld undefined symbol TopSecret\n")]
+        with contextlib.redirect_stdout(io.StringIO()) as out:
+            uba.diagnostics(api, 4)
+        self.assertIn("WebGL linker", out.getvalue())
+        self.assertNotIn("TopSecret", out.getvalue())
+
+
+SHA = "abc0" * 10
+URL = "https://storage.googleapis.com/example/build.zip?signature=private"
+
+
+def history(*rows, total=None):
+    count = len(rows) if total is None else total
+    return response(rows, **{"Content-Range": f"items 0-{len(rows) - 1}/{count}"})
+
+
+def item(**kwargs):
+    return dict({
+        "build": 4, "buildtargetid": uba.TARGET, "scmBranch": uba.BRANCH,
+        "buildStatus": "success", "requestedRevision": SHA, "lastBuiltRevision": SHA,
+        "finished": datetime.now(timezone.utc).isoformat(), "billableTimeInSeconds": 61,
+        "links": {"download_primary": {"href": URL}},
+    }, **kwargs)
+
+
+def target(**changes):
+    settings = {
+        "scm": {"branch": "build/unity-cloud", "subdirectory": "unity/SpaceDragon"},
+        "operatingSystemSelected": "windows", "machineTypeLabel": "win11_micro_v1",
+        "remoteCacheStrategy": "library", "autoBuild": False,
+        "advanced": {"unity": {"preExportMethod": "SpaceDragonCloud.PreExport"}},
+    }
+    return response({"buildtargetid": uba.TARGET, "platform": "webgl",
+                     "enabled": True, "settings": settings | changes})
+
+
+def targets():
+    return [
+        response([{"buildtargetid": uba.TARGET}, {"buildtargetid": uba.WINDOWS}]),
+    ]
+
+
+def start():
+    return [target(), *targets(), history(item(build=1)), response([item(buildStatus="queued")], 202)]
+
+
+class Builds(unittest.TestCase):
+    def setUp(self):
+        self.api = client()
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.output = Path(tmp.name) / "test.zip"
+        self.capture = contextlib.redirect_stdout(io.StringIO())
+        self.out = self.capture.__enter__()
+        self.addCleanup(self.capture.__exit__, None, None, None)
+
+    def run_build(self, *responses):
+        self.api.http.open.side_effect = responses
+        uba.build(self.api, SHA, self.output)
+
+    def requests(self):
+        return [call.args[0] for call in self.api.http.open.call_args_list]
+
+    @patch("uba.time.sleep")
+    def test_single_pinned_submission_and_separate_artifact_request(self, sleep):
+        archive = io.BytesIO()
+        with zipfile.ZipFile(archive, "w") as zip_file:
+            zip_file.writestr("Player/index.html", "game")
+        self.run_build(*start(), response(item(buildStatus="started")), response(item()),
+                       history(item(build=1), item()), response(archive.getvalue()))
+        sleep.assert_called_once()
+        requests = self.requests()
+        self.assertEqual(requests.pop(), URL)
+        self.assertEqual([r.get_method() for r in requests].count("POST"), 1)
+        self.assertEqual(json.loads(requests[3].data), {"commit": SHA, "branch": "build/together"})
+        self.assertEqual(requests[3].full_url, uba.API + self.api.builds)
+        self.assertEqual(self.output.read_bytes(), archive.getvalue())
+        self.assertNotIn("signature", self.out.getvalue())
+
+    def test_declines_unsafe_starts_before_posting(self):
+        for cases in (
+            [target(remoteCacheStrategy="boostdisk")],
+            [target(machineTypeLabel="paid")], [target(ccdEnabled=True)],
+            [target(), response([{"buildtargetid": "other-target"}])],
+            [target(), *targets(), history(item(billableTimeInSeconds=None))],
+            [target(), *targets(), history(item(billableTimeInSeconds=147*60))],
+            [target(), *targets(), history(item(), total=2), history(item(), total=2)],
+        ):
+            with self.assertRaises(uba.Stop):
+                self.run_build(*cases)
+        self.assertTrue(all(r.get_method() == "GET" for r in self.requests()))
+
+    def test_combines_windows_hosted_targets_and_counts_deleted_builds(self):
+        self.api.http.open.side_effect = [
+            history(item(buildtargetid="first-contact-windows-x64", deleted=True), total=3),
+            history(item(), item(build=1, finished="2001-01-01T00:00:00Z"), total=3),
+        ]
+        self.assertEqual(uba.remaining(self.api), 146)
+        self.assertIn("_all/builds?showDeleted=true", self.requests()[0].full_url)
+        self.assertIn("page=2", self.requests()[1].full_url)
+
+    def test_inspect_reports_active_build_and_previous_history(self):
+        self.api.http.open.side_effect = [history(item(buildStatus="started"), item(build=3))]
+        with self.assertRaises(uba.Stop):
+            uba.remaining(self.api, report=True)
+        self.assertIn("#4 · abc0abc0abc0 · started", self.out.getvalue())
+        self.assertIn("#3 · abc0abc0abc0 · success", self.out.getvalue())
+
+    def test_cancel_only_our_build_on_wrong_revision(self):
+        with self.assertRaises(uba.Stop):
+            self.run_build(*start(), response(item(requestedRevision="0"*40)), response(b"", 204))
+        last = self.requests()[-1]
+        self.assertEqual(last.get_method(), "DELETE")
+        self.assertEqual(last.full_url, uba.API + self.api.builds + "/4")
+
+    @patch("uba.time.monotonic", side_effect=[0, 0, 2200])
+    def test_cancel_on_timeout(self, _):
+        with self.assertRaises(uba.Stop):
+            self.run_build(*start(), response(b"", 204))
+        self.assertEqual(self.requests()[-1].get_method(), "DELETE")
+
+    @patch("uba.time.sleep")
+    def test_busy_rechecks_cap_before_submission(self, sleep):
+        with self.assertRaises(uba.Stop):
+            self.run_build(target(), *targets(), history(item(buildStatus="started")),
+                           history(item(billableTimeInSeconds=149*60)))
+        sleep.assert_called_once()
+        self.assertTrue(all(r.get_method() == "GET" for r in self.requests()))
+
+    @patch("uba.time.monotonic", side_effect=[0, 901])
+    def test_busy_timeout_never_touches_existing_run(self, _):
+        with self.assertRaises(uba.Busy):
+            self.run_build(target(), *targets(), history(item(buildStatus="started")))
+        self.assertTrue(all(r.get_method() == "GET" for r in self.requests()))
+
+    @patch("uba.time.sleep")
+    def test_empty_queued_revision_and_temporary_failure_do_not_cancel(self, sleep):
+        with self.assertRaises(uba.Stop):
+            self.run_build(*start(), response(item(buildStatus="queued", scmBranch=None,
+                                                   requestedRevision=None)),
+                           HTTPError("private", 503, "private", {}, None),
+                           response(item(buildStatus="canceled")), history(item()))
+        self.assertEqual(sleep.call_count, 2)
+        self.assertNotIn("DELETE", [r.get_method() for r in self.requests()])
+        self.assertEqual([r.get_method() for r in self.requests()].count("POST"), 1)
+
+    def test_false_success_does_not_download(self):
+        with self.assertRaises(uba.Stop):
+            self.run_build(*start(), response(item(lastBuiltRevision="0"*40)), history(item()))
+        self.assertFalse(self.output.exists())
+
+    def test_unexpected_host_never_requested(self):
+        with self.assertRaises(uba.Stop):
+            uba.download(self.api, item(links={"download_primary": {"href": "https://example.org/"}}),
+                         SHA, self.output)
+        self.api.http.open.assert_not_called()
+
+    def test_fetch_only_reads_one_verified_build_and_cleans_up_bad_zip(self):
+        previous = item(scmBranch="build/unity-cloud")
+        del previous["requestedRevision"]
+        self.api.http.open.side_effect = [response(previous), response(b"no player")]
+        with self.assertRaises(zipfile.BadZipFile):
+            uba.fetch(self.api, SHA, self.output, 4)
+        req, storage = self.requests()
+        self.assertEqual(req.get_method(), "GET")
+        self.assertEqual(req.full_url, uba.API + self.api.builds + "/4?internalUrls=false")
+        self.assertEqual(storage, URL)
+        self.assertFalse(self.output.exists())
+
+    def test_fetch_never_accepts_another_commit_or_an_unfinished_build(self):
+        self.api.http.open.side_effect = [
+            response(item(lastBuiltRevision="0"*40)), response(item(buildStatus="queued"))
+        ]
+        for _ in range(2):
+            with self.assertRaises(uba.Stop):
+                uba.fetch(self.api, SHA, self.output, 4)
+        self.assertTrue(all(r.get_method() == "GET" for r in self.requests()))

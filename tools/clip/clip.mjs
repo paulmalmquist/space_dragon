@@ -8,6 +8,7 @@
 //   node tools/clip/clip.mjs list              The clips on this machine, newest first
 //   node tools/clip/clip.mjs publish RESULTS   Copy the newest side by side into a lenovo/results
 //                                              worktree under docs/reports/clips, with a phone index
+//   node tools/clip/clip.mjs publish-web RESULTS CAPTURE   Index the verified First Contact WebGL run
 //
 // Clips are made in the ignored artifacts/clips folder. Paul said on December 26 that privacy
 // doesn't matter for them, so publish puts each side by side on the public repo's
@@ -19,6 +20,7 @@ import { createHash } from 'node:crypto';
 import { copyFileSync, existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { basename, dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { webCapture } from './web-capture.mjs';
 
 const repo = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
 export const archive = () => process.env.SPACE_DRAGON_CLIP_ARCHIVE || join(repo, 'artifacts/clips');
@@ -88,7 +90,7 @@ export function codeWordFor(commit, { env = process.env, root = repo } = {}) {
 export function labelLines(side, clip) {
   const word = clip.codeWord || 'NO CODE WORD';
   const date = (clip.filmedAt || '').slice(0, 10);
-  return [`${side}  ${word}`, `${clip.commit.slice(0, 7)}${date ? '  ' + date : ''}`].join('\n');
+  return [`${side}  ${word} · Unity Windows`, `${clip.commit.slice(0, 7)}${date ? '  ' + date : ''}`].join('\n');
 }
 
 // ffmpeg filter options: a backslash path or a drive colon would end the option early.
@@ -276,22 +278,65 @@ export const rawUrl = (slug, folder, file) => `https://github.com/${slug}/raw/${
 
 export function clipIndex(entries, slug) {
   const rows = [...entries].sort((a, b) => (b.madeAt || '').localeCompare(a.madeAt || '')).map(e => {
+    if (e.engine === 'Unity WebGL') {
+      const label = `${e.codeWord} · Unity WebGL`;
+      const views = ['Home', 'Arrival', 'Pod detail', 'Open pod', 'Map linked'];
+      return [
+        `## First Contact · ${label} · ${e.madeAt.slice(0, 10)}`, '',
+        `[Pod to map · silent video](${rawUrl(slug, e.folder, e.video)}) · Unity ${e.unityVersion} · [${e.commit.slice(0, 12)}](https://github.com/${slug}/commit/${e.commit})`, '',
+        `![${label} · Map linked](${e.folder}/${e.screenshots.at(-1)})`, '',
+        e.screenshots.map((file, i) => `[${views[i]}](${e.folder}/${file})`).join(' · '), '',
+      ].join('\n');
+    }
     const word = c => c.codeWord || c.commit.slice(0, 7);
-    const title = `## ${word(e.before)} to ${word(e.after)}, ${(e.madeAt || '').slice(0, 10)}`;
+    const title = `## Dogfight · ${word(e.before)} to ${word(e.after)} · Unity Windows · ${(e.madeAt || '').slice(0, 10)}`;
     const line = `[Full video with sound](${rawUrl(slug, e.folder, e.video)}) · commits \`${e.before.commit.slice(0, 7)}\` to \`${e.after.commit.slice(0, 7)}\``;
     return [title, '', ...(e.preview ? [`![${word(e.before)} on the left, ${word(e.after)} on the right](${e.folder}/${e.preview})`, ''] : []), line, ''].join('\n');
   });
-  return ['# Before-and-after build clips', '',
-    'Newest first. Each clip flies the same 30-second Dogfight path on two builds: the earlier one on the left, the new one on the right. The moving picture plays here without sound. The full video has the new build\'s sound, and a phone may download it before playing. How they are made: [tools/clip](../../../tools/clip/README.md).', '',
+  return ['# Space Dragon gameplay clips and screenshots', '',
+    'Newest first. Dogfight comparisons show the earlier build on the left and the new build on the right. A phone may download the full video before playing.', '',
     ...(rows.length ? rows : ['No clips yet.', ''])].join('\n');
 }
 
-export function publish(results, record = null) {
+function resultsWorktree(results) {
   const target = resolve(results);
   if (!existsSync(join(target, '.git'))) fail('Give the lenovo/results worktree, for example ..\\sd-results.');
   let branch = 'a detached commit';
   try { branch = execFileSync('git', ['symbolic-ref', '--short', 'HEAD'], { cwd: target, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim(); } catch { }
   if (branch !== RESULTS_BRANCH) fail(target + ' is on ' + branch + ', not ' + RESULTS_BRANCH + '.');
+  const slug = repoSlug(execFileSync('git', ['remote', 'get-url', 'origin'], { cwd: target, encoding: 'utf8' }).trim());
+  return { target, slug };
+}
+
+function refreshIndex(target, slug) {
+  const root = join(target, CLIPS_DIR);
+  const entries = [];
+  for (const folder of readdirSync(root)) {
+    for (const record of ['side-by-side.json', 'first-contact.json']) {
+      const file = join(root, folder, record);
+      if (existsSync(file)) entries.push({ ...load(file), folder });
+    }
+  }
+  writeFileSync(join(root, 'README.md'), clipIndex(entries, slug));
+}
+
+export function publishWeb(results, capture, expectedCommit) {
+  const { target, slug } = resultsWorktree(results);
+  const { name, entry, files } = webCapture(resolve(capture), expectedCommit);
+  const dir = join(target, CLIPS_DIR, name);
+  if (existsSync(dir)) fail('Already published: ' + dir);
+  mkdirSync(dirname(dir), { recursive: true });
+  mkdirSync(dir);
+  for (const [file, bytes] of files) writeFileSync(join(dir, file), bytes);
+  save(join(dir, 'first-contact.json'), entry);
+  refreshIndex(target, slug);
+  console.log('Prepared', dir, 'and the clips README on', RESULTS_BRANCH);
+  console.log('Phone page:', clipsPage(slug));
+  return { dir, name, page: clipsPage(slug), url: rawUrl(slug, name, entry.video) };
+}
+
+export function publish(results, record = null) {
+  const { target, slug } = resultsWorktree(results);
   let source = record;
   if (!source) {
     const newest = listClips().find(c => existsSync(join(c.folder, 'side-by-side.json')));
@@ -309,11 +354,7 @@ export function publish(results, record = null) {
   const entry = { before: source.before, after: source.after, madeAt: source.madeAt, video: 'side-by-side.mp4', videoSha256: source.videoSha256,
     preview: hasPreview ? 'preview.webp' : null };
   save(join(dir, 'side-by-side.json'), entry);
-  const slug = repoSlug(execFileSync('git', ['remote', 'get-url', 'origin'], { cwd: target, encoding: 'utf8' }).trim());
-  const entries = readdirSync(join(target, CLIPS_DIR))
-    .filter(f => existsSync(join(target, CLIPS_DIR, f, 'side-by-side.json')))
-    .map(f => ({ ...load(join(target, CLIPS_DIR, f, 'side-by-side.json')), folder: f }));
-  writeFileSync(join(target, CLIPS_DIR, 'README.md'), clipIndex(entries, slug));
+  refreshIndex(target, slug);
   console.log('Published into', dir);
   console.log('Commit and push', CLIPS_DIR + '/' + name, 'and', CLIPS_DIR + '/README.md', 'on', RESULTS_BRANCH + '.');
   console.log('Phone page:', clipsPage(slug));
@@ -344,7 +385,11 @@ async function main([command, ...rest]) {
     if (!rest[0]) fail('Give the lenovo/results worktree folder.');
     return publish(rest[0]);
   }
-  fail('Use film, compare, both, list or publish.');
+  if (command === 'publish-web') {
+    if (rest.length !== 2) fail('Use publish-web <lenovo/results worktree> <capture folder>.');
+    return publishWeb(rest[0], rest[1], process.env.SPACE_DRAGON_WEB_COMMIT);
+  }
+  fail('Use film, compare, both, list, publish or publish-web.');
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {

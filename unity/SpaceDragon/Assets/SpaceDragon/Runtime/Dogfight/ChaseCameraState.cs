@@ -1,5 +1,7 @@
 using UnityEngine;
 
+[assembly: System.Runtime.CompilerServices.InternalsVisibleTo("SpaceDragon.Dogfight.Tests")]
+
 namespace SpaceDragon.Dogfight
 {
     /// <summary>Follow the moving gameplay frame before damping; speed must not add trailing lag.</summary>

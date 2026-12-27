@@ -1,6 +1,9 @@
 {
   "name": "SpaceDragon.FirstContact",
   "rootNamespace": "SpaceDragon.FirstContact",
-  "references": ["Unity.InputSystem"],
+  "references": [
+    "Unity.InputSystem",
+    "SpaceDragon.Story"
+  ],
   "autoReferenced": true
 }

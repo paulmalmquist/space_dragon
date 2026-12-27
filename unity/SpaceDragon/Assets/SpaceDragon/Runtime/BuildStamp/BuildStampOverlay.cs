@@ -35,7 +35,9 @@ namespace SpaceDragon.BuildStamp
         {
             if (instance != null) return;
             string[] args = Array.Empty<string>();
+#if UNITY_EDITOR || UNITY_STANDALONE_WIN
             try { args = Environment.GetCommandLineArgs(); } catch (Exception) { }
+#endif
             if (BuildNotes.Hidden(args)) return;
             var host = new GameObject("Build stamp");
             DontDestroyOnLoad(host);
@@ -52,6 +54,11 @@ namespace SpaceDragon.BuildStamp
             {
                 notes = BuildNotes.Parse(notesAsset != null ? notesAsset.text : null);
                 stamp = BuildNotes.Stamp(notes.CodeWord, commit);
+#if UNITY_WEBGL && !UNITY_EDITOR
+                stamp += " · Unity WebGL";
+#elif UNITY_STANDALONE_WIN && !UNITY_EDITOR
+                stamp += " · Unity Windows";
+#endif
             }
             catch (FormatException error)
             {

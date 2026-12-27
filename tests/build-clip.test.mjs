@@ -2,10 +2,11 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
-import { mkdtempSync, mkdirSync, writeFileSync, existsSync, readFileSync, statSync } from 'node:fs';
+import { mkdtempSync, mkdirSync, writeFileSync, existsSync, readFileSync, readdirSync, rmSync, statSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { publish, clipIndex, repoSlug, readStamp, trimWindow, codeWordFor, labelLines, filterPath, sideBySideArgs, encodeArgs, listClips, previousClip, compare } from '../tools/clip/clip.mjs';
+import { publish, publishWeb, clipIndex, repoSlug, readStamp, trimWindow, codeWordFor, labelLines, filterPath, sideBySideArgs, encodeArgs, listClips, previousClip, compare } from '../tools/clip/clip.mjs';
+import { sha256, webStamp } from '../tools/clip/web-capture.mjs';
 
 const events = [
   '0.00000 [P0] READY',
@@ -39,10 +40,10 @@ test('code word comes from the environment, a build note, or nothing', () => {
   assert.equal(codeWordFor('9999999999', { env: {}, root }), null);
 });
 
-test('labels say before or after, the code word and the commit', () => {
+test('labels say before or after, the code word, engine and commit', () => {
   const clip = { commit: 'abcdef1234567', codeWord: 'COMET', filmedAt: '2026-12-26T22:00:00Z' };
-  assert.equal(labelLines('BEFORE', clip), 'BEFORE  COMET\nabcdef1  2026-12-26');
-  assert.equal(labelLines('AFTER', { commit: '1234567890' }), 'AFTER  NO CODE WORD\n1234567');
+  assert.equal(labelLines('BEFORE', clip), 'BEFORE  COMET · Unity Windows\nabcdef1  2026-12-26');
+  assert.equal(labelLines('AFTER', { commit: '1234567890' }), 'AFTER  NO CODE WORD · Unity Windows\n1234567');
 });
 
 test('Windows paths survive the ffmpeg filter syntax', () => {
@@ -156,4 +157,98 @@ test('publish copies the newest side by side into a lenovo/results worktree', ()
     assert.equal(result.page, 'https://github.com/paulmalmquist/space_dragon/tree/lenovo/results/docs/reports/clips');
     assert.throws(() => publish(results), /Already published/);
   } finally { delete process.env.SPACE_DRAGON_CLIP_ARCHIVE; }
+});
+
+test('only a player code word and full matching source revision can label a WebGL capture', () => {
+  const build = { codeWord: 'COMET', commit: 'a'.repeat(40) };
+  assert.deepEqual(webStamp({ ...build, extra: 'private' }, build.commit), build);
+  assert.throws(() => webStamp(build, 'b'.repeat(40)), /differs/);
+  for (const invalid of [null, { commit: 'local' }, { commit: 'abcd123' }, { codeWord: '../folder' }])
+    assert.throws(() => webStamp(invalid && { ...build, ...invalid }), /code word/);
+});
+
+test('WebGL publication needs the results branch, passing player state and exact capture list', t => {
+  const root = mkdtempSync(join(tmpdir(), 'web-reject-'));
+  t.after(() => rmSync(root, { recursive: true, force: true }));
+  const git = (...args) => execFileSync('git', args, { cwd: root });
+  git('init', '-q', '-b', 'build/together');
+  git('remote', 'add', 'origin', 'https://github.com/paulmalmquist/space_dragon.git');
+  assert.throws(() => publishWeb(root, root), /not lenovo\/results/);
+  git('symbolic-ref', 'HEAD', 'refs/heads/lenovo/results');
+  const check = (report, reason) => {
+    writeFileSync(join(root, 'report.json'), JSON.stringify(report));
+    assert.throws(() => publishWeb(root, root), reason);
+    assert.ok(!existsSync(join(root, 'docs')));
+  };
+  check({ ...webReport(), result: 'FAIL' }, /passing Unity WebGL/);
+  check({ ...webReport(), restored: {} }, /passing Unity WebGL/);
+  check({ ...webReport(), initial: { performance: { graphicsApi: 'WebGPU' } } }, /passing Unity WebGL/);
+  check({ ...webReport(), screenshots: ['../private.png'] }, /five First Contact/);
+  check({ ...webReport(), clip: { file: 'private.webm' } }, /five First Contact/);
+  writeFileSync(join(root, 'home.png'), 'from another run');
+  check(webReport(), /differs from the verified run/);
+});
+
+function webReport() {
+  return {
+    result: 'PASS', forceWebGL: true, errors: [], externalRequests: [], madeAt: '2026-12-28T03:04:05.000Z',
+    initial: { performance: { graphicsApi: 'OpenGLES3', platform: 'WebGLPlayer', unityVersion: '6000.6.7f1' } },
+    build: { codeWord: 'ORBIT', commit: 'b'.repeat(40) }, sha256: {},
+    restored: { podRewardCount: 1, scanStored: true, mapOnline: true },
+    screenshots: ['home.png', 'arrival.png', 'reveal.png', 'pod-open-play.png', 'home-map-linked.png'],
+    clip: { file: 'pod-to-map.webm', audio: false }, extra: 'private',
+  };
+}
+
+test('both publishers preserve the other engine and only copy verified canvas media', { skip: !hasFfmpeg }, t => {
+  // The entire scratch repository is disposable. No test picture enters a real results worktree.
+  const root = mkdtempSync(join(tmpdir(), 'web-media-'));
+  t.after(() => rmSync(root, { recursive: true, force: true }));
+  const results = join(root, 'repo');
+  mkdirSync(results);
+  const git = (...args) => execFileSync('git', args, { cwd: results });
+  git('init', '-q', '-b', 'lenovo/results');
+  git('remote', 'add', 'origin', 'https://github.com/paulmalmquist/space_dragon.git');
+  const report = webReport();
+  const fixture = (filter, options) => execFileSync('ffmpeg',
+    ['-v', 'error', '-f', 'lavfi', '-i', filter, ...options, 'pipe:1']);
+  const still = fixture('testsrc2=size=96x54', ['-frames:v', '1', '-c:v', 'png', '-f', 'image2pipe']);
+  for (const file of report.screenshots) {
+    writeFileSync(join(root, file), still);
+    report.sha256[file] = sha256(still);
+  }
+  function record(filter) {
+    const video = fixture(filter, ['-c:v', 'libvpx', '-f', 'webm']);
+    report.clip.bytes = video.length;
+    report.sha256[report.clip.file] = sha256(video);
+    writeFileSync(join(root, report.clip.file), video);
+    writeFileSync(join(root, 'report.json'), JSON.stringify(report));
+  }
+  record('color=c=black:s=96x54:r=10:d=2');
+  assert.throws(() => publishWeb(results, root), /Blank or frozen/);
+  record('testsrc2=s=96x54:r=10:d=2');
+  const windows = (word, date) => publish(results, {
+    folder: root, video: 'dogfight.mp4', madeAt: date,
+    before: { codeWord: 'COMET', commit: 'a'.repeat(40) }, after: { codeWord: word, commit: 'c'.repeat(40) },
+  });
+  writeFileSync(join(root, 'dogfight.mp4'), 'clip fixture');
+  windows('NOVA', '2026-12-27T01:00:00Z');
+  const published = publishWeb(results, root);
+  const index = () => readFileSync(join(results, 'docs/reports/clips/README.md'), 'utf8');
+  assert.match(index(), /COMET to NOVA · Unity Windows/);
+  assert.match(index(), /ORBIT · Unity WebGL/);
+  assert.ok(index().indexOf('ORBIT') < index().indexOf('NOVA'));
+  const files = readdirSync(published.dir);
+  assert.equal(files.length, 7);
+  const manifest = readFileSync(join(published.dir, 'first-contact.json'), 'utf8');
+  assert.doesNotMatch(manifest, /private/);
+  for (const file of [...report.screenshots, report.clip.file]) {
+    const labeled = 'ORBIT-Unity-WebGL-bbbbbbbbbbbb-' + file;
+    assert.ok(index().includes(labeled));
+    assert.equal(JSON.parse(manifest).sha256[labeled], sha256(readFileSync(join(published.dir, labeled))));
+  }
+  windows('MOON', '2026-12-29T01:00:00Z');
+  assert.ok(index().indexOf('MOON') < index().indexOf('ORBIT'));
+  assert.match(index(), /ORBIT · Unity WebGL/);
+  assert.throws(() => publishWeb(results, root), /Already published/);
 });
