@@ -1,34 +1,39 @@
 # Prompts for Astra 6.3
 
-**Tracking:** SD-150 to SD-154 · [the plan behind them](../STORY_AND_LEVEL_TESTS.md) · updated December 25, 2026
+**Tracking:** SD-150 to SD-154 · [the plan behind them](../STORY_AND_LEVEL_TESTS.md) · updated December 27, 2026
 
 **To send one:** start a new Codex thread on this repo and paste its line. Pasting the whole file works too.
 
-**Send these next. 1 and 10 can run at the same time, and 11 follows 1 on the Lenovo.**
+**Send these next.** The Lenovo is on 15, 16 and 17 tonight (December 27).
 
 | # | Paste this | Where to start it | When |
 | --- | --- | --- | --- |
-| 12 | `Read docs/plans/astra/12-play-the-first-night.md on build/together and do it.` | The Lenovo, **Local**, in whatever thread is running | First. A thread that reads this page can start without being told |
-| 1 | `Read docs/plans/astra/1-get-it-playable.md on main and do it.` | The Lenovo, in the Codex app, with **Local** selected | Now. Leave the laptop plugged in and awake |
-| 10 | `Read docs/plans/astra/10-the-front-door.md on main and do it.` | Cloud | Now. It replaces "keep building" |
-| 11 | `Read docs/plans/astra/11-photoreal-on-the-lenovo.md on build/together and do it.` | The Lenovo, **Local**, in the same thread as 1 | Right after prompt 1. Paul asked for it on December 25 |
-| 13 | `Read docs/plans/astra/13-build-clip-on-the-lenovo.md on build/together and do it.` | The Lenovo, **Local**, in the thread that rebuilt the Dogfight | After every Dogfight rebuild. Paul said yes on December 26 |
-| 14 | `Read docs/plans/astra/14-hear-the-recorded-flight.md on build/together and do it.` | The Lenovo, **Local**, in the same thread | With the next Dogfight rebuild. Paul asked for recorded sound on December 26 |
-| 15 | `Read docs/plans/astra/15-prologue-drive.md on build/together and do it.` | The Lenovo, **Local** | Next Town Drive session. Paul made the drive the prologue on December 27 |
-| 16 | `Read docs/plans/astra/16-boarding-and-party-guard.md on build/together and do it.` | The Lenovo, **Local** | With the next Dogfight rebuild. Paul asked for boarding, Mommy's party block and helmets on December 27 |
-| 17 | `Read docs/plans/astra/17-pod-up-close.md on build/together and do it.` | The Lenovo, **Local** | Next First Contact session, once the voice workshop has spoken the new lines. Paul asked to extend the pod discovery on December 27 |
-
-**Retired December 27 (master list D13):** prompts 2 to 6. Prompt 6 is never to be run.
+| 15 | `Read docs/plans/astra/15-prologue-drive.md on build/together and do it.` | The Lenovo, **Local** | Running. Paul made the drive the prologue on December 27. First result: the mapped afternoon passed its 26 span checks ([lenovo/results](https://github.com/paulmalmquist/space_dragon/tree/lenovo/results)) |
+| 16 | `Read docs/plans/astra/16-boarding-and-party-guard.md on build/together and do it.` | The Lenovo, **Local** | Running. Part A, the HALO Dogfight rebuild with 456 passing EditMode cases, is saved ([receipt](https://github.com/paulmalmquist/space_dragon/blob/lenovo/results/docs/reports/2026-12-27-dogfight/README.md)). Parts B onward next |
+| 17 | `Read docs/plans/astra/17-pod-up-close.md on build/together and do it.` | The Lenovo, **Local** | Running. Paul asked to extend the pod discovery on December 27 |
 
 **These wait for something.**
 
 | # | Paste this | Where to start it | When |
 | --- | --- | --- | --- |
-| 7 | `Read docs/plans/astra/7-night-watch.md on main and do it.` | The Lenovo, **Local** | After Paul plays the scenes from prompt 1 and says go |
-| 8 | `Read docs/plans/astra/8-asset-night-shift.md on main and do it.` | Cloud | Part one is done. Part two after prompt 9 |
-| 9 | `Read docs/plans/astra/9-unity-in-the-cloud.md on build/together and do it.` | Cloud | After [Paul's Unity setup](9-unity-in-the-cloud.md#pauls-setup-once) |
+| 13 | `Read docs/plans/astra/13-build-clip-on-the-lenovo.md on build/together and do it.` | The Lenovo, **Local**, in the thread that rebuilt the Dogfight | ECHO is the filmed baseline. Run it after the next Dogfight rebuild for the first side by side (master list DF-10) |
+| 7 | `Read docs/plans/astra/7-night-watch.md on main and do it.` | The Lenovo, **Local** | After Paul plays the scenes and says go |
+| 8 | `Read docs/plans/astra/8-asset-night-shift.md on main and do it.` | Cloud | Part one is done. Part two needs cloud builds, and the December build budget is spent |
 
-**Done:** [2, toy box one](2-toy-box-one.md) · [3, pretend players](3-pretend-players.md) · [4, cold readers](4-cold-readers.md) · [5, the story's memory](5-story-memory.md)
+**Done** (checked against `lenovo/results` and the receipts on December 27):
+
+| # | Prompt | Evidence |
+| --- | --- | --- |
+| 1 | [Get it playable](1-get-it-playable.md) | Eight desktop builds and three Story boots ([one-build receipt](../../reports/2026-12-25-one-build/README.md), [Lenovo receipt](https://github.com/paulmalmquist/space_dragon/blob/lenovo/results/docs/reports/2026-12-25-lenovo/README.md)) |
+| 9 | [Unity in the cloud](9-unity-in-the-cloud.md) | Windows #3 to #5 and WebGL #4 to #8 ([cloud films](../../reports/2026-12-27-cloud-films/README.md)). Further builds follow the [budget](../quality-loop.md#cloud-build-budget) |
+| 10 | [The front door](10-the-front-door.md) | [Front door receipt](../../reports/2026-12-25-front-door/README.md); the title checked in WebGL #8 (APERTURE) |
+| 11 | [Photoreal on the Lenovo](11-photoreal-on-the-lenovo.md) | [Photoreal receipt](https://github.com/paulmalmquist/space_dragon/blob/lenovo/results/docs/reports/2026-12-25-photoreal/README.md) |
+| 12 | [Play the first night](12-play-the-first-night.md) | [First night receipt](../../reports/2026-12-25-first-night/README.md); the chapter then played in Unity in DAYBREAK and ECHO |
+| 13 | [Build clip](13-build-clip-on-the-lenovo.md) | Baseline only (above) |
+| 14 | [Hear the recorded flight](14-hear-the-recorded-flight.md) | ECHO Dogfight victory and restart with five recorded flight cues. Listening on speakers is still a person's job (DF-06) |
+| 2 to 5 | [Toy box one](2-toy-box-one.md) · [pretend players](3-pretend-players.md) · [cold readers](4-cold-readers.md) · [the story's memory](5-story-memory.md) | Earlier receipts |
+
+**Retired December 27 (master list D13):** prompts 2 to 6. Prompt 6 is never to be run.
 
 **Local matters for 1 and 7.** Only the Lenovo has Unity, so a cloud thread can't open the game.
 
