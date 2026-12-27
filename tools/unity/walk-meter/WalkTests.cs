@@ -97,6 +97,23 @@ namespace SpaceDragon.FirstContact.Tests
             }
         }
 
+        /// <summary>The recorded film presses its own buttons at set moments, so a change in timing could break it.</summary>
+        [TestCase(null), TestCase("all")]
+        public void TheRecordedFilmStillReachesTheEnd(string old)
+        {
+            StoryMoves.Old(old);
+            try
+            {
+                var film = new Chapter(0, true);
+                int frames = 0;
+                while (!OfflineFilm.Done && OfflineFilm.Trouble == null && frames < 60 * 180) { film.Frame(1 / 60f); frames++; }
+                TestContext.WriteLine($"{old ?? "new"} motion: {frames / 60f:F1} seconds, {OfflineFilm.Marks} marks");
+                Assert.That(OfflineFilm.Trouble, Is.Null, $"stopped at {frames / 60f:F1} seconds");
+                Assert.That(OfflineFilm.Done, Is.True, "it has to end within three minutes");
+            }
+            finally { OfflineFilm.Taking = false; StoryMoves.Old(null); }
+        }
+
         // ---- the meter sees what it is for -----------------------------------------------------------
 
         [Test, Category("old")]

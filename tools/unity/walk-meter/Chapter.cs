@@ -23,8 +23,10 @@ namespace SpaceDragon.FirstContact.Tests
         public static readonly string[] Bodies = { "paul.sdm", "maria.sdm", "luke.sdm", "luna.sdm", "luna.sdm" };
         public Transform Lens { get; }
 
-        public Chapter(int from = 0)
+        /// <summary>With `film`, the chapter plays the take it records on Windows, which presses its own buttons.</summary>
+        public Chapter(int from = 0, bool film = false)
         {
+            OfflineFilm.Taking = film; OfflineFilm.Done = false; OfflineFilm.Trouble = null; OfflineFilm.Marks = 0;
             var house = new GameObject("FirstContact.Environment");
             house.AddComponent<Light>().type = LightType.Directional;
             Scene.Roots.Clear(); Scene.Roots.Add(house);
@@ -38,7 +40,7 @@ namespace SpaceDragon.FirstContact.Tests
             shot = stage.GetField("shot", Hidden); blend = stage.GetField("blend", Hidden); cover = stage.GetField("cover", Hidden); raised = stage.GetField("raised", Hidden);
             ground = night.GetType().GetMethod("Floor", Hidden);
             Finish((IEnumerator)stage.GetMethod("Start", Hidden).Invoke(night, null));
-            stage.GetField("auto", Hidden).SetValue(night, true);
+            if (!film) stage.GetField("auto", Hidden).SetValue(night, true);
             var cast = (StoryCast)stage.GetField("cast", Hidden).GetValue(night); family = cast.all; motion = cast.motion;
         }
 

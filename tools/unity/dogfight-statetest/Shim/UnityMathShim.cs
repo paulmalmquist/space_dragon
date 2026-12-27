@@ -306,7 +306,6 @@ namespace UnityEngine
 
         public static float Dot(Quaternion a, Quaternion b) => a.x * b.x + a.y * b.y + a.z * b.z + a.w * b.w;
 
-        /// <summary>Degrees about an axis. A zero axis gives no rotation.</summary>
         /// <summary>The turn as degrees round an axis. No turn at all is zero round x, as in Unity.</summary>
         public void ToAngleAxis(out float angle, out Vector3 axis)
         {
@@ -315,6 +314,7 @@ namespace UnityEngine
             axis = length > 1e-7f ? new Vector3(x / length, y / length, z / length) : new Vector3(1, 0, 0);
         }
 
+        /// <summary>Degrees about an axis. A zero axis gives no rotation.</summary>
         public static Quaternion AngleAxis(float angle, Vector3 axis)
         {
             float m = axis.magnitude;

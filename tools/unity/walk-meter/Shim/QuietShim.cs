@@ -225,10 +225,14 @@ namespace SpaceDragon
     public static class OfflineFilm
     {
         public static Action<float[]> MixStory;
-        public static bool Requested(string key) => false;
+        /// <summary>Whether the chapter plays its scripted film, and how that went.</summary>
+        public static bool Taking, Done;
+        public static string Trouble;
+        public static int Marks;
+        public static bool Requested(string key) => Taking && key == "first-contact";
         public static void Begin() { }
-        public static void Mark(string name) { }
-        public static void Fail(string reason) { }
-        public static void Complete() { }
+        public static void Mark(string name) => Marks++;
+        public static void Fail(string reason) => Trouble = Trouble ?? reason;
+        public static void Complete() => Done = true;
     }
 }
