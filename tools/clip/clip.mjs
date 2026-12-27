@@ -320,16 +320,28 @@ export function clipIndex(entries, slug) {
   const rows = ordered.map(e => {
     const kind = kinds.get(e);
     if (kind === 'offline') {
+      const source = `https://github.com/${slug}/blob/${e.commit}/unity/SpaceDragon`;
+      const assets = source + '/Assets/SpaceDragon';
+      const map = 'Map data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright)';
+      const dragon = '[Free Dragon Character 3D by Oscar Creativo](https://sketchfab.com/3d-models/free-dragon-character-3d-by-oscar-creativo-443971c0f42a49e5bedc0bfe2b544407) · modified for Space Dragon · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)';
       const commit = `[${e.commit.slice(0, 12)}](https://github.com/${slug}/commit/${e.commit})`;
       return [
         `## ${chapter(e) ? 'The Hum to Day 2' : sceneNames.get(e.scene)} · ${e.codeWord} · Unity Windows · ${e.madeAt.slice(0, 10)}`, '',
         `**[Watch at 60 fps with recorded game sound](${rawUrl(slug, e.folder, e.video)})**`, '',
         `${Math.floor(e.frames / 3600)}m ${Math.floor(e.frames / 60) % 60}s · ${e.width} × ${e.height} · ${e.frames.toLocaleString('en-US')} frames · Unity ${e.unityVersion} · ${commit}`, '',
-        ...(chapter(e) ? ['Selected moments from the title, all five suits, the map, seven rings, bedtime and the next morning.', ''] : []),
-        ...(e.scene === 'town-drive' ? ['The cabin view shows the NEBULA steering spring. Three stretches of open road are omitted.', ''] : []),
+        ...(chapter(e) ? [
+          'Selected moments from the title, all five suits, the map, seven rings, bedtime and the next morning.', '',
+          dragon, '',
+          `${map} · [Chapter credits and licenses](${source}/StoryData/NOTICE.md)`, '',
+        ] : []),
+        ...(e.scene === 'town-drive' ? [
+          'The cabin view shows the NEBULA steering spring. Three stretches of open road are omitted.', '',
+          `${map} · [Microsoft Rocketbox](${assets}/TownDrive/Imported/Sources~/pedestrians/LICENSE-Microsoft-Rocketbox.txt) · [Poly Haven](${assets}/TownDrive/Art/v002/LICENSE.txt)`, '',
+        ] : []),
         ...(e.scene === 'dogfight' ? [
-          '[Free Dragon Character 3D by Oscar Creativo](https://sketchfab.com/3d-models/free-dragon-character-3d-by-oscar-creativo-443971c0f42a49e5bedc0bfe2b544407) · modified for Space Dragon · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)',
-          `[Edited flight recordings and licenses](https://github.com/${slug}/blob/${e.commit}/unity/SpaceDragon/Assets/SpaceDragon/Dogfight/Imported/AudioOpen/AUDIO_CREDITS.md) · Work With Sounds / Torsten Nilsson, Flixberry Entertainment, Tsorthan Grove and 0new4y`, '',
+          dragon, '',
+          `[Earth imagery](${assets}/Dogfight/Imported/PlanetSatellite-v001/planet-satellite-v001-NOTICE.txt) · NASA Earth Observatory, NASA Goddard Space Flight Center, Reto Stockli and GEBCO`, '',
+          `[Edited flight recordings and licenses](${assets}/Dogfight/Imported/AudioOpen/AUDIO_CREDITS.md) · Work With Sounds / Torsten Nilsson, Flixberry Entertainment, Tsorthan Grove and 0new4y`, '',
         ] : []),
         ...(e.sheet ? [`![${e.codeWord} · Unity Windows · ${e.commit.slice(0, 12)} · gameplay](${e.folder}/${e.sheet})`, ''] : []),
       ].join('\n');

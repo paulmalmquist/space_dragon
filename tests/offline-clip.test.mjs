@@ -71,7 +71,11 @@ test('The Hum requires a whole title-to-morning loop while preserving the ORBIT 
   const index = clipIndex([entry, offlineEntry(fixture('dogfight')), offlineEntry(fixture('town-drive'))], 'example/game');
   assert.match(index, /The Hum to Day 2 · EMBER · Unity Windows/);
   assert.match(index, /The Hum \| \[Windows · EMBER/);
-  assert.match(index, /Oscar Creativo/);
+  assert.equal(index.match(/Oscar Creativo/g).length, 2);
+  assert.equal(index.match(/OpenStreetMap contributors/g).length, 2);
+  assert.ok(index.includes('/blob/' + commit + '/unity/SpaceDragon/StoryData/NOTICE.md'));
+  assert.match(index, /NASA Earth Observatory/);
+  assert.match(index, /LICENSE-Microsoft-Rocketbox.txt/);
   assert.ok(index.includes('/blob/' + commit + '/unity/SpaceDragon/Assets/SpaceDragon/Dogfight/Imported/AudioOpen/AUDIO_CREDITS.md'));
   assert.match(index, /NEBULA steering/);
 });
