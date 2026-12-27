@@ -158,6 +158,7 @@ export function impact(paths) {
 }
 export function markdown(d) {
   const out=['# Space Dragon · Test environments','',
+    '**Identify the player** · [Unity video gallery by scene](https://github.com/paulmalmquist/space_dragon/tree/lenovo/results/docs/reports/clips) · [Build and save guide](REVIEW_ENVIRONMENTS.md). Match scene, platform, code word and revision. Three.js and Babylon.js are references. Use Unity WebGL for web media and Unity Windows on hardware for lighting, materials and frame timing.','',
     '**First run** · Open Space Dragon Story from the play menu. Start from the picture, follow the signal and return home. Close and reopen the game. Continue after sunrise and check the saved map. Quit mid-scene and resume without a second reward. [Runbook](tools/phase0/README.md) · [How to update this list](tools/environments/README.md)','',
     'The combined Story player has a generated title and all eight scenes. Seven standalone Windows programs keep their own checks. Setup generates the three traversal scenes. Every box below is a test to perform. The [evidence log](docs/reports/2026-12-25-environments/README.md) keeps source checks separate from live play.','',
     '[Native routes](#native-routes) · [Asset groups](#asset-groups) · [Home and town](#home-and-town) · [Campaign](#campaign) · [Practice](#practice) · [Cross-scene checks](#cross-scene-checks) · [Completion](#completion)','',

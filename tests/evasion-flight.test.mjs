@@ -41,6 +41,36 @@ test('two consecutive rolls exhaust the affordable roll budget; a third is rejec
   assert.equal(flight.position.distanceTo(position), 0);
 });
 
+test('a barrel roll winds with the wings on the chosen side, even when steering changes direction', () => {
+  for (const direction of [-1, 1]) for (const fps of [24, 60, 120]) {
+    const flight = new Flight(), reference = new Flight();
+    const start = direction === 1 ? 'ArrowRight' : 'ArrowLeft';
+    for (const f of [flight, reference]) step(f, .5, [start], fps);
+    const bank = flight.bank, previous = new THREE.Vector3();
+    assert.equal(flight.requestRoll(direction), true);
+    let angle = 0, twiceArea = 0;
+    const keys = new Set([direction === 1 ? 'ArrowLeft' : 'ArrowRight', 'ArrowUp']);
+    for (let frame = 0; frame < Math.ceil(CONFIG.roll.duration * fps); frame++) {
+      flight.update(1 / fps, keys); reference.update(1 / fps, keys);
+      const local = flight.rollOffset.clone().applyQuaternion(flight.orientation.clone().invert());
+      near(local.z, 0); assert.ok(direction * local.x >= -1e-10);
+      twiceArea += previous.x * local.y - previous.y * local.x;
+      previous.copy(local);
+      const next = flight.rollActive ? -direction * flight.rollAngle : 2 * Math.PI;
+      assert.ok(next >= angle && next - angle <= THREE.MathUtils.degToRad(335) / fps);
+      angle = next;
+      near(flight.bank, bank);
+      near(flight.position.clone().sub(flight.rollOffset).distanceTo(reference.position), 0);
+    }
+    // Clockwise for E and counterclockwise for Q, viewed from the chase camera.
+    assert.ok(direction * twiceArea < -1);
+    assert.equal(flight.rollsCompleted, 1); assert.equal(flight.rollOffset.length(), 0);
+    flight.update(1 / fps, keys); reference.update(1 / fps, keys);
+    near(flight.velocity.distanceTo(reference.velocity), 0);
+    assert.notEqual(flight.bank, bank);
+  }
+});
+
 test('evasion only recharges after the completed maneuver and its idle delay', () => {
   const flight = new Flight(); flight.requestRoll(1);
   step(flight, CONFIG.roll.duration / 2); assert.equal(flight.evasionEnergy, 60);

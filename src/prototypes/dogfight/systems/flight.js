@@ -6,11 +6,20 @@ const tempQ = new THREE.Quaternion();
 const tempE = new THREE.Euler(0, 0, 0, 'YXZ');
 export const damp = (current, target, response, dt) => THREE.MathUtils.lerp(current, target, 1 - Math.exp(-response * dt));
 
+// Start and finish at rest with a steady middle. The old quintic concentrated
+// most of the turn in a few frames around the inverted pose.
+function rollProgress(t) {
+  const ramp = .2;
+  if (t < ramp) return (t - ramp / Math.PI * Math.sin(Math.PI * t / ramp)) * .5 / (1 - ramp);
+  if (t > 1 - ramp) return 1 - rollProgress(1 - t);
+  return (t - ramp * .5) / (1 - ramp);
+}
+
 export class Flight {
   constructor() {
     this.position = new THREE.Vector3(); this.orientation = new THREE.Quaternion(); this.velocity = new THREE.Vector3();
     this.cruiseVelocity = new THREE.Vector3(); this.forward = new THREE.Vector3(); this.up = new THREE.Vector3();
-    this.rollBasis = new THREE.Quaternion(); this.rollOffset = new THREE.Vector3(); this.reset();
+    this.rollOffset = new THREE.Vector3(); this.reset();
   }
   reset() {
     this.position.set(0, 0, 0); this.orientation.identity(); this.velocity.set(0, 0, -CONFIG.flight.cruiseSpeed);
@@ -18,7 +27,7 @@ export class Flight {
     this.forward.set(0, 0, -1); this.up.set(0, 1, 0); this.speed = CONFIG.flight.cruiseSpeed; this.cruiseSpeed = this.speed;
     this.yawRate = 0; this.pitchRate = 0; this.bank = 0; this.boost = CONFIG.boost.capacity; this.boosting = false; this.boostLocked = false; this.rechargeDelay = 0;
     this.rollActive = false; this.rollAngle = 0; this.rollElapsed = 0; this.rollDirection = 0;
-    this.rollCooldown = 0; this.rollsStarted = 0; this.rollSerial = 0; this.rollsCompleted = 0; this.rollOffset.set(0, 0, 0); this.rollBasis.identity();
+    this.rollCooldown = 0; this.rollsStarted = 0; this.rollSerial = 0; this.rollsCompleted = 0; this.rollOffset.set(0, 0, 0);
     this.breakActive = false; this.breakElapsed = 0; this.breakDirection = 0; this.breakCooldown = 0;
     this.breaksStarted = 0; this.breakSerial = 0; this.breaksCompleted = 0; this.maneuverSerial = 0;
     this.evasionMax = CONFIG.evasion.capacity; this.evasionEnergy = this.evasionMax; this.evasionRechargeDelay = 0;
@@ -39,7 +48,7 @@ export class Flight {
     if (!this.acceptManeuver('roll', direction, CONFIG.evasion.rollCost)) return false;
     this.rollActive = true; this.rollElapsed = 0; this.rollDirection = direction;
     this.rollsStarted++; this.rollSerial++;
-    this.rollBasis.copy(this.orientation); this.rollOffset.set(0, 0, 0); return true;
+    this.rollOffset.set(0, 0, 0); return true;
   }
   // A break turn trades speed and energy for a hard physical heading change.
   // It does not delete incoming shots, grant immunity or directly clear locks.
@@ -71,15 +80,15 @@ export class Flight {
     this.rollElapsed = Math.min(CONFIG.roll.duration, this.rollElapsed + dt);
     if (CONFIG.roll.duration - this.rollElapsed < 1e-10) this.rollElapsed = CONFIG.roll.duration;
     const t = this.rollElapsed / CONFIG.roll.duration;
-    const eased = t * t * t * (10 + t * (-15 + t * 6));
-    const angle = eased * Math.PI * 2;
+    const angle = rollProgress(t) * Math.PI * 2;
     this.rollAngle = -this.rollDirection * angle;
-    // One small corkscrew around the travel axis. The ending offset is exactly
-    // zero; steering orientation remains independent, keeping the camera level.
+    // Q loops left, E loops right. The path winds with the wings and stays
+    // on the chosen side even as the player turns through the maneuver.
+    const lateral = 1 - Math.cos(angle);
     const offset = t === 1 ? new THREE.Vector3() : new THREE.Vector3(
-      this.rollDirection * CONFIG.roll.radius * Math.sin(angle),
-      CONFIG.roll.radius * (1 - Math.cos(angle)), 0,
-    ).applyQuaternion(this.rollBasis);
+      this.rollDirection * CONFIG.roll.radius * .75 * lateral,
+      CONFIG.roll.radius * (.5 * lateral + .3 * Math.sin(angle)), 0,
+    ).applyQuaternion(this.orientation);
     const delta = offset.clone().sub(this.rollOffset);
     this.position.add(delta);
     if (dt > 0) this.velocity.addScaledVector(delta, 1 / dt);
@@ -127,7 +136,9 @@ export class Flight {
     const desired = this.forward.clone().multiplyScalar(this.speed);
     this.cruiseVelocity.lerp(desired, 1 - Math.exp(-(breaking ? turn.momentumResponse : c.momentumResponse) * dt));
     this.velocity.copy(this.cruiseVelocity); this.position.addScaledVector(this.cruiseVelocity, dt);
-    this.bank = damp(this.bank, breaking ? -this.breakDirection * turn.bankAngle : steer * c.bankAngle, c.bankResponse, dt);
+    // Keep the entry bank during the revolution. Steering stays live, but
+    // changing bank cannot reverse the wings during the slow entry or exit.
+    if (!this.rollActive) this.bank = damp(this.bank, breaking ? -this.breakDirection * turn.bankAngle : steer * c.bankAngle, c.bankResponse, dt);
     this.updateRoll(dt);
     this.updateBreak(dt);
   }

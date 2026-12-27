@@ -7,10 +7,12 @@ test('Relay Run opens from home, pauses, reaches the roof, flies home and replay
   const errors: string[] = [];
   page.on('pageerror', error => errors.push(error.message));
   await page.goto('./');
+  await expect(page.locator('#reference-build')).toContainText('Reference · First Contact · Babylon.js');
   await page.getByRole('link', { name: /Relay Run/ }).click({ timeout: 60_000 });
   const body = page.locator('body');
   const phase = (value: string) => expect(body).toHaveAttribute('data-phase', value, { timeout: 100_000 });
   await phase('intro');
+  await expect(page.locator('#reference-build')).toContainText('Reference · Relay Run · Babylon.js');
   await page.keyboard.press('Enter');
   await phase('run');
   await page.keyboard.press('Escape');

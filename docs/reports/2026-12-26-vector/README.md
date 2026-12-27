@@ -1,0 +1,11 @@
+# VECTOR · December 26, 2026
+
+[Unity gallery by scene](https://github.com/paulmalmquist/space_dragon/tree/lenovo/results/docs/reports/clips) · [Player guide](../../../REVIEW_ENVIRONMENTS.md#which-version-should-i-open) · [Retest checklist](../../../TEST_ENVIRONMENTS.md)
+
+**Source** · SD-086 and SD-103 feedback on the Three.js Dogfight reference at `c1f1803`. The other browser clip was Babylon.js Relay Run. The two Unity clips in the same delivery were First Contact, COMET `880decf` and PULSAR `9d966aa`. AURORA `ef58327` also covers First Contact. The [gallery update](https://github.com/paulmalmquist/space_dragon/commit/40cdd1ba4e47d7208fa163569bc5b210d215e330) identifies missing videos for each scene.
+
+**Implemented** · On top of `3924b86`, both Dogfight paths now turn the arc and the wings in the same direction. The Unity arc follows current steering and ends with no leftover side velocity. Opposed keys and shoulder buttons cancel. The browser reference uses a gentler 1.35-second roll and camera clearance during zoom. Unity labels follow the active scene. Browser labels identify their reference engines. The launcher marks archived and unstamped players. Film capture checks the scene, player stamp and logged identity. Legacy attribution requires a manual revision.
+
+**Verified without the Editor** · 358 managed Dogfight cases and 22 build-note tests passed. The Dogfight reference compile and the 13-assembly player source check passed. The release browser bundle passed three Dogfight checks in software Chromium. A separate 552-frame scripted replay of the reference completed four rolls and disabled all three drones. The recorder, review inventory, PowerShell menu and environment routing passed 46 tests on Linux. The checklist covers eight routes, including the cloud export and Windows recorder. Restored missing Unity metadata for AudioOpen and FlightSoundMixTests.
+
+**Next check** · Run a fresh stamped Unity Windows Dogfight player from this revision or a descendant. In chase view roll left and right, steer and zoom during the maneuver, then check pause, controller and reduced motion. Record the scene and compare with the same route. Measure frame time separately with recording off. No Unity Dogfight player run, hardware measurement, human playtest or release approval is claimed here.

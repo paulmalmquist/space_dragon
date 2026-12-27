@@ -101,6 +101,7 @@ Paul asked on December 26: "Ok in the test lab when I watch it.. can you put a c
 | --- | --- | --- | --- |
 | COMET | first stamped build, December 26 | The mecha Dogfight rebuild, December 25 | Waiting |
 | NEBULA | Town Drive spring steering, December 27 | AURORA | Waiting |
+| VECTOR | [Roll direction and scene labels](../reports/2026-12-26-vector/README.md) | ORBIT | Waiting |
 
 ## The before-and-after clip
 

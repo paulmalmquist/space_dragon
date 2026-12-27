@@ -1,3 +1,4 @@
+import { labelReference } from '../../reference-label.ts';
 import './style.css';
 import { createArenaView } from './arena-view';
 import { ARENA, ARENA_EVENT, ARENA_LAYOUT, ROBOT_PROFILES, STAR_MAX, actionFor, createArena, emptyProgress, sidekickFor, stepArena } from './arena';
@@ -9,6 +10,8 @@ import { createArenaInput } from './input';
 import { createHeroAudio } from '../hero/hero-audio';
 import { createHero, selectAnchor, settleHero, travelDirection } from '../traversal/hero';
 import { MAX_FRAME_SECONDS, TRAVERSAL_STEP, TUNING } from '../traversal/tuning';
+
+labelReference('Arena');
 
 const $ = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T;
 const ICON: Record<TrialId | ActionKind, string> = {

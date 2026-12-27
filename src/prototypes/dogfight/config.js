@@ -3,7 +3,7 @@ export const CONFIG = {
   flight: { minSpeed: 26, cruiseSpeed: 54, maxSpeed: 88, throttleRate: 22, acceleration: 36, turnRate: 1.28, pitchRate: 1.05, steeringResponse: 6.5, bankAngle: 1.02, bankResponse: 5, momentumResponse: 5.5 },
   boost: { speed: 148, capacity: 4.5, rechargeRate: .58, rechargeDelay: 1.3, restartThreshold: .9 },
   evasion: { capacity: 100, rollCost: 40, breakCost: 25, rechargeRate: 18, rechargeDelay: 1.8 },
-  roll: { duration: 1.05, radius: 2.6, cooldown: .35 },
+  roll: { duration: 1.35, radius: 1.2, cooldown: .35 },
   breakTurn: { duration: .85, cooldown: .5, turnMultiplier: 2.3, speedFactor: .7, bankAngle: 1.45, steeringResponse: 12, deceleration: 90, momentumResponse: 9 },
   aim: { speed: .9, horizontalLimit: 1, verticalLimit: 1, distance: 450 },
   camera: { distance: 11.5, height: 4.2, lookAhead: 42, lookHeight: 1.4, followResponse: 9, aimResponse: 11, fov: 61, fastFov: 66, boostFov: 74, fastSetback: .8, boostSetback: 2, zoomFov: 40, zoomResponse: 7 },

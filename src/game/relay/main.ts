@@ -1,3 +1,4 @@
+import { labelReference } from '../../reference-label.ts';
 import './style.css';
 import { createArenaInput } from '../arena/input';
 import { TRAVERSAL_STEP as STEP } from '../traversal/tuning';
@@ -7,6 +8,8 @@ import { createView } from './view';
 import { STREET_PROPS } from './street';
 import { RELAY_WORLD, SIGNALS } from './route';
 import { checkpoint, resumeRun, ALL_SIGNALS, GATES, startRun, stepRun, fly, movement, signalCount } from './run';
+
+labelReference('Relay Run');
 
 const world: TraversalWorld = {
   ...RELAY_WORLD, solids: [...RELAY_WORLD.solids, ...STREET_PROPS.map(({ x, z, radius: r }, index) => ({

@@ -1,3 +1,4 @@
+import { labelReference } from '../../reference-label.ts';
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
@@ -27,6 +28,8 @@ import { BreathPower, BREATH_CONFIG, RESERVED_FLIGHT_CODES } from './systems/bre
 import { CrashSequence, sweepAsteroidImpact, evaluateImpact } from './systems/crash.js';
 import { HUD } from './ui/hud.js';
 import './style.css';
+
+labelReference('Dogfight');
 
 const $ = id => document.getElementById(id);
 const assetBase = `${import.meta.env.BASE_URL}assets/dogfight/`;
@@ -451,7 +454,7 @@ class DogfightLab {
       this.animation.update(this.elapsed, this.flight.bank, this.flight.boosting, this.mouse.fire, this.flight.yawRate, this.power.snapshot().burst);
       this.flight.visualLift = this.reducedMotion ? 0 : this.animation.motionState.bodyLift;
       this.dragonInstance.sync(this.flight);
-      this.chaseCamera.update(dt, this.flight, false, this.zooming);
+      this.chaseCamera.update(dt, this.flight, false, this.zooming, this.reducedMotion);
       if (this.reducedMotion) { this.camera.fov = this.zooming ? CONFIG.camera.zoomFov : CONFIG.camera.fov; this.camera.updateProjectionMatrix(); }
       this.aim.update(dt, this.keys, this.camera, this.flight);
       this.squad.update(dt, this.flight, this.elapsed, (position, direction) => this.combat.spawn(position, direction, CONFIG.enemy.projectileSpeed, true));

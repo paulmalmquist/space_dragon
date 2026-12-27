@@ -125,19 +125,39 @@ test('zero elapsed time freezes translation; resuming carries the frame without 
   near(r.camera.position.clone().sub(r.flight.position).distanceTo(relative), 0);
 });
 
-test('a real corkscrew stays visible while camera position and horizon follow the stable travel axis', () => {
-  const r = rig(), orientation = r.camera.quaternion.clone();
-  assert.equal(r.flight.requestRoll(1), true);
-  let maximumBodyOffset = 0;
-  for (let frame = 0; frame < 90; frame++) {
-    r.flight.update(1 / 60, new Set()); r.chase.update(1 / 60, r.flight);
-    const anchor = r.flight.position.clone().sub(r.flight.rollOffset);
-    const relative = r.camera.position.clone().sub(anchor);
-    near(relative.x, 0); near(relative.y, 4.2); near(relative.z, 11.5);
-    near(r.camera.quaternion.angleTo(orientation), 0, 1e-7);
-    maximumBodyOffset = Math.max(maximumBodyOffset, r.flight.position.distanceTo(anchor));
+test('roll framing keeps the horizon level and both wing sockets on screen even when zoom begins mid-turn', () => {
+  for (const direction of [-1, 1]) for (const fps of [24, 60, 120]) for (const zoomAt of [0, .52, Infinity]) {
+    const r = rig(), orientation = r.camera.quaternion.clone();
+    r.chase.update(0, r.flight, true, zoomAt === 0);
+    assert.equal(r.flight.requestRoll(direction), true);
+    let maximumBodyOffset = 0;
+    for (let frame = 0; frame < fps * 1.5; frame++) {
+      r.flight.update(1 / fps, new Set()); r.chase.update(1 / fps, r.flight, false, frame / fps >= zoomAt);
+      const anchor = r.flight.position.clone().sub(r.flight.rollOffset);
+      const relative = r.camera.position.clone().sub(anchor);
+      near(relative.x, 0); near(r.camera.quaternion.angleTo(orientation), 0, 1e-7);
+      maximumBodyOffset = Math.max(maximumBodyOffset, r.flight.position.distanceTo(anchor));
+      // Mechanical dragon's authored wing sockets at rest, before its flap animation.
+      for (const side of [-1, 1]) {
+        const tip = new THREE.Vector3(side * 4.9, .3, .4).applyAxisAngle(new THREE.Vector3(0, 0, 1), r.flight.rollAngle)
+          .add(r.flight.position).project(r.camera);
+        assert.ok(Math.abs(tip.y) < .95 && Math.abs(tip.x) < .95);
+      }
+    }
+    assert.ok(maximumBodyOffset > 2 && maximumBodyOffset < 2.4); assert.equal(r.flight.rollsCompleted, 1);
+    update(r, 2);
+    near(r.camera.position.z - r.flight.position.z, CONFIG.camera.distance, .001);
+    r.flight.reset(); r.chase.update(0, r.flight, true);
+    near(r.camera.position.z, 11.5); near(r.chase.previousAnchor.length(), 0);
   }
-  assert.ok(maximumBodyOffset > 4); assert.equal(r.flight.rollsCompleted, 1);
-  r.flight.reset(); r.chase.update(0, r.flight, true);
-  near(r.camera.position.z, 11.5); near(r.chase.previousAnchor.length(), 0);
+});
+
+test('reduced motion keeps the original fixed chase distance throughout a roll', () => {
+  const r = rig();
+  r.flight.requestRoll(1);
+  for (let frame = 0; frame < 90; frame++) {
+    r.flight.update(1 / 60, new Set()); r.chase.update(1 / 60, r.flight, false, frame > 30, true);
+    const relative = r.camera.position.clone().sub(r.chase.previousAnchor);
+    near(relative.x, 0); near(relative.y, 4.2); near(relative.z, 11.5);
+  }
 });

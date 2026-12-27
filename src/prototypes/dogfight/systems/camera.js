@@ -20,7 +20,7 @@ export class ChaseCamera {
     this.camera = camera; this.look = new THREE.Vector3(); this.targetUp = new THREE.Vector3(0, 1, 0);
     this.previousAnchor = new THREE.Vector3(); this.hasAnchor = false;
   }
-  update(dt, flight, snap = false, zooming = false) {
+  update(dt, flight, snap = false, zooming = false, reducedMotion = false) {
     const c = CONFIG.camera, elapsed = Number.isFinite(dt) && dt > 0 ? dt : 0;
     const anchor = flight.position.clone();
     // Authored camera socket is expressed in the stable gameplay frame; never
@@ -41,7 +41,17 @@ export class ChaseCamera {
     }
     const alpha = snap ? 1 : 1 - Math.exp(-c.followResponse * elapsed);
     const speed = cameraSpeedProfile(flight.speed);
-    const offset = new THREE.Vector3(0, c.height, c.distance + speed.setback).applyQuaternion(flight.orientation);
+    // Zoom can start midway through a roll. Compensate the narrower lens at
+    // the dragon's depth so distant targets grow without losing the pilot.
+    const zoomScale = zooming && !reducedMotion ? Math.tan(THREE.MathUtils.degToRad(c.fov * .5)) / Math.tan(THREE.MathUtils.degToRad(c.zoomFov * .5)) : 1;
+    // Ease back once for the span of the wings without following their spin.
+    // The same sight line keeps the horizon fixed throughout the maneuver.
+    const t = flight.rollActive && !reducedMotion ? flight.rollElapsed / CONFIG.roll.duration : 0;
+    const room = 4.5 * THREE.MathUtils.smoothstep(Math.min(t, 1 - t), 0, .26);
+    const distance = c.distance + speed.setback;
+    const extra = (distance + room) * zoomScale - distance;
+    const height = c.height + extra * (c.height - c.lookHeight) / (distance + c.lookAhead);
+    const offset = new THREE.Vector3(0, height, distance + extra).applyQuaternion(flight.orientation);
     this.camera.position.lerp(anchor.clone().add(offset), alpha);
     const look = new THREE.Vector3(0, c.lookHeight, -c.lookAhead).applyQuaternion(flight.orientation).add(anchor);
     this.look.lerp(look, snap ? 1 : 1 - Math.exp(-c.aimResponse * elapsed));

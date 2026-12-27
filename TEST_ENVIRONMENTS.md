@@ -1,5 +1,7 @@
 # Space Dragon · Test environments
 
+**Identify the player** · [Unity video gallery by scene](https://github.com/paulmalmquist/space_dragon/tree/lenovo/results/docs/reports/clips) · [Build and save guide](REVIEW_ENVIRONMENTS.md). Match scene, platform, code word and revision. Three.js and Babylon.js are references. Use Unity WebGL for web media and Unity Windows on hardware for lighting, materials and frame timing.
+
 **First run** · Open Space Dragon Story from the play menu. Start from the picture, follow the signal and return home. Close and reopen the game. Continue after sunrise and check the saved map. Quit mid-scene and resume without a second reward. [Runbook](tools/phase0/README.md) · [How to update this list](tools/environments/README.md)
 
 The combined Story player has a generated title and all eight scenes. Seven standalone Windows programs keep their own checks. Setup generates the three traversal scenes. Every box below is a test to perform. The [evidence log](docs/reports/2026-12-25-environments/README.md) keeps source checks separate from live play.
@@ -12,7 +14,7 @@ Use disposable saves. Run a clean build and check the actual Unity test count, t
 
 ### 1 · First Contact
 
-[House · yard · Assembly](unity/SpaceDragon/Assets/SpaceDragon/Generated/FirstContact.unity) · [Route receipt](docs/reports/2026-12-21-phase-0/FirstContact.md) · 336 assigned files
+[House · yard · Assembly](unity/SpaceDragon/Assets/SpaceDragon/Generated/FirstContact.unity) · [Route receipt](docs/reports/2026-12-21-phase-0/FirstContact.md) · 362 assigned files
 
 Player target under `unity/SpaceDragon/Builds/` · `Windows/SpaceDragon.exe`
 
@@ -30,7 +32,7 @@ Player target under `unity/SpaceDragon/Builds/` · `Windows/SpaceDragon.exe`
 
 ### 2 · Town Drive
 
-[Front door · van · aisle 55](unity/SpaceDragon/Assets/SpaceDragon/TownDrive/Generated/TownDrive.unity) · [Route receipt](docs/reports/2026-12-21-phase-0/TownDrive.md) · 2370 assigned files
+[Front door · van · aisle 55](unity/SpaceDragon/Assets/SpaceDragon/TownDrive/Generated/TownDrive.unity) · [Route receipt](docs/reports/2026-12-21-phase-0/TownDrive.md) · 2376 assigned files
 
 Player target under `unity/SpaceDragon/Builds/` · `TownDriveWindows/TownDrive.exe`
 
@@ -79,13 +81,14 @@ Player target under `unity/SpaceDragon/Builds/` · `RelayRun/Windows/RelayRun.ex
 
 ### 6 · Dogfight
 
-[Oscar · weapons · repair](unity/SpaceDragon/Assets/SpaceDragon/Dogfight/Generated/Dogfight.unity) · [Route receipt](docs/reports/2026-12-21-phase-0/Dogfight.md) · 511 assigned files
+[Oscar · weapons · repair](unity/SpaceDragon/Assets/SpaceDragon/Dogfight/Generated/Dogfight.unity) · [Route receipt](docs/reports/2026-12-21-phase-0/Dogfight.md) · 524 assigned files
 
 Player target under `unity/SpaceDragon/Builds/` · `DogfightWindows/SpaceDragonDogfight.exe`
 
 - [ ] Check the selected hull and two wing mounts from chase and cockpit views. Roll, dodge, hit with both lasers, charge breath, take damage and repair while steering.
 - [ ] Spell under live flight control. Verify target, hit and repair cues with a reduced HUD and no autopilot. Check sustained combat p95 below 33 ms outside capture.
 - [ ] Run SD-095 separately on WebGPU and WebGL2. Compare the 11-case baseline, 20 selected cases and four event checkpoints against the matching backend. Check framing separately.
+- [ ] Check the Unity Dogfight stamp first. Tap Q then E separately in chase view, steer through each roll and repeat with zoom engaged mid-roll. Watch the wing and travel turn the same way with a level horizon and a clean exit. Repeat with the controller, reduced motion and after a pause.
 
 ### 7 · Launch Lab
 
@@ -109,16 +112,17 @@ Player target under `unity/SpaceDragon/Builds/` · `LaunchWindows/SpaceDragonLau
 
 ## Asset groups
 
-3240 unique tracked files in 40 groups. Counts include scripts, settings, source records and comparison assets. Shared files appear once here. Scene assignments identify where to retest a change. They do not establish runtime use. The [offline index](tools/environments/README.md) lists individual files.
+3275 unique tracked files in 42 groups. Counts include scripts, settings, source records and comparison assets. Shared files appear once here. Scene assignments identify where to retest a change. They do not establish runtime use. The [offline index](tools/environments/README.md) lists individual files.
 
 For each affected group, check rights and source, scale, pivots, collisions, material and sound at player distance, reverse travel, performance and rollback. Preserve metadata. Respect [protected items](docs/decisions/2026-12-24-assets-without-review.md).
 
 - [ ] **Assembly & travel sound** · 2 · FirstContact, LaunchLab
 - [ ] **Build stamp & what’s new** · 6 · FirstContact, TownDrive, LukePlayground, LukeArena, RelayRun, Dogfight, LaunchLab, OrbitLab
 - [ ] **Campaign memory** · 6 · FirstContact, TownDrive, RelayRun
-- [ ] **Chapter one, The Hum** · 147 · FirstContact
-- [ ] **Combat sound** · 12 · Dogfight
-- [ ] **Combat, HUD & hazards** · 112 · Dogfight
+- [ ] **Chapter one, The Hum** · 148 · FirstContact
+- [ ] **Cloud export** · 1 · FirstContact
+- [ ] **Combat sound** · 18 · Dogfight
+- [ ] **Combat, HUD & hazards** · 114 · Dogfight
 - [ ] **District & signals** · 6 · RelayRun
 - [ ] **Export index** · 3 · FirstContact, TownDrive, LukePlayground, LukeArena, RelayRun, Dogfight, LaunchLab, OrbitLab
 - [ ] **Flight models & wings** · 29 · Dogfight
@@ -130,9 +134,9 @@ For each affected group, check rights and source, scale, pivots, collisions, mat
 - [ ] **Launch inserts** · 4 · LaunchLab, OrbitLab
 - [ ] **Night-shift fighter, off** · 11 · Dogfight
 - [ ] **Night-shift furniture, off** · 35 · FirstContact
-- [ ] **Night-shift switches** · 5 · FirstContact, TownDrive, Dogfight
+- [ ] **Night-shift switches** · 8 · FirstContact, TownDrive, Dogfight
 - [ ] **Night-shift traffic, off** · 29 · TownDrive
-- [ ] **Opening & house** · 72 · FirstContact
+- [ ] **Opening & house** · 76 · FirstContact
 - [ ] **Orbit handoff** · 4 · LaunchLab, OrbitLab
 - [ ] **Orbit scenery** · 32 · Dogfight
 - [ ] **Oscar hull & equipment** · 252 · Dogfight
@@ -143,16 +147,17 @@ For each affected group, check rights and source, scale, pivots, collisions, mat
 - [ ] **Roads & crossings** · 104 · TownDrive
 - [ ] **Shared movement & avatar** · 35 · LukePlayground, LukeArena, RelayRun
 - [ ] **Shared renderer & instrumentation** · 6 · FirstContact, TownDrive, LukePlayground, LukeArena, RelayRun, Dogfight, LaunchLab, OrbitLab
-- [ ] **Signal & suit sound bank** · 9 · FirstContact
+- [ ] **Signal & suit sound bank** · 24 · FirstContact
 - [ ] **Stealth & assistance** · 7 · LukeArena
 - [ ] **Story title, saves & scene changes** · 16 · FirstContact, TownDrive, LukePlayground, LukeArena, RelayRun, Dogfight, LaunchLab, OrbitLab
 - [ ] **Suit sound bank** · 6 · FirstContact, LukeArena
 - [ ] **Surfaces & lighting** · 1317 · TownDrive
 - [ ] **Town comparison** · 36 · TownDrive
-- [ ] **Town scene & journey** · 60 · TownDrive
+- [ ] **Town scene & journey** · 61 · TownDrive
 - [ ] **Traffic & pedestrians** · 45 · TownDrive
 - [ ] **Traversal comparison** · 10 · LukePlayground, LukeArena, RelayRun
 - [ ] **Van & cockpit** · 62 · TownDrive
+- [ ] **Windows gameplay recording** · 2 · FirstContact, TownDrive, Dogfight
 
 ## Home and town
 

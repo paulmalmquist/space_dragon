@@ -1,12 +1,14 @@
 # Space Dragon
 
+**[Watch Unity gameplay by scene](https://github.com/paulmalmquist/space_dragon/tree/lenovo/results/docs/reports/clips)** · [Identify a test build](REVIEW_ENVIRONMENTS.md#which-version-should-i-open). On Windows use [Play Space Dragon.cmd](Play%20Space%20Dragon.cmd) for installed Unity players. Choose **4** for Dogfight and check the displayed revision. The web development menu opens the older Three.js and Babylon.js labs.
+
 A family of five accidentally receives rescue equipment sent with an SOS. They recover its scattered components around their familiar Florida town, assemble a giant mecha dragon, and choose to answer the call in another universe. Their supportive neighborhood cheers them on; a fictional across-the-street neighbor wants the dragon gone.
 
 **Production game · Unity and C#.** On Windows, double-click [Start Space Dragon.cmd](Start%20Space%20Dragon.cmd) in a checkout with Unity 6000.6.7f1 installed and activated. It builds the current project and opens Town Drive. Double-click [Review Space Dragon.cmd](Review%20Space%20Dragon.cmd) to run the [17-view review](docs/reports/2026-12-19-native-immersion.md). For four MP4 clips from that player, use [Record Space Dragon.cmd](Record%20Space%20Dragon.cmd). The [home to Home Depot guide](docs/reports/2026-12-18-unity-journey.md) covers controls, first setup, checks and what remains unverified.
 
-**Browser opening** · [First Contact](docs/reports/2026-12-18-first-contact.md) connects the computer, backyard, five suits, dragon scan and return to the town map. The practice space keeps its own save. Art, voices and room dimensions remain provisional. The physical Lenovo playtest and live deployment are pending.
+**Babylon.js reference opening** · [First Contact](docs/reports/2026-12-18-first-contact.md) connects the computer, backyard, five suits, dragon scan and return to the town map. The practice space keeps its own save. Art, voices and room dimensions remain provisional. The physical Lenovo playtest and live deployment are pending.
 
-## Play Relay Run
+## Play the Relay Run browser reference
 
 From a checkout with the public Git LFS assets and Node 24, run `npm ci` and `npm start`. Choose **Relay Run** on the home page, or open `/space-dragon/relay/` on the local server. For a portable file, run `npm run relay:offline` and open `artifacts/relay/Space-Dragon-Relay-Run.html` in a WebGL browser.
 
