@@ -157,7 +157,7 @@ namespace SpaceDragon.FirstContact
         private IEnumerator Start()
         {
             cover = 1;
-            if (opening != null) auto = opening.Rehearse;
+            if (opening != null) auto = opening.Rehearse && !offline;
             else if (!offline)
             {
                 film = StoryShots.Argument("-storyFilm"); snap = StoryShots.Argument("-storySnap");
@@ -218,7 +218,12 @@ namespace SpaceDragon.FirstContact
                 opening?.EnterBeat(b);
                 if (opening == null && !offline && Session.CanSave) { PlayerPrefs.SetInt(SavedChapter, chapter); PlayerPrefs.SetInt(Saved, b); PlayerPrefs.Save(); }
                 yield return scenes[b]();
-                if (offline && b == UnfoldBeat) { takeFinished = true; yield break; }
+                // Only the standalone bedroom diagnostic ends at the map.
+                if (offline && b == UnfoldBeat && opening == null)
+                {
+                    takeFinished = true;
+                    yield break;
+                }
             }
             Note("end");
             if (opening != null)
@@ -291,9 +296,9 @@ namespace SpaceDragon.FirstContact
         protected Vector2 steer, wish;
         protected float idle;
 
-        // First Contact records the continuous stretch from the first playable
-        // room to the end of the town map. The title and flight are outside it.
-        private const int CountdownBeat = 1, ClimbBeat = 5, UnfoldBeat = 7;
+        // The title pilot plays every interaction through bedtime. It leaves the
+        // recorder running across scene loads for the morning card.
+        private const int CountdownBeat = 1, ClimbBeat = 5, UnfoldBeat = 7, FlightBeat = 8;
         private bool offline, rolling, takeFinished;
         private int forwardBeat, taps, holds, walks;
         private Request answered;
@@ -340,7 +345,8 @@ namespace SpaceDragon.FirstContact
             }
             // Follow the last frame's target direction through Scan's normal
             // acceleration and dwell checks, even after the arrow hint fades.
-            steer = beat == UnfoldBeat ? wish : beat == forwardBeat ? Vector2.up : Vector2.zero;
+            steer = beat == UnfoldBeat || beat == FlightBeat ? wish :
+                beat == forwardBeat ? Vector2.up : Vector2.zero;
             Move(1f / 60f, true);
             if (!ready || !takeFinished) return;
 
@@ -352,6 +358,23 @@ namespace SpaceDragon.FirstContact
         }
 
 #endif
+
+        protected void CheckChapterTake()
+        {
+            if (!offline) return;
+            // Add the flight hold, a town selection and three goodnight taps.
+            Recorded("goodnight", taps == 15 && holds == 3 && walks == 2);
+        }
+
+        protected void EndChapterTake()
+        {
+#if UNITY_EDITOR || UNITY_STANDALONE_WIN
+            if (!offline) return;
+            OfflineFilm.Pause();
+            OfflineFilm.MixStory = null;
+#endif
+        }
+
         private void Listen()
         {
             var keys = Keyboard.current; var stick = Gamepad.current; var mouse = Mouse.current;

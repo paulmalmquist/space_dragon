@@ -48,7 +48,8 @@ namespace SpaceDragon.Dogfight
         internal bool CanFinish(int frame) => frame >= 120 * 60 &&
             frame - restartFrame >= 120 && (frame - restartFrame == 120 || frame >= 170 * 60) &&
             seen.Contains("first-shot") && seen.Contains("first-hit") && seen.Contains("first-roll") &&
-            seen.Contains("wave-two") && seen.Contains("final-wave") && seen.Contains("restart");
+            seen.Contains("wave-two") && seen.Contains("final-wave") && seen.Contains("restart") &&
+            seen.Contains("recorded-loops") && seen.Contains("recorded-roll") && seen.Contains("recorded-brake");
     }
 
     /// <summary>One captured frame of player input for the before-and-after build clip.</summary>
