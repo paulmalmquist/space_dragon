@@ -105,7 +105,8 @@ export function labelLines(side, clip) {
 
 // ffmpeg filter options: a backslash path or a drive colon would end the option early.
 export function filterPath(path) {
-  return path.replaceAll('\\', '/').replaceAll(':', '\\:').replaceAll("'", "\\'").replaceAll(',', '\\,');
+  // The graph consumes one escape before drawtext parses its own option separators.
+  return path.replaceAll('\\', '/').replaceAll(':', '\\\\:').replaceAll("'", "\\'").replaceAll(',', '\\,');
 }
 
 export function defaultFont(platform = process.platform) {
