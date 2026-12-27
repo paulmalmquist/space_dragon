@@ -86,9 +86,16 @@ namespace SpaceDragon.FirstContact
             var go = along * pace + need * 3.2f;
             if (pace < .05f && need.magnitude < .07f) go = Vector3.zero;
             who.Move(Vector3.ClampMagnitude(go, most), step, false);
+            if (StoryMoves.EasyTurns)
+            {
+                // Looks where it's going, and along the path again once it's nearly there.
+                float path = Mathf.Atan2(along.x, along.z) * Mathf.Rad2Deg, way = Mathf.Atan2(go.x, go.z) * Mathf.Rad2Deg;
+                float turn = path + Mathf.DeltaAngle(path, way) * Ease(Mathf.InverseLerp(.25f, .75f, go.magnitude));
+                who.Face(Quaternion.Euler(0, turn, 0) * Vector3.forward, step, 240);
+                return;
+            }
             var face = go.magnitude > .25f ? Vector3.Slerp(along, go.normalized, .35f) : along;
-            face.y = 0;
-            if (face.sqrMagnitude > .001f) who.root.rotation = Quaternion.RotateTowards(who.root.rotation, Quaternion.LookRotation(face), 240 * step);
+            who.Face(face, step, 240);
         }
 
         protected void Stand(StoryRig who, Vector3 where, Vector3 toward)

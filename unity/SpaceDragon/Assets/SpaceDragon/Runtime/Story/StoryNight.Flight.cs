@@ -26,6 +26,16 @@ namespace SpaceDragon.FirstContact
             return flockAt + frame * new Vector3(x + .05f * N(1, .4f) * wobble, (.13f * N(3, .55f) + .05f * Mathf.Sin(t * 1.7f + i * 1.4f)) * wobble, back + .10f * N(5, .35f) * wobble);
         }
 
+        /// <summary>Feet come down under everybody, and they all face the yard again, a little at a time.</summary>
+        private void Level(float t)
+        {
+            if (!StoryMoves.SoftChanges) { flockTilt = 0; flockBank *= .9f; wobble = 1 - t; flockWay = Vector3.Slerp(flockWay, Vector3.forward, .1f); return; }
+            if (t <= 0) { tiltBefore = flockTilt; bankBefore = flockBank; wobbleBefore = wobble; wayBefore = flockWay; }
+            float e = Ease(Mathf.Clamp01(t * 1.25f));
+            landed = Ease(t); wobble = wobbleBefore * (1 - e); flockTilt = tiltBefore * (1 - e); flockBank = bankBefore * (1 - e); flockWay = Vector3.Slerp(wayBefore, Vector3.forward, e).normalized;
+        }
+        private float tiltBefore, bankBefore, wobbleBefore, landed; private Vector3 wayBefore;
+
         private void Flock()
         {
             float t = (float)clock;
@@ -37,7 +47,9 @@ namespace SpaceDragon.FirstContact
                 var at = Seat(i, out var frame);
                 float roll = (Mathf.PerlinNoise(i * 3.1f + 40, t * .5f) * 2 - 1) * 9 * wobble, tip = (Mathf.PerlinNoise(i * 5.3f + 80, t * .45f) * 2 - 1) * 7 * wobble;
                 var turn = frame * Quaternion.Euler(flockTilt * 74 + tip, 0, roll);
-                who.root.SetPositionAndRotation(at - turn * new Vector3(0, hip, 0), turn);
+                var foot = at - turn * new Vector3(0, hip, 0);
+                if (landed > 0) foot.y = Mathf.Lerp(foot.y, Floor(foot.x, foot.z), landed);
+                who.root.SetPositionAndRotation(foot, turn);
             }
         }
 
@@ -136,7 +148,7 @@ namespace SpaceDragon.FirstContact
             foreach (var one in cast.all) { one.Calm(); one.Feel("smile", .3f); }
             Bars(false);
             Go(Over(.8f, t => mapShow = 1 - t));
-            thrust = 0; flying = false; wobble = 1;
+            thrust = 0; flying = false; wobble = 1; landed = 0;
             light.Add(Boots);
             voice.Hold("podsing", 0, 2); voice.Hold("m_wonder", .35f, 2);
             // Luke first. He looks down.
@@ -222,7 +234,7 @@ namespace SpaceDragon.FirstContact
             // Up past the roof.
             Cut(() => new View(new Vector3(3.15f, .85f, 4.25f), flockAt, 60), .8f);
             float s = 0, speed = 2.2f; Vector2 off = Vector2.zero, pushing = Vector2.zero; flockTilt = 0;
-            var smooth = flockWay; int next = 0;
+            Vector3 smooth = flockWay, bearing = flockWay; float tipping = 0; int next = 0;
             Vector3 cam = Vector3.zero, camWay = Vector3.forward;
             Func<View> chase = () =>
             {
@@ -267,11 +279,14 @@ namespace SpaceDragon.FirstContact
                 float lowest = flockAt.y < 6 ? -1.6f : -4; off = new Vector2(Mathf.Clamp(off.x, -8, 8), Mathf.Clamp(off.y, lowest, 6));
                 var side = Vector3.Cross(Vector3.up, way).normalized;
                 flockAt = line_ + side * off.x + Vector3.up * off.y;
-                smooth = Vector3.Slerp(smooth, way, 1 - Mathf.Exp(-5 * step)).normalized;
+                // They lean into a bend and out of it again. The path itself has corners.
+                if (StoryMoves.SoftChanges) { bearing = Vector3.Slerp(bearing, way, 1 - Mathf.Exp(-10 * step)).normalized; smooth = Vector3.Slerp(smooth, bearing, 1 - Mathf.Exp(-10 * step)).normalized; }
+                else smooth = Vector3.Slerp(smooth, way, 1 - Mathf.Exp(-5 * step)).normalized;
                 var flat_ = new Vector3(smooth.x, 0, smooth.z); if (flat_.sqrMagnitude < .02f) flat_ = Vector3.forward;
                 var ahead = sky1.Toward(s + 9); float turn = Vector3.SignedAngle(new Vector3(way.x, 0, way.z), new Vector3(ahead.x, 0, ahead.z), Vector3.up);
                 flockBank = Mathf.Lerp(flockBank, Mathf.Clamp(turn * 1.1f + pushing.x * 4.2f, -38, 38), 1 - Mathf.Exp(-2.6f * step));
-                flockTilt = Mathf.MoveTowards(flockTilt, s < 12 || s > total - 11 ? 0 : 1, step * (s > total - 40 ? .75f : .55f));
+                float lying = s < 12 || s > total - 11 ? 0 : 1, over = s > total - 40 ? .75f : .55f;
+                flockTilt = StoryMoves.SoftChanges ? Mathf.SmoothDamp(flockTilt, lying, ref tipping, .25f, over * 1.3f, step) : Mathf.MoveTowards(flockTilt, lying, step * over);
                 flockWay = Vector3.Slerp(flat_.normalized, new Vector3(smooth.x, Mathf.Clamp(smooth.y, -.5f, .5f), smooth.z).normalized, flockTilt).normalized;
                 wobble = Mathf.Lerp(wobble, can ? .75f : .45f, step); thrust = Mathf.MoveTowards(thrust, s > total - 14 ? .8f : 1.35f, step);
                 Flock();
@@ -298,7 +313,7 @@ namespace SpaceDragon.FirstContact
             yard["far"].enabled = true; town.Show(false); water.gameObject.SetActive(false); light.Remove(Water); light.Remove(TownLights); light.Remove(Gates); marksUp = 0; YardLight(); if (mirror != null) mirror.enabled = true;
             shade = 1;
             voice.Hold("wind", 0, 1); voice.Hold("amb_night", .55f, 2); voice.Hold("m_fly", 0, 4); voice.Hold("m_yard", .4f, 4);
-            yield return Over(1.3f, t => { flockAt = new Vector3(land.x, Mathf.Lerp(land.y, ground, Ease(t)), land.z); flockTilt = 0; flockBank *= .9f; thrust = 1.2f * (1 - t * t); voice.Hold("thrust", .3f * (1 - t), .1f); wobble = 1 - t; flockWay = Vector3.Slerp(flockWay, Vector3.forward, .1f); Flock(); });
+            yield return Over(1.3f, t => { flockAt = new Vector3(land.x, Mathf.Lerp(land.y, ground, Ease(t)), land.z); Level(t); thrust = 1.2f * (1 - t * t); voice.Hold("thrust", .3f * (1 - t), .1f); Flock(); });
             voice.Hold("thrust", 0, .2f);
             for (int i = 0; i < 5; i++) { voice.Play("grass" + i % 4, .4f, fx.Chance(.9f, 1.1f)); free.Remove(line[i]); var p = line[i].root.position; line[i].root.rotation = Quaternion.Euler(0, line[i].root.eulerAngles.y, 0); }
             thrust = 0; light.Remove(Boots); flying = false; look.Out("flock");

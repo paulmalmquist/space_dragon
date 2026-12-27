@@ -22,14 +22,16 @@ namespace SpaceDragon.FirstContact
 
         protected readonly HashSet<StoryRig> free = new HashSet<StoryRig>();      // anyone whose height the scene sets itself
         protected readonly Dictionary<StoryRig, float> raised = new Dictionary<StoryRig, float>();
+        private Func<float, float, float> floor;
 
         protected void Ground(float seconds)
         {
             foreach (var one in cast.all)
             {
-                if (free.Contains(one)) continue;
-                var at = one.root.position;
                 raised.TryGetValue(one, out float up);
+                one.Ground = floor ??= Floor; one.raised = up; one.aloft = free.Contains(one);
+                if (one.aloft) continue;
+                var at = one.root.position;
                 float goal = Floor(at.x, at.z) + up;
                 at.y = Mathf.Abs(goal - at.y) > .6f ? goal : Mathf.MoveTowards(at.y, goal, seconds * (.25f + 7 * Mathf.Abs(goal - at.y)));
                 one.root.position = at;
@@ -44,6 +46,7 @@ namespace SpaceDragon.FirstContact
             who.left.Rest(); who.right.Rest(); who.leftFoot.Rest(); who.rightFoot.Rest(); who.left.gripGoal = who.right.gripGoal = 0;
             who.EndGesture(); who.asleep = false; who.speed = 0;
             if (clip == null) who.Stand(0); else who.Play(clip, 0, rate, true, fx.Chance(0, 3));
+            who.Cut();
         }
 
         // ---- talking -----------------------------------------------------------
@@ -118,7 +121,7 @@ namespace SpaceDragon.FirstContact
                 float far = way.magnitude;
                 if (far < .05f || far < .14f && who.speed < .3f) break;
                 float slow = Mathf.Min(pace, Mathf.Max(.32f, Mathf.Sqrt(2 * 3.2f * far)));
-                who.Move(way / far * slow, step);
+                who.Move(way / far * slow, step, !StoryMoves.EasyTurns || far > .35f);
                 yield return null;
             }
             while (who.speed > .02f) { who.Move(Vector3.zero, step); yield return null; }
@@ -130,6 +133,11 @@ namespace SpaceDragon.FirstContact
         {
             way.y = 0;
             if (way.sqrMagnitude < .0001f) yield break;
+            if (StoryMoves.EasyTurns)
+            {
+                for (float t = 0; t < seconds + 1.5f && Vector3.Angle(who.root.forward, way) > .5f; t += step) { who.Face(way, step, 280, Mathf.Clamp(seconds * .34f, .12f, .3f)); yield return null; }
+                yield break;
+            }
             var from = who.root.rotation; var to = Quaternion.LookRotation(way);
             seconds = Mathf.Max(seconds, Quaternion.Angle(from, to) / 260f);
             yield return Over(seconds, t => who.root.rotation = Quaternion.Slerp(from, to, Ease(t)));

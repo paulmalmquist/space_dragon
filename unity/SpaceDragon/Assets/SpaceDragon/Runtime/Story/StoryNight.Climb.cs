@@ -167,7 +167,9 @@ namespace SpaceDragon.FirstContact
                 if (go) Asked(); else if (waited > 2.5f && ask == null) Ask("forward");
                 if (far < total - .05f)
                 {
-                    pace = Mathf.MoveTowards(pace, go ? 2.5f : 0, step * 5);
+                    // He slows down for the ladder. Nobody runs into one.
+                    float most = StoryMoves.SoftChanges ? Mathf.Min(2.5f, .8f + Mathf.Sqrt(2 * 4 * Mathf.Max(0, total - far))) : 2.5f;
+                    pace = Mathf.MoveTowards(pace, go ? most : 0, step * 5);
                     far = Mathf.Min(total, far + pace * step);
                     var at = Along(path, far, out var way);
                     Follow(luke, at, way, pace, 3.2f);
@@ -176,10 +178,12 @@ namespace SpaceDragon.FirstContact
                 {
                     if (!side)
                     {
+                        inHand = StoryMoves.SoftChanges ? luke.Going * (2.1f / 8) : Vector3.zero;
                         side = true; free.Add(luke); luke.Stand(.2f);
+                        toLadder = StoryMoves.SoftChanges ? luke.root.position - new Vector3(6.34f, Lawn, PlayZ + .32f) : Vector3.zero;
                         Drift(() => new View(new Vector3(5.05f, 1.75f, -1.05f), luke.root.position + new Vector3(.45f, .70f, 0), 46), 1.1f, .6f);
                     }
-                    luke.root.rotation = Quaternion.RotateTowards(luke.root.rotation, Quaternion.Euler(0, 90, 0), 360 * step);
+                    if (StoryMoves.EasyTurns) luke.Face(Vector3.right, step, 360); else luke.root.rotation = Quaternion.RotateTowards(luke.root.rotation, Quaternion.Euler(0, 90, 0), 360 * step);
                     climb = Mathf.Min(1, climb + (go ? step / 2.1f : 0));
                     Ladder(climb);
                 }
@@ -208,20 +212,23 @@ namespace SpaceDragon.FirstContact
             yield return Wait(.6f); Drop(new Vector3(120, 3, 30), new Vector3(300, 190, 190), 1.6f);
             // Closer. One foot up on the rail.
             luke.leftFoot.To(new Vector3(PlayX + .55f, deck + .33f, PlayZ + .16f)); luke.left.To(new Vector3(PlayX + .64f, PlayY + 2.10f, PlayZ + .28f)); luke.right.To(new Vector3(PlayX + .64f, PlayY + 2.10f, PlayZ - .20f)); luke.left.gripGoal = luke.right.gripGoal = .8f;
-            yield return Over(1.1f, t => { luke.lean = new Vector3(24 * Ease(t), 0, 0); luke.root.position = new Vector3(Mathf.Lerp(PlayX + .40f, PlayX + .50f, Ease(t)), deck + .16f * Ease(t), luke.root.position.z); });
+            float back = StoryMoves.SoftChanges ? luke.root.position.x : PlayX + .40f;
+            yield return Over(1.1f, t => { luke.lean = new Vector3(24 * Ease(t), 0, 0); luke.root.position = new Vector3(Mathf.Lerp(back, PlayX + .50f, Ease(t)), deck + .16f * Ease(t), luke.root.position.z); });
             yield return Slip(deck);
         }
 
+        private Vector3 toLadder, inHand;                      // how far from the first rung he stopped, and how fast he came
         private void Ladder(float c)
         {
             float up = c * 1.38f, x = 6.34f + .38f * up / 1.95f;
             float over = Mathf.Clamp01((c - .86f) / .14f);
-            luke.root.position = new Vector3(x + .42f * over, Mathf.Lerp(Lawn, PlayY + up, Mathf.Clamp01(c * 8)), PlayZ + .32f - .06f * over);
+            luke.root.position = new Vector3(x + .42f * over, Mathf.Lerp(Lawn, PlayY + up, Mathf.Clamp01(c * 8)), PlayZ + .32f - .06f * over) + toLadder * (1 - Ease(Mathf.Clamp01(c * 8))) + inHand * (Mathf.Clamp01(c * 8) * (1 - Mathf.Clamp01(c * 8)) * (1 - Mathf.Clamp01(c * 8)));
             float phase = c * 5.2f;
             Vector3 Foot(float p, float z)
             {
                 float k = Mathf.Floor(p) * 2, t = Ease(Mathf.Clamp01((p - Mathf.Floor(p)) * 1.6f));
-                Vector3 a = Rung(k), b = Rung(k + 2); a.z = b.z = PlayZ + .32f + z;
+                // The last step is onto the boards, not onto a rung as high as he is.
+                Vector3 a = Rung(StoryMoves.SoftChanges ? Mathf.Min(k, 4) : k), b = Rung(StoryMoves.SoftChanges ? Mathf.Min(k + 2, 4) : k + 2); a.z = b.z = PlayZ + .32f + z;
                 return Vector3.Lerp(a, b, t) + new Vector3(-.10f - .05f * Mathf.Sin(t * Mathf.PI), .085f, 0);
             }
             float free_ = 1 - over;
@@ -273,7 +280,7 @@ namespace SpaceDragon.FirstContact
             luke.Play("m.idle2", .5f);
             yield return Over(.9f, t =>
             {
-                Tumble(1); luke.root.position += Vector3.up * (-.06f * Mathf.Exp(-t * 4) * Mathf.Cos(t * 16));
+                Tumble(1); luke.root.position += Vector3.up * (-.06f * Mathf.Exp(-t * 4) * (StoryMoves.SoftChanges ? Mathf.Sin(t * 16) : Mathf.Cos(t * 16)));
                 suit.Show(suit.reach * (.45f + .55f * t));
             });
             suit.Show(suit.reach);
@@ -456,7 +463,7 @@ namespace SpaceDragon.FirstContact
             luna.leftFoot.Rest(); luna.rightFoot.Rest();
             var seat = luna.root.position; luna.Stand(.45f);
             var face = Quaternion.LookRotation(new Vector3(Landing.x - seat.x, 0, Landing.z - seat.z)); var was = luna.root.rotation;
-            yield return Over(.55f, t => { luna.root.SetPositionAndRotation(new Vector3(seat.x, Mathf.Lerp(seat.y, Floor(seat.x, seat.z), Ease(t)), seat.z), Quaternion.Slerp(was, face, Ease(t))); });
+            yield return Over(.55f, t => { luna.root.position = new Vector3(seat.x, Mathf.Lerp(seat.y, Floor(seat.x, seat.z), Ease(t)), seat.z); luna.Swivel(Quaternion.Slerp(was, face, Ease(t))); });
             free.Remove(luna);
             voice.Hold("podsing", .55f, 1.5f);
             Watch(luna, () => PodHeart); luna.lean = new Vector3(12, 0, 10);

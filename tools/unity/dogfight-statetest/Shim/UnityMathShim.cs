@@ -11,13 +11,14 @@
 // opposite directions. A pass here means the state rules hold under this arithmetic. It does
 // not replace the Unity EditMode run on the pinned Editor.
 //
-// Keep it small. Add a member only when a state class or its test needs it.
+// Keep it small. Add a member only when a state class or its test needs it. Three types are
+// partial so that ../../walk-meter can add the few members only chapter one needs.
 using System;
 using System.Globalization;
 
 namespace UnityEngine
 {
-    public static class Mathf
+    public static partial class Mathf
     {
         public const float PI = (float)Math.PI;
         public const float Infinity = float.PositiveInfinity;
@@ -156,7 +157,7 @@ namespace UnityEngine
         public override string ToString() => string.Format(CultureInfo.InvariantCulture, "({0:F2}, {1:F2})", x, y);
     }
 
-    public struct Vector3 : IEquatable<Vector3>
+    public partial struct Vector3 : IEquatable<Vector3>
     {
         public const float kEpsilon = 1E-05f;
         public float x, y, z;
@@ -306,6 +307,14 @@ namespace UnityEngine
         public static float Dot(Quaternion a, Quaternion b) => a.x * b.x + a.y * b.y + a.z * b.z + a.w * b.w;
 
         /// <summary>Degrees about an axis. A zero axis gives no rotation.</summary>
+        /// <summary>The turn as degrees round an axis. No turn at all is zero round x, as in Unity.</summary>
+        public void ToAngleAxis(out float angle, out Vector3 axis)
+        {
+            float length = Mathf.Sqrt(x * x + y * y + z * z);
+            angle = 2 * Mathf.Atan2(length, w) * Mathf.Rad2Deg;
+            axis = length > 1e-7f ? new Vector3(x / length, y / length, z / length) : new Vector3(1, 0, 0);
+        }
+
         public static Quaternion AngleAxis(float angle, Vector3 axis)
         {
             float m = axis.magnitude;
@@ -361,9 +370,10 @@ namespace UnityEngine
             Vector3 from = fromDirection.normalized, to = toDirection.normalized;
             if (from.sqrMagnitude < .5f || to.sqrMagnitude < .5f) return identity;
             float dot = Mathf.Clamp(Vector3.Dot(from, to), -1f, 1f);
-            if (dot > 1f - kEpsilon) return identity;
             if (dot < -1f + kEpsilon) return AngleAxis(180f, Vector3.Perpendicular(from));
-            return AngleAxis((float)Math.Acos(dot) * Mathf.Rad2Deg, Vector3.Cross(from, to));
+            // The half-angle form keeps turns far smaller than a tenth of a degree, as the engine does.
+            Vector3 axis = Vector3.Cross(from, to);
+            return Normalize(new Quaternion(axis.x, axis.y, axis.z, 1f + dot));
         }
 
         /// <summary>Rotation whose +Z points along forward and whose +Y leans toward upwards.</summary>
@@ -430,7 +440,7 @@ namespace UnityEngine
         public override string ToString() => string.Format(CultureInfo.InvariantCulture, "({0:F5}, {1:F5}, {2:F5}, {3:F5})", x, y, z, w);
     }
 
-    public class Object
+    public partial class Object
     {
         public string name;
         public static void Destroy(Object obj) { }
