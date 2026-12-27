@@ -1,4 +1,4 @@
-# Heard by run 52149945761
+# Heard by run 52190236229
 
 ```
   l15 luke     | Look! It's the shape from the computer! | Look, it's the shape from the computer.
@@ -11,7 +11,7 @@
   p16 paul     | Listen. It's humming, like the computer did. | Listen, it's humming like the computer did.
   m14 maria    | It sounds like it's asking for something. | It sounds like it's asking for something.
   l17 luke     | Who sent it? | Who sent it?
-  p17 paul     | Somebody a long way from here. | Somebody a long way from here.
+  p17 paul     | Somebody a long way from here. | somebody a long way from here.
   p18 paul     | I don't think it was looking for us. We were just the closest. | I don't think it was looking for us. We were just the closest.
   m15 maria    | Well. We're here now. | Well, we're here now.
   h07 maria    | Go on. Take a closer look. | Go on, take a closer look.
