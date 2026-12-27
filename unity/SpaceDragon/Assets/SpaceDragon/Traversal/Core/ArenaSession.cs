@@ -50,7 +50,8 @@ namespace SpaceDragon.Traversal
         readonly Party party;
         PartyGuard guard;
         public bool WithMaria => guard.HasPartyBlocker;
-        public bool PartyDome => WithMaria && guard.IsBlocking(PartyGuard.PartyBlocker);
+        public bool PartyDome => domeRaised && guard.IsBlocking(PartyGuard.PartyBlocker);
+        bool domeRaised;
         public bool LukeShield => guard.IsBlocking("luke");
         public bool BuddyShield => guard.IsBlocking(guard.Members[1]);
         public int PartySaves => guard.PartySaves;
@@ -132,7 +133,8 @@ namespace SpaceDragon.Traversal
             seconds = Math.Min(seconds, TraversalTuning.MaxFrameSeconds);
             guard.Tick(seconds);
             if (blockLuke) guard.Raise("luke");
-            if (blockBuddy && State.sidekick.present) guard.Raise(party.Sidekick);
+            if (blockBuddy && State.sidekick.present && guard.Raise(party.Sidekick))
+                domeRaised = WithMaria && guard.Shielded().Count == guard.Members.Count;
             accumulator += seconds;
             while (accumulator >= TraversalTuning.Step)
             {
