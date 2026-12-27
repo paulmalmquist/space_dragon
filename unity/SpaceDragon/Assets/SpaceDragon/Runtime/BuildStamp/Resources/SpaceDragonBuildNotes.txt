@@ -2,9 +2,12 @@
 # Each quality cycle that changes the game: pick a new code word, move the old one to
 # "earlier", set "since" and replace the list. Plain words, one change a line, at most 12.
 # Rules: docs/plans/quality-loop.md#code-words. Check: dotnet test tools/unity/buildstamp/tests
-code word: VECTOR
-since: ZENITH
-earlier: ZENITH, ORBIT, NEBULA, AURORA, PULSAR, COMET
+code word: QUASAR
+since: VECTOR
+earlier: VECTOR, ZENITH, ORBIT, NEBULA, AURORA, PULSAR, COMET
+- Chapter one: feet stay planted instead of sliding across the floor.
+- Chapter one: the family eases into turns and gestures, no snapping.
+- Chapter one: shoulders stay on the body when a head turns.
 - Dogfight rolls follow your turn and loop toward the wing you drop.
 - Pressing left and right roll together cancels the input.
 - The corner label shows the scene, build and Unity player as you move between scenes.
