@@ -24,6 +24,13 @@ export async function verifyHum({ page, canvas, report, snapshot, stage, screens
     await canvas.focus();
     await page.keyboard.press('Space');
   };
+  const restart = async state => {
+    // Wait for another completed frame after the checkpoint. Unity flushes
+    // the browser filesystem asynchronously. Only a fresh player proves it.
+    await expect.poll(async () => (await read()).frame, {timeout:60000}).toBeGreaterThan(state.frame);
+    await page.reload();
+    await page.waitForFunction(() => window.__SPACE_DRAGON_UNITY__?.latestSnapshot?.ready, null, {timeout:300000});
+  };
   if (report.software) {
     // This is a route check. The software renderer has to draw at least
     // fifteen frames for every second of play, even on a slow machine.
@@ -60,22 +67,35 @@ export async function verifyHum({ page, canvas, report, snapshot, stage, screens
       await expect.poll(async () => (await read()).beatSeconds, {timeout:180000}).toBeGreaterThan(5);
       await screenshot(name+'.png');
     }
+    if (beat === 8) {
+      await stage('Restarting from the first flight before any reward');
+      await page.keyboard.press('Escape');
+      const flight = await wait({...first, scene:'FirstContact', panel:'Paused', paused:true, beat,
+        podOpened:true, mapOnline:true});
+      await restart(flight);
+      await wait({...first, controlsReady:true, dayCard:false});
+      await play();
+      report.resumedFlight = await wait({...expected, podOpened:true, mapOnline:true, pieces:0, paused:false}, 300000);
+    }
   }
   const title = {...tomorrow, scene:'FrontDoor', panel:'Title', dayCard:true, controlsReady:true};
   report.completed = await wait(title, report.software ? 1500000 : 300000);
   await stage('Checking Day 2 after a cold reload');
-  // Give the browser a completed frame to flush its asynchronous IDBFS write.
-  await expect.poll(async () => (await read()).frame, {timeout:60000}).toBeGreaterThan(report.completed.frame);
-  await page.reload();
-  await page.waitForFunction(() => window.__SPACE_DRAGON_UNITY__?.latestSnapshot?.ready, null, {timeout:300000});
+  await restart(report.completed);
   report.restored = await wait(title);
   await play();
   await wait({...tomorrow, panel:'Morning', dayCard:true});
   await screenshot('day-two.png');
   await play();
-  report.blocks = await wait({...tomorrow, panel:'Playing', scene:'FirstContact', controlsReady:true,
-    dayCard:false, podOpened:true, mapOnline:true, atMap:true});
+  const atMap = {...tomorrow, panel:'Playing', scene:'FirstContact', controlsReady:true,
+    dayCard:false, podOpened:true, mapOnline:true, atMap:true};
+  report.blocks = await wait(atMap);
   await screenshot('blocks-map.png');
+  await stage('Reopening Day 2 without repeating the sunrise');
+  await restart(report.blocks);
+  await wait({...title, dayCard:false});
+  await play();
+  report.reopened = await wait(atMap);
   await read();
   report.result = 'PASS';
   await stage('The Hum complete · Day 2 opened the saved map');
