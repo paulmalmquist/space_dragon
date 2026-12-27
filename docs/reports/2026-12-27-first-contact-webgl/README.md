@@ -58,7 +58,7 @@ The offline checker now builds 13 WebGL assemblies from 182 sources, plus the Wi
 
 COMET was already building on `build/unity-cloud` when the work began. The next two exports used exact integration commits. Opening time runs through controls readiness in a fresh browser with cache disabled. Unity minutes are rounded up from its usage field. Provisioning, runner setup and Chromium playback take additional time. The #5 workflow originally failed after Unity succeeded because it could not resolve Unity's archive link. The corrected fetch checked the same successful export and did not build again.
 
-[All media](https://github.com/paulmalmquist/space_dragon/tree/e14bafe7666529c388471ab5705695968da140eb/docs/reports/clips) is on `lenovo/results`. COMET and PULSAR have five stills each. AURORA has 13. Each run has an original and a silent 12 fps MP4 preview. The manifest in each folder binds filenames, engine, commit and SHA-256. The script accepts a successful local player report, one video track, matching hashes, visible frames and motion. No archive, executable, raw Unity log or credentials were published.
+[All media](https://github.com/paulmalmquist/space_dragon/tree/e14bafe7666529c388471ab5705695968da140eb/docs/reports/clips) is on `lenovo/results`. COMET and PULSAR have five stills each. AURORA has 13. Each run has an original and a silent 12 fps MP4 preview. The manifest in each folder binds filenames, engine, commit and SHA-256. All 29 published media files matched their recorded hashes, including a fresh download of the three Git LFS previews. The publisher requires a successful local player report, one video track, matching hashes, visible frames and motion. No archive, executable, raw Unity log or credentials were published.
 
 ## What the pictures showed
 
@@ -75,11 +75,11 @@ For the comparisons, the checker projects each brief's dimensions through the me
 | Desk | 72,527 | 0 | Keep original |
 | Shelves | 1,018 left and 26,494 right | 0 | Candidate |
 
-**REVIEWED by two independent AI readers.** Each scored 10/10 on the existing Blender calibration, with every item scored in both orders. Each then saw randomized neutral and in-game images twice, with left and right reversed. Both preferred the sofa seams, TV detail and shelf doors. One preferred the older desk's wood grain with the surrounding shelves. The [ballots and fingerprints](furniture-review.json) are bound to the AURORA images. This was an AI comparison. Paul has not reviewed the changes. All slots remain off.
+**REVIEWED** by two independent AI readers. Each scored 10/10 on the existing Blender calibration, with every item scored in both orders. Each then saw randomized neutral and in-game images twice, with left and right reversed. Both preferred the sofa seams, TV detail and shelf doors. One preferred the older desk's wood grain with the surrounding shelves. The [ballots and fingerprints](furniture-review.json) are bound to the AURORA images. This was an AI comparison. Paul has not reviewed the changes. All slots remain off.
 
 The [pinned Blender rebuild](https://github.com/paulmalmquist/space_dragon/actions/runs/52031580186/job/160879184646) took 133 seconds for the sofa. The position hash matched across all three levels, but both JPEGs and the three mesh buffers differed. The reviewed files remain in the build. The rebuild cannot inherit approval.
 
-The [Unity log summary](https://github.com/paulmalmquist/space_dragon/actions/runs/52035156976) confirms all eight assets staged on #6 with zero C# errors. The workshop reads the latest complete set of eight hash-checked comparison PNGs directly from the clips branch. It skips incomplete sets. The Node suite had 516 passes and three PowerShell-dependent skips. First Contact, Chapter, Town Journey and Dogfight reference builds succeeded. The chapter reference build has four unused-field warnings.
+The [Unity log summary](https://github.com/paulmalmquist/space_dragon/actions/runs/52035156976) confirms all eight assets staged on #6 with zero C# errors. The [workshop preview](https://github.com/paulmalmquist/space_dragon/actions/runs/52036823813) reads the latest complete set of eight hash-checked comparison PNGs directly from the clips branch. I downloaded the generated page and verified all eight AURORA links. It skips incomplete sets. The Node suite had 516 passes and three PowerShell-dependent skips. First Contact, Chapter, Town Journey and Dogfight reference builds succeeded. The chapter reference build has four unused-field warnings.
 
 ## Tracking updates
 
@@ -89,6 +89,16 @@ The [Unity log summary](https://github.com/paulmalmquist/space_dragon/actions/ru
 
 ## Native and budget
 
-[Match Windows to WebGL #6](https://github.com/paulmalmquist/space_dragon/actions/runs/52034218195) uses the preconfigured Windows x64 target. The workflow obtained the successful revision from Unity and queued Windows #1 against the same `ef583274d845`. Both targets use Windows hosts. The three failed attempts used 13 minutes and the three successful WebGL exports used 47. Before Windows, 60 of 150 project minutes were used and 90 remained. The service account reads project history, including deleted builds. Organization-wide billing is outside its scope.
+[Match Windows to WebGL #6](https://github.com/paulmalmquist/space_dragon/actions/runs/52034218195) uses the preconfigured Windows x64 target. Windows x64 #1 succeeded on the same `ef583274d845`. The workflow downloaded the archive from Unity and verified its AURORA stamp, executable, player library, data folder and chapter motion. The playable archive stays on the project's Unity Build Automation target. All later merges covered checks, automation and documentation. The Unity project files match the exported revision.
 
-**NOT TESTED** on the physical Lenovo GPU. The one-minute frame measurement and Windows lighting review need the interactive machine. The [native procedure](../2026-12-26-cloud-targets/README.md#review-the-native-player) keeps raw frame intervals on that machine. Also outstanding are execution of Unity EditMode tests and in-game Town Drive and Dogfight review. No public playable version was deployed.
+| Project usage | Windows host minutes |
+| --- | ---: |
+| WebGL failures 1–3 | 13 |
+| WebGL successes 4–6 | 47 |
+| Windows x64 #1 | 10 |
+| **Total used** | **70** |
+| **Left under the 150-minute stop** | **80** |
+
+The project started with a recorded allowance of 200 free Windows minutes. The service account reads project history, including deleted builds. Organization-wide billing is outside its scope.
+
+**NOT TESTED** on the physical Lenovo GPU. The cloud workspace has no connection to that display or GPU. The one-minute frame measurement and Windows lighting review need the interactive machine. The [native procedure](../2026-12-26-cloud-targets/README.md#review-the-native-player) keeps raw frame intervals on that machine. Also outstanding are execution of Unity EditMode tests and in-game Town Drive and Dogfight review. No public playable version was deployed.
