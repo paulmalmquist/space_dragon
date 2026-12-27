@@ -21,3 +21,15 @@ Unity Windows at 1280 × 720. Single real-time samples, one minute per row. The 
 | All five off | 16.932 | 22.066 |
 
 The p95 spread was under 0.09 ms. With all five enabled p95 was 0.048 ms higher than with all five disabled and the worst frame was 3.95 ms shorter. This close to the display interval a single sample does not separate that difference from scheduling noise. The recorded flight bed remained its own setting in all seven samples.
+
+## Film and sound
+
+[Watch the 30-second comparison with game sound](https://github.com/paulmalmquist/space_dragon/raw/lenovo/results/docs/reports/clips/2026-12-27-d633f66-to-halo/side-by-side.mp4). The left side is MANUAL REVISION `d633f668f04dace114cc7e97887fbf66b5377557`, an unstamped player with one restart. The right side is HALO `dd1bbb4b34827bdc59d39827c1b3cf377fb70ddb`, with zero restarts. The older reactive pilot and the new clip path only roughly line up. The preview and MP4 were published in `460d2d78`. The same MP4 was hash-checked in the local OneDrive Space Dragon clips folder. Remote sync is NOT TESTED.
+
+**REVIEWED** I inspected both halves and their labels through the last second and sampled the mix. I also watched the first roll and listened to the same four-second stretch in all seven independent switch movies. Seven pilots won again. The wing panels picked up the light without missing-shader pink. The camera kept the rolling body visible. Air and the jet pass came through under the laser bursts, and the chimes were distinct. All five settings stay on. No cockpit edits.
+
+The build already uses the open recordings in [AudioOpen credits](https://github.com/paulmalmquist/space_dragon/blob/dd1bbb4b34827bdc59d39827c1b3cf377fb70ddb/unity/SpaceDragon/Assets/SpaceDragon/Dogfight/Imported/AudioOpen/AUDIO_CREDITS.md). The [earlier local Sonniss auditions](../2026-12-25-photoreal/README.md) did not yield a better matched loop or pass. No Sonniss source was added.
+
+**IMPLEMENTED** The first native FFmpeg comparison exposed an escaping error on drive letters. Both filter parsers now preserve the colon. The 21 build-clip tests and the real encode passed.
+
+Tracking updates — DF-10 has its first public comparison. The code-word stamp and player logs remain the source for subsequent pairs.
