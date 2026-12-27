@@ -64,3 +64,24 @@ Unity 6000.6.7f1 recorded 9,959 pictures at 960 × 540 and 7,967,200 stereo samp
 The archive parts, reconstructed movie, published receipt and a fresh Git LFS download at `103e96e` passed their hash checks. The 77,018,208-byte MP4 has SHA-256 `edb964d271bb3c350d20fc416a46465e2602a7bb828ab049dd7cc601f96e2104`.
 
 The two chapter soundtracks also line up. After decoding each movie to mono at 48 kHz, the first second at every marker after the silent title had its strongest cross-correlation at zero samples of delay. The lowest normalized correlation across those 28 windows was 0.998. This checks repeatability between captures.
+
+## ECHO · Town Drive
+
+[Play the movie](https://github.com/paulmalmquist/space_dragon/raw/lenovo/results/docs/reports/clips/2026-12-27T08-28-31-433Z-ECHO-Unity-Windows-e8cb95c454fa-town-drive-60fps/ECHO-Unity-Windows-e8cb95c454fa-town-drive-60fps.mp4) · [Contact sheet and receipt](https://github.com/paulmalmquist/space_dragon/tree/lenovo/results/docs/reports/clips/2026-12-27T08-28-31-433Z-ECHO-Unity-Windows-e8cb95c454fa-town-drive-60fps) · [Recorder run](https://github.com/paulmalmquist/space_dragon/actions/runs/52067605444)
+
+Windows #4 recorded **177.433 seconds** at 960 × 540 in Unity 6000.6.7f1. All 10,646 pictures, 8,516,800 stereo pairs and 14 route markers passed. At 21.37 seconds the [pilot](../../../unity/SpaceDragon/Assets/SpaceDragon/TownDrive/Runtime/TownDriveExperience.Realtime.cs) verified the NEBULA steering spring was active and moving in a recorded cabin view. Frame-rate comparisons of the steering wheel and front tyres still come from the separate motion tests.
+
+| Event | Frame | Movie time |
+| --- | ---: | ---: |
+| Hall, front door, boarding | 0, 179, 808 | 0:00–0:13 |
+| Spring steering, street, stop sign | 1,282, 1,390, 1,420 | 0:21–0:24 |
+| Hypoluxo and Jog checkpoints | 1,939, 2,404 | 0:32–0:40 |
+| Store approach and nursery | 2,965, 4,932 | 0:49–1:22 |
+| Aisle 55 pickup and return walk | 6,364, 6,473 | 1:46–1:48 |
+| Reboard and stop on Jog Road | 7,918, 10,555 | 2:12–2:56 |
+
+The player checked one pickup write and restored the same checkpoint, position, direction and zero speed on Jog Road. The [three open-road cuts](../../../tools/clip/README.md) omit 1,103 metres. Physics and audio playheads advance across each gap. The retained footage runs at normal speed.
+
+Footsteps and engine changes are audible in the decoded game mix. FFmpeg measured −35.2 dBFS mean and −7.7 dBFS peak overall. In two half-second samples starting at 35.5 and 41.0 seconds, both speed displays rose from 29 to 34 mph. The chase sample on Hypoluxo measured −32.1 dBFS and the cabin sample on Jog measured −34.6 dBFS. Those stretches have different traffic. Check the same drive on the same device in both views to isolate the effect of the [cabin mix](../../../unity/SpaceDragon/Assets/SpaceDragon/TownDrive/Runtime/TownDriveRoadSound.cs).
+
+The 83,646,765-byte Git LFS download at `be58d93` matched SHA-256 `abeffe082b97702f6a3066ab2f21e83d7441e00d09f328c1a7a6d510512b17e5`. This is the first complete Windows take for TD-12. The DAYBREAK listener failure left no earlier movie to compare.
