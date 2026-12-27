@@ -1,0 +1,27 @@
+{
+  "madeAt": "2026-12-27T00:23:17.857Z",
+  "codeWord": "COMET",
+  "commit": "880decf90008c7ec72e19d89974550601a38e5ef",
+  "preview": "COMET-Unity-WebGL-880decf90008-pod-to-map-12fps.mp4",
+  "engine": "Unity WebGL",
+  "unityVersion": "6000.6.7f1",
+  "graphicsApi": "OpenGLES3",
+  "video": "COMET-Unity-WebGL-880decf90008-pod-to-map.webm",
+  "screenshots": [
+    "COMET-Unity-WebGL-880decf90008-home.png",
+    "COMET-Unity-WebGL-880decf90008-arrival.png",
+    "COMET-Unity-WebGL-880decf90008-reveal.png",
+    "COMET-Unity-WebGL-880decf90008-pod-open-play.png",
+    "COMET-Unity-WebGL-880decf90008-home-map-linked.png"
+  ],
+  "comparisons": [],
+  "sha256": {
+    "COMET-Unity-WebGL-880decf90008-home.png": "09ec1fb9a1e1564d1608525bc6f103786737939c078ac9968edb0fe06554c953",
+    "COMET-Unity-WebGL-880decf90008-arrival.png": "8bc019aafa3f7112da2006c36797e59bed2a3c33336b8c59c59980d48ce97178",
+    "COMET-Unity-WebGL-880decf90008-reveal.png": "c8bfd4cbb0fcb3ec5ad34f1ed788e6404f70b46f176c269dc991ff205ef2e692",
+    "COMET-Unity-WebGL-880decf90008-pod-open-play.png": "03b766e93f98253b4ba54d91c0daf2ee22fad5bbacc57406255bcd98c94495dd",
+    "COMET-Unity-WebGL-880decf90008-home-map-linked.png": "63aeb83d7435733c7bc8ea999b01611ea21bb36d602dc2ffd4833fc0c5e84c62",
+    "COMET-Unity-WebGL-880decf90008-pod-to-map.webm": "fe34044f6430ada9ba0b47ded4a1a0379b0a1e5f1a56251e9e824cc2e0383e00",
+    "COMET-Unity-WebGL-880decf90008-pod-to-map-12fps.mp4": "c1c2dd9b554313256372260aa7d64fcf458dcd720d24166faf5535be8c6c0a10"
+  }
+}
