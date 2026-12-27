@@ -148,7 +148,7 @@ The places the family plays. Ordered by the story.
 | FC-01 | House frame pacing | None over 33 ms in a minute; 95% under 16.7 ms at 1366 × 768 | M1 | p95 3.99 ms, p99 4.79; 2 over 33 ms (33.63 at launch, 41.62 at the computer) plus a 45.08 ms cut ([Lenovo](https://github.com/paulmalmquist/space_dragon/blob/lenovo/results/docs/reports/2026-12-25-photoreal/README.md)) | BELOW (2 frames) |
 | FC-02 | Load and memory | Under 5 s and 512 MiB on the Lenovo *(proposed)* | M1 | 2.94 s, 305 MiB | MEETS |
 | FC-03 | Photoreal look tier | Ambient occlusion, high dynamic range with ACES, five room probes, 2048 soft shadows; on after a blind vote | M5, M1 | Built behind `SD_HOUSE_LOOK`, off; bake evidence pending | OFF |
-| FC-04 | Living-room models: sofa, TV, desk, shelves | Each wins a blind vote in the game view, then switches on | M5 | Won in Blender staging (both readers, both orders); game-view stills exist in the AURORA clip folder; not voted; off | OFF |
+| FC-04 | Living-room models: sofa, TV, desk, shelves | Each wins a blind vote in the game view, then switches on | M5 | [AURORA](../reports/2026-12-27-first-contact-webgl/README.md) · both readers chose sofa, TV and shelves. Keep the original desk. Hardware check pending | OFF |
 | FC-05 | Texture detail | About 5 px per cm up close | [Export check](../reports/2026-12-27-scene-density/README.md) | The Hum room 0.587 px/cm median across 135,470 triangles. Web estimate 0.294. No rendered sample | BELOW |
 | FC-06 | Every fixed view lit | No fixed view too dark to read *(proposed: judged by M5)* | M5 | The shelves close-up is "very dark" (Lenovo, December 25) | BELOW |
 | FC-07 | Pod, scan and map in the browser | Pod, scan, desk, pause, reload with one reward | M6 | Passed on WebGL #6 (AURORA, `ef58327`) | MEETS (software renderer) |
@@ -198,7 +198,7 @@ The places the family plays. Ordered by the story.
 | ID | Sub-feature | Standard | Measured by | Today | Status |
 | --- | --- | --- | --- | --- | --- |
 | DF-01 | Frame pacing in combat | p95 under 33 ms ([checklist](../../TEST_ENVIRONMENTS.md#6--dogfight)); none over 33 ms in a minute | M1 | p95 17.04 ms (a steady 60, which suggests vertical sync, inferred); 1 frame of 41.90 ms in the all-on run | BELOW (1 frame) |
-| DF-02 | Chase camera: placement, lag, partial bank | Paul's P4 layout; trail spread on uneven frames under half the old; widens on boost | M2; M5 on a clip | Meter passes (`EnableExactCameraFollow`); the December 25 Lenovo build showed "the slight lean keep[s] the horizon readable"; exact-follow not built yet | MEETS OUTSIDE UNITY |
+| DF-02 | Chase camera: placement, lag, partial bank and aim zoom | Paul's P4 layout; trail spread on uneven frames under half the old; widens on boost; zoom leaves room around Oscar | M2; M5 on a clip | [APERTURE](../reports/2026-12-27-oscar-aim-zoom/README.md) raises the lowest projected ship center in a zoomed roll from 1.0% to 18.5% of frame height. Peak zoom acceleration at 240 Hz falls from 34,870 to 2,895°/s². Exact follow and aim zoom need a matched player capture. | MEETS OUTSIDE UNITY |
 | DF-03 | Barrel roll smoothness | Bank jolt doesn't grow with frame rate (the old filter jolted 2.5 times harder at 240 than at 60) | M2 | Spring passes. [VECTOR](../reports/2026-12-26-vector/README.md) reduced failures in the expanded managed suite from 7 to 0. Both arcs follow the dropped wing under steering at 30 and 120 Hz. Unity player check pending | MEETS OUTSIDE UNITY |
 | DF-04 | Boost and brake you can see | Plumes lengthen, whiten and ring on boost; retro jets and air brakes on braking | M3; M5 on stills | Lenovo saw "a bright blue-white core" on boost; reseated brake jets (December 26) not yet built | MEETS OUTSIDE UNITY · partly seen |
 | DF-05 | More mecha armor | Seams, plate shade and vents visible, with no frame cost over 0.1 ms p95 *(proposed)* | M1, M5 | Visible, no pink shader; held because removing panels improved p95 on both passes | BELOW |
@@ -251,7 +251,7 @@ The places the family plays. Ordered by the story.
 | --- | --- | --- | --- | --- | --- |
 | TT-01 | Opens and resumes | Three launches open the title and resume the last stop | M1 rehearsal | Two failed runs on December 25 → [three Windows launches passed](../reports/2026-12-27-daybreak/README.md) | MEETS · Windows #3 |
 | TT-02 | Title leads to The Hum | Same as HUM-11 | M3 | DAYBREAK verified the route through bedtime and the Day 2 map | MEETS · Windows #3 and WebGL #7 |
-| TT-03 | Code word in the corner, F2 for what's new | Show scene, platform, code word and revision in captures. Hide the automatic change list during scripted play | M3 and player frames | 22 stamp tests pass. PULSAR shows its code word and Unity WebGL. VECTOR adds the active scene and awaits a player check | MEETS OUTSIDE UNITY |
+| TT-03 | Code word in the corner, F2 for what's new | Show scene, platform, code word and revision in captures. Hide the automatic change list during scripted play | M3 and player frames | [DAYBREAK](../reports/2026-12-27-beacon/README.md) shows the correct corner labels in all eight frames. The notes covered Play once. BEACON passes 29 managed tests | BELOW |
 | TT-04 | No practice menu | Nothing offered to play but the story (SD-156) | M3 (`FrontDoorMenuTests`) | Practice button removed December 27; 108 campaign tests pass; not seen in a build | MEETS OUTSIDE UNITY |
 
 ### G10 · Dad's Dojo
@@ -305,7 +305,7 @@ The places where the game is built, measured, watched and judged.
 | ID | Sub-feature | Standard | Today | Status |
 | --- | --- | --- | --- | --- |
 | RV3-01 | Dogfight side by side | One per Dogfight build, 1920 × 540 at 30 fps, 30 s | 0 | NOT BUILT |
-| RV3-02 | First Contact preview | Retain earlier browser previews and use new WebGL builds for stills | [Eight DAYBREAK stills](https://github.com/paulmalmquist/space_dragon/tree/lenovo/results/docs/reports/clips/2026-12-27T05-14-15-067Z-DAYBREAK-Unity-WebGL-963629259ce4-first-contact) show the title through the saved Day 2 map. Earlier previews remain available | MEETS |
+| RV3-02 | First Contact preview | Retain earlier browser previews and use new WebGL builds for stills | [Eight DAYBREAK stills](https://github.com/paulmalmquist/space_dragon/tree/lenovo/results/docs/reports/clips/2026-12-27T05-14-15-067Z-DAYBREAK-Unity-WebGL-963629259ce4-first-contact) show the title through the saved Day 2 map. [The announcement obscures Play](../reports/2026-12-27-beacon/README.md) | PARTIAL |
 | RV3-03 | First Contact offline recording | 2–3 minutes at 60 fixed steps a second with game sound | [ORBIT · Windows #2](../reports/2026-12-27-offline-capture/README.md) · 9,607 frames, 160.117 seconds, bedroom through map | MEETS (capture) |
 | RV3-04 | The Hum through Day 2 | 2–3 minutes at 60 fixed steps with sound and 29 chapter markers | [DAYBREAK · Windows #3](../reports/2026-12-27-cloud-films/README.md) · 9,959 frames, 165.983 s, all 29 markers and stereo game audio | MEETS |
 | RV3-05 | Town Drive full trip | 2–3 minutes at 60 fixed steps with sound and moving spring steering | The #3 listener failed. ECHO #4 recording in progress | NOT MEASURED |
@@ -337,7 +337,7 @@ The places where the game is built, measured, watched and judged.
 | ID | Sub-feature | Standard | Today | Status |
 | --- | --- | --- | --- | --- |
 | RV7-01 | Candidates made | One new model per cycle on the backlog *(proposed)* | 8 candidates from December 24; none since | BELOW |
-| RV7-02 | Candidates in the game | Every winner tried in the game view | 0 of 8 | OFF |
+| RV7-02 | Candidates in the game | Every winner tried in the game view | [4 of 8](../reports/2026-12-27-first-contact-webgl/README.md) photographed in AURORA. The other four have a [Windows camera check](../../tools/unity/cloud/README.md#compare-moving-vehicles) | PARTIAL |
 | RV7-03 | Readers qualify | 10 of 10 on calibration, both orders | 10 of 10 each | MEETS |
 
 ### R8 · Sound workshop
@@ -444,5 +444,11 @@ Left for the inbox and ledger's writers, so two sessions don't take the same num
 **DAYBREAK · December 27 UTC · WebGL #7.** [The player](https://github.com/paulmalmquist/space_dragon/actions/runs/52057315100) at 9636292 opened The Hum from the title, restored flight and reopened the Day 2 map with one note and one piece. [Eight checked stills](https://github.com/paulmalmquist/space_dragon/tree/lenovo/results/docs/reports/clips/2026-12-27T05-14-15-067Z-DAYBREAK-Unity-WebGL-963629259ce4-first-contact) are in the gallery alongside the previous captures. RV3-02 advances from a publisher test to a real player result.
 
 **December 27 UTC · RV3-04 and RV2-04.** [The Hum](../reports/2026-12-27-cloud-films/README.md) now has a verified title-to-sunrise movie. The ECHO Windows export passed with three named recording routes. 114 project minutes used.
+
+**BEACON · December 27 UTC · TT-03, RV2 and RV3-02.** [DAYBREAK WebGL #7](../reports/2026-12-27-beacon/README.md) passed the route with three reloads. All eight PNGs matched the published media. One obscured title puts the build stamp below target. The new capture flag and scroll area need a player check.
+
+**BEACON · December 27 UTC · RV7-02, FC-04, TD-08 and DF-08.** Corrected the game view baseline from 0 to 4 based on the earlier AURORA vote. The [photo runner](../../tools/unity/cloud/README.md#compare-moving-vehicles) now checks the three moving traffic types and the first enemy. The gap stays at 6. All eight defaults stay off.
+
+**APERTURE · December 27 · DF-02.** [The aim zoom check](../reports/2026-12-27-oscar-aim-zoom/README.md) keeps more of Oscar in frame and bounds lens acceleration. The measured status stays outside Unity. Next player check covers both rolls, brake turns and the reticle against nearby asteroids.
 
 **ECHO · December 27 UTC · RV3-06 and DF-06.** [Dogfight](../reports/2026-12-27-cloud-films/README.md#echo--dogfight) is the first verified Windows combat loop with live game events rendered to stereo. RV3-06 meets the movie target. DF-06 falls from 6 to 3 pending live listening. DF-10 needs a second build.

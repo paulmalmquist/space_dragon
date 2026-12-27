@@ -73,6 +73,19 @@ test('gallery distinguishes absent footage, stills and historical video for the 
     assert.throws(() => page([entry]), /inconsistent/);
 });
 
+test('a matched set of vehicle photos leaves the video index alone', () => {
+  const comparisons = ['traffic.sedan','traffic.suv','traffic.van','dogfight.fighter'].map(slot => ({
+    slot, original:'BEACON-Unity-Windows-aaaaaaaaaaaa-'+slot+'.v0.png',
+    candidate:'BEACON-Unity-Windows-aaaaaaaaaaaa-'+slot+'.v1.png',
+  }));
+  const entry = { folder:'test', engine:'Unity Windows', scene:'slot-review', codeWord:'BEACON',
+    commit:'a'.repeat(40), madeAt:'2026-12-27T06:00:00.000Z', comparisons };
+  const index = clipIndex([entry], 'example/game');
+  assert.match(index, /Town Drive \| No Unity video here/);
+  assert.match(index, /dogfight\.fighter\.v1\.png/);
+  assert.throws(() => clipIndex([{...entry,comparisons:comparisons.slice(1)}], 'example/game'));
+});
+
 test('labels say before or after, the code word, engine and commit', () => {
   const clip = { commit: 'abcdef1234567', codeWord: 'COMET', filmedAt: '2026-12-26T22:00:00Z' };
   assert.equal(labelLines('BEFORE', clip), 'BEFORE  COMET · Dogfight · Unity Windows\nabcdef1  2026-12-26');
@@ -277,6 +290,15 @@ test('The Hum publisher requires the WebGL chapter, saved sunrise and eight dist
   reject({ restored:{ ...report.restored, dayCard:false } });
   reject({ blocks:{ ...report.blocks, notes:2 } });
   reject({ blocks:{ ...report.blocks, atMap:false } });
+  const initial = { ...report.initial, stampOnly:true };
+  const resumedFlight = { ...report.samples[8].measurement, ...report.map, beat:8, pieces:0, stampOnly:true };
+  const aloft = { ...resumedFlight, beatSeconds:33 };
+  const current = { initial, resumedFlight, aloft, reopened:report.blocks };
+  reject({ ...current, initial:{ ...initial, stampOnly:false } });
+  reject({ ...current, resumedFlight:{ ...resumedFlight, beat:0 } });
+  reject({ ...current, aloft:{ ...aloft, beatSeconds:5 } });
+  reject({ ...current, reopened:{ ...report.blocks, dayCard:true } });
+  reject(current, /title.png/);
   reject({}, /revision differs/, 'a'.repeat(40));
   reject({ clip:webReport().clip }, /eight distinct/);
   reject({ comparisons:[] }, /eight distinct/);

@@ -2,7 +2,7 @@
   "name": "SpaceDragon.FrontDoor",
   "rootNamespace": "SpaceDragon.FrontDoor",
   "references": [
-    "SpaceDragon.OfflineFilm", "Unity.InputSystem", "SpaceDragon.Campaign.Core", "SpaceDragon.FirstContact",
+    "SpaceDragon.OfflineFilm", "SpaceDragon.BuildStamp", "SpaceDragon.NightShift", "Unity.InputSystem", "SpaceDragon.Campaign.Core", "SpaceDragon.FirstContact",
     "SpaceDragon.TownDrive.Core", "SpaceDragon.TownDrive.Runtime",
     "SpaceDragon.TownDrive.Unity", "SpaceDragon.LaunchLab"
   ],

@@ -23,6 +23,7 @@ namespace SpaceDragon.BuildStamp
         const float AnnounceSeconds = 12f;
 
         static BuildStampOverlay instance;
+        public static bool StampOnly => instance != null && instance.notes != null && !instance.open;
 
         BuildNotes notes;
         string stamp, problem, identity;
@@ -30,6 +31,7 @@ namespace SpaceDragon.BuildStamp
         bool open;
         float closeAt = -1f;
         GUIStyle small, title, body, muted;
+        Vector2 scroll;
         static Texture2D fill;
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
@@ -44,7 +46,11 @@ namespace SpaceDragon.BuildStamp
             var host = new GameObject("Build stamp");
             DontDestroyOnLoad(host);
             instance = host.AddComponent<BuildStampOverlay>();
+#if UNITY_WEBGL && !UNITY_EDITOR
+            instance.Load(BuildNotes.IsWebCapture(Application.absoluteURL));
+#else
             instance.Load(BuildNotes.IsScripted(args));
+#endif
         }
 
         void Load(bool scripted)
@@ -95,10 +101,12 @@ namespace SpaceDragon.BuildStamp
             var keyboard = Keyboard.current;
             if (keyboard != null && keyboard.f2Key.wasPressedThisFrame)
             {
-                open = !open;
+                // F2 pins the first announcement. A second press closes it.
+                open = closeAt > 0 || !open;
+                if (!open) scroll = Vector2.zero;
                 closeAt = -1f;
             }
-            if (open && closeAt > 0 && Time.unscaledTime >= closeAt) { open = false; closeAt = -1f; }
+            if (open && closeAt > 0 && Time.unscaledTime >= closeAt) { open = false; closeAt = -1f; scroll = Vector2.zero; }
         }
 
         void OnGUI()
@@ -128,33 +136,51 @@ namespace SpaceDragon.BuildStamp
                 Fill(corner, new Color(0, 0, 0, .45f));
                 GUI.Label(new Rect(corner.x + 6, corner.y + 2, size.x, size.y), label, small);
                 GUI.matrix = Matrix4x4.Scale(new Vector3(scale, scale, 1));
-                if (open) Panel(width, height);
+                if (open) Panel(width, corner.y * fit);
             }
             finally { GUI.matrix = priorMatrix; GUI.color = priorColor; }
         }
 
         void Panel(float width, float height)
         {
-            float w = Mathf.Min(620, width - 40), inner = w - 40;
+            float w = Mathf.Clamp(width - 40, 80, 620), inner = w - 40;
             string heading = notes != null ? $"What's new in {notes.CodeWord}" : "No code word";
             string since = notes != null && notes.Since.Length > 0 ? "Since " + notes.Since : null;
-            float h = 24 + title.CalcHeight(new GUIContent(heading), inner) + 6;
-            if (since != null) h += muted.CalcHeight(new GUIContent(since), inner) + 10;
-            if (notes != null) foreach (string change in notes.Changes) h += body.CalcHeight(new GUIContent("•  " + change), inner) + 6;
-            else h += body.CalcHeight(new GUIContent(problem), inner) + 6;
             string footer = closeAt > 0 ? "F2 keeps it open. It closes by itself in a moment." : "F2 closes this.";
-            h += 14 + muted.CalcHeight(new GUIContent(footer), inner) + 20;
-            h = Mathf.Min(h, height - 40);
+            // Measure the wrapped text twice only if it needs a scrollbar.
+            // Clamping the background alone left the last lines over the stamp.
+            float ContentHeight(float lineWidth)
+            {
+                float total = title.CalcHeight(new GUIContent(heading), lineWidth) + 6;
+                if (since != null) total += muted.CalcHeight(new GUIContent(since), lineWidth) + 10;
+                if (notes != null) foreach (string change in notes.Changes) total += body.CalcHeight(new GUIContent("•  " + change), lineWidth) + 6;
+                else total += body.CalcHeight(new GUIContent(problem), lineWidth) + 6;
+                return total + 14 + muted.CalcHeight(new GUIContent(footer), lineWidth);
+            }
+            float content = ContentHeight(inner);
+            float h = Mathf.Min(content + 44, Mathf.Max(48, height - 32));
+            bool overflow = content + 44 > h;
 
-            var box = new Rect((width - w) / 2, Mathf.Max(20, (height - h) / 2), w, h);
+            var box = new Rect((width - w) / 2, (height - h) / 2, w, h);
             Fill(box, new Color(.02f, .04f, .06f, .9f));
             Fill(new Rect(box.x, box.y, box.width, 3), new Color(.35f, .85f, 1f, 1f));
             float x = box.x + 20, y = box.y + 24;
-            y = Line(x, y, inner, heading, title) + 6;
-            if (since != null) y = Line(x, y, inner, since, muted) + 10;
-            if (notes != null) foreach (string change in notes.Changes) y = Line(x, y, inner, "•  " + change, body) + 6;
-            else y = Line(x, y, inner, problem, body) + 6;
-            Line(x, y + 14, inner, footer, muted);
+            if (overflow)
+            {
+                inner -= 24;
+                scroll = GUI.BeginScrollView(new Rect(x, y, inner + 24, h - 44), scroll,
+                    new Rect(0, 0, inner, ContentHeight(inner)), false, true);
+                x = y = 0;
+            }
+            try
+            {
+                y = Line(x, y, inner, heading, title) + 6;
+                if (since != null) y = Line(x, y, inner, since, muted) + 10;
+                if (notes != null) foreach (string change in notes.Changes) y = Line(x, y, inner, "•  " + change, body) + 6;
+                else y = Line(x, y, inner, problem, body) + 6;
+                Line(x, y + 14, inner, footer, muted);
+            }
+            finally { if (overflow) GUI.EndScrollView(); }
         }
 
         static float Line(float x, float y, float width, string text, GUIStyle style)

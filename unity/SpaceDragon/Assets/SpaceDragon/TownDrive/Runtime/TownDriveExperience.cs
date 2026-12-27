@@ -658,6 +658,9 @@ namespace SpaceDragon.TownDrive.Runtime
         public void StopReviewInput(){ReleaseInput();}
         private void OnGUI()
         {
+#if UNITY_STANDALONE_WIN && !UNITY_EDITOR
+            if (SlotPhoto.Active) return;
+#endif
             if(titleStyle==null){titleStyle=new GUIStyle(GUI.skin.label){fontSize=23,fontStyle=FontStyle.Bold};bodyStyle=new GUIStyle(GUI.skin.label){fontSize=14,wordWrap=true};}
             if(!ready){GUI.Box(new Rect(18,18,Math.Min(Screen.width-36,560),100),"");GUI.Label(new Rect(32,28,530,80),string.IsNullOrEmpty(error)?"Preparing Town Drive…":"Town Drive could not start: "+error,bodyStyle);return;}
             if (session.Paused) { DrawPauseMenu(); return; }

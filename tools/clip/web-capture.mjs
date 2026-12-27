@@ -59,6 +59,16 @@ function verifiedHum(report) {
   const tomorrow = s => s?.story === true && s.day === 2 && s.next === 'Blocks' && s.pieces === 1 &&
     s.notes === 1 && s.controlsReady === true && s.saveFailed === false;
   const title = s => tomorrow(s) && s.scene === 'FrontDoor' && s.panel === 'Title' && s.dayCard === true;
+  // Older archives have no stamp probe. For new ones require the actual
+  // first playable beat after reload, and the map on a second cold launch.
+  if (initial && 'stampOnly' in initial) {
+    const flight = s => s?.scene === 'FirstContact' && s.controlsReady === true && s.stampOnly === true &&
+      s.panel === 'Playing' && s.beat === 8 && s.day === 1 && s.pieces === 0 && s.notes === 0 &&
+      s.podOpened === true && s.mapOnline === true && s.saveFailed === false;
+    if (!initial.stampOnly || !flight(report.resumedFlight) || !flight(report.aloft) ||
+        !(report.aloft.beatSeconds > 32) || !tomorrow(report.reopened) ||
+        report.reopened.dayCard !== false || report.reopened.atMap !== true) return false;
+  }
   return initial?.story === true && initial.scene === 'FrontDoor' && initial.panel === 'Title' &&
     initial.day === 1 && initial.next === 'Opening' && initial.pieces === 0 && initial.notes === 0 &&
     Array.isArray(samples) && samples.length === 11 && samples.every((s, i) => s?.beat === i &&

@@ -82,6 +82,18 @@ namespace SpaceDragon.BuildStamp.Tests
             Assert.IsFalse(BuildNotes.ShouldAnnounce("", "COMET", true));
         }
 
+        [TestCase("http://localhost:5194/space-dragon-unity/?sdCapture=1", true)]
+        [TestCase("http://127.0.0.1/?mode=play&sdCapture=1&x=0#menu", true)]
+        [TestCase("https://example.org/", false)]
+        [TestCase("https://example.org/?sdCapture=10", false)]
+        [TestCase("https://example.org/?return=sdCapture=1", false)]
+        [TestCase("https://example.org/#?sdCapture=1", false)]
+        [TestCase(null, false)]
+        public void OnlyAnExplicitWebCaptureSuppressesTheAnnouncement(string url, bool scripted)
+        {
+            Assert.AreEqual(!scripted, BuildNotes.ShouldAnnounce("", "COMET", BuildNotes.IsWebCapture(url)));
+        }
+
         [Test]
         public void TellsAMenuLaunchFromARunner()
         {

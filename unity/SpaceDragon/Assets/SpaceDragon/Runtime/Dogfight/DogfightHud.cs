@@ -52,6 +52,9 @@ namespace SpaceDragon.Dogfight
         }
         void OnGUI()
         {
+#if UNITY_STANDALONE_WIN && !UNITY_EDITOR
+            if (SlotPhoto.Active) return;
+#endif
             if (encounter == null || encounter.Tactics == null || encounter.Flight == null || encounter.Breath == null) return;
             Styles(); scale = Mathf.Clamp(Screen.height/900f,.5f,2); width = Screen.width/scale; height = Screen.height/scale;
             Matrix4x4 prior = GUI.matrix; Color priorColor = GUI.color;

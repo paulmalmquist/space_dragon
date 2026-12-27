@@ -12,6 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: dc176bfb73b2b5a4da4abbedb6f27b0b, type: 3}
   m_Name: DogfightTuning
   m_EditorClassIdentifier: SpaceDragon.Dogfight::SpaceDragon.Dogfight.DogfightTuning
+  EnableSmoothAimZoom: 1
   EnablePerfectRoll: 1
   EnableEnemyRoles: 1
   EnableClawFinisher: 1

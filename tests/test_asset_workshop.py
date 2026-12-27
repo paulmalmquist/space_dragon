@@ -117,35 +117,91 @@ class Page(unittest.TestCase):
         self.assertIn("| flat colors, no textures, 137,276 triangles, too heavy |", self.words(models=[car]))
 
 
-class FirstContact(unittest.TestCase):
+class InGameComparisons(unittest.TestCase):
     def setUp(self):
         tmp = tempfile.TemporaryDirectory()
         self.addCleanup(tmp.cleanup)
         self.root = Path(tmp.name).resolve()
         self.results = self.root / "results"
 
-    def fixture(self, day, word):
+    def fixture(self, day, word, windows=False):
         def chunk(kind, data):
             return struct.pack(">I", len(data)) + kind + data + struct.pack(">I", zlib.crc32(kind + data))
         made = f"2026-12-{day}T03:04:05.678Z"
-        commit = "ab" * 20
-        prefix = f"{word}-Unity-WebGL-{commit[:12]}-"
-        folder = self.results / "docs/reports/clips" / f"2026-12-{day}T03-04-05-678Z-{prefix}first-contact"
+        if windows:
+            scene, engine, api, commit = "slot-review", "Unity Windows", "Direct3D11", "cd" * 20
+            slots = ("traffic.sedan", "traffic.suv", "traffic.van", "dogfight.fighter")
+        else:
+            scene, engine, api, commit = "first-contact", "Unity WebGL", "OpenGLES3", "ab" * 20
+            slots = ("sofa", "tv", "desk", "shelves")
+        prefix = f"{word}-{engine.replace(' ', '-')}-{commit[:12]}-"
+        folder = self.results / "docs/reports/clips" / f"2026-12-{day}T03-04-05-678Z-{prefix}{scene}"
         folder.mkdir(parents=True)
-        manifest = dict(madeAt=made, commit=commit, codeWord=word, engine="Unity WebGL",
-                        unityVersion="6000.3.1f1", graphicsApi="OpenGLES3", comparisons=[], sha256={})
-        for i, slot in enumerate(("sofa", "tv", "desk", "shelves")):
+        manifest = dict(madeAt=made, commit=commit, codeWord=word, engine=engine,
+                        unityVersion="6000.3.1f1", graphicsApi=api, comparisons=[], sha256={})
+        if windows:
+            manifest["scene"] = scene
+        for i, slot in enumerate(slots):
             pair = {"slot": slot}
             for v, key in enumerate(("original", "candidate")):
-                name = pair[key] = f"{prefix}home.{slot}.v{v}.png"
+                name = pair[key] = f"{prefix}{'' if windows else 'home.'}{slot}.v{v}.png"
                 pixels = bytes([0, i, v, 0, 255, 255, 255])
                 png = (b"\x89PNG\r\n\x1a\n" + chunk(b"IHDR", struct.pack(">2I5B", 2, 1, 8, 2, 0, 0, 0))
                        + chunk(b"IDAT", zlib.compress(pixels)) + chunk(b"IEND", b""))
                 (folder / name).write_bytes(png)
                 manifest["sha256"][name] = hashlib.sha256(png).hexdigest()
             manifest["comparisons"].append(pair)
-        (folder / "first-contact.json").write_text(json.dumps(manifest))
+        (folder / f"{scene}.json").write_text(json.dumps(manifest))
         return folder, manifest
+
+    def test_both_engines_link_to_their_own_build_and_all_four_pairs(self):
+        web = self.fixture(24, "FIRST")
+        windows = self.fixture(25, "SECOND", windows=True)
+        self.assertEqual(sheet.newest_furniture(self.results), web)
+        self.assertEqual(sheet.newest_slot_review(self.results), windows)
+        text = sheet.words([], [report()], LISTED, NOW, {"GITHUB_REPOSITORY": "example/game"}, web, windows)
+        self.assertIn("## First Contact · FIRST · Unity WebGL", text)
+        self.assertIn("## Town Drive and Dogfight · SECOND · Unity Windows", text)
+        self.assertEqual(text.count("The votes below cover the Blender pictures only"), 1)
+        self.assertEqual(text.count("![FIRST · Unity WebGL"), 8)
+        self.assertEqual(text.count("![SECOND · Unity Windows"), 8)
+        for folder, capture in (web, windows):
+            self.assertIn(f"https://github.com/example/game/commit/{capture['commit']}", text)
+            for name in capture["sha256"]:
+                self.assertIn(f"https://github.com/example/game/raw/lenovo/results/docs/reports/clips/{folder.name}/{name}", text)
+        titles = ("Traffic sedan", "Traffic SUV", "Traffic van", "Enemy fighter")
+        rows = [text.index(f"| {title} | ![SECOND") for title in titles]
+        self.assertEqual(rows, sorted(rows))
+
+    def test_windows_never_borrows_a_photo_or_label_from_another_build(self):
+        old = self.fixture(24, "FIRST", windows=True)
+        folder, manifest = self.fixture(25, "SECOND", windows=True)
+        path = folder / "slot-review.json"
+        pairs = manifest["comparisons"]
+        self.assertIsNone(sheet.newest_furniture(self.results))
+        self.assertEqual(sheet.newest_slot_review(self.results), (folder, manifest))
+        for change in (dict(scene="first-contact"), dict(engine="Unity WebGL"), dict(graphicsApi="OpenGLES3"), dict(commit="ab" * 20),
+                       dict(madeAt="2026-12-24T03:04:05.678Z"), dict(codeWord="FIRST"), dict(sha256={}),
+                       dict(comparisons=pairs[:-1]), dict(comparisons=pairs[::-1]),
+                       dict(comparisons=[*pairs[:-1], old[1]["comparisons"][-1]])):
+            with self.subTest(change=change):
+                path.write_text(json.dumps({**manifest, **change}))
+                self.assertEqual(sheet.newest_slot_review(self.results), old)
+        path.write_text(json.dumps(manifest))
+        image = folder / pairs[-1]["candidate"]
+        image.unlink()
+        self.assertEqual(sheet.newest_slot_review(self.results), old)
+        image.write_bytes((folder / pairs[-1]["original"]).read_bytes())
+        self.assertEqual(sheet.newest_slot_review(self.results), old)
+        manifest["sha256"][image.name] = hashlib.sha256(image.read_bytes()).hexdigest()
+        path.write_text(json.dumps(manifest))
+        self.assertEqual(sheet.newest_slot_review(self.results), old)
+        selected = sheet.newest_slot_review(self.results)
+        self.assertEqual(selected, old)
+        text = sheet.words([], [], LISTED, NOW, {}, slot_review=selected)
+        self.assertEqual(text.count("![FIRST · Unity Windows"), 8)
+        self.assertNotIn("SECOND", text)
+        self.assertNotIn("Unity WebGL", text)
 
     def test_newest_verified_run_only_and_links_stay_on_results(self):
         self.assertIsNone(sheet.newest_furniture(self.results))
@@ -178,14 +234,16 @@ class FirstContact(unittest.TestCase):
 
     @unittest.skipIf(sys.platform == "win32", "symlinks may need elevation")
     def test_reject_symlinks_even_when_bytes_match(self):
-        folder, manifest = self.fixture(26, "SAMPLE")
-        path = folder / manifest["comparisons"][0]["candidate"]
-        target = path.rename(self.root / "elsewhere.png")
-        path.symlink_to(target)
-        self.assertIsNone(sheet.newest_furniture(self.results))
+        for windows, newest in ((False, sheet.newest_furniture), (True, sheet.newest_slot_review)):
+            folder, manifest = self.fixture(26, "SAMPLE", windows=windows)
+            path = folder / manifest["comparisons"][0]["candidate"]
+            target = path.rename(self.root / path.name)
+            path.symlink_to(target)
+            self.assertIsNone(newest(self.results))
 
     def test_separate_blind_review_uses_unchanged_anonymous_png_context(self):
         folder, manifest = self.fixture(26, "SAMPLE")
+        self.fixture(27, "NEWER", windows=True)
         expected = set(manifest["sha256"].values())
         work = self.root / "scratch"
         seen = []

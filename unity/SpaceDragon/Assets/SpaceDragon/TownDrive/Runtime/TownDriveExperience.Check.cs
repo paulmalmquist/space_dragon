@@ -33,6 +33,7 @@ namespace SpaceDragon.TownDrive.Runtime
         private ITownDrivePreferences JourneyPreferences()
         {
 #if UNITY_STANDALONE_WIN && !UNITY_EDITOR
+            if (SlotPhoto.Active) return new CheckStore();
             if (OfflineFilm.Requested("town-drive"))
             {
                 if (storyStore != null) throw new InvalidOperationException("Town Drive film requires the standalone scene.");

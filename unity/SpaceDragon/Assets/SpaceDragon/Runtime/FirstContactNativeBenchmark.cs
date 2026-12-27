@@ -5,6 +5,7 @@ using System.Collections;
 using System.Collections.Generic;
 using System.IO;
 using UnityEngine.Rendering;
+using UnityEngine.SceneManagement;
 #endif
 
 namespace SpaceDragon.FirstContact
@@ -14,6 +15,7 @@ namespace SpaceDragon.FirstContact
     {
 #if UNITY_STANDALONE_WIN && !UNITY_EDITOR
         private const string Flag = "--space-dragon-benchmark";
+        private const string ContactScene = "FirstContact";
         private const double SampleSeconds = 10;
         private static readonly string[] Arguments = Environment.GetCommandLineArgs();
         public static bool Requested => Array.IndexOf(Arguments, Flag) >= 0;
@@ -36,6 +38,7 @@ namespace SpaceDragon.FirstContact
             public double requestedRunSeconds = SampleSeconds;
             public double observedRunSeconds;
             public int homeFrameCount;
+            public double[] homeIntervalsMs;
             public double homeP95Ms;
             public bool homeWithinBudget;
             public string persistence = "Disabled: no candidate checkpoint reads, writes, or rewards in this explicit benchmark run.";
@@ -59,6 +62,8 @@ namespace SpaceDragon.FirstContact
             {
                 if (flagIndex < 0 || flagIndex + 1 >= Arguments.Length)
                     throw new ArgumentException("The benchmark flag requires an existing absolute output folder.");
+                if (Array.IndexOf(Arguments, "-offlineFilm") >= 0)
+                    throw new ArgumentException("Offline film capture changes the clock and cannot run with a benchmark.");
                 string supplied = Arguments[flagIndex + 1];
                 if (!Path.IsPathFullyQualified(supplied) || !Directory.Exists(supplied))
                     throw new ArgumentException("The benchmark output must be an existing absolute folder.");
@@ -90,13 +95,43 @@ namespace SpaceDragon.FirstContact
                 yield break;
             }
 
+            // The shared Windows build starts at the title. Direct First Contact
+            // builds already have the candidate and must not reload it.
+            double readyDeadline = Time.realtimeSinceStartupAsDouble + 60;
+            if (SceneManager.GetActiveScene().name == "FrontDoor")
+            {
+                if (!Application.CanStreamedLevelBeLoaded(ContactScene))
+                {
+                    FinishFailure("FirstContact is missing from this Windows build.");
+                    yield break;
+                }
+                DontDestroyOnLoad(gameObject);
+                AsyncOperation load;
+                try { load = SceneManager.LoadSceneAsync(ContactScene, LoadSceneMode.Single); }
+                catch (Exception error)
+                {
+                    FinishFailure("Failed to load FirstContact: " + error.Message);
+                    yield break;
+                }
+                if (load == null)
+                {
+                    FinishFailure("Unity could not start loading FirstContact.");
+                    yield break;
+                }
+                while (!load.isDone && Time.realtimeSinceStartupAsDouble < readyDeadline) yield return null;
+                if (!load.isDone || SceneManager.GetActiveScene().name != ContactScene)
+                {
+                    FinishFailure(!load.isDone ? "FirstContact did not load within 60 seconds." :
+                        "The loaded scene was not FirstContact.");
+                    yield break;
+                }
+            }
             var experience = FindFirstObjectByType<FirstContactExperience>();
             if (experience == null)
             {
                 FinishFailure("The First Contact candidate component is missing.");
                 yield break;
             }
-            double readyDeadline = Time.realtimeSinceStartupAsDouble + 60;
             while (!experience.IsVisualReady && Time.realtimeSinceStartupAsDouble < readyDeadline) yield return null;
             if (!experience.IsVisualReady)
             {
@@ -160,6 +195,8 @@ namespace SpaceDragon.FirstContact
                     FinishFailure("Home camera was not active.");
                     yield break;
                 }
+                // Preserve order locally so a long frame can be traced to its exact time.
+                report.homeIntervalsMs = intervals.ToArray();
                 intervals.Sort();
                 report.homeFrameCount = intervals.Count;
                 report.homeP95Ms = intervals[(int)Math.Ceiling(intervals.Count * .95) - 1];

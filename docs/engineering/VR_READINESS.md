@@ -54,6 +54,7 @@ All modes share one campaign, one save, one learner profile and the same rules. 
 | B hard break turn (SD-043) | Braking banked turn | Vignette at high yaw rate; cockpit reference |
 | Boost and acceleration lens (SD-045) | Bounded camera perspective change plus sound | No field-of-view change; sound, particles and cockpit instrument response |
 | Chase-camera lag and smoothing | Third-person follow | Not used in the cockpit; any third-person VR view uses a stable, rigidly attached comfort camera |
+| Dogfight aim zoom | The lens narrows while the chase camera eases back along the sightline. Reduced Motion eases the extra movement out and keeps the lens zoom. | Keep headset field of view fixed. Use a cockpit aiming aid without moving the tracked head. |
 | Hits and camera shake | View shake | Cockpit or HUD flash and controller haptics; the head never shakes |
 | Crash tumble and destruction view (asteroids crash) | Tumbling chase view | Fade to black or a fixed external viewpoint; never tumble the head |
 | Two-level home and Space Blocks (SD-106) | Tabletop cutaway, floor swap, fixed paired action cameras and an installation projection | Use a stable tabletop origin and convert plan feet to metres. Let the player request a floor swap. Keep the ramp and scan movement on the characters. |

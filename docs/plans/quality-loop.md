@@ -111,6 +111,7 @@ Paul asked on December 26: "Ok in the test lab when I watch it.. can you put a c
 | DAYBREAK | [Safe resume and installation retry](../reports/2026-12-27-daybreak/README.md) | SUNRISE | Waiting |
 | SOLSTICE | [Smoother last steps](../reports/2026-12-27-solstice/README.md) | DAYBREAK | Waiting |
 | ECHO | Game audio on the 60 fps picture clock for Town Drive and Dogfight | SOLSTICE | Waiting |
+| BEACON | [Readable build notes and clear title pictures](../reports/2026-12-27-beacon/README.md) | ECHO | Waiting |
 
 ## The before-and-after clip
 
@@ -254,5 +255,11 @@ SD-155 is in the ledger and the inbox now, pointing here for Paul's words. Still
 **DAYBREAK · December 27 UTC · RV3-04.** [The Hum](../reports/2026-12-27-cloud-films/README.md) now reaches Day 2 on film. All 29 events, 9,959 picture timestamps and 7,967,200 stereo pairs passed. Sampled the picture and sound at the tower, scan and flight. The 77,051,380-byte MP4 retrieved from Git LFS matched the original capture hash. The earlier ORBIT route remains in the index. Existing chapter assets and licenses only.
 
 **ECHO · December 27 UTC · Windows #4.** [The export](https://github.com/paulmalmquist/space_dragon/actions/runs/52062998557) at e8cb95c took 10 minutes. The stamp, title, chapter, drive and combat inventory passed. [All combined checks](https://github.com/paulmalmquist/space_dragon/actions/runs/52062986570) passed. The three films reuse that executable. The project has 36 minutes left under its cap.
+
+**BEACON · December 27 UTC · TT-03.** The [DAYBREAK title](../reports/2026-12-27-beacon/README.md) had a clipped announcement over Play. Web captures now request only the stamp. The regular F2 panel scrolls above it. The stamp tests grew from 22 to 29. No new assets.
+
+**BEACON · December 27 UTC · Phase 9 vehicle photos.** The [Windows comparison](../../tools/unity/cloud/README.md#compare-moving-vehicles) checks identical pivots, subject and camera and requires a real v1 mount. The workshop now accepts a verified set of four Windows pairs alongside the four AURORA WebGL pairs. 55 cloud tests, 74 foundation tests and 27 clip tests passed. No new assets or changes to defaults.
+
+**APERTURE · December 27 · Dogfight aim zoom.** [DF-02](../reports/2026-12-27-oscar-aim-zoom/README.md) puts the lens and camera position on a smooth transition. The lowest projected ship center in either roll rises from 1.0% to 18.5% of the frame. Peak 240 Hz lens acceleration falls from 34,870 to 2,895°/s². All 377 managed Dogfight checks pass. New art and audio were unnecessary. The matched Unity clip is pending.
 
 **ECHO · December 27 UTC · Dogfight.** The [published movie](../reports/2026-12-27-cloud-films/README.md#echo--dogfight) at 57b4c9f has 9,662 frames. The game mixer verified both air layers, jet, brake and roll. The first victory and restart occurred at frames 3,076 and 3,197. Mean −23.3 dBFS, 0.4 dB from the reference. The Git LFS download matched the original hash. The live listening check remains open. DF-10 has its first baseline and cannot form a side by side from the failed DAYBREAK take. Existing recordings and credits only.
