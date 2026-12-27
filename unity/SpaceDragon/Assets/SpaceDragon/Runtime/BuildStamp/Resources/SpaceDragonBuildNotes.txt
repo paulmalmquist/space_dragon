@@ -2,10 +2,12 @@
 # Each quality cycle that changes the game: pick a new code word, move the old one to
 # "earlier", set "since" and replace the list. Plain words, one change a line, at most 12.
 # Rules: docs/plans/quality-loop.md#code-words. Check: dotnet test tools/unity/buildstamp/tests
-code word: VECTOR
-since: ZENITH
-earlier: ZENITH, ORBIT, NEBULA, AURORA, PULSAR, COMET
-- Dogfight rolls follow your turn and loop toward the wing you drop.
-- Pressing left and right roll together cancels the input.
-- The corner label shows the scene, build and Unity player as you move between scenes.
-- Title: the Grown-ups page no longer has Practice. The story is the game.
+code word: SUNRISE
+since: VECTOR
+earlier: VECTOR, ZENITH, ORBIT, NEBULA, AURORA, PULSAR, COMET
+- Title: Play opens The Hum in the living room.
+- The Hum: Continue picks up the night where you left it.
+- The Hum: Fly the rings and say goodnight to wake up on Day 2.
+- Day 2: The town map remembers the pod and Lyla's scan.
+- Town Drive: The wheel and front tyres ease into turns.
+- Dogfight: Hear recorded flight sounds as you fly and boost.

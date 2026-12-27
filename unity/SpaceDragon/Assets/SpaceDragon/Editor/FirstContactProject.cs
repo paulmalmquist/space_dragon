@@ -470,7 +470,7 @@ namespace SpaceDragon.Editor
         /// Chapter one's people, places and sounds. They live beside Assets, so the other
         /// scenes' builds don't carry them, and go into the player that opens with it.
         /// </summary>
-        static void PackStory(string player)
+        public static void PackStory(string player)
         {
             if (!Directory.Exists("StoryData")) throw new BuildFailedException("Missing StoryData, the files chapter one is told with.");
             var story = Path.Combine(Path.GetDirectoryName(player), Path.GetFileNameWithoutExtension(player) + "_Data/StreamingAssets/Story");

@@ -76,6 +76,7 @@ namespace SpaceDragon.FrontDoor
             inGame = loading = resuming = retrySave = false;
             Time.timeScale = 1;
             AudioListener.pause = false;
+            song.mute = false;
             AudioListener.volume = sound ? 1 : 0;
             Show(DoorPanel.Title);
             try
@@ -112,7 +113,7 @@ namespace SpaceDragon.FrontDoor
         {
             route = next;
             string slot = Path.Combine(root, "scenes", campaign.SlotId);
-            StoryBridge.Configure(slot, sound, lessMotion, rehearsal == 1 && next == FrontDoorRoute.Opening);
+            StoryBridge.Configure(slot, sound, lessMotion, next == FrontDoorRoute.Opening, rehearsal == 1);
             song.Stop();
             yard.SetActive(false);
             loading = true;
@@ -125,7 +126,7 @@ namespace SpaceDragon.FrontDoor
             switch (route)
             {
                 case FrontDoorRoute.Opening:
-                    if (StoryBridge.Map) campaign.Record(route, FrontDoorMilestone.Map);
+                    if (StoryBridge.FinishedOpening) campaign.Record(route, FrontDoorMilestone.Map);
                     else if (StoryBridge.Pod) campaign.Record(route, FrontDoorMilestone.Pod);
                     break;
                 case FrontDoorRoute.Blocks:
@@ -240,6 +241,11 @@ namespace SpaceDragon.FrontDoor
                     if (inGame) { resuming = true; return; }
                     if (campaign.NeedsRecovery) { Show(DoorPanel.Options); return; }
                     campaign.Begin();
+                    if (!Application.CanStreamedLevelBeLoaded(DoorMenu.Scene(campaign.Title.Next)))
+                    {
+                        problem = "This chapter continues in the Windows player.";
+                        return;
+                    }
                     if (retrySave) { retrySave = false; problem = null; }
                     if (campaign.Title.DayCard && panel != DoorPanel.Morning) Show(DoorPanel.Morning);
                     else { campaign.AcknowledgeDay(); Enter(campaign.Title.Next); }
@@ -297,6 +303,7 @@ namespace SpaceDragon.FrontDoor
                 }
                 if (panel == DoorPanel.Playing && StoryBridge.Ready)
                 {
+                    if (!retrySave && StoryBridge.WritePending) SaveWarning();
                     if (!retrySave) SaveProgress();
                     else if (Time.realtimeSinceStartup >= retryAt) TryCheckpoint();
                     if (!retrySave && (route == FrontDoorRoute.Opening || route == FrontDoorRoute.Blocks ||
@@ -310,6 +317,12 @@ namespace SpaceDragon.FrontDoor
                 else ReadInput();
             }
             catch (Exception e) when (StorageError(e)) { SaveWarning(); }
+        }
+
+        void OnApplicationFocus(bool focused)
+        {
+            if (!focused && inGame && !loading && panel == DoorPanel.Playing &&
+                route == FrontDoorRoute.Opening && !Application.runInBackground) Pause();
         }
 
         void ReadInput()

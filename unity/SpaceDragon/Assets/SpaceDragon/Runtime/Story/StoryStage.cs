@@ -38,16 +38,30 @@ namespace SpaceDragon.FirstContact
             int chapter = offline ? 1 : Session.Chapter(PlayerPrefs.GetInt(SavedChapter, 1));
             Open(new StoryCompany { lens = lens, hero = hero }, chapter, true, offline);
         }
+        protected StoryOpening opening;
+        internal int CurrentBeat => beat;
+        internal float BeatSeconds => beatClock;
+        internal void SetMotion(bool lessMotion) => calm = lessMotion;
+
+        internal static StoryStage BeginHosted(Camera lens, Transform hero, StoryOpening opening)
+        {
+            var stage = Open(new StoryCompany { lens = lens, hero = hero }, 1, true, opening.Capture);
+            stage.opening = opening;
+            stage.SetMotion(opening.LessMotion);
+            return stage;
+        }
+
         private const string SavedChapter = "SpaceDragon.Story.Chapter";
         private const int Chapters = 1;
 
-        private static void Open(StoryCompany company, int chapter, bool title, bool offline = false)
+        private static StoryStage Open(StoryCompany company, int chapter, bool title, bool offline = false)
         {
             if (chapter < 1 || chapter > Chapters) chapter = 1;
             var home = new GameObject("Story.chapter." + chapter);
             StoryStage next = home.AddComponent<StoryNight>();
             next.company = company; next.chapter = chapter; next.withTitle = title;
             next.offline = offline;
+            return next;
         }
 
         // ---- what every chapter brings ------------------------------------------
@@ -133,7 +147,8 @@ namespace SpaceDragon.FirstContact
         private IEnumerator Start()
         {
             cover = 1;
-            if (!offline)
+            if (opening != null) auto = opening.Rehearse;
+            else if (!offline)
             {
                 film = StoryShots.Argument("-storyFilm"); snap = StoryShots.Argument("-storySnap");
                 auto = Session.Automatic;
@@ -142,13 +157,13 @@ namespace SpaceDragon.FirstContact
             {
                 QualitySettings.skinWeights = SkinWeights.FourBones;
                 QualitySettings.anisotropicFiltering = AnisotropicFiltering.ForceEnable;
-                Application.runInBackground = Watched || offline;
+                Application.runInBackground = Watched || offline || auto;
                 if (Watched) Application.logMessageReceived += (message, where, kind) => { if (kind == LogType.Exception) Application.Quit(); };
                 company.Pictures();
                 flat = company.flat; captions = company.captions;
                 yield return null;
                 yield return company.Gather();
-                if (!offline)
+                if (opening == null && !offline)
                 {
                     string peek = StoryShots.Argument("-storyPeek"); if (peek != null) StartCoroutine(Peeking(peek));
                     OpenNotes();
@@ -167,6 +182,11 @@ namespace SpaceDragon.FirstContact
             if (Watched) { voice.Mute = true; OpenFilm(); }
             ready = true;
             if (offline) { Go(Play(CountdownBeat, true)); yield break; }
+            if (opening != null)
+            {
+                Go(Play(opening.StartBeat, opening.StartBeat > 0));
+                yield break;
+            }
             int from = Session.StartBeat(withTitle, PlayerPrefs.GetInt(Saved, 0), Scenes.Length, out bool jump);
             Go(Play(from, jump));
         }
@@ -183,11 +203,19 @@ namespace SpaceDragon.FirstContact
             for (int b = from; b < scenes.Length; b++)
             {
                 Mark(b);
-                if (!offline && Session.CanSave) { PlayerPrefs.SetInt(SavedChapter, chapter); PlayerPrefs.SetInt(Saved, b); PlayerPrefs.Save(); }
+                opening?.EnterBeat(b);
+                if (opening == null && !offline && Session.CanSave) { PlayerPrefs.SetInt(SavedChapter, chapter); PlayerPrefs.SetInt(Saved, b); PlayerPrefs.Save(); }
                 yield return scenes[b]();
                 if (offline && b == UnfoldBeat) { takeFinished = true; yield break; }
             }
             Note("end");
+            if (opening != null)
+            {
+                // Keep this scene available for a failed write and retry.
+                // The host owns the sunrise, teardown and next scene.
+                opening.Finish();
+                yield break;
+            }
             if (!offline && Session.CanSave) { PlayerPrefs.SetInt(Saved, 0); PlayerPrefs.SetInt(SavedChapter, chapter < Chapters ? chapter + 1 : 1); PlayerPrefs.Save(); }
             if (Watched && StoryShots.Argument("-storyLoop") == null) { filming = false; Application.Quit(); yield break; }
             Strike();
@@ -321,7 +349,7 @@ namespace SpaceDragon.FirstContact
                 if (any || way != Vector2.zero) pad = false;
                 if (keys.mKey.wasPressedThisFrame) voice.ToggleSound();
                 if (keys.cKey.wasPressedThisFrame) words = !words;
-                if (keys.escapeKey.wasPressedThisFrame) { if (paused) Application.Quit(); else Hold(true); return; }
+                if (opening == null && keys.escapeKey.wasPressedThisFrame) { if (paused) Application.Quit(); else Hold(true); return; }
             }
             if (mouse != null) { now |= mouse.leftButton.wasPressedThisFrame; down |= mouse.leftButton.isPressed; }
             if (stick != null)
@@ -331,7 +359,7 @@ namespace SpaceDragon.FirstContact
                 var lean = stick.leftStick.ReadValue(); if (lean.magnitude < .22f) lean = stick.dpad.ReadValue();
                 if (lean.magnitude > .22f) { way += lean; pad = true; }
                 if (any) pad = true;
-                if (stick.startButton.wasPressedThisFrame) { Hold(!paused); return; }
+                if (opening == null && stick.startButton.wasPressedThisFrame) { Hold(!paused); return; }
             }
             if (paused) { if (now) Hold(false); return; }
             pressed |= now; held = down; steer = Vector2.ClampMagnitude(way, 1);
@@ -343,7 +371,7 @@ namespace SpaceDragon.FirstContact
             paused = on; held = pressed = false; steer = Vector2.zero;
             AudioListener.pause = on;
         }
-        private void OnApplicationFocus(bool on) { if (!on && ready && !Watched && !Application.runInBackground && beat > 0) Hold(true); }
+        private void OnApplicationFocus(bool on) { if (opening == null && !on && ready && !Watched && !Application.runInBackground && beat > 0) Hold(true); }
 
         // ---- keeping it smooth ---------------------------------------------------
 

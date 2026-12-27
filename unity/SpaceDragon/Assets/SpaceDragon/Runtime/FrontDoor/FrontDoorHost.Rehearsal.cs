@@ -83,8 +83,8 @@ namespace SpaceDragon.FrontDoor
             }
             if (rehearsal == 1)
             {
-                // The real First Contact checks drive the walk, pod, scan and
-                // desk. A plain save edit cannot satisfy this round.
+                // Rehearse The Hum with its normal prompts and idle help through
+                // the flight and bedtime. A map reveal alone cannot return home.
                 if (!home) return;
                 if (!tomorrow || !title.DayCard) { Fail("first return"); return; }
             }

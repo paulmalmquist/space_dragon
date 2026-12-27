@@ -25,6 +25,8 @@
     <Compile Include="$(SpaceDragonAssets)/Tests/EditMode/ContactFrameSamplerTests.cs" />
     <Compile Include="StorageShim.cs" />
     <Compile Include="InterruptedJourneyTests.cs" />
+    <Compile Include="HumCampaignTests.cs" />
+    <ProjectReference Include="../campaign/core/SpaceDragon.Campaign.Core.csproj" />
     <Compile Include="$(SpaceDragonAssets)/Runtime/ContactMotion.cs" />
     <Compile Include="$(SpaceDragonAssets)/Runtime/ContactScanLayout.cs" />
     <Compile Include="ContactMotionTests.cs" />

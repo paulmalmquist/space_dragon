@@ -145,6 +145,7 @@ namespace SpaceDragon.FrontDoor.Editor
                 });
                 if (report.summary.result != BuildResult.Succeeded)
                     throw new BuildFailedException("Space Dragon Story build failed: " + report.summary.result);
+                FirstContactProject.PackStory(Output);
                 // The runner publishes the receipt after verifying and copying the movie and notices.
                 File.WriteAllText(Folder + "/pending-receipt.json", JsonUtility.ToJson(new Receipt
                 {
