@@ -4,6 +4,12 @@ SD-156 · [Decision](../decisions/2026-12-25-just-make-the-game.md) · [The chap
 
 One continuous scene, about six minutes, from the title to bed. It runs inside the First Contact player.
 
+## The shared title in SUNRISE
+
+Play enters the living-room opening directly. Continue restarts the current beat in the selected campaign slot. Pod, three-part scan and map events are written through FirstContactStorage and verified before the title uses them. The flight, homecoming and bedtime still run after the map appears. Completing bedtime installs the Core and awards one note. Continue shows the Day 2 sunrise once and opens the existing Space Blocks map. This is the current playable handoff while The Passenger awaits implementation.
+
+Windows carries the story alongside the shared player. Cloud WebGL imports the same data into Resources and saves in the browser. Standalone film, preview and benchmark flags keep separate saves. The following controls describe standalone use. In Story, Escape or Start opens the shared pause menu.
+
 ## Playing it
 
 | | Keyboard | Controller |

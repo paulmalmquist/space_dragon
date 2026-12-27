@@ -55,7 +55,7 @@ jobs:
       group: ${{ inputs.operation != 'fetch' && 'first-contact-cloud' || format('first-contact-fetch-{0}', inputs.build_number) }}
       cancel-in-progress: false
     runs-on: ubuntu-24.04
-    timeout-minutes: 75
+    timeout-minutes: 150
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
@@ -117,29 +117,34 @@ jobs:
           python3 tools/unity/cloud/unpack.py player.zip "$REVISION"
           echo "SPACE_DRAGON_WEB_COMMIT=$REVISION" >> "$GITHUB_ENV"
         shell: bash
-      - name: Play the web build through the desk and reload in software Chromium
+      - name: Play The Hum and reload the Day 2 map in software Chromium
         if: inputs.operation != 'windows'
         env:
           SPACE_DRAGON_WEB_SOFTWARE: '1'
+          SPACE_DRAGON_REQUIRE_HUM: ${{ inputs.operation == 'build' && '1' || '0' }}
         run: |
           npx --no-install playwright install --with-deps chromium
           node tools/unity/serve.mjs &
           server=$!
           trap 'kill "$server" || true' EXIT
           curl -fsS --retry 30 --retry-connrefused --retry-delay 1 http://127.0.0.1:5194/space-dragon-unity/ -o /dev/null
-          timeout --kill-after=15s 25m node tools/unity/verify-browser.mjs artifacts/unity/first-contact-web
-      - name: Verify the rendered shell and selected furniture areas
+          timeout --kill-after=15s 105m node tools/unity/verify-browser.mjs artifacts/unity/first-contact-web
+      - name: Verify the chapter frames or the archived First Contact views
         if: inputs.operation != 'windows'
         id: frames
         shell: bash
         run: |
           folder=artifacts/unity/first-contact-web
-          node tools/unity/check-first-contact-frames.mjs "$folder" | tee "$folder/frame-check.json"
+          if jq -e '.route == "The Hum"' "$folder/report.json" >/dev/null; then
+            node tools/unity/check-hum-frames.mjs "$folder" | tee "$folder/frame-check.json"
+          else
+            node tools/unity/check-first-contact-frames.mjs "$folder" | tee "$folder/frame-check.json"
+          fi
       - name: Summarize the Unity run
         if: always()
         run: |
           if [[ "${{ steps.frames.outcome }}" == failure ]]; then
-            echo 'Rendered frame check failed. See the shell and furniture check above.' >> "$GITHUB_STEP_SUMMARY"
+            echo 'Rendered frame check failed. See the frame check above.' >> "$GITHUB_STEP_SUMMARY"
           fi
           echo '## First Contact · Unity' >> "$GITHUB_STEP_SUMMARY"
           if test -e usage.txt; then grep -E '^(Project this month|First Contact (WebGL|Windows x64) #|Matching WebGL|Verified [A-Z]+ · Unity|Build [0-9]+ ·)' usage.txt >> "$GITHUB_STEP_SUMMARY" || true; fi
