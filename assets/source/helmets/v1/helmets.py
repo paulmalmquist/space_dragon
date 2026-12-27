@@ -248,9 +248,9 @@ def light_for(centre, turn):
     key.rotation_euler = (centre - key.location).to_track_quat('-Z', 'Y').to_euler()
 
 
-def aim(camera, centre, reach, turn, tilt, aspect=600 / 480):
+def aim(camera, centre, reach, turn, tilt, aspect=600 / 480, fill=1.15):
     angle = 2 * math.atan(36 / 2 / camera.data.lens) / aspect
-    distance = reach / math.tan(angle / 2) * 1.15
+    distance = reach / math.tan(angle / 2) * fill
     t, e = math.radians(turn), math.radians(tilt)
     centre = centre + Vector((0, 0, -reach * .25))   # a little low, so the floor round the helmet is in the picture
     camera.location = centre + Vector((math.sin(t) * math.cos(e), -math.cos(t) * math.cos(e), math.sin(e))) * distance
@@ -298,7 +298,7 @@ def main():
     scene = bpy.context.scene
     scene.render.resolution_x, scene.render.resolution_y = 1400, 480
     camera.data.lens = 60
-    aim(camera, (low + high) / 2, (high - low).length / 2, -12, 9, 1400 / 480)
+    aim(camera, (low + high) / 2, (high - low).length / 2, -12, 9, 1400 / 480, fill=.42)
     light_for((low + high) / 2, -12)
     scene.render.filepath = str(out / 'lineup.png')
     bpy.ops.render.render(write_still=True)
