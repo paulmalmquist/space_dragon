@@ -7,6 +7,7 @@ test("the built arena loads, plays from real keys and carries no development too
   test.setTimeout(300_000);
   const errors: string[] = []; page.on('pageerror', error => errors.push(error.message));
   await page.goto('arena/');
+  await expect(page.locator('#reference-build')).toContainText('Reference · Arena · Babylon.js');
   await expect(page.locator('#arena-canvas')).toHaveAttribute('data-ready', 'true', { timeout: 150_000 });
   await expect(page.locator('#arena-canvas')).toHaveAttribute('data-rendered', 'true');
   await expect(page.locator('#begin')).toBeEnabled();

@@ -260,7 +260,13 @@ namespace SpaceDragon.Dogfight
                 if(k.xKey.wasPressedThisFrame){aim=Vector2.zero;pointerActive=false;}
                 if(tuning.EnableIndependentBank&&m!=null&&m.rightButton.isPressed)
                     independentBankInput=((k.qKey.isPressed?1:0)-(k.eKey.isPressed?1:0))*tuning.IndependentBankDegrees*Mathf.Deg2Rad;
-                else {if(k.qKey.wasPressedThisFrame)RequestCombatRoll(-1);if(k.eKey.wasPressedThisFrame)RequestCombatRoll(1);}
+                else if(combatArmed)
+                {
+                    // Opposing inputs cancel, including two taps in one update.
+                    bool left=k.qKey.wasPressedThisFrame,right=k.eKey.wasPressedThisFrame;
+                    if(left&&!right&&!k.eKey.isPressed)RequestCombatRoll(-1);
+                    if(right&&!left&&!k.qKey.isPressed)RequestCombatRoll(1);
+                }
                 if(UseSpacecraftDragon)breakHeld=k.bKey.isPressed;
                 else if(k.bKey.wasPressedThisFrame){if(steer.x==0)Flight.RequestBreak();else Flight.RequestBreak(steer.x>0?1:-1);}
                 throttle=(k.rKey.isPressed?1:0)-(k.fKey.isPressed?1:0);boost=k.leftShiftKey.isPressed||k.rightShiftKey.isPressed;
@@ -276,7 +282,7 @@ namespace SpaceDragon.Dogfight
             if(!combatArmed)
             {
                 bool held=independentBankInput!=0||(m!=null&&(m.leftButton.isPressed||m.middleButton.isPressed)) || (k!=null&&(k.leftShiftKey.isPressed||k.rightShiftKey.isPressed||k.enterKey.isPressed||k.spaceKey.isPressed||k.bKey.isPressed||k.tKey.isPressed));
-                if(!held)combatArmed=true;
+                if(!held&&(k==null||(!k.qKey.isPressed&&!k.eKey.isPressed)))combatArmed=true;
                 fire=launch=breathFire=boost=breakHeld=false;independentBankInput=0;
             }
             if(steer==Vector2.zero && pointerActive && !MouseAimMode&&!RepairSelectorOpen) steer=Vector2.ClampMagnitude(pointer*1.18f,1);

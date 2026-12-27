@@ -1,5 +1,7 @@
 # Space Dragon master list
 
+**[Watch Unity recordings by scene](https://github.com/paulmalmquist/space_dragon/tree/lenovo/results/docs/reports/clips)** · [Which build is this?](../../REVIEW_ENVIRONMENTS.md#which-version-should-i-open) · [Run the checks](../../TEST_ENVIRONMENTS.md)
+
 **Started:** December 27, 2026 · **Branch:** `build/together` · **Kept by:** the [quality loop](quality-loop.md), every cycle · **Tracking:** SD-155, SD-156
 
 Every place the game is played or reviewed, what it's for, the parts that make it good, a number each part has to reach, and what that number is today. The [quality loop](quality-loop.md) takes its next job from the top of the gap table and writes the new value back here.
@@ -34,7 +36,7 @@ Values are from the receipts linked in each row's section, read on December 27, 
 | 5 | [LY-01 to LY-03](#g11--lylas-scan-across-her-chapters) Lyla's scan marks weak spots and reveals enemy and area information | 9 | Not built. The only scan is The Hum's pod scan: point at the sparkly part three times, with help after ten idle seconds | Every enemy type has a weak spot the scan marks; every enemy and every chapter's open area gives its information as pictures and sound, never text | Write the scan's rules and tests outside Unity on top of The Hum's scanner, ready for CH03's first machine and CH06, where Lyla leads |
 | 6 | [FC-03](#g2--first-contact-older-route-house-pod-and-space-blocks) / [TD-06](#g3--town-drive) Photoreal look tier on by default | 6 | Built behind `SD_HOUSE_LOOK` and `SD_TOWN_LOOK`, off. Every default scene still has no ambient occlusion and grades in low dynamic range | Tier on, after the fixed views win a blind vote and frame time holds | Lenovo: bake, capture the 17 fixed views on and off, run the blind ballots |
 | 7 | [FC-04](#g2--first-contact-older-route-house-pod-and-space-blocks) / [TD-08](#g3--town-drive) / [DF-08](#g5--dogfight) Eight winning models in the game | 6 | 8 of 8 won blind votes in Blender staging, 0 of 8 switched on | Each one wins again in the real game view and switches on | `SD_NIGHT_MODELS=1` trial captures on the Lenovo, then a vote per slot |
-| 8 | [DF-10](#g5--dogfight) Dogfight before-and-after clip | 6 | 0 side by sides. First Contact has a Windows movie and archived WebGL previews | One 30-second side by side per Dogfight build ([quality loop](quality-loop.md#the-before-and-after-clip)) | Prompt 13 after the next Dogfight rebuild, or a cloud Dogfight target |
+| 8 | [DF-10](#g5--dogfight) Dogfight before-and-after clip | 6 | 0 Unity Dogfight comparisons. First Contact has a Windows movie and archived WebGL previews | One 30-second side by side per Dogfight build ([quality loop](quality-loop.md#the-before-and-after-clip)) | Prompt 13 after the next Dogfight rebuild, or a cloud Dogfight target |
 | 9 | [DF-06](#g5--dogfight) Recorded flight sound heard | 6 | Five licensed cues in the code, never played in a build | Heard in a build, no 8-bit cue left in flight, mix within 2 dB of the December 25 all-on mix (−23.7 dBFS) *(proposed)* | Prompt 14 with the next Dogfight rebuild |
 | 10 | [TD-01](#g3--town-drive) Street frame spikes | 6 | p95 12.18 ms, but one 63.36 ms frame at 22.33 s and an 88.07 ms transition | No frame over 33 ms in a one-minute sample, slowest 1% under 25 ms ([quality loop](quality-loop.md#motion)) | Find what loads at 22 s; move it earlier (prompt 11 already started this with `SD_TOWN_MOTION`) |
 | 11 | [FC-05](#g2--first-contact-older-route-house-pod-and-space-blocks) / [TD-15](#g3--town-drive) Texture detail | 6 | No tool | About 5 pixels a centimetre indoors up close, 2.5 on the street ([quality loop](quality-loop.md#the-bar-as-things-a-machine-can-check)) | A texel-density check over the scene exports, outside Unity |
@@ -102,7 +104,7 @@ CH02 The Passenger, the first mission, has no scene yet. That's story work, not 
 | --- | --- | --- | --- |
 | **M1** Phase 0 timed autopilot ([runner](../../tools/phase0/README.md)) | p95, p99, frames over 33 ms, slowest 1%, load time, memory | Lenovo only | Last run December 25 |
 | **M2** Smoothness meters (`SmoothnessMeterTests`, `TownDriveSmoothnessTests`) | Peak jolt at 30, 60, 144 and 240 frames a second and on uneven frames; fails when it grows with frame rate | Cloud, outside Unity | Dogfight and Town Drive steering |
-| **M3** Engine-free rule tests and parity harnesses | Game rules step for step | Cloud and GitHub | 346 Dogfight, 101 First Contact, 128 town journey, 22 stamp, others |
+| **M3** Engine-free rule tests and parity harnesses | Game rules step for step | Cloud and GitHub | 358 Dogfight (VECTOR), 101 First Contact, 128 town journey, 22 stamp, others |
 | **M4** Unity EditMode tests | The same in the real engine | Lenovo, cloud build | Last counts December 25 |
 | **M5** Blind ballots ([night shift](../../tools/night_shift/README.md)) | Two fresh agent readers pick between shuffled before and after views, in both orders | Cloud | Readers 10/10 on calibration |
 | **M6** Cloud WebGL verify ([cloud targets](../reports/2026-12-26-cloud-targets/README.md)) | Pod, scan, desk, pause, reload, one reward and stamped stills | GitHub and Unity Build Automation | First Contact only |
@@ -196,15 +198,15 @@ The places the family plays. Ordered by the story.
 | --- | --- | --- | --- | --- | --- |
 | DF-01 | Frame pacing in combat | p95 under 33 ms ([checklist](../../TEST_ENVIRONMENTS.md#6--dogfight)); none over 33 ms in a minute | M1 | p95 17.04 ms (a steady 60, which suggests vertical sync, inferred); 1 frame of 41.90 ms in the all-on run | BELOW (1 frame) |
 | DF-02 | Chase camera: placement, lag, partial bank | Paul's P4 layout; trail spread on uneven frames under half the old; widens on boost | M2; M5 on a clip | Meter passes (`EnableExactCameraFollow`); the December 25 Lenovo build showed "the slight lean keep[s] the horizon readable"; exact-follow not built yet | MEETS OUTSIDE UNITY |
-| DF-03 | Barrel roll smoothness | Bank jolt doesn't grow with frame rate (the old filter jolted 2.5 times harder at 240 than at 60) | M2 | Spring passes (`EnableSmoothBank`); the December 25 build had only the eased slowdown | MEETS OUTSIDE UNITY |
+| DF-03 | Barrel roll smoothness | Bank jolt doesn't grow with frame rate (the old filter jolted 2.5 times harder at 240 than at 60) | M2 | Spring passes. [VECTOR](../reports/2026-12-26-vector/README.md) reduced failures in the expanded managed suite from 7 to 0. Both arcs follow the dropped wing under steering at 30 and 120 Hz. Unity player check pending | MEETS OUTSIDE UNITY |
 | DF-04 | Boost and brake you can see | Plumes lengthen, whiten and ring on boost; retro jets and air brakes on braking | M3; M5 on stills | Lenovo saw "a bright blue-white core" on boost; reseated brake jets (December 26) not yet built | MEETS OUTSIDE UNITY · partly seen |
 | DF-05 | More mecha armor | Seams, plate shade and vents visible, with no frame cost over 0.1 ms p95 *(proposed)* | M1, M5 | Visible, no pink shader; held because removing panels improved p95 on both passes | BELOW |
 | DF-06 | Recorded engine, wind and air brake | Heard in a build with no 8-bit cue left in flight | M9, recording | Five licensed cues in code; never played in a build | NOT MEASURED |
 | DF-07 | Hit, threat and repair cues | Readable with the HUD reduced; repair observed in the rehearsal | M1 checks; SD-095 comparison | Repair check failed on December 25, input fixed since; SD-095's two exit criteria open | BELOW |
 | DF-08 | Enemy fighter model | Wins a vote in the game view, connected before wave scaling | M5 | Won in staging; off | OFF |
 | DF-09 | Live spelling while steering | No pause, autopilot or immunity during prompts | M3; M9 | Rules pass; never played | MEETS OUTSIDE UNITY |
-| DF-10 | Before-and-after clip | One 30-second side by side per build | M7 | 0 Dogfight side by sides | NOT BUILT |
-| DF-11 | Rule tests | All pass | M3, M4 | 346 engine-free; 383 Unity on December 25 | MEETS |
+| DF-10 | Before-and-after clip | One 30-second side by side per build | M7 | 0 Unity Dogfight comparisons. The 23-second Three.js comparison is reference-only | NOT BUILT |
+| DF-11 | Rule tests | All pass | M3, M4 | 358 of 358 managed on VECTOR. The 383 Unity results on December 25 cover an earlier build | MEETS OUTSIDE UNITY |
 | DF-12 | Orbit scenery: planet surface, clouds, atmosphere | Passes the look bar from the chase view | M5 | Not judged since November | NOT MEASURED |
 
 ### G6 · Luke's Playground
@@ -248,7 +250,7 @@ The places the family plays. Ordered by the story.
 | --- | --- | --- | --- | --- | --- |
 | TT-01 | Opens and resumes | Three launches open the title and resume the last stop | M1 rehearsal | "Three launches FAILED" in both December 25 runs | BELOW |
 | TT-02 | Title leads to The Hum | Same as HUM-11 | M3 | Opens the older route | NOT BUILT |
-| TT-03 | Code word in the corner, F2 for what's new | Shows on every player; hidden in captures | M3; a still | 22 stamp tests pass; never seen on screen | MEETS OUTSIDE UNITY |
+| TT-03 | Code word in the corner, F2 for what's new | Show scene, platform, code word and revision in captures. Hide the automatic change list during scripted play | M3 and player frames | 22 stamp tests pass. PULSAR shows its code word and Unity WebGL. VECTOR adds the active scene and awaits a player check | MEETS OUTSIDE UNITY |
 | TT-04 | No practice menu | Nothing offered to play but the story (SD-156) | M3 (`FrontDoorMenuTests`) | Practice button removed December 27; 108 campaign tests pass; not seen in a build | MEETS OUTSIDE UNITY |
 
 ### G10 · Dad's Dojo
@@ -281,7 +283,7 @@ The places where the game is built, measured, watched and judged.
 | --- | --- | --- | --- | --- |
 | RV1-01 | Every scene builds | 9 of 9 players build (eight scenes plus the title) | 8 of 9: the title's rehearsal failed | BELOW |
 | RV1-02 | Every scene timed | M1 numbers for each scene on the current code word | Timed: G2, G3, G4, G5, G6, G7, G8. Not: G1, G9 | BELOW |
-| RV1-03 | The build is current | Newest code word built within a day of its merge *(proposed)* | 99 commits behind `build/together` | BELOW |
+| RV1-03 | The build is current | Newest code word built within a day of its merge *(proposed)* | 99 commits behind at the previous inventory. The Windows launcher now displays the installed revision and flags shelf copies. Check the actual stamp against the desired commit | BELOW |
 | RV1-04 | Captures aren't blank | No black frames in any capture | Fixed after a black capture (`88f021c`) | MEETS |
 
 ### R2 · Unity Build Automation (cloud)
@@ -290,7 +292,7 @@ The places where the game is built, measured, watched and judged.
 
 | ID | Sub-feature | Standard | Today | Status |
 | --- | --- | --- | --- | --- |
-| RV2-01 | WebGL builds pass | Each push to the target builds | #1 to #3 failed on compile errors; #4 to #6 passed | MEETS |
+| RV2-01 | WebGL builds pass | Each requested manual build passes | #1 to #3 failed on compile errors; #4 to #6 passed | MEETS |
 | RV2-02 | Windows target timed | M1 numbers from a cloud Windows player | Configured; no timing in a receipt | NOT MEASURED |
 | RV2-03 | Scenes covered | Every gameplay environment has a target | First Contact only. WebGL uses the older route and Windows #2 plays The Hum | BELOW |
 | RV2-04 | Inside the monthly limit | Under 150 build minutes a month | [77 minutes used through Windows #2](../reports/2026-12-27-offline-capture/README.md), 73 left | MEETS |
@@ -344,11 +346,11 @@ The places where the game is built, measured, watched and judged.
 
 ### R10 · Browser labs and the portable file
 
-**What it is:** the Babylon First Contact, Walk around, House tour, and the browser Arena, Drive, Dogfight (Three.js) and Relay pages, plus `First-Contact.html` ([commands](../../REVIEW_ENVIRONMENTS.md#browser-offline-and-hosted-builds)). **Purpose:** behavior references and rollback while Unity takes over (SD-072). **Serves:** no story beat directly. See [candidates D4 and D6](#candidates-for-deprecation).
+**What it is:** the Babylon First Contact, Walk around, House tour, and the browser Arena, Drive, Dogfight (Three.js) and Relay pages, plus `First-Contact.html` ([commands](../../REVIEW_ENVIRONMENTS.md#browser-offline-and-hosted-builds)). **Purpose:** behavior references and rollback while Unity takes over (SD-072). **Serves:** no story beat directly. In VECTOR all five web entries display Reference, scene and engine. Dev, Offline and Local edits identify runs without a fixed release revision. See [candidates D4 and D6](#candidates-for-deprecation).
 
 ### R11 · Review registers
 
-**What it is:** [REVIEW_ENVIRONMENTS.md](../../REVIEW_ENVIRONMENTS.md), [TEST_ENVIRONMENTS.md](../../TEST_ENVIRONMENTS.md), `npm run review:status`, and this page. **Purpose:** know what exists and what to check. **Serves:** P11. Since December 27 this page is the one list ([D10](#candidates-for-deprecation)). **Found December 27:** `node tools/environments/board.mjs --check` fails on `build/together` because `unity/SpaceDragon/Assets/Editor/SpaceDragonCloud.cs` (added December 27) has no scene in `tools/environments/routes.mjs`, so TEST_ENVIRONMENTS can't be regenerated until it gets one. It isn't one of GitHub's checks.
+**What it is:** [REVIEW_ENVIRONMENTS.md](../../REVIEW_ENVIRONMENTS.md), [TEST_ENVIRONMENTS.md](../../TEST_ENVIRONMENTS.md), `npm run review:status`, and this page. **Purpose:** know what exists and what to check. **Serves:** P11. Since December 27 this page is the one list ([D10](#candidates-for-deprecation)). **VECTOR** · `node tools/environments/board.mjs --check` now covers all eight scenes and 3,275 files. The cloud export maps to First Contact, and offline recording covers First Contact, Town Drive and Dogfight.
 
 ### R12 · Story readers and pretend players
 
@@ -373,7 +375,7 @@ Paul asked for these on December 27 and retired all but D7 and D14 the same even
 | D3 | RETIRED · **Practice corner and toy boxes:** the title's Practice games, toy box one ("Little Lights"), and prompt 6 (toy box two, not started) | Paul: "Those mini games are not helpful and not really part of the overall vision" | The story chapters | The toy's quiet-moment and help-without-blame experiments; their notes stay in the [toy box receipt](../reports/2026-12-24-toy-box-one/README.md) |
 | D4 | RETIRED · **The browser game builds:** Babylon First Contact, Walk around, House tour, and the browser Arena, Drive and Relay | Unity owns production (SD-072, SD-110). Keeping both in step is the drift REVIEW_ENVIRONMENTS warns about | The Unity scenes and the cloud WebGL build | The fastest no-install route to try a change, and a rollback for behavior. The npm browser tests would shrink |
 | D5 | RETIRED · **Relay Run as its own program** | Same movement as the Playground; it started as "a separate experiment" (draft PR 38) and serves no chapter on its own | G6 for movement; CH04's mission when built | The district, the bridge swing and the rooftop boarding. Fold those into the Playground or CH04 instead |
-| D6 | RETIRED · **The browser Dogfight** (the Seele Three.js export) | The Unity Dogfight has every feature Paul asked for since; the browser one has none of them | G5 | The original Seele reference feel from October |
+| D6 | RETIRED · **The browser Dogfight** (the Seele Three.js export) | Frozen Three.js environment. The experimental roll comparison stays on its reference branch. Judge the current Oscar ship in the Unity player | G5 | The original Seele reference feel from October |
 | D7 | KEPT · **Older dragon versions and their tools:** the v005 and v007 cinematic dragon, heroic, violet organic and mechanical dragon builders, about 30 scripts in `tools/` | Oscar is the selected baseline (SD-086); these are rollback only | Oscar and its prepare scripts | Rollback to an earlier look, and the organic version if SD-146 (the dragon turning organic) is chosen. The dragon itself is protected, so this is Paul's call alone |
 | D8 | RETIRED · **Separate labs for abilities:** Dad's Dojo, Family Training Grounds, the Gold Arena, the Quiet Room, the Galley, the Learning Stop Bench (handoff §4) | SD-156: "An ability is made where the story needs it", not in a room of its own | The chapter that uses each ability | Isolated places to tune one ability. Keep the Dojo's feel targets for the chapter with the blade. Keep the Campaign Harness, which is a test tool, not a place to play |
 | D9 | RETIRED · **The proposed 24-option review menu** (SD-103) | A menu of scenes is the opposite of one program | This page plus the clips | Nothing built; it was only proposed |
@@ -404,3 +406,5 @@ Left for the inbox and ledger's writers, so two sessions don't take the same num
 **December 27, 2026, later.** Paul retired 12 of the 14 candidates. The default shortcut now opens Space Dragon Story, the title's Practice button is gone, and the retired documents say so at the top ([decision](../decisions/2026-12-27-retire-side-environments.md)). TT-04 moves to MEETS OUTSIDE UNITY. GitHub refused this session's branch deletion, so the 24 branches are listed for Paul. No change to how the game looks or moves.
 
 **December 27, 2026, Lyla's scan.** Paul: "Lyla scans weak spots and reveals information about enemies and areas." Added as P12 and G11 with seven parts. The only scan in the game today is The Hum's pod scan. LY-01 to LY-03 enter the gap table at rank 5.
+
+**VECTOR · December 27 UTC** · [DF-03 and TT-03 checks](../reports/2026-12-26-vector/README.md) on [ca0061d](https://github.com/paulmalmquist/space_dragon/commit/ca0061dc484b8ee756b459d86b00319515c20780). Seven failures on the previous roll code fell to zero in 358 managed cases. Five browser routes now label their engine at both tested sizes. The Unity Dogfight comparison count remains zero until the player is rebuilt. No new art or audio.

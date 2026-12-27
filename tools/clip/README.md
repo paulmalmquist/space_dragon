@@ -1,5 +1,9 @@
 # Space Dragon gameplay captures
 
+[Unity video index](https://github.com/paulmalmquist/space_dragon/tree/lenovo/results/docs/reports/clips) · [Identify the player](../../REVIEW_ENVIRONMENTS.md#which-version-should-i-open)
+
+The index lists the newest available movie for each of the eight routes, independently of newer screenshots. It can contain both cloud and local captures. Compare the scene, player, revision and playback rate. Three.js and Babylon.js are reference labs and stay outside the Unity gallery. Rebuild just the index with `node tools/clip/clip.mjs index ../sd-results` against a local `lenovo/results` worktree.
+
 ## Two to three minutes of Unity Windows gameplay at 60 fps
 
 The offline recorder saves one picture for every game step and the game’s own sound. A slow machine can take longer than the movie to record it. The resulting 60 fps describe playback. Measure real-time performance separately.
@@ -76,8 +80,8 @@ node tools/clip/clip.mjs publish ..\sd-results   # into the lenovo/results workt
 | Setting | What it does |
 | --- | --- |
 | `SPACE_DRAGON_CLIP_SHARE` | A folder that also gets a copy of each side by side, such as a Google Drive or OneDrive folder |
-| `SPACE_DRAGON_CODE_WORD` | Overrides the build's code word on the label |
-| `SPACE_DRAGON_CLIP_COMMIT` | Names the commit for a player built before the code word stamp |
+| `SPACE_DRAGON_CODE_WORD` | Optional check against the stamped code word. A mismatch stops filming. |
+| `SPACE_DRAGON_CLIP_COMMIT` | Optional exact revision check. For a pre-stamp archive, supply its documented full 40-character commit. The film will say MANUAL REVISION. |
 | `SPACE_DRAGON_CLIP_ROUTE=dogfight` | Films the older reactive autopilot instead, for a "before" from a player built without the clip path. It aims at enemies, so the halves only roughly line up |
 | `SPACE_DRAGON_CLIP_PATH` | Flies a recorded path file instead of the built-in one |
 | `SPACE_DRAGON_CLIP_FONT` | The label font, if the Windows fonts aren't found |
@@ -86,7 +90,7 @@ To record a new path from the reactive autopilot, run the player with `-phase0Pr
 
 ### Labels
 
-The label's code word and commit come from `build-code-word.json`, which the [build stamp](../../docs/plans/quality-loop.md#code-words) writes beside each player after a build. That also names the right commit for an older player kept in `Space Dragon players`. Without it, the clip uses the checkout's HEAD and `NO CODE WORD`.
+The label's code word and commit come from `build-code-word.json`, which the [build stamp](../../docs/plans/quality-loop.md#code-words) writes beside each player after a build. That also names the right commit for an older player kept in `Space Dragon players`. A valid stamp must agree with the player log. A broken or local-only stamp stops recording. A pre-stamp player needs a documented manual revision. The recorder never substitutes the checkout revision.
 
 ### Where clips go
 

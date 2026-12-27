@@ -35,8 +35,6 @@ const load = file => JSON.parse(readFileSync(file, 'utf8').replace(/^\uFEFF/, ''
 const save = (file, value) => writeFileSync(file, JSON.stringify(value, null, 2) + '\n');
 const sha = file => createHash('sha256').update(readFileSync(file)).digest('hex');
 const fail = why => { throw new Error(why); };
-const git = (...args) => execFileSync('git', args, { cwd: repo, encoding: 'utf8' }).trim();
-const tryGit = (...args) => { try { return git(...args); } catch { return null; } };
 
 // {codeWord, commit} written by Editor/BuildStamp/BuildStampWriter.cs after each build.
 export function readStamp(folder) {
@@ -46,6 +44,35 @@ export function readStamp(folder) {
     const data = load(file);
     return typeof data.codeWord === 'string' ? { codeWord: data.codeWord, commit: typeof data.commit === 'string' ? data.commit : null } : null;
   } catch { return null; }
+}
+
+// A shelf copy can be older than the checkout, even in a shallow clone.
+// Only an explicitly identified pre-stamp player may use a manual revision.
+export function dogfightIdentity(folder, receipt, env = process.env) {
+  if (receipt?.result !== 'Succeeded' || receipt.target !== 'StandaloneWindows64' ||
+      receipt.scene !== 'Assets/SpaceDragon/Dogfight/Generated/Dogfight.unity')
+    fail('Expected a successful Unity Windows Dogfight build receipt.');
+  const commit = env.SPACE_DRAGON_CLIP_COMMIT?.trim();
+  const codeWord = env.SPACE_DRAGON_CODE_WORD?.trim().toUpperCase();
+  const full = /^[a-f0-9]{40}$/;
+  if (!existsSync(join(folder, 'build-code-word.json'))) {
+    if (!full.test(commit) || codeWord)
+      fail('Unstamped player. Supply its full historical SPACE_DRAGON_CLIP_COMMIT without a code word, or rebuild.');
+    return { commit, codeWord: null, identity: 'manual' };
+  }
+  const stamp = readStamp(folder);
+  if (!stamp || !full.test(stamp.commit) || !/^[A-Z]{3,12}$/.test(stamp.codeWord))
+    fail('Invalid Dogfight player stamp. Rebuild before recording.');
+  if ((commit && commit !== stamp.commit) || (codeWord && codeWord !== stamp.codeWord))
+    fail('Requested label differs from the Dogfight player stamp.');
+  return { ...stamp, identity: 'player' };
+}
+
+export function verifyLoggedBuild(build, log) {
+  const observed = /^Build stamp: (\S+) (\S+)\s*$/m.exec(log);
+  if (build.identity === 'manual' ? /Build stamp:/.test(log) :
+      observed?.[1] !== build.codeWord || observed?.[2] !== build.commit.slice(0, 7))
+    fail('Player log and Dogfight build identity do not match. Check the executable and adjacent stamp.');
 }
 
 export const CLIP_SECONDS = 30;
@@ -69,31 +96,10 @@ export function trimWindow(events, route = 'clip') {
   return { start, seconds: Math.min(CLIP_SECONDS, end - start), path: path?.match(/path=(\w+)/)?.[1] ?? null, restarts };
 }
 
-// Code word for a commit. The build code word work writes it beside the build; until it
-// lands, or for an older build, the short commit stands in.
-export function codeWordFor(commit, { env = process.env, root = repo } = {}) {
-  if (env.SPACE_DRAGON_CODE_WORD) return env.SPACE_DRAGON_CODE_WORD.trim().toUpperCase();
-  for (const file of [
-    'unity/SpaceDragon/Builds/DogfightWindows/build-code-word.json',
-    'unity/SpaceDragon/Builds/build-code-word.json',
-    'docs/builds/code-words.json',
-  ]) {
-    const path = join(root, file);
-    if (!existsSync(path)) continue;
-    try {
-      const data = load(path);
-      const word = data.commit && commit && data.commit.startsWith(commit.slice(0, 7)) ? data.codeWord
-        : data.codeWords?.[commit] ?? data.codeWords?.[commit?.slice(0, 7)] ?? (data.commit ? null : data.codeWord);
-      if (word) return String(word).trim().toUpperCase();
-    } catch { /* a malformed note falls back to the commit */ }
-  }
-  return null;
-}
-
 export function labelLines(side, clip) {
-  const word = clip.codeWord || 'NO CODE WORD';
+  const word = clip.identity === 'manual' ? 'MANUAL REVISION' : clip.codeWord || 'NO CODE WORD';
   const date = (clip.filmedAt || '').slice(0, 10);
-  return [`${side}  ${word} · Unity Windows`, `${clip.commit.slice(0, 7)}${date ? '  ' + date : ''}`].join('\n');
+  return [`${side}  ${word} · Dogfight · Unity Windows`, `${clip.commit.slice(0, 7)}${date ? '  ' + date : ''}`].join('\n');
 }
 
 // ffmpeg filter options: a backslash path or a drive colon would end the option early.
@@ -186,13 +192,8 @@ export async function film(route = process.env.SPACE_DRAGON_CLIP_ROUTE || 'clip'
   if (!existsSync(receiptPath)) fail('The Dogfight player has no build receipt.');
   const receipt = load(receiptPath);
   if (receipt.developmentBuild !== true) fail('The clip pilot is in development builds only. Rebuild with run-dogfight.ps1.');
-  // The build stamp writes build-code-word.json beside each player. It names the commit the
-  // player was built from, which beats HEAD for an older player set aside by next.mjs --fresh.
-  const stamp = readStamp(dirname(exe));
-  const stamped = stamp?.commit && stamp.commit !== 'local' ? tryGit('rev-parse', '--verify', stamp.commit + '^{commit}') : null;
-  const commit = process.env.SPACE_DRAGON_CLIP_COMMIT ? git('rev-parse', process.env.SPACE_DRAGON_CLIP_COMMIT) : stamped ?? git('rev-parse', 'HEAD');
-  if (stamp?.commit === 'local') console.warn('The player was built without Git; the clip is labeled with HEAD.');
-  if (!process.env.SPACE_DRAGON_CLIP_COMMIT && !stamped && git('status', '--porcelain', '--', 'unity/SpaceDragon/Assets')) console.warn('Unity sources differ from HEAD; the clip is labeled with HEAD.');
+  const build = dogfightIdentity(dirname(exe), receipt);
+  const { commit } = build;
   const folder = join(archive(), `${new Date().toISOString().slice(0, 10)}-${commit.slice(0, 7)}`);
   if (existsSync(join(folder, 'dogfight.mp4'))) fail('This commit already has a clip: ' + folder + '. Move it aside to film again.');
   mkdirSync(folder, { recursive: true });
@@ -206,7 +207,9 @@ export async function film(route = process.env.SPACE_DRAGON_CLIP_ROUTE || 'clip'
   if (status !== 0) fail('The player stopped with ' + status + '. See ' + join(frames, 'player.log'));
   const run = load(join(frames, 'run.json'));
   if (!run.complete || !run.recording || !run.fixedStep) fail('The film did not finish at a fixed step. See ' + frames);
-  const errors = readFileSync(join(frames, 'player.log'), 'utf8').match(/^(?:.*?Exception:|Shader error in).*$/gm) ?? [];
+  const log = readFileSync(join(frames, 'player.log'), 'utf8');
+  verifyLoggedBuild(build, log);
+  const errors = log.match(/^(?:.*?Exception:|Shader error in).*$/gm) ?? [];
   const window = trimWindow(run.events, route);
   const mix = join(frames, 'mix.f32le');
   const audio = existsSync(mix) && statSync(mix).size > 0 ? 'mix.f32le' : null;
@@ -214,7 +217,7 @@ export async function film(route = process.env.SPACE_DRAGON_CLIP_ROUTE || 'clip'
   execFileSync(ffmpeg(), encodeArgs({ ...window, audio, rate: run.rate, channels: run.channels, out }),
     { cwd: frames, windowsHide: true, stdio: 'inherit' });
   const clip = {
-    commit, codeWord: process.env.SPACE_DRAGON_CODE_WORD?.trim().toUpperCase() || stamp?.codeWord?.trim().toUpperCase() || codeWordFor(commit), filmedAt: new Date().toISOString(), route, seconds: window.seconds, path: window.path,
+    ...build, scene: 'dogfight', engine: 'Unity Windows', filmedAt: new Date().toISOString(), route, seconds: window.seconds, path: window.path,
     restarts: window.restarts, resolution: run.resolution, backend: run.backend, gpu: run.gpu, quality: run.quality,
     buildCreatedUtc: receipt.createdUtc ?? null, buildReceiptSha256: sha(receiptPath), sound: Boolean(audio),
     playerErrors: errors.slice(0, 20), video: basename(out), videoSha256: sha(out), frames: basename(frames),
@@ -250,7 +253,9 @@ export function compare(before, after) {
   }), { stdio: 'inherit', windowsHide: true });
   const seconds = Math.min(before.seconds ?? CLIP_SECONDS, after.seconds ?? CLIP_SECONDS);
   const preview = makePreview(out, out.replace(/\.mp4$/, '.webp'), seconds);
-  const record = { before: { commit: before.commit, codeWord: before.codeWord }, after: { commit: after.commit, codeWord: after.codeWord },
+  const side = ({ commit, codeWord, identity }) => ({ commit, codeWord, identity: identity ?? 'historical' });
+  const record = { scene: 'dogfight', engine: 'Unity Windows', before: side(before), after: side(after),
+    sound: hasAudio(out),
     madeAt: new Date().toISOString(), video: basename(out), videoSha256: sha(out), preview: preview ? basename(preview) : null };
   save(join(after.folder, 'side-by-side.json'), record);
   console.log('Side by side:', out);
@@ -279,8 +284,25 @@ export const clipsPage = slug => `https://github.com/${slug}/tree/${RESULTS_BRAN
 // GitHub serves an LFS video through /raw/, which a phone browser plays.
 export const rawUrl = (slug, folder, file) => `https://github.com/${slug}/raw/${RESULTS_BRANCH}/${CLIPS_DIR}/${folder}/${file}`;
 
+// Pre-stamp comparison receipts only have before/after. Never treat an
+// unknown engine or an unfamiliar single-scene capture as a comparison.
+function captureKind(e) {
+  const comparison = e.before || e.after;
+  if (comparison && (e.engine === undefined || e.engine === 'Unity Windows') &&
+      (e.scene === undefined || e.scene === 'dogfight') && e.video &&
+      [e.before, e.after].every(s => /^[a-f0-9]{7,40}$/.test(s?.commit)))
+    return 'comparison';
+  if (!comparison && /^[a-f0-9]{40}$/.test(e.commit) && /^[A-Z]{3,12}$/.test(e.codeWord)) {
+    if (e.engine === 'Unity Windows' && sceneNames.has(e.scene) && e.video) return 'offline';
+    if (e.engine === 'Unity WebGL' && (e.scene === undefined || e.scene === 'first-contact') &&
+        e.screenshots?.length && (!e.preview || e.video)) return 'web';
+  }
+  fail('Unknown or inconsistent scene, engine or recording in ' + e.folder);
+}
+
 export function clipIndex(entries, slug) {
   const ordered = [...entries].sort((a, b) => (b.madeAt || '').localeCompare(a.madeAt || ''));
+  const kinds = new Map(ordered.map(entry => [entry, captureKind(entry)]));
   const latest = new Map();
   for (const e of ordered) {
     const scene = e.engine === 'Unity WebGL' ? 'First Contact' : e.after ? 'Dogfight' : sceneNames.get(e.scene);
@@ -293,7 +315,8 @@ export function clipIndex(entries, slug) {
   }
   const scenes = [...sceneNames.values(), 'Relay Run', 'Luke’s Playground', 'Luke’s Arena', 'Launch Lab', 'Orbit Lab'];
   const rows = ordered.map(e => {
-    if (e.engine === 'Unity Windows' && sceneNames.has(e.scene)) {
+    const kind = kinds.get(e);
+    if (kind === 'offline') {
       const commit = `[${e.commit.slice(0, 12)}](https://github.com/${slug}/commit/${e.commit})`;
       return [
         `## ${sceneNames.get(e.scene)} · ${e.codeWord} · Unity Windows · ${e.madeAt.slice(0, 10)}`, '',
@@ -302,12 +325,13 @@ export function clipIndex(entries, slug) {
         ...(e.sheet ? [`![${e.codeWord} · Unity Windows · ${e.commit.slice(0, 12)} · gameplay](${e.folder}/${e.sheet})`, ''] : []),
       ].join('\n');
     }
-    if (e.engine === 'Unity WebGL') {
+    if (kind === 'web') {
       const label = `${e.codeWord} · Unity WebGL`;
       const views = ['Home', 'Arrival camera', 'Close camera', 'Pod scan', 'Map linked'];
       const video = e.video ? `[Pod to map · silent video](${rawUrl(slug, e.folder, e.video)}) · ` : '';
       return [
         `## First Contact · ${label} · ${e.madeAt.slice(0, 10)}`, '',
+        ...(!e.video ? ['**Screenshots only**', ''] : []),
         ...(e.preview ? [`**[Watch the short clip](${rawUrl(slug, e.folder, e.preview)})** · Same frames at 12 fps. The original below shows the speed of software rendering.`, ''] : []),
         `${video}Unity ${e.unityVersion} · [${e.commit.slice(0, 12)}](https://github.com/${slug}/commit/${e.commit})`, '',
         `![${label} · Map linked](${e.folder}/${e.screenshots.at(-1)})`, '',
@@ -322,7 +346,8 @@ export function clipIndex(entries, slug) {
     }
     const word = c => c.codeWord || c.commit.slice(0, 7);
     const title = `## Dogfight · ${word(e.before)} to ${word(e.after)} · Unity Windows · ${(e.madeAt || '').slice(0, 10)}`;
-    const line = `[Full video with sound](${rawUrl(slug, e.folder, e.video)}) · commits \`${e.before.commit.slice(0, 7)}\` to \`${e.after.commit.slice(0, 7)}\``;
+    const source = c => c.commit.slice(0, 7) + (c.identity === 'player' ? '' : c.identity === 'manual' ? ' (manual revision)' : ' (historical label)');
+    const line = `[Full video${e.sound ? ' with sound' : ''}](${rawUrl(slug, e.folder, e.video)}) · Left ${source(e.before)} · Right ${source(e.after)}`;
     return [title, '', ...(e.preview ? [`![${word(e.before)} on the left, ${word(e.after)} on the right](${e.folder}/${e.preview})`, ''] : []), line, ''].join('\n');
   });
   return ['# Space Dragon gameplay clips and screenshots', '',
@@ -417,6 +442,7 @@ export function publish(results, record = null) {
     if (!newest) fail('No side by side yet. Run compare first.');
     source = { ...load(join(newest.folder, 'side-by-side.json')), folder: newest.folder };
   }
+  if (captureKind(source) !== 'comparison') fail('Expected a Windows Dogfight comparison.');
   const word = c => (c.codeWord || c.commit.slice(0, 7)).toLowerCase().replace(/[^a-z0-9]+/g, '-');
   const name = `${(source.madeAt || new Date().toISOString()).slice(0, 10)}-${word(source.before)}-to-${word(source.after)}`;
   const dir = join(target, CLIPS_DIR, name);
@@ -425,7 +451,7 @@ export function publish(results, record = null) {
   copyFileSync(join(source.folder, source.video), join(dir, 'side-by-side.mp4'));
   const hasPreview = source.preview && existsSync(join(source.folder, source.preview));
   if (hasPreview) copyFileSync(join(source.folder, source.preview), join(dir, 'preview.webp'));
-  const entry = { before: source.before, after: source.after, madeAt: source.madeAt, video: 'side-by-side.mp4', videoSha256: source.videoSha256,
+  const entry = { scene: 'dogfight', engine: 'Unity Windows', before: source.before, after: source.after, madeAt: source.madeAt, video: 'side-by-side.mp4', videoSha256: source.videoSha256, sound: source.sound,
     preview: hasPreview ? 'preview.webp' : null };
   save(join(dir, 'side-by-side.json'), entry);
   refreshIndex(target, slug);
@@ -439,6 +465,11 @@ export function publish(results, record = null) {
 const folderClip = folder => ({ ...load(join(resolve(folder), 'clip.json')), folder: resolve(folder) });
 
 async function main([command, ...rest]) {
+  if (command === 'index') {
+    if (rest.length !== 1) fail('Use index <lenovo/results worktree>.');
+    const { target, slug } = resultsWorktree(rest[0]);
+    return refreshIndex(target, slug);
+  }
   if (command === 'film') return film();
   if (command === 'list') {
     for (const c of listClips()) console.log(c.filmedAt, c.codeWord ?? '-', c.commit.slice(0, 7), c.path, c.folder);

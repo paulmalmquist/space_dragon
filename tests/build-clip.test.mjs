@@ -5,7 +5,7 @@ import { execFileSync } from 'node:child_process';
 import { mkdtempSync, mkdirSync, writeFileSync, existsSync, readFileSync, readdirSync, rmSync, statSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { publish, publishWeb, clipIndex, repoSlug, readStamp, trimWindow, codeWordFor, labelLines, filterPath, sideBySideArgs, encodeArgs, listClips, previousClip, compare } from '../tools/clip/clip.mjs';
+import { publish, publishWeb, clipIndex, repoSlug, readStamp, trimWindow, dogfightIdentity, verifyLoggedBuild, labelLines, filterPath, sideBySideArgs, encodeArgs, listClips, previousClip, compare } from '../tools/clip/clip.mjs';
 import { sha256, webStamp } from '../tools/clip/web-capture.mjs';
 
 const events = [
@@ -30,20 +30,53 @@ test('refuses a run that never flew the clip', () => {
   assert.throws(() => trimWindow(['0.0 [P0] READY', '1.0 [P0] DONE']), /never flew the clip/);
 });
 
-test('code word comes from the environment, a build note, or nothing', () => {
-  const root = mkdtempSync(join(tmpdir(), 'codeword-'));
-  assert.equal(codeWordFor('abcdef1234', { env: {}, root }), null);
-  assert.equal(codeWordFor('abcdef1234', { env: { SPACE_DRAGON_CODE_WORD: 'comet ' }, root }), 'COMET');
-  mkdirSync(join(root, 'docs/builds'), { recursive: true });
-  writeFileSync(join(root, 'docs/builds/code-words.json'), JSON.stringify({ codeWords: { abcdef1: 'Nova' } }));
-  assert.equal(codeWordFor('abcdef1234', { env: {}, root }), 'NOVA');
-  assert.equal(codeWordFor('9999999999', { env: {}, root }), null);
+test('film uses the Windows Dogfight player, never the checkout or a conflicting override', t => {
+  const dir = mkdtempSync(join(tmpdir(), 'clip-source-'));
+  t.after(() => rmSync(dir, { recursive: true, force: true }));
+  const receipt = { result: 'Succeeded', target: 'StandaloneWindows64', scene: 'Assets/SpaceDragon/Dogfight/Generated/Dogfight.unity' };
+  const stamp = { codeWord: 'COMET', commit: 'a'.repeat(40) };
+  const identify = (env = {}) => dogfightIdentity(dir, receipt, env);
+  assert.throws(() => identify(), /Unstamped/);
+  const manual = identify({ SPACE_DRAGON_CLIP_COMMIT: stamp.commit });
+  assert.match(labelLines('BEFORE', manual), /MANUAL REVISION/);
+  assert.throws(() => verifyLoggedBuild(manual, 'Build stamp: COMET aaaaaaa'), /do not match/);
+  const save = value => writeFileSync(join(dir, 'build-code-word.json'), JSON.stringify(value));
+  for (const commit of ['local', '1234567', null]) {
+    save({ ...stamp, commit });
+    assert.throws(() => identify({ SPACE_DRAGON_CLIP_COMMIT: stamp.commit }), /Invalid/);
+  }
+  save(stamp);
+  const build = identify();
+  assert.deepEqual(build, { ...stamp, identity: 'player' });
+  verifyLoggedBuild(build, 'Ready\r\nBuild stamp: COMET aaaaaaa\r\nStarting');
+  for (const line of ['', 'Build stamp: COMET aaaaaab', 'Build stamp: ORBIT aaaaaaa'])
+    assert.throws(() => verifyLoggedBuild(build, line), /do not match/);
+  for (const env of [{ SPACE_DRAGON_CLIP_COMMIT: 'b'.repeat(40) }, { SPACE_DRAGON_CODE_WORD: 'OTHER' }])
+    assert.throws(() => identify(env), /differs/);
+  for (const change of [{ result: 'Failed' }, { target: 'WebGL' }, { scene: 'Other.unity' }])
+    assert.throws(() => dogfightIdentity(dir, { ...receipt, ...change }, {}), /receipt/);
+});
+
+test('gallery distinguishes absent footage, stills and historical video for the actual scene', () => {
+  const web = { madeAt: '2026-12-26', engine: 'Unity WebGL', unityVersion: '6000.6.7f1',
+    commit: 'a'.repeat(40), codeWord: 'COMET', folder: 'old', screenshots: ['map.png'] };
+  const page = entries => clipIndex(entries, 'example/game');
+  const gallery = page([{ ...web, video: 'first.webm' }, { ...web, madeAt: '2026-12-27', folder: 'new', codeWord: 'NOVA' }]);
+  assert.match(gallery, /First Contact \| \[WebGL · COMET · aaaaaaa/);
+  assert.match(gallery, /Dogfight \| No Unity video here/);
+  assert.match(gallery, /Screenshots only/);
+  assert.doesNotMatch(gallery, /Dogfight comparisons show/);
+  const dog = { ...web, engine: 'Unity Windows', scene: 'dogfight', video: 'flight.mp4', frames: 7200 };
+  assert.match(page([dog]), /Dogfight \| \[Windows · COMET/);
+  for (const entry of [{ ...web, engine: 'Three.js' }, { ...web, scene: 'dogfight' },
+    { ...dog, scene: 'unknown' }, { before: { commit: 'abcdef1' }, video: 'bad.mp4' }])
+    assert.throws(() => page([entry]), /inconsistent/);
 });
 
 test('labels say before or after, the code word, engine and commit', () => {
   const clip = { commit: 'abcdef1234567', codeWord: 'COMET', filmedAt: '2026-12-26T22:00:00Z' };
-  assert.equal(labelLines('BEFORE', clip), 'BEFORE  COMET · Unity Windows\nabcdef1  2026-12-26');
-  assert.equal(labelLines('AFTER', { commit: '1234567890' }), 'AFTER  NO CODE WORD · Unity Windows\n1234567');
+  assert.equal(labelLines('BEFORE', clip), 'BEFORE  COMET · Dogfight · Unity Windows\nabcdef1  2026-12-26');
+  assert.equal(labelLines('AFTER', { commit: '1234567890' }), 'AFTER  NO CODE WORD · Dogfight · Unity Windows\n1234567');
 });
 
 test('Windows paths survive the ffmpeg filter syntax', () => {

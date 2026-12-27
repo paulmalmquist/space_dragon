@@ -23,10 +23,13 @@ export function reportPage(data) {
   const { branch, revision, dirty } = data.checkout;
   const short = revision ? revision.slice(0, 9) : 'no commit';
   const nativeRows = [];
-  for (let i = 0; i < data.unity.length; i += 2) {
+  for (let i = 0; i < data.unity.length;) {
     const scene = data.unity[i].name.replace(/ Windows$/, '');
-    const cells = data.unity.slice(i, i+2).map(item =>
-      `<td>${badge(item)}<details><summary>Details</summary>${item.reason}<br><code>${item.artifact}</code></details></td>`);
+    const count = data.unity[i + 1]?.kind === 'WebGL' ? 2 : 1;
+    const cells = data.unity.slice(i, i + count).map(item =>
+      `<td>${badge(item)}${item.label ? '<br>' + escape(item.label) : ''}<details><summary>Details</summary>${item.reason}<br><code>${item.artifact}</code></details></td>`);
+    if (count === 1) cells.push('<td>Windows only</td>');
+    i += count;
     nativeRows.push(`<tr><th scope="row">${scene}</th>${cells.join('')}</tr>`);
   }
   return `<!doctype html>
@@ -49,9 +52,10 @@ table{width:100%;table-layout:fixed;border-collapse:collapse}td,th{text-align:le
 td:first-child,th:first-child{padding-left:0}details{font-size:13px;color:#afc2d3}summary{cursor:pointer}aside{margin:28px 0;font-size:14px;color:#b1c4d4}
 </style><header><b>SPACE DRAGON</b><time>${data.checkedUtc.slice(0,16).replace('T',' ')} UTC</time></header>
 <h1>Build review</h1><code>${escape(branch || 'Local checkout')} · ${short}${dirty ? ' + edits' : ''}</code>
+<h2>Browser references</h2><p>Dogfight runs in Three.js. The other four labs use Babylon.js. A current browser receipt only covers that prototype.</p>
 <section>${data.browser.map(browserCard).join('')}</section>
-<h2>Unity players</h2><p>Local receipts and build paths. Confirm the revision on the player machine.</p>
-<table><thead><tr><th>Scene</th><th>Windows</th><th>Web</th></tr></thead><tbody>${nativeRows.join('')}</tbody></table>
+<h2>Unity players</h2><p>Use Unity WebGL for screenshots and web clips. Judge lighting, materials and frame time in a matching Windows player. Confirm the scene, code word and revision on launch.</p>
+<table><thead><tr><th>Scene</th><th>Unity Windows</th><th>Unity WebGL</th></tr></thead><tbody>${nativeRows.join('')}</tbody></table>
 <aside>Snapshot of this checkout. Regenerate after edits or builds. Browser ports and offline files use separate saves.
 For source work, run <code>npm start</code> on port 5173.</aside></html>`;
 }

@@ -97,7 +97,7 @@ export function webCapture(folder, expectedCommit) {
     files.set(prefix + file, bytes);
     hashes[prefix + file] = digest;
   }
-  const entry = { madeAt, codeWord, commit, engine: 'Unity WebGL', unityVersion, graphicsApi,
+  const entry = { madeAt, codeWord, commit, scene: 'first-contact', engine: 'Unity WebGL', unityVersion, graphicsApi,
     ...(recorded ? { video: prefix + video } : {}),
     screenshots: shots.map(file => prefix + file), comparisons, sha256: hashes };
   return { name, entry, files };

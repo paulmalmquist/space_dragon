@@ -8,6 +8,7 @@ test('drive production entry uses the approved reference house without raw sourc
   test.setTimeout(120_000);
   const errors: string[] = []; page.on('pageerror', error => errors.push(error.message));
   await page.goto('drive/');
+  await expect(page.locator('#reference-build')).toContainText('Reference · Town Drive · Babylon.js');
   await expect(page.locator('#drive-canvas')).toHaveAttribute('data-ready', 'true', { timeout: 90_000 });
   await expect(page.locator('#drive-canvas')).toHaveAttribute('data-rendered', 'true');
   await expect(page.locator('#begin')).toBeEnabled();

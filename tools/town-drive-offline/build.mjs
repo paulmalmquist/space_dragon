@@ -17,7 +17,7 @@ const entry = join(root, 'src/game/drive');
 const publicAssets = join(root, 'public/assets');
 const graph = () => fingerprint(root, [
   'package.json', 'package-lock.json', 'tsconfig.json', 'src/game/drive', 'src/game/gamepad.ts',
-  'src/style.css', 'public/assets/drive', 'public/assets/pod/decoder/LICENSE-Babylon.md',
+  'src/style.css', 'src/reference-label.ts', 'public/assets/drive', 'public/assets/pod/decoder/LICENSE-Babylon.md',
   'tools/town-drive-offline/build.mjs', 'tools/review/stamp.mjs',
 ]);
 const sourceSha256 = graph();

@@ -10,6 +10,7 @@ const project = 'unity/SpaceDragon';
 const builds = project + '/Builds';
 const offlineTrip = ['living-room', 'signal', 'backyard', 'suits', 'scan', 'archive', 'map', 'map'];
 const unityPlayers = [
+  ['Story', 'FrontDoorWindows/SpaceDragonStory.exe'],
   ['First Contact', 'Windows/SpaceDragon.exe', 'Web', '5194/space-dragon-unity/'],
   ['Playground', 'Playground/Windows/LukePlayground.exe', 'Playground/Web'],
   ['Arena', 'Arena/Windows/LukeArena.exe', 'Arena/Web'],
@@ -30,7 +31,7 @@ function file(root, path) {
 function json(root, path) {
   const stat = file(root, path);
   if (!stat || stat.size > 1024 * 1024) return null;
-  try { return JSON.parse(readFileSync(join(root, path), 'utf8')); }
+  try { return JSON.parse(readFileSync(join(root, path), 'utf8').replace(/^\uFEFF/, '')); }
   catch { return null; }
 }
 
@@ -83,7 +84,7 @@ function browser(root, kind) {
   });
 }
 
-function unity(root) {
+function unity(root, revision) {
   const pin = project + '/ProjectSettings/ProjectVersion.txt';
   let newest;
   // Old Unity receipts have no full-project hash. A newer input can disqualify
@@ -97,7 +98,7 @@ function unity(root) {
     }
     return newest;
   }
-  return unityPlayers.flatMap(([scene, windows, web, route]) => [windows, web].map(output => {
+  return unityPlayers.flatMap(([scene, windows, web, route]) => [windows, web].filter(Boolean).map(output => {
     const isWeb = output === web;
     const folder = isWeb ? web : windows.slice(0, windows.lastIndexOf('/'));
     const artifact = builds + '/' + output + (isWeb ? '/index.html' : '');
@@ -106,16 +107,23 @@ function unity(root) {
     const launch = isWeb && route ? 'http://127.0.0.1:' + route : artifact;
     return inspect({ name: scene + (isWeb ? ' Web' : ' Windows'), kind, artifact, receipt, launch }, () => {
       if (!file(root, artifact)?.size) return { status: 'missing', reason: 'Player missing' };
+      const stamp = json(root, builds + '/' + folder + '/build-code-word.json');
+      const valid = typeof stamp?.commit === 'string' && /^[a-f0-9]{40}$/.test(stamp.commit) &&
+        typeof stamp.codeWord === 'string' && /^[A-Z]{3,12}$/.test(stamp.codeWord);
+      const label = valid ? stamp.codeWord + ' · ' + stamp.commit.slice(0, 8) : 'Unstamped';
       const record = json(root, receipt);
       const version = file(root, pin) && readFileSync(join(root, pin), 'utf8').match(/^m_EditorVersion: (\S+)/m)?.[1];
-      if (!record || !version) return { status: 'unknown', reason: 'Missing receipt or editor pin' };
+      if (!record || !version) return { label, status: 'unknown', reason: 'Missing receipt or editor pin' };
       if (record.result !== 'Succeeded' || record.target !== kind || record.unityVersion !== version ||
           record.output !== 'Builds/' + output)
-        return { status: 'mismatch', reason: 'Check player, target, editor and result' };
+        return { label, status: 'mismatch', reason: 'Check player, target, editor and result' };
+      if (valid && revision && stamp.commit !== revision)
+        return { label, status: 'mismatch', reason: 'Player was built from another revision' };
       const written = file(root, receipt).mtimeMs;
       if (file(root, artifact).mtimeMs > written || newestInput() > written)
-        return { status: 'stale', reason: 'Newer Unity input or player timestamp' };
-      return { status: 'unknown', reason: 'Successful receipt without revision proof' };
+        return { label, status: 'stale', reason: 'Newer Unity input or player timestamp' };
+      if (valid && revision) return { label, status: 'stamped', reason: 'Player revision matches checkout. Gameplay still needs verification.' };
+      return { label, status: 'unknown', reason: 'Successful receipt without revision proof' };
     });
   }));
 }
@@ -123,9 +131,10 @@ function unity(root) {
 export function inventory(directory) {
   const root = realpathSync(directory);
   const browserBuilds = ['production', 'offline'].map(kind => browser(root, kind));
-  const players = unity(root);
+  const source = checkout(root);
+  const players = unity(root, source.revision);
   return {
-    schema: 1, checkedUtc: new Date().toISOString(), checkout: checkout(root),
+    schema: 1, checkedUtc: new Date().toISOString(), checkout: source,
     development: { command: 'npm start', launch: dev },
     browserReady: browserBuilds.every(entry => entry.status === 'current'),
     browser: browserBuilds, unity: players,
@@ -137,9 +146,9 @@ function display(data) {
   console.log('Space Dragon review · ' + data.checkedUtc);
   console.log([git.branch ?? '(detached or unavailable)', git.revision ?? 'No Git revision',
     git.dirty === null ? 'unknown' : git.dirty ? 'modified' : 'clean'].join(' · '));
-  console.log('Development · ' + data.development.command + ' · ' + data.development.launch);
+  console.log('Browser references · ' + data.development.command + ' · ' + data.development.launch);
   for (const entry of [...data.browser, ...data.unity]) {
-    console.log(entry.status.padEnd(11) + entry.name.padEnd(27) + entry.reason);
+    console.log(entry.status.padEnd(11) + entry.name.padEnd(27) + (entry.label ? entry.label + ' · ' : '') + entry.reason);
     if (entry.build || entry.status !== 'missing') console.log('  ' + entry.launch);
   }
   console.log('Local files only. Server, gameplay and device checks are separate.');

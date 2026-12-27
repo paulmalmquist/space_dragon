@@ -199,12 +199,56 @@ namespace SpaceDragon.Dogfight.Tests
             Assert.That(flight.RequestRoll(1), Is.True); Assert.That(flight.RequestRoll(-1), Is.False); Assert.That(flight.RequestBreak(1), Is.False);
             Assert.That(flight.EvasionEnergy, Is.EqualTo(60)); Assert.That(flight.RollSerial, Is.EqualTo(1));
             Advance(flight, flight.Tuning.RollDuration / 2);
-            Assert.That(flight.Position.y, Is.EqualTo(2.4f).Within(.002)); Assert.That(Mathf.Abs(flight.RollAngle), Is.GreaterThan(3));
+            Assert.That(flight.Position.x, Is.EqualTo(1.8f).Within(.002));
+            Assert.That(flight.Position.y, Is.EqualTo(1.2f).Within(.002)); Assert.That(Mathf.Abs(flight.RollAngle), Is.GreaterThan(3));
             Assert.That(flight.Rotation, Is.EqualTo(Quaternion.identity)); Assert.That(flight.Up, Is.EqualTo(Vector3.up));
             Advance(flight, flight.Tuning.RollDuration / 2);
             Assert.That(flight.RollOffset, Is.EqualTo(Vector3.zero)); Assert.That(flight.Position.y, Is.Zero.Within(.00001));
             Assert.That(flight.RollActive, Is.False); Assert.That(flight.RollsCompleted, Is.EqualTo(1));
             Assert.That(flight.RequestBreak(1), Is.False); Assert.That(flight.LastManeuverRejection, Is.EqualTo("cooldown"));
+        }
+
+        [TestCase(-1, 30)] [TestCase(1, 30)] [TestCase(-1, 120)] [TestCase(1, 120)]
+        public void CorkscrewStaysOnCommandedSideAndTurnsWithTheWingsDuringLiveSteering(int direction, int fps)
+        {
+            var flight = new FlightState();
+            var straight = new FlightState();
+            var steer = new FlightInput(new Vector2(.9f, -.5f));
+            Assert.That(flight.RequestRoll(direction), Is.True);
+            Vector3 previous = Vector3.zero;
+            float twiceArea = 0, widest = 0;
+            for (int frame = 0; frame < 2 * fps && flight.RollActive; ++frame)
+            {
+                flight.Tick(1f / fps, steer);
+                straight.Tick(1f / fps, steer);
+                Vector3 local = Quaternion.Inverse(flight.Rotation) * flight.RollOffset;
+                Assert.That(local.z, Is.Zero.Within(.00001f), "Stay across the current heading through a turn.");
+                Assert.That(direction * local.x, Is.GreaterThanOrEqualTo(-.00001f), "Never cross the centerline to the wrong side.");
+                widest = Mathf.Max(widest, direction * local.x);
+                twiceArea += previous.x * local.y - previous.y * local.x;
+                previous = local;
+                Assert.That(Vector3.Distance(flight.Position - flight.RollOffset, straight.Position), Is.LessThan(.001f));
+                Assert.That(flight.Rotation, Is.EqualTo(straight.Rotation));
+            }
+            Assert.That(widest, Is.GreaterThan(1.75f));
+            // From behind, E rotates clockwise (negative signed area), Q counterclockwise.
+            Assert.That(-direction * twiceArea, Is.GreaterThan(1f), "The dodge must loop in the same direction as the wings.");
+            Assert.That(flight.RollsCompleted, Is.EqualTo(1));
+            Assert.That(flight.RollOffset, Is.EqualTo(Vector3.zero));
+            Assert.That(flight.Velocity, Is.EqualTo(straight.Velocity), "No residual sideways kick at exit.");
+        }
+
+        [Test]
+        public void RollCreditsTheUnusedPartOfTheFinalTickToCooldown()
+        {
+            var flight = new FlightState(new FlightTuning { RollDuration = .125f });
+            flight.RequestRoll(1);
+            flight.Tick(.1f, default);
+            flight.Tick(.1f, default);
+            Assert.That(flight.RollCooldown, Is.EqualTo(flight.Tuning.RollCooldown - .075f).Within(.00001f));
+            Assert.That(flight.EvasionEnergy, Is.EqualTo(60));
+            Assert.That(flight.Position.x, Is.Zero.Within(.00001f));
+            Assert.That(flight.Position.y, Is.Zero.Within(.00001f));
         }
 
         [Test]

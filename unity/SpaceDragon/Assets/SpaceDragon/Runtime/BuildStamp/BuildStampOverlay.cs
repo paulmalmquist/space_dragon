@@ -1,6 +1,7 @@
 using System;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.SceneManagement;
 
 namespace SpaceDragon.BuildStamp
 {
@@ -24,7 +25,8 @@ namespace SpaceDragon.BuildStamp
         static BuildStampOverlay instance;
 
         BuildNotes notes;
-        string stamp, problem;
+        string stamp, problem, identity;
+        GUIContent fullLabel, compactLabel;
         bool open;
         float closeAt = -1f;
         GUIStyle small, title, body, muted;
@@ -50,21 +52,26 @@ namespace SpaceDragon.BuildStamp
             var commitAsset = Resources.Load<TextAsset>(CommitResource);
             string commit = BuildNotes.CleanCommit(commitAsset != null ? commitAsset.text : null);
             var notesAsset = Resources.Load<TextAsset>(NotesResource);
+#if UNITY_EDITOR
+            const string engine = "Unity Editor";
+#elif UNITY_WEBGL
+            const string engine = "Unity WebGL";
+#elif UNITY_STANDALONE_WIN
+            const string engine = "Unity Windows";
+#else
+            const string engine = "Unity Player";
+#endif
             try
             {
                 notes = BuildNotes.Parse(notesAsset != null ? notesAsset.text : null);
-                stamp = BuildNotes.Stamp(notes.CodeWord, commit);
-#if UNITY_WEBGL && !UNITY_EDITOR
-                stamp += " · Unity WebGL";
-#elif UNITY_STANDALONE_WIN && !UNITY_EDITOR
-                stamp += " · Unity Windows";
-#endif
+                identity = $"{notes.CodeWord} · {commit} · {engine}";
+                stamp = identity + " · F2 what's new";
             }
             catch (FormatException error)
             {
                 // A broken notes file must never stop the game. Show the commit and say why.
                 problem = error.Message;
-                stamp = $"NO CODE WORD · {commit}";
+                stamp = identity = $"NO CODE WORD · {commit} · {engine}";
                 Debug.LogWarning("Build stamp: " + error.Message);
                 return;
             }
@@ -77,6 +84,11 @@ namespace SpaceDragon.BuildStamp
                 PlayerPrefs.Save();
             }
         }
+
+        // The combined Story player keeps this overlay when switching scenes.
+        void OnEnable() => SceneManager.activeSceneChanged += SceneChanged;
+        void OnDisable() => SceneManager.activeSceneChanged -= SceneChanged;
+        void SceneChanged(Scene previous, Scene current) => fullLabel = null;
 
         void Update()
         {
@@ -101,10 +113,21 @@ namespace SpaceDragon.BuildStamp
             GUI.color = Color.white;
             try
             {
-                var size = small.CalcSize(new GUIContent(stamp));
-                var corner = new Rect(8, height - size.y - 8, size.x + 12, size.y + 4);
+                if (fullLabel == null)
+                {
+                    string scene = SceneManager.GetActiveScene().name;
+                    fullLabel = new GUIContent($"{scene} · {stamp}");
+                    compactLabel = new GUIContent($"{scene} · {identity}");
+                }
+                var label = small.CalcSize(fullLabel).x <= width - 28 ? fullLabel : compactLabel;
+                var size = small.CalcSize(label);
+                float fit = Mathf.Min(1, (width - 28) / Mathf.Max(1, size.x));
+                GUI.matrix = Matrix4x4.Scale(new Vector3(scale * fit, scale * fit, 1));
+                float bottom = height / fit;
+                var corner = new Rect(8, bottom - size.y - 8, size.x + 12, size.y + 4);
                 Fill(corner, new Color(0, 0, 0, .45f));
-                GUI.Label(new Rect(corner.x + 6, corner.y + 2, size.x, size.y), stamp, small);
+                GUI.Label(new Rect(corner.x + 6, corner.y + 2, size.x, size.y), label, small);
+                GUI.matrix = Matrix4x4.Scale(new Vector3(scale, scale, 1));
                 if (open) Panel(width, height);
             }
             finally { GUI.matrix = priorMatrix; GUI.color = priorColor; }

@@ -105,6 +105,7 @@ Paul asked on December 26: "Ok in the test lab when I watch it.. can you put a c
 | COMET | first stamped build, December 26 | The mecha Dogfight rebuild, December 25 | Waiting |
 | NEBULA | Town Drive spring steering, December 27 | AURORA | Waiting |
 | ZENITH | Practice retired from the title, December 27 | ORBIT | Waiting |
+| VECTOR | [Roll direction and scene labels](../reports/2026-12-26-vector/README.md) | ZENITH | Waiting |
 
 ## The before-and-after clip
 
@@ -204,3 +205,5 @@ SD-155 is in the ledger and the inbox now, pointing here for Paul's words. Still
 **December 27, the master list.** Paul asked for a master list of play and review environments with measurable standards tied to his story and vision, and for candidates for deprecation. [The master list](MASTER_LIST.md) has 10 gameplay and 14 review environments, 89 parts with a number each, a ranked gap table and 14 candidates for deprecation, none acted on. Steps 2, 3 and 5 of a cycle now pick from the gap table and record values before and after. The three biggest gaps: chapter one doesn't lead into Day 2 (the title and the web build still open the older route), the last Lenovo build is 99 commits old, and nothing measures foot sliding. Docs only, so the code word stays NEBULA. Nothing new to play.
 
 **December 27, retiring what doesn't serve the story (code word ZENITH).** Paul retired 12 of the master list's 14 deprecation candidates. The title's Practice button is gone, `Play Space Dragon.cmd` opens Space Dragon Story directly (`-All` for the old menu), and the retired documents say so at the top ([decision](../decisions/2026-12-27-retire-side-environments.md)). Checked outside Unity: 108 campaign tests (one new check), the journey compile, the WebGL player check and the build stamp tests. NOT TESTED: the title in a real build. Nothing new to play until the next rebuild.
+
+**VECTOR · December 27 UTC** · [DF-03 and TT-03 checks](../reports/2026-12-26-vector/README.md) on [ca0061d](https://github.com/paulmalmquist/space_dragon/commit/ca0061dc484b8ee756b459d86b00319515c20780). Seven failures on the previous roll code fell to zero in 358 managed cases. Five browser routes now label their engine at both tested sizes. The Unity Dogfight comparison count remains zero until the player is rebuilt. No new art or audio.
