@@ -136,6 +136,7 @@ namespace SpaceDragon.FirstContact
             {
                 // Play was pressed on the shared title. Keep the establishing
                 // shot and narration without asking for the same press twice.
+                now = shot(); // The first drift starts before Frame has run.
                 voice.Hold("amb_night", .5f, 2);
                 Fade(0, 1.6f);
                 yield break;
@@ -397,6 +398,7 @@ namespace SpaceDragon.FirstContact
         /// <summary>The tower comes down the way a real one would.</summary>
         private void Topple()
         {
+            if (opening != null) restorePhysics = StoryEngine.SavePhysics();
             StoryEngine.StepPhysicsOurselves();
             for (int i = 0; i < built; i++)
             {
@@ -417,6 +419,8 @@ namespace SpaceDragon.FirstContact
                 }
                 foreach (var body in loose) if (body != null) Destroy(body);
                 loose.Clear();
+                restorePhysics?.Invoke();
+                restorePhysics = null;
             }
         }
     }

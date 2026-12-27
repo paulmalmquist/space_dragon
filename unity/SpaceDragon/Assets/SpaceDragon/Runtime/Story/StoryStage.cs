@@ -49,6 +49,8 @@ namespace SpaceDragon.FirstContact
             Open(new StoryCompany { lens = lens, hero = hero }, chapter, true, offline);
         }
         protected StoryOpening opening;
+        protected Action restorePhysics;
+        private Action restoreSettings;
         internal int CurrentBeat => beat;
         internal float BeatSeconds => beatClock;
         internal void SetMotion(bool lessMotion) => calm = lessMotion;
@@ -165,6 +167,20 @@ namespace SpaceDragon.FirstContact
             }
             if (!company.gathered)
             {
+                // The title loads each chapter as a new scene. These settings
+                // are shared with the title and every scene played afterwards.
+                if (opening != null)
+                {
+                    var weights = QualitySettings.skinWeights;
+                    var filtering = QualitySettings.anisotropicFiltering;
+                    bool background = Application.runInBackground;
+                    restoreSettings = () =>
+                    {
+                        QualitySettings.skinWeights = weights;
+                        QualitySettings.anisotropicFiltering = filtering;
+                        Application.runInBackground = background;
+                    };
+                }
                 QualitySettings.skinWeights = SkinWeights.FourBones;
                 QualitySettings.anisotropicFiltering = AnisotropicFiltering.ForceEnable;
                 Application.runInBackground = Watched || offline || auto;
@@ -419,6 +435,13 @@ namespace SpaceDragon.FirstContact
             watched = 0; frames = 0; worst = 0;
         }
 
-        private void OnDestroy() { if (!handedOn) company?.Release(); }
+        private void OnDestroy()
+        {
+            if (handedOn) return;
+            // Home can be pressed while the tower is still falling.
+            restorePhysics?.Invoke();
+            restoreSettings?.Invoke();
+            company?.Release();
+        }
     }
 }
