@@ -2,6 +2,8 @@
 // fresh browser context. No save editing or synthetic Unity messages.
 import { expect } from '@playwright/test';
 
+import { waitForPlayerSave } from './wait-for-player-save.mjs';
+
 export async function verifyHum({ page, canvas, report, snapshot, stage, screenshot }) {
   report.route = 'The Hum';
   const first = { story:true, scene:'FrontDoor', panel:'Title', day:1, next:'Opening', pieces:0, notes:0 };
@@ -24,10 +26,12 @@ export async function verifyHum({ page, canvas, report, snapshot, stage, screens
     await canvas.focus();
     await page.keyboard.press('Space');
   };
+  report.commits = [];
   const restart = async state => {
     // Wait for another completed frame after the checkpoint. Unity flushes
     // the browser filesystem asynchronously. Only a fresh player proves it.
     await expect.poll(async () => (await read()).frame, {timeout:60000}).toBeGreaterThan(state.frame);
+    report.commits.push(await waitForPlayerSave(page, true));
     await page.reload();
     await page.waitForFunction(() => window.__SPACE_DRAGON_UNITY__?.latestSnapshot?.ready, null, {timeout:300000});
   };

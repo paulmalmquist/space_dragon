@@ -2,15 +2,15 @@
 # Each quality cycle that changes the game: pick a new code word, move the old one to
 # "earlier", set "since" and replace the list. Plain words, one change a line, at most 12.
 # Rules: docs/plans/quality-loop.md#code-words. Check: dotnet test tools/unity/buildstamp/tests
-code word: DAYBREAK
-since: SUNRISE
-earlier: SUNRISE, QUASAR, VECTOR, ZENITH, ORBIT, NEBULA, AURORA, PULSAR, COMET
+code word: SOLSTICE
+since: DAYBREAK
+earlier: DAYBREAK, SUNRISE, QUASAR, VECTOR, ZENITH, ORBIT, NEBULA, AURORA, PULSAR, COMET
 - Title: An unreadable scene save stays safe. You can return and retry.
 - Title: Play opens The Hum in the living room.
 - The Hum: Continue picks up the night where you left it.
 - The Hum: Fly the rings and say goodnight to wake up on Day 2.
-- Day 2: The town map remembers the pod and Lyla's scan.
-- Chapter one: feet follow the floor and shoulders stay put during turns.
+- Day 2: The map remembers the scan. A failed installation save retries automatically.
+- The Hum: Feet slide less when the family stops walking, especially near the pod.
 - The Hum: Leaving during the falling tower restores normal physics.
 - Town Drive: The wheel and front tyres ease into turns.
 - Town Drive: Hold Q or E in the chase view to look around with a gentler start.

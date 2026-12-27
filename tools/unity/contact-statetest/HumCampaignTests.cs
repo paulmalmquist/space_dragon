@@ -87,6 +87,48 @@ namespace SpaceDragon.FirstContact.Tests
         }
 
         [Test]
+        public void DayTwoInstallRetriesFromLiveStateAndAdvancesExactlyOnce()
+        {
+            string root = Path.Combine(Path.GetTempPath(), Guid.NewGuid().ToString("N"));
+            var slot = new Slot();
+            try
+            {
+                var title = new FrontDoorCampaign(root);
+                title.Begin();
+                title.Record(FrontDoorRoute.Opening, FrontDoorMilestone.Map);
+                title.AcknowledgeDay();
+                title.Record(FrontDoorRoute.Blocks, FrontDoorMilestone.Assembly);
+                var storage = new FirstContactStorage(slot);
+                storage.Load();
+                var live = FirstContactProgress.Restore(new FirstContactCheckpoint
+                {
+                    podOpened = true, podRewardCount = 1, scanStored = true, mapOnline = true,
+                    humBeat = FirstContactProgress.Finished, blocksStage = (int)BlocksStage.Install,
+                    fittedShapes = FirstContactProgress.AllShapes
+                });
+                Assert.That(storage.Save(live.CreateCheckpoint()), Is.True);
+                live.SkipReveal();
+                Assert.That(live.TryMissionAction(BlocksStage.Install, true), Is.True);
+                slot.Full = true;
+                Assert.That(storage.Save(live.CreateCheckpoint()), Is.False);
+                Assert.That(storage.Blocked, Is.False);
+                Assert.That(new FirstContactStorage(slot).Load().blocksStage, Is.EqualTo((int)BlocksStage.Install));
+                Assert.That(new FrontDoorCampaign(root).Title.Day, Is.EqualTo(2));
+                slot.Full = false;
+                Assert.That(storage.Save(live.CreateCheckpoint()), Is.True);
+                var saved = FirstContactProgress.Restore(new FirstContactStorage(slot).Load());
+                Assert.That(saved.InstallCount, Is.EqualTo(1));
+                Assert.That(title.Record(FrontDoorRoute.Blocks, FrontDoorMilestone.Installed), Is.True);
+                title = new FrontDoorCampaign(root);
+                Assert.That(title.Record(FrontDoorRoute.Blocks, FrontDoorMilestone.Installed), Is.False);
+                Assert.That(title.Title.Next, Is.EqualTo(FrontDoorRoute.Drive));
+                Assert.That(title.Title.Day, Is.EqualTo(3));
+                Assert.That(title.Title.Notes, Is.EqualTo(2));
+            }
+            finally { if (Directory.Exists(root)) Directory.Delete(root, true); }
+        }
+
+        [Test]
         public void FailedOrOutOfOrderEventsCannotGiveRewards()
         {
             var night = new FirstContactProgress();

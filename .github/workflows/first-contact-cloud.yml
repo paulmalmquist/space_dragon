@@ -143,6 +143,7 @@ jobs:
           SPACE_DRAGON_REQUIRE_HUM: ${{ inputs.operation == 'build' && '1' || '0' }}
         run: |
           npx --no-install playwright install --with-deps chromium
+          node tools/unity/test-player-save.mjs
           node tools/unity/serve.mjs &
           server=$!
           trap 'kill "$server" || true' EXIT

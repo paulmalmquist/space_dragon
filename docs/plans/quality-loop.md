@@ -108,6 +108,8 @@ Paul asked on December 26: "Ok in the test lab when I watch it.. can you put a c
 | VECTOR | [Roll direction and scene labels](../reports/2026-12-26-vector/README.md) | ZENITH | Waiting |
 | QUASAR | Walk meter, street props (off) and screenshot judge, December 27 | VECTOR | Waiting |
 | SUNRISE | The Hum through bedtime and the Day 2 sunrise | QUASAR | Waiting |
+| DAYBREAK | [Safe resume and installation retry](../reports/2026-12-27-daybreak/README.md) | SUNRISE | Waiting |
+| SOLSTICE | [Smoother last steps](../reports/2026-12-27-solstice/README.md) | DAYBREAK | Waiting |
 
 ## The before-and-after clip
 
@@ -232,4 +234,10 @@ SD-155 is in the ledger and the inbox now, pointing here for Paul's words. Still
 
 **December 27 UTC · HUM-02.** Zero timed chapter routes became one instrumented Windows rehearsal with eleven beats. Six new checks cover the clock data and the three-launch procedure. The gap stays at 9 pending the physical Windows measurement. No new assets or licenses. [Method and limits](../reports/2026-12-27-hum-timing/README.md).
 
-**DAYBREAK · December 27 UTC · HUM-11, TT-02 and RV3-02.** [Save and media checks](../reports/2026-12-27-daybreak/README.md) cover invalid files, the waiting sunrise, a mid-fall exit and the eight browser views. First Contact, Town and chapter tests rose from 249 to 265. The handoff gap stays at 3 until a player passes. No new art or audio.
+**DAYBREAK · December 27 UTC · HUM-11, TT-02 and RV3-02.** [Save and media checks](../reports/2026-12-27-daybreak/README.md) cover invalid files, the waiting sunrise, a mid-fall exit and the eight browser views. First Contact, Town and chapter tests rose from 249 to 266. The browser waits for a verified write before each of three reloads. The handoff gap stays at 3 until a player passes. No new art or audio.
+
+**SUNRISE · December 27 UTC · AR-05.** An [Arena test](../../unity/SpaceDragon/Assets/SpaceDragon/Traversal/Tests/EditMode/ArenaSmoothnessTests.cs) replays a standing hit and a clean sidestep at 30, 60, 144 and 240 Hz plus uneven frames. The [managed run](https://github.com/paulmalmquist/space_dragon/actions/runs/52055158415/job/160955144559) shows 2× peak acceleration for the dodge and 8× for the lunge at 240 versus 60 Hz. The regression checks protect the current upper bounds. The separate 1.25× target is still missed. No gameplay, art or license change.
+
+**DAYBREAK · December 27 UTC · Integration.** The [full SUNRISE checks](https://github.com/paulmalmquist/space_dragon/actions/runs/52054862032) passed before DAYBREAK brought the title, chapter, camera and three recording targets into the shared branch. An earlier browser run hit a 20-second help-message timeout. The same test passed on the later revision. The generated environment board missed the chapter timing file at 9636292. Counting that file and the Arena meter brings the total to 3,336. No new assets or licenses.
+
+**SOLSTICE · December 27 UTC · HUM-04.** At 60 fps the worst slide fell from 7.75 to 1.94 cm and total slide from 2.98 to 0.97 m. A step on uneven frames still slips 2.06 cm. The uneven run has four stutters, up from three. The gap stays at 6 against the 2 cm target. [Measurements and comparison switch](../reports/2026-12-27-solstice/README.md). No new assets or licenses.

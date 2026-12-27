@@ -71,7 +71,7 @@ namespace SpaceDragon.FirstContact.Tests
             }
         }
 
-        private sealed class MemoryStore : IContactPreferenceStore
+        internal sealed class MemoryStore : IContactPreferenceStore
         {
             public readonly Dictionary<string, string> Values = new Dictionary<string, string>();
             public int Writes;

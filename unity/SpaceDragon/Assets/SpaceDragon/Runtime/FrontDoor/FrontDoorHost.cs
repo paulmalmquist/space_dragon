@@ -136,7 +136,7 @@ namespace SpaceDragon.FrontDoor
         void Enter(FrontDoorRoute next)
         {
             route = next;
-            StoryBridge.Configure(SceneSlot, sound, lessMotion, next == FrontDoorRoute.Opening, rehearsal == 1);
+            StoryBridge.Configure(SceneSlot, sound, lessMotion, next == FrontDoorRoute.Opening, rehearsal != 0);
             song.Stop();
             yard.SetActive(false);
             loading = true;
@@ -322,7 +322,10 @@ namespace SpaceDragon.FrontDoor
         {
             try
             {
-                if (rehearsal != 0 && Time.realtimeSinceStartup > 600) { Fail("timeout"); return; }
+                // The first software run plays the entire chapter, clamping
+                // each frame to 1/15 s. Leave the runner a minute to collect
+                // the failure before its 22-minute process deadline.
+                if (rehearsal != 0 && Time.realtimeSinceStartup > (rehearsal == 1 ? 1260 : 180)) { Fail("timeout"); return; }
                 if (loading) return;
                 // A replacement by another session, or a failed initial read,
                 // permanently protects this handle. Reopen from the title.
