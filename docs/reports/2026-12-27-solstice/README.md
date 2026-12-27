@@ -23,6 +23,7 @@ The first attempt helped the chapter overall but made Luna's shield step and Lyl
 | Stutters at 60 fps | 2 of 69 | 1 of 69 |
 | Stutters at 30 fps | 7 of 74 | 4 of 74 |
 | Stutters on uneven frames | 3 of 72 | 4 of 72 |
+| Stutters over the four 240 fps sections | 4 of 69 | 6 of 70 |
 | Largest joint snap in the 240 fps check | 1.92 cm | 1.62 cm |
 
 The 60 fps regression now enforces the 2 cm target directly. Slower and uneven runs must stay below 2.4 cm with at most four stutters, and 240 fps must stay below 3 cm. The raw joint movement change per frame rose from 6.69 to 7.48 cm at 60 fps and 15.44 to 15.68 cm at 30 fps. At these rates the readings include acceleration during ordinary motion. The meter uses 240 fps to isolate snaps. The test also replays both walking cadences with both sets of landings to keep the previous comparison.

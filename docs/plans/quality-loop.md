@@ -110,6 +110,7 @@ Paul asked on December 26: "Ok in the test lab when I watch it.. can you put a c
 | SUNRISE | The Hum through bedtime and the Day 2 sunrise | QUASAR | Waiting |
 | DAYBREAK | [Safe resume and installation retry](../reports/2026-12-27-daybreak/README.md) | SUNRISE | Waiting |
 | SOLSTICE | [Smoother last steps](../reports/2026-12-27-solstice/README.md) | DAYBREAK | Waiting |
+| ECHO | Game audio on the 60 fps picture clock for Town Drive and Dogfight | SOLSTICE | Waiting |
 
 ## The before-and-after clip
 
@@ -241,3 +242,9 @@ SD-155 is in the ledger and the inbox now, pointing here for Paul's words. Still
 **DAYBREAK · December 27 UTC · Integration.** The [full SUNRISE checks](https://github.com/paulmalmquist/space_dragon/actions/runs/52054862032) passed before DAYBREAK brought the title, chapter, camera and three recording targets into the shared branch. An earlier browser run hit a 20-second help-message timeout. The same test passed on the later revision. The generated environment board missed the chapter timing file at 9636292. Counting that file and the Arena meter brings the total to 3,336. No new assets or licenses.
 
 **SOLSTICE · December 27 UTC · HUM-04.** At 60 fps the worst slide fell from 7.75 to 1.94 cm and total slide from 2.98 to 0.97 m. A step on uneven frames still slips 2.06 cm. The uneven run has four stutters, up from three. The gap stays at 6 against the 2 cm target. [Measurements and comparison switch](../reports/2026-12-27-solstice/README.md). No new assets or licenses.
+
+**DAYBREAK · December 27 UTC · Windows #3 green.** [The 9636292 export](https://github.com/paulmalmquist/space_dragon/actions/runs/52057192393) took 12 minutes on the existing free allowance, 89 of 150 project minutes used before the web run. The stamp and archive covered all three routes. [Town Drive](https://github.com/paulmalmquist/space_dragon/actions/runs/52059106748) marked the hall. [Dogfight](https://github.com/paulmalmquist/space_dragon/actions/runs/52059110265) marked flight and the three recorded loops. Both stopped in OfflineFilm.ReadListener with InvalidOperationException at frame zero. No silent movie was published. The chapter records separately.
+
+**ECHO · December 27 UTC · Sound recovery.** The two affected recording pilots now feed the same clips and live sound events to an offline stereo mix on the picture clock. The film report requires Unity GameVoices. Pan and low-pass filtering approximate the native mix. Ordinary play uses the original Unity output. The [five flight recordings](../../unity/SpaceDragon/Assets/SpaceDragon/Dogfight/Imported/AudioOpen/AUDIO_CREDITS.md) and existing effect bank keep their licenses. No new media, drivers or audio settings.
+
+**December 27 UTC · Windows #3.** DAYBREAK passed the [Windows rehearsal](https://github.com/paulmalmquist/space_dragon/actions/runs/52059117056) with two cold restarts, one sunrise and a playable map. HUM-11 drops from 3 to 0. TT-01 and TT-02 pass in the player. HUM-02 remains at 9 for hardware timing. ECHO checks 800 stereo samples per picture before encoding. The ten original flight and combat WAVs passed the decoder and sample count check. No new assets or licenses.

@@ -1,6 +1,11 @@
 using System;
 using System.Collections.Generic;
 using UnityEngine;
+#if UNITY_STANDALONE_WIN && !UNITY_EDITOR
+// Bind the existing sound events and controls to the selected film or player output.
+using AudioSource = SpaceDragon.FilmVoice;
+using AudioClip = SpaceDragon.FilmSample;
+#endif
 
 namespace SpaceDragon.Dogfight
 {
@@ -39,7 +44,7 @@ namespace SpaceDragon.Dogfight
 #if UNITY_STANDALONE_WIN && !UNITY_EDITOR
         // Observe the live voices, not just the presence of assets or pilot input.
         static bool Playing(AudioSource source, AudioClip clip) =>
-            clip != null && source.clip == clip && source.isPlaying && source.volume > 0;
+            clip != null && source.clip == clip && source.isPlaying && source.volume > 0 && (!OfflineFilm.GameMix || source.Audible);
         internal bool RecordedLoopsPlaying => RecordedFlight && Playing(bedVoice, slowAirClip)
             && Playing(fastAirVoice, fastAirClip) && Playing(turbineVoice, turbineClip);
         internal bool RecordedRollPlaying => RecordedFlight && Playing(whooshVoice, rollAirClip);
@@ -85,12 +90,12 @@ namespace SpaceDragon.Dogfight
             : HasAllRecordedCues ? "Legacy recorded cues with improved weapon layers and protected mix; v002 asset bindings still required"
             : "Missing recorded cue(s); synthesized prototype fallback; human mix review pending");
 
-        public void Configure(AudioClip roarClip, AudioClip breathClip, AudioClip blastClip, AudioClip metalClip, AudioClip boostClip)
+        public void Configure(UnityEngine.AudioClip roarClip, UnityEngine.AudioClip breathClip, UnityEngine.AudioClip blastClip, UnityEngine.AudioClip metalClip, UnityEngine.AudioClip boostClip)
         {
             EnsureInitialized(); StopAll();
             roar = roarClip; breath = breathClip; blast = blastClip; metal = metalClip; boost = boostClip;
-            ReplaceTone("fire", WeaponCue("Recorded plasma body", blastClip, false));
-            ReplaceTone("launch", WeaponCue("Recorded missile ignition", boostClip, true));
+            ReplaceTone("fire", WeaponCue("Recorded plasma body", blast, false));
+            ReplaceTone("launch", WeaponCue("Recorded missile ignition", boost, true));
             ResetEncounter();
         }
         void EnsureInitialized()
@@ -118,7 +123,7 @@ namespace SpaceDragon.Dogfight
             initialized = true;
         }
         /// <summary>Hand over the recorded flight set (SD-157). Any clip may be null; that layer then stays code-made.</summary>
-        public void ConfigureRecordedFlight(AudioClip slowAir, AudioClip fastAir, AudioClip engine, AudioClip rollAir, AudioClip brakeAir)
+        public void ConfigureRecordedFlight(UnityEngine.AudioClip slowAir, UnityEngine.AudioClip fastAir, UnityEngine.AudioClip engine, UnityEngine.AudioClip rollAir, UnityEngine.AudioClip brakeAir)
         {
             EnsureInitialized(); StopAll();
             slowAirClip = slowAir; fastAirClip = fastAir; turbineClip = engine; rollAirClip = rollAir; brakeAirClip = brakeAir;
@@ -167,7 +172,12 @@ namespace SpaceDragon.Dogfight
         AudioSource Voice(string name)
         {
             var obj = new GameObject(name); obj.transform.SetParent(transform,false);
-            var source = obj.AddComponent<AudioSource>(); source.playOnAwake = false;
+#if UNITY_STANDALONE_WIN && !UNITY_EDITOR
+            var source = new FilmVoice(obj);
+#else
+            var source = obj.AddComponent<AudioSource>();
+#endif
+            source.playOnAwake = false;
             source.spatialBlend = 0; source.volume = 0; source.priority = 128;
             source.dopplerLevel = 0; return source;
         }

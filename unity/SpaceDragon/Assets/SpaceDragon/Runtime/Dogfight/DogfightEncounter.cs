@@ -36,6 +36,34 @@ namespace SpaceDragon.Dogfight
         [SerializeField] AnimationClip flightClip, glideClip, boostClip;
         [SerializeField] AudioClip roarClip, breathClip, blastClip, metalClip, surgeClip;
         [SerializeField] AudioClip slowAirClip, fastAirClip, engineLoopClip, rollAirClip, brakeAirClip;
+#if UNITY_EDITOR || UNITY_STANDALONE_WIN
+        // Only a temporary Windows build scene receives this data. Bind each
+        // master to the same object the live game passes to DogfightAudio.
+        [Serializable] struct FilmRecording
+        {
+            public AudioClip clip;
+            public int channels;
+            public byte[] wav;
+        }
+        [SerializeField, HideInInspector] FilmRecording[] filmRecordings;
+#if UNITY_EDITOR
+        public void KeepRecordingsForFilm(Func<AudioClip, int, byte[]> read)
+        {
+            FilmRecording Keep(AudioClip clip, int channels)
+            {
+                byte[] wav = read(clip, channels);
+                FilmTrack.DecodeRecording(wav, channels); // Reject invalid assets before player export.
+                return new FilmRecording { clip = clip, channels = channels, wav = wav };
+            }
+            filmRecordings = new[] {
+                Keep(slowAirClip, 1), Keep(fastAirClip, 1), Keep(engineLoopClip, 1),
+                Keep(rollAirClip, 1), Keep(brakeAirClip, 1),
+                Keep(roarClip, 2), Keep(breathClip, 2), Keep(blastClip, 2),
+                Keep(metalClip, 2), Keep(surgeClip, 2)
+            };
+        }
+#endif
+#endif
         [Header("Flight and scene tuning")]
         public FlightTuning FlightSettings = new FlightTuning();
         public Material RockMaterial, ProjectileMaterial, EnemyProjectileMaterial, SalvageMaterial;
@@ -137,6 +165,18 @@ namespace SpaceDragon.Dogfight
             Tactics=new TacticalState(tuning); Flight=new FlightState(FlightSettings); Breath=new BreathState(); salvage=new SalvageField(tuning);
             presentation=gameObject.AddComponent<DragonPresentation>(); presentation.Configure(visualMotion,model,flightClip,glideClip,boostClip,UseAuthoredArmor,UseOrganicDragon,MeasuredDragonProfile,UseSpacecraftDragon);
             damageVfx=gameObject.AddComponent<DamageVfx>(); damageVfx.Configure(playerRoot,presentation);
+#if UNITY_STANDALONE_WIN && !UNITY_EDITOR
+            if (OfflineFilm.GameMix)
+            {
+                if (filmRecordings == null || filmRecordings.Length != 10)
+                {
+                    OfflineFilm.Fail("Incomplete Dogfight recordings");
+                    return;
+                }
+                foreach (var take in filmRecordings)
+                    OfflineFilm.RegisterRecording(take.clip, take.wav, take.channels);
+            }
+#endif
             sound=gameObject.AddComponent<DogfightAudio>(); sound.Configure(roarClip,breathClip,blastClip,metalClip,surgeClip); sound.ConfigureRecordedFlight(slowAirClip,fastAirClip,engineLoopClip,rollAirClip,brakeAirClip); sound.UseRecordedFlight(tuning.EnableRecordedFlightSound); sound.UseRealisticSound(tuning.EnableRealisticAudio);
             var hud=gameObject.AddComponent<DogfightHud>(); hud.Configure(this);
             weaponVfx=gameObject.AddComponent<ShipWeaponsVfx>();weaponVfx.Configure(presentation.MuzzleTransform,LaserLeft,LaserRight);

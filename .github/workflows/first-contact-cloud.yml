@@ -261,7 +261,10 @@ jobs:
       - name: Play the selected scene at one step per picture
         env:
           FILM_WIDTH: ${{ inputs.film_width || '960' }}
-        run: python -u tools/unity/cloud/film.py record $env:REVISION --scene $env:SCENE --width $env:FILM_WIDTH
+        run: |
+          $mix = @()
+          if ($env:SCENE -ne 'first-contact') { $mix = @('--game-mix') }
+          python -u tools/unity/cloud/film.py record $env:REVISION --scene $env:SCENE --width $env:FILM_WIDTH @mix
       - name: Encode the 60 fps film and the game soundtrack
         run: python -u tools/unity/cloud/film.py encode $env:REVISION --scene $env:SCENE
       - name: Verify gameplay markers and every picture and sound timestamp

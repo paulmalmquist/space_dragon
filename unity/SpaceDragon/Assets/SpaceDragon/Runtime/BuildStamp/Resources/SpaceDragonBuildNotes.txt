@@ -2,9 +2,9 @@
 # Each quality cycle that changes the game: pick a new code word, move the old one to
 # "earlier", set "since" and replace the list. Plain words, one change a line, at most 12.
 # Rules: docs/plans/quality-loop.md#code-words. Check: dotnet test tools/unity/buildstamp/tests
-code word: SOLSTICE
-since: DAYBREAK
-earlier: DAYBREAK, SUNRISE, QUASAR, VECTOR, ZENITH, ORBIT, NEBULA, AURORA, PULSAR, COMET
+code word: ECHO
+since: SOLSTICE
+earlier: SOLSTICE, DAYBREAK, SUNRISE, QUASAR, VECTOR, ZENITH, ORBIT, NEBULA, AURORA, PULSAR, COMET
 - Title: An unreadable scene save stays safe. You can return and retry.
 - Title: Play opens The Hum in the living room.
 - The Hum: Continue picks up the night where you left it.
@@ -16,4 +16,4 @@ earlier: DAYBREAK, SUNRISE, QUASAR, VECTOR, ZENITH, ORBIT, NEBULA, AURORA, PULSA
 - Town Drive: Hold Q or E in the chase view to look around with a gentler start.
 - Dogfight: Hear recorded flight sounds as you fly and boost.
 - Dogfight: Rolls follow your turn toward the wing you drop.
-- The corner label shows the scene, build and Unity player as you move between scenes.
+- Town Drive and Dogfight: The recorder mixes game sounds in step with each picture.

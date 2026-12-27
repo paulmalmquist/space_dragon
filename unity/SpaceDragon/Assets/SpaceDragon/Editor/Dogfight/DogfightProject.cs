@@ -973,4 +973,31 @@ namespace SpaceDragon.Dogfight.Editor
             }
         }
     }
+
+    // Populate only Unity's transient player scene copy. Never write a second
+    // set of WAVs, change the import settings or save audio data into scene YAML.
+    public sealed class FlightRecordingBuild : IProcessSceneWithReport
+    {
+        public int callbackOrder => 0;
+
+        public void OnProcessScene(UnityEngine.SceneManagement.Scene scene, BuildReport report)
+        {
+            if (report == null || report.summary.platform != BuildTarget.StandaloneWindows64 ||
+                scene.path != DogfightProject.ScenePath) return;
+            var hosts = scene.GetRootGameObjects().SelectMany(root =>
+                root.GetComponentsInChildren<DogfightEncounter>(true)).ToArray();
+            if (hosts.Length != 1) throw new BuildFailedException("Dogfight requires exactly one encounter.");
+            hosts[0].KeepRecordingsForFilm(ReadRecording);
+        }
+
+        static byte[] ReadRecording(AudioClip clip, int channels)
+        {
+            if (clip == null) throw new BuildFailedException("Dogfight is missing a game recording.");
+            string folder = channels == 1 ? "/AudioOpen/" : "/AudioV002/";
+            string path = AssetDatabase.GetAssetPath(clip);
+            if (path != DogfightProject.Imported + folder + clip.name + ".wav" || !File.Exists(path))
+                throw new BuildFailedException("Unexpected Dogfight recording source.");
+            return File.ReadAllBytes(path);
+        }
+    }
 }

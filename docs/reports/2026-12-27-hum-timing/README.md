@@ -14,6 +14,24 @@ The hardware targets are indoor p95 below 16.7 ms, p99 below 25 ms and no frame 
 - The Windows reference compile and the WebGL assembly check pass. The meter compiles only for the Windows player.
 - The [cloud rehearsal](../../../tools/unity/cloud/README.md#recheck-a-completed-windows-export) can exercise an existing player without a new build. The runner requires one matching build stamp and three matching launch logs.
 
+## VERIFIED in DAYBREAK on the Windows software renderer
+
+The [Windows rehearsal](https://github.com/paulmalmquist/space_dragon/actions/runs/52059117056) recorded 6,178 live intervals over 342.73 seconds at 512 × 288. Render scale fell to 52%. The route averaged 18.03 fps. Indoors, p95 was 53.68 ms. The largest gap was 417.45 ms at frame 1,285 during Walk out. Software timing cannot establish which work caused a stall or how fast a laptop GPU will run.
+
+| Beat | Intervals | p95 ms | Worst ms |
+| --- | ---: | ---: | ---: |
+| Arrival | 250 | 96.67 | 170.37 |
+| Countdown | 927 | 54.73 | 104.79 |
+| Walk out | 211 | 65.71 | 417.45 |
+| Lift | 269 | 58.03 | 69.83 |
+| Shield | 165 | 72.08 | 87.74 |
+| Climb | 508 | 71.31 | 93.94 |
+| Puddle | 199 | 93.23 | 103.85 |
+| Unfold | 619 | 101.06 | 118.17 |
+| Flight | 1691 | 90.66 | 167.20 |
+| Home | 390 | 55.32 | 416.60 |
+| Goodnight | 949 | 52.26 | 404.40 |
+
 ## REVIEWED and NOT TESTED
 
 No human play review or measured Lenovo result yet. The gap remains 9. The next physical FrontDoor run writes `Logs/<runId>/FrontDoor/hum-timing.json`. Neither the 60 fps movies nor a software renderer establish performance on the Lenovo.

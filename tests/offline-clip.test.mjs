@@ -35,6 +35,17 @@ test('offline receipt pins player identity, film length and stereo sample clock'
   report.audio.source = 'Unity StoryVoice';
   assert.equal(offlineEntry(report).audio.source, 'Unity StoryVoice');
   assert.throws(() => offlineEntry({ ...fixture('town-drive'), audio: report.audio }), /game mix/);
+  report.audio.source = 'Unity GameVoices';
+  for (const scene of ['town-drive', 'dogfight']) {
+    const take = fixture(scene);
+    assert.equal(offlineEntry(take).audio.source, 'Unity AudioRenderer');
+    take.audio.source = 'Unity GameVoices';
+    assert.deepEqual(offlineEntry(take).audio, take.audio);
+    for (const bad of [{ source: 'Unity StoryVoice' }, { source: 'microphone' }, { sampleRate: 44100 },
+      { channels: 1 }, { samples: take.audio.samples - 1 }])
+      assert.throws(() => offlineEntry({ ...take, audio: { ...take.audio, ...bad } }), /game mix/);
+  }
+  assert.throws(() => offlineEntry(report), /game mix/);
 });
 
 test('the three routes require their real beats in order, including bedroom and back home', () => {
@@ -64,6 +75,7 @@ test('The Hum requires a whole title-to-morning loop while preserving the ORBIT 
   report.markers = names.map((name, frame) => ({ name, frame }));
   const entry = offlineEntry(report, commit);
   assert.match(entry.video, /-the-hum-60fps/);
+  assert.throws(() => offlineEntry({ ...report, audio: { ...report.audio, source: 'Unity GameVoices' } }), /game mix/);
   for (const marker of report.markers)
     assert.throws(() => offlineEntry({ ...report, markers: report.markers.filter(m => m !== marker) }));
   report.markers.at(-1).frame = report.frames;

@@ -53,7 +53,7 @@ def diagnostics(log):
             print(found[1])
 
 
-def record(executable, folder, scene, width, *, software=True):
+def record(executable, folder, scene, width, *, software=True, game_mix=False):
     if width < 640 or width % 32:
         raise ValueError("Expected a 16:9 recording width divisible by 32")
     log = folder / "player.log"
@@ -61,6 +61,10 @@ def record(executable, folder, scene, width, *, software=True):
     cmd = [str(executable), *driver, "-screen-fullscreen", "0",
            "-screen-width", str(width), "-screen-height", str(width * 9 // 16),
            "-popupwindow", "-logFile", str(log), "-offlineFilm", scene, "-filmOutput", str(folder)]
+    if game_mix:
+        if scene not in ("town-drive", "dogfight"):
+            raise ValueError("The chapter already renders its own sound")
+        cmd.append("-filmGameMix")
     started = last = time.monotonic()
     count = -1
     step = folder / "step.txt"
@@ -91,6 +95,8 @@ def record(executable, folder, scene, width, *, software=True):
             diagnostics(log)
         if game.returncode or not (folder / "take.json").is_file():
             raise ValueError(f"Incomplete player capture, exit {game.returncode}")
+        if game_mix and json.loads((folder / "take.json").read_bytes()).get("source") != "Unity GameVoices":
+            raise ValueError("Player did not record its game voices")
 
 
 # Seconds to keep on either side of actual gameplay events. Preserve the
@@ -148,6 +154,10 @@ def encode(folder, scene, stamp):
     if (take["scene"] != scene or take["platform"] != "WindowsPlayer" or not 7200 <= n <= (25200 if chapter else 10800)
             or channels not in (1, 2) or not 22050 <= rate <= 96000):
         raise ValueError("Wrong scene, platform, duration or audio format")
+    # Validate the fixed-step PCM before FFmpeg can resample or upmix it.
+    if take.get("source") == "Unity GameVoices" and (
+            scene not in ("town-drive", "dogfight") or rate != 48000 or channels != 2):
+        raise ValueError("Unity GameVoices requires Town Drive or Dogfight and stereo 48 kHz PCM")
     frames = folder / "frames"
     if sorted(p.name for p in frames.glob("*.jpg")) != [f"{i:06d}.jpg" for i in range(n)]:
         raise ValueError("Missing or extra render")
@@ -238,7 +248,11 @@ if __name__ == "__main__":
     parser.add_argument("--width", type=int, default=960)
     parser.add_argument("--scene", choices=SCENES, default="first-contact")
     parser.add_argument("--player", type=Path)
+    parser.add_argument("--game-mix", action="store_true",
+                        help="Record actual game voices on a Windows runner without an audio device")
     args = parser.parse_args()
+    if args.game_mix and args.operation != "record":
+        parser.error("Only record accepts --game-mix")
     scene = args.scene
     folder = Path("artifacts/film").resolve()
     if args.operation == "player":
@@ -249,7 +263,7 @@ if __name__ == "__main__":
         parser.error("Only player mode accepts --player")
     elif args.operation == "record":
         exe, stamp = unpack(Path("native.zip"), args.revision, folder / "player", scene)
-        record(exe, folder, scene, args.width)
+        record(exe, folder, scene, args.width, game_mix=args.game_mix)
     elif args.operation == "encode":
         with ZipFile("native.zip") as archive:
             _, stamp = verify_windows(archive, args.revision, scene)
