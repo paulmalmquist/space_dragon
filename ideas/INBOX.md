@@ -2109,3 +2109,17 @@ Routing receipt — **CONFIRMED** direction to implement the research. **PROPOSE
 > Ok the dogfight environment looks like the old one. Barrel roll needs fixing. Can you resolve all test environment ambiguity? Where are these videos located
 
 SD-086 and SD-103 continuation · CONFIRMED · [VECTOR checks](../docs/reports/2026-12-26-vector/README.md). The reported Dogfight footage was the Three.js reference. Verify the corrected flight in a stamped Unity Dogfight player.
+
+## December 27, 2026 · The Town Drive becomes the prologue
+
+Paul, the space-dragon channel, after watching the ECHO clips. The sentence naming the kids' real schools is left out, per his answer below.
+
+> Drive time demo purpose should be to introduce you to the area before the ability to fly doing mundane things as Maria to set the table as an ordinary family. Initial prologue tutorial is now running errands and picking up the kids from school. [Schools left out.] Dedicate resources to making the map accurate (Google Maps or whatever) and also take a look at the road signs and general realism of this video: ECHO-Unity-Windows-e8cb95c454fa-town-drive-60fps
+
+> Buckling the kids in the car can be a basic challenge
+
+On whether the real school names can go in the public repository:
+
+> Use placeholders
+
+SD-159 · CONFIRMED direction; stops, rules and numbers PROPOSED · [Decision](../docs/decisions/2026-12-27-prologue-drive.md), [prologue plan](../docs/world/PROLOGUE_DRIVE.md), [master list TD-17 to TD-24](../docs/plans/MASTER_LIST.md#g3--town-drive), [ECHO street review](../docs/reports/2026-12-27-echo-street-review/README.md). The same message's party block, helmets and dragon boarding ideas are routed separately.

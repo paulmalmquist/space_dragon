@@ -1,0 +1,33 @@
+# ECHO Town Drive: signs and street realism
+
+**Reviewed:** December 27, 2026 · **Clip:** [ECHO-Unity-Windows-e8cb95c454fa-town-drive-60fps](https://github.com/paulmalmquist/space_dragon/tree/lenovo/results/docs/reports/clips/2026-12-27T08-28-31-433Z-ECHO-Unity-Windows-e8cb95c454fa-town-drive-60fps) (Unity Windows, commit e8cb95c, 10,646 frames at 60 fps, SHA-256 `abeffe08…` matched) · **Asked by:** Paul, December 27 ([decision](../../decisions/2026-12-27-prologue-drive.md)) · **Tracked as:** TD-23, TD-24
+
+**Method.** I read 21 frames of the video itself, from the hall to the return home, and measured the sign geometry in the scene's source (`src/game/drive/world.ts`, `neighborhood-world.ts`, exported to the Unity GLBs). The comparison is against the [MUTCD](https://mutcd.fhwa.dot.gov/) and FDOT practice for urban Florida streets, and against the OpenStreetMap layout from [the town map pipeline](../../../tools/osm_town/README.md). One reviewer, an agent: this is a list of faults to fix, not a playtest or a vote.
+
+## What looks wrong, worst first
+
+| # | Fault | Seen at | Real South Florida street | Fix | Where |
+| ---: | --- | --- | --- | --- | --- |
+| 1 | **Street name signs are two to three times real size.** The court's blades are 0.48 m tall and 2.24 to 2.62 m long at 2.9 m. At each checkpoint a 0.94 × 5 m sign stands on both sides of the road at 7.75 m | [1300](frame-1300.jpg), [1420](frame-1420.jpg), [2700](frame-2700.jpg) | Post-mounted blades are 6 in (4 in letters, 25 mph streets) to 10 in tall, about 1 to 1.5 m long with the suffix abbreviated (Ct, Blvd). At signals the name hangs from the mast arm, 18 in tall, over the lanes, once per approach | `DriveSignage.Plan` sizes and places every blade. On the real route: 21 signs and bars, blades 6 to 18 in | Rules done outside Unity. Lenovo swaps the meshes |
+| 2 | **No stop sign in view where the guide says "Stop sign".** The court's plate is 0.89 m across, with its bottom about 1.6 m up. The stop line is 0.30 m | [1420](frame-1420.jpg) | R1-1 is 30 in on a one-lane approach, bottom at 7 ft where people walk, at least 2 ft behind the curb. FDOT stop bars are 24 in, 4 ft before the crossing | The plan puts an R1-1, a 24 in stop bar and the cross street's blade on one post. The smaller street stops, and OpenStreetMap stop nodes (279 in the area) can override | Same |
+| 3 | **The map isn't the real map.** The four arterial legs are each 515 m, shrunk to 55%, and the way home is an invented road. The dashboard map is a generic grid | [2200](frame-2200.jpg), every frame | Jog, Lantana and Hagen Ranch Road sit 620 m, 1,389 m and 1,134 m (95th percentile) from where the drive puts them. Residential streets already match within 2 to 4 m | Map pipeline built; the Lenovo rebuilds the legs from the mapped streets, and the dashboard draws them | TD-17. Pipeline done, geometry on the Lenovo |
+| 4 | **No speed limit signs, and arterial traffic crawls.** The van reads 17 to 32 mph on Hypoluxo and Jog | [2200](frame-2200.jpg) | Speed limit signs after each turn onto a new road; traffic on a 45 mph arterial moves near 45 | The plan adds an R2-1 after each turn. Mapped limits win over the proposed defaults (25 neighborhood, 45 arterial); the map agrees on Hypoluxo, Jog and Hagen Ranch (45) and Green Island Boulevard (25) | Rules done. Traffic speed on the Lenovo |
+| 5 | **Arterial edges are unfinished.** Grass meets asphalt with no curb, gutter or sidewalk, and there's no right edge line | [2200](frame-2200.jpg), [10100](frame-10100.jpg) | Curbed, raised medians with planting, curb and gutter at the edges, a sidewalk behind a grass strip, 6 in solid white edge lines and 6 in skip lane lines | Section data already carries curb and sidewalk widths; build them in the road chunks | Lenovo |
+| 6 | **Bright white wires.** Overhead lines draw as glowing white strokes against the sky | [2700](frame-2700.jpg), [9620](frame-9620.jpg) | Power and phone lines read as thin dark lines | Darken the line material; fade them with distance | Lenovo |
+| 7 | **Signal heads have no back plates.** Five heads hang from one long arm | [2700](frame-2700.jpg) | FDOT signal heads carry back plates with a yellow reflective border, on mast arms | Back plates on the signal model | Lenovo |
+| 8 | **Wrong trees and flat lawns.** Wind-bent, savanna-like trees; uniform bright green grass with no beds or edges | [2200](frame-2200.jpg), [10100](frame-10100.jpg) | Sabal, royal and queen palms, live oaks, clipped hedges, mulch beds and St. Augustine lawns with irrigation wear | Swap the canopy library; a lawn material with variation | Lenovo, night shift (TD-16) |
+| 9 | **Box cars and a blank billboard.** Parked cars in the lots are low-detail boxes; the billboard is a black panel | [9620](frame-9620.jpg) | — | Switch on the preferred traffic models after their game-view vote (TD-08); put a plain invented ad on the board | Lenovo |
+| 10 | **Barricades on the grass.** Orange and white barricades stand on a shoulder with no work zone | [2200](frame-2200.jpg), [9620](frame-9620.jpg) | Barricades only where a closure is signed | Keep them only where a closure needs them | Lenovo |
+| 11 | **Sky and haze.** Deep saturated blue with crisp clouds, hard even light and a flat white wall of fog at the end of Jog | [2200](frame-2200.jpg) | A paler, hazier sky near the horizon on a humid afternoon; distance fades gradually | A scanned sky (TD-14) and height fog instead of the wall | Lenovo |
+| 12 | **Houses all alike.** One-storey pale stucco with orange gable roofs | [1300](frame-1300.jpg) | Hip roofs in barrel or flat tile, a mix of one and two storeys, screened patios, coach lights | House variants | Later, after signs and streets |
+
+## What was fixed outside Unity
+
+- `DriveSignage.cs` (engine-free) plans every sign and stop bar from the route data: stop signs where the smaller street meets the larger one, overhead names at signals, speed limits after each turn, MUTCD sizes and mounting heights, abbreviated suffixes. Six Editor tests and one on the real route pass outside Unity.
+- The [town map pipeline](../../../tools/osm_town/README.md) measures fault 3 and will supply the real streets, mapped speed limits and stop signs.
+
+Everything else in the table needs the Unity scene and goes to the Lenovo in [prompt 15](../../plans/astra/15-prologue-drive.md).
+
+## Limits
+
+The source measurements are of the Babylon geometry the Unity scene imports; a Unity-side change made since ECHO would not show here. Frame reading is by eye at 960 × 540. Real-street descriptions are standard practice for urban Florida roads, not a survey of these particular streets; OpenStreetMap tags and Paul's own references decide where they differ.
