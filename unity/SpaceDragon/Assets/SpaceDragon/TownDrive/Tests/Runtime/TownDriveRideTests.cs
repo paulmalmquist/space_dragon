@@ -124,11 +124,11 @@ namespace SpaceDragon.TownDrive.Runtime.Tests
         [Test] public void PortraitArmEasesAndClearsWhenTheWindowWidensOrChaseEnds()
         {
             var view = new DriveChase();
-            double yaw = 0;
+            double yaw = 0, lookSpeed = 0;
             for (int i = 0; i < 60; i++)
             {
                 double previous = view.Pullback;
-                yaw = DriveChase.Look(yaw, 1.48, 1.0 / 60);
+                yaw = DriveChase.Look(yaw, ref lookSpeed, 1.48, 1.0 / 60);
                 view.Update(0, 0, yaw, 1.0 / 60, true, false, false, 9.0 / 16);
                 Assert.That(view.Pullback - previous, Is.InRange(0.0, .31));
             }
@@ -159,20 +159,22 @@ namespace SpaceDragon.TownDrive.Runtime.Tests
         {
             foreach (int hz in new[] { 30, 60, 120 })
             {
-                double yaw = 0;
+                double yaw = 0, lookSpeed = 0, original = 0;
                 var view = Cruise(10, .4);
                 for (int i = 0; i < hz / 2; i++)
                 {
-                    double next = DriveChase.Look(yaw, -1.48, 1.0 / hz);
+                    original = DriveChase.Look(original, -1.48, 1.0 / hz);
+                    double next = DriveChase.Look(yaw, ref lookSpeed, -1.48, 1.0 / hz);
                     Assert.That(yaw - next, Is.InRange(0, 4.0 / hz + 1e-10));
                     yaw = next;
                     view.Update(10, .68, yaw, 1.0 / hz, true, false, false);
                     if (i == 0) Assert.That(view.AimX, Is.GreaterThan(.55));
                 }
                 double arrival = (1.48 - 4.0 / 14) / 4;
-                Assert.That(yaw, Is.EqualTo(-1.48 + 4.0 / 14 * Math.Exp(-14 * (.5 - arrival))).Within(1e-9));
+                Assert.That(original, Is.EqualTo(-1.48 + 4.0 / 14 * Math.Exp(-14 * (.5 - arrival))).Within(1e-9));
+                Assert.That(yaw, Is.EqualTo(original).Within(.001), "the spring keeps the half-second reach");
                 Assert.That(view.AimX, Is.Zero);
-                Assert.That(DriveChase.Look(yaw, 1.48, 0), Is.EqualTo(yaw).Within(1e-10));
+                Assert.That(DriveChase.Look(yaw, ref lookSpeed, 1.48, 0), Is.EqualTo(yaw).Within(1e-10));
             }
         }
 

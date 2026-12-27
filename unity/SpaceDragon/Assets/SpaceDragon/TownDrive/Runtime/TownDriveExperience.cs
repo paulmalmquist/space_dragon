@@ -98,7 +98,7 @@ namespace SpaceDragon.TownDrive.Runtime
         private static readonly string[] BaseColors={"_BaseColor","_Color","baseColorFactor"};
         private static readonly string[] EmissiveColors={"_EmissionColor","emissiveFactor"};
         private bool cabin,ready,confirmFreshStart;
-        private double lookYaw,visualSteer,visualSteerVelocity,wheelSpin,framedSpeed;
+        private double lookYaw,lookVelocity,visualSteer,visualSteerVelocity,wheelSpin,framedSpeed;
         private float lookInput,lastFrameSeconds;
         private readonly float[] frameSamples=new float[240];
         private int frameSampleCount,frameSampleIndex;
@@ -298,7 +298,7 @@ namespace SpaceDragon.TownDrive.Runtime
         }
         private void ReleaseInput()
         {
-            controls=new DriveInput();lookInput=0;lookYaw=0;inputLatch.Clear();
+            controls=new DriveInput();lookInput=0;lookYaw=lookVelocity=0;inputLatch.Clear();
 #if UNITY_EDITOR || DEVELOPMENT_BUILD
             reviewInputActive=false;reviewInput=new DriveInput();
 #endif
@@ -327,7 +327,7 @@ namespace SpaceDragon.TownDrive.Runtime
             Render(0, true);
             RequestSnapshot();
         }
-        public void CycleCamera(){if(!ready||session.Departure!=null||session.Garden!=null)return;cabin=!cabin;lookYaw=0;lookInput=0;ApplyCabinVisibility();Render(0);}
+        public void CycleCamera(){if(!ready||session.Departure!=null||session.Garden!=null)return;cabin=!cabin;lookYaw=lookVelocity=0;lookInput=0;ApplyCabinVisibility();Render(0);}
         public void ToggleAssist()
         {
             if (!ready || session.Garden != null || session.Departure != null) return;
@@ -450,9 +450,15 @@ namespace SpaceDragon.TownDrive.Runtime
                 session.Garden == null ? renderedPose.speed : session.Parking.Speed;
             if (!session.Paused) returnFade = Mathf.Max(0, returnFade - (float)dt * 2.3f);
             bool roadChase = !steadyCamera && !cabin && session.Garden == null && session.Departure == null;
-            double weight=snap?1:1-Math.Exp(-Math.Min(.1,dt)*14);
-            lookYaw = roadChase && !snap ? DriveChase.Look(lookYaw, lookInput * 1.48, dt)
-                : lookYaw + (lookInput * 1.48 - lookYaw) * weight;
+            double desiredLook = lookInput * DriveChase.LookLimit;
+            if (roadChase && !snap)
+                lookYaw = DriveChase.Look(lookYaw, ref lookVelocity, desiredLook, dt);
+            else
+            {
+                lookVelocity = 0;
+                double weight = snap ? 1 : 1 - Math.Exp(-Math.Min(.1, dt) * 14);
+                lookYaw += (desiredLook - lookYaw) * weight;
+            }
             if (!session.Paused) framedSpeed+=(Math.Min(1,Math.Abs(renderedPose.speed)/25)-framedSpeed)*(snap?1:1-Math.Exp(-Math.Min(.1,dt)*7));
             double targetSteer = session.LotDrive ? session.LotSteer : session.Garden != null ? 0 :
                 session.Departure?.WheelTurn ?? session.Guide?.Steering ?? controls.steer;
