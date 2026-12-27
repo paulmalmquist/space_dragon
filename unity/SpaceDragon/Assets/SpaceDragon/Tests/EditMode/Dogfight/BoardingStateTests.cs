@@ -84,7 +84,7 @@ namespace SpaceDragon.Dogfight.Tests
             if (when == BoardingPhase.Dismantling) run.Until(r => r.Boarding.Progress >= .5f, At60, Working);
             float kept = run.Boarding.Progress;
             run.Step(1 / 60f, new BoardingInput(Vector2.zero, recall: true));
-            Assert.That(run.Boarding.Phase, Is.AnyOf(BoardingPhase.Returning, BoardingPhase.Boarding), "heading home");
+            Assert.That(run.Boarding.Phase, Is.EqualTo(BoardingPhase.Returning).Or.EqualTo(BoardingPhase.Boarding), "heading home");
             run.Until(Home, At60, Idle);
             Assert.That(Home(run), Is.True);
             Assert.That(run.Boarding.Dismantles, Is.EqualTo(0));
@@ -100,7 +100,7 @@ namespace SpaceDragon.Dogfight.Tests
             run.Until(r => r.Boarding.Phase == BoardingPhase.Flying, At60, Idle);
             run.EnemyAlive = false;
             run.Step(1 / 60f, Idle(run));
-            Assert.That(run.Boarding.Phase, Is.AnyOf(BoardingPhase.Returning, BoardingPhase.Boarding), "heading home");
+            Assert.That(run.Boarding.Phase, Is.EqualTo(BoardingPhase.Returning).Or.EqualTo(BoardingPhase.Boarding), "heading home");
             run.Until(Home, At60, Idle);
             Assert.That(Home(run) && run.Boarding.Dismantles == 0, Is.True);
         }
