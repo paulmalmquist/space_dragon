@@ -55,7 +55,7 @@ namespace SpaceDragon.FirstContact.Tests
         public void FeetDontSinkIntoTheFloor()
         {
             var walk = Play(null, Title, Goodnight, 60);
-            Assert.That(walk.Under.size, Is.GreaterThan(-6f), $"centimetres: {walk.Under}");
+            Assert.That(walk.Under.size, Is.GreaterThan(-3.5f), $"centimetres: {walk.Under}");
         }
 
         [Test, Category("whole")]
@@ -123,6 +123,7 @@ namespace SpaceDragon.FirstContact.Tests
             var current = Play(null, Title, Goodnight, 60);
             Assert.That(current.Slid, Is.LessThan(previous.Slid * .75f));
             Assert.That(current.Slide.size, Is.LessThan(previous.Slide.size * .70f));
+            Assert.That(current.Under.size, Is.GreaterThan(previous.Under.size + .8f));
             Assert.That(current.Adrift, Is.LessThanOrEqualTo(previous.Adrift));
             Assert.That(current.Stutters, Is.LessThanOrEqualTo(previous.Stutters));
         }
@@ -139,13 +140,19 @@ namespace SpaceDragon.FirstContact.Tests
         public void TheOldTurnsStartedAndStoppedDead() =>
             Assert.That(Play("turns", WalkOut, WalkOut, 240).Turn.size, Is.GreaterThan(200f), "the meter must catch the old turns, or it proves nothing");
 
-        /// <summary>The smallest of the five: with feet held in place, steps that fit the speed help a little.</summary>
+        /// <summary>With feet held in place, steps that fit the speed help a little.</summary>
         [Test, Category("whole")]
         public void TheOldWalksDidntRunIntoEachOther()
         {
             var old = Play("steps", Title, Goodnight, 60); var now = Play(null, Title, Goodnight, 60);
             Assert.That(old.Adrift, Is.GreaterThan(1.15f * now.Adrift), "part of all walking with no foot standing still");
-            Assert.That(old.Under.size, Is.LessThan(now.Under.size - .8f), "centimetres under the floor");
+            // Both cadences now land above the old low point. Replay both with
+            // the original landings to keep checking that exact regression.
+            var before = Play("steps,landings", Title, Goodnight, 60);
+            var after = Play("landings", Title, Goodnight, 60);
+            Assert.That(before.Adrift, Is.GreaterThan(1.15f * after.Adrift), "part of all walking with no foot standing still");
+            Assert.That(before.Under.size, Is.LessThan(after.Under.size - .8f), "centimetres under the floor");
+            Assert.That(old.Under.size, Is.GreaterThan(before.Under.size + .8f), "landings also help the old cadence");
         }
 
         [Test, Category("old")]
