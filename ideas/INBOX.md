@@ -1201,7 +1201,7 @@ Receipt: **SD-023** · CONFIRMED resource direction and hardware preference · O
 
 Source: owner's follow-ups while the walking increment was being completed.
 
-> “id like a map the size of a small neighborhood and a microcosm of winsotn trails / lake worth all the way to target home depot, lake worth christian and manatee elementary. its ok to use real places”
+> “id like a map the size of a small neighborhood and a microcosm of winsotn trails / lake worth all the way to target home depot, [two schools, left out since December 27: Paul asked for placeholders, SD-159]. its ok to use real places”
 >
 > “wellington target
 > home depot on lantana and jog

@@ -27,7 +27,7 @@ Asked whether the real school names could go in the public repository:
 ## Contradictions and their effect
 
 - The drive's current goal is the dragon piece in aisle 55 at the garden center (EARTH-GC). A dragon piece is not a mundane errand. PROPOSED: in the prologue the garden center is an ordinary errand (bags of soil), and the dragon piece pickup stays its own later story beat. Reversible; the existing pickup code stays.
-- The [neighborhood decision](2026-10-29-neighborhood-map.md) and the [map plan](../world/NEIGHBORHOOD_MAP.md) name two real schools as landmarks, from Paul's October 29 words. Nothing there ties them to the kids. They are left unchanged in this pass; whether to replace those names with placeholders too is Paul's call.
+- The [neighborhood decision](2026-10-29-neighborhood-map.md), the [map plan](../world/NEIGHBORHOOD_MAP.md), the reference log, the ledger, status, vision and inbox named two real schools as landmarks, from Paul's October 29 words. On December 27 those names were replaced with placeholders in the current files, without mapping either name to either child; earlier commits still hold the old text, which this change doesn't rewrite. Reference rows NR-04 and NR-05 are retired.
 - The [SD-052 override](2026-10-30-town-drive-detail-override.md) lifted the Town Drive's privacy rule for the house and the route. This decision narrows it for schools only, on Paul's own later word.
 
 ## Scope

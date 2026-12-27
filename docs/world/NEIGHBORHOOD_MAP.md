@@ -15,8 +15,7 @@ The owner wants a small playable neighborhood that brings together Winston Trail
 | Winston Trails | The [official HOA site](https://winstontrailshoa.com/) identifies the community and lists its public contact address as 5980 Winston Trails Blvd., Lake Worth. This is not an inferred owner-home address. | Residential character and neighborhood loop. |
 | Target — Wellington South | Owner selected “wellington target.” The [official store page](https://www.target.com/sl/wellington-south-store/2065) identifies 5900 State Rd 7, Lake Worth. | Recognizable retail destination. |
 | The Home Depot — Lake Worth II | Owner selected “home depot on lantana and jog.” The [official store page](https://www.homedepot.com/l/Lake-Worth-II/FL/Lake-Worth/33467/6316) identifies 5750 Jog Rd, Lake Worth. | Confirmed dragon piece location. [Garden center](REFERENCE_LOG.md#nr-10--garden-center-walkthrough) in the compressed Jog/Lantana district. |
-| Lake Worth Christian School | The [official school page](https://www.lwcs.org/apps/pages/index.jsp?type=d&uREC_ID=577185) lists 7592 High Ridge Road, Boynton Beach. | Distinct school landmark. |
-| Manatee Elementary School | The [official school-information page](https://mnes.palmbeachschools.org/school-information) lists 7001 Charleston Shores Blvd., Lake Worth. | Distinct school landmark. |
+| Two schools | Invented placeholders since December 27, 2026 ([SD-159](../decisions/2026-12-27-prologue-drive.md)): generic buildings at invented sites at least 1 km from any real school. No real school is named or modeled. | School pickups in the [prologue drive](PROLOGUE_DRIVE.md). |
 
 These addresses identify references. They do not establish game coordinates, exact travel routes, private interiors or a component/mission assignment.
 
@@ -29,8 +28,7 @@ flowchart TD
     H["Family home, yard and garage"] <--> W["Winston Trails residential loop"]
     W <--> K["Nearby lake / shoreline area"]
     W <--> C["Compressed neighborhood connector"]
-    C <--> M["Manatee Elementary"]
-    C <--> L["Lake Worth Christian"]
+    C <--> S["Two placeholder schools"]
     C <--> T["Wellington South Target"]
     C <--> J["Jog / Lantana retail pocket"]
     J <--> D["Lake Worth II Home Depot"]
