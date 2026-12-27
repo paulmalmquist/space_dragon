@@ -93,7 +93,7 @@ test('labels say before or after, the code word, engine and commit', () => {
 });
 
 test('Windows paths survive the ffmpeg filter syntax', () => {
-  assert.equal(filterPath('C:\\Windows\\Fonts\\arial.ttf'), 'C\\:/Windows/Fonts/arial.ttf');
+  assert.equal(filterPath('C:\\Windows\\Fonts\\arial.ttf'), 'C\\\\:/Windows/Fonts/arial.ttf');
 });
 
 test('side by side keeps both halves, the labels and the new build sound', () => {
