@@ -1,0 +1,35 @@
+# Unity cloud gameplay recordings · December 27
+
+[Watch by scene](https://github.com/paulmalmquist/space_dragon/tree/lenovo/results/docs/reports/clips) · [Capture and verification commands](../../../tools/clip/README.md) · [Title and save checks](../2026-12-27-daybreak/README.md)
+
+## Build history
+
+| Code word and source | Export | Minutes | Result |
+| --- | --- | ---: | --- |
+| DAYBREAK · `963629259ce4` | [Windows #3](https://github.com/paulmalmquist/space_dragon/actions/runs/52057192393) | 12 | All three recording routes in one player. The Hum passed three live launches. Town Drive and Dogfight hit a listener error at frame zero. |
+| DAYBREAK · `963629259ce4` | [WebGL #7](https://github.com/paulmalmquist/space_dragon/actions/runs/52057315100) | 15 | All 11 beats and three reloads passed in Chromium. [Eight canvas captures](https://github.com/paulmalmquist/space_dragon/tree/lenovo/results/docs/reports/clips/2026-12-27T05-14-15-067Z-DAYBREAK-Unity-WebGL-963629259ce4-first-contact) include the Day 2 map. |
+| ECHO · `e8cb95c454fa` | [Windows #4](https://github.com/paulmalmquist/space_dragon/actions/runs/52062998557) | 10 | All three routes verified in the archive. Town Drive and Dogfight can now mix their live game sounds on the offline clock. |
+
+The 37 build minutes above brought the project to 114 of its 150-minute monthly cap. The three Windows routes share one stamped executable per revision. Each recording job downloads an existing player. WebGL supplies a second check of the chapter. The 60 fps offline capture runs on Windows.
+
+## How to read a film
+
+Each player sets `Time.captureDeltaTime` to 1/60 second, saves one rendered picture per recorded step and mixes exactly 800 stereo sample pairs per picture. The MP4 title and filename identify the player and source. The adjacent `offline.json` lists each event’s frame and hashes of the MP4 and contact sheet. The [verifier](../../../tools/clip/offline-capture.mjs) checks every video and audio timestamp and rejects missing markers, silent audio and frozen sections. A 60 fps movie measures playback cadence. The [live timing run](../2026-12-27-hum-timing/README.md) is separate.
+
+## DAYBREAK · The Hum
+
+[Play the movie](https://github.com/paulmalmquist/space_dragon/raw/lenovo/results/docs/reports/clips/2026-12-27T06-17-13-230Z-DAYBREAK-Unity-Windows-963629259ce4-the-hum-60fps/DAYBREAK-Unity-Windows-963629259ce4-the-hum-60fps.mp4) · [Contact sheet and receipt](https://github.com/paulmalmquist/space_dragon/tree/lenovo/results/docs/reports/clips/2026-12-27T06-17-13-230Z-DAYBREAK-Unity-Windows-963629259ce4-the-hum-60fps) · [Recorder run](https://github.com/paulmalmquist/space_dragon/actions/runs/52059113923)
+
+The Windows #3 take runs **165.983 seconds** at 960 × 540. It has 9,959 frames and 7,967,200 stereo sample pairs. Unity StoryVoice supplied speech, effects and music. The title and morning use picture-only controls in the movie. The numbered Day 2 card and the saved Space Blocks map are also visible in the browser captures.
+
+| Film time | What to look for |
+| --- | --- |
+| 0:00–0:23 | The shared title, living-room countdown and tower |
+| 0:23–1:22 | The pod arrives and all five suits appear |
+| 1:22–1:37 | The scan follows the tail, wing and legs and reveals the map |
+| 1:37–2:15 | Takeoff, all seven rings and landing |
+| 2:15–2:46 | Town choice, bedtime, the next chapter and sunrise |
+
+All 29 markers passed. The edit keeps synchronized windows around the original events. Motion stays at its original speed. The reassembled MP4 matched the recording hash and a fresh Git LFS download from `lenovo/results` at `50b8b6d`. SHA-256 `9f0c9269cefdfec1ffa515923ba3232dade11d8d7ea0029f3a931254b2daed40`.
+
+The [chapter credits](../../../unity/SpaceDragon/StoryData/NOTICE.md) cover the modified dragon, maps, characters and voices. No raw audio, player binaries, save data or runner logs belong in the gallery.
