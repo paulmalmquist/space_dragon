@@ -138,13 +138,19 @@ FAILURES = {
 
 
 def diagnostics(client, number):
-    errors, classes = set(), set()
+    errors, classes, models = set(), set(), set()
     count = 0
     with client.request(f"{client.builds}/{number}/log?redirect=none&withHtml=false") as response:
         if response.status != 200:
             raise Stop("Unity did not return the requested plain-text log.")
         for raw in response:
             line = raw.decode("utf-8", "replace")
+            # Report only fixed importer outcomes, never arbitrary log text.
+            marker = re.search(r"Night shift (staged|kept) (home\.(?:sofa|tv|desk|shelves)|traffic\.(?:suv|sedan|van)|dogfight\.fighter)\b", line)
+            if marker:
+                models.add(marker[2] + " " + marker[1])
+            if "No night shift staging." in line or "Night shift kept all originals." in line:
+                models.add("No valid staging inventory")
             match = ERROR.search(line)
             if not match:
                 if re.search(r"error|exception|fail|abort|fatal", line, re.I):
@@ -163,7 +169,9 @@ def diagnostics(client, number):
         print("  " + entry)
     if classes:
         print("Other log indicators · " + ", ".join(sorted(classes)))
-    if not errors and not classes:
+    if models:
+        print("Night shift import · " + ", ".join(sorted(models)))
+    if not errors and not classes and not models:
         raise Stop("No recognized error category found in this log.")
 
 

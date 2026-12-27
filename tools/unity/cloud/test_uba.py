@@ -73,6 +73,18 @@ class Logs(unittest.TestCase):
         with self.assertRaises(uba.Stop):
             uba.Unity({})
 
+    def test_import_status_does_not_disclose_paths_or_identifiers(self):
+        api = client()
+        api.http.open.side_effect = [response(
+            b"Night shift staged home.sofa v1 (three levels, disabled).\n"
+            b"Night shift kept traffic.suv at version 0. /private/secret\n"
+            b"Night shift kept home.secret at version 0.\n")]
+        with contextlib.redirect_stdout(io.StringIO()) as out:
+            uba.diagnostics(api, 6)
+        self.assertIn("home.sofa staged", out.getvalue())
+        self.assertIn("traffic.suv kept", out.getvalue())
+        self.assertNotIn("secret", out.getvalue())
+
     def test_non_compiler_errors_never_print_raw_messages(self):
         api = client()
         api.http.open.side_effect = [response(b"error: wasm-ld undefined symbol TopSecret\n")]
