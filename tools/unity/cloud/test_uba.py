@@ -227,12 +227,14 @@ class Builds(unittest.TestCase):
         self.assertFalse(self.output.exists())
 
     def test_internal_download_uses_only_the_selected_project_then_drops_authorization(self):
-        link = {"href": "https://example.org/other/Player.zip", "redirect": True}
+        link = {"href": "https://example.org/other/not-a-filename", "redirect": True}
+        artifact = {"primary": True, "files": [{"filename": "Player.zip", "redirect": True}]}
         source = HTTPError("private", 303, "private", {}, io.BytesIO(json.dumps(URL).encode()))
-        self.api.http.open.side_effect = [source, response(b"not zip")]
+        self.api.http.open.side_effect = [response([artifact]), source, response(b"not zip")]
         with self.assertRaises(zipfile.BadZipFile):
             uba.download(self.api, item(links={"download_primary": link}), SHA, self.output)
-        req, signed = self.requests()
+        metadata, req, signed = self.requests()
+        self.assertEqual(metadata.full_url, uba.API + self.api.builds + "/4/artifacts?internalUrls=false")
         self.assertEqual(req.full_url, uba.API + self.api.builds + "/4/download/Player.zip")
         self.assertEqual(signed, URL)
         self.assertNotIn("signature", self.out.getvalue())
@@ -251,7 +253,7 @@ class Builds(unittest.TestCase):
             uba.fetch(self.api, SHA, self.output, 4)
         req, storage = self.requests()
         self.assertEqual(req.get_method(), "GET")
-        self.assertEqual(req.full_url, uba.API + self.api.builds + "/4?internalUrls=false")
+        self.assertEqual(req.full_url, uba.API + self.api.builds + "/4")
         self.assertEqual(storage, URL)
         self.assertFalse(self.output.exists())
 

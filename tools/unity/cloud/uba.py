@@ -300,15 +300,31 @@ def download(client, item, revision, output):
     # Unity API download resource. Never forward API credentials to storage.
     link = item["links"]["download_primary"]
     href = link["href"]
-    if link.get("redirect"):
-        endpoint = f"{client.builds}/{item['build']}/download/"
-        filename = urllib.parse.urlsplit(href).path.rsplit("/", 1)[-1]
-        if not re.fullmatch(r"[a-zA-Z0-9_.%+-]+", filename) or filename.startswith("."):
-            raise Stop("Unexpected primary archive file name.")
-        with client.request(endpoint + filename) as response:
-            if response.status != 303:
-                raise Stop("Expected Unity to issue a signed download URL.")
-            href = json.load(response)
+    if link.get("redirect") or href.startswith("/"):
+        # The last URL component can be a file token. Use the primary artifact's
+        # filename from Unity, not the last segment of a signed or tokenized URL.
+        base = f"{client.builds}/{item['build']}"
+        artifacts = item["links"].get("artifacts") or client.get(base + "/artifacts?internalUrls=false")
+        primary = [a for a in artifacts if a.get("primary") or a.get("key") == "primary"]
+        if len(primary) != 1:
+            raise Stop("Unity did not identify a unique primary archive.")
+        files = primary[0].get("files") or []
+        if len(files) > 1:
+            files = [f for f in files if (f.get("filename") or "").lower().endswith(".zip")]
+        if len(files) != 1:
+            raise Stop("Expected one WebGL ZIP in the primary artifact.")
+        file = files[0]
+        href = file.get("href") or ""
+        print(f"Verified primary archive metadata · {int(file.get('size') or 0)} bytes")
+        if file.get("redirect") or not href.startswith("https://"):
+            filename = file["filename"]
+            if not filename or "/" in filename or "\\" in filename or filename.startswith("."):
+                raise Stop("Unexpected primary archive file name.")
+            path = base + "/download/" + urllib.parse.quote(filename, safe="")
+            with client.request(path) as response:
+                if response.status != 303:
+                    raise Stop("Expected Unity to issue a signed download URL.")
+                href = json.load(response)
     url = urllib.parse.urlsplit(href)
     domains = ("storage.googleapis.com", "blob.core.windows.net", "unity3dusercontent.com",
                "unity3d.com", "unity.com", "amazonaws.com", "cloudflarestorage.com")
@@ -341,7 +357,7 @@ def validate(revision, output):
 
 
 def status_for(client, number, revision, *, existing=False):
-    item = client.get(f"{client.builds}/{number}?internalUrls=false")
+    item = client.get(f"{client.builds}/{number}")
     if (item["build"] != number or item["buildtargetid"] != TARGET
             or item["buildStatus"] not in ACTIVE | DONE):
         raise Stop("Unexpected build, branch, revision or status.")
