@@ -2,6 +2,14 @@
 
 [Watch by scene](https://github.com/paulmalmquist/space_dragon/tree/lenovo/results/docs/reports/clips) · [Capture and verification commands](../../../tools/clip/README.md) · [Title and save checks](../2026-12-27-daybreak/README.md)
 
+## Watch the ECHO Windows player
+
+| Scene | Duration | What to watch for |
+| --- | ---: | --- |
+| [The Hum](https://github.com/paulmalmquist/space_dragon/raw/lenovo/results/docs/reports/clips/2026-12-27T07-42-09-368Z-ECHO-Unity-Windows-e8cb95c454fa-the-hum-60fps/ECHO-Unity-Windows-e8cb95c454fa-the-hum-60fps.mp4) | 2:46 | All seven rings, bedtime and the Day 2 sunrise |
+| [Town Drive](https://github.com/paulmalmquist/space_dragon/raw/lenovo/results/docs/reports/clips/2026-12-27T08-28-31-433Z-ECHO-Unity-Windows-e8cb95c454fa-town-drive-60fps/ECHO-Unity-Windows-e8cb95c454fa-town-drive-60fps.mp4) | 2:57 | NEBULA steering, the garden pickup and the return to Jog Road |
+| [Dogfight](https://github.com/paulmalmquist/space_dragon/raw/lenovo/results/docs/reports/clips/2026-12-27T06-42-03-646Z-ECHO-Unity-Windows-e8cb95c454fa-dogfight-60fps/ECHO-Unity-Windows-e8cb95c454fa-dogfight-60fps.mp4) | 2:41 | Recorded flight sounds, victory and a restart |
+
 ## Build history
 
 | Code word and source | Export | Minutes | Result |
@@ -9,8 +17,10 @@
 | DAYBREAK · `963629259ce4` | [Windows #3](https://github.com/paulmalmquist/space_dragon/actions/runs/52057192393) | 12 | All three recording routes in one player. The Hum passed three live launches. Town Drive and Dogfight hit a listener error at frame zero. |
 | DAYBREAK · `963629259ce4` | [WebGL #7](https://github.com/paulmalmquist/space_dragon/actions/runs/52057315100) | 15 | All 11 beats and three reloads passed in Chromium. [Eight canvas captures](https://github.com/paulmalmquist/space_dragon/tree/lenovo/results/docs/reports/clips/2026-12-27T05-14-15-067Z-DAYBREAK-Unity-WebGL-963629259ce4-first-contact) include the Day 2 map. |
 | ECHO · `e8cb95c454fa` | [Windows #4](https://github.com/paulmalmquist/space_dragon/actions/runs/52062998557) | 10 | All three routes verified in the archive. Town Drive and Dogfight can now mix their live game sounds on the offline clock. |
+| BEACON · `4c2b66fe2edc` | [Windows #5](https://github.com/paulmalmquist/space_dragon/actions/runs/52071619172) | 10 | [Four vehicle pairs and the desktop check](../2026-12-27-beacon/README.md) passed on the Windows software renderer. |
+| APERTURE · `8774d5340173` | [WebGL #8](https://github.com/paulmalmquist/space_dragon/actions/runs/52073839898) | 14 | [Eight screenshots](../2026-12-27-beacon/README.md#aperture-webgl-8) show Play, flight and the saved map after three reloads. |
 
-The 37 build minutes above brought the project to 114 of its 150-minute monthly cap. The three Windows routes share one stamped executable per revision. Each recording job downloads an existing player. WebGL supplies a second check of the chapter. The 60 fps offline capture runs on Windows.
+The 61 build minutes above brought the project to **138 of 150** for the month. All three ECHO movies used Windows #4 and required no further Unity builds. The three Windows routes share one stamped executable per revision. Each recording job downloads an existing player. WebGL supplies a second check of the chapter. The 60 fps offline capture runs on Windows.
 
 ## How to read a film
 
@@ -69,19 +79,20 @@ The two chapter soundtracks also line up. After decoding each movie to mono at 4
 
 [Play the movie](https://github.com/paulmalmquist/space_dragon/raw/lenovo/results/docs/reports/clips/2026-12-27T08-28-31-433Z-ECHO-Unity-Windows-e8cb95c454fa-town-drive-60fps/ECHO-Unity-Windows-e8cb95c454fa-town-drive-60fps.mp4) · [Contact sheet and receipt](https://github.com/paulmalmquist/space_dragon/tree/lenovo/results/docs/reports/clips/2026-12-27T08-28-31-433Z-ECHO-Unity-Windows-e8cb95c454fa-town-drive-60fps) · [Recorder run](https://github.com/paulmalmquist/space_dragon/actions/runs/52067605444)
 
-Windows #4 recorded **177.433 seconds** at 960 × 540 in Unity 6000.6.7f1. All 10,646 pictures, 8,516,800 stereo pairs and 14 route markers passed. At 21.37 seconds the [pilot](../../../unity/SpaceDragon/Assets/SpaceDragon/TownDrive/Runtime/TownDriveExperience.Realtime.cs) verified the NEBULA steering spring was active and moving in a recorded cabin view. Frame-rate comparisons of the steering wheel and front tyres still come from the separate motion tests.
+The trip starts in the hall and ends back at the Jog Road checkpoint with the piece saved once. The film retains all 14 events. Unity continued to simulate through [three cuts](../../../tools/clip/README.md) covering 1,103 metres of open road. Each retained step lasts 1/60 second.
 
-| Event | Frame | Movie time |
-| --- | ---: | ---: |
-| Hall, front door, boarding | 0, 179, 808 | 0:00–0:13 |
-| Spring steering, street, stop sign | 1,282, 1,390, 1,420 | 0:21–0:24 |
-| Hypoluxo and Jog checkpoints | 1,939, 2,404 | 0:32–0:40 |
-| Store approach and nursery | 2,965, 4,932 | 0:49–1:22 |
-| Aisle 55 pickup and return walk | 6,364, 6,473 | 1:46–1:48 |
-| Reboard and stop on Jog Road | 7,918, 10,555 | 2:12–2:56 |
+| Time | Picture and sound |
+| --- | --- |
+| 0:00–0:23 | Walk to the van, board and steer out. At frame 1,282 the [pilot](../../../unity/SpaceDragon/Assets/SpaceDragon/TownDrive/Runtime/TownDriveExperience.Realtime.cs) confirmed the NEBULA spring was active and moving in the cabin view. |
+| 0:23–0:49 | Stop at the sign and pass both road checkpoints. The exterior engine gives way to quieter cabin sound. |
+| 0:49–1:22 | Turn into the store, park and get out. |
+| 1:22–1:48 | Walk through the garden center. The piece leaves the shelf at frame 6,364 with the pickup chime. |
+| 1:48–2:57 | Return to the van, reboard and drive out. The game verifies the saved position, heading, clock, checkpoint and zero speed on Jog Road at frame 10,555. |
 
-The player checked one pickup write and restored the same checkpoint, position, direction and zero speed on Jog Road. The [three open-road cuts](../../../tools/clip/README.md) omit 1,103 metres. Physics and audio playheads advance across each gap. The retained footage runs at normal speed.
+Windows #4 rendered 10,646 pictures at 960 × 540 and 8,516,800 stereo sample pairs at 48 kHz. Both streams run **177.433 seconds**. The recorder took 7,828 seconds of wall time. All timestamps passed. The full decode showed no blank frames or silent 1/60-second intervals at the −75 dBFS threshold. The longest still lasted 1.25 seconds at the final stop.
 
-Footsteps and engine changes are audible in the decoded game mix. FFmpeg measured −35.2 dBFS mean and −7.7 dBFS peak overall. In two half-second samples starting at 35.5 and 41.0 seconds, both speed displays rose from 29 to 34 mph. The chase sample on Hypoluxo measured −32.1 dBFS and the cabin sample on Jog measured −34.6 dBFS. Those stretches have different traffic. Check the same drive on the same device in both views to isolate the effect of the [cabin mix](../../../unity/SpaceDragon/Assets/SpaceDragon/TownDrive/Runtime/TownDriveRoadSound.cs).
+The [game mix](../../../tools/unity/cloud/README.md#sound-on-the-recording-runner) measured −35.2 dBFS RMS and −7.7 dBFS peak. The one-second exterior sample at 0:35 measured −32.4 dBFS, dropping to −39.3 dBFS in the cabin at 0:37. Speed and location also change across the cut. Use a matched replay to isolate cabin attenuation. The offline mix approximates spatial filtering.
 
-The 83,646,765-byte Git LFS download at `be58d93` matched SHA-256 `abeffe082b97702f6a3066ab2f21e83d7441e00d09f328c1a7a6d510512b17e5`. This is the first complete Windows take for TD-12. The DAYBREAK listener failure left no earlier movie to compare.
+A second check matched the displayed speed range. FFmpeg measured the decoded stereo track over 24,000 sample pairs per window, starting at 35.5 seconds on Hypoluxo and 41.0 seconds on Jog. Both views went from 29 to 34 mph. The chase window measured −32.1 dBFS and the cabin −34.6 dBFS. The 2.5 dB difference still includes the change of road and traffic.
+
+The four download archives, assembled movie and public Git LFS download at `be58d93c` passed verification. The 83,646,765-byte MP4 has SHA-256 `abeffe082b97702f6a3066ab2f21e83d7441e00d09f328c1a7a6d510512b17e5`. This is the first complete baseline for TD-12. A before-and-after comparison requires a second take.
