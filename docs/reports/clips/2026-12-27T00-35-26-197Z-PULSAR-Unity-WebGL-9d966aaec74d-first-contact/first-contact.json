@@ -1,0 +1,27 @@
+{
+  "madeAt": "2026-12-27T00:35:26.197Z",
+  "codeWord": "PULSAR",
+  "commit": "9d966aaec74dab51bde4bd241c64a4794efe0cd3",
+  "preview": "PULSAR-Unity-WebGL-9d966aaec74d-pod-to-map-12fps.mp4",
+  "engine": "Unity WebGL",
+  "unityVersion": "6000.6.7f1",
+  "graphicsApi": "OpenGLES3",
+  "video": "PULSAR-Unity-WebGL-9d966aaec74d-pod-to-map.webm",
+  "screenshots": [
+    "PULSAR-Unity-WebGL-9d966aaec74d-home.png",
+    "PULSAR-Unity-WebGL-9d966aaec74d-arrival.png",
+    "PULSAR-Unity-WebGL-9d966aaec74d-reveal.png",
+    "PULSAR-Unity-WebGL-9d966aaec74d-pod-open-play.png",
+    "PULSAR-Unity-WebGL-9d966aaec74d-home-map-linked.png"
+  ],
+  "comparisons": [],
+  "sha256": {
+    "PULSAR-Unity-WebGL-9d966aaec74d-home.png": "ba799ccf3ffc9fe3b3106b293f486a50001ca67e1f687516502a0e91c5446492",
+    "PULSAR-Unity-WebGL-9d966aaec74d-arrival.png": "b438d617a8e8f3b2a70ee003bff3350c27752b909699203372feea304c4a1556",
+    "PULSAR-Unity-WebGL-9d966aaec74d-reveal.png": "4595f371a45eeb56ac3ea14482bf7ea492f79a557afd9af6e75b9c91e085df56",
+    "PULSAR-Unity-WebGL-9d966aaec74d-pod-open-play.png": "bb471adc5a9fa5ee8b5a221fab0f279b37207fa946837647e41c43c2c957fe44",
+    "PULSAR-Unity-WebGL-9d966aaec74d-home-map-linked.png": "6469a64e0e2dd767d10f4776cf3fe215afdf7dfd947c92889815baf562e26b19",
+    "PULSAR-Unity-WebGL-9d966aaec74d-pod-to-map.webm": "2a6edf14c7d49086b166120417156378cb2317c19188c5d5ecb407e4cfc8c16d",
+    "PULSAR-Unity-WebGL-9d966aaec74d-pod-to-map-12fps.mp4": "b91d7a7aee143052ae4230b859abb674b28a9d5273cbca4720d2d4820d959ac3"
+  }
+}
