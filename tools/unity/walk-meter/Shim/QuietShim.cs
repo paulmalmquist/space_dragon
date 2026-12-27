@@ -218,3 +218,17 @@ namespace UnityEngine.Rendering.Universal
     public sealed class UniversalAdditionalCameraData : MonoBehaviour { public bool renderPostProcessing; public AntialiasingMode antialiasing; public AntialiasingQuality antialiasingQuality; }
     public static class CameraExtensions { public static UniversalAdditionalCameraData GetUniversalAdditionalCameraData(this Camera lens) => new UniversalAdditionalCameraData(); }
 }
+
+namespace SpaceDragon
+{
+    /// <summary>The meter never records the player's film.</summary>
+    public static class OfflineFilm
+    {
+        public static Action<float[]> MixStory;
+        public static bool Requested(string key) => false;
+        public static void Begin() { }
+        public static void Mark(string name) { }
+        public static void Fail(string reason) { }
+        public static void Complete() { }
+    }
+}
