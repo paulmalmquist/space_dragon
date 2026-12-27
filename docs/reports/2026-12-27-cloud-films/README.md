@@ -9,8 +9,10 @@
 | DAYBREAK · `963629259ce4` | [Windows #3](https://github.com/paulmalmquist/space_dragon/actions/runs/52057192393) | 12 | All three recording routes in one player. The Hum passed three live launches. Town Drive and Dogfight hit a listener error at frame zero. |
 | DAYBREAK · `963629259ce4` | [WebGL #7](https://github.com/paulmalmquist/space_dragon/actions/runs/52057315100) | 15 | All 11 beats and three reloads passed in Chromium. [Eight canvas captures](https://github.com/paulmalmquist/space_dragon/tree/lenovo/results/docs/reports/clips/2026-12-27T05-14-15-067Z-DAYBREAK-Unity-WebGL-963629259ce4-first-contact) include the Day 2 map. |
 | ECHO · `e8cb95c454fa` | [Windows #4](https://github.com/paulmalmquist/space_dragon/actions/runs/52062998557) | 10 | All three routes verified in the archive. Town Drive and Dogfight can now mix their live game sounds on the offline clock. |
+| BEACON · `4c2b66fe2edc` | [Windows #5](https://github.com/paulmalmquist/space_dragon/actions/runs/52071619172) | 10 | [Four vehicle pairs and the desktop check](../2026-12-27-beacon/README.md) passed on the Windows software renderer. |
+| APERTURE · `8774d5340173` | [WebGL #8](https://github.com/paulmalmquist/space_dragon/actions/runs/52073839898) | 14 | [Eight screenshots](../2026-12-27-beacon/README.md#aperture-webgl-8) show Play, flight and the saved map after three reloads. |
 
-The 37 build minutes above brought the project to 114 of its 150-minute monthly cap. The three Windows routes share one stamped executable per revision. Each recording job downloads an existing player. WebGL supplies a second check of the chapter. The 60 fps offline capture runs on Windows.
+The 61 build minutes above brought the project to **138 of 150** for the month. All three ECHO movies used Windows #4 and required no further Unity builds. The three Windows routes share one stamped executable per revision. Each recording job downloads an existing player. WebGL supplies a second check of the chapter. The 60 fps offline capture runs on Windows.
 
 ## How to read a film
 
@@ -64,3 +66,23 @@ Unity 6000.6.7f1 recorded 9,959 pictures at 960 × 540 and 7,967,200 stereo samp
 The archive parts, reconstructed movie, published receipt and a fresh Git LFS download at `103e96e` passed their hash checks. The 77,018,208-byte MP4 has SHA-256 `edb964d271bb3c350d20fc416a46465e2602a7bb828ab049dd7cc601f96e2104`.
 
 The two chapter soundtracks also line up. After decoding each movie to mono at 48 kHz, the first second at every marker after the silent title had its strongest cross-correlation at zero samples of delay. The lowest normalized correlation across those 28 windows was 0.998. This checks repeatability between captures.
+
+## ECHO · Town Drive
+
+[Play the movie](https://github.com/paulmalmquist/space_dragon/raw/lenovo/results/docs/reports/clips/2026-12-27T08-28-31-433Z-ECHO-Unity-Windows-e8cb95c454fa-town-drive-60fps/ECHO-Unity-Windows-e8cb95c454fa-town-drive-60fps.mp4) · [Contact sheet and receipt](https://github.com/paulmalmquist/space_dragon/tree/lenovo/results/docs/reports/clips/2026-12-27T08-28-31-433Z-ECHO-Unity-Windows-e8cb95c454fa-town-drive-60fps) · [Recorder run](https://github.com/paulmalmquist/space_dragon/actions/runs/52067605444)
+
+The trip starts in the hall and ends back at the Jog Road checkpoint with the piece saved once. The film retains all 14 events. Unity continued to simulate through three cuts on the open road. Each retained step lasts 1/60 second.
+
+| Time | Picture and sound |
+| --- | --- |
+| 0:00–0:23 | Walk to the van, board and steer out. At frame 1,282 the steering spring moved in the cabin view. |
+| 0:23–0:49 | Stop at the sign and pass both road checkpoints. The exterior engine gives way to quieter cabin sound. |
+| 0:49–1:22 | Turn into the store, park and get out. |
+| 1:22–1:48 | Walk through the garden center. The piece leaves the shelf at frame 6,364 with the pickup chime. |
+| 1:48–2:57 | Return to the van, reboard and drive out. The game verifies the saved position, heading, clock, checkpoint and zero speed on Jog Road at frame 10,555. |
+
+Windows #4 rendered 10,646 pictures at 960 × 540 and 8,516,800 stereo sample pairs at 48 kHz. Both streams run **177.433 seconds**. The recorder took 7,828 seconds of wall time. All timestamps passed. The full decode showed no blank frames or silent 1/60-second intervals at the −75 dBFS threshold. The longest still lasted 1.25 seconds at the final stop.
+
+The [game mix](../../../tools/unity/cloud/README.md#sound-on-the-recording-runner) measured −35.2 dBFS RMS and −7.7 dBFS peak. The one-second exterior sample at 0:35 measured −32.4 dBFS, dropping to −39.3 dBFS in the cabin at 0:37. Speed and location also change across the cut. Use a matched replay to isolate cabin attenuation. The offline mix approximates spatial filtering.
+
+The four download archives, assembled movie and public Git LFS download at `be58d93c` passed verification. The 83,646,765-byte MP4 has SHA-256 `abeffe082b97702f6a3066ab2f21e83d7441e00d09f328c1a7a6d510512b17e5`. This is the first complete baseline for TD-12. A before-and-after comparison requires a second take.
