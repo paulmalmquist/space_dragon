@@ -273,8 +273,11 @@ namespace SpaceDragon.FirstContact
             Speech(seconds);
             Attention();
             Ground(seconds);
-            Hands();
-            cast.Tick(seconds);
+            // Joined hands go where the shoulders are now. Placed from where they were a frame ago, they flutter whenever one frame takes longer than the next.
+            if (!StoryMoves.HeldThings) Hands();
+            cast.Bodies(seconds);
+            if (StoryMoves.HeldThings) Hands();
+            cast.Limbs(seconds);
             for (int i = 0; i < after.Count; i++) after[i]();
             if (Watched) Jumps(seconds);
             foreach (var suit in suits.Values) suit.Tick(seconds, calm);

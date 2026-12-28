@@ -95,7 +95,7 @@ namespace SpaceDragon.FirstContact
             Vector3 Way(Vector3 v) => fingers * v.x + palm * v.y + thumb * v.z;
 
             // Palms meet first. The fingers close once both hands are there.
-            bool there = p.weight > .9f && (big.Bone(l + "Hand").position - p.target).sqrMagnitude < .0005f && (small.Bone(r + "Hand").position - q.target).sqrMagnitude < .0005f;
+            bool there = p.weight > .9f && q.weight > .9f && p.behind < .022f && q.behind < .022f;
             one.near = Mathf.MoveTowards(one.near, there || one.near > .3f ? 1 : 0, step / .32f);
             float closed = Ease(one.near);
             var between = Way(grasp.wrist) + palm * (.045f * (1 - closed));

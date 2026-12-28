@@ -16,13 +16,14 @@ namespace SpaceDragon.FirstContact.Tests
         public sealed class Fault { public string what; public float size; public double at; public string scene, during; public override string ToString() => $"{size,6:F2} at {at,6:F2} s in {scene} ({what}, {during})"; }
 
         private static readonly string[] Joints = { "Pelvis", "Head", "L Hand", "R Hand", "L Foot", "R Foot", "L Calf", "R Calf", "L Forearm", "R Forearm", "L Toe0", "R Toe0", "L Finger1", "R Finger1" };
-        private static readonly FieldInfo Stack = typeof(StoryRig).GetField("stack", BindingFlags.NonPublic | BindingFlags.Instance);
+        private static FieldInfo Own(string field) => typeof(StoryRig).GetField(field, BindingFlags.NonPublic | BindingFlags.Instance);
+        private static readonly FieldInfo Stack = Own("stack"), Gesture = Own("gestureWeight"), LastGesture = Own("lastGestureWeight");
 
         private readonly StoryRig rig; private readonly Footfalls steps; private readonly Soles soles; private readonly Func<Vector3, float> floor; private readonly StoryMotion motion; private readonly Quaternion[] spare;
         private readonly Transform[] joint;
         private Vector3[] now = new Vector3[2 * Soles.Points], last = new Vector3[2 * Soles.Points];
         private readonly Vector3[] was = new Vector3[Joints.Length], by = new Vector3[Joints.Length];
-        private readonly Transform chest; private readonly Transform[] shoulder; private readonly Vector3[] socket;      // where each collarbone belongs, seen from the chest
+        private readonly Transform chest; private readonly Transform[] shoulder, arm; private readonly Vector3[] socket;      // where each collarbone belongs, seen from the chest
         private Vector3 lastRoot; private float lastYaw, turn; private int seen;
         private readonly float[] run = new float[2];
         private readonly Vector3[] palm = new Vector3[2];                                                              // each hand, seen from the chest
@@ -46,6 +47,16 @@ namespace SpaceDragon.FirstContact.Tests
         /// centimetres down. That is what a leg does to reach a foot it has left too far behind. For a grown-up's size, so that children count the same.
         /// </summary>
         public Fault worstSink = new Fault { what = "" }; public float sunk;
+        /// <summary>
+        /// Arms that nothing guides, with no gesture playing. The fastest such a hand went, seen from the chest: a swing keeps time with the square root of
+        /// the leg, so that is what makes children count the same. And how far out to the side an elbow was at a walking pace, with the seconds it was over
+        /// 12 centimetres, for a grown-up's size.
+        /// </summary>
+        public Fault worstLoose = new Fault { what = "" }, worstElbow = new Fault { what = "" }; public float wings;
+        /// <summary>The most often anything turned back within half a second, and the seconds something trembled. Hands always count, the rest of the body while it isn't walking.</summary>
+        public Fault worstTremble = new Fault { what = "" }; public float trembling;
+        private static readonly int[] Shaken = { 2, 3, 0, 1, 6, 7 };                                                   // hands, hips, head and knees, then both heels and tips
+        private readonly Trembles[] shaken = Enumerable.Range(0, Shaken.Length + 4).Select(_ => new Trembles()).ToArray(); private float rested;
         /// <summary>The furthest one foot slid while it stayed down.</summary>
         public Fault worstSlide = new Fault { what = "" }, worstPop = new Fault { what = "" }, worstTurn = new Fault { what = "" }, deepest = new Fault { what = "" }, highest = new Fault { what = "" }, worstShoulder = new Fault { what = "" }, worstHand = new Fault { what = "" };
         public readonly List<Fault> pops = new List<Fault>(), slides = new List<Fault>(), turns = new List<Fault>();
@@ -54,7 +65,7 @@ namespace SpaceDragon.FirstContact.Tests
         {
             this.rig = rig; this.floor = floor; this.motion = motion; spare = new Quaternion[motion.bones.Length]; steps = new Footfalls(rig, body, motion); soles = new Soles(rig);
             joint = new Transform[Joints.Length]; for (int i = 0; i < joint.Length; i++) joint[i] = rig.Bone(Joints[i]);
-            chest = rig.Bone("Spine2"); shoulder = new[] { rig.Bone("L Clavicle"), rig.Bone("R Clavicle") };
+            chest = rig.Bone("Spine2"); shoulder = new[] { rig.Bone("L Clavicle"), rig.Bone("R Clavicle") }; arm = new[] { rig.Bone("L UpperArm"), rig.Bone("R UpperArm") };
             socket = new[] { "L Clavicle", "R Clavicle" }.Select(part => Quaternion.Inverse(rig.RestTurn("Spine2")) * (rig.RestPlace(part) - rig.RestPlace("Spine2"))).ToArray();
         }
 
@@ -155,16 +166,31 @@ namespace SpaceDragon.FirstContact.Tests
                 if (seen > 1) { float pop = (d - by[k]).magnitude * 100; if (pop > worstPop.size) worstPop = Make(Joints[k], pop); if (pop > .8f) pops.Add(Make(Joints[k], pop)); }
                 was[k] = p; by[k] = d;
             }
+            rested = rig.speed > .05f * soles.scale ? 0 : rested + seconds; int most = 0; string which = "";
+            for (int k = 0; k < shaken.Length; k++)
+            {
+                if (seen == 0 || k > 1 && rested < .5f) { shaken[k].Forget(); if (k > 1 && rested < .5f) continue; }
+                int often = shaken[k].Watch(k < Shaken.Length ? joint[Shaken[k]].position : now[(k - Shaken.Length) / 2 * Soles.Points + (k - Shaken.Length) % 2 * 3], at, soles.scale);
+                if (often > most) { most = often; which = k < Shaken.Length ? Joints[Shaken[k]] : new[] { "left heel", "left tip", "right heel", "right tip" }[k - Shaken.Length]; }
+            }
+            if (most >= Trembles.Many) trembling += seconds; if (most > worstTremble.size) worstTremble = Make(which, most);
             for (int side = 0; side < 2; side++)
             {
                 float off = (Quaternion.Inverse(chest.rotation) * (shoulder[side].position - chest.position) - socket[side]).magnitude * 100;
                 if (off > worstShoulder.size) worstShoulder = Make("shoulder out of its socket", off);
             }
+            bool gestures = (float)Gesture.GetValue(rig) > 0 || (float)LastGesture.GetValue(rig) > 0, strolls = rig.speed > .25f * soles.scale && rig.speed * rig.speed < .5f * 9.81f * rig.leg;
             for (int side = 0; side < 2; side++)
             {
                 // A hand the scene guides (reaching, pointing, holding, carrying) goes no faster than a person's would. Fast for its size, seen from the chest.
                 var p = Quaternion.Inverse(chest.rotation) * (joint[side == 0 ? 2 : 3].position - chest.position); var reach = side == 0 ? rig.left : rig.right;
                 if (seen > 0 && (reach.weight > 0 || reach.goal > 0)) { float fast = (p - palm[side]).magnitude / seconds / (rig.leg / .8f); if (fast > worstHand.size) worstHand = Make(side == 0 ? "left hand" : "right hand", fast); }
+                else if (seen > 0 && !gestures)
+                {
+                    float fast = (p - palm[side]).magnitude / seconds / Mathf.Sqrt(rig.leg / .8f); if (fast > worstLoose.size) worstLoose = Make(side == 0 ? "left hand" : "right hand", fast);
+                    float wide = Vector3.Dot(joint[side == 0 ? 8 : 9].position - arm[side].position, side == 0 ? -rig.root.right : rig.root.right) * 100 / soles.scale;
+                    if (strolls) { if (wide > 12) wings += seconds; if (wide > worstElbow.size) worstElbow = Make(side == 0 ? "left elbow" : "right elbow", wide); }
+                }
                 palm[side] = p;
             }
             if (seen == 0) run[0] = run[1] = stood[0] = stood[1] = 0;
