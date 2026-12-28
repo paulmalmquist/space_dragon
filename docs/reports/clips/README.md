@@ -22,6 +22,12 @@ These are scripted captures. Match the scene, engine and revision before compari
 
 All captures below are ordered by recording time (UTC). A newer screenshot does not replace an older video.
 
+## Dogfight · close breakup · DAYSTAR · Unity Windows · 2026-12-28
+
+**[Default and thinner sparks](https://github.com/paulmalmquist/space_dragon/raw/lenovo/results/docs/reports/clips/2026-12-28-daystar-breakup-3bbf18f/review.mp4)**
+
+30.0 seconds · 30 fps · game audio · [3bbf18f7bd82](https://github.com/paulmalmquist/space_dragon/commit/3bbf18f7bd820aef54c101594c297550cdbdbb1e)
+
 ## Dogfight · orbital movement · DAYSTAR · Unity Windows · 2026-12-28
 
 **[Default and moving ground](https://github.com/paulmalmquist/space_dragon/raw/lenovo/results/docs/reports/clips/2026-12-28-daystar-travel-3bbf18f/review.mp4)**

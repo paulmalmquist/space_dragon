@@ -33,3 +33,7 @@ The original 1,844-frame movie plays straight through at 60 fps. In the comparis
 ## [Dogfight · movement over Earth](https://github.com/paulmalmquist/space_dragon/raw/lenovo/results/docs/reports/clips/2026-12-28-daystar-travel-3bbf18f/review.mp4)
 
 **REVIEWED** the same 30-second path with `-dogfightNewLooks travel` on the right. Changes are subtle from this angle. Several banks point the camera away from the planet. Verified 900 frames and AAC, with no restarts or player errors. No default change.
+
+## [Dogfight · breakup in combat](https://github.com/paulmalmquist/space_dragon/raw/lenovo/results/docs/reports/clips/2026-12-28-daystar-breakup-3bbf18f/review.mp4)
+
+**REVIEWED** two 30-second excerpts from the reactive pilot on the same player. The standard path scored no kills, so these use `-phase0Route dogfight`. The control reached six kills near 30 seconds and the thin-sparks preview reached five. The timing diverges. This is a gameplay comparison, unsuitable for a pixel-by-pixel verdict on spark width. Both runs completed with no logged player errors. Kept opt-in.

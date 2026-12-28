@@ -1,0 +1,20 @@
+{
+  "commit": "3bbf18f7bd820aef54c101594c297550cdbdbb1e",
+  "codeWord": "DAYSTAR",
+  "engine": "Unity Windows",
+  "scene": "review",
+  "subject": "breakup",
+  "video": "review.mp4",
+  "sha256": "3e12c4e36091de3ca7abf722db3de568b429c69ab520196a40dd83fd836e8a82",
+  "madeAt": "2026-12-28T14:57:24.449Z",
+  "frames": 900,
+  "fps": 30,
+  "audio": true,
+  "guid": "948c88643612491aae167b884eea423b",
+  "route": "dogfight",
+  "path": "reactive-pilot",
+  "sourceSha256": [
+    "821dde301f5a956fe565fc54bb1eb3cea312f420d28efd9ff39f67554962e9e8",
+    "e4c9f55ff920e95bd261e731d06f84b9296ff70ea530e765eeb9260bef28d0ec"
+  ]
+}
