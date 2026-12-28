@@ -26,10 +26,15 @@ namespace SpaceDragon.FirstContact.Tests
         private Vector3 lastRoot; private float lastYaw, turn; private int seen;
         private readonly float[] run = new float[2];
 
-        /// <summary>Metres that weight-bearing feet slid, and metres walked.</summary>
+        /// <summary>Metres that weight-bearing feet slid, and metres walked or run.</summary>
         public float slid, walked;
         /// <summary>Seconds of foot time on the floor.</summary>
         public float planted;
+        /// <summary>How often a foot was put down, carried weight and was lifted again. <see cref="slides"/> has the times it moved over two centimetres meanwhile.</summary>
+        public int plants;
+        private readonly float[] stood = new float[2];
+        /// <summary>Whether each foot is on the floor and carries weight, on the last frame.</summary>
+        public readonly bool[] bears = new bool[2];
         /// <summary>Seconds of walking, and the part of them with no foot standing still on the floor. A walk always has one; only a run has both feet in the air.</summary>
         public float walking, adrift;
         /// <summary>Steps taken while walking, and the ones among them that went forward only a little before the foot went back again.</summary>
@@ -72,17 +77,21 @@ namespace SpaceDragon.FirstContact.Tests
             Vector3 root = rig.root.position, ahead = rig.root.forward; float yaw = Mathf.Atan2(ahead.x, ahead.z) * Mathf.Rad2Deg;
             bool moved = (root - lastRoot).magnitude > Mathf.Max(.25f, 14 * seconds);          // set down somewhere else
             if (cut || moved) seen = 0;
+            bears[0] = bears[1] = false;
             if (seconds <= 0) return;
             Fault Make(string what, float size) => new Fault { what = what, size = size, at = at, scene = scene, during = $"{rig.name} {rig.Playing} {rig.speed:F1} m/s" };
             if (seen > 0)
             {
-                bool walks = rig.speed > .25f * soles.scale && rig.Playing != rig.gaitRun && rig.leftFoot.weight <= 0 && rig.rightFoot.weight <= 0, stands = false;
+                bool goes = rig.speed > .25f * soles.scale && rig.leftFoot.weight <= 0 && rig.rightFoot.weight <= 0, walks = goes && rig.Playing != rig.gaitRun, stands = false;
                 for (int foot = 0; foot < 2; foot++)
                 {
                     // The scene itself puts this foot somewhere: a rung, a rail, out in front on a slippery slope.
                     if ((foot == 0 ? rig.leftFoot : rig.rightFoot).weight > 0) { run[foot] = 0; continue; }
                     float speed = soles.Still(now, last, foot, seconds, floor, out float low), weight = Weight(foot);
                     bool down = low < .025f * soles.scale; stands |= down && speed < .25f;
+                    bears[foot] = down && weight >= .5f;
+                    if (bears[foot]) stood[foot] += seconds;
+                    else { if (stood[foot] > .1f) plants++; stood[foot] = 0; }
                     if (!down || weight < .5f) { if (run[foot] > .02f) slides.Add(Make(foot == 0 ? "left foot" : "right foot", run[foot] * 100)); run[foot] = 0; if (weight < .99f) continue; }
                     if (weight > .99f && low < .12f) { if (low * 100 < deepest.size) deepest = Make("sole under the floor", low * 100); if (low * 100 > highest.size) highest = Make("sole over the floor", low * 100); }
                     if (!down) continue;
@@ -103,7 +112,7 @@ namespace SpaceDragon.FirstContact.Tests
                     if (!float.IsNaN(swung)) { if (going[foot] > 0) taken++; if (swung < .14f * soles.scale) stutters.Add(Make(foot == 0 ? "left foot" : "right foot", swung * 100)); }
                     turnedAt[foot] = furthest[foot]; furthest[foot] = reach; going[foot] = -going[foot];
                 }
-                Vector3 along = root - lastRoot; along.y = 0; walked += along.magnitude;
+                Vector3 along = root - lastRoot; along.y = 0; if (goes) walked += along.magnitude;
                 float turning = Mathf.DeltaAngle(lastYaw, yaw) / seconds;
                 if (seen > 1)
                 {
@@ -124,7 +133,7 @@ namespace SpaceDragon.FirstContact.Tests
                 float off = (Quaternion.Inverse(chest.rotation) * (shoulder[side].position - chest.position) - socket[side]).magnitude * 100;
                 if (off > worstShoulder.size) worstShoulder = Make("shoulder out of its socket", off);
             }
-            if (seen == 0) run[0] = run[1] = 0;
+            if (seen == 0) run[0] = run[1] = stood[0] = stood[1] = 0;
             seen++;
             (now, last) = (last, now); lastRoot = root; lastYaw = yaw;
         }
