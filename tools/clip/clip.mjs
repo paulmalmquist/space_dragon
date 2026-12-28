@@ -304,8 +304,14 @@ function captureKind(e) {
       [e.before, e.after].every(s => /^[a-f0-9]{7,40}$/.test(s?.commit)))
     return 'comparison';
   if (!comparison && /^[a-f0-9]{40}$/.test(e.commit) && /^[A-Z]{3,12}$/.test(e.codeWord)) {
-    if (e.scene === 'slot-review' && e.engine === 'Unity Windows' && !e.video &&
-        e.comparisons?.length === 4 && ['traffic.sedan', 'traffic.suv', 'traffic.van', 'dogfight.fighter'].every((slot,i) => {
+    const photographed = {
+      'slot-review': ['traffic.sedan', 'traffic.suv', 'traffic.van', 'dogfight.fighter'],
+      // Only the street props that the player has on.
+      'street-review': ['street.mailbox', 'street.bin', 'street.pole', 'street.fence', 'garden.fence']
+        .filter(slot => e.comparisons?.some(pair => pair?.slot === slot)),
+    }[e.scene];
+    if (photographed?.length && e.engine === 'Unity Windows' && !e.video &&
+        e.comparisons?.length === photographed.length && photographed.every((slot,i) => {
           const pair = e.comparisons[i];
           const name = e.codeWord + '-Unity-Windows-' + e.commit.slice(0,12) + '-' + slot;
           return pair?.slot === slot && pair.original === name+'.v0.png' && pair.candidate === name+'.v1.png';
@@ -355,10 +361,12 @@ export function clipIndex(entries, slug) {
     const kind = kinds.get(e);
     if (kind === 'photos') {
       const label = [e.codeWord, e.engine, e.commit.slice(0,12)].join(' · ');
+      const street = e.scene === 'street-review';
       return [
-        '## Town Drive and Dogfight · ' + label, '',
-        'Same player and camera for both versions. Candidates remain off in normal play.', '',
-        '| Vehicle | Original | Candidate |', '| --- | --- | --- |',
+        (street ? '## Town Drive street props · ' : '## Town Drive and Dogfight · ') + label, '',
+        'Same player and camera for both versions. ' +
+          (street ? 'These candidates are on in normal play.' : 'Candidates remain off in normal play.'), '',
+        (street ? '| Prop' : '| Vehicle') + ' | Original | Candidate |', '| --- | --- | --- |',
         ...e.comparisons.map(({slot,original,candidate}) =>
           '| '+slot+' | !['+label+' · original]('+e.folder+'/'+original+') | !['+label+' · candidate]('+e.folder+'/'+candidate+') |'),
         '', 'Map data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright) · ' +
@@ -485,7 +493,7 @@ function refreshIndex(target, slug) {
   const root = join(target, CLIPS_DIR);
   const entries = [];
   for (const folder of readdirSync(root)) {
-    for (const record of ['side-by-side.json', 'first-contact.json', 'offline.json', 'slot-review.json', 'playground.json', 'boarding.json', 'town-teaser.json']) {
+    for (const record of ['side-by-side.json', 'first-contact.json', 'offline.json', 'slot-review.json', 'street-review.json', 'playground.json', 'boarding.json', 'town-teaser.json']) {
       const file = join(root, folder, record);
       if (existsSync(file)) entries.push({ ...load(file), folder });
     }

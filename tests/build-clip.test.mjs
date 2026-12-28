@@ -100,6 +100,19 @@ test('a matched set of vehicle photos leaves the video index alone', () => {
   assert.throws(() => clipIndex([{...entry,comparisons:comparisons.slice(1)}], 'example/game'));
 });
 
+test('street props are listed when their player has them on', () => {
+  const pair = slot => ({ slot, original:'ECLIPSE-Unity-Windows-bbbbbbbbbbbb-'+slot+'.v0.png',
+    candidate:'ECLIPSE-Unity-Windows-bbbbbbbbbbbb-'+slot+'.v1.png' });
+  const entry = { folder:'props', engine:'Unity Windows', scene:'street-review', codeWord:'ECLIPSE',
+    commit:'b'.repeat(40), madeAt:'2026-12-28T12:00:00.000Z', comparisons:['street.bin','garden.fence'].map(pair) };
+  const index = clipIndex([entry], 'example/game');
+  assert.match(index, /## Town Drive street props · ECLIPSE/);
+  assert.match(index, /street\.bin\.v0\.png/);
+  assert.match(index, /garden\.fence\.v1\.png/);
+  for (const comparisons of [[], [pair('street.bin'), pair('street.bin')], [pair('dogfight.fighter')], [{...pair('street.bin'),candidate:'other.png'}]])
+    assert.throws(() => clipIndex([{...entry,comparisons}], 'example/game'));
+});
+
 test('labels say before or after, the code word, engine and commit', () => {
   const clip = { commit: 'abcdef1234567', codeWord: 'COMET', filmedAt: '2026-12-26T22:00:00Z' };
   assert.equal(labelLines('BEFORE', clip), 'BEFORE  COMET · Dogfight · Unity Windows\nabcdef1  2026-12-26');

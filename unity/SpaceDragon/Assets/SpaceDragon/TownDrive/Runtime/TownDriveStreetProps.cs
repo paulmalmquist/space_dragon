@@ -31,6 +31,34 @@ namespace SpaceDragon.TownDrive.Runtime
         /// <summary>A static model with its front towards `front` and no collider. Null means: draw today's shape.</summary>
         public static GameObject Place(string slot, Transform parent, Vector3 at, Vector3 front)
         {
+            var prop = Load(slot, parent, at, front);
+#if UNITY_STANDALONE_WIN && !UNITY_EDITOR
+            Offer(slot, parent, at, front, prop);
+#endif
+            return prop;
+        }
+
+#if UNITY_STANDALONE_WIN && !UNITY_EDITOR
+        /// <summary>What a review run photographs: the first prop of the kind it asks for. While the old shape
+        /// shows, `place` is an empty stand-in at the same spot, so both pictures have the same camera.</summary>
+        internal static (string slot, Transform place, bool replaced) Photo;
+
+        static void Offer(string slot, Transform parent, Vector3 at, Vector3 front, GameObject prop)
+        {
+            if (Photo.place || !SlotPhoto.Wants(slot)) return;
+            var place = prop ? prop.transform : new GameObject(slot + " (old shape)").transform;
+            if (!prop)
+            {
+                place.SetParent(parent, false);
+                place.localPosition = at;
+                place.localRotation = Quaternion.LookRotation(front, Vector3.up);
+            }
+            Photo = (slot, place, prop);
+        }
+#endif
+
+        static GameObject Load(string slot, Transform parent, Vector3 at, Vector3 front)
+        {
 #if UNITY_EDITOR || UNITY_STANDALONE_WIN
             if (!Wanted(slot, Environment.GetCommandLineArgs())) return null;
 #endif

@@ -13,6 +13,15 @@ namespace SpaceDragon.TownDrive.Runtime
 
         private void LateUpdate()
         {
+            var (kind, place, swapped) = TownDriveStreetProps.Photo;
+            if (place && ready && SlotPhoto.Wants(kind))
+            {
+                streetscape?.Tick(place.position);
+                planting?.Tick(place.position, false);
+                if (kind == TownDriveStreetProps.GardenFence) storefront?.Show(true);
+                SlotPhoto.Subject(kind, kind, place, driveCamera, swapped);
+                return;
+            }
             // RenderPopulation has assigned the traffic ID, pose, paint, rack and brake state.
             var (slot, model, replaced) = photoSubject;
             if (model == null || !ready || !model.gameObject.activeInHierarchy) return;

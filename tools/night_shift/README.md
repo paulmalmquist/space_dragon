@@ -50,6 +50,7 @@ python tools/night_shift/shift.py undo street.pole
 ```
 
 - `on` refuses a prop without a win. [test_street.py](test_street.py) checks the list again on every push: the model that is on must be the exact one that won.
+- `on` also refuses a model that has since scored worse than the old shape in a real build ([judged.json](../screenshot_judge/judged.json)). The [screenshot judge](../screenshot_judge/README.md) switches such a prop off by itself after a cloud run. Newer pictures of the same model, or a changed model with a new vote, clear it.
 - [TownDriveStreetPropsImport.cs](../../unity/SpaceDragon/Assets/SpaceDragon/TownDrive/Editor/TownDriveStreetPropsImport.cs) brings in whatever is on when the Town Drive scene is set up. If a model won't import, the game draws today's shape and the build log says why.
 - `SpaceDragon.exe -oldStreetProps` shows today's shapes for a comparison. Name some to change only those: `-oldStreetProps street.pole,street.bin`.
 - `dotnet test tools/unity/street-props/tests/StreetPropsTests.csproj` runs the import and the placement on the real models, without Unity.

@@ -214,7 +214,11 @@ namespace UnityEditor
     public static class AssetDatabase
     {
         public static bool IsValidFolder(string path) => Directory.Exists(path);
-        public static bool DeleteAsset(string path) { Directory.Delete(path, true); return true; }
+        public static bool DeleteAsset(string path)
+        {
+            if (File.Exists(path)) File.Delete(path); else Directory.Delete(path, true);
+            return true;
+        }
         public static void Refresh(ImportAssetOptions options) { }
 
         /// <summary>The model a .gltf describes. Like glTFast, it mirrors x, because Unity's space is left-handed.</summary>
@@ -271,6 +275,12 @@ namespace UnityEditor
             return Saved[path] = root.Copy();
         }
     }
+}
+
+namespace SpaceDragon.Editor
+{
+    // The real one is ContactWebMaterials.cs. It makes web materials, so it does nothing in a Windows build.
+    internal static class ContactWebMaterials { public static void Bind(UnityEngine.GameObject root, string folder) { } }
 }
 
 namespace SpaceDragon.TownDrive.Editor

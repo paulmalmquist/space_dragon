@@ -1,25 +1,24 @@
 """Screenshot judge: scores build screenshots on lighting, shadow contact and texture detail.
 
-It reads the folders a cloud or Lenovo build writes under docs/reports/clips (each holds a
-first-contact.json with its screenshots and any original/candidate pairs), then
+It reads the folders that builds write (docs/reports/clips on lenovo/results, or one run's own pictures), then
 
-  * scores every screenshot 0-100 on three things,
-  * compares the same shot across builds, oldest first, and flags a drop,
-  * for each asset swap pair (slot.v0 beside slot.v1, same camera) scores only the part of the
-    picture that changed, and says whether the new model WINS, LOSES or is MIXED.
+  * scores every screenshot,
+  * compares the same shot from one build to the next and lists what got worse, and
+  * for each asset swap (the old shape and the new model, from one player and one camera) scores the part of the
+    picture that changed, and says whether the new model WINS, LOSES, is MIXED or is a TIE.
 
-The judge can only switch a swap off, never on: a LOSE on a slot that is on runs
-`shift.py undo <slot>` when --apply is given. Turning a model on still needs its blind vote.
-These are pixel measures, not taste. They catch the things they name (a floating model with no
-shadow under it, a burnt-out or murky frame, a flat untextured surface) and nothing else.
+With --apply, a swap that loses is switched off if it's on, and the newest verdict on each model goes into judged.json.
+The night shift won't switch that model on again until a newer pair of pictures does better. The judge never switches
+anything on: that takes a blind vote.
 
-    python3 tools/screenshot_judge/judge.py <clips-folder> [--out report.md] [--json out.json] [--apply]
+    python3 tools/screenshot_judge/judge.py <folder> [--out report.md] [--json scores.json] [--apply]
 
-Needs Python 3.10+, NumPy and Pillow.
+Needs Python 3.10+, NumPy and Pillow. looks.py explains the three scores, views.py finds the cameras.
 """
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import subprocess
 import sys
@@ -28,328 +27,284 @@ from pathlib import Path
 import numpy as np
 from PIL import Image
 
+import looks
+import views
+from renders import changed, compare, score  # noqa: F401  the helmet and house workshops call these
+
 ROOT = Path(__file__).resolve().parents[2]
-MARGIN = 5.0          # points on a 0-100 scale; smaller differences are a tie
-CAPTION_ROWS = 0.035  # the build stamp along the bottom edge is ignored
-
-# ---------------------------------------------------------------- pixels
-
-
-def load(path: Path) -> np.ndarray:
-    """Linear-ish luminance and RGB in 0..1, with the caption strip at the bottom cut off."""
-    rgb = np.asarray(Image.open(path).convert('RGB'), dtype=np.float32) / 255.0
-    cut = max(1, int(round(rgb.shape[0] * CAPTION_ROWS)))
-    return rgb[:-cut]
-
-
-def luma(rgb: np.ndarray) -> np.ndarray:
-    return rgb @ np.array([0.2126, 0.7152, 0.0722], dtype=np.float32)
+JUDGED = ROOT / 'tools/screenshot_judge/judged.json'
+GAME = 'assets/game/night-shift'
+MARGIN = 10             # points; anything closer is a tie
+LOST = 20               # what got worse has to outweigh what got better by this much, so a smooth new surface alone can't lose
+NOISE = 8               # levels out of 255; anything closer is the same color
+SAME, OTHER = .002, .9  # less change than this is the same picture, more is another view or moment
+STAYED = .68            # outlines in the same place from one build to the next, or the camera moved
+MOVED = 'it shows another view or moment'
+NAMES = {'lighting': 'lighting', 'shadowContact': 'shadow contact', 'texture': 'texture'}
+RECORDS = ('first-contact.json', 'slot-review.json', 'street-review.json', 'report.json')
 
 
-def blur(img: np.ndarray, radius: int) -> np.ndarray:
-    """Box blur by summed-area table; good enough for local averages."""
-    if radius <= 0:
-        return img
-    pad = np.pad(img, radius + 1, mode='edge')
-    s = pad.cumsum(0).cumsum(1)
-    k = 2 * radius + 1
-    out = s[k:, k:] - s[:-k, k:] - s[k:, :-k] + s[:-k, :-k]
-    h, w = img.shape
-    return (out / (k * k))[:h, :w]
+class Shot:
+    def __init__(self, path: Path):
+        with Image.open(path) as picture:
+            self.size = picture.size[::-1]
+        self.rgb = looks.load(path)
+        self.y = looks.light(self.rgb)
+        self.l = looks.lightness(self.y)
+        self.all = np.ones(self.y.shape, bool)
 
 
-def clamp(x: float) -> float:
-    return float(max(0.0, min(100.0, x)))
+def difference(a: Shot, b: Shot) -> tuple[np.ndarray | None, str]:
+    """The part that changed, or why the two can't be compared."""
+    if a.size != b.size:
+        return None, 'the pictures have different sizes'
+    area = np.abs(a.rgb.astype(int) - b.rgb).max(2) > NOISE
+    if area.mean() < SAME:
+        return None, 'the pictures are the same'
+    if area.mean() > OTHER:
+        return None, MOVED
+    return area, ''
 
 
-# ---------------------------------------------------------------- the three scores
-
-
-def lighting(y: np.ndarray, mask: np.ndarray | None = None) -> dict:
-    """Good lighting: little burnt-out or crushed area, a full tonal range, and shape in the mid-tones."""
-    v = y[mask] if mask is not None else y.ravel()
-    clipped = float((v > 0.98).mean())
-    crushed = float((v < 0.015).mean())
-    lo, hi = np.percentile(v, [5, 95])
-    spread = float(hi - lo)
-    local = np.abs(y - blur(y, 8))
-    shape = float((local[mask] if mask is not None else local).mean())
-    score = 100 * min(1.0, spread / 0.55) * 0.45 + 100 * min(1.0, shape / 0.035) * 0.35 \
-        + 20 * (1 - min(1.0, (clipped + crushed) / 0.25))
-    return {'score': clamp(score), 'clipped': round(clipped, 4), 'crushed': round(crushed, 4),
-            'range': round(spread, 3), 'midShape': round(shape, 4)}
-
-
-def texture(y: np.ndarray, mask: np.ndarray | None = None) -> dict:
-    """Fine detail: band-pass energy, minus the share of surfaces that are bald (one flat colour)."""
-    fine = np.abs(y - blur(y, 1))
-    tile = 12
-    h, w = (y.shape[0] // tile) * tile, (y.shape[1] // tile) * tile
-    t = fine[:h, :w].reshape(h // tile, tile, w // tile, tile).mean((1, 3))
-    lit = blur(y, 6)[:h, :w].reshape(h // tile, tile, w // tile, tile).mean((1, 3))
-    use = lit > 0.04  # pitch black reads as bald whatever the art is
-    if mask is not None:
-        m = mask[:h, :w].reshape(h // tile, tile, w // tile, tile).mean((1, 3)) > 0.5
-        use &= m
-    if use.sum() < 20:  # too little lit surface to say anything
-        return {'score': None, 'detail': None, 'bald': None, 'tiles': int(use.sum())}
-    rel = t[use] / np.maximum(lit[use], 0.04)  # detail relative to brightness, so a dark room isn't punished
-    bald = float((rel < 0.012).mean())
-    detail = float(np.median(rel))
-    score = 100 * min(1.0, detail / 0.06) * 0.7 + 30 * (1 - bald)
-    return {'score': clamp(score), 'detail': round(detail, 4), 'bald': round(bald, 3), 'tiles': int(use.sum())}
-
-
-def contact(y: np.ndarray, mask: np.ndarray | None = None, limit: np.ndarray | None = None) -> dict:
-    """Shadow contact: under the bottom edge of things, the floor should get darker right at the edge.
-
-    For each column, the lowest strong horizontal edge inside the area is taken as where an object meets
-    the floor (for a swap, no lower than the changed pixels reach in that column, so a rug edge below
-    the model isn't mistaken for it). Floor brightness 2-10 px below it is compared with 18-40 px below. A grounded object darkens
-    the near band (ratio well under 1); a floating one leaves it the same (about 1) or lighter."""
-    h, w = y.shape
-    gy = np.abs(np.diff(blur(y, 1), axis=0))
-    rows = np.arange(h - 1)
-    area = mask[:-1] if mask is not None else np.ones_like(gy, dtype=bool)
-    strong = gy > 0.04
-    strong = strong & np.roll(strong, 1, 1) & np.roll(strong, -1, 1) & area  # an edge, not a speck of grain
-    ratios = []
-    step = max(1, w // 256)
-    for x in range(0, w, step):
-        hits = rows[strong[:, x]]
-        if limit is not None:
-            if limit[x] < 0:
-                continue
-            hits = hits[hits <= limit[x] + 4]
-        if not hits.size:
+def verdict(was: dict, now: dict) -> dict:
+    by, gain, loss = {}, 0., 0.
+    for name in NAMES:
+        if was[name] is None or now[name] is None:
+            by[name] = 'not measured'
             continue
-        edge = int(hits.max())
-        if edge + 40 >= h:
+        step = now[name] - was[name]
+        by[name] = 'better' if step > MARGIN else 'worse' if step < -MARGIN else 'same'
+        gain += step if step > MARGIN else 0
+        loss -= step if step < -MARGIN else 0
+    word = 'LOSES' if loss - gain > LOST else 'MIXED' if loss else 'WINS' if gain else 'TIE'
+    result = {'verdict': word, 'by': by, 'was': was, 'now': now}
+    if all(v == 'not measured' for v in by.values()):
+        result.update(verdict='NOT COMPARED', why='too little of the picture changed to score')
+    return result
+
+
+def judge_swap(slot: str, original: Path, candidate: Path) -> dict:
+    """The old shape and the new model, from the same player and camera."""
+    a, b = Shot(original), Shot(candidate)
+    area, why = difference(a, b)
+    if area is None:
+        return {'verdict': 'NOT COMPARED', 'why': why}
+    view = views.view(slot)
+    space = bool(view and view.space)
+    # Light and texture are the model's own. The floor counts once, as shadow contact, and a car passing behind not at all.
+    own = area & looks.model(view, a.size, area.shape[0]) if view and view.boxes else area
+
+    def scores(shot: Shot) -> dict:
+        return {'lighting': looks.lighting(shot.l, own, space),
+                'shadowContact': looks.contact(shot.y, view, shot.size) if view and view.boxes else None,
+                'texture': looks.texture(shot.l, own, space)}
+
+    result = verdict(scores(a), scores(b))
+    if looks.pink(b.rgb, own) and not looks.pink(a.rgb, own):
+        result.update(verdict='LOSES', why='part of the new model has no material')
+    return {**result, 'changed': round(float(area.mean()), 4)}
+
+
+def judge_builds(old: Path, new: Path) -> dict:
+    """The same shot in two builds. Nobody recorded what stands where, so only edges that both have are compared."""
+    a, b = Shot(old), Shot(new)
+    area, why = difference(a, b)
+    if area is not None and looks.same_view(a.l, b.l) < STAYED:
+        area, why = None, MOVED
+    if area is None:
+        return {'verdict': 'NOT COMPARED', 'why': why}
+    area = looks.box(area.astype(np.float32), 2, 2) > .5    # not the hairlines that a moment's difference moves
+    near = looks.box(area.astype(np.float32), 20, 20) > .02
+    places = looks.shared_feet(a.l, b.l, near)
+    was, now = ({'lighting': looks.lighting(s.l, area), 'shadowContact': looks.contact_by_eye(s.y, None, places),
+                 'texture': looks.texture(s.l, area)} for s in (a, b))
+    return {**verdict(was, now), 'changed': round(float(area.mean()), 4)}
+
+
+def whole(path: Path) -> dict:
+    s = Shot(path)
+    return {'lighting': looks.lighting(s.l, s.all), 'shadowContact': looks.contact_by_eye(s.y, s.all),
+            'texture': looks.texture(s.l, s.all)}
+
+
+# ---------------------------------------------------------------- what the builds left behind
+
+
+def builds(folder: Path) -> list[dict]:
+    """Every record of screenshots in the folder or one level down, oldest first."""
+    found = []
+    for path in sorted(p for name in RECORDS for p in (*folder.glob(name), *folder.glob('*/' + name))):
+        try:
+            data = json.loads(path.read_text(encoding='utf-8'))
+            stamp = data.get('build') or data    # a browser run's own report keeps its stamp one level down
+            build = {'dir': path.parent, 'word': stamp['codeWord'], 'commit': stamp['commit'], 'madeAt': data['madeAt'],
+                     'engine': data.get('engine') or 'Unity WebGL', 'shots': data.get('screenshots', []), 'pairs': []}
+            for pair in data.get('comparisons') or ():
+                slot = pair['slot'] if '.' in pair['slot'] else 'home.' + pair['slot']
+                build['pairs'].append((slot, pair.get('original') or pair['v0'], pair.get('candidate') or pair['v1']))
+        except (OSError, ValueError, KeyError, TypeError, AttributeError) as error:
+            print(f'Skipped {path}: {type(error).__name__} {error}', file=sys.stderr)
             continue
-        near = y[edge + 2: edge + 10, x].mean()
-        far = y[edge + 18: edge + 40, x].mean()
-        if far < 0.02:
-            continue
-        ratios.append(near / far)
-    if len(ratios) < 8:
-        return {'score': None, 'ratio': None, 'columns': len(ratios)}
-    r = float(np.median(ratios))
-    # 0.6 or darker under the edge scores 100; no darkening (1.0) scores 20; lighter than the floor scores 0.
-    score = 100 - (r - 0.6) / 0.4 * 80 if r >= 0.6 else 100
-    return {'score': clamp(score), 'ratio': round(r, 3), 'columns': len(ratios)}
-
-
-def score(path: Path, mask: np.ndarray | None = None, limit: np.ndarray | None = None) -> dict:
-    y = luma(load(path))
-    return {'lighting': lighting(y, mask), 'shadowContact': contact(y, mask, limit), 'texture': texture(y, mask)}
-
-
-def changed(a: Path, b: Path) -> tuple[np.ndarray | None, np.ndarray | None]:
-    """Where an original and a candidate from the same camera differ, grown a little to take in the floor below,
-    and for each column the lowest changed row (-1 where nothing changed)."""
-    ya, yb = luma(load(a)), luma(load(b))
-    if ya.shape != yb.shape:
-        return None, None
-    d = blur(np.abs(ya - yb), 2) > 0.035
-    if d.mean() < 0.002:
-        return None, None
-    any_col = d.any(0)
-    lowest = np.where(any_col, d.shape[0] - 1 - np.argmax(d[::-1], axis=0), -1)
-    rows, cols = np.nonzero(d)
-    top, bottom = rows.min(), min(ya.shape[0], rows.max() + 48)
-    left, right = max(0, cols.min() - 8), min(ya.shape[1], cols.max() + 9)
-    m = np.zeros_like(d)
-    m[top:bottom, left:right] = True
-    return m, lowest
-
-
-# ---------------------------------------------------------------- verdicts
-
-CRITERIA = ('lighting', 'shadowContact', 'texture')
-
-
-def compare(old: dict, new: dict) -> dict:
-    out, better, worse = {}, [], []
-    for c in CRITERIA:
-        a, b = old[c]['score'], new[c]['score']
-        if a is None or b is None:
-            out[c] = 'unmeasured'
-            continue
-        d = b - a
-        out[c] = 'better' if d > MARGIN else 'worse' if d < -MARGIN else 'tie'
-        (better if d > MARGIN else worse if d < -MARGIN else []).append(c)
-    if worse and not better:
-        verdict = 'LOSES'
-    elif better and not worse:
-        verdict = 'WINS'
-    elif better or worse:
-        verdict = 'MIXED'
-    else:
-        verdict = 'TIE'
-    return {'verdict': verdict, 'by': out, 'better': better, 'worse': worse}
+        paired = {name for _, *both in build['pairs'] for name in both}
+        build['shots'] = [name for name in build['shots'] if name not in paired]
+        if build['shots'] or build['pairs']:
+            found.append(build)
+    return sorted(found, key=lambda b: b['madeAt'])
 
 
 def shot_name(file: str, word: str) -> str:
     """COMET-Unity-WebGL-880decf90008-arrival.png -> arrival"""
-    stem = Path(file).stem
-    parts = stem.split('-')
-    return '-'.join(parts[4:]) if len(parts) > 4 and parts[0] == word else stem
-
-
-def builds(folder: Path) -> list[dict]:
-    found = []
-    for manifest in sorted(folder.glob('*/first-contact.json')) + sorted(folder.glob('*/*.json')):
-        try:
-            data = json.loads(manifest.read_text())
-        except (ValueError, OSError):
-            continue
-        if not isinstance(data, dict) or 'screenshots' not in data or any(b['dir'] == manifest.parent for b in found):
-            continue
-        found.append({'dir': manifest.parent, 'word': data.get('codeWord', '?'), 'madeAt': data.get('madeAt', ''),
-                      'commit': data.get('commit', '')[:12], 'shots': data.get('screenshots', []),
-                      'pairs': data.get('comparisons', [])})
-    return sorted(found, key=lambda b: b['madeAt'])
+    parts = Path(file).stem.split('-')
+    return '-'.join(parts[4:]) if len(parts) > 4 and parts[0] == word else Path(file).stem
 
 
 def judge(folder: Path) -> dict:
-    result = {'builds': [], 'drops': [], 'swaps': []}
-    history: dict[str, tuple[str, dict]] = {}
+    result = {'builds': [], 'changes': [], 'swaps': []}
+    before: dict[tuple, tuple[str, Path]] = {}
     for b in builds(folder):
-        entry = {'word': b['word'], 'madeAt': b['madeAt'], 'commit': b['commit'], 'shots': {}}
-        for f in b['shots']:
-            p = b['dir'] / f
-            if not p.exists():
-                continue
-            name = shot_name(f, b['word'])
-            s = score(p)
-            entry['shots'][name] = s
-            if name in history:
-                was_word, was = history[name]
-                c = compare(was, s)
-                if c['worse']:
-                    result['drops'].append({'shot': name, 'from': was_word, 'to': b['word'], **c,
-                                            'scores': {k: (was[k]['score'], s[k]['score']) for k in CRITERIA}})
-            history[name] = (b['word'], s)
-        result['builds'].append(entry)
-        for pair in b['pairs']:
-            a, c = b['dir'] / pair['original'], b['dir'] / pair['candidate']
-            if not (a.exists() and c.exists()):
-                continue
-            m, lowest = changed(a, c)
-            old, new = score(a, m, lowest), score(c, m, lowest)
-            v = compare(old, new)
-            result['swaps'].append({'build': b['word'], 'slot': pair['slot'], 'area': None if m is None else round(float(m.mean()), 3),
-                                    **v, 'scores': {k: (old[k]['score'], new[k]['score']) for k in CRITERIA},
-                                    'detail': {'original': old, 'candidate': new}})
+        about = {'build': b['word'], 'engine': b['engine'], 'commit': b['commit'][:12], 'madeAt': b['madeAt']}
+        shots = {shot_name(name, b['word']): b['dir'] / name for name in b['shots'] if (b['dir'] / name).is_file()}
+        if shots:
+            result['builds'].append({**about, 'shots': {name: whole(path) for name, path in shots.items()}})
+        for name, path in shots.items():
+            key = (b['engine'], name)
+            if key in before:
+                result['changes'].append({'shot': name, 'engine': b['engine'], 'from': before[key][0], 'to': b['word'],
+                                          **judge_builds(before[key][1], path)})
+            before[key] = (b['word'], path)
+        for slot, original, candidate in b['pairs']:
+            a, c = b['dir'] / original, b['dir'] / candidate
+            missing = [p.name for p in (a, c) if not p.is_file()]
+            result['swaps'].append({'slot': slot, **about, **(
+                {'verdict': 'NOT COMPARED', 'why': 'missing ' + ' and '.join(missing)} if missing
+                else judge_swap(slot, a, c))})
     return result
 
 
 # ---------------------------------------------------------------- switching off
 
 
-def slot_lists() -> dict[str, Path]:
-    found = {}
-    for path in (ROOT / 'assets/game/night-shift').glob('*.json'):
-        try:
-            data = json.loads(path.read_text())
-        except ValueError:
+def model_stamp(card: bytes) -> str:
+    """One fingerprint for a model and all its files. The blind votes are pinned to the same one."""
+    return hashlib.sha256(json.dumps(json.loads(card), sort_keys=True).encode()).hexdigest()
+
+
+def card(slot: str) -> str:
+    return f"{GAME}/v1/{views.BRIEFS[slot]['id']}/license.json"
+
+
+def model_here(slot: str) -> str:
+    return model_stamp((ROOT / card(slot)).read_bytes())
+
+
+def model_in(slot: str, commit: str) -> str | None:
+    """The model that build had, or None if this copy of the repository doesn't have that commit."""
+    shown = subprocess.run(['git', '-C', str(ROOT), 'show', f'{commit}:{card(slot)}'], capture_output=True)
+    return model_stamp(shown.stdout) if shown.returncode == 0 else None
+
+
+def is_on(slot: str) -> bool:
+    for path in sorted((ROOT / GAME).glob('*.json')):
+        data = json.loads(path.read_text(encoding='utf-8'))
+        for row in data.get('slots', []):
+            if row['name'] == slot:
+                return bool(data['enabled'] and row['version'])
+    return False
+
+
+def settle(result: dict, apply: bool) -> list[dict]:
+    """Acts on the newest verdict for each slot. Only a pair of pictures of the model that's here now counts."""
+    newest = {s['slot']: s for s in result['swaps'] if s['verdict'] != 'NOT COMPARED' and s['slot'] in views.BRIEFS}
+    record = json.loads(JUDGED.read_text(encoding='utf-8')) if JUDGED.exists() else {}
+    actions = []
+    for slot, s in newest.items():
+        model = model_in(slot, s['commit'])
+        if model is None:
+            actions.append({'slot': slot, 'done': False, 'action': f"left alone: this copy of the repository doesn't have {s['commit']}, "
+                            'so it can\'t tell which model was photographed'})
             continue
-        for s in data.get('slots', []):
-            found[s['name']] = path
-    return found
-
-
-def full_slot(slot: str, known: dict[str, Path]) -> str | None:
-    if slot in known:
-        return slot
-    hits = [k for k in known if k.split('.', 1)[-1] == slot]
-    return hits[0] if len(hits) == 1 else None
-
-
-def is_on(name: str, path: Path) -> bool:
-    data = json.loads(path.read_text())
-    return bool(data.get('enabled')) and any(s['name'] == name and s['version'] > 0 for s in data['slots'])
-
-
-def switch_off(result: dict, apply: bool) -> list[dict]:
-    known, actions = slot_lists(), []
-    for s in result['swaps']:
-        if s['verdict'] != 'LOSES':
+        if record.get(slot, {}).get('madeAt', '') <= s['madeAt']:
+            record[slot] = {'verdict': s['verdict'], 'model': model,
+                            **{k: s[k] for k in ('build', 'engine', 'commit', 'madeAt', 'was', 'now')},
+                            **({'why': s['why']} if 'why' in s else {})}
+        if record[slot]['verdict'] != 'LOSES':
             continue
-        name = full_slot(s['slot'], known)
-        if name is None:
-            actions.append({'slot': s['slot'], 'action': 'unknown slot, nothing changed'})
-        elif not is_on(name, known[name]):
-            actions.append({'slot': name, 'action': 'already off'})
-        elif apply:
-            run = subprocess.run([sys.executable, str(ROOT / 'tools/night_shift/shift.py'), 'undo', name],
-                                 capture_output=True, text=True)
-            actions.append({'slot': name, 'action': 'switched off' if run.returncode == 0 else f'undo failed: {run.stderr.strip()[:200]}'})
+        if not is_on(slot):
+            action, done = 'already off', True
+        elif record[slot]['model'] != model_here(slot):
+            action, done = 'left on: the model has changed since that build, so it needs new pictures', False
+        elif not apply:
+            action, done = 'would be switched off (run again with --apply)', False
         else:
-            actions.append({'slot': name, 'action': 'would switch off (run with --apply)'})
+            run = subprocess.run([sys.executable, str(ROOT / 'tools/night_shift/shift.py'), 'undo', slot], capture_output=True, text=True)
+            done = run.returncode == 0 and not is_on(slot)
+            action = 'switched off' if done else 'COULD NOT BE SWITCHED OFF: ' + (run.stderr.strip()[-200:] or 'it is still on')
+        actions.append({'slot': slot, 'done': done, 'action': action})
+    if apply:
+        JUDGED.write_text(json.dumps(dict(sorted(record.items())), indent=2) + '\n', encoding='utf-8')
     return actions
 
 
 # ---------------------------------------------------------------- report
 
 
-def fmt(x) -> str:
-    return '-' if x is None else f'{x:.0f}'
+def number(x) -> str:
+    return '–' if x is None else f'{x:.0f}'
+
+
+def step(s: dict, name: str) -> str:
+    return f"{number(s['was'][name])} → {number(s['now'][name])}" if 'was' in s else '–'
 
 
 def report(result: dict, actions: list[dict]) -> str:
     lines = ['# Screenshot judge', '',
-             'Pixel scores, 0 to 100: **lighting** (no burnt-out or crushed areas, full range, shape in mid-tones), '
-             '**shadow contact** (the floor darkens right under the bottom edge of things) and **texture** '
-             f'(fine detail, few bald surfaces). Differences under {MARGIN:.0f} points are a tie. These measure what '
-             'they name and nothing else; a win never turns a model on.', '']
+             'Each score runs from 0 to 100. **Lighting** is how much can be seen, neither lost in the dark nor burnt white. '
+             '**Shadow contact** is how much darker the floor is at the foot of a model than a step away. **Texture** is how much shows '
+             'detail, not one flat color. A dash means it couldn\'t be measured.', '']
     if result['swaps']:
-        lines += ['## Asset swaps (only the part of the picture that changed)', '',
-                  '| Build | Slot | Verdict | Lighting | Shadow contact | Texture |', '|---|---|---|---|---|---|']
-        for s in result['swaps']:
-            cells = [f"{fmt(s['scores'][c][0])} → {fmt(s['scores'][c][1])}" for c in CRITERIA]
-            lines.append(f"| {s['build']} | {s['slot']} | **{s['verdict']}** | " + ' | '.join(cells) + ' |')
+        lines += ['## Asset swaps', '', 'The old shape against the new model, only where the picture changed.', '',
+                  '| Build | Model | Verdict | Lighting | Shadow contact | Texture |', '| --- | --- | --- | --- | --- | --- |']
+        lines += [f"| {s['build']} | {s['slot']} | **{s['verdict']}**{': ' + s['why'] if 'why' in s else ''} | "
+                  + ' | '.join(step(s, name) for name in NAMES) + ' |' for s in result['swaps']]
         lines.append('')
     if actions:
-        lines += ['## Switching off', ''] + [f"- {a['slot']}: {a['action']}" for a in actions] + ['']
-    lines += ['## Builds, shot by shot', '']
+        lines += ['## Losing models', ''] + [f"- {a['slot']}: {a['action']}." for a in actions] + ['']
+    lines += ['## What got worse from one build to the next', '',
+              'For a look, never for a switch. A new model can hide something with more detail behind it.', '']
+    worse = [c for c in result['changes'] if c['verdict'] != 'NOT COMPARED' and 'worse' in c['by'].values()]
+    lines += [f"- {c['shot']}, {c['from']} to {c['to']}: "
+              + ', '.join(f'{label} {step(c, name)}' for name, label in NAMES.items() if c['by'][name] == 'worse')
+              for c in worse] or ['- Nothing.']
+    other = [c for c in result['changes'] if c.get('why') == MOVED]
+    if other:
+        lines += ['', 'Not compared, because it shows another view or moment: ' + ', '.join(f"{c['shot']} ({c['from']} to {c['to']})" for c in other) + '.']
+    lines += ['', '## Every screenshot', '', 'Here shadow contact is a guess, since nobody recorded where things stand.', '']
     for b in result['builds']:
-        lines += [f"### {b['word']} · {b['commit']} · {b['madeAt']}", '',
-                  '| Shot | Lighting | Shadow contact | Texture |', '|---|---|---|---|']
-        for name, s in b['shots'].items():
-            lines.append(f"| {name} | " + ' | '.join(fmt(s[c]['score']) for c in CRITERIA) + ' |')
-        lines.append('')
-    lines += ['## Drops from one build to the next', '']
-    if result['drops']:
-        for d in result['drops']:
-            worse = ', '.join(f"{c} {fmt(d['scores'][c][0])} → {fmt(d['scores'][c][1])}" for c in d['worse'])
-            lines.append(f"- {d['shot']}, {d['from']} → {d['to']}: {worse}")
-    else:
-        lines.append('- None.')
-    return '\n'.join(lines) + '\n'
+        lines += [f"### {b['build']} · {b['engine']} · {b['commit']} · {b['madeAt'][:10]}", '',
+                  '| Shot | Lighting | Shadow contact | Texture |', '| --- | --- | --- | --- |']
+        lines += [f'| {name} | ' + ' | '.join(number(s[k]) for k in NAMES) + ' |' for name, s in b['shots'].items()] + ['']
+    return '\n'.join(lines).rstrip() + '\n'
 
 
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split('\n')[0])
-    ap.add_argument('folder', type=Path, help='a clips folder, e.g. docs/reports/clips from lenovo/results')
-    ap.add_argument('--out', type=Path, help='write the Markdown report here')
+    ap.add_argument('folder', type=Path, help='docs/reports/clips from lenovo/results, or the pictures of one run')
+    ap.add_argument('--out', type=Path, help='write the report here')
     ap.add_argument('--json', type=Path, help='write every number here')
-    ap.add_argument('--apply', action='store_true', help='switch off a losing swap that is on')
+    ap.add_argument('--apply', action='store_true', help='switch off a model that loses and keep the verdicts in judged.json')
     args = ap.parse_args(argv)
     result = judge(args.folder)
-    if not result['builds']:
-        print(f'no build screenshots under {args.folder}', file=sys.stderr)
+    if not result['builds'] and not result['swaps']:
+        print(f'No build screenshots under {args.folder}', file=sys.stderr)
         return 1
-    actions = switch_off(result, args.apply)
+    actions = settle(result, args.apply)
     text = report(result, actions)
-    if args.out:
-        args.out.parent.mkdir(parents=True, exist_ok=True)
-        args.out.write_text(text, encoding='utf-8')
-    if args.json:
-        args.json.parent.mkdir(parents=True, exist_ok=True)
-        args.json.write_text(json.dumps({**result, 'actions': actions}, indent=1) + '\n', encoding='utf-8')
+    for path, content in ((args.out, text), (args.json, json.dumps({**result, 'actions': actions}, indent=1) + '\n')):
+        if path:
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text(content, encoding='utf-8')
     print(text)
-    return 0
+    return 2 if any(a['action'].startswith('COULD NOT') for a in actions) else 0
 
 
 if __name__ == '__main__':

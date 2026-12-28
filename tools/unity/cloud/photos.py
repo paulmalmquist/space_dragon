@@ -1,4 +1,7 @@
-"""Photograph live traffic and the first enemy in a single exported player."""
+"""Photograph live traffic and the first enemy in a single exported player, old model and new.
+
+With --street, photograph the Town Drive's street props instead: the old shape and the new model of each one that player has on.
+"""
 from datetime import datetime, timezone
 from hashlib import sha256
 import json
@@ -15,6 +18,8 @@ from film import diagnostics, unpack
 from uba import SHA
 
 SLOTS = ("traffic.sedan", "traffic.suv", "traffic.van", "dogfight.fighter")
+# These are in the game already, so the plain player shows the new model and a switch brings back the old shape.
+STREET = ("street.mailbox", "street.bin", "street.pole", "street.fence", "garden.fence")
 # Use the verified film dimensions even on a small Windows runner desktop.
 SIZE = (960, 540)
 POSE = ("position", "angle", "eye", "direction")
@@ -55,7 +60,9 @@ def shoot(player, root, slot, version, reverse):
                "-screen-fullscreen", "0", "-screen-width", str(SIZE[0]),
                "-screen-height", str(SIZE[1]), "-popupwindow", "-logFile", str(log),
                "-slotPhoto", slot, str(root)]
-    if version:
+    if slot in STREET:
+        command += [] if version else ["-oldStreetProps", slot]
+    elif version:
         command += ["-nightShiftSlot", slot]
     if reverse:
         command.append("-slotReverse")
@@ -66,6 +73,11 @@ def shoot(player, root, slot, version, reverse):
             raise ValueError("Player stopped")
         return read_frame(root, slot, version)
     except Exception as error:
+        stopped = re.findall(r"^Slot photo stopped at (launch|mount|off|timeout|frame)$",
+                             log.read_text(encoding="utf-8", errors="replace"), flags=re.M) if log.is_file() else []
+        if set(stopped) == {"off"}:
+            print(f"{slot} is switched off in this player")
+            return None
         print(f"Capture check stopped ({type(error).__name__})")
         image = root / "frame.png"
         if image.is_file() and image.stat().st_size >= 24:
@@ -79,28 +91,34 @@ def shoot(player, root, slot, version, reverse):
                   "35 degrees", view.get("fov") == 35)
 
         diagnostics(log)
-        if log.is_file():
-            for stage in re.findall(r"^Slot photo stopped at (launch|mount|timeout|frame)$",
-                                    log.read_text(encoding="utf-8", errors="replace"), flags=re.M):
-                print(f"Slot photo stopped at {stage}")
+        for stage in stopped:
+            print(f"Slot photo stopped at {stage}")
         raise ValueError(f"Failed to capture {slot} v{version}") from None
 
 
-def review(revision):
+def review(revision, slots=SLOTS, name="slot-review"):
     if not SHA.fullmatch(revision):
         raise ValueError("Expected the player's full revision")
     made = datetime.now(timezone.utc).isoformat(timespec="milliseconds").replace("+00:00", "Z")
-    folder = Path("artifacts/slot-review")
+    folder = Path("artifacts") / name
     folder.mkdir(parents=True, exist_ok=False)
     with TemporaryDirectory() as work:
         root = Path(work)
         player, stamp = unpack(Path("native.zip"), revision, root / "player", "dogfight")
         word = stamp["codeWord"]
         prefix = f"{word}-Unity-Windows-{revision[:12]}-"
-        photos = dict(madeAt=made, engine="Unity Windows", scene="slot-review", codeWord=word,
+        photos = dict(madeAt=made, engine="Unity Windows", scene=name, codeWord=word,
                       commit=revision, graphicsApi="Direct3D11", comparisons=[], sha256={})
-        for slot in SLOTS:
-            frames = [shoot(player, root / f"{slot}-{v}", slot, v, False) for v in (0, 1)]
+        for slot in slots:
+            # The new model first: without one there's nothing to compare.
+            shots = {}
+            for v in (1, 0) if slot in STREET else (0, 1):
+                shots[v] = shoot(player, root / f"{slot}-{v}", slot, v, False)
+                if shots[v] is None:
+                    break
+            if None in shots.values():
+                continue
+            frames = [shots[0], shots[1]]
             match(slot, *frames)
             view = frames[0][0]
             for key, value in (("guid", view["guid"]), ("unityVersion", view["engine"])):
@@ -108,15 +126,17 @@ def review(revision):
                     raise ValueError("Player changed between slots")
             names = []
             for version, (_, image) in enumerate(frames):
-                name = f"{prefix}{slot}.v{version}.png"
-                (folder / name).write_bytes(image)
-                photos["sha256"][name] = sha256(image).hexdigest()
-                names.append(name)
+                file = f"{prefix}{slot}.v{version}.png"
+                (folder / file).write_bytes(image)
+                photos["sha256"][file] = sha256(image).hexdigest()
+                names.append(file)
             photos["comparisons"].append(dict(slot=slot, original=names[0], candidate=names[1]))
-    if len(set(photos["sha256"].values())) != 8:
+    if not photos["comparisons"]:
+        raise ValueError("This player has none of these models")
+    if len(set(photos["sha256"].values())) != 2 * len(photos["comparisons"]):
         raise ValueError("Duplicate frames across comparisons")
-    (folder / "slot-review.json").write_text(json.dumps(photos, indent=2) + "\n", encoding="utf-8")
+    (folder / f"{name}.json").write_text(json.dumps(photos, indent=2) + "\n", encoding="utf-8")
 
 
 if __name__ == "__main__":
-    review(sys.argv[1])
+    review(sys.argv[1], *((STREET, "street-review") if sys.argv[2:] == ["--street"] else ()))

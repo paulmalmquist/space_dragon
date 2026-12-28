@@ -1,5 +1,6 @@
 <Project Sdk="Microsoft.NET.Sdk">
-  <!-- Runs the street props' import and placement without Unity. PretendUnity.cs says what that can't prove. -->
+  <!-- Runs the street props' import and placement, and the import of the night shift's eight models, without Unity.
+       PretendUnity.cs says what that can't prove. -->
   <PropertyGroup>
     <TargetFramework>net8.0</TargetFramework>
     <LangVersion>9.0</LangVersion>
@@ -15,6 +16,7 @@
     <PackageReference Include="NUnit3TestAdapter" Version="4.6.0" />
     <Compile Include="$(Drive)/Runtime/TownDriveStreetProps.cs" Link="Game/TownDriveStreetProps.cs" />
     <Compile Include="$(Drive)/Editor/TownDriveStreetPropsImport.cs" Link="Editor/TownDriveStreetPropsImport.cs" />
+    <Compile Include="$(Drive)/../Editor/NightShiftImport.cs" Link="Editor/NightShiftImport.cs" />
     <Compile Include="../../dogfight-statetest/Shim/UnityMathShim.cs" Link="Shim/UnityMathShim.cs" />
   </ItemGroup>
 </Project>

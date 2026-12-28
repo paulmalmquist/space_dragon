@@ -10,7 +10,7 @@ import subprocess
 import sys
 import tempfile
 
-from judge import (HERE, ROOT, BRIEFS, decide, digest, fingerprints,
+from judge import (HERE, ROOT, BRIEFS, decide, digest, fingerprints, lost,
                    qualify, report_for, run_readers, stamp, views, write)
 from facts import ALLOWED, GAME, STREET, brief_for, check, limits, require
 
@@ -62,7 +62,7 @@ def rollback(path, slot=None):
 
 
 def switch(path, slot, version):
-    """Put one street prop on or off. Only a prop that won its vote may go on."""
+    """Put one street prop on or off. Only a prop that won its vote, and hasn't lost in a real build since, may go on."""
     def turn(data, rows):
         row = rows[slot]
         if row['version'] != version:
@@ -73,6 +73,8 @@ def switch(path, slot, version):
         report = report_for(brief)
         won = verdict(slot, GAME/'v1'/brief['id'], report/'views'/brief['id'], read(report/'votes.json'), JUDGES[brief['report']])
         require(version == 1 and won['result'] == 'CANDIDATE', 'it has not won its vote: '+won['reason'])
+        require(not lost(slot, read(GAME/'v1'/brief['id']/'license.json')),
+                'it scored worse than the old shape in a real build, see tools/screenshot_judge/judged.json')
     change(path, turn)
 
 

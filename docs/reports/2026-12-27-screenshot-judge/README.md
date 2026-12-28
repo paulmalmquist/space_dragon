@@ -1,5 +1,7 @@
 # Screenshot judge
 
+**Replaced on December 28.** This first version got two of eight voted models wrong. See [the second](../2026-12-28-screenshot-judge/README.md).
+
 Pixel scores, 0 to 100: **lighting** (no burnt-out or crushed areas, full range, shape in mid-tones), **shadow contact** (the floor darkens right under the bottom edge of things) and **texture** (fine detail, few bald surfaces). Differences under 5 points are a tie. These measure what they name and nothing else; a win never turns a model on.
 
 ## Asset swaps (only the part of the picture that changed)
