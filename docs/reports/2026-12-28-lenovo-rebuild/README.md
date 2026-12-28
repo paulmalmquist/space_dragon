@@ -24,3 +24,9 @@ Run `tools/unity/prepare-town-guide.ps1`, then `tools/unity/run-town-drive-scene
 Map data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright). See the [index](../clips/README.md) for credits and licenses.
 
 [Watch the SUNBEAM afternoon](https://github.com/paulmalmquist/space_dragon/raw/lenovo/results/docs/reports/clips/2026-12-28T03-04-21-308Z-SUNBEAM-Unity-Windows-9f42c5d08ed2-town-afternoon-60fps/SUNBEAM-Unity-Windows-9f42c5d08ed2-town-afternoon-60fps.mp4) with game sound. The local clip tool verified 9,919 frames at 60 fps. All three clicks and the return still match STARDUST. The player used `SD_TOWN_MAP=v002`, `SD_TOWN_FACADES=1` and `SD_TOWN_GROUND=1`. The new windows and ground are visible. House walls still use solid colors and some ground patterns repeat. These preview switches stay opt-in. The graphics runs measured driving p95 of 7.33 ms before and 7.85 ms with the preview, with no frames above 33 ms in either run.
+
+## Dogfight and the camera return
+
+[STARDUST and SUNBEAM in flight](https://github.com/paulmalmquist/space_dragon/raw/lenovo/results/docs/reports/clips/2026-12-28-stardust-to-sunbeam/side-by-side.mp4) · 30 s, 900 frames, game sound. This is the ordinary flight comparison from `node tools/clip/clip.mjs both`. The dedicated boarding run measures the return separately.
+
+The first SUNBEAM test at 9f42c5d0 passed 463/465. Two 240 Hz turn measurements lost precision at small angles. [ea3c2e55](https://github.com/paulmalmquist/space_dragon/commit/ea3c2e5536ea037dc77b6c9d76c1d9b25185b97b) includes the fixed meter and a regression test, with the same camera and thresholds. All 466 EditMode checks passed in `dogfight-editmode-20261228-030532-026-4160.xml` and the Windows build passed. The boarding session reported zero missed suit centers in 1,852, 7,598 and 1,857 samples, and zero frames above 33 ms in both live minutes.

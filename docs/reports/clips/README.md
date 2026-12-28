@@ -8,7 +8,7 @@ Unity recordings only. Three.js Dogfight and the Babylon.js labs are separate br
 | The Hum | [Windows · STARDUST · 2942936 · 60 fps](https://github.com/paulmalmquist/space_dragon/raw/lenovo/results/docs/reports/clips/2026-12-28T02-15-52-693Z-STARDUST-Unity-Windows-29429360f692-the-hum-60fps/STARDUST-Unity-Windows-29429360f692-the-hum-60fps.mp4) |
 | Town Drive | [Windows · STARDUST · 2942936 · 60 fps](https://github.com/paulmalmquist/space_dragon/raw/lenovo/results/docs/reports/clips/2026-12-28T02-22-15-962Z-STARDUST-Unity-Windows-29429360f692-town-drive-60fps/STARDUST-Unity-Windows-29429360f692-town-drive-60fps.mp4) |
 | The afternoon | [Windows · SUNBEAM · 9f42c5d · 60 fps](https://github.com/paulmalmquist/space_dragon/raw/lenovo/results/docs/reports/clips/2026-12-28T03-04-21-308Z-SUNBEAM-Unity-Windows-9f42c5d08ed2-town-afternoon-60fps/SUNBEAM-Unity-Windows-9f42c5d08ed2-town-afternoon-60fps.mp4) |
-| Dogfight | [Windows · STARDUST · 2942936](https://github.com/paulmalmquist/space_dragon/raw/lenovo/results/docs/reports/clips/2026-12-28-meteor-to-stardust/side-by-side.mp4) |
+| Dogfight | [Windows · SUNBEAM · ea3c2e5](https://github.com/paulmalmquist/space_dragon/raw/lenovo/results/docs/reports/clips/2026-12-28-stardust-to-sunbeam/side-by-side.mp4) |
 | Boarding | [Windows · METEOR · 90d79ef · 60 fps](https://github.com/paulmalmquist/space_dragon/raw/lenovo/results/docs/reports/clips/2026-12-28-meteor-boarding-90d79ef/boarding.mp4) |
 | Relay Run | No Unity video here |
 | Luke’s Playground | No Unity video here |
@@ -21,6 +21,12 @@ First Contact follows the bedroom route to the pod and map. The Hum opens in the
 These are scripted captures. Match the scene, engine and revision before comparing builds. Playback speed does not measure frame time.
 
 All captures below are ordered by recording time (UTC). A newer screenshot does not replace an older video.
+
+## Dogfight · STARDUST to SUNBEAM · Unity Windows · 2026-12-28
+
+![STARDUST on the left, SUNBEAM on the right](2026-12-28-stardust-to-sunbeam/preview.webp)
+
+[Full video with sound](https://github.com/paulmalmquist/space_dragon/raw/lenovo/results/docs/reports/clips/2026-12-28-stardust-to-sunbeam/side-by-side.mp4) · Left 2942936 · Right ea3c2e5
 
 ## The afternoon · SUNBEAM · Unity Windows · 2026-12-28
 
