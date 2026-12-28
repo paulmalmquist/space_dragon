@@ -95,6 +95,7 @@ namespace SpaceDragon.TownDrive.Editor.Tests
                 }
             }
             Assert.That(addedMeshes.Count, Is.EqualTo(2 * (lots.placed + fleet.templates + fleet.parked)));
+            var checkedTextures = new HashSet<string>();
             foreach (var filter in addedMeshes)
             {
                 Assert.That(filter.sharedMesh, Is.Not.Null);
@@ -102,6 +103,21 @@ namespace SpaceDragon.TownDrive.Editor.Tests
                 var renderer = filter.GetComponent<MeshRenderer>();
                 Assert.That(renderer.sharedMaterials.Length, Is.EqualTo(filter.sharedMesh.subMeshCount));
                 Assert.That(renderer.sharedMaterials.All(material => material != null), Is.True);
+                foreach (var material in renderer.sharedMaterials)
+                    foreach (var key in material.GetTexturePropertyNames())
+                    {
+                        var texture = material.GetTexture(key);
+                        if (!texture) continue;
+                        string path = AssetDatabase.GetAssetPath(texture);
+                        if (string.IsNullOrEmpty(path) || !checkedTextures.Add(path)) continue;
+                        var name = Path.GetFileNameWithoutExtension(path);
+                        bool normal = name.EndsWith("_normal") || name.EndsWith("-normal");
+                        if (!normal && !name.EndsWith("_rm") && !name.EndsWith("-orm")) continue;
+                        var importer = AssetImporter.GetAtPath(path) as TextureImporter;
+                        Assert.That(importer, Is.Not.Null, path);
+                        Assert.That(importer.sRGBTexture, Is.False, path);
+                        if (normal) Assert.That(importer.textureType, Is.EqualTo(TextureImporterType.NormalMap), path);
+                    }
                 var levels = filter.GetComponentInParent<LODGroup>(true).GetLODs();
                 Assert.That(levels.Length, Is.EqualTo(2));
                 Assert.That(levels.Count(level => level.renderers.Contains(renderer)), Is.EqualTo(1));

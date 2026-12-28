@@ -146,6 +146,21 @@ namespace SpaceDragon.TownDrive.Runtime
             return vehicle;
         }
 
+        // Stock accessories use the original roof and trunk anchors. In particular,
+        // an SUV's rear rack feet would hang over the Tripo pickup's open bed.
+        internal static TownDriveFleet.Fitting FittingForBody(Transform model, TownDriveFleet.Fitting requested)
+        {
+            // The pool activates the parent after binding. Only the selected child
+            // is activeSelf, including when -oldCars restores the original shell.
+            for (int i = 0; i < model.childCount; i++)
+            {
+                var child = model.GetChild(i);
+                if (child.gameObject.activeSelf && child.name.StartsWith("TownDrive.TripoCar.", StringComparison.Ordinal))
+                    return TownDriveFleet.Fitting.Stock;
+            }
+            return requested;
+        }
+
         // The same property blocks and independent brake emitters work across
         // every LOD of either model, once per traffic ID, without cloning materials.
         internal TrafficAppearance BindTrafficAppearance(GameObject model, DriveTrafficVehicle vehicle)
@@ -177,7 +192,8 @@ namespace SpaceDragon.TownDrive.Runtime
                 }
             }
             // Attach to the vehicle root, independent of the body's LOD and 9 mm datum offset.
-            appearance.equipment = fleet.Attach(model.transform, look.Equipment,
+            var fitting = FittingForBody(bodyModel.transform, look.Equipment);
+            appearance.equipment = fleet.Attach(model.transform, fitting,
                 appearance.bodySwap != null && vehicle.kind == "suv");
             return appearance;
         }

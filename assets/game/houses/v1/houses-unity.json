@@ -1,5 +1,5 @@
 {
-  "note": "SD-169 Florida street houses. TownDriveHouses (Editor) and TownDriveHouseKit (player) read this; street.py (Blender preview) too. enabled stays false until prompt 19 part G has passed its checks on the Lenovo. SD_TOWN_HOUSES=1 tries it for one Editor run, SD_TOWN_HOUSES=0 refuses it, and SpaceDragon.exe -oldHouses shows today's boxes for a side-by-side. SD-172: sources lists the house families to mix on the street; \"tripo-v1\" adds the Tripo houses in assets/game/houses/tripo-v1 that passed the screenshot judge. SD_TOWN_HOUSE_SOURCES=v1,tripo-v1 tries a mix for one Editor run.",
+  "note": "PALMETTO enables both kits for the original lots and mapped houses. Use -oldHouses to compare the original buildings. SD_TOWN_HOUSES=0 disables the kit at build time. SD_TOWN_HOUSE_SOURCES overrides the source list.",
   "enabled": true,
   "mapped": true,
   "version": 1,

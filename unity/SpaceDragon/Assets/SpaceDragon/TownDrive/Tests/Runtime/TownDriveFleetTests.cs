@@ -83,6 +83,28 @@ namespace SpaceDragon.TownDrive.Runtime.Tests
             }
         }
 
+        [Test] public void TripoPickupOmitsSuvRackButOldCarsRetainsIt()
+        {
+            var root = new GameObject("Pooled SUV");
+            try
+            {
+                var body = new GameObject("TownDrive.TripoCar.tripo-c03");
+                body.transform.SetParent(root.transform, false);
+                root.SetActive(false); // RenderPopulation binds before activating a pooled car.
+                var car = System.Array.Find(Fleet().Vehicles, v => TownDriveFleet.Select(v).Equipment == Fit.SuvBox);
+                var requested = TownDriveFleet.Select(car).Equipment;
+                Assert.That(TownDriveExperience.FittingForBody(root.transform, requested), Is.EqualTo(Fit.Stock));
+                var host = root.AddComponent<TownDriveExperience>();
+                Assert.That(host.BindTrafficAppearance(root, car).equipment, Is.Null);
+
+                body.SetActive(false); // -oldCars keeps the replacement in the hierarchy.
+                Assert.That(TownDriveExperience.FittingForBody(root.transform, requested), Is.EqualTo(Fit.SuvBox));
+                root.SetActive(true);
+                Assert.That(TownDriveExperience.FittingForBody(root.transform, requested), Is.EqualTo(Fit.SuvBox));
+            }
+            finally { Object.DestroyImmediate(root); }
+        }
+
         [Test] public void StockTrafficContactsUseSeparateApproachAndDepartureDistances()
         {
             var model = new GameObject("Stock traffic fixture");

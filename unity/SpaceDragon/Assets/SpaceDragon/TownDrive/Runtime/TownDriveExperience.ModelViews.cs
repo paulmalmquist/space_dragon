@@ -46,13 +46,17 @@ namespace SpaceDragon.TownDrive.Runtime
                 var vehicle = vehicles[index];
                 if (vehicle.kind != kind || TownDriveFleet.Select(vehicle).Equipment != equipment ||
                     !trafficModels.TryGetValue(vehicle.id, out var model) ||
-                    !trafficAppearance.TryGetValue(vehicle.id, out var appearance) ||
-                    appearance.equipment == null || !appearance.equipment.enabled)
+                    !trafficAppearance.TryGetValue(vehicle.id, out var appearance))
                     throw new InvalidOperationException("Expected the original fleet position and fitting for " + vehicle.id);
+
+                var fitting = FittingForBody((appearance.bodySwap?.Model ?? model).transform, equipment);
+                bool bare = fitting == TownDriveFleet.Fitting.Stock;
+                if (bare ? appearance.equipment != null : appearance.equipment == null || !appearance.equipment.enabled)
+                    throw new InvalidOperationException("Unexpected body accessory for " + vehicle.id);
 
                 var body = model.transform;
                 var target = body.position + Vector3.up * height;
-                string label = vehicle.id + " " + equipment + " braking=" + vehicle.braking;
+                string label = vehicle.id + " " + (bare ? "Tripo" : fitting.ToString()) + " braking=" + vehicle.braking;
                 shots.Add("traffic." + kind, "near", body, body.TransformPoint(side * 3.48f, 1.46f, 4.51f),
                     target, 42, label);
                 shots.Add("traffic." + kind, "rear", body, body.TransformPoint(side * 3.85f, 2.43f, -5.05f),

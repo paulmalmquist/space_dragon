@@ -96,6 +96,7 @@ namespace SpaceDragon.TownDrive.Editor
                         Copy(file, models + "/textures/" + Path.GetFileName(file));
                     AssetDatabase.Refresh(ImportAssetOptions.ForceSynchronousImport);
                     string gltf = models + "/houses.gltf";
+                    TownDriveProject.ConfigureStreetKitTextures(models);
                     TownDriveProject.ConfigureGltfImport(gltf, false);
                     evidence.gltfSha256 += (evidence.gltfSha256.Length > 0 ? " " : "") + TownDriveProject.HashFile(gltf);
                     var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(gltf) ?? throw new InvalidDataException("glTFast made no prefab for " + gltf);

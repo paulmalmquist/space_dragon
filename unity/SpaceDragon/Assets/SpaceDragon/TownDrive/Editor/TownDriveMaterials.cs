@@ -19,25 +19,45 @@ namespace SpaceDragon.TownDrive.Editor
                 bool data = usage.Any(texture => texture.slot == "metallicRoughness" || texture.slot == "metallicSmoothness" || texture.slot == "occlusion");
                 if ((normal && (color || data)) || (color && data)) throw new InvalidDataException("One PNG is used in incompatible color spaces: " + usage.Key);
                 string path = ImportedPath(usage.Key);
-                var importer = AssetImporter.GetAtPath(path) as TextureImporter;
-                if (importer == null) throw new FileNotFoundException("Missing prepared texture importer.", path);
-                var textureType = normal ? TextureImporterType.NormalMap : TextureImporterType.Default;
-                bool changed = importer.textureType != textureType || importer.sRGBTexture != color || !importer.mipmapEnabled ||
-                    importer.alphaSource != TextureImporterAlphaSource.FromInput || importer.alphaIsTransparency != color ||
-                    importer.wrapMode != TextureWrapMode.Repeat || importer.anisoLevel != 4 || importer.maxTextureSize != 2048;
-                if (!changed) continue;
-                importer.textureType = textureType;
-                importer.sRGBTexture = color;
-                importer.mipmapEnabled = true;
-                importer.alphaSource = TextureImporterAlphaSource.FromInput;
-                importer.alphaIsTransparency = color;
-                importer.wrapMode = TextureWrapMode.Repeat;
-                importer.anisoLevel = 4;
-                importer.maxTextureSize = 2048;
-                // Image orientation and KHR_texture_transform are already in the
-                // official export. Never guess another Y flip for signs/cabins.
-                importer.SaveAndReimport();
+                ConfigureTexture(path, normal, color);
             }
+        }
+
+        // glTFast references the external images directly. Unity otherwise treats
+        // normal and roughness/metallic JPEGs as colour, exaggerating reflections.
+        internal static void ConfigureStreetKitTextures(string models)
+        {
+            foreach (string file in Directory.GetFiles(models + "/textures"))
+            {
+                string name = Path.GetFileNameWithoutExtension(file);
+                if (file.EndsWith(".meta", StringComparison.OrdinalIgnoreCase)) continue;
+                bool normal = name.EndsWith("_normal") || name.EndsWith("-normal");
+                bool packed = name.EndsWith("_rm") || name.EndsWith("-orm");
+                if (normal || packed)
+                    ConfigureTexture(models + "/textures/" + Path.GetFileName(file), normal, false);
+            }
+        }
+
+        static void ConfigureTexture(string path, bool normal, bool color)
+        {
+            var importer = AssetImporter.GetAtPath(path) as TextureImporter;
+            if (importer == null) throw new FileNotFoundException("Missing prepared texture importer.", path);
+            var textureType = normal ? TextureImporterType.NormalMap : TextureImporterType.Default;
+            bool changed = importer.textureType != textureType || importer.sRGBTexture != color || !importer.mipmapEnabled ||
+                importer.alphaSource != TextureImporterAlphaSource.FromInput || importer.alphaIsTransparency != color ||
+                importer.wrapMode != TextureWrapMode.Repeat || importer.anisoLevel != 4 || importer.maxTextureSize != 2048;
+            if (!changed) return;
+            importer.textureType = textureType;
+            importer.sRGBTexture = color;
+            importer.mipmapEnabled = true;
+            importer.alphaSource = TextureImporterAlphaSource.FromInput;
+            importer.alphaIsTransparency = color;
+            importer.wrapMode = TextureWrapMode.Repeat;
+            importer.anisoLevel = 4;
+            importer.maxTextureSize = 2048;
+            // Image orientation and KHR_texture_transform are already in the
+            // official export. Never guess another Y flip for signs/cabins.
+            importer.SaveAndReimport();
         }
 
         internal static void ConfigureGltfImport(string path, bool animated)
