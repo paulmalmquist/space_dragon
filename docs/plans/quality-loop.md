@@ -55,6 +55,7 @@ Newest last. Keep each entry here until the log identifies the successful build 
 | December 28 | ECLIPSE · [HUM-14 and HUM-15](MASTER_LIST.md#g1--chapter-one-the-hum). The Hum's camera keeps everyone's eyes in the picture. Lyla's blocks stay in her hand and held hands stay together. On the Lenovo in [prompt 20](astra/20-calm-hands-on-the-lenovo.md) | Windows x64 and WebGL (The Hum) | Waiting |
 | December 28 | ECLIPSE · [DF-16](MASTER_LIST.md#g5--dogfight). The boarding suit slows down for the enemy and for the hatch, and the view follows calmly. On the Lenovo in [prompt 19](astra/19-visual-uplift-on-the-lenovo.md) part E | Windows x64 (Dogfight route) | Waiting |
 | December 28 | Looks that are off, to film beside the default and vote on: The Hum's `-storyNewLooks all` ([HUM-16](MASTER_LIST.md#g1--chapter-one-the-hum)), the Dogfight's `-dogfightNewLooks all` ([DF-12](MASTER_LIST.md#g5--dogfight)) and the garden center trip's `SD_TOWN_FIXES=lenses,signs,wires` ([TD-09](MASTER_LIST.md#g3--town-drive)). They need no build of their own | Windows x64 (The Hum, Dogfight, Town Drive) | Waiting |
+| December 28 | Also off, to film beside the default and vote on: the Playground's brighter night, `-playgroundNewLooks night` ([PG-07](MASTER_LIST.md#g6--lukes-playground)). On the Lenovo in [prompt 19](astra/19-visual-uplift-on-the-lenovo.md) part C, step 5 | Windows x64 (Playground) | Waiting |
 | December 28 | [M10](MASTER_LIST.md#how-things-are-measured). Close-up photos of the four street props that are on, with [`street-photos`](../../tools/unity/cloud/README.md#compare-the-street-props), and new pictures of the sofa, sedan, van and fighter, whose bump maps were misread until now ([why](../reports/2026-12-28-screenshot-judge/README.md#bump-maps-were-read-as-colors)). The screenshot judge scores both. They need no build of their own | Windows x64 (Town Drive, Dogfight) and WebGL (First Contact) | Waiting |
 
 Already built, so not waiting: NEBULA steering and the ECHO sound mix (Windows #4, filmed) and QUASAR's walk meter (an outside-Unity tool). QUASAR's street props are now listed above, since four won their vote.
@@ -270,9 +271,9 @@ Smaller: shop fronts are flat. The van's left mirror shows a flat blue panel. Th
 
 | | What's wrong, and when | What's real | The fix |
 | --- | --- | --- | --- |
-| 1 | Too dark. 29% of the picture is nearly black at 0:05, 50% at 0:24 and 55% at 0:30, and Luke is almost a silhouette by the lake | Films light a night so you can still see people and the ground | **Next for the cloud:** a brighter night, off until it wins |
-| 2 | One wall and the white screen are burned out beside all that dark, 0:03 to 0:09 | Lamps fade with distance | The same change |
-| 3 | The lake is a flat black sheet with a hard line at the horizon | Water mirrors the sky and softens far away | The same change can start it. Real water needs the Lenovo |
+| 1 | Too dark. 29% of the picture is nearly black at 0:05, 50% at 0:24 and 55% at 0:30, and Luke is almost a silhouette by the lake | Films light a night so you can still see people and the ground | **Off:** a [brighter night](../reports/2026-12-28-playground-night/README.md), `-playgroundNewLooks night`. It won 10 of 10 on sketches |
+| 2 | One wall and the white screen are burned out beside all that dark, 0:03 to 0:09 | Lamps fade with distance | **Off:** the same switch |
+| 3 | The lake is a flat black sheet with a hard line at the horizon | Water mirrors the sky and softens far away | **Off:** the same switch gives it a wooded far shore and a blue surface. Ripples and mirrored lights need the Lenovo |
 | 4 | The dock is one flat brown plank with a hard shine | Boards with gaps, grain and worn edges | Needs new art |
 | 5 | Houses are flat boxes with glowing windows | Trim, roof tile and rooms behind the glass | [VIS-05](MASTER_LIST.md#g14--the-look-across-scenes) |
 
@@ -307,6 +308,7 @@ Every new file gets a line here and a `license.json` beside it. No license, no e
 
 | Date | Thing | Source | License |
 | --- | --- | --- | --- |
+| December 28 | The Playground's brighter night and its wooded far shore | Made in code: `PlaygroundNight.cs`, no outside files | Original to this project |
 | December 28 | The Hum's camera rule, palm shade, puddle and boot flames | Made in code: `StoryEye.cs`, `StoryShade.cs`, `StoryGoo.cs` and `StoryFx.cs`, no outside files | Original to this project |
 | December 28 | Traffic light lenses, bent sign letters and the tall sign's back on the garden center trip | Made in code: `TownDriveExperience.StreetDetails.cs`, `TownDriveStorefront.cs` and `DriveLettering.cs`, no outside files | Original to this project |
 | December 28 | How Lyla holds her blocks, how the family holds hands, and how the boarding suit brakes | Made in code: `StoryNight.Blocks.cs`, `StoryStage.Hands.cs`, `BoardingState.cs`, `BoardingCameraState.cs` and `BoardingSuitPlace.cs`, no outside files | Original to this project |
@@ -492,3 +494,13 @@ Checks outside Unity: all 51 walking, camera and hand checks (23 new), 430 of 43
 **For Codex:** this changed four of your files. `first-contact-cloud.yml` has the new operation and the `judge` job. `photos.py` and `SlotPhoto.cs` can photograph street props, and the vehicle and fighter views are as they were. `NightShiftImport.cs` sets each picture's type before it assembles a model. The clips page also lists `street-review.json`.
 
 Checks outside Unity: 21 of 21 judge tests, 10 of 10 import tests and every other step of the `foundation` and `unity-csharp` jobs. NOT TESTED: the `judge` job on GitHub, `street-photos` in a player, and the bump map fix in Unity. Nothing a player can see has changed, so ECLIPSE stays. No cloud build, no new assets or licenses.
+
+**December 28 UTC · SD-170 · PG-07 · A brighter night in Luke's Playground, off.** This was the last "next for the cloud" row in the scene reviews. A small tool now builds the Playground outside Unity from the game's own scene code and draws the filmed minute. Its sketch of today's night has the film's shadows, lamps and clouds.
+
+- **Before, on nine moments:** 29% of the picture nearly black, 0.4% burned out. **After:** 13% and 0.2%. The moon and the shade are brighter, the lamps are weaker, trunks and leaves aren't black cutouts any more, and trees stand behind the lake and the houses.
+- **Votes on sketches:** 17 of 18 for the first version. The judges found four faults in it, and all four are fixed. The second version won 10 of 10 against today, and 5 of 6 with one tie against the first.
+- **Switch:** `-playgroundNewLooks night`. It adds no lamp and no picture. The web player, the Arena and the relay run keep today's light.
+
+**The `judge` job still hasn't run on GitHub.** This session isn't allowed to start workflows. It runs by itself after the next `photos`, `street-photos`, `build` or `fetch` on `build/together`. To try it now for free, start **photos** with Windows build 5 and commit `4c2b66fe2edc78f1b908e26c679f7662c8b5175e`.
+
+[Report](../reports/2026-12-28-playground-night/README.md). Checks outside Unity: 8 of 8 night tests, 51 of 51 walking checks and every other step of the `foundation` and `unity-csharp` jobs. NOT TESTED: the night in Unity or a player, and its frame time. Nothing a player can see has changed, so ECLIPSE stays. The newest film reviewed is still `b6a5e62c` on `lenovo/results`. No cloud build, no downloads.

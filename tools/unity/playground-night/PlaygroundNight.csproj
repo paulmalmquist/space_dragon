@@ -1,0 +1,41 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    Builds Luke's Playground without Unity, checks its brighter night and writes both nights down to be drawn.
+
+      dotnet test tools/unity/playground-night/PlaygroundNight.csproj
+
+    The level comes from the game's own scene builder and the night from the game's own switch, compiled as
+    they are. The walking meter's Shim/ stands in for the engine, and EditorShim.cs for the Editor. A pass
+    here is not a Unity run.
+  -->
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <LangVersion>9.0</LangVersion>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <IsPackable>false</IsPackable>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <DefineConstants>$(DefineConstants);UNITY_EDITOR</DefineConstants>
+    <NoWarn>$(NoWarn);CS0649;CS0169;CS0414;CS0660;CS0661</NoWarn>
+    <Assets>../../../unity/SpaceDragon/Assets/SpaceDragon</Assets>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="../campaign/core/SpaceDragon.Campaign.Core.csproj" />
+    <Compile Include="$(Assets)/Traversal/Core/*.cs" Link="Core/%(Filename)%(Extension)" />
+    <Compile Include="$(Assets)/Playground/Runtime/PlaygroundNight.cs" Link="Game/PlaygroundNight.cs" />
+    <Compile Include="$(Assets)/Playground/Editor/LukePlaygroundScene.cs" Link="Game/LukePlaygroundScene.cs" />
+    <Compile Include="../dogfight-statetest/Shim/UnityMathShim.cs" Link="Shim/UnityMathShim.cs" />
+    <Compile Include="../walk-meter/Shim/*.cs" Link="Shim/%(Filename)%(Extension)" />
+    <Compile Include="*.cs" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.11.1" />
+    <PackageReference Include="NUnit" Version="3.14.0" />
+    <PackageReference Include="NUnit3TestAdapter" Version="4.6.0" />
+  </ItemGroup>
+
+</Project>

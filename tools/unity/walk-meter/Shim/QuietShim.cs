@@ -10,7 +10,7 @@ namespace UnityEngine
     {
         public float r, g, b, a;
         public Color(float r, float g, float b, float a = 1) { this.r = r; this.g = g; this.b = b; this.a = a; }
-        public static Color black => new Color(0, 0, 0);
+        public static Color black => new Color(0, 0, 0); public static Color gray => new Color(.5f, .5f, .5f);
         public static Color white => new Color(1, 1, 1);
         public static Color clear => new Color(0, 0, 0, 0);
         public static Color Lerp(Color a, Color b, float t) { t = Mathf.Clamp01(t); return a + (b - a) * t; }
@@ -57,7 +57,7 @@ namespace UnityEngine
 
     public static class QualitySettings { public static SkinWeights skinWeights; public static AnisotropicFiltering anisotropicFiltering; public static float shadowDistance; }
 
-    public sealed class Shader : Object { public static int PropertyToID(string name) => name.GetHashCode(); }
+    public sealed class Shader : Object { public static Shader Find(string name) => new Shader { name = name }; public static int PropertyToID(string name) => name.GetHashCode(); }
     public sealed class MaterialPropertyBlock { public void CopySHCoefficientArraysFrom(SphericalHarmonicsL2[] all) { } }
     /// <summary>Remembers what it was given, so storyboard.mjs can draw the scene. The meter never looks.</summary>
     public sealed class Material : Object
@@ -145,7 +145,7 @@ namespace UnityEngine
     public static class RenderSettings
     {
         public static AmbientMode ambientMode; public static Color ambientSkyColor, ambientEquatorColor, ambientGroundColor, fogColor; public static bool fog; public static FogMode fogMode; public static float fogStartDistance, fogEndDistance, reflectionIntensity;
-        public static Material skybox = new Material(); public static Texture customReflectionTexture; public static DefaultReflectionMode defaultReflectionMode;
+        public static Material skybox = new Material(); public static Light sun; public static Texture customReflectionTexture; public static DefaultReflectionMode defaultReflectionMode;
     }
 
     public static class Physics { public static SimulationMode simulationMode; public static void Simulate(float seconds) { } }
@@ -212,15 +212,22 @@ namespace UnityEngine.Rendering
     public struct SphericalHarmonicsL2 { }
     public class RenderPipelineAsset : ScriptableObject { }
     public static class GraphicsSettings { public static RenderPipelineAsset currentRenderPipeline => null; }
-    public sealed class VolumeParameter<T> { public T value; public bool overrideState; }
+    public sealed class VolumeParameter<T> { public T value; public bool overrideState; public void Override(T to) { value = to; overrideState = true; } }
     public class VolumeComponent : ScriptableObject { }
-    public sealed class VolumeProfile : ScriptableObject { public T Add<T>(bool overrides = false) where T : VolumeComponent => CreateInstance<T>(); }
+    public sealed class VolumeProfile : ScriptableObject
+    {
+        private readonly List<VolumeComponent> parts = new List<VolumeComponent>();
+        public T Add<T>(bool overrides = false) where T : VolumeComponent { var one = CreateInstance<T>(); parts.Add(one); return one; }
+        public bool TryGet<T>(out T one) where T : VolumeComponent { one = null; foreach (var part in parts) one = one ?? part as T; return one != null; }
+    }
     public sealed class Volume : MonoBehaviour { public bool isGlobal; public float priority; public VolumeProfile sharedProfile; }
 }
 
 namespace UnityEngine.Rendering.Universal
 {
     public enum DepthOfFieldMode { Off, Gaussian, Bokeh }
+    public enum TonemappingMode { None, Neutral, ACES }
+    public sealed class Tonemapping : VolumeComponent { public VolumeParameter<TonemappingMode> mode = new VolumeParameter<TonemappingMode>(); }
     public enum AntialiasingMode { None, SubpixelMorphologicalAntiAliasing }
     public enum AntialiasingQuality { Low, Medium, High }
     public sealed class ColorAdjustments : VolumeComponent { public VolumeParameter<float> contrast = new VolumeParameter<float>(), postExposure = new VolumeParameter<float>(), saturation = new VolumeParameter<float>(); }

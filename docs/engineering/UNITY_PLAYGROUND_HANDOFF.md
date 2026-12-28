@@ -43,7 +43,7 @@ Likely first-run problems, most probable first:
 
 - A glTFast import detail differs from what the generator expects (animation clip names, where clip paths are rooted, blend-shape names). `BakeClips` throws with the names it found.
 - A URP volume or material property was renamed in this Editor version. The generator uses only calls already proven by `FirstContactProject` and `TownDrivePipeline`, plus `Vignette` and `ColorAdjustments.saturation`.
-- Lighting balance. It was designed, not seen: expect to tune `BuildLighting`, lamp intensities and `postExposure`.
+- Lighting balance. It was designed, not seen: expect to tune `BuildLighting`, lamp intensities and `postExposure`. A [brighter night](../reports/2026-12-28-playground-night/README.md) (PG-07) is written and off: start the player with `-playgroundNewLooks night`.
 
 Record what actually happened with the [verification template](../templates/VERIFICATION_RECEIPT.md). Do not mark the scene verified from this document.
 
