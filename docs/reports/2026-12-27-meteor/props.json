@@ -1,0 +1,427 @@
+{
+    "guid": "85ced65df5a64eceaad1840f03183399",
+    "unity": "6000.6.7f1",
+    "lodBias": 2.0,
+    "shots": [
+        {
+            "file": "street.mailbox-03m.png",
+            "slot": "street.mailbox",
+            "metres": 3.0,
+            "fov": 50.0,
+            "facingRoad": 0.9999999403953552,
+            "footY": 0.02500000037252903,
+            "projectedSize": 1.0636825561523438,
+            "baseOffsets": [
+                -2.421438694000244e-8,
+                -2.421438694000244e-8,
+                -2.421438694000244e-8
+            ],
+            "visibleMask": 1
+        },
+        {
+            "file": "street.mailbox-10m.png",
+            "slot": "street.mailbox",
+            "metres": 10.0,
+            "fov": 50.0,
+            "facingRoad": 0.9999999403953552,
+            "footY": 0.02500000037252903,
+            "projectedSize": 0.3265897333621979,
+            "baseOffsets": [
+                -2.421438694000244e-8,
+                -2.421438694000244e-8,
+                -2.421438694000244e-8
+            ],
+            "visibleMask": 1
+        },
+        {
+            "file": "street.mailbox-30m.png",
+            "slot": "street.mailbox",
+            "metres": 30.0,
+            "fov": 50.0,
+            "facingRoad": 0.9999999403953552,
+            "footY": 0.02500000037252903,
+            "projectedSize": 0.10909108817577362,
+            "baseOffsets": [
+                -2.421438694000244e-8,
+                -2.421438694000244e-8,
+                -2.421438694000244e-8
+            ],
+            "visibleMask": 2
+        },
+        {
+            "file": "street.mailbox-lod0-near.png",
+            "slot": "street.mailbox",
+            "metres": 8.14133358001709,
+            "fov": 72.45986938476563,
+            "facingRoad": 0.9999999403953552,
+            "footY": 0.02500000037252903,
+            "projectedSize": 0.2549999952316284,
+            "baseOffsets": [
+                -2.421438694000244e-8,
+                -2.421438694000244e-8,
+                -2.421438694000244e-8
+            ],
+            "visibleMask": 1
+        },
+        {
+            "file": "street.mailbox-lod0-far.png",
+            "slot": "street.mailbox",
+            "metres": 8.14133358001709,
+            "fov": 74.65812683105469,
+            "facingRoad": 0.9999999403953552,
+            "footY": 0.02500000037252903,
+            "projectedSize": 0.24500000476837158,
+            "baseOffsets": [
+                -2.421438694000244e-8,
+                -2.421438694000244e-8,
+                -2.421438694000244e-8
+            ],
+            "visibleMask": 2
+        },
+        {
+            "file": "street.mailbox-lod1-near.png",
+            "slot": "street.mailbox",
+            "metres": 25.441669464111328,
+            "fov": 72.63373565673828,
+            "facingRoad": 0.9999999403953552,
+            "footY": 0.02500000037252903,
+            "projectedSize": 0.08159999549388885,
+            "baseOffsets": [
+                -2.421438694000244e-8,
+                -2.421438694000244e-8,
+                -2.421438694000244e-8
+            ],
+            "visibleMask": 2
+        },
+        {
+            "file": "street.mailbox-lod1-far.png",
+            "slot": "street.mailbox",
+            "metres": 25.441669464111328,
+            "fov": 74.83395385742188,
+            "facingRoad": 0.9999999403953552,
+            "footY": 0.02500000037252903,
+            "projectedSize": 0.07840001583099365,
+            "baseOffsets": [
+                -2.421438694000244e-8,
+                -2.421438694000244e-8,
+                -2.421438694000244e-8
+            ],
+            "visibleMask": 4
+        },
+        {
+            "file": "street.bin-03m.png",
+            "slot": "street.bin",
+            "metres": 3.0,
+            "fov": 50.0,
+            "facingRoad": 0.9974218010902405,
+            "footY": 0.02500000037252903,
+            "projectedSize": 0.69899582862854,
+            "baseOffsets": [
+                5.587935447692871e-9,
+                5.587935447692871e-9,
+                5.587935447692871e-9
+            ],
+            "visibleMask": 1
+        },
+        {
+            "file": "street.bin-10m.png",
+            "slot": "street.bin",
+            "metres": 10.0,
+            "fov": 50.0,
+            "facingRoad": 0.9974218010902405,
+            "footY": 0.02500000037252903,
+            "projectedSize": 0.21874502301216125,
+            "baseOffsets": [
+                5.587935447692871e-9,
+                5.587935447692871e-9,
+                5.587935447692871e-9
+            ],
+            "visibleMask": 2
+        },
+        {
+            "file": "street.bin-30m.png",
+            "slot": "street.bin",
+            "metres": 30.0,
+            "fov": 50.0,
+            "facingRoad": 0.9974218010902405,
+            "footY": 0.02500000037252903,
+            "projectedSize": 0.07319916039705276,
+            "baseOffsets": [
+                5.587935447692871e-9,
+                5.587935447692871e-9,
+                5.587935447692871e-9
+            ],
+            "visibleMask": 4
+        },
+        {
+            "file": "street.bin-lod0-near.png",
+            "slot": "street.bin",
+            "metres": 5.464000225067139,
+            "fov": 71.8615951538086,
+            "facingRoad": 0.9974218010902405,
+            "footY": 0.02500000037252903,
+            "projectedSize": 0.2549999952316284,
+            "baseOffsets": [
+                5.587935447692871e-9,
+                5.587935447692871e-9,
+                5.587935447692871e-9
+            ],
+            "visibleMask": 1
+        },
+        {
+            "file": "street.bin-lod0-far.png",
+            "slot": "street.bin",
+            "metres": 5.464000225067139,
+            "fov": 74.05291748046875,
+            "facingRoad": 0.9974218010902405,
+            "footY": 0.02500000037252903,
+            "projectedSize": 0.2449999898672104,
+            "baseOffsets": [
+                5.587935447692871e-9,
+                5.587935447692871e-9,
+                5.587935447692871e-9
+            ],
+            "visibleMask": 2
+        },
+        {
+            "file": "street.bin-lod1-near.png",
+            "slot": "street.bin",
+            "metres": 17.075000762939453,
+            "fov": 72.5713119506836,
+            "facingRoad": 0.9974218010902405,
+            "footY": 0.02500000037252903,
+            "projectedSize": 0.08159999549388885,
+            "baseOffsets": [
+                5.587935447692871e-9,
+                5.587935447692871e-9,
+                5.587935447692871e-9
+            ],
+            "visibleMask": 2
+        },
+        {
+            "file": "street.bin-lod1-far.png",
+            "slot": "street.bin",
+            "metres": 17.075000762939453,
+            "fov": 74.77083587646484,
+            "facingRoad": 0.9974218010902405,
+            "footY": 0.02500000037252903,
+            "projectedSize": 0.07840000092983246,
+            "baseOffsets": [
+                5.587935447692871e-9,
+                5.587935447692871e-9,
+                5.587935447692871e-9
+            ],
+            "visibleMask": 4
+        },
+        {
+            "file": "street.pole-03m.png",
+            "slot": "street.pole",
+            "metres": 3.0,
+            "fov": 102.86412048339844,
+            "facingRoad": 1.0,
+            "footY": 0.02500000037252903,
+            "projectedSize": 1.582587480545044,
+            "baseOffsets": [
+                9.499490261077881e-8,
+                9.499490261077881e-8,
+                9.499490261077881e-8
+            ],
+            "visibleMask": 1
+        },
+        {
+            "file": "street.pole-10m.png",
+            "slot": "street.pole",
+            "metres": 10.0,
+            "fov": 50.0,
+            "facingRoad": 1.0,
+            "footY": 0.02500000037252903,
+            "projectedSize": 1.5687987804412842,
+            "baseOffsets": [
+                9.499490261077881e-8,
+                9.499490261077881e-8,
+                9.499490261077881e-8
+            ],
+            "visibleMask": 1
+        },
+        {
+            "file": "street.pole-30m.png",
+            "slot": "street.pole",
+            "metres": 30.0,
+            "fov": 50.0,
+            "facingRoad": 1.0,
+            "footY": 0.02500000037252903,
+            "projectedSize": 0.5350524187088013,
+            "baseOffsets": [
+                9.499490261077881e-8,
+                9.499490261077881e-8,
+                9.499490261077881e-8
+            ],
+            "visibleMask": 1
+        },
+        {
+            "file": "street.pole-lod0-near.png",
+            "slot": "street.pole",
+            "metres": 40.0,
+            "fov": 72.6141586303711,
+            "facingRoad": 1.0,
+            "footY": 0.02500000037252903,
+            "projectedSize": 0.2549999952316284,
+            "baseOffsets": [
+                9.499490261077881e-8,
+                9.499490261077881e-8,
+                9.499490261077881e-8
+            ],
+            "visibleMask": 1
+        },
+        {
+            "file": "street.pole-lod0-far.png",
+            "slot": "street.pole",
+            "metres": 40.0,
+            "fov": 74.81416320800781,
+            "facingRoad": 1.0,
+            "footY": 0.02500000037252903,
+            "projectedSize": 0.24500001966953278,
+            "baseOffsets": [
+                9.499490261077881e-8,
+                9.499490261077881e-8,
+                9.499490261077881e-8
+            ],
+            "visibleMask": 2
+        },
+        {
+            "file": "street.pole-lod1-near.png",
+            "slot": "street.pole",
+            "metres": 40.0,
+            "fov": 132.932373046875,
+            "facingRoad": 1.0,
+            "footY": 0.02500000037252903,
+            "projectedSize": 0.08159999549388885,
+            "baseOffsets": [
+                9.499490261077881e-8,
+                9.499490261077881e-8,
+                9.499490261077881e-8
+            ],
+            "visibleMask": 2
+        },
+        {
+            "file": "street.pole-lod1-far.png",
+            "slot": "street.pole",
+            "metres": 40.0,
+            "fov": 134.58767700195313,
+            "facingRoad": 1.0,
+            "footY": 0.02500000037252903,
+            "projectedSize": 0.07840000838041306,
+            "baseOffsets": [
+                9.499490261077881e-8,
+                9.499490261077881e-8,
+                9.499490261077881e-8
+            ],
+            "visibleMask": 4
+        },
+        {
+            "file": "garden.fence-03m.png",
+            "slot": "garden.fence",
+            "metres": 3.0,
+            "fov": 89.87976837158203,
+            "facingRoad": 1.0,
+            "footY": 0.0,
+            "projectedSize": 1.652334451675415,
+            "baseOffsets": [
+                0.0,
+                0.0,
+                0.0
+            ],
+            "visibleMask": 1
+        },
+        {
+            "file": "garden.fence-10m.png",
+            "slot": "garden.fence",
+            "metres": 10.0,
+            "fov": 50.0,
+            "facingRoad": 1.0,
+            "footY": 0.0,
+            "projectedSize": 1.1367383003234863,
+            "baseOffsets": [
+                0.0,
+                0.0,
+                0.0
+            ],
+            "visibleMask": 1
+        },
+        {
+            "file": "garden.fence-30m.png",
+            "slot": "garden.fence",
+            "metres": 30.0,
+            "fov": 50.0,
+            "facingRoad": 1.0,
+            "footY": 0.0,
+            "projectedSize": 0.3814069926738739,
+            "baseOffsets": [
+                0.0,
+                0.0,
+                0.0
+            ],
+            "visibleMask": 1
+        },
+        {
+            "file": "garden.fence-lod0-near.png",
+            "slot": "garden.fence",
+            "metres": 28.48000144958496,
+            "fov": 72.60350799560547,
+            "facingRoad": 1.0,
+            "footY": 0.0,
+            "projectedSize": 0.25499996542930603,
+            "baseOffsets": [
+                0.0,
+                0.0,
+                0.0
+            ],
+            "visibleMask": 1
+        },
+        {
+            "file": "garden.fence-lod0-far.png",
+            "slot": "garden.fence",
+            "metres": 28.48000144958496,
+            "fov": 74.80338287353516,
+            "facingRoad": 1.0,
+            "footY": 0.0,
+            "projectedSize": 0.24500003457069397,
+            "baseOffsets": [
+                0.0,
+                0.0,
+                0.0
+            ],
+            "visibleMask": 2
+        },
+        {
+            "file": "garden.fence-lod1-near.png",
+            "slot": "garden.fence",
+            "metres": 40.0,
+            "fov": 117.10675048828125,
+            "facingRoad": 1.0,
+            "footY": 0.0,
+            "projectedSize": 0.08159998804330826,
+            "baseOffsets": [
+                0.0,
+                0.0,
+                0.0
+            ],
+            "visibleMask": 2
+        },
+        {
+            "file": "garden.fence-lod1-far.png",
+            "slot": "garden.fence",
+            "metres": 40.0,
+            "fov": 119.1281967163086,
+            "facingRoad": 1.0,
+            "footY": 0.0,
+            "projectedSize": 0.07840000838041306,
+            "baseOffsets": [
+                0.0,
+                0.0,
+                0.0
+            ],
+            "visibleMask": 4
+        }
+    ]
+}
