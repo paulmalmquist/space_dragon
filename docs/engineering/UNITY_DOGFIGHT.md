@@ -132,6 +132,16 @@ The lab now introduces four placeholder roles across four waves: Fighters → Gr
 | `EnableComeback` | One five-second SONG or assisted recovery per encounter. |
 | `EnableIndependentBank` | Hold RMB + Q/E for independent ship tilt; Q/E alone still roll. |
 
+**Looks that are off (SD-170, ECLIPSE).** Each waits to win a vote in a Windows player. `-dogfightNewLooks all`, or any of `earth,travel,breakup`, shows them without touching the saved asset.
+
+| Switch | Name | Behavior |
+| --- | --- | --- |
+| `EnableEarthLight` | `earth` | The Earth lights the dragon from its side and gets bright air with a blue horizon (`EarthSky.cs`, `EarthLight.cs`). |
+| `EnableEarthPassing` | `travel` | The ground passes below at the ship's own speed (`NearOrbitBackdrop.cs`). |
+| `EnableCloseBreakup` | `breakup` | A break-up beside the camera keeps thin sparks, and salvage waits until the hull is gone (`KillSequenceVisual.cs`). |
+
+**Boarding motion (SD-170, ECLIPSE), on.** `BoardingTuning.BrakeEarly` slows the suit in time for the enemy and the hatch. `BoardingCameraState.CalmSwing` takes the view round it at about 100° a second. `BoardingSuitPlace` eases the drawn suit onto the hull and off it. `-boardingOldMotion` puts the first two back for a comparison film.
+
 New ordinary-weapon references to “plasma” mean the existing instantaneous twin wing lasers. No attack travel delay is restored. A shielded Gunship's first breath removes its shield; subsequent attacks damage its hull. All waves can be completed through repeated F1-assisted breath, and new waves retain damage, resources and salvage. A wounded drone displays a shape cue; the finisher's visual lunge never takes control of flight. Gas rocks remain solid after venting. Wingman damage cannot finish a shielded Gunship.
 
 Optional repair codes run while maneuvering and taking damage; a wrong or ignored digit has no penalty or deadline, and the original repair still finishes. The selecting Tab+1/2/3 digit cannot answer the new code on that frame. Numbers is the initial preference, Sums uses answers within five, and Off removes the bonus prompt. Substantial hits still interrupt work without spending resources.

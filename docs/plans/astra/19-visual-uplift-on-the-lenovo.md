@@ -49,8 +49,9 @@ The cloud couldn't read YouTube. In a normal browser on the Lenovo, open https:/
 Switch: `DogfightTuning.EnableRealSky` (off by default).
 
 1. Replace the nebula sky with [NASA SVS Deep Star Maps 2020](https://svs.gsfc.nasa.gov/4851) at 8K (credit "NASA/Goddard Space Flight Center Scientific Visualization Studio" in the third-party notice and the provenance file), dimmed so the dragon still reads against it.
-2. Give the planet a thin atmosphere rim: a slightly larger sphere with a Fresnel-shaped blue edge that fades toward the night side.
+2. Try the Earth that's already written (ECLIPSE, off) before building a rim. Start the same player with `-dogfightNewLooks earth`, `travel` and `breakup`, one at a time, and film each beside the default. `earth` lights the dragon from below and gives the planet bright air, `travel` moves the ground below at the ship's speed, and `breakup` thins the sparks. Vote on each, with a short clip for the last two. Winners that keep the frame time go on in the saved tuning asset (`EnableEarthLight`, `EnableEarthPassing`, `EnableCloseBreakup`). Only if `earth` loses, give the planet a thin atmosphere rim: a slightly larger sphere with a Fresnel-shaped blue edge that fades toward the night side.
 3. Rebuild the Dogfight and check that the dragon, lasers and HUD still read in every chase shot from ECHO.
+4. Film boarding in that build, as in [prompt 21](21-gentle-boarding-return.md), once as built and once with `-boardingOldMotion`, side by side. The suit should slow down before the enemy and stop at the hatch, and the dragon shouldn't sweep across the picture on either return. Say how long the dragon hides the suit as it climbs in (0.7 to 0.8 s outside Unity). Update DF-16 in the [master list](../MASTER_LIST.md#g5--dogfight).
 
 ## Part G · Florida houses on the 83 lots (SD-169, TD-25)
 

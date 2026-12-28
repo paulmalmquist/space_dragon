@@ -2185,7 +2185,7 @@ Paul, typed into a Claude Code session:
 
 > Repo space_dragon, branch build/together. Don't open the Unity editor while Codex is using it. Each time a new clip lands on lenovo/results under docs/reports/clips, pull frames from it, judge signs, lighting, materials and motion against real references and docs/plans/MASTER_LIST.md, and write the worst five fixes into docs/plans/quality-loop.md under the scene's name. Fix the ones that need no Unity, run the checks and merge to build/together. Never touch main.
 
-SD-170 · CONFIRMED standing request; the rankings and fixes are PROPOSED · The lists are under [Scene reviews](../docs/plans/quality-loop.md#scene-reviews). The [first review](../docs/reports/2026-12-28-clip-review/README.md) covers The Hum, the Dogfight, boarding and Town Drive. Next: the Lenovo films the looks that are off, they go to a vote, and each new clip replaces its scene's list.
+SD-170 · CONFIRMED standing request; the rankings and fixes are PROPOSED · The lists are under [Scene reviews](../docs/plans/quality-loop.md#scene-reviews). The [first review](../docs/reports/2026-12-28-clip-review/README.md) covers The Hum, the Dogfight, boarding, both Town Drive trips and Luke's Playground. Next: the Lenovo films the looks that are off, they go to a vote, and each new clip replaces its scene's list.
 
 ## December 28, 2026 · The drive's houses and the town still don't look real (SD-169)
 
