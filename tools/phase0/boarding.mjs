@@ -1,6 +1,6 @@
 // node tools/phase0/boarding.mjs <60 Hz folder> <uncapped folder> [film folder]
 // Each folder is SD_PHASE0_OUTPUT for a separate -phase0Probe -phase0Route boarding run.
-import { readFileSync } from "node:fs";
+import { readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { pathToFileURL } from "node:url";
 
@@ -52,7 +52,8 @@ export function measure(folder) {
   const phases = rows.filter((r, i) => r.phase !== rows[i - 1]?.phase)
     .map(({ phase, frame }) => ({ phase, frame }));
   const expected = "Aboard Deploying Flying Docking Dismantling Returning Boarding Aboard Deploying Flying Returning Boarding Aboard";
-  const route = phases.map(r => r.phase).join(" ") === expected && rows[end]?.dismantles === "1" &&
+  const route = run.events.some(e => e.includes("BOARDING complete=True") && e.includes("helped=False")) &&
+    phases.map(r => r.phase).join(" ") === expected && rows[end]?.dismantles === "1" &&
     +rows[end].kills >= 1 && rows.some(r => r.command === "Work" && r.phase === "Dismantling") &&
     rows.some(r => r.command === "Recall" && r.runs === "2" && r.phase === "Returning") &&
     rows.some(r => +r.weight > .99) && +rows[end].weight < .01;
@@ -61,7 +62,10 @@ export function measure(folder) {
     camera:acceleration(clip), rendered:acceleration(clip, ["renderX", "renderY", "renderZ"]),
     inactive:rows.filter(r => r.active !== "1").length };
   if (run.recording) {
-    output.film = { pictures:run.pictures, fps:run.pictureFps, rate:run.rate, channels:run.channels };
+    const audioSeconds = statSync(join(folder, "mix.f32le")).size / (4 * run.channels * run.rate);
+    const fixed60 = run.fixedStep && run.pictureFps === 60 && rows.every(r => Math.abs(+r.dt - 1/60) < .000001);
+    output.film = { pictures:run.pictures, fps:run.pictureFps, rate:run.rate, channels:run.channels,
+      audioSeconds, fixed60, passed:route && fixed60 && Math.abs(audioSeconds - run.duration) < .05 };
     return output;
   }
   const ms = [];

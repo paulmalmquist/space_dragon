@@ -31,7 +31,7 @@ namespace SpaceDragon.Dogfight
         IEnumerator FlyBoarding(bool uncapped)
         {
             bool film = Time.captureDeltaTime > 0;
-            Application.targetFrameRate = uncapped || film ? -1 : 60;
+            Application.targetFrameRate = uncapped ? -1 : 60;
             var trace = new List<BoardingFrame>(film ? 3900 : 65536);
             var route = new BoardingClipRoute();
             InputSystem.RegisterLayout(@"{""name"":""BoardingKeyboard"",""extend"":""Keyboard"",""runInBackground"":""enabled""}");
@@ -47,10 +47,14 @@ namespace SpaceDragon.Dogfight
                 SetSoundEnabled("true");
                 yield return null;
                 if (!MouseAimMode) SetMouseMode();
+                // Establish the capture clock after the player window has opened.
+                // Timed runs must stay on the ordinary, uncaptured player clock.
+                if (film) Time.captureDeltaTime = Time.fixedDeltaTime = 1f / 60;
                 for (float t = 0; t < .75f; t += Time.unscaledDeltaTime) yield return null;
                 Debug.Log("[P0] READY");
                 Debug.Log("[P0] SEGMENT boarding");
                 double time = 0, settled = 0, nextRoll = 0;
+                bool helped = false;
                 while (time < 61)
                 {
                     if (Paused) TogglePause();
@@ -70,7 +74,9 @@ namespace SpaceDragon.Dogfight
                     var state = default(KeyboardState);
                     if (comeback.Active) state = assist;
                     else if (action == BoardingClipAction.Deploy || action == BoardingClipAction.Recall) state = deploy;
-                    else if (action == BoardingClipAction.Work) state = work;
+                    // A focus loss disarms held inputs until a release. Honour it,
+                    // then press again instead of waiting for auto-help.
+                    else if (action == BoardingClipAction.Work && combatArmed) state = work;
                     else if (route.Complete && settled >= 1.5 && time >= nextRoll && Flight.EvasionEnergy >= 50)
                     {
                         // Defend the dragon through the rest of the timed minute.
@@ -81,13 +87,15 @@ namespace SpaceDragon.Dogfight
                     InputSystem.QueueStateEvent(mouse, new MouseState { position = pointer });
                     yield return null;
                     trace.Add(new BoardingFrame(this, action));
+                    helped |= boarding.Helped;
                     time += Time.unscaledDeltaTime;
                     if (route.Complete) settled += Time.unscaledDeltaTime;
                     if (film && settled >= 1.5) break;
                 }
                 Debug.Log("[P0] SEGMENT transition");
                 Debug.Log($"[P0] BOARDING complete={route.Complete} recalled={route.Recalled} runs={boarding.Runs} " +
-                    $"dismantles={boarding.Dismantles} kills={enemiesDestroyed} phase={boarding.Phase} cap={Application.targetFrameRate}");
+                    $"dismantles={boarding.Dismantles} kills={enemiesDestroyed} phase={boarding.Phase} cap={Application.targetFrameRate} " +
+                    $"helped={helped} capture={Time.captureDeltaTime}");
                 string folder = Environment.GetEnvironmentVariable("SD_PHASE0_OUTPUT");
                 if (!string.IsNullOrEmpty(folder) && Directory.Exists(folder))
                     BoardingFrame.Save(Path.Combine(folder, "boarding.csv"), trace);

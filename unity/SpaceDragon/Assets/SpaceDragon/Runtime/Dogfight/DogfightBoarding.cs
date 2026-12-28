@@ -9,6 +9,7 @@ namespace SpaceDragon.Dogfight
         BoardingCameraState boardingCamera;
         BoardingInput boardingInput;
         Transform boardingSuit;
+        Vector3 latchCorrection;
         bool boardingKeyHeld, boardingRecall, boardingTriggerHeld;
 
         // A campaign host can supply its sidekick. The standalone lab has no party.
@@ -38,7 +39,9 @@ namespace SpaceDragon.Dogfight
                 var part = Primitive(label, shape, RockMaterial, scale);
                 part.SetParent(boardingSuit, false);
                 part.localPosition = offset;
+                tint.SetTexture("_BaseMap", Texture2D.whiteTexture);
                 tint.SetColor("_BaseColor", colour);
+                tint.SetColor("_Color", colour);
                 tint.SetFloat("_Smoothness", .66f);
                 part.GetComponent<Renderer>().SetPropertyBlock(tint);
             }
@@ -56,6 +59,7 @@ namespace SpaceDragon.Dogfight
             boarding = new BoardingState(tuning.Boarding);
             boardingCamera = new BoardingCameraState();
             boardingInput = default;
+            latchCorrection = Vector3.zero;
             boardingKeyHeld = boardingRecall = boardingTriggerHeld = false;
             boardingSuit.gameObject.SetActive(false);
         }
@@ -129,11 +133,23 @@ namespace SpaceDragon.Dogfight
 #if UNITY_STANDALONE_WIN && DEVELOPMENT_BUILD && !UNITY_EDITOR
             boardingCameraStep = dt;
 #endif
-            boardingCamera.Tick(dt, chaseCamera, boarding, snap, ReducedMotion);
+            // The simulation follows a moving latch with a spring. Once attached,
+            // keep the visible suit on the fighter even when the pilot banks.
+            // Release the correction gradually on departure. The camera still
+            // follows the smooth flight path, looking at the visible suit.
+            var attached = boarding.Phase == BoardingPhase.Dismantling ? BoardingEnemy(boarding.TargetId) : null;
+            if (attached != null)
+                latchCorrection = attached.Position + attached.RolePilot.Rotation * boarding.Tuning.LatchOffset - boarding.Position;
+            else if (boarding.Outside) latchCorrection *= Mathf.Exp(-8 * dt);
+            else latchCorrection = Vector3.zero;
+            Vector3 shown = boarding.Outside ? boarding.Position + latchCorrection :
+                playerRoot.position + playerRoot.rotation * boarding.Tuning.HatchOffset;
+            boardingCamera.Tick(dt, chaseCamera, boarding, snap, ReducedMotion, shown);
             if (boardingSuit.gameObject.activeSelf != boarding.Outside)
                 boardingSuit.gameObject.SetActive(boarding.Outside);
             if (boarding.Outside)
-                boardingSuit.SetPositionAndRotation(boarding.Position, Quaternion.LookRotation(boarding.Facing));
+                boardingSuit.SetPositionAndRotation(shown, attached != null ? attached.RolePilot.Rotation :
+                    Quaternion.LookRotation(boarding.Facing));
         }
     }
 }
