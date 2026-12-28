@@ -48,6 +48,8 @@ Each world binds its own creatures. Those are written with their chapters.
 
 ## The dragon (SD-146, OPEN)
 
+**Settled December 28 ([SD-175](2026-12-28-the-dragon-family-size-and-freedom.md)):** Paul confirmed version 1, Morrow's brother. Version 2 is retired. He now stays gold until right after the blink in the secret act.
+
 The owner asked whether the dragon could turn back to organic. Two versions are proposed, and the owner picks:
 
 1. **It was always a dragon (recommended).** It's a star-dragon: Morrow's younger brother, who tried to stop him and was the first creature he bound. The Forge Ring shipwrights got him back but couldn't free him, so they packed his parts into the pods with the Core and the suits. Its long official name ([SD-145](2026-12-20-why-its-called-space-dragon.md)) was made boring on purpose, to hide that. At Landfall, "Brother" is literal. At the Heartnote, where it already wakes with Lane Wings, its gold falls away like an eggshell, and it's the first bound creature anyone sees turn back. That promises the ending: when Morrow lets go, all of them turn back.

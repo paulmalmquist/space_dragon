@@ -1,0 +1,103 @@
+# Decision: the dragon is family, has a size, and goes free at the end
+
+**Date:** December 28, 2026 (America/New_York)  
+**Tracking:** SD-174 (family member, size and riding) · SD-175 (Morrow's brother, and his freedom starts the final fight) · [Inbox](../../ideas/INBOX.md#december-28-2026--the-dragon-is-family-and-goes-free-sd-174-sd-175) · [Master list G16](../plans/MASTER_LIST.md#g16--the-dragon-size-inside-and-riding) and [G15](../plans/MASTER_LIST.md#g15--the-finale-morrow)  
+**Authority:** CONFIRMED for Paul's words below. The numbers in the size spec, who frees the dragon, how, and where it falls in the secret act are PROPOSED.
+
+## What Paul said (CONFIRMED)
+
+Paul, the space-dragon channel, December 28, answering whether the dragon should fly on his own in the last fight:
+
+> The dragon is an unofficial family member … can be mounted more traditionally (let’s establish size of dragon so while mechanical, he fits the family inside of him with enough room for scenes) and also can be mounted behind the neck for this part too
+
+A minute later:
+
+> Working backwards from this scene, it would be nice if triggering the space dragon ‘s freedom from the quiet or stasis he has found as a machine imposed by his brother morrow he is now back to an organic, mortal being and it triggers the final showdown
+
+## What it decides
+
+- **The dragon is an unofficial member of the family,** a character and not only a vehicle.
+- **While he is a machine, the whole family fits inside him,** with room to stage scenes there. That needs a set size (below).
+- **In the last fight he can be ridden behind the neck,** the traditional way, as well as flown beside.
+- **He is Morrow's brother.** This settles SD-146: the "always a dragon" version stays and the "grows alive" version is retired.
+- **His machine body is Morrow's doing:** a quiet, a stasis, that Morrow put on him.
+- **Freeing him turns him back into an organic, mortal dragon, and that freedom starts the final showdown.**
+
+## The size (PROPOSED numbers, CONFIRMED requirement)
+
+The dragon has two bodies, and the living one is smaller. At Landfall, Lyla sees him "curled up small like someone asleep in a coat much too big for him."
+
+**The machine dragon,** from Day 1 to the moment he goes free:
+
+| Measure | Size |
+| --- | --- |
+| Nose to tail | 28 m |
+| Wingspan | 32 m |
+| Chest, the widest part of the body | 6 m tall, 5 m wide |
+| Standing height at the shoulders | 7 m |
+| Hatch | In the floor of the cabin's front, under the neck, with a ramp to the ground when he crouches (about 3 m) |
+
+**The cabin,** inside his chest, above the sleeping dragon curled in his belly:
+
+| Measure | Size |
+| --- | --- |
+| Floor | 8 m long, 3.6 m wide |
+| Headroom | 2.7 m down the middle, at least 2.4 m at the sides |
+| Aisle | 0.9 m wide, end to end |
+| Seats | Five: Paul's at the front, under the window in the dragon's brow, then two rows of two |
+| The Core | On its pillar in the aisle behind the seats, with the planning panel beside it (SD-144) |
+| Galley | The back 2 m, with a counter and the kitchen clock on the wall |
+
+**Room for scenes.** These are what the numbers are for, and what a model has to pass:
+
+- A grown-up in suit and helmet stands about 1.95 m, so the middle of the cabin leaves at least 0.7 m above a standing head for a high camera.
+- There's at least 1.5 m clear in front of the pilot seat and between each row, so a camera can sit 1.2 m or more from any face for a two-shot.
+- From the galley end, a wide shot at about 6.5 m from the front, at a 54° horizontal view (a 35 mm lens), takes in about 6.6 m across, so all five seats and the window are in one frame.
+- Every seat can be reached on foot from the hatch without anyone climbing over anyone.
+
+**The living dragon,** after he goes free:
+
+| Measure | Size |
+| --- | --- |
+| Nose to tail | 18 m |
+| Wingspan | 22 m |
+| Height at the shoulder | 3.5 m |
+| Neck saddle | At the base of the neck, between the shoulders: two riders, one behind the other about 0.9 m apart, with a ridge of scales to hold |
+
+Two ride at the neck. The other three fly around him, and anyone can leap off to fly or land back on, in either seat.
+
+## How the story gets there (PROPOSED, working backwards from the last fight)
+
+- **The oldest hold.** When Morrow first held the Heartnote, his younger brother flew to stop him. Morrow held him first and longest, with his own grip, before he ever had a Keep. The shipwrights stole him back, couldn't wake him, and fitted the gold into a ship: five seats, a Core and a call. So the machine is the stasis, dressed as a spacecraft.
+- **Landfall** is unchanged: Morrow calls him *brother*, he goes still, and Lyla sees the real dragon asleep inside.
+- **The Rest Garden.** When the family sings the rest and the Heartnote breaks, every hold that ran on the note breaks, but his doesn't, because it was never the note's. He wakes enough to fly, and the Core comes back on, but he stays gold. His mother sees him and can't free him: "That hold is your brother's own hands." She gives him Lane Wings anyway.
+- **He stays the family's ship** for the Last Hold, the Final Landing, the lane home and the secret act, with the family riding inside him.
+- **The blink.** Everyone gets their years back except the dragon. He's the only thing in the cul-de-sac exactly as it was: the years slide off his gold. That's what the stasis costs: he can't grow old with them.
+- **The family frees him.** Right after the blink, all five do for him what the parents just did for themselves. Lyla plays him the years he missed. Luke says what he said to Morrow: "You could come with us." Luna puts her hand on his chest over the Core. Paul and Maria put their hands on his nose. A touch frees anyone held who wants to be free, and he wants to. The gold cracks from nose to tail and falls away, and the violet dragon steps out with warm breath and one grey scale at his jaw. He's mortal now.
+- **That starts the final showdown.** Morrow feels his first hold break, the oldest thing he owned, and it brings him down out of the gold sky in person: "Brother. No." He takes the parents in gold, the kids rescue them, and all five fight him with the dragon, as [SD-173](2026-12-28-finale-against-morrow.md) set.
+- **The ending pays it off.** Morrow went from scales to gold so he'd never grow old. His brother goes from gold to scales so he can.
+
+## A member of the family (PROPOSED)
+
+- He has a seat at every family moment where the family is together: a look, a sound or a move of his own, never words. The Core still speaks for the ship.
+- He's named by the family (Lyla, in the current draft), eats what they eat when they let him, and chooses them at the Final Landing.
+- He counts in the party as the family's ride, not a member, so the three-person cap stays as it is.
+
+## Revised documents
+
+[Front to back](../story/SPACE_DRAGON_FRONT_TO_BACK.md) (Landfall, the Rest Garden, the Last Hold, the blink, the new section "The dragon goes free", the rescue and the last fight), [machine god and elemental suits](../story/MACHINE_GOD_AND_ELEMENTAL_SUITS.md), the [story index](../story/README.md), the [dragon asset contract](../engineering/DRAGON_ASSET_CONTRACT.md#story-size-sd-174) and the [master list](../plans/MASTER_LIST.md#g16--the-dragon-size-inside-and-riding).
+
+## Superseded
+
+- SD-146's "grows alive" version ([December 20](2026-12-20-morrow-binds-the-living.md#the-dragon-sd-146-open)).
+- The dragon waking organic in Viera's Rest Garden, and flying the Last Hold alive.
+- "The shipwrights built a machine in the shape of the dragon he was": the machine is the brother himself, held in gold and fitted out as a ship.
+- The SD-173 proposal that nobody rides the dragon in the last fight.
+
+## Still open
+
+- Which two ride at the neck when (proposed: whoever the player leads, plus one).
+- Whether the five seats are named (Paul at the front is in the drafts).
+- How the Dogfight's speeds, enemies and camera change when the dragon is three times his current size (see the [gap rows](../plans/MASTER_LIST.md#g16--the-dragon-size-inside-and-riding)).
+
+Nothing is rebuilt. The model, the hatch and the cameras are compared with the size in the master list, and each mismatch is a gap row.

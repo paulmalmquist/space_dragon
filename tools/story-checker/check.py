@@ -30,6 +30,9 @@ THREADS = {
     # The empty gold body (the Hollow) was retired on December 28 (SD-173). Morrow flees Viera
     # and is fought in person on Earth, so the thread is now his flight and the thread of gold.
     'flight': ('Morrow\'s flight to Earth', r'fled down the lanes', r'thread of gold'),
+    # December 28 (SD-175): the dragon's gold is Morrow's own hold, so it outlasts the Heartnote
+    # and comes off only when the family frees him after the blink.
+    'stasis': ('The dragon\'s oldest hold', r'his never had', r'wants to be free\. and he wanted to'),
 }
 
 # An effect can recur without the incantation, as Florea does in Shelter.

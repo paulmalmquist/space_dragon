@@ -40,6 +40,8 @@ The Hollow as the last foe and as the voice of the time reveal (the [December 19
 
 ## Still open
 
+**Updated later the same day ([SD-174 and SD-175](2026-12-28-the-dragon-family-size-and-freedom.md)):** two of the family ride behind the dragon's neck while three fly; the dragon is Morrow's brother, and freeing him after the blink is what brings Morrow down. The two items below on riding and on SD-146 are settled.
+
 - Who the player controls when all five fight. Proposed: one leader at a time, switchable, with the others acting on their own and answering the sidekick button.
 - Whether anyone rides the dragon. Proposed: nobody; it fights as a living creature beside the family.
 - How Earth's Keep looks as the fight's boundary, and how long the act is.
