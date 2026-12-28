@@ -14,7 +14,7 @@ Owner, chat (Lenovo local date)
 
 Use one shared Lenovo queue. Confirm both the standards and the new game code are ancestors of the build, then reuse the same player for the separate reviews.
 
-**CONFIRMED · in-progress.** [SD-167](../docs/engineering/GRAPHICS_AND_PERFORMANCE.md) reached `build/together` at `bf8a39a7`. One shared [SUNBEAM build](../docs/reports/2026-12-27-town-drive-surfaces.md) at `9f42c5d0` covered both Lenovo comparisons. Retain the switches while the next coordinated build verifies the SKYLIGHT corrections.
+**CONFIRMED · verified preview.** [SD-167](../docs/engineering/GRAPHICS_AND_PERFORMANCE.md) reached `build/together` at `bf8a39a7`. The shared Lenovo queue preserved SUNBEAM `9f42c5d0` and verified [SKYLIGHT](../docs/reports/2026-12-27-town-drive-surfaces.md) `39d53006` after two visual corrections. Both routes passed. Settings stay opt-in pending better shadow contact.
 
 ### December 27, 2026 — Graphics and performance standards (SD-167)
 

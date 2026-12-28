@@ -165,7 +165,7 @@ Paul asked on December 26: "Ok in the test lab when I watch it.. can you put a c
 | NOVA | The Hum: calm hands (HUM-14), December 28 | METEOR | Waiting ([prompt 20](astra/20-calm-hands-on-the-lenovo.md)) |
 | PERIGEE | Dogfight: gentle turn home after boarding (DF-16), December 28 | STARDUST | Waiting ([prompt 21](astra/21-gentle-boarding-return.md)) |
 | SUNBEAM | Town Drive surface preview (SD-168), December 28 UTC | STARDUST | [Lenovo](../reports/2026-12-27-town-drive-surfaces.md) · built 9f42c5d0, 189 tests and both journeys passed. Keep opt-in |
-| SKYLIGHT | Town Drive pane and stucco correction (SD-168), December 28 UTC | SUNBEAM | Next coordinated build. Preserve the SUNBEAM comparison player |
+| SKYLIGHT | Town Drive pane and stucco correction (SD-168), December 28 UTC | SUNBEAM | [Lenovo](../reports/2026-12-27-town-drive-surfaces.md) · 39d53006, 190 tests and both journeys passed. Opt-in. SUNBEAM archived |
 
 ## The before-and-after clip
 

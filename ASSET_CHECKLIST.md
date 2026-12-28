@@ -1,6 +1,6 @@
 # Space Dragon asset checklist
 
-December 27 · [SD-168](ideas/INBOX.md#december-27-2026--town-drive-surfaces-on-the-lenovo-sd-168) · N01–N05. The [Lenovo review](docs/reports/2026-12-27-town-drive-surfaces.md) confirmed mapped road grain, turf, glazed frames and nearby trim. Recheck the original glass plane, finished wall scans and wet road shadows in the corrected preview.
+December 27 · [SD-168](ideas/INBOX.md#december-27-2026--town-drive-surfaces-on-the-lenovo-sd-168) · N01–N05. The [SKYLIGHT review](docs/reports/2026-12-27-town-drive-surfaces.md) confirmed mapped road grain, turf, finished wall scans, nearby trim and the corrected original glass plane. Shadow contact at signal 03 needs work before default promotion.
 
 December 27 · SD-151 and SD-155 · [Vehicle comparison](tools/unity/cloud/README.md#compare-moving-vehicles). [All four BEACON views](docs/reports/2026-12-27-beacon/README.md) passed both orders of the blind vote in-game. Measure on the physical GPU before adoption.
 

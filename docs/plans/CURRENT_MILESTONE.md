@@ -1,6 +1,6 @@
 # Current milestone
 
-**SD-168 · December 27, 2026 · in-progress.** The [SUNBEAM player comparison](../reports/2026-12-27-town-drive-surfaces.md) passed the driving minute. Keep the preview off by default. Recheck Green Island openings, Le Chalet walls and signal shadows with the corrected scene on the next scheduled builds.
+**SD-168 · December 27, 2026 · preview verified.** The [SKYLIGHT player](../reports/2026-12-27-town-drive-surfaces.md) passed the driving minute and corrected the Green Island and Le Chalet surfaces. Keep the preview off by default. Compare less reflective asphalt at signal 03 before promotion.
 
 **SD-167 · December 27, 2026.** Use [the graphics and performance standard](../engineering/GRAPHICS_AND_PERFORMANCE.md) to review visual work in the existing Unity project. The [local study](../reports/2026-12-27-graphics-performance.md) is an example. Player integration and any change to default settings require their own evidence.
 

@@ -1,6 +1,6 @@
 # Town Drive surface preview on the Lenovo
 
-**SD-168 · SUNBEAM · VERIFIED Windows journeys, REVIEWED preview, hold defaults.** The mapped preview won 16 of 17 cabin views with both AI reviewers. Its driving p95 rose by 0.52 ms and neither run exceeded 33 ms. The signal view lost shadow contact. The original window overlays were hidden. SKYLIGHT corrects the source and awaits a new player check. This is the first application of [the graphics standards](../engineering/GRAPHICS_AND_PERFORMANCE.md) in the shared Lenovo queue. Driving, saves, collision, route and input stay unchanged.
+**SD-168 · SKYLIGHT · VERIFIED Windows journeys, REVIEWED preview, hold defaults.** The revised Lenovo player shows the original neighborhood windows and the finished mapped wall scans. Driving p95 rose by 0.42 ms. Neither full run exceeded 33 ms. The signal view still lost shadow contact. This is the first application of [the graphics standards](../engineering/GRAPHICS_AND_PERFORMANCE.md) in the shared Lenovo queue. Driving, saves, collision, route and input stay unchanged.
 
 ## Play the preview
 
@@ -35,7 +35,36 @@ Use one exclusive Lenovo Windows Development build for both settings. Match its 
 | Original `-townSurfaces -journeySmoke` | PASS | 8,985 ticks, 17 PNGs, matching GUID and success marker |
 | Matched images and real-time route | REVIEWED | Both routes pictured. The mapped route was timed. Keep opt-in |
 
-## What the Lenovo showed
+## SKYLIGHT results · 39d53006
+
+The first player revealed two defects. The imported glass hid the new windows and the mapped walls missed their final materials. Preserve that [SUNBEAM baseline](#sunbeam-results--9f42c5d0). The shared build owner included the corrections with the next Lenovo pass. The first attempt ran out of disk space copying `sharedassets0.assets`. NTFS compression of the local Unity cache recovered space and the retry succeeded. No parallel Editor was used.
+
+The corrected development player is GUID `cb0540ce343d4971a7f213e2015b0c32`, 686,540,951 bytes including the player folder contents. Unity 6000.6.7f1. Evidence includes `BuildWindows-20261228-033219-208.log`, `editmode-results-20261228-033620-178.xml` (174/174) and `scene-tests-20261228-033729-110.xml` (16/16). The additional scene test checks the three serialized materials and four texture slots. The original journey passed again with 8,985 ticks, 17 PNGs and matching GUID.
+
+**Visual checks.** Repeated all 92 captures. Green Island 10 shows the change from opaque, unbroken dark panes to curtains and slats behind the existing white frames. On Le Chalet the log now confirms `TownDrive.Art.StuccoIvory`, `TownDrive.Art.StuccoSage` and `TownDrive.Art.StuccoSand`. The outside study shows fine grain. The turf and window treatments repeat across long rows. Check the mirrored view in motion. Still frames taken after a camera jump can show a reflection from the preceding pose.
+
+The 17 mapped cabin pairs had a median increase of 22 draws and 6,530 triangles. At cabin 11 the count rose from 281 to 306 draws and 421,828 to 430,732 triangles. Green Island 10 rose from 1,268 to 1,274 draws and 1,081,809 to 1,082,133 triangles. These are whole-scene samples. The 512 × 128 window sheet still reported 699,899 bytes.
+
+Two fresh blind AI reviewers saw the 27 cabin pairs twice in opposite orders, with the sequence shuffled independently. Both preferred the preview in all 17 mapped views and five of ten original views in both passes. The five ties were original views 02–05 and 07. All three Green Island views improved. Both reviewers noted repeated window details, reduced lane contrast and rearview differences. These are still-image judgments. No human sign-off is implied.
+
+The automated review of 18 mapped frames returned 12 wins, five mixed results and one loss. At signal 03 the shadow-contact score fell from 15.01 to 9.95. Ground alone also lost this view. The building-only pass lost 06 and 12. Keep the switches off by default. Test less reflective pavement and verify the shadow beneath the car before promotion.
+
+### Driving and load
+
+AC power, AMD Radeon (TM) Graphics, Direct3D 11, Ultra, 1366 × 768. Control first, same driver, no fixed step, filming or other build. Use the same interval method described below. Render scale, cap, hardware GPU timings and peak memory were not reported. The first drive began 22.323 and 22.324 seconds after READY.
+
+| Window | Intervals | Span (ms) | Median | p95 | p99 | Worst | Tail | Over 33 ms |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Control opening | 10,261 | 60,003.74 | 5.86 | 7.67 | 8.35 | 17.66 | 8.88 | 0 |
+| Preview opening | 9,592 | 60,001.57 | 6.25 | 8.06 | 8.86 | 16.68 | 9.41 | 0 |
+| Control driving | 11,004 | 60,003.30 | 5.42 | 7.34 | 8.18 | 11.55 | 8.64 | 0 |
+| Preview driving | 10,368 | 60,000.71 | 5.75 | 7.76 | 8.69 | 11.61 | 9.19 | 0 |
+
+Both full 330-second journeys passed and returned home. The 70,742 control intervals peaked at 17.66 ms while boarding. The 65,825 preview intervals peaked at 17.98 ms at the girls' pickup. No interval exceeded 33 ms. Time to READY was 4.56 s and 4.69 s. Absolute driving targets passed. The preview cost more in this pair.
+
+The local folder `C:/Projects/sd-town167/artifacts/sd168/corrected-39d53006/` holds the measurements, logs, image pairs, `Compare.html` and `journey/review.html`. All 64 selectable pairs decoded and the before/after controls passed in Chrome. The two local launchers in the parent folder resolve the exact build GUID, including archived builds. Control and preview `intervals.csv` SHA-256 values are `532869787ab2b097ec92ed65102cd7570221ab2cd4690cfec187bc944dcc390d` and `e5442651ef8d2165c5078f3165151d8b7078179cf860d4401b110cc4428cb557`.
+
+## SUNBEAM results · 9f42c5d0
 
 Use the Windows Development player marked **SUNBEAM · 9f42c5d0**. Its GUID is `30adc2faf8cf474f8dd021e6d6bd978f`. The single shared build descended from SD-167 and PERIGEE. It ran in Unity 6000.6.7f1 on AMD Radeon (TM) Graphics, Direct3D 11, Ultra at 1366 × 768. The player folder measured 686,541,027 bytes. Render scale, cap, GPU time and peak memory were unmeasured. The probe's zero memory value is unavailable data.
 
@@ -84,6 +113,6 @@ Both 330 s journeys passed groceries, soil, both pickups and the home return. Th
 
 A read-only comparison of all 498 openings against the imported `home-neighborhood.glb` found that the SUNBEAM pane lay 3.5 mm behind the visible glass. The browser source used a different offset. The corrected pane sits 12.5 mm from both the glass and mullion faces. The Editor now passes its three finished stucco materials directly into the generated scene. A new scene test checks each serialized reference and the four required map slots. Empty environment values no longer suppress `-townSurfaces`.
 
-These corrections belong to the next coordinated build. They have passed C# source diagnostics against the Unity references. **NOT TESTED in the measured player.** Recheck Green Island 08–10, the three stucco names in the mapped log, signal 03 and the wet road in motion before changing defaults. The Story player uses the original route. The afternoon trial still needs the standalone Town Drive target.
+The corrections passed C# diagnostics against Unity references and were exercised in SKYLIGHT above. The Story player uses the original route. The afternoon trial still needs the standalone Town Drive target.
 
 No Web Unity, console, other device or release approval is inferred.

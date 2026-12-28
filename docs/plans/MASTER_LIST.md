@@ -477,7 +477,7 @@ Left for the inbox and ledger's writers, so two sessions don't take the same num
 
 ## Change log
 
-**December 27 · SD-168 · VIS-02 and VIS-05.** [Paul chose Town Drive first](../../ideas/INBOX.md#december-27-2026--town-drive-surfaces-on-the-lenovo-sd-168). [SUNBEAM](../reports/2026-12-27-town-drive-surfaces.md) passed the driving targets. Two blind AI reviewers agreed on 16 mapped improvements in 17 views. Hold scores and defaults pending wet road shadow and corrected SKYLIGHT pane and stucco checks. Decals, upright grass and roof tiles remain open.
+**December 27 · SD-168 · VIS-02 and VIS-05.** [Paul chose Town Drive first](../../ideas/INBOX.md#december-27-2026--town-drive-surfaces-on-the-lenovo-sd-168). [SKYLIGHT](../reports/2026-12-27-town-drive-surfaces.md) passed the driving targets, corrected window depth and bound scanned stucco. Hold scores and defaults pending better wet road shadow contact. Decals, upright grass and roof tiles remain open.
 
 **December 27 · TD-17 through TD-24.** The [Lenovo rerun](../reports/2026-12-27-echo-street-review/README.md#lenovo) put all 26 spans under the distance target, so TD-17 moved down to the group awaiting player evidence. The source table covers every section. All 172 Town Drive EditMode cases passed. Timing, movies and a street vote are separate checks.
 
