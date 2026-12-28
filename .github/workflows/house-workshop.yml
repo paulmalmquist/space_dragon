@@ -38,8 +38,12 @@ jobs:
           key: blender-${{ hashFiles('tools/asset-workshop/get-blender.sh') }}
       - name: Set up Blender
         run: |
-          bash tools/asset-workshop/get-blender.sh >> "$GITHUB_PATH"
+          folder=$(bash tools/asset-workshop/get-blender.sh)
+          echo "$folder" >> "$GITHUB_PATH"
           pip install --quiet --disable-pip-version-check --break-system-packages numpy==2.5.3 pillow==13.0.0
+          # houses.py draws its textures inside Blender, whose own Python 3.11 can't see the line above.
+          pip install --quiet --disable-pip-version-check --python-version 3.11 --only-binary=:all: \
+            --target "$folder/4.3/python/lib/python3.11/site-packages" pillow==13.0.0
       - name: Build the houses
         run: blender -b --factory-startup --python-exit-code 1 -P assets/source/houses/v1/houses.py -- out
       - name: Photograph every house
