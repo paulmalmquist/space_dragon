@@ -1,0 +1,93 @@
+{
+  "engine": "Unity Windows",
+  "scene": "boarding",
+  "video": "boarding.mp4",
+  "codeWord": "METEOR",
+  "commit": "90d79efe35f61251583b34acb40bcb999975b001",
+  "madeAt": "2026-12-28T00:44:01.044Z",
+  "unityVersion": "6000.6.7f1",
+  "guid": "87fdf04966e94ae0b615f7e75275c65f",
+  "fps": 60,
+  "frames": 2171,
+  "audio": "Unity GameVoices, stereo 48 kHz",
+  "sha256": "f3506ad5890ca6963c2b67c6e7162a5bf68b348e621055e47468d5f4cc99bcd1",
+  "phases": [
+    {
+      "phase": "Aboard",
+      "frame": 0
+    },
+    {
+      "phase": "Deploying",
+      "frame": 90
+    },
+    {
+      "phase": "Flying",
+      "frame": 131
+    },
+    {
+      "phase": "Docking",
+      "frame": 417
+    },
+    {
+      "phase": "Dismantling",
+      "frame": 820
+    },
+    {
+      "phase": "Returning",
+      "frame": 965
+    },
+    {
+      "phase": "Boarding",
+      "frame": 1276
+    },
+    {
+      "phase": "Aboard",
+      "frame": 1359
+    },
+    {
+      "phase": "Deploying",
+      "frame": 1458
+    },
+    {
+      "phase": "Flying",
+      "frame": 1499
+    },
+    {
+      "phase": "Returning",
+      "frame": 1718
+    },
+    {
+      "phase": "Boarding",
+      "frame": 1963
+    },
+    {
+      "phase": "Aboard",
+      "frame": 2046
+    }
+  ],
+  "framing": {
+    "outside": 1857,
+    "offScreen": 0
+  },
+  "capped": {
+    "frames": 3599,
+    "durationMs": 60006.84209999998,
+    "fps": 59.976493913849886,
+    "p95": 17.0627,
+    "worst": 22.8624,
+    "over33": 0
+  },
+  "uncapped": {
+    "frames": 12417,
+    "durationMs": 60001.50360000004,
+    "fps": 206.94481396296194,
+    "p95": 6.2831,
+    "worst": 14.3325,
+    "over33": 0
+  },
+  "camera": {
+    "ratio": 1.0234449570214421,
+    "underTestBound": true,
+    "comparable": true
+  }
+}
