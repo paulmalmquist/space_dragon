@@ -1,0 +1,85 @@
+{
+  "codeWord": "SUNBEAM",
+  "commit": "9f42c5d08ed25229ec5a218cfed0feaef4b5dcfd",
+  "engine": "Unity Windows",
+  "platform": "WindowsPlayer",
+  "scene": "town-drive",
+  "unityVersion": "6000.6.7f1",
+  "madeAt": "2026-12-28T03:04:21.308Z",
+  "fps": 60,
+  "width": 960,
+  "height": 540,
+  "frames": 9919,
+  "audio": {
+    "source": "Unity GameVoices",
+    "sampleRate": 48000,
+    "channels": 2,
+    "samples": 7935200
+  },
+  "markers": [
+    {
+      "name": "afternoon",
+      "frame": 0
+    },
+    {
+      "name": "hall",
+      "frame": 0
+    },
+    {
+      "name": "front-door",
+      "frame": 179
+    },
+    {
+      "name": "boarding",
+      "frame": 808
+    },
+    {
+      "name": "street",
+      "frame": 1387
+    },
+    {
+      "name": "stop-sign",
+      "frame": 1500
+    },
+    {
+      "name": "spring-steering",
+      "frame": 1527
+    },
+    {
+      "name": "groceries",
+      "frame": 2626
+    },
+    {
+      "name": "soil",
+      "frame": 4336
+    },
+    {
+      "name": "girls",
+      "frame": 5929
+    },
+    {
+      "name": "click-1",
+      "frame": 6412
+    },
+    {
+      "name": "click-2",
+      "frame": 6628
+    },
+    {
+      "name": "boy",
+      "frame": 7866
+    },
+    {
+      "name": "click-3",
+      "frame": 8349
+    },
+    {
+      "name": "home",
+      "frame": 9678
+    }
+  ],
+  "video": "SUNBEAM-Unity-Windows-9f42c5d08ed2-town-afternoon-60fps.mp4",
+  "sha256": {
+    "SUNBEAM-Unity-Windows-9f42c5d08ed2-town-afternoon-60fps.mp4": "a1f80f1ad21767d0ed5148944121646c3373bb0f8c15363d8d4c328e39b98f71"
+  }
+}

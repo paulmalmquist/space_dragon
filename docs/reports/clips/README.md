@@ -7,7 +7,7 @@ Unity recordings only. Three.js Dogfight and the Babylon.js labs are separate br
 | First Contact | [Windows · ORBIT · a471c25 · 60 fps](https://github.com/paulmalmquist/space_dragon/raw/lenovo/results/docs/reports/clips/2026-12-27T03-02-35-822Z-ORBIT-Unity-Windows-a471c2500f11-first-contact-60fps/ORBIT-Unity-Windows-a471c2500f11-first-contact-60fps.mp4) |
 | The Hum | [Windows · STARDUST · 2942936 · 60 fps](https://github.com/paulmalmquist/space_dragon/raw/lenovo/results/docs/reports/clips/2026-12-28T02-15-52-693Z-STARDUST-Unity-Windows-29429360f692-the-hum-60fps/STARDUST-Unity-Windows-29429360f692-the-hum-60fps.mp4) |
 | Town Drive | [Windows · STARDUST · 2942936 · 60 fps](https://github.com/paulmalmquist/space_dragon/raw/lenovo/results/docs/reports/clips/2026-12-28T02-22-15-962Z-STARDUST-Unity-Windows-29429360f692-town-drive-60fps/STARDUST-Unity-Windows-29429360f692-town-drive-60fps.mp4) |
-| The afternoon | [Windows · STARDUST · 2942936 · 60 fps](https://github.com/paulmalmquist/space_dragon/raw/lenovo/results/docs/reports/clips/2026-12-28T02-26-56-373Z-STARDUST-Unity-Windows-29429360f692-town-afternoon-60fps/STARDUST-Unity-Windows-29429360f692-town-afternoon-60fps.mp4) |
+| The afternoon | [Windows · SUNBEAM · 9f42c5d · 60 fps](https://github.com/paulmalmquist/space_dragon/raw/lenovo/results/docs/reports/clips/2026-12-28T03-04-21-308Z-SUNBEAM-Unity-Windows-9f42c5d08ed2-town-afternoon-60fps/SUNBEAM-Unity-Windows-9f42c5d08ed2-town-afternoon-60fps.mp4) |
 | Dogfight | [Windows · STARDUST · 2942936](https://github.com/paulmalmquist/space_dragon/raw/lenovo/results/docs/reports/clips/2026-12-28-meteor-to-stardust/side-by-side.mp4) |
 | Boarding | [Windows · METEOR · 90d79ef · 60 fps](https://github.com/paulmalmquist/space_dragon/raw/lenovo/results/docs/reports/clips/2026-12-28-meteor-boarding-90d79ef/boarding.mp4) |
 | Relay Run | No Unity video here |
@@ -21,6 +21,16 @@ First Contact follows the bedroom route to the pod and map. The Hum opens in the
 These are scripted captures. Match the scene, engine and revision before comparing builds. Playback speed does not measure frame time.
 
 All captures below are ordered by recording time (UTC). A newer screenshot does not replace an older video.
+
+## The afternoon · SUNBEAM · Unity Windows · 2026-12-28
+
+**[Watch at 60 fps with recorded game sound](https://github.com/paulmalmquist/space_dragon/raw/lenovo/results/docs/reports/clips/2026-12-28T03-04-21-308Z-SUNBEAM-Unity-Windows-9f42c5d08ed2-town-afternoon-60fps/SUNBEAM-Unity-Windows-9f42c5d08ed2-town-afternoon-60fps.mp4)**
+
+2m 45s · 960 × 540 · 9,919 frames · Unity 6000.6.7f1 · [9f42c5d08ed2](https://github.com/paulmalmquist/space_dragon/commit/9f42c5d08ed25229ec5a218cfed0feaef4b5dcfd)
+
+Two errands, two fictional school pickups and three buckles. The first leg is driven in full, with a cut in the recording. Later legs use the player shortcut.
+
+Map data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright) · [Microsoft Rocketbox](https://github.com/paulmalmquist/space_dragon/blob/9f42c5d08ed25229ec5a218cfed0feaef4b5dcfd/unity/SpaceDragon/Assets/SpaceDragon/TownDrive/Imported/Sources~/pedestrians/LICENSE-Microsoft-Rocketbox.txt) · [Poly Haven](https://github.com/paulmalmquist/space_dragon/blob/9f42c5d08ed25229ec5a218cfed0feaef4b5dcfd/unity/SpaceDragon/Assets/SpaceDragon/TownDrive/Art/v002/LICENSE.txt)
 
 ## The afternoon · STARDUST · Unity Windows · 2026-12-28
 
