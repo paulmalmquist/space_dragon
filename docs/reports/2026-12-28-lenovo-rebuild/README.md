@@ -1,0 +1,24 @@
+# SUNBEAM on the Lenovo
+
+December 28 UTC · December 27 local evening · Unity 6000.6.7f1 · Windows x64
+[Build source 9f42c5d0](https://github.com/paulmalmquist/space_dragon/commit/9f42c5d08ed25229ec5a218cfed0feaef4b5dcfd) · [Movie index](../clips/README.md)
+
+## Earlier recordings
+
+| Route | What to watch |
+| --- | --- |
+| [The original drive](https://github.com/paulmalmquist/space_dragon/raw/lenovo/results/docs/reports/clips/2026-12-28T02-22-15-962Z-STARDUST-Unity-Windows-29429360f692-town-drive-60fps/STARDUST-Unity-Windows-29429360f692-town-drive-60fps.mp4) | STARDUST · Follow the van to the garden centre and recover the piece. |
+| [The afternoon](https://github.com/paulmalmquist/space_dragon/raw/lenovo/results/docs/reports/clips/2026-12-28T02-26-56-373Z-STARDUST-Unity-Windows-29429360f692-town-afternoon-60fps/STARDUST-Unity-Windows-29429360f692-town-afternoon-60fps.mp4) | STARDUST · Both fictional pickups, then three belt clicks at 1:47, 1:50 and 2:19. The van gets home at 2:41. Later legs use approach shortcuts. |
+| [The Hum](https://github.com/paulmalmquist/space_dragon/raw/lenovo/results/docs/reports/clips/2026-12-28T02-15-52-693Z-STARDUST-Unity-Windows-29429360f692-the-hum-60fps/STARDUST-Unity-Windows-29429360f692-the-hum-60fps.mp4) | STARDUST · The yard starts at 0:18. The edit retains all 2,900 frames from the yard to Dad’s suit. The recognizer still misses one word in p15. |
+| [Boarding](https://github.com/paulmalmquist/space_dragon/raw/lenovo/results/docs/reports/clips/2026-12-28-meteor-boarding-90d79ef/boarding.mp4) | METEOR · Dismantle once, then recall halfway on the second trip. [Camera measurements](../2026-12-27-boarding/README.md) |
+| [Ordinary flight](https://github.com/paulmalmquist/space_dragon/raw/lenovo/results/docs/reports/clips/2026-12-28-meteor-to-stardust/side-by-side.mp4) | The same 30 s flight in METEOR and STARDUST. |
+
+The first three films passed the offline verifier. The movie hashes match the uploaded Git LFS pointers. Playback speed is separate from [live street timing](../2026-12-27-echo-street-review/README.md) and [live chapter timing](../2026-12-27-pod-up-close/README.md). Another session already held the shared Unity project, so its captures arrived out of the requested order. The earlier reports record the holds. These are automated checks. No human playtest or release approval.
+
+## SUNBEAM Town Drive
+
+**VERIFIED** on the new standalone player, GUID `30adc2faf8cf474f8dd021e6d6bd978f`. The Windows development build included the review hooks, 13 local guide cues, mailbox, bin, street light and garden fence. All 174 EditMode tests and 15 scene checks passed. The graphics review uses this same executable. The surface treatment is a preview.
+
+Run `tools/unity/prepare-town-guide.ps1`, then `tools/unity/run-town-drive-scene.ps1 -Action BuildWindows -ReviewBuild`, `tools/unity/run-town-drive-tests.ps1` and `tools/unity/run-town-drive-scene.ps1 -Action TestScene` with the pinned Editor. Local evidence includes `BuildWindows-20261228-022929-244.log`, `editmode-results-20261228-023655-176.xml` and `scene-tests-20261228-023805-276.xml`.
+
+Map data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright). See the [index](../clips/README.md) for credits and licenses.
