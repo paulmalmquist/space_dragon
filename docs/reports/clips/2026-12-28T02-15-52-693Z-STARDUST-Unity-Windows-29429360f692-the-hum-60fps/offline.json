@@ -1,0 +1,141 @@
+{
+  "codeWord": "STARDUST",
+  "commit": "29429360f6929e2dc3f7e1c02925f60a810c4589",
+  "engine": "Unity Windows",
+  "platform": "WindowsPlayer",
+  "scene": "first-contact",
+  "unityVersion": "6000.6.7f1",
+  "madeAt": "2026-12-28T02:15:52.693Z",
+  "fps": 60,
+  "width": 960,
+  "height": 540,
+  "frames": 10798,
+  "audio": {
+    "source": "Unity StoryVoice",
+    "sampleRate": 48000,
+    "channels": 2,
+    "samples": 8638400
+  },
+  "markers": [
+    {
+      "name": "title",
+      "frame": 0
+    },
+    {
+      "name": "opening-room",
+      "frame": 120
+    },
+    {
+      "name": "tower-built",
+      "frame": 420
+    },
+    {
+      "name": "pod-arrived",
+      "frame": 720
+    },
+    {
+      "name": "yard",
+      "frame": 1080
+    },
+    {
+      "name": "suit-paul",
+      "frame": 3980
+    },
+    {
+      "name": "suit-maria",
+      "frame": 4340
+    },
+    {
+      "name": "suit-luke",
+      "frame": 4760
+    },
+    {
+      "name": "suit-luna",
+      "frame": 5180
+    },
+    {
+      "name": "pod-open",
+      "frame": 5480
+    },
+    {
+      "name": "suit-lyla",
+      "frame": 5840
+    },
+    {
+      "name": "scan-tail",
+      "frame": 6200
+    },
+    {
+      "name": "scan-wing",
+      "frame": 6299
+    },
+    {
+      "name": "scan-legs",
+      "frame": 6383
+    },
+    {
+      "name": "map-revealed",
+      "frame": 6553
+    },
+    {
+      "name": "map-complete",
+      "frame": 6658
+    },
+    {
+      "name": "takeoff",
+      "frame": 7078
+    },
+    {
+      "name": "ring-1",
+      "frame": 7438
+    },
+    {
+      "name": "ring-2",
+      "frame": 7678
+    },
+    {
+      "name": "ring-3",
+      "frame": 7918
+    },
+    {
+      "name": "ring-4",
+      "frame": 8158
+    },
+    {
+      "name": "ring-5",
+      "frame": 8398
+    },
+    {
+      "name": "ring-6",
+      "frame": 8638
+    },
+    {
+      "name": "ring-7",
+      "frame": 8878
+    },
+    {
+      "name": "landed",
+      "frame": 9238
+    },
+    {
+      "name": "town-selected",
+      "frame": 9598
+    },
+    {
+      "name": "goodnight",
+      "frame": 10018
+    },
+    {
+      "name": "next-chapter",
+      "frame": 10438
+    },
+    {
+      "name": "day-2",
+      "frame": 10678
+    }
+  ],
+  "video": "STARDUST-Unity-Windows-29429360f692-the-hum-60fps.mp4",
+  "sha256": {
+    "STARDUST-Unity-Windows-29429360f692-the-hum-60fps.mp4": "3fe4d42d0dafa8db75bd54cfd609b62005c61eaf7ee133a555eaf3ab1018a5ce"
+  }
+}

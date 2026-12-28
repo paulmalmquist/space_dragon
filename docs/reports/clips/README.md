@@ -5,7 +5,7 @@ Unity recordings only. Three.js Dogfight and the Babylon.js labs are separate br
 | Scene | Latest Unity video here |
 | --- | --- |
 | First Contact | [Windows · ORBIT · a471c25 · 60 fps](https://github.com/paulmalmquist/space_dragon/raw/lenovo/results/docs/reports/clips/2026-12-27T03-02-35-822Z-ORBIT-Unity-Windows-a471c2500f11-first-contact-60fps/ORBIT-Unity-Windows-a471c2500f11-first-contact-60fps.mp4) |
-| The Hum | [Windows · ECHO · e8cb95c · 60 fps](https://github.com/paulmalmquist/space_dragon/raw/lenovo/results/docs/reports/clips/2026-12-27T07-42-09-368Z-ECHO-Unity-Windows-e8cb95c454fa-the-hum-60fps/ECHO-Unity-Windows-e8cb95c454fa-the-hum-60fps.mp4) |
+| The Hum | [Windows · STARDUST · 2942936 · 60 fps](https://github.com/paulmalmquist/space_dragon/raw/lenovo/results/docs/reports/clips/2026-12-28T02-15-52-693Z-STARDUST-Unity-Windows-29429360f692-the-hum-60fps/STARDUST-Unity-Windows-29429360f692-the-hum-60fps.mp4) |
 | Town Drive | [Windows · ECHO · e8cb95c · 60 fps](https://github.com/paulmalmquist/space_dragon/raw/lenovo/results/docs/reports/clips/2026-12-27T08-28-31-433Z-ECHO-Unity-Windows-e8cb95c454fa-town-drive-60fps/ECHO-Unity-Windows-e8cb95c454fa-town-drive-60fps.mp4) |
 | Dogfight | [Windows · STARDUST · 2942936](https://github.com/paulmalmquist/space_dragon/raw/lenovo/results/docs/reports/clips/2026-12-28-meteor-to-stardust/side-by-side.mp4) |
 | Boarding | [Windows · METEOR · 90d79ef · 60 fps](https://github.com/paulmalmquist/space_dragon/raw/lenovo/results/docs/reports/clips/2026-12-28-meteor-boarding-90d79ef/boarding.mp4) |
@@ -20,6 +20,18 @@ First Contact follows the bedroom route to the pod and map. The Hum opens in the
 These are scripted captures. Match the scene, engine and revision before comparing builds. Playback speed does not measure frame time.
 
 All captures below are ordered by recording time (UTC). A newer screenshot does not replace an older video.
+
+## The Hum to Day 2 · STARDUST · Unity Windows · 2026-12-28
+
+**[Watch at 60 fps with recorded game sound](https://github.com/paulmalmquist/space_dragon/raw/lenovo/results/docs/reports/clips/2026-12-28T02-15-52-693Z-STARDUST-Unity-Windows-29429360f692-the-hum-60fps/STARDUST-Unity-Windows-29429360f692-the-hum-60fps.mp4)**
+
+2m 59s · 960 × 540 · 10,798 frames · Unity 6000.6.7f1 · [29429360f692](https://github.com/paulmalmquist/space_dragon/commit/29429360f6929e2dc3f7e1c02925f60a810c4589)
+
+Selected moments from the title, all five suits, the map, seven rings, bedtime and the next morning.
+
+[Free Dragon Character 3D by Oscar Creativo](https://sketchfab.com/3d-models/free-dragon-character-3d-by-oscar-creativo-443971c0f42a49e5bedc0bfe2b544407) · modified for Space Dragon · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+
+Map data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright) · [Chapter credits and licenses](https://github.com/paulmalmquist/space_dragon/blob/29429360f6929e2dc3f7e1c02925f60a810c4589/unity/SpaceDragon/StoryData/NOTICE.md)
 
 ## Dogfight · METEOR to STARDUST · Unity Windows · 2026-12-28
 
