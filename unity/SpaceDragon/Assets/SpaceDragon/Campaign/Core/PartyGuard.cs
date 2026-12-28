@@ -79,7 +79,10 @@ namespace SpaceDragon.Campaign.Core
             return true;
         }
 
-        public bool IsBlocking(string member) => blockEnds.TryGetValue(member, out var end) && now < end;
+        // Frame deltas arrive as floats in the player. A rounded-down sum at
+        // exactly 0.6 s must not add a whole extra rendered frame of cover.
+        public bool IsBlocking(string member) => blockEnds.TryGetValue(member, out var end) &&
+            end - now > Math.Min(1e-7, tuning.BlockSeconds * 1e-6);
 
         public double CooldownRemaining(string member) =>
             readyAt.TryGetValue(member, out var ready) ? Math.Max(0, ready - Math.Max(now, blockEnds[member])) : 0;
