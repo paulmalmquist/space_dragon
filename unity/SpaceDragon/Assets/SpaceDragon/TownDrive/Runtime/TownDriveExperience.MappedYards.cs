@@ -168,9 +168,9 @@ namespace SpaceDragon.TownDrive.Runtime
                     // Break up the lawn between the pavement and front elevation.
                     if (setback < 68)
                     {
-                        float run = Pick(2.4f, 4.8f);
+                        float hedgeWidth = Pick(2.4f, 4.8f);
                         Plant(hedge, corner + front * 1.66f + side * .65f, Pick(-4,4),
-                            new Vector3(run / 3.38f, Pick(.44f,.78f), .78f), true);
+                            new Vector3(hedgeWidth / 3.38f, Pick(.44f,.78f), .78f), true);
                         Plant(hedge, a - side * 1.9f - front * 2.3f, 90,
                             new Vector3(1.5f, Pick(.76f,1.14f), .81f), true);
                     }
