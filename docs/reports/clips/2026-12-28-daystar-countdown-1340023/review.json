@@ -1,0 +1,14 @@
+{
+  "commit": "1340023a604eda334f4ea7315a1069206b16f0a9",
+  "codeWord": "DAYSTAR",
+  "engine": "Unity Windows",
+  "scene": "review",
+  "subject": "countdown",
+  "video": "review.mp4",
+  "sha256": "dbc569cc6893a1b70a0be256c6f6b95152795723547d093791d8bda8dc6a2fa1",
+  "madeAt": "2026-12-28T14:40:30.987Z",
+  "frames": 1200,
+  "fps": 60,
+  "audio": true,
+  "guid": "6c8f8c1840c040f2ab2867f1626dd933"
+}

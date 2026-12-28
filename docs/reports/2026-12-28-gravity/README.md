@@ -9,3 +9,9 @@ Windows development players on the Lenovo, Unity 6000.6.7f1, built locally. Each
 ## [The afternoon · mapped route](https://github.com/paulmalmquist/space_dragon/raw/lenovo/results/docs/reports/clips/2026-12-28T14-15-39-681Z-DAYSTAR-Unity-Windows-7f781ed92531-town-afternoon-60fps/DAYSTAR-Unity-Windows-7f781ed92531-town-afternoon-60fps.mp4)
 
 **VERIFIED** on the same DAYSTAR player. The v002 take shows the three pickups and ends at home. All 9,919 frames passed at 60 fps with game sound. No graphics flags were used. The separate graphics pass recorded 84 matched stills and two 330-second runs. The default driving minute measured 7.35 ms p95 against 7.66 ms for the control, with no frames over 33 ms.
+
+## [The Hum · 20-second opening only](https://github.com/paulmalmquist/space_dragon/raw/lenovo/results/docs/reports/clips/2026-12-28-daystar-countdown-1340023/review.mp4)
+
+**BLOCKED** at Day 2 on `1340023a604e`, Story GUID `6c8f8c1840c040f2ab2867f1626dd933`. At frame 20,148 the scene unload called StoryLook.Restore after the key light was destroyed. Writing Light.cookie raised NullReferenceException and the recorder correctly rejected the take with exit 3. The excerpt ends after the tower, well before the error. Verified 1,200 decoded frames at 60 fps and 20 seconds of stereo AAC. This excerpt does not replace the full chapter.
+
+**VERIFIED** 100/100 Unity EditMode tests, all three normal launches, 54/54 movement and camera tests, and the seven street shots through the Story executable. The log showed ground, facades and roadLighting enabled. Excluding the bottom 45 pixels with the build label, the seven images differed from the standalone default views by at most 0.0002 per channel on average out of 255. Both this take and SKYLIGHT log Unity warnings for shared submesh indices. The affected frames I sampled showed no obvious missing surfaces.

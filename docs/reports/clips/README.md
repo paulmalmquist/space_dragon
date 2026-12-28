@@ -22,6 +22,12 @@ These are scripted captures. Match the scene, engine and revision before compari
 
 All captures below are ordered by recording time (UTC). A newer screenshot does not replace an older video.
 
+## The Hum · opening excerpt · DAYSTAR · Unity Windows · 2026-12-28
+
+**[Countdown only · full take stopped at Day 2](https://github.com/paulmalmquist/space_dragon/raw/lenovo/results/docs/reports/clips/2026-12-28-daystar-countdown-1340023/review.mp4)**
+
+20.0 seconds · 60 fps · game audio · [1340023a604e](https://github.com/paulmalmquist/space_dragon/commit/1340023a604eda334f4ea7315a1069206b16f0a9)
+
 ## The afternoon · DAYSTAR · Unity Windows · 2026-12-28
 
 **[Watch at 60 fps with recorded game sound](https://github.com/paulmalmquist/space_dragon/raw/lenovo/results/docs/reports/clips/2026-12-28T14-15-39-681Z-DAYSTAR-Unity-Windows-7f781ed92531-town-afternoon-60fps/DAYSTAR-Unity-Windows-7f781ed92531-town-afternoon-60fps.mp4)**
