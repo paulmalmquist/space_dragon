@@ -9,6 +9,7 @@ const string assets = "unity/SpaceDragon/Assets";
 const string tools = "tools/unity/";
 const string input = "dogfight-compile/Stubs/InputSystemStubs.cs";
 const string rendering = "playground-compile/Stubs/RenderPipelineStubs.cs";
+const string features = "playground-compile/Stubs/RenderFeatureStubs.cs";
 const string story = "SpaceDragon.Story";
 const string contact = "SpaceDragon.FirstContact";
 const string tests = "SpaceDragon.Dogfight.Tests";
@@ -65,7 +66,7 @@ CSharpCompilation Compile(string name, bool native = false)
             _ => input
         });
     if (asm.references.Contains("Unity.RenderPipelines.Universal.Runtime"))
-        shapes.Add(name == story ? "story-compile/EngineShape.cs" : rendering);
+        shapes.AddRange(name == story ? new[] { "story-compile/EngineShape.cs" } : new[] { rendering, features });
     if (name is "SpaceDragon.LaunchLab" or "SpaceDragon.TownDrive.Runtime")
         shapes.Add("journey-compile/Stubs/JourneyStubs.cs");
     if (native && name == "SpaceDragon.Dogfight") shapes.Add("dogfight-compile/Stubs/FlightInputStubs.cs");
