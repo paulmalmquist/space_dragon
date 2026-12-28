@@ -1,0 +1,19 @@
+# The Hum · up close at the pod
+
+**VERIFIED** From “Everybody stay together” to the fence all 14 lines played with voices. All three live presses advanced the scene. Waiting worked too.
+
+**IMPLEMENTED** In `f46a7c4d`, only camera eye and aim values changed in `UpClose()`. The first Editor pictures cropped Dad in the second look and Luke at the final pause. The wider views now include all five. The third camera moved 4 cm west and 4 cm north to keep the pod between the joined hands and Dad. The ring and curve sit against the near shell on the family side, in front of the fence. The seam sign stayed at `Landing + (-0.36, 0.52, -0.34)` m, displacement **0 cm**. The closing 0.8 s after Mom's line plus the 1.4 s group view still give Dad 2.2 s to settle. No change to the story, likeness, scene count, prompts, voices, saves or Day 2.
+
+**REVIEWED** The first interactive Unity launch stopped at the software terms. I closed it without accepting. Unity 6000.6.7f1 then ran real scene 2 in Play Mode in a graphics-enabled batch Editor. The live `-storyPeek` samples read the scene camera offscreen because batch mode has no Game tab. This covers camera composition, not Game tab overlays. The editor search index reported an unrelated startup exception. No thrown gameplay errors stopped the three runs. The first virtual keyboard attempt timed out to automatic progression. Temporary input settings and a check against auto-finish made the rerun distinguish live presses from waiting. No settings were saved.
+
+| Run | m04 | p03 | Span | Longest interval between line starts in the look |
+| --- | ---: | ---: | ---: | ---: |
+| Virtual keyboard, three Space presses | 9.98 | 47.39 | 37.41 s | 3.77 s |
+| No input, including the spoken invitation | 20.18 | 72.19 | 52.01 s | 7.72 s |
+| Automatic, 12 fps | 10.17 | 48.42 | 38.25 s | 3.83 s |
+
+The last row uses `cues.txt` at `-storyAuto 1 -storyFilm 12 -storyFrom 20 -storyUntil 80`, 720 frames. Audio events were at 10.083 and 48.333 s. The longest silence between spoken takes during the look was 2.45 s (m13 to l16). Over the whole take the largest start-to-start gap was 9.25 s after the look, while Dad lifts the fence (7.16 s after the voice finishes). Zero jump entries, including outside cuts. Three 18 cm hand separation warnings during the earlier walk at 3.0, 7.5 and 8.0 s remain outside these camera edits.
+
+Six views checked in both live runs. Local evidence is in `artifacts/lenovo-dec27/podC-{press,idle,film}`. 76/76 First Contact EditMode cases passed after replacing two EditMode SendMessage calls with direct invocation of the same focus and suspension callbacks. The engine-free walk meter passed 26/26 and the chapter suite passed 8/8. No human playtest or release approval is implied.
+
+Tracking updates — HUM-13 meets the time target in Unity. Voice workshop `3dbfbf71`, run 52149945761, matched 13/14 verbatim. The recognizer heard “No, but” for p15 “No, bud”. The words are still proposed and untouched.
