@@ -2,18 +2,11 @@
 # Each quality cycle that changes the game: pick a new code word, move the old one to
 # "earlier", set "since" and replace the list. Plain words, one change a line, at most 12.
 # Rules: docs/plans/quality-loop.md#code-words. Check: dotnet test tools/unity/buildstamp/tests
-code word: METEOR
-since: ECHO
-earlier: HALO, APERTURE, BEACON, ECHO, SOLSTICE, DAYBREAK, SUNRISE, QUASAR, VECTOR, ZENITH, ORBIT, NEBULA, AURORA, PULSAR, COMET
-- Luke's Playground: Luke glides over kerbs and steps and moves smoothly at any frame rate.
-- Luke's Arena: Robots ease into and out of lunges; Luke and robots glide at any frame rate.
-- Dogfight: Aim zoom eases in and out and leaves more room around Oscar during a roll.
-- Title: Play opens The Hum. If a scene save cannot be read, you can safely retry.
-- Build notes scroll on small screens. Press F2 to keep them open or close them.
-- The Hum: Fly the rings, say goodnight and wake on Day 2; Continue resumes the night.
-- Day 2: The map remembers the scan. A failed installation save retries automatically.
-- The Hum: Feet slide less when the family stops walking, especially near the pod.
-- The Hum: Leaving during the falling tower restores normal physics.
-- Town Drive: New mailboxes, bins, street lights and garden-centre fence; easier wheel and Q or E look.
-- Dogfight: Hear recorded flight sounds and see Oscar roll toward the wing you drop.
-- Town Drive and Dogfight: The recorder mixes game sounds in step with each picture.
+code word: STARDUST
+since: METEOR
+earlier: METEOR, HALO, APERTURE, BEACON, ECHO, SOLSTICE, DAYBREAK, SUNRISE, QUASAR, VECTOR, ZENITH, ORBIT, NEBULA, AURORA, PULSAR, COMET
+- Dogfight: press B to send Luke out to board the locked enemy, hold Space to take it apart, B to call him back
+- The Hum: Take three closer looks at the glowing pod with the family before Dad lifts the fence.
+- Town Drive: In the afternoon trial, follow Mom on two errands and two pickups. Tap Space or F to buckle each child.
+- Town Drive: The afternoon roads and dashboard map follow the same mapped streets. Look for new street signs.
+- Luke's Arena: C blocks for Luke. With Mom along, press V to put a dome over both heroes.

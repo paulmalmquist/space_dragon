@@ -85,6 +85,7 @@ function Show-Menu {
   Write-Host '  Pickups   Follow the pictures. Space or F clicks each belt.'
   Write-Host '  Dogfight  Move the mouse to fly and aim. Hold left click to shoot.'
   Write-Host '            F1 helps with words. Aim until locked, then Space for breath.'
+  Write-Host '            On a lock, press B to board, hold Space to work, B to recall.'
   Write-Host ''
   Write-Host '  Alt+F4 closes the game and returns here.'
 }
