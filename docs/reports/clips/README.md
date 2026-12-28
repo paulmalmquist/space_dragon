@@ -6,7 +6,7 @@ Unity recordings only. Three.js Dogfight and the Babylon.js labs are separate br
 | --- | --- |
 | First Contact | [Windows · ORBIT · a471c25 · 60 fps](https://github.com/paulmalmquist/space_dragon/raw/lenovo/results/docs/reports/clips/2026-12-27T03-02-35-822Z-ORBIT-Unity-Windows-a471c2500f11-first-contact-60fps/ORBIT-Unity-Windows-a471c2500f11-first-contact-60fps.mp4) |
 | The Hum | [Windows · SKYLIGHT · 92ee223 · 60 fps](https://github.com/paulmalmquist/space_dragon/raw/lenovo/results/docs/reports/clips/2026-12-28T04-21-57-220Z-SKYLIGHT-Unity-Windows-92ee223002a9-the-hum-60fps/SKYLIGHT-Unity-Windows-92ee223002a9-the-hum-60fps.mp4) |
-| Town Drive | [Windows · STARDUST · 2942936 · 60 fps](https://github.com/paulmalmquist/space_dragon/raw/lenovo/results/docs/reports/clips/2026-12-28T02-22-15-962Z-STARDUST-Unity-Windows-29429360f692-town-drive-60fps/STARDUST-Unity-Windows-29429360f692-town-drive-60fps.mp4) |
+| Town Drive | [Windows · DAYSTAR · 7f781ed · 60 fps](https://github.com/paulmalmquist/space_dragon/raw/lenovo/results/docs/reports/clips/2026-12-28T14-09-55-716Z-DAYSTAR-Unity-Windows-7f781ed92531-town-drive-60fps/DAYSTAR-Unity-Windows-7f781ed92531-town-drive-60fps.mp4) |
 | The afternoon | [Windows · SKYLIGHT · 39d5300 · 60 fps](https://github.com/paulmalmquist/space_dragon/raw/lenovo/results/docs/reports/clips/2026-12-28T03-56-31-060Z-SKYLIGHT-Unity-Windows-39d530063f35-town-afternoon-60fps/SKYLIGHT-Unity-Windows-39d530063f35-town-afternoon-60fps.mp4) |
 | Dogfight | [Windows · SUNBEAM · ea3c2e5](https://github.com/paulmalmquist/space_dragon/raw/lenovo/results/docs/reports/clips/2026-12-28-stardust-to-sunbeam/side-by-side.mp4) |
 | Boarding | [Windows · TETHER · ad37523 · 60 fps](https://github.com/paulmalmquist/space_dragon/raw/lenovo/results/docs/reports/clips/2026-12-28-tether-boarding-ad37523/boarding.mp4) |
@@ -21,6 +21,16 @@ First Contact follows the bedroom route to the pod and map. The Hum opens in the
 These are scripted captures. Match the scene, engine and revision before comparing builds. Playback speed does not measure frame time.
 
 All captures below are ordered by recording time (UTC). A newer screenshot does not replace an older video.
+
+## Town Drive · DAYSTAR · Unity Windows · 2026-12-28
+
+**[Watch at 60 fps with recorded game sound](https://github.com/paulmalmquist/space_dragon/raw/lenovo/results/docs/reports/clips/2026-12-28T14-09-55-716Z-DAYSTAR-Unity-Windows-7f781ed92531-town-drive-60fps/DAYSTAR-Unity-Windows-7f781ed92531-town-drive-60fps.mp4)**
+
+2m 57s · 960 × 540 · 10,646 frames · Unity 6000.6.7f1 · [7f781ed92531](https://github.com/paulmalmquist/space_dragon/commit/7f781ed925317f78436677283bc893145e1d120d)
+
+The cabin view shows the NEBULA steering spring. Three stretches of open road are omitted.
+
+Map data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright) · [Microsoft Rocketbox](https://github.com/paulmalmquist/space_dragon/blob/7f781ed925317f78436677283bc893145e1d120d/unity/SpaceDragon/Assets/SpaceDragon/TownDrive/Imported/Sources~/pedestrians/LICENSE-Microsoft-Rocketbox.txt) · [Poly Haven](https://github.com/paulmalmquist/space_dragon/blob/7f781ed925317f78436677283bc893145e1d120d/unity/SpaceDragon/Assets/SpaceDragon/TownDrive/Art/v002/LICENSE.txt)
 
 ## Boarding · TETHER · Unity Windows · 2026-12-28
 
