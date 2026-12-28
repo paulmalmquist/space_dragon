@@ -1,0 +1,19 @@
+{
+  "scene": "dogfight",
+  "engine": "Unity Windows",
+  "before": {
+    "commit": "dd1bbb4b34827bdc59d39827c1b3cf377fb70ddb",
+    "codeWord": "HALO",
+    "identity": "player"
+  },
+  "after": {
+    "commit": "9c73c3aa39613c3bc9e816c2034c7a627b00f8ce",
+    "codeWord": "METEOR",
+    "identity": "player"
+  },
+  "madeAt": "2026-12-28T00:16:51.113Z",
+  "video": "side-by-side.mp4",
+  "videoSha256": "548578d1a00a7021a3c8c9c849bdaa62e42ce44702aa00763892ba2ccc231c60",
+  "sound": true,
+  "preview": "preview.webp"
+}
