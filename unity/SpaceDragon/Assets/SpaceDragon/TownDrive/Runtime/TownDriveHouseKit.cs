@@ -47,7 +47,12 @@ namespace SpaceDragon.TownDrive.Runtime
         [NonSerialized] public Func<Material, Material> keep;
         readonly Dictionary<string, Material> tinted = new Dictionary<string, Material>(StringComparer.Ordinal);
 
-        public static bool OldHouses => Array.IndexOf(Environment.GetCommandLineArgs(), "-oldHouses") >= 0;
+        public static bool OldHouses =>
+#if UNITY_EDITOR || UNITY_STANDALONE_WIN
+            Array.IndexOf(Environment.GetCommandLineArgs(), "-oldHouses") >= 0;
+#else
+            false; // The web player has no command line.
+#endif
 
         void Awake()
         {

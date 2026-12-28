@@ -39,7 +39,7 @@ namespace SpaceDragon.TownDrive.Runtime
         {
             string value = Environment.GetEnvironmentVariable(key);
             if (!string.IsNullOrEmpty(value)) return value == "1";
-            return Array.IndexOf(Environment.GetCommandLineArgs(), "-townSurfaces") >= 0;
+            return Asked("-townSurfaces");
         }
 
         void InstallMap(TownDriveData data)

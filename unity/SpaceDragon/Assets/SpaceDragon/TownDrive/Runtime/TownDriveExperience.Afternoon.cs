@@ -9,9 +9,19 @@ namespace SpaceDragon.TownDrive.Runtime
         // The standalone Windows launcher opts in. The existing campaign
         // journey, lab, ECHO recording and v001 comparison keep their slots.
         private bool PrologueRequested => storyStore == null
-            && (Array.IndexOf(Environment.GetCommandLineArgs(), "-townPrologue") >= 0 ||
+            && (Asked("-townPrologue") ||
                 string.Equals(Environment.GetEnvironmentVariable("SD_TOWN_MAP"), "v002", StringComparison.OrdinalIgnoreCase))
             && !string.Equals(Environment.GetEnvironmentVariable("SD_TOWN_MAP"), "v001", StringComparison.OrdinalIgnoreCase);
+
+        // The web player has no command line to read.
+        private static bool Asked(string option)
+        {
+#if UNITY_EDITOR || UNITY_STANDALONE_WIN
+            return Array.IndexOf(Environment.GetCommandLineArgs(), option) >= 0;
+#else
+            return false;
+#endif
+        }
 
         private TownDriveAfternoonView afternoonView;
         private ITownDrivePreferences afternoonSlot;

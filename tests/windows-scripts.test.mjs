@@ -67,13 +67,14 @@ test('the play menu opens the newest finished game and skips a failed build', { 
   // The first steps and return key fit above the prompt in an 80x24 window.
   assert.match(menu, /Story +Arrows.*Enter/);
   assert.match(menu, /Home +.*W.*Space/);
-  assert.match(menu, /Arena +.*W.*T asks Dad/);
+  assert.match(menu, /Arena +.*W.*T asks for a toss/); // Dad or Mom, whoever came along
   assert.match(menu, /Dogfight +.*mouse.*left click/);
   assert.match(menu, /Alt\+F4/);
   const rows = menu.trimEnd().split(/\r?\n/);
   assert(rows.length < 24 && rows.every(row => row.length < 80));
   // Story first, then seven standalone programs. Orbit opens from Liftoff.
-  assert.equal(menu.match(/^ {2}\d /gm).length, 1 + new Set(Object.values(exe)).size);
+  // Town Drive and the Arena open a second way too, each with Mom.
+  assert.equal(menu.match(/^ +\d+ {2}\S/gm).length, 1 + new Set(Object.values(exe)).size + 2);
 });
 
 test('the Windows menu identifies each player separately, including archive and unknown builds', { skip }, t => {

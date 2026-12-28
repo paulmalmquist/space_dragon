@@ -66,27 +66,23 @@ function Show-Menu {
   $head = Get-CheckoutHead
   $checkout = if ($head) { $head.Substring(0, 8) } else { 'unknown' }
   Write-Host "  SPACE DRAGON  |  Unity Windows  |  checkout $checkout"
-  Write-Host '  Pick 1 for the combined Story. 2-10 are standalone players.'
-  Write-Host '  SHA compares the player to this checkout. ARCHIVE is a saved copy.'
+  Write-Host "  1 is the combined Story, 2-$($games.Count) standalone players. ARCHIVE is a saved copy."
   for ($i = 0; $i -lt $games.Count; $i++) {
     $player = Find-Player $games[$i] $head
     $games[$i].shown = $player
     $label = if ($player) { $player.label } else { 'not built yet' }
-    Write-Host ('  {0}  {1,-28} {2}' -f ($i + 1), $games[$i].name, $label)
+    Write-Host (' {0,2}  {1,-28} {2}' -f ($i + 1), $games[$i].name, $label)
   }
   Write-Host ''
   Write-Host '  Story     Arrows choose. Enter starts. WASD moves. Space acts.'
   Write-Host '  Home      Enter chooses the walk. W moves. Space opens the door or boards.'
-  Write-Host '            W drives. A/D steer. S brakes. Release W after boarding and'
-  Write-Host '            at the stop sign, then press W again.'
-  Write-Host '            F parks at the store. Tap Space to follow, collect and return.'
-  Write-Host '  Arena     W goes into the ring. T asks for a toss. F dives.'
-  Write-Host '            C blocks for Luke. V blocks for Dad or lets Mom shield both.'
+  Write-Host '            W drives, A/D steer, S brakes. After boarding and at the stop sign,'
+  Write-Host '            let go of W, then press it. F parks. Space follows and collects.'
+  Write-Host '  Arena     W enters the ring. T asks for a toss. F dives. C or V to block.'
   Write-Host '  Pickups   Follow the pictures. Space or F clicks each belt.'
   Write-Host '  Dogfight  Move the mouse to fly and aim. Hold left click to shoot.'
-  Write-Host '            F1 helps with words. Aim until locked, then Space for breath.'
-  Write-Host '            On a lock, press B to board, hold Space to work, B to recall.'
-  Write-Host ''
+  Write-Host '            F1 helps with words. Locked on: Space for breath, or B to board,'
+  Write-Host '            hold Space to work and B to come back.'
   Write-Host '  Alt+F4 closes the game and returns here.'
 }
 if (!$List -and !$All) {

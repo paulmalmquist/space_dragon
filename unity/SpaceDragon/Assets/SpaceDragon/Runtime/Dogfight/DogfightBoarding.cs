@@ -20,7 +20,12 @@ namespace SpaceDragon.Dogfight
         /// under the placeholder helmet. <c>-boardingCapsule</c> brings back the plain capsule stand-in,
         /// which also stays whenever the suit files are missing.
         /// </summary>
-        public static bool SuitedBoarding = System.Array.IndexOf(System.Environment.GetCommandLineArgs(), "-boardingCapsule") < 0;
+        public static bool SuitedBoarding =
+#if UNITY_EDITOR || UNITY_STANDALONE_WIN
+            System.Array.IndexOf(System.Environment.GetCommandLineArgs(), "-boardingCapsule") < 0;
+#else
+            true; // The web player has no command line.
+#endif
         bool boardingKeyHeld, boardingRecall, boardingTriggerHeld;
 
         // A campaign host can supply its sidekick. The standalone lab has no party.
