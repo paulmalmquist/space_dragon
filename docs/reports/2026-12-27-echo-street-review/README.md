@@ -69,3 +69,20 @@ The long frames all occurred during driving. The three above 50 ms were 101.313,
 ![Stop, speed limit, overhead name, road edges, wires, street trees and distance haze](meteor-fixed-views.jpg)
 
 Map data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright). The fixed views and timed route are separate from the two 60 fps movies.
+
+### Mapped street timing and blind review
+
+**VERIFIED** in the same METEOR `90d79efe` Windows player at 1,366 × 768. GUID `49a3a7631acf4f2498d0d9db845ce84d`, Unity 6000.6.7f1, `-phase0Probe -phase0Journey`, `SD_TOWN_MAP=v002` and `SD_TOWN_SIGNS=1`. Both rehearsals reached all five stops, clicked all three belts without help and returned home. After the first leg, the pilot used the available shortcuts to approach the remaining stops. The full no-shortcut journey was checked separately in simulation. These were automated runs. No scene recording ran during timing.
+
+| First continuous driving minute | Frames | p95 ms | Slowest 1% mean ms | Worst ms | Over 33 ms |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Signs only | 9,228 | 9.69 | 16.43 | 40.27 | 6 |
+| Signs, edges and wires | 9,687 | 8.70 | 12.38 | 20.15 | 0 |
+
+This minute begins at the first driving sample, 22.33 s into the journey. The standard minute including the walk missed the baseline's cluster of six long frames at 76.26–76.54 s. Four more came around 100 s. On the repeat the standard minute peaked at 28.08 ms. Across 57,928 measured gameplay intervals the repeat peaked at 31.90 ms, p95 8.33 ms. A focus pause was logged later at the girls' pickup. The timed minute was over by then. The repeat met TD-01. One repeat cannot establish that the two visual changes caused the difference.
+
+**REVIEWED** with two independent AI readers. Each scored 10 of 10 in the calibration and passed both controls. Both saw all pairs in both orders. The fixed camera and sign settings were identical on each side. The combined changes won five of seven cabin views. In isolation, road edges including the curbs, gutters and sidewalks won at view 4, and dark wires won at view 5. The signal plates, vegetation and height fog did not win. The closure treatment won one of two comparisons. Those four stay off. This measures changes on v002, not a direct preference for the whole afternoon over the original ECHO movie.
+
+**IMPLEMENTED** in STARDUST `29429360`. Signs default on. Only v002 defaults to `SD_TOWN_FIXES=edges,wires`. Use `SD_TOWN_FIXES=0` for the baseline or `SD_TOWN_SIGNS=0` to disable the replacement signs. The original street and stop plates remain in the source. Baseline and vote telemetry are local under `artifacts/lenovo-quality/v002-pass1` and `v002-vote`. Ballots and images are under `artifacts/lenovo-dec27`.
+
+**NOT TESTED** by human players. Family reaction, physical controller comfort and long-term performance remain open. Tracking updates cover TD-01 and TD-17 through TD-24.
