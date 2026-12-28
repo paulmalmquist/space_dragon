@@ -2230,3 +2230,12 @@ Then, 11:00 AM ET:
 > Working backwards from this scene, it would be nice if triggering the space dragon ‘s freedom from the quiet or stasis he has found as a machine imposed by his brother morrow he is now back to an organic, mortal being and it triggers the final showdown
 
 SD-174 · CONFIRMED (the dragon is an unofficial family member; while mechanical the family fits inside him with room for scenes; he can be ridden behind the neck in the finale); the sizes PROPOSED. SD-175 · CONFIRMED (he is Morrow's brother; Morrow's stasis made him a machine; freeing him makes him organic and mortal and starts the final showdown; this settles SD-146 as the brother); who frees him, how, and where it falls PROPOSED · [Decision](../docs/decisions/2026-12-28-the-dragon-family-size-and-freedom.md) · [Master list G16](../docs/plans/MASTER_LIST.md#g16--the-dragon-size-inside-and-riding) · Routed: story drafts, asset contract, master list.
+
+## December 28, 2026 · How to make the family's characters (SD-176)
+
+Paul, the space-dragon channel, 11:55 AM ET:
+
+> Take a look at the game and the characters and make a checklist. Make a recommendation on how best to create our characters in the game. Full body front side back left right pics etc and how best to accomplish this
+
+SD-176 · CONFIRMED (the request); the route PROPOSED · [Characters plan](../docs/plans/CHARACTERS_PLAN.md), [phone shot list](../docs/plans/CHARACTER_PHOTO_SHOT_LIST.md), [turnarounds](../docs/reports/2026-12-28-character-turnarounds/README.md). Next: Paul decides whether to buy Character Creator 5 and Headshot 3 and whether his own photos go in first.
+

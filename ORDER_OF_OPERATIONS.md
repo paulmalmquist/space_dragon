@@ -86,6 +86,7 @@ Use the [existing Unity project and C#](docs/decisions/2026-12-18-unity-authorit
 
 ### 3. Character design
 
+- [ ] [SD-176 characters plan](docs/plans/CHARACTERS_PLAN.md) (December 28): checklist per character, route comparison and a [phone shot list](docs/plans/CHARACTER_PHOTO_SHOT_LIST.md). Proposed route: Character Creator 5 + Headshot 3 for the five people, Paul as the pilot. Next: Paul's yes to buy and to use his photos; then capture and the pilot turnaround.
 - [ ] Finish one believable character in ordinary clothes and armor. Review face, proportions, hands, eye line, gait, suit reveal and silhouette in the living room and in sunlight.
 - [ ] Apply the shared rig and material approach to [all five suits](docs/story/SUIT_REVEALS_AND_STARTING_ABILITIES.md). Verify each reads at gameplay distance. Keep placeholder identity, likeness approval and unresolved design choices explicit.
 
