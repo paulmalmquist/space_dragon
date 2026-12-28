@@ -178,6 +178,43 @@ namespace SpaceDragon.Dogfight.Tests
             Advance(flight, .1f, new FlightInput(Vector2.zero, 0, true)); Assert.That(flight.Boosting, Is.True);
         }
 
+        [TestCase(30)]
+        [TestCase(60)]
+        [TestCase(240)]
+        public void EmptyBoostHandsBackToCruiseInsideTheLastTick(int hz)
+        {
+            float frame = 1f / hz;
+            float fuel = frame * .3f;
+            var tuning = new FlightTuning { BoostCapacity = fuel, BoostRestartThreshold = fuel * .5f };
+            var oneTick = new FlightState(tuning);
+            var split = new FlightState(tuning);
+            var boost = new FlightInput(new Vector2(.4f, .2f), boost: true);
+
+            oneTick.Tick(frame, boost);
+            split.Tick(fuel, boost);
+            Assert.That(split.Boosting, Is.False, "The live boost cue switches off at exhaustion.");
+            split.Tick(frame - fuel, new FlightInput(boost.Steer));
+
+            Assert.That(oneTick.BoostEnergy, Is.Zero);
+            Assert.That(oneTick.BoostLocked, Is.True);
+            Assert.That(oneTick.Boosting, Is.False);
+            Assert.That(oneTick.Speed, Is.EqualTo(split.Speed).Within(.00001f));
+            Assert.That(oneTick.YawRate, Is.EqualTo(split.YawRate).Within(.00001f));
+            Assert.That(Vector3.Distance(oneTick.Position, split.Position), Is.LessThan(.00001f));
+        }
+
+        [Test]
+        public void BoostRechargeCreditsOnlyTimeAfterTheDelay()
+        {
+            var tuning = new FlightTuning { BoostCapacity = .02f, BoostRestartThreshold = .01f, BoostRechargeDelay = .005f };
+            var flight = new FlightState(tuning);
+            flight.Tick(tuning.BoostCapacity, new FlightInput(Vector2.zero, boost: true));
+
+            flight.Tick(.01f, default);
+            Assert.That(flight.BoostEnergy, Is.EqualTo(.005f * tuning.BoostRechargeRate).Within(.000001f));
+            Assert.That(flight.BoostLocked, Is.True);
+        }
+
         [Test]
         public void PropulsionScalesOnlyTheBoostBonusAndRepairCanForbidBoost()
         {

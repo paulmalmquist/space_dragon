@@ -250,32 +250,43 @@ namespace SpaceDragon.Dogfight
                 for (int i = 0; i < slices; i++) TickSegment(dt / slices, input, boostMultiplier, boostAllowed, speedMultiplier);
                 return;
             }
+            if (BoostLocked && BoostEnergy >= Tuning.BoostRestartThreshold) BoostLocked = false;
+            bool boosting = boostAllowed && !BreakActive && input.Boost && BoostEnergy > Epsilon && !BoostLocked;
+            if (boosting && dt - BoostEnergy > Epsilon)
+            {
+                // A tank with part of a step left can only power that part.
+                float poweredTime = BoostEnergy;
+                TickSegment(poweredTime, input, boostMultiplier, boostAllowed, speedMultiplier);
+                TickSegment(dt - poweredTime, input, boostMultiplier, boostAllowed, speedMultiplier);
+                return;
+            }
             UpdateEvasion(dt);
             float steer = Finite(input.Steer.x) ? Mathf.Clamp(input.Steer.x, -1, 1) : 0;
             float pitch = Finite(input.Steer.y) ? Mathf.Clamp(input.Steer.y, -1, 1) : 0;
             float throttle = Finite(input.Throttle) ? Mathf.Clamp(input.Throttle, -1, 1) : 0;
             CruiseSpeed = Mathf.Clamp(CruiseSpeed + throttle * Tuning.ThrottleRate * dt, Tuning.MinSpeed, Tuning.MaxSpeed);
-            if (BoostLocked && BoostEnergy >= Tuning.BoostRestartThreshold) BoostLocked = false;
-            Boosting = boostAllowed && !BreakActive && input.Boost && BoostEnergy > Epsilon && !BoostLocked;
-            if (Boosting)
+            if (boosting)
             {
                 BoostEnergy = Mathf.Max(0, BoostEnergy - dt); rechargeDelay = Tuning.BoostRechargeDelay;
                 if (BoostEnergy <= Epsilon) { BoostEnergy = 0; BoostLocked = true; }
             }
             else
             {
+                float waiting = Mathf.Min(dt, rechargeDelay);
                 rechargeDelay = Mathf.Max(0, rechargeDelay - dt);
-                if (rechargeDelay <= Epsilon) BoostEnergy = Mathf.Min(Tuning.BoostCapacity, BoostEnergy + Tuning.BoostRechargeRate * dt);
+                BoostEnergy = Mathf.Min(Tuning.BoostCapacity, BoostEnergy + Tuning.BoostRechargeRate * (dt - waiting));
             }
+            // Presentation reads the state at the end of the step.
+            Boosting = boosting && !BoostLocked;
             float boostSpeed = CruiseSpeed + Mathf.Max(0, Tuning.BoostSpeed - CruiseSpeed) * boostMultiplier;
             float brakeFactor = HeldBreakActive ? Tuning.HeldBreakSpeedFactor : Tuning.BreakSpeedFactor;
-            float desiredSpeed = BreakActive ? Mathf.Max(Tuning.MinSpeed, CruiseSpeed * brakeFactor) : Boosting ? boostSpeed : CruiseSpeed;
+            float desiredSpeed = BreakActive ? Mathf.Max(Tuning.MinSpeed, CruiseSpeed * brakeFactor) : boosting ? boostSpeed : CruiseSpeed;
             // A latch changes actual travel speed, not stored throttle or system health.
             // The encounter separately supplies its existing boost-allowed gate.
             desiredSpeed *= speedMultiplier;
             Speed += Mathf.Clamp(desiredSpeed - Speed, -(BreakActive ? Tuning.BreakDeceleration : Tuning.Acceleration) * dt, Tuning.Acceleration * dt);
             float yawTarget = HeldBreakActive ? steer * Tuning.TurnRate * Tuning.HeldBreakTurnMultiplier :
-                BreakActive ? breakDirection * Tuning.TurnRate * Tuning.BreakTurnMultiplier : steer * Tuning.TurnRate * (Boosting ? .75f : 1);
+                BreakActive ? breakDirection * Tuning.TurnRate * Tuning.BreakTurnMultiplier : steer * Tuning.TurnRate * (boosting ? .75f : 1);
             YawRate = Damp(YawRate, yawTarget, BreakActive ? Tuning.BreakSteeringResponse : Tuning.SteeringResponse, dt);
             PitchRate = Damp(PitchRate, pitch * Tuning.PitchRate * (HeldBreakActive ? Tuning.HeldBreakTurnMultiplier : 1),
                 HeldBreakActive ? Tuning.BreakSteeringResponse : Tuning.SteeringResponse, dt);
