@@ -66,6 +66,17 @@ namespace SpaceDragon.FirstContact.Tests
             Assert.That(walk.Shoulder.size, Is.LessThan(4f), $"centimetres from where the collarbone belongs: {walk.Shoulder}");
         }
 
+        /// <summary>
+        /// A hand that reaches, points, holds or carries goes no faster than a person's: two metres a second for a grown-up, less for a child.
+        /// Before December 28 each reach took a fifth of a second however far it went, and hands flew out at up to five metres a second.
+        /// </summary>
+        [Test, Category("whole")]
+        public void HandsDontFlingOut()
+        {
+            var walk = Play(null, Title, Goodnight, 60);
+            Assert.That(walk.Hand.size, Is.LessThan(2.4f), $"metres a second for a grown-up's size, seen from the chest: {walk.Hand}");
+        }
+
         // ---- nothing snaps -----------------------------------------------------------------------
 
         /// <summary>In four parts, only so that they can run side by side.</summary>
@@ -164,6 +175,10 @@ namespace SpaceDragon.FirstContact.Tests
             Assert.That(Play("changes", Fly, Fly, 60).Pop.size, Is.GreaterThan(40f), "the meter must catch the old hands, or it proves nothing");
 
         [Test, Category("old")]
+        public void TheOldHandsFlewOut() =>
+            Assert.That(Play("hands", 1, 1, 60).Hand.size, Is.GreaterThan(3f), "the meter must catch the old reaches, or it proves nothing");
+
+        [Test, Category("old")]
         public void TheOldShouldersWandered() =>
             Assert.That(Play("shoulders", WalkOut, WalkOut, 240).Shoulder.size, Is.GreaterThan(10f), "the meter must catch the old shoulders, or it proves nothing");
 
@@ -173,16 +188,16 @@ namespace SpaceDragon.FirstContact.Tests
         public void EverythingIsOnUnlessAskedOtherwise()
         {
             StoryMoves.Old(null);
-            Assert.That(StoryMoves.HeldFeet && StoryMoves.EasyTurns && StoryMoves.EvenSteps && StoryMoves.SoftChanges && StoryMoves.SteadyShoulders && StoryMoves.SoftLandings);
+            Assert.That(StoryMoves.HeldFeet && StoryMoves.EasyTurns && StoryMoves.EvenSteps && StoryMoves.SoftChanges && StoryMoves.SteadyShoulders && StoryMoves.SoftLandings && StoryMoves.CalmHands);
         }
 
         [Test]
         public void EachPartGoesBackOnItsOwn()
         {
-            string Now() => string.Concat(new[] { StoryMoves.HeldFeet, StoryMoves.EasyTurns, StoryMoves.EvenSteps, StoryMoves.SoftChanges, StoryMoves.SteadyShoulders, StoryMoves.SoftLandings }.Select(on => on ? "1" : "0"));
+            string Now() => string.Concat(new[] { StoryMoves.HeldFeet, StoryMoves.EasyTurns, StoryMoves.EvenSteps, StoryMoves.SoftChanges, StoryMoves.SteadyShoulders, StoryMoves.SoftLandings, StoryMoves.CalmHands }.Select(on => on ? "1" : "0"));
             try
             {
-                foreach (var (parts, left) in new[] { ("all", "000000"), ("feet", "011111"), ("turns", "101111"), ("steps", "110111"), ("changes", "111011"), ("shoulders", "111101"), ("landings", "111110"), ("feet,turns", "001111") })
+                foreach (var (parts, left) in new[] { ("all", "0000000"), ("feet", "0111111"), ("turns", "1011111"), ("steps", "1101111"), ("changes", "1110111"), ("shoulders", "1111011"), ("landings", "1111101"), ("hands", "1111110"), ("feet,turns", "0011111") })
                 {
                     StoryMoves.Old(parts); Assert.That(Now(), Is.EqualTo(left), "-storyOldMotion " + parts);
                 }

@@ -10,7 +10,7 @@ Every change goes in switched off, behind one setting per scene, and **you** swi
 
 ## First, check where you are
 
-If this isn't Windows with Unity 6000.6.7f1, say so in one line and stop. If prompt 18 part 0 hasn't put `SD_HOUSE_LOOK` and `SD_TOWN_LOOK` on `build/together`, do that part first: everything here builds on that tier.
+If this isn't Windows with Unity 6000.6.7f1, say so in one line and stop. (Part F adds 6.7 beside it.) If prompt 18 part 0 hasn't put `SD_HOUSE_LOOK` and `SD_TOWN_LOOK` on `build/together`, do that part first: everything here builds on that tier.
 
 Branch: `quality/visual-uplift` from `origin/build/together`.
 
@@ -52,16 +52,20 @@ Switch: `DogfightTuning.EnableRealSky` (off by default).
 2. Give the planet a thin atmosphere rim: a slightly larger sphere with a Fresnel-shaped blue edge that fades toward the night side.
 3. Rebuild the Dogfight and check that the dragon, lasers and HUD still read in every chase shot from ECHO.
 
-## Part F · Unity 6.7 LTS trial (VIS-06), only after Paul's yes
+## Part F · Unity 6.7 LTS, side by side (VIS-06)
 
-Unity 6.7 LTS (released December 4, 2026) adds GTAO, screen-space reflections, Surface Cache GI and AgX tone mapping to URP. It needs Unity 6000.7 installed on this laptop. **Skip this part unless this thread or the channel shows Paul's own yes to installing Unity 6.7 on the Lenovo.** If there isn't one, write "Part F waits for Paul's yes to install Unity 6.7" in the receipt and stop there.
+Unity 6.7 LTS (released December 4, 2026) adds GTAO, screen-space reflections, Surface Cache GI and AgX tone mapping to URP. Paul, December 27, answering whether this prompt should include installing it (CONFIRMED):
 
-With his yes:
+> Yes, add Unity 6.7
 
-1. Install the newest 6000.7 LTS patch through Unity Hub beside 6000.6.7f1. Don't remove 6000.6.7f1.
-2. Copy the project to a separate folder and open the copy in 6.7. Branch `quality/unity-67-trial`. Never open the shared project in 6.7, and never run two Editors on one project.
-3. Run every EditMode suite and the Phase 0 routes. Then, behind `SD_LOOK_67`: GTAO in place of SSAO, the Screen Space Reflection renderer feature (car paint, windows and the wet-looking forecourt), AgX tone mapping tried against ACES, and Surface Cache GI in Town Drive only (it needs static batching off and **Default Mesh Buffer Target** set to **Raw**). Check whether the volumetric light package still works.
-4. Push the branch with its receipt. **Don't merge it** and don't change any version pin, cloud build setting or README version. Moving the project to 6.7 is a separate decision once the trial shows what it buys.
+Do Parts A to E on 6000.6.7f1 first, so their numbers are a clean 6.6 baseline.
+
+1. **Install beside 6.6.** In Unity Hub, install the newest 6000.7 LTS patch with the Windows build support module. Keep 6000.6.7f1 installed and leave it as the version the shared project opens with. Note the exact 6000.7 version in the receipt.
+2. **Upgrade a copy, on its own branch.** Copy the checkout to a separate folder, create branch `quality/unity-67` from `quality/visual-uplift` (or `build/together` if A to E are merged), and open only the copy in 6.7. Never open the shared project in 6.7 and never run two Editors on one project. Commit the upgrade itself (`ProjectVersion.txt`, the package versions Unity moves to URP 17.7, any API updater changes) as its own commit, separate from look changes.
+3. **Make it pass as it is.** Run every EditMode suite and both Phase 0 routes. Fix what the upgrade broke, keeping game rules, saves and the generated asset hashes' meaning unchanged. Check that the volumetric light package from Part C still works; if it doesn't, note it and keep linear fog as the 6.7 fallback.
+4. **Compare 6.7 against 6.6 with nothing new switched on.** Same fixed views (the house views and the drive's 17), same one-minute samples at 1366 × 768. The 6.7 build must be no slower at p95 than 6.6 plus 0.3 ms, add no frame over 33 ms, and the blind judges must not prefer 6.6. If it fails, push the branch with the receipt and stop here.
+5. **Then the new features,** each behind `SD_LOOK_67` and judged by [the checks below](#the-checks-that-switch-things-on): GTAO in place of SSAO; the Screen Space Reflection renderer feature (car paint, shop windows, the forecourt); AgX tone mapping against ACES, keeping whichever the judges prefer; Surface Cache GI in Town Drive only (it needs static batching off and **Default Mesh Buffer Target** set to **Raw**; compare it against the baked probe volumes from Part A and keep the winner).
+6. **Switching the project to 6.7.** Merge `quality/unity-67` into `build/together` only when steps 3 to 5 all pass. Before merging, read how the Unity Build Automation targets choose their Unity version (`tools/unity/cloud/`). If merging would need a Build Automation setting changed, don't merge: push the branch and say in the receipt which setting would change, because [the budget rules](../quality-loop.md#cloud-build-budget) leave those settings to Paul. If it merges, update the version in `unity/SpaceDragon/README.md`, `README.md`, `REVIEW_ENVIRONMENTS.md` and the shared prompt rules in the same commit, keep 6000.6.7f1 installed for a week as the way back, and say in `SpaceDragonBuildNotes.txt`: "Engine: Unity 6.7".
 
 ## The checks that switch things on
 
@@ -86,4 +90,4 @@ After each part, push a few lines to `lenovo/results` under `docs/reports/2026-1
 
 ## Then stop
 
-Tell the channel in under 120 words: what looks different, what stayed off and why, the frame times, and the one view that improved most. Don't ask Paul to approve anything except Part F's install, if it hasn't been answered.
+Tell the channel in under 120 words: what looks different, what stayed off and why, the frame times, and the one view that improved most. Don't ask Paul to approve anything. Say whether the project moved to Unity 6.7, and if not, what held it back.

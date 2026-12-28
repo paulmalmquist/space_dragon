@@ -4,7 +4,7 @@
 
 **To send one:** start a new Codex thread on this repo and paste its line. Pasting the whole file works too.
 
-**Send these next.** The Lenovo is on 15, 16 and 17 tonight (December 27). Send 18 in the same Lenovo thread once those are saved, then 19.
+**Send these next.** The Lenovo is on 15, 16 and 17 tonight (December 27). Send 18 in the same Lenovo thread once those are saved, then 19 and 20.
 
 | # | Paste this | Where to start it | When |
 | --- | --- | --- | --- |
@@ -12,7 +12,8 @@
 | 16 | `Read docs/plans/astra/16-boarding-and-party-guard.md on build/together and do it.` | The Lenovo, **Local** | Running. Part A, the HALO Dogfight rebuild with 456 passing EditMode cases, is saved ([receipt](https://github.com/paulmalmquist/space_dragon/blob/lenovo/results/docs/reports/2026-12-27-dogfight/README.md)). Parts B onward next |
 | 17 | `Read docs/plans/astra/17-pod-up-close.md on build/together and do it.` | The Lenovo, **Local** | Running. Paul asked to extend the pod discovery on December 27 |
 | 18 | `Read docs/plans/astra/18-cloud-upgrades-on-the-lenovo.md on build/together and do it.` | The Lenovo, **Local**, in the same thread | After 15, 16 and 17. It builds, checks and films what the cloud finished on December 27 (code word METEOR) |
-| 19 | `Read docs/plans/astra/19-visual-uplift-on-the-lenovo.md on build/together and do it.` | The Lenovo, **Local**, in the same thread | After 18. Paul said on December 27 the look still isn't there: sky-lit street, ground wear, haze, steadier edges and a real star sky ([research](../../research/2026-12-27-visual-uplift.md)). Part F, Unity 6.7, waits on Paul's yes to install it |
+| 19 | `Read docs/plans/astra/19-visual-uplift-on-the-lenovo.md on build/together and do it.` | The Lenovo, **Local**, in the same thread | After 18. Paul said on December 27 the look still isn't there: sky-lit street, ground wear, haze, steadier edges and a real star sky ([research](../../research/2026-12-27-visual-uplift.md)). Part F installs Unity 6.7 beside 6.6 (Paul: "Yes, add Unity 6.7") and switches only after the checks pass |
+| 20 | `Read docs/plans/astra/20-calm-hands-on-the-lenovo.md on build/together and do it.` | The Lenovo, **Local**, in the same thread | After 19. Paul saw arms flung out in ORBIT on December 27; the cloud fixed it outside Unity |
 
 **These wait for something.**
 

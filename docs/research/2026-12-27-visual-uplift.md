@@ -16,7 +16,7 @@ The three changes that would most improve the look, in order:
 2. **Give the ground and the street wear.** Lawns and verges are a flat tiled texture with a hard edge at the kerb, and the asphalt is spotless. GTA V's streets read as real mostly through small dirt: cracks, stains, tyre marks, kerb grime, leaf litter and grass that stands up. URP's decal feature and instanced grass cards, fed by CC0 textures, cover this at low cost.
 3. **Add air.** South Florida in the afternoon has humid haze that softens distance and catches sunlight. GTA V draws distance fog, a sky dome and half-resolution light shafts. A free MIT-licensed volumetric fog for URP, a height-based haze and a real afternoon sky picture per time of day give the same depth.
 
-After those, the biggest single step is **Unity 6.7 LTS** (released December 4, 2026). It adds three of GTA V's missing ingredients to URP itself: ground truth ambient occlusion, screen-space reflections and real-time indirect light. It needs a new Unity install on the Lenovo, so it waits for Paul's yes ([prompt 19 part F](../plans/astra/19-visual-uplift-on-the-lenovo.md#part-f--unity-67-lts-trial-vis-06-only-after-pauls-yes)).
+After those, the biggest single step is **Unity 6.7 LTS** (released December 4, 2026). It adds three of GTA V's missing ingredients to URP itself: ground truth ambient occlusion, screen-space reflections and real-time indirect light. It needs a new Unity install on the Lenovo. Paul said "Yes, add Unity 6.7" on December 27, so [prompt 19 part F](../plans/astra/19-visual-uplift-on-the-lenovo.md#part-f--unity-67-lts-side-by-side-vis-06) installs it beside 6.6, upgrades a copy on its own branch and compares the two before the project switches.
 
 ## Research queue: soulsgamedev (added December 27, 2026)
 
@@ -55,7 +55,7 @@ Payoff and effort are estimates. Payoff is how much a viewer would notice, effor
 | 6 | Shimmer on fences, fronds and wires ([VIS-04](../plans/MASTER_LIST.md#g14--the-look-across-scenes)) | STP, Unity 6's built-in temporal upscaler and anti-aliasing, at about 75% render scale; the saved time pays for items 4 and 5 | Built into URP 17 ([STP](https://docs.unity.com/en-us/engine/6000.7/manual/cameras/urp/change-resolution-scale-urp/stp-upscaler)); needs compute shaders, so Windows only, WebGL keeps FXAA | Medium | Low |
 | 7 | Boxy buildings ([VIS-05](../plans/MASTER_LIST.md#g14--the-look-across-scenes)) | Trim strips, roof tile and stucco materials; a window shader that fakes a room behind the glass (interior mapping), using rooms rendered from our own house scene | ambientCG and Poly Haven, CC0; interiors are our own renders | Medium-high | High |
 | 8 | Soft space sky, planet without air ([DF-12](../plans/MASTER_LIST.md#g5--dogfight)) | A high-resolution real star map and an atmosphere rim on the planet | [NASA SVS Deep Star Maps 2020](https://svs.gsfc.nasa.gov/4851), credit NASA/Goddard; NASA media is generally not copyrighted, but check each page's credit line | Medium | Low |
-| 9 | Missing GTAO, reflections and live bounce light ([VIS-06](../plans/MASTER_LIST.md#g14--the-look-across-scenes)) | Unity 6.7 LTS: GTAO, screen-space reflections, Surface Cache GI, AgX tone mapping | [Unity 6.7 what's new](https://docs.unity.com/en-us/engine/6000.7/manual/whats-new/unity67), free with Unity Personal; needs Paul's yes to install | High | High |
+| 9 | Missing GTAO, reflections and live bounce light ([VIS-06](../plans/MASTER_LIST.md#g14--the-look-across-scenes)) | Unity 6.7 LTS: GTAO, screen-space reflections, Surface Cache GI, AgX tone mapping | [Unity 6.7 what's new](https://docs.unity.com/en-us/engine/6000.7/manual/whats-new/unity67), free with Unity Personal; Paul said yes to installing it (December 27) | High | High |
 | 10 | Walks and turns from hand-made clips ([HUM-04](../plans/MASTER_LIST.md#g1--chapter-one-the-hum), later) | Motion matching with real mocap, after the foot meter is green | [JLPM22 Motion Matching](https://github.com/JLPM22/MotionMatching), MIT, Unity 6 and URP; [100STYLE](https://www.ianxmason.com/100style/), CC BY 4.0 (credit "The 100STYLE Dataset - Ian Mason") | Medium | High |
 
 Not ranked yet: skin and hair on the generic stand-ins in The Hum (URP has no skin scattering; a Shader Graph wrap-light skin is the cheap version). The family likeness rules still hold: stand-ins stay generic, and nothing here touches the suits, the dragon or the house layout.
@@ -116,7 +116,7 @@ Prices were read on December 26 for the budget tiers write-up, which is kept in 
 
 | Item | Price | Worth it? |
 | --- | --- | --- |
-| American Suburban Neighborhood (modular houses and interiors, URP), Unity Asset Store | $29 one time | Possibly, for item 7. Few ratings, so an agent should check its screenshots and file list first. Needs the private home above |
+| American Suburban Neighborhood (modular houses and interiors, URP), Unity Asset Store | $29 one time | Skipped for now (coordinator's call, December 27): it needs the private home above, and Tripo models can fill the same gap. Paul: "im not selling this so they are ok in the repo" for Tripo models |
 | Residential House Pack (URP), Unity Asset Store | $14.99 one time | Weaker fit; same check and same private home |
 | A private assets repository | $0 | The real decision. It unlocks Megascans, which covers most of items 4 and 7 better than CC0 sources |
 
@@ -124,4 +124,4 @@ Prices were read on December 26 for the budget tiers write-up, which is kept in 
 
 - It read no soulsgamedev video, title or transcript (YouTube refused this session).
 - It didn't open Unity, build anything, measure frame time or run a blind vote.
-- It didn't check Unity 6.7 on the Lenovo's integrated Radeon. Surface Cache GI falls back to compute without hardware ray tracing, so it should run, but its cost is unmeasured.
+- It didn't check Unity 6.7 on the Lenovo's integrated Radeon; part F measures that. Surface Cache GI falls back to compute without hardware ray tracing, so it should run, but its cost is unmeasured.

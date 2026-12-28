@@ -25,6 +25,7 @@ namespace SpaceDragon.FirstContact.Tests
         private readonly Transform chest; private readonly Transform[] shoulder; private readonly Vector3[] socket;      // where each collarbone belongs, seen from the chest
         private Vector3 lastRoot; private float lastYaw, turn; private int seen;
         private readonly float[] run = new float[2];
+        private readonly Vector3[] palm = new Vector3[2];                                                              // each hand, seen from the chest
 
         /// <summary>Metres that weight-bearing feet slid, and metres walked or run.</summary>
         public float slid, walked;
@@ -41,7 +42,7 @@ namespace SpaceDragon.FirstContact.Tests
         public int taken; public readonly List<Fault> stutters = new List<Fault>();
         private readonly float[] turnedAt = new float[2]; private readonly int[] going = new int[2]; private readonly float[] furthest = new float[2];
         /// <summary>The furthest one foot slid while it stayed down.</summary>
-        public Fault worstSlide = new Fault { what = "" }, worstPop = new Fault { what = "" }, worstTurn = new Fault { what = "" }, deepest = new Fault { what = "" }, highest = new Fault { what = "" }, worstShoulder = new Fault { what = "" };
+        public Fault worstSlide = new Fault { what = "" }, worstPop = new Fault { what = "" }, worstTurn = new Fault { what = "" }, deepest = new Fault { what = "" }, highest = new Fault { what = "" }, worstShoulder = new Fault { what = "" }, worstHand = new Fault { what = "" };
         public readonly List<Fault> pops = new List<Fault>(), slides = new List<Fault>(), turns = new List<Fault>();
 
         public Meter(StoryRig rig, string body, StoryMotion motion, Func<Vector3, float> floor)
@@ -132,6 +133,13 @@ namespace SpaceDragon.FirstContact.Tests
             {
                 float off = (Quaternion.Inverse(chest.rotation) * (shoulder[side].position - chest.position) - socket[side]).magnitude * 100;
                 if (off > worstShoulder.size) worstShoulder = Make("shoulder out of its socket", off);
+            }
+            for (int side = 0; side < 2; side++)
+            {
+                // A hand the scene guides (reaching, pointing, holding, carrying) goes no faster than a person's would. Fast for its size, seen from the chest.
+                var p = Quaternion.Inverse(chest.rotation) * (joint[side == 0 ? 2 : 3].position - chest.position); var reach = side == 0 ? rig.left : rig.right;
+                if (seen > 0 && (reach.weight > 0 || reach.goal > 0)) { float fast = (p - palm[side]).magnitude / seconds / (rig.leg / .8f); if (fast > worstHand.size) worstHand = Make(side == 0 ? "left hand" : "right hand", fast); }
+                palm[side] = p;
             }
             if (seen == 0) run[0] = run[1] = stood[0] = stood[1] = 0;
             seen++;

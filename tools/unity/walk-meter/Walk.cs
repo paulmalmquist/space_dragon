@@ -58,6 +58,7 @@ namespace SpaceDragon.FirstContact.Tests
         public Meter.Fault Under => Most(All.Select(m => m.deepest));
         public Meter.Fault Over => Most(All.Select(m => m.highest));
         public Meter.Fault Shoulder => Most(All.Select(m => m.worstShoulder));
+        public Meter.Fault Hand => Most(All.Select(m => m.worstHand));
         /// <summary>The part of all walking with no foot standing still.</summary>
         public float Adrift => All.Sum(m => m.adrift) / Math.Max(.001f, All.Sum(m => m.walking));
         public int Steps => All.Sum(m => m.taken);
@@ -74,7 +75,7 @@ namespace SpaceDragon.FirstContact.Tests
             {
                 yield return $"--- {part.name} {part.from:F1} to {part.to:F1}";
                 foreach (var m in part.who)
-                    yield return $"  {m.Name,-6}{m.walked,5:F1} m slid {m.slid * 100,5:F0} worst{m.worstSlide.size,5:F1}@{m.worstSlide.at,5:F1} | pops {m.pops.Count,4} worst{m.worstPop.size,6:F2}@{m.worstPop.at,6:F2} {m.worstPop.what,-10} | turns {m.turns.Count,3} worst{m.worstTurn.size,4:F0}@{m.worstTurn.at,6:F2} | under{m.deepest.size,6:F1}@{m.deepest.at,5:F1} over{m.highest.size,5:F1}@{m.highest.at,5:F1} | shoulder {m.worstShoulder.size:F1}";
+                    yield return $"  {m.Name,-6}{m.walked,5:F1} m slid {m.slid * 100,5:F0} worst{m.worstSlide.size,5:F1}@{m.worstSlide.at,5:F1} | pops {m.pops.Count,4} worst{m.worstPop.size,6:F2}@{m.worstPop.at,6:F2} {m.worstPop.what,-10} | turns {m.turns.Count,3} worst{m.worstTurn.size,4:F0}@{m.worstTurn.at,6:F2} | under{m.deepest.size,6:F1}@{m.deepest.at,5:F1} over{m.highest.size,5:F1}@{m.highest.at,5:F1} | shoulder {m.worstShoulder.size:F1} | hand {m.worstHand.size:F2}@{m.worstHand.at:F1}";
             }
             IEnumerable<string> Worst(string sign, Func<Meter, List<Meter.Fault>> which) => All.SelectMany(m => which(m).Select(f => (m.Name, f))).GroupBy(x => (x.Name, (int)(x.f.at * 4)))
                 .Select(g => (f: g.OrderByDescending(x => x.f.size).First().f, n: g.Count())).OrderByDescending(x => x.f.size).Take(lines).Select(x => $"  {sign} {x.f.size,6:F2} at {x.f.at,7:F3} {x.f.scene,-10} {x.f.what,-10} x{x.n,-3} {x.f.during}");
@@ -82,7 +83,7 @@ namespace SpaceDragon.FirstContact.Tests
             foreach (var line in Worst("T", m => m.turns)) yield return line;
             foreach (var line in Worst("S", m => m.slides)) yield return line;
             foreach (var line in Worst("J", m => m.stutters)) yield return line;
-            yield return $"=== {frames} frames, walked {Walked:F1} m, slid {Slid:F1} m, worst slide {Slide.size:F1} cm, pop {Pop.size:F2} cm, turn {Turn.size:F0}, under {Under.size:F1} cm, over {Over.size:F1} cm, shoulder {Shoulder.size:F1} cm, adrift {Adrift * 100:F1}%, {Stutters} stutters in {Steps} steps, {All.Sum(m => m.slides.Count)} of {All.Sum(m => m.plants)} planted feet moved over 2 cm";
+            yield return $"=== {frames} frames, walked {Walked:F1} m, slid {Slid:F1} m, worst slide {Slide.size:F1} cm, pop {Pop.size:F2} cm, turn {Turn.size:F0}, under {Under.size:F1} cm, over {Over.size:F1} cm, shoulder {Shoulder.size:F1} cm, hand {Hand.size:F2} m/s, adrift {Adrift * 100:F1}%, {Stutters} stutters in {Steps} steps, {All.Sum(m => m.slides.Count)} of {All.Sum(m => m.plants)} planted feet moved over 2 cm";
         }
     }
 }
