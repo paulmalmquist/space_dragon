@@ -86,9 +86,9 @@ namespace SpaceDragon.FirstContact
         public Take this[string name] => takes.TryGetValue(name, out var take) ? take : null;
         public float Length(string name) => takes.TryGetValue(name, out var take) ? take.Seconds : 1.4f;
 
-        private AudioClip Clip(Take take)
+        // Pure ADPCM expansion. AudioClip creation and upload stay on the main thread.
+        private float[] Decode(Take take)
         {
-            if (take.clip != null || take.decoded != null) return take.clip;
             var sound = new float[take.samples * take.channels];
             for (int c = 0; c < take.channels; c++)
             {
@@ -105,6 +105,33 @@ namespace SpaceDragon.FirstContact
                     sound[i * take.channels + c] = value / 32768f;
                 }
             }
+            return sound;
+        }
+
+#if UNITY_STANDALONE_WIN && !UNITY_EDITOR
+        // Long loops can take several frames to decode. Work on one at a time
+        // while the title is loading, keeping just one extra PCM buffer alive.
+        public System.Collections.IEnumerator PrepareLongTakes()
+        {
+            foreach (var take in takes.Values)
+            {
+                if (take.Seconds < 4 || take.clip != null || take.decoded != null) continue;
+                var job = System.Threading.Tasks.Task.Run(() => Decode(take));
+                while (!job.IsCompleted) yield return null;
+                Upload(take, job.GetAwaiter().GetResult());
+                yield return null;
+            }
+        }
+#endif
+
+        private AudioClip Clip(Take take)
+        {
+            if (take.clip != null || take.decoded != null) return take.clip;
+            return Upload(take, Decode(take));
+        }
+
+        private static AudioClip Upload(Take take, float[] sound)
+        {
             if (Recording) { take.decoded = sound; return null; }
             take.clip = AudioClip.Create(take.name, take.samples, take.channels, take.rate, false);
             if (take.clip != null) take.clip.SetData(sound, 0);

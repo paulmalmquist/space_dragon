@@ -2,8 +2,10 @@
 # Each quality cycle that changes the game: pick a new code word, move the old one to
 # "earlier", set "since" and replace the list. Plain words, one change a line, at most 12.
 # Rules: docs/plans/quality-loop.md#code-words. Check: dotnet test tools/unity/buildstamp/tests
-code word: RIPPLE
-since: DAYSTAR
-earlier: DAYSTAR, GRAVITY, ECLIPSE, UMBRA, TETHER, SKYLIGHT, SUNBEAM, PERIGEE, STARDUST, NOVA, METEOR, HALO, APERTURE, BEACON, ECHO, SOLSTICE, DAYBREAK, SUNRISE, QUASAR, VECTOR, ZENITH, ORBIT, NEBULA, AURORA, PULSAR, COMET
+code word: LAGOON
+since: RIPPLE
+earlier: RIPPLE, DAYSTAR, GRAVITY, ECLIPSE, UMBRA, TETHER, SKYLIGHT, SUNBEAM, PERIGEE, STARDUST, NOVA, METEOR, HALO, APERTURE, BEACON, ECHO, SOLSTICE, DAYBREAK, SUNRISE, QUASAR, VECTOR, ZENITH, ORBIT, NEBULA, AURORA, PULSAR, COMET
+- The Hum: Longer sounds load before the story begins.
+- The Hum: The story can keep moving while a checkpoint saves.
 - Town Drive: The garden center loads before you set out to avoid a pause at the entrance.
 - Town Drive: Wet gutters reflect less blue sky, so the edge of the road is easier to read.

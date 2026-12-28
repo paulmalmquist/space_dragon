@@ -206,6 +206,10 @@ namespace SpaceDragon.FirstContact
             yield return Build();
             foreach (string name in voice.Names)
                 if (voice[name].Seconds < 4 && voice[name].clip == null) { voice.Ready(name); if (!Watched && Time.realtimeSinceStartup - lastFrame > .02f) { yield return null; lastFrame = Time.realtimeSinceStartup; } }
+#if UNITY_STANDALONE_WIN && !UNITY_EDITOR
+            if (opening != null && !offline && !Watched)
+                yield return voice.PrepareLongTakes();
+#endif
             if (Watched) { voice.Mute = true; OpenFilm(); }
             ready = true;
             if (offline) { Go(Play(CountdownBeat, true)); yield break; }
