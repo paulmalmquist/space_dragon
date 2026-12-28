@@ -37,9 +37,13 @@ namespace SpaceDragon.TownDrive.Runtime
         // An explicit 0 or 1 also lets us isolate each change in a matched player.
         static bool PreviewSurface(string key)
         {
+#if UNITY_WEBGL && !UNITY_EDITOR
+            return false;
+#else
             string value = Environment.GetEnvironmentVariable(key);
             if (!string.IsNullOrEmpty(value)) return value == "1";
             return Array.IndexOf(Environment.GetCommandLineArgs(), "-townSurfaces") >= 0;
+#endif
         }
 
         void InstallMap(TownDriveData data)

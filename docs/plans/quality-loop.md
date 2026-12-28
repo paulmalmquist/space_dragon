@@ -51,6 +51,7 @@ Newest last. Keep each entry here until the log identifies the successful build 
 | December 28 | PERIGEE · [DF-16](MASTER_LIST.md#g5--dogfight). The camera turns back to the dragon gently after boarding, no flick at the hatch. On the Lenovo in [prompt 21](astra/21-gentle-boarding-return.md) | Windows x64 (Dogfight route) | Waiting |
 | December 27 | SUNBEAM · [SD-168](../reports/2026-12-27-town-drive-surfaces.md). Town Drive windows and mapped road, grass and trim preview with `-townSurfaces` | Windows x64 (Town Drive) | Waiting |
 | December 27 | SKYLIGHT · [SD-168](../reports/2026-12-27-town-drive-surfaces.md). Align the preview panes to the imported houses and bind finished stucco | Windows x64 (Story and Town Drive) | Waiting |
+| December 28 | UMBRA · [DF-04](../reports/2026-12-28-oscar-thrust/README.md). Oscar's exhaust changes direction cleanly between boost and brake. Live boost cues end at tank exhaustion | Windows x64 (Dogfight route) | Waiting |
 
 Already built, so not waiting: NEBULA steering and the ECHO sound mix (Windows #4, filmed) and QUASAR's walk meter (an outside-Unity tool). QUASAR's street props are now listed above, since four won their vote.
 
@@ -167,6 +168,7 @@ Paul asked on December 26: "Ok in the test lab when I watch it.. can you put a c
 | SUNBEAM | Town Drive surface preview (SD-168), December 28 UTC | STARDUST | [Lenovo](../reports/2026-12-27-town-drive-surfaces.md) · built 9f42c5d0, 189 tests and both journeys passed. Keep opt-in |
 | SKYLIGHT | Town Drive pane and stucco correction (SD-168), December 28 UTC | SUNBEAM | [Lenovo](../reports/2026-12-27-town-drive-surfaces.md) · 39d53006, 190 tests and both journeys passed. Opt-in. SUNBEAM archived |
 | TETHER | Luke's natural arm swing (PG-06) and chapter one's suit on the boarding member (DF-16), December 28 UTC | SKYLIGHT | Waiting ([prompt 22](astra/22-arm-swing-and-boarding-suit.md)) |
+| UMBRA | [Oscar's boost and brake handoff](../reports/2026-12-28-oscar-thrust/README.md), December 28 | TETHER | Waiting |
 
 ## The before-and-after clip
 

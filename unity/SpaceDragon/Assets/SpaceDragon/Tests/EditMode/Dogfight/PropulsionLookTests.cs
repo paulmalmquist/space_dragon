@@ -65,6 +65,33 @@ namespace SpaceDragon.Dogfight.Tests
             Assert.That(look.Ignition, Is.GreaterThan(.9f), "relights on the next boost");
         }
 
+        [Test]
+        public void BrakeClearsBoostBeforeTheForwardJetsAreBright()
+        {
+            var look = Run(2, 1, true, false);
+            Run(.1f, .95f, true, true, look);
+
+            TestContext.WriteLine($"Boost to brake at 100 ms: main thrust {look.Thrust:F3}, rear burn {look.Afterburn:F3}, forward jets {look.Retro:F3}");
+            Assert.That(look.Mode, Is.EqualTo(PropulsionMode.Brake));
+            Assert.That(look.Retro, Is.GreaterThan(.65f));
+            Assert.That(look.Afterburn, Is.LessThan(.15f));
+            Assert.That(look.Thrust, Is.LessThan(.35f));
+            Assert.That(look.MainOpacity, Is.LessThan(.25f));
+        }
+
+        [Test]
+        public void BoostClearsTheForwardJetsBeforeTheRearBurnBuilds()
+        {
+            var look = Run(2, .25f, false, true);
+            Run(.1f, .3f, true, false, look);
+
+            TestContext.WriteLine($"Brake to boost at 100 ms: rear burn {look.Afterburn:F3}, forward jets {look.Retro:F3}");
+            Assert.That(look.Mode, Is.EqualTo(PropulsionMode.Boost));
+            Assert.That(look.Afterburn, Is.GreaterThan(.4f));
+            Assert.That(look.Retro, Is.LessThan(.15f));
+            Assert.That(look.Flaps, Is.InRange(.6f, .75f), "The plates still take time to fold.");
+        }
+
         [Test] public void ChangesSpoolRatherThanSwitchAndIgnoreBadInput()
         {
             var look = Run(2, .5f, false, false);

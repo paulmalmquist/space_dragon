@@ -221,6 +221,44 @@ namespace SpaceDragon.Dogfight.Tests
                 if(renderer.name.StartsWith("Exhaust retro jet",StringComparison.Ordinal))Assert.False(renderer.enabled);
         }
 
+        [TestCase(false)]
+        [TestCase(true)]
+        public void BrakeAndBoostTradeVisibleExhaustOnBothWings(bool reducedMotion)
+        {
+            AddSpacecraftSockets();
+            view.Configure(motion,model,clips[0],clips[1],clips[2],rigProfile:Profile(),spacecraft:true);
+            view.SetPropulsionLook(true,false);
+            view.SetPropulsion(1,true,false,reducedMotion);
+            for(int i=0;i<20;i++) view.Tick(.1f,i*.1f,true,0,0,0,0);
+
+            var tint=new MaterialPropertyBlock();
+            var core=view.NozzleLeft.Find("Exhaust core").GetComponent<Renderer>();
+            core.GetPropertyBlock(tint);
+            float boostAlpha=tint.GetColor("_Tint").a;
+
+            view.SetPropulsion(.95f,false,true,reducedMotion);
+            view.Tick(.1f,2,false,0,0,0,0);
+            foreach(var nozzle in new[]{view.NozzleLeft,view.NozzleRight})
+            {
+                nozzle.Find("Exhaust core").GetComponent<Renderer>().GetPropertyBlock(tint);
+                Assert.That(tint.GetColor("_Tint").a,Is.LessThan(boostAlpha*.25f));
+                var jet=nozzle.parent.Find("Exhaust retro jet upper").GetComponent<Renderer>();
+                Assert.True(jet.enabled);
+                jet.GetPropertyBlock(tint);
+                Assert.That(tint.GetColor("_Tint").a,Is.GreaterThan(.45f));
+            }
+
+            view.SetPropulsion(.95f,true,false,reducedMotion);
+            view.Tick(.1f,2.1f,true,0,0,0,0);
+            foreach(var nozzle in new[]{view.NozzleLeft,view.NozzleRight})
+            {
+                nozzle.Find("Exhaust core").GetComponent<Renderer>().GetPropertyBlock(tint);
+                Assert.That(tint.GetColor("_Tint").a,Is.GreaterThan(boostAlpha*.7f));
+                nozzle.parent.Find("Exhaust retro jet upper").GetComponent<Renderer>().GetPropertyBlock(tint);
+                Assert.That(tint.GetColor("_Tint").a,Is.LessThan(.07f));
+            }
+        }
+
         [Test] public void SpacecraftAttachmentsFollowWingsWithoutPhysicsAndCleanupAllowsOriginalFlightRollback()
         {
             AddSpacecraftSockets();
