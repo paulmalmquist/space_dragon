@@ -31,3 +31,43 @@ Everything else in the table needs the Unity scene and goes to the Lenovo in [pr
 ## Limits
 
 The source measurements are of the Babylon geometry the Unity scene imports; a Unity-side change made since ECHO would not show here. Frame reading is by eye at 960 × 540. Real-street descriptions are standard practice for urban Florida roads, not a survey of these particular streets; OpenStreetMap tags and Paul's own references decide where they differ.
+
+## Lenovo
+
+### Map and driving rules, December 27
+
+**VERIFIED** on Windows against the Town Drive sources in `29930e7f`, unchanged in `9b6c6687`. The local OpenStreetMap snapshot was taken at 22:47:51 UTC. Rebuilding the filtered layout from the same raw download and exporting again produced the same v002 data. The raw download and layout stayed outside Git.
+
+- All 11 checks passed. No address tags or school features remained. The two fictional stops were at least 1,205.9 m from the 18 excluded sites. No additional private deny list was supplied.
+- The 2,932 roads cover 543.32 km, with 87 traffic signals and 279 stops. Of 19,086 buildings, 44 have a mapped height. Limits cover 19.8% and lane counts 21.2% of the full road network by length.
+- The five connected legs measured 22,306.8 m before corner rounding, an estimated 1,314.62 s of travel. The playable route is 22,296.86 m. All 26 spans met the 3 m target. The worst p95 was 2.75 m on an access lane. Jog measured 1.06 m, Hagen Ranch 0.63 m and Hypoluxo 1.54 m at worst. The new route skips Lantana. Invented road fell from 37.16% to 0 m.
+- Python 3.14 ran 20 OSM tests. The .NET 8 runner passed 26 state and smoothness cases and 144 journey cases, including both pickups and all three manual buckles. The first journey run outside the checkout could not find fixtures. Moving its test output under `artifacts/` resolved all 82 setup failures. These counts exclude the Unity Editor.
+
+#### TD-18 · Sources by street
+
+For the December 27 snapshot, I checked the 548 directed edges from `drive.itinerary` against all 56 exported sections. **Tag** uses the mapped road segment. **Street** uses the speed covering the longest tagged distance under that street name. **Default** uses the December 27 [road class table](../../../tools/osm_town/osm_town.py). Lane counts are for the direction of travel. The exporter in `tools/osm_town/drive.py` halves the count on two-way roads, rounds down and keeps at least one lane. Different sections of one street can have different values. These values describe the simulation. Actual posted limits have not been surveyed.
+
+| Street | Speed in mph and source | Lanes and source |
+| --- | --- | --- |
+| Access lanes | 15 or 35 default | 1 default |
+| Adonis Drive | 25 default | 1 default |
+| Cairnwell Drive | 25 default | 1 default |
+| Green Island Boulevard | 25 tag | 1 default |
+| Green Island Terrace | 25 default | 1 default |
+| Hagen Ranch Road | 45 tag or street | 1 tag |
+| Hypoluxo Road | 45 tag or street | 3 or 4 tag |
+| Jog Road | 45 tag or street | 2 default or 3–5 tag |
+| Le Chalet Boulevard | 30 or 40 tag, 40 street | 1–3 tag |
+| Starpass Court | 25 default | 1 default |
+| Theresa Road | 30 tag | 1 tag |
+| Thornhill Boulevard | 25 default | 1 default |
+
+Map data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), ODbL. To reproduce, follow [Export and compare the playable route](../../../tools/osm_town/README.md), then run `python -m unittest discover -s tests -p test_osm_town.py`, `dotnet test tools/unity/town-drive-statetest -c Release` and `dotnet test tools/unity/town-journey-tests -c Release` from the checkout.
+
+### Unity on the Lenovo
+
+**IMPLEMENTED** in the local integration candidate. The mapped afternoon uses its own save, a route-based dashboard, voice and picture cues, two errands, two fictional schools and three belts. The original journey remains available with `SD_TOWN_MAP=v001`. The default for the six optional street treatments stays off until a vote.
+
+**VERIFIED** in Unity 6000.6.7f1 on Windows. Run `tools/unity/run-town-drive-tests.ps1 -EditorPath <pinned Editor>`. The first run on `9b6c6687` passed 171 of 172 cases. The paint test expected exact equality after a material property block round trip. The test now checks all four channels to 0.000001 at all three levels of detail. The second run on `adf7c18d` [passed all 172](https://github.com/paulmalmquist/space_dragon/blob/145b6f7f/docs/reports/2026-12-27-echo-street-review/README.md). Neither run changed paint or shaders. Separate Story edits and generated Editor changes were present.
+
+**NOT TESTED** in this pass were player timing, the two recordings and the fixed cabin views. Another session held the single Unity project for a graphical rehearsal after EditMode. Player evidence will be recorded separately. Human play and the street vote remain **NOT REVIEWED**. No release approval.
