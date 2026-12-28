@@ -37,6 +37,23 @@ export function acceleration(rows, keys = ["x", "y", "z"]) {
   return { peak, at, minMs, gaps, pairs };
 }
 
+// The hatch closes before the camera settles. Check each trip during its
+// own Aboard phase, before the pilot can roll at +1.5 s. Weight describes
+// the seat only. Aim still needs the film and BoardingAimTests.
+function seatHomeSeconds(rows, trip) {
+  const first = rows.findIndex(r => r.phase === "Aboard" && +r.runs === trip);
+  if (first < 0) return null;
+  let elapsed = 0;
+  for (let i = first; i < rows.length; i++) {
+    const r = rows[i];
+    if (r.phase !== "Aboard" || +r.runs !== trip) break;
+    if (i > first) elapsed += +r.dt;
+    if (!(+r.dt > 0) || elapsed > 1.5 + 1e-6) break;
+    if (r.weight && +r.weight >= 0 && +r.weight < .01) return elapsed;
+  }
+  return null;
+}
+
 export function measure(folder) {
   const read = name => readFileSync(join(folder, name), "utf8").trim();
   const run = JSON.parse(read("run.json"));
@@ -52,11 +69,13 @@ export function measure(folder) {
   const phases = rows.filter((r, i) => r.phase !== rows[i - 1]?.phase)
     .map(({ phase, frame }) => ({ phase, frame }));
   const expected = "Aboard Deploying Flying Docking Dismantling Returning Boarding Aboard Deploying Flying Returning Boarding Aboard";
+  const home = [1, 2].map(trip => seatHomeSeconds(rows, trip));
   const route = run.events.some(e => e.includes("BOARDING complete=True") && e.includes("helped=False")) &&
     phases.map(r => r.phase).join(" ") === expected && rows[end]?.dismantles === "1" &&
     +rows[end].kills >= 1 && rows.some(r => r.command === "Work" && r.phase === "Dismantling") &&
     rows.some(r => r.command === "Recall" && r.runs === "2" && r.phase === "Returning") &&
-    rows.some(r => +r.weight > .99) && +rows[end].weight < .01;
+    rows.some(r => +r.weight > .99) && home.every(time => time !== null);
+  // Keep METEOR's acceleration window for a like-for-like comparison.
   const clip = rows.slice(Math.max(0, start - 1), end < 0 ? rows.length : end + 1);
   const outside = clip.filter(r => r.phase !== "Aboard");
   const missed = outside.filter(r => !(+r.suitDepth > 0 && +r.suitU >= 0 && +r.suitU <= 1 && +r.suitV >= 0 && +r.suitV <= 1));
@@ -64,7 +83,7 @@ export function measure(folder) {
     framing:fields.includes("suitDepth") ? {outside:outside.length, offScreen:missed.length,
       first:missed[0]?.frame, last:missed.at(-1)?.frame} : null,
     camera:acceleration(clip), rendered:acceleration(clip, ["renderX", "renderY", "renderZ"]),
-    inactive:rows.filter(r => r.active !== "1").length };
+    seatHomeSeconds:home, inactive:rows.filter(r => r.active !== "1").length };
   if (run.recording) {
     const audioSeconds = statSync(join(folder, "mix.f32le")).size / (4 * run.channels * run.rate);
     const fixed60 = run.fixedStep && run.pictureFps === 60 && rows.every(r => Math.abs(+r.dt - 1/60) < .000001);
@@ -87,7 +106,7 @@ export function measure(folder) {
   const over33 = ms.filter(x => x > 33).length;
   output.minute = { frames:ms.length, durationMs:total, fps:1000 * ms.length / total,
     p95:ms[Math.ceil(ms.length * .95) - 1], worst:ms.at(-1), over33 };
-  output.DF16 = route && !output.inactive && total >= 60000 && !over33;
+  output.DF16 = route && !output.inactive && output.framing?.offScreen === 0 && total >= 60000 && !over33;
   return output;
 }
 

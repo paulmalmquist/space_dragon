@@ -73,6 +73,20 @@ test('gallery distinguishes absent footage, stills and historical video for the 
     assert.throws(() => page([entry]), /inconsistent/);
 });
 
+test('the boarding comparison and receipt stay with the new take when the gallery is rebuilt', () => {
+  const meteor = { engine:'Unity Windows', scene:'boarding', video:'boarding.mp4', frames:2171, fps:60,
+    framing:{offScreen:0}, camera:{comparable:true, underTestBound:true}, sha256:'a'.repeat(64),
+    folder:'old', codeWord:'METEOR', commit:'a'.repeat(40), madeAt:'2026-12-27' };
+  const next = { ...meteor, folder:'new', codeWord:'SUNBEAM', commit:'b'.repeat(40), madeAt:'2026-12-28',
+    report:'2026-12-28-perigee', comparison:{video:'side-by-side.mp4', sha256:'b'.repeat(64)} };
+  const index = clipIndex([meteor, next], 'example/game');
+  assert.match(index, /Boarding \| \[Windows · SUNBEAM · bbbbbbb · 60 fps/);
+  assert.match(index, /Dogfight \| No Unity video here/);
+  assert.match(index, /clips\/new\/side-by-side\.mp4/);
+  assert.match(index, /\.\.\/2026-12-28-perigee\/README.md/);
+  assert.match(index, /\.\.\/2026-12-27-boarding\/README.md/);
+});
+
 test('a matched set of vehicle photos leaves the video index alone', () => {
   const comparisons = ['traffic.sedan','traffic.suv','traffic.van','dogfight.fighter'].map(slot => ({
     slot, original:'BEACON-Unity-Windows-aaaaaaaaaaaa-'+slot+'.v0.png',
