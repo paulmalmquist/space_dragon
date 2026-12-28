@@ -5,7 +5,7 @@ Unity recordings only. Three.js Dogfight and the Babylon.js labs are separate br
 | Scene | Latest Unity video here |
 | --- | --- |
 | First Contact | [Windows · ORBIT · a471c25 · 60 fps](https://github.com/paulmalmquist/space_dragon/raw/lenovo/results/docs/reports/clips/2026-12-27T03-02-35-822Z-ORBIT-Unity-Windows-a471c2500f11-first-contact-60fps/ORBIT-Unity-Windows-a471c2500f11-first-contact-60fps.mp4) |
-| The Hum | [Windows · DAYSTAR · 3bbf18f · 60 fps](https://github.com/paulmalmquist/space_dragon/raw/lenovo/results/docs/reports/clips/2026-12-28T15-21-20-571Z-DAYSTAR-Unity-Windows-3bbf18f7bd82-the-hum-60fps/DAYSTAR-Unity-Windows-3bbf18f7bd82-the-hum-60fps.mp4) |
+| The Hum | [Windows · LAGOON · 3df10fe · 60 fps](https://github.com/paulmalmquist/space_dragon/raw/lenovo/results/docs/reports/clips/2026-12-28T19-47-23-028Z-LAGOON-Unity-Windows-3df10fe707d5-the-hum-60fps/LAGOON-Unity-Windows-3df10fe707d5-the-hum-60fps.mp4) |
 | Town Drive | [Windows · RIPPLE · 7ada7ec · 60 fps](https://github.com/paulmalmquist/space_dragon/raw/lenovo/results/docs/reports/clips/2026-12-28T18-59-57-696Z-RIPPLE-Unity-Windows-7ada7ec950d4-town-drive-60fps/RIPPLE-Unity-Windows-7ada7ec950d4-town-drive-60fps.mp4) |
 | The afternoon | [Windows · RIPPLE · 7ada7ec · 60 fps](https://github.com/paulmalmquist/space_dragon/raw/lenovo/results/docs/reports/clips/2026-12-28T19-10-58-637Z-RIPPLE-Unity-Windows-7ada7ec950d4-town-afternoon-60fps/RIPPLE-Unity-Windows-7ada7ec950d4-town-afternoon-60fps.mp4) |
 | Dogfight | [Windows · DAYSTAR · 3bbf18f](https://github.com/paulmalmquist/space_dragon/raw/lenovo/results/docs/reports/clips/2026-12-28-sunbeam-to-daystar/side-by-side.mp4) |
@@ -21,6 +21,18 @@ First Contact follows the bedroom route to the pod and map. The Hum opens in the
 These are scripted captures. Match the scene, engine and revision before comparing builds. Playback speed does not measure frame time.
 
 All captures below are ordered by recording time (UTC). A newer screenshot does not replace an older video.
+
+## The Hum to Day 2 · LAGOON · Unity Windows · 2026-12-28
+
+**[Watch at 60 fps with recorded game sound](https://github.com/paulmalmquist/space_dragon/raw/lenovo/results/docs/reports/clips/2026-12-28T19-47-23-028Z-LAGOON-Unity-Windows-3df10fe707d5-the-hum-60fps/LAGOON-Unity-Windows-3df10fe707d5-the-hum-60fps.mp4)**
+
+2m 59s · 832 × 468 · 10,749 frames · Unity 6000.6.7f1 · [3df10fe707d5](https://github.com/paulmalmquist/space_dragon/commit/3df10fe707d571a4aee385fbe76d1b02f4efd36c)
+
+Selected moments from the title, all five suits, the map, seven rings, bedtime and the next morning.
+
+[Free Dragon Character 3D by Oscar Creativo](https://sketchfab.com/3d-models/free-dragon-character-3d-by-oscar-creativo-443971c0f42a49e5bedc0bfe2b544407) · modified for Space Dragon · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+
+Map data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright) · [Chapter credits and licenses](https://github.com/paulmalmquist/space_dragon/blob/3df10fe707d571a4aee385fbe76d1b02f4efd36c/unity/SpaceDragon/StoryData/NOTICE.md)
 
 ## The afternoon · RIPPLE · Unity Windows · 2026-12-28
 
