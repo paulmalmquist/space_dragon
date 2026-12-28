@@ -3,7 +3,9 @@ using System.IO;
 using NUnit.Framework;
 using SpaceDragon.TownDrive.UnityRuntime;
 using UnityEngine;
+#if UNITY_EDITOR
 using UnityEngine.Rendering;
+#endif
 using Fit = SpaceDragon.TownDrive.Runtime.TownDriveFleet.Fitting;
 
 namespace SpaceDragon.TownDrive.Runtime.Tests
