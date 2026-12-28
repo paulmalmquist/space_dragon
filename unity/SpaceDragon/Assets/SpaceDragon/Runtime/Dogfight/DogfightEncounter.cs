@@ -272,6 +272,11 @@ namespace SpaceDragon.Dogfight
             }
 #endif
             float frameDelta = Mathf.Min(Time.unscaledDeltaTime,.05f);
+#if UNITY_STANDALONE_WIN && DEVELOPMENT_BUILD && !UNITY_EDITOR
+            // Clock the rendered flight like StepOfflineFlight. Reading back JPGs
+            // must never advance combat by the wall time spent writing each image.
+            if (filmBoarding) frameDelta = BoardingPilotDelta;
+#endif
 #if UNITY_STANDALONE_WIN && !UNITY_EDITOR
             if (offlinePilot != null)
             {
@@ -281,6 +286,11 @@ namespace SpaceDragon.Dogfight
 #endif
             PollController(frameDelta);
             var keyboard=Keyboard.current;var mouse=Mouse.current;
+#if UNITY_STANDALONE_WIN && DEVELOPMENT_BUILD && !UNITY_EDITOR
+            // The physical keyboard can regain .current while Space is held on
+            // the review keyboard. Read that real input device for the whole take.
+            if (boardingPilotKeys != null) keyboard = boardingPilotKeys;
+#endif
             if(keyboard!=null && keyboard.escapeKey.wasPressedThisFrame) TogglePause();
             if(Paused) return;
             RestoreChaseCamera();

@@ -1,6 +1,6 @@
 {
   "name": "SpaceDragon.OfflineFilm",
   "rootNamespace": "SpaceDragon",
-  "autoReferenced": false,
+  "autoReferenced": true,
   "defineConstraints": ["UNITY_EDITOR || UNITY_STANDALONE_WIN"]
 }

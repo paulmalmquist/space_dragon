@@ -18,7 +18,7 @@ namespace SpaceDragon.Review
         [Serializable] sealed class Run
         {
             public string guid, backend, quality, resolution, gpu;
-            public bool recording, fixedStep, complete;
+            public bool recording, fixedStep, complete, gameMix;
             public int rate, channels, pictures, pictureFps = 30;
             public double loadMs, duration, cpuSeconds, memoryMiB;
             public List<string> events = new List<string>();
@@ -51,7 +51,15 @@ namespace SpaceDragon.Review
             // LaunchLab's native VideoPlayer runs on actual media time.
             p.run.fixedStep = p.run.recording && Array.IndexOf(args, "launch") < 0;
             int route = Array.IndexOf(args, "-phase0Route");
-            if (route >= 0 && route + 1 < args.Length && args[route + 1] == "boarding") p.run.pictureFps = 60;
+            if (route >= 0 && route + 1 < args.Length && args[route + 1] == "boarding")
+            {
+                p.run.pictureFps = 60;
+                if (p.run.fixedStep)
+                {
+                    p.run.gameMix = true;
+                    OfflineFilm.StartProbeMix();
+                }
+            }
             if (p.run.fixedStep) Time.captureFramerate = p.run.pictureFps;
             Application.runInBackground = true;
             Application.logMessageReceived += p.Observe;
@@ -125,7 +133,15 @@ namespace SpaceDragon.Review
                 AudioSettings.speakerMode == AudioSpeakerMode.Mono ? 1 : 0;
             // A real-time native VideoPlayer needs the ordinary audio clock. The
             // offline renderer follows capture frames and can drift from the movie.
-            if (!run.fixedStep && run.channels > 0 && run.rate > 0)
+            if (run.gameMix)
+            {
+                run.rate = 48000;
+                run.channels = 2;
+                pcm = new float[run.channels * (run.rate / run.pictureFps)];
+                bytes = new byte[pcm.Length * sizeof(float)];
+                audio = File.Open(Path.Combine(folder, "mix.f32le"), FileMode.CreateNew, FileAccess.Write);
+            }
+            else if (!run.fixedStep && run.channels > 0 && run.rate > 0)
             {
                 var listener = FindAnyObjectByType<AudioListener>();
                 if (listener == null) throw new InvalidOperationException("Missing player listener");
@@ -142,6 +158,12 @@ namespace SpaceDragon.Review
                 if (Screen.width != screen.width || Screen.height != screen.height)
                     throw new InvalidOperationException("Resolution changed during recording");
                 double at = Now;
+                if (run.gameMix)
+                {
+                    OfflineFilm.MixGameFrame(pcm);
+                    Buffer.BlockCopy(pcm, 0, bytes, 0, bytes.Length);
+                    audio.Write(bytes, 0, bytes.Length);
+                }
                 if (ownsAudio) CaptureMix();
                 if (run.fixedStep || run.pictures <= at * run.pictureFps)
                 {

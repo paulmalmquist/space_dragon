@@ -25,18 +25,23 @@ namespace SpaceDragon.Dogfight
 
         // Fixed frame counts, never real-time waits, so the same frame starts the path.
         const int ClipSettleFrames = 23;
+        bool filmBoarding;
+        Keyboard boardingPilotKeys;
+        float BoardingPilotDelta => filmBoarding ? 1f / 60 : Time.unscaledDeltaTime;
 
         // -phase0Route boarding. Run the same input pilot capped, uncapped or at
         // the film clock. No health, positioning, lock or enemy fixtures.
         IEnumerator FlyBoarding(bool uncapped)
         {
             bool film = Time.captureDeltaTime > 0;
+            filmBoarding = film;
             Application.targetFrameRate = uncapped ? -1 : 60;
             var trace = new List<BoardingFrame>(film ? 3900 : 65536);
             var route = new BoardingClipRoute();
             InputSystem.RegisterLayout(@"{""name"":""BoardingKeyboard"",""extend"":""Keyboard"",""runInBackground"":""enabled""}");
             InputSystem.RegisterLayout(@"{""name"":""BoardingMouse"",""extend"":""Mouse"",""runInBackground"":""enabled""}");
             var keyboard = (Keyboard)InputSystem.AddDevice("BoardingKeyboard");
+            boardingPilotKeys = keyboard;
             var mouse = (Mouse)InputSystem.AddDevice("BoardingMouse");
             var deploy = new KeyboardState(Key.B);
             var work = new KeyboardState(Key.Space);
@@ -50,7 +55,7 @@ namespace SpaceDragon.Dogfight
                 // Establish the capture clock after the player window has opened.
                 // Timed runs must stay on the ordinary, uncaptured player clock.
                 if (film) Time.captureDeltaTime = Time.fixedDeltaTime = 1f / 60;
-                for (float t = 0; t < .75f; t += Time.unscaledDeltaTime) yield return null;
+                for (float t = 0; t < .75f; t += BoardingPilotDelta) yield return null;
                 Debug.Log("[P0] READY");
                 Debug.Log("[P0] SEGMENT boarding");
                 double time = 0, settled = 0, nextRoll = 0;
@@ -88,8 +93,8 @@ namespace SpaceDragon.Dogfight
                     yield return null;
                     trace.Add(new BoardingFrame(this, action));
                     helped |= boarding.Helped;
-                    time += Time.unscaledDeltaTime;
-                    if (route.Complete) settled += Time.unscaledDeltaTime;
+                    time += BoardingPilotDelta;
+                    if (route.Complete) settled += BoardingPilotDelta;
                     if (film && settled >= 1.5) break;
                 }
                 Debug.Log("[P0] SEGMENT transition");
@@ -103,6 +108,8 @@ namespace SpaceDragon.Dogfight
             }
             finally
             {
+                boardingPilotKeys = null;
+                filmBoarding = false;
                 InputSystem.RemoveDevice(mouse);
                 InputSystem.RemoveDevice(keyboard);
             }
