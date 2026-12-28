@@ -14,6 +14,7 @@ class LenovoClipTests(unittest.TestCase):
     def test_local_control_switches_stay_with_the_correct_scene(self):
         for scene, option, flag in [("first-contact", "hands", "-storyOldMotion"),
                                     ("first-contact", "contact", "-storyOldShots"),
+                                    ("first-contact", "story-looks", "-storyNewLooks"),
                                     ("town-drive", "street", "-oldStreetProps"),
                                     ("town-drive", "houses-cars", "-oldHouses")]:
             with self.subTest(scene=scene), tempfile.TemporaryDirectory() as tmp:

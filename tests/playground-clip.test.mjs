@@ -6,7 +6,7 @@ test('local previews keep the default links, while launch and orbit have distinc
   const clip = { scene: 'review', engine: 'Unity Windows', codeWord: 'GRAVITY', commit: 'd'.repeat(40),
     madeAt: '2026-12-28T12:00:00Z', frames: 900, fps: 30, audio: true,
     video: 'review.mp4', sha256: 'c'.repeat(64) };
-  const entries = ['earth','travel','breakup','night','countdown','houses-cars','launch','orbit'].map(subject =>
+  const entries = ['earth','travel','breakup','night','countdown','story-looks','houses-cars','launch','orbit'].map(subject =>
     ({...clip, folder: subject + '-folder', subject}));
   const index = clipIndex(entries, 'owner/project');
   for (const e of entries) assert.ok(index.includes(e.folder + '/review.mp4'));

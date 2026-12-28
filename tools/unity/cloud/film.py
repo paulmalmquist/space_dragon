@@ -64,6 +64,7 @@ def record(executable, folder, scene, width, *, software=True, game_mix=False, c
     if comparison is not None:
         options = {("first-contact", "hands"): ["-storyOldMotion", "hands"],
                    ("first-contact", "contact"): ["-storyOldMotion", "touch,heels", "-storyOldShots", "heads"],
+                   ("first-contact", "story-looks"): ["-storyNewLooks", "all"],
                    ("town-drive", "street"): ["-oldStreetProps"],
                    ("town-drive", "houses-cars"): ["-oldHouses", "-oldCars"]}
         if software or (scene, comparison) not in options:
