@@ -11,7 +11,7 @@ Unity recordings only. Three.js Dogfight and the Babylon.js labs are separate br
 | Dogfight | [Windows · SUNBEAM · ea3c2e5](https://github.com/paulmalmquist/space_dragon/raw/lenovo/results/docs/reports/clips/2026-12-28-stardust-to-sunbeam/side-by-side.mp4) |
 | Boarding | [Windows · SUNBEAM · ea3c2e5 · 60 fps](https://github.com/paulmalmquist/space_dragon/raw/lenovo/results/docs/reports/clips/2026-12-28-perigee-boarding-ea3c2e5/boarding.mp4) |
 | Relay Run | No Unity video here |
-| Luke’s Playground | No Unity video here |
+| Luke’s Playground | [Windows · SKYLIGHT · 39d5300](https://github.com/paulmalmquist/space_dragon/raw/lenovo/results/docs/reports/clips/2026-12-28-playground-39d530063f35/playground.mp4) |
 | Luke’s Arena | No Unity video here |
 | Launch Lab | No Unity video here |
 | Orbit Lab | No Unity video here |
@@ -21,6 +21,12 @@ First Contact follows the bedroom route to the pod and map. The Hum opens in the
 These are scripted captures. Match the scene, engine and revision before comparing builds. Playback speed does not measure frame time.
 
 All captures below are ordered by recording time (UTC). A newer screenshot does not replace an older video.
+
+## Luke’s Playground · SKYLIGHT · Unity Windows · 2026-12-28
+
+**[Watch the kerb crossing and two swings](https://github.com/paulmalmquist/space_dragon/raw/lenovo/results/docs/reports/clips/2026-12-28-playground-39d530063f35/playground.mp4)**
+
+1 minute · 30 fps · game audio · [39d530063f35](https://github.com/paulmalmquist/space_dragon/commit/39d530063f35f7acb014231427dee1f47905a9da)
 
 ## Dogfight · STARDUST to SUNBEAM · Unity Windows · 2026-12-28
 

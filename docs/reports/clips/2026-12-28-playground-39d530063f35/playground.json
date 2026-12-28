@@ -1,0 +1,14 @@
+{
+  "codeWord": "SKYLIGHT",
+  "commit": "39d530063f35f7acb014231427dee1f47905a9da",
+  "madeAt": "2026-12-28T03:21:57.116Z",
+  "engine": "Unity Windows",
+  "scene": "playground",
+  "video": "playground.mp4",
+  "audio": true,
+  "frames": 1800,
+  "fps": 30,
+  "sha256": "1c5c27415c404fc211a5f7c6b9ad8a140e6741f3f0183bafa0702e4874e6232d",
+  "guid": "d0d8a3283ce24bebb3aea979eb56f1af",
+  "unityVersion": "6000.6.7f1"
+}

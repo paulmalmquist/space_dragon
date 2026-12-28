@@ -30,3 +30,7 @@ Map data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright
 [STARDUST and SUNBEAM in flight](https://github.com/paulmalmquist/space_dragon/raw/lenovo/results/docs/reports/clips/2026-12-28-stardust-to-sunbeam/side-by-side.mp4) · 30 s, 900 frames, game sound. This is the ordinary flight comparison from `node tools/clip/clip.mjs both`. The dedicated boarding run measures the return separately.
 
 The first SUNBEAM test at 9f42c5d0 passed 463/465. Two 240 Hz turn measurements lost precision at small angles. [ea3c2e55](https://github.com/paulmalmquist/space_dragon/commit/ea3c2e5536ea037dc77b6c9d76c1d9b25185b97b) includes the fixed meter and a regression test, with the same camera and thresholds. All 466 EditMode checks passed in `dogfight-editmode-20261228-030532-026-4160.xml` and the Windows build passed. The boarding session reported zero missed suit centers in 1,852, 7,598 and 1,857 samples, and zero frames above 33 ms in both live minutes.
+
+## SKYLIGHT Playground
+
+[Luke’s route](https://github.com/paulmalmquist/space_dragon/raw/lenovo/results/docs/reports/clips/2026-12-28-playground-39d530063f35/playground.mp4) shows the step beside the trampoline and the oak-to-palm swing. [Measurements and review](../2026-12-27-meteor/README.md) · 92/92 tests, no missed grips or frames above 33 ms in either live minute.
