@@ -53,7 +53,7 @@ def diagnostics(log):
             print(found[1])
 
 
-def record(executable, folder, scene, width, *, software=True, game_mix=False):
+def record(executable, folder, scene, width, *, software=True, game_mix=False, comparison=None):
     if width < 640 or width % 32:
         raise ValueError("Expected a 16:9 recording width divisible by 32")
     log = folder / "player.log"
@@ -61,6 +61,12 @@ def record(executable, folder, scene, width, *, software=True, game_mix=False):
     cmd = [str(executable), *driver, "-screen-fullscreen", "0",
            "-screen-width", str(width), "-screen-height", str(width * 9 // 16),
            "-popupwindow", "-logFile", str(log), "-offlineFilm", scene, "-filmOutput", str(folder)]
+    if comparison is not None:
+        options = {("first-contact", "hands"): ["-storyOldMotion", "hands"],
+                   ("town-drive", "street"): ["-oldStreetProps"]}
+        if software or (scene, comparison) not in options:
+            raise ValueError("Expected the matching local Windows comparison")
+        cmd.extend(options[scene, comparison])
     if game_mix:
         if scene not in ("town-drive", "dogfight"):
             raise ValueError("The chapter already renders its own sound")

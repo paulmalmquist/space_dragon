@@ -12,6 +12,7 @@
 //   node tools/clip/clip.mjs verify-offline CAPTURE [COMMIT]   Validate one 60 fps Windows film
 //   node tools/clip/clip.mjs publish-offline RESULTS CAPTURE [COMMIT]   Validate, copy and index it
 //   node tools/clip/clip.mjs publish-playground RESULTS PLAYER_DIR TAKE   Verify and index the PG-03 minute
+//   node tools/clip/clip.mjs pair-local RESULTS OLD CURRENT   Compare matching local captures after publish-offline
 //
 // Clips are made in the ignored artifacts/clips folder. Paul said on December 26 that privacy
 // doesn't matter for them, so publish puts each side by side on the public repo's
@@ -381,6 +382,10 @@ export function clipIndex(entries, slug) {
       return [
         `## ${chapter(e) ? 'The Hum to Day 2' : afternoon(e) ? 'The afternoon' : sceneNames.get(e.scene)} · ${e.codeWord} · Unity Windows · ${e.madeAt.slice(0, 10)}`, '',
         `**[Watch at 60 fps with recorded game sound](${rawUrl(slug, e.folder, e.video)})**`, '',
+        ...(e.pair ? [
+          `[Compare ${e.pair.subject} side by side at 30 fps](${rawUrl(slug, e.folder, e.pair.video)}) · ` +
+          `[Original setting at 60 fps](${rawUrl(slug, e.folder, e.pair.control)})`, '',
+        ] : []),
         `${Math.floor(e.frames / 3600)}m ${Math.floor(e.frames / 60) % 60}s · ${e.width} × ${e.height} · ${e.frames.toLocaleString('en-US')} frames · Unity ${e.unityVersion} · ${commit}`, '',
         ...(chapter(e) ? [
           'Selected moments from the title, all five suits, the map, seven rings, bedtime and the next morning.', '',
@@ -506,7 +511,74 @@ function publishPlayground(results, playerDir, capture) {
   console.log(rawUrl(slug, name, video));
 }
 
+export function comparisonWindow(old, current) {
+  const { entry: a, take } = old, b = current.entry;
+  const hands = take.comparison === 'hands';
+  const route = hands ? 'the-hum' : 'town-drive';
+  const scene = hands ? 'first-contact' : 'town-drive';
+  if ((!hands && take.comparison !== 'street') || current.take.comparison ||
+      take.route !== route || current.take.route !== route ||
+      !/^[a-f0-9]{64}$/.test(take.playerSha256) || take.playerSha256 !== current.take.playerSha256 ||
+      a.commit !== b.commit || a.codeWord !== b.codeWord || a.width !== b.width || a.height !== b.height ||
+      [old, current].some(x => x.entry.scene !== scene || x.entry.commit !== x.take.build.commit ||
+        x.entry.codeWord !== x.take.build.codeWord || x.entry.markers[0].name !== (hands ? 'title' : 'hall')))
+    fail('Expected old and current takes of the same route and player.');
+  const marker = hands ? 'opening-room' : 'street';
+  const seconds = hands ? 16 : 30;
+  const starts = [a, b].map(e => {
+    const frame = e.markers.find(m => m.name === marker)?.frame;
+    if (!Number.isInteger(frame) || frame < 0 || frame + seconds * 60 > e.frames ||
+        (hands && !(e.markers.find(m => m.name === 'tower-built')?.frame >= frame + seconds * 60)))
+      fail('Missing or shortened ' + marker + ' sequence.');
+    return frame;
+  });
+  return { subject: hands ? 'the countdown' : 'the street props', marker, starts, seconds };
+}
+
+function pairLocal(results, control, capture) {
+  const { target, slug } = resultsWorktree(results);
+  const read = folder => {
+    const take = load(join(folder, 'local-take.json'));
+    return { take, ...offlineCapture(resolve(folder), take.build.commit) };
+  };
+  const old = read(control), current = read(capture);
+  const window = comparisonWindow(old, current);
+  const dir = join(target, CLIPS_DIR, current.name);
+  const record = join(dir, 'offline.json');
+  const published = load(record);
+  if (published.video !== current.entry.video || published.pair) fail('Publish the current take once first.');
+  verifyMovieHash(join(dir, published.video), current.entry);
+  const key = old.take.comparison;
+  const pair = { ...window, video: key + '-comparison.mp4', control: key + '-original.mp4' };
+  const temp = mkdtempSync(join(resolve(control), 'pair-'));
+  const out = join(temp, pair.video);
+  const beforeLabel = join(temp, 'before.txt'), afterLabel = join(temp, 'after.txt');
+  const stamp = published.codeWord + ' · ' + published.commit.slice(0, 7);
+  writeFileSync(beforeLabel, 'Original · ' + stamp);
+  writeFileSync(afterLabel, (key === 'hands' ? 'Calmer hands' : 'New street props') + ' · ' + stamp);
+  const args = sideBySideArgs({ before: old.file, after: current.file, beforeLabel, afterLabel,
+    font: defaultFont(), seconds: window.seconds, out });
+  const offsets = window.starts.map(f => (f / 60).toFixed(8));
+  execFileSync(ffmpeg(), args.flatMap(arg => arg === '-i' ? ['-ss', offsets.shift(), arg] : [arg]), { windowsHide: true });
+  const streams = JSON.parse(execFileSync(ffprobe(), ['-v', 'error', '-count_frames', '-show_streams', '-of', 'json', out])).streams;
+  if (!streams.some(s => s.codec_name === 'h264' && +s.nb_read_frames === window.seconds * FPS) ||
+      !streams.some(s => s.codec_name === 'aac' && Math.abs(+s.duration - window.seconds) < .05))
+    fail('The side by side did not keep a full picture and sound interval.');
+  for (const [source, file, hash] of [[out, pair.video, sha(out)], [old.file, pair.control, old.entry.sha256[old.entry.video]]]) {
+    const dest = join(dir, file);
+    if (!existsSync(dest)) copyFileSync(source, dest);
+    if (sha(dest) !== hash) fail('Check the comparison file ' + file);
+    published.sha256[file] = hash;
+  }
+  published.pair = pair;
+  save(record, published);
+  refreshIndex(target, slug);
+  console.log(rawUrl(slug, current.name, pair.video));
+}
+
 export function publishOffline(results, capture, expectedCommit, selection) {
+  const local = join(capture, 'local-take.json');
+  if (existsSync(local) && load(local).comparison) fail('Use pair-local for the original setting.');
   const { target, slug } = resultsWorktree(results);
   const { name, entry, file } = offlineCapture(resolve(capture), expectedCommit);
   const dir = join(target, CLIPS_DIR, name);
@@ -589,6 +661,10 @@ export function publish(results, record = null) {
 const folderClip = folder => ({ ...load(join(resolve(folder), 'clip.json')), folder: resolve(folder) });
 
 async function main([command, ...rest]) {
+  if (command === 'pair-local') {
+    if (rest.length !== 3) fail('Use pair-local <lenovo/results worktree> <old take> <published take source>.');
+    return pairLocal(...rest);
+  }
   if (command === 'publish-playground') {
     if (rest.length !== 3) fail('Use publish-playground <lenovo/results worktree> <player directory> <capture folder>.');
     return publishPlayground(...rest);

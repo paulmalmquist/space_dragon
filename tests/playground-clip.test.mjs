@@ -1,6 +1,24 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { checkPlaygroundRun, clipIndex } from '../tools/clip/clip.mjs';
+import { checkPlaygroundRun, clipIndex, comparisonWindow } from '../tools/clip/clip.mjs';
+
+test('same-player comparisons align on the countdown or the street and reject mixed builds', () => {
+  for (const hands of [true, false]) {
+    const build = { codeWord: 'TEST', commit: 'f'.repeat(40) };
+    const entry = { ...build, scene: hands ? 'first-contact' : 'town-drive', width: 960, height: 540,
+      frames: 9600, markers: [{ name: hands ? 'title' : 'hall', frame: 0 },
+        { name: hands ? 'opening-room' : 'street', frame: 120 }, { name: 'tower-built', frame: 1105 }] };
+    const take = { build, route: hands ? 'the-hum' : 'town-drive', playerSha256: 'a'.repeat(64) };
+    const old = { entry, take: { ...take, comparison: hands ? 'hands' : 'street' } };
+    const current = structuredClone({ entry, take });
+    current.entry.markers[1].frame = 125;
+    assert.deepEqual(comparisonWindow(old, current).starts, [120, 125]);
+    assert.throws(() => comparisonWindow(current, old));
+    assert.throws(() => comparisonWindow(old, { entry, take: { ...take, playerSha256: 'b'.repeat(64) } }));
+    current.entry.frames = 1000;
+    assert.throws(() => comparisonWindow(old, current));
+  }
+});
 
 const run = {
   recording: true, fixedStep: true, complete: true, pictures: 1840, pictureFps: 30,
