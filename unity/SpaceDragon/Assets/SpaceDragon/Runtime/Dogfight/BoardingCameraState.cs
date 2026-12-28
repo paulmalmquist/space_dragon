@@ -54,7 +54,7 @@ namespace SpaceDragon.Dogfight
         public float Aim { get; private set; }
 
         public void Tick(float dt, ChaseCameraState chase, BoardingState boarding, bool snap = false, bool reducedMotion = false,
-            Vector3? memberFocus = null)
+            Vector3? memberFocus = null, Vector3? workSeat = null)
         {
             if (chase == null || boarding == null || !FlightState.Finite(dt) || dt < 0) return;
             float target = boarding.FollowMember ? 1 : 0;
@@ -75,7 +75,7 @@ namespace SpaceDragon.Dogfight
                     look = ChaseCameraState.Follow(look, previousLookTarget, lookTarget, LookResponse, dt);
                 }
                 previousSeatTarget = seatTarget; previousLookTarget = lookTarget;
-                if (Circles(memberFocus)) Circle(dt, chase, boarding, newcomer || snap);
+                if (Circles(memberFocus)) Circle(dt, chase, boarding, newcomer || snap, workSeat);
             }
             else hasMember = false;
 
@@ -154,7 +154,7 @@ namespace SpaceDragon.Dogfight
         bool Circles(Vector3? memberFocus) => CalmSwing && CalmAim && memberFocus.HasValue;
 
         /// <summary>The seat behind the suit, kept as a direction from the suit and a distance, so its speed round the suit can be limited.</summary>
-        void Circle(float dt, ChaseCameraState chase, BoardingState boarding, bool snap)
+        void Circle(float dt, ChaseCameraState chase, BoardingState boarding, bool snap, Vector3? workSeat)
         {
             if (!boarding.Outside)
             {
@@ -169,7 +169,7 @@ namespace SpaceDragon.Dogfight
             Vector3 course = home ? boarding.Velocity + chase.Rotation * Vector3.forward * 15 : boarding.Facing;
             course = course.sqrMagnitude > 1e-4f ? course.normalized : boarding.Facing;
             // The old seat trailed the suit's flight by its speed over FollowResponse. Keep that, it shows how fast they fly.
-            Vector3 place = Vector3.up * 5 - course * FollowDistance - boarding.Velocity / FollowResponse;
+            Vector3 place = workSeat ?? (Vector3.up * 5 - course * FollowDistance - boarding.Velocity / FollowResponse);
             float level = Mathf.Sqrt(place.x * place.x + place.z * place.z);
             // Flying straight up or down, stay on the side the camera is on already.
             var to = new Vector2(level > 1 || snap ? Mathf.Atan2(place.x, place.z) * Mathf.Rad2Deg : way.x,

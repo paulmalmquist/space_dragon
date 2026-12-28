@@ -13,7 +13,7 @@ namespace SpaceDragon.Dogfight
     /// suit files, armour and weave pictures from StoryData (StreamingAssets/Story in a player) and
     /// uses the same colours as Runtime/Story/StoryCompany.cs, moved by the same skeleton; a Python
     /// test keeps the two colour lists equal. Only the suit is drawn: it covers everything below the
-    /// head, and the head stays under the scene's helmet. No body, face or likeness is loaded.
+    /// head, and the head stays under an opaque helmet. No body mesh, face or likeness is loaded.
     /// The Dogfight assembly doesn't depend on the story's, so the few lines that read the files
     /// are repeated here.
     /// </summary>
@@ -36,6 +36,8 @@ namespace SpaceDragon.Dogfight
         };
 
         public readonly Transform root;
+        public readonly BoardingHelmet Helmet;
+        public Material SeamLight => glow;
         public readonly SkinnedMeshRenderer layer;
         /// <summary>Feet to top of the neck, in metres, as built.</summary>
         public readonly float height;
@@ -111,6 +113,7 @@ namespace SpaceDragon.Dogfight
             {
                 var seen = new HashSet<string>(StringComparer.OrdinalIgnoreCase) { "armor_c.jpg", "armor_n.jpg", "armor_m.png", "weave_c.jpg", "weave_n.jpg", "weave_m.png" };
                 foreach (var look in Looks.Values) { seen.Add(look.body); seen.Add(look.suit); }
+                foreach (var member in Looks.Keys) seen.Add(member + ".helmet");
                 return seen;
             }
         }
@@ -125,7 +128,7 @@ namespace SpaceDragon.Dogfight
         /// <paramref name="lit"/> is any URP Lit material the scene already ships; it is copied, never changed.
         /// Throws when the files are missing or damaged, so a caller can keep its own stand-in.
         /// </summary>
-        public BoardingSuitFigure(string member, Transform parent, Material lit)
+        public BoardingSuitFigure(string member, Transform parent, Material lit, bool workshop = false)
         {
             if (!Looks.TryGetValue(member ?? "", out var look)) throw new ArgumentException("No suit for " + member, nameof(member));
             if (lit == null) throw new ArgumentNullException(nameof(lit));
@@ -223,6 +226,11 @@ namespace SpaceDragon.Dogfight
             var paints = new[] { under, plate, glow };
             Array.Resize(ref paints, shown);
             layer.sharedMaterials = paints;
+            if (workshop)
+            {
+                try { Helmet = new BoardingHelmet(member, root, lit, Bytes(member.ToLowerInvariant() + ".helmet")); }
+                catch { Release(); throw; }
+            }
         }
 
         private T Own<T>(T thing) where T : UnityEngine.Object { owned.Add(thing); return thing; }
@@ -253,7 +261,7 @@ namespace SpaceDragon.Dogfight
         /// trailing; <paramref name="work"/> crouches on a hull with both hands working in front.
         /// Both ease in, so phases never snap.
         /// </summary>
-        public void Pose(bool fly, bool work, float seconds, bool lessMotion)
+        public void Pose(bool fly, bool work, float seconds, bool lessMotion, float overhead = 0, float stroke = 0)
         {
             float dt = Mathf.Max(0, seconds);
             time += dt;
@@ -280,12 +288,22 @@ namespace SpaceDragon.Dogfight
                     + (-up * .78f - ahead * (.52f + drift * .01f) + outward * .34f) * flying
                     + (Rotate(ahead * .86f - up * .42f + outward * .2f, outward, ahead, pump * sign)) * working;
                 float elbow = 18 * hover + 16 * flying + 48 * working;
+                // The weak spot is overhead. Brace with both arms, alternating the
+                // pressure of the gloves against the seam without moving the latch.
+                if (overhead > 0)
+                {
+                    float press = lessMotion ? 0 : .05f * Mathf.Sin(stroke * 2 * Mathf.PI) * sign;
+                    arm = Vector3.Lerp(arm, up * .92f + ahead * (.34f + press) + outward * .33f, overhead);
+                    elbow = Mathf.Lerp(elbow, 15 + press * 90, overhead);
+                }
                 Aim(upper, fore, arm);
                 Bend(fore, hand, (fore.position - upper.position).normalized, ahead * .9f - outward * .3f, elbow);
                 // Legs: straight down, trailing behind, or crouched on a hull.
                 Vector3 leg = (-up + outward * .05f) * hover + (-up - ahead * .2f + outward * .06f) * flying
                     + (ahead * .72f - up * .7f + outward * .14f) * working;
                 float knee = 6 * hover + (28 + drift * sign) * flying + 95 * working;
+                leg = Vector3.Lerp(leg, -up + outward * .18f + ahead * (.28f + sign * .14f), overhead);
+                knee = Mathf.Lerp(knee, 45 + sign * 10, overhead);
                 Aim(thigh, calf, leg);
                 Bend(calf, foot, (calf.position - thigh.position).normalized, -ahead, knee);
             }
@@ -323,6 +341,7 @@ namespace SpaceDragon.Dogfight
 
         public void Release()
         {
+            Helmet?.Release();
             foreach (var thing in owned) if (thing != null) UnityEngine.Object.Destroy(thing);
             owned.Clear();
             if (root != null) UnityEngine.Object.Destroy(root.gameObject);
