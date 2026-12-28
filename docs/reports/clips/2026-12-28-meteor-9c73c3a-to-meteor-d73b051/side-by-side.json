@@ -1,0 +1,19 @@
+{
+  "scene": "dogfight",
+  "engine": "Unity Windows",
+  "before": {
+    "commit": "9c73c3aa39613c3bc9e816c2034c7a627b00f8ce",
+    "codeWord": "METEOR",
+    "identity": "player"
+  },
+  "after": {
+    "commit": "d73b051554f9d6b1a8d92334356fc0bc9ed1a9d1",
+    "codeWord": "METEOR",
+    "identity": "player"
+  },
+  "madeAt": "2026-12-28T00:26:17.504Z",
+  "video": "side-by-side.mp4",
+  "videoSha256": "c0148777f5fceaa710ee1c5952f419f432179ebe8ced30cbbe129ea05af24463",
+  "sound": true,
+  "preview": "preview.webp"
+}
