@@ -289,3 +289,9 @@ Unity 6000.6.7f1 · [963629259ce4](https://github.com/paulmalmquist/space_dragon
 ![COMET · Unity WebGL · Map linked](2026-12-27T00-23-17-857Z-COMET-Unity-WebGL-880decf90008-first-contact/COMET-Unity-WebGL-880decf90008-home-map-linked.png)
 
 [Home](2026-12-27T00-23-17-857Z-COMET-Unity-WebGL-880decf90008-first-contact/COMET-Unity-WebGL-880decf90008-home.png) · [Arrival camera](2026-12-27T00-23-17-857Z-COMET-Unity-WebGL-880decf90008-first-contact/COMET-Unity-WebGL-880decf90008-arrival.png) · [Close camera](2026-12-27T00-23-17-857Z-COMET-Unity-WebGL-880decf90008-first-contact/COMET-Unity-WebGL-880decf90008-reveal.png) · [Pod scan](2026-12-27T00-23-17-857Z-COMET-Unity-WebGL-880decf90008-first-contact/COMET-Unity-WebGL-880decf90008-pod-open-play.png) · [Map linked](2026-12-27T00-23-17-857Z-COMET-Unity-WebGL-880decf90008-first-contact/COMET-Unity-WebGL-880decf90008-home-map-linked.png)
+
+## Town Drive highlights · STARDUST · Unity Windows
+
+[Home, the garden centre and back in 30 seconds](https://github.com/paulmalmquist/space_dragon/raw/lenovo/results/docs/reports/clips/2026-12-28-stardust-2942936-town-preview/town-drive.mp4)
+
+10 excerpts · 30 fps · [29429360f692](https://github.com/paulmalmquist/space_dragon/commit/29429360f6929e2dc3f7e1c02925f60a810c4589) · Map data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright)

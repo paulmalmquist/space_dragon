@@ -1,7 +1,17 @@
-# SUNBEAM on the Lenovo
+# The Lenovo recordings
 
-December 28 UTC · December 27 local evening · Unity 6000.6.7f1 · Windows x64
-[Build source 9f42c5d0](https://github.com/paulmalmquist/space_dragon/commit/9f42c5d08ed25229ec5a218cfed0feaef4b5dcfd) · [Movie index](../clips/README.md)
+December 27 local evening · December 28 UTC · Windows x64 · Unity 6000.6.7f1 · [All recordings and credits](../clips/README.md)
+
+## Start here
+
+| Plan | Latest film | What to watch |
+| --- | --- | --- |
+| 15 · The drive | [SKYLIGHT afternoon](https://github.com/paulmalmquist/space_dragon/raw/lenovo/results/docs/reports/clips/2026-12-28T03-56-31-060Z-SKYLIGHT-Unity-Windows-39d530063f35-town-afternoon-60fps/SKYLIGHT-Unity-Windows-39d530063f35-town-afternoon-60fps.mp4) | The errands, both pickups, three belt clicks and home. The surfaces are optional. The [original trip in 30 seconds](https://github.com/paulmalmquist/space_dragon/raw/lenovo/results/docs/reports/clips/2026-12-28-stardust-2942936-town-preview/town-drive.mp4) still includes the garden pickup. |
+| 17 · The pod | [SKYLIGHT chapter](https://github.com/paulmalmquist/space_dragon/raw/lenovo/results/docs/reports/clips/2026-12-28T04-21-57-220Z-SKYLIGHT-Unity-Windows-92ee223002a9-the-hum-60fps/SKYLIGHT-Unity-Windows-92ee223002a9-the-hum-60fps.mp4) | The yard starts at 0:29. All 14 lines from “Everybody stay together” through the fence played with voices in the [pod checks](../2026-12-27-pod-up-close/README.md). [Compare the reaches](https://github.com/paulmalmquist/space_dragon/raw/lenovo/results/docs/reports/clips/2026-12-28T04-21-57-220Z-SKYLIGHT-Unity-Windows-92ee223002a9-the-hum-60fps/hands-comparison.mp4) to see the separate hand-contact issue. |
+| 16A · Boarding | [SUNBEAM boarding](https://github.com/paulmalmquist/space_dragon/raw/lenovo/results/docs/reports/clips/2026-12-28-perigee-boarding-ea3c2e5/boarding.mp4) | Dismantle on the first approach and recall on the second. [Compare both returns](https://github.com/paulmalmquist/space_dragon/raw/lenovo/results/docs/reports/clips/2026-12-28-perigee-boarding-ea3c2e5/side-by-side.mp4). The suit stays visible. A fighter briefly slips out of view. [Measurements](../2026-12-28-perigee/README.md) |
+| New Playground route | [SKYLIGHT minute](https://github.com/paulmalmquist/space_dragon/raw/lenovo/results/docs/reports/clips/2026-12-28-playground-39d530063f35/playground.mp4) | The step is at 0:07. Look for the two swings around 0:14. |
+
+The shared Unity queue was already running. The initial holds went up in plan order. The active build session recorded some movies out of order. The graphics and camera sessions reused the local players for their reviews. No cloud builds were used for this pass.
 
 ## Earlier recordings
 
