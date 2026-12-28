@@ -116,6 +116,8 @@ For the matching stretch of Town Drive, use `town-drive` and `--compare-old stre
 
 ## Luke’s Playground in Unity Windows
 
+Keep the game window visible for timing and recording. A hidden window can skip rendering while the route still completes. The publisher checks that the images change during the crossings and swings.
+
 Use the built LukePlayground player with `-phase0Probe -phase0Luke -playgroundMotion on` and an empty absolute folder in `SD_PHASE0_OUTPUT`. Set `-logFile` to `player.log` in the same folder. Repeat in a new folder with `off` to compare real frame times. Use another folder with `on` and `-phase0Film` for the 30 fps recording. This route crosses the raised edge in both directions and checks the rope at the hand on the swing from the oak to the palm. The virtual pad uses a disposable save.
 
 ```sh

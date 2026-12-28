@@ -471,13 +471,17 @@ function refreshIndex(target, slug) {
   writeFileSync(join(root, 'README.md'), clipIndex(entries, slug));
 }
 
-export function checkPlaygroundRun(run) {
+export function checkPlaygroundRun(run, pictureHash) {
   const has = term => run.events.some(line => line.includes(term));
   if (!run.complete || !run.fixedStep || !run.recording || run.pictureFps !== FPS || run.pictures < 60 * FPS ||
       !has('[Phase0Luke] PG-03 smoothing=on') || !has('[Phase0Luke] failures=0 ') || has('FAIL') ||
       !has('PASS north across raised step') || !has('PASS south across raised step') ||
       !has('PASS south oak to far palm and land') || !has('PASS tether grip gap') ||
       !has('[P0] SEGMENT dock') || !has('[P0] DONE')) fail('Incomplete Playground motion review.');
+  // A hidden Unity window can log a complete route but return a blank framebuffer.
+  // Sample movement through the kerb, launch and both swings before encoding.
+  if (new Set([210, 300, 390, 450, 510].map(frame => pictureHash(frame))).size < 3)
+    fail('Frozen Playground frames. Record with the player window visible.');
 }
 
 function publishPlayground(results, playerDir, capture) {
@@ -489,7 +493,7 @@ function publishPlayground(results, playerDir, capture) {
       !receipt.scene.endsWith('/LukePlayground.unity')) fail('Expected the stamped Windows Playground build.');
   verifyLoggedBuild(build, readFileSync(join(capture, 'player.log'), 'utf8'));
   const run = load(join(capture, 'run.json'));
-  checkPlaygroundRun(run);
+  checkPlaygroundRun(run, frame => sha(join(capture, String(frame).padStart(6, '0') + '.jpg')));
   const mix = resolve(capture, 'mix.f32le');
   const audio = existsSync(mix) && statSync(mix).size > 0;
   if (audio && (!(run.channels > 0 && run.rate > 0) || statSync(mix).size < 60 * run.rate * run.channels * 4))
