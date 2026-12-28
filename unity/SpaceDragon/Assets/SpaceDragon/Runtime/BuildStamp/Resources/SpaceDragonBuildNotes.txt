@@ -2,8 +2,10 @@
 # Each quality cycle that changes the game: pick a new code word, move the old one to
 # "earlier", set "since" and replace the list. Plain words, one change a line, at most 12.
 # Rules: docs/plans/quality-loop.md#code-words. Check: dotnet test tools/unity/buildstamp/tests
-code word: SKYLIGHT
-since: SUNBEAM
-earlier: SUNBEAM, PERIGEE, STARDUST, NOVA, METEOR, HALO, APERTURE, BEACON, ECHO, SOLSTICE, DAYBREAK, SUNRISE, QUASAR, VECTOR, ZENITH, ORBIT, NEBULA, AURORA, PULSAR, COMET
-- Town Drive preview: Look for curtains and blinds between the glass and window frames on the original drive.
-- Town Drive preview: On the afternoon route, check the stucco on the houses beside the road.
+code word: TETHER
+since: SKYLIGHT
+earlier: SKYLIGHT, SUNBEAM, PERIGEE, STARDUST, NOVA, METEOR, HALO, APERTURE, BEACON, ECHO, SOLSTICE, DAYBREAK, SUNRISE, QUASAR, VECTOR, ZENITH, ORBIT, NEBULA, AURORA, PULSAR, COMET
+- Luke's Playground: Luke's arms swing opposite his legs, with bent elbows.
+- Luke's Playground: Stop short and his arms carry on a little, then settle.
+- Dogfight boarding: The member who leaves the dragon wears chapter one's suit.
+- Dogfight boarding: They lean into the flight and crouch on the hull to work.
