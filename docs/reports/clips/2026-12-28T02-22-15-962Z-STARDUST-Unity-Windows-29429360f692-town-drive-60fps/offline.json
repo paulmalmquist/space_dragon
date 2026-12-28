@@ -1,0 +1,81 @@
+{
+  "codeWord": "STARDUST",
+  "commit": "29429360f6929e2dc3f7e1c02925f60a810c4589",
+  "engine": "Unity Windows",
+  "platform": "WindowsPlayer",
+  "scene": "town-drive",
+  "unityVersion": "6000.6.7f1",
+  "madeAt": "2026-12-28T02:22:15.962Z",
+  "fps": 60,
+  "width": 960,
+  "height": 540,
+  "frames": 10646,
+  "audio": {
+    "source": "Unity GameVoices",
+    "sampleRate": 48000,
+    "channels": 2,
+    "samples": 8516800
+  },
+  "markers": [
+    {
+      "name": "hall",
+      "frame": 0
+    },
+    {
+      "name": "front-door",
+      "frame": 179
+    },
+    {
+      "name": "boarding",
+      "frame": 808
+    },
+    {
+      "name": "spring-steering",
+      "frame": 1282
+    },
+    {
+      "name": "street",
+      "frame": 1390
+    },
+    {
+      "name": "stop-sign",
+      "frame": 1420
+    },
+    {
+      "name": "leg-one",
+      "frame": 1939
+    },
+    {
+      "name": "leg-two",
+      "frame": 2404
+    },
+    {
+      "name": "store",
+      "frame": 2965
+    },
+    {
+      "name": "nursery",
+      "frame": 4932
+    },
+    {
+      "name": "pickup",
+      "frame": 6364
+    },
+    {
+      "name": "walk-back",
+      "frame": 6473
+    },
+    {
+      "name": "reboarding",
+      "frame": 7918
+    },
+    {
+      "name": "returned",
+      "frame": 10555
+    }
+  ],
+  "video": "STARDUST-Unity-Windows-29429360f692-town-drive-60fps.mp4",
+  "sha256": {
+    "STARDUST-Unity-Windows-29429360f692-town-drive-60fps.mp4": "f8720ecbaf9cfeca49b615e1335c025a333a8aad9c65cdeaac85b4065b20fbc6"
+  }
+}

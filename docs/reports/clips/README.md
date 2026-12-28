@@ -6,7 +6,7 @@ Unity recordings only. Three.js Dogfight and the Babylon.js labs are separate br
 | --- | --- |
 | First Contact | [Windows · ORBIT · a471c25 · 60 fps](https://github.com/paulmalmquist/space_dragon/raw/lenovo/results/docs/reports/clips/2026-12-27T03-02-35-822Z-ORBIT-Unity-Windows-a471c2500f11-first-contact-60fps/ORBIT-Unity-Windows-a471c2500f11-first-contact-60fps.mp4) |
 | The Hum | [Windows · STARDUST · 2942936 · 60 fps](https://github.com/paulmalmquist/space_dragon/raw/lenovo/results/docs/reports/clips/2026-12-28T02-15-52-693Z-STARDUST-Unity-Windows-29429360f692-the-hum-60fps/STARDUST-Unity-Windows-29429360f692-the-hum-60fps.mp4) |
-| Town Drive | [Windows · ECHO · e8cb95c · 60 fps](https://github.com/paulmalmquist/space_dragon/raw/lenovo/results/docs/reports/clips/2026-12-27T08-28-31-433Z-ECHO-Unity-Windows-e8cb95c454fa-town-drive-60fps/ECHO-Unity-Windows-e8cb95c454fa-town-drive-60fps.mp4) |
+| Town Drive | [Windows · STARDUST · 2942936 · 60 fps](https://github.com/paulmalmquist/space_dragon/raw/lenovo/results/docs/reports/clips/2026-12-28T02-22-15-962Z-STARDUST-Unity-Windows-29429360f692-town-drive-60fps/STARDUST-Unity-Windows-29429360f692-town-drive-60fps.mp4) |
 | Dogfight | [Windows · STARDUST · 2942936](https://github.com/paulmalmquist/space_dragon/raw/lenovo/results/docs/reports/clips/2026-12-28-meteor-to-stardust/side-by-side.mp4) |
 | Boarding | [Windows · METEOR · 90d79ef · 60 fps](https://github.com/paulmalmquist/space_dragon/raw/lenovo/results/docs/reports/clips/2026-12-28-meteor-boarding-90d79ef/boarding.mp4) |
 | Relay Run | No Unity video here |
@@ -20,6 +20,16 @@ First Contact follows the bedroom route to the pod and map. The Hum opens in the
 These are scripted captures. Match the scene, engine and revision before comparing builds. Playback speed does not measure frame time.
 
 All captures below are ordered by recording time (UTC). A newer screenshot does not replace an older video.
+
+## Town Drive · STARDUST · Unity Windows · 2026-12-28
+
+**[Watch at 60 fps with recorded game sound](https://github.com/paulmalmquist/space_dragon/raw/lenovo/results/docs/reports/clips/2026-12-28T02-22-15-962Z-STARDUST-Unity-Windows-29429360f692-town-drive-60fps/STARDUST-Unity-Windows-29429360f692-town-drive-60fps.mp4)**
+
+2m 57s · 960 × 540 · 10,646 frames · Unity 6000.6.7f1 · [29429360f692](https://github.com/paulmalmquist/space_dragon/commit/29429360f6929e2dc3f7e1c02925f60a810c4589)
+
+The cabin view shows the NEBULA steering spring. Three stretches of open road are omitted.
+
+Map data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright) · [Microsoft Rocketbox](https://github.com/paulmalmquist/space_dragon/blob/29429360f6929e2dc3f7e1c02925f60a810c4589/unity/SpaceDragon/Assets/SpaceDragon/TownDrive/Imported/Sources~/pedestrians/LICENSE-Microsoft-Rocketbox.txt) · [Poly Haven](https://github.com/paulmalmquist/space_dragon/blob/29429360f6929e2dc3f7e1c02925f60a810c4589/unity/SpaceDragon/Assets/SpaceDragon/TownDrive/Art/v002/LICENSE.txt)
 
 ## The Hum to Day 2 · STARDUST · Unity Windows · 2026-12-28
 
