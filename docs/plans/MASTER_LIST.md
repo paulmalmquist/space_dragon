@@ -331,7 +331,7 @@ The places the family plays. Ordered by the story.
 
 ### G14 · The look across scenes
 
-Apply [SD-167 graphics and performance standards](../engineering/GRAPHICS_AND_PERFORMANCE.md) to these trials. The [window study and timing check](../reports/2026-12-27-graphics-performance.md) provide examples. VIS-05 still needs a player comparison.
+Apply [SD-167 graphics and performance standards](../engineering/GRAPHICS_AND_PERFORMANCE.md) to these trials. The [window study and timing check](../reports/2026-12-27-graphics-performance.md) provide examples. [SD-168](../reports/2026-12-27-town-drive-surfaces.md) starts with two optional Town Drive changes. `SD_TOWN_GROUND=1` reuses prepared asphalt and turf across mapped road sections. `SD_TOWN_FACADES=1` uses a shared window sheet for nearby trim on the mapped route and windows on the original route.
 
 **What it is:** the rendering pieces every scene shares: how light reaches a surface, what the ground and walls are made of, the air, the edges and the engine version. **Purpose:** the photoreal bar, "GTA V level (not 6)", which Paul said on December 27 still isn't met. **Serves:** P1, P18, P2, V3. The [research](../research/2026-12-27-visual-uplift.md) ranks these and lists the free resources and their licences.
 
@@ -477,6 +477,8 @@ Still Paul's to answer, not new here: whether to replace the five older Sonniss 
 Left for the inbox and ledger's writers, so two sessions don't take the same number: Paul's two December 27 asks above need an inbox entry with their date and the next unused SD number (SD-158 when this was written, check again), pointing here.
 
 ## Change log
+
+**December 27 · SD-168 · VIS-02 and VIS-05.** [Paul chose Town Drive first](../../ideas/INBOX.md#december-27-2026--town-drive-surfaces-on-the-lenovo-sd-168). The [surface trials](../reports/2026-12-27-town-drive-surfaces.md) cover part of each target. Scores stay unchanged pending the Lenovo build, matched views and frame times. Decals, upright grass, roof tiles and stucco remain open.
 
 **December 27 · TD-17 through TD-24.** The [Lenovo rerun](../reports/2026-12-27-echo-street-review/README.md#lenovo) put all 26 spans under the distance target, so TD-17 moved down to the group awaiting player evidence. The source table covers every section. All 172 Town Drive EditMode cases passed. Timing, movies and a street vote are separate checks.
 

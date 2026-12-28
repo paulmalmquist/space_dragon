@@ -29,15 +29,22 @@ namespace SpaceDragon.TownDrive.Runtime
             return TownDriveJson.Load(mapped ? mappedData : original);
         }
 
+        // An explicit 0 or 1 also lets us isolate each change in a matched player.
+        static bool PreviewSurface(string key) =>
+            (Environment.GetEnvironmentVariable(key) ?? (Array.IndexOf(
+                Environment.GetCommandLineArgs(), "-townSurfaces") >= 0 ? "1" : "0")) == "1";
+
         void InstallMap(TownDriveData data)
         {
             mapRoot = new GameObject("Town Drive · " + data.routeId).transform;
             mapRoot.SetParent(transform, true);
             bool mapped = data.schemaVersion == 2;
+            bool facades = PreviewSurface("SD_TOWN_FACADES");
             bool signs = Environment.GetEnvironmentVariable("SD_TOWN_SIGNS") != "0";
             foreach (GameObject world in gameObject.scene.GetRootGameObjects())
             {
                 if (world.name != "TownDrive.World") continue;
+                if (facades) InstallResidentialPanes(world);
                 if (signs) HideOriginalSigns(world.transform);
                 if (!mapped) continue;
                 // The home, driveway, walk-through interior and garden at the
@@ -65,7 +72,7 @@ namespace SpaceDragon.TownDrive.Runtime
                 if (gardenRoot) gardenRoot.gameObject.SetActive(false);
                 var scenery = JsonUtility.FromJson<MappedEnvelope>(mappedData.text).scenery;
                 var route = session.Simulation.Route;
-                BuildMappedPavement(route, scenery);
+                BuildMappedPavement(route, scenery, facades);
                 BuildMappedSignals(route);
                 DrawMappedDashboard(route, scenery);
             }
@@ -75,6 +82,7 @@ namespace SpaceDragon.TownDrive.Runtime
 
         void DisposeMappedRoad()
         {
+            RestoreResidentialPanes();
             RestoreStreetHaze();
             if (mapRoot) Destroy(mapRoot.gameObject);
             foreach (var asset in mapAssets) if (asset) Destroy(asset);
@@ -123,17 +131,29 @@ namespace SpaceDragon.TownDrive.Runtime
 
         // Batch by finish and 180 m tile. Unity can then cull buildings and
         // lane paint outside the local run without thousands of GameObjects.
-        sealed class RoadTile
+        internal sealed class RoadTile
         {
             readonly List<Vector3> positions = new List<Vector3>();
             readonly List<int> indices = new List<int>();
             readonly List<Vector2> uv = new List<Vector2>();
             public void Quad(Vector3 a, Vector3 b, Vector3 c, Vector3 d)
             {
+                float u = (d - a).magnitude / 5, v = (b - a).magnitude / 5;
+                Quad(a,b,c,d, Vector2.zero, new Vector2(0,v), new Vector2(u,v), new Vector2(u,0));
+            }
+            public void GroundQuad(bool continuous, Vector3 a, Vector3 b, Vector3 c, Vector3 d,
+                float metres = MappedAsphaltMetres)
+            {
+                if (!continuous) { Quad(a,b,c,d); return; }
+                Vector2 Project(Vector3 p) => new Vector2(p.x,p.z) / metres;
+                Quad(a,b,c,d, Project(a), Project(b), Project(c), Project(d));
+            }
+            public void Quad(Vector3 a, Vector3 b, Vector3 c, Vector3 d,
+                Vector2 uvA, Vector2 uvB, Vector2 uvC, Vector2 uvD)
+            {
                 int first = positions.Count;
                 positions.Add(a); positions.Add(b); positions.Add(c); positions.Add(d);
-                float u = (d - a).magnitude / 5, v = (b - a).magnitude / 5;
-                uv.Add(Vector2.zero); uv.Add(new Vector2(0,v)); uv.Add(new Vector2(u,v)); uv.Add(new Vector2(u,0));
+                uv.Add(uvA); uv.Add(uvB); uv.Add(uvC); uv.Add(uvD);
                 indices.Add(first); indices.Add(first + 1); indices.Add(first + 2);
                 indices.Add(first); indices.Add(first + 2); indices.Add(first + 3);
             }
@@ -147,11 +167,13 @@ namespace SpaceDragon.TownDrive.Runtime
             }
         }
 
-        void BuildMappedPavement(DriveRoute route, MappedScenery scenery)
+        void BuildMappedPavement(DriveRoute route, MappedScenery scenery, bool facades)
         {
             Material asphalt = MapFinish("505054"), lawn = MapFinish("748456");
+            bool continuous = PreviewSurface("SD_TOWN_GROUND");
             // Use the house's scanned pavement and turf wherever available.
-            foreach (var source in Resources.FindObjectsOfTypeAll<Material>())
+            if (continuous) SelectMappedGround(ref asphalt, ref lawn);
+            else foreach (var source in Resources.FindObjectsOfTypeAll<Material>())
             {
                 if (source.name == "drive.pbr.asphalt") asphalt = source;
                 if (source.name == "drive.pbr.grass") lawn = source;
@@ -164,8 +186,8 @@ namespace SpaceDragon.TownDrive.Runtime
                 return batch;
             }
             var ground = Tile(Vector3.zero, lawn);
-            ground.Quad(new Vector3(-4200,0,-4100), new Vector3(-4200,0,4000),
-                new Vector3(4000,0,4000), new Vector3(4000,0,-4100));
+            ground.GroundQuad(continuous, new Vector3(-4200,0,-4100), new Vector3(-4200,0,4000),
+                new Vector3(4000,0,4000), new Vector3(4000,0,-4100), MappedTurfMetres);
             var white = MapFinish("E3E2DA");
             var yellow = MapFinish("DBAB40");
             foreach (var road in scenery.roads)
@@ -175,7 +197,7 @@ namespace SpaceDragon.TownDrive.Runtime
                     Vector3 a = MapPoint(road.points[i-1], .041f), b = MapPoint(road.points[i], .041f);
                     Vector3 along = (b - a).normalized, right = Vector3.Cross(Vector3.up, along) * road.width * .5f;
                     a -= along * .4f; b += along * .4f;
-                    Tile(a, asphalt).Quad(a - right, b - right, b + right, a + right);
+                    Tile(a, asphalt).GroundQuad(continuous, a - right, b - right, b + right, a + right);
                 }
             }
             var samples = route.Data.samples;
@@ -186,7 +208,7 @@ namespace SpaceDragon.TownDrive.Runtime
                 float half = (float)DriveRoute.RoadHalfWidth(section);
                 float end = (float)DriveRoute.RoadHalfWidth(route.Data.sections[b.sectionIndex]);
                 var mid = MapPosition(a);
-                Tile(mid, asphalt).Quad(MapPosition(a,-half), MapPosition(b,-end), MapPosition(b,end), MapPosition(a,half));
+                Tile(mid, asphalt).GroundQuad(continuous, MapPosition(a,-half), MapPosition(b,-end), MapPosition(b,end), MapPosition(a,half));
                 if (section.character == "neighborhood") continue;
                 // Break paint in intersections. Retain all lanes through bends.
                 bool intersection = false;
@@ -211,7 +233,17 @@ namespace SpaceDragon.TownDrive.Runtime
             }
             var walls = new[] { MapFinish("D7C1A6"), MapFinish("DAD5C6"), MapFinish("D2BE9F") };
             var roofs = new[] { MapFinish("7F6255"), MapFinish("AA6450"), MapFinish("756B66") };
-            var glass = MapFinish("4E6266");
+            var glass = facades ? PaneFinish() : MapFinish("4E6266");
+            var near = facades ? Frontages(samples) : null;
+            var relief = new Dictionary<Vector2Int, RoadTile>();
+            if (facades)
+            {
+                foreach (var source in Resources.FindObjectsOfTypeAll<Material>())
+                    for (int i = 0; i < walls.Length; i++)
+                        if (source.name == "drive.development.stucco." + i + ".surface-art")
+                            walls[i] = source;
+                Debug.Log($"Town Drive mapped walls | {walls[0].name} {walls[1].name} {walls[2].name}", this);
+            }
             foreach (var building in scenery.buildings)
             {
                 var footprint = building.points;
@@ -226,25 +258,55 @@ namespace SpaceDragon.TownDrive.Runtime
                 int variant = Math.Abs(Mathf.RoundToInt(center.x + 3 * center.z)) % 3;
                 var wall = Tile(center, walls[variant]); var roof = Tile(center, roofs[variant]);
                 var windows = Tile(center, glass);
+                RoadTile trim = null;
+                if (facades && near.Contains(FacadeCell(center)))
+                {
+                    var cell = FacadeCell(center);
+                    if (!relief.TryGetValue(cell, out trim)) relief.Add(cell, trim = new RoadTile());
+                }
                 Vector3 rise = Vector3.up * building.height;
                 Vector3 peak = center + rise + Vector3.up * (Math.Abs(area) < 900 ? 1.55f : .1f);
                 for (int j = 0; j < footprint.Length; j++)
                 {
                     Vector3 a = MapPoint(footprint[j],0), b = MapPoint(footprint[(j+1)%footprint.Length],0);
                     if (area > 0) (a, b) = (b, a);
-                    wall.Quad(a, b, b + rise, a + rise);
-                    roof.Quad(a + rise, b + rise, peak, peak);
                     var along = (b - a).normalized;
-                    var outward = Vector3.Cross(along, Vector3.up) * .045f;
+                    var normal = Vector3.Cross(along, Vector3.up);
+                    if (facades)
+                    {
+                        if (along == Vector3.zero) continue;
+                        Vector2 start = new Vector2(Vector3.Dot(a,along) / 2f,0);
+                        Vector2 end = new Vector2(Vector3.Dot(b,along) / 2f,0);
+                        Vector2 up = Vector2.up * (building.height / 2f);
+                        wall.Quad(a,b,b+rise,a+rise,start,end,end+up,start+up);
+                        if (trim != null)
+                            ProjectingTrim(trim,a+rise-Vector3.up*.18f,b+rise-Vector3.up*.18f,.18f,normal*.28f);
+                    }
+                    else wall.Quad(a, b, b + rise, a + rise);
+                    roof.Quad(a + rise, b + rise, peak, peak);
+                    var outward = normal * .045f;
                     int bays = Math.Min(15, (int)((b-a).magnitude / 3.8f));
                     for (int k = 0; k < bays; k++)
                     {
                         var sill = Vector3.Lerp(a, b, (k+.5f)/bays) + Vector3.up + outward;
                         var top = sill + Vector3.up * 1.45f;
-                        windows.Quad(sill - along, sill + along, top + along, top - along);
+                        if (!facades)
+                        {
+                            windows.Quad(sill - along, sill + along, top + along, top - along);
+                            continue;
+                        }
+                        var pane = PaneRect(variant + j + k);
+                        windows.Quad(sill-along, sill+along, top+along, top-along,
+                            pane.min, new Vector2(pane.xMax,pane.yMin), pane.max, new Vector2(pane.xMin,pane.yMax));
+                        if (trim == null) continue;
+                        var lip = sill - outward - Vector3.up * .085f;
+                        ProjectingTrim(trim,lip-along*1.1f,lip+along*1.1f,.13f,normal*.21f);
+                        var head = top - outward - Vector3.up * .04f;
+                        ProjectingTrim(trim,head-along*1.06f,head+along*1.06f,.115f,normal*.145f);
                     }
                 }
             }
+            if (facades) InstallTrim(relief, glass);
             foreach (var tile in tiles)
             {
                 var mesh = tile.Value.Mesh();

@@ -6,6 +6,49 @@ namespace SpaceDragon.TownDrive.Runtime.Tests
     public sealed class TownDriveSurfacesTests
     {
         [Test]
+        public void MappedRoadTexelsStayAlignedAcrossTurnsAndTileBoundaries()
+        {
+            var first = new TownDriveExperience.RoadTile();
+            var next = new TownDriveExperience.RoadTile();
+            Vector3 a = new Vector3(-179, .05f, 9), b = new Vector3(-181, .05f, 12);
+            Vector3 c = new Vector3(-176, .05f, 14), d = new Vector3(-174, .05f, 10);
+            first.GroundQuad(true,a,b,c,d);
+            next.GroundQuad(true,b,b+Vector3.forward*8,c+Vector3.forward*9,c);
+            var left = first.Mesh();
+            var right = next.Mesh();
+            try
+            {
+                Assert.That(left.uv[1], Is.EqualTo(right.uv[0]));
+                Assert.That(left.uv[2], Is.EqualTo(right.uv[3]));
+                Assert.That((left.uv[0]-left.uv[1]).magnitude * 2.08f,
+                    Is.EqualTo(Vector3.Distance(a,b)).Within(.0001f));
+                Assert.That(left.normals[0].y, Is.GreaterThan(.999f));
+            }
+            finally { Object.DestroyImmediate(left); Object.DestroyImmediate(right); }
+        }
+
+        [Test]
+        public void WindowSheetUsesPaddedCellsAndReleasesItsCpuCopy()
+        {
+            var sheet = TownDriveExperience.MakePaneSheet();
+            try
+            {
+                Assert.That(sheet.width, Is.EqualTo(sheet.height*4));
+                Assert.That(sheet.isReadable, Is.False);
+                Assert.That(sheet.mipmapCount, Is.GreaterThan(4));
+                Assert.That(sheet.wrapMode, Is.EqualTo(TextureWrapMode.Clamp));
+                for (int i = 0; i < 4; i++)
+                {
+                    var rect = TownDriveExperience.PaneRect(i);
+                    Assert.That(rect.xMin * sheet.width, Is.GreaterThan(i*sheet.height + 6));
+                    Assert.That(rect.xMax * sheet.width, Is.LessThan((i+1)*sheet.height - 6));
+                    Assert.That(rect, Is.EqualTo(TownDriveExperience.PaneRect(i+4)));
+                }
+            }
+            finally { Object.DestroyImmediate(sheet); }
+        }
+
+        [Test]
         public void WeatherFieldIsRepeatableAndContinuousAcrossItsEdges()
         {
             var first = TownDriveSurfaces.Field();

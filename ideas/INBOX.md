@@ -4,6 +4,18 @@ Write below in whatever order it occurs to you. Plain text is enough. You can al
 
 ## New thoughts
 
+### December 27, 2026 — Town Drive surfaces on the Lenovo (SD-168)
+
+Owner, chat (Lenovo local date)
+
+> ok please push this to build/together and start applying these standards to the actual game starting with town drive. no time like the present. everything is on the table for this type of upgrade. take as long as you need and build on the lenovo when youre done
+
+> make sure this session either supersedes or co-mingles with the other ongoing sessions so we dont do redundant builds of another one builds over this progress and standard raising graphical
+
+Use one shared Lenovo queue. Confirm both the standards and the new game code are ancestors of the build, then reuse the same player for the separate reviews.
+
+**CONFIRMED · in-progress.** [SD-167](../docs/engineering/GRAPHICS_AND_PERFORMANCE.md) reached `build/together` at `bf8a39a7`. Start in Unity Town Drive and build locally on the Lenovo. The [first surface trials](../docs/reports/2026-12-27-town-drive-surfaces.md) cover ground and windows. Keep both off by default pending player comparisons and timing.
+
 ### December 27, 2026 — Graphics and performance standards (SD-167)
 
 Owner, chat (local date)
@@ -11,7 +23,7 @@ Owner, chat (local date)
 > [https://www.youtube.com/watch?v=fBQvL5YR3eg](https://www.youtube.com/watch?v=fBQvL5YR3eg)
 > please read this and follow the tutorials and log the lessons as our standards for graphics and performance
 
-**CONFIRMED · verified for the standards and named checks.** [Decision](../docs/decisions/2026-12-27-graphics-performance.md) · [Working standard](../docs/engineering/GRAPHICS_AND_PERFORMANCE.md) · [Applied examples and verification](../docs/reports/2026-12-27-graphics-performance.md). Extends the shared visual research with a distinct source. Exact settings and the next Town Drive trial are PROPOSED. No visual change enabled.
+**CONFIRMED · verified for the standards and named checks.** [Decision](../docs/decisions/2026-12-27-graphics-performance.md) · [Working standard](../docs/engineering/GRAPHICS_AND_PERFORMANCE.md) · [Applied examples and verification](../docs/reports/2026-12-27-graphics-performance.md). Extends the shared visual research with a distinct source. SD-168 confirms Town Drive first. Exact settings remain PROPOSED.
 
 ### Sound design workstream
 

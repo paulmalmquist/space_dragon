@@ -1,5 +1,7 @@
 # Space Dragon asset checklist
 
+December 27 · [SD-168](ideas/INBOX.md#december-27-2026--town-drive-surfaces-on-the-lenovo-sd-168) · N01–N05. Check the [Town Drive surfaces](docs/reports/2026-12-27-town-drive-surfaces.md) from the cabin. Follow the asphalt and lawn across tile boundaries and watch nearby window trim as houses recede. Player comparison and visual review pending.
+
 December 27 · SD-151 and SD-155 · [Vehicle comparison](tools/unity/cloud/README.md#compare-moving-vehicles). [All four BEACON views](docs/reports/2026-12-27-beacon/README.md) passed both orders of the blind vote in-game. Measure on the physical GPU before adoption.
 
 December 26 · [Dogfight roll review](docs/reports/2026-12-26-vector/README.md) · SD-086 and SD-103. The reported clip showed the earlier Three.js flight model. Check both Oscar wing mounts in Unity during rolls and zoom before judging the current hull. No asset replacements.

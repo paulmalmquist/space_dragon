@@ -1,6 +1,6 @@
 # What comes next
 
-**SD-167 · Graphics and performance.** Apply [the standard](../engineering/GRAPHICS_AND_PERFORMANCE.md) with each visual change. Next proposed trial for the shared VIS-05 work is a single repeated façade. Compare near and distant detail from the cabin, then time the first continuous driving minute before expanding. [Study and baseline](../reports/2026-12-27-graphics-performance.md).
+**SD-168 · Town Drive first.** Apply [SD-167](../engineering/GRAPHICS_AND_PERFORMANCE.md) to [road, turf and window trials](../reports/2026-12-27-town-drive-surfaces.md) for VIS-02 and VIS-05. Compare near and distant detail from the same cabin views on the Lenovo. Time the first continuous driving minute separately before expanding. [Study and baseline](../reports/2026-12-27-graphics-performance.md).
 
 **SD-153 · December 24, 2026.** [Sound design](../../tools/sound-design/README.md) can progress offline while Phase 0 stays first. After the opening, study the van door and cabin before moving on to Arena and flight.
 

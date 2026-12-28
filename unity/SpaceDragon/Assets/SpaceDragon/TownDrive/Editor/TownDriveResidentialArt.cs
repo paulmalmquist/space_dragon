@@ -19,6 +19,7 @@ namespace SpaceDragon.TownDrive.Editor
         {
             public string result, scope, routeSha256;
             public int sourceLots, facades, windowFrames, garagePanels, porchTrims, roofCaps, renderers, cells, triangles;
+            public int windowPanes, paneRenderers;
             public int[] paletteUse;
             public float minimumHeight, maximumHeight;
         }
@@ -27,10 +28,17 @@ namespace SpaceDragon.TownDrive.Editor
             public readonly List<Vector3> points = new List<Vector3>();
             public readonly List<Vector2> uv = new List<Vector2>();
             public readonly List<int> indices = new List<int>();
-            public void Quad(Vector3 a, Vector3 b, Vector3 c, Vector3 d)
+            public void Quad(Vector3 a, Vector3 b, Vector3 c, Vector3 d, Rect? pane = null)
             {
                 int start = points.Count; points.AddRange(new[] {a,b,c,d});
-                uv.AddRange(new[] {Vector2.zero,Vector2.right,Vector2.one,Vector2.up});
+                if (pane.HasValue)
+                {
+                    // Pane corners run bottom left, top left, top right, bottom right.
+                    var r = pane.Value;
+                    uv.Add(r.min); uv.Add(new Vector2(r.xMin,r.yMax));
+                    uv.Add(r.max); uv.Add(new Vector2(r.xMax,r.yMin));
+                }
+                else uv.AddRange(new[] {Vector2.zero,Vector2.right,Vector2.one,Vector2.up});
                 indices.AddRange(new[] {start,start+1,start+2,start,start+2,start+3});
             }
         }
@@ -45,10 +53,11 @@ namespace SpaceDragon.TownDrive.Editor
             var originalMeshes = world.GetComponentsInChildren<MeshFilter>(true).ToDictionary(filter=>filter,filter=>filter.sharedMesh);
             var originalTransforms = originalMeshes.Keys.ToDictionary(filter=>filter,filter=>filter.transform.localToWorldMatrix);
             var materials = ResidentialMaterials();
+            int paneSlot = materials.Length; // Separate cell mesh. Runtime supplies the shared atlas.
             var batches = new SortedDictionary<string,ResidentialBatch>();
             var report = new TownDriveResidentialEvidence { result="Succeeded", sourceLots=lots.Length,
                 routeSha256=HashFile(DataPath), paletteUse=new int[3], minimumHeight=float.PositiveInfinity,
-                scope="Original garage/window/porch/gutter/ridge relief at unchanged mapped house anchors; no new colliders, obstacles or game state." };
+                scope="Original garage/window/porch/gutter/ridge relief and optional window panes at unchanged mapped house anchors; no new colliders, obstacles or game state." };
             ResidentialBatch Batch(ResidentialLot site,int material)
             {
                 string key=Mathf.FloorToInt(site.x/130)+"_"+Mathf.FloorToInt(site.z/130)+":"+material;
@@ -82,11 +91,20 @@ namespace SpaceDragon.TownDrive.Editor
                 for(int side=-1;side<=1;side+=2)ResidentialBox(trim,site,garageX+side*2.79f,1.56f,front-.19f,.19f,3.08f,.24f);
                 ResidentialBox(trim,site,garageX,3.04f,front-.19f,5.77f,.18f,.24f);
 
+                var panes = Batch(site,paneSlot);
+                int variant = Mathf.FloorToInt(ResidentialRandom(site.seed+118)*4);
                 void Window(ResidentialLot face,float x,float z,float w,bool shutters)
                 {
                     // The glass remains recessed behind the chamfered outer surround.
                     ResidentialFrame(trim,face,x,2.03f,z-.092f,w+.28f,1.78f,.14f,.07f);
                     ResidentialBox(trim,face,x,1.15f,z-.16f,w+.42f,.11f,.39f);report.windowFrames++;
+                    // Between the source glass at z-.081 and the raised mullion faces at z-.1275.
+                    float glass = z-.104f;
+                    var tile = Runtime.TownDriveExperience.PaneRect(variant);
+                    panes.Quad(ResidentialPoint(face,x-w/2,1.28f,glass),ResidentialPoint(face,x-w/2,2.78f,glass),
+                        ResidentialPoint(face,x+w/2,2.78f,glass),ResidentialPoint(face,x+w/2,1.28f,glass),tile);
+                    variant++;
+                    report.windowPanes++;
                     if(!shutters)return;
                     for(int side=-1;side<=1;side+=2)
                     {
@@ -172,15 +190,23 @@ namespace SpaceDragon.TownDrive.Editor
                     var saved=AssetDatabase.LoadAssetAtPath<Mesh>(path);
                     if(saved==null){AssetDatabase.CreateAsset(mesh,path);saved=mesh;}
                     else{EditorUtility.CopySerialized(mesh,saved);Object.DestroyImmediate(mesh);EditorUtility.SetDirty(saved);}
-                    var node=new GameObject(saved.name);node.transform.SetParent(cellRoot.transform,false);node.AddComponent<MeshFilter>().sharedMesh=saved;
-                    var renderer=node.AddComponent<MeshRenderer>();renderer.sharedMaterial=materials[material];
-                    renderer.shadowCastingMode=ShadowCastingMode.On;renderer.receiveShadows=true;renderers.Add(renderer);
+                    bool isPane = material == paneSlot;
+                    var node=new GameObject(isPane ? "drive.residential.panes" : saved.name);
+                    node.transform.SetParent(cellRoot.transform,false);node.AddComponent<MeshFilter>().sharedMesh=saved;
+                    var renderer=node.AddComponent<MeshRenderer>();
+                    renderer.sharedMaterial=materials[isPane ? 0 : material];
+                    renderer.shadowCastingMode=isPane ? ShadowCastingMode.Off : ShadowCastingMode.On;
+                    renderer.receiveShadows=true;
+                    if (isPane) { renderer.enabled=false; report.paneRenderers++; }
+                    renderers.Add(renderer);
                 }
                 ConfigureDistanceLods(cellRoot.AddComponent<LODGroup>(),new List<Renderer[]>{renderers.ToArray()},new List<float>{150});
                 report.renderers+=renderers.Count;report.cells++;
             }
             if(originalMeshes.Any(pair=>pair.Key.sharedMesh!=pair.Value||pair.Key.transform.localToWorldMatrix!=originalTransforms[pair.Key]))
                 throw new InvalidDataException("Residential art changed existing source geometry or placement.");
+            if(report.windowPanes!=report.windowFrames||report.paneRenderers!=report.cells)
+                throw new InvalidDataException("Residential art requires one pane per opening and one pane renderer per cell.");
             if(report.facades!=83||report.renderers>=100||report.triangles>=60000||report.minimumHeight<.01f||report.maximumHeight>6.7f)
                 throw new InvalidDataException("Residential art exceeded its footprint/detail budget: "+JsonUtility.ToJson(report));
             Directory.CreateDirectory("Builds");File.WriteAllText("Builds/town-drive-residential-art-receipt.json",JsonUtility.ToJson(report,true));

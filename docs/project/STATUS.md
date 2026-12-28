@@ -1,5 +1,7 @@
 # Current project state
 
+**December 27, 2026 · SD-168 · in-progress.** [Town Drive surfaces](../reports/2026-12-27-town-drive-surfaces.md) bring SD-167 into the Unity game. Two independent trials cover continuous road and turf textures on the mapped route and shared window detail on both routes. The Lenovo Windows development build, tests, matched views and frame timings are pending.
+
 **December 27, 2026 · SD-167.** [Graphics and performance standards](../engineering/GRAPHICS_AND_PERFORMANCE.md) now cover LODs, trim sheets, material maps, lighting and frame pacing. [Evidence](../reports/2026-12-27-graphics-performance.md) includes a local Blender window study, four material checks and a reanalysis of earlier Windows driving logs. The active game and presets are unchanged.
 
 **December 26 · VECTOR** · [Dogfight and test environment checks](../reports/2026-12-26-vector/README.md). The Unity flight rules passed managed checks. The four-roll browser replay covers the Three.js reference. A stamped Unity Dogfight recording is pending.
