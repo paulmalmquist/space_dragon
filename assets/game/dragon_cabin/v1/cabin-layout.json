@@ -1,0 +1,74 @@
+{
+  "_about": "Measured from cabin-blockout.glb's vertices by tools/dragon_size/cabin_blockout.py, in spec.json's cabin frame. tools/dragon_size/check.py --layout reads this in place of spec.json's cabin. Stand spots are where a person stands, not geometry, so they come from the spec.",
+  "source": "cabin-blockout.glb",
+  "length": 8.0,
+  "width": 3.6,
+  "centre_headroom": 2.7,
+  "side_headroom": 2.4,
+  "aisle_width": 0.9,
+  "floor_thickness": 0.2,
+  "hatch": {
+    "x": 0.0,
+    "z": 0.75,
+    "size": 1.0
+  },
+  "seats": [
+    {
+      "name": "Pilot (Paul)",
+      "x": 0.0,
+      "z_front": 1.5,
+      "_measured_width": 0.6,
+      "_measured_depth": 0.6,
+      "_measured_back_top": 1.25
+    },
+    {
+      "name": "Row 1 left",
+      "x": -1.05,
+      "z_front": 3.6,
+      "_measured_width": 0.6,
+      "_measured_depth": 0.6,
+      "_measured_back_top": 1.25
+    },
+    {
+      "name": "Row 1 right",
+      "x": 1.05,
+      "z_front": 3.6,
+      "_measured_width": 0.6,
+      "_measured_depth": 0.6,
+      "_measured_back_top": 1.25
+    },
+    {
+      "name": "Row 2 left",
+      "x": -1.05,
+      "z_front": 5.7,
+      "_measured_width": 0.6,
+      "_measured_depth": 0.6,
+      "_measured_back_top": 1.25
+    },
+    {
+      "name": "Row 2 right",
+      "x": 1.05,
+      "z_front": 5.7,
+      "_measured_width": 0.6,
+      "_measured_depth": 0.6,
+      "_measured_back_top": 1.25
+    }
+  ],
+  "seat_width": 0.6,
+  "seat_depth": 0.6,
+  "core": {
+    "x": 1.1,
+    "z": 1.8,
+    "radius": 0.3
+  },
+  "planning_panel": {
+    "x": 1.7,
+    "z": 2.6,
+    "width": 0.2,
+    "depth": 0.6
+  },
+  "galley_counter": {
+    "z_front": 7.4
+  },
+  "vertices": 1944
+}

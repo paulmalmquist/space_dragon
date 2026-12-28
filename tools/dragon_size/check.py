@@ -8,7 +8,10 @@ living dragon fits curled in his own belly. Then it reads what the game has
 today (the Oscar export receipt and three Dogfight constants) and reports how
 far each is from the spec.
 
-Usage: python3 tools/dragon_size/check.py [--json]
+Usage: python3 tools/dragon_size/check.py [--json] [--layout assets/game/dragon_cabin/v1/cabin-layout.json]
+
+With --layout, the cabin is the one measured from the built blockout model
+(tools/dragon_size/cabin_blockout.py), not the spec's numbers (DR-02).
 Exit code 1 only when the spec itself fails. The game today being short of
 the spec is reported, not a failure: that's the gap the master list tracks.
 """
@@ -26,6 +29,23 @@ ROOT = Path(__file__).resolve().parents[2]
 SPEC = Path(__file__).with_name("spec.json")
 RECEIPT = ROOT / "unity/SpaceDragon/Assets/SpaceDragon/Dogfight/oscar-export-receipt-v001.json"
 DOGFIGHT = ROOT / "unity/SpaceDragon/Assets/SpaceDragon/Runtime/Dogfight"
+BLOCKOUT_LAYOUT = ROOT / "assets/game/dragon_cabin/v1/cabin-layout.json"
+
+# Cabin keys a measured layout replaces. Stand spots and eye heights are about people, so they stay the spec's.
+MEASURED_KEYS = ("length", "width", "centre_headroom", "side_headroom", "aisle_width", "floor_thickness",
+                 "hatch", "seats", "seat_width", "seat_depth", "galley_counter")
+
+
+def spec_with_layout(spec: dict, layout: dict) -> dict:
+    """The spec with its cabin replaced by a layout measured from a built model."""
+    out = json.loads(json.dumps(spec))
+    cab = out["cabin"]
+    for k in MEASURED_KEYS:
+        cab[k] = json.loads(json.dumps(layout[k]))
+    cab["seats"] = [{k: v for k, v in s.items() if not k.startswith("_")} for s in cab["seats"]]
+    for k in ("core", "planning_panel"):
+        cab[k].update({kk: layout[k][kk] for kk in layout[k]})
+    return out
 
 
 def ceiling(cab: dict, x: float) -> float:
@@ -183,6 +203,7 @@ def read_game_today() -> dict:
     out["chase_camera_m"] = [float(v) for v in g] if g else None
     g = grab("BoardingState.cs", r"HatchOffset\s*=\s*new Vector3\(\s*([-\d.]+)f?\s*,\s*([-\d.]+)f\s*,\s*([-\d.]+)f\s*\)")
     out["hatch_offset_m"] = [float(v) for v in g] if g else None
+    out["cabin_blockout"] = BLOCKOUT_LAYOUT.exists()
     out["cabin_in_unity"] = any(
         re.search(r"\b(DragonCabin|CabinInterior)\b", p.read_text(errors="ignore"))
         for p in (ROOT / "unity/SpaceDragon/Assets").rglob("*.cs"))
@@ -197,7 +218,8 @@ def compare(spec: dict, game: dict) -> list[dict]:
                  "today": f"{w} m ({w / m['wingspan']:.0%} of the spec)" if w else "not found",
                  "meets": bool(w) and abs(w - m["wingspan"]) <= spec["tolerance"] * m["wingspan"]})
     rows.append({"part": "DR-02", "what": "Cabin", "spec": f"{spec['cabin']['length']} × {spec['cabin']['width']} m, {spec['cabin']['centre_headroom']} m headroom",
-                 "today": "a cabin script exists" if game.get("cabin_in_unity") else "no cabin in the Unity project", "meets": False})
+                 "today": ("a cabin script exists" if game.get("cabin_in_unity") else "no cabin in the Unity project")
+                 + ("; a grey-box blockout is built outside Unity" if game.get("cabin_blockout") else ""), "meets": False})
     h = game.get("hatch_offset_m")
     rows.append({"part": "DR-03", "what": "Hatch", "spec": "in the cabin floor under the neck",
                  "today": f"{h} m from the centre of a {w} m dragon, nothing behind it" if h else "not found", "meets": False})
@@ -212,15 +234,18 @@ def compare(spec: dict, game: dict) -> list[dict]:
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--json", action="store_true")
+    ap.add_argument("--layout", type=Path, help="check a cabin measured from a built model in place of the spec's")
     a = ap.parse_args(argv)
     spec = json.loads(SPEC.read_text())
+    if a.layout:
+        spec = spec_with_layout(spec, json.loads(a.layout.read_text()))
     checks, game = check_spec(spec), read_game_today()
     rows = compare(spec, game)
     ok = all(c["pass"] for c in checks)
     if a.json:
         print(json.dumps({"spec_pass": ok, "checks": checks, "game_today": game, "compare": rows}, indent=2))
     else:
-        print(f"# Dragon size check (SD-174)\n\nSpec: {'PASS' if ok else 'FAIL'} · {sum(c['pass'] for c in checks)} of {len(checks)} checks\n")
+        print(f"# Dragon size check (SD-174)\n\n{'Built cabin ' + a.layout.name if a.layout else 'Spec'}: {'PASS' if ok else 'FAIL'} · {sum(c['pass'] for c in checks)} of {len(checks)} checks\n")
         for c in checks:
             print(f"- {'PASS' if c['pass'] else 'FAIL'} · {c['check']} · {c['detail']}")
         print("\n## The game today against the spec\n\n| Part | What | Spec | Today | Meets |\n| --- | --- | --- | --- | --- |")
