@@ -69,9 +69,13 @@ namespace SpaceDragon.Dogfight.Tests
         [Test] public void BesideTheCameraTheLinesStayThinWhenAsked()
         {
             state.Begin(new Vector3(0,0,12),Vector3.zero,1,false);
+            // At age zero the flash has no radius, so there are no enabled lines to measure.
+            state.Tick(Step,false);
             visual.Show(state,Vector3.zero,Vector3.right,Vector3.up);
+            Assert.AreEqual(KillSequenceVisual.SpikeCount,visual.VisibleSpikes);
             float plank=Widest();Assert.AreEqual(tuning.KillSpikeWidth,plank,.0001f,"As it was: 28 cm wide, 12 m from the camera.");
             visual.Close=true;visual.Show(state,Vector3.zero,Vector3.right,Vector3.up);
+            Assert.AreEqual(KillSequenceVisual.SpikeCount,visual.VisibleSpikes);
             Assert.AreEqual(12*tuning.KillWidthPerMetre,Widest(),.0001f,"As thin on the screen as far away.");
             while(state.Active&&state.HullVisible)state.Tick(Step,false);
             for(int i=0;i<3;i++)state.Tick(Step,false);
