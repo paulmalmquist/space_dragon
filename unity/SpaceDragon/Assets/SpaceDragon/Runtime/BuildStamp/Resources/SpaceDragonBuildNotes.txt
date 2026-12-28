@@ -2,13 +2,7 @@
 # Each quality cycle that changes the game: pick a new code word, move the old one to
 # "earlier", set "since" and replace the list. Plain words, one change a line, at most 12.
 # Rules: docs/plans/quality-loop.md#code-words. Check: dotnet test tools/unity/buildstamp/tests
-code word: STARDUST
-since: METEOR
-earlier: NOVA, METEOR, HALO, APERTURE, BEACON, ECHO, SOLSTICE, DAYBREAK, SUNRISE, QUASAR, VECTOR, ZENITH, ORBIT, NEBULA, AURORA, PULSAR, COMET
-- Dogfight: press B to send Luke out to board the locked enemy, hold Space to take it apart, B to call him back
-- The Hum: Take three closer looks at the glowing pod with the family before Dad lifts the fence.
-- Town Drive: In the afternoon trial, follow Mom on two errands and two pickups. Tap Space or F to buckle each child.
-- Town Drive: The afternoon roads and dashboard map follow the same mapped streets. Look for new street signs.
-- Town Drive: The afternoon route adds curbs, sidewalks, lane edges and dark utility wires.
-- Luke's Arena: C blocks for Luke. With Mom along, press V to put a dome over both heroes.
-- The Hum: Hands reach, point, hold and let go at a person's speed, without flinging out.
+code word: PERIGEE
+since: STARDUST
+earlier: STARDUST, NOVA, METEOR, HALO, APERTURE, BEACON, ECHO, SOLSTICE, DAYBREAK, SUNRISE, QUASAR, VECTOR, ZENITH, ORBIT, NEBULA, AURORA, PULSAR, COMET
+- Dogfight: when Luke flies home, the camera turns back to the dragon gently, with no jump at the hatch

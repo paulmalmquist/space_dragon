@@ -14,6 +14,7 @@
 | 18 | `Read docs/plans/astra/18-cloud-upgrades-on-the-lenovo.md on build/together and do it.` | The Lenovo, **Local**, in the same thread | After 15, 16 and 17. It builds, checks and films what the cloud finished on December 27 (code word METEOR) |
 | 19 | `Read docs/plans/astra/19-visual-uplift-on-the-lenovo.md on build/together and do it.` | The Lenovo, **Local**, in the same thread | After 18. Paul said on December 27 the look still isn't there: sky-lit street, ground wear, haze, steadier edges and a real star sky ([research](../../research/2026-12-27-visual-uplift.md)). Part F installs Unity 6.7 beside 6.6 (Paul: "Yes, add Unity 6.7") and switches only after the checks pass |
 | 20 | `Read docs/plans/astra/20-calm-hands-on-the-lenovo.md on build/together and do it.` | The Lenovo, **Local**, in the same thread | After 19. Paul saw arms flung out in ORBIT on December 27; the cloud fixed it outside Unity |
+| 21 | `Read docs/plans/astra/21-gentle-boarding-return.md on build/together and do it.` | The Lenovo, **Local**, in the same thread | After 20. PERIGEE: the camera turns home gently after boarding, no flick at the hatch |
 
 **These wait for something.**
 
