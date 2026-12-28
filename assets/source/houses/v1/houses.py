@@ -68,6 +68,10 @@ PALETTES = [
     {'name': 'white', 'stucco': (.90, .90, .88), 'band': (.96, .96, .95), 'trim': (.97, .97, .97), 'door': (.30, .10, .08), 'shutter': (.15, .19, .26)},
     {'name': 'taupe', 'stucco': (.66, .60, .53), 'band': (.88, .84, .76), 'trim': (.95, .94, .90), 'door': (.25, .16, .10), 'shutter': (.28, .22, .16)},
 ]
+# Real paint reflects at most about 0.8 of the light; the first night's values were brighter than that and washed the
+# street out (the screenshot judge's light range fell on two street views). Keep the paint inside a real range.
+PALETTES = [dict(p, stucco=tuple(round(c * .85, 3) for c in p['stucco']), band=tuple(round(c * .9, 3) for c in p['band']),
+                 trim=tuple(round(c * .86, 3) for c in p['trim'])) for p in PALETTES]
 ROOF_TINTS = {'barrel': [(1.0, .92, .86), (1.0, .80, .70), (.95, .95, .92)], 'flat': [(.62, .62, .62), (.48, .40, .34), (.80, .76, .70)],
               'metal': [(.60, .62, .64), (.70, .70, .68)]}
 

@@ -44,13 +44,22 @@ Ranked by how much of the screen it covers in the drive and how far it is from a
 
 **Each house from the driver's seat:** [the contact sheet](views/houses.jpg).
 
-**Screenshot judge.** See [judge.md](judge.md): every house view and every street pair, scored on light range, contact shadow and fine texture. The judge can only switch a change off; it found nothing to switch off. Switching the houses on still takes the blind readers on the Lenovo.
+**Screenshot judge** ([judge.md](judge.md)), on the part of each street picture that changed:
+
+| Street view | Verdict | Lighting old → new | Shadow contact | Texture |
+| --- | --- | --- | --- | --- |
+| Court | TIE | 92.5 → 92.6 | 18.1 → 20.2 | 22.6 → 20.9 |
+| Row | TIE | 84.8 → 87.1 | 0 → 0 | 14.6 → 19.2 |
+| Turn | TIE | 90.9 → 86.0 | 18.1 → 19.9 | 15.4 → 17.2 |
+| Far | LOSES | 95.0 → 87.8 | 20.4 → 18.9 | 23.1 → 24.6 |
+
+The first night's paint was brighter than real paint and the judge marked two views down on light range. With the paint toned to a real range (at most about 0.8 of the light back), three views tie and the far one still loses on light range: its pale stucco house replaces a grey-blue box against the same sky. The judge measures pixels, not taste, and can only switch a change off; the houses are off, and on the Lenovo the same judge on Windows captures, beside two blind readers, decides. Shadow contact is reported but not gated for these wide outdoor views: its lowest strong edge there is the kerb, so old and new both score about 20.
 
 ## Checks that ran here
 
 - `dotnet test tools/unity/houses/tests`: 6 of 6. The 83 lot picks match the Blender preview's (variant, colour, roof tint, size); no two houses within 35 m share a plan or a colour; lot scales within 8%; the footprint fit faces the road and refuses shops and odd shapes; 684 of 1,194 mapped buildings become houses (kept as boxes: 231 not a house's area, 166 too far from a house's size, 93 not rectangular enough, 19 more than 40 m from a road, 1 on a lot).
 - `dotnet build tools/unity/houses/editor-compile` (warnings as errors) and `tools/unity/journey-compile`: the importer, the kit and the mapped-road hook compile against UnityEngine 2021.3's reference modules and stubs.
-- `tools/houses/gate.py`: see judge.md.
+- `tools/houses/gate.py`: every house view over the lighting floor; street views as above.
 
 NOT TESTED: a Unity import, a Windows build, frame times, the blind vote and the look in the game. That's prompt 19 parts G and H.
 

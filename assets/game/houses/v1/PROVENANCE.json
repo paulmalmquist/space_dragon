@@ -49,13 +49,13 @@
   },
   {
    "path": "houses.gltf",
-   "bytes": 677386,
-   "sha256": "d99794d6e40bea47438323c770d4cceabf8540ffb630909d80ab5fb3ebc3f809"
+   "bytes": 677429,
+   "sha256": "483147c7085d68097d5a082be9bad22cba00696d4aa0d1bd39fee17c68fda556"
   },
   {
    "path": "houses.json",
-   "bytes": 10058,
-   "sha256": "b25347d24a1db9dae98e9931c1d6d7df9d49a602cdefd11947069092fabd84d1"
+   "bytes": 10133,
+   "sha256": "10f56311d7c1cbe37672ba3a46c50e6663aee182c7665849f62641d97594e474"
   },
   {
    "path": "textures/barrel-color.jpg",
