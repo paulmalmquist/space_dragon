@@ -9,7 +9,7 @@ Unity recordings only. Three.js Dogfight and the Babylon.js labs are separate br
 | Town Drive | [Windows · DAYSTAR · 7f781ed · 60 fps](https://github.com/paulmalmquist/space_dragon/raw/lenovo/results/docs/reports/clips/2026-12-28T14-09-55-716Z-DAYSTAR-Unity-Windows-7f781ed92531-town-drive-60fps/DAYSTAR-Unity-Windows-7f781ed92531-town-drive-60fps.mp4) |
 | The afternoon | [Windows · DAYSTAR · 7f781ed · 60 fps](https://github.com/paulmalmquist/space_dragon/raw/lenovo/results/docs/reports/clips/2026-12-28T14-15-39-681Z-DAYSTAR-Unity-Windows-7f781ed92531-town-afternoon-60fps/DAYSTAR-Unity-Windows-7f781ed92531-town-afternoon-60fps.mp4) |
 | Dogfight | [Windows · DAYSTAR · 3bbf18f](https://github.com/paulmalmquist/space_dragon/raw/lenovo/results/docs/reports/clips/2026-12-28-sunbeam-to-daystar/side-by-side.mp4) |
-| Boarding | [Windows · TETHER · ad37523 · 60 fps](https://github.com/paulmalmquist/space_dragon/raw/lenovo/results/docs/reports/clips/2026-12-28-tether-boarding-ad37523/boarding.mp4) |
+| Boarding | [Windows · DAYSTAR · 3bbf18f · 60 fps](https://github.com/paulmalmquist/space_dragon/raw/lenovo/results/docs/reports/clips/2026-12-28-daystar-boarding-3bbf18f/boarding.mp4) |
 | Relay Run | No Unity video here |
 | Luke’s Playground | [Windows · TETHER · ad37523](https://github.com/paulmalmquist/space_dragon/raw/lenovo/results/docs/reports/clips/2026-12-28-tether-playground-ad37523/playground.mp4) |
 | Luke’s Arena | No Unity video here |
@@ -21,6 +21,14 @@ First Contact follows the bedroom route to the pod and map. The Hum opens in the
 These are scripted captures. Match the scene, engine and revision before comparing builds. Playback speed does not measure frame time.
 
 All captures below are ordered by recording time (UTC). A newer screenshot does not replace an older video.
+
+## Boarding · DAYSTAR · Unity Windows · 2026-12-28
+
+**[Watch the dismantle and mid-flight recall](https://github.com/paulmalmquist/space_dragon/raw/lenovo/results/docs/reports/clips/2026-12-28-daystar-boarding-3bbf18f/boarding.mp4)**
+
+[Compare both returns side by side](https://github.com/paulmalmquist/space_dragon/raw/lenovo/results/docs/reports/clips/2026-12-28-daystar-boarding-3bbf18f/side-by-side.mp4)
+
+30.7 seconds · 60 fps · [3bbf18f7bd82](https://github.com/paulmalmquist/space_dragon/commit/3bbf18f7bd820aef54c101594c297550cdbdbb1e) · [Timing and credits](../2026-12-28-gravity/README.md)
 
 ## Dogfight · SUNBEAM to DAYSTAR · Unity Windows · 2026-12-28
 

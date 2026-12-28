@@ -1,0 +1,57 @@
+{
+  "engine": "Unity Windows",
+  "scene": "boarding",
+  "video": "boarding.mp4",
+  "commit": "3bbf18f7bd820aef54c101594c297550cdbdbb1e",
+  "codeWord": "DAYSTAR",
+  "unityVersion": "6000.6.7f1",
+  "guid": "948c88643612491aae167b884eea423b",
+  "madeAt": "2026-12-28T14:49:15.378Z",
+  "fps": 60,
+  "frames": 1844,
+  "audio": true,
+  "resolution": "1280x720",
+  "report": "2026-12-28-gravity",
+  "sha256": "3de0abd3d9fd953bdd93e43f08c24a61c2384ac81e5e4075cefc560bd6980e2e",
+  "comparison": {
+    "subject": "motion",
+    "video": "side-by-side.mp4",
+    "sha256": "e28e531399ecaac08d7206938b88d3b8b115f930750815024f9ecfa29fd244c0",
+    "frames": 2188,
+    "fps": 60,
+    "left": "-boardingOldMotion",
+    "right": "default",
+    "audio": "Left player mix, stereo 48 kHz",
+    "hold": {
+      "side": "right",
+      "start": 485,
+      "frames": 349,
+      "reason": "Align Dismantling and show both returns"
+    }
+  },
+  "camera": {
+    "ratio": 1.023657892638353,
+    "underTestBound": true,
+    "comparable": true
+  },
+  "framing": {
+    "outside": 1522,
+    "offScreen": 0
+  },
+  "minute60": {
+    "frames": 3600,
+    "durationMs": 60014.20169999992,
+    "fps": 59.98580166067601,
+    "p95": 17.1235,
+    "worst": 17.8689,
+    "over33": 0
+  },
+  "minuteFast": {
+    "frames": 14896,
+    "durationMs": 60001.296499999924,
+    "fps": 248.26130215369628,
+    "p95": 4.8947,
+    "worst": 13.2539,
+    "over33": 0
+  }
+}

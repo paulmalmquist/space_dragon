@@ -19,3 +19,9 @@ Windows development players on the Lenovo, Unity 6000.6.7f1, built locally. Each
 ## [Dogfight · SUNBEAM and DAYSTAR](https://github.com/paulmalmquist/space_dragon/raw/lenovo/results/docs/reports/clips/2026-12-28-sunbeam-to-daystar/side-by-side.mp4)
 
 **VERIFIED** on `3bbf18f7bd82`, player `948c88643612491aae167b884eea423b`. All 492 Dogfight EditMode tests passed. The first GRAVITY run had one early read of a zero-width breakup flash. Test fix `8c82113d` waits one simulation tick and checks that the lines are visible before measuring them. The standard prompt 13 path `9f9d1e7e` ran for 30 seconds with no restarts or player errors. Verified 900 H.264 frames and AAC sound. Same input sequence on each side, with differences in the resulting flight path.
+
+## [Boarding · two flights](https://github.com/paulmalmquist/space_dragon/raw/lenovo/results/docs/reports/clips/2026-12-28-daystar-boarding-3bbf18f/boarding.mp4) and [matched returns](https://github.com/paulmalmquist/space_dragon/raw/lenovo/results/docs/reports/clips/2026-12-28-daystar-boarding-3bbf18f/side-by-side.mp4)
+
+**VERIFIED** on `3bbf18f7bd82`. Two departures, one dismantle, one kill and both returns completed. No projected suit positions fell outside the picture across 1,516 capped, 6,529 uncapped and 1,522 recorded samples. The live minutes measured 17.124 and 4.895 ms p95 with zero frames over 33 ms. The camera ratio was 1.024, within the test limit. The dragon briefly obscures the suit as it enters. Projection does not test occlusion.
+
+The original 1,844-frame movie plays straight through at 60 fps. In the comparison the previous motion and sound play on the left. The current suit begins dismantling on frame 472 versus 821. A labeled 349-frame hold at the dock on the right keeps both later returns aligned. Both sides use the same player.
