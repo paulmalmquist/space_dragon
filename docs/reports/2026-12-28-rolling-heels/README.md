@@ -35,6 +35,8 @@ Two dips are natural and stay: everybody steps down off the threshold, and Paul 
 
 All of chapter one, five people. "Before" is today's code with `-storyOldMotion heels`.
 
+**Correction, later that day:** the 240 row comes from a check that plays the chapter in parts. Played in one go, one foot slides 3.2 cm at 240 (3.3 before), Maria's as the puddle scene begins ([PENDULUM's report](../2026-12-28-easy-arms/README.md#before-and-now)).
+
 | Frames a second | Planted feet that slid over 2 cm | Longest slide | All sliding | Deepest dip | Time dipped over 3 cm |
 | --- | --- | --- | --- | --- | --- |
 | 30 | 0 of 239 → 0 of 237 | 1.99 → 1.99 cm | 1.1 → 0.9 m | 15.8 → 12.5 cm | 11.3 → 1.3 s |

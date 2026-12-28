@@ -59,6 +59,7 @@ Newest last. Keep each entry here until the log identifies the successful build 
 | December 28 | [M10](MASTER_LIST.md#how-things-are-measured). Close-up photos of the four street props that are on, with [`street-photos`](../../tools/unity/cloud/README.md#compare-the-street-props), and new pictures of the sofa, sedan, van and fighter, whose bump maps were misread until now ([why](../reports/2026-12-28-screenshot-judge/README.md#bump-maps-were-read-as-colors)). The screenshot judge scores both. They need no build of their own | Windows x64 (Town Drive, Dogfight) and WebGL (First Contact) | Waiting |
 | December 28 | GRAVITY · [HUM-04](MASTER_LIST.md#g1--chapter-one-the-hum). In The Hum, heels lift when people turn and walk on, so their bodies dip much less. On the Lenovo in [prompt 20](astra/20-calm-hands-on-the-lenovo.md) | Windows x64 and WebGL (The Hum) | Waiting |
 | December 28 | DAYSTAR · [SD-171](../reports/2026-12-28-town-drive-defaults.md). Town Drive defaults, vehicle shadows and lane contrast. Lenovo Windows verified on Town `7f781ed9` and Story `1340023a`. | Town Drive and Story | Waiting for cloud |
+| December 28 | PENDULUM · [HUM-04 and HUM-14](MASTER_LIST.md#g1--chapter-one-the-hum). In The Hum, the girls walk with their arms down, hands lie still and feet rest on edges. On the Lenovo in [prompt 20](astra/20-calm-hands-on-the-lenovo.md) | Windows x64 and WebGL (The Hum) | Waiting |
 
 Already built, so not waiting: NEBULA steering and the ECHO sound mix (Windows #4, filmed) and QUASAR's walk meter (an outside-Unity tool). QUASAR's street props are now listed above, since four won their vote.
 
@@ -181,6 +182,7 @@ Paul asked on December 26: "Ok in the test lab when I watch it.. can you put a c
 | ECLIPSE | [Faces stay in the picture and hands hold what they touch in The Hum, and a calmer way back to the hatch](../reports/2026-12-28-clip-review/README.md) (HUM-14, HUM-15, DF-16), December 28 | TETHER | Waiting |
 | GRAVITY | [Heels lift when people turn and walk on in The Hum](../reports/2026-12-28-rolling-heels/README.md) (HUM-04), December 28 | TETHER | Waiting |
 | DAYSTAR | [Town Drive road visibility and surface defaults](../reports/2026-12-28-town-drive-defaults.md) (SD-171), December 28 | TETHER | Waiting |
+| PENDULUM | [Arms that hang and hands that lie still in The Hum](../reports/2026-12-28-easy-arms/README.md) (HUM-04, HUM-14), December 28 | DAYSTAR | Waiting |
 
 ## The before-and-after clip
 
@@ -312,6 +314,7 @@ Every new file gets a line here and a `license.json` beside it. No license, no e
 
 | Date | Thing | Source | License |
 | --- | --- | --- | --- |
+| December 28 | How arms swing, hands rest and children step in The Hum | Made in code: `StoryRig.cs`, `StoryRig.Feet.cs` and `StoryStage.Hands.cs`, no outside files | Original to this project |
 | December 28 | How heels lift in The Hum when somebody turns and walks on | Made in code: `StoryRig.Feet.cs`, no outside files | Original to this project |
 | December 28 | The Playground's brighter night and its wooded far shore | Made in code: `PlaygroundNight.cs`, no outside files | Original to this project |
 | December 28 | The Hum's camera rule, palm shade, puddle and boot flames | Made in code: `StoryEye.cs`, `StoryShade.cs`, `StoryGoo.cs` and `StoryFx.cs`, no outside files | Original to this project |
@@ -519,3 +522,18 @@ Checks outside Unity: 21 of 21 judge tests, 10 of 10 import tests and every othe
 **For the story thread:** this changed how legs move in `Runtime/Story`, in `StoryMoves` and `StoryRig.Feet`. No lines, voices or beats changed, and the chapter takes exactly as long.
 
 Checks outside Unity: 54 of 54 walking, camera and hand checks (3 new) and every other step of the `foundation` and `unity-csharp` jobs. NOT TESTED in Unity: all of it. No cloud build, no new assets or licenses. Unity half: [prompt 20](astra/20-calm-hands-on-the-lenovo.md).
+
+**PENDULUM · December 28 UTC · HUM-04 and HUM-14 · Arms that hang, and hands that lie still.** Paul said the family was "spazzing their arms out". NOVA slowed the hands the scene guides. The walk meter now also watches all the others ([report](../reports/2026-12-28-easy-arms/README.md)).
+
+- **The girls.** On the whole walk out they played a "funny run" at a walking pace, elbows out like wings. Now they walk. Children also take shorter, quicker steps than grown-ups.
+- **Changing pace.** Arms take 0.7 seconds to go over to another pace. Free hands top out at 2.7 m/s, not 3.4.
+- **Trembling.** Hands shook by about a millimeter for 27 seconds of the chapter at 60 frames a second. The calmer hands of NOVA and ECLIPSE did that. Now nothing trembles at any of the eight rates measured.
+- **Edges.** On a step or a curb, a foot rests on the part of its sole that touches.
+- **Feet, at 60:** longest slide 1.95 to 1.36 cm, half steps 1 to 0. **Not better:** half steps rose from 1 to 3 or 4 at 75, 100 and 144. At 240, played in one go, one foot still slides 3.2 cm. GRAVITY's report said none, because the check plays 240 in parts.
+- **Old way:** `-storyOldMotion arms,gaits,pivots`.
+
+**`build/together` had failed one check since `9b71aeb4`,** unseen because those commits skip GitHub's checks. The new `QuarterOcclusion.cs` uses renderer types that the web player check didn't know. The code is fine, and the Lenovo has built it. The check knows those types now (`RenderFeatureStubs.cs`).
+
+**For the story thread:** this changed how people move in `Runtime/Story`: `StoryMoves`, `StoryRig`, `StoryRig.Feet`, `StoryCast`, `StoryStage`, `StoryStage.Hands` and two lines of `StoryNight.Home`. No lines, voices or beats changed, and every scene ends within a tenth of a second of where it did.
+
+Checks outside Unity: 65 of 65 walking, camera and hand checks (11 new) and every other step of the `foundation` and `unity-csharp` jobs. NOT TESTED in Unity: all of it. No cloud build, no new assets or licenses. Unity half: [prompt 20](astra/20-calm-hands-on-the-lenovo.md). Next for the cloud: the walk that Maria and the girls play surges forward on every step.

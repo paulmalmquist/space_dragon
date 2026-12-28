@@ -2,18 +2,11 @@
 # Each quality cycle that changes the game: pick a new code word, move the old one to
 # "earlier", set "since" and replace the list. Plain words, one change a line, at most 12.
 # Rules: docs/plans/quality-loop.md#code-words. Check: dotnet test tools/unity/buildstamp/tests
-code word: DAYSTAR
-since: TETHER
-earlier: GRAVITY, ECLIPSE, UMBRA, TETHER, SKYLIGHT, SUNBEAM, PERIGEE, STARDUST, NOVA, METEOR, HALO, APERTURE, BEACON, ECHO, SOLSTICE, DAYBREAK, SUNRISE, QUASAR, VECTOR, ZENITH, ORBIT, NEBULA, AURORA, PULSAR, COMET
-- Town Drive: The new roads, lawns and house fronts are on every time you play.
-- Town Drive: Brighter lane lines stand out on damp roads. Shadows sit under nearby cars.
-- The Hum: The camera keeps people's faces in the picture and no longer cuts off heads.
-- The Hum: Lyla picks up each block and carries it in her hand. The blocks used to float ahead of her.
-- The Hum: Held hands stay together on the walk out and in the air.
-- The Hum: Heels lift when people turn and walk on, so their bodies dip much less.
-- The Hum: Luke's take-off is a close look at his boots as they light and leave the grass.
-- Dogfight: When you board an enemy, the suit slows down in time and stops at the dragon's hatch.
-- Dogfight: The view follows the suit home calmly instead of whipping round.
-- Dogfight: Oscar's rear plumes dim as his forward braking jets flare.
-- Dogfight: Boost cues end as the tank runs dry and cruise takes over.
-- Launch: a softer cut from the video and a closer, brighter view of the dragon in orbit
+code word: PENDULUM
+since: DAYSTAR
+earlier: DAYSTAR, GRAVITY, ECLIPSE, UMBRA, TETHER, SKYLIGHT, SUNBEAM, PERIGEE, STARDUST, NOVA, METEOR, HALO, APERTURE, BEACON, ECHO, SOLSTICE, DAYBREAK, SUNRISE, QUASAR, VECTOR, ZENITH, ORBIT, NEBULA, AURORA, PULSAR, COMET
+- The Hum: Luna and Lyla walk with their arms down. They used to run with their elbows out like wings.
+- The Hum: Children take shorter, quicker steps than the grown-ups.
+- The Hum: Hands no longer whip across when somebody speeds up or slows down.
+- The Hum: Hands that rest or hold each other lie still. They used to tremble a little.
+- The Hum: Feet stay on the edge of a step or a curb instead of hanging over it.
