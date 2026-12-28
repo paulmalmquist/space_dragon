@@ -136,6 +136,19 @@
   ],
   "video": "SKYLIGHT-Unity-Windows-92ee223002a9-the-hum-60fps.mp4",
   "sha256": {
-    "SKYLIGHT-Unity-Windows-92ee223002a9-the-hum-60fps.mp4": "2a7524ddc6f29ef3b2602d63ca9d6816ee5e70f4eae8ad10af2205ac9b388398"
+    "SKYLIGHT-Unity-Windows-92ee223002a9-the-hum-60fps.mp4": "2a7524ddc6f29ef3b2602d63ca9d6816ee5e70f4eae8ad10af2205ac9b388398",
+    "hands-comparison.mp4": "5a5c3eb40848178682397782f629fb0d609c0dea1d510f7c638aff3fce2e9884",
+    "hands-original.mp4": "d17fcc07088327049653f391e8d18e79b4e0fbb5f4be256f746f5a628f77a23b"
+  },
+  "pair": {
+    "subject": "the countdown",
+    "marker": "opening-room",
+    "starts": [
+      120,
+      120
+    ],
+    "seconds": 16,
+    "video": "hands-comparison.mp4",
+    "control": "hands-original.mp4"
   }
 }

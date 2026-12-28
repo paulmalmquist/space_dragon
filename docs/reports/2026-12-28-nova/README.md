@@ -35,3 +35,7 @@ The family join hands and some grips open briefly as they move across the yard. 
 Dad’s hands appear to follow the rising fence throughout the lift. In the replay the nearest hand vertices stayed within 1.6 cm of the line through the authored grip points during the rise. The bright suit effect obscures fine contact near the top. Luke still gestures at the desk in the opening wide shot around 0:03–0:05. Review his `m.excited` recording separately.
 
 The next animation pass should test the distance between the carrying hand and each moving cube, alongside the existing speed limit. Human feel and release approval remain open.
+
+## Matched countdown
+
+[Compare 16 seconds of the countdown](https://github.com/paulmalmquist/space_dragon/raw/lenovo/results/docs/reports/clips/2026-12-28T04-21-57-220Z-SKYLIGHT-Unity-Windows-92ee223002a9-the-hum-60fps/hands-comparison.mp4) or watch [the original hand motion through Day 2](https://github.com/paulmalmquist/space_dragon/raw/lenovo/results/docs/reports/clips/2026-12-28T04-21-57-220Z-SKYLIGHT-Unity-Windows-92ee223002a9-the-hum-60fps/hands-original.mp4). The left side uses `-storyOldMotion hands`. The right side uses the default. Both runs use the same SKYLIGHT executable, start the comparison at frame 120, and keep the normal playback rate. The two full movies run at 60 fps. The comparison is 480 frames at 30 fps with game sound. Look at the sixth block around 0:07 in the comparison and the top block at 0:15. The slower reach misses the block in both views of the new motion.

@@ -26,6 +26,8 @@ All captures below are ordered by recording time (UTC). A newer screenshot does 
 
 **[Watch at 60 fps with recorded game sound](https://github.com/paulmalmquist/space_dragon/raw/lenovo/results/docs/reports/clips/2026-12-28T04-21-57-220Z-SKYLIGHT-Unity-Windows-92ee223002a9-the-hum-60fps/SKYLIGHT-Unity-Windows-92ee223002a9-the-hum-60fps.mp4)**
 
+[Compare the countdown side by side at 30 fps](https://github.com/paulmalmquist/space_dragon/raw/lenovo/results/docs/reports/clips/2026-12-28T04-21-57-220Z-SKYLIGHT-Unity-Windows-92ee223002a9-the-hum-60fps/hands-comparison.mp4) · [Original setting at 60 fps](https://github.com/paulmalmquist/space_dragon/raw/lenovo/results/docs/reports/clips/2026-12-28T04-21-57-220Z-SKYLIGHT-Unity-Windows-92ee223002a9-the-hum-60fps/hands-original.mp4)
+
 2m 59s · 960 × 540 · 10,757 frames · Unity 6000.6.7f1 · [92ee223002a9](https://github.com/paulmalmquist/space_dragon/commit/92ee223002a9026cf8196e3e9520bb9f4b9e68e1)
 
 Selected moments from the title, all five suits, the map, seven rings, bedtime and the next morning.
