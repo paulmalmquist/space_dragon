@@ -9,4 +9,5 @@ earlier: METEOR, HALO, APERTURE, BEACON, ECHO, SOLSTICE, DAYBREAK, SUNRISE, QUAS
 - The Hum: Take three closer looks at the glowing pod with the family before Dad lifts the fence.
 - Town Drive: In the afternoon trial, follow Mom on two errands and two pickups. Tap Space or F to buckle each child.
 - Town Drive: The afternoon roads and dashboard map follow the same mapped streets. Look for new street signs.
+- Town Drive: The afternoon route adds curbs, sidewalks, lane edges and dark utility wires.
 - Luke's Arena: C blocks for Luke. With Mom along, press V to put a dome over both heroes.

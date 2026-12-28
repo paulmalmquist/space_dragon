@@ -2145,3 +2145,11 @@ Paul, the space-dragon channel, 12:50 PM ET:
 
 SD-165 · CONFIRMED request; the beat, the lines and the facts it sets up PROPOSED · The box is the pod in the back yard, The Hum's scene 2. Before Dad lifts the fence the family takes three looks and works out what it can: the shape from the screen, warm, asleep and hurt, the screen's tune, and that it wasn't sent to them ("We were just the closest"). [Script A1-01b](../docs/story/scripts/A1-00_FIRST_CONTACT.md#a1-01b--up-close-proposed-sd-165), [storybook](../docs/story/storybook/CH01_THE_HUM.md), [HUM-13](../docs/plans/MASTER_LIST.md#g1--chapter-one-the-hum), [Lenovo prompt 17](../docs/plans/astra/17-pod-up-close.md). Next: the voice workshop speaks the lines; the Lenovo checks the seam sign and the views; Paul keeps or cuts the lines.
 
+## December 27, 2026 · The look still isn't there (SD-166)
+
+Paul, the space-dragon channel, 7:53 PM ET:
+
+> , https://www.youtube.com/@soulsgamedev
+> put this in our research queue and find better resources to make the game look better. we are still not quite where i want to be visually and graphically
+
+SD-166 · CONFIRMED request; ranking, fixes and standards PROPOSED · [Research and the research queue entry](../docs/research/2026-12-27-visual-uplift.md), [master list G14](../docs/plans/MASTER_LIST.md#g14--the-look-across-scenes), [Lenovo prompt 19](../docs/plans/astra/19-visual-uplift-on-the-lenovo.md). YouTube refused the cloud session, so the channel's videos are listed and watched in prompt 19 part D. Unity 6.7 (part F) waits on Paul's yes to install it on the Lenovo.
