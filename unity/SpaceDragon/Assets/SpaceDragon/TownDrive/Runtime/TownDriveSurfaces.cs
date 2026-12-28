@@ -24,9 +24,12 @@ namespace SpaceDragon.TownDrive.Runtime
         private Texture2D variation, mineral, relief;
         private bool disposed;
 
-        public TownDriveSurfaces(Transform host)
+        private readonly bool roadContrast;
+
+        public TownDriveSurfaces(Transform host, bool roadContrast = true)
         {
             if (!host) throw new ArgumentNullException(nameof(host));
+            this.roadContrast = roadContrast;
             weather = Resources.Load<Shader>("TownDriveSurfaces");
             try
             {
@@ -111,6 +114,7 @@ namespace SpaceDragon.TownDrive.Runtime
             layers.Add(finish, material);
             material.SetTexture("_Variation", variation);
             material.SetFloat("_Finish", (float)finish);
+            material.SetFloat("_RoadContrast", roadContrast && finish == Finish.Road ? 1f : 0f);
             return material;
         }
 

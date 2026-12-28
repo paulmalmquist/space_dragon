@@ -49,6 +49,10 @@ namespace SpaceDragon.TownDrive.Runtime
             nextCaptureAt = 0;
         }
 
+#if UNITY_STANDALONE_WIN && !UNITY_EDITOR
+        internal void RefreshForReview() => nextCaptureAt = 0;
+#endif
+
         /// <summary>Call once after car, camera and population presentation have their final pose.</summary>
         public void Tick(bool cabin, bool paused)
         {

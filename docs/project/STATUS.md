@@ -1,6 +1,8 @@
 # Current project state
 
-**December 27, 2026 · SD-168 · Windows preview verified.** [SKYLIGHT on the Lenovo](../reports/2026-12-27-town-drive-surfaces.md) passed 190 Unity checks and both routes. The original panes and mapped stucco are visible. Driving p95 rose from 7.34 to 7.76 ms with zero frames over 33 ms. Keep `-townSurfaces` opt-in pending better road shadows.
+**December 28, 2026 · SD-171 · CONFIRMED · in-progress.** Paul chose the [Town Drive surfaces as defaults](../decisions/2026-12-28-town-drive-defaults.md) with stronger road shadows and clearer lane markings. The [shared Lenovo checks](../reports/2026-12-28-town-drive-defaults.md) are pending.
+
+**December 27, 2026 · SD-168 · Windows preview verified.** [SKYLIGHT on the Lenovo](../reports/2026-12-27-town-drive-surfaces.md) passed 190 Unity checks and both routes. The original panes and mapped stucco are visible. Driving p95 rose from 7.34 to 7.76 ms with zero frames over 33 ms. SKYLIGHT required `-townSurfaces`.
 
 **December 27, 2026 · SD-167.** [Graphics and performance standards](../engineering/GRAPHICS_AND_PERFORMANCE.md) now cover LODs, trim sheets, material maps, lighting and frame pacing. [Evidence](../reports/2026-12-27-graphics-performance.md) includes a local Blender window study, four material checks and a reanalysis of earlier Windows driving logs. The active game and presets are unchanged.
 

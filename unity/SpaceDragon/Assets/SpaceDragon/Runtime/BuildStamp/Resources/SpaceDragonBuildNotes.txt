@@ -2,9 +2,11 @@
 # Each quality cycle that changes the game: pick a new code word, move the old one to
 # "earlier", set "since" and replace the list. Plain words, one change a line, at most 12.
 # Rules: docs/plans/quality-loop.md#code-words. Check: dotnet test tools/unity/buildstamp/tests
-code word: GRAVITY
+code word: DAYSTAR
 since: TETHER
-earlier: ECLIPSE, UMBRA, TETHER, SKYLIGHT, SUNBEAM, PERIGEE, STARDUST, NOVA, METEOR, HALO, APERTURE, BEACON, ECHO, SOLSTICE, DAYBREAK, SUNRISE, QUASAR, VECTOR, ZENITH, ORBIT, NEBULA, AURORA, PULSAR, COMET
+earlier: GRAVITY, ECLIPSE, UMBRA, TETHER, SKYLIGHT, SUNBEAM, PERIGEE, STARDUST, NOVA, METEOR, HALO, APERTURE, BEACON, ECHO, SOLSTICE, DAYBREAK, SUNRISE, QUASAR, VECTOR, ZENITH, ORBIT, NEBULA, AURORA, PULSAR, COMET
+- Town Drive: The new roads, lawns and house fronts are on every time you play.
+- Town Drive: Brighter lane lines stand out on damp roads. Shadows sit under nearby cars.
 - The Hum: The camera keeps people's faces in the picture and no longer cuts off heads.
 - The Hum: Lyla picks up each block and carries it in her hand. The blocks used to float ahead of her.
 - The Hum: Held hands stay together on the walk out and in the air.

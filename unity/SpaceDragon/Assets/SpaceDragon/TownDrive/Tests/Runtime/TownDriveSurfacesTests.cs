@@ -6,6 +6,37 @@ namespace SpaceDragon.TownDrive.Runtime.Tests
     public sealed class TownDriveSurfacesTests
     {
         [Test]
+        public void StoryAndStandaloneShareDefaultsAndIndependentRollbacks()
+        {
+            var normal = new TownDriveRoadLook(null, null, null);
+            Assert.That(normal.Ground && normal.Facades && normal.Contrast, Is.True);
+            var skylight = new TownDriveRoadLook(null, "1", "0");
+            Assert.That(skylight.Ground && skylight.Facades && !skylight.Contrast, Is.True);
+            var flat = new TownDriveRoadLook("0", "0", null);
+            Assert.That(!flat.Ground && !flat.Facades && flat.Contrast, Is.True);
+        }
+
+        [Test]
+        public void BothLaneColorsRemainMatteAndLit()
+        {
+            var paint = new Material(Shader.Find("Universal Render Pipeline/Lit"));
+            try
+            {
+                TownDriveAfterRain.LanePaint(paint, false);
+                Color white = paint.GetColor("_BaseColor");
+                TownDriveAfterRain.LanePaint(paint, true);
+                Color yellow = paint.GetColor("_BaseColor");
+                Assert.That(Mathf.Min(white.r, white.g, white.b), Is.GreaterThan(.90f));
+                Assert.That(yellow.r, Is.GreaterThan(.96f));
+                Assert.That(yellow.g, Is.GreaterThan(.78f));
+                Assert.That(yellow.b, Is.LessThan(.25f));
+                Assert.That(paint.GetFloat("_Smoothness"), Is.LessThan(.1f));
+                Assert.That(paint.IsKeywordEnabled("_EMISSION"), Is.False);
+            }
+            finally { Object.DestroyImmediate(paint); }
+        }
+
+        [Test]
         public void MappedRoadTexelsStayAlignedAcrossTurnsAndTileBoundaries()
         {
             var first = new TownDriveExperience.RoadTile();
@@ -138,6 +169,8 @@ namespace SpaceDragon.TownDrive.Runtime.Tests
                     surfaces.Apply(road.transform);
                     Assert.That(asphalt.sharedMaterials[0], Is.SameAs(scan));
                     Assert.That(asphalt.sharedMaterials.Length, Is.EqualTo(shader.isSupported ? 2 : 1));
+                    if (shader.isSupported)
+                        Assert.That(asphalt.sharedMaterials[1].GetFloat("_RoadContrast"), Is.EqualTo(1f));
                     Assert.That(scales.sharedMaterials, Is.EqualTo(new[] { nursery }));
                 }
                 Assert.That(asphalt.sharedMaterials, Is.EqualTo(new[] { scan }));

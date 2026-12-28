@@ -4,6 +4,14 @@ Write below in whatever order it occurs to you. Plain text is enough. You can al
 
 ## New thoughts
 
+### December 28, 2026 — Town Drive graphics defaults (SD-171)
+
+Owner, chat (Lenovo local date)
+
+> ok lets fix the shadows and lane contrast and make these graphics the default in the actual game. keep coordinating with the other sessions so we dont do redundant builds on the lenovo.
+
+**CONFIRMED · in-progress.** [Decision](../docs/decisions/2026-12-28-town-drive-defaults.md) · [Lenovo checks](../docs/reports/2026-12-28-town-drive-defaults.md). Correct road shadows and lane visibility, then make the SD-168 surfaces standard in Unity Town Drive, including Story. Share the Lenovo queue across sessions. The separate SD-169 house trials keep their existing settings.
+
 ### December 27, 2026 — Town Drive surfaces on the Lenovo (SD-168)
 
 Owner, chat (Lenovo local date)
@@ -14,7 +22,7 @@ Owner, chat (Lenovo local date)
 
 Use one shared Lenovo queue. Confirm both the standards and the new game code are ancestors of the build, then reuse the same player for the separate reviews.
 
-**CONFIRMED · verified preview.** [SD-167](../docs/engineering/GRAPHICS_AND_PERFORMANCE.md) reached `build/together` at `bf8a39a7`. The shared Lenovo queue preserved SUNBEAM `9f42c5d0` and verified [SKYLIGHT](../docs/reports/2026-12-27-town-drive-surfaces.md) `39d53006` after two visual corrections. Both routes passed. Settings stay opt-in pending better shadow contact.
+**CONFIRMED · verified preview.** [SD-167](../docs/engineering/GRAPHICS_AND_PERFORMANCE.md) reached `build/together` at `bf8a39a7`. The shared Lenovo queue preserved SUNBEAM `9f42c5d0` and verified [SKYLIGHT](../docs/reports/2026-12-27-town-drive-surfaces.md) `39d53006` after two visual corrections. Both routes passed. SKYLIGHT kept the preview optional. SD-171 supersedes that choice.
 
 ### December 27, 2026 — Graphics and performance standards (SD-167)
 

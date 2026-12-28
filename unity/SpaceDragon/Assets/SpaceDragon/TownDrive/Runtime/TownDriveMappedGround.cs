@@ -2,8 +2,34 @@ using UnityEngine;
 
 namespace SpaceDragon.TownDrive.Runtime
 {
+    // Same default for Story, standalone and WebGL. Desktop comparisons can
+    // independently restore the previous lighting, pavement or buildings.
+    internal readonly struct TownDriveRoadLook
+    {
+        internal readonly bool Ground, Facades, Contrast;
+
+        internal TownDriveRoadLook(string ground, string facades, string lighting)
+        {
+            Ground = ground != "0";
+            Facades = facades != "0";
+            Contrast = lighting != "0";
+        }
+
+        internal static TownDriveRoadLook Read()
+        {
+#if UNITY_WEBGL && !UNITY_EDITOR
+            return new TownDriveRoadLook(null, null, null);
+#else
+            return new TownDriveRoadLook(System.Environment.GetEnvironmentVariable("SD_TOWN_GROUND"),
+                System.Environment.GetEnvironmentVariable("SD_TOWN_FACADES"),
+                System.Environment.GetEnvironmentVariable("SD_TOWN_ROAD_LIGHTING"));
+#endif
+        }
+    }
+
     public sealed partial class TownDriveExperience
     {
+        private TownDriveRoadLook roadLook;
         const float MappedAsphaltMetres = 2.08f, MappedTurfMetres = 2.51f;
 
         // Called once during map installation, after the original road has
@@ -28,7 +54,11 @@ namespace SpaceDragon.TownDrive.Runtime
 
             // Match TownDriveProject.SurfaceTileMetres and the authored tint
             // of the open terrain. Keep each plain finish if its scan is absent.
-            if (road) asphalt = MappedScan(road);
+            if (road)
+            {
+                asphalt = MappedScan(road);
+                if (roadLook.Contrast && roadRank < 3) TownDriveAfterRain.MatteAsphalt(asphalt);
+            }
             if (turf) lawn = MappedScan(turf);
             Debug.Log($"Town Drive mapped ground | asphalt={asphalt.name} grass={lawn.name}", this);
 

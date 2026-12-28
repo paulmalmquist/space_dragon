@@ -4,6 +4,7 @@ Shader "Hidden/SpaceDragon/TownDriveSurfaces"
     {
         _Variation ("Aggregate, pits, stain, moisture", 2D) = "gray" {}
         _Finish ("Surface", Float) = 1
+        _RoadContrast ("Reduce sky glare on asphalt", Float) = 0
     }
     SubShader
     {
@@ -27,6 +28,7 @@ Shader "Hidden/SpaceDragon/TownDriveSurfaces"
 
             CBUFFER_START(UnityPerMaterial)
                 float _Finish;
+                float _RoadContrast;
             CBUFFER_END
             TEXTURE2D(_Variation);
             SAMPLER(sampler_Variation);
@@ -91,7 +93,7 @@ Shader "Hidden/SpaceDragon/TownDriveSurfaces"
                     half lip = abs(mottling.a - .49h);
                     half seam = (1 - smoothstep(.003h, .017h, lip)) *
                         smoothstep(.52h, .71h, broad.b) * (1 - smoothstep(64., 400., distance2));
-                    stain += .19h * seam + .055h * (1 - broad.b);
+                    stain += lerp(.19h, .06h, _RoadContrast) * seam + .055h * (1 - broad.b);
                     if (_Finish > 1.5 && _Finish < 2.5) water = .38h + .62h * water;
                     if (_Finish > 2.5)
                     {
@@ -103,8 +105,10 @@ Shader "Hidden/SpaceDragon/TownDriveSurfaces"
                         half spot = 1 - smoothstep(.055, .31, dot(oil, oil) + .13 * fine.a);
                         stain += within * spot * (.09h + .35h * mottling.g);
                     }
-                    sheen = top * water;
-                    stain += top * .20h * water;
+                    // Additive glints ignore cast shadows. Preserve moisture
+                    // through albedo on the driving surface and glints at edges.
+                    sheen = top * water * (1 - _RoadContrast);
+                    stain += top * lerp(.20h, .08h, _RoadContrast) * water;
                 }
                 else
                 {

@@ -34,24 +34,13 @@ namespace SpaceDragon.TownDrive.Runtime
             return TownDriveJson.Load(mapped ? mappedData : original);
         }
 
-        // An explicit 0 or 1 also lets us isolate each change in a matched player.
-        static bool PreviewSurface(string key)
-        {
-#if UNITY_WEBGL && !UNITY_EDITOR
-            return false;
-#else
-            string value = Environment.GetEnvironmentVariable(key);
-            if (!string.IsNullOrEmpty(value)) return value == "1";
-            return Array.IndexOf(Environment.GetCommandLineArgs(), "-townSurfaces") >= 0;
-#endif
-        }
-
         void InstallMap(TownDriveData data)
         {
             mapRoot = new GameObject("Town Drive · " + data.routeId).transform;
             mapRoot.SetParent(transform, true);
             bool mapped = data.schemaVersion == 2;
-            bool facades = PreviewSurface("SD_TOWN_FACADES");
+            bool facades = roadLook.Facades;
+            Debug.Log($"Town Drive surfaces | mapped={mapped} ground={roadLook.Ground} facades={facades} roadLighting={roadLook.Contrast}", this);
             bool signs = Environment.GetEnvironmentVariable("SD_TOWN_SIGNS") != "0";
             foreach (GameObject world in gameObject.scene.GetRootGameObjects())
             {
@@ -182,7 +171,7 @@ namespace SpaceDragon.TownDrive.Runtime
         void BuildMappedPavement(DriveRoute route, MappedScenery scenery, bool facades)
         {
             Material asphalt = MapFinish("505054"), lawn = MapFinish("748456");
-            bool continuous = PreviewSurface("SD_TOWN_GROUND");
+            bool continuous = roadLook.Ground;
             // Use the house's scanned pavement and turf wherever available.
             if (continuous) SelectMappedGround(ref asphalt, ref lawn);
             else foreach (var source in Resources.FindObjectsOfTypeAll<Material>())
@@ -200,8 +189,13 @@ namespace SpaceDragon.TownDrive.Runtime
             var ground = Tile(Vector3.zero, lawn);
             ground.GroundQuad(continuous, new Vector3(-4200,0,-4100), new Vector3(-4200,0,4000),
                 new Vector3(4000,0,4000), new Vector3(4000,0,-4100), MappedTurfMetres);
-            var white = MapFinish("E3E2DA");
-            var yellow = MapFinish("DBAB40");
+            var white = MapFinish(roadLook.Contrast ? "F5F5EB" : "E3E2DA");
+            var yellow = MapFinish(roadLook.Contrast ? "FCCE38" : "DBAB40");
+            if (roadLook.Contrast)
+            {
+                TownDriveAfterRain.LanePaint(white, false);
+                TownDriveAfterRain.LanePaint(yellow, true);
+            }
             foreach (var road in scenery.roads)
             {
                 for (int i = 1; i < road.points.Length; ++i)
@@ -332,7 +326,12 @@ namespace SpaceDragon.TownDrive.Runtime
                 var node = new GameObject("drive.mapped.tile");
                 node.transform.SetParent(mapRoot, false);
                 node.AddComponent<MeshFilter>().sharedMesh = mesh;
-                node.AddComponent<MeshRenderer>().sharedMaterial = tile.Key.Item3;
+                var renderer = node.AddComponent<MeshRenderer>();
+                renderer.sharedMaterial = tile.Key.Item3;
+                // Paint receives shadows from vehicles and trees, but the raised
+                // paint ribbon should never cast a second line onto the asphalt.
+                if (roadLook.Contrast && (tile.Key.Item3 == white || tile.Key.Item3 == yellow))
+                    renderer.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
             }
         }
         static Vector3 MapPoint(DrivePoint p, float y) => new Vector3((float)p.x,y,(float)p.z);
@@ -357,9 +356,12 @@ namespace SpaceDragon.TownDrive.Runtime
             }
             return kit.PlaceMapped(mapRoot, buildings, roads);
         }
-        static void Stripe(RoadTile tile, RouteSample p, RouteSample q, float offset)
-            => tile.Quad(MapPosition(p,offset-.055f,.06f),MapPosition(q,offset-.055f,.06f),
-                MapPosition(q,offset+.055f,.06f), MapPosition(p,offset+.055f,.06f));
+        void Stripe(RoadTile tile, RouteSample p, RouteSample q, float offset)
+        {
+            float half = roadLook.Contrast ? .075f : .055f;
+            tile.Quad(MapPosition(p,offset-half,.06f), MapPosition(q,offset-half,.06f),
+                MapPosition(q,offset+half,.06f), MapPosition(p,offset+half,.06f));
+        }
 
         void BuildMappedSignals(DriveRoute route)
         {

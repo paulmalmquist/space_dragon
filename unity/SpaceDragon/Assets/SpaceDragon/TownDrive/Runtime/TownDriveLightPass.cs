@@ -17,8 +17,11 @@ namespace SpaceDragon.TownDrive.Runtime
         private readonly TownDriveDaylight daylight;
         private float glow;
 
-        public TownDriveLightPass(Transform host, Transform van, Transform camera)
+        private readonly bool mappedRoad;
+
+        public TownDriveLightPass(Transform host, Transform van, Transform camera, bool mappedRoad = false)
         {
+            this.mappedRoad = mappedRoad;
             this.van = van;
             this.camera = camera;
             // Keep the imported body + four tyre mask, including its texture,
@@ -82,6 +85,8 @@ namespace SpaceDragon.TownDrive.Runtime
                 else
                 {
                     p.y = .035f + ApronLift(p);
+                    // Mapped asphalt sits at 50 mm and its paint at 60 mm.
+                    if (mappedRoad) p.y = Mathf.Max(p.y, .063f);
                     footprint.SetPositionAndRotation(p, Quaternion.AngleAxis(van.eulerAngles.y, Vector3.up) * flatRotation);
                 }
             }
