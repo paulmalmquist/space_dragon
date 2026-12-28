@@ -11,6 +11,19 @@ from tools.clip import lenovo
 
 
 class LenovoClipTests(unittest.TestCase):
+    def test_local_control_switches_stay_with_the_correct_scene(self):
+        for scene, option, flag in [("first-contact", "hands", "-storyOldMotion"),
+                                    ("town-drive", "street", "-oldStreetProps")]:
+            with self.subTest(scene=scene), tempfile.TemporaryDirectory() as tmp:
+                player = Path(tmp) / "Player.exe"
+                with patch.object(lenovo.film.subprocess, "Popen", side_effect=OSError("fixture")) as launch:
+                    with self.assertRaisesRegex(OSError, "fixture"):
+                        lenovo.film.record(player, Path(tmp), scene, 960, software=False, comparison=option)
+                    self.assertIn(flag, launch.call_args.args[0])
+                    with self.assertRaises(ValueError):
+                        lenovo.film.record(player, Path(tmp), "dogfight", 960, software=False, comparison=option)
+                    launch.assert_called_once()
+
     def test_the_whole_look_and_every_marker_survive_both_short_and_long_takes(self):
         for spacing in (200, 720):
             with self.subTest(spacing=spacing):

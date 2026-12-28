@@ -46,7 +46,8 @@ def chapter_windows(take):
 
     # Trim the longest handles first. Keep the scan, opening title and sunrise
     # intact, and at least a second following every other event.
-    keep = {"yard", "title", "day-2", "scan-tail", "scan-wing", "scan-legs"}
+    # Retain the full countdown for the matched old/new hand-motion review.
+    keep = {"yard", "title", "opening-room", "tower-built", "day-2", "scan-tail", "scan-wing", "scan-legs"}
     while length() > 10800:
         choices = [(n, name, side) for name, pair in windows.items() if name not in keep
                    for side, n in enumerate(pair) if n > side]
@@ -93,8 +94,12 @@ def main(argv=None):
     parser.add_argument("--out", required=True, type=Path)
     parser.add_argument("--player", type=Path)
     parser.add_argument("--width", type=int, default=960)
+    parser.add_argument("--compare-old", choices=("hands", "street"),
+                        help="Record the control take for The Hum or the original Town Drive")
     parser.add_argument("--resume", action="store_true", help="re-encode the same take without launching the player")
     args = parser.parse_args(argv)
+    if args.compare_old and {"hands": "the-hum", "street": "town-drive"}[args.compare_old] != args.route:
+        parser.error("Use hands with the-hum or street with town-drive")
     town = ROUTES[args.route]
     scene = "town-drive" if town else "first-contact"
     default = "TownDriveWindows/TownDrive.exe" if town else "FrontDoorWindows/SpaceDragonStory.exe"
@@ -106,6 +111,8 @@ def main(argv=None):
             not player.is_file() or player.suffix.lower() != ".exe"):
         parser.error("Expected the stamped Windows player for the requested revision")
     metadata = dict(build=stamp, route=args.route, playerSha256=hashlib.sha256(player.read_bytes()).hexdigest())
+    if args.compare_old:
+        metadata["comparison"] = args.compare_old
     identity = folder / "local-take.json"
     if args.resume:
         if read(identity) != metadata or not (folder / "take.json").is_file():
@@ -123,7 +130,8 @@ def main(argv=None):
         try:
             if town:
                 os.environ["SD_TOWN_MAP"] = town
-            film.record(player, folder, scene, args.width, software=False, game_mix=bool(town))
+            options = {"comparison": args.compare_old} if args.compare_old else {}
+            film.record(player, folder, scene, args.width, software=False, game_mix=bool(town), **options)
         finally:
             if previous is None:
                 os.environ.pop("SD_TOWN_MAP", None)
