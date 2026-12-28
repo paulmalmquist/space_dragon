@@ -116,7 +116,24 @@ namespace SpaceDragon.TownDrive.Runtime
                     for (int i=0; i<route.Data.sections.Length; i++)
                     {
                         var section = route.Data.sections[i];
-                        views.Add(($"section-{i:D2}",(section.startS+section.endS)*.5,0f));
+                        // A camera cut bypasses normal vehicle separation. Stay
+                        // in this section, moving the camera off occupied asphalt.
+                        double spot = (section.startS+section.endS)*.5;
+                        for (int step=0; step<12; step++)
+                        {
+                            double candidate = spot + (step%2==0 ? 1 : -1)*((step+1)/2)*6;
+                            if (candidate<=section.startS || candidate>=section.endS) continue;
+                            var at = route.LanePoseAt(candidate);
+                            bool clear = true;
+                            foreach (var car in session.Traffic.Vehicles)
+                            {
+                                var occupied = session.Traffic.Pose(car);
+                                double x = at.x-occupied.x, z = at.z-occupied.z;
+                                if (x*x+z*z < 36) { clear=false; break; }
+                            }
+                            if (clear) { spot=candidate; break; }
+                        }
+                        views.Add(($"section-{i:D2}",spot,0f));
                     }
             }
 #endif

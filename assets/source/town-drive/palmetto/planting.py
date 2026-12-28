@@ -56,21 +56,21 @@ def shoot(centre,kind):
              ("487838","366536","5a8943","838e41","789840","899b57"),
              ("437137","6a8d36","407438","578835","4c7228","758834"))[kind]
     base = centre + Vector((0,0,-.41))
-    for i in range(13 if kind != 2 else 19):
+    for i in range(24 if kind != 2 else 19):
         angle = i*2.399963
-        radius = .34*(u(.18,1)**.5)
+        radius = .35*(u(.09,1)**.5)
         crown = centre + Vector((cos(angle)*radius,u(-.21,.21),sin(angle)*radius*.90+.022))
         mid = base.lerp(crown,.6) + Vector((u(-.045,.045),0,u(-.04,.04)))
         stem(base,mid,.007)
         stem(mid,crown,.004)
-        for j in range(11):
+        for j in range(17 if kind != 2 else 11):
             ang = j*2.399963 + u(-.53,.53)
-            sub = crown + Vector((cos(ang),u(-1,1),sin(ang))) * u(.052,.126)
+            sub = crown + Vector((cos(ang),u(-1,1),sin(ang))) * u(.045,.144)
             stem(crown,sub,.0027)
             brightness = u(.47,1.11)*(.68+(sub.z-centre.z)*.77-(sub.y-centre.y)*.8)
-            for k in range(13):
+            for k in range(20 if kind != 2 else 13):
                 place = crown.lerp(sub, u(.16,1))
-                length = u(.031,.079) * (1.22 if kind == 1 else .95)
+                length = u(.013,.036) * (1.12 if kind == 1 else 1) if kind != 2 else u(.023,.06)
                 if (place-centre).length > .48: continue
                 leaf(place,ang+u(-1.6,1.6),length,length*u(.12,.34),rng.choice(tones),brightness*u(.62,1.52))
             if kind == 2 and j % 5 == 1 and sub.z-centre.z > -.24:

@@ -19,6 +19,8 @@ namespace SpaceDragon.TownDrive.Runtime
         [SerializeField] private Transform player;
         [SerializeField] private Camera mainCamera;
         [SerializeField] private MeshRenderer surface;
+        [SerializeField] private MeshRenderer panes;
+        private Material originalGlass;
         private readonly Plane[] viewPlanes = new Plane[6];
         private Camera captureCamera;
         private RenderTexture texture;
@@ -35,12 +37,13 @@ namespace SpaceDragon.TownDrive.Runtime
         public Vector3 CapturePosition => captureCamera != null ? captureCamera.transform.position :
             player != null ? player.TransformPoint(CameraLocalPosition) : Vector3.zero;
 
-        public void Configure(Transform car, Camera viewCamera, MeshRenderer mirrorSurface)
+        public void Configure(Transform car, Camera viewCamera, MeshRenderer mirrorSurface, MeshRenderer mirrorPanes = null)
         {
             ReleaseResources();
             player = car;
             mainCamera = viewCamera;
             surface = mirrorSurface;
+            panes = mirrorPanes;
             Captures = 0;
             LastCaptureMilliseconds = 0;
             Active = false;
@@ -59,7 +62,13 @@ namespace SpaceDragon.TownDrive.Runtime
             Active = false;
             // The generated overlay starts hidden. Cabin presentation owns its
             // visibility; a pause keeps the last image without issuing a capture.
-            if (surface != null) surface.enabled = cabin && isActiveAndEnabled;
+            bool visible = cabin && isActiveAndEnabled;
+            if (surface != null && surface.enabled != visible)
+            {
+                surface.enabled = visible;
+                if (visible) ShowPanes();
+                else RestorePanes();
+            }
             if (!isActiveAndEnabled || !cabin || paused) return;
             if (player == null || mainCamera == null || surface == null)
                 throw new InvalidOperationException("Town Drive rear view is missing its player, camera or mirror surface.");
@@ -148,14 +157,34 @@ namespace SpaceDragon.TownDrive.Runtime
             displayMaterial.SetTextureScale("_BaseMap", Vector2.one);
             displayMaterial.SetTextureOffset("_BaseMap", Vector2.zero);
             surface.sharedMaterial = displayMaterial;
+            ShowPanes();
             return true;
         }
 
-        private void OnDisable() { Active = false; }
+        private void ShowPanes()
+        {
+            if (!panes || !displayMaterial || originalGlass) return;
+            originalGlass = panes.sharedMaterial;
+            panes.sharedMaterial = displayMaterial;
+        }
+
+        private void RestorePanes()
+        {
+            if (panes && originalGlass && panes.sharedMaterial == displayMaterial) panes.sharedMaterial = originalGlass;
+            originalGlass = null;
+        }
+
+        private void OnDisable()
+        {
+            Active = false;
+            if (surface) surface.enabled = false;
+            RestorePanes();
+        }
         private void OnDestroy() { ReleaseResources(); }
         private void ReleaseResources()
         {
             Active = false;
+            RestorePanes();
             if (surface != null && displayMaterial != null && surface.sharedMaterial == displayMaterial)
                 surface.sharedMaterial = originalMaterial;
             if (captureCamera != null) DestroyOwned(captureCamera.gameObject);

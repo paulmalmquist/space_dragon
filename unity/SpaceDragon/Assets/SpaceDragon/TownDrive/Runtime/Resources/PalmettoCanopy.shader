@@ -32,9 +32,16 @@ Shader "Hidden/SpaceDragon/PalmettoCanopy"
         half3 Paint(Varyings i)
         {
             half4 spray = SAMPLE_TEXTURE2D(_Sprays, sampler_Sprays, i.uv);
-            if (i.uv.x < 0) return i.tint.rgb;
+            // Choose bark by its reserved UV interval. At a triangle edge
+            // a pixel centre may extrapolate a leaf UV slightly below zero.
+            if (i.uv.x < -.35)
+            {
+                half grain = frac(sin(dot(floor(i.world.xz*31) + floor(i.world.y*4)*.07,float2(12.91,78.12)))*137.7);
+                return i.tint.rgb * (.77h + .32h*grain);
+            }
             clip(spray.a - .24h);
-            return spray.rgb * i.tint.rgb;
+            half luminance = dot(spray.rgb,half3(.23h,.66h,.11h));
+            return lerp(spray.rgb,luminance.xxx,.19h) * half3(.94h,.99h,1.11h) * i.tint.rgb;
         }
         ENDHLSL
         Pass

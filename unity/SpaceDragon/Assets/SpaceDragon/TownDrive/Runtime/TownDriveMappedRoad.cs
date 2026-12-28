@@ -53,6 +53,7 @@ namespace SpaceDragon.TownDrive.Runtime
                 foreach (Transform child in world.transform)
                 {
                     string n = child.name;
+                    if (n == "TownDrive.Asset.home-neighborhood") TrimLegacyArterial(child);
                     if (n.StartsWith("TownDrive.Asset.road-chunk-", StringComparison.Ordinal) ||
                         n.StartsWith("TownDrive.Asset.junction.", StringComparison.Ordinal) ||
                         n == "TownDrive.Asset.terrain" || n == "TownDrive.RoadArt" ||
@@ -74,7 +75,7 @@ namespace SpaceDragon.TownDrive.Runtime
                 var scenery = JsonUtility.FromJson<MappedEnvelope>(mappedData.text).scenery;
                 var route = session.Simulation.Route;
                 BuildMappedPavement(route, scenery, facades);
-                BuildMappedSignals(route);
+                BuildMappedSignals(route, scenery);
                 DrawMappedDashboard(route, scenery);
             }
             if (signs) BuildMappedSigns(session.Simulation.Route);
@@ -217,24 +218,44 @@ namespace SpaceDragon.TownDrive.Runtime
                 var mid = MapPosition(a);
                 Tile(mid, asphalt).GroundQuad(continuous, MapPosition(a,-half), MapPosition(b,-end), MapPosition(b,end), MapPosition(a,half));
                 if (section.character == "neighborhood") continue;
-                // Break paint in intersections. Retain all lanes through bends.
-                bool intersection = false;
-                foreach (var t in route.Data.turns)
-                    if (a.s >= t.approachS - 2 && a.s < t.exitS) { intersection = true; break; }
-                if (intersection) continue;
-                if (!section.oneWay)
-                    foreach (float offset in new[] { -.12f, .12f })
-                        Stripe(Tile(mid, yellow), a, b, offset);
-                for (int lane = 1; lane < section.lanes; lane++)
+                // A single straight sample can extend hundreds of metres past
+                // the end of a turn. Clip paint at the actual junction limits,
+                // preserving the 12 m dash cadence across sample boundaries.
+                double start = a.s;
+                foreach (var turn in route.Data.turns)
                 {
-                    float offset = (float)(section.laneWidth * lane) - (section.oneWay ? half : 0);
-                    for (double s = Math.Floor(a.s / 12) * 12; s < b.s; s += 12)
+                    double stop = turn.approachS - 2;
+                    if (stop >= b.s) break;
+                    if (turn.exitS <= start) continue;
+                    if (stop > start) Paint(start, stop);
+                    start = turn.exitS;
+                    if (start >= b.s) break;
+                }
+                if (start < b.s) Paint(start, b.s);
+
+                void Paint(double from, double to)
+                {
+                    if (!section.oneWay)
                     {
-                        if (s + 3 <= a.s) continue;
-                        var p = route.PointAtDistance(Math.Max(s, a.s));
-                        var q = route.PointAtDistance(Math.Min(s + 3, b.s));
-                        Stripe(Tile(mid, white), p, q, offset);
-                        if (!section.oneWay) Stripe(Tile(mid, white), p, q, -offset);
+                        var first = from == a.s ? a : route.PointAtDistance(from);
+                        var last = to == b.s ? b : route.PointAtDistance(to);
+                        var tile = Tile(mid, yellow);
+                        Stripe(tile, first, last, -.12f);
+                        Stripe(tile, first, last, .12f);
+                    }
+                    if (section.lanes < 2) return;
+                    for (double s = Math.Floor(from / 12) * 12; s < to; s += 12)
+                    {
+                        if (s + 3 <= from) continue;
+                        var p = route.PointAtDistance(Math.Max(s, from));
+                        var q = route.PointAtDistance(Math.Min(s + 3, to));
+                        var tile = Tile(mid, white);
+                        for (int lane = 1; lane < section.lanes; lane++)
+                        {
+                            float offset = (float)(section.laneWidth * lane) - (section.oneWay ? half : 0);
+                            Stripe(tile, p, q, offset);
+                            if (!section.oneWay) Stripe(tile, p, q, -offset);
+                        }
                     }
                 }
             }
@@ -379,7 +400,40 @@ namespace SpaceDragon.TownDrive.Runtime
                 MapPosition(q,offset+half,.06f), MapPosition(p,offset+half,.06f));
         }
 
-        void BuildMappedSignals(DriveRoute route)
+        // At a junction the right verge of one approach can lie in a through
+        // lane on another. Check every carriageway, including side roads and
+        // the return leg, before choosing a foundation for the mast.
+        static bool ClearSignalFooting(DriveRoute route, MappedScenery scenery, double x, double z)
+        {
+            bool Hits(double ax, double az, double bx, double bz, double halfWidth)
+            {
+                double radius = halfWidth + .8;
+                if (x < Math.Min(ax,bx) - radius || x > Math.Max(ax,bx) + radius ||
+                    z < Math.Min(az,bz) - radius || z > Math.Max(az,bz) + radius) return false;
+                double dx = bx - ax, dz = bz - az;
+                double t = ((x-ax)*dx + (z-az)*dz) / Math.Max(1e-9, dx*dx + dz*dz);
+                t = Math.Max(0, Math.Min(1,t));
+                double u = x - ax - t*dx, v = z - az - t*dz;
+                return u*u + v*v < radius*radius;
+            }
+            var samples = route.Data.samples;
+            for (int i = 1; i < samples.Length; i++)
+            {
+                var a = samples[i-1]; var b = samples[i];
+                double half = Math.Max(DriveRoute.RoadHalfWidth(route.Data.sections[a.sectionIndex]),
+                                       DriveRoute.RoadHalfWidth(route.Data.sections[b.sectionIndex]));
+                if (Hits(a.x,a.z,b.x,b.z,half)) return false;
+            }
+            foreach (var road in scenery.roads)
+                for (int i = 1; i < road.points.Length; i++)
+                {
+                    var a = road.points[i-1]; var b = road.points[i];
+                    if (Hits(a.x,a.z,b.x,b.z,road.width*.5)) return false;
+                }
+            return true;
+        }
+
+        void BuildMappedSignals(DriveRoute route, MappedScenery scenery)
         {
             var metal = MapFinish("797A74"); var black = MapFinish("25272A");
             for (int i = 0; i < session.Traffic.Signals.Length; i++)
@@ -390,7 +444,21 @@ namespace SpaceDragon.TownDrive.Runtime
                 float edge = (float)DriveRoute.RoadHalfWidth(route.Data.sections[p.sectionIndex]);
                 p.x += Math.Sin(p.yaw) * 12; p.z += Math.Cos(p.yaw) * 12;
                 var pole = MapAnchor("drive.mapped.mast", p, 0, RoadSurface);
-                MapShape(PrimitiveType.Cylinder, pole, "post", new Vector3(edge + 1,3.5f,0), new Vector3(.21f,3.5f,.21f),metal);
+                // Move just the post back along the shoulder. A return beam
+                // keeps the lights and overhead name at their original station.
+                float setback = 0;
+                double sin = Math.Sin(p.yaw), cos = Math.Cos(p.yaw);
+                for (float back = 0; back <= 12; back += .5f)
+                {
+                    if (!ClearSignalFooting(route, scenery, p.x + (edge+1)*cos - back*sin,
+                                                            p.z - (edge+1)*sin - back*cos)) continue;
+                    setback = back;
+                    break;
+                }
+                MapShape(PrimitiveType.Cylinder, pole, "post", new Vector3(edge + 1,3.5f,-setback), new Vector3(.21f,3.5f,.21f),metal);
+                if (setback > 0)
+                    MapShape(PrimitiveType.Cube,pole,"return beam",new Vector3(edge + 1,7,-setback/2),
+                        new Vector3(.18f,.2f,setback + .15f),metal);
                 MapShape(PrimitiveType.Cube, pole, "arm", new Vector3(.5f,7,0),new Vector3(2*edge+1,.15f,.15f),metal);
                 var head = MapAnchor("drive.mapped.signal",p,0,RoadSurface + 6.36f);
                 MapShape(PrimitiveType.Cube,head,"drive.mapped.signal-head",Vector3.zero,new Vector3(.42f,1.24f,.31f),black);

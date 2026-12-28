@@ -15,7 +15,7 @@ namespace SpaceDragon.TownDrive.Editor
         public const string CabinArtRoot = Generated + "/CabinArt";
         [Serializable] public sealed class CabinArtReceipt
         {
-            public string result = "Succeeded", scope = "Original procedural leather/plastic/textile microstructure and live rear-camera-style mirror. Source geometry and driving state retained.";
+            public string result = "Succeeded", scope = "Cabin grain, remounted rear-view stem and live rear-camera image shared by the three mirrors. Source assets and driving state retained.";
             public int renderers, materials;
             public TownDriveSurfaceMeshEvidence[] meshes;
         }
@@ -84,9 +84,58 @@ namespace SpaceDragon.TownDrive.Editor
             if (mirrorMaterial == null) { mirrorMaterial = new Material(Shader.Find("Universal Render Pipeline/Unlit")); AssetDatabase.CreateAsset(mirrorMaterial, materialPath); }
             mirrorMaterial.name = "TownDrive.LiveRearView"; mirrorMaterial.SetColor("_BaseColor", Color.white); EditorUtility.SetDirty(mirrorMaterial);
             surface.sharedMaterial = mirrorMaterial; surface.enabled = false;
-            player.AddComponent<TownDriveRearView>().Configure(player.transform, mainCamera, surface);
+            player.AddComponent<TownDriveRearView>().Configure(player.transform, mainCamera, surface, PrepareMirrors(player));
             Directory.CreateDirectory("Builds");
             File.WriteAllText("Builds/town-drive-cabin-art-receipt.json", JsonUtility.ToJson(new CabinArtReceipt { renderers = changed, materials = materials.Count, meshes = records.ToArray() }, true));
+        }
+
+        static MeshRenderer PrepareMirrors(GameObject player)
+        {
+            // Only edit scene derivatives. Both parts are baked in vehicle coordinates.
+            Mesh Copy(string part, out MeshFilter filter)
+            {
+                filter = FindUnique(player, "drive.car.batch.drive.car.detailed.drive.car." + part).GetComponent<MeshFilter>();
+                string path = CabinArtRoot + "/Meshes/Mirror-" + part + ".asset";
+                var mesh = AssetDatabase.LoadAssetAtPath<Mesh>(path);
+                if (!mesh) { mesh = Object.Instantiate(filter.sharedMesh); AssetDatabase.CreateAsset(mesh, path); }
+                else EditorUtility.CopySerialized(filter.sharedMesh, mesh);
+                filter.sharedMesh = mesh;
+                PrefabUtility.RecordPrefabInstancePropertyModifications(filter);
+                EditorUtility.SetDirty(mesh);
+                return mesh;
+            }
+
+            // The legacy GLB has a capped 12 mm radius tube suspended in front of
+            // the glass. Seat its ends inside the windshield header and upper bezel.
+            var trim = Copy("black-trim", out _);
+            var vertices = trim.vertices;
+            var normals = trim.normals;
+            var oldTop = new Vector3(0, 1.67f, .82f);
+            var oldBase = new Vector3(0, 1.55f, 1.05f);
+            var top = new Vector3(0, 1.727f, .78f);
+            var foot = new Vector3(0, 1.586f, 1.046f);
+            var rotate = Quaternion.FromToRotation(oldTop - oldBase, top - foot);
+            for (int i = 0; i < vertices.Length; i++)
+            {
+                var p = vertices[i];
+                if ((p - oldTop).sqrMagnitude < .013f * .013f) vertices[i] = top + rotate * (p - oldTop);
+                else if ((p - oldBase).sqrMagnitude < .013f * .013f) vertices[i] = foot + rotate * (p - oldBase);
+                else continue;
+                normals[i] = rotate * normals[i];
+            }
+            trim.vertices = vertices;
+            trim.normals = normals;
+
+            // One glass batch already contains all three panes. Reverse U as on the
+            // center display and crop the matching outside edges of the same capture.
+            var glass = Copy("mirror-glass", out var panes);
+            glass.uv = glass.vertices.Select(p => {
+                if (Mathf.Abs(p.x) < .5f) return new Vector2(.5f - p.x / .254f, .5f + (p.y - 1.55f) / .068f);
+                float side = Mathf.Sign(p.x);
+                float u = .5f - side * .26f - (p.x - side * 1.09f) * (.48f / .208f);
+                return new Vector2(u, .5f + (p.y - 1.20f) / .117f);
+            }).ToArray();
+            return panes.GetComponent<MeshRenderer>();
         }
 
         static float CabinTile(Material material)

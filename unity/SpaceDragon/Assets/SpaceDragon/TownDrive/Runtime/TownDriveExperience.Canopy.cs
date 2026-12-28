@@ -143,9 +143,9 @@ namespace SpaceDragon.TownDrive.Runtime
                 int kind = rng.Next(2);
                 var tint = new Color(Random(.69f,1),Random(.75f,1),Random(.69f,1));
                 var basePoint = p-Vector3.up*.09f;
-                var fork = p + (Vector3.up*Random(.22f,.36f)+CanopyPatch.Bearing(yaw)*.058f)*size;
+                var fork = p + (Vector3.up*Random(.18f,.34f)+CanopyPatch.Bearing(yaw)*.048f)*size;
                 var top = p + Vector3.up*size*.70f;
-                near.Stem(basePoint,fork,size*.044f,size*.026f,7);
+                near.Stem(basePoint,fork,size*.029f,size*.019f,8);
                 far.Stem(basePoint,top,size*.035f,size*.014f,4);
                 for (int j=0;j<4;j++)
                 {
@@ -157,10 +157,10 @@ namespace SpaceDragon.TownDrive.Runtime
                 {
                     float a = yaw+j*2.4f;
                     var ray = CanopyPatch.Bearing(a);
-                    var branch = fork + ray*width*.128f + Vector3.up*size*Random(.10f,.21f);
-                    var tip = p + ray*width*Random(.18f,.34f) + Vector3.up*size*Random(.52f,.84f);
-                    near.Stem(fork,branch,size*.022f,size*.014f,4);
-                    near.Stem(branch,tip,size*.014f,size*.005f,3);
+                    var branch = fork + ray*width*.101f + Vector3.up*size*Random(.06f,.24f);
+                    var tip = p + ray*width*Random(.13f,.39f) + Vector3.up*size*Random(.49f,.86f);
+                    near.Stem(fork,branch,size*.014f,size*.0085f,4);
+                    near.Stem(branch,tip,size*.0085f,size*.003f,3);
                     near.Spray(tip,a+1.57f,width*.57f,size*.52f,tint,kind,true);
                     near.Spray(tip,a+.2f,width*.46f,size*.51f,tint,kind,false);
                 }
@@ -251,6 +251,37 @@ namespace SpaceDragon.TownDrive.Runtime
                 renderer.sharedMaterial = material;
                 renderer.shadowCastingMode = near ? ShadowCastingMode.TwoSided : ShadowCastingMode.Off;
                 return renderer;
+            }
+            // Keep a second irregular tree line behind the outside of tight
+            // turns. Parallel or tiny connector lanes leave wedges between
+            // the normal roadside rows along the two approach directions.
+            for (double along=0; along<route.Length; along+=175)
+            {
+                var center = route.PointAtDistance(along);
+                for (int ring=0; ring<2; ring++)
+                {
+                    float radius = ring==0 ? 126 : 169;
+                    for (int i=0; i<36; i++)
+                    {
+                        var point = MapPosition(center,0,0) + CanopyPatch.Bearing(i*2.4f)*Random(radius-18,radius+18);
+                        if (!space.Free(point) || point.sqrMagnitude < 10000) continue;
+                        var street = route.Nearest(point.x,point.z);
+                        if (street.distance < 55) continue;
+                        var height = Random(9,18);
+                        var tone = new Color(Random(.61f,.82f),Random(.66f,.91f),Random(.70f,.94f));
+                        var group = Cell(point);
+                        var crown = point + Vector3.up*height*.42f;
+                        float angle = Random(0,6.28f);
+                        for (int k=0;k<3;k++)
+                        {
+                            float width=height*Random(1.45f,2.06f);
+                            group.near.Spray(crown,angle+k*1.047f,width,height*1.51f,tone,k%2,false);
+                            group.far.Spray(crown,angle+k*1.047f,width,height*1.51f,tone,k%2,false);
+                        }
+                        space.Reserve(new Bounds(point,Vector3.one*13));
+                        trees++;
+                    }
+                }
             }
             foreach (var pair in patches)
             {
