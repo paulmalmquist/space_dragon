@@ -5,6 +5,8 @@
 **Decided by:** the owner, in the Space Dragon chat  
 **Scope:** story documentation and PROPOSED design notes. Nothing playable, no Unity project, no asset and no build changes with this record.
 
+**Superseded in part, December 28 ([SD-178](2026-12-28-the-dragon-family-size-and-freedom.md#food-out-of-thin-air-sd-177)):** Paul: "No they are the way you recharge between missions and stock up before you leave. Anything while out requires gathering and crafting". The dragon's food now recharges everyone and stocks the bag; combining what's gathered into sustenance and power-ups happens out on the mission. Gathering walks stay.
+
 ## What the owner said
 
 Verbatim, 10:12 a.m.:

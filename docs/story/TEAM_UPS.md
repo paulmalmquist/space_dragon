@@ -75,15 +75,17 @@
 
 - **Who hands them out.** On a mission, Maria offers them: automatically as a sidekick when someone's low, or with a tap on a family member when she's the leader.
 - **When Mom stays home,** she packs the bag before they go: "Mama packed you snacks." So the party always has a few, whoever's leading.
-- **Refills** at home, and aboard the dragon. From the Market Moon on, the galley fills it (below).
+- **Refills** at home, and aboard the dragon, from the dragon's food: Maria stocks the bag before the party leaves (SD-178, Paul, December 28: "they are the way you recharge between missions and stock up before you leave"). Out on a mission, the bag only grows by gathering and crafting.
 - **From the Market Moon on,** her charms power them up. For example, *Undara* turns a brave sticker into a floating water bubble.
 - **Guardrails:**
   - No fail state: the items make things easier and faster, never possible-or-not.
   - Story progress never depends on them.
-  - The snacks are plain, generic and healthy, with no brands.
+  - The food is plain and generic, with no brands. The kids' standing order from the dragon is chicken fingers and French fries, then ice cream (SD-177); that's the joke, and nothing comments on it.
   - Nothing tracks or teaches eating.
 
 ## The galley: where the bag gets filled (SD-144)
+
+**Updated December 28 (SD-178, CONFIRMED):** the dragon's food fills the bag and recharges everyone between missions; anything needed while out is gathered and crafted out there. So the crafting below moves from the galley to the field: the same picture recipes and kitchen jobs, done on the spot with what the party just found (PROPOSED: Maria's pouch opens into a small pocket workbench). Whether things gathered on a walk can also be crafted aboard afterwards is OPEN.
 
 **CONFIRMED:** aboard the ship, Mom and the kids combine the elements and minerals they find on the planets to make sustenance and power-ups. These can be gentle, low-drama missions that get the family acquainted with each world. [Decision](../decisions/2026-12-20-the-galley-and-gathering-walks.md).
 
@@ -95,7 +97,7 @@
   - **sustenance**, the health packs for Mama's bag;
   - or a **power-up**, a buff flavored by that world's element.
 - **It's a job aboard** (SD-133), so whoever isn't on the next mission can be in the galley.
-- **The dragon's food is different (SD-177, December 28).** The dragon can make any everyday food out of nothing, and the kids always ask for chicken fingers and French fries. That food never refills the bag or gives a power-up, so the galley's gathered recipes keep their job ([how it fits](../decisions/2026-12-28-the-dragon-family-size-and-freedom.md#food-out-of-thin-air-sd-177)).
+- **The dragon's food and the field (SD-177 and SD-178, December 28).** Aboard, the dragon makes any food out of nothing, and the kids always ask for chicken fingers and French fries. His food is how everyone recharges between missions and how Maria stocks the bag before they leave. Paul: "Anything while out requires gathering and crafting." So once a party is out, what they gather on that world is crafted there, on the spot, and that's the only way to get more ([how it fits](../decisions/2026-12-28-the-dragon-family-size-and-freedom.md#food-out-of-thin-air-sd-177)).
 - **Learning, softly.** Counting scoops and sorting by color can be an optional learning stop. Help is always there, and nothing is graded.
 
 | World | Found on gathering walks | Galley recipes (placeholders) |

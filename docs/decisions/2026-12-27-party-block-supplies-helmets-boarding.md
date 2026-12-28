@@ -27,6 +27,7 @@ The same message also asked for the Town Drive prologue and map. Another thread 
 - **Rule:** before every field mission, Maria packs the bag. She packs it whether she goes or stays home, which matches [Mama's bag](../story/TEAM_UPS.md#mamas-bag-sd-142) ("Mama packed you snacks").
 - **Built:** [MissionSupplies.cs](../../unity/SpaceDragon/Assets/SpaceDragon/Campaign/Core/MissionSupplies.cs), engine-free, with [tests](../../tools/unity/campaign/tests/MissionSuppliesTests.cs). The items are Mama's bag's PROPOSED list.
 - **Numbers (PROPOSED):** six slots, at most three of any item and one hug. After ten idle seconds Maria packs a balanced bag herself: three health packs, a brave sticker, a juice box and a hug. That counts as help, not as the player's own packing.
+- **Where the food comes from (SD-178, December 28):** the dragon's food. Maria stocks the bag from it before the party leaves, and coming back aboard recharges everyone. Out on a mission, more comes only from gathering and crafting. `MissionSupplies` already holds the before-you-leave rule and needs no change; the recharge and the field crafting are not built.
 - **Holds:** packing never stops a mission. No mission needs any item. Setting off twice can't double the bag. A bonk puts the bag back as it was at the start of the phase, so nothing is lost. The bag saves as one line and reloads exactly. Packing is pictures and sounds, with nothing to read.
 
 ### SD-163 · Helmets on everyone, sleek rather than toy-like

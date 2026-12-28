@@ -1,7 +1,7 @@
 # Decision: the dragon is family, has a size, and goes free at the end
 
 **Date:** December 28, 2026 (America/New_York)  
-**Tracking:** SD-174 (family member, size and riding) · SD-175 (Morrow's brother, and his freedom starts the final fight) · SD-177 (food out of thin air, added 2:31 PM) · [Inbox](../../ideas/INBOX.md#december-28-2026--the-dragon-is-family-and-goes-free-sd-174-sd-175) · [Master list G16](../plans/MASTER_LIST.md#g16--the-dragon-size-inside-and-riding) and [G15](../plans/MASTER_LIST.md#g15--the-finale-morrow)  
+**Tracking:** SD-174 (family member, size and riding) · SD-175 (Morrow's brother, and his freedom starts the final fight) · SD-177 (food out of thin air, added 2:31 PM) · SD-178 (his food is how you recharge and stock up; out on a mission, you gather and craft) · [Inbox](../../ideas/INBOX.md#december-28-2026--the-dragon-is-family-and-goes-free-sd-174-sd-175) · [Master list G16](../plans/MASTER_LIST.md#g16--the-dragon-size-inside-and-riding) and [G15](../plans/MASTER_LIST.md#g15--the-finale-morrow)  
 **Authority:** CONFIRMED for Paul's words below. The numbers in the size spec, who frees the dragon, how, and where it falls in the secret act are PROPOSED.
 
 ## What Paul said (CONFIRMED)
@@ -88,10 +88,14 @@ Two ride at the neck. The other three fly around him, and anyone can leap off to
 
 **CONFIRMED (Paul, December 28, 2:31 PM ET):** "The dragon can materialize any food and the kids request their usual staples as an inside joke (chicken fingers and French fries) ice cream etc"
 
-**How it fits (PROPOSED):**
+**Corrected by Paul (December 28, 2:50 PM ET, SD-178, CONFIRMED),** when the first draft said the dragon's food never refills anything:
 
-- **Two kinds of food aboard.** The dragon makes everyday food out of nothing, whatever anyone asks for. The galley (SD-144, CONFIRMED) stays where Maria and the kids cook what they gathered on each world into sustenance for Mama's bag and power-ups. The dragon's food never gives a power-up or refills the bag, so gathering walks and the galley keep their job.
-- **Why it isn't Morrow's kind of help.** Morrow's machines do everything for you. The dragon will make anything, but what he likes best is what the family made by hand: the first thing he ever ate was Luna's toffee. The joke shows that every time.
+> No they are the way you recharge between missions and stock up before you leave. Anything while out requires gathering and crafting
+
+**How it fits (PROPOSED around those words):**
+
+- **The dragon is where you recharge and stock up (SD-178).** Between missions, aboard, his food is how everyone recharges: back aboard, every suit's energy goes back to full and anyone bonked is up again. Before the party leaves, Maria stocks Mama's bag from it (SD-162's packing, with the dragon's food in the bag). Out on a mission, nothing comes from the dragon. Anything more has to be gathered and crafted out there, from what that world has (SD-144's elements and minerals).
+- **Why it isn't Morrow's kind of help.** Morrow's machines do everything for you. The dragon looks after the family at home base, but once they're out, the doing is theirs: gathering, crafting, sharing. And what he likes best is what the family made by hand: the first thing he ever ate was Luna's toffee.
 - **The joke.** The kids ask for the same things every time, chicken fingers and French fries, then ice cream, even on a world with a thousand new foods. Somebody grown-up always suggests something new. It always comes out chicken fingers anyway.
 - **In the cabin.** It appears on the galley counter (the size spec's counter, from 7.4 m back) with a soft chime from the Core, in under a second. No buttons and nothing to read: a kid says it, or picks a picture.
 
