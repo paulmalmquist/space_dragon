@@ -2178,3 +2178,11 @@ SD-166 · CONFIRMED request; ranking, fixes and standards PROPOSED · [Research 
 > Yes, add Unity 6.7
 
 Part F now installs it beside 6.6 and switches the project only after the checks and fixed views pass.
+
+## December 27, 2026 · Judge every new clip (SD-169)
+
+Paul, typed into a Claude Code session:
+
+> Repo space_dragon, branch build/together. Don't open the Unity editor while Codex is using it. Each time a new clip lands on lenovo/results under docs/reports/clips, pull frames from it, judge signs, lighting, materials and motion against real references and docs/plans/MASTER_LIST.md, and write the worst five fixes into docs/plans/quality-loop.md under the scene's name. Fix the ones that need no Unity, run the checks and merge to build/together. Never touch main.
+
+SD-169 · CONFIRMED standing request; the rankings and fixes are PROPOSED · The lists are under [Scene reviews](../docs/plans/quality-loop.md#scene-reviews). The [first review](../docs/reports/2026-12-28-clip-review/README.md) covers The Hum, the Dogfight, boarding and Town Drive. Next: the Lenovo films the looks that are off, they go to a vote, and each new clip replaces its scene's list.

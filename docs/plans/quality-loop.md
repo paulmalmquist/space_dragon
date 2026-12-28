@@ -4,7 +4,7 @@
 
 A fresh session picks the work up from this page. Read it first, then the newest entry in the log at the bottom.
 
-**Since December 27, every cycle works from the [master list](MASTER_LIST.md).** Paul asked for "measurable progress and standards" tied to his story and vision. The master list names every play and review environment, breaks each into parts with a number to reach, and ranks the gaps. The backlog below is kept as history and for jobs that only the Lenovo can do.
+**Since December 27, every cycle works from the [master list](MASTER_LIST.md).** Paul asked for "measurable progress and standards" tied to his story and vision. The master list names every play and review environment, breaks each into parts with a number to reach, and ranks the gaps. The backlog below is kept as history and for jobs that only the Lenovo can do. What's worst in each scene's newest clip is under [Scene reviews](#scene-reviews).
 
 ## Cloud build budget
 
@@ -51,6 +51,8 @@ Newest last. Keep each entry here until the log identifies the successful build 
 | December 28 | PERIGEE · [DF-16](MASTER_LIST.md#g5--dogfight). The camera turns back to the dragon gently after boarding, no flick at the hatch. On the Lenovo in [prompt 21](astra/21-gentle-boarding-return.md) | Windows x64 (Dogfight route) | Waiting |
 | December 27 | SUNBEAM · [SD-168](../reports/2026-12-27-town-drive-surfaces.md). Town Drive windows and mapped road, grass and trim preview with `-townSurfaces` | Windows x64 (Town Drive) | Waiting |
 | December 27 | SKYLIGHT · [SD-168](../reports/2026-12-27-town-drive-surfaces.md). Align the preview panes to the imported houses and bind finished stucco | Windows x64 (Story and Town Drive) | Waiting |
+| December 28 | ECLIPSE · [HUM-15](MASTER_LIST.md#g1--chapter-one-the-hum). The Hum's camera keeps everyone's eyes in the picture | Windows x64 and WebGL (The Hum) | Waiting |
+| December 28 | Looks that are off, to film beside the default and vote on: The Hum's `-storyNewLooks all` ([HUM-16](MASTER_LIST.md#g1--chapter-one-the-hum)) and the Dogfight's `-dogfightNewLooks all` ([DF-12](MASTER_LIST.md#g5--dogfight)). They need no build of their own | Windows x64 (The Hum, Dogfight) | Waiting |
 
 Already built, so not waiting: NEBULA steering and the ECHO sound mix (Windows #4, filmed) and QUASAR's walk meter (an outside-Unity tool). QUASAR's street props are now listed above, since four won their vote.
 
@@ -166,6 +168,7 @@ Paul asked on December 26: "Ok in the test lab when I watch it.. can you put a c
 | PERIGEE | Dogfight: gentle turn home after boarding (DF-16), December 28 | STARDUST | Waiting ([prompt 21](astra/21-gentle-boarding-return.md)) |
 | SUNBEAM | Town Drive surface preview (SD-168), December 28 UTC | STARDUST | [Lenovo](../reports/2026-12-27-town-drive-surfaces.md) · built 9f42c5d0, 189 tests and both journeys passed. Keep opt-in |
 | SKYLIGHT | Town Drive pane and stucco correction (SD-168), December 28 UTC | SUNBEAM | [Lenovo](../reports/2026-12-27-town-drive-surfaces.md) · 39d53006, 190 tests and both journeys passed. Opt-in. SUNBEAM archived |
+| ECLIPSE | [The Hum's camera keeps everyone's eyes in the picture](../reports/2026-12-28-clip-review/README.md) (HUM-15), December 28 | SKYLIGHT | Waiting |
 
 ## The before-and-after clip
 
@@ -175,6 +178,68 @@ Paul said yes on December 26 to a 30-second side by side for each build. **Every
 - **The Lenovo** makes the clip after every Dogfight rebuild, with [prompt 13](astra/13-build-clip-on-the-lenovo.md), and pushes a line about it to `lenovo/results`.
 - **Telling the channel:** a cycle that changed the Dogfight says the clip is waiting on the next Lenovo rebuild. Once a Lenovo line names a side by side, the channel tells Paul what to look for in it, with the code words and the link.
 - **Where it goes:** on the public `lenovo/results` branch, under `docs/reports/clips`, with a list Paul opens on his phone at https://github.com/paulmalmquist/space_dragon/tree/lenovo/results/docs/reports/clips. Asked whether clips could go on the public repo, Paul said on December 26: "Don't care about privacy here".
+
+## Scene reviews
+
+Paul, December 27 (CONFIRMED, for every new clip):
+
+> Each time a new clip lands on lenovo/results under docs/reports/clips, pull frames from it, judge signs, lighting, materials and motion against real references and docs/plans/MASTER_LIST.md, and write the worst five fixes into docs/plans/quality-loop.md under the scene's name. Fix the ones that need no Unity, run the checks and merge to build/together. Never touch main.
+
+Worst first. A newer clip of the same scene replaces its list, and the log keeps what became of the old one. **Off** means written and tested outside Unity, and waiting to win a vote in a Windows player. Measurements, votes and sources are in the [December 28 review](../reports/2026-12-28-clip-review/README.md).
+
+### The Hum
+
+[ECHO `e8cb95c`](https://github.com/paulmalmquist/space_dragon/tree/lenovo/results/docs/reports/clips/2026-12-27T07-42-09-368Z-ECHO-Unity-Windows-e8cb95c454fa-the-hum-60fps), 2:46.
+
+| | What's wrong, and when | What's real | The fix |
+| --- | --- | --- | --- |
+| 1 | Heads are cut off. Only legs show at 92 s, and a headless grown-up stands behind the kids at 142 s | Films frame people by their eyes | **On.** The camera tilts or widens to keep eyes in the picture. 8 of 56 shots lost somebody's for half a second or more, now 0 ([HUM-15](MASTER_LIST.md#g1--chapter-one-the-hum)) |
+| 2 | Palm shadows print sharp stripes on faces and clothes, 49 to 61 s and at 85 s | The moon is half a degree wide, so a leaf 12 m up has an edge about 11 cm soft, and thin leaves blur into dapples | **Off.** `-storyNewLooks moon` ([HUM-16](MASTER_LIST.md#g1--chapter-one-the-hum)) |
+| 3 | The pink puddle is flat, with a zigzag trail, 60 to 92 s | Thick liquid has a rounded edge that catches the light | **Off.** `-storyNewLooks puddle` |
+| 4 | From the air, the town is white boxes with the same lit window, and ball-shaped trees, 102 to 132 s | Roof tiles, stucco, and lights on in only some rooms | Needs new art, then the Lenovo ([VIS-05](MASTER_LIST.md#g14--the-look-across-scenes)) |
+| 5 | Boot flames are flat ribbons with square ends, 102 to 132 s | A flame has a hot core, narrows and fades out | **Off.** `-storyNewLooks flames` |
+
+Smaller: the moon is a plain white disc (110 to 114 s), the lampshades are pure white, and the space-bar picture covers Dad's head at 34 to 36 s.
+
+### Dogfight
+
+[METEOR `62ba3ea` beside `90d79ef`](https://github.com/paulmalmquist/space_dragon/tree/lenovo/results/docs/reports/clips/2026-12-28-meteor-62ba3ea-to-meteor-90d79ef), 30 s.
+
+| | What's wrong, and when | What's real | The fix |
+| --- | --- | --- | --- |
+| 1 | The dragon is almost black. It nearly disappears at 9 to 13 s and around 22 s | The sunlit Earth lights whatever faces it | **Off.** `-dogfightNewLooks earth`. In sketches, the part too dark to see falls from 37% to 23%, and from 54% to 35% in climbs ([DF-12](MASTER_LIST.md#g5--dogfight)) |
+| 2 | The Earth is dark and has no air | Blue haze thickens toward a thin, bright horizon | **Off,** in the same look. Up close the ground stays blurry until it has sharper pictures |
+| 3 | The ground never moves below, however fast the dragon flies | It passes at the ship's own speed | **Off.** `-dogfightNewLooks travel` |
+| 4 | The HUD's text is small and dim | Numbers you can read at a glance | The Lenovo's. Codex's branch is already changing this file |
+| 5 | Enemies are dots in orange diamonds, 200 to 490 m away, against a very purple sky | Space is close to black, with a real band of stars | [Prompt 19](astra/19-visual-uplift-on-the-lenovo.md) part E has the star map |
+
+Motion is fine: no repeated frames, and the camera pans at 0.71 picture widths a second at most (HALO's peak was 1.28).
+
+### Boarding
+
+[METEOR `90d79ef`](https://github.com/paulmalmquist/space_dragon/tree/lenovo/results/docs/reports/clips/2026-12-28-meteor-boarding-90d79ef), 36 s.
+
+| | What's wrong, and when | What's real | The fix |
+| --- | --- | --- | --- |
+| 1 | The enemy fighter is smooth black eggs with flat glowing discs, 9 to 16 s | Panel lines, vents and worn edges | A better model won its vote and is still off ([DF-08](MASTER_LIST.md#g5--dogfight)). Try `SD_NIGHT_MODELS=1` |
+| 2 | The break-up has sparks like planks and a flat ring, and the salvage cube pokes through the hull, 16.1 to 16.7 s | Sparks are thin, bright streaks | **Off.** `-dogfightNewLooks breakup` |
+| 3 | The flight home is a still picture for 179 frames, 74 of them in a row from 18.9 s | The ground passes below | **Off.** `-dogfightNewLooks travel` should fix it. Not filmed yet |
+| 4 | The camera whips round at the hatch, 3.4 picture widths a second at 21.4 s | The fastest pan in the flight clips is 1.28 | The Lenovo's, in [prompt 16](astra/16-boarding-and-party-guard.md) ([DF-16](MASTER_LIST.md#g5--dogfight)) |
+| 5 | The family member is a white capsule | A person in a suit | Waits for a suited figure, never a likeness |
+
+### Town Drive
+
+[ECHO `e8cb95c`](https://github.com/paulmalmquist/space_dragon/tree/lenovo/results/docs/reports/clips/2026-12-27T08-28-31-433Z-ECHO-Unity-Windows-e8cb95c454fa-town-drive-60fps), 2:57, on the old map. Checked against METEOR's [seven cabin views](https://github.com/paulmalmquist/space_dragon/blob/lenovo/results/docs/reports/2026-12-27-echo-street-review/README.md) of the mapped streets, which replace it. The Lenovo already has every fix here.
+
+| | What's wrong, and when | What's real | The fix |
+| --- | --- | --- | --- |
+| 1 | Traffic lights can't be read. Red is a dot one or two pixels wide, 44 to 50 s | Round signals are 8 or 12 inches across | **Replaced.** The mapped streets have full-size lenses, and METEOR's views show one clearly lit |
+| 2 | Flat light, with a dark blue sky against a white wall of haze | Warm sun, blue shade, and distance that fades into the sky | [Prompt 19](astra/19-visual-uplift-on-the-lenovo.md) parts A and C ([VIS-01, VIS-03](MASTER_LIST.md#g14--the-look-across-scenes)). The first height fog lost its vote and stays off |
+| 3 | Plain green ground, boxy buildings and angular trees. METEOR's views still have them | Worn verges, roof tiles, layered leaves | [VIS-02, VIS-05](MASTER_LIST.md#g14--the-look-across-scenes) and [TD-24](MASTER_LIST.md#g3--town-drive) |
+| 4 | Some of the sunlit road is blue, with 2.4 to 2.8 times as much blue light as red. Elsewhere it's 0.8 | Dry asphalt is gray | Probably the after-rain look (`TownDriveAfterRain.cs`) mirroring the sky. Not proven: photograph the same spot without it |
+| 5 | Wires glow white, letters are blocky, and ROAD CLOSED is gray on gray | Dark wires, painted signs | Dark wires and road edges won their vote. They're on in the Lenovo's next build, STARDUST, with real-size signs. The new road closure won one vote of two and stays off |
+
+Smaller: a gray box car fills the picture at 82 s, and some billboards are blank. The van's left mirror shows a flat blue panel. The minivan is protected, so that one is Paul's call.
 
 ## Backlog, Day 1 to Day 2 route first
 
@@ -188,9 +253,9 @@ Kept from December 25. The [gap table](MASTER_LIST.md#the-gap-table) now decides
 | 1 | Render settings above, as a "photoreal" look tier in the scene generators, switched off | Lenovo, prompt 11 | Written December 25 |
 | 2 | Connect the eight finished models through the slot list, and switch on the ones that win in the real game | Lenovo, prompt 11 | Written December 25 |
 | 3 | Fix what Monday's autopilot saw: the P that stays lit while driving, the road edge at the garden center turn, the small dark dragon in orbit, the color jump where the launch video cuts in | Lenovo, prompt 11 | Written December 25 |
-| 4 | A smoothness meter over the recorded hero, arena and drive runs, as a check that fails on new jumps | Cloud, `quality/smooth-meter` | Dogfight done December 26; Town Drive steering done December 27; drive look-around orbit, hero and arena next |
+| 4 | A smoothness meter over the recorded hero, arena and drive runs, as a check that fails on new jumps | Cloud, `quality/smooth-meter` | Dogfight done December 26. Town Drive steering and look-around, the family's walking, the Arena and the Playground done December 27. The Hum's camera done December 28. The house camera is next |
 | 4b | Motion on the Lenovo: interpolation, the camera spring, blends, foot sliding, frame pacing | Lenovo, prompt 11 | Written December 25 |
-| 4c | The street's poles, mailboxes and bins | Cloud, `art/street-props` | Next |
+| 4c | The street's poles, mailboxes and bins | Cloud, `art/street-props` | Done December 27: four on, the white fence off ([votes](../reports/2026-12-27-street-props/README.md)) |
 | 5 | A lighter shade tree | Cloud, `art/shade-tree` | Waiting |
 | 6 | New surfaces for the rescue pod, same shape and moving parts | Cloud, `art/pod-surfaces` | Waiting |
 | 7 | Free scanned skies for day and night in the house and street | Cloud for the files, Lenovo to connect | Waiting |
@@ -205,6 +270,8 @@ Every new file gets a line here and a `license.json` beside it. No license, no e
 
 | Date | Thing | Source | License |
 | --- | --- | --- | --- |
+| December 28 | The Hum's camera rule, palm shade, puddle and boot flames | Made in code: `StoryEye.cs`, `StoryShade.cs`, `StoryGoo.cs` and `StoryFx.cs`, no outside files | Original to this project |
+| December 28 | The Dogfight's light from the Earth, its air and passing ground, and thinner sparks | Made in code: `EarthSky.cs`, `EarthLight.cs`, `NearOrbitBackdrop.cs` and `KillSequenceVisual.cs`, no outside files | Original to this project |
 | December 27 | Town Drive mailbox, bin, street light, white fence and garden center fence | Made in Blender from code: `assets/source/night-shift/v1/street.py`, no outside files | Original to this project |
 | December 27 | The family's walking in chapter one: held feet, eased turns, even steps, soft changes, steady shoulders | Made in code: `StoryMoves.cs` and `StoryRig.Feet.cs`, no outside files | Original to this project |
 | December 26 | Dogfight armor panel seams, vents, shock rings, heat haze, retro jets and air brakes | Made in code: `SpacecraftWing.shader` and `WingPropulsion.cs`, no outside files | Original to this project |
