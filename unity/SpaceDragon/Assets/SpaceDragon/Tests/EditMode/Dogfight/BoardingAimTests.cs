@@ -36,6 +36,28 @@ namespace SpaceDragon.Dogfight.Tests
         static Vector3 Shown(Run run) => run.Boarding.Outside ? run.Boarding.Position
             : run.Dragon.Position + run.Dragon.Rotation * run.Boarding.Tuning.HatchOffset;
 
+        // At 240 Hz the scalar part of a small turn can round to 1. The vector
+        // still carries the turn. Read both parts as in the standalone meter,
+        // taking the short arc even if the quaternion changed sign.
+        static Vector3 AngularVelocity(Quaternion delta, float dt)
+        {
+            var v = new Vector3(delta.x, delta.y, delta.z);
+            float length = v.magnitude;
+            if (length == 0) return Vector3.zero;
+            float angle = 2 * Mathf.Atan2(length, Mathf.Abs(delta.w)) * Mathf.Rad2Deg;
+            return v * ((delta.w < 0 ? -angle : angle) / (length * dt));
+        }
+
+        [Test]
+        public void TheMeterResolvesTinyTurnsAt240Hz()
+        {
+            var turn = Quaternion.AngleAxis(.01f, Vector3.up);
+            var flipped = new Quaternion(-turn.x, -turn.y, -turn.z, -turn.w);
+            foreach (var delta in new[] { turn, flipped })
+                Assert.That(AngularVelocity(delta, 1f / 240).y, Is.EqualTo(2.4f).Within(.001f));
+            Assert.That(AngularVelocity(Quaternion.identity, 1f / 240), Is.EqualTo(Vector3.zero));
+        }
+
         internal static AimMeter Fly(Func<int, float> frame, bool calmAim = true)
         {
             var run = new Run();
@@ -59,10 +81,9 @@ namespace SpaceDragon.Dogfight.Tests
 
                 // The chase camera's own turning is the Dogfight's, measured elsewhere; this is only the handoff's.
                 Quaternion relative = Quaternion.Inverse(run.Chase.Rotation) * run.Camera.Rotation;
-                (relative * Quaternion.Inverse(lastRelative)).ToAngleAxis(out float angle, out Vector3 axis);
-                if (angle > 180) angle -= 360;
-                Vector3 omega = angle * axis / dt;
-                if (!FlightState.Finite(omega.x) || !FlightState.Finite(omega.y) || !FlightState.Finite(omega.z)) omega = Vector3.zero;
+                Vector3 omega = AngularVelocity(relative * Quaternion.Inverse(lastRelative), dt);
+                if (!FlightState.Finite(omega.x) || !FlightState.Finite(omega.y) || !FlightState.Finite(omega.z))
+                    Assert.Fail("Non-finite measured turn at frame " + i);
                 meter.TurnPeak = Math.Max(meter.TurnPeak, omega.magnitude);
                 if (stillComingHome)
                 {
@@ -112,7 +133,7 @@ namespace SpaceDragon.Dogfight.Tests
                 Assert.That(m.OffScreen, Is.EqualTo(0), $"suit off screen in {m.OffScreen} of {m.OutsideFrames} frames at {rate} Hz");
             }
             Assert.That(Fly(Uneven).OffScreen, Is.EqualTo(0), "uneven frames");
-            TestContext.Progress.WriteLine("Lowest suit in frame (-1 = bottom edge): " + Report(m => m.LowestInFrame));
+            TestContext.WriteLine("Lowest suit in frame (-1 = bottom edge): " + Report(m => m.LowestInFrame));
         }
 
         [Test]
@@ -121,8 +142,8 @@ namespace SpaceDragon.Dogfight.Tests
             var jolts = new List<float>();
             foreach (float rate in Rates) jolts.Add(Fly(_ => 1 / rate).ReturnTurnJolt);
             string all = string.Join(", ", jolts);
-            TestContext.Progress.WriteLine("Boarding return aim jolt, deg/s² at 30, 60, 144, 240 Hz: " + all + "; uneven " + Fly(Uneven).ReturnTurnJolt);
-            TestContext.Progress.WriteLine("Boarding return aim turn peak, deg/s: " + Report(m => m.ReturnTurnPeak) + "; whole run " + Report(m => m.TurnPeak));
+            TestContext.WriteLine("Boarding return aim jolt, deg/s² at 30, 60, 144, 240 Hz: " + all + "; uneven " + Fly(Uneven).ReturnTurnJolt);
+            TestContext.WriteLine("Boarding return aim turn peak, deg/s: " + Report(m => m.ReturnTurnPeak) + "; whole run " + Report(m => m.TurnPeak));
             Assert.That(jolts[3], Is.LessThan(jolts[1] * 1.25f), "240 Hz vs 60 Hz: " + all);
             Assert.That(Fly(Uneven).ReturnTurnJolt, Is.LessThan(jolts[1] * 2f), "uneven frames vs 60 Hz: " + all);
         }
@@ -132,7 +153,7 @@ namespace SpaceDragon.Dogfight.Tests
         {
             AimMeter calm = Fly(_ => 1 / 60f), old = Fly(_ => 1 / 60f, false);
             AimMeter calm240 = Fly(_ => 1 / 240f), old240 = Fly(_ => 1 / 240f, false);
-            TestContext.Progress.WriteLine($"Turn home at 60 Hz: peak {old.ReturnTurnPeak:0.0} -> {calm.ReturnTurnPeak:0.0} deg/s, jolt {old.ReturnTurnJolt:0} -> {calm.ReturnTurnJolt:0} deg/s²; " +
+            TestContext.WriteLine($"Turn home at 60 Hz: peak {old.ReturnTurnPeak:0.0} -> {calm.ReturnTurnPeak:0.0} deg/s, jolt {old.ReturnTurnJolt:0} -> {calm.ReturnTurnJolt:0} deg/s²; " +
                 $"at 240 Hz jolt {old240.ReturnTurnJolt:0} -> {calm240.ReturnTurnJolt:0}");
             Assert.That(calm.ReturnTurnPeak, Is.LessThan(old.ReturnTurnPeak * .95f), "turn home, deg/s");
             Assert.That(calm.ReturnTurnJolt, Is.LessThan(old.ReturnTurnJolt * .75f), "turn home jolt at 60 Hz, deg/s²");
