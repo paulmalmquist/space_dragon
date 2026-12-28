@@ -1,0 +1,426 @@
+{
+ "schema": 2,
+ "axes": "Unity after glTFast: +X garage, -Z street, +Y up; origin at the footprint centre on the ground",
+ "note": "SD-172 Tripo houses. Their colours are in their own textures, so the palettes and roof tints (copied from v1 so this source can stand alone) change nothing on them. turnChecked: tools/tripo turned each one to the garage-at-+X, street-at--Z rule and checked it in pictures, as the model has no named garage door.",
+ "sizes": [
+  {
+   "name": "compact",
+   "width": 15.65,
+   "depth": 12.25
+  },
+  {
+   "name": "standard",
+   "width": 18.5,
+   "depth": 14.0
+  }
+ ],
+ "palettes": [
+  {
+   "name": "ivory",
+   "stucco": [
+    0.731,
+    0.705,
+    0.646
+   ],
+   "band": [
+    0.855,
+    0.837,
+    0.792
+   ],
+   "trim": [
+    0.817,
+    0.817,
+    0.8
+   ],
+   "door": [
+    0.2,
+    0.14,
+    0.1
+   ],
+   "shutter": [
+    0.3,
+    0.36,
+    0.33
+   ]
+  },
+  {
+   "name": "sand",
+   "stucco": [
+    0.68,
+    0.612,
+    0.51
+   ],
+   "band": [
+    0.828,
+    0.792,
+    0.72
+   ],
+   "trim": [
+    0.826,
+    0.817,
+    0.791
+   ],
+   "door": [
+    0.33,
+    0.19,
+    0.11
+   ],
+   "shutter": [
+    0.42,
+    0.3,
+    0.22
+   ]
+  },
+  {
+   "name": "sage",
+   "stucco": [
+    0.57,
+    0.603,
+    0.527
+   ],
+   "band": [
+    0.81,
+    0.81,
+    0.765
+   ],
+   "trim": [
+    0.826,
+    0.826,
+    0.808
+   ],
+   "door": [
+    0.14,
+    0.2,
+    0.25
+   ],
+   "shutter": [
+    0.22,
+    0.3,
+    0.3
+   ]
+  },
+  {
+   "name": "butter",
+   "stucco": [
+    0.765,
+    0.714,
+    0.544
+   ],
+   "band": [
+    0.873,
+    0.855,
+    0.792
+   ],
+   "trim": [
+    0.834,
+    0.834,
+    0.817
+   ],
+   "door": [
+    0.12,
+    0.24,
+    0.34
+   ],
+   "shutter": [
+    0.16,
+    0.3,
+    0.4
+   ]
+  },
+  {
+   "name": "grey",
+   "stucco": [
+    0.595,
+    0.595,
+    0.578
+   ],
+   "band": [
+    0.792,
+    0.792,
+    0.774
+   ],
+   "trim": [
+    0.826,
+    0.826,
+    0.826
+   ],
+   "door": [
+    0.1,
+    0.1,
+    0.11
+   ],
+   "shutter": [
+    0.12,
+    0.13,
+    0.15
+   ]
+  },
+  {
+   "name": "coral",
+   "stucco": [
+    0.748,
+    0.612,
+    0.527
+   ],
+   "band": [
+    0.864,
+    0.828,
+    0.774
+   ],
+   "trim": [
+    0.834,
+    0.826,
+    0.808
+   ],
+   "door": [
+    0.12,
+    0.28,
+    0.3
+   ],
+   "shutter": [
+    0.16,
+    0.36,
+    0.38
+   ]
+  },
+  {
+   "name": "white",
+   "stucco": [
+    0.765,
+    0.765,
+    0.748
+   ],
+   "band": [
+    0.864,
+    0.864,
+    0.855
+   ],
+   "trim": [
+    0.834,
+    0.834,
+    0.834
+   ],
+   "door": [
+    0.3,
+    0.1,
+    0.08
+   ],
+   "shutter": [
+    0.15,
+    0.19,
+    0.26
+   ]
+  },
+  {
+   "name": "taupe",
+   "stucco": [
+    0.561,
+    0.51,
+    0.451
+   ],
+   "band": [
+    0.792,
+    0.756,
+    0.684
+   ],
+   "trim": [
+    0.817,
+    0.808,
+    0.774
+   ],
+   "door": [
+    0.25,
+    0.16,
+    0.1
+   ],
+   "shutter": [
+    0.28,
+    0.22,
+    0.16
+   ]
+  }
+ ],
+ "roofTints": [
+  {
+   "roof": "barrel",
+   "colours": [
+    1.0,
+    0.92,
+    0.86,
+    1.0,
+    0.8,
+    0.7,
+    0.95,
+    0.95,
+    0.92
+   ]
+  },
+  {
+   "roof": "flat",
+   "colours": [
+    0.62,
+    0.62,
+    0.62,
+    0.48,
+    0.4,
+    0.34,
+    0.8,
+    0.76,
+    0.7
+   ]
+  },
+  {
+   "roof": "metal",
+   "colours": [
+    0.6,
+    0.62,
+    0.64,
+    0.7,
+    0.7,
+    0.68
+   ]
+  }
+ ],
+ "variants": [
+  {
+   "name": "tripo-h01",
+   "size": "compact",
+   "roof": "barrel",
+   "storeys": 1,
+   "turnChecked": true,
+   "off": true,
+   "lod0": 14566,
+   "lod1": 1100,
+   "width": 15.65,
+   "depth": 12.25,
+   "height": 6.4,
+   "palms": []
+  },
+  {
+   "name": "tripo-h02",
+   "size": "standard",
+   "roof": "flat",
+   "storeys": 1,
+   "turnChecked": true,
+   "off": true,
+   "lod0": 11660,
+   "lod1": 1100,
+   "width": 18.5,
+   "depth": 14.0,
+   "height": 6.0,
+   "palms": []
+  },
+  {
+   "name": "tripo-h03",
+   "size": "compact",
+   "roof": "metal",
+   "storeys": 1,
+   "turnChecked": true,
+   "off": false,
+   "lod0": 13749,
+   "lod1": 1371,
+   "width": 15.65,
+   "depth": 12.25,
+   "height": 6.2,
+   "palms": []
+  },
+  {
+   "name": "tripo-h04",
+   "size": "standard",
+   "roof": "barrel",
+   "storeys": 1,
+   "turnChecked": true,
+   "off": true,
+   "lod0": 14759,
+   "lod1": 1100,
+   "width": 18.5,
+   "depth": 14.0,
+   "height": 6.6,
+   "palms": []
+  },
+  {
+   "name": "tripo-h05",
+   "size": "compact",
+   "roof": "flat",
+   "storeys": 2,
+   "turnChecked": true,
+   "off": false,
+   "lod0": 14027,
+   "lod1": 1300,
+   "width": 15.65,
+   "depth": 12.25,
+   "height": 9.0,
+   "palms": []
+  },
+  {
+   "name": "tripo-h06",
+   "size": "compact",
+   "roof": "barrel",
+   "storeys": 2,
+   "turnChecked": true,
+   "off": false,
+   "lod0": 16570,
+   "lod1": 3389,
+   "width": 15.65,
+   "depth": 12.25,
+   "height": 9.0,
+   "palms": []
+  },
+  {
+   "name": "tripo-h07",
+   "size": "standard",
+   "roof": "flat",
+   "storeys": 1,
+   "turnChecked": true,
+   "off": true,
+   "lod0": 14716,
+   "lod1": 1099,
+   "width": 18.5,
+   "depth": 14.0,
+   "height": 6.0,
+   "palms": []
+  },
+  {
+   "name": "tripo-h08",
+   "size": "standard",
+   "roof": "metal",
+   "storeys": 1,
+   "turnChecked": true,
+   "off": true,
+   "lod0": 13849,
+   "lod1": 1383,
+   "width": 18.5,
+   "depth": 14.0,
+   "height": 6.6,
+   "palms": []
+  },
+  {
+   "name": "tripo-h09",
+   "size": "standard",
+   "roof": "flat",
+   "storeys": 1,
+   "turnChecked": true,
+   "off": false,
+   "lod0": 13608,
+   "lod1": 2387,
+   "width": 18.5,
+   "depth": 14.0,
+   "height": 5.8,
+   "palms": []
+  },
+  {
+   "name": "tripo-h10",
+   "size": "compact",
+   "roof": "barrel",
+   "storeys": 2,
+   "turnChecked": true,
+   "off": false,
+   "lod0": 16902,
+   "lod1": 3255,
+   "width": 15.65,
+   "depth": 12.25,
+   "height": 9.4,
+   "palms": []
+  }
+ ]
+}

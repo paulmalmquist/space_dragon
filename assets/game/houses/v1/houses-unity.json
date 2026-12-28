@@ -1,8 +1,11 @@
 {
-  "note": "SD-169 Florida street houses. TownDriveHouses (Editor) and TownDriveHouseKit (player) read this; street.py (Blender preview) too. enabled stays false until prompt 19 part G has passed its checks on the Lenovo. SD_TOWN_HOUSES=1 tries it for one Editor run, SD_TOWN_HOUSES=0 refuses it, and SpaceDragon.exe -oldHouses shows today's boxes for a side-by-side.",
+  "note": "SD-169 Florida street houses. TownDriveHouses (Editor) and TownDriveHouseKit (player) read this; street.py (Blender preview) too. enabled stays false until prompt 19 part G has passed its checks on the Lenovo. SD_TOWN_HOUSES=1 tries it for one Editor run, SD_TOWN_HOUSES=0 refuses it, and SpaceDragon.exe -oldHouses shows today's boxes for a side-by-side. SD-172: sources lists the house families to mix on the street; \"tripo-v1\" adds the Tripo houses in assets/game/houses/tripo-v1 that passed the screenshot judge. SD_TOWN_HOUSE_SOURCES=v1,tripo-v1 tries a mix for one Editor run.",
   "enabled": false,
   "mapped": false,
   "version": 1,
+  "sources": [
+    "v1"
+  ],
   "stripUnder": "drive.development",
   "keepMaterials": [
     "mulch",

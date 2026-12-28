@@ -109,6 +109,7 @@ Append a row for each review. Cite a dated [inbox note](ideas/INBOX.md) or revie
 
 | Date and IDs | Revision and evidence | Paul’s decision | Game result and next action |
 | --- | --- | --- | --- |
+| 2026-12-28 · SD-172 · TD-27, TD-28 | [10 houses and 5 street cars made in Tripo](tools/tripo/README.md), [old beside new](docs/reports/2026-12-28-tripo-town/README.md) | Request, December 28: "Houses and cars in tripio". Offline judge kept 5 houses and 1 car; no look verdict yet | Off. Lenovo: prompt 23, blind readers and frame times decide; `-oldHouses` and `-oldCars` keep the old side |
 | 2026-12-28 · SD-169 · TD-25, TD-26 | [18 Florida street houses](assets/source/houses/v1/README.md) built from code, [old beside new on the real map](docs/reports/2026-12-28-town-realism/README.md) | Request, December 28: "Drive time houses don't look real". No look verdict yet | Off. Lenovo: prompt 19 parts G and H, blind readers and frame times decide; `-oldHouses` keeps the old side |
 | 2026-12-24 · Dogfight enemy, traffic sedan, traffic van | [Three candidates](docs/reports/2026-12-24-night-shift-two/README.md) | [Delegated look review](docs/decisions/2026-12-24-assets-without-review.md) | All slots at zero. Measure many cars at once on the Lenovo, and watch the fighter in a real chase. |
 | 2026-12-24 · H02, H03, traffic SUV | [Five static candidates](docs/reports/2026-12-24-night-shift/README.md) | [Delegated look review](docs/decisions/2026-12-24-assets-without-review.md) | All slots at zero. Verify motion, interaction and scene limits on the Lenovo. |

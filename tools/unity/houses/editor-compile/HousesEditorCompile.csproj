@@ -1,6 +1,6 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <!--
-    SD-169: compiles the house importer (Editor), the kit (player) and the choices (core) against the public
+    SD-169 and SD-172: compiles the house importer and the Tripo car swap (Editor), the house and car kits (player) and the choices (core) against the public
     UnityEngine 2021.3 reference modules and a hand-written stub of the few UnityEditor members they use.
     It proves the code compiles against those shapes. It runs nothing and proves no import, build or look.
   -->
@@ -21,6 +21,8 @@
     <Compile Include="$(Drive)/Core/DriveHouses.cs" Link="Core/DriveHouses.cs" />
     <Compile Include="$(Drive)/Runtime/TownDriveHouseKit.cs" Link="Runtime/TownDriveHouseKit.cs" />
     <Compile Include="$(Drive)/Editor/TownDriveHouses.cs" Link="Editor/TownDriveHouses.cs" />
+    <Compile Include="$(Drive)/Runtime/TownDriveCarKit.cs" Link="Runtime/TownDriveCarKit.cs" />
+    <Compile Include="$(Drive)/Editor/TownDriveTripoCars.cs" Link="Editor/TownDriveTripoCars.cs" />
     <Compile Include="Stubs/*.cs" />
   </ItemGroup>
 </Project>

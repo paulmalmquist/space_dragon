@@ -151,6 +151,8 @@ namespace SpaceDragon.TownDrive.Editor
             ApplyFoliageArt(world);
             ApplyResidentialArt(world);
             TownDriveHouses.Apply(world); // SD-169: off unless assets/game/houses/v1/houses-unity.json or SD_TOWN_HOUSES=1 turns it on
+            TownDriveTripoCars.Apply(world, traffic, parkedRoot.transform, manifest.parkedVehicles.Select(p => p.id).ToArray(),
+                manifest.parkedVehicles.Select(p => p.kind).ToArray()); // SD-172: off unless assets/game/cars/tripo-v1/cars-unity.json or SD_TOWN_CARS=1 turns it on
             ApplyRoadArt(world);
             ApplyReferenceArt(world);
             ConfigureLighting();
