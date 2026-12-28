@@ -1,0 +1,268 @@
+{
+  "engine": "Unity Windows",
+  "scene": "boarding",
+  "video": "boarding.mp4",
+  "codeWord": "SUNBEAM",
+  "commit": "ea3c2e5536ea037dc77b6c9d76c1d9b25185b97b",
+  "madeAt": "2026-12-28T03:11:01.617Z",
+  "unityVersion": "6000.6.7f1",
+  "guid": "6d098ddcce654e7db351f5adbca84e35",
+  "cameraRevision": "567b94aec2c203abc8bff92ac24cbaabeae94464",
+  "report": "2026-12-28-perigee",
+  "fps": 60,
+  "frames": 2179,
+  "seconds": 36.31666666666667,
+  "resolution": "1280x720",
+  "audio": "Unity GameVoices, stereo 48 kHz",
+  "sha256": "93f7e92ec1533359bed8300263d6249ad32fc6b85de4f9893d7a7097459210bd",
+  "comparison": {
+    "video": "side-by-side.mp4",
+    "sha256": "6b2e69c44b70a3ae866becad6c38a022e8c28eaa52ba26df972c8481aa73434a",
+    "fps": 60,
+    "frames": 2171,
+    "resolution": "1920x612",
+    "left": "90d79efe35f61251583b34acb40bcb999975b001",
+    "right": "ea3c2e5536ea037dc77b6c9d76c1d9b25185b97b",
+    "audio": "Right player mix, stereo 48 kHz",
+    "alignment": "Zero-based, same phase frames. End at the shorter METEOR recording.",
+    "preview": "returns.webp",
+    "previewSha256": "86c85f97b431a3c96a2643af16417d1fe2bfef9f507424c10e214c7dbafca26d"
+  },
+  "phases": [
+    {
+      "phase": "Aboard",
+      "frame": 0
+    },
+    {
+      "phase": "Deploying",
+      "frame": 90
+    },
+    {
+      "phase": "Flying",
+      "frame": 131
+    },
+    {
+      "phase": "Docking",
+      "frame": 417
+    },
+    {
+      "phase": "Dismantling",
+      "frame": 820
+    },
+    {
+      "phase": "Returning",
+      "frame": 965
+    },
+    {
+      "phase": "Boarding",
+      "frame": 1276
+    },
+    {
+      "phase": "Aboard",
+      "frame": 1359
+    },
+    {
+      "phase": "Deploying",
+      "frame": 1458
+    },
+    {
+      "phase": "Flying",
+      "frame": 1499
+    },
+    {
+      "phase": "Returning",
+      "frame": 1718
+    },
+    {
+      "phase": "Boarding",
+      "frame": 1963
+    },
+    {
+      "phase": "Aboard",
+      "frame": 2046
+    }
+  ],
+  "framing": {
+    "outside": 1857,
+    "offScreen": 0
+  },
+  "capped": {
+    "frames": 3600,
+    "durationMs": 60006.20379999996,
+    "fps": 59.993796841385965,
+    "p95": 16.9634,
+    "worst": 19.6155,
+    "over33": 0
+  },
+  "uncapped": {
+    "frames": 14205,
+    "durationMs": 60002.414899999916,
+    "fps": 236.74047159058625,
+    "p95": 5.2587,
+    "worst": 12.3527,
+    "over33": 0
+  },
+  "camera": {
+    "ratio": 1.0911149203237454,
+    "underTestBound": true,
+    "comparable": true
+  },
+  "measurements": [
+    {
+      "run": "60",
+      "guid": "6d098ddcce654e7db351f5adbca84e35",
+      "loadMs": 4309.723700113378,
+      "events": [
+        "61.01020 [P0] BOARDING complete=True recalled=True runs=2 dismantles=1 kills=1 phase=Aboard cap=60 helped=False capture=0"
+      ],
+      "route": true,
+      "missed": 0,
+      "suitSamples": 1852,
+      "lowestV": 0.136882752,
+      "inactive": 0,
+      "camera": {
+        "peak": 161.977175041599,
+        "at": {
+          "frame": 1735,
+          "phase": "Returning",
+          "ms": [
+            16.668105497956276,
+            16.66639745235443
+          ]
+        },
+        "minMs": 16.553401947021484,
+        "gaps": 0,
+        "pairs": 1951
+      },
+      "rendered": 161.977175041599,
+      "seatHomeSeconds": [
+        0.6500411026999999,
+        0.6167596976000002
+      ],
+      "atHatch": [
+        {
+          "frame": 1354,
+          "weight": 0.08847817
+        },
+        {
+          "frame": 2041,
+          "weight": 0.07960999
+        }
+      ],
+      "frames": 3600,
+      "durationMs": 60006.20379999996,
+      "fps": 59.993796841385965,
+      "p95": 16.9634,
+      "worst": 19.6155,
+      "over33": 0,
+      "median": 16.6674,
+      "p99": 17.1129,
+      "slowestOnePercentMean": 17.30959444444444,
+      "DF16": true
+    },
+    {
+      "run": "fast",
+      "guid": "6d098ddcce654e7db351f5adbca84e35",
+      "loadMs": 4315.8393064058955,
+      "events": [
+        "61.00542 [P0] BOARDING complete=True recalled=True runs=2 dismantles=1 kills=1 phase=Aboard cap=-1 helped=False capture=0"
+      ],
+      "route": true,
+      "missed": 0,
+      "suitSamples": 7598,
+      "lowestV": 0.136717439,
+      "inactive": 0,
+      "camera": {
+        "peak": 176.73571243977966,
+        "at": {
+          "frame": 8042,
+          "phase": "Boarding",
+          "ms": [
+            4.1215987876057625,
+            3.713697660714388
+          ]
+        },
+        "minMs": 2.9513039626181126,
+        "gaps": 0,
+        "pairs": 7952
+      },
+      "rendered": 176.73571243977966,
+      "seatHomeSeconds": [
+        0.6273750943199997,
+        0.6316966975499998
+      ],
+      "atHatch": [
+        {
+          "frame": 5399,
+          "weight": 0.0863415748
+        },
+        {
+          "frame": 8259,
+          "weight": 0.0868428051
+        }
+      ],
+      "frames": 14205,
+      "durationMs": 60002.414899999916,
+      "fps": 236.74047159058625,
+      "p95": 5.2587,
+      "worst": 12.3527,
+      "over33": 0,
+      "median": 4.1261,
+      "p99": 6.0163,
+      "slowestOnePercentMean": 6.675315384615385,
+      "DF16": true
+    },
+    {
+      "run": "film",
+      "guid": "6d098ddcce654e7db351f5adbca84e35",
+      "loadMs": 4354.67270345805,
+      "events": [
+        "35.61667 [P0] BOARDING complete=True recalled=True runs=2 dismantles=1 kills=1 phase=Aboard cap=60 helped=False capture=0.01666667"
+      ],
+      "route": true,
+      "missed": 0,
+      "suitSamples": 1857,
+      "lowestV": 0.136869162,
+      "inactive": 0,
+      "camera": {
+        "peak": 162.0759685356696,
+        "at": {
+          "frame": 1740,
+          "phase": "Returning",
+          "ms": [
+            16.66666753590107,
+            16.66666753590107
+          ]
+        },
+        "minMs": 16.66666753590107,
+        "gaps": 0,
+        "pairs": 1956
+      },
+      "rendered": 162.0759685356696,
+      "seatHomeSeconds": [
+        0.6166666975000002,
+        0.6166666975000002
+      ],
+      "atHatch": [
+        {
+          "frame": 1359,
+          "weight": 0.07962754
+        },
+        {
+          "frame": 2046,
+          "weight": 0.07962754
+        }
+      ],
+      "pictures": 2179,
+      "fps": 60,
+      "rate": 48000,
+      "channels": 2,
+      "audioSeconds": 36.31666666666667,
+      "fixed60": true,
+      "passed": true
+    }
+  ],
+  "backend": "Direct3D11",
+  "quality": "Ultra",
+  "gpu": "AMD Radeon (TM) Graphics"
+}
