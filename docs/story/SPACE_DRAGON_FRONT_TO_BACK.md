@@ -371,7 +371,7 @@ The Caller stared at her, then laughed, a real laugh, surprised out of them. "Yo
 
 In Maria's lap, Luna frowned. "The store said that," she said quietly. *Let me do that for you.* Nobody heard her.
 
-"So the shipwrights made a dragon," the Caller went on, "and a call that could become whatever the people who answered it needed, and they sent it to anyone who could still hear. Not anyone in particular. Just *anyone*."
+"So the shipwrights made a dragon," the Caller went on, "and a call that could become whatever the people who answered it needed, and they sent it to anyone who could still hear. Not anyone in particular. Just *anyone*." *(SD-180, PROPOSED: that's what everyone believed. It was the dragon himself who sent it, as his last free act, and he remembers it at Landfall.)*
 
 Lyla pointed out the window at their dragon, then at a picture of a great star-dragon in the crystal. "Same!"
 
@@ -957,7 +957,7 @@ His voice came from the whole planet at once, softer than they'd ever heard it.
 
 "Brother. You came home."
 
-The dragon heard him. Its wings faltered. It glided down onto a landing field in Farport, among rows and rows of held ships, curled up, tucked its head under its wing, and went still. The Core in its chest went silent with it.
+The dragon heard him, and remembered. *(SD-180, PROPOSED: his memory had been coming back a piece at a time all game; at that one word it all came back, down to the last thing he did before the gold closed, which was to send the SOS that carried him to Earth.)* Its wings faltered. It glided down onto a landing field in Farport, among rows and rows of held ships, curled up, tucked its head under its wing, and went still. The Core in its chest went silent with it.
 
 It wasn't broken. Maria could feel that much. She sat beside it with her wand and kept it breathing, softly, but when she said *Evigila*, nothing happened. Whatever was holding the dragon was older and deeper than anything she'd woken before.
 
@@ -967,7 +967,7 @@ And Lyla, being Lyla, didn't stop there. She tilted her visor, the way she'd fig
 
 Under the plates and the seats and the Core, curled up small like someone asleep in a coat much too big for him, was a dragon. A real one. Asleep. And it had a heartbeat that went *ba-dum*.
 
-It was Rook who told them. When Morrow first held the Heartnote, at the very beginning, his younger brother flew to stop him. Morrow held him first, and longest, and turned him to gold before anyone else in the universe. Then he kept him on the Mooring Ring, like a trophy. That hold was Morrow's own, older than any Keep, and he kept it with his own grip. Long ago, the shipwrights of the Forge stole him back, cold and still. They couldn't wake him. But they could make him fly. So they fitted him with five seats in his chest, a cabin with room for a family to live in, and a Core and a call, and they gave him the longest, most boring name anyone could think of, so nobody would ever look closely enough to see what he was. Then they sent him through the door.
+It was Rook who told them what the dragon had just remembered. When Morrow first held the Heartnote, at the very beginning, his younger brother flew to stop him. Morrow held him first, and longest, and turned him to gold before anyone else in the universe. Then he kept him on the Mooring Ring, like a trophy. That hold was Morrow's own, older than any Keep, and he kept it with his own grip. Long ago, the shipwrights of the Forge stole him back, cold and still. They couldn't wake him. But they could make him fly. So they fitted him with five seats in his chest, a cabin with room for a family to live in, and a Core and a call, and they gave him the longest, most boring name anyone could think of, so nobody would ever look closely enough to see what he was. Then they sent him through the door.
 
 *We did what we could for him.*
 
