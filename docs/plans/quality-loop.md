@@ -248,6 +248,8 @@ Newest at the bottom. One entry per cycle.
 
 **December 27, night, helmets.** Took HEL-02 (rank 17): Maria's back view lit at 44.1 against the 45 floor. Rendering now works in the cloud sandbox (`bpy` 5.3.1 behind a small `blender` stand-in), so tries took a minute each instead of a workshop run. A fill light made it worse (43.1); the cause was the floor, which rendered mid-grey under the overhead light, close to her lavender shell. Darker floor (.11 → .08) and sky (.8 → .6): the [helmet workshop](https://github.com/paulmalmquist/space_dragon/actions/runs/52192038248) passes 20 of 20, Maria's back 46.3, shadow contact up everywhere. Line-up re-centred. Paul picks which switch on.
 
+**December 27, night, round two.** Looked at the next rows the cloud could move. HUM-04: traced the two over-limit slides (240 fps 2.59 cm, uneven 2.06 cm) to one moment, Maria rolling off a stance foot in WalkOut at about 64.7 s while the recording still counts it as down; left as the row's next action, because changing the shared foot rig risks every other step and 60 fps already meets 2 cm. LO-03/LO-04 and the look and motion trials: their code exists only on the Lenovo, on no GitHub branch. [Prompt 18](astra/18-cloud-upgrades-on-the-lenovo.md) part 0 now pushes it first and switches the launch fixes on. No game change in this round, so no new code word.
+
 ## Tracking updates
 
 SD-155 is in the ledger and the inbox now, pointing here for Paul's words. Still to do when it's safe:

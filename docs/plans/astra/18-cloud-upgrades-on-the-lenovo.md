@@ -4,11 +4,20 @@
 
 **Paste:** `Read docs/plans/astra/18-cloud-upgrades-on-the-lenovo.md on build/together and do it.`
 
-Paul asked on December 27 to keep upgrading the game and to get him videos tonight. The cloud finished the parts below outside Unity; this is the Unity half: build, look, measure, film. Run it after prompts 15, 16 and 17 have saved their results, in the same thread. All rules from [this folder's README](README.md#rules-every-prompt-shares) hold. No cloud build: the December budget is spent.
+Paul asked on December 27 to keep upgrading the game and to get him videos tonight. The cloud finished the parts below outside Unity; this is the Unity half: build, look, measure, film. Run it after prompts 15, 16 and 17 have saved their results, in the same thread. Do Part 0 first: it pushes code that only exists on the Lenovo. All rules from [this folder's README](README.md#rules-every-prompt-shares) hold. No cloud build: the December budget is spent.
 
 The code word for these changes is **METEOR**. Check the corner of the screen before you film.
 
 ## Parts
+
+### Part 0 · Push the prompt 11 code first (it exists only on the Lenovo)
+
+The [photoreal receipt](https://github.com/paulmalmquist/space_dragon/blob/lenovo/results/docs/reports/2026-12-25-photoreal/README.md) names code commits that no branch on GitHub contains, checked December 27: `03deb0e` (SD_HOUSE_LOOK / SD_TOWN_LOOK), `26f0cfa` and `6c04856` (NightShiftSlots trials, SD_NIGHT_MODELS), `3f1c8ce` (SD_TOWN_FIXES, SD_LAUNCH_FIXES), `83c16f7` (SD_HOUSE_MOTION, SD_TOWN_MOTION), `88f021c`, `06e8530`. None of `SD_HOUSE_LOOK`, `SD_TOWN_LOOK`, `SD_TOWN_FIXES`, `SD_LAUNCH_FIXES`, `SD_HOUSE_MOTION` or `SD_TOWN_MOTION` appears on `build/together` or `integrate/story-to-build`. Master list rows FC-03, TD-06, FC-04, TD-01 and LO-03/LO-04 all wait on this code, and the cloud can't work on any of it until it's on GitHub.
+
+1. In the Lenovo checkout, find those commits (`git log --all --oneline | findstr "03deb0e 26f0cfa 6c04856 3f1c8ce 83c16f7 88f021c 06e8530"`, or `git reflog`). If a commit is gone, say which, and carry on with the rest.
+2. Put them on a new branch from `origin/build/together`: `git switch -c lenovo/prompt-11-code origin/build/together`, then `git cherry-pick` them in their original order. Resolve conflicts in favour of `build/together` for anything another session changed since December 25, and keep every switch off by default.
+3. Run the Unity EditMode tests for the scenes they touch, and `python3 tools/check_foundation.py`. Push the branch. If everything passes, merge it into `build/together` and push. Never force.
+4. **Launch fixes on by default (LO-03, LO-04).** Both won 4 of 4 blind sequences in both orders on December 26. In the same branch, make `SD_LAUNCH_FIXES` default on, keep `SD_LAUNCH_FIXES=0` as the way back, and say so in the build notes (`SpaceDragonBuildNotes.txt`: one line, "Launch: a softer cut from the video and a closer, brighter view of the dragon in orbit"). Leave every other switch as it is.
 
 ### Part A · Luke's Playground: smooth drawn path and kerb glide (PG-03)
 
