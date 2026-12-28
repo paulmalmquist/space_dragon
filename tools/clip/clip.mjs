@@ -358,11 +358,17 @@ export function clipIndex(entries, slug) {
       ].join('\n');
     }
     if (kind === 'boarding') {
+      const report = e.report ?? '2026-12-27-boarding';
+      if (!/^\d{4}-\d\d-\d\d-[a-z0-9-]+$/.test(report)) fail('Invalid boarding report in ' + e.folder);
+      const pair = e.comparison;
+      if (pair && (pair.video !== 'side-by-side.mp4' || !/^[a-f0-9]{64}$/.test(pair.sha256)))
+        fail('Invalid boarding comparison in ' + e.folder);
       return [
         '## Boarding · ' + e.codeWord + ' · Unity Windows · ' + e.madeAt.slice(0, 10), '',
         '**[Watch the dismantle and mid-flight recall](' + rawUrl(slug, e.folder, e.video) + ')**', '',
+        ...(pair ? ['[Compare both returns side by side](' + rawUrl(slug, e.folder, pair.video) + ')', ''] : []),
         (e.frames / 60).toFixed(1) + ' seconds · 60 fps · [' + e.commit.slice(0, 12) +
-          '](https://github.com/' + slug + '/commit/' + e.commit + ') · [Timing and credits](../2026-12-27-boarding/README.md)', '',
+          '](https://github.com/' + slug + '/commit/' + e.commit + ') · [Timing and credits](../' + report + '/README.md)', '',
       ].join('\n');
     }
     if (kind === 'playground') {
