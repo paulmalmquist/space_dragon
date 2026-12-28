@@ -199,7 +199,7 @@ namespace SpaceDragon.TownDrive.Runtime
                 roadSound = new TownDriveRoadSound(transform, driveCamera.transform);
                 lightPass = new TownDriveLightPass(transform, playerRoot, driveCamera.transform);
                 wildlife = new TownDriveWildlife(transform, session.Simulation.Route);
-                if (smoothMotion)
+                if (smoothMotion && session.Afternoon == null)
                 {
                     // Avoid a synchronous mesh build and sound synthesis at
                     // the turn-in. If unavailable, retain the on-demand retry.
