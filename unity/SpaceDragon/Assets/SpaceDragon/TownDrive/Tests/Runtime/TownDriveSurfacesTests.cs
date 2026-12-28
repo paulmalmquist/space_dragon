@@ -16,6 +16,31 @@ namespace SpaceDragon.TownDrive.Runtime.Tests
             Assert.That(!flat.Ground && !flat.Facades && flat.Contrast, Is.True);
         }
 
+        [TestCase(true, .8f)]
+        [TestCase(false, 0f)]
+        public void DrainKeepsSomeGlintsAndRespectsTheRoadRollback(bool contrast, float strength)
+        {
+            var shader = Resources.Load<Shader>("TownDriveSurfaces");
+            var source = new Material(shader) { name = "drive.pbr.concrete.surface-art.after-rain" };
+            var strip = GameObject.CreatePrimitive(PrimitiveType.Quad);
+            try
+            {
+                var concrete = strip.GetComponent<Renderer>();
+                concrete.sharedMaterial = source;
+                using (var surfaces = new TownDriveSurfaces(strip.transform, contrast))
+                {
+                    if (shader.isSupported)
+                        Assert.That(concrete.sharedMaterials[1].GetFloat("_RoadContrast"), Is.EqualTo(strength));
+                }
+                Assert.That(concrete.sharedMaterials, Is.EqualTo(new[] { source }));
+            }
+            finally
+            {
+                Object.DestroyImmediate(strip);
+                Object.DestroyImmediate(source);
+            }
+        }
+
         [Test]
         public void BothLaneColorsRemainMatteAndLit()
         {

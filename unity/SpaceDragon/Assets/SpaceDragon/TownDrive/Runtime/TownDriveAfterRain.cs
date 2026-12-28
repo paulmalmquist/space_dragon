@@ -66,7 +66,11 @@ namespace SpaceDragon.TownDrive.Runtime
                     var bounds = renderer.bounds;
                     if (bounds.extents.y > .0005f || Mathf.Abs(bounds.center.y - .018f) > .0005f) return null;
                     GutterCount++;
-                    return Variant(source, new Color(.39f, .45f, .5f), .31f);
+                    if (!RoadContrast) return Variant(source, new Color(.39f, .45f, .5f), .31f);
+                    // A broad reflection on the drain can resemble another lane marking.
+                    var drain = Variant(source, new Color(.36f, .35f, .335f), .82f);
+                    if (drain.HasProperty("clearcoatFactor")) drain.SetFloat("clearcoatFactor", 0f);
+                    return drain;
                 case "drive.pbr.asphalt.surface-art":
                     RoadCount++;
                     if (RoadContrast)
@@ -94,7 +98,7 @@ namespace SpaceDragon.TownDrive.Runtime
         }
 
         // Preserve the scan's roughness variation. A second clear coat reflects
-        // bright sky even inside a cast shadow. Keep that sheen in the gutter.
+        // bright sky even inside a cast shadow. Keep a little sheen along the drainage edge.
         internal static void MatteAsphalt(Material road)
         {
             if (road.HasProperty("roughnessFactor")) road.SetFloat("roughnessFactor", 1f);

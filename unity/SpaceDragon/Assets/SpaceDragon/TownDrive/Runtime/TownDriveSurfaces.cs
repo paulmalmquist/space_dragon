@@ -114,7 +114,9 @@ namespace SpaceDragon.TownDrive.Runtime
             layers.Add(finish, material);
             material.SetTexture("_Variation", variation);
             material.SetFloat("_Finish", (float)finish);
-            material.SetFloat("_RoadContrast", roadContrast && finish == Finish.Road ? 1f : 0f);
+            // Keep scattered water at the curb without a continuous sky-blue stripe.
+            float contrast = finish == Finish.Road ? 1f : finish == Finish.Gutter ? .8f : 0f;
+            material.SetFloat("_RoadContrast", roadContrast ? contrast : 0f);
             return material;
         }
 
