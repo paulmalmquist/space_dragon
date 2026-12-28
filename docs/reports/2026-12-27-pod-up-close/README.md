@@ -25,3 +25,9 @@ Tracking updates — HUM-13 meets the time target in Unity. Voice workshop `3dbf
 **VERIFIED** The ring and curve are visible against the near side of the shell. Both runs show all five at the pause and reach the fence. The six views above are scene-camera samples. The second look has a dark cast across the faces. In the third, the joined hands sit near the left edge of the pod. The mark stays visible. Human readability is NOT REVIEWED.
 
 The Lenovo repeated `dotnet test tools/unity/walk-meter --filter FullyQualifiedName~UpCloseTests -c Release` (5/5) and `dotnet test tools/unity/chapter-tests -c Release` (8/8) in an isolated source snapshot of `9c73c3aa`. The Editor's 12 fps diagnostic starts at scene time 20 s, after the first close look. The combined Windows player has yet to be built while the shared Editor is reserved. The full chapter film therefore remains pending. The earlier ECHO movie predates this change.
+
+### STARDUST · first combined player
+
+**VERIFIED** on Unity Windows at `29429360`, GUID `f0db68a54d97441dbca618294cab3e65`. The combined Story build succeeded. All three `-frontDoorRehearsal` launches passed on the same player, using the disposable rehearsal save. The local run is `20261228-010918-637-24440`. It includes the close look at the pod and predates the NOVA hand motion change.
+
+**BELOW** the live timing target. The first 60.004 s of `-humTiming` had 11,044 frames, 8.30 ms p95, 10.61 ms p99 and 84.84 ms worst, with eight above 33 ms. The indoor sample had 16,648 frames, 8.11 ms p95, 97.48 ms worst and nine above 33 ms. The samples overlap. These intervals were measured without recording. The offline movie uses a separate clock.
