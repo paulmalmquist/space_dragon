@@ -37,3 +37,7 @@ The original 1,844-frame movie plays straight through at 60 fps. In the comparis
 ## [Dogfight · breakup in combat](https://github.com/paulmalmquist/space_dragon/raw/lenovo/results/docs/reports/clips/2026-12-28-daystar-breakup-3bbf18f/review.mp4)
 
 **REVIEWED** two 30-second excerpts from the reactive pilot on the same player. The standard path scored no kills, so these use `-phase0Route dogfight`. The control reached six kills near 30 seconds and the thin-sparks preview reached five. The timing diverges. This is a gameplay comparison, unsuitable for a pixel-by-pixel verdict on spark width. Both runs completed with no logged player errors. Kept opt-in.
+
+## [Oscar · boost to braking and back](https://github.com/paulmalmquist/space_dragon/raw/lenovo/results/docs/reports/clips/2026-12-28-daystar-thrust-3bbf18f/review.mp4)
+
+**VERIFIED** 900 frames at 30 fps with audio, zero restarts and no player errors. The [input sequence](../clips/2026-12-28-daystar-thrust-3bbf18f/boost.csv) on `3bbf18f7bd82` accelerates at 1 second, brakes at 3 and returns to boost at 4. The second cycle starts at 16 seconds. Both wing trails respond. The log shows boost on at 20 seconds and off at 25 despite continued input through 26. This checks the visual handoff and loss of thrust, not a human audio review.

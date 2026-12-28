@@ -1,0 +1,20 @@
+{
+  "commit": "3bbf18f7bd820aef54c101594c297550cdbdbb1e",
+  "codeWord": "DAYSTAR",
+  "engine": "Unity Windows",
+  "scene": "review",
+  "subject": "thrust",
+  "video": "review.mp4",
+  "sha256": "cd5ff70c90854ac43b4d7e349881df0ee36ac9926ff30fffd8747694bf94eba3",
+  "madeAt": "2026-12-28T14:58:28.802Z",
+  "frames": 900,
+  "fps": 30,
+  "audio": true,
+  "guid": "948c88643612491aae167b884eea423b",
+  "route": "clip",
+  "path": "7365c740",
+  "sourceSha256": [
+    "96c253d92a23fe4527ce9069acea7838e921b1738846ef2d214e0c402c9381f7",
+    "cd5ff70c90854ac43b4d7e349881df0ee36ac9926ff30fffd8747694bf94eba3"
+  ]
+}
