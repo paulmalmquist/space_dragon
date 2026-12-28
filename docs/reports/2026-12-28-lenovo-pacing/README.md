@@ -38,3 +38,7 @@ The change to the wet drainage strip reduces its sky reflection without changing
 | Mapped foliage | ![Old foliage view](town/old-mapped.png) | ![New foliage view](town/new-mapped.png) |
 
 [Watch RIPPLE from home through the garden and back](https://github.com/paulmalmquist/space_dragon/raw/lenovo/results/docs/reports/clips/2026-12-28T18-59-57-696Z-RIPPLE-Unity-Windows-7ada7ec950d4-town-drive-60fps/RIPPLE-Unity-Windows-7ada7ec950d4-town-drive-60fps.mp4). The local recorder verified 10,646 frames at 60 fps with game sound, pickup and return. This is the stock v001 route.
+
+## RIPPLE · Afternoon regression check
+
+The mapped player completed the 329.208-second route through the errands and pickups to home. Its 69,557 intervals had a 4.47 ms median, p95 6.74 ms, p99 7.72 ms, slowest 1% mean 8.28 ms, worst 21.54 ms and zero above 33 ms. The first driving minute measured p95 **7.32 ms**, compared with DAYSTAR’s 7.35 ms. The small difference is within normal variation. Same player and settings, with `-townPrologue` and SD_TOWN_MAP unset. [Frame times](town/afternoon.json) · [All intervals](town/afternoon.csv).
