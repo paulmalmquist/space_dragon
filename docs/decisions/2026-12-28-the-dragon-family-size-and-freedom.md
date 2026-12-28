@@ -1,7 +1,7 @@
 # Decision: the dragon is family, has a size, and goes free at the end
 
 **Date:** December 28, 2026 (America/New_York)  
-**Tracking:** SD-174 (family member, size and riding) · SD-175 (Morrow's brother, and his freedom starts the final fight) · SD-177 (food out of thin air, added 2:31 PM) · SD-178 (his food is how you recharge and stock up; out on a mission, you gather and craft) · [Inbox](../../ideas/INBOX.md#december-28-2026--the-dragon-is-family-and-goes-free-sd-174-sd-175) · [Master list G16](../plans/MASTER_LIST.md#g16--the-dragon-size-inside-and-riding) and [G15](../plans/MASTER_LIST.md#g15--the-finale-morrow)  
+**Tracking:** SD-174 (family member, size and riding) · SD-175 (Morrow's brother, and his freedom starts the final fight) · SD-177 (food out of thin air, added 2:31 PM) · SD-178 (his food is how you recharge and stock up; out on a mission, you gather and craft) · SD-179 (his voice: cold and analytical, then warm) · [Inbox](../../ideas/INBOX.md#december-28-2026--the-dragon-is-family-and-goes-free-sd-174-sd-175) · [Master list G16](../plans/MASTER_LIST.md#g16--the-dragon-size-inside-and-riding) and [G15](../plans/MASTER_LIST.md#g15--the-finale-morrow)  
 **Authority:** CONFIRMED for Paul's words below. The numbers in the size spec, who frees the dragon, how, and where it falls in the secret act are PROPOSED.
 
 ## What Paul said (CONFIRMED)
@@ -80,7 +80,7 @@ Two ride at the neck. The other three fly around him, and anyone can leap off to
 
 ## A member of the family (PROPOSED)
 
-- He has a seat at every family moment where the family is together: a look, a sound or a move of his own, never words. The Core still speaks for the ship.
+- He has a seat at every family moment where the family is together: a look, a sound or a move of his own. While he's a machine, the Core is his voice, and it changes from cold to warm across the game (SD-179, below).
 - He's named by the family (Lyla, in the current draft), eats what they eat when they let him, and chooses them at the Final Landing.
 - He counts in the party as the family's ride, not a member, so the three-person cap stays as it is.
 
@@ -113,6 +113,31 @@ Two ride at the neck. The other three fly around him, and anyone can leap off to
 | **The Long Way ending** (optional) | Back at three and five, the first thing anyone asks the dragon for is chicken fingers and French fries. |
 
 The finale beat is the one to keep if only one is kept. The others are a line each, so the joke lands without becoming a list of meals. Lines are drafts in the story's voice, for Paul to keep or cut. Generic food only, no brands, as Mama's bag already rules.
+
+## His voice: cold, then warm (SD-179)
+
+**CONFIRMED (Paul, December 28, 2:51 PM ET):** "The dragons instructions to the family over the course of the game are cold and analytical at first and then through observing the family it regains the understanding of empathy and love and wants to return to mortal form"
+
+**How it plays (PROPOSED around those words):**
+
+- **The Core is his voice.** Everything the Core says (instructions, hints, warnings, mission calls) is the dragon talking through the gold. The drafts already have it start clipped ("Test first. Then message."). Now that's the start of an arc.
+- **What changes him is watching them.** Nobody teaches him. He sees the family share, wait for each other, carry each other and give first, and he starts to understand what he lost when his brother held him.
+- **Where it leads.** By Viera he wants what they have, including growing old. That's why, after the blink, he wants to be free, and why the touch works on him (SD-175): it frees anyone held who wants to be free.
+- **After he's free,** the Core falls away with the gold, so he has no words any more. His last words through the Core come right before the gold cracks. From then on he talks the way a dragon does: a look, a sound, a nudge.
+- **Instructions stay spoken,** never written, so the arc changes nothing about "nothing has to be read".
+
+**Milestones (PROPOSED, with draft lines for Paul to keep or cut):**
+
+| Stage | Where | How he talks | Draft line |
+| --- | --- | --- | --- |
+| 1 · Cold | Earth to the first flight (CH01 to CH09) | Words, then clipped orders. Numbers and roles, no names, no feelings | "Pilot. Altitude forty. Proceed." |
+| 2 · Analytical, noticing | The Crossing and the Market Moon | Still orders, but he comments on what doesn't compute: the toffee, the bell, sharing | "Toffee: not required." *(after eating it)* "…Again." |
+| 3 · Curious | The Hatchery and the Spires | Questions, the way Lyla asks them. He starts using their names | "Why does Luke stay beside her when she is asleep?" |
+| 4 · Warm | The Forge Ring | Instructions with care in them: "please", "thank you", and worry when someone is out on a mission. At the Temptation he warns them, softly | "Luna. Come back to me, please." |
+| 5 · Wanting | Viera, from the Rest Garden | Waking in his gold, he says what he wants, for the first time | "I would like to grow old. With you." |
+| 6 · Free | The secret act, after the blink | His last words through the Core, as the family puts their hands on him. Then no more words | "Yes." |
+
+Each stage is a voice for the writers and the voice workshop: same Core sound, warmer reading, more breath, slower. The food joke (SD-177) rides along with it: at stage 1 the plate just appears; by stage 4 he gets ice cream before Luna asks.
 
 ## Revised documents
 

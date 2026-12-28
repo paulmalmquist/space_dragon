@@ -2260,3 +2260,11 @@ Paul, the space-dragon channel, 2:50 PM ET, correcting the draft rule that the d
 > No they are the way you recharge between missions and stock up before you leave. Anything while out requires gathering and crafting
 
 SD-178 · CONFIRMED · [Decision](../docs/decisions/2026-12-28-the-dragon-family-size-and-freedom.md#food-out-of-thin-air-sd-177) · [Master list SU-04, SU-05, DR-06](../docs/plans/MASTER_LIST.md#g12--mommys-block-and-supplies) · Routed: the dragon decision, team-ups (Mama's bag and the galley), the galley and supplies decisions, master list. Practical effect: SD-144's crafting from gathered elements moves from the galley aboard to the field; `MissionSupplies` keeps its before-you-leave rule unchanged.
+
+## December 28, 2026 · The dragon's voice warms over the game (SD-179)
+
+Paul, the space-dragon channel, 2:51 PM ET:
+
+> The dragons instructions to the family over the course of the game are cold and analytical at first and then through observing the family it regains the understanding of empathy and love and wants to return to mortal form
+
+SD-179 · CONFIRMED (cold and analytical at first; empathy and love come back from watching the family; he wants to return to mortal form); the six stages, the draft lines, and the Core as his voice PROPOSED · [Decision](../docs/decisions/2026-12-28-the-dragon-family-size-and-freedom.md#his-voice-cold-then-warm-sd-179) · [Master list DR-07](../docs/plans/MASTER_LIST.md#g16--the-dragon-size-inside-and-riding) · Routed: the dragon decision, story drafts, master list.
