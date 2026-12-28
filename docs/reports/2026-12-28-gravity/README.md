@@ -79,3 +79,9 @@ Both full v001 takes on `7f781ed92531` verified 10,646 frames each and completed
 **VERIFIED preview** on `a7df2e7e508a`, GUID `bb577cad40244f8186e5fcc7af954e09`. The Editor used `SD_TOWN_HOUSES=1`, `SD_TOWN_HOUSE_SOURCES=v1,tripo-v1` and `SD_TOWN_CARS=1`. Receipts confirm 83 houses from 23 variants, one traffic template and 56 parked vehicles. The control on the left used `-oldHouses -oldCars` in that same player. Both v001 takes passed all 10,646 frames. The six matched excerpts include leaving home and crossing the parking lot. The family vehicle remains unchanged.
 
 Eight standalone house tests and 191 Unity Town tests passed. The original scene checks counted preview geometry against the stock inventory and missed retained material references. The revised tests in `b7b1ae9a` check both sets without changing the player. All 17 passed. The different façades are most visible around 15 seconds. Many vehicles retain their original bodies. No all-model trial, per-lot approval or promotion to defaults.
+
+## [The Hum · moonlight, puddle and boot flames](https://github.com/paulmalmquist/space_dragon/raw/lenovo/results/docs/reports/clips/2026-12-28-daystar-story-looks-3bbf18f/review.mp4)
+
+**VERIFIED** on the repaired `3bbf18f7bd82` Story player. Both regular and `-storyNewLooks all` movies reached Day 2 at 960 × 540, with 10,749 frames in each chapter edit. The first preview attempt stopped at the recorder’s 1 GiB free-space guard after goodnight. After clearing duplicate intermediate files, the fresh full-size take passed the same guard, route and sound checks. The 33-second comparison decoded 990 frames with audio. The smoother puddle rim is most apparent around 15 seconds. The light and flame changes are subtler. All three remain opt-in.
+
+The Town model receipt above counts loaded variants. Of the 23 loaded, 16 designs appeared on the 83 lots. Four Tripo designs covered 23 of those lots.

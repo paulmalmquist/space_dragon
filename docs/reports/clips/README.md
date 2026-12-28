@@ -22,6 +22,12 @@ These are scripted captures. Match the scene, engine and revision before compari
 
 All captures below are ordered by recording time (UTC). A newer screenshot does not replace an older video.
 
+## The Hum · night effects · DAYSTAR · Unity Windows · 2026-12-28
+
+**[Default and preview moonlight, puddle and flames](https://github.com/paulmalmquist/space_dragon/raw/lenovo/results/docs/reports/clips/2026-12-28-daystar-story-looks-3bbf18f/review.mp4)**
+
+33.0 seconds · 30 fps · game audio · [3bbf18f7bd82](https://github.com/paulmalmquist/space_dragon/commit/3bbf18f7bd820aef54c101594c297550cdbdbb1e)
+
 ## Town Drive · houses and street cars · DAYSTAR · Unity Windows · 2026-12-28
 
 **[Original and preview models](https://github.com/paulmalmquist/space_dragon/raw/lenovo/results/docs/reports/clips/2026-12-28-daystar-houses-cars-a7df2e7/review.mp4)**

@@ -1,0 +1,60 @@
+{
+  "commit": "3bbf18f7bd820aef54c101594c297550cdbdbb1e",
+  "codeWord": "DAYSTAR",
+  "engine": "Unity Windows",
+  "scene": "review",
+  "subject": "story-looks",
+  "video": "review.mp4",
+  "sha256": "f437268823b96df27ff9076b5d293c41488f981e671be1a4fe3fd8c9a12d2f66",
+  "madeAt": "2026-12-28T16:38:53.033Z",
+  "frames": 990,
+  "fps": 30,
+  "audio": true,
+  "guid": "a6afac5e358747b3aa210cdff83f87c5",
+  "spans": [
+    {
+      "marker": "yard",
+      "seconds": 9,
+      "starts": [
+        1691,
+        1691
+      ]
+    },
+    {
+      "marker": "suit-luke",
+      "seconds": 6,
+      "starts": [
+        5191,
+        5191
+      ]
+    },
+    {
+      "marker": "suit-luna",
+      "seconds": 5,
+      "starts": [
+        5551,
+        5551
+      ]
+    },
+    {
+      "marker": "suit-lyla",
+      "seconds": 6,
+      "starts": [
+        6151,
+        6151
+      ]
+    },
+    {
+      "marker": "takeoff",
+      "seconds": 7,
+      "starts": [
+        7329,
+        7329
+      ]
+    }
+  ],
+  "sourceSha256": [
+    "9006d64dcd69aa4ca5eb1cdb813306716e41cd3c5715adbbec5d2ff78b90f11c",
+    "6344fdca3ba37fe30a2424d7c42c65a1da9d77172dcfe9d9fb41a80baf0a2932"
+  ]
+}
