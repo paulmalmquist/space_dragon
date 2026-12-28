@@ -11,7 +11,7 @@ Unity recordings only. Three.js Dogfight and the Babylon.js labs are separate br
 | Dogfight | [Windows · DAYSTAR · 3bbf18f](https://github.com/paulmalmquist/space_dragon/raw/lenovo/results/docs/reports/clips/2026-12-28-sunbeam-to-daystar/side-by-side.mp4) |
 | Boarding | [Windows · DAYSTAR · 3bbf18f · 60 fps](https://github.com/paulmalmquist/space_dragon/raw/lenovo/results/docs/reports/clips/2026-12-28-daystar-boarding-3bbf18f/boarding.mp4) |
 | Relay Run | No Unity video here |
-| Luke’s Playground | [Windows · TETHER · ad37523](https://github.com/paulmalmquist/space_dragon/raw/lenovo/results/docs/reports/clips/2026-12-28-tether-playground-ad37523/playground.mp4) |
+| Luke’s Playground | [Windows · DAYSTAR · 3bbf18f](https://github.com/paulmalmquist/space_dragon/raw/lenovo/results/docs/reports/clips/2026-12-28-playground-3bbf18f7bd82/playground.mp4) |
 | Luke’s Arena | No Unity video here |
 | Launch Lab | No Unity video here |
 | Orbit Lab | No Unity video here |
@@ -21,6 +21,12 @@ First Contact follows the bedroom route to the pod and map. The Hum opens in the
 These are scripted captures. Match the scene, engine and revision before comparing builds. Playback speed does not measure frame time.
 
 All captures below are ordered by recording time (UTC). A newer screenshot does not replace an older video.
+
+## Luke’s Playground · DAYSTAR · Unity Windows · 2026-12-28
+
+**[Watch the kerb crossing and two swings](https://github.com/paulmalmquist/space_dragon/raw/lenovo/results/docs/reports/clips/2026-12-28-playground-3bbf18f7bd82/playground.mp4)**
+
+1 minute · 30 fps · game audio · [3bbf18f7bd82](https://github.com/paulmalmquist/space_dragon/commit/3bbf18f7bd820aef54c101594c297550cdbdbb1e)
 
 ## The Hum · hand and foot contact · DAYSTAR · Unity Windows · 2026-12-28
 

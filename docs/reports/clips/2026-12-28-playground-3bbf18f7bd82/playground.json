@@ -1,0 +1,14 @@
+{
+  "codeWord": "DAYSTAR",
+  "commit": "3bbf18f7bd820aef54c101594c297550cdbdbb1e",
+  "madeAt": "2026-12-28T15:35:56.019Z",
+  "engine": "Unity Windows",
+  "scene": "playground",
+  "video": "playground.mp4",
+  "audio": true,
+  "frames": 1800,
+  "fps": 30,
+  "sha256": "fbe524abf917b12f5bddb890508b7ca6d03fca2816ca7423b360cc23d7a49b94",
+  "guid": "f79aa7b9f8e449fbaab0c84f3a640e87",
+  "unityVersion": "6000.6.7f1"
+}

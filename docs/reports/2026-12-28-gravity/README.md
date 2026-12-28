@@ -53,3 +53,7 @@ Sampled the tower, joined hands, door, pod, suit shots, flight and next-day scre
 The left side restores `-storyOldMotion touch,heels -storyOldShots heads`. The right side uses the new settings and supplies the sound. Both takes completed through Day 2 on the same fixed player. The tower marker moved from frame 1,099 to 1,151, a measured difference of 0.87 seconds. Six excerpts start from their own scene markers. Verified 1,380 frames and 46 seconds of sound.
 
 The right-hand view shows Lyla reaching down with the block, the group holding hands outside and more headroom during the scan. These samples do not establish uninterrupted fingertip contact in every frame.
+
+## [Luke’s Playground · regular night](https://github.com/paulmalmquist/space_dragon/raw/lenovo/results/docs/reports/clips/2026-12-28-playground-3bbf18f7bd82/playground.mp4)
+
+**VERIFIED** on `3bbf18f7bd82`, player `f79aa7b9f8e449fbaab0c84f3a640e87`. All 11 Playground checks passed. The live route and separate fixed-step take completed jump, attach, release and landing with no driver failures. The first live minute measured 4.037 ms p95, worst 12.986 ms and zero frames over 33 ms across 19,271 Unity intervals. The film has 1,800 frames at 30 fps with game audio. The shoreline and far side of the dock are dark in the regular version.
