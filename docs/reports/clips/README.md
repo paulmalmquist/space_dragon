@@ -22,6 +22,12 @@ These are scripted captures. Match the scene, engine and revision before compari
 
 All captures below are ordered by recording time (UTC). A newer screenshot does not replace an older video.
 
+## The Hum · hand and foot contact · DAYSTAR · Unity Windows · 2026-12-28
+
+**[Previous motion and new motion](https://github.com/paulmalmquist/space_dragon/raw/lenovo/results/docs/reports/clips/2026-12-28-daystar-contact-3bbf18f/review.mp4)**
+
+46.0 seconds · 30 fps · game audio · [3bbf18f7bd82](https://github.com/paulmalmquist/space_dragon/commit/3bbf18f7bd820aef54c101594c297550cdbdbb1e)
+
 ## The Hum to Day 2 · DAYSTAR · Unity Windows · 2026-12-28
 
 **[Watch at 60 fps with recorded game sound](https://github.com/paulmalmquist/space_dragon/raw/lenovo/results/docs/reports/clips/2026-12-28T15-21-20-571Z-DAYSTAR-Unity-Windows-3bbf18f7bd82-the-hum-60fps/DAYSTAR-Unity-Windows-3bbf18f7bd82-the-hum-60fps.mp4)**

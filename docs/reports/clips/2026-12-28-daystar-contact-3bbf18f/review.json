@@ -1,0 +1,68 @@
+{
+  "commit": "3bbf18f7bd820aef54c101594c297550cdbdbb1e",
+  "codeWord": "DAYSTAR",
+  "engine": "Unity Windows",
+  "scene": "review",
+  "subject": "contact",
+  "video": "review.mp4",
+  "sha256": "faf7b67a6843bbf8527466b1bc94b0fa997472dd8f75020ad1c0c6229ea43e79",
+  "madeAt": "2026-12-28T15:30:38.530Z",
+  "frames": 1380,
+  "fps": 30,
+  "audio": true,
+  "guid": "a6afac5e358747b3aa210cdff83f87c5",
+  "spans": [
+    {
+      "marker": "opening-room",
+      "seconds": 16,
+      "starts": [
+        120,
+        120
+      ]
+    },
+    {
+      "marker": "tower-built",
+      "seconds": 4,
+      "starts": [
+        1099,
+        1151
+      ]
+    },
+    {
+      "marker": "pod-arrived",
+      "seconds": 5,
+      "starts": [
+        1279,
+        1331
+      ]
+    },
+    {
+      "marker": "yard",
+      "seconds": 9,
+      "starts": [
+        1639,
+        1691
+      ]
+    },
+    {
+      "marker": "suit-lyla",
+      "seconds": 5,
+      "starts": [
+        6099,
+        6151
+      ]
+    },
+    {
+      "marker": "takeoff",
+      "seconds": 7,
+      "starts": [
+        7277,
+        7329
+      ]
+    }
+  ],
+  "sourceSha256": [
+    "f57ede2e0c51d8aa023889ffecce0dc101559c22dea9c6be9c4ca7159532e8a4",
+    "9006d64dcd69aa4ca5eb1cdb813306716e41cd3c5715adbbec5d2ff78b90f11c"
+  ]
+}

@@ -47,3 +47,9 @@ The original 1,844-frame movie plays straight through at 60 fps. In the comparis
 **VERIFIED after repair** on `3bbf18f7bd82`, player `a6afac5e358747b3aa210cdff83f87c5`. StoryLook.Restore now skips clearing a destroyed key light, while still restoring the pipeline and disposing of the effects. Rebuilt locally, 100/100 Unity checks and three of three Story rehearsals passed. The new capture crossed frame 20,148 into Day 2 without a player exception. All 29 markers verified in the chapter edit, with 10,749 frames at 60 fps and game sound.
 
 Sampled the tower, joined hands, door, pod, suit shots, flight and next-day screen. The hand close-up shows contact and the tower tracks the hand in the shots reviewed. No obvious missing surfaces in those samples. The shared submesh index warnings remain. The earlier chapter failure is resolved.
+
+## [The Hum · movement and framing comparison](https://github.com/paulmalmquist/space_dragon/raw/lenovo/results/docs/reports/clips/2026-12-28-daystar-contact-3bbf18f/review.mp4)
+
+The left side restores `-storyOldMotion touch,heels -storyOldShots heads`. The right side uses the new settings and supplies the sound. Both takes completed through Day 2 on the same fixed player. The tower marker moved from frame 1,099 to 1,151, a measured difference of 0.87 seconds. Six excerpts start from their own scene markers. Verified 1,380 frames and 46 seconds of sound.
+
+The right-hand view shows Lyla reaching down with the block, the group holding hands outside and more headroom during the scan. These samples do not establish uninterrupted fingertip contact in every frame.
