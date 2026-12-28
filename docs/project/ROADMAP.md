@@ -1,5 +1,7 @@
 # What comes next
 
+**SD-167 · Graphics and performance.** Apply [the standard](../engineering/GRAPHICS_AND_PERFORMANCE.md) with each visual change. Next proposed trial for the shared VIS-05 work is a single repeated façade. Compare near and distant detail from the cabin, then time the first continuous driving minute before expanding. [Study and baseline](../reports/2026-12-27-graphics-performance.md).
+
 **SD-153 · December 24, 2026.** [Sound design](../../tools/sound-design/README.md) can progress offline while Phase 0 stays first. After the opening, study the van door and cabin before moving on to Arena and flight.
 
 **SD-148 · December 21, 2026.** The [story-to-build handoff](../plans/STORY_TO_BUILD_HANDOFF.md) is the ordered path now. The [Phase 0 integration](../reports/2026-12-21-phase-0/README.md) brings together the journey and Relay Run. Use the [Windows runner and review dashboard](../../tools/phase0/README.md) to collect eight real player recordings, timings and a private highlights reel before Paul reviews the journey, Arena and Dogfight. Later phases build the campaign spine, the family kit, the Act I mission template, the dragon, the off-Earth foundation and the Market Moon slice, each with its own test lab.

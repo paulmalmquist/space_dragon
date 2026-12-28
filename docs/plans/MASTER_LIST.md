@@ -331,6 +331,8 @@ The places the family plays. Ordered by the story.
 
 ### G14 · The look across scenes
 
+Apply [SD-167 graphics and performance standards](../engineering/GRAPHICS_AND_PERFORMANCE.md) to these trials. The [window study and timing check](../reports/2026-12-27-graphics-performance.md) provide examples. VIS-05 still needs a player comparison.
+
 **What it is:** the rendering pieces every scene shares: how light reaches a surface, what the ground and walls are made of, the air, the edges and the engine version. **Purpose:** the photoreal bar, "GTA V level (not 6)", which Paul said on December 27 still isn't met. **Serves:** P1, P18, P2, V3. The [research](../research/2026-12-27-visual-uplift.md) ranks these and lists the free resources and their licences.
 
 | ID | Sub-feature | Standard | Measured by | Today | Status |

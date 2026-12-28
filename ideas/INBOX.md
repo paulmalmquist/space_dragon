@@ -4,6 +4,15 @@ Write below in whatever order it occurs to you. Plain text is enough. You can al
 
 ## New thoughts
 
+### December 27, 2026 — Graphics and performance standards (SD-167)
+
+Owner, chat (local date)
+
+> [https://www.youtube.com/watch?v=fBQvL5YR3eg](https://www.youtube.com/watch?v=fBQvL5YR3eg)
+> please read this and follow the tutorials and log the lessons as our standards for graphics and performance
+
+**CONFIRMED · verified for the standards and named checks.** [Decision](../docs/decisions/2026-12-27-graphics-performance.md) · [Working standard](../docs/engineering/GRAPHICS_AND_PERFORMANCE.md) · [Applied examples and verification](../docs/reports/2026-12-27-graphics-performance.md). Extends the shared visual research with a distinct source. Exact settings and the next Town Drive trial are PROPOSED. No visual change enabled.
+
 ### Sound design workstream
 
 December 24, 2026 · SD-153 · Owner
