@@ -1,0 +1,141 @@
+{
+  "codeWord": "SKYLIGHT",
+  "commit": "92ee223002a9026cf8196e3e9520bb9f4b9e68e1",
+  "engine": "Unity Windows",
+  "platform": "WindowsPlayer",
+  "scene": "first-contact",
+  "unityVersion": "6000.6.7f1",
+  "madeAt": "2026-12-28T04:21:57.220Z",
+  "fps": 60,
+  "width": 960,
+  "height": 540,
+  "frames": 10757,
+  "audio": {
+    "source": "Unity StoryVoice",
+    "sampleRate": 48000,
+    "channels": 2,
+    "samples": 8605600
+  },
+  "markers": [
+    {
+      "name": "title",
+      "frame": 0
+    },
+    {
+      "name": "opening-room",
+      "frame": 120
+    },
+    {
+      "name": "tower-built",
+      "frame": 1099
+    },
+    {
+      "name": "pod-arrived",
+      "frame": 1399
+    },
+    {
+      "name": "yard",
+      "frame": 1759
+    },
+    {
+      "name": "suit-paul",
+      "frame": 4659
+    },
+    {
+      "name": "suit-maria",
+      "frame": 4959
+    },
+    {
+      "name": "suit-luke",
+      "frame": 5319
+    },
+    {
+      "name": "suit-luna",
+      "frame": 5679
+    },
+    {
+      "name": "pod-open",
+      "frame": 5979
+    },
+    {
+      "name": "suit-lyla",
+      "frame": 6279
+    },
+    {
+      "name": "scan-tail",
+      "frame": 6639
+    },
+    {
+      "name": "scan-wing",
+      "frame": 6738
+    },
+    {
+      "name": "scan-legs",
+      "frame": 6822
+    },
+    {
+      "name": "map-revealed",
+      "frame": 6992
+    },
+    {
+      "name": "map-complete",
+      "frame": 7097
+    },
+    {
+      "name": "takeoff",
+      "frame": 7457
+    },
+    {
+      "name": "ring-1",
+      "frame": 7757
+    },
+    {
+      "name": "ring-2",
+      "frame": 7997
+    },
+    {
+      "name": "ring-3",
+      "frame": 8237
+    },
+    {
+      "name": "ring-4",
+      "frame": 8477
+    },
+    {
+      "name": "ring-5",
+      "frame": 8717
+    },
+    {
+      "name": "ring-6",
+      "frame": 8957
+    },
+    {
+      "name": "ring-7",
+      "frame": 9197
+    },
+    {
+      "name": "landed",
+      "frame": 9497
+    },
+    {
+      "name": "town-selected",
+      "frame": 9797
+    },
+    {
+      "name": "goodnight",
+      "frame": 10097
+    },
+    {
+      "name": "next-chapter",
+      "frame": 10457
+    },
+    {
+      "name": "day-2",
+      "frame": 10637
+    }
+  ],
+  "video": "SKYLIGHT-Unity-Windows-92ee223002a9-the-hum-60fps.mp4",
+  "sha256": {
+    "SKYLIGHT-Unity-Windows-92ee223002a9-the-hum-60fps.mp4": "2a7524ddc6f29ef3b2602d63ca9d6816ee5e70f4eae8ad10af2205ac9b388398"
+  }
+}
