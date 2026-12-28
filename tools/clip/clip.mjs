@@ -188,7 +188,10 @@ export function previousClip(clips, current) {
   return others.find(c => c.path && c.path === current.path) ?? null;
 }
 
-export async function film(route = process.env.SPACE_DRAGON_CLIP_ROUTE || 'clip') {
+const flightLooks = new Set(['earth', 'travel', 'breakup']);
+
+export async function film(route = process.env.SPACE_DRAGON_CLIP_ROUTE || 'clip', look = process.env.SPACE_DRAGON_CLIP_LOOK) {
+  if (look && !flightLooks.has(look)) fail('Choose earth, travel or breakup for the flight preview.');
   if (!['clip', 'dogfight'].includes(route)) fail('SPACE_DRAGON_CLIP_ROUTE is clip or dogfight.');
   if (process.platform !== 'win32') fail('Film on the Windows machine that built the Dogfight player.');
   const exe = player();
@@ -199,13 +202,16 @@ export async function film(route = process.env.SPACE_DRAGON_CLIP_ROUTE || 'clip'
   if (receipt.developmentBuild !== true) fail('The clip pilot is in development builds only. Rebuild with run-dogfight.ps1.');
   const build = dogfightIdentity(dirname(exe), receipt);
   const { commit } = build;
-  const folder = join(archive(), `${new Date().toISOString().slice(0, 10)}-${commit.slice(0, 7)}`);
+  // Keep opt-in captures out of the chronological archive used by "both".
+  const folder = join(look ? join(archive(), 'trials', look) : archive(),
+    `${new Date().toISOString().slice(0, 10)}-${commit.slice(0, 7)}`);
   if (existsSync(join(folder, 'dogfight.mp4'))) fail('This commit already has a clip: ' + folder + '. Move it aside to film again.');
   mkdirSync(folder, { recursive: true });
   const frames = mkdtempSync(join(folder, 'frames-'));
   const args = ['-logFile', join(frames, 'player.log'), '-screen-fullscreen', '0', '-screen-width', '1280', '-screen-height', '720',
     '-phase0Probe', '-phase0Route', route, '-phase0Film'];
   if (route === 'clip' && process.env.SPACE_DRAGON_CLIP_PATH) args.push('-phase0Path', resolve(process.env.SPACE_DRAGON_CLIP_PATH));
+  if (look) args.push('-dogfightNewLooks', look);
   console.log('Filming the Dogfight clip into', frames);
   const child = spawn(exe, args, { env: { ...process.env, SD_PHASE0_OUTPUT: frames }, cwd: dirname(exe), timeout: 1200000, stdio: 'ignore' });
   const [status] = await once(child, 'close');
@@ -226,6 +232,7 @@ export async function film(route = process.env.SPACE_DRAGON_CLIP_ROUTE || 'clip'
     restarts: window.restarts, resolution: run.resolution, backend: run.backend, gpu: run.gpu, quality: run.quality,
     buildCreatedUtc: receipt.createdUtc ?? null, buildReceiptSha256: sha(receiptPath), sound: Boolean(audio),
     playerErrors: errors.slice(0, 20), video: basename(out), videoSha256: sha(out), frames: basename(frames),
+    ...(look ? { look } : {}),
   };
   save(join(folder, 'clip.json'), clip);
   console.log('Clip:', out);
@@ -297,6 +304,24 @@ export const rawUrl = (slug, folder, file) => `https://github.com/${slug}/raw/${
 
 // Pre-stamp comparison receipts only have before/after. Never treat an
 // unknown engine or an unfamiliar single-scene capture as a comparison.
+// Windows review clips have their own index lines. A trial must never displace
+// the default route in the latest-video table.
+const reviews = new Map([
+  ['earth', ['Dogfight · reflected Earth light', 'Default and Earth lighting']],
+  ['travel', ['Dogfight · orbital movement', 'Default and moving ground']],
+  ['breakup', ['Dogfight · close breakup', 'Default and thinner sparks']],
+  ['night', ['Luke’s Playground · night lighting', 'Default and brighter night']],
+  ['contact', ['The Hum · hand and foot contact', 'Previous motion and new motion']],
+  ['street-signs', ['Town Drive · signals and lettering', 'Default and revised signals and signs']],
+  ['houses', ['Town Drive · houses', 'Original and Florida houses']],
+  ['launch', ['Launch Lab', 'Launch and video transition', 'Launch Lab']],
+  ['orbit', ['Orbit Lab', 'Flight above Earth', 'Orbit Lab']],
+  ['arena', ['Luke’s Arena', 'Arena rehearsal', 'Luke’s Arena']],
+  ['relay', ['Relay Run', 'Relay rehearsal', 'Relay Run']],
+  ['home', ['First Contact', 'Bedroom to the map', 'First Contact']],
+  ['thrust', ['Dogfight · propulsion', 'Boost, braking and fuel exhaustion']],
+]);
+
 function captureKind(e) {
   const comparison = e.before || e.after;
   if (comparison && (e.engine === undefined || e.engine === 'Unity Windows') &&
@@ -304,6 +329,10 @@ function captureKind(e) {
       [e.before, e.after].every(s => /^[a-f0-9]{7,40}$/.test(s?.commit)))
     return 'comparison';
   if (!comparison && /^[a-f0-9]{40}$/.test(e.commit) && /^[A-Z]{3,12}$/.test(e.codeWord)) {
+    if (e.scene === 'review' && e.engine === 'Unity Windows' && reviews.has(e.subject) &&
+        e.video === 'review.mp4' && [30, 60].includes(e.fps) && Number.isInteger(e.frames) &&
+        e.frames > 0 && typeof e.audio === 'boolean' && /^[a-f0-9]{64}$/.test(e.sha256) &&
+        Number.isFinite(Date.parse(e.madeAt))) return 'review';
     const photographed = {
       'slot-review': ['traffic.sedan', 'traffic.suv', 'traffic.van', 'dogfight.fighter'],
       // Only the street props that the player has on.
@@ -345,7 +374,8 @@ export function clipIndex(entries, slug) {
     // bedroom-to-map trip even when a newer chapter starts at the title.
     const scene = chapter(e) ? 'The Hum' : afternoon(e) ? 'The afternoon' : e.engine === 'Unity WebGL' ? 'First Contact' :
       e.after ? 'Dogfight' : sceneNames.get(e.scene);
-    const row = scene ?? { boarding: 'Boarding', playground: 'Luke’s Playground' }[kinds.get(e)];
+    const row = kinds.get(e) === 'review' ? reviews.get(e.subject)[2] :
+      scene ?? { boarding: 'Boarding', playground: 'Luke’s Playground' }[kinds.get(e)];
     if (!row || latest.has(row) || !e.video) continue;
     const build = e.after || e;
     const engine = e.engine === 'Unity WebGL' ? 'WebGL' : 'Windows';
@@ -359,6 +389,15 @@ export function clipIndex(entries, slug) {
   if (latest.has('The afternoon')) scenes.splice(scenes.indexOf('Town Drive') + 1, 0, 'The afternoon');
   const rows = ordered.map(e => {
     const kind = kinds.get(e);
+    if (kind === 'review') {
+      const [title, description] = reviews.get(e.subject);
+      return [
+        '## ' + title + ' · ' + e.codeWord + ' · Unity Windows · ' + e.madeAt.slice(0, 10), '',
+        '**[' + description + '](' + rawUrl(slug, e.folder, e.video) + ')**', '',
+        (e.frames / e.fps).toFixed(1) + ' seconds · ' + e.fps + ' fps · ' + (e.audio ? 'game audio' : 'silent') +
+          ' · [' + e.commit.slice(0, 12) + '](https://github.com/' + slug + '/commit/' + e.commit + ')', '',
+      ].join('\n');
+    }
     if (kind === 'photos') {
       const label = [e.codeWord, e.engine, e.commit.slice(0,12)].join(' · ');
       const street = e.scene === 'street-review';
@@ -493,7 +532,7 @@ function refreshIndex(target, slug) {
   const root = join(target, CLIPS_DIR);
   const entries = [];
   for (const folder of readdirSync(root)) {
-    for (const record of ['side-by-side.json', 'first-contact.json', 'offline.json', 'slot-review.json', 'street-review.json', 'playground.json', 'boarding.json', 'town-teaser.json']) {
+    for (const record of ['side-by-side.json', 'first-contact.json', 'offline.json', 'slot-review.json', 'street-review.json', 'playground.json', 'boarding.json', 'town-teaser.json', 'review.json']) {
       const file = join(root, folder, record);
       if (existsSync(file)) entries.push({ ...load(file), folder });
     }

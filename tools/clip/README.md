@@ -126,6 +126,14 @@ node tools/clip/clip.mjs publish-playground ../sd-results unity/SpaceDragon/Buil
 
 The command checks the stamp, player events and decoded frame count, then copies one minute and updates the local index. A missing game mix is labeled silent. Inspect the recording and push the movie, receipt and index together.
 
+## Windows review clips
+
+For a separate flight preview, set `SPACE_DRAGON_CLIP_LOOK` to `earth`, `travel` or `breakup` for one `film` invocation. The tool stores these in `trials/<look>` outside the default comparison history. Use the same stamp, route and path for both halves.
+
+For the updated chapter, use `--compare-old contact` with `lenovo.py the-hum`. It restores the older hand contact, heels and head framing together. Align each excerpt by its own marker since the tower timing changed. The earlier `pair-local` countdown is for the hands-only control.
+
+The index reads `review.json` alongside a verified `review.mp4` for additional Windows scenes and matched previews. Include the full commit, code word, engine, UTC time, scene `review`, subject, video filename, frame count, fps, audio flag and movie SHA-256. Previews have their own links below the latest regular videos. Run `node tools/clip/clip.mjs index ../sd-results` before committing the folder and index together.
+
 ## Checks
 
 `node --test tests/offline-clip.test.mjs` tests all three event sequences, gaps and drift, and the index. With ffmpeg and ffprobe it also tests frozen pictures, silent audio and a full two-minute synthetic movie in a disposable folder.

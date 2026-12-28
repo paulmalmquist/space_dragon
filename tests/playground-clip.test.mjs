@@ -2,6 +2,22 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { checkPlaygroundRun, clipIndex, comparisonWindow, encodeArgs, sideBySideArgs } from '../tools/clip/clip.mjs';
 
+test('local previews keep the default links, while launch and orbit have distinct rows', () => {
+  const clip = { scene: 'review', engine: 'Unity Windows', codeWord: 'GRAVITY', commit: 'd'.repeat(40),
+    madeAt: '2026-12-28T12:00:00Z', frames: 900, fps: 30, audio: true,
+    video: 'review.mp4', sha256: 'c'.repeat(64) };
+  const entries = ['earth','travel','breakup','night','launch','orbit'].map(subject =>
+    ({...clip, folder: subject + '-folder', subject}));
+  const index = clipIndex(entries, 'owner/project');
+  for (const e of entries) assert.ok(index.includes(e.folder + '/review.mp4'));
+  assert.match(index, /Dogfight .*No Unity video/);
+  assert.match(index, /Luke’s Playground .*No Unity video/);
+  assert.match(index, /Launch Lab .*launch-folder\/review.mp4/);
+  assert.match(index, /Orbit Lab .*orbit-folder\/review.mp4/);
+  for (const change of [{ subject: 'unknown' }, { frames: 0 }, { fps: 15 }, { sha256: '' }, { video: '../x.mp4' }])
+    assert.throws(() => clipIndex([{ ...entries[0], ...change }], 'owner/project'), /Unknown/);
+});
+
 test('boarding recordings and both halves keep the 60 fps capture clock', () => {
   const p = { start: 0, seconds: 36, fps: 60, beforeLabel: 'l.txt', afterLabel: 'r.txt' };
   const raw = encodeArgs(p);

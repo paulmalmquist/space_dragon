@@ -63,6 +63,7 @@ def record(executable, folder, scene, width, *, software=True, game_mix=False, c
            "-popupwindow", "-logFile", str(log), "-offlineFilm", scene, "-filmOutput", str(folder)]
     if comparison is not None:
         options = {("first-contact", "hands"): ["-storyOldMotion", "hands"],
+                   ("first-contact", "contact"): ["-storyOldMotion", "touch,heels", "-storyOldShots", "heads"],
                    ("town-drive", "street"): ["-oldStreetProps"]}
         if software or (scene, comparison) not in options:
             raise ValueError("Expected the matching local Windows comparison")

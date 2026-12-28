@@ -13,6 +13,7 @@ from tools.clip import lenovo
 class LenovoClipTests(unittest.TestCase):
     def test_local_control_switches_stay_with_the_correct_scene(self):
         for scene, option, flag in [("first-contact", "hands", "-storyOldMotion"),
+                                    ("first-contact", "contact", "-storyOldShots"),
                                     ("town-drive", "street", "-oldStreetProps")]:
             with self.subTest(scene=scene), tempfile.TemporaryDirectory() as tmp:
                 player = Path(tmp) / "Player.exe"
@@ -20,6 +21,11 @@ class LenovoClipTests(unittest.TestCase):
                     with self.assertRaisesRegex(OSError, "fixture"):
                         lenovo.film.record(player, Path(tmp), scene, 960, software=False, comparison=option)
                     self.assertIn(flag, launch.call_args.args[0])
+                    if option == "contact":
+                        self.assertEqual(launch.call_args.args[0][-4:],
+                                         ["-storyOldMotion", "touch,heels", "-storyOldShots", "heads"])
+                        with self.assertRaises(ValueError):
+                            lenovo.film.record(player, Path(tmp), scene, 960, software=True, comparison=option)
                     with self.assertRaises(ValueError):
                         lenovo.film.record(player, Path(tmp), "dogfight", 960, software=False, comparison=option)
                     launch.assert_called_once()
