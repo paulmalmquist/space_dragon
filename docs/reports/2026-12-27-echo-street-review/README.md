@@ -86,3 +86,9 @@ This minute begins at the first driving sample, 22.33 s into the journey. The st
 **IMPLEMENTED** in STARDUST `29429360`. Signs default on. Only v002 defaults to `SD_TOWN_FIXES=edges,wires`. Use `SD_TOWN_FIXES=0` for the baseline or `SD_TOWN_SIGNS=0` to disable the replacement signs. The original street and stop plates remain in the source. Baseline and vote telemetry are local under `artifacts/lenovo-quality/v002-pass1` and `v002-vote`. Ballots and images are under `artifacts/lenovo-dec27`.
 
 **NOT TESTED** by human players. Family reaction, physical controller comfort and long-term performance remain open. Tracking updates cover TD-01 and TD-17 through TD-24.
+
+### STARDUST · original Town Drive
+
+**[Watch the 30-second v001 preview](https://github.com/paulmalmquist/space_dragon/raw/lenovo/results/docs/reports/clips/2026-12-28-stardust-2942936-town-preview/town-drive.mp4)** · Walk out to the van, drive to the garden centre, recover the piece and get back on the road. [Source frames and build](../clips/2026-12-28-stardust-2942936-town-preview/town-teaser.json)
+
+The Windows player at `29429360` passed 172/172 Town Drive EditMode cases, 15/15 scene checks and the full original trip. Both checkpoints fired and the piece was awarded once. The preview uses the prompt 13 clip encoder with ten three-second excerpts from the 8,341 native rehearsal frames and matching stereo game sound at 30 fps. This is separate from the longer 60 fps offline route. Map data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright) · [Microsoft Rocketbox](https://github.com/paulmalmquist/space_dragon/blob/29429360/unity/SpaceDragon/Assets/SpaceDragon/TownDrive/Imported/Sources~/pedestrians/LICENSE-Microsoft-Rocketbox.txt) · [Poly Haven](https://github.com/paulmalmquist/space_dragon/blob/29429360/unity/SpaceDragon/Assets/SpaceDragon/TownDrive/Art/v002/LICENSE.txt).

@@ -1,0 +1,27 @@
+{
+  "codeWord": "STARDUST",
+  "commit": "29429360f6929e2dc3f7e1c02925f60a810c4589",
+  "buildGuid": "f06327670fed412b9741b55dd1b2a3d1",
+  "unityVersion": "6000.6.7f1",
+  "engine": "Unity Windows",
+  "route": "Town Drive v001",
+  "video": "town-drive.mp4",
+  "frames": 900,
+  "fps": 30,
+  "sourceFrames": 8341,
+  "excerptStarts": [
+    91,
+    871,
+    1810,
+    3240,
+    5100,
+    5600,
+    6135,
+    6850,
+    7400,
+    8195
+  ],
+  "framesEach": 90,
+  "audio": "Game, 48 kHz stereo",
+  "sha256": "c8e9b2eb0631fc3124de2b4f6e65aae13ccbd60c300b6ca5f142bd7b95291092"
+}
