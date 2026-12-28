@@ -9,7 +9,7 @@ namespace SpaceDragon.FirstContact.Tests
     /// <summary>
     /// For looking at one moment by hand. These print and check nothing, so they only run when asked for by name:
     ///   OLD=all FIRST=2 LAST=2 RATE=240 dotnet test tools/unity/walk-meter -c Release --logger "console;verbosity=detailed" -- "NUnit.Where=method == 'Report'"
-    /// OLD is a list for -storyOldMotion. FIRST and LAST are scenes, from 0 for the title to 10 for goodnight.
+    /// OLD is a list for -storyOldMotion, OLDSHOTS for -storyOldShots, NEWLOOKS for -storyNewLooks. FIRST and LAST are scenes, from 0 for the title to 10 for goodnight.
     /// RATE is frames a second, or "uneven". WHO is 0 to 4 for Paul, Maria, Luke, Luna and Lyla. FROM and TO are seconds.
     /// </summary>
     [Explicit]
@@ -29,7 +29,7 @@ namespace SpaceDragon.FirstContact.Tests
         /// <summary>Everybody's bones on every frame, and the ground they stand on, into the file FILM names. film.mjs draws it.</summary>
         [Test] public void Film()
         {
-            StoryMoves.Old(Environment.GetEnvironmentVariable("OLD"));
+            StoryMoves.Old(Environment.GetEnvironmentVariable("OLD")); StoryEye.Old(Environment.GetEnvironmentVariable("OLDSHOTS")); StoryEye.New(Environment.GetEnvironmentVariable("NEWLOOKS"));
             double from = D("FROM", 0), to = D("TO", 1); int rate = N("RATE", 60), every = N("EVERY", 2), shown = 0, frames = 0;
             var chapter = new Chapter(N("FIRST", 0)); var body = new System.IO.MemoryStream(); var data = new System.IO.BinaryWriter(body);
             void Put(Vector3 v) { data.Write(v.x); data.Write(v.y); data.Write(v.z); }
@@ -67,7 +67,7 @@ namespace SpaceDragon.FirstContact.Tests
         /// <summary>Where every foot that carries weight touches the floor, a frame a line, into the file PRINTS names. prints.mjs draws it.</summary>
         [Test] public void Prints()
         {
-            StoryMoves.Old(Environment.GetEnvironmentVariable("OLD"));
+            StoryMoves.Old(Environment.GetEnvironmentVariable("OLD")); StoryEye.Old(Environment.GetEnvironmentVariable("OLDSHOTS")); StoryEye.New(Environment.GetEnvironmentVariable("NEWLOOKS"));
             double from = D("FROM", 0), to = D("TO", 1); var frames = Frames(V("RATE", "60")); int frame = 0;
             var chapter = new Chapter(N("FIRST", 0)); using var file = new System.IO.StreamWriter(V("PRINTS", "prints.txt"));
             var meters = chapter.family.Select((rig, i) => new Meter(rig, Chapter.Bodies[i], chapter.motion, p => chapter.Floor(rig, p))).ToArray();
@@ -86,10 +86,46 @@ namespace SpaceDragon.FirstContact.Tests
             }
         }
 
+        /// <summary>Every shot where somebody's body is in the picture and their eyes aren't. TAKE=1 plays the recorded take.</summary>
+        [Test] public void Heads()
+        {
+            StoryMoves.Old(Environment.GetEnvironmentVariable("OLD")); StoryEye.Old(Environment.GetEnvironmentVariable("OLDSHOTS")); StoryEye.New(Environment.GetEnvironmentVariable("NEWLOOKS")); var frames = Frames(V("RATE", "60")); int frame = 0;
+            var chapter = new Chapter(N("FIRST", 0), V("TAKE", "") == "1"); var framing = new Framing(chapter);
+            while (!chapter.Over && !OfflineFilm.Done && chapter.Beat <= N("LAST", 10) && frame < 60 * 900) { chapter.Frame(frames(frame++)); if (!chapter.Over) framing.Watch(); }
+            OfflineFilm.Taking = false;
+            foreach (var look in framing.Faults(float.Parse(V("LEAST", "0.3"), System.Globalization.CultureInfo.InvariantCulture))) TestContext.Out.WriteLine(look);
+            foreach (var one in framing.swings.Where(s => s.fastest >= N("SWING", 70) || s.near < .45f)) TestContext.Out.WriteLine("swing: " + one);
+            TestContext.Out.WriteLine($"=== {framing.shots.Count} shots in {frame} frames, {framing.Faults(.3f).Select(l => l.shot).Distinct().Count()} with somebody's eyes cut off for a third of a second or more");
+        }
+
+        /// <summary>
+        /// Writes the moments in AT, or the worst moment of every shot that cuts somebody's eyes off, or with EVERY=1 the
+        /// middle of every shot, into the file BOARD names. storyboard.mjs draws them.
+        /// </summary>
+        [Test] public void Board()
+        {
+            StoryMoves.Old(Environment.GetEnvironmentVariable("OLD")); StoryEye.Old(Environment.GetEnvironmentVariable("OLDSHOTS")); StoryEye.New(Environment.GetEnvironmentVariable("NEWLOOKS")); bool film = V("TAKE", "") == "1"; string at = V("AT", "");
+            double[] when = at.Split(',', StringSplitOptions.RemoveEmptyEntries).Select(one => double.Parse(one, System.Globalization.CultureInfo.InvariantCulture)).ToArray();
+            if (at == "")
+            {
+                var first = new Chapter(N("FIRST", 0), film); var framing = new Framing(first); int count = 0;
+                while (!first.Over && !OfflineFilm.Done && count++ < 60 * 900) { first.Frame(1 / 60f); if (!first.Over) framing.Watch(); }
+                when = V("EVERY", "") == "1" ? framing.shots.Select((one, i) => (one.from + (i + 1 < framing.shots.Count ? framing.shots[i + 1].from : first.Clock)) / 2).ToArray() : framing.Faults().Select(l => l.worst).Distinct().OrderBy(t => t).ToArray();
+            }
+            var chapter = new Chapter(N("FIRST", 0), film); var board = new Storyboard(chapter); int next = 0, frame = 0;
+            while (next < when.Length && !chapter.Over && !OfflineFilm.Done && frame++ < 60 * 900)
+            {
+                chapter.Frame(1 / 60f);
+                if (!chapter.Over && chapter.Clock >= when[next] - 1e-6) { board.Still(); while (next < when.Length && chapter.Clock >= when[next] - 1e-6) next++; }
+            }
+            OfflineFilm.Taking = false; board.Save(V("BOARD", "board.bin"));
+            TestContext.Out.WriteLine($"{board.Count} stills at {string.Join(", ", when.Select(t => t.ToString("F2", System.Globalization.CultureInfo.InvariantCulture)))}");
+        }
+
         /// <summary>One joint of one person, and what its hand or foot reaches for.</summary>
         [Test] public void Joint()
         {
-            StoryMoves.Old(Environment.GetEnvironmentVariable("OLD"));
+            StoryMoves.Old(Environment.GetEnvironmentVariable("OLD")); StoryEye.Old(Environment.GetEnvironmentVariable("OLDSHOTS")); StoryEye.New(Environment.GetEnvironmentVariable("NEWLOOKS"));
             string joint = V("JOINT", "R Hand"); double from = D("FROM", 0), to = D("TO", 1); var frames = Frames(V("RATE", "60")); int frame = 0;
             var chapter = new Chapter(N("FIRST", 0)); var rig = chapter.family[N("WHO", 0)]; var bone = rig.Bone(joint);
             Vector3 was = default, by = default; bool left = joint.StartsWith("L"), leg = joint.Contains("Calf") || joint.Contains("Foot") || joint.Contains("Toe"); string side = left ? "L " : "R ";
@@ -107,7 +143,7 @@ namespace SpaceDragon.FirstContact.Tests
         /// <summary>Both feet of one person: what the game thinks each is doing, and what its sole really does.</summary>
         [Test] public void Feet()
         {
-            StoryMoves.Old(Environment.GetEnvironmentVariable("OLD"));
+            StoryMoves.Old(Environment.GetEnvironmentVariable("OLD")); StoryEye.Old(Environment.GetEnvironmentVariable("OLDSHOTS")); StoryEye.New(Environment.GetEnvironmentVariable("NEWLOOKS"));
             double from = D("FROM", 0), to = D("TO", 1); var frames = Frames(V("RATE", "240")); int every = N("EVERY", 4), frame = 0, shown = 0;
             var chapter = new Chapter(N("FIRST", 0)); var rig = chapter.family[N("WHO", 0)];
             var feet = (Array)typeof(StoryRig).GetField("feet", BindingFlags.NonPublic | BindingFlags.Instance).GetValue(rig);

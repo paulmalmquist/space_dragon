@@ -119,6 +119,30 @@ namespace SpaceDragon.FirstContact
             Face(k, k + 1, k + 3); Face(k, k + 3, k + 2);
         }
 
+        private readonly Vector3[] flame = new Vector3[8];
+        /// <summary>
+        /// A small jet's flame: a hot thin core in a wider, dimmer sheath, both narrowing to nothing, with a loose tail. The
+        /// bright knots near the nozzle are round, so it also holds up from straight behind.
+        /// </summary>
+        public void Flame(Vector3 from, Vector3 way, float length, float width, Color tint, float time, float seed)
+        {
+            int n = flame.Length; float Loose(float u, float other) => (Mathf.PerlinNoise(time * 7 - u * 2.6f, seed * 5.7f + other) - .5f) * 2 * u * u * width * 1.6f;
+            for (int i = 0; i < n; i++) { float u = i / (n - 1f); flame[i] = from + way * (length * u) + right * Loose(u, 0) + up * Loose(u, 40); }
+            for (int layer = 0; layer < 2; layer++)
+            {
+                Room(n * 2, (n - 1) * 6); int first = inks;
+                for (int i = 0; i < n; i++)
+                {
+                    float u = i / (n - 1f), left = Mathf.Max(0, 1 - u * (layer == 0 ? 1 : 1.5f)); var along = (flame[Mathf.Min(i + 1, n - 1)] - flame[Mathf.Max(i - 1, 0)]).normalized;
+                    float wide = width * (layer == 0 ? (.62f + .9f * u) * Mathf.Sqrt(left) : .36f * Mathf.Sqrt(left));
+                    var color = layer == 0 ? tint * (.75f * left * left) : Color.Lerp(tint, Color.white * Mathf.Max(tint.r, Mathf.Max(tint.g, tint.b)), .30f + .60f * left) * (1.35f * left);
+                    Dot(flame[i], along, color, -1, wide); Dot(flame[i], along, color, 1, wide);
+                }
+                for (int i = 0; i < n - 1; i++) { int a = first + i * 2; Face(a, a + 1, a + 3); Face(a, a + 3, a + 2); }
+            }
+            for (int i = 0; i < 3; i++) Glow(from + way * (length * (.06f + .13f * i)), width * (.80f - .14f * i), Color.Lerp(tint, Color.white, .30f) * (.42f - .10f * i), 8);
+        }
+
         /// <summary>A soft round glow that always faces the camera.</summary>
         public void Glow(Vector3 at, float radius, Color color, int sides = 12)
         {

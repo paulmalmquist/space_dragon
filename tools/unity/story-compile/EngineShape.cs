@@ -32,4 +32,6 @@ namespace UnityEngine.Rendering.Universal
     }
     public class UniversalAdditionalCameraData : MonoBehaviour { public bool renderPostProcessing; public AntialiasingMode antialiasing; public AntialiasingQuality antialiasingQuality; }
     public static class CameraExtensions { public static UniversalAdditionalCameraData GetUniversalAdditionalCameraData(this Camera lens) => lens.GetComponent<UniversalAdditionalCameraData>(); }
+    public class UniversalAdditionalLightData : MonoBehaviour { public Vector2 lightCookieSize { get; set; } public Vector2 lightCookieOffset { get; set; } }
+    public static class LightExtensions { public static UniversalAdditionalLightData GetUniversalAdditionalLightData(this Light light) => light.GetComponent<UniversalAdditionalLightData>(); }
 }

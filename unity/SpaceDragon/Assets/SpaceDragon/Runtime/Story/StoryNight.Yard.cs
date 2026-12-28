@@ -77,7 +77,7 @@ namespace SpaceDragon.FirstContact
         private void YardLight(float exposure = 1.12f)
         {
             look.Air(26, 210, new Color(.020f, .031f, .056f), 900);
-            look.Key(new Vector3(-.78f, -.50f, .36f), new Color(.60f, .76f, 1), 1.05f);
+            look.Key(Moon, new Color(.60f, .76f, 1), 1.05f); PalmShade();
             look.key.cullingMask = ~(1 << Indoors);
             look.ShadowReach(22);
             look.Ambient(new Color(.085f, .115f, .19f), new Color(.075f, .080f, .105f), new Color(.045f, .040f, .035f));
@@ -181,7 +181,9 @@ namespace SpaceDragon.FirstContact
             Recorded("yard", out_ && crane && Steer.y > .3f);
             Go(FanOut());
             yield return Wait(1.6f);
-            Push(new View(new Vector3(5.75f, .82f, 2.35f), new Vector3(3.75f, .98f, 2.05f), 46, 5, new Vector3(3.7f, 1, 2.1f)), new View(new Vector3(5.55f, .80f, 2.30f), new Vector3(3.75f, .98f, 2.02f), 43, 5, new Vector3(3.7f, 1, 2.1f)), 6);
+            // Far enough back for all five, heads and all.
+            if (StoryEye.KeepHeads) Push(new View(new Vector3(6.85f, .98f, 2.20f), new Vector3(3.80f, .98f, 2.08f), 42, 5, new Vector3(3.7f, 1, 2.1f)), new View(new Vector3(6.55f, .96f, 2.16f), new Vector3(3.80f, .98f, 2.06f), 40, 5, new Vector3(3.7f, 1, 2.1f)), 6);
+            else Push(new View(new Vector3(5.75f, .82f, 2.35f), new Vector3(3.75f, .98f, 2.05f), 46, 5, new Vector3(3.7f, 1, 2.1f)), new View(new Vector3(5.55f, .80f, 2.30f), new Vector3(3.75f, .98f, 2.02f), 43, 5, new Vector3(3.7f, 1, 2.1f)), 6);
             luke.Feel("smile", .7f); foreach (var one in cast.all) one.Feel("wide", .4f);
             yield return Wait(.5f);
             yield return Say("l03", .25f);
@@ -231,7 +233,8 @@ namespace SpaceDragon.FirstContact
             StopPointing(lyla);
             // Two. Warm, and breathing, and something is wrong with it.
             yield return Button(() => PodTop, null, 4.5f);
-            Push(new View(new Vector3(5.20f, .60f, 2.70f), new Vector3(3.85f, .92f, 2.15f), 44), new View(new Vector3(5.10f, .62f, 2.62f), new Vector3(3.85f, .93f, 2.15f), 41), 6, .4f);
+            if (StoryEye.KeepHeads) Push(new View(new Vector3(6.40f, .80f, 2.62f), new Vector3(3.85f, .92f, 2.12f), 43), new View(new Vector3(6.20f, .80f, 2.56f), new Vector3(3.85f, .93f, 2.12f), 41), 6, .4f);
+            else Push(new View(new Vector3(5.20f, .60f, 2.70f), new Vector3(3.85f, .92f, 2.15f), 44), new View(new Vector3(5.10f, .62f, 2.62f), new Vector3(3.85f, .93f, 2.15f), 41), 6, .4f);
             AllWatch(() => PodHeart + Vector3.up * .2f);
             voice.Hold("podbreath", .35f, 1);
             Go(Over(.8f, t => { float e = Ease(t); maria.lean = new Vector3(9 * e, 0, 0); luna.lean = new Vector3(10 * e, 0, 6 * e); }));

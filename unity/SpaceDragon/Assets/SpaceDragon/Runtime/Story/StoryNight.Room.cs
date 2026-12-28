@@ -92,7 +92,7 @@ namespace SpaceDragon.FirstContact
         private void RoomLight()
         {
             look.Air(60, 400, new Color(.02f, .03f, .05f), 700);
-            look.Key(new Vector3(-.78f, -.50f, .36f), new Color(.60f, .76f, 1), .85f);
+            look.Key(Moon, new Color(.60f, .76f, 1), .85f); PalmShade();
             look.key.cullingMask = ~(1 << Indoors | 1 << StoryLook.Actors);      // no moon through the roof
             look.ShadowReach(22);
             look.grade.postExposure.value = .5f; look.grade.contrast.value = 6; look.grade.saturation.value = 4;
