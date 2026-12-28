@@ -19,6 +19,7 @@ node tools/clip/clip.mjs publish-offline ../sd-results artifacts/film "$BUILD_CO
 
 - The Hum begins at the shared title with a disposable campaign. The chapter runs through the map, seven rings, landing, town choice, three bedtime taps and the Day 2 sunrise. The final edit keeps matching picture and audio intervals around all 29 markers. The older standalone bedroom recording still ends at the map.
 - Town Drive keeps both walks, both guided parking lanes, the stop sign, the two road checkpoints, the store pickup and the return to the Jog Road checkpoint. The recorder pauses from 42 to 380 metres, 450 to 885 metres and 970 to 1,300 metres along the main road. The player continues to simulate and render through all three cuts. The [verified ECHO trip](../../docs/reports/2026-12-27-cloud-films/README.md#echo--town-drive) runs 177.433 seconds at 60 fps.
+- The afternoon uses the same player and its own slot. Run `tools/unity/prepare-town-guide.ps1` locally on Windows before building to prepare the spoken navigation cues. Launch with `-townPrologue -offlineFilm town-drive -filmGameMix -filmOutput <new-folder>` and leave `SD_TOWN_MAP` unset. The player drives the full first leg, omits a stretch from the recording and takes the in-game shortcut on later legs. The verifier checks both errands, both fictional pickups, all three buckle clicks and the return home. The index lists this film separately from the ECHO route.
 - Dogfight records continuously through several enemy waves, victory and restart. Each take must include the playing engine and wind loops, a recorded roll and a recorded brake. Town Drive must show the spring steering moving in the cabin.
 
 The [verifier](offline-capture.mjs) checks each picture timestamp, allows H.264 frames to arrive out of display order and checks the AAC sample clock through the final frame. It decodes the movie to catch a blank or frozen third and silent audio. The source of the sound comes from the recorder’s report, Unity AudioRenderer, the chapter’s Unity StoryVoice mix or the offline Unity GameVoices mix of Town Drive and Dogfight events. Listen and watch to check how the sound matches the action.
@@ -101,6 +102,16 @@ The label's code word and commit come from `build-code-word.json`, which the [bu
 Each clip is made in `artifacts/clips/<date>-<commit>/`, which git ignores: `dogfight.mp4`, `clip.json` (commit, code word, path, restarts, player identity, any player errors), and after a comparison `side-by-side-<old>-to-<new>.mp4` with `side-by-side.json`. The side by side is 1920 × 540, 30 seconds, with the new build's sound, plus a silent animated WebP preview under 5 MB, which needs ffmpeg with libwebp. A clip is never overwritten.
 
 Then `node tools/clip/clip.mjs publish <lenovo/results worktree>` copies it to `docs/reports/clips/<date>-<old>-to-<new>/side-by-side.mp4` on the public `lenovo/results` branch (as LFS, like every `.mp4`) and rewrites the list in `docs/reports/clips/README.md`. Paul said on December 26 that privacy doesn't matter for these clips. He opens them on his phone at https://github.com/paulmalmquist/space_dragon/tree/lenovo/results/docs/reports/clips, where each preview plays right in the list. The full video's link may download first on a phone, because GitHub serves LFS videos as plain files. The preview is a normal git file, not LFS, as `.gitattributes` says for `.webp`.
+
+## Luke’s Playground in Unity Windows
+
+Use the built LukePlayground player with `-phase0Probe -phase0Luke -playgroundMotion on` and an empty absolute folder in `SD_PHASE0_OUTPUT`. Set `-logFile` to `player.log` in the same folder. Repeat in a new folder with `off` to compare real frame times. Use another folder with `on` and `-phase0Film` for the 30 fps recording. This route crosses the raised edge in both directions and checks the rope at the hand on the swing from the oak to the palm. The virtual pad uses a disposable save.
+
+```sh
+node tools/clip/clip.mjs publish-playground ../sd-results unity/SpaceDragon/Builds/Playground/Windows artifacts/pg-film
+```
+
+The command checks the stamp, player events and decoded frame count, then copies one minute and updates the local index. A missing game mix is labeled silent. Inspect the recording and push the movie, receipt and index together.
 
 ## Checks
 
