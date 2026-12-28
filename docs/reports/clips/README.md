@@ -9,7 +9,7 @@ Unity recordings only. Three.js Dogfight and the Babylon.js labs are separate br
 | Town Drive | [Windows · STARDUST · 2942936 · 60 fps](https://github.com/paulmalmquist/space_dragon/raw/lenovo/results/docs/reports/clips/2026-12-28T02-22-15-962Z-STARDUST-Unity-Windows-29429360f692-town-drive-60fps/STARDUST-Unity-Windows-29429360f692-town-drive-60fps.mp4) |
 | The afternoon | [Windows · SKYLIGHT · 39d5300 · 60 fps](https://github.com/paulmalmquist/space_dragon/raw/lenovo/results/docs/reports/clips/2026-12-28T03-56-31-060Z-SKYLIGHT-Unity-Windows-39d530063f35-town-afternoon-60fps/SKYLIGHT-Unity-Windows-39d530063f35-town-afternoon-60fps.mp4) |
 | Dogfight | [Windows · SUNBEAM · ea3c2e5](https://github.com/paulmalmquist/space_dragon/raw/lenovo/results/docs/reports/clips/2026-12-28-stardust-to-sunbeam/side-by-side.mp4) |
-| Boarding | [Windows · SUNBEAM · ea3c2e5 · 60 fps](https://github.com/paulmalmquist/space_dragon/raw/lenovo/results/docs/reports/clips/2026-12-28-perigee-boarding-ea3c2e5/boarding.mp4) |
+| Boarding | [Windows · TETHER · ad37523 · 60 fps](https://github.com/paulmalmquist/space_dragon/raw/lenovo/results/docs/reports/clips/2026-12-28-tether-boarding-ad37523/boarding.mp4) |
 | Relay Run | No Unity video here |
 | Luke’s Playground | [Windows · TETHER · ad37523](https://github.com/paulmalmquist/space_dragon/raw/lenovo/results/docs/reports/clips/2026-12-28-tether-playground-ad37523/playground.mp4) |
 | Luke’s Arena | No Unity video here |
@@ -21,6 +21,14 @@ First Contact follows the bedroom route to the pod and map. The Hum opens in the
 These are scripted captures. Match the scene, engine and revision before comparing builds. Playback speed does not measure frame time.
 
 All captures below are ordered by recording time (UTC). A newer screenshot does not replace an older video.
+
+## Boarding · TETHER · Unity Windows · 2026-12-28
+
+**[Watch the dismantle and mid-flight recall](https://github.com/paulmalmquist/space_dragon/raw/lenovo/results/docs/reports/clips/2026-12-28-tether-boarding-ad37523/boarding.mp4)**
+
+[Compare the capsule and suit](https://github.com/paulmalmquist/space_dragon/raw/lenovo/results/docs/reports/clips/2026-12-28-tether-boarding-ad37523/side-by-side.mp4)
+
+36.3 seconds · 60 fps · [ad37523156f7](https://github.com/paulmalmquist/space_dragon/commit/ad37523156f788439e2b1dcb42ff976e4906629a) · [Timing and credits](../2026-12-28-tether/README.md)
 
 ## Luke’s Playground · TETHER · Unity Windows · 2026-12-28
 

@@ -1,0 +1,51 @@
+{
+  "engine": "Unity Windows",
+  "scene": "boarding",
+  "video": "boarding.mp4",
+  "commit": "ad37523156f788439e2b1dcb42ff976e4906629a",
+  "codeWord": "TETHER",
+  "unityVersion": "6000.6.7f1",
+  "guid": "e15618321cd04dfe8f4711fda3b472ff",
+  "madeAt": "2026-12-28T04:51:52.199Z",
+  "fps": 60,
+  "frames": 2179,
+  "audio": true,
+  "resolution": "1280x720",
+  "report": "2026-12-28-tether",
+  "sha256": "92c257e5bede0d4005030003256fb118d377c038fff1eb813209f47647d64636",
+  "comparison": {
+    "subject": "suit",
+    "video": "side-by-side.mp4",
+    "sha256": "70a940d3c84173ec01fe4cec85d6b088971f904bd1aa7c9f8ad1d5879a9fc3dc",
+    "frames": 2179,
+    "fps": 60,
+    "left": "-boardingCapsule",
+    "right": "default",
+    "audio": "Right player mix, stereo 48 kHz"
+  },
+  "camera": {
+    "ratio": 1.0631802406306465,
+    "underTestBound": true,
+    "comparable": true
+  },
+  "framing": {
+    "outside": 1857,
+    "offScreen": 0
+  },
+  "minute60": {
+    "frames": 3600,
+    "durationMs": 60012.239599999906,
+    "fps": 59.98776289628767,
+    "p95": 17.0341,
+    "worst": 17.9767,
+    "over33": 0
+  },
+  "minuteFast": {
+    "frames": 14621,
+    "durationMs": 60003.31399999974,
+    "fps": 243.66987463392545,
+    "p95": 5.0793,
+    "worst": 11.5948,
+    "over33": 0
+  }
+}
