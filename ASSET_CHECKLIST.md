@@ -37,6 +37,7 @@ Show one short clip and matched views per group. **Layout** records Paul’s jud
 | C · N01–N06 | Court, water view, gate and return home | Open | Open | Open |
 | D · N08–N09 | Home Depot exterior, parking, crossing and aisle 55 | Source in Unity | Open | Review from the van and on foot |
 | SD-086 · dragon spaceship, study only | [Before and after](https://github.com/paulmalmquist/space_dragon/tree/ship-gallery/ship) | Original anatomy and sockets | [Delegated study](docs/reports/2026-12-24-ship-lab/README.md) | Off · batch and verify in Unity |
+| SD-151 · N01, N04–05 and N08–09 street props | [Five paired Blender views](docs/reports/2026-12-27-street-props/README.md#pictures) | Same places and sizes | [night shift](docs/reports/2026-12-27-street-props/README.md) | Mailbox, bin, street light and garden center fence on, white fence off · Unity pending |
 | SD-151 · H02–03 furniture and stock traffic SUV | [Five paired Blender views](docs/reports/2026-12-24-night-shift/README.md#pictures) | Unchanged | [night shift](docs/reports/2026-12-24-night-shift/README.md) | Off · [game views judged](docs/reports/2026-12-27-beacon/README.md) · physical speed check pending |
 | SD-151 · Dogfight enemy fighter, traffic sedan and van | [Three paired Blender views](docs/reports/2026-12-24-night-shift-two/README.md#pictures) | Same sizes | [night shift](docs/reports/2026-12-24-night-shift-two/README.md) · fighter design PROPOSED | Off · [game views judged](docs/reports/2026-12-27-beacon/README.md) · physical speed check pending |
 
