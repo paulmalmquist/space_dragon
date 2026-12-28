@@ -2283,4 +2283,4 @@ Paul, the space-dragon channel, 2:58 PM ET, on the shipwrights and the dragon bo
 
 > You can intertwine that in some way… space dragon sends it through forge. Should probably think of space dragons real name
 
-SD-181 · CONFIRMED (the dragon sends the SOS through the Forge; he needs a real name) · How it's intertwined PROPOSED; the name OPEN, with five options for Paul · [Decision](../docs/decisions/2026-12-28-the-dragon-family-size-and-freedom.md#his-real-name-open-for-paul-to-pick) · Routed: the dragon decision, front to back (the Crossing, the Forge, Landfall), master list DR-09.
+SD-181 · CONFIRMED (the dragon sends the SOS through the Forge; he needs a real name) · How it's intertwined PROPOSED; the name: Paul picked **Evenfall** at 3:10 PM ET from five options · [Decision](../docs/decisions/2026-12-28-the-dragon-family-size-and-freedom.md#his-real-name-evenfall-confirmed-december-28) · Routed: the dragon decision, front to back (the Crossing, the Forge, Landfall), master list DR-09.

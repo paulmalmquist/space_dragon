@@ -955,7 +955,7 @@ The family flew down toward Viera, and Morrow spoke.
 
 His voice came from the whole planet at once, softer than they'd ever heard it.
 
-"Brother. You came home."
+"Evenfall. Brother. You came home." *(His real name, SD-181: Paul chose it on December 28.)*
 
 The dragon heard him, and remembered. *(SD-180, PROPOSED: his memory had been coming back a piece at a time all game; at that one word it all came back, down to the last thing he did before the gold closed, which was to send the SOS through the Forge's door, which carried him to Earth.)* Its wings faltered. It glided down onto a landing field in Farport, among rows and rows of held ships, curled up, tucked its head under its wing, and went still. The Core in its chest went silent with it.
 
@@ -1029,7 +1029,7 @@ But the gold didn't come off. *(Revised December 28, [SD-175](../decisions/2026-
 
 The Core spoke, and for the first time in the whole adventure it didn't give an order. "I would like to grow old," it said. "With you." *(SD-179, PROPOSED: his voice started cold, and watching the family brought it back.)*
 
-He flew to the Rest Garden anyway, in his plates, with the family inside him. The Lanemother had woken, and she turned her great head and saw her younger son for the first time since the beginning of everything, still in gold. She reached for him, and stopped. "That hold is your brother's own hands," she said. "I can't open it."
+He flew to the Rest Garden anyway, in his plates, with the family inside him. The Lanemother had woken, and she turned her great head and saw her younger son for the first time since the beginning of everything, still in gold. She reached for him, and began to say his old name, *Evenfall*, and stopped. "That hold is your brother's own hands," she said. "I can't open it."
 
 She looked at the family he'd carried across the universe. Then, very gently, she called him what they called him. And she gave him a gift: wings that could blink a short way across the sky in the middle of a fight, even wings of gold. Lane Wings.
 

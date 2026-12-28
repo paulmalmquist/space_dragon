@@ -175,19 +175,13 @@ So: crafting works aboard too, from what they bring back. The dragon's voice is 
 - "The shipwrights built a machine in the shape of the dragon he was": the machine is the brother himself, held in gold and fitted out as a ship.
 - The SD-173 proposal that nobody rides the dragon in the last fight.
 
-## His real name (OPEN, for Paul to pick)
+## His real name: Evenfall (CONFIRMED December 28)
 
-Paul, December 28 (SD-181): "Should probably think of space dragons real name". The drafts already have a gap for it: on Viera, the Lanemother "started to say his old name, and stopped." PROPOSED: he remembers it himself when everything comes back at Landfall, and Morrow is the first to say it out loud: "*[Name]*. Brother. You came home." The family keeps calling him what they've always called him; the old name is his, and theirs to know. Options, each meant to pair with Morrow, whose name means tomorrow:
+Paul, December 28 (SD-181): "Should probably think of space dragons real name". From five options, Paul picked **Evenfall** (8:10 PM UTC, 3:10 PM ET).
 
-| Name | What it means, and why it fits |
-| --- | --- |
-| **Ebb** | The tide going out. Morrow holds on to everything; his brother is the one who lets things go. One syllable a three-year-old can say. |
-| **Lull** | The rest between notes. Morrow is the Long Note that never ends; his brother was the pause that lets a song breathe, and a held note can't survive a rest. |
-| **Evenfall** | The end of a day. Morrow is a tomorrow that never comes, so a day that never ends; his brother is the evening, which only mortals get. Free, he gets his evenings back. |
-| **Sennet** | An old word for a trumpet call that announces someone coming. His last free act was a call, the SOS, and it announced the family. |
-| **Anon** | An old word for "soon", "in a little while". Morrow always put the end off until tomorrow; his brother was always now. |
+**What it means:** the end of a day. Morrow's name means tomorrow, a day that never comes and so never ends. His brother is the evening, which only mortal creatures get. When he's free, he gets his evenings back.
 
-None is used yet. Once Paul picks, it goes into Landfall, the Rest Garden (the name the Lanemother stops herself saying) and the memory table.
+**Where it appears (PROPOSED, as drafted):** on Viera, the Lanemother starts to say his old name and stops. He remembers it himself when everything comes back at Landfall, and Morrow is the first to say it out loud: "Evenfall. Brother. You came home." The family keeps calling him what they've always called him; Evenfall is his, and theirs to know. The other four options (Ebb, Lull, Sennet, Anon) are retired.
 
 ## Still open
 
