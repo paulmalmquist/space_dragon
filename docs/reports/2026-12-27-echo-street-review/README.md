@@ -48,3 +48,5 @@ For the December 27 snapshot, I checked the 548 directed edges from `drive.itine
 | Thornhill Boulevard | 25 default | 1 default |
 
 Map data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), ODbL. To reproduce, follow [Export and compare the playable route](https://github.com/paulmalmquist/space_dragon/blob/build/together/tools/osm_town/README.md), then run `python -m unittest discover -s tests -p test_osm_town.py`, `dotnet test tools/unity/town-drive-statetest -c Release` and `dotnet test tools/unity/town-journey-tests -c Release` from the checkout.
+
+**Windows films pending at 19:16 ET.** After the 172/172 pass, the shared Unity project was reserved for another local recording queue. No second Editor was started. The [street evidence and test correction](https://github.com/paulmalmquist/space_dragon/commit/41eec346) are on `build/together`. The ECHO route, mapped afternoon, cabin views and uncaptured Phase 0 timings still need the Town Drive Windows build. No cloud run.
