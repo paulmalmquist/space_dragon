@@ -1253,6 +1253,8 @@ Morrow rose over the neighborhood. He couldn't leave it. Earth's Keep had closed
 
 So all five of them flew after him. It's the only fight in the game with the whole family at once. Paul on his rockets, Maria in her bubble, Luke swinging on lines that rooted in the sky, Luna bouncing from burst to burst, Lyla drifting on her light-wings. And the dragon came with them, a real dragon again, scales and warm breath and one grey scale at the jaw. Two of the family rode behind his neck, the old way, holding on to the ridge of his scales, and the other three flew all around him. Anyone could leap off to fly, or swing back on. *(SD-174, PROPOSED.)*
 
+Morrow kept reaching for his brother. Every time his gold touched Evenfall, the violet scales went grey, and the dragon slowed, because he was mortal now and could get tired. So the family took care of him with everything they'd built at his crafting station, world after world. Lyla showed them every grey patch. Maria's light washed over him. Luke's lines held him steady. Luna filled the grey scales in with new ones, exactly the right shape. Paul knitted the last cracks closed with his hands. He'd made them strong. Now they kept him well. *(SD-184, PROPOSED around Paul's words: "when evenfall is eventually mortal they heal him using the suits abilities.")*
+
 Everyone's power had grown up with them:
 
 - **Luna** made matter of any shape and size on command, a wall, a bridge, a cage, a stepping stone the size of a house.

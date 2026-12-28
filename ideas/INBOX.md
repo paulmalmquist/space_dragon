@@ -2308,3 +2308,13 @@ Paul, the space-dragon channel, 4:25 PM ET:
 > First mission of getting the dragon parts needs to be a time race to get all of them before discovered by mechanical aliens or government
 
 SD-183 · CONFIRMED (a time race; the mechanical aliens and the government as the ones who might find the parts) · Everything else PROPOSED, and whether the race is one mission or the whole hunt OPEN · [Decision](../docs/decisions/2026-12-28-the-parts-race.md) · [Master list G17](../docs/plans/MASTER_LIST.md#g17--the-parts-race) · Routed: Act I, front to back (new "The Race" before The Passenger), master list. Practical effect: the race can't be lost (V4); its result changes how each later recovery mission starts.
+
+## December 28, 2026 · Suits built at the dragon, and healing Evenfall (SD-184)
+
+Paul, the space-dragon channel, 6:44 PM ET:
+
+> The family uses the dragons crafting station to build up their suits and when evenfall is eventually mortal they heal him using the suits abilities
+
+Also 6:44 PM ET, in the master list thread, on SD-183's open question: "One opening mission".
+
+SD-184 · CONFIRMED (the crafting station builds up the suits; once mortal, Evenfall is healed with the suits' abilities); how both work PROPOSED · [Decision](../docs/decisions/2026-12-28-the-dragon-family-size-and-freedom.md#his-crafting-station-builds-the-suits-and-the-suits-heal-him-sd-184) · [Master list SU-06, FIN-18](../docs/plans/MASTER_LIST.md#g12--mommys-block-and-supplies) · Routed: the dragon decision, front to back (the last fight), machine god (the five-mission rhythm, the last fight), team-ups, master list. SD-183 settled as one opening mission.
