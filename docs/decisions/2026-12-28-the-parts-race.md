@@ -2,7 +2,7 @@
 
 **Date:** December 28, 2026 (America/New_York)  
 **Tracking:** SD-183 · [Inbox](../../ideas/INBOX.md#december-28-2026--the-first-parts-mission-is-a-race-sd-183) · [Master list G17](../plans/MASTER_LIST.md#g17--the-parts-race)  
-**Authority:** CONFIRMED for Paul's words below. Everything about how the race plays, who the searchers are and where it sits in Act I is PROPOSED.
+**Authority:** CONFIRMED for Paul's words below, and that it's one opening mission. Everything about how the race plays, who the searchers are and where it sits in Act I is PROPOSED.
 
 ## What Paul said (CONFIRMED)
 
@@ -14,7 +14,7 @@ Paul, the space-dragon channel, December 28, 4:25 PM ET:
 
 **Where it goes.** Act I already has the dragon's pieces landing all over town and one mission per place: the grocery store (The Passenger), the preschool, Luke's school, the warehouse store, the parking lot, Dad's work and the neighbor's garden. The race becomes the first parts mission, on the morning of Day 2, before The Passenger. The family has to reach every landing site first and claim each piece before anyone else finds it. The missions after it still go to each place to actually get the piece out (off the top shelf, out of the skylight, and so on), so none of the existing missions is lost.
 
-*Another reading, OPEN for Paul:* the whole of Act I's parts hunt is one long race against a clock of days, rather than one opening mission. The plan below works either way; only the length changes.
+**Settled by Paul (December 28, 6:44 PM ET):** "One opening mission". The race is one mission on Day 2; the hunt after it keeps one mission per place, with no clock.
 
 **The race.** The white minivan, Maria driving, the Town Drive map. The Core shows every landing site as a glow on the town map. Maria leads, Lyla rides as sidekick and scans, and Luna comes along to hide each piece. Paul and Luke stay home with the Core on the radio. That keeps the party at three (V10).
 
@@ -59,7 +59,6 @@ By stage 4, the same voice would have said "well done". Here he doesn't know how
 
 ## Still open
 
-- One opening race, or the whole Act I hunt as a race against days.
 - How many pieces are in the race (the drafts have seven places).
 - Whether the government people return later (a friendly payoff at the street party is one idea).
 
