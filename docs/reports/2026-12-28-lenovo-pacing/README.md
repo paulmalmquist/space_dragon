@@ -44,3 +44,23 @@ The change to the wet drainage strip reduces its sky reflection without changing
 The mapped player completed the 329.208-second route through the errands and pickups to home. Its 69,557 intervals had a 4.47 ms median, p95 6.74 ms, p99 7.72 ms, slowest 1% mean 8.28 ms, worst 21.54 ms and zero above 33 ms. The first driving minute measured p95 **7.32 ms**, compared with DAYSTAR’s 7.35 ms. The small difference is within normal variation. Same player and settings, with `-townPrologue` and SD_TOWN_MAP unset. [Frame times](town/afternoon.json) · [All intervals](town/afternoon.csv).
 
 [Watch the RIPPLE afternoon](https://github.com/paulmalmquist/space_dragon/raw/lenovo/results/docs/reports/clips/2026-12-28T19-10-58-637Z-RIPPLE-Unity-Windows-7ada7ec950d4-town-afternoon-60fps/RIPPLE-Unity-Windows-7ada7ec950d4-town-afternoon-60fps.mp4). The local recorder verified 9,919 frames at 60 fps with game sound, both errands, both pickups, three buckles and the return home.
+
+## LAGOON · The Hum
+
+[3df10fe7](https://github.com/paulmalmquist/space_dragon/commit/3df10fe707d571a4aee385fbe76d1b02f4efd36c) · player GUID `2ca07d4c3ca44d69951ccf3fa3bdd566`. This Story player includes the RIPPLE Town changes and stock house and car settings. The standalone Town test above is the evidence for driving. The three Story launches stop before driving.
+
+The Windows chapter now decodes its long sounds while loading, one PCM buffer at a time. Only the file-backed Story store opts into background writes. The main thread validates and serializes a checkpoint. The title keeps the previous verified state until the new bytes have been flushed and read back. The next write, a pause, a return home or teardown waits for that write. Film, PlayerPrefs and WebGL retain synchronous behavior.
+
+**Checks passed** · 103/103 Unity EditMode, including ordered checkpoint publication, failed-write retry and external change protection. Separate .NET runs passed 120 contact state, 145 Town journey, 54 walk meter and 29 build stamp tests. Seven gallery tests also passed. Two complete sets of three Windows launches passed the opening, Day 2 card and saved map checks on disposable slots. The Phase 0 summary described an older C# test record as covering a different tree. The test counts here come from the fresh XML and TRX files for this change.
+
+**Timing** · First launch of each set, 1366 × 768, full render scale, VSync off, uncapped, Unity LateUpdate intervals. Includes cuts, title and every beat through Goodnight. Scene loading is outside the interval sample. The first LAGOON run missed the target. The repeat met it on the same binary. [Raw statistics and timestamps](story/times-story.json)
+
+| Run | Full route frames / seconds | Median / p95 / p99 ms | Slowest 1% mean / worst ms | Over 33 ms, minute / full | Indoor p95 ms |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| [DAYSTAR](story/daystar.json) | 69,328 / 350.403 | 4.64 / 7.54 / 10.08 | 12.51 / 91.14 | 4 / 15 | 5.01 |
+| [LAGOON first](story/first.json) | 69,565 / 350.406 | 4.64 / 7.53 / 10.10 | 11.68 / 45.79 | 3 / 5 | 5.21 |
+| [LAGOON repeat](story/repeat.json) | 69,538 / 350.378 | 4.65 / 7.53 / 10.04 | 11.40 / 28.97 | 0 / 0 | 5.11 |
+
+The first run’s five slow frames were at 44.62–44.93 seconds during Countdown, 168.75 during Unfold and 216.06 during Flight. The repeat had a first-minute p99 of 9.28 ms. Typical frame times barely changed. The change reduced the worst intervals in both runs, but the difference between first and repeat remains unisolated. Check the first minute after a cold machine start before claiming that every launch meets the goal. Unity also logged shared-index warnings during the suit reveal. I did not alter the suit geometry or suppress the warnings.
+
+**Replay** · Use `tools/phase0/run-windows.ps1 -Scenes FrontDoor` once and `node tools/phase0/front-door.mjs <fresh-run-id>` with an empty folder under `artifacts/phase-0-review/Logs` for a repeat. The first preflight found generated test output and old model preview files. I archived those outside the project. The first package ran out of disk space while copying the room textures. I set the partial output aside, compressed archived builds with before-and-after hash checks and repeated the normal pipeline. Only the complete LAGOON package was tested. Physical keyboard and controller play, GPU counters, audio playback by a human and release approval are outside these checks.
