@@ -1027,6 +1027,8 @@ It was the dragon. Out on the landing field, the Core in his chest chimed, and h
 
 But the gold didn't come off. *(Revised December 28, [SD-175](../decisions/2026-12-28-the-dragon-family-size-and-freedom.md), PROPOSED.)* Every hold that ran on the Heartnote broke with it. His never had. It was Morrow's first and oldest, kept by Morrow's own grip, and it was still holding.
 
+The Core spoke, and for the first time in the whole adventure it didn't give an order. "I would like to grow old," it said. "With you." *(SD-179, PROPOSED: his voice started cold, and watching the family brought it back.)*
+
 He flew to the Rest Garden anyway, in his plates, with the family inside him. The Lanemother had woken, and she turned her great head and saw her younger son for the first time since the beginning of everything, still in gold. She reached for him, and stopped. "That hold is your brother's own hands," she said. "I can't open it."
 
 She looked at the family he'd carried across the universe. Then, very gently, she called him what they called him. And she gave him a gift: wings that could blink a short way across the sky in the middle of a fight, even wings of gold. Lane Wings.
@@ -1214,6 +1216,8 @@ The loss is the one every parent already knows. It goes by in the blink of an ey
 The family went out to the cul-de-sac together, all five of them, grown, and stood around the dragon.
 
 They did for him what the parents had just done for themselves. Lyla played him the blink, card by card, all the years he'd stood outside of. Luke said what he'd said to Morrow on Viera: "You could come with us." Luna climbed up and put her hand on his chest, over the Core, where the heartbeat was. Paul and Maria each put a hand on his nose.
+
+"Yes," said the Core, the last word it ever said.
 
 A touch frees anyone held who wants to be free. And he wanted to.
 
