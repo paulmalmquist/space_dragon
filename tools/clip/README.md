@@ -103,6 +103,17 @@ Each clip is made in `artifacts/clips/<date>-<commit>/`, which git ignores: `dog
 
 Then `node tools/clip/clip.mjs publish <lenovo/results worktree>` copies it to `docs/reports/clips/<date>-<old>-to-<new>/side-by-side.mp4` on the public `lenovo/results` branch (as LFS, like every `.mp4`) and rewrites the list in `docs/reports/clips/README.md`. Paul said on December 26 that privacy doesn't matter for these clips. He opens them on his phone at https://github.com/paulmalmquist/space_dragon/tree/lenovo/results/docs/reports/clips, where each preview plays right in the list. The full video's link may download first on a phone, because GitHub serves LFS videos as plain files. The preview is a normal git file, not LFS, as `.gitattributes` says for `.webp`.
 
+## Matched local comparisons
+
+Film and publish the current Windows take first. To compare it with the old setting, use the same player, stamp and resolution. Always give the control take a new folder.
+
+```sh
+python tools/clip/lenovo.py the-hum --revision "$BUILD_COMMIT" --out artifacts/old-hands --compare-old hands
+node tools/clip/clip.mjs pair-local ../sd-results artifacts/old-hands artifacts/current-hum
+```
+
+For the matching stretch of Town Drive, use `town-drive` and `--compare-old street`. The comparison starts at the opening room or the street marker in each film. The phone index keeps the current movie in its original row and adds the control and a labeled 30 fps comparison with the current soundtrack. Both inputs must pass the full offline checks. Publish the added files and index together on `lenovo/results`.
+
 ## Luke’s Playground in Unity Windows
 
 Use the built LukePlayground player with `-phase0Probe -phase0Luke -playgroundMotion on` and an empty absolute folder in `SD_PHASE0_OUTPUT`. Set `-logFile` to `player.log` in the same folder. Repeat in a new folder with `off` to compare real frame times. Use another folder with `on` and `-phase0Film` for the 30 fps recording. This route crosses the raised edge in both directions and checks the rope at the hand on the swing from the oak to the palm. The virtual pad uses a disposable save.
