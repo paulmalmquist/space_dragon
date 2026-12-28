@@ -20,22 +20,20 @@ namespace SpaceDragon.Dogfight
         /// under the placeholder helmet. <c>-boardingCapsule</c> brings back the plain capsule stand-in,
         /// which also stays whenever the suit files are missing.
         /// </summary>
-        public static bool SuitedBoarding =
-#if UNITY_EDITOR || UNITY_STANDALONE_WIN
-            System.Array.IndexOf(System.Environment.GetCommandLineArgs(), "-boardingCapsule") < 0;
+#if UNITY_WEBGL && !UNITY_EDITOR
+        public static bool SuitedBoarding = true;
 #else
-            true; // The web player has no command line.
+        public static bool SuitedBoarding = System.Array.IndexOf(System.Environment.GetCommandLineArgs(), "-boardingCapsule") < 0;
 #endif
 
         /// <summary>
         /// Off by default. <c>-boardingOldMotion</c> flies the suit the way the TETHER film shows, to film beside today's:
         /// past the hatch and back, with the view whipping round at the fighter (BrakeEarly and CalmSwing off).
         /// </summary>
-        public static bool OldBoardingMotion =
-#if UNITY_EDITOR || UNITY_STANDALONE_WIN
-            System.Array.IndexOf(System.Environment.GetCommandLineArgs(), "-boardingOldMotion") >= 0;
+#if UNITY_WEBGL && !UNITY_EDITOR
+        public static bool OldBoardingMotion = false;
 #else
-            false;
+        public static bool OldBoardingMotion = System.Array.IndexOf(System.Environment.GetCommandLineArgs(), "-boardingOldMotion") >= 0;
 #endif
         bool boardingKeyHeld, boardingRecall, boardingTriggerHeld;
 

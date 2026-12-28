@@ -229,7 +229,8 @@ namespace SpaceDragon.Dogfight
         void ApplyStates(float time)
         {
             float pulse=reducedMotion?1:1+.035f*Mathf.Sin(time*23)+.02f*Mathf.Sin(time*37);
-            float burn=look.Afterburn,kick=reducedMotion?0:look.Ignition;
+            float burn=look.Afterburn,kick=reducedMotion?0:look.Ignition*(1-look.Retro);
+            float opacity=look.MainOpacity;
             float length=(.35f+Level*2.1f)*pulse*(1+.3f*kick);
             float width=.85f+.25f*burn+.2f*kick;
             for(int i=0;i<2;i++)
@@ -240,13 +241,19 @@ namespace SpaceDragon.Dogfight
                 exhaust[i].localScale=new Vector3(width,width,length);
                 cores[i].localScale=new Vector3(.46f+.12f*burn,.46f+.12f*burn,length*.8f);
                 // Cruise burns blue; boost whitens the core and lifts the envelope toward violet-white.
-                tintBlock.SetColor("_Tint",Color.Lerp(new Color(.055f,.50f,1.7f,.48f),new Color(.35f,.75f,2.2f,.6f),burn));plumes[i].SetPropertyBlock(tintBlock);
-                tintBlock.SetColor("_Tint",Color.Lerp(new Color(.85f,1.8f,2.2f,.8f),new Color(2.4f,2.4f,2.6f,.95f),burn)*(1+.6f*kick));coreRenderers[i].SetPropertyBlock(tintBlock);
-                glowBlock.SetColor("_Tint",new Color(.12f,1.15f,1.7f,1)*Mathf.Lerp(.22f,1.6f,Mathf.Clamp01(Level))*(1+kick));
+                var plumeTint=Color.Lerp(new Color(.055f,.50f,1.7f,.48f),new Color(.35f,.75f,2.2f,.6f),burn);
+                plumeTint.a*=opacity;tintBlock.SetColor("_Tint",plumeTint);plumes[i].SetPropertyBlock(tintBlock);
+                var coreTint=Color.Lerp(new Color(.85f,1.8f,2.2f,.8f),new Color(2.4f,2.4f,2.6f,.95f),burn)*(1+.6f*kick);
+                coreTint.a*=opacity;tintBlock.SetColor("_Tint",coreTint);coreRenderers[i].SetPropertyBlock(tintBlock);
+                var glowTint=new Color(.12f,1.15f,1.7f,1)*Mathf.Lerp(.22f,1.6f,Mathf.Clamp01(Level))*(1+kick);
+                glowTint.a*=Mathf.Lerp(.3f,1,opacity);glowBlock.SetColor("_Tint",glowTint);
                 glow[i].SetPropertyBlock(glowBlock);
-                hazes[i].enabled=enabled&&look.Heat>.05f;
-                hazes[i].transform.localScale=new Vector3(1.5f+.5f*look.Heat,1.5f+.5f*look.Heat,length*1.05f);
-                tintBlock.SetColor("_Tint",new Color(1f,.55f,.35f,.07f*look.Heat));hazes[i].SetPropertyBlock(tintBlock);
+                hazes[i].enabled=enabled&&look.Heat*opacity>.05f;
+                if(hazes[i].enabled)
+                {
+                    hazes[i].transform.localScale=new Vector3(1.5f+.5f*look.Heat,1.5f+.5f*look.Heat,length*1.05f);
+                    tintBlock.SetColor("_Tint",new Color(1f,.55f,.35f,.07f*look.Heat*opacity));hazes[i].SetPropertyBlock(tintBlock);
+                }
                 for(int k=0;k<3;k++)
                 {
                     var ring=rings[i*3+k];ring.enabled=enabled&&burn>.05f;
@@ -254,13 +261,17 @@ namespace SpaceDragon.Dogfight
                     float breathe=reducedMotion?1:1+.08f*Mathf.Sin(time*31+k*1.7f);
                     ring.transform.localPosition=new Vector3(0,0,-length*(.22f+.22f*k));
                     ring.transform.localScale=Vector3.one*(1.1f-.22f*k)*breathe*width;
-                    tintBlock.SetColor("_Tint",new Color(1.4f,1.9f,2.6f,.65f*burn*(1-.25f*k)));ring.SetPropertyBlock(tintBlock);
+                    tintBlock.SetColor("_Tint",new Color(1.4f,1.9f,2.6f,.65f*burn*opacity*(1-.25f*k)));ring.SetPropertyBlock(tintBlock);
                 }
                 for(int k=0;k<2;k++)
                 {
                     var retro=retros[i*2+k];retro.enabled=look.Retro>.03f;
-                    retro.transform.localScale=new Vector3(.32f,.32f,(.2f+.9f*look.Retro)*pulse);
-                    tintBlock.SetColor("_Tint",new Color(.4f,1.2f,2f,.7f*look.Retro));retro.SetPropertyBlock(tintBlock);
+                    if(retro.enabled)
+                    {
+                        float jetWidth=Mathf.Lerp(.13f,.32f,look.Retro);
+                        retro.transform.localScale=new Vector3(jetWidth,jetWidth,(.2f+.9f*look.Retro)*pulse);
+                        tintBlock.SetColor("_Tint",new Color(.4f,1.2f,2f,.7f*look.Retro));retro.SetPropertyBlock(tintBlock);
+                    }
                     flaps[i*2+k].localRotation=Quaternion.Euler((k==0?-1:1)*55*look.Flaps,0,0);
                 }
             }

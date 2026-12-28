@@ -14,6 +14,7 @@ namespace SpaceDragon.Dogfight
     public sealed class PropulsionLook
     {
         public const float BoostRise = 10f, BoostFall = 3.5f, RetroRise = 12f, RetroFall = 5f, FlapRise = 6f, FlapFall = 4f, HeatRate = 1.6f;
+        const float OpposedJetCutoff = 24f;
         public PropulsionMode Mode { get; private set; }
         /// <summary>Main plume strength, 0 to about 1.3.</summary>
         public float Thrust { get; private set; } = .55f;
@@ -27,6 +28,8 @@ namespace SpaceDragon.Dogfight
         public float Flaps { get; private set; }
         /// <summary>Slow engine heat, 0 to 1, for haze and glowing vents.</summary>
         public float Heat { get; private set; } = .3f;
+        /// <summary>Main plume opacity relative to cruise. Retros choke the rear exhaust as they spool up.</summary>
+        public float MainOpacity => Mathf.Clamp01(Thrust / .45f) * (1 - .8f * Retro);
         bool wasBoosting;
 
         /// <summary>One forward braking plume in the local frame of its wing engine.</summary>
@@ -51,12 +54,16 @@ namespace SpaceDragon.Dogfight
             Mode = braking ? PropulsionMode.Brake : boosting ? PropulsionMode.Boost : PropulsionMode.Cruise;
             if (Mode == PropulsionMode.Boost && !wasBoosting) Ignition = 1;
             wasBoosting = Mode == PropulsionMode.Boost;
-            Ignition = Mathf.Max(0, Ignition - dt * 3);
+            Ignition = Mode == PropulsionMode.Brake
+                ? Approach(Ignition, 0, OpposedJetCutoff, dt)
+                : Mathf.Max(0, Ignition - dt * 3);
 
             float thrustTarget = Mode == PropulsionMode.Brake ? .12f : Mode == PropulsionMode.Boost ? .85f + .35f * speed : .35f + .4f * speed;
-            Thrust = Approach(Thrust, thrustTarget, thrustTarget > Thrust ? BoostRise : BoostFall, dt);
-            Afterburn = Approach(Afterburn, Mode == PropulsionMode.Boost ? 1 : 0, Mode == PropulsionMode.Boost ? BoostRise * .6f : BoostFall, dt);
-            Retro = Approach(Retro, Mode == PropulsionMode.Brake ? 1 : 0, Mode == PropulsionMode.Brake ? RetroRise : RetroFall, dt);
+            float rearCutoff = Mode == PropulsionMode.Brake ? OpposedJetCutoff : BoostFall;
+            Thrust = Approach(Thrust, thrustTarget, thrustTarget > Thrust ? BoostRise : rearCutoff, dt);
+            Afterburn = Approach(Afterburn, Mode == PropulsionMode.Boost ? 1 : 0, Mode == PropulsionMode.Boost ? BoostRise * .6f : rearCutoff, dt);
+            float retroRate = Mode == PropulsionMode.Brake ? RetroRise : Mode == PropulsionMode.Boost ? OpposedJetCutoff : RetroFall;
+            Retro = Approach(Retro, Mode == PropulsionMode.Brake ? 1 : 0, retroRate, dt);
             Flaps = Approach(Flaps, Mode == PropulsionMode.Brake ? 1 : 0, Mode == PropulsionMode.Brake ? FlapRise : FlapFall, dt);
             float heatTarget = Mode == PropulsionMode.Boost ? 1 : Mode == PropulsionMode.Brake ? .45f : .2f + .3f * speed;
             Heat = Approach(Heat, heatTarget, HeatRate, dt);

@@ -128,11 +128,11 @@ namespace SpaceDragon.Playground
                 ownsPipeline = true;
             }
             layout = LukeArenaData.Create();
-            bool mom = false; // The web player has no command line to ask for her with.
-#if UNITY_EDITOR || UNITY_STANDALONE_WIN
-            mom = Array.IndexOf(Environment.GetCommandLineArgs(), "-arenaMaria") >= 0;
+            bool withMaria = false;
+#if !UNITY_WEBGL || UNITY_EDITOR
+            withMaria = Array.IndexOf(Environment.GetCommandLineArgs(), "-arenaMaria") >= 0;
 #endif
-            session = new ArenaSession(layout, withMaria: mom);
+            session = new ArenaSession(layout, withMaria: withMaria);
         }
 
         private void Start()

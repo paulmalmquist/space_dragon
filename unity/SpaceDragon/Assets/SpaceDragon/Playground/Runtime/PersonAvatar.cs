@@ -63,11 +63,10 @@ namespace SpaceDragon.Playground
         /// little carry when he stops or lands (ArmSwing). <c>SpaceDragon.exe -oldArms</c> brings back
         /// the baked loops' arms for comparison.
         /// </summary>
-        public static bool NaturalArms =
-#if UNITY_EDITOR || UNITY_STANDALONE_WIN
-            Array.IndexOf(Environment.GetCommandLineArgs(), "-oldArms") < 0;
+#if UNITY_WEBGL && !UNITY_EDITOR
+        public static bool NaturalArms = true;
 #else
-            true; // The web player has no command line.
+        public static bool NaturalArms = Array.IndexOf(Environment.GetCommandLineArgs(), "-oldArms") < 0;
 #endif
         /// <summary>Share of the pose the natural arms set this frame.</summary>
         public float ArmLayer { get; private set; }
