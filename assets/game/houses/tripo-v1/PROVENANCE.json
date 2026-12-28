@@ -1,0 +1,69 @@
+{
+ "source": "Tripo Studio (tripo3d.ai), Paul's own account, through the Tripo MCP connector",
+ "made": "2026-12-28",
+ "by": "Claude, for SD-172",
+ "owner": "Paul, December 28, 2026: \"Houses and cars in tripio\"; December 27: \"im not selling this so they are ok in the repo\"",
+ "pipeline": "text to model (HD v3.5, PBR, 2K, de-lit), exported GLB, fetched by .github/workflows/tripo-relay.yml, turned, trimmed, sized and given a far level by tools/tripo/process.py in Blender 4.3, written by tools/tripo/export.py",
+ "models": {
+  "tripo-h01": {
+   "model": "01a2bced-5356-7960-828d-ff46d58694ac",
+   "prompt": "single-story 1970s ranch, white stucco, terracotta barrel tile hip roof, two-car garage, green shutters",
+   "roof": "barrel",
+   "storeys": 1
+  },
+  "tripo-h02": {
+   "model": "01a2bced-3e05-7bb3-a04d-4b8390f65da1",
+   "prompt": "single-story 1990s house, sand stucco with darker base band, grey flat tile gable roof, carriage garage door, arched entry",
+   "roof": "flat",
+   "storeys": 1
+  },
+  "tripo-h03": {
+   "model": "01a2bced-d5f4-7b28-871f-6727ae46e842",
+   "prompt": "Old Florida cottage, sage stucco, standing-seam metal roof, porch on square columns, Bahama shutters",
+   "roof": "metal",
+   "storeys": 1
+  },
+  "tripo-h04": {
+   "model": "01a2bcee-cff5-7065-825c-b170c0d2509a",
+   "prompt": "single-story Mediterranean, butter yellow stucco, barrel tile hip roof, L plan, arched porch, blue shutters",
+   "roof": "barrel",
+   "storeys": 1
+  },
+  "tripo-h05": {
+   "model": "01a2bcee-f33f-7a01-876a-0e1b8e56fca6",
+   "prompt": "renovated ranch, light grey stucco, charcoal flat tile hip roof, modern dark garage door, black window frames (came out two-storey)",
+   "roof": "flat",
+   "storeys": 2
+  },
+  "tripo-h06": {
+   "model": "01a2bcef-3913-79a5-b2dc-03d08fa63cc0",
+   "prompt": "two-story 2000s house, coral stucco, barrel tile hip roof, arched entry, small balcony",
+   "roof": "barrel",
+   "storeys": 2
+  },
+  "tripo-h07": {
+   "model": "01a2bcef-1200-79ad-b4fb-e8a723187120",
+   "prompt": "single-story 1980s house, taupe stucco, brown flat tile gable roof, accordion hurricane shutters",
+   "roof": "flat",
+   "storeys": 1
+  },
+  "tripo-h08": {
+   "model": "01a2bcef-5c42-7c47-919b-e042a9f331fc",
+   "prompt": "Key West style, white stucco, metal hip roof, wide porch with railings, Bahama shutters, turquoise door",
+   "roof": "metal",
+   "storeys": 1
+  },
+  "tripo-h09": {
+   "model": "01a2bcef-5443-7a41-935b-ed174f0cab90",
+   "prompt": "1960s block house, powder blue stucco, white flat tile hip roof, breeze-block screen, jalousie windows",
+   "roof": "flat",
+   "storeys": 1
+  },
+  "tripo-h10": {
+   "model": "01a2bcef-9114-75d0-b7ac-d640959c53fa",
+   "prompt": "two-story Spanish revival, ivory stucco, red barrel tile roofs, round-arched entry, wrought iron grilles",
+   "roof": "barrel",
+   "storeys": 2
+  }
+ }
+}

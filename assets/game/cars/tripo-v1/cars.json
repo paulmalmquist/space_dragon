@@ -1,0 +1,56 @@
+{
+ "schema": 1,
+ "axes": "Unity after glTFast: +Z forward (the nose), +Y up; origin at the footprint centre on the ground",
+ "cars": [
+  {
+   "name": "tripo-c00",
+   "kind": "van",
+   "lod0": 12821,
+   "lod1": 700,
+   "width": 1.95,
+   "length": 5.15,
+   "height": 1.78,
+   "off": true
+  },
+  {
+   "name": "tripo-c01",
+   "kind": "sedan",
+   "lod0": 11720,
+   "lod1": 700,
+   "width": 1.85,
+   "length": 4.85,
+   "height": 1.45,
+   "off": true
+  },
+  {
+   "name": "tripo-c02",
+   "kind": "suv",
+   "lod0": 11650,
+   "lod1": 700,
+   "width": 1.85,
+   "length": 4.55,
+   "height": 1.66,
+   "off": true
+  },
+  {
+   "name": "tripo-c03",
+   "kind": "suv",
+   "lod0": 11074,
+   "lod1": 700,
+   "width": 2.0,
+   "length": 5.25,
+   "height": 1.85,
+   "off": false
+  },
+  {
+   "name": "tripo-c04",
+   "kind": "sedan",
+   "lod0": 11756,
+   "lod1": 700,
+   "width": 1.78,
+   "length": 4.1,
+   "height": 1.5,
+   "off": true
+  }
+ ]
+}

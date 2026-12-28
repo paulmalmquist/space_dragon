@@ -1,0 +1,487 @@
+{
+ "note": "Screenshot judge (tools/screenshot_judge renders.py) on Cycles pictures from tools/tripo/compare_houses.py and compare_cars.py, December 28, 2026. Old = the v1 Blender house of the same size, or today's traffic car of the same kind. A model with any LOSES view is off: the judge can only switch things off.",
+ "houses": {
+  "tripo-h01": {
+   "against": "c0",
+   "views": {
+    "close": {
+     "verdict": "LOSES",
+     "old": {
+      "lighting": 74.8,
+      "shadowContact": 20.6,
+      "texture": 9.1
+     },
+     "new": {
+      "lighting": 68.9,
+      "shadowContact": 20.8,
+      "texture": 6.7
+     }
+    },
+    "street": {
+     "verdict": "TIE",
+     "old": {
+      "lighting": 78.0,
+      "shadowContact": 20.7,
+      "texture": 11.6
+     },
+     "new": {
+      "lighting": 76.8,
+      "shadowContact": 19.2,
+      "texture": 8.6
+     }
+    }
+   },
+   "off": true
+  },
+  "tripo-h02": {
+   "against": "s1",
+   "views": {
+    "close": {
+     "verdict": "WINS",
+     "old": {
+      "lighting": 76.2,
+      "shadowContact": 20.3,
+      "texture": 9.4
+     },
+     "new": {
+      "lighting": 84.9,
+      "shadowContact": 26.0,
+      "texture": 8.5
+     }
+    },
+    "street": {
+     "verdict": "LOSES",
+     "old": {
+      "lighting": 77.9,
+      "shadowContact": 20.5,
+      "texture": 12.1
+     },
+     "new": {
+      "lighting": 72.9,
+      "shadowContact": 20.6,
+      "texture": 8.6
+     }
+    }
+   },
+   "off": true
+  },
+  "tripo-h03": {
+   "against": "c2",
+   "views": {
+    "close": {
+     "verdict": "WINS",
+     "old": {
+      "lighting": 72.6,
+      "shadowContact": 20.6,
+      "texture": 8.7
+     },
+     "new": {
+      "lighting": 84.5,
+      "shadowContact": 20.8,
+      "texture": 8.6
+     }
+    },
+    "street": {
+     "verdict": "TIE",
+     "old": {
+      "lighting": 74.3,
+      "shadowContact": 21.6,
+      "texture": 10.0
+     },
+     "new": {
+      "lighting": 73.2,
+      "shadowContact": 20.5,
+      "texture": 8.8
+     }
+    }
+   },
+   "off": false
+  },
+  "tripo-h04": {
+   "against": "s0",
+   "views": {
+    "close": {
+     "verdict": "WINS",
+     "old": {
+      "lighting": 81.8,
+      "shadowContact": 20.5,
+      "texture": 10.0
+     },
+     "new": {
+      "lighting": 89.4,
+      "shadowContact": 19.9,
+      "texture": 9.7
+     }
+    },
+    "street": {
+     "verdict": "LOSES",
+     "old": {
+      "lighting": 77.9,
+      "shadowContact": 23.6,
+      "texture": 12.5
+     },
+     "new": {
+      "lighting": 71.8,
+      "shadowContact": 20.2,
+      "texture": 8.7
+     }
+    }
+   },
+   "off": true
+  },
+  "tripo-h05": {
+   "against": "c4",
+   "views": {
+    "close": {
+     "verdict": "WINS",
+     "old": {
+      "lighting": 78.4,
+      "shadowContact": 20.5,
+      "texture": 8.7
+     },
+     "new": {
+      "lighting": 86.3,
+      "shadowContact": 23.2,
+      "texture": 8.3
+     }
+    },
+    "street": {
+     "verdict": "TIE",
+     "old": {
+      "lighting": 75.4,
+      "shadowContact": 20.2,
+      "texture": 10.3
+     },
+     "new": {
+      "lighting": 79.2,
+      "shadowContact": 19.8,
+      "texture": 8.9
+     }
+    }
+   },
+   "off": false
+  },
+  "tripo-h06": {
+   "against": "c8",
+   "views": {
+    "close": {
+     "verdict": "TIE",
+     "old": {
+      "lighting": 83.5,
+      "shadowContact": 20.5,
+      "texture": 12.1
+     },
+     "new": {
+      "lighting": 87.5,
+      "shadowContact": 20.1,
+      "texture": 9.3
+     }
+    },
+    "street": {
+     "verdict": "TIE",
+     "old": {
+      "lighting": 84.6,
+      "shadowContact": 21.4,
+      "texture": 15.0
+     },
+     "new": {
+      "lighting": 82.1,
+      "shadowContact": 19.3,
+      "texture": 10.6
+     }
+    }
+   },
+   "off": false
+  },
+  "tripo-h07": {
+   "against": "s4",
+   "views": {
+    "close": {
+     "verdict": "WINS",
+     "old": {
+      "lighting": 76.9,
+      "shadowContact": 20.4,
+      "texture": 10.0
+     },
+     "new": {
+      "lighting": 92.2,
+      "shadowContact": 19.8,
+      "texture": 11.8
+     }
+    },
+    "street": {
+     "verdict": "LOSES",
+     "old": {
+      "lighting": 71.9,
+      "shadowContact": 26.8,
+      "texture": 9.4
+     },
+     "new": {
+      "lighting": 72.7,
+      "shadowContact": 21.0,
+      "texture": 8.2
+     }
+    }
+   },
+   "off": true
+  },
+  "tripo-h08": {
+   "against": "s3",
+   "views": {
+    "close": {
+     "verdict": "TIE",
+     "old": {
+      "lighting": 78.5,
+      "shadowContact": 20.4,
+      "texture": 8.6
+     },
+     "new": {
+      "lighting": 82.7,
+      "shadowContact": 20.5,
+      "texture": 8.7
+     }
+    },
+    "street": {
+     "verdict": "LOSES",
+     "old": {
+      "lighting": 86.5,
+      "shadowContact": 25.1,
+      "texture": 15.3
+     },
+     "new": {
+      "lighting": 79.3,
+      "shadowContact": 20.7,
+      "texture": 9.9
+     }
+    }
+   },
+   "off": true
+  },
+  "tripo-h09": {
+   "against": "s5",
+   "views": {
+    "close": {
+     "verdict": "TIE",
+     "old": {
+      "lighting": 79.0,
+      "shadowContact": 20.6,
+      "texture": 9.6
+     },
+     "new": {
+      "lighting": 78.0,
+      "shadowContact": 19.8,
+      "texture": 8.0
+     }
+    },
+    "street": {
+     "verdict": "TIE",
+     "old": {
+      "lighting": 80.4,
+      "shadowContact": 25.0,
+      "texture": 13.0
+     },
+     "new": {
+      "lighting": 76.2,
+      "shadowContact": 20.4,
+      "texture": 8.1
+     }
+    }
+   },
+   "off": false
+  },
+  "tripo-h10": {
+   "against": "c5",
+   "views": {
+    "close": {
+     "verdict": "WINS",
+     "old": {
+      "lighting": 75.3,
+      "shadowContact": 21.4,
+      "texture": 9.1
+     },
+     "new": {
+      "lighting": 89.2,
+      "shadowContact": 23.3,
+      "texture": 10.3
+     }
+    },
+    "street": {
+     "verdict": "WINS",
+     "old": {
+      "lighting": 75.7,
+      "shadowContact": 20.6,
+      "texture": 11.3
+     },
+     "new": {
+      "lighting": 85.5,
+      "shadowContact": 19.5,
+      "texture": 10.4
+     }
+    }
+   },
+   "off": false
+  }
+ },
+ "cars": {
+  "tripo-c00": {
+   "against": "van",
+   "views": {
+    "behind": {
+     "verdict": "TIE",
+     "old": {
+      "lighting": 90.7,
+      "shadowContact": 28.4,
+      "texture": 13.5
+     },
+     "new": {
+      "lighting": 90.6,
+      "shadowContact": 27.1,
+      "texture": 13.4
+     }
+    },
+    "street": {
+     "verdict": "LOSES",
+     "old": {
+      "lighting": 92.0,
+      "shadowContact": 27.4,
+      "texture": 12.3
+     },
+     "new": {
+      "lighting": 95.3,
+      "shadowContact": 19.1,
+      "texture": 11.5
+     }
+    }
+   },
+   "off": true
+  },
+  "tripo-c01": {
+   "against": "sedan",
+   "views": {
+    "behind": {
+     "verdict": "TIE",
+     "old": {
+      "lighting": 95.3,
+      "shadowContact": 29.9,
+      "texture": 14.8
+     },
+     "new": {
+      "lighting": 90.8,
+      "shadowContact": 28.5,
+      "texture": 13.8
+     }
+    },
+    "street": {
+     "verdict": "LOSES",
+     "old": {
+      "lighting": 98.0,
+      "shadowContact": 26.5,
+      "texture": 15.8
+     },
+     "new": {
+      "lighting": 91.8,
+      "shadowContact": 18.8,
+      "texture": 12.8
+     }
+    }
+   },
+   "off": true
+  },
+  "tripo-c02": {
+   "against": "suv",
+   "views": {
+    "behind": {
+     "verdict": "LOSES",
+     "old": {
+      "lighting": 92.3,
+      "shadowContact": 29.3,
+      "texture": 13.8
+     },
+     "new": {
+      "lighting": 87.1,
+      "shadowContact": 24.3,
+      "texture": 16.1
+     }
+    },
+    "street": {
+     "verdict": "LOSES",
+     "old": {
+      "lighting": 96.4,
+      "shadowContact": 26.0,
+      "texture": 14.0
+     },
+     "new": {
+      "lighting": 93.0,
+      "shadowContact": 19.0,
+      "texture": 12.7
+     }
+    }
+   },
+   "off": true
+  },
+  "tripo-c03": {
+   "against": "suv",
+   "views": {
+    "behind": {
+     "verdict": "TIE",
+     "old": {
+      "lighting": 92.3,
+      "shadowContact": 29.3,
+      "texture": 13.8
+     },
+     "new": {
+      "lighting": 90.2,
+      "shadowContact": 27.4,
+      "texture": 12.9
+     }
+    },
+    "street": {
+     "verdict": "TIE",
+     "old": {
+      "lighting": 96.4,
+      "shadowContact": 27.3,
+      "texture": 14.0
+     },
+     "new": {
+      "lighting": 99.7,
+      "shadowContact": 28.3,
+      "texture": 13.8
+     }
+    }
+   },
+   "off": false
+  },
+  "tripo-c04": {
+   "against": "sedan",
+   "views": {
+    "behind": {
+     "verdict": "LOSES",
+     "old": {
+      "lighting": 95.3,
+      "shadowContact": 29.9,
+      "texture": 14.8
+     },
+     "new": {
+      "lighting": 88.6,
+      "shadowContact": 25.7,
+      "texture": 17.1
+     }
+    },
+    "street": {
+     "verdict": "LOSES",
+     "old": {
+      "lighting": 98.0,
+      "shadowContact": 26.5,
+      "texture": 15.8
+     },
+     "new": {
+      "lighting": 85.0,
+      "shadowContact": 18.9,
+      "texture": 13.3
+     }
+    }
+   },
+   "off": true
+  }
+ }
+}

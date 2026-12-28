@@ -1,0 +1,34 @@
+{
+ "source": "Tripo Studio (tripo3d.ai), Paul's own account, through the Tripo MCP connector",
+ "made": "2026-12-28",
+ "by": "Claude, for SD-172",
+ "owner": "Paul, December 28, 2026: \"Houses and cars in tripio\"; December 27: \"im not selling this so they are ok in the repo\"",
+ "pipeline": "text to model (HD v3.5, PBR, 2K, de-lit), exported GLB, fetched by .github/workflows/tripo-relay.yml, turned, trimmed, sized and given a far level by tools/tripo/process.py in Blender 4.3, written by tools/tripo/export.py",
+ "models": {
+  "tripo-c00": {
+   "model": "01a2bcec-d608-7590-adeb-5115e7d124a6",
+   "prompt": "white minivan (the test model 01a2ba2d-aa83-7a31-9b0e-843992b0a84c, cut to 14,000 faces by smart low poly)",
+   "kind": "van"
+  },
+  "tripo-c01": {
+   "model": "01a2bced-d9d3-7bd6-a8a4-6eb0d9f5c9f5",
+   "prompt": "mid-size sedan, metallic silver, no logos or badges, blank plates",
+   "kind": "sedan"
+  },
+  "tripo-c02": {
+   "model": "01a2bcee-c9c0-75a6-bfae-6bf9a006c5d4",
+   "prompt": "compact crossover SUV, navy blue, roof rails, no logos or badges, blank plates",
+   "kind": "suv"
+  },
+  "tripo-c03": {
+   "model": "01a2bcef-0051-787a-91f7-d66356c4cebf",
+   "prompt": "crew cab pickup, plain white, empty bed, no logos or badges, blank plates",
+   "kind": "suv"
+  },
+  "tripo-c04": {
+   "model": "01a2bcef-47ea-7363-9a05-1e550a897baa",
+   "prompt": "compact five-door hatchback, deep red, no logos or badges, blank plates",
+   "kind": "sedan"
+  }
+ }
+}

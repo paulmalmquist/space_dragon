@@ -16,6 +16,7 @@
 | 20 | `Read docs/plans/astra/20-calm-hands-on-the-lenovo.md on build/together and do it.` | The Lenovo, **Local**, in the same thread | After 19. Paul saw arms flung out in ORBIT on December 27; the cloud fixed it outside Unity |
 | 21 | `Read docs/plans/astra/21-gentle-boarding-return.md on build/together and do it.` | The Lenovo, **Local**, in the same thread | After 20. PERIGEE: the camera turns home gently after boarding, no flick at the hatch |
 | 22 | `Read docs/plans/astra/22-arm-swing-and-boarding-suit.md on build/together and do it.` | The Lenovo, **Local**, in the same thread | After 21. TETHER: Paul said on December 28 Luke's arms don't swing realistically and the boarding member doesn't look like chapter one's suit; the cloud fixed both outside Unity |
+| 23 | `Read docs/plans/astra/23-tripo-houses-and-cars.md on build/together and do it.` | The Lenovo, **Local**, in the same thread | After 22 (and after 19 part G). PALMETTO: Paul asked on December 28 for "Houses and cars in tripio"; 10 houses and 5 cars made in his Tripo account, 5 houses and 1 car passed the offline judge, all off until these checks |
 
 **These wait for something.**
 

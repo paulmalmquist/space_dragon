@@ -10,13 +10,15 @@ using Object = UnityEngine.Object;
 namespace SpaceDragon.TownDrive.Editor
 {
     /// <summary>SD-169. Replaces the 83 code-made street houses with the Florida houses from
-    /// assets/game/houses/v1 (built in Blender by assets/source/houses/v1/houses.py). Off unless houses-unity.json says
+    /// assets/game/houses/v1 (built in Blender by assets/source/houses/v1/houses.py) and, SD-172, the Tripo houses in
+    /// assets/game/houses/tripo-v1, as houses-unity.json's sources (or SD_TOWN_HOUSE_SOURCES=v1,tripo-v1) say. Off unless houses-unity.json says
     /// enabled, or SD_TOWN_HOUSES=1 for one Editor run; SD_TOWN_HOUSES=0 refuses it. The family's house, the court
     /// (drive.home), the minivan, colliders, the route and every saved state stay as they are. If anything is missing or
     /// wrong it changes nothing, logs why, and the build goes on with today's houses.</summary>
     internal static class TownDriveHouses
     {
         const string Game = "../../assets/game/houses/v1";
+        const string Houses = "../../assets/game/houses";
         const string Stage = TownDriveProject.Generated + "/Houses";
         const string ReceiptPath = "Builds/town-drive-houses-receipt.json";
 
@@ -24,6 +26,7 @@ namespace SpaceDragon.TownDrive.Editor
         {
             public bool enabled = false, mapped = false;
             public int version = 0;
+            public string[] sources = { "v1" };
             public string stripUnder = "drive.development";
             public string[] keepMaterials = Array.Empty<string>(), hideObjects = Array.Empty<string>();
             public NearLots stripNearLots = new NearLots();
@@ -41,7 +44,7 @@ namespace SpaceDragon.TownDrive.Editor
             public TownDriveHouseKit.RoofTint[] roofTints = null;
             public FactVariant[] variants = null;
         }
-        [Serializable] sealed class FactVariant { public string name = null, size = null, roof = null; public int lod0 = 0, lod1 = 0; }
+        [Serializable] sealed class FactVariant { public string name = null, size = null, roof = null; public int lod0 = 0, lod1 = 0; public bool turnChecked = false, off = false; }
         [Serializable] sealed class LotEnvelope { public LotContext context = null; }
         [Serializable] sealed class LotContext { public LotRow[] lots = null; }
         [Serializable] sealed class LotRow { public double x = 0, z = 0, yaw = 0; public long seed = 0; public bool compact = false; }
@@ -53,6 +56,7 @@ namespace SpaceDragon.TownDrive.Editor
             public long lod0Triangles, lod1Triangles;
             public int[] variantUse = Array.Empty<int>(), paletteUse = Array.Empty<int>();
             public bool mapped;
+            public string[] sources = Array.Empty<string>();
         }
 
         /// <summary>Call after the residential art, with URP selected. Returns the receipt's result.</summary>
@@ -70,27 +74,44 @@ namespace SpaceDragon.TownDrive.Editor
                 var sw = JsonUtility.FromJson<Switch>(File.ReadAllText(switchPath));
                 evidence.switchSha256 = TownDriveProject.HashFile(switchPath);
                 if (!sw.enabled && flag != "1") { evidence.reason = "houses-unity.json has enabled false"; return Done(evidence); }
-                var facts = JsonUtility.FromJson<Facts>(File.ReadAllText(Game + "/houses.json"));
-                if (facts?.variants == null || facts.variants.Length == 0) throw new InvalidDataException("houses.json lists no houses.");
+                string pick = Environment.GetEnvironmentVariable("SD_TOWN_HOUSE_SOURCES");
+                var sources = (string.IsNullOrWhiteSpace(pick) ? sw.sources : pick.Split(',')).Select(x => x.Trim()).Where(x => x.Length > 0).Distinct().ToArray();
+                if (sources.Length == 0) sources = new[] { "v1" };
+                if (sources.Any(x => x.Any(c => !(char.IsLetterOrDigit(c) || c == '-')))) throw new InvalidDataException("A house source name can hold only letters, digits and hyphens.");
+                evidence.sources = sources;
+                Facts facts = null;
+                var variants = new List<TownDriveHouseKit.Variant>();
+                foreach (string source in sources)
+                {
+                    // 1. Bring each source's model in. v1 keeps the folder it always had.
+                    string from = Houses + "/" + source;
+                    var some = JsonUtility.FromJson<Facts>(File.ReadAllText(from + "/houses.json"));
+                    if (some?.variants == null || some.variants.Length == 0) throw new InvalidDataException(source + "/houses.json lists no houses.");
+                    facts ??= some;
+                    string models = Stage + (source == "v1" ? "/Models" : "/Models-" + source);
+                    Directory.CreateDirectory(models + "/textures");
+                    Copy(from + "/houses.gltf", models + "/houses.gltf");
+                    Copy(from + "/houses.bin", models + "/houses.bin");
+                    foreach (string file in Directory.GetFiles(from + "/textures"))
+                        Copy(file, models + "/textures/" + Path.GetFileName(file));
+                    AssetDatabase.Refresh(ImportAssetOptions.ForceSynchronousImport);
+                    string gltf = models + "/houses.gltf";
+                    TownDriveProject.ConfigureGltfImport(gltf, false);
+                    evidence.gltfSha256 += (evidence.gltfSha256.Length > 0 ? " " : "") + TownDriveProject.HashFile(gltf);
+                    var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(gltf) ?? throw new InvalidDataException("glTFast made no prefab for " + gltf);
+                    // 2. One kit entry per house, checked the right way round.
+                    // A house the screenshot judge switched off stays out, unless SD_TOWN_HOUSES_TRY=all asks for every one.
+                    bool all = Environment.GetEnvironmentVariable("SD_TOWN_HOUSES_TRY") == "all";
+                    variants.AddRange(some.variants.Where(v => all || !v.off).Select(v => Variant(prefab, v, evidence)));
+                }
+                // The street needs a compact and a standard house at least.
+                foreach (var size in new[] { "compact", "standard" })
+                    if (!variants.Any(v => v.size == size)) throw new InvalidDataException("The chosen sources have no " + size + " house.");
 
-                // 1. Bring the model in.
-                string models = Stage + "/Models";
-                Directory.CreateDirectory(models + "/textures");
-                Copy(Game + "/houses.gltf", models + "/houses.gltf");
-                Copy(Game + "/houses.bin", models + "/houses.bin");
-                foreach (string file in Directory.GetFiles(Game + "/textures"))
-                    Copy(file, models + "/textures/" + Path.GetFileName(file));
-                AssetDatabase.Refresh(ImportAssetOptions.ForceSynchronousImport);
-                string gltf = models + "/houses.gltf";
-                TownDriveProject.ConfigureGltfImport(gltf, false);
-                evidence.gltfSha256 = TownDriveProject.HashFile(gltf);
-                var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(gltf) ?? throw new InvalidDataException("glTFast made no prefab for " + gltf);
-
-                // 2. The kit: one entry per house, checked the right way round.
                 kitObject = new GameObject("TownDrive.HouseKit");
                 kitObject.transform.SetParent(world.transform, false);
                 var kit = kitObject.AddComponent<TownDriveHouseKit>();
-                kit.variants = facts.variants.Select(v => Variant(prefab, v, evidence)).ToArray();
+                kit.variants = variants.ToArray();
                 kit.palettes = facts.palettes; kit.roofTints = facts.roofTints; kit.sizes = facts.sizes;
                 kit.slots = sw.paletteSlots; kit.groundLift = sw.groundLift; kit.lodNear = sw.lod.near; kit.lodFar = sw.lod.far;
                 kit.fit = sw.fit; kit.mapped = sw.mapped;
@@ -217,7 +238,9 @@ namespace SpaceDragon.TownDrive.Editor
                 if (level == 0) { v.lod0 = mesh; v.materials0 = materials; }
                 else { v.lod1 = mesh; v.materials1 = materials; }
             }
-            // The garage must be at +X and the street at -Z, or every driveway would end at a wall.
+            // The garage must be at +X and the street at -Z, or every driveway would end at a wall. A model with no
+            // named garage door (the Tripo houses) was turned and checked when it was made: tools/tripo/README.md.
+            if (fact.turnChecked) return v;
             int garage = Array.FindIndex(v.materials0, m => m && TownDriveHouseKit.BaseName(m.name) == "house.garage");
             if (garage < 0) throw new InvalidDataException("house." + fact.name + " has no garage door to check its turn by.");
             var at = v.lod0.GetSubMesh(garage).bounds.center;

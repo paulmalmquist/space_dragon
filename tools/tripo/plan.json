@@ -1,0 +1,121 @@
+{
+ "houses": {
+  "h01": {
+   "turn": 90,
+   "trim": 0.12,
+   "width": 15.65,
+   "depth": 12.25,
+   "far": 1100,
+   "height": 6.4
+  },
+  "h02": {
+   "turn": 90,
+   "trim": 0.12,
+   "width": 18.5,
+   "depth": 14.0,
+   "far": 1100,
+   "height": 6.0
+  },
+  "h03": {
+   "turn": 90,
+   "trim": 0.12,
+   "width": 15.65,
+   "depth": 12.25,
+   "far": 1100,
+   "height": 6.2
+  },
+  "h04": {
+   "turn": 90,
+   "trim": 0.12,
+   "width": 18.5,
+   "depth": 14.0,
+   "far": 1100,
+   "height": 6.6
+  },
+  "h05": {
+   "turn": 90,
+   "trim": 0.12,
+   "width": 15.65,
+   "depth": 12.25,
+   "far": 1300,
+   "height": 9.0
+  },
+  "h06": {
+   "turn": 90,
+   "trim": 0.12,
+   "width": 15.65,
+   "depth": 12.25,
+   "far": 1300,
+   "height": 9.0
+  },
+  "h07": {
+   "turn": 90,
+   "trim": 0.12,
+   "width": 18.5,
+   "depth": 14.0,
+   "far": 1100,
+   "height": 6.0
+  },
+  "h08": {
+   "turn": 90,
+   "trim": 0.12,
+   "width": 18.5,
+   "depth": 14.0,
+   "far": 1100,
+   "height": 6.6
+  },
+  "h09": {
+   "turn": 90,
+   "trim": 0.12,
+   "width": 18.5,
+   "depth": 14.0,
+   "far": 1100,
+   "height": 5.8
+  },
+  "h10": {
+   "turn": 90,
+   "trim": 0.12,
+   "width": 15.65,
+   "depth": 12.25,
+   "far": 1300,
+   "height": 9.4
+  }
+ },
+ "cars": {
+  "c00": {
+   "turn": -90,
+   "width": 1.95,
+   "depth": 5.15,
+   "height": 1.78,
+   "far": 700
+  },
+  "c01": {
+   "turn": -90,
+   "width": 1.85,
+   "depth": 4.85,
+   "height": 1.45,
+   "far": 700
+  },
+  "c02": {
+   "turn": 180,
+   "width": 1.85,
+   "depth": 4.55,
+   "height": 1.66,
+   "far": 700
+  },
+  "c03": {
+   "turn": -90,
+   "width": 2.0,
+   "depth": 5.25,
+   "height": 1.85,
+   "far": 700
+  },
+  "c04": {
+   "turn": -90,
+   "width": 1.78,
+   "depth": 4.1,
+   "height": 1.5,
+   "far": 700
+  }
+ }
+}

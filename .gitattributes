@@ -88,3 +88,9 @@ unity/SpaceDragon/StoryData/*.txt -binary text eol=lf
 # Cloud imports validate exact approved bytes on Windows and Linux.
 assets/game/night-shift/**/*.gltf text eol=lf
 assets/game/night-shift/**/*.bin binary
+
+# SD-172 Tripo houses and cars: the importers hash these, so keep the bytes the same on every checkout.
+assets/game/houses/tripo-v1/*.gltf text eol=lf
+assets/game/houses/tripo-v1/*.bin binary
+assets/game/cars/tripo-v1/*.gltf text eol=lf
+assets/game/cars/tripo-v1/*.bin binary

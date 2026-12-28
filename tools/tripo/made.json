@@ -1,0 +1,17 @@
+{
+ "h01": {"model": "01a2bced-5356-7960-828d-ff46d58694ac", "prompt": "single-story 1970s ranch, white stucco, terracotta barrel tile hip roof, two-car garage, green shutters", "roof": "barrel", "storeys": 1},
+ "h02": {"model": "01a2bced-3e05-7bb3-a04d-4b8390f65da1", "prompt": "single-story 1990s house, sand stucco with darker base band, grey flat tile gable roof, carriage garage door, arched entry", "roof": "flat", "storeys": 1},
+ "h03": {"model": "01a2bced-d5f4-7b28-871f-6727ae46e842", "prompt": "Old Florida cottage, sage stucco, standing-seam metal roof, porch on square columns, Bahama shutters", "roof": "metal", "storeys": 1},
+ "h04": {"model": "01a2bcee-cff5-7065-825c-b170c0d2509a", "prompt": "single-story Mediterranean, butter yellow stucco, barrel tile hip roof, L plan, arched porch, blue shutters", "roof": "barrel", "storeys": 1},
+ "h05": {"model": "01a2bcee-f33f-7a01-876a-0e1b8e56fca6", "prompt": "renovated ranch, light grey stucco, charcoal flat tile hip roof, modern dark garage door, black window frames (came out two-storey)", "roof": "flat", "storeys": 2},
+ "h06": {"model": "01a2bcef-3913-79a5-b2dc-03d08fa63cc0", "prompt": "two-story 2000s house, coral stucco, barrel tile hip roof, arched entry, small balcony", "roof": "barrel", "storeys": 2},
+ "h07": {"model": "01a2bcef-1200-79ad-b4fb-e8a723187120", "prompt": "single-story 1980s house, taupe stucco, brown flat tile gable roof, accordion hurricane shutters", "roof": "flat", "storeys": 1},
+ "h08": {"model": "01a2bcef-5c42-7c47-919b-e042a9f331fc", "prompt": "Key West style, white stucco, metal hip roof, wide porch with railings, Bahama shutters, turquoise door", "roof": "metal", "storeys": 1},
+ "h09": {"model": "01a2bcef-5443-7a41-935b-ed174f0cab90", "prompt": "1960s block house, powder blue stucco, white flat tile hip roof, breeze-block screen, jalousie windows", "roof": "flat", "storeys": 1},
+ "h10": {"model": "01a2bcef-9114-75d0-b7ac-d640959c53fa", "prompt": "two-story Spanish revival, ivory stucco, red barrel tile roofs, round-arched entry, wrought iron grilles", "roof": "barrel", "storeys": 2},
+ "c00": {"model": "01a2bcec-d608-7590-adeb-5115e7d124a6", "prompt": "white minivan (the test model 01a2ba2d-aa83-7a31-9b0e-843992b0a84c, cut to 14,000 faces by smart low poly)", "kind": "van"},
+ "c01": {"model": "01a2bced-d9d3-7bd6-a8a4-6eb0d9f5c9f5", "prompt": "mid-size sedan, metallic silver, no logos or badges, blank plates", "kind": "sedan"},
+ "c02": {"model": "01a2bcee-c9c0-75a6-bfae-6bf9a006c5d4", "prompt": "compact crossover SUV, navy blue, roof rails, no logos or badges, blank plates", "kind": "suv"},
+ "c03": {"model": "01a2bcef-0051-787a-91f7-d66356c4cebf", "prompt": "crew cab pickup, plain white, empty bed, no logos or badges, blank plates", "kind": "suv"},
+ "c04": {"model": "01a2bcef-47ea-7363-9a05-1e550a897baa", "prompt": "compact five-door hatchback, deep red, no logos or badges, blank plates", "kind": "sedan"}
+}

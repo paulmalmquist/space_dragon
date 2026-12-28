@@ -33,6 +33,76 @@ namespace SpaceDragon.TownDrive.Tests
             };
         }
 
+        /// <summary>SD-172: the kit TownDriveHouses builds from several sources, leaving out houses the judge switched off.</summary>
+        static DriveHouses.Kit Mixed(params string[] sources)
+        {
+            var names = new List<string>(); var sizes = new List<string>(); var roofs = new List<string>(); var tints = new List<int>();
+            JsonElement first = default; bool have = false;
+            var docs = new List<JsonDocument>();
+            foreach (var source in sources)
+            {
+                var doc = JsonDocument.Parse(File.ReadAllText(Path.Combine(Repo, "assets/game/houses", source, "houses.json")));
+                docs.Add(doc);
+                var r = doc.RootElement;
+                if (!have) { first = r; have = true; }
+                var t = r.GetProperty("roofTints").EnumerateArray().ToDictionary(x => x.GetProperty("roof").GetString(), x => x.GetProperty("colours").GetArrayLength() / 3);
+                foreach (var v in r.GetProperty("variants").EnumerateArray())
+                {
+                    if (v.TryGetProperty("off", out var off) && off.GetBoolean()) continue;
+                    names.Add(v.GetProperty("name").GetString()); sizes.Add(v.GetProperty("size").GetString());
+                    roofs.Add(v.GetProperty("roof").GetString()); tints.Add(t[v.GetProperty("roof").GetString()]);
+                }
+            }
+            var sz = first.GetProperty("sizes").EnumerateArray().ToArray();
+            var kit = new DriveHouses.Kit
+            {
+                names = names.ToArray(), sizes = sizes.ToArray(), roofs = roofs.ToArray(), roofTints = tints.ToArray(),
+                palettes = first.GetProperty("palettes").GetArrayLength(),
+                sizeNames = sz.Select(s => s.GetProperty("name").GetString()).ToArray(),
+                widths = sz.Select(s => s.GetProperty("width").GetDouble()).ToArray(),
+                depths = sz.Select(s => s.GetProperty("depth").GetDouble()).ToArray(),
+            };
+            foreach (var d in docs) d.Dispose();
+            return kit;
+        }
+
+        [Test]
+        public void TheTripoHousesThatPassedMixIntoTheStreet()
+        {
+            var lots = Lots();
+            var kit = Mixed("v1", "tripo-v1");
+            var picks = DriveHouses.PickLots(kit, lots);
+            Assert.That(picks.Length, Is.EqualTo(83));
+            Assert.That(picks.Count(p => kit.names[p.variant].StartsWith("tripo-")), Is.GreaterThan(10), "Tripo houses on the street");
+            for (int i = 0; i < picks.Length; i++)
+                for (int j = 0; j < i; j++)
+                    if (Math.Sqrt(Math.Pow(lots[i].x - lots[j].x, 2) + Math.Pow(lots[i].z - lots[j].z, 2)) < DriveHouses.Near)
+                        Assert.That(picks[i].variant, Is.Not.EqualTo(picks[j].variant), $"lots {i} and {j}");
+            // The Tripo houses alone still cover both lot sizes, so a street of only them can be built.
+            var tripo = Mixed("tripo-v1");
+            Assert.That(tripo.sizes, Does.Contain("compact").And.Contain("standard"));
+            Assert.That(DriveHouses.PickLots(tripo, lots).Length, Is.EqualTo(83));
+        }
+
+        [Test]
+        public void TheTripoCarSwitchNamesOnlyCarsThatExist()
+        {
+            using var facts = JsonDocument.Parse(File.ReadAllText(Path.Combine(Repo, "assets/game/cars/tripo-v1/cars.json")));
+            using var sw = JsonDocument.Parse(File.ReadAllText(Path.Combine(Repo, "assets/game/cars/tripo-v1/cars-unity.json")));
+            var cars = facts.RootElement.GetProperty("cars").EnumerateArray().ToDictionary(c => c.GetProperty("name").GetString());
+            Assert.That(sw.RootElement.GetProperty("enabled").GetBoolean(), Is.False, "Off until the Lenovo checks pass");
+            var off = sw.RootElement.GetProperty("off").EnumerateArray().Select(x => x.GetString()).ToHashSet();
+            foreach (var group in new[] { "traffic", "parked" })
+                foreach (var kind in new[] { "sedan", "suv", "van" })
+                    foreach (var name in sw.RootElement.GetProperty(group).GetProperty(kind).EnumerateArray().Select(x => x.GetString()))
+                    {
+                        Assert.That(cars.ContainsKey(name), name);
+                        Assert.That(off.Contains(name), Is.EqualTo(cars[name].GetProperty("off").GetBoolean()), name + " off in both files");
+                        // Every car runs along Z at real size, as the importer checks.
+                        Assert.That(cars[name].GetProperty("length").GetDouble(), Is.InRange(3.8, 5.6), name);
+                    }
+        }
+
         static List<DriveHouses.Lot> Lots()
         {
             using var doc = JsonDocument.Parse(File.ReadAllText(Path.Combine(Drive, "Data/town-drive-v001.json")));
