@@ -1,0 +1,42 @@
+{
+ "paul": {
+  "height": 1.81,
+  "width": 1.615,
+  "frontIsMinusY": true,
+  "triangles": 59472,
+  "bones": 65,
+  "shapeKeys": 0
+ },
+ "maria": {
+  "height": 1.71,
+  "width": 1.211,
+  "frontIsMinusY": true,
+  "triangles": 58852,
+  "bones": 65,
+  "shapeKeys": 0
+ },
+ "luke": {
+  "height": 1.24,
+  "width": 1.166,
+  "frontIsMinusY": true,
+  "triangles": 59614,
+  "bones": 65,
+  "shapeKeys": 0
+ },
+ "luna": {
+  "height": 0.95,
+  "width": 0.834,
+  "frontIsMinusY": true,
+  "triangles": 58380,
+  "bones": 65,
+  "shapeKeys": 0
+ },
+ "lyla": {
+  "height": 0.95,
+  "width": 0.844,
+  "frontIsMinusY": true,
+  "triangles": 57296,
+  "bones": 65,
+  "shapeKeys": 0
+ }
+}

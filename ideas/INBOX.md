@@ -2239,3 +2239,8 @@ Paul, the space-dragon channel, 11:55 AM ET:
 
 SD-176 · CONFIRMED (the request); the route PROPOSED · [Characters plan](../docs/plans/CHARACTERS_PLAN.md), [phone shot list](../docs/plans/CHARACTER_PHOTO_SHOT_LIST.md), [turnarounds](../docs/reports/2026-12-28-character-turnarounds/README.md). Next: Paul decides whether to buy Character Creator 5 and Headshot 3 and whether his own photos go in first.
 
+Then, 12:31 PM ET, answering which route:
+
+> Use my Tripo to do the characters
+
+Made five figures in Paul's Tripo account from written descriptions (no photos), all off: [receipt](../docs/reports/2026-12-28-tripo-family/README.md), [prompt 24](../docs/plans/astra/24-tripo-family-figures.md).

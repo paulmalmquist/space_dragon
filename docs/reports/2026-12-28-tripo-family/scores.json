@@ -1,0 +1,377 @@
+[
+ {
+  "figure": "paul",
+  "view": "front",
+  "verdict": "WINS",
+  "old": {
+   "lighting": 75.3,
+   "shadowContact": 19.9,
+   "texture": 7.8
+  },
+  "new": {
+   "lighting": 85.4,
+   "shadowContact": 19.5,
+   "texture": 9.9
+  }
+ },
+ {
+  "figure": "maria",
+  "view": "front",
+  "verdict": "WINS",
+  "old": {
+   "lighting": 62.2,
+   "shadowContact": 20.0,
+   "texture": 9.1
+  },
+  "new": {
+   "lighting": 72.1,
+   "shadowContact": 20.1,
+   "texture": 11.8
+  }
+ },
+ {
+  "figure": "luke",
+  "view": "front",
+  "verdict": "WINS",
+  "old": {
+   "lighting": 59.5,
+   "shadowContact": 20.0,
+   "texture": 9.1
+  },
+  "new": {
+   "lighting": 76.6,
+   "shadowContact": 20.0,
+   "texture": 11.9
+  }
+ },
+ {
+  "figure": "lyla",
+  "view": "front",
+  "verdict": "TIE",
+  "old": {
+   "lighting": 44.0,
+   "shadowContact": 0.0,
+   "texture": 3.9
+  },
+  "new": {
+   "lighting": 43.5,
+   "shadowContact": 0.0,
+   "texture": 6.3
+  }
+ },
+ {
+  "figure": "luna",
+  "view": "front",
+  "verdict": "WINS",
+  "old": {
+   "lighting": 39.2,
+   "shadowContact": 0.0,
+   "texture": 4.3
+  },
+  "new": {
+   "lighting": 37.3,
+   "shadowContact": 26.3,
+   "texture": 7.1
+  }
+ },
+ {
+  "figure": "paul",
+  "view": "three-quarter",
+  "verdict": "WINS",
+  "old": {
+   "lighting": 73.3,
+   "shadowContact": 19.9,
+   "texture": 7.8
+  },
+  "new": {
+   "lighting": 84.7,
+   "shadowContact": 19.9,
+   "texture": 10.0
+  }
+ },
+ {
+  "figure": "maria",
+  "view": "three-quarter",
+  "verdict": "WINS",
+  "old": {
+   "lighting": 61.6,
+   "shadowContact": 20.0,
+   "texture": 9.4
+  },
+  "new": {
+   "lighting": 73.4,
+   "shadowContact": 20.1,
+   "texture": 12.0
+  }
+ },
+ {
+  "figure": "luke",
+  "view": "three-quarter",
+  "verdict": "WINS",
+  "old": {
+   "lighting": 59.5,
+   "shadowContact": 19.9,
+   "texture": 8.7
+  },
+  "new": {
+   "lighting": 75.5,
+   "shadowContact": 20.0,
+   "texture": 11.4
+  }
+ },
+ {
+  "figure": "lyla",
+  "view": "three-quarter",
+  "verdict": "TIE",
+  "old": {
+   "lighting": 43.2,
+   "shadowContact": 0.0,
+   "texture": 4.4
+  },
+  "new": {
+   "lighting": 41.4,
+   "shadowContact": 0.0,
+   "texture": 5.6
+  }
+ },
+ {
+  "figure": "luna",
+  "view": "three-quarter",
+  "verdict": "WINS",
+  "old": {
+   "lighting": 40.6,
+   "shadowContact": 12.8,
+   "texture": 5.1
+  },
+  "new": {
+   "lighting": 41.3,
+   "shadowContact": 20.0,
+   "texture": 7.7
+  }
+ },
+ {
+  "figure": "paul",
+  "view": "left",
+  "verdict": "WINS",
+  "old": {
+   "lighting": 79.5,
+   "shadowContact": 20.0,
+   "texture": 14.1
+  },
+  "new": {
+   "lighting": 92.9,
+   "shadowContact": 20.0,
+   "texture": 15.5
+  }
+ },
+ {
+  "figure": "maria",
+  "view": "left",
+  "verdict": "WINS",
+  "old": {
+   "lighting": 69.3,
+   "shadowContact": 20.1,
+   "texture": 13.8
+  },
+  "new": {
+   "lighting": 85.5,
+   "shadowContact": 20.0,
+   "texture": 27.4
+  }
+ },
+ {
+  "figure": "luke",
+  "view": "left",
+  "verdict": "WINS",
+  "old": {
+   "lighting": 73.1,
+   "shadowContact": 20.0,
+   "texture": 18.7
+  },
+  "new": {
+   "lighting": 87.7,
+   "shadowContact": 20.1,
+   "texture": 23.5
+  }
+ },
+ {
+  "figure": "lyla",
+  "view": "left",
+  "verdict": "LOSES",
+  "old": {
+   "lighting": 62.4,
+   "shadowContact": 20.0,
+   "texture": 6.8
+  },
+  "new": {
+   "lighting": 55.7,
+   "shadowContact": 20.7,
+   "texture": 7.4
+  }
+ },
+ {
+  "figure": "luna",
+  "view": "left",
+  "verdict": "TIE",
+  "old": {
+   "lighting": 51.5,
+   "shadowContact": 20.7,
+   "texture": 6.6
+  },
+  "new": {
+   "lighting": 47.7,
+   "shadowContact": 20.2,
+   "texture": 8.6
+  }
+ },
+ {
+  "figure": "paul",
+  "view": "back",
+  "verdict": "WINS",
+  "old": {
+   "lighting": 73.4,
+   "shadowContact": 19.9,
+   "texture": 8.2
+  },
+  "new": {
+   "lighting": 83.2,
+   "shadowContact": 17.1,
+   "texture": 9.2
+  }
+ },
+ {
+  "figure": "maria",
+  "view": "back",
+  "verdict": "WINS",
+  "old": {
+   "lighting": 60.8,
+   "shadowContact": 19.8,
+   "texture": 9.0
+  },
+  "new": {
+   "lighting": 69.9,
+   "shadowContact": 20.0,
+   "texture": 12.1
+  }
+ },
+ {
+  "figure": "luke",
+  "view": "back",
+  "verdict": "WINS",
+  "old": {
+   "lighting": 59.6,
+   "shadowContact": 20.0,
+   "texture": 8.9
+  },
+  "new": {
+   "lighting": 73.8,
+   "shadowContact": 19.9,
+   "texture": 9.8
+  }
+ },
+ {
+  "figure": "lyla",
+  "view": "back",
+  "verdict": "TIE",
+  "old": {
+   "lighting": 44.0,
+   "shadowContact": 0.0,
+   "texture": 3.8
+  },
+  "new": {
+   "lighting": 42.9,
+   "shadowContact": 0.0,
+   "texture": 5.8
+  }
+ },
+ {
+  "figure": "luna",
+  "view": "back",
+  "verdict": "WINS",
+  "old": {
+   "lighting": 39.5,
+   "shadowContact": 0.0,
+   "texture": 4.1
+  },
+  "new": {
+   "lighting": 34.9,
+   "shadowContact": 19.7,
+   "texture": 5.9
+  }
+ },
+ {
+  "figure": "paul",
+  "view": "right",
+  "verdict": "WINS",
+  "old": {
+   "lighting": 80.1,
+   "shadowContact": 20.0,
+   "texture": 17.6
+  },
+  "new": {
+   "lighting": 92.9,
+   "shadowContact": 20.0,
+   "texture": 19.4
+  }
+ },
+ {
+  "figure": "maria",
+  "view": "right",
+  "verdict": "WINS",
+  "old": {
+   "lighting": 72.4,
+   "shadowContact": 20.1,
+   "texture": 15.6
+  },
+  "new": {
+   "lighting": 83.7,
+   "shadowContact": 20.0,
+   "texture": 29.3
+  }
+ },
+ {
+  "figure": "luke",
+  "view": "right",
+  "verdict": "WINS",
+  "old": {
+   "lighting": 74.3,
+   "shadowContact": 20.0,
+   "texture": 19.0
+  },
+  "new": {
+   "lighting": 88.2,
+   "shadowContact": 20.1,
+   "texture": 22.0
+  }
+ },
+ {
+  "figure": "lyla",
+  "view": "right",
+  "verdict": "LOSES",
+  "old": {
+   "lighting": 63.3,
+   "shadowContact": 20.1,
+   "texture": 6.6
+  },
+  "new": {
+   "lighting": 56.8,
+   "shadowContact": 22.2,
+   "texture": 7.3
+  }
+ },
+ {
+  "figure": "luna",
+  "view": "right",
+  "verdict": "TIE",
+  "old": {
+   "lighting": 50.7,
+   "shadowContact": 21.5,
+   "texture": 5.5
+  },
+  "new": {
+   "lighting": 49.6,
+   "shadowContact": 24.2,
+   "texture": 8.4
+  }
+ }
+]

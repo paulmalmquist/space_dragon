@@ -1,0 +1,6 @@
+{
+ "enabled": false,
+ "why": "The family is on the protected list: nothing replaces anyone in a scene until Paul has seen these. Prompt 24 imports them into a review scene only.",
+ "figures": ["paul", "maria", "luke", "luna", "lyla"],
+ "judged": {"paul": "wins 5 of 5", "maria": "wins 5 of 5", "luke": "wins 5 of 5", "luna": "wins 3, ties 2", "lyla": "ties 3, loses 2 (both side views, lighting)"}
+}

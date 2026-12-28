@@ -94,3 +94,6 @@ assets/game/houses/tripo-v1/*.gltf text eol=lf
 assets/game/houses/tripo-v1/*.bin binary
 assets/game/cars/tripo-v1/*.gltf text eol=lf
 assets/game/cars/tripo-v1/*.bin binary
+assets/game/characters/tripo-v1/*.gltf text eol=lf
+assets/game/characters/tripo-v1/*.bin binary
+assets/game/characters/tripo-v1/*.fbx binary

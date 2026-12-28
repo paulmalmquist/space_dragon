@@ -1,0 +1,50 @@
+{
+ "source": "Tripo Studio (tripo3d.ai), Paul's own account, through the Tripo MCP connector",
+ "made": "2026-12-28",
+ "by": "Claude, for SD-176",
+ "owner": "Paul, December 28, 2026: \"Use my Tripo to do the characters\"; December 27: \"im not selling this so they are ok in the repo\"",
+ "likeness": "None. Written descriptions only; no photo, scan or voice of anyone in the family was read, uploaded or used.",
+ "pipeline": "text to model (HD v3.5-20261108, PBR, 2K, de-lit, 60,000 face limit), rig (biped, Mixamo names), GLB export, fetched by .github/workflows/tripo-relay.yml, faced forward, sized and exported by tools/tripo/characters.py in Blender 4.3",
+ "figures": {
+  "paul": {
+   "model": "01a2bdc1-92a2-7589-9f87-9333b38ca695",
+   "rigged": "01a2bdc2-94a9-7ece-b64f-c46822ea58e3",
+   "height_m": 1.81,
+   "triangles": 59472,
+   "bones": 65,
+   "faceShapes": 0
+  },
+  "maria": {
+   "model": "01a2bdc6-17fa-73f9-ac0f-b22e1003c9bc",
+   "rigged": "01a2bdc6-e21f-7c05-a22a-07f971faaf59",
+   "height_m": 1.71,
+   "triangles": 58852,
+   "bones": 65,
+   "faceShapes": 0
+  },
+  "luke": {
+   "model": "01a2bdc1-8abd-718d-9c4d-315f2ffba82a",
+   "rigged": "01a2bdc2-a305-79d7-a7f5-e5ac58554815",
+   "height_m": 1.24,
+   "triangles": 59614,
+   "bones": 65,
+   "faceShapes": 0
+  },
+  "luna": {
+   "model": "01a2bdc6-21e2-78ca-8e5d-334452a0cd0e",
+   "rigged": "01a2bdc7-079e-73d7-8c7e-78145fcf5bd0",
+   "height_m": 0.95,
+   "triangles": 58380,
+   "bones": 65,
+   "faceShapes": 0
+  },
+  "lyla": {
+   "model": "01a2bdc6-31cc-7126-89c9-65cebda25273",
+   "rigged": "01a2bdc6-e912-7cf0-bc97-d6d93dbf78e2",
+   "height_m": 0.95,
+   "triangles": 57296,
+   "bones": 65,
+   "faceShapes": 0
+  }
+ }
+}
