@@ -69,7 +69,8 @@ export function measure(folder) {
     const audioSeconds = statSync(join(folder, "mix.f32le")).size / (4 * run.channels * run.rate);
     const fixed60 = run.fixedStep && run.pictureFps === 60 && rows.every(r => Math.abs(+r.dt - 1/60) < .000001);
     output.film = { pictures:run.pictures, fps:run.pictureFps, rate:run.rate, channels:run.channels,
-      audioSeconds, fixed60, passed:route && fixed60 && Math.abs(audioSeconds - run.duration) < .05 };
+      audioSeconds, fixed60, passed:route && fixed60 && output.framing?.offScreen === 0 &&
+        Math.abs(audioSeconds - run.duration) < .05 };
     return output;
   }
   const ms = [];

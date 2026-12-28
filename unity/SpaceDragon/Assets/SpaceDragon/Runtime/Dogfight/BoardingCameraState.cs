@@ -68,8 +68,10 @@ namespace SpaceDragon.Dogfight
             // Keep tracking from the blended seat until the hatch is close.
             Vector3 direction = memberFocus.HasValue ? memberFocus.Value - Position : look - seat;
             Quaternion memberView = direction.sqrMagnitude > 1e-6f ? Quaternion.LookRotation(direction, Vector3.up) : chase.Rotation;
-            float remaining = 1 - Weight;
-            float aimWeight = memberFocus.HasValue ? 1 - remaining * remaining * remaining * remaining : Weight;
+            // The hatch is underneath the dragon. Unwind the aim later than
+            // the seat on the way in so the suit stays above the lower edge.
+            bool comingHome = boarding.Phase == BoardingPhase.Boarding || !boarding.Outside;
+            float aimWeight = memberFocus.HasValue ? 1 - Mathf.Pow(1 - Weight, comingHome ? 20 : 4) : Weight;
             Rotation = Quaternion.Slerp(chase.Rotation, memberView, aimWeight);
             FieldOfView = Mathf.Lerp(chase.FieldOfView, MemberLens, Weight);
         }
