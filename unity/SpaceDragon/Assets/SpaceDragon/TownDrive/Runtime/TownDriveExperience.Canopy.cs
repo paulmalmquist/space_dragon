@@ -240,6 +240,39 @@ namespace SpaceDragon.TownDrive.Runtime
                 }
             }
 
+            // Follow side streets beyond the lane loop, especially where a short
+            // pickup spur looks straight down a much longer residential street.
+            // Keep the intersection mouths and every driveway open.
+            int avenues = 0;
+            foreach (var road in scenery.roads)
+            {
+                if (road.width < 5.3f || road.points.Length < 2) continue;
+                float half = road.width*.5f;
+                float next = Random(11,17);
+                for (int i=1; i<road.points.Length; ++i)
+                {
+                    var a = MapPoint(road.points[i-1],0);
+                    var segment = MapPoint(road.points[i],0)-a;
+                    var axis = segment.normalized;
+                    var edge = Vector3.Cross(Vector3.up,axis);
+                    float length = segment.magnitude;
+                    while (next<length)
+                    {
+                        var center = a + axis*next;
+                        next+=Random(10,16);
+                        var nearest = route.Nearest(center.x,center.z);
+                        if (nearest.distance>220 || nearest.distance<11) continue;
+                        int side = rng.Next(2)==0 ? 1 : -1;
+                        var foot = center + edge*side*Random(half+3.7f,half+6.8f);
+                        Tree(foot,Random(5.5f,10.2f),true);
+                        var other = center - edge*side*Random(half+4.2f,half+7.6f);
+                        Bush(other,Random(1.7f,3.2f),rng.Next(3));
+                        if (rng.Next(3)==0) Tree(other+axis*3,Random(6,11),false);
+                        avenues++;
+                    }
+                    next-=length;
+                }
+            }
             Renderer Layer(Transform parent, CanopyPatch patch, bool near)
             {
                 var node = new GameObject(near ? "Branches" : "Tree line");
@@ -295,7 +328,7 @@ namespace SpaceDragon.TownDrive.Runtime
                 group.localReferencePoint = new Vector3((pair.Key.x+.5f)*88,4,(pair.Key.y+.5f)*88);
                 group.size = 10;
             }
-            Debug.Log($"Town Drive planting | {trees} trees, {gardens} shrubs, {patches.Count} patches, {shelters} shelters, {hydrants} hydrants");
+            Debug.Log($"Town Drive planting | {trees} trees, {gardens} shrubs, {patches.Count} patches, {shelters} shelters, {hydrants} hydrants, {avenues} side street groups");
         }
     }
 }

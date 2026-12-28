@@ -237,11 +237,20 @@ namespace SpaceDragon.TownDrive.Runtime
                 {
                     if (!section.oneWay)
                     {
-                        var first = from == a.s ? a : route.PointAtDistance(from);
-                        var last = to == b.s ? b : route.PointAtDistance(to);
-                        var tile = Tile(mid, yellow);
-                        Stripe(tile, first, last, -.12f);
-                        Stripe(tile, first, last, .12f);
+                        // The outbound and return traces split at a median nose.
+                        // Stop double yellow before the traces diverge there.
+                        var sections = route.Data.sections;
+                        int index = a.sectionIndex;
+                        double begin = index>0 && sections[index-1].oneWay ? Math.Max(from,section.startS+8) : from;
+                        double finish = index+1<sections.Length && sections[index+1].oneWay ? Math.Min(to,section.endS-8) : to;
+                        if (finish > begin)
+                        {
+                            var first = begin == a.s ? a : route.PointAtDistance(begin);
+                            var last = finish == b.s ? b : route.PointAtDistance(finish);
+                            var tile = Tile(mid, yellow);
+                            Stripe(tile, first, last, -.12f);
+                            Stripe(tile, first, last, .12f);
+                        }
                     }
                     if (section.lanes < 2) return;
                     for (double s = Math.Floor(from / 12) * 12; s < to; s += 12)

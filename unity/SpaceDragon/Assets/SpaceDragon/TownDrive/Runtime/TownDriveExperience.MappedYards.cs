@@ -99,7 +99,14 @@ namespace SpaceDragon.TownDrive.Runtime
             }
             var garden = new GameObject("TownDrive.MappedGardens").transform;
             garden.SetParent(mapRoot, false);
-            int drives = 0, walks = 0, boxes = 0;
+            // Only clone the static body and its two LOD renderers. The active
+            // traffic, parked colliders and family vehicle keep their identities.
+            var cars = TownDriveCarKit.OldCars ? null : FindAnyObjectByType<TownDriveCarKit>();
+            var bodies = new List<GameObject>();
+            var models = new HashSet<string>();
+            if (cars) foreach (var car in cars.entries)
+                if (car != null && car.newBody && models.Add(car.car)) bodies.Add(car.newBody);
+            int drives = 0, walks = 0, boxes = 0, parked = 0;
             foreach (Transform home in houses)
             {
                 var shell = home.Find("LOD0");
@@ -218,6 +225,20 @@ namespace SpaceDragon.TownDrive.Runtime
                 Slab(origin - front * .05f, origin + front * run, half, slope);
                 space.Road(origin, origin + front * run, half);
                 drives++;
+                if (bodies.Count>0 && owner%3==1 && run>11.5f && half>1.27f && setback<115)
+                {
+                    float shift = half > 2.8f ? 1.1f : 0;
+                    var position = origin + front*3.95f + side*shift;
+                    var streetOffset = route.Nearest(position.x,position.z);
+                    if (streetOffset.distance > DriveRoute.RoadHalfWidth(route.Data.sections[streetOffset.sectionIndex])+7.3f)
+                    {
+                        var car = Instantiate(bodies[(owner/3)%bodies.Count],mapRoot,false);
+                        car.transform.localPosition = position+Vector3.up*.018f;
+                        car.transform.localRotation = home.localRotation * Quaternion.Euler(0,owner%5==1 ? 180 : 0,0);
+                        car.SetActive(true);
+                        parked++;
+                    }
+                }
                 if (run >= 6 && setback < 88 && owner%5 != 0)
                 {
                     // The ground bed is 1.8 m deep. Leave the public sidewalk
@@ -273,7 +294,7 @@ namespace SpaceDragon.TownDrive.Runtime
                 if (shade) Submit(cell.Contacts(), shade);
                 if (cell.paved) Submit(cell.concrete.Mesh(), pavement);
             }
-            Debug.Log($"Town Drive mapped yards | {cells.Count} cells, {drives} driveways, {walks} walks, {boxes} mailboxes, {garden.childCount} plants, concrete={pavement.name}", this);
+            Debug.Log($"Town Drive mapped yards | {cells.Count} cells, {drives} driveways, {walks} walks, {boxes} mailboxes, {parked} parked, {garden.childCount} plants, concrete={pavement.name}", this);
         }
 
         // Intersect the garage's outward ray with the first road, then trim

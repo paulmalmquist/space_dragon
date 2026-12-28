@@ -74,7 +74,8 @@ namespace SpaceDragon.TownDrive.Runtime
                 throw new InvalidOperationException("Town Drive rear view is missing its player, camera or mirror surface.");
             if (!surface.enabled || !surface.gameObject.activeInHierarchy) return;
             GeometryUtility.CalculateFrustumPlanes(mainCamera, viewPlanes);
-            if (!GeometryUtility.TestPlanesAABB(viewPlanes, surface.bounds)) return;
+            if (!GeometryUtility.TestPlanesAABB(viewPlanes, surface.bounds) &&
+                (!panes || !GeometryUtility.TestPlanesAABB(viewPlanes, panes.bounds))) return;
             if (!EnsureResources()) return;
             Active = true;
             // Software rendering can take seconds for a single game step.

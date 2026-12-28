@@ -232,6 +232,16 @@ namespace SpaceDragon.TownDrive.Runtime
             }
         }
 
+        // A pair of divided approaches may converge before either section
+        // ends. Allow space for both 59 cm curb profiles at the median tip.
+        static bool MedianMeetsRoad(DriveRoute route, RouteSample p, float width)
+        {
+            var edge = MapPosition(p, -width - .7f);
+            var other = route.Nearest(edge.x, edge.z);
+            return other.sectionIndex != p.sectionIndex &&
+                   other.distance < DriveRoute.RoadHalfWidth(route.Data.sections[other.sectionIndex]) + .6;
+        }
+
         void DrawVerge(DriveRoute route, bool mapped, bool edges, bool wires, bool trees)
         {
             var shader = Resources.Load<Shader>("TownDriveVerge");
@@ -259,12 +269,16 @@ namespace SpaceDragon.TownDrive.Runtime
                     float width = (float)DriveRoute.RoadHalfWidth(section);
                     for (int side = -1; side <= 1; side += 2)
                     {
+                        bool median = section.oneWay && side < 0;
+                        // Only test near joins. Omit the inner curb and its
+                        // yellow edge line together, preserving the outer walk.
+                        if (mapped && median && (s - section.startS < 24 || section.endS - q.s < 24) &&
+                            (MedianMeetsRoad(route,p,width) || MedianMeetsRoad(route,q,width))) continue;
                         Vector3 margin = MapPosition(p,side*width);
                         if (!seen.Add((Mathf.RoundToInt(margin.x / 3),Mathf.RoundToInt(margin.z / 3)))) continue;
                         void Strip(float left, float y1, float right, float y2, int color)
                             => tile.Face(MapPosition(p,side*(width+left),y1),MapPosition(q,side*(width+left),y1),
                                 MapPosition(q,side*(width+right),y2),MapPosition(p,side*(width+right),y2),color);
-                        bool median = section.oneWay && side < 0;
                         if (edges)
                         {
                             Strip(-.46f,roadY+.018f,-.31f,roadY+.018f,median ? 0xF6C75B : 0xF4F1E7);
