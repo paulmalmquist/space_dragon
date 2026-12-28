@@ -2219,3 +2219,14 @@ Then, 10:47 AM ET, asked how the sentence ended and which proposed grown-up powe
 
 SD-173 · CONFIRMED (Morrow as the final boss, all five as adults, Luna's evolved power, the organic dragon, the coordinated attack, the controlled area, the kids rescuing the parents); the order of the act and the other grown-up powers PROPOSED · [Decision](../docs/decisions/2026-12-28-finale-against-morrow.md), [master list G15](../docs/plans/MASTER_LIST.md#g15--the-finale-morrow). Plan only: nothing is built until the story reaches it.
 
+## December 28, 2026 · The dragon is family, and goes free (SD-174, SD-175)
+
+Paul, the space-dragon channel, 10:58 AM ET, answering whether the dragon should fly on his own in the last fight:
+
+> The dragon is an unofficial family member … can be mounted more traditionally (let’s establish size of dragon so while mechanical, he fits the family inside of him with enough room for scenes) and also can be mounted behind the neck for this part too
+
+Then, 11:00 AM ET:
+
+> Working backwards from this scene, it would be nice if triggering the space dragon ‘s freedom from the quiet or stasis he has found as a machine imposed by his brother morrow he is now back to an organic, mortal being and it triggers the final showdown
+
+SD-174 · CONFIRMED (the dragon is an unofficial family member; while mechanical the family fits inside him with room for scenes; he can be ridden behind the neck in the finale); the sizes PROPOSED. SD-175 · CONFIRMED (he is Morrow's brother; Morrow's stasis made him a machine; freeing him makes him organic and mortal and starts the final showdown; this settles SD-146 as the brother); who frees him, how, and where it falls PROPOSED · [Decision](../docs/decisions/2026-12-28-the-dragon-family-size-and-freedom.md) · [Master list G16](../docs/plans/MASTER_LIST.md#g16--the-dragon-size-inside-and-riding) · Routed: story drafts, asset contract, master list.

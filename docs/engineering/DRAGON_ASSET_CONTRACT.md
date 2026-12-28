@@ -10,6 +10,17 @@ SD-060 — confirmed owner request, October 30, 2026; implemented and technicall
 
 The gameplay controller remains authoritative for movement, orientation, health, collision, attack timing and saves. Blender supplies render geometry, materials, bone animation and attachment nodes. Animation cannot move the gameplay root or grant damage/rewards.
 
+## Story size (SD-174)
+
+**PROPOSED numbers for a CONFIRMED requirement (December 28):** "while mechanical, he fits the family inside of him with enough room for scenes", and in the finale he "can be mounted behind the neck". The [decision](../decisions/2026-12-28-the-dragon-family-size-and-freedom.md#the-size-proposed-numbers-confirmed-requirement) holds the full spec and the scene room it must leave.
+
+| Body | Nose to tail | Wingspan | Other |
+| --- | --- | --- | --- |
+| Machine (the ship, Day 1 until he goes free) | 28 m | 32 m | Chest 6 m tall × 5 m wide; cabin 8 × 3.6 m floor, 2.7 m headroom (2.4 m at the sides), five seats, the Core, the planning panel, a galley; hatch in the cabin floor under the neck |
+| Living dragon (the finale) | 18 m | 22 m | 3.5 m at the shoulder; a two-rider saddle at the base of the neck |
+
+**Compared with what the game has today (December 28):** the Oscar Dogfight dragon is normalized to a 10.8 m wingspan (`tools/prepare_oscar_dragon.py`), about a third of the machine size. The v007 organic profile below spans about 10 m across and 7.5 m long, about half the living size. Gameplay collision is one 3.3 m sphere (`DogfightEncounter.PlayerRadius`). The chase camera sits 8 m behind and 3.1 m above (`ChaseCameraState`), which at 28 m would be inside the tail. The boarding hatch is at (0, −1.4, 1.5) from the dragon's centre (`BoardingState.HatchOffset`), with no cabin behind it. Each mismatch is a gap row in [master list G16](../plans/MASTER_LIST.md#g16--the-dragon-size-inside-and-riding). Nothing here is rescaled yet: scale, collision, cameras, speeds and enemy sizes change together, with a before-and-after clip.
+
 ## Organic v007: measured source and Unity contract
 
 The checked-in [violet-contract-v007.json](../../unity/SpaceDragon/Assets/SpaceDragon/Dogfight/violet-contract-v007.json) owns exact transforms, bounds, material declarations and clip samples/counts. [asset-receipt-v004.json](../../unity/SpaceDragon/Assets/SpaceDragon/Dogfight/asset-receipt-v004.json) adds this export and chains the preceding intake; `material-contract-v004.json` and `violet-export-receipt-v007.json` preserve its material and source identities. Do not replace historical receipts or compare this anatomy against mechanical rest matrices.
