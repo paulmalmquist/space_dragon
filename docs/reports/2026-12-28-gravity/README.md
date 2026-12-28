@@ -41,3 +41,9 @@ The original 1,844-frame movie plays straight through at 60 fps. In the comparis
 ## [Oscar · boost to braking and back](https://github.com/paulmalmquist/space_dragon/raw/lenovo/results/docs/reports/clips/2026-12-28-daystar-thrust-3bbf18f/review.mp4)
 
 **VERIFIED** 900 frames at 30 fps with audio, zero restarts and no player errors. The [input sequence](../clips/2026-12-28-daystar-thrust-3bbf18f/boost.csv) on `3bbf18f7bd82` accelerates at 1 second, brakes at 3 and returns to boost at 4. The second cycle starts at 16 seconds. Both wing trails respond. The log shows boost on at 20 seconds and off at 25 despite continued input through 26. This checks the visual handoff and loss of thrust, not a human audio review.
+
+## [The Hum · complete through Day 2](https://github.com/paulmalmquist/space_dragon/raw/lenovo/results/docs/reports/clips/2026-12-28T15-21-20-571Z-DAYSTAR-Unity-Windows-3bbf18f7bd82-the-hum-60fps/DAYSTAR-Unity-Windows-3bbf18f7bd82-the-hum-60fps.mp4)
+
+**VERIFIED after repair** on `3bbf18f7bd82`, player `a6afac5e358747b3aa210cdff83f87c5`. StoryLook.Restore now skips clearing a destroyed key light, while still restoring the pipeline and disposing of the effects. Rebuilt locally, 100/100 Unity checks and three of three Story rehearsals passed. The new capture crossed frame 20,148 into Day 2 without a player exception. All 29 markers verified in the chapter edit, with 10,749 frames at 60 fps and game sound.
+
+Sampled the tower, joined hands, door, pod, suit shots, flight and next-day screen. The hand close-up shows contact and the tower tracks the hand in the shots reviewed. No obvious missing surfaces in those samples. The shared submesh index warnings remain. The earlier chapter failure is resolved.
