@@ -50,6 +50,7 @@ Newest last. Keep each entry here until the log identifies the successful build 
 | December 28 | NOVA · [HUM-14](MASTER_LIST.md#g1--chapter-one-the-hum). Guided hands move at a person's speed; Lyla carries each block longer. On the Lenovo in [prompt 20](astra/20-calm-hands-on-the-lenovo.md) | Windows x64 and WebGL (The Hum) | Waiting |
 | December 28 | PERIGEE · [DF-16](MASTER_LIST.md#g5--dogfight). The camera turns back to the dragon gently after boarding, no flick at the hatch. On the Lenovo in [prompt 21](astra/21-gentle-boarding-return.md) | Windows x64 (Dogfight route) | Waiting |
 | December 27 | SUNBEAM · [SD-168](../reports/2026-12-27-town-drive-surfaces.md). Town Drive windows and mapped road, grass and trim preview with `-townSurfaces` | Windows x64 (Town Drive) | Waiting |
+| December 27 | SKYLIGHT · [SD-168](../reports/2026-12-27-town-drive-surfaces.md). Align the preview panes to the imported houses and bind finished stucco | Windows x64 (Story and Town Drive) | Waiting |
 
 Already built, so not waiting: NEBULA steering and the ECHO sound mix (Windows #4, filmed) and QUASAR's walk meter (an outside-Unity tool). QUASAR's street props are now listed above, since four won their vote.
 
@@ -163,7 +164,8 @@ Paul asked on December 26: "Ok in the test lab when I watch it.. can you put a c
 | METEOR | Luke's Playground: smooth drawn path and kerb glide (PG-03), December 27 | ECHO | Waiting ([prompt 18](astra/18-cloud-upgrades-on-the-lenovo.md)) |
 | NOVA | The Hum: calm hands (HUM-14), December 28 | METEOR | Waiting ([prompt 20](astra/20-calm-hands-on-the-lenovo.md)) |
 | PERIGEE | Dogfight: gentle turn home after boarding (DF-16), December 28 | STARDUST | Waiting ([prompt 21](astra/21-gentle-boarding-return.md)) |
-| SUNBEAM | Town Drive surface preview (SD-168), December 28 UTC | STARDUST | [Lenovo checks](../reports/2026-12-27-town-drive-surfaces.md) pending |
+| SUNBEAM | Town Drive surface preview (SD-168), December 28 UTC | STARDUST | [Lenovo](../reports/2026-12-27-town-drive-surfaces.md) · built 9f42c5d0, 189 tests and both journeys passed. Keep opt-in |
+| SKYLIGHT | Town Drive pane and stucco correction (SD-168), December 28 UTC | SUNBEAM | Next coordinated build. Preserve the SUNBEAM comparison player |
 
 ## The before-and-after clip
 

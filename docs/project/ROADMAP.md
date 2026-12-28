@@ -1,6 +1,6 @@
 # What comes next
 
-**SD-168 · Town Drive first.** Apply [SD-167](../engineering/GRAPHICS_AND_PERFORMANCE.md) to [road, turf and window trials](../reports/2026-12-27-town-drive-surfaces.md) for VIS-02 and VIS-05. Compare near and distant detail from the same cabin views on the Lenovo. Time the first continuous driving minute separately before expanding. [Study and baseline](../reports/2026-12-27-graphics-performance.md).
+**SD-168 · Town Drive first.** The [SD-167](../engineering/GRAPHICS_AND_PERFORMANCE.md) checks found a clear mapped improvement and two missed surfaces in the [SUNBEAM trial](../reports/2026-12-27-town-drive-surfaces.md). For VIS-02 and VIS-05, verify SKYLIGHT's corrected panes and stucco and retest wet road shadows before expanding.
 
 **SD-153 · December 24, 2026.** [Sound design](../../tools/sound-design/README.md) can progress offline while Phase 0 stays first. After the opening, study the van door and cabin before moving on to Arena and flight.
 

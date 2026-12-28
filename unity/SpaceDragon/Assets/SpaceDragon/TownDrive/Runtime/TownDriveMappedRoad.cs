@@ -9,7 +9,12 @@ namespace SpaceDragon.TownDrive.Runtime
     public sealed partial class TownDriveExperience
     {
         [SerializeField] TextAsset mappedData;
-        public void ConfigureMappedRoad(TextAsset asset) => mappedData = asset;
+        [SerializeField] Material[] mappedStucco;
+        public void ConfigureMappedRoad(TextAsset asset, Material[] stucco)
+        {
+            mappedData = asset;
+            mappedStucco = stucco;
+        }
         const float RoadSurface = .05f;
         readonly List<Object> mapAssets = new List<Object>();
         readonly Dictionary<string, Material> mapPaint = new Dictionary<string, Material>();
@@ -30,9 +35,12 @@ namespace SpaceDragon.TownDrive.Runtime
         }
 
         // An explicit 0 or 1 also lets us isolate each change in a matched player.
-        static bool PreviewSurface(string key) =>
-            (Environment.GetEnvironmentVariable(key) ?? (Array.IndexOf(
-                Environment.GetCommandLineArgs(), "-townSurfaces") >= 0 ? "1" : "0")) == "1";
+        static bool PreviewSurface(string key)
+        {
+            string value = Environment.GetEnvironmentVariable(key);
+            if (!string.IsNullOrEmpty(value)) return value == "1";
+            return Array.IndexOf(Environment.GetCommandLineArgs(), "-townSurfaces") >= 0;
+        }
 
         void InstallMap(TownDriveData data)
         {
@@ -238,10 +246,11 @@ namespace SpaceDragon.TownDrive.Runtime
             var relief = new Dictionary<Vector2Int, RoadTile>();
             if (facades)
             {
-                foreach (var source in Resources.FindObjectsOfTypeAll<Material>())
+                // Share the final URP materials selected by the roof and wall
+                // pass. Its intermediate glTF materials may be stripped.
+                if (mappedStucco != null && mappedStucco.Length == walls.Length)
                     for (int i = 0; i < walls.Length; i++)
-                        if (source.name == "drive.development.stucco." + i + ".surface-art")
-                            walls[i] = source;
+                        if (mappedStucco[i]) walls[i] = mappedStucco[i];
                 Debug.Log($"Town Drive mapped walls | {walls[0].name} {walls[1].name} {walls[2].name}", this);
             }
             foreach (var building in scenery.buildings)

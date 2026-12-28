@@ -2,9 +2,8 @@
 # Each quality cycle that changes the game: pick a new code word, move the old one to
 # "earlier", set "since" and replace the list. Plain words, one change a line, at most 12.
 # Rules: docs/plans/quality-loop.md#code-words. Check: dotnet test tools/unity/buildstamp/tests
-code word: SUNBEAM
-since: STARDUST
-earlier: PERIGEE, STARDUST, NOVA, METEOR, HALO, APERTURE, BEACON, ECHO, SOLSTICE, DAYBREAK, SUNRISE, QUASAR, VECTOR, ZENITH, ORBIT, NEBULA, AURORA, PULSAR, COMET
-- Town Drive preview: Look for curtains, shades and divided windows on the way out of the neighborhood.
-- Town Drive preview: On afternoon pickups, look for road grain through turns, grass, stucco and raised sills.
-- Dogfight: when Luke flies home, the camera turns back to the dragon gently, with no jump at the hatch
+code word: SKYLIGHT
+since: SUNBEAM
+earlier: SUNBEAM, PERIGEE, STARDUST, NOVA, METEOR, HALO, APERTURE, BEACON, ECHO, SOLSTICE, DAYBREAK, SUNRISE, QUASAR, VECTOR, ZENITH, ORBIT, NEBULA, AURORA, PULSAR, COMET
+- Town Drive preview: Look for curtains and blinds between the glass and window frames on the original drive.
+- Town Drive preview: On the afternoon route, check the stucco on the houses beside the road.

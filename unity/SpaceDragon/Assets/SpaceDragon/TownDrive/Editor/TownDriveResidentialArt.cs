@@ -98,8 +98,9 @@ namespace SpaceDragon.TownDrive.Editor
                     // The glass remains recessed behind the chamfered outer surround.
                     ResidentialFrame(trim,face,x,2.03f,z-.092f,w+.28f,1.78f,.14f,.07f);
                     ResidentialBox(trim,face,x,1.15f,z-.16f,w+.42f,.11f,.39f);report.windowFrames++;
-                    // Between the source glass at z-.081 and the raised mullion faces at z-.1275.
-                    float glass = z-.104f;
+                    // home-neighborhood.glb has glass at z-.1075 and mullions at z-.1325.
+                    // The midpoint leaves 12.5 mm on both sides at all 498 openings.
+                    float glass = z-.120f;
                     var tile = Runtime.TownDriveExperience.PaneRect(variant);
                     panes.Quad(ResidentialPoint(face,x-w/2,1.28f,glass),ResidentialPoint(face,x-w/2,2.78f,glass),
                         ResidentialPoint(face,x+w/2,2.78f,glass),ResidentialPoint(face,x+w/2,1.28f,glass),tile);

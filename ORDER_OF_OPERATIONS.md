@@ -96,7 +96,7 @@ Use the [existing Unity project and C#](docs/decisions/2026-12-18-unity-authorit
 
 ### 5. Environment
 
-- [ ] **Town Drive · SD-168.** Compare road and lawn seams, window detail at distance and the first continuous driving minute against the same route with both trials off. Apply the [SD-167 checks](docs/engineering/GRAPHICS_AND_PERFORMANCE.md) before changing defaults.
+- [ ] **Town Drive · SD-168.** Keep the [measured SUNBEAM player](docs/reports/2026-12-27-town-drive-surfaces.md). Recheck corrected original panes in Story and mapped stucco and road shadows on the next afternoon build. Use the [SD-167 checks](docs/engineering/GRAPHICS_AND_PERFORMANCE.md) before changing defaults.
 - [ ] **Departure · SD-108.** Check all five areas on one route. Walk from the hall, watch the van come into view, check the driver door and listen to the cabin, look for movement along the curb, and measure frame times at the worst corner on the family PC. Review both turn assistance and manual steering. Resolve parking and exiting the van before making this a campaign requirement.
 - [ ] **Immersion · [SD-112](docs/reports/2026-12-19-native-immersion.md).** Check for repetitive planting, floating street furniture, washed out or sparkling surfaces, moving shadow seams, traffic repetition and wheel slip at the driveway. Preserve the player captures locally.
 - [ ] **Native trip · [SD-111](docs/reports/2026-12-18-unity-immersion.md).** Compare the entry glass, van motion and neighborhood sound against the references. Interrupt the return walk and board again. Record the first break with the build ID. Keep player evidence local.

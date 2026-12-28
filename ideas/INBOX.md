@@ -14,7 +14,7 @@ Owner, chat (Lenovo local date)
 
 Use one shared Lenovo queue. Confirm both the standards and the new game code are ancestors of the build, then reuse the same player for the separate reviews.
 
-**CONFIRMED · in-progress.** [SD-167](../docs/engineering/GRAPHICS_AND_PERFORMANCE.md) reached `build/together` at `bf8a39a7`. Start in Unity Town Drive and build locally on the Lenovo. The [first surface trials](../docs/reports/2026-12-27-town-drive-surfaces.md) cover ground and windows. Keep both off by default pending player comparisons and timing.
+**CONFIRMED · in-progress.** [SD-167](../docs/engineering/GRAPHICS_AND_PERFORMANCE.md) reached `build/together` at `bf8a39a7`. One shared [SUNBEAM build](../docs/reports/2026-12-27-town-drive-surfaces.md) at `9f42c5d0` covered both Lenovo comparisons. Retain the switches while the next coordinated build verifies the SKYLIGHT corrections.
 
 ### December 27, 2026 — Graphics and performance standards (SD-167)
 

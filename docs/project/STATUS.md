@@ -1,6 +1,6 @@
 # Current project state
 
-**December 27, 2026 · SD-168 · in-progress.** [Town Drive surfaces](../reports/2026-12-27-town-drive-surfaces.md) bring SD-167 into the Unity game. Two independent trials cover continuous road and turf textures on the mapped route and shared window detail on both routes. The Lenovo Windows development build, tests, matched views and frame timings are pending.
+**December 27, 2026 · SD-168 · preview tested.** [SUNBEAM on the Lenovo](../reports/2026-12-27-town-drive-surfaces.md) passed 189 Unity checks and the original and mapped routes. Driving p95 rose from 7.33 to 7.85 ms with zero frames over 33 ms. Keep `-townSurfaces` opt-in. SKYLIGHT fixes hidden original panes and missing stucco in source. Verify them in the next shared builds.
 
 **December 27, 2026 · SD-167.** [Graphics and performance standards](../engineering/GRAPHICS_AND_PERFORMANCE.md) now cover LODs, trim sheets, material maps, lighting and frame pacing. [Evidence](../reports/2026-12-27-graphics-performance.md) includes a local Blender window study, four material checks and a reanalysis of earlier Windows driving logs. The active game and presets are unchanged.
 

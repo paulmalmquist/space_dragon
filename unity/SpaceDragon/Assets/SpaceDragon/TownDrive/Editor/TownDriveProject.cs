@@ -146,7 +146,7 @@ namespace SpaceDragon.TownDrive.Editor
             }
             templates.SetActive(false);
             ApplySurfaceArt(world);
-            ApplyRoofAndWallArt(world);
+            var mappedStucco = ApplyRoofAndWallArt(world);
             ApplyGardenArt(world);
             ApplyFoliageArt(world);
             ApplyResidentialArt(world);
@@ -175,7 +175,7 @@ namespace SpaceDragon.TownDrive.Editor
             var mapped = AssetDatabase.LoadAssetAtPath<TextAsset>(MappedDataPath)
                 ?? throw new FileNotFoundException("Town Drive mapped route export is missing.", MappedDataPath);
             TownDriveJson.Load(mapped); // Fail setup here rather than halfway through a player run.
-            runtime.ConfigureMappedRoad(mapped);
+            runtime.ConfigureMappedRoad(mapped, mappedStucco);
             runtime.ConfigurePipeline(pipeline);
 
             EditorSceneManager.SaveScene(scene, ScenePath);
