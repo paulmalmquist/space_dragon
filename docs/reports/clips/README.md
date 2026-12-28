@@ -14,13 +14,19 @@ Unity recordings only. Three.js Dogfight and the Babylon.js labs are separate br
 | Luke’s Playground | [Windows · DAYSTAR · 3bbf18f](https://github.com/paulmalmquist/space_dragon/raw/lenovo/results/docs/reports/clips/2026-12-28-playground-3bbf18f7bd82/playground.mp4) |
 | Luke’s Arena | No Unity video here |
 | Launch Lab | [Windows · DAYSTAR · 3bbf18f](https://github.com/paulmalmquist/space_dragon/raw/lenovo/results/docs/reports/clips/2026-12-28-daystar-launch-3bbf18f/review.mp4) |
-| Orbit Lab | No Unity video here |
+| Orbit Lab | [Windows · DAYSTAR · 3bbf18f](https://github.com/paulmalmquist/space_dragon/raw/lenovo/results/docs/reports/clips/2026-12-28-daystar-orbit-3bbf18f/review.mp4) |
 
 First Contact follows the bedroom route to the pod and map. The Hum opens in the living room and continues through the rings, bedtime and Day 2.
 
 These are scripted captures. Match the scene, engine and revision before comparing builds. Playback speed does not measure frame time.
 
 All captures below are ordered by recording time (UTC). A newer screenshot does not replace an older video.
+
+## Orbit Lab · DAYSTAR · Unity Windows · 2026-12-28
+
+**[Flight above Earth](https://github.com/paulmalmquist/space_dragon/raw/lenovo/results/docs/reports/clips/2026-12-28-daystar-orbit-3bbf18f/review.mp4)**
+
+64.0 seconds · 30 fps · game audio · [3bbf18f7bd82](https://github.com/paulmalmquist/space_dragon/commit/3bbf18f7bd820aef54c101594c297550cdbdbb1e)
 
 ## Launch Lab · DAYSTAR · Unity Windows · 2026-12-28
 
