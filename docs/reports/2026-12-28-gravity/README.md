@@ -29,3 +29,7 @@ The original 1,844-frame movie plays straight through at 60 fps. In the comparis
 ## [Dogfight · Earth light](https://github.com/paulmalmquist/space_dragon/raw/lenovo/results/docs/reports/clips/2026-12-28-daystar-earth-3bbf18f/review.mp4)
 
 **REVIEWED** on path `9f9d1e7e` with and without `-dogfightNewLooks earth` in `3bbf18f7bd82`. The right half shows a brighter atmospheric edge and more detail under the dragon, especially near 2 seconds. The dark sky still reads dark. Verified 900 frames, AAC, zero restarts and no logged player errors. Kept opt-in.
+
+## [Dogfight · movement over Earth](https://github.com/paulmalmquist/space_dragon/raw/lenovo/results/docs/reports/clips/2026-12-28-daystar-travel-3bbf18f/review.mp4)
+
+**REVIEWED** the same 30-second path with `-dogfightNewLooks travel` on the right. Changes are subtle from this angle. Several banks point the camera away from the planet. Verified 900 frames and AAC, with no restarts or player errors. No default change.

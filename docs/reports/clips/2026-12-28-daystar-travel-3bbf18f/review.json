@@ -1,0 +1,20 @@
+{
+  "commit": "3bbf18f7bd820aef54c101594c297550cdbdbb1e",
+  "codeWord": "DAYSTAR",
+  "engine": "Unity Windows",
+  "scene": "review",
+  "subject": "travel",
+  "video": "review.mp4",
+  "sha256": "dbb382fdaa5f037cda9d96a78779d30f728d234157e3d58a421ba2ddddf0a33d",
+  "madeAt": "2026-12-28T14:54:18.337Z",
+  "frames": 900,
+  "fps": 30,
+  "audio": true,
+  "guid": "948c88643612491aae167b884eea423b",
+  "route": "clip",
+  "path": "9f9d1e7e",
+  "sourceSha256": [
+    "96c253d92a23fe4527ce9069acea7838e921b1738846ef2d214e0c402c9381f7",
+    "aee4c0ee8a10436499532f0eb1e92378f9551bdd0d2c510ebbb9452744ffe9ab"
+  ]
+}
