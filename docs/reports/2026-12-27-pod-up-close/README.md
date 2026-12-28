@@ -31,3 +31,13 @@ The Lenovo repeated `dotnet test tools/unity/walk-meter --filter FullyQualifiedN
 **VERIFIED** on Unity Windows at `29429360`, GUID `f0db68a54d97441dbca618294cab3e65`. The combined Story build succeeded. All three `-frontDoorRehearsal` launches passed on the same player, using the disposable rehearsal save. The local run is `20261228-010918-637-24440`. It includes the close look at the pod and predates the NOVA hand motion change.
 
 **BELOW** the live timing target. The first 60.004 s of `-humTiming` had 11,044 frames, 8.30 ms p95, 10.61 ms p99 and 84.84 ms worst, with eight above 33 ms. The indoor sample had 16,648 frames, 8.11 ms p95, 97.48 ms worst and nine above 33 ms. The samples overlap. These intervals were measured without recording. The offline movie uses a separate clock.
+
+## STARDUST · 60 fps Windows chapter
+
+**New to watch** — [All three looks and all 14 voiced lines, from “Everybody stay together” to the fence](https://github.com/paulmalmquist/space_dragon/raw/lenovo/results/docs/reports/clips/2026-12-28T02-15-52-693Z-STARDUST-Unity-Windows-29429360f692-the-hum-60fps/STARDUST-Unity-Windows-29429360f692-the-hum-60fps.mp4). Start at 0:18 for the yard.
+
+**VERIFIED** on the Lenovo with `python tools/clip/lenovo.py the-hum --revision 29429360f6929e2dc3f7e1c02925f60a810c4589 --out <fresh-folder> --width 960`. The stamped Windows player ran from the title to Day 2 in 20,236 fixed steps. The edit kept all 29 markers in order and 10,798 frames at 960 × 540, 60 fps, with matching stereo sound from Unity StoryVoice at 48 kHz. The yard and Dad’s suit are 2,900 frames apart in both the source and the cut (18.00–66.33 s in the film). The clip tool checked motion, audio, duration, build identity and hash. Timing in the Editor and frame pacing on hardware are separate measurements.
+
+**REVIEWED** the recorded dialogue through the fence and sampled the six views. The bright ring and curve sit on the near shell. The third look places the glow beside the joined hands, with the pod beyond them. Some faces in the group shot remain dark. I heard “No, bud” in the film. The workshop still scores 13/14 because it transcribed “No, but”. No words were changed. The automatic camera and timing checks passed. Unity logged shared submesh index warnings during Story. No blocking error prevented the chapter from completing.
+
+**NOT TESTED** with a human audience or the later NOVA gestures. No release approval.
