@@ -40,3 +40,23 @@ The member finished aboard after one dismantle and one recall in both samples. T
 The fixed clock and game mix worked in 868d563b. Its two unassisted minutes had no frames above 33 ms. The capped p95 and worst were 17.019 and 17.663 ms, uncapped 5.753 and 13.239 ms. The 2,184-picture recording ran for 36.4 seconds at 60 fps. Luke was hard to see during the handoff.
 
 The [normal flight comparison for 62ba3ea4](https://github.com/paulmalmquist/space_dragon/raw/lenovo/results/docs/reports/clips/2026-12-28-meteor-868d563-to-meteor-62ba3ea/side-by-side.mp4) is separate from the boarding run. In the latter the new aim kept the capsule legible during docking. It left the bottom edge on the first return for 19 frames (1,325–1,343). The recording had 2,162 pictures and matching 48 kHz stereo sound. Both live routes completed without assistance, with peak camera acceleration of 223.15 and 230.35 m/s² (1.032×). The capped minute had one 42.903 ms frame and a 17.173 ms p95. Uncapped was 6.302 ms p95, 14.067 ms worst, zero above 33 ms. Keep DF-16 open for a clean return and repeat measurement.
+
+## Boarding on the Lenovo
+
+[Watch the two flights with game sound](https://github.com/paulmalmquist/space_dragon/raw/lenovo/results/docs/reports/2026-12-27-boarding/boarding.mp4) · 36.18 s · 1280 × 720 · 60 fps · 2,171 original pictures · Unity GameVoices stereo, 48 kHz.
+
+**IMPLEMENTED** and **VERIFIED** on Windows, Unity 6000.6.7f1, METEOR `90d79efe`, D3D11 Ultra, AMD Radeon Graphics. The opt-in rehearsal used build GUID `87fdf04966e94ae0b615f7e75275c65f`. All 460 Dogfight EditMode cases and 400 standalone cases passed, including 13 boarding state, 6 handoff and 4 pilot checks. The two minute-long runs had no image capture. The film uses a separate fixed clock.
+
+| Run | fps | p95 ms | Worst ms | Frames >33 ms | Peak acceleration m/s² | Suit centre outside frame |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Capped | 59.98 | 17.06 | 22.86 | 0 of 3,599 | 223.02 | 0 of 1,855 |
+| Uncapped | 206.94 | 6.28 | 14.33 | 0 | 228.25 | 0 of 6,736 |
+| Film | 60 fixed | — | — | — | 223.67 | 0 of 1,857 |
+
+The same player completed both launches and returns in all three runs. It acquired the first lock, deployed with B, held Space through docking, dismantled one fighter without automatic help, returned, then deployed again and recalled halfway. One finisher kill, no new death path. No pause or inactive samples. Camera weight and positions came from each game frame in `boarding.csv`. The uncapped peak was 1.023× the capped peak, under the proposed 1.25× limit. Rerun with `-phase0Probe -phase0Route boarding` and an empty absolute `SD_PHASE0_OUTPUT` folder per run. Add `-boardingUncapped` for the second run or `-phase0Film` for the third. Analyze with `node tools/phase0/boarding.mjs <60> <fast> <film>`.
+
+**REVIEWED** in sampled frames and audio. The pale placeholder now sits on the fighter while it banks. I saw the breakup and the return under the dragon, with no obvious camera passage through a wing. The hull briefly masks the suit near the hatch. Initial takes lost the suit, produced no sound at 60 Hz or let automatic help do the work. The pilot now keeps its own keyboard, and the capture uses the same fixed game step and voice mixer as the long films. An intermediate build (`62ba3ea4`) missed 19 of 1,857 suit positions and had one 42.90 ms frame in its capped minute. Delaying the aim handoff kept the suit in frame on the repeat. The cause of that isolated long frame is unknown. Earlier runs remain local.
+
+**DF-17 stays OPEN.** Holding course made the return predictable, but I could hear the alarm and see damage while the dragon itself was out of sight. Keeping the existing threat cues matters. No immunity or spelling pause was added. A supplied sidekick takes priority, otherwise Luke is the placeholder. Who should board remains open.
+
+**NOT TESTED** by a person or with a physical pad. The automated route uses real keyboard input events, not a human playtest. No release approval.
