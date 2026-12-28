@@ -90,6 +90,8 @@ Map data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright
 
 **[Watch at 60 fps with recorded game sound](https://github.com/paulmalmquist/space_dragon/raw/lenovo/results/docs/reports/clips/2026-12-28T02-22-15-962Z-STARDUST-Unity-Windows-29429360f692-town-drive-60fps/STARDUST-Unity-Windows-29429360f692-town-drive-60fps.mp4)**
 
+[Compare the street props side by side at 30 fps](https://github.com/paulmalmquist/space_dragon/raw/lenovo/results/docs/reports/clips/2026-12-28T02-22-15-962Z-STARDUST-Unity-Windows-29429360f692-town-drive-60fps/street-comparison.mp4) · [Original setting at 60 fps](https://github.com/paulmalmquist/space_dragon/raw/lenovo/results/docs/reports/clips/2026-12-28T02-22-15-962Z-STARDUST-Unity-Windows-29429360f692-town-drive-60fps/street-original.mp4)
+
 2m 57s · 960 × 540 · 10,646 frames · Unity 6000.6.7f1 · [29429360f692](https://github.com/paulmalmquist/space_dragon/commit/29429360f6929e2dc3f7e1c02925f60a810c4589)
 
 The cabin view shows the NEBULA steering spring. Three stretches of open road are omitted.

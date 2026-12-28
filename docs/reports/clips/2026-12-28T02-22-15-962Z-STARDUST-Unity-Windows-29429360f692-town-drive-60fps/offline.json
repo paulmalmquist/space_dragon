@@ -76,6 +76,19 @@
   ],
   "video": "STARDUST-Unity-Windows-29429360f692-town-drive-60fps.mp4",
   "sha256": {
-    "STARDUST-Unity-Windows-29429360f692-town-drive-60fps.mp4": "f8720ecbaf9cfeca49b615e1335c025a333a8aad9c65cdeaac85b4065b20fbc6"
+    "STARDUST-Unity-Windows-29429360f692-town-drive-60fps.mp4": "f8720ecbaf9cfeca49b615e1335c025a333a8aad9c65cdeaac85b4065b20fbc6",
+    "street-comparison.mp4": "b844dc16953c6ba3e4531471ea13bdc2fd494d06cb11c15e5ca29f5405360a72",
+    "street-original.mp4": "d9075d1a191377cc9575a20b751b9a6fdcc9181ffb4abfad6442969ad037b405"
+  },
+  "pair": {
+    "subject": "the street props",
+    "marker": "street",
+    "starts": [
+      1390,
+      1390
+    ],
+    "seconds": 30,
+    "video": "street-comparison.mp4",
+    "control": "street-original.mp4"
   }
 }
