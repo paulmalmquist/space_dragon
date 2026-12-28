@@ -2252,3 +2252,11 @@ Paul, the space-dragon channel, 2:31 PM ET:
 > The dragon can materialize any food and the kids request their usual staples as an inside joke (chicken fingers and French fries) ice cream etc
 
 SD-177 · CONFIRMED (the dragon can make any food; the kids ask for their staples as an inside joke); where it recurs and the finale callback PROPOSED · [Decision](../docs/decisions/2026-12-28-the-dragon-family-size-and-freedom.md#food-out-of-thin-air-sd-177) · [Master list DR-06](../docs/plans/MASTER_LIST.md#g16--the-dragon-size-inside-and-riding) · Routed: the dragon decision, the galley notes in team-ups, master list. Practical effect on SD-144: the dragon's food never refills Mama's bag or gives a power-up, so the galley keeps its job.
+
+## December 28, 2026 · The dragon's food recharges you; out on a mission you craft (SD-178)
+
+Paul, the space-dragon channel, 2:50 PM ET, correcting the draft rule that the dragon's food never refills anything:
+
+> No they are the way you recharge between missions and stock up before you leave. Anything while out requires gathering and crafting
+
+SD-178 · CONFIRMED · [Decision](../docs/decisions/2026-12-28-the-dragon-family-size-and-freedom.md#food-out-of-thin-air-sd-177) · [Master list SU-04, SU-05, DR-06](../docs/plans/MASTER_LIST.md#g12--mommys-block-and-supplies) · Routed: the dragon decision, team-ups (Mama's bag and the galley), the galley and supplies decisions, master list. Practical effect: SD-144's crafting from gathered elements moves from the galley aboard to the field; `MissionSupplies` keeps its before-you-leave rule unchanged.
