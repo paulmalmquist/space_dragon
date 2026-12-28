@@ -246,6 +246,8 @@ Newest at the bottom. One entry per cycle.
 
 **December 27, night, METEOR street props.** Took TD-07 (rank 9): five street props were built but nobody had voted. Got Blender's `bpy` module running in the cloud sandbox, so the exam renders here now, then held the vote with two fresh reader sessions that saw only pictures: both 10 of 10 on the exam, the decoy turned down. Before: 0 of 5 on. After: mailbox, bin, street light and garden-centre fence won in both orders and are on; the white fence kept its original (fit tied). [Receipt](../reports/2026-12-27-street-props/README.md). Lenovo half in [prompt 18](astra/18-cloud-upgrades-on-the-lenovo.md) part B.
 
+**December 27, night, helmets.** Took HEL-02 (rank 17): Maria's back view lit at 44.1 against the 45 floor. Rendering now works in the cloud sandbox (`bpy` 5.3.1 behind a small `blender` stand-in), so tries took a minute each instead of a workshop run. A fill light made it worse (43.1); the cause was the floor, which rendered mid-grey under the overhead light, close to her lavender shell. Darker floor (.11 → .08) and sky (.8 → .6): the [helmet workshop](https://github.com/paulmalmquist/space_dragon/actions/runs/52192038248) passes 20 of 20, Maria's back 46.3, shadow contact up everywhere. Line-up re-centred. Paul picks which switch on.
+
 ## Tracking updates
 
 SD-155 is in the ledger and the inbox now, pointing here for Paul's words. Still to do when it's safe:
