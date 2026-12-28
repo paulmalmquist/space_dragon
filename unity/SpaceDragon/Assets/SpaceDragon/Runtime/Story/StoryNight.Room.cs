@@ -275,7 +275,9 @@ namespace SpaceDragon.FirstContact
             Asked();
             Action carry = () => { };
             var palm = lyla.Bone("R Hand");
-            yield return Over(.42f, t =>
+            // She carries it at a child's speed. The rest after it is shorter by as much, so every number still takes as long.
+            float carrying = StoryMoves.CalmHands ? Mathf.Clamp(.42f + .55f * (Top(k) - from).magnitude, .42f, .85f) : .42f, longer = carrying - .42f;
+            yield return Over(carrying, t =>
             {
                 float e = Ease(t);
                 var p = Vector3.Lerp(from, Top(k), e) + Vector3.up * (.10f * Mathf.Sin(e * Mathf.PI) + (1 - e) * .0f);
@@ -288,7 +290,7 @@ namespace SpaceDragon.FirstContact
             lyla.right.gripGoal = 0;
             Talk(n % 3 == 0 ? "y7b" : n % 2 == 0 ? "y7a" : "y7c", .95f);
             lyla.Feel("smile", .9f);
-            float rest = Mathf.Max(.75f, 1.30f - (mine.age - .3f));
+            float rest = Mathf.Max(.75f - longer, 1.30f - longer - (mine.age - .3f));
             float s = 0;
             while (s < rest) { s += step; if (s > .15f) lyla.right.Rest(); yield return null; }
         }

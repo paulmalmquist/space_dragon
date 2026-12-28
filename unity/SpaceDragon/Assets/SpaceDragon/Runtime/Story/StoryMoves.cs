@@ -21,15 +21,17 @@ namespace SpaceDragon.FirstContact
         public static bool SoftChanges = true;
         /// <summary>Shoulders stay on the body when the head turns.</summary>
         public static bool SteadyShoulders = true;
+        /// <summary>A hand that reaches, points, holds or lets go travels at a person's speed: it speeds up, tops out and slows down, so it never flings out or drops back.</summary>
+        public static bool CalmHands = true;
 
         static StoryMoves() => Old(StoryShots.Argument("-storyOldMotion"));
 
-        /// <summary>Goes back to how it was: "all", or any of feet, landings, turns, steps, changes and shoulders. Nothing turns everything on.</summary>
+        /// <summary>Goes back to how it was: "all", or any of feet, landings, turns, steps, changes, shoulders and hands. Nothing turns everything on.</summary>
         public static void Old(string parts)
         {
             bool Now(string part) => parts == null || parts != "all" && Array.IndexOf(parts.Split(','), part) < 0;
             HeldFeet = Now("feet"); EasyTurns = Now("turns"); EvenSteps = Now("steps"); SoftChanges = Now("changes"); SteadyShoulders = Now("shoulders");
-            SoftLandings = Now("landings");
+            SoftLandings = Now("landings"); CalmHands = Now("hands");
         }
     }
 }

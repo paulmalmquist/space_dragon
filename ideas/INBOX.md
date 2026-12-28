@@ -2152,4 +2152,8 @@ Paul, the space-dragon channel, 7:53 PM ET:
 > , https://www.youtube.com/@soulsgamedev
 > put this in our research queue and find better resources to make the game look better. we are still not quite where i want to be visually and graphically
 
-SD-166 · CONFIRMED request; ranking, fixes and standards PROPOSED · [Research and the research queue entry](../docs/research/2026-12-27-visual-uplift.md), [master list G14](../docs/plans/MASTER_LIST.md#g14--the-look-across-scenes), [Lenovo prompt 19](../docs/plans/astra/19-visual-uplift-on-the-lenovo.md). YouTube refused the cloud session, so the channel's videos are listed and watched in prompt 19 part D. Unity 6.7 (part F) waits on Paul's yes to install it on the Lenovo.
+SD-166 · CONFIRMED request; ranking, fixes and standards PROPOSED · [Research and the research queue entry](../docs/research/2026-12-27-visual-uplift.md), [master list G14](../docs/plans/MASTER_LIST.md#g14--the-look-across-scenes), [Lenovo prompt 19](../docs/plans/astra/19-visual-uplift-on-the-lenovo.md). YouTube refused the cloud session, so the channel's videos are listed and watched in prompt 19 part D. On the same evening, asked whether prompt 19 should install Unity 6.7 on the Lenovo:
+
+> Yes, add Unity 6.7
+
+Part F now installs it beside 6.6 and switches the project only after the checks and fixed views pass.

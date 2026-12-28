@@ -22,6 +22,8 @@ namespace SpaceDragon.FirstContact
             internal bool begun; internal Vector3 last, lastSpeed, shown, was, bend; internal float left, leftSpeed;
             internal Quaternion wrist = Quaternion.identity, wristLast = Quaternion.identity, wristWas = Quaternion.identity; internal float turned, wristLeft, wristSpeed;
             internal Quaternion hold = Quaternion.identity, after = Quaternion.identity; internal float eased, easedSpeed, gone, goneSpeed, swing, takes; internal Vector3 twirl;
+            // Where the hand is shown, seen from the shoulder and the body's way round, how fast it goes there, where it was asked to be on the last frame, and how far behind it still is.
+            internal bool calm; internal Vector3 calmAt, calmSpeed, calmWas; internal float behind, holding = 1;
             public void To(Vector3 place, float amount = 1) { target = place; goal = amount; }
             public void Rest() { goal = 0; hand = null; }
         }
@@ -461,8 +463,13 @@ namespace SpaceDragon.FirstContact
                 if (cutNow) { reach.easedSpeed = 0; reach.gone = 0; }
                 w = Mathf.Clamp01(reach.eased);
             }
-            if (soft ? reach.weight <= .0001f && w < .001f : reach.weight <= .0001f)
+            bool calm = arm && soft && StoryMoves.CalmHands;
+            // A calm hand that has come home hands the arm back to the recording over a moment, elbow and all.
+            bool home = soft && reach.weight <= .0001f && w < .001f;
+            if (calm) reach.holding = home && reach.calm && reach.behind < .004f * Size ? Mathf.MoveTowards(reach.holding, 0, seconds / .15f) : 1;
+            if (soft ? home && (!calm || !reach.calm || reach.holding <= 0) : reach.weight <= .0001f)
             {
+                reach.calm = false; reach.holding = 1;
                 if (reach.begun) { reach.gone = soft && !cutNow ? 1 : 0; reach.goneSpeed = 0; }
                 reach.begun = false;
                 if (reach.gone <= .001f) return;
@@ -472,6 +479,7 @@ namespace SpaceDragon.FirstContact
                 return;
             }
             Transform a = bone[chain[0]], b = bone[chain[1]], c = bone[chain[2]];
+            Quaternion fromA = a.rotation, fromB = b.rotation, fromC = c.rotation;
             Vector3 s = a.position, elbow = b.position, wrist = c.position;
             var held = c.rotation;
             float upperLength = (elbow - s).magnitude, lower = (wrist - elbow).magnitude;
@@ -485,6 +493,7 @@ namespace SpaceDragon.FirstContact
                 to += Flat(wrist - s - to) * (returning * Mathf.SmoothStep(0, 1, 1 - w / .15f));
                 to.y += arc * (4 * w * (1 - w)) * returning;
             }
+            if (calm) to = Calm(reach, to, seconds);
             float far = Mathf.Clamp(soft ? Mathf.Lerp(to.magnitude, Stretch(to.magnitude, upperLength + lower, .05f), arm ? 1 : w) : to.magnitude, Mathf.Abs(upperLength - lower) + .01f, (upperLength + lower) * .9985f);
             var along = to.normalized;
             Vector3 hint = reach.pole != Vector3.zero ? reach.pole
@@ -504,7 +513,42 @@ namespace SpaceDragon.FirstContact
             b.rotation = Quaternion.FromToRotation(c.position - b.position, s + along * far - b.position) * b.rotation;
             if (soft) { c.rotation = Wrist(reach, arm ? c.rotation : held, w, seconds); reach.begun = true; }
             else c.rotation = reach.hand.HasValue ? Quaternion.Slerp(arm ? c.rotation : held, reach.hand.Value, w) : arm ? c.rotation : held;
+            if (calm && reach.holding < 1)
+            {
+                float keep = Mathf.SmoothStep(0, 1, reach.holding);
+                a.rotation = Quaternion.Slerp(fromA, a.rotation, keep); b.rotation = Quaternion.Slerp(fromB, b.rotation, keep); c.rotation = Quaternion.Slerp(fromC, c.rotation, keep);
+            }
         }
+
+        /// <summary>
+        /// A hand goes where it's asked at the speed a person's would. It gathers speed, tops out and slows down to arrive,
+        /// and a place that moves slowly, like a hand held while walking or a fence being lifted, is followed without falling behind.
+        /// Before this a reach took a fifth of a second however far it went, and the hand flew out at up to five metres a second.
+        /// </summary>
+        private Vector3 Calm(Reach reach, Vector3 to, float seconds)
+        {
+            var wanted = Quaternion.Inverse(root.rotation) * to;
+            if (!reach.calm || cutNow || seconds <= 0)
+            {
+                reach.calm = true; reach.calmAt = reach.calmWas = wanted; reach.calmSpeed = Vector3.zero; reach.behind = 0;
+                return to;
+            }
+            float top = HandTop * Size, push = HandPush * Size;
+            var moving = (wanted - reach.calmWas) / seconds; reach.calmWas = wanted;
+            if (moving.magnitude > top) moving = Vector3.zero;                          // it jumped somewhere new: travel there
+            var gap = wanted - reach.calmAt; float far = gap.magnitude;
+            var go = moving + (far > 1e-5f ? gap / far * Mathf.Min(top, Mathf.Sqrt(2 * push * far)) : Vector3.zero);
+            if (go.magnitude > top) go = go.normalized * top;
+            reach.calmSpeed = Vector3.MoveTowards(reach.calmSpeed, go, push * 1.5f * seconds);
+            var step = reach.calmSpeed * seconds;
+            if (Vector3.Dot(step, gap) > 0 && step.sqrMagnitude >= gap.sqrMagnitude && moving == Vector3.zero) { reach.calmAt = wanted; reach.calmSpeed = Vector3.zero; }
+            else reach.calmAt += step;
+            reach.behind = (wanted - reach.calmAt).magnitude;
+            return root.rotation * reach.calmAt;
+        }
+
+        /// <summary>The fastest a grown-up's hand goes when it reaches, in metres a second, and how quickly it gets up to that. Children scale down.</summary>
+        private const float HandTop = 1.6f, HandPush = 7f;
 
         /// <summary>From one place to another round the joint, never through it. From behind or above, it goes past the front.</summary>
         private static Vector3 Round(Vector3 from, Vector3 to, Vector3 front, float t)
