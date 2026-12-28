@@ -1,5 +1,9 @@
 # Current milestone
 
+**SD-168 · December 27, 2026 · preview verified.** The [SKYLIGHT player](../reports/2026-12-27-town-drive-surfaces.md) passed the driving minute and corrected the Green Island and Le Chalet surfaces. Keep the preview off by default. Compare less reflective asphalt at signal 03 before promotion.
+
+**SD-167 · December 27, 2026.** Use [the graphics and performance standard](../engineering/GRAPHICS_AND_PERFORMANCE.md) to review visual work in the existing Unity project. The [local study](../reports/2026-12-27-graphics-performance.md) is an example. Player integration and any change to default settings require their own evidence.
+
 **SD-156 · Chapter one · December 25.** Paul: "Just please make the game." [Chapter one, "The Hum"](../engineering/THE_HUM.md), comes first, then [chapter two, The Passenger](../story/storybook/CH02_THE_PASSENGER.md). Exit: the Lenovo plays the first night at 60 frames a second with its sound heard and [every problem found](astra/12-play-the-first-night.md) fixed, and a fresh Unity build from `build/together` does the same.
 
 **SD-148 · Phase 0 · December 21.** The [handoff](STORY_TO_BUILD_HANDOFF.md) remains active. Both merges are complete on `integrate/story-to-build`. The [eight receipts](../reports/2026-12-21-phase-0/README.md) cover engine-free checks. Run Unity 6000.6.7f1 on the Lenovo, one Editor at a time. Record test counts, frame times and eight videos in the [local dashboard](../../tools/phase0/README.md). Review the highlights before Paul and the kids play the journey, Arena with Dad and Dogfight. SD-088, SD-093, SD-094 and SD-095 remain open.

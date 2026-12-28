@@ -25,6 +25,7 @@
     <Reference Include="$(NuGetPackageRoot)/unity3d.sdk/2021.1.14.1/lib/UnityEditor.dll" Private="false" />
   </ItemGroup>
   <ItemGroup>
+    <ProjectReference Include="../campaign/core/SpaceDragon.Campaign.Core.csproj" />
     <Compile Include="$(SpaceDragonAssets)/Traversal/Core/*.cs" Link="Core/%(Filename)%(Extension)" />
     <Compile Include="$(SpaceDragonAssets)/Playground/Runtime/*.cs" Link="Runtime/%(Filename)%(Extension)" />
     <Compile Include="$(SpaceDragonAssets)/Playground/Editor/*.cs" Link="Editor/%(Filename)%(Extension)" />

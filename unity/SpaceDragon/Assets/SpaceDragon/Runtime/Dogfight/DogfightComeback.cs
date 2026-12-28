@@ -35,6 +35,7 @@ namespace SpaceDragon.Dogfight
             }
             playerRoot.position+=wreckVelocity*dt;wreckVelocity*=Mathf.Exp(-dt*tuning.ComebackDriftDrag);
             Flight.ResolveContact(playerRoot.position,wreckVelocity);
+            TickBoardingRecovery(dt);
             foreach(var enemy in enemies)
             {
                 if(enemy.Dead)continue;var shot=enemy.RolePilot.Tick(dt,elapsed,Flight);

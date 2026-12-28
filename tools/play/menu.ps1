@@ -15,6 +15,8 @@ $games = @(
   @{ name = 'Relay Run'; exe = 'RelayRun/Windows/RelayRun.exe' }
   @{ name = "Luke's Playground"; exe = 'Playground/Windows/LukePlayground.exe' }
   @{ name = 'Liftoff / Orbit'; exe = 'LaunchWindows/SpaceDragonLaunch.exe' }
+  @{ name = 'Afternoon pickups with Mom'; exe = 'TownDriveWindows/TownDrive.exe'; receipt = 'town-drive-build-receipt.json'; launch = '-townPrologue' }
+  @{ name = "Luke's Arena with Mom"; exe = 'Arena/Windows/LukeArena.exe'; launch = '-arenaMaria' }
 )
 
 # Prefer this checkout's player, then the copies saved by next.mjs --fresh.
@@ -64,7 +66,7 @@ function Show-Menu {
   $head = Get-CheckoutHead
   $checkout = if ($head) { $head.Substring(0, 8) } else { 'unknown' }
   Write-Host "  SPACE DRAGON  |  Unity Windows  |  checkout $checkout"
-  Write-Host '  Pick 1 for the combined Story. 2-8 are standalone players.'
+  Write-Host '  Pick 1 for the combined Story. 2-10 are standalone players.'
   Write-Host '  SHA compares the player to this checkout. ARCHIVE is a saved copy.'
   for ($i = 0; $i -lt $games.Count; $i++) {
     $player = Find-Player $games[$i] $head
@@ -78,9 +80,12 @@ function Show-Menu {
   Write-Host '            W drives. A/D steer. S brakes. Release W after boarding and'
   Write-Host '            at the stop sign, then press W again.'
   Write-Host '            F parks at the store. Tap Space to follow, collect and return.'
-  Write-Host '  Arena     Hold W into the middle ring. T asks Dad to toss you. F dives.'
+  Write-Host '  Arena     W goes into the ring. T asks for a toss. F dives.'
+  Write-Host '            C blocks for Luke. V blocks for Dad or lets Mom shield both.'
+  Write-Host '  Pickups   Follow the pictures. Space or F clicks each belt.'
   Write-Host '  Dogfight  Move the mouse to fly and aim. Hold left click to shoot.'
   Write-Host '            F1 helps with words. Aim until locked, then Space for breath.'
+  Write-Host '            On a lock, press B to board, hold Space to work, B to recall.'
   Write-Host ''
   Write-Host '  Alt+F4 closes the game and returns here.'
 }
@@ -99,7 +104,7 @@ if ($List) { return }
 while ($true) {
   $choice = (Read-Host '  Type a number or Q to quit, then press Enter').Trim()
   if ($choice -match '^[qQ]$') { return }
-  if ($choice -notmatch '^[1-9]$' -or [int]$choice -gt $games.Count) { Write-Host "  Pick 1 to $($games.Count)."; continue }
+  if ($choice -notmatch '^[1-9][0-9]?$' -or [int]$choice -gt $games.Count) { Write-Host "  Pick 1 to $($games.Count)."; continue }
   $game = $games[[int]$choice - 1]
   $player = Find-Player $game (Get-CheckoutHead)
   if ($player.path -ne $game.shown.path -or $player.built -ne $game.shown.built -or $player.label -ne $game.shown.label) {
@@ -109,6 +114,8 @@ while ($true) {
   }
   if (!$player) { Write-Host '  That one is not built yet.'; continue }
   Write-Host "  Opening $($game.name)  |  $($player.label)"
-  Start-Process -FilePath $player.path -WorkingDirectory (Split-Path -Parent $player.path) -Wait
+  $options = @{}
+  if ($game.launch) { $options.ArgumentList = $game.launch }
+  Start-Process -FilePath $player.path -WorkingDirectory (Split-Path -Parent $player.path) -Wait @options
   Show-Menu
 }

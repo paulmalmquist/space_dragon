@@ -358,11 +358,17 @@ export function clipIndex(entries, slug) {
       ].join('\n');
     }
     if (kind === 'boarding') {
+      const report = e.report ?? '2026-12-27-boarding';
+      if (!/^\d{4}-\d\d-\d\d-[a-z0-9-]+$/.test(report)) fail('Invalid boarding report in ' + e.folder);
+      const pair = e.comparison;
+      if (pair && (pair.video !== 'side-by-side.mp4' || !/^[a-f0-9]{64}$/.test(pair.sha256)))
+        fail('Invalid boarding comparison in ' + e.folder);
       return [
         '## Boarding · ' + e.codeWord + ' · Unity Windows · ' + e.madeAt.slice(0, 10), '',
         '**[Watch the dismantle and mid-flight recall](' + rawUrl(slug, e.folder, e.video) + ')**', '',
+        ...(pair ? ['[Compare both returns side by side](' + rawUrl(slug, e.folder, pair.video) + ')', ''] : []),
         (e.frames / 60).toFixed(1) + ' seconds · 60 fps · [' + e.commit.slice(0, 12) +
-          '](https://github.com/' + slug + '/commit/' + e.commit + ') · [Timing and credits](../2026-12-27-boarding/README.md)', '',
+          '](https://github.com/' + slug + '/commit/' + e.commit + ') · [Timing and credits](../' + report + '/README.md)', '',
       ].join('\n');
     }
     if (kind === 'playground') {
@@ -465,13 +471,17 @@ function refreshIndex(target, slug) {
   writeFileSync(join(root, 'README.md'), clipIndex(entries, slug));
 }
 
-export function checkPlaygroundRun(run) {
+export function checkPlaygroundRun(run, pictureHash) {
   const has = term => run.events.some(line => line.includes(term));
   if (!run.complete || !run.fixedStep || !run.recording || run.pictureFps !== FPS || run.pictures < 60 * FPS ||
       !has('[Phase0Luke] PG-03 smoothing=on') || !has('[Phase0Luke] failures=0 ') || has('FAIL') ||
       !has('PASS north across raised step') || !has('PASS south across raised step') ||
       !has('PASS south oak to far palm and land') || !has('PASS tether grip gap') ||
       !has('[P0] SEGMENT dock') || !has('[P0] DONE')) fail('Incomplete Playground motion review.');
+  // A hidden Unity window can log a complete route but return a blank framebuffer.
+  // Sample movement through the kerb, launch and both swings before encoding.
+  if (new Set([210, 300, 390, 450, 510].map(frame => pictureHash(frame))).size < 3)
+    fail('Frozen Playground frames. Record with the player window visible.');
 }
 
 function publishPlayground(results, playerDir, capture) {
@@ -483,7 +493,7 @@ function publishPlayground(results, playerDir, capture) {
       !receipt.scene.endsWith('/LukePlayground.unity')) fail('Expected the stamped Windows Playground build.');
   verifyLoggedBuild(build, readFileSync(join(capture, 'player.log'), 'utf8'));
   const run = load(join(capture, 'run.json'));
-  checkPlaygroundRun(run);
+  checkPlaygroundRun(run, frame => sha(join(capture, String(frame).padStart(6, '0') + '.jpg')));
   const mix = resolve(capture, 'mix.f32le');
   const audio = existsSync(mix) && statSync(mix).size > 0;
   if (audio && (!(run.channels > 0 && run.rate > 0) || statSync(mix).size < 60 * run.rate * run.channels * 4))

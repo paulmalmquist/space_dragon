@@ -1,5 +1,9 @@
 # Current project state
 
+**December 27, 2026 · SD-168 · Windows preview verified.** [SKYLIGHT on the Lenovo](../reports/2026-12-27-town-drive-surfaces.md) passed 190 Unity checks and both routes. The original panes and mapped stucco are visible. Driving p95 rose from 7.34 to 7.76 ms with zero frames over 33 ms. Keep `-townSurfaces` opt-in pending better road shadows.
+
+**December 27, 2026 · SD-167.** [Graphics and performance standards](../engineering/GRAPHICS_AND_PERFORMANCE.md) now cover LODs, trim sheets, material maps, lighting and frame pacing. [Evidence](../reports/2026-12-27-graphics-performance.md) includes a local Blender window study, four material checks and a reanalysis of earlier Windows driving logs. The active game and presets are unchanged.
+
 **December 26 · VECTOR** · [Dogfight and test environment checks](../reports/2026-12-26-vector/README.md). The Unity flight rules passed managed checks. The four-roll browser replay covers the Three.js reference. A stamped Unity Dogfight recording is pending.
 
 **SD-156 · December 25, 2026.** [Chapter one, "The Hum"](../engineering/THE_HUM.md), plays from the title to bed as one scene in Unity, about six minutes. IMPLEMENTED. VERIFIED by playing itself in the built player on a computer with no graphics card and no speakers, with [every scene looked at in pictures](../reports/2026-12-25-first-night/README.md). NOT TESTED: a person playing it, sound, frame rate on the Lenovo, a controller, and a fresh Unity build. A playable copy is on the Lenovo. The labs are no longer offered as things to play.

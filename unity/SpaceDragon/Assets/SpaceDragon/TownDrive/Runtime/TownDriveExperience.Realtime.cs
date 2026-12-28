@@ -28,7 +28,7 @@ namespace SpaceDragon.TownDrive.Runtime
             {
                 if (offlineJourney && realtimeAge == 0) OfflineFilm.Begin();
                 realtimeAge += Math.Min(lastFrameSeconds, .1f);
-                Verify(realtimeAge < 460, "Timed out before returning to Jog Road.");
+                Verify(realtimeAge < (session.Afternoon == null ? 460 : 900), "Town Drive journey timeout.");
                 if (realtimeJourney.MoveNext())
                 {
                     controls = realtimeJourney.Current;

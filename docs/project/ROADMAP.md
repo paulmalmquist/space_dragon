@@ -1,5 +1,7 @@
 # What comes next
 
+**SD-168 · Town Drive first.** The [SD-167](../engineering/GRAPHICS_AND_PERFORMANCE.md) checks caught two hidden surfaces, now corrected in the [SKYLIGHT player](../reports/2026-12-27-town-drive-surfaces.md). For VIS-02 and VIS-05, retest wet road shadows, turf repetition and trim cost before expanding.
+
 **SD-153 · December 24, 2026.** [Sound design](../../tools/sound-design/README.md) can progress offline while Phase 0 stays first. After the opening, study the van door and cabin before moving on to Arena and flight.
 
 **SD-148 · December 21, 2026.** The [story-to-build handoff](../plans/STORY_TO_BUILD_HANDOFF.md) is the ordered path now. The [Phase 0 integration](../reports/2026-12-21-phase-0/README.md) brings together the journey and Relay Run. Use the [Windows runner and review dashboard](../../tools/phase0/README.md) to collect eight real player recordings, timings and a private highlights reel before Paul reviews the journey, Arena and Dogfight. Later phases build the campaign spine, the family kit, the Act I mission template, the dragon, the off-Earth foundation and the Market Moon slice, each with its own test lab.

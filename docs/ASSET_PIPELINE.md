@@ -86,6 +86,8 @@ Keep gameplay-relevant parts independently addressable and preserve transforms, 
 
 ## Quality and measurements
 
+Use the [graphics and performance standards](engineering/GRAPHICS_AND_PERFORMANCE.md) for silhouette and LOD comparisons, trim reuse, texture channel bindings and lighting checks. Declare the actual shader and map layout in the receipt. The [window study](reports/2026-12-27-graphics-performance.md) shows how to check geometry and duplicated texture bytes separately.
+
 Record file/download size, loaded geometry/material counts, texture dimensions, load duration, frame timing, and device/browser for a representative view. Define budgets after testing the first asset on named target devices. The current desktop's integrated GPU is useful for an early compatibility check, not proof of mobile performance or final AAA fidelity.
 
 Keep original exported geometry and optimized candidates until the browser comparison passes. A passing format validator, screenshot, or successful file load alone is not a finished animation or performance milestone. No asset is deployed by this pipeline.

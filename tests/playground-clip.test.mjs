@@ -28,7 +28,8 @@ const run = {
 };
 
 test('the Playground minute needs every checkpoint and the fixed film clock', () => {
-  checkPlaygroundRun(run);
+  checkPlaygroundRun(run, frame => String(frame));
+  assert.throws(() => checkPlaygroundRun(run, () => 'same blank image'), /Frozen/);
   for (const change of [{ pictures: 1799 }, { fixedStep: false }, { recording: false },
     { pictureFps: 60 }, { events: [...run.events, 'FAIL'] },
     ...run.events.map((_, i) => ({ events: run.events.filter((_, j) => j !== i) }))])

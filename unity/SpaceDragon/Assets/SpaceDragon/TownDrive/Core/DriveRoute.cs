@@ -33,13 +33,21 @@ namespace SpaceDragon.TownDrive
                 throw new ArgumentException("Route sections do not cover the full route.", nameof(data));
             Data = data;
         }
-        public static double RoadHalfWidth(RouteSection section) => section.lanes * section.laneWidth + section.medianWidth / 2;
-        public static double LaneOffset(RouteSection section) => section.medianWidth / 2 + section.laneWidth / 2;
+        // A divided OSM way is the centre of a single carriageway. On a
+        // two-way road lanes is the count *per direction*, as in v1.
+        public static double RoadHalfWidth(RouteSection section) => section.oneWay
+            ? section.lanes * section.laneWidth * .5 : section.lanes * section.laneWidth + section.medianWidth / 2;
+        public static double LaneOffset(RouteSection section) => section.oneWay
+            ? (section.lanes % 2 == 0 ? section.laneWidth * .5 : 0) : section.medianWidth / 2 + section.laneWidth / 2;
         private int SectionAt(double s)
         {
-            for (int i = 0; i < Data.sections.Length; i++)
-                if (s >= Data.sections[i].startS && s < Data.sections[i].endS) return i;
-            return 0;
+            int lo = 0, hi = Data.sections.Length;
+            while (lo + 1 < hi)
+            {
+                int mid = (lo + hi) >> 1;
+                if (Data.sections[mid].startS <= s) lo = mid; else hi = mid;
+            }
+            return lo;
         }
         public RouteSample PointAtDistance(double s)
         {
@@ -50,7 +58,8 @@ namespace SpaceDragon.TownDrive
             var a = Data.samples[lo]; var b = Data.samples[hi];
             double t = (wrapped - a.s) / (b.s - a.s);
             return new RouteSample { x = a.x + (b.x - a.x) * t, z = a.z + (b.z - a.z) * t,
-                yaw = Math.Atan2(b.x - a.x, b.z - a.z), s = wrapped, sectionIndex = SectionAt(wrapped) };
+                yaw = Data.prologueStops == null ? Math.Atan2(b.x - a.x, b.z - a.z)
+                    : a.yaw + t * DriveMath.AngleDelta(b.yaw, a.yaw), s = wrapped, sectionIndex = SectionAt(wrapped) };
         }
         public RouteSample LanePoseAt(double s)
         {
@@ -65,7 +74,13 @@ namespace SpaceDragon.TownDrive
             var local = new NearestRoutePoint(); bool hasLocal = false; double localProgress = double.PositiveInfinity;
             for (int i = 0; i < Data.samples.Length - 1; i++)
             {
-                var a = Data.samples[i]; var b = Data.samples[i + 1]; double dx = b.x - a.x, dz = b.z - a.z;
+                var a = Data.samples[i]; var b = Data.samples[i + 1];
+                // A farther segment cannot win either the global comparison
+                // or the preferred-progress tie break. Avoid trig for long runs.
+                double reach = best.distance + 3.60001;
+                if ((x < a.x - reach && x < b.x - reach) || (x > a.x + reach && x > b.x + reach) ||
+                    (z < a.z - reach && z < b.z - reach) || (z > a.z + reach && z > b.z + reach)) continue;
+                double dx = b.x - a.x, dz = b.z - a.z;
                 double t = DriveMath.Clamp(((x - a.x) * dx + (z - a.z) * dz) / (dx * dx + dz * dz), 0, 1);
                 double px = a.x + dx * t, pz = a.z + dz * t, yaw = Math.Atan2(dx, dz), rawS = a.s + (b.s - a.s) * t;
                 double s = rawS >= Length - 1e-9 ? 0 : rawS;
@@ -93,6 +108,21 @@ namespace SpaceDragon.TownDrive
         {
             double wrapped = DriveMath.Wrap(s, Length);
             if (wrapped >= Data.bulbStartS - 7 || wrapped < 8) return 4.5;
+            if (Data.prologueStops != null)
+            {
+                double target = DriveSignage.PostedMph(Data.sections[SectionAt(wrapped)]) * .44704;
+                foreach (var corner in Data.turns)
+                {
+                    double approach = corner.approachS - wrapped;
+                    if (approach > 75) break;
+                    if (wrapped > corner.exitS + 3) continue;
+                    // Comfortable lateral acceleration, with 3 m/s² braking
+                    // available before the tangent point.
+                    double cornerSpeed = Math.Max(2.2, Math.Sqrt(2.4 * corner.radius));
+                    target = Math.Min(target, Math.Sqrt(cornerSpeed * cornerSpeed + 6 * Math.Max(0, approach)));
+                }
+                return target;
+            }
             if (wrapped < Data.sections[0].endS + 16 || wrapped > Data.returnMappedStartS - 25) return 8;
             foreach (var turn in Data.turns)
                 if (turn.reference != "home" && wrapped >= turn.approachS - 25 && wrapped <= turn.exitS + 8) return 14;

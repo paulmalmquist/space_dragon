@@ -162,6 +162,26 @@ namespace SpaceDragon.Dogfight
         {
             if(playerRoot==null || model==null || tuning==null || gameCamera==null) { Debug.LogError("Dogfight scene is missing generated references"); enabled=false;return; }
             tuning=Instantiate(tuning); // Encounter-local QA/options never mutate the project asset.
+#if UNITY_STANDALONE_WIN && DEVELOPMENT_BUILD && !UNITY_EDITOR
+            // Review only. Compare one build without changing the serialized tuning.
+            var reviewArgs = Environment.GetCommandLineArgs();
+            if (Array.IndexOf(reviewArgs, "-phase0Probe") >= 0)
+            {
+                int index = Array.IndexOf(reviewArgs, "-flightEffects");
+                if (index >= 0 && index + 1 < reviewArgs.Length)
+                {
+                    string bits = reviewArgs[index + 1];
+                    if (bits.Length != 5 || bits.Trim('0', '1').Length != 0)
+                        throw new ArgumentException("Expected five flight effects flags.");
+                    tuning.EnableSmoothSlowMotion = bits[0] == '1';
+                    tuning.EnableCameraLean = bits[1] == '1';
+                    tuning.EnableRealisticAudio = bits[2] == '1';
+                    tuning.EnablePropulsionStates = bits[3] == '1';
+                    tuning.EnableMechaPanels = bits[4] == '1';
+                }
+                Debug.Log($"[FlightReview] roll={tuning.EnableSmoothSlowMotion} camera={tuning.EnableCameraLean} audio={tuning.EnableRealisticAudio} engines={tuning.EnablePropulsionStates} panels={tuning.EnableMechaPanels}");
+            }
+#endif
             Tactics=new TacticalState(tuning); Flight=new FlightState(FlightSettings); Breath=new BreathState(); salvage=new SalvageField(tuning);
             presentation=gameObject.AddComponent<DragonPresentation>(); presentation.Configure(visualMotion,model,flightClip,glideClip,boostClip,UseAuthoredArmor,UseOrganicDragon,MeasuredDragonProfile,UseSpacecraftDragon);
             damageVfx=gameObject.AddComponent<DamageVfx>(); damageVfx.Configure(playerRoot,presentation);
@@ -181,6 +201,7 @@ namespace SpaceDragon.Dogfight
             var hud=gameObject.AddComponent<DogfightHud>(); hud.Configure(this);
             weaponVfx=gameObject.AddComponent<ShipWeaponsVfx>();weaponVfx.Configure(presentation.MuzzleTransform,LaserLeft,LaserRight);
             mouthLight=new GameObject("Restrained breath illumination").AddComponent<Light>(); mouthLight.type=LightType.Point;mouthLight.range=12;mouthLight.color=new Color(1,.22f,.035f);mouthLight.enabled=false;
+            InitializeBoarding();
             InitializeCombatUpgrades();
             InitializeFeel();
             BuildAsteroids();
@@ -206,6 +227,7 @@ namespace SpaceDragon.Dogfight
             if(!initialized) return;
             ClearProjectiles(); foreach(var t in salvageVisuals.Values) Destroy(t.gameObject);salvageVisuals.Clear();
             ResetCombatUpgrades();
+            ResetBoarding();
             ResetFeel();
             Tactics.Reset();Flight.Reset();Breath.Reset();salvage.Reset(); presentation.ResetPose();damageVfx.Clear();sound.ResetEncounter();
             for(int i=0;i<rocks.Count;i++){rocks[i].transform.position=rockPositions[i];rocks[i].transform.localScale=rockScales[i];}
@@ -250,6 +272,11 @@ namespace SpaceDragon.Dogfight
             }
 #endif
             float frameDelta = Mathf.Min(Time.unscaledDeltaTime,.05f);
+#if UNITY_STANDALONE_WIN && DEVELOPMENT_BUILD && !UNITY_EDITOR
+            // Clock the rendered flight like StepOfflineFlight. Reading back JPGs
+            // must never advance combat by the wall time spent writing each image.
+            if (filmBoarding) frameDelta = BoardingPilotDelta;
+#endif
 #if UNITY_STANDALONE_WIN && !UNITY_EDITOR
             if (offlinePilot != null)
             {
@@ -259,15 +286,29 @@ namespace SpaceDragon.Dogfight
 #endif
             PollController(frameDelta);
             var keyboard=Keyboard.current;var mouse=Mouse.current;
+#if UNITY_STANDALONE_WIN && DEVELOPMENT_BUILD && !UNITY_EDITOR
+            // The physical keyboard can regain .current while Space is held on
+            // the review keyboard. Read that real input device for the whole take.
+            if (boardingPilotKeys != null) keyboard = boardingPilotKeys;
+#endif
             if(keyboard!=null && keyboard.escapeKey.wasPressedThisFrame) TogglePause();
             if(Paused) return;
             RestoreChaseCamera();
             float dt=CombatDelta(frameDelta); toastTime=Mathf.Max(0,toastTime-dt);
             if(comeback.Active){TickComeback(keyboard,dt);return;}
-            if(Dead) { deathTime+=dt;playerRoot.position+=wreckVelocity*dt;wreckVelocity*=Mathf.Exp(-dt*.8f);damageVfx.Tick(dt);if(!ReducedMotion)visualMotion.Rotate(dt*9,0,dt*24);TickFeelBackground(dt);MoveCamera(dt,false);return; }
+            if(Dead) { deathTime+=dt;playerRoot.position+=wreckVelocity*dt;wreckVelocity*=Mathf.Exp(-dt*.8f);TickBoardingRecovery(dt);damageVfx.Tick(dt);if(!ReducedMotion)visualMotion.Rotate(dt*9,0,dt*24);TickFeelBackground(dt);MoveCamera(dt,false);return; }
             UpdatePointer(mouse); bool fire=false,launch=false,breathFire=false;
+            ReadBoardingCommand(keyboard);
             var input=ReadInput(keyboard,mouse,dt,ref fire,ref launch,ref breathFire);
             MergeControllerInput(ref input,ref fire,ref launch,ref breathFire,dt);
+            if (FollowingMember)
+            {
+                boardingInput = new BoardingInput(input.Steer, (combatArmed && keyboard != null && keyboard.spaceKey.isPressed) ||
+                    (ControllerArmed && controllerActions.Fire), boardingRecall);
+                input = default;
+                independentBankInput = 0;
+                fire = launch = breathFire = pendingMissile = pendingBreath = false;
+            }
             pendingMissile|=launch;pendingBreath|=breathFire;
             int slices=Mathf.Max(1,Mathf.CeilToInt(dt/(1f/60)));float step=dt/slices;
             for(int i=0;i<slices;i++) Simulate(step,input,fire);
@@ -307,8 +348,8 @@ namespace SpaceDragon.Dogfight
                     if(left&&!right&&!k.eKey.isPressed)RequestCombatRoll(-1);
                     if(right&&!left&&!k.qKey.isPressed)RequestCombatRoll(1);
                 }
-                if(UseSpacecraftDragon)breakHeld=k.bKey.isPressed;
-                else if(k.bKey.wasPressedThisFrame){if(steer.x==0)Flight.RequestBreak();else Flight.RequestBreak(steer.x>0?1:-1);}
+                if(UseSpacecraftDragon)breakHeld=k.bKey.isPressed && !boardingKeyHeld;
+                else if(!boardingKeyHeld && !FollowingMember && k.bKey.wasPressedThisFrame){if(steer.x==0)Flight.RequestBreak();else Flight.RequestBreak(steer.x>0?1:-1);}
                 throttle=(k.rKey.isPressed?1:0)-(k.fKey.isPressed?1:0);boost=k.leftShiftKey.isPressed||k.rightShiftKey.isPressed;
                 if(k.tabKey.isPressed && !selectorConsumed && !Tactics.IsRepairing) {repairHold+=dt;if(repairHold>.15f)RepairSelectorOpen=true;}
                 if(k.tabKey.wasReleasedThisFrame){repairHold=0;selectorConsumed=false;RepairSelectorOpen=false;}
@@ -348,8 +389,9 @@ namespace SpaceDragon.Dogfight
                 e.TargetProgress=e.RolePilot.TargetProgress;e.Locked=e.RolePilot.Locked;
                 if(shot.HasValue && !Quiet) SpawnBolt(shot.Value.Origin,shot.Value.Direction*210,true,7);
             }
+            TickBoarding(dt);
             TickWingman(dt);
-            TryFinishers();
+            if (!FollowingMember) TryFinishers();
             if(fire && fireClock<=0) {if(UseSpacecraftDragon)FireWingLasers();else FirePlasma();fireClock=FireInterval;}
             if(missileClock<=0 && !Quiet) {SpawnIncomingMissile();missileClock=HostileMissileInterval;}
             ResolveBolts(dt);ResolveMissiles(dt);ResolveRockCollision(previousPosition);
@@ -370,7 +412,7 @@ namespace SpaceDragon.Dogfight
             else foreach(var item in salvage.Items) if(Vector3.Distance(item.Position,Flight.Position)<tuning.SalvagePickupRadius && Tactics.Salvage>=tuning.SalvageCapacity) {Message("Salvage full");break;}
             UpdateSalvageVisuals();
             if(Tactics.IsDestroyed)HandleHullFailure();
-            if(waveState.Tick(dt,AliveEnemies==0))SpawnWave();
+            if(waveState.Tick(dt,AliveEnemies==0 && !(boarding?.Outside ?? false)))SpawnWave();
         }
         bool Quiet {
             get {
@@ -637,6 +679,7 @@ namespace SpaceDragon.Dogfight
             chaseCamera.LeanEnabled=tuning.EnableCameraLean;chaseCamera.BankFollow=tuning.CameraBankFollow;chaseCamera.RollSway=tuning.CameraRollSway;chaseCamera.LeanResponse=tuning.CameraLeanResponse;chaseCamera.ExactFollow=tuning.EnableExactCameraFollow;Flight.SmoothBank=tuning.EnableSmoothBank;
             chaseCamera.SmoothAimZoom=tuning.EnableSmoothAimZoom;
             chaseCamera.Tick(dt,Flight,snap,zoom,ReducedMotion,Dead||comeback.Active?(Vector3?)playerRoot.position:null);
+            PresentBoarding(dt, snap);
             // The impact offset is added last and removed before the next step reads the camera.
             if(cameraImpact!=null){if(snap)cameraImpact.Clear();else cameraImpact.Tick(dt,ReducedMotion);}
             ApplyCamera();
@@ -704,6 +747,9 @@ namespace SpaceDragon.Dogfight
             public int repairCodeIndex,repairCodeExpected;public bool repairBonus;public string repairCodePrompt,repairCodeMode;
             public int rockShots,gasDetonations,gasPockets;public GasSnapshot[] gas;
             public int wingmanRuns;public bool wingmanRunning;public float wingmanCooldown;
+            public string boardingPhase, boardingMember, boardingTarget;
+            public int boardingRuns, boardingDismantles;
+            public float boardingProgress, boardingCameraWeight;
             public int finishers;public float freezeRemaining;
             public int perfectRolls; public float combatTimeScale,slowRemaining; public string combatFlags,qaCondition;
             // SD-095 presentation evidence. fov and cameraTrailingDistance above stay free of the impact offset.
@@ -781,6 +827,12 @@ namespace SpaceDragon.Dogfight
             s.comebackActive=comeback.Active;s.comebackUsed=comeback.Used;s.comebackAssisted=comeback.Assisted;s.comebackLetterIndex=comeback.LetterIndex;s.comebackSucceeded=comeback.SucceededSerial;s.comebackRemaining=comeback.Remaining;s.comebackProtection=comeback.ProtectionRemaining;s.repairCodeIndex=repairCode.Index;s.repairCodeExpected=repairCode.ExpectedDigit??-1;s.repairBonus=Tactics.RepairBonusApplied;s.repairCodePrompt=repairCode.Prompt;s.repairCodeMode=RepairMode.ToString();s.rockShots=rockShotCount;s.gasDetonations=gasDetonations;s.gasPockets=rockWeapons.Pockets.Count;s.wingmanRuns=wingman.RunsSent;s.wingmanRunning=wingman.Running;s.wingmanCooldown=wingman.CooldownRemaining;s.finishers=finisher.Serial;s.freezeRemaining=finisher.FreezeRemaining;s.independentBankInput=independentBankInput;s.independentBankEnabled=tuning.EnableIndependentBank;s.wave=waveState.Index+1;s.waveCount=waveState.Count;s.perfectRolls=perfectRoll.Serial;s.combatTimeScale=CurrentCombatTimeScale;s.slowRemaining=perfectRoll.SlowRemaining;s.combatFlags=CombatFlags;s.qaCondition=qaCondition;
             s.controllerConnected=ControllerConnected;s.usingController=UsingController;s.controllerArmed=ControllerArmed;s.controllerMenuIndex=ControllerMenuIndex;s.controllerDeviceName=ControllerDeviceName;
             s.feelFlags=FeelFlags;s.hudMode=HudClarity.ModeFor(comeback.Active,Dead).ToString();
+            if (boarding != null)
+            {
+                s.boardingPhase=boarding.Phase.ToString(); s.boardingMember=boarding.Member; s.boardingTarget=boarding.TargetId;
+                s.boardingRuns=boarding.Runs; s.boardingProgress=boarding.Progress;
+                s.boardingDismantles=boarding.Dismantles; s.boardingCameraWeight=boardingCamera.Weight;
+            }
             s.killSequencesActive=ActiveKillSequences;s.killSequencesStarted=KillSequencesStarted;s.gasRingsStarted=GasRingsStarted;
             if(cameraImpact!=null)
             {

@@ -62,6 +62,15 @@ namespace SpaceDragon.Dogfight
         }
         void ApplyCamera()
         {
+            // Keep the dragon's impact shake off the member camera. The chase rig
+            // still ticks in the background for the return and reduced-motion cut.
+            if (boardingCamera != null && (boarding.Outside || boardingCamera.Weight > 0))
+            {
+                cameraOffsetApplied = false;
+                gameCamera.transform.SetPositionAndRotation(boardingCamera.Position, boardingCamera.Rotation);
+                gameCamera.fieldOfView = boardingCamera.FieldOfView;
+                return;
+            }
             Vector3 position=chaseCamera.Position;Quaternion rotation=chaseCamera.Rotation;float lens=chaseCamera.FieldOfView;
             cameraOffsetApplied=cameraImpact!=null&&cameraImpact.HasOffset;
             if(cameraOffsetApplied)

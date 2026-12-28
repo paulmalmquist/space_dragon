@@ -15,6 +15,22 @@ Copy to a task-appropriate report path; replace placeholders, not historical rec
 | --- | --- | --- |
 | Replace with a real check | NOT TESTED | No execution evidence yet |
 
+## Graphics and performance, when affected
+
+Use [SD-167](../engineering/GRAPHICS_AND_PERFORMANCE.md). Mark unavailable measurements explicitly.
+
+- Visible problem, one change, old/new artifact IDs, switch and rollback
+- Matched views and motion clip, route and time window, GPU/API, player or browser, output and render scale, quality, cap and warmup
+- LOD and silhouette, shader and mask channels, lighting and probe mode, readability and visual verdict
+
+| Run and interval source | Frames / seconds | Median / p95 / p99 ms | Slowest 1% mean / worst ms | Count >33 ms | Load and transition spikes |
+| --- | --- | --- | --- | --- | --- |
+| Baseline | | | | | |
+| Candidate | | | | | |
+
+- Draws, triangles, texture and lightmap allocation, build bytes, CPU/GPU time where measured
+- Route result, absolute goal, regressions, blind review and decision to enable or hold
+
 ## Review and release
 
 - Implemented outcome:

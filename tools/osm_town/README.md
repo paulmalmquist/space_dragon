@@ -44,6 +44,19 @@ The cloud sandbox can't reach OpenStreetMap, so the [workflow](../../.github/wor
 
 Hard checks, exit code 1: credit, no address tags, no school features, the local deny list, generic schools placed and far enough from real ones, finite coordinates, enough roads, every stop found and reached. Measurements that never fail: mapped share of speeds and lanes, buildings with heights, signal and stop counts, and the drive comparison. The master list's TD-17 and TD-18 take their numbers from these.
 
-## Next
+## Export and compare the playable route
 
-The Lenovo turns the layout into geometry: [prompt 15](../../docs/plans/astra/15-prologue-drive.md) replaces the compressed loop and the invented return connector with the mapped streets, then re-runs the Town Drive meters and films the same trip.
+On Windows, keep the raw response and layout under `$env:TEMP/osm`. After the checks above, run from the repository root.
+
+```powershell
+$osm = Join-Path $env:TEMP osm
+python -X utf8 tools/osm_town/drive.py --layout "$osm/town-osm-layout.json"
+python -X utf8 tools/osm_town/build.py --config tools/osm_town/config/area.json --raw "$osm/raw.json" --out "$osm/v2-layout.json" --drive unity/SpaceDragon/Assets/SpaceDragon/TownDrive/Data/town-drive-v002.json
+python -X utf8 tools/osm_town/check.py --layout "$osm/v2-layout.json" --min-roads 200 --report "$osm/v2-check.json"
+```
+
+`drive.py` follows directed edges, rounds junctions and turns the van in the shop aisles. It closes the loop on the mapped court ring. The tutorial stop at the end of the court is authored. The comparison uses the original OSM way IDs for unnamed aisles. The exporter rejects missing streets, invented distance or a street p95 of 3 m or more. Nearby geometry contains anonymous road strips and building footprints with mapped or estimated height.
+
+The Windows player selects this data for `-townPrologue`. Use `SD_TOWN_MAP=v001` for the original journey. To compare the signs and street treatments, launch with `-townPrologue -townStreetReview <empty-folder>` in a graphical player. Repeat with a fresh output folder and `SD_TOWN_SIGNS=1` or selected `SD_TOWN_FIXES` values. The review captures seven fixed views from the cabin and uses an in-memory save.
+
+Map data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), ODbL 1.0. The exported geometry retains this attribution.

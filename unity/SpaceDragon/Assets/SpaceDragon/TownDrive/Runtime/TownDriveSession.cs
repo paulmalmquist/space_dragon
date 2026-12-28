@@ -15,6 +15,22 @@ namespace SpaceDragon.TownDrive.Runtime
         public bool Paused {get;private set;}
         public DriveDeparture Departure { get; private set; }
         public DriveJourneyGuide Guide { get; private set; }
+        public DriveAfternoon Afternoon { get; private set; }
+        public void StartAfternoon(RouteCheckpoint[] stops, string saved)
+        {
+            Afternoon = new DriveAfternoon(Simulation.Route, Data.config, stops, saved);
+            State = Afternoon.Restore(Simulation.CreateState());
+            Guide = null;
+            Departure = null;
+            Snap();
+        }
+        public bool SkipToApproach()
+        {
+            if (Paused || Departure != null || Afternoon?.CanSkip(State.routeS) != true) return false;
+            State = Afternoon.Skip(State);
+            Snap();
+            return true;
+        }
         public DriveGarden Garden { get; private set; }
         public DriveGardenSave Find { get; }
         public const double ParkAndExitSeconds = DriveParking.Duration;
@@ -47,7 +63,7 @@ namespace SpaceDragon.TownDrive.Runtime
             LotSteer = steering;
         }
 
-        public bool ByStore => Departure == null && Garden == null && DriveGarden.Nearby(Simulation.Route, State);
+        public bool ByStore => Afternoon == null && Departure == null && Garden == null && DriveGarden.Nearby(Simulation.Route, State);
         public bool CanVisit => ByStore && !Paused && DriveGarden.CanEnter(Simulation.Route, State)
             && (Guide == null || !Guide.Enabled || Guide.Arrived || State.routeS > Guide.ArrivalS + 8);
         public bool AtHome => Garden == null && State.checkpointId == "home" && Departure == null && Math.Abs(State.speed) < .15 &&
@@ -62,7 +78,7 @@ namespace SpaceDragon.TownDrive.Runtime
             if (!AtHome) return false;
             Departure = new DriveDeparture(Simulation.Route);
             State = Departure.Park(State);
-            Guide = new DriveJourneyGuide(Simulation, Data.config);
+            if (Afternoon == null) Guide = new DriveJourneyGuide(Simulation, Data.config);
             SetPaused(false);
             return true;
         }
@@ -98,6 +114,11 @@ namespace SpaceDragon.TownDrive.Runtime
         {
             if (Paused) return false;
             if (Departure != null) return Departure.Use();
+            if (Afternoon != null)
+            {
+                Afternoon.Press();
+                return Afternoon.Phase == AfternoonPhase.Buckling;
+            }
             if (!OnStoreWalk) return false;
             if (Garden.Collected)
             {
@@ -187,6 +208,7 @@ namespace SpaceDragon.TownDrive.Runtime
                     State = Departure.Step(State, input);
                     if (Departure.Phase == DeparturePhase.Street) Departure = null;
                 }
+                else if (Afternoon != null) State = Afternoon.Step(State, input, Traffic);
                 else
                 {
                     // Keep the imported scene in place. Refresh only moving bodies.

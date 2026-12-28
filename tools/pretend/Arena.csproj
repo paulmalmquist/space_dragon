@@ -8,6 +8,7 @@
     <NuGetAudit>false</NuGetAudit>
   </PropertyGroup>
   <ItemGroup>
+    <ProjectReference Include="../unity/campaign/core/SpaceDragon.Campaign.Core.csproj" />
     <Compile Include="../../unity/SpaceDragon/Assets/SpaceDragon/Traversal/Core/*.cs" />
     <Compile Include="*.cs" />
   </ItemGroup>

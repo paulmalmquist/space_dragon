@@ -183,6 +183,14 @@ namespace SpaceDragon.Playground
             while (time < .6) yield return default;
             Debug.Log("[P0] READY");
             Check(arena != null ? arena.Snapshot().avatarBound : park.Snapshot().avatarBound, "stand-in bound");
+            var args = Environment.GetCommandLineArgs();
+            int request = Array.IndexOf(args, "-arenaGuardCheck");
+            if (arena != null && request >= 0 && request + 1 < args.Length)
+            {
+                foreach (var input in GuardChecks(args[request + 1])) yield return input;
+                Application.Quit(failed == 0 ? 0 : 1);
+                yield break;
+            }
             var tour = arena != null ? Arena() : relay != null ? District() : Playground();
             foreach (var input in tour) yield return input;
             Check(maxFov - minFov > 2, "speed-dependent camera response");
@@ -361,6 +369,75 @@ namespace SpaceDragon.Playground
             foreach (var input in Toward(1.4, 0, 3)) yield return input;
             foreach (var input in Toward(-2, 0, 4, pace: .6)) yield return input;
             Check(Hero.groundId == "home-floor" && park.Session.SparkCount > 0, $"home with {park.Session.SparkCount} sparks");
+        }
+
+        // Staged starts match ArenaSmoothnessTests. Use real gamepad input for every press and dodge.
+        IEnumerable<GamepadState> GuardChecks(string folder)
+        {
+            System.IO.Directory.CreateDirectory(folder);
+            var game = arena.Session;
+            Application.runInBackground = true;
+            Application.targetFrameRate = -1;
+            QualitySettings.vSyncCount = 0;
+            foreach (int hz in new[] { 30, 60, 240 })
+            {
+                arena.ReviewHz = hz;
+                game.Restore("");
+                for (int i = 0; i < hz / 2; ++i) yield return default;
+                yield return new GamepadState().WithButton(GamepadButton.DpadRight);
+                Check(arena.DomeVisible, "dome on dpad press, simulated " + hz + " Hz");
+                ScreenCapture.CaptureScreenshot(System.IO.Path.Combine(folder, "dome-" + hz + ".png"));
+                int frames = 0;
+                while (arena.DomeVisible && frames <= hz)
+                {
+                    ++frames;
+                    yield return default;
+                }
+                Check(frames * 5 == hz * 3, $"dome {frames} frames at simulated {hz} Hz");
+            }
+            arena.ReviewHz = 0;
+            foreach (int sync in new[] { 1, 0 })
+            foreach (string action in new[] { "dodge", "stand", "block" })
+            {
+                QualitySettings.vSyncCount = sync;
+                game.Restore("");
+                for (double until = time + .7; time < until;) yield return default;
+                game.State.hero = HeroSimulation.Create(game.Layout.world, -4, 8.4, 0);
+                string label = $"vsync-{sync}-{action}";
+                double elapsed = 0;
+                int samples = 0;
+                bool committed = false;
+                for (double until = time + 6; time < until;)
+                {
+                    yield return default;
+                    var robot = game.State.FindRobot("ring-iguana-a");
+                    ++samples;
+                    elapsed += Time.unscaledDeltaTime;
+                    if (robot.mode == RobotMode.Windup && robot.timer <= game.Layout.Profile(RobotKind.Iguana).windup * .4)
+                    {
+                        committed = true;
+                        break;
+                    }
+                }
+                Check(committed, $"{label} committed, {samples / elapsed:F1} fps at {Screen.currentResolution.refreshRateRatio.value:F1} Hz");
+                bool struck = false;
+                double nextShot = 0;
+                for (double start = time; time - start < 1;)
+                {
+                    var input = action == "dodge" && time - start < .5 ? Move(1, 0) : default;
+                    if (action == "block" && time == start) input = input.WithButton(GamepadButton.DpadRight);
+                    yield return input;
+                    struck |= game.State.FindRobot("ring-iguana-a").mode == RobotMode.Strike;
+                    if (time - start >= nextShot && nextShot < .65)
+                    {
+                        ScreenCapture.CaptureScreenshot(System.IO.Path.Combine(folder, label + "-" + Mathf.RoundToInt((float)(time - start) * 1000).ToString("D4") + ".png"));
+                        nextShot += .10;
+                    }
+                }
+                Check(struck && game.State.ringHits == (action == "stand" ? 1 : 0) && (action != "block" || game.PartySaves > 0),
+                    $"{label} strike={struck} hits={game.State.ringHits} saves={game.PartySaves}");
+            }
+            for (double until = time + .5; time < until;) yield return default;
         }
 
         IEnumerable<GamepadState> Arena()

@@ -100,8 +100,8 @@ namespace SpaceDragon.Dogfight
         public bool EnableEarthPassing = false;
         [Tooltip("An enemy that breaks up beside the camera throws thin sparks, not planks, and its salvage waits inside until the hull is gone. -dogfightNewLooks breakup tries it.")]
         public bool EnableCloseBreakup = false;
-        [Tooltip("SD-164: a family member leaves the dragon, docks onto an enemy, takes it apart and flies back, with the camera following them. Off until a Lenovo player run shows it working.")]
-        public bool EnableBoarding = false;
+        [Tooltip("SD-164: send a crew member to dismantle a locked fighter. The camera follows them out and back.")]
+        public bool EnableBoarding = true;
         [Tooltip("SD-164 boarding numbers: hatch, flight, docking, dismantle time, help and return. PROPOSED.")]
         public BoardingTuning Boarding = new BoardingTuning();
         [Tooltip("Seconds to ease into and out of the perfect-roll slowdown instead of switching speed in one frame.")]

@@ -32,6 +32,10 @@ art/local/
 unity/SpaceDragon/Assets/SpaceDragon/Runtime/BuildStamp/Resources/SpaceDragonBuildCommit.txt
 unity/SpaceDragon/Assets/SpaceDragon/Runtime/BuildStamp/Resources/SpaceDragonBuildCommit.txt.meta
 
+# Locally generated Windows guidance. Never commit a speech engine or a voice.
+unity/SpaceDragon/Assets/SpaceDragon/TownDrive/Runtime/Resources/TownDriveGuide.bytes
+unity/SpaceDragon/Assets/SpaceDragon/TownDrive/Runtime/Resources/TownDriveGuide.bytes.meta
+
 # Generated opt-in models and local offline import stage.
 unity/SpaceDragon/NightShiftStage/
 unity/SpaceDragon/Assets/SpaceDragon/Generated/NightShiftStage/

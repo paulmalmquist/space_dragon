@@ -22,6 +22,7 @@ namespace SpaceDragon.TownDrive.Runtime
 
         private void BuildStorefront()
         {
+            if (session.Afternoon != null) return;
             gardenRoot = new GameObject("Home Depot · Jog and Lantana").transform;
             gardenRoot.SetParent(transform, false);
             gardenRoot.position = GardenOrigin;

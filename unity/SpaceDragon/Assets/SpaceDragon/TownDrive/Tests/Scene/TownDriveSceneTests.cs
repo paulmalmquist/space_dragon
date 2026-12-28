@@ -36,6 +36,24 @@ namespace SpaceDragon.TownDrive.Editor.Tests
         Transform Node(string name) => nodes.Single(node => node.name == name);
 
         [Test]
+        public void MappedRouteUsesTheFinishedStreetStuccoAssets()
+        {
+            var experience = Node("TownDriveRuntime").GetComponent<TownDriveExperience>();
+            var serialized = new SerializedObject(experience);
+            var walls = serialized.FindProperty("mappedStucco");
+            var names = new[] { "StuccoIvory", "StuccoSage", "StuccoSand" };
+            Assert.That(walls.arraySize, Is.EqualTo(names.Length));
+            for (int i = 0; i < names.Length; i++)
+            {
+                var source = AssetDatabase.LoadAssetAtPath<Material>(TownDriveProject.RoofArt + "/" + names[i] + ".mat");
+                Assert.That(source, Is.Not.Null);
+                Assert.That(walls.GetArrayElementAtIndex(i).objectReferenceValue, Is.EqualTo(source));
+                foreach (var key in new[] { "_BaseMap", "_BumpMap", "_MetallicGlossMap", "_OcclusionMap" })
+                    Assert.That(source.GetTexture(key), Is.Not.Null, names[i] + " " + key);
+            }
+        }
+
+        [Test]
         public void PipelineRestoreSurvivesSceneUnload()
         {
             var path = AssetDatabase.GenerateUniqueAssetPath(TownDriveProject.Generated + "/RestoreTest.asset");

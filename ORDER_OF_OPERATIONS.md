@@ -1,6 +1,6 @@
 # Space Dragon · Order of operations
 
-**Working plan · Updated December 25, 2026** · [Current milestone](docs/plans/CURRENT_MILESTONE.md) · [What works today](docs/project/STATUS.md) · [Idea inbox](ideas/INBOX.md)
+**Working plan · Updated December 27, 2026** · [Current milestone](docs/plans/CURRENT_MILESTONE.md) · [What works today](docs/project/STATUS.md) · [Idea inbox](ideas/INBOX.md)
 
 **The story comes first, from the beginning (SD-156).** The next thing built is always the next part of the story: [chapter one](docs/engineering/THE_HUM.md), then The Passenger. The labs stay as code and tests, not as things to play. The longer-term goal remains a child pressing Continue the next day and recognizing the part they installed.
 
@@ -8,6 +8,7 @@
 
 | Work | Next move | What to bring back |
 | --- | --- | --- |
+| Town Drive graphics · Codex | [Paul chose Town Drive first](ideas/INBOX.md#december-27-2026--town-drive-surfaces-on-the-lenovo-sd-168) for SD-167. Build the two surface trials on the Lenovo. | [Windows checks, matched cabin views and driving timings](docs/reports/2026-12-27-town-drive-surfaces.md). |
 | The game · Claude | [Chapter one](docs/engineering/THE_HUM.md) plays from the title to bed in Unity. Fix what the Lenovo finds, then build chapter two, [The Passenger](docs/story/storybook/CH02_THE_PASSENGER.md). | One program that opens on the title and plays the story in order. |
 | The Lenovo · Codex | [Play the first night](docs/plans/astra/12-play-the-first-night.md) from the copy already there, then from a fresh Unity build. | Frame rate, how it sounds, and anything that looks or feels wrong, with the second it happens. |
 | Build · Astra | Two jobs at once (SD-154). On the Lenovo, [build the joined version](docs/plans/astra/1-get-it-playable.md), Dogfight first. In the cloud, [one game with a front door](docs/plans/astra/10-the-front-door.md) instead of seven programs. | One desktop icon that opens the newest version of every game, then a title screen that remembers yesterday. |
@@ -95,6 +96,7 @@ Use the [existing Unity project and C#](docs/decisions/2026-12-18-unity-authorit
 
 ### 5. Environment
 
+- [x] **Town Drive · SD-168.** [SKYLIGHT](docs/reports/2026-12-27-town-drive-surfaces.md) verified on the Lenovo in both standalone routes. Retain the opt-in preview. Recheck signal shadows and repeated turf under the [SD-167 checks](docs/engineering/GRAPHICS_AND_PERFORMANCE.md) before changing defaults.
 - [ ] **Departure · SD-108.** Check all five areas on one route. Walk from the hall, watch the van come into view, check the driver door and listen to the cabin, look for movement along the curb, and measure frame times at the worst corner on the family PC. Review both turn assistance and manual steering. Resolve parking and exiting the van before making this a campaign requirement.
 - [ ] **Immersion · [SD-112](docs/reports/2026-12-19-native-immersion.md).** Check for repetitive planting, floating street furniture, washed out or sparkling surfaces, moving shadow seams, traffic repetition and wheel slip at the driveway. Preserve the player captures locally.
 - [ ] **Native trip · [SD-111](docs/reports/2026-12-18-unity-immersion.md).** Compare the entry glass, van motion and neighborhood sound against the references. Interrupt the return walk and board again. Record the first break with the build ID. Keep player evidence local.
@@ -203,6 +205,7 @@ Paul can send a sentence, a scene, a correction, a reference or a playtest obser
 
 | Date | Source | Change | Next review |
 | --- | --- | --- | --- |
+| 2026-12-27 | [SD-168](ideas/INBOX.md#december-27-2026--town-drive-surfaces-on-the-lenovo-sd-168) | Paul chose Town Drive for the first graphics upgrade. Story order stays unchanged. | [Local Lenovo build](docs/reports/2026-12-27-town-drive-surfaces.md) |
 | 2026-12-24 | [SD-153](ideas/INBOX.md#sound-design-workstream) | Started an offline effects queue alongside music. Playable priorities stay in place. | [Compare the opening](docs/reports/2026-12-24-sound-design/README.md), then the van interior. |
 | 2026-12-21 | [SD-148 evidence request](ideas/INBOX.md#phase-0-execution) | Added serial Windows checks and offline review tools. Linux checks leave all eight player runs pending. No priority change. | [Lenovo run and recordings](tools/phase0/README.md) |
 | 2026-12-21 | [SD-148 follow-up](ideas/INBOX.md#phase-0-execution) | Paul confirmed both branches were idle. Merged the journey and then Relay Run. Test the combined build before extending unplayed scenes. | [Windows verification and play notes](docs/reports/2026-12-21-phase-0/README.md) |

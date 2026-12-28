@@ -30,7 +30,7 @@ namespace SpaceDragon.TownDrive.Editor
         }
 
         // New native derivatives: the browser exports remain exact rollback inputs.
-        public static void ApplyRoofAndWallArt(GameObject world)
+        public static Material[] ApplyRoofAndWallArt(GameObject world)
         {
             Folder(RoofArt); Folder(RoofArt + "/Meshes");
             ArtRoofMeshes = 0; ArtWallRenderers = 0;
@@ -88,6 +88,7 @@ namespace SpaceDragon.TownDrive.Editor
                 filter.sharedMesh = existing; PrefabUtility.RecordPrefabInstancePropertyModifications(filter); ArtRoofMeshes++;
             }
             if (ArtRoofMeshes < 20 || ArtWallRenderers < 20) throw new InvalidDataException("Detailed residential art was not bound to the mapped world.");
+            return walls;
         }
 
         static Material ScannedArtMaterial(string name, string scan, Color tint, float normalStrength)

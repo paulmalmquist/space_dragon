@@ -16,4 +16,14 @@ Use `-executeMethod SpaceDragon.FirstContact.StoryPlayReview.Run -storyBeat 2` w
 
 The voice workshop at `3dbfbf71` flagged p15. The recognizer heard “No, but” for “No, bud”. No lines changed. First Contact passed 76/76 EditMode cases. The integrated sources at `9c73c3aa` passed all five `UpCloseTests` and eight chapter tests on .NET 8.
 
-**NOT TESTED** in this pass was a complete stamped Windows chapter recording. The shared project was occupied after the Play Mode checks. Human clarity and suitability are **NOT REVIEWED**. No release approval.
+## STARDUST · 60 fps Windows chapter
+
+**New to watch** — [All three looks and all 14 voiced lines, from “Everybody stay together” to the fence](https://github.com/paulmalmquist/space_dragon/raw/lenovo/results/docs/reports/clips/2026-12-28T02-15-52-693Z-STARDUST-Unity-Windows-29429360f692-the-hum-60fps/STARDUST-Unity-Windows-29429360f692-the-hum-60fps.mp4). Start at 0:18 for the yard.
+
+**VERIFIED** on the Lenovo with `python tools/clip/lenovo.py the-hum --revision 29429360f6929e2dc3f7e1c02925f60a810c4589 --out <fresh-folder> --width 960`. The stamped Windows player ran from the title to Day 2 in 20,236 fixed steps. The edit kept all 29 markers in order and 10,798 frames at 960 × 540, 60 fps, with matching stereo sound from Unity StoryVoice at 48 kHz. The yard and Dad’s suit are 2,900 frames apart in both the source and the cut (18.00–66.33 s in the film). The clip tool checked motion, audio, duration, build identity and hash. Timing in the Editor and frame pacing on hardware are separate measurements.
+
+**REVIEWED** the recorded dialogue through the fence and sampled the six views. The bright ring and curve sit on the near shell. The third look places the glow beside the joined hands, with the pod beyond them. Some faces in the group shot remain dark. I heard “No, bud” in the film. The workshop still scores 13/14 because it transcribed “No, but”. No words were changed. The automatic camera and timing checks passed. Unity logged shared submesh index warnings during Story. No blocking error prevented the chapter from completing.
+
+**NOT TESTED** with a human audience or the later NOVA gestures. No release approval.
+
+The [Lenovo receipt](https://github.com/paulmalmquist/space_dragon/blob/7c7d7db5/docs/reports/2026-12-27-pod-up-close/README.md) also covers three successful Story boots and the remaining timing miss. Indoor p95 was 8.11 ms at 1366 × 768. Eight frames in the first minute exceeded 33 ms, worst 84.84 ms during Countdown.
