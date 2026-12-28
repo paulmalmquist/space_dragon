@@ -1,6 +1,6 @@
 # Current milestone
 
-**SD-168 · December 27, 2026 · preview verified.** The [SKYLIGHT player](../reports/2026-12-27-town-drive-surfaces.md) passed the driving minute and corrected the Green Island and Le Chalet surfaces. Keep the preview off by default. Compare less reflective asphalt at signal 03 before promotion.
+**SD-171 · December 28, 2026 · CONFIRMED · in-progress.** Correct road shadows and lane contrast. Make the [SD-168 surfaces](../reports/2026-12-27-town-drive-surfaces.md) standard in Town Drive and Story. Check both without preview switches and share the [Lenovo builds and evidence](../reports/2026-12-28-town-drive-defaults.md) across sessions.
 
 **SD-167 · December 27, 2026.** Use [the graphics and performance standard](../engineering/GRAPHICS_AND_PERFORMANCE.md) to review visual work in the existing Unity project. The [local study](../reports/2026-12-27-graphics-performance.md) is an example. Player integration and any change to default settings require their own evidence.
 

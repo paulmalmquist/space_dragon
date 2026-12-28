@@ -1,6 +1,6 @@
 # What comes next
 
-**SD-168 · Town Drive first.** The [SD-167](../engineering/GRAPHICS_AND_PERFORMANCE.md) checks caught two hidden surfaces, now corrected in the [SKYLIGHT player](../reports/2026-12-27-town-drive-surfaces.md). For VIS-02 and VIS-05, retest wet road shadows, turf repetition and trim cost before expanding.
+**SD-171 · Town Drive defaults.** Carry the [SKYLIGHT surfaces](../reports/2026-12-27-town-drive-surfaces.md) into regular play. Verify shadow contact and lane visibility at signal 03 and along both routes, then compare the [driving minute](../reports/2026-12-28-town-drive-defaults.md). SD-169 house tests remain separate.
 
 **SD-153 · December 24, 2026.** [Sound design](../../tools/sound-design/README.md) can progress offline while Phase 0 stays first. After the opening, study the van door and cabin before moving on to Arena and flight.
 

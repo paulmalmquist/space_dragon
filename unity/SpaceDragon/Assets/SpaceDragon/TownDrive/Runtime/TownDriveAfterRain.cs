@@ -18,6 +18,7 @@ namespace SpaceDragon.TownDrive.Runtime
         public int RoadCount { get; private set; }
         public int GutterCount { get; private set; }
         public int LeafCount { get; private set; }
+        internal bool RoadContrast { get; set; } = true;
 
         public void ApplyLighting(Scene scene)
         {
@@ -68,7 +69,20 @@ namespace SpaceDragon.TownDrive.Runtime
                     return Variant(source, new Color(.39f, .45f, .5f), .31f);
                 case "drive.pbr.asphalt.surface-art":
                     RoadCount++;
+                    if (RoadContrast)
+                    {
+                        if (paints.TryGetValue(source, out var road)) return road;
+                        road = Variant(source, new Color(.78f, .80f, .82f), 1f);
+                        MatteAsphalt(road);
+                        return road;
+                    }
                     return Variant(source, new Color(.83f, .867f, .89f), .57f);
+                case "TownDrive.RoadPaint.white" when RoadContrast:
+                case "TownDrive.RoadPaint.yellow" when RoadContrast:
+                    if (paints.TryGetValue(source, out var paint)) return paint;
+                    paint = Variant(source, Color.white, 1f);
+                    LanePaint(paint, source.name == "TownDrive.RoadPaint.yellow");
+                    return paint;
                 case "TDv004.Hedge.PhotoLeaves":
                     LeafCount++;
                     return Variant(source, new Color(.862f, .954f, .922f), .78f);
@@ -77,6 +91,21 @@ namespace SpaceDragon.TownDrive.Runtime
                     return Variant(source, new Color(.93f, .98f, .91f), .61f);
                 default: return null;
             }
+        }
+
+        // Preserve the scan's roughness variation. A second clear coat reflects
+        // bright sky even inside a cast shadow. Keep that sheen in the gutter.
+        internal static void MatteAsphalt(Material road)
+        {
+            if (road.HasProperty("roughnessFactor")) road.SetFloat("roughnessFactor", 1f);
+            if (road.HasProperty("clearcoatFactor")) road.SetFloat("clearcoatFactor", 0f);
+        }
+
+        internal static void LanePaint(Material paint, bool yellow)
+        {
+            paint.SetColor("_BaseColor", yellow ? new Color(.99f, .81f, .22f) : new Color(.96f, .96f, .92f));
+            paint.SetFloat("_Smoothness", .08f);
+            paint.SetFloat("_Metallic", 0f);
         }
 
         private Material Variant(Material source, Color tint, float roughness)

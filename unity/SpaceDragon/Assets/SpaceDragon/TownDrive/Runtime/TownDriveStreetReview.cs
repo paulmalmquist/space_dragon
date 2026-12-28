@@ -125,6 +125,8 @@ namespace SpaceDragon.TownDrive.Runtime
                 state.routeS = pose.s; state.speed = state.velocityX = state.velocityZ = 0;
                 session.Snap();
                 lookInput = view.glance;
+                // A cut must not leave the previous street in the mirror.
+                rearView?.RefreshForReview();
                 for (int i = 0; i < 4; ++i)
                 {
                     Render(0,true);

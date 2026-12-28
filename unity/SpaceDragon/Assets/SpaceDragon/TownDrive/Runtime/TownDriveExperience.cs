@@ -186,6 +186,8 @@ namespace SpaceDragon.TownDrive.Runtime
                     if(node.name=="drive.car.steering-wheel"){steeringWheel=node;steeringBase=node.localRotation;}
                     if(node.name=="drive.car.driver-headrest")headrest=node;
                 }
+                roadLook = TownDriveRoadLook.Read();
+                afterRain.RoadContrast = roadLook.Contrast;
                 dashboard=TownDriveDashboard.Create(playerRoot);
                 cockpit=new TownDriveCockpit(playerRoot,steeringWheel,dashboard?.Root);
                 rearView=playerRoot.GetComponent<TownDriveRearView>();
@@ -193,11 +195,12 @@ namespace SpaceDragon.TownDrive.Runtime
                 BindFrontGlazing();BindSignalMaterials();driveCamera.nearClipPlane=.06f;driveCamera.farClipPlane=620;
                 BuildStorefront();
                 InstallMap(data);
-                surfaces = new TownDriveSurfaces(transform);
+                surfaces = new TownDriveSurfaces(transform, roadLook.Contrast);
                 streetscape = new TownDriveStreetscape(transform, session.Simulation.Route, GardenOrigin);
                 planting = new TownDrivePlanting(transform, session.Simulation.Route);
                 roadSound = new TownDriveRoadSound(transform, driveCamera.transform);
-                lightPass = new TownDriveLightPass(transform, playerRoot, driveCamera.transform);
+                lightPass = new TownDriveLightPass(transform, playerRoot, driveCamera.transform,
+                    roadLook.Contrast && session.Afternoon != null);
                 wildlife = new TownDriveWildlife(transform, session.Simulation.Route);
                 if (smoothMotion && session.Afternoon == null)
                 {
@@ -626,7 +629,10 @@ namespace SpaceDragon.TownDrive.Runtime
                     model.name=vehicle.id;
                     DisableAutonomousAnimation(model);
                     trafficModels.Add(vehicle.id,model);
-                    trafficAppearance.Add(vehicle.id,BindTrafficAppearance(model,vehicle));
+                    var appearance = BindTrafficAppearance(model,vehicle);
+                    if (roadLook.Contrast)
+                        appearance.contact = trafficContacts.Attach(model.transform, vehicle.kind, session.Afternoon != null);
+                    trafficAppearance.Add(vehicle.id, appearance);
                 }
                 activeTraffic.Add(vehicle.id);if(!model.activeSelf)model.SetActive(true);model.transform.SetPositionAndRotation(new Vector3((float)pose.x,0,(float)pose.z),Quaternion.Euler(0,(float)(pose.yaw*Mathf.Rad2Deg),0));
                 trafficAppearance[vehicle.id].Present(vehicle.braking, dx*dx+dz*dz);
@@ -864,6 +870,7 @@ namespace SpaceDragon.TownDrive.Runtime
             streetscape?.Dispose();
             planting?.Dispose();
             fleet.Dispose();
+            trafficContacts.Dispose();
             roadSound?.Dispose(); wildlife?.Dispose(); lightPass?.Dispose();
             entry?.Dispose();driverHinge?.Dispose();departureSound?.Dispose();
             gardenSound?.Dispose(); nursery?.Dispose(); storefront?.Dispose();

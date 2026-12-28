@@ -84,7 +84,7 @@ namespace SpaceDragon.TownDrive.Runtime
         void InstallResidentialPanes(GameObject world)
         {
             Transform block = world.transform.Find("TownDrive.ResidentialArt");
-            if (!block) return;
+            if (!block || !block.gameObject.activeInHierarchy) return;
             foreach (var renderer in block.GetComponentsInChildren<MeshRenderer>(true))
             {
                 if (renderer.name != "drive.residential.panes") continue;

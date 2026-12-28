@@ -6,6 +6,7 @@ namespace SpaceDragon.TownDrive.Runtime
 {
     public sealed partial class TownDriveExperience
     {
+        private readonly TownDriveTrafficContacts trafficContacts = new TownDriveTrafficContacts();
         private readonly TownDriveFleetRacks fleet = new TownDriveFleetRacks();
 
         [SerializeField] private Transform parkedModels;
@@ -101,6 +102,7 @@ namespace SpaceDragon.TownDrive.Runtime
         internal sealed class TrafficAppearance
         {
             public readonly List<Renderer> brakes = new List<Renderer>();
+            public Renderer contact;
             public Renderer equipment;
             public FirstContact.NightShiftSlots.Swap bodySwap;
 
@@ -108,6 +110,12 @@ namespace SpaceDragon.TownDrive.Runtime
             {
                 foreach (var brake in brakes)
                     if (brake.enabled != braking) brake.enabled = braking;
+                if (contact != null)
+                {
+                    double radius = contact.enabled ? 95 : 85;
+                    bool near = distanceSquared < radius * radius;
+                    if (contact.enabled != near) contact.enabled = near;
+                }
                 if (equipment == null) return;
                 // Hysteresis prevents flicker near the detail cutoff.
                 double range = equipment.enabled ? 165 : 150;

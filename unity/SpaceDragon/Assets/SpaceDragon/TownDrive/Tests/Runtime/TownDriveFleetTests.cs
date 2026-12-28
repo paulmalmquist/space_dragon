@@ -3,6 +3,7 @@ using System.IO;
 using NUnit.Framework;
 using SpaceDragon.TownDrive.UnityRuntime;
 using UnityEngine;
+using UnityEngine.Rendering;
 using Fit = SpaceDragon.TownDrive.Runtime.TownDriveFleet.Fitting;
 
 namespace SpaceDragon.TownDrive.Runtime.Tests
@@ -26,6 +27,83 @@ namespace SpaceDragon.TownDrive.Runtime.Tests
         }
 
 #if UNITY_EDITOR
+        [Test] public void ContactsShareGeometryAcrossRoutesAndClearBothRoadSurfaces()
+        {
+            var shader = Resources.Load<Shader>("TownDriveLightPass");
+            Assert.That(shader, Is.Not.Null);
+            var root = new GameObject("Traffic contact fixture");
+            var contacts = new TownDriveTrafficContacts();
+            try
+            {
+                Assert.That(contacts.Attach(root.transform, "unknown", false), Is.Null);
+                Assert.That(root.transform.childCount, Is.Zero);
+                Material shared = null;
+                var meshes = new HashSet<Mesh>();
+                foreach (string kind in new[] { "sedan", "suv", "van", "minivan" })
+                {
+                    Mesh original = null;
+                    foreach (bool mapped in new[] { false, true })
+                    {
+                        var model = new GameObject(kind) { layer = 8 };
+                        model.transform.SetParent(root.transform, false);
+                        var contact = contacts.Attach(model.transform, kind, mapped);
+                        if (!shader.isSupported) // The headless Editor may have no graphics device.
+                        {
+                            Assert.That(contact, Is.Null);
+                            Assert.That(model.transform.childCount, Is.Zero);
+                            continue;
+                        }
+                        Assert.That(contact, Is.Not.Null);
+                        Assert.That(model.GetComponentsInChildren<Renderer>(), Has.Length.EqualTo(1));
+                        Assert.That(model.GetComponentInChildren<Collider>(), Is.Null);
+                        Assert.That(contact.gameObject.layer, Is.EqualTo(model.layer));
+                        Assert.That(contact.transform.localPosition.y, Is.InRange(
+                            mapped ? .061f : .031f, mapped ? .070f : .040f));
+                        Assert.That(contact.shadowCastingMode, Is.EqualTo(ShadowCastingMode.Off));
+                        Assert.That(contact.receiveShadows, Is.False);
+                        Assert.That(contact.sharedMaterial.shader, Is.SameAs(shader));
+                        if (shared == null) shared = contact.sharedMaterial;
+                        Assert.That(contact.sharedMaterial, Is.SameAs(shared));
+                        var mesh = contact.GetComponent<MeshFilter>().sharedMesh;
+                        Assert.That(mesh.subMeshCount, Is.EqualTo(1));
+                        Assert.That(mesh.GetIndexCount(0), Is.EqualTo(30u));
+                        if (mapped) Assert.That(mesh, Is.SameAs(original));
+                        else original = mesh;
+                        meshes.Add(mesh);
+                    }
+                }
+                if (shader.isSupported) Assert.That(meshes.Count, Is.EqualTo(4));
+            }
+            finally
+            {
+                Object.DestroyImmediate(root);
+                contacts.Dispose();
+            }
+        }
+
+        [Test] public void StockTrafficContactsUseSeparateApproachAndDepartureDistances()
+        {
+            var model = new GameObject("Stock traffic fixture");
+            try
+            {
+                // Exercise the no-rack branch even on a headless graphics device.
+                var appearance = new TownDriveExperience.TrafficAppearance
+                    { contact = model.AddComponent<MeshRenderer>() };
+                void Check(int metres, bool visible)
+                {
+                    appearance.Present(false, metres * metres);
+                    Assert.That(appearance.contact.enabled, Is.EqualTo(visible), $"{metres} m");
+                }
+                Check(10, true);
+                Check(94, true);
+                Check(95, false);
+                Check(85, false);
+                Check(84, true);
+                Check(90, true);
+            }
+            finally { Object.DestroyImmediate(model); }
+        }
+
         private static void AssertFinish(Color expected, Color actual)
         {
             // MaterialPropertyBlock converts between colour spaces on write/read.
