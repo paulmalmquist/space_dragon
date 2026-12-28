@@ -194,7 +194,7 @@ namespace SpaceDragon.FirstContact
             while (filming && clock < filmEnd)
             {
                 Move(filmStep, true);
-                yield return new WaitForEndOfFrame();
+                yield return CaptureBoundary();
                 Save(string.Format(CultureInfo.InvariantCulture, "f_{0:00000}", filmed++));
                 yield return null;
             }
@@ -214,14 +214,27 @@ namespace SpaceDragon.FirstContact
             {
                 while (Time.realtimeSinceStartup < every) yield return null;
                 every = Time.realtimeSinceStartup + 3;
-                yield return new WaitForEndOfFrame();
+                yield return CaptureBoundary();
                 Save(string.Format(CultureInfo.InvariantCulture, "p_{0:00000}_b{1}_{2:000.0}", filmed++, beat, clock));
             }
         }
 
+        static object CaptureBoundary()
+        {
+#if UNITY_EDITOR && UNITY_6000_0_OR_NEWER
+            if (Application.isBatchMode && StoryPlayReview.Mode != null) return null;
+#endif
+            return new WaitForEndOfFrame();
+        }
+
         protected void Save(string name)
         {
+#if UNITY_EDITOR && UNITY_6000_0_OR_NEWER
+            var picture = Application.isBatchMode && StoryPlayReview.Mode != null
+                ? ReviewFrame() : ScreenCapture.CaptureScreenshotAsTexture();
+#else
             var picture = ScreenCapture.CaptureScreenshotAsTexture();
+#endif
             File.WriteAllBytes(Path.Combine(filmFolder, name + ".jpg"), ImageConversion.EncodeToJPG(picture, 90));
             Destroy(picture);
         }

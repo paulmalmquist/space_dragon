@@ -91,6 +91,7 @@ namespace SpaceDragon.TownDrive
         {
             if (section == null) return 25;
             if (mapped != null && section.label != null && mapped.TryGetValue(section.label, out double mph)) return mph;
+            if (section.postedMph > 0) return section.postedMph;
             return section.character == "neighborhood" || section.lanes <= 1 ? 25 : 45;
         }
 
@@ -129,7 +130,7 @@ namespace SpaceDragon.TownDrive
                 foreach (double s in signalS) if (Math.Abs(s - turn.approachS) <= 40) signal = true;
                 double crossMph = PostedMph(cross, mappedMph);
                 double crossLetters = crossMph > 40 && cross.lanes > 1 ? LetterFast : crossMph <= 25 ? LetterLocal : LetterStandard;
-                double curb = approach.lanes * approach.laneWidth + approach.medianWidth / 2 + approach.curbWidth;
+                double curb = DriveRoute.RoadHalfWidth(approach) + approach.curbWidth;
                 if (signal)
                 {
                     list.Add(new Placement { kind = Kind.OverheadStreetName, code = "D3-1 overhead", text = Abbreviate(to), s = turn.approachS,
@@ -156,7 +157,7 @@ namespace SpaceDragon.TownDrive
                 var section = SectionAt(route.sections, span.fromS + 60);
                 double mph = PostedMph(section, mappedMph);
                 bool multi = section.lanes > 1;
-                double curb = section.lanes * section.laneWidth + section.medianWidth / 2 + section.curbWidth;
+                double curb = DriveRoute.RoadHalfWidth(section) + section.curbWidth;
                 double w = multi ? SpeedMultiWidth : SpeedSingleWidth;
                 list.Add(new Placement { kind = Kind.SpeedLimit, code = "R2-1", text = $"SPEED LIMIT {mph:0}", s = span.fromS + 60,
                     side = 1, lateral = curb + CurbClearance + w / 2, width = w, height = multi ? SpeedMultiHeight : SpeedSingleHeight,

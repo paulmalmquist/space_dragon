@@ -38,13 +38,23 @@ namespace SpaceDragon.TownDrive
             }
             bridgeLength = measured;
             var signals = new List<DriveTrafficSignal>();
-            for (int i = 1; i < route.Data.checkpoints.Length; i++)
+            bool mapped = route.Data.mappedSignalS != null;
+            if (mapped)
             {
-                var checkpoint = route.Data.checkpoints[i]; var turn = Array.Find(route.Data.turns, item => item.toSection == i && item.fromSection != i);
-                signals.Add(new DriveTrafficSignal { id = "traffic-signal." + checkpoint.id, s = i == 1 ? route.Data.homeExitSignalS : (turn == null ? checkpoint.s : turn.s) - 30,
-                    streetName = route.Data.sections[i].label });
+                foreach (double s in route.Data.mappedSignalS)
+                    signals.Add(new DriveTrafficSignal { id = "traffic-signal.mapped." + signals.Count,
+                        s = s, streetName = route.LabelAt(s) });
             }
-            signals.Add(new DriveTrafficSignal { id = "traffic-signal.canopy-midpoint", s = route.Data.sections[2].startS + 180, streetName = route.Data.sections[2].label });
+            else
+            {
+                for (int i = 1; i < route.Data.checkpoints.Length; i++)
+                {
+                    var checkpoint = route.Data.checkpoints[i]; var turn = Array.Find(route.Data.turns, item => item.toSection == i && item.fromSection != i);
+                    signals.Add(new DriveTrafficSignal { id = "traffic-signal." + checkpoint.id, s = i == 1 ? route.Data.homeExitSignalS : (turn == null ? checkpoint.s : turn.s) - 30,
+                        streetName = route.Data.sections[i].label });
+                }
+                signals.Add(new DriveTrafficSignal { id = "traffic-signal.canopy-midpoint", s = route.Data.sections[2].startS + 180, streetName = route.Data.sections[2].label });
+            }
             signals.Sort((a,b) => a.s.CompareTo(b.s)); for (int i = 0; i < signals.Count; i++) signals[i].offsetSeconds = i * 5;
             Signals = signals.ToArray();
             count = Math.Max(0, Math.Min(96, count)); Vehicles = new DriveTrafficVehicle[count];
@@ -55,9 +65,18 @@ namespace SpaceDragon.TownDrive
                 int direction = i % 2 == 0 ? 1 : -1; double jitter = Math.Sin(i * 12.9898 + 4.2) * 6;
                 double s = i < realCount ? realStart + (i + .5) * realLength / Math.Max(1,realCount) + jitter : Advance(realEnd, (i - realCount + .5) * (CircuitLength - realLength) / Math.Max(1,connectorCount) + jitter);
                 double cruise = 12 + (i * 7 % 9) * .5;
+                if (mapped)
+                {
+                    // Both directions already exist as directed OSM ways.
+                    // Reversing every other car would put it in oncoming lanes.
+                    direction = 1;
+                    s = Advance(bridge.toS, (i + .5) * CircuitLength / count + jitter);
+                    cruise = 18 + (i * 7 % 9) * .45;
+                }
                 Vehicles[i] = new DriveTrafficVehicle { id = "traffic." + i.ToString("000"), s = s, direction = direction,
                     lane = direction == 1 ? (i % 10 == 0 ? 0 : 1 + (i / 2) % 2) : (i / 2) % 3,
-                    speed = route.Data.sections[Center(s).sectionIndex].character == "neighborhood" ? 8 : cruise, cruiseSpeed = cruise,
+                    speed = mapped ? Math.Min(cruise, route.RecommendedSpeedAt(s)) :
+                        route.Data.sections[Center(s).sectionIndex].character == "neighborhood" ? 8 : cruise, cruiseSpeed = cruise,
                     kind = i % 7 == 0 ? "van" : i % 3 == 0 ? "suv" : "sedan", colorIndex = i % 8 };
             }
             ElapsedSeconds = elapsedSeconds;
@@ -81,6 +100,12 @@ namespace SpaceDragon.TownDrive
         private double SectionOffset(int index, int lane) { var section = route.Data.sections[index]; return section.medianWidth / 2 + (DriveMath.Clamp(lane, 0, section.lanes - 1) + .5) * section.laneWidth; }
         private double LaneOffset(double s, int lane)
         {
+            if (route.Data.mappedSignalS != null)
+            {
+                var road = route.Data.sections[Center(s).sectionIndex];
+                return road.oneWay ? (DriveMath.Clamp(lane, 0, road.lanes - 1) + .5 - road.lanes * .5) * road.laneWidth
+                    : DriveRoute.LaneOffset(road);
+            }
             s = Mod(s); if (OnBridge(s)) return SectionOffset(0, lane);
             for (int i = 1; i < route.Data.sections.Length; i++)
             {
@@ -134,6 +159,7 @@ namespace SpaceDragon.TownDrive
             {
                 var vehicle=Vehicles[i];var point=Center(vehicle.s);var look=Center(Advance(vehicle.s,vehicle.direction*28));
                 double target=Math.Min(vehicle.cruiseSpeed,route.Data.sections[point.sectionIndex].character=="neighborhood"?9:16);
+                if (route.Data.mappedSignalS != null) target=Math.Min(vehicle.cruiseSpeed,route.RecommendedSpeedAt(vehicle.s));
                 if(Math.Cos(look.yaw-point.yaw)<.91)target=Math.Min(target,7.5);
                 double maxTravel=double.PositiveInfinity;bool blocked=false;
                 void Limit(double gap,double leaderSpeed) {gap=Math.Max(0,gap);maxTravel=Math.Min(maxTravel,gap);target=Math.Min(target,Math.Min(Math.Sqrt(leaderSpeed*leaderSpeed+2*Braking*gap),leaderSpeed+gap/1.4));if(gap<.25&&leaderSpeed<.1)target=0;if(target<.25)blocked=true;}
@@ -147,6 +173,8 @@ namespace SpaceDragon.TownDrive
                 {
                     if(leader.id==vehicle.id||leader.direction!=vehicle.direction)continue;
                     double gap=Ahead(vehicle.s,leader.s,vehicle.direction);if(gap>110)continue;
+                    // Let one driver leave a shared stop line first when two mapped lanes merge.
+                    if (route.Data.mappedSignalS != null && gap == 0 && string.CompareOrdinal(vehicle.id, leader.id) < 0) continue;
                     if(Math.Abs(LaneOffset(leader.s,vehicle.lane)-LaneOffset(leader.s,leader.lane))>2.15)continue;Limit(gap-7.6,leader.speed);
                 }
                 if(onRoad)

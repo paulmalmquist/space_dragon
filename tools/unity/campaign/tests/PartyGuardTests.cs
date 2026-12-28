@@ -12,6 +12,22 @@ namespace SpaceDragon.Campaign.Tests
         static readonly Party WithMaria = new Party("luke", "maria", "lyla");
         static readonly Party WithPaul = new Party("paul", "luna", "luke");
 
+        [TestCase(30)]
+        [TestCase(60)]
+        [TestCase(240)]
+        public void RoundingAtTheBoundaryCannotExtendTheDome(int rate)
+        {
+            var guard = new PartyGuard(WithMaria);
+            guard.Raise("maria");
+            double roundedDown = (1.0 - 5e-8) / rate;
+            for (int i = 0; i < rate * 3 / 5; ++i)
+            {
+                Assert.That(guard.IsCovered("luke"), Is.True);
+                guard.Tick(roundedDown);
+            }
+            Assert.That(guard.IsCovered("luke"), Is.False);
+        }
+
         [Test]
         public void MariasBlockCoversEveryActiveMember()
         {

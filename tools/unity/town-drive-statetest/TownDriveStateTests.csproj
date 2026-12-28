@@ -21,6 +21,7 @@
     <StateTest Include="TownDriveSignageTests" />
     <Compile Include="RealRouteSignageTests.cs" />
     <None Include="$(TownDriveRoot)/Data/town-drive-v001.json" CopyToOutputDirectory="PreserveNewest" Link="town-drive-v001.json" />
+    <None Include="$(TownDriveRoot)/Data/town-drive-v002.json" CopyToOutputDirectory="PreserveNewest" Link="town-drive-v002.json" />
     <Compile Include="@(StateTest->'$(TownDriveRoot)/Tests/EditMode/%(Identity).cs')" Link="Tests/%(Filename)%(Extension)" />
     <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.11.1" />
     <PackageReference Include="NUnit" Version="3.14.0" />

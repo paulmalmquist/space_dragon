@@ -80,6 +80,7 @@ namespace SpaceDragon.Dogfight
 
         void SendWingman()
         {
+            if (FollowingMember) return;
             wingmanCandidates.Clear();foreach(var e in enemies)wingmanCandidates.Add(new WingmanCandidate(e.Id,e.Position,!e.Dead));
             string target=WingmanState.SelectTarget(Tactics.LockedTargetId,wingmanCandidates,Flight.Position);
             if(wingman.TrySend(target)){sound.PlayLaunch();Message("WINGMAN — strafing run (lab placeholder)");}
@@ -108,6 +109,7 @@ namespace SpaceDragon.Dogfight
         }
         void RequestCombatRoll(int direction)
         {
+            if (FollowingMember) return;
             rollThreats.Clear();
             foreach (var bolt in bolts) if (bolt.Hostile)
                 rollThreats.Add(new PerfectRollThreat(bolt.Id,bolt.Position,bolt.Velocity,bolt.Life));

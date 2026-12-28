@@ -99,8 +99,22 @@ namespace SpaceDragon.Dogfight
         }
         void DrawWingman()
         {
-            if(!encounter.Tuning.EnableWingman)return;
             float y=height>=750&&width>=1320?(UsingController?316:266):106;
+            var member = encounter.Boarding;
+            if (member != null && (member.Outside || encounter.Tactics.HasConfirmedLock))
+            {
+                string key = UsingController ? "DPAD DOWN" : "B";
+                string action = key + " / BOARD TARGET";
+                if (member.Phase == BoardingPhase.Returning || member.Phase == BoardingPhase.Boarding)
+                    action = "RETURNING TO DRAGON";
+                else if (member.Outside)
+                    action = (UsingController ? "HOLD R2" : "HOLD SPACE") + " / WORK    " + key + " / RECALL";
+                Text(new Rect(24,y-11,354,24),action,Cyan,small);
+                if (member.Phase == BoardingPhase.Dismantling)
+                    Bar(new Rect(24,y+16,246,5),member.Progress,Amber);
+                return;
+            }
+            if(!encounter.Tuning.EnableWingman)return;
             var ally=encounter.Wingman;var p=new Vector2(36,y);Diamond(p,11,Cyan,1.5f);
             Text(new Rect(25,y-11,24,24),UsingController?"↓":"T",Cyan,center);
             Text(new Rect(53,y-11,270,24),ally.Running?"ALLY STRAFING":ally.Ready?(UsingController?"DPAD DOWN / WINGMAN READY":"WINGMAN READY"): "WINGMAN "+Mathf.CeilToInt(ally.CooldownRemaining)+" s",Muted,small);
@@ -407,7 +421,7 @@ namespace SpaceDragon.Dogfight
             else if (b.Phase==BreathPhase.Ready)
             {
                 int locked = b.LockedIds.Length;
-                Text(new Rect(rect.x+13,rect.y+83,246,30),locked>0?(UsingController?"TRIANGLE / FIRE BEAM":"SPACE  /  FIRE BEAM"):"CHARGED / TRACK TARGET",Amber,center);
+                Text(new Rect(rect.x+13,rect.y+83,246,30),encounter.FollowingMember ? "BEAM CHARGED" : locked>0?(UsingController?"TRIANGLE / FIRE BEAM":"SPACE  /  FIRE BEAM"):"CHARGED / TRACK TARGET",Amber,center);
                 Text(new Rect(rect.x+13,rect.y+120,246,25),locked>0?locked+" TARGET LOCKED":"Hold the reticle on a bogey",Muted,center);
             }
             else

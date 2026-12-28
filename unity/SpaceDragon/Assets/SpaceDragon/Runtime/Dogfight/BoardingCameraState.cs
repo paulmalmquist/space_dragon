@@ -28,7 +28,8 @@ namespace SpaceDragon.Dogfight
         float lead, leadVelocity, weightVelocity;
         bool hasMember;
 
-        public void Tick(float dt, ChaseCameraState chase, BoardingState boarding, bool snap = false, bool reducedMotion = false)
+        public void Tick(float dt, ChaseCameraState chase, BoardingState boarding, bool snap = false, bool reducedMotion = false,
+            Vector3? memberFocus = null)
         {
             if (chase == null || boarding == null || !FlightState.Finite(dt) || dt < 0) return;
             float target = boarding.FollowMember ? 1 : 0;
@@ -36,7 +37,8 @@ namespace SpaceDragon.Dogfight
             {
                 // Outside: sit behind the member. Back aboard: the last member view rides along with the chase
                 // camera while the blend finishes, so the end of the handoff can't jump.
-                Vector3 facing = boarding.Facing, seatTarget = boarding.Position - facing * FollowDistance + Vector3.up * FollowHeight;
+                Vector3 facing = boarding.Facing, seatTarget = boarding.Position - facing * FollowDistance +
+                    Vector3.up * (memberFocus.HasValue ? 5f : FollowHeight);
                 Vector3 lookTarget = boarding.Position + facing * LookAhead;
                 if (boarding.Outside) { aboardSeat = seatTarget - chase.Position; aboardLook = lookTarget - chase.Position; }
                 else { seatTarget = chase.Position + aboardSeat; lookTarget = chase.Position + aboardLook; }
@@ -60,9 +62,15 @@ namespace SpaceDragon.Dogfight
             }
             if (!hasMember) { Weight = lead = 0; weightVelocity = leadVelocity = 0; }
 
-            Quaternion memberView = (look - seat).sqrMagnitude > 1e-6f ? Quaternion.LookRotation(look - seat, Vector3.up) : chase.Rotation;
             Position = Vector3.Lerp(chase.Position, seat, Weight);
-            Rotation = Quaternion.Slerp(chase.Rotation, memberView, Weight);
+            // During the return the camera is already moving towards the
+            // dragon. Looking from the old seat loses the suit below frame.
+            // Keep tracking from the blended seat until the hatch is close.
+            Vector3 direction = memberFocus.HasValue ? memberFocus.Value - Position : look - seat;
+            Quaternion memberView = direction.sqrMagnitude > 1e-6f ? Quaternion.LookRotation(direction, Vector3.up) : chase.Rotation;
+            float remaining = 1 - Weight;
+            float aimWeight = memberFocus.HasValue ? 1 - remaining * remaining * remaining * remaining : Weight;
+            Rotation = Quaternion.Slerp(chase.Rotation, memberView, aimWeight);
             FieldOfView = Mathf.Lerp(chase.FieldOfView, MemberLens, Weight);
         }
 

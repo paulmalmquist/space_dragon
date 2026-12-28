@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using SpaceDragon.Campaign.Core;
 
 namespace SpaceDragon.Traversal
 {
@@ -343,10 +344,11 @@ namespace SpaceDragon.Traversal
             }
         }
 
-        private static void HitLuke(ArenaLayout layout, ArenaState state, RobotState robot, double dirX, double dirZ)
+        private static void HitLuke(ArenaLayout layout, ArenaState state, RobotState robot, double dirX, double dirZ, PartyGuard guard)
         {
             var rules = layout.rules;
             if (state.mercy > 0 || state.bonk > 0 || state.held > 0 || state.pounceId.Length > 0 || state.oop != OopPhase.None) return;
+            if (guard != null && guard.Resolve("luke") != GuardOutcome.Hit) return;
             state.energy -= 1; state.mercy = rules.mercy; state.events |= ArenaEvent.Hit;
             if (state.trial == TrialId.Ring) state.ringHits += 1;
             double length = Math.Sqrt(dirX * dirX + dirZ * dirZ);
@@ -367,7 +369,7 @@ namespace SpaceDragon.Traversal
             }
         }
 
-        private static void StepRobot(ArenaLayout layout, ArenaState state, RobotState robot, bool targetable, double dt)
+        private static void StepRobot(ArenaLayout layout, ArenaState state, RobotState robot, bool targetable, double dt, PartyGuard guard)
         {
             var rules = layout.rules;
             var spec = SpecOf(layout, robot.id);
@@ -502,7 +504,7 @@ namespace SpaceDragon.Traversal
                     bool overlapping = ox * ox + oz * oz < reach * reach && hero.y < robot.y + profile.height + 0.3 && hero.y + TraversalTuning.Default.height > robot.y;
                     // The exit grace period keeps the attempt alive, but a strike must stop at the line.
                     if (overlapping && targetable && TrialAt(layout, hero.x, hero.z) == spec.trial)
-                        HitLuke(layout, state, robot, robot.strikeX, robot.strikeZ);
+                        HitLuke(layout, state, robot, robot.strikeX, robot.strikeZ, guard);
                     if (blocked || robot.travelled >= robot.timer || (overlapping && targetable))
                     {
                         robot.mode = RobotMode.Recover;
@@ -1094,6 +1096,9 @@ namespace SpaceDragon.Traversal
 
         /// <summary>Advance one fixed step. The input state is never mutated.</summary>
         public static ArenaState Step(ArenaLayout layout, ArenaState previous, ArenaInput input, double dt = TraversalTuning.Step)
+            => StepGuarded(layout, previous, input, dt, null);
+
+        internal static ArenaState StepGuarded(ArenaLayout layout, ArenaState previous, ArenaInput input, double dt, PartyGuard guard)
         {
             if (!TraversalGeometry.Finite(dt) || dt <= 0) return previous;
             var rules = layout.rules;
@@ -1196,7 +1201,7 @@ namespace SpaceDragon.Traversal
             for (int index = 0; index < state.robots.Length; index++)
             {
                 var robot = state.robots[index];
-                if (robot.InPlay) StepRobot(layout, state, robot, targetable && layout.robots[index].trial == state.trial, robotDt);
+                if (robot.InPlay) StepRobot(layout, state, robot, targetable && layout.robots[index].trial == state.trial, robotDt, guard);
             }
             StepTrials(layout, state, dt);
             StepSidekick(layout, state, dt);

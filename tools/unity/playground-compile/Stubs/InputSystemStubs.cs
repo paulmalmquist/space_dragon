@@ -5,6 +5,7 @@ namespace UnityEngine.InputSystem
     {
         public class ButtonControl { public bool isPressed => false; public bool wasPressedThisFrame => false; public float ReadValue() => 0; }
         public class KeyControl : ButtonControl { }
+        public class DpadControl { public ButtonControl left, right; }
         public class Vector2Control { public Vector2 ReadValue() => default; }
         public class StickControl : Vector2Control { }
         public class DeltaControl : Vector2Control { }
@@ -13,6 +14,7 @@ namespace UnityEngine.InputSystem
     public class Keyboard
     {
         public static Keyboard current => null;
+        public Controls.KeyControl cKey, vKey;
         public Controls.KeyControl aKey, dKey, wKey, sKey, qKey, eKey, rKey, pKey, fKey, gKey, jKey, kKey, tKey, lKey, spaceKey, enterKey, escapeKey, leftShiftKey, rightShiftKey;
         public Controls.KeyControl leftArrowKey, rightArrowKey, upArrowKey, downArrowKey;
     }
@@ -20,6 +22,7 @@ namespace UnityEngine.InputSystem
     public class Gamepad
     {
         public static Gamepad current => null;
+        public Controls.DpadControl dpad;
         public Controls.StickControl leftStick, rightStick;
         public Controls.ButtonControl buttonSouth, buttonWest, buttonEast, buttonNorth, startButton, rightStickButton, rightTrigger, leftTrigger, leftShoulder, rightShoulder;
     }

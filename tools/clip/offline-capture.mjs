@@ -29,6 +29,13 @@ function checkRoute(scene, markers, frames) {
     if (chapter) requireOrder(['title', ...roomToMap, 'takeoff', 'ring-1', 'ring-2', 'ring-3', 'ring-4',
       'ring-5', 'ring-6', 'ring-7', 'landed', 'town-selected', 'goodnight', 'next-chapter', 'day-2']);
     else requireOrder(['bedroom', 'downstairs', ...roomToMap]);
+  } else if (scene === 'town-drive' && markers[0]?.name === 'afternoon') {
+    if (markers[0].frame !== 0) throw new Error('The afternoon must start at frame zero.');
+    requireOrder(['afternoon', 'hall', 'front-door', 'boarding', 'street', 'stop-sign', 'groceries',
+      'soil', 'girls', 'click-1', 'click-2', 'boy', 'click-3', 'home']);
+    requireOrder(['boarding', 'spring-steering', 'groceries']);
+    if (markers.filter(m => m.name.startsWith('click-')).length !== 3)
+      throw new Error('Expected one click per passenger.');
   } else if (scene === 'town-drive') {
     requireOrder(['hall', 'front-door', 'boarding', 'street', 'stop-sign', 'leg-one', 'leg-two', 'store',
       'nursery', 'pickup', 'walk-back', 'reboarding', 'returned']);
@@ -66,7 +73,8 @@ export function offlineEntry(report, expectedCommit) {
   checkRoute(scene, markers, frames);
   const digest = report.sha256?.['movie.mp4'];
   if (typeof digest !== 'string' || !/^[0-9a-f]{64}$/.test(digest)) throw new Error('Missing movie hash.');
-  const label = scene === 'first-contact' && markers[0].name === 'title' ? 'the-hum' : scene;
+  const label = scene === 'first-contact' && markers[0].name === 'title' ? 'the-hum' :
+    scene === 'town-drive' && markers[0].name === 'afternoon' ? 'town-afternoon' : scene;
   const video = `${codeWord}-Unity-Windows-${commit.slice(0, 12)}-${label}-60fps.mp4`;
   return { codeWord, commit, engine, platform, scene, unityVersion, madeAt, fps, width, height, frames,
     audio: { source: audio.source, sampleRate: audio.sampleRate, channels: audio.channels, samples: audio.samples },

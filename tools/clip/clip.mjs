@@ -104,7 +104,8 @@ export function labelLines(side, clip) {
 
 // ffmpeg filter options: a backslash path or a drive colon would end the option early.
 export function filterPath(path) {
-  return path.replaceAll('\\', '/').replaceAll(':', '\\:').replaceAll("'", "\\'").replaceAll(',', '\\,');
+  // The graph consumes one escape before drawtext parses its own option separators.
+  return path.replaceAll('\\', '/').replaceAll(':', '\\\\:').replaceAll("'", "\\'").replaceAll(',', '\\,');
 }
 
 export function defaultFont(platform = process.platform) {
@@ -228,13 +229,19 @@ export async function film(route = process.env.SPACE_DRAGON_CLIP_ROUTE || 'clip'
   return { ...clip, folder };
 }
 
+function comparisonName(before, after) {
+  // Several development builds can share a word on the same day.
+  const word = c => (c.codeWord || c.commit.slice(0, 7)).toLowerCase().replace(/[^a-z0-9]+/g, '-');
+  const label = word(before) === word(after) ? c => word(c) + '-' + c.commit.slice(0, 7) : word;
+  return label(before) + '-to-' + label(after);
+}
+
 export function compare(before, after) {
   if (!before || !after) fail('Need two clips. Film the old build and the new build first.');
   if (before.path !== after.path) console.warn('The two clips flew different paths; the halves only roughly line up.');
   const font = defaultFont();
   if (!font) console.warn('No font file found; set SPACE_DRAGON_CLIP_FONT if ffmpeg cannot draw the labels.');
-  const name = word => (word || 'build').toLowerCase().replace(/[^a-z0-9]+/g, '-');
-  const out = join(after.folder, `side-by-side-${name(before.codeWord || before.commit.slice(0, 7))}-to-${name(after.codeWord || after.commit.slice(0, 7))}.mp4`);
+  const out = join(after.folder, `side-by-side-${comparisonName(before, after)}.mp4`);
   if (existsSync(out)) fail('Already made: ' + out);
   const beforeLabel = join(after.folder, 'label-before.txt');
   const afterLabel = join(after.folder, 'label-after.txt');
@@ -311,10 +318,11 @@ export function clipIndex(entries, slug) {
   const kinds = new Map(ordered.map(entry => [entry, captureKind(entry)]));
   const latest = new Map();
   const chapter = e => e.scene === 'first-contact' && e.markers?.[0]?.name === 'title';
+  const afternoon = e => e.scene === 'town-drive' && e.markers?.[0]?.name === 'afternoon';
   for (const e of ordered) {
     // Both routes use the same Unity scene. Keep a direct link to the
     // bedroom-to-map trip even when a newer chapter starts at the title.
-    const scene = chapter(e) ? 'The Hum' : e.engine === 'Unity WebGL' ? 'First Contact' :
+    const scene = chapter(e) ? 'The Hum' : afternoon(e) ? 'The afternoon' : e.engine === 'Unity WebGL' ? 'First Contact' :
       e.after ? 'Dogfight' : sceneNames.get(e.scene);
     if (!scene || latest.has(scene) || !e.video) continue;
     const build = e.after || e;
@@ -325,6 +333,7 @@ export function clipIndex(entries, slug) {
   }
   const scenes = [...sceneNames.values(), 'Relay Run', 'Luke’s Playground', 'Luke’s Arena', 'Launch Lab', 'Orbit Lab'];
   if (latest.has('The Hum')) scenes.splice(1, 0, 'The Hum');
+  if (latest.has('The afternoon')) scenes.splice(scenes.indexOf('Town Drive') + 1, 0, 'The afternoon');
   const rows = ordered.map(e => {
     const kind = kinds.get(e);
     if (kind === 'photos') {
@@ -346,7 +355,7 @@ export function clipIndex(entries, slug) {
       const dragon = '[Free Dragon Character 3D by Oscar Creativo](https://sketchfab.com/3d-models/free-dragon-character-3d-by-oscar-creativo-443971c0f42a49e5bedc0bfe2b544407) · modified for Space Dragon · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)';
       const commit = `[${e.commit.slice(0, 12)}](https://github.com/${slug}/commit/${e.commit})`;
       return [
-        `## ${chapter(e) ? 'The Hum to Day 2' : sceneNames.get(e.scene)} · ${e.codeWord} · Unity Windows · ${e.madeAt.slice(0, 10)}`, '',
+        `## ${chapter(e) ? 'The Hum to Day 2' : afternoon(e) ? 'The afternoon' : sceneNames.get(e.scene)} · ${e.codeWord} · Unity Windows · ${e.madeAt.slice(0, 10)}`, '',
         `**[Watch at 60 fps with recorded game sound](${rawUrl(slug, e.folder, e.video)})**`, '',
         `${Math.floor(e.frames / 3600)}m ${Math.floor(e.frames / 60) % 60}s · ${e.width} × ${e.height} · ${e.frames.toLocaleString('en-US')} frames · Unity ${e.unityVersion} · ${commit}`, '',
         ...(chapter(e) ? [
@@ -355,7 +364,8 @@ export function clipIndex(entries, slug) {
           `${map} · [Chapter credits and licenses](${source}/StoryData/NOTICE.md)`, '',
         ] : []),
         ...(e.scene === 'town-drive' ? [
-          'The cabin view shows the NEBULA steering spring. Three stretches of open road are omitted.', '',
+          afternoon(e) ? 'Two errands, two fictional school pickups and three buckles. The first leg is driven in full, with a cut in the recording. Later legs use the player shortcut.' :
+            'The cabin view shows the NEBULA steering spring. Three stretches of open road are omitted.', '',
           `${map} · [Microsoft Rocketbox](${assets}/TownDrive/Imported/Sources~/pedestrians/LICENSE-Microsoft-Rocketbox.txt) · [Poly Haven](${assets}/TownDrive/Art/v002/LICENSE.txt)`, '',
         ] : []),
         ...(e.scene === 'dogfight' ? [
@@ -488,8 +498,7 @@ export function publish(results, record = null) {
     source = { ...load(join(newest.folder, 'side-by-side.json')), folder: newest.folder };
   }
   if (captureKind(source) !== 'comparison') fail('Expected a Windows Dogfight comparison.');
-  const word = c => (c.codeWord || c.commit.slice(0, 7)).toLowerCase().replace(/[^a-z0-9]+/g, '-');
-  const name = `${(source.madeAt || new Date().toISOString()).slice(0, 10)}-${word(source.before)}-to-${word(source.after)}`;
+  const name = `${(source.madeAt || new Date().toISOString()).slice(0, 10)}-${comparisonName(source.before, source.after)}`;
   const dir = join(target, CLIPS_DIR, name);
   if (existsSync(join(dir, 'side-by-side.mp4'))) fail('Already published: ' + dir);
   mkdirSync(dir, { recursive: true });

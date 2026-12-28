@@ -33,10 +33,10 @@ namespace SpaceDragon.Traversal.Tests
             }
         }
 
-        private static ArenaSession Ready()
+        private static ArenaSession Ready(bool withMaria = false)
         {
             var layout = LukeArenaData.Create();
-            var session = new ArenaSession(layout);
+            var session = new ArenaSession(layout, withMaria: withMaria);
             session.State.hero = HeroSimulation.Create(layout.world, -4, 8.4, 0);
             // Let the first wave actually spawn, see Luke and stop tracking him.
             double committed = layout.Profile(RobotKind.Iguana).windup * .4;
@@ -47,6 +47,35 @@ namespace SpaceDragon.Traversal.Tests
                 if (robot.mode == RobotMode.Windup && robot.timer <= committed) return session;
             }
             throw new AssertionException("The first iguana never committed to an attack.");
+        }
+
+        [TestCase(30)]
+        [TestCase(60)]
+        [TestCase(240)]
+        public void PartyDomeStartsOnPressAndGuardsAnActualLunge(int hz)
+        {
+            var session = Ready(true);
+            for (int frame = 0; frame <= hz * 3 / 5; frame++)
+            {
+                session.Advance(1f / hz, 0, 0, false, false, false, false, 0, 1, blockBuddy: frame == 0);
+                Assert.That(session.PartyDome, Is.EqualTo(frame < hz * 3 / 5), "frame " + frame);
+            }
+            Assert.That(session.PartySaves, Is.Positive);
+            Assert.That(session.State.ringHits, Is.Zero);
+        }
+
+        [TestCase(true)]
+        [TestCase(false)]
+        public void PersonalShieldProtectsOnlyItsOwner(bool luke)
+        {
+            var session = Ready();
+            for (int i = 0; i < 36; i++)
+            {
+                session.Advance(1f / 60, 0, 0, false, false, false, false, 0, 1, blockLuke: luke && i == 0, blockBuddy: !luke && i == 0);
+                Assert.That(session.PartyDome, Is.False);
+            }
+            Assert.That(session.SelfSaves > 0, Is.EqualTo(luke));
+            Assert.That(session.State.ringHits, Is.EqualTo(luke ? 0 : 1));
         }
 
         private static float Uneven(int frame) => frame % 2 == 0 ? 1 / 40f : 1 / 160f;

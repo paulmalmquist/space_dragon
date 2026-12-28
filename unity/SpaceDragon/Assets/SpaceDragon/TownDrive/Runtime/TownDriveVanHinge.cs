@@ -22,13 +22,17 @@ namespace SpaceDragon.TownDrive.Runtime
         private readonly Vector3 glassScale;
         private bool open;
 
-        public TownDriveVanHinge(Transform van)
+        internal enum Access { Driver, Slider, Hatch }
+        readonly Access opening;
+
+        public TownDriveVanHinge(Transform van, Access opening = Access.Driver)
         {
+            this.opening = opening;
             // A newly exported vehicle has an authored jamb and hinge. Keep
             // the older batched asset playable without requiring that refresh.
             foreach(var node in van.GetComponentsInChildren<Transform>(true))
             {
-                if(node.name!="drive.car.driver-hinge"||node.Find("drive.car.driver-door")==null)continue;
+                if(opening != Access.Driver || node.name!="drive.car.driver-hinge"||node.Find("drive.car.driver-door")==null)continue;
                 pivot=node;
                 authored=true;
                 closed=node.localRotation;
@@ -36,13 +40,16 @@ namespace SpaceDragon.TownDrive.Runtime
             }
             var shader=Resources.Load<Shader>("TownDriveHinge");
             if(shader==null||!shader.isSupported) throw new InvalidOperationException("Missing driver door shader.");
-            pivot = new GameObject("Driver door · hinge").transform;
+            pivot = new GameObject(opening + " · hinge").transform;
             pivot.SetParent(van,false);
-            pivot.localPosition = new Vector3(-.99f,0,1.34f);
+            pivot.localPosition = opening == Access.Hatch ? new Vector3(0,1.71f,-2.25f)
+                : opening == Access.Driver ? new Vector3(-.99f,0,1.34f) : Vector3.zero;
             pivot.gameObject.SetActive(false);
+            string window = opening == Access.Slider ? "drive.car.sliding-window.1" :
+                opening == Access.Hatch ? "drive.car.rear-window" : "drive.car.front-window.-1";
             foreach (var r in van.GetComponentsInChildren<MeshRenderer>(true))
             {
-                if (r.name.StartsWith("drive.car.front-window.-1",StringComparison.Ordinal))
+                if (r.name.StartsWith(window,StringComparison.Ordinal) && !r.name.Contains("wiper"))
                 {
                     glass=r.transform;glassParent=glass.parent;
                     glassPosition=glass.localPosition;glassRotation=glass.localRotation;glassScale=glass.localScale;
@@ -61,6 +68,7 @@ namespace SpaceDragon.TownDrive.Runtime
                 var tint=source.HasProperty("baseColorFactor") ? source.GetColor("baseColorFactor") :
                     source.HasProperty("_BaseColor") ? source.GetColor("_BaseColor") : source.color;
                 var still=new Material(shader);
+                still.SetFloat("_Access",(float)opening);
                 still.SetColor("_BaseColor",tint);
                 still.SetVector("_CarX",local.GetRow(0));still.SetVector("_CarY",local.GetRow(1));still.SetVector("_CarZ",local.GetRow(2));
                 var moving=new Material(still);
@@ -100,7 +108,10 @@ namespace SpaceDragon.TownDrive.Runtime
                 }
                 pivot.gameObject.SetActive(active);
             }
-            if(open)pivot.localRotation=Quaternion.Euler(0,(float)amount*66,0);
+            if (opening == Access.Slider)
+                pivot.localPosition = new Vector3(.15f * Mathf.Clamp01((float)amount * 4), 0, -1.20f * (float)amount);
+            else if(open) pivot.localRotation = opening == Access.Hatch
+                ? Quaternion.Euler((float)amount*105,0,0) : Quaternion.Euler(0,(float)amount*66,0);
         }
 
         public void Dispose()

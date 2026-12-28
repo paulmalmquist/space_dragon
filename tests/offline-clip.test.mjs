@@ -23,6 +23,17 @@ const fixture = (scene = 'first-contact') => ({
   sha256: { 'movie.mp4': '0'.repeat(64) },
 });
 
+test('afternoon movies require both errands, both pickups and exactly three clicks', () => {
+  const markerNames = 'afternoon hall front-door boarding street stop-sign spring-steering groceries soil girls click-1 click-2 boy click-3 home';
+  const take = fixture('town-drive');
+  take.markers = markerNames.split(' ').map((name, frame) => ({ name, frame }));
+  assert.match(offlineEntry(take).video, /-town-afternoon-60fps/);
+  assert.notEqual(offlineEntry(take).video, offlineEntry(fixture('town-drive')).video);
+  for (const cut of take.markers)
+    assert.throws(() => offlineEntry({ ...take, markers: take.markers.filter(m => m !== cut) }));
+  assert.throws(() => offlineEntry({ ...take, markers: [...take.markers, { name: 'click-3', frame: 23 }] }));
+});
+
 test('offline receipt pins player identity, film length and stereo sample clock', () => {
   const report = fixture();
   assert.equal(offlineEntry(report, commit).video, 'EMBER-Unity-Windows-abcdef12abcd-first-contact-60fps.mp4');

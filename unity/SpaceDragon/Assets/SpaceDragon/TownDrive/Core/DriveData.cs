@@ -13,7 +13,8 @@ namespace SpaceDragon.TownDrive
     [Serializable] public sealed class RouteSection
     {
         [OptionalField] public string id, label, character;
-        [OptionalField] public bool invented;
+        [OptionalField] public bool invented, oneWay;
+        [OptionalField] public double postedMph;
         [OptionalField] public int lanes;
         [OptionalField] public double startS, endS, laneWidth, medianWidth, curbWidth, sidewalkWidth, landscapingDensity, poleSpacing;
     }
@@ -35,6 +36,9 @@ namespace SpaceDragon.TownDrive
         [OptionalField] public RouteSample[] samples;
         [OptionalField] public RouteSection[] sections;
         [OptionalField] public RouteCheckpoint[] checkpoints;
+        [OptionalField] public RouteCheckpoint[] prologueStops;
+        [OptionalField] public double[] mappedSignalS;
+        [OptionalField] public string[] mappedStopTurns;
         [OptionalField] public RouteTurn[] turns;
         [OptionalField] public RouteStreetSpan[] streetSpans;
         [OptionalField] public RouteSpan[] sharedRoadSpans, visibleRoadSpans;

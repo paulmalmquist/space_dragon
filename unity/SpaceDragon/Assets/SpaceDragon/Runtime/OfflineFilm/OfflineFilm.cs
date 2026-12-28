@@ -43,6 +43,14 @@ namespace SpaceDragon
         // clocks or fill missing samples in the middle of a take.
         public static bool GameMix { get; private set; }
         public static event Action<float[]> RenderVoices;
+        // Phase Zero can record a short, 60 Hz flight independently of a chapter.
+        // Select the same game mixer before any voices are created.
+        public static void StartProbeMix() => GameMix = true;
+        public static void MixGameFrame(float[] output)
+        {
+            Array.Clear(output, 0, output.Length);
+            RenderVoices?.Invoke(output);
+        }
         public static Transform Ear;
         internal static readonly Dictionary<AudioClip, (float[] data, int channels)> Recordings =
             new Dictionary<AudioClip, (float[] data, int channels)>();
@@ -151,8 +159,7 @@ namespace SpaceDragon
                 }
                 if (GameMix)
                 {
-                    Array.Clear(pcm, 0, pcm.Length);
-                    RenderVoices?.Invoke(pcm);
+                    MixGameFrame(pcm);
                     foreach (float value in pcm)
                     {
                         if (float.IsNaN(value) || float.IsInfinity(value))

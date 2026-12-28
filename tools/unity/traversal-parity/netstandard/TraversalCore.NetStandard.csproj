@@ -10,6 +10,7 @@
     <TraversalRoot>$(MSBuildThisFileDirectory)../../../../unity/SpaceDragon/Assets/SpaceDragon/Traversal</TraversalRoot>
   </PropertyGroup>
   <ItemGroup>
+    <ProjectReference Include="../../campaign/core/SpaceDragon.Campaign.Core.csproj" />
     <Compile Include="$(TraversalRoot)/Core/*.cs" Link="TraversalCore/%(Filename)%(Extension)" />
   </ItemGroup>
 </Project>
