@@ -2268,3 +2268,11 @@ Paul, the space-dragon channel, 2:51 PM ET:
 > The dragons instructions to the family over the course of the game are cold and analytical at first and then through observing the family it regains the understanding of empathy and love and wants to return to mortal form
 
 SD-179 · CONFIRMED (cold and analytical at first; empathy and love come back from watching the family; he wants to return to mortal form); the six stages, the draft lines, and the Core as his voice PROPOSED · [Decision](../docs/decisions/2026-12-28-the-dragon-family-size-and-freedom.md#his-voice-cold-then-warm-sd-179) · [Master list DR-07](../docs/plans/MASTER_LIST.md#g16--the-dragon-size-inside-and-riding) · Routed: the dragon decision, story drafts, master list.
+
+## December 28, 2026 · The dragon teaches, remembers, and sent the SOS (SD-180)
+
+Paul, the space-dragon channel, 2:55 PM ET, answering whether the family can craft aboard from what they bring back:
+
+> Yes aboard too. The dragon should be guiding the family and instructing the player on how the game works indirectly. His memory returns gradually as a way to reveal to story of morrow casting him into machine form and his last act is the SOS that transports him to earth.
+
+SD-180 · CONFIRMED (crafting aboard too; the dragon guides the family and teaches the player indirectly; his memory returns gradually, revealing Morrow casting him into machine form; his last act is the SOS that carried him to Earth); the stage table and how the SOS carried him PROPOSED · [Decision](../docs/decisions/2026-12-28-the-dragon-family-size-and-freedom.md#what-he-teaches-and-what-he-remembers-sd-180) · [Master list DR-08, DR-09, SU-05](../docs/plans/MASTER_LIST.md#g16--the-dragon-size-inside-and-riding) · Routed: the dragon decision, front to back (Landfall), team-ups, master list. Practical effect: the SOS was his own call, not the shipwrights'; Rook's telling at Landfall confirms what he has just remembered.

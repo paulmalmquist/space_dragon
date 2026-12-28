@@ -1,7 +1,7 @@
 # Decision: the dragon is family, has a size, and goes free at the end
 
 **Date:** December 28, 2026 (America/New_York)  
-**Tracking:** SD-174 (family member, size and riding) · SD-175 (Morrow's brother, and his freedom starts the final fight) · SD-177 (food out of thin air, added 2:31 PM) · SD-178 (his food is how you recharge and stock up; out on a mission, you gather and craft) · SD-179 (his voice: cold and analytical, then warm) · [Inbox](../../ideas/INBOX.md#december-28-2026--the-dragon-is-family-and-goes-free-sd-174-sd-175) · [Master list G16](../plans/MASTER_LIST.md#g16--the-dragon-size-inside-and-riding) and [G15](../plans/MASTER_LIST.md#g15--the-finale-morrow)  
+**Tracking:** SD-174 (family member, size and riding) · SD-175 (Morrow's brother, and his freedom starts the final fight) · SD-177 (food out of thin air, added 2:31 PM) · SD-178 (his food is how you recharge and stock up; out on a mission, you gather and craft) · SD-179 (his voice: cold and analytical, then warm) · SD-180 (he teaches the game, his memory comes back, and the SOS was his) · [Inbox](../../ideas/INBOX.md#december-28-2026--the-dragon-is-family-and-goes-free-sd-174-sd-175) · [Master list G16](../plans/MASTER_LIST.md#g16--the-dragon-size-inside-and-riding) and [G15](../plans/MASTER_LIST.md#g15--the-finale-morrow)  
 **Authority:** CONFIRMED for Paul's words below. The numbers in the size spec, who frees the dragon, how, and where it falls in the secret act are PROPOSED.
 
 ## What Paul said (CONFIRMED)
@@ -94,7 +94,7 @@ Two ride at the neck. The other three fly around him, and anyone can leap off to
 
 **How it fits (PROPOSED around those words):**
 
-- **The dragon is where you recharge and stock up (SD-178).** Between missions, aboard, his food is how everyone recharges: back aboard, every suit's energy goes back to full and anyone bonked is up again. Before the party leaves, Maria stocks Mama's bag from it (SD-162's packing, with the dragon's food in the bag). Out on a mission, nothing comes from the dragon. Anything more has to be gathered and crafted out there, from what that world has (SD-144's elements and minerals).
+- **The dragon is where you recharge and stock up (SD-178).** Between missions, aboard, his food is how everyone recharges: back aboard, every suit's energy goes back to full and anyone bonked is up again. Before the party leaves, Maria stocks Mama's bag from it (SD-162's packing, with the dragon's food in the bag). Out on a mission, nothing comes from the dragon. Anything more has to be gathered and crafted out there, from what that world has (SD-144's elements and minerals). Crafting works aboard too, from what they bring back (SD-180).
 - **Why it isn't Morrow's kind of help.** Morrow's machines do everything for you. The dragon looks after the family at home base, but once they're out, the doing is theirs: gathering, crafting, sharing. And what he likes best is what the family made by hand: the first thing he ever ate was Luna's toffee.
 - **The joke.** The kids ask for the same things every time, chicken fingers and French fries, then ice cream, even on a world with a thousand new foods. Somebody grown-up always suggests something new. It always comes out chicken fingers anyway.
 - **In the cabin.** It appears on the galley counter (the size spec's counter, from 7.4 m back) with a soft chime from the Core, in under a second. No buttons and nothing to read: a kid says it, or picks a picture.
@@ -138,6 +138,31 @@ The finale beat is the one to keep if only one is kept. The others are a line ea
 | 6 · Free | The secret act, after the blink | His last words through the Core, as the family puts their hands on him. Then no more words | "Yes." |
 
 Each stage is a voice for the writers and the voice workshop: same Core sound, warmer reading, more breath, slower. The food joke (SD-177) rides along with it: at stage 1 the plate just appears; by stage 4 he gets ice cream before Luna asks.
+
+## What he teaches and what he remembers (SD-180)
+
+**CONFIRMED (Paul, December 28, 2:55 PM ET),** answering whether the family can also craft aboard from what they bring back: "Yes aboard too. The dragon should be guiding the family and instructing the player on how the game works indirectly. His memory returns gradually as a way to reveal to story of morrow casting him into machine form and his last act is the SOS that transports him to earth."
+
+So: crafting works aboard too, from what they bring back. The dragon's voice is the game's tutorial: he teaches the player how things work from inside the story, as instructions to the family, not as pop-ups. And his memory comes back a piece at a time, telling the story of how Morrow made him a machine. His last free act was the SOS, and the SOS is what carried him to Earth.
+
+**What changes in the story (PROPOSED):** the SOS was his. When Morrow's gold was closing over him, the last thing he did was call out to anyone who could hear, and the call carried what was left of him through the door, in pieces, to wherever it landed: a backyard on Earth. That still fits Act I's canon: the SOS was sent on purpose, Earth was in range, and nobody chose the family. Rook's telling at Landfall becomes the confirmation of what the dragon has just remembered for himself. The drafts have the Caller and the Forge say the shipwrights sent the call. Those lines stay as what everyone believed: the shipwrights built the call into him, but it was the dragon who sent it, and only his memory knows.
+
+**By stage (PROPOSED).** Each stage of his voice teaches what that part of the game needs and gives back one piece of memory:
+
+| Stage | He teaches, as instructions to the family | He remembers |
+| --- | --- | --- |
+| 1 · Cold | Moving, scanning, the first blocks, flying, breath, boost, the first dogfight (CH01 to CH09). Short orders, given the moment they're needed: "Pilot. Pull up." | Nothing he can name. The SOS plays from his archive, and he can't say where it came from. "Long Note," and no more. |
+| 2 · Noticing | Recharging aboard and stocking Mama's bag, gathering and crafting, boarding an enemy, team-ups. Still orders, with comments on what doesn't compute | A sound: one held note, and a feeling of being caught mid-flight |
+| 3 · Curious | Lyla's scan on bigger machines, splitting the party, the gentle walks. He starts asking them what they'd do, and teaching by asking | A place: the nest at the Hatchery. "I was small here." His mother's song |
+| 4 · Warm | The harder fights and the Forge's tools. He stops explaining what they already know and only says what's new | The Forge: shipwrights fitting seats into his chest while he couldn't move. Then gold closing, and his brother's face |
+| 5 · Wanting | Almost nothing. On Viera he trusts them: "You know what to do." | Everything, at Landfall, when Morrow says "Brother": he flew to stop Morrow, Morrow held him first and longest, and as the gold closed he sent the SOS, and it carried him to Earth. He goes still |
+| 6 · Free | Nothing in words. After he's free, the finale teaches by doing: he calls, and they come together | Who he was before the gold, and that he wants to be that again, mortal |
+
+**Rules for his teaching (PROPOSED):**
+
+- Every first-time mechanic gets one spoken line from him, in the story, at the moment it's needed. An on-screen picture can show the key; words never have to be read.
+- If the player is stuck, the help after idle seconds is also his voice, and it counts as help, not mastery, as every help rule says.
+- What he teaches gets shorter as he warms up, because by then the player knows how to play.
 
 ## Revised documents
 

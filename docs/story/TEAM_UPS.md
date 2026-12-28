@@ -85,7 +85,7 @@
 
 ## The galley: where the bag gets filled (SD-144)
 
-**Updated December 28 (SD-178, CONFIRMED):** the dragon's food fills the bag and recharges everyone between missions; anything needed while out is gathered and crafted out there. So the crafting below moves from the galley to the field: the same picture recipes and kitchen jobs, done on the spot with what the party just found (PROPOSED: Maria's pouch opens into a small pocket workbench). Whether things gathered on a walk can also be crafted aboard afterwards is OPEN.
+**Updated December 28 (SD-178, CONFIRMED):** the dragon's food fills the bag and recharges everyone between missions; anything needed while out is gathered and crafted out there. So the crafting below moves from the galley to the field: the same picture recipes and kitchen jobs, done on the spot with what the party just found (PROPOSED: Maria's pouch opens into a small pocket workbench). Crafting works aboard too, from what they bring back (SD-180, Paul, December 28: "Yes aboard too").
 
 **CONFIRMED:** aboard the ship, Mom and the kids combine the elements and minerals they find on the planets to make sustenance and power-ups. These can be gentle, low-drama missions that get the family acquainted with each world. [Decision](../decisions/2026-12-20-the-galley-and-gathering-walks.md).
 
