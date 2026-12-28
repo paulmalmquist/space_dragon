@@ -1,7 +1,7 @@
 # Decision: the dragon is family, has a size, and goes free at the end
 
 **Date:** December 28, 2026 (America/New_York)  
-**Tracking:** SD-174 (family member, size and riding) · SD-175 (Morrow's brother, and his freedom starts the final fight) · [Inbox](../../ideas/INBOX.md#december-28-2026--the-dragon-is-family-and-goes-free-sd-174-sd-175) · [Master list G16](../plans/MASTER_LIST.md#g16--the-dragon-size-inside-and-riding) and [G15](../plans/MASTER_LIST.md#g15--the-finale-morrow)  
+**Tracking:** SD-174 (family member, size and riding) · SD-175 (Morrow's brother, and his freedom starts the final fight) · SD-177 (food out of thin air, added 2:31 PM) · [Inbox](../../ideas/INBOX.md#december-28-2026--the-dragon-is-family-and-goes-free-sd-174-sd-175) · [Master list G16](../plans/MASTER_LIST.md#g16--the-dragon-size-inside-and-riding) and [G15](../plans/MASTER_LIST.md#g15--the-finale-morrow)  
 **Authority:** CONFIRMED for Paul's words below. The numbers in the size spec, who frees the dragon, how, and where it falls in the secret act are PROPOSED.
 
 ## What Paul said (CONFIRMED)
@@ -83,6 +83,32 @@ Two ride at the neck. The other three fly around him, and anyone can leap off to
 - He has a seat at every family moment where the family is together: a look, a sound or a move of his own, never words. The Core still speaks for the ship.
 - He's named by the family (Lyla, in the current draft), eats what they eat when they let him, and chooses them at the Final Landing.
 - He counts in the party as the family's ride, not a member, so the three-person cap stays as it is.
+
+## Food out of thin air (SD-177)
+
+**CONFIRMED (Paul, December 28, 2:31 PM ET):** "The dragon can materialize any food and the kids request their usual staples as an inside joke (chicken fingers and French fries) ice cream etc"
+
+**How it fits (PROPOSED):**
+
+- **Two kinds of food aboard.** The dragon makes everyday food out of nothing, whatever anyone asks for. The galley (SD-144, CONFIRMED) stays where Maria and the kids cook what they gathered on each world into sustenance for Mama's bag and power-ups. The dragon's food never gives a power-up or refills the bag, so gathering walks and the galley keep their job.
+- **Why it isn't Morrow's kind of help.** Morrow's machines do everything for you. The dragon will make anything, but what he likes best is what the family made by hand: the first thing he ever ate was Luna's toffee. The joke shows that every time.
+- **The joke.** The kids ask for the same things every time, chicken fingers and French fries, then ice cream, even on a world with a thousand new foods. Somebody grown-up always suggests something new. It always comes out chicken fingers anyway.
+- **In the cabin.** It appears on the galley counter (the size spec's counter, from 7.4 m back) with a soft chime from the Core, in under a second. No buttons and nothing to read: a kid says it, or picks a picture.
+
+**Where it comes back, as a light beat (PROPOSED, each a line or two):**
+
+| Where | The beat |
+| --- | --- |
+| **The Answer** (CH09), the first night aboard | The joke starts. Maria asks the brand new dragon, half joking, what's for dinner. Luke says "chicken fingers and French fries," and a plate appears on the counter. Lyla says "Test first," and tries one. Luna asks for ice cream, and gets it. |
+| **The Crossing** | The long, strange trip between universes. Paul asks for something adventurous. Three plates of chicken fingers. |
+| **Bells in the Gold** (Market Moon) | After the toffee: the dragon could make any food in the universe, and he chooses the toffee Luna made. The kids notice. |
+| **The Hatchery** | Luke asks the dragon for chicken fingers for a hatchling. Luna says hatchlings eat nectar. The dragon makes both. |
+| **Landfall** (Viera), the lowest point | The dragon has gone still. Out of habit Luna asks for ice cream, and nothing comes. Maria makes something by hand in the galley instead, and everyone eats it in the dark beside him. |
+| **The first evening on Viera** | Dinner is chicken fingers and French fries, on another planet, in their new house. |
+| **The finale callback**, right after the last fight | The dragon is mortal now, and the making went with the gold. The grown kids ask for chicken fingers and French fries out of thirty years' habit, and nothing appears. Then grown Luna, who can make matter of any shape (SD-173), makes a French fry out of nothing and holds it up to him, the way she held up the toffee when she was three. He takes it, so gently, and his eyes half close. |
+| **The Long Way ending** (optional) | Back at three and five, the first thing anyone asks the dragon for is chicken fingers and French fries. |
+
+The finale beat is the one to keep if only one is kept. The others are a line each, so the joke lands without becoming a list of meals. Lines are drafts in the story's voice, for Paul to keep or cut. Generic food only, no brands, as Mama's bag already rules.
 
 ## Revised documents
 

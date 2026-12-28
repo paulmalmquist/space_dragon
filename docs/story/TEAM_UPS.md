@@ -95,6 +95,7 @@
   - **sustenance**, the health packs for Mama's bag;
   - or a **power-up**, a buff flavored by that world's element.
 - **It's a job aboard** (SD-133), so whoever isn't on the next mission can be in the galley.
+- **The dragon's food is different (SD-177, December 28).** The dragon can make any everyday food out of nothing, and the kids always ask for chicken fingers and French fries. That food never refills the bag or gives a power-up, so the galley's gathered recipes keep their job ([how it fits](../decisions/2026-12-28-the-dragon-family-size-and-freedom.md#food-out-of-thin-air-sd-177)).
 - **Learning, softly.** Counting scoops and sorting by color can be an optional learning stop. Help is always there, and nothing is graded.
 
 | World | Found on gathering walks | Galley recipes (placeholders) |
