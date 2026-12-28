@@ -50,3 +50,22 @@ For the December 27 snapshot, I checked the 548 directed edges from `drive.itine
 Map data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), ODbL. To reproduce, follow [Export and compare the playable route](https://github.com/paulmalmquist/space_dragon/blob/build/together/tools/osm_town/README.md), then run `python -m unittest discover -s tests -p test_osm_town.py`, `dotnet test tools/unity/town-drive-statetest -c Release` and `dotnet test tools/unity/town-journey-tests -c Release` from the checkout.
 
 **Windows films pending at 19:16 ET.** After the 172/172 pass, the shared Unity project was reserved for another local recording queue. No second Editor was started. The [street evidence and test correction](https://github.com/paulmalmquist/space_dragon/commit/41eec346) are on `build/together`. The ECHO route, mapped afternoon, cabin views and uncaptured Phase 0 timings still need the Town Drive Windows build. No cloud run.
+
+### METEOR · first Windows afternoon
+
+**Mom made it home after both errands, both pickups and three unassisted buckle clicks.** The regular player drove the first leg and used its approach shortcut on later legs. This was an automated rehearsal with a disposable save. It did not drive all 22 km continuously. The guide, stops and belt interlock ran in the same session. The last stop was home at 325.24 s. The driver logged PASS at 329.24 s.
+
+Windows Unity 6000.6.7f1, `90d79efe`, build GUID `49a3a7631acf4f2498d0d9db845ce84d`, 1366 × 768. Local run `v002-pass1` used `-phase0Probe -phase0Journey`, `SD_TOWN_MAP=v002`, `SD_TOWN_SIGNS=1`, `SD_TOWN_FIXES=0`. Both measurements below are live, with recording off.
+
+| Sample | Frames | p95 ms | Worst ms | Over 33 ms |
+| --- | ---: | ---: | ---: | ---: |
+| Standard minute | 8,918 | 9.886 | 24.221 | 0 |
+| All measured gameplay | 61,074 | 7.946 | 130.755 | 10 |
+
+The long frames all occurred during driving. The three above 50 ms were 101.313, 130.755 and 57.195 ms. The longest three are worth tracing during a repeat. The build log lists the mailbox, bin, street light and garden fence. This verifies import, not placement or the cost of the props.
+
+**REVIEWED** Seven fixed cabin views from the same player with 33 planned signs and markings. At 9 m the stop face, blade and stop bar fit the approach. The 45 mph plate at 14 m is readable at player size, and the street name at 22 m fits under the signal. The optional road treatments below were on for the picture only. The darker wire is visible against the sky. Repeated angular tree crowns are still conspicuous. No vote is inferred.
+
+![Stop, speed limit, overhead name, road edges, wires, street trees and distance haze](meteor-fixed-views.jpg)
+
+Map data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright). The fixed views and timed route are separate from the two 60 fps movies.
