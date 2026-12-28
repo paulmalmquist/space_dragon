@@ -1,0 +1,14 @@
+{
+  "commit": "3bbf18f7bd820aef54c101594c297550cdbdbb1e",
+  "codeWord": "DAYSTAR",
+  "engine": "Unity Windows",
+  "scene": "review",
+  "subject": "launch",
+  "video": "review.mp4",
+  "sha256": "190c82a50dfb7f1378cf04a540ab7a9bb0f9af2e3e6a2953b18d3ac57b9602e0",
+  "madeAt": "2026-12-28T15:46:07.659Z",
+  "frames": 760,
+  "fps": 30,
+  "audio": true,
+  "guid": "fb6d3171031a449e9499ca152142650e"
+}

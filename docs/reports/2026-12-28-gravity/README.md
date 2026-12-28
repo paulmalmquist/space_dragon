@@ -61,3 +61,7 @@ The right-hand view shows Lyla reaching down with the block, the group holding h
 ## [Playground · default and brighter night](https://github.com/paulmalmquist/space_dragon/raw/lenovo/results/docs/reports/clips/2026-12-28-daystar-night-3bbf18f/review.mp4)
 
 **REVIEWED** identical routes on `3bbf18f7bd82` with `-playgroundNewLooks night` on the right. The grass, shoreline, reflected sky and dock edges are easier to distinguish. Both runs passed the movement and camera checks. The separate preview minute measured 4.052 ms p95 versus 4.037 ms in the regular take, worst 8.954 ms and zero frames over 33 ms. The comparison has 1,800 frames and 60 seconds of audio. The setting remains opt-in.
+
+## [Launch Lab · takeoff and video transition](https://github.com/paulmalmquist/space_dragon/raw/lenovo/results/docs/reports/clips/2026-12-28-daystar-launch-3bbf18f/review.mp4)
+
+**VERIFIED** 19/19 Launch checks on `3bbf18f7bd82`, Windows player `fb6d3171031a449e9499ca152142650e`. The Phase 0 live and recording runs passed the launch, sound and handoff checks with the new defaults. Decoded 760 frames at 30 fps with game audio. The opening pad is dark. This film includes the live takeoff and the video transition.
