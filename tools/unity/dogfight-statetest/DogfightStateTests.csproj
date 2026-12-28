@@ -35,6 +35,10 @@
     <Compile Include="$(DogfightRuntime)/../OfflineFilm/FilmVoice.cs" Link="Runtime/FilmVoice.cs" />
     <Compile Include="$(DogfightRuntime)/DogfightAudio.cs" Link="Runtime/DogfightAudio.cs" />
     <Compile Include="FilmTrackTests.cs;FilmVoiceTests.cs" />
+    <!-- The Earth's light: its arithmetic runs in the Editor too, what it sets in the scene only here. -->
+    <Compile Include="$(DogfightRuntime)/EarthSky.cs;$(DogfightRuntime)/EarthLight.cs" Link="Runtime/%(Filename)%(Extension)" />
+    <Compile Include="$(DogfightTests)/EarthSkyTests.cs" Link="Tests/%(Filename)%(Extension)" />
+    <Compile Include="EarthLightTests.cs" />
     <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.11.1" />
     <PackageReference Include="NUnit" Version="3.14.0" />
     <PackageReference Include="NUnit3TestAdapter" Version="4.6.0" />

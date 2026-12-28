@@ -31,6 +31,7 @@ namespace SpaceDragon.Dogfight
         {
             cameraImpact=new CameraImpactState(tuning);hitConfirm=new HitConfirmState(tuning);
             for(int i=0;i<BlastSlots;i++){blastStates[i]=new KillSequenceState(tuning);blastVisuals[i]=new KillSequenceVisual();blastVisuals[i].Setup(tuning);}
+            InitializeLooks();
         }
         // Restart: everything back to rest, counts included. Enemy visuals are replaced by SpawnWave next.
         void ResetFeel()
@@ -46,7 +47,7 @@ namespace SpaceDragon.Dogfight
             if(cameraImpact==null)return;
             cameraImpact.Clear();hitConfirm.Hide();ApplyCamera();
         }
-        void DisposeFeel(){foreach(var visual in blastVisuals)visual?.Dispose();}
+        void DisposeFeel(){foreach(var visual in blastVisuals)visual?.Dispose();DisposeLooks();}
         // A new wave destroys the old enemy objects. Let go of them first; rings already in flight finish.
         void ReleaseBlastHulls(){for(int i=0;i<BlastSlots;i++)blastHulls[i]=null;}
         void SetFeelSwitches(bool enabled)
