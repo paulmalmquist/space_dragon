@@ -19,6 +19,7 @@ namespace UnityEngine
     {
         public GameObject gameObject { get; internal set; }
         public Transform transform => gameObject.transform;
+        public string tag { get => gameObject.tag; set => gameObject.tag = value; }
         public T GetComponent<T>() where T : class => gameObject.GetComponent<T>();
         public T[] GetComponentsInChildren<T>(bool inactive = false) where T : class
         {
@@ -43,20 +44,24 @@ namespace UnityEngine
     public class YieldInstruction { }
     public class WaitForEndOfFrame : YieldInstruction { }
 
-    public sealed class GameObject : Object
+    public sealed partial class GameObject : Object
     {
         internal readonly List<Component> Parts = new List<Component>();
         public Transform transform { get; }
         public bool activeSelf { get; private set; } = true;
         public int layer;
+        public string tag;
         public Scene scene => default;
         public GameObject(string name)
         {
             this.name = name; transform = new Transform { gameObject = this, name = name };
-            Parts.Add(transform); Last = this;
+            Parts.Add(transform); Last = this; All?.Add(this);
         }
         /// <summary>The newest object, which is how the meter finds the chapter that just opened.</summary>
         public static GameObject Last { get; private set; }
+        /// <summary>Every object made since a check set this. Left empty, nothing is kept.</summary>
+        public static List<GameObject> All;
+        public static GameObject Find(string name) => All?.Find(one => one.activeSelf && one.name == name);
         public void SetActive(bool on) => activeSelf = on;
         public T AddComponent<T>() where T : Component, new()
         {
@@ -65,6 +70,7 @@ namespace UnityEngine
             return part;
         }
         public T GetComponent<T>() where T : class => Parts.OfType<T>().FirstOrDefault();
+        public T[] GetComponentsInChildren<T>(bool inactive = false) where T : class => transform.GetComponentsInChildren<T>(inactive);
     }
     public struct Scene
     {
@@ -266,7 +272,7 @@ namespace UnityEngine
         public Material[] sharedMaterials = Array.Empty<Material>();
         public Material sharedMaterial { get => sharedMaterials.Length > 0 ? sharedMaterials[0] : null; set => sharedMaterials = new[] { value }; }
         public ShadowCastingMode shadowCastingMode;
-        public bool receiveShadows;
+        public bool receiveShadows = true;
         public LightProbeUsage lightProbeUsage;
         public ReflectionProbeUsage reflectionProbeUsage;
         public int sortingOrder;
