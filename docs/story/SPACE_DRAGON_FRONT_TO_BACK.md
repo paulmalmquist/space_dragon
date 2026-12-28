@@ -71,6 +71,12 @@ The pod was the first piece of the dragon. Its heart, as it turned out. They'd c
 
 The first part of the game happens at home, in the family's own town, and it's built like a scavenger hunt. Every piece of the dragon has landed somewhere the family already knows: the grocery store, the preschool, Luke's school, the big warehouse store, the parking lot, Dad's work, the neighbor's garden. Each trip goes to one of those places, and each place has someone in the family who knows exactly where to look. These are the places they'll want to remember, because they're about to leave them all.
 
+### The Race
+
+*Day 2, first light. (Added December 28, [SD-183](../decisions/2026-12-28-the-parts-race.md), PROPOSED around Paul's words: "First mission of getting the dragon parts needs to be a time race to get all of them before discovered by mechanical aliens or government.")*
+
+Before anyone could fetch a single piece, they had to get to them first. The Core lit up seven glows on the town map, and two other things were moving on it: small gold machines sweeping the sky in lines, and a plain white van with a dish on the roof. Maria drove. Lyla scanned. Luna goo'd every piece she was shown until its glow went quiet. "Seven signals," said the Core. "Nearest first." By the time the sun was up, most of the glows were theirs. The rest would take a little more work.
+
 ### The Passenger
 
 *Day 2*
