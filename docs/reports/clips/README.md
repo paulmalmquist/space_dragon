@@ -22,6 +22,12 @@ These are scripted captures. Match the scene, engine and revision before compari
 
 All captures below are ordered by recording time (UTC). A newer screenshot does not replace an older video.
 
+## Town Drive · houses and street cars · DAYSTAR · Unity Windows · 2026-12-28
+
+**[Original and preview models](https://github.com/paulmalmquist/space_dragon/raw/lenovo/results/docs/reports/clips/2026-12-28-daystar-houses-cars-a7df2e7/review.mp4)**
+
+69.0 seconds · 30 fps · game audio · [a7df2e7e508a](https://github.com/paulmalmquist/space_dragon/commit/a7df2e7e508a872930719ea1218565dbf995daff)
+
 ## Town Drive · signals and lettering · DAYSTAR · Unity Windows · 2026-12-28
 
 **[Default and revised signals and signs](https://github.com/paulmalmquist/space_dragon/raw/lenovo/results/docs/reports/clips/2026-12-28-daystar-street-signs-7f781ed/review.mp4)**

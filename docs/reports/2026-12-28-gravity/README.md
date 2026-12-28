@@ -73,3 +73,9 @@ The right-hand view shows Lyla reaching down with the block, the group holding h
 ## [Garden center · lights and lettering](https://github.com/paulmalmquist/space_dragon/raw/lenovo/results/docs/reports/clips/2026-12-28-daystar-street-signs-7f781ed/review.mp4)
 
 Both full v001 takes on `7f781ed92531` verified 10,646 frames each and completed the return. The right side adds `SD_TOWN_FIXES=lenses,signs,wires`. The comparison uses the street, store and walk-back markers and contains 1,260 frames with 42 seconds of audio. The differences are small at driving distance. The optional changes remain off.
+
+## [Town Drive · Florida houses and street cars](https://github.com/paulmalmquist/space_dragon/raw/lenovo/results/docs/reports/clips/2026-12-28-daystar-houses-cars-a7df2e7/review.mp4)
+
+**VERIFIED preview** on `a7df2e7e508a`, GUID `bb577cad40244f8186e5fcc7af954e09`. The Editor used `SD_TOWN_HOUSES=1`, `SD_TOWN_HOUSE_SOURCES=v1,tripo-v1` and `SD_TOWN_CARS=1`. Receipts confirm 83 houses from 23 variants, one traffic template and 56 parked vehicles. The control on the left used `-oldHouses -oldCars` in that same player. Both v001 takes passed all 10,646 frames. The six matched excerpts include leaving home and crossing the parking lot. The family vehicle remains unchanged.
+
+Eight standalone house tests and 191 Unity Town tests passed. The original scene checks counted preview geometry against the stock inventory and missed retained material references. The revised tests in `b7b1ae9a` check both sets without changing the player. All 17 passed. The different façades are most visible around 15 seconds. Many vehicles retain their original bodies. No all-model trial, per-lot approval or promotion to defaults.

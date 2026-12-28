@@ -1,0 +1,68 @@
+{
+  "commit": "a7df2e7e508a872930719ea1218565dbf995daff",
+  "codeWord": "DAYSTAR",
+  "engine": "Unity Windows",
+  "scene": "review",
+  "subject": "houses-cars",
+  "video": "review.mp4",
+  "sha256": "b10bb7e8ae0d0a0244070fbe901b1db82a91da55a1522df5f3af9c3a9bb3e3cc",
+  "madeAt": "2026-12-28T16:20:05.608Z",
+  "frames": 2070,
+  "fps": 30,
+  "audio": true,
+  "guid": "bb577cad40244f8186e5fcc7af954e09",
+  "spans": [
+    {
+      "marker": "front-door",
+      "seconds": 10,
+      "starts": [
+        179,
+        179
+      ]
+    },
+    {
+      "marker": "boarding",
+      "seconds": 8,
+      "starts": [
+        808,
+        808
+      ]
+    },
+    {
+      "marker": "street",
+      "seconds": 23,
+      "starts": [
+        1390,
+        1390
+      ]
+    },
+    {
+      "marker": "store",
+      "seconds": 8,
+      "starts": [
+        4405,
+        4405
+      ]
+    },
+    {
+      "marker": "walk-back",
+      "seconds": 12,
+      "starts": [
+        7313,
+        7313
+      ]
+    },
+    {
+      "marker": "reboarding",
+      "seconds": 8,
+      "starts": [
+        8158,
+        8158
+      ]
+    }
+  ],
+  "sourceSha256": [
+    "369631849c3a8d9f1c5526adc8233378b4d7fec58bb78e6237a71761aaba2e9c",
+    "dd73cde8e9b5dd4d79205b0b4eb928308b01b0a79d027cf1bae2a689a4fa06a9"
+  ]
+}
