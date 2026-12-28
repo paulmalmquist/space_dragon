@@ -2206,3 +2206,16 @@ Paul, the space-dragon channel, 11:19 PM ET on December 27:
 > Also the person jumping out of the dragon in dogfight doesn't look like the suit from the tutorial environment
 
 SD-169 · CONFIRMED request (real-looking houses and town); the designs, ranking and switches PROPOSED · [Receipt with old-beside-new pictures](../docs/reports/2026-12-28-town-realism/README.md), [the houses' source](../assets/source/houses/v1/README.md), master list TD-25 and TD-26, [prompt 19](../docs/plans/astra/19-visual-uplift-on-the-lenovo.md) parts G and H. Luke's arms and the boarding suit went to TETHER (prompt 22). The YouTube research (SD-166) is prompt 19 parts A to E, which the Lenovo hasn't run yet.
+
+## December 28, 2026 · The final boss is Morrow (SD-173)
+
+Paul, the space-dragon channel, 10:41 AM ET:
+
+> Final boss fight is against morrow with all 5 as adults with kids powers evolved. Lunas sticky goo has evolved into creating matter of any shape and size on command for example.  Coordinated attack of the space dragon vehicle (now back to a real organic dragon and the family flying around
+
+Then, 10:47 AM ET, asked how the sentence ended and which proposed grown-up powers should stay:
+
+> Just revise everything to fit the new vision. “Flying around” was the end… they are all battling morrow who is in a controlled area but can also fly. Thinking about it, the parents should be rescued by the kids in this act
+
+SD-173 · CONFIRMED (Morrow as the final boss, all five as adults, Luna's evolved power, the organic dragon, the coordinated attack, the controlled area, the kids rescuing the parents); the order of the act and the other grown-up powers PROPOSED · [Decision](../docs/decisions/2026-12-28-finale-against-morrow.md), [master list G15](../docs/plans/MASTER_LIST.md#g15--the-finale-morrow). Plan only: nothing is built until the story reaches it.
+

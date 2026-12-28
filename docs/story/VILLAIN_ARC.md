@@ -150,7 +150,8 @@ He escalates from a sound, to a story, to a voice, to a presence, to the final b
 | **A3-05** Farport | A whole city frozen mid-goodbye, because he couldn't bear goodbyes. His gaze sweeps the Departure Halls. | His world, seen whole |
 | **A3-06 → A3-08** The Rest Garden | He lies coiled over the broken seal, holding his own mother still, with the Hush crushed beneath him and the neighbor in a lawn chair at his side. Listen, Shelter, Heartnote. His note breaks, and he opens his eyes. | Defeated in song, not yet ended |
 | **A3-10** The Great Launch | Every traveler on Viera wakes and leaves at once, the thing he feared most. He rises. The final battle. | The last hold |
-| **A3-10 → A3-11** The Lodestar | He lets go of the Heartnote, but not of himself, and becomes a fixed star. | His ending |
+| **A3-10 → A3-11** The flight to Earth | He lets go of the Heartnote, but not of himself, and flees to Earth's Keep (revised December 28, [SD-173](../decisions/2026-12-28-finale-against-morrow.md)). | Beaten, not ended |
+| **Secret act** The Lodestar | Fought in person by all five, he lets go of himself and becomes a fixed star. | His ending |
 
 ## 7. Key scenes
 
@@ -272,7 +273,9 @@ The Lanemother rises beside them, enormous and awake, and says his name for the 
 
 He opens his jaws. The Heartnote flies free, up and out into every lane at once, and the Great Song **resolves** across the whole universe.
 
-But he has held for so long that he can no longer move. His scales stiffen into light. Slowly he rises off Viera into the sky and becomes a single star that never moves.
+**Revised December 28 ([SD-173](../decisions/2026-12-28-finale-against-morrow.md), PROPOSED).** He lets go of the Heartnote, but not of himself. Without it he is only gold and fear, and when his mother reaches for him he tears himself away and flees down the lanes to the last Keep still running, Earth's. What follows here, the star and its lines, now happens at the end of the secret act, after all five fight him in person.
+
+*Moved to the end of the secret act:* he has held for so long that he can no longer move. His scales stiffen into light. Slowly he rises into the sky and becomes a single star that never moves.
 
 > CALLER: "He always wanted them to steer by him."
 >
@@ -344,7 +347,7 @@ The owner's character document, summarized on draft PR #15 in `docs/story/archiv
 
 ## 13. Open decisions
 
-Settled by the owner's approval of this treatment on October 30: Morrow is the villain; the neighbor takes his offer at the Forge and turns back in the Garden; he ends as the Lodestar; the family's dragon is his likeness. Still open:
+Settled by the owner's approval of this treatment on October 30: Morrow is the villain; the neighbor takes his offer at the Forge and turns back in the Garden; he ends as the Lodestar; the family's dragon is his likeness. Settled December 28 (SD-173): he is the final boss of the secret act, fought in person, and becomes the Lodestar there. Still open:
 
 - What Vierans call him ("the Long Note" is a placeholder).
 - Rook as his herald.

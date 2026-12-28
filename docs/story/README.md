@@ -82,7 +82,7 @@ The suits and the dragon are made of **living material** (OWNER IDEA).
 - With no way home, the family flies the last lane through the Sweeper's fleet, re-tuning it at the Mooring Ring.
 - Their dragon, built in Morrow's likeness, hears him call it *brother* and goes still on landing. The family crosses a Farport frozen mid-goodbye on foot, and gets suit upgrades.
 - In the Rest Garden, Morrow lies coiled over his old seal. The neighbor turns back. The Hush is understood (Listen) and protected (Shelter), and the family's Heartnote, followed by a rest, breaks his note.
-- Upgrades become powers. In the Last Hold, Morrow lets go of the Heartnote and becomes the Lodestar. The family lands on Viera for good. A post-credits scene returns to the cul-de-sac.
+- Upgrades become powers. In the Last Hold, Morrow lets go of the Heartnote and flees to Earth; he becomes the Lodestar at the end of the secret act, after all five fight him there (SD-173). The family lands on Viera for good. A post-credits scene returns to the cul-de-sac.
 
 The retained [planet-missions source](PLANET_MISSIONS_AND_SOS_COMPOSITION.md) proposes Whisperwood/Tideglass, Stillheart and named-character arcs. Its composition idea is partly incorporated in the current Act II/III treatments, while its selectable middle group and Stillheart/Earth ending are superseded by confirmed linear/Viera direction. Candidate worlds and Tavi/Mox/Nera/Rook beats remain proposals; the named companion file remains absent from this checkout. See [the updated filing receipt](../reports/2026-10-29-planet-missions-filing.md) before combining the drafts. None of this later campaign is implemented.
 

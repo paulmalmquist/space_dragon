@@ -196,7 +196,7 @@ Moved from the Act II beat map on October 30, 2026; scene IDs follow [Act III](a
 | A3-07 Shelter | Protective action | 4 | Building | — |
 | A3-08 The Heartnote | Catharsis | 5 emotionally, 1 to play | The full SOS, then the Heartnote, then a rest, then every world's part. Then real silence as Morrow opens his eyes. | Your Own Note |
 | A3-09 Your Own Note | Joy, wonder | 2–3 | Each instrument blooms, then Five Powers resolves | — |
-| A3-10 The Last Hold | Epic battle, then grief and grace | 5 | The completed answer and the family's synth voices against his note; then only the Old Song; then his note resolving into the Lodestar's tone | Formation home |
+| A3-10 The Last Hold | Epic battle, then grief and grace | 5 | The completed answer and the family's synth voices against his note; then only the Old Song; his note resolving into the Lodestar's tone moves to the end of the secret act (SD-173) | Formation home |
 | A3-11 Formation home and the final landing | Joy, then home and warmth | 3 → 1 | The full song with rests, then the family theme with the Heartnote | — |
 
 ---
