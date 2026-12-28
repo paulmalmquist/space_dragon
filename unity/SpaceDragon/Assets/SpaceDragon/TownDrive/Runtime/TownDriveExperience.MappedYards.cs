@@ -68,6 +68,7 @@ namespace SpaceDragon.TownDrive.Runtime
             if (!pavement) pavement = MapFinish("B9B3A5");
 
             var cells = new Dictionary<Vector2Int, YardCell>();
+            var space = new PlantingSpace();
             var blocked = new Bounds[scenery.buildings.Length];
             for (int i = 0; i < blocked.Length; ++i)
             {
@@ -77,6 +78,7 @@ namespace SpaceDragon.TownDrive.Runtime
                 foreach (var point in outline) bounds.Encapsulate(MapPoint(point, 0));
                 bounds.Expand(1f);
                 blocked[i] = bounds;
+                space.Reserve(bounds);
             }
 
             // Use the existing Blender vegetation meshes, with their two authored
@@ -97,7 +99,7 @@ namespace SpaceDragon.TownDrive.Runtime
             }
             var garden = new GameObject("TownDrive.MappedGardens").transform;
             garden.SetParent(mapRoot, false);
-            int drives = 0, walks = 0;
+            int drives = 0, walks = 0, boxes = 0;
             foreach (Transform home in houses)
             {
                 var shell = home.Find("LOD0");
@@ -115,6 +117,8 @@ namespace SpaceDragon.TownDrive.Runtime
                     if (name.StartsWith("house.stucco-base") || name.StartsWith("TownDrive.House.house.stucco-base"))
                         wall = mesh.GetSubMesh(i).bounds;
                 }
+                bool scan = home.name.Contains(".tripo-");
+                if (scan) TripoFrontage(home.name,ref garage,ref door,ref wall);
                 Vector3 At(float x, float z) => home.localPosition + home.localRotation *
                     new Vector3(x * home.localScale.x, 0, z * home.localScale.z);
                 var key = new Vector2Int(Mathf.FloorToInt(home.localPosition.x / 100), Mathf.FloorToInt(home.localPosition.z / 100));
@@ -154,13 +158,14 @@ namespace SpaceDragon.TownDrive.Runtime
                             }
                         }
                         var instance = Instantiate(source, garden, false);
+                        space.Reserve(new Bounds(at,Vector3.one * 1.5f));
                         instance.localPosition = at;
                         instance.localRotation = home.localRotation * Quaternion.Euler(0, turn, 0);
                         instance.localScale = scale;
                         var group = instance.GetComponent<LODGroup>();
                         var levels = group.GetLODs();
-                        levels[0].screenRelativeTransitionHeight = low ? .065f : .20f;
-                        levels[1].screenRelativeTransitionHeight = low ? .017f : .042f;
+                        levels[0].screenRelativeTransitionHeight = low ? .13f : .34f;
+                        levels[1].screenRelativeTransitionHeight = low ? .05f : .085f;
                         group.SetLODs(levels);
                         group.RecalculateBounds();
                     }
@@ -182,8 +187,7 @@ namespace SpaceDragon.TownDrive.Runtime
                             Vector3.one * Pick(.86f,1.32f), false);
                 }
 
-                // Only a measured garage submesh warrants an apron. Single-material
-                // scans have no door marker, so never invent one from the bounding box.
+                // Use only a measured opening, never guess from the whole roof bounds.
                 if (garage.size.x < 2) continue;
                 var pieces = home.name.Split('.');
                 if (pieces.Length < 3 || !int.TryParse(pieces[2], out var owner)) continue;
@@ -212,10 +216,27 @@ namespace SpaceDragon.TownDrive.Runtime
                     cell.paved = true;
                 }
                 Slab(origin - front * .05f, origin + front * run, half, slope);
+                space.Road(origin, origin + front * run, half);
                 drives++;
-                if (door.size.x < .6f || run < 3.7f) continue;
-                var porch = At(door.center.x, wall.min.z);
-                var bend = origin + front * 2.5f;
+                if (run >= 6 && setback < 88 && owner%5 != 0)
+                {
+                    // The ground bed is 1.8 m deep. Leave the public sidewalk
+                    // clear and plant beside the garage, opposite the front walk.
+                    float garageSide = Vector3.Dot(side,right);
+                    var box = origin + side*(half+1.5f) + front*(run-5.85f + slope*garageSide*(half+1.5f));
+                    var street = route.Nearest(box.x,box.z);
+                    if (Clear(box,box,1.1f) &&
+                        street.distance > DriveRoute.RoadHalfWidth(route.Data.sections[street.sectionIndex])+5.41f &&
+                        PlaceStreetProp(mapRoot,"mailbox",box,home.localEulerAngles.y))
+                    {
+                        boxes++;
+                        space.Reserve(new Bounds(box,Vector3.one*2.6f));
+                    }
+                }
+                float bendDistance = scan ? Mathf.Max(2.5f,(garage.center.z-wall.min.z)*home.localScale.z + 2f) : 2.5f;
+                if (door.size.x < .6f || run < bendDistance+1.2f) continue;
+                var porch = At(door.center.x, scan ? door.center.z : wall.min.z);
+                var bend = origin + front * bendDistance;
                 var join = bend + side * Vector3.Dot(porch - bend, side);
                 var end = bend - side * half;
                 if (Vector3.Dot(end - join, side) < .7f ||
@@ -224,6 +245,9 @@ namespace SpaceDragon.TownDrive.Runtime
                 Slab(join + side * .58f, end, .58f, 0);
                 walks++;
             }
+
+            if (System.Environment.GetEnvironmentVariable("SD_TOWN_CANOPY") != "0")
+                PlantCorridor(route,scenery,space,houses);
 
             void Submit(Mesh mesh, Material material)
             {
@@ -236,13 +260,20 @@ namespace SpaceDragon.TownDrive.Runtime
                 r.sharedMaterial = material;
                 r.shadowCastingMode = ShadowCastingMode.Off;
                 r.receiveShadows = material != shade;
+                if (material == shade)
+                {
+                    var group = go.AddComponent<LODGroup>();
+                    group.SetLODs(new[] { new LOD(.075f, new Renderer[] { r }) });
+                    group.localReferencePoint = mesh.bounds.center;
+                    group.size = 10f;
+                }
             }
             foreach (var cell in cells.Values)
             {
                 if (shade) Submit(cell.Contacts(), shade);
                 if (cell.paved) Submit(cell.concrete.Mesh(), pavement);
             }
-            Debug.Log($"Town Drive mapped yards | {cells.Count} cells, {drives} driveways, {walks} walks, {garden.childCount} plants, concrete={pavement.name}", this);
+            Debug.Log($"Town Drive mapped yards | {cells.Count} cells, {drives} driveways, {walks} walks, {boxes} mailboxes, {garden.childCount} plants, concrete={pavement.name}", this);
         }
 
         // Intersect the garage's outward ray with the first road, then trim
@@ -271,12 +302,34 @@ namespace SpaceDragon.TownDrive.Runtime
                     run = edge; slope = skew; hit = road;
                 }
             }
-            if (hit == null || hit.width > 7 || run < 1.8f + half * Mathf.Abs(slope) || Mathf.Abs(slope) > .48f) return false;
+            // The driven roadway is omitted from scenery.roads. Project the garage
+            // onto its near edge only on undivided, two-way residential frontages.
+            // Le Chalet has one lane each way despite its arterial map tag.
+            var street = route.Nearest(origin.x, origin.z);
+            var section = route.Data.sections[street.sectionIndex];
+            bool onRoute = false;
+            if (!section.oneWay && section.lanes == 1 && section.medianWidth == 0 && section.postedMph <= 30)
+            {
+                var toward = new Vector3((float)street.x - origin.x, 0, (float)street.z - origin.z).normalized;
+                float alignment = Vector3.Dot(toward, front);
+                if (alignment > .90f)
+                {
+                    float length = (float)(street.distance - DriveRoute.RoadHalfWidth(section)) / alignment;
+                    if (length <= run)
+                    {
+                        run = length;
+                        slope = -Vector3.Dot(toward, right) / alignment;
+                        hit = null;
+                        onRoute = true;
+                    }
+                }
+            }
+            if ((!onRoute && (hit == null || hit.width > 7)) || run < 1.8f + half * Mathf.Abs(slope) || Mathf.Abs(slope) > .48f) return false;
             Vector3 end = origin + front * run;
             var nearest = route.Nearest(end.x, end.z);
             if (nearest.distance < DriveRoute.RoadHalfWidth(route.Data.sections[nearest.sectionIndex]) + 2)
             {
-                if (route.Data.sections[nearest.sectionIndex].character == "arterial") return false;
+                if (onRoute ? nearest.sectionIndex != street.sectionIndex : route.Data.sections[nearest.sectionIndex].character == "arterial") return false;
                 foreach (var turn in route.Data.turns)
                     if (nearest.s >= turn.approachS - 4 && nearest.s <= turn.exitS + 4) return false;
             }

@@ -81,6 +81,7 @@ namespace SpaceDragon.TownDrive.Editor
                 evidence.sources = sources;
                 Facts facts = null;
                 var variants = new List<TownDriveHouseKit.Variant>();
+                var finishes = new PlanFinishes();
                 foreach (string source in sources)
                 {
                     // 1. Bring each source's model in. v1 keeps the folder it always had.
@@ -103,7 +104,12 @@ namespace SpaceDragon.TownDrive.Editor
                     // 2. One kit entry per house, checked the right way round.
                     // A house the screenshot judge switched off stays out, unless SD_TOWN_HOUSES_TRY=all asks for every one.
                     bool all = Environment.GetEnvironmentVariable("SD_TOWN_HOUSES_TRY") == "all";
-                    variants.AddRange(some.variants.Where(v => all || !v.off).Select(v => Variant(prefab, v, evidence)));
+                    foreach (var fact in some.variants.Where(v => all || !v.off))
+                    {
+                        var variant = Variant(prefab, fact, evidence);
+                        if (source == "v1") finishes.Apply(variant);
+                        variants.Add(variant);
+                    }
                 }
                 // The street needs a compact and a standard house at least.
                 foreach (var size in new[] { "compact", "standard" })
@@ -249,6 +255,178 @@ namespace SpaceDragon.TownDrive.Editor
             var at = v.lod0.GetSubMesh(garage).bounds.center;
             if (at.x < 1 || at.z > -1) throw new InvalidDataException("house." + fact.name + " is turned the wrong way: its garage is at " + at);
             return v;
+        }
+
+        // Share these finishes across the 18 Blender plans and both detail levels. The
+        // Tripo scans use their own atlases. No per-lot textures or extra renderers.
+        sealed class PlanFinishes
+        {
+            readonly Dictionary<string, Material> shared = new Dictionary<string, Material>();
+            Texture2D plaster;
+
+            public void Apply(TownDriveHouseKit.Variant v)
+            {
+                Directory.CreateDirectory(Stage + "/Materials");
+                Directory.CreateDirectory(Stage + "/Meshes");
+                int garage = Array.FindIndex(v.materials0, m => m && TownDriveHouseKit.BaseName(m.name) == "house.garage");
+                // The v1 panel door has 32 raised panel boxes, the carriage door
+                // has only its eight window edges. Each open-backed box has five faces.
+                bool carriage = v.lod0.GetIndexCount(garage) < 32 * 5 * 6;
+                // Blender projects each raised panel separately in metres. Map the
+                // entire assembly in door space to line up with the far quad's 0..1 UV.
+                var near = Object.Instantiate(v.lod0);
+                near.name = "TownDrive.House." + v.name + ".LOD0";
+                var uv = near.uv;
+                var points = near.vertices;
+                var box = near.GetSubMesh(garage).bounds;
+                foreach (int i in near.GetTriangles(garage))
+                    uv[i] = new Vector2((points[i].x - box.min.x) / box.size.x, (points[i].y - box.min.y) / box.size.y);
+                near.uv = uv;
+                v.lod0 = Save(near, Stage + "/Meshes/" + v.name + ".facade.asset");
+                Finish(v.materials0, carriage, false);
+                Finish(v.materials1, carriage, true);
+            }
+
+            void Finish(Material[] materials, bool carriage, bool distant)
+            {
+                for (int i = 0; i < materials.Length; i++)
+                {
+                    var source = materials[i];
+                    if (!source) continue;
+                    string key = TownDriveHouseKit.BaseName(source.name);
+                    if (key == "house.garage" && carriage) key = "house.garage.001";
+                    if (key == "house.glass" && distant) key = "house.glass-far";
+                    if (!shared.TryGetValue(key, out var material))
+                    {
+                        switch (key)
+                        {
+                            case "house.stucco":
+                            case "house.stucco-base":
+                            case "house.band":
+                                if (!plaster) plaster = Plaster();
+                                material = new Material(source);
+                                material.SetTexture("baseColorTexture", plaster);
+                                material.SetFloat("normalTexture_scale", 1.45f);
+                                break;
+                            case "house.soffit":
+                                // The underside also blocks light through corrugated eaves.
+                                material = new Material(source);
+                                material.SetFloat("_Cull", 0);
+                                break;
+                            case "house.glass":
+                                // Preserve the real recessed blinds and room behind the near pane.
+                                material = new Material(source);
+                                material.SetColor("baseColorFactor", new Color(.34f, .43f, .48f, .48f));
+                                material.SetFloat("roughnessFactor", .16f);
+                                break;
+                            case "house.glass-far":
+                                // The distant openings lack a room, blinds and meeting rails.
+                                material = Lit(Map("Sash", 128, 128, Sash), .62f);
+                                break;
+                            case "house.garage":
+                            case "house.garage.001":
+                                material = Lit(Map(carriage ? "Carriage" : "Panels", 512, 256,
+                                    (u, v) => Garage(u, v, carriage)), .32f);
+                                break;
+                            default: continue;
+                        }
+                        material.name = key;
+                        material.enableInstancing = true;
+                        shared.Add(key, Keep(material));
+                    }
+                    materials[i] = shared[key];
+                }
+            }
+
+            static Material Lit(Texture2D map, float smoothness)
+            {
+                var m = new Material(Shader.Find("Universal Render Pipeline/Lit"));
+                m.SetTexture("_BaseMap", map);
+                m.SetFloat("_Smoothness", smoothness);
+                return m;
+            }
+
+            static float Edge(float x) => Mathf.Min(x, 1 - x);
+
+            static Color Sash(float u, float v)
+            {
+                if (Edge(u) < .04f || Edge(v) < .04f || Mathf.Abs(v - .53f) < .019f || Mathf.Abs(u - .5f) < .02f)
+                    return new Color(.77f, .77f, .73f);
+                return Color.Lerp(new Color(.19f, .215f, .23f), new Color(.33f, .39f, .43f), v);
+            }
+
+            static Color Garage(float u, float v, bool carriage)
+            {
+                // Align the folds with the four moving sections in houses.py.
+                float row = Mathf.Repeat(v * 4, 1);
+                float y = Edge(row);
+                float tone = .94f;
+                if (carriage && v > .75f)
+                {
+                    float x = Edge(Mathf.Repeat(u * 4, 1));
+                    if (x > .157f && row > .15f && row < .80f)
+                        return new Color(.21f, .27f, .31f);
+                }
+                else if (carriage)
+                {
+                    if (Edge(Mathf.Repeat(u * 30, 1)) < .052f) tone = .71f;
+                }
+                else
+                {
+                    float x = Edge(Mathf.Repeat(u * 8, 1));
+                    float inset = Mathf.Min(x - .082f, y - .124f);
+                    // Recess around each stamped panel. The physical panels
+                    // provide the highlights at close range.
+                    tone -= .27f * Mathf.Clamp01(1 - Mathf.Abs(inset) / .062f);
+                    if (inset > .065f) tone = .98f;
+                }
+                if (y < .022f) tone = .54f;
+                if (v < .019f || Edge(u) < .007f) tone = .29f;
+                return new Color(tone, tone, tone);
+            }
+
+            static Texture2D Plaster()
+            {
+                // Retain the scan's hue and registration with its original normal
+                // and roughness maps. Restore contrast lost to distance filtering.
+                var copy = new Texture2D(2, 2, TextureFormat.RGBA32, false);
+                try
+                {
+                    if (!copy.LoadImage(File.ReadAllBytes(Game + "/textures/stucco-color.jpg")))
+                        throw new InvalidDataException("Cannot read the v1 stucco scan.");
+                    var pixels = copy.GetPixels32();
+                    var mean = new Color(.844f, .827f, .815f);
+                    for (int i = 0; i < pixels.Length; i++)
+                        pixels[i] = mean + ((Color)pixels[i] - mean) * 2.4f;
+                    return SaveMap("Plaster", copy.width, copy.height, pixels, TextureWrapMode.Repeat);
+                }
+                finally { Object.DestroyImmediate(copy); }
+            }
+
+            static Texture2D Map(string name, int width, int height, Func<float, float, Color> sample)
+            {
+                var pixels = new Color32[width * height];
+                for (int y = 0; y < height; y++)
+                    for (int x = 0; x < width; x++)
+                        pixels[y * width + x] = sample((x + .5f) / width, (y + .5f) / height);
+                return SaveMap(name, width, height, pixels, TextureWrapMode.Clamp);
+            }
+
+            static Texture2D SaveMap(string name, int width, int height, Color32[] pixels, TextureWrapMode wrap)
+            {
+                string path = Stage + "/Materials/" + name + ".asset";
+                var map = AssetDatabase.LoadAssetAtPath<Texture2D>(path);
+                bool create = !map;
+                if (create) map = new Texture2D(width, height, TextureFormat.RGBA32, true, false) { name = name };
+                map.wrapMode = wrap;
+                map.filterMode = FilterMode.Trilinear;
+                map.anisoLevel = 4;
+                map.SetPixels32(pixels);
+                map.Apply(true);
+                if (create) AssetDatabase.CreateAsset(map, path);
+                else EditorUtility.SetDirty(map);
+                return map;
+            }
         }
 
         /// <summary>One mesh with one submesh per material under node, in node's own space.</summary>

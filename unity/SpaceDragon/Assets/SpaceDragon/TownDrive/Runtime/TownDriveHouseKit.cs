@@ -100,7 +100,7 @@ namespace SpaceDragon.TownDrive.Runtime
 
         /// <summary>One house with two levels of detail. yaw turns local -Z (the street side) to (-sin yaw, -cos yaw).</summary>
         public GameObject Place(Transform parent, string name, Vector3 position, float yaw, float scaleX, float scaleZ,
-            bool mirror, int variant, int palette, int roofTint, float lift)
+            bool mirror, int variant, int palette, int roofTint, float lift, bool onMap = false)
         {
             var v = variants[variant];
             var house = new GameObject(name);
@@ -109,9 +109,14 @@ namespace SpaceDragon.TownDrive.Runtime
             house.transform.localRotation = Quaternion.Euler(0, yaw * Mathf.Rad2Deg, 0);
             house.transform.localScale = new Vector3(mirror ? -scaleX : scaleX, 1, scaleZ);
             var near = Level(house, "LOD0", v.lod0, Tint(v, v.materials0, palette, roofTint), ShadowCastingMode.On);
-            var far = Level(house, "LOD1", v.lod1, Tint(v, v.materials1, palette, roofTint), ShadowCastingMode.On);
+            // The kit plans have many small trim submeshes. Drop the trim sooner
+            // on the long mapped streets. Keep single-material scans at full
+            // fidelity until the authored switch to avoid texture distortion.
+            bool detailedPlan = onMap && v.materials0.Length > 1;
+            var far = Level(house, "LOD1", v.lod1, Tint(v, v.materials1, palette, roofTint),
+                detailedPlan ? ShadowCastingMode.Off : ShadowCastingMode.On);
             var group = house.AddComponent<LODGroup>();
-            group.SetLODs(new[] { new LOD(lodNear, new Renderer[] { near }), new LOD(lodFar, new Renderer[] { far }) });
+            group.SetLODs(new[] { new LOD(detailedPlan ? Mathf.Max(.36f, lodNear) : lodNear, new Renderer[] { near }), new LOD(lodFar, new Renderer[] { far }) });
             group.RecalculateBounds();
             return house;
         }
@@ -171,7 +176,7 @@ namespace SpaceDragon.TownDrive.Runtime
                             : slot.colour == "door" ? p.door : slot.colour == "shutter" ? p.shutter : null;
                         if (c == null || c.Length < 3) break;
                         colour = new Color(Mathf.Min(1, c[0] * slot.factor), Mathf.Min(1, c[1] * slot.factor), Mathf.Min(1, c[2] * slot.factor));
-                        key = baseName + "|" + palette;
+                        key = baseName + "|" + palette + (baseName == "house.garage" ? "|" + m.name : "");
                         break;
                     }
                 }
@@ -209,7 +214,7 @@ namespace SpaceDragon.TownDrive.Runtime
                 foreach (var p in picks)
                 {
                     Place(root, "TownDrive.MappedHouse." + p.index + "." + variants[p.variant].name, new Vector3((float)p.x, 0, (float)p.z),
-                        (float)p.yaw, (float)p.scaleX, (float)p.scaleZ, p.mirror, p.variant, p.palette, p.roofTint, 0f);
+                        (float)p.yaw, (float)p.scaleX, (float)p.scaleZ, p.mirror, p.variant, p.palette, p.roofTint, 0f, onMap: true);
                     done.Add(p.index);
                     if (variants[p.variant].name.StartsWith("tripo-", StringComparison.Ordinal)) tripo++;
                 }

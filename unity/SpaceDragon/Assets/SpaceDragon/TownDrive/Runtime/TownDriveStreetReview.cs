@@ -110,6 +110,14 @@ namespace SpaceDragon.TownDrive.Runtime
                 views.Add(("16-le-chalet-wide", 12064.81, .75f));
                 views.Add(("17-jog-road-right", 6963.28, .89f));
                 views.Add((study, 18053.63, 1f));
+                // An additional windshield view for every section, including
+                // the stretches away from the fixed facade comparison cameras.
+                if (Array.IndexOf(Environment.GetCommandLineArgs(), "-townDistrictReview") >= 0)
+                    for (int i=0; i<route.Data.sections.Length; i++)
+                    {
+                        var section = route.Data.sections[i];
+                        views.Add(($"section-{i:D2}",(section.startS+section.endS)*.5,0f));
+                    }
             }
 #endif
 #if DEVELOPMENT_BUILD

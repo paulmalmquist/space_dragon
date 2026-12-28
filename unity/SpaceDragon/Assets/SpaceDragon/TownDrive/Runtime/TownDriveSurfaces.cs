@@ -22,6 +22,7 @@ namespace SpaceDragon.TownDrive.Runtime
         private readonly List<Material> slots = new List<Material>(16);
         private readonly Shader weather;
         private Texture2D variation, mineral, relief;
+        internal Texture2D StreetAggregate => variation ? variation : (variation = Tile("Street aggregate", Field(), true));
         private bool disposed;
 
         private readonly bool roadContrast;

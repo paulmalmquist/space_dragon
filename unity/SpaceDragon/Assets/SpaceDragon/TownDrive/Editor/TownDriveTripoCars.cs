@@ -31,11 +31,18 @@ namespace SpaceDragon.TownDrive.Editor
         [Serializable] sealed class KindCars { public string[] sedan = Array.Empty<string>(), suv = Array.Empty<string>(), van = Array.Empty<string>(); }
         [Serializable] sealed class Lod { public float near = .06f, far = .008f; }
         [Serializable] sealed class Facts { public FactCar[] cars = null; }
-        [Serializable] sealed class FactCar { public string name = null; public int lod0 = 0, lod1 = 0; public float width = 0, length = 0, height = 0; }
+        [Serializable] sealed class FactCar { public string name = null, nearMesh = null; public int lod0 = 0, lod1 = 0; public float width = 0, length = 0, height = 0; }
+
+        [Serializable] public sealed class BodyDetail
+        {
+            public string car, nearMesh, meshSha256, shader;
+            public int nearTriangles, farTriangles;
+        }
 
         [Serializable] public sealed class Evidence
         {
             public string result = "Off", reason = "", gltfSha256 = "", switchSha256 = "";
+            public BodyDetail[] details = Array.Empty<BodyDetail>();
             public int templates, parked;
             public string[] parkedCars = Array.Empty<string>();
         }
@@ -65,6 +72,15 @@ namespace SpaceDragon.TownDrive.Editor
                 Directory.CreateDirectory(models + "/textures");
                 Copy(Game + "/cars.gltf", models + "/cars.gltf");
                 Copy(Game + "/cars.bin", models + "/cars.bin");
+                bool tryAll = Environment.GetEnvironmentVariable("SD_TOWN_CARS_TRY") == "all";
+                var details = facts.cars.Where(f => !string.IsNullOrEmpty(f.nearMesh) && (tryAll || !sw.off.Contains(f.name))).ToArray();
+                foreach (var detail in details)
+                {
+                    string name = detail.nearMesh;
+                    if (name.Any(c => !char.IsLetterOrDigit(c) && c != '-')) throw new InvalidDataException("Unexpected traffic mesh name.");
+                    Copy(Game + "/" + name + ".bin", models + "/" + name + ".bin");
+                    Copy(Game + "/" + name + ".gltf", models + "/" + name + ".gltf");
+                }
                 foreach (string file in Directory.GetFiles(Game + "/textures")) Copy(file, models + "/textures/" + Path.GetFileName(file));
                 AssetDatabase.Refresh(ImportAssetOptions.ForceSynchronousImport);
                 string gltf = models + "/cars.gltf";
@@ -73,8 +89,9 @@ namespace SpaceDragon.TownDrive.Editor
                 evidence.gltfSha256 = TownDriveProject.HashFile(gltf);
                 var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(gltf) ?? throw new InvalidDataException("glTFast made no prefab for " + gltf);
                 var cars = facts.cars.ToDictionary(f => f.name, f => Load(prefab, f));
+                evidence.details = details.Select(f => FinishBody(cars[f.name], models, f.nearMesh)).ToArray();
                 // A car the screenshot judge switched off stays out, unless SD_TOWN_CARS_TRY=all asks for every one.
-                if (Environment.GetEnvironmentVariable("SD_TOWN_CARS_TRY") != "all")
+                if (!tryAll)
                     foreach (var list in new[] { sw.traffic, sw.parked })
                     {
                         list.sedan = list.sedan.Except(sw.off).ToArray();
@@ -201,6 +218,51 @@ namespace SpaceDragon.TownDrive.Editor
             var b = car.lod0.bounds;
             if (b.size.z < b.size.x * 1.6f) throw new InvalidDataException("car." + fact.name + " doesn't run along Z: " + b.size);
             return car;
+        }
+
+        // The Blender refinement keeps the same metres, pivot and UV atlas. Share
+        // one material and one near mesh across traffic and all parked copies.
+        static BodyDetail FinishBody(Car car, string models, string nearMesh)
+        {
+            string gltf = models + "/" + nearMesh + ".gltf";
+            TownDriveProject.ConfigureGltfImport(gltf, false);
+            var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(gltf);
+            var mesh = prefab.GetComponentsInChildren<MeshFilter>(true).Single().sharedMesh;
+            if (mesh.subMeshCount != 1 || car.materials0.Length != 1 || car.materials1.Length != 1 ||
+                Vector3.Distance(mesh.bounds.size, car.lod0.bounds.size) > .005f ||
+                Vector3.Distance(mesh.bounds.center, car.lod0.bounds.center) > .005f)
+                throw new InvalidDataException(nearMesh + " no longer matches the Tripo body or its paint atlas.");
+
+            // The original scan uses many mirrored UV islands. Light its continuous
+            // vertex normals directly, without a tangent-space normal map at the seams.
+            var scan = car.materials0[0];
+            var paint = scan.GetTexture("baseColorTexture");
+            var shader = Shader.Find("Universal Render Pipeline/Lit");
+            if (!paint || !shader) throw new InvalidDataException(nearMesh + " requires its paint atlas and URP Lit.");
+            string path = Stage + "/" + nearMesh + ".mat";
+            var finish = AssetDatabase.LoadAssetAtPath<Material>(path);
+            if (!finish)
+            {
+                finish = new Material(shader);
+                AssetDatabase.CreateAsset(finish, path);
+            }
+            finish.shader = shader;
+            finish.enableInstancing = true;
+            finish.SetTexture("_BaseMap", paint);
+            finish.SetColor("_BaseColor", scan.GetColor("baseColorFactor"));
+            finish.SetFloat("_Metallic", 0f);
+            finish.SetFloat("_Smoothness", .26f);
+            EditorUtility.SetDirty(finish);
+
+            car.lod0 = mesh;
+            car.materials0 = car.materials1 = new[] { finish };
+            return new BodyDetail
+            {
+                car = car.name, nearMesh = nearMesh, shader = shader.name,
+                meshSha256 = TownDriveProject.HashFile(models + "/" + nearMesh + ".bin"),
+                nearTriangles = (int)mesh.GetIndexCount(0) / 3,
+                farTriangles = (int)car.lod1.GetIndexCount(0) / 3
+            };
         }
 
         static Transform Find(Transform root, string name)

@@ -85,7 +85,7 @@ function Test-UnityOutput([string]$line) {
         $path -match ($generated + '(?:/[\w -]+)*\.meta$')) { return $true }
     # Town Drive stages external glTFs for both players. Accept only fresh
     # copies of the tracked kit inputs and Unity's adjacent importer files.
-    if ($line.StartsWith('??') -and $path -cmatch '^unity/SpaceDragon/Assets/SpaceDragon/TownDrive/Generated/(Houses/Models(?:-tripo-v1)?|TripoCars/Models)/((?:houses|cars)\.(?:bin|gltf)|textures/[\w.-]+\.(?:jpg|png))(\.meta)?$') {
+    if ($line.StartsWith('??') -and $path -cmatch '^unity/SpaceDragon/Assets/SpaceDragon/TownDrive/Generated/(Houses/Models(?:-tripo-v1)?|TripoCars/Models)/((?:houses|cars|(?:pickup|van|sedan)-v002)\.(?:bin|gltf)|textures/[\w.-]+\.(?:jpg|png))(\.meta)?$') {
         $source = switch ($Matches[1]) {
             'Houses/Models'          { 'assets/game/houses/v1' }
             'Houses/Models-tripo-v1' { 'assets/game/houses/tripo-v1' }

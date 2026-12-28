@@ -83,6 +83,7 @@ namespace SpaceDragon.TownDrive.Runtime
 
         void DisposeMappedRoad()
         {
+            RestorePalmettoAtmosphere();
             RestoreResidentialPanes();
             RestoreStreetHaze();
             if (mapRoot) Destroy(mapRoot.gameObject);
@@ -239,7 +240,8 @@ namespace SpaceDragon.TownDrive.Runtime
             }
             var walls = new[] { MapFinish("D7C1A6"), MapFinish("DAD5C6"), MapFinish("D2BE9F") };
             var roofs = new[] { MapFinish("7F6255"), MapFinish("AA6450"), MapFinish("756B66") };
-            var glass = facades ? PaneFinish() : MapFinish("4E6266");
+            var architecture = facades && Environment.GetEnvironmentVariable("SD_TOWN_ARCHITECTURE") != "0";
+            var glass = architecture ? FrontageMaterial(roofs) : facades ? PaneFinish() : MapFinish("4E6266");
             var near = facades ? Frontages(samples) : null;
             var relief = new Dictionary<Vector2Int, RoadTile>();
             if (facades)
@@ -275,6 +277,12 @@ namespace SpaceDragon.TownDrive.Runtime
                 {
                     var cell = FacadeCell(center);
                     if (!relief.TryGetValue(cell, out trim)) relief.Add(cell, trim = new RoadTile());
+                }
+                if (architecture)
+                {
+                    MappedFrontage(building, buildingIndex, center, area, route, wall, roof, windows, trim,
+                        variant == 2 ? 1.5f : 2.5f);
+                    continue;
                 }
                 Vector3 rise = Vector3.up * building.height;
                 Vector3 peak = center + rise + Vector3.up * (Math.Abs(area) < 900 ? 1.55f : .1f);

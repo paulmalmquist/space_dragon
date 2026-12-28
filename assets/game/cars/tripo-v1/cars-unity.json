@@ -15,5 +15,5 @@
     "near": 0.06,
     "far": 0.008
   },
-  "off": ["tripo-c00", "tripo-c01", "tripo-c02", "tripo-c04"]
+  "off": ["tripo-c02", "tripo-c04"]
 }

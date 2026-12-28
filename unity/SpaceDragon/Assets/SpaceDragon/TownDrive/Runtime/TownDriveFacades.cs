@@ -81,6 +81,108 @@ namespace SpaceDragon.TownDrive.Runtime
             return paneFinish;
         }
 
+        // Reuse the three metre-scaled roof scans from the existing neighbourhood.
+        // A stripped scan leaves its matte fallback in place.
+        Material FrontageMaterial(Material[] roofs)
+        {
+            foreach (var material in Resources.FindObjectsOfTypeAll<Material>())
+            {
+                switch (material.name)
+                {
+                    case "TownDrive.Art.RoofClay": roofs[0] = material; break;
+                    case "TownDrive.Art.RoofPale": roofs[1] = material; break;
+                    case "TownDrive.Art.RoofGrey": roofs[2] = material; break;
+                }
+            }
+            var sheet = MakeFrontageSheet();
+            var finish = new Material(Shader.Find("Universal Render Pipeline/Lit")) { name = "Town Drive · storefronts and arcades" };
+            mapAssets.Add(sheet);
+            mapAssets.Add(finish);
+            finish.SetTexture("_BaseMap", sheet);
+            finish.SetFloat("_Smoothness", .38f);
+            Debug.Log($"Town Drive frontage | {roofs[0].name}, {roofs[1].name}, {roofs[2].name}", this);
+            return finish;
+        }
+
+        // Seven framed panels and one cell of trim swatches share one draw per
+        // map tile. The windows are opaque, with the interior behind the glass
+        // baked into the mip chain. Leave the four original casements untouched.
+        enum Accent { Linen, Sand, Clay, Pewter, Bronze, Pine, Sea, Brick,
+            Soffit, Reveal, Paving, Stone, Copper, Chalk, Shade, Leaf }
+
+        static Vector2 Swatch(Accent tone)
+        {
+            int chip = (int)tone;
+            return new Vector2((3 + ((chip & 3) + .5f) * .25f) * .25f, (1 + ((chip >> 2) + .5f) * .25f) * .5f);
+        }
+
+        static Rect FrontagePane(int cell) =>
+            new Rect(((cell & 3) + .055f) * .25f, ((cell >> 2) + .055f) * .5f, .89f * .25f, .89f * .5f);
+
+        static Texture2D MakeFrontageSheet()
+        {
+            const int size = 128, width = size * 4;
+            var texture = new Texture2D(width, size * 2, TextureFormat.RGBA32, true, false)
+            {
+                name = "Arcade glass and trim", filterMode = FilterMode.Trilinear,
+                wrapMode = TextureWrapMode.Clamp, anisoLevel = 4
+            };
+            var chips = new[] { 0xeee5ce, 0xd6c7ae, 0xb66d4c, 0x646f71, 0x574637, 0x28554d, 0x446c72, 0x924c3c,
+                0xbfb4a2, 0x73695a, 0xc9c1af, 0x978972, 0xbd9567, 0xf1ecdf, 0x333637, 0x48693f };
+            var pixels = new Color32[width * size * 2];
+            for (int cell = 0; cell < 8; cell++)
+            for (int i = 0; i < size; i++)
+            {
+                float u = (i - 7) / 113f;
+                float side = Mathf.Min(u, 1-u), centre = Mathf.Abs(u-.5f);
+                float folds = Mathf.Cos(u * 103f + cell);
+                float trees = .35f + .064f * Mathf.Sin(16*u + cell) + .028f * Mathf.Sin(42*u) + .019f * Mathf.Sin(132*u);
+                for (int j = 0; j < size; j++)
+                {
+                    int index = (j + (cell >> 2) * size) * width + (cell & 3) * size + i;
+                    if (cell == 7)
+                    {
+                        int chip = chips[i / 32 + j / 32 * 4];
+                        pixels[index] = new Color32((byte)(chip >> 16), (byte)(chip >> 8), (byte)chip, 255);
+                        continue;
+                    }
+                    float v = (j - 7) / 113f;
+                    bool door = cell == 6, shop = cell >= 3;
+                    var metal = shop ? new Color32(55, 60, 57, 255) : new Color32(206, 201, 179, 255);
+                    float end = Mathf.Min(v, 1 - v);
+                    if (side < .036f || end < .041f || centre < .013f ||
+                        Mathf.Abs(v - (shop ? .784f : .53f)) < .013f || (cell == 2 && Mathf.Abs(side-.24f)<.009f))
+                    {
+                        pixels[index] = metal;
+                        continue;
+                    }
+                    // Reflected sky, a broken tree line and a shaded room.
+                    Color glass = Color.Lerp(new Color32(32,49,53,255), new Color32(126,163,178,255), v*v);
+                    if (v < trees) glass = Color.Lerp(glass, new Color32(31,45,36,255), .56f);
+                    if (cell == 0 && side < .21f + .34f*(v-.44f)*(v-.44f))
+                        glass = Color.Lerp(new Color32(116,111,98,255), new Color32(206,200,176,255), .5f+.4f*folds);
+                    if ((cell == 1 && v > .28f) || (cell == 4 && v > .57f && v < .76f))
+                        glass = Color.Lerp(new Color32(78,87,82,255), new Color32(169,170,150,255), Mathf.Repeat(v*19,1));
+                    if (cell == 5 && v < .4f)
+                    {
+                        float shelf = Mathf.Repeat(v*7, 1);
+                        if (shelf < .12f) glass *= .59f;
+                        else if (shelf < .83f && Mathf.Repeat(u*13,1) < .86f)
+                            glass = Color.Lerp(glass, new Color32(171,140,93,255), .21f + .13f*folds);
+                    }
+                    if (door && (v < .11f || centre < .032f)) glass = metal;
+                    if (door && v > .31f && v < .55f && Mathf.Abs(centre-.073f) < .011f)
+                        glass = new Color32(194,190,171,255);
+                    glass *= Mathf.Lerp(.48f, 1, 12 * Mathf.Min(side-.036f,.96f-v));
+                    glass.a = 1;
+                    pixels[index] = glass;
+                }
+            }
+            texture.SetPixels32(pixels);
+            texture.Apply(true, true);
+            return texture;
+        }
+
         void InstallResidentialPanes(GameObject world)
         {
             Transform block = world.transform.Find("TownDrive.ResidentialArt");
@@ -124,10 +226,10 @@ namespace SpaceDragon.TownDrive.Runtime
         static Vector2Int FacadeCell(Vector3 p) =>
             new Vector2Int(Mathf.FloorToInt(p.x / 40f), Mathf.FloorToInt(p.z / 40f));
 
-        static void ProjectingTrim(RoadTile batch, Vector3 a, Vector3 b, float height, Vector3 depth)
+        static void ProjectingTrim(RoadTile batch, Vector3 a, Vector3 b, float height, Vector3 depth, Vector2? sample = null)
         {
             Vector3 up = Vector3.up * height, c = a + depth, d = b + depth;
-            var swatch = new Vector2(.125f,.985f);
+            var swatch = sample ?? new Vector2(.125f,.985f);
             void Face(Vector3 p, Vector3 q, Vector3 r, Vector3 s) =>
                 batch.Quad(p,q,r,s,swatch,swatch,swatch,swatch);
             Face(c,d,d+up,c+up);

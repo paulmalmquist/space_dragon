@@ -1,0 +1,54 @@
+{
+  "date": "2026-12-28",
+  "source": "Tripo Studio text-to-model for Space Dragon Town Drive. See tools/tripo/streetscape.py for the Blender export.",
+  "models": [
+    {
+      "key": "mailbox",
+      "family": "hd",
+      "model_version": "v3.5-20261108",
+      "texture": true,
+      "texture_quality": "standard",
+      "pbr": true,
+      "delight": true,
+      "face_limit": 6500,
+      "idempotency_key": "sd-palmetto-mailbox-native-20261228-01",
+      "prompt_text": "One photorealistic South Florida suburban curbside mailbox on a traditional white painted square timber post with a diagonal wooden support, standing in a small oval bed of dark brown pine mulch with a few low green variegated croton leaves, a clump of yellow-green ornamental grass and tiny pink vinca flowers around its base. The mailbox is a closed rounded-top classic American rural mailbox, satin charcoal painted metal, thin red mail flag on the side, subtle hardware, subtle weathering and galvanized hinge, correct proportions for a suburban driveway. Tall white post and dark mailbox stand clearly above the low landscaping. Full complete standalone street prop viewed three quarters from the front. Realistic outdoor PBR game asset with accurate scale and clean geometry. No letters, no words, no numbers, no logos, no person, no house, no ground plane beyond the small narrow mulch bed.",
+      "source_model_id": "01a2bed1-7d15-71f2-b2e3-71fcf873883f",
+      "task_id": "01a2bed0-488e-732e-855b-941828a7aa6b",
+      "export_id": "01a2bed1-9005-7464-a32f-89db63e1c021",
+      "sha256": "18777e9175a02cf757480f4b90e92c29a28de00e1d42a355ca7eb02220a483e1"
+    },
+    {
+      "key": "shelter",
+      "family": "hd",
+      "model_version": "v3.5-20261108",
+      "texture": true,
+      "texture_quality": "standard",
+      "pbr": true,
+      "delight": true,
+      "face_limit": 11500,
+      "idempotency_key": "sd-palmetto-busshelter-20261228-01",
+      "prompt_text": "A single realistic South Florida neighborhood transit bus stop shelter seen from the open front. A small freestanding municipal street furniture structure with a gently curved dark sea-green standing-seam metal canopy on four dark bronze powder-coated metal columns, an open front and open sides, a cream perforated metal mesh rear screen, a long ribbed dark green bench seat for three, metal armrests, detailed fasteners, baseplates and trim, slight sun fading and water marks. A small simple aqua and white geometric wave pattern on the rear screen. Typical proportions about 3.8 metres wide by 1.6 metres deep by 2.6 metres high. Complete standalone structure with four feet resting on the same ground level, isolated, physically realistic outdoor PBR game asset with straight architecture. No sign, no writing, no text, no logos, no advertisements, no people, no road, no terrain, no surroundings, no background.",
+      "source_model_id": "01a2bed4-958e-737c-9173-0e6cfae8beb4",
+      "task_id": "01a2bed3-5bb6-7bd9-b870-efefc8c1c0f2",
+      "export_id": "01a2bed4-a34f-7a6e-8343-e005cfd6cf5f",
+      "sha256": "a5c4788035095989fa89a34f963e0e0d2095a60f831a525f43c621721b0cfc78"
+    },
+    {
+      "key": "hydrant",
+      "family": "hd",
+      "model_version": "v3.5-20261108",
+      "texture": true,
+      "texture_quality": "standard",
+      "pbr": true,
+      "delight": true,
+      "face_limit": 4100,
+      "idempotency_key": "sd-palmetto-hydrant-20261228-01",
+      "prompt_text": "Single realistic Florida suburban American dry barrel fire hydrant, medium sun-faded yellow painted cast iron with a slightly weathered sea blue domed bonnet, two opposing side caps with chains and a single larger front cap, bronze top nut and a ring of steel bolts on both flanges. Flared base flange sits level at ground. Authentic gritty powder coat on sand-cast iron, subtle tiny flecks of chipped paint with a little oxidation, accurate municipal scale, photoreal 3D game asset. Isolated whole object. No text, no numbers, no logos, no surroundings, no ground, no grass, no pavement, no water.",
+      "source_model_id": "01a2bed6-0065-7c4f-992a-1a1e17c0d7f6",
+      "task_id": "01a2bed4-f019-737f-8980-22539a3d7c3d",
+      "export_id": "01a2bed6-1a4c-747a-9761-bee8e227614d",
+      "sha256": "bb1e24f7816026efbeebbddf60856e3461a7274bf663b123d8ecfa7385d68b89"
+    }
+  ]
+}

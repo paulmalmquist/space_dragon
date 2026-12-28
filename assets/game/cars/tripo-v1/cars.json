@@ -5,22 +5,24 @@
   {
    "name": "tripo-c00",
    "kind": "van",
+   "nearMesh": "van-v002",
    "lod0": 12821,
    "lod1": 700,
    "width": 1.95,
    "length": 5.15,
    "height": 1.78,
-   "off": true
+   "off": false
   },
   {
    "name": "tripo-c01",
    "kind": "sedan",
+   "nearMesh": "sedan-v002",
    "lod0": 11720,
    "lod1": 700,
    "width": 1.85,
    "length": 4.85,
    "height": 1.45,
-   "off": true
+   "off": false
   },
   {
    "name": "tripo-c02",
@@ -35,6 +37,7 @@
   {
    "name": "tripo-c03",
    "kind": "suv",
+   "nearMesh": "pickup-v002",
    "lod0": 11074,
    "lod1": 700,
    "width": 2.0,

@@ -237,6 +237,7 @@ namespace SpaceDragon.TownDrive.Runtime
             var shader = Resources.Load<Shader>("TownDriveVerge");
             if (!shader) return;
             var paint = new Material(shader);
+            if (mapped) vergeMaterial = paint;
             mapAssets.Add(paint);
             var random = new System.Random(159);
             var stops = route.Data.prologueStops;
@@ -274,8 +275,35 @@ namespace SpaceDragon.TownDrive.Runtime
                             if (!median)
                             {
                                 Strip(2.45f,0,2.47f,.146f,0xAAAA98);
-                                Strip(2.47f,.146f,4.47f,.146f,random.Next(3)==0 ? 0xC6C3B5 : 0xD2CFC3);
+                                int tone = random.Next(3)==0 ? 0xBCB9AD : 0xC9C6B8;
+                                Strip(2.47f,.146f,4.47f,.146f,tone);
                                 Strip(4.47f,.146f,4.5f,0,0xAAA89D);
+                                if (mapped)
+                                {
+                                    // Poured panels have saw cuts, narrow bevels and runoff at the grass edge.
+                                    Strip(4.37f,.147f,4.47f,.147f,0xA7A494);
+                                    Strip(2.47f,.147f,2.53f,.147f,0xADA998);
+                                    Vector3 At(float t,float d,float y) => Vector3.Lerp(MapPosition(p,side*(width+d),y),
+                                        MapPosition(q,side*(width+d),y),t);
+                                    for(int k=0;k<4;k++)
+                                    {
+                                        float t = .25f*k;
+                                        tile.Face(At(t,2.47f,.151f),At(t+.003f,2.47f,.151f),
+                                            At(t+.003f,4.47f,.151f),At(t,4.47f,.151f),0x817E72);
+                                    }
+                                    // Drain lids along the gutter, clear of the lane.
+                                    if (((int)s/8)%7 == 3)
+                                    {
+                                        tile.Face(At(.36f,-.205f,.078f),At(.48f,-.205f,.078f),
+                                            At(.48f,.25f,.078f),At(.36f,.25f,.078f),0x393B37);
+                                        for(int k=0;k<11;k++)
+                                        {
+                                            float t=.365f+k*.01025f;
+                                            tile.Face(At(t,-.185f,.083f),At(t+.005f,-.185f,.083f),
+                                                At(t+.005f,.23f,.083f),At(t,.23f,.083f),0x696860);
+                                        }
+                                    }
+                                }
                             }
                         }
                         if (median) continue;
@@ -289,6 +317,21 @@ namespace SpaceDragon.TownDrive.Runtime
                         {
                             Vector3 pole = MapPosition(p,width+1.7f,0), top = pole + Vector3.up*9;
                             tile.Rod(pole,top,.123f,0x746C61);
+                            var cross = MapPosition(p,width+2.8f,8.35f);
+                            var tip = MapPosition(p,width+.6f,8.35f);
+                            tile.Rod(tip,cross,.065f,0x716150);
+                            tile.Rod(tip,top-Vector3.up*1.14f,.026f,0x5F574B);
+                            tile.Rod(cross,top-Vector3.up*1.14f,.026f,0x5F574B);
+                            foreach (var point in new[]{tip,cross}) tile.Rod(point,point+Vector3.up*.23f,.068f,0x43545A);
+                            if ((int)s % 80 == 0)
+                            {
+                                var arm = MapPosition(p,width-.35f,8.07f);
+                                var light = MapPosition(p,width-1.67f,8.16f);
+                                tile.Rod(top-Vector3.up*1.84f,arm,.051f,0x8A8B82);
+                                tile.Rod(arm,light,.063f,0xA09F96);
+                                tile.Rod(light,MapPosition(p,width-2.5f,8.16f),.154f,0x7F8281);
+                                tile.Rod(light-Vector3.up*.12f,MapPosition(p,width-2.45f,8.04f),.083f,0xD6D8CD);
+                            }
                             if (prevPole.HasValue && (prevPole.Value-top).sqrMagnitude < 46*46)
                             {
                                 Vector3 a = prevPole.Value;

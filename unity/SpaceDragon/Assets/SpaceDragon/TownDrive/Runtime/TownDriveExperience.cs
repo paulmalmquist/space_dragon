@@ -196,11 +196,16 @@ namespace SpaceDragon.TownDrive.Runtime
                 BuildStorefront();
                 InstallMap(data);
                 surfaces = new TownDriveSurfaces(transform, roadLook.Contrast);
+                if (data.schemaVersion == 2)
+                {
+                    InstallPavementWear(simulation.Route, surfaces.StreetAggregate);
+                }
                 streetscape = new TownDriveStreetscape(transform, session.Simulation.Route, GardenOrigin);
                 planting = new TownDrivePlanting(transform, session.Simulation.Route);
                 roadSound = new TownDriveRoadSound(transform, driveCamera.transform);
                 lightPass = new TownDriveLightPass(transform, playerRoot, driveCamera.transform,
                     roadLook.Contrast && session.Afternoon != null);
+                if (data.schemaVersion == 2) InstallPalmettoAtmosphere();
                 wildlife = new TownDriveWildlife(transform, session.Simulation.Route);
                 if (session.Afternoon == null)
                 {
