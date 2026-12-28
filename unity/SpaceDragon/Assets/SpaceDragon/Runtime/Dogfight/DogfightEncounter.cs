@@ -693,6 +693,7 @@ namespace SpaceDragon.Dogfight
             {
                 if(!salvageVisuals.TryGetValue(item.Id,out Transform visual)){visual=Primitive("Recoverable salvage "+item.Id,PrimitiveType.Cube,SalvageMaterial,Vector3.one*2.4f);salvageVisuals.Add(item.Id,visual);}
                 visual.position=item.Position;visual.rotation=Quaternion.Euler(item.Age*18,item.Age*27,25);
+                if(closeBreakup)visual.gameObject.SetActive(item.Age>tuning.KillFlashSeconds+tuning.KillBreakupSeconds);
             }
         }
         void BuildAsteroids()

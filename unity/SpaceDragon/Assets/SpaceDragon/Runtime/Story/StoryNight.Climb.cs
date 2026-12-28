@@ -306,7 +306,7 @@ namespace SpaceDragon.FirstContact
             var way = new[] { land, new Vector3(8.62f, 0, -.55f), new Vector3(7.75f, 0, .62f), new Vector3(6.25f, 0, 1.15f), new Vector3(LukeSpot.x + .55f, 0, LukeSpot.z - .05f) };
             float far = 0, total = Length(way);
             Vector3 eye = luke.root.position;
-            Cut(() => { eye = Vector3.Lerp(eye, luke.root.position, 1 - Mathf.Exp(-5 * step)); return new View(new Vector3(6.35f, .62f, 2.25f), eye + Vector3.up * .40f, 48); }, .7f);
+            Cut(() => { eye = Vector3.Lerp(eye, luke.root.position, 1 - Mathf.Exp(-5 * step)); return StoryEye.KeepHeads ? new View(new Vector3(5.62f, 1.02f, 2.62f), eye + Vector3.up * .72f, 50) : new View(new Vector3(6.35f, .62f, 2.25f), eye + Vector3.up * .40f, 48); }, .7f);
             luke.Feel("smile", 1); Watch(luke, paul);
             bool said = false, not = false;
             while (far < total)
@@ -340,11 +340,22 @@ namespace SpaceDragon.FirstContact
         private MeshRenderer puddle, slick; private Material puddlePaint, slickPaint; private Mesh slickMesh; private float pink;
         private static readonly Vector3[] SlideWay = { new Vector3(3.78f, 0, 1.02f), new Vector3(4.05f, 0, 1.55f), new Vector3(4.45f, 0, 2.05f), new Vector3(4.72f, 0, 2.52f), new Vector3(4.86f, 0, 2.86f) };
         private const int SlickSteps = 40;
+        private bool goo; private float slid; private readonly List<Vector3> gooAt = new List<Vector3>(); private readonly List<int> gooFaces = new List<int>();
+        private Color wet = new Color(.86f, .17f, .43f), wetGlow = new Color(.30f, .04f, .13f);
 
         private void BuildPuddle()
         {
             puddlePaint = paint.Lit("Story.puddle", new Color(.030f, .040f, .058f), Color.black, .97f);
             var v = new List<Vector3>(); var f = new List<int>(); const int n = 48;
+            if (StoryEye.RoundPuddle)
+            {
+                wet = new Color(.80f, .20f, .47f); wetGlow = new Color(.17f, .03f, .08f);
+                StoryGoo.Pool(new Vector3(Pool.x, Grass(Pool.x, Pool.z), Pool.z), a => new Vector2(.60f * Mathf.Cos(a), .46f * Mathf.Sin(a)) * (1 + .13f * Mathf.Sin(a * 3 + 1) + .07f * Mathf.Sin(a * 5 + 2)), v, f);
+                puddle = Sheet("Story.puddle", v, f, puddlePaint, out _); slickPaint = paint.Lit("Story.slick", wet, wetGlow, .93f);
+                Goo(slid = Length(SlideWay)); slick = Sheet("Story.slick", gooAt, gooFaces, slickPaint, out slickMesh); slickMesh.MarkDynamic(); goo = true;
+                puddle.enabled = slick.enabled = false;
+                return;
+            }
             v.Add(new Vector3(Pool.x, Grass(Pool.x, Pool.z) + .012f, Pool.z));
             for (int i = 0; i < n; i++)
             {
@@ -365,16 +376,27 @@ namespace SpaceDragon.FirstContact
             slick = Sheet("Story.slick", v, f, slickPaint, out slickMesh);
             puddle.enabled = slick.enabled = false;
         }
+        private void Goo(float length)
+        {
+            gooAt.Clear(); gooFaces.Clear();
+            StoryGoo.Trail(s => { var at = Along(SlideWay, s, out var way); return (at, Vector3.Cross(Vector3.up, way)); }, length, Grass, gooAt, gooFaces);
+        }
         private void Slick(float much)
         {
             slick.enabled = much > 0;
+            if (goo)
+            {
+                float length = Length(SlideWay) * Mathf.Clamp01(much); if (length <= 0 || length == slid) return;
+                Goo(slid = length); slickMesh.Clear(); slickMesh.SetVertices(gooAt); slickMesh.SetTriangles(gooFaces, 0); slickMesh.RecalculateNormals(); slickMesh.RecalculateBounds();
+                return;
+            }
             int quads = Mathf.Clamp(Mathf.CeilToInt(much * SlickSteps), 0, SlickSteps);
             slickMesh.SetSubMesh(0, new UnityEngine.Rendering.SubMeshDescriptor(0, quads * 12));
         }
         private void PuddleLook()
         {
-            puddlePaint.SetColor("_BaseColor", Color.Lerp(new Color(.030f, .040f, .058f), new Color(.86f, .17f, .43f), pink));
-            puddlePaint.SetColor("_EmissionColor", new Color(.30f, .04f, .13f) * pink);
+            puddlePaint.SetColor("_BaseColor", Color.Lerp(new Color(.030f, .040f, .058f), wet, pink));
+            puddlePaint.SetColor("_EmissionColor", wetGlow * pink); if (goo) puddlePaint.SetFloat("_Smoothness", Mathf.Lerp(.97f, .93f, pink));
         }
 
         private float ripple = 9;
@@ -459,7 +481,9 @@ namespace SpaceDragon.FirstContact
             fx.Burst(luna.Bone("Spine1").position, 36, Rose * 1.2f, 1.8f, .012f, .7f, .6f, 2.5f, .04f);
             yield return Wait(.25f);
             Watch(luna, maria);
-            Cut(() => new View(new Vector3(5.92f, .50f, 2.02f), luna.Bone("Spine2").position + new Vector3(-.12f, .06f, 0), 42), .5f);
+            // Her new suit is the subject, with her sister whole beside her. Her parents, behind, show only to the waist.
+            if (StoryEye.KeepHeads) Cut(() => new View(new Vector3(5.92f, .50f, 2.02f), luna.Bone("Spine2").position + new Vector3(-.10f, -.02f, -.11f), 40), .5f);
+            else Cut(() => new View(new Vector3(5.92f, .50f, 2.02f), luna.Bone("Spine2").position + new Vector3(-.12f, .06f, 0), 42), .5f);
             yield return Say("u06", .35f);
             // Up she gets, and then she hears it.
             luna.leftFoot.Rest(); luna.rightFoot.Rest();

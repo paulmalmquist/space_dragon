@@ -36,11 +36,17 @@ namespace SpaceDragon.Dogfight
         public float MaxRunSeconds = 30f;
         /// <summary>How quickly the member turns to face where they're going (1/s).</summary>
         public float FacingResponse = 6f;
+        /// <summary>On: the member starts to brake early enough for the thrusters' lag, so they stop at the latch and at the
+        /// hatch. Off: the old approach, which flew about 9 m past both and drifted back.</summary>
+        public bool BrakeEarly = true;
+        /// <summary>With BrakeEarly: how firmly the last metres close (1/s), and how far ahead the member looks at
+        /// their own speed (s). Together they arrive at walking pace, about two seconds from full speed.</summary>
+        public float ArriveGain = 3f, ArriveLead = .28f;
 
         internal void Validate()
         {
             float[] positive = { DeployPush, DeploySeconds, FlySpeed, Response, DockRange, DockGain, LatchDistance, DismantleSeconds,
-                HelpSeconds, HelpRate, ReturnSpeed, BoardRange, BoardGain, AboardDistance, BoardSeconds, MaxRunSeconds, FacingResponse };
+                HelpSeconds, HelpRate, ReturnSpeed, BoardRange, BoardGain, AboardDistance, BoardSeconds, MaxRunSeconds, FacingResponse, ArriveGain, ArriveLead };
             foreach (float value in positive)
                 if (!FlightState.Finite(value) || value <= 0) throw new ArgumentException("Boarding tuning needs finite, positive values.");
             if (!FlightState.Finite(SteerSpeed) || SteerSpeed < 0 || LatchDistance >= DockRange || AboardDistance >= BoardRange)
@@ -89,8 +95,9 @@ namespace SpaceDragon.Dogfight
     {
         public readonly BoardingTuning Tuning;
         readonly Dictionary<string, float> progressByTarget = new Dictionary<string, float>();
-        Vector3 acceleration, facing = Vector3.forward, dragonVelocity;
+        Vector3 acceleration, facing = Vector3.forward, dragonVelocity, targetVelocity;
         float phaseTime, runTime, idle;
+        bool targetKnown;
 
         public BoardingPhase Phase { get; private set; } = BoardingPhase.Aboard;
         public string Member { get; private set; } = "";
@@ -118,7 +125,7 @@ namespace SpaceDragon.Dogfight
             if (Phase != BoardingPhase.Aboard || string.IsNullOrWhiteSpace(member) || string.IsNullOrWhiteSpace(targetId) || !Finite(dragon.Position) || !Finite(dragon.Velocity)) return false;
             Member = member; TargetId = targetId; Helped = false;
             Position = dragon.Hatch(Tuning);
-            Velocity = dragonVelocity = dragon.Velocity; acceleration = Vector3.zero;
+            Velocity = dragonVelocity = dragon.Velocity; acceleration = Vector3.zero; targetKnown = false;
             facing = dragon.Rotation * Vector3.forward;
             Enter(BoardingPhase.Deploying); runTime = 0; idle = 0; Runs++;
             return true;
@@ -140,6 +147,9 @@ namespace SpaceDragon.Dogfight
             Vector3 dragonLead = (dragon.Velocity - dragonVelocity) / dt * (2 / Tuning.Response);
             dragonVelocity = dragon.Velocity;
             bool targetHere = target.HasValue && target.Value.Alive && target.Value.Id == TargetId && Finite(target.Value.Position) && Finite(target.Value.Velocity);
+            // The same for a fighter that turns. Without it the member trails its latch by metres.
+            Vector3 targetLead = Tuning.BrakeEarly && targetHere && targetKnown ? (target.Value.Velocity - targetVelocity) / dt * (2 / Tuning.Response) : Vector3.zero;
+            if (targetKnown = targetHere) targetVelocity = target.Value.Velocity;
             if (input.Recall) Recall();
             if (!targetHere && Phase >= BoardingPhase.Flying && Phase <= BoardingPhase.Dismantling) Enter(BoardingPhase.Returning);
             if (runTime > Tuning.MaxRunSeconds && Phase >= BoardingPhase.Deploying && Phase <= BoardingPhase.Dismantling) Enter(BoardingPhase.Returning);
@@ -154,21 +164,23 @@ namespace SpaceDragon.Dogfight
                     break;
                 case BoardingPhase.Flying:
                 {
-                    var t = target.Value; Vector3 latch = Latch(t), toward = latch - Position;
+                    var t = target.Value; Vector3 toward = Gap(Latch(t), t.Velocity, dt);
                     float distance = toward.magnitude;
                     if (distance <= Tuning.DockRange) { Enter(BoardingPhase.Docking); goto case BoardingPhase.Docking; }
                     Vector3 direction = toward / distance, right = Vector3.Cross(Vector3.up, direction), up;
                     if (right.sqrMagnitude < 1e-4f) right = Vector3.right;
                     right = right.normalized; up = Vector3.Cross(direction, right);
                     Vector2 steer = Vector2.ClampMagnitude(Finite(input.Steer) ? input.Steer : Vector2.zero, 1);
-                    desired = t.Velocity + direction * Tuning.FlySpeed + (right * steer.x + up * steer.y) * Tuning.SteerSpeed;
+                    // Only the speed brakes here. The direction stays with the player's steering.
+                    float speed = Tuning.BrakeEarly ? Mathf.Clamp((distance - Vector3.Dot(Velocity - t.Velocity, direction) * Tuning.ArriveLead) * Tuning.ArriveGain, 0, Tuning.FlySpeed) : Tuning.FlySpeed;
+                    desired = t.Velocity + targetLead + direction * speed + (right * steer.x + up * steer.y) * Tuning.SteerSpeed;
                     break;
                 }
                 case BoardingPhase.Docking:
                 case BoardingPhase.Dismantling:
                 {
-                    var t = target.Value; Vector3 gap = Latch(t) - Position;
-                    desired = t.Velocity + Vector3.ClampMagnitude(gap * Tuning.DockGain, Tuning.FlySpeed);
+                    var t = target.Value; Vector3 gap = Gap(Latch(t), t.Velocity, dt);
+                    desired = t.Velocity + targetLead + Approach(gap, t.Velocity, Tuning.FlySpeed, Tuning.DockGain);
                     if (Phase == BoardingPhase.Docking) { if (gap.magnitude <= Tuning.LatchDistance) { Enter(BoardingPhase.Dismantling); idle = 0; } }
                     else Work(dt, input.Work);
                     break;
@@ -176,10 +188,10 @@ namespace SpaceDragon.Dogfight
                 case BoardingPhase.Returning:
                 case BoardingPhase.Boarding:
                 {
-                    Vector3 gap = dragon.Hatch(Tuning) - Position; float distance = gap.magnitude;
+                    Vector3 gap = Gap(dragon.Hatch(Tuning), dragon.Velocity, dt); float distance = gap.magnitude;
                     float gain = Phase == BoardingPhase.Boarding ? Tuning.BoardGain : Tuning.DockGain;
                     // Never slower than the dragon, so the member always catches up, however hard it boosts.
-                    desired = dragon.Velocity + dragonLead + (distance > 1e-4f ? gap / distance : Vector3.zero) * Mathf.Min(Tuning.ReturnSpeed, distance * gain);
+                    desired = dragon.Velocity + dragonLead + Approach(gap, dragon.Velocity, Tuning.ReturnSpeed, gain);
                     if (Phase == BoardingPhase.Returning && distance <= Tuning.BoardRange) Enter(BoardingPhase.Boarding);
                     else if (Phase == BoardingPhase.Boarding && distance <= Tuning.AboardDistance && phaseTime >= Tuning.BoardSeconds)
                     { Enter(BoardingPhase.Aboard); Position = dragon.Hatch(Tuning); Velocity = dragon.Velocity; acceleration = Vector3.zero; return; }
@@ -203,6 +215,16 @@ namespace SpaceDragon.Dogfight
         }
 
         Vector3 Latch(BoardingTarget target) => target.Position + target.Rotation * Tuning.LatchOffset;
+
+        /// <summary>From the member to a place on something that has already moved this frame, as the member has not. Braking
+        /// early takes that frame back out. It was a metre at 60 fps, two at 30, and flickered when frames were uneven.</summary>
+        Vector3 Gap(Vector3 place, Vector3 carrier, float dt) => place - Position - (Tuning.BrakeEarly ? carrier * dt : Vector3.zero);
+
+        /// <summary>The speed to close a gap at, on top of what the member is closing in on. Braking early aims at where
+        /// the member will be once the thrusters have answered, not at where they are.</summary>
+        Vector3 Approach(Vector3 gap, Vector3 carrier, float top, float oldGain) => Tuning.BrakeEarly
+            ? Vector3.ClampMagnitude((gap - (Velocity - carrier) * Tuning.ArriveLead) * Tuning.ArriveGain, top)
+            : Vector3.ClampMagnitude(gap * oldGain, top);
 
         /// <summary>Critically damped velocity spring, exact for a target held through the frame, then a
         /// trapezoid step. Velocity and acceleration stay continuous across every phase change.</summary>

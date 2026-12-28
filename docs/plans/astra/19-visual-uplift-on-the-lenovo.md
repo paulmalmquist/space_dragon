@@ -39,6 +39,7 @@ Switches: `SD_TOWN_AIR` and `SD_LOOK_STP` (off unless `1`).
 1. **Haze and sun shafts.** Add [Unity URP Volumetric Light](https://github.com/CristianQiu/Unity-URP-Volumetric-Light) (MIT) through Package Manager's "add package from git URL", **pinned to a commit hash**, and note the hash and licence in `assets/source/README` or the nearest third-party notice. Set it up for the main light only, low density, with height falloff so the distance fades toward the sky colour and the sun catches a little in the air. Keep linear fog as the off path.
 2. **STP.** In the look tier's pipeline asset, set the upscaling filter to STP at render scale 0.77, which turns on temporal anti-aliasing. Windows only: WebGL keeps FXAA. Check fences, palm fronds, power lines and the dashboard text for shimmer and ghosting, standing still and at 40 mph. If the dashboard text smears, keep the HUD on its own overlay camera at full resolution.
 3. If the volumetrics cost more than STP saves, try them at half the step count, then quarter resolution, before giving up.
+4. **Three small faults on the garden center trip** (ECLIPSE, TD-09, off). Film the `town-drive` route with `tools/clip/lenovo.py` twice, the second time with `SD_TOWN_FIXES=lenses,signs,wires` set in the shell first. Compare the red lights and wires at about 0:44 to 0:50 and the tall sign at about 2:06 to 2:30, and vote on each of the three. Winners go in `OriginalRouteFixes` in `TownDriveExperience.StreetDetails.cs`.
 
 ## Part D · The soulsgamedev channel
 
@@ -49,8 +50,9 @@ The cloud couldn't read YouTube. In a normal browser on the Lenovo, open https:/
 Switch: `DogfightTuning.EnableRealSky` (off by default).
 
 1. Replace the nebula sky with [NASA SVS Deep Star Maps 2020](https://svs.gsfc.nasa.gov/4851) at 8K (credit "NASA/Goddard Space Flight Center Scientific Visualization Studio" in the third-party notice and the provenance file), dimmed so the dragon still reads against it.
-2. Give the planet a thin atmosphere rim: a slightly larger sphere with a Fresnel-shaped blue edge that fades toward the night side.
+2. Try the Earth that's already written (ECLIPSE, off) before building a rim. Start the same player with `-dogfightNewLooks earth`, `travel` and `breakup`, one at a time, and film each beside the default. `earth` lights the dragon from below and gives the planet bright air, `travel` moves the ground below at the ship's speed, and `breakup` thins the sparks. Vote on each, with a short clip for the last two. Winners that keep the frame time go on in the saved tuning asset (`EnableEarthLight`, `EnableEarthPassing`, `EnableCloseBreakup`). Only if `earth` loses, give the planet a thin atmosphere rim: a slightly larger sphere with a Fresnel-shaped blue edge that fades toward the night side.
 3. Rebuild the Dogfight and check that the dragon, lasers and HUD still read in every chase shot from ECHO.
+4. Film boarding in that build, as in [prompt 21](21-gentle-boarding-return.md), once as built and once with `-boardingOldMotion`, side by side. The suit should slow down before the enemy and stop at the hatch, and the dragon shouldn't sweep across the picture on either return. Say how long the dragon hides the suit as it climbs in (0.7 to 0.8 s outside Unity). Update DF-16 in the [master list](../MASTER_LIST.md#g5--dogfight).
 
 ## Part G · Florida houses on the 83 lots (SD-169, TD-25)
 

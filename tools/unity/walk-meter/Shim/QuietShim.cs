@@ -59,21 +59,34 @@ namespace UnityEngine
 
     public sealed class Shader : Object { public static int PropertyToID(string name) => name.GetHashCode(); }
     public sealed class MaterialPropertyBlock { public void CopySHCoefficientArraysFrom(SphericalHarmonicsL2[] all) { } }
+    /// <summary>Remembers what it was given, so storyboard.mjs can draw the scene. The meter never looks.</summary>
     public sealed class Material : Object
     {
         private readonly HashSet<string> words = new HashSet<string>();
+        public readonly Dictionary<string, Texture> Pictures = new Dictionary<string, Texture>();
+        public readonly Dictionary<string, Color> Colors = new Dictionary<string, Color>();
+        public readonly Dictionary<string, float> Numbers = new Dictionary<string, float>();
+        public readonly Dictionary<string, Vector2> Scales = new Dictionary<string, Vector2>();
         public Shader shader = new Shader { name = "Quiet/Lit" };
         public int renderQueue;
         public Material() { }
-        public Material(Material from) { if (from != null) { shader = from.shader; words.UnionWith(from.words); } }
+        public Material(Material from)
+        {
+            if (from == null) return;
+            shader = from.shader; words.UnionWith(from.words);
+            foreach (var one in from.Pictures) Pictures[one.Key] = one.Value;
+            foreach (var one in from.Colors) Colors[one.Key] = one.Value;
+            foreach (var one in from.Numbers) Numbers[one.Key] = one.Value;
+            foreach (var one in from.Scales) Scales[one.Key] = one.Value;
+        }
         public Material(Shader from) { shader = from; }
         public bool IsKeywordEnabled(string word) => words.Contains(word);
         public void EnableKeyword(string word) => words.Add(word);
-        public void SetTexture(string slot, Texture picture) { }
-        public void SetColor(string slot, Color color) { }
-        public void SetFloat(string slot, float value) { }
+        public void SetTexture(string slot, Texture picture) => Pictures[slot] = picture;
+        public void SetColor(string slot, Color color) => Colors[slot] = color;
+        public void SetFloat(string slot, float value) => Numbers[slot] = value;
         public void SetVector(string slot, Vector4 value) { }
-        public void SetTextureScale(string slot, Vector2 value) { }
+        public void SetTextureScale(string slot, Vector2 value) => Scales[slot] = value;
         public void SetTextureOffset(string slot, Vector2 value) { }
     }
 
@@ -86,7 +99,8 @@ namespace UnityEngine
         public void Compress(bool high) { }
         public void Apply(bool mips = true, bool forget = false) { }
         public Color32[] GetPixels32() => new Color32[width * height];
-        public void SetPixels32(Color32[] all) { }
+        public Color32[] Pixels { get; private set; }
+        public void SetPixels32(Color32[] all) => Pixels = (Color32[])all.Clone();
         public void SetPixels(Color[] all) { }
         public void SetPixelData<T>(T[] all, int mip) { }
     }
@@ -108,7 +122,7 @@ namespace UnityEngine
 
     public sealed class Camera : Behaviour
     {
-        public float fieldOfView = 60, farClipPlane = 1000, nearClipPlane = .1f;
+        public float fieldOfView = 60, farClipPlane = 1000, nearClipPlane = .1f, aspect = 16 / 9f;
         public CameraClearFlags clearFlags;
         public int cullingMask;
         public Vector3 WorldToViewportPoint(Vector3 at) => new Vector3(.5f, .5f, 1);
@@ -117,14 +131,16 @@ namespace UnityEngine
     public sealed class Light : Behaviour
     {
         public LightType type; public LightShadows shadows; public Color color; public float intensity, range, shadowStrength, spotAngle, innerSpotAngle, shadowBias, shadowNormalBias, shadowNearPlane; public int cullingMask;
-        public LightRenderMode renderMode;
+        public LightRenderMode renderMode; public Texture cookie;
     }
     public enum LightRenderMode { Auto, ForcePixel }
     public sealed class ReflectionProbe : Behaviour
     {
         public Vector3 size, center; public float intensity, nearClipPlane, farClipPlane; public int resolution, cullingMask, importance; public bool hdr, boxProjection;
         public ReflectionProbeMode mode; public ReflectionProbeRefreshMode refreshMode; public ReflectionProbeClearFlags clearFlags; public Color backgroundColor; public ReflectionProbeTimeSlicingMode timeSlicingMode;
-        public int RenderProbe() => 0;
+        /// <summary>Where it stood when it last took its picture.</summary>
+        public Vector3? Taken { get; private set; }
+        public int RenderProbe() { Taken = transform.position; return 0; }
     }
     public static class RenderSettings
     {
@@ -217,6 +233,8 @@ namespace UnityEngine.Rendering.Universal
     public sealed class UniversalRenderPipelineAsset : RenderPipelineAsset { public float shadowDistance { get; set; } public float renderScale { get; set; } public int maxAdditionalLightsCount { get; set; } public int mainLightShadowmapResolution { get; set; } }
     public sealed class UniversalAdditionalCameraData : MonoBehaviour { public bool renderPostProcessing; public AntialiasingMode antialiasing; public AntialiasingQuality antialiasingQuality; }
     public static class CameraExtensions { public static UniversalAdditionalCameraData GetUniversalAdditionalCameraData(this Camera lens) => new UniversalAdditionalCameraData(); }
+    public sealed class UniversalAdditionalLightData : MonoBehaviour { public Vector2 lightCookieSize = Vector2.one, lightCookieOffset; }
+    public static class LightExtensions { public static UniversalAdditionalLightData GetUniversalAdditionalLightData(this Light light) => light.gameObject.GetComponent<UniversalAdditionalLightData>() ?? light.gameObject.AddComponent<UniversalAdditionalLightData>(); }
 }
 
 namespace SpaceDragon

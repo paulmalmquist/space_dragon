@@ -182,8 +182,15 @@ namespace UnityEngine
     {
         private readonly List<string> shapes = new List<string>();
         private readonly Dictionary<int, int[]> faces = new Dictionary<int, int[]>();
+        private readonly Dictionary<int, SubMeshDescriptor> shown = new Dictionary<int, SubMeshDescriptor>();
         private Vector3[] places = Array.Empty<Vector3>();
-        public Vector3[] vertices { get => (Vector3[])places.Clone(); set => places = (Vector3[])value.Clone(); }
+        /// <summary>Goes up when the shape changes, so a drawing knows which shapes it already has.</summary>
+        public int Edition { get; private set; }
+        /// <summary>Points and faces handed over as raw numbers: light, sparks and the soft shade under feet.</summary>
+        public Array Raw { get; private set; }
+        public int RawPoints { get; private set; }
+        public int[] RawFaces { get; private set; }
+        public Vector3[] vertices { get => (Vector3[])places.Clone(); set { places = (Vector3[])value.Clone(); Edition++; } }
         public Vector3[] normals = Array.Empty<Vector3>();
         public Vector4[] tangents;
         public Vector2[] uv;
@@ -197,15 +204,18 @@ namespace UnityEngine
         public int[] triangles
         {
             get => faces.OrderBy(p => p.Key).SelectMany(p => p.Value).ToArray();
-            set { faces.Clear(); faces[0] = (int[])value.Clone(); }
+            set { faces.Clear(); faces[0] = (int[])value.Clone(); Edition++; }
         }
         public int[] GetTriangles(int part) => faces.TryGetValue(part, out var all) ? (int[])all.Clone() : Array.Empty<int>();
+        public int LiveFaces => shown.TryGetValue(0, out var some) ? some.indexCount : RawFaces?.Length ?? 0;
+        /// <summary>The faces that would be drawn: a suit shows only the part that has grown.</summary>
+        public int[] Drawn(int part) => shown.TryGetValue(part, out var some) ? triangles.Skip(some.indexStart).Take(some.indexCount).ToArray() : GetTriangles(part);
 
         public int blendShapeCount => shapes.Count;
         public string GetBlendShapeName(int index) => shapes[index];
         public void AddBlendShapeFrame(string label, float weight, Vector3[] moved, Vector3[] normals, Vector3[] tangents) => shapes.Add(label);
 
-        public void SetVertices(List<Vector3> all) => places = all.ToArray();
+        public void SetVertices(List<Vector3> all) { places = all.ToArray(); Edition++; }
         public void SetVertices(Vector3[] all) => vertices = all;
         public void SetNormals(List<Vector3> all) => normals = all.ToArray();
         public void SetUVs(int channel, List<Vector2> all) { if (channel == 0) uv = all.ToArray(); }
@@ -238,16 +248,16 @@ namespace UnityEngine
             for (int i = 0; i < normals.Length; i++) normals[i] = normals[i].normalized;
         }
         public void RecalculateTangents() { }
-        public void Clear() { places = Array.Empty<Vector3>(); faces.Clear(); }
+        public void Clear() { places = Array.Empty<Vector3>(); faces.Clear(); shown.Clear(); Raw = null; RawFaces = null; RawPoints = 0; Edition++; }
         public void MarkDynamic() { }
         public void UploadMeshData(bool forget) { }
         public void SetVertexBufferParams(int count, params VertexAttributeDescriptor[] layout) { }
-        public void SetVertexBufferData<T>(T[] data, int from, int to, int count, int stream = 0, MeshUpdateFlags flags = 0) where T : struct { }
-        public void SetVertexBufferData<T>(List<T> data, int from, int to, int count, int stream = 0, MeshUpdateFlags flags = 0) where T : struct { }
+        public void SetVertexBufferData<T>(T[] data, int from, int to, int count, int stream = 0, MeshUpdateFlags flags = 0) where T : struct { Raw = data; RawPoints = count; }
+        public void SetVertexBufferData<T>(List<T> data, int from, int to, int count, int stream = 0, MeshUpdateFlags flags = 0) where T : struct { Raw = data.ToArray(); RawPoints = count; }
         public void SetIndexBufferParams(int count, IndexFormat format) { }
-        public void SetIndexBufferData<T>(T[] data, int from, int to, int count, MeshUpdateFlags flags = 0) where T : struct { }
-        public void SetIndexBufferData<T>(List<T> data, int from, int to, int count, MeshUpdateFlags flags = 0) where T : struct { }
-        public void SetSubMesh(int part, SubMeshDescriptor what, MeshUpdateFlags flags = 0) { }
+        public void SetIndexBufferData<T>(T[] data, int from, int to, int count, MeshUpdateFlags flags = 0) where T : struct { if (data is int[] all) RawFaces = all; }
+        public void SetIndexBufferData<T>(List<T> data, int from, int to, int count, MeshUpdateFlags flags = 0) where T : struct { if (data is List<int> all) RawFaces = all.ToArray(); }
+        public void SetSubMesh(int part, SubMeshDescriptor what, MeshUpdateFlags flags = 0) { if (!shown.TryGetValue(part, out var was) || was.indexStart != what.indexStart || was.indexCount != what.indexCount) Edition++; shown[part] = what; }
         public SubMeshDescriptor GetSubMesh(int part) => new SubMeshDescriptor(0, GetTriangles(part).Length);
     }
 

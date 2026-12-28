@@ -28,6 +28,13 @@ namespace SpaceDragon.Dogfight
         /// <summary>On (PERIGEE, December 28): the aim above. Off: METEOR's aim, which held the suit until the
         /// last tenth of the handoff and then turned at up to 135°/s, and jumped when the suit snapped into the hatch.</summary>
         public bool CalmAim = true;
+        /// <summary>On, with CalmAim: the camera goes round the suit no faster than SwingLimit, on the way out, back and
+        /// over to the dragon. Off: PERIGEE's seat, which cut straight across when the suit turned back at the enemy and
+        /// whipped the view round at 350°/s and more.</summary>
+        public bool CalmSwing = true;
+        /// <summary>The fastest the camera circles the suit (deg/s), and how firmly it starts and stops (1/s).</summary>
+        public float SwingLimit = 100f, SwingResponse = 6f;
+        const float SteepestView = 70f;
 
         public Vector3 Position { get; private set; }
         public Quaternion Rotation { get; private set; } = Quaternion.identity;
@@ -40,6 +47,9 @@ namespace SpaceDragon.Dogfight
         float lead, leadVelocity, weightVelocity, aim, aimVelocity, aimLead, aimLeadVelocity;
         Vector3 focusFromChase, focusFromChaseVelocity, focusCorrection, focusCorrectionVelocity;
         bool hasMember, hadFocus, wasOutside;
+        Vector3 riding, coast; // the seat from the chase camera, and how fast it was moving
+        Vector2 way, wayVelocity; // degrees round the suit and above it
+        float reach, reachVelocity;
         /// <summary>How far the camera's aim has moved from the chase view to the member's, 0 to 1.</summary>
         public float Aim { get; private set; }
 
@@ -57,6 +67,7 @@ namespace SpaceDragon.Dogfight
                 Vector3 lookTarget = boarding.Position + facing * LookAhead;
                 if (boarding.Outside) { aboardSeat = seatTarget - chase.Position; aboardLook = lookTarget - chase.Position; }
                 else { seatTarget = chase.Position + aboardSeat; lookTarget = chase.Position + aboardLook; }
+                bool newcomer = !hasMember;
                 if (!hasMember || snap) { seat = seatTarget; look = lookTarget; hasMember = true; }
                 else if (dt > 0)
                 {
@@ -64,6 +75,7 @@ namespace SpaceDragon.Dogfight
                     look = ChaseCameraState.Follow(look, previousLookTarget, lookTarget, LookResponse, dt);
                 }
                 previousSeatTarget = seatTarget; previousLookTarget = lookTarget;
+                if (Circles(memberFocus)) Circle(dt, chase, boarding, newcomer || snap);
             }
             else hasMember = false;
 
@@ -108,6 +120,15 @@ namespace SpaceDragon.Dogfight
                     aim = Mathf.Clamp01(Spring(aim, ref aimVelocity, aimLead, rate, dt));
                 }
                 Aim = aim;
+                // Round the suit, not straight across, so the handoff can't pass close by it or through the dragon.
+                if (CalmSwing && Weight > 0)
+                {
+                    Position = focus + Round(chase.Position - focus, seat - focus, Weight);
+                    // A dragon that comes up from behind passes under this seat. Give it about eight metres.
+                    Vector3 clear = Position - chase.Anchor;
+                    float metres = clear.magnitude, near = Mathf.Max(0, 1 - metres / 12);
+                    if (metres > 1e-3f) Position += clear / metres * (9 * near * near * Weight);
+                }
                 Vector3 direction = focus - Position;
                 Quaternion memberView = direction.sqrMagnitude > 1e-6f ? Quaternion.LookRotation(direction, Vector3.up) : chase.Rotation;
                 Rotation = Quaternion.Slerp(chase.Rotation, memberView, aim);
@@ -128,6 +149,60 @@ namespace SpaceDragon.Dogfight
             }
             wasOutside = boarding.Outside;
             FieldOfView = Mathf.Lerp(chase.FieldOfView, MemberLens, Weight);
+        }
+
+        bool Circles(Vector3? memberFocus) => CalmSwing && CalmAim && memberFocus.HasValue;
+
+        /// <summary>The seat behind the suit, kept as a direction from the suit and a distance, so its speed round the suit can be limited.</summary>
+        void Circle(float dt, ChaseCameraState chase, BoardingState boarding, bool snap)
+        {
+            if (!boarding.Outside)
+            {
+                // Aboard: the last seat rides along with the chase camera and comes to rest there.
+                coast *= Mathf.Exp(-FollowResponse * dt); riding += coast * dt;
+                seat = chase.Position + riding;
+                return;
+            }
+            // Coming home, lean towards the dragon's own course. A suit that waits for a dragon coming up from behind
+            // hardly moves, so its own course says nothing, and this is the way the chase view looks anyway.
+            bool home = boarding.Phase == BoardingPhase.Returning || boarding.Phase == BoardingPhase.Boarding;
+            Vector3 course = home ? boarding.Velocity + chase.Rotation * Vector3.forward * 15 : boarding.Facing;
+            course = course.sqrMagnitude > 1e-4f ? course.normalized : boarding.Facing;
+            // The old seat trailed the suit's flight by its speed over FollowResponse. Keep that, it shows how fast they fly.
+            Vector3 place = Vector3.up * 5 - course * FollowDistance - boarding.Velocity / FollowResponse;
+            float level = Mathf.Sqrt(place.x * place.x + place.z * place.z);
+            // Flying straight up or down, stay on the side the camera is on already.
+            var to = new Vector2(level > 1 || snap ? Mathf.Atan2(place.x, place.z) * Mathf.Rad2Deg : way.x,
+                Mathf.Clamp(Mathf.Atan2(place.y, level) * Mathf.Rad2Deg, -SteepestView, SteepestView));
+            if (snap) { way = to; reach = place.magnitude; wayVelocity = Vector2.zero; reachVelocity = 0; }
+            else if (dt > 0)
+            {
+                var left = new Vector2(Mathf.DeltaAngle(way.x, to.x), to.y - way.y);
+                // Almost opposite, either way round is as short. Keep going the way it already goes.
+                if (Mathf.Abs(left.x) > 135 && Mathf.Abs(wayVelocity.x) > 5 && left.x * wayVelocity.x < 0) left.x -= 360 * Mathf.Sign(left.x);
+                // A critically damped spring pulled from this far runs at exactly the limit.
+                Vector2 from = Vector2.ClampMagnitude(left, 2 * SwingLimit / SwingResponse) * -1;
+                float x = wayVelocity.x, y = wayVelocity.y;
+                way += new Vector2(Spring(from.x, ref x, 0, SwingResponse, dt), Spring(from.y, ref y, 0, SwingResponse, dt)) - from;
+                wayVelocity = new Vector2(x, y);
+                reach = Spring(reach, ref reachVelocity, place.magnitude, SwingResponse, dt);
+            }
+            seat = boarding.Position + Quaternion.Euler(-way.y, way.x, 0) * Vector3.forward * reach;
+            Vector3 fromChase = seat - chase.Position;
+            coast = !snap && dt > 0 ? (fromChase - riding) / dt : Vector3.zero;
+            riding = fromChase;
+        }
+
+        /// <summary>Part of the way round the suit, from the chase camera's place to the member's seat. When the two are
+        /// nearly opposite the way leans over the top, so it can't flip from one side of the suit to the other.</summary>
+        static Vector3 Round(Vector3 chase, Vector3 member, float weight)
+        {
+            float a = chase.magnitude, b = member.magnitude, rest = 1 - weight;
+            if (a < 1e-3f || b < 1e-3f) return Vector3.Lerp(chase, member, weight);
+            Vector3 from = chase / a, to = member / b;
+            float opposite = Mathf.Max(0, -Vector3.Dot(from, to));
+            Vector3 middle = (from + to + Vector3.up * (opposite * opposite)).normalized;
+            return (from * (rest * rest) + middle * (2 * weight * rest) + to * (weight * weight)).normalized * Mathf.Lerp(a, b, weight);
         }
 
         static Vector3 Spring(Vector3 value, ref Vector3 velocity, Vector3 target, float rate, float dt)

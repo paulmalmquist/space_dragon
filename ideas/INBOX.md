@@ -2179,6 +2179,14 @@ SD-166 · CONFIRMED request; ranking, fixes and standards PROPOSED · [Research 
 
 Part F now installs it beside 6.6 and switches the project only after the checks and fixed views pass.
 
+## December 27, 2026 · Judge every new clip (SD-170)
+
+Paul, typed into a Claude Code session:
+
+> Repo space_dragon, branch build/together. Don't open the Unity editor while Codex is using it. Each time a new clip lands on lenovo/results under docs/reports/clips, pull frames from it, judge signs, lighting, materials and motion against real references and docs/plans/MASTER_LIST.md, and write the worst five fixes into docs/plans/quality-loop.md under the scene's name. Fix the ones that need no Unity, run the checks and merge to build/together. Never touch main.
+
+SD-170 · CONFIRMED standing request; the rankings and fixes are PROPOSED · The lists are under [Scene reviews](../docs/plans/quality-loop.md#scene-reviews). The [first review](../docs/reports/2026-12-28-clip-review/README.md) covers The Hum, the Dogfight, boarding, both Town Drive trips and Luke's Playground. Next: the Lenovo films the looks that are off, they go to a vote, and each new clip replaces its scene's list.
+
 ## December 28, 2026 · The drive's houses and the town still don't look real (SD-169)
 
 Paul, the space-dragon channel, 11:19 PM ET on December 27:
@@ -2190,4 +2198,3 @@ Paul, the space-dragon channel, 11:19 PM ET on December 27:
 > Also the person jumping out of the dragon in dogfight doesn't look like the suit from the tutorial environment
 
 SD-169 · CONFIRMED request (real-looking houses and town); the designs, ranking and switches PROPOSED · [Receipt with old-beside-new pictures](../docs/reports/2026-12-28-town-realism/README.md), [the houses' source](../assets/source/houses/v1/README.md), master list TD-25 and TD-26, [prompt 19](../docs/plans/astra/19-visual-uplift-on-the-lenovo.md) parts G and H. Luke's arms and the boarding suit went to TETHER (prompt 22). The YouTube research (SD-166) is prompt 19 parts A to E, which the Lenovo hasn't run yet.
-

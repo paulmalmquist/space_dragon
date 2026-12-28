@@ -28,6 +28,8 @@ namespace SpaceDragon.Dogfight
         public int VisibleShards {get;private set;}
         public float DrawnRingRadius {get;private set;}
         public float DrawnLineWidth {get;private set;}
+        /// <summary>Lines keep one width on the screen at any distance. Off, those near the camera grow into planks.</summary>
+        public bool Close {get;set;}
         public int OwnedRendererCount=>root!=null?root.GetComponentsInChildren<Renderer>(true).Length:0;
 
         public void Setup(DogfightTuning settings)
@@ -82,8 +84,8 @@ namespace SpaceDragon.Dogfight
             Vector3 centre=state.Position;
             float opacity=Mathf.Clamp01(tuning.KillEffectOpacity);
             float widen=Vector3.Distance(cameraPosition,centre)*Mathf.Max(0,tuning.KillWidthPerMetre);
-            float thin=Mathf.Max(.001f,Mathf.Max(tuning.KillSpikeWidth,widen));
-            DrawnLineWidth=Mathf.Max(.001f,Mathf.Max(tuning.KillRingWidth,widen));
+            float thin=Mathf.Max(.001f,Close?widen:Mathf.Max(tuning.KillSpikeWidth,widen));
+            DrawnLineWidth=Mathf.Max(.001f,Close?widen:Mathf.Max(tuning.KillRingWidth,widen));
 
             bool showRing=state.RingOpacity>0&&state.RingRadius>0;
             ring.enabled=showRing;DrawnRingRadius=showRing?state.RingRadius:0;

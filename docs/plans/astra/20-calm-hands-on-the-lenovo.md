@@ -8,6 +8,8 @@ Paul watched the ORBIT First Contact film and said the family was "spazzing thei
 
 The code word for this change is **NOVA**. Check the corner of the screen before you film.
 
+**Update, December 28.** Your SKYLIGHT comparison found the blocks 15 to 33 cm ahead of Lyla's hand and gaps between held hands. Both are fixed outside Unity in **ECLIPSE**, which includes NOVA. Build that one, do the steps below, and then [the ECLIPSE steps](#eclipse-blocks-held-hands-faces-and-three-looks).
+
 ## What was wrong
 
 Whenever the scene guides a hand (Lyla reaching for and stacking a block, Luke and Lyla pointing, hands held on the walk out, Dad gripping the fence, everyone letting go), `StoryRig.Limb` blended from the recording to the target in about a fifth of a second, however far the hand had to go. Hands flew out at up to 4.9 m/s at 60 fps and 8.8 m/s at 240 fps, then dropped back just as fast. ORBIT (`a471c25`) and ECHO (`e8cb95c`) both show it, most clearly while Lyla builds the tower in the countdown.
@@ -28,6 +30,15 @@ Whenever the scene guides a hand (Lyla reaching for and stacking a block, Luke a
 4. Film The Hum with the [clip tool](../../../tools/clip/README.md), once as built and once with `-storyOldMotion hands`, and make one side by side of the countdown (about 2 to 18 s). Push both to `lenovo/results` under `docs/reports/clips`.
 5. If arms still look busy, look at Luke in the countdown: he plays `m.excited`, a talking-with-hands recording, for the whole countdown although he speaks only once. Say so in the receipt with a time; the fix (a calmer recording) needs a new bake and is the cloud's to make.
 
+## ECLIPSE: blocks, held hands, faces and three looks
+
+1. **Blocks.** Watch the whole countdown. Each block should leave the floor in her hand and stay there until it's on the tower. Then watch the tower fall: she crouches 25 cm from it now, not 35. Say if a block passes through her.
+2. **Held hands.** Watch the walk out and the row of five in the flight. Hands should stay joined, with no fingertips through another hand.
+3. **Other guided hands.** The thumb closes differently and the forearm turns with the hand. Look at Dad and Luke on the fence and at Lyla's scan.
+4. **Faces.** No shot should cut off a face for more than a moment.
+5. **Before and after.** Film once as built and once with `-storyOldMotion touch -storyOldShots heads`. The new take finishes the tower 1.4 s later, so line the two up by scene, not by time.
+6. **Three looks that are off.** Take matched stills with `-storySnap "<seconds>" -storyOut <folder>`, once as built and once with `-storyNewLooks all`. The folder's `cues.txt` lists every scene with its time: use the walk out for `moon`, the take-off for `flames` and the puddle's own scene for `puddle`. Vote on the three one by one. If one wins and the frame time holds, switch it on in `StoryEye.cs` (`SoftMoon`, `RoundPuddle`, `RealFlames`) and update HUM-16.
+
 ## Report
 
-Receipt in `docs/reports/2026-12-28-nova/README.md` with the commit, what you saw at each step and the clip links. Update HUM-14 in the [master list](../MASTER_LIST.md#g1--chapter-one-the-hum). Tell Paul in one line whether the arms look calm now.
+Receipt in `docs/reports/2026-12-28-nova/README.md` with the commit, what you saw at each step and the clip links. Update HUM-14, HUM-15 and HUM-16 in the [master list](../MASTER_LIST.md#g1--chapter-one-the-hum). Tell Paul in one line whether the arms look calm now.

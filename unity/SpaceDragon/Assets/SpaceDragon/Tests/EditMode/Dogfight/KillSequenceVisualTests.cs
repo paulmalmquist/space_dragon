@@ -66,6 +66,20 @@ namespace SpaceDragon.Dogfight.Tests
             Assert.Greater(visual.DrawnLineWidth,tuning.KillRingWidth,"At 400 m the line is widened so that it can still be seen.");
         }
 
+        [Test] public void BesideTheCameraTheLinesStayThinWhenAsked()
+        {
+            state.Begin(new Vector3(0,0,12),Vector3.zero,1,false);
+            visual.Show(state,Vector3.zero,Vector3.right,Vector3.up);
+            float plank=Widest();Assert.AreEqual(tuning.KillSpikeWidth,plank,.0001f,"As it was: 28 cm wide, 12 m from the camera.");
+            visual.Close=true;visual.Show(state,Vector3.zero,Vector3.right,Vector3.up);
+            Assert.AreEqual(12*tuning.KillWidthPerMetre,Widest(),.0001f,"As thin on the screen as far away.");
+            while(state.Active&&state.HullVisible)state.Tick(Step,false);
+            for(int i=0;i<3;i++)state.Tick(Step,false);
+            visual.Show(state,Vector3.zero,Vector3.right,Vector3.up);
+            Assert.Less(visual.DrawnLineWidth,.1f);
+        }
+        static float Widest(){float widest=0;foreach(var line in Lines())if(line.enabled)widest=Mathf.Max(widest,line.startWidth);return widest;}
+
         [Test] public void ReducedMotionDrawsOnlyTheStillRing()
         {
             state.Begin(new Vector3(0,0,150),new Vector3(50,0,0),0,true);

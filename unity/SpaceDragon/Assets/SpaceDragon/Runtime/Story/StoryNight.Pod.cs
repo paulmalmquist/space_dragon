@@ -196,7 +196,8 @@ namespace SpaceDragon.FirstContact
         {
             // Over her shoulder. Her visor's ring goes where the player leans.
             Watch(lyla, () => Vector3.zero);
-            Drift(() => new View(new Vector3(4.05f, 1.32f, 1.55f), pod.position + new Vector3(-.05f, 1.22f, -.05f), 40), 1.5f, .4f);
+            Func<View> over = () => new View(new Vector3(4.05f, 1.32f, 1.55f), pod.position + new Vector3(-.05f, 1.22f, -.05f), 40);
+            if (StoryEye.KeepHeads) Cut(over, .4f); else Drift(over, 1.5f, .4f); // the glide swung half a turn, straight through the family
             foreach (var one in new[] { paul, maria, luke, luna }) Watch(one, () => ghost.root.position);
             Vector2 at = new Vector2(-.46f, .20f), speed = Vector2.zero; int found = 0; float hold = 0; bool hinted = false;
             var assist = new StoryAssist();

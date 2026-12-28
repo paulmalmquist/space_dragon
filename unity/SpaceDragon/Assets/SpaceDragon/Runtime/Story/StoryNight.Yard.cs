@@ -77,7 +77,7 @@ namespace SpaceDragon.FirstContact
         private void YardLight(float exposure = 1.12f)
         {
             look.Air(26, 210, new Color(.020f, .031f, .056f), 900);
-            look.Key(new Vector3(-.78f, -.50f, .36f), new Color(.60f, .76f, 1), 1.05f);
+            look.Key(Moon, new Color(.60f, .76f, 1), 1.05f); PalmShade();
             look.key.cullingMask = ~(1 << Indoors);
             look.ShadowReach(22);
             look.Ambient(new Color(.085f, .115f, .19f), new Color(.075f, .080f, .105f), new Color(.045f, .040f, .035f));
@@ -143,7 +143,7 @@ namespace SpaceDragon.FirstContact
             float far = 1.1f;
             void Place(StoryRig who, float back, float side) { var at = Along(WayOut, far - back, out var way); at += Vector3.Cross(Vector3.up, way) * side; Put(who, at.x, at.z, Mathf.Atan2(way.x, way.z) * Mathf.Rad2Deg); }
             Place(maria, 0, .30f); Place(luna, .04f, -.30f); Place(paul, 1.12f, 0); Place(luke, 1.06f, .62f); Place(lyla, 1.08f, -.56f);
-            LetGo(); Hold(maria, true, luna, false); Hold(paul, true, lyla, false); Hold(paul, false, luke, true);
+            LetGo(); Hold(maria, true, luna, false, true); Hold(paul, true, lyla, false, true); Hold(paul, false, luke, true, true);
             AllWatch(() => PodHeart + Vector3.up * .5f);
             Bars(false);
             voice.Hold("m_home", 0, 1); voice.Hold("m_yard", .45f, 5); voice.Hold("podbreath", .10f, 4);
@@ -181,7 +181,9 @@ namespace SpaceDragon.FirstContact
             Recorded("yard", out_ && crane && Steer.y > .3f);
             Go(FanOut());
             yield return Wait(1.6f);
-            Push(new View(new Vector3(5.75f, .82f, 2.35f), new Vector3(3.75f, .98f, 2.05f), 46, 5, new Vector3(3.7f, 1, 2.1f)), new View(new Vector3(5.55f, .80f, 2.30f), new Vector3(3.75f, .98f, 2.02f), 43, 5, new Vector3(3.7f, 1, 2.1f)), 6);
+            // Far enough back for all five, heads and all.
+            if (StoryEye.KeepHeads) Push(new View(new Vector3(6.85f, .98f, 2.20f), new Vector3(3.80f, .98f, 2.08f), 42, 5, new Vector3(3.7f, 1, 2.1f)), new View(new Vector3(6.55f, .96f, 2.16f), new Vector3(3.80f, .98f, 2.06f), 40, 5, new Vector3(3.7f, 1, 2.1f)), 6);
+            else Push(new View(new Vector3(5.75f, .82f, 2.35f), new Vector3(3.75f, .98f, 2.05f), 46, 5, new Vector3(3.7f, 1, 2.1f)), new View(new Vector3(5.55f, .80f, 2.30f), new Vector3(3.75f, .98f, 2.02f), 43, 5, new Vector3(3.7f, 1, 2.1f)), 6);
             luke.Feel("smile", .7f); foreach (var one in cast.all) one.Feel("wide", .4f);
             yield return Wait(.5f);
             yield return Say("l03", .25f);

@@ -94,6 +94,12 @@ namespace SpaceDragon.Dogfight
         public bool EnableExactCameraFollow = true;
         [Tooltip("Eases aim zoom in and out while moving back along the sightline to keep Oscar in frame. Reduced motion skips the camera movement.")]
         public bool EnableSmoothAimZoom = true;
+        [Tooltip("The Earth as bright as it is from orbit: haze and a blue horizon over it, and its light on the dragon, enemies and rocks in place of one weak lamp. Off until it wins in a Windows player; -dogfightNewLooks earth tries it.")]
+        public bool EnableEarthLight = false;
+        [Tooltip("The ground passes below at the ship's own speed. Off, the Earth hangs still when flying straight. -dogfightNewLooks travel tries it.")]
+        public bool EnableEarthPassing = false;
+        [Tooltip("An enemy that breaks up beside the camera throws thin sparks, not planks, and its salvage waits inside until the hull is gone. -dogfightNewLooks breakup tries it.")]
+        public bool EnableCloseBreakup = false;
         [Tooltip("SD-164: send a crew member to dismantle a locked fighter. The camera follows them out and back.")]
         public bool EnableBoarding = true;
         [Tooltip("SD-164 boarding numbers: hatch, flight, docking, dismantle time, help and return. PROPOSED.")]

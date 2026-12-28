@@ -65,8 +65,12 @@ namespace SpaceDragon.FirstContact
                 {
                     var foot = who.Bone(side + " Foot").position; var way = (foot - who.Bone(side + " Calf").position).normalized; foot += way * .05f * size;
                     float flick = .75f + .25f * Mathf.Sin(t * 41 + i * 9 + (side == "L" ? 0 : 2)), far = (.16f + .42f * flockTilt) * size * flick * thrust;
-                    fx.Line(foot, foot + way * far, .040f * size, Color.Lerp(tint, Color.white, .15f) * (1.0f * thrust));
-                    fx.Line(foot, foot + way * far * .55f, .018f * size, Color.white * (1.3f * thrust));
+                    if (StoryEye.RealFlames) fx.Flame(foot, way, far * 1.2f, .062f * size, tint * thrust, t, i * 2 + (side == "L" ? 0 : 1));
+                    else
+                    {
+                        fx.Line(foot, foot + way * far, .040f * size, Color.Lerp(tint, Color.white, .15f) * (1.0f * thrust));
+                        fx.Line(foot, foot + way * far * .55f, .018f * size, Color.white * (1.3f * thrust));
+                    }
                     fx.Glow(foot, .12f * size, tint * (.5f * thrust));
                     if (fx.Chance() < .22f * thrust) fx.sparks.Add(new StoryFx.Spark { at = foot + way * far, speed = way * 1.4f + fx.Scatter() * .35f + flockWay * (flockTilt * 5), color = tint * .55f, size = fx.Chance(.006f, .016f) * size, life = fx.Chance(.5f, 1.1f), drag = 2.2f, floor = float.NegativeInfinity });
                 }
@@ -131,7 +135,7 @@ namespace SpaceDragon.FirstContact
         {
             look.Air(420, 3800, new Color(.030f, .044f, .075f), 5200);
             room["walls+hall"].enabled = false;
-            look.Key(new Vector3(-.78f, -.50f, .36f), new Color(.60f, .76f, 1), .95f);
+            look.Key(Moon, new Color(.60f, .76f, 1), .95f);
             look.key.cullingMask = ~(1 << Indoors);
             look.ShadowReach(14);
             look.Ambient(new Color(.12f, .16f, .26f), new Color(.10f, .115f, .16f), new Color(.075f, .065f, .06f));
@@ -151,9 +155,10 @@ namespace SpaceDragon.FirstContact
             thrust = 0; flying = false; wobble = 1; landed = 0;
             light.Add(Boots);
             voice.Hold("podsing", 0, 2); voice.Hold("m_wonder", .35f, 2);
-            // Luke first. He looks down.
+            // Luke first. He looks down. His boots are the subject, from the knee down as they light and leave the grass.
             var from_ = luke.root.position;
-            Push(new View(luke.root.position + new Vector3(.95f, .28f, -1.05f), luke.root.position + new Vector3(0, .22f, 0), 40), new View(luke.root.position + new Vector3(.95f, .34f, -1.15f), luke.root.position + new Vector3(0, .42f, 0), 42), 2.4f);
+            if (StoryEye.KeepHeads) Push(new View(from_ + new Vector3(.62f, .16f, .84f), from_ + new Vector3(0, .15f, 0), 28), new View(from_ + new Vector3(.62f, .24f, .90f), from_ + new Vector3(0, .32f, 0), 30), 2.4f);
+            else Push(new View(luke.root.position + new Vector3(.95f, .28f, -1.05f), luke.root.position + new Vector3(0, .22f, 0), 40), new View(luke.root.position + new Vector3(.95f, .34f, -1.15f), luke.root.position + new Vector3(0, .42f, 0), 42), 2.4f);
             Watch(luke, () => luke.root.position + luke.root.forward * .4f);
             voice.Play("thruston", .8f); voice.Hold("thrust", .16f, .5f);
             free.Add(luke); luke.Feel("wide", 1);

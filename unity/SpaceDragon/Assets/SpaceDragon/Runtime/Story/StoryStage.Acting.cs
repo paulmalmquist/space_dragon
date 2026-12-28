@@ -145,11 +145,13 @@ namespace SpaceDragon.FirstContact
 
         // ---- holding hands ---------------------------------------------------------
 
-        protected sealed class Clasp { public StoryRig a, b; public bool aLeft, bLeft; public float swing; }
+        protected sealed class Clasp { public StoryRig a, b; public bool aLeft, bLeft; public float swing, near, level, levelSpeed, beside, besideSpeed, skips; public bool begun; public Quaternion turn; }
         protected readonly List<Clasp> clasps = new List<Clasp>();
-        protected void Hold(StoryRig a, bool aLeft, StoryRig b, bool bLeft)
+        protected void Hold(StoryRig a, bool aLeft, StoryRig b, bool bLeft, bool already = false)
         {
-            clasps.Add(new Clasp { a = a, aLeft = aLeft, b = b, bLeft = bLeft, swing = fx.Chance(0, 6) });
+            var one = new Clasp { a = a, aLeft = aLeft, b = b, bLeft = bLeft, swing = fx.Chance(0, 6) };
+            clasps.Add(one);
+            if (already && StoryMoves.HeldThings) Joined(one);
         }
         protected void LetGo(StoryRig who = null)
         {
@@ -158,6 +160,7 @@ namespace SpaceDragon.FirstContact
                 {
                     var p = one.aLeft ? one.a.left : one.a.right; var q = one.bLeft ? one.b.left : one.b.right;
                     p.Rest(); q.Rest(); p.gripGoal = q.gripGoal = 0;
+                    if (StoryMoves.HeldThings) p.pole = q.pole = Vector3.zero;
                 }
             clasps.RemoveAll(c => who == null || c.a == who || c.b == who);
         }
@@ -175,6 +178,7 @@ namespace SpaceDragon.FirstContact
         {
             foreach (var one in clasps)
             {
+                if (StoryMoves.HeldThings) { Join(one); continue; }
                 Vector3 s = one.a.Bone(one.aLeft ? "L UpperArm" : "R UpperArm").position, t = one.b.Bone(one.bLeft ? "L UpperArm" : "R UpperArm").position;
                 float reachA = one.a.height * .315f, reachB = one.b.height * .315f;
                 var middle = Vector3.Lerp(s, t, reachA / (reachA + reachB));
@@ -255,6 +259,49 @@ namespace SpaceDragon.FirstContact
                 a.sharp.HasValue || b.sharp.HasValue ? Vector3.Lerp(a.sharp ?? a.aim, b.sharp ?? b.aim, t) : (Vector3?)null);
         }
 
+        private readonly List<StoryEye.Head> heads = new List<StoryEye.Head>();
+        private float tilt, tiltSpeed, wider, widerSpeed;
+        /// <summary>
+        /// Whoever's chest is in the shot keeps their head: the camera tilts up, or opens its lens a little, just far
+        /// enough. A new shot starts that way. Within a shot it follows gently, the way an operator would.
+        /// </summary>
+        private Quaternion Headroom(ref View to, Quaternion turn, float seconds)
+        {
+            float shown = 1 - 2 * .085f * Ease(bars), half = Half(to.fov), up = 0, open = 0;
+            float Half(float fov) => Mathf.Atan(Mathf.Tan(fov * .5f * Mathf.Deg2Rad) * shown) * Mathf.Rad2Deg;
+            // Tilting up can bring in the chest of somebody taller, who then needs a head as well. So it looks again.
+            for (int look_ = 0; look_ < 3; look_++)
+            {
+                heads.Clear();
+                var back = Quaternion.Inverse(turn); float tall = Mathf.Tan((half + open) * Mathf.Deg2Rad), side = tall / shown * lens.aspect;
+                foreach (var one in cast.all)
+                {
+                    if (!one.root.gameObject.activeSelf) continue;
+                    var chest = back * (one.Bone("Spine2").position - to.eye); var eyes = back * (one.Eyes - to.eye);
+                    if (chest.z < .6f || chest.z > 9 || eyes.z < .3f) continue;
+                    // Somebody walking in counts more and more from just outside the picture, so the camera is there in time.
+                    float high = Mathf.Atan2(chest.y, chest.z) * Mathf.Rad2Deg - up;
+                    float inside = Mathf.InverseLerp(1.28f, 1.02f, Mathf.Abs(chest.x) / (side * chest.z)) * Mathf.InverseLerp(1.12f, 1, Mathf.Abs(high) / (half + open));
+                    if (inside <= 0) continue;
+                    // Hair may leave the top of a close-up. Further off, the whole head stays.
+                    float hair = Mathf.Lerp(.035f, .15f, Mathf.InverseLerp(.8f, 2, chest.z)) * one.height / 1.8f;
+                    float top = Mathf.Atan2(eyes.y + hair, eyes.z) * Mathf.Rad2Deg;
+                    heads.Add(new StoryEye.Head { top = top <= half ? top : Mathf.Lerp(half, top, inside), low = Mathf.Atan2(eyes.y - .27f * one.height / 1.8f, eyes.z) * Mathf.Rad2Deg });
+                }
+                float before = up + open;
+                StoryEye.Fit(heads, half, out up, out open);
+                if (Mathf.Abs(up + open - before) < .1f) break;
+            }
+            if (blend >= 1 && shotAge <= seconds) { tilt = up; wider = open; tiltSpeed = widerSpeed = 0; }
+            else if (seconds > 0)
+            {
+                tilt = Mathf.SmoothDamp(tilt, up, ref tiltSpeed, .22f, 30, seconds);
+                wider = Mathf.SmoothDamp(wider, open, ref widerSpeed, .22f, 20, seconds);
+            }
+            if (wider > .01f) to.fov = 2 * Mathf.Atan(Mathf.Tan((half + wider) * Mathf.Deg2Rad) / shown) * Mathf.Rad2Deg;
+            return turn * Quaternion.Euler(-tilt, 0, 0);
+        }
+
         protected void Frame(float seconds)
         {
             shotAge += seconds;
@@ -266,6 +313,7 @@ namespace SpaceDragon.FirstContact
             }
             now = to;
             var turn = Quaternion.LookRotation(to.aim - to.eye);
+            if (StoryEye.KeepHeads) turn = Headroom(ref to, turn, seconds);
             float t = (float)clock;
             float N(float k, float speed) => Mathf.PerlinNoise(seed + k, t * speed) * 2 - 1;
             float still = calm ? 0 : hand;

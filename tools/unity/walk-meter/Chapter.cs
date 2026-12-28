@@ -30,6 +30,7 @@ namespace SpaceDragon.FirstContact.Tests
             var house = new GameObject("FirstContact.Environment");
             house.AddComponent<Light>().type = LightType.Directional;
             Scene.Roots.Clear(); Scene.Roots.Add(house);
+            var mirror = new GameObject("HomeNight.rotated-sky-reflection"); mirror.AddComponent<ReflectionProbe>(); Scene.Roots.Add(mirror);
             PlayerPrefs.DeleteAll(); PlayerPrefs.SetInt("SpaceDragon.Story.StoryNight.Beat", from);
             var lens = new GameObject("Lens").AddComponent<Camera>(); Lens = lens.transform;
             StoryStage.Begin(lens, new GameObject("Hero").transform);

@@ -91,7 +91,15 @@ namespace SpaceDragon.FirstContact
         public void Key(Vector3 aim, Color color, float power, float shadow = 1)
         {
             key.transform.rotation = Quaternion.LookRotation(aim);
-            key.color = color; key.intensity = power; key.shadowStrength = shadow;
+            key.color = color; key.intensity = power; key.shadowStrength = shadow; Shade(null);
+        }
+
+        /// <summary>A soft shade in front of the moon: a square picture, so many meters across, with its middle at a place.</summary>
+        public void Shade(Texture picture, Vector3 middle = default, float size = 1)
+        {
+            key.cookie = picture; if (picture == null) return;
+            var data = key.GetUniversalAdditionalLightData(); data.lightCookieSize = new Vector2(size, size); data.lightCookieOffset = Vector2.zero;
+            key.transform.position = middle;
         }
 
         public void Air(float near, float far, Color color, float clip)
@@ -118,6 +126,7 @@ namespace SpaceDragon.FirstContact
 
         public void Restore()
         {
+            Shade(null);
             if (pipeline != null) { pipeline.shadowDistance = oldShadows; pipeline.renderScale = oldScale; pipeline.maxAdditionalLightsCount = oldLights; pipeline.mainLightShadowmapResolution = oldShadowMap; }
             Object.Destroy(grade); Object.Destroy(warmth); Object.Destroy(focus); Object.Destroy(edge);
             Object.Destroy(bloom); Object.Destroy(split); Object.Destroy(grain);
