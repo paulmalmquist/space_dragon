@@ -33,3 +33,5 @@ The build already uses the open recordings in [AudioOpen credits](https://github
 **IMPLEMENTED** The first native FFmpeg comparison exposed an escaping error on drive letters. Both filter parsers now preserve the colon. The 21 build-clip tests and the real encode passed.
 
 Tracking updates — DF-10 has its first public comparison. The code-word stamp and player logs remain the source for subsequent pairs.
+
+**DF-10 · [HALO dd1bbb4 → METEOR 9c73c3a](https://github.com/paulmalmquist/space_dragon/raw/lenovo/results/docs/reports/clips/2026-12-28-halo-to-meteor/side-by-side.mp4).** Zero restarts on each side, 30 seconds on path `9f9d1e7e`. The labeled pair has the new mix. The camera paths separate during the roll. The local OneDrive copy matches the movie's SHA-256. Remote OneDrive sync and phone playback are NOT TESTED.
