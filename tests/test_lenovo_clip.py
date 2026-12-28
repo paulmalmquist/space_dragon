@@ -44,7 +44,9 @@ class LenovoClipTests(unittest.TestCase):
                     (folder / "take.json").write_text(json.dumps(
                         dict(source="Unity GameVoices", markers=[dict(name=first)])))
 
-                with patch.dict(os.environ, SD_TOWN_MAP="saved"), patch.object(lenovo.film, "record", side_effect=record) as launch, \
+                # Restoring an emptied Windows environment can drop empty Git
+                # settings for later subprocesses. Swap in a private dictionary.
+                with patch.object(os, "environ", dict(os.environ, SD_TOWN_MAP="saved")), patch.object(lenovo.film, "record", side_effect=record) as launch, \
                         patch.object(lenovo.film, "encode") as encode, patch.object(lenovo.subprocess, "run") as verify:
                     encode.side_effect = OSError("encoder stopped")
                     with self.assertRaises(OSError):
