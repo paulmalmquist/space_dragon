@@ -8,7 +8,7 @@ Paul watched the ORBIT First Contact film and said the family was "spazzing thei
 
 The code word for this change is **NOVA**. Check the corner of the screen before you film.
 
-**Update, December 28.** Your SKYLIGHT comparison found the blocks 15 to 33 cm ahead of Lyla's hand and gaps between held hands. Both are fixed outside Unity in **ECLIPSE**, which includes NOVA. Build that one, do the steps below, and then [the ECLIPSE steps](#eclipse-blocks-held-hands-faces-and-three-looks).
+**Update, December 28.** Your SKYLIGHT comparison found the blocks 15 to 33 cm ahead of Lyla's hand and gaps between held hands. Both are fixed outside Unity in **ECLIPSE**, which includes NOVA. **GRAVITY** includes both and adds heels that lift. Build that one, do the steps below, and then [the ECLIPSE steps](#eclipse-blocks-held-hands-faces-and-three-looks).
 
 ## What was wrong
 
@@ -36,8 +36,9 @@ Whenever the scene guides a hand (Lyla reaching for and stacking a block, Luke a
 2. **Held hands.** Watch the walk out and the row of five in the flight. Hands should stay joined, with no fingertips through another hand.
 3. **Other guided hands.** The thumb closes differently and the forearm turns with the hand. Look at Dad and Luke on the fence and at Lyla's scan.
 4. **Faces.** No shot should cut off a face for more than a moment.
-5. **Before and after.** Film once as built and once with `-storyOldMotion touch -storyOldShots heads`. The new take finishes the tower 1.4 s later, so line the two up by scene, not by time.
+5. **Before and after.** Film once as built and once with `-storyOldMotion touch,heels -storyOldShots heads`. The new take finishes the tower 1.4 s later, so line the two up by scene, not by time.
 6. **Three looks that are off.** Take matched stills with `-storySnap "<seconds>" -storyOut <folder>`, once as built and once with `-storyNewLooks all`. The folder's `cues.txt` lists every scene with its time: use the walk out for `moon`, the take-off for `flames` and the puddle's own scene for `puddle`. Vote on the three one by one. If one wins and the frame time holds, switch it on in `StoryEye.cs` (`SoftMoon`, `RoundPuddle`, `RealFlames`) and update HUM-16.
+7. **Heels (GRAVITY).** Watch everybody turn out of the door, and Lyla walk to the puddle. A heel should lift with the toes flat, and nobody should sink into a lunge ([before and now](../../reports/2026-12-28-rolling-heels/README.md)). Say so if a heel pops up or a foot goes through the floor.
 
 ## Report
 

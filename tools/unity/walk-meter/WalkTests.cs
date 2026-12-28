@@ -36,7 +36,7 @@ namespace SpaceDragon.FirstContact.Tests
         public void FeetStayWhereTheyArePut()
         {
             var walk = Play(null, Title, Goodnight, 60);
-            Assert.That(walk.Slid, Is.LessThan(1.4f), "metres that weight-bearing feet slid in the whole chapter, five people together");
+            Assert.That(walk.Slid, Is.LessThan(1f), "metres that weight-bearing feet slid in the whole chapter, five people together");
             Assert.That(walk.Slide.size, Is.LessThan(2f), $"centimetres one foot slid while it was down: {walk.Slide}");
             Assert.That(walk.Held, Is.GreaterThan(.9f), "part of all planted feet that moved under two centimetres before they were lifted; the goal is all of them");
         }
@@ -57,6 +57,18 @@ namespace SpaceDragon.FirstContact.Tests
         {
             var walk = Play(null, Title, Goodnight, 60);
             Assert.That(walk.Under.size, Is.GreaterThan(-3.5f), $"centimetres: {walk.Under}");
+        }
+
+        /// <summary>
+        /// Hips stay up while somebody walks on level ground. A leg that is left behind comes up on its toes. Before December 28 the whole body
+        /// sank to let it reach the floor: Maria by 16 centimetres in the doorway, and somebody by more than 3 for ten seconds of the chapter.
+        /// </summary>
+        [Test, Category("whole")]
+        public void HipsDontSinkToReachAFoot()
+        {
+            var walk = Play(null, Title, Goodnight, 60);
+            Assert.That(walk.Sink.size, Is.LessThan(10f), $"centimetres for a grown-up's size, on level ground: {walk.Sink}");
+            Assert.That(walk.Sunk, Is.LessThan(1.5f), "seconds with somebody's hips more than three centimetres down");
         }
 
         [Test, Category("whole")]
@@ -86,18 +98,20 @@ namespace SpaceDragon.FirstContact.Tests
             var walk = Play(null, first, last, 240);
             Assert.That(walk.Pop.size, Is.LessThan(2f), $"centimetres a joint jumped in one frame: {walk.Pop}");
             Assert.That(walk.Turn.size, Is.LessThan(60f), $"degrees a second a turn started or stopped by in one frame: {walk.Turn}");
-            Assert.That(walk.Slide.size, Is.LessThan(3f), $"centimetres one foot slid while it was down: {walk.Slide}");
+            Assert.That(walk.Slide.size, Is.LessThan(2f), $"centimetres one foot slid while it was down: {walk.Slide}");
         }
 
         // ---- the same on every computer ------------------------------------------------------------
 
-        [TestCase(30, Category = "rates1"), TestCase(0, Category = "rates2")]
-        public void SlowAndUnevenFramesLookTheSame(int rate)
+        /// <summary>The goal is no slide of two centimetres. At 144, and at other rates in between, one to four steps in the chapter still go a little over.</summary>
+        [TestCase(30, 2.1f, Category = "rates1"), TestCase(0, 2.1f, Category = "rates2"), TestCase(144, 2.5f, Category = "rates3")]
+        public void OtherFrameRatesLookTheSame(int rate, float slide)
         {
             var walk = Play(null, Title, Goodnight, rate); var even = Play(null, Title, Goodnight, 60);
-            Assert.That(walk.Slid, Is.LessThan(1.5f), "metres that weight-bearing feet slid in the whole chapter");
-            Assert.That(walk.Slide.size, Is.LessThan(2.4f), $"centimetres one foot slid while it was down: {walk.Slide}");
+            Assert.That(walk.Slid, Is.LessThan(1.2f), "metres that weight-bearing feet slid in the whole chapter");
+            Assert.That(walk.Slide.size, Is.LessThan(slide), $"centimetres one foot slid while it was down: {walk.Slide}"); Assert.That(walk.Held, Is.GreaterThan(.98f), "part of all planted feet that moved under two centimetres");
             Assert.That(walk.Under.size, Is.GreaterThan(-6f), $"centimetres under the floor: {walk.Under}");
+            Assert.That(walk.Sink.size, Is.LessThan(13f), $"centimetres the hips sank for a foot: {walk.Sink}"); Assert.That(walk.Sunk, Is.LessThan(2f), "seconds with somebody's hips more than three centimetres down");
             Assert.That(walk.Stutters, Is.LessThanOrEqualTo(4), "steps that briefly reverse");
             Assert.That(walk.parts.Select(p => p.name), Is.EqualTo(even.parts.Select(p => p.name)), "the scenes");
             foreach (var (a, b) in walk.parts.Zip(even.parts, (a, b) => (a, b)))
@@ -151,6 +165,15 @@ namespace SpaceDragon.FirstContact.Tests
             Assert.That(walk.Held, Is.LessThan(.5f), "part of all planted feet that moved under two centimetres");
         }
 
+        /// <summary>The same steps, with hips that go down for every foot that is left behind.</summary>
+        [Test, Category("whole")]
+        public void TheOldHipsSank()
+        {
+            var old = Play("heels", Title, Goodnight, 60); var now = Play(null, Title, Goodnight, 60);
+            Assert.That(old.Sink.size, Is.GreaterThan(14f), "the meter must catch the old hips, or it proves nothing"); Assert.That(old.Sunk, Is.GreaterThan(5 * now.Sunk));
+            Assert.That(now.Slid, Is.LessThan(.85f * old.Slid), "feet that can lift their heels also slide less");
+        }
+
         [Test, Category("old")]
         public void TheOldTurnsStartedAndStoppedDead() =>
             Assert.That(Play("turns", WalkOut, WalkOut, 240).Turn.size, Is.GreaterThan(200f), "the meter must catch the old turns, or it proves nothing");
@@ -188,16 +211,16 @@ namespace SpaceDragon.FirstContact.Tests
         public void EverythingIsOnUnlessAskedOtherwise()
         {
             StoryMoves.Old(null);
-            Assert.That(StoryMoves.HeldFeet && StoryMoves.EasyTurns && StoryMoves.EvenSteps && StoryMoves.SoftChanges && StoryMoves.SteadyShoulders && StoryMoves.SoftLandings && StoryMoves.CalmHands && StoryMoves.HeldThings);
+            Assert.That(StoryMoves.HeldFeet && StoryMoves.EasyTurns && StoryMoves.EvenSteps && StoryMoves.SoftChanges && StoryMoves.SteadyShoulders && StoryMoves.SoftLandings && StoryMoves.CalmHands && StoryMoves.HeldThings && StoryMoves.RollingHeels);
         }
 
         [Test]
         public void EachPartGoesBackOnItsOwn()
         {
-            string Now() => string.Concat(new[] { StoryMoves.HeldFeet, StoryMoves.EasyTurns, StoryMoves.EvenSteps, StoryMoves.SoftChanges, StoryMoves.SteadyShoulders, StoryMoves.SoftLandings, StoryMoves.CalmHands, StoryMoves.HeldThings }.Select(on => on ? "1" : "0"));
+            string Now() => string.Concat(new[] { StoryMoves.HeldFeet, StoryMoves.EasyTurns, StoryMoves.EvenSteps, StoryMoves.SoftChanges, StoryMoves.SteadyShoulders, StoryMoves.SoftLandings, StoryMoves.CalmHands, StoryMoves.HeldThings, StoryMoves.RollingHeels }.Select(on => on ? "1" : "0"));
             try
             {
-                foreach (var (parts, left) in new[] { ("all", "00000000"), ("feet", "01111111"), ("turns", "10111111"), ("steps", "11011111"), ("changes", "11101111"), ("shoulders", "11110111"), ("landings", "11111011"), ("hands", "11111101"), ("touch", "11111110"), ("feet,turns", "00111111") })
+                foreach (var (parts, left) in new[] { ("all", "000000000"), ("feet", "011111111"), ("turns", "101111111"), ("steps", "110111111"), ("changes", "111011111"), ("shoulders", "111101111"), ("landings", "111110111"), ("hands", "111111011"), ("touch", "111111101"), ("heels", "111111110"), ("feet,turns", "001111111") })
                 {
                     StoryMoves.Old(parts); Assert.That(Now(), Is.EqualTo(left), "-storyOldMotion " + parts);
                 }

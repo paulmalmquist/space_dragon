@@ -76,7 +76,7 @@ These switches go on the player's command line. They leave the normal checkpoint
 | `-storyBeat 5` | Starts at scene 5 from the table |
 | `-storySnap "2.5,8,30" -storyOut folder` | Runs to those seconds as fast as it can and saves a picture at each |
 | `-storyFilm 12 -storyFrom 0 -storyUntil 60 -storyOut folder` | Saves every frame at 12 a second |
-| `-storyOldMotion all` | Everybody moves about as they did before December 27, to compare. Or only some of `feet`, `turns`, `steps`, `changes`, `shoulders`, `landings`, `hands` and `touch`. The [walking meter](../../tools/unity/walk-meter/README.md) checks each one |
+| `-storyOldMotion all` | Everybody moves about as they did before December 27, to compare. Or only some of `feet`, `turns`, `steps`, `changes`, `shoulders`, `landings`, `heels`, `hands` and `touch`. The [walking meter](../../tools/unity/walk-meter/README.md) checks each one |
 | `-storyOldShots heads` | The camera as it was before ECLIPSE, when some shots cut off people's heads |
 | `-storyNewLooks all` | Shows the looks that are written but still off: `moon` (soft palm shade), `puddle` and `flames`. Name only some to see those |
 

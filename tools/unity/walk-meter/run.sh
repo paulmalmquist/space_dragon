@@ -5,7 +5,7 @@
 set -u
 cd "$(dirname "$0")" || exit 1
 dotnet build -c Release --nologo -v q -clp:ErrorsOnly || exit 1
-logs="$(mktemp -d)"; groups="whole snaps1 snaps2 snaps3 rates1 rates2 old shots1 shots2 shots3 shade touch1 touch2 touch3 touch4 rest"
+logs="$(mktemp -d)"; groups="whole snaps1 snaps2 snaps3 rates1 rates2 rates3 old shots1 shots2 shots3 shade touch1 touch2 touch3 touch4 rest"
 filter() { if [ "$1" = rest ]; then printf "%s" "$groups" | sed 's/ rest$//' | tr ' ' '\n' | sed 's/^/TestCategory!=/' | paste -sd '&'; else printf 'TestCategory=%s' "$1"; fi; }
 export -f filter; export groups logs
 printf '%s\n' $groups | xargs -P "$(nproc)" -I{} bash -c 'dotnet test --no-build --nologo -c Release --filter "$(filter {})" --logger "console;verbosity=normal" > "$logs/{}.txt" 2>&1; echo $? > "$logs/{}.code"'

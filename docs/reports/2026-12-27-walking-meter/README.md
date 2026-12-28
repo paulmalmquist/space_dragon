@@ -44,6 +44,8 @@ At other frame rates:
 
 At 240, quick movement shrinks and only a real snap stays big. The biggest one left there is 1.6 cm. The one foot over 2 cm is Maria's left foot in the doorway at 11 seconds: she turns 45° on it and it pivots just before it lifts.
 
+**Corrected December 28.** That wasn't the cause. Her leg was too short to reach the foot, so the game lowered her hips by 16 cm and the foot still dragged. [Heels that roll](../2026-12-28-rolling-heels/README.md) fixes it, and no foot is over 2 cm at these four rates now.
+
 ## Switches
 
 Each fix has its own switch in `StoryMoves`, on by default. `SpaceDragon.exe -storyOldMotion all` plays the old movement, or name some. The meter turns each one off by itself and has to catch what comes back.

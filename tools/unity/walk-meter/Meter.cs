@@ -18,7 +18,7 @@ namespace SpaceDragon.FirstContact.Tests
         private static readonly string[] Joints = { "Pelvis", "Head", "L Hand", "R Hand", "L Foot", "R Foot", "L Calf", "R Calf", "L Forearm", "R Forearm", "L Toe0", "R Toe0", "L Finger1", "R Finger1" };
         private static readonly FieldInfo Stack = typeof(StoryRig).GetField("stack", BindingFlags.NonPublic | BindingFlags.Instance);
 
-        private readonly StoryRig rig; private readonly Footfalls steps; private readonly Soles soles; private readonly Func<Vector3, float> floor;
+        private readonly StoryRig rig; private readonly Footfalls steps; private readonly Soles soles; private readonly Func<Vector3, float> floor; private readonly StoryMotion motion; private readonly Quaternion[] spare;
         private readonly Transform[] joint;
         private Vector3[] now = new Vector3[2 * Soles.Points], last = new Vector3[2 * Soles.Points];
         private readonly Vector3[] was = new Vector3[Joints.Length], by = new Vector3[Joints.Length];
@@ -41,13 +41,18 @@ namespace SpaceDragon.FirstContact.Tests
         /// <summary>Steps taken while walking, and the ones among them that went forward only a little before the foot went back again.</summary>
         public int taken; public readonly List<Fault> stutters = new List<Fault>();
         private readonly float[] turnedAt = new float[2]; private readonly int[] going = new int[2]; private readonly float[] furthest = new float[2];
+        /// <summary>
+        /// The furthest the hips came down under where the recording carries them, walking on level ground, and the seconds they were more than three
+        /// centimetres down. That is what a leg does to reach a foot it has left too far behind. For a grown-up's size, so that children count the same.
+        /// </summary>
+        public Fault worstSink = new Fault { what = "" }; public float sunk;
         /// <summary>The furthest one foot slid while it stayed down.</summary>
         public Fault worstSlide = new Fault { what = "" }, worstPop = new Fault { what = "" }, worstTurn = new Fault { what = "" }, deepest = new Fault { what = "" }, highest = new Fault { what = "" }, worstShoulder = new Fault { what = "" }, worstHand = new Fault { what = "" };
         public readonly List<Fault> pops = new List<Fault>(), slides = new List<Fault>(), turns = new List<Fault>();
 
         public Meter(StoryRig rig, string body, StoryMotion motion, Func<Vector3, float> floor)
         {
-            this.rig = rig; this.floor = floor; steps = new Footfalls(rig, body, motion); soles = new Soles(rig);
+            this.rig = rig; this.floor = floor; this.motion = motion; spare = new Quaternion[motion.bones.Length]; steps = new Footfalls(rig, body, motion); soles = new Soles(rig);
             joint = new Transform[Joints.Length]; for (int i = 0; i < joint.Length; i++) joint[i] = rig.Bone(Joints[i]);
             chest = rig.Bone("Spine2"); shoulder = new[] { rig.Bone("L Clavicle"), rig.Bone("R Clavicle") };
             socket = new[] { "L Clavicle", "R Clavicle" }.Select(part => Quaternion.Inverse(rig.RestTurn("Spine2")) * (rig.RestPlace(part) - rig.RestPlace("Spine2"))).ToArray();
@@ -69,6 +74,20 @@ namespace SpaceDragon.FirstContact.Tests
                 left -= share;
             }
             return sum;
+        }
+
+        /// <summary>How high the recordings alone carry the hips now.</summary>
+        private float Carried()
+        {
+            float high = 0; var all = (IList)Stack.GetValue(rig);
+            for (int k = 0; k < all.Count; k++)
+            {
+                var track = all[k]; var type = track.GetType();
+                T Of<T>(string field) => (T)type.GetField(field).GetValue(track);
+                var clip = Of<StoryMotion.Clip>("clip"); motion.Sample(clip, Of<float>("time"), Of<bool>("loop"), spare, out var seat);
+                high = Mathf.Lerp(high, seat.y * rig.leg / clip.leg, k == 0 ? 1 : Mathf.SmoothStep(0, 1, Of<float>("weight")));
+            }
+            return high;
         }
 
         /// <param name="cut">The camera cut or the screen was covered, so nobody could see a jump.</param>
@@ -101,6 +120,13 @@ namespace SpaceDragon.FirstContact.Tests
                     if (run[foot] * 100 > worstSlide.size) worstSlide = Make(foot == 0 ? "left foot" : "right foot", run[foot] * 100);
                 }
                 if (walks) { walking += seconds; if (!stands) adrift += seconds; }
+                // A step down needs lower hips. A level floor doesn't.
+                bool level = rig.hipOffset == Vector3.zero && rig.root.up.y > .999f && new[] { root, joint[4].position, joint[5].position }.All(p => Mathf.Abs(floor(p) - root.y) < .015f);
+                if (goes && level)
+                {
+                    float sink = (root.y + Carried() - joint[0].position.y) * 100 / soles.scale;
+                    if (sink > 3) sunk += seconds; if (sink > worstSink.size) worstSink = Make("hips under the recording", sink);
+                }
                 for (int foot = 0; foot < 2; foot++)
                 {
                     // How far this foot is ahead of the body. It turns round twice in every stride, a whole step apart.

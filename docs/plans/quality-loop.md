@@ -57,6 +57,7 @@ Newest last. Keep each entry here until the log identifies the successful build 
 | December 28 | Looks that are off, to film beside the default and vote on: The Hum's `-storyNewLooks all` ([HUM-16](MASTER_LIST.md#g1--chapter-one-the-hum)), the Dogfight's `-dogfightNewLooks all` ([DF-12](MASTER_LIST.md#g5--dogfight)) and the garden center trip's `SD_TOWN_FIXES=lenses,signs,wires` ([TD-09](MASTER_LIST.md#g3--town-drive)). They need no build of their own | Windows x64 (The Hum, Dogfight, Town Drive) | Waiting |
 | December 28 | Also off, to film beside the default and vote on: the Playground's brighter night, `-playgroundNewLooks night` ([PG-07](MASTER_LIST.md#g6--lukes-playground)). On the Lenovo in [prompt 19](astra/19-visual-uplift-on-the-lenovo.md) part C, step 5 | Windows x64 (Playground) | Waiting |
 | December 28 | [M10](MASTER_LIST.md#how-things-are-measured). Close-up photos of the four street props that are on, with [`street-photos`](../../tools/unity/cloud/README.md#compare-the-street-props), and new pictures of the sofa, sedan, van and fighter, whose bump maps were misread until now ([why](../reports/2026-12-28-screenshot-judge/README.md#bump-maps-were-read-as-colors)). The screenshot judge scores both. They need no build of their own | Windows x64 (Town Drive, Dogfight) and WebGL (First Contact) | Waiting |
+| December 28 | GRAVITY · [HUM-04](MASTER_LIST.md#g1--chapter-one-the-hum). In The Hum, heels lift when people turn and walk on, so their bodies dip much less. On the Lenovo in [prompt 20](astra/20-calm-hands-on-the-lenovo.md) | Windows x64 and WebGL (The Hum) | Waiting |
 
 Already built, so not waiting: NEBULA steering and the ECHO sound mix (Windows #4, filmed) and QUASAR's walk meter (an outside-Unity tool). QUASAR's street props are now listed above, since four won their vote.
 
@@ -177,6 +178,7 @@ Paul asked on December 26: "Ok in the test lab when I watch it.. can you put a c
 | TETHER | Luke's natural arm swing (PG-06) and chapter one's suit on the boarding member (DF-16), December 28 UTC | SKYLIGHT | Waiting ([prompt 22](astra/22-arm-swing-and-boarding-suit.md)) |
 | UMBRA | [Oscar's boost and brake handoff](../reports/2026-12-28-oscar-thrust/README.md), December 28 | TETHER | Waiting |
 | ECLIPSE | [Faces stay in the picture and hands hold what they touch in The Hum, and a calmer way back to the hatch](../reports/2026-12-28-clip-review/README.md) (HUM-14, HUM-15, DF-16), December 28 | TETHER | Waiting |
+| GRAVITY | [Heels lift when people turn and walk on in The Hum](../reports/2026-12-28-rolling-heels/README.md) (HUM-04), December 28 | TETHER | Waiting |
 
 ## The before-and-after clip
 
@@ -308,6 +310,7 @@ Every new file gets a line here and a `license.json` beside it. No license, no e
 
 | Date | Thing | Source | License |
 | --- | --- | --- | --- |
+| December 28 | How heels lift in The Hum when somebody turns and walks on | Made in code: `StoryRig.Feet.cs`, no outside files | Original to this project |
 | December 28 | The Playground's brighter night and its wooded far shore | Made in code: `PlaygroundNight.cs`, no outside files | Original to this project |
 | December 28 | The Hum's camera rule, palm shade, puddle and boot flames | Made in code: `StoryEye.cs`, `StoryShade.cs`, `StoryGoo.cs` and `StoryFx.cs`, no outside files | Original to this project |
 | December 28 | Traffic light lenses, bent sign letters and the tall sign's back on the garden center trip | Made in code: `TownDriveExperience.StreetDetails.cs`, `TownDriveStorefront.cs` and `DriveLettering.cs`, no outside files | Original to this project |
@@ -504,3 +507,13 @@ Checks outside Unity: 21 of 21 judge tests, 10 of 10 import tests and every othe
 **The `judge` job still hasn't run on GitHub.** This session isn't allowed to start workflows. It runs by itself after the next `photos`, `street-photos`, `build` or `fetch` on `build/together`. To try it now for free, start **photos** with Windows build 5 and commit `4c2b66fe2edc78f1b908e26c679f7662c8b5175e`.
 
 [Report](../reports/2026-12-28-playground-night/README.md). Checks outside Unity: 8 of 8 night tests, 51 of 51 walking checks and every other step of the `foundation` and `unity-csharp` jobs. NOT TESTED: the night in Unity or a player, and its frame time. Nothing a player can see has changed, so ECLIPSE stays. The newest film reviewed is still `b6a5e62c` on `lenovo/results`. No cloud build, no downloads.
+
+**GRAVITY · December 28 UTC · HUM-04 · Heels that roll.** One step was still over 2 cm, Maria's in the doorway, and the cause written down for it on December 27 was wrong. She turns away from a foot that stays put until her leg is too short to reach it. The game then lowered her whole body by 16 cm, and the foot still dragged. Everybody did this, at least 13 times by 5 cm or more, and the walk meter never looked at hips. Now it does ([report](../reports/2026-12-28-rolling-heels/README.md)).
+
+- **The fix:** a leg that is left behind comes up on the ball of its foot, and the foot steps sooner. It's on, because the meter proves it. Old way: `-storyOldMotion heels`.
+- **Before and after, at 60 frames a second:** deepest dip 15.7 to 9.1 cm, time dipped over 3 cm 9.7 to 0.9 s, all sliding 0.98 to 0.72 m. No planted foot moves over 2 cm at 30, 60 or 240 or on uneven frames. At 240 and on uneven frames it was one each.
+- **Still short:** at 45, 75, 100 and 144 frames a second, 1 to 4 steps in the chapter go up to 2.6 cm. The meter now runs 144 on every change.
+
+**For the story thread:** this changed how legs move in `Runtime/Story`, in `StoryMoves` and `StoryRig.Feet`. No lines, voices or beats changed, and the chapter takes exactly as long.
+
+Checks outside Unity: 54 of 54 walking, camera and hand checks (3 new) and every other step of the `foundation` and `unity-csharp` jobs. NOT TESTED in Unity: all of it. No cloud build, no new assets or licenses. Unity half: [prompt 20](astra/20-calm-hands-on-the-lenovo.md).
