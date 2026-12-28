@@ -77,6 +77,11 @@ namespace SpaceDragon.Dogfight
             var args = Environment.GetCommandLineArgs();
             var index = Array.IndexOf(args, "-phase0Route");
             if (index < 0 || index + 1 >= args.Length) return;
+            if (args[index + 1] == "boarding")
+            {
+                StartCoroutine(FlyBoarding(Array.IndexOf(args, "-boardingUncapped") >= 0));
+                return;
+            }
             if (args[index + 1] == "clip") { StartCoroutine(FlyClipPath(ClipPath(args))); return; }
             if (args[index + 1] != "dogfight") return;
             BeginPathRecording(args);

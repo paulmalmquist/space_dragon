@@ -231,7 +231,7 @@ namespace SpaceDragon.FirstContact
             StopPointing(lyla);
             // Two. Warm, and breathing, and something is wrong with it.
             yield return Button(() => PodTop, null, 4.5f);
-            Push(new View(new Vector3(5.20f, .60f, 2.70f), new Vector3(3.85f, .92f, 2.15f), 44), new View(new Vector3(5.10f, .62f, 2.62f), new Vector3(3.85f, .93f, 2.15f), 41), 6, .4f);
+            Push(new View(new Vector3(6.02f, 1.12f, 3.12f), new Vector3(3.85f, 1.03f, 2.22f), 44), new View(new Vector3(5.90f, 1.13f, 3.08f), new Vector3(3.85f, 1.09f, 2.22f), 41), 6, .4f);
             AllWatch(() => PodHeart + Vector3.up * .2f);
             voice.Hold("podbreath", .35f, 1);
             Go(Over(.8f, t => { float e = Ease(t); maria.lean = new Vector3(9 * e, 0, 0); luna.lean = new Vector3(10 * e, 0, 6 * e); }));
@@ -247,7 +247,7 @@ namespace SpaceDragon.FirstContact
             Go(Over(.6f, t => { float e = 1 - Ease(t); maria.lean = new Vector3(9 * e, 0, 0); luna.lean = new Vector3(10 * e, 0, 6 * e); }));
             // Three. It hums the screen's tune, very quietly.
             yield return Button(() => PodTop, null, 4.5f);
-            Push(new View(new Vector3(3.54f, .85f, 1.39f), new Vector3(5.55f, .38f, 3.75f), 40), new View(new Vector3(3.70f, .80f, 1.58f), new Vector3(5.55f, .38f, 3.75f), 38), 8, .4f);
+            Push(new View(new Vector3(3.50f, .85f, 1.43f), new Vector3(5.55f, .38f, 3.75f), 40), new View(new Vector3(3.66f, .80f, 1.62f), new Vector3(5.55f, .38f, 3.75f), 38), 8, .4f);
             voice.Hold("podsing", .18f, 1.5f); voice.Hold("podbreath", .10f, 1.5f);
             yield return Wait(1.2f);
             Watch(luke, paul); luke.Feel("browUp", .6f);
@@ -277,7 +277,7 @@ namespace SpaceDragon.FirstContact
             signShown = 0; light.Remove(sign);
             // A breath before Dad moves: all five and the glow, from the side. He steps off from a settled
             // stance, which the walk meter checks in the scenes after this one.
-            Cut(Slide(new View(new Vector3(6.85f, 1.05f, 1.45f), new Vector3(4.60f, .72f, 2.85f), 46), new View(new Vector3(6.75f, 1.05f, 1.55f), new Vector3(4.60f, .74f, 2.85f), 44), 3), .4f);
+            Cut(Slide(new View(new Vector3(8.14f, 1.26f, .75f), new Vector3(4.60f, .84f, 2.85f), 46), new View(new Vector3(8.04f, 1.26f, .85f), new Vector3(4.60f, .86f, 2.85f), 44), 3), .4f);
             yield return Wait(1.4f);
         }
         private IEnumerator FanOut()

@@ -106,8 +106,11 @@ namespace SpaceDragon.FirstContact.Tests
             // The host sets this flag only after validating Windows rehearsal arguments.
             typeof(FirstContactExperience).GetProperty(nameof(scene.StoryRehearsing)).SetValue(scene, rehearsal);
             int before = store.Writes;
-            scene.SendMessage("OnApplicationFocus", false);
-            scene.SendMessage("OnApplicationPause", true);
+            // EditMode has no running MonoBehaviour loop. Exercise the callbacks
+            // directly so SendMessage does not assert ShouldRunBehaviour().
+            const BindingFlags callback = BindingFlags.NonPublic | BindingFlags.Instance;
+            typeof(FirstContactExperience).GetMethod("OnApplicationFocus", callback).Invoke(scene, new object[] { false });
+            typeof(FirstContactExperience).GetMethod("OnApplicationPause", callback).Invoke(scene, new object[] { true });
             Assert.That(state.Paused, Is.EqualTo(!rehearsal));
             Assert.That(store.Writes, Is.EqualTo(before + (rehearsal ? 0 : 1)));
         }

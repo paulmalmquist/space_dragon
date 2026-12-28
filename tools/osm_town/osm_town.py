@@ -445,9 +445,12 @@ def place_generic_schools(config, roads, buildings, water, real_schools):
 def compare_with_drive(layout: dict, drive: dict) -> dict:
     """How far the current Town Drive route sits from the mapped streets of the same name."""
     roads_by_name = {}
+    unnamed = {}
     for r in layout["roads"]:
         if r["name"]:
             roads_by_name.setdefault(r["name"].lower(), []).append(r["points"])
+        elif "id" in r:
+            unnamed[r["id"]] = r["points"]
     samples = drive["route"]["samples"]
     spans = []
     for span in drive["route"]["streetSpans"]:
@@ -455,6 +458,10 @@ def compare_with_drive(layout: dict, drive: dict) -> dict:
         entry = {"label": span["label"], "invented": span["invented"], "fromS": r2(span["fromS"]),
                  "lengthM": r2(span["toS"] - span["fromS"]), "samples": len(pts)}
         lines = roads_by_name.get(span["label"].lower())
+        # An unnamed access aisle has no same-name match. Compare with its
+        # specific source ways, never with arbitrary nearby roads.
+        if not lines and span.get("wayIds") and all(i in unnamed for i in span["wayIds"]):
+            lines = [unnamed[i] for i in span["wayIds"]]
         if span["invented"] or not lines or not pts:
             entry["mapped"] = False
         else:
