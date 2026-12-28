@@ -1,6 +1,6 @@
 # Prompt 19: the visual uplift, on the Lenovo
 
-**Tracking:** SD-166, SD-155 quality loop · written December 27, 2026 · the Lenovo, **Local** · start from `build/together`
+**Tracking:** SD-166, SD-169, SD-155 quality loop · written December 27, 2026, parts G and H added December 28 · the Lenovo, **Local** · start from `build/together`
 
 **Paste:** `Read docs/plans/astra/19-visual-uplift-on-the-lenovo.md on build/together and do it.`
 
@@ -52,6 +52,29 @@ Switch: `DogfightTuning.EnableRealSky` (off by default).
 2. Give the planet a thin atmosphere rim: a slightly larger sphere with a Fresnel-shaped blue edge that fades toward the night side.
 3. Rebuild the Dogfight and check that the dragon, lasers and HUD still read in every chase shot from ECHO.
 
+## Part G · Florida houses on the 83 lots (SD-169, TD-25)
+
+Paul, December 28: "Drive time houses don't look real and the environment still doesn't look real." The cloud built 18 Florida houses in Blender, from source and from the CC0 scans already in the repo: stucco walls with a darker base, barrel-tile, flat-tile and standing-seam metal roofs at real pitches with ridge and hip caps, deep eaves with fascia, soffits and gutters, recessed windows with frames, muntins, sills, blinds behind the glass, louvered and Bahama shutters, raised-panel and carriage garage doors, porches on columns or an arch, coach lights, AC units, foundation shrubs and queen and royal palms. [The receipt](../../reports/2026-12-28-town-realism/README.md) has old-beside-new pictures of the real mapped street. Do this part on 6000.6.7f1, after A to E and before F.
+
+Everything is already on `build/together`, switched off:
+
+- `assets/game/houses/v1/`: `houses.gltf` (+ `.bin`, `textures/`), `houses.json` (sizes, palettes, roof tints, the 18 houses) and `houses-unity.json`, the switch (`enabled`, `mapped`).
+- `Editor/TownDriveHouses.cs`, called from Setup right after the residential art. With the switch off it changes nothing. On, it imports the model with the pinned glTFast, checks each house is turned the right way (garage at +X, street at -Z, or it keeps today's houses), stands one house on each lot with the choice in `Core/DriveHouses.cs`, and only then trims the old houses out of the `drive.development` objects, keeping their lawns, beds, driveways and walks, and taking each lot's far copy out of the distant proxy. `TownDrive.ResidentialArt` is hidden. Receipt: `Builds/town-drive-houses-receipt.json`.
+- `Runtime/TownDriveHouseKit.cs`: the houses' levels of detail and colours, and `SpaceDragon.exe -oldHouses`, which puts today's boxes back for a side-by-side in the same build.
+
+1. **Try it.** Set `SD_TOWN_HOUSES=1` and regenerate the Town Drive scene. The receipt must say `Succeeded`, 83 placed, 12 variants used at most 11 times each. If it says `Kept today's houses`, its reason says why; fix the import (glTFast settings, a material name, a node name) in `TownDriveHouses.cs`, not the model, and say what you changed. If a house reads turned the wrong way, stop and say so: the model's axes are in `houses.json`.
+2. **Look.** From the 17 fixed drive views and the house views, check: each house's garage meets its driveway; no house floats or sinks into its lawn (the yard top is 0.18 m; the houses stand 0.16 m up, `groundLift`); the family's house, the court and the minivan are unchanged; no old wall, roof, porch or far box shows through; glass shows the blinds behind it; leaves and palm fronds cut out cleanly with no dark fringes. Fix what you can in the importer or the switch file and note it.
+3. **The checks below**, with `-oldHouses` as the old side. Frame time matters here: the houses are 3,900 to 14,700 triangles near and 550 to 1,550 far. If the street goes over 33 ms, first lower `lod.near` in the switch file (0.10 to 0.07), then turn the palms' shadows off, then say so.
+4. **If it passes,** set `"enabled": true` in `houses-unity.json`, rebuild, and put code word **STUCCO** in `SpaceDragonBuildNotes.txt` (move the current word to `earlier`) with these lines: "Town Drive: 83 Florida houses with tile roofs, porches, shrubs and palms replace the boxes." and "Town Drive: -oldHouses shows the old boxes for a comparison."
+
+## Part H · Houses along the rest of the drive (SD-169, TD-26)
+
+Most of the drive is OpenStreetMap buildings drawn as extruded boxes with a point on top (`TownDriveMappedRoad.cs`). `DriveHouses.Fit` turns a footprint into a house where it can: the smallest rectangle around it, the side facing the nearest mapped road as the front, the compact or standard size that needs the least stretch (0.8 to 1.35 across and deep). Outside Unity it fits 684 of the 1,194 mapped buildings; the rest (shops, odd shapes, anything too big or too small, or 40 m from a road) stay boxes. Mapped houses may be mirrored so the garage sides vary.
+
+1. Only after Part G passes. Set `"mapped": true` in `houses-unity.json`, rebuild and drive the mapped afternoon. The log line `Town Drive mapped houses | N of 1194 buildings are houses` must show about 684.
+2. Look for houses facing away from their street, overlapping each other or the road, or sitting on a corner at an odd turn. Note the worst three with their building index (the object name has it). If more than one in ten look wrong, set `mapped` back to false and say so; the fit rules are in the switch file's `fit` block.
+3. The checks below, with `-oldHouses` as the old side (it also turns mapped houses off). If they pass, keep `mapped` on and add "Town Drive: the houses along the whole drive are Florida houses too." to the build notes.
+
 ## Part F · Unity 6.7 LTS, side by side (VIS-06)
 
 Unity 6.7 LTS (released December 4, 2026) adds GTAO, screen-space reflections, Surface Cache GI and AgX tone mapping to URP. Paul, December 27, answering whether this prompt should include installing it (CONFIRMED):
@@ -80,12 +103,12 @@ Test each switch alone, then all the winners together.
 
 ## Save as you go
 
-After each part, push a few lines to `lenovo/results` under `docs/reports/2026-12-28-visual-uplift/`: what changed, frame times before and after, the judges' one-line reasons, file names. Pictures stay on the laptop except one before-and-after of the drive's best view and one of the Dogfight sky, which go in the same folder. Film the Town Drive once with every winner on, using the [clip tool](../../../tools/clip/README.md), and push it under `docs/reports/clips`.
+After each part, push a few lines to `lenovo/results` under `docs/reports/2026-12-28-visual-uplift/`: what changed, frame times before and after, the judges' one-line reasons, file names. Pictures stay on the laptop except one before-and-after of the drive's best view, one of the Dogfight sky and, for parts G and H, one of the court and one of a mapped street, which go in the same folder. Film the Town Drive once with every winner on, using the [clip tool](../../../tools/clip/README.md), and push it under `docs/reports/clips`.
 
 ## Done looks like
 
 - `quality/visual-uplift` merged into `build/together`, with each switch on or off as the checks decided.
-- The master list's VIS rows, TD-14 and DF-12 updated with the numbers.
+- The master list's VIS rows, TD-14, TD-25, TD-26 and DF-12 updated with the numbers.
 - `Play Space Dragon.cmd` opens the new version.
 
 ## Then stop

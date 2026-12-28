@@ -920,6 +920,7 @@ namespace SpaceDragon.Dogfight.Editor
                     graphicsAPIs = PlayerSettings.GetGraphicsAPIs(target).Select(a => a.ToString()).ToArray(),
                     bytes = report.summary.totalSize, durationSeconds = report.summary.totalTime.TotalSeconds, developmentBuild = true };
                 if (report.summary.result != BuildResult.Succeeded) throw new BuildFailedException("Dogfight build failed: " + report.summary.result);
+                if (target == BuildTarget.StandaloneWindows64) PackBoardingSuits(output);
             }
             finally
             {
@@ -927,6 +928,23 @@ namespace SpaceDragon.Dogfight.Editor
                 if (receipt != null) { receipt.settingsRestored = true; receipt.restoredMeshDeformation = PlayerSettings.meshDeformation.ToString(); receipt.restoredSkinWeightsByQuality = settings.SkinWeightsAfter; File.WriteAllText(directory + "/build-receipt.json", JsonUtility.ToJson(receipt, true)); }
             }
             Debug.Log("SPACE_DRAGON_DOGFIGHT_BUILD_OK " + output);
+        }
+
+        /// <summary>
+        /// The boarding member wears chapter one's suit (BoardingSuitFigure). Its files live in
+        /// StoryData beside Assets; copy only those into this player. Without them the member keeps
+        /// the plain stand-in, so a missing file is a warning, not a failed build.
+        /// </summary>
+        static void PackBoardingSuits(string player)
+        {
+            var story = Path.Combine(Path.GetDirectoryName(player), Path.GetFileNameWithoutExtension(player) + "_Data/StreamingAssets/Story");
+            Directory.CreateDirectory(story);
+            foreach (string file in BoardingSuitFigure.Files)
+            {
+                string source = Path.Combine("StoryData", file);
+                if (File.Exists(source)) File.Copy(source, Path.Combine(story, file), true);
+                else Debug.LogWarning("Boarding suit file missing from StoryData: " + file);
+            }
         }
 
         // A build must not change LaunchLab/FirstContact player, pipeline or scene

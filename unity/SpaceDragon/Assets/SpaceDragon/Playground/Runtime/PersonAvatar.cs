@@ -53,6 +53,19 @@ namespace SpaceDragon.Playground
 
         private Transform[] bones = Array.Empty<Transform>();
         private Transform hips, grip, head, chest, leftAnkle, rightAnkle, leftToe, rightToe;
+        // Natural arms: the upper arms, forearms and hands, then the thighs and knees they follow, and the chest's ends.
+        private Transform upperL, upperR, foreL, foreR, handL, handR, thighL, thighR, kneeL, kneeR, pelvis, neck;
+        private readonly ArmSwing armSwing = new ArmSwing();
+        private bool naturalArms;
+
+        /// <summary>
+        /// On by default: the arms swing opposite the legs, by more at speed, with bent elbows and a
+        /// little carry when he stops or lands (ArmSwing). <c>SpaceDragon.exe -oldArms</c> brings back
+        /// the baked loops' arms for comparison.
+        /// </summary>
+        public static bool NaturalArms = Array.IndexOf(Environment.GetCommandLineArgs(), "-oldArms") < 0;
+        /// <summary>Share of the pose the natural arms set this frame.</summary>
+        public float ArmLayer { get; private set; }
         private Turn[][] poses = Array.Empty<Turn[]>();
         private Arm[] arms = Array.Empty<Arm>();
         private Shape[] blinkShapes, wideShapes, smileShapes, jawShapes, browShapes;
@@ -140,6 +153,15 @@ namespace SpaceDragon.Playground
             named.TryGetValue("Bip01 R Foot", out rightAnkle);
             named.TryGetValue("Bip01 L Toe0", out leftToe);
             named.TryGetValue("Bip01 R Toe0", out rightToe);
+            named.TryGetValue("Bip01 L UpperArm", out upperL); named.TryGetValue("Bip01 R UpperArm", out upperR);
+            named.TryGetValue("Bip01 L Forearm", out foreL); named.TryGetValue("Bip01 R Forearm", out foreR);
+            named.TryGetValue("Bip01 L Hand", out handL); named.TryGetValue("Bip01 R Hand", out handR);
+            named.TryGetValue("Bip01 L Thigh", out thighL); named.TryGetValue("Bip01 R Thigh", out thighR);
+            named.TryGetValue("Bip01 L Calf", out kneeL); named.TryGetValue("Bip01 R Calf", out kneeR);
+            named.TryGetValue("Bip01 Pelvis", out pelvis); named.TryGetValue("Bip01 Neck", out neck);
+            naturalArms = upperL && upperR && foreL && foreR && handL && handR && thighL && thighR && kneeL && kneeR && pelvis && neck;
+            if (!naturalArms) Debug.LogWarning("PersonAvatar keeps the baked arms: a Bip01 arm, leg or chest bone is missing.", this);
+            armSwing.Reset();
 
             blinkShapes = Shapes("EyeBlinkLeft", "EyeBlinkRight");
             wideShapes = Shapes("EyeWideLeft", "EyeWideRight");
@@ -285,6 +307,8 @@ namespace SpaceDragon.Playground
             roll = snap ? bank : Damp(roll, bank, 9, dt);
             body.localRotation = Quaternion.Euler(lean * Mathf.Rad2Deg, 0, roll * Mathf.Rad2Deg);
             body.localPosition = new Vector3(0, -(float)PersonMotion.CrouchDrop(land), 0);
+            if (snap) armSwing.Reset();
+            PresentArms(frame, planar, dt);
 
             // Procedural poses: jump and fall, the tucked swing, the landing crouch, the two climbing reaches, the bonk.
             Vector3 right = heading * Vector3.right, ahead = heading * Vector3.forward;
@@ -367,6 +391,56 @@ namespace SpaceDragon.Playground
             SetShapes(browShapes, awe * 0.45f);
             SetShapes(jawShapes, awe * 0.16f + Mathf.Min(1, joy) * 0.1f);
             SetShapes(smileShapes, Mathf.Min(1, joy) * 0.8f + awe * 0.25f);
+        }
+
+        /// <summary>
+        /// Sets the upper arms and forearms from the legs the loops just posed, so the swing can't
+        /// drift out of step with the stride. Grounded walking and running only: the jump, fall,
+        /// swing, climb, dizzy and lifted poses take the arms over as their own shares grow.
+        /// </summary>
+        private void PresentArms(in PersonFrame frame, float planar, float dt)
+        {
+            ArmLayer = 0;
+            if (!naturalArms || !NaturalArms) return;
+            Vector3 up = neck.position - pelvis.position;
+            Vector3 side = upperL.position - upperR.position;
+            if (up.sqrMagnitude < 1e-8f || side.sqrMagnitude < 1e-8f) return;
+            up.Normalize();
+            side = Vector3.ProjectOnPlane(side, up).normalized;
+            Vector3 ahead = Vector3.Cross(side, up).normalized;
+            if (Vector3.Dot(ahead, transform.forward) < 0) ahead = -ahead;
+            float Thigh(Transform hip, Transform knee)
+            {
+                Vector3 along = knee.position - hip.position;
+                return Mathf.Atan2(Vector3.Dot(along, ahead), -Vector3.Dot(along, up)) * Mathf.Rad2Deg;
+            }
+            float landing = (frame.events & HeroEvent.Land) != 0 ? Mathf.Clamp01(0.3f + frame.impact / 14) : 0;
+            // Ground speed carries on through a jump, so only a real stop or a landing swings the arms on.
+            armSwing.Step(Thigh(thighL, kneeL), Thigh(thighR, kneeR), planar, dt, landing);
+            float share = (1 - airborne) * (1 - swing) * (1 - climb) * (1 - lifted) * (1 - dizzy);
+            ArmLayer = Mathf.Clamp01(share);
+            if (ArmLayer <= 0.002f) return;
+            PoseArm(upperL, foreL, handL, armSwing.Left, side, up, ahead, ArmLayer);
+            PoseArm(upperR, foreR, handR, armSwing.Right, -side, up, ahead, ArmLayer);
+        }
+
+        private static void PoseArm(Transform upper, Transform fore, Transform hand, ArmAngles angles,
+            Vector3 outward, Vector3 up, Vector3 ahead, float weight)
+        {
+            float forward = (float)angles.forward * Mathf.Deg2Rad, wide = (float)angles.outward * Mathf.Deg2Rad;
+            Vector3 aim = (-up * (Mathf.Cos(forward) * Mathf.Cos(wide)) + ahead * (Mathf.Sin(forward) * Mathf.Cos(wide)) + outward * Mathf.Sin(wide)).normalized;
+            Vector3 now = fore.position - upper.position;
+            if (now.sqrMagnitude < 1e-10f) return;
+            upper.rotation = Quaternion.Slerp(Quaternion.identity, Quaternion.FromToRotation(now, aim), weight) * upper.rotation;
+            // The elbow folds forward and a little in, toward the middle of the body.
+            Vector3 arm = (fore.position - upper.position).normalized;
+            Vector3 fold = Vector3.ProjectOnPlane(ahead * 0.93f - outward * 0.36f, arm);
+            if (fold.sqrMagnitude < 1e-8f) return;
+            float bend = (float)angles.elbow * Mathf.Deg2Rad;
+            Vector3 forearmAim = arm * Mathf.Cos(bend) + fold.normalized * Mathf.Sin(bend);
+            Vector3 forearm = hand.position - fore.position;
+            if (forearm.sqrMagnitude < 1e-10f) return;
+            fore.rotation = Quaternion.Slerp(Quaternion.identity, Quaternion.FromToRotation(forearm, forearmAim), weight) * fore.rotation;
         }
 
         // Match the angular limits and peripheral falloff in contact-pose.ts.

@@ -1,6 +1,6 @@
 # Clip review: The Hum, the Dogfight, boarding and Town Drive
 
-December 28, 2026 · SD-167 · code word ECLIPSE
+December 28, 2026 · SD-170 · code word ECLIPSE
 
 Paul asked for every new clip on `lenovo/results` to be judged on signs, lighting, materials and motion against real references, with the worst five faults for each scene in the [quality loop](../../plans/quality-loop.md#scene-reviews) and the ones that need no Unity fixed. This is the first round.
 

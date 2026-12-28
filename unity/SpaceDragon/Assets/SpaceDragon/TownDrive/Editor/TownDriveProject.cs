@@ -150,6 +150,7 @@ namespace SpaceDragon.TownDrive.Editor
             ApplyGardenArt(world);
             ApplyFoliageArt(world);
             ApplyResidentialArt(world);
+            TownDriveHouses.Apply(world); // SD-169: off unless assets/game/houses/v1/houses-unity.json or SD_TOWN_HOUSES=1 turns it on
             ApplyRoadArt(world);
             ApplyReferenceArt(world);
             ConfigureLighting();

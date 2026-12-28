@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!--
+    SD-169: compiles the house importer (Editor), the kit (player) and the choices (core) against the public
+    UnityEngine 2021.3 reference modules and a hand-written stub of the few UnityEditor members they use.
+    It proves the code compiles against those shapes. It runs nothing and proves no import, build or look.
+  -->
+  <PropertyGroup>
+    <TargetFramework>netstandard2.1</TargetFramework>
+    <LangVersion>9.0</LangVersion>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <NoWarn>$(NoWarn);CS0649;CS0169;CS0414;MSB3277;MSB3243</NoWarn>
+    <IsPackable>false</IsPackable>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <Drive>$(MSBuildThisFileDirectory)../../../../unity/SpaceDragon/Assets/SpaceDragon/TownDrive</Drive>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageDownload Include="UnityEngine.Modules" Version="[2021.3.33]" />
+    <Reference Include="$(NuGetPackageRoot)/unityengine.modules/2021.3.33/lib/net45/*.dll" Private="false" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="$(Drive)/Core/DriveHouses.cs" Link="Core/DriveHouses.cs" />
+    <Compile Include="$(Drive)/Runtime/TownDriveHouseKit.cs" Link="Runtime/TownDriveHouseKit.cs" />
+    <Compile Include="$(Drive)/Editor/TownDriveHouses.cs" Link="Editor/TownDriveHouses.cs" />
+    <Compile Include="Stubs/*.cs" />
+  </ItemGroup>
+</Project>

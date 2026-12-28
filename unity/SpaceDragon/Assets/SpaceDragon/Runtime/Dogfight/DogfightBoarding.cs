@@ -8,8 +8,19 @@ namespace SpaceDragon.Dogfight
         BoardingState boarding;
         BoardingCameraState boardingCamera;
         BoardingInput boardingInput;
-        Transform boardingSuit;
+        Transform boardingSuit, boardingPlaceholder, boardingHelmet, boardingPivot;
+        readonly System.Collections.Generic.Dictionary<string, BoardingSuitFigure> boardingFigures =
+            new System.Collections.Generic.Dictionary<string, BoardingSuitFigure>(System.StringComparer.OrdinalIgnoreCase);
+        BoardingSuitFigure boardingFigure;
+        float boardingLean;
         Vector3 latchCorrection;
+
+        /// <summary>
+        /// On by default: the member who leaves the dragon wears chapter one's suit (BoardingSuitFigure)
+        /// under the placeholder helmet. <c>-boardingCapsule</c> brings back the plain capsule stand-in,
+        /// which also stays whenever the suit files are missing.
+        /// </summary>
+        public static bool SuitedBoarding = System.Array.IndexOf(System.Environment.GetCommandLineArgs(), "-boardingCapsule") < 0;
         bool boardingKeyHeld, boardingRecall, boardingTriggerHeld;
 
         // A campaign host can supply its sidekick. The standalone lab has no party.
@@ -29,15 +40,22 @@ namespace SpaceDragon.Dogfight
             if (!tuning.EnableBoarding) return;
 
             // Neutral lab placeholder. Use the scene's existing lit material and
-            // override just the colours on the renderers. No likeness or suit asset.
-            boardingSuit = new GameObject("Boarding suit / placeholder").transform;
+            // override just the colours on the renderers. No likeness asset.
+            boardingSuit = new GameObject("Boarding member").transform;
             boardingSuit.SetParent(transform, false);
             boardingSuit.gameObject.SetActive(false);
+            boardingPlaceholder = new GameObject("Boarding suit / placeholder").transform;
+            boardingPlaceholder.SetParent(boardingSuit, false);
+            // The helmet stays a placeholder until Paul picks one from the helmet workshop.
+            boardingHelmet = new GameObject("Boarding helmet / placeholder").transform;
+            boardingHelmet.SetParent(boardingSuit, false);
+            boardingPivot = new GameObject("Boarding suit / lean").transform;
+            boardingPivot.SetParent(boardingSuit, false);
             var tint = new MaterialPropertyBlock();
-            void Part(string label, PrimitiveType shape, Vector3 scale, Vector3 offset, Color colour)
+            void Part(string label, PrimitiveType shape, Vector3 scale, Vector3 offset, Color colour, Transform under)
             {
                 var part = Primitive(label, shape, RockMaterial, scale);
-                part.SetParent(boardingSuit, false);
+                part.SetParent(under, false);
                 part.localPosition = offset;
                 tint.SetTexture("_BaseMap", Texture2D.whiteTexture);
                 tint.SetColor("_BaseColor", colour);
@@ -46,11 +64,50 @@ namespace SpaceDragon.Dogfight
                 part.GetComponent<Renderer>().SetPropertyBlock(tint);
             }
             Color shell = new Color(.79f, .87f, .97f), glass = new Color(.02f, .11f, .18f);
-            Part("Suit", PrimitiveType.Capsule, new Vector3(.53f, .59f, .43f), Vector3.zero, shell);
-            Part("Helmet", PrimitiveType.Sphere, new Vector3(.49f, .51f, .52f), Vector3.up * .61f, shell);
-            Part("Visor", PrimitiveType.Sphere, new Vector3(.50f, .32f, .40f), new Vector3(0, .62f, .10f), glass);
-            Part("Pack", PrimitiveType.Cube, new Vector3(.38f, .48f, .19f), new Vector3(0, .06f, -.22f), glass);
-            Part("Pack stripe", PrimitiveType.Cube, new Vector3(.31f, .07f, .02f), new Vector3(0, .17f, -.32f), new Color(1, .46f, .07f));
+            Part("Suit", PrimitiveType.Capsule, new Vector3(.53f, .59f, .43f), Vector3.zero, shell, boardingPlaceholder);
+            Part("Pack", PrimitiveType.Cube, new Vector3(.38f, .48f, .19f), new Vector3(0, .06f, -.22f), glass, boardingPlaceholder);
+            Part("Pack stripe", PrimitiveType.Cube, new Vector3(.31f, .07f, .02f), new Vector3(0, .17f, -.32f), new Color(1, .46f, .07f), boardingPlaceholder);
+            Part("Helmet", PrimitiveType.Sphere, Vector3.one, Vector3.zero, shell, boardingHelmet);
+            Part("Visor", PrimitiveType.Sphere, new Vector3(1.02f, .63f, .78f), new Vector3(0, .02f, .2f), glass, boardingHelmet);
+            ShowCapsule();
+            WearSuit("luke");
+        }
+
+        // The capsule's helmet sat 0.61 m above its middle and was 0.5 m across.
+        void ShowCapsule()
+        {
+            boardingFigure = null;
+            boardingPlaceholder.gameObject.SetActive(true);
+            boardingPivot.gameObject.SetActive(false);
+            boardingHelmet.localPosition = Vector3.up * .61f;
+            boardingHelmet.localRotation = Quaternion.identity;
+            boardingHelmet.localScale = new Vector3(.49f, .51f, .52f);
+        }
+
+        /// <summary>Dresses the boarding member in their chapter one suit, or keeps the capsule.</summary>
+        void WearSuit(string member)
+        {
+            if (!SuitedBoarding || string.IsNullOrWhiteSpace(member)) { ShowCapsule(); return; }
+            if (!boardingFigures.TryGetValue(member, out var figure))
+            {
+                figure = null;
+                if (BoardingSuitFigure.Available(member))
+                {
+                    try { figure = new BoardingSuitFigure(member, boardingPivot, RockMaterial); }
+                    catch (System.Exception problem) { Debug.LogWarning("Boarding keeps the capsule; the " + member + " suit didn't load: " + problem.Message, this); }
+                }
+                boardingFigures[member] = figure;
+            }
+            if (figure == null) { ShowCapsule(); return; }
+            foreach (var other in boardingFigures.Values) if (other != null) other.root.gameObject.SetActive(other == figure);
+            boardingFigure = figure;
+            boardingPlaceholder.gameObject.SetActive(false);
+            boardingPivot.gameObject.SetActive(true);
+            // Hips at the middle the capsule used, so the latch and hatch offsets still fit.
+            figure.root.localPosition = Vector3.zero;
+            figure.Pose(false, false, 0, true);
+            figure.root.localPosition = -figure.Middle;
+            boardingHelmet.localScale = new Vector3(.30f, .31f, .32f);
         }
 
         void ResetBoarding()
@@ -146,10 +203,40 @@ namespace SpaceDragon.Dogfight
                 playerRoot.position + playerRoot.rotation * boarding.Tuning.HatchOffset;
             boardingCamera.Tick(dt, chaseCamera, boarding, snap, ReducedMotion, shown);
             if (boardingSuit.gameObject.activeSelf != boarding.Outside)
+            {
+                if (boarding.Outside) WearSuit(boarding.Member);
                 boardingSuit.gameObject.SetActive(boarding.Outside);
+            }
             if (boarding.Outside)
+            {
                 boardingSuit.SetPositionAndRotation(shown, attached != null ? attached.RolePilot.Rotation :
                     Quaternion.LookRotation(boarding.Facing));
+                PresentBoardingFigure(dt, snap);
+            }
+        }
+    
+
+        void ReleaseBoardingSuits()
+        {
+            foreach (var figure in boardingFigures.Values) figure?.Release();
+            boardingFigures.Clear();
+            boardingFigure = null;
+        }
+
+        // Lean into the flight, crouch on the hull to work, stand to climb back in. The helmet
+        // follows the suit's head.
+        void PresentBoardingFigure(float dt, bool snap)
+        {
+            if (boardingFigure == null) return;
+            var phase = boarding.Phase;
+            bool fly = phase == BoardingPhase.Deploying || phase == BoardingPhase.Flying || phase == BoardingPhase.Docking || phase == BoardingPhase.Returning;
+            bool work = phase == BoardingPhase.Dismantling;
+            float lean = fly ? 38 : 0;
+            boardingLean = snap ? lean : Mathf.Lerp(boardingLean, lean, 1 - Mathf.Exp(-5 * dt));
+            boardingPivot.localRotation = Quaternion.Euler(boardingLean, 0, 0);
+            boardingFigure.Pose(fly, work, snap ? 1 : dt, ReducedMotion);
+            boardingFigure.Glow(dt, ReducedMotion);
+            boardingHelmet.SetPositionAndRotation(boardingFigure.HeadCentre, boardingPivot.rotation);
         }
     }
 }

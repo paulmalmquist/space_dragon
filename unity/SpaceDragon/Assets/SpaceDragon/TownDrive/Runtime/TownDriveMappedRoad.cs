@@ -253,8 +253,13 @@ namespace SpaceDragon.TownDrive.Runtime
                         if (mappedStucco[i]) walls[i] = mappedStucco[i];
                 Debug.Log($"Town Drive mapped walls | {walls[0].name} {walls[1].name} {walls[2].name}", this);
             }
+            // SD-169: buildings that fit a Florida house become one; the rest stay boxes.
+            var houses = MappedHouses(scenery);
+            int buildingIndex = -1;
             foreach (var building in scenery.buildings)
             {
+                buildingIndex++;
+                if (houses.Contains(buildingIndex)) continue;
                 var footprint = building.points;
                 Vector3 center = Vector3.zero;
                 float area = 0;
@@ -327,6 +332,27 @@ namespace SpaceDragon.TownDrive.Runtime
             }
         }
         static Vector3 MapPoint(DrivePoint p, float y) => new Vector3((float)p.x,y,(float)p.z);
+
+        HashSet<int> MappedHouses(MappedScenery scenery)
+        {
+            var kit = FindAnyObjectByType<TownDriveHouseKit>();
+            if (!kit || !kit.mapped || Environment.GetEnvironmentVariable("SD_TOWN_HOUSES") == "0") return new HashSet<int>();
+            var buildings = new List<IList<double[]>>(scenery.buildings.Length);
+            foreach (var b in scenery.buildings)
+            {
+                var outline = new List<double[]>(b.points.Length);
+                foreach (var p in b.points) outline.Add(new[] { (double)p.x, (double)p.z });
+                buildings.Add(outline);
+            }
+            var roads = new List<double[][]>(scenery.roads.Length);
+            foreach (var r in scenery.roads)
+            {
+                var line = new double[r.points.Length][];
+                for (int i = 0; i < line.Length; i++) line[i] = new[] { (double)r.points[i].x, (double)r.points[i].z };
+                roads.Add(line);
+            }
+            return kit.PlaceMapped(mapRoot, buildings, roads);
+        }
         static void Stripe(RoadTile tile, RouteSample p, RouteSample q, float offset)
             => tile.Quad(MapPosition(p,offset-.055f,.06f),MapPosition(q,offset-.055f,.06f),
                 MapPosition(q,offset+.055f,.06f), MapPosition(p,offset+.055f,.06f));

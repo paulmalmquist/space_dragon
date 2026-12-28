@@ -1,0 +1,83 @@
+{
+  "note": "SD-169 Florida street houses. TownDriveHouses (Editor) and TownDriveHouseKit (player) read this; street.py (Blender preview) too. enabled stays false until prompt 19 part G has passed its checks on the Lenovo. SD_TOWN_HOUSES=1 tries it for one Editor run, SD_TOWN_HOUSES=0 refuses it, and SpaceDragon.exe -oldHouses shows today's boxes for a side-by-side.",
+  "enabled": false,
+  "mapped": false,
+  "version": 1,
+  "stripUnder": "drive.development",
+  "keepMaterials": [
+    "mulch",
+    "concrete",
+    "grass",
+    "distant-buildings"
+  ],
+  "stripNearLots": {
+    "materials": [
+      "distant-buildings"
+    ],
+    "radius": 14.0
+  },
+  "hideObjects": [
+    "TownDrive.ResidentialArt"
+  ],
+  "groundLift": 0.16,
+  "lod": {
+    "near": 0.1,
+    "far": 0.012
+  },
+  "paletteSlots": [
+    {
+      "material": "house.stucco",
+      "colour": "stucco",
+      "factor": 1.0
+    },
+    {
+      "material": "house.stucco-base",
+      "colour": "stucco",
+      "factor": 0.86
+    },
+    {
+      "material": "house.band",
+      "colour": "band",
+      "factor": 1.0
+    },
+    {
+      "material": "house.trim",
+      "colour": "trim",
+      "factor": 1.0
+    },
+    {
+      "material": "house.soffit",
+      "colour": "trim",
+      "factor": 0.92
+    },
+    {
+      "material": "house.gutter",
+      "colour": "trim",
+      "factor": 1.0
+    },
+    {
+      "material": "house.garage",
+      "colour": "trim",
+      "factor": 1.0
+    },
+    {
+      "material": "house.door",
+      "colour": "door",
+      "factor": 1.0
+    },
+    {
+      "material": "house.shutter",
+      "colour": "shutter",
+      "factor": 1.0
+    }
+  ],
+  "fit": {
+    "minArea": 110,
+    "maxArea": 430,
+    "minRectangularity": 0.8,
+    "minScale": 0.8,
+    "maxScale": 1.35,
+    "roadReach": 40,
+    "lotClearance": 9
+  }
+}
