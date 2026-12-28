@@ -100,11 +100,13 @@ namespace SpaceDragon.Dogfight
             if (step != 0 && largeCraft.Cycle(step)) sound.PlayLockStart();
         }
 
+        string CraftSaboteur => string.IsNullOrWhiteSpace(PartySidekickId) ? tuning.LargeCraftSaboteur : PartySidekickId;
+
         /// <summary>Send the lab's saboteur (or the party's sidekick) to the picked weak spot, at their own pace.</summary>
         bool TryDeployToCraft()
         {
             if (!CraftSabotageReady) return false;
-            string member = string.IsNullOrWhiteSpace(PartySidekickId) ? tuning.LargeCraftSaboteur : PartySidekickId;
+            string member = CraftSaboteur;
             var style = SabotageStyle.For(member);
             if (!boarding.Deploy(member, LargeCraftState.BoardingId(largeCraft.SelectedId), BoardingDragon.From(Flight), style.WorkScale)) return false;
             sabotageBeats.Reset();

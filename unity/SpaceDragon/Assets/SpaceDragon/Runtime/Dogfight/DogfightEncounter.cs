@@ -392,8 +392,9 @@ namespace SpaceDragon.Dogfight
                 e.TargetProgress=e.RolePilot.TargetProgress;e.Locked=e.RolePilot.Locked;
                 if(shot.HasValue && !Quiet) SpawnBolt(shot.Value.Origin,shot.Value.Direction*210,true,7);
             }
-            TickBoarding(dt);
+            // Like fighters, advance the moving latch before the flyer samples this step.
             TickLargeCraft(dt);
+            TickBoarding(dt);
             TickWingman(dt);
             if (!FollowingMember) TryFinishers();
             if(fire && fireClock<=0) {if(UseSpacecraftDragon)FireWingLasers();else FirePlasma();fireClock=FireInterval;}

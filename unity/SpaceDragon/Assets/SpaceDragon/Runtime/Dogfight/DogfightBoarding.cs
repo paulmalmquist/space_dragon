@@ -84,6 +84,8 @@ namespace SpaceDragon.Dogfight
             Part("Helmet", PrimitiveType.Sphere, Vector3.one, Vector3.zero, shell, boardingHelmet);
             Part("Visor", PrimitiveType.Sphere, new Vector3(1.02f, .63f, .78f), new Vector3(0, .02f, .2f), glass, boardingHelmet);
             ShowCapsule();
+            // Cache the selected suit during setup so its first deployment does no asset loading.
+            if (craftEnabled) WearSuit(CraftSaboteur);
             WearSuit("luke");
         }
 
