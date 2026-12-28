@@ -10,7 +10,10 @@ namespace SpaceDragon.TownDrive.Runtime
         // "1" previews the whole pass. A comma list isolates a single fixed-view vote.
         partial void InstallStreetDetails(TownDriveData data, Transform roadRoot)
         {
-            string setting = Environment.GetEnvironmentVariable("SD_TOWN_FIXES") ?? "";
+            // Only the mapped drive has matching cabin votes and a timed run.
+            // 0 restores its baseline. A list still isolates any treatment.
+            string setting = Environment.GetEnvironmentVariable("SD_TOWN_FIXES")
+                ?? (data.schemaVersion == 2 ? "edges,wires" : "");
             if (setting == "" || setting == "0") return;
             var fixes = new HashSet<string>(setting.Split(','), StringComparer.OrdinalIgnoreCase);
             bool On(string key) => fixes.Contains("1") || fixes.Contains(key);
