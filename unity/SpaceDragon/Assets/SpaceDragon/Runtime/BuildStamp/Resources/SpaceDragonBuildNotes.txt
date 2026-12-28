@@ -2,9 +2,10 @@
 # Each quality cycle that changes the game: pick a new code word, move the old one to
 # "earlier", set "since" and replace the list. Plain words, one change a line, at most 12.
 # Rules: docs/plans/quality-loop.md#code-words. Check: dotnet test tools/unity/buildstamp/tests
-code word: METEOR
-since: ECHO
-earlier: HALO, APERTURE, BEACON, ECHO, SOLSTICE, DAYBREAK, SUNRISE, QUASAR, VECTOR, ZENITH, ORBIT, NEBULA, AURORA, PULSAR, COMET
+code word: NOVA
+since: METEOR
+earlier: METEOR, HALO, APERTURE, BEACON, ECHO, SOLSTICE, DAYBREAK, SUNRISE, QUASAR, VECTOR, ZENITH, ORBIT, NEBULA, AURORA, PULSAR, COMET
+- The Hum: Hands reach, point, hold and let go at a person's speed, without flinging out.
 - Luke's Playground: Luke glides over kerbs and steps and moves smoothly at any frame rate.
 - Luke's Arena: Robots ease into and out of lunges; Luke and robots glide at any frame rate.
 - Dogfight: Aim zoom eases in and out and leaves more room around Oscar during a roll.
@@ -16,4 +17,3 @@ earlier: HALO, APERTURE, BEACON, ECHO, SOLSTICE, DAYBREAK, SUNRISE, QUASAR, VECT
 - The Hum: Leaving during the falling tower restores normal physics.
 - Town Drive: New mailboxes, bins, street lights and garden-centre fence; easier wheel and Q or E look.
 - Dogfight: Hear recorded flight sounds and see Oscar roll toward the wing you drop.
-- Town Drive and Dogfight: The recorder mixes game sounds in step with each picture.
