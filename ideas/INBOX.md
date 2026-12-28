@@ -2300,3 +2300,11 @@ Paul, the space-dragon channel, 3:22 PM ET:
 > This can also be used on particularly agile smaller crafts and you can lock on and sort of pull towards them as a flyer, then board and destroy in one sabotage
 
 SD-182 · CONFIRMED (some air boss fights need a weak spot the dragon's weapons can't break; a family member sabotages it and the dragon then targets it; targeting picks out a large craft's parts; tight animation for the flight on and the sabotage; Luna is good at it; everyone has their own way; agile small craft pull the flyer in and die to one sabotage) · The parts, numbers, keys, beats and four of the five ways PROPOSED; nothing is named after the game Paul mentioned · [Design](../docs/gameplay/SUBSYSTEM_TARGETING.md) · [Master list DF-18 to DF-23](../docs/plans/MASTER_LIST.md#g5--dogfight) · Routed: G5, Lenovo prompt 25 (SPANNER). Practical effect: the boarding mechanic (SD-164) now has a reason in boss fights; Lyla's scan (P12) marks the weak spot; turrets hold fire while a member is out, which also eases DF-17.
+
+## December 28, 2026 · The first parts mission is a race (SD-183)
+
+Paul, the space-dragon channel, 4:25 PM ET:
+
+> First mission of getting the dragon parts needs to be a time race to get all of them before discovered by mechanical aliens or government
+
+SD-183 · CONFIRMED (a time race; the mechanical aliens and the government as the ones who might find the parts) · Everything else PROPOSED, and whether the race is one mission or the whole hunt OPEN · [Decision](../docs/decisions/2026-12-28-the-parts-race.md) · [Master list G17](../docs/plans/MASTER_LIST.md#g17--the-parts-race) · Routed: Act I, front to back (new "The Race" before The Passenger), master list. Practical effect: the race can't be lost (V4); its result changes how each later recovery mission starts.
