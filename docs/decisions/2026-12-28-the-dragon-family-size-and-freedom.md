@@ -45,14 +45,15 @@ The dragon has two bodies, and the living one is smaller. At Landfall, Lyla sees
 | Headroom | 2.7 m down the middle, at least 2.4 m at the sides |
 | Aisle | 0.9 m wide, end to end |
 | Seats | Five: Paul's at the front, under the window in the dragon's brow, then two rows of two |
-| The Core | On its pillar in the aisle behind the seats, with the planning panel beside it (SD-144) |
-| Galley | The back 2 m, with a counter and the kitchen clock on the wall |
+| The Core | On its pillar beside the pilot seat, with the planning panel on the wall beside it (SD-144) |
+| Galley | The back of the cabin, with a counter from 7.4 m and the kitchen clock on the wall |
+| Under the floor | The sleeping dragon, curled in a space 9 m long, 3.2 m wide and 2.6 m tall |
 
 **Room for scenes.** These are what the numbers are for, and what a model has to pass:
 
 - A grown-up in suit and helmet stands about 1.95 m, so the middle of the cabin leaves at least 0.7 m above a standing head for a high camera.
 - There's at least 1.5 m clear in front of the pilot seat and between each row, so a camera can sit 1.2 m or more from any face for a two-shot.
-- From the galley end, a wide shot at about 6.5 m from the front, at a 54° horizontal view (a 35 mm lens), takes in about 6.6 m across, so all five seats and the window are in one frame.
+- From the front window, looking back, one wide shot at a 54° horizontal view (a 35 mm lens) holds all five seats. *(Changed by the check's first run: from the galley end, the back row is too close to frame.)*
 - Every seat can be reached on foot from the hatch without anyone climbing over anyone.
 
 **The living dragon,** after he goes free:
@@ -101,3 +102,5 @@ Two ride at the neck. The other three fly around him, and anyone can leap off to
 - How the Dogfight's speeds, enemies and camera change when the dragon is three times his current size (see the [gap rows](../plans/MASTER_LIST.md#g16--the-dragon-size-inside-and-riding)).
 
 Nothing is rebuilt. The model, the hatch and the cameras are compared with the size in the master list, and each mismatch is a gap row.
+
+**Checked, December 28:** [`tools/dragon_size`](../../tools/dragon_size/README.md) tests this spec in 33 checks (floor plan and heights, not a model) and reads the game's current size. The [first run](../reports/2026-12-28-dragon-size-check.md) moved the Core beside the pilot seat, because a Core in the aisle behind the back seats left no way past it, and moved the wide shot to the front window.
