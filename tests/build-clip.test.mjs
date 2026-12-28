@@ -202,6 +202,13 @@ test('publish copies the newest side by side into a lenovo/results worktree', ()
     assert.match(readFileSync(join(results, 'docs/reports/clips/README.md'), 'utf8'), /COMET to NOVA/);
     assert.equal(result.page, 'https://github.com/paulmalmquist/space_dragon/tree/lenovo/results/docs/reports/clips');
     assert.throws(() => publish(results), /Already published/);
+    const repeat = (a, b) => publish(results, {
+      folder: clipFolder, video: 'side-by-side-comet-to-nova.mp4', madeAt: '2026-12-27T04:00:00Z',
+      before: { codeWord: 'NOVA', commit: a.repeat(40) }, after: { codeWord: 'NOVA', commit: b.repeat(40) }
+    });
+    assert.equal(repeat('b', 'c').name, '2026-12-27-nova-bbbbbbb-to-nova-ccccccc');
+    assert.equal(repeat('c', 'd').name, '2026-12-27-nova-ccccccc-to-nova-ddddddd');
+    assert.throws(() => repeat('c', 'd'), /Already published/);
   } finally { delete process.env.SPACE_DRAGON_CLIP_ARCHIVE; }
 });
 

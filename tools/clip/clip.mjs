@@ -230,13 +230,19 @@ export async function film(route = process.env.SPACE_DRAGON_CLIP_ROUTE || 'clip'
   return { ...clip, folder };
 }
 
+function comparisonName(before, after) {
+  // Several development builds can share a word on the same day.
+  const word = c => (c.codeWord || c.commit.slice(0, 7)).toLowerCase().replace(/[^a-z0-9]+/g, '-');
+  const label = word(before) === word(after) ? c => word(c) + '-' + c.commit.slice(0, 7) : word;
+  return label(before) + '-to-' + label(after);
+}
+
 export function compare(before, after) {
   if (!before || !after) fail('Need two clips. Film the old build and the new build first.');
   if (before.path !== after.path) console.warn('The two clips flew different paths; the halves only roughly line up.');
   const font = defaultFont();
   if (!font) console.warn('No font file found; set SPACE_DRAGON_CLIP_FONT if ffmpeg cannot draw the labels.');
-  const name = word => (word || 'build').toLowerCase().replace(/[^a-z0-9]+/g, '-');
-  const out = join(after.folder, `side-by-side-${name(before.codeWord || before.commit.slice(0, 7))}-to-${name(after.codeWord || after.commit.slice(0, 7))}.mp4`);
+  const out = join(after.folder, `side-by-side-${comparisonName(before, after)}.mp4`);
   if (existsSync(out)) fail('Already made: ' + out);
   const beforeLabel = join(after.folder, 'label-before.txt');
   const afterLabel = join(after.folder, 'label-after.txt');
@@ -559,8 +565,7 @@ export function publish(results, record = null) {
     source = { ...load(join(newest.folder, 'side-by-side.json')), folder: newest.folder };
   }
   if (captureKind(source) !== 'comparison') fail('Expected a Windows Dogfight comparison.');
-  const word = c => (c.codeWord || c.commit.slice(0, 7)).toLowerCase().replace(/[^a-z0-9]+/g, '-');
-  const name = `${(source.madeAt || new Date().toISOString()).slice(0, 10)}-${word(source.before)}-to-${word(source.after)}`;
+  const name = `${(source.madeAt || new Date().toISOString()).slice(0, 10)}-${comparisonName(source.before, source.after)}`;
   const dir = join(target, CLIPS_DIR, name);
   if (existsSync(join(dir, 'side-by-side.mp4'))) fail('Already published: ' + dir);
   mkdirSync(dir, { recursive: true });
