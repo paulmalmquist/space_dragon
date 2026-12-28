@@ -6,6 +6,11 @@ namespace SpaceDragon.TownDrive.Runtime
 {
     public sealed partial class TownDriveExperience
     {
+        // Installed before the road margins, so a driveway can lower the
+        // curb and path across its measured opening, including oblique lots.
+        readonly List<(Vector3 mouth, Vector3 right, float half)> apronCuts =
+            new List<(Vector3, Vector3, float)>();
+
         // Static geometry only. Both batches use the map's metre coordinates and lifetime.
         sealed class YardCell
         {
@@ -39,6 +44,27 @@ namespace SpaceDragon.TownDrive.Runtime
                 Strip(.33f, 118);
             }
 
+            public void ParkedContact(Vector3 centre, Vector3 front, Vector3 side)
+            {
+                void Pool(Vector3 at, float length, float width, byte opacity)
+                {
+                    at.y = .028f;
+                    int first = points.Count;
+                    Vector3 x = side * width, z = front * length;
+                    points.Add(at - z - x); points.Add(at - z + x);
+                    points.Add(at + z + x); points.Add(at + z - x);
+                    uv.Add(new Vector2(-1,-1)); uv.Add(new Vector2(1,-1));
+                    uv.Add(new Vector2(1,1)); uv.Add(new Vector2(-1,1));
+                    for (int i = 0; i < 4; ++i) tint.Add(new Color32(0,0,0,opacity));
+                    indices.Add(first); indices.Add(first+1); indices.Add(first+2);
+                    indices.Add(first); indices.Add(first+2); indices.Add(first+3);
+                }
+                Pool(centre, 3.27f, 1.45f, 203);
+                for (int i = -1; i <= 1; i += 2)
+                    for (int j = -1; j <= 1; j += 2)
+                        Pool(centre + front * (i * 1.44f) + side * (j * .8f), .59f, .31f, 215);
+            }
+
             public Mesh Contacts()
             {
                 var mesh = new Mesh { name = "Foundation contacts" };
@@ -50,6 +76,7 @@ namespace SpaceDragon.TownDrive.Runtime
 
         void AddMappedYards(Transform houses, DriveRoute route, MappedScenery scenery)
         {
+            apronCuts.Clear();
             if (!houses || houses.childCount == 0 || System.Environment.GetEnvironmentVariable("SD_TOWN_YARDS") == "0") return;
             var shader = Resources.Load<Shader>("TownDriveLightPass");
             Material shade = null;
@@ -223,6 +250,12 @@ namespace SpaceDragon.TownDrive.Runtime
                     cell.paved = true;
                 }
                 Slab(origin - front * .05f, origin + front * run, half, slope);
+                var mouth = origin + front * run;
+                var near = route.Nearest(mouth.x, mouth.z);
+                var block = route.Data.sections[near.sectionIndex];
+                if (block.character == "arterial" && !block.oneWay &&
+                    System.Math.Abs(near.distance - DriveRoute.RoadHalfWidth(block)) < .85)
+                    apronCuts.Add((mouth, right, half));
                 space.Road(origin, origin + front * run, half);
                 drives++;
                 if (bodies.Count>0 && owner%3==1 && run>11.5f && half>1.27f && setback<115)
@@ -236,6 +269,7 @@ namespace SpaceDragon.TownDrive.Runtime
                         car.transform.localPosition = position+Vector3.up*.018f;
                         car.transform.localRotation = home.localRotation * Quaternion.Euler(0,owner%5==1 ? 180 : 0,0);
                         car.SetActive(true);
+                        if (shade) cell.ParkedContact(position, front, side);
                         parked++;
                     }
                 }

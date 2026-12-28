@@ -276,9 +276,36 @@ namespace SpaceDragon.TownDrive.Runtime
                             (MedianMeetsRoad(route,p,width) || MedianMeetsRoad(route,q,width))) continue;
                         Vector3 margin = MapPosition(p,side*width);
                         if (!seen.Add((Mathf.RoundToInt(margin.x / 3),Mathf.RoundToInt(margin.z / 3)))) continue;
+                        // Leave the asphalt and markings continuous. At a measured
+                        // garage crossing, taper the lip and sidewalk into the slab.
+                        bool crossing = false;
+                        if (mapped && !median && edges && section.lanes == 1)
+                            foreach (var cut in apronCuts)
+                                if ((margin - cut.mouth).sqrMagnitude < 17 * 17) { crossing = true; break; }
+                        Vector3 At(float t, float d, float y)
+                        {
+                            var v = Vector3.Lerp(MapPosition(p,side*(width+d),y),MapPosition(q,side*(width+d),y),t);
+                            if (!crossing || y < .1f) return v;
+                            foreach (var cut in apronCuts)
+                            {
+                                Vector3 delta = v - cut.mouth;
+                                if (delta.sqrMagnitude > 9 * 9) continue;
+                                float gap = Mathf.Abs(Vector3.Dot(delta,cut.right)) - cut.half;
+                                float lowered = d < 1 ? roadY + .018f : .022f;
+                                v.y = Mathf.Min(v.y, Mathf.Lerp(lowered + (y > .146f && y < .19f ? y - .146f : 0),
+                                    y, Mathf.SmoothStep(0,1,(gap+.07f)/.84f)));
+                            }
+                            return v;
+                        }
                         void Strip(float left, float y1, float right, float y2, int color)
-                            => tile.Face(MapPosition(p,side*(width+left),y1),MapPosition(q,side*(width+left),y1),
-                                MapPosition(q,side*(width+right),y2),MapPosition(p,side*(width+right),y2),color);
+                        {
+                            int pieces = crossing && Mathf.Max(y1, y2) >= .1f ? 32 : 1;
+                            for (int k = 0; k < pieces; ++k)
+                            {
+                                float from = (float)k / pieces, to = (float)(k+1) / pieces;
+                                tile.Face(At(from,left,y1),At(to,left,y1),At(to,right,y2),At(from,right,y2),color);
+                            }
+                        }
                         if (edges)
                         {
                             Strip(-.46f,roadY+.018f,-.31f,roadY+.018f,median ? 0xF6C75B : 0xF4F1E7);
@@ -297,8 +324,6 @@ namespace SpaceDragon.TownDrive.Runtime
                                     // Poured panels have saw cuts, narrow bevels and runoff at the grass edge.
                                     Strip(4.37f,.147f,4.47f,.147f,0xA7A494);
                                     Strip(2.47f,.147f,2.53f,.147f,0xADA998);
-                                    Vector3 At(float t,float d,float y) => Vector3.Lerp(MapPosition(p,side*(width+d),y),
-                                        MapPosition(q,side*(width+d),y),t);
                                     for(int k=0;k<4;k++)
                                     {
                                         float t = .25f*k;

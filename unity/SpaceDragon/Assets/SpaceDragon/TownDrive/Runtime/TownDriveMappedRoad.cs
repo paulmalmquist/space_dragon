@@ -69,10 +69,11 @@ namespace SpaceDragon.TownDrive.Runtime
                         }
                 }
             }
+            MappedScenery scenery = null;
             if (mapped)
             {
                 if (gardenRoot) gardenRoot.gameObject.SetActive(false);
-                var scenery = JsonUtility.FromJson<MappedEnvelope>(mappedData.text).scenery;
+                scenery = JsonUtility.FromJson<MappedEnvelope>(mappedData.text).scenery;
                 var route = session.Simulation.Route;
                 BuildMappedPavement(route, scenery, facades);
                 BuildMappedSignals(route, scenery);
@@ -80,6 +81,102 @@ namespace SpaceDragon.TownDrive.Runtime
             }
             if (signs) BuildMappedSigns(session.Simulation.Route);
             InstallStreetDetails(data, mapRoot);
+            if (scenery != null && vergeMaterial) DrawAccessEdges(session.Simulation.Route, scenery.roads);
+        }
+
+        // At these turns the driven route bends away. Follow the continuing
+        // mapped street for the gutter, leaving its full two-way width intact.
+        void DrawAccessEdges(DriveRoute route, MapPath[] roads)
+        {
+            var fixes = Environment.GetEnvironmentVariable("SD_TOWN_FIXES");
+            if (fixes != null && !Array.Exists(fixes.Split(','), key =>
+                    key == "1" || key.Equals("edges", StringComparison.OrdinalIgnoreCase))) return;
+            foreach (var section in route.Data.sections)
+            {
+                if (section.label != "Adonis Drive" && section.label != "Cairnwell Drive") continue;
+                var exit = MapPosition(route.PointAtDistance(section.endS), 0, 0);
+                foreach (var road in roads)
+                {
+                    if (road.points.Length < 2 || Mathf.Abs(road.width - (float)DriveRoute.RoadHalfWidth(section) * 2) > .05f ||
+                        (MapPoint(road.points[0], 0) - exit).sqrMagnitude > 9) continue;
+                    var tile = new VergeTile();
+                    float half = road.width * .5f;
+                    // Shared nodes also mark the short drive and T junction on
+                    // Adonis. Leave an extra metre clear on each side for turning.
+                    float Opening(Vector3 junction)
+                    {
+                        float clearance = 0;
+                        foreach (var other in roads)
+                        {
+                            if (other == road) continue;
+                            foreach (var p in other.points)
+                                if ((MapPoint(p, 0) - junction).sqrMagnitude < .01f)
+                                    clearance = Mathf.Max(clearance, other.width * .5f + 1);
+                        }
+                        return clearance;
+                    }
+                    float distance = 0;
+                    float inset = Opening(MapPoint(road.points[0], 0));
+                    for (int i = 1; i < road.points.Length; i++)
+                    {
+                        var a = MapPoint(road.points[i - 1], 0);
+                        var b = MapPoint(road.points[i], 0);
+                        float length = Vector3.Distance(a, b);
+                        float start = Mathf.Max(inset, 6 - distance);
+                        inset = Opening(b);
+                        float stop = length - inset;
+                        distance += length;
+                        if (stop <= start) continue;
+                        var along = (b - a) / length;
+                        // Average the normals at a bend so consecutive pours
+                        // share their end vertices even on a shallow curve.
+                        Vector3 Normal(int j) => Vector3.Cross(Vector3.up,
+                            (MapPoint(road.points[j], 0) - MapPoint(road.points[j - 1], 0)).normalized);
+                        var right = Vector3.Cross(Vector3.up, along);
+                        var from = i > 1 ? (Normal(i - 1) + right).normalized : right;
+                        var to = i + 1 < road.points.Length ? (right + Normal(i + 1)).normalized : right;
+                        for (int side = -1; side <= 1; side += 2)
+                        {
+                            Vector3 At(float s, float offset, float y) =>
+                                a + along * s + Vector3.Lerp(from, to, s / length) * (side * (half + offset)) + Vector3.up * y;
+                            // A shallow rolled lip permits driveway access. Each
+                            // panel starts on the existing 41 mm pavement edge.
+                            for (float s = start; s < stop; s += 4)
+                            {
+                                float end = Mathf.Min(stop, s + 4);
+                                void Strip(float x, float y, float u, float v, int tint) =>
+                                    tile.Face(At(s,x,y), At(end,x,y), At(end,u,v), At(s,u,v), tint);
+                                Strip(0, .041f, .08f, .036f, 0x686659);
+                                Strip(.08f, .036f, .39f, .031f, 0xA6A294);
+                                Strip(.39f, .031f, .49f, .079f, 0x908C7F);
+                                Strip(.49f, .079f, .65f, .076f, 0xC8C5B6);
+                                Strip(.65f, .076f, .71f, 0, 0x888572);
+                                if (end - s < 1) continue;
+                                tile.Face(At(s,.08f,.041f), At(s+.024f,.08f,.041f),
+                                    At(s+.024f,.39f,.036f), At(s,.39f,.036f), 0x69675E);
+                                if (Mathf.FloorToInt((distance - length + s) / 4) % 10 != (side < 0 ? 3 : 6)) continue;
+                                tile.Face(At(s+.1f,.08f,.045f), At(s+.94f,.08f,.045f),
+                                    At(s+.94f,.39f,.045f), At(s+.1f,.39f,.045f), 0x353833);
+                                for (int k = 0; k < 8; ++k)
+                                {
+                                    float t = s + .14f + .1f * k;
+                                    tile.Face(At(t,.09f,.049f), At(t+.045f,.09f,.049f),
+                                        At(t+.045f,.38f,.049f), At(t,.38f,.049f), 0x706F67);
+                                }
+                            }
+                        }
+                    }
+                    var mesh = tile.Finish();
+                    if (!mesh) continue;
+                    mapAssets.Add(mesh);
+                    var node = new GameObject("Access gutter " + section.label);
+                    node.transform.SetParent(mapRoot, false);
+                    node.AddComponent<MeshFilter>().sharedMesh = mesh;
+                    var renderer = node.AddComponent<MeshRenderer>();
+                    renderer.sharedMaterial = vergeMaterial;
+                    renderer.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
+                }
+            }
         }
 
         void DisposeMappedRoad()

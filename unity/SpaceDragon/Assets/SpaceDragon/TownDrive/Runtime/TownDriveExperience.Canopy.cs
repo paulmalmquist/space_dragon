@@ -316,6 +316,37 @@ namespace SpaceDragon.TownDrive.Runtime
                     }
                 }
             }
+            // The map clips the last blocks of some side roads. Let a loose
+            // stand of oaks close the view beyond the mapped pavement. Keep
+            // junctions, homes, the playable route and all driveways clear.
+            foreach (var road in scenery.roads)
+            {
+                int last = road.points.Length - 1;
+                if (last < 1 || road.width < 5.3f || road.width > 7) continue;
+                var tip = MapPoint(road.points[last],0);
+                var tail = tip - MapPoint(road.points[last-1],0);
+                if (tail.sqrMagnitude < 125*125) continue;
+                bool sideRoad = false;
+                var first = MapPoint(road.points[0],0);
+                foreach (var section in route.Data.sections)
+                {
+                    if (section.character != "neighborhood") continue;
+                    if ((MapPosition(route.PointAtDistance(section.endS),0,0)-first).sqrMagnitude < 9)
+                    {
+                        sideRoad = true;
+                        break;
+                    }
+                }
+                if (!sideRoad) continue;
+                var axis = tail.normalized;
+                var across = Vector3.Cross(Vector3.up,axis);
+                for (int i=-4; i<=4; i++)
+                {
+                    var point = tip + axis*Random(10,20) + across*(i*6.25f);
+                    if (!space.Free(point) || route.Nearest(point.x,point.z).distance < 28) continue;
+                    Tree(point,Random(13,19),false);
+                }
+            }
             foreach (var pair in patches)
             {
                 var (near,far) = pair.Value;

@@ -82,15 +82,18 @@ namespace SpaceDragon.TownDrive.Runtime
         void BuildSite(Transform site, int id)
         {
             int accent = colors[id];
-            Part(site, 0x66686A, 4.4f,-.03f,0, 16,.06f,44);
+            // The school apron meets a bend. Set its top at 45 mm, just
+            // below the 50 mm road, so the asphalt defines the curved edge.
+            float apron = id == 3 ? -.025f : 0;
+            Part(site, 0x66686A, 4.4f,apron-.03f,0, 16,.06f,44);
             Part(site, 0xCFC7B3, 8,.025f,0, 7,.05f,34);
             for (int i = -2; i <= 2; ++i)
             {
-                Part(site, Cream, 0,.009f,i*7+3.5f, 3.4f,.015f,.105f);
-                Part(site, Cream, 1.7f,.009f,i*7, .105f,.015f,7);
+                Part(site, Cream, 0,apron+.009f,i*7+3.5f, 3.4f,.015f,.105f);
+                Part(site, Cream, 1.7f,apron+.009f,i*7, .105f,.015f,7);
             }
             for (int i = -1; i <= 1; i += 2)
-                Part(site, Gold, 0,.011f,3.25f*i, 2.9f,.014f,.15f);
+                Part(site, Gold, 0,apron+.011f,3.25f*i, 2.9f,.014f,.15f);
 
             // A low canopy, striped store awning or a clock, a pair of
             // entrance doors and a picture repeated from the dashboard.

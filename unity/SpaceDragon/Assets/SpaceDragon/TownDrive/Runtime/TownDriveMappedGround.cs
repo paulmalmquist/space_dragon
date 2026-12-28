@@ -36,6 +36,7 @@ namespace SpaceDragon.TownDrive.Runtime
         // received its rain finish. Its scans are still loaded when hidden.
         void SelectMappedGround(ref Material asphalt, ref Material lawn)
         {
+            FitCourtAprons();
             Material road = null, turf = null;
             int roadRank = 0, turfRank = 0;
             foreach (var source in Resources.FindObjectsOfTypeAll<Material>())
@@ -69,6 +70,73 @@ namespace SpaceDragon.TownDrive.Runtime
                     !source.HasProperty("metallicRoughnessTexture") || !source.GetTexture("metallicRoughnessTexture")) return;
                 selected = source;
                 best = rank;
+            }
+        }
+
+        // The home export includes bare distant copies of the very same
+        // driveway faces. Keep the textured concrete at the returning court.
+        void FitCourtAprons()
+        {
+            foreach (var world in gameObject.scene.GetRootGameObjects())
+            {
+                if (world.name != "TownDrive.World") continue;
+                var home = world.transform.Find("TownDrive.Asset.home-neighborhood");
+                if (!home) continue;
+                var filters = home.GetComponentsInChildren<MeshFilter>(true);
+                var apron = new System.Collections.Generic.HashSet<Vector3>();
+                foreach (var filter in filters)
+                {
+                    var mesh = filter.sharedMesh;
+                    if (!filter.name.StartsWith("drive.development.", System.StringComparison.Ordinal) ||
+                        !mesh || !mesh.isReadable || mesh.subMeshCount != 1) continue;
+                    var surface = filter.GetComponent<MeshRenderer>();
+                    if (!surface || !surface.sharedMaterial ||
+                        !surface.sharedMaterial.name.StartsWith("drive.pbr.concrete", System.StringComparison.Ordinal) ||
+                        surface.bounds.SqrDistance(Vector3.zero) > 225) continue;
+                    var vertices = mesh.vertices;
+                    bool moved = false;
+                    for (int i = 0; i < vertices.Length; ++i)
+                    {
+                        var p = filter.transform.TransformPoint(vertices[i]);
+                        float r = new Vector2(p.x, p.z).magnitude;
+                        if (p.z < -1 || p.y > .15f || r > 27) continue;
+                        apron.Add(p);
+                        // Bring only the street ends to the 10.85 m court
+                        // curb, leaving the steps and garage thresholds alone.
+                        if (r < 8 || r > 14) continue;
+                        p.x *= 10.85f / r;
+                        p.z *= 10.85f / r;
+                        if (p.y > .05f) p.y = .055f;
+                        vertices[i] = filter.transform.InverseTransformPoint(p);
+                        moved = true;
+                    }
+                    if (!moved) continue;
+                    var fitted = Instantiate(mesh);
+                    fitted.vertices = vertices;
+                    fitted.RecalculateBounds();
+                    filter.sharedMesh = fitted;
+                    mapAssets.Add(fitted);
+                }
+                if (apron.Count == 0) continue;
+                foreach (var filter in filters)
+                {
+                    var mesh = filter.sharedMesh;
+                    if (!filter.name.Contains("distant-proxy") || !mesh || !mesh.isReadable || mesh.subMeshCount != 1) continue;
+                    var vertices = mesh.vertices;
+                    var indices = mesh.triangles;
+                    var keep = new System.Collections.Generic.List<int>(indices.Length);
+                    bool Duplicate(int i) => apron.Contains(filter.transform.TransformPoint(vertices[indices[i]]));
+                    for (int i = 0; i < indices.Length; i += 3)
+                    {
+                        if (Duplicate(i) && Duplicate(i+1) && Duplicate(i+2)) continue;
+                        keep.Add(indices[i]); keep.Add(indices[i+1]); keep.Add(indices[i+2]);
+                    }
+                    if (keep.Count == indices.Length) continue;
+                    var trimmed = Instantiate(mesh);
+                    trimmed.SetTriangles(keep, 0);
+                    filter.sharedMesh = trimmed;
+                    mapAssets.Add(trimmed);
+                }
             }
         }
 
