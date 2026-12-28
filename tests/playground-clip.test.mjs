@@ -47,6 +47,16 @@ test('a short Playground film keeps its own index row, clock and audio status', 
     assert.throws(() => clipIndex([{ ...movie, ...change }], 'owner/project'), /Unknown/);
 });
 
+test('a Town highlights reel survives indexing without replacing the full drive', () => {
+  const reel = { engine: 'Unity Windows', route: 'Town Drive v001', video: 'town-drive.mp4',
+    frames: 900, fps: 30, framesEach: 90, excerptStarts: Array.from({length: 10}, (_, i) => 100 * i),
+    sourceFrames: 990, codeWord: 'STARDUST', commit: 'b'.repeat(40), sha256: 'f'.repeat(64), folder: 'reel' };
+  const index = clipIndex([reel], 'owner/project');
+  assert.match(index, /reel\/town-drive.mp4/);
+  assert.match(index, /Town Drive .*No Unity video/);
+  assert.throws(() => clipIndex([{ ...reel, sourceFrames: 989 }], 'owner/project'), /Unknown/);
+});
+
 test('the boarding rehearsal does not replace the normal flight', () => {
   const film = { engine: 'Unity Windows', scene: 'boarding', video: 'boarding.mp4',
     fps: 60, frames: 2171, codeWord: 'METEOR', commit: 'a'.repeat(40),

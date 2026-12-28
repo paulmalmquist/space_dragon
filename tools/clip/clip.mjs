@@ -308,6 +308,12 @@ function captureKind(e) {
           const name = e.codeWord + '-Unity-Windows-' + e.commit.slice(0,12) + '-' + slot;
           return pair?.slot === slot && pair.original === name+'.v0.png' && pair.candidate === name+'.v1.png';
         })) return 'photos';
+    if (e.engine === 'Unity Windows' && !e.scene && e.route === 'Town Drive v001' &&
+        e.video === 'town-drive.mp4' && e.frames === 900 && e.fps === 30 && e.framesEach === 90 &&
+        Array.isArray(e.excerptStarts) && e.excerptStarts.length === 10 &&
+        Number.isInteger(e.sourceFrames) && e.excerptStarts.every(i =>
+          Number.isInteger(i) && i >= 0 && i + e.framesEach <= e.sourceFrames) &&
+        /^[a-f0-9]{64}$/.test(e.sha256)) return 'teaser';
     if (e.engine === 'Unity Windows' && e.scene === 'playground' && e.video === 'playground.mp4' &&
         e.frames === 1800 && e.fps === 30 && typeof e.audio === 'boolean' && /^[a-f0-9]{64}$/.test(e.sha256)) return 'playground';
     if (e.engine === 'Unity Windows' && e.scene === 'boarding' && e.video === 'boarding.mp4' &&
@@ -369,6 +375,16 @@ export function clipIndex(entries, slug) {
         ...(pair ? ['[Compare both returns side by side](' + rawUrl(slug, e.folder, pair.video) + ')', ''] : []),
         (e.frames / 60).toFixed(1) + ' seconds · 60 fps · [' + e.commit.slice(0, 12) +
           '](https://github.com/' + slug + '/commit/' + e.commit + ') · [Timing and credits](../' + report + '/README.md)', '',
+      ].join('\n');
+    }
+    // Older Town previews have no timestamp or scene. Keep them in the archive
+    // without letting an excerpt replace a full trip in the latest-video list.
+    if (kind === 'teaser') {
+      return [
+        '## Town Drive highlights · ' + e.codeWord + ' · Unity Windows', '',
+        '[Home, the garden centre and back in 30 seconds](' + rawUrl(slug, e.folder, e.video) + ')', '',
+        '10 excerpts · 30 fps · [' + e.commit.slice(0, 12) + '](https://github.com/' + slug + '/commit/' + e.commit +
+          ') · Map data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright)', '',
       ].join('\n');
     }
     if (kind === 'playground') {
@@ -463,7 +479,7 @@ function refreshIndex(target, slug) {
   const root = join(target, CLIPS_DIR);
   const entries = [];
   for (const folder of readdirSync(root)) {
-    for (const record of ['side-by-side.json', 'first-contact.json', 'offline.json', 'slot-review.json', 'playground.json', 'boarding.json']) {
+    for (const record of ['side-by-side.json', 'first-contact.json', 'offline.json', 'slot-review.json', 'playground.json', 'boarding.json', 'town-teaser.json']) {
       const file = join(root, folder, record);
       if (existsSync(file)) entries.push({ ...load(file), folder });
     }
