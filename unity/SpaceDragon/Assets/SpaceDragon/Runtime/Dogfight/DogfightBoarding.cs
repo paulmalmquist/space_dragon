@@ -7,13 +7,13 @@ namespace SpaceDragon.Dogfight
     {
         BoardingState boarding;
         BoardingCameraState boardingCamera;
+        BoardingSuitPlace boardingPlace;
         BoardingInput boardingInput;
         Transform boardingSuit, boardingPlaceholder, boardingHelmet, boardingPivot;
         readonly System.Collections.Generic.Dictionary<string, BoardingSuitFigure> boardingFigures =
             new System.Collections.Generic.Dictionary<string, BoardingSuitFigure>(System.StringComparer.OrdinalIgnoreCase);
         BoardingSuitFigure boardingFigure;
         float boardingLean;
-        Vector3 latchCorrection;
 
         /// <summary>
         /// On by default: the member who leaves the dragon wears chapter one's suit (BoardingSuitFigure)
@@ -25,6 +25,17 @@ namespace SpaceDragon.Dogfight
             System.Array.IndexOf(System.Environment.GetCommandLineArgs(), "-boardingCapsule") < 0;
 #else
             true; // The web player has no command line.
+#endif
+
+        /// <summary>
+        /// Off by default. <c>-boardingOldMotion</c> flies the suit the way the TETHER film shows, to film beside today's:
+        /// past the hatch and back, with the view whipping round at the fighter (BrakeEarly and CalmSwing off).
+        /// </summary>
+        public static bool OldBoardingMotion =
+#if UNITY_EDITOR || UNITY_STANDALONE_WIN
+            System.Array.IndexOf(System.Environment.GetCommandLineArgs(), "-boardingOldMotion") >= 0;
+#else
+            false;
 #endif
         bool boardingKeyHeld, boardingRecall, boardingTriggerHeld;
 
@@ -118,10 +129,11 @@ namespace SpaceDragon.Dogfight
         void ResetBoarding()
         {
             if (!tuning.EnableBoarding) return;
+            if (OldBoardingMotion) tuning.Boarding.BrakeEarly = false; // Only the encounter-local copy.
             boarding = new BoardingState(tuning.Boarding);
-            boardingCamera = new BoardingCameraState();
+            boardingCamera = new BoardingCameraState { CalmSwing = !OldBoardingMotion };
+            boardingPlace = new BoardingSuitPlace();
             boardingInput = default;
-            latchCorrection = Vector3.zero;
             boardingKeyHeld = boardingRecall = boardingTriggerHeld = false;
             boardingSuit.gameObject.SetActive(false);
         }
@@ -196,16 +208,15 @@ namespace SpaceDragon.Dogfight
             boardingCameraStep = dt;
 #endif
             // The simulation follows a moving latch with a spring. Once attached,
-            // keep the visible suit on the fighter even when the pilot banks.
-            // Release the correction gradually on departure. The camera still
-            // follows the smooth flight path, looking at the visible suit.
+            // keep the visible suit on the fighter even when the pilot banks, and
+            // ease it on and off. The camera still follows the smooth flight
+            // path, looking at the visible suit.
             var attached = boarding.Phase == BoardingPhase.Dismantling ? BoardingEnemy(boarding.TargetId) : null;
-            if (attached != null)
-                latchCorrection = attached.Position + attached.RolePilot.Rotation * boarding.Tuning.LatchOffset - boarding.Position;
-            else if (boarding.Outside) latchCorrection *= Mathf.Exp(-8 * dt);
-            else latchCorrection = Vector3.zero;
-            Vector3 shown = boarding.Outside ? boarding.Position + latchCorrection :
-                playerRoot.position + playerRoot.rotation * boarding.Tuning.HatchOffset;
+            Quaternion fighter = attached != null ? attached.RolePilot.Rotation : Quaternion.identity;
+            Vector3? latch = null;
+            if (attached != null) latch = attached.Position + fighter * boarding.Tuning.LatchOffset;
+            boardingPlace.Tick(dt, boarding, playerRoot.position + playerRoot.rotation * boarding.Tuning.HatchOffset, latch, fighter, snap);
+            Vector3 shown = boardingPlace.Position;
             boardingCamera.Tick(dt, chaseCamera, boarding, snap, ReducedMotion, shown);
             if (boardingSuit.gameObject.activeSelf != boarding.Outside)
             {
@@ -214,8 +225,7 @@ namespace SpaceDragon.Dogfight
             }
             if (boarding.Outside)
             {
-                boardingSuit.SetPositionAndRotation(shown, attached != null ? attached.RolePilot.Rotation :
-                    Quaternion.LookRotation(boarding.Facing));
+                boardingSuit.SetPositionAndRotation(shown, boardingPlace.Rotation);
                 PresentBoardingFigure(dt, snap);
             }
         }
