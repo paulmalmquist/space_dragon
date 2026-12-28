@@ -62,10 +62,15 @@ namespace SpaceDragon.Dogfight
             }
             if (!hasMember) { Weight = lead = 0; weightVelocity = leadVelocity = 0; }
 
-            Vector3 aim = memberFocus ?? look;
-            Quaternion memberView = (aim - seat).sqrMagnitude > 1e-6f ? Quaternion.LookRotation(aim - seat, Vector3.up) : chase.Rotation;
             Position = Vector3.Lerp(chase.Position, seat, Weight);
-            Rotation = Quaternion.Slerp(chase.Rotation, memberView, Weight);
+            // During the return the camera is already moving towards the
+            // dragon. Looking from the old seat loses the suit below frame.
+            // Keep tracking from the blended seat until the hatch is close.
+            Vector3 direction = memberFocus.HasValue ? memberFocus.Value - Position : look - seat;
+            Quaternion memberView = direction.sqrMagnitude > 1e-6f ? Quaternion.LookRotation(direction, Vector3.up) : chase.Rotation;
+            float remaining = 1 - Weight;
+            float aimWeight = memberFocus.HasValue ? 1 - remaining * remaining * remaining * remaining : Weight;
+            Rotation = Quaternion.Slerp(chase.Rotation, memberView, aimWeight);
             FieldOfView = Mathf.Lerp(chase.FieldOfView, MemberLens, Weight);
         }
 

@@ -121,7 +121,7 @@ namespace SpaceDragon.Dogfight
         readonly struct BoardingFrame
         {
             readonly float dt, weight, progress;
-            readonly Vector3 camera, rendered;
+            readonly Vector3 camera, rendered, viewport;
             readonly BoardingPhase phase;
             readonly BoardingClipAction action;
             readonly int runs, dismantles, kills;
@@ -132,6 +132,7 @@ namespace SpaceDragon.Dogfight
                 dt = game.boardingCameraStep;
                 camera = game.boardingCamera.Position;
                 rendered = game.gameCamera.transform.position;
+                viewport = game.gameCamera.WorldToViewportPoint(game.boardingSuit.position);
                 weight = game.boardingCamera.Weight;
                 progress = game.boarding.Progress;
                 phase = game.boarding.Phase;
@@ -145,10 +146,10 @@ namespace SpaceDragon.Dogfight
             public static void Save(string path, List<BoardingFrame> frames)
             {
                 using var output = new StreamWriter(path, false);
-                output.WriteLine("dt,x,y,z,weight,phase,progress,runs,dismantles,kills,active,command,renderX,renderY,renderZ");
+                output.WriteLine("dt,x,y,z,weight,phase,progress,runs,dismantles,kills,active,command,renderX,renderY,renderZ,suitU,suitV,suitDepth");
                 foreach (var f in frames)
                     output.WriteLine(FormattableString.Invariant(
-                        $"{f.dt:R},{f.camera.x:R},{f.camera.y:R},{f.camera.z:R},{f.weight:R},{f.phase},{f.progress:R},{f.runs},{f.dismantles},{f.kills},{(f.active ? 1 : 0)},{f.action},{f.rendered.x:R},{f.rendered.y:R},{f.rendered.z:R}"));
+                        $"{f.dt:R},{f.camera.x:R},{f.camera.y:R},{f.camera.z:R},{f.weight:R},{f.phase},{f.progress:R},{f.runs},{f.dismantles},{f.kills},{(f.active ? 1 : 0)},{f.action},{f.rendered.x:R},{f.rendered.y:R},{f.rendered.z:R},{f.viewport.x:R},{f.viewport.y:R},{f.viewport.z:R}"));
             }
         }
 

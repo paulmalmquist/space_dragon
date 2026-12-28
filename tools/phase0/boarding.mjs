@@ -58,7 +58,11 @@ export function measure(folder) {
     rows.some(r => r.command === "Recall" && r.runs === "2" && r.phase === "Returning") &&
     rows.some(r => +r.weight > .99) && +rows[end].weight < .01;
   const clip = rows.slice(Math.max(0, start - 1), end < 0 ? rows.length : end + 1);
+  const outside = clip.filter(r => r.phase !== "Aboard");
+  const missed = outside.filter(r => !(+r.suitDepth > 0 && +r.suitU >= 0 && +r.suitU <= 1 && +r.suitV >= 0 && +r.suitV <= 1));
   const output = { folder, guid:run.guid, mode:run.recording ? "film" : "timed", route, phases,
+    framing:fields.includes("suitDepth") ? {outside:outside.length, offScreen:missed.length,
+      first:missed[0]?.frame, last:missed.at(-1)?.frame} : null,
     camera:acceleration(clip), rendered:acceleration(clip, ["renderX", "renderY", "renderZ"]),
     inactive:rows.filter(r => r.active !== "1").length };
   if (run.recording) {
