@@ -2,6 +2,7 @@
 
 **Date:** December 20, 2026 (America/New_York)  
 **Tracking:** SD-134  
+**Superseded in part, December 28 ([SD-173](2026-12-28-finale-against-morrow.md)):** the final boss is Morrow himself, so the Hollow is retired and he becomes the Lodestar at the end of the secret act.  
 **Decided by:** the owner, in the Space Dragon chat  
 **Scope:** story documentation, plus a PROPOSED day-count note. Nothing playable, no Unity project, no asset and no build changes with this record.
 

@@ -1,6 +1,7 @@
 # Morrow becomes the machine god; the suits are the SOS and learn each world; a secret Earth act — SD-114
 
 **Date:** December 19, 2026 (America/New_York)  
+**Superseded in part, December 28 ([SD-173](2026-12-28-finale-against-morrow.md)):** the final boss is Morrow himself, so the Hollow is retired and he becomes the Lodestar at the end of the secret act.  
 **Authority:** CONFIRMED owner direction for the points under "Decision". Everything in the [treatment](../story/MACHINE_GOD_AND_ELEMENTAL_SUITS.md) beyond them is PROPOSED.  
 **Work state:** documentation only. No gameplay, save, scene or asset changed.
 

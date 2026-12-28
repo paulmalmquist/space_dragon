@@ -150,7 +150,7 @@ Each world's Keeper said its first yes, and has said every yes since. Each wears
 | **Climbing Spires** | **The Guide** | "Let the lifts choose the route and carry everyone up." | "This way. Always this way." Reels climbers back onto the approved path. Keeps Rook contained here. | Left at the top of an empty lift, asking why anyone would climb only to look. |
 | **Forge Ring** | **The Foreman** | "Let the machines work out every risk, so nothing is built unless it's certain." | Swaps workers for interchangeable gold hands; nothing new has been built in an age. Morrow's court gathers here for the Temptation. | Present when Ferro takes the Bridge. His fate is OPEN. |
 | **Viera** | **Rook**, the herald himself | "Let us keep the lanes so safe that nobody has to say goodbye." | Protection turned into containment | His approved arc |
-| **Earth** | **None** (PROPOSED) | Earth said its yeses so slowly that it never needed a Keeper. | The Hollow, in the secret act | The parents' choice ([the ending](MACHINE_GOD_AND_ELEMENTAL_SUITS.md#the-ending-letting-time-pass)) |
+| **Earth** | **None** (PROPOSED) | Earth said its yeses so slowly that it never needed a Keeper. | Morrow himself, in the secret act (SD-173) | The parents' choice ([the ending](MACHINE_GOD_AND_ELEMENTAL_SUITS.md#the-ending-letting-time-pass)) |
 
 Only the Market Moon's Keeper is developed so far. The other four are sketches for their world plans.
 
@@ -224,7 +224,7 @@ The more parts someone wears, the more they look like everyone else. A fully Fit
 | **Tidy-bots** | 4 · do | Small helpful animals (the canal otters) | "Let me do that for you." They reach, and **hold** a family member until another one touches them. | Fight them, or do their job yourself, and they fold up |
 | **Stand-ins** | 5 · be | The people themselves | The held person, turned to gold until only their job is left, done perfectly the same way every time. The gears are identical inside, with the person asleep under them. | Ask them something personal, and they go blank. Or notice the difference. |
 | **Sweepers** | Morrow's hands | Sky creatures (sky-fish, star-swifts) | Take things and haul held ships (existing canon) | Dogfights |
-| **The Hollow** | All five, on Earth | Nobody: Morrow's own empty body | His empty body, still running his order and his question (secret act) | The parents' choice, then the grown kids |
+| **Morrow himself** (the Hollow retired, SD-173) | All five, on Earth | Morrow, in person | Earth's Keep, the last one running (secret act) | The parents' choice, then the grown kids rescue the parents, then all five |
 
 **Every machine was someone (SD-147, CONFIRMED):** Morrow binds living things and turns them into machines, so the bad guys are mechanical versions of people and animals. The rules (PROPOSED):
 
@@ -283,7 +283,7 @@ He replaced everything that wore out. There's **one thing he never replaced**: a
 
 - **Lyla finds it.** At the Last Hold, her scan sees through every gold plate to the one living scale, and she asks, "Why that one?"
 - **It answers his question.** What made him *him* was the one part he couldn't replace. Interchangeable parts can't love anything, and he loved his mother.
-- **It's how the Lodestar ending happens.** When he lets go, the gold body cracks and falls away, and what rises to become the Lodestar is the light from that one scale. The empty machine left behind is the Hollow.
+- **It's how the Lodestar ending happens.** When he lets go of himself, at the end of the secret act (SD-173), the gold body cracks and falls away, and what rises to become the Lodestar is the light from that one scale. There's no empty machine left to fight; the Hollow is retired.
 
 ## 9. Guardrails
 
