@@ -303,6 +303,9 @@ function captureKind(e) {
         })) return 'photos';
     if (e.engine === 'Unity Windows' && e.scene === 'playground' && e.video === 'playground.mp4' &&
         e.frames === 1800 && e.fps === 30 && typeof e.audio === 'boolean' && /^[a-f0-9]{64}$/.test(e.sha256)) return 'playground';
+    if (e.engine === 'Unity Windows' && e.scene === 'boarding' && e.video === 'boarding.mp4' &&
+        e.fps === 60 && Number.isInteger(e.frames) && e.frames > 0 && e.framing?.offScreen === 0 &&
+        e.camera?.comparable && e.camera.underTestBound && /^[a-f0-9]{64}$/.test(e.sha256)) return 'boarding';
     if (e.engine === 'Unity Windows' && sceneNames.has(e.scene) && e.video) return 'offline';
     if (e.engine === 'Unity WebGL' && (e.scene === undefined || e.scene === 'first-contact') &&
         e.screenshots?.length && (!e.preview || e.video)) return 'web';
@@ -319,7 +322,8 @@ export function clipIndex(entries, slug) {
     // Both routes use the same Unity scene. Keep a direct link to the
     // bedroom-to-map trip even when a newer chapter starts at the title.
     const scene = chapter(e) ? 'The Hum' : e.engine === 'Unity WebGL' ? 'First Contact' :
-      e.after ? 'Dogfight' : e.scene === 'playground' ? 'Luke’s Playground' : sceneNames.get(e.scene);
+      e.after ? 'Dogfight' : e.scene === 'playground' ? 'Luke’s Playground' :
+      e.scene === 'boarding' ? 'Boarding' : sceneNames.get(e.scene);
     if (!scene || latest.has(scene) || !e.video) continue;
     const build = e.after || e;
     const engine = e.engine === 'Unity WebGL' ? 'WebGL' : 'Windows';
@@ -328,6 +332,7 @@ export function clipIndex(entries, slug) {
     latest.set(scene, `[${label.join(' · ')}](${rawUrl(slug, e.folder, file)})`);
   }
   const scenes = [...sceneNames.values(), 'Relay Run', 'Luke’s Playground', 'Luke’s Arena', 'Launch Lab', 'Orbit Lab'];
+  if (latest.has('Boarding')) scenes.splice(scenes.indexOf('Dogfight') + 1, 0, 'Boarding');
   if (latest.has('The Hum')) scenes.splice(1, 0, 'The Hum');
   const rows = ordered.map(e => {
     const kind = kinds.get(e);
@@ -341,6 +346,14 @@ export function clipIndex(entries, slug) {
           '| '+slot+' | !['+label+' · original]('+e.folder+'/'+original+') | !['+label+' · candidate]('+e.folder+'/'+candidate+') |'),
         '', 'Map data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright) · ' +
           '[Game assets and credits](https://github.com/'+slug+'/tree/'+e.commit+'/unity/SpaceDragon/Assets/SpaceDragon)', '',
+      ].join('\n');
+    }
+    if (kind === 'boarding') {
+      return [
+        '## Boarding · ' + e.codeWord + ' · Unity Windows · ' + e.madeAt.slice(0, 10), '',
+        '**[Watch the dismantle and mid-flight recall](' + rawUrl(slug, e.folder, e.video) + ')**', '',
+        (e.frames / 60).toFixed(1) + ' seconds · 60 fps · [' + e.commit.slice(0, 12) +
+          '](https://github.com/' + slug + '/commit/' + e.commit + ') · [Timing and credits](../2026-12-27-boarding/README.md)', '',
       ].join('\n');
     }
     if (kind === 'playground') {
@@ -430,7 +443,7 @@ function refreshIndex(target, slug) {
   const root = join(target, CLIPS_DIR);
   const entries = [];
   for (const folder of readdirSync(root)) {
-    for (const record of ['side-by-side.json', 'first-contact.json', 'offline.json', 'slot-review.json', 'playground.json']) {
+    for (const record of ['side-by-side.json', 'first-contact.json', 'offline.json', 'slot-review.json', 'playground.json', 'boarding.json']) {
       const file = join(root, folder, record);
       if (existsSync(file)) entries.push({ ...load(file), folder });
     }

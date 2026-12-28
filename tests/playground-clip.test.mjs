@@ -27,3 +27,14 @@ test('a short Playground film keeps its own index row, clock and audio status', 
   for (const change of [{ fps: 60 }, { sha256: '' }, { frames: 1 }, { video: '../another.mp4' }])
     assert.throws(() => clipIndex([{ ...movie, ...change }], 'owner/project'), /Unknown/);
 });
+
+test('the boarding rehearsal does not replace the normal flight', () => {
+  const film = { engine: 'Unity Windows', scene: 'boarding', video: 'boarding.mp4',
+    fps: 60, frames: 2171, codeWord: 'METEOR', commit: 'a'.repeat(40),
+    madeAt: '2026-12-28T00:00:00Z', folder: 'returns', sha256: 'd'.repeat(64),
+    framing: { offScreen: 0 }, camera: { comparable: true, underTestBound: true } };
+  const index = clipIndex([film], 'owner/project');
+  assert.match(index, /Boarding .*returns\/boarding.mp4/);
+  assert.match(index, /Dogfight .*No Unity video/);
+  assert.throws(() => clipIndex([{ ...film, framing: { offScreen: 1 } }], 'owner/project'), /Unknown/);
+});
