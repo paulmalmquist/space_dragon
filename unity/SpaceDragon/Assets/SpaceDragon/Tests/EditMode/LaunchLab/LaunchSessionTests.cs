@@ -8,17 +8,9 @@ namespace SpaceDragon.LaunchLab.Tests
         [TestCase(null, true)]
         [TestCase("0", false)]
         [TestCase("1", true)]
-        [NonParallelizable]
         public void LaunchAndOrbitShareOneDefaultAndRollback(string setting, bool expected)
         {
-            const string key = "SD_LAUNCH_FIXES";
-            string previous = System.Environment.GetEnvironmentVariable(key);
-            try
-            {
-                System.Environment.SetEnvironmentVariable(key, setting);
-                Assert.That(LaunchFlight.OrbitPresentation, Is.EqualTo(expected));
-            }
-            finally { System.Environment.SetEnvironmentVariable(key, previous); }
+            Assert.That(LaunchFlight.PresentationEnabled(setting), Is.EqualTo(expected));
         }
 #endif
 

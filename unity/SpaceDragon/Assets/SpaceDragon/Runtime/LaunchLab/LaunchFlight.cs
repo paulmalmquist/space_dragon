@@ -25,7 +25,8 @@ namespace SpaceDragon.LaunchLab
         private readonly Light orbitFill;
         // Both camera/lighting and the matched launch dissolve passed the Windows
         // comparison. Keep the original path available for a paired replay.
-        public static bool OrbitPresentation => Environment.GetEnvironmentVariable("SD_LAUNCH_FIXES") != "0";
+        public static bool PresentationEnabled(string setting) => setting != "0";
+        internal static bool OrbitPresentation => PresentationEnabled(Environment.GetEnvironmentVariable("SD_LAUNCH_FIXES"));
         private readonly RaycastHit[] hits = new RaycastHit[16];
         private readonly Vector3 centre;
         private Vector3 velocity;
