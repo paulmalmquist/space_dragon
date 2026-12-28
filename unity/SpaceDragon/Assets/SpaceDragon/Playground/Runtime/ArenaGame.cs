@@ -128,7 +128,11 @@ namespace SpaceDragon.Playground
                 ownsPipeline = true;
             }
             layout = LukeArenaData.Create();
-            session = new ArenaSession(layout, withMaria: Array.IndexOf(Environment.GetCommandLineArgs(), "-arenaMaria") >= 0);
+            bool withMaria = false;
+#if !UNITY_WEBGL || UNITY_EDITOR
+            withMaria = Array.IndexOf(Environment.GetCommandLineArgs(), "-arenaMaria") >= 0;
+#endif
+            session = new ArenaSession(layout, withMaria: withMaria);
         }
 
         private void Start()
