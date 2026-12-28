@@ -126,7 +126,9 @@ namespace SpaceDragon.FirstContact
 
         public void Restore()
         {
-            Shade(null);
+            // Scene unloading can destroy the key light before StoryStage.OnDestroy.
+            // The shared pipeline settings and temporary effects still need cleanup.
+            if (key != null) Shade(null);
             if (pipeline != null) { pipeline.shadowDistance = oldShadows; pipeline.renderScale = oldScale; pipeline.maxAdditionalLightsCount = oldLights; pipeline.mainLightShadowmapResolution = oldShadowMap; }
             Object.Destroy(grade); Object.Destroy(warmth); Object.Destroy(focus); Object.Destroy(edge);
             Object.Destroy(bloom); Object.Destroy(split); Object.Destroy(grain);

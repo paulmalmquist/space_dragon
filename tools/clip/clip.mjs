@@ -311,6 +311,7 @@ const reviews = new Map([
   ['travel', ['Dogfight · orbital movement', 'Default and moving ground']],
   ['breakup', ['Dogfight · close breakup', 'Default and thinner sparks']],
   ['night', ['Luke’s Playground · night lighting', 'Default and brighter night']],
+  ['countdown', ['The Hum · opening excerpt', 'Countdown only · full take stopped at Day 2']],
   ['contact', ['The Hum · hand and foot contact', 'Previous motion and new motion']],
   ['street-signs', ['Town Drive · signals and lettering', 'Default and revised signals and signs']],
   ['houses', ['Town Drive · houses', 'Original and Florida houses']],
