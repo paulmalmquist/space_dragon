@@ -1,5 +1,7 @@
 # Current milestone
 
+**December 28 · SD-185 · [PALMETTO](../decisions/2026-12-28-palmetto.md) · Windows review.** Both Windows drives reached home with zero measured intervals over 33 ms. The earlier players have been retired. Resolve driveway gaps, distorted trees and sparse access streets before visual acceptance. See the [Windows review](../reports/2026-12-28-palmetto.md).
+
 **December 28 · [RIPPLE and LAGOON](../reports/2026-12-28-lenovo-pacing/README.md).** The worst garden transition fell from 85.52 to 13.28 ms. The Story route went from 15 frames over 33 ms on DAYSTAR to five and then zero on LAGOON. First-run consistency remains open. SD-176 passed its [isolated motion review](https://github.com/paulmalmquist/space_dragon/blob/lenovo/results/docs/reports/2026-12-28-tripo-family/README.md) with the game cast unchanged.
 
 **SD-171 · December 28, 2026 · CONFIRMED · verified on Windows.** [DAYSTAR](../reports/2026-12-28-town-drive-defaults.md) makes the [SD-168 surfaces](../reports/2026-12-27-town-drive-surfaces.md) standard with lower pavement glare, stronger vehicle shadows and clearer lanes. The Lenovo sessions shared one Town player and one combined Story player. Human review and WebGL checks remain open.

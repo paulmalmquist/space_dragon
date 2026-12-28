@@ -1,5 +1,7 @@
 # What comes next
 
+**December 28 · [PALMETTO](../decisions/2026-12-28-palmetto.md).** Paul rejected the first two views. Both complete drives passed on the Lenovo. Next address driveway transitions, distorted palms and sparse access streets. See [frame times and visible defects](../reports/2026-12-28-palmetto.md). Visual acceptance remains open.
+
 **December 28 · [Lenovo follow-up](../reports/2026-12-28-lenovo-pacing/README.md).** Retest LAGOON on a cold start, especially the Countdown at 44–45 seconds. The brighter Playground bank was the clearest navigation improvement among the previews. Time that view before changing the default. Keep the five description-based figures as a comparison set. Their rigs still lack facial animation.
 
 **December 28 · [Lenovo review](../reports/2026-12-28-daystar-films.md).** Review the matched clips before changing optional settings. The next Town art decision needs per-model views and live timings. The default routes and the Day 2 transition have passing Windows films.

@@ -2308,3 +2308,25 @@ Paul, the space-dragon channel, 4:25 PM ET:
 > First mission of getting the dragon parts needs to be a time race to get all of them before discovered by mechanical aliens or government
 
 SD-183 · CONFIRMED (a time race; the mechanical aliens and the government as the ones who might find the parts) · Everything else PROPOSED, and whether the race is one mission or the whole hunt OPEN · [Decision](../docs/decisions/2026-12-28-the-parts-race.md) · [Master list G17](../docs/plans/MASTER_LIST.md#g17--the-parts-race) · Routed: Act I, front to back (new "The Race" before The Passenger), master list. Practical effect: the race can't be lost (V4); its result changes how each later recovery mission starts.
+
+## PALMETTO (SD-185)
+
+Paul · December 28, 2026 · Space Dragon chat
+
+> Ok let’s get PALMETTO built with the Tripo houses and cars enabled and extend the detailed houses to all 684 locations along the drive. In addition, remove older builds. Cancel any builds that aren’t upgraded and fold their progress into palmetto
+
+> You realize those two pictures don’t look realistic at all
+
+> There is no permutation where I accept this particular test without all houses and all areas looking pretty amazing and realistic. Take all the time you need to do this and use tripo and blender as much as needed
+
+> What about roads/atmosphere and the lack of general detail that would lead to immersion
+
+> Tripo is available through codex
+
+Paul also confirmed available Tripo credits. Exact account details stay local.
+
+> Do what you need to do for this arena
+
+> Clean up obsolete files
+
+**CONFIRMED · in-progress.** Paul rejected the two views. [SD-185](../docs/decisions/2026-12-28-palmetto.md) expands the [Town Drive work](../docs/plans/MASTER_LIST.md) to every area along both routes, including the other buildings, pavement, planting, roadside objects and atmosphere. Review from the van in motion. Track [Windows tests, the queue and cleanup](../docs/reports/2026-12-28-palmetto.md) separately from visual acceptance.
