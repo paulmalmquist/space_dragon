@@ -34,3 +34,9 @@ The first SUNBEAM test at 9f42c5d0 passed 463/465. Two 240 Hz turn measurements 
 ## SKYLIGHT Playground
 
 [Luke’s route](https://github.com/paulmalmquist/space_dragon/raw/lenovo/results/docs/reports/clips/2026-12-28-playground-39d530063f35/playground.mp4) shows the step beside the trampoline and the oak-to-palm swing. [Measurements and review](../2026-12-27-meteor/README.md) · 92/92 tests, no missed grips or frames above 33 ms in either live minute.
+
+## SKYLIGHT afternoon
+
+[Watch the corrected windows and walls](https://github.com/paulmalmquist/space_dragon/raw/lenovo/results/docs/reports/clips/2026-12-28T03-56-31-060Z-SKYLIGHT-Unity-Windows-39d530063f35-town-afternoon-60fps/SKYLIGHT-Unity-Windows-39d530063f35-town-afternoon-60fps.mp4) · 39d53006 · 9,919 frames at 60 fps with game sound, the same route and preview flags as SUNBEAM. The film still has three belt clicks and gets home at 2:41. The log now names the ivory, sage and sand stucco materials. [Matched views and live timings](https://github.com/paulmalmquist/space_dragon/blob/92ee2230/docs/reports/2026-12-27-town-drive-surfaces.md) show driving p95 of 7.34 ms before and 7.76 ms with the preview. Neither minute had a frame over 33 ms. The shadow contact check is still open. The surfaces stay opt-in.
+
+The first build ran out of disk space copying scene data. After lossless cache compression the retry passed (`BuildWindows-20261228-033219-208.log`, GUID `cb0540ce343d4971a7f213e2015b0c32`). All 174 EditMode and 16 scene checks passed.
