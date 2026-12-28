@@ -2276,3 +2276,11 @@ Paul, the space-dragon channel, 2:55 PM ET, answering whether the family can cra
 > Yes aboard too. The dragon should be guiding the family and instructing the player on how the game works indirectly. His memory returns gradually as a way to reveal to story of morrow casting him into machine form and his last act is the SOS that transports him to earth.
 
 SD-180 · CONFIRMED (crafting aboard too; the dragon guides the family and teaches the player indirectly; his memory returns gradually, revealing Morrow casting him into machine form; his last act is the SOS that carried him to Earth); the stage table and how the SOS carried him PROPOSED · [Decision](../docs/decisions/2026-12-28-the-dragon-family-size-and-freedom.md#what-he-teaches-and-what-he-remembers-sd-180) · [Master list DR-08, DR-09, SU-05](../docs/plans/MASTER_LIST.md#g16--the-dragon-size-inside-and-riding) · Routed: the dragon decision, front to back (Landfall), team-ups, master list. Practical effect: the SOS was his own call, not the shipwrights'; Rook's telling at Landfall confirms what he has just remembered.
+
+## December 28, 2026 · The dragon sends the SOS through the Forge, and needs a real name (SD-181)
+
+Paul, the space-dragon channel, 2:58 PM ET, on the shipwrights and the dragon both sending the SOS:
+
+> You can intertwine that in some way… space dragon sends it through forge. Should probably think of space dragons real name
+
+SD-181 · CONFIRMED (the dragon sends the SOS through the Forge; he needs a real name) · How it's intertwined PROPOSED; the name OPEN, with five options for Paul · [Decision](../docs/decisions/2026-12-28-the-dragon-family-size-and-freedom.md#his-real-name-open-for-paul-to-pick) · Routed: the dragon decision, front to back (the Crossing, the Forge, Landfall), master list DR-09.

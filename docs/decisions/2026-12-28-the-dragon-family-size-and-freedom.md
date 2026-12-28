@@ -145,7 +145,7 @@ Each stage is a voice for the writers and the voice workshop: same Core sound, w
 
 So: crafting works aboard too, from what they bring back. The dragon's voice is the game's tutorial: he teaches the player how things work from inside the story, as instructions to the family, not as pop-ups. And his memory comes back a piece at a time, telling the story of how Morrow made him a machine. His last free act was the SOS, and the SOS is what carried him to Earth.
 
-**What changes in the story (PROPOSED):** the SOS was his. When Morrow's gold was closing over him, the last thing he did was call out to anyone who could hear, and the call carried what was left of him through the door, in pieces, to wherever it landed: a backyard on Earth. That still fits Act I's canon: the SOS was sent on purpose, Earth was in range, and nobody chose the family. Rook's telling at Landfall becomes the confirmation of what the dragon has just remembered for himself. The drafts have the Caller and the Forge say the shipwrights sent the call. Those lines stay as what everyone believed: the shipwrights built the call into him, but it was the dragon who sent it, and only his memory knows.
+**What changes in the story (PROPOSED, intertwined as Paul asked at 2:58 PM, SD-181: "You can intertwine that in some way… space dragon sends it through forge. Should probably think of space dragons real name"):** the shipwrights and the dragon both sent it. The Forge built the call and the door; the dragon sent it through them. As Morrow's machines came for the Forge and the gold closed over him again, the dragon, fitted out in the shipwrights' berth and barely awake, sang the call through the Forge's door with the last of himself. The door was only open for a moment, and the call carried what was left of him through it, in pieces, to wherever it landed: a backyard on Earth. Then the Forge fell asleep. So the Caller and the Forge's story are half right: the shipwrights built the call and opened the door, but the one who sent it was him, and only his memory knows. That still fits Act I's canon: the SOS was sent on purpose, Earth was in range, and nobody chose the family. Rook's telling at Landfall confirms what the dragon has just remembered.
 
 **By stage (PROPOSED).** Each stage of his voice teaches what that part of the game needs and gives back one piece of memory:
 
@@ -174,6 +174,20 @@ So: crafting works aboard too, from what they bring back. The dragon's voice is 
 - The dragon waking organic in Viera's Rest Garden, and flying the Last Hold alive.
 - "The shipwrights built a machine in the shape of the dragon he was": the machine is the brother himself, held in gold and fitted out as a ship.
 - The SD-173 proposal that nobody rides the dragon in the last fight.
+
+## His real name (OPEN, for Paul to pick)
+
+Paul, December 28 (SD-181): "Should probably think of space dragons real name". The drafts already have a gap for it: on Viera, the Lanemother "started to say his old name, and stopped." PROPOSED: he remembers it himself when everything comes back at Landfall, and Morrow is the first to say it out loud: "*[Name]*. Brother. You came home." The family keeps calling him what they've always called him; the old name is his, and theirs to know. Options, each meant to pair with Morrow, whose name means tomorrow:
+
+| Name | What it means, and why it fits |
+| --- | --- |
+| **Ebb** | The tide going out. Morrow holds on to everything; his brother is the one who lets things go. One syllable a three-year-old can say. |
+| **Lull** | The rest between notes. Morrow is the Long Note that never ends; his brother was the pause that lets a song breathe, and a held note can't survive a rest. |
+| **Evenfall** | The end of a day. Morrow is a tomorrow that never comes, so a day that never ends; his brother is the evening, which only mortals get. Free, he gets his evenings back. |
+| **Sennet** | An old word for a trumpet call that announces someone coming. His last free act was a call, the SOS, and it announced the family. |
+| **Anon** | An old word for "soon", "in a little while". Morrow always put the end off until tomorrow; his brother was always now. |
+
+None is used yet. Once Paul picks, it goes into Landfall, the Rest Garden (the name the Lanemother stops herself saying) and the memory table.
 
 ## Still open
 

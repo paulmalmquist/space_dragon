@@ -371,7 +371,7 @@ The Caller stared at her, then laughed, a real laugh, surprised out of them. "Yo
 
 In Maria's lap, Luna frowned. "The store said that," she said quietly. *Let me do that for you.* Nobody heard her.
 
-"So the shipwrights made a dragon," the Caller went on, "and a call that could become whatever the people who answered it needed, and they sent it to anyone who could still hear. Not anyone in particular. Just *anyone*." *(SD-180, PROPOSED: that's what everyone believed. It was the dragon himself who sent it, as his last free act, and he remembers it at Landfall.)*
+"So the shipwrights made a dragon," the Caller went on, "and a call that could become whatever the people who answered it needed, and they sent it to anyone who could still hear. Not anyone in particular. Just *anyone*." *(SD-181, PROPOSED: half right. The shipwrights built the call and opened the door, but the dragon sent it through the Forge, as his last free act, and he remembers it at Landfall.)*
 
 Lyla pointed out the window at their dragon, then at a picture of a great star-dragon in the crystal. "Same!"
 
@@ -791,7 +791,7 @@ Between the Spires and the next world, the Sweeper put up a picket: a full squad
 
 ### What the Keep holds
 
-The Forge Ring is a ring of shipyards built all the way around a small sun. Every ship that ever sailed the lanes was built here, and so was the call that reached the family's backyard. The shipwrights of the Forge built it as the Quiet spread, sent it through a door that was only open for a moment, and then the Forge fell asleep.
+The Forge Ring is a ring of shipyards built all the way around a small sun. Every ship that ever sailed the lanes was built here, and so was the call that reached the family's backyard. The shipwrights of the Forge built it as the Quiet spread, sent it through a door that was only open for a moment, and then the Forge fell asleep. *(SD-181, PROPOSED: they built it and opened the door; the dragon, asleep in their berth, was the one who sang it through.)*
 
 Its five yeses were about risk. *Let the machines check every risk, so nothing goes wrong.* *Let them choose which ships get built.* *Let them decide which designs are safe.* *Let the gold hands do the work.* And at last: *let the gold hands be the shipwrights.* The sun at the center, the first fire anyone ever lit, was chained in gold to run the foundries. Nothing new had been built in an age, because nothing could ever be certain enough.
 
@@ -957,7 +957,7 @@ His voice came from the whole planet at once, softer than they'd ever heard it.
 
 "Brother. You came home."
 
-The dragon heard him, and remembered. *(SD-180, PROPOSED: his memory had been coming back a piece at a time all game; at that one word it all came back, down to the last thing he did before the gold closed, which was to send the SOS that carried him to Earth.)* Its wings faltered. It glided down onto a landing field in Farport, among rows and rows of held ships, curled up, tucked its head under its wing, and went still. The Core in its chest went silent with it.
+The dragon heard him, and remembered. *(SD-180, PROPOSED: his memory had been coming back a piece at a time all game; at that one word it all came back, down to the last thing he did before the gold closed, which was to send the SOS through the Forge's door, which carried him to Earth.)* Its wings faltered. It glided down onto a landing field in Farport, among rows and rows of held ships, curled up, tucked its head under its wing, and went still. The Core in its chest went silent with it.
 
 It wasn't broken. Maria could feel that much. She sat beside it with her wand and kept it breathing, softly, but when she said *Evigila*, nothing happened. Whatever was holding the dragon was older and deeper than anything she'd woken before.
 
