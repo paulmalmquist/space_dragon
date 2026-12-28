@@ -103,6 +103,16 @@ Each clip is made in `artifacts/clips/<date>-<commit>/`, which git ignores: `dog
 
 Then `node tools/clip/clip.mjs publish <lenovo/results worktree>` copies it to `docs/reports/clips/<date>-<old>-to-<new>/side-by-side.mp4` on the public `lenovo/results` branch (as LFS, like every `.mp4`) and rewrites the list in `docs/reports/clips/README.md`. Paul said on December 26 that privacy doesn't matter for these clips. He opens them on his phone at https://github.com/paulmalmquist/space_dragon/tree/lenovo/results/docs/reports/clips, where each preview plays right in the list. The full video's link may download first on a phone, because GitHub serves LFS videos as plain files. The preview is a normal git file, not LFS, as `.gitattributes` says for `.webp`.
 
+## Luke’s Playground in Unity Windows
+
+Use the built LukePlayground player with `-phase0Probe -phase0Luke -playgroundMotion on` and an empty absolute folder in `SD_PHASE0_OUTPUT`. Set `-logFile` to `player.log` in the same folder. Repeat in a new folder with `off` to compare real frame times. Use another folder with `on` and `-phase0Film` for the 30 fps recording. This route crosses the raised edge in both directions and checks the rope at the hand on the swing from the oak to the palm. The virtual pad uses a disposable save.
+
+```sh
+node tools/clip/clip.mjs publish-playground ../sd-results unity/SpaceDragon/Builds/Playground/Windows artifacts/pg-film
+```
+
+The command checks the stamp, player events and decoded frame count, then copies one minute and updates the local index. A missing game mix is labeled silent. Inspect the recording and push the movie, receipt and index together.
+
 ## Checks
 
 `node --test tests/offline-clip.test.mjs` tests all three event sequences, gaps and drift, and the index. With ffmpeg and ffprobe it also tests frozen pictures, silent audio and a full two-minute synthetic movie in a disposable folder.

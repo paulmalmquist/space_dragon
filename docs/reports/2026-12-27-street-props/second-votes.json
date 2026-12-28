@@ -1,0 +1,341 @@
+{
+  "model": "claude",
+  "maker": "space-dragon-builder",
+  "rubric": "Check identity first, then realism, then fit with surroundings. For identity use L, R, both or neither. For realism and fit use L, R or tie. Supply a short visual reason. No preference for position or novelty.",
+  "sessions": [
+    {
+      "session": "wren",
+      "firstOnLeft": {
+        "exam": {
+          "03": "b",
+          "10": "a",
+          "04": "a",
+          "06": "b",
+          "02": "b",
+          "08": "a",
+          "01": "a",
+          "05": "a",
+          "09": "b",
+          "07": "b"
+        },
+        "votes": {
+          "street.fence": "b",
+          "street.mailbox": "a",
+          "street.pole": "a",
+          "street.bin": "a",
+          "decoy": "a",
+          "garden.fence": "b"
+        }
+      },
+      "exam": {
+        "03": [
+          "a",
+          "a"
+        ],
+        "10": [
+          "b",
+          "b"
+        ],
+        "04": [
+          "b",
+          "b"
+        ],
+        "06": [
+          "a",
+          "a"
+        ],
+        "02": [
+          "a",
+          "a"
+        ],
+        "08": [
+          "a",
+          "a"
+        ],
+        "01": [
+          "b",
+          "b"
+        ],
+        "05": [
+          "b",
+          "b"
+        ],
+        "09": [
+          "tie",
+          "tie"
+        ],
+        "07": [
+          "b",
+          "b"
+        ]
+      },
+      "votes": {
+        "street.fence": [
+          [
+            "both",
+            "b",
+            "b",
+            "Both are white two-rail fences with square posts. The left one has pointed post tops, faint brushed paint with a few small chips, and a thin line of dirt where each post meets the ground. The right one is plain flat-topped blocks in one even white, and its posts meet the grass with a hard clean edge."
+          ],
+          [
+            "both",
+            "b",
+            "b",
+            "Both are white two-rail fences with square posts. The right one has pointed post tops, faint brushed paint with a few small chips, and a thin line of dirt at the foot of each post, so it sits in the grass. The left one is plain flat-topped blocks in one even white, and its posts meet the grass with a hard clean edge."
+          ]
+        ],
+        "street.mailbox": [
+          [
+            "both",
+            "b",
+            "b",
+            "Both are teal mailboxes on a braced white post with the red flag up. The right one has a smoothly rounded box, a pressed door with a metal latch, a thin flag on a pivot, a curved brace with bolts, and a worn concrete pad that sits well in the grass. The left one is made of flat facets, with a near-black door carrying a blank white plate, a chunky flag, a stubby block for a brace and a clean, sharp-edged pad."
+          ],
+          [
+            "both",
+            "b",
+            "b",
+            "Both are teal mailboxes on a braced white post with the red flag up. The left one has a smoothly rounded box, a pressed teal door with a metal latch, a thin flag on a pivot, a curved brace with bolts, and a worn concrete pad with rounded edges that sits well in the grass. The right one is made of flat facets, with a near-black door carrying a blank white plate, a chunky flag, a stubby block for a brace and a clean, sharp-edged pad."
+          ]
+        ],
+        "street.pole": [
+          [
+            "both",
+            "b",
+            "b",
+            "Both are a single tapered pole with a short arm and one flat lamp head. The right one has a round, mottled metal pole, a base plate with bolts, a round stained concrete footing, a curved arm and a dark lamp panel that reads as switched off. The left one is a many-sided pole with a dark collar on an angular footing rather than a round one, and its boxy lamp has a pale yellowish panel that looks almost lit."
+          ],
+          [
+            "both",
+            "b",
+            "b",
+            "Both are a single tapered pole with a short arm and one flat lamp head. The left one has a round, mottled metal pole, a base plate with bolts, a round stained concrete footing, a curved arm and a dark lamp panel that reads as switched off. The right one is a many-sided pole with a dark collar on an angular footing rather than a round one, and its boxy lamp has a pale yellowish panel that looks almost lit."
+          ]
+        ],
+        "street.bin": [
+          [
+            "both",
+            "b",
+            "b",
+            "Both are dark green two-wheeled carts with a lighter green lid, shut. The right one tapers, with rounded corners, a molded lid and side panels, a metal bar on the front, real-looking wheels with tires and hubs, and faint streaks on the plastic. The left one is a sharp-edged box with a slab for a lid, angular solid wheels and a thick white plate in place of a sticker. The right sticker has a green strip but no lettering."
+          ],
+          [
+            "both",
+            "b",
+            "b",
+            "Both are dark green two-wheeled carts with a lighter green lid, shut. The left one tapers, with rounded corners, a molded lid and side panels, a metal bar on the front, wheels with tires and hubs, and faint streaks on the plastic. Its sticker has a green strip but no lettering. The right one is a sharp-edged box with a slab for a lid, angular solid wheels and a thick white plate in place of a sticker."
+          ]
+        ],
+        "decoy": [
+          [
+            "a",
+            "b",
+            "b",
+            "Only the left one is the white post-and-rail fence in the brief. The right one is a different object: a tall dark steel fence in front of potted plants. Judged only as objects, the steel fence looks more real, with thin pointed bars, capped posts, and base plates with rusty tones that sit firmly on the paving. The white fence is plain flat blocks in one even white that meet the grass with a hard edge."
+          ],
+          [
+            "a",
+            "b",
+            "b",
+            "Only the right one is the white post-and-rail fence in the brief. The left one is a different object: a tall dark steel fence in front of potted plants. Judged only as objects, the steel fence looks more real, with thin pointed bars, capped posts, and base plates with rusty tones that sit firmly on the paving. The white fence is plain flat blocks in one even white, and its posts are cut off sharply at the grass."
+          ]
+        ],
+        "garden.fence": [
+          [
+            "both",
+            "b",
+            "b",
+            "Both are dark steel fences with upright bars, square posts and level rails, and the plants show through. The left one has many thin pointed bars, capped posts, a doubled middle rail, and rusty base plates on the paving, so it reads as a real fence over five meters high. The right one has a few thick bars in one flat gray, rails that run straight through the posts, and posts that simply stop at the ground, so it looks simpler and smaller. The plants behind also differ a little between the two sides; I judged only the fence."
+          ],
+          [
+            "both",
+            "b",
+            "b",
+            "Both are dark steel fences with upright bars, square posts and level rails, and the plants show through. The right one has many thin pointed bars, capped posts, a doubled middle rail, and rusty base plates on the paving, so it reads as a real fence over five meters high. The left one has a few thick bars in one flat gray, rails that run straight through the posts, and posts that simply stop at the ground, so it looks simpler and smaller. The plants and pots behind also differ a little between the two sides; I judged only the fence."
+          ]
+        ]
+      }
+    },
+    {
+      "session": "martin",
+      "firstOnLeft": {
+        "exam": {
+          "08": "b",
+          "07": "a",
+          "01": "b",
+          "06": "b",
+          "05": "b",
+          "09": "a",
+          "04": "a",
+          "10": "a",
+          "03": "a",
+          "02": "b"
+        },
+        "votes": {
+          "decoy": "b",
+          "street.pole": "a",
+          "street.fence": "a",
+          "street.bin": "a",
+          "street.mailbox": "a",
+          "garden.fence": "a"
+        }
+      },
+      "exam": {
+        "08": [
+          "a",
+          "a"
+        ],
+        "07": [
+          "b",
+          "b"
+        ],
+        "01": [
+          "b",
+          "b"
+        ],
+        "06": [
+          "a",
+          "a"
+        ],
+        "05": [
+          "b",
+          "b"
+        ],
+        "09": [
+          "tie",
+          "tie"
+        ],
+        "04": [
+          "b",
+          "b"
+        ],
+        "10": [
+          "b",
+          "b"
+        ],
+        "03": [
+          "a",
+          "a"
+        ],
+        "02": [
+          "a",
+          "a"
+        ]
+      },
+      "votes": {
+        "decoy": [
+          [
+            "a",
+            "b",
+            "b",
+            "Only the right side is the white post-and-rail fence; the left is a tall dark steel fence with upright bars, so it is the wrong object for this brief. Judged only as objects, the steel fence looks more real: capped posts, pointed bar tips, bolted base plates and rust-brown soiling along the bottom, while the white fence is smooth plain blocks with flat-cut tops. Each stands in a place that suits it, but the steel fence is visibly fixed to its concrete slab with plants behind it, while the white posts sit in a sensible roadside spot with believable shadows yet end in a clean cut on the grass, with no dirt or contact at the foot."
+          ],
+          [
+            "a",
+            "b",
+            "b",
+            "Only the left side is the white post-and-rail fence; the right is a tall dark steel fence with upright bars, so it is the wrong object for this brief. Taken only as objects, the steel fence looks more real: post caps, pointed bar tips, bolted base plates and rust-brown soiling low down, against smooth plain white blocks with flat-cut tops. Each is shown in a place that suits it. The steel fence is visibly bolted to the concrete in front of the potted plants, while the white posts have believable shadows and a sensible roadside spot but stop in a clean edge on the grass, with no dirt or contact at the foot."
+          ]
+        ],
+        "street.pole": [
+          [
+            "both",
+            "b",
+            "b",
+            "Both show one street light with a tapered grey pole, a short arm and one flat head. The left pole has visible flat sides, its footing is a many-sided block instead of round, the collar is a dark box, and the head is a plain black box with a pale panel that almost looks lit. The right has a round galvanized pole with uneven metal sheen, a round stained concrete footing, a base plate with bolts, a curved clamped arm and a rounded head with a dark, switched-off panel. In the scene the right one's metal and concrete match the light and the sidewalk, while the left one's flat colors look pasted in."
+          ],
+          [
+            "both",
+            "b",
+            "b",
+            "Both show one street light with a tapered grey pole, a short arm and one flat head. The left has a round pole with an uneven galvanized sheen, a round stained concrete footing, a bolted base plate, a curved clamped arm and a rounded head with a dark, switched-off panel. The right has a pole with visible flat sides, a many-sided footing instead of a round one, a dark boxy collar and a plain box for a head, with a pale panel that almost looks lit. In the scene the left one's metal and concrete match the light and the sidewalk; the right one's flat, even colors look pasted in."
+          ]
+        ],
+        "street.fence": [
+          [
+            "both",
+            "b",
+            "b",
+            "Both are white fences with square posts and two level rails at the same spacing. The left is made of flat-topped plain blocks with perfectly clean faces and no sign of a material. The right has pointed post tops, softened edges, faint painted-wood grain, a few small chips and a little dirt at the foot of the posts, and it still looks well kept. In the scene the right one's darkened feet meet the grass more believably; the left one looks like flat white shapes set on the lawn."
+          ],
+          [
+            "both",
+            "b",
+            "b",
+            "Both are white fences with square posts and two level rails at the same spacing. The left has pointed post tops, softened edges, faint grain under the paint, a few small chips and slight dirt at the foot of the posts, and still looks well kept. The right is made of plain blocks with flat-cut tops and perfectly even white faces, so nothing says wood or vinyl. In the scene the left one's darker feet meet the grass believably; the right one looks like clean white shapes laid over the lawn."
+          ]
+        ],
+        "street.bin": [
+          [
+            "both",
+            "b",
+            "b",
+            "Both are dark green carts with a lighter green lid shut and a blank sticker. The left is a straight box with a flat slab for a lid, two stuck-on ribs and a wheel with visible flat sides. The right has a tapered molded body with rounded corners and recessed panels, a domed lid with a front grip, a metal lift bar and a round treaded tire with a hub; its sticker has a green strip along the top but no lettering. On the grass the right one, with soft shading and faint streaks, looks like a used cart put out at the road, while the left one looks like a toy block."
+          ],
+          [
+            "both",
+            "b",
+            "b",
+            "Both are dark green carts with a lighter green lid shut and a blank sticker. The left has a tapered molded body with rounded corners and pressed panels, a domed lid with a grip, a metal lift bar and a round rubber tire with tread and a hub. The right is a square box under a flat slab, with two bars stuck on the front and a wheel whose edge is made of straight pieces. The right one's sticker is plainer, since the left one's has a green strip along the top, but neither has lettering. On the grass the left one has soft highlights and faint streaks and looks like a used cart; the right one looks like a toy block set down there."
+          ]
+        ],
+        "street.mailbox": [
+          [
+            "both",
+            "b",
+            "b",
+            "Both are dark teal mailboxes with a raised red flag, on a white post with a brace and a concrete pad. The left box has a roof of visible flat facets, a near-black door with a white plate, a short stub of a brace that hardly supports anything, and a flag on the far side from where it normally sits. The right has a smoothly rounded box, a pressed teal door with a latch, rivets, a pivoted flag, a curved brace that really joins post and shelf, and faint wood grain. In the scene the right one's worn, rounded pad and soft metal shine sit well with the grass and sidewalk; the left one's flat colors and sharp slab stand out."
+          ],
+          [
+            "both",
+            "b",
+            "b",
+            "Both are dark teal mailboxes with a raised red flag, on a white post with a brace and a concrete pad. The left has a smoothly rounded box with a metal shine, a pressed teal door with a latch, rivets, a flag on a pivot, a curved brace that really carries the shelf, and faint wood grain. The right has a roof of visible flat facets, a near-black door with a white plate, a stub of a brace that hardly supports anything, and a flag on the opposite side from where it normally sits. In the scene the left one's worn, rounded pad sits naturally in the grass; the right one's sharp pale slab and flat colors stand out."
+          ]
+        ],
+        "garden.fence": [
+          [
+            "both",
+            "b",
+            "b",
+            "Both are dark steel fences with upright bars between square posts and level rails, and the plants show through both. The left has a few very thick flat bars with wide gaps, one even grey color and no fixings, so it looks like a low fence blown up in size. The right has thin, closely spaced bars with pointed tips, capped posts, a doubled middle rail, bolted base plates and rust-brown soiling near the ground, so it reads as a truly tall fence. In the scene the right one is fixed to the concrete and in scale with the potted plants, while the left one's bars just stop at the slab."
+          ],
+          [
+            "both",
+            "b",
+            "b",
+            "Both are dark steel fences with upright bars between square posts and level rails, and the plants show through both. The left has thin, closely spaced bars with pointed tips, capped posts, a doubled middle rail, bolted base plates and rust-brown soiling near the ground, so it reads as a truly tall fence. The right has a few very thick flat bars with wide gaps, one even grey color and no fixings, so it looks like a low fence blown up in size. In the scene the left one is fixed to the concrete and in scale with the potted plants; the right one's bars simply stop at the slab."
+          ]
+        ]
+      }
+    }
+  ],
+  "examSource": "48d28dc7ab6ab6afa38deb48ff10ab48d46d73a8d2b7f048f0fb265d6adca33e",
+  "pairs": {
+    "street.mailbox": "c90ca20eaa3872531d10ce6ce93dc017a8e759e8db99652ad80860624659fa66",
+    "street.bin": "49a9e3f3fc03ce20dfae35589e39c4d943e17226bbe669a2babe55995b79b7b6",
+    "street.pole": "43e4568760190847c656358da14feeaf028654b34e02f5a7d10a8e6f787f334e",
+    "street.fence": "3c1ff02a19ad496a4453260a6795ad68105fbe04d9b0d566f405964a69e5a35d",
+    "garden.fence": "3d0fa141892636a253f761e5513d1af7a383ef64420133634950b4f67eb48ac4",
+    "decoy": "174426640dbb4c99b54aececce4ab2c9b5aecc844b3c965f064f94ad8e3b13f4"
+  },
+  "examImages": {
+    "01": "79906c9289c744cf03247a96ded7713c18908a77f72ed7134c68c046bc414f09",
+    "02": "4e275249ae69031f145587af5f1fdb95c80975d29dc9e8d1a2a6f78e6041c532",
+    "03": "70b61ab2e28f75f1f821a07934b97b2d5cbced1c1be601eab52ec0d6360aa09f",
+    "04": "5c9c4ecf6037fb876fdbab091f319a188cb2809277ffda4dd5479f27636547fc",
+    "05": "5361b481645b59547e5412a7f23105b1b415d6c4061f957dde1f86e3095aecae",
+    "06": "97a3470a269cd88c93c43d2bf001e21d28bdf39bd091b8d8b8851499b7da683d",
+    "07": "fa28df3c75112e195b46973490af21e7edb411ab85e8e88f329a71e88899088b",
+    "08": "30e7d73bdf1dda988539a34077f584c38e019f4fd0430f665ea6208e6bce01ab",
+    "09": "d87b60acbf7d440da0e2782f9c7a4c1778c47345455636648fe821dae584fe61",
+    "10": "fba94be62d9fd433d02d6d96ca02423e264308649b5835d807334d1d6fdb7d13"
+  },
+  "assets": {
+    "street.mailbox": "92daf546a2fc138f0b78a8a0d73f83090e3538370d57336c7903c9d8a628e5cb",
+    "street.bin": "f712c260bb632c97c349de44e6495e25b72ada900aec1ba2d1fd6fc3800be184",
+    "street.pole": "7bd6d73072711aef6d8e1b49532c950f72b958a28175142eebf2bde96e9fb95c",
+    "street.fence": "5170a824d726102ea062433721b5101a7dad3251d4702758e49c676820720d49",
+    "garden.fence": "c4a3a1800f866b2b443ae01b81394f21f5b25ddf5fe01be7e6dad4e522229c32"
+  }
+}

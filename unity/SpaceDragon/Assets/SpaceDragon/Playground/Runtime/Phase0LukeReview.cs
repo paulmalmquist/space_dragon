@@ -41,6 +41,22 @@ namespace SpaceDragon.Playground
             if (arena != null) arena.UseStore(driver);
             else park.UseStore(driver);
             driver.view = Camera.main;
+            var args = Environment.GetCommandLineArgs();
+            int motion = Array.IndexOf(args, "-playgroundMotion");
+            if (park != null && driver.relay == null && arena == null && motion >= 0)
+            {
+                var mode = motion + 1 < args.Length ? args[motion + 1] : "";
+                if (mode != "on" && mode != "off")
+                {
+                    Debug.LogError("[Phase0Luke] FAIL expected -playgroundMotion on or off");
+                    Application.Quit(1);
+                    return;
+                }
+                driver.motionCheck = true;
+                PlaygroundSession.SmoothSteps = PlaygroundSession.SmoothShown = mode == "on";
+                if (Array.IndexOf(args, "-phase0Film") >= 0) park.MotionFilmStep = 1f / 30;
+                Debug.Log($"[Phase0Luke] PG-03 smoothing={mode} filmStep={park.MotionFilmStep:R}");
+            }
             // Keep just the virtual pad available if Windows changes focus during a run.
             InputSystem.RegisterLayout(@"{""name"":""Phase0LukePad"",""extend"":""Gamepad"",""runInBackground"":""enabled""}");
             driver.pad = (Gamepad)InputSystem.AddDevice("Phase0LukePad");
@@ -62,6 +78,7 @@ namespace SpaceDragon.Playground
         float minFov = 180, maxFov;
         string segment = "transition";
         bool testingPause;
+        bool motionCheck;
         double nextPauseCheck, resumeWait;
         int resumeFrames;
 
@@ -106,7 +123,8 @@ namespace SpaceDragon.Playground
         void LateUpdate()
         {
             if (route == null || RecoverRelayPause()) return;
-            time += Math.Min(Time.unscaledDeltaTime, TraversalTuning.MaxFrameSeconds);
+            time += motionCheck && park.MotionFilmStep > 0 ? park.MotionFilmStep :
+                Math.Min(Time.unscaledDeltaTime, TraversalTuning.MaxFrameSeconds);
             var hero = Hero;
             double speed = Math.Sqrt(hero.vx * hero.vx + hero.vz * hero.vz);
             walked |= hero.mode == HeroMode.Ground && !hero.powerHeld && speed > 1;
@@ -213,8 +231,83 @@ namespace SpaceDragon.Playground
             }
         }
 
+        // Match the axes used by ReadControls even when the camera boom
+        // shortens near a wall. Drive the virtual pad, never the hero pose.
+        GamepadState LawnStick(double x, double z, double pace, bool jump = false, bool power = false)
+        {
+            double c = Math.Cos(park.ReviewYaw), s = Math.Sin(park.ReviewYaw);
+            var stick = new Vector2((float)(x * c - z * s), (float)(x * s + z * c));
+            var input = new GamepadState { leftStick = stick.normalized * (float)pace, rightTrigger = power ? 1 : 0 };
+            return jump ? input.WithButton(GamepadButton.South) : input;
+        }
+
+        IEnumerable<GamepadState> LawnWalk(double x, double z)
+        {
+            double stop = time + 6;
+            while (time < stop)
+            {
+                double dx = x - Hero.x, dz = z - Hero.z;
+                double gap = Math.Sqrt(dx * dx + dz * dz);
+                if (gap < .05) break;
+                yield return LawnStick(dx, dz, Math.Min(.72, .22 + gap * .45));
+            }
+            for (double until = time + .4; time < until;) yield return default;
+            Check(Math.Abs(Hero.x - x) < .14 && Math.Abs(Hero.z - z) < .14, $"lawn waypoint {x},{z}");
+        }
+
+        IEnumerable<GamepadState> MotionTour()
+        {
+            double start = time;
+            Segment("house");
+            foreach (var target in new[] { (-2d, 0d), (1d, 0d), (1d, 2d), (6d, 2d) })
+                foreach (var input in LawnWalk(target.Item1, target.Item2)) yield return input;
+            Segment("kerb");
+            foreach (double z in new[] { 4.0, .85, 4.0 })
+            {
+                bool step = false;
+                foreach (var input in LawnWalk(6, z))
+                {
+                    step |= Hero.groundId == "trampoline-step";
+                    yield return input;
+                }
+                Check(step, z > 2 ? "north across raised step" : "south across raised step");
+            }
+            foreach (var input in Face(0, -1)) yield return input;
+            Segment("swing");
+            bool oak = false, palm = false;
+            float grip = 0;
+            for (double launch = time; time - launch < 4;)
+            {
+                double t = time - launch;
+                yield return LawnStick(t >= 3.25 ? -1 : 0, t < 3.25 ? -1 : 0, 1,
+                    t >= 1 && t < 1.25, t < .9 || (t >= 1.2 && t < 3.2));
+                if (Hero.tetherId.Length == 0) continue;
+                oak |= Hero.tetherId == "oak-south";
+                palm |= oak && Hero.tetherId == "palm-shore-far-south";
+                grip = Mathf.Max(grip, park.GripError);
+            }
+            Check(oak && palm && Saw(HeroEvent.Land) && !Saw(HeroEvent.Catch), "south oak to far palm and land");
+            Check(grip < .001f, $"tether grip gap {grip:R} m");
+            Segment("shore");
+            foreach (var input in Toward(15, -10, 6)) yield return input;
+            foreach (var input in Toward(14, .35, 6)) yield return input;
+            Segment("dock");
+            for (int lap = 0; time - start < 61; lap++)
+            {
+                int direction = lap % 2 == 0 ? 1 : -1;
+                foreach (var input in Face(direction, 0)) yield return input;
+                foreach (var input in Toward(direction == 1 ? 38 : 13, .35, 9, lap % 3 == 0))
+                    yield return input;
+            }
+        }
+
         IEnumerable<GamepadState> Playground()
         {
+            if (motionCheck)
+            {
+                foreach (var input in MotionTour()) yield return input;
+                yield break;
+            }
             Segment("house");
             foreach (var input in Toward(-2, -.4, 3, pace: .5)) yield return input;
             foreach (var input in Face(-1, .5)) yield return input;

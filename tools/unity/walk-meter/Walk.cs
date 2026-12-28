@@ -61,6 +61,8 @@ namespace SpaceDragon.FirstContact.Tests
         /// <summary>The part of all walking with no foot standing still.</summary>
         public float Adrift => All.Sum(m => m.adrift) / Math.Max(.001f, All.Sum(m => m.walking));
         public int Steps => All.Sum(m => m.taken);
+        /// <summary>The part of all planted feet that moved under two centimetres before they were lifted again.</summary>
+        public float Held => 1 - All.Sum(m => m.slides.Count) / Math.Max(1f, All.Sum(m => m.plants));
         public int Stutters => All.Sum(m => m.stutters.Count);
         public int Turns => All.Sum(m => m.turns.Count);
         public int Pops => All.Sum(m => m.pops.Count);
@@ -80,7 +82,7 @@ namespace SpaceDragon.FirstContact.Tests
             foreach (var line in Worst("T", m => m.turns)) yield return line;
             foreach (var line in Worst("S", m => m.slides)) yield return line;
             foreach (var line in Worst("J", m => m.stutters)) yield return line;
-            yield return $"=== {frames} frames, walked {Walked:F1} m, slid {Slid:F1} m, worst slide {Slide.size:F1} cm, pop {Pop.size:F2} cm, turn {Turn.size:F0}, under {Under.size:F1} cm, over {Over.size:F1} cm, shoulder {Shoulder.size:F1} cm, adrift {Adrift * 100:F1}%, {Stutters} stutters in {Steps} steps";
+            yield return $"=== {frames} frames, walked {Walked:F1} m, slid {Slid:F1} m, worst slide {Slide.size:F1} cm, pop {Pop.size:F2} cm, turn {Turn.size:F0}, under {Under.size:F1} cm, over {Over.size:F1} cm, shoulder {Shoulder.size:F1} cm, adrift {Adrift * 100:F1}%, {Stutters} stutters in {Steps} steps, {All.Sum(m => m.slides.Count)} of {All.Sum(m => m.plants)} planted feet moved over 2 cm";
         }
     }
 }

@@ -34,7 +34,7 @@ namespace SpaceDragon.TownDrive.Runtime
             mapRoot = new GameObject("Town Drive · " + data.routeId).transform;
             mapRoot.SetParent(transform, true);
             bool mapped = data.schemaVersion == 2;
-            bool signs = Environment.GetEnvironmentVariable("SD_TOWN_SIGNS") == "1";
+            bool signs = Environment.GetEnvironmentVariable("SD_TOWN_SIGNS") != "0";
             foreach (GameObject world in gameObject.scene.GetRootGameObjects())
             {
                 if (world.name != "TownDrive.World") continue;

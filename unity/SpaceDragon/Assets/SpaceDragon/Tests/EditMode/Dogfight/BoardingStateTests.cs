@@ -186,10 +186,10 @@ namespace SpaceDragon.Dogfight.Tests
         }
 
         [Test]
-        public void BoardingIsOffUntilAPlayerRunShowsIt()
+        public void BoardingIsAvailableAfterTheLenovoPlayerRun()
         {
             var tuning = ScriptableObject.CreateInstance<DogfightTuning>();
-            Assert.That(tuning.EnableBoarding, Is.False);
+            Assert.That(tuning.EnableBoarding, Is.True);
             Assert.That(tuning.Boarding, Is.Not.Null);
         }
     }

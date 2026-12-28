@@ -88,6 +88,14 @@ namespace SpaceDragon.Playground
         private GUIStyle titleStyle, bodyStyle, promptStyle, buttonStyle;
 
         public PlaygroundSession Session => session;
+#if UNITY_STANDALONE_WIN && !UNITY_EDITOR
+        // Only the opt-in PG-03 recording sets a fixed step. The paired live
+        // runs and normal interaction use the player's unscaled clock.
+        internal float MotionFilmStep { get; set; }
+        internal float GripError => tether != null && tether.enabled && avatar != null
+            ? Vector3.Distance(tether.GetPosition(0), avatar.GripPosition) : float.PositiveInfinity;
+        internal float ReviewYaw => cameraYaw;
+#endif
 
         /// <summary>Called by the scene generator; play mode only reads these references.</summary>
         public void Configure(PersonAvatar hero, Camera view, LineRenderer line, Transform target, Transform[] sparkVisuals, RenderPipelineAsset renderPipeline, AudioSource audio)
@@ -274,6 +282,9 @@ namespace SpaceDragon.Playground
         {
             if (!initialized) return;
             float seconds = Mathf.Min(Time.unscaledDeltaTime, (float)TraversalTuning.MaxFrameSeconds);
+#if UNITY_STANDALONE_WIN && !UNITY_EDITOR
+            if (MotionFilmStep > 0) seconds = MotionFilmStep;
+#endif
             var input = ReadControls(seconds);
             if (input.pausePressed) SetPaused(!paused);
             if (paused) return;
