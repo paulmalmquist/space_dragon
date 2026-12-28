@@ -214,14 +214,15 @@ def stage():
     world = bpy.data.worlds.new('sky')
     world.use_nodes = True
     world.node_tree.nodes['Background'].inputs['Color'].default_value = (.42, .46, .52, 1)
-    world.node_tree.nodes['Background'].inputs['Strength'].default_value = .8
+    world.node_tree.nodes['Background'].inputs['Strength'].default_value = .6
     scene.world = world
     # Big enough that its far edge sits above every view, so the only edge on the floor is the helmet's own.
     bpy.ops.mesh.primitive_plane_add(size=400, location=(0, 0, 0))
     floor = bpy.context.active_object
     floor.name = 'floor'
-    # A charcoal studio floor: the pale helmets need the contrast, and every shadow reads against it.
-    floor.data.materials.append(material('floor', (.11, .11, .115), rough=.55, coat=0))
+    # A charcoal studio floor: the pale helmets need the contrast, and every shadow reads against it. Under the
+    # overhead light .11 rendered mid-grey, close to Maria's lavender from behind (lighting 44.1), so it is darker.
+    floor.data.materials.append(material('floor', (.08, .08, .084), rough=.55, coat=0))
     # A big soft light overhead, as in a product studio: the shell's shadow pools under it all the way round,
     # so the helmet sits on the floor from every side instead of only where a low sun throws its shadow.
     bpy.ops.object.light_add(type='AREA', location=(0, 0, 1.6))
@@ -248,11 +249,11 @@ def light_for(centre, turn):
     key.rotation_euler = (centre - key.location).to_track_quat('-Z', 'Y').to_euler()
 
 
-def aim(camera, centre, reach, turn, tilt, aspect=600 / 480, fill=1.15):
+def aim(camera, centre, reach, turn, tilt, aspect=600 / 480, fill=1.15, drop=.25):
     angle = 2 * math.atan(36 / 2 / camera.data.lens) / aspect
     distance = reach / math.tan(angle / 2) * fill
     t, e = math.radians(turn), math.radians(tilt)
-    centre = centre + Vector((0, 0, -reach * .25))   # a little low, so the floor round the helmet is in the picture
+    centre = centre + Vector((0, 0, -reach * drop))   # a little low, so the floor round the helmet is in the picture
     camera.location = centre + Vector((math.sin(t) * math.cos(e), -math.cos(t) * math.cos(e), math.sin(e))) * distance
     camera.rotation_euler = (centre - camera.location).to_track_quat('-Z', 'Y').to_euler()
 
@@ -298,7 +299,8 @@ def main():
     scene = bpy.context.scene
     scene.render.resolution_x, scene.render.resolution_y = 1400, 480
     camera.data.lens = 60
-    aim(camera, (low + high) / 2, (high - low).length / 2, -12, 9, 1400 / 480, fill=.42)
+    # The row is long, so dropping the aim by a quarter of its reach pushed the helmets to the top edge.
+    aim(camera, (low + high) / 2, (high - low).length / 2, -12, 9, 1400 / 480, fill=.42, drop=.04)
     light_for((low + high) / 2, -12)
     scene.render.filepath = str(out / 'lineup.png')
     bpy.ops.render.render(write_still=True)
