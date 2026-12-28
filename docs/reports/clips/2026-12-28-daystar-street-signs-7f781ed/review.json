@@ -1,0 +1,44 @@
+{
+  "commit": "7f781ed925317f78436677283bc893145e1d120d",
+  "codeWord": "DAYSTAR",
+  "engine": "Unity Windows",
+  "scene": "review",
+  "subject": "street-signs",
+  "video": "review.mp4",
+  "sha256": "e814da1faad53ab25dd3f4cf0fa2b5b6fe22282e7661917a0dc9b85d2a58e872",
+  "madeAt": "2026-12-28T15:53:33.358Z",
+  "frames": 1260,
+  "fps": 30,
+  "audio": true,
+  "guid": "85ced65df5a64eceaad1840f03183399",
+  "spans": [
+    {
+      "marker": "street",
+      "seconds": 30,
+      "starts": [
+        1390,
+        1390
+      ]
+    },
+    {
+      "marker": "store",
+      "seconds": 6,
+      "starts": [
+        3385,
+        3385
+      ]
+    },
+    {
+      "marker": "walk-back",
+      "seconds": 6,
+      "starts": [
+        6653,
+        6653
+      ]
+    }
+  ],
+  "sourceSha256": [
+    "585c40ca7326620ef4e18213db5dc7c2a1c2efddbdb3f63c2cf553780a426421",
+    "c5269d96e58fb500faa52a96438e1d6e345437b67ee331971d7c60d18111d752"
+  ]
+}

@@ -22,6 +22,12 @@ These are scripted captures. Match the scene, engine and revision before compari
 
 All captures below are ordered by recording time (UTC). A newer screenshot does not replace an older video.
 
+## Town Drive · signals and lettering · DAYSTAR · Unity Windows · 2026-12-28
+
+**[Default and revised signals and signs](https://github.com/paulmalmquist/space_dragon/raw/lenovo/results/docs/reports/clips/2026-12-28-daystar-street-signs-7f781ed/review.mp4)**
+
+42.0 seconds · 30 fps · game audio · [7f781ed92531](https://github.com/paulmalmquist/space_dragon/commit/7f781ed925317f78436677283bc893145e1d120d)
+
 ## Orbit Lab · DAYSTAR · Unity Windows · 2026-12-28
 
 **[Flight above Earth](https://github.com/paulmalmquist/space_dragon/raw/lenovo/results/docs/reports/clips/2026-12-28-daystar-orbit-3bbf18f/review.mp4)**

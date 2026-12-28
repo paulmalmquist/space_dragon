@@ -69,3 +69,7 @@ The right-hand view shows Lyla reaching down with the block, the group holding h
 ## [Orbit Lab · above Earth](https://github.com/paulmalmquist/space_dragon/raw/lenovo/results/docs/reports/clips/2026-12-28-daystar-orbit-3bbf18f/review.mp4)
 
 **VERIFIED** the shared Launch player handed off into orbit. This separate film includes the two-second lead-in and 62 seconds of flight, 1,920 frames at 30 fps with AAC. The live orbit run measured 3.010 ms p95 over 27,830 Unity intervals. The dragon remains visible against the black sky as the Earth leaves the picture. No separate Orbit build.
+
+## [Garden center · lights and lettering](https://github.com/paulmalmquist/space_dragon/raw/lenovo/results/docs/reports/clips/2026-12-28-daystar-street-signs-7f781ed/review.mp4)
+
+Both full v001 takes on `7f781ed92531` verified 10,646 frames each and completed the return. The right side adds `SD_TOWN_FIXES=lenses,signs,wires`. The comparison uses the street, store and walk-back markers and contains 1,260 frames with 42 seconds of audio. The differences are small at driving distance. The optional changes remain off.
