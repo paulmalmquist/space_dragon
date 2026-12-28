@@ -81,3 +81,18 @@ Map data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright
 **New to play** — Mom can now leave home, run both errands, pick everyone up and buckle all three children before driving home. Run `Play Space Dragon.cmd -All` and choose 9. Use Space or F when the tongue reaches the glow. This rehearsal has its own save.
 
 **NOT TESTED** by a human player. The automated Windows trips used approach shortcuts. The uninterrupted route passed in simulation in 1,563.7 s.
+
+### STARDUST · both 60 fps Windows films
+
+| Windows film | Duration | What to watch |
+| --- | ---: | --- |
+| [ECHO trip on v001](https://github.com/paulmalmquist/space_dragon/raw/lenovo/results/docs/reports/clips/2026-12-28T02-22-15-962Z-STARDUST-Unity-Windows-29429360f692-town-drive-60fps/STARDUST-Unity-Windows-29429360f692-town-drive-60fps.mp4) | 177.43 s | Street at 23.17 s, store at 49.42, aisle pickup at 106.07 and back to the road at 175.92 |
+| [Mom’s afternoon on v002](https://github.com/paulmalmquist/space_dragon/raw/lenovo/results/docs/reports/clips/2026-12-28T02-26-56-373Z-STARDUST-Unity-Windows-29429360f692-town-afternoon-60fps/STARDUST-Unity-Windows-29429360f692-town-afternoon-60fps.mp4) | 165.32 s | Groceries at 43.77 s, soil at 72.27, first pickup at 98.82, second at 131.10 and home at 161.30 |
+
+**VERIFIED** on Unity 6000.6.7f1 with `tools/phase0/run-windows.ps1 -Scenes FrontDoor,TownDrive,LukeArena,Dogfight`. STARDUST `29429360f6929e2dc3f7e1c02925f60a810c4589` passed 172 Town Drive EditMode tests and 15 scene acceptance cases. The native Windows journey passed separately, with 8,341 frames at 30 fps. Use `python tools/clip/lenovo.py <route> --revision 29429360f6929e2dc3f7e1c02925f60a810c4589 --out <fresh-folder> --width 960` once with `town-drive` and once with `town-afternoon`. No sign or street overrides. The recordings have 10,646 and 9,919 frames respectively, 960 × 540 with stereo Unity GameVoices at 48 kHz. Both passed the build, motion, sound and clock checks. The published LFS hashes match the local movies. The movies omit long road sections. The afternoon driver used the approach shortcuts and completed the five stops, all three unassisted buckle actions and the return without writing the story save. The live frame times above were measured separately.
+
+**REVIEWED** the 15 planned signs and markings on v001 and 33 on v002 by log count, with sampled road and pickup views. The legacy trip keeps the dragon part in the aisle. In the afternoon the garden errand is ordinary. The two pickup sites use generic icons and stand-ins. The recorded guide explains the glow, and three clicks and chimes match the reactions at 106.87, 110.47 and 139.15 s. The final cue confirms arrival home. Map data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), ODbL.
+
+**NOT TESTED** by a human player or in a blind comparison of the entire trip against ECHO. The long recordings are fixed-step captures. The later SUNBEAM surface trial is outside this build.
+
+See the [Lenovo evidence](https://github.com/paulmalmquist/space_dragon/blob/265f9f6d/docs/reports/2026-12-27-echo-street-review/README.md) for the two measured minutes and the [30-second street preview](https://github.com/paulmalmquist/space_dragon/raw/lenovo/results/docs/reports/clips/2026-12-28-stardust-2942936-town-preview/town-drive.mp4).
