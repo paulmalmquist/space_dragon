@@ -1,0 +1,81 @@
+{
+  "codeWord": "RIPPLE",
+  "commit": "7ada7ec950d4506736913bf737396baee8c8e0df",
+  "engine": "Unity Windows",
+  "platform": "WindowsPlayer",
+  "scene": "town-drive",
+  "unityVersion": "6000.6.7f1",
+  "madeAt": "2026-12-28T18:59:57.696Z",
+  "fps": 60,
+  "width": 960,
+  "height": 540,
+  "frames": 10646,
+  "audio": {
+    "source": "Unity GameVoices",
+    "sampleRate": 48000,
+    "channels": 2,
+    "samples": 8516800
+  },
+  "markers": [
+    {
+      "name": "hall",
+      "frame": 0
+    },
+    {
+      "name": "front-door",
+      "frame": 179
+    },
+    {
+      "name": "boarding",
+      "frame": 808
+    },
+    {
+      "name": "spring-steering",
+      "frame": 1282
+    },
+    {
+      "name": "street",
+      "frame": 1390
+    },
+    {
+      "name": "stop-sign",
+      "frame": 1420
+    },
+    {
+      "name": "leg-one",
+      "frame": 1939
+    },
+    {
+      "name": "leg-two",
+      "frame": 2404
+    },
+    {
+      "name": "store",
+      "frame": 2965
+    },
+    {
+      "name": "nursery",
+      "frame": 4932
+    },
+    {
+      "name": "pickup",
+      "frame": 6364
+    },
+    {
+      "name": "walk-back",
+      "frame": 6473
+    },
+    {
+      "name": "reboarding",
+      "frame": 7918
+    },
+    {
+      "name": "returned",
+      "frame": 10555
+    }
+  ],
+  "video": "RIPPLE-Unity-Windows-7ada7ec950d4-town-drive-60fps.mp4",
+  "sha256": {
+    "RIPPLE-Unity-Windows-7ada7ec950d4-town-drive-60fps.mp4": "b58fe7c893479dcd6e3910d9e01524bba6691aeaa7aac3aeca97d2cb5ee66fff"
+  }
+}

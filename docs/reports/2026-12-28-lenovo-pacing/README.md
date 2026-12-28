@@ -36,3 +36,5 @@ The change to the wet drainage strip reduces its sky reflection without changing
 | --- | --- | --- |
 | Green Island | ![Old gutter](town/before.png) | ![New gutter](town/after.png) |
 | Mapped foliage | ![Old foliage view](town/old-mapped.png) | ![New foliage view](town/new-mapped.png) |
+
+[Watch RIPPLE from home through the garden and back](https://github.com/paulmalmquist/space_dragon/raw/lenovo/results/docs/reports/clips/2026-12-28T18-59-57-696Z-RIPPLE-Unity-Windows-7ada7ec950d4-town-drive-60fps/RIPPLE-Unity-Windows-7ada7ec950d4-town-drive-60fps.mp4). The local recorder verified 10,646 frames at 60 fps with game sound, pickup and return. This is the stock v001 route.
