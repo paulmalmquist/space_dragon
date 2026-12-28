@@ -1,0 +1,126 @@
+{
+ "id": "SD-169 Florida street houses",
+ "version": 1,
+ "made": "2026-12-28",
+ "maker": "assets/source/houses/v1/houses.py with the bpy 5.3.1 module (Blender 5.3)",
+ "geometry": "Original procedural geometry, written for this repository. No scanned or downloaded model, no generator.",
+ "textures": [
+  {
+   "files": [
+    "textures/stucco-color.jpg",
+    "textures/stucco-normal.jpg",
+    "textures/stucco-orm.png"
+   ],
+   "source": "Poly Haven white_stucco by Amal Kumar, CC0-1.0, https://polyhaven.com/a/white_stucco, via unity/SpaceDragon/Assets/SpaceDragon/TownDrive/Art/v002 (already in the repo)"
+  },
+  {
+   "files": [
+    "textures/barrel-color.jpg",
+    "textures/barrel-normal.jpg",
+    "textures/barrel-orm.png"
+   ],
+   "source": "Poly Haven clay_roof_tiles_02 by Amal Kumar, CC0-1.0, https://polyhaven.com/a/clay_roof_tiles_02, same path"
+  },
+  {
+   "files": [
+    "textures/flat-color.jpg",
+    "textures/flat-normal.jpg",
+    "textures/flat-orm.png"
+   ],
+   "source": "Poly Haven grey_roof_tiles_02 by Rob Tuytel, CC0-1.0, https://polyhaven.com/a/grey_roof_tiles_02, same path"
+  },
+  {
+   "files": [
+    "textures/leaf.png",
+    "textures/frond.png",
+    "textures/trunk.jpg",
+    "textures/blinds.jpg"
+   ],
+   "source": "Drawn by houses.py (make_textures), original"
+  }
+ ],
+ "credit": "Powered by Poly Haven",
+ "license": "Geometry and drawn textures: this repository. Scans: CC0-1.0.",
+ "files": [
+  {
+   "path": "houses.bin",
+   "bytes": 11469820,
+   "sha256": "e6e6bd66a85f1005d3db3fc041a2260f42cd5f1bb1306760947eab648114ab10"
+  },
+  {
+   "path": "houses.gltf",
+   "bytes": 677386,
+   "sha256": "d99794d6e40bea47438323c770d4cceabf8540ffb630909d80ab5fb3ebc3f809"
+  },
+  {
+   "path": "houses.json",
+   "bytes": 10058,
+   "sha256": "b25347d24a1db9dae98e9931c1d6d7df9d49a602cdefd11947069092fabd84d1"
+  },
+  {
+   "path": "textures/barrel-color.jpg",
+   "bytes": 292809,
+   "sha256": "b67e5a4299077b00308e3f1f7516c81854dd0dd1b33dae70125343a9ceb1aedf"
+  },
+  {
+   "path": "textures/barrel-normal.jpg",
+   "bytes": 408264,
+   "sha256": "760034fdc31ac9e122e209879159e87795b9ac6524a6a144ab0e39f047731cbe"
+  },
+  {
+   "path": "textures/barrel-orm.png",
+   "bytes": 674452,
+   "sha256": "f9aa81b988a08f7fed28b32eeb5bcd4fd08992afcc9074fb93b8175ec92dac02"
+  },
+  {
+   "path": "textures/blinds.jpg",
+   "bytes": 12982,
+   "sha256": "1aab38c237f43b7d134364dab976f8b8c90ae2db950f94cd97b50c3be1c2284a"
+  },
+  {
+   "path": "textures/flat-color.jpg",
+   "bytes": 196796,
+   "sha256": "95c49b71553723935e0dbbbb0e3f2b91990befef69cec2bc2297b5cd5d5ed798"
+  },
+  {
+   "path": "textures/flat-normal.jpg",
+   "bytes": 268600,
+   "sha256": "d84f6e922a011c59f6b6f342edab6f437ebde0ce8df01c2ac9831cca634c7636"
+  },
+  {
+   "path": "textures/flat-orm.png",
+   "bytes": 876225,
+   "sha256": "4e99c66d72a55b8bb0fa4fccc4795b63ee50b3a89f6efe2bb2b187d398fc9119"
+  },
+  {
+   "path": "textures/frond.png",
+   "bytes": 34485,
+   "sha256": "3ae5ff4ae80b7a159f4ad14695ccd89c1c7a0b839d9597175d4e10dbc7b1ba61"
+  },
+  {
+   "path": "textures/leaf.png",
+   "bytes": 34764,
+   "sha256": "3e6122ed19fcc39c432121f25f5f5720043d4ab1f662653b8fad90007e8f08cd"
+  },
+  {
+   "path": "textures/stucco-color.jpg",
+   "bytes": 155623,
+   "sha256": "caa638cd9f757e04fcec7d0858bc201091efc848a78b24ec49fcb917301b9166"
+  },
+  {
+   "path": "textures/stucco-normal.jpg",
+   "bytes": 363950,
+   "sha256": "56e95737f018fb1ffd8fb57b38eccc52efa1291532d02687393421909413bc60"
+  },
+  {
+   "path": "textures/stucco-orm.png",
+   "bytes": 395459,
+   "sha256": "db3c4f722556370537e863cc709bd9cfb876a5188bbc96809b8a867fc73a4490"
+  },
+  {
+   "path": "textures/trunk.jpg",
+   "bytes": 25834,
+   "sha256": "ed40b27ab7d9e5946544677685d4dd18f3dff81c90faa8db9e7ac9a5b8e47b27"
+  }
+ ]
+}

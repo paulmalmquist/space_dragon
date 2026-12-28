@@ -2178,3 +2178,16 @@ SD-166 · CONFIRMED request; ranking, fixes and standards PROPOSED · [Research 
 > Yes, add Unity 6.7
 
 Part F now installs it beside 6.6 and switches the project only after the checks and fixed views pass.
+
+## December 28, 2026 · The drive's houses and the town still don't look real (SD-169)
+
+Paul, the space-dragon channel, 11:19 PM ET on December 27:
+
+> Ok just completed a bunch of codex sessions. What can I wake up tomorrow to ?
+> Drive time houses don't look real and the environment still doesn't look real.
+> Luke playground his arms don't swing realistically.
+> Did any of the recent graphic upgrades from YouTube tutorial make it? I'm interested in drastic upgrades to these soon
+> Also the person jumping out of the dragon in dogfight doesn't look like the suit from the tutorial environment
+
+SD-169 · CONFIRMED request (real-looking houses and town); the designs, ranking and switches PROPOSED · [Receipt with old-beside-new pictures](../docs/reports/2026-12-28-town-realism/README.md), [the houses' source](../assets/source/houses/v1/README.md), master list TD-25 and TD-26, [prompt 19](../docs/plans/astra/19-visual-uplift-on-the-lenovo.md) parts G and H. Luke's arms and the boarding suit went to TETHER (prompt 22). The YouTube research (SD-166) is prompt 19 parts A to E, which the Lenovo hasn't run yet.
+
