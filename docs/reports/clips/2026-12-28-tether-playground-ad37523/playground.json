@@ -1,0 +1,26 @@
+{
+  "engine": "Unity Windows",
+  "scene": "playground",
+  "video": "playground.mp4",
+  "commit": "ad37523156f788439e2b1dcb42ff976e4906629a",
+  "codeWord": "TETHER",
+  "unityVersion": "6000.6.7f1",
+  "guid": "b4fee0f556594206a352c66595b78eed",
+  "madeAt": "2026-12-28T04:42:53.945Z",
+  "fps": 30,
+  "frames": 1800,
+  "audio": true,
+  "resolution": "1280x720",
+  "report": "2026-12-28-tether",
+  "sha256": "35a86e10946e2146c0d67e20f20e6ca9d5a69d9323ea9f49348bf8f417eed91c",
+  "comparison": {
+    "subject": "arms",
+    "video": "side-by-side.mp4",
+    "sha256": "19b4d6d58fa90162d2d5498555a14fb17a02c7c46e41bdfb787bdf5a18b1735b",
+    "frames": 1800,
+    "fps": 30,
+    "left": "-oldArms",
+    "right": "default",
+    "audio": "Right player mix, stereo 48 kHz"
+  }
+}
