@@ -155,9 +155,10 @@ namespace SpaceDragon.FirstContact
             thrust = 0; flying = false; wobble = 1; landed = 0;
             light.Add(Boots);
             voice.Hold("podsing", 0, 2); voice.Hold("m_wonder", .35f, 2);
-            // Luke first. He looks down.
+            // Luke first. He looks down. His boots are the subject, from the knee down as they light and leave the grass.
             var from_ = luke.root.position;
-            Push(new View(luke.root.position + new Vector3(.95f, .28f, -1.05f), luke.root.position + new Vector3(0, .22f, 0), 40), new View(luke.root.position + new Vector3(.95f, .34f, -1.15f), luke.root.position + new Vector3(0, .42f, 0), 42), 2.4f);
+            if (StoryEye.KeepHeads) Push(new View(from_ + new Vector3(.62f, .16f, .84f), from_ + new Vector3(0, .15f, 0), 28), new View(from_ + new Vector3(.62f, .24f, .90f), from_ + new Vector3(0, .32f, 0), 30), 2.4f);
+            else Push(new View(luke.root.position + new Vector3(.95f, .28f, -1.05f), luke.root.position + new Vector3(0, .22f, 0), 40), new View(luke.root.position + new Vector3(.95f, .34f, -1.15f), luke.root.position + new Vector3(0, .42f, 0), 42), 2.4f);
             Watch(luke, () => luke.root.position + luke.root.forward * .4f);
             voice.Play("thruston", .8f); voice.Hold("thrust", .16f, .5f);
             free.Add(luke); luke.Feel("wide", 1);
