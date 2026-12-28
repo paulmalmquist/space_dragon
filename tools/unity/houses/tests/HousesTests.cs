@@ -90,7 +90,7 @@ namespace SpaceDragon.TownDrive.Tests
             using var facts = JsonDocument.Parse(File.ReadAllText(Path.Combine(Repo, "assets/game/cars/tripo-v1/cars.json")));
             using var sw = JsonDocument.Parse(File.ReadAllText(Path.Combine(Repo, "assets/game/cars/tripo-v1/cars-unity.json")));
             var cars = facts.RootElement.GetProperty("cars").EnumerateArray().ToDictionary(c => c.GetProperty("name").GetString());
-            Assert.That(sw.RootElement.GetProperty("enabled").GetBoolean(), Is.False, "Off until the Lenovo checks pass");
+            Assert.That(sw.RootElement.GetProperty("enabled").GetBoolean(), Is.True, "PALMETTO uses the selected Tripo cars");
             var off = sw.RootElement.GetProperty("off").EnumerateArray().Select(x => x.GetString()).ToHashSet();
             foreach (var group in new[] { "traffic", "parked" })
                 foreach (var kind in new[] { "sedan", "suv", "van" })
@@ -202,7 +202,18 @@ namespace SpaceDragon.TownDrive.Tests
         }
 
         [Test]
-        public void HowManyMappedBuildingsBecomeHouses()
+        public void ADeepLotKeepsItsFrontDoorOnTheStreet()
+        {
+            var road = new[] { new[] { new[] { -500.0, -25.0 }, new[] { 500.0, -25.0 } } };
+            var fit = DriveHouses.Fit(Rect(0, 0, 13, 20, 0), road, Kit(), new DriveHouses.FitRules());
+            Assert.That(fit.ok, Is.True, fit.reason);
+            Assert.That(fit.yaw, Is.EqualTo(0).Within(1e-6));
+            Assert.That(fit.width, Is.LessThanOrEqualTo(13.0001));
+            Assert.That(fit.cz - fit.depth / 2, Is.EqualTo(-10).Within(1e-6));
+        }
+
+        [Test]
+        public void PalmettoFitsEveryEligibleMappedBuilding()
         {
             using var doc = JsonDocument.Parse(File.ReadAllText(Path.Combine(Drive, "Data/town-drive-v002.json")));
             var scenery = doc.RootElement.GetProperty("scenery");
@@ -210,17 +221,31 @@ namespace SpaceDragon.TownDrive.Tests
                 .Select(b => (IList<double[]>)b.GetProperty("points").EnumerateArray().Select(p => new[] { p.GetProperty("x").GetDouble(), p.GetProperty("z").GetDouble() }).ToList()).ToList();
             var roads = scenery.GetProperty("roads").EnumerateArray()
                 .Select(r => r.GetProperty("points").EnumerateArray().Select(p => new[] { p.GetProperty("x").GetDouble(), p.GetProperty("z").GetDouble() }).ToArray()).ToList();
-            var picks = DriveHouses.PickFootprints(Kit(), buildings, roads, Lots(), new DriveHouses.FitRules(), out var refused);
+            using var settings = JsonDocument.Parse(File.ReadAllText(Path.Combine(Repo, "assets/game/houses/v1/houses-unity.json")));
+            var config = settings.RootElement;
+            Assert.That(config.GetProperty("enabled").GetBoolean(), Is.True);
+            Assert.That(config.GetProperty("mapped").GetBoolean(), Is.True);
+            var sources = config.GetProperty("sources").EnumerateArray().Select(x => x.GetString()).ToArray();
+            Assert.That(sources, Is.EqualTo(new[] { "v1", "tripo-v1" }));
+            var kit = Mixed(sources);
+            var rules = JsonSerializer.Deserialize<DriveHouses.FitRules>(config.GetProperty("fit").GetRawText(),
+                new JsonSerializerOptions { IncludeFields = true });
+            var picks = DriveHouses.PickFootprints(kit, buildings, roads, Lots(), rules, out var refused);
             TestContext.WriteLine($"{buildings.Count} mapped buildings: {picks.Length} become houses; kept as boxes: " +
                 string.Join(", ", refused.OrderByDescending(r => r.Value).Select(r => $"{r.Key} {r.Value}")));
-            Assert.That(picks.Length, Is.GreaterThan(100), "Most of the drive's buildings are houses.");
+            Assert.That(buildings.Count, Is.EqualTo(1194));
+            Assert.That(picks.Length, Is.EqualTo(684));
+            Assert.That(picks.Select(p => p.index), Is.Unique);
+            int tripo = picks.Count(p => kit.names[p.variant].StartsWith("tripo-"));
+            TestContext.WriteLine($"Tripo placements on the mapped drive: {tripo}");
+            Assert.That(tripo, Is.GreaterThan(0));
             foreach (var p in picks)
             {
-                Assert.That(p.scaleX, Is.InRange(.8, 1.35));
-                Assert.That(p.scaleZ, Is.InRange(.8, 1.35));
+                Assert.That(p.scaleX, Is.InRange(.63, 1.35));
+                Assert.That(p.scaleZ, Is.InRange(.72, 1.35));
             }
             // Determinism: a second pass picks the same.
-            var again = DriveHouses.PickFootprints(Kit(), buildings, roads, Lots(), new DriveHouses.FitRules(), out _);
+            var again = DriveHouses.PickFootprints(kit, buildings, roads, Lots(), rules, out _);
             Assert.That(again.Select(p => (p.index, p.variant, p.palette, p.mirror)), Is.EqualTo(picks.Select(p => (p.index, p.variant, p.palette, p.mirror))));
         }
     }

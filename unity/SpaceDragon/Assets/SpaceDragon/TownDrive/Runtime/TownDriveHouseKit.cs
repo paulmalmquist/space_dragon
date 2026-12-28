@@ -205,15 +205,17 @@ namespace SpaceDragon.TownDrive.Runtime
                 var picks = DriveHouses.PickFootprints(Shape(), buildings, roads, lots, fit, out var refused);
                 var root = new GameObject("TownDrive.MappedHouses").transform;
                 root.SetParent(parent, false);
+                int tripo = 0;
                 foreach (var p in picks)
                 {
                     Place(root, "TownDrive.MappedHouse." + p.index + "." + variants[p.variant].name, new Vector3((float)p.x, 0, (float)p.z),
                         (float)p.yaw, (float)p.scaleX, (float)p.scaleZ, p.mirror, p.variant, p.palette, p.roofTint, 0f);
                     done.Add(p.index);
+                    if (variants[p.variant].name.StartsWith("tripo-", StringComparison.Ordinal)) tripo++;
                 }
                 var kept = new List<string>();
                 foreach (var r in refused) kept.Add(r.Key + " " + r.Value);
-                Debug.Log($"Town Drive mapped houses | {done.Count} of {buildings.Count} buildings are houses; boxes kept: {string.Join(", ", kept)}", this);
+                Debug.Log($"Town Drive mapped houses | {done.Count} of {buildings.Count} buildings are houses; Tripo: {tripo}; boxes kept: {string.Join(", ", kept)}", this);
             }
             catch (Exception error)
             {

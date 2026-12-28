@@ -123,7 +123,8 @@ namespace SpaceDragon.TownDrive
         public struct Footprint { public bool ok; public string reason, size; public double cx, cz, yaw, width, depth, area; }
 
         /// <summary>Fit a house to a building outline: the smallest rectangle around it, the side that faces the
-        /// nearest road as the front, and a size close enough to the kit's that a scale of minScale..maxScale fits.
+        /// nearest road as the front, and a size that fits minScale..maxScale on at least one axis arrangement.
+        /// Narrow lots may need a smaller house once the front is turned towards the road.
         /// roads are polylines of (x, z) pairs. Returns ok = false with a reason for anything that isn't a house.</summary>
         public static Footprint Fit(IList<double[]> outline, IList<double[][]> roads, Kit kit, FitRules rules)
         {
@@ -178,7 +179,7 @@ namespace SpaceDragon.TownDrive
             nd = Math.Sqrt(nd);
             if (nd > rules.roadReach) { f.reason = "no road within reach"; return f; }
             double tx = nx - rx, tz = nz - rz;
-            // Front: the rectangle axis that points most towards the road; failing a size, the other axis on the road's side.
+            // Try the street-facing arrangement first. The second tests eligibility on a deep lot.
             double alongU = tx * ux + tz * uz, alongV = -tx * uz + tz * ux;
             var fronts = new List<(double fx, double fz, double width, double depth)>();
             double su = alongU >= 0 ? 1 : -1, sv = alongV >= 0 ? 1 : -1;
@@ -205,6 +206,22 @@ namespace SpaceDragon.TownDrive
                 break;
             }
             if (s < 0) { f.reason = "too far from a house's size"; return f; }
+            var street = fronts[0];
+            if (fx != street.fx || fz != street.fz)
+            {
+                // The house only fit sideways. Face the street and use the compact plan
+                // if the standard frontage would be too wide. Keep the original setback.
+                int compact = Array.IndexOf(kit.sizeNames, "compact");
+                if (street.width < rules.minScale * kit.widths[s] &&
+                    compact >= 0 && Array.IndexOf(kit.sizes, "compact") >= 0) s = compact;
+                fx = street.fx; fz = street.fz;
+                double sx = Math.Min(rules.maxScale, street.width / kit.widths[s]);
+                width = sx * kit.widths[s];
+                // Limit extra depth to 15% of the scaled plan. Leave the rest as back yard.
+                depth = Math.Min(street.depth, Math.Min(sx * 1.15, rules.maxScale) * kit.depths[s]);
+                f.cx += .5 * (street.depth - depth) * fx;
+                f.cz += .5 * (street.depth - depth) * fz;
+            }
             f.size = kit.sizeNames[s];
             // Unity: a yaw turns local -Z (the street side) to (-sin yaw, -cos yaw).
             f.yaw = Math.Atan2(-fx, -fz);
@@ -238,8 +255,9 @@ namespace SpaceDragon.TownDrive
                 int s = SizeIndex(kit, fit.size);
                 pick.index = i;
                 pick.yaw = fit.yaw;
-                pick.scaleX = Math.Round(fit.width / kit.widths[s], 4);
-                pick.scaleZ = Math.Round(fit.depth / kit.depths[s], 4);
+                // Round down so the placed footprint never extends past the fitted edges.
+                pick.scaleX = Math.Floor(fit.width / kit.widths[s] * 10000) / 10000;
+                pick.scaleZ = Math.Floor(fit.depth / kit.depths[s] * 10000) / 10000;
                 pick.mirror = (Mix(seed, 4) & 1) == 1;
                 placed.Add(pick);
             }

@@ -59,7 +59,7 @@ namespace SpaceDragon.TownDrive.Runtime
                         n == "TownDrive.ReferenceArt" || n == "TownDrive.ParkedVehicles")
                         child.gameObject.SetActive(false);
                     else if (n == "TownDrive.Vegetation" || n == "TownDrive.GardenArt" ||
-                        n == "TownDrive.FoliageArt" || n == "TownDrive.ResidentialArt")
+                        n == "TownDrive.FoliageArt" || n == "TownDrive.ResidentialArt" || n == "TownDrive.Houses")
                         foreach (Transform cluster in child)
                         {
                             var renderer = cluster.GetComponentInChildren<Renderer>();

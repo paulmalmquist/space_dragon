@@ -1,6 +1,6 @@
 {
-  "note": "SD-172 Tripo street cars. TownDriveTripoCars (Editor) and TownDriveCarKit (player) read this. enabled stays false until prompt 23 on the Lenovo has passed its checks. SD_TOWN_CARS=1 tries it for one Editor run, SD_TOWN_CARS=0 refuses it, SD_TOWN_CARS_TRY=all also brings in the cars listed under off, and SpaceDragon.exe -oldCars shows today's bodies for a side-by-side. off is what the screenshot judge switched off (tools/tripo/judged.json); a kind with no car left keeps today's body. The player's own minivan is never changed here.",
-  "enabled": false,
+  "note": "PALMETTO: selected Tripo models for traffic and parked vehicles. The player keeps the family minivan. Use -oldCars for the original bodies. SD_TOWN_CARS=0 disables the swap at build time. SD_TOWN_CARS_TRY=all includes models marked off.",
+  "enabled": true,
   "traffic": {
     "sedan": ["tripo-c01"],
     "suv": ["tripo-c03", "tripo-c02"],

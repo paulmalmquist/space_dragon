@@ -2,15 +2,10 @@
 # Each quality cycle that changes the game: pick a new code word, move the old one to
 # "earlier", set "since" and replace the list. Plain words, one change a line, at most 12.
 # Rules: docs/plans/quality-loop.md#code-words. Check: dotnet test tools/unity/buildstamp/tests
-code word: SPANNER
-since: RIPPLE
-earlier: LAGOON, RIPPLE, DAYSTAR, GRAVITY, ECLIPSE, UMBRA, TETHER, SKYLIGHT, SUNBEAM, PERIGEE, STARDUST, NOVA, METEOR, HALO, APERTURE, BEACON, ECHO, SOLSTICE, DAYBREAK, SUNRISE, QUASAR, VECTOR, ZENITH, ORBIT, NEBULA, AURORA, PULSAR, COMET
-- The Hum: Longer sounds load before the story begins.
-- The Hum: The story can keep moving while a checkpoint saves.
-- Town Drive: The garden center loads before you set out to avoid a pause at the entrance.
-- Town Drive: Wet gutters reflect less blue sky, so the edge of the road is easier to read.
-- Dogfight: With -largeCraft, a big craft has shields, turrets, an engine and a weak spot to pick off.
-- Dogfight: The aim picks the nearest part; [ and ] cycle; hold on it to lock.
-- Dogfight: The weak spot shrugs off the dragon until a family member sabotages it.
-- Dogfight: Each family member opens it their own way, and Luna is quickest.
-- Dogfight: With -largeCraft, a flyer sent to a racer is pulled in on a tether.
+code word: PALMETTO
+since: SPANNER
+earlier: SPANNER, LAGOON, RIPPLE, DAYSTAR, GRAVITY, ECLIPSE, UMBRA, TETHER, SKYLIGHT, SUNBEAM, PERIGEE, STARDUST, NOVA, METEOR, HALO, APERTURE, BEACON, ECHO, SOLSTICE, DAYBREAK, SUNRISE, QUASAR, VECTOR, ZENITH, ORBIT, NEBULA, AURORA, PULSAR, COMET
+- Town Drive: 83 Florida houses with porches, tile roofs and planting replace the old boxes.
+- Town Drive: Tripo houses join the neighborhood and 684 sites along the mapped route get detailed homes.
+- Town Drive: Tripo pickups join traffic and parked cars. Your family minivan stays the same.
+- Town Drive: Use -oldHouses and -oldCars to compare the old street.
