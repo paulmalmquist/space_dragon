@@ -59,7 +59,7 @@ I found no source for how much light real bark, leaves and lawns reflect, or for
 
 ## NOT TESTED in Unity
 
-- How it looks in the player, and its frame time. The Playground runs at 5.2 ms today (95% of frames), and this adds one object and seven materials.
+- How it looks in the player, and its frame time. The Playground runs at 5.2 ms today (95% of frames), and this adds one object and nine material copies.
 - The switch itself in a built player.
 - Playing in it: whether the next landing is easier to see.
 
