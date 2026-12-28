@@ -1,0 +1,1198 @@
+{
+  "gameplayCommit": "e2e235a59fb5a8a928d515dd2eb25c51f6448cef",
+  "control": "boarding without -largeCraft",
+  "runs": [
+    {
+      "folder": "artifacts\\spanner\\boarding-2",
+      "segment": "boarding",
+      "pilot": {
+        "complete": true,
+        "recalled": true,
+        "runs": 2,
+        "dismantles": 1,
+        "kills": 1,
+        "phase": "Aboard",
+        "cap": 60,
+        "helped": false,
+        "capture": 0
+      },
+      "probeComplete": true,
+      "guid": "a338775aa64048518f8ec387c0e7c70f",
+      "backend": "Direct3D11",
+      "quality": "Ultra",
+      "gpu": "AMD Radeon (TM) Graphics",
+      "resolution": "1280x720",
+      "loadMs": 4612.491604705216,
+      "recording": false,
+      "fixedStep": false,
+      "duration": 62.0535316,
+      "pictureFps": 60,
+      "pictures": 0,
+      "gameMix": false,
+      "rate": 0,
+      "channels": 0,
+      "timing": {
+        "first60s": {
+          "frames": 3597,
+          "durationMs": 60004.1633,
+          "fps": 59.94584045804035,
+          "median": 16.6698,
+          "p95": 17.0939,
+          "p99": 17.3661,
+          "slowestOnePercentMean": 18.440158333333333,
+          "worst": 45.9488,
+          "over33": 1,
+          "longFrames": [
+            {
+              "index": 64,
+              "startS": 1.0651649,
+              "endS": 1.1111137,
+              "ms": 45.9488
+            }
+          ]
+        },
+        "full": {
+          "frames": 3656,
+          "durationMs": 60988.3373,
+          "fps": 59.94588739181778,
+          "median": 16.6698,
+          "p95": 17.097,
+          "p99": 17.3661,
+          "slowestOnePercentMean": 18.41221621621622,
+          "worst": 45.9488,
+          "over33": 1,
+          "longFrames": [
+            {
+              "index": 64,
+              "startS": 1.0651649,
+              "endS": 1.1111137,
+              "ms": 45.9488
+            }
+          ]
+        }
+      },
+      "trace": {
+        "frames": 3657,
+        "lastTime": 60.84564076,
+        "phases": [
+          {
+            "frame": 0,
+            "time": 0.0,
+            "phase": "Aboard"
+          },
+          {
+            "frame": 89,
+            "time": 1.5126248,
+            "phase": "Deploying"
+          },
+          {
+            "frame": 130,
+            "time": 2.19617779,
+            "phase": "Flying"
+          },
+          {
+            "frame": 416,
+            "time": 6.9638432,
+            "phase": "Docking"
+          },
+          {
+            "frame": 471,
+            "time": 7.88070161,
+            "phase": "Dismantling"
+          },
+          {
+            "frame": 615,
+            "time": 10.28184431,
+            "phase": "Returning"
+          },
+          {
+            "frame": 946,
+            "time": 15.80194781,
+            "phase": "Boarding"
+          },
+          {
+            "frame": 1012,
+            "time": 16.90360141,
+            "phase": "Aboard"
+          },
+          {
+            "frame": 1106,
+            "time": 18.4704919,
+            "phase": "Deploying"
+          },
+          {
+            "frame": 1147,
+            "time": 19.1541322,
+            "phase": "Flying"
+          },
+          {
+            "frame": 1365,
+            "time": 22.79043979,
+            "phase": "Returning"
+          },
+          {
+            "frame": 1635,
+            "time": 27.2943237,
+            "phase": "Boarding"
+          },
+          {
+            "frame": 1701,
+            "time": 28.39614891,
+            "phase": "Aboard"
+          }
+        ],
+        "framing": {
+          "outside": 1518,
+          "offScreen": 0
+        },
+        "inactive": 0
+      }
+    },
+    {
+      "folder": "artifacts\\spanner\\boarding-3",
+      "segment": "boarding",
+      "pilot": {
+        "complete": true,
+        "recalled": true,
+        "runs": 2,
+        "dismantles": 1,
+        "kills": 1,
+        "phase": "Aboard",
+        "cap": 60,
+        "helped": false,
+        "capture": 0
+      },
+      "probeComplete": true,
+      "guid": "a338775aa64048518f8ec387c0e7c70f",
+      "backend": "Direct3D11",
+      "quality": "Ultra",
+      "gpu": "AMD Radeon (TM) Graphics",
+      "resolution": "1280x720",
+      "loadMs": 4401.2082010204085,
+      "recording": false,
+      "fixedStep": false,
+      "duration": 62.0519846,
+      "pictureFps": 60,
+      "pictures": 0,
+      "gameMix": false,
+      "rate": 0,
+      "channels": 0,
+      "timing": {
+        "first60s": {
+          "frames": 3599,
+          "durationMs": 60004.5045,
+          "fps": 59.978830422639355,
+          "median": 16.6679,
+          "p95": 17.0805,
+          "p99": 17.3756,
+          "slowestOnePercentMean": 17.690480555555556,
+          "worst": 21.1129,
+          "over33": 0,
+          "longFrames": []
+        },
+        "full": {
+          "frames": 3658,
+          "durationMs": 60987.5062,
+          "fps": 59.979497899194314,
+          "median": 16.6679,
+          "p95": 17.0805,
+          "p99": 17.3728,
+          "slowestOnePercentMean": 17.681894594594596,
+          "worst": 21.1129,
+          "over33": 0,
+          "longFrames": []
+        }
+      },
+      "trace": {
+        "frames": 3659,
+        "lastTime": 60.84592597,
+        "phases": [
+          {
+            "frame": 0,
+            "time": 0.0,
+            "phase": "Aboard"
+          },
+          {
+            "frame": 90,
+            "time": 1.50079341,
+            "phase": "Deploying"
+          },
+          {
+            "frame": 131,
+            "time": 2.18431451,
+            "phase": "Flying"
+          },
+          {
+            "frame": 416,
+            "time": 6.93752372,
+            "phase": "Docking"
+          },
+          {
+            "frame": 472,
+            "time": 7.87086221,
+            "phase": "Dismantling"
+          },
+          {
+            "frame": 616,
+            "time": 10.27220252,
+            "phase": "Returning"
+          },
+          {
+            "frame": 948,
+            "time": 15.80642272,
+            "phase": "Boarding"
+          },
+          {
+            "frame": 1014,
+            "time": 16.90645552,
+            "phase": "Aboard"
+          },
+          {
+            "frame": 1108,
+            "time": 18.47352852,
+            "phase": "Deploying"
+          },
+          {
+            "frame": 1149,
+            "time": 19.15739331,
+            "phase": "Flying"
+          },
+          {
+            "frame": 1367,
+            "time": 22.79223811,
+            "phase": "Returning"
+          },
+          {
+            "frame": 1637,
+            "time": 27.29324172,
+            "phase": "Boarding"
+          },
+          {
+            "frame": 1703,
+            "time": 28.39347682,
+            "phase": "Aboard"
+          }
+        ],
+        "framing": {
+          "outside": 1519,
+          "offScreen": 0
+        },
+        "inactive": 0
+      }
+    },
+    {
+      "folder": "artifacts\\spanner\\60-3",
+      "segment": "sabotage",
+      "pilot": {
+        "complete": true,
+        "scanned": true,
+        "lyla": true,
+        "sabotages": 1,
+        "closedWindows": 0,
+        "member": "luna",
+        "landedAt": 7.15,
+        "sabotagedAt": 8.6,
+        "phase": "Aboard",
+        "helped": false,
+        "cap": 60,
+        "capture": 0
+      },
+      "probeComplete": true,
+      "guid": "a338775aa64048518f8ec387c0e7c70f",
+      "backend": "Direct3D11",
+      "quality": "Ultra",
+      "gpu": "AMD Radeon (TM) Graphics",
+      "resolution": "1280x720",
+      "loadMs": 4484.34270175737,
+      "recording": false,
+      "fixedStep": false,
+      "duration": 18.9955738,
+      "pictureFps": 60,
+      "pictures": 0,
+      "gameMix": false,
+      "rate": 0,
+      "channels": 0,
+      "timing": {
+        "first60s": null,
+        "full": {
+          "frames": 1077,
+          "durationMs": 17953.4089,
+          "fps": 59.9886075117467,
+          "median": 16.6665,
+          "p95": 17.0553,
+          "p99": 17.2607,
+          "slowestOnePercentMean": 17.612536363636362,
+          "worst": 20.1475,
+          "over33": 0,
+          "longFrames": []
+        }
+      },
+      "trace": {
+        "frames": 1078,
+        "lastTime": 17.95552,
+        "phases": [
+          {
+            "frame": 0,
+            "time": 0.0,
+            "phase": "Aboard"
+          },
+          {
+            "frame": 125,
+            "time": 2.08335829,
+            "phase": "Deploying"
+          },
+          {
+            "frame": 166,
+            "time": 2.76670122,
+            "phase": "Flying"
+          },
+          {
+            "frame": 374,
+            "time": 6.23489,
+            "phase": "Docking"
+          },
+          {
+            "frame": 429,
+            "time": 7.15167141,
+            "phase": "Dismantling"
+          },
+          {
+            "frame": 516,
+            "time": 8.601995,
+            "phase": "Returning"
+          },
+          {
+            "frame": 757,
+            "time": 12.6200018,
+            "phase": "Boarding"
+          },
+          {
+            "frame": 936,
+            "time": 15.605442,
+            "phase": "Aboard"
+          }
+        ],
+        "beats": [
+          {
+            "frame": 0,
+            "time": 0.0,
+            "beat": "Aboard"
+          },
+          {
+            "frame": 125,
+            "time": 2.08335829,
+            "beat": "Launch"
+          },
+          {
+            "frame": 166,
+            "time": 2.76670122,
+            "beat": "Approach"
+          },
+          {
+            "frame": 374,
+            "time": 6.23489,
+            "beat": "Land"
+          },
+          {
+            "frame": 456,
+            "time": 7.601982,
+            "beat": "Sabotage"
+          },
+          {
+            "frame": 516,
+            "time": 8.601995,
+            "beat": "Exit"
+          }
+        ],
+        "selections": [
+          {
+            "frame": 0,
+            "time": 0.0,
+            "selected": "heart",
+            "progress": 0.0476171449
+          },
+          {
+            "frame": 848,
+            "time": 14.1372375,
+            "selected": "shield-port",
+            "progress": 0.0
+          },
+          {
+            "frame": 849,
+            "time": 14.1539059,
+            "selected": "shield-starboard",
+            "progress": 0.0
+          },
+          {
+            "frame": 851,
+            "time": 14.1872387,
+            "selected": "heart",
+            "progress": 0.0
+          },
+          {
+            "frame": 958,
+            "time": 15.9721107,
+            "selected": "",
+            "progress": 0.0
+          }
+        ],
+        "lockStates": [
+          {
+            "frame": 0,
+            "time": 0.0,
+            "locked": false,
+            "selected": "heart",
+            "progress": 0.0476171449
+          },
+          {
+            "frame": 124,
+            "time": 2.0666914,
+            "locked": true,
+            "selected": "heart",
+            "progress": 1.0
+          },
+          {
+            "frame": 149,
+            "time": 2.48336339,
+            "locked": false,
+            "selected": "heart",
+            "progress": 0.952377737
+          },
+          {
+            "frame": 226,
+            "time": 3.767397,
+            "locked": true,
+            "selected": "heart",
+            "progress": 1.0
+          },
+          {
+            "frame": 242,
+            "time": 4.034065,
+            "locked": false,
+            "selected": "heart",
+            "progress": 0.904762864
+          },
+          {
+            "frame": 876,
+            "time": 14.6046314,
+            "locked": true,
+            "selected": "heart",
+            "progress": 1.0
+          },
+          {
+            "frame": 958,
+            "time": 15.9721107,
+            "locked": false,
+            "selected": "",
+            "progress": 0.0
+          }
+        ],
+        "firstHeartPick": 0.0,
+        "firstHeartLock": 2.0666914,
+        "maxHeartLock": 1.0,
+        "health": [
+          {
+            "frame": 0,
+            "time": 0.0,
+            "fraction": 1.0,
+            "exposedLeft": 0.0
+          },
+          {
+            "frame": 877,
+            "time": 14.6212959,
+            "fraction": 0.8666667,
+            "exposedLeft": 5.97236633
+          },
+          {
+            "frame": 888,
+            "time": 14.804636,
+            "fraction": 0.733333349,
+            "exposedLeft": 5.789031
+          },
+          {
+            "frame": 900,
+            "time": 15.00479,
+            "fraction": 0.6,
+            "exposedLeft": 5.58847952
+          },
+          {
+            "frame": 911,
+            "time": 15.1885252,
+            "fraction": 0.466666669,
+            "exposedLeft": 5.405144
+          },
+          {
+            "frame": 923,
+            "time": 15.38877,
+            "fraction": 0.333333343,
+            "exposedLeft": 5.2048893
+          },
+          {
+            "frame": 934,
+            "time": 15.5721111,
+            "fraction": 0.2,
+            "exposedLeft": 5.021556
+          },
+          {
+            "frame": 946,
+            "time": 15.7721128,
+            "fraction": 0.06666667,
+            "exposedLeft": 4.821558
+          },
+          {
+            "frame": 958,
+            "time": 15.9721107,
+            "fraction": 0.0,
+            "exposedLeft": 0.0
+          }
+        ],
+        "exposureWindows": [
+          {
+            "start": {
+              "frame": 516,
+              "time": 8.601995
+            },
+            "initialLeft": 11.9916658,
+            "end": {
+              "frame": 958,
+              "time": 15.9721107
+            },
+            "endedDestroyed": true
+          }
+        ],
+        "cling": {
+          "samples": 60,
+          "missing": 0,
+          "peak": {
+            "frame": 456,
+            "time": 7.601982,
+            "meters": 0.07742847
+          },
+          "atOrAboveLimit": 0,
+          "under012m": true
+        }
+      }
+    },
+    {
+      "folder": "artifacts\\spanner\\fast-3",
+      "segment": "sabotage",
+      "pilot": {
+        "complete": true,
+        "scanned": true,
+        "lyla": true,
+        "sabotages": 1,
+        "closedWindows": 0,
+        "member": "luna",
+        "landedAt": 7.16,
+        "sabotagedAt": 8.6,
+        "phase": "Aboard",
+        "helped": false,
+        "cap": -1,
+        "capture": 0
+      },
+      "probeComplete": true,
+      "guid": "a338775aa64048518f8ec387c0e7c70f",
+      "backend": "Direct3D11",
+      "quality": "Ultra",
+      "gpu": "AMD Radeon (TM) Graphics",
+      "resolution": "1280x720",
+      "loadMs": 4543.066602097506,
+      "recording": false,
+      "fixedStep": false,
+      "duration": 18.9878586,
+      "pictureFps": 60,
+      "pictures": 0,
+      "gameMix": false,
+      "rate": 0,
+      "channels": 0,
+      "timing": {
+        "first60s": null,
+        "full": {
+          "frames": 3891,
+          "durationMs": 17915.9279,
+          "fps": 217.18104815547957,
+          "median": 4.4578,
+          "p95": 5.8554,
+          "p99": 7.2527,
+          "slowestOnePercentMean": 8.68074358974359,
+          "worst": 13.3638,
+          "over33": 0,
+          "longFrames": []
+        }
+      },
+      "trace": {
+        "frames": 3892,
+        "lastTime": 17.9238014,
+        "phases": [
+          {
+            "frame": 0,
+            "time": 0.0,
+            "phase": "Aboard"
+          },
+          {
+            "frame": 417,
+            "time": 2.03016353,
+            "phase": "Deploying"
+          },
+          {
+            "frame": 566,
+            "time": 2.73007321,
+            "phase": "Flying"
+          },
+          {
+            "frame": 1307,
+            "time": 6.233036,
+            "phase": "Docking"
+          },
+          {
+            "frame": 1502,
+            "time": 7.16324472,
+            "phase": "Dismantling"
+          },
+          {
+            "frame": 1839,
+            "time": 8.604141,
+            "phase": "Returning"
+          },
+          {
+            "frame": 2727,
+            "time": 12.5929012,
+            "phase": "Boarding"
+          },
+          {
+            "frame": 3356,
+            "time": 15.5685167,
+            "phase": "Aboard"
+          }
+        ],
+        "beats": [
+          {
+            "frame": 0,
+            "time": 0.0,
+            "beat": "Aboard"
+          },
+          {
+            "frame": 417,
+            "time": 2.03016353,
+            "beat": "Launch"
+          },
+          {
+            "frame": 566,
+            "time": 2.73007321,
+            "beat": "Approach"
+          },
+          {
+            "frame": 1307,
+            "time": 6.233036,
+            "beat": "Land"
+          },
+          {
+            "frame": 1608,
+            "time": 7.61703539,
+            "beat": "Sabotage"
+          },
+          {
+            "frame": 1839,
+            "time": 8.604141,
+            "beat": "Exit"
+          }
+        ],
+        "selections": [
+          {
+            "frame": 0,
+            "time": 0.0,
+            "selected": "heart",
+            "progress": 0.0267780013
+          },
+          {
+            "frame": 3051,
+            "time": 14.1017723,
+            "selected": "shield-port",
+            "progress": 0.0
+          },
+          {
+            "frame": 3052,
+            "time": 14.1064358,
+            "selected": "shield-starboard",
+            "progress": 0.0
+          },
+          {
+            "frame": 3054,
+            "time": 14.1159182,
+            "selected": "heart",
+            "progress": 0.0
+          },
+          {
+            "frame": 3429,
+            "time": 15.9242764,
+            "selected": "",
+            "progress": 0.0
+          }
+        ],
+        "lockStates": [
+          {
+            "frame": 0,
+            "time": 0.0,
+            "locked": false,
+            "selected": "heart",
+            "progress": 0.0267780013
+          },
+          {
+            "frame": 416,
+            "time": 2.024885,
+            "locked": true,
+            "selected": "heart",
+            "progress": 1.0
+          },
+          {
+            "frame": 497,
+            "time": 2.42188239,
+            "locked": false,
+            "selected": "heart",
+            "progress": 0.975499451
+          },
+          {
+            "frame": 789,
+            "time": 3.709755,
+            "locked": true,
+            "selected": "heart",
+            "progress": 1.0
+          },
+          {
+            "frame": 856,
+            "time": 4.02005434,
+            "locked": false,
+            "selected": "heart",
+            "progress": 0.975107431
+          },
+          {
+            "frame": 3154,
+            "time": 14.56777,
+            "locked": true,
+            "selected": "heart",
+            "progress": 1.0
+          },
+          {
+            "frame": 3429,
+            "time": 15.9242764,
+            "locked": false,
+            "selected": "",
+            "progress": 0.0
+          }
+        ],
+        "firstHeartPick": 0.0,
+        "firstHeartLock": 2.024885,
+        "maxHeartLock": 1.0,
+        "health": [
+          {
+            "frame": 0,
+            "time": 0.0,
+            "fraction": 1.0,
+            "exposedLeft": 0.0
+          },
+          {
+            "frame": 3155,
+            "time": 14.5726738,
+            "fraction": 0.8666667,
+            "exposedLeft": 6.031189
+          },
+          {
+            "frame": 3195,
+            "time": 14.7637014,
+            "fraction": 0.733333349,
+            "exposedLeft": 5.84037971
+          },
+          {
+            "frame": 3232,
+            "time": 14.9545765,
+            "fraction": 0.6,
+            "exposedLeft": 5.64912367
+          },
+          {
+            "frame": 3271,
+            "time": 15.14908,
+            "fraction": 0.466666669,
+            "exposedLeft": 5.45318174
+          },
+          {
+            "frame": 3311,
+            "time": 15.3446712,
+            "fraction": 0.333333343,
+            "exposedLeft": 5.25923634
+          },
+          {
+            "frame": 3350,
+            "time": 15.5388947,
+            "fraction": 0.2,
+            "exposedLeft": 5.06450844
+          },
+          {
+            "frame": 3390,
+            "time": 15.7319107,
+            "fraction": 0.06666667,
+            "exposedLeft": 4.870742
+          },
+          {
+            "frame": 3429,
+            "time": 15.9242764,
+            "fraction": 0.0,
+            "exposedLeft": 0.0
+          }
+        ],
+        "exposureWindows": [
+          {
+            "start": {
+              "frame": 1839,
+              "time": 8.604141
+            },
+            "initialLeft": 12.0,
+            "end": {
+              "frame": 3429,
+              "time": 15.9242764
+            },
+            "endedDestroyed": true
+          }
+        ],
+        "cling": {
+          "samples": 231,
+          "missing": 0,
+          "peak": {
+            "frame": 1608,
+            "time": 7.61703539,
+            "meters": 0.0732518658
+          },
+          "atOrAboveLimit": 0,
+          "under012m": true
+        }
+      }
+    },
+    {
+      "folder": "artifacts\\spanner\\film-2",
+      "segment": "sabotage",
+      "pilot": {
+        "complete": true,
+        "scanned": true,
+        "lyla": true,
+        "sabotages": 1,
+        "closedWindows": 0,
+        "member": "luna",
+        "landedAt": 7.15,
+        "sabotagedAt": 8.6,
+        "phase": "Aboard",
+        "helped": false,
+        "cap": 60,
+        "capture": 0.01666667
+      },
+      "probeComplete": true,
+      "guid": "a338775aa64048518f8ec387c0e7c70f",
+      "backend": "Direct3D11",
+      "quality": "Ultra",
+      "gpu": "AMD Radeon (TM) Graphics",
+      "resolution": "1280x720",
+      "loadMs": 4531.111003514739,
+      "recording": true,
+      "fixedStep": true,
+      "duration": 18.683333333333334,
+      "pictureFps": 60,
+      "pictures": 1121,
+      "gameMix": true,
+      "rate": 48000,
+      "channels": 2,
+      "timing": null,
+      "trace": {
+        "frames": 1078,
+        "lastTime": 17.95,
+        "phases": [
+          {
+            "frame": 0,
+            "time": 0.0,
+            "phase": "Aboard"
+          },
+          {
+            "frame": 121,
+            "time": 2.016667,
+            "phase": "Deploying"
+          },
+          {
+            "frame": 162,
+            "time": 2.7,
+            "phase": "Flying"
+          },
+          {
+            "frame": 374,
+            "time": 6.23333359,
+            "phase": "Docking"
+          },
+          {
+            "frame": 429,
+            "time": 7.15000057,
+            "phase": "Dismantling"
+          },
+          {
+            "frame": 516,
+            "time": 8.6,
+            "phase": "Returning"
+          },
+          {
+            "frame": 754,
+            "time": 12.5666676,
+            "phase": "Boarding"
+          },
+          {
+            "frame": 935,
+            "time": 15.583334,
+            "phase": "Aboard"
+          }
+        ],
+        "beats": [
+          {
+            "frame": 0,
+            "time": 0.0,
+            "beat": "Aboard"
+          },
+          {
+            "frame": 121,
+            "time": 2.016667,
+            "beat": "Launch"
+          },
+          {
+            "frame": 162,
+            "time": 2.7,
+            "beat": "Approach"
+          },
+          {
+            "frame": 374,
+            "time": 6.23333359,
+            "beat": "Land"
+          },
+          {
+            "frame": 456,
+            "time": 7.60000038,
+            "beat": "Sabotage"
+          },
+          {
+            "frame": 516,
+            "time": 8.6,
+            "beat": "Exit"
+          }
+        ],
+        "selections": [
+          {
+            "frame": 0,
+            "time": 0.0,
+            "selected": "heart",
+            "progress": 0.0476190522
+          },
+          {
+            "frame": 845,
+            "time": 14.083334,
+            "selected": "shield-port",
+            "progress": 0.0
+          },
+          {
+            "frame": 846,
+            "time": 14.1,
+            "selected": "shield-starboard",
+            "progress": 0.0
+          },
+          {
+            "frame": 848,
+            "time": 14.1333342,
+            "selected": "heart",
+            "progress": 0.0
+          },
+          {
+            "frame": 958,
+            "time": 15.9666672,
+            "selected": "",
+            "progress": 0.0
+          }
+        ],
+        "lockStates": [
+          {
+            "frame": 0,
+            "time": 0.0,
+            "locked": false,
+            "selected": "heart",
+            "progress": 0.0476190522
+          },
+          {
+            "frame": 120,
+            "time": 2.0,
+            "locked": true,
+            "selected": "heart",
+            "progress": 1.0
+          },
+          {
+            "frame": 146,
+            "time": 2.4333334,
+            "locked": false,
+            "selected": "heart",
+            "progress": 0.9047619
+          },
+          {
+            "frame": 220,
+            "time": 3.66666675,
+            "locked": true,
+            "selected": "heart",
+            "progress": 1.0
+          },
+          {
+            "frame": 242,
+            "time": 4.033334,
+            "locked": false,
+            "selected": "heart",
+            "progress": 0.9047619
+          },
+          {
+            "frame": 873,
+            "time": 14.5500011,
+            "locked": true,
+            "selected": "heart",
+            "progress": 1.0
+          },
+          {
+            "frame": 958,
+            "time": 15.9666672,
+            "locked": false,
+            "selected": "",
+            "progress": 0.0
+          }
+        ],
+        "firstHeartPick": 0.0,
+        "firstHeartLock": 2.0,
+        "maxHeartLock": 1.0,
+        "health": [
+          {
+            "frame": 0,
+            "time": 0.0,
+            "fraction": 1.0,
+            "exposedLeft": 0.0
+          },
+          {
+            "frame": 874,
+            "time": 14.5666676,
+            "fraction": 0.8666667,
+            "exposedLeft": 6.033368
+          },
+          {
+            "frame": 886,
+            "time": 14.7666674,
+            "fraction": 0.733333349,
+            "exposedLeft": 5.83336544
+          },
+          {
+            "frame": 898,
+            "time": 14.9666672,
+            "fraction": 0.6,
+            "exposedLeft": 5.633363
+          },
+          {
+            "frame": 910,
+            "time": 15.166667,
+            "fraction": 0.466666669,
+            "exposedLeft": 5.43336
+          },
+          {
+            "frame": 922,
+            "time": 15.3666677,
+            "fraction": 0.333333343,
+            "exposedLeft": 5.23335743
+          },
+          {
+            "frame": 934,
+            "time": 15.5666676,
+            "fraction": 0.2,
+            "exposedLeft": 5.03335476
+          },
+          {
+            "frame": 946,
+            "time": 15.7666674,
+            "fraction": 0.06666667,
+            "exposedLeft": 4.833352
+          },
+          {
+            "frame": 958,
+            "time": 15.9666672,
+            "fraction": 0.0,
+            "exposedLeft": 0.0
+          }
+        ],
+        "exposureWindows": [
+          {
+            "start": {
+              "frame": 516,
+              "time": 8.6
+            },
+            "initialLeft": 12.0,
+            "end": {
+              "frame": 958,
+              "time": 15.9666672
+            },
+            "endedDestroyed": true
+          }
+        ],
+        "cling": {
+          "samples": 60,
+          "missing": 0,
+          "peak": {
+            "frame": 456,
+            "time": 7.60000038,
+            "meters": 0.07699525
+          },
+          "atOrAboveLimit": 0,
+          "under012m": true
+        }
+      }
+    }
+  ],
+  "racerRecorderCommitLocal": "213f297863ced0d8c7c387b2ce2884e5ed6439bf",
+  "racerInput": "Review pilot steers. Operator requested B and Space via Unity test keyboard. No hand-play claim.",
+  "racer": {
+    "guid": "b430cb89a8e54b6892f3a00357f0e5bd",
+    "backend": "Direct3D11",
+    "quality": "Ultra",
+    "resolution": "1280x720",
+    "gpu": "AMD Radeon (TM) Graphics",
+    "recording": true,
+    "fixedStep": true,
+    "complete": true,
+    "gameMix": true,
+    "rate": 48000,
+    "channels": 2,
+    "pictures": 1564,
+    "pictureFps": 60,
+    "loadMs": 33621.14800062359,
+    "duration": 26.066666666666666,
+    "cpuSeconds": 59.65625,
+    "memoryMiB": 0.0,
+    "events": [
+      "0.00000 [P0] RACER chase wave=3 id=wraith-7 role=Racer range=70",
+      "1.50000 [P0] RACER lock t=1.500 id=wraith-7 direct=True",
+      "4.48333 [P0] RACER B t=4.483 locked=wraith-7",
+      "4.50000 [P0] RACER deploy id=wraith-7 member=luke",
+      "10.86667 [P0] RACER tether t=10.850 postStepGap=68.083 relative=60.566",
+      "13.26667 [P0] RACER landed t=13.250 gap=0.556 relative=2.532",
+      "13.26667 [P0] RACER work t=13.267",
+      "15.31667 [P0] RACER dismantled t=15.300 id=wraith-7",
+      "25.40000 [P0] RACER complete=True id=wraith-7 peakPull=1.000 dismantles=1 helped=False phase=Aboard dead=False"
+    ]
+  },
+  "clips": [
+    {
+      "file": "racer.mp4",
+      "bytes": 16323612,
+      "sha256": "cd41ac4562673d0021cee8ba036cc55f5df64e0dfd9f9b6c9c8a16646cf4ec1a"
+    },
+    {
+      "file": "sabotage.mp4",
+      "bytes": 12356451,
+      "sha256": "9e7d0b22b1e709e7795fc16f3893c0f2fa271f22df831a232e5af6149696d941"
+    },
+    {
+      "file": "side-by-side.mp4",
+      "bytes": 15394489,
+      "sha256": "ec9f07df58c1f97771bc823cf7263c4b4d81278b1c676465fa6e8d3afc81d636"
+    }
+  ]
+}
