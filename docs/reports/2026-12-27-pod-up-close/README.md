@@ -17,3 +17,11 @@ The last row uses `cues.txt` at `-storyAuto 1 -storyFilm 12 -storyFrom 20 -story
 Six views checked in both live runs. Local evidence is in `artifacts/lenovo-dec27/podC-{press,idle,film}`. 76/76 First Contact EditMode cases passed after replacing two EditMode SendMessage calls with direct invocation of the same focus and suspension callbacks. The engine-free walk meter passed 26/26 and the chapter suite passed 8/8. No human playtest or release approval is implied.
 
 Tracking updates — HUM-13 meets the time target in Unity. Voice workshop `3dbfbf71`, run 52149945761, matched 13/14 verbatim. The recognizer heard “No, but” for p15 “No, bud”. The words are still proposed and untouched.
+
+## The six views in Unity Play Mode
+
+[Three presses](editor-press.jpg) · [No input](editor-idle.jpg)
+
+**VERIFIED** The ring and curve are visible against the near side of the shell. Both runs show all five at the pause and reach the fence. The six views above are scene-camera samples. The second look has a dark cast across the faces. In the third, the joined hands sit near the left edge of the pod. The mark stays visible. Human readability is NOT REVIEWED.
+
+The Lenovo repeated `dotnet test tools/unity/walk-meter --filter FullyQualifiedName~UpCloseTests -c Release` (5/5) and `dotnet test tools/unity/chapter-tests -c Release` (8/8) in an isolated source snapshot of `9c73c3aa`. The Editor's 12 fps diagnostic starts at scene time 20 s, after the first close look. The combined Windows player has yet to be built while the shared Editor is reserved. The full chapter film therefore remains pending. The earlier ECHO movie predates this change.
