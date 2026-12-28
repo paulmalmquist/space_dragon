@@ -14,13 +14,16 @@ class LenovoClipTests(unittest.TestCase):
     def test_local_control_switches_stay_with_the_correct_scene(self):
         for scene, option, flag in [("first-contact", "hands", "-storyOldMotion"),
                                     ("first-contact", "contact", "-storyOldShots"),
-                                    ("town-drive", "street", "-oldStreetProps")]:
+                                    ("town-drive", "street", "-oldStreetProps"),
+                                    ("town-drive", "houses-cars", "-oldHouses")]:
             with self.subTest(scene=scene), tempfile.TemporaryDirectory() as tmp:
                 player = Path(tmp) / "Player.exe"
                 with patch.object(lenovo.film.subprocess, "Popen", side_effect=OSError("fixture")) as launch:
                     with self.assertRaisesRegex(OSError, "fixture"):
                         lenovo.film.record(player, Path(tmp), scene, 960, software=False, comparison=option)
                     self.assertIn(flag, launch.call_args.args[0])
+                    if option == "houses-cars":
+                        self.assertEqual(launch.call_args.args[0][-2:], ["-oldHouses", "-oldCars"])
                     if option == "contact":
                         self.assertEqual(launch.call_args.args[0][-4:],
                                          ["-storyOldMotion", "touch,heels", "-storyOldShots", "heads"])

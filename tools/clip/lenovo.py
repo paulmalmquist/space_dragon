@@ -94,12 +94,13 @@ def main(argv=None):
     parser.add_argument("--out", required=True, type=Path)
     parser.add_argument("--player", type=Path)
     parser.add_argument("--width", type=int, default=960)
-    parser.add_argument("--compare-old", choices=("hands", "contact", "street"),
+    parser.add_argument("--compare-old", choices=("hands", "contact", "street", "houses-cars"),
                         help="Record the control take for The Hum or the original Town Drive")
     parser.add_argument("--resume", action="store_true", help="re-encode the same take without launching the player")
     args = parser.parse_args(argv)
-    if args.compare_old and {"hands": "the-hum", "contact": "the-hum", "street": "town-drive"}[args.compare_old] != args.route:
-        parser.error("Use hands or contact with the-hum or street with town-drive")
+    controls = {"hands": "the-hum", "contact": "the-hum", "street": "town-drive", "houses-cars": "town-drive"}
+    if args.compare_old and controls[args.compare_old] != args.route:
+        parser.error("Use hands or contact with the-hum or street or houses-cars with town-drive")
     town = ROUTES[args.route]
     scene = "town-drive" if town else "first-contact"
     default = "TownDriveWindows/TownDrive.exe" if town else "FrontDoorWindows/SpaceDragonStory.exe"
