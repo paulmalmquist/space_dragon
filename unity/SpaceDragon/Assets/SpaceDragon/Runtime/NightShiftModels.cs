@@ -29,7 +29,14 @@ namespace SpaceDragon.FirstContact
             return null;
         }
 
-        public bool Has(string slot) => NightShiftReview.Selected == null && Resolve(slot, 1) != null;
+        public bool Has(string slot)
+        {
+#if UNITY_STANDALONE_WIN && !UNITY_EDITOR
+            // A baseline SlotPhoto run must not inherit an all-on trial from scene generation.
+            if (SlotPhoto.Active) return false;
+#endif
+            return NightShiftReview.Selected == null && Resolve(slot, 1) != null;
+        }
 
         internal bool ApplyFurniture(string slot, Transform anchor, Renderer[] originals, ref NightShiftSlots.Swap swap) =>
             Has(slot) && NightShiftSlots.TryApply(manifest, slot, anchor, originals, Resolve, ref swap);

@@ -96,7 +96,13 @@ namespace SpaceDragon.FirstContact.Tests
                         Assert.That(world.transform.Find(name).GetComponent<Renderer>().enabled, Is.True);
                         Assert.That(clone.transform.Find(name).GetComponent<Renderer>().enabled, Is.False);
                     }
-                    Assert.That(clone.transform.Find("Home.Detail/Workstation and lounge").gameObject.activeInHierarchy, Is.True);
+                    // These used to share a single batch. Check both stock models under their floor pivots.
+                    foreach (var slot in new[] { "home.desk", "home.sofa" })
+                    {
+                        var stock = clone.transform.Find($"Home.Detail/{slot}/{slot}.v0");
+                        Assert.That(stock, Is.Not.Null, slot);
+                        Assert.That(stock.GetComponent<Renderer>().enabled && stock.gameObject.activeInHierarchy, Is.True, slot);
+                    }
                     Assert.That(clone.transform.Find("Home.Detail/Room ceiling").gameObject.activeInHierarchy, Is.True);
                     Assert.That(clone.transform.Find("home.floor").GetComponent<Renderer>().sharedMaterial.name, Is.EqualTo("Warm stoneware"));
                     Assert.That(world.transform.Find("home.floor").GetComponent<Renderer>().sharedMaterial, Is.SameAs(original));
