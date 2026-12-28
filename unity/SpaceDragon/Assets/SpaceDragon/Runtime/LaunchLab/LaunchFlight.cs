@@ -22,6 +22,8 @@ namespace SpaceDragon.LaunchLab
         private readonly Transform root;
         private readonly Camera camera;
         private readonly SphereCollider proxy;
+        private readonly Light orbitFill;
+        internal static bool OrbitPresentation => Environment.GetEnvironmentVariable("SD_LAUNCH_FIXES") == "1";
         private readonly RaycastHit[] hits = new RaycastHit[16];
         private readonly Vector3 centre;
         private Vector3 velocity;
@@ -44,9 +46,27 @@ namespace SpaceDragon.LaunchLab
             proxy.radius = 3.3f;
             proxy.isTrigger = true;
             proxy.enabled = false;
+            if (OrbitPresentation)
+            {
+                // Carry a soft sky bounce with the chase camera. Its short reach
+                // keeps the launch pad and the planet out of the light.
+                var fill = new GameObject("LaunchLab.OrbitBounce");
+                fill.transform.SetParent(root, false);
+                fill.transform.localPosition = new Vector3(-2, 5, -3);
+                orbitFill = fill.AddComponent<Light>();
+                orbitFill.type = LightType.Point;
+                orbitFill.color = new Color(.76f, .88f, 1f);
+                orbitFill.range = 15;
+                orbitFill.intensity = 42;
+                orbitFill.enabled = false;
+            }
         }
 
-        public void SetActive(bool active) { proxy.enabled = active; }
+        public void SetActive(bool active)
+        {
+            proxy.enabled = active;
+            if (orbitFill != null) orbitFill.enabled = active;
+        }
 
         public LaunchFlightSnapshot Capture() => new LaunchFlightSnapshot
         {
@@ -104,6 +124,13 @@ namespace SpaceDragon.LaunchLab
             animationTime += seconds;
             Vector3 focus = root.position + root.forward * 9;
             Vector3 desired = root.position - root.forward * 20 + Vector3.up * 7;
+            if (orbitFill != null)
+            {
+                // Compensate for distance travelled during the camera's lag.
+                // The handoff and replay still start from the exact captured pose.
+                focus = root.position + root.forward * 3;
+                desired = root.position - root.forward * 14 + Vector3.up * 5 + velocity / 3.5f;
+            }
             camera.transform.position = Vector3.Lerp(camera.transform.position, desired, 1 - Mathf.Exp(-3.5f * seconds));
             camera.transform.rotation = Quaternion.Slerp(camera.transform.rotation, Quaternion.LookRotation(focus - camera.transform.position, Vector3.up), 1 - Mathf.Exp(-4 * seconds));
         }

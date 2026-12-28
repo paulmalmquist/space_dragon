@@ -2,6 +2,7 @@ using System;
 using System.IO;
 using System.Linq;
 using SpaceDragon.FirstContact;
+using SpaceDragon.Look.Editor;
 using UnityEditor;
 using UnityEditor.Build;
 using UnityEditor.Build.Reporting;
@@ -22,6 +23,8 @@ namespace SpaceDragon.Editor
         const string Surfaces = "Assets/SpaceDragon/Imported/Surfaces";
         const string SkyPath = "Assets/SpaceDragon/Imported/daylight.hdr";
         const string PipelinePath = Generated + "/FirstContactURP.asset";
+        static PhotorealLook Look => PhotorealLook.House;
+        public static string SelectedPipelinePath => Look.Asset(Generated + "/FirstContactURP");
 
         [MenuItem("Space Dragon/Generate First Contact candidate")]
         public static void Setup()
@@ -32,7 +35,7 @@ namespace SpaceDragon.Editor
             EnsureFolder(Generated);
             AssetDatabase.Refresh(ImportAssetOptions.ForceSynchronousImport);
             ConfigurePlayer();
-            ConfigurePipeline();
+            using var lookScope = ConfigurePipeline();
             ConfigureTextureImports();
             // Import again after assigning URP, so glTFast selects URP materials.
             AssetDatabase.ImportAsset(PodPath, ImportAssetOptions.ForceUpdate | ImportAssetOptions.ForceSynchronousImport);
@@ -140,6 +143,7 @@ namespace SpaceDragon.Editor
             var reflection = ConfigureLighting();
             var experience = new GameObject("FirstContactCandidate").AddComponent<FirstContactExperience>();
             experience.Configure(controller, pod.transform, lid, camera, pod.GetComponentInChildren<Animator>(), clip);
+            SpaceDragon.NightShift.Editor.NightShiftBuilder.Attach(experience.gameObject, "home.");
             experience.ConfigureReflectionProbe(reflection);
             var pose = SpaceDragon.Playground.Editor.LukePlaygroundProject.TryDressContactPlayer(
                 player.transform, capsule.GetComponent<Renderer>(), signalScreen.transform, pod.transform, lid);
@@ -147,6 +151,10 @@ namespace SpaceDragon.Editor
 
             EditorSceneManager.MarkSceneDirty(scene);
             if (!EditorSceneManager.SaveScene(scene, ScenePath)) throw new IOException("Failed to save generated scene.");
+            if (Look.Enabled)
+                AdaptiveProbeBake.Generate(scene, camera, environment.gameObject,
+                    new[] { new Bounds(new Vector3(-6, 2, 2), new Vector3(36, 6, 17)) },
+                    clone => ContactHouseBake.Dress(experience.transform, clone));
             EditorBuildSettings.scenes = new[] { new EditorBuildSettingsScene(ScenePath, true) };
             AssetDatabase.SaveAssets();
             WriteSetupReceipt(pod, clip, emissionCorrections, pose != null);
@@ -184,7 +192,7 @@ namespace SpaceDragon.Editor
             EditorSettings.serializationMode = SerializationMode.ForceText;
         }
 
-        static void ConfigurePipeline()
+        static IDisposable ConfigurePipeline()
         {
             var rendererPath = Generated + "/FirstContactRenderer.asset";
             var renderer = AssetDatabase.LoadAssetAtPath<UniversalRendererData>(rendererPath);
@@ -215,6 +223,26 @@ namespace SpaceDragon.Editor
             QualitySettings.renderPipeline = pipeline;
             EditorUtility.SetDirty(renderer);
             EditorUtility.SetDirty(pipeline);
+            return Look.Enabled ? new HouseLookScope(Look.Pipeline(pipeline, renderer, Generated + "/FirstContact")) : null;
+        }
+
+        // A single-scene load can unload the inactive base asset. Resolve the
+        // foundation by path on exit so later generators always get Forward.
+        sealed class HouseLookScope : IDisposable
+        {
+            readonly UniversalRenderPipelineAsset owned;
+            public HouseLookScope(UniversalRenderPipelineAsset pipeline)
+            {
+                owned = pipeline ?? throw new InvalidDataException("Missing generated house look.");
+                GraphicsSettings.defaultRenderPipeline = owned;
+                QualitySettings.renderPipeline = owned;
+            }
+            public void Dispose()
+            {
+                var original = AssetDatabase.LoadAssetAtPath<UniversalRenderPipelineAsset>(PipelinePath);
+                if (GraphicsSettings.defaultRenderPipeline == owned) GraphicsSettings.defaultRenderPipeline = original;
+                if (QualitySettings.renderPipeline == owned) QualitySettings.renderPipeline = original;
+            }
         }
 
         static SerializedProperty RequiredProperty(SerializedObject target, string name)
@@ -298,13 +326,23 @@ namespace SpaceDragon.Editor
             reflection.nearClipPlane = .05f;
             reflection.farClipPlane = 80;
             reflection.importance = 100;
+            if (Look.Enabled)
+            {
+                reflection.importance = 0;
+                RoomProbe("Lounge", -4, 0, 7, 6);
+                RoomProbe("Dining", -10.45f, -1.45f, 5.9f, 3.1f);
+                RoomProbe("Kitchen", -10.45f, 1.55f, 5.9f, 2.9f);
+                RoomProbe("Entry", -15.4f, 0, 4, 6);
+                RoomProbe("Garage", -13.9f, 6, 7, 6);
+            }
             RenderSettings.fog = true;
             RenderSettings.fogMode = FogMode.Linear;
             RenderSettings.fogStartDistance = 11;
             RenderSettings.fogEndDistance = 38;
             RenderSettings.fogColor = new Color(.025f, .048f, .07f);
-            var profile = AssetDatabase.LoadAssetAtPath<VolumeProfile>(Generated + "/HomeNight.asset");
-            if (profile == null) { profile = ScriptableObject.CreateInstance<VolumeProfile>(); AssetDatabase.CreateAsset(profile, Generated + "/HomeNight.asset"); }
+            string profilePath = Look.Asset(Generated + "/HomeNight");
+            var profile = AssetDatabase.LoadAssetAtPath<VolumeProfile>(profilePath);
+            if (profile == null) { profile = ScriptableObject.CreateInstance<VolumeProfile>(); AssetDatabase.CreateAsset(profile, profilePath); }
             var tone = GetVolume<Tonemapping>(profile);
             tone.mode.Override(TonemappingMode.ACES);
             var color = GetVolume<ColorAdjustments>(profile);
@@ -314,11 +352,29 @@ namespace SpaceDragon.Editor
             bloom.threshold.Override(1.1f);
             bloom.intensity.Override(.15f);
             bloom.scatter.Override(.5f);
+            Look.Grade(profile, moon);
             var volume = new GameObject("HomeNight.graded-volume").AddComponent<Volume>();
             volume.isGlobal = true;
             volume.sharedProfile = profile;
             EditorUtility.SetDirty(profile);
             return reflection;
+        }
+
+        static void RoomProbe(string room, float x, float z, float width, float depth)
+        {
+            var probe = new GameObject("HomeNight.Reflection." + room).AddComponent<ReflectionProbe>();
+            probe.transform.position = new Vector3(x, 1.4f, z);
+            probe.size = new Vector3(width + .4f, 3.2f, depth + .4f);
+            probe.blendDistance = .45f;
+            probe.boxProjection = true;
+            probe.importance = 10;
+            probe.nearClipPlane = .08f;
+            probe.farClipPlane = 18;
+            probe.mode = ReflectionProbeMode.Realtime;
+            probe.refreshMode = ReflectionProbeRefreshMode.OnAwake;
+            probe.timeSlicingMode = ReflectionProbeTimeSlicingMode.IndividualFaces;
+            probe.resolution = 128;
+            probe.hdr = true;
         }
 
         static T GetVolume<T>(VolumeProfile profile) where T : VolumeComponent
@@ -453,6 +509,8 @@ namespace SpaceDragon.Editor
             if (EditorUserBuildSettings.activeBuildTarget != target)
                 throw new InvalidOperationException("Launch Unity with -buildTarget " + (target == BuildTarget.WebGL ? "WebGL" : "Win64") + " before this entry point; no mid-method domain reload is permitted.");
             Setup();
+            using var lookScope = Look.Enabled
+                ? new HouseLookScope(AssetDatabase.LoadAssetAtPath<UniversalRenderPipelineAsset>(SelectedPipelinePath)) : null;
             Directory.CreateDirectory(target == BuildTarget.WebGL ? output : Path.GetDirectoryName(output));
             var report = BuildPipeline.BuildPlayer(new BuildPlayerOptions { scenes = new[] { ScenePath }, target = target,
                 locationPathName = output, options = BuildOptions.StrictMode });

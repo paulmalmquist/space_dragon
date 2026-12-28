@@ -57,6 +57,23 @@ namespace SpaceDragon.Traversal
             return rate / duration;
         }
 
+        // First Contact measures actual controller travel. Let stride phase
+        // stop even while the walking pose is still fading back to idle.
+        public static double ContactCyclesPerSecond(double[] weights, double speed)
+        {
+            if (!(speed > 0) || !TraversalGeometry.Finite(speed)) return 0;
+            double moving = 0, distance = 0, duration = 0;
+            for (int i = 1; i < ClipCount; i++)
+            {
+                double time = weights[i] * PersonMotionData.ClipDurations[i];
+                moving += weights[i];
+                duration += time;
+                distance += time * PersonMotionData.ClipSpeeds[i];
+            }
+            if (moving <= 1e-6) return 0;
+            return moving * Math.Min(speed / distance, PersonMotionData.MaxStrideRate / duration);
+        }
+
         /// <summary>How far the hips drop for a landing envelope in [0, 1]; keeps the feet planted.</summary>
         public static double CrouchDrop(double envelope)
         {

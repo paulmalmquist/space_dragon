@@ -178,8 +178,11 @@ namespace SpaceDragon.TownDrive.Editor
             TownDriveJson.Load(mapped); // Fail setup here rather than halfway through a player run.
             runtime.ConfigureMappedRoad(mapped, mappedStucco);
             runtime.ConfigurePipeline(pipeline);
+            if (SpaceDragon.NightShift.Editor.NightShiftBuilder.Attach(runtime.gameObject, "traffic."))
+                runtime.ConfigureParkedModels(parkedRoot.transform, manifest.parkedVehicles.Select(p => p.kind).ToArray());
 
             EditorSceneManager.SaveScene(scene, ScenePath);
+            BakeStreet(camera, world, data.route.samples);
             pipelineScope.Dispose();
             AssetDatabase.SaveAssets();
             var differences = SharedDifferences(sharedBefore);

@@ -3,6 +3,50 @@ using UnityEngine;
 
 namespace SpaceDragon.TownDrive.Runtime
 {
+    // Applied only to flat-screen walking and road chase targets. Never
+    // let the camera lag behind the physical driver eye or an authored cut.
+    internal struct TownDriveCameraSpring
+    {
+        private TownDriveCameraFrame current;
+        private Vector3 velocity;
+        private float pitchRate, yawRate, lensRate;
+        private bool ready;
+
+        public TownDriveCameraFrame Follow(TownDriveCameraFrame target, float dt, bool paused, bool cut)
+        {
+            if (!ready || cut)
+            {
+                this = default;
+                ready = true;
+                return current = target;
+            }
+            if (paused || dt <= 0) return current;
+            dt = Mathf.Min(.1f, dt);
+            const float settle = .075f;
+            current.position = Vector3.SmoothDamp(current.position, target.position, ref velocity, settle, Mathf.Infinity, dt);
+            var aim = target.rotation.eulerAngles;
+            var prior = current.rotation.eulerAngles;
+            float pitch = Mathf.SmoothDampAngle(prior.x, aim.x, ref pitchRate, settle, Mathf.Infinity, dt);
+            float yaw = Mathf.SmoothDampAngle(prior.y, aim.y, ref yawRate, settle, Mathf.Infinity, dt);
+            current.rotation = Quaternion.Euler(pitch, yaw, 0);
+            current.fieldOfView = Mathf.SmoothDamp(current.fieldOfView, target.fieldOfView, ref lensRate, settle, Mathf.Infinity, dt);
+            return current;
+        }
+
+        // At the front door and the store a player can board without first
+        // coming to rest. Fade the last walking lag into the authored motion
+        // well before the head ducks under the door frame.
+        public TownDriveCameraFrame Board(TownDriveCameraFrame target, float dt, bool paused, float elapsed)
+        {
+            var result = Follow(target, dt, paused, false);
+            float t = Mathf.SmoothStep(0, 1, elapsed / .2f);
+            result.position = Vector3.Lerp(result.position, target.position, t);
+            result.rotation = Quaternion.Slerp(result.rotation, target.rotation, t);
+            result.fieldOfView = Mathf.Lerp(result.fieldOfView, target.fieldOfView, t);
+            return result;
+        }
+    }
+
     public struct TownDriveCameraFrame
     {
         public Vector3 position;

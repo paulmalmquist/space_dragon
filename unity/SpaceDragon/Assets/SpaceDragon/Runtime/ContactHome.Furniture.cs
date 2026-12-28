@@ -49,6 +49,22 @@ namespace SpaceDragon.FirstContact
             return anchor.gameObject;
         }
 
+        // Retain the shared floor pivots and restore both shelves if either fails.
+        internal void ApplyTrialFurniture(NightShiftModels models)
+        {
+            RestoreFurniture();
+            foreach (var item in furniture)
+            {
+                if (item.Anchor == null || !models.Has(item.Anchor.name)) continue;
+                if (!models.ApplyFurniture(item.Anchor.name, item.Anchor, item.Original, ref item.Current))
+                {
+                    RestoreFurniture();
+                    Debug.LogWarning("SPACE_DRAGON_MODEL_FALLBACK " + item.Anchor.name);
+                    return;
+                }
+            }
+        }
+
         private void RestoreFurniture()
         {
             foreach (var item in furniture)

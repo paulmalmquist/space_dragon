@@ -5,7 +5,7 @@ using Object = UnityEngine.Object;
 namespace SpaceDragon.FirstContact
 {
     /// <summary>
-    /// Opt-in presentation only. No scene hooks, implicit asset lookup or game state.
+    /// Opt-in presentation only. No implicit asset lookup or game state.
     /// Give each instance its own handle, even when two anchors share a slot.
     /// </summary>
     public static class NightShiftSlots
@@ -13,6 +13,7 @@ namespace SpaceDragon.FirstContact
         public sealed class Swap : IDisposable
         {
             private GameObject model;
+            public GameObject Model => model;
             private readonly Renderer[] originals;
 
             internal Swap(GameObject model, Renderer[] originals)

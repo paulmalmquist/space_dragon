@@ -59,6 +59,9 @@ try {
     }
   }
   $arguments = @('-batchmode','-nographics','-projectPath',$ProjectPath,'-logFile',$logPath)
+  if ($Action -ne 'TestScene' -and $env:SD_TOWN_LOOK -in @('full','lite')) {
+    $arguments = $arguments | Where-Object { $_ -ne '-nographics' }
+  }
   if ($Action -eq 'TestScene') {
     $arguments += @('-runTests','-testPlatform','EditMode','-assemblyNames','SpaceDragon.TownDrive.Scene.Tests','-testResults',$testPath)
   } else {

@@ -40,6 +40,7 @@
     <Compile Include="$(DogfightRuntime)/../NightShift/*.cs" Link="NightShift/%(Filename)%(Extension)" />
     <Compile Include="$(DogfightRuntime)/../OfflineFilm/*.cs" Link="OfflineFilm/%(Filename)%(Extension)" />
     <Compile Include="$(DogfightRuntime)/*.cs" Link="Runtime/%(Filename)%(Extension)" />
+    <Compile Include="$(DogfightRuntime)/../NightShift*.cs" Link="Runtime/%(Filename)%(Extension)" />
     <Compile Remove="$(DogfightRuntime)/DogfightAssetInspection.cs" />
     <Compile Include="$(DogfightTests)/*.cs" Link="Tests/%(Filename)%(Extension)" />
     <Compile Remove="$(DogfightTests)/OscarFullWeightMeshTests.cs;$(DogfightTests)/OscarCompressedTextureTests.cs;$(DogfightTests)/ControllerInputTests.cs" />

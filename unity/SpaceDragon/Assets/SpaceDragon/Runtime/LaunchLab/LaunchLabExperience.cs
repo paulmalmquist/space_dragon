@@ -100,6 +100,7 @@ namespace SpaceDragon.LaunchLab
         private string initializationError = "";
         private int cameraFrame;
         private float transitionCover;
+        private readonly bool blendLaunch = LaunchFlight.OrbitPresentation;
         private bool reducedMotion;
         private bool showMeasurements;
         private GUIStyle headingStyle, hintStyle;
@@ -401,7 +402,11 @@ namespace SpaceDragon.LaunchLab
             if (session.VideoFallback || session.Phase == LaunchPhase.Handoff || session.Phase == LaunchPhase.Flight || session.Phase == LaunchPhase.Failed ||
                 (session.Phase == LaunchPhase.Timeline && session.SequenceTime >= LaunchSession.VideoEnd))
             {
-                if (video != null) { transitionCover = 0.2f; DisposeVideo(); }
+                if (video != null)
+                {
+                    transitionCover = blendLaunch && !session.VideoFallback ? 0 : 0.2f;
+                    DisposeVideo();
+                }
             }
             if (session.Phase == LaunchPhase.Timeline || session.Phase == LaunchPhase.PreparingVideo || session.Phase == LaunchPhase.PlayingVideo || session.Phase == LaunchPhase.Handoff)
             {
@@ -627,8 +632,20 @@ namespace SpaceDragon.LaunchLab
         {
             if (session.Phase == LaunchPhase.PlayingVideo && video != null && session.VideoFirstFrame && video.texture != null)
             {
-                GUI.DrawTexture(new Rect(0, 0, Screen.width, Screen.height), Texture2D.blackTexture);
-                GUI.DrawTexture(new Rect(0, 0, Screen.width, Screen.height), video.texture, ScaleMode.ScaleToFit, false);
+                var screen = new Rect(0, 0, Screen.width, Screen.height);
+                var tint = GUI.color;
+                if (blendLaunch)
+                {
+                    // Timeline is already evaluating the matched pose underneath.
+                    // The media clock stops with pause and restarts on replay.
+                    double remaining = LaunchSession.VideoEnd - session.SequenceTime;
+                    float opacity = Mathf.SmoothStep(0, 1, (float)Math.Min(session.MediaTime, remaining) / .32f);
+                    GUI.color = new Color(tint.r, tint.g, tint.b, tint.a * opacity);
+                    if (opacity >= 1) GUI.DrawTexture(screen, Texture2D.blackTexture);
+                }
+                else GUI.DrawTexture(screen, Texture2D.blackTexture);
+                GUI.DrawTexture(screen, video.texture, ScaleMode.ScaleToFit, blendLaunch);
+                GUI.color = tint;
             }
             if (transitionCover > 0) GUI.DrawTexture(new Rect(0, 0, Screen.width, Screen.height), Texture2D.blackTexture);
             if (hideInterface && initialized && !session.Paused && session.Phase != LaunchPhase.Failed) return;

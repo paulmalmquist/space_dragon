@@ -141,6 +141,7 @@ namespace SpaceDragon.Dogfight
             ReleaseBlastHulls();
             foreach(var enemy in enemies){enemy.RoleVisual?.Dispose();Destroy(enemy.Visual.gameObject);}
             enemies.Clear();
+            TryGetComponent<FirstContact.NightShiftModels>(out var night);
             var roles=specifiedRoles??waveState.CurrentRoles;
             for(int i=0;i<roles.Length;i++)
             {
@@ -148,6 +149,10 @@ namespace SpaceDragon.Dogfight
                 var obj = replaced
                     ? MountFighter(fighter)
                     : dronePrefab != null ? Instantiate(dronePrefab) : GameObject.CreatePrimitive(PrimitiveType.Cube);
+                // Both hulls face -Z. Keep the existing role attachments and 3x visual scale.
+                if (!replaced && night != null && dronePrefab != null && roles[i] == EnemyRole.Fighter)
+                    night.Apply("dogfight.fighter", obj.transform, new Vector3(0, -.43f, .03f),
+                        0, obj.GetComponentsInChildren<MeshRenderer>(true));
                 obj.name="LAB PLACEHOLDER "+roles[i]+" "+(enemySequence+1);obj.transform.localScale=Vector3.one*3;
                 foreach(var collider in obj.GetComponentsInChildren<Collider>())Destroy(collider);
                 var state=new EnemyRoleState(roles[i],tuning);

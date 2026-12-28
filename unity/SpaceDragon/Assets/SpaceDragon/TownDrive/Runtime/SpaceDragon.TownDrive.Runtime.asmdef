@@ -1,6 +1,6 @@
 {
   "name": "SpaceDragon.TownDrive.Runtime",
   "rootNamespace": "SpaceDragon.TownDrive.Runtime",
-  "references": ["SpaceDragon.OfflineFilm", "SpaceDragon.TownDrive.Core", "SpaceDragon.TownDrive.Unity", "SpaceDragon.NightShift", "Unity.InputSystem", "Unity.RenderPipelines.Universal.Runtime"],
+  "references": ["SpaceDragon.OfflineFilm", "SpaceDragon.TownDrive.Core", "SpaceDragon.TownDrive.Unity", "SpaceDragon.NightShift", "SpaceDragon.FirstContact", "Unity.InputSystem", "Unity.RenderPipelines.Universal.Runtime"],
   "autoReferenced": true
 }

@@ -94,7 +94,7 @@ namespace SpaceDragon.FirstContact
                 walkHeading = Mathf.Atan2(heading.x, heading.z) * Mathf.Rad2Deg;
                 walk.Move(heading.x * 6.9f * seconds, -heading.z * 6.9f * seconds);
             }
-            home.FramePlan(walk, walkYaw, walkPitch, walkHeading, walkWide);
+            if (!movement.SmoothFollow) home.FramePlan(walk, walkYaw, walkPitch, walkHeading, walkWide);
         }
 
         private GUIStyle walkTitle, walkGuide;

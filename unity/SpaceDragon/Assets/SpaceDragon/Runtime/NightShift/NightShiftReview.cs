@@ -32,20 +32,42 @@ namespace SpaceDragon
             public int version = 0, fallback = 0, previous = 0;
         }
 
-        public static int Version(string json, string name)
+        private static Manifest Read(string json)
         {
             var list = JsonUtility.FromJson<Manifest>(json);
-            if (list == null || !list.enabled || list.slots == null || list.slots.Length != Sizes.Count) return 0;
+            if (list?.slots == null || list.slots.Length != Sizes.Count) return null;
             var seen = new HashSet<string>(StringComparer.Ordinal);
-            int version = 0;
+            foreach (var entry in list.slots)
+                if (entry == null || string.IsNullOrEmpty(entry.name) || !Sizes.ContainsKey(entry.name) ||
+                    !seen.Add(entry.name) || entry.fallback != 0 || entry.version < 0 || entry.previous < 0) return null;
+            return list;
+        }
+
+        public static int Version(string json, string name)
+        {
+            var list = Read(json);
+            if (list == null || !list.enabled) return 0;
+            foreach (var entry in list.slots) if (entry.name == name) return entry.version;
+            return 0;
+        }
+
+#if UNITY_EDITOR
+        // Scene generation only. Only the explicit all-on comparison overrides
+        // the saved selections. Other builds respect off and per-slot rollback.
+        public static string ForScene(string json, string prefix, List<string> selected, bool trial)
+        {
+            var list = Read(json);
+            if (list == null || (prefix != "home." && prefix != "traffic." && prefix != "dogfight.")) return null;
+            if (trial) list.enabled = true;
             foreach (var entry in list.slots)
             {
-                if (entry == null || string.IsNullOrEmpty(entry.name) || !Sizes.ContainsKey(entry.name) ||
-                    !seen.Add(entry.name) || entry.fallback != 0 || entry.version < 0 || entry.previous < 0) return 0;
-                if (entry.name == name) version = entry.version;
+                bool supported = trial || (list.enabled && entry.version == 1);
+                entry.version = supported && entry.name.StartsWith(prefix, StringComparison.Ordinal) ? 1 : 0;
+                if (entry.version == 1) selected.Add(entry.name);
             }
-            return version;
+            return JsonUtility.ToJson(list);
         }
+#endif
 
         public static bool Known(string slot) => slot != null && Sizes.ContainsKey(slot);
 

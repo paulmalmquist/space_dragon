@@ -1,5 +1,7 @@
 using System;
 using System.IO;
+using System.Collections.Generic;
+using SpaceDragon.Look.Editor;
 using UnityEditor;
 using UnityEngine;
 using UnityEngine.Rendering;
@@ -72,17 +74,41 @@ namespace SpaceDragon.TownDrive.Editor
             reflection.boxProjection = false;
             reflection.intensity = 1;
 
-            var profilePath = Generated + "/DaylightVolume.asset";
+            var profilePath = Look.Asset(Generated + "/DaylightVolume");
             var profile = AssetDatabase.LoadAssetAtPath<VolumeProfile>(profilePath);
             if (profile == null) { profile = ScriptableObject.CreateInstance<VolumeProfile>(); AssetDatabase.CreateAsset(profile, profilePath); }
             Component<Tonemapping>(profile).mode.Override(TonemappingMode.ACES);
             var grade = Component<ColorAdjustments>(profile);
             grade.postExposure.Override(.25f);
             grade.contrast.Override(5);
+            Look.Grade(profile, sun);
             var volume = new GameObject("TownDrive.Daylight.Grade").AddComponent<Volume>();
             volume.isGlobal = true;
             volume.sharedProfile = profile;
             EditorUtility.SetDirty(profile);
+        }
+
+        static void BakeStreet(Camera camera, GameObject world, RouteSample[] samples)
+        {
+            if (!Look.Enabled) return;
+            // Follow the mapped route in short overlapping runs. Avoid subdividing
+            // the empty land inside the loop or the kilometre-scale sky probe.
+            var runs = new List<Bounds>();
+            var start = samples[0];
+            Vector3 Center(RouteSample sample) => new Vector3((float)sample.x, 3, (float)sample.z);
+            var bounds = new Bounds(Center(start), Vector3.zero);
+            foreach (var sample in samples)
+            {
+                bounds.Encapsulate(Center(sample));
+                if (sample.s - start.s < 72) continue;
+                bounds.Expand(new Vector3(38, 8, 38));
+                runs.Add(bounds);
+                start = sample;
+                bounds = new Bounds(Center(start), Vector3.zero);
+            }
+            bounds.Expand(new Vector3(38, 8, 38));
+            runs.Add(bounds);
+            AdaptiveProbeBake.Generate(world.scene, camera, world, runs);
         }
 
         static T Component<T>(VolumeProfile profile) where T : VolumeComponent

@@ -224,6 +224,18 @@ namespace SpaceDragon.TownDrive.Runtime
         }
         public DrivePose Presentation() => Garden != null ? State.Pose()
             : DrivePresentation.Interpolate(Previous,State,Accumulator/DriveSimulation.StepSeconds,Paused);
+
+        // Sample the authored lane at the same fractional tick as the road.
+        // The fixed-step clock and checkpoint stay authoritative.
+        public double PresentationLag => Paused ? 0 : Math.Max(0, DriveSimulation.StepSeconds - Accumulator);
+        public DrivePose PresentLot(out double steering)
+        {
+            steering = LotSteer;
+            if (!LotDrive || Paused) return LotPose;
+            var lane = Reboarding ? departure : approach;
+            double time = Reboarding ? BoardSeconds - BoardDuration : ArrivalSeconds;
+            return lane.At(time - PresentationLag, out steering);
+        }
     }
     /// <summary>Screen space for the route, pause target and the current action.</summary>
     public readonly struct TownDriveHudLayout

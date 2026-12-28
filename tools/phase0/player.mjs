@@ -119,7 +119,21 @@ export function requirePassed(routes, errors, folder) {
     'Review driver failure. See '+folder);
 }
 
-async function play(id, mode) {
+// Report a fixed minute of interactive frames as well as the entire route.
+// The frame crossing 60 seconds belongs to the sample. Keep cuts separate.
+export function qualitySample(frames) {
+  let end = 0, elapsed = 0;
+  while (end < frames.length && elapsed < 60000) elapsed += frames[end++];
+  assert(elapsed >= 60000, 'The quality sample needs a minute of play');
+  function stats(values) {
+    const {count, seconds, fps, p95, p99, worst, over33} = summarize(values);
+    const tail = [...values].sort((a,b) => b - a).slice(0, Math.ceil(count / 100));
+    return {count, seconds, fps, p95, p99, worst, over33, slowestPercentMean:tail.reduce((a,b)=>a+b,0)/tail.length};
+  }
+  return {minute:stats(frames.slice(0,end)), route:stats(frames)};
+}
+
+async function play(id, mode, qualityRun = false) {
   assert(process.platform==='win32' && Object.hasOwn(drivers,id),'Use a Windows scene ID. OrbitLab runs with LaunchLab.');
   assert(['time','film','reload'].includes(mode));
   assert(mode!=='reload' || id==='FirstContact');
@@ -144,7 +158,9 @@ async function play(id, mode) {
   const takes = join(root,'Logs',report.runId);
   mkdirSync(takes,{recursive:true});
   const folder = mkdtempSync(join(takes,id+'-'+mode+'-'));
-  const args = ['-logFile',join(folder,'player.log'),'-screen-fullscreen','0','-screen-width','1280','-screen-height','720',
+  if (qualityRun) assert(['FirstContact','TownDrive'].includes(id));
+  const args = ['-logFile',join(folder,'player.log'),'-screen-fullscreen','0',
+    '-screen-width',qualityRun?'1366':'1280','-screen-height',qualityRun?'768':'720',
     '-phase0Probe',...drivers[id]];
   if (mode==='film') args.push('-phase0Film');
   if (mode==='reload') args.push('-phase0Reload');
@@ -157,6 +173,7 @@ async function play(id, mode) {
   assert.equal(status,0,'Player failed. Check '+folder);
   const run = load(join(folder,'run.json'));
   assert(run.complete && run.guid && run.recording===(mode==='film'));
+  if (qualityRun) assert.equal(run.resolution,'1366x768');
   if (info.buildGuid) assert.equal(info.buildGuid.replaceAll('-','').toLowerCase(),run.guid.replaceAll('-','').toLowerCase());
   const csv = readFileSync(join(folder,'intervals.csv'),'utf8');
   const logs = ['player.log','run.json','intervals.csv'].map(name=>join(folder,name).slice(root.length+1).replaceAll('\\','/'));
@@ -181,6 +198,11 @@ async function play(id, mode) {
         ...intervals(scene,csv),checks,issues,logs};
       const path = join(root,'Performance',scene+'.json');
       save(path,data);
+      if (qualityRun) {
+        const result = qualitySample(data.frames);
+        save(join(folder,'quality.json'),result);
+        console.log(scene, result);
+      }
       row.timingSha256 = sha(path);
       const {fps,median,p95,p99,count,seconds} = summarize(data.frames);
       console.log(scene,{fps,median,p95,p99,count,seconds});
@@ -193,4 +215,4 @@ async function play(id, mode) {
   requirePassed(routes,errors,folder);
   if (mode==='film') encode(folder,run,csv.trim().split(/\r?\n/),id);
 }
-if (import.meta.main) await play(process.argv[2],process.argv[3]);
+if (import.meta.main) await play(process.argv[2],process.argv[3],process.argv[4]==='--quality');

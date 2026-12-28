@@ -2,6 +2,7 @@ using System;
 using System.IO;
 using System.Linq;
 using System.Reflection;
+using SpaceDragon.Look.Editor;
 using UnityEditor;
 using UnityEngine;
 using UnityEngine.Rendering;
@@ -11,8 +12,9 @@ namespace SpaceDragon.TownDrive.Editor
 {
     public static partial class TownDriveProject
     {
-        public const string PipelinePath = Generated + "/TownDriveURP.asset";
-        public const string RendererPath = Generated + "/TownDriveRenderer.asset";
+        static PhotorealLook Look => PhotorealLook.Town;
+        public static string PipelinePath => Look.Asset(Generated + "/TownDriveURP");
+        public static string RendererPath => Look.Asset(Generated + "/TownDriveRenderer");
         const string BasePipelinePath = "Assets/SpaceDragon/Generated/FirstContactURP.asset";
 
         static UniversalRenderPipelineAsset PreparePipeline()
@@ -26,14 +28,16 @@ namespace SpaceDragon.TownDrive.Editor
             if (rendererSource.rendererFeatures.Count != 0)
                 throw new InvalidDataException("Base renderer gained feature subassets; review ownership before cloning.");
 
-            var renderer = AssetDatabase.LoadAssetAtPath<UniversalRendererData>(RendererPath);
-            if (renderer == null) { renderer = UnityEngine.Object.Instantiate(rendererSource); AssetDatabase.CreateAsset(renderer, RendererPath); }
+            const string baseRenderer = Generated + "/TownDriveRenderer.asset";
+            const string basePipeline = Generated + "/TownDriveURP.asset";
+            var renderer = AssetDatabase.LoadAssetAtPath<UniversalRendererData>(baseRenderer);
+            if (renderer == null) { renderer = UnityEngine.Object.Instantiate(rendererSource); AssetDatabase.CreateAsset(renderer, baseRenderer); }
             else EditorUtility.CopySerialized(rendererSource, renderer);
             renderer.name = "TownDriveRenderer";
             EditorUtility.SetDirty(renderer);
 
-            var pipeline = AssetDatabase.LoadAssetAtPath<UniversalRenderPipelineAsset>(PipelinePath);
-            if (pipeline == null) { pipeline = UnityEngine.Object.Instantiate(source); AssetDatabase.CreateAsset(pipeline, PipelinePath); }
+            var pipeline = AssetDatabase.LoadAssetAtPath<UniversalRenderPipelineAsset>(basePipeline);
+            if (pipeline == null) { pipeline = UnityEngine.Object.Instantiate(source); AssetDatabase.CreateAsset(pipeline, basePipeline); }
             else EditorUtility.CopySerialized(source, pipeline);
             pipeline.name = "TownDriveURP";
             var settings = new SerializedObject(pipeline);
@@ -50,7 +54,7 @@ namespace SpaceDragon.TownDrive.Editor
             pipeline.msaaSampleCount = 4;
             pipeline.supportsHDR = true;
             EditorUtility.SetDirty(pipeline);
-            return pipeline;
+            return Look.Pipeline(pipeline, renderer, Generated + "/TownDrive");
         }
 
         // Opening a single scene can unload a previous pipeline even though a

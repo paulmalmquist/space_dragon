@@ -14,6 +14,7 @@ namespace SpaceDragon.Playground
         public float yaw;
         public HeroMode mode;
         public Vector3 velocity;
+        internal bool contactMotion;
         public HeroEvent events;
         public float impact;
         public bool hasAnchor;
@@ -84,6 +85,9 @@ namespace SpaceDragon.Playground
         private float glance, nod, gesture;
         private float blink, nextBlink = 2.2f;
         private uint blinkSeed = 7;
+        private Transform plantedFoot;
+        private Vector3 plantedAt, plantOffset;
+        private float plantLift;
 
         public bool Bound => bound;
         public float Swing => swing;
@@ -230,16 +234,23 @@ namespace SpaceDragon.Playground
             // Loop weights follow ground speed; in the air the legs settle to the standing loop.
             if (grounded) PersonMotion.LocomotionWeights(planar, wanted);
             else { wanted[0] = 1; wanted[1] = wanted[2] = wanted[3] = 0; }
+            // The house stand-in reaches 95% of the next pose in 0.20 seconds.
+            double blendRate = !grounded ? PersonMotionData.AirBlendRate : frame.contactMotion ? 15 : PersonMotionData.BlendRate;
             double total = 0;
             for (int index = 0; index < weights.Length; index++)
             {
-                weights[index] = snap ? wanted[index] : PersonMotion.Damp(weights[index], wanted[index], grounded ? PersonMotionData.BlendRate : PersonMotionData.AirBlendRate, dt);
+                weights[index] = snap ? wanted[index] : PersonMotion.Damp(weights[index], wanted[index], blendRate, dt);
                 total += weights[index];
             }
             for (int index = 0; index < weights.Length; index++) weights[index] /= total;
             float idleDuration = library.clips[0].duration;
             idleTime = Mathf.Repeat(idleTime + dt, idleDuration);
-            if (grounded) stride = Mathf.Repeat(stride + dt * (float)PersonMotion.StrideCyclesPerSecond(weights, planar), 1);
+            if (grounded)
+            {
+                double cycles = frame.contactMotion ? PersonMotion.ContactCyclesPerSecond(weights, planar)
+                    : PersonMotion.StrideCyclesPerSecond(weights, planar);
+                stride = Mathf.Repeat(stride + dt * (float)cycles, 1);
+            }
 
             if ((frame.events & HeroEvent.Land) != 0) squash = Mathf.Min(1, 0.4f + frame.impact / 20);
             squash = Mathf.Max(0, squash - dt * (float)PersonMotionData.LandRecover);
@@ -349,6 +360,7 @@ namespace SpaceDragon.Playground
                 float sole = Mathf.Min(heel, Mathf.Min(leftToe.position.y, rightToe.position.y)) - frame.position.y;
                 float support = 1 - (float)(weights[2] + weights[3]) * Mathf.SmoothStep(0, 1, (sole - 0.025f) / 0.055f);
                 body.localPosition -= Vector3.up * (Mathf.Clamp(sole, -0.045f, 0.035f) * support);
+                if (frame.contactMotion) PlantShoe(frame.position, snap, dt);
             }
             PresentAttention(frame, right, ahead, planar, dt, snap, grounded, idleDuration);
 

@@ -315,6 +315,7 @@ namespace SpaceDragon.Dogfight.Editor
             Directory.CreateDirectory("Builds");
             File.WriteAllText("Builds/dogfight-combat-tuning.json", JsonUtility.ToJson(tuning, true));
             var host = new GameObject("DogfightEncounter").AddComponent<DogfightEncounter>();
+            SpaceDragon.NightShift.Editor.NightShiftBuilder.Attach(host.gameObject, "dogfight.");
             host.UseAuthoredArmor = true; // Both candidates own their surfaces; no generated armor overlay.
             host.UseOrganicDragon = organic;
             host.UseSpacecraftDragon = oscar;

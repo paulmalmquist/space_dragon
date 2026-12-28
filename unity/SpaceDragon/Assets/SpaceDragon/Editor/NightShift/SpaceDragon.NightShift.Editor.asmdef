@@ -1,0 +1,7 @@
+{
+  "name": "SpaceDragon.NightShift.Editor",
+  "rootNamespace": "SpaceDragon.NightShift.Editor",
+  "references": ["SpaceDragon.FirstContact", "SpaceDragon.NightShift"],
+  "includePlatforms": ["Editor"],
+  "autoReferenced": true
+}

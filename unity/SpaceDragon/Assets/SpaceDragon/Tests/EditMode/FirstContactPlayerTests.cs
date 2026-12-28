@@ -119,6 +119,42 @@ namespace SpaceDragon.FirstContact.Tests
         [TestCase(-.60f)]
         public void CrossingTheDoorPreservesCameraDistanceAndLensClearance(float lateral)
         {
+            movement = new FirstContactPlayer(actor, camera, pod, smoothMotion: true);
+            movement.UpdateCamera(0, true);
+            var eye = camera.transform.position;
+            actor.transform.position += Vector3.right * .12f;
+            movement.UpdateCamera(1f / 60);
+            Assert.That(camera.transform.position, Is.EqualTo(eye));
+            movement.LateUpdate();
+            Assert.That(camera.transform.position.x, Is.InRange(eye.x + .001f, eye.x + .119f));
+            for (int i = 0; i < 30; ++i)
+            {
+                float prior = camera.transform.position.x;
+                movement.UpdateCamera(1f / 60);
+                movement.LateUpdate();
+                Assert.That(camera.transform.position.x, Is.InRange(prior - .001f, eye.x + .121f));
+            }
+            Assert.That(camera.transform.position.x, Is.EqualTo(eye.x + .12f).Within(.001f));
+            movement.UpdateCamera(1f / 60);
+            actor.transform.position += Vector3.right;
+            movement.UpdateCamera(0, true);
+            var cut = camera.transform.position;
+            movement.LateUpdate();
+            Assert.That(camera.transform.position, Is.EqualTo(cut));
+            Assert.That(cut.x, Is.EqualTo(eye.x + 1.12f).Within(.001f));
+            movement.ReducedMotion = true;
+            actor.transform.position += Vector3.right * .05f;
+            movement.UpdateCamera(1f / 60);
+            Assert.That(camera.transform.position.x, Is.EqualTo(cut.x + .05f).Within(.001f));
+        }
+
+        [TestCase(0f, false)]
+        [TestCase(-.60f, false)]
+        [TestCase(0f, true)]
+        [TestCase(-.60f, true)]
+        public void CrossingTheDoorPreservesCameraDistanceAndLensClearance(float lateral, bool smooth)
+        {
+            movement = new FirstContactPlayer(actor, camera, pod, smoothMotion: smooth);
             // Sample the camera at controlled poses. Input-driven route and
             // return-leg checks live in the browser movement suite.
             for (int i = 0; i < 125; i++)
@@ -126,6 +162,7 @@ namespace SpaceDragon.FirstContact.Tests
                 actor.transform.localPosition = new Vector3(-4 + i * .05f, .1f, lateral);
                 Physics.SyncTransforms();
                 movement.UpdateCamera(1f / 60f, i == 0);
+                movement.LateUpdate();
                 var eye = camera.transform.position;
                 Assert.That(actor.transform.position.x - eye.x, Is.GreaterThan(2.4f));
                 Assert.That(Physics.CheckSphere(eye, .10f, ~0, QueryTriggerInteraction.Ignore), Is.False);
@@ -189,9 +226,11 @@ namespace SpaceDragon.FirstContact.Tests
             }
         }
 
-        [Test]
-        public void TurnHomeStartsFromTheScannerView()
+        [TestCase(false)]
+        [TestCase(true)]
+        public void TurnHomeStartsFromTheScannerView(bool smooth)
         {
+            movement = new FirstContactPlayer(actor, camera, pod, smoothMotion: smooth);
             actor.transform.localPosition = new Vector3(1.65f, -.03f, 0);
             Physics.SyncTransforms();
             movement.UpdateCamera(0, true);
@@ -202,7 +241,11 @@ namespace SpaceDragon.FirstContact.Tests
             movement.UpdateCamera(0);
             Assert.That(Vector3.Distance(eye, camera.transform.position), Is.LessThan(.002f));
             Assert.That(Quaternion.Angle(aim, camera.transform.rotation), Is.LessThan(.1f));
-            for (int i = 0; i < 45; i++) movement.UpdateCamera(1f / 60f);
+            for (int i = 0; i < 45; i++)
+            {
+                movement.UpdateCamera(1f / 60f);
+                movement.LateUpdate();
+            }
             Assert.That(camera.transform.forward.x, Is.LessThan(-.9f));
         }
 

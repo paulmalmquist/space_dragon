@@ -42,18 +42,25 @@ namespace SpaceDragon.TownDrive.Runtime
             exteriorActive = near;
         }
 
+        // The geometry and mono clip buffers are independent of the visit.
+        // Keep them inactive until ParkAtStore accepts the normal interaction.
+        private void PrepareGarden()
+        {
+            if (nursery == null)
+            {
+                nursery = new TownDriveNursery(gardenRoot);
+                surfaces?.Apply(gardenRoot);
+            }
+            if (gardenSound == null) gardenSound = new TownDriveGardenSound(driveCamera.transform, gardenRoot);
+        }
+
         private bool ParkAtStore()
         {
             if (!session.CanVisit) return false;
             try
             {
                 if (driverHinge == null) driverHinge = new TownDriveVanHinge(playerRoot);
-                if (nursery == null)
-                {
-                    nursery = new TownDriveNursery(gardenRoot);
-                    surfaces?.Apply(gardenRoot);
-                }
-                if (gardenSound == null) gardenSound = new TownDriveGardenSound(driveCamera.transform, gardenRoot);
+                PrepareGarden();
                 if (!session.VisitGarden()) return false;
                 storeError = null;
                 returnCabin = cabin;
@@ -148,7 +155,7 @@ namespace SpaceDragon.TownDrive.Runtime
         private TownDriveCameraFrame GardenFrame(float dt)
         {
             DriveGarden search = session.Garden;
-            float t = (float)session.ParkingSeconds;
+            float t = (float)displayedParkingTime;
             // Both guided lanes use the live van's driver eye. The approach
             // hands the final metres to the existing door and foot animation.
             if (session.LotDrive)
@@ -158,14 +165,14 @@ namespace SpaceDragon.TownDrive.Runtime
                 if (session.Reboarding) gardenSound.Stop();
                 float duration = (float)(session.Reboarding ? session.ExitDuration : session.ApproachDuration);
                 float look = Ramp(0, .85f, (float)LotSeconds) * Ramp(0, 1.25f, duration - (float)LotSeconds);
-                var basis = steadyCamera ? Quaternion.Euler(0,(float)session.LotPose.yaw*Mathf.Rad2Deg,0) : playerRoot.rotation;
+                var basis = steadyCamera ? Quaternion.Euler(0,(float)displayedLot.yaw*Mathf.Rad2Deg,0) : playerRoot.rotation;
                 return new TownDriveCameraFrame {
                     position = playerRoot.TransformPoint(TownDriveCameraFrame.DriverEye),
                     rotation = basis * Quaternion.Euler(lotPitch * look, lotPan * look, 0),
                     fieldOfView = 64.17f
                 };
             }
-            var arrival = session.Parking;
+            var arrival = displayedParking;
             driverHinge.Pose(arrival.Door);
             bool inside = t < 3.28f;
             if (cabin != inside) { cabin = inside; ApplyCabinVisibility(); }
