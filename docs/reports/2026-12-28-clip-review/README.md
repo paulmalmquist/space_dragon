@@ -17,11 +17,13 @@ One agent read the frames and measured the motion. **Nothing here has run in Uni
 | Dogfight | The Earth lights the dragon and has bright air and a blue horizon | Off |
 | Dogfight | The ground passes below at the dragon's own speed | Off |
 | Dogfight | A break-up beside the camera keeps thin sparks, and the salvage cube waits until the hull is gone | Off |
+| Town Drive, garden center | Whole traffic light lenses, bent sign letters, and a painted back on the tall sign | Off |
 
 | To see | Start the Windows player with |
 | --- | --- |
 | The Hum's looks that are off | `-storyNewLooks all`, or any of `moon,puddle,flames` |
 | The Dogfight's looks that are off | `-dogfightNewLooks all`, or any of `earth,travel,breakup` |
+| The garden center trip's fixes that are off | `SD_TOWN_FIXES` set to any of `lenses,signs,wires` |
 | The old camera, hands and boarding | `-storyOldShots heads`, `-storyOldMotion touch` and `-boardingOldMotion` |
 
 ![Six sketches of the dragon from behind. With the Earth light, the ground is a hazy blue with a bright horizon, and the shaded wings can be seen.](dogfight-earth.jpg)
@@ -128,7 +130,7 @@ No flight clip repeats a frame. TETHER's boarding film shows the same picture fo
 
 **The Playground's dark.** Share of the picture under a lightness of 5 of 100, in TETHER's film: 29% at 0:05, 36% at 0:10, 50% at 0:24 and 55% at 0:30.
 
-**The garden center's red lights.** The model has a 29 cm lens inside a housing 35 cm deep. Only 2 cm of it sticks out, so what shows is a dot 13 cm wide.
+**The garden center's red lights.** The model has a 29 cm lens inside a housing 35 cm deep. Only 2 cm of it sticks out, so what shows is a dot 13 cm wide. The new one is a dome 30 cm wide on the front of the housing.
 
 ## Blind votes
 
@@ -146,7 +148,7 @@ In the readers' words, the old palm shade "prints razor-sharp frond stripes acro
 
 These votes are on sketches, so they pick a direction. The looks switch on only after they win again in a Windows player.
 
-**Never voted on:** the passing ground, the thinner break-up, Luna's shot after it was turned to show her sister, the close shot of Luke's boots, the new way Lyla builds, the held hands and the boarding trips.
+**Never voted on:** the passing ground, the thinner break-up, Luna's shot after it was turned to show her sister, the close shot of Luke's boots, the new way Lyla builds, the held hands, the boarding trips, and the garden center's lenses and signs.
 
 ## References
 
@@ -161,6 +163,7 @@ These votes are on sketches, so they pick a direction. The looks switch on only 
 | --- | --- |
 | [Walking, camera and hand checks](../../../tools/unity/walk-meter/README.md), `tools/unity/walk-meter/run.sh` | PASS, 51 of 51 |
 | Dogfight rules, `dotnet test tools/unity/dogfight-statetest` | PASS, 430 of 430 |
+| Drive rules, `dotnet test tools/unity/town-drive-statetest` | PASS, 35 of 35 |
 | Dogfight against Unity's reference files, `dotnet build tools/unity/dogfight-compile` | PASS, 0 errors, 0 warnings |
 | Web player compile check, `python3 tools/unity/web-player-check/regressions.py` | PASS |
 | [House workshop](../../../.github/workflows/house-workshop.yml): build, photographs and light check | PASS |
@@ -178,4 +181,4 @@ These votes are on sketches, so they pick a direction. The looks switch on only 
 
 ## Tracking updates
 
-For the status and roadmap pages' writers: The Hum has a camera rule and a hands fix that are on and three looks that are off. The Dogfight has a boarding fix that is on and three looks that are off. All wait for a Windows player.
+For the status and roadmap pages' writers: The Hum has a camera rule and a hands fix that are on and three looks that are off. The Dogfight has a boarding fix that is on and three looks that are off. The garden center trip has two sign and signal fixes that are off. All wait for a Windows player.

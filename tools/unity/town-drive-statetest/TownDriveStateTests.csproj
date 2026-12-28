@@ -19,6 +19,7 @@
     <StateTest Include="TownDriveSmoothnessTests" />
     <StateTest Include="TownDrivePrologueTests" />
     <StateTest Include="TownDriveSignageTests" />
+    <StateTest Include="TownDriveLetteringTests" />
     <Compile Include="RealRouteSignageTests.cs" />
     <None Include="$(TownDriveRoot)/Data/town-drive-v001.json" CopyToOutputDirectory="PreserveNewest" Link="town-drive-v001.json" />
     <None Include="$(TownDriveRoot)/Data/town-drive-v002.json" CopyToOutputDirectory="PreserveNewest" Link="town-drive-v002.json" />

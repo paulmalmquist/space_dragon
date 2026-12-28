@@ -7,13 +7,16 @@ namespace SpaceDragon.TownDrive.Runtime
 {
     public sealed partial class TownDriveExperience
     {
+        /// <summary>What is on by default on the original route. Of lenses, signs and wires, name here the ones that win their vote.</summary>
+        internal const string OriginalRouteFixes = "";
+
         // "1" previews the whole pass. A comma list isolates a single fixed-view vote.
         partial void InstallStreetDetails(TownDriveData data, Transform roadRoot)
         {
             // Only the mapped drive has matching cabin votes and a timed run.
             // 0 restores its baseline. A list still isolates any treatment.
             string setting = Environment.GetEnvironmentVariable("SD_TOWN_FIXES")
-                ?? (data.schemaVersion == 2 ? "edges,wires" : "");
+                ?? (data.schemaVersion == 2 ? "edges,wires" : OriginalRouteFixes);
             if (setting == "" || setting == "0") return;
             var fixes = new HashSet<string>(setting.Split(','), StringComparer.OrdinalIgnoreCase);
             bool On(string key) => fixes.Contains("1") || fixes.Contains(key);
@@ -61,7 +64,71 @@ namespace SpaceDragon.TownDrive.Runtime
                         }
                 }
             }
+            if (On("lenses") && !mapped) DrawLenses(route, data);
             if (On("haze")) InstallHaze();
+        }
+
+        /// <summary>
+        /// The original street's lenses are 29 cm wide, but the housings hide all except a 13 cm tip. These are shallow domes
+        /// on both faces of every housing, one mesh for each color of each signal. The mapped street has lenses of its own.
+        /// </summary>
+        void DrawLenses(DriveRoute route, TownDriveData data)
+        {
+            const float Wide = .15f, Deep = .04f, Face = .175f, Apart = .37f;
+            var phases = new[] { ("red", "#ff3924"), ("amber", "#ffc444"), ("green", "#52e786") };
+            for (int i = 0; i < session.Traffic.Signals.Length; i++)
+            {
+                var p = route.PointAtDistance(session.Traffic.Signals[i].s);
+                var section = data.route.sections[p.sectionIndex];
+                var over = MapAnchor("signal.lenses", p, 0, 6.36f);
+                for (int j = 0; j < phases.Length; j++)
+                {
+                    var points = new List<Vector3>(); var faces = new List<int>();
+                    for (int side = -1; side <= 1; side += 2)
+                        for (int lane = 0; lane < section.lanes; ++lane)
+                            for (int way = -1; way <= 1; way += 2)
+                            {
+                                float across = side * (float)(section.medianWidth / 2 + (lane + .5) * section.laneWidth);
+                                Dome(points, faces, new Vector3(across, Apart * (1 - j), way * Face), way, Wide, Deep);
+                            }
+                    var mesh = new Mesh { name = "signal.lens." + phases[j].Item1 };
+                    mesh.SetVertices(points); mesh.SetTriangles(faces, 0); mesh.RecalculateNormals();
+                    var lens = new Material(MapFinish("25272A")) { name = mesh.name };
+                    lens.EnableKeyword("_EMISSION");
+                    mapAssets.Add(mesh); mapAssets.Add(lens);
+                    var go = new GameObject(mesh.name); go.transform.SetParent(over, false);
+                    go.AddComponent<MeshFilter>().sharedMesh = mesh;
+                    go.AddComponent<MeshRenderer>().sharedMaterial = lens;
+                    ColorUtility.TryParseHtmlString(phases[j].Item2, out var color);
+                    signalMaterials.Add(new SignalMaterial { signalIndex = i, phase = phases[j].Item1, material = lens, color = color.linear });
+                }
+            }
+        }
+
+        /// <summary>A round glass standing out from a face that looks down the road (-1) or back up it (1).</summary>
+        static void Dome(List<Vector3> points, List<int> faces, Vector3 middle, int way, float wide, float deep)
+        {
+            const int Around = 16, Rings = 3;
+            int top = points.Count;
+            points.Add(middle + new Vector3(0, 0, way * deep));
+            for (int ring = 1; ring <= Rings; ring++)
+                for (int k = 0; k < Around; k++)
+                {
+                    float turn = 2 * Mathf.PI * k / Around, lean = Mathf.PI / 2 * ring / Rings, r = wide * Mathf.Sin(lean);
+                    points.Add(middle + new Vector3(r * Mathf.Cos(turn), r * Mathf.Sin(turn), way * deep * Mathf.Cos(lean)));
+                }
+            // Seen from in front, a face goes round clockwise.
+            void Three(int a, int b, int c) { faces.Add(a); faces.Add(way < 0 ? c : b); faces.Add(way < 0 ? b : c); }
+            for (int k = 0; k < Around; k++)
+            {
+                int next = (k + 1) % Around;
+                Three(top, top + 1 + k, top + 1 + next);
+                for (int ring = 1; ring < Rings; ring++)
+                {
+                    int near = top + 1 + (ring - 1) * Around, far = near + Around;
+                    Three(near + k, far + k, far + next); Three(near + k, far + next, near + next);
+                }
+            }
         }
 
         readonly List<GameObject> mistShells = new List<GameObject>();

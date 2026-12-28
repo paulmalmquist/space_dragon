@@ -1,6 +1,6 @@
 # Space Dragon asset checklist
 
-December 28 · [SD-170](ideas/INBOX.md#december-27-2026--judge-every-new-clip-sd-170) · N01–N05, N08, H06. [Every scene's newest film, judged](docs/plans/quality-loop.md#scene-reviews). Next for the street: the garden center's traffic light lenses and the back of its tall sign, then trees, ground wear and better parked cars. Next for the yard: soft palm shade, which is written and off. [Measurements and votes](docs/reports/2026-12-28-clip-review/README.md).
+December 28 · [SD-170](ideas/INBOX.md#december-27-2026--judge-every-new-clip-sd-170) · N01–N05, N08, H06. [Every scene's newest film, judged](docs/plans/quality-loop.md#scene-reviews). Written and off: the garden center's traffic light lenses, sign letters and the back of its tall sign, and the yard's soft palm shade. Next for the street: trees, ground wear and better parked cars. [Measurements and votes](docs/reports/2026-12-28-clip-review/README.md).
 
 December 27 · [SD-168](ideas/INBOX.md#december-27-2026--town-drive-surfaces-on-the-lenovo-sd-168) · N01–N05. The [SKYLIGHT review](docs/reports/2026-12-27-town-drive-surfaces.md) confirmed mapped road grain, turf, finished wall scans, nearby trim and the corrected original glass plane. Shadow contact at signal 03 needs work before default promotion.
 

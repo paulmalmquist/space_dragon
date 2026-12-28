@@ -39,6 +39,7 @@ Switches: `SD_TOWN_AIR` and `SD_LOOK_STP` (off unless `1`).
 1. **Haze and sun shafts.** Add [Unity URP Volumetric Light](https://github.com/CristianQiu/Unity-URP-Volumetric-Light) (MIT) through Package Manager's "add package from git URL", **pinned to a commit hash**, and note the hash and licence in `assets/source/README` or the nearest third-party notice. Set it up for the main light only, low density, with height falloff so the distance fades toward the sky colour and the sun catches a little in the air. Keep linear fog as the off path.
 2. **STP.** In the look tier's pipeline asset, set the upscaling filter to STP at render scale 0.77, which turns on temporal anti-aliasing. Windows only: WebGL keeps FXAA. Check fences, palm fronds, power lines and the dashboard text for shimmer and ghosting, standing still and at 40 mph. If the dashboard text smears, keep the HUD on its own overlay camera at full resolution.
 3. If the volumetrics cost more than STP saves, try them at half the step count, then quarter resolution, before giving up.
+4. **Three small faults on the garden center trip** (ECLIPSE, TD-09, off). Film the `town-drive` route with `tools/clip/lenovo.py` twice, the second time with `SD_TOWN_FIXES=lenses,signs,wires` set in the shell first. Compare the red lights and wires at about 0:44 to 0:50 and the tall sign at about 2:06 to 2:30, and vote on each of the three. Winners go in `OriginalRouteFixes` in `TownDriveExperience.StreetDetails.cs`.
 
 ## Part D · The soulsgamedev channel
 

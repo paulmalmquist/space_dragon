@@ -60,6 +60,14 @@ namespace SpaceDragon.TownDrive.Runtime
             readonly Dictionary<int,Vector2> swatches = new Dictionary<int,Vector2>();
             readonly Color32[] pixels = new Color32[16 * 16];
             readonly Material paint;
+            // "signs" in SD_TOWN_FIXES bends the letters where they cut their corners, and paints the back of the tall sign.
+            readonly bool signs = Fixes("signs");
+
+            static bool Fixes(string key)
+            {
+                string asked = Environment.GetEnvironmentVariable("SD_TOWN_FIXES") ?? TownDriveExperience.OriginalRouteFixes;
+                return asked == "1" || Array.IndexOf(asked.Split(','), key) >= 0;
+            }
 
             public Plaza(Transform parent, List<Object> owned)
             {
@@ -195,8 +203,10 @@ namespace SpaceDragon.TownDrive.Runtime
                 }
             }
 
-            void Sign(string text, float x,float y,float z,float width,float height)
+            /// <summary>With `about`, the sign is read from behind: it's turned half round the upright line through here.</summary>
+            void Sign(string text, float x,float y,float z,float width,float height,Vector2? about=null)
             {
+                Vector3 Turned(Vector3 at) => about.HasValue ? new Vector3(2*about.Value.x-at.x,at.y,2*about.Value.y-at.z) : at;
                 float sx=width/(text.Length*10-2);
                 float sy=height/10;
                 x-=width*.5f-sx;
@@ -204,9 +214,10 @@ namespace SpaceDragon.TownDrive.Runtime
                 {
                     if(c!=' ')
                     {
-                        foreach(string trace in Glyph(c).Split(' '))
+                        foreach(string stroke in Glyph(c).Split(' '))
                         {
-                            Vector3 Point(int j) => new Vector3(x+(trace[j]-'0')*sx,y+(4-(trace[j+1]-'0'))*sy,z);
+                            double[] trace=DriveLettering.Points(stroke,signs);
+                            Vector3 Point(int j) => new Vector3(x+(float)trace[j]*sx,y+(4-(float)trace[j+1])*sy,z);
                             float radius=.94f*Mathf.Min(sx,sy);
                             // Miter the channel-letter corners. Adjacent strokes
                             // share edges, including the seam on a closed O or D.
@@ -231,7 +242,7 @@ namespace SpaceDragon.TownDrive.Runtime
                                     if(k==2)a-=along*radius;
                                     if(k==last)b+=along*radius;
                                 }
-                                Face(White,a-before,a+before,b+after,b-after);
+                                Face(White,Turned(a-before),Turned(a+before),Turned(b+after),Turned(b-after));
                             }
                         }
                     }
@@ -598,6 +609,15 @@ namespace SpaceDragon.TownDrive.Runtime
                 Box(Green,-21,8.79f,-82.73f,14.72f,2.44f,.17f);
                 Sign("HOME DEPOT",-21,12.6f,-82.89f,13.54f,2.48f);
                 Sign("GARDEN CENTER",-21,8.79f,-82.89f,13.56f,1.47f);
+                if(signs)
+                {
+                    // A tall road sign is painted on both sides. This one's back faces the parking.
+                    var middle=new Vector2(-21,-82);
+                    Box(Orange,-21,12.6f,-81.27f,14.72f,4.91f,.17f);
+                    Box(Green,-21,8.79f,-81.27f,14.72f,2.44f,.17f);
+                    Sign("HOME DEPOT",-21,12.6f,-82.89f,13.54f,2.48f,middle);
+                    Sign("GARDEN CENTER",-21,8.79f,-82.89f,13.56f,1.47f,middle);
+                }
                 foreach(float x in new[]{-27,34})
                 {
                     Box(Concrete,x,.11f,-51,1.66f,.22f,72);

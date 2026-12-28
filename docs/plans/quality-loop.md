@@ -53,7 +53,7 @@ Newest last. Keep each entry here until the log identifies the successful build 
 | December 27 | SKYLIGHT · [SD-168](../reports/2026-12-27-town-drive-surfaces.md). Align the preview panes to the imported houses and bind finished stucco | Windows x64 (Story and Town Drive) | Waiting |
 | December 28 | ECLIPSE · [HUM-14 and HUM-15](MASTER_LIST.md#g1--chapter-one-the-hum). The Hum's camera keeps everyone's eyes in the picture. Lyla's blocks stay in her hand and held hands stay together. On the Lenovo in [prompt 20](astra/20-calm-hands-on-the-lenovo.md) | Windows x64 and WebGL (The Hum) | Waiting |
 | December 28 | ECLIPSE · [DF-16](MASTER_LIST.md#g5--dogfight). The boarding suit slows down for the enemy and for the hatch, and the view follows calmly. On the Lenovo in [prompt 19](astra/19-visual-uplift-on-the-lenovo.md) part E | Windows x64 (Dogfight route) | Waiting |
-| December 28 | Looks that are off, to film beside the default and vote on: The Hum's `-storyNewLooks all` ([HUM-16](MASTER_LIST.md#g1--chapter-one-the-hum)) and the Dogfight's `-dogfightNewLooks all` ([DF-12](MASTER_LIST.md#g5--dogfight)). They need no build of their own | Windows x64 (The Hum, Dogfight) | Waiting |
+| December 28 | Looks that are off, to film beside the default and vote on: The Hum's `-storyNewLooks all` ([HUM-16](MASTER_LIST.md#g1--chapter-one-the-hum)), the Dogfight's `-dogfightNewLooks all` ([DF-12](MASTER_LIST.md#g5--dogfight)) and the garden center trip's `SD_TOWN_FIXES=lenses,signs,wires` ([TD-09](MASTER_LIST.md#g3--town-drive)). They need no build of their own | Windows x64 (The Hum, Dogfight, Town Drive) | Waiting |
 
 Already built, so not waiting: NEBULA steering and the ECHO sound mix (Windows #4, filmed) and QUASAR's walk meter (an outside-Unity tool). QUASAR's street props are now listed above, since four won their vote.
 
@@ -237,11 +237,11 @@ Still there after the fix: the dragon hides the suit for about 0.7 s as it climb
 
 | | What's wrong, and when | What's real | The fix |
 | --- | --- | --- | --- |
-| 1 | Red lights are hard to see, 0:44 to 0:50. Each is a 13 cm dot | A signal lens is 8 or 12 inches wide (20 or 30 cm) | The 29 cm lens is there, but all except its tip is buried in the housing. **Next for the cloud** |
-| 2 | Store letters are gray and angular, and the tall sign's back is blank and black, 2:06 to 2:30 | Smooth, bright letters on both sides | **Next for the cloud** (`TownDriveStorefront.cs`) |
+| 1 | Red lights are hard to see, 0:44 to 0:50. Each is a 13 cm dot | A signal lens is 8 or 12 inches wide (20 or 30 cm) | **Off.** `SD_TOWN_FIXES=lenses` puts a whole 30 cm lens on the front. All except the tip of the old one was buried in the housing ([TD-09](MASTER_LIST.md#g3--town-drive)) |
+| 2 | The tall sign's back is blank and black, 2:06 to 2:30, and all the store's letters have cut corners | Smooth letters on both sides | **Off.** `SD_TOWN_FIXES=signs` paints the back and bends the letters |
 | 3 | The road, the trees and the inside of the garden center are nearly black under a dark blue sky | Dry asphalt is gray in the afternoon, and shade still shows detail | [Prompt 19](astra/19-visual-uplift-on-the-lenovo.md) parts A and C ([VIS-01, VIS-03](MASTER_LIST.md#g14--the-look-across-scenes)) |
 | 4 | Parked cars are boxes with flat windows | Curved bodies, and glass you can see through | Three better models won their vote and are off ([TD-08](MASTER_LIST.md#g3--town-drive)) |
-| 5 | Overhead wires are bright white, 0:44 to 0:50 | Dark lines against the sky | On for the mapped streets, off here. `SD_TOWN_FIXES=wires` shows them ([TD-24](MASTER_LIST.md#g3--town-drive)) |
+| 5 | Overhead wires are bright white, 0:44 to 0:50 | Dark lines against the sky | **Off** here, on for the mapped streets. `SD_TOWN_FIXES=wires` ([TD-24](MASTER_LIST.md#g3--town-drive)) |
 
 The new mailbox, bin and street light sit well on the street but are hard to notice from the van.
 
@@ -303,6 +303,7 @@ Every new file gets a line here and a `license.json` beside it. No license, no e
 | Date | Thing | Source | License |
 | --- | --- | --- | --- |
 | December 28 | The Hum's camera rule, palm shade, puddle and boot flames | Made in code: `StoryEye.cs`, `StoryShade.cs`, `StoryGoo.cs` and `StoryFx.cs`, no outside files | Original to this project |
+| December 28 | Traffic light lenses, bent sign letters and the tall sign's back on the garden center trip | Made in code: `TownDriveExperience.StreetDetails.cs`, `TownDriveStorefront.cs` and `DriveLettering.cs`, no outside files | Original to this project |
 | December 28 | How Lyla holds her blocks, how the family holds hands, and how the boarding suit brakes | Made in code: `StoryNight.Blocks.cs`, `StoryStage.Hands.cs`, `BoardingState.cs`, `BoardingCameraState.cs` and `BoardingSuitPlace.cs`, no outside files | Original to this project |
 | December 28 | The Dogfight's light from the Earth, its air and passing ground, and thinner sparks | Made in code: `EarthSky.cs`, `EarthLight.cs`, `NearOrbitBackdrop.cs` and `KillSequenceVisual.cs`, no outside files | Original to this project |
 | December 27 | Town Drive mailbox, bin, street light, white fence and garden center fence | Made in Blender from code: `assets/source/night-shift/v1/street.py`, no outside files | Original to this project |
@@ -469,10 +470,10 @@ On, because a meter proves the motion. Each has a switch back:
 - **The Hum's camera (HUM-15).** 8 of 56 shots cut off somebody's eyes for half a second or more. Now none do. Old way: `-storyOldShots heads`.
 - **Boarding (DF-16).** The suit hit the enemy at 43 m/s and flew 9 m past the dragon's hatch, because it slowed down only as it arrived, and its thrusters take a moment to answer. Now it arrives at about 2 m/s and stops at the hatch. It also catches an enemy that weaves on all 216 test trips, up from 53. The view leaves the enemy at about 100° a second instead of 360 or more. Old way: `-boardingOldMotion`. Still open: the dragon hides the suit for 0.7 to 0.8 s as it climbs in, and in 6 of 648 trips the dragon passes close by the camera.
 
-Off, until each wins a vote in a Windows player: soft palm shade, a rounded puddle and tapering boot flames (`-storyNewLooks all`), and the Earth's light and air, passing ground and thinner break-up sparks (`-dogfightNewLooks all`).
+Off, until each wins a vote in a Windows player: soft palm shade, a rounded puddle and tapering boot flames (`-storyNewLooks all`), and the Earth's light and air, passing ground and thinner break-up sparks (`-dogfightNewLooks all`). On the garden center trip, whole traffic light lenses, bent sign letters and a painted back on the tall sign (`SD_TOWN_FIXES=lenses,signs`, TD-09).
 
 **`build/together` had failed its checks since `29429360` at 01:22 UTC.** Two causes, both fixed here. Six files read the command line, which a web player can't do: `TownDriveExperience.Afternoon.cs`, `TownDriveMappedRoad.cs`, `TownDriveHouseKit.cs`, `ArenaGame.cs`, `PersonAvatar.cs` and `DogfightBoarding.cs`. They now do so only on Windows and in the Editor, and Windows players behave as before. The play menu had also grown to 27 rows, too tall for a small window. It's 23 again. The house workshop had failed on every run because Blender's own Python had no picture library. It installs one now.
 
 **For the story thread:** this changed the camera, hands and looks in `Runtime/Story`: `StoryNight` and its `Room`, `Yard`, `Pod`, `Climb` and `Flight` parts, `StoryRig`, `StoryStage`, `StorySet`, `StoryLook`, `StoryFx` and `StoryMoves`. New files: `StoryEye`, `StoryShade`, `StoryGoo`, `StoryNight.Blocks` and `StoryStage.Hands`. No lines, voices or beats changed, and Codex's camera values for the look at the pod are as they were.
 
-Checks outside Unity: all 51 walking, camera and hand checks (23 new), 430 of 430 Dogfight rules, and every other step of the `foundation` and `unity-csharp` jobs. NOT TESTED in Unity: all of it. No cloud build, no new assets or licenses. Unity half: [prompt 19](astra/19-visual-uplift-on-the-lenovo.md) part E and [prompt 20](astra/20-calm-hands-on-the-lenovo.md). Next, both found in these films: the garden center's traffic lights and tall sign, then a brighter night in the Playground.
+Checks outside Unity: all 51 walking, camera and hand checks (23 new), 430 of 430 Dogfight rules, 35 of 35 drive rules (9 new), and every other step of the `foundation` and `unity-csharp` jobs. NOT TESTED in Unity: all of it. No cloud build, no new assets or licenses. Unity half: [prompt 19](astra/19-visual-uplift-on-the-lenovo.md) parts C and E, and [prompt 20](astra/20-calm-hands-on-the-lenovo.md). Next, also found in these films: a brighter night in the Playground.
