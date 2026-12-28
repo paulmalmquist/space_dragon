@@ -145,11 +145,13 @@ namespace SpaceDragon.FirstContact
 
         // ---- holding hands ---------------------------------------------------------
 
-        protected sealed class Clasp { public StoryRig a, b; public bool aLeft, bLeft; public float swing; }
+        protected sealed class Clasp { public StoryRig a, b; public bool aLeft, bLeft; public float swing, near, level, levelSpeed, beside, besideSpeed, skips; public bool begun; public Quaternion turn; }
         protected readonly List<Clasp> clasps = new List<Clasp>();
-        protected void Hold(StoryRig a, bool aLeft, StoryRig b, bool bLeft)
+        protected void Hold(StoryRig a, bool aLeft, StoryRig b, bool bLeft, bool already = false)
         {
-            clasps.Add(new Clasp { a = a, aLeft = aLeft, b = b, bLeft = bLeft, swing = fx.Chance(0, 6) });
+            var one = new Clasp { a = a, aLeft = aLeft, b = b, bLeft = bLeft, swing = fx.Chance(0, 6) };
+            clasps.Add(one);
+            if (already && StoryMoves.HeldThings) Joined(one);
         }
         protected void LetGo(StoryRig who = null)
         {
@@ -158,6 +160,7 @@ namespace SpaceDragon.FirstContact
                 {
                     var p = one.aLeft ? one.a.left : one.a.right; var q = one.bLeft ? one.b.left : one.b.right;
                     p.Rest(); q.Rest(); p.gripGoal = q.gripGoal = 0;
+                    if (StoryMoves.HeldThings) p.pole = q.pole = Vector3.zero;
                 }
             clasps.RemoveAll(c => who == null || c.a == who || c.b == who);
         }
@@ -175,6 +178,7 @@ namespace SpaceDragon.FirstContact
         {
             foreach (var one in clasps)
             {
+                if (StoryMoves.HeldThings) { Join(one); continue; }
                 Vector3 s = one.a.Bone(one.aLeft ? "L UpperArm" : "R UpperArm").position, t = one.b.Bone(one.bLeft ? "L UpperArm" : "R UpperArm").position;
                 float reachA = one.a.height * .315f, reachB = one.b.height * .315f;
                 var middle = Vector3.Lerp(s, t, reachA / (reachA + reachB));

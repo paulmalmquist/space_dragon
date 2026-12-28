@@ -188,16 +188,16 @@ namespace SpaceDragon.FirstContact.Tests
         public void EverythingIsOnUnlessAskedOtherwise()
         {
             StoryMoves.Old(null);
-            Assert.That(StoryMoves.HeldFeet && StoryMoves.EasyTurns && StoryMoves.EvenSteps && StoryMoves.SoftChanges && StoryMoves.SteadyShoulders && StoryMoves.SoftLandings && StoryMoves.CalmHands);
+            Assert.That(StoryMoves.HeldFeet && StoryMoves.EasyTurns && StoryMoves.EvenSteps && StoryMoves.SoftChanges && StoryMoves.SteadyShoulders && StoryMoves.SoftLandings && StoryMoves.CalmHands && StoryMoves.HeldThings);
         }
 
         [Test]
         public void EachPartGoesBackOnItsOwn()
         {
-            string Now() => string.Concat(new[] { StoryMoves.HeldFeet, StoryMoves.EasyTurns, StoryMoves.EvenSteps, StoryMoves.SoftChanges, StoryMoves.SteadyShoulders, StoryMoves.SoftLandings, StoryMoves.CalmHands }.Select(on => on ? "1" : "0"));
+            string Now() => string.Concat(new[] { StoryMoves.HeldFeet, StoryMoves.EasyTurns, StoryMoves.EvenSteps, StoryMoves.SoftChanges, StoryMoves.SteadyShoulders, StoryMoves.SoftLandings, StoryMoves.CalmHands, StoryMoves.HeldThings }.Select(on => on ? "1" : "0"));
             try
             {
-                foreach (var (parts, left) in new[] { ("all", "0000000"), ("feet", "0111111"), ("turns", "1011111"), ("steps", "1101111"), ("changes", "1110111"), ("shoulders", "1111011"), ("landings", "1111101"), ("hands", "1111110"), ("feet,turns", "0011111") })
+                foreach (var (parts, left) in new[] { ("all", "00000000"), ("feet", "01111111"), ("turns", "10111111"), ("steps", "11011111"), ("changes", "11101111"), ("shoulders", "11110111"), ("landings", "11111011"), ("hands", "11111101"), ("touch", "11111110"), ("feet,turns", "00111111") })
                 {
                     StoryMoves.Old(parts); Assert.That(Now(), Is.EqualTo(left), "-storyOldMotion " + parts);
                 }

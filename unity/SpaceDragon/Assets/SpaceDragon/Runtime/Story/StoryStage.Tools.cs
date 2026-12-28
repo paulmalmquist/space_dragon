@@ -90,8 +90,10 @@ namespace SpaceDragon.FirstContact
             {
                 // Looks where it's going, and along the path again once it's nearly there.
                 float path = Mathf.Atan2(along.x, along.z) * Mathf.Rad2Deg, way = Mathf.Atan2(go.x, go.z) * Mathf.Rad2Deg;
-                float turn = path + Mathf.DeltaAngle(path, way) * Ease(Mathf.InverseLerp(.25f, .75f, go.magnitude));
-                who.Face(Quaternion.Euler(0, turn, 0) * Vector3.forward, step, 240);
+                // Nobody turns their back, or spins round, with a hand in theirs. They step across.
+                bool together = StoryMoves.HeldThings && Holding(who); float aside = Mathf.DeltaAngle(path, way);
+                float turn = path + (together ? Mathf.Clamp(aside, -60, 60) : aside) * Ease(Mathf.InverseLerp(.25f, .75f, go.magnitude));
+                who.Face(Quaternion.Euler(0, turn, 0) * Vector3.forward, step, together ? 160 : 240);
                 return;
             }
             var face = go.magnitude > .25f ? Vector3.Slerp(along, go.normalized, .35f) : along;

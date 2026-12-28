@@ -166,7 +166,7 @@ namespace SpaceDragon.FirstContact
             Put(luke, -3.42f, .16f, -14, "m.idle2");
             Put(maria, -4.42f, -1.80f, 6, "f.sit2");
             Put(luna, -3.84f, -1.74f, 4, "f.sit", .27f);
-            Put(lyla, -3.36f, -.50f, -48, "f.crouch");
+            if (StoryMoves.HeldThings) Put(lyla, Builder.x, Builder.y, -48, "f.crouch"); else Put(lyla, -3.36f, -.50f, -48, "f.crouch");
             paul.gazeWeight = 1;
             AllWatch(() => Screen0, lyla); Watch(lyla, Tower + Vector3.up * .2f);
             foreach (var one in cast.all) one.Feel("smile", .35f);
@@ -182,7 +182,8 @@ namespace SpaceDragon.FirstContact
                 else
                 {
                     float a = i * 2.4f, r = .06f + .035f * (i - 3) * .8f;
-                    cubes[i].SetPositionAndRotation(new Vector3(-3.10f + r * Mathf.Cos(a), .097f + Cube / 2, -.22f + r * Mathf.Sin(a) * .8f), Quaternion.Euler(i % 3 * 90, a * 57, i % 2 * 90));
+                    var spot = StoryMoves.HeldThings ? PileSpot(i - 3) : new Vector3(-3.10f + r * Mathf.Cos(a), .097f + Cube / 2, -.22f + r * Mathf.Sin(a) * .8f);
+                    cubes[i].SetPositionAndRotation(spot, Quaternion.Euler(i % 3 * 90, a * 57, i % 2 * 90));
                 }
             }
             stream.Again(); stream.Show(0, screenPicture); screenPaint.SetTexture("_EmissionMap", screenPicture); screenPane.enabled = true;
@@ -236,12 +237,14 @@ namespace SpaceDragon.FirstContact
                 if (n == 9) Cut(() => new View(new Vector3(-4.32f, .74f, -.78f), new Vector3(-3.45f, .30f + .02f * built, -.36f), 46), .4f);
                 if (n == 7) Push(new View(new Vector3(-3.05f, 1.62f, -1.35f), new Vector3(-4.05f, 1.22f, 1.2f), 44), new View(new Vector3(-3.25f, 1.55f, -1.05f), new Vector3(-4.05f, 1.25f, 1.2f), 42), 5);
                 if (n == 6) Push(new View(new Vector3(-2.72f, 1.12f, -.36f), new Vector3(-4.12f, .88f, -1.80f), 41), new View(new Vector3(-2.84f, 1.10f, -.46f), new Vector3(-4.14f, .88f, -1.80f), 40), 5);
-                if (n == 4) Cut(() => new View(new Vector3(-4.28f, .80f, -.66f), new Vector3(-3.45f, .52f, -.36f), 44), .4f);
+                // She gets up for the last one, so this looks from further back: her, the whole tower, and her brother counting.
+                if (n == 4 && StoryMoves.HeldThings) Cut(() => new View(new Vector3(-4.66f, 1.20f, -1.02f), new Vector3(-3.465f, .74f, -.33f), 47), .4f);
+                else if (n == 4) Cut(() => new View(new Vector3(-4.28f, .80f, -.66f), new Vector3(-3.45f, .52f, -.36f), 44), .4f);
                 if (n == 3) break;
                 string id = "c" + n.ToString("00");
                 Talk(id + "a"); After(.06f, () => Talk(id + "b", .8f)); After(.13f, () => Talk(id + "d", .75f));
                 luke.lean = new Vector3(-6, 0, 0); After(.25f, () => luke.lean = Vector3.zero);
-                yield return OneBlock(n);
+                yield return StoryMoves.HeldThings ? OneBlockHeld(n) : OneBlock(n);
             }
             // Three. And everything stops.
             Recorded("tower-built", built == 10);
@@ -254,7 +257,7 @@ namespace SpaceDragon.FirstContact
             yield return Signal();
         }
 
-        /// <summary>One number, one block. The player puts it on, or Lyla gets to it herself.</summary>
+        /// <summary>One number, one block. The player puts it on, or Lyla gets to it herself. The old way: the block goes by itself, with her hand somewhere behind it.</summary>
         private IEnumerator OneBlock(int n)
         {
             int k = built;

@@ -143,7 +143,7 @@ namespace SpaceDragon.FirstContact
             float far = 1.1f;
             void Place(StoryRig who, float back, float side) { var at = Along(WayOut, far - back, out var way); at += Vector3.Cross(Vector3.up, way) * side; Put(who, at.x, at.z, Mathf.Atan2(way.x, way.z) * Mathf.Rad2Deg); }
             Place(maria, 0, .30f); Place(luna, .04f, -.30f); Place(paul, 1.12f, 0); Place(luke, 1.06f, .62f); Place(lyla, 1.08f, -.56f);
-            LetGo(); Hold(maria, true, luna, false); Hold(paul, true, lyla, false); Hold(paul, false, luke, true);
+            LetGo(); Hold(maria, true, luna, false, true); Hold(paul, true, lyla, false, true); Hold(paul, false, luke, true, true);
             AllWatch(() => PodHeart + Vector3.up * .5f);
             Bars(false);
             voice.Hold("m_home", 0, 1); voice.Hold("m_yard", .45f, 5); voice.Hold("podbreath", .10f, 4);

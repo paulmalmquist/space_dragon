@@ -18,6 +18,12 @@ namespace SpaceDragon.FirstContact
             public Quaternion? hand;
             public float goal, weight, speed = 5;
             public float grip, gripGoal;
+            /// <summary>1 takes the fingers from the recording, whatever they were doing, so a hold that fits once fits every time.</summary>
+            public float still, stillGoal;
+            /// <summary>How much quicker than a calm hand this one may go, for something practised that follows its own path.</summary>
+            public float brisk = 1;
+            /// <summary>1 ties this hand to somebody else's: it is where it's asked to be, however its own shoulder bounces.</summary>
+            public float tied;
             // Seen from the shoulder: the last place asked for, where the hand was before that and how much of the way is left, the elbow, and the wrist.
             internal bool begun; internal Vector3 last, lastSpeed, shown, was, bend; internal float left, leftSpeed;
             internal Quaternion wrist = Quaternion.identity, wristLast = Quaternion.identity, wristWas = Quaternion.identity; internal float turned, wristLeft, wristSpeed;
@@ -25,7 +31,7 @@ namespace SpaceDragon.FirstContact
             // Where the hand is shown, seen from the shoulder and the body's way round, how fast it goes there, where it was asked to be on the last frame, and how far behind it still is.
             internal bool calm; internal Vector3 calmAt, calmSpeed, calmWas; internal float behind, holding = 1;
             public void To(Vector3 place, float amount = 1) { target = place; goal = amount; }
-            public void Rest() { goal = 0; hand = null; }
+            public void Rest() { goal = 0; hand = null; brisk = 1; stillGoal = 0; tied = 0; }
         }
 
         private sealed class Track
@@ -374,6 +380,7 @@ namespace SpaceDragon.FirstContact
             Limb(armR, right, seconds, true, 1);
             Limb(legL, leftFoot, seconds, false, -1);
             Limb(legR, rightFoot, seconds, false, 1);
+            Still(fingersL, left.still); Still(fingersR, right.still);
             Curl(fingersL, armL[2], left.grip, 1);
             Curl(fingersR, armR[2], right.grip, -1);
             Face(seconds);
@@ -453,6 +460,7 @@ namespace SpaceDragon.FirstContact
         {
             reach.weight = Mathf.MoveTowards(reach.weight, reach.goal, seconds * reach.speed);
             reach.grip = Mathf.MoveTowards(reach.grip, reach.gripGoal, seconds * 5);
+            reach.still = Mathf.MoveTowards(reach.still, reach.stillGoal, seconds * 5);
             bool soft = StoryMoves.SoftChanges;
             float weight = Mathf.SmoothStep(0, 1, reach.weight), w = weight;
             if (soft)
@@ -511,7 +519,11 @@ namespace SpaceDragon.FirstContact
             var knee = s + along * (cos * upperLength) + bend * (Mathf.Sqrt(1 - cos * cos) * upperLength);
             a.rotation = Quaternion.FromToRotation(elbow - s, knee - s) * a.rotation;
             b.rotation = Quaternion.FromToRotation(c.position - b.position, s + along * far - b.position) * b.rotation;
-            if (soft) { c.rotation = Wrist(reach, arm ? c.rotation : held, w, seconds); reach.begun = true; }
+            if (soft)
+            {
+                c.rotation = Wrist(reach, arm ? c.rotation : held, w, seconds); reach.begun = true;
+                if (arm && StoryMoves.HeldThings) Forearm(b, c, chain[2], .5f * w * Mathf.SmoothStep(0, 1, reach.turned));
+            }
             else c.rotation = reach.hand.HasValue ? Quaternion.Slerp(arm ? c.rotation : held, reach.hand.Value, w) : arm ? c.rotation : held;
             if (calm && reach.holding < 1)
             {
@@ -533,16 +545,19 @@ namespace SpaceDragon.FirstContact
                 reach.calm = true; reach.calmAt = reach.calmWas = wanted; reach.calmSpeed = Vector3.zero; reach.behind = 0;
                 return to;
             }
-            float top = HandTop * Size, push = HandPush * Size;
+            float top = HandTop * Size * reach.brisk, push = HandPush * Size * reach.brisk;
             var moving = (wanted - reach.calmWas) / seconds; reach.calmWas = wanted;
             if (moving.magnitude > top) moving = Vector3.zero;                          // it jumped somewhere new: travel there
             var gap = wanted - reach.calmAt; float far = gap.magnitude;
-            var go = moving + (far > 1e-5f ? gap / far * Mathf.Min(top, Mathf.Sqrt(2 * push * far)) : Vector3.zero);
+            float close = Mathf.Min(top, Mathf.Sqrt(2 * push * far));
+            if (reach.brisk > 1) close = Mathf.Min(close, 14 * far);                    // it follows a path of its own, so the last bit doesn't overshoot
+            var go = moving + (far > 1e-5f ? gap / far * close : Vector3.zero);
             if (go.magnitude > top) go = go.normalized * top;
             reach.calmSpeed = Vector3.MoveTowards(reach.calmSpeed, go, push * 1.5f * seconds);
             var step = reach.calmSpeed * seconds;
             if (Vector3.Dot(step, gap) > 0 && step.sqrMagnitude >= gap.sqrMagnitude && moving == Vector3.zero) { reach.calmAt = wanted; reach.calmSpeed = Vector3.zero; }
             else reach.calmAt += step;
+            if (reach.tied > 0) { reach.calmAt = Vector3.Lerp(reach.calmAt, wanted, reach.tied); reach.calmSpeed = Vector3.Lerp(reach.calmSpeed, moving, reach.tied); }
             reach.behind = (wanted - reach.calmAt).magnitude;
             return root.rotation * reach.calmAt;
         }
@@ -582,7 +597,7 @@ namespace SpaceDragon.FirstContact
         }
 
         /// <summary>Arms and legs get straight little by little. Locking and unlocking at full length is what makes a knee snap.</summary>
-        private static float Stretch(float far, float full, float part)
+        internal static float Stretch(float far, float full, float part)
         {
             float give = full * part, from = full - give;
             return far <= from ? far : from + give * (1 - Mathf.Exp((from - far) / give));
@@ -621,10 +636,25 @@ namespace SpaceDragon.FirstContact
             if (!reach.begun || cutNow) { reach.hold = !cutNow && reach.gone > .001f ? Quaternion.Inverse(root.rotation) * own * Quaternion.Slerp(Quaternion.identity, reach.after, reach.gone) : now; reach.twirl = Vector3.zero; }
             (now * Quaternion.Inverse(reach.hold)).ToAngleAxis(out float round, out var axis);
             if (round > 180) round -= 360;
-            var by = Mathf.Abs(round) < .001f ? Vector3.zero : Vector3.SmoothDamp(Vector3.zero, axis * round, ref reach.twirl, .04f, 1200, seconds);
+            var by = Mathf.Abs(round) < .001f ? Vector3.zero : Vector3.SmoothDamp(Vector3.zero, axis * round, ref reach.twirl, .04f / reach.brisk, 1200, seconds);
             if (by.sqrMagnitude > 1e-9f) reach.hold = Quaternion.AngleAxis(by.magnitude, by.normalized) * reach.hold;
             reach.after = Quaternion.Inverse(Quaternion.Inverse(root.rotation) * own) * reach.hold;
             return root.rotation * reach.hold;
+        }
+
+        /// <summary>
+        /// A palm turns over with the whole forearm, not at the wrist alone. The forearm takes this share of how far the hand is
+        /// rolled, so the wrist's skin doesn't wring itself thin. The elbow, the wrist and the hand stay where they are.
+        /// </summary>
+        private void Forearm(Transform fore, Transform hand, int which, float share)
+        {
+            if (share <= .001f) return;
+            var along = (hand.position - fore.position).normalized; var keep = hand.rotation;
+            var rolled = Quaternion.Inverse(fore.rotation) * keep * Quaternion.Inverse(rest[which]); var axis = Quaternion.Inverse(fore.rotation) * along;
+            float roll = 2 * Mathf.Rad2Deg * Mathf.Atan2(rolled.x * axis.x + rolled.y * axis.y + rolled.z * axis.z, rolled.w);
+            if (roll > 180) roll -= 360; else if (roll < -180) roll += 360;
+            fore.rotation = Quaternion.AngleAxis(Mathf.Clamp(roll, -120, 120) * share, along) * fore.rotation;
+            hand.rotation = keep;
         }
 
         /// <summary>A turn for the hand bone that points the fingers one way and the palm another.</summary>
@@ -647,6 +677,13 @@ namespace SpaceDragon.FirstContact
             if (Vector3.Dot(palm, Vector3.down) < 0) palm = -palm;                    // palms face down at rest
         }
 
+        private void Still(int[][] fingers, float amount)
+        {
+            if (amount <= .001f) return;
+            float w = Mathf.SmoothStep(0, 1, amount);
+            foreach (var finger in fingers) foreach (int joint in finger) bone[joint].localRotation = Quaternion.Slerp(bone[joint].localRotation, rest[joint], w);
+        }
+
         private void Curl(int[][] fingers, int hand, float amount, int side)
         {
             if (amount <= .001f) return;
@@ -659,7 +696,8 @@ namespace SpaceDragon.FirstContact
                 {
                     float angle = f == 0 ? (j == 0 ? 14 : 24) : j == 0 ? 52 : j == 1 ? 64 : 40;
                     var joint = bone[fingers[f][j]];
-                    joint.rotation = Quaternion.AngleAxis(angle * amount, f == 0 ? Vector3.Slerp(axis, l, .5f) : axis) * joint.rotation;
+                    // Both thumbs come in across the palm. The left one used to turn the right one's way, and stuck out.
+                    joint.rotation = Quaternion.AngleAxis(angle * amount, f == 0 ? Vector3.Slerp(axis, StoryMoves.HeldThings ? l * -side : l, .5f) : axis) * joint.rotation;
                 }
         }
 
