@@ -1,4 +1,4 @@
-// Only the shape of the Editor calls that TownDriveStreetPropsImport.cs makes. Nothing here runs.
+// Only the shape of the Editor calls that the files under test make. Nothing here runs.
 using System;
 using UnityEngine;
 
@@ -27,12 +27,20 @@ namespace UnityEditor
         public static bool DeleteAsset(string path) => throw new NotSupportedException();
         public static void Refresh(ImportAssetOptions options) => throw new NotSupportedException();
         public static T LoadAssetAtPath<T>(string assetPath) where T : UnityEngine.Object => throw new NotSupportedException();
+        public static void CreateAsset(UnityEngine.Object asset, string path) => throw new NotSupportedException();
+        public static void SaveAssets() => throw new NotSupportedException();
     }
 
     public static class PrefabUtility
     {
         public static GameObject SaveAsPrefabAsset(GameObject instanceRoot, string assetPath) => throw new NotSupportedException();
+        public static bool IsPartOfPrefabInstance(UnityEngine.Object part) => throw new NotSupportedException();
+        public static void RecordPrefabInstancePropertyModifications(UnityEngine.Object target) => throw new NotSupportedException();
     }
+
+    public enum BuildTarget { StandaloneWindows64 = 19, WebGL = 20 }
+    public static class EditorUserBuildSettings { public static BuildTarget activeBuildTarget => throw new NotSupportedException(); }
+    public static class EditorUtility { public static void SetDirty(UnityEngine.Object target) => throw new NotSupportedException(); }
 }
 
 namespace SpaceDragon.TownDrive.Editor

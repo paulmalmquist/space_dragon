@@ -5,7 +5,7 @@ on:
     inputs:
       operation:
         type: choice
-        options: [inspect, logs, windows-logs, build, fetch, windows, export, film, refilm, rehearse, photos, home-check]
+        options: [inspect, logs, windows-logs, build, fetch, windows, export, film, refilm, rehearse, photos, street-photos, home-check]
         default: inspect
       scene:
         description: Scene for film or refilm in the shared Windows player
@@ -18,10 +18,10 @@ on:
         options: ['960', '768', '640', '1280']
         default: '960'
       build_number:
-        description: WebGL build number for fetch, windows or logs. Windows build number for refilm, rehearse, photos or home-check.
+        description: WebGL build number for fetch, windows or logs. Windows build number for refilm, rehearse, photos, street-photos or home-check.
         type: string
       revision:
-        description: Full commit of the existing player for fetch, refilm, rehearse, photos or home-check
+        description: Full commit of the existing player for fetch, refilm, rehearse, photos, street-photos or home-check
         type: string
 
 permissions:
@@ -306,7 +306,7 @@ jobs:
           if-no-files-found: error
 
   rehearse:
-    if: inputs.operation == 'rehearse' || inputs.operation == 'photos' || inputs.operation == 'home-check'
+    if: inputs.operation == 'rehearse' || inputs.operation == 'photos' || inputs.operation == 'street-photos' || inputs.operation == 'home-check'
     runs-on: windows-2025
     timeout-minutes: 45
     concurrency:
@@ -346,6 +346,16 @@ jobs:
           path: artifacts/slot-review/
           retention-days: 7
           if-no-files-found: error
+      - name: Photograph the street props that player has on, old shape and new model
+        if: inputs.operation == 'street-photos'
+        run: python -u tools/unity/cloud/photos.py $env:REVISION --street
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        if: inputs.operation == 'street-photos'
+        with:
+          name: unity-street-review
+          path: artifacts/street-review/
+          retention-days: 7
+          if-no-files-found: error
       - name: Play through bedtime and reopen the campaign twice
         if: inputs.operation == 'rehearse'
         run: python -u tools/unity/cloud/chapter.py $env:REVISION
@@ -356,3 +366,57 @@ jobs:
           path: artifacts/chapter/report.json
           retention-days: 7
           if-no-files-found: error
+
+  judge:
+    # Scores a run's new pictures beside the earlier builds', and switches off a new model that loses to the
+    # old shape. It asks Unity for nothing. More: tools/screenshot_judge/README.md
+    needs: [player, rehearse]
+    if: >-
+      !cancelled() && github.ref == 'refs/heads/build/together' &&
+      ((needs.player.result == 'success' && (inputs.operation == 'build' || inputs.operation == 'fetch')) ||
+      (needs.rehearse.result == 'success' && (inputs.operation == 'photos' || inputs.operation == 'street-photos')))
+    concurrency:
+      group: screenshot-judge
+      cancel-in-progress: false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: write # only to switch off a model that lost, on build/together
+    env:
+      GIT_LFS_SKIP_SMUDGE: '1'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          lfs: false
+      - uses: actions/download-artifact@018cc2cf5baa6db3ef3c5f8a56943fffe632ef53
+        with:
+          pattern: unity-*
+          path: seen
+      - name: Score the new pictures and switch off a model that lost
+        shell: bash
+        run: |
+          pip install --quiet --disable-pip-version-check --break-system-packages numpy==2.5.3 pillow==13.0.0
+          git fetch -q --depth 1 origin lenovo/results
+          git archive FETCH_HEAD docs/reports/clips | tar -x --wildcards --strip-components=3 -C seen '*.png' '*.json'
+          # A player can be older than this branch, so look up which models it had. The judge leaves a model alone
+          # if its commit was never pushed.
+          find seen -name '*.json' -exec jq -r 'objects | select(.comparisons | arrays | length > 0) | .build.commit // .commit' {} + |
+            sort -u | xargs -r -n1 git fetch -q --depth 1 origin || true
+          python3 -B tools/screenshot_judge/judge.py seen --apply --out judge.md || failed=$?
+          cat judge.md >> "$GITHUB_STEP_SUMMARY"
+          exit "${failed:-0}"
+      - name: Check the lists again and save them
+        shell: bash
+        run: |
+          git add assets/game/night-shift/slots.json assets/game/night-shift/street.json tools/screenshot_judge/judged.json
+          if git diff --cached --quiet; then echo 'No new verdict'; exit 0; fi
+          # A push from a workflow starts no other checks, so run the ones that read these files here.
+          python3 -B tools/night_shift/stage_unity.py --verify
+          python3 -B tools/night_shift/test_street.py
+          python3 -B tools/screenshot_judge/test_judge.py
+          dotnet test tools/unity/street-props/tests/StreetPropsTests.csproj --nologo
+          git config user.name "screenshot-judge"
+          git config user.email "screenshot-judge@users.noreply.github.com"
+          git commit -q -m "Screenshot judge: verdicts from cloud run ${{ github.run_id }}" -m "$(sed -n '/^## Losing models/,/^## What got worse/p' judge.md | grep '^- ' || echo 'Nothing was switched off.')"
+          git pull -q --rebase origin build/together
+          git push origin HEAD:build/together

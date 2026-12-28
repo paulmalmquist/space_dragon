@@ -6,7 +6,7 @@
 
 Read the [cloud build budget](../../../docs/plans/quality-loop.md#cloud-build-budget) before `build`, `windows`, `export` or `film`. Each requests a new build. Batch changes on `build/together` until the family would notice a difference in play. The agent records the tested milestone and verified free balance in the **Next build** row. The client checks the date, target and balances. An unknown balance blocks the request. It counts failed, cancelled and deleted jobs toward the daily target limit. It refuses to resubmit a failed revision even on a later day.
 
-Never use a cloud build to troubleshoot. After a failure, reproduce and fix it on the Lenovo and [queue the fix](../../../docs/plans/quality-loop.md#waiting-for-next-cloud-build) for the next milestone. Never change Unity settings or use paid minutes. Log any automatic builds and tell Paul. The read-only operations `inspect`, `logs`, `windows-logs`, `fetch`, `refilm`, `rehearse`, `photos` and `home-check` require no new build.
+Never use a cloud build to troubleshoot. After a failure, reproduce and fix it on the Lenovo and [queue the fix](../../../docs/plans/quality-loop.md#waiting-for-next-cloud-build) for the next milestone. Never change Unity settings or use paid minutes. Log any automatic builds and tell Paul. The read-only operations `inspect`, `logs`, `windows-logs`, `fetch`, `refilm`, `rehearse`, `photos`, `street-photos` and `home-check` require no new build.
 
 ## Sound on the recording runner
 
@@ -152,6 +152,23 @@ Choose **photos** on the manual First Contact workflow. Supply the number and fu
 The scene chooses a real moving traffic ID or the first fighter and reports whether the replacement mounted. Both passes use the same pivot, lens, random seed and renderer. Only the second process gets `-nightShiftSlot`. The check rejects a missing replacement, fallback cube, changed camera or pose, mismatched player, wrong size, duplicate frames or a missing subject. Normal gameplay keeps the originals.
 
 Inspect the eight PNGs in `unity-slot-review` for visibility and unintended changes. Keep only the verified manifest and these pictures in the `lenovo/results` checkout under `docs/reports/clips/<UTC>-<word>-Unity-Windows-<12-character commit>-slot-review`, using the manifest timestamp with colons and the decimal point replaced by hyphens. Rebuild the index with `node tools/clip/clip.mjs index <results checkout>`. The workshop checks the filenames and fingerprints and shows the newest complete set beside the WebGL furniture. A comparison alone grants no visual approval. The physical Windows frame budget still applies.
+
+## Compare the street props
+
+Choose **street-photos** with the number and full commit of a Windows export that has these cameras (any player built after December 28, 2026). It works like **photos**, but the new models are already in the game: the plain player shows them, and `-oldStreetProps <slot>` brings back the old shape. A prop that is switched off in that player is skipped.
+
+```sh
+gh workflow run first-contact-cloud.yml --ref build/together -f operation=street-photos \
+  -f build_number="$WINDOWS_NUMBER" -f revision="$COMMIT"
+```
+
+Look at the pictures in `unity-street-review`, then keep them on `lenovo/results` as above, in a folder ending in `-street-review`. The clips page lists them.
+
+## The judge at the end of a run
+
+After `build`, `fetch`, `photos` and `street-photos` on `build/together`, a `judge` job runs the [screenshot judge](../../screenshot_judge/README.md) on the new pictures and the earlier builds'. Its report is in the run's summary. If a new model that's on looks worse than the shape it replaced, the job switches it off, runs the checks that read those lists, and commits to `build/together` as "screenshot-judge". It asks Unity for nothing.
+
+GitHub starts no other checks after a commit like that. If one appears, mention the change in the next [build notes](../../../docs/plans/quality-loop.md#code-words), because the next build will look different.
 
 ## Exercise the Windows desk benchmark
 

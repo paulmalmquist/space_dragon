@@ -1,22 +1,27 @@
-"""A street prop may be on in the game only while the model there is the one that won its blind vote.
+"""A street prop may be on in the game only while the model there is the one that won its blind vote, and only until the
+screenshot judge sees that model score worse than the old shape in a real build.
 
 Needs nothing but Python, so the ordinary checks run it on every push. shift.py checks the shapes as well.
 """
 import json
 import unittest
 
-from judge import BRIEFS, ROOT, decide, digest, fingerprints, report_for, stamp, views
+from judge import BRIEFS, ROOT, decide, digest, fingerprints, lost, report_for, stamp, views
 
 GAME = ROOT/'assets/game/night-shift'
 STREET = {slot: brief for slot, brief in BRIEFS.items() if brief.get('list') == 'street'}
 
 
+def card(slot):
+    return json.loads((GAME/'v1'/STREET[slot]['id']/'license.json').read_text(encoding='utf-8'))
+
+
 def won(slot, record, folder=None):
     brief = STREET[slot]
     folder = folder or GAME/'v1'/brief['id']
-    card = json.loads((folder/'license.json').read_text(encoding='utf-8'))
-    changed = [name for name, was in card['files'].items() if digest(folder/name) != was]
-    if changed or record['assets'].get(slot) != stamp(card):
+    made = json.loads((folder/'license.json').read_text(encoding='utf-8'))
+    changed = [name for name, was in made['files'].items() if digest(folder/name) != was]
+    if changed or record['assets'].get(slot) != stamp(made):
         return False, 'changed since the vote'
     pair = fingerprints({slot: views(report_for(brief)/'views'/brief['id'])}, {slot: brief['brief']})[slot]
     return decide(record, record['model'], slot, pair)
@@ -40,6 +45,20 @@ class StreetProps(unittest.TestCase):
                 with self.subTest(row['name']):
                     self.assertIsNotNone(self.record, 'nobody has voted yet')
                     self.assertEqual(won(row['name'], self.record), (True, 'both sessions agreed in both orders'))
+
+    def test_no_prop_that_is_on_lost_in_a_real_build(self):
+        for row in self.list['slots']:
+            if row['version']:
+                with self.subTest(row['name']):
+                    self.assertFalse(lost(row['name'], card(row['name'])), 'switch it off with shift.py undo')
+
+    def test_only_the_photographed_model_counts_as_lost(self):
+        for slot in STREET:
+            seen = {slot: {'verdict': 'LOSES', 'model': stamp(card(slot))}}
+            self.assertTrue(lost(slot, card(slot), seen))
+            self.assertFalse(lost(slot, {**card(slot), 'note': 'rebuilt since'}, seen))
+            self.assertFalse(lost(slot, card(slot), {slot: {**seen[slot], 'verdict': 'MIXED'}}))
+            self.assertFalse(lost(slot, card(slot), {}))
 
     def test_a_changed_mind_or_model_is_noticed(self):
         for slot in STREET if self.record else ():

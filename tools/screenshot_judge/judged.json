@@ -1,0 +1,146 @@
+{
+  "dogfight.fighter": {
+    "verdict": "WINS",
+    "model": "7d122b53f3cc51ff018b169b17b857a4e158280c25aa5e69118635dfcaca5fc9",
+    "build": "BEACON",
+    "engine": "Unity Windows",
+    "commit": "4c2b66fe2edc",
+    "madeAt": "2026-12-27T07:12:26.737Z",
+    "was": {
+      "lighting": 96.3,
+      "shadowContact": null,
+      "texture": 21.0
+    },
+    "now": {
+      "lighting": 99.6,
+      "shadowContact": null,
+      "texture": 71.7
+    }
+  },
+  "home.desk": {
+    "verdict": "LOSES",
+    "model": "e8fecc151593c4ad5a26e2a26f3d30f821e96a338f064984a6117769cc6e4821",
+    "build": "AURORA",
+    "engine": "Unity WebGL",
+    "commit": "ef583274d845",
+    "madeAt": "2026-12-27T00:58:28.780Z",
+    "was": {
+      "lighting": 82.5,
+      "shadowContact": 62.3,
+      "texture": 73.8
+    },
+    "now": {
+      "lighting": 33.1,
+      "shadowContact": 62.3,
+      "texture": 28.1
+    }
+  },
+  "home.shelves": {
+    "verdict": "WINS",
+    "model": "b8f8a572d33e274874c4412a778f2dc775953766b6194b80bb535a65fb9201ef",
+    "build": "AURORA",
+    "engine": "Unity WebGL",
+    "commit": "ef583274d845",
+    "madeAt": "2026-12-27T00:58:28.780Z",
+    "was": {
+      "lighting": 66.5,
+      "shadowContact": 13.8,
+      "texture": 2.2
+    },
+    "now": {
+      "lighting": 82.6,
+      "shadowContact": 13.8,
+      "texture": 22.0
+    }
+  },
+  "home.sofa": {
+    "verdict": "WINS",
+    "model": "499ca590fb5a6dc3e9b6a18e4603dc71c27fcda57c723e356b2da96f65d1b441",
+    "build": "AURORA",
+    "engine": "Unity WebGL",
+    "commit": "ef583274d845",
+    "madeAt": "2026-12-27T00:58:28.780Z",
+    "was": {
+      "lighting": 63.5,
+      "shadowContact": 77.7,
+      "texture": 10.1
+    },
+    "now": {
+      "lighting": 79.6,
+      "shadowContact": 77.7,
+      "texture": 42.5
+    }
+  },
+  "home.tv": {
+    "verdict": "WINS",
+    "model": "698e01a2373cb313d6bacc44eceaac40671a78282f41852c622b033e794c3838",
+    "build": "AURORA",
+    "engine": "Unity WebGL",
+    "commit": "ef583274d845",
+    "madeAt": "2026-12-27T00:58:28.780Z",
+    "was": {
+      "lighting": 3.7,
+      "shadowContact": 99.5,
+      "texture": 0.3
+    },
+    "now": {
+      "lighting": 65.3,
+      "shadowContact": 99.5,
+      "texture": 7.9
+    }
+  },
+  "traffic.sedan": {
+    "verdict": "WINS",
+    "model": "8beb9d89068cc6f7e1964c07d85455a436c81564caf686cafb797d4cce302131",
+    "build": "BEACON",
+    "engine": "Unity Windows",
+    "commit": "4c2b66fe2edc",
+    "madeAt": "2026-12-27T07:12:26.737Z",
+    "was": {
+      "lighting": 73.4,
+      "shadowContact": 48.6,
+      "texture": 26.6
+    },
+    "now": {
+      "lighting": 89.7,
+      "shadowContact": 48.6,
+      "texture": 38.1
+    }
+  },
+  "traffic.suv": {
+    "verdict": "TIE",
+    "model": "2bc69c92a059f99000625665e453a1cac366fa5f1e58f7980f259ec4a1556740",
+    "build": "BEACON",
+    "engine": "Unity Windows",
+    "commit": "4c2b66fe2edc",
+    "madeAt": "2026-12-27T07:12:26.737Z",
+    "was": {
+      "lighting": 76.4,
+      "shadowContact": 52.9,
+      "texture": 37.1
+    },
+    "now": {
+      "lighting": 73.8,
+      "shadowContact": 53.0,
+      "texture": 39.0
+    }
+  },
+  "traffic.van": {
+    "verdict": "TIE",
+    "model": "9089778728ef42cb3eb827be3ff4c7b54d8789f70262d12a4d5dc247d41006a4",
+    "build": "BEACON",
+    "engine": "Unity Windows",
+    "commit": "4c2b66fe2edc",
+    "madeAt": "2026-12-27T07:12:26.737Z",
+    "was": {
+      "lighting": 77.5,
+      "shadowContact": 75.1,
+      "texture": 27.1
+    },
+    "now": {
+      "lighting": 83.0,
+      "shadowContact": 74.3,
+      "texture": 26.2
+    }
+  }
+}

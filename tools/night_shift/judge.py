@@ -16,6 +16,7 @@ from exam import CASES
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 REPORT = ROOT / 'docs/reports/2026-12-24-night-shift'
+JUDGED = ROOT / 'tools/screenshot_judge/judged.json'      # how each model did in the pictures of a real build
 
 
 def report_for(brief):
@@ -40,6 +41,13 @@ def write(path, data):
 
 def stamp(data):
     return hashlib.sha256(json.dumps(data, sort_keys=True).encode()).hexdigest()
+
+
+def lost(slot, card, seen=None):
+    """Whether this very model scored worse than the old shape in the pictures of a real build."""
+    if seen is None:
+        seen = json.loads(JUDGED.read_text(encoding='utf-8')) if JUDGED.exists() else {}
+    return slot in seen and seen[slot]['verdict'] == 'LOSES' and seen[slot]['model'] == stamp(card)
 
 
 def packet(pairs, briefs, directory, stage, seed):

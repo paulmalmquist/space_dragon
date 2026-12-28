@@ -62,7 +62,7 @@ namespace SpaceDragon.Editor
             }
             foreach (var model in staged)
             {
-                try { Assemble(model); }
+                try { Pictures(model); Assemble(model); }
                 catch (Exception error) { Remove(PrefabPath(model.slot)); Fallback(model, error); }
             }
         }
@@ -103,6 +103,25 @@ namespace SpaceDragon.Editor
             Directory.CreateDirectory(ModelPath(model));
             foreach (var pair in input)
                 if (pair.Key != "license.json") File.WriteAllBytes(ModelPath(model) + "/" + pair.Key, pair.Value);
+        }
+
+        // Unity imports the pictures beside a glTF model by itself, and takes every one for a color. A bump map read
+        // that way tilts every surface, and a surface map comes out too smooth or too shiny.
+        static void Pictures(Model model)
+        {
+            foreach (string file in Directory.GetFiles(ModelPath(model), "*.jpg"))
+            {
+                string name = Path.GetFileNameWithoutExtension(file), path = ModelPath(model) + "/" + name + ".jpg";
+                bool bumps = name == "normal" || name.EndsWith("-normal", StringComparison.Ordinal);
+                bool color = !bumps && !name.EndsWith("-surface", StringComparison.Ordinal);
+                var importer = AssetImporter.GetAtPath(path) as TextureImporter;
+                if (importer == null) throw new FileNotFoundException("Missing picture.", path);
+                var type = bumps ? TextureImporterType.NormalMap : TextureImporterType.Default;
+                if (importer.textureType == type && importer.sRGBTexture == color) continue;
+                importer.textureType = type;
+                importer.sRGBTexture = color;
+                importer.SaveAndReimport();
+            }
         }
 
         static void Assemble(Model model)
