@@ -34,3 +34,11 @@ Windows development player [c030fc92](https://github.com/paulmalmquist/space_dra
 | [All ten](ten.csv) | 21,434 | 60.003 | 2.77 | 3.68 | 4.14 | 4.42 | 5.21 | 0 |
 
 Adding 293,614 skinned triangles and five Humanoids cost **2.01 ms at p95** in this scene. [Unrounded measurements](timings.json) use nearest ranks. Display presents, GPU counters, other hardware and performance in the full chapter remain unmeasured.
+
+## [Watch the 20-second comparison](https://github.com/paulmalmquist/space_dragon/raw/lenovo/results/docs/reports/clips/2026-12-28-daystar-family-figures-c030fc9/review.mp4)
+
+**VERIFIED** · [Local copy](review.mp4) · [Film receipt](../clips/2026-12-28-daystar-family-figures-c030fc9/review.json). The clip tool encoded 1,200 individual frames at 60 fps. Decoding confirmed the duration, size and motion in both sections. The review is silent. All ten idle for seven seconds. The front five then walk in place, with a side view at 14–16 seconds.
+
+**REVIEWED** · All five completed both motions. In the sampled views I saw no reversed joints, detached hair or visible tearing at the shoulders, hips or short necks. The open fingers look stiff, especially on Paul. The first test had floor penetration during the blend, up to 24 mm on Maria. After correction, the lowest vertex measured 1.00 mm above the floor on each of [200 samples per actor](soles.csv), sampled every sixth film frame. This tests support height, not foot sliding or every possible pose. No facial animation, likeness review or release approval.
+
+**Reproduce on the review branch** · Copy the source directory into `Assets/SpaceDragon/Characters/TripoV1` under the existing Unity project. Run `FamilyBuild.Inspect`, `FamilyBuild.Pose`, `FamilyBuild.Stage` and `FamilyBuild.Build` in sequence. The generated `Review.unity` is local. The Story recordings in `motion.sda` use biped rotations. The review retargets m.idle, f.idle, m.walk and f.walk into Humanoid muscle samples and drives each Animator with HumanPoseHandler. Launch FamilyReview.exe windowed at 1366 × 768 with a fresh `SD_FAMILY_DIR` per run and `SD_FAMILY_MODE` set to views, five, ten or film. Use the clip tool’s encodeArgs with start 0, seconds 20, fps 60 and audio false. The gallery entry is independent of the Story route.

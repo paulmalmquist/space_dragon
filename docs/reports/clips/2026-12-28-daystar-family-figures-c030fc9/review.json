@@ -1,0 +1,19 @@
+{
+  "codeWord": "DAYSTAR",
+  "commit": "c030fc9259cdb104f6df38b5a15f6b450e2882ec",
+  "scene": "review",
+  "engine": "Unity Windows",
+  "subject": "family-figures",
+  "video": "review.mp4",
+  "frames": 1200,
+  "width": 1366,
+  "height": 768,
+  "fps": 60,
+  "audio": false,
+  "buildGuid": "50be0317d95847dba8930a167968c236",
+  "unity": "6000.6.7f1",
+  "madeAt": "2026-12-28T18:40:31.875Z",
+  "sha256": "96b964c62256618036dc3734a44b69f08c31e952538ab2d375b4e7abde620952",
+  "idleThroughFrame": 419,
+  "walkFromFrame": 420
+}

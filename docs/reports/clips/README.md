@@ -22,6 +22,12 @@ These are scripted captures. Match the scene, engine and revision before compari
 
 All captures below are ordered by recording time (UTC). A newer screenshot does not replace an older video.
 
+## Family figures · motion review · DAYSTAR · Unity Windows · 2026-12-28
+
+**[Story and Tripo · idle and walk in place](https://github.com/paulmalmquist/space_dragon/raw/lenovo/results/docs/reports/clips/2026-12-28-daystar-family-figures-c030fc9/review.mp4)**
+
+20.0 seconds · 60 fps · silent · [c030fc9259cd](https://github.com/paulmalmquist/space_dragon/commit/c030fc9259cdb104f6df38b5a15f6b450e2882ec)
+
 ## The Hum · night effects · DAYSTAR · Unity Windows · 2026-12-28
 
 **[Default and preview moonlight, puddle and flames](https://github.com/paulmalmquist/space_dragon/raw/lenovo/results/docs/reports/clips/2026-12-28-daystar-story-looks-3bbf18f/review.mp4)**
