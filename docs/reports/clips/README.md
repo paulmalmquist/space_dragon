@@ -8,6 +8,7 @@ Unity recordings only. Three.js Dogfight and the Babylon.js labs are separate br
 | The Hum | [Windows · ECHO · e8cb95c · 60 fps](https://github.com/paulmalmquist/space_dragon/raw/lenovo/results/docs/reports/clips/2026-12-27T07-42-09-368Z-ECHO-Unity-Windows-e8cb95c454fa-the-hum-60fps/ECHO-Unity-Windows-e8cb95c454fa-the-hum-60fps.mp4) |
 | Town Drive | [Windows · ECHO · e8cb95c · 60 fps](https://github.com/paulmalmquist/space_dragon/raw/lenovo/results/docs/reports/clips/2026-12-27T08-28-31-433Z-ECHO-Unity-Windows-e8cb95c454fa-town-drive-60fps/ECHO-Unity-Windows-e8cb95c454fa-town-drive-60fps.mp4) |
 | Dogfight | [Windows · METEOR · 90d79ef](https://github.com/paulmalmquist/space_dragon/raw/lenovo/results/docs/reports/clips/2026-12-28-meteor-62ba3ea-to-meteor-90d79ef/side-by-side.mp4) |
+| Boarding | [Windows · METEOR · 90d79ef · 60 fps](https://github.com/paulmalmquist/space_dragon/raw/lenovo/results/docs/reports/clips/2026-12-28-meteor-boarding-90d79ef/boarding.mp4) |
 | Relay Run | No Unity video here |
 | Luke’s Playground | No Unity video here |
 | Luke’s Arena | No Unity video here |
@@ -25,6 +26,12 @@ All captures below are ordered by recording time (UTC). A newer screenshot does 
 ![METEOR on the left, METEOR on the right](2026-12-28-meteor-62ba3ea-to-meteor-90d79ef/preview.webp)
 
 [Full video with sound](https://github.com/paulmalmquist/space_dragon/raw/lenovo/results/docs/reports/clips/2026-12-28-meteor-62ba3ea-to-meteor-90d79ef/side-by-side.mp4) · Left 62ba3ea · Right 90d79ef
+
+## Boarding · METEOR · Unity Windows · 2026-12-28
+
+**[Watch the dismantle and mid-flight recall](https://github.com/paulmalmquist/space_dragon/raw/lenovo/results/docs/reports/clips/2026-12-28-meteor-boarding-90d79ef/boarding.mp4)**
+
+36.2 seconds · 60 fps · [90d79efe35f6](https://github.com/paulmalmquist/space_dragon/commit/90d79efe35f61251583b34acb40bcb999975b001) · [Timing and credits](../2026-12-27-boarding/README.md)
 
 ## Dogfight · METEOR to METEOR · Unity Windows · 2026-12-28
 
