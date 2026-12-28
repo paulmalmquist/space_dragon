@@ -2244,3 +2244,11 @@ Then, 12:31 PM ET, answering which route:
 > Use my Tripo to do the characters
 
 Made five figures in Paul's Tripo account from written descriptions (no photos), all off: [receipt](../docs/reports/2026-12-28-tripo-family/README.md), [prompt 24](../docs/plans/astra/24-tripo-family-figures.md).
+
+## December 28, 2026 · The dragon makes food, and the kids always order the same (SD-177)
+
+Paul, the space-dragon channel, 2:31 PM ET:
+
+> The dragon can materialize any food and the kids request their usual staples as an inside joke (chicken fingers and French fries) ice cream etc
+
+SD-177 · CONFIRMED (the dragon can make any food; the kids ask for their staples as an inside joke); where it recurs and the finale callback PROPOSED · [Decision](../docs/decisions/2026-12-28-the-dragon-family-size-and-freedom.md#food-out-of-thin-air-sd-177) · [Master list DR-06](../docs/plans/MASTER_LIST.md#g16--the-dragon-size-inside-and-riding) · Routed: the dragon decision, the galley notes in team-ups, master list. Practical effect on SD-144: the dragon's food never refills Mama's bag or gives a power-up, so the galley keeps its job.
