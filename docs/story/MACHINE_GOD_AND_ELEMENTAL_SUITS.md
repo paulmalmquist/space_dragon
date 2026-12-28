@@ -352,6 +352,7 @@ The campaign contract already offers an optional rhythm for a planet's five slot
 | **M1** | Land on a taken world. See what the Keep is holding. |
 | **M2–M4** | Free pieces of the world: a district, a creature, a route. Each one loosens the Keep. |
 | **M5** | Break the Keep. The world's element floods back, the world answers the call, and **every suit learns it**. |
+| **Between missions** | Back aboard, the family builds up the suits at the dragon's crafting station from what they gathered (SD-184, CONFIRMED December 28; how it works PROPOSED). |
 
 Dogfights against the Keep's drones happen on the way in and out, as travel encounters outside the five slots, as the campaign contract already says.
 
@@ -533,6 +534,7 @@ How it plays (PROPOSED around those words):
 3. **The kids rescue them.** The three grown kids play this part alone, which keeps it inside the party cap: Lyla finds the parents inside the gold, Luke's rooted lines hold it still, Luna builds the way up, and a family member's touch frees them, as it frees anyone held.
 4. **All five fight Morrow.** He is held inside Earth's Keep, a gold dome over the town, so he can't leave, but he can fly anywhere inside it. All five fly after him, each their own way (SD-127). It's the one exception to the three-member party cap.
 5. **The coordinated attack.** The dragon, a real organic dragon again (SD-146's end state, reached by step 1), carries two of the family behind his neck, the traditional way, while the other three fly around him; anyone can leap off or swing back on (SD-174). On the dragon's call, all six strike together on the weak spot Lyla marked. Weapons only ever strike the gold (SD-147).
+   **Healing him (SD-184).** Mortal now, Evenfall tires when Morrow's gold touches him. The family heals him with the suits they built up at his crafting station (Lyla finds the grey, Maria restores, Luke steadies, Luna rebuilds scales, Paul knits). Always available, never timed, never a wound ([decision](../decisions/2026-12-28-the-dragon-family-size-and-freedom.md#his-crafting-station-builds-the-suits-and-the-suits-heal-him-sd-184)).
 6. **It ends as before, with Morrow.** Grown Luna pats her chest. Morrow understands, because he has watched two parents let go and their children come back for them. "I know," says the Lanemother's voice from Lyla's archive. "Let go." He lets go of himself and becomes **the Lodestar**, the ending approved on October 30, moved here from Viera. Everyone still gold anywhere, Earth included, steps out into the light.
 
 **Grown-up powers.** Luna's is CONFIRMED. The others are PROPOSED drafts:

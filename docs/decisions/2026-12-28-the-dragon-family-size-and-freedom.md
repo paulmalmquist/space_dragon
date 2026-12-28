@@ -1,7 +1,7 @@
 # Decision: the dragon is family, has a size, and goes free at the end
 
 **Date:** December 28, 2026 (America/New_York)  
-**Tracking:** SD-174 (family member, size and riding) · SD-175 (Morrow's brother, and his freedom starts the final fight) · SD-177 (food out of thin air, added 2:31 PM) · SD-178 (his food is how you recharge and stock up; out on a mission, you gather and craft) · SD-179 (his voice: cold and analytical, then warm) · SD-180 (he teaches the game, his memory comes back, and the SOS was his) · [Inbox](../../ideas/INBOX.md#december-28-2026--the-dragon-is-family-and-goes-free-sd-174-sd-175) · [Master list G16](../plans/MASTER_LIST.md#g16--the-dragon-size-inside-and-riding) and [G15](../plans/MASTER_LIST.md#g15--the-finale-morrow)  
+**Tracking:** SD-174 (family member, size and riding) · SD-175 (Morrow's brother, and his freedom starts the final fight) · SD-177 (food out of thin air, added 2:31 PM) · SD-178 (his food is how you recharge and stock up; out on a mission, you gather and craft) · SD-179 (his voice: cold and analytical, then warm) · SD-180 (he teaches the game, his memory comes back, and the SOS was his) · SD-184 (his crafting station builds the suits, and the suits heal him) · [Inbox](../../ideas/INBOX.md#december-28-2026--the-dragon-is-family-and-goes-free-sd-174-sd-175) · [Master list G16](../plans/MASTER_LIST.md#g16--the-dragon-size-inside-and-riding) and [G15](../plans/MASTER_LIST.md#g15--the-finale-morrow)  
 **Authority:** CONFIRMED for Paul's words below. The numbers in the size spec, who frees the dragon, how, and where it falls in the secret act are PROPOSED.
 
 ## What Paul said (CONFIRMED)
@@ -163,6 +163,24 @@ So: crafting works aboard too, from what they bring back. The dragon's voice is 
 - Every first-time mechanic gets one spoken line from him, in the story, at the moment it's needed. An on-screen picture can show the key; words never have to be read.
 - If the player is stuck, the help after idle seconds is also his voice, and it counts as help, not mastery, as every help rule says.
 - What he teaches gets shorter as he warms up, because by then the player knows how to play.
+
+## His crafting station builds the suits, and the suits heal him (SD-184)
+
+**CONFIRMED (Paul, December 28, 6:44 PM ET):** "The family uses the dragons crafting station to build up their suits and when evenfall is eventually mortal they heal him using the suits abilities"
+
+**The crafting station (PROPOSED around those words):**
+
+- **Where:** the galley counter at the back of the cabin (DR-02's counter) is also his crafting station. Crafting aboard already uses it (SD-180); now it's where the suits get built up too.
+- **What it does to the suits:** each world's Keep still teaches every suit that world's element (§5 of the [machine god draft](../story/MACHINE_GOD_AND_ELEMENTAL_SUITS.md#5-each-world-undo-the-colonization-learn-the-world)). The station is where the family makes those powers stronger, from what they gathered: a longer goo stretch for Luna, a wider dome for Maria, a stronger line for Luke, a farther scan for Lyla, a steadier hover for Paul. Two or three gathered things and a picture card make one upgrade, with every kid given a job (pour, stir, count, fit).
+- **Nothing is lost or locked:** an upgrade can't fail, nothing needs an upgrade to finish a mission (V4), and the story never waits on one.
+- **His voice teaches it** at stage 2 ("Materials: three. Upgrade: one. Proceed.") and comments less as he warms up (SD-180).
+
+**Healing him (PROPOSED):**
+
+- **Why he needs it.** Once he's free, he's mortal, so for the first time something can tire him. In the last fight, Morrow keeps reaching for his brother with gold, trying to take back his oldest hold. Where it touches, Evenfall's scales grey over and he slows. Nobody is hurt in the game's sense (SD-147): this is gold trying to hold him again, never a wound.
+- **How the family heals him,** each with what they built at his station: Lyla's scan shows exactly where the gold has touched; Maria's healing and her *Domara* restore him; Luke's lines hold him steady in the air; Luna fills the greyed scales with new matter of the right shape (her evolved power, SD-173); Paul's hands knit the last of the cracks, the way his suit has knitted broken things all game. A touch from any of them clears a greyed patch, the oldest rule.
+- **The payoff.** The station he gave them built the suits that save him. He made them strong; they make him well.
+- **When:** during the last fight, as a beat the player can do between attacks (healing him is always available and never on a timer), and once more after it, quietly, before the French fry.
 
 ## Revised documents
 
