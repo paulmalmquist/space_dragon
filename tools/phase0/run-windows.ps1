@@ -83,6 +83,20 @@ function Test-UnityOutput([string]$line) {
     $generated = '^unity/SpaceDragon/Assets/SpaceDragon/(?:(?:Dogfight|LaunchLab|Playground|TownDrive)/)?Generated'
     if ($path -match ($generated + '/.+\.(?:unity|asset|mat|anim|playable|prefab|controller|cubemap|lighting)(?:\.meta)?$') -or
         $path -match ($generated + '(?:/[\w -]+)*\.meta$')) { return $true }
+    # Town Drive stages external glTFs for both players. Accept only fresh
+    # copies of the tracked kit inputs and Unity's adjacent importer files.
+    if ($line.StartsWith('??') -and $path -cmatch '^unity/SpaceDragon/Assets/SpaceDragon/TownDrive/Generated/(Houses/Models(?:-tripo-v1)?|TripoCars/Models)/((?:houses|cars)\.(?:bin|gltf)|textures/[\w.-]+\.(?:jpg|png))(\.meta)?$') {
+        $source = switch ($Matches[1]) {
+            'Houses/Models'          { 'assets/game/houses/v1' }
+            'Houses/Models-tripo-v1' { 'assets/game/houses/tripo-v1' }
+            'TripoCars/Models'       { 'assets/game/cars/tripo-v1' }
+        }
+        $original = "$source/$($Matches[2])"
+        $copy = $path -creplace '\.meta$',''
+        if (!(Test-Path -LiteralPath $original -PathType Leaf) -or !(Test-Path -LiteralPath $copy -PathType Leaf)) { return $false }
+        if ($path -ne $copy -and !(Select-String -LiteralPath $path -Pattern '^(TextureImporter|ScriptedImporter|DefaultImporter):$' -Quiet)) { return $false }
+        return (Get-FileHash -LiteralPath $copy).Hash -eq (Get-FileHash -LiteralPath $original).Hash
+    }
     if ($line.StartsWith(' M')) {
         # SaveAndReimport expands tracked two-line metadata stubs on first use.
         # Only accept a known importer appended to the original, unchanged GUID.
@@ -101,7 +115,7 @@ function Test-UnityOutput([string]$line) {
     return $false
 }
 function Assert-SourceClean {
-    $changes = @(git -c core.quotepath=false status --porcelain=v1 --untracked-files=all -- unity/SpaceDragon tools/unity tools/phase0 tools/play 'Play Space Dragon.cmd' 'Run Phase 0.cmd' 'Record Space Dragon.cmd' 'Start Space Dragon.cmd')
+    $changes = @(git -c core.quotepath=false status --porcelain=v1 --untracked-files=all -- unity/SpaceDragon assets/game/houses assets/game/cars tools/unity tools/phase0 tools/play 'Play Space Dragon.cmd' 'Run Phase 0.cmd' 'Record Space Dragon.cmd' 'Start Space Dragon.cmd')
     if ($LASTEXITCODE -ne 0) { throw 'Cannot check Unity source status.' }
     $authored = @($changes | Where-Object { !(Test-UnityOutput $_) })
     if ($authored.Count) { throw "Uncommitted source changes. Preserve them before running: $($authored -join ', ')" }

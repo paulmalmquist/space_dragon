@@ -194,7 +194,7 @@ namespace SpaceDragon.TownDrive.Runtime
 
         /// <summary>Houses for the mapped buildings that fit one. Returns the building indices that became houses, so
         /// the caller draws no box there. Nothing when -oldHouses is on or mapped houses are off.</summary>
-        public HashSet<int> PlaceMapped(Transform parent, IList<IList<double[]>> buildings, IList<double[][]> roads)
+        public HashSet<int> PlaceMapped(Transform parent, IList<IList<double[]>> buildings, IList<double[][]> roads, double[][] route)
         {
             var done = new HashSet<int>();
             if (!mapped || OldHouses || variants.Length == 0) return done;
@@ -202,7 +202,7 @@ namespace SpaceDragon.TownDrive.Runtime
             {
                 var lots = new List<DriveHouses.Lot>();
                 foreach (var c in lotCentres) lots.Add(new DriveHouses.Lot { x = c.x, z = c.y });
-                var picks = DriveHouses.PickFootprints(Shape(), buildings, roads, lots, fit, out var refused);
+                var picks = DriveHouses.PickFootprints(Shape(), buildings, roads, lots, fit, out var refused, route);
                 var root = new GameObject("TownDrive.MappedHouses").transform;
                 root.SetParent(parent, false);
                 int tripo = 0;

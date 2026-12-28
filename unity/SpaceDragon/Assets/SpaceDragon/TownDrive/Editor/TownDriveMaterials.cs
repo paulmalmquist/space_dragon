@@ -60,6 +60,25 @@ namespace SpaceDragon.TownDrive.Editor
             importer.SaveAndReimport();
         }
 
+        // The scan uses one finish across paint, glass and trim. Restrict the
+        // specular response on that shared surface so a wall or door cannot
+        // become a mirror. Keep the original colour, UVs and normal map.
+        internal static Material StreetScanFinish(Material source, bool vehicle)
+        {
+            string path = Generated + "/Materials/StreetScan." + SafeName(source.name) + ".mat";
+            var finish = AssetDatabase.LoadAssetAtPath<Material>(path);
+            if (!finish) { finish = new Material(source); AssetDatabase.CreateAsset(finish, path); }
+            EditorUtility.CopySerialized(source, finish);
+            finish.name = source.name;
+            finish.enableInstancing = true;
+            if (finish.HasProperty("metallicFactor")) finish.SetFloat("metallicFactor", 0f);
+            if (finish.HasProperty("metallicRoughnessTexture")) finish.SetTexture("metallicRoughnessTexture", null);
+            if (finish.HasProperty("roughnessFactor")) finish.SetFloat("roughnessFactor", vehicle ? .62f : .86f);
+            if (finish.HasProperty("normalTexture_scale")) finish.SetFloat("normalTexture_scale", .55f);
+            EditorUtility.SetDirty(finish);
+            return finish;
+        }
+
         internal static void ConfigureGltfImport(string path, bool animated)
         {
             // Setup refreshed changed files synchronously. Reimport only absent

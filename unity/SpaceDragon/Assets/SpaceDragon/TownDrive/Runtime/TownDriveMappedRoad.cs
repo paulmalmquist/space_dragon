@@ -36,7 +36,7 @@ namespace SpaceDragon.TownDrive.Runtime
 
         void InstallMap(TownDriveData data)
         {
-            mapRoot = new GameObject("Town Drive · " + data.routeId).transform;
+            mapRoot = new GameObject("Town Drive Â· " + data.routeId).transform;
             mapRoot.SetParent(transform, true);
             bool mapped = data.schemaVersion == 2;
             bool facades = roadLook.Facades;
@@ -94,7 +94,7 @@ namespace SpaceDragon.TownDrive.Runtime
         {
             if (mapPaint.TryGetValue(hex, out var material)) return material;
             ColorUtility.TryParseHtmlString("#" + hex, out var color);
-            material = new Material(Shader.Find("Universal Render Pipeline/Lit")) { name = "Street · " + hex };
+            material = new Material(Shader.Find("Universal Render Pipeline/Lit")) { name = "Street Â· " + hex };
             material.SetColor("_BaseColor", color);
             material.SetFloat("_Smoothness", .24f);
             mapAssets.Add(material);
@@ -252,7 +252,7 @@ namespace SpaceDragon.TownDrive.Runtime
                 Debug.Log($"Town Drive mapped walls | {walls[0].name} {walls[1].name} {walls[2].name}", this);
             }
             // SD-169: buildings that fit a Florida house become one; the rest stay boxes.
-            var houses = MappedHouses(scenery);
+            var houses = MappedHouses(scenery, route);
             int buildingIndex = -1;
             foreach (var building in scenery.buildings)
             {
@@ -336,7 +336,7 @@ namespace SpaceDragon.TownDrive.Runtime
         }
         static Vector3 MapPoint(DrivePoint p, float y) => new Vector3((float)p.x,y,(float)p.z);
 
-        HashSet<int> MappedHouses(MappedScenery scenery)
+        HashSet<int> MappedHouses(MappedScenery scenery, DriveRoute route)
         {
             var kit = FindAnyObjectByType<TownDriveHouseKit>();
             if (!kit || !kit.mapped || Environment.GetEnvironmentVariable("SD_TOWN_HOUSES") == "0") return new HashSet<int>();
@@ -354,7 +354,15 @@ namespace SpaceDragon.TownDrive.Runtime
                 for (int i = 0; i < line.Length; i++) line[i] = new[] { (double)r.points[i].x, (double)r.points[i].z };
                 roads.Add(line);
             }
-            return kit.PlaceMapped(mapRoot, buildings, roads);
+            // The map's side-road list excludes the drivable centreline itself.
+            var samples = route.Data.samples;
+            var path = new double[samples.Length][];
+            for (int i = 0; i < path.Length; ++i)
+                path[i] = new[] { (double)samples[i].x, (double)samples[i].z };
+            var placed = kit.PlaceMapped(mapRoot, buildings, roads, path);
+            if (placed.Count > 0)
+                AddMappedYards(mapRoot.Find("TownDrive.MappedHouses"), route, scenery);
+            return placed;
         }
         void Stripe(RoadTile tile, RouteSample p, RouteSample q, float offset)
         {

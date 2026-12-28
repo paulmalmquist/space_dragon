@@ -120,7 +120,7 @@ namespace SpaceDragon.TownDrive
             public double roadReach = 40, lotClearance = 9;
         }
 
-        public struct Footprint { public bool ok; public string reason, size; public double cx, cz, yaw, width, depth, area; }
+        public struct Footprint { public bool ok; public string reason, size; public double cx, cz, yaw, width, depth, area, roadDistance; }
 
         /// <summary>Fit a house to a building outline: the smallest rectangle around it, the side that faces the
         /// nearest road as the front, and a size that fits minScale..maxScale on at least one axis arrangement.
@@ -176,8 +176,8 @@ namespace SpaceDragon.TownDrive
                     double px = ax + sx * t, pz = az + sz * t, d = (px - rx) * (px - rx) + (pz - rz) * (pz - rz);
                     if (d < nd) { nd = d; nx = px; nz = pz; }
                 }
-            nd = Math.Sqrt(nd);
-            if (nd > rules.roadReach) { f.reason = "no road within reach"; return f; }
+            f.roadDistance = Math.Sqrt(nd);
+            if (f.roadDistance > rules.roadReach) { f.reason = "no road within reach"; return f; }
             double tx = nx - rx, tz = nz - rz;
             // Try the street-facing arrangement first. The second tests eligibility on a deep lot.
             double alongU = tx * ux + tz * uz, alongV = -tx * uz + tz * ux;
@@ -229,25 +229,40 @@ namespace SpaceDragon.TownDrive
             return f;
         }
 
-        /// <summary>Houses for the mapped buildings that fit one. Footprints within lotClearance of a lot are left
-        /// alone (a lot house stands there). Each pick's index is the building's index in the export.</summary>
+        static bool Occupied(Footprint fit, IList<Lot> lots, double clearance)
+        {
+            if (lots == null) return false;
+            foreach (var lot in lots)
+                if ((lot.x - fit.cx) * (lot.x - fit.cx) + (lot.z - fit.cz) * (lot.z - fit.cz) < clearance * clearance) return true;
+            return false;
+        }
+
+        /// <summary>Scenery roads and lot clearance determine which buildings qualify. An optional drive route
+        /// can change the frontage of a qualifying building. Each index refers to the original export.</summary>
         public static Pick[] PickFootprints(Kit kit, IList<IList<double[]>> buildings, IList<double[][]> roads, IList<Lot> lots,
-            FitRules rules, out Dictionary<string, int> refused)
+            FitRules rules, out Dictionary<string, int> refused, double[][] route = null)
         {
             refused = new Dictionary<string, int>();
             var placed = new List<Pick>();
+            var drivenRoad = route != null && route.Length > 1 ? new[] { route } : null;
             for (int i = 0; i < buildings.Count; i++)
             {
                 var fit = Fit(buildings[i], roads, kit, rules);
-                if (fit.ok && lots != null)
-                    foreach (var lot in lots)
-                        if ((lot.x - fit.cx) * (lot.x - fit.cx) + (lot.z - fit.cz) * (lot.z - fit.cz) < rules.lotClearance * rules.lotClearance)
-                        { fit.ok = false; fit.reason = "a lot house stands there"; break; }
+                if (fit.ok && Occupied(fit, lots, rules.lotClearance))
+                { fit.ok = false; fit.reason = "a lot house stands there"; }
                 if (!fit.ok)
                 {
                     refused.TryGetValue(fit.reason, out int c);
                     refused[fit.reason] = c + 1;
                     continue;
+                }
+                // The export omits the driven lane from scenery.roads. At Le Chalet this
+                // used to turn the garage towards a side street and a blank wall towards the van.
+                if (drivenRoad != null)
+                {
+                    var facing = Fit(buildings[i], drivenRoad, kit, rules);
+                    if (facing.ok && facing.roadDistance < fit.roadDistance && !Occupied(facing, lots, rules.lotClearance))
+                        fit = facing;
                 }
                 long seed = (long)Math.Round(fit.cx * 10) * 73856093L ^ (long)Math.Round(fit.cz * 10) * 19349663L;
                 seed &= 0x7FFFFFFF;

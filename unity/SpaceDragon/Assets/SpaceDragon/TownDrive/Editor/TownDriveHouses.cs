@@ -236,6 +236,8 @@ namespace SpaceDragon.TownDrive.Editor
             {
                 var node = Find(prefab.transform, "house." + fact.name + ".LOD" + level) ?? throw new InvalidDataException("The model has no house." + fact.name + ".LOD" + level);
                 Gather(node, fact.name + ".LOD" + level, out var mesh, out var materials);
+                if (fact.name.StartsWith("tripo-", StringComparison.Ordinal))
+                    materials = materials.Select(m => TownDriveProject.StreetScanFinish(m, false)).ToArray();
                 if (level == 0) { v.lod0 = mesh; v.materials0 = materials; }
                 else { v.lod1 = mesh; v.materials1 = materials; }
             }

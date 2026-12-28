@@ -213,6 +213,18 @@ namespace SpaceDragon.TownDrive.Tests
         }
 
         [Test]
+        public void ADriveRouteChangesFrontageWithoutAdmittingNewLots()
+        {
+            var buildings = new List<IList<double[]>> { Rect(0, 0, 16, 12, 0), Rect(100, 0, 16, 12, 0) };
+            var sideStreet = new[] { new[] { new[] { 32.0, -100.0 }, new[] { 32.0, 100.0 } } };
+            var route = new[] { new[] { -20.0, 19.0 }, new[] { 120.0, 19.0 } };
+            var picks = DriveHouses.PickFootprints(Kit(), buildings, sideStreet, null, new DriveHouses.FitRules(), out var refused, route);
+            Assert.That(picks.Select(p => p.index), Is.EqualTo(new[] { 0 }));
+            Assert.That(-Math.Cos(picks[0].yaw), Is.EqualTo(1).Within(1e-6));
+            Assert.That(refused["no road within reach"], Is.EqualTo(1));
+        }
+
+        [Test]
         public void PalmettoFitsEveryEligibleMappedBuilding()
         {
             using var doc = JsonDocument.Parse(File.ReadAllText(Path.Combine(Drive, "Data/town-drive-v002.json")));
@@ -230,7 +242,14 @@ namespace SpaceDragon.TownDrive.Tests
             var kit = Mixed(sources);
             var rules = JsonSerializer.Deserialize<DriveHouses.FitRules>(config.GetProperty("fit").GetRawText(),
                 new JsonSerializerOptions { IncludeFields = true });
-            var picks = DriveHouses.PickFootprints(kit, buildings, roads, Lots(), rules, out var refused);
+            var route = doc.RootElement.GetProperty("route").GetProperty("samples").EnumerateArray()
+                .Select(p => new[] { p.GetProperty("x").GetDouble(), p.GetProperty("z").GetDouble() }).ToArray();
+            var original = DriveHouses.PickFootprints(kit, buildings, roads, Lots(), rules, out _);
+            var picks = DriveHouses.PickFootprints(kit, buildings, roads, Lots(), rules, out var refused, route);
+            Assert.That(picks.Select(p => p.index), Is.EqualTo(original.Select(p => p.index)));
+            // The front of both Le Chalet houses in camera views 13 and 18 should face the boulevard (+Z).
+            foreach (int index in new[] { 478, 430 })
+                Assert.That(-Math.Cos(picks.Single(p => p.index == index).yaw), Is.GreaterThan(.95), $"building {index}");
             TestContext.WriteLine($"{buildings.Count} mapped buildings: {picks.Length} become houses; kept as boxes: " +
                 string.Join(", ", refused.OrderByDescending(r => r.Value).Select(r => $"{r.Key} {r.Value}")));
             Assert.That(buildings.Count, Is.EqualTo(1194));
@@ -245,7 +264,7 @@ namespace SpaceDragon.TownDrive.Tests
                 Assert.That(p.scaleZ, Is.InRange(.72, 1.35));
             }
             // Determinism: a second pass picks the same.
-            var again = DriveHouses.PickFootprints(kit, buildings, roads, Lots(), rules, out _);
+            var again = DriveHouses.PickFootprints(kit, buildings, roads, Lots(), rules, out _, route);
             Assert.That(again.Select(p => (p.index, p.variant, p.palette, p.mirror)), Is.EqualTo(picks.Select(p => (p.index, p.variant, p.palette, p.mirror))));
         }
     }

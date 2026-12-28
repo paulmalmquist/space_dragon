@@ -192,8 +192,9 @@ namespace SpaceDragon.TownDrive.Editor
                 var node = Find(prefab.transform, "car." + fact.name + ".LOD" + level) ?? throw new InvalidDataException("The model has no car." + fact.name + ".LOD" + level);
                 var renderer = node.GetComponentInChildren<MeshRenderer>(true) ?? throw new InvalidDataException("No mesh under " + node.name);
                 var mesh = renderer.GetComponent<MeshFilter>().sharedMesh;
-                if (level == 0) { car.lod0 = mesh; car.materials0 = renderer.sharedMaterials; }
-                else { car.lod1 = mesh; car.materials1 = renderer.sharedMaterials; }
+                var materials = renderer.sharedMaterials.Select(m => TownDriveProject.StreetScanFinish(m, true)).ToArray();
+                if (level == 0) { car.lod0 = mesh; car.materials0 = materials; }
+                else { car.lod1 = mesh; car.materials1 = materials; }
             }
             // The game drives toward +Z. The nose is the narrower, lower end of a car's bounds only loosely, so check
             // the model's own length runs along Z, which cars.json was written to.
