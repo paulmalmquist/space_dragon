@@ -314,6 +314,7 @@ const reviews = new Map([
   ['countdown', ['The Hum · opening excerpt', 'Countdown only · full take stopped at Day 2']],
   ['story-looks', ['The Hum · night effects', 'Default and preview moonlight, puddle and flames']],
   ['contact', ['The Hum · hand and foot contact', 'Previous motion and new motion']],
+  ['family-figures', ['Family figures · motion review', 'Story and Tripo · idle and walk in place']],
   ['street-signs', ['Town Drive · signals and lettering', 'Default and revised signals and signs']],
   ['houses-cars', ['Town Drive · houses and street cars', 'Original and preview models']],
   ['launch', ['Launch Lab', 'Launch and video transition', 'Launch Lab']],
