@@ -42,3 +42,5 @@ The change to the wet drainage strip reduces its sky reflection without changing
 ## RIPPLE · Afternoon regression check
 
 The mapped player completed the 329.208-second route through the errands and pickups to home. Its 69,557 intervals had a 4.47 ms median, p95 6.74 ms, p99 7.72 ms, slowest 1% mean 8.28 ms, worst 21.54 ms and zero above 33 ms. The first driving minute measured p95 **7.32 ms**, compared with DAYSTAR’s 7.35 ms. The small difference is within normal variation. Same player and settings, with `-townPrologue` and SD_TOWN_MAP unset. [Frame times](town/afternoon.json) · [All intervals](town/afternoon.csv).
+
+[Watch the RIPPLE afternoon](https://github.com/paulmalmquist/space_dragon/raw/lenovo/results/docs/reports/clips/2026-12-28T19-10-58-637Z-RIPPLE-Unity-Windows-7ada7ec950d4-town-afternoon-60fps/RIPPLE-Unity-Windows-7ada7ec950d4-town-afternoon-60fps.mp4). The local recorder verified 9,919 frames at 60 fps with game sound, both errands, both pickups, three buckles and the return home.
