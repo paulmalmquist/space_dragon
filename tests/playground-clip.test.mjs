@@ -1,6 +1,17 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { checkPlaygroundRun, clipIndex, comparisonWindow } from '../tools/clip/clip.mjs';
+import { checkPlaygroundRun, clipIndex, comparisonWindow, encodeArgs, sideBySideArgs } from '../tools/clip/clip.mjs';
+
+test('boarding recordings and both halves keep the 60 fps capture clock', () => {
+  const p = { start: 0, seconds: 36, fps: 60, beforeLabel: 'l.txt', afterLabel: 'r.txt' };
+  const raw = encodeArgs(p);
+  assert.equal(raw[raw.indexOf('-framerate') + 1], '60');
+  assert.match(raw[raw.indexOf('-vf') + 1], /^fps=60,/);
+  const pair = sideBySideArgs(p);
+  assert.equal(pair[pair.indexOf('-filter_complex') + 1].match(/fps=60,/g).length, 2);
+  for (const build of [encodeArgs, sideBySideArgs])
+    assert.throws(() => build({ ...p, fps: 7 }), /30 or 60/);
+});
 
 test('same-player comparisons align on the countdown or the street and reject mixed builds', () => {
   for (const hands of [true, false]) {
@@ -43,6 +54,9 @@ test('a short Playground film keeps its own index row, clock and audio status', 
   const index = clipIndex([movie], 'owner/project');
   assert.match(index, /Luke’s Playground .*minute\/playground.mp4/);
   assert.match(index, /30 fps · silent/);
+  const paired = { ...movie, comparison: { video: 'side-by-side.mp4', sha256: 'd'.repeat(64) } };
+  assert.match(clipIndex([paired], 'owner/project'), /arm swing.*minute\/side-by-side.mp4/);
+  assert.throws(() => clipIndex([{ ...paired, comparison: { video: '../a.mp4' } }], 'owner/project'), /Invalid Playground/);
   for (const change of [{ fps: 60 }, { sha256: '' }, { frames: 1 }, { video: '../another.mp4' }])
     assert.throws(() => clipIndex([{ ...movie, ...change }], 'owner/project'), /Unknown/);
 });

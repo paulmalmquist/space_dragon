@@ -120,13 +120,14 @@ export function defaultFont(platform = process.platform) {
 }
 
 // Both halves at 960x540, side by side at 1920x540, labels top left, the new build's sound.
-export function sideBySideArgs({ before, after, beforeLabel, afterLabel, out, font, seconds = CLIP_SECONDS, beforeAudio = false, afterAudio = true }) {
+export function sideBySideArgs({ before, after, beforeLabel, afterLabel, out, font, seconds = CLIP_SECONDS, beforeAudio = false, afterAudio = true, fps = FPS }) {
+  if (![30, 60].includes(fps)) fail('Expected a 30 or 60 fps comparison.');
   const text = label => [
     font ? `fontfile=${filterPath(font)}` : null, `textfile=${filterPath(label)}`, 'reload=0',
     'x=22', 'y=20', 'fontsize=30', 'line_spacing=8', 'fontcolor=white', 'box=1', 'boxcolor=black@0.6', 'boxborderw=12',
   ].filter(Boolean).join(':');
   const half = (input, label, name) =>
-    `[${input}:v]fps=${FPS},scale=960:540:force_original_aspect_ratio=decrease,pad=960:540:(ow-iw)/2:(oh-ih)/2,setsar=1,drawtext=${text(label)}[${name}]`;
+    `[${input}:v]fps=${fps},scale=960:540:force_original_aspect_ratio=decrease,pad=960:540:(ow-iw)/2:(oh-ih)/2,setsar=1,drawtext=${text(label)}[${name}]`;
   const graph = [half(0, beforeLabel, 'l'), half(1, afterLabel, 'r'), '[l][r]hstack=inputs=2:shortest=1,format=yuv420p[v]'];
   const audio = afterAudio ? ['-map', '1:a:0'] : beforeAudio ? ['-map', '0:a:0'] : [];
   return ['-nostdin', '-n', '-v', 'error', '-i', before, '-i', after, '-filter_complex', graph.join(';'),
@@ -159,11 +160,12 @@ function makePreview(video, out, seconds) {
   return null;
 }
 
-export function encodeArgs({ start, seconds, audio, rate, channels, out }) {
-  const input = ['-framerate', String(FPS), '-i', '%06d.jpg'];
+export function encodeArgs({ start, seconds, audio, rate, channels, out, fps = FPS }) {
+  if (![30, 60].includes(fps)) fail('Expected a 30 or 60 fps recording.');
+  const input = ['-framerate', String(fps), '-i', '%06d.jpg'];
   if (audio) input.push('-f', 'f32le', '-ar', String(rate), '-ac', String(channels), '-i', audio);
   return ['-nostdin', '-n', '-v', 'error', '-xerror', ...input, '-ss', start.toFixed(5), '-t', seconds.toFixed(5),
-    '-vf', `fps=${FPS},scale=in_range=full:out_range=tv:in_color_matrix=bt601:out_color_matrix=bt709,format=yuv420p`,
+    '-vf', `fps=${fps},scale=in_range=full:out_range=tv:in_color_matrix=bt601:out_color_matrix=bt709,format=yuv420p`,
     '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709',
     '-c:v', 'libx264', '-crf', '17', '-preset', 'veryfast', ...(audio ? ['-c:a', 'aac', '-b:a', '192k'] : []),
     '-movflags', '+faststart', out];
@@ -372,7 +374,7 @@ export function clipIndex(entries, slug) {
       return [
         '## Boarding · ' + e.codeWord + ' · Unity Windows · ' + e.madeAt.slice(0, 10), '',
         '**[Watch the dismantle and mid-flight recall](' + rawUrl(slug, e.folder, e.video) + ')**', '',
-        ...(pair ? ['[Compare both returns side by side](' + rawUrl(slug, e.folder, pair.video) + ')', ''] : []),
+        ...(pair ? ['[' + (pair.subject === 'suit' ? 'Compare the capsule and suit' : 'Compare both returns side by side') + '](' + rawUrl(slug, e.folder, pair.video) + ')', ''] : []),
         (e.frames / 60).toFixed(1) + ' seconds · 60 fps · [' + e.commit.slice(0, 12) +
           '](https://github.com/' + slug + '/commit/' + e.commit + ') · [Timing and credits](../' + report + '/README.md)', '',
       ].join('\n');
@@ -388,9 +390,13 @@ export function clipIndex(entries, slug) {
       ].join('\n');
     }
     if (kind === 'playground') {
+      const pair = e.comparison;
+      if (pair && (pair.video !== 'side-by-side.mp4' || !/^[a-f0-9]{64}$/.test(pair.sha256)))
+        fail('Invalid Playground comparison in ' + e.folder);
       return [
         '## Luke’s Playground · ' + e.codeWord + ' · Unity Windows · ' + e.madeAt.slice(0, 10), '',
         '**[Watch the kerb crossing and two swings](' + rawUrl(slug, e.folder, e.video) + ')**', '',
+        ...(pair ? ['[Compare the original and new arm swing](' + rawUrl(slug, e.folder, pair.video) + ')', ''] : []),
         '1 minute · 30 fps · ' + (e.audio ? 'game audio' : 'silent') + ' · [' + e.commit.slice(0, 12) +
           '](https://github.com/' + slug + '/commit/' + e.commit + ')', '',
       ].join('\n');
