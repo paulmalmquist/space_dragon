@@ -14,3 +14,4 @@ earlier: ECLIPSE, UMBRA, TETHER, SKYLIGHT, SUNBEAM, PERIGEE, STARDUST, NOVA, MET
 - Dogfight: The view follows the suit home calmly instead of whipping round.
 - Dogfight: Oscar's rear plumes dim as his forward braking jets flare.
 - Dogfight: Boost cues end as the tank runs dry and cruise takes over.
+- Launch: a softer cut from the video and a closer, brighter view of the dragon in orbit

@@ -460,6 +460,48 @@ namespace SpaceDragon.Playground
         }
 
         // Match the angular limits and peripheral falloff in contact-pose.ts.
+        // Hold the lower shoe through weight transfer. Hysteresis keeps
+        // nearly level feet from trading support every frame. Corrections
+        // are limited to the visual body, never the controller or its yaw.
+        private void PlantShoe(Vector3 feet, bool snap, float dt)
+        {
+            if (snap) { plantedFoot = null; plantOffset = Vector3.zero; }
+            float left = Mathf.Min(leftAnkle.position.y - .0803f, leftToe.position.y);
+            float right = Mathf.Min(rightAnkle.position.y - .0803f, rightToe.position.y);
+            bool useLeft = left < right + (plantedFoot == leftToe ? .014f : plantedFoot == rightToe ? -.014f : 0);
+            var foot = useLeft ? leftToe : rightToe;
+            float height = useLeft ? left : right;
+            float lift = 0;
+            if (height > feet.y + .045f)
+            {
+                // The run includes a short airborne interval.
+                plantedFoot = null;
+                plantOffset *= Mathf.Exp(-18 * dt);
+            }
+            else
+            {
+                if (plantedFoot != foot)
+                {
+                    plantedFoot = foot;
+                    plantedAt = foot.position + plantOffset;
+                }
+                Vector3 error = plantedAt - foot.position;
+                error.y = 0;
+                plantOffset = Vector3.ClampMagnitude(error, .05f);
+                // Probe only a shallow patch around the support foot. The
+                // existing controller floor remains the fallback on a lift.
+                var origin = foot.position + plantOffset;
+                origin.y = feet.y + .16f;
+                if (Physics.Raycast(origin, Vector3.down, out var hit, .32f, ~0, QueryTriggerInteraction.Ignore)
+                    && hit.normal.y > .7f && !(hit.collider is CharacterController))
+                {
+                    lift = Mathf.Clamp(hit.point.y - height, -.045f, .045f);
+                }
+            }
+            plantLift = snap ? lift : Damp(plantLift, lift, 24, dt);
+            body.position += plantOffset + Vector3.up * plantLift;
+        }
+
         private void PresentAttention(in PersonFrame frame, Vector3 right, Vector3 ahead, float speed,
             float dt, bool snap, bool grounded, float idleDuration)
         {

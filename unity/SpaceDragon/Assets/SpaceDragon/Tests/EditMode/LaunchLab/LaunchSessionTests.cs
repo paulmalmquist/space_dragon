@@ -4,6 +4,24 @@ namespace SpaceDragon.LaunchLab.Tests
 {
     public sealed class LaunchSessionTests
     {
+#if UNITY_EDITOR
+        [TestCase(null, true)]
+        [TestCase("0", false)]
+        [TestCase("1", true)]
+        [NonParallelizable]
+        public void LaunchAndOrbitShareOneDefaultAndRollback(string setting, bool expected)
+        {
+            const string key = "SD_LAUNCH_FIXES";
+            string previous = System.Environment.GetEnvironmentVariable(key);
+            try
+            {
+                System.Environment.SetEnvironmentVariable(key, setting);
+                Assert.That(LaunchFlight.OrbitPresentation, Is.EqualTo(expected));
+            }
+            finally { System.Environment.SetEnvironmentVariable(key, previous); }
+        }
+#endif
+
         private static void Advance(LaunchSession session, double seconds)
         {
             for (int i = 0; i < seconds * 100; i++) session.Tick(0.01);

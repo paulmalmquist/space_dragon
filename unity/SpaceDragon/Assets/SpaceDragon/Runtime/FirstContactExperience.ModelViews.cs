@@ -21,7 +21,7 @@ namespace SpaceDragon.FirstContact
             var scene = NightShiftViews.Requested<FirstContactExperience>();
             if (scene == null) return;
             // Reduced motion opens on the live signal instead of playing the launch.
-            scene.UseStorySlot(new ViewStore(), false, true, false, null);
+            scene.UseStorySlot(new ViewStore(), false, true, false, false, null);
             NightShiftViews.Schedule(scene, scene.gameplayCamera, () =>
             {
                 scene.CheckReflectionReadiness();
