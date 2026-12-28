@@ -2,7 +2,7 @@
 
 December 28 · [SD-170](ideas/INBOX.md#december-27-2026--judge-every-new-clip-sd-170) · N01–N05, N08, H06. [Every scene's newest film, judged](docs/plans/quality-loop.md#scene-reviews). Written and off: the garden center's traffic light lenses, sign letters and the back of its tall sign, and the yard's soft palm shade. Next for the street: trees, ground wear and better parked cars. [Measurements and votes](docs/reports/2026-12-28-clip-review/README.md).
 
-December 28 · [SD-171](ideas/INBOX.md#december-28-2026--town-drive-graphics-defaults-sd-171) · N01–N05. Check vehicle and signal shadows, white and yellow lane contrast, turf, stucco and windows in the [default player views](docs/reports/2026-12-28-town-drive-defaults.md).
+December 28 · [SD-171](ideas/INBOX.md#december-28-2026--town-drive-graphics-defaults-sd-171) · N01–N05. [DAYSTAR Windows views](docs/reports/2026-12-28-town-drive-defaults.md) show clearer lane paint and shadows with scanned asphalt, turf, stucco and inset panes enabled. Recheck the wet gutter in the next residential pass.
 
 December 27 · [SD-168](ideas/INBOX.md#december-27-2026--town-drive-surfaces-on-the-lenovo-sd-168) · N01–N05. The [SKYLIGHT review](docs/reports/2026-12-27-town-drive-surfaces.md) confirmed mapped road grain, turf, finished wall scans, nearby trim and the corrected original glass plane. Signal 03 exposed weak shadow contact on the wet road.
 

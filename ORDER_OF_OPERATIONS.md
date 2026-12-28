@@ -8,7 +8,7 @@
 
 | Work | Next move | What to bring back |
 | --- | --- | --- |
-| Town Drive graphics · Codex | [SD-171](docs/decisions/2026-12-28-town-drive-defaults.md). Correct shadows and lane contrast and enable the surfaces by default. | One Lenovo build owner shares [Town Drive and Story checks](docs/reports/2026-12-28-town-drive-defaults.md) across sessions. |
+| Town Drive graphics · Codex | [SD-171](docs/decisions/2026-12-28-town-drive-defaults.md) verified with the new defaults on Windows. | Reuse the [Lenovo Town and Story checks](docs/reports/2026-12-28-town-drive-defaults.md). Keep future builds in the shared queue. |
 | The game · Claude | [Chapter one](docs/engineering/THE_HUM.md) plays from the title to bed in Unity. Fix what the Lenovo finds, then build chapter two, [The Passenger](docs/story/storybook/CH02_THE_PASSENGER.md). | One program that opens on the title and plays the story in order. |
 | The Lenovo · Codex | [Play the first night](docs/plans/astra/12-play-the-first-night.md) from the copy already there, then from a fresh Unity build. | Frame rate, how it sounds, and anything that looks or feels wrong, with the second it happens. |
 | Build · Astra | Two jobs at once (SD-154). On the Lenovo, [build the joined version](docs/plans/astra/1-get-it-playable.md), Dogfight first. In the cloud, [one game with a front door](docs/plans/astra/10-the-front-door.md) instead of seven programs. | One desktop icon that opens the newest version of every game, then a title screen that remembers yesterday. |
@@ -96,7 +96,7 @@ Use the [existing Unity project and C#](docs/decisions/2026-12-18-unity-authorit
 
 ### 5. Environment
 
-- [ ] **Town Drive · SD-171.** Verify normal launches, signal 03 shadow contact, lane markings and the first uninterrupted driving minute in the [shared Lenovo queue](docs/reports/2026-12-28-town-drive-defaults.md).
+- [x] **Town Drive · SD-171.** Verified defaults, signal shadows, lane visibility and both driving minutes in the [shared Lenovo queue](docs/reports/2026-12-28-town-drive-defaults.md).
 - [x] **Town Drive · SD-168.** [SKYLIGHT](docs/reports/2026-12-27-town-drive-surfaces.md) verified on the Lenovo in both standalone routes.
 - [ ] **Departure · SD-108.** Check all five areas on one route. Walk from the hall, watch the van come into view, check the driver door and listen to the cabin, look for movement along the curb, and measure frame times at the worst corner on the family PC. Review both turn assistance and manual steering. Resolve parking and exiting the van before making this a campaign requirement.
 - [ ] **Immersion · [SD-112](docs/reports/2026-12-19-native-immersion.md).** Check for repetitive planting, floating street furniture, washed out or sparkling surfaces, moving shadow seams, traffic repetition and wheel slip at the driveway. Preserve the player captures locally.

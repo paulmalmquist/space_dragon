@@ -58,3 +58,4 @@ Shots are matched by name. The report lists what got worse, for a look. It never
 | [views.py](views.py) | Reads the review cameras from the game's own code, so the two can't drift apart |
 | [renders.py](renders.py) | The first judge's scores, unchanged, for the helmet and house workshops, whose limits were set with them |
 | [voted](voted) | The eight pairs that blind readers voted on, for the tests |
+| [town_visibility.py](town_visibility.py) | Measures lane paint and local road shadows in matched [SD-171 captures](../../docs/reports/2026-12-28-town-drive-defaults.md) |

@@ -24,6 +24,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import judge  # noqa: E402
 import looks  # noqa: E402
+import town_visibility  # noqa: E402
 import views  # noqa: E402
 
 REPORTS = judge.ROOT / 'docs/reports'
@@ -152,6 +153,30 @@ class Builds(Folder):
         later = rgb.copy()
         later[1:] = np.where((np.arange(rgb.shape[1]) % 50 == 0)[:, None], rgb[:-1], rgb[1:])    # hairlines
         self.assertNotIn('worse', judge.judge_builds(path, self.save(later)).get('by', {}).values())
+
+
+class TownVisibility(unittest.TestCase):
+    def test_lane_and_signal_contrast_use_opposite_polarities(self):
+        road = np.full((768, 1366, 3), 100, dtype=np.uint8)
+        road[136:168, 686:700] = 15  # mapped signal housing
+        road[446, 555:646] = 190
+        road[473, 816:862] = 55
+        road[462:466, 882:886] = 115  # glare in the shadow
+        result = town_visibility.gaps('mapped', '03-signal', road)
+        self.assertAlmostEqual(result['White dash'], 90)
+        self.assertAlmostEqual(result['Signal arm shadow'], 45)
+        self.assertAlmostEqual(result['Pole shadow'], -15)
+        with self.assertRaisesRegex(ValueError, 'original signal'):
+            town_visibility.gaps('original', '03-signal', road)
+
+    def test_missing_car_cannot_be_scored_as_a_contact_shadow(self):
+        road = np.full((768, 1366, 3), 100, dtype=np.uint8)
+        with self.assertRaisesRegex(ValueError, 'rear lights'):
+            town_visibility.gaps('mapped', '08-le-chalet-road', road)
+        for x in (669, 782):
+            road[428:434, x-3:x+4] = [100, 20, 10]
+        road[478:484, 685:766] = 65
+        self.assertAlmostEqual(town_visibility.gaps('mapped', '08-le-chalet-road', road)['Under rear axle'], 35)
 
 
 class Cameras(unittest.TestCase):

@@ -1,6 +1,6 @@
 # Current milestone
 
-**SD-171 · December 28, 2026 · CONFIRMED · in-progress.** Correct road shadows and lane contrast. Make the [SD-168 surfaces](../reports/2026-12-27-town-drive-surfaces.md) standard in Town Drive and Story. Check both without preview switches and share the [Lenovo builds and evidence](../reports/2026-12-28-town-drive-defaults.md) across sessions.
+**SD-171 · December 28, 2026 · CONFIRMED · verified on Windows.** [DAYSTAR](../reports/2026-12-28-town-drive-defaults.md) makes the [SD-168 surfaces](../reports/2026-12-27-town-drive-surfaces.md) standard with lower pavement glare, stronger vehicle shadows and clearer lanes. The Lenovo sessions shared one Town player and one combined Story player. Human review and WebGL checks remain open.
 
 **SD-167 · December 27, 2026.** Use [the graphics and performance standard](../engineering/GRAPHICS_AND_PERFORMANCE.md) to review visual work in the existing Unity project. The [local study](../reports/2026-12-27-graphics-performance.md) is an example. Player integration and any change to default settings require their own evidence.
 

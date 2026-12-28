@@ -1,6 +1,6 @@
 # What comes next
 
-**SD-171 · Town Drive defaults.** Carry the [SKYLIGHT surfaces](../reports/2026-12-27-town-drive-surfaces.md) into regular play. Verify shadow contact and lane visibility at signal 03 and along both routes, then compare the [driving minute](../reports/2026-12-28-town-drive-defaults.md). SD-169 house tests remain separate.
+**SD-171 · Town Drive defaults.** [DAYSTAR on Windows](../reports/2026-12-28-town-drive-defaults.md) includes the road, turf and building detail by default. Both routes passed the driving minute. Keep the signal and Le Chalet contrast checks. Revisit the wet curb edge with the next residential pass and profile the original store transition. SD-169 house trials remain separate.
 
 **SD-153 · December 24, 2026.** [Sound design](../../tools/sound-design/README.md) can progress offline while Phase 0 stays first. After the opening, study the van door and cabin before moving on to Arena and flight.
 

@@ -10,7 +10,7 @@ Owner, chat (Lenovo local date)
 
 > ok lets fix the shadows and lane contrast and make these graphics the default in the actual game. keep coordinating with the other sessions so we dont do redundant builds on the lenovo.
 
-**CONFIRMED · in-progress.** [Decision](../docs/decisions/2026-12-28-town-drive-defaults.md) · [Lenovo checks](../docs/reports/2026-12-28-town-drive-defaults.md). Correct road shadows and lane visibility, then make the SD-168 surfaces standard in Unity Town Drive, including Story. Share the Lenovo queue across sessions. The separate SD-169 house trials keep their existing settings.
+**CONFIRMED · verified on Windows.** [Decision](../docs/decisions/2026-12-28-town-drive-defaults.md) · [Lenovo checks and films](../docs/reports/2026-12-28-town-drive-defaults.md). DAYSTAR makes the SD-168 surfaces standard, improves lane visibility and road shadows, and uses the same defaults in Town Drive and Story. The sessions shared one build of each. The separate SD-169 house trials keep their existing settings.
 
 ### December 27, 2026 — Town Drive surfaces on the Lenovo (SD-168)
 

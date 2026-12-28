@@ -339,7 +339,7 @@ The places the family plays. Ordered by the story.
 
 ### G14 · The look across scenes
 
-Apply [SD-167 graphics and performance standards](../engineering/GRAPHICS_AND_PERFORMANCE.md) to these trials. The [window study and timing check](../reports/2026-12-27-graphics-performance.md) provide examples. [SD-171](../decisions/2026-12-28-town-drive-defaults.md) makes corrected [SD-168](../reports/2026-12-27-town-drive-surfaces.md) ground and façade graphics the target default for Town Drive. Check lane readability and contact shadows under normal launch settings. The Florida house trials remain independent.
+Apply [SD-167 graphics and performance standards](../engineering/GRAPHICS_AND_PERFORMANCE.md) to these trials. The [window study and timing check](../reports/2026-12-27-graphics-performance.md) provide examples. [SD-171](../decisions/2026-12-28-town-drive-defaults.md) makes the corrected [SD-168](../reports/2026-12-27-town-drive-surfaces.md) ground and façade graphics standard for Town Drive. Repeat the [lane and shadow measurements](../reports/2026-12-28-town-drive-defaults.md) when changing pavement. The Florida house trials remain independent.
 
 **What it is:** the rendering pieces every scene shares: how light reaches a surface, what the ground and walls are made of, the air, the edges and the engine version. **Purpose:** the photoreal bar, "GTA V level (not 6)", which Paul said on December 27 still isn't met. **Serves:** P1, P18, P2, V3. The [research](../research/2026-12-27-visual-uplift.md) ranks these and lists the free resources and their licences.
 
@@ -488,7 +488,7 @@ Left for the inbox and ledger's writers, so two sessions don't take the same num
 
 ## Change log
 
-**December 28 · SD-171 · VIS-02 and VIS-05.** [Paul requested defaults](../../ideas/INBOX.md#december-28-2026--town-drive-graphics-defaults-sd-171) after the road corrections. Reuse the [coordinated Lenovo players](../reports/2026-12-28-town-drive-defaults.md) for matched views, timing and Story checks. No score change pending evidence.
+**December 28 · SD-171 · VIS-02 and VIS-05.** [Paul chose the defaults](../../ideas/INBOX.md#december-28-2026--town-drive-graphics-defaults-sd-171). The [shared DAYSTAR players](../reports/2026-12-28-town-drive-defaults.md) passed both driving minutes. The original store transition still exceeded 33 ms, and a wet gutter stands out in some views. Human review and the remaining visual work stay open.
 
 **December 27 · SD-168 · VIS-02 and VIS-05.** [Paul chose Town Drive first](../../ideas/INBOX.md#december-27-2026--town-drive-surfaces-on-the-lenovo-sd-168). [SKYLIGHT](../reports/2026-12-27-town-drive-surfaces.md) passed the driving targets, corrected window depth and bound scanned stucco. SKYLIGHT held defaults pending better wet road shadow contact. Decals, upright grass and roof tiles remain open.
 
