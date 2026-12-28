@@ -1,0 +1,141 @@
+using System;
+using System.Collections.Generic;
+using NUnit.Framework;
+using UnityEngine;
+
+namespace SpaceDragon.Dogfight.Tests
+{
+    /// <summary>
+    /// SD-182, Paul on December 28: "This can also be used on particularly agile smaller crafts and you can lock on and sort
+    /// of pull towards them as a flyer, then board and destroy in one sabotage." A racer that jinks hard; the member who is
+    /// pulled on a tether reaches it sooner and every time, lands gently, and takes it apart in one sabotage.
+    /// </summary>
+    public sealed class AgileCraftPullTests
+    {
+        static readonly float[] Rates = { 30, 60, 144, 240 };
+        static float Uneven(int i) => i % 2 == 0 ? 1 / 40f : 1 / 160f;
+        const string Racer = "racer-1";
+
+        sealed class Trip
+        {
+            public readonly FlightState Dragon = new FlightState();
+            public readonly BoardingState Boarding = new BoardingState();
+            public Vector3 Position, Velocity;
+            public float Time, DockedAt = -1, LandingSpeed = -1, Peak, PullStep, FirstTether = -1, TetherDistance = -1;
+            public int Dismantles => Boarding.Dismantles;
+            readonly bool pull; readonly float phase, jink;
+            Vector3 last; bool have;
+
+            /// <summary>A racer off to one side at <paramref name="bearing"/> degrees, flying faster than the dragon and jinking.</summary>
+            public Trip(bool pull, float bearing, float phase = 0, float jink = 90, string member = "luna")
+            {
+                this.pull = pull; this.phase = phase; this.jink = jink;
+                Dragon.Tick(1 / 60f, new FlightInput(Vector2.zero));
+                Position = Dragon.Position + Quaternion.Euler(0, bearing, 0) * Dragon.Forward * 130 + Vector3.up * 8;
+                Velocity = Dragon.Velocity * 1.35f;
+                Assert.That(Boarding.Deploy(member, Racer, BoardingDragon.From(Dragon), SabotageStyle.For(member).WorkScale), Is.True);
+            }
+
+            BoardingTarget Target
+            {
+                get
+                {
+                    var target = new BoardingTarget(Racer, Position, Velocity, Quaternion.LookRotation(Velocity), Boarding.Dismantles == 0);
+                    return pull ? target.Pulled() : target;
+                }
+            }
+
+            public void Step(float dt)
+            {
+                Dragon.Tick(dt, new FlightInput(Vector2.zero));
+                // Hard, quick jinks left and right with a little climb and dive: an agile craft.
+                Velocity = Quaternion.Euler(jink * .35f * Mathf.Cos(Time * 2.9f + phase) * dt, jink * Mathf.Sin(Time * 2.3f + phase) * dt, 0) * Velocity;
+                Position += Velocity * dt;
+                var phaseBefore = Boarding.Phase; float pullBefore = Boarding.Pull;
+                Boarding.Tick(dt, BoardingDragon.From(Dragon), Target, new BoardingInput(Vector2.zero, work: true));
+                Time += dt;
+                PullStep = Math.Max(PullStep, Math.Abs(Boarding.Pull - pullBefore) / dt);
+                if (FirstTether < 0 && Boarding.Tethered) { FirstTether = Time; TetherDistance = (Position - Boarding.Position).magnitude; }
+                if (phaseBefore == BoardingPhase.Docking && Boarding.Phase == BoardingPhase.Dismantling)
+                { DockedAt = Time; LandingSpeed = (Boarding.Velocity - Velocity).magnitude; }
+                if (have && Boarding.Outside) Peak = Math.Max(Peak, (Boarding.Velocity - last).magnitude / dt);
+                last = Boarding.Velocity; have = true;
+            }
+
+            public Trip Run(Func<int, float> frame, float limit = 30)
+            {
+                for (int i = 0; Boarding.Outside && Time < limit; i++) Step(frame(i));
+                return this;
+            }
+        }
+
+        static IEnumerable<(float bearing, float phase)> Ways()
+        {
+            for (int b = -60; b <= 60; b += 20) for (int p = 0; p < 4; p++) yield return (b, p * 1.6f);
+        }
+
+        [Test]
+        public void ThePulledFlyerReachesAJinkingRacerSoonerAndEveryTime()
+        {
+            int trips = 0, pulledDocks = 0, plainDocks = 0, quicker = 0;
+            float pulledTotal = 0, plainTotal = 0, worstLanding = 0, plainWorstLanding = 0;
+            foreach (var (bearing, phase) in Ways())
+            {
+                trips++;
+                var pulled = new Trip(true, bearing, phase).Run(_ => 1 / 60f);
+                var plain = new Trip(false, bearing, phase).Run(_ => 1 / 60f);
+                if (pulled.DockedAt > 0) { pulledDocks++; pulledTotal += pulled.DockedAt; worstLanding = Math.Max(worstLanding, pulled.LandingSpeed); }
+                if (plain.DockedAt > 0) { plainDocks++; plainTotal += plain.DockedAt; plainWorstLanding = Math.Max(plainWorstLanding, plain.LandingSpeed); }
+                if (pulled.DockedAt > 0 && (plain.DockedAt < 0 || pulled.DockedAt < plain.DockedAt)) quicker++;
+                Assert.That(pulled.Boarding.Phase, Is.EqualTo(BoardingPhase.Aboard), "every pulled trip ends aboard");
+            }
+            TestContext.WriteLine($"Pulled docked {pulledDocks}/{trips}, mean {pulledTotal / Math.Max(1, pulledDocks):F2} s; plain {plainDocks}/{trips}, mean {plainTotal / Math.Max(1, plainDocks):F2} s; worst landing {worstLanding:F2} m/s (plain {plainWorstLanding:F2})");
+            Assert.That(pulledDocks, Is.EqualTo(trips), "the tether never lets a racer shake the flyer");
+            Assert.That(pulledDocks, Is.GreaterThanOrEqualTo(plainDocks));
+            Assert.That(quicker, Is.GreaterThanOrEqualTo(trips * 3 / 5), "the pull is a real pull: most trips arrive sooner");
+            Assert.That(pulledTotal / pulledDocks, Is.LessThan(plainTotal / Math.Max(1, plainDocks)));
+            Assert.That(worstLanding, Is.LessThan(5.5f), "pulled in fast, but landed gently");
+            Assert.That(worstLanding, Is.LessThan(plainWorstLanding), "the tether lands softer than chasing without it");
+        }
+
+        [Test]
+        public void OneSabotageTakesTheRacerApart()
+        {
+            var trip = new Trip(true, 30).Run(_ => 1 / 60f);
+            Assert.That(trip.Dismantles, Is.EqualTo(1));
+            Assert.That(trip.Boarding.LastDismantledId, Is.EqualTo(Racer));
+            Assert.That(trip.Boarding.Phase, Is.EqualTo(BoardingPhase.Aboard));
+            Assert.That(trip.Boarding.Pull, Is.Zero, "the tether lets go on the way home");
+        }
+
+        [Test]
+        public void TheTetherTakesHoldOnlyInRangeAndEasesIn()
+        {
+            var trip = new Trip(true, 0, jink: 0);
+            Assert.That(trip.Boarding.Tethered, Is.False, "130 m out is beyond the tether");
+            trip.Run(_ => 1 / 60f);
+            Assert.That(trip.TetherDistance, Is.LessThanOrEqualTo(70.5f));
+            Assert.That(trip.PullStep, Is.LessThanOrEqualTo(1 / .35f + .01f), "the pull never takes hold in one frame");
+            var plain = new Trip(false, 0).Run(_ => 1 / 60f);
+            Assert.That(plain.Boarding.Tethered, Is.False, "an ordinary fighter has no tether");
+        }
+
+        [Test]
+        public void ThePullFeelsTheSameAtAnyFrameRate()
+        {
+            var at60 = new Trip(true, 40, 1).Run(_ => 1 / 60f);
+            foreach (float hz in Rates)
+            {
+                var trip = new Trip(true, 40, 1).Run(_ => 1 / hz);
+                Assert.That(trip.DockedAt, Is.EqualTo(at60.DockedAt).Within(.1f), hz + " Hz docks at the same moment");
+                TestContext.WriteLine($"Pulled {hz} Hz: docked {trip.DockedAt:F2}, peak {trip.Peak:F1}");
+                if (hz > 60) Assert.That(trip.Peak, Is.LessThan(at60.Peak * 1.25f), hz + " Hz: no snap");
+            }
+            TestContext.WriteLine($"Pulled at 60 Hz: docked {at60.DockedAt:F2} s, peak {at60.Peak:F1} m/s2");
+            var uneven = new Trip(true, 40, 1).Run(Uneven);
+            TestContext.WriteLine($"Uneven: docked {uneven.DockedAt:F2} s, peak {uneven.Peak:F1}");
+            Assert.That(uneven.Peak, Is.LessThan(at60.Peak * 1.5f));
+            Assert.That(uneven.DockedAt, Is.EqualTo(at60.DockedAt).Within(.12f));
+        }
+    }
+}

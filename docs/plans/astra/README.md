@@ -18,6 +18,7 @@
 | 22 | `Read docs/plans/astra/22-arm-swing-and-boarding-suit.md on build/together and do it.` | The Lenovo, **Local**, in the same thread | After 21. TETHER: Paul said on December 28 Luke's arms don't swing realistically and the boarding member doesn't look like chapter one's suit; the cloud fixed both outside Unity |
 | 23 | `Read docs/plans/astra/23-tripo-houses-and-cars.md on build/together and do it.` | The Lenovo, **Local**, in the same thread | After 22 (and after 19 part G). PALMETTO: Paul asked on December 28 for "Houses and cars in tripio"; 10 houses and 5 cars made in his Tripo account, 5 houses and 1 car passed the offline judge, all off until these checks |
 | 24 | `Read docs/plans/astra/24-tripo-family-figures.md on build/together and do it.` | The Lenovo, **Local**, in the same thread | After 23. Paul, December 28: "Use my Tripo to do the characters". Imports the five Tripo family figures as Humanoids into a review scene beside today's, checks idle and walk, films them. Switches nothing on |
+| 25 | `Read docs/plans/astra/25-subsystem-targeting.md on build/together and do it.` | The Lenovo, **Local**, in the same thread | After 24. SPANNER: Paul asked on December 28 for weak spots a family member sabotages before the dragon targets them, part-by-part targeting on a large craft, tight per-member sabotage animation (Luna quickest), and a tether pull onto agile racers. Built outside Unity, off until these checks |
 
 **These wait for something.**
 

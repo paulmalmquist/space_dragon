@@ -2284,3 +2284,19 @@ Paul, the space-dragon channel, 2:58 PM ET, on the shipwrights and the dragon bo
 > You can intertwine that in some way… space dragon sends it through forge. Should probably think of space dragons real name
 
 SD-181 · CONFIRMED (the dragon sends the SOS through the Forge; he needs a real name) · How it's intertwined PROPOSED; the name: Paul picked **Evenfall** at 3:10 PM ET from five options · [Decision](../docs/decisions/2026-12-28-the-dragon-family-size-and-freedom.md#his-real-name-evenfall-confirmed-december-28) · Routed: the dragon decision, front to back (the Crossing, the Forge, Landfall), master list DR-09.
+
+## December 28, 2026 · Weak spots a family member sabotages, part-by-part targeting, and the racer tether (SD-182)
+
+Paul, the space-dragon channel, 3:22 PM ET:
+
+> To justify the mechanic of getting out of the dragon to fly as a person, certain boss fights in the air require a weak spot sabotage that the dragons artillery can’t handle. You sabotage it and then target it. Work on the more specific targeting system on a larger craft like starfield
+
+3:27 PM ET:
+
+> Need tight animation on the family member flying onto the craft and sabotaging … Luna is good for these but all family members have their own ways
+
+3:35 PM ET:
+
+> This can also be used on particularly agile smaller crafts and you can lock on and sort of pull towards them as a flyer, then board and destroy in one sabotage
+
+SD-182 · CONFIRMED (some air boss fights need a weak spot the dragon's weapons can't break; a family member sabotages it and the dragon then targets it; targeting picks out a large craft's parts; tight animation for the flight on and the sabotage; Luna is good at it; everyone has their own way; agile small craft pull the flyer in and die to one sabotage) · The parts, numbers, keys, beats and four of the five ways PROPOSED; nothing is named after the game Paul mentioned · [Design](../docs/gameplay/SUBSYSTEM_TARGETING.md) · [Master list DF-18 to DF-23](../docs/plans/MASTER_LIST.md#g5--dogfight) · Routed: G5, Lenovo prompt 25 (SPANNER). Practical effect: the boarding mechanic (SD-164) now has a reason in boss fights; Lyla's scan (P12) marks the weak spot; turrets hold fire while a member is out, which also eases DF-17.

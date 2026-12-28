@@ -201,6 +201,7 @@ namespace SpaceDragon.Dogfight
             var hud=gameObject.AddComponent<DogfightHud>(); hud.Configure(this);
             weaponVfx=gameObject.AddComponent<ShipWeaponsVfx>();weaponVfx.Configure(presentation.MuzzleTransform,LaserLeft,LaserRight);
             mouthLight=new GameObject("Restrained breath illumination").AddComponent<Light>(); mouthLight.type=LightType.Point;mouthLight.range=12;mouthLight.color=new Color(1,.22f,.035f);mouthLight.enabled=false;
+            InitializeLargeCraft();
             InitializeBoarding();
             InitializeCombatUpgrades();
             InitializeFeel();
@@ -230,6 +231,7 @@ namespace SpaceDragon.Dogfight
             ResetBoarding();
             ResetFeel();
             Tactics.Reset();Flight.Reset();Breath.Reset();salvage.Reset(); presentation.ResetPose();damageVfx.Clear();sound.ResetEncounter();
+            ResetLargeCraft();
             for(int i=0;i<rocks.Count;i++){rocks[i].transform.position=rockPositions[i];rocks[i].transform.localScale=rockScales[i];}
             ResetSceneryWeapons();
             elapsed=fireClock=collisionGrace=hitGrace=toastTime=repairHold=deathTime=0;missileClock=HostileMissileInterval;lastRock=null;AsteroidClearance=-1;
@@ -299,6 +301,7 @@ namespace SpaceDragon.Dogfight
             if(Dead) { deathTime+=dt;playerRoot.position+=wreckVelocity*dt;wreckVelocity*=Mathf.Exp(-dt*.8f);TickBoardingRecovery(dt);damageVfx.Tick(dt);if(!ReducedMotion)visualMotion.Rotate(dt*9,0,dt*24);TickFeelBackground(dt);MoveCamera(dt,false);return; }
             UpdatePointer(mouse); bool fire=false,launch=false,breathFire=false;
             ReadBoardingCommand(keyboard);
+            ReadLargeCraftCommand(keyboard);
             var input=ReadInput(keyboard,mouse,dt,ref fire,ref launch,ref breathFire);
             MergeControllerInput(ref input,ref fire,ref launch,ref breathFire,dt);
             if (FollowingMember)
@@ -390,6 +393,7 @@ namespace SpaceDragon.Dogfight
                 if(shot.HasValue && !Quiet) SpawnBolt(shot.Value.Origin,shot.Value.Direction*210,true,7);
             }
             TickBoarding(dt);
+            TickLargeCraft(dt);
             TickWingman(dt);
             if (!FollowingMember) TryFinishers();
             if(fire && fireClock<=0) {if(UseSpacecraftDragon)FireWingLasers();else FirePlasma();fireClock=FireInterval;}
@@ -446,10 +450,12 @@ namespace SpaceDragon.Dogfight
             foreach(var e in enemies)if(!e.Dead && Vector3.Distance(Muzzle,e.Position)<650 && !Blocked(Muzzle,e.Position))
             {float angle=Vector3.Angle(dir,e.Position-Muzzle);if(angle<best && angle<.135f*Mathf.Rad2Deg*(e.Combat.Role==EnemyRole.Racer?tuning.RacerAssistMultiplier:1)){best=angle;assist=e;}}
             Vector3 point=assist!=null?assist.Position:AimWorld;
+            if(assist==null&&CraftAimPoint(Muzzle,float.MaxValue,out Vector3 craftPoint))point=craftPoint;
             laserTargets.Clear();for(int i=0;i<enemies.Count;i++)if(!enemies[i].Dead)laserTargets.Add(new WingLaserTarget(i,enemies[i].Position));
             lastLaserLeftOrigin=lastLaserLeftSocket=LaserLeft.position;lastLaserRightOrigin=lastLaserRightSocket=LaserRight.position;
             // Both rays observe the same pre-volley world before either can destroy a target.
             var leftHit=QueryLaser(lastLaserLeftOrigin,point);var rightHit=QueryLaser(lastLaserRightOrigin,point);
+            leftHit=CraftLaser(lastLaserLeftOrigin,leftHit);rightHit=CraftLaser(lastLaserRightOrigin,rightHit);
             lastLaserFiredAt=elapsed;lastLaserLeftEnd=leftHit.Endpoint;lastLaserRightEnd=rightHit.Endpoint;
             lastLaserLeftHit=leftHit.TargetIndex>=0;lastLaserRightHit=rightHit.TargetIndex>=0;
             ResolveLaser(leftHit);ResolveLaser(rightHit);lastLaserResolvedAt=elapsed;
@@ -461,6 +467,7 @@ namespace SpaceDragon.Dogfight
             foreach(var enemy in enemies)if(!enemy.Dead&&Vector3.Distance(Muzzle,enemy.Position)<650&&!Blocked(Muzzle,enemy.Position))
             {float angle=Vector3.Angle(direction,enemy.Position-Muzzle);if(angle<best && angle<.135f*Mathf.Rad2Deg*(enemy.Combat.Role==EnemyRole.Racer?tuning.RacerAssistMultiplier:1)){best=angle;assist=enemy;}}
             if(assist!=null)direction=Vector3.Slerp(direction,(assist.Position+assist.Pilot.Velocity*.25f-Muzzle).normalized,.82f);
+            else if(CraftAimPoint(Muzzle,330,out Vector3 craftPoint))direction=Vector3.Slerp(direction,(craftPoint-Muzzle).normalized,.82f);
             SpawnBolt(Muzzle,direction*330+Flight.Velocity,false,8);shotsFired++;sound.PlayFire();
         }
         WingLaserHit QueryLaser(Vector3 origin,Vector3 point)
@@ -497,7 +504,8 @@ namespace SpaceDragon.Dogfight
                 {
                     EnemyView hit=null;float nearest=obstacle;
                     foreach(var e in enemies)if(!e.Dead&&SegmentSphere(b.Position,next,e.Position,5,out float t)&&t<nearest){nearest=t;hit=e;}
-                    if(hit!=null){DamageEnemy(hit,b.Damage);ordinaryHits++;damageVfx.Burst(Vector3.Lerp(b.Position,next,nearest),4);end=true;}
+                    if(CraftBolt(b.Position,next,b.Damage,Mathf.Min(nearest,1)))end=true;
+                    else if(hit!=null){DamageEnemy(hit,b.Damage);ordinaryHits++;damageVfx.Burst(Vector3.Lerp(b.Position,next,nearest),4);end=true;}
                 }
                 if(!end&&obstacle<=1){damageVfx.Burst(rockPoint,4);DetonateGasAt(rockPoint);end=true;}
                 b.Position=next;b.Life-=dt;b.Visual.position=next;
@@ -679,6 +687,7 @@ namespace SpaceDragon.Dogfight
             chaseCamera.LeanEnabled=tuning.EnableCameraLean;chaseCamera.BankFollow=tuning.CameraBankFollow;chaseCamera.RollSway=tuning.CameraRollSway;chaseCamera.LeanResponse=tuning.CameraLeanResponse;chaseCamera.ExactFollow=tuning.EnableExactCameraFollow;Flight.SmoothBank=tuning.EnableSmoothBank;
             chaseCamera.SmoothAimZoom=tuning.EnableSmoothAimZoom;
             chaseCamera.Tick(dt,Flight,snap,zoom,ReducedMotion,Dead||comeback.Active?(Vector3?)playerRoot.position:null);
+            PresentLargeCraft(dt, snap);
             PresentBoarding(dt, snap);
             // The impact offset is added last and removed before the next step reads the camera.
             if(cameraImpact!=null){if(snap)cameraImpact.Clear();else cameraImpact.Tick(dt,ReducedMotion);}

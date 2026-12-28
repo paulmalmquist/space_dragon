@@ -10,7 +10,7 @@
   <ItemGroup>
     <Compile Include="Program.cs" />
     <Compile Include="../../unity/dogfight-statetest/Shim/UnityMathShim.cs" />
-    <Rule Include="FlightState;EnemyPilot;RolePilotState;DogfightTuning;EnemyRoleState;BreathState;PerfectRollState;CombatGeometry;BoardingState" />
+    <Rule Include="FlightState;EnemyPilot;RolePilotState;DogfightTuning;EnemyRoleState;BreathState;PerfectRollState;CombatGeometry;BoardingState;LargeCraftState" />
     <Compile Include="@(Rule->'$(Rules)/%(Identity).cs')" />
   </ItemGroup>
 </Project>

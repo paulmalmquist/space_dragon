@@ -151,11 +151,13 @@ namespace SpaceDragon.Dogfight
             if (keyboard == null || !keyboard.bKey.isPressed) boardingKeyHeld = false;
             bool key = combatArmed && keyboard != null && keyboard.bKey.wasPressedThisFrame;
             bool pad = ControllerArmed && controllerActions.Wingman;
-            if ((key || pad) && (boarding.Outside || Tactics.HasConfirmedLock))
+            if ((key || pad) && (boarding.Outside || Tactics.HasConfirmedLock || CraftSabotageReady))
             {
                 boardingKeyHeld |= key;
                 controllerActions.Wingman = false;
                 if (boarding.Outside) boardingRecall = true;
+                // SD-182: a picked weak spot on a large craft comes first; a locked fighter otherwise, as before.
+                else if (TryDeployToCraft()) { }
                 else
                 {
                     var enemy = BoardingEnemy(Tactics.LockedTargetId);
@@ -163,8 +165,12 @@ namespace SpaceDragon.Dogfight
                     // A shield blocks a finisher. Don't promise a dismantle until
                     // the regular word-breath mechanic has broken that shield.
                     if (enemy.Combat.ShieldIntact) Message("Break the shield with word breath before boarding");
-                    else boarding.Deploy(string.IsNullOrWhiteSpace(PartySidekickId) ? "luke" : PartySidekickId,
-                        enemy.Id, BoardingDragon.From(Flight));
+                    else
+                    {
+                        string member = string.IsNullOrWhiteSpace(PartySidekickId) ? "luke" : PartySidekickId;
+                        // SD-182: an agile racer is taken apart in one sabotage, at the member's own pace.
+                        boarding.Deploy(member, enemy.Id, BoardingDragon.From(Flight), AgilePull(enemy) ? SabotageStyle.For(member).WorkScale : 1);
+                    }
                 }
             }
             // R2 held for Work must be released before it can fire a volley.
@@ -173,20 +179,27 @@ namespace SpaceDragon.Dogfight
             else if (boardingTriggerHeld) controllerActions.Fire = false;
         }
 
+        /// <summary>SD-182: the flyer is pulled toward an agile racer once in range (Paul, December 28).</summary>
+        bool AgilePull(EnemyView enemy) => (tuning.EnableAgilePull || LargeCraftRequested) && enemy.Combat.Role == EnemyRole.Racer;
+
         void TickBoarding(float dt)
         {
             if (boarding == null || !boarding.Outside) return;
             // The deployed member stays with the original target even when the
             // dragon's reticle moves, or the enemy disappears during approach.
-            var enemy = BoardingEnemy(boarding.TargetId);
-            BoardingTarget? target = null;
+            bool craft = LargeCraftState.IsBoardingId(boarding.TargetId);
+            var enemy = craft ? null : BoardingEnemy(boarding.TargetId);
+            BoardingTarget? target = craft ? CraftBoardingTarget(boarding.TargetId) : null;
             if (enemy != null)
                 target = new BoardingTarget(enemy.Id, enemy.Position, enemy.RolePilot.Velocity,
                     enemy.RolePilot.Rotation, !enemy.Dead);
+            if (enemy != null && AgilePull(enemy)) target = target.Value.Pulled();
             int before = boarding.Dismantles;
+            string targetId = boarding.TargetId;
             boarding.Tick(dt, BoardingDragon.From(Flight), target, boardingInput);
             boardingRecall = false;
-            if (boarding.Dismantles > before && enemy != null)
+            if (boarding.Dismantles > before && craft) CraftSabotaged(targetId);
+            else if (boarding.Dismantles > before && enemy != null)
                 DamageEnemy(enemy, enemy.Health, WeaponKind.Finisher, boarding.Position);
         }
 
@@ -209,10 +222,11 @@ namespace SpaceDragon.Dogfight
             // keep the visible suit on the fighter even when the pilot banks, and
             // ease it on and off. The camera still follows the smooth flight
             // path, looking at the visible suit.
-            var attached = boarding.Phase == BoardingPhase.Dismantling ? BoardingEnemy(boarding.TargetId) : null;
+            var attached = boarding.Phase == BoardingPhase.Dismantling && !LargeCraftState.IsBoardingId(boarding.TargetId) ? BoardingEnemy(boarding.TargetId) : null;
             Quaternion fighter = attached != null ? attached.RolePilot.Rotation : Quaternion.identity;
             Vector3? latch = null;
             if (attached != null) latch = attached.Position + fighter * boarding.Tuning.LatchOffset;
+            else if (CraftLatch(out Vector3 craftLatch, out Quaternion craftRotation)) { latch = craftLatch; fighter = craftRotation; }
             boardingPlace.Tick(dt, boarding, playerRoot.position + playerRoot.rotation * boarding.Tuning.HatchOffset, latch, fighter, snap);
             Vector3 shown = boardingPlace.Position;
             boardingCamera.Tick(dt, chaseCamera, boarding, snap, ReducedMotion, shown);
@@ -245,6 +259,14 @@ namespace SpaceDragon.Dogfight
             bool fly = phase == BoardingPhase.Deploying || phase == BoardingPhase.Flying || phase == BoardingPhase.Docking || phase == BoardingPhase.Returning;
             bool work = phase == BoardingPhase.Dismantling;
             float lean = fly ? 38 : 0;
+            // SD-182: on a large craft each member leans, lands and works their own way (SabotageStyle, SabotageBeats).
+            if (CraftRun)
+            {
+                var style = SabotageStyle.For(boarding.Member);
+                lean = sabotageBeats.Lean(style);
+                fly = sabotageBeats.Fly > .5f;
+                work = sabotageBeats.Beat == SabotageBeat.Sabotage;
+            }
             boardingLean = snap ? lean : Mathf.Lerp(boardingLean, lean, 1 - Mathf.Exp(-5 * dt));
             boardingPivot.localRotation = Quaternion.Euler(boardingLean, 0, 0);
             boardingFigure.Pose(fly, work, snap ? 1 : dt, ReducedMotion);

@@ -82,6 +82,11 @@ namespace SpaceDragon.Dogfight
                 StartCoroutine(FlyBoarding(Array.IndexOf(args, "-boardingUncapped") >= 0));
                 return;
             }
+            if (args[index + 1] == "sabotage" && largeCraft != null)
+            {
+                StartCoroutine(FlySabotage(Array.IndexOf(args, "-boardingUncapped") >= 0));
+                return;
+            }
             if (args[index + 1] == "clip") { StartCoroutine(FlyClipPath(ClipPath(args))); return; }
             if (args[index + 1] != "dogfight") return;
             BeginPathRecording(args);

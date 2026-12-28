@@ -65,6 +65,7 @@ namespace SpaceDragon.Dogfight
                 clarity = encounter.Tuning.EnableHudClarity; mode = HudClarity.ModeFor(encounter.Comeback.Active, encounter.Dead);
                 if (Shows(HudElement.Canopy)) DrawCanopy();
                 if (Shows(HudElement.TargetShapes)) { if (clarity) DrawTargetsClear(Shows(HudElement.TargetWords)); else DrawTargets(); }
+                if (Shows(HudElement.TargetShapes)) DrawLargeCraft();
                 if (Shows(HudElement.Reticle)) DrawAim(); if (Shows(HudElement.Header)) DrawHeader(); if (Shows(HudElement.Warning)) DrawWarning();
                 if (Shows(HudElement.Radar)) DrawRadar(); if (Shows(HudElement.Systems)) DrawSystems(); if (Shows(HudElement.Wingman)) DrawWingman();
                 if (Shows(HudElement.Missiles)) DrawMissiles(); if (Shows(HudElement.Word)) DrawWord(); if (Shows(HudElement.FlightPanel)) DrawFlight();
@@ -255,6 +256,43 @@ namespace SpaceDragon.Dogfight
                 else Diamond(p,5,color,1.5f);
             }
             DrawGasAndSalvage(true);
+        }
+        /// <summary>SD-182: the large craft's parts. Small brackets on every marked part, a sliding reticle with a lock ring on the
+        /// picked one, a health bar, and pictures (not words): a padlock for an armoured weak spot, an open ring once it's sabotaged,
+        /// and a pulsing diamond when B would send a member to it.</summary>
+        void DrawLargeCraft()
+        {
+            var craft = encounter.LargeCraft;
+            if (craft == null || craft.Defeated || encounter.GameCamera == null) return;
+            bool OnScreen(Vector3 world, out Vector2 p)
+            {
+                var v = encounter.GameCamera.WorldToViewportPoint(world);
+                p = new Vector2(v.x * width, (1 - v.y) * height);
+                return v.z > 0 && v.x > .02f && v.x < .98f && v.y > .06f && v.y < .94f;
+            }
+            Color gold = new Color(1, .82f, .3f, .98f);
+            foreach (var part in craft.Parts)
+            {
+                if (!part.Targetable || part == craft.Selected || !OnScreen(encounter.CraftPartWorld(part), out Vector2 p)) continue;
+                Color c = part.Kind == SubsystemKind.WeakSpot ? gold : Muted;
+                Brackets(new Rect(p.x - 10, p.y - 10, 20, 20), c);
+                if (part.NeedsSabotage) DrawPadlock(p + new Vector2(0, -20), c);
+            }
+            var picked = craft.Selected;
+            if (picked == null || !OnScreen(encounter.CraftReticleWorld, out Vector2 r)) return;
+            Color tone = picked.Kind == SubsystemKind.WeakSpot ? gold : craft.Locked ? Cyan : Amber;
+            float pulse = encounter.ReducedMotion ? 0 : 2 * Mathf.Sin(clock * 6);
+            Brackets(new Rect(r.x - 20, r.y - 20, 40, 40), tone);
+            Arc(r, 26, -90, 360 * craft.LockProgress, tone, 2.5f, 24);
+            Bar(new Rect(r.x - 20, r.y + 26, 40, 3), picked.HealthFraction, tone);
+            if (picked.NeedsSabotage) DrawPadlock(r + new Vector2(0, -36), tone);
+            else if (picked.Exposed) { Arc(r, 34 + pulse, 0, 360, gold, 2, 28); Bar(new Rect(r.x - 20, r.y + 32, 40, 2), picked.ExposedLeft / craft.Tuning.ExposedSeconds, gold); }
+            if (encounter.CraftSabotageReady) Diamond(r, 32 + pulse, gold, 2);
+        }
+        static void DrawPadlock(Vector2 p, Color c)
+        {
+            Fill(new Rect(p.x - 6, p.y - 2, 12, 9), c);
+            Arc(p + new Vector2(0, -2), 5, 180, 180, c, 2, 8);
         }
         void DrawGasAndSalvage(bool words)
         {

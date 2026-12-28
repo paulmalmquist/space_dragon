@@ -37,6 +37,7 @@ namespace UnityEngine.InputSystem
         public Controls.KeyControl aKey, bKey, cKey, dKey, eKey, fKey, mKey, pKey, qKey, rKey, sKey, tKey, wKey, xKey, zKey;
         public Controls.KeyControl digit1Key, digit2Key, digit3Key, f1Key, f3Key;
         public Controls.KeyControl spaceKey, enterKey, escapeKey, tabKey, leftShiftKey, rightShiftKey;
+        public Controls.KeyControl leftBracketKey, rightBracketKey;
         public Controls.KeyControl leftArrowKey, rightArrowKey, upArrowKey, downArrowKey;
     }
 
@@ -54,6 +55,6 @@ namespace UnityEngine.InputSystem
         public static Mouse current => null;
         public Controls.ButtonControl leftButton, rightButton, middleButton;
         public Controls.DeltaControl delta;
-        public Controls.Vector2Control position;
+        public Controls.Vector2Control position, scroll;
     }
 }

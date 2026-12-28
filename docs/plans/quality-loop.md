@@ -181,6 +181,7 @@ Paul asked on December 26: "Ok in the test lab when I watch it.. can you put a c
 | ECLIPSE | [Faces stay in the picture and hands hold what they touch in The Hum, and a calmer way back to the hatch](../reports/2026-12-28-clip-review/README.md) (HUM-14, HUM-15, DF-16), December 28 | TETHER | Waiting |
 | GRAVITY | [Heels lift when people turn and walk on in The Hum](../reports/2026-12-28-rolling-heels/README.md) (HUM-04), December 28 | TETHER | Waiting |
 | DAYSTAR | [Town Drive road visibility and surface defaults](../reports/2026-12-28-town-drive-defaults.md) (SD-171), December 28 | TETHER | Waiting |
+| SPANNER | [Subsystem targeting and sabotage on a large craft, and the tether pull on racers](../gameplay/SUBSYSTEM_TARGETING.md) (SD-182, DF-18 to DF-23), off unless `-largeCraft`, December 28 | RIPPLE | Waiting ([prompt 25](astra/25-subsystem-targeting.md)) |
 
 ## The before-and-after clip
 
