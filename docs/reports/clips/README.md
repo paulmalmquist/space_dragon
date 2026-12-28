@@ -22,6 +22,12 @@ These are scripted captures. Match the scene, engine and revision before compari
 
 All captures below are ordered by recording time (UTC). A newer screenshot does not replace an older video.
 
+## Luke’s Playground · night lighting · DAYSTAR · Unity Windows · 2026-12-28
+
+**[Default and brighter night](https://github.com/paulmalmquist/space_dragon/raw/lenovo/results/docs/reports/clips/2026-12-28-daystar-night-3bbf18f/review.mp4)**
+
+60.0 seconds · 30 fps · game audio · [3bbf18f7bd82](https://github.com/paulmalmquist/space_dragon/commit/3bbf18f7bd820aef54c101594c297550cdbdbb1e)
+
 ## Luke’s Playground · DAYSTAR · Unity Windows · 2026-12-28
 
 **[Watch the kerb crossing and two swings](https://github.com/paulmalmquist/space_dragon/raw/lenovo/results/docs/reports/clips/2026-12-28-playground-3bbf18f7bd82/playground.mp4)**

@@ -57,3 +57,7 @@ The right-hand view shows Lyla reaching down with the block, the group holding h
 ## [Luke’s Playground · regular night](https://github.com/paulmalmquist/space_dragon/raw/lenovo/results/docs/reports/clips/2026-12-28-playground-3bbf18f7bd82/playground.mp4)
 
 **VERIFIED** on `3bbf18f7bd82`, player `f79aa7b9f8e449fbaab0c84f3a640e87`. All 11 Playground checks passed. The live route and separate fixed-step take completed jump, attach, release and landing with no driver failures. The first live minute measured 4.037 ms p95, worst 12.986 ms and zero frames over 33 ms across 19,271 Unity intervals. The film has 1,800 frames at 30 fps with game audio. The shoreline and far side of the dock are dark in the regular version.
+
+## [Playground · default and brighter night](https://github.com/paulmalmquist/space_dragon/raw/lenovo/results/docs/reports/clips/2026-12-28-daystar-night-3bbf18f/review.mp4)
+
+**REVIEWED** identical routes on `3bbf18f7bd82` with `-playgroundNewLooks night` on the right. The grass, shoreline, reflected sky and dock edges are easier to distinguish. Both runs passed the movement and camera checks. The separate preview minute measured 4.052 ms p95 versus 4.037 ms in the regular take, worst 8.954 ms and zero frames over 33 ms. The comparison has 1,800 frames and 60 seconds of audio. The setting remains opt-in.
