@@ -34,3 +34,9 @@ Tracking updates — PB-02 passed the clock checks and the player rendered a sha
 | Uncapped | 223.95 | 5.679 | 11.926 | 0 | 231.72 |
 
 The member finished aboard after one dismantle and one recall in both samples. The capped run logged help. Work was requested but progress stayed at zero for 300 frames after docking. The uncapped run was unassisted. The 1.06× ratio is descriptive only, since the two routes used different help. The separate 1,095-picture film logged no help but recorded variable simulation steps and an empty audio file. It failed the 60 fps verifier. No silent or speed-adjusted clip was posted as a pass.
+
+### Two more camera checks at 19:41 ET
+
+The fixed clock and game mix worked in 868d563b. Its two unassisted minutes had no frames above 33 ms. The capped p95 and worst were 17.019 and 17.663 ms, uncapped 5.753 and 13.239 ms. The 2,184-picture recording ran for 36.4 seconds at 60 fps. Luke was hard to see during the handoff.
+
+The [normal flight comparison for 62ba3ea4](https://github.com/paulmalmquist/space_dragon/raw/lenovo/results/docs/reports/clips/2026-12-28-meteor-868d563-to-meteor-62ba3ea/side-by-side.mp4) is separate from the boarding run. In the latter the new aim kept the capsule legible during docking. It left the bottom edge on the first return for 19 frames (1,325–1,343). The recording had 2,162 pictures and matching 48 kHz stereo sound. Both live routes completed without assistance, with peak camera acceleration of 223.15 and 230.35 m/s² (1.032×). The capped minute had one 42.903 ms frame and a 17.173 ms p95. Uncapped was 6.302 ms p95, 14.067 ms worst, zero above 33 ms. Keep DF-16 open for a clean return and repeat measurement.
