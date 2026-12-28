@@ -481,8 +481,8 @@ namespace SpaceDragon.FirstContact
             fx.Burst(luna.Bone("Spine1").position, 36, Rose * 1.2f, 1.8f, .012f, .7f, .6f, 2.5f, .04f);
             yield return Wait(.25f);
             Watch(luna, maria);
-            // Her new suit fills this one. The lens is tight enough that her parents, behind her, show only to the waist.
-            if (StoryEye.KeepHeads) Cut(() => new View(new Vector3(5.92f, .50f, 2.02f), luna.Bone("Spine2").position + new Vector3(-.10f, -.05f, 0), 37), .5f);
+            // Her new suit is the subject, with her sister whole beside her. Her parents, behind, show only to the waist.
+            if (StoryEye.KeepHeads) Cut(() => new View(new Vector3(5.92f, .50f, 2.02f), luna.Bone("Spine2").position + new Vector3(-.10f, -.02f, -.11f), 40), .5f);
             else Cut(() => new View(new Vector3(5.92f, .50f, 2.02f), luna.Bone("Spine2").position + new Vector3(-.12f, .06f, 0), 42), .5f);
             yield return Say("u06", .35f);
             // Up she gets, and then she hears it.
