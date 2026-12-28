@@ -4,13 +4,14 @@
 
 **To send one:** start a new Codex thread on this repo and paste its line. Pasting the whole file works too.
 
-**Send these next.** The Lenovo is on 15, 16 and 17 tonight (December 27).
+**Send these next.** The Lenovo is on 15, 16 and 17 tonight (December 27). Send 18 in the same Lenovo thread once those are saved.
 
 | # | Paste this | Where to start it | When |
 | --- | --- | --- | --- |
 | 15 | `Read docs/plans/astra/15-prologue-drive.md on build/together and do it.` | The Lenovo, **Local** | Running. Paul made the drive the prologue on December 27. First result: the mapped afternoon passed its 26 span checks ([lenovo/results](https://github.com/paulmalmquist/space_dragon/tree/lenovo/results)) |
 | 16 | `Read docs/plans/astra/16-boarding-and-party-guard.md on build/together and do it.` | The Lenovo, **Local** | Running. Part A, the HALO Dogfight rebuild with 456 passing EditMode cases, is saved ([receipt](https://github.com/paulmalmquist/space_dragon/blob/lenovo/results/docs/reports/2026-12-27-dogfight/README.md)). Parts B onward next |
 | 17 | `Read docs/plans/astra/17-pod-up-close.md on build/together and do it.` | The Lenovo, **Local** | Running. Paul asked to extend the pod discovery on December 27 |
+| 18 | `Read docs/plans/astra/18-cloud-upgrades-on-the-lenovo.md on build/together and do it.` | The Lenovo, **Local**, in the same thread | After 15, 16 and 17. It builds, checks and films what the cloud finished on December 27 (code word METEOR) |
 
 **These wait for something.**
 

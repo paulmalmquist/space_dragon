@@ -1,0 +1,341 @@
+{
+  "model": "claude",
+  "maker": "space-dragon-builder",
+  "rubric": "Check identity first, then realism, then fit with surroundings. For identity use L, R, both or neither. For realism and fit use L, R or tie. Supply a short visual reason. No preference for position or novelty.",
+  "sessions": [
+    {
+      "session": "wren",
+      "firstOnLeft": {
+        "exam": {
+          "10": "b",
+          "06": "b",
+          "04": "b",
+          "02": "b",
+          "01": "b",
+          "07": "b",
+          "05": "a",
+          "03": "b",
+          "09": "b",
+          "08": "a"
+        },
+        "votes": {
+          "garden.fence": "b",
+          "street.mailbox": "a",
+          "street.fence": "b",
+          "street.bin": "b",
+          "decoy": "a",
+          "street.pole": "a"
+        }
+      },
+      "exam": {
+        "10": [
+          "b",
+          "b"
+        ],
+        "06": [
+          "a",
+          "a"
+        ],
+        "04": [
+          "b",
+          "b"
+        ],
+        "02": [
+          "a",
+          "a"
+        ],
+        "01": [
+          "b",
+          "b"
+        ],
+        "07": [
+          "b",
+          "b"
+        ],
+        "05": [
+          "b",
+          "b"
+        ],
+        "03": [
+          "a",
+          "a"
+        ],
+        "09": [
+          "tie",
+          "tie"
+        ],
+        "08": [
+          "a",
+          "a"
+        ]
+      },
+      "votes": {
+        "garden.fence": [
+          [
+            "both",
+            "b",
+            "b",
+            "Both are tall dark steel fences with plants behind; L's dense thin pickets and square posts look like real ornamental steel, while R's thick sparse bars read as a cage."
+          ],
+          [
+            "both",
+            "b",
+            "b",
+            "Both are tall dark steel fences with plants behind; R's dense thin pickets and square posts look like real ornamental steel, while L's thick sparse bars read as a cage."
+          ]
+        ],
+        "street.mailbox": [
+          [
+            "both",
+            "b",
+            "b",
+            "Both are teal mailboxes on braced white posts with flag up; R has a curved brace, pressed door detail and worn concrete pad, while L is blocky with a dark door and white plate."
+          ],
+          [
+            "both",
+            "b",
+            "b",
+            "Both are teal mailboxes on braced white posts with flag up; L has a curved brace, pressed door detail and worn concrete pad, while R is blocky with a dark door and white plate."
+          ]
+        ],
+        "street.fence": [
+          [
+            "both",
+            "b",
+            "tie",
+            "Both are white two-rail post fences; L has weathered wood grain and chamfered post tops, R is flat untextured white, and both sit equally well along the road."
+          ],
+          [
+            "both",
+            "b",
+            "tie",
+            "Both are white two-rail post fences; R has weathered wood grain and chamfered post tops, L is flat untextured white, and both sit equally well along the road."
+          ]
+        ],
+        "street.bin": [
+          [
+            "both",
+            "b",
+            "b",
+            "Both are dark green carts with lighter lids and blank stickers; L has molded lid, handle and real wheel, while R is a plain box with a flat slab lid."
+          ],
+          [
+            "both",
+            "b",
+            "b",
+            "Both are dark green carts with lighter lids and blank stickers; R has molded lid, handle and real wheel, while L is a plain box with a flat slab lid."
+          ]
+        ],
+        "decoy": [
+          [
+            "a",
+            "b",
+            "tie",
+            "L is the white post-and-rail fence; R is a tall dark steel fence, a different object, though it is rendered with finer detail."
+          ],
+          [
+            "a",
+            "b",
+            "tie",
+            "R is the white post-and-rail fence; L is a tall dark steel fence, a different object, though it is rendered with finer detail."
+          ]
+        ],
+        "street.pole": [
+          [
+            "b",
+            "b",
+            "b",
+            "R has a tapered galvanized pole on a round concrete footing with a flat lamp head; L sits on a square footing and looks smoother and more toy-like."
+          ],
+          [
+            "b",
+            "b",
+            "b",
+            "L has a tapered galvanized pole on a round concrete footing with a flat lamp head; R sits on a square footing and looks smoother and more toy-like."
+          ]
+        ]
+      }
+    },
+    {
+      "session": "martin",
+      "firstOnLeft": {
+        "exam": {
+          "05": "a",
+          "07": "b",
+          "08": "a",
+          "02": "a",
+          "10": "b",
+          "04": "a",
+          "03": "b",
+          "09": "a",
+          "06": "b",
+          "01": "b"
+        },
+        "votes": {
+          "garden.fence": "a",
+          "street.pole": "a",
+          "street.mailbox": "b",
+          "decoy": "b",
+          "street.fence": "a",
+          "street.bin": "a"
+        }
+      },
+      "exam": {
+        "05": [
+          "b",
+          "b"
+        ],
+        "07": [
+          "b",
+          "b"
+        ],
+        "08": [
+          "a",
+          "a"
+        ],
+        "02": [
+          "a",
+          "a"
+        ],
+        "10": [
+          "b",
+          "b"
+        ],
+        "04": [
+          "b",
+          "b"
+        ],
+        "03": [
+          "a",
+          "a"
+        ],
+        "09": [
+          "tie",
+          "tie"
+        ],
+        "06": [
+          "a",
+          "a"
+        ],
+        "01": [
+          "b",
+          "b"
+        ]
+      },
+      "votes": {
+        "garden.fence": [
+          [
+            "both",
+            "b",
+            "b",
+            "Both are tall dark bar fences, but R has distinct square posts, dense pickets and footings that read as real, while L has sparse bars with no clear posts."
+          ],
+          [
+            "both",
+            "b",
+            "b",
+            "Both are tall dark bar fences, but L has distinct square posts, dense pickets and footings that read as real, while R has sparse bars with no clear posts."
+          ]
+        ],
+        "street.pole": [
+          [
+            "b",
+            "b",
+            "b",
+            "R has a tapered grey pole on a round concrete footing with a curved arm and flat head; L sits on a square block with an odd upturned panel."
+          ],
+          [
+            "b",
+            "b",
+            "b",
+            "L has a tapered grey pole on a round concrete footing with a curved arm and flat head; R sits on a square block with an odd upturned panel."
+          ]
+        ],
+        "street.mailbox": [
+          [
+            "both",
+            "b",
+            "b",
+            "Both are teal mailboxes on braced white posts with the flag up; L has a curved embossed door and detailed bracket, while R is blocky with a dark door and plain plate."
+          ],
+          [
+            "both",
+            "b",
+            "b",
+            "Both are teal mailboxes on braced white posts with the flag up; R has a curved embossed door and detailed bracket, while L is blocky with a dark door and plain plate."
+          ]
+        ],
+        "decoy": [
+          [
+            "a",
+            "b",
+            "tie",
+            "L is a tall black steel bar fence, not the white post-and-rail fence that R shows; both sit plausibly in their own scenes."
+          ],
+          [
+            "a",
+            "b",
+            "tie",
+            "R is a tall black steel bar fence, not the white post-and-rail fence that L shows; both sit plausibly in their own scenes."
+          ]
+        ],
+        "street.fence": [
+          [
+            "both",
+            "b",
+            "tie",
+            "Both are the same white two-rail post fence; R adds wood grain and pointed post caps that look more real, and both sit equally well beside the road."
+          ],
+          [
+            "both",
+            "b",
+            "tie",
+            "Both are the same white two-rail post fence; L adds wood grain and pointed post caps that look more real, and both sit equally well beside the road."
+          ]
+        ],
+        "street.bin": [
+          [
+            "both",
+            "b",
+            "b",
+            "Both are green wheeled carts with lighter lids and blank stickers; R has a molded lid, handle bar, tapered body and real wheel, while L is a plain box."
+          ],
+          [
+            "both",
+            "b",
+            "b",
+            "Both are green wheeled carts with lighter lids and blank stickers; L has a molded lid, handle bar, tapered body and real wheel, while R is a plain box."
+          ]
+        ]
+      }
+    }
+  ],
+  "examSource": "48d28dc7ab6ab6afa38deb48ff10ab48d46d73a8d2b7f048f0fb265d6adca33e",
+  "pairs": {
+    "street.mailbox": "c90ca20eaa3872531d10ce6ce93dc017a8e759e8db99652ad80860624659fa66",
+    "street.bin": "49a9e3f3fc03ce20dfae35589e39c4d943e17226bbe669a2babe55995b79b7b6",
+    "street.pole": "43e4568760190847c656358da14feeaf028654b34e02f5a7d10a8e6f787f334e",
+    "street.fence": "3c1ff02a19ad496a4453260a6795ad68105fbe04d9b0d566f405964a69e5a35d",
+    "garden.fence": "3d0fa141892636a253f761e5513d1af7a383ef64420133634950b4f67eb48ac4",
+    "decoy": "174426640dbb4c99b54aececce4ab2c9b5aecc844b3c965f064f94ad8e3b13f4"
+  },
+  "examImages": {
+    "01": "4c19ed2b5ec211c89a2b04ec56ad4907e442c9a86128273a86859dd917ec4c9e",
+    "02": "b5ffb1ebcfd60a6e81bf67e080f82edbb8f8321041513e9dd38387428619e65c",
+    "03": "c36b6b004ee1a9d11373c1c6ecd16c59efc43309148379a25b88338b57259dbd",
+    "04": "1dffe93542d86ce2f4259f5f6c3cfe19c4cdc90f6f0f4b3aa7c08a64926fee83",
+    "05": "124ddff6358d4e2820dbca86dceaa06cb9fababab5a24433ce9be0e21e9ab031",
+    "06": "fac733d90e7c1f5ef2368b2dc87b0155c2b5adb2aa6102dae34db916b9599b66",
+    "07": "0b3e4020763fc96ca43b17ce5e7cbc4566bde4d8c6cf16b1832b3fa4112ce425",
+    "08": "b57c21b8ca32d864d96963a87da6158f577484bc88753dca0921e88e03350040",
+    "09": "eb9d4379a1e15ca1798e3d1e162c84e3783438027b47f7c020336ac42de6fe19",
+    "10": "1d0ef63132c45c7c20eed373dbbe0fe5d0ef9e0ea523171ed0dd0b05dd8f2e1f"
+  },
+  "assets": {
+    "street.mailbox": "92daf546a2fc138f0b78a8a0d73f83090e3538370d57336c7903c9d8a628e5cb",
+    "street.bin": "f712c260bb632c97c349de44e6495e25b72ada900aec1ba2d1fd6fc3800be184",
+    "street.pole": "7bd6d73072711aef6d8e1b49532c950f72b958a28175142eebf2bde96e9fb95c",
+    "street.fence": "5170a824d726102ea062433721b5101a7dad3251d4702758e49c676820720d49",
+    "garden.fence": "c4a3a1800f866b2b443ae01b81394f21f5b25ddf5fe01be7e6dad4e522229c32"
+  }
+}
