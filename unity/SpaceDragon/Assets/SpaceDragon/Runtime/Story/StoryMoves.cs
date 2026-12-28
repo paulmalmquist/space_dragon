@@ -13,6 +13,8 @@ namespace SpaceDragon.FirstContact
         public static bool HeldFeet = true;
         /// <summary>Finish the swing before taking weight, including the last step of a walk.</summary>
         public static bool SoftLandings = true;
+        /// <summary>A leg that is left behind comes up on the ball of its foot. The hips don't sink to let it reach the floor.</summary>
+        public static bool RollingHeels = true;
         /// <summary>People turn toward where they're going, then go. Turns start and end gently.</summary>
         public static bool EasyTurns = true;
         /// <summary>One walk runs into another at the same point in the stride, and slow walking takes shorter steps.</summary>
@@ -28,12 +30,12 @@ namespace SpaceDragon.FirstContact
 
         static StoryMoves() => Old(StoryShots.Argument("-storyOldMotion"));
 
-        /// <summary>Goes back to how it was: "all", or any of feet, landings, turns, steps, changes, shoulders, hands and touch. Nothing turns everything on.</summary>
+        /// <summary>Goes back to how it was: "all", or any of feet, landings, heels, turns, steps, changes, shoulders, hands and touch. Nothing turns everything on.</summary>
         public static void Old(string parts)
         {
             bool Now(string part) => parts == null || parts != "all" && Array.IndexOf(parts.Split(','), part) < 0;
             HeldFeet = Now("feet"); EasyTurns = Now("turns"); EvenSteps = Now("steps"); SoftChanges = Now("changes"); SteadyShoulders = Now("shoulders");
-            SoftLandings = Now("landings"); CalmHands = Now("hands"); HeldThings = Now("touch");
+            SoftLandings = Now("landings"); RollingHeels = Now("heels"); CalmHands = Now("hands"); HeldThings = Now("touch");
         }
     }
 }

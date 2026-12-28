@@ -1,9 +1,9 @@
 # The walking meter
 
-Plays all of chapter one outside Unity, with the game's own scripts, bodies and recorded movement, and measures what an eye would catch: feet that slide while they carry weight, bodies that jump from one frame to the next, turns that start or stop dead, hands that miss what they hold, and shots that cut off somebody's head. It needs .NET 8 and nothing else.
+Plays all of chapter one outside Unity, with the game's own scripts, bodies and recorded movement, and measures what an eye would catch: feet that slide while they carry weight, hips that sink to let a foot reach the floor, bodies that jump from one frame to the next, turns that start or stop dead, hands that miss what they hold, and shots that cut off somebody's head. It needs .NET 8 and nothing else.
 
 ```sh
-tools/unity/walk-meter/run.sh          # everything, in about a minute and a half
+tools/unity/walk-meter/run.sh          # everything, in about two minutes
 ```
 
 GitHub runs it in the `unity-csharp` job. It can't show how the light or a real frame rate look, and it has no physics, so a falling tower stays up. That still takes a build.
@@ -12,7 +12,8 @@ GitHub runs it in the `unity-csharp` job. It can't show how the light or a real 
 
 | Check | Limit | Where |
 | --- | --- | --- |
-| Feet stay where they're put | Under 1.4 m of sliding in the whole chapter and no slide of 2 cm | 60 frames a second |
+| Feet stay where they're put | Under 1 m of sliding in the whole chapter and no slide of 2 cm | 60 frames a second |
+| Hips stay up | On level ground, no dip of 10 cm for a grown-up's size, and under 1.5 seconds with anybody's hips more than 3 cm down | 60 frames a second |
 | Somebody who walks has a foot on the ground | No foot standing still for under 5% of the time | 60 frames a second |
 | Nobody stutters | At most 3 half steps, out of more than 50. At other rates 4 | 60 frames a second |
 | Feet stay on the floor, shoulders stay on the body | 3.5 cm under, 4 cm out | 60 frames a second |
@@ -21,16 +22,16 @@ GitHub runs it in the `unity-csharp` job. It can't show how the light or a real 
 | Held hands stay together | Under 5 mm apart. Into each other: under 7 mm half the time, 11 mm nine times in ten, 18 mm at worst, and 8 mm in flight | 30 and 60 frames a second |
 | The camera keeps people in the picture | Nobody whose chest shows has their eyes cut off for half a second, and no shot turns by 110° a second | 60 frames a second |
 | The looks that are off keep their shape | Palm shade within 0.08 of the real moon's. No corner over 16° on the puddle or 24° on its trail. Flames narrow to nothing | One moment at a time |
-| Nothing snaps | No joint jumps 2 cm in one frame, no turn starts or stops by 60° a second, no slide of 3 cm | 240 frames a second, where only a real snap is that big |
-| The same on every computer | Under 1.5 m of sliding, no slide of 2.4 cm, and everyone ends each scene within 3 cm and 3° of where they do at 60 | 30, and long and short frames in turn |
+| Nothing snaps | No joint jumps 2 cm in one frame, no turn starts or stops by 60° a second, no slide of 2 cm | 240 frames a second, where only a real snap is that big |
+| The same on every computer | Under 1.2 m of sliding, no slide of 2.1 cm (2.5 at 144, where two steps still go over 2), no dip of 13 cm, and everyone ends each scene within 3 cm and 3° of where they do at 60 | 30, 144, and long and short frames in turn |
 | The recorded film still ends | Within three minutes, with the old movement too | 60 frames a second |
-| The meter works | It has to catch the old feet, turns, steps, hand changes, shoulders, landings, blocks, held hands, camera, shade and puddle, each on its own | Both |
+| The meter works | It has to catch the old feet, hips, turns, steps, hand changes, shoulders, landings, blocks, held hands, camera, shade and puddle, each on its own | Both |
 
 Lower a limit when the walking gets better. Raise one only with a reason in the same commit.
 
 ## The switches
 
-Every fix has a switch in [`StoryMoves`](../../../unity/SpaceDragon/Assets/SpaceDragon/Runtime/Story/StoryMoves.cs), on by default. `SpaceDragon.exe -storyOldMotion all` brings back the old movement, and `-storyOldMotion feet,turns` only those two. The parts are `feet`, `turns`, `steps`, `changes`, `shoulders`, `landings`, `hands` and `touch`.
+Every fix has a switch in [`StoryMoves`](../../../unity/SpaceDragon/Assets/SpaceDragon/Runtime/Story/StoryMoves.cs), on by default. `SpaceDragon.exe -storyOldMotion all` brings back the old movement, and `-storyOldMotion feet,turns` only those two. The parts are `feet`, `turns`, `steps`, `changes`, `shoulders`, `landings`, `heels`, `hands` and `touch`.
 
 The camera and the looks have theirs in [`StoryEye`](../../../unity/SpaceDragon/Assets/SpaceDragon/Runtime/Story/StoryEye.cs). `-storyOldShots heads` brings back the old camera. `-storyNewLooks all` shows the looks that are still off: `moon`, `puddle` and `flames`.
 
