@@ -25,3 +25,7 @@ Windows development players on the Lenovo, Unity 6000.6.7f1, built locally. Each
 **VERIFIED** on `3bbf18f7bd82`. Two departures, one dismantle, one kill and both returns completed. No projected suit positions fell outside the picture across 1,516 capped, 6,529 uncapped and 1,522 recorded samples. The live minutes measured 17.124 and 4.895 ms p95 with zero frames over 33 ms. The camera ratio was 1.024, within the test limit. The dragon briefly obscures the suit as it enters. Projection does not test occlusion.
 
 The original 1,844-frame movie plays straight through at 60 fps. In the comparison the previous motion and sound play on the left. The current suit begins dismantling on frame 472 versus 821. A labeled 349-frame hold at the dock on the right keeps both later returns aligned. Both sides use the same player.
+
+## [Dogfight · Earth light](https://github.com/paulmalmquist/space_dragon/raw/lenovo/results/docs/reports/clips/2026-12-28-daystar-earth-3bbf18f/review.mp4)
+
+**REVIEWED** on path `9f9d1e7e` with and without `-dogfightNewLooks earth` in `3bbf18f7bd82`. The right half shows a brighter atmospheric edge and more detail under the dragon, especially near 2 seconds. The dark sky still reads dark. Verified 900 frames, AAC, zero restarts and no logged player errors. Kept opt-in.

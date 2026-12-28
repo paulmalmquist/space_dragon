@@ -1,0 +1,20 @@
+{
+  "commit": "3bbf18f7bd820aef54c101594c297550cdbdbb1e",
+  "codeWord": "DAYSTAR",
+  "engine": "Unity Windows",
+  "scene": "review",
+  "subject": "earth",
+  "video": "review.mp4",
+  "sha256": "8a2740a0278130ec5a027ff85b870c0a2749ce35584890915935b656e7c0f3d5",
+  "madeAt": "2026-12-28T14:53:06.976Z",
+  "frames": 900,
+  "fps": 30,
+  "audio": true,
+  "guid": "948c88643612491aae167b884eea423b",
+  "route": "clip",
+  "path": "9f9d1e7e",
+  "sourceSha256": [
+    "96c253d92a23fe4527ce9069acea7838e921b1738846ef2d214e0c402c9381f7",
+    "c0c697eb0f32f814084ce96af16b2137764e92605b5b6ca8d73ab831a63eb0f6"
+  ]
+}
