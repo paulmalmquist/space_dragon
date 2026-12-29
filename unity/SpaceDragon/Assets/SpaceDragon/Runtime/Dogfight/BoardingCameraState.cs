@@ -34,7 +34,8 @@ namespace SpaceDragon.Dogfight
         public bool CalmSwing = true;
         /// <summary>Keep the player-controlled flyer close, with the flight path visible over their shoulders.</summary>
         public bool CloseFollow;
-        const float CloseDistance = 3.5f, CloseHandoffResponse = 12f, ClosePitch = 7f;
+        public float CloseDistance = 3.5f;
+        const float CloseHandoffResponse = 12f, ClosePitch = 7f;
         /// <summary>The fastest the camera circles the suit (deg/s), and how firmly it starts and stops (1/s).</summary>
         public float SwingLimit = 100f, SwingResponse = 6f;
         const float SteepestView = 70f;
@@ -182,14 +183,14 @@ namespace SpaceDragon.Dogfight
             bool home = boarding.Phase == BoardingPhase.Returning || boarding.Phase == BoardingPhase.Boarding;
             Vector3 course = home ? boarding.Velocity + chase.Rotation * Vector3.forward * 15 : boarding.Facing;
             course = course.sqrMagnitude > 1e-4f ? course.normalized : boarding.Facing;
-            // During the drop and player flight, turn with the suit at a constant radius. The old velocity
-            // offset could leave the camera twenty metres behind. Keep the wider approach to the hatch.
-            bool following = CloseFollow && !home && !workSeat.HasValue;
+            // Keep a constant distance even at return speed. Only widen when the suit reaches the hatch.
+            bool following = CloseFollow && boarding.Phase != BoardingPhase.Boarding && !workSeat.HasValue;
             Vector3 place = following ? (Vector3.up - course * 3.4f).normalized * CloseDistance :
                 workSeat ?? (Vector3.up * 5 - course * FollowDistance - boarding.Velocity / FollowResponse);
             if (CloseFollow)
             {
                 float framing = following && boarding.Phase != BoardingPhase.Dismantling ? 1 : 0;
+                if (home) framing *= Mathf.Clamp01(((focus - chase.Anchor).magnitude - boarding.Tuning.BoardRange) / 24f);
                 if (snap) { flightFraming = framing; framingVelocity = 0; }
                 else flightFraming = Spring(flightFraming, ref framingVelocity, framing, SwingResponse, dt);
             }

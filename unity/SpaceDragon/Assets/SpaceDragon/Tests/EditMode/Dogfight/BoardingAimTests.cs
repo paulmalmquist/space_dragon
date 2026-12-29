@@ -174,6 +174,28 @@ namespace SpaceDragon.Dogfight.Tests
             }
         }
 
+        [TestCase(2.25f)]
+        [TestCase(3.5f)]
+        public void RecallKeepsTheCameraCloseUntilTheHatchApproach(float seat)
+        {
+            var run = new Run();
+            run.Camera.CloseFollow = true;
+            run.Camera.CloseDistance = seat;
+            run.EnemyPosition += run.Dragon.Forward * 300;
+            run.Deploy();
+            int samples = 0;
+            for (int i = 0; i < 900 && run.Boarding.Outside; i++)
+            {
+                Step(run, 1 / 60f, new BoardingInput(Vector2.zero, recall: i == 180));
+                if (run.Boarding.Phase != BoardingPhase.Returning ||
+                    (run.Dragon.Position - Shown(run)).magnitude < 32) continue;
+                samples++;
+                Assert.That((run.Camera.Position - Shown(run)).magnitude, Is.EqualTo(seat).Within(.05f));
+            }
+            Assert.That(samples, Is.GreaterThan(30));
+            Assert.That(run.Boarding.Outside, Is.False);
+        }
+
         [Test]
         public void CloseFollowKeepsTheSuitInFrameAndEasesHomeAcrossFrameRates()
         {
