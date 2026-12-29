@@ -5,6 +5,7 @@ namespace SpaceDragon.Dogfight
     public sealed partial class DogfightHud
     {
         static readonly Color Mint = new Color(.48f,1,.69f);
+        static readonly Color Legend = new Color(.81f,.87f,.9f,.98f);
         static readonly string[] Callsigns = { "FIGHTER","RACER","GRAPPLER","GUNSHIP" };
 
         void DrawCockpit()
@@ -62,13 +63,16 @@ namespace SpaceDragon.Dogfight
             DrawGasAndSalvage(false);
             DrawAim();
             DrawWarning();
+            float m = encounter.InstrumentScale;
 
             // Keep the projected numbers registered to the actual wells in the
             // mesh at any window size. World cues above always use camera pixels.
             Matrix4x4 previous = GUI.matrix;
             Vector2 shift = encounter.InstrumentShift;
             GUI.matrix = Matrix4x4.Scale(new Vector3(Screen.width/1600f,Screen.height/900f,1)) *
-                Matrix4x4.Translate(new Vector3(shift.x,shift.y,0));
+                Matrix4x4.TRS(new Vector3(shift.x+800*(1-m),shift.y+450*(1-m),0), Quaternion.identity, new Vector3(m,m,1));
+            if (!string.IsNullOrEmpty(encounter.Toast) && encounter.Toast.Length<=36)
+                Text(new Rect(646,667,308,24),encounter.Toast,Legend,center);
             DrawFlightDial();
             DrawScope(pick);
             DrawFirePanel();
@@ -139,7 +143,7 @@ namespace SpaceDragon.Dogfight
             }
             string hint = UsingController ? "L2 + L1/R1     /     L2 + TRIANGLE" :
                 encounter.LargeCraft != null ? "Y  TAG     ALT + [ ]  PARTS" : "WHEEL  PICK       Y  TAG";
-            Text(new Rect(753,860,254,25),hint,Muted,center);
+            Text(new Rect(753,860,254,25),hint,Legend,center);
         }
 
         void DrawFirePanel()
@@ -150,7 +154,7 @@ namespace SpaceDragon.Dogfight
             Text(new Rect(x,753,138,24),"MISSILES   "+t.MissileCharges,Cyan,label);
             string fire = t.IsRepairing ? "REPAIR" : t.MissileCharges == 0 ? "RELOAD" :
                 encounter.CockpitRippleRemaining>0 ? "RIPPLE" : t.HasConfirmedLock ? (UsingController?"SQUARE":"ENTER") : "SEEK";
-            Text(new Rect(1218,753,82,24),fire,t.HasConfirmedLock?Mint:Muted,center);
+            Text(new Rect(1218,753,82,24),fire,t.HasConfirmedLock?Mint:Legend,center);
             Bar(new Rect(x,781,220,4),t.LockProgress,t.HasConfirmedLock?Mint:Cyan);
             Text(new Rect(x,793,130,23),PrimaryLabel,Cyan,label);
             Bar(new Rect(1202,802,96,6),1-encounter.LaserRecovery,encounter.LaserRecovery>0?Amber:Mint);
@@ -163,7 +167,7 @@ namespace SpaceDragon.Dogfight
                         i==b.LetterIndex ? b.ExpectedLetter.ToString() : "",i==b.LetterIndex ? Amber : Mint,overlayTitle);
                     Fill(new Rect(1166+i*35,853,20,2),i<=b.LetterIndex ? Amber : Muted);
                 }
-                Text(new Rect(x,861,225,24),UsingController?"DPAD UP  /  ASSIST":"F1  /  CHARGE TOGETHER",Muted,small);
+                Text(new Rect(x,861,225,24),UsingController?"DPAD UP  /  ASSIST":"F1  /  CHARGE TOGETHER",Legend,small);
             }
             else
             {

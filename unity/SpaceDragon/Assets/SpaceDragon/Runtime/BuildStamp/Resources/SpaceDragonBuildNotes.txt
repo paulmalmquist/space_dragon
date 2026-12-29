@@ -11,3 +11,5 @@ earlier: BEARING, WAYPOINT, SALVO, QUICKSILVER, SPANNER, LAGOON, RIPPLE, DAYSTAR
 - Dogfight: The panel shows your target, hull, speed, beam charge and missile locks.
 - Dogfight: Fire on a tagged ship with Enter. A second missile can follow another lock.
 - Dogfight: See your gloves on the controls and hear the cockpit hum fade as you leave.
+- Dogfight: BLOOM adds a Tripo plate, suit jets, a blue helmet and a working line.
+- Dogfight: Watch the plate swell as Luna injects goo from below.

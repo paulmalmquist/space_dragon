@@ -14,6 +14,7 @@ namespace SpaceDragon.Dogfight
         internal float LaserRecovery => laserTrigger.RecoveryFraction;
         public float CockpitBlend => seat.Blend;
         internal bool InstrumentsVisible => seat.Blend > .86f;
+        internal float InstrumentScale => interior?.Magnification ?? 1;
         internal Vector2 InstrumentShift => interior?.Shift ?? Vector2.zero;
         bool SeatAvailable => !Dead && !comeback.Active && !(boarding?.Outside ?? false) && (boardingCamera == null || boardingCamera.Weight <= 0);
 

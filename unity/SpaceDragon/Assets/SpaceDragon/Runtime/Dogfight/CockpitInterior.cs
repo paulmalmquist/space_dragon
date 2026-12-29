@@ -12,6 +12,7 @@ namespace SpaceDragon.Dogfight
     internal sealed class CockpitInterior : IDisposable
     {
         readonly GameObject root;
+        public float Magnification { get; private set; } = 1;
         public Vector2 Shift { get; private set; }
         readonly CockpitControls controls;
         readonly Material alloy, phosphor;
@@ -25,17 +26,39 @@ namespace SpaceDragon.Dogfight
         static readonly int[] tint = {0x0b1017,0x1c222c,0x323946,0x435363,0x758994,0xbec6c8,
             0xf1a644,0x8c5c33,0x071923,0x7eecff,0xff9a29,0xff5733,0x05070b};
 
+        // A strip for each metal, sampled along each face. Keep the centre
+        // of the instruments dark, even on the day side of the orbit.
+        const int Strip = 64;
         static Texture2D Atlas(bool glow)
         {
-            var map = new Texture2D(tint.Length,1,TextureFormat.RGBA32,false) {filterMode=FilterMode.Point,wrapMode=TextureWrapMode.Clamp};
+            var map = new Texture2D(tint.Length*Strip,Strip,TextureFormat.RGBA32,false) {filterMode=FilterMode.Bilinear,wrapMode=TextureWrapMode.Clamp};
+            var pixels = new Color32[map.width*map.height];
+            var noise = new System.Random(1731);
             for (int i=0;i<tint.Length;i++)
             {
                 int v = tint[i];
                 Color c = new Color32((byte)(v>>16),(byte)(v>>8),(byte)v,255);
                 if (glow && i!=(int)Finish.Cyan && i!=(int)Finish.Amber && i!=(int)Finish.Lamp)
                     c *= i==(int)Finish.Glass ? .65f : .28f;
-                map.SetPixel(i,0,c);
+                for(int row=0;row<Strip;row++)
+                {
+                    float t=row/(Strip-1f);
+                    float grain=(float)noise.NextDouble()-.5f;
+                    for(int col=0;col<Strip;col++)
+                    {
+                        float u=col/(Strip-1f);
+                        float rim=Mathf.Pow(Mathf.Abs(2*u-1),12);
+                        float brushed=grain*.12f+.10f*((float)noise.NextDouble()-.5f);
+                        float value=.66f+.49f*t+.18f*rim+brushed;
+                        if (i==(int)Finish.Glass) value=.77f+.48f*t;
+                        if (i>=(int)Finish.Cyan) value=1;
+                        Color pixel=c*value;
+                        pixel.a=1;
+                        pixels[row*map.width+i*Strip+col]=pixel;
+                    }
+                }
             }
+            map.SetPixels32(pixels);
             map.Apply(false,true);
             return map;
         }
@@ -84,14 +107,14 @@ namespace SpaceDragon.Dogfight
             if (!show) return;
             float a = 2 * Mathf.Tan(lens * Mathf.Deg2Rad * .5f);
             float open = Mathf.SmoothStep(0,1,Mathf.InverseLerp(.48f,1,blend));
-            root.transform.localScale = new Vector3(a*aspect*9/16,a,1);
+            Magnification = 1+1.18f*(1-open);
+            root.transform.localScale = new Vector3(a*aspect*9/16*Magnification,a*Magnification,1);
             // Move the eye a few millimetres against the turn. Foreground
             // grips travel more than the braces, without changing the aim ray.
             float x = reduced ? 0 : -7 * Mathf.Clamp(flight.YawRate,-1,1);
             float y = reduced ? 0 : 5 * Mathf.Clamp(flight.PitchRate,-1,1);
-            float drop = .42f * (1-open);
-            Shift = new Vector2(x, y + drop * 900/.884f);
-            root.transform.localPosition = new Vector3(x*.884f*a*aspect/1600,-a*(y*.884f/900+drop),0);
+            Shift = new Vector2(x, y);
+            root.transform.localPosition = new Vector3(x*.884f*a*aspect/1600,-a*y*.884f/900,0);
             float bank = Mathf.Clamp(flight.Bank,-1,1);
             controls.Pose(Mathf.Clamp(flight.YawRate,-1,1),Mathf.Clamp(flight.PitchRate,-1,1),flight.Speed/flight.Tuning.BoostSpeed);
             if (sight.sharedMesh != hull) sight.sharedMesh = hull;
@@ -122,8 +145,19 @@ namespace SpaceDragon.Dogfight
             void Face(Finish paint, params Vector3[] points)
             {
                 int start = vertices.Count;
-                var coord = new Vector2(((float)paint+.5f)/tint.Length,.5f);
-                foreach (var p in points) {vertices.Add(p);uv.Add(coord);}
+                float loX=1, hiX=-1, loY=1, hiY=-1;
+                foreach(var p in points)
+                {
+                    loX=Mathf.Min(loX,p.x/p.z); hiX=Mathf.Max(hiX,p.x/p.z);
+                    loY=Mathf.Min(loY,p.y/p.z); hiY=Mathf.Max(hiY,p.y/p.z);
+                }
+                foreach(var p in points)
+                {
+                    vertices.Add(p);
+                    float u=Mathf.InverseLerp(loX,hiX,p.x/p.z);
+                    float v=Mathf.InverseLerp(loY,hiY,p.y/p.z);
+                    uv.Add(new Vector2(((int)paint+.01f+u*.98f)/tint.Length,v));
+                }
                 for (int i=2;i<points.Length;i++)
                 {
                     Vector3 a = points[0], b = points[i-1], c = points[i];
@@ -198,7 +232,26 @@ namespace SpaceDragon.Dogfight
                     Fastener(mirror?1600-b.x:b.x,b.y-8,b.z-.06f);
                 }
                 Face(Finish.Body,P(-60,480,1.06f),P(165,554,1.06f),P(382,722,1.06f),P(-60,796,1.06f));
-                Face(Finish.Steel,P(-60,478,1.04f),P(165,552,1.04f),P(382,720,1.04f),P(164,560,1.04f),P(-60,490,1.04f));
+                void Trim(float x,float y,float endX,float endY,float w,float z,Finish tone) =>
+                    Face(tone,P(x,y,z),P(endX,endY,z),P(endX,endY+w,z),P(x,y+w,z));
+                Trim(-60,478,165,552,7,1.04f,Finish.Steel);
+                Trim(165,552,382,720,7,1.04f,Finish.Steel);
+                Trim(-60,487,165,561,12,1.035f,Finish.Rubber);
+                Trim(165,561,382,729,12,1.035f,Finish.Rubber);
+                Trim(165,574,362,726,3,1.03f,Finish.Bronze);
+                Trim(-30,550,248,624,53,1.015f,Finish.Blue);
+                Trim(-30,562,248,636,43,1.005f,Finish.Seal);
+                Trim(-20,675,265,742,6,.963f,Finish.Blue);
+                for(int j=0;j<14;j++)
+                {
+                    float x=j*10, y=508+x*.33f;
+                    Trim(x,y,x+5,y+1.65f,16,1.018f,j==11||j==12?Finish.Gold:Finish.Seal);
+                }
+                for(int j=0;j<3;j++)
+                {
+                    float x=168+41*j;
+                    Fastener(mirror?1600-x:x,586+j*30,.982f);
+                }
                 Face(Finish.Bronze,P(-60,510,1.03f),P(165,580,1.03f),P(165,589,1.03f),P(-60,519,1.03f));
                 Face(Finish.Seal,P(-10,661,.975f),P(318,725,.975f),P(312,980,.975f),P(-10,980,.975f));
                 for(int i=0;i<9;i++)

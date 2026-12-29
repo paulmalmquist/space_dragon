@@ -88,7 +88,7 @@ namespace SpaceDragon.Dogfight
                     if (Shows(HudElement.Radar)) DrawRadar(); if (Shows(HudElement.Systems)) DrawSystems(); if (Shows(HudElement.Wingman)) DrawWingman();
                     if (Shows(HudElement.Missiles)) DrawMissiles(); if (Shows(HudElement.Word)) DrawWord(); if (Shows(HudElement.FlightPanel)) DrawFlight();
                 }
-                if (Shows(HudElement.Toast) && !string.IsNullOrEmpty(encounter.Toast))
+                if (Shows(HudElement.Toast) && !string.IsNullOrEmpty(encounter.Toast) && (!encounter.InstrumentsVisible || encounter.Toast.Length>36))
                 { Panel(new Rect(width/2-270,130,540,36),Cyan,.45f); Text(new Rect(width/2-260,134,520,28),encounter.Toast,Cyan,center); }
                 if (encounter.Tactics.IsRepairing) DrawRepairProgress();
                 if (encounter.RepairSelectorOpen && !encounter.Paused && !encounter.Dead && !encounter.Comeback.Active) DrawRepairSelector();
@@ -240,6 +240,16 @@ namespace SpaceDragon.Dogfight
             else if (enemyLocked || acquired > .15f) { message = enemyLocked ? (UsingController?"ENEMY LOCK — L1 / R1 EVADE":"ENEMY LOCK  —  Q / E EVADE") : "ENEMY TRACKING  —  KEEP MOVING"; color = Amber; showLockProgress = true; }
             else if (warning == TacticalWarning.Caution && warningAge < 3) { message = UsingController?"SYSTEM CAUTION — HOLD SHARE / CREATE":"SYSTEM CAUTION  —  HOLD TAB TO INSPECT"; color = Amber; }
             else return;
+            if (encounter.InstrumentsVisible && showLockProgress)
+            {
+                var cue = ThreatBearing.Locate(encounter.Flight.Position,encounter.Flight.Rotation,null,tracker?.Position);
+                var strip = new Rect(width/2-155,32,310,39);
+                Fill(strip,Ink);
+                if (cue.Label!=null) DrawBearing(strip,cue,Amber);
+                Text(new Rect(strip.x+138,strip.y+7,163,26),enemyLocked?"ENEMY LOCK":"TRACKING",Amber,center);
+                Bar(new Rect(strip.x,strip.yMax-2,strip.width,2),enemyLocked?1:acquired,Amber);
+                return;
+            }
             var rect = new Rect(width/2-235,55,470,53); Panel(rect,color,.88f);
             // Keep the direction beside its instruction, clear of the aiming reticle.
             var bearing = clarity ? ThreatBearing.Locate(encounter.Flight.Position, encounter.Flight.Rotation,
