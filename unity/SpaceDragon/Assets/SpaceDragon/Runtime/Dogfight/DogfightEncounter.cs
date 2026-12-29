@@ -74,6 +74,9 @@ namespace SpaceDragon.Dogfight
         [Min(1)] public float HostileMissileInterval = 12;
         [Range(0,100)] public int AsteroidCount = 48;
         public TacticalState Tactics { get; private set; }
+        // SD-185 step 2. Build only the requested rule models. Input, scene and combat
+        // adapters stay on their existing paths until the in-player integration pass.
+        public DogfightRuleState Rules { get; private set; }
         public FlightState Flight { get; private set; }
         public BreathState Breath { get; private set; }
         public DogfightTuning Tuning => tuning;
@@ -237,6 +240,7 @@ namespace SpaceDragon.Dogfight
             ResetCombatUpgrades();
             ResetBoarding();
             ResetCockpit();
+            Rules = DogfightRuleState.FromCommandLine(tuning);
             ResetFeel();
             Tactics.Reset();Flight.Reset();Breath.Reset();salvage.Reset(); presentation.ResetPose();damageVfx.Clear();sound.ResetEncounter();
             ResetLargeCraft();

@@ -143,3 +143,78 @@ MonoBehaviour:
   SalvageVelocityInheritance: 0.3
   SalvageDrag: 1.1
   SalvageDriftSpeed: 2
+  RuleDifficulty: 1
+  MariaShield:
+    ArcCapacity: 100
+    FocusTransfer: 50
+    RegenPerSecond: 8
+    RegenDelay: 3
+    AugmentMultiplier: 2
+    AugmentSeconds: 6
+    AugmentCooldown: 30
+    HatchRadius: 40
+    BoltsPerReflection: 4
+    MendPoints: 5
+    MendSeconds: 3
+  Flyer:
+    SwarmRadius: 300
+    BaseSeconds: 20
+    SecondsPerObserver: 2.5
+    MinimumSeconds: 6
+    GentleScale: 1.8
+    HardScale: 0.7
+    AceScale: 0.6
+    ScoutSeconds: 4
+    SwarmShotSeconds: 1.2
+    SwarmMissileSeconds: 5
+    SuitCharge: 100
+    BoltCost: 12
+    MissileCost: 30
+    EarlySalvage: 1
+    TetherSeconds: 2.5
+    LockoutSeconds: 25
+    DodgeCharges: 2
+    FlareCharges: 2
+    DecoyCharges: 1
+    DodgeMetres: 12
+    DodgeSeconds: 0.25
+    DodgeRechargeSeconds: 2
+    PerfectWindow: 0.35
+    SlowSeconds: 0.3
+    SlowScale: 0.4
+    DecoySeconds: 3
+  Cabin:
+    GentleHoles: 3
+    NormalHoles: 4
+    HardHoles: 6
+    GentleGrid: 3
+    NormalGrid: 4
+    HardGrid: 4
+    GentleDials: 1
+    NormalDials: 2
+    HardDials: 3
+    DialStops: 8
+    HullRepair: 35
+    PropulsionRepair: 40
+    WeaponsRepair: 40
+    GentleSolveSeconds: 8
+    NormalHintSeconds: 6
+    HardHintSeconds: 12
+    PowerPips: 6
+    PipsPerTap: 2
+    EngineSpeed: 1.25
+    WeaponFireRate: 1.4
+    ShieldRegen: 1.5
+    RingCount: 3
+    HardFoldsPerWave: 1
+    RingSeconds: 2
+    FoldMinMetres: 2000
+    FoldMaxMetres: 4000
+    RegroupSeconds: 6
+    FoldCooldown: 60
+    KnockbackFrom: 3
+  ViewSwitch:
+    SwitchLock: 0.25
+    SeatSeconds: 0.35
+    EnterSeconds: 0.6
+    ExitSeconds: 0.5

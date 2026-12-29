@@ -104,6 +104,14 @@ namespace SpaceDragon.Dogfight
         public bool EnableBoarding = true;
         [Tooltip("SD-164 boarding numbers: hatch, flight, docking, dismantle time, help and return. PROPOSED.")]
         public BoardingTuning Boarding = new BoardingTuning();
+
+        [Header("SD-185 PROPOSED rules — opt in on the command line")]
+        public DogfightDifficulty RuleDifficulty = DogfightDifficulty.Normal;
+        public MariaShieldTuning MariaShield = new MariaShieldTuning();
+        public FlyerTuning Flyer = new FlyerTuning();
+        public CabinStationTuning Cabin = new CabinStationTuning();
+        public ViewSwitchTuning ViewSwitch = new ViewSwitchTuning();
+
         [Tooltip("SD-182: a large craft with parts to pick off: shields, turrets, an engine and an armoured weak spot a family member must sabotage before the dragon can finish it. Off until it is tried on the Lenovo; -largeCraft turns it on.")]
         public bool EnableLargeCraft = false;
         [Tooltip("SD-182 large craft numbers: speed, shield share, open window, scan, selection, lock and turrets. PROPOSED.")]

@@ -32,6 +32,8 @@
     <StateTest Include="GooPressureTests;BoardingTransferTests;BoardingClipRouteTests;LargeCraftStateTests;LargeCraftSabotageTests;AgileCraftPullTests;LaserShotTests;WingMirrorMathTests;RumbleStateTests;CombatSoundRulesTests" />
     <StateClass Include="CockpitTargeting;CockpitViewState" />
     <StateTest Include="CockpitTargetingTests;CockpitViewStateTests" />
+    <StateClass Include="DogfightRuleState;MariaShieldState;FlyerState;FlyerDefenseState;CabinStationState;DogfightViewState" />
+    <StateTest Include="DogfightRuleStateTests;MariaShieldStateTests;FlyerStateTests;FlyerDefenseStateTests;CabinStationStateTests;DogfightViewStateTests" />
     <Compile Include="@(StateClass->'$(DogfightRuntime)/%(Identity).cs')" Link="Runtime/%(Filename)%(Extension)" />
     <Compile Include="@(StateTest->'$(DogfightTests)/%(Identity).cs')" Link="Tests/%(Filename)%(Extension)" />
     <Compile Include="Shim/*.cs" />

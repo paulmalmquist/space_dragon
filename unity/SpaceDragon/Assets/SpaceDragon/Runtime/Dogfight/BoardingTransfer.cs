@@ -18,6 +18,9 @@ namespace SpaceDragon.Dogfight
         const float LowerTime = .76f, LiftTime = .86f;
         float launch, lift, restDepth = 1.28f;
         Vector3 caughtAt, catchVelocity;
+        BoardingDragon carrier;
+        bool rescuing;
+        Vector3 rescueOffset, rescueVelocity;
 
         // The dragon has to receive the flyer before the firing window closes.
         // Shed excess speed on a large-craft run without changing stored throttle.
@@ -48,8 +51,58 @@ namespace SpaceDragon.Dogfight
 
         void ResetTransfer()
         {
+            rescuing = false;
             Captured = false;
             launch = lift = Door = Extension = Cradle = Reception = 0;
+        }
+
+        // Only the opt-in swarm can take control of a return. Keep the current position,
+        // velocity and saved work even if the member was already on the way home.
+        internal void BeginRescue()
+        {
+            rescueOffset = Position - carrier.Hatch(Tuning);
+            rescueVelocity = Velocity - carrier.Velocity;
+            plateReleased = false;
+            rescuing = true;
+            Enter(BoardingPhase.Returning);
+        }
+
+        // Tick the carrier first, then sample this path with the swarm clock. A Hermite
+        // approach matches the moving cradle's velocity before the ordinary lift retracts.
+        internal void StepRescue(float dt, float left, float duration)
+        {
+            if (!rescuing) return;
+            // Release the enemy tether even though normal flight input is suspended.
+            pull = Mathf.Max(0, pull - dt / Tuning.PullEaseSeconds);
+            if (left <= 0) { pull = 0; FinishTransfer(carrier); return; }
+            float liftTime = UseHatch ? Mathf.Min(LiftTime, duration * .5f) : 0;
+            float travel = duration - liftTime;
+            float t = Mathf.Clamp01((duration - left) / travel);
+            Vector3 port = UseHatch ? carrier.Rotation * Vector3.down * restDepth : Vector3.zero;
+            Position = carrier.Hatch(Tuning) + Vector3.Lerp(rescueOffset, port, t * t * (3 - 2 * t))
+                + rescueVelocity * (travel * t * (1 - t) * (1 - t));
+            Velocity = carrier.Velocity + (port - rescueOffset) * (6 * t * (1 - t) / travel)
+                + rescueVelocity * ((1 - t) * (1 - 3 * t));
+            if (!Captured) Face(Velocity, dt);
+            if (!UseHatch) return;
+            if (left > liftTime)
+            {
+                // The bay can already be open at launch or during a voluntary return.
+                float open = Ramp(0, 1, t);
+                Door = Mathf.Max(Door, open);
+                Extension = Mathf.Max(Extension, open);
+                Reception = Mathf.Max(Reception, open);
+                Cradle = Mathf.Max(Cradle, open);
+                return;
+            }
+            if (!Captured)
+            {
+                Enter(BoardingPhase.Boarding);
+                Captured = true;
+                caughtAt = Vector3.down * restDepth;
+                catchVelocity = Vector3.zero;
+            }
+            TickHatchTransfer(Mathf.Max(0, LiftTime * (1 - left / liftTime) - lift), carrier);
         }
 
         // Stay below the hull as the pilot closes from above. The point retreats

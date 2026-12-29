@@ -186,6 +186,7 @@ namespace SpaceDragon.Dogfight
                 || !FlightState.Finite(workScale) || workScale <= 0) return false;
             Member = member; TargetId = targetId; Helped = false; this.workScale = workScale; pull = 0; Tethered = false;
             Position = dragon.Hatch(Tuning);
+            carrier = dragon;
             Velocity = dragonVelocity = dragon.Velocity; acceleration = Vector3.zero; targetKnown = false;
             facing = dragon.Rotation * Vector3.forward; piloting = false;
             ResetTransfer();
@@ -206,6 +207,8 @@ namespace SpaceDragon.Dogfight
         {
             if (Phase == BoardingPhase.Aboard || !FlightState.Finite(dt) || dt <= 0 || !Finite(dragon.Position) || !Finite(dragon.Velocity)) return;
             phaseTime += dt; runTime += dt;
+            carrier = dragon;
+            if (rescuing) return; // FlyerState owns the tether deadline. Never steer or earn work in transit.
             // The dragon's own acceleration, led by the thrusters' lag, so a boosting dragon is still caught.
             Vector3 dragonLead = (dragon.Velocity - dragonVelocity) / dt * (2 / Rate);
             dragonVelocity = dragon.Velocity;
@@ -330,7 +333,11 @@ namespace SpaceDragon.Dogfight
             bool holding = Tethered && Phase >= BoardingPhase.Flying && Phase <= BoardingPhase.Dismantling;
             pull = Mathf.Clamp01(pull + (holding ? dt : -dt) / Tuning.PullEaseSeconds);
             Move(desired, dt);
-            Vector3 heading = Phase == BoardingPhase.Dismantling && target.HasValue ? target.Value.Position - Position : Velocity;
+            Face(Phase == BoardingPhase.Dismantling && target.HasValue ? target.Value.Position - Position : Velocity, dt);
+        }
+
+        void Face(Vector3 heading, float dt)
+        {
             if (heading.sqrMagnitude > 1f) facing = Vector3.Lerp(facing, heading.normalized, 1 - Mathf.Exp(-Tuning.FacingResponse * dt)).normalized;
         }
 
