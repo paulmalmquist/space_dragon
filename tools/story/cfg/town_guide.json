@@ -1,0 +1,19 @@
+{
+ "note": "The Town Drive's spoken directions (SD-187), the same 13 lines tools/unity/prepare-town-guide.ps1 speaks with Windows' built-in voice. Spoken here by the story's narrator voice (Kokoro stock voices, PROPOSED) so the drive sounds like the rest of the game. Ids are the keys TownDriveAfternoonAudio plays.",
+ "speaker": "narrator",
+ "lines": {
+  "hall": "Hold W to walk to the door.",
+  "door": "Press Space to open the door.",
+  "van": "Press Space to climb in.",
+  "pedal": "Lift your foot. Press W again to drive.",
+  "court": "Full stop. Release W, then press again.",
+  "grocery": "First stop, the grocery store.",
+  "garden": "Next, the garden center. We need soil.",
+  "girls": "Time to pick up the girls from school.",
+  "boy": "Now to Luke's school.",
+  "return": "Everyone's buckled. Let's head home.",
+  "buckle": "Press Space when the buckle glows.",
+  "home": "Here we are. Home!",
+  "jump": "Press Enter to skip ahead, or keep driving."
+ }
+}

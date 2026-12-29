@@ -56,7 +56,10 @@ namespace SpaceDragon.TownDrive.Runtime
                 }
                 Add("click" + child, data);
             }
-            var asset = Resources.Load<TextAsset>("TownDriveGuide");
+            // SD-187: the narrator's voice, made in the cloud and kept in the repository, ahead of the
+            // Windows speech voice that prepare-town-guide.ps1 makes on the Lenovo. -townDriveWindowsVoice compares.
+            var asset = UseWindowsVoice ? null : Resources.Load<TextAsset>("TownDriveGuideVoice");
+            if (!asset) asset = Resources.Load<TextAsset>("TownDriveGuide");
             if (!asset)
             {
                 Debug.LogWarning("No local navigation speech. Run tools/unity/prepare-town-guide.ps1 before building Town Drive.");
@@ -73,6 +76,19 @@ namespace SpaceDragon.TownDrive.Runtime
                     for (int i = 0; i < samples.Length; ++i) samples[i] = input.ReadInt16() / 32768f;
                     Add(id, samples);
                 }
+            }
+        }
+
+        static bool UseWindowsVoice
+        {
+            get
+            {
+#if UNITY_STANDALONE_WIN || UNITY_EDITOR
+                try { return System.Array.IndexOf(System.Environment.GetCommandLineArgs(), "-townDriveWindowsVoice") >= 0; }
+                catch (System.Exception) { return false; }
+#else
+                return false;
+#endif
             }
         }
 
