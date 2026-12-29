@@ -39,11 +39,15 @@ jobs:
       - name: Download the chosen recordings
         if: hashFiles('tools/sound-workshop/sources.json') != ''
         run: python3 tools/sound-workshop/fetch.py tools/sound-workshop/sources.json assets/source/audio/open-flight/raw
-      - name: Download the combat set's recordings
-        if: hashFiles('tools/sound-workshop/sources-combat.json') != ''
+      - name: Download each set's recordings
+        if: hashFiles('tools/sound-workshop/sources-*.json') != ''
         run: |
           sudo apt-get update -q > /dev/null && sudo apt-get install -y -q ffmpeg > /dev/null
-          python3 tools/sound-workshop/fetch.py tools/sound-workshop/sources-combat.json assets/source/audio/open-combat/raw --listen-copies
+          # tools/sound-workshop/sources-<set>.json downloads to assets/source/audio/open-<set>/raw.
+          for list in tools/sound-workshop/sources-*.json; do
+            set=$(basename "$list" .json); set=${set#sources-}
+            python3 tools/sound-workshop/fetch.py "$list" "assets/source/audio/open-$set/raw" --listen-copies
+          done
       - name: Make the game cues
         if: hashFiles('tools/sound-workshop/PREPARE') != ''
         run: |
@@ -61,7 +65,7 @@ jobs:
           git config user.name "sound-workshop"
           git config user.email "sound-workshop@users.noreply.github.com"
           git add assets/source/audio/open-flight
-          if [ -d assets/source/audio/open-combat ]; then git add assets/source/audio/open-combat; fi
+          for set in assets/source/audio/open-*/; do git add "$set"; done
           if git diff --cached --quiet; then echo "Nothing new"; exit 0; fi
           git commit -m "Sound workshop: recordings and receipt from run ${{ github.run_id }}"
           git pull --rebase origin "${GITHUB_REF#refs/heads/}"

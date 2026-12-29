@@ -4,9 +4,9 @@
 
 Paul, December 28: "make a list of the sound effects and sounds we are using in here and keep working on the sound design upgrading".
 
-**IMPLEMENTED** · The game's one sound list. 22 Dogfight combat cues designed from 45 CC0 recordings (Kenney, faxcorp, bart, BMacZero, qubodup and others, every license read on its saved page). `DogfightCombatSound` plays them behind the Dogfight's sound switch, pause and warning duck; the twin laser shot and repair-done use them now, the other 18 are hooks for the views, shield and flyer in [DOGFIGHT_PLAN](../../plans/DOGFIGHT_PLAN.md). `-dogfightOldCombatSound` restores the earlier sound.
+**IMPLEMENTED** · The game's one sound list. 22 Dogfight combat cues designed from 45 CC0 recordings (Kenney, faxcorp, bart, BMacZero, qubodup and others, every license read on its saved page). `DogfightCombatSound` plays them behind the Dogfight's sound switch, pause and warning duck; the twin laser shot and repair-done use them now, the other 19 cues are available through 18 hooks for the views, shield and flyer in [DOGFIGHT_PLAN](../../plans/DOGFIGHT_PLAN.md). `-dogfightOldCombatSound` restores the earlier sound.
 
-**VERIFIED outside Unity** · see Checks. **REVIEWED** · nobody has listened; the cues were judged from waveforms, spectra and spectrograms only. **NOT TESTED** · Unity import, the Windows player, films with the set, speakers and headphones.
+**VERIFIED and REVIEWED** in [SALVO on the Lenovo](#lenovo), including the 22-cue Play Mode audition and timed Windows flight. **NOT TESTED** by a human on speakers or headphones. The original cloud checks below predate the Lenovo mix.
 
 ## Scope
 
@@ -39,7 +39,7 @@ Paul, December 28: "make a list of the sound effects and sounds we are using in 
 | `countermeasure` | 1.2 | 2 | 0.5 | -26.27 | -18.81 | 0.42 / 0.44 / 0.14 | 0.3 |  |
 | `repair-click` | 0.22 | 1 | 0.5 | -25.88 | -23.21 | 0.01 / 0.81 / 0.18 | 0.3 |  |
 | `repair-wrong` | 0.45 | 1 | 0.5 | -24.0 | -19.23 | 0.25 / 0.64 / 0.12 | 9.4 |  |
-| `repair-done` | 1.0 | 1 | 0.5 | -22.63 | -13.54 | 0.38 / 0.61 / 0.01 | 1.2 |  |
+| `repair-done` | 1.0 | 1 | 0.5 | -26.32 | -18.05 | 0.12 / 0.74 / 0.13 | 2.5 |  |
 | `missile-warning` | 0.24 | 1 | 0.5 | -18.53 | -15.73 | 0.00 / 0.74 / 0.25 | 2.0 |  |
 | `swarm-tick` | 0.08 | 1 | 0.5 | -30.52 | -28.48 | 0.07 / 0.34 / 0.59 | 0.2 |  |
 | `flyer-thrust-loop` | 3.0 | 2 | 0.5 | -20.8 | -19.3 | 0.59 / 0.26 / 0.15 | 0.0 | 0.74 |
@@ -47,7 +47,7 @@ Paul, December 28: "make a list of the sound effects and sounds we are using in 
 | `cabin-tone-loop` | 8.0 | 2 | 0.4919 | -19.23 | -15.47 | 0.97 / 0.03 / 0.00 | 0.0 | 1.01 |
 | `hyperspace-spool` | 2.4 | 2 | 0.5 | -20.55 | -16.9 | 0.87 / 0.07 / 0.06 | 155.9 |  |
 | `hyperspace-jump` | 2.2 | 2 | 0.5 | -23.43 | -13.82 | 0.91 / 0.05 / 0.04 | 1.9 |  |
-| `laser-overheat` | 1.0 | 2 | 0.5 | -20.57 | -16.72 | 0.17 / 0.63 / 0.20 | 4.5 |  |
+| `laser-overheat` | 1.0 | 2 | 0.5 | -22.66 | -18.42 | 0.18 / 0.43 / 0.39 | 1.8 |  |
 | `repulsor-blast` | 0.55 | 2 | 0.5 | -17.42 | -12.27 | 0.88 / 0.10 / 0.03 | 0.8 |  |
 | `missile-lock` | 0.16 | 1 | 0.5 | -19.95 | -17.85 | 0.00 / 0.90 / 0.10 | 7.1 |  |
 
@@ -62,8 +62,103 @@ Peaks sit at 0.5 by design (the prepared-cue ceiling the Dogfight mixer assumes)
 
 ## Next
 
-The Lenovo builds and listens with prompt 27. Then: the cockpit chimes and enemy arrival sounds get recordings of their own, and Luke's Playground and Arena replace their 22 beeps (see the [upgrade order](../../plans/SOUND_LIST.md#upgrade-order)).
+Check the SALVO mix on headphones and speakers. Verify the quieter hooks under real combat when those actions arrive. See the [upgrade order](../../plans/SOUND_LIST.md#upgrade-order).
 
 ## Lenovo
 
-Not yet.
+**[Watch SALVO with game audio](https://github.com/paulmalmquist/space_dragon/raw/lenovo/results/docs/reports/clips/2026-12-29-SALVO-b5f805f/SALVO.mp4)** · [Compare the orbital views](../2026-12-28-orbit-depth/README.md)
+
+**IMPLEMENTED** in the combined visual and sound pass on top of `887a65c0`. The one Unity Windows development build uses matching Dogfight sources from `27d67e98` on the warmed player branch `b5f805f2`. The lower left corner, startup log and build receipt all identify SALVO. QUICKSILVER had already shipped its separate test clips. The original sound recipes and the revised mix are distinguished below.
+
+**REVIEWED by AI from direct game audio.** The shot now sounds like a short electronic laser with a falling pitch. The old attack is a blunt double knock. With both wings firing together the impression is one broad stereo pulse. In isolation each take favours its own side by about 4.9 dB. The rapid sequence has distinct attacks and no obvious click at the ends. The changing pitch adds some variation, though the rhythm is still very regular. Around 63–66 s the critical two-note warning stays distinct over the laser and air. The shot is easy to pick out above the engine.
+
+**Control and capture.** I flew by live mouse input through the Windows game window in a separate recorder copy. Timed sequences supplied held Tab and the selected repair number, plus six manually requested 15-tap bursts, one tap every nine 60 Hz steps (6.67/s). These are input tests. No steering pilot, auto-target, hit, repair or health fixture ran. A replay used the same controls and seed with `-dogfightOldCombatSound`. Both captured 7,200 simulation frames with 48 kHz stereo PCM. The first window took 212.13 s of wall time with still capture and the comparison took 121.06 s. The output monitor underruns during capture make the recorded game bus the listening reference. These intervals are excluded from the performance results.
+
+**NOT TESTED** by a human through headphones or speakers. Windows listed the Realtek speaker endpoint and no connected headphones. System volume and device settings were untouched. No human preference, physical listening, WebGL performance or release approval is implied.
+
+### Flight and repair
+
+- Early taps at 0.68 and 0.83 s. Hits at 1.93, 2.77 and 3.55 s. Propulsion repair selected at 4.02 s and completed at 8.00 s with no interruption. Both comparison runs reached the same completion frame.
+- Full-speed tap sequences began at 10.95, 21.32, 35.55, 63.30, 79.50 and 107.58 s. The 50-second clip includes 59 twin shots, 26 wing contacts and 15 damage events. An incoming missile warning is audible over the third burst. Across two minutes there were 112 volleys and one restart after the dragon was disabled.
+- The old-sound replay matched all 7,200 frames across recorded controls, aim, flight, health, damage, shots, hits, prompts and repairs. The revised game mix matched those same fields across the 3,000 filmed frames. [Comparison data](https://github.com/paulmalmquist/space_dragon/blob/lenovo/results/docs/reports/clips/2026-12-29-SALVO-b5f805f/measurements.json) · results commit `a30d978b`. The H.264 film decoded end to end at 1,280 × 720, 60 fps, with stereo AAC at 48 kHz.
+
+**After listening**, [e405ab3c](https://github.com/paulmalmquist/space_dragon/commit/e405ab3c) changes two [recipes](../../../tools/sound-workshop/prepare_combat.py) and corrects playback. The original connector sounded like a pair of pitched notes. The new repair starts with a ratchet, seats the connector at 140–180 ms and defers the quieter tones to 344 and 445 ms. The latch is reserved for successful repair and sabotage. Start, pickup, speed bonus and recovery keep the older short chime. The original overheat resembled shield collapse. Two vents now open 145 ms apart and the shared falling motor drops from −6 to −20 dB with a 420 Hz low-pass filter. Pause, mute and reset silence all combat voices immediately. Flight recordings and the five Sonniss cues are unchanged. No additional combat hooks were connected.
+
+The original stamped Unity export remains intact. The film uses its live frames with the corrected stereo game mix from a synchronized control replay. The separate local Windows preview loads the two new recipe outputs alongside the revised managed assembly. The shell still displays `b5f805f`. No second Unity build or cloud build ran.
+
+### Verification
+
+- **VERIFIED** with Unity 6000.6.7f1. All 573 Dogfight EditMode cases passed before the build and after the sound changes. The reference compile passed, with 502/502 state tests, 29/29 build-stamp tests and 3/3 original-source and cue checks. All 22 sounds loaded on Windows with no `Dogfight combat sound` warnings. The comparison switch loaded zero by design.
+- Both edited cues reproduced exactly under FFmpeg 9.1 Full. All 22 committed files pass their hash, licensing, peak and loop checks. The separate all-cue `--check` reproduced 10 of 22 within two PCM steps on this machine. The twelve differences are in unchanged files. Using the original receipt's input paths, including listening Oggs where this checkout has full LFS sources, raised that to 17/22. Both lasers, shield-hit, repair-click and repair-wrong still differed. The existing files were retained. Pin decoder versions and source selection before regenerating the whole library.
+- For the unrecorded Windows pilot at Ultra, 720p, D3D11, 60 fps cap, QUICKSILVER's [3,832 combat intervals](../2026-12-28-quicksilver/README.md) had median / p95 / worst of 16.665 / 17.230 / 31.360 ms. SALVO's first minute including the wave restart measured 16.669 / 17.031 / 17.696 ms, with 16.667 / 17.031 / 18.461 on repeat. No interval exceeded 33 ms in either SALVO window. [Full comparison](../2026-12-28-orbit-depth/README.md#real-time-pilot-in-both-orders). The builds also differ visually, so these times cannot isolate sound cost.
+
+### Audition of all 22 cues
+
+The command-line Editor entered Play Mode in the generated Dogfight with sound on. A local observer selected the audio host and invoked its **Audition the combat set** menu method. The quiet QA fixture kept the flight loops and suppressed enemy attacks. The stereo listener delivered 45.419 seconds at 48 kHz. Peak was 0.221 on both channels. The two wings play together in the eight-volley burst. The menu logs the right side after that burst. Long effects can overlap. Each of pause, mute and encounter reset stopped three playing combat voices, verified in Play Mode. Grades are provisional AI listening judgments under the [sound list](../../plans/SOUND_LIST.md) rubric.
+
+| Cue | Start (s) | Grade | Listening note |
+| --- | ---: | --- | --- |
+| `laser-left` | 1.003 | A | Left attack is crisp and drops in pitch. It stays above the moving air. |
+| `laser-right` | 1.003 | A | The right wing adds width without a click or a second late report. |
+| `laser-impact` | 3.691 | B | Short dry metal knock. Useful on hull, with little room above the air noise. |
+| `shield-impact` | 5.205 | B | Light bell at the edge of audibility. Check masking when shields enter combat. |
+| `shield-up` | 6.699 | A | Swells into place with a distinct powered surge. |
+| `shield-hum-loop` | 8.235 | B | Low hum and a pulsing crackle. Clear onset and no hard cutoff. |
+| `shield-hit` | 12.736 | A | Round, hollow electrical thump stands apart from the hull hit. |
+| `shield-down` | 14.251 | A | The collapsing motor drops in pitch and trails off cleanly. |
+| `countermeasure` | 15.765 | B | A sharp triple rattle runs into the hiss. The three releases tend to blend. |
+| `repair-click` | 17.301 | A | A tight paired snap gives a convincing small step. |
+| `repair-wrong` | 18.773 | A | A lower clunk and falling buzz clearly reject the step. |
+| `repair-done` | 20.288 | A | Revised ratchet, firm metal seat, then the soft two-note lift. Clear in actual combat. |
+| `missile-warning` | 21.803 | A | Bright double chirp cuts through the flight bed. Its accelerating behaviour is still a hook. |
+| `flyer-thrust-loop` | 23.317 | B | Convincing rushing air, prominent enough to need a check under suit dialogue. |
+| `flyer-dash` | 27.840 | A | Shorter, sharper air burst reads as a sudden change in speed. |
+| `swarm-tick` | 29.355 | B | Quiet, very short clock tick. The eventual hook plays it at lower gain than this audition. |
+| `cabin-tone-loop` | 30.869 | B | Soft rhythmic machinery under the flight bed. Low bass needs a speaker check. |
+| `hyperspace-spool` | 36.373 | A | Long, smooth sweep rises into the fold. |
+| `hyperspace-jump` | 37.909 | A | Bass strike and a receding streak give the sweep a clear destination. |
+| `laser-overheat` | 39.403 | A | Revised staggered air releases read as hot vents, distinct from shield failure. |
+| `repulsor-blast` | 40.917 | A | Short springy punch with more weight than the wing cannons. |
+| `missile-lock` | 42.411 | B | Single high status chirp reads clearly. Check the three pitch steps beside the warning when connected. |
+
+### Tracking updates
+
+Keep SD-187 and DF-32 at Windows mix reviewed, physical listening open. SD-185 and DF-30 now have [matched visual comparisons](../2026-12-28-orbit-depth/README.md). A cockpit and station view remain separate work under DF-27. No story or shared intake edits.
+
+## Playground, Arena and Town Drive (added December 29)
+
+The same pass replaced Luke's Playground and Arena beeps with 18 recorded sounds (22 files with the extra takes) from 32 CC0 originals ([credits](../../../assets/source/audio/open-play/README.md)), and the Town Drive's Windows voice with the narrator voice. Played by [PlaygroundSounds](../../../unity/SpaceDragon/Assets/SpaceDragon/Playground/Runtime/PlaygroundSounds.cs) and [TownDriveAfternoonAudio](../../../unity/SpaceDragon/Assets/SpaceDragon/TownDrive/Runtime/TownDriveAfternoonAudio.cs); the old sounds stay as fallbacks and behind `-playgroundOldSound` and `-townDriveWindowsVoice`.
+
+| Check | Result | Evidence and limitation |
+| --- | --- | --- |
+| `dotnet build tools/unity/playground-compile` | PASS | 0 warnings, 0 errors. Not a Unity 6 import |
+| `dotnet build tools/unity/journey-compile` | PASS | Town Drive included. Not a Unity 6 import |
+| `python3 -m unittest tests.test_open_play_audio` | PASS | Every sound the two games ask for has a file (and three takes for jump and land), with a meta and matching receipt; 48 kHz mono, peak ≤ 0.5, ending at zero, starting within 60 ms; every original CC0, kept, with its saved page, credited; the guide voice file holds all 13 lines in order |
+| `python3 tools/sound-workshop/prepare_play.py --check` | PASS | All 22 rebuild within two PCM steps |
+| Recognizer on the guide voice (faster-whisper, GitHub run) | PASS | 13 of 13 lines heard as written, "centre" for "center" aside ([town-guide-heard.md](../../../tools/story/voice-workshop/town-guide-heard.md)) |
+| Listening | NOT TESTED | Prompt 27, steps 6 and 7 |
+
+| Cue | Seconds | Peak | RMS dB | Onset ms |
+| --- | ---: | ---: | ---: | ---: |
+| `jump` | 0.3 | 0.5 | -20.98 | 9.5 |
+| `jump-2` | 0.3 | 0.5 | -24.19 | 11.2 |
+| `jump-3` | 0.3 | 0.5 | -22.4 | 8.6 |
+| `land` | 0.4 | 0.5 | -14.85 | 0.3 |
+| `land-2` | 0.4 | 0.5 | -14.96 | 0.4 |
+| `land-3` | 0.4 | 0.5 | -15.26 | 0.4 |
+| `tether` | 0.32 | 0.5 | -24.61 | 9.9 |
+| `spark` | 0.9 | 0.5 | -34.2 | 7.5 |
+| `finish` | 1.8 | 0.5 | -30.29 | 16.2 |
+| `star` | 1.6 | 0.5 | -32.29 | 7.5 |
+| `wave` | 1.4 | 0.5 | -24.19 | 11.1 |
+| `hang` | 0.5 | 0.5 | -30.36 | 7.8 |
+| `stun` | 1.3 | 0.5 | -28.11 | 9.9 |
+| `pounce` | 0.6 | 0.5 | -20.76 | 8.9 |
+| `impact` | 0.5 | 0.5 | -22.13 | 0.6 |
+| `boop` | 0.8 | 0.5 | -22.06 | 3.6 |
+| `hit` | 0.35 | 0.5 | -21.0 | 0.9 |
+| `alert` | 0.4 | 0.5 | -18.94 | 1.4 |
+| `windup` | 0.95 | 0.5 | -23.15 | 17.7 |
+| `caught` | 0.6 | 0.5 | -21.23 | 4.9 |
+| `toss` | 0.6 | 0.5 | -24.04 | 10.0 |
+| `dive` | 0.45 | 0.5 | -24.89 | 4.8 |

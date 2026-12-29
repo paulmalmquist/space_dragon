@@ -1,0 +1,64 @@
+name: Town Drive voice
+
+# Speaks the Town Drive's 13 spoken directions with the story's narrator voice on GitHub's own machines
+# (Kokoro lives on Hugging Face, which the channel's cloud machine can't reach), packs them for Unity as
+# TownDriveGuideVoice.bytes, has a speech recognizer write down what it heard, and commits both to the
+# branch that ran. Replaces Windows' built-in voice from tools/unity/prepare-town-guide.ps1 (SD-187).
+# Synthetic stock voices (Kokoro-82M, Apache-2.0): nobody's likeness.
+
+on:
+  push:
+    branches: ['audio/**', 'claude/**']
+    paths:
+      - 'tools/story/voice-workshop/TOWN_GUIDE'
+      - 'tools/story/town_guide.py'
+      - 'tools/story/cfg/town_guide.json'
+      - '.github/workflows/town-guide-voice.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: town-guide-voice-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  speak:
+    name: Speak the directions
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions:
+      contents: write # only to add the voice pack and the listening report to the branch that ran
+    steps:
+      - name: Check out the branch
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          lfs: false
+      - name: Install the voice tools
+        run: |
+          pip install --quiet --disable-pip-version-check --break-system-packages \
+            numpy==2.5.3 onnxruntime==1.29.0 kokoro-onnx==0.7.0 soxr==1.2.0 soundfile==0.14.0 pyworld==0.3.5 scipy faster-whisper
+      - name: Fetch the voice model
+        run: |
+          sudo mkdir -p /home/claude && sudo chown "$USER" /home/claude
+          mkdir -p /home/claude/tts /home/claude/story/work /home/claude/story/out
+          ln -s "$GITHUB_WORKSPACE/tools/story/cfg" /home/claude/story/cfg
+          ln -s "$GITHUB_WORKSPACE/tools/story" /home/claude/story/tools
+          curl -fsSL -o /home/claude/tts/kokoro-ts.onnx https://huggingface.co/onnx-community/Kokoro-82M-v1.0-ONNX-timestamped/resolve/main/onnx/model.onnx
+          curl -fsSL -o /home/claude/tts/voices.bin https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/voices-v1.0.bin
+          sha256sum /home/claude/tts/*
+      - name: Speak, listen and pack
+        if: hashFiles('tools/story/voice-workshop/TOWN_GUIDE') != ''
+        run: |
+          cd tools/story
+          python3 town_guide.py "$GITHUB_WORKSPACE/unity/SpaceDragon/Assets/SpaceDragon/TownDrive/Runtime/Resources/TownDriveGuideVoice.bytes" voice-workshop/town-guide-heard.md
+      - name: Save them to this branch
+        run: |
+          git config user.name "voice-workshop"
+          git config user.email "voice-workshop@users.noreply.github.com"
+          git add unity/SpaceDragon/Assets/SpaceDragon/TownDrive/Runtime/Resources/TownDriveGuideVoice.bytes tools/story/voice-workshop/town-guide-heard.md
+          if git diff --cached --quiet; then echo "Nothing new"; exit 0; fi
+          git commit -m "Town Drive voice: directions from run ${{ github.run_id }}"
+          git pull --rebase origin "${GITHUB_REF#refs/heads/}"
+          git push origin "HEAD:${GITHUB_REF#refs/heads/}"

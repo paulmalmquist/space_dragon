@@ -1,0 +1,1450 @@
+{
+ "made": "2026-12-29T03:26:41Z",
+ "files": [
+  {
+   "id": "oga-rpg-sound-pack",
+   "url": "https://opengameart.org/sites/default/files/rpg_sound_pack.zip",
+   "page": "https://opengameart.org/content/rpg-sound-pack",
+   "license": "CC0",
+   "author": "artisticdude",
+   "source": "OpenGameArt",
+   "download_sha256": "f80754a9c04854e30c9da89d0186540ad097309d98b41387b6e83029e2601421",
+   "download_bytes": 12465564,
+   "members_available": [
+    "RPG Sound Pack/.DS_Store",
+    "__MACOSX/RPG Sound Pack/._.DS_Store",
+    "RPG Sound Pack/battle/.DS_Store",
+    "__MACOSX/RPG Sound Pack/battle/._.DS_Store",
+    "RPG Sound Pack/battle/magic1.wav",
+    "__MACOSX/RPG Sound Pack/battle/._magic1.wav",
+    "RPG Sound Pack/battle/spell.wav",
+    "__MACOSX/RPG Sound Pack/battle/._spell.wav",
+    "RPG Sound Pack/battle/swing.wav",
+    "__MACOSX/RPG Sound Pack/battle/._swing.wav",
+    "RPG Sound Pack/battle/swing2.wav",
+    "__MACOSX/RPG Sound Pack/battle/._swing2.wav",
+    "RPG Sound Pack/battle/swing3.wav",
+    "__MACOSX/RPG Sound Pack/battle/._swing3.wav",
+    "RPG Sound Pack/battle/sword-unsheathe.wav",
+    "__MACOSX/RPG Sound Pack/battle/._sword-unsheathe.wav",
+    "RPG Sound Pack/battle/sword-unsheathe2.wav",
+    "__MACOSX/RPG Sound Pack/battle/._sword-unsheathe2.wav",
+    "RPG Sound Pack/battle/sword-unsheathe3.wav",
+    "__MACOSX/RPG Sound Pack/battle/._sword-unsheathe3.wav",
+    "RPG Sound Pack/battle/sword-unsheathe4.wav",
+    "__MACOSX/RPG Sound Pack/battle/._sword-unsheathe4.wav",
+    "RPG Sound Pack/battle/sword-unsheathe5.wav",
+    "__MACOSX/RPG Sound Pack/battle/._sword-unsheathe5.wav",
+    "RPG Sound Pack/interface/.DS_Store",
+    "__MACOSX/RPG Sound Pack/interface/._.DS_Store",
+    "RPG Sound Pack/interface/interface1.wav",
+    "__MACOSX/RPG Sound Pack/interface/._interface1.wav",
+    "RPG Sound Pack/interface/interface2.wav",
+    "__MACOSX/RPG Sound Pack/interface/._interface2.wav",
+    "RPG Sound Pack/interface/interface3.wav",
+    "__MACOSX/RPG Sound Pack/interface/._interface3.wav",
+    "RPG Sound Pack/interface/interface4.wav",
+    "__MACOSX/RPG Sound Pack/interface/._interface4.wav",
+    "RPG Sound Pack/interface/interface5.wav",
+    "__MACOSX/RPG Sound Pack/interface/._interface5.wav",
+    "RPG Sound Pack/interface/interface6.wav",
+    "__MACOSX/RPG Sound Pack/interface/._interface6.wav",
+    "RPG Sound Pack/inventory/.DS_Store",
+    "__MACOSX/RPG Sound Pack/inventory/._.DS_Store",
+    "RPG Sound Pack/inventory/armor-light.wav",
+    "__MACOSX/RPG Sound Pack/inventory/._armor-light.wav",
+    "RPG Sound Pack/inventory/beads.wav",
+    "__MACOSX/RPG Sound Pack/inventory/._beads.wav",
+    "RPG Sound Pack/inventory/bottle.wav",
+    "__MACOSX/RPG Sound Pack/inventory/._bottle.wav",
+    "RPG Sound Pack/inventory/bubble.wav",
+    "__MACOSX/RPG Sound Pack/inventory/._bubble.wav",
+    "RPG Sound Pack/inventory/bubble2.wav",
+    "__MACOSX/RPG Sound Pack/inventory/._bubble2.wav",
+    "RPG Sound Pack/inventory/bubble3.wav",
+    "__MACOSX/RPG Sound Pack/inventory/._bubble3.wav",
+    "RPG Sound Pack/inventory/chainmail1.wav",
+    "__MACOSX/RPG Sound Pack/inventory/._chainmail1.wav",
+    "RPG Sound Pack/inventory/chainmail2.wav",
+    "__MACOSX/RPG Sound Pack/inventory/._chainmail2.wav",
+    "RPG Sound Pack/inventory/cloth-heavy.wav",
+    "__MACOSX/RPG Sound Pack/inventory/._cloth-heavy.wav",
+    "RPG Sound Pack/inventory/cloth.wav",
+    "__MACOSX/RPG Sound Pack/inventory/._cloth.wav",
+    "RPG Sound Pack/inventory/coin.wav",
+    "__MACOSX/RPG Sound Pack/inventory/._coin.wav",
+    "RPG Sound Pack/inventory/coin2.wav",
+    "__MACOSX/RPG Sound Pack/inventory/._coin2.wav",
+    "RPG Sound Pack/inventory/coin3.wav",
+    "__MACOSX/RPG Sound Pack/inventory/._coin3.wav",
+    "RPG Sound Pack/inventory/metal-ringing.wav",
+    "__MACOSX/RPG Sound Pack/inventory/._metal-ringing.wav",
+    "RPG Sound Pack/inventory/metal-small1.wav",
+    "__MACOSX/RPG Sound Pack/inventory/._metal-small1.wav",
+    "RPG Sound Pack/inventory/metal-small2.wav",
+    "__MACOSX/RPG Sound Pack/inventory/._metal-small2.wav",
+    "RPG Sound Pack/inventory/metal-small3.wav",
+    "__MACOSX/RPG Sound Pack/inventory/._metal-small3.wav",
+    "RPG Sound Pack/inventory/wood-small.wav",
+    "__MACOSX/RPG Sound Pack/inventory/._wood-small.wav",
+    "RPG Sound Pack/misc/.DS_Store",
+    "__MACOSX/RPG Sound Pack/misc/._.DS_Store",
+    "RPG Sound Pack/misc/burp.wav",
+    "__MACOSX/RPG Sound Pack/misc/._burp.wav",
+    "RPG Sound Pack/misc/random1.wav",
+    "__MACOSX/RPG Sound Pack/misc/._random1.wav",
+    "RPG Sound Pack/misc/random2.wav",
+    "__MACOSX/RPG Sound Pack/misc/._random2.wav",
+    "RPG Sound Pack/misc/random3.wav",
+    "__MACOSX/RPG Sound Pack/misc/._random3.wav",
+    "RPG Sound Pack/misc/random4.wav",
+    "__MACOSX/RPG Sound Pack/misc/._random4.wav",
+    "RPG Sound Pack/misc/random5.wav",
+    "__MACOSX/RPG Sound Pack/misc/._random5.wav",
+    "RPG Sound Pack/misc/random6.wav",
+    "__MACOSX/RPG Sound Pack/misc/._random6.wav",
+    "RPG Sound Pack/NPC/.DS_Store",
+    "__MACOSX/RPG Sound Pack/NPC/._.DS_Store",
+    "RPG Sound Pack/NPC/beetle/.DS_Store",
+    "__MACOSX/RPG Sound Pack/NPC/beetle/._.DS_Store",
+    "RPG Sound Pack/NPC/beetle/bite-small.wav",
+    "__MACOSX/RPG Sound Pack/NPC/beetle/._bite-small.wav",
+    "RPG Sound Pack/NPC/beetle/bite-small2.wav",
+    "__MACOSX/RPG Sound Pack/NPC/beetle/._bite-small2.wav",
+    "RPG Sound Pack/NPC/beetle/bite-small3.wav",
+    "__MACOSX/RPG Sound Pack/NPC/beetle/._bite-small3.wav",
+    "RPG Sound Pack/NPC/giant/.DS_Store",
+    "__MACOSX/RPG Sound Pack/NPC/giant/._.DS_Store",
+    "RPG Sound Pack/NPC/giant/giant1.wav",
+    "__MACOSX/RPG Sound Pack/NPC/giant/._giant1.wav",
+    "RPG Sound Pack/NPC/giant/giant2.wav",
+    "__MACOSX/RPG Sound Pack/NPC/giant/._giant2.wav",
+    "RPG Sound Pack/NPC/giant/giant3.wav",
+    "__MACOSX/RPG Sound Pack/NPC/giant/._giant3.wav",
+    "RPG Sound Pack/NPC/giant/giant4.wav",
+    "__MACOSX/RPG Sound Pack/NPC/giant/._giant4.wav",
+    "RPG Sound Pack/NPC/giant/giant5.wav",
+    "__MACOSX/RPG Sound Pack/NPC/giant/._giant5.wav",
+    "RPG Sound Pack/NPC/gutteral beast/.DS_Store",
+    "__MACOSX/RPG Sound Pack/NPC/gutteral beast/._.DS_Store",
+    "RPG Sound Pack/NPC/gutteral beast/mnstr1.wav",
+    "__MACOSX/RPG Sound Pack/NPC/gutteral beast/._mnstr1.wav",
+    "RPG Sound Pack/NPC/gutteral beast/mnstr10.wav",
+    "__MACOSX/RPG Sound Pack/NPC/gutteral beast/._mnstr10.wav",
+    "RPG Sound Pack/NPC/gutteral beast/mnstr11.wav",
+    "__MACOSX/RPG Sound Pack/NPC/gutteral beast/._mnstr11.wav",
+    "RPG Sound Pack/NPC/gutteral beast/mnstr12.wav",
+    "__MACOSX/RPG Sound Pack/NPC/gutteral beast/._mnstr12.wav",
+    "RPG Sound Pack/NPC/gutteral beast/mnstr13.wav",
+    "__MACOSX/RPG Sound Pack/NPC/gutteral beast/._mnstr13.wav",
+    "RPG Sound Pack/NPC/gutteral beast/mnstr14.wav",
+    "__MACOSX/RPG Sound Pack/NPC/gutteral beast/._mnstr14.wav",
+    "RPG Sound Pack/NPC/gutteral beast/mnstr15.wav",
+    "__MACOSX/RPG Sound Pack/NPC/gutteral beast/._mnstr15.wav",
+    "RPG Sound Pack/NPC/gutteral beast/mnstr2.wav",
+    "__MACOSX/RPG Sound Pack/NPC/gutteral beast/._mnstr2.wav",
+    "RPG Sound Pack/NPC/gutteral beast/mnstr3.wav",
+    "__MACOSX/RPG Sound Pack/NPC/gutteral beast/._mnstr3.wav",
+    "RPG Sound Pack/NPC/gutteral beast/mnstr4.wav",
+    "__MACOSX/RPG Sound Pack/NPC/gutteral beast/._mnstr4.wav",
+    "RPG Sound Pack/NPC/gutteral beast/mnstr5.wav",
+    "__MACOSX/RPG Sound Pack/NPC/gutteral beast/._mnstr5.wav",
+    "RPG Sound Pack/NPC/gutteral beast/mnstr6.wav",
+    "__MACOSX/RPG Sound Pack/NPC/gutteral beast/._mnstr6.wav",
+    "RPG Sound Pack/NPC/gutteral beast/mnstr7.wav",
+    "__MACOSX/RPG Sound Pack/NPC/gutteral beast/._mnstr7.wav",
+    "RPG Sound Pack/NPC/gutteral beast/mnstr8.wav",
+    "__MACOSX/RPG Sound Pack/NPC/gutteral beast/._mnstr8.wav",
+    "RPG Sound Pack/NPC/gutteral beast/mnstr9.wav",
+    "__MACOSX/RPG Sound Pack/NPC/gutteral beast/._mnstr9.wav",
+    "RPG Sound Pack/NPC/misc/.DS_Store",
+    "__MACOSX/RPG Sound Pack/NPC/misc/._.DS_Store",
+    "RPG Sound Pack/NPC/misc/wolfman.wav",
+    "__MACOSX/RPG Sound Pack/NPC/misc/._wolfman.wav",
+    "RPG Sound Pack/NPC/ogre/.DS_Store",
+    "__MACOSX/RPG Sound Pack/NPC/ogre/._.DS_Store",
+    "RPG Sound Pack/NPC/ogre/ogre1.wav",
+    "__MACOSX/RPG Sound Pack/NPC/ogre/._ogre1.wav",
+    "RPG Sound Pack/NPC/ogre/ogre2.wav",
+    "__MACOSX/RPG Sound Pack/NPC/ogre/._ogre2.wav",
+    "RPG Sound Pack/NPC/ogre/ogre3.wav",
+    "__MACOSX/RPG Sound Pack/NPC/ogre/._ogre3.wav",
+    "RPG Sound Pack/NPC/ogre/ogre4.wav",
+    "__MACOSX/RPG Sound Pack/NPC/ogre/._ogre4.wav",
+    "RPG Sound Pack/NPC/ogre/ogre5.wav",
+    "__MACOSX/RPG Sound Pack/NPC/ogre/._ogre5.wav",
+    "RPG Sound Pack/NPC/shade/.DS_Store",
+    "__MACOSX/RPG Sound Pack/NPC/shade/._.DS_Store",
+    "RPG Sound Pack/NPC/shade/shade1.wav",
+    "__MACOSX/RPG Sound Pack/NPC/shade/._shade1.wav",
+    "RPG Sound Pack/NPC/shade/shade10.wav",
+    "__MACOSX/RPG Sound Pack/NPC/shade/._shade10.wav",
+    "RPG Sound Pack/NPC/shade/shade11.wav",
+    "__MACOSX/RPG Sound Pack/NPC/shade/._shade11.wav",
+    "RPG Sound Pack/NPC/shade/shade12.wav",
+    "__MACOSX/RPG Sound Pack/NPC/shade/._shade12.wav",
+    "RPG Sound Pack/NPC/shade/shade13.wav",
+    "__MACOSX/RPG Sound Pack/NPC/shade/._shade13.wav",
+    "RPG Sound Pack/NPC/shade/shade14.wav",
+    "__MACOSX/RPG Sound Pack/NPC/shade/._shade14.wav",
+    "RPG Sound Pack/NPC/shade/shade15.wav",
+    "__MACOSX/RPG Sound Pack/NPC/shade/._shade15.wav",
+    "RPG Sound Pack/NPC/shade/shade2.wav",
+    "__MACOSX/RPG Sound Pack/NPC/shade/._shade2.wav",
+    "RPG Sound Pack/NPC/shade/shade3.wav",
+    "__MACOSX/RPG Sound Pack/NPC/shade/._shade3.wav",
+    "RPG Sound Pack/NPC/shade/shade4.wav",
+    "__MACOSX/RPG Sound Pack/NPC/shade/._shade4.wav",
+    "RPG Sound Pack/NPC/shade/shade5.wav",
+    "__MACOSX/RPG Sound Pack/NPC/shade/._shade5.wav",
+    "RPG Sound Pack/NPC/shade/shade6.wav",
+    "__MACOSX/RPG Sound Pack/NPC/shade/._shade6.wav",
+    "RPG Sound Pack/NPC/shade/shade7.wav",
+    "__MACOSX/RPG Sound Pack/NPC/shade/._shade7.wav",
+    "RPG Sound Pack/NPC/shade/shade8.wav",
+    "__MACOSX/RPG Sound Pack/NPC/shade/._shade8.wav",
+    "RPG Sound Pack/NPC/shade/shade9.wav",
+    "__MACOSX/RPG Sound Pack/NPC/shade/._shade9.wav",
+    "RPG Sound Pack/NPC/slime/.DS_Store",
+    "__MACOSX/RPG Sound Pack/NPC/slime/._.DS_Store",
+    "RPG Sound Pack/NPC/slime/slime1.wav",
+    "__MACOSX/RPG Sound Pack/NPC/slime/._slime1.wav",
+    "RPG Sound Pack/NPC/slime/slime10.wav",
+    "__MACOSX/RPG Sound Pack/NPC/slime/._slime10.wav",
+    "RPG Sound Pack/NPC/slime/slime2.wav",
+    "__MACOSX/RPG Sound Pack/NPC/slime/._slime2.wav",
+    "RPG Sound Pack/NPC/slime/slime3.wav",
+    "__MACOSX/RPG Sound Pack/NPC/slime/._slime3.wav",
+    "RPG Sound Pack/NPC/slime/slime4.wav",
+    "__MACOSX/RPG Sound Pack/NPC/slime/._slime4.wav",
+    "RPG Sound Pack/NPC/slime/slime5.wav",
+    "__MACOSX/RPG Sound Pack/NPC/slime/._slime5.wav",
+    "RPG Sound Pack/NPC/slime/slime6.wav",
+    "__MACOSX/RPG Sound Pack/NPC/slime/._slime6.wav",
+    "RPG Sound Pack/NPC/slime/slime7.wav",
+    "__MACOSX/RPG Sound Pack/NPC/slime/._slime7.wav",
+    "RPG Sound Pack/NPC/slime/slime8.wav",
+    "__MACOSX/RPG Sound Pack/NPC/slime/._slime8.wav",
+    "RPG Sound Pack/NPC/slime/slime9.wav",
+    "__MACOSX/RPG Sound Pack/NPC/slime/._slime9.wav",
+    "RPG Sound Pack/world/.DS_Store",
+    "__MACOSX/RPG Sound Pack/world/._.DS_Store",
+    "RPG Sound Pack/world/door.wav",
+    "__MACOSX/RPG Sound Pack/world/._door.wav"
+   ],
+   "kept": [
+    {
+     "member": "RPG Sound Pack/battle/swing3.wav",
+     "file": "oga-rpg-sound-pack--swing3.wav",
+     "sha256": "d725421956c9958de6d7a17c4fca299abe583a1800c59eaec358ec2e82d79bae",
+     "bytes": 37316,
+     "listen": "listen/oga-rpg-sound-pack--swing3.ogg"
+    },
+    {
+     "member": "RPG Sound Pack/battle/swing2.wav",
+     "file": "oga-rpg-sound-pack--swing2.wav",
+     "sha256": "2e4064e294d136e06c40cc562df969493907e6873f39895ca86b4a6b2e034c6e",
+     "bytes": 39384,
+     "listen": "listen/oga-rpg-sound-pack--swing2.ogg"
+    },
+    {
+     "member": "RPG Sound Pack/NPC/slime/slime3.wav",
+     "file": "oga-rpg-sound-pack--slime3.wav",
+     "sha256": "ed8d37011ad1b575553b6b683ad0b8e6cfe93940b79aead709acd3ba30eabf5b",
+     "bytes": 44524,
+     "listen": "listen/oga-rpg-sound-pack--slime3.ogg"
+    },
+    {
+     "member": "RPG Sound Pack/NPC/slime/slime1.wav",
+     "file": "oga-rpg-sound-pack--slime1.wav",
+     "sha256": "522bbe111f080fa762d0109e99db5fef8e23d030003294562972d8dd49a744a8",
+     "bytes": 49566,
+     "listen": "listen/oga-rpg-sound-pack--slime1.ogg"
+    },
+    {
+     "member": "RPG Sound Pack/NPC/slime/slime4.wav",
+     "file": "oga-rpg-sound-pack--slime4.wav",
+     "sha256": "c190101f421fbcb2f364d3766e2c8ab5dbc9ee16bdab77e6fb84b666362d3fc7",
+     "bytes": 49566,
+     "listen": "listen/oga-rpg-sound-pack--slime4.ogg"
+    },
+    {
+     "member": "RPG Sound Pack/NPC/slime/slime5.wav",
+     "file": "oga-rpg-sound-pack--slime5.wav",
+     "sha256": "8e740858df62cc5e0604921d24875d1876b483040d03103953a2a1805578637a",
+     "bytes": 49566,
+     "listen": "listen/oga-rpg-sound-pack--slime5.ogg"
+    },
+    {
+     "member": "RPG Sound Pack/interface/interface1.wav",
+     "file": "oga-rpg-sound-pack--interface1.wav",
+     "sha256": "89290b137f013eb02f7f192069c7e3819a71cb87f56ce3832544cd49d410d5f8",
+     "bytes": 50150,
+     "listen": "listen/oga-rpg-sound-pack--interface1.ogg"
+    },
+    {
+     "member": "RPG Sound Pack/NPC/slime/slime2.wav",
+     "file": "oga-rpg-sound-pack--slime2.wav",
+     "sha256": "decdb2ac4c3dcc8db1a1b24a12bf4af2f599f993ed6aff0b180efeb3f192a3c2",
+     "bytes": 55846,
+     "listen": "listen/oga-rpg-sound-pack--slime2.ogg"
+    },
+    {
+     "member": "RPG Sound Pack/battle/swing.wav",
+     "file": "oga-rpg-sound-pack--swing.wav",
+     "sha256": "c7d50b9cb20ccda5aee6c023f4450915594061e36f3f9e78af241ca9fde0f817",
+     "bytes": 61462,
+     "listen": "listen/oga-rpg-sound-pack--swing.ogg"
+    },
+    {
+     "member": "RPG Sound Pack/NPC/slime/slime10.wav",
+     "file": "oga-rpg-sound-pack--slime10.wav",
+     "sha256": "d1fb3c56e73d9739e71123f5ece3d9ba1b4a06af2c08e85d0d61b86f2658031d",
+     "bytes": 61942,
+     "listen": "listen/oga-rpg-sound-pack--slime10.ogg"
+    },
+    {
+     "member": "RPG Sound Pack/NPC/slime/slime7.wav",
+     "file": "oga-rpg-sound-pack--slime7.wav",
+     "sha256": "8145ccd81fc086aba7e05706c19833db20e165e96446d6ffc66130ec8dd6dac3",
+     "bytes": 61942,
+     "listen": "listen/oga-rpg-sound-pack--slime7.ogg"
+    },
+    {
+     "member": "RPG Sound Pack/interface/interface5.wav",
+     "file": "oga-rpg-sound-pack--interface5.wav",
+     "sha256": "68ad13be55417e8ad6ebe150af9381b0ff4ab726f777458432b00c74c9c21aa8",
+     "bytes": 72326,
+     "listen": "listen/oga-rpg-sound-pack--interface5.ogg"
+    },
+    {
+     "member": "RPG Sound Pack/interface/interface4.wav",
+     "file": "oga-rpg-sound-pack--interface4.wav",
+     "sha256": "e9c30727c763338f64d17da1f338197ace4e59f6917c654f061daa8b3e89b1a8",
+     "bytes": 72414,
+     "listen": "listen/oga-rpg-sound-pack--interface4.ogg"
+    },
+    {
+     "member": "RPG Sound Pack/NPC/beetle/bite-small.wav",
+     "file": "oga-rpg-sound-pack--bite-small.wav",
+     "sha256": "bc0e9d150aaf71aefa99111cfff90ca1deea5e72fb31c7371df75288d74ab2b5",
+     "bytes": 73804,
+     "listen": "listen/oga-rpg-sound-pack--bite-small.ogg"
+    },
+    {
+     "member": "RPG Sound Pack/NPC/slime/slime6.wav",
+     "file": "oga-rpg-sound-pack--slime6.wav",
+     "sha256": "0a84418a672321c5615988062c71c7d28f31b132c5484275c2ef56389a62b8bd",
+     "bytes": 74318,
+     "listen": "listen/oga-rpg-sound-pack--slime6.ogg"
+    },
+    {
+     "member": "RPG Sound Pack/inventory/wood-small.wav",
+     "file": "oga-rpg-sound-pack--wood-small.wav",
+     "sha256": "679184e2a0c37e68450f8f2b511daca8ce187af306789215197dc73c0193386e",
+     "bytes": 83546,
+     "listen": "listen/oga-rpg-sound-pack--wood-small.ogg"
+    },
+    {
+     "member": "RPG Sound Pack/NPC/slime/slime9.wav",
+     "file": "oga-rpg-sound-pack--slime9.wav",
+     "sha256": "b4c189ca09eac001aab23c52c260b48a59106b9dba2e04281e80804af9571560",
+     "bytes": 86694,
+     "listen": "listen/oga-rpg-sound-pack--slime9.ogg"
+    },
+    {
+     "member": "RPG Sound Pack/interface/interface6.wav",
+     "file": "oga-rpg-sound-pack--interface6.wav",
+     "sha256": "f35b9705613b208a9b7b351763016edec96ffe55d4a869af3f52e3ee60903708",
+     "bytes": 88434,
+     "listen": "listen/oga-rpg-sound-pack--interface6.ogg"
+    },
+    {
+     "member": "RPG Sound Pack/inventory/armor-light.wav",
+     "file": "oga-rpg-sound-pack--armor-light.wav",
+     "sha256": "1600329c7607eede7a441f66152f0626dd84e4b13f84ccd07887d020ba1c6b9e",
+     "bytes": 88434,
+     "listen": "listen/oga-rpg-sound-pack--armor-light.ogg"
+    },
+    {
+     "member": "RPG Sound Pack/inventory/beads.wav",
+     "file": "oga-rpg-sound-pack--beads.wav",
+     "sha256": "dd8ae313bcb28b50725050780fe0d312d248e3aad15f33d7bea2ba58cbb2093b",
+     "bytes": 88434,
+     "listen": "listen/oga-rpg-sound-pack--beads.ogg"
+    },
+    {
+     "member": "RPG Sound Pack/inventory/coin3.wav",
+     "file": "oga-rpg-sound-pack--coin3.wav",
+     "sha256": "b7ee8ca02c9ba9293e6ea91bc518213b44aea39636c05801af7b7d8c542e738e",
+     "bytes": 89812,
+     "listen": "listen/oga-rpg-sound-pack--coin3.ogg"
+    },
+    {
+     "member": "RPG Sound Pack/inventory/metal-small2.wav",
+     "file": "oga-rpg-sound-pack--metal-small2.wav",
+     "sha256": "19c13a87e0f241cf05417506760d32eb1e2a61dc77c7798ea86b22fa9260f596",
+     "bytes": 96422,
+     "listen": "listen/oga-rpg-sound-pack--metal-small2.ogg"
+    },
+    {
+     "member": "RPG Sound Pack/NPC/slime/slime8.wav",
+     "file": "oga-rpg-sound-pack--slime8.wav",
+     "sha256": "2219772fd3a123cd5a9c1837c0b3b5b8df6c92739907e904cf1d3385e076d982",
+     "bytes": 99070,
+     "listen": "listen/oga-rpg-sound-pack--slime8.ogg"
+    },
+    {
+     "member": "RPG Sound Pack/NPC/ogre/ogre5.wav",
+     "file": "oga-rpg-sound-pack--ogre5.wav",
+     "sha256": "893a01f352904ad3aa500d6a43fbed3af5d704565bc52d333c498a06e37cdeac",
+     "bytes": 99426,
+     "listen": "listen/oga-rpg-sound-pack--ogre5.ogg"
+    },
+    {
+     "member": "RPG Sound Pack/NPC/beetle/bite-small2.wav",
+     "file": "oga-rpg-sound-pack--bite-small2.wav",
+     "sha256": "58318528da572fc30eb50487aa733a6dc7f9c06d2ca5141dae8ab57aac022c96",
+     "bytes": 101078,
+     "listen": "listen/oga-rpg-sound-pack--bite-small2.ogg"
+    },
+    {
+     "member": "RPG Sound Pack/misc/random5.wav",
+     "file": "oga-rpg-sound-pack--random5.wav",
+     "sha256": "d1ebe23940f65efbfc952c7bfa05fdee514fc09259c7b5d6bab551287366e860",
+     "bytes": 103000,
+     "listen": "listen/oga-rpg-sound-pack--random5.ogg"
+    },
+    {
+     "member": "RPG Sound Pack/battle/sword-unsheathe2.wav",
+     "file": "oga-rpg-sound-pack--sword-unsheathe2.wav",
+     "sha256": "1df8bdb5e4f852821a9b5b7cf27b2c1c516c3a6382cb14b2865005d786503b0a",
+     "bytes": 107086,
+     "listen": "listen/oga-rpg-sound-pack--sword-unsheathe2.ogg"
+    },
+    {
+     "member": "RPG Sound Pack/inventory/cloth-heavy.wav",
+     "file": "oga-rpg-sound-pack--cloth-heavy.wav",
+     "sha256": "73bbbd383b5bbc8b8313f6fee84040aecc1de09714afbe51ba4e5162cbac3528",
+     "bytes": 108792,
+     "listen": "listen/oga-rpg-sound-pack--cloth-heavy.ogg"
+    },
+    {
+     "member": "RPG Sound Pack/NPC/gutteral beast/mnstr15.wav",
+     "file": "oga-rpg-sound-pack--mnstr15.wav",
+     "sha256": "6fcfe0e796ac8746785c4ae36e85675395e0c5d6b06659cc150e100dd1ce1f1b",
+     "bytes": 108888,
+     "listen": "listen/oga-rpg-sound-pack--mnstr15.ogg"
+    },
+    {
+     "member": "RPG Sound Pack/misc/random3.wav",
+     "file": "oga-rpg-sound-pack--random3.wav",
+     "sha256": "9cbcccd429442d5ae83ae4a243ce5e4f6d8900e9478f14f4001bc06bb2330744",
+     "bytes": 114896,
+     "listen": "listen/oga-rpg-sound-pack--random3.ogg"
+    },
+    {
+     "member": "RPG Sound Pack/inventory/bubble2.wav",
+     "file": "oga-rpg-sound-pack--bubble2.wav",
+     "sha256": "fea5d8f0049a71b0a73b3086271fc18d0b5d733965b53fbfe550b6de26b1bef9",
+     "bytes": 116662,
+     "listen": "listen/oga-rpg-sound-pack--bubble2.ogg"
+    },
+    {
+     "member": "RPG Sound Pack/NPC/ogre/ogre1.wav",
+     "file": "oga-rpg-sound-pack--ogre1.wav",
+     "sha256": "acd9428134c6a7c02458983596a084702a9317466c86e586e008a59dc623ea8c",
+     "bytes": 117148,
+     "listen": "listen/oga-rpg-sound-pack--ogre1.ogg"
+    },
+    {
+     "member": "RPG Sound Pack/interface/interface2.wav",
+     "file": "oga-rpg-sound-pack--interface2.wav",
+     "sha256": "b900ac84cd3d7fa6e07f8accd68fd96c2b9493ea5dea7b6d29fa6ec676f0cb3a",
+     "bytes": 119004,
+     "listen": "listen/oga-rpg-sound-pack--interface2.ogg"
+    },
+    {
+     "member": "RPG Sound Pack/interface/interface3.wav",
+     "file": "oga-rpg-sound-pack--interface3.wav",
+     "sha256": "68f25d638cf4f82b26bcbe525a393b60b069591ad7054f62854215c81207a86f",
+     "bytes": 119010,
+     "listen": "listen/oga-rpg-sound-pack--interface3.ogg"
+    },
+    {
+     "member": "RPG Sound Pack/NPC/misc/wolfman.wav",
+     "file": "oga-rpg-sound-pack--wolfman.wav",
+     "sha256": "32664036a8102ca6c733287d9e1483682daed3930304390d1d7adcfc2f8c38a6",
+     "bytes": 120152,
+     "listen": "listen/oga-rpg-sound-pack--wolfman.ogg"
+    },
+    {
+     "member": "RPG Sound Pack/misc/random2.wav",
+     "file": "oga-rpg-sound-pack--random2.wav",
+     "sha256": "a9737e601ec31caf58d059c6fc7c3bb673426a254dd2644122f5a2d242eb1306",
+     "bytes": 120904,
+     "listen": "listen/oga-rpg-sound-pack--random2.ogg"
+    },
+    {
+     "member": "RPG Sound Pack/inventory/bubble.wav",
+     "file": "oga-rpg-sound-pack--bubble.wav",
+     "sha256": "c5f15d81e2b169784b737d31876ef67eb6957232f3e9c8186dde12c2370c822e",
+     "bytes": 121630,
+     "listen": "listen/oga-rpg-sound-pack--bubble.ogg"
+    },
+    {
+     "member": "RPG Sound Pack/battle/sword-unsheathe5.wav",
+     "file": "oga-rpg-sound-pack--sword-unsheathe5.wav",
+     "sha256": "7a6a08b555cd0948a7460b26f411448fbd28c03d0ef1baa3443008c0fb52efb7",
+     "bytes": 123006,
+     "listen": "listen/oga-rpg-sound-pack--sword-unsheathe5.ogg"
+    },
+    {
+     "member": "RPG Sound Pack/NPC/gutteral beast/mnstr1.wav",
+     "file": "oga-rpg-sound-pack--mnstr1.wav",
+     "sha256": "4d4979bb409239dee5e7848c9931d2c28c165069db4cdab5a2e38be52d8fb10d",
+     "bytes": 126912,
+     "listen": "listen/oga-rpg-sound-pack--mnstr1.ogg"
+    },
+    {
+     "member": "RPG Sound Pack/NPC/gutteral beast/mnstr12.wav",
+     "file": "oga-rpg-sound-pack--mnstr12.wav",
+     "sha256": "01a9842de18b0df4520aebdc864d4fa6235b4234fc4fb3352050c508ea71219b",
+     "bytes": 126912,
+     "listen": "listen/oga-rpg-sound-pack--mnstr12.ogg"
+    },
+    {
+     "member": "RPG Sound Pack/inventory/bottle.wav",
+     "file": "oga-rpg-sound-pack--bottle.wav",
+     "sha256": "b80e52ce602f0e8f75b3a80516771a759b815416f749888f72cadcd9448ecea0",
+     "bytes": 127698,
+     "listen": "listen/oga-rpg-sound-pack--bottle.ogg"
+    },
+    {
+     "member": "RPG Sound Pack/inventory/cloth.wav",
+     "file": "oga-rpg-sound-pack--cloth.wav",
+     "sha256": "d829b5ed7a47086771c639495713498e44ce28814f4ea6ddf30cb1f18c085c3f",
+     "bytes": 132918,
+     "listen": "listen/oga-rpg-sound-pack--cloth.ogg"
+    },
+    {
+     "member": "RPG Sound Pack/inventory/metal-small3.wav",
+     "file": "oga-rpg-sound-pack--metal-small3.wav",
+     "sha256": "d68a259dfe36bd8cb5974154cfabb7baeaf1c92bce4526352dbb103f1865e1e8",
+     "bytes": 132918,
+     "listen": "listen/oga-rpg-sound-pack--metal-small3.ogg"
+    },
+    {
+     "member": "RPG Sound Pack/misc/random6.wav",
+     "file": "oga-rpg-sound-pack--random6.wav",
+     "sha256": "fb36dc8557f581f9d1e0e795f58f50cfafb3ba1e789549c9ba32cee8c0869e32",
+     "bytes": 133220,
+     "listen": "listen/oga-rpg-sound-pack--random6.ogg"
+    },
+    {
+     "member": "RPG Sound Pack/battle/sword-unsheathe4.wav",
+     "file": "oga-rpg-sound-pack--sword-unsheathe4.wav",
+     "sha256": "89202f82cfac83bdadbf41c88998cd5f60c00609a53c1ae769c00bf1031cd272",
+     "bytes": 138926,
+     "listen": "listen/oga-rpg-sound-pack--sword-unsheathe4.ogg"
+    },
+    {
+     "member": "RPG Sound Pack/inventory/metal-small1.wav",
+     "file": "oga-rpg-sound-pack--metal-small1.wav",
+     "sha256": "8ebfaf55f946fd2af5086c333551dfc7c774a908759022081010c32085d600b3",
+     "bytes": 140536,
+     "listen": "listen/oga-rpg-sound-pack--metal-small1.ogg"
+    },
+    {
+     "member": "RPG Sound Pack/NPC/gutteral beast/mnstr2.wav",
+     "file": "oga-rpg-sound-pack--mnstr2.wav",
+     "sha256": "5a017cb86406c3c6f4ffc1a26170654a41571c383091607392c491578cc33a60",
+     "bytes": 144934,
+     "listen": "listen/oga-rpg-sound-pack--mnstr2.ogg"
+    },
+    {
+     "member": "RPG Sound Pack/battle/sword-unsheathe3.wav",
+     "file": "oga-rpg-sound-pack--sword-unsheathe3.wav",
+     "sha256": "4a1a54402789bd08278c332086ed427805dc5d42c3e7c3fce0f30d1e19e20c91",
+     "bytes": 148990,
+     "listen": "listen/oga-rpg-sound-pack--sword-unsheathe3.ogg"
+    },
+    {
+     "member": "RPG Sound Pack/NPC/beetle/bite-small3.wav",
+     "file": "oga-rpg-sound-pack--bite-small3.wav",
+     "sha256": "6451f3d697ba8e741e1d4bc032d771a5bd3ee33c3c01e81417c60947d3d1b25d",
+     "bytes": 149290,
+     "listen": "listen/oga-rpg-sound-pack--bite-small3.ogg"
+    },
+    {
+     "member": "RPG Sound Pack/inventory/metal-ringing.wav",
+     "file": "oga-rpg-sound-pack--metal-ringing.wav",
+     "sha256": "55b1ba32e57070ef150c3fe88e1e04f0a4dc382f47e0bfc77249d1ac62dba517",
+     "bytes": 149740,
+     "listen": "listen/oga-rpg-sound-pack--metal-ringing.ogg"
+    },
+    {
+     "member": "RPG Sound Pack/NPC/shade/shade1.wav",
+     "file": "oga-rpg-sound-pack--shade1.wav",
+     "sha256": "962c30499b62b49eb78e70ae72073b26f3a6328bf3bab1ad093f3d7a4db26f7c",
+     "bytes": 153646,
+     "listen": "listen/oga-rpg-sound-pack--shade1.ogg"
+    },
+    {
+     "member": "RPG Sound Pack/inventory/chainmail1.wav",
+     "file": "oga-rpg-sound-pack--chainmail1.wav",
+     "sha256": "44d4d6b0cda8138c9d5545ba4f434f53b7817ba32d98ddfdf5bff6ae7acdefdf",
+     "bytes": 155298,
+     "listen": "listen/oga-rpg-sound-pack--chainmail1.ogg"
+    },
+    {
+     "member": "RPG Sound Pack/NPC/gutteral beast/mnstr13.wav",
+     "file": "oga-rpg-sound-pack--mnstr13.wav",
+     "sha256": "1742bd5415c37bbbbcbc1e6d99871a714a6f958ba0bc4af15f1fea1250dc1924",
+     "bytes": 156800,
+     "listen": "listen/oga-rpg-sound-pack--mnstr13.ogg"
+    },
+    {
+     "member": "RPG Sound Pack/battle/sword-unsheathe.wav",
+     "file": "oga-rpg-sound-pack--sword-unsheathe.wav",
+     "sha256": "2cc0518b65d3a11b4f7cf22a5be6700d36fa1e681491dfb71b87ae5bce2296f6",
+     "bytes": 156950,
+     "listen": "listen/oga-rpg-sound-pack--sword-unsheathe.ogg"
+    },
+    {
+     "member": "RPG Sound Pack/NPC/giant/giant4.wav",
+     "file": "oga-rpg-sound-pack--giant4.wav",
+     "sha256": "ad27630c04029a3b454f8e99d4b61aa3516666a0437d28e3ba2f67e4f6d46801",
+     "bytes": 156950,
+     "listen": "listen/oga-rpg-sound-pack--giant4.ogg"
+    },
+    {
+     "member": "RPG Sound Pack/NPC/gutteral beast/mnstr3.wav",
+     "file": "oga-rpg-sound-pack--mnstr3.wav",
+     "sha256": "c0876bdcff8443cd50389ca296cb79dab225091a690b47b8f28ba4c520b196d2",
+     "bytes": 156950,
+     "listen": "listen/oga-rpg-sound-pack--mnstr3.ogg"
+    },
+    {
+     "member": "RPG Sound Pack/NPC/gutteral beast/mnstr10.wav",
+     "file": "oga-rpg-sound-pack--mnstr10.wav",
+     "sha256": "57572215ae5c5fc093e500c2b68a4b5614bb1d314c0c23f2af6f50208a7e1c65",
+     "bytes": 157702,
+     "listen": "listen/oga-rpg-sound-pack--mnstr10.ogg"
+    },
+    {
+     "member": "RPG Sound Pack/NPC/shade/shade2.wav",
+     "file": "oga-rpg-sound-pack--shade2.wav",
+     "sha256": "f83ebcb33463c08a8b1845adaee0df836f047ad05c91ac6ad57f9acd6813a76e",
+     "bytes": 159654,
+     "listen": "listen/oga-rpg-sound-pack--shade2.ogg"
+    },
+    {
+     "member": "RPG Sound Pack/NPC/shade/shade14.wav",
+     "file": "oga-rpg-sound-pack--shade14.wav",
+     "sha256": "921ae98ce3775c60922d07caec1107690d9fd4f89ff3f46ec4d18bc83d8fc18f",
+     "bytes": 162958,
+     "listen": "listen/oga-rpg-sound-pack--shade14.ogg"
+    },
+    {
+     "member": "RPG Sound Pack/NPC/ogre/ogre4.wav",
+     "file": "oga-rpg-sound-pack--ogre4.wav",
+     "sha256": "9c35b3748dbeb8c4f079996ce26a87237f513897fb66ce397f18c923a3cdfdb8",
+     "bytes": 167464,
+     "listen": "listen/oga-rpg-sound-pack--ogre4.ogg"
+    },
+    {
+     "member": "RPG Sound Pack/NPC/ogre/ogre3.wav",
+     "file": "oga-rpg-sound-pack--ogre3.wav",
+     "sha256": "06c563b15bcc99393492c5ac04bb58c57a591a85d158c963abebe1600a505910",
+     "bytes": 167614,
+     "listen": "listen/oga-rpg-sound-pack--ogre3.ogg"
+    },
+    {
+     "member": "RPG Sound Pack/NPC/gutteral beast/mnstr8.wav",
+     "file": "oga-rpg-sound-pack--mnstr8.wav",
+     "sha256": "d0d2fc0fb04e3f71a15b777671b04086c88f71cefeef6fdf18039a6ec68d0017",
+     "bytes": 168966,
+     "listen": "listen/oga-rpg-sound-pack--mnstr8.ogg"
+    },
+    {
+     "member": "RPG Sound Pack/NPC/ogre/ogre2.wav",
+     "file": "oga-rpg-sound-pack--ogre2.wav",
+     "sha256": "d2d27137448f24471cd401d8248920d8a2e9b903a097be7629b5c1927cd69daa",
+     "bytes": 170468,
+     "listen": "listen/oga-rpg-sound-pack--ogre2.ogg"
+    },
+    {
+     "member": "RPG Sound Pack/NPC/shade/shade3.wav",
+     "file": "oga-rpg-sound-pack--shade3.wav",
+     "sha256": "e3835f7d72240580a609e40159a70cd084a4d9a851c5f6c469db385ba9691a05",
+     "bytes": 172120,
+     "listen": "listen/oga-rpg-sound-pack--shade3.ogg"
+    },
+    {
+     "member": "RPG Sound Pack/misc/random1.wav",
+     "file": "oga-rpg-sound-pack--random1.wav",
+     "sha256": "78e5e6ff5761e168c099437f80c0d77cabaa274725e79ab9ca3499c6c40f272c",
+     "bytes": 174594,
+     "listen": "listen/oga-rpg-sound-pack--random1.ogg"
+    },
+    {
+     "member": "RPG Sound Pack/inventory/coin.wav",
+     "file": "oga-rpg-sound-pack--coin.wav",
+     "sha256": "ee72adacc8630cb590f22130a9c7c855f6eeb698d9fce6461667255ec45ed184",
+     "bytes": 174974,
+     "listen": "listen/oga-rpg-sound-pack--coin.ogg"
+    },
+    {
+     "member": "RPG Sound Pack/NPC/giant/giant3.wav",
+     "file": "oga-rpg-sound-pack--giant3.wav",
+     "sha256": "90ecb38bb1a454668e95f85453c782a6b779addc2fe35f588c002c589f46b30e",
+     "bytes": 180982,
+     "listen": "listen/oga-rpg-sound-pack--giant3.ogg"
+    },
+    {
+     "member": "RPG Sound Pack/NPC/giant/giant1.wav",
+     "file": "oga-rpg-sound-pack--giant1.wav",
+     "sha256": "e9aeb6012c03fb426019f8d485d0da8a6aaf2e46499acd3636afe05966cd752e",
+     "bytes": 186990,
+     "listen": "listen/oga-rpg-sound-pack--giant1.ogg"
+    },
+    {
+     "member": "RPG Sound Pack/NPC/shade/shade15.wav",
+     "file": "oga-rpg-sound-pack--shade15.wav",
+     "sha256": "96558b2db7f912951e25cbe434bcb3801b80718d5c4a22c93fd33512b43e6601",
+     "bytes": 186990,
+     "listen": "listen/oga-rpg-sound-pack--shade15.ogg"
+    },
+    {
+     "member": "RPG Sound Pack/NPC/gutteral beast/mnstr7.wav",
+     "file": "oga-rpg-sound-pack--mnstr7.wav",
+     "sha256": "16a9ed40187c22a16f8dac15eaba4ba0563e793ccbcc040a7d8968c2c4b47eeb",
+     "bytes": 188040,
+     "listen": "listen/oga-rpg-sound-pack--mnstr7.ogg"
+    },
+    {
+     "member": "RPG Sound Pack/NPC/shade/shade5.wav",
+     "file": "oga-rpg-sound-pack--shade5.wav",
+     "sha256": "7ab407c705e68e14b3c7c23aa2900b5e169241449b074e613864fdef81e71794",
+     "bytes": 192996,
+     "listen": "listen/oga-rpg-sound-pack--shade5.ogg"
+    },
+    {
+     "member": "RPG Sound Pack/NPC/shade/shade4.wav",
+     "file": "oga-rpg-sound-pack--shade4.wav",
+     "sha256": "94ef9090546c68994b9cd4bef4099165834dd145a2be7b81c76a6c14e74e88e8",
+     "bytes": 193448,
+     "listen": "listen/oga-rpg-sound-pack--shade4.ogg"
+    },
+    {
+     "member": "RPG Sound Pack/inventory/bubble3.wav",
+     "file": "oga-rpg-sound-pack--bubble3.wav",
+     "sha256": "d6a3d8e0119b902f5d01ceeda42bf34f31da6b53e854742db65f06b805a9c302",
+     "bytes": 193934,
+     "listen": "listen/oga-rpg-sound-pack--bubble3.ogg"
+    },
+    {
+     "member": "RPG Sound Pack/misc/random4.wav",
+     "file": "oga-rpg-sound-pack--random4.wav",
+     "sha256": "a8870e97cab64305b2f8eeb10eee18c7c6e52bece60864f69f0d78f94ac41442",
+     "bytes": 199004,
+     "listen": "listen/oga-rpg-sound-pack--random4.ogg"
+    },
+    {
+     "member": "RPG Sound Pack/inventory/chainmail2.wav",
+     "file": "oga-rpg-sound-pack--chainmail2.wav",
+     "sha256": "74b5e34233ea69fd76b6f016bae74f3432d7ca1921fa403c32f6c45cab2fdfa8",
+     "bytes": 199456,
+     "listen": "listen/oga-rpg-sound-pack--chainmail2.ogg"
+    },
+    {
+     "member": "RPG Sound Pack/NPC/gutteral beast/mnstr4.wav",
+     "file": "oga-rpg-sound-pack--mnstr4.wav",
+     "sha256": "10ab9dbd3d804e86c84f37db4d17c054bb76505079ae616866237033e45b2389",
+     "bytes": 203510,
+     "listen": "listen/oga-rpg-sound-pack--mnstr4.ogg"
+    },
+    {
+     "member": "RPG Sound Pack/NPC/gutteral beast/mnstr6.wav",
+     "file": "oga-rpg-sound-pack--mnstr6.wav",
+     "sha256": "508d933792943f0c68d1dd56d6d595a1c66b8f6372b307ebd030363d7babdedf",
+     "bytes": 205012,
+     "listen": "listen/oga-rpg-sound-pack--mnstr6.ogg"
+    },
+    {
+     "member": "RPG Sound Pack/NPC/giant/giant5.wav",
+     "file": "oga-rpg-sound-pack--giant5.wav",
+     "sha256": "663f4dbafdd680b9103f58066a433cfd4ba7150a759fdbeb510f7f753dab6f25",
+     "bytes": 205314,
+     "listen": "listen/oga-rpg-sound-pack--giant5.ogg"
+    },
+    {
+     "member": "RPG Sound Pack/NPC/gutteral beast/mnstr11.wav",
+     "file": "oga-rpg-sound-pack--mnstr11.wav",
+     "sha256": "d50f050e6de5557064e566b46646f7eeb337f9d7e04e6a538e350f5882c17239",
+     "bytes": 217028,
+     "listen": "listen/oga-rpg-sound-pack--mnstr11.ogg"
+    },
+    {
+     "member": "RPG Sound Pack/NPC/gutteral beast/mnstr9.wav",
+     "file": "oga-rpg-sound-pack--mnstr9.wav",
+     "sha256": "a316d05d02e1afff715426280017baeebbe54a0820f276f7e8087bdb6ea4691c",
+     "bytes": 217780,
+     "listen": "listen/oga-rpg-sound-pack--mnstr9.ogg"
+    },
+    {
+     "member": "RPG Sound Pack/battle/magic1.wav",
+     "file": "oga-rpg-sound-pack--magic1.wav",
+     "sha256": "cadea162f3fe91c27666ab2a0516fa3bf156997d92d4f8145919126bca7b1e8a",
+     "bytes": 232576,
+     "listen": "listen/oga-rpg-sound-pack--magic1.ogg"
+    },
+    {
+     "member": "RPG Sound Pack/world/door.wav",
+     "file": "oga-rpg-sound-pack--door.wav",
+     "sha256": "a49cc72a835c1cbdb60877f8b926400e06d544a8d44f5eea2a7686a5f120a32d",
+     "bytes": 265692,
+     "listen": "listen/oga-rpg-sound-pack--door.ogg"
+    },
+    {
+     "member": "RPG Sound Pack/NPC/gutteral beast/mnstr5.wav",
+     "file": "oga-rpg-sound-pack--mnstr5.wav",
+     "sha256": "2037e71b73377e367764f9b0d8cae58073f1c0d15e951f69ef2951ffe7e2aebb",
+     "bytes": 266292,
+     "listen": "listen/oga-rpg-sound-pack--mnstr5.ogg"
+    },
+    {
+     "member": "RPG Sound Pack/NPC/giant/giant2.wav",
+     "file": "oga-rpg-sound-pack--giant2.wav",
+     "sha256": "3e5b30a8fa8f6eb8f94bb50a43fb410669f78da13f4108f60f8a851ddde2f2a8",
+     "bytes": 267794,
+     "listen": "listen/oga-rpg-sound-pack--giant2.ogg"
+    },
+    {
+     "member": "RPG Sound Pack/inventory/coin2.wav",
+     "file": "oga-rpg-sound-pack--coin2.wav",
+     "sha256": "4147e7fbe404d2cd97ba7b5af61e88ebe4f652626589c4ee9d570595262b8802",
+     "bytes": 289122,
+     "listen": "listen/oga-rpg-sound-pack--coin2.ogg"
+    },
+    {
+     "member": "RPG Sound Pack/NPC/shade/shade10.wav",
+     "file": "oga-rpg-sound-pack--shade10.wav",
+     "sha256": "fa24e693ffd4b900ac619b86f17e5bdd6fd9454108f9a89eec0baed99f0d97f5",
+     "bytes": 292426,
+     "listen": "listen/oga-rpg-sound-pack--shade10.ogg"
+    },
+    {
+     "member": "RPG Sound Pack/NPC/gutteral beast/mnstr14.wav",
+     "file": "oga-rpg-sound-pack--mnstr14.wav",
+     "sha256": "c00485d1a395575ed85c7f49073cd9affa7fafcaaad2b23fcbea6cd162a4e366",
+     "bytes": 305042,
+     "listen": "listen/oga-rpg-sound-pack--mnstr14.ogg"
+    },
+    {
+     "member": "RPG Sound Pack/NPC/shade/shade6.wav",
+     "file": "oga-rpg-sound-pack--shade6.wav",
+     "sha256": "7df08dffae2ab909de29f9b9349c38138b085f4f15aa6a47fedd6b8a6646936d",
+     "bytes": 316908,
+     "listen": "listen/oga-rpg-sound-pack--shade6.ogg"
+    },
+    {
+     "member": "RPG Sound Pack/NPC/shade/shade11.wav",
+     "file": "oga-rpg-sound-pack--shade11.wav",
+     "sha256": "159cc829c0c411cb92805f580755fdae224dfeeb4b9cd05e012f2868e883e9b9",
+     "bytes": 325168,
+     "listen": "listen/oga-rpg-sound-pack--shade11.ogg"
+    },
+    {
+     "member": "RPG Sound Pack/NPC/shade/shade13.wav",
+     "file": "oga-rpg-sound-pack--shade13.wav",
+     "sha256": "e1706d07ba4e58f4624318c61c2c0e7712e4315040fef287b7c5947ee18e9f6c",
+     "bytes": 331176,
+     "listen": "listen/oga-rpg-sound-pack--shade13.ogg"
+    },
+    {
+     "member": "RPG Sound Pack/misc/burp.wav",
+     "file": "oga-rpg-sound-pack--burp.wav",
+     "sha256": "cebc5ef40701bd7916b7e9661f23fe431efa5df1d4a52aad769e27b4c7f29f15",
+     "bytes": 349200,
+     "listen": "listen/oga-rpg-sound-pack--burp.ogg"
+    },
+    {
+     "member": "RPG Sound Pack/NPC/shade/shade7.wav",
+     "file": "oga-rpg-sound-pack--shade7.wav",
+     "sha256": "225aeab01150fb8231b7a484a4651c3e163013b1c5b2725d017884ed08019ebd",
+     "bytes": 358062,
+     "listen": "listen/oga-rpg-sound-pack--shade7.ogg"
+    },
+    {
+     "member": "RPG Sound Pack/NPC/shade/shade12.wav",
+     "file": "oga-rpg-sound-pack--shade12.wav",
+     "sha256": "1665fbb30a5707ad73b27dd451460a609ff531a29e74ec0b109df0ba97195e93",
+     "bytes": 379240,
+     "listen": "listen/oga-rpg-sound-pack--shade12.ogg"
+    },
+    {
+     "member": "RPG Sound Pack/NPC/shade/shade9.wav",
+     "file": "oga-rpg-sound-pack--shade9.wav",
+     "sha256": "43fce90072fd37e3084e2048160a371b2c805a1bc844d61961ad8450a39bd604",
+     "bytes": 451332,
+     "listen": "listen/oga-rpg-sound-pack--shade9.ogg"
+    },
+    {
+     "member": "RPG Sound Pack/NPC/shade/shade8.wav",
+     "file": "oga-rpg-sound-pack--shade8.wav",
+     "sha256": "8e55517982029ffd12c4d4c1c4b84809d1c245dd757569754138a8ed6957cc5f",
+     "bytes": 472510,
+     "listen": "listen/oga-rpg-sound-pack--shade8.ogg"
+    },
+    {
+     "member": "RPG Sound Pack/battle/spell.wav",
+     "file": "oga-rpg-sound-pack--spell.wav",
+     "sha256": "61d79416a7cbb04e1f46618ded72386f82bb6bd9dc170170480d271f4efb3958",
+     "bytes": 861816,
+     "listen": "listen/oga-rpg-sound-pack--spell.ogg"
+    }
+   ],
+   "page_sha256": "284229ea20aca19320f0b339ae3e78345b4c0e3d6a6bd078e6bc22721ef45b31"
+  },
+  {
+   "id": "oga-bell-dingschimes-1",
+   "url": "https://opengameart.org/sites/default/files/bell_ding1.wav",
+   "page": "https://opengameart.org/content/bell-dingschimes",
+   "license": "CC0",
+   "author": "PWL",
+   "source": "OpenGameArt",
+   "download_sha256": "8ce40f49cd211125303df59db0da4fe911e8b2f34d3847011b15137c6b5850de",
+   "download_bytes": 366660,
+   "file": "oga-bell-dingschimes-1.wav",
+   "listen": "listen/oga-bell-dingschimes-1.ogg",
+   "page_sha256": "a01fc41ac81a7f5d816206860bdeb4dd94d0aa3844a339f0b90e2ffd4eb4887b"
+  },
+  {
+   "id": "oga-bell-dingschimes-2",
+   "url": "https://opengameart.org/sites/default/files/bell_ding2.wav",
+   "page": "https://opengameart.org/content/bell-dingschimes",
+   "license": "CC0",
+   "author": "PWL",
+   "source": "OpenGameArt",
+   "download_sha256": "e4a764a1e0a6284f5a5ec80caf3d44c76d3ff8db17ddab8b42abb6b143e83529",
+   "download_bytes": 254020,
+   "file": "oga-bell-dingschimes-2.wav",
+   "listen": "listen/oga-bell-dingschimes-2.ogg",
+   "page_sha256": "720cf37932d1f8fc0b0b4985cee5c95ec599984ad5b412649bbaf54d52c79527"
+  },
+  {
+   "id": "oga-bell-dingschimes-3",
+   "url": "https://opengameart.org/sites/default/files/bell_ding3.wav",
+   "page": "https://opengameart.org/content/bell-dingschimes",
+   "license": "CC0",
+   "author": "PWL",
+   "source": "OpenGameArt",
+   "download_sha256": "99b9cdb7b9536c97c6738f1e0762cc40a3e7ef81bc774b0b6e0322aa70c96434",
+   "download_bytes": 327748,
+   "file": "oga-bell-dingschimes-3.wav",
+   "listen": "listen/oga-bell-dingschimes-3.ogg",
+   "page_sha256": "e90aa9fd565f6865e623ec8f4a96aeecc9dc6567c7e7458d3199585a7dc1506b"
+  },
+  {
+   "id": "oga-bell-dingschimes-4",
+   "url": "https://opengameart.org/sites/default/files/bell_ding4.wav",
+   "page": "https://opengameart.org/content/bell-dingschimes",
+   "license": "CC0",
+   "author": "PWL",
+   "source": "OpenGameArt",
+   "download_sha256": "b06e837aa5e5b626eba32ad87264b577164e2eab3b9180a955345d06197b6876",
+   "download_bytes": 408644,
+   "file": "oga-bell-dingschimes-4.wav",
+   "listen": "listen/oga-bell-dingschimes-4.ogg",
+   "page_sha256": "98078fba6fd7c68a2be924c26d972694439875e4be3b966a23f7ec01b1413121"
+  },
+  {
+   "id": "oga-mechanical-sounds-1",
+   "url": "https://opengameart.org/sites/default/files/clank1.wav",
+   "page": "https://opengameart.org/content/mechanical-sounds",
+   "license": "CC0",
+   "author": "BMacZero",
+   "source": "OpenGameArt",
+   "download_sha256": "899a46a8423fa0ca349b3c70a07a422d1eaa3a58695ce6facfbae074dd70226f",
+   "download_bytes": 59436,
+   "file": "oga-mechanical-sounds-1.wav",
+   "listen": "listen/oga-mechanical-sounds-1.ogg",
+   "page_sha256": "8738deeece74cae54801853510bf3d390af405aaaf5fadc6394f78be86e00e39"
+  },
+  {
+   "id": "oga-mechanical-sounds-2",
+   "url": "https://opengameart.org/sites/default/files/lightclunk1.wav",
+   "page": "https://opengameart.org/content/mechanical-sounds",
+   "license": "CC0",
+   "author": "BMacZero",
+   "source": "OpenGameArt",
+   "download_sha256": "d5a2aa8764c02924f6ed6fbaad0c650ab2d57ec57a626cee9e6645f941dbc8fa",
+   "download_bytes": 32812,
+   "file": "oga-mechanical-sounds-2.wav",
+   "listen": "listen/oga-mechanical-sounds-2.ogg",
+   "page_sha256": "69ab845cec36ce9652e69840e671b781ea761ef82a3e003b0dc83f5cfddcaaa6"
+  },
+  {
+   "id": "oga-mechanical-sounds-3",
+   "url": "https://opengameart.org/sites/default/files/lightclunk2.wav",
+   "page": "https://opengameart.org/content/mechanical-sounds",
+   "license": "CC0",
+   "author": "BMacZero",
+   "source": "OpenGameArt",
+   "download_sha256": "987be837a5941ded9a81572c319b9bf8f57d9f89741a5781fc7104adc87d60f5",
+   "download_bytes": 26668,
+   "file": "oga-mechanical-sounds-3.wav",
+   "listen": "listen/oga-mechanical-sounds-3.ogg",
+   "page_sha256": "67e565f1cee79b23225ed8e2a26bbabb0d2f2241596f31263854eecb7840e883"
+  },
+  {
+   "id": "oga-mechanical-sounds-4",
+   "url": "https://opengameart.org/sites/default/files/mechanical1.wav",
+   "page": "https://opengameart.org/content/mechanical-sounds",
+   "license": "CC0",
+   "author": "BMacZero",
+   "source": "OpenGameArt",
+   "download_sha256": "de520ad93fa9f4df357b31a8fdef7778d8df994574c861f9337d5241fee5db33",
+   "download_bytes": 80940,
+   "file": "oga-mechanical-sounds-4.wav",
+   "listen": "listen/oga-mechanical-sounds-4.ogg",
+   "page_sha256": "8ada34734653143fa7cd1c74b2bdcd9a90bc48da250cbd4c33dc0a009c5ec62e"
+  },
+  {
+   "id": "oga-mechanical-sounds-5",
+   "url": "https://opengameart.org/sites/default/files/mechanical2.wav",
+   "page": "https://opengameart.org/content/mechanical-sounds",
+   "license": "CC0",
+   "author": "BMacZero",
+   "source": "OpenGameArt",
+   "download_sha256": "27b4b6c3517c90d635295fca48fccd747950f869d680c871662f26038c3665ef",
+   "download_bytes": 53292,
+   "file": "oga-mechanical-sounds-5.wav",
+   "listen": "listen/oga-mechanical-sounds-5.ogg",
+   "page_sha256": "f8df011bf252e856f8563db88602b8c0ac3c3a1a2d4171379e0d35983db3163e"
+  },
+  {
+   "id": "oga-mechanical-sounds-6",
+   "url": "https://opengameart.org/sites/default/files/rattle1.wav",
+   "page": "https://opengameart.org/content/mechanical-sounds",
+   "license": "CC0",
+   "author": "BMacZero",
+   "source": "OpenGameArt",
+   "download_sha256": "65ae71cd800986e4e4c0c1a180221c0f240f6ffd9e306f8634c0335a5e3f039a",
+   "download_bytes": 68652,
+   "file": "oga-mechanical-sounds-6.wav",
+   "listen": "listen/oga-mechanical-sounds-6.ogg",
+   "page_sha256": "934197d9c397da0b2c3c3727eae3a3222edbfa3c0feaa230cad33d432b72b589"
+  },
+  {
+   "id": "oga-mechanical-sounds-7",
+   "url": "https://opengameart.org/sites/default/files/squeakyclick1.wav",
+   "page": "https://opengameart.org/content/mechanical-sounds",
+   "license": "CC0",
+   "author": "BMacZero",
+   "source": "OpenGameArt",
+   "download_sha256": "27b9430c35123a6b2e662b4268adb2238c59fa02522b060756d47666c6b0ffe0",
+   "download_bytes": 35884,
+   "file": "oga-mechanical-sounds-7.wav",
+   "listen": "listen/oga-mechanical-sounds-7.ogg",
+   "page_sha256": "5bef6a9afab0df266811c99b7cac1b3859d9efbe1f14c0595d1f279f2dd6534f"
+  },
+  {
+   "id": "oga-mechanical-sounds-8",
+   "url": "https://opengameart.org/sites/default/files/squeakyclick2.wav",
+   "page": "https://opengameart.org/content/mechanical-sounds",
+   "license": "CC0",
+   "author": "BMacZero",
+   "source": "OpenGameArt",
+   "download_sha256": "33adab3bd231593b4d1a7d3735b869275550e469fa6656ff7f836d8c391e5f0e",
+   "download_bytes": 48172,
+   "file": "oga-mechanical-sounds-8.wav",
+   "listen": "listen/oga-mechanical-sounds-8.ogg",
+   "page_sha256": "7837366e923227fa1cb584dff796af8922654d1d627aba70d127a19c9a95d006"
+  },
+  {
+   "id": "oga-mechanical-sounds-9",
+   "url": "https://opengameart.org/sites/default/files/typewriter.wav",
+   "page": "https://opengameart.org/content/mechanical-sounds",
+   "license": "CC0",
+   "author": "BMacZero",
+   "source": "OpenGameArt",
+   "download_sha256": "f62eade0c6b597f9faa00406ff74924d61f75ff770b906e45b90388b81907bd3",
+   "download_bytes": 10334,
+   "file": "oga-mechanical-sounds-9.wav",
+   "listen": "listen/oga-mechanical-sounds-9.ogg",
+   "page_sha256": "e808946c989a1b980f8de85a787e533fe32039aff8774146bed71f7779d8a594"
+  },
+  {
+   "id": "oga-swishes-sound-pack",
+   "url": "https://opengameart.org/sites/default/files/swishes.zip",
+   "page": "https://opengameart.org/content/swishes-sound-pack",
+   "license": "CC0",
+   "author": "artisticdude",
+   "source": "OpenGameArt",
+   "download_sha256": "7980215241b739a787dcf26f660ce510bb237900968789395a86911619795693",
+   "download_bytes": 385150,
+   "members_available": [
+    "swishes/.DS_Store",
+    "__MACOSX/swishes/._.DS_Store",
+    "swishes/swish-1.wav",
+    "__MACOSX/swishes/._swish-1.wav",
+    "swishes/swish-10.wav",
+    "__MACOSX/swishes/._swish-10.wav",
+    "swishes/swish-11.wav",
+    "__MACOSX/swishes/._swish-11.wav",
+    "swishes/swish-12.wav",
+    "__MACOSX/swishes/._swish-12.wav",
+    "swishes/swish-13.wav",
+    "__MACOSX/swishes/._swish-13.wav",
+    "swishes/swish-2.wav",
+    "__MACOSX/swishes/._swish-2.wav",
+    "swishes/swish-3.wav",
+    "__MACOSX/swishes/._swish-3.wav",
+    "swishes/swish-4.wav",
+    "__MACOSX/swishes/._swish-4.wav",
+    "swishes/swish-5.wav",
+    "__MACOSX/swishes/._swish-5.wav",
+    "swishes/swish-6.wav",
+    "__MACOSX/swishes/._swish-6.wav",
+    "swishes/swish-7.wav",
+    "__MACOSX/swishes/._swish-7.wav",
+    "swishes/swish-8.wav",
+    "__MACOSX/swishes/._swish-8.wav",
+    "swishes/swish-9.wav",
+    "__MACOSX/swishes/._swish-9.wav"
+   ],
+   "kept": [
+    {
+     "member": "swishes/swish-13.wav",
+     "file": "oga-swishes-sound-pack--swish-13.wav",
+     "sha256": "698230ba3fe05a68c18d68cd6b3a07fb98e6c1198bb1a4238592ee9912c02c77",
+     "bytes": 19516,
+     "listen": "listen/oga-swishes-sound-pack--swish-13.ogg"
+    },
+    {
+     "member": "swishes/swish-12.wav",
+     "file": "oga-swishes-sound-pack--swish-12.wav",
+     "sha256": "0513a86d428d9ed8601e93b8554580a5932c6c1a82d39d81a8f48883f1807a67",
+     "bytes": 20892,
+     "listen": "listen/oga-swishes-sound-pack--swish-12.ogg"
+    },
+    {
+     "member": "swishes/swish-2.wav",
+     "file": "oga-swishes-sound-pack--swish-2.wav",
+     "sha256": "1ce7752cce3d43f16fc222ad7f7ffb69d9a5fc01e64b93d205765fc37b8e9b0d",
+     "bytes": 26136,
+     "listen": "listen/oga-swishes-sound-pack--swish-2.ogg"
+    },
+    {
+     "member": "swishes/swish-11.wav",
+     "file": "oga-swishes-sound-pack--swish-11.wav",
+     "sha256": "9e81d548d8215fbb36f7a41b5771d4b52c2fd02fbb9b5ff9a4c65118fd88ee4d",
+     "bytes": 28346,
+     "listen": "listen/oga-swishes-sound-pack--swish-11.ogg"
+    },
+    {
+     "member": "swishes/swish-10.wav",
+     "file": "oga-swishes-sound-pack--swish-10.wav",
+     "sha256": "4f7381a76f280d3f36f962ac3f44f16f77eec44797f30715d063c81ea3859024",
+     "bytes": 33862,
+     "listen": "listen/oga-swishes-sound-pack--swish-10.ogg"
+    },
+    {
+     "member": "swishes/swish-1.wav",
+     "file": "oga-swishes-sound-pack--swish-1.wav",
+     "sha256": "9a15c881345c1ce1c39cc31f52f081c8c4dc81fa41111e0079400f39d3ba0e45",
+     "bytes": 34138,
+     "listen": "listen/oga-swishes-sound-pack--swish-1.ogg"
+    },
+    {
+     "member": "swishes/swish-5.wav",
+     "file": "oga-swishes-sound-pack--swish-5.wav",
+     "sha256": "4db41f2d2f97caf94627be05ff2870217fecc86534cf30f2aab413b847a0d50a",
+     "bytes": 34414,
+     "listen": "listen/oga-swishes-sound-pack--swish-5.ogg"
+    },
+    {
+     "member": "swishes/swish-6.wav",
+     "file": "oga-swishes-sound-pack--swish-6.wav",
+     "sha256": "edcaacf008da7ae692566f4fe0d6023ea68d0a014149889e95209be7ee0b746d",
+     "bytes": 37310,
+     "listen": "listen/oga-swishes-sound-pack--swish-6.ogg"
+    },
+    {
+     "member": "swishes/swish-4.wav",
+     "file": "oga-swishes-sound-pack--swish-4.wav",
+     "sha256": "0060f4a7040edce4cc50d1daa10a9cb76764128a942e4688339e69cd1d5d784c",
+     "bytes": 39384,
+     "listen": "listen/oga-swishes-sound-pack--swish-4.ogg"
+    },
+    {
+     "member": "swishes/swish-3.wav",
+     "file": "oga-swishes-sound-pack--swish-3.wav",
+     "sha256": "55b100e2c67fa43dad8510e31e85bbd51a68d5ce84a6e0259e21e19030083e24",
+     "bytes": 39390,
+     "listen": "listen/oga-swishes-sound-pack--swish-3.ogg"
+    },
+    {
+     "member": "swishes/swish-8.wav",
+     "file": "oga-swishes-sound-pack--swish-8.wav",
+     "sha256": "113a3709ad889ad2fcf38eaceaf4eb9d67ffe1e96713fed93a6f0aed08769980",
+     "bytes": 41456,
+     "listen": "listen/oga-swishes-sound-pack--swish-8.ogg"
+    },
+    {
+     "member": "swishes/swish-7.wav",
+     "file": "oga-swishes-sound-pack--swish-7.wav",
+     "sha256": "e6de737a34de16afed094d6170d7679149022f149e0a8356d2f029b0e8f4a4d7",
+     "bytes": 50420,
+     "listen": "listen/oga-swishes-sound-pack--swish-7.ogg"
+    },
+    {
+     "member": "swishes/swish-9.wav",
+     "file": "oga-swishes-sound-pack--swish-9.wav",
+     "sha256": "123883f006ce55feecbff11eea5f87c4493df4399989983037144570a23723c1",
+     "bytes": 52906,
+     "listen": "listen/oga-swishes-sound-pack--swish-9.ogg"
+    }
+   ],
+   "page_sha256": "426a45141d5c766e495bba539a9906b9b3847d645b620412a5b56b91e49abe04"
+  },
+  {
+   "id": "oga-level-up-power-up-coin-get-13-sounds",
+   "url": "https://opengameart.org/sites/default/files/SoundPack01.zip",
+   "page": "https://opengameart.org/content/level-up-power-up-coin-get-13-sounds",
+   "license": "CC0",
+   "author": "wobbleboxx",
+   "source": "OpenGameArt",
+   "download_sha256": "b3405c1c98f5223c101fdbfd445903c0b558ebb325b85306964d64a34ef82db3",
+   "download_bytes": 6780792,
+   "members_available": [
+    "Alarm.aif",
+    "__MACOSX/._Alarm.aif",
+    "Coin01.aif",
+    "__MACOSX/._Coin01.aif",
+    "Downer01.aif",
+    "__MACOSX/._Downer01.aif",
+    "FX01.aif",
+    "__MACOSX/._FX01.aif",
+    "FX02.aif",
+    "__MACOSX/._FX02.aif",
+    "Rise01.aif",
+    "__MACOSX/._Rise01.aif",
+    "Rise02.aif",
+    "__MACOSX/._Rise02.aif",
+    "Rise03.aif",
+    "__MACOSX/._Rise03.aif",
+    "Rise04.aif",
+    "__MACOSX/._Rise04.aif",
+    "Rise05.aif",
+    "__MACOSX/._Rise05.aif",
+    "Rise06.aif",
+    "__MACOSX/._Rise06.aif",
+    "Rise07.aif",
+    "__MACOSX/._Rise07.aif",
+    "Upper01.aif",
+    "__MACOSX/._Upper01.aif"
+   ],
+   "kept": [],
+   "page_sha256": "3dbd40a2101e13b326d166328cceaa6e3f56ad2550f04b5025e91e4b3d52b57c"
+  },
+  {
+   "id": "oga-footsteps-0-1",
+   "url": "https://opengameart.org/sites/default/files/01-footstep_0.ogg",
+   "page": "https://opengameart.org/content/footsteps-0",
+   "license": "CC0",
+   "author": "GboxMikeFozzy",
+   "source": "OpenGameArt",
+   "download_sha256": "33c9bef5e8aeb1069455699a34a0c5e1ef1787fd3f61594b0859d7e6bb9f9dec",
+   "download_bytes": 9715,
+   "file": "oga-footsteps-0-1.ogg",
+   "listen": null,
+   "page_sha256": "815e3584019d85b6e617e532428bcec5fd36da6195d221214bebefc52bb5d517"
+  },
+  {
+   "id": "oga-footsteps-0-2",
+   "url": "https://opengameart.org/sites/default/files/02-footstep.ogg",
+   "page": "https://opengameart.org/content/footsteps-0",
+   "license": "CC0",
+   "author": "GboxMikeFozzy",
+   "source": "OpenGameArt",
+   "download_sha256": "f05396c807eb8eaecffb2a1ead611ec971c5a7914d1d081c91d7796e852692a2",
+   "download_bytes": 10531,
+   "file": "oga-footsteps-0-2.ogg",
+   "listen": null,
+   "page_sha256": "a3e51150f77a5f9d9812c596720ec6896e8adf687c5dd82ae0896d08a0b194ee"
+  },
+  {
+   "id": "oga-footsteps-0-3",
+   "url": "https://opengameart.org/sites/default/files/03-footstep.ogg",
+   "page": "https://opengameart.org/content/footsteps-0",
+   "license": "CC0",
+   "author": "GboxMikeFozzy",
+   "source": "OpenGameArt",
+   "download_sha256": "9817cc93897ed1de5da87675b26be4196bfda3daa6f1de9dc4398a68d250cdb9",
+   "download_bytes": 14136,
+   "file": "oga-footsteps-0-3.ogg",
+   "listen": null,
+   "page_sha256": "4830b2dc84c860f2b18eab87b6c868679c64a1807ea9aa81d611e91fcd45cea0"
+  },
+  {
+   "id": "oga-footsteps-0-4",
+   "url": "https://opengameart.org/sites/default/files/04-footstep.ogg",
+   "page": "https://opengameart.org/content/footsteps-0",
+   "license": "CC0",
+   "author": "GboxMikeFozzy",
+   "source": "OpenGameArt",
+   "download_sha256": "b373ff981e44d6f7ba2291225a4803078771029615ed81606136fdb9599906d5",
+   "download_bytes": 13771,
+   "file": "oga-footsteps-0-4.ogg",
+   "listen": null,
+   "page_sha256": "2cd0673aeb9667f275cec613fff556b050d2d4e5eaec195a0b083466702e0288"
+  },
+  {
+   "id": "oga-footsteps-0-5",
+   "url": "https://opengameart.org/sites/default/files/05-footstep.ogg",
+   "page": "https://opengameart.org/content/footsteps-0",
+   "license": "CC0",
+   "author": "GboxMikeFozzy",
+   "source": "OpenGameArt",
+   "download_sha256": "f1b4893dd3cebe23438567a0dcaf047848a52b594e7eb03e5c212d99e83d2298",
+   "download_bytes": 13595,
+   "file": "oga-footsteps-0-5.ogg",
+   "listen": null,
+   "page_sha256": "aac2c0fbb9d2f631d8a02d128b066a7e7573305ae5a7acc16c2eb0014ddadcd2"
+  },
+  {
+   "id": "oga-footsteps-0-6",
+   "url": "https://opengameart.org/sites/default/files/06-footstep.ogg",
+   "page": "https://opengameart.org/content/footsteps-0",
+   "license": "CC0",
+   "author": "GboxMikeFozzy",
+   "source": "OpenGameArt",
+   "download_sha256": "39147cc1b98abb4b5378ad07b15d50d18f2aa0f0fd2f5514f078c1e574d14773",
+   "download_bytes": 11329,
+   "file": "oga-footsteps-0-6.ogg",
+   "listen": null,
+   "page_sha256": "4043189e28be492a28ddd5df57bdb4a23d8e2006f7e1052ead71d9fac87351b5"
+  },
+  {
+   "id": "oga-jump-landing-sound-1",
+   "url": "https://opengameart.org/sites/default/files/jumpland.wav",
+   "page": "https://opengameart.org/content/jump-landing-sound",
+   "license": "CC0",
+   "author": "MentalSanityOff",
+   "source": "OpenGameArt",
+   "download_sha256": "b4d262eb5c048167cceca9f5d790f6ad9310c14588ce87f5466c0a978228a4ca",
+   "download_bytes": 39250,
+   "file": "oga-jump-landing-sound-1.wav",
+   "listen": "listen/oga-jump-landing-sound-1.ogg",
+   "page_sha256": "cc685069cae9890687592acadec6592477c8d56a5975958599008a6fc0ed4a44"
+  },
+  {
+   "id": "oga-jump-landing-sound-2",
+   "url": "https://opengameart.org/sites/default/files/jumpland48000.mp3",
+   "page": "https://opengameart.org/content/jump-landing-sound",
+   "license": "CC0",
+   "author": "MentalSanityOff",
+   "source": "OpenGameArt",
+   "download_sha256": "647e6ad438111853c9b54c4194298b300a46de0a5876a1ff518cfdfff8d8970b",
+   "download_bytes": 3648,
+   "file": "oga-jump-landing-sound-2.mp3",
+   "listen": null,
+   "page_sha256": "f9b08a21283d1fa3157f82537b7af56f6f626c930dde9727e617940cc4d2ce91"
+  },
+  {
+   "id": "oga-jump-landing-1",
+   "url": "https://opengameart.org/sites/default/files/Jump%201.wav",
+   "page": "https://opengameart.org/content/jump-landing",
+   "license": "CC0",
+   "author": "Macro",
+   "source": "OpenGameArt",
+   "download_sha256": "19a56499a8b46bdea815eb9aa7554e7aa5f4d3cd1f7f49f403c327d77fecc6c4",
+   "download_bytes": 103368,
+   "file": "oga-jump-landing-1.wav",
+   "listen": "listen/oga-jump-landing-1.ogg",
+   "page_sha256": "1ad49eff48947121d06396e2db2bb49a4bb95fc38628c7e0683e75f9f0c557b0"
+  },
+  {
+   "id": "oga-jump-landing-2",
+   "url": "https://opengameart.org/sites/default/files/Jump%202.wav",
+   "page": "https://opengameart.org/content/jump-landing",
+   "license": "CC0",
+   "author": "Macro",
+   "source": "OpenGameArt",
+   "download_sha256": "e7de86bd7f37918832849c1d4e8cff5e1db447e9e89949b0d9031cae67d6272f",
+   "download_bytes": 98696,
+   "file": "oga-jump-landing-2.wav",
+   "listen": "listen/oga-jump-landing-2.ogg",
+   "page_sha256": "bd0869f6705efa9f7dad50f2971df56ecf5892f8c5c9d3afa164d576c9d281d0"
+  },
+  {
+   "id": "oga-jump-landing-3",
+   "url": "https://opengameart.org/sites/default/files/Jump%203.wav",
+   "page": "https://opengameart.org/content/jump-landing",
+   "license": "CC0",
+   "author": "Macro",
+   "source": "OpenGameArt",
+   "download_sha256": "ad900417a3c91c030acf369f60dfb9a8ea50830f66e23b9bed627f7658b08d5d",
+   "download_bytes": 119860,
+   "file": "oga-jump-landing-3.wav",
+   "listen": "listen/oga-jump-landing-3.ogg",
+   "page_sha256": "47c0bd5fa3559cf85aae201e8e8664325917517d6a88396d1cbf627adc8abfd0"
+  },
+  {
+   "id": "oga-air-whoosh",
+   "url": "https://opengameart.org/sites/default/files/whoosh2_0.wav",
+   "page": "https://opengameart.org/content/air-whoosh",
+   "license": "CC0",
+   "author": "pyranostudios",
+   "source": "OpenGameArt",
+   "download_sha256": "d3fbff5bb78b289af16b2dfa29083f07ef83b0cbaff4514c48dfda16d082b468",
+   "download_bytes": 925662,
+   "file": "oga-air-whoosh.wav",
+   "listen": "listen/oga-air-whoosh.ogg",
+   "page_sha256": "7f86e19e880bb7c90f4063a0ad62414df4e294f87ec836162232309d610b54fe"
+  },
+  {
+   "id": "oga-robot-1",
+   "url": "https://opengameart.org/sites/default/files/robot_0.mp3",
+   "page": "https://opengameart.org/content/robot-1",
+   "license": "CC0",
+   "author": "DaGameKnower",
+   "source": "OpenGameArt",
+   "download_sha256": "e704e11aaa35a3ef2323bd76b5c1daac44ab379c4a79a5af0e452590666a0a43",
+   "download_bytes": 202064,
+   "file": "oga-robot-1.mp3",
+   "listen": null,
+   "page_sha256": "7b297dc875f3b306a930876a9c42cf43dd1d51c8faadc354e785aacb8b0334ed"
+  },
+  {
+   "id": "oga-quick-drill-fix",
+   "url": "https://opengameart.org/sites/default/files/roboticsqueeze.flac",
+   "page": "https://opengameart.org/content/quick-drill-fix",
+   "license": "CC0",
+   "author": "qubodup",
+   "source": "OpenGameArt",
+   "download_sha256": "a7b78d2ac9f2169e912f0f2efc635f42370b2abebee7569a56faaca932766480",
+   "download_bytes": 256627,
+   "file": "oga-quick-drill-fix.flac",
+   "listen": "listen/oga-quick-drill-fix.ogg",
+   "page_sha256": "ab3ef538e3874de819fcec232710f0ddfe7ede09af583ab16dd50524e34677e9"
+  },
+  {
+   "id": "oga-angry-robot-bird",
+   "url": "https://opengameart.org/sites/default/files/Angry%20Robot%20Bird_0.wav",
+   "page": "https://opengameart.org/content/angry-robot-bird",
+   "license": "CC0",
+   "author": "NenadSimic",
+   "source": "OpenGameArt",
+   "download_sha256": "ea1a61f1b4db845a10762bbbb8a4406e05698ccbf943ee8e755a799786335a92",
+   "download_bytes": 609922,
+   "file": "oga-angry-robot-bird.wav",
+   "listen": "listen/oga-angry-robot-bird.ogg",
+   "page_sha256": "69ef69c86595c7cd70392417844d2b0ff9a7789f507bbc40d4e2527c56fbf076"
+  }
+ ]
+}

@@ -2361,4 +2361,12 @@ Paul, the space-dragon channel, 9:02 PM ET December 28:
 
 > make a list of the sound effects and sounds we are using in here and keep working on the sound design upgrading
 
-SD-187 · CONFIRMED (one list of every sound, and continued upgrades); every new cue's design PROPOSED until heard · [Sound list](../docs/plans/SOUND_LIST.md) · [Combat set](../assets/source/audio/open-combat/README.md) · [Master list DF-32](../docs/plans/MASTER_LIST.md#g5--dogfight) · Next: the Lenovo builds and listens with [prompt 27](../docs/plans/astra/27-combat-sound-on-the-lenovo.md).
+SD-187 · CONFIRMED (one list of every sound, and continued upgrades); every new cue's design PROPOSED until heard · [Sound list](../docs/plans/SOUND_LIST.md) · [Combat set](../assets/source/audio/open-combat/README.md) · [Playground and Arena set](../assets/source/audio/open-play/README.md) · Town Drive narrator directions · [Master list DF-32](../docs/plans/MASTER_LIST.md#g5--dogfight) · Next: the Lenovo builds and listens with [prompt 27](../docs/plans/astra/27-combat-sound-on-the-lenovo.md).
+
+## December 28, 2026 · Luke and Maria missions (SD-188)
+
+Paul, the space-dragon channel, 10:05 PM ET:
+
+> luke and maria have missions where you play as luke primary and maria parry blocks and plays defense, provides powerups and health boosts
+
+SD-188 · CONFIRMED (Luke-and-Maria missions; you play Luke; Maria parries, plays defense, hands out power-ups and health boosts) · Which missions and how the parry works PROPOSED · [Decision](../docs/decisions/2026-12-29-luke-and-maria-missions.md) · [Master list PB-04, PB-05](../docs/plans/MASTER_LIST.md#g12--mommys-block-and-supplies) · Routed: team-ups (Mom and Luke), the party block decision, master list. Builds on SD-140's "she shields him".

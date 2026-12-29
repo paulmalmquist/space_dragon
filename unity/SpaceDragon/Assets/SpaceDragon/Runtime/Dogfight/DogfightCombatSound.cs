@@ -37,8 +37,12 @@ namespace SpaceDragon.Dogfight
         {
             get
             {
+#if UNITY_STANDALONE_WIN || UNITY_EDITOR
                 try { return Array.IndexOf(Environment.GetCommandLineArgs(), "-dogfightOldCombatSound") >= 0; }
                 catch (Exception) { return false; }
+#else
+                return false; // The web player has no command line.
+#endif
             }
         }
 

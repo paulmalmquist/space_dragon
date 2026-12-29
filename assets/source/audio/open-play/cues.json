@@ -1,0 +1,894 @@
+{
+ "made_with": "ffmpeg version 6.1.1-3ubuntu5 Copyright (c) 2000-2023 the FFmpeg developers",
+ "rate": 48000,
+ "peak": 0.5,
+ "loop_rms_db": -19.0,
+ "cues": [
+  {
+   "id": "jump",
+   "file": "jump.bytes",
+   "sha256": "4660ee731802feac709fd1e0fb27707a12f40afa855d415368b6db6e7ac76b44",
+   "bytes": 28812,
+   "loop": false,
+   "why": "Luke jumps: the suit's fabric moving and a quick swish of air; three takes that rotate.",
+   "layers": [
+    {
+     "src": "oga-rpg-sound-pack--cloth.wav",
+     "at": 0.02,
+     "len": 0.3,
+     "rate": 1.0,
+     "read_from": "assets/source/audio/open-play/raw/listen/oga-rpg-sound-pack--cloth.ogg"
+    },
+    {
+     "src": "oga-swishes-sound-pack--swish-3.wav",
+     "at": 0.02,
+     "len": 0.2,
+     "delay": 0.03,
+     "gain": -3,
+     "read_from": "assets/source/audio/open-play/raw/listen/oga-swishes-sound-pack--swish-3.ogg"
+    }
+   ],
+   "measured": {
+    "seconds": 0.3,
+    "channels": 1,
+    "peak": 0.5,
+    "rms_db": -20.98,
+    "loudest_50ms_db": -15.2,
+    "energy_low_mid_high": [
+     0.598,
+     0.4,
+     0.003
+    ],
+    "onset_ms": 9.5
+   }
+  },
+  {
+   "id": "jump-2",
+   "file": "jump-2.bytes",
+   "sha256": "2070bb9eeaf850de9bba0839fb9ac962aa325c3843dccf6e14cc690bf8a109dd",
+   "bytes": 28812,
+   "loop": false,
+   "why": "Luke jumps: the suit's fabric moving and a quick swish of air; three takes that rotate.",
+   "layers": [
+    {
+     "src": "oga-rpg-sound-pack--cloth-heavy.wav",
+     "at": 0.02,
+     "len": 0.3,
+     "rate": 1.05,
+     "read_from": "assets/source/audio/open-play/raw/listen/oga-rpg-sound-pack--cloth-heavy.ogg"
+    },
+    {
+     "src": "oga-swishes-sound-pack--swish-5.wav",
+     "at": 0.02,
+     "len": 0.2,
+     "delay": 0.03,
+     "gain": -3,
+     "read_from": "assets/source/audio/open-play/raw/listen/oga-swishes-sound-pack--swish-5.ogg"
+    }
+   ],
+   "measured": {
+    "seconds": 0.3,
+    "channels": 1,
+    "peak": 0.5,
+    "rms_db": -24.19,
+    "loudest_50ms_db": -19.01,
+    "energy_low_mid_high": [
+     0.463,
+     0.53,
+     0.007
+    ],
+    "onset_ms": 11.2
+   }
+  },
+  {
+   "id": "jump-3",
+   "file": "jump-3.bytes",
+   "sha256": "6891825a195ed1bfee0dce92571346cce32ea467b0d91a6e3cdf152583eef0a3",
+   "bytes": 28812,
+   "loop": false,
+   "why": "Luke jumps: the suit's fabric moving and a quick swish of air; three takes that rotate.",
+   "layers": [
+    {
+     "src": "oga-rpg-sound-pack--cloth.wav",
+     "at": 0.02,
+     "len": 0.3,
+     "rate": 1.1,
+     "read_from": "assets/source/audio/open-play/raw/listen/oga-rpg-sound-pack--cloth.ogg"
+    },
+    {
+     "src": "oga-swishes-sound-pack--swish-7.wav",
+     "at": 0.02,
+     "len": 0.2,
+     "delay": 0.03,
+     "gain": -3,
+     "read_from": "assets/source/audio/open-play/raw/listen/oga-swishes-sound-pack--swish-7.ogg"
+    }
+   ],
+   "measured": {
+    "seconds": 0.3,
+    "channels": 1,
+    "peak": 0.5,
+    "rms_db": -22.4,
+    "loudest_50ms_db": -17.61,
+    "energy_low_mid_high": [
+     0.503,
+     0.493,
+     0.004
+    ],
+    "onset_ms": 8.6
+   }
+  },
+  {
+   "id": "land",
+   "file": "land.bytes",
+   "sha256": "89a479bd50ce5c019d408473499c65f45b877cfb47ded78cdcd992ab31012c79",
+   "bytes": 38412,
+   "loop": false,
+   "why": "Luke lands: a real footstep on hard ground over a soft, low body thud; louder landings are louder in the game. Three takes.",
+   "layers": [
+    {
+     "src": "oga-footsteps-0-3.ogg",
+     "len": 0.33,
+     "read_from": "assets/source/audio/open-play/raw/oga-footsteps-0-3.ogg"
+    },
+    {
+     "src": "oga-jump-landing-1.wav",
+     "at": 0.12,
+     "len": 0.35,
+     "gain": -9,
+     "af": "lowpass=f=1200",
+     "read_from": "assets/source/audio/open-play/raw/listen/oga-jump-landing-1.ogg"
+    }
+   ],
+   "measured": {
+    "seconds": 0.4,
+    "channels": 1,
+    "peak": 0.5,
+    "rms_db": -14.85,
+    "loudest_50ms_db": -9.81,
+    "energy_low_mid_high": [
+     0.997,
+     0.003,
+     0.0
+    ],
+    "onset_ms": 0.3
+   }
+  },
+  {
+   "id": "land-2",
+   "file": "land-2.bytes",
+   "sha256": "50e84b80dfadaf7dbb35a3fa3d73b3cd92a31488513d90015fd20f6c797e77e7",
+   "bytes": 38412,
+   "loop": false,
+   "why": "Luke lands: a real footstep on hard ground over a soft, low body thud; louder landings are louder in the game. Three takes.",
+   "layers": [
+    {
+     "src": "oga-footsteps-0-4.ogg",
+     "len": 0.33,
+     "read_from": "assets/source/audio/open-play/raw/oga-footsteps-0-4.ogg"
+    },
+    {
+     "src": "oga-jump-landing-2.wav",
+     "at": 0.12,
+     "len": 0.35,
+     "gain": -9,
+     "af": "lowpass=f=1200",
+     "read_from": "assets/source/audio/open-play/raw/listen/oga-jump-landing-2.ogg"
+    }
+   ],
+   "measured": {
+    "seconds": 0.4,
+    "channels": 1,
+    "peak": 0.5,
+    "rms_db": -14.96,
+    "loudest_50ms_db": -10.4,
+    "energy_low_mid_high": [
+     0.994,
+     0.006,
+     0.0
+    ],
+    "onset_ms": 0.4
+   }
+  },
+  {
+   "id": "land-3",
+   "file": "land-3.bytes",
+   "sha256": "ec256b56dccf3869db93f106f2df28e807fea6abe585c504c64b13bd0954d1f6",
+   "bytes": 38412,
+   "loop": false,
+   "why": "Luke lands: a real footstep on hard ground over a soft, low body thud; louder landings are louder in the game. Three takes.",
+   "layers": [
+    {
+     "src": "oga-footsteps-0-6.ogg",
+     "len": 0.33,
+     "read_from": "assets/source/audio/open-play/raw/oga-footsteps-0-6.ogg"
+    },
+    {
+     "src": "oga-jump-landing-3.wav",
+     "at": 0.12,
+     "len": 0.35,
+     "gain": -9,
+     "af": "lowpass=f=1200",
+     "read_from": "assets/source/audio/open-play/raw/listen/oga-jump-landing-3.ogg"
+    }
+   ],
+   "measured": {
+    "seconds": 0.4,
+    "channels": 1,
+    "peak": 0.5,
+    "rms_db": -15.26,
+    "loudest_50ms_db": -11.28,
+    "energy_low_mid_high": [
+     0.997,
+     0.002,
+     0.001
+    ],
+    "onset_ms": 0.4
+   }
+  },
+  {
+   "id": "tether",
+   "file": "tether.bytes",
+   "sha256": "a35eaf8e63548eac3423c07bb98d9422334ea814513782009ccb95ac32766f8c",
+   "bytes": 30732,
+   "loop": false,
+   "why": "The web line catches: a fast whip snap, a sticky blob and a small latch click.",
+   "layers": [
+    {
+     "src": "oga-swishes-sound-pack--swish-11.wav",
+     "len": 0.1,
+     "rate": 1.5,
+     "read_from": "assets/source/audio/open-play/raw/listen/oga-swishes-sound-pack--swish-11.ogg"
+    },
+    {
+     "src": "oga-rpg-sound-pack--bubble2.wav",
+     "at": 0.06,
+     "len": 0.3,
+     "rate": 1.3,
+     "gain": -8,
+     "delay": 0.03,
+     "read_from": "assets/source/audio/open-play/raw/listen/oga-rpg-sound-pack--bubble2.ogg"
+    },
+    {
+     "src": "oga-rpg-sound-pack--interface1.wav",
+     "at": 0.03,
+     "len": 0.12,
+     "gain": -6,
+     "delay": 0.05,
+     "read_from": "assets/source/audio/open-play/raw/listen/oga-rpg-sound-pack--interface1.ogg"
+    }
+   ],
+   "measured": {
+    "seconds": 0.32,
+    "channels": 1,
+    "peak": 0.5,
+    "rms_db": -24.61,
+    "loudest_50ms_db": -17.89,
+    "energy_low_mid_high": [
+     0.019,
+     0.974,
+     0.007
+    ],
+    "onset_ms": 9.9
+   }
+  },
+  {
+   "id": "spark",
+   "file": "spark.bytes",
+   "sha256": "45994b6a82150aa118591e8e44af37c0246af86e4be355c3080cac8a07fae7f7",
+   "bytes": 86412,
+   "loop": false,
+   "why": "A spark picked up: a bright real bell with a coin glint.",
+   "layers": [
+    {
+     "src": "oga-bell-dingschimes-1.wav",
+     "at": 0.03,
+     "len": 0.9,
+     "read_from": "assets/source/audio/open-play/raw/listen/oga-bell-dingschimes-1.ogg"
+    },
+    {
+     "src": "oga-rpg-sound-pack--coin3.wav",
+     "len": 0.26,
+     "gain": -12,
+     "read_from": "assets/source/audio/open-play/raw/listen/oga-rpg-sound-pack--coin3.ogg"
+    }
+   ],
+   "measured": {
+    "seconds": 0.9,
+    "channels": 1,
+    "peak": 0.5,
+    "rms_db": -34.2,
+    "loudest_50ms_db": -22.71,
+    "energy_low_mid_high": [
+     0.125,
+     0.63,
+     0.245
+    ],
+    "onset_ms": 7.5
+   }
+  },
+  {
+   "id": "finish",
+   "file": "finish.bytes",
+   "sha256": "3f204f2bf583e4fa4c3610466f83c08716b95caf38e6f7b78895ba6bfa154246",
+   "bytes": 172812,
+   "loop": false,
+   "why": "The course finished: three real bell strikes climbing.",
+   "layers": [
+    {
+     "src": "oga-bell-dingschimes-4.wav",
+     "at": 0.02,
+     "len": 1.8,
+     "read_from": "assets/source/audio/open-play/raw/listen/oga-bell-dingschimes-4.ogg"
+    },
+    {
+     "src": "oga-bell-dingschimes-2.wav",
+     "at": 0.07,
+     "len": 1.6,
+     "rate": 1.12,
+     "delay": 0.14,
+     "gain": -1,
+     "read_from": "assets/source/audio/open-play/raw/listen/oga-bell-dingschimes-2.ogg"
+    },
+    {
+     "src": "oga-bell-dingschimes-1.wav",
+     "at": 0.03,
+     "len": 1.4,
+     "rate": 1.26,
+     "delay": 0.28,
+     "read_from": "assets/source/audio/open-play/raw/listen/oga-bell-dingschimes-1.ogg"
+    }
+   ],
+   "measured": {
+    "seconds": 1.8,
+    "channels": 1,
+    "peak": 0.5,
+    "rms_db": -30.29,
+    "loudest_50ms_db": -18.96,
+    "energy_low_mid_high": [
+     0.022,
+     0.892,
+     0.087
+    ],
+    "onset_ms": 16.2
+   }
+  },
+  {
+   "id": "star",
+   "file": "star.bytes",
+   "sha256": "c652691c56759f7aa10f1ef29b901f0c75694888c36a43ce8bc1f3f6154449a0",
+   "bytes": 153612,
+   "loop": false,
+   "why": "A new star: the bright bell climbing an octave in three strikes, with a shimmer.",
+   "layers": [
+    {
+     "src": "oga-bell-dingschimes-1.wav",
+     "at": 0.03,
+     "len": 1.4,
+     "read_from": "assets/source/audio/open-play/raw/listen/oga-bell-dingschimes-1.ogg"
+    },
+    {
+     "src": "oga-bell-dingschimes-1.wav",
+     "at": 0.03,
+     "len": 1.4,
+     "rate": 1.26,
+     "delay": 0.11,
+     "read_from": "assets/source/audio/open-play/raw/listen/oga-bell-dingschimes-1.ogg"
+    },
+    {
+     "src": "oga-bell-dingschimes-1.wav",
+     "at": 0.03,
+     "len": 1.3,
+     "rate": 1.5,
+     "delay": 0.22,
+     "read_from": "assets/source/audio/open-play/raw/listen/oga-bell-dingschimes-1.ogg"
+    },
+    {
+     "src": "oga-rpg-sound-pack--magic1.wav",
+     "at": 0.05,
+     "len": 0.8,
+     "gain": -12,
+     "delay": 0.1,
+     "read_from": "assets/source/audio/open-play/raw/listen/oga-rpg-sound-pack--magic1.ogg"
+    }
+   ],
+   "measured": {
+    "seconds": 1.6,
+    "channels": 1,
+    "peak": 0.5,
+    "rms_db": -32.29,
+    "loudest_50ms_db": -22.97,
+    "energy_low_mid_high": [
+     0.124,
+     0.712,
+     0.164
+    ],
+    "onset_ms": 7.5
+   }
+  },
+  {
+   "id": "wave",
+   "file": "wave.bytes",
+   "sha256": "ad6556ee0265b8c37fb677e24e08c03c61c61de2ad758b94a925772aa00e2528",
+   "bytes": 134412,
+   "loop": false,
+   "why": "A new wave: a low bell answered a fifth higher.",
+   "layers": [
+    {
+     "src": "oga-bell-dingschimes-3.wav",
+     "at": 0.05,
+     "len": 1.3,
+     "read_from": "assets/source/audio/open-play/raw/listen/oga-bell-dingschimes-3.ogg"
+    },
+    {
+     "src": "oga-bell-dingschimes-3.wav",
+     "at": 0.05,
+     "len": 1.2,
+     "rate": 1.5,
+     "delay": 0.17,
+     "gain": -2,
+     "read_from": "assets/source/audio/open-play/raw/listen/oga-bell-dingschimes-3.ogg"
+    }
+   ],
+   "measured": {
+    "seconds": 1.4,
+    "channels": 1,
+    "peak": 0.5,
+    "rms_db": -24.19,
+    "loudest_50ms_db": -17.22,
+    "energy_low_mid_high": [
+     0.0,
+     0.983,
+     0.017
+    ],
+    "onset_ms": 11.1
+   }
+  },
+  {
+   "id": "hang",
+   "file": "hang.bytes",
+   "sha256": "aada1ba7aeaf163d89097cf607fde27e98beafc91c347696f9e0d901bdb33c53",
+   "bytes": 48012,
+   "loop": false,
+   "why": "Hanging from the anchor: a small metal ring and a creak of the line.",
+   "layers": [
+    {
+     "src": "oga-rpg-sound-pack--metal-small2.wav",
+     "len": 0.33,
+     "read_from": "assets/source/audio/open-play/raw/listen/oga-rpg-sound-pack--metal-small2.ogg"
+    },
+    {
+     "src": "oga-rpg-sound-pack--swing2.wav",
+     "len": 0.17,
+     "rate": 0.8,
+     "gain": -6,
+     "read_from": "assets/source/audio/open-play/raw/listen/oga-rpg-sound-pack--swing2.ogg"
+    }
+   ],
+   "measured": {
+    "seconds": 0.5,
+    "channels": 1,
+    "peak": 0.5,
+    "rms_db": -30.36,
+    "loudest_50ms_db": -21.67,
+    "energy_low_mid_high": [
+     0.046,
+     0.595,
+     0.359
+    ],
+    "onset_ms": 7.8
+   }
+  },
+  {
+   "id": "stun",
+   "file": "stun.bytes",
+   "sha256": "5c8292babfaec4d33cbafb5f8215da8a68cf4fbdb1a57041cc2a43b4d084762f",
+   "bytes": 124812,
+   "loop": false,
+   "why": "Dad's stun: two bell strikes 172 ms apart, an octave apart, with a soft shimmer (from the Arena 03 study).",
+   "layers": [
+    {
+     "src": "oga-bell-dingschimes-2.wav",
+     "at": 0.07,
+     "len": 1.2,
+     "read_from": "assets/source/audio/open-play/raw/listen/oga-bell-dingschimes-2.ogg"
+    },
+    {
+     "src": "oga-bell-dingschimes-2.wav",
+     "at": 0.07,
+     "len": 1.1,
+     "rate": 2.0,
+     "delay": 0.172,
+     "gain": -2,
+     "read_from": "assets/source/audio/open-play/raw/listen/oga-bell-dingschimes-2.ogg"
+    },
+    {
+     "src": "oga-rpg-sound-pack--magic1.wav",
+     "at": 0.05,
+     "len": 0.8,
+     "gain": -14,
+     "delay": 0.05,
+     "read_from": "assets/source/audio/open-play/raw/listen/oga-rpg-sound-pack--magic1.ogg"
+    }
+   ],
+   "measured": {
+    "seconds": 1.3,
+    "channels": 1,
+    "peak": 0.5,
+    "rms_db": -28.11,
+    "loudest_50ms_db": -18.34,
+    "energy_low_mid_high": [
+     0.017,
+     0.901,
+     0.082
+    ],
+    "onset_ms": 9.9
+   }
+  },
+  {
+   "id": "pounce",
+   "file": "pounce.bytes",
+   "sha256": "fcd6cf31e6fe1cb128670eef88e1afc9fee104b6f04f4ad45d1275a4d4bc36cd",
+   "bytes": 57612,
+   "loop": false,
+   "why": "A robot pounces: a servo whirr, an air swish and its feet hitting.",
+   "layers": [
+    {
+     "src": "oga-mechanical-sounds-4.wav",
+     "at": 0.1,
+     "len": 0.45,
+     "read_from": "assets/source/audio/open-play/raw/listen/oga-mechanical-sounds-4.ogg"
+    },
+    {
+     "src": "oga-swishes-sound-pack--swish-3.wav",
+     "at": 0.02,
+     "len": 0.14,
+     "rate": 0.8,
+     "gain": -4,
+     "delay": 0.12,
+     "read_from": "assets/source/audio/open-play/raw/listen/oga-swishes-sound-pack--swish-3.ogg"
+    },
+    {
+     "src": "oga-jump-landing-2.wav",
+     "at": 0.12,
+     "len": 0.3,
+     "gain": -8,
+     "delay": 0.28,
+     "read_from": "assets/source/audio/open-play/raw/listen/oga-jump-landing-2.ogg"
+    }
+   ],
+   "measured": {
+    "seconds": 0.6,
+    "channels": 1,
+    "peak": 0.5,
+    "rms_db": -20.76,
+    "loudest_50ms_db": -12.63,
+    "energy_low_mid_high": [
+     0.764,
+     0.128,
+     0.108
+    ],
+    "onset_ms": 8.9
+   }
+  },
+  {
+   "id": "impact",
+   "file": "impact.bytes",
+   "sha256": "03b3dd471b25f862bc57c9234f5c9b0103ae69c0b7a03a55638381422ac7f5b7",
+   "bytes": 48012,
+   "loop": false,
+   "why": "A robot hits something: a metal clank on a body thud.",
+   "layers": [
+    {
+     "src": "oga-jump-landing-3.wav",
+     "at": 0.12,
+     "len": 0.45,
+     "gain": -4,
+     "read_from": "assets/source/audio/open-play/raw/listen/oga-jump-landing-3.ogg"
+    },
+    {
+     "src": "oga-mechanical-sounds-1.wav",
+     "at": 0.06,
+     "len": 0.4,
+     "read_from": "assets/source/audio/open-play/raw/listen/oga-mechanical-sounds-1.ogg"
+    }
+   ],
+   "measured": {
+    "seconds": 0.5,
+    "channels": 1,
+    "peak": 0.5,
+    "rms_db": -22.13,
+    "loudest_50ms_db": -16.35,
+    "energy_low_mid_high": [
+     0.816,
+     0.136,
+     0.048
+    ],
+    "onset_ms": 0.6
+   }
+  },
+  {
+   "id": "boop",
+   "file": "boop.bytes",
+   "sha256": "4762a6c20d50ebde0511902860d345e6af20652f4be569de05bdc3bb55f9a945",
+   "bytes": 76812,
+   "loop": false,
+   "why": "A robot freed: a soft pop of its shell, a bubble and a friendly bell.",
+   "layers": [
+    {
+     "src": "../../open-combat/raw/oga-sci-fi-sounds--forceField_000.ogg",
+     "at": 0.02,
+     "len": 0.35,
+     "rate": 1.6,
+     "gain": -4,
+     "read_from": "assets/source/audio/open-combat/raw/oga-sci-fi-sounds--forceField_000.ogg"
+    },
+    {
+     "src": "oga-rpg-sound-pack--bubble2.wav",
+     "at": 0.06,
+     "len": 0.35,
+     "read_from": "assets/source/audio/open-play/raw/listen/oga-rpg-sound-pack--bubble2.ogg"
+    },
+    {
+     "src": "oga-bell-dingschimes-4.wav",
+     "at": 0.02,
+     "len": 0.7,
+     "rate": 1.33,
+     "gain": -8,
+     "delay": 0.12,
+     "read_from": "assets/source/audio/open-play/raw/listen/oga-bell-dingschimes-4.ogg"
+    }
+   ],
+   "measured": {
+    "seconds": 0.8,
+    "channels": 1,
+    "peak": 0.5,
+    "rms_db": -22.06,
+    "loudest_50ms_db": -14.34,
+    "energy_low_mid_high": [
+     0.075,
+     0.923,
+     0.002
+    ],
+    "onset_ms": 3.6
+   }
+  },
+  {
+   "id": "hit",
+   "file": "hit.bytes",
+   "sha256": "666748ef376b0e86fb42ad4ca100e6a356624f4720bd4ae6dc922aae6bc26ef3",
+   "bytes": 33612,
+   "loop": false,
+   "why": "Luke is bumped (nothing is lost): a soft padded thump and a suit rustle.",
+   "layers": [
+    {
+     "src": "oga-rpg-sound-pack--cloth-heavy.wav",
+     "at": 0.02,
+     "len": 0.3,
+     "read_from": "assets/source/audio/open-play/raw/listen/oga-rpg-sound-pack--cloth-heavy.ogg"
+    },
+    {
+     "src": "oga-jump-landing-2.wav",
+     "at": 0.12,
+     "len": 0.3,
+     "rate": 1.3,
+     "gain": -6,
+     "read_from": "assets/source/audio/open-play/raw/listen/oga-jump-landing-2.ogg"
+    }
+   ],
+   "measured": {
+    "seconds": 0.35,
+    "channels": 1,
+    "peak": 0.5,
+    "rms_db": -21.0,
+    "loudest_50ms_db": -17.34,
+    "energy_low_mid_high": [
+     0.553,
+     0.442,
+     0.005
+    ],
+    "onset_ms": 0.9
+   }
+  },
+  {
+   "id": "alert",
+   "file": "alert.bytes",
+   "sha256": "3504d60c7d08f4c43d270cbcb9ba51d1b83b22527eead29e829306bb889427d3",
+   "bytes": 38412,
+   "loop": false,
+   "why": "A robot spots Luke: a short electronic chirp.",
+   "layers": [
+    {
+     "src": "oga-angry-robot-bird.wav",
+     "at": 0.2,
+     "len": 0.4,
+     "gain": -2,
+     "read_from": "assets/source/audio/open-play/raw/listen/oga-angry-robot-bird.ogg"
+    },
+    {
+     "src": "oga-rpg-sound-pack--interface3.wav",
+     "at": 0.12,
+     "len": 0.12,
+     "gain": -10,
+     "read_from": "assets/source/audio/open-play/raw/listen/oga-rpg-sound-pack--interface3.ogg"
+    }
+   ],
+   "measured": {
+    "seconds": 0.4,
+    "channels": 1,
+    "peak": 0.5,
+    "rms_db": -18.94,
+    "loudest_50ms_db": -15.93,
+    "energy_low_mid_high": [
+     0.009,
+     0.436,
+     0.555
+    ],
+    "onset_ms": 1.4
+   }
+  },
+  {
+   "id": "windup",
+   "file": "windup.bytes",
+   "sha256": "799558fb9a0cdf0a0bcc9df226ce48f5e301b6891832d578c0fa93937acd899e",
+   "bytes": 91212,
+   "loop": false,
+   "why": "A robot winds up: a rising servo squeeze and a rattle.",
+   "layers": [
+    {
+     "src": "oga-quick-drill-fix.flac",
+     "at": 0.02,
+     "len": 0.7,
+     "rate": 0.7,
+     "af": "lowpass=f=9000",
+     "read_from": "assets/source/audio/open-play/raw/listen/oga-quick-drill-fix.ogg"
+    },
+    {
+     "src": "oga-mechanical-sounds-6.wav",
+     "at": 0.02,
+     "len": 0.75,
+     "gain": -6,
+     "delay": 0.15,
+     "read_from": "assets/source/audio/open-play/raw/listen/oga-mechanical-sounds-6.ogg"
+    }
+   ],
+   "measured": {
+    "seconds": 0.95,
+    "channels": 1,
+    "peak": 0.5,
+    "rms_db": -23.15,
+    "loudest_50ms_db": -18.99,
+    "energy_low_mid_high": [
+     0.005,
+     0.03,
+     0.966
+    ],
+    "onset_ms": 17.7
+   }
+  },
+  {
+   "id": "caught",
+   "file": "caught.bytes",
+   "sha256": "2b8b62ffca34d24187927a3783370f3fdc72ee7948e9868ee798a676bc3cf4e3",
+   "bytes": 57612,
+   "loop": false,
+   "why": "Caught in the light: a soft low tone and a falling bell; back to hiding, nothing lost.",
+   "layers": [
+    {
+     "src": "oga-rpg-sound-pack--interface6.wav",
+     "at": 0.01,
+     "len": 0.3,
+     "read_from": "assets/source/audio/open-play/raw/listen/oga-rpg-sound-pack--interface6.ogg"
+    },
+    {
+     "src": "oga-bell-dingschimes-3.wav",
+     "at": 0.05,
+     "len": 0.55,
+     "rate": 0.8,
+     "gain": -4,
+     "delay": 0.06,
+     "read_from": "assets/source/audio/open-play/raw/listen/oga-bell-dingschimes-3.ogg"
+    }
+   ],
+   "measured": {
+    "seconds": 0.6,
+    "channels": 1,
+    "peak": 0.5,
+    "rms_db": -21.23,
+    "loudest_50ms_db": -14.19,
+    "energy_low_mid_high": [
+     0.732,
+     0.266,
+     0.002
+    ],
+    "onset_ms": 4.9
+   }
+  },
+  {
+   "id": "toss",
+   "file": "toss.bytes",
+   "sha256": "e305b5d566160a4c453916c30dd9b2a9c9b0d86900c074a490b8ed4769612097",
+   "bytes": 57612,
+   "loop": false,
+   "why": "Dad's Rocket Toss: a rush of air and a thruster burst.",
+   "layers": [
+    {
+     "src": "oga-air-whoosh.wav",
+     "at": 1.0,
+     "len": 0.6,
+     "read_from": "assets/source/audio/open-play/raw/listen/oga-air-whoosh.ogg"
+    },
+    {
+     "src": "oga-swishes-sound-pack--swish-9.wav",
+     "at": 0.02,
+     "len": 0.18,
+     "rate": 0.8,
+     "gain": -4,
+     "read_from": "assets/source/audio/open-play/raw/listen/oga-swishes-sound-pack--swish-9.ogg"
+    },
+    {
+     "src": "../../open-combat/raw/oga-sci-fi-sounds--thrusterFire_000.ogg",
+     "at": 1.14,
+     "len": 0.5,
+     "gain": -8,
+     "fade": [
+      0.005,
+      0.3
+     ],
+     "read_from": "assets/source/audio/open-combat/raw/oga-sci-fi-sounds--thrusterFire_000.ogg"
+    }
+   ],
+   "measured": {
+    "seconds": 0.6,
+    "channels": 1,
+    "peak": 0.5,
+    "rms_db": -24.04,
+    "loudest_50ms_db": -15.43,
+    "energy_low_mid_high": [
+     0.687,
+     0.266,
+     0.047
+    ],
+    "onset_ms": 10.0
+   }
+  },
+  {
+   "id": "dive",
+   "file": "dive.bytes",
+   "sha256": "4a4bc4ce2449803cab41797e3c129a986baf8167444eafb2ba8018c1b368e06a",
+   "bytes": 43212,
+   "loop": false,
+   "why": "A dive: a falling swish of air.",
+   "layers": [
+    {
+     "src": "oga-swishes-sound-pack--swish-1.wav",
+     "at": 0.02,
+     "len": 0.12,
+     "rate": 0.7,
+     "read_from": "assets/source/audio/open-play/raw/listen/oga-swishes-sound-pack--swish-1.ogg"
+    },
+    {
+     "src": "oga-air-whoosh.wav",
+     "at": 1.2,
+     "len": 0.4,
+     "rate": 0.85,
+     "gain": -3,
+     "read_from": "assets/source/audio/open-play/raw/listen/oga-air-whoosh.ogg"
+    }
+   ],
+   "measured": {
+    "seconds": 0.45,
+    "channels": 1,
+    "peak": 0.5,
+    "rms_db": -24.89,
+    "loudest_50ms_db": -16.41,
+    "energy_low_mid_high": [
+     0.904,
+     0.082,
+     0.014
+    ],
+    "onset_ms": 4.8
+   }
+  }
+ ]
+}

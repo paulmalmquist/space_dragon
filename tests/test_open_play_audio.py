@@ -1,0 +1,95 @@
+"""Luke's Playground and Arena sounds and the Town Drive guide voice (SD-187): present, readable, licensed and credited."""
+import array
+import hashlib
+import json
+import pathlib
+import re
+import struct
+import sys
+import unittest
+
+ROOT = pathlib.Path(__file__).resolve().parents[1]
+SET = ROOT / "assets" / "source" / "audio" / "open-play"
+UNITY = ROOT / "unity" / "SpaceDragon" / "Assets" / "SpaceDragon"
+CUES = UNITY / "Playground" / "Runtime" / "Resources" / "PlaygroundSound"
+GAMES = [UNITY / "Playground" / "Runtime" / name for name in ("PlaygroundGame.cs", "ArenaGame.cs")]
+GUIDE = UNITY / "TownDrive" / "Runtime" / "Resources" / "TownDriveGuideVoice.bytes"
+GUIDE_LINES = ROOT / "tools" / "story" / "cfg" / "town_guide.json"
+
+
+def samples(path):
+    data = path.read_bytes()
+    magic, rate, channels, _ = struct.unpack("<iihh", data[:12])
+    pcm = array.array("h"); pcm.frombytes(data[12:])
+    if sys.byteorder != "little":
+        pcm.byteswap()
+    return magic, rate, channels, pcm
+
+
+class OpenPlayAudioTest(unittest.TestCase):
+    def setUp(self):
+        self.cues = {c["id"]: c for c in json.loads((SET / "cues.json").read_text(encoding="utf-8"))["cues"]}
+
+    def test_every_sound_the_games_ask_for_has_a_recording(self):
+        asked = set()
+        for game in GAMES:
+            asked |= set(re.findall(r'recorded\.Pick\("([a-z]+)"', game.read_text(encoding="utf-8")))
+        self.assertEqual(len(asked), 18)
+        takes = {name.split("-")[0] for name in self.cues}
+        self.assertEqual(takes, asked, "one recording per sound, plus takes")
+        self.assertEqual({p.stem for p in CUES.glob("*.bytes")}, set(self.cues), "no stray or missing files")
+        for name in ("jump", "land"):
+            self.assertIn(name + "-3", self.cues, name + " has three takes")
+        for name, cue in self.cues.items():
+            path = CUES / cue["file"]
+            self.assertEqual(hashlib.sha256(path.read_bytes()).hexdigest(), cue["sha256"], name)
+            self.assertTrue((CUES / (cue["file"] + ".meta")).exists(), name + " has a Unity .meta")
+
+    def test_files_read_as_the_game_reads_them(self):
+        for name, cue in self.cues.items():
+            magic, rate, channels, pcm = samples(CUES / cue["file"])
+            self.assertEqual((magic, rate, channels), (0x31434453, 48000, 1), name)
+            peak = max(abs(v) for v in pcm) / 32767
+            self.assertGreater(peak, .05, name)
+            self.assertLessEqual(peak, .501, name)
+            self.assertEqual(pcm[-1], 0, name + " ends at silence")
+            self.assertLess(cue["measured"]["onset_ms"], 60, name + " lands on the action")
+            self.assertLess(cue["measured"]["seconds"], 2, name + " stays short")
+
+    def test_every_original_is_cc0_kept_and_credited(self):
+        credits = (SET / "README.md").read_text(encoding="utf-8")
+        sources = {e["id"]: e for e in json.loads((SET / "sources.json").read_text(encoding="utf-8"))["sources"]}
+        for cue in self.cues.values():
+            for layer in cue["layers"]:
+                src = layer["src"]
+                path = (SET / "raw" / src).resolve()
+                self.assertTrue(path.exists(), src + " is kept")
+                if src.startswith(".."):
+                    self.assertIn("open-combat", str(path), src)
+                    continue
+                entry = sources[src.split("--")[0] if "--" in src else src.rsplit(".", 1)[0]]
+                self.assertEqual(entry["license"], "CC0", src)
+                self.assertIn(entry["page"], credits, src)
+                self.assertTrue((SET / "raw" / "pages" / (entry["id"] + ".html")).exists(), "page of " + src)
+
+    def test_town_guide_voice_holds_every_line(self):
+        lines = json.loads(GUIDE_LINES.read_text(encoding="utf-8"))
+        ids = list(lines["lines"])
+        data = GUIDE.read_bytes()
+        self.assertTrue((GUIDE.parent / (GUIDE.name + ".meta")).exists())
+        found, at = [], 0
+        while at < len(data):
+            length, shift = 0, 0
+            while True:  # BinaryWriter string: 7-bit length
+                b = data[at]; at += 1; length |= (b & 0x7F) << shift; shift += 7
+                if b < 0x80:
+                    break
+            found.append(data[at:at + length].decode("utf-8")); at += length
+            size = struct.unpack_from("<i", data, at)[0]; at += 4
+            self.assertGreater(size, 22050 * 2 // 2, found[-1] + " is at least half a second")
+            at += size
+        self.assertEqual(found, ids)
+
+
+if __name__ == "__main__":
+    unittest.main()

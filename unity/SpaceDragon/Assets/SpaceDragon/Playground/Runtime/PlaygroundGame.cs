@@ -471,14 +471,16 @@ namespace SpaceDragon.Playground
         }
 
         // ---------- Sound: short synthesised cues, no imported audio ----------
+        // SD-187: recorded takes from Resources/PlaygroundSound where they exist, the tones below otherwise.
+        private readonly PlaygroundSounds recorded = new PlaygroundSounds();
         private void BuildSounds()
         {
             if (voice == null) return;
-            jumpSound = Tone("playground.jump", 0.16f, 300, 620, 0.5f, 0.15f);
-            landSound = Tone("playground.land", 0.14f, 150, 70, 0.9f, 0.5f);
-            sparkSound = Chime("playground.spark", new[] { 880f, 1320f });
-            finishSound = Chime("playground.finish", new[] { 660f, 880f, 1100f, 1320f });
-            tetherSound = Tone("playground.tether", 0.2f, 900, 1700, 0.35f, 0.25f);
+            jumpSound = recorded.Pick("jump", Tone("playground.jump", 0.16f, 300, 620, 0.5f, 0.15f));
+            landSound = recorded.Pick("land", Tone("playground.land", 0.14f, 150, 70, 0.9f, 0.5f));
+            sparkSound = recorded.Pick("spark", Chime("playground.spark", new[] { 880f, 1320f }));
+            finishSound = recorded.Pick("finish", Chime("playground.finish", new[] { 660f, 880f, 1100f, 1320f }));
+            tetherSound = recorded.Pick("tether", Tone("playground.tether", 0.2f, 900, 1700, 0.35f, 0.25f));
         }
 
         internal static AudioClip Tone(string name, float seconds, float fromHz, float toHz, float gain, float noise)
@@ -525,7 +527,7 @@ namespace SpaceDragon.Playground
 
         private void Play(AudioClip clip, float volume)
         {
-            if (voice != null && clip != null) voice.PlayOneShot(clip, volume);
+            if (voice != null && clip != null) voice.PlayOneShot(recorded.Take(clip), volume);
         }
 
         // ---------- HUD ----------

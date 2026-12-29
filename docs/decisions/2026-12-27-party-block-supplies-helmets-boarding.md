@@ -20,6 +20,7 @@ The same message also asked for the Town Drive prologue and map. Another thread 
 - **Built:** [PartyGuard.cs](../../unity/SpaceDragon/Assets/SpaceDragon/Campaign/Core/PartyGuard.cs), engine-free, with [tests](../../tools/unity/campaign/tests/PartyGuardTests.cs).
 - **Numbers (PROPOSED):** a block holds 0.6 s and stops every hit inside it. Anyone rests 0.35 s before blocking again. Maria rests 1.2 s, because her block covers everyone.
 - **Holds:** only active members are covered. Off-duty family is never covered, and Maria at home can't block for the party. Every member can still block for themselves, so no mission depends on Maria (the party rule and "nobody can lose").
+- **Parry (SD-188, December 28):** in Luke-and-Maria missions her block, timed at the last moment, also knocks the attacker back ([missions](2026-12-29-luke-and-maria-missions.md)).
 - **Fits with:** Maria's Shield Drop, Bubble Bounce and auto-shield proposals in the [combat design](../gameplay/COMBAT_SYSTEM.md) and SD-140's "Mom and Luke do shared missions where she shields him". This is the everyday button under those bigger moves.
 
 ### SD-162 · Mommy packs the supplies before a mission
