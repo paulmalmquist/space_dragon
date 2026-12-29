@@ -11,8 +11,12 @@ const assert = require('node:assert/strict');
 const crypto = require('node:crypto');
 
 async function main() {
+    // Pass the original core.glb export from task 01a2c309-5bfd-7412-9d88-8d27d6b3ed42
+    // as argument 1 and --core as argument 2 to pack the matching reactor.
+    const core = process.argv[3] === '--core';
     const bytes = fs.readFileSync(process.argv[2] || 'artifacts/canopy/rail.glb');
     assert.equal(crypto.createHash('sha256').update(bytes).digest('hex'),
+        core ? 'e5e10bed1edfd9e787e8f0c1fd0ec93fe0083f19e988057b84bd720f9cd38391' :
         '53cffe6604795acdf7ecda89fa4f210b4e51941f8125f67cd50dc401c9191c27');
     await MeshoptDecoder.ready;
     const io = new NodeIO().registerExtensions([EXTMeshoptCompression, KHRMeshQuantization])
@@ -51,7 +55,8 @@ async function main() {
     hdr.writeUInt32LE(count, 8);
     hdr.writeUInt32LE(indices.length, 12);
     const rail = Buffer.concat([hdr, color, packed]);
-    fs.writeFileSync('unity/SpaceDragon/Assets/SpaceDragon/Runtime/Dogfight/Resources/TripoHull/rail.bytes', rail);
-    console.log('rail', count, 'vertices,', indices.length/3, 'triangles,', rail.length, 'bytes');
+    const name = core ? 'core' : 'rail';
+    fs.writeFileSync(`unity/SpaceDragon/Assets/SpaceDragon/Runtime/Dogfight/Resources/TripoHull/${name}.bytes`, rail);
+    console.log(name, count, 'vertices,', indices.length/3, 'triangles,', rail.length, 'bytes');
 }
 main().catch(err => {console.error(err); process.exitCode = 1;});

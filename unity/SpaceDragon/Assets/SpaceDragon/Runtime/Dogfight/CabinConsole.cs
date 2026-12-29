@@ -1,0 +1,257 @@
+using UnityEngine;
+using UnityEngine.Rendering;
+using Object = UnityEngine.Object;
+
+namespace SpaceDragon.Dogfight
+{
+    // Keep the room in its own render layer. The world and the chase spring still
+    // advance, even while one of the five terminals has the player's attention.
+    internal sealed class CabinConsole : System.IDisposable
+    {
+        const int Layer = 30;
+        const float Distance = 1.20f;
+        static readonly Vector3 Aisle = new Vector3(0, 1.67f, .76f);
+        static readonly Quaternion Aft = Quaternion.Euler(8, 0, 0);
+        static readonly Vector3[] Locations = {
+            Aisle, new Vector3(-1.48f,1.38f,2.73f), new Vector3(1.48f,1.38f,2.73f),
+            new Vector3(-1.48f,1.38f,4.83f), new Vector3(1.48f,1.38f,4.83f), new Vector3(0,1.46f,7.65f)
+        };
+        readonly GameObject root;
+        readonly CabinRoom room;
+        readonly CockpitRail core;
+        readonly Transform[] screens = new Transform[6];
+        readonly Texture2D[] glass = new Texture2D[6];
+        readonly Material[] backlight = new Material[6];
+        readonly Mesh panel;
+        readonly Light reactor;
+        Quaternion fromRotation, targetRotation, rotation, flightRotation;
+        Vector3 from, target, position, flightPosition;
+        float elapsed, duration, lens, fromLens, toLens, flightLens, flightNear;
+        int mask;
+        CameraClearFlags clear;
+        bool entering, leaving, showing;
+
+        public bool Settled => elapsed >= duration;
+        public float Fade { get; private set; }
+
+        public CabinConsole(TripoHullLibrary tripo, CockpitRail switches)
+        {
+            root = new GameObject("Evenfall / service deck");
+            root.SetActive(false);
+            root.transform.position = new Vector3(0,-30000,0);
+            room = new CabinRoom(root.transform);
+            LightAt(new Vector3(0,2.18f,3.35f),new Color(1,.82f,.7f),3.6f,1.4f);
+            LightAt(new Vector3(0,2.18f,6.2f),new Color(.69f,.85f,1),3.6f,1.5f);
+            reactor = LightAt(new Vector3(.74f,1.08f,1.44f),new Color(.25f,.94f,1),1.65f,1);
+            var cradle = Child("Core", new Vector3(1.1f,0,1.8f));
+            cradle.localRotation = Quaternion.Euler(0, 40, 0);
+            core = new CockpitRail(cradle, true);
+            var hatch = Child("Chest hatch",new Vector3(0,.052f,.75f));
+            hatch.localScale = new Vector3(.68f,.24f,.68f);
+            tripo.FitPressurePlate(hatch);
+            panel = ScreenMesh();
+            for (int i = 1; i <= 5; i++)
+            {
+                Transform anchor = screens[i] = Child("Station " + i, Locations[i]);
+                anchor.localRotation = i == 5 ? Quaternion.identity : Quaternion.Euler(0,i%2==1 ? -90 : 90,0);
+                var mat = backlight[i] = new Material(Shader.Find("Universal Render Pipeline/Lit"));
+                mat.SetColor("_BaseColor",Color.black);
+                mat.SetFloat("_Smoothness",.21f);
+                mat.EnableKeyword("_EMISSION");
+                mat.SetColor("_EmissionColor",Color.white);
+                mat.SetTexture("_EmissionMap",glass[i] = Standby(i));
+                anchor.gameObject.AddComponent<MeshFilter>().sharedMesh = panel;
+                var surface = anchor.gameObject.AddComponent<MeshRenderer>();
+                surface.sharedMaterial = mat;
+                surface.shadowCastingMode = ShadowCastingMode.Off;
+                for (int side=-1; side<=1; side+=2)
+                    switches.Install(anchor, new Vector3(side*.373f,-.515f,-.015f),
+                        Quaternion.Euler(-58,0,0),new Vector3(side*.46f,.38f,.36f));
+            }
+            foreach (var part in root.GetComponentsInChildren<Transform>(true)) part.gameObject.layer = Layer;
+        }
+
+        Transform Child(string name, Vector3 local)
+        {
+            var part = new GameObject(name).transform;
+            part.SetParent(root.transform,false);
+            part.localPosition = local;
+            return part;
+        }
+
+        Light LightAt(Vector3 at, Color color, float range, float intensity)
+        {
+            var light = Child("Recessed lamp",at).gameObject.AddComponent<Light>();
+            light.type = LightType.Point;
+            light.color = color;
+            light.range = range;
+            light.intensity = intensity;
+            light.shadows = LightShadows.None;
+            light.cullingMask = 1 << Layer;
+            return light;
+        }
+
+        static Mesh ScreenMesh()
+        {
+            var mesh = new Mesh { name = "Cabin / instrument glass" };
+            mesh.vertices = new [] { new Vector3(-.66f,-.42f,0),new Vector3(-.66f,.42f,0),
+                new Vector3(.66f,.42f,0),new Vector3(.66f,-.42f,0) };
+            mesh.uv = new [] {Vector2.zero,Vector2.up,Vector2.one,Vector2.right};
+            mesh.triangles = new [] {0,1,2,2,3,0};
+            mesh.RecalculateNormals();
+            return mesh;
+        }
+
+        // Idle screens have independent luminous markings, visible down the aisle.
+        static Texture2D Standby(int index)
+        {
+            const int w=320, h=200;
+            var display = new Texture2D(w,h,TextureFormat.RGBA32,true) {wrapMode=TextureWrapMode.Clamp};
+            var pixels = new Color32[w*h];
+            Color32 light = CabinLayout.Accent(index);
+            Color32 dim = new Color32(24,73,91,255);
+            for (int y=0; y<h; ++y)
+            for (int x=0; x<w; ++x)
+            {
+                float dx = x-w*.5f, dy = y-h*.5f;
+                int r = (int)Mathf.Sqrt(dx*dx+dy*dy);
+                int side = Mathf.Abs((int)dx);
+                bool edge = x<6 || y<6 || x>=w-6 || y>=h-6;
+                bool glyph;
+                int rise = Mathf.Abs((int)dy);
+                switch (index)
+                {
+                    case 1: // hexagonal hull plate
+                        float edgeDistance = Mathf.Max(side, .5f*side+.866f*rise);
+                        glyph = edgeDistance<37 && edgeDistance>29 || edgeDistance<14;
+                        break;
+                    case 2: // compressor
+                        glyph = side<6 && rise<42 || side>13 && side<23 && rise<32 ||
+                            side>30 && side<39 && rise<22;
+                        break;
+                    case 3: // tuning crosshair
+                        glyph = (rise<3 || side<3) && r<45 && r>13 || r<8 || r>24 && r<29;
+                        break;
+                    case 4: // power routing
+                        glyph = side<36 && side%28<10 && dy>=-32 && dy<(side<10 ? 42 : 12);
+                        break;
+                    default:
+                        glyph = r>=34 && r<38 || Mathf.Abs(side+rise-16)<3 || side<3 && dy>16 && dy<68;
+                        break;
+                }
+                bool bright = y>h-18 && y<h-12 && x>15 && x<15+index*32 && (x-15)%32<26 ||
+                    side>108 && side<136 && y>37 && y<146 && y%12<5 && y<108+index*7 ||
+                    r>=57 && r<62 && (dx>4 || dy<0 || dx<-4) || glyph;
+                bool trim = x%20==0 || y%20==0 || (r>69 && r<72) || y<18 && y>13;
+                pixels[y*w+x] = edge ? new Color32(54,77,94,255) : bright ? light :
+                    trim ? dim : new Color32(7,22,34,255);
+            }
+            display.SetPixels32(pixels);
+            display.Apply(true,true);
+            return display;
+        }
+
+        public void Open(Camera camera, bool snap)
+        {
+            mask = camera.cullingMask;
+            clear = camera.clearFlags;
+            flightNear = camera.nearClipPlane;
+            root.SetActive(true);
+            position = new Vector3(0,1.32f,.64f);
+            rotation = Quaternion.Euler(12,78,0);
+            lens = 64;
+            Focus(0,snap);
+            entering = !snap;
+        }
+
+        public void Focus(int station, bool snap)
+        {
+            leaving = entering = false;
+            from = position; fromRotation = rotation; fromLens = lens;
+            targetRotation = station == 0 ? Aft : screens[station].localRotation;
+            target = station == 0 ? Aisle : Locations[station] - targetRotation * Vector3.forward * Distance;
+            toLens = station == 0 ? 65 : 2 * Mathf.Atan(450f / (Distance * 790f)) * Mathf.Rad2Deg;
+            duration = station == 0 ? .6f : .45f;
+            elapsed = snap ? duration : 0;
+        }
+
+        public void Return(bool snap)
+        {
+            Focus(0,snap);
+            leaving = !snap;
+            duration = .5f;
+        }
+
+        public void Show(Camera camera, float dt, float clock, float hit, bool reduced)
+        {
+            flightPosition = camera.transform.position;
+            flightRotation = camera.transform.rotation;
+            flightLens = camera.fieldOfView;
+            showing = true;
+            camera.cullingMask = 1 << Layer;
+            camera.clearFlags = CameraClearFlags.Skybox;
+            camera.nearClipPlane = .035f;
+            elapsed = reduced ? duration : Mathf.Min(elapsed+dt,duration);
+            float t = Mathf.SmoothStep(0,1,elapsed/duration);
+            Fade = reduced ? 0 : entering ? 1-Mathf.Clamp01(t*3) : leaving ? Mathf.Clamp01(2*t-1) : 0;
+            position = Vector3.Lerp(from,target,t);
+            rotation = Quaternion.Slerp(fromRotation,targetRotation,t);
+            lens = Mathf.Lerp(fromLens,toLens,t);
+            float tilt = reduced ? 0 : hit*1.2f*Mathf.Sin(41*clock);
+            float fit = Mathf.Min(1, camera.aspect * 900/1320);
+            camera.transform.SetPositionAndRotation(root.transform.position+position,rotation*Quaternion.Euler(0,0,tilt));
+            camera.fieldOfView = 2*Mathf.Atan(Mathf.Tan(lens*.5f*Mathf.Deg2Rad)/fit)*Mathf.Rad2Deg;
+            room.Tick(clock,hit);
+            reactor.intensity = .44f + .11f*Mathf.Sin(clock*3);
+        }
+
+        public int Pick(Vector2 pixel)
+        {
+            // The simulation has restored the flight lens for aiming. Pick against
+            // the independently retained cabin pose and projection.
+            var p = new Vector3(pixel.x-Screen.width*.5f, pixel.y-Screen.height*.5f,
+                CabinLayout.Scale*450/Mathf.Tan(lens*.5f*Mathf.Deg2Rad));
+            Vector3 dir = rotation*p.normalized;
+            int picked = 0;
+            float range = 10;
+            for (int i=1;i<=5;i++)
+            {
+                Vector3 normal = screens[i].forward;
+                float dot = Vector3.Dot(dir,normal);
+                if (dot <= .01f) continue;
+                Vector3 to = Locations[i]-position;
+                float d = Vector3.Dot(normal,to)/dot;
+                Vector3 onGlass = Quaternion.Inverse(screens[i].localRotation)*(d*dir-to);
+                if (d>0 && d<range && Mathf.Abs(onGlass.x)<.68f && Mathf.Abs(onGlass.y)<.47f)
+                    { range=d; picked=i; }
+            }
+            return picked;
+        }
+
+        public void Restore(Camera camera)
+        {
+            if (!showing) return;
+            showing = false;
+            camera.transform.SetPositionAndRotation(flightPosition,flightRotation);
+            camera.fieldOfView = flightLens;
+            camera.cullingMask = mask;
+            camera.clearFlags = clear;
+            camera.nearClipPlane = flightNear;
+        }
+
+        public void Close(Camera camera)
+        {
+            Restore(camera);
+            root.SetActive(false);
+        }
+
+        public void Dispose()
+        {
+            room.Dispose();
+            core.Dispose();
+            for (int i=1; i<=5; i++) { Object.Destroy(glass[i]); Object.Destroy(backlight[i]); }
+            Object.Destroy(panel);
+            Object.Destroy(root);
+        }
+    }
+}

@@ -124,6 +124,7 @@ namespace SpaceDragon.Dogfight
 
         /// <summary>One correct step of a repair puzzle.</summary>
         public bool RepairClick() => Try(CombatCue.RepairClick, .5f, .97f + .02f * (clicks++ % 3));
+        public bool TuneStep(int tick) => Try(CombatCue.RepairClick, .6f, .76f + Mathf.Clamp(tick, 0, 7) * .1f);
         public bool RepairWrong() => Try(CombatCue.RepairWrong, .5f);
         public bool RepairDone() => Try(CombatCue.RepairDone, .6f);
 

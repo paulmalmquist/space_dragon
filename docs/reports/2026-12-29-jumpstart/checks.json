@@ -1,0 +1,1228 @@
+{
+  "film": {
+    "frames": 1920,
+    "seededDamage": true,
+    "cabinTransitions": [
+      [
+        0,
+        "False"
+      ],
+      [
+        54,
+        "True"
+      ],
+      [
+        208,
+        "False"
+      ],
+      [
+        316,
+        "True"
+      ],
+      [
+        1689,
+        "False"
+      ]
+    ],
+    "cockpitTransitions": [
+      [
+        0,
+        "False"
+      ],
+      [
+        243,
+        "True"
+      ]
+    ],
+    "stations": [
+      [
+        0,
+        0
+      ],
+      [
+        435,
+        1
+      ],
+      [
+        702,
+        2
+      ],
+      [
+        970,
+        3
+      ],
+      [
+        1194,
+        4
+      ],
+      [
+        1366,
+        5
+      ],
+      [
+        1689,
+        0
+      ]
+    ],
+    "cabinFrames": {
+      "0": 273,
+      "1": 267,
+      "2": 268,
+      "3": 224,
+      "4": 172,
+      "5": 323
+    },
+    "solvedFirstAndFrames": {
+      "1": [
+        630,
+        72
+      ],
+      "2": [
+        897,
+        73
+      ],
+      "3": [
+        1120,
+        74
+      ]
+    },
+    "repairs": [
+      [
+        0,
+        0
+      ]
+    ],
+    "heals": {
+      "hull": [
+        [
+          630,
+          35.0
+        ]
+      ],
+      "engine": [
+        [
+          897,
+          40.0
+        ]
+      ],
+      "weapon": [
+        [
+          1120,
+          40.0
+        ]
+      ]
+    },
+    "power": [
+      [
+        0,
+        0
+      ],
+      [
+        1269,
+        1
+      ]
+    ],
+    "aligned": [
+      [
+        0,
+        "False"
+      ],
+      [
+        1541,
+        "True"
+      ],
+      [
+        1641,
+        "False"
+      ]
+    ],
+    "folds": [
+      [
+        0,
+        0
+      ],
+      [
+        1689,
+        1
+      ]
+    ],
+    "jumpsMeters": [
+      [
+        1689,
+        2401.1
+      ]
+    ],
+    "cooldownPeak": 59.98333,
+    "regroupPeak": 6.0,
+    "incomingFrames": 0,
+    "pausedFrames": 0,
+    "deadFrames": 0,
+    "comebackFrames": 0,
+    "wonFrames": 0,
+    "unfocusedFrames": 0,
+    "restarts": 0,
+    "peakRolls": 0,
+    "peakMissiles": 0,
+    "peakLetters": 0,
+    "film": {
+      "jpegFrames": 1920,
+      "pcmFrames": 1536000,
+      "peak": 0.36008,
+      "rms": 0.03763,
+      "complete": true
+    },
+    "checks": {
+      "visited": true,
+      "solved": true,
+      "powered": true,
+      "aligned": true,
+      "folded": true,
+      "regroup": true,
+      "cooldown": true,
+      "returnedCockpit": true,
+      "noReset": true,
+      "noDeath": true,
+      "healedAll": true,
+      "audioVideo": true,
+      "heldCompletions": true
+    },
+    "traceSha256": "c4d626cf83df643401b05f72f74504b6be5cbb75e65b45dde4ac1ce84528deaa"
+  },
+  "words": {
+    "frames": 660,
+    "seededDamage": false,
+    "cabinTransitions": [
+      [
+        0,
+        "False"
+      ],
+      [
+        22,
+        "True"
+      ],
+      [
+        104,
+        "False"
+      ],
+      [
+        130,
+        "True"
+      ],
+      [
+        353,
+        "False"
+      ],
+      [
+        467,
+        "True"
+      ],
+      [
+        600,
+        "False"
+      ]
+    ],
+    "cockpitTransitions": [
+      [
+        0,
+        "False"
+      ]
+    ],
+    "stations": [
+      [
+        0,
+        0
+      ],
+      [
+        175,
+        5
+      ],
+      [
+        353,
+        0
+      ],
+      [
+        513,
+        5
+      ],
+      [
+        600,
+        0
+      ]
+    ],
+    "cabinFrames": {
+      "0": 173,
+      "5": 265
+    },
+    "solvedFirstAndFrames": {},
+    "repairs": [
+      [
+        0,
+        0
+      ]
+    ],
+    "heals": {
+      "hull": [
+        [
+          603,
+          30.0
+        ]
+      ],
+      "engine": [],
+      "weapon": []
+    },
+    "power": [
+      [
+        0,
+        0
+      ]
+    ],
+    "aligned": [
+      [
+        0,
+        "False"
+      ],
+      [
+        235,
+        "True"
+      ],
+      [
+        305,
+        "False"
+      ]
+    ],
+    "folds": [
+      [
+        0,
+        0
+      ],
+      [
+        353,
+        1
+      ]
+    ],
+    "jumpsMeters": [
+      [
+        353,
+        2400.88
+      ]
+    ],
+    "cooldownPeak": 59.98333,
+    "regroupPeak": 6.0,
+    "incomingFrames": 21,
+    "pausedFrames": 0,
+    "deadFrames": 0,
+    "comebackFrames": 3,
+    "wonFrames": 0,
+    "unfocusedFrames": 0,
+    "restarts": 0,
+    "peakRolls": 0,
+    "peakMissiles": 0,
+    "peakLetters": 4,
+    "traceSha256": "02b9c896f8bdd36505c12ac94fd07034c926331eb3c2e5839a44b548312ac54a",
+    "fixtures": [
+      "reset to KING",
+      "incoming missile",
+      "disable"
+    ]
+  },
+  "devices": {
+    "frames": 990,
+    "seededDamage": true,
+    "cabinTransitions": [
+      [
+        0,
+        "False"
+      ],
+      [
+        60,
+        "True"
+      ],
+      [
+        864,
+        "False"
+      ]
+    ],
+    "cockpitTransitions": [
+      [
+        0,
+        "False"
+      ],
+      [
+        20,
+        "True"
+      ]
+    ],
+    "stations": [
+      [
+        0,
+        0
+      ],
+      [
+        152,
+        1
+      ],
+      [
+        296,
+        2
+      ],
+      [
+        451,
+        3
+      ],
+      [
+        575,
+        4
+      ],
+      [
+        684,
+        5
+      ],
+      [
+        864,
+        0
+      ]
+    ],
+    "cabinFrames": {
+      "0": 92,
+      "1": 144,
+      "2": 155,
+      "3": 124,
+      "4": 109,
+      "5": 180
+    },
+    "solvedFirstAndFrames": {
+      "1": [
+        258,
+        38
+      ],
+      "2": [
+        396,
+        55
+      ],
+      "3": [
+        533,
+        42
+      ]
+    },
+    "repairs": [
+      [
+        0,
+        0
+      ]
+    ],
+    "heals": {
+      "hull": [
+        [
+          258,
+          35.0
+        ]
+      ],
+      "engine": [
+        [
+          396,
+          40.0
+        ]
+      ],
+      "weapon": [
+        [
+          533,
+          40.0
+        ]
+      ]
+    },
+    "power": [
+      [
+        0,
+        0
+      ],
+      [
+        627,
+        1
+      ]
+    ],
+    "aligned": [
+      [
+        0,
+        "False"
+      ],
+      [
+        784,
+        "True"
+      ],
+      [
+        816,
+        "False"
+      ]
+    ],
+    "folds": [
+      [
+        0,
+        0
+      ],
+      [
+        864,
+        1
+      ]
+    ],
+    "jumpsMeters": [
+      [
+        864,
+        2401.1
+      ]
+    ],
+    "cooldownPeak": 59.98333,
+    "regroupPeak": 6.0,
+    "incomingFrames": 0,
+    "pausedFrames": 0,
+    "deadFrames": 0,
+    "comebackFrames": 0,
+    "wonFrames": 0,
+    "unfocusedFrames": 0,
+    "restarts": 0,
+    "peakRolls": 0,
+    "peakMissiles": 0,
+    "peakLetters": 0,
+    "checks": {
+      "visited": true,
+      "solved": true,
+      "powered": true,
+      "aligned": true,
+      "folded": true,
+      "regroup": true,
+      "cooldown": true,
+      "returnedCockpit": true,
+      "noReset": true,
+      "noDeath": true,
+      "healedAll": true,
+      "dragPlaced": true,
+      "padEntered": true,
+      "padSolved": true
+    },
+    "traceSha256": "bef4b1afc2f5184e92ad9f71f474a82a6418d52ae1090c8be34e5b575a2a269c"
+  },
+  "controls": {
+    "frames": 610,
+    "seededDamage": false,
+    "cabinTransitions": [
+      [
+        0,
+        "False"
+      ],
+      [
+        20,
+        "True"
+      ],
+      [
+        410,
+        "False"
+      ],
+      [
+        452,
+        "True"
+      ],
+      [
+        558,
+        "False"
+      ]
+    ],
+    "cockpitTransitions": [
+      [
+        0,
+        "False"
+      ]
+    ],
+    "stations": [
+      [
+        0,
+        0
+      ],
+      [
+        78,
+        1
+      ],
+      [
+        200,
+        0
+      ],
+      [
+        219,
+        2
+      ],
+      [
+        290,
+        1
+      ],
+      [
+        410,
+        0
+      ],
+      [
+        500,
+        5
+      ],
+      [
+        558,
+        0
+      ]
+    ],
+    "cabinFrames": {
+      "0": 125,
+      "1": 242,
+      "2": 71,
+      "5": 58
+    },
+    "solvedFirstAndFrames": {},
+    "repairs": [
+      [
+        0,
+        0
+      ]
+    ],
+    "heals": {
+      "hull": [],
+      "engine": [],
+      "weapon": []
+    },
+    "power": [
+      [
+        0,
+        0
+      ]
+    ],
+    "aligned": [
+      [
+        0,
+        "False"
+      ]
+    ],
+    "folds": [
+      [
+        0,
+        0
+      ]
+    ],
+    "jumpsMeters": [],
+    "cooldownPeak": 0.0,
+    "regroupPeak": 0.0,
+    "incomingFrames": 0,
+    "pausedFrames": 54,
+    "deadFrames": 0,
+    "comebackFrames": 0,
+    "wonFrames": 0,
+    "unfocusedFrames": 0,
+    "restarts": 1,
+    "peakRolls": 0,
+    "peakMissiles": 0,
+    "peakLetters": 0,
+    "traceSha256": "6f56815cd8d1c220d293e38a471e8ec60524827f4599ed2f01606b6a460e0920"
+  },
+  "calm": {
+    "frames": 990,
+    "seededDamage": true,
+    "cabinTransitions": [
+      [
+        0,
+        "False"
+      ],
+      [
+        60,
+        "True"
+      ],
+      [
+        864,
+        "False"
+      ]
+    ],
+    "cockpitTransitions": [
+      [
+        0,
+        "False"
+      ],
+      [
+        20,
+        "True"
+      ]
+    ],
+    "stations": [
+      [
+        0,
+        0
+      ],
+      [
+        152,
+        1
+      ],
+      [
+        296,
+        2
+      ],
+      [
+        451,
+        3
+      ],
+      [
+        575,
+        4
+      ],
+      [
+        684,
+        5
+      ],
+      [
+        864,
+        0
+      ]
+    ],
+    "cabinFrames": {
+      "0": 92,
+      "1": 144,
+      "2": 155,
+      "3": 124,
+      "4": 109,
+      "5": 180
+    },
+    "solvedFirstAndFrames": {
+      "1": [
+        252,
+        44
+      ],
+      "2": [
+        396,
+        55
+      ],
+      "3": [
+        533,
+        42
+      ]
+    },
+    "repairs": [
+      [
+        0,
+        0
+      ]
+    ],
+    "heals": {
+      "hull": [
+        [
+          252,
+          35.0
+        ]
+      ],
+      "engine": [
+        [
+          396,
+          40.0
+        ]
+      ],
+      "weapon": [
+        [
+          533,
+          40.0
+        ]
+      ]
+    },
+    "power": [
+      [
+        0,
+        0
+      ],
+      [
+        627,
+        1
+      ]
+    ],
+    "aligned": [
+      [
+        0,
+        "False"
+      ],
+      [
+        784,
+        "True"
+      ],
+      [
+        816,
+        "False"
+      ]
+    ],
+    "folds": [
+      [
+        0,
+        0
+      ],
+      [
+        864,
+        1
+      ]
+    ],
+    "jumpsMeters": [
+      [
+        864,
+        2401.1
+      ]
+    ],
+    "cooldownPeak": 59.98333,
+    "regroupPeak": 6.0,
+    "incomingFrames": 0,
+    "pausedFrames": 0,
+    "deadFrames": 0,
+    "comebackFrames": 0,
+    "wonFrames": 0,
+    "unfocusedFrames": 0,
+    "restarts": 0,
+    "peakRolls": 0,
+    "peakMissiles": 0,
+    "peakLetters": 0,
+    "checks": {
+      "visited": true,
+      "solved": true,
+      "powered": true,
+      "aligned": true,
+      "folded": true,
+      "regroup": true,
+      "cooldown": true,
+      "returnedCockpit": true,
+      "noReset": true,
+      "noDeath": true,
+      "healedAll": true
+    },
+    "traceSha256": "69f48a4e27171926c22730d8dbd8d141b677559164c8f89b12e9b0861d55fa87"
+  },
+  "timeCabin": {
+    "frames": 3600,
+    "seededDamage": false,
+    "cabinTransitions": [
+      [
+        0,
+        "False"
+      ],
+      [
+        54,
+        "True"
+      ],
+      [
+        208,
+        "False"
+      ],
+      [
+        316,
+        "True"
+      ],
+      [
+        1688,
+        "False"
+      ],
+      [
+        2160,
+        "True"
+      ],
+      [
+        3320,
+        "False"
+      ]
+    ],
+    "cockpitTransitions": [
+      [
+        0,
+        "False"
+      ],
+      [
+        243,
+        "True"
+      ],
+      [
+        2050,
+        "False"
+      ]
+    ],
+    "stations": [
+      [
+        0,
+        0
+      ],
+      [
+        435,
+        1
+      ],
+      [
+        702,
+        2
+      ],
+      [
+        970,
+        3
+      ],
+      [
+        1194,
+        4
+      ],
+      [
+        1366,
+        5
+      ],
+      [
+        1688,
+        0
+      ],
+      [
+        2250,
+        5
+      ],
+      [
+        2590,
+        0
+      ],
+      [
+        2680,
+        4
+      ],
+      [
+        3010,
+        3
+      ],
+      [
+        3100,
+        2
+      ],
+      [
+        3190,
+        1
+      ],
+      [
+        3320,
+        0
+      ]
+    ],
+    "cabinFrames": {
+      "0": 453,
+      "1": 397,
+      "2": 358,
+      "3": 314,
+      "4": 502,
+      "5": 662
+    },
+    "solvedFirstAndFrames": {
+      "1": [
+        630,
+        72
+      ],
+      "2": [
+        897,
+        73
+      ],
+      "3": [
+        1120,
+        74
+      ]
+    },
+    "repairs": [
+      [
+        0,
+        0
+      ]
+    ],
+    "heals": {
+      "hull": [
+        [
+          630,
+          9.8
+        ]
+      ],
+      "engine": [
+        [
+          897,
+          28.0
+        ]
+      ],
+      "weapon": [
+        [
+          1120,
+          7.0
+        ]
+      ]
+    },
+    "power": [
+      [
+        0,
+        0
+      ],
+      [
+        1269,
+        1
+      ],
+      [
+        2890,
+        3
+      ]
+    ],
+    "aligned": [
+      [
+        0,
+        "False"
+      ],
+      [
+        1541,
+        "True"
+      ],
+      [
+        1641,
+        "False"
+      ]
+    ],
+    "folds": [
+      [
+        0,
+        0
+      ],
+      [
+        1688,
+        1
+      ]
+    ],
+    "jumpsMeters": [
+      [
+        1688,
+        2401.1
+      ]
+    ],
+    "cooldownPeak": 59.98333,
+    "regroupPeak": 6.0,
+    "incomingFrames": 52,
+    "pausedFrames": 0,
+    "deadFrames": 0,
+    "comebackFrames": 0,
+    "wonFrames": 0,
+    "unfocusedFrames": 0,
+    "restarts": 0,
+    "peakRolls": 0,
+    "peakMissiles": 0,
+    "peakLetters": 0,
+    "timing": {
+      "wallSec": 60.013946,
+      "wallFps": 59.986,
+      "frames": 3600,
+      "medianMs": 16.67,
+      "p95Ms": 17.259,
+      "p99Ms": 17.652,
+      "maxMs": 24.006,
+      "slowest1pctMeanMs": 18.581,
+      "over25": 0,
+      "over33": 0,
+      "over50": 0,
+      "worstIntervals": [
+        {
+          "frame": 54,
+          "ms": 24.006,
+          "cabin": "True",
+          "station": "0",
+          "key": "G"
+        },
+        {
+          "frame": 257,
+          "ms": 23.617,
+          "cabin": "False",
+          "station": "0",
+          "key": "None"
+        },
+        {
+          "frame": 461,
+          "ms": 20.611,
+          "cabin": "True",
+          "station": "1",
+          "key": "None"
+        },
+        {
+          "frame": 1392,
+          "ms": 19.767,
+          "cabin": "True",
+          "station": "5",
+          "key": "None"
+        },
+        {
+          "frame": 25,
+          "ms": 19.356,
+          "cabin": "False",
+          "station": "0",
+          "key": "None"
+        }
+      ],
+      "fullMinute": true
+    },
+    "inCabin": {
+      "frames": 2686,
+      "medianMs": 16.67,
+      "p95Ms": 17.262,
+      "p99Ms": 17.632,
+      "maxMs": 24.006,
+      "slowest1pctMeanMs": 18.42,
+      "over25": 0,
+      "over33": 0,
+      "over50": 0
+    },
+    "inFlight": {
+      "frames": 914,
+      "medianMs": 16.668,
+      "p95Ms": 17.259,
+      "p99Ms": 17.798,
+      "maxMs": 23.617,
+      "slowest1pctMeanMs": 18.914,
+      "over25": 0,
+      "over33": 0,
+      "over50": 0
+    },
+    "checks": {
+      "visited": true,
+      "solved": true,
+      "powered": true,
+      "aligned": true,
+      "folded": true,
+      "regroup": true,
+      "cooldown": true,
+      "returnedCockpit": true,
+      "noReset": true,
+      "noDeath": true,
+      "fullMinute": true
+    },
+    "traceSha256": "93c053feaef8d90e4bc9b5a52e1519b187f1bf2371297eb84a0071bb469b02ec"
+  },
+  "timeFlight": {
+    "frames": 3600,
+    "seededDamage": false,
+    "cabinTransitions": [
+      [
+        0,
+        "False"
+      ]
+    ],
+    "cockpitTransitions": [
+      [
+        0,
+        "False"
+      ],
+      [
+        243,
+        "True"
+      ],
+      [
+        2050,
+        "False"
+      ]
+    ],
+    "stations": [
+      [
+        0,
+        0
+      ]
+    ],
+    "cabinFrames": {},
+    "solvedFirstAndFrames": {},
+    "repairs": [
+      [
+        0,
+        0
+      ]
+    ],
+    "heals": {
+      "hull": [],
+      "engine": [],
+      "weapon": []
+    },
+    "power": [
+      [
+        0,
+        0
+      ]
+    ],
+    "aligned": [
+      [
+        0,
+        "False"
+      ]
+    ],
+    "folds": [
+      [
+        0,
+        0
+      ]
+    ],
+    "jumpsMeters": [],
+    "cooldownPeak": 0.0,
+    "regroupPeak": 0.0,
+    "incomingFrames": 1533,
+    "pausedFrames": 0,
+    "deadFrames": 0,
+    "comebackFrames": 0,
+    "wonFrames": 0,
+    "unfocusedFrames": 0,
+    "restarts": 0,
+    "peakRolls": 0,
+    "peakMissiles": 0,
+    "peakLetters": 0,
+    "timing": {
+      "wallSec": 60.007341,
+      "wallFps": 59.993,
+      "frames": 3600,
+      "medianMs": 16.674,
+      "p95Ms": 17.223,
+      "p99Ms": 17.592,
+      "maxMs": 23.872,
+      "slowest1pctMeanMs": 18.221,
+      "over25": 0,
+      "over33": 0,
+      "over50": 0,
+      "worstIntervals": [
+        {
+          "frame": 257,
+          "ms": 23.872,
+          "cabin": "False",
+          "station": "0",
+          "key": "None"
+        },
+        {
+          "frame": 3260,
+          "ms": 19.288,
+          "cabin": "False",
+          "station": "0",
+          "key": "None"
+        },
+        {
+          "frame": 629,
+          "ms": 19.15,
+          "cabin": "False",
+          "station": "0",
+          "key": "None"
+        },
+        {
+          "frame": 68,
+          "ms": 18.958,
+          "cabin": "False",
+          "station": "0",
+          "key": "None"
+        },
+        {
+          "frame": 246,
+          "ms": 18.939,
+          "cabin": "False",
+          "station": "0",
+          "key": "None"
+        }
+      ],
+      "fullMinute": true
+    },
+    "inCabin": {},
+    "inFlight": {
+      "frames": 3600,
+      "medianMs": 16.674,
+      "p95Ms": 17.223,
+      "p99Ms": 17.592,
+      "maxMs": 23.872,
+      "slowest1pctMeanMs": 18.221,
+      "over25": 0,
+      "over33": 0,
+      "over50": 0
+    },
+    "traceSha256": "16c6d5466a423a353f60fa48a3d02f638f82557f21179d0a3b365647500c3f61"
+  },
+  "flightAssemblySha256": "da3ed2d723e90b8f9425cef527b41822bc0cdfd6a518171652e8533d1f76c118",
+  "filmSha256": "ef13c8b1afa5e4df7d35ba5aed3307a405353b90ee54789b7b0cfa30839df859"
+}

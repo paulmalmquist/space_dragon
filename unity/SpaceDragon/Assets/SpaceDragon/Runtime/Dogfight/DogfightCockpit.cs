@@ -72,7 +72,7 @@ namespace SpaceDragon.Dogfight
             bool was = seat.Active;
             seat.Step(dt, SeatAvailable, ReducedMotion);
             if (was && !seat.Active) SwitchCockpitTargets(false);
-            if (was || seat.Active || seat.Blend > 0)
+            if (!CabinActive && (was || seat.Active || seat.Blend > 0))
                 sound.Combat?.CabinTone(seat.Active && sound.Realistic && sound.SoundEnabled);
             HideExterior(seat.Blend > .29f);
         }
