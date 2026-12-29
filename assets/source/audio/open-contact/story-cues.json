@@ -265,7 +265,7 @@
   },
   {
    "id": "streak",
-   "why": "The pod crossing the sky: a rising rush that passes overhead from left to right.",
+   "why": "One left-to-right rush crossing the house before the impact, with room for speech afterwards.",
    "rate": 32000,
    "channels": 2,
    "frames": 181055,
@@ -273,41 +273,48 @@
    "layers": [
     {
      "src": "../../open-play/raw/oga-air-whoosh.wav",
-     "len": 5.66,
-     "rate": 0.9,
+     "at": 0.87,
+     "len": 0.76,
+     "rate": 1.07,
      "pan": -0.5,
-     "read_from": "assets/source/audio/open-play/raw/listen/oga-air-whoosh.ogg"
+     "af": "asoftclip=type=tanh:threshold=0.18",
+     "fade": [
+      0.2,
+      0.35
+     ],
+     "read_from": "assets/source/audio/open-play/raw/oga-air-whoosh.wav"
     },
     {
-     "src": "../../open-cockpit/raw/oga-sci-fi-sounds--spaceEngineLarge_000.ogg",
-     "len": 3.4,
-     "rate": 0.75,
+     "src": "../../open-play/raw/oga-air-whoosh.wav",
+     "at": 0.96,
+     "len": 0.79,
+     "rate": 0.88,
      "pan": 0.5,
-     "delay": 1.8,
-     "gain": -8,
+     "delay": 0.25,
+     "af": "asoftclip=type=tanh:threshold=0.18",
      "fade": [
-      0.8,
-      1.2
+      0.39,
+      0.32
      ],
-     "read_from": "assets/source/audio/open-cockpit/raw/oga-sci-fi-sounds--spaceEngineLarge_000.ogg"
+     "read_from": "assets/source/audio/open-play/raw/oga-air-whoosh.wav"
     }
    ],
    "original_rms_db": -24.387,
-   "gain_db": -5.48,
+   "gain_db": 1.62,
    "original_sha256": "eb866a98749c6febff81e67308e726f52e434068a7ebb5781cea411935225c2d",
-   "sha256": "cef0a81b2e5d010be778972e631be619e18634cd6bf06a3ab9722b5f424ad7c0",
+   "sha256": "6f7fb8e6a3f951c59bc273cef18ff9aa74eeb1d547b94f22797167fcabd52f2f",
    "measured": {
     "seconds": 5.66,
     "channels": 2,
     "peak": 0.5,
-    "rms_db": -18.91,
-    "loudest_50ms_db": -13.42,
+    "rms_db": -26.0,
+    "loudest_50ms_db": -15.78,
     "energy_low_mid_high": [
-     0.887,
-     0.095,
-     0.018
+     0.391,
+     0.46,
+     0.149
     ],
-    "onset_ms": 146.9
+    "onset_ms": 87.5
    }
   },
   {

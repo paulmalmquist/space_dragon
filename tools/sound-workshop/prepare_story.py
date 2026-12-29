@@ -49,11 +49,14 @@ RECIPE = [
      "layers": [
          {"src": "oga-park-wind.wav", "at": 30.0, "len": 9.7, "pan": -.4},
          {"src": "oga-park-wind.wav", "at": 80.0, "len": 9.7, "pan": .4, "gain": -1}]},
-    {"id": "streak", "ch": 2, "len": 5.66, "attack": .4, "release": 1.5,
-     "why": "The pod crossing the sky: a rising rush that passes overhead from left to right.",
+    # Crash() moves the pod for .95 s. Preserve the existing pack slot, but finish the pass before landing.
+    {"id": "streak", "ch": 2, "len": 5.66, "attack": .09, "release": .05,
+     "why": "One left-to-right rush crossing the house before the impact, with room for speech afterwards.",
      "layers": [
-         {"src": P + "oga-air-whoosh.wav", "len": 5.66, "rate": .9, "pan": -.5},
-         {"src": K + "oga-sci-fi-sounds--spaceEngineLarge_000.ogg", "len": 3.4, "rate": .75, "pan": .5, "delay": 1.8, "gain": -8, "fade": [.8, 1.2]}]},
+         {"src": P + "oga-air-whoosh.wav", "at": .87, "len": .76, "rate": 1.07, "pan": -.5,
+          "af": "asoftclip=type=tanh:threshold=0.18", "fade": [.2, .35]},
+         {"src": P + "oga-air-whoosh.wav", "at": .96, "len": .79, "rate": .88, "pan": .5, "delay": .25,
+          "af": "asoftclip=type=tanh:threshold=0.18", "fade": [.39, .32]}]},
     {"id": "whump", "ch": 2, "len": 4.42, "attack": .001, "release": 2.5,
      "why": "The pod hits the ground: a deep thump, a metal knock and the ground settling.",
      "layers": [
