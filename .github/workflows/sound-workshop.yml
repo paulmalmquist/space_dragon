@@ -61,7 +61,7 @@ jobs:
           git config user.name "sound-workshop"
           git config user.email "sound-workshop@users.noreply.github.com"
           git add assets/source/audio/open-flight
-          if [ -d assets/source/audio/open-combat ]; then git add assets/source/audio/open-combat; fi
+          for set in assets/source/audio/open-*/; do git add "$set"; done
           if git diff --cached --quiet; then echo "Nothing new"; exit 0; fi
           git commit -m "Sound workshop: recordings and receipt from run ${{ github.run_id }}"
           git pull --rebase origin "${GITHUB_REF#refs/heads/}"
