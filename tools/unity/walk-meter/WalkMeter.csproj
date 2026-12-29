@@ -24,6 +24,7 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <Compile Include="$(Story)/../Family/*.cs" Link="Family/%(Filename)%(Extension)" />
     <Compile Include="$(Story)/*.cs" Link="Story/%(Filename)%(Extension)" />
     <Compile Include="../dogfight-statetest/Shim/UnityMathShim.cs" Link="Shim/UnityMathShim.cs" />
     <Compile Include="../contact-compile/InputShape.cs" Link="Shim/InputShape.cs" />

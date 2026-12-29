@@ -8,6 +8,7 @@
     <Runtime>../../../unity/SpaceDragon/Assets/SpaceDragon/Runtime</Runtime>
   </PropertyGroup>
   <ItemGroup>
+    <Compile Include="$(Runtime)/Family/*.cs" Link="Family/%(Filename)%(Extension)" />
     <Compile Include="$(Runtime)/Story/*.cs" Link="Story/%(Filename)%(Extension)" />
     <Compile Include="$(Runtime)/FirstContactProgress.cs;$(Runtime)/ContactBlocks.cs" />
     <Compile Include="../walk-meter/Shim/*.cs" Link="Shim/%(Filename)%(Extension)" />

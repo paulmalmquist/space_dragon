@@ -1,14 +1,17 @@
-"""Pack the KINSHIP chapter actors for Dogfight. Requires Python 3.10+ and NumPy.
+"""Pack the shared Tripo cast for Dogfight and The Hum with Python 3.10+ and NumPy.
 
-Run python tools/tripo/cabin-crew.py PATH_TO_KINSHIP/unity/SpaceDragon/StoryData
-from this checkout. The input is revision 29bf6206. See StoryData/NOTICE.md
-and assets/game/characters/tripo-v1/PROVENANCE.json there for attribution.
+Run python tools/tripo/cabin-crew.py to pack the current StoryData checkout.
+Use --check to verify both outputs without writing. An optional StoryData input
+path and --verify-kinship allow comparison with the original 29bf6206 sources.
+See StoryData/NOTICE.md and assets/game/characters/tripo-v1/PROVENANCE.json.
 
 SCC1 carries the fully dressed chapter actors with their original skeleton,
 suit palette and textures. It restores jaw profiles from the same checkout's
 Tripo v1 meshes, adjusts skinning and facial normals, fits the eyes and tucks
 the suit neck insert beneath the animated seal. Expression channels are kept.
 The six shared suit maps live once in paul.bytes. No motion clips are packed.
+HOM1 contains only the body, reveal and speech differences needed by The Hum.
+Each sidecar is bound to the exact SCC1 bytes it extends by SHA-256.
 Use --lighting for a separate visibility pass on the packed SCC1 actors.
 This requires Pillow and embreex 4.4.0.post1 alongside NumPy.
 """
@@ -21,8 +24,9 @@ import struct
 import numpy as np
 
 
-DEST = (Path(__file__).resolve().parents[2] / "unity/SpaceDragon/Assets/SpaceDragon"
-        / "Runtime/Dogfight/Resources/TripoCrew")
+PROJECT = Path(__file__).resolve().parents[2] / "unity/SpaceDragon"
+DATA = PROJECT / "StoryData"
+DEST = PROJECT / "Assets/SpaceDragon/Runtime/Dogfight/Resources/TripoCrew"
 MAPS = ("_c.jpg", "_n.jpg", "_m.png")
 SOURCE = {
     "paul": "be0fded7c9825e4599b3e05b121160e01eb8022ae4d7a09f096b7c6e8f4546e2",
@@ -34,9 +38,9 @@ SOURCE = {
 }
 
 
-def source(folder, key, names):
+def source(folder, key, names, verify_kinship):
     chunks = [(folder / item).read_bytes() for item in names]
-    if hashlib.sha256(b"".join(chunks)).hexdigest() != SOURCE[key]:
+    if verify_kinship and hashlib.sha256(b"".join(chunks)).hexdigest() != SOURCE[key]:
         raise ValueError(f"Unexpected KINSHIP source for {key}")
     return chunks
 
@@ -281,10 +285,52 @@ def tuck_liner(joints, face, gear, weave):
 
 
 
-def actor(folder, name, common):
+def home(shared, fields, worn, distances, fit, visible, face, growth):
+    """Story-only streams. Body and head have independent zero-based indices.
+
+    The WEAR order is the reveal order. Vertices at the neckline belong to
+    both meshes, so each receives its own copy of the suitFit displacement.
+    Original head vertices precede the new eye grids in SCC1.
+    """
+    out = io.BytesIO()
+    out.write(b"HOM1" + hashlib.sha256(shared).digest())
+    body, indices = np.unique(worn, return_inverse=True)
+    out.write(struct.pack("<i", len(body)))
+    for field in fields:
+        out.write(field[body].tobytes())
+    out.write(struct.pack("<i", len(worn)))
+    out.write(indices.astype("<u2").tobytes())
+    out.write(distances.tobytes())
+
+    def sparse(ids, values):
+        out.write(struct.pack("<i", len(ids)))
+        out.write(ids.astype("<u2").tobytes())
+        out.write(values.astype("<f4", copy=False).tobytes())
+
+    original, offsets = fit
+    for vertices in (body, visible):
+        lookup = np.full(len(fields[0]), -1, dtype=int)
+        lookup[vertices] = np.arange(len(vertices))
+        ids = lookup[original]
+        selected = ids >= 0
+        sparse(ids[selected], offsets[selected])
+
+    # cabin_eyes darkens the teeth for silent pilots. Restore just those
+    # texels during speech, leaving the new cornea and lid atlas untouched.
+    uv = fields[3][visible]
+    changed = np.flatnonzero(np.any(uv != face[3][:len(visible)], axis=1))
+    sparse(changed, uv[changed])
+    for values in growth:
+        out.write(struct.pack("<i", len(values)))
+        out.write(values.tobytes())
+    return out.getvalue()
+
+
+def actor(folder, name, common, verify_kinship=False):
     prefix = "tripo_" + name
     body, wear, suit, *pictures = source(folder, name, [
-        prefix + ".sdm", prefix + ".wear", name + ".suit", *(prefix + s for s in MAPS)])
+        prefix + ".sdm", prefix + ".wear", name + ".suit", *(prefix + s for s in MAPS)],
+        verify_kinship)
     person = Reader(body, b"SDM3")
     joints = {}
     poses = []
@@ -309,30 +355,45 @@ def actor(folder, name, common):
     # head section, including eyes, hair and the seal around the collar.
     clothes = Reader(wear, b"WEAR")
     worn = clothes.array("<u2", clothes.integer())
-    if not np.array_equal(np.sort(worn), np.sort(sections["body"])):
+    distances = clothes.array("<f4", len(worn) // 3)
+    if (len(worn) % 3 or clothes.read(1) or not np.isfinite(distances).all()
+            or np.any(np.diff(distances) < 0)):
+        raise ValueError("Invalid wardrobe reveal distances")
+    if not np.array_equal(np.sort(worn.view("V6")), np.sort(sections["body"].view("V6"))):
         raise ValueError("Body and wardrobe disagree")
     visible, head = np.unique(sections["head"], return_inverse=True)
     lookup = np.full(count, -1, dtype=int)
     lookup[visible] = np.arange(len(visible))
     face = [a[visible] for a in fields]
     shapes = {}
+    fit = None
     for _ in range(person.integer()):
         label, n = person.text(), person.integer()
-        indices = lookup[person.array("<u2", n)]
+        original = person.array("<u2", n)
+        indices = lookup[original]
         delta = person.array("<f4", n, 3)
         keep = indices >= 0
         if label == "suitFit":
+            fit = original, delta
             face[0][indices[keep]] += delta[keep]
         else:
             shapes[label] = (indices[keep], delta[keep])
+    if fit is None:
+        raise ValueError(f"Missing suitFit on {name}")
     fit_face(folder, name, joints, face, head, visible, count)
     clothing = Reader(suit, b"SUIT")
     count, groups = clothing.integer(), clothing.integer()
+    if groups != 3:
+        raise ValueError(f"Expected three suit sections for {name}")
     gear = clothing.vertices(count)
     parts = []
+    growth = []
     for _ in range(groups):
         indices = clothing.array("<i4", clothing.integer())
-        clothing.seek(4 * (len(indices) // 3), 1)  # growth distances
+        values = clothing.array("<f4", len(indices) // 3)
+        if not np.isfinite(values).all() or np.any(np.diff(values) < 0):
+            raise ValueError(f"Invalid suit reveal order for {name}")
+        growth.append(values)
         parts.append(indices)
 
     tuck_liner(joints, face, gear, parts[0])
@@ -351,12 +412,15 @@ def actor(folder, name, common):
     triangles = (head.size + eyes.size + sum(len(p) for p in parts)) // 3
     print(f"{name:5}  {len(joints)} bones  {len(shapes)} shapes  {len(face[0]) + count} vertices  "
           f"{triangles} triangles  {out.tell()} bytes")
-    return out.getvalue()
+    shared = out.getvalue()
+    return shared, home(shared, fields, worn, distances, fit, visible, face, growth)
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("story_data", type=Path, nargs="?")
+    parser.add_argument("story_data", type=Path, nargs="?", default=DATA)
+    parser.add_argument("--verify-kinship", action="store_true",
+                        help="require the pinned KINSHIP 29bf6206 source hashes")
     parser.add_argument("--lighting", action="store_true", help="bake only the separate light streams")
     parser.add_argument("--check", action="store_true", help="verify existing exports without writing")
     args = parser.parse_args()
@@ -373,20 +437,22 @@ def main():
             else:
                 path.write_bytes(data)
         return
-    if not args.story_data:
-        parser.error("story_data is required for packing actors")
-    shared = source(args.story_data, "common", [p+s for p in ("weave", "armor") for s in MAPS])
+    shared = source(args.story_data, "common", [p+s for p in ("weave", "armor") for s in MAPS],
+                    args.verify_kinship)
     if not args.check:
         DEST.mkdir(parents=True, exist_ok=True)
+        DATA.mkdir(parents=True, exist_ok=True)
     for name in SOURCE:
         if name == "common":
             continue
-        data = actor(args.story_data, name, b"".join(map(block, shared)) if name == "paul" else b"")
-        path = DEST / (name + ".bytes")
-        if args.check:
-            if path.read_bytes() != data:
-                raise ValueError(f"Stale export for {name}")
-        else:
+        common = b"".join(map(block, shared)) if name == "paul" else b""
+        packed, sidecar = actor(args.story_data, name, common, args.verify_kinship)
+        for path, data in ((DEST / (name + ".bytes"), packed),
+                           (DATA / ("tripo_" + name + ".home"), sidecar)):
+            if path.is_file() and path.read_bytes() == data:
+                continue
+            if args.check:
+                raise ValueError(f"Missing or stale export: {path}")
             path.write_bytes(data)
 
 

@@ -20,9 +20,21 @@ namespace SpaceDragon.FirstContact.Tests
         private readonly Vector3[] skin, normal; private readonly BoneWeight[] weight; private readonly Matrix4x4[] bind, now;
 
         /// <summary>`partOf` says which part a bone belongs to, or -1 for none.</summary>
-        private Skin(StoryRig rig, Func<string, int, int> partOf)
+        private Skin(StoryRig rig, Func<string, int, int> partOf, bool wholeBody = false)
         {
-            this.rig = rig; var mesh = rig.skin.sharedMesh; var all = mesh.vertices; var normals = mesh.normals; var weights = mesh.boneWeights; bind = mesh.bindposes; now = new Matrix4x4[bind.Length];
+            // The shared actors wear a separate body on the same skeleton as the face.
+            // Older actors have both parts in a single mesh.
+            this.rig = rig;
+            var mesh = (rig.clothing ?? rig.skin).sharedMesh;
+            var all = mesh.vertices; var normals = mesh.normals; var weights = mesh.boneWeights;
+            if (wholeBody && mesh != rig.skin.sharedMesh)
+            {
+                var head = rig.skin.sharedMesh;
+                all = all.Concat(head.vertices).ToArray();
+                normals = normals.Concat(head.normals).ToArray();
+                weights = weights.Concat(head.boneWeights).ToArray();
+            }
+            bind = mesh.bindposes; now = new Matrix4x4[bind.Length];
             var of = rig.Bones.Select((bone, i) => partOf(bone.name, i)).ToArray(); var mine = new List<int>(); var parts = new List<int>();
             for (int i = 0; i < all.Length; i++)
             {
@@ -41,7 +53,7 @@ namespace SpaceDragon.FirstContact.Tests
             string side = left ? "Bip01 L " : "Bip01 R ", finger = side + "Finger";
             return new Skin(rig, (bone, _) => bone == side + "Hand" ? 0 : bone.StartsWith(finger, StringComparison.Ordinal) ? 1 + (bone[finger.Length] - '0') : -1);
         }
-        public static Skin Body(StoryRig rig) => new Skin(rig, (_, i) => i);
+        public static Skin Body(StoryRig rig) => new Skin(rig, (_, i) => i, true);
 
         /// <summary>Puts every point where it is on this frame.</summary>
         public Skin Read()

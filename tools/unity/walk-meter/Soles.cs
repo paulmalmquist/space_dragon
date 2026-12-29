@@ -20,7 +20,7 @@ namespace SpaceDragon.FirstContact.Tests
         public Soles(StoryRig rig)
         {
             scale = rig.leg / .8f;
-            var mesh = rig.skin.sharedMesh; var skin = mesh.vertices; var weights = mesh.boneWeights;
+            var mesh = (rig.clothing ?? rig.skin).sharedMesh; var skin = mesh.vertices; var weights = mesh.boneWeights;
             for (int foot = 0; foot < 2; foot++)
                 for (int part = 0; part < 2; part++)
                 {

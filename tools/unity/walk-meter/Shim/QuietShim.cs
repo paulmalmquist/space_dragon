@@ -2,6 +2,7 @@
 // sound, fog, screen text and buttons. These accept what the story tells them and do nothing.
 using System;
 using System.Collections.Generic;
+using System.IO;
 using UnityEngine.Rendering;
 
 namespace UnityEngine
@@ -57,7 +58,12 @@ namespace UnityEngine
 
     public static class QualitySettings { public static SkinWeights skinWeights; public static AnisotropicFiltering anisotropicFiltering; public static float shadowDistance; }
 
-    public sealed class Shader : Object { public static Shader Find(string name) => new Shader { name = name }; public static int PropertyToID(string name) => name.GetHashCode(); }
+    public sealed class Shader : Object
+    {
+        public static Shader Find(string name) => new Shader { name = name };
+        public static int PropertyToID(string name) => name.GetHashCode();
+        public int FindPropertyIndex(string slot) => name == "CabinPortrait" && (slot == "_Story" || slot == "_PortraitId") ? 0 : -1;
+    }
     public sealed class MaterialPropertyBlock { public void CopySHCoefficientArraysFrom(SphericalHarmonicsL2[] all) { } }
     /// <summary>Remembers what it was given, so storyboard.mjs can draw the scene. The meter never looks.</summary>
     public sealed class Material : Object
@@ -67,6 +73,7 @@ namespace UnityEngine
         public readonly Dictionary<string, Color> Colors = new Dictionary<string, Color>();
         public readonly Dictionary<string, float> Numbers = new Dictionary<string, float>();
         public readonly Dictionary<string, Vector2> Scales = new Dictionary<string, Vector2>();
+        private readonly Dictionary<string, Vector2> offsets = new Dictionary<string, Vector2>();
         public Shader shader = new Shader { name = "Quiet/Lit" };
         public int renderQueue;
         public Material() { }
@@ -78,8 +85,10 @@ namespace UnityEngine
             foreach (var one in from.Colors) Colors[one.Key] = one.Value;
             foreach (var one in from.Numbers) Numbers[one.Key] = one.Value;
             foreach (var one in from.Scales) Scales[one.Key] = one.Value;
+            foreach (var one in from.offsets) offsets[one.Key] = one.Value;
         }
         public Material(Shader from) { shader = from; }
+        public bool HasProperty(string slot) => shader.FindPropertyIndex(slot) >= 0;
         public bool IsKeywordEnabled(string word) => words.Contains(word);
         public void EnableKeyword(string word) => words.Add(word);
         public void SetTexture(string slot, Texture picture) => Pictures[slot] = picture;
@@ -87,7 +96,8 @@ namespace UnityEngine
         public void SetFloat(string slot, float value) => Numbers[slot] = value;
         public void SetVector(string slot, Vector4 value) { }
         public void SetTextureScale(string slot, Vector2 value) => Scales[slot] = value;
-        public void SetTextureOffset(string slot, Vector2 value) { }
+        public void SetTextureOffset(string slot, Vector2 value) => offsets[slot] = value;
+        public Vector2 GetTextureOffset(string slot) => offsets.TryGetValue(slot, out var value) ? value : Vector2.zero;
     }
 
     public class Texture : Object { public int width = 1, height = 1, anisoLevel; public FilterMode filterMode; public TextureWrapMode wrapMode; }
@@ -112,13 +122,32 @@ namespace UnityEngine
     }
     public static class ImageConversion
     {
-        public static bool LoadImage(Texture2D picture, byte[] bytes, bool forget) => true;
+        public static bool LoadImage(this Texture2D picture, byte[] bytes, bool forget) => bytes != null && bytes.Length > 0;
         public static byte[] EncodeToJPG(Texture2D picture, int quality) => Array.Empty<byte>();
     }
     public static class ScreenCapture { public static Texture2D CaptureScreenshotAsTexture() => new Texture2D(1, 1); public static void CaptureScreenshot(string file) { } }
     public static class SystemInfo { public static string graphicsDeviceName => "none"; }
     public static class Screen { public static int width => 1280; public static int height => 720; }
-    public static class Resources { public static T Load<T>(string path) where T : Object, new() => new T { name = path }; }
+    public sealed class TextAsset : Object { public byte[] bytes; }
+    public static class Resources
+    {
+        public static T Load<T>(string path) where T : Object
+        {
+            if (typeof(T) == typeof(Texture2D)) return new Texture2D(1, 1) { name = path } as T;
+            if (typeof(T) != typeof(TextAsset))
+            {
+                var asset = Activator.CreateInstance<T>();
+                asset.name = path;
+                return asset;
+            }
+            // Use the same SCC1 actor and vertex lighting files that Unity imports.
+            var file = Path.Combine(Application.dataPath, "SpaceDragon/Runtime/Dogfight/Resources", path + ".bytes");
+            if (!File.Exists(file)) return null;
+            return new TextAsset { name = path, bytes = File.ReadAllBytes(file) } as T;
+        }
+
+        public static void UnloadAsset(Object asset) { }
+    }
 
     public sealed class Camera : Behaviour
     {

@@ -202,6 +202,7 @@ namespace UnityEngine
         public Vector4[] tangents;
         public Vector2[] uv;
         public Color[] colors;
+        public Color32[] colors32;
         public BoneWeight[] boneWeights;
         public Matrix4x4[] bindposes;
         public int subMeshCount = 1;
@@ -226,6 +227,10 @@ namespace UnityEngine
         public void SetVertices(Vector3[] all) => vertices = all;
         public void SetNormals(List<Vector3> all) => normals = all.ToArray();
         public void SetUVs(int channel, List<Vector2> all) { if (channel == 0) uv = all.ToArray(); }
+        public void SetUVs(int channel, Vector3[] all)
+        {
+            if (all.Length != vertexCount) throw new ArgumentException("One UV per vertex is required.");
+        }
         public void SetUVs(int channel, List<Vector4> all) { }
         public void SetColors(List<Color> all) => colors = all.ToArray();
         public void SetTriangles(List<int> all, int part, bool calculateBounds = true) => faces[part] = all.ToArray();

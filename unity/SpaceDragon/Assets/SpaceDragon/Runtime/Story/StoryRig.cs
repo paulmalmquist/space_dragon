@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using SpaceDragon.Family;
 using UnityEngine;
 using UnityEngine.Rendering;
 
@@ -92,7 +93,11 @@ namespace SpaceDragon.FirstContact
         private readonly int[][] fingersL, fingersR;
 
         public readonly string wardrobe;
-        public StoryRig(string name, string body, StoryMotion motion, Transform parent, Material[] looks, int seed, string wardrobe = null)
+        public readonly FamilyFigure figure;
+        public readonly SkinnedMeshRenderer clothing;
+        internal readonly StoryWardrobe costume;
+        private readonly Material iris;
+        public StoryRig(string name, string body, StoryMotion motion, Transform parent, Material[] looks, int seed, string wardrobe = null, StoryPaint paint = null)
         {
             this.wardrobe = wardrobe;
             breathPhase = seed * 2.39996f;
@@ -100,17 +105,19 @@ namespace SpaceDragon.FirstContact
             this.name = name; this.motion = motion; dice = new System.Random(seed);
             root = new GameObject("Story." + name).transform;
             root.SetParent(parent, false);
-            var file = new StoryFiles.Reader(StoryFiles.Bytes(body), "SDM3");
-            int count = file.One<int>();
+            if (wardrobe != null) figure = FamilyFigure.For(name.ToLowerInvariant());
+            var file = figure == null ? new StoryFiles.Reader(StoryFiles.Bytes(body), "SDM3") : null;
+            int count = figure != null ? figure.Joints.Count : file.One<int>();
             names = new string[count]; bone = new Transform[count]; rest = new Quaternion[count];
             stand = new Quaternion[count]; place = new Vector3[count]; home = new Vector3[count];
             var bind = new Matrix4x4[count];
             for (int i = 0; i < count; i++)
             {
-                names[i] = file.Text();
-                int above = file.One<short>();
-                var at = file.One<Vector3>();
-                var turn = file.One<Quaternion>();
+                var joint = figure == null ? default : figure.Joints[i];
+                names[i] = file == null ? joint.Name : file.Text();
+                int above = file == null ? joint.Parent : file.One<short>();
+                var at = file == null ? joint.Position : file.One<Vector3>();
+                var turn = file == null ? joint.Rotation : file.One<Quaternion>();
                 bone[i] = new GameObject(names[i]).transform;
                 bone[i].SetParent(above < 0 ? root : bone[above], false);
                 bone[i].localPosition = at; bone[i].localRotation = turn;
@@ -119,9 +126,21 @@ namespace SpaceDragon.FirstContact
                 place[i] = above < 0 ? at : place[above] + stand[above] * at;
                 bind[i] = Matrix4x4.TRS(place[i], stand[i], Vector3.one).inverse;
             }
-            var mesh = ReadSkin(file, name, bind, out int[] order);
-            skin = Wear(mesh, looks);
-            height = mesh.bounds.max.y;
+            if (figure == null)
+            {
+                skin = clothing = Wear(ReadSkin(file, name, bind, out _), looks);
+                height = skin.sharedMesh.bounds.max.y;
+            }
+            else
+            {
+                costume = new StoryWardrobe(figure, wardrobe, bind, paint);
+                var fabric = paint.Textured(name + ".clothes", costume.model.Maps, 0, .78f, .72f);
+                clothing = Wear(costume.body, new[] { fabric });
+                var portrait = paint.Portrait(figure, costume.model.Maps, fabric, out iris);
+                skin = Wear(costume.model.Head, new[] { portrait, iris });
+                height = figure.Height;
+            }
+            var mesh = skin.sharedMesh;
             for (int i = 0; i < mesh.blendShapeCount; i++) shape[mesh.GetBlendShapeName(i)] = i;
             for (int i = 0; i < mouthShape.Length; i++) mouthShape[i] = shape.TryGetValue(StoryVoice.Shapes[i], out int s) ? s : -1;
 
@@ -157,6 +176,33 @@ namespace SpaceDragon.FirstContact
         private static Mesh ReadSkin(StoryFiles.Reader file, string name, Matrix4x4[] bind, out int[] submeshes)
         {
             int count = file.One<int>(), parts = file.One<int>();
+            var mesh = ReadVertices(file, name, bind, count);
+            mesh.subMeshCount = parts;
+            submeshes = new int[parts];
+            for (int i = 0; i < parts; i++)
+            {
+                file.Text();
+                submeshes[i] = file.One<int>();
+                mesh.SetIndices(file.Many<ushort>(submeshes[i]), MeshTopology.Triangles, i, false);
+            }
+            mesh.RecalculateBounds();
+            int shapes = file.One<int>();
+            var moved = new Vector3[count];
+            for (int i = 0; i < shapes; i++)
+            {
+                string label = file.Text();
+                int hits = file.One<int>();
+                var where = file.Many<ushort>(hits);
+                var by = file.Many<Vector3>(hits);
+                Array.Clear(moved, 0, count);
+                for (int k = 0; k < hits; k++) moved[where[k]] = by[k];
+                mesh.AddBlendShapeFrame(label, 100, moved, null, null);
+            }
+            return mesh;
+        }
+
+        internal static Mesh ReadVertices(StoryFiles.Reader file, string name, Matrix4x4[] bind, int count)
+        {
             var mesh = new Mesh { name = name };
             mesh.vertices = file.Many<Vector3>(count);
             var small = file.Many<Small4>(count);
@@ -183,27 +229,6 @@ namespace SpaceDragon.FirstContact
                 };
             mesh.boneWeights = weights;
             mesh.bindposes = bind;
-            mesh.subMeshCount = parts;
-            submeshes = new int[parts];
-            for (int i = 0; i < parts; i++)
-            {
-                file.Text();
-                submeshes[i] = file.One<int>();
-                mesh.SetIndices(file.Many<ushort>(submeshes[i]), MeshTopology.Triangles, i, false);
-            }
-            mesh.RecalculateBounds();
-            int shapes = file.One<int>();
-            var moved = new Vector3[count];
-            for (int i = 0; i < shapes; i++)
-            {
-                string label = file.Text();
-                int hits = file.One<int>();
-                var where = file.Many<ushort>(hits);
-                var by = file.Many<Vector3>(hits);
-                Array.Clear(moved, 0, count);
-                for (int k = 0; k < hits; k++) moved[where[k]] = by[k];
-                mesh.AddBlendShapeFrame(label, 100, moved, null, null);
-            }
             return mesh;
         }
 

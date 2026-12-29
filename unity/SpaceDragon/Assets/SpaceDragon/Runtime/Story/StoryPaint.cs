@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using UnityEngine;
+using SpaceDragon.Family;
 
 namespace SpaceDragon.FirstContact
 {
@@ -36,13 +37,51 @@ namespace SpaceDragon.FirstContact
 
         /// <summary>Color, bumps and shine, all from pictures.</summary>
         public Material Textured(string color, string bumps, string shine, float smooth = 1, float bump = 1)
+            => Textured(color, new[] { StoryFiles.Picture(color), StoryFiles.Picture(bumps, true),
+                StoryFiles.Picture(shine, true) }, 0, smooth, bump);
+
+        private Texture2D[] suitMaps;
+        public Material SuitSurface(string name, int offset, float bump)
+        {
+            suitMaps ??= FamilyFigure.SuitMaps(item => Own(item));
+            return Textured(name, suitMaps, offset, 1, bump);
+        }
+
+        public Material Portrait(FamilyFigure figure, Texture2D[] maps, Material fabric, out Material eyes)
+        {
+            var iris = Own(figure.IrisMap());
+            var shader = Resources.Load<Shader>("CabinPortrait");
+            if (shader != null && shader.FindPropertyIndex("_Story") >= 0)
+            {
+                Material Surface(string label, float kind, Texture2D image)
+                {
+                    var mat = Own(new Material(shader) { name = figure.Id + label });
+                    mat.SetFloat("_Story", 1);
+                    mat.SetFloat("_Kind", kind);
+                    mat.SetTexture("_BaseMap", image);
+                    return mat;
+                }
+                eyes = Surface(".eyes", 3, iris);
+                var head = Surface(".head", 0, maps[0]);
+                head.SetTexture("_SurfaceNormal", maps[1]);
+                head.SetTexture("_SurfaceData", maps[2]);
+                figure.SetPortrait(head);
+                return head;
+            }
+            // Older render pipelines have only the cabin's station lighting.
+            // Use the house lights for the same maps and corneas in those builds.
+            eyes = Flat(figure.Id + ".eyes", Color.white, .54f, 0, iris);
+            return fabric;
+        }
+
+        public Material Textured(string color, Texture2D[] maps, int offset, float smooth, float bump)
         {
             var paint = Own(new Material(skin) { name = color });
-            paint.SetTexture("_BaseMap", StoryFiles.Picture(color));
+            paint.SetTexture("_BaseMap", maps[offset]);
             paint.SetColor("_BaseColor", Color.white);
-            paint.SetTexture("_BumpMap", StoryFiles.Picture(bumps, true));
+            paint.SetTexture("_BumpMap", maps[offset + 1]);
             paint.SetFloat("_BumpScale", bump);
-            paint.SetTexture("_MetallicGlossMap", StoryFiles.Picture(shine, true));
+            paint.SetTexture("_MetallicGlossMap", maps[offset + 2]);
             paint.SetFloat("_Smoothness", smooth);
             paint.SetFloat("_Metallic", 0);
             paint.SetTextureScale("_BaseMap", Vector2.one); paint.SetTextureOffset("_BaseMap", Vector2.zero);

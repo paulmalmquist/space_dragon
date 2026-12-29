@@ -21,14 +21,11 @@ namespace SpaceDragon.FirstContact
             StoryRig Actor(string name, string original, string head, int seed)
             {
                 var id = name.ToLowerInvariant();
-                string model = "tripo_" + id;
-                // Older player data still has the original actors. Only pair a
-                // replacement mesh with the clothing order authored for it.
-                if (!StoryFiles.Has(model + ".sdm") || !StoryFiles.Has(model + ".wear"))
-                    return new StoryRig(name, original + ".sdm", motion, parent, Skin(id, head), seed);
-                var surface = paint.Textured(model + "_c.jpg", model + "_n.jpg", model + "_m.png", .78f, .72f);
-                return new StoryRig(name, model + ".sdm", motion, parent,
-                    new[] { surface, surface }, seed, model + ".wear");
+                string home = "tripo_" + id + ".home";
+                if (StoryFiles.Has(home))
+                    return new StoryRig(name, null, motion, parent, null, seed, home, paint);
+                // Old chapter players predate fitted actors and have only SDM3.
+                return new StoryRig(name, original + ".sdm", motion, parent, Skin(id, head), seed);
             }
             paul = Actor("Paul", "paul", "paul", 11);
             maria = Actor("Maria", "maria", "maria", 23);
@@ -43,7 +40,7 @@ namespace SpaceDragon.FirstContact
             lyla.Gaits("f.idle", "f.stroll", "f.funnywalk", "f.funnyrun");
             foreach (var one in all)
             {
-                paint.Keep(one.skin.sharedMesh);
+                if (one.figure == null) paint.Keep(one.skin.sharedMesh);
                 one.Stand(0);
             }
         }

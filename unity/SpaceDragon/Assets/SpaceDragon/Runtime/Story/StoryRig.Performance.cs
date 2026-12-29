@@ -25,7 +25,9 @@ namespace SpaceDragon.FirstContact
                 "Paul" => .405f, "Maria" => .143f, "Luke" => .166f,
                 "Luna" => .682f, "Lyla" => .388f, _ => .5f
             };
-            Shape("suitFit", Mathf.SmoothStep(0, 1, Mathf.InverseLerp(collar - .05f, collar + .006f, progress)));
+            float seal = Mathf.SmoothStep(0, 1, Mathf.InverseLerp(collar - .05f, collar + .006f, progress));
+            Shape("suitFit", seal);
+            clothing.SetBlendShapeWeight(0, seal * 100);
         }
 
         // Add only the motion missing from the clip. Both hands and feet
@@ -100,8 +102,13 @@ namespace SpaceDragon.FirstContact
 
             // The Tripo irises share the facial surface. The separate eye
             // bones still supply the sight line and camera targets.
-            Shape("lookLeft", -eyeTurn.x / 17 * open); Shape("lookRight", eyeTurn.x / 17 * open);
-            Shape("lookUp", eyeTurn.y / 12 * open); Shape("lookDown", -eyeTurn.y / 12 * open);
+            if (iris != null)
+                SpaceDragon.Family.FamilyFigure.Gaze(iris, new Vector2(eyeTurn.x / 17, eyeTurn.y / 12) * open);
+            else
+            {
+                Shape("lookLeft", -eyeTurn.x / 17 * open); Shape("lookRight", eyeTurn.x / 17 * open);
+                Shape("lookUp", eyeTurn.y / 12 * open); Shape("lookDown", -eyeTurn.y / 12 * open);
+            }
             float total = 0;
             for (int i = 0; i < formed.Length; i++) total += formed[i];
             float gain = mouthGain / Mathf.Max(1, total);

@@ -231,7 +231,7 @@ namespace SpaceDragon.FirstContact
         private void FindFeet()
         {
             int Find(string part) => Array.IndexOf(names, "Bip01 " + part);
-            var mesh = skin.sharedMesh; var all = mesh.vertices; var weights = mesh.boneWeights;
+            var mesh = clothing.sharedMesh; var all = mesh.vertices; var weights = mesh.boneWeights;
             foreach (var foot in feet)
             {
                 string label = foot.side == 0 ? "L " : "R ";
