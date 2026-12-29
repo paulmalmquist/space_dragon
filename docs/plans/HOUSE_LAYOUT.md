@@ -11,7 +11,7 @@ This page is the one record of how the real house is laid out, for every scene t
 | Source | What it settled | Kept where |
 | --- | --- | --- |
 | Paul's note above | Downstairs order: stairs, dining open to the theater room (big TV), kitchen, kids playroom (smaller wall TV), yard | Here |
-| Three walkthrough clips sent in chat, December 29 (16, 22 and 17 s, recorded one after another from 14:25 UTC) | Upstairs, the stairs and the foot of the stairs, read from 1 fps stills | Off the repo. Six longer originals are in Paul's Drive, too large for the connector to download |
+| Four walkthrough clips sent in chat, December 29 (16, 22, 17 and 18 s, recorded one after another from 14:25 UTC) | Upstairs, the stairs, the garage, the powder room, the dining and the theater room, read from 1 fps stills | Off the repo. Six longer originals are in Paul's Drive, too large for the connector to download |
 | October 30 walkthrough ([cues](../REFERENCE_HOME_VIDEO.md)) | Stair silhouette, garage, dining, sectional and TV, kitchen palette, patio, pool | Off the repo |
 | The outline in [`blueprint.ts`](../../src/game/home/blueprint.ts) (SD-106) | Both floors' outer walls, garage, porch and areas in square feet | In the code |
 
@@ -34,9 +34,9 @@ This page is the one record of how the real house is laid out, for every scene t
 
 **Downstairs**, from the front toward the yard:
 
-1. **Foot of the stairs**: the powder room door straight ahead, the garage door (with coat hooks) beside it, tile floor.
+1. **Foot of the stairs**: the powder room door straight ahead (round mirror, marble vanity), the garage door (with coat hooks) beside it, tile floor. The garage holds a fridge, shelving and bikes.
 2. **Dining room**, revealed as you come down, open to
-3. **Theater room**: the big TV and the sectional.
+3. **Theater room**: the big TV on the wall over a console, the grey sectional facing it, the stairs rising behind the sofa, and tall curtained glass to the patio with a small kids' table beside it.
 4. **Kitchen** next, open to
 5. **Kids playroom** with a smaller TV on the wall. It sits between the house and the yard; its door is the way out back.
 6. **Yard**: covered patio, pool behind a mesh fence, lawn, hoop (October clip).
@@ -50,7 +50,7 @@ This page is the one record of how the real house is laid out, for every scene t
 
 ## Still unknown
 
-- The kitchen, the theater room, the playroom and the front door aren't in the three clips; the order comes from Paul's note. The other three originals in Drive probably show them.
+- The kitchen, the playroom and the front door aren't in the four clips; their order comes from Paul's note.
 - Which way the back of the house faces, and where the front door is relative to the stairs.
 - Real sizes. Everything inside the outline is a guess at proportion.
 - Whether the dark room by the landing is a third bedroom.
