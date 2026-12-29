@@ -21,7 +21,7 @@ def main():
                 dest.parent.mkdir(exist_ok=True, parents=True)
                 shutil.copyfile(src, dest)
         for directory in ("dogfight-compile", "journey-compile", "playground-compile",
-                          "buildstamp/compile", "story-compile", "contact-compile"):
+                          "buildstamp/compile", "story-compile", "contact-compile", "look-shapes"):
             folder = Path("tools/unity") / directory
             for src in (root / folder).rglob("*.cs"):
                 if "obj" in src.parts:

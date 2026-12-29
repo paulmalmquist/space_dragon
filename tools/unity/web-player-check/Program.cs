@@ -66,6 +66,7 @@ CSharpCompilation Compile(string name, bool native = false)
         });
     if (asm.references.Contains("Unity.RenderPipelines.Universal.Runtime"))
         shapes.Add(name == story ? "story-compile/EngineShape.cs" : rendering);
+    if (name == "SpaceDragon.Look") shapes.Add("look-shapes/RenderGraphShape.cs");
     if (name is "SpaceDragon.LaunchLab" or "SpaceDragon.TownDrive.Runtime")
         shapes.Add("journey-compile/Stubs/JourneyStubs.cs");
     if (native && name == "SpaceDragon.Dogfight") shapes.Add("dogfight-compile/Stubs/FlightInputStubs.cs");

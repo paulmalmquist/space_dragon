@@ -13,7 +13,11 @@ namespace SpaceDragon.Dogfight
         {
             get
             {
+#if UNITY_STANDALONE_WIN || UNITY_EDITOR
                 var args = Environment.GetCommandLineArgs();
+#else
+                var args = new string[0]; // the web player has no command line
+#endif
                 int i = Array.IndexOf(args, "-wingMirror");
                 if (i < 0 || i + 1 >= args.Length) return Master.Right;
                 return args[i + 1] == "off" ? Master.Off : args[i + 1] == "left" ? Master.Left : Master.Right;
