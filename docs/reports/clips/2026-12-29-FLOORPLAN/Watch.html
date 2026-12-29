@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FLOORPLAN · Space Dragon</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0b1321;color:#eef6fc;font:16px/1.45 system-ui,sans-serif}main{width:min(1080px,94%);margin:auto;padding:4vh 0}header{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}h1{font-weight:620;letter-spacing:-.03em;font-size:clamp(1.5rem,3vw,2.3rem);margin:0}small{color:#7ce3dd;font-weight:bold;letter-spacing:.1em}p{color:#b8c8d8}nav{display:flex;gap:10px;flex-wrap:wrap;margin:1.3rem 0 1rem}button{font:inherit;text-align:left;color:inherit;flex:1 1 14rem;background:#152638;border:1px solid #34516a;padding:.6rem 1rem;border-radius:6px;cursor:pointer}button[aria-pressed=true]{background:#90ede2;border-color:#90ede2;color:#081a26}button:focus-visible,a:focus-visible{outline:3px solid #ffc865;outline-offset:3px}video{display:block;width:100%;max-height:66vh;aspect-ratio:16/9;background:black;border-radius:6px}a{color:#90ede2}footer{display:flex;gap:16px;justify-content:space-between;align-items:baseline}footer p{margin:.8em 0}footer a{white-space:nowrap}
+</style>
+<main>
+<header><small>SPACE DRAGON / FLOORPLAN</small><h1>Back at home</h1></header>
+<nav aria-label="Choose a clip">
+<button aria-pressed="true" data-file="FLOORPLAN-house.mp4" data-note="One continuous walk from the primary bedroom to the yard. Silent.">House walk · 0:49</button>
+<button aria-pressed="false" data-file="FLOORPLAN-The-Hum-Title-to-crash.mp4" data-note="The Hum · Countdown, signal and crash. Includes the game audio.">Signal and crash · 0:59</button>
+<button aria-pressed="false" data-file="FLOORPLAN-The-Hum-Map-and-goodnight.mp4" data-note="The Hum · Map and goodnight. Includes the game audio.">Map and goodnight · 0:53</button>
+</nav>
+<video id="player" controls playsinline preload="metadata" src="FLOORPLAN-house.mp4" aria-label="House walk"></video>
+<footer><p id="note">One continuous walk from the primary bedroom to the yard. Silent.</p><a id="open" href="FLOORPLAN-house.mp4">Open MP4 ↗</a></footer>
+<p>Windows replay · 1280 × 720 · 60 fps · 29 December 2026</p>
+</main>
+<script>
+const player=document.querySelector('video'),note=document.querySelector('#note'),openLink=document.querySelector('#open');
+for(const item of document.querySelectorAll('button'))item.onclick=()=>{
+  for(const button of document.querySelectorAll('button'))button.setAttribute('aria-pressed',String(button===item));
+  player.src=item.dataset.file;
+  openLink.href=item.dataset.file;
+  player.setAttribute('aria-label',item.textContent);
+  note.textContent=item.dataset.note;
+  player.play().catch(()=>{});
+};
+player.onerror=()=>note.textContent='Keep the three MP4 files in the same folder as this page. Try opening the MP4 directly.';
+</script>
+</html>

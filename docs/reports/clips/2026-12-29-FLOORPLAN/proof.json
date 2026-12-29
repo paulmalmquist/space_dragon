@@ -1,0 +1,59 @@
+[
+ {
+  "part": "Title-to-crash",
+  "start": 0,
+  "end": 3516,
+  "pcm_frame": 0,
+  "width": 1280,
+  "height": 720,
+  "video": "FLOORPLAN-The-Hum-Title-to-crash.mp4",
+  "frames": 3516,
+  "seconds": 58.6,
+  "bytes": 48455579,
+  "peak": 0.9778351187705994,
+  "rms": 0.08529047667980194,
+  "master_gain": 0.9715339342632778,
+  "markers": {
+   "auto-title": 0.0,
+   "beat--1": 0.017,
+   "beat-0": 2.667,
+   "beat-1": 18.117,
+   "opening-room": 18.117,
+   "seven": 26.283,
+   "tower-built": 35.567,
+   "signal": 36.917,
+   "hand-start": 39.967,
+   "dad-speaks": 40.217,
+   "tv-off": 43.017,
+   "streak": 49.4,
+   "pod-arrived": 50.367,
+   "tower-cut": 51.217
+  }
+ },
+ {
+  "part": "Map-and-goodnight",
+  "start": 18125,
+  "end": 21313,
+  "pcm_frame": 3516,
+  "width": 1280,
+  "height": 720,
+  "video": "FLOORPLAN-The-Hum-Map-and-goodnight.mp4",
+  "frames": 3188,
+  "seconds": 53.13333333333333,
+  "bytes": 40682551,
+  "peak": 0.8715482950210571,
+  "rms": 0.08882492035627365,
+  "master_gain": 1,
+  "markers": {
+   "beat-9": 0.0,
+   "map-close": 6.967,
+   "map-button": 8.867,
+   "town-selected": 9.683,
+   "beat-10": 16.8,
+   "goodnight": 24.267,
+   "lights-out": 26.117,
+   "next-chapter": 48.083,
+   "auto-end": 53.117
+  }
+ }
+]
