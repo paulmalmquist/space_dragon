@@ -35,6 +35,7 @@ namespace SpaceDragon.Dogfight
         /// <summary>Keep the player-controlled flyer close, with the flight path visible over their shoulders.</summary>
         public bool CloseFollow;
         public float CloseDistance = 3.5f;
+        public static float FlightSeat(float height) => Mathf.Clamp(1.82f * height, 1.38f, 3.14f);
         const float CloseHandoffResponse = 12f, ClosePitch = 7f;
         /// <summary>The fastest the camera circles the suit (deg/s), and how firmly it starts and stops (1/s).</summary>
         public float SwingLimit = 100f, SwingResponse = 6f;
@@ -61,6 +62,8 @@ namespace SpaceDragon.Dogfight
             Vector3? memberFocus = null, Vector3? workSeat = null)
         {
             if (chase == null || boarding == null || !FlightState.Finite(dt) || dt < 0) return;
+            // Stay on the receiving rails until the suit has cleared the doors.
+            bool transfer = boarding.UseHatch && CloseFollow;
             float target = boarding.FollowMember ? 1 : 0;
             if (boarding.Outside || (hasMember && Weight > 1e-6f))
             {
@@ -79,7 +82,7 @@ namespace SpaceDragon.Dogfight
                     look = ChaseCameraState.Follow(look, previousLookTarget, lookTarget, LookResponse, dt);
                 }
                 previousSeatTarget = seatTarget; previousLookTarget = lookTarget;
-                if (Circles(memberFocus)) Circle(dt, chase, boarding, newcomer || snap, memberFocus.Value, workSeat);
+                if (Circles(memberFocus)) Circle(dt, chase, boarding, newcomer || snap, memberFocus.Value, workSeat, reducedMotion);
             }
             else hasMember = false;
 
@@ -89,7 +92,10 @@ namespace SpaceDragon.Dogfight
                 // Two critically damped springs in a row: no overshoot past either view, the same path at any frame
                 // rate, and the camera's acceleration eases in too, so the start of a handoff has no kick.
                 float handoff = CalmAim && memberFocus.HasValue && target < Weight ? HomeResponse : HandoffResponse;
-                if (CloseFollow && Circles(memberFocus) && target > 0) handoff = CloseHandoffResponse;
+                // The new cradle holds the seat until the shutters seal. Speed
+                // up only the empty return so chase settles before the next roll.
+                if (transfer && target == 0) handoff *= 1.4f;
+                if (CloseFollow && Circles(memberFocus) && target > 0) handoff = transfer ? 12.5f : CloseHandoffResponse;
                 lead = Spring(lead, ref leadVelocity, target, handoff, dt);
                 Weight = Mathf.Clamp01(Spring(Weight, ref weightVelocity, lead, handoff, dt));
             }
@@ -117,7 +123,7 @@ namespace SpaceDragon.Dogfight
 
                 // Out: swing onto the suit a little ahead of the seat, so they're in frame as they leave. Home: keep
                 // the suit in frame while the seat goes back, then let go of the hatch slowly once they're aboard.
-                float aimTarget = boarding.Outside ? 1 : 0, rate = boarding.Outside ? AimOutResponse : AimHomeResponse;
+                float aimTarget = boarding.Outside ? 1 : 0, rate = boarding.Outside ? (transfer ? 14f : AimOutResponse) : AimHomeResponse;
                 if (snap || reducedMotion || !SmoothHandoff) { aim = aimLead = aimTarget; aimVelocity = aimLeadVelocity = 0; }
                 else if (dt > 0)
                 {
@@ -139,6 +145,13 @@ namespace SpaceDragon.Dogfight
                         // the camera drops, instead of swinging the view around the dragon's centre.
                         Vector3 behind = (Position - focus).normalized - chase.Rotation * Vector3.up * (2 * Weight);
                         clearance = Vector3.Lerp(clearance, behind * (9 * Weight * (1 - Weight)), flightFraming);
+                    }
+                    if (transfer)
+                    {
+                        // Pass beside and below the tail for a clear look into the bay.
+                        // Close-up camera offsets are already outside the hull.
+                        float around = 4 * Weight * (1 - Weight);
+                        clearance = chase.Rotation * new Vector3(1.05f, -1.75f, 0) * (around * (1 - Weight));
                     }
                     Position += clearance;
                 }
@@ -169,7 +182,7 @@ namespace SpaceDragon.Dogfight
         bool Circles(Vector3? memberFocus) => CalmSwing && CalmAim && memberFocus.HasValue;
 
         /// <summary>The seat behind the suit, kept as a direction from the suit and a distance, so its speed round the suit can be limited.</summary>
-        void Circle(float dt, ChaseCameraState chase, BoardingState boarding, bool snap, Vector3 focus, Vector3? workSeat)
+        void Circle(float dt, ChaseCameraState chase, BoardingState boarding, bool snap, Vector3 focus, Vector3? workSeat, bool reducedSeat)
         {
             if (!boarding.Outside)
             {
@@ -185,7 +198,13 @@ namespace SpaceDragon.Dogfight
             course = course.sqrMagnitude > 1e-4f ? course.normalized : boarding.Facing;
             // Keep a constant distance even at return speed. Only widen when the suit reaches the hatch.
             bool following = CloseFollow && boarding.Phase != BoardingPhase.Boarding && !workSeat.HasValue;
-            Vector3 place = following ? (Vector3.up - course * 3.4f).normalized * CloseDistance :
+            // Look down the line of the suit, raised just enough to see past
+            // the boots. The camera trails a taut line without rolling the horizon.
+            bool prone = CloseFollow && boarding.UseHatch;
+            Vector3 above = prone ? Vector3.up - course * course.y : Vector3.up;
+            if (prone) above = above * .74f + Vector3.Cross(Vector3.up, course) * .57f;
+            float trail = prone && !reducedSeat ? 1 + .13f * boarding.Yank : 1;
+            Vector3 place = following ? (above - course * (prone ? 2.05f : 3.4f)).normalized * (CloseDistance * trail) :
                 workSeat ?? (Vector3.up * 5 - course * FollowDistance - boarding.Velocity / FollowResponse);
             if (CloseFollow)
             {
@@ -196,7 +215,7 @@ namespace SpaceDragon.Dogfight
             }
             float level = Mathf.Sqrt(place.x * place.x + place.z * place.z);
             // Flying straight up or down, stay on the side the camera is on already.
-            var to = new Vector2(level > 1 || snap ? Mathf.Atan2(place.x, place.z) * Mathf.Rad2Deg : way.x,
+            var to = new Vector2(level > (prone ? .12f : 1f) || snap ? Mathf.Atan2(place.x, place.z) * Mathf.Rad2Deg : way.x,
                 Mathf.Clamp(Mathf.Atan2(place.y, level) * Mathf.Rad2Deg, -SteepestView, SteepestView));
             if (snap) { way = to; reach = place.magnitude; wayVelocity = Vector2.zero; reachVelocity = 0; }
             else if (dt > 0)

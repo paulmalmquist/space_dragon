@@ -121,6 +121,79 @@ namespace SpaceDragon.Dogfight.Tests
         }
 
         [Test]
+        public void TheCatchAddsClosingSpeedBeforeBrakingToAWalk()
+        {
+            // Measure along the line to the moving latch. World speed alone could come from the racer.
+            foreach (float hz in Rates)
+            {
+                var trip = new Trip(true, 0, jink: 0);
+                float entry = 0, peak = 0, peakAt = 0;
+                while (trip.Time < 8 && trip.DockedAt < 0)
+                {
+                    trip.Step(1 / hz);
+                    if (!trip.Boarding.Tethered) continue;
+                    Vector3 latch = trip.Position + Quaternion.LookRotation(trip.Velocity) * trip.Boarding.Tuning.LatchOffset;
+                    float closing = Vector3.Dot(trip.Boarding.Velocity - trip.Velocity, (latch - trip.Boarding.Position).normalized);
+                    if (trip.Time == trip.FirstTether) entry = closing;
+                    if (closing > peak) { peak = closing; peakAt = trip.Time - trip.FirstTether; }
+                }
+                TestContext.WriteLine($"{hz} Hz catch {entry:F2} to {peak:F2} m/s in {peakAt:F3} s, landed {trip.LandingSpeed:F2} m/s");
+                Assert.That(peak - entry, Is.InRange(28f, 37f), "a distinct, bounded surge after the line catches");
+                Assert.That(peakAt, Is.InRange(.2f, .5f));
+                Assert.That(trip.LandingSpeed, Is.InRange(0f, 3f));
+            }
+        }
+
+        [Test]
+        public void EveryJinkingApproachStillBrakesAcrossFrameRates()
+        {
+            foreach (float hz in Rates)
+            {
+                float worst = 0;
+                foreach (var (bearing, phase) in Ways())
+                {
+                    var trip = new Trip(true, bearing, phase);
+                    while (trip.DockedAt < 0 && trip.Time < 10) trip.Step(1 / hz);
+                    Assert.That(trip.DockedAt, Is.Positive, $"miss at {hz} Hz, bearing {bearing}, phase {phase}");
+                    worst = Math.Max(worst, trip.LandingSpeed);
+                }
+                TestContext.WriteLine($"{hz} Hz worst landing {worst:F2} m/s");
+                Assert.That(worst, Is.LessThan(5.5f));
+            }
+        }
+
+        [Test]
+        public void OnlyTheCatchLoadsTheLineAndRecallCannotRepeatIt()
+        {
+            var pulled = new Trip(true, 0, jink: 0);
+            var plain = new Trip(false, 0, jink: 0);
+            const float dt = 1 / 60f;
+            float peak = 0, last = 0;
+            while (pulled.Time < 8 && pulled.DockedAt < 0)
+            {
+                pulled.Step(dt);
+                plain.Step(dt);
+                Assert.That(plain.Boarding.Yank, Is.Zero);
+                if (!pulled.Boarding.Tethered) continue;
+                float load = pulled.Boarding.Yank;
+                Assert.That(Math.Abs(load - last), Is.LessThan(.16f), "the catch is spread over frames");
+                peak = Math.Max(peak, load);
+                last = load;
+                if (peak > .98f && load == 0) break;
+            }
+            Assert.That(peak, Is.InRange(.98f, 1f));
+            Assert.That(last, Is.Zero);
+            Assert.That(pulled.Boarding.Pull, Is.EqualTo(1f));
+            Assert.That(pulled.Boarding.Recall(), Is.True);
+            while (pulled.Boarding.Outside && pulled.Time < 20)
+            {
+                pulled.Step(dt);
+                Assert.That(pulled.Boarding.Yank, Is.Zero, "paying the line back out cannot trigger another tug");
+            }
+            Assert.That(pulled.Boarding.Phase, Is.EqualTo(BoardingPhase.Aboard));
+        }
+
+        [Test]
         public void ThePullFeelsTheSameAtAnyFrameRate()
         {
             var at60 = new Trip(true, 40, 1).Run(_ => 1 / 60f);

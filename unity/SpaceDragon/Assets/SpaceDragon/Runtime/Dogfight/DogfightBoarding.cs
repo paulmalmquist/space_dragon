@@ -54,6 +54,13 @@ namespace SpaceDragon.Dogfight
                 tuning.EnableBoarding = true; // Only the encounter-local copy.
 #endif
             if (!tuning.EnableBoarding) return;
+            if (SuitedBoarding && !OldBoardingMotion)
+            {
+                // Only this encounter's cloned tuning changes. The port sits behind the nose.
+                tuning.Boarding.HatchOffset = BoardingState.ChestPort;
+                bay = new BoardingHatch(visualMotion, tuning.Boarding.HatchOffset, RockMaterial);
+                line = new BoardingLine(transform);
+            }
 
             // Neutral lab placeholder. Use the scene's existing lit material and
             // override just the colours on the renderers. No likeness asset.
@@ -112,7 +119,7 @@ namespace SpaceDragon.Dogfight
                 figure = null;
                 if (BoardingSuitFigure.Available(member))
                 {
-                    try { figure = new BoardingSuitFigure(member, boardingPivot, RockMaterial, craftEnabled); }
+                    try { figure = new BoardingSuitFigure(member, boardingPivot, RockMaterial, craftEnabled || bay != null); }
                     catch (System.Exception problem) { Debug.LogWarning("Boarding keeps the capsule; the " + member + " suit didn't load: " + problem.Message, this); }
                 }
                 boardingFigures[member] = figure;
@@ -121,7 +128,7 @@ namespace SpaceDragon.Dogfight
             foreach (var other in boardingFigures.Values) if (other != null) other.root.gameObject.SetActive(other == figure);
             boardingFigure = figure;
             boardingHelmet.gameObject.SetActive(figure.Helmet == null);
-            if (figure.Helmet != null) craftWorkCue.GetComponent<Renderer>().sharedMaterial = figure.SeamLight;
+            if (figure.Helmet != null && craftWorkCue != null) craftWorkCue.GetComponent<Renderer>().sharedMaterial = figure.SeamLight;
             boardingPlaceholder.gameObject.SetActive(false);
             boardingPivot.gameObject.SetActive(true);
             // Hips at the middle the capsule used, so the latch and hatch offsets still fit.
@@ -135,7 +142,8 @@ namespace SpaceDragon.Dogfight
         {
             if (!tuning.EnableBoarding) return;
             if (OldBoardingMotion) tuning.Boarding.BrakeEarly = false; // Only the encounter-local copy.
-            boarding = new BoardingState(tuning.Boarding);
+            boarding = new BoardingState(tuning.Boarding) { UseHatch = bay != null };
+            ResetSuitMotion();
             overheadReach = deckWeight = 0;
             deckTurn = Quaternion.identity;
             boardingCamera = new BoardingCameraState { CalmSwing = !OldBoardingMotion, CloseFollow = !OldBoardingMotion };
@@ -298,11 +306,16 @@ namespace SpaceDragon.Dogfight
             else if (CraftLatch(out Vector3 craftLatch, out Quaternion craftRotation)) { latch = craftLatch; fighter = craftRotation; }
             boardingPlace.Tick(dt, boarding, playerRoot.position + playerRoot.rotation * boarding.Tuning.HatchOffset, latch, fighter, snap);
             Vector3 shown = boardingPlace.Position;
-            if (boardingSuit.gameObject.activeSelf != boarding.Outside)
+            if (boarding.Outside && dressedRun != boarding.Runs)
             {
-                if (boarding.Outside) WearSuit(boarding.Member);
-                boardingSuit.gameObject.SetActive(boarding.Outside);
+                WearSuit(boarding.Member);
+                dressedRun = boarding.Runs;
+                float stature = boardingFigure?.height ?? 1.2f;
+                bay?.Fit(stature);
+                boarding.FitSuit(stature);
+                boardingLean = 0;
             }
+            if (boardingSuit.gameObject.activeSelf != boarding.Visible) boardingSuit.gameObject.SetActive(boarding.Visible);
             Quaternion turn = boardingPlace.Rotation;
             // The latch spring can trail a banking racer by a metre. Finish the
             // visible landing in the drone's frame before work starts and carry
@@ -348,7 +361,9 @@ namespace SpaceDragon.Dogfight
                     seat = boardingPlace.Rotation * new Vector3(1.47f, .52f, 1.48f) * height;
             }
             // The smallest child disappeared at a fixed adult camera distance, especially on return.
-            boardingCamera.CloseDistance = boardingFigure == null ? 3.5f : Mathf.Clamp(boardingFigure.height * 3.1f, 2.25f, 3.5f);
+            boardingCamera.CloseDistance = boardingFigure == null ? 3.5f : bay != null
+                ? BoardingCameraState.FlightSeat(boardingFigure.height) : Mathf.Clamp(boardingFigure.height * 3.1f, 2.25f, 3.5f);
+            if (bay != null) PresentBay(dt, ref shown, ref turn, ref seat);
             Vector3 focus = shown + turn * Vector3.forward * (.2f * deckWeight);
             boardingCamera.Tick(dt, chaseCamera, boarding, snap, ReducedMotion, focus, seat);
             if (boarding.Outside)
@@ -356,11 +371,13 @@ namespace SpaceDragon.Dogfight
                 boardingSuit.SetPositionAndRotation(shown, turn);
                 PresentBoardingFigure(dt, snap);
             }
+            PresentLine();
         }
     
 
         void ReleaseBoardingSuits()
         {
+            line?.Release(); bay?.Release();
             foreach (var figure in boardingFigures.Values) figure?.Release();
             boardingFigures.Clear();
             boardingFigure = null;
@@ -385,11 +402,15 @@ namespace SpaceDragon.Dogfight
             }
             lean = Mathf.Lerp(lean, -12, overheadReach);
             boardingLean = snap ? lean : Mathf.Lerp(boardingLean, lean, 1 - Mathf.Exp(-5 * dt));
-            boardingPivot.localRotation = Quaternion.Euler(Mathf.Lerp(boardingLean, BoardingSuitFigure.DeckLean, deckWeight), 0, 0);
-            boardingFigure.Pose(fly, work, snap ? 1 : dt, ReducedMotion, overheadReach, sabotageBeats.Stroke, deckWeight);
+            float pitch = Mathf.Lerp(boardingLean, 80 + 5 * thrust - 28 * braking + 5 * boarding.Yank, prone);
+            pitch = Mathf.Lerp(pitch, BoardingSuitFigure.DeckLean, deckWeight) * (1 - boarding.Cradle);
+            // Roll about the direction of travel, then put the spine along it.
+            boardingPivot.localRotation = Quaternion.AngleAxis(-bank * 28 * prone, Vector3.forward) * Quaternion.Euler(pitch, 0, 0);
+            boardingFigure.Pose(fly, work, snap ? 1 : dt, ReducedMotion, overheadReach, sabotageBeats.Stroke, deckWeight,
+                prone, thrust, braking, boarding.Yank, bank, boarding.Cradle, railReach, deckStrain);
             boardingFigure.Glow(dt, ReducedMotion);
             Transform helmet = boardingFigure.Helmet?.Root ?? boardingHelmet;
-            helmet.SetPositionAndRotation(boardingFigure.HeadCentre, boardingPivot.rotation);
+            helmet.SetPositionAndRotation(boardingFigure.HeadCentre, boardingFigure.HelmetRotation);
         }
     }
 }
