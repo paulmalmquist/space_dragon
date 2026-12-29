@@ -54,6 +54,8 @@ Paul's rule (CONFIRMED): **the cockpit is where the sophisticated combat is done
 
 ## 3. Inside the dragon: stations and little puzzles
 
+**December 29 · [JUMPSTART](../reports/2026-12-29-jumpstart/README.md)** implements the cabin, three repairs, routing and a mid-fight fold. Press G or F4 from chase or cockpit. G still types a requested G. L3 leaves View available for quick repair. Use 1–5, bumpers or the screens. The short jump returns you to your prior flight view. Today's defensive circuit braces the hull while Maria's shield remains open. The treatment below retains the original proposals, including difficulty variants, dynamic tasks and story travel.
+
 The cabin (DR-02: 8 × 3.6 m floor, five seats, the Core, the panel, the galley) gets five working stations. You walk (or jump with 1 to 5 keys) to a station; each puzzle is pictures, colours and sound, never reading (learning rules), and never fails: a puzzle can only be slower.
 
 | Station | Job | The puzzle (PROPOSED) | Normal time | Reward |

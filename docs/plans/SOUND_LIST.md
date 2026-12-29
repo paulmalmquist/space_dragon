@@ -81,8 +81,8 @@ Designed for the [full dogfight plan](DOGFIGHT_PLAN.md): rapid single laser shot
 | `shield-hit` | `ShieldHit(strength)` | A shot lands on Maria's shield | faxcorp shield hit and crack, Kenney force field | 0.6 s | Hook | A |
 | `shield-down` | `ShieldDown()` | An arc or the whole shield fails | faxcorp power-down, Cough-E machine shutdown | 1.5 s | Hook | A |
 | `countermeasure` | `Countermeasure()` | Three flares (dragon) or a flare ring (flyer) | qubodup flare ignition ×3, Kenney knocks, bart's steam | 1.2 s | Hook | B |
-| `repair-click` | `RepairClick()` | Each right move: a plate placed, a pipe turned, a ring aligned | BMacZero click, Kenney interface | 0.22 s | Hook | A |
-| `repair-wrong` | `RepairWrong()` | A wrong shape slides back (nothing is lost) | BMacZero clank, Kenney interface | 0.45 s | Hook | A |
+| `repair-click` | `RepairClick()` | Select a station, fit a plate, turn a pipe, tune a dial or turn a ring | BMacZero click, Kenney interface | 0.22 s | Playing now in JUMPSTART | A |
+| `repair-wrong` | `RepairWrong()` | Mismatch, displaced ring or early jump attempt | BMacZero clank, Kenney interface | 0.45 s | Playing now in JUMPSTART | A |
 | `repair-done` | `RepairDone()` | A repair finishes | BMacZero ratchet and latch, CleytonKauffman plug, Kenney confirmation | 1.0 s | Playing now, through `PlayRepair` | A |
 | `missile-lock` | `MissileLock(step)` | An enemy lock building, three rising steps | rubberduck beep | 0.16 s | Hook | B |
 | `cockpit-caution`, `cockpit-critical`, `cockpit-incoming`, `cockpit-hull` | `AlarmClip(alarm)` | DogfightAudio's one alarm voice, same priority and repeat rates as before (added December 29, [originals](../../assets/source/audio/open-cockpit/README.md)) | Kenney interface, EZduzziteh and Frenchyboy alarms, rubberduck beep | 0.36 to 0.95 s | Playing now | A each |
@@ -94,9 +94,9 @@ Designed for the [full dogfight plan](DOGFIGHT_PLAN.md): rapid single laser shot
 | `flyer-dash` | `FlyerDash()` | An acrobatic dodge | EZduzziteh boost, Kenney thruster | 0.7 s | Hook | A |
 | `repulsor-blast` | `RepulsorShot()` | The flyer's palm blast | Kenney force field and large laser, EZduzziteh boost | 0.55 s | Hook | A |
 | `laser-overheat` | `LaserOverheat()` | The wings lock from laser heat | two staggered bart steam vents, filtered faxcorp motor | 1.0 s | Hook | A |
-| `cabin-tone-loop` | `CabinTone(inside)` | CANOPY brings room tone up in the cockpit and fades it out for chase or suit flight. Cabin stations remain planned | gmason ship rumble, rubberduck machine loop | 8 s loop | Cockpit | B |
-| `hyperspace-spool` | `HyperspaceSpool()` | Aligning the drive's rings | bart's warp engine, faxcorp charge | 2.4 s | Hook | A |
-| `hyperspace-jump` | `HyperspaceJump()` | The fold | Kenney low explosion, messersm warp-out, bart's warp engine | 2.2 s | Hook | A |
+| `cabin-tone-loop` | `CabinTone(inside)` | CANOPY brings room tone up in the cockpit and fades it out for chase or suit flight. JUMPSTART carries it through all five stations | gmason ship rumble, rubberduck machine loop | 8 s loop | Cockpit and cabin | B |
+| `hyperspace-spool` | `HyperspaceSpool()` | Arming the fold after alignment | bart's warp engine, faxcorp charge | 2.4 s | Playing now in JUMPSTART | A |
+| `hyperspace-jump` | `HyperspaceJump()` | The fold | Kenney low explosion, messersm warp-out, bart's warp engine | 2.2 s | Playing now in JUMPSTART | A |
 
 Still to design for the plan: the weapons-rack dials' notes, the power panel's pips and the flyer's decoy. Until then the decoy can use `FlyerDash` and the pips `RepairClick`.
 
