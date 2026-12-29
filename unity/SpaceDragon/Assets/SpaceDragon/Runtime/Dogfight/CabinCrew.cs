@@ -14,6 +14,15 @@ namespace SpaceDragon.Dogfight
         {
             for (int i=0;i<people.Length;i++) people[i]=new Operator(parent,i);
             shadows=new CabinHandShadow(parent);
+            // Prepare skinning, IK and the contact texture while the cabin is
+            // inactive. The first frame of the camera change is time-sensitive.
+            shadows.Begin();
+            foreach (var person in people)
+            {
+                person.Prepare();
+                person.Cast(shadows);
+            }
+            shadows.Present();
         }
 
         public void Tick(DogfightEncounter game,Vector3 eye,bool atShield,float dt,float clock,bool reduced)
@@ -95,6 +104,16 @@ namespace SpaceDragon.Dogfight
                 var sole=post.Hip+Vector3.up*(post.Step-post.Hip.y)+forward*depth+across*(side*stance);
                 Vector3 toe=(forward+across*(side*.118f)).normalized;
                 boot.Place(room.TransformPoint(sole),boot.Upper.position+toe+Vector3.up*.2f,toe,Vector3.down,0);
+            }
+
+            public void Prepare()
+            {
+                Show(true,Vector3.zero,1f/60,0,0,0,1,false);
+                // First entry can come much later, at any point in the work
+                // cycle. Start gaze tracking from the actual entry pose.
+                initialized=false;
+                neckTurn=neckVelocity=eyes=eyeVelocity=Vector2.zero;
+                attention=attentionSpeed=notice=0;
             }
 
             public bool Show(bool visible,Vector3 eye,float dt,float clock,float remaining,float hit,float health,bool reduced)
