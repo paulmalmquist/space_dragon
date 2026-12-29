@@ -56,6 +56,7 @@ namespace SpaceDragon.Dogfight.Tests
             var camera = new BoardingCameraState { CloseFollow = true, CloseDistance = BoardingCameraState.FlightSeat(height) };
             Assert.That(camera.CloseDistance, Is.LessThan(Mathf.Clamp(height * 3.1f, 2.25f, 3.5f)));
             int behind = 0;
+            float afterSeal = 0;
             float launchPeak = 0, catchPeak = 0;
             BoardingPhase lastPhase = BoardingPhase.Deploying;
             Quaternion lastAngle = run.Chase.Rotation;
@@ -71,6 +72,8 @@ namespace SpaceDragon.Dogfight.Tests
                     ? run.Dragon.Rotation * BoardingState.TransferSeat(height)
                     : (Vector3?)null;
                 camera.Tick(dt, run.Chase, b, memberFocus: focus, workSeat: seat);
+                if (b.Phase == BoardingPhase.Aboard && (afterSeal += dt) >= 1.5f)
+                    Assert.That(camera.Weight, Is.LessThan(.01f), "chase restored before the next roll");
                 var offset = focus - camera.Position;
                 var angle = camera.Rotation * Quaternion.Inverse(lastAngle);
                 float omega = 2 * Mathf.Atan2(new Vector3(angle.x, angle.y, angle.z).magnitude, Mathf.Abs(angle.w)) * Mathf.Rad2Deg / dt;

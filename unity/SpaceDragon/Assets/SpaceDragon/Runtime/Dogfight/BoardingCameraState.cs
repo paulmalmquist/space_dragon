@@ -92,6 +92,9 @@ namespace SpaceDragon.Dogfight
                 // Two critically damped springs in a row: no overshoot past either view, the same path at any frame
                 // rate, and the camera's acceleration eases in too, so the start of a handoff has no kick.
                 float handoff = CalmAim && memberFocus.HasValue && target < Weight ? HomeResponse : HandoffResponse;
+                // The new cradle holds the seat until the shutters seal. Speed
+                // up only the empty return so chase settles before the next roll.
+                if (transfer && target == 0) handoff *= 1.4f;
                 if (CloseFollow && Circles(memberFocus) && target > 0) handoff = transfer ? 12.5f : CloseHandoffResponse;
                 lead = Spring(lead, ref leadVelocity, target, handoff, dt);
                 Weight = Mathf.Clamp01(Spring(Weight, ref weightVelocity, lead, handoff, dt));
