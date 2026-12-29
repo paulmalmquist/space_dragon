@@ -46,8 +46,8 @@ namespace SpaceDragon.Dogfight
         /// half metre once they've landed (1/s), and how far ahead they look (s). Fighters keep the gentler arrival.</summary>
         public float ClingGain = 8f, ClingLead = .2f;
         /// <summary>SD-182, Paul on December 28: on an agile small craft the flyer locks on and is pulled toward it. Within
-        /// PullRange the tether takes hold, easing in over PullEaseSeconds: up to PullBoost more closing speed and stiffer
-        /// thrusters (PullResponse), so a jinking racer can't shake them. Then one sabotage takes it apart.</summary>
+        /// PullRange the line takes up slack over PullEaseSeconds. PullBoost sets the sustained extra closing speed
+        /// and the scale of a brief catch. Stiffer thrusters (PullResponse) keep up with a jinking racer.</summary>
         public float PullRange = 70f, PullBoost = 30f, PullResponse = 8f, PullEaseSeconds = .35f;
 
         internal void Validate()
@@ -97,8 +97,24 @@ namespace SpaceDragon.Dogfight
     public readonly struct BoardingInput
     {
         public readonly Vector2 Steer;
-        public readonly bool Work, Recall;
-        public BoardingInput(Vector2 steer, bool work = false, bool recall = false) { Steer = steer; Work = work; Recall = recall; }
+        public readonly float Throttle;
+        public readonly bool Work, Recall, Piloting;
+
+        /// <summary>Guided interception with an optional sideways trim.</summary>
+        public BoardingInput(Vector2 steer, bool work = false, bool recall = false)
+        { Steer = steer; Work = work; Recall = recall; Throttle = 0; Piloting = false; }
+
+        BoardingInput(Vector2 steer, float throttle, bool work, bool recall)
+        {
+            Steer = FlightState.Finite(steer.sqrMagnitude) ? Vector2.ClampMagnitude(steer, 1) : Vector2.zero;
+            Throttle = FlightState.Finite(throttle) ? Mathf.Clamp(throttle, -1, 1) : 0;
+            Piloting = Steer != Vector2.zero || Throttle != 0;
+            Work = work; Recall = recall;
+        }
+
+        /// <summary>Turn right/up and control speed in flight. Release both controls to resume interception.</summary>
+        public static BoardingInput Piloted(Vector2 steer, float throttle, bool work, bool recall) =>
+            new BoardingInput(steer, throttle, work, recall);
     }
 
     /// <summary>
@@ -109,13 +125,17 @@ namespace SpaceDragon.Dogfight
     /// always ends with the member flying home, and partial work on an enemy is kept.
     /// Every phase change keeps the member's velocity continuous, so no frame rate shows a snap.
     /// </summary>
-    public sealed class BoardingState
+    public sealed partial class BoardingState
     {
         public readonly BoardingTuning Tuning;
         readonly Dictionary<string, float> progressByTarget = new Dictionary<string, float>();
         Vector3 acceleration, facing = Vector3.forward, dragonVelocity, targetVelocity;
         float phaseTime, runTime, idle, workScale = 1, pull;
-        bool targetKnown;
+        bool plateReleased;
+        Vector3 ejectionVelocity;
+        public bool ClearingPlate => plateReleased && Phase == BoardingPhase.Returning && phaseTime < .42f;
+        bool targetKnown, piloting;
+        float pilotYaw, pilotPitch;
 
         public BoardingPhase Phase { get; private set; } = BoardingPhase.Aboard;
         public string Member { get; private set; } = "";
@@ -136,10 +156,22 @@ namespace SpaceDragon.Dogfight
         public float PhaseTime => phaseTime;
         /// <summary>How firmly the tether to an agile craft holds, 0 to 1. It eases in and lets go only when the run turns home.</summary>
         public float Pull => pull;
+        /// <summary>The brief tug as the line goes taut. Letting go on recall must never replay the catch.</summary>
+        public float Yank
+        {
+            get
+            {
+                if (Phase != BoardingPhase.Flying || !Tethered) return 0;
+                // Bell curve with zero slope at each end, on the same clock as the tether.
+                float arc = 4 * pull * (1 - pull);
+                return arc * arc;
+            }
+        }
         /// <summary>True once a tether has taken hold this run.</summary>
         public bool Tethered { get; private set; }
         /// <summary>True while the member, not the dragon, is the one the player steers and the camera follows.</summary>
-        public bool FollowMember => Phase >= BoardingPhase.Deploying && Phase <= BoardingPhase.Returning;
+        public bool FollowMember => Phase >= BoardingPhase.Deploying && Phase <= BoardingPhase.Returning ||
+            (UseHatch && Phase == BoardingPhase.Boarding);
 
         public BoardingState(BoardingTuning tuning = null) { Tuning = tuning ?? new BoardingTuning(); Tuning.Validate(); }
 
@@ -155,7 +187,9 @@ namespace SpaceDragon.Dogfight
             Member = member; TargetId = targetId; Helped = false; this.workScale = workScale; pull = 0; Tethered = false;
             Position = dragon.Hatch(Tuning);
             Velocity = dragonVelocity = dragon.Velocity; acceleration = Vector3.zero; targetKnown = false;
-            facing = dragon.Rotation * Vector3.forward;
+            facing = dragon.Rotation * Vector3.forward; piloting = false;
+            ResetTransfer();
+            plateReleased = false;
             Enter(BoardingPhase.Deploying); runTime = 0; idle = 0; Runs++;
             return true;
         }
@@ -183,12 +217,30 @@ namespace SpaceDragon.Dogfight
             if (!targetHere && Phase >= BoardingPhase.Flying && Phase <= BoardingPhase.Dismantling) Enter(BoardingPhase.Returning);
             if (runTime > Tuning.MaxRunSeconds && Phase >= BoardingPhase.Deploying && Phase <= BoardingPhase.Dismantling) Enter(BoardingPhase.Returning);
 
+            bool active = !InBay && input.Piloting && (Phase == BoardingPhase.Deploying || Phase == BoardingPhase.Flying);
+            if (active)
+            {
+                // Start a turn from the suit's heading. Keep the course independent of the target
+                // and camera so the pilot can keep turning, even all the way around.
+                if (!piloting)
+                {
+                    pilotYaw = Mathf.Atan2(facing.x, facing.z) * Mathf.Rad2Deg;
+                    pilotPitch = Mathf.Asin(Mathf.Clamp(facing.y, -1, 1)) * Mathf.Rad2Deg;
+                }
+                pilotYaw += input.Steer.x * 90f * dt;
+                pilotPitch = Mathf.Clamp(pilotPitch + input.Steer.y * 75f * dt, -80f, 80f);
+            }
+            piloting = active;
+            if (TickHatchTransfer(dt, dragon)) return;
             Vector3 desired = Velocity;
             switch (Phase)
             {
                 case BoardingPhase.Deploying:
                     // Pushed down and clear of the hatch, still carried at the dragon's speed.
                     desired = dragon.Velocity + dragon.Rotation * Vector3.down * Tuning.DeployPush;
+                    // Control starts during the drop. Even full up leaves half the push for clearance.
+                    if (piloting) desired += dragon.Rotation * new Vector3(input.Steer.x * Tuning.SteerSpeed,
+                        input.Steer.y * Tuning.DeployPush * .5f, input.Throttle * Tuning.SteerSpeed);
                     if (phaseTime >= Tuning.DeploySeconds) Enter(targetHere ? BoardingPhase.Flying : BoardingPhase.Returning);
                     break;
                 case BoardingPhase.Flying:
@@ -199,13 +251,28 @@ namespace SpaceDragon.Dogfight
                     Vector3 direction = toward / distance, right = Vector3.Cross(Vector3.up, direction), up;
                     if (right.sqrMagnitude < 1e-4f) right = Vector3.right;
                     right = right.normalized; up = Vector3.Cross(direction, right);
-                    Vector2 steer = Vector2.ClampMagnitude(Finite(input.Steer) ? input.Steer : Vector2.zero, 1);
+                    Vector2 steer = Vector2.ClampMagnitude(!piloting && Finite(input.Steer) ? input.Steer : Vector2.zero, 1);
                     // Only the speed brakes here. The direction stays with the player's steering.
                     // An agile craft: once it is in tether range the pull eases in and lifts the top closing speed.
                     if (t.Pull && distance <= Tuning.PullRange) Tethered = true;
-                    float top = Tuning.FlySpeed + Tuning.PullBoost * pull;
-                    float speed = Tuning.BrakeEarly ? Mathf.Clamp((distance - Vector3.Dot(Velocity - t.Velocity, direction) * ArriveLead) * Tuning.ArriveGain, 0, top) : top;
+                    // The line briefly reels in harder than its sustained pull. Feed the extra demand through
+                    // the same velocity spring and relative stopping limit, so a close catch cannot skip braking.
+                    float top = Tuning.FlySpeed + Tuning.PullBoost * (pull + 2 * Yank);
+                    float closing = Vector3.Dot(Velocity - t.Velocity, direction);
+                    float speed = Tuning.BrakeEarly ? Mathf.Clamp((distance - closing * ArriveLead) * Tuning.ArriveGain, 0, top) : top;
                     desired = t.Velocity + targetLead + direction * speed + (right * steer.x + up * steer.y) * Tuning.SteerSpeed;
+                    if (piloting)
+                    {
+                        // Fly in world space, independent of the enemy's velocity. Give the existing
+                        // brake and tether a smooth handoff as the remaining stopping room runs out.
+                        Vector3 course = Quaternion.Euler(-pilotPitch, pilotYaw, 0) * Vector3.forward;
+                        float cruise = Tuning.FlySpeed * 1.5f;
+                        float pilotSpeed = cruise + input.Throttle * (input.Throttle < 0 ? cruise : Tuning.FlySpeed);
+                        float room = Mathf.Max(Tuning.DockRange, closing * ArriveLead);
+                        float control = Mathf.Clamp01((distance - Tuning.DockRange) / room) * (1 - pull);
+                        desired = Vector3.Lerp(desired, course * pilotSpeed, control);
+                        if (!Tethered && phaseTime < 1f) desired = ClearHatch(dragon, desired, dt);
+                    }
                     break;
                 }
                 case BoardingPhase.Docking:
@@ -215,19 +282,46 @@ namespace SpaceDragon.Dogfight
                     desired = t.Velocity + targetLead + (Phase == BoardingPhase.Dismantling && t.HasLatch && Tuning.BrakeEarly
                         ? Vector3.ClampMagnitude((gap - (Velocity - t.Velocity) * Tuning.ClingLead) * Tuning.ClingGain, Tuning.FlySpeed)
                         : Approach(gap, t.Velocity, Tuning.FlySpeed, Tuning.DockGain));
-                    if (Phase == BoardingPhase.Docking) { if (gap.magnitude <= Tuning.LatchDistance) { Enter(BoardingPhase.Dismantling); idle = 0; } }
-                    else Work(dt, input.Work);
+                    if (Phase == BoardingPhase.Docking)
+                    {
+                        // A jink can sweep the latch past the suit while it is still sliding across the deck.
+                        // Stay on the same braking spring until the suit is moving with the racer.
+                        const float maxLatchSpeed = 5f; // m/s relative to the racer
+                        bool settled = !Tethered || (Velocity - t.Velocity).sqrMagnitude <= maxLatchSpeed * maxLatchSpeed;
+                        if (settled && gap.magnitude <= Tuning.LatchDistance) { Enter(BoardingPhase.Dismantling); idle = 0; }
+                    }
+                    else
+                    {
+                        Work(dt, input.Work);
+                        // A successful pressure release pushes the suit clear
+                        // before the return burn. A recall never fires this.
+                        if (UseHatch && Phase == BoardingPhase.Returning && t.HasLatch &&
+                            LargeCraftState.IsBoardingId(t.Id) && SabotageStyle.For(Member) == SabotageStyle.Luna)
+                        {
+                            plateReleased = true;
+                            ejectionVelocity = t.Velocity + t.Rotation * t.LatchOffset.normalized * 3.6f;
+                            desired = ejectionVelocity;
+                        }
+                    }
                     break;
                 }
                 case BoardingPhase.Returning:
                 case BoardingPhase.Boarding:
                 {
-                    Vector3 gap = Gap(dragon.Hatch(Tuning), dragon.Velocity, dt); float distance = gap.magnitude;
+                    if (ClearingPlate)
+                    {
+                        desired = ejectionVelocity;
+                        break;
+                    }
+                    Vector3 gap = Gap(ReturnPoint(dragon, dt), dragon.Velocity, dt); float distance = gap.magnitude;
                     float gain = Phase == BoardingPhase.Boarding ? Tuning.BoardGain : Tuning.DockGain;
                     // Never slower than the dragon, so the member always catches up, however hard it boosts.
                     desired = dragon.Velocity + dragonLead + Approach(gap, dragon.Velocity, Tuning.ReturnSpeed, gain);
                     if (Phase == BoardingPhase.Returning && distance <= Tuning.BoardRange) Enter(BoardingPhase.Boarding);
-                    else if (Phase == BoardingPhase.Boarding && distance <= Tuning.AboardDistance && phaseTime >= Tuning.BoardSeconds)
+                    else if (UseHatch && Phase == BoardingPhase.Boarding && distance < .40f &&
+                             Door >= .99f && Extension >= .99f && (Velocity - dragon.Velocity).sqrMagnitude < 10)
+                    { Catch(dragon, dt); return; }
+                    else if (!UseHatch && Phase == BoardingPhase.Boarding && distance <= Tuning.AboardDistance && phaseTime >= Tuning.BoardSeconds)
                     { Enter(BoardingPhase.Aboard); Position = dragon.Hatch(Tuning); Velocity = dragon.Velocity; acceleration = Vector3.zero; return; }
                     break;
                 }
@@ -238,6 +332,24 @@ namespace SpaceDragon.Dogfight
             Move(desired, dt);
             Vector3 heading = Phase == BoardingPhase.Dismantling && target.HasValue ? target.Value.Position - Position : Velocity;
             if (heading.sqrMagnitude > 1f) facing = Vector3.Lerp(facing, heading.normalized, 1 - Mathf.Exp(-Tuning.FacingResponse * dt)).normalized;
+        }
+
+        // A climb held from the drop must pass around the dragon's belly. Redirect only the
+        // inward thrust while underneath, releasing the climb as the suit clears the hull.
+        Vector3 ClearHatch(BoardingDragon dragon, Vector3 desired, float dt)
+        {
+            Vector3 up = dragon.Rotation * Vector3.up;
+            Vector3 offset = Position - dragon.Position + dragon.Velocity * dt;
+            Vector3 relative = desired - dragon.Velocity;
+            float climb = Vector3.Dot(relative, up);
+            if (climb <= 0 || Vector3.Dot(offset, up) >= 0) return desired;
+            Vector3 outward = Vector3.ProjectOnPlane(offset, up);
+            float radius = outward.magnitude;
+            if (radius >= 10f) return desired;
+            outward = radius > .01f ? outward / radius : dragon.Rotation * Vector3.forward;
+            float clearance = Mathf.Clamp01((10f - radius) / 6f);
+            float push = Mathf.Max(0, Tuning.FlySpeed - Vector3.Dot(relative, outward));
+            return desired + (outward * push - up * climb) * clearance;
         }
 
         void Work(float dt, bool working)
@@ -267,7 +379,9 @@ namespace SpaceDragon.Dogfight
         /// trapezoid step. Velocity and acceleration stay continuous across every phase change.</summary>
         void Move(Vector3 desired, float dt)
         {
-            float rate = Rate, decay = Mathf.Exp(-rate * dt);
+            // Quicker thrusters for direct input, with the same continuous velocity and acceleration.
+            float rate = piloting && !Tethered && Phase <= BoardingPhase.Flying ? Mathf.Max(Rate, 8f) : Rate;
+            float decay = Mathf.Exp(-rate * dt);
             Vector3 before = Velocity, offset = Velocity - desired, carry = (acceleration + rate * offset) * dt;
             acceleration = (acceleration - rate * carry) * decay;
             Velocity = desired + (offset + carry) * decay;
