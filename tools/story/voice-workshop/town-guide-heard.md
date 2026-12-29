@@ -14,7 +14,7 @@ Narrator voice (Kokoro stock voices). `!` marks a line the recognizer heard diff
   boy      | Now to Luke's school. | Now to Luke's School
   return   | Everyone's buckled. Let's head home. | Everyone's buckled, let's head home.
   buckle   | Press Space when the buckle glows. | Press space when the buckle glows.
-! home     | Here we are. Home! | Here we are's homes
+! home     | Here we are. We're home! | Here we are, we're homes
   jump     | Press Enter to skip ahead, or keep driving. | Press enter to skip ahead or keep driving.
 13 lines, 2 differ
 ```
