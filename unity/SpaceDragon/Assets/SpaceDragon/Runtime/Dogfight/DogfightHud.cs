@@ -26,7 +26,11 @@ namespace SpaceDragon.Dogfight
         bool clarity; HudMode mode;
         // Optional flight layout. Pause, recovery, repairs and member control
         // retain their own prompts. No changes to flight, timing or targeting.
+#if UNITY_STANDALONE_WIN || UNITY_EDITOR
         static readonly bool CleanHud = System.Array.IndexOf(System.Environment.GetCommandLineArgs(), "-cleanHud") >= 0;
+#else
+        static readonly bool CleanHud = false; // the web player has no command line
+#endif
         bool Compact => CleanHud && mode == HudMode.Flight && !encounter.Paused;
         bool Shows(HudElement element) => HudClarity.Shows(element, mode, clarity, Compact);
         string PrimaryLabel => encounter.UseSpacecraftDragon ? "TWIN LASERS" : "PLASMA";

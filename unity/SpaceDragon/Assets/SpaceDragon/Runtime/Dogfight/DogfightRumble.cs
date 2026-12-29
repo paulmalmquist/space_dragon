@@ -17,7 +17,12 @@ namespace SpaceDragon.Dogfight
 
         static RumbleState.Strength RequestedRumble()
         {
-            var args = System.Environment.GetCommandLineArgs(); int i = System.Array.IndexOf(args, "-rumble");
+#if UNITY_STANDALONE_WIN || UNITY_EDITOR
+            var args = System.Environment.GetCommandLineArgs();
+#else
+            var args = new string[0]; // the web player has no command line
+#endif
+            int i = System.Array.IndexOf(args, "-rumble");
             if (i < 0 || i + 1 >= args.Length) return RumbleState.Strength.Full;
             return args[i + 1] == "off" ? RumbleState.Strength.Off : args[i + 1] == "half" ? RumbleState.Strength.Half : RumbleState.Strength.Full;
         }
