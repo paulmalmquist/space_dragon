@@ -1,12 +1,12 @@
 # The Hum's rooms after SD-190, for -storyShots on the Lenovo and set_room.py in Blender.
 # name  eye x y z  look x y z  fov   (game metres; the same views the chapter uses, or near them)
-title-end .7 1.55 .15 -4 1.1 -.1 44
+title-end -1.24 1.51 .63 -4.35 .93 -.53 48
 countdown-all -1.35 1.42 .55 -4.35 .82 -.45 44
-countdown-seven -3.05 1.62 -1.35 -4.05 1.32 2.5 44
-signal-tv -3.72 1.36 -.15 -4 1.44 2.835 22
-faces-in-its-light -3.55 1.32 1.10 -4.25 1.02 -.35 46
+countdown-seven -4.18 1.51 .85 -.80 1.25 .96 45
+signal-tv -3.82 1.36 1.68 -.835 1.44 1.96 22
+faces-in-its-light -2.92 1.30 1.20 -4.21 1.02 -.08 42
 crash-turn -5.6 1.35 -.9 -.6 1.35 .15 50
-home-map -3.66 1.44 1.45 -3.94 1.48 2.83 40
-home-from-sofa -3.80 1.62 -1.98 -3.96 1.32 2.6 46
-kitchen -6.5 1.5 -1.6 -11 1.2 1.5 55
-theater-and-stairs -14.0 1.5 -1.8 -15.5 1.6 2.4 60
+home-map -2.24 1.44 1.70 -.835 1.495 1.90 40
+home-from-sofa -4.49 1.68 1.31 -.94 1.17 .96 48
+kitchen -7.12 1.58 -1.18 -11 1.16 .82 56
+theater-and-stairs -14.40 1.78 1.61 -15.93 .85 -.8 64

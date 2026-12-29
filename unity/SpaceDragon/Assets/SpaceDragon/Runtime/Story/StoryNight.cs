@@ -36,7 +36,7 @@ namespace SpaceDragon.FirstContact
             yield return null;
             town = new StorySet("town", stage, paint, false, .35f);
             yield return null;
-            BuildRoom(); yield return null;
+            BuildRoom(); BuildBedroom(); yield return null;
             BuildYard(); BuildLimbs(); BuildPuddle(); yield return null;
             BuildTown(); BuildPod(); yield return null;
             Lit(stage, room); Unlit(yard, town);

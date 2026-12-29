@@ -91,8 +91,10 @@ namespace SpaceDragon.FirstContact
         private readonly int[] armL, armR, legL, legR;
         private readonly int[][] fingersL, fingersR;
 
-        public StoryRig(string name, string body, StoryMotion motion, Transform parent, Material[] looks, int seed)
+        public readonly string wardrobe;
+        public StoryRig(string name, string body, StoryMotion motion, Transform parent, Material[] looks, int seed, string wardrobe = null)
         {
+            this.wardrobe = wardrobe;
             this.name = name; this.motion = motion; dice = new System.Random(seed);
             root = new GameObject("Story." + name).transform;
             root.SetParent(parent, false);

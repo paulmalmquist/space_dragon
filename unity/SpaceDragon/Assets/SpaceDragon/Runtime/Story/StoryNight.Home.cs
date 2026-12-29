@@ -73,21 +73,20 @@ namespace SpaceDragon.FirstContact
             Watch(paul, luna);
             yield return Wait(.5f);
             // Over at the TV, the town has seven new things in it.
-            Put(paul, -2.98f, -.02f, -32); Watch(paul, () => OnScreen(.5f, .5f));
+            Put(paul, -2.94f, .19f, 52); Watch(paul, () => OnScreen(.5f, .5f));
             Action ringing = () =>
             {
-                for (int i = 0; i < 3; i++) { }
                 float t = (float)clock; var p = OnScreen(.588f, .683f); float k = Mathf.Repeat(t * .8f, 1);
-                fx.Ring(p - Vector3.forward * .004f, Vector3.right * (.055f + .05f * k), Vector3.up * (.055f + .05f * k), .005f, Gold * (1.6f * (1 - k)), 36);
-                fx.Ring(p - Vector3.forward * .004f, Vector3.right * .060f, Vector3.up * .060f, .004f, Gold * 1.2f, 36);
+                fx.Ring(p - Vector3.right * .004f, Vector3.back * (.055f + .05f * k), Vector3.up * (.055f + .05f * k), .005f, Gold * (1.6f * (1 - k)), 36);
+                fx.Ring(p - Vector3.right * .004f, Vector3.back * .060f, Vector3.up * .060f, .004f, Gold * 1.2f, 36);
             };
-            Cut(Slide(new View(new Vector3(-3.80f, 1.62f, -1.98f), new Vector3(-3.96f, 1.32f, 2.6f), 46), new View(new Vector3(-3.82f, 1.56f, -1.62f), new Vector3(-3.96f, 1.36f, 2.6f), 44), 7), .4f);
+            Cut(Slide(new View(new Vector3(-4.49f, 1.68f, 1.31f), new Vector3(-.94f, 1.17f, .96f), 48), new View(new Vector3(-4.12f, 1.62f, 1.39f), new Vector3(-.94f, 1.2f, 1.06f), 45), 7), .4f);
             yield return Wait(.5f);
             Go(Later(.3f, () => paul.Gesture("m.shrug", .8f, 0, 1, false)));
             yield return Say("p12", .35f);
             paul.EndGesture();
             maria.Gesture("f.talk", .5f);
-            Push(new View(new Vector3(-3.66f, 1.44f, 1.45f), OnScreen(.55f, .58f), 40), new View(new Vector3(-3.74f, 1.46f, 1.70f), OnScreen(.57f, .62f), 38), 5);
+            Push(new View(new Vector3(-2.24f, 1.44f, 1.70f), OnScreen(.55f, .58f), 40), new View(new Vector3(-2f, 1.46f, 1.76f), OnScreen(.57f, .62f), 38), 5);
             light.Add(ringing);
             voice.Play("tick", .6f);
             yield return Say("m11", .1f);
