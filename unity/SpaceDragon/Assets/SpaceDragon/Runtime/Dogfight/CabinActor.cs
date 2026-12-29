@@ -99,8 +99,8 @@ namespace SpaceDragon.Dogfight
                 // Keep the black flight plates readable in the indirect cabin light.
                 if (id == "paul")
                 {
-                    look.plate = new Color(.126f,.15f,.195f);
-                    look.cloth = new Color(.083f,.09f,.114f);
+                    look.plate = new Color(.158f,.179f,.221f);
+                    look.cloth = new Color(.106f,.126f,.147f);
                 }
                 var complexion = Surface(id + ".head", headMaps, 0, Color.white, 0);
                 eyes = Finish(id + ".eyes", Color.white, 3);

@@ -81,10 +81,10 @@ Shader "SpaceDragon/Dogfight/Cabin Portrait"
             half3 strips(half3 r, half rough)
             {
                 half crown = abs(r.x);
-                half span = rough*.29h;
-                half key = 1-smoothstep(.046h,.066h+span,abs(crown-.48h));
-                half edge = 1-smoothstep(.02h,.047h+span,abs(r.y-.24h));
-                return half3(1,.85h,.69h)*key*saturate(r.y*2.5h)
+                half span = .094h+rough*.39h;
+                half key = 1-smoothstep(.01h,.075h+span,abs(crown-.48h));
+                half edge = 1-smoothstep(.006h,.064h+span,abs(r.y-.24h));
+                return half3(.89h,.85h,.79h)*key*saturate(r.y*2.5h)
                      + half3(.42h,.71h,1)*edge*crown + .07h*saturate(r.y+.4h);
             }
 
@@ -103,7 +103,7 @@ Shader "SpaceDragon/Dogfight/Cabin Portrait"
                 float edge = min(.5-abs(uv.x-.5),.5-abs(uv.y-.5));
                 float welt = 1-smoothstep(.002,.004+fwidth(edge),abs(edge-.125));
                 half metal = saturate(1-leather-step(strip,1.5h));
-                half3 albedo = paint*half3(.88h,.88h,.84h);
+                half3 albedo = paint*half3(.92h,.92h,.86h);
                 albedo *= 1+grit.b*.32h+polish.b*.2h+cloud.b*.32h;
                 albedo += leather*welt*.023h;
                 half burnish = (1-smoothstep(.05h,.09h,edge))*metal;
@@ -115,9 +115,9 @@ Shader "SpaceDragon/Dogfight/Cabin Portrait"
                 half3 overhead = normalize(float3(-p.x,2.85-p.y,.38*sin(p.z*3)));
                 half above = saturate(dot(n,overhead));
                 half interval = .5h+.5h*cos(3.14h*(p.z-.25h));
-                half3 fill = half3(.115h,.15h,.215h)+half3(.72h,.7h,.67h)*above*(.67h+.54h*interval)
+                half3 fill = half3(.154h,.20h,.27h)+half3(.745h,.715h,.695h)*above*(.67h+.54h*interval)
                     + half3(.065h,.135h,.22h)*saturate(n.z*.5h+.5h);
-                half3 reflection = strips(r,.68h+leather*.27h) * (.018h+metal*.074h+burnish*.17h)
+                half3 reflection = strips(r,.68h+leather*.27h) * (.018h+metal*.051h+burnish*.14h)
                     * (1+polish.b*.45h);
                 half floorShade = saturate(.9+side*.15-.61*saturate(abs(p.x)-.45)*(1-soffit));
                 half floorGlance = highlight(abs(dot(v,n)),5);
@@ -150,7 +150,7 @@ Shader "SpaceDragon/Dogfight/Cabin Portrait"
                 half4 finish = SAMPLE_TEXTURE2D(_SurfaceData,sampler_SurfaceData,i.uv);
                 half3 t = SafeNormalize(i.tangent.xyz);
                 half3 b = cross(n,t)*i.tangent.w;
-                half2 detail = micro*lerp(.38h,.81h,suit) + grain.xy*(.058h+.115h*skin+.073h*cloth);
+                half2 detail = micro*lerp(.38h,.81h,suit) + grain.xy*(.037h+.038h*skin+.081h*cloth);
                 n = normalize(n+(detail.x*t+detail.y*b)*(1-eye));
 
                 // Station lights stay above the controls when the head turns.
@@ -169,11 +169,11 @@ Shader "SpaceDragon/Dogfight/Cabin Portrait"
                 half3 substrate = albedo * _Tint.rgb;
                 half grey = dot(substrate,half3(.25h,.64h,.11h));
                 substrate = lerp(substrate,grey.xxx,.24h*plate+.18h*cloth+.075h*skin);
-                substrate *= 1+grain.b*(.14h+.27h*skin)+marks.r*(.10h+.12h*plate);
-                half3 irradiance = half3(.165h,.193h,.245h) * (.86h+.36h*n.y)
-                    + half3(1.04h,.924h,.812h)*wrap + half3(.29h,.48h,.74h)*side
+                substrate *= 1+grain.b*(.095h+.062h*skin)+marks.r*(.069h+.048h*plate);
+                half3 irradiance = half3(.19h,.227h,.286h) * (.98h+.30h*n.y)
+                    + half3(.99h,.916h,.835h)*wrap + half3(.29h,.48h,.74h)*side
                     + half3(.099h,.183h,.265h)*back;
-                half occ = lerp(.18h,1,ao)*lerp(.61h,1,cavity);
+                half occ = lerp(.27h,1,ao)*lerp(.67h,1,cavity);
                 half3 diffuse = substrate*irradiance*occ;
                 // A warm penumbra at the terminator, restrained oily sheen,
                 // and a little transmission through the ears.
@@ -183,11 +183,11 @@ Shader "SpaceDragon/Dogfight/Cabin Portrait"
 
                 half gloss = saturate(finish.a+grain.g*.12h+marks.r*.08h);
                 half spec = highlight(dot(n,h),lerp(38,138,gloss));
-                half3 reflection = strips(reflect(-v,n),1-gloss);
+                half3 reflection = strips(reflect(-v,n),1-.47h*gloss);
                 half3 sheen = lerp(half3(1,.89h,.79h),substrate,finish.r*.57h);
-                half3 light = (.009h+.023h*skin+.038h*plate)*spec*sheen;
-                light += reflection*(.012h+plate*.081h+grazing*(.03h+plate*.15h))*sheen;
-                light += half3(.24h,.49h,.88h)*grazing*side*(.095h+.092h*cloth+.21h*plate);
+                half3 light = (.009h+.020h*skin+.019h*plate)*spec*sheen;
+                light += reflection*(.008h+plate*.031h+grazing*(.028h+plate*.057h))*sheen;
+                light += half3(.24h,.49h,.88h)*grazing*side*(.103h+.118h*cloth+.11h*plate);
                 // Anisotropic highlights over the curved locks, following
                 // comb direction with independent fine strand breakup.
                 half3 strand = SafeNormalize(half3(.16h,1,.17h)-n*dot(n,half3(.16h,1,.17h)));
@@ -198,9 +198,18 @@ Shader "SpaceDragon/Dogfight/Cabin Portrait"
                     + half3(.062h,.088h,.14h)*side*grazing*(.36h+.91h*fibres);
                 light = lerp(light,hairLight,hair);
                 diffuse *= 1+hair*(fibres-.5h)*.46h;
-                half3 colour = diffuse+light*occ;
+                // The black flight suit and gloves receive the same broad
+                // bounced light as the other operators, even on the shadow side.
+                half shoulder = saturate(n.y*.64h+.46h);
+                half desk = saturate(1.16h-abs((half)p.y-.93h)*3);
+                half3 bounce = half3(.018h,.033h,.048h)*desk*(.32h+.68h*shoulder);
+                bounce += half3(.011h,.014h,.021h)*(.34h+shoulder);
+                half3 colour = diffuse+(light+bounce*suit)*occ;
+                colour += hair*(half3(.023h,.019h,.017h)*(.25h+shoulder)
+                    + half3(.017h,.028h,.045h)*grazing)*occ;
+                colour += skin*half3(.008h,.013h,.021h)*(.25h+back+grazing)*occ;
                 if (eye>.5h)
-                    colour = albedo * (.43h+.47h*saturate(nl)) + .032h*highlight(dot(n,h),290);
+                    colour = albedo * (.55h+.48h*saturate(nl)) + .032h*highlight(dot(n,h),290);
                 return half4(response(colour),1);
             }
             ENDHLSL

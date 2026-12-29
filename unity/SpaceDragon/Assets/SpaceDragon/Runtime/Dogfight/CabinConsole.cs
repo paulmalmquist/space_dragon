@@ -78,7 +78,7 @@ namespace SpaceDragon.Dogfight
                 mat.SetColor("_BaseColor",Color.black);
                 mat.SetFloat("_Smoothness",.21f);
                 mat.EnableKeyword("_EMISSION");
-                mat.SetColor("_EmissionColor",Color.white);
+                mat.SetColor("_EmissionColor",Color.white*.75f);
                 mat.SetTexture("_EmissionMap",glass[i] = Standby(i));
                 anchor.gameObject.AddComponent<MeshFilter>().sharedMesh = panel;
                 var surface = anchor.gameObject.AddComponent<MeshRenderer>();
@@ -127,7 +127,8 @@ namespace SpaceDragon.Dogfight
         // Idle screens have independent luminous markings, visible down the aisle.
         static Texture2D Standby(int index)
         {
-            const int w=320, h=200;
+            // Double the panel sampling so tilted rings keep a smooth edge.
+            const int scale=2, w=320*scale, h=200*scale;
             var display = new Texture2D(w,h,TextureFormat.RGBA32,true) {wrapMode=TextureWrapMode.Clamp};
             var pixels = new Color32[w*h];
             Color32 light = CabinLayout.Accent(index);
@@ -135,10 +136,11 @@ namespace SpaceDragon.Dogfight
             for (int y=0; y<h; ++y)
             for (int x=0; x<w; ++x)
             {
-                float dx = x-w*.5f, dy = y-h*.5f;
+                int column=x/scale, row=y/scale;
+                float dx = (x-w*.5f)/scale, dy = (y-h*.5f)/scale;
                 int r = (int)Mathf.Sqrt(dx*dx+dy*dy);
                 int side = Mathf.Abs((int)dx);
-                bool edge = x<6 || y<6 || x>=w-6 || y>=h-6;
+                bool edge = column<6 || row<6 || column>=314 || row>=194;
                 bool glyph;
                 int rise = Mathf.Abs((int)dy);
                 switch (index)
@@ -167,12 +169,17 @@ namespace SpaceDragon.Dogfight
                         glyph = r>=34 && r<38 || Mathf.Abs(side+rise-16)<3 || side<3 && dy>16 && dy<68;
                         break;
                 }
-                bool bright = y>h-18 && y<h-12 && x>15 && x<15+index*32 && (x-15)%32<26 ||
-                    side>108 && side<136 && y>37 && y<146 && y%12<5 && y<108+index*7 ||
-                    r>=57 && r<62 && (dx>4 || dy<0 || dx<-4) || glyph;
-                bool trim = x%20==0 || y%20==0 || (r>69 && r<72) || y<18 && y>13;
-                pixels[y*w+x] = edge ? new Color32(54,77,94,255) : bright ? light :
-                    trim ? dim : new Color32(7,22,34,255);
+                bool bright = row>182 && row<188 && column>15 && column<15+index*32 && (column-15)%32<26 ||
+                    side>108 && side<136 && row>37 && row<146 && row%12<4 && row<108+index*7 ||
+                    r>=57 && r<60 && (dx>4 || dy<0 || dx<-4) || glyph;
+                bool ticks = r>64 && r<70 && Mathf.Abs(Mathf.Sin(32*Mathf.Atan2(dy,dx)))<.14f;
+                bool trim = x%40==0 || y%40==0 || r==72 || row==14 ||
+                    side>105 && side<139 && (row==34 || row==149);
+                Color32 tone = edge ? new Color32(43,61,74,255) : bright || ticks ? light :
+                    trim ? dim : new Color32(8,23,34,255);
+                float gain = (1-.19f*(side/160f))*(.97f+(y%3)*.027f);
+                pixels[y*w+x] = new Color32((byte)Mathf.Min(255,tone.r*gain),
+                    (byte)Mathf.Min(255,tone.g*gain),(byte)Mathf.Min(255,tone.b*gain),255);
             }
             display.SetPixels32(pixels);
             display.Apply(true,true);
