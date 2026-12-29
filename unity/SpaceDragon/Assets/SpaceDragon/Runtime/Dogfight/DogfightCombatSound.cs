@@ -146,7 +146,9 @@ namespace SpaceDragon.Dogfight
         public void StopAll()
         {
             foreach (var v in transients) if (v != null) v.Stop();
-            foreach (var v in new[] { shieldVoice, thrustVoice, cabinVoice }) if (v != null) { v.Stop(); v.volume = 0; }
+            if (shieldVoice != null) { shieldVoice.Stop(); shieldVoice.volume = 0; }
+            if (thrustVoice != null) { thrustVoice.Stop(); thrustVoice.volume = 0; }
+            if (cabinVoice != null) { cabinVoice.Stop(); cabinVoice.volume = 0; }
             shieldGain = thrustGain = cabinGain = shieldTarget = thrustTarget = cabinTarget = 0;
             warningOn = swarmOn = false;
         }
@@ -173,12 +175,8 @@ namespace SpaceDragon.Dogfight
         void Update()
         {
             if (!built) return;
-            if (!CanPlay)
-            {
-                // Stop rather than queue: nothing stale plays after a pause or with sound off.
-                if (shieldVoice.isPlaying || thrustVoice.isPlaying || cabinVoice.isPlaying || transients[0].isPlaying) StopAll();
-                return;
-            }
+            // The host stops all nine voices synchronously on pause, mute and reset.
+            if (!CanPlay) return;
             float dt = Mathf.Min(Time.deltaTime, .25f);
             shieldGain = Mathf.MoveTowards(shieldGain, shieldTarget, dt * 1.5f);
             thrustGain = Mathf.MoveTowards(thrustGain, thrustTarget, dt * 2.5f);
