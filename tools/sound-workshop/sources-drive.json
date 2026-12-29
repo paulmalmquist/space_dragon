@@ -1,0 +1,174 @@
+{
+ "note": "Originals for the Town Drive's car, door, belt, engine, road and footstep sounds (SD-187), fetched by the sound workshop into assets/source/audio/open-drive/raw. All CC0, read from each page's license field in the December 29 search (jwiese's engine loop is offered as CC0 or CC-BY 3.0; CC0 is used).",
+ "sources": [
+  {
+   "id": "oga-racing-car-engine-sound-loops-0",
+   "source": "OpenGameArt",
+   "page": "https://opengameart.org/content/racing-car-engine-sound-loops",
+   "url": "https://opengameart.org/sites/default/files/loop_0.wav",
+   "license": "CC0",
+   "author": "domasx2"
+  },
+  {
+   "id": "oga-racing-car-engine-sound-loops-1",
+   "source": "OpenGameArt",
+   "page": "https://opengameart.org/content/racing-car-engine-sound-loops",
+   "url": "https://opengameart.org/sites/default/files/loop_1_0.wav",
+   "license": "CC0",
+   "author": "domasx2"
+  },
+  {
+   "id": "oga-racing-car-engine-sound-loops-2",
+   "source": "OpenGameArt",
+   "page": "https://opengameart.org/content/racing-car-engine-sound-loops",
+   "url": "https://opengameart.org/sites/default/files/loop_2_0.wav",
+   "license": "CC0",
+   "author": "domasx2"
+  },
+  {
+   "id": "oga-racing-car-engine-sound-loops-3",
+   "source": "OpenGameArt",
+   "page": "https://opengameart.org/content/racing-car-engine-sound-loops",
+   "url": "https://opengameart.org/sites/default/files/loop_3_0.wav",
+   "license": "CC0",
+   "author": "domasx2"
+  },
+  {
+   "id": "oga-racing-car-engine-sound-loops-4",
+   "source": "OpenGameArt",
+   "page": "https://opengameart.org/content/racing-car-engine-sound-loops",
+   "url": "https://opengameart.org/sites/default/files/loop_4_0.wav",
+   "license": "CC0",
+   "author": "domasx2"
+  },
+  {
+   "id": "oga-racing-car-engine-sound-loops-5",
+   "source": "OpenGameArt",
+   "page": "https://opengameart.org/content/racing-car-engine-sound-loops",
+   "url": "https://opengameart.org/sites/default/files/loop_5_0.wav",
+   "license": "CC0",
+   "author": "domasx2"
+  },
+  {
+   "id": "oga-car-engine-start-01-a",
+   "source": "OpenGameArt",
+   "page": "https://opengameart.org/content/car-engine-start-01",
+   "url": "https://opengameart.org/sites/default/files/generic_car_startengine.wav",
+   "license": "CC0",
+   "author": "looneybits"
+  },
+  {
+   "id": "oga-car-engine-start-01-b",
+   "source": "OpenGameArt",
+   "page": "https://opengameart.org/content/car-engine-start-01",
+   "url": "https://opengameart.org/sites/default/files/generic_car_startengine_1.wav",
+   "license": "CC0",
+   "author": "looneybits"
+  },
+  {
+   "id": "oga-car-engine-start-up-02",
+   "source": "OpenGameArt",
+   "page": "https://opengameart.org/content/car-engine-start-up-02",
+   "url": "https://opengameart.org/sites/default/files/engine_start_up_01.wav",
+   "license": "CC0",
+   "author": "looneybits"
+  },
+  {
+   "id": "oga-cardoorsfx-closing",
+   "source": "OpenGameArt",
+   "page": "https://opengameart.org/content/cardoorsfx",
+   "url": "https://opengameart.org/sites/default/files/door_closing.wav",
+   "license": "CC0",
+   "author": "looneybits"
+  },
+  {
+   "id": "oga-cardoorsfx-opening",
+   "source": "OpenGameArt",
+   "page": "https://opengameart.org/content/cardoorsfx",
+   "url": "https://opengameart.org/sites/default/files/door_opening.wav",
+   "license": "CC0",
+   "author": "looneybits"
+  },
+  {
+   "id": "oga-car-blinker-sfx-1",
+   "source": "OpenGameArt",
+   "page": "https://opengameart.org/content/car-blinker-sfx",
+   "url": "https://opengameart.org/sites/default/files/blinker01.wav",
+   "license": "CC0",
+   "author": "looneybits"
+  },
+  {
+   "id": "oga-car-blinker-sfx-2",
+   "source": "OpenGameArt",
+   "page": "https://opengameart.org/content/car-blinker-sfx",
+   "url": "https://opengameart.org/sites/default/files/blinker02.wav",
+   "license": "CC0",
+   "author": "looneybits"
+  },
+  {
+   "id": "oga-car-blinker-sfx-3",
+   "source": "OpenGameArt",
+   "page": "https://opengameart.org/content/car-blinker-sfx",
+   "url": "https://opengameart.org/sites/default/files/blinker03.wav",
+   "license": "CC0",
+   "author": "looneybits"
+  },
+  {
+   "id": "oga-car-1",
+   "source": "OpenGameArt",
+   "page": "https://opengameart.org/content/car-1-1",
+   "url": "https://opengameart.org/sites/default/files/car1.wav",
+   "license": "CC0",
+   "author": "Yaroslav_Novikov"
+  },
+  {
+   "id": "oga-car-signal",
+   "source": "OpenGameArt",
+   "page": "https://opengameart.org/content/car-signal",
+   "url": "https://opengameart.org/sites/default/files/car2.wav",
+   "license": "CC0",
+   "author": "Yaroslav_Novikov"
+  },
+  {
+   "id": "oga-motor-sound-effect",
+   "source": "OpenGameArt",
+   "page": "https://opengameart.org/content/motor-sound-effect",
+   "url": "https://opengameart.org/sites/default/files/motor_looping_0.mp3",
+   "license": "CC0",
+   "author": "EZduzziteh"
+  },
+  {
+   "id": "oga-car-acceleration",
+   "source": "OpenGameArt",
+   "page": "https://opengameart.org/content/car-acceleration",
+   "url": "https://opengameart.org/sites/default/files/car%20acceleration.wav",
+   "license": "CC0",
+   "author": "mikeask"
+  },
+  {
+   "id": "oga-high-traffic-road-sounds",
+   "source": "OpenGameArt",
+   "page": "https://opengameart.org/content/high-traffic-road-sounds",
+   "url": "https://opengameart.org/sites/default/files/gatve%20Varniu_2.ogg",
+   "license": "CC0",
+   "author": "IgnasD"
+  },
+  {
+   "id": "oga-different-steps",
+   "source": "OpenGameArt",
+   "page": "https://opengameart.org/content/different-steps-on-wood-stone-leaves-gravel-and-mud",
+   "url": "https://opengameart.org/sites/default/files/%5Bkdd%5DDifferentSteps_0.zip",
+   "license": "CC0",
+   "author": "TinyWorlds",
+   "members": "*"
+  },
+  {
+   "id": "oga-enginemechanic-loop",
+   "source": "OpenGameArt",
+   "page": "https://opengameart.org/content/enginemechanic-working-sound",
+   "url": "https://opengameart.org/sites/default/files/loop.flac",
+   "license": "CC0",
+   "author": "jwiese"
+  }
+ ]
+}
