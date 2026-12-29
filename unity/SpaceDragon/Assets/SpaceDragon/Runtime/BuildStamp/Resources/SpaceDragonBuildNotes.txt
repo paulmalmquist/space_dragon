@@ -9,3 +9,6 @@ earlier: SPANNER, LAGOON, RIPPLE, DAYSTAR, GRAVITY, ECLIPSE, UMBRA, TETHER, SKYL
 - Dogfight: Each shot is a short bolt that flies to its target, with a flash on each wing.
 - Dogfight: A hit lands when the bolt arrives, on the ship it hit, even as it moves.
 - Dogfight: Each shot hits harder (12), so tapping about four times a second matches the old stream.
+- Dogfight: The burners line up as the dragon flaps, boosts and brakes.
+- Dogfight: Pause to choose Full, Half or Off for controller rumble.
+- Dogfight: Luke braces both gloves on the moving deck and tucks his boots above the raised panels.

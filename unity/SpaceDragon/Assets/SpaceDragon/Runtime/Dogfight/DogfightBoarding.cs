@@ -13,7 +13,9 @@ namespace SpaceDragon.Dogfight
         readonly System.Collections.Generic.Dictionary<string, BoardingSuitFigure> boardingFigures =
             new System.Collections.Generic.Dictionary<string, BoardingSuitFigure>(System.StringComparer.OrdinalIgnoreCase);
         BoardingSuitFigure boardingFigure;
-        float boardingLean, overheadReach;
+        float boardingLean, overheadReach, deckWeight;
+        Vector3 deckOffset;
+        Quaternion deckTurn;
 
         /// <summary>
         /// On by default: the member who leaves the dragon wears chapter one's suit (BoardingSuitFigure)
@@ -134,7 +136,8 @@ namespace SpaceDragon.Dogfight
             if (!tuning.EnableBoarding) return;
             if (OldBoardingMotion) tuning.Boarding.BrakeEarly = false; // Only the encounter-local copy.
             boarding = new BoardingState(tuning.Boarding);
-            overheadReach = 0;
+            overheadReach = deckWeight = 0;
+            deckTurn = Quaternion.identity;
             boardingCamera = new BoardingCameraState { CalmSwing = !OldBoardingMotion, CloseFollow = !OldBoardingMotion };
             boardingPlace = new BoardingSuitPlace();
             boardingInput = default;
@@ -285,7 +288,10 @@ namespace SpaceDragon.Dogfight
             // keep the visible suit on the fighter even when the pilot banks, and
             // ease it on and off. The camera still follows the smooth flight
             // path, looking at the visible suit.
-            var attached = boarding.Phase == BoardingPhase.Dismantling && !LargeCraftState.IsBoardingId(boarding.TargetId) ? BoardingEnemy(boarding.TargetId) : null;
+            bool working = boarding.Phase == BoardingPhase.Dismantling;
+            var drone = (working || boarding.Phase == BoardingPhase.Docking) && !LargeCraftState.IsBoardingId(boarding.TargetId)
+                ? BoardingEnemy(boarding.TargetId) : null;
+            var attached = working ? drone : null;
             Quaternion fighter = attached != null ? attached.RolePilot.Rotation : Quaternion.identity;
             Vector3? latch = null;
             if (attached != null) latch = attached.Position + fighter * boarding.Tuning.LatchOffset;
@@ -296,6 +302,29 @@ namespace SpaceDragon.Dogfight
             {
                 if (boarding.Outside) WearSuit(boarding.Member);
                 boardingSuit.gameObject.SetActive(boarding.Outside);
+            }
+            Quaternion turn = boardingPlace.Rotation;
+            // The latch spring can trail a banking racer by a metre. Finish the
+            // visible landing in the drone's frame before work starts and carry
+            // the final correction briefly into takeoff, even on early recall.
+            if (drone != null && boardingFigure != null && string.Equals(boarding.Member, "luke", System.StringComparison.OrdinalIgnoreCase))
+            {
+                Quaternion hull = drone.RolePilot.Rotation;
+                Vector3 dock = drone.Position + hull * boarding.Tuning.LatchOffset;
+                float gap = Vector3.Distance(shown, dock);
+                deckWeight = working ? 1 : Mathf.SmoothStep(0, 1, Mathf.InverseLerp(9, boarding.Tuning.LatchDistance + .2f, gap));
+                Vector3 up = hull * Vector3.up;
+                Vector3 hips = dock - up * .05f;
+                deckOffset = hips - shown;
+                // Clear the ridge while folding the legs on the last few metres.
+                deckOffset += up * ((1 - deckWeight) * (1.2f + Mathf.Max(0, Vector3.Dot(deckOffset, up))));
+                deckTurn = hull * Quaternion.Inverse(turn);
+            }
+            else deckWeight = !boarding.Outside || snap ? 0 : Mathf.MoveTowards(deckWeight, 0, dt * 4);
+            if (deckWeight > 0)
+            {
+                shown += deckOffset * deckWeight;
+                turn = Quaternion.Slerp(turn, deckTurn * turn, deckWeight);
             }
             // The state tracks the latch. The displayed hips hang below the
             // plate, leaving room for the helmet and two raised hands.
@@ -313,15 +342,18 @@ namespace SpaceDragon.Dogfight
                 // Keep the seat below the belly, or above the moving racer's deck.
                 if (overhead)
                     seat = largeCraft.Rotation * new Vector3(1.46f, -.91f, 1.83f) * height;
+                else if (deckWeight > 0 && drone != null)
+                    seat = turn * new Vector3(1.45f, .73f, 1.05f) * height;
                 else if (boarding.Tethered && (boarding.Phase == BoardingPhase.Docking || attached != null))
                     seat = boardingPlace.Rotation * new Vector3(1.47f, .52f, 1.48f) * height;
             }
             // The smallest child disappeared at a fixed adult camera distance, especially on return.
             boardingCamera.CloseDistance = boardingFigure == null ? 3.5f : Mathf.Clamp(boardingFigure.height * 3.1f, 2.25f, 3.5f);
-            boardingCamera.Tick(dt, chaseCamera, boarding, snap, ReducedMotion, shown, seat);
+            Vector3 focus = shown + turn * Vector3.forward * (.2f * deckWeight);
+            boardingCamera.Tick(dt, chaseCamera, boarding, snap, ReducedMotion, focus, seat);
             if (boarding.Outside)
             {
-                boardingSuit.SetPositionAndRotation(shown, boardingPlace.Rotation);
+                boardingSuit.SetPositionAndRotation(shown, turn);
                 PresentBoardingFigure(dt, snap);
             }
         }
@@ -353,8 +385,8 @@ namespace SpaceDragon.Dogfight
             }
             lean = Mathf.Lerp(lean, -12, overheadReach);
             boardingLean = snap ? lean : Mathf.Lerp(boardingLean, lean, 1 - Mathf.Exp(-5 * dt));
-            boardingPivot.localRotation = Quaternion.Euler(boardingLean, 0, 0);
-            boardingFigure.Pose(fly, work, snap ? 1 : dt, ReducedMotion, overheadReach, sabotageBeats.Stroke);
+            boardingPivot.localRotation = Quaternion.Euler(Mathf.Lerp(boardingLean, BoardingSuitFigure.DeckLean, deckWeight), 0, 0);
+            boardingFigure.Pose(fly, work, snap ? 1 : dt, ReducedMotion, overheadReach, sabotageBeats.Stroke, deckWeight);
             boardingFigure.Glow(dt, ReducedMotion);
             Transform helmet = boardingFigure.Helmet?.Root ?? boardingHelmet;
             helmet.SetPositionAndRotation(boardingFigure.HeadCentre, boardingPivot.rotation);

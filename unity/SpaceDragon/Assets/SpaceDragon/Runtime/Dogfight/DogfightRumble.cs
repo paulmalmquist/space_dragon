@@ -43,7 +43,9 @@ namespace SpaceDragon.Dogfight
             var pad = Gamepad.current;
             if (pad != rumblePad) { StopRumble(); rumblePad = pad; }
             if (pad == null || !pad.added) return;
-            if (Mathf.Abs(low - sentLow) < .01f && Mathf.Abs(high - sentHigh) < .01f) return;
+            // Never coalesce the last step to silence, even after a very soft pulse.
+            if (low == sentLow && high == sentHigh) return;
+            if ((low > 0 || high > 0) && Mathf.Abs(low - sentLow) < .01f && Mathf.Abs(high - sentHigh) < .01f) return;
             if (low <= 0 && high <= 0) pad.ResetHaptics(); else pad.SetMotorSpeeds(low, high);
             sentLow = low; sentHigh = high;
         }
