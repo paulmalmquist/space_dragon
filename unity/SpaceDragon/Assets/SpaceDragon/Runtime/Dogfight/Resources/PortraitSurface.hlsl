@@ -78,7 +78,7 @@ half3 fibreDirection(float3 dx, float3 dy, float2 uv)
 
 Portrait portraitMaterial(Surface i, half3 paint, half3 n)
 {
-    Portrait s;
+    Portrait s = (Portrait)0;
     float3 q = i.rest;
     half adult = 1-step(2.5h,_PortraitId);
     half face = saturate(i.masks.g+i.masks.b);
@@ -100,9 +100,11 @@ Portrait portraitMaterial(Surface i, half3 paint, half3 n)
     float2 uvSide;
     float2 uvFront = comb(q,_PortraitId,beard,uvSide);
     float3 dx = ddx(i.world), dy = ddy(i.world);
-    float3 bindN = cross(ddx(q),ddy(q));
-    float3 weights = abs(bindN)*rsqrt(max(dot(bindN,bindN),1e-15));
-    half side = smoothstep(.34,.91,weights.x);
+    // Choose the charts on the continuous head surface. A triangle's
+    // geometric normal creates small wedges of crossed hair at the temples.
+    float3 skull = float3(q.x, max(0,q.y-30), (q.z+70)*.84);
+    half side = smoothstep(.46,.94,abs(skull.x)*rsqrt(max(1,dot(skull,skull))));
+    if (_PortraitId>4.5) side *= 1-smoothstep(105,143,xy.x);
     half3 f = fibreDirection(dx,dy,uvFront);
     half3 g = fibreDirection(dx,dy,uvSide);
     if (dot(f,g)<0) g=-g;
@@ -132,12 +134,12 @@ Portrait portraitMaterial(Surface i, half3 paint, half3 n)
                     +.17h*lip-.2h*pore.b+.12h*variation);
     s.glint = saturate(.34h+1.7h*fibres);
 
-    half3 skinColour = paint;
+    half3 skinColour = lerp(paint, dot(paint,half3(.26h,.62h,.12h)).xxx,.064h*s.skin);
     skinColour *= 1 + half3(.046h,-.022h,-.04h)*front*(cheek+.6h*nose)
                       + detail*(pore.b*.205h+variation*half3(.133h,.198h,.225h));
     // An independent colour and value component breaks up the original
     // broad, painted locks. Preserve dark roots in creases.
-    half3 hairColour = paint*(1.11h+fibres*1.48h) + half3(.007h,.004h,.002h)*s.glint;
+    half3 hairColour = paint*(1.10h+fibres*1.19h) + half3(.007h,.004h,.002h)*s.glint;
     s.base = lerp(skinColour,hairColour,hair)*_Tint.rgb;
     return s;
 }
@@ -161,16 +163,16 @@ half3 portraitKey(Portrait s, half3 v, half3 l)
     half bend = dot(s.poreNormal,h);
     half primary = axis + (.086h+.094h*s.fibres)*bend;
     half secondary = axis - .19h*bend;
-    half narrow = exp2(-primary*primary*100);
+    half narrow = exp2(-primary*primary*70);
     half broad = exp2(-secondary*secondary*18);
     half glints = .17h+1.42h*s.glint;
-    half3 silk = half3(.144h,.128h,.114h)*narrow*glints
-               + half3(.064h,.036h,.021h)*broad*(.72h+s.fibres*1.9h);
+    half3 silk = half3(.11h,.104h,.099h)*narrow*glints
+               + half3(.054h,.035h,.024h)*broad*(.72h+s.fibres*1.9h);
     colour += silk*s.hair*(1-.76h*s.beard)*saturate(nl+.25h)*(.60h+.40h*facing);
     return colour;
 }
 
-half3 portraitStory(Surface i, Portrait s, half3 v, half eye)
+half3 portraitStory(Surface i, Portrait s, half3 v)
 {
     // Story receives its key, window light and practical lights from URP.
     // The flight deck's isolated layer and fake station lights stay local.
@@ -189,14 +191,11 @@ half3 portraitStory(Surface i, Portrait s, half3 v, half eye)
             eyeLight += radiance*saturate(dot(s.normal,lamp.direction));
         LIGHT_LOOP_END
     #endif
-    if (eye>.5h) return s.base*max(.24h,eyeLight);
-    return colour*s.occlusion;
+    return _Kind>2.5h ? s.base*max(.24h,eyeLight) : colour*s.occlusion;
 }
 
-half3 portraitLight(Surface i, half3 paint, half3 n, half3 v, float3 p)
+half3 portraitDeck(Portrait s, half3 v, float3 p)
 {
-    Portrait s = portraitMaterial(i,paint,n);
-    if (_Story>.5h) return portraitStory(i,s,v,step(2.5h,_Kind));
     half3 l = normalize(_Station.xyz-p);
     half3 rim = normalize(half3(-.66h,.44h,.79h));
     half3 uplight = normalize(half3(.12h,-.71h,-.65h));
@@ -216,6 +215,9 @@ half3 portraitLight(Surface i, half3 paint, half3 n, half3 v, float3 p)
     half3 hairFill = half3(.019h,.013h,.009h)*(.18h+shoulder)
         + half3(.026h,.041h,.069h)*grazing*(side+.2h);
     colour += s.hair*hairFill*(.93h+1.92h*s.fibres);
+    // The knitted neck seal shares the skin draw. Give it a restrained
+    // reflection of the roof so the folds stay visible.
+    colour += (1-s.skin-s.hair)*(.016h*reflection+.006h*shoulder);
     return response(colour*s.occlusion);
 }
 #endif

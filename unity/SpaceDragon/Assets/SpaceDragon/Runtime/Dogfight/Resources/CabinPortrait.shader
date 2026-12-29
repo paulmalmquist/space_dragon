@@ -16,6 +16,26 @@ Shader "SpaceDragon/Dogfight/Cabin Portrait"
     SubShader
     {
         Tags { "RenderType"="Opaque" "RenderPipeline"="UniversalPipeline" }
+        HLSLINCLUDE
+            #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
+            CBUFFER_START(UnityPerMaterial)
+                float4 _BaseMap_ST, _Tint, _Station;
+                float _Kind, _PortraitId, _Story;
+            CBUFFER_END
+        ENDHLSL
+        Pass
+        {
+            Name "ShadowCaster"
+            Tags { "LightMode"="ShadowCaster" }
+            ZWrite On
+            ColorMask 0
+            HLSLPROGRAM
+            #pragma vertex ShadowPassVertex
+            #pragma fragment ShadowPassFragment
+            #pragma multi_compile_vertex _ _CASTING_PUNCTUAL_LIGHT_SHADOW
+            #include "Packages/com.unity.render-pipelines.universal/Shaders/ShadowCasterPass.hlsl"
+            ENDHLSL
+        }
         Pass
         {
             Tags { "LightMode"="UniversalForwardOnly" }
@@ -31,10 +51,7 @@ Shader "SpaceDragon/Dogfight/Cabin Portrait"
             TEXTURE2D(_SurfaceNormal);  SAMPLER(sampler_SurfaceNormal);
             TEXTURE2D(_SurfaceData);    SAMPLER(sampler_SurfaceData);
             TEXTURE2D(_Detail);         SAMPLER(sampler_Detail);
-            CBUFFER_START(UnityPerMaterial)
-                float4 _BaseMap_ST, _Tint, _Station;
-                float _Kind, _PortraitId, _Story;
-            CBUFFER_END
+
 
             struct Vertex
             {
@@ -148,7 +165,15 @@ Shader "SpaceDragon/Dogfight/Cabin Portrait"
                 if (_Kind > 3.5) return half4(roomLight(i,p,n,v,albedo),1);
 
                 if ((_Kind < .5h && _PortraitId > .5h) || (_Story > .5h && _Kind > 2.5h))
-                    return half4(portraitLight(i,albedo,n,v,p),1);
+                {
+                    Portrait surface = portraitMaterial(i,albedo,n);
+                    half3 result = 0;
+                    if (_Story>.5h)
+                        result = portraitStory(i,surface,v);
+                    else
+                        result = portraitDeck(surface,v,p);
+                    return half4(result,1);
+                }
 
                 half skin = i.masks.b;
                 half hair = i.masks.g;
