@@ -71,6 +71,12 @@ The pod was the first piece of the dragon. Its heart, as it turned out. They'd c
 
 The first part of the game happens at home, in the family's own town, and it's built like a scavenger hunt. Every piece of the dragon has landed somewhere the family already knows: the grocery store, the preschool, Luke's school, the big warehouse store, the parking lot, Dad's work, the neighbor's garden. Each trip goes to one of those places, and each place has someone in the family who knows exactly where to look. These are the places they'll want to remember, because they're about to leave them all.
 
+### The Race
+
+*Day 2, first light. (Added December 28, [SD-183](../decisions/2026-12-28-the-parts-race.md), PROPOSED around Paul's words: "First mission of getting the dragon parts needs to be a time race to get all of them before discovered by mechanical aliens or government.")*
+
+Before anyone could fetch a single piece, they had to get to them first. The Core lit up seven glows on the town map, and two other things were moving on it: small gold machines sweeping the sky in lines, and a plain white van with a dish on the roof. Maria drove. Lyla scanned. Luna goo'd every piece she was shown until its glow went quiet. "Seven signals," said the Core. "Nearest first." By the time the sun was up, most of the glows were theirs. The rest would take a little more work.
+
 ### The Passenger
 
 *Day 2*
@@ -1246,6 +1252,8 @@ So the first part of the last fight belongs to the kids. Three of them, grown, o
 Morrow rose over the neighborhood. He couldn't leave it. Earth's Keep had closed into a dome of gold over the whole town, and the Keep was all he had left. But inside it he could fly anywhere, and he did.
 
 So all five of them flew after him. It's the only fight in the game with the whole family at once. Paul on his rockets, Maria in her bubble, Luke swinging on lines that rooted in the sky, Luna bouncing from burst to burst, Lyla drifting on her light-wings. And the dragon came with them, a real dragon again, scales and warm breath and one grey scale at the jaw. Two of the family rode behind his neck, the old way, holding on to the ridge of his scales, and the other three flew all around him. Anyone could leap off to fly, or swing back on. *(SD-174, PROPOSED.)*
+
+Morrow kept reaching for his brother. Every time his gold touched Evenfall, the violet scales went grey, and the dragon slowed, because he was mortal now and could get tired. So the family took care of him with everything they'd built at his crafting station, world after world. Lyla showed them every grey patch. Maria's light washed over him. Luke's lines held him steady. Luna filled the grey scales in with new ones, exactly the right shape. Paul knitted the last cracks closed with his hands. He'd made them strong. Now they kept him well. *(SD-184, PROPOSED around Paul's words: "when evenfall is eventually mortal they heal him using the suits abilities.")*
 
 Everyone's power had grown up with them:
 
