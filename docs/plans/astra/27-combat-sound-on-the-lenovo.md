@@ -2,6 +2,8 @@
 
 **Tracking:** SD-187 · DF-32 · written December 29, 2026, Playground, Arena and Town Drive added the same day · the Lenovo, **Local** · start from `build/together` · after 26, in the same build if 26 hasn't run yet
 
+> **December 29, after the run:** the Lenovo ran this prompt for the Dogfight before the Playground, Arena and Town Drive parts were added (see the [receipt](../../reports/2026-12-29-combat-sound/README.md#lenovo)). Those parts, steps 6 and 7 below, moved to [prompt 28](28-new-sounds-on-the-lenovo.md) with the next sounds. Don't run this prompt again.
+
 **Paste:** `Read docs/plans/astra/27-combat-sound-on-the-lenovo.md on build/together and do it.`
 
 Paul asked on December 28: "make a list of the sound effects and sounds we are using in here and keep working on the sound design upgrading". The list is [SOUND_LIST.md](../SOUND_LIST.md). The first upgrade is the Dogfight's combat sound for the new fight in [DOGFIGHT_PLAN.md](../DOGFIGHT_PLAN.md): the rapid laser, Maria's shield, flares, repairs, warnings, the flyer, the cabin and hyperspace. The cloud designed 22 cues from CC0 recordings and measured them, but nobody has heard them. Two more upgrades ride in the same build: Luke's Playground and Arena swap their code-made beeps for 18 recorded sounds, and the Town Drive's directions are spoken by the story's narrator voice in place of Windows' built-in voice. All rules from [this folder's README](README.md#rules-every-prompt-shares) hold. **No extra build:** if prompt 26 (QUICKSILVER) hasn't been built yet, pull first and build once for both; if it has, this is one rebuild of the Dogfight, the Playground, the Arena and the Town Drive together.

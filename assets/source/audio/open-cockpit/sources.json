@@ -8,7 +8,16 @@
    "url": "https://opengameart.org/sites/default/files/kenney_interfaceSounds.zip",
    "license": "CC0",
    "author": "Kenney",
-   "members": "*"
+   "members": "*",
+   "members_used": [
+    "confirmation_004.ogg",
+    "error_003.ogg",
+    "glass_002.ogg",
+    "glass_003.ogg",
+    "pluck_001.ogg",
+    "question_002.ogg",
+    "question_004.ogg"
+   ]
   },
   {
    "id": "oga-sci-fi-sounds",
@@ -17,7 +26,15 @@
    "url": "https://opengameart.org/sites/default/files/sci-fi_sounds.zip",
    "license": "CC0",
    "author": "Kenney",
-   "members": "*"
+   "members": "*",
+   "members_used": [
+    "engineCircular_000.ogg",
+    "forceField_002.ogg",
+    "impactMetal_002.ogg",
+    "lowFrequency_explosion_000.ogg",
+    "spaceEngineLarge_000.ogg",
+    "spaceEngineSmall_000.ogg"
+   ]
   },
   {
    "id": "oga-50-cc0-sci-fi-sfx",
@@ -26,7 +43,10 @@
    "url": "https://opengameart.org/sites/default/files/sci-fi-sfx.zip",
    "license": "CC0",
    "author": "rubberduck",
-   "members": "*"
+   "members": "*",
+   "members_used": [
+    "beep_03.ogg"
+   ]
   },
   {
    "id": "oga-60-cc0-sci-fi-sfx",
@@ -35,23 +55,11 @@
    "url": "https://opengameart.org/sites/default/files/60-sci-fi-sfx_0.zip",
    "license": "CC0",
    "author": "rubberduck",
-   "members": "*"
-  },
-  {
-   "id": "oga-short-alarm",
-   "source": "OpenGameArt",
-   "page": "https://opengameart.org/content/short-alarm",
-   "url": "https://opengameart.org/sites/default/files/alarm_0.ogg",
-   "license": "CC0",
-   "author": "yd"
-  },
-  {
-   "id": "oga-alarm-sound-effect",
-   "source": "OpenGameArt",
-   "page": "https://opengameart.org/content/alarm-sound-effect",
-   "url": "https://opengameart.org/sites/default/files/alarm_2.wav",
-   "license": "CC0",
-   "author": "bonzille"
+   "members": "*",
+   "members_used": [
+    "sfx_07c.ogg",
+    "sfx_15b.ogg"
+   ]
   },
   {
    "id": "oga-alarm-1",
@@ -68,23 +76,6 @@
    "url": "https://opengameart.org/sites/default/files/alarm_0.wav",
    "license": "CC0",
    "author": "Frenchyboy"
-  },
-  {
-   "id": "oga-sirens-and-alarm-noise",
-   "source": "OpenGameArt",
-   "page": "https://opengameart.org/content/sirens-and-alarm-noise",
-   "url": "https://opengameart.org/sites/default/files/siren_0.mp3",
-   "license": "CC0",
-   "author": "aquinn"
-  },
-  {
-   "id": "oga-portal-sound",
-   "source": "OpenGameArt",
-   "page": "https://opengameart.org/content/portal-sound",
-   "url": "https://opengameart.org/sites/default/files/PortalSFX.zip",
-   "license": "CC0",
-   "author": "IgnasD",
-   "members": "*"
   },
   {
    "id": "oga-warp-engine-engage-sound",

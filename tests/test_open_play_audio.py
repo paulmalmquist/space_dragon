@@ -93,3 +93,46 @@ class OpenPlayAudioTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+DRIVE = ROOT / "assets" / "source" / "audio" / "open-drive"
+DRIVE_CUES = UNITY / "TownDrive" / "Runtime" / "Resources" / "TownDriveSound"
+
+
+class OpenDriveAudioTest(unittest.TestCase):
+    """The Town Drive's recorded car, door, belt, engine, road and footstep sounds (SD-187)."""
+
+    def setUp(self):
+        self.cues = {c["id"]: c for c in json.loads((DRIVE / "cues.json").read_text(encoding="utf-8"))["cues"]}
+
+    def test_every_file_is_one_the_drive_asks_for(self):
+        code = "".join((UNITY / "TownDrive" / "Runtime" / name).read_text(encoding="utf-8")
+                       for name in ("TownDriveDepartureSound.cs", "TownDriveRoadSound.cs"))
+        asked = set(re.findall(r'"([a-z]+(?:-[a-z]+)*)"', code)) & {p.stem for p in DRIVE_CUES.glob("*.bytes")}
+        self.assertEqual({p.stem for p in DRIVE_CUES.glob("*.bytes")}, set(self.cues))
+        self.assertEqual(asked, set(self.cues), "every recording is named in the drive's code")
+        for name, cue in self.cues.items():
+            path = DRIVE_CUES / cue["file"]
+            self.assertEqual(hashlib.sha256(path.read_bytes()).hexdigest(), cue["sha256"], name)
+            self.assertTrue((DRIVE_CUES / (cue["file"] + ".meta")).exists(), name)
+            magic, rate, channels, pcm = samples(path)
+            self.assertEqual((magic, rate, channels), (0x31434453, 48000, 1), name + " is mono, as TownDriveRecordings reads it")
+            self.assertLessEqual(max(abs(v) for v in pcm) / 32767, .801, name)
+            if cue["loop"]:
+                self.assertLess(cue["measured"]["seam_level_jump_db"], 1.5, name)
+            else:
+                self.assertEqual(pcm[-1], 0, name)
+
+    def test_every_original_is_cc0_kept_and_credited(self):
+        credits = (DRIVE / "README.md").read_text(encoding="utf-8")
+        sources = {e["id"]: e for e in json.loads((DRIVE / "sources.json").read_text(encoding="utf-8"))["sources"]}
+        for cue in self.cues.values():
+            for layer in cue["layers"]:
+                src = layer["src"]
+                self.assertTrue((DRIVE / "raw" / src).exists(), src)
+                if src.startswith(".."):
+                    continue
+                entry = sources[src.split("--")[0] if "--" in src else src.rsplit(".", 1)[0]]
+                self.assertEqual(entry["license"], "CC0", src)
+                self.assertIn(entry["page"], credits, src)
+                self.assertTrue((DRIVE / "raw" / "pages" / (entry["id"] + ".html")).exists(), src)

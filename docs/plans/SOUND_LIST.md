@@ -13,13 +13,13 @@ Read December 29, 2026 from `build/together` at 9af3624, with the combat set (SD
 | **Grade** | **A** recorded or professionally designed, fits the moment. **B** good original sound that fits, would gain from a recording. **C** serviceable placeholder. **D** beep or chip-style placeholder; replace first |
 | **Heard** | Whether a person has listened in the Windows player. SALVO grades are provisional AI reviews of captured game audio. Human listening remains open. |
 
-Counts today: about 280 sounds and lines across seven scenes. Recorded: 50 effects (5 Sonniss, 5 open-license flight cues, 22 open-license combat cues, 18 open-license Playground and Arena sounds with 4 extra takes). Everything else is made in code or is synthetic speech.
+Counts today: about 280 sounds and lines across seven scenes. Recorded: 69 effects (5 Sonniss, 5 open-license flight cues, 32 open-license Dogfight combat, cockpit and arrival cues, 18 open-license Playground and Arena sounds with 4 extra takes, 9 open-license Town Drive sounds). Everything else is made in code or is synthetic speech.
 
 ## Upgrade order
 
-1. **Dogfight combat set (SD-187)** — [SALVO](../reports/2026-12-29-combat-sound/README.md#lenovo) covered all 22 cues in Play Mode and compared live Windows gameplay against the old sounds. The laser and repair completion play now. Check headphones and speakers, then review quieter cues as their hooks enter combat. Cockpit chimes and enemy arrivals still need recordings.
-2. **Luke's Playground and Arena (SD-187), built outside Unity, not heard:** all 18 beeps replaced by designs from CC0 recordings (footsteps, landings, swishes, bells, robot servos), with three takes each for jump and landing. Next: the Lenovo listens (prompt 27), then the Arena 03 study's assist and parry ideas.
-3. **Town Drive:** the guide now speaks in the story's narrator voice (SD-187, all 13 lines made and checked by a recognizer, not heard in the game yet; prompt 27 compares it with the Windows voice). Car and road layers are code (grade C). Next: recorded car interior, door, belt and engine, from Sonniss Car Foley and Car Interior on the Lenovo or open recordings.
+1. **Dogfight combat set (SD-187)** — [SALVO](../reports/2026-12-29-combat-sound/README.md#lenovo) covered all 22 cues in Play Mode and compared live Windows gameplay against the old sounds. The laser and repair completion play now. Check headphones and speakers, then review quieter cues as their hooks enter combat. Since that run, the cockpit warnings, lock tones and the four enemy arrivals have recorded designs too (10 cues, not heard; [prompt 28](astra/28-new-sounds-on-the-lenovo.md)).
+2. **Luke's Playground and Arena (SD-187), built outside Unity, not heard:** all 18 beeps replaced by designs from CC0 recordings (footsteps, landings, swishes, bells, robot servos), with three takes each for jump and landing. Next: the Lenovo listens ([prompt 28](astra/28-new-sounds-on-the-lenovo.md)), then the Arena 03 study's assist and parry ideas.
+3. **Town Drive (SD-187), built outside Unity, not heard:** the guide speaks in the story's narrator voice (13 lines, checked by a recognizer), and the footsteps, doors, belt, engine start, engine, tyres and passing cars are now recorded. The breeze and driving air stay code. Next: the Lenovo listens ([prompt 28](astra/28-new-sounds-on-the-lenovo.md)); a CC0 wind recording; the garden center stop's sounds.
 4. **The Hum:** music and story stingers are good original synthesis (B). Ambience and the pod landing would gain from recordings (C).
 
 ## Dogfight (`Dogfight.unity`)
@@ -50,17 +50,17 @@ Code: [DogfightAudio](../../unity/SpaceDragon/Assets/SpaceDragon/Runtime/Dogfigh
 | Dragon roar | Breath wind-up | `AudioV002/dragon-roar-v002.wav` | 344 Audio, Dinosaurs Vol. 2, plus a werewolf growl layer | Sonniss | Recorded | A | No |
 | Breath beam | Charged breath | `AudioV002/fire-breath-v002.wav` | Epic Stock Media, Elemental Mutation | Sonniss | Recorded | A | No |
 | Gas hiss | Near a gas pocket | Breath recording at 0.85× | Sonniss | Sonniss | Recorded | C | No |
-| Enemy arrival | A fighter, racer, grappler or gunship enters | Metal, surge or blast at changed pitch | Sonniss | Sonniss | Recorded | C: reused, not their own | No |
+| Enemy arrival | A fighter, racer, grappler or gunship enters | Since SD-187 each role has its own: `arrive-fighter` (small engine passing left to right), `arrive-racer` (high whine and zip), `arrive-grappler` (magnetic hum and a clamp), `arrive-gunship` (deep boom and a heavy engine). The reused Sonniss pitch shifts only without the set | Kenney, rubberduck, bart, artisticdude | CC0 | Recorded designs | B | No |
 
 ### Cockpit warnings and interface
 
 | Sound | When | Source | Made | Grade | Heard |
 | --- | --- | --- | --- | --- | --- |
-| Caution | Once per caution | `DogfightSynth.Chime` 660 Hz | Code | C | No |
-| System critical | Every 2.4 s | Chime 440 to 392 Hz | Code | C | No |
-| Incoming missile | Every 0.48 s | Chime 988 to 880 Hz, 3 pulses | Code | C | No |
-| Hull emergency | Every 0.78 s | Chime 330 to 523 Hz | Code | C | No |
-| Lock tone, lock confirmed | Tracking starts, lock made; SPANNER part step | Chimes 784 to 880, 1047 to 1319 Hz | Code | C | No |
+| Caution | Once per caution | `cockpit-caution`: a two-note fall from the panel speaker (Kenney interface tones). The chime only without the set | Recorded design | B | No |
+| System critical | Every 2.4 s | `cockpit-critical`: two low strikes at 440 Hz over a soft alarm (Kenney, EZduzziteh) | Recorded design | B | No |
+| Incoming missile | Every 0.48 s | `cockpit-incoming`: a bright, fast double pip (Kenney, rubberduck), 0.36 s | Recorded design | B | No |
+| Hull emergency | Every 0.78 s | `cockpit-hull`: a low rising warble with an edge (Frenchyboy alarm, Kenney), 0.6 s | Recorded design | B | No |
+| Lock tone, lock confirmed | Tracking starts, lock made; SPANNER part step | `lock-tone` (one soft tick) and `lock-confirmed` (a rising pair), Kenney interface tones | Recorded design | B | No |
 | Repair complete | Repair done, SPANNER sabotage | `repair-done` plays a latch, connector and rising confirmation. Starts, boosts, pickups and recovery keep the earlier chime. | Recorded designs | A | No |
 | Old beeps | Only with the realistic layer off | `DogfightAudio.Tone` | Code | D | Earlier builds |
 
@@ -84,6 +84,9 @@ Designed for the [full dogfight plan](DOGFIGHT_PLAN.md): rapid single laser shot
 | `repair-wrong` | `RepairWrong()` | A wrong shape slides back (nothing is lost) | BMacZero clank, Kenney interface | 0.45 s | Hook | A |
 | `repair-done` | `RepairDone()` | A repair finishes | BMacZero ratchet and latch, CleytonKauffman plug, Kenney confirmation | 1.0 s | Playing now, through `PlayRepair` | A |
 | `missile-lock` | `MissileLock(step)` | An enemy lock building, three rising steps | rubberduck beep | 0.16 s | Hook | B |
+| `cockpit-caution`, `cockpit-critical`, `cockpit-incoming`, `cockpit-hull` | `AlarmClip(alarm)` | DogfightAudio's one alarm voice, same priority and repeat rates as before (added December 29, [originals](../../assets/source/audio/open-cockpit/README.md)) | Kenney interface, EZduzziteh and Frenchyboy alarms, rubberduck beep | 0.36 to 0.95 s | Playing now | Not heard |
+| `lock-tone`, `lock-confirmed` | `LockTone()`, `LockConfirmed()` | Tracking starts; lock made | Kenney interface | 0.16 s, 0.36 s | Playing now | Not heard |
+| `arrive-fighter`, `arrive-racer`, `arrive-grappler`, `arrive-gunship` | `EnemyArrival(role)` | An enemy of that role enters | Kenney sci-fi, rubberduck, bart's warp engine, one artisticdude swish | 0.9 to 1.8 s | Playing now | Not heard |
 | `missile-warning` | `MissileWarning(on, closeness)` | A missile in flight; repeats every 0.62 s, quickening to 0.16 s as it closes | rubberduck beeps | 0.24 s | Hook | A |
 | `swarm-tick` | `SwarmClock(on, urgency)` | While a family member is outside; 1 s ticks quickening to 0.25 s | Kenney tick and click | 0.08 s | Hook | B |
 | `flyer-thrust-loop` | `FlyerThrust(throttle)` | The flyer's suit jets | Kenney thruster ×2, EZduzziteh thruster | 3 s loop | Hook | B |
@@ -125,16 +128,16 @@ An offline study ([Arena 03](../reports/2026-12-25-arena-audio/README.md)) desig
 
 ## Town Drive
 
-Code: [TownDriveDepartureSound](../../unity/SpaceDragon/Assets/SpaceDragon/TownDrive/Runtime/TownDriveDepartureSound.cs), [TownDriveRoadSound](../../unity/SpaceDragon/Assets/SpaceDragon/TownDrive/Runtime/TownDriveRoadSound.cs), [TownDriveGardenSound](../../unity/SpaceDragon/Assets/SpaceDragon/TownDrive/Runtime/TownDriveGardenSound.cs), [TownDriveAfternoonAudio](../../unity/SpaceDragon/Assets/SpaceDragon/TownDrive/Runtime/TownDriveAfternoonAudio.cs). Heard only in film captures ([ECHO](../reports/2026-12-27-cloud-films/README.md#echo--town-drive), [STARDUST](MASTER_LIST.md)).
+Recorded sounds: `TownDrive/Runtime/Resources/TownDriveSound/*.bytes`, made by [prepare_drive.py](../../tools/sound-workshop/prepare_drive.py) from CC0 recordings ([sources and credits](../../assets/source/audio/open-drive/README.md)), loaded by [TownDriveRecordings](../../unity/SpaceDragon/Assets/SpaceDragon/TownDrive/Runtime/TownDriveRecordings.cs). Each missing file keeps its code-made sound, and `-townDriveOldSound` picks them all to compare. Code: [TownDriveDepartureSound](../../unity/SpaceDragon/Assets/SpaceDragon/TownDrive/Runtime/TownDriveDepartureSound.cs), [TownDriveRoadSound](../../unity/SpaceDragon/Assets/SpaceDragon/TownDrive/Runtime/TownDriveRoadSound.cs), [TownDriveGardenSound](../../unity/SpaceDragon/Assets/SpaceDragon/TownDrive/Runtime/TownDriveGardenSound.cs), [TownDriveAfternoonAudio](../../unity/SpaceDragon/Assets/SpaceDragon/TownDrive/Runtime/TownDriveAfternoonAudio.cs). Heard only in film captures ([ECHO](../reports/2026-12-27-cloud-films/README.md#echo--town-drive), [STARDUST](MASTER_LIST.md)).
 
 | Sound | When | Made | Grade |
 | --- | --- | --- | --- |
-| Footsteps on tile and path | Walk to the van | Code clicks and noise | C |
-| Driver door latch, door close, seat belt | Boarding | Code | C |
-| Engine start | After the door shuts | Code | C |
-| Breeze | Outside the van | Code noise loop | C |
-| Motor, tires, air | Driving, by speed; muffled inside the cabin | Code loops | C |
-| Passing cars | Each displayed car, filtered as it passes | Code | C |
+| Footsteps on tile and path | Walk to the van | Since SD-187: `step-tile` (a heel on stone, TinyWorlds) and `step-path` (a shoe on concrete with grit, GboxMikeFozzy and TinyWorlds); the game still varies each step's pitch | B, not heard |
+| Driver door latch, door close, seat belt | Boarding | Since SD-187: `door-latch` and `door-close` (a recorded car door, looneybits) and `belt` (a pull and a click, designed from artisticdude and BMacZero foley) | B, not heard |
+| Engine start | After the door shuts | Since SD-187: `engine-start`, a recorded starter and catch (looneybits) | B, not heard |
+| Breeze | Outside the van | Code noise loop; the only wind recording found needs a credit line, so it stays code | C |
+| Motor, tires, air | Driving, by speed; muffled inside the cabin | Since SD-187: `motor-loop` (a recorded engine, jwiese) and `tires-loop` (a steady stretch of street traffic, IgnasD), at the same loudness and with the same pitch and muffling from the game; the air stays code | B, not heard |
+| Passing cars | Each displayed car, filtered as it passes | Since SD-187: `passing-loop`, street traffic with a car engine under it (IgnasD, domasx2); the game moves, pitches and filters it per car as before | B, not heard |
 | Garden visit: breeze, fan, gravel, concrete steps, cart, signal, recovery, latch, motor, door | Garden center stop | Code | C |
 | Buckle clicks | Buckling each child, a different pair of notes per seat | Code | B |
 | Guide voice: 13 lines ("Hold W to walk to the door.", "First stop, the grocery store.", "We made it home. Here we are.") | Directions on the drive | Since SD-187: the story's narrator voice (Kokoro stock voices `bf_emma` and `af_heart`, as in The Hum), spoken on GitHub by [town_guide.py](../../tools/story/town_guide.py) into `TownDrive/Runtime/Resources/TownDriveGuideVoice.bytes`; a recognizer's check is in [town-guide-heard.md](../../tools/story/voice-workshop/town-guide-heard.md). The Windows built-in voice from [prepare-town-guide.ps1](../../tools/unity/prepare-town-guide.ps1) is the fallback, and `-townDriveWindowsVoice` picks it to compare | Voice | B, not heard in the game; the voice choice is PROPOSED (Maria's own voice is the other option) |
@@ -224,3 +227,4 @@ The front door has no sounds of its own; its Sound switch turns all game sound o
 
 - **December 29 (SD-187):** list made. Dogfight combat set: 22 recorded designs from CC0 sources; the laser volley and repair-done play them; the rest are hooks for the new fight.
 - **December 29 (SD-187), later:** Luke's Playground and Arena: all 18 beeps replaced by designs from CC0 recordings, three takes for jump and landing. Town Drive guide: 13 narrator lines made and checked; the arrival line is now "We made it home. Here we are." Prompt 27 now covers all three.
+- **December 29 (SD-187), evening:** Dogfight cockpit warnings, lock tones and the four enemy arrivals recorded (10 cues; the code chimes stay as fallbacks). Town Drive footsteps, doors, belt, engine start and road loops recorded (9 sounds). Prompt 27 ran for the Dogfight before the Playground, Arena and Town Drive parts were added; those and today's new sounds are in [prompt 28](astra/28-new-sounds-on-the-lenovo.md).

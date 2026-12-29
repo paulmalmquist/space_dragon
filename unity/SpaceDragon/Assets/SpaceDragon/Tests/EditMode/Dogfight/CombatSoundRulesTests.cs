@@ -29,6 +29,20 @@ namespace SpaceDragon.Dogfight.Tests
             }
         }
 
+        [Test] public void EveryWarningAndEnemyRoleHasItsOwnCue()
+        {
+            var cues = new HashSet<CombatCue>();
+            foreach (DogfightAlarm alarm in Enum.GetValues(typeof(DogfightAlarm)))
+            {
+                var cue = CombatSoundRules.AlarmCue(alarm);
+                if (alarm == DogfightAlarm.None) { Assert.That(cue, Is.EqualTo(CombatCue.Count)); continue; }
+                Assert.That(cues.Add(cue), Is.True, alarm.ToString());
+            }
+            foreach (EnemyRole role in Enum.GetValues(typeof(EnemyRole)))
+                Assert.That(cues.Add(CombatSoundRules.ArrivalCue(role)), Is.True, role.ToString());
+            Assert.That(cues.Count, Is.EqualTo(8));
+        }
+
         [Test] public void ACueFileDecodesAndAnythingElseIsRefused()
         {
             float[] mono = CombatSoundRules.Decode(File(48000, 1, 0, 16384, -32768), out int channels, out int rate);

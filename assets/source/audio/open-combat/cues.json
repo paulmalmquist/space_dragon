@@ -1081,6 +1081,460 @@
     ],
     "onset_ms": 7.1
    }
+  },
+  {
+   "id": "cockpit-caution",
+   "file": "cockpit-caution.bytes",
+   "sha256": "24d780198eea568dc13d63385c34822167a4f671a9cfa00d0102b9095cc13add",
+   "bytes": 59532,
+   "loop": false,
+   "why": "One master caution: a clean two-note fall from the panel speaker, heard once.",
+   "layers": [
+    {
+     "src": "../../open-cockpit/raw/oga-interface-sounds--question_002.ogg",
+     "len": 0.3,
+     "af": "highpass=f=320,lowpass=f=6500,aecho=0.8:0.5:7|13:0.22|0.12",
+     "read_from": "assets/source/audio/open-cockpit/raw/oga-interface-sounds--question_002.ogg"
+    },
+    {
+     "src": "../../open-cockpit/raw/oga-interface-sounds--question_004.ogg",
+     "len": 0.33,
+     "delay": 0.17,
+     "gain": -1,
+     "af": "highpass=f=320,lowpass=f=6500,aecho=0.8:0.5:7|13:0.22|0.12",
+     "read_from": "assets/source/audio/open-cockpit/raw/oga-interface-sounds--question_004.ogg"
+    }
+   ],
+   "measured": {
+    "seconds": 0.62,
+    "channels": 1,
+    "peak": 0.5,
+    "rms_db": -16.74,
+    "loudest_50ms_db": -10.77,
+    "energy_low_mid_high": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "onset_ms": 4.6
+   }
+  },
+  {
+   "id": "cockpit-critical",
+   "file": "cockpit-critical.bytes",
+   "sha256": "f571facdbd0b554fc7ad9c9e8ad72c0f2f61c6c424823154e82cd27ff5a9bd2d",
+   "bytes": 91212,
+   "loop": false,
+   "why": "A system is critical: two low firm strikes over a soft alarm tone, every 2.4 seconds.",
+   "layers": [
+    {
+     "src": "../../open-cockpit/raw/oga-interface-sounds--question_004.ogg",
+     "len": 0.33,
+     "rate": 0.89,
+     "af": "highpass=f=320,lowpass=f=6500,aecho=0.8:0.5:7|13:0.22|0.12",
+     "read_from": "assets/source/audio/open-cockpit/raw/oga-interface-sounds--question_004.ogg"
+    },
+    {
+     "src": "../../open-cockpit/raw/oga-interface-sounds--question_004.ogg",
+     "len": 0.33,
+     "rate": 0.89,
+     "delay": 0.3,
+     "af": "highpass=f=320,lowpass=f=6500,aecho=0.8:0.5:7|13:0.22|0.12",
+     "read_from": "assets/source/audio/open-cockpit/raw/oga-interface-sounds--question_004.ogg"
+    },
+    {
+     "src": "../../open-cockpit/raw/oga-alarm-1.ogg",
+     "len": 0.9,
+     "gain": -10,
+     "af": "highpass=f=250,lowpass=f=3000",
+     "read_from": "assets/source/audio/open-cockpit/raw/oga-alarm-1.ogg"
+    }
+   ],
+   "measured": {
+    "seconds": 0.95,
+    "channels": 1,
+    "peak": 0.5,
+    "rms_db": -16.72,
+    "loudest_50ms_db": -10.5,
+    "energy_low_mid_high": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "onset_ms": 2.8
+   }
+  },
+  {
+   "id": "cockpit-incoming",
+   "file": "cockpit-incoming.bytes",
+   "sha256": "0e6ede37935dd138be1ba4d372f011165750c0a9986c7fd57113e47b3f9c57b4",
+   "bytes": 34572,
+   "loop": false,
+   "why": "A missile is inbound: a bright, fast double pip that repeats every 0.48 seconds and cuts through the fight.",
+   "layers": [
+    {
+     "src": "../../open-cockpit/raw/oga-interface-sounds--glass_002.ogg",
+     "len": 0.12,
+     "af": "highpass=f=320,lowpass=f=6500,aecho=0.8:0.5:7|13:0.22|0.12",
+     "read_from": "assets/source/audio/open-cockpit/raw/oga-interface-sounds--glass_002.ogg"
+    },
+    {
+     "src": "../../open-cockpit/raw/oga-interface-sounds--glass_002.ogg",
+     "len": 0.12,
+     "delay": 0.14,
+     "af": "highpass=f=320,lowpass=f=6500,aecho=0.8:0.5:7|13:0.22|0.12",
+     "read_from": "assets/source/audio/open-cockpit/raw/oga-interface-sounds--glass_002.ogg"
+    },
+    {
+     "src": "../../open-cockpit/raw/oga-50-cc0-sci-fi-sfx--beep_03.ogg",
+     "at": 0.01,
+     "len": 0.2,
+     "gain": -12,
+     "af": "highpass=f=600",
+     "read_from": "assets/source/audio/open-cockpit/raw/oga-50-cc0-sci-fi-sfx--beep_03.ogg"
+    }
+   ],
+   "measured": {
+    "seconds": 0.36,
+    "channels": 1,
+    "peak": 0.5,
+    "rms_db": -22.47,
+    "loudest_50ms_db": -17.04,
+    "energy_low_mid_high": [
+     0.0,
+     0.972,
+     0.027
+    ],
+    "onset_ms": 0.3
+   }
+  },
+  {
+   "id": "cockpit-hull",
+   "file": "cockpit-hull.bytes",
+   "sha256": "61a140c41af3086c687996ef6b6e5542227c62ba2a4d3683b482fe1604d24c4c",
+   "bytes": 57612,
+   "loop": false,
+   "why": "Hull emergency: a low rising warble with an edge, every 0.78 seconds, unlike any other warning.",
+   "layers": [
+    {
+     "src": "../../open-cockpit/raw/oga-alarm-2.wav",
+     "len": 0.58,
+     "rate": 0.62,
+     "af": "lowpass=f=4000",
+     "read_from": "assets/source/audio/open-cockpit/raw/listen/oga-alarm-2.ogg"
+    },
+    {
+     "src": "../../open-cockpit/raw/oga-interface-sounds--error_003.ogg",
+     "len": 0.5,
+     "gain": -6,
+     "af": "highpass=f=320,lowpass=f=6500,aecho=0.8:0.5:7|13:0.22|0.12",
+     "read_from": "assets/source/audio/open-cockpit/raw/oga-interface-sounds--error_003.ogg"
+    }
+   ],
+   "measured": {
+    "seconds": 0.6,
+    "channels": 1,
+    "peak": 0.5,
+    "rms_db": -20.27,
+    "loudest_50ms_db": -17.79,
+    "energy_low_mid_high": [
+     0.329,
+     0.663,
+     0.008
+    ],
+    "onset_ms": 0.3
+   }
+  },
+  {
+   "id": "lock-tone",
+   "file": "lock-tone.bytes",
+   "sha256": "5f25190ee7931b526a173540204a34ce8f5d46ffa20f5eea13841c85ed1656d2",
+   "bytes": 15372,
+   "loop": false,
+   "why": "The targeting starts to track: one short, soft tick from the panel.",
+   "layers": [
+    {
+     "src": "../../open-cockpit/raw/oga-interface-sounds--pluck_001.ogg",
+     "len": 0.1,
+     "af": "highpass=f=320,lowpass=f=6500,aecho=0.8:0.5:7|13:0.22|0.12",
+     "read_from": "assets/source/audio/open-cockpit/raw/oga-interface-sounds--pluck_001.ogg"
+    },
+    {
+     "src": "../../open-cockpit/raw/oga-interface-sounds--glass_003.ogg",
+     "at": 0.025,
+     "len": 0.1,
+     "gain": -10,
+     "af": "highpass=f=320,lowpass=f=6500,aecho=0.8:0.5:7|13:0.22|0.12",
+     "read_from": "assets/source/audio/open-cockpit/raw/oga-interface-sounds--glass_003.ogg"
+    }
+   ],
+   "measured": {
+    "seconds": 0.16,
+    "channels": 1,
+    "peak": 0.5,
+    "rms_db": -25.21,
+    "loudest_50ms_db": -20.19,
+    "energy_low_mid_high": [
+     0.0,
+     0.882,
+     0.117
+    ],
+    "onset_ms": 0.5
+   }
+  },
+  {
+   "id": "lock-confirmed",
+   "file": "lock-confirmed.bytes",
+   "sha256": "26ca90db59d7a875c8379f84eed17443e5f0075de76d3345b09a15e05d33f1fc",
+   "bytes": 34572,
+   "loop": false,
+   "why": "The lock is made: a rising pair that says it's ready to fire.",
+   "layers": [
+    {
+     "src": "../../open-cockpit/raw/oga-interface-sounds--confirmation_004.ogg",
+     "at": 0.015,
+     "len": 0.34,
+     "af": "highpass=f=320,lowpass=f=6500,aecho=0.8:0.5:7|13:0.22|0.12",
+     "read_from": "assets/source/audio/open-cockpit/raw/oga-interface-sounds--confirmation_004.ogg"
+    },
+    {
+     "src": "../../open-cockpit/raw/oga-interface-sounds--glass_002.ogg",
+     "len": 0.12,
+     "rate": 1.33,
+     "delay": 0.16,
+     "gain": -8,
+     "af": "highpass=f=320,lowpass=f=6500,aecho=0.8:0.5:7|13:0.22|0.12",
+     "read_from": "assets/source/audio/open-cockpit/raw/oga-interface-sounds--glass_002.ogg"
+    }
+   ],
+   "measured": {
+    "seconds": 0.36,
+    "channels": 1,
+    "peak": 0.5,
+    "rms_db": -17.37,
+    "loudest_50ms_db": -12.2,
+    "energy_low_mid_high": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "onset_ms": 16.3
+   }
+  },
+  {
+   "id": "arrive-fighter",
+   "file": "arrive-fighter.bytes",
+   "sha256": "63826596cceb8687fc2b91cf7565115ed268dcaa4d3dec8b10654bc4d6e1d759",
+   "bytes": 211212,
+   "loop": false,
+   "why": "A fighter streaks in: a small engine passing from left to right with a rush of air.",
+   "layers": [
+    {
+     "src": "../../open-cockpit/raw/oga-sci-fi-sounds--spaceEngineSmall_000.ogg",
+     "at": 0.5,
+     "len": 0.7,
+     "rate": 1.3,
+     "pan": -0.6,
+     "fade": [
+      0.25,
+      0.3
+     ],
+     "read_from": "assets/source/audio/open-cockpit/raw/oga-sci-fi-sounds--spaceEngineSmall_000.ogg"
+    },
+    {
+     "src": "../../open-cockpit/raw/oga-sci-fi-sounds--spaceEngineSmall_000.ogg",
+     "at": 1.4,
+     "len": 0.8,
+     "rate": 1.18,
+     "pan": 0.6,
+     "delay": 0.3,
+     "fade": [
+      0.2,
+      0.45
+     ],
+     "read_from": "assets/source/audio/open-cockpit/raw/oga-sci-fi-sounds--spaceEngineSmall_000.ogg"
+    },
+    {
+     "src": "../../open-play/raw/oga-swishes-sound-pack--swish-9.wav",
+     "len": 0.25,
+     "rate": 0.8,
+     "delay": 0.22,
+     "gain": -4,
+     "read_from": "assets/source/audio/open-play/raw/listen/oga-swishes-sound-pack--swish-9.ogg"
+    }
+   ],
+   "measured": {
+    "seconds": 1.1,
+    "channels": 2,
+    "peak": 0.5,
+    "rms_db": -20.35,
+    "loudest_50ms_db": -15.45,
+    "energy_low_mid_high": [
+     0.853,
+     0.147,
+     0.0
+    ],
+    "onset_ms": 74.2
+   }
+  },
+  {
+   "id": "arrive-racer",
+   "file": "arrive-racer.bytes",
+   "sha256": "063236d4a3c42236c291bbfde87c9cad2fc53d491f8704d6d6735532b30e4467",
+   "bytes": 172812,
+   "loop": false,
+   "why": "A racer darts in: a high, whining spin-up and a quick zip.",
+   "layers": [
+    {
+     "src": "../../open-cockpit/raw/oga-sci-fi-sounds--engineCircular_000.ogg",
+     "at": 0.2,
+     "len": 0.8,
+     "rate": 1.45,
+     "af": "highpass=f=400",
+     "fade": [
+      0.15,
+      0.35
+     ],
+     "read_from": "assets/source/audio/open-cockpit/raw/oga-sci-fi-sounds--engineCircular_000.ogg"
+    },
+    {
+     "src": "../../open-cockpit/raw/oga-sci-fi-sounds--spaceEngineSmall_000.ogg",
+     "at": 2,
+     "len": 0.8,
+     "rate": 1.9,
+     "af": "highpass=f=300",
+     "gain": -2,
+     "fade": [
+      0.2,
+      0.35
+     ],
+     "read_from": "assets/source/audio/open-cockpit/raw/oga-sci-fi-sounds--spaceEngineSmall_000.ogg"
+    },
+    {
+     "src": "../../open-cockpit/raw/oga-60-cc0-sci-fi-sfx--sfx_07c.ogg",
+     "len": 0.22,
+     "delay": 0.12,
+     "gain": -11,
+     "pan": 0.3,
+     "read_from": "assets/source/audio/open-cockpit/raw/oga-60-cc0-sci-fi-sfx--sfx_07c.ogg"
+    }
+   ],
+   "measured": {
+    "seconds": 0.9,
+    "channels": 2,
+    "peak": 0.5,
+    "rms_db": -27.04,
+    "loudest_50ms_db": -23.73,
+    "energy_low_mid_high": [
+     0.233,
+     0.566,
+     0.201
+    ],
+    "onset_ms": 34.2
+   }
+  },
+  {
+   "id": "arrive-grappler",
+   "file": "arrive-grappler.bytes",
+   "sha256": "375e5641cc2b437a15f99a0c5da5fd95558b021ad80801b7c0cf46436ac1816b",
+   "bytes": 230412,
+   "loop": false,
+   "why": "A grappler closes: a magnetic hum swelling, then a heavy clamp locking into place.",
+   "layers": [
+    {
+     "src": "../../open-cockpit/raw/oga-sci-fi-sounds--forceField_002.ogg",
+     "len": 0.96,
+     "rate": 0.7,
+     "fade": [
+      0.3,
+      0.25
+     ],
+     "read_from": "assets/source/audio/open-cockpit/raw/oga-sci-fi-sounds--forceField_002.ogg"
+    },
+    {
+     "src": "../../open-cockpit/raw/oga-sci-fi-sounds--impactMetal_002.ogg",
+     "len": 0.45,
+     "rate": 0.78,
+     "delay": 0.55,
+     "read_from": "assets/source/audio/open-cockpit/raw/oga-sci-fi-sounds--impactMetal_002.ogg"
+    },
+    {
+     "src": "../../open-cockpit/raw/oga-60-cc0-sci-fi-sfx--sfx_15b.ogg",
+     "at": 0.04,
+     "len": 0.4,
+     "delay": 0.52,
+     "gain": -6,
+     "read_from": "assets/source/audio/open-cockpit/raw/oga-60-cc0-sci-fi-sfx--sfx_15b.ogg"
+    }
+   ],
+   "measured": {
+    "seconds": 1.2,
+    "channels": 2,
+    "peak": 0.5,
+    "rms_db": -20.13,
+    "loudest_50ms_db": -13.04,
+    "energy_low_mid_high": [
+     0.934,
+     0.065,
+     0.0
+    ],
+    "onset_ms": 95.3
+   }
+  },
+  {
+   "id": "arrive-gunship",
+   "file": "arrive-gunship.bytes",
+   "sha256": "6ab0ec137ef75137fd15609077dca2533ad0419d98e882452a4b4c1bcb729dff",
+   "bytes": 345612,
+   "loop": false,
+   "why": "A gunship looms: a slow, heavy engine rising out of a deep boom.",
+   "layers": [
+    {
+     "src": "../../open-cockpit/raw/oga-warp-engine-engage-sound.wav",
+     "at": 0.3,
+     "len": 1.8,
+     "rate": 0.85,
+     "fade": [
+      0.3,
+      0.6
+     ],
+     "read_from": "assets/source/audio/open-cockpit/raw/listen/oga-warp-engine-engage-sound.ogg"
+    },
+    {
+     "src": "../../open-cockpit/raw/oga-sci-fi-sounds--lowFrequency_explosion_000.ogg",
+     "len": 1.5,
+     "rate": 0.8,
+     "gain": -4,
+     "read_from": "assets/source/audio/open-cockpit/raw/oga-sci-fi-sounds--lowFrequency_explosion_000.ogg"
+    },
+    {
+     "src": "../../open-cockpit/raw/oga-sci-fi-sounds--spaceEngineLarge_000.ogg",
+     "at": 1,
+     "len": 1.6,
+     "rate": 0.7,
+     "gain": -8,
+     "delay": 0.2,
+     "fade": [
+      0.4,
+      0.6
+     ],
+     "pan": 0.2,
+     "read_from": "assets/source/audio/open-cockpit/raw/oga-sci-fi-sounds--spaceEngineLarge_000.ogg"
+    }
+   ],
+   "measured": {
+    "seconds": 1.8,
+    "channels": 2,
+    "peak": 0.5,
+    "rms_db": -17.66,
+    "loudest_50ms_db": -13.1,
+    "energy_low_mid_high": [
+     0.98,
+     0.019,
+     0.001
+    ],
+    "onset_ms": 96.2
+   }
   }
  ]
 }

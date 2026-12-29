@@ -231,7 +231,9 @@ namespace SpaceDragon.Dogfight
             {
                 string key = alarm == DogfightAlarm.HullEmergency ? "hull" : alarm == DogfightAlarm.Incoming ? "incoming"
                     : alarm == DogfightAlarm.Critical ? "critical" : "caution";
-                alarmVoice.Stop(); alarmVoice.clip = tones[key]; alarmVoice.pitch = 1;
+                // The recorded cockpit warning when the combat set has one (SD-187); the chime otherwise.
+                var recorded = realistic && combat != null ? combat.AlarmClip(alarm) : null;
+                alarmVoice.Stop(); alarmVoice.clip = recorded != null ? recorded : tones[key]; alarmVoice.pitch = 1;
                 alarmVoice.volume = 0; alarmVoice.Play(); AlarmPlayCount++;
                 if (alarm == DogfightAlarm.Caution) cautionPlayed = true;
                 alarmClock = AlarmInterval(alarm);
@@ -285,9 +287,16 @@ namespace SpaceDragon.Dogfight
         public void PlayLockStart()
         {
             if (!CanPlay || lockClock > 0) return;
-            lockClock = .7f; Play(tones["lockStart"],.5f,1);
+            lockClock = .7f;
+            if (realistic && combat != null && combat.LockTone()) return;
+            Play(tones["lockStart"],.5f,1);
         }
-        public void PlayLockConfirmed() { if (CanPlay) Play(tones["locked"],.65f,1); }
+        public void PlayLockConfirmed()
+        {
+            if (!CanPlay) return;
+            if (realistic && combat != null && combat.LockConfirmed()) return;
+            Play(tones["locked"],.65f,1);
+        }
         /// <summary>Air rushing over the wings for one barrel roll. Realistic layer only.</summary>
         public void PlayRoll()
         {
@@ -313,7 +322,8 @@ namespace SpaceDragon.Dogfight
             // sounds. Caller announces role entry, never calls this every frame.
             if(realistic)
             {
-                // Recorded layers only: a metallic arrival rather than a chip-style blip.
+                // Each role's own arrival from the combat set (SD-187); otherwise the reused recordings.
+                if (combat != null && combat.EnemyArrival(role)) return;
                 switch(role)
                 {
                     case EnemyRole.Fighter: Play(metal!=null?metal:tones["fire"],.24f,1.35f);break;

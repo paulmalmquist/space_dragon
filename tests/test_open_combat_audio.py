@@ -32,7 +32,7 @@ class OpenCombatAudioTest(unittest.TestCase):
 
     def test_every_cue_the_game_asks_for_exists_and_matches_its_receipt(self):
         names = set(re.findall(r'return "([a-z-]+)";', RULES.read_text(encoding="utf-8")))
-        self.assertEqual(len(names), 22)
+        self.assertEqual(len(names), 32)
         self.assertEqual(set(self.cues), names)
         on_disk = {p.stem for p in CUES.glob("*.bytes")}
         self.assertEqual(on_disk, names, "no stray or missing cue files")
@@ -59,21 +59,27 @@ class OpenCombatAudioTest(unittest.TestCase):
         self.assertLess(self.cues["laser-left"]["measured"]["seconds"], .3, "rapid-fire bolts stay short")
 
     def test_every_original_is_open_licensed_kept_and_credited(self):
-        receipt = json.loads((SET / "raw" / "fetch-receipt.json").read_text(encoding="utf-8"))["files"]
-        by_file = {}
-        for entry in receipt:
-            for kept in entry.get("kept") or []:
-                by_file[kept["file"]] = (entry, kept["sha256"])
-            if entry.get("file"):
-                by_file[entry["file"]] = (entry, entry["download_sha256"])
-        credits = (SET / "README.md").read_text(encoding="utf-8")
+        # A layer may come from a sibling set ("../../open-cockpit/raw/x.ogg"); each set keeps its own receipt and credits.
+        sets = {}
+        def lookup(src):
+            folder = (SET / "raw" / src).resolve().parent
+            if folder not in sets:
+                by_file = {}
+                for entry in json.loads((folder / "fetch-receipt.json").read_text(encoding="utf-8"))["files"]:
+                    for kept in entry.get("kept") or []:
+                        by_file[kept["file"]] = entry
+                    if entry.get("file"):
+                        by_file[entry["file"]] = entry
+                sets[folder] = (by_file, (folder.parent / "README.md").read_text(encoding="utf-8"))
+            by_file, credits = sets[folder]
+            return folder, by_file[pathlib.PurePosixPath(src).name], credits
         for name, cue in self.cues.items():
             for layer in cue["layers"]:
-                entry, digest = by_file[layer["src"]]
+                folder, entry, credits = lookup(layer["src"])
                 self.assertIn(entry["license"], ALLOWED, layer["src"])
                 self.assertIn(entry["page"], credits, layer["src"])
                 self.assertTrue((SET / "raw" / layer["src"]).exists(), layer["src"] + " is kept")
-                self.assertTrue((SET / "raw" / "pages" / (entry["id"] + ".html")).exists(), "page of " + layer["src"])
+                self.assertTrue((folder / "pages" / (entry["id"] + ".html")).exists(), "page of " + layer["src"])
 
 
 if __name__ == "__main__":

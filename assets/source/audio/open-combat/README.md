@@ -1,6 +1,6 @@
 # Dogfight combat set (SD-187)
 
-Nineteen cues for the new fight: rapid-fire laser bolts, bolt impacts, Maria's shield, countermeasure flares, repair-puzzle clicks, the missile warning, the swarm clock, the flyer's suit jets, the dragon's cabin room tone and hyperspace. The game plays them through [DogfightCombatSound](../../../../unity/SpaceDragon/Assets/SpaceDragon/Runtime/Dogfight/DogfightCombatSound.cs); the full list of every game sound is [SOUND_LIST](../../../../docs/plans/SOUND_LIST.md).
+Nineteen cues for the new fight: rapid-fire laser bolts, bolt impacts, Maria's shield, countermeasure flares, repair-puzzle clicks, the missile warning, the swarm clock, the flyer's suit jets, the dragon's cabin room tone and hyperspace. The game plays them through [DogfightCombatSound](../../../../unity/SpaceDragon/Assets/SpaceDragon/Runtime/Dogfight/DogfightCombatSound.cs); the full list of every game sound is [SOUND_LIST](../../../../docs/plans/SOUND_LIST.md). Ten more cues, the cockpit warnings, lock tones and enemy arrivals, joined the set on December 29; their originals and credits are in [open-cockpit](../open-cockpit/README.md).
 
 | Folder or file | What |
 | --- | --- |

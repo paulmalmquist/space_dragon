@@ -12,6 +12,10 @@ namespace SpaceDragon.Dogfight
         MissileWarning, FlyerThrust, FlyerDash, SwarmTick,
         CabinTone, HyperspaceSpool, HyperspaceJump,
         LaserOverheat, RepulsorBlast, MissileLock,
+        // Cockpit warnings and lock tones, played on DogfightAudio's alarm voice in place of its chimes.
+        CockpitCaution, CockpitCritical, CockpitIncoming, CockpitHull, LockTone, LockConfirmed,
+        // One arrival per enemy role, in place of the reused flight recordings.
+        ArriveFighter, ArriveRacer, ArriveGrappler, ArriveGunship,
         Count
     }
 
@@ -55,9 +59,31 @@ namespace SpaceDragon.Dogfight
                 case CombatCue.LaserOverheat: return "laser-overheat";
                 case CombatCue.RepulsorBlast: return "repulsor-blast";
                 case CombatCue.MissileLock: return "missile-lock";
+                case CombatCue.CockpitCaution: return "cockpit-caution";
+                case CombatCue.CockpitCritical: return "cockpit-critical";
+                case CombatCue.CockpitIncoming: return "cockpit-incoming";
+                case CombatCue.CockpitHull: return "cockpit-hull";
+                case CombatCue.LockTone: return "lock-tone";
+                case CombatCue.LockConfirmed: return "lock-confirmed";
+                case CombatCue.ArriveFighter: return "arrive-fighter";
+                case CombatCue.ArriveRacer: return "arrive-racer";
+                case CombatCue.ArriveGrappler: return "arrive-grappler";
+                case CombatCue.ArriveGunship: return "arrive-gunship";
                 default: throw new ArgumentOutOfRangeException(nameof(cue));
             }
         }
+
+        /// <summary>The cockpit warning cue for an alarm, or Count for none. Each must end before its repeat
+        /// (<see cref="DogfightAudio.AlarmInterval"/>): incoming 0.48 s, hull 0.78 s, critical 2.4 s.</summary>
+        public static CombatCue AlarmCue(DogfightAlarm alarm) =>
+            alarm == DogfightAlarm.Caution ? CombatCue.CockpitCaution : alarm == DogfightAlarm.Critical ? CombatCue.CockpitCritical
+            : alarm == DogfightAlarm.Incoming ? CombatCue.CockpitIncoming : alarm == DogfightAlarm.HullEmergency ? CombatCue.CockpitHull
+            : CombatCue.Count;
+
+        /// <summary>The arrival cue for an enemy role.</summary>
+        public static CombatCue ArrivalCue(EnemyRole role) =>
+            role == EnemyRole.Racer ? CombatCue.ArriveRacer : role == EnemyRole.Grappler ? CombatCue.ArriveGrappler
+            : role == EnemyRole.Gunship ? CombatCue.ArriveGunship : CombatCue.ArriveFighter;
 
         public static bool Loops(CombatCue cue) =>
             cue == CombatCue.ShieldHum || cue == CombatCue.FlyerThrust || cue == CombatCue.CabinTone;

@@ -188,6 +188,66 @@ RECIPE = [
      "why": "One step of an enemy lock building on the dragon; the game plays it three times, each higher, before the missile warning.",
      "layers": [
          {"src": "oga-50-cc0-sci-fi-sfx--beep_03.ogg", "at": .005, "len": .14, "fade": [.001, .05]}]},
+    # --- Cockpit warnings and lock tones (SD-187). DogfightAudio plays the warnings on its one alarm voice,
+    # so each ends before its repeat: incoming 0.48 s, hull 0.78 s, critical 2.4 s. A small panel speaker
+    # (band-limited, two close reflections) puts them inside the cockpit rather than on a menu.
+    {"id": "cockpit-caution", "ch": 1, "len": .62, "attack": .001, "release": .22,
+     "why": "One master caution: a clean two-note fall from the panel speaker, heard once.",
+     "layers": [
+         {"src": "../../open-cockpit/raw/oga-interface-sounds--question_002.ogg", "len": .3, "af": "highpass=f=320,lowpass=f=6500,aecho=0.8:0.5:7|13:0.22|0.12"},
+         {"src": "../../open-cockpit/raw/oga-interface-sounds--question_004.ogg", "len": .33, "delay": .17, "gain": -1, "af": "highpass=f=320,lowpass=f=6500,aecho=0.8:0.5:7|13:0.22|0.12"}]},
+    {"id": "cockpit-critical", "ch": 1, "len": .95, "attack": .001, "release": .3,
+     "why": "A system is critical: two low firm strikes over a soft alarm tone, every 2.4 seconds.",
+     "layers": [
+         {"src": "../../open-cockpit/raw/oga-interface-sounds--question_004.ogg", "len": .33, "rate": .89, "af": "highpass=f=320,lowpass=f=6500,aecho=0.8:0.5:7|13:0.22|0.12"},
+         {"src": "../../open-cockpit/raw/oga-interface-sounds--question_004.ogg", "len": .33, "rate": .89, "delay": .3, "af": "highpass=f=320,lowpass=f=6500,aecho=0.8:0.5:7|13:0.22|0.12"},
+         {"src": "../../open-cockpit/raw/oga-alarm-1.ogg", "len": .9, "gain": -10, "af": "highpass=f=250,lowpass=f=3000"}]},
+    {"id": "cockpit-incoming", "ch": 1, "len": .36, "attack": .001, "release": .08,
+     "why": "A missile is inbound: a bright, fast double pip that repeats every 0.48 seconds and cuts through the fight.",
+     "layers": [
+         {"src": "../../open-cockpit/raw/oga-interface-sounds--glass_002.ogg", "len": .12, "af": "highpass=f=320,lowpass=f=6500,aecho=0.8:0.5:7|13:0.22|0.12"},
+         {"src": "../../open-cockpit/raw/oga-interface-sounds--glass_002.ogg", "len": .12, "delay": .14, "af": "highpass=f=320,lowpass=f=6500,aecho=0.8:0.5:7|13:0.22|0.12"},
+         {"src": "../../open-cockpit/raw/oga-50-cc0-sci-fi-sfx--beep_03.ogg", "at": .01, "len": .2, "gain": -12, "af": "highpass=f=600"}]},
+    {"id": "cockpit-hull", "ch": 1, "len": .6, "attack": .002, "release": .12,
+     "why": "Hull emergency: a low rising warble with an edge, every 0.78 seconds, unlike any other warning.",
+     "layers": [
+         {"src": "../../open-cockpit/raw/oga-alarm-2.wav", "len": .58, "rate": .62, "af": "lowpass=f=4000"},
+         {"src": "../../open-cockpit/raw/oga-interface-sounds--error_003.ogg", "len": .5, "gain": -6, "af": "highpass=f=320,lowpass=f=6500,aecho=0.8:0.5:7|13:0.22|0.12"}]},
+    {"id": "lock-tone", "ch": 1, "len": .16, "attack": .001, "release": .06,
+     "why": "The targeting starts to track: one short, soft tick from the panel.",
+     "layers": [
+         {"src": "../../open-cockpit/raw/oga-interface-sounds--pluck_001.ogg", "len": .1, "af": "highpass=f=320,lowpass=f=6500,aecho=0.8:0.5:7|13:0.22|0.12"},
+         {"src": "../../open-cockpit/raw/oga-interface-sounds--glass_003.ogg", "at": .025, "len": .1, "gain": -10, "af": "highpass=f=320,lowpass=f=6500,aecho=0.8:0.5:7|13:0.22|0.12"}]},
+    {"id": "lock-confirmed", "ch": 1, "len": .36, "attack": .001, "release": .14,
+     "why": "The lock is made: a rising pair that says it's ready to fire.",
+     "layers": [
+         {"src": "../../open-cockpit/raw/oga-interface-sounds--confirmation_004.ogg", "at": .015, "len": .34, "af": "highpass=f=320,lowpass=f=6500,aecho=0.8:0.5:7|13:0.22|0.12"},
+         {"src": "../../open-cockpit/raw/oga-interface-sounds--glass_002.ogg", "len": .12, "rate": 1.33, "delay": .16, "gain": -8, "af": "highpass=f=320,lowpass=f=6500,aecho=0.8:0.5:7|13:0.22|0.12"}]},
+    # --- Enemy arrivals (SD-187): each role announces itself once as it enters, in its own way.
+    {"id": "arrive-fighter", "ch": 2, "len": 1.1, "attack": .05, "release": .5,
+     "why": "A fighter streaks in: a small engine passing from left to right with a rush of air.",
+     "layers": [
+         {"src": "../../open-cockpit/raw/oga-sci-fi-sounds--spaceEngineSmall_000.ogg", "at": .5, "len": .7, "rate": 1.3, "pan": -.6, "fade": [.25, .3]},
+         {"src": "../../open-cockpit/raw/oga-sci-fi-sounds--spaceEngineSmall_000.ogg", "at": 1.4, "len": .8, "rate": 1.18, "pan": .6, "delay": .3, "fade": [.2, .45]},
+         {"src": "../../open-play/raw/oga-swishes-sound-pack--swish-9.wav", "len": .25, "rate": .8, "delay": .22, "gain": -4}]},
+    {"id": "arrive-racer", "ch": 2, "len": .9, "attack": .02, "release": .4,
+     "why": "A racer darts in: a high, whining spin-up and a quick zip.",
+     "layers": [
+         {"src": "../../open-cockpit/raw/oga-sci-fi-sounds--engineCircular_000.ogg", "at": .2, "len": .8, "rate": 1.45, "af": "highpass=f=400", "fade": [.15, .35]},
+         {"src": "../../open-cockpit/raw/oga-sci-fi-sounds--spaceEngineSmall_000.ogg", "at": 2, "len": .8, "rate": 1.9, "af": "highpass=f=300", "gain": -2, "fade": [.2, .35]},
+         {"src": "../../open-cockpit/raw/oga-60-cc0-sci-fi-sfx--sfx_07c.ogg", "len": .22, "delay": .12, "gain": -11, "pan": .3}]},
+    {"id": "arrive-grappler", "ch": 2, "len": 1.2, "attack": .005, "release": .45,
+     "why": "A grappler closes: a magnetic hum swelling, then a heavy clamp locking into place.",
+     "layers": [
+         {"src": "../../open-cockpit/raw/oga-sci-fi-sounds--forceField_002.ogg", "len": .96, "rate": .7, "fade": [.3, .25]},
+         {"src": "../../open-cockpit/raw/oga-sci-fi-sounds--impactMetal_002.ogg", "len": .45, "rate": .78, "delay": .55},
+         {"src": "../../open-cockpit/raw/oga-60-cc0-sci-fi-sfx--sfx_15b.ogg", "at": .04, "len": .4, "delay": .52, "gain": -6}]},
+    {"id": "arrive-gunship", "ch": 2, "len": 1.8, "attack": .1, "release": .8,
+     "why": "A gunship looms: a slow, heavy engine rising out of a deep boom.",
+     "layers": [
+         {"src": "../../open-cockpit/raw/oga-warp-engine-engage-sound.wav", "at": .3, "len": 1.8, "rate": .85, "fade": [.3, .6]},
+         {"src": "../../open-cockpit/raw/oga-sci-fi-sounds--lowFrequency_explosion_000.ogg", "len": 1.5, "rate": .8, "gain": -4},
+         {"src": "../../open-cockpit/raw/oga-sci-fi-sounds--spaceEngineLarge_000.ogg", "at": 1, "len": 1.6, "rate": .7, "gain": -8, "delay": .2, "fade": [.4, .6], "pan": .2}]},
 ]
 
 
@@ -199,7 +259,8 @@ def source_path(name):
     path = os.path.join(RAW, name)
     if os.path.exists(path) and open(path, "rb").read(7) != b"version":  # not an LFS pointer
         return path
-    listen = os.path.join(RAW, "listen", os.path.splitext(name)[0] + ".ogg")
+    # A name may reach into another set ("../../open-cockpit/raw/x.wav"); its listening copy sits beside it.
+    listen = os.path.join(os.path.dirname(path), "listen", os.path.splitext(os.path.basename(name))[0] + ".ogg")
     if os.path.exists(listen):
         return listen
     raise SystemExit(f"{name}: neither the original nor its listening copy is here")
@@ -263,11 +324,12 @@ def render(cue):
         out = mix[:length].copy()
         out[:fade] = mix[length:length + fade] * np.cos(x * np.pi / 2) + mix[:fade] * np.sin(x * np.pi / 2)
         mix = out
-        gain = 10 ** ((LOOP_RMS_DB - rms_db(mix)) / 20)
+        # "rms" sets a loop's own loudness where the game's mix expects one (the Town Drive's road layers).
+        gain = 10 ** ((cue.get("rms", LOOP_RMS_DB) - rms_db(mix)) / 20)
         gain = min(gain, PEAK / max(1e-9, np.abs(mix).max()))
     else:
         mix = mix * fades(length, cue.get("attack", .002), cue.get("release", .05))[:, None]
-        gain = PEAK / max(1e-9, np.abs(mix).max())
+        gain = cue.get("peak", PEAK) / max(1e-9, np.abs(mix).max())
     mix = mix * gain
     pcm = np.round(np.clip(mix, -1, 1) * 32767).astype("<i2")
     return pcm, used

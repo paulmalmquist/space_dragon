@@ -146,6 +146,20 @@ namespace SpaceDragon.Dogfight
         public bool HyperspaceSpool() => Try(CombatCue.HyperspaceSpool, .7f);
         public bool HyperspaceJump() => Try(CombatCue.HyperspaceJump, .8f);
 
+        /// <summary>The recorded cockpit warning for an alarm, or null to keep DogfightAudio's chime. DogfightAudio
+        /// plays it on its own alarm voice, so the warning's priority, repeat rate and the ducking stay as they were.
+        /// The clip stays owned by this component.</summary>
+        public AudioClip AlarmClip(DogfightAlarm alarm)
+        {
+            var cue = CombatSoundRules.AlarmCue(alarm);
+            return cue != CombatCue.Count && Has(cue) ? clips[(int)cue] : null;
+        }
+        /// <summary>The cockpit tone when tracking starts and when the lock is made.</summary>
+        public bool LockTone() => Try(CombatCue.LockTone, .45f);
+        public bool LockConfirmed() => Try(CombatCue.LockConfirmed, .55f);
+        /// <summary>An enemy enters: each role has its own arrival.</summary>
+        public bool EnemyArrival(EnemyRole role) => Try(CombatSoundRules.ArrivalCue(role), role == EnemyRole.Racer ? .7f : .55f);
+
         /// <summary>Silence everything at once, as on a loss or a scene change.</summary>
         public void StopAll()
         {
