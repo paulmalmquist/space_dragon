@@ -121,6 +121,29 @@ The command-line Editor entered Play Mode in the generated Dogfight with sound o
 | `repulsor-blast` | 40.917 | A | Short springy punch with more weight than the wing cannons. |
 | `missile-lock` | 42.411 | B | Single high status chirp reads clearly. Check the three pitch steps beside the warning when connected. |
 
+### December 29 additions to prompt 27
+
+The request in `887a65c0` covered Dogfight. The Playground, Arena and Town Drive checks landed at `44dc35af` after the single SALVO Unity build. To respect its one-build limit, the additional comparisons use private copies of existing Unity 6000.6.7f1 Windows players with their original PALMETTO scenes from `a644fb24`. The local C# compiler supplied the current audio changes, and loose copies of the same resource bytes went through the game decoders. These players kept the original stamp. The original exports and real saves were left alone.
+
+**VERIFIED** outside Unity on the integrated sources at `86e2c6c1`. The Playground and journey reference compiles both passed without warnings. The journey suite passed 145/145 after restoring the missing route and scene fixtures to the sparse checkout. All four `test_open_play_audio.py` tests passed, including the 22 files and 13 narrator lines. Regenerating the Windows fallback locally with `prepare-town-guide.ps1` changed only the home line, matching the updated text. The source comparison used identical scripts.
+
+**REVIEWED** by AI from game and source audio. The scenes ran with the project's rehearsal inputs. **NOT TESTED** in a combined four-scene SALVO export, through headphones or speakers by a person, or with the real family. The new scenes still need the ordinary Unity Resources import checked at the next planned build.
+
+#### Town Drive
+
+**The narrator suits the drive better.** The delivery links related words, especially “garden center” and “we need soil.” The Windows voice pauses heavily between them. Both are intelligible. No clear mispronunciation or missing word in travel. The narrator's home greeting has a slight hiss at the join between “home” and “here” in the isolated source. The voice choice remains PROPOSED. No change to Maria.
+
+The `-townPrologue -phase0Journey` rehearsal drove the full first leg and used the in-game approach shortcut on the next two. Both voices reached groceries at 179.167 s, the garden at 216.100 s and the first school at 247.667 s. Two belt clicks at 256.467 and 260.067 s secured the two riders. The drive used the mapped PALMETTO environment at 30 simulation steps per second. Two 800-pair game mixer blocks per step yielded 48 kHz stereo. No device frame times are inferred. The two other lines, return and home, were checked separately in the sources.
+
+**Fixed a real interruption** in [TownDriveAfternoonAudio](../../../unity/SpaceDragon/Assets/SpaceDragon/TownDrive/Runtime/TownDriveAfternoonAudio.cs). The immediate pedal release let the grocery destination cancel “Lift your foot” 33 ms after it started, before the first word in either recording. The driveway now waits for that line to end. The route and vehicle controls are unchanged.
+
+| Voice after fix | Pedal / grocery start (route s) | Complete prompts | Voice above remaining mix | Peak / clipped samples |
+| --- | --- | ---: | --- | --- |
+| Narrator | 16.067 / 18.833 | 12/12 | 9.4–20.1 dB | 0.528 / 0 |
+| Windows, `-townDriveWindowsVoice` | 16.067 / 20.267 | 12/12 | 9.6–21.0 dB | 0.649 / 0 |
+
+The 12 triggers cover 11 distinct lines, including the skip offer twice. No further cutoffs in either repeat. The RMS margin compares each complete line, including pauses, against the rest of the captured mix after subtracting the resampled guide at 0.87 gain. Each fitted gain ratio rounded to 1.00. No direction was buried under the engine.
+
 ### Tracking updates
 
 Keep SD-187 and DF-32 at Windows mix reviewed, physical listening open. SD-185 and DF-30 now have [matched visual comparisons](../2026-12-28-orbit-depth/README.md). A cockpit and station view remain separate work under DF-27. No story or shared intake edits.

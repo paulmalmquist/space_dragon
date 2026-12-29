@@ -19,7 +19,7 @@ Counts today: about 280 sounds and lines across seven scenes. Recorded: 50 effec
 
 1. **Dogfight combat set (SD-187)** — [SALVO](../reports/2026-12-29-combat-sound/README.md#lenovo) covered all 22 cues in Play Mode and compared live Windows gameplay against the old sounds. The laser and repair completion play now. Check headphones and speakers, then review quieter cues as their hooks enter combat. Cockpit chimes and enemy arrivals still need recordings.
 2. **Luke's Playground and Arena (SD-187), built outside Unity, not heard:** all 18 beeps replaced by designs from CC0 recordings (footsteps, landings, swishes, bells, robot servos), with three takes each for jump and landing. Next: the Lenovo listens (prompt 27), then the Arena 03 study's assist and parry ideas.
-3. **Town Drive:** the guide now speaks in the story's narrator voice (SD-187, all 13 lines made and checked by a recognizer, not heard in the game yet; prompt 27 compares it with the Windows voice). Car and road layers are code (grade C). Next: recorded car interior, door, belt and engine, from Sonniss Car Foley and Car Interior on the Lenovo or open recordings.
+3. **Town Drive** — [SALVO](../reports/2026-12-29-combat-sound/README.md#town-drive) compared the narrator and Windows through the first school pickup. The narrator has the more natural cadence. Both now finish the driving instruction before giving the first destination. Car and road layers are code (grade C). Next: recorded car interior, door, belt and engine, from Sonniss Car Foley and Car Interior on the Lenovo or open recordings.
 4. **The Hum:** music and story stingers are good original synthesis (B). Ambience and the pod landing would gain from recordings (C).
 
 ## Dogfight (`Dogfight.unity`)
@@ -125,7 +125,7 @@ An offline study ([Arena 03](../reports/2026-12-25-arena-audio/README.md)) desig
 
 ## Town Drive
 
-Code: [TownDriveDepartureSound](../../unity/SpaceDragon/Assets/SpaceDragon/TownDrive/Runtime/TownDriveDepartureSound.cs), [TownDriveRoadSound](../../unity/SpaceDragon/Assets/SpaceDragon/TownDrive/Runtime/TownDriveRoadSound.cs), [TownDriveGardenSound](../../unity/SpaceDragon/Assets/SpaceDragon/TownDrive/Runtime/TownDriveGardenSound.cs), [TownDriveAfternoonAudio](../../unity/SpaceDragon/Assets/SpaceDragon/TownDrive/Runtime/TownDriveAfternoonAudio.cs). Heard only in film captures ([ECHO](../reports/2026-12-27-cloud-films/README.md#echo--town-drive), [STARDUST](MASTER_LIST.md)).
+Code: [TownDriveDepartureSound](../../unity/SpaceDragon/Assets/SpaceDragon/TownDrive/Runtime/TownDriveDepartureSound.cs), [TownDriveRoadSound](../../unity/SpaceDragon/Assets/SpaceDragon/TownDrive/Runtime/TownDriveRoadSound.cs), [TownDriveGardenSound](../../unity/SpaceDragon/Assets/SpaceDragon/TownDrive/Runtime/TownDriveGardenSound.cs), [TownDriveAfternoonAudio](../../unity/SpaceDragon/Assets/SpaceDragon/TownDrive/Runtime/TownDriveAfternoonAudio.cs). The [SALVO comparison](../reports/2026-12-29-combat-sound/README.md#town-drive) used the game audio mix. Earlier films include [ECHO](../reports/2026-12-27-cloud-films/README.md#echo--town-drive) and [STARDUST](MASTER_LIST.md).
 
 | Sound | When | Made | Grade |
 | --- | --- | --- | --- |
@@ -137,7 +137,7 @@ Code: [TownDriveDepartureSound](../../unity/SpaceDragon/Assets/SpaceDragon/TownD
 | Passing cars | Each displayed car, filtered as it passes | Code | C |
 | Garden visit: breeze, fan, gravel, concrete steps, cart, signal, recovery, latch, motor, door | Garden center stop | Code | C |
 | Buckle clicks | Buckling each child, a different pair of notes per seat | Code | B |
-| Guide voice: 13 lines ("Hold W to walk to the door.", "First stop, the grocery store.", "We made it home. Here we are.") | Directions on the drive | Since SD-187: the story's narrator voice (Kokoro stock voices `bf_emma` and `af_heart`, as in The Hum), spoken on GitHub by [town_guide.py](../../tools/story/town_guide.py) into `TownDrive/Runtime/Resources/TownDriveGuideVoice.bytes`; a recognizer's check is in [town-guide-heard.md](../../tools/story/voice-workshop/town-guide-heard.md). The Windows built-in voice from [prepare-town-guide.ps1](../../tools/unity/prepare-town-guide.ps1) is the fallback, and `-townDriveWindowsVoice` picks it to compare | Voice | B, not heard in the game; the voice choice is PROPOSED (Maria's own voice is the other option) |
+| Guide voice: 13 lines ("Hold W to walk to the door.", "First stop, the grocery store.", "We made it home. Here we are.") | Directions on the drive | Since SD-187: the story's narrator voice (Kokoro stock voices `bf_emma` and `af_heart`, as in The Hum), spoken on GitHub by [town_guide.py](../../tools/story/town_guide.py) into `TownDrive/Runtime/Resources/TownDriveGuideVoice.bytes`; a recognizer's check is in [town-guide-heard.md](../../tools/story/voice-workshop/town-guide-heard.md). The Windows built-in voice from [prepare-town-guide.ps1](../../tools/unity/prepare-town-guide.ps1) is the fallback, and `-townDriveWindowsVoice` picks it to compare | A for narrator, B for Windows in AI review. Voice choice remains PROPOSED. |
 
 ## The Hum (chapter one) and the Story Night
 
