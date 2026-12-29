@@ -356,9 +356,15 @@ namespace SpaceDragon.Dogfight
         {
             StopAll(); alarm = DogfightAlarm.None; alarmClock = 0;
             fireClock = lockClock = hitClock = 0;
-            if (combat != null) combat.StopAll();
         }
-        public void PlayRepair() { if (CanPlay && !(realistic && combat != null && combat.RepairDone())) Play(tones["repair"],.55f,1); }
+        // The latch confirms an installed patch or successful sabotage. Retain the
+        // short legacy notice for pickups, repair progress and other acknowledgments.
+        public void PlayRepair(bool completed = true)
+        {
+            if (!CanPlay) return;
+            if (completed && realistic && combat != null && combat.RepairDone()) return;
+            Play(tones["repair"], .55f, 1);
+        }
 
         void Play(AudioClip clip, float volume, float pitch)
         {
@@ -417,6 +423,7 @@ namespace SpaceDragon.Dogfight
         }
         void StopAll()
         {
+            if (combat != null) combat.StopAll();
             foreach (var source in transients) if (source != null) source.Stop();
             if (alarmVoice != null) alarmVoice.Stop();
             if (engineVoice != null) { engineVoice.Stop(); engineVoice.volume = 0; }
