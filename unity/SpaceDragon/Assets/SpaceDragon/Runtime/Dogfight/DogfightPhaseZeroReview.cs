@@ -199,7 +199,8 @@ namespace SpaceDragon.Dogfight
                     }
                     else if (combatArmed)
                     {
-                        fire = true;
+                        // SD-185: fire is one shot per press, so tap it about six times a second.
+                        fire = Time.frameCount % 10 < 5;
                         if (time % 9 > 7.5f) keys.Add(Key.LeftShift);
                         if (time >= nextRoll && Flight.EvasionEnergy >= 50 && !Flight.RollActive)
                         {

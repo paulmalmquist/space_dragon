@@ -16,7 +16,8 @@ namespace SpaceDragon.Dogfight.Tests
                 Assert.That(hit.TargetIndex,Is.EqualTo(7));
                 Assert.That(Vector3.Distance(hit.Endpoint,target.Position),Is.EqualTo(5).Within(.001));
             }
-            Assert.That(WingLaserQuery.DamagePerWing*2,Is.EqualTo(8));
+            // SD-185: one press is one shot, so each shot carries 12, not the old held 8.
+            Assert.That(WingLaserQuery.DamagePerWing*2,Is.EqualTo(12));
         }
         [Test] public void NearShipAndEnvironmentOccludeTheFarShip()
         {

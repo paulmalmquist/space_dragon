@@ -22,8 +22,6 @@ Shader "SpaceDragon/Dogfight/Near Orbit Clouds"
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Lighting.hlsl"
             #include "NearOrbitGeography.hlsl"
-            TEXTURE2D(_CloudMap); SAMPLER(sampler_CloudMap);
-            TEXTURE2D(_CloudDetailMap); SAMPLER(sampler_CloudDetailMap);
             CBUFFER_START(UnityPerMaterial)
                 half4 _HazeColor;
                 float _CloudRepeat;
@@ -48,24 +46,31 @@ Shader "SpaceDragon/Dogfight/Near Orbit Clouds"
                 half detailFade=NearOrbitDetailFade(input.uv,length(viewVector));
                 float2 weatherUv=NearOrbitWeatherUv(input.uv);
                 // Explicit derivatives avoid a mip stripe at the rotated UV seam.
-                half3 weather=SAMPLE_TEXTURE2D_GRAD(_CloudMap,sampler_CloudMap,weatherUv,ddx(input.uv),ddy(input.uv)).rgb;
-                half broad=weather.r;
                 float2 tiles=float2(_CloudRepeat,_CloudRepeat*.5);
-                half4 billow=SAMPLE_TEXTURE2D_GRAD(_CloudDetailMap,sampler_CloudDetailMap,weatherUv*tiles,ddx(input.uv)*tiles,ddy(input.uv)*tiles);
-                half alpha=NearOrbitCloudDensity(broad,billow.r,detailFade);
+                NearOrbitWeather weather=NearOrbitSampleWeather(weatherUv,ddx(input.uv),ddy(input.uv),tiles,detailFade);
+                half broad=weather.broad;
+                half alpha=weather.alpha;
                 half3 tangent=normalize(input.tangentWS-n*dot(n,input.tangentWS));
                 half3 bitangent=cross(n,tangent);
-                half2 slopes=(weather.gb*2-1)+(billow.gb*2-1)*.22h*detailFade;
+                half2 slopes=weather.slopes;
                 half3 cloudNormal=normalize(n-tangent*slopes.x-bitangent*slopes.y);
                 Light sun=GetMainLight();
                 half day=smoothstep(-.12h,.3h,dot(n,sun.direction));
                 half3 lighting=half3(.13h,.17h,.22h)+sun.color*(.045h+.47h*saturate(dot(cloudNormal,sun.direction)));
-                half lobes=smoothstep(.28h,.64h,billow.r);
+                half lobes=smoothstep(.28h,.64h,weather.billow);
                 half billowShade=lerp(1.0h,lerp(.88h,1.0h,lobes),detailFade);
                 half depthShade=billowShade*lerp(.72h,1.0h,smoothstep(.1h,.7h,broad));
                 half3 color=half3(.72h,.75h,.78h)*lighting*depthShade;
                 half limb=pow(1-saturate(dot(n,view)),4);
                 half aerial=1-exp2(-length(viewVector)*.00022);
+                UNITY_BRANCH if (_SDOrbitLegacy < .5)
+                {
+                    half thickness = smoothstep(.08h,.68h,broad);
+                    half3 shade = lerp(half3(.42h,.54h,.72h),half3(.9h,.96h,1),thickness);
+                    color = shade*lighting*lerp(1.0h,.7h+.3h*lobes,detailFade);
+                    color = lerp(color,half3(.11h,.26h,.55h)*day,max(limb*.58h,aerial*.38h));
+                    return half4(color,alpha);
+                }
                 color=lerp(color,_HazeColor.rgb*(.2h+day*.85h),max(limb*.45h,aerial*.6h));
                 return half4(color,alpha);
             }

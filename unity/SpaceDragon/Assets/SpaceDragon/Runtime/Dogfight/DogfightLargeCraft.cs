@@ -8,7 +8,7 @@ namespace SpaceDragon.Dogfight
     /// SD-182 in the Dogfight scene: a large craft whose parts the dragon picks off, and whose armoured weak spot a family
     /// member boards and sabotages before the locked dragon finishes it. Off unless tuning.EnableLargeCraft or
     /// <c>-largeCraft</c>. Rules live in LargeCraftState, BoardingState and SabotageStyle; this file only reads input,
-    /// routes shots and boarding, and draws a placeholder hull (no final art, no likeness).
+    /// routes shots and boarding, and presents the carrier and its mechanical fittings.
     /// Keys: the aim picks the part nearest it; [ and ] (or the mouse wheel) cycle; B sends a member to a marked weak spot.
     /// </summary>
     public sealed partial class DogfightEncounter
@@ -21,6 +21,10 @@ namespace SpaceDragon.Dogfight
         LargeCraftState largeCraft;
         readonly SabotageBeats sabotageBeats = new SabotageBeats();
         Transform craftRoot, craftWeakPlate, craftWorkCue;
+        BoardingTripoShell gunship;
+        BoardingGoo gel;
+        bool Injecting => gel != null && CraftRun && boarding.Phase == BoardingPhase.Dismantling &&
+            SabotageStyle.For(boarding.Member) == SabotageStyle.Luna;
         readonly Dictionary<string, Transform> craftPartViews = new Dictionary<string, Transform>();
         float craftRespawn, craftPlateOpen, craftPlateRate;
         int craftSabotagesSeen;
@@ -38,8 +42,14 @@ namespace SpaceDragon.Dogfight
         {
             craftEnabled = tuning.EnableLargeCraft || LargeCraftRequested;
             if (!craftEnabled) return;
+#if UNITY_STANDALONE_WIN && DEVELOPMENT_BUILD && !UNITY_EDITOR
+            // Preview Luke's wrist-line technique without editing the scene.
+            // The campaign still supplies its own sidekick through CraftSaboteur.
+            if (LargeCraftRequested && System.Array.IndexOf(System.Environment.GetCommandLineArgs(), "-lukePlate") >= 0)
+                tuning.LargeCraftSaboteur = "luke";
+#endif
             if (!tuning.EnableBoarding) tuning.EnableBoarding = true; // The weak spot needs a member. Only the encounter-local copy.
-            craftRoot = new GameObject("Large craft / placeholder").transform;
+            craftRoot = new GameObject("Carrier / armoured reactor").transform;
             craftRoot.SetParent(transform, false);
             var tint = new MaterialPropertyBlock();
             Transform Part(string label, PrimitiveType shape, Vector3 scale, Vector3 at, Color colour, Transform under)
@@ -66,6 +76,9 @@ namespace SpaceDragon.Dogfight
                     craftWeakPlate = Part(p.Id + " / armour plate", PrimitiveType.Cube, new Vector3(p.Radius * 2.6f, .5f, p.Radius * 2.6f),
                         p.Local + p.Normal * (p.Radius + .3f), new Color(.22f, .23f, .26f), craftRoot);
             }
+            gunship = new BoardingTripoShell(craftRoot, RockMaterial, tripoHulls);
+            hull.gameObject.SetActive(!gunship.Ready);
+            if (craftWeakPlate != null) gel = new BoardingGoo(craftRoot, craftWeakPlate, RockMaterial, tripoHulls);
             craftWorkCue = Part("Sabotage cue", PrimitiveType.Sphere, Vector3.one * .9f, Vector3.zero, Color.white, transform);
             craftWorkCue.gameObject.SetActive(false);
             craftRoot.gameObject.SetActive(false);
@@ -85,6 +98,8 @@ namespace SpaceDragon.Dogfight
             Vector3 at = Flight.Position + Flight.Forward * 320 + Vector3.down * 25;
             largeCraft = LargeCraftState.Lab(at, Quaternion.LookRotation(Flight.Forward, Vector3.up), tuning.LargeCraft);
             craftRespawn = 0;
+            craftPlateOpen = craftPlateRate = 0;
+            gel?.Reset();
             foreach (var view in craftPartViews.Values) view.gameObject.SetActive(true);
             craftRoot.gameObject.SetActive(true);
         }
@@ -137,7 +152,15 @@ namespace SpaceDragon.Dogfight
         void CraftSabotaged(string boardingId)
         {
             var part = largeCraft?.FromBoardingId(boardingId);
-            if (part != null && largeCraft.Sabotage(part.Id)) { sound.PlayRepair(); craftSabotagesSeen = largeCraft.Sabotages; }
+            if (part == null || !largeCraft.Sabotage(part.Id)) return;
+            if (gel != null && SabotageStyle.For(boarding.Member) == SabotageStyle.Luna)
+            {
+                gel.Burst();
+                sound.PlayGooPop();
+                Rumble(RumbleState.Cue.TetherCatch);
+            }
+            else sound.PlayRepair();
+            craftSabotagesSeen = largeCraft.Sabotages;
         }
 
         /// <summary>Once a part is locked, the dragon's shots go to it.</summary>
@@ -147,13 +170,15 @@ namespace SpaceDragon.Dogfight
             return largeCraft != null && !largeCraft.Defeated && largeCraft.TryAimPoint(muzzle, shotSpeed, out point);
         }
 
-        /// <summary>A wing laser: if the craft is nearer along the ray than what it hit, the craft takes it instead.</summary>
-        WingLaserHit CraftLaser(Vector3 origin, WingLaserHit hit)
+        /// <summary>A wing laser: if the craft is nearer along the ray than what it hit, the craft takes it instead.
+        /// SD-185: the craft is only chosen here; the damage lands when the bolt arrives (LandLaserShots).</summary>
+        WingLaserHit CraftLaser(Vector3 origin, WingLaserHit hit, out bool craft)
         {
+            craft = false;
             if (largeCraft == null || largeCraft.Defeated) return hit;
             var probe = largeCraft.Probe(origin, hit.Endpoint);
             if (!probe.Hit) return hit;
-            CraftHitFeedback(largeCraft.Shoot(origin, hit.Endpoint, WingLaserQuery.DamagePerWing));
+            craft = true;
             return new WingLaserHit(-1, probe.Point, false);
         }
 
@@ -183,7 +208,7 @@ namespace SpaceDragon.Dogfight
             }
         }
 
-        /// <summary>Move the placeholder, open the plate on a spring, and show the member's work cue. Before PresentBoarding.</summary>
+        /// <summary>Move the carrier, eject or hinge the plate, and show the member's work cue. Before PresentBoarding.</summary>
         void PresentLargeCraft(float dt, bool snap)
         {
             if (!craftEnabled || largeCraft == null) return;
@@ -199,17 +224,50 @@ namespace SpaceDragon.Dogfight
                     float h = dt / n, w = ReducedMotion ? 20 : 10, decay = Mathf.Exp(-w * h), offset = craftPlateOpen - goal, carry = craftPlateRate + w * offset;
                     craftPlateOpen = goal + (offset + carry * h) * decay; craftPlateRate = (craftPlateRate - w * carry * h) * decay;
                 }
-                // The plate swings down and aft, clear of the gold.
-                craftWeakPlate.localPosition = weak.Local + weak.Normal * (weak.Radius + .3f + .6f * craftPlateOpen) + Vector3.back * 4f * craftPlateOpen;
-                craftWeakPlate.localRotation = Quaternion.Euler(-70 * craftPlateOpen, 0, 0);
+                int pumps = gel.Pressure.Pumps;
+                gel.Tick(dt, weak.Exposed, Injecting, boarding?.Progress ?? 0, ReducedMotion);
+                if (Injecting && gel.Pressure.Pumps > pumps)
+                {
+                    sound.PlayGooPump(gel.Pressure.Pumps);
+                    Rumble(RumbleState.Cue.TetherCatch, .22f);
+                }
+                Vector3 centre = weak.Local + weak.Normal * (weak.Radius + .3f);
+                if (gel.Discharged)
+                {
+                    // The charge unseats the whole lid. The guide throws it
+                    // across the keel away from Luna, exposing the gold core.
+                    float t = gel.Elapsed;
+                    // Travel along the rails until the rim clears the helmet.
+                    // The trailing edge lifts, then the lid carries on spinning.
+                    float free = Mathf.Max(0, t - .29f);
+                    craftWeakPlate.localPosition = centre + new Vector3(-12.6f * t, -.16f * t - 3.2f * free, -2.6f * t);
+                    float spin = ReducedMotion ? 0 : t;
+                    craftWeakPlate.localRotation = Quaternion.Euler(8 * spin, 55 * spin, 35 * spin);
+                }
+                else
+                {
+                    craftWeakPlate.localPosition = centre + weak.Normal * (.6f * craftPlateOpen) + Vector3.back * 4f * craftPlateOpen;
+                    craftWeakPlate.localRotation = Quaternion.Euler(-70 * craftPlateOpen, 0, 0);
+                }
             }
             bool run = CraftRun;
             var style = run ? SabotageStyle.For(boarding.Member) : null;
             if (run) sabotageBeats.Tick(dt, boarding, style, boardingInput.Work || boarding.Helped);
-            bool working = run && sabotageBeats.Beat == SabotageBeat.Sabotage;
+            bool working = run && !Injecting && sabotageBeats.Beat == SabotageBeat.Sabotage;
             craftWorkCue.gameObject.SetActive(working);
             if (working)
             {
+                if (PullingPlate)
+                {
+                    // A crossbar on the moving cover. Draw the pin down with
+                    // the lines. Only the confirmed sabotage opens the plate.
+                    float draw = BoardingState.LineStroke(boarding.Progress);
+                    craftWorkCue.SetPositionAndRotation(craftWeakPlate.position +
+                        craftWeakPlate.rotation * new Vector3(0, -.30f - .16f * draw, .23f),
+                        craftWeakPlate.rotation * Quaternion.Euler(-35 * draw, 0, 0));
+                    craftWorkCue.localScale = new Vector3(.36f, .083f, .10f);
+                    return;
+                }
                 var target = largeCraft.BoardingTarget(boarding.TargetId);
                 float pulse = ReducedMotion ? .5f : .5f + .5f * Mathf.Sin(sabotageBeats.Stroke * Mathf.PI * 2);
                 // The old cue was buried inside the gold. Keep it on the outer seam.

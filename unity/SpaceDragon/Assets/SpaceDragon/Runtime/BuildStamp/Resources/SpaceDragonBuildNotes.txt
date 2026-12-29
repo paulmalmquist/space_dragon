@@ -2,12 +2,14 @@
 # Each quality cycle that changes the game: pick a new code word, move the old one to
 # "earlier", set "since" and replace the list. Plain words, one change a line, at most 12.
 # Rules: docs/plans/quality-loop.md#code-words. Check: dotnet test tools/unity/buildstamp/tests
-code word: PALMETTO
-since: SPANNER
-earlier: SPANNER, LAGOON, RIPPLE, DAYSTAR, GRAVITY, ECLIPSE, UMBRA, TETHER, SKYLIGHT, SUNBEAM, PERIGEE, STARDUST, NOVA, METEOR, HALO, APERTURE, BEACON, ECHO, SOLSTICE, DAYBREAK, SUNRISE, QUASAR, VECTOR, ZENITH, ORBIT, NEBULA, AURORA, PULSAR, COMET
-- Town Drive: 83 Florida houses with porches, tile roofs and planting replace the old boxes.
-- Town Drive: Tripo houses join the neighborhood and 684 sites along the mapped route get detailed homes.
-- Town Drive: Tripo sedans, pickups and vans join traffic and parked cars. Your family minivan stays the same.
-- Town Drive: Drive past flowering hedges, mailboxes, bus shelters and hydrants under a new afternoon sky.
-- Town Drive: Look for worn asphalt, lane markings, sidewalk joints and streetlights on the mapped drive.
-- Town Drive: Use -oldHouses and -oldCars to compare the old street.
+code word: CANOPY
+since: BEARING
+earlier: BEARING, WAYPOINT, SALVO, QUICKSILVER, SPANNER, LAGOON, RIPPLE, DAYSTAR, GRAVITY, ECLIPSE, UMBRA, TETHER, SKYLIGHT, SUNBEAM, PERIGEE, STARDUST, NOVA, METEOR, HALO, APERTURE, BEACON, ECHO, SOLSTICE, DAYBREAK, SUNRISE, QUASAR, VECTOR, ZENITH, ORBIT, NEBULA, AURORA, PULSAR, COMET
+- Dogfight: Press V or R3 to move between the chase camera and the pilot seat.
+- Dogfight: Use the wheel or brackets to pick a ship and Y to tag up to three.
+- Dogfight: On a controller hold L2 and use L1 or R1 to pick, Triangle to tag.
+- Dogfight: The panel shows your target, hull, speed, beam charge and missile locks.
+- Dogfight: Fire on a tagged ship with Enter. A second missile can follow another lock.
+- Dogfight: See your gloves on the controls and hear the cockpit hum fade as you leave.
+- Dogfight: BLOOM adds a Tripo plate, suit jets, a blue helmet and a working line.
+- Dogfight: Watch the plate swell as Luna injects goo from below.

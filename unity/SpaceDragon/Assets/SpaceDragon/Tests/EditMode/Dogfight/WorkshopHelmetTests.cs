@@ -7,6 +7,50 @@ namespace SpaceDragon.Dogfight.Tests
 {
     public sealed class WorkshopHelmetTests
     {
+        [Test]
+        public void LukePlantsBothGlovesAndClearsTheRaisedDronePanelsThroughABank()
+        {
+            var hull = new GameObject("Moving drone");
+            var pivot = new GameObject("Lean").transform;
+            pivot.SetParent(hull.transform, false);
+            pivot.localPosition = new BoardingTuning().LatchOffset - Vector3.up * .05f;
+            pivot.localRotation = Quaternion.Euler(BoardingSuitFigure.DeckLean, 0, 0);
+            var paint = new Material(Shader.Find("Universal Render Pipeline/Lit"));
+            var mesh = new Mesh();
+            BoardingSuitFigure suit = null;
+            try
+            {
+                suit = new BoardingSuitFigure("luke", pivot, paint);
+                suit.root.localPosition = -suit.Middle;
+                suit.Pose(true, false, .5f, false);
+                foreach (float bank in new[] { 0f, 63f, -49f })
+                {
+                    hull.transform.SetPositionAndRotation(new Vector3(125, 20, -310), Quaternion.Euler(20, 135, bank));
+                    suit.Pose(false, true, .16f, false, deck: 1);
+                    suit.layer.BakeMesh(mesh);
+                    var local = hull.transform.worldToLocalMatrix * suit.layer.localToWorldMatrix;
+                    var vertices = mesh.vertices.Select(v => local.MultiplyPoint3x4(v)).ToArray();
+                    // Contact points on drone.glb at the lab's 3x scale, in hull metres.
+                    foreach (int side in new[] { -1, 1 })
+                    {
+                        var glove = new Vector3(side * .161f, 1.2683f, -.651f);
+                        Assert.Less(vertices.Min(v => Vector3.Distance(glove, v)), .002f, "Thumb lost contact");
+                        var half = vertices.Where(v => v.x * side > 0).ToArray();
+                        Assert.That(half.Where(v => v.z < -1.225f).Min(v => v.y), Is.InRange(1.332f, 1.336f), "Boot");
+                        Assert.That(half.Where(v => v.z >= -1.225f && v.z < -.92f).Min(v => v.y),
+                            Is.InRange(1.303f, 1.306f), "Shin");
+                    }
+                }
+            }
+            finally
+            {
+                suit?.Release();
+                Object.DestroyImmediate(mesh);
+                Object.DestroyImmediate(hull);
+                Object.DestroyImmediate(paint);
+            }
+        }
+
         [TestCase("luna", "pod.left", 8744)]
         [TestCase("luke", "jaw", 9128)]
         [TestCase("paul", "brow", 8560)]

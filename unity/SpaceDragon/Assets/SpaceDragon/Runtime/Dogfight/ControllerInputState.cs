@@ -21,6 +21,7 @@ namespace SpaceDragon.Dogfight
     {
         public Vector2 Steer, Aim;
         public float Throttle;
+        public int CockpitCycle;
         public int RollDirection, BankDirection, RepairChoice, MenuAction;
         public bool Fire, Zoom, Boost, Break, CenterAim, Missile, Breath, Assist, Wingman;
         public bool RepairSelector, TogglePause, RequestPause, Activity, ConnectionChanged;
@@ -40,6 +41,8 @@ namespace SpaceDragon.Dogfight
         int deviceId;
         public bool Connected { get; private set; }
         public bool Armed { get; private set; }
+        /// <summary>Resume, sound, reduced motion, repair bonus, restart, rumble (SD-185).</summary>
+        public const int MenuRows = 6;
         public int MenuIndex { get; private set; }
 
         public ControllerInputState(float stickDeadzone, float triggerThreshold, float repairHoldSeconds)
@@ -98,7 +101,7 @@ namespace SpaceDragon.Dogfight
             else if (start) result.TogglePause = true;
             else if (current == ControllerContext.Paused)
             {
-                if (up != down) MenuIndex = (MenuIndex + (down ? 1 : 4)) % 5;
+                if (up != down) MenuIndex = (MenuIndex + (down ? 1 : MenuRows - 1)) % MenuRows;
                 if (south) result.MenuAction = MenuIndex;
                 else if (east) result.MenuAction = 0;
             }
@@ -141,6 +144,11 @@ namespace SpaceDragon.Dogfight
                     result.Fire = sample.RightTrigger >= triggerThreshold;
                     result.Missile = sample.West && !previous.West;
                     result.Breath = sample.North && !previous.North;
+                }
+                if (result.Zoom && sample.LeftShoulder != sample.RightShoulder)
+                {
+                    if (sample.LeftShoulder && !previous.LeftShoulder) result.CockpitCycle = -1;
+                    if (sample.RightShoulder && !previous.RightShoulder) result.CockpitCycle = 1;
                 }
                 if (result.Zoom && independentBank)
                     result.BankDirection = (sample.LeftShoulder ? 1 : 0) - (sample.RightShoulder ? 1 : 0);
