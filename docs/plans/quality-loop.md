@@ -60,6 +60,7 @@ Newest last. Keep each entry here until the log identifies the successful build 
 | December 28 | GRAVITY · [HUM-04](MASTER_LIST.md#g1--chapter-one-the-hum). In The Hum, heels lift when people turn and walk on, so their bodies dip much less. On the Lenovo in [prompt 20](astra/20-calm-hands-on-the-lenovo.md) | Windows x64 and WebGL (The Hum) | Waiting |
 | December 28 | DAYSTAR · [SD-171](../reports/2026-12-28-town-drive-defaults.md). Town Drive defaults, vehicle shadows and lane contrast. Lenovo Windows verified on Town `7f781ed9` and Story `1340023a`. | Town Drive and Story | Waiting for cloud |
 | December 29 | WAYPOINT · [DF-23](../reports/2026-12-29-racer-deck/README.md). Keep the racer deck in view longer and show its latch cue while the boarding tether pulls. | Windows x64 (Dogfight racer route) | Waiting |
+| December 29 | BEARING · [DF-16](../reports/2026-12-29-hatch-view/README.md). Keep the suited flyer and open hatch together in frame. Point to the hatch on the way back. | Windows x64 (Dogfight boarding route) | Waiting |
 
 Already built, so not waiting: NEBULA steering and the ECHO sound mix (Windows #4, filmed) and QUASAR's walk meter (an outside-Unity tool). QUASAR's street props are now listed above, since four won their vote.
 
@@ -184,6 +185,7 @@ Paul asked on December 26: "Ok in the test lab when I watch it.. can you put a c
 | DAYSTAR | [Town Drive road visibility and surface defaults](../reports/2026-12-28-town-drive-defaults.md) (SD-171), December 28 | TETHER | Waiting |
 | SPANNER | [Subsystem targeting and sabotage on a large craft, and the tether pull on racers](../gameplay/SUBSYSTEM_TARGETING.md) (SD-182, DF-18 to DF-23), off unless `-largeCraft`, December 28 | RIPPLE | Waiting ([prompt 25](astra/25-subsystem-targeting.md)) |
 | WAYPOINT | [Racer tether camera and latch cue](../reports/2026-12-29-racer-deck/README.md) (DF-23), December 29 | QUICKSILVER | Waiting |
+| BEARING | [Hatch framing and return cue](../reports/2026-12-29-hatch-view/README.md) (DF-16), December 29 | WAYPOINT | Waiting |
 
 ## The before-and-after clip
 
@@ -558,3 +560,5 @@ The kit is still off, so nothing a player sees changed: no new code word (DAYSTA
 **Next:** join the mapped driveway pads to the kerb (rank 3); then shop fronts with rooms behind the glass for the mapped drive's commercial boxes (VIS-05's other half).
 
 **December 29 · WAYPOINT · DF-23.** The camera now sees the racer's deck in 643 of 1,065 managed tether frames at 60 Hz, up from 441. The suit pivot stays in frame. The latch marker remains on during the pull. This targets the late deck reveal in the SLINGSHOT run. No assets or licenses added. The matched Windows capture is waiting on a rebuild. [Receipt](../reports/2026-12-29-racer-deck/README.md).
+
+**December 29 · BEARING · DF-16.** At 60 Hz the whole open rim stayed inside the aim margin in 94 of 98 sampled departure and return frames, up from 22. The suit pivot stayed inside, and a cyan marker now points home until the suit closes on the bay. These are managed projection checks. The matched Windows capture still needs a rebuild. [Receipt](../reports/2026-12-29-hatch-view/README.md).
