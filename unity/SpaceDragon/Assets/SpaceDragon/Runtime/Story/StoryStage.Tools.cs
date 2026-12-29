@@ -188,7 +188,12 @@ namespace SpaceDragon.FirstContact
             return pane;
         }
 
-        protected static Vector3 OnScreen(float u, float v) => new Vector3(-4 + (u - .5f) * 1.2f, 1.44f + (v - .5f) * .69f, 2.829f);   // just in front of the playroom TV
+        // Looking toward the yard, screen right is -Z. Keep the glass, rings,
+        // prompt, gaze and remote on one frame of reference.
+        protected static readonly Vector3 Screen0 = new Vector3(-.835f, 1.44f, 1.96f);
+        protected static readonly Quaternion ScreenTurn = Quaternion.Euler(0, 90, 0);
+        protected static Vector3 OnScreen(float u, float v) =>
+            Screen0 + ScreenTurn * new Vector3((u - .5f) * 1.2f, (v - .5f) * .69f, -.006f);
 
         // ---- who gets light from where -----------------------------------------------------
 

@@ -4,7 +4,8 @@ Made by [tools/story](../../../tools/story/README.md). Nothing here is a likenes
 
 | Files | Source | License |
 | --- | --- | --- |
-| People and motion: `*.sdm`, `motion.sda`, `*_body*`, `*_head*` | [Microsoft Rocketbox Avatar Library](https://github.com/microsoft/Microsoft-Rocketbox), revision 0943055. Rebuilt in the game's format, with new clothes and proportions | MIT, © Microsoft Corporation |
+| Story cast and clothing maps (`tripo_*`) | [Project Tripo characters](../../../assets/game/characters/tripo-v1/PROVENANCE.json), made from written descriptions. Retargeted for the chapter with expression shapes and wardrobe maps. | See linked provenance. For project review, no release clearance implied. |
+| Original people, bind skeleton and motion (`*.sdm` excluding the Tripo surfaces, `motion.sda`, `*_body*`, `*_head*`) | [Microsoft Rocketbox Avatar Library](https://github.com/microsoft/Microsoft-Rocketbox), revision 0943055. Rebuilt in the game's format, with new clothes and proportions | MIT, © Microsoft Corporation |
 | Suits: `*.suit`, `armor_*`, `weave_*` | Modeled and painted for this project | Original |
 | Rooms, yard and loose things: `room*` (the kids playroom, kitchen, dining and theater room since December 29, 2026), `yard*`, `prop*`, `blocks.jpg` | The project's own house, built in code, with furniture, plants and surfaces from [Poly Haven](https://polyhaven.com/license). The checked accent wall, the rug and the toy bins are painted in code | Original, and CC0 |
 | The sofa | The project's [night shift sofa](../../../assets/game/night-shift/v1/sofa/license.json) | See that file |

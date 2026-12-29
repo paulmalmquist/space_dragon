@@ -1,7 +1,8 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { entry, furnishings, garage, goal, porch, roomSpots, route, secondaryBlockers, shells, spawn, stairs, walkable, walls } from '../src/game/home/blueprint.ts';
+import { chaise, desk, entry, furnishings, garage, goal, porch, roomSpots, route, secondaryBlockers, sectional, shells, spawn, stairs, walkable, walls } from '../src/game/home/blueprint.ts';
 import type { Level, Point } from '../src/game/home/blueprint.ts';
+import { createHomePlan } from '../src/game/home/model.ts';
 
 function area(shape: Point[]) {
   return Math.abs(shape.reduce((sum, [x, d], i) => {
@@ -55,6 +56,50 @@ test('the rooms follow the walkthrough order', () => {
   assert.ok(crossing(15).some(x => x > 3 && x < 6), 'Bath route leaves the closet for the bath');
   // The playroom sits between the kitchen and the yard.
   assert.ok(at(0, 'Kids playroom')[1] < at(0, 'Kitchen')[1]);
+});
+
+test('the primary bed, chair and desk line up with a clear route to the closet and hall', () => {
+  const bed = furnishings[1][0], center = (desk[1] + desk[3]) / 2;
+  assert.equal((bed[1] + bed[3]) / 2, center);
+  assert.ok(bed[2] < desk[0]);
+  const chair = secondaryBlockers[1].find(([x1, d1, x2, d2]) =>
+    x1 > bed[2] && x1 < desk[0] && x2 <= desk[2] && (d1 + d2) / 2 === center);
+  assert.ok(chair, 'a chair sits at the desk with its back toward the bed');
+  assert.ok(walkable(1, [12, 6]) && chair[0] - 12 > .36 / .3048, 'the marker fits by the desk');
+  const aisle: Point = [(bed[2] + chair[0]) / 2, center];
+  assert.ok(walkable(1, aisle));
+  verify(1, aisle, [5.5, 11]);
+  verify(1, aisle, [12.5, 11]);
+});
+
+test('corner TV, slider and kitchen leave a clear run from the playroom to the yard', () => {
+  const [tvUnit, cabinets, island, dining] = furnishings[0];
+  const parts = createHomePlan().floors[0].parts;
+  const screen = parts.find(p => p.color === '#4db9cd' && p.d < 10);
+  assert.ok(screen && screen.x > 15 && screen.x < 16 && screen.d < 3);
+  assert.ok(Math.abs(screen.d - (tvUnit[1] + tvUnit[3]) / 2) < .001);
+  assert.ok(tvUnit[3] < 8.5 && walkable(0, [16, 11.25]));
+  assert.equal(walkable(0, [16, screen.d]), false);
+  assert.ok(walkable(0, [4.5, 2.75]), 'no extra two-seat table');
+  assert.deepEqual(furnishings[0].filter(([, d1, , d2]) => d1 < 21 && d2 > 10.5), [cabinets, island]);
+  assert.ok(dining[1] > 21);
+  verify(0, [5.5, 16], [9, 5]);
+  verify(0, [9, 5], [16, 11.25]);
+});
+
+test('the three theater seats face the wall TV and the chaise extends from the stair end', () => {
+  const parts = createHomePlan().floors[0].parts;
+  const screen = parts.find(p => p.color === '#4db9cd' && p.d > 21);
+  assert.ok(screen && screen.x > 27 && screen.x < 28 && screen.l > 6);
+  assert.equal(screen.d, (sectional[1] + sectional[3]) / 2);
+  const seats = parts.filter(p => p.color === '#cfcbca');
+  assert.equal(seats.length, 3);
+  assert.ok(seats.every(p => p.x < screen.x && p.d >= sectional[1] && p.d <= sectional[3]));
+  assert.equal(chaise[0], sectional[2]);
+  assert.equal(chaise[3], sectional[3]);
+  assert.ok(chaise[3] < stairs[0][1] && seats[2].w > seats[0].w);
+  assert.ok(!walkable(0, [20, 30]) && walkable(0, [20, 33]));
+  verify(0, [14, 33], [23.7, 29]);
 });
 
 test('every room on each floor is reachable from every other room without crossing walls or furniture', () => {

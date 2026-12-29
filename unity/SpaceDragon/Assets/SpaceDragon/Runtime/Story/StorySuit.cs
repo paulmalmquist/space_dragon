@@ -63,11 +63,15 @@ namespace SpaceDragon.FirstContact
                 if (far[k].Length > 0) reach = Mathf.Max(reach, far[k][far[k].Length - 1]);
             }
             reach += .12f;
+            if (wearer.wardrobe != null)
+                data = new StoryFiles.Reader(StoryFiles.Bytes(wearer.wardrobe), "WEAR");
             clothesCount = data.One<int>();
             var worn = data.Many<ushort>(clothesCount);
             clothes = data.Many<float>(clothesCount / 3);
             // The wearer's own body, with its triangles in the same order.
             body = wearer.skin.sharedMesh;
+            if (clothesCount != body.GetIndexCount(0))
+                throw new System.IO.InvalidDataException("Mismatched story clothing for " + wearer.name);
             body.SetIndices(worn, MeshTopology.Triangles, 0, false);
 
             var all = new int[sum];
@@ -102,6 +106,7 @@ namespace SpaceDragon.FirstContact
         public void Show(float distance)
         {
             front = distance;
+            wearer.FitCollar(distance / reach);
             const float hot = .055f;
             bool whole = distance >= reach;
             const MeshUpdateFlags quiet = MeshUpdateFlags.DontRecalculateBounds | MeshUpdateFlags.DontValidateIndices | MeshUpdateFlags.DontNotifyMeshUsers;
@@ -109,12 +114,13 @@ namespace SpaceDragon.FirstContact
             {
                 int shown = distance < 0 ? 0 : whole ? far[k].Length : Upto(far[k], distance);
                 int cool = distance < 0 || whole ? shown : Upto(far[k], distance - hot);
+                // Release the previous glowing strip before those triangles become solid.
+                if (k < 2) mesh.SetSubMesh(3 + k, new SubMeshDescriptor(start[k], 0), quiet);
                 mesh.SetSubMesh(k, new SubMeshDescriptor(start[k], (k == 2 ? shown : cool) * 3), quiet);
                 if (k < 2) mesh.SetSubMesh(3 + k, new SubMeshDescriptor(start[k] + cool * 3, (shown - cool) * 3), quiet);
             }
             layer.enabled = distance >= 0;
             int gone = distance < 0 ? 0 : whole ? clothes.Length : Upto(clothes, distance - .01f);
-            int first = (int)body.GetSubMesh(0).indexStart;
             body.SetSubMesh(0, new SubMeshDescriptor(0, 0), quiet);
             body.SetSubMesh(0, new SubMeshDescriptor(gone * 3, clothesCount - gone * 3), quiet);
         }

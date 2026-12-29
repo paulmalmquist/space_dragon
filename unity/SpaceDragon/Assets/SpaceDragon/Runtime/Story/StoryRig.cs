@@ -91,8 +91,12 @@ namespace SpaceDragon.FirstContact
         private readonly int[] armL, armR, legL, legR;
         private readonly int[][] fingersL, fingersR;
 
-        public StoryRig(string name, string body, StoryMotion motion, Transform parent, Material[] looks, int seed)
+        public readonly string wardrobe;
+        public StoryRig(string name, string body, StoryMotion motion, Transform parent, Material[] looks, int seed, string wardrobe = null)
         {
+            this.wardrobe = wardrobe;
+            breathPhase = seed * 2.39996f;
+            breathRate = 1.26f + (seed % 7) * .09f;
             this.name = name; this.motion = motion; dice = new System.Random(seed);
             root = new GameObject("Story." + name).transform;
             root.SetParent(parent, false);
@@ -367,9 +371,11 @@ namespace SpaceDragon.FirstContact
             else { seatNow = hipOffset; leanNow = lean; seatSpeed = leanSpeed = Vector3.zero; }
             if (stack.Count > 0) bone[hips].localPosition = seat + seatNow;
             if (hipTilt != Quaternion.identity) bone[hips].localRotation = hipTilt * bone[hips].localRotation;
-            if (leanNow != Vector3.zero)
+            Vector3 posture = leanNow;
+            if (wardrobe != null) posture += Bearing(seconds);
+            if (posture != Vector3.zero)
             {
-                var part = Quaternion.Euler(leanNow / 3f);
+                var part = Quaternion.Euler(posture / 3f);
                 foreach (int i in new[] { spine, spine1, spine2 })
                     bone[i].rotation = root.rotation * part * Quaternion.Inverse(root.rotation) * bone[i].rotation;
             }
@@ -422,7 +428,7 @@ namespace SpaceDragon.FirstContact
             headTurn = Settle(headTurn, Limit(wish, chest, 72, 46, 42, headTurn.x), ref headSpeed, .17f, 420, seconds);
             if (gazeNow > .001f && headFollow > 0)
             {
-                var aim = chest * (Quaternion.Euler(-headTurn.y, headTurn.x, 0) * Vector3.forward);
+                var aim = chest * (Quaternion.Euler(-headTurn.y + speechNod, headTurn.x, 0) * Vector3.forward);
                 // The shoulders hang from the neck in this skeleton. They stay where they are when the head turns.
                 Vector3 pl = bone[armL[3]].position, pr = bone[armR[3]].position; Quaternion ql = bone[armL[3]].rotation, qr = bone[armR[3]].rotation;
                 float amount = Mathf.SmoothStep(0, 1, gazeNow) * headFollow;
@@ -703,6 +709,7 @@ namespace SpaceDragon.FirstContact
 
         private void Face(float seconds)
         {
+            if (wardrobe != null) { AnimateFace(seconds); return; }
             blinkIn -= seconds; blinkAge += seconds;
             if (blinkIn < 0) { blinkAge = 0; blinkIn = 1.6f + 3.8f * (float)dice.NextDouble(); }
             float lid = asleep ? 1 : blinkAge < .07f ? blinkAge / .07f : blinkAge < .12f ? 1 : Mathf.Clamp01(1 - (blinkAge - .12f) / .12f);

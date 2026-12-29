@@ -18,11 +18,23 @@ namespace SpaceDragon.FirstContact
                 paint.Textured(body + "_body.jpg", body + "_body_n.jpg", body + "_body_m.png", .9f),
                 paint.Textured(head + "_head.jpg", head + "_head_n.jpg", head + "_head_m.png", .92f, .8f)
             };
-            paul = new StoryRig("Paul", "paul.sdm", motion, parent, Skin("paul", "paul"), 11);
-            maria = new StoryRig("Maria", "maria.sdm", motion, parent, Skin("maria", "maria"), 23);
-            luke = new StoryRig("Luke", "luke.sdm", motion, parent, Skin("luke", "luke"), 37);
-            luna = new StoryRig("Luna", "luna.sdm", motion, parent, Skin("luna", "girl"), 41);
-            lyla = new StoryRig("Lyla", "luna.sdm", motion, parent, Skin("lyla", "girl"), 59);
+            StoryRig Actor(string name, string original, string head, int seed)
+            {
+                var id = name.ToLowerInvariant();
+                string model = "tripo_" + id;
+                // Older player data still has the original actors. Only pair a
+                // replacement mesh with the clothing order authored for it.
+                if (!StoryFiles.Has(model + ".sdm") || !StoryFiles.Has(model + ".wear"))
+                    return new StoryRig(name, original + ".sdm", motion, parent, Skin(id, head), seed);
+                var surface = paint.Textured(model + "_c.jpg", model + "_n.jpg", model + "_m.png", .78f, .72f);
+                return new StoryRig(name, model + ".sdm", motion, parent,
+                    new[] { surface, surface }, seed, model + ".wear");
+            }
+            paul = Actor("Paul", "paul", "paul", 11);
+            maria = Actor("Maria", "maria", "maria", 23);
+            luke = Actor("Luke", "luke", "luke", 37);
+            luna = Actor("Luna", "luna", "girl", 41);
+            lyla = Actor("Lyla", "luna", "girl", 59);
             all = new[] { paul, maria, luke, luna, lyla };
             paul.Gaits("m.idle", "m.stroll", "m.walk", "m.jog");
             luke.Gaits("m.idle2", "m.stroll", "m.walk", "m.run");

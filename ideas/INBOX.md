@@ -2391,3 +2391,18 @@ Paul, the space-dragon channel, 9:18 to 9:46 AM ET, with three walkthrough clips
 
 SD-190 · CONFIRMED (the room order in his note; fix the rooms to match the real house, iteratively) · Room sizes and the upstairs read from the clips PROPOSED · [House layout](../docs/plans/HOUSE_LAYOUT.md) · [Prompt 29](../docs/plans/astra/29-house-rooms-on-the-lenovo.md) · Routed: `src/game/home/blueprint.ts`, `ContactPlan.json`, the offline house film, master list FC-10. Next: the Lenovo walks the rebuilt plan; The Hum's one-floor stage gets the same order in its own pass; the three downstairs clips still in Drive.
 
+## December 29, 2026 · SD-190 · The Hum and the Tripo cast
+
+> not quite on the floor plan. the bed is directly behind the desk and downstairs the tv is on the ccorner of the wall and closer to the inside of the house is the sliding door to the outside.
+> theres no table in the kitchen
+> in the dining room/theatre room there sits an L couch with the shay on the side where the banister is and the 3 piece main facing the big TV on the wall
+
+> Lets get the actual rooms in The Hum to match the corrected floor plan too. Coordinate with the other sessions and builds and get me updated videos. Also, let’s use the better people from tripo. We will eventually plug in the real ones but I’d prefer upgraded visuals all around
+
+CONFIRMED for this chapter review. The [house plan](../docs/plans/HOUSE_LAYOUT.md) and [HOMECOMING report](../docs/reports/2026-12-29-floorplan/homecoming.md) connect the room corrections to the furnished set. Use the existing SD-176 characters pending the final cast. Exact measurements and finishes remain PROPOSED.
+
+## December 29, 2026 · SD-176 · Tripo performance in The Hum
+
+> Lets fix the collar clipping and make the Tripo characters’ movements and expressions more realistic. Coordinate with the other sessions and builds and get me updated videos.
+
+CONFIRMED for the existing chapter cast. [KINSHIP evidence and four videos](../docs/reports/2026-12-29-floorplan/kinship.md). The cast is temporary. No new likeness work.

@@ -133,6 +133,7 @@ namespace UnityEngine
         public Vector3 right => rotation * Vector3.right;
         public Vector3 up => rotation * Vector3.up;
         public Vector3 TransformPoint(Vector3 local) { World(out Vector3 at, out Quaternion turn, out Vector3 size); return at + turn * Vector3.Scale(size, local); }
+        public Vector3 TransformPoint(float x, float y, float z) => TransformPoint(new Vector3(x, y, z));
         public Vector3 TransformDirection(Vector3 local) => rotation * local;
         public Vector3 InverseTransformPoint(Vector3 world)
         {
@@ -265,6 +266,7 @@ namespace UnityEngine
         public void SetIndexBufferData<T>(List<T> data, int from, int to, int count, MeshUpdateFlags flags = 0) where T : struct { if (data is List<int> all) RawFaces = all.ToArray(); }
         public void SetSubMesh(int part, SubMeshDescriptor what, MeshUpdateFlags flags = 0) { if (!shown.TryGetValue(part, out var was) || was.indexStart != what.indexStart || was.indexCount != what.indexCount) Edition++; shown[part] = what; }
         public SubMeshDescriptor GetSubMesh(int part) => new SubMeshDescriptor(0, GetTriangles(part).Length);
+        public uint GetIndexCount(int part) => (uint)GetSubMesh(part).indexCount;
     }
 
     public class Renderer : Behaviour

@@ -49,32 +49,48 @@ export const walls: Segment[][] = [
   ],
 ];
 
-export const roomSpots: { name: string; at: Point }[][] = [
+// Label the side of the doorway the walker is on. Areas are [x1, d1, x2, d2]
+// in plan feet. The landing point alone can be closer through a wall.
+export const roomSpots: { name: string; at: Point; areas: Footprint[] }[][] = [
   [
-    { name: 'Kids playroom', at: [5, 5] }, { name: 'Kitchen', at: [5.5, 16] },
-    { name: 'Dining', at: [6.75, 27] }, { name: 'Theater room', at: [20.8, 30] },
-    { name: 'Entry', at: spawn }, { name: 'Stairs', at: stairs[0] }, { name: 'Powder room', at: [21, 37] },
-    { name: 'Garage', at: [18, 50] }, { name: 'Porch', at: goal },
+    { name: 'Kids playroom', at: [5, 5], areas: [[0,0,16,10.5],[10.25,10.5,16,14]] },
+    { name: 'Kitchen', at: [5.5, 16], areas: [[0,10.5,10.25,14],[0,14,16,21]] },
+    { name: 'Dining', at: [6.75, 27], areas: [[0,21,12,32]] },
+    { name: 'Theater room', at: [23.7, 29], areas: [[12,21,28,34]] },
+    { name: 'Entry', at: spawn, areas: [[0,32,12,41]] },
+    { name: 'Stairs', at: stairs[0], areas: [[12,34,19,41],[24,34,28,41]] },
+    { name: 'Powder room', at: [21, 37], areas: [[19,34,24,41]] },
+    { name: 'Garage', at: [18, 50], areas: [[8,41,28,60]] },
+    { name: 'Porch', at: goal, areas: [[16,8,38,21]] },
   ],
   [
-    { name: 'Primary bedroom', at: [6, 5] }, { name: 'Walk-in closet', at: [5.5, 13] },
-    { name: 'Primary bath', at: [5.5, 17.5] }, { name: 'Hall', at: [13, 16] },
-    { name: 'Loft playroom', at: [11, 26] }, { name: 'Kids bath', at: [21, 25.5] },
-    { name: 'Laundry', at: [19, 30.5] },
-    { name: 'Girls bedroom', at: [7.5, 36] }, { name: 'Luke bedroom', at: [22, 47] },
-    { name: 'Stairs', at: stairs[1] },
+    { name: 'Primary bedroom', at: [9, 5.6], areas: [[0,0,16,11]] },
+    { name: 'Walk-in closet', at: [5.5, 13], areas: [[0,11,10,15]] },
+    { name: 'Primary bath', at: [5.5, 17.5], areas: [[0,15,10,21]] },
+    { name: 'Hall', at: [13, 16], areas: [[10,11,16,21]] },
+    { name: 'Loft playroom', at: [11, 26], areas: [[0,21,17,30]] },
+    { name: 'Kids bath', at: [21, 25.5], areas: [[17,21,28,28],[23,28,28,33]] },
+    { name: 'Laundry', at: [19, 30.5], areas: [[17,28,23,33]] },
+    { name: 'Girls bedroom', at: [7.5, 36], areas: [[0,30,12,41]] },
+    { name: 'Luke bedroom', at: [22, 47], areas: [[8,41,28,51],[19,39,28,41]] },
+    { name: 'Stairs', at: stairs[1], areas: [[12,30,17,33],[12,33,19,41]] },
   ],
 ];
 
+// The last of the three seats extends toward the TV, beside the stair rail.
+export const sectional: Footprint = [15.75, 23, 18.65, 32];
+export const chaise: Footprint = [sectional[2], 29, 21.5, sectional[3]];
+export const desk: Footprint = [13.9, 3.2, 16, 8];
+export const deskDepth = (desk[1] + desk[3]) / 2;
 export const furnishings: Footprint[][] = [
   [
-    // Kids' play table, cabinets, island, dining table, theater sofa, coffee table, big TV, vanity
-    [2, 1.5, 7, 4], [0, 10.5, 2.25, 21], [7.25, 12, 10.25, 18.25], [1.75, 23.5, 4.75, 30],
-    [16, 31.5, 24, 33.75], [17.5, 26, 22, 28], [26, 24, 28, 29], [19.5, 39.25, 24, 41],
+    // Playroom TV console, cabinets, island, dining table, sectional, coffee table, theater TV console, vanity
+    [14.45, .65, 15.75, 4.65], [0, 10.5, 2.25, 21], [7.25, 12, 10.25, 18.25], [1.75, 23.5, 4.75, 30],
+    sectional, [20.5, 25, 22.5, 27.75], [26, 23.5, 27.75, 31.5], [19.5, 39.25, 24, 41],
   ],
   [
     // Primary bed, primary tub, loft sofa, kids' vanity, girls' bed, Luke's bed
-    [0.5, 1, 5, 7.5], [0, 15.5, 2.5, 20.5], [1, 22, 3.5, 28], [18, 21, 23, 23],
+    [.5, deskDepth - 2.8, 7, deskDepth + 2.8], [0, 15.5, 2.5, 20.5], [1, 22, 3.5, 28], [18, 21, 23, 23],
     [0.5, 32, 4, 39], [23.5, 42, 27.5, 49],
   ],
 ];
@@ -83,26 +99,28 @@ export const furnishings: Footprint[][] = [
  * furnishing list, whose order determines the construction of the large pieces. */
 export const secondaryBlockers: Footprint[][] = [
   [
-    // Breakfast and dining chairs, desk chair, half-bath toilet
-    [0.94, 2.07, 2.24, 3.43], [6.76, 2.07, 8.06, 3.43],
+    // Dining chairs, chaise and powder-room toilet
     [0.69, 24.07, 1.99, 29.43], [4.51, 24.07, 5.81, 29.43],
-    [24.87, 25.82, 26.17, 27.18], [21.77, 34.27, 23.23, 36.19],
+    chaise, [21.77, 34.27, 23.23, 36.19],
     // Porch seating, tool bench and bikes
     [19.95, 9.26, 22.05, 11.3], [22.95, 9.26, 25.05, 11.3],
     [29.95, 9.26, 32.05, 11.3], [32.95, 9.26, 35.05, 11.3],
     [18.6, 41.33, 26.6, 43.19], [9.11, 45.72, 10.89, 50.28], [9.11, 50.72, 10.89, 55.28],
     // Plant pots
-    [13.83, 1.12, 14.83, 2.12], [0.85, 31.6, 1.85, 32.6], [2.5, 38, 3.5, 39],
+    [0.85, 31.6, 1.85, 32.6], [2.5, 38, 3.5, 39],
     [35.36, 9.22, 36.64, 10.5], [35.5, 18.76, 36.5, 19.76],
   ],
   [
     // Double vanity, toilets, kids' tub and loft table
-    [4, 19.3, 9.5, 21], [8.3, 15.2, 9.8, 16.9], [24.89, 30.28, 26.35, 32.2],
+    [4, 18.94, 9.5, 21], [8.3, 15.2, 9.8, 16.9], [24.89, 30.28, 26.35, 32.2],
     [25.5, 21.2, 28, 26.5], [6.16, 22.72, 9.12, 25.68],
     // Work corner desk, closet rods, loft homework nook and stacked washer
-    [13.9, 3.2, 16, 8], [8.4, 11.2, 10, 15], [5, 28.8, 11, 30], [21.2, 28.2, 23, 30.4],
+    desk, [13.25, deskDepth - .68, 14.55, deskDepth + .68],
+    [8.4, 11.2, 10, 15], [5, 28.8, 11, 30], [21.2, 28.2, 23, 30.4],
+    // Laundry bifolds parked against the ends of the opening
+    [17, 28, 18, 28.26], [17, 31.74, 18, 32],
     // Bedside tables and plant pots
-    [5.82, 1.39, 7.28, 2.85], [4.63, 33.03, 6.09, 34.49], [21.29, 42.45, 22.75, 43.91],
+    [.87, .85, 2.33, 2.31], [4.63, 33.03, 6.09, 34.49], [21.29, 42.45, 22.75, 43.91],
     [13.8, 1.3, 14.8, 2.3], [13.76, 22.6, 14.76, 23.6], [9.41, 47.5, 10.41, 48.5],
   ],
 ];

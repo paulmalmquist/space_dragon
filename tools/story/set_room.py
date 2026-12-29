@@ -156,8 +156,8 @@ def kitchen_and_beyond(wall,linen,ceil,tile,walnut,walnut2,oak,brass,steel,black
     cushion('base',-16.05,F+.21,.9,2.5,.34,.95); cushion('back',-16.05,F+.62,1.27,2.5,.48,.22)
     for k in range(3): cushion('seat',-17.0+k*.8,F+.45,.86,.78,.14,.78)
     cushion('arm',-14.72,F+.36,.9,.18,.58,.95)
-    cushion('cbase',-16.88,F+.21,-.22,.95,.34,1.3); cushion('cback',-17.25,F+.62,-.22,.22,.48,1.3); cushion('cseat',-16.83,F+.45,-.24,.78,.14,1.24)
-    cushion('carm',-16.88,F+.36,-.95,.95,.58,.18)
+    cushion('cbase',-16.88,F+.21,-.22,.95,.34,1.3); cushion('cback',-17.25,F+.4692,-.22,.22,.3552,1.3); cushion('cseat',-16.83,F+.45,-.24,.78,.14,1.24)
+    # Leave the foot of the chaise open next to the banister.
     fit('throw_pillows_01',-15.6,F+.52,1.08,180,h=.42,prefix='far.')
     fit('modern_coffee_table_01',-15.85,F,-.55,0,h=.40,prefix='far.')
     fit('potted_plant_02',-14.75,F,-2.55,40,h=.95,prefix='far.')
@@ -207,7 +207,8 @@ def build():
     for sgn in (-1,1): box('crown',linen,-4,2.55,2.86*sgn,6.9,.085,.08,bevel=.025,seg=3)
     box('baseboard.s',linen,-4,F+.062,-2.885,6.9,.124,.03); box('baseboard.n',linen,-4,F+.062,2.885,6.9,.124,.03)
     kitchen_and_beyond(wall,linen,ceil,tile,walnut,walnut2,oak,brass,steel,black,screen,navy,ivory,gran,mist,white,cocoa)
-    # --- the playroom's wall: the smaller TV (the stream, the signal and the map play on it), toy shelves either side
+    # Keep the screen, console and laptop in a single local frame. StoryNight adds the sliding doors beside them.
+    existing=set(bpy.context.scene.objects)
     box('tv.back',black,-4,1.44,2.872,1.27,.75,.045,bevel=.008,seg=2); box('tv.glass',screen,-4,1.44,2.848,1.22,.70,.004,bevel=0)
     box('tv.mount',steel,-4,1.44,2.893,.40,.30,.012,bevel=0)
     box('console',white,-4,F+.24,2.69,1.9,.48,.40,bevel=.01); box('console.top',walnut,-4,F+.495,2.69,1.94,.03,.42,bevel=.006)
@@ -218,15 +219,24 @@ def build():
     box('laptop.base',steel,-4.55,F+.519,2.62,.34,.016,.23,yaw=12,bevel=.004); box('laptop.keys',black,-4.55,F+.528,2.61,.29,.002,.13,yaw=12,bevel=0)
     box('laptop.lid',steel,-4.575,F+.635,2.735,.34,.23,.012,yaw=12,tilt=0,pitch=-14,bevel=.004); box('laptop.glass',screen,-4.573,F+.636,2.727,.31,.20,.002,yaw=12,pitch=-14,bevel=0)
     tube('laptop.cable',black,[(-4.40,F+.52,2.70),(-4.30,F+.50,2.80),(-4.2,.85,2.87),(-4.1,1.15,2.875)],.004)
+    bpy.context.view_layer.update()
+    corner=Matrix.Translation(P(-.77,0,1.96)) @ Matrix.Rotation(-math.pi/2,4,'Z')
+    for o in set(bpy.context.scene.objects)-existing:
+        # Transform mesh vertices in local space to retain the laptop's slight yaw under the narrower console scale.
+        move=corner @ Matrix.Diagonal((1 if o.name.startswith('tv.') else .91,1,1,1)) @ Matrix.Translation(-P(-4,0,2.9))
+        if o.type=='MESH':
+            o.data=o.data.copy()
+            o.data.transform(o.matrix_world.inverted() @ move @ o.matrix_world)
+        else:
+            o.matrix_world=move @ o.matrix_world
     shelves=[]
-    for cx in (-6.15,-1.85):
+    for cx in (-6.15,-3.29):
         shelves+=fit('wooden_display_shelves_01',cx,F,2.70,180,h=1.32)
-    toys(cx_list=(-6.15,-1.85),walnut=walnut,brass=brass)
+    toys(cx_list=(-6.15,-3.29),walnut=walnut,brass=brass)
     box('frame.l',linen,-5.6,1.96,2.875,.36,.46,.025,bevel=.004); box('art.l',mat('art.l',rough=.8,texpath=W+'rug/',scale=.4,box=True),-5.6,1.96,2.861,.30,.40,.004,bevel=0)
-    box('frame.r',linen,-2.4,1.96,2.875,.36,.46,.025,bevel=.004); box('art.r',mat('art.r','#e8b44c',.8),-2.4,1.96,2.861,.30,.40,.004,bevel=0)
-    # the play table and its two little chairs, where a desk used to be
-    playtable(-5.85,1.25,white=white)
-    prop('dining_chair_02',-4.42,F,.26,180-8,1.0)                 # pulled over from the kitchen
+    box('frame.r',linen,-3.84,1.96,2.875,.36,.46,.025,bevel=.004); box('art.r',mat('art.r','#e8b44c',.8),-3.84,1.96,2.861,.30,.40,.004,bevel=0)
+    # Keep the kitchen approach open and angle the borrowed chair toward the corner.
+    prop('dining_chair_02',-4.564,F,.098,49,1.0)                 # pulled over from the kitchen
     # --- sofa side
     prop('/home/claude/together/assets/game/night-shift/v1/sofa/lod0.gltf',-4.62,F,-1.98,0,.72)
     rug=box('rug',mat('rug',rough=.95,texpath=W+'rug/',scale=1,box=False,bump=.9,sheen=.4),-4,F+.008,-.42,3.6,.018,1.80,bevel=.006); 
@@ -248,10 +258,12 @@ def build():
     spots=[(-1.18,F,2.13,4,1.42,'books'),(-1.80,F,2.08,-3,1.36,'kitchen'),(-2.42,F,2.11,7,1.30,'misc'),(-1.22,None,2.12,-8,1.30,'photos'),(-1.86,None,2.10,6,1.22,'luke'),(-1.25,None,2.15,12,1.12,'girls'),(-6.95,F,2.06,3,1.40,'books'),(-6.92,None,2.08,-9,1.28,'girls'),(-6.35,F,2.02,-6,1.25,'kitchen'),(-6.98,F,1.40,92,1.25,'misc'),(-1.05,F,1.50,85,1.22,'luke')]   # in front of the toy shelves
     stack=[]
     for x,y,z,yaw,k,lab in spots:
+        if x < -6 or lab=='girls': continue
+        x-=1.44
         if y is None: y=max([t for a,b,t in stack if abs(a-x)<.35 and abs(b-z)<.35] or [F])
         carton(x,y,z,yaw,k); top=y+.342*k; stack.append((x,z,top)); a=math.radians(yaw); depth=.262*k if abs(yaw)<45 else .197*k
         if abs(yaw)<45: label(L[lab],x-math.sin(a)*(depth+.004)+rnd.uniform(-.03,.03),y+.17*k,z-math.cos(a)*(depth+.004),yaw,.27,rnd.uniform(-5,5))
-    prop('hanging_picture_frame_02',-2.95,F+.0,2.36,180,1.0,drop=('glass',),pitch=-12)
+    prop('hanging_picture_frame_02',-4.39,F+.0,2.36,180,1.0,drop=('glass',),pitch=-12)
     prop('potted_plant_01',-1.10,F,-2.28,40,.92)
     prop('wicker_basket_01',-6.75,F,-.95,70,1.35); prop('football',-6.72,F+.10,-.97,20,.75,pick=['football_inflated']) 
     prop('rubber_duck_toy',-5.95,F,.12,110,.42)
@@ -265,7 +277,7 @@ def lights(night=False):
         area(-10.0,2.5,.2,-10.0,0,.2,1.6,1.4,(1,.80,.58),55,'kitchen'); area(-15.4,2.5,-.4,-15.4,0,-.4,1.0,1.0,(1,.74,.5),14,'theater')
         for px in (-10.15,-9.25): point(px,1.83,.72,(1,.74,.46),9,.04,'pendant')
         point(-13.4,2.05,-.7,(1,.72,.45),22,.12,'chandelier')
-        area(-4,1.44,2.83,-4,1.2,-3,1.18,.66,(.52,.74,1),7,'screen',150)
+        area(-.84,1.44,1.96,-4.4,1.2,.2,1.18,.66,(.52,.74,1),7,'screen',150)
         point(.75,2.45,.55,(1,.70,.42),16,.10,'porch'); area(-3.9,2.5,-.2,-3.9,0,-.2,4.5,3.2,(1,.74,.48),34,'bounce')
 if __name__=='__main__':
     a=sys.argv[sys.argv.index('--')+1:]

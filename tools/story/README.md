@@ -1,5 +1,9 @@
 # The story's workshop
 
+For the current [HOMECOMING](../../docs/reports/2026-12-29-floorplan/homecoming.md) cast, keep the original chapter models and suits as rig and clothing references. From the checkout root, run `python -B tools/story/tripo_cast.py`, then `python -B tools/story/tripo_wardrobe.py`, then `python -B tests/test_story_tripo.py`. These steps read the project’s [existing Tripo exports](../../assets/game/characters/tripo-v1/PROVENANCE.json), NumPy, SciPy and Pillow. They rebuild only the `tripo_*` chapter files. Regenerate the wardrobe after changing a skin or any expression topology. For a geometry-only change, `--wear-only` skips reprocessing the materials.
+
+The Blender room source now places the smaller TV at the yard corner. To see the bedroom, sliding door, lining and working TV, run The Hum in the player. The standalone Blender and `-storyShots` views omit chapter-built details.
+
 Makes every file in `unity/SpaceDragon/StoryData` for [chapter one](../../docs/engineering/THE_HUM.md). Runs on Linux with no Unity. [Sources and licenses](../../unity/SpaceDragon/StoryData/NOTICE.md).
 
 The scripts expect one working folder, `/home/claude/story`, with `tools`, `cfg`, `work` and `out` inside. To use another, change that path in the scripts first. They also need Blender 4.3 as `blender`, and Python with `numpy`, `opencv-python`, `pillow`, `scipy`, `xatlas`, `soundfile`, `soxr`, `kokoro-onnx`, `pyworld` and `cairocffi`.

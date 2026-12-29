@@ -94,7 +94,9 @@ namespace SpaceDragon.FirstContact
                 walkHeading = Mathf.Atan2(heading.x, heading.z) * Mathf.Rad2Deg;
                 walk.Move(heading.x * 6.9f * seconds, -heading.z * 6.9f * seconds);
             }
-            if (!movement.SmoothFollow) home.FramePlan(walk, walkYaw, walkPitch, walkHeading, walkWide);
+            // FromBedroom runs before the gameplay controller and its LateUpdate exist.
+            if (movement == null || !movement.SmoothFollow)
+                home.FramePlan(walk, walkYaw, walkPitch, walkHeading, walkWide);
         }
 
         private GUIStyle walkTitle, walkGuide;
