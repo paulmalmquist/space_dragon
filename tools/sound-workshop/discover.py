@@ -126,7 +126,8 @@ def kenney():
     found = []
     for url in KENNEY_PAGES:
         text = get(url)
-        zips = sorted(set(re.findall(r'href="([^"]+\.zip)"', text)))
+        # The download link may sit in single or double quotes, or inside a data attribute.
+        zips = sorted(set(re.findall(r"[\"']([^\"' ]+\.zip)[\"']", text)))
         license_text = "CC0" if re.search(r"Creative Commons CC0|CC0", text) else "unknown"
         found.append({"source": "Kenney", "page": url, "files": [urllib.parse.urljoin(url, z) for z in zips],
                       "license": license_text, "open": license_text == "CC0"})
@@ -138,8 +139,21 @@ def main(path):
     os.makedirs(os.path.dirname(path), exist_ok=True)
     # DISCOVER may narrow a run: "commons: <words>" lines search only those words on Commons.
     marker = os.path.join(os.path.dirname(os.path.abspath(__file__)), "DISCOVER")
-    asked = [l.split(":", 1)[1].strip() for l in open(marker, encoding="utf-8") if l.startswith("commons:")] if os.path.exists(marker) else []
-    if asked:
+    lines = [l.strip() for l in open(marker, encoding="utf-8")] if os.path.exists(marker) else []
+    asked = [l.split(":", 1)[1].strip() for l in lines if l.startswith("commons:")]
+    # "set: <name>" sends a run to assets/source/audio/open-<name>/ and lets "oga:", "oga-page:" and
+    # "kenney:" lines choose OpenGameArt searches, pages and Kenney packs for that set (SD-186 combat set).
+    chosen = [l.split(":", 1)[1].strip() for l in lines if l.startswith("set:")]
+    if chosen:
+        COMMONS_QUERIES[:] = asked
+        OGA_SEARCHES[:] = [l.split(":", 1)[1].strip() for l in lines if l.startswith("oga:")]
+        OGA_PAGES[:] = [l.split(":", 1)[1].strip() for l in lines if l.startswith("oga-page:")]
+        KENNEY_PAGES[:] = [l.split(":", 1)[1].strip() for l in lines if l.startswith("kenney:")]
+        path = path.replace("open-flight", "open-" + chosen[0])
+        os.makedirs(os.path.dirname(path), exist_ok=True)
+        result = {"made": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "set": chosen[0], "commons": commons(),
+                  "opengameart": opengameart(), "kenney": kenney()}
+    elif asked:
         COMMONS_QUERIES[:] = asked
         result = {"made": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "commons": commons(), "opengameart": [], "kenney": []}
         path = path.replace(".json", "-commons.json")
