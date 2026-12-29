@@ -11,10 +11,12 @@ namespace SpaceDragon.FirstContact
         private static Vector3 Bed => new Vector3(-1.32f, .083f, -.92f);
         private Transform blanket;
         private float coreGlow = 1, coreHum;
+        private float settling;
 
         /// <summary>The Core, tucked in by the back door.</summary>
         private void TuckIn(bool on)
         {
+            settling = 0;
             if (blanket == null) { blanket = props.Make("blanket", stage); foreach (var part in blanket.GetComponentsInChildren<Transform>()) part.gameObject.layer = StoryLook.Actors; }
             blanket.gameObject.SetActive(on);
             foreach (var petal in petals) petal.gameObject.SetActive(!on);
@@ -30,6 +32,10 @@ namespace SpaceDragon.FirstContact
         {
             float t = (float)clock, breathe = .72f + .28f * Mathf.Sin(t * 1.25f), g = coreGlow * breathe;
             heart.localRotation = Quaternion.Euler(0, t * 14, 0); ringA.localRotation = Quaternion.Euler(t * 20, t * 7, 20); ringB.localRotation = Quaternion.Euler(70, t * -15, t * 11);
+            // The outer band settles upright under her palm so its high
+            // point stays at a constant height even when the player waits.
+            if (settling > 0)
+                ringB.localRotation = Quaternion.Slerp(ringB.localRotation, Quaternion.Euler(90, 0, 0), settling);
             heartPaint.SetColor("_EmissionColor", Color.Lerp(Ice, Color.white, .35f) * (3.2f * g)); bowlPaint.SetColor("_EmissionColor", Ice * (1.6f * g));
             look.Lamp("pod", heart.position + Vector3.up * .20f, new Color(.34f, .62f, 1), .85f * g, 3.2f);
             fx.Glow(heart.position, .34f, Ice * (.10f * g));
@@ -149,7 +155,7 @@ namespace SpaceDragon.FirstContact
             Push(new View(new Vector3(-1.05f, .78f, .72f), new Vector3(-2.35f, .42f, -.42f), 46), new View(new Vector3(-.98f, .70f, .42f), new Vector3(-1.85f, .36f, -.60f), 44), 6);
             Fade(0, 1.2f);
             yield return Wait(.6f);
-            yield return Walk(luna, -1.66f, -.71f, .75f, Bed);
+            yield return Walk(luna, -1.60f, -.765f, .75f, Bed);
             luna.Play("f.crouch", .5f);
             yield return Wait(.6f);
             luna.lean = new Vector3(20, 0, 0);
@@ -157,8 +163,10 @@ namespace SpaceDragon.FirstContact
             // Place the wrist a palm length back from the top of the ring.
             // Keep contact between taps instead of restarting from the idle clip.
             Vector3 toward = new Vector3(.85f, 0, -.53f);
-            Vector3 touch = heart.position - toward * .075f + Vector3.up * .148f;
-            luna.right.hand = luna.HandTurn(false, toward - Vector3.up * .12f, Vector3.down);
+            Vector3 touch = heart.position - toward * .045f + Vector3.up * .157f;
+            luna.right.hand = luna.HandTurn(false, toward, Vector3.down);
+            luna.right.tied = .94f;
+            Go(Over(.42f, t => settling = Ease(t)));
             luna.right.speed = 9;
             luna.right.gripGoal = .12f;
             luna.right.To(touch + Vector3.up * .057f);
@@ -177,6 +185,7 @@ namespace SpaceDragon.FirstContact
                 yield return Over(.275f, t => luna.right.To(touch + Vector3.up * ((lift - .009f) * Ease(t))));
             }
             CheckChapterTake();
+            Go(Over(.82f, t => settling = 1 - Ease(t)));
             luna.right.gripGoal = 0; luna.right.speed = 5; luna.right.Rest();
             luna.Feel("smile", .8f); luna.Feel("blinkL", .35f); luna.Feel("blinkR", .35f);
             After(.38f, () => { luna.Feel("blinkL", 0); luna.Feel("blinkR", 0); });
