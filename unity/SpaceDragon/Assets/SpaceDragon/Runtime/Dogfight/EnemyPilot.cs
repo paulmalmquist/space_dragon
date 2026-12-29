@@ -85,6 +85,11 @@ namespace SpaceDragon.Dogfight
             TargetProgress = Motion = telegraph = holdoff = shotWarning = burstTimer = VisualBank = VisualBob = 0;
             cooldown = .9f + Id * .4f; BurstRemaining = ShotSerial = LockBreaks = observedRollSerial = 0; Eligible = false;
         }
+        internal void PursueFold(Vector3 delta)
+        {
+            Position += delta;
+        }
+
         public void BreakLock()
         {
             TargetProgress = telegraph = shotWarning = 0; Eligible = false;
