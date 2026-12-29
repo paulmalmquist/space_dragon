@@ -51,7 +51,7 @@ namespace SpaceDragon.Dogfight
 
         void LateUpdate() => Refresh(false);
 
-        void Refresh(bool initial)
+        internal void Refresh(bool initial = false)
         {
             float projection = .5f / Mathf.Tan(view.fieldOfView * .5f * Mathf.Deg2Rad);
             Vector3 eye = view.transform.position;
