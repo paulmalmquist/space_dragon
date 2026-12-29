@@ -71,7 +71,9 @@ namespace SpaceDragon.FirstContact.Tests
                 int common = 0;
                 for (int i = 0; i < lower.Length; i++)
                 {
-                    if (!anchor.TryGetValue(cloth.uv[i], out int j) || (lower[i] - upper[j]).sqrMagnitude > 1e-8f) continue;
+                    if (!anchor.TryGetValue(cloth.uv[i], out int j)) continue;
+                    Assert.That(lower[i], Is.EqualTo(upper[j]), id);
+                    Assert.That(cloth.boneWeights[i], Is.EqualTo(face.boneWeights[j]), id);
                     Assert.That(cloth.colors32[i], Is.EqualTo(actual[j]), id);
                     Assert.That(cloth.normals[i], Is.EqualTo(face.normals[j]), id);
                     Assert.That(cloth.tangents[i], Is.EqualTo(face.tangents[j]), id);

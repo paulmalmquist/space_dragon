@@ -77,6 +77,8 @@ namespace SpaceDragon.Family
             var tangents = clothes.tangents;
             var headNormals = head.normals;
             var headTangents = head.tangents;
+            var weights = clothes.boneWeights;
+            var headWeights = head.boneWeights;
             var uv = clothes.uv;
             var points = clothes.vertices;
             var colors = new Color32[points.Length];
@@ -88,14 +90,22 @@ namespace SpaceDragon.Family
                 float neck = Mathf.SmoothStep(0, 1, (p.y + 295) / 80)
                     * Mathf.SmoothStep(0, 1, (125 - Mathf.Abs(p.x)) / 56);
                 colors[i] = new Color32(255, 0, (byte)Mathf.RoundToInt(255 * neck), 255);
-                if (seam.TryGetValue(uv[i], out int j) && (top[j] - points[i]).sqrMagnitude < .000004f)
+                // These are the same original vertices in two index buffers.
+                // The jaw fit can move them and change their neck weights.
+                // Copy both, so a head turn cannot pull the two edges apart.
+                if (seam.TryGetValue(uv[i], out int j) && (top[j] - points[i]).sqrMagnitude < .000625f)
                 {
+                    points[i] = top[j];
+                    weights[i] = headWeights[j];
                     colors[i] = light[j];
                     normals[i] = headNormals[j];
                     tangents[i] = headTangents[j];
                 }
-                points[i] = p;
             }
+            clothes.vertices = points;
+            clothes.boneWeights = weights;
+            clothes.RecalculateBounds();
+            for (int i = 0; i < points.Length; i++) points[i] = figure.PortraitPoint(points[i]);
             clothes.normals = normals;
             clothes.tangents = tangents;
             clothes.colors32 = colors;

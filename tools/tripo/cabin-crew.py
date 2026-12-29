@@ -9,10 +9,10 @@ SCC1 carries the fully dressed chapter actors with their original skeleton,
 suit palette and textures. It restores jaw profiles from the same checkout's
 Tripo v1 meshes, adjusts skinning and facial normals, fits the eyes and tucks
 the suit neck insert beneath the animated seal. Expression channels are kept.
-The six shared suit maps live once in paul.bytes. No motion clips are packed.
+The six shared suit maps live once in paul.bytes. Travel uses an exact SDA2 subset.
 HOM1 contains only the body, reveal and speech differences needed by The Hum.
 Each sidecar is bound to the exact SCC1 bytes it extends by SHA-256.
-Use --lighting for a separate visibility pass on the packed SCC1 actors.
+Use --all to include visibility in the same run, or --lighting to bake it alone.
 This requires Pillow and embreex 4.4.0.post1 alongside NumPy.
 """
 import argparse
@@ -440,26 +440,32 @@ def travel_clips(motion):
     return header + struct.pack("<i", len(clips)) + b"".join(clips)
 
 
+def lighting(check):
+    from cabin_visibility import bake
+    for name in SOURCE:
+        if name == "common":
+            continue
+        data = bake(name, (DEST / (name + ".bytes")).read_bytes(), Reader)
+        path = DEST / (name + ".light.bytes")
+        if check:
+            if path.read_bytes() != data:
+                raise ValueError(f"Stale lighting for {name}")
+        else:
+            path.write_bytes(data)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("story_data", type=Path, nargs="?", default=DATA)
     parser.add_argument("--verify-kinship", action="store_true",
                         help="require the pinned KINSHIP 29bf6206 source hashes")
-    parser.add_argument("--lighting", action="store_true", help="bake only the separate light streams")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--all", action="store_true", help="refresh or check all cast and lighting outputs")
+    mode.add_argument("--lighting", action="store_true", help="bake only the separate light streams")
     parser.add_argument("--check", action="store_true", help="verify existing exports without writing")
     args = parser.parse_args()
     if args.lighting:
-        from cabin_visibility import bake
-        for name in SOURCE:
-            if name == "common":
-                continue
-            data = bake(name, (DEST / (name + ".bytes")).read_bytes(), Reader)
-            path = DEST / (name + ".light.bytes")
-            if args.check:
-                if path.read_bytes() != data:
-                    raise ValueError(f"Stale lighting for {name}")
-            else:
-                path.write_bytes(data)
+        lighting(args.check)
         return
     shared = source(args.story_data, "common", [p+s for p in ("weave", "armor") for s in MAPS],
                     args.verify_kinship)
@@ -483,6 +489,9 @@ def main():
             if args.check:
                 raise ValueError(f"Missing or stale export: {path}")
             path.write_bytes(data)
+
+    if args.all:
+        lighting(args.check)
 
 
 if __name__ == "__main__":

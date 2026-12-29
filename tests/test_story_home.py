@@ -46,7 +46,7 @@ class StoryHomeTest(unittest.TestCase):
         original = DATA / ("tripo_" + name)
         shared = (CREW / (name + ".bytes")).read_bytes()
         cabin = Packed(shared)
-        home = Packed((CREW / (original.stem.removeprefix("tripo_") + ".home.bytes")).read_bytes())
+        home = Packed((CREW / (name + ".home.bytes")).read_bytes())
         self.assertEqual(home.read(4), b"HOM1")
         self.assertEqual(home.read(32), hashlib.sha256(shared).digest())
         self.assertEqual(cabin.read(4), b"SCC1")
@@ -73,6 +73,14 @@ class StoryHomeTest(unittest.TestCase):
         body = sorted(set(skin.indices()))
         self.assertEqual(skin.label(), "head")
         head = sorted(set(skin.indices()))
+        # Runtime matches the edges by their unmodified atlas coordinates.
+        # Ensure every match is the very same source point, even after a re-export.
+        def uv_key(i):
+            return fields[3][8*i:8*i+8]
+        anchors = {uv_key(i): i for i in head}
+        seam = {i for i in body if uv_key(i) in anchors}
+        self.assertEqual(seam, set(head).intersection(body))
+        self.assertTrue(all(anchors[uv_key(i)] == i for i in seam))
         self.assertEqual(home.count(), len(body))
         for size, stream in zip(WIDTHS, fields):
             expected = b"".join(stream[i * size:(i + 1) * size] for i in body)
