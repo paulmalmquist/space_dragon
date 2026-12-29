@@ -1,5 +1,7 @@
 # FLOORPLAN · House and The Hum · December 29, 2026
 
+**Follow-up** · [Updated films and verification](updates.md) cover the furniture revisions and both Hum fixes. The findings below describe the first pass.
+
 [Watch the three films and compare the ten views](https://github.com/paulmalmquist/space_dragon/tree/lenovo/results/docs/reports/clips/2026-12-29-FLOORPLAN) · [Prompt 29](../../plans/astra/29-house-rooms-on-the-lenovo.md) · SD-190 · FC-11
 
 **House passed. The Hum passed four of six visual checks.** The automatic chapter hides the kitchen behind the yard’s exterior wall. Dad reaches out, but no separate remote is visible. Keep the branch separate until those two checks are resolved.
