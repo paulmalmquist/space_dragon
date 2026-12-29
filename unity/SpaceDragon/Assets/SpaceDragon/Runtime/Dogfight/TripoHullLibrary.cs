@@ -145,6 +145,9 @@ namespace SpaceDragon.Dogfight
             return renderer;
         }
 
+        // Borrow the distant mesh only. The library retains ownership.
+        public Mesh ScannerMesh(EnemyRole role) => hulls.TryGetValue(role, out Hull hull) ? hull.meshes[2] : null;
+
         public GameObject Create(EnemyRole role)
         {
             var hull = hulls[role];

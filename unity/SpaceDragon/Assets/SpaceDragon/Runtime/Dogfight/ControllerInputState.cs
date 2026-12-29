@@ -21,6 +21,7 @@ namespace SpaceDragon.Dogfight
     {
         public Vector2 Steer, Aim;
         public float Throttle;
+        public int CockpitCycle;
         public int RollDirection, BankDirection, RepairChoice, MenuAction;
         public bool Fire, Zoom, Boost, Break, CenterAim, Missile, Breath, Assist, Wingman;
         public bool RepairSelector, TogglePause, RequestPause, Activity, ConnectionChanged;
@@ -143,6 +144,11 @@ namespace SpaceDragon.Dogfight
                     result.Fire = sample.RightTrigger >= triggerThreshold;
                     result.Missile = sample.West && !previous.West;
                     result.Breath = sample.North && !previous.North;
+                }
+                if (result.Zoom && sample.LeftShoulder != sample.RightShoulder)
+                {
+                    if (sample.LeftShoulder && !previous.LeftShoulder) result.CockpitCycle = -1;
+                    if (sample.RightShoulder && !previous.RightShoulder) result.CockpitCycle = 1;
                 }
                 if (result.Zoom && independentBank)
                     result.BankDirection = (sample.LeftShoulder ? 1 : 0) - (sample.RightShoulder ? 1 : 0);

@@ -145,6 +145,7 @@ namespace SpaceDragon.Dogfight
 
         void SpawnWave(EnemyRole[] specifiedRoles=null)
         {
+            cockpitTargets.ClearWave();
             ReleaseBlastHulls();
             foreach(var enemy in enemies){enemy.RoleVisual?.Dispose();Destroy(enemy.Visual.gameObject);}
             enemies.Clear();

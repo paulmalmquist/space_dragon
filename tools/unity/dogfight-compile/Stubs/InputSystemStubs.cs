@@ -37,7 +37,7 @@ namespace UnityEngine.InputSystem
         public Controls.KeyControl aKey, bKey, cKey, dKey, eKey, fKey, mKey, pKey, qKey, rKey, sKey, tKey, wKey, xKey, zKey;
         public Controls.KeyControl digit1Key, digit2Key, digit3Key, f1Key, f3Key;
         public Controls.KeyControl spaceKey, enterKey, escapeKey, tabKey, leftShiftKey, rightShiftKey;
-        public Controls.KeyControl leftBracketKey, rightBracketKey;
+        public Controls.KeyControl leftBracketKey, rightBracketKey, vKey, yKey, leftAltKey, rightAltKey;
         public Controls.KeyControl leftArrowKey, rightArrowKey, upArrowKey, downArrowKey;
     }
 

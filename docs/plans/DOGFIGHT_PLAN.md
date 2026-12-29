@@ -33,6 +33,8 @@ Confirmed by these words: the primary laser is a rapid single shot per press wit
 
 ## 2. The four views and switching
 
+**December 29 · [CANOPY](../reports/2026-12-29-canopy/README.md)** implements the chase and pilot-seat switch. Press V or R3. In the seat, the wheel and brackets pick contacts, Y toggles a tag and Alt with the wheel or brackets picks large-craft parts. Hold L2 with a shoulder to pick a ship, Triangle to tag or R3 to center aim. The panel shows actual recovery, charges and enemy front shields. A tagged launch can use both available charges if a second target earns lock. The tag damage bonus, heat, Maria's shield and station view below remain proposals. Deployment takes the pilot to suit flight and returns to chase.
+
 Paul's rule (CONFIRMED): **the cockpit is where the sophisticated combat is done, with multi-targeting and more information on the targets; the chase view is better for manoeuvring and seeing where the dragon is in its surroundings.** Each view has one job, so there's always a reason to switch.
 
 | View | Key (keyboard / pad) | Its job, and why you switch to it | Who flies the dragon |
@@ -135,7 +137,7 @@ The comeback (SONG) and "nothing can be lost" stay at every level: the dragon ca
 
 ## 8. Visual quality: what's on screen today, and the upgrade for each
 
-[SALVO comparisons](../reports/2026-12-28-orbit-depth/README.md) show the new chase sky, Earth, four Tripo enemy hulls and rock detail. Use `-orbitLegacy` to compare the earlier view. Close coastlines, the racer at 200 m and real star positions still need work. Cockpit and station views remain planned.
+[SALVO comparisons](../reports/2026-12-28-orbit-depth/README.md) show the new chase sky, Earth, four Tripo enemy hulls and rock detail. Use `-orbitLegacy` to compare the earlier view. Close coastlines, the racer at 200 m and real star positions still need work. CANOPY adds the pilot seat. The station view remains planned.
 
 The table records the baseline from the code and imported files on December 28 (evening). Each line is an upgrade with a source. Licences are fine; the repo is public (Paul, December 27 and 28).
 
@@ -149,7 +151,7 @@ The table records the baseline from the code and imported files on December 28 (
 | Sky: `nebula-sky.jpg` 2048 × 1024 over the whole sky | 5.7 pixels a degree, soft purple, no stars that hold up | **NASA SVS Deep Star Maps 2020** (8K or 16K cube, real star positions and Milky Way), the nebula kept as a faint layer | NASA Scientific Visualization Studio (public domain) |
 | Off-Earth planets (later worlds) | None in the Dogfight yet | Per-world planet built the same way from **Solar System Scope** maps or generated in Substance-like noise, chosen when each world is built | solarsystemscope.com (CC BY 4.0) |
 | Asteroids: generated rocks with one material | Fine at distance, plain up close | Megascans rock scans with a triplanar blend, three sizes | Fab / Megascans |
-| The cockpit view (new) | Doesn't exist | The cabin blockout (DR-02) gets a front window frame, the panel and the pilot's gauntlets in view; instruments as glowing glass, no flat HUD | Built here from the cabin plan, then Tripo props |
+| The cockpit view | [CANOPY](../reports/2026-12-29-canopy/README.md) | A 3D canopy, pilot gloves, two Tripo switchboxes and a panel with the selected ship and three target tracks | Original cockpit meshes, a Tripo rail and the distant enemy meshes |
 
 **Bar for "not lazy" (PROPOSED, checked by the screenshot judge and a blind vote):** no Unity primitive visible in any frame of the 64 s flight film; every enemy role has its own silhouette at 200 m; the Earth shows at least 15 pixels a degree from the chase view; stars stay points (no smear) at 60 fps.
 
@@ -162,7 +164,7 @@ The table records the baseline from the code and imported files on December 28 (
 
 1. **Now, outside Unity (done or running):** rapid laser (§1), this plan, five Tripo craft generating.
 2. **Next, outside Unity:** rules for the shield arcs and Maria's augment, the swarm clock and suit charge, the flyer dodge and countermeasures, the three repair puzzles, the power panel and the hyperspace rings, each a state class with tests (`dogfight-statetest`), switched off. Then the view switcher as a camera state with the M2 meter.
-3. **Lenovo, batched (Paul asked for fewer builds):** [prompt 26](astra/26-rapid-laser-and-enemy-craft.md) carries the laser and the Tripo craft for judging. The cockpit, cabin stations and flyer rules go in one later prompt, once their rules pass here.
+3. **Lenovo, batched (Paul asked for fewer builds):** [prompt 26](astra/26-rapid-laser-and-enemy-craft.md) carries the laser and the Tripo craft for judging. CANOPY implements the cockpit. Cabin stations and the remaining flyer rules wait for a later pass.
 
 ## What Paul may want to choose (short options)
 

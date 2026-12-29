@@ -4,7 +4,7 @@ using UnityEngine;
 namespace SpaceDragon.Dogfight
 {
     /// <summary>Compact cockpit instruments. All actions route through the encounter.</summary>
-    public sealed class DogfightHud : MonoBehaviour
+    public sealed partial class DogfightHud : MonoBehaviour
     {
         static readonly Color Cyan = new Color(.58f,.91f,.94f,.95f);
         static readonly Color Amber = new Color(1,.67f,.31f,.98f);
@@ -77,14 +77,18 @@ namespace SpaceDragon.Dogfight
                 }
                 // With the clarity switch off every block shows, in the original order.
                 clarity = encounter.Tuning.EnableHudClarity; mode = HudClarity.ModeFor(encounter.Comeback.Active, encounter.Dead);
-                if (Compact) DrawCompactInstruments();
-                if (Shows(HudElement.Canopy)) DrawCanopy();
-                if (Shows(HudElement.TargetShapes)) { if (clarity || Compact) DrawTargetsClear(Shows(HudElement.TargetWords)); else DrawTargets(); }
-                if (Shows(HudElement.TargetShapes)) DrawLargeCraft();
-                if (Shows(HudElement.Reticle)) DrawAim(); if (Shows(HudElement.Header)) DrawHeader(); if (Shows(HudElement.Warning)) DrawWarning();
-                if (Shows(HudElement.Radar)) DrawRadar(); if (Shows(HudElement.Systems)) DrawSystems(); if (Shows(HudElement.Wingman)) DrawWingman();
-                if (Shows(HudElement.Missiles)) DrawMissiles(); if (Shows(HudElement.Word)) DrawWord(); if (Shows(HudElement.FlightPanel)) DrawFlight();
-                if (Shows(HudElement.Toast) && !string.IsNullOrEmpty(encounter.Toast))
+                if (encounter.InstrumentsVisible && mode == HudMode.Flight) DrawCockpit();
+                else
+                {
+                    if (Compact) DrawCompactInstruments();
+                    if (Shows(HudElement.Canopy)) DrawCanopy();
+                    if (Shows(HudElement.TargetShapes)) { if (clarity || Compact) DrawTargetsClear(Shows(HudElement.TargetWords)); else DrawTargets(); }
+                    if (Shows(HudElement.TargetShapes)) DrawLargeCraft();
+                    if (Shows(HudElement.Reticle)) DrawAim(); if (Shows(HudElement.Header)) DrawHeader(); if (Shows(HudElement.Warning)) DrawWarning();
+                    if (Shows(HudElement.Radar)) DrawRadar(); if (Shows(HudElement.Systems)) DrawSystems(); if (Shows(HudElement.Wingman)) DrawWingman();
+                    if (Shows(HudElement.Missiles)) DrawMissiles(); if (Shows(HudElement.Word)) DrawWord(); if (Shows(HudElement.FlightPanel)) DrawFlight();
+                }
+                if (Shows(HudElement.Toast) && !string.IsNullOrEmpty(encounter.Toast) && (!encounter.InstrumentsVisible || encounter.Toast.Length>36))
                 { Panel(new Rect(width/2-270,130,540,36),Cyan,.45f); Text(new Rect(width/2-260,134,520,28),encounter.Toast,Cyan,center); }
                 if (encounter.Tactics.IsRepairing) DrawRepairProgress();
                 if (encounter.RepairSelectorOpen && !encounter.Paused && !encounter.Dead && !encounter.Comeback.Active) DrawRepairSelector();
@@ -236,6 +240,16 @@ namespace SpaceDragon.Dogfight
             else if (enemyLocked || acquired > .15f) { message = enemyLocked ? (UsingController?"ENEMY LOCK — L1 / R1 EVADE":"ENEMY LOCK  —  Q / E EVADE") : "ENEMY TRACKING  —  KEEP MOVING"; color = Amber; showLockProgress = true; }
             else if (warning == TacticalWarning.Caution && warningAge < 3) { message = UsingController?"SYSTEM CAUTION — HOLD SHARE / CREATE":"SYSTEM CAUTION  —  HOLD TAB TO INSPECT"; color = Amber; }
             else return;
+            if (encounter.InstrumentsVisible && showLockProgress)
+            {
+                var cue = ThreatBearing.Locate(encounter.Flight.Position,encounter.Flight.Rotation,null,tracker?.Position);
+                var strip = new Rect(width/2-155,32,310,39);
+                Fill(strip,Ink);
+                if (cue.Label!=null) DrawBearing(strip,cue,Amber);
+                Text(new Rect(strip.x+138,strip.y+7,163,26),enemyLocked?"ENEMY LOCK":"TRACKING",Amber,center);
+                Bar(new Rect(strip.x,strip.yMax-2,strip.width,2),enemyLocked?1:acquired,Amber);
+                return;
+            }
             var rect = new Rect(width/2-235,55,470,53); Panel(rect,color,.88f);
             // Keep the direction beside its instruction, clear of the aiming reticle.
             var bearing = clarity ? ThreatBearing.Locate(encounter.Flight.Position, encounter.Flight.Rotation,
@@ -285,8 +299,8 @@ namespace SpaceDragon.Dogfight
             Line(p+Vector2.down*7,p+Vector2.down*(size+8),color,1.4f);
             Fill(new Rect(p.x-1,p.y-1,2,2),color);
             if (encounter.Tactics.LockProgress > 0) Arc(p,30,-90,360*encounter.Tactics.LockProgress,Amber,2,16);
-            if (encounter.Tactics.HasConfirmedLock) Text(new Rect(p.x-85,p.y+38,170,24),UsingController?"SQUARE / MISSILE":"ENTER  /  MISSILE",Amber,center);
-            else if (encounter.Tactics.LockProgress > 0) Text(new Rect(p.x-85,p.y+38,170,24),"ACQUIRING",Amber,center);
+            if (!encounter.InstrumentsVisible && encounter.Tactics.HasConfirmedLock) Text(new Rect(p.x-85,p.y+38,170,24),UsingController?"SQUARE / MISSILE":"ENTER  /  MISSILE",Amber,center);
+            else if (!encounter.InstrumentsVisible && encounter.Tactics.LockProgress > 0) Text(new Rect(p.x-85,p.y+38,170,24),"ACQUIRING",Amber,center);
             var confirm = encounter.HitConfirm;
             if (confirm != null && confirm.Visible) DrawHitConfirm(p, confirm);
         }
@@ -353,7 +367,7 @@ namespace SpaceDragon.Dogfight
             {
                 var v = encounter.GameCamera.WorldToViewportPoint(world);
                 p = new Vector2(v.x * width, (1 - v.y) * height);
-                return v.z > 0 && v.x > .02f && v.x < .98f && v.y > .06f && v.y < .94f;
+                return v.z > 0 && v.x > .02f && v.x < .98f && v.y > (encounter.InstrumentsVisible ? .30f : .06f) && v.y < .94f;
             }
             Color gold = new Color(1, .82f, .3f, .98f);
             foreach (var part in craft.Parts)
@@ -619,7 +633,7 @@ namespace SpaceDragon.Dogfight
             if(UsingController)
             {
                 var padRect=new Rect(32,compact?322:98,compact?270:340,196);Panel(padRect,Cyan,.9f);
-                Text(new Rect(padRect.x+12,padRect.y+7,padRect.width-24,23),"LS FLY / RS AIM / R3 CENTER",Cyan,label);
+                Text(new Rect(padRect.x+12,padRect.y+7,padRect.width-24,23),"LS FLY / RS AIM / R3 VIEW",Cyan,label);
                 string[] controls={"R2 "+PrimaryLabel+" / L2 ZOOM","L1/R1 ROLL / L2+L1/R1 BANK","CROSS BOOST / CIRCLE TURN",
                     "SQUARE MISSILE / TRIANGLE BEAM","DPAD UP HELP / DOWN WINGMAN","OPTIONS PAUSE / FULL CONTROLS","DPAD LEFT / RIGHT THROTTLE"};
                 for(int i=0;i<controls.Length;i++)Text(new Rect(padRect.x+12,padRect.y+33+i*22,padRect.width-24,21),controls[i],Muted,small);
@@ -628,7 +642,7 @@ namespace SpaceDragon.Dogfight
             var r = new Rect(32,compact?322:98,compact?252:340,146);
             Panel(r,Cyan,.9f);
             Text(new Rect(r.x+12,r.y+7,r.width-24,23),"MOUSE: "+(encounter.MouseAimMode?"AIM":"FLY")+"  /  M SWITCH",Cyan,label);
-            Text(new Rect(r.x+12,r.y+33,r.width-24,21),"ARROWS FLY  /  WADZ AIM",Muted,small);
+            Text(new Rect(r.x+12,r.y+33,r.width-24,21),"ARROWS FLY  /  WADZ AIM  /  V VIEW",Muted,small);
             Text(new Rect(r.x+12,r.y+55,r.width-24,21),"LMB "+PrimaryLabel+"  /  RMB ZOOM",Muted,small);
             if (compact)
             {
@@ -711,10 +725,11 @@ namespace SpaceDragon.Dogfight
             }
             else if(UsingController)
             {
-                string[] controls={"PLAYSTATION / LS FLY / RS AIM / R3 CENTER","R2 "+PrimaryLabel+" / L2 ZOOM",
-                    "L1/R1 ROLL / L2 + L1/R1 BANK","CROSS BOOST / CIRCLE SHARP TURN","SQUARE MISSILE / TRIANGLE FIRE BEAM",
+                string[] controls={"LS FLY / RS AIM / L2+R3 CENTER / R3 COCKPIT","R2 "+PrimaryLabel+" / L2 ZOOM",
+                    "L1/R1 ROLL / CHASE   L2 + L1/R1 BANK","CROSS BOOST / CIRCLE SHARP TURN","SQUARE MISSILE / TRIANGLE FIRE BEAM",
                     "DPAD UP HELP / DPAD DOWN WINGMAN","DPAD LEFT / RIGHT THROTTLE","HOLD SHARE/CREATE + DPAD LEFT / UP / RIGHT",
-                    "REPAIR: HULL / PROPULSION / WEAPONS"};
+                    "REPAIR: HULL / PROPULSION / WEAPONS",
+                    "SEAT   L2 + L1/R1 PICK   /   L2 + TRIANGLE TAG"};
                 for(int i=0;i<controls.Length;i++)Text(new Rect(r.x+25,r.y+376+i*22,r.width-50,21),controls[i],i==0?Cyan:Muted,small);
             }
             else
@@ -724,8 +739,9 @@ namespace SpaceDragon.Dogfight
                 Text(new Rect(r.x+25,r.y+420,r.width-50,21),"SHIFT BOOST / Q/E ROLL / RMB+Q/E BANK / B TURN",Muted,small);
                 Text(new Rect(r.x+25,r.y+442,r.width-50,21),"ENTER MISSILE  /  SPACE BEAM  /  HOLD TAB REPAIR",Muted,small);
                 Text(new Rect(r.x+25,r.y+464,r.width-50,21),"T WINGMAN  /  F1 HELP  /  ESC PAUSE OR RESUME",Muted,small);
+                Text(new Rect(r.x+25,r.y+486,r.width-50,21),"V COCKPIT  /  WHEEL PICK  /  Y TAG  /  ALT + [ ] PARTS",Cyan,small);
             }
-            Text(new Rect(r.x+30,r.y+501+helpExtra,r.width-60,26),"Local lab. Campaign progress and family saves stay separate.",Muted,small);
+            Text(new Rect(r.x+30,r.y+508+helpExtra,r.width-60,26),"Local lab. Campaign progress and family saves stay separate.",Muted,small);
             if (soundCredit > 0)
                 Text(new Rect(r.x+25,r.y+526+helpExtra,r.width-50,22),"Flight sounds: Work With Sounds / T. Nilsson, Flixberry · CC BY 4.0 · edited",Muted,small);
             if (hasCredit)
