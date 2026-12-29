@@ -584,10 +584,12 @@ namespace SpaceDragon.Dogfight
             Text(new Rect(r.x+20,r.y+72,r.width-40,26),UsingController?"DPAD SELECT / CROSS ACTIVATE / CIRCLE BACK":encounter.Dead?"Recovery simulation / restart to fly again":"Simulation, repair and recharge timers are stopped",Muted,center);
             if (!encounter.Dead&&MenuButton(new Rect(r.x+65,r.y+115,370,43),"RESUME FLIGHT",0)) encounter.TogglePause();
             float y = r.y+169;
-            if (MenuButton(new Rect(r.x+65,y,370,40),"SOUND: "+(encounter.SoundEnabled?"ON":"OFF — ENABLE"),1)) encounter.SetSoundEnabled(encounter.SoundEnabled?"false":"true");
-            if (MenuButton(new Rect(r.x+65,y+48,370,40),"REDUCED MOTION: "+(encounter.ReducedMotion?"ON":"OFF"),2)) encounter.SetReducedMotion(encounter.ReducedMotion?"false":"true");
-            if (MenuButton(new Rect(r.x+65,y+96,370,40),"REPAIR BONUS: "+encounter.RepairMode,3)) encounter.CycleRepairCodeMode();
-            if (MenuButton(new Rect(r.x+65,y+144,370,40),"RESTART ENCOUNTER",4)) encounter.RestartEncounter();
+            // Five rows of 34 px every 39 px end above the legend line at 366, as four rows of 40 every 48 did.
+            if (MenuButton(new Rect(r.x+65,y,370,34),"SOUND: "+(encounter.SoundEnabled?"ON":"OFF — ENABLE"),1)) encounter.SetSoundEnabled(encounter.SoundEnabled?"false":"true");
+            if (MenuButton(new Rect(r.x+65,y+39,370,34),"REDUCED MOTION: "+(encounter.ReducedMotion?"ON":"OFF"),2)) encounter.SetReducedMotion(encounter.ReducedMotion?"false":"true");
+            if (MenuButton(new Rect(r.x+65,y+78,370,34),"REPAIR BONUS: "+encounter.RepairMode,3)) encounter.CycleRepairCodeMode();
+            if (MenuButton(new Rect(r.x+65,y+117,370,34),"RESTART ENCOUNTER",4)) encounter.RestartEncounter();
+            if (MenuButton(new Rect(r.x+65,y+156,370,34),"CONTROLLER RUMBLE: "+encounter.RumbleLabel,5)) encounter.CycleRumble();
             // Always keep the complete legend available, including on canvases
             // where the compact flight instruments cannot show every reminder.
             Fill(new Rect(r.x+25,r.y+366,r.width-50,1),new Color(.58f,.91f,.94f,.3f));

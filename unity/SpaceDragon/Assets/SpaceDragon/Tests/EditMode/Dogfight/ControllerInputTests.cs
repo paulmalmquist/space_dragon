@@ -171,14 +171,14 @@ namespace SpaceDragon.Dogfight.Tests
         }
 
         [Test]
-        public void PauseMenuWrapsAndUsesFreshEdgesForAllFiveActions()
+        public void PauseMenuWrapsAndUsesFreshEdgesForAllSixActions()
         {
             var state = Armed(ControllerContext.Paused); var sample = Neutral; sample.Up = true;
-            state.Read(sample, .02f, ControllerContext.Paused); Assert.That(state.MenuIndex, Is.EqualTo(4));
-            state.Read(sample, .02f, ControllerContext.Paused); Assert.That(state.MenuIndex, Is.EqualTo(4));
+            state.Read(sample, .02f, ControllerContext.Paused); Assert.That(state.MenuIndex, Is.EqualTo(5));
+            state.Read(sample, .02f, ControllerContext.Paused); Assert.That(state.MenuIndex, Is.EqualTo(5));
             Release(state, ControllerContext.Paused); sample = Neutral; sample.Down = true;
             state.Read(sample, .02f, ControllerContext.Paused); Assert.That(state.MenuIndex, Is.Zero);
-            for (int menu = 0; menu < 5; menu++)
+            for (int menu = 0; menu < ControllerInputState.MenuRows; menu++)
             {
                 Release(state, ControllerContext.Paused); sample = Neutral; sample.South = true;
                 Assert.That(state.Read(sample, .02f, ControllerContext.Paused).MenuAction, Is.EqualTo(menu));

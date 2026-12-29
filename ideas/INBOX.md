@@ -2318,3 +2318,27 @@ Paul, the space-dragon channel, 6:44 PM ET:
 Also 6:44 PM ET, in the master list thread, on SD-183's open question: "One opening mission".
 
 SD-184 · CONFIRMED (the crafting station builds up the suits; once mortal, Evenfall is healed with the suits' abilities); how both work PROPOSED · [Decision](../docs/decisions/2026-12-28-the-dragon-family-size-and-freedom.md#his-crafting-station-builds-the-suits-and-the-suits-heal-him-sd-184) · [Master list SU-06, FIN-18](../docs/plans/MASTER_LIST.md#g12--mommys-block-and-supplies) · Routed: the dragon decision, front to back (the last fight), machine god (the five-mission rhythm, the last fight), team-ups, master list. SD-183 settled as one opening mission.
+
+## December 28, 2026 · The full dogfight, the rapid laser, the burners and rumble (SD-185)
+
+Paul, the space-dragon channel, about 8:51 PM ET:
+
+> instead of one long beam, make it a rapid laser shot. not repeating.
+>
+> also, lets scope out gameplay of switching views from inside the dragon (for repairs and hyperspace travel, other operations mid-dogfight), regular dogfight behind the dragon and then deploying a person. we should encourage different playstyles and dynamic tasks. should be balanced and somewhat challenging (we can raise and lower difficulty and make the repairs little puzzles). also scope out a shield that maria can augment from inside with her suit.
+>
+> i really dont want to see the lazy visuals either in the dog fight. we now have tripo and the planet should also be high quality. do you understand the vision im after? lets make sure im not seeing lazy details and generalities when we have plenty of direction already established. i want dogfight (which is going well) inside repair puzzles) and an iron man like experience, acrobatic dodging when targetted, countermeasure deployment and a ticking clock when the person is deployed so that when there are a lot of enemies, you are incentivized to be quick or else the enemies will group target you and the plausible outcome would be that an individual would be overwhelmed by competent enemies
+
+Then, 8:55 PM to 9:08 PM ET:
+
+> gonna also need the cockpit view
+
+> https://www.youtube.com/watch?v=yGSkCalsisU lets borrow some details from this
+
+> the left burner on the dragon is asymmetrical with the one on the right.
+
+> Add rumble
+
+> so the more sophisticated combat should be done through the cockpit (multi targeting and additional information on the targets) where the 3rd person should be better for maneuvering and understanding where the dragon is in relation to the environment
+
+SD-185 · CONFIRMED (rapid single laser shot, no repeat; cockpit, chase, inside and flyer views; repair puzzles; hyperspace; Maria's shield augmented from inside; an Iron Man flyer with dodges, countermeasures and a clock before group targeting; difficulty settings; no lazy visuals, Tripo and a high-quality planet; cockpit for multi-target combat and target information, chase for manoeuvring; matching burners; rumble) · Numbers, keys, puzzles and names PROPOSED · The linked video is *Star Wars: Squadrons* gameplay; only its title could be read here, so the borrowed details are that game's known mechanics, not this commentary's · [Plan](../docs/plans/DOGFIGHT_PLAN.md) · [Master list DF-24 to DF-30](../docs/plans/MASTER_LIST.md#g5--dogfight) · Routed: laser, wings and rumble built outside Unity; Lenovo [prompt 26](../docs/plans/astra/26-rapid-laser-and-enemy-craft.md) (QUICKSILVER); five Tripo enemy craft made

@@ -48,6 +48,11 @@ namespace UnityEngine.InputSystem
         public Controls.DpadControl dpad;
         public Controls.ButtonControl buttonSouth, buttonWest, buttonEast, buttonNorth, startButton, selectButton,
             leftStickButton, rightStickButton, rightTrigger, leftTrigger, leftShoulder, rightShoulder;
+        // IDualMotorRumble / IHaptics, as the Input System package declares them.
+        public virtual void SetMotorSpeeds(float lowFrequency, float highFrequency) { }
+        public virtual void PauseHaptics() { }
+        public virtual void ResumeHaptics() { }
+        public virtual void ResetHaptics() { }
     }
 
     public class Mouse : InputDevice

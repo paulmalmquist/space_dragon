@@ -147,13 +147,15 @@ namespace SpaceDragon.Dogfight
             return largeCraft != null && !largeCraft.Defeated && largeCraft.TryAimPoint(muzzle, shotSpeed, out point);
         }
 
-        /// <summary>A wing laser: if the craft is nearer along the ray than what it hit, the craft takes it instead.</summary>
-        WingLaserHit CraftLaser(Vector3 origin, WingLaserHit hit)
+        /// <summary>A wing laser: if the craft is nearer along the ray than what it hit, the craft takes it instead.
+        /// SD-185: the craft is only chosen here; the damage lands when the bolt arrives (LandLaserShots).</summary>
+        WingLaserHit CraftLaser(Vector3 origin, WingLaserHit hit, out bool craft)
         {
+            craft = false;
             if (largeCraft == null || largeCraft.Defeated) return hit;
             var probe = largeCraft.Probe(origin, hit.Endpoint);
             if (!probe.Hit) return hit;
-            CraftHitFeedback(largeCraft.Shoot(origin, hit.Endpoint, WingLaserQuery.DamagePerWing));
+            craft = true;
             return new WingLaserHit(-1, probe.Point, false);
         }
 
