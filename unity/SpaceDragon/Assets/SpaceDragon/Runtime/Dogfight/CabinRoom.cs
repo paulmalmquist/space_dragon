@@ -18,7 +18,7 @@ namespace SpaceDragon.Dogfight
         readonly Material shade;
         readonly Texture2D falloff;
         readonly Material alloy, pulse;
-        readonly Texture2D paint, emission;
+        readonly Texture2D paint, grain;
         static readonly int EmissionColor = Shader.PropertyToID("_EmissionColor");
 
         public CabinRoom(Transform parent,bool crew)
@@ -26,15 +26,12 @@ namespace SpaceDragon.Dogfight
             root = new GameObject("Evenfall / chest");
             root.transform.SetParent(parent, false);
             var shader = Shader.Find("Universal Render Pipeline/Lit");
-            alloy = new Material(shader) { name = "Cabin / brushed metal and fabric" };
-            paint = TrimSheet(false);
-            emission = TrimSheet(true);
+            alloy = new Material(Resources.Load<Shader>("CabinPortrait")) { name = "Cabin / brushed metal and fabric" };
+            paint = TrimSheet();
+            grain = Grain();
             alloy.SetTexture("_BaseMap", paint);
-            alloy.SetTexture("_EmissionMap", emission);
-            alloy.SetColor(EmissionColor, Color.white);
-            alloy.EnableKeyword("_EMISSION");
-            alloy.SetFloat("_Metallic", .21f);
-            alloy.SetFloat("_Smoothness", .34f);
+            alloy.SetTexture("_Detail", grain);
+            alloy.SetFloat("_Kind", 4);
 
             pulse = new Material(shader) { name = "Cabin / pulse guides" };
             pulse.SetColor("_BaseColor", Color.black);
@@ -106,7 +103,7 @@ namespace SpaceDragon.Dogfight
             Release(alloy);
             Release(pulse);
             Release(paint);
-            Release(emission);
+            Release(grain);
         }
 
         // Fixed contact patches under each boot and seat insert. One draw
@@ -159,7 +156,6 @@ namespace SpaceDragon.Dogfight
         }
 
         // Strips share the cockpit's blue steel, amber enamel and black rubber.
-        // A separate fill keeps the shaded side readable under a moving sun.
         enum Coat { Gap, Seal, Iron, Blue, Steel, Silver, Bronze, Brass, Rust, Leather, Shell, Gold, White, Pulse }
         static readonly int[] Colours =
         {
@@ -168,12 +164,36 @@ namespace SpaceDragon.Dogfight
         };
 
         const int Strip = 32;
-        static Texture2D TrimSheet(bool lighting)
+        // Mipmapped linear grain. Tangent perturbations and reflectance
+        // variation share one static tile, never screen-space or temporal noise.
+        internal static Texture2D Grain()
+        {
+            const int n=128;
+            var tex = new Texture2D(n,n,TextureFormat.RGBA32,true,true)
+                { name="Cabin / grain", filterMode=FilterMode.Trilinear,anisoLevel=4 };
+            var rng = new System.Random(314159);
+            var texels = new Color32[n*n];
+            var values = new byte[n*n];
+            rng.NextBytes(values);
+            for (int i=0;i<values.Length;i++)
+            {
+                int x=i%n;
+                int row=i-x;
+                int dx=values[row+(x+1)%n]-values[row+(x+n-1)%n];
+                int dy=values[(i+n)%values.Length]-values[(i+values.Length-n)%values.Length];
+                texels[i]=new Color32((byte)(128+dx/2),(byte)(128+dy/2),values[i],255);
+            }
+            tex.SetPixels32(texels);
+            tex.Apply(true,true);
+            return tex;
+        }
+
+        static Texture2D TrimSheet()
         {
             int width = Strip * Colours.Length;
             var texture = new Texture2D(width, Strip, TextureFormat.RGBA32, false)
             {
-                name = lighting ? "Cabin / warm lights" : "Cabin / alloy trim",
+                name = "Cabin / alloy trim",
                 wrapMode = TextureWrapMode.Clamp, filterMode = FilterMode.Bilinear
             };
             var pixels = new Color32[width * Strip];
@@ -192,7 +212,6 @@ namespace SpaceDragon.Dogfight
                         float edge = Mathf.Min(Mathf.Min(x, Strip - 1 - x), Mathf.Min(y, Strip - 1 - y));
                         float grain = ((float)random.NextDouble() - .5f) * .07f;
                         float value = luminous ? 1 : (shade + grain) * (edge < 3 ? .73f : 1);
-                        if (lighting && !luminous) value *= .4f;
                         Color pixel = tint * value;
                         pixel.a = 1;
                         pixels[y * width + i * Strip + x] = pixel;

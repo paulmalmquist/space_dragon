@@ -26,6 +26,8 @@ namespace SpaceDragon.Dogfight
         readonly SkinnedMeshRenderer face;
         readonly Material eyes;
         static Texture2D[] suitMaps;
+        static Texture2D detail;
+        readonly Vector4 station;
         static int users;
         bool registered, disposed;
 
@@ -35,6 +37,14 @@ namespace SpaceDragon.Dogfight
             try
             {
                 var file = new Reader(ReadAsset(id));
+                var lighting = new Reader(ReadAsset(id + ".light"), false);
+                foreach (var post in CrewPost.Posts)
+                {
+                    if (post.Id != id) continue;
+                    station = post.Standing ? new Vector4(1.91f,2.21f,.44f,1)
+                        : new Vector4(post.Hip.x*.5f-.44f,2.14f,post.Hip.z-1.11f,1);
+                    break;
+                }
                 int common = file.Get<int>();
                 if (suitMaps == null)
                 {
@@ -54,6 +64,7 @@ namespace SpaceDragon.Dogfight
                         throw;
                     }
                     suitMaps = maps;
+                    detail = CabinRoom.Grain();
                 }
                 else file.Skip(common);
                 users++;
@@ -91,22 +102,19 @@ namespace SpaceDragon.Dogfight
                     look.plate = new Color(.126f,.15f,.195f);
                     look.cloth = new Color(.083f,.09f,.114f);
                 }
-                var complexion = Surface(id + ".head", headMaps, 0, Color.white, .31f, .15f);
-                eyes = Lit(id + ".eyes", Color.white, Color.white * .395f);
+                var complexion = Surface(id + ".head", headMaps, 0, Color.white, 0);
+                eyes = Finish(id + ".eyes", Color.white, 3);
                 var iris = Own(Iris(id == "paul"));
                 eyes.SetTexture("_BaseMap", iris);
-                eyes.SetTexture("_EmissionMap", iris);
-                eyes.SetFloat("_Smoothness", .20f);
-                eyes.SetFloat("_SpecularHighlights", 0);
-                eyes.EnableKeyword("_SPECULARHIGHLIGHTS_OFF");
-                var weave = Surface(id + ".weave", suitMaps, 0, look.cloth, .33f, .73f);
+
+                var weave = Surface(id + ".weave", suitMaps, 0, look.cloth, 1);
                 weave.SetTextureScale("_BaseMap", new Vector2(3.2f, 3.2f));
-                var armor = Surface(id + ".armor", suitMaps, 3, look.plate, .49f, .83f);
-                var lights = Lit(id + ".seams", Color.black, look.light * 2.6f);
-                face = Skin(file, id + ".head", joints, bind, new[] { complexion, eyes });
+                var armor = Surface(id + ".armor", suitMaps, 3, look.plate, 2);
+                var lights = Lit(id + ".seams", Color.black, look.light * 1.21f);
+                face = Skin(file, lighting, id + ".head", joints, bind, new[] { complexion, eyes });
                 face.receiveShadows = false;
-                Skin(file, id + ".suit", joints, bind, new[] { weave, armor, lights });
-                if (!file.Done) throw new InvalidDataException("Trailing crew data for " + id);
+                Skin(file, lighting, id + ".suit", joints, bind, new[] { weave, armor, lights });
+                if (!file.Done || !lighting.Done) throw new InvalidDataException("Trailing crew data for " + id);
             }
             catch { Dispose(); throw; }
         }
@@ -117,7 +125,6 @@ namespace SpaceDragon.Dogfight
         {
             Vector2 offset = new Vector2(-.047f * direction.x, -.092f * direction.y);
             eyes.SetTextureOffset("_BaseMap", offset);
-            eyes.SetTextureOffset("_EmissionMap", offset);
         }
 
         static Texture2D Iris(bool hazel)
@@ -173,20 +180,23 @@ namespace SpaceDragon.Dogfight
             return material;
         }
 
-        Material Surface(string name, Texture2D[] maps, int first, Color tint, float smooth, float bump)
+        Material Finish(string name, Color tint, int kind)
         {
-            // Match the chapter's skin, plate and cloth response. A low, textured
-            // fill keeps expressions visible under the cabin's moving key light.
-            var material = Lit(name, tint, tint * (maps == suitMaps ? .21f : .31f));
-            material.SetTexture("_BaseMap", maps[first]);
-            material.SetTexture("_EmissionMap", maps[first]);
-            material.SetTexture("_BumpMap", maps[first + 1]);
-            material.SetFloat("_BumpScale", bump);
-            material.EnableKeyword("_NORMALMAP");
-            material.SetTexture("_MetallicGlossMap", maps[first + 2]);
-            material.SetFloat("_Smoothness", smooth);
-            material.EnableKeyword("_METALLICSPECGLOSSMAP");
-            return material;
+            var m = Own(new Material(Resources.Load<Shader>("CabinPortrait")) { name = name });
+            m.SetVector("_Tint", tint.linear);
+            m.SetVector("_Station", station);
+            m.SetTexture("_Detail", detail);
+            m.SetFloat("_Kind", kind);
+            return m;
+        }
+
+        Material Surface(string name, Texture2D[] maps, int first, Color tint, int kind)
+        {
+            var m = Finish(name, tint, kind);
+            m.SetTexture("_BaseMap", maps[first]);
+            m.SetTexture("_SurfaceNormal", maps[first + 1]);
+            m.SetTexture("_SurfaceData", maps[first + 2]);
+            return m;
         }
 
         [StructLayout(LayoutKind.Sequential, Pack = 1)]
@@ -196,7 +206,7 @@ namespace SpaceDragon.Dogfight
             public Vector3 Direction => new Vector3(x, y, z).normalized;
         }
 
-        SkinnedMeshRenderer Skin(Reader file, string name, Transform[] joints, Matrix4x4[] bind, Material[] materials)
+        SkinnedMeshRenderer Skin(Reader file, Reader lighting, string name, Transform[] joints, Matrix4x4[] bind, Material[] materials)
         {
             int count = file.Get<int>(), parts = file.Get<int>();
             if (count < 1 || count > 65535 || parts != materials.Length)
@@ -204,6 +214,7 @@ namespace SpaceDragon.Dogfight
 
             var mesh = Own(new Mesh { name = name });
             mesh.vertices = file.Array<Vector3>(count);
+            mesh.colors32 = lighting.Array<Color32>(count);
             var normal = file.Array<Packed>(count);
             var tangent = file.Array<Packed>(count);
             mesh.uv = file.Array<Vector2>(count);
@@ -280,10 +291,10 @@ namespace SpaceDragon.Dogfight
             readonly byte[] data;
             int at;
             public bool Done => at == data.Length;
-            public Reader(byte[] data)
+            public Reader(byte[] data, bool checkHeader = true)
             {
                 this.data = data;
-                if (Get<uint>() != 0x31434353) throw new InvalidDataException("Expected SCC1");
+                if (checkHeader && Get<uint>() != 0x31434353) throw new InvalidDataException("Expected SCC1");
             }
 
             ReadOnlySpan<byte> Take(int length)
@@ -321,6 +332,8 @@ namespace SpaceDragon.Dogfight
             {
                 foreach (var map in suitMaps) if (map) Object.Destroy(map);
                 suitMaps = null;
+                if (detail) Object.Destroy(detail);
+                detail = null;
             }
         }
     }

@@ -24,6 +24,7 @@ namespace SpaceDragon.Dogfight
         public float LowerLength { get; }
         public float Reach => UpperLength + LowerLength;
         public Vector3 Contact => contactBone.TransformPoint(contactPoint);
+        internal Transform FingerJoint(int digit, int segment) => digits[digit * 3 + segment].Joint;
 
         public CabinLimb(CabinActor actor, bool left, bool arm)
         {

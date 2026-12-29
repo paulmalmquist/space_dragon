@@ -7,27 +7,34 @@ namespace SpaceDragon.Dogfight
     internal sealed class CabinCrew : System.IDisposable
     {
         readonly Operator[] people=new Operator[CrewPost.Posts.Length];
+        readonly CabinHandShadow shadows;
         public int Count { get; private set; }
 
         public CabinCrew(Transform parent)
         {
             for (int i=0;i<people.Length;i++) people[i]=new Operator(parent,i);
+            shadows=new CabinHandShadow(parent);
         }
 
         public void Tick(DogfightEncounter game,Vector3 eye,bool atShield,float dt,float clock,bool reduced)
         {
             Count=0;
+            shadows.Begin();
             for (int i=0;i<people.Length;i++)
             {
                 bool hidden=i==1 && (atShield || game.Shield.Role==MariaRole.Absent);
                 float value=game.Tactics.GetHealth(i==3 ? DragonSystem.Propulsion : i==4 ? DragonSystem.Weapons : DragonSystem.Hull);
-                if (people[i].Show(!hidden,eye,dt,clock,game.Shield.AugmentLeft,game.CabinHit,value,reduced)) Count++;
+                if (!people[i].Show(!hidden,eye,dt,clock,game.Shield.AugmentLeft,game.CabinHit,value,reduced)) continue;
+                people[i].Cast(shadows);
+                Count++;
             }
+            shadows.Present();
         }
 
         public void Dispose()
         {
             foreach (var person in people) person.Dispose();
+            shadows.Dispose();
         }
 
         sealed class Operator
@@ -133,6 +140,12 @@ namespace SpaceDragon.Dogfight
                 tapR=b.Lift<.0002f;
                 initialized=true;
                 return true;
+            }
+
+            public void Cast(CabinHandShadow shadows)
+            {
+                shadows.Hand(index,true,left);
+                shadows.Hand(index,false,right);
             }
 
             Vector3 Press(CabinLimb limb,CrewStroke stroke,int side)
