@@ -136,7 +136,7 @@ namespace SpaceDragon.Dogfight
             string steer = UsingController ? "LEFT STICK  /  FLY     DPAD LEFT, RIGHT  /  SPEED" :
                 "WASD OR ARROWS  /  FLY     R, F  /  SPEED";
             Text(new Rect(panel.x + 14, panel.y + 33, 350, 23), steer, Cyan, small);
-            Text(new Rect(panel.x + 14, panel.y + 54, 350, 23), "RELEASE TO TRACK     " + recall, Muted, small);
+            Text(new Rect(panel.x + 14, panel.y + 54, 350, 23), "RELEASE TO TRACK     " + recall, Amber, small);
 
             var goal = encounter.MemberDestination;
             if (!goal.HasValue) return;

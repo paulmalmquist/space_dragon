@@ -316,6 +316,8 @@ namespace SpaceDragon.Dogfight
                 else if (boarding.Tethered && (boarding.Phase == BoardingPhase.Docking || attached != null))
                     seat = boardingPlace.Rotation * new Vector3(1.47f, .52f, 1.48f) * height;
             }
+            // The smallest child disappeared at a fixed adult camera distance, especially on return.
+            boardingCamera.CloseDistance = boardingFigure == null ? 3.5f : Mathf.Clamp(boardingFigure.height * 3.1f, 2.25f, 3.5f);
             boardingCamera.Tick(dt, chaseCamera, boarding, snap, ReducedMotion, shown, seat);
             if (boarding.Outside)
             {
