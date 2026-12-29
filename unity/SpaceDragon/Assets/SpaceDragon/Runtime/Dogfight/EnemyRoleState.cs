@@ -100,7 +100,7 @@ namespace SpaceDragon.Dogfight
             Latched = true; return true;
         }
 
-        /// <summary>Call only for an accepted player roll; rejected rolls grant no escape.</summary>
+        /// <summary>Release on an accepted roll, recovery or hyperspace fold. Rejected rolls grant no escape.</summary>
         public bool ShakeOff()
         {
             if (!Latched || Dead) return false;
