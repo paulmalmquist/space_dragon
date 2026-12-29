@@ -44,18 +44,18 @@
  "files": [
   {
    "path": "houses.bin",
-   "bytes": 11469820,
-   "sha256": "e6e6bd66a85f1005d3db3fc041a2260f42cd5f1bb1306760947eab648114ab10"
+   "bytes": 12943804,
+   "sha256": "27f96b5fe525578db4b92571850a1bd389b3dfef4eded715a09e658ac6d542ca"
   },
   {
    "path": "houses.gltf",
-   "bytes": 677429,
-   "sha256": "483147c7085d68097d5a082be9bad22cba00696d4aa0d1bd39fee17c68fda556"
+   "bytes": 712317,
+   "sha256": "6e95ab072e67fe3db83ad21bc4605262389be4d71ac618c60e0e30653ff8233f"
   },
   {
    "path": "houses.json",
-   "bytes": 10133,
-   "sha256": "10f56311d7c1cbe37672ba3a46c50e6663aee182c7665849f62641d97594e474"
+   "bytes": 10134,
+   "sha256": "23c35355b6bfbc75cb5041130615ec75e9e100aeef3ccefd3713466a02a070cf"
   },
   {
    "path": "textures/barrel-color.jpg",
@@ -121,6 +121,12 @@
    "path": "textures/trunk.jpg",
    "bytes": 25834,
    "sha256": "ed40b27ab7d9e5946544677685d4dd18f3dff81c90faa8db9e7ac9a5b8e47b27"
+  },
+  {
+   "path": "textures/room-palette.png",
+   "bytes": 340,
+   "sha256": "e94f90119da589fa1f29b70a55386c83bb7f442dc66bafb1f4970ed387e97e39"
   }
- ]
+ ],
+ "rooms": "VIS-05, December 29 2026: near-level windows look into a shallow room (floor, walls, ceiling, furniture) built by room() in houses.py, all on one material (room.interior) with the drawn 64 x 96 px textures/room-palette.png; checked by tools/houses/rooms_check.py."
 }
