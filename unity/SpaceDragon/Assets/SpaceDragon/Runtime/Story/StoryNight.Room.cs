@@ -119,7 +119,7 @@ namespace SpaceDragon.FirstContact
         {
             // The picture itself, and the light it throws on faces.
             screenPaint.SetColor("_EmissionColor", Color.white * (1.35f * screenPower));
-            look.Lamp("screen", new Vector3(-4, 1.40f, 2.55f), screenColor, 1.4f * screenGlow * screenPower, 5.2f, true);
+            look.Lamp("screen", new Vector3(-4, 1.40f, 2.55f), screenColor, 4.2f * screenGlow * screenPower, 6, true);
         }
 
         // ---- the title ----------------------------------------------------------------
@@ -309,7 +309,7 @@ namespace SpaceDragon.FirstContact
             {
                 float t = (float)clock - start;
                 signal.Show((int)(t * 12) % signal.Count, screenPicture);
-                screenColor = Color.Lerp(new Color(.55f, .40f, 1), new Color(.35f, .85f, 1), Mathf.Clamp01(t - 1));
+                screenColor = Color.Lerp(new Color(.55f, .40f, 1), new Color(.24f, .58f, 1), Mathf.Clamp01(t - 1));
                 screenGlow = .62f + .42f * Mathf.PerlinNoise(t * 9, 3);
             };
             light.Add(film);
@@ -318,11 +318,11 @@ namespace SpaceDragon.FirstContact
             foreach (var one in cast.all) { one.Feel("smile", 0); one.Feel("browUp", .5f); one.Feel("wide", .35f); }
             AllWatch(() => Screen0);
             // The TV is on the far wall now, so a longer lens keeps it as big in the frame.
-            Push(new View(new Vector3(-3.72f, 1.36f, -.15f), Screen0, 22), new View(new Vector3(-3.90f, 1.41f, .28f), Screen0, 19), 5, .8f);
+            Push(new View(new Vector3(-3.72f, 1.36f, -.15f), Screen0, 22), new View(new Vector3(-3.90f, 1.41f, .28f), Screen0, 19), 3, .8f);
             yield return Wait(2.1f);
             yield return Say("l01", .25f);
             // Their faces, in its light.
-            Push(new View(new Vector3(-3.55f, 1.32f, 1.10f), new Vector3(-4.25f, 1.02f, -.35f), 46, 6, paul.Eyes), new View(new Vector3(-3.62f, 1.30f, 1.02f), new Vector3(-4.2f, 1.02f, -.35f), 43, 6, paul.Eyes), 6);
+            Push(new View(new Vector3(-3.60f, 1.32f, 1.36f), new Vector3(-4.25f, 1.02f, -.35f), 46, 6, paul.Eyes), new View(new Vector3(-3.67f, 1.30f, 1.28f), new Vector3(-4.2f, 1.02f, -.35f), 43, 6, paul.Eyes), 6);
             paul.right.To(new Vector3(-4.12f, 1.12f, .78f)); paul.right.gripGoal = .6f;   // the remote, pointed at the TV
             yield return Wait(.25f);
             Watch(luke, paul);
