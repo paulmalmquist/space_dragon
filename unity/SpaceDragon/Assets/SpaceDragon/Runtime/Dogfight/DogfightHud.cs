@@ -134,7 +134,7 @@ namespace SpaceDragon.Dogfight
             }
 
             string recall = UsingController ? "DPAD DOWN  /  RECALL" : "B  /  RECALL";
-            if (working || landing || member.Tethered)
+            if (working || landing)
             {
                 string work = UsingController ? "HOLD R2" : "HOLD SPACE";
                 Text(new Rect(panel.x + 14, panel.y + 34, 352, 24), work + "  /  WORK     " + recall, Amber, small);
@@ -142,10 +142,15 @@ namespace SpaceDragon.Dogfight
                 return;
             }
 
-            string steer = UsingController ? "LEFT STICK  /  FLY     DPAD LEFT, RIGHT  /  SPEED" :
-                "WASD OR ARROWS  /  FLY     R, F  /  SPEED";
-            Text(new Rect(panel.x + 14, panel.y + 33, 350, 23), steer, Cyan, small);
-            Text(new Rect(panel.x + 14, panel.y + 54, 350, 23), "RELEASE TO TRACK     " + recall, Amber, small);
+            if (member.Tethered)
+                Text(new Rect(panel.x + 14, panel.y + 43, 350, 24), "PULLING TO DECK     " + recall, Amber, small);
+            else
+            {
+                string steer = UsingController ? "LEFT STICK  /  FLY     DPAD LEFT, RIGHT  /  SPEED" :
+                    "WASD OR ARROWS  /  FLY     R, F  /  SPEED";
+                Text(new Rect(panel.x + 14, panel.y + 33, 350, 23), steer, Cyan, small);
+                Text(new Rect(panel.x + 14, panel.y + 54, 350, 23), "RELEASE TO TRACK     " + recall, Amber, small);
+            }
 
             var goal = encounter.MemberDestination;
             if (!goal.HasValue) return;

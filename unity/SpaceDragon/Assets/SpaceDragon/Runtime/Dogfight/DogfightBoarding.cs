@@ -34,8 +34,10 @@ namespace SpaceDragon.Dogfight
         /// </summary>
 #if UNITY_WEBGL && !UNITY_EDITOR
         public static bool OldBoardingMotion = false;
+        static readonly bool FrameRacerDeck = true;
 #else
         public static bool OldBoardingMotion = System.Array.IndexOf(System.Environment.GetCommandLineArgs(), "-boardingOldMotion") >= 0;
+        static readonly bool FrameRacerDeck = System.Array.IndexOf(System.Environment.GetCommandLineArgs(), "-boardingSingleFocus") < 0;
 #endif
         bool boardingKeyHeld, boardingRecall, boardingTriggerHeld;
 
@@ -247,7 +249,7 @@ namespace SpaceDragon.Dogfight
                     return target.Position + target.Rotation * target.LatchOffset;
                 }
                 var enemy = BoardingEnemy(boarding.TargetId);
-                return enemy == null ? (Vector3?)null : enemy.Position + enemy.RolePilot.Rotation * boarding.Tuning.LatchOffset;
+                return enemy == null || enemy.Dead ? (Vector3?)null : enemy.Position + enemy.RolePilot.Rotation * boarding.Tuning.LatchOffset;
             }
         }
 
@@ -365,7 +367,9 @@ namespace SpaceDragon.Dogfight
                 ? BoardingCameraState.FlightSeat(boardingFigure.height) : Mathf.Clamp(boardingFigure.height * 3.1f, 2.25f, 3.5f);
             if (bay != null) PresentBay(dt, ref shown, ref turn, ref seat);
             Vector3 focus = shown + turn * Vector3.forward * (.2f * deckWeight);
-            boardingCamera.Tick(dt, chaseCamera, boarding, snap, ReducedMotion, focus, seat);
+            Vector3? tetherDestination = FrameRacerDeck && boarding.Tethered && boarding.Phase == BoardingPhase.Flying
+                ? MemberDestination : null;
+            boardingCamera.Tick(dt, chaseCamera, boarding, snap, ReducedMotion, focus, seat, tetherDestination);
             if (boarding.Outside)
             {
                 boardingSuit.SetPositionAndRotation(shown, turn);
