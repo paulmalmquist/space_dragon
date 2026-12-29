@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using SpaceDragon.Family;
 using UnityEngine;
 using UnityEngine.Rendering;
 
@@ -75,7 +76,7 @@ namespace SpaceDragon.FirstContact
         public float headFollow = 1;
         public float mouthGain = 1;
         public bool asleep;
-        private float gazeNow, blinkIn, blinkAge = 9, glanceIn;
+        private float gazeNow, blinkAge = 9, glanceIn;
         private Vector2 glance;
         private readonly float[] mouth = new float[StoryVoice.Shapes.Length];
         private readonly int[] mouthShape = new int[StoryVoice.Shapes.Length];
@@ -91,33 +92,41 @@ namespace SpaceDragon.FirstContact
         private readonly int[] armL, armR, legL, legR;
         private readonly int[][] fingersL, fingersR;
 
-        public StoryRig(string name, string body, StoryMotion motion, Transform parent, Material[] looks, int seed)
+        public readonly string wardrobe;
+        public readonly FamilyFigure figure;
+        public readonly SkinnedMeshRenderer clothing;
+        internal readonly FamilyWardrobe costume;
+        private readonly Material iris;
+        public readonly FamilyMember member;
+        public StoryRig(FamilyMember member, StoryMotion motion, Transform parent, StoryPaint paint)
         {
-            this.name = name; this.motion = motion; dice = new System.Random(seed);
-            root = new GameObject("Story." + name).transform;
-            root.SetParent(parent, false);
-            var file = new StoryFiles.Reader(StoryFiles.Bytes(body), "SDM3");
-            int count = file.One<int>();
-            names = new string[count]; bone = new Transform[count]; rest = new Quaternion[count];
+            this.member = member;
+            wardrobe = member.Wardrobe;
+            name = member.Name;
+            this.motion = motion;
+            dice = new System.Random(member.Seed);
+            var actor = new FamilyCivilian(member, parent, true, item => paint.Keep(item), paint.SkinTemplate);
+            figure = actor.Figure;
+            costume = actor.Costume;
+            root = actor.Root;
+            root.name = "Story." + name;
+            clothing = actor.Clothing;
+            iris = actor.Eyes;
+            skin = actor.Face;
+            height = actor.Height;
+            int count = figure.Joints.Count;
+            names = new string[count]; bone = skin.bones; rest = new Quaternion[count];
             stand = new Quaternion[count]; place = new Vector3[count]; home = new Vector3[count];
-            var bind = new Matrix4x4[count];
             for (int i = 0; i < count; i++)
             {
-                names[i] = file.Text();
-                int above = file.One<short>();
-                var at = file.One<Vector3>();
-                var turn = file.One<Quaternion>();
-                bone[i] = new GameObject(names[i]).transform;
-                bone[i].SetParent(above < 0 ? root : bone[above], false);
-                bone[i].localPosition = at; bone[i].localRotation = turn;
-                rest[i] = turn; home[i] = at;
-                stand[i] = above < 0 ? turn : stand[above] * turn;
-                place[i] = above < 0 ? at : place[above] + stand[above] * at;
-                bind[i] = Matrix4x4.TRS(place[i], stand[i], Vector3.one).inverse;
+                var joint = figure.Joints[i];
+                names[i] = joint.Name;
+                int above = joint.Parent;
+                rest[i] = joint.Rotation; home[i] = joint.Position;
+                stand[i] = above < 0 ? rest[i] : stand[above] * rest[i];
+                place[i] = above < 0 ? home[i] : place[above] + stand[above] * home[i];
             }
-            var mesh = ReadSkin(file, name, bind, out int[] order);
-            skin = Wear(mesh, looks);
-            height = mesh.bounds.max.y;
+            var mesh = skin.sharedMesh;
             for (int i = 0; i < mesh.blendShapeCount; i++) shape[mesh.GetBlendShapeName(i)] = i;
             for (int i = 0; i < mouthShape.Length; i++) mouthShape[i] = shape.TryGetValue(StoryVoice.Shapes[i], out int s) ? s : -1;
 
@@ -147,85 +156,6 @@ namespace SpaceDragon.FirstContact
             }
             FindFeet();
             pose = new Quaternion[motion.bones.Length]; mix = new Quaternion[motion.bones.Length]; over = new Quaternion[motion.bones.Length];
-            blinkIn = 1 + 3 * (float)dice.NextDouble();
-        }
-
-        private static Mesh ReadSkin(StoryFiles.Reader file, string name, Matrix4x4[] bind, out int[] submeshes)
-        {
-            int count = file.One<int>(), parts = file.One<int>();
-            var mesh = new Mesh { name = name };
-            mesh.vertices = file.Many<Vector3>(count);
-            var small = file.Many<Small4>(count);
-            var normals = new Vector3[count];
-            for (int i = 0; i < count; i++) normals[i] = new Vector3(small[i].x, small[i].y, small[i].z).normalized;
-            mesh.normals = normals;
-            small = file.Many<Small4>(count);
-            var tangents = new Vector4[count];
-            for (int i = 0; i < count; i++)
-            {
-                var along = new Vector3(small[i].x, small[i].y, small[i].z).normalized;
-                tangents[i] = new Vector4(along.x, along.y, along.z, small[i].w < 0 ? -1 : 1);
-            }
-            mesh.tangents = tangents;
-            mesh.uv = file.Many<Vector2>(count);
-            var who = file.Many<Byte4>(count);
-            var how = file.Many<Byte4>(count);
-            var weights = new BoneWeight[count];
-            for (int i = 0; i < count; i++)
-                weights[i] = new BoneWeight
-                {
-                    boneIndex0 = who[i].x, boneIndex1 = who[i].y, boneIndex2 = who[i].z, boneIndex3 = who[i].w,
-                    weight0 = how[i].x / 255f, weight1 = how[i].y / 255f, weight2 = how[i].z / 255f, weight3 = how[i].w / 255f
-                };
-            mesh.boneWeights = weights;
-            mesh.bindposes = bind;
-            mesh.subMeshCount = parts;
-            submeshes = new int[parts];
-            for (int i = 0; i < parts; i++)
-            {
-                file.Text();
-                submeshes[i] = file.One<int>();
-                mesh.SetIndices(file.Many<ushort>(submeshes[i]), MeshTopology.Triangles, i, false);
-            }
-            mesh.RecalculateBounds();
-            int shapes = file.One<int>();
-            var moved = new Vector3[count];
-            for (int i = 0; i < shapes; i++)
-            {
-                string label = file.Text();
-                int hits = file.One<int>();
-                var where = file.Many<ushort>(hits);
-                var by = file.Many<Vector3>(hits);
-                Array.Clear(moved, 0, count);
-                for (int k = 0; k < hits; k++) moved[where[k]] = by[k];
-                mesh.AddBlendShapeFrame(label, 100, moved, null, null);
-            }
-            return mesh;
-        }
-
-        private SkinnedMeshRenderer Wear(Mesh mesh, Material[] looks)
-        {
-            var layer = new GameObject(mesh.name + ".skin").AddComponent<SkinnedMeshRenderer>();
-            layer.transform.SetParent(root, false);
-            layer.sharedMesh = mesh;
-            layer.bones = bone;
-            layer.rootBone = bone[0];
-            layer.sharedMaterials = looks;
-            layer.quality = SkinQuality.Bone4;
-            layer.updateWhenOffscreen = true;
-            layer.shadowCastingMode = ShadowCastingMode.On;
-            return layer;
-        }
-
-        /// <summary>A second skin over the first, made for this body and moved by the same bones.</summary>
-        public SkinnedMeshRenderer Outfit(string file, Material[] looks)
-        {
-            var bind = new Matrix4x4[bone.Length];
-            for (int i = 0; i < bind.Length; i++) bind[i] = Matrix4x4.TRS(place[i], stand[i], Vector3.one).inverse;
-            var mesh = ReadSkin(new StoryFiles.Reader(StoryFiles.Bytes(file), "SDM3"), name + ".suit", bind, out _);
-            var layer = Wear(mesh, looks);
-            outfits.Add(layer);
-            return layer;
         }
 
         public Transform[] Bones => bone;
@@ -367,9 +297,11 @@ namespace SpaceDragon.FirstContact
             else { seatNow = hipOffset; leanNow = lean; seatSpeed = leanSpeed = Vector3.zero; }
             if (stack.Count > 0) bone[hips].localPosition = seat + seatNow;
             if (hipTilt != Quaternion.identity) bone[hips].localRotation = hipTilt * bone[hips].localRotation;
-            if (leanNow != Vector3.zero)
+            Vector3 posture = leanNow;
+            posture += Bearing(seconds);
+            if (posture != Vector3.zero)
             {
-                var part = Quaternion.Euler(leanNow / 3f);
+                var part = Quaternion.Euler(posture / 3f);
                 foreach (int i in new[] { spine, spine1, spine2 })
                     bone[i].rotation = root.rotation * part * Quaternion.Inverse(root.rotation) * bone[i].rotation;
             }
@@ -383,7 +315,7 @@ namespace SpaceDragon.FirstContact
             Still(fingersL, left.still); Still(fingersR, right.still);
             Curl(fingersL, armL[2], left.grip, 1);
             Curl(fingersR, armR[2], right.grip, -1);
-            Face(seconds);
+            AnimateFace(seconds);
         }
 
         public Vector3 Eyes => (bone[eyeL].position + bone[eyeR].position) * .5f;
@@ -419,10 +351,10 @@ namespace SpaceDragon.FirstContact
             }
             var chest = Quaternion.LookRotation(ChestForward, ChestUp);
             var wish = gaze.HasValue ? (gaze.Value - Eyes).normalized : HeadForward;
-            headTurn = Settle(headTurn, Limit(wish, chest, 72, 46, 42, headTurn.x), ref headSpeed, .17f, 420, seconds);
+            headTurn = Settle(headTurn, Limit(wish, chest, 72, 46, 42, headTurn.x), ref headSpeed, FamilyMotion.HeadResponse, 420, seconds);
             if (gazeNow > .001f && headFollow > 0)
             {
-                var aim = chest * (Quaternion.Euler(-headTurn.y, headTurn.x, 0) * Vector3.forward);
+                var aim = chest * (Quaternion.Euler(-headTurn.y + speechNod, headTurn.x, 0) * Vector3.forward);
                 // The shoulders hang from the neck in this skeleton. They stay where they are when the head turns.
                 Vector3 pl = bone[armL[3]].position, pr = bone[armR[3]].position; Quaternion ql = bone[armL[3]].rotation, qr = bone[armR[3]].rotation;
                 float amount = Mathf.SmoothStep(0, 1, gazeNow) * headFollow;
@@ -430,7 +362,7 @@ namespace SpaceDragon.FirstContact
                 {
                     var now = Quaternion.LookRotation(HeadForward, HeadUp);
                     var want = Quaternion.LookRotation(aim, Vector3.Slerp(HeadUp, Vector3.up, .85f));
-                    var by = Quaternion.Slerp(Quaternion.identity, want * Quaternion.Inverse(now), amount * (part == 0 ? .42f : .9f));
+                    var by = Quaternion.Slerp(Quaternion.identity, want * Quaternion.Inverse(now), amount * (part == 0 ? FamilyMotion.NeckShare : .9f));
                     var joint = bone[part == 0 ? neck : head];
                     joint.rotation = by * joint.rotation;
                     if (StoryMoves.SoftChanges)
@@ -447,7 +379,7 @@ namespace SpaceDragon.FirstContact
             // Eyes arrive first. The head follows.
             var frame = Quaternion.LookRotation(HeadForward, HeadUp);
             var seen = gaze.HasValue ? Limit(wish, frame, 27, 17, 20, eyeTurn.x) * gazeNow : Vector2.zero;
-            eyeTurn = Settle(eyeTurn, seen + glance * .55f, ref eyeSpeed, .035f, 900, seconds);
+            eyeTurn = Settle(eyeTurn, seen + glance * .55f, ref eyeSpeed, FamilyMotion.EyeResponse, 900, seconds);
             var turn = frame * Quaternion.Euler(-eyeTurn.y, eyeTurn.x, 0) * Quaternion.Inverse(frame);
             foreach (int eye in new[] { eyeL, eyeR })
             {
@@ -701,23 +633,5 @@ namespace SpaceDragon.FirstContact
                 }
         }
 
-        private void Face(float seconds)
-        {
-            blinkIn -= seconds; blinkAge += seconds;
-            if (blinkIn < 0) { blinkAge = 0; blinkIn = 1.6f + 3.8f * (float)dice.NextDouble(); }
-            float lid = asleep ? 1 : blinkAge < .07f ? blinkAge / .07f : blinkAge < .12f ? 1 : Mathf.Clamp01(1 - (blinkAge - .12f) / .12f);
-            foreach (var pair in feeling)
-            {
-                face.TryGetValue(pair.Key, out float now);
-                face[pair.Key] = Mathf.Lerp(now, pair.Value, 1 - Mathf.Exp(-7 * seconds));
-            }
-            foreach (var pair in face)
-                if (shape.TryGetValue(pair.Key, out int s)) skin.SetBlendShapeWeight(s, Mathf.Clamp(pair.Value * 100, 0, 120));
-            face.TryGetValue("blinkL", out float held);
-            if (shape.TryGetValue("blinkL", out int bl)) skin.SetBlendShapeWeight(bl, Mathf.Max(lid, held) * 100);
-            if (shape.TryGetValue("blinkR", out int br)) skin.SetBlendShapeWeight(br, Mathf.Max(lid, held) * 100);
-            for (int i = 0; i < mouth.Length; i++)
-                if (mouthShape[i] >= 0) skin.SetBlendShapeWeight(mouthShape[i], mouth[i] * 100 * mouthGain);
-        }
     }
 }

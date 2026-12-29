@@ -10,7 +10,6 @@ namespace SpaceDragon.FirstContact
     /// <summary>The living room: the title, the countdown, the signal, and the thing that fell out of the sky.</summary>
     internal sealed partial class StoryNight
     {
-        private static readonly Vector3 Screen0 = new Vector3(-4, 1.44f, 1.268f);
         private static readonly Vector3 Tower = new Vector3(-3.63f, .097f, -.27f);
         private const float Cube = .068f;
 
@@ -27,6 +26,8 @@ namespace SpaceDragon.FirstContact
         private Material[] cubePaint; private Mesh cubeMesh;
         private Material glass; private readonly List<MeshRenderer> shutters = new List<MeshRenderer>();
         private GameObject rugFloor;
+        private Transform remote, remoteKey;
+        private Material remoteLight;
 
         private void BuildRoom()
         {
@@ -34,11 +35,13 @@ namespace SpaceDragon.FirstContact
             screenPicture = paint.Keep(new Texture2D(2, 2, TextureFormat.RGB24, true)); stream.Show(0, screenPicture);
             mapPicture = StoryFiles.Picture("map.jpg");
             screenPaint = paint.Lit("Story.screen", Color.black, Color.white * 1.3f, .72f, 0, null, screenPicture);
-            screenPane = Pane("Story.screen", Screen0, new Vector2(1.2f, .69f), Quaternion.identity, screenPaint);
+            screenPane = Pane("Story.screen", Screen0, new Vector2(1.2f, .69f), ScreenTurn, screenPaint);
             // From inside, a window at night is dark. From outside it glows, until the lights go out.
             glass = paint.Flat("Story.glass", new Color(.010f, .016f, .030f), .90f);
             foreach (float z in new[] { -1.971f, 1.971f }) { Pane("Story.window", new Vector3(-.512f, 1.377f, z), new Vector2(1.44f, 1.33f), Quaternion.Euler(0, 90, 0), glass); shutters.Add(Pane("Story.window", new Vector3(-.488f, 1.377f, z), new Vector2(1.44f, 1.33f), Quaternion.Euler(0, -90, 0), glass)); }
             cubeMesh = paint.Keep(Block(Cube, .006f));
+            BuildSlider();
+            BuildRemote();
             var picture = StoryFiles.Picture("blocks.jpg");
             cubePaint = new Material[8];
             for (int i = 0; i < 8; i++)
@@ -52,6 +55,52 @@ namespace SpaceDragon.FirstContact
         }
 
 
+
+        // The yard opening stays walkable. The sliding leaf stacks over the
+        // negative-Z window. The other end is lined with timber behind the TV.
+        private void BuildSlider()
+        {
+            var timber = paint.Flat("Oak lining", new Color(.50f, .34f, .24f), .33f);
+            var dark = paint.Flat("Shadow gap", new Color(.10f, .095f, .105f));
+            var frame = paint.Flat("Powder coated frame", new Color(.80f, .76f, .68f), .4f);
+            var grip = paint.Flat("Slider handle", new Color(.52f, .43f, .31f), .48f, .60f);
+            var track = paint.Flat("Brushed track", new Color(.24f, .29f, .33f), .48f, .55f);
+            var glow = paint.Lit("Recessed light", Color.black, new Color(1.30f, .69f, .31f));
+            void Trim(Material surface, float x, float y, float z, float w, float h, float d)
+            {
+                var part = Thing(surface.name, cubeMesh, surface);
+                part.SetParent(room.root, false);
+                part.localPosition = new Vector3(x, y, z);
+                part.localScale = new Vector3(w, h, d) / Cube;
+                part.gameObject.layer = Indoors;
+            }
+            Trim(dark, -.694f, 1.31f, 1.96f, .108f, 2.56f, 1.87f);
+            for (int i = 0; i < 32; i++)
+                Trim(timber, -.754f, 1.31f, 1.061f + i * .058f, .044f, 2.56f, .046f);
+            Trim(glow, -.782f, 2.48f, 1.96f, .007f, .014f, 1.76f);
+            Trim(frame, -.69f, 2.54f, .00f, .18f, .10f, 5.72f);
+            foreach (float z in new[] { -2.85f, -.97f, .98f })
+                Trim(frame, -.702f, 1.29f, z, .087f, 2.45f, .052f);
+            foreach (float y in new[] { .118f, 2.46f })
+                Trim(frame, -.70f, y, -1.91f, .08f, .078f, 1.91f);
+            foreach (float x in new[] { -.717f, -.66f })
+                Trim(track, x, .097f, -.915f, .021f, .014f, 3.82f);
+            Trim(grip, -.795f, 1.09f, -.996f, .026f, .40f, .031f);
+            foreach (float y in new[] { .912f, 1.268f })
+                Trim(grip, -.76f, y, -.996f, .073f, .025f, .032f);
+            // Lamp plinth beside the relocated toy cabinet.
+            Trim(timber, -5.25f, .335f, 2.68f, .48f, .51f, .41f);
+            Trim(dark, -5.25f, .56f, 2.68f, .49f, .012f, .42f);
+            // The atlas still carries contact shadows from the old television
+            // and cabinet. Line that wall up to the original picture hooks.
+            var plaster = paint.Flat("Linen plaster", new Color(.79f, .74f, .65f), .08f);
+            var panel = paint.Flat("Sage panel", new Color(.26f, .36f, .35f), .21f);
+            Trim(plaster, -4.11f, 1.71f, 2.892f, 6.72f, 1.71f, .012f);
+            Trim(panel, -4.11f, .53f, 2.89f, 6.72f, .82f, .016f);
+            Trim(timber, -4.11f, .946f, 2.873f, 6.72f, .026f, .054f);
+            for (int i = 0; i < 12; i++)
+                Trim(panel, -7.19f + i * .56f, .54f, 2.873f, .036f, .785f, .023f);
+        }
 
         /// <summary>A wooden block with soft edges and one picture on every side.</summary>
         private static Mesh Block(float size, float edge)
@@ -86,6 +135,84 @@ namespace SpaceDragon.FirstContact
             return mesh;
         }
 
+        // A slim TV remote. All parts share the bevelled block mesh. The grip is
+        // measured in metres relative to the wrist, independent of bone scale.
+        private void BuildRemote()
+        {
+            remote = new GameObject("Story.remote").transform;
+            remote.SetParent(stage, false);
+            var shell = paint.Flat("Remote.shell", new Color(.08f, .105f, .14f), .45f);
+            var rim = paint.Flat("Remote.edge", new Color(.70f, .75f, .79f), .52f, .45f);
+            var key = paint.Flat("Remote.key", new Color(.70f, .74f, .78f));
+            var power = paint.Flat("Remote.power", new Color(.94f, .075f, .035f));
+            remoteLight = paint.Lit("Remote.send", new Color(.40f, .025f, .015f), Color.black);
+            Transform Part(Material material, float x, float y, float z, float width, float height, float length)
+            {
+                var piece = Thing(material.name, cubeMesh, material);
+                piece.SetParent(remote, false);
+                piece.localPosition = new Vector3(x, y, z) * .001f;
+                piece.localScale = new Vector3(width, height, length) * (.001f / Cube);
+                return piece;
+            }
+            Part(shell, 0, -2, 0, 39, 11, 185);
+            Part(rim, 0, 2, 0, 40, 3, 186);
+            Part(shell, 0, 5, 0, 39, 5, 185);
+            Part(remoteLight, 0, 0, 88, 19, 6, 6);
+            Part(rim, 0, 8, 46, 26, 3, 26);
+            Part(shell, 0, 9, 46, 15, 3, 15);
+            remoteKey = Part(power, 10, 9, 11, 12, 4, 12);
+            Part(key, -9, 9, 18, 11, 4, 12);
+            for (int i = -1; i <= 1; i++) Part(key, i * 11, 9, 69, 8, 3, 8);
+            remote.gameObject.SetActive(false);
+        }
+
+        private void AimRemote(Vector3 wrist)
+        {
+            var aim = Quaternion.LookRotation(Screen0 - wrist);
+            paul.right.To(wrist);
+            paul.right.hand = aim * remoteGrip;
+        }
+
+        private Quaternion remoteGrip;
+        private Vector3 remoteSeat;
+        private void HoldRemote()
+        {
+            // Express the hand in the remote's frame. Invert the grip once, then
+            // follow the solved wrist after IK, even while the reach is easing.
+            remoteGrip = paul.HandTurn(false, new Vector3(-.211f, -.708f, .674f), new Vector3(-.850f, .474f, .231f));
+            remoteSeat = new Vector3(-.05766f, -.01813f, .07584f);
+            paul.right.gripGoal = .80f;
+            paul.right.stillGoal = 1;
+            AimRemote(new Vector3(-3.99f, .86f, .19f));
+            remote.gameObject.SetActive(true);
+            after.Add(FollowRemote);
+        }
+
+        private void FollowRemote()
+        {
+            var wrist = paul.Bone("R Hand");
+            var rotation = wrist.rotation * Quaternion.Inverse(remoteGrip);
+            remote.SetPositionAndRotation(wrist.position + rotation * remoteSeat, rotation);
+            // The seated clip was recorded at a table. Support the free hand
+            // on his own leg as he leans forward to press the button.
+            Vector3 hip = paul.Bone("L Thigh").position, knee = paul.Bone("L Calf").position;
+            paul.left.To(Vector3.Lerp(hip, knee, .68f) + Vector3.up * .108f);
+            paul.left.hand = paul.HandTurn(true, (knee - hip).normalized - Vector3.up * .14f, Vector3.down);
+            paul.left.gripGoal = .18f;
+        }
+
+        private void ReleaseRemote()
+        {
+            after.Remove(FollowRemote);
+            remote.gameObject.SetActive(false);
+            remoteKey.localPosition = new Vector3(.010f, .009f, .011f);
+            remoteLight.SetColor("_EmissionColor", Color.black);
+            paul.right.gripGoal = 0;
+            paul.right.Rest();
+            paul.left.gripGoal = 0;
+            paul.left.Rest();
+        }
+
         // ---- light -------------------------------------------------------------------
 
         private float lampLevel = 1;
@@ -109,8 +236,14 @@ namespace SpaceDragon.FirstContact
             faces = 0;
             look.Lamp("floor", new Vector3(-2.8f, 1.62f, -2.02f), new Color(1, .70f, .42f), 5.2f * level, 6, true);
             look.Lamp("side", new Vector3(-6.46f, 1.1f, -2.06f), new Color(1, .70f, .42f), 2.4f * level, 5, true);
-            look.Lamp("desk", new Vector3(-5.02f, 1.5f, 1.24f), new Color(1, .72f, .45f), 2.0f * level, 4, true);
+            look.Lamp("desk", new Vector3(-5.25f, 1.10f, 2.68f), new Color(1, .72f, .45f), 2.0f * level, 4, true);   // the lamp on the TV console
             look.Lamp("fill", new Vector3(-2.2f, 2.2f, .9f), new Color(1, .82f, .62f), 1.5f * level, 6, true);
+            // A little reflected pendant light on the island front and the appliance doors.
+            look.Lamp("island", new Vector3(-7.95f, 1.35f, .22f), new Color(1, .83f, .66f), 2.1f * level, 3.5f);
+            look.Lamp("cabinets", new Vector3(-10.85f, 1.42f, 1.24f), new Color(1, .86f, .72f), 1.6f * level, 3.2f);
+            look.Lamp("banister", new Vector3(-15.4f, 2.18f, -.12f), new Color(1, .80f, .59f), 3.3f * level, 4.4f);
+            look.Lamp("dining", new Vector3(-13.38f, 1.77f, -.70f), new Color(1, .79f, .60f), 1.25f * level, 3.1f);
+            look.Lamp("lining", new Vector3(-1.25f, 2.12f, 1.84f), new Color(1, .82f, .62f), .68f * level, 2.25f);
             room.Glow(Color.Lerp(new Color(.030f, .040f, .070f), Color.white, level));
         }
 
@@ -118,7 +251,7 @@ namespace SpaceDragon.FirstContact
         {
             // The picture itself, and the light it throws on faces.
             screenPaint.SetColor("_EmissionColor", Color.white * (1.35f * screenPower));
-            look.Lamp("screen", new Vector3(-4, 1.44f, 1.05f), screenColor, screenGlow * screenPower, 3.4f, true);
+            look.Lamp("screen", Screen0 - Vector3.right * .58f, screenColor, 6.5f * screenGlow * screenPower, 7, true);
         }
 
         // ---- the title ----------------------------------------------------------------
@@ -158,12 +291,14 @@ namespace SpaceDragon.FirstContact
 
         private void SetRoom()
         {
+            ShowBedroom(false);
             RoomLight();
             room.Show(true); yard.Show(true); town.Show(false); water.gameObject.SetActive(false); yard["far"].enabled = true;
             foreach (var one in cast.all) { suits[one].Show(-1); one.root.gameObject.SetActive(true); one.Calm(); }
             LetGo(); after.Clear(); light.Clear(); speaking.Clear();
-            Put(paul, -4.42f, .22f, 4, "m.sittable");
-            Put(luke, -3.42f, .16f, -14, "m.idle2");
+            ReleaseRemote();
+            Put(paul, -4.42f, .22f, 49, "m.sittable");
+            Put(luke, -3.26f, .05f, 38, "m.idle2");
             Put(maria, -4.42f, -1.80f, 6, "f.sit2");
             Put(luna, -3.84f, -1.74f, 4, "f.sit", .27f);
             if (StoryMoves.HeldThings) Put(lyla, Builder.x, Builder.y, -48, "f.crouch"); else Put(lyla, -3.36f, -.50f, -48, "f.crouch");
@@ -198,14 +333,26 @@ namespace SpaceDragon.FirstContact
 
         private IEnumerator Title()
         {
-            // In through the back door, past the boxes, while someone tells us where we are.
+            // The upstairs desk and the banister lead us downstairs during the existing narration.
             voice.Hold("amb_room", .4f, 4); voice.Hold("m_home", .55f, 4);
             Bars(true);
             After(.7f, () => Banner("chapter", .30f, .30f)); After(4.4f, () => Banner(null));
             Drift(Slide(new View(new Vector3(6.6f, 1.7f, 1.0f), new Vector3(-2, 1.35f, -.1f), 44), new View(new Vector3(.7f, 1.55f, .15f), new Vector3(-4, 1.1f, -.1f), 44), 7.5f), 2.5f, .4f);
             yield return Wait(1.6f);
+            After(1.7f, () =>
+            {
+                ShowBedroom(true);
+                Push(new View(new Vector3(-3.98f, 5.30f, 1.575f), new Vector3(-4, 3.14f, -.16f), 87),
+                     new View(new Vector3(-3.84f, 5.24f, 1.54f), new Vector3(-4.01f, 3.25f, -.14f), 83), 5, .08f);
+            });
             yield return Say("n01", .5f);
-            Drift(Slide(new View(new Vector3(-.2f, 1.55f, .35f), new Vector3(-2.6f, .75f, 1.9f), 42), new View(new Vector3(-1.35f, 1.45f, .1f), new Vector3(-4.2f, .95f, .1f), 42), 9), 3, .4f);
+            ShowBedroom(false);
+            Push(new View(new Vector3(-14.40f, 1.78f, 1.61f), new Vector3(-15.93f, .85f, -.8f), 64),
+                 new View(new Vector3(-14.50f, 1.69f, 1.48f), new Vector3(-15.99f, .83f, -1), 61), 4, .1f);
+            After(3.1f, () => Push(new View(new Vector3(-7.12f, 1.58f, -1.18f), new Vector3(-11, 1.16f, .82f), 56),
+                                    new View(new Vector3(-7.63f, 1.55f, -.96f), new Vector3(-11, 1.17f, .85f), 54), 4, .1f));
+            After(5.9f, () => Push(new View(new Vector3(-1.24f, 1.51f, .63f), new Vector3(-4.35f, .93f, -.53f), 48),
+                                    new View(new Vector3(-1.35f, 1.46f, .58f), new Vector3(-4.35f, .85f, -.47f), 46), 4, .2f));
             yield return Wait(.2f);
             yield return Say("n02", .3f);
         }
@@ -235,7 +382,7 @@ namespace SpaceDragon.FirstContact
             {
                 number = n; count0 = (float)clock;
                 if (n == 9) Cut(() => new View(new Vector3(-4.32f, .74f, -.78f), new Vector3(-3.45f, .30f + .02f * built, -.36f), 46), .4f);
-                if (n == 7) Push(new View(new Vector3(-3.05f, 1.62f, -1.35f), new Vector3(-4.05f, 1.22f, 1.2f), 44), new View(new Vector3(-3.25f, 1.55f, -1.05f), new Vector3(-4.05f, 1.25f, 1.2f), 42), 5);
+                if (n == 7) Push(new View(new Vector3(-4.18f, 1.51f, .85f), new Vector3(-.80f, 1.25f, .96f), 45), new View(new Vector3(-3.86f, 1.47f, 1.13f), new Vector3(-.80f, 1.29f, 1.12f), 42), 5);
                 if (n == 6) Push(new View(new Vector3(-2.72f, 1.12f, -.36f), new Vector3(-4.12f, .88f, -1.80f), 41), new View(new Vector3(-2.84f, 1.10f, -.46f), new Vector3(-4.14f, .88f, -1.80f), 40), 5);
                 // She gets up for the last one, so this looks from further back: her, the whole tower, and her brother counting.
                 if (n == 4 && StoryMoves.HeldThings) Cut(() => new View(new Vector3(-4.66f, 1.20f, -1.02f), new Vector3(-3.465f, .74f, -.33f), 47), .4f);
@@ -308,21 +455,42 @@ namespace SpaceDragon.FirstContact
             {
                 float t = (float)clock - start;
                 signal.Show((int)(t * 12) % signal.Count, screenPicture);
-                screenColor = Color.Lerp(new Color(.55f, .40f, 1), new Color(.35f, .85f, 1), Mathf.Clamp01(t - 1));
+                screenColor = Color.Lerp(new Color(.55f, .40f, 1), new Color(.24f, .58f, 1), Mathf.Clamp01(t - 1));
                 screenGlow = .62f + .42f * Mathf.PerlinNoise(t * 9, 3);
             };
             light.Add(film);
             voice.Hold("signal", .7f, .15f);
             luke.Play("m.idle2", .5f);
-            foreach (var one in cast.all) { one.Feel("smile", 0); one.Feel("browUp", .5f); one.Feel("wide", .35f); }
+            void Notice(StoryRig actor, float lift)
+            {
+                actor.Feel("smile", 0); actor.Feel("browUp", lift); actor.Feel("wide", lift * .82f);
+            }
+            Notice(luke, .84f);
+            After(.11f, () => Notice(paul, .49f));
+            After(.18f, () => Notice(maria, .44f));
+            After(.32f, () => Notice(luna, .68f));
+            After(.45f, () => Notice(lyla, .59f));
             AllWatch(() => Screen0);
-            Push(new View(new Vector3(-3.72f, 1.36f, -.15f), Screen0, 40), new View(new Vector3(-3.90f, 1.41f, .28f), Screen0, 36), 5, .8f);
+            // Hold the signal full in the frame over the packing cartons.
+            Push(new View(new Vector3(-3.82f, 1.36f, 1.68f), Screen0, 22), new View(new Vector3(-3.39f, 1.41f, 1.86f), Screen0, 19), 3, .8f);
+            HoldRemote();
             yield return Wait(2.1f);
+            paul.Feel("browUp", 0); paul.Feel("browDown", .52f);
+            paul.Feel("wide", 0); paul.Feel("squint", .31f);
             yield return Say("l01", .25f);
             // Their faces, in its light.
-            Push(new View(new Vector3(-3.55f, 1.32f, 1.10f), new Vector3(-4.25f, 1.02f, -.35f), 46, 6, paul.Eyes), new View(new Vector3(-3.62f, 1.30f, 1.02f), new Vector3(-4.2f, 1.02f, -.35f), 43, 6, paul.Eyes), 6);
-            paul.right.To(new Vector3(-4.06f, .985f, .72f)); paul.right.gripGoal = .3f;
+            Push(new View(new Vector3(-2.92f, 1.30f, 1.20f), new Vector3(-4.21f, 1.02f, -.08f), 42, 6, paul.Eyes), new View(new Vector3(-3.02f, 1.29f, 1.16f), new Vector3(-4.19f, 1.04f, -.10f), 39, 6, paul.Eyes), 6);
+            AimRemote(new Vector3(-3.81f, 1.12f, .43f));
+            paul.lean = new Vector3(5, -3, 0);
+            After(.4f, () => { paul.Feel("squint", 0); paul.Feel("browDown", .12f); });
             yield return Wait(.25f);
+            remoteKey.localPosition += Vector3.down * .002f;
+            remoteLight.SetColor("_EmissionColor", new Color(3, .06f, .025f));
+            After(.16f, () =>
+            {
+                remoteKey.localPosition += Vector3.up * .002f;
+                remoteLight.SetColor("_EmissionColor", Color.black);
+            });
             Watch(luke, paul);
             yield return Say("p01", .3f);
             Watch(lyla, luke);
@@ -333,7 +501,11 @@ namespace SpaceDragon.FirstContact
             voice.Hold("signal", 0, .08f);
             yield return Over(.16f, t => { screenPower = 1 - t; });
             screenPower = 0;
-            paul.right.Rest();
+            paul.lean = Vector3.zero;
+            Watch(luke, () => Screen0);
+            After(.28f, () => Watch(luke, paul));
+            maria.Feel("browSad", .56f);
+            AimRemote(new Vector3(-3.99f, .86f, .19f));
             Watch(maria, paul); maria.Play("f.sit2", .3f);
             yield return Wait(.7f);
             Push(new View(new Vector3(-2.15f, 1.35f, .85f), new Vector3(-4.35f, .92f, -.65f), 45), new View(new Vector3(-2.3f, 1.33f, .7f), new Vector3(-4.35f, .92f, -.65f), 43), 7);
@@ -368,7 +540,8 @@ namespace SpaceDragon.FirstContact
                 flash = Mathf.Pow(t, 3);
                 fx.Line(at, at + (a - b).normalized * 5, .16f, new Color(1.4f, 1.9f, 2.4f, 0)); fx.Glow(at, .8f, new Color(.9f, 1.4f, 1.8f, 0));
             });
-            voice.Play("whump", 1); voice.Play("fence", .6f);
+            // Leave room for the fence hit on the same audio frame.
+            voice.Play("whump", .9f); voice.Play("fence", .6f);
             voice.Hold("longnote", 0, .5f);
             shake = 1;
             Outside(true);
@@ -384,6 +557,7 @@ namespace SpaceDragon.FirstContact
             Watch(luna, () => Tower); Watch(lyla, () => Tower);
             yield return Wait(.85f);
             Watch(luna, maria);
+            After(.18f, () => Watch(maria, luna));
             Push(new View(new Vector3(-2.84f, 1.12f, -.42f), new Vector3(-4.10f, .92f, -1.78f), 39, 5), new View(new Vector3(-2.92f, 1.11f, -.50f), new Vector3(-4.10f, .92f, -1.78f), 37, 5), 3);
             yield return Say("u01", .4f);
             Watch(luke, () => new Vector3(1, 1.2f, .4f));
@@ -392,12 +566,14 @@ namespace SpaceDragon.FirstContact
             Turn(luke, new Vector3(-.5f, 0, 0), .4f);
             yield return Say("l02", .3f);
             AllWatch(maria);
+            Watch(maria, luke);
             Push(new View(new Vector3(-2.88f, 1.20f, -.48f), new Vector3(-4.30f, .98f, -1.76f), 38), new View(new Vector3(-2.98f, 1.19f, -.56f), new Vector3(-4.30f, .99f, -1.76f), 36), 5);
             maria.Feel("browUp", .3f); maria.Feel("smile", .25f);
             maria.Gesture("f.talk", .5f);
             yield return Say("m03", .1f);
             maria.EndGesture();
             yield return Fading(1, .35f);
+            ReleaseRemote();
         }
 
         /// <summary>The tower comes down the way a real one would.</summary>

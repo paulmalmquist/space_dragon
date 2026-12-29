@@ -11,10 +11,12 @@ namespace SpaceDragon.FirstContact
         private static Vector3 Bed => new Vector3(-1.32f, .083f, -.92f);
         private Transform blanket;
         private float coreGlow = 1, coreHum;
+        private float settling;
 
         /// <summary>The Core, tucked in by the back door.</summary>
         private void TuckIn(bool on)
         {
+            settling = 0;
             if (blanket == null) { blanket = props.Make("blanket", stage); foreach (var part in blanket.GetComponentsInChildren<Transform>()) part.gameObject.layer = StoryLook.Actors; }
             blanket.gameObject.SetActive(on);
             foreach (var petal in petals) petal.gameObject.SetActive(!on);
@@ -30,6 +32,10 @@ namespace SpaceDragon.FirstContact
         {
             float t = (float)clock, breathe = .72f + .28f * Mathf.Sin(t * 1.25f), g = coreGlow * breathe;
             heart.localRotation = Quaternion.Euler(0, t * 14, 0); ringA.localRotation = Quaternion.Euler(t * 20, t * 7, 20); ringB.localRotation = Quaternion.Euler(70, t * -15, t * 11);
+            // The outer band settles upright under her palm so its high
+            // point stays at a constant height even when the player waits.
+            if (settling > 0)
+                ringB.localRotation = Quaternion.Slerp(ringB.localRotation, Quaternion.Euler(90, 0, 0), settling);
             heartPaint.SetColor("_EmissionColor", Color.Lerp(Ice, Color.white, .35f) * (3.2f * g)); bowlPaint.SetColor("_EmissionColor", Ice * (1.6f * g));
             look.Lamp("pod", heart.position + Vector3.up * .20f, new Color(.34f, .62f, 1), .85f * g, 3.2f);
             fx.Glow(heart.position, .34f, Ice * (.10f * g));
@@ -54,7 +60,7 @@ namespace SpaceDragon.FirstContact
         {
             Indoor();
             Bars(true);
-            Put(paul, -2.05f, -.42f, 118); Put(maria, -4.82f, -.34f, 24); Put(luke, -3.86f, .14f, -4); Put(lyla, -3.40f, .20f, -18); Put(luna, -1.86f, -.60f, 118, "f.crouch");
+            Put(paul, -2.08f, -.13f, 132); Put(maria, -4.82f, -.34f, 24); Put(luke, -3.86f, .14f, -4); Put(lyla, -3.40f, .20f, -18); Put(luna, -1.86f, -.60f, 118, "f.crouch");
             AllWatch(() => heart.position); Watch(luke, () => OnScreen(.5f, .5f)); Watch(maria, () => OnScreen(.5f, .5f)); Watch(lyla, () => OnScreen(.5f, .5f));
             Smile(.6f, luna, paul, maria); Smile(.5f, luke, lyla);
             voice.Hold("m_home", .38f, 3); voice.Hold("m_yard", 0, 2); voice.Hold("amb_night", .10f, 2); voice.Hold("amb_room", .40f, 2); voice.Hold("podbreath", .22f, 2); voice.Hold("wind", 0, .5f); voice.Hold("thrust", 0, .5f);
@@ -63,7 +69,9 @@ namespace SpaceDragon.FirstContact
             // Dad lets go of it, and the armor lets go of Dad.
             var suit = suits[paul]; float reach = suit.reach;
             paul.lean = new Vector3(30, 0, 0); paul.hipOffset = new Vector3(0, -.16f, -.05f);
-            paul.left.To(heart.position + new Vector3(-.16f, -.05f, .14f)); paul.right.To(heart.position + new Vector3(.02f, -.05f, .22f));
+            paul.left.To(heart.position + new Vector3(-.28f, .34f, .56f));
+            paul.right.To(luna.root.position + new Vector3(-.12f, .67f, .10f));
+            paul.right.hand = paul.HandTurn(false, new Vector3(.7f, -.4f, -.5f), Vector3.down);
             yield return Wait(1.0f);
             paul.left.Rest(); paul.right.Rest();
             Go(Over(.9f, t => { paul.lean = new Vector3(30 * (1 - Ease(t)), 0, 0); paul.hipOffset = new Vector3(0, -.16f, -.05f) * (1 - Ease(t)); }));
@@ -72,22 +80,21 @@ namespace SpaceDragon.FirstContact
             suit.Show(-1);
             Watch(paul, luna);
             yield return Wait(.5f);
-            // Over at the computer, the town has seven new things in it.
-            Put(paul, -2.98f, -.02f, -32); Watch(paul, () => OnScreen(.5f, .5f));
+            // Over at the TV, the town has seven new things in it.
+            Put(paul, -2.94f, .19f, 52); Watch(paul, () => OnScreen(.5f, .5f));
             Action ringing = () =>
             {
-                for (int i = 0; i < 3; i++) { }
                 float t = (float)clock; var p = OnScreen(.588f, .683f); float k = Mathf.Repeat(t * .8f, 1);
-                fx.Ring(p - Vector3.forward * .004f, Vector3.right * (.055f + .05f * k), Vector3.up * (.055f + .05f * k), .005f, Gold * (1.6f * (1 - k)), 36);
-                fx.Ring(p - Vector3.forward * .004f, Vector3.right * .060f, Vector3.up * .060f, .004f, Gold * 1.2f, 36);
+                fx.Ring(p - Vector3.right * .004f, Vector3.back * (.055f + .05f * k), Vector3.up * (.055f + .05f * k), .005f, Gold * (1.6f * (1 - k)), 36);
+                fx.Ring(p - Vector3.right * .004f, Vector3.back * .060f, Vector3.up * .060f, .004f, Gold * 1.2f, 36);
             };
-            Cut(Slide(new View(new Vector3(-3.80f, 1.62f, -1.98f), new Vector3(-3.96f, 1.20f, 1.2f), 46), new View(new Vector3(-3.82f, 1.56f, -1.62f), new Vector3(-3.96f, 1.24f, 1.2f), 44), 7), .4f);
+            Cut(Slide(new View(new Vector3(-4.49f, 1.68f, 1.31f), new Vector3(-.94f, 1.17f, .96f), 48), new View(new Vector3(-4.12f, 1.62f, 1.39f), new Vector3(-.94f, 1.2f, 1.06f), 45), 7), .4f);
             yield return Wait(.5f);
             Go(Later(.3f, () => paul.Gesture("m.shrug", .8f, 0, 1, false)));
             yield return Say("p12", .35f);
             paul.EndGesture();
             maria.Gesture("f.talk", .5f);
-            Push(new View(new Vector3(-3.62f, 1.44f, -.02f), OnScreen(.55f, .58f), 40), new View(new Vector3(-3.72f, 1.46f, .22f), OnScreen(.57f, .62f), 38), 5);
+            Push(new View(new Vector3(-2.24f, 1.44f, 1.70f), OnScreen(.55f, .58f), 40), new View(new Vector3(-2f, 1.46f, 1.76f), OnScreen(.57f, .62f), 38), 5);
             light.Add(ringing);
             voice.Play("tick", .6f);
             yield return Say("m11", .1f);
@@ -103,11 +110,23 @@ namespace SpaceDragon.FirstContact
             light.Remove(ringing);
             // Behind them, somebody has already decided.
             Cut(() => new View(new Vector3(-2.35f, .70f, -1.72f), new Vector3(-1.62f, .40f, -.78f), 38, 4, luna.Eyes), .4f);
-            luna.root.SetPositionAndRotation(new Vector3(-1.70f, .083f, -.68f), Quaternion.Euler(0, 122, 0));
-            Action hug = () => { luna.left.To(heart.position + new Vector3(.10f, .02f, .17f)); luna.right.To(heart.position + new Vector3(-.16f, .0f, -.12f)); luna.lean = new Vector3(26, 0, 0); };
-            after.Add(hug);
-            Watch(luna, () => new Vector3(-3.1f, 1.2f, -.2f)); luna.Feel("smile", .75f);
+            luna.root.SetPositionAndRotation(new Vector3(-1.63f, .097f, -.72f), Quaternion.Euler(0, 122, 0));
+            var across = luna.root.right;
+            var toward = luna.root.forward;
+            luna.lean = new Vector3(19, 0, -4);
+            luna.left.To(heart.position - toward * .12f - across * .14f + Vector3.up * .035f);
+            luna.left.hand = luna.HandTurn(true, toward, across);
+            luna.left.gripGoal = .26f;
+            Watch(luna, () => heart.position); luna.Feel("smile", .75f);
+            After(.12f, () =>
+            {
+                luna.right.To(heart.position - toward * .12f + across * .14f);
+                luna.right.hand = luna.HandTurn(false, toward, -across);
+                luna.right.gripGoal = .32f;
+            });
             yield return Wait(.5f);
+            Watch(luna, () => heart.position + Vector3.up * .08f);
+            luna.Feel("squint", .24f);
             yield return Say("u09", .5f);
             Cut(Slide(new View(new Vector3(-1.62f, 1.22f, -1.05f), new Vector3(-3.55f, 1.05f, .02f), 46), new View(new Vector3(-1.72f, 1.22f, -1.0f), new Vector3(-3.50f, 1.08f, .02f), 43), 5), .4f);
             AllWatch(luna); Turn(maria, new Vector3(-1.7f, 0, -.7f), .6f); Turn(lyla, new Vector3(-1.7f, 0, -.7f), .5f); Turn(paul, new Vector3(-1.7f, 0, -.7f), .4f); Turn(luke, new Vector3(-1.7f, 0, -.7f), .5f);
@@ -115,7 +134,8 @@ namespace SpaceDragon.FirstContact
             yield return Wait(.7f);
             Watch(paul, luke); Watch(luke, paul);
             yield return Say("p13", .6f);
-            after.Remove(hug);
+            luna.left.gripGoal = luna.right.gripGoal = 0;
+            luna.left.Rest(); luna.right.Rest();
             yield return Fading(1, 1.1f);
         }
 
@@ -127,7 +147,7 @@ namespace SpaceDragon.FirstContact
             screenPower = 0; light.Remove(ScreenLight); screenPaint.SetColor("_EmissionColor", Color.black); look.Out("screen");
             foreach (var one in new[] { paul, luke, lyla }) one.root.gameObject.SetActive(false);
             Put(maria, -5.55f, -.55f, 80); Put(luna, -3.05f, .10f, 108);
-            luna.Gaits("f.idle2", "f.stroll", "f.funnywalk", "f.funnyrun");
+            luna.Gaits("f.idle2", "f.stroll", "f.walk", "f.run");
             Lamps(.55f); look.Lamp("fill", new Vector3(-1.75f, 1.25f, .75f), new Color(1, .80f, .60f), 1.1f, 4, true);
             coreGlow = .85f;
             voice.Hold("m_home", 0, 2); voice.Hold("m_night", .5f, 2); voice.Hold("amb_night", .22f, 2); voice.Hold("amb_room", .25f, 2); voice.Hold("podbreath", .24f, 2); voice.Hold("m_yard", 0, .5f);
@@ -135,26 +155,40 @@ namespace SpaceDragon.FirstContact
             Push(new View(new Vector3(-1.05f, .78f, .72f), new Vector3(-2.35f, .42f, -.42f), 46), new View(new Vector3(-.98f, .70f, .42f), new Vector3(-1.85f, .36f, -.60f), 44), 6);
             Fade(0, 1.2f);
             yield return Wait(.6f);
-            yield return Walk(luna, -1.80f, -.62f, .75f, Bed);
+            yield return Walk(luna, -1.60f, -.765f, .75f, Bed);
             luna.Play("f.crouch", .5f);
             yield return Wait(.6f);
             luna.lean = new Vector3(20, 0, 0);
             Drift(() => new View(new Vector3(-1.62f, .52f, .28f), heart.position + new Vector3(-.16f, .06f, .05f), 42), 1.2f, .3f);
-            // Pat, pat, pat.
+            // Place the wrist a palm length back from the top of the ring.
+            // Keep contact between taps instead of restarting from the idle clip.
+            Vector3 toward = new Vector3(.85f, 0, -.53f);
+            Vector3 touch = heart.position - toward * .045f + Vector3.up * .157f;
+            luna.right.hand = luna.HandTurn(false, toward, Vector3.down);
+            luna.right.tied = .94f;
+            Go(Over(.42f, t => settling = Ease(t)));
+            luna.right.speed = 9;
+            luna.right.gripGoal = .12f;
+            luna.right.To(touch + Vector3.up * .057f);
             for (int i = 0; i < 3; i++)
             {
                 pressed = false;
                 var mine = Ask("space", () => heart.position + Vector3.up * .34f);
                 while (!Press && mine.age < (i == 0 ? 8 : 4)) yield return null;
                 Asked();
-                yield return Over(.34f, t => { float dip = Mathf.Sin(t * Mathf.PI); luna.right.speed = 9; luna.right.To(heart.position + new Vector3(-.10f, .17f - .055f * dip, .08f)); });
+                float lift = .057f - i * .009f;
+                yield return Over(.18f, t => luna.right.To(touch + Vector3.up * (lift * (1 - Ease(t)))));
+                yield return Wait(.045f);
                 voice.Play("soft", .7f, .9f + .06f * i); voice.Play("note" + (4 - i * 2), .22f);
-                coreGlow = .95f - .16f * i; luna.right.Rest();
+                coreGlow = .95f - .16f * i;
                 fx.Burst(heart.position + Vector3.up * .1f, 5, Ice * .7f, .3f, .005f, .9f, -.1f);
-                yield return Wait(.16f);
+                yield return Over(.275f, t => luna.right.To(touch + Vector3.up * ((lift - .009f) * Ease(t))));
             }
             CheckChapterTake();
-            luna.Feel("smile", .8f); luna.Feel("blinkL", .35f);
+            Go(Over(.82f, t => settling = 1 - Ease(t)));
+            luna.right.gripGoal = 0; luna.right.speed = 5; luna.right.Rest();
+            luna.Feel("smile", .8f); luna.Feel("blinkL", .35f); luna.Feel("blinkR", .35f);
+            After(.38f, () => { luna.Feel("blinkL", 0); luna.Feel("blinkR", 0); });
             yield return Wait(.3f);
             yield return Say("u10", .7f);
             // Lights out.

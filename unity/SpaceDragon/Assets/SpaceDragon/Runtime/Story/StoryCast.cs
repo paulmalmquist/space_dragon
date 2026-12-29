@@ -1,4 +1,4 @@
-using System.Collections.Generic;
+using SpaceDragon.Family;
 using UnityEngine;
 
 namespace SpaceDragon.FirstContact
@@ -13,25 +13,17 @@ namespace SpaceDragon.FirstContact
         public StoryCast(Transform parent, StoryPaint paint)
         {
             motion = new StoryMotion();
-            Material[] Skin(string body, string head) => new[]
-            {
-                paint.Textured(body + "_body.jpg", body + "_body_n.jpg", body + "_body_m.png", .9f),
-                paint.Textured(head + "_head.jpg", head + "_head_n.jpg", head + "_head_m.png", .92f, .8f)
-            };
-            paul = new StoryRig("Paul", "paul.sdm", motion, parent, Skin("paul", "paul"), 11);
-            maria = new StoryRig("Maria", "maria.sdm", motion, parent, Skin("maria", "maria"), 23);
-            luke = new StoryRig("Luke", "luke.sdm", motion, parent, Skin("luke", "luke"), 37);
-            luna = new StoryRig("Luna", "luna.sdm", motion, parent, Skin("luna", "girl"), 41);
-            lyla = new StoryRig("Lyla", "luna.sdm", motion, parent, Skin("lyla", "girl"), 59);
+            StoryRig Actor(FamilyMember member) => new StoryRig(member, motion, parent, paint);
+            paul = Actor(FamilyMember.Paul);
+            maria = Actor(FamilyMember.Maria);
+            luke = Actor(FamilyMember.Luke);
+            luna = Actor(FamilyMember.Luna);
+            lyla = Actor(FamilyMember.Lyla);
             all = new[] { paul, maria, luke, luna, lyla };
-            paul.Gaits("m.idle", "m.stroll", "m.walk", "m.jog");
-            luke.Gaits("m.idle2", "m.stroll", "m.walk", "m.run");
-            maria.Gaits("f.idle", "f.stroll", "f.walk", "f.run");
-            luna.Gaits("f.idle2", "f.funnywalk", "f.funnywalk", "f.funnyrun");
-            lyla.Gaits("f.idle", "f.stroll", "f.funnywalk", "f.funnyrun");
             foreach (var one in all)
             {
-                paint.Keep(one.skin.sharedMesh);
+                var member = one.member;
+                one.Gaits(member.Idle, member.Stroll, member.Walk, member.Run);
                 one.Stand(0);
             }
         }
