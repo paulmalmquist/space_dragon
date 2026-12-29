@@ -67,13 +67,12 @@ namespace SpaceDragon.Dogfight
             // Approach the bars with open hands. Let the fingers close only
             // after the returning shoulders have centred between both rails.
             float miss = new Vector3(portLocal.x, Mathf.Min(gripY - BoardingHatch.GripY, 0), portLocal.z).magnitude;
-            railReach = BoardingState.Ramp(.48f, .08f, gripY) * BoardingState.Ramp(.28f, .005f, miss);
+            railReach = BoardingState.Ramp(.48f, .08f, gripY) * BoardingState.Ramp(.20f, .001f, miss);
             bay.Present(b.Door, b.Reception, b.Extension, b.InBay && gripY <= .48f ? gripY : (float?)null);
 
             // First and last view from an aft quarter, clear of the keel. Let
             // the same rate-limited orbit track onto the spine as the jets fire.
-            if (b.InBay || b.Phase == BoardingPhase.Boarding || b.Phase == BoardingPhase.Deploying && b.PhaseTime < .14f)
-                seat = port.rotation * new Vector3(1.05f, -.91f, -2.1f) * Mathf.Max(1, h * .92f);
+            if (b.ShowTransfer) seat = port.rotation * BoardingState.TransferSeat(h);
 
             float speed = b.Velocity.magnitude;
             bool flight = b.Phase == BoardingPhase.Flying || b.Phase == BoardingPhase.Returning ||

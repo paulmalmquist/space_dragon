@@ -168,7 +168,7 @@ namespace SpaceDragon.Dogfight
         public bool Tethered { get; private set; }
         /// <summary>True while the member, not the dragon, is the one the player steers and the camera follows.</summary>
         public bool FollowMember => Phase >= BoardingPhase.Deploying && Phase <= BoardingPhase.Returning ||
-            (UseHatch && Phase == BoardingPhase.Boarding && !Captured);
+            (UseHatch && Phase == BoardingPhase.Boarding);
 
         public BoardingState(BoardingTuning tuning = null) { Tuning = tuning ?? new BoardingTuning(); Tuning.Validate(); }
 

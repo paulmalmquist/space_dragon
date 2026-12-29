@@ -15,9 +15,22 @@ namespace SpaceDragon.Dogfight
         public bool Captured { get; private set; }
         public bool InBay => UseHatch && Outside && (Captured || launch < LowerTime);
         public bool Visible => Outside && (!InBay || Door > .93f);
-        const float LowerTime = .56f, LiftTime = .86f;
+        const float LowerTime = .76f, LiftTime = .86f;
         float launch, lift, restDepth = 1.28f;
         Vector3 caughtAt, catchVelocity;
+
+        // The dragon has to receive the flyer before the firing window closes.
+        // Shed excess speed on a large-craft run without changing stored throttle.
+        internal float PickupLimit(FlightState carrier) =>
+            UseHatch && Outside && LargeCraftState.IsBoardingId(TargetId) && carrier.CruiseSpeed > carrier.Tuning.CruiseSpeed
+                ? carrier.Tuning.CruiseSpeed / carrier.CruiseSpeed : 1;
+
+        public bool ShowTransfer => InBay || Phase == BoardingPhase.Boarding ||
+            Phase == BoardingPhase.Returning && Reception > 0 ||
+            Phase == BoardingPhase.Deploying && PhaseTime < .14f;
+
+        public static Vector3 TransferSeat(float height) =>
+            new Vector3(1.05f, -1.32f, -2.1f) * Mathf.Max(1, height * .92f);
 
         public void FitSuit(float height)
         {

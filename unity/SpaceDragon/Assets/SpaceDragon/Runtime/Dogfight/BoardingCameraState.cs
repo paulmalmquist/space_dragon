@@ -64,7 +64,7 @@ namespace SpaceDragon.Dogfight
             if (chase == null || boarding == null || !FlightState.Finite(dt) || dt < 0) return;
             // Stay on the receiving rails until the suit has cleared the doors.
             bool transfer = boarding.UseHatch && CloseFollow;
-            float target = boarding.FollowMember || (transfer && boarding.Captured && boarding.Door > .95f) ? 1 : 0;
+            float target = boarding.FollowMember ? 1 : 0;
             if (boarding.Outside || (hasMember && Weight > 1e-6f))
             {
                 // Outside: sit behind the member. Back aboard: the last member view rides along with the chase
@@ -199,6 +199,7 @@ namespace SpaceDragon.Dogfight
             // the boots. The camera trails a taut line without rolling the horizon.
             bool prone = CloseFollow && boarding.UseHatch;
             Vector3 above = prone ? Vector3.up - course * course.y : Vector3.up;
+            if (prone) above = above * .74f + Vector3.Cross(Vector3.up, course) * .57f;
             float trail = prone && !reducedSeat ? 1 + .13f * boarding.Yank : 1;
             Vector3 place = following ? (above - course * (prone ? 2.05f : 3.4f)).normalized * (CloseDistance * trail) :
                 workSeat ?? (Vector3.up * 5 - course * FollowDistance - boarding.Velocity / FollowResponse);

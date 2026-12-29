@@ -32,6 +32,7 @@ namespace SpaceDragon.Dogfight.Tests
                 if (b.Phase == BoardingPhase.Flying && b.Door == 0) away = true;
                 if (b.Captured)
                 {
+                    Assert.That(b.FollowMember, Is.True, "keep the dragon coasting through the lift");
                     if (!caught) { first = i; Assert.That(b.Door, Is.GreaterThan(.99f)); }
                     if (b.Visible && b.Cradle == 1) caught = true;
                     if (caught && !b.Visible && b.Door < .5f) hidden = true;
@@ -66,9 +67,8 @@ namespace SpaceDragon.Dogfight.Tests
                     free ? 1 : 0, false, run.Time >= 3.1f);
                 run.Step(dt, input);
                 var focus = b.Outside ? b.Position : BoardingDragon.From(run.Dragon).Hatch(b.Tuning);
-                Vector3? seat = b.InBay || b.Phase == BoardingPhase.Boarding ||
-                    b.Phase == BoardingPhase.Deploying && b.PhaseTime < .14f
-                    ? run.Dragon.Rotation * new Vector3(1.05f, -.91f, -2.1f) * Mathf.Max(1, height * .92f)
+                Vector3? seat = b.ShowTransfer
+                    ? run.Dragon.Rotation * BoardingState.TransferSeat(height)
                     : (Vector3?)null;
                 camera.Tick(dt, run.Chase, b, memberFocus: focus, workSeat: seat);
                 var offset = focus - camera.Position;
@@ -96,6 +96,26 @@ namespace SpaceDragon.Dogfight.Tests
             Assert.That(behind, Is.GreaterThan(10));
             Assert.That(b.Phase, Is.EqualTo(BoardingPhase.Aboard));
             Assert.That(Vector3.Distance(camera.Position, run.Chase.Position), Is.LessThan(.01f));
+        }
+
+        [Test]
+        public void DragonBleedsSpeedOnThePlateRunWithoutLosingThePilotsThrottle()
+        {
+            var carrier = new FlightState();
+            for (int i = 0; i < 150; i++) carrier.Tick(1 / 60f, new FlightInput(Vector2.zero, 1));
+            float command = carrier.CruiseSpeed;
+            var b = new BoardingState { UseHatch = true };
+            Assert.That(b.PickupLimit(carrier), Is.EqualTo(1));
+            b.Deploy("luke", LargeCraftState.BoardingId("heart"), BoardingDragon.From(carrier));
+            for (int i = 0; i < 90; i++)
+                carrier.Tick(1 / 60f, default, speedMultiplier: b.PickupLimit(carrier));
+            Assert.That(carrier.Speed, Is.EqualTo(carrier.Tuning.CruiseSpeed).Within(.01f));
+            Assert.That(carrier.CruiseSpeed, Is.EqualTo(command));
+            b.Recall();
+            b.Tick(1 / 60f, BoardingDragon.From(carrier), null, default);
+            Assert.That(b.PickupLimit(carrier), Is.EqualTo(1));
+            b.Deploy("luke", "racer", BoardingDragon.From(carrier));
+            Assert.That(b.PickupLimit(carrier), Is.EqualTo(1));
         }
 
         [Test]
@@ -154,6 +174,7 @@ namespace SpaceDragon.Dogfight.Tests
         [TestCase(0)]
         [TestCase(14)]
         [TestCase(35)]
+        [TestCase(51)]
         [TestCase(96)]
         public void RecallReversesTheCradleOrCatchesTheSuitWithoutStrandingIt(int when)
         {

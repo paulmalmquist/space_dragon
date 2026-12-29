@@ -77,7 +77,7 @@ A 64 m capsule hull with two shield emitters on its back (24 each), a turret eit
 
 ## Flying the member
 
-In the boarding lab, press **B** on a locked fighter or the marked weak spot. The view eases behind the member during the drop. Fly with **WASD** or the **arrow keys**, accelerate with **R** and brake with **F**. In mouse flight mode, moving the mouse after launch also steers the suit. Centre it to let go. Release flight inputs to follow the selected latch. The gold marker points to that latch even when it leaves the screen. The dragon coasts while the member is away.
+In the boarding lab, press **B** on a locked fighter or the marked weak spot. The view eases behind the member during the drop. Fly with **WASD** or the **arrow keys**, accelerate with **R** and brake with **F**. In mouse flight mode, moving the mouse after launch also steers the suit. Centre it to let go. Release flight inputs to follow the selected latch. The gold marker points to that latch even when it leaves the screen. The dragon coasts while the member is away. On a large-craft sortie it eases down to cruise if flying faster, leaving enough room to turn back and shoot. Your throttle setting returns after pickup.
 
 A racer pulls the suit in near the target. The final dock and the return are guided. Hold **Space** to work or press **B** to return. The camera stays close until the hatch and controls return to the dragon as the member boards. On a controller the corresponding controls are D-pad down, left stick, D-pad right and left for speed, and the right trigger to work. See the [Windows check](../reports/2026-12-28-close-flight/README.md).
 
