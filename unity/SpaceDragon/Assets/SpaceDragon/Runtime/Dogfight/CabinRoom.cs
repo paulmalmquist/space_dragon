@@ -380,13 +380,15 @@ namespace SpaceDragon.Dogfight
                         Tile(Coat.Steel, P(s*1.637f, .98f+k*.041f, z), across*.033f, Y*.009f);
                 }
 
-                foreach (float z in new[] { 2.73f, 4.83f })
+                foreach (int station in s > 0 ? new[] { 2, 4, 6 } : new[] { 1, 3 })
                 {
+                    float z = CabinWalk.Location(station).z;
+                    bool shield = station == 6;
                     // Recessed socket behind a freestanding instrument panel.
                     Box(Coat.Gap, P(s*1.818f, 1.54f, z), .065f, 1.24f, 1.586f);
-                    Panel(P(s*1.702f, 1.39f, z), across, Y, 1.48f, 1.323f, .105f, .146f, Coat.Blue, Coat.Steel);
+                    Panel(P(s*1.702f, 1.39f, z), across, Y, 1.48f, 1.323f, .105f, .146f, shield ? Coat.Silver : Coat.Blue, Coat.Steel);
                     Panel(P(s*1.621f, 1.39f, z), across, Y, 1.38f, 1.138f, .105f, .12f, Coat.Seal, Coat.Bronze);
-                    Tile(Coat.Gold, P(s*1.614f, 1.904f, z), across*.305f, Y*.011f);
+                    Tile(shield ? Coat.Pulse : Coat.Gold, P(s*1.614f, 1.904f, z), across*.305f, Y*.011f);
                     Panel(P(s*1.667f, .546f, z), across, Y, 1.37f, .49f, .138f, .066f, Coat.Iron, Coat.Blue);
                     for (int k = 0; k < 12; ++k)
                         Tile(Coat.Seal, P(s*1.66f, .55f, z-.501f+k*.091f), across*.025f, Y*.142f);

@@ -12,7 +12,7 @@ namespace SpaceDragon.Dogfight
         public int Cursor { get; private set; }
         public bool Complete { get; private set; }
         public int Held { get; private set; }
-        public int Power { get; private set; } // 0 balanced, 1 engine, 2 weapon, 3 bracing
+        public int Power { get; private set; } // 0 balanced, 1 engine, 2 weapon, 3 shield
         public float Cooldown => (float)cooldown;
         public float Disruption => (float)Math.Max(0, hitGuard - 2.5);
         public bool Aligned => rings[0] == 0 && rings[1] == 0 && rings[2] == 0;
@@ -54,7 +54,7 @@ namespace SpaceDragon.Dogfight
 
         public void Select(int station)
         {
-            if (station == Station || station < 0 || station > 5) return;
+            if (station == Station || station < 0 || station > 6) return;
             if (Complete)
             {
                 // Keep the solved display in place until the player leaves.
@@ -74,11 +74,11 @@ namespace SpaceDragon.Dogfight
             if (Station == 5 && Aligned) Cursor = 3;
         }
 
-        int Cells => Station == 1 ? 6 : Station == 2 ? 16 : Station == 5 ? 4 : Station == 0 ? 0 : 3;
+        int Cells => Station == 1 ? 6 : Station == 2 ? 16 : Station == 5 ? 4 : Station == 0 || Station == 6 ? 0 : 3;
 
         public void Move(int dx, int dy)
         {
-            if (Station == 0 || Complete) return;
+            if (Cells == 0 || Complete) return;
             if (Station <= 2)
             {
                 int w = Station == 1 ? 3 : 4, h = Cells / w;

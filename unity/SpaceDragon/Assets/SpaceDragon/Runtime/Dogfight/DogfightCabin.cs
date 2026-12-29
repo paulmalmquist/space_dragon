@@ -18,6 +18,13 @@ namespace SpaceDragon.Dogfight
         internal int RepairGain { get; private set; }
 
         CabinConsole cabinView;
+        public CabinWalk CabinWalk => cabinView?.Walk;
+        internal int NearbyStation => cabinView.Nearby;
+        internal bool Roaming => cabinView.Walking;
+        internal bool ShowWalkHelp => !Roaming || cabinTime<6;
+        bool tracing;
+        int heldVertex = -1;
+
         bool leaving, foldSnap, draggingPlate;
         internal bool Dragging => draggingPlate && Cabin.Held >= 0;
         internal Vector2 DragPosition { get; private set; }
@@ -38,6 +45,7 @@ namespace SpaceDragon.Dogfight
         {
             if (!CabinActive) return;
             CabinActive = leaving = draggingPlate = false;
+            Shield.SetCabin(false);
             Cabin.Select(0);
             Spool = CabinHit = Rejection = 0;
             cabinView.Close(gameCamera);
@@ -64,6 +72,7 @@ namespace SpaceDragon.Dogfight
             }
             if (seat.Blend > 0 && seat.Blend < 1) return false;
             CabinActive = true;
+            Shield.SetCabin(true);
             cabinTime = independentBankInput = repairHold = 0;
             pendingMissile = pendingBreath = pointerActive = false;
             switchGuard = .25f;
@@ -79,7 +88,8 @@ namespace SpaceDragon.Dogfight
         public void ChooseStation(int station)
         {
             if (!CabinActive || Paused || leaving || Spool > 0 || switchGuard > 0 ||
-                station < 0 || station > 5 || station == Cabin.Station) return;
+                station < 0 || station > 6 || station == Cabin.Station) return;
+            tracing = false;
             Cabin.Select(station);
             switchGuard = .25f;
             Rejection = 0;
@@ -184,7 +194,46 @@ namespace SpaceDragon.Dogfight
             return new FlightInput(new Vector2(yaw, 0), throttle);
         }
 
-        bool ReadCabinCommand(Keyboard k, Mouse m)
+        void ReadWalk(Keyboard k, Mouse mouse, Gamepad pad, float dt)
+        {
+            if (!cabinView.Settled) return;
+            Vector2 movement = Vector2.zero, look = Vector2.zero;
+            bool use = false;
+            if (k != null)
+            {
+                movement.x = (k.dKey.isPressed ? 1 : 0) - (k.aKey.isPressed ? 1 : 0);
+                movement.y = (k.wKey.isPressed ? 1 : 0) - (k.sKey.isPressed ? 1 : 0);
+                look.x = (k.rightArrowKey.isPressed ? 1 : 0) - (k.leftArrowKey.isPressed ? 1 : 0);
+                look.y = (k.upArrowKey.isPressed ? 1 : 0) - (k.downArrowKey.isPressed ? 1 : 0);
+                use = k.eKey.wasPressedThisFrame || k.enterKey.wasPressedThisFrame || k.spaceKey.wasPressedThisFrame;
+            }
+            if (pad != null)
+            {
+                Vector2 left = pad.leftStick.ReadValue(), right = pad.rightStick.ReadValue();
+                if (left.sqrMagnitude>.025f) movement += left;
+                if (right.sqrMagnitude>.025f) look += right;
+                use |= pad.buttonSouth.wasPressedThisFrame;
+            }
+            look = new Vector2(look.x*110,look.y*85)*dt;
+            if (mouse != null && mouse.rightButton.isPressed) look += mouse.delta.ReadValue()*.15f;
+            cabinView.WalkInput(movement, look, dt);
+            if (use && NearbyStation>0) ChooseStation(NearbyStation);
+        }
+
+        static int NumberKey(Keyboard k)
+        {
+            if (k == null) return -1;
+            if (k.digit0Key.wasPressedThisFrame) return 0;
+            if (k.digit1Key.wasPressedThisFrame) return 1;
+            if (k.digit2Key.wasPressedThisFrame) return 2;
+            if (k.digit3Key.wasPressedThisFrame) return 3;
+            if (k.digit4Key.wasPressedThisFrame) return 4;
+            if (k.digit5Key.wasPressedThisFrame) return 5;
+            if (k.digit6Key.wasPressedThisFrame) return 6;
+            return -1;
+        }
+
+        bool ReadCabinCommand(Keyboard k, Mouse m, float dt)
         {
             Gamepad pad = ControllerArmed && ControllerConnected ? Gamepad.current : null;
             bool toggle = (k != null && (k.f4Key.wasPressedThisFrame ||
@@ -197,54 +246,87 @@ namespace SpaceDragon.Dogfight
             }
             if (!CabinActive) return false;
             if (leaving || Spool > 0) return true;
-            if (k != null)
+            int number = NumberKey(k);
+            if (number>0 && Cabin.Station==6 && CanTrace)
             {
-                if (k.digit0Key.wasPressedThisFrame) ChooseStation(0);
-                if (k.digit1Key.wasPressedThisFrame) ChooseStation(1);
-                if (k.digit2Key.wasPressedThisFrame) ChooseStation(2);
-                if (k.digit3Key.wasPressedThisFrame) ChooseStation(3);
-                if (k.digit4Key.wasPressedThisFrame) ChooseStation(4);
-                if (k.digit5Key.wasPressedThisFrame) ChooseStation(5);
-                Cabin.Move((k.rightArrowKey.wasPressedThisFrame ? 1 : 0) - (k.leftArrowKey.wasPressedThisFrame ? 1 : 0),
-                    (k.downArrowKey.wasPressedThisFrame ? 1 : 0) - (k.upArrowKey.wasPressedThisFrame ? 1 : 0));
-                if (k.spaceKey.wasPressedThisFrame || k.enterKey.wasPressedThisFrame) OperateStation(Cabin.Cursor);
-                if (k.leftBracketKey.wasPressedThisFrame) OperateStation(Cabin.Cursor, -1);
+                if (AtStation) MendPoint(number-1);
+                return true;
             }
+            if (number>=0) { ChooseStation(number); return true; }
             if (pad != null)
             {
-                if (pad.rightShoulder.wasPressedThisFrame) ChooseStation(Cabin.Station % 5 + 1);
-                if (pad.leftShoulder.wasPressedThisFrame) ChooseStation(Cabin.Station < 2 ? 5 : Cabin.Station - 1);
+                if (pad.rightShoulder.wasPressedThisFrame) ChooseStation(Cabin.Station % 6 + 1);
+                if (pad.leftShoulder.wasPressedThisFrame) ChooseStation(Cabin.Station < 2 ? 6 : Cabin.Station - 1);
                 if (pad.buttonEast.wasPressedThisFrame) { if (Cabin.Station == 0) ToggleCabin(); else ChooseStation(0); }
-                Cabin.Move((pad.dpad.right.wasPressedThisFrame ? 1 : 0) - (pad.dpad.left.wasPressedThisFrame ? 1 : 0),
-                    (pad.dpad.down.wasPressedThisFrame ? 1 : 0) - (pad.dpad.up.wasPressedThisFrame ? 1 : 0));
-                if (pad.buttonSouth.wasPressedThisFrame) OperateStation(Cabin.Cursor);
-                if (pad.buttonWest.wasPressedThisFrame) OperateStation(Cabin.Cursor, -1);
             }
-            if (m != null)
+            if (Cabin.Station == 0) ReadWalk(k,m,pad,dt);
+            else if (AtStation)
             {
-                bool click = m.leftButton.wasPressedThisFrame;
-                bool release = m.leftButton.wasReleasedThisFrame;
-                bool reverse = m.rightButton.wasPressedThisFrame;
-                if (click || reverse || draggingPlate)
+                bool use = (k!=null && (k.spaceKey.wasPressedThisFrame || k.enterKey.wasPressedThisFrame))
+                    || (pad!=null && pad.buttonSouth.wasPressedThisFrame);
+                bool reverse = k!=null && k.leftBracketKey.wasPressedThisFrame || pad!=null && pad.buttonWest.wasPressedThisFrame;
+                int dx=0,dy=0;
+                if(k!=null)
                 {
-                    Vector2 pointer = m.position.ReadValue();
-                    var local = new Vector2(pointer.x - Screen.width * .5f, Screen.height * .5f - pointer.y) / CabinLayout.Scale;
-                    DragPosition = local;
-                    int nav = CabinLayout.Navigation(local);
-                    if (click && nav == 6) ToggleCabin();
-                    else if (click && nav >= 0) ChooseStation(nav);
-                    else if (Cabin.Station == 0 && click) ChooseStation(cabinView.Pick(pointer));
-                    else if (AtStation)
+                    dx=(k.rightArrowKey.wasPressedThisFrame?1:0)-(k.leftArrowKey.wasPressedThisFrame?1:0);
+                    dy=(k.downArrowKey.wasPressedThisFrame?1:0)-(k.upArrowKey.wasPressedThisFrame?1:0);
+                }
+                if(pad!=null)
+                {
+                    dx+=(pad.dpad.right.wasPressedThisFrame?1:0)-(pad.dpad.left.wasPressedThisFrame?1:0);
+                    dy+=(pad.dpad.down.wasPressedThisFrame?1:0)-(pad.dpad.up.wasPressedThisFrame?1:0);
+                }
+                if (k!=null && k.eKey.wasPressedThisFrame) ChooseStation(0);
+                else if (Cabin.Station==6)
+                {
+                    if (use) CallAugment();
+                    if (CanTrace && (reverse || dx!=0 || dy!=0)) MendPoint(Shield.NextVertex);
+                }
+                else
+                {
+                    Cabin.Move(dx,dy);
+                    if (use || reverse) OperateStation(Cabin.Cursor,reverse?-1:1);
+                }
+            }
+            if (m != null) ReadCabinMouse(m);
+            return true;
+        }
+
+        void ReadCabinMouse(Mouse m)
+        {
+            bool click = m.leftButton.wasPressedThisFrame;
+            bool release = m.leftButton.wasReleasedThisFrame;
+            bool reverse = m.rightButton.wasPressedThisFrame;
+            if (!m.leftButton.isPressed && !release) draggingPlate = tracing = false;
+            if (click || reverse || draggingPlate || tracing)
+            {
+                Vector2 pixel = m.position.ReadValue();
+                var local = new Vector2(pixel.x - Screen.width * .5f, Screen.height * .5f - pixel.y) / CabinLayout.Scale;
+                DragPosition = local;
+                int nav = CabinLayout.Navigation(local);
+                if (click && nav == 7) ToggleCabin();
+                else if (click && nav >= 0) ChooseStation(nav);
+                else if (Cabin.Station == 0 && click && cabinView.Settled) ChooseStation(cabinView.Pick(pixel));
+                else if (AtStation && Cabin.Station==6)
+                {
+                    if (click && ShieldLayout.Augment.Contains(local)) CallAugment();
+                    if (click) { tracing = CanTrace; heldVertex = -1; }
+                    if (tracing && CanTrace)
                     {
-                        int cell = CabinLayout.Hit(Cabin.Station, local);
-                        if (click || reverse || (release && cell >= 3))
-                            OperateStation(cell, reverse ? -1 : 1);
-                        if (click) draggingPlate = Cabin.Station == 1 && Cabin.Held >= 0;
+                        int vertex = ShieldLayout.VertexAt(local);
+                        if (vertex>=0 && vertex!=heldVertex) MendPoint(vertex);
+                        heldVertex=vertex;
                     }
                 }
-                if (release) draggingPlate = false;
+                else if (AtStation)
+                {
+                    int cell = CabinLayout.Hit(Cabin.Station, local);
+                    if (click || reverse || (release && cell >= 3))
+                        OperateStation(cell, reverse ? -1 : 1);
+                    if (click) draggingPlate = Cabin.Station == 1 && Cabin.Held >= 0;
+                }
             }
-            return true;
+            if (release) draggingPlate = tracing = false;
         }
 
         void RestoreFlightLens()

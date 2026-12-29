@@ -134,7 +134,7 @@ namespace SpaceDragon.Dogfight
         sealed class PendingLaser { public int Id; public float Due; public EnemyView Enemy; public bool Craft,Blocked; public Vector3 Origin,Endpoint,Offset,CraftAt; }
         readonly List<PendingLaser> pendingLasers=new List<PendingLaser>();
         int laserBoltSequence;
-        sealed class Bolt { public int Id; public Vector3 Position,Velocity; public float Life,Damage; public bool Hostile; public Transform Visual; }
+        sealed class Bolt { public EnemyView Shooter; public Vector3 Source; public int Id; public Vector3 Position,Velocity; public float Life,Damage; public bool Hostile; public Transform Visual; }
         sealed class MissileView { public int Id; public HomingMissile State; public string Target; public bool Hostile,Seeker=true; public int RollAtLaunch; public Transform Visual; }
 #if DEVELOPMENT_BUILD || UNITY_EDITOR
         // Opt-in, development-only Unity Update timings. Flush at the end instead of
@@ -238,6 +238,7 @@ namespace SpaceDragon.Dogfight
             ResetBoarding();
             ResetCockpit();
             ResetCabin();
+            ResetShield();
             ResetFeel();
             Tactics.Reset();Flight.Reset();Breath.Reset();salvage.Reset(); presentation.ResetPose();damageVfx.Clear();sound.ResetEncounter();
             ResetLargeCraft();
@@ -312,7 +313,8 @@ namespace SpaceDragon.Dogfight
             if(Dead) { deathTime+=dt;playerRoot.position+=wreckVelocity*dt;wreckVelocity*=Mathf.Exp(-dt*.8f);TickBoardingRecovery(dt);damageVfx.Tick(dt);if(!ReducedMotion)visualMotion.Rotate(dt*9,0,dt*24);TickFeelBackground(dt);MoveCamera(dt,false);return; }
             UpdatePointer(mouse); bool fire=false,launch=false,breathFire=false;
             bool wasFollowing = FollowingMember;
-            bool inCabin = ReadCabinCommand(keyboard,mouse);
+            bool inCabin = ReadCabinCommand(keyboard,mouse,dt);
+            if (!inCabin && !FollowingMember) ReadShieldFocus(keyboard);
             if (!inCabin) ReadBoardingCommand(keyboard);
             FlightInput input = default;
             if (inCabin) input = CabinCourse();
@@ -397,6 +399,7 @@ namespace SpaceDragon.Dogfight
             if(!FlightState.Finite(dt)||dt<=0||Dead||comeback.Active)return;
             comeback.Tick(dt);elapsed+=dt;fireClock-=dt;collisionGrace-=dt;hitGrace-=dt;missileClock-=dt;
             TickCabin(dt);
+            TickShield(dt);
             Vector3 previousPosition=Flight.Position;
             float speedLimit = HasGrappler ? tuning.GrapplerSpeedMultiplier : 1;
             if (boarding != null) speedLimit = Mathf.Min(speedLimit, boarding.PickupLimit(Flight));
@@ -413,7 +416,7 @@ namespace SpaceDragon.Dogfight
                 EnemyShot? shot=e.RolePilot.Tick(dt,elapsed,Flight);e.Position=e.RolePilot.Position;e.Visual.SetPositionAndRotation(e.Position,e.RolePilot.Rotation*Quaternion.Euler(0,180,0));
                 e.TargetProgress=e.RolePilot.TargetProgress;e.Locked=e.RolePilot.Locked;
                 if(RegroupSeconds>0) { if(e.TargetProgress>0)e.Pilot.BreakLock();e.Locked=false;e.TargetProgress=0; }
-                else if(shot.HasValue && !Quiet) SpawnBolt(shot.Value.Origin,shot.Value.Direction*210,true,7);
+                else if(shot.HasValue && !Quiet) SpawnBolt(shot.Value.Origin,shot.Value.Direction*210,true,7,e);
             }
             // Like fighters, advance the moving latch before the flyer samples this step.
             TickLargeCraft(dt);
@@ -530,13 +533,13 @@ namespace SpaceDragon.Dogfight
                 else if(shot.Blocked){damageVfx.Burst(point,3);DetonateGasAt(point);}
             }
         }
-        void SpawnBolt(Vector3 origin,Vector3 velocity,bool hostile,float damage)
+        void SpawnBolt(Vector3 origin,Vector3 velocity,bool hostile,float damage,EnemyView shooter=null)
         {
             if(bolts.Count>=96){Destroy(bolts[0].Visual.gameObject);bolts.RemoveAt(0);}
             Transform visual=Primitive(hostile?"Incoming plasma":"Dragon plasma",PrimitiveType.Capsule,hostile?EnemyProjectileMaterial:ProjectileMaterial,new Vector3(.16f,.8f,.16f));
             visual.position=origin;visual.rotation=Quaternion.LookRotation(velocity)*Quaternion.Euler(90,0,0);
             if(!hostile){lastPlasmaOrigin=visual.position;lastPlasmaMuzzle=Muzzle;lastPlasmaRecorded=true;}
-            bolts.Add(new Bolt{Id=++projectileSequence,Position=origin,Velocity=velocity,Life=hostile?4.8f:2.5f,Damage=damage,Hostile=hostile,Visual=visual});
+            bolts.Add(new Bolt{Shooter=shooter,Source=origin,Id=++projectileSequence,Position=origin,Velocity=velocity,Life=hostile?4.8f:2.5f,Damage=damage,Hostile=hostile,Visual=visual});
         }
         void ResolveBolts(float dt)
         {
@@ -546,7 +549,17 @@ namespace SpaceDragon.Dogfight
                 float obstacle=ObstacleFraction(b.Position,next,.15f,out Vector3 rockPoint);
                 if(b.Hostile)
                 {
-                    if(!perfectRoll.IsHarmless(b.Id)&&SegmentSphere(b.Position,next,Flight.Position,PlayerRadius+1,out float t)&&t<obstacle){HitPlayer(LocalSystem(Vector3.Lerp(b.Position,next,t)),b.Damage,Vector3.Lerp(b.Position,next,t));end=true;}
+                    if (!perfectRoll.IsHarmless(b.Id))
+                    {
+                        bool ship=SegmentSphere(b.Position,next,Flight.Position,PlayerRadius+1,out float t) && t<obstacle;
+                        bool flyer=FlyerIntercept(b.Position,next,ship ? t : obstacle,out float bubble);
+                        if (ship || flyer)
+                        {
+                            Vector3 point=Vector3.Lerp(b.Position,next,flyer ? bubble : t);
+                            end=!ShieldBolt(b,point,flyer);
+                            if (!end) { next=point; obstacle=float.MaxValue; }
+                        }
+                    }
                 }
                 else
                 {
@@ -594,8 +607,22 @@ namespace SpaceDragon.Dogfight
                 Vector3 from=m.State.PreviousPosition,to=m.State.Position;float obstacle=ObstacleFraction(from,to,.3f,out Vector3 rockPoint);bool hit=false;
                 if(m.Hostile)
                 {
-                    if(!perfectRoll.IsHarmless(m.Id)&&SegmentSphere(from,to,Flight.Position,PlayerRadius,out float t)&&t<obstacle){HitPlayer(LocalSystem(Vector3.Lerp(from,to,t)),HostileMissileDamage,Vector3.Lerp(from,to,t));hit=true;}
-                    float distance=Vector3.Distance(to,Flight.Position);if(m.Seeker&&distance<closest){closest=distance;IncomingThreatWorld=to;}
+                    if (!perfectRoll.IsHarmless(m.Id))
+                    {
+                        bool ship=SegmentSphere(from,to,Flight.Position,PlayerRadius,out float t) && t<obstacle;
+                        if (FlyerIntercept(from,to,ship ? t : obstacle,out float bubble))
+                        {
+                            AbsorbHit(Vector3.Lerp(from,to,bubble),HostileMissileDamage,false,true,out _);
+                            hit=true;
+                        }
+                        else if (ship)
+                        {
+                            Vector3 point=Vector3.Lerp(from,to,t);
+                            HitPlayer(LocalSystem(point),HostileMissileDamage,point);
+                            hit=true;
+                        }
+                    }
+                    float distance=Vector3.Distance(to,Flight.Position);if(!hit&&m.Seeker&&distance<closest){closest=distance;IncomingThreatWorld=to;}
                 }
                 else
                 {
@@ -650,11 +677,12 @@ namespace SpaceDragon.Dogfight
             Vector3 local=playerRoot.InverseTransformPoint(world);
             return Mathf.Abs(local.x)>1.1f?DragonSystem.Propulsion:local.z>1?DragonSystem.Weapons:DragonSystem.Hull;
         }
-        void HitPlayer(DragonSystem system,float amount,Vector3 point)
+        void HitPlayer(DragonSystem system,float amount,Vector3 point,bool bypassShield=false)
         {
-            if(Dead||comeback.Active||comeback.Protected||(amount<tuning.RepairInterruptDamage&&hitGrace>0))return;
+            if(Dead||comeback.Active||comeback.Protected)return;
+            if(!bypassShield)amount=AbsorbHit(point,amount,false,false,out _);
+            if(amount<=0 || (amount<tuning.RepairInterruptDamage&&hitGrace>0))return;
             // Preserve the original .65s ordinary-hit grace; substantial impacts still interrupt repairs.
-            if (Cabin.Power==3) amount *= .67f;
             if (CabinActive) CabinImpact();
             hitGrace=.65f;Tactics.ApplyDamage(system,amount);damageHits++;damageVfx.Burst(point,12);sound.PlayHit();FeelPlayerHit(amount);Rumble(RumbleState.Cue.HitTaken,.6f+amount/40f);
             if(!Tactics.IsRepairing){damageVfx.CancelRepair();repairCode.Cancel();}
@@ -676,7 +704,7 @@ namespace SpaceDragon.Dogfight
             Flight.ResolveContact(contact+normal*(PlayerRadius+1.5f),result.DeflectedVelocity);
             playerRoot.SetPositionAndRotation(Flight.Position,Flight.Rotation);
             collisionHits++;collisionGrace=.8f;lastRock=collider;Rumble(RumbleState.Cue.Collision);
-            HitPlayer(DragonSystem.Hull,result.Fatal?Tactics.Hull:result.Damage,contact);
+            HitPlayer(DragonSystem.Hull,result.Fatal?Tactics.Hull:result.Damage,contact,result.Fatal);
             Message(result.Fatal?"IMPACT — ARMOR RUPTURE":"Armor graze — pull clear");
         }
         void OnDestroyed()
@@ -746,6 +774,7 @@ namespace SpaceDragon.Dogfight
             ApplyCamera();
             foldSnap=false;
             PresentCabin(dt);
+            PresentShield();
             if(starfield!=null)starfield.position=playerRoot.position*.96f;
         }
         void UpdateSalvageVisuals()
@@ -798,7 +827,7 @@ namespace SpaceDragon.Dogfight
         public void SetSoundEnabled(string value){SoundEnabled=value=="true"||value=="1";if(sound!=null)sound.SetEnabled(SoundEnabled);}
         public void SetReducedMotion(string value){ReducedMotion=value=="true"||value=="1";}
         public void SetMouseMode(){MouseAimMode=!MouseAimMode;pointerActive=false;Message(MouseAimMode?"Mouse aims — arrows fly":"Mouse flies and aims — arrows override");}
-        void OnDestroy(){cabinView?.Dispose();DisposeCockpit();StopRumble();foreach(var gas in gasVisuals)gas.Dispose();wingmanVisual?.Dispose();tripoHulls.Dispose();orbit?.Dispose();foreach(var enemy in enemies)enemy.RoleVisual?.Dispose();draws.Dispose();triangles.Dispose();foreach(var mesh in generatedMeshes)Destroy(mesh);DisposeFeel();ReleaseBoardingSuits();}
+        void OnDestroy(){shieldDome?.Dispose();emitter?.Dispose();cabinView?.Dispose();DisposeCockpit();StopRumble();foreach(var gas in gasVisuals)gas.Dispose();wingmanVisual?.Dispose();tripoHulls.Dispose();orbit?.Dispose();foreach(var enemy in enemies)enemy.RoleVisual?.Dispose();draws.Dispose();triangles.Dispose();foreach(var mesh in generatedMeshes)Destroy(mesh);DisposeFeel();ReleaseBoardingSuits();}
 
         [Serializable] sealed class Snapshot
         {
@@ -815,6 +844,10 @@ namespace SpaceDragon.Dogfight
             public int rockShots,gasDetonations,gasPockets;public GasSnapshot[] gas;
             public int wingmanRuns;public bool wingmanRunning;public float wingmanCooldown;
             public bool cockpitActive, cabinActive;
+            public float shieldFront, shieldBack, shieldLeft, shieldRight, augmentSeconds, shieldCooldown;
+            public int mended, reflected;
+            public bool flyerProtected;
+            public float flyerRange;
             public int station, power, folds;
             public float foldCooldown, regroupSeconds;
             public float cockpitBlend;
@@ -897,6 +930,11 @@ namespace SpaceDragon.Dogfight
             s.modelTextureCount=textureEvidence.count;s.modelBc7TextureCount=textureEvidence.bc7Count;s.modelOtherTextureCount=textureEvidence.otherCount;
             s.modelTexturesReadableCount=textureEvidence.readableCount;s.modelTextureAllocatedBytes=textureEvidence.allocatedBytes;s.modelTextureFormats=textureEvidence.formats;
 #endif
+            s.shieldFront=Shield.Health(ShieldArc.Front); s.shieldBack=Shield.Health(ShieldArc.Back);
+            s.shieldLeft=Shield.Health(ShieldArc.Left); s.shieldRight=Shield.Health(ShieldArc.Right);
+            s.augmentSeconds=Shield.AugmentLeft; s.shieldCooldown=Shield.Cooldown;
+            s.mended=Shield.Mends; s.reflected=Shield.Reflections; s.flyerProtected=FlyerProtected;
+            s.flyerRange=boarding!=null && boarding.Outside ? Vector3.Distance(boarding.Position,BoardingDragon.From(Flight).Hatch(boarding.Tuning)) : 0;
             s.cabinActive=CabinActive; s.station=Cabin.Station; s.power=Cabin.Power;
             s.folds=FoldsCompleted; s.foldCooldown=Cabin.Cooldown; s.regroupSeconds=RegroupSeconds;
             s.cockpitActive=CockpitActive; s.cockpitBlend=CockpitBlend; s.cockpitPick=CockpitPickId;
@@ -941,7 +979,7 @@ namespace SpaceDragon.Dogfight
                 reviewFrames = null;
                 return;
             }
-            qaCondition=action;if(CombatQaFixture(action))return;
+            qaCondition=action;if(CombatQaFixture(action)||ShieldFixture(action))return;
             if(action=="quiet"){fixtureQuiet=true;ClearProjectiles();}
             else if(action=="target"){fixtureQuiet=true;fixtureTarget=true;ClearProjectiles();aim=Vector2.zero;pointerActive=false;MouseAimMode=true;}
             else if(action=="supply"){Tactics.AddSalvage(3);}
@@ -949,7 +987,7 @@ namespace SpaceDragon.Dogfight
             else if(action.StartsWith("interrupt:")){fixtureHitSystem=(DragonSystem)int.Parse(action.Substring(10));fixtureHitDelay=1;}
             else if(action=="incoming"){AddMissile(Flight.Position+Flight.Forward*250,-Flight.Forward,"dragon",true);}
             else if(action=="crash"){fixtureQuiet=false;var rock=rocks[0];rock.transform.position=Flight.Position+Flight.Forward*12;rock.transform.localScale=Vector3.one*35;}
-            else if(action=="disable"){HitPlayer(DragonSystem.Hull,100,Flight.Position);OnDestroyed();}
+            else if(action=="disable"){HitPlayer(DragonSystem.Hull,100,Flight.Position,true);OnDestroyed();}
             else if(action=="resetPerf"){frameCount=frameIndex=0;previousFrame=0;}
 #endif
         }

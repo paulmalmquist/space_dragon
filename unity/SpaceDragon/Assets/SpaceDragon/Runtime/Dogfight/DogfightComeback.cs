@@ -13,6 +13,7 @@ namespace SpaceDragon.Dogfight
         {
             if(!Tactics.IsDestroyed||comeback.Active||disabledHandled)return;
             LeaveCabin();
+            shieldDome?.Hide();
             ResetCockpitTargets();
             if(!comeback.TryBegin()){OnDestroyed();return;}
             RepairSelectorOpen=false;repairHold=0;selectorConsumed=false;
