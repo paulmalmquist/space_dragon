@@ -1,6 +1,6 @@
 {
   "name": "SpaceDragon.Playground",
   "rootNamespace": "SpaceDragon.Playground",
-  "references": ["SpaceDragon.Traversal.Core", "Unity.InputSystem"],
+  "references": ["SpaceDragon.Traversal.Core", "SpaceDragon.Family", "Unity.InputSystem"],
   "autoReferenced": true
 }

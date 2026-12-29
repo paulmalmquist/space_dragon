@@ -1,21 +1,21 @@
 using System;
 using System.Collections.Generic;
+using SpaceDragon.Family;
 using UnityEngine;
 using Object = UnityEngine.Object;
 
 namespace SpaceDragon.TownDrive.Runtime
 {
-    /// <summary>Fictional curbside sets and toy figures. There is no school
-    /// model, human scan, photograph or character asset behind these shapes.</summary>
+    /// <summary>Fictional curbside sets and the family's shared civilian rigs.</summary>
     internal sealed partial class TownDriveAfternoonView : IDisposable
     {
         const int Ink = 0x17354A, Cream = 0xFFF8DF, Gold = 0xFFC446, Glass = 0x426B79, Leaf = 0x33794D;
         readonly int[] colors = { 0xE9624F, 0x33AB85, 0x459BC6, 0xDE8840, 0x537BC9 };
-        readonly int[] shirts = { 0x3FC4A1, 0xF6865A, 0x57A8EE };
+        readonly int[] shirts = { 0xED6CA9, 0xFFE588, 0x4C75BE };
         readonly Transform root, actor, parcels;
         readonly Transform[] sites = new Transform[4];
         readonly Figure[] kids = new Figure[3];
-        readonly Figure carrier;
+        Figure carrier;
         readonly TownDriveAfternoonAudio guide;
         readonly Dictionary<int, Material> paint = new Dictionary<int, Material>();
         readonly Shader shader;
@@ -67,8 +67,6 @@ namespace SpaceDragon.TownDrive.Runtime
                 site.gameObject.SetActive(false);
             }
             actor = Group(root, "Passengers", Vector3.zero);
-            for (int i = 0; i < 3; ++i) kids[i] = new Figure(this, shirts[i], 1, true);
-            carrier = new Figure(this, 0x228A9E, 1.31f, false);
             parcels = Group(actor, "Trunk load", Vector3.zero);
             for (int side = -1; side <= 1; side += 2)
             {
@@ -130,51 +128,175 @@ namespace SpaceDragon.TownDrive.Runtime
             sign.GetComponent<Renderer>().sharedMaterial = image;
         }
 
-        sealed class Figure
+        // The seat index locates a passenger in the van. Identity comes from
+        // the current pickup or the persisted passenger list, even on resume.
+        void Assign(ref Figure slot, FamilyMember member)
         {
-            public readonly Transform body;
-            readonly Transform[] arms = new Transform[2], legs = new Transform[2];
-            readonly Transform belt, bag;
-            readonly float size;
-            public Figure(TownDriveAfternoonView stage, int color, float size, bool child)
+            if (slot?.Member == member) return;
+            slot?.Dispose();
+            slot = member == null ? null : new Figure(this, member);
+        }
+
+        sealed class Figure : IDisposable
+        {
+            public readonly FamilyMember Member;
+            readonly FamilyCivilian person;
+            readonly Transform body, hips, chest, neck, eye, bag, sash, lap, latch;
+            readonly Arm left, right;
+            readonly float height;
+
+            public Figure(TownDriveAfternoonView stage, FamilyMember member)
             {
-                this.size = size;
-                body = Group(stage.actor, child ? "Rider" : "Shopper", Vector3.zero);
-                body.localScale = Vector3.one*size;
-                stage.Part(body, color, 0,.68f,0,.44f,.53f,.3f,true);
-                stage.Part(body, Cream, 0,1.05f,0,.42f,.43f,.415f,true);
-                stage.Part(body, color, 0,1.19f,-.02f,.448f,.23f,.445f,true);
-                stage.Part(body, color, 0,1.185f,.117f,.423f,.034f,.308f,true);
-                bag = stage.Part(body, Gold, 0,.705f,-.18f,.38f,.4f,.17f,true);
-                belt = stage.Part(body, Ink, 0,.7f,.146f,.068f,.53f,.036f);
-                belt.localRotation = Quaternion.Euler(0,0,-33);
-                for (int i = 0; i < 2; ++i)
+                Member = member;
+                person = new FamilyCivilian(member, stage.actor);
+                body = person.Root;
+                height = person.Height;
+                // The driving camera usually looks away from the back seat.
+                // Allow culling with room for the full reach about the hips.
+                foreach (var skin in new[] { person.Face, person.Clothing })
                 {
-                    float s = i*2-1;
-                    stage.Part(body, Ink, s*.075f,1.055f,.191f,.036f,.055f,.025f,true);
-                    stage.Part(body, Ink, s*.026f,.982f,.19f,.063f,.015f,.02f,true).localRotation = Quaternion.Euler(0,0,17*s);
-                    arms[i] = Group(body,"Arm",new Vector3(.207f*s,.82f,0));
-                    stage.Part(arms[i], color, 0,-.115f,0,.137f,.325f,.157f,true);
-                    stage.Part(arms[i], Cream, 0,-.302f,0,.124f,.126f,.13f,true);
-                    legs[i] = Group(body,"Leg",new Vector3(.1f*s,.5f,0));
-                    stage.Part(legs[i], Ink, 0,-.208f,0,.163f,.49f,.18f,true);
-                    stage.Part(legs[i], Cream, 0,-.436f,.036f,.17f,.136f,.259f,true);
+                    skin.updateWhenOffscreen = false;
+                    skin.localBounds = new Bounds(Vector3.zero, Vector3.one * (height * 2.1f));
+                }
+                hips = person.Bone("Pelvis");
+                chest = person.Bone("Spine2");
+                neck = person.Bone("Neck");
+                eye = person.Bone("LEye");
+                left = new Arm(person, "L");
+                right = new Arm(person, "R");
+                if (member == FamilyMember.Maria) return;
+
+                bag = Group(body, "School bag", Vector3.zero);
+                stage.Part(bag, Gold, 0,0,0, .218f,.27f,.12f, true);
+                stage.Part(bag, 0xB96B28, 0,-.037f,-.048f, .178f,.142f,.064f, true);
+                stage.Part(bag, Cream, 0,-.018f,-.081f, .12f,.011f,.008f);
+                sash = stage.Part(body, Ink, 0,0,0, 1,1,1);
+                lap = stage.Part(body, Ink, 0,0,0, 1,1,1);
+                latch = stage.Part(body, 0xD3523D, 0,0,0, .05f,.038f,.033f);
+            }
+
+            // Use the existing clip's elbow and wrist as the starting pose.
+            // Only redirect the reach while holding parcels or celebrating.
+            sealed class Arm
+            {
+                readonly Transform shoulder, elbow, wrist;
+                readonly float upper, lower;
+                readonly Quaternion grip;
+
+                public Arm(FamilyCivilian person, string side)
+                {
+                    shoulder = person.Bone(side + " UpperArm");
+                    elbow = person.Bone(side + " Forearm");
+                    wrist = person.Bone(side + " Hand");
+                    upper = elbow.localPosition.magnitude;
+                    lower = wrist.localPosition.magnitude;
+                    var fingers = person.Bone(side + " Finger2").localPosition;
+                    var across = person.Bone(side + " Finger1").localPosition
+                               - person.Bone(side + " Finger4").localPosition;
+                    var palm = Vector3.Cross(fingers, across) * (side == "L" ? -1 : 1);
+                    grip = Quaternion.Inverse(Quaternion.LookRotation(fingers, palm));
+                }
+
+                public void Reach(Vector3 target, Vector3 bend, Quaternion palm, float amount)
+                {
+                    Vector3 to = target - shoulder.position;
+                    float reach = Mathf.Clamp(to.magnitude, Mathf.Abs(upper-lower)+.001f, upper+lower-.001f);
+                    float along = (upper*upper - lower*lower + reach*reach)/(2*reach);
+                    Vector3 axis = to.normalized;
+                    Vector3 offset = Vector3.ProjectOnPlane(bend, axis).normalized;
+                    Vector3 joint = axis*along + offset*Mathf.Sqrt(Mathf.Max(0, upper*upper - along*along));
+                    var a = shoulder.localRotation;
+                    var b = elbow.localRotation;
+                    var c = wrist.localRotation;
+                    shoulder.rotation = Quaternion.FromToRotation(elbow.position - shoulder.position, joint) * shoulder.rotation;
+                    elbow.rotation = Quaternion.FromToRotation(wrist.position - elbow.position, axis*reach - joint) * elbow.rotation;
+                    wrist.rotation = palm * grip;
+                    shoulder.localRotation = Quaternion.Slerp(a, shoulder.localRotation, amount);
+                    elbow.localRotation = Quaternion.Slerp(b, elbow.localRotation, amount);
+                    wrist.localRotation = Quaternion.Slerp(c, wrist.localRotation, amount);
                 }
             }
 
-            public void Pose(Vector3 position, float yaw, float cycle, float sitting, float cheer, bool buckled)
+            public void Carry(Vector3 feet, float yaw, float cycle, float clock, float rest, Transform parcels, float load)
             {
-                float step = Mathf.Sin(cycle);
-                body.localPosition = position + Vector3.up * (size*.025f*Mathf.Abs(step) + .052f*cheer);
-                body.localRotation = Quaternion.Euler(6 * Mathf.Sin(cycle*2), yaw, -8*cheer);
-                bag.gameObject.SetActive(sitting < .5f);
-                belt.gameObject.SetActive(buckled);
-                for (int i = 0; i < 2; ++i)
+                body.localPosition = feet;
+                body.localRotation = Quaternion.Euler(0, yaw, 0);
+                person.Pose(Member.Walk, Mathf.Repeat(cycle, 1), 1);
+                if (rest > 0) person.Pose(Member.Idle, Mathf.Repeat(clock / 15.53f, 1), rest);
+                person.Idle(clock);
+                float hold = 1 - Ramp(.28f, .72f, load);
+                if (hold <= 0) return;
+                float rim = parcels.localScale.y * .17f;
+                var turn = Quaternion.LookRotation(parcels.forward, Vector3.down);
+                var bend = -body.up - .3f*body.forward;
+                var grip = parcels.position + body.up*rim - parcels.forward*.14f;
+                var span = parcels.right * (.2f * parcels.localScale.x);
+                left.Reach(grip - span, bend - .42f*body.right, turn, hold);
+                right.Reach(grip + span, bend + .42f*body.right, turn, hold);
+            }
+
+            void Strap(Transform strap, Vector3 a, Vector3 b)
+            {
+                strap.localPosition = (a + b) * .5f;
+                strap.localRotation = Quaternion.FromToRotation(Vector3.up, b - a);
+                strap.localScale = new Vector3(height*.037f, (b - a).magnitude, .012f);
+            }
+
+            public void Ride(Vector3 feet, float seat, float cycle, float clock, float sit, float cheer, bool buckled)
+            {
+                bool luke = Member == FamilyMember.Luke;
+                body.localRotation = Quaternion.Euler(0, -90 + sit*103, 0);
+                if (sit < 1) person.Pose(Member.Run, Mathf.Repeat(cycle, 1), 1);
+                // The second pickup waits at the curb for her sister.
+                if (Member == FamilyMember.Lyla && cycle < .5f)
+                    person.Pose(Member.Idle, Mathf.Repeat(clock / 15.53f, 1), 1-Ramp(0,.5f,cycle));
+                if (sit > 0)
                 {
-                    float side = i*2-1;
-                    arms[i].localRotation = Quaternion.Euler(side*step*29 - sitting*32, 0, side*(9+125*cheer));
-                    legs[i].localRotation = Quaternion.Euler(-side*step*32 - sitting*74,0,0);
+                    float seated = Mathf.Repeat(clock / (luke ? 45.7f : 37.4f) + Member.Seed*.013f, 1);
+                    person.Pose(luke ? "m.sittable" : "f.sit2", seated, sit);
                 }
+                person.Idle(clock);
+                // The two smaller passengers ride higher on the bench. Align
+                // the pelvis, so a different leg length cannot move the seat.
+                Vector3 anchor = new Vector3(seat, luke ? .74f : .79f, -.7f);
+                body.localPosition = Vector3.Lerp(feet, anchor - body.localRotation*hips.localPosition, sit);
+                bag.gameObject.SetActive(sit < .7f);
+                bag.localPosition = body.InverseTransformPoint(chest.position) + new Vector3(0, -.035f, -.12f)*height;
+                bag.localScale = Vector3.one * (height * (1 - Ramp(.4f, .7f, sit)));
+                sash.gameObject.SetActive(buckled);
+                lap.gameObject.SetActive(buckled);
+                latch.gameObject.SetActive(buckled);
+                if (buckled)
+                {
+                    float side = seat > 0 ? -1 : 1;
+                    var hip = hips.localPosition + new Vector3(.085f*side, .038f, .09f)*height;
+                    var shoulder = body.InverseTransformPoint(neck.position) + new Vector3(-.065f*side, -.026f, .064f)*height;
+                    Strap(sash, shoulder, hip);
+                    Strap(lap, hips.localPosition + new Vector3(-.085f*side, .025f, .09f)*height, hip);
+                    latch.localPosition = hip;
+                }
+                person.Shape("smile", .12f + .78f*cheer);
+                person.Shape("jaw", .16f*cheer);
+                if (sit > 0)
+                {
+                    float glance = Mathf.Sin(clock*1.6f + Member.Motion.Phase);
+                    float open = 1 - FamilyMotion.Lid(Member.Motion.BlinkAge(clock));
+                    person.Gaze(new Vector2(-.6f*seat + .14f*glance, .28f*sit) * open);
+                }
+                if (cheer <= 0) return;
+                var palms = Quaternion.LookRotation(body.up, body.forward);
+                var above = neck.position + (body.forward*.12f + body.up*.025f)*height;
+                var span = body.right * (.155f * height);
+                left.Reach(above - span, -body.right - body.up, palms, cheer);
+                right.Reach(above + span, body.right - body.up, palms, cheer);
+            }
+
+            public Vector3 Eye => eye.position;
+
+            public void Dispose()
+            {
+                if (body) body.gameObject.SetActive(false);
+                person.Dispose();
             }
         }
 
@@ -202,39 +324,47 @@ namespace SpaceDragon.TownDrive.Runtime
             hatch?.Pose(shopping ? Ramp(.8f,2,time)*(1-Ramp(6.8f,8,time)) : 0);
             side?.Pose(boarding ? Ramp(.3f,1.2f,time) : belt ? 1 :
                 phase == AfternoonPhase.Departing && run.ParkedAt >= 2 ? 1-Ramp(0,1,time) : 0);
-            carrier.body.gameObject.SetActive(shopping);
+            float clock = (float)session.State.elapsedSeconds;
+            Assign(ref carrier, shopping ? FamilyMember.Maria : null);
             parcels.gameObject.SetActive(shopping);
             if (shopping)
             {
                 float walk = Mathf.Clamp01(time/5.4f), load = Ramp(5.4f,6.55f,time);
+                float leave = Ramp(6.5f,8,time);
                 Vector3 at = Vector3.Lerp(new Vector3(9.7f,.1f,-2),new Vector3(.03f,.075f,-3.32f),walk);
-                at.x -= Ramp(6.5f,8,time)*1.5f;
-                carrier.Pose(at, -98*(1-Ramp(4.5f,5.4f,time)) - 72*Ramp(6.4f,7.4f,time),
-                    walk*14*Mathf.PI,0,0,false);
-                var bags = at + Quaternion.Euler(0,-98*(1-Ramp(4.5f,5.4f,time)),0)*new Vector3(0,.81f,.4f);
-                parcels.localPosition = Vector3.Lerp(bags,new Vector3(0,.74f,-2.14f),load);
+                at.x -= leave*1.5f;
+                float yaw = -98*(1-Ramp(4.5f,5.4f,time)) - 72*Ramp(6.4f,7.4f,time);
+                parcels.localRotation = Quaternion.Euler(0, yaw*(1-load), 0);
+                var bags = at + parcels.localRotation*new Vector3(0,.92f,.37f);
+                parcels.localPosition = Vector3.Lerp(bags,new Vector3(0,.74f,-2.14f),load)
+                    + Vector3.up * (.16f * Mathf.Sin(load * Mathf.PI));
                 parcels.localScale = run.Stop == 0 ? Vector3.one : new Vector3(1.35f,.57f,1.47f);
                 for (int i=0; i<parcels.childCount; ++i)
                     parcels.GetChild(i).gameObject.SetActive(run.Stop == 0 || i%4 == 0);
+                float rest = Ramp(5.08f,5.4f,time) * (1 - Ramp(6.47f,6.86f,time));
+                carrier.Carry(at, yaw, walk*6 + leave, clock, rest, parcels, load);
             }
+            var passengers = run.Progress.Aboard;
+            var arriving = boarding ? run.Progress.Next.riders : Array.Empty<string>();
             for (int i=0; i<kids.Length; ++i)
             {
-                bool walk = boarding && (run.Stop == 2 ? i < 2 : i == 2);
-                bool aboard = i < run.Progress.Aboard.Count;
-                kids[i].body.gameObject.SetActive(walk || aboard);
-                if (!walk && !aboard) continue;
-                float delay = i == 1 ? .86f : 0;
-                float amount = walk ? Mathf.Clamp01((time-delay)/4.1f) : 1;
-                float climb = walk ? Ramp(4,5.08f,time-delay) : 1;
-                float rise = walk ? Ramp(3.9f,4.5f,time-delay) : 1;
-                Vector3 feet = Vector3.Lerp(new Vector3(9.6f,.11f,i==1 ? -.93f : .42f),
+                int next = i - passengers.Count;
+                bool aboard = next < 0;
+                string id = aboard ? passengers[i] : next < arriving.Length ? arriving[next] : null;
+                Assign(ref kids[i], id == null ? null : FamilyMember.ById[id]);
+                if (kids[i] == null) continue;
+                float delay = next == 1 ? .86f : 0;
+                float amount = aboard ? 1 : Mathf.Clamp01((time-delay)/4.1f);
+                float climb = aboard ? 1 : Ramp(4,5.08f,time-delay);
+                float rise = aboard ? 1 : Ramp(3.9f,4.5f,time-delay);
+                Vector3 feet = Vector3.Lerp(new Vector3(9.6f,.11f,next==1 ? -.93f : .42f),
                     new Vector3(1.23f,.08f,-.54f), amount);
                 feet.y += rise*.305f;
-                feet = Vector3.Lerp(feet, new Vector3((i-1)*.51f,.287f,-.7f),climb);
                 float wave = phase == AfternoonPhase.Reaction && run.Rider == i ?
-                    Mathf.Abs(Mathf.Sin(time*(i+1)*2.02f)) : 0;
-                kids[i].Pose(feet, -90 + climb*103, amount*16*Mathf.PI, climb, wave,
-                    aboard && run.Progress.Belt(run.Progress.Aboard[i]).state == BeltState.Latched);
+                    Mathf.Abs(Mathf.Sin(time*(i+1)*2.02f)) * (1-Ramp(1.18f,1.55f,time)) : 0;
+                float stride = kids[i].Member == FamilyMember.Luke ? 5.5f : 11.5f;
+                kids[i].Ride(feet, (i-1)*.51f, amount*stride, clock, climb, wave,
+                    aboard && run.Progress.Belt(id).state == BeltState.Latched);
             }
             if (!run.Parked) return;
             Vector3 eye, target;
@@ -246,8 +376,9 @@ namespace SpaceDragon.TownDrive.Runtime
             else if (belt)
             {
                 float x = (run.Rider-1)*.51f;
-                eye = new Vector3(x*.67f,1.4f,-.13f);
-                target = new Vector3(x,1.17f,-.66f);
+                float face = van.InverseTransformPoint(kids[run.Rider].Eye).y;
+                eye = new Vector3(x*.67f,face + .16f,-.09f);
+                target = new Vector3(x,face - .07f,-.62f);
             }
             else if (run.ParkedAt <= 1)
             {
@@ -268,6 +399,8 @@ namespace SpaceDragon.TownDrive.Runtime
         {
             hatch?.Dispose();
             side?.Dispose();
+            carrier?.Dispose();
+            foreach (var child in kids) child?.Dispose();
             guide.Dispose();
             foreach (var material in paint.Values) Object.Destroy(material);
             foreach (var icon in icons) Object.Destroy(icon);

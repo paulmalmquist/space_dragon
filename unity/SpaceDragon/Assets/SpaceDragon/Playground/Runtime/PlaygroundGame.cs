@@ -120,6 +120,8 @@ namespace SpaceDragon.Playground
                 ownsPipeline = true;
             }
             IsRelay = district != null;
+            // Relay has a separate helmet and fitted plates on its original rig.
+            if (!IsRelay && avatar != null) avatar.UseLuke();
             world = IsRelay ? RelayRunData.Create() : LukePlaygroundData.Create();
             session = IsRelay ? new PlaygroundSession(world, collect: RelayRunProgress.Collect) : new PlaygroundSession(world);
             cameraPitch = StartPitch;

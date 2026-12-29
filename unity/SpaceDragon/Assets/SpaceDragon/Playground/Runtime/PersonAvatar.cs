@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using SpaceDragon.Family;
 using SpaceDragon.Traversal;
 using UnityEngine;
 
@@ -33,7 +34,7 @@ namespace SpaceDragon.Playground
     }
 
     /// <summary>
-    /// A realistic child stand-in for the hero: a generic licensed model, never a family likeness
+    /// Luke wears the shared civilian skin over the licensed motion rig
     /// (see Imported/Characters/PROVENANCE.json). Baked idle, walk, run and sprint loops are blended
     /// by ground speed; jumping, falling, swinging, landing, climbing and reeling from a bonk are
     /// procedural poses layered on top in world space. A port of src/game/hero/person-avatar.ts using the same numbers.
@@ -75,6 +76,8 @@ namespace SpaceDragon.Playground
         private Arm[] arms = Array.Empty<Arm>();
         private Shape[] blinkShapes, wideShapes, smileShapes, jawShapes, browShapes;
         private bool bound;
+        private bool playLuke;
+        private LukePose luke;
 
         private readonly double[] wanted = new double[PersonMotion.ClipCount];
         private readonly double[] weights = { 1, 0, 0, 0 };
@@ -104,12 +107,28 @@ namespace SpaceDragon.Playground
         }
 
         /// <summary>World position of the right hand, where the tether is held.</summary>
-        public Vector3 GripPosition => grip != null ? grip.position : transform.position + Vector3.up * 1.2f;
+        public Vector3 GripPosition => luke != null ? luke.Grip.position
+            : grip != null ? grip.position : transform.position + Vector3.up * 1.2f;
 
         /// <summary>A short smile, for example after collecting a practice spark.</summary>
         public void Celebrate() { joy = 1.6f; }
 
         private void Awake() { Bind(); }
+
+        // The scene owner and this avatar can awaken in either order. Finish
+        // binding before FirstContactPlayer caches its renderers in Start.
+        internal void UseLuke()
+        {
+            if (playLuke) return;
+            playLuke = true;
+            if (bound) Bind();
+        }
+
+        private void OnDestroy()
+        {
+            luke?.Dispose();
+            luke = null;
+        }
 
         /// <summary>Resolves bones and blend shapes. Returns false, with a reason, when the rig is unusable.</summary>
         public bool Bind()
@@ -171,13 +190,115 @@ namespace SpaceDragon.Playground
             if (!naturalArms) Debug.LogWarning("PersonAvatar keeps the baked arms: a Bip01 arm, leg or chest bone is missing.", this);
             armSwing.Reset();
 
-            blinkShapes = Shapes("EyeBlinkLeft", "EyeBlinkRight");
-            wideShapes = Shapes("EyeWideLeft", "EyeWideRight");
-            smileShapes = Shapes("MouthSmileLeft", "MouthSmileRight");
-            jawShapes = Shapes("JawOpen");
-            browShapes = Shapes("BrowInnerUp");
+            if (playLuke && Application.isPlaying)
+                luke ??= new LukePose(body, named, skins);
+            else
+            {
+                blinkShapes = Shapes("EyeBlinkLeft", "EyeBlinkRight");
+                wideShapes = Shapes("EyeWideLeft", "EyeWideRight");
+                smileShapes = Shapes("MouthSmileLeft", "MouthSmileRight");
+                jawShapes = Shapes("JawOpen");
+                browShapes = Shapes("BrowInnerUp");
+            }
             bound = true;
             return true;
+        }
+
+        // Transfer the finished pose, including planted feet and tether reaches.
+        // The two Bip01 exports have different local axes, segment lengths and
+        // hip parents. Map the change from the bind rotation in world space so
+        // the civilian skeleton keeps its own proportions and skin weights.
+        private sealed class LukePose : IDisposable
+        {
+            private readonly FamilyCivilian Actor;
+            public readonly Transform Grip;
+            public float Time;
+
+            private readonly List<SkinnedMeshRenderer> hidden = new List<SkinnedMeshRenderer>();
+            private readonly Transform pivot, sourcePelvis, pelvis, head, leftEye, rightEye;
+            private readonly Transform[] source, target;
+            private readonly Quaternion[] offset;
+            private readonly Quaternion headAxes;
+            private readonly float hipRatio;
+            private Vector2 gaze;
+
+            public LukePose(Transform body, Dictionary<string, Transform> rig, SkinnedMeshRenderer[] original)
+            {
+                Actor = new FamilyCivilian(FamilyMember.Luke, body);
+                try
+                {
+                    pivot = body;
+                    sourcePelvis = rig["Bip01 Pelvis"];
+                    pelvis = Actor.Bone("Pelvis");
+                    head = Actor.Bone("Head");
+                    leftEye = Actor.Bone("LEye");
+                    rightEye = Actor.Bone("REye");
+                    Grip = Actor.Bone(PersonMotionData.GripBone.Substring("Bip01 ".Length));
+                    headAxes = Quaternion.Inverse(head.rotation) * body.rotation;
+
+                    // Match the camera's existing eye line. Scale hip travel
+                    // separately so the shorter legs still meet the ground.
+                    float Height(Transform bone) => body.InverseTransformPoint(bone.position).y;
+                    Actor.Root.localScale *= Height(rig["Bip01 LEye"]) / Height(leftEye);
+                    hipRatio = Height(pelvis) / Height(sourcePelvis);
+                    target = Actor.Face.bones; // SCC1 stores parents before children.
+                    source = new Transform[target.Length];
+                    offset = new Quaternion[target.Length];
+                    for (int i = 0; i < target.Length; i++)
+                    {
+                        source[i] = rig[target[i].name];
+                        offset[i] = Quaternion.Inverse(source[i].rotation) * target[i].rotation;
+                    }
+                    foreach (var skin in original)
+                    {
+                        if (skin == null || !skin.enabled) continue;
+                        hidden.Add(skin);
+                        skin.enabled = false;
+                    }
+                }
+                catch { Dispose(); throw; }
+            }
+
+            public void Present(in PersonFrame frame, float dt, bool snap, float awe, float smile, float jaw, float dizzy)
+            {
+                var hip = pivot.InverseTransformPoint(sourcePelvis.position);
+                hip.y *= hipRatio;
+                pelvis.position = pivot.TransformPoint(hip);
+                for (int i = 0; i < target.Length; i++)
+                    target[i].rotation = source[i].rotation * offset[i];
+
+                var rhythm = FamilyMember.Luke.Motion;
+                float age = rhythm.BlinkAge(Time);
+                float left = FamilyMotion.Lid(age), right = FamilyMotion.Lid(age - .009f);
+                float open = FamilyMotion.Openness(left, right);
+                Actor.Shape("blinkL", left);
+                Actor.Shape("blinkR", right);
+                Actor.Shape("wide", awe * .6f * open);
+                Actor.Shape("browUp", awe * .45f);
+                Actor.Shape("smile", smile);
+                Actor.Shape("jaw", jaw);
+                Actor.Shape("squint", FamilyMotion.Squint(open, awe * .6f, .2f * dizzy, smile));
+
+                // Look at the actual point of interest after the head has turned.
+                var aim = new Vector2(.23f * Mathf.Sin(Time * 1.6f + rhythm.Phase), .03f);
+                if (frame.hasReach || frame.hasAnchor || frame.hasFocus)
+                {
+                    var point = frame.hasReach ? frame.reach : frame.hasAnchor ? frame.anchor : frame.focus;
+                    var eyes = (leftEye.position + rightEye.position) * .5f;
+                    var ray = Quaternion.Inverse(head.rotation * headAxes) * (point - eyes);
+                    if (ray.z > .001f)
+                        aim = FamilyMotion.EyeTarget(Mathf.Atan2(ray.x, ray.z) * Mathf.Rad2Deg,
+                            Mathf.Atan2(ray.y, new Vector2(ray.x, ray.z).magnitude) * Mathf.Rad2Deg);
+                }
+                gaze = snap ? aim : Vector2.Lerp(gaze, aim, 1 - Mathf.Exp(-dt / FamilyMotion.EyeResponse));
+                Actor.Gaze(gaze * open);
+            }
+
+            public void Dispose()
+            {
+                foreach (var skin in hidden) if (skin != null) skin.enabled = true;
+                Actor.Dispose();
+            }
         }
 
         private Shape[] Shapes(params string[] suffixes)
@@ -230,6 +351,7 @@ namespace SpaceDragon.Playground
             Quaternion heading = Quaternion.Euler(0, yaw * Mathf.Rad2Deg, 0);
             transform.SetPositionAndRotation(frame.position, heading);
             if (!bound) return;
+            if (luke != null) luke.Time += dt;
 
             // Loop weights follow ground speed; in the air the legs settle to the standing loop.
             if (grounded) PersonMotion.LocomotionWeights(planar, wanted);
@@ -391,6 +513,15 @@ namespace SpaceDragon.Playground
                 head.rotation = Quaternion.AngleAxis(Mathf.Sin(sway * Mathf.PI * 2) * (float)PersonMotionData.DizzySway * dizzy, ahead) * head.rotation;
 
             // Face: blinking, a wide-eyed look at speed, a smile after a pickup.
+            awe = Damp(awe, frame.mode == HeroMode.Swing || lifted > 0.5f || (frame.mode == HeroMode.Air && Mathf.Abs(frame.velocity.y) > 6) ? 1 : gesture * 0.65f, 6, dt);
+            joy = Mathf.Max(0, joy - dt * 0.45f);
+            float smile = Mathf.Min(1, joy) * 0.8f + awe * 0.25f;
+            float jaw = awe * 0.16f + Mathf.Min(1, joy) * 0.1f;
+            if (luke != null)
+            {
+                luke.Present(frame, dt, snap, awe, smile, jaw, dizzy);
+                return;
+            }
             nextBlink -= dt;
             if (nextBlink <= 0)
             {
@@ -400,13 +531,11 @@ namespace SpaceDragon.Playground
             }
             blink = Mathf.Max(0, blink - dt);
             float lid = Mathf.Sin(Mathf.Min(1, blink / (float)PersonMotionData.BlinkSeconds) * Mathf.PI);
-            awe = Damp(awe, frame.mode == HeroMode.Swing || lifted > 0.5f || (frame.mode == HeroMode.Air && Mathf.Abs(frame.velocity.y) > 6) ? 1 : gesture * 0.65f, 6, dt);
-            joy = Mathf.Max(0, joy - dt * 0.45f);
             SetShapes(blinkShapes, lid);
             SetShapes(wideShapes, awe * 0.6f * (1 - lid));
             SetShapes(browShapes, awe * 0.45f);
-            SetShapes(jawShapes, awe * 0.16f + Mathf.Min(1, joy) * 0.1f);
-            SetShapes(smileShapes, Mathf.Min(1, joy) * 0.8f + awe * 0.25f);
+            SetShapes(jawShapes, jaw);
+            SetShapes(smileShapes, smile);
         }
 
         /// <summary>
@@ -522,7 +651,9 @@ namespace SpaceDragon.Playground
             glance = snap ? x : Damp(glance, x, 12, dt);
             nod = snap ? y : Damp(nod, y, 10, dt);
             gesture = snap ? touch : Damp(gesture, touch, 14, dt);
-            float breath = Mathf.Sin(idleTime / idleDuration * Mathf.PI * 6) * 0.013f * (float)weights[0];
+            float inhale = luke == null ? Mathf.Sin(idleTime / idleDuration * Mathf.PI * 6)
+                                        : FamilyMember.Luke.Motion.Breath(luke.Time);
+            float breath = inhale * 0.013f * (float)weights[0];
             ApplyAttentionTurn(chest, glance * 0.24f, nod * 0.2f + gesture * 0.085f - breath, right);
             ApplyAttentionTurn(head, glance * 0.76f, nod * 0.8f - gesture * 0.085f + breath * 0.6f, right);
             if (gesture <= 0.01f || frame.hasReach || !grounded) return;

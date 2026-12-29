@@ -119,6 +119,7 @@ namespace SpaceDragon.Playground
 
         private void Awake()
         {
+            if (avatar != null) avatar.UseLuke();
             if (pipeline != null)
             {
                 previousDefault = GraphicsSettings.defaultRenderPipeline;

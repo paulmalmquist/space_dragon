@@ -33,6 +33,13 @@ namespace SpaceDragon.Playground
             closedLid = lid == null ? Quaternion.identity : lid.localRotation;
         }
 
+        private void Awake()
+        {
+            // Only the generated First Contact follower owns a capsule proxy.
+            // The optional follower on an arbitrary selected object stays generic.
+            if (proxy != null && avatar != null) avatar.UseLuke();
+        }
+
         private void OnEnable()
         {
             contactMotion = proxy != null && System.Environment.GetEnvironmentVariable("SD_HOUSE_MOTION") == "1";
