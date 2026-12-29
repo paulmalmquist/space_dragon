@@ -243,6 +243,70 @@
    }
   },
   {
+   "id": "breeze-loop",
+   "file": "breeze-loop.bytes",
+   "sha256": "779de3f49f7daa7c76c7cf1ffdac7505bf5ec27bbfba420ff896f96efd35a2e6",
+   "bytes": 576012,
+   "loop": true,
+   "why": "The palm breeze outside the van: a steady stretch of real wind, softened so it sits behind the steps and the guide.",
+   "layers": [
+    {
+     "src": "../../open-flight/raw/oga-strong-wind.mp3",
+     "at": 11.0,
+     "len": 7.0,
+     "af": "highpass=f=90,lowpass=f=2600",
+     "read_from": "assets/source/audio/open-flight/raw/oga-strong-wind.mp3"
+    }
+   ],
+   "measured": {
+    "seconds": 6.0,
+    "channels": 1,
+    "peak": 0.2171,
+    "rms_db": -26.6,
+    "loudest_50ms_db": -24.62,
+    "energy_low_mid_high": [
+     0.172,
+     0.827,
+     0.001
+    ],
+    "onset_ms": 0.5,
+    "seam_step": 0.00137,
+    "seam_level_jump_db": 1.4
+   }
+  },
+  {
+   "id": "air-loop",
+   "file": "air-loop.bytes",
+   "sha256": "eb2cda26b5426c122b182d3e3241ae4fe9db7fe5fd476bdaa13c226ea38e69b4",
+   "bytes": 384012,
+   "loop": true,
+   "why": "Air past the van at speed; the game raises it with speed and muffles it in the closed cabin.",
+   "layers": [
+    {
+     "src": "../../open-flight/raw/oga-strong-wind.mp3",
+     "at": 18.0,
+     "len": 4.7,
+     "af": "highpass=f=120,lowpass=f=5000",
+     "read_from": "assets/source/audio/open-flight/raw/oga-strong-wind.mp3"
+    }
+   ],
+   "measured": {
+    "seconds": 4.0,
+    "channels": 1,
+    "peak": 0.3353,
+    "rms_db": -23.2,
+    "loudest_50ms_db": -20.9,
+    "energy_low_mid_high": [
+     0.159,
+     0.835,
+     0.006
+    ],
+    "onset_ms": 0.0,
+    "seam_step": 0.02225,
+    "seam_level_jump_db": 1.04
+   }
+  },
+  {
    "id": "tires-loop",
    "file": "tires-loop.bytes",
    "sha256": "ff092e6da5c611389c3dd24b8bcc56a076144272af4d0bc455c27f4a0c42c99a",

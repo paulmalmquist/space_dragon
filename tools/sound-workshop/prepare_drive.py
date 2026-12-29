@@ -3,7 +3,8 @@
 Same method, file format and checks as prepare_combat.py (which this reuses), from the CC0 originals in
 assets/source/audio/open-drive/raw (and two from Luke's Playground set), into Unity's Resources/TownDriveSound.
 Every file is mono. Names match TownDriveDepartureSound and TownDriveRoadSound; a sound with no file keeps
-its code-made version (the palm breeze and the driving air, which have no CC0 recording yet).
+its code-made version. The palm breeze and the driving air come from the Dogfight's credited wind recording
+(Flixberry Entertainment, CC BY 4.0), which Paul's licensed-assets rule allows; its credit is in the README.
 The road loops keep the loudness the game's mix was tuned for (the code-made layers' RMS).
 
     python3 tools/sound-workshop/prepare_drive.py [--check] [--only <id>] [--preview <wav>]
@@ -54,6 +55,14 @@ base.RECIPE = [
      "why": "The engine at idle; the game raises its pitch up to about three times with the revs.",
      "layers": [
          {"src": "oga-enginemechanic-loop.flac", "len": 1.9, "rate": .8, "af": "lowpass=f=3200"}]},
+    {"id": "breeze-loop", "ch": 1, "len": 6.0, "loop": 1.0, "rms": -26.6,
+     "why": "The palm breeze outside the van: a steady stretch of real wind, softened so it sits behind the steps and the guide.",
+     "layers": [
+         {"src": "../../open-flight/raw/oga-strong-wind.mp3", "at": 11.0, "len": 7.0, "af": "highpass=f=90,lowpass=f=2600"}]},
+    {"id": "air-loop", "ch": 1, "len": 4.0, "loop": .7, "rms": -23.2,
+     "why": "Air past the van at speed; the game raises it with speed and muffles it in the closed cabin.",
+     "layers": [
+         {"src": "../../open-flight/raw/oga-strong-wind.mp3", "at": 18.0, "len": 4.7, "af": "highpass=f=120,lowpass=f=5000"}]},
     {"id": "tires-loop", "ch": 1, "len": 4.0, "loop": .6, "rms": -20.1,
      "why": "Tyres rolling on asphalt, taken from a steady stretch of street traffic.",
      "layers": [

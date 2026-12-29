@@ -207,14 +207,14 @@ The same pass replaced Luke's Playground and Arena beeps with 18 recorded sounds
 
 ## Cockpit warnings, enemy arrivals and Town Drive car sounds (added December 29, evening)
 
-Ten Dogfight cues (four cockpit warnings, two lock tones, four enemy arrivals; [originals](../../../assets/source/audio/open-cockpit/README.md)) and nine Town Drive sounds (footsteps, doors, belt, engine start, engine, tyres, passing cars; [originals](../../../assets/source/audio/open-drive/README.md)), all from CC0 recordings. The warnings play on DogfightAudio's one alarm voice, so their priority, repeat rates and the combat bus's ducking are unchanged. Nothing changes how the game plays. Listening is [prompt 28](../../plans/astra/28-new-sounds-on-the-lenovo.md) (KLAXON).
+Ten Dogfight cues (four cockpit warnings, two lock tones, four enemy arrivals; [originals](../../../assets/source/audio/open-cockpit/README.md)) and eleven Town Drive sounds (footsteps, doors, belt, engine start, breeze, engine, tyres, air, passing cars; [originals](../../../assets/source/audio/open-drive/README.md)), all from CC0 recordings but the wind, which is credited CC BY 4.0 (Flixberry Entertainment). The warnings play on DogfightAudio's one alarm voice, so their priority, repeat rates and the combat bus's ducking are unchanged. Nothing changes how the game plays. Listening is [prompt 28](../../plans/astra/28-new-sounds-on-the-lenovo.md) (KLAXON).
 
 | Check | Result | Evidence and limitation |
 | --- | --- | --- |
 | `dotnet test tools/unity/dogfight-statetest` | PASS | 513 of 513: each warning plays its recorded cue on the one alarm voice, the chimes stay without the set, each role arrives with its own cue, the lock tones come from the set. Stand-in engine, not Unity |
 | `dotnet build` of the Dogfight, Playground and Town Drive compile checks | PASS | Reference assemblies, not a Unity 6 import |
 | `python3 tools/unity/web-player-check/regressions.py` | PASS | Clean player after the render graph shapes and the command-line guards |
-| `python3 -m unittest tests.test_open_combat_audio tests.test_open_play_audio` | PASS | 32 combat cues and 9 Town Drive sounds present, matching their receipts, with metas; headroom, loop seams under 1.5 dB, every original CC0, kept and credited |
+| `python3 -m unittest tests.test_open_combat_audio tests.test_open_play_audio` | PASS | 32 combat cues and 11 Town Drive sounds present, matching their receipts, with metas; headroom, loop seams under 1.5 dB, every original CC0, kept and credited |
 | `prepare_combat.py --check`, `prepare_drive.py --check` | PASS for every new cue | `repair-done` and `laser-overheat` differ here only as the SALVO receipt describes (FFmpeg versions); their committed files are kept |
 | Listening | NOT TESTED | Prompt 28 |
 

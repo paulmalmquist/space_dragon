@@ -131,6 +131,8 @@ class OpenDriveAudioTest(unittest.TestCase):
                 src = layer["src"]
                 self.assertTrue((DRIVE / "raw" / src).exists(), src)
                 if src.startswith(".."):
+                    if "open-flight" in src:  # the credited wind recording, CC BY 4.0
+                        self.assertIn("Flixberry Entertainment | CC BY 4.0", credits, src)
                     continue
                 entry = sources[src.split("--")[0] if "--" in src else src.rsplit(".", 1)[0]]
                 self.assertEqual(entry["license"], "CC0", src)

@@ -13,13 +13,13 @@ Read December 29, 2026 from `build/together` at 9af3624, with the combat set (SD
 | **Grade** | **A** recorded or professionally designed, fits the moment. **B** good original sound that fits, would gain from a recording. **C** serviceable placeholder. **D** beep or chip-style placeholder; replace first |
 | **Heard** | Whether a person has listened in the Windows player. SALVO grades are provisional AI reviews of captured game audio. Human listening remains open. |
 
-Counts today: about 280 sounds and lines across seven scenes. Recorded: 69 effects (5 Sonniss, 5 open-license flight cues, 32 open-license Dogfight combat, cockpit and arrival cues, 18 open-license Playground and Arena sounds with 4 extra takes, 9 open-license Town Drive sounds). Everything else is made in code or is synthetic speech.
+Counts today: about 280 sounds and lines across seven scenes. Recorded: 71 effects (5 Sonniss, 5 open-license flight cues, 32 open-license Dogfight combat, cockpit and arrival cues, 18 open-license Playground and Arena sounds with 4 extra takes, 11 open-license Town Drive sounds). Everything else is made in code or is synthetic speech.
 
 ## Upgrade order
 
 1. **Dogfight combat set (SD-187)** — [SALVO](../reports/2026-12-29-combat-sound/README.md#lenovo) covered all 22 cues in Play Mode and compared live Windows gameplay against the old sounds. The laser and repair completion play now. Check headphones and speakers, then review quieter cues as their hooks enter combat. Since that run, the cockpit warnings, lock tones and the four enemy arrivals have recorded designs too (10 cues, not heard; [prompt 28](astra/28-new-sounds-on-the-lenovo.md)).
 2. **Luke's Playground and Arena (SD-187)** — [SALVO](../reports/2026-12-29-combat-sound/README.md#playground-and-arena) compared the recorded cues to the synthesized set in both games. Listen for the pickup bell beside jumps and how closely the wave and stun bells overlap. The Arena 03 assist and parry ideas remain open.
-3. **Town Drive** — [SALVO](../reports/2026-12-29-combat-sound/README.md#town-drive) compared the narrator and Windows through the first school pickup. The narrator has the more natural cadence. Both now finish the driving instruction before giving the first destination. Since that run, the footsteps, doors, belt, engine start, engine, tyres and passing cars are recorded from CC0 originals (9 sounds, not heard; [prompt 28](astra/28-new-sounds-on-the-lenovo.md)). The breeze and driving air stay code. Next: a CC0 wind recording; the garden center stop's sounds.
+3. **Town Drive** — [SALVO](../reports/2026-12-29-combat-sound/README.md#town-drive) compared the narrator and Windows through the first school pickup. The narrator has the more natural cadence. Both now finish the driving instruction before giving the first destination. Since that run, the footsteps, doors, belt, engine start, breeze, engine, tyres, air and passing cars are recorded (11 sounds, not heard; [prompt 28](astra/28-new-sounds-on-the-lenovo.md)). Next: the garden center stop's sounds.
 4. **The Hum:** music and story stingers are good original synthesis (B). Ambience and the pod landing would gain from recordings (C).
 
 ## Dogfight (`Dogfight.unity`)
@@ -135,8 +135,8 @@ Recorded sounds: `TownDrive/Runtime/Resources/TownDriveSound/*.bytes`, made by [
 | Footsteps on tile and path | Walk to the van | Since SD-187: `step-tile` (a heel on stone, TinyWorlds) and `step-path` (a shoe on concrete with grit, GboxMikeFozzy and TinyWorlds); the game still varies each step's pitch | B, not heard |
 | Driver door latch, door close, seat belt | Boarding | Since SD-187: `door-latch` and `door-close` (a recorded car door, looneybits) and `belt` (a pull and a click, designed from artisticdude and BMacZero foley) | B, not heard |
 | Engine start | After the door shuts | Since SD-187: `engine-start`, a recorded starter and catch (looneybits) | B, not heard |
-| Breeze | Outside the van | Code noise loop; the only wind recording found needs a credit line, so it stays code | C |
-| Motor, tires, air | Driving, by speed; muffled inside the cabin | Since SD-187: `motor-loop` (a recorded engine, jwiese) and `tires-loop` (a steady stretch of street traffic, IgnasD), at the same loudness and with the same pitch and muffling from the game; the air stays code | B, not heard |
+| Breeze | Outside the van | Since SD-187: `breeze-loop`, a steady stretch of real wind, softened (Flixberry, CC BY 4.0, credited) | B, not heard |
+| Motor, tires, air | Driving, by speed; muffled inside the cabin | Since SD-187: `motor-loop` (a recorded engine, jwiese) and `tires-loop` (a steady stretch of street traffic, IgnasD), and `air-loop` (real wind, Flixberry, CC BY 4.0, credited), at the same loudness and with the same pitch and muffling from the game | B, not heard |
 | Passing cars | Each displayed car, filtered as it passes | Since SD-187: `passing-loop`, street traffic with a car engine under it (IgnasD, domasx2); the game moves, pitches and filters it per car as before | B, not heard |
 | Garden visit: breeze, fan, gravel, concrete steps, cart, signal, recovery, latch, motor, door | Garden center stop | Code | C |
 | Buckle clicks | Buckling each child, a different pair of notes per seat | Code | B |
