@@ -1,5 +1,7 @@
 # FLOORPLAN · House and The Hum · December 29, 2026
 
+**Current chapter review** · [HOMECOMING](homecoming.md) shows the corrected layout in The Hum with the five Tripo characters.
+
 **Follow-up** · [Updated films and verification](updates.md) cover the furniture revisions and both Hum fixes. The findings below describe the first pass.
 
 [Watch the three films and compare the ten views](https://github.com/paulmalmquist/space_dragon/tree/lenovo/results/docs/reports/clips/2026-12-29-FLOORPLAN) · [Prompt 29](../../plans/astra/29-house-rooms-on-the-lenovo.md) · SD-190 · FC-11

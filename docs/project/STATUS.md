@@ -1,5 +1,7 @@
 # Current project state
 
+**December 29, 2026 · [HOMECOMING](../reports/2026-12-29-floorplan/homecoming.md)** on `lenovo/floorplan`. The Hum shows the corrected furniture and the existing Tripo cast. A private Windows replay reached the next chapter. Three films are available for family review. Recognition and a fresh integrated export are still open.
+
 **December 28 · [Lenovo pacing and family review](../reports/2026-12-28-lenovo-pacing/README.md).** RIPPLE completed both Town routes without an interval over 33 ms. LAGOON passed all three Story launches twice. The first run had five slow frames and the repeat had none. The [five Tripo figures](https://github.com/paulmalmquist/space_dragon/blob/lenovo/results/docs/reports/2026-12-28-tripo-family/README.md) walked in a separate review player. All five remain off.
 
 **December 28, 2026 · [DAYSTAR Windows films](../reports/2026-12-28-daystar-films.md).** The repaired chapter reached Day 2. Both boarding returns, Playground, Launch, Orbit and both Town routes are recorded. The mixed house and car player is a separate preview.
