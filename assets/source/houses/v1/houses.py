@@ -171,6 +171,27 @@ class Geo:
 
 
 # ---------------------------------------------------------------- plan outline from rectangles
+def _inside(pt, loop):
+    x, y = pt
+    hit = False
+    for i in range(len(loop)):
+        (x0, y0), (x1, y1) = loop[i], loop[(i + 1) % len(loop)]
+        if (y0 > y) != (y1 > y) and x < x0 + (y - y0) * (x1 - x0) / (y1 - y0):
+            hit = not hit
+    return hit
+
+
+def _edge_dist(pt, loop):
+    x, y = pt
+    best = 1e9
+    for i in range(len(loop)):
+        (x0, y0), (x1, y1) = loop[i], loop[(i + 1) % len(loop)]
+        dx, dy = x1 - x0, y1 - y0
+        t = max(0, min(1, ((x - x0) * dx + (y - y0) * dy) / (dx * dx + dy * dy)))
+        best = min(best, ((x - x0 - t * dx) ** 2 + (y - y0 - t * dy) ** 2) ** .5)
+    return best
+
+
 def outline(rects):
     """Union of axis rectangles (u0, v0, u1, v1) -> list of CCW loops of (u, v)."""
     xs = sorted({r[0] for r in rects} | {r[2] for r in rects})
@@ -418,7 +439,7 @@ def hip_roof(g, rect, zw, pitch, over, kind, mats, lod, gutter=False, gable=Fals
 
 
 # ---------------------------------------------------------------- openings
-def window(g, P, mats, a0, a1, z0, z1, style, r, extras, palette_idx):
+def window(g, P, mats, a0, a1, z0, z1, style, r, extras, palette_idx, wall_len=None):
     d = .14
     T = mats['trim']
     # frame (outer), set back d
@@ -444,12 +465,17 @@ def window(g, P, mats, a0, a1, z0, z1, style, r, extras, palette_idx):
                 zm = (zz0 + zz1) / 2
                 _frame(g, F, xa, xb, zm - .012, zm + .012, d - .012, d - .002, T)
     # glass and what's behind it
-    g.quad(F(a0, z0, d - .01), F(a1, z0, d - .01), F(a1, z1, d - .01), F(a0, z1, d - .01), mats['glass'], uv=[(0, 0), (1, 0), (1, 1), (0, 1)])
+    g.quad(F(a0, z0, d - .01), F(a1, z0, d - .01), F(a1, z1, d - .01), F(a0, z1, d - .01), 'glass_clear', uv=[(0, 0), (1, 0), (1, 1), (0, 1)])
     drop = r.choice([1., .75, .55, .9, 1.])
+    # The room's own random numbers come from where the window is, so the house's own draws stay exactly as before.
+    c0 = F(0, 0, 0)
+    q = random.Random(f'{c0.x:.2f},{c0.y:.2f},{a0:.2f},{z0:.2f}')
+    if drop == 1. and q.random() < .6:
+        drop = .7       # most of the shut blinds open part way, so the room shows (VIS-05)
     zb = z1 - (z1 - z0) * drop
     g.quad(F(a0, zb, .38), F(a1, zb, .38), F(a1, z1, .38), F(a0, z1, .38), mats['blinds'],
            uv=[(0, 0), ((a1 - a0) / 1.0, 0), ((a1 - a0) / 1.0, (z1 - zb) / 1.0), (0, (z1 - zb) / 1.0)])
-    g.quad(F(a0 - .3, z0 - .3, 1.6), F(a1 + .3, z0 - .3, 1.6), F(a1 + .3, z1 + .3, 1.6), F(a0 - .3, z1 + .3, 1.6), mats['room'])
+    room(g, F, mats, a0, a1, z0, z1, zb, wall_len, q)
     # sill
     g.box_on = None
     _frame(g, F, a0 - .06, a1 + .06, z0 - .07, z0, -.05, 0., mats['band'])
@@ -484,6 +510,197 @@ def window(g, P, mats, a0, a1, z0, z1, style, r, extras, palette_idx):
             g.quad(p0, p1, p1 + outv * .06 + Vector((0, 0, .03)), p0 + outv * .06 + Vector((0, 0, .03)), mats['shutter'], scale=.4)
         for side in (top0.lerp(bot0, .9), top1.lerp(bot1, .9)):
             pass
+
+
+ROOM_SWATCHES = [  # (part, linear colour): one cell each of textures/room-palette.png, a 4 x 6 grid (VIS-05)
+    ('room_wall', (.62, .60, .56)),
+    ('room_wall_warm', (.64, .55, .44)),
+    ('room_ceiling', (.70, .69, .66)),
+    ('room_floor', (.36, .25, .16)),
+    ('room_trim', (.78, .77, .74)),
+    ('room_wood', (.26, .16, .09)),
+    ('room_cabinet', (.72, .70, .66)),
+    ('room_counter', (.30, .29, .28)),
+    ('room_fabric', (.46, .42, .37)),
+    ('room_fabric_light', (.66, .62, .55)),
+    ('room_fabric_blue', (.16, .24, .34)),
+    ('room_fabric_green', (.24, .32, .24)),
+    ('room_linen', (.74, .73, .70)),
+    ('room_frame', (.08, .07, .06)),
+    ('room_art_sea', (.18, .40, .48)),
+    ('room_art_warm', (.62, .38, .20)),
+    ('room_book_red', (.40, .10, .08)),
+    ('room_book_blue', (.10, .16, .30)),
+    ('room_book_cream', (.70, .64, .52)),
+    ('room_screen', (.02, .02, .025)),
+]
+
+
+ROOM_DEPTH = 2.3    # from the wall's inner face (0.4 m) to the room's back wall
+ROOM_SIDE = .75     # how far each side wall stands past the window
+
+
+def merge_rooms(g):
+    """Fold every room_* part into one room_interior part, each face's UVs on its colour's cell of the palette."""
+    cols, rows = 4, 6
+    cell = {k: i for i, (k, _) in enumerate(ROOM_SWATCHES)}
+    names = [k for k in g.parts if k.startswith('room_')]
+    if not names:
+        return g
+    dv, df, duv, dn = [], [], [], []
+    for k in names:
+        v, f, uv, nr = g.parts.pop(k)
+        i = cell[k]
+        u = ((i % cols) + .5) / cols
+        w = 1 - ((i // cols) + .5) / rows
+        off = len(dv)
+        dv.extend(v); dn.extend(nr); duv.extend([(u, w)] * len(v))
+        df.extend(tuple(j + off for j in face) for face in f)
+    g.parts['room_interior'] = (dv, df, duv, dn)
+    return g
+
+
+def room(g, F, mats, a0, a1, z0, z1, zb, wall_len, q):
+    """A shallow room behind a window (VIS-05): floor, ceiling, back and side walls, and furniture, as real geometry.
+
+    Before, every window looked into one dark card 1.6 m in. Now the view through the glass moves with the camera the
+    way a real room does. Its random numbers (q) come from where the window is, so the rest of the house builds exactly as before.
+    Only LOD0 has it; the far level keeps its tinted glass."""
+    zf = z0 - (.85 if z0 - SLAB < 1.2 else .75)
+    zc = z1 + .4
+    d0 = .4
+    # Blinds drawn all the way down hide the room, so those windows keep the dark card and save the triangles.
+    fits = getattr(g, 'fits', None)
+    shell = None
+    if zb > z0 + .05:
+        for depth, side in ((ROOM_DEPTH, ROOM_SIDE), (1.6, .45), (1.1, .25)):
+            # never past the ends of this wall, where the room would come out through the next wall round the corner
+            x0, x1 = max(.08, a0 - side), a1 + side
+            if wall_len is not None:
+                x1 = min(wall_len - .08, x1)
+            d1 = d0 + depth
+            corners = [F(x, z, d) for x in (x0, x1) for z in (zf, zc) for d in (d0, d1)]
+            if fits is None or all(fits(c) for c in corners):
+                shell = (x0, x1, d1, depth)
+                break
+    if shell is None:
+        g.quad(F(a0 - .1, z0 - .1, 1.0), F(a1 + .1, z0 - .1, 1.0), F(a1 + .1, z1 + .1, 1.0), F(a0 - .1, z1 + .1, 1.0), 'room')
+        return
+    x0, x1, d1, depth = shell
+    c0 = F(0, 0, 0)
+    inward = F(0, 0, 1) - c0
+    outward = -inward
+    along = F(1, 0, 0) - c0
+    up = (0, 0, 1)
+    def quad(a, b, c, d, mat, facing, scale=1.):
+        g.poly([a, b, c, d], mat, facing=facing, scale=scale)
+    wall_m = q.choice(['room_wall', 'room_wall', 'room_wall_warm'])
+    # shell
+    quad(F(x0, zf, d0), F(x1, zf, d0), F(x1, zf, d1), F(x0, zf, d1), 'room_floor', up, scale=1.2)
+    quad(F(x0, zc, d0), F(x1, zc, d0), F(x1, zc, d1), F(x0, zc, d1), 'room_ceiling', (0, 0, -1))
+    quad(F(x0, zf, d1), F(x1, zf, d1), F(x1, zc, d1), F(x0, zc, d1), wall_m, outward)
+    quad(F(x0, zf, d0), F(x0, zf, d1), F(x0, zc, d1), F(x0, zc, d0), wall_m, along)
+    quad(F(x1, zf, d0), F(x1, zf, d1), F(x1, zc, d1), F(x1, zc, d0), wall_m, -along)
+    # skirting along the back wall
+    _frame(g, F, x0, x1, zf, zf + .09, d1 - .015, d1, 'room_trim')
+    def block(xa, xb, za, zb_, da, db, mat):
+        # everything stays inside the room it was put in, however narrow or shallow that came out
+        xa, xb, da = max(xa, x0 + .03), min(xb, x1 - .03), max(da, d0 + .05)
+        if xb - xa > .02 and db - da > .005:
+            _frame(g, F, xa, xb, za, zb_, da, db, mat)
+    xm = (a0 + a1) / 2
+    upstairs = z0 - SLAB > 2.
+    if upstairs:
+        kind = 'upper'      # seen from the street mostly as ceiling and the top of the back wall: keep it light
+    else:
+        kind = q.choice(['living', 'living', 'bed', 'dining', 'study', 'kitchen'] if depth > 2.2 else ['study', 'kitchen'])
+    fabric = q.choice(['room_fabric', 'room_fabric_blue', 'room_fabric_green'])
+    if kind == 'living':
+        # a sofa against the back wall, two cushions, a picture over it, a side table and a lamp
+        w = min(2.1, (x1 - x0) - .5)
+        sa, sb = xm - w / 2, xm + w / 2
+        block(sa, sb, zf, zf + .42, d1 - .9, d1 - .02, fabric)
+        block(sa, sb, zf + .42, zf + .86, d1 - .22, d1 - .02, fabric)
+        for xa, xb in ((sa - .02, sa + .2), (sb - .2, sb + .02)):
+            block(xa, xb, zf, zf + .62, d1 - .92, d1 - .02, fabric)
+        for k in range(2):
+            ca = sa + .25 + k * (w - .5) / 2
+            block(ca + .04, ca + (w - .5) / 2 - .04, zf + .44, zf + .6, d1 - .85, d1 - .3, fabric + '_light' if fabric == 'room_fabric' else 'room_fabric')
+        pw = q.uniform(.7, 1.1)
+        block(xm - pw / 2, xm + pw / 2, zf + 1.3, zf + 1.3 + pw * .7, d1 - .03, d1 - .005, 'room_frame')
+        block(xm - pw / 2 + .05, xm + pw / 2 - .05, zf + 1.35, zf + 1.25 + pw * .7, d1 - .035, d1 - .03, q.choice(['room_art_sea', 'room_art_warm']))
+        tx = sb + .12 if sb + .6 < x1 else sa - .52
+        block(tx, tx + .45, zf, zf + .55, d1 - .5, d1 - .05, 'room_wood')
+        if q.random() < .6:
+            block(tx + .18, tx + .27, zf + .55, zf + .9, d1 - .32, d1 - .23, 'room_wood')
+            block(tx + .08, tx + .37, zf + .9, zf + 1.15, d1 - .42, d1 - .13, 'lamp')
+        # a coffee table nearer the window, low enough to sit under the sill
+        block(xm - .45, xm + .45, zf, zf + .4, d1 - 1.75, d1 - 1.25, 'room_wood')
+    elif kind == 'bed':
+        w = min(1.6, (x1 - x0) - .6)
+        ba, bb = xm - w / 2, xm + w / 2
+        block(ba, bb, zf, zf + .55, d1 - 2.0, d1 - .05, 'room_linen')
+        block(ba - .05, bb + .05, zf, zf + 1.1, d1 - .08, d1 - .01, 'room_wood')
+        for k in (0, 1):
+            pa = ba + .1 + k * (w / 2)
+            block(pa, pa + w / 2 - .2, zf + .55, zf + .68, d1 - .5, d1 - .12, 'room_linen')
+        block(ba + .02, bb - .02, zf + .5, zf + .58, d1 - 2.02, d1 - .75, fabric)
+        for nx in (ba - .5, bb + .05):
+            if x0 + .05 < nx and nx + .45 < x1 - .05:
+                block(nx, nx + .45, zf, zf + .55, d1 - .45, d1 - .02, 'room_wood')
+    elif kind == 'dining':
+        block(xm - .7, xm + .7, zf + .72, zf + .76, d1 - 1.7, d1 - .8, 'room_wood')
+        for lx in (xm - .65, xm + .6):
+            for ld in (d1 - 1.68, d1 - .87):
+                block(lx, lx + .05, zf, zf + .72, ld, ld + .05, 'room_wood')
+        for cx in (xm - .55, xm + .15):
+            for cd, back in ((d1 - .7, d1 - .32), (d1 - 2.15, d1 - 1.8)):
+                block(cx, cx + .4, zf + .42, zf + .46, cd - .02, cd + .38, 'room_wood')
+                bd = cd + .34 if back > cd else cd - .02
+                block(cx, cx + .4, zf + .46, zf + .95, bd, bd + .04, 'room_wood')
+        block(xm - .18, xm + .18, zc - .55, zc - .3, d1 - 1.4, d1 - 1.1, 'lamp')
+        block(xm - .01, xm + .01, zc - .3, zc, d1 - 1.26, d1 - 1.24, 'room_trim')
+        block(xm - .5, xm + .5, zf + 1.4, zf + 2.0, d1 - .03, d1 - .005, 'room_frame')
+    elif kind == 'study':
+        bw = min(1.8, (x1 - x0) - .4)
+        ka = xm - bw / 2
+        block(ka, ka + bw, zf, zf + 1.9, d1 - .35, d1 - .01, 'room_wood')
+        for k in range(4):
+            z = zf + .2 + k * .44
+            for j in range(int(bw / .22)):
+                if q.random() < .8:
+                    bx = ka + .05 + j * .22
+                    block(bx, bx + .18, z, z + q.uniform(.22, .32), d1 - .34, d1 - .1,
+                          q.choice(['room_book_red', 'room_book_blue', 'room_book_cream', 'room_fabric_green']))
+        block(xm - .6, xm + .6, zf + .72, zf + .76, d1 - 1.55, d1 - .95, 'room_wood')
+        block(xm - .2, xm + .2, zf + .76, zf + 1.05, d1 - 1.2, d1 - 1.15, 'room_screen')
+    elif kind == 'upper':
+        # a wardrobe or a tall headboard against the back wall, and a picture
+        w = min(1.4, (x1 - x0) - .5)
+        if q.random() < .5:
+            block(xm - w / 2, xm + w / 2, zf, zf + 2.0, d1 - .55, d1 - .01, q.choice(['room_wood', 'room_cabinet']))
+        else:
+            block(xm - w / 2, xm + w / 2, zf, zf + 1.15, d1 - .08, d1 - .01, 'room_wood')
+            block(xm - w / 2 + .1, xm + w / 2 - .1, zf, zf + .55, d1 - 1.6, d1 - .08, 'room_linen')
+            block(xm - .35, xm + .35, zf + 1.45, zf + 1.95, d1 - .03, d1 - .005, 'room_frame')
+    else:  # kitchen: a run of cabinets and a counter along the back wall, upper cabinets above
+        ka, kb = x0 + .05, x1 - .05
+        block(ka, kb, zf, zf + .88, d1 - .62, d1 - .01, 'room_cabinet')
+        block(ka, kb, zf + .88, zf + .92, d1 - .65, d1 - .01, 'room_counter')
+        block(ka, kb, zf + 1.45, zf + 2.15, d1 - .35, d1 - .01, 'room_cabinet')
+        n = max(2, int((kb - ka) / .6))
+        for k in range(1, n):
+            x = ka + (kb - ka) * k / n
+            for za, zz in ((zf + .1, zf + .84), (zf + 1.48, zf + 2.12)):
+                block(x - .005, x + .005, za, zz, d1 - .66 if za < zf + 1 else d1 - .37, d1 - .6 if za < zf + 1 else d1 - .33, 'room_trim')
+    # Florida ceilings often carry a fan
+    if kind in ('living', 'bed', 'upper') and q.random() < .55:
+        hub = (xm, zc - .32, d0 + ROOM_DEPTH * .55)
+        block(hub[0] - .1, hub[0] + .1, hub[1] - .12, hub[1], hub[2] - .1, hub[2] + .1, 'room_trim')
+        block(hub[0] - .015, hub[0] + .015, hub[1], zc, hub[2] - .015, hub[2] + .015, 'room_trim')
+        for x_a, x_b, d_a, d_b in ((hub[0] - .65, hub[0] - .1, hub[2] - .07, hub[2] + .07), (hub[0] + .1, hub[0] + .65, hub[2] - .07, hub[2] + .07),
+                                   (hub[0] - .07, hub[0] + .07, hub[2] - .5, hub[2] - .1), (hub[0] - .07, hub[0] + .07, hub[2] + .1, hub[2] + .5)):
+            block(x_a, x_b, hub[1] - .08, hub[1] - .06, d_a, d_b, 'room_wood')
 
 
 def _frame(g, F, x0, x1, y0, y1, d0, d1, mat):
@@ -718,6 +935,15 @@ def build(spec, lod):
         a = alcove
         rects2 = [(-W / 2, vf, a[0], vb), (a[2], vf, W / 2, vb), (a[0], a[3], a[2], vb)]
         loops = outline(rects2)
+    # Where a room behind a window may stand: inside this floor's own walls, 2 cm in, and under its ceiling (VIS-05).
+    upper_loops = outline([rects[1]]) if two else None
+    def fits(p, margin=.02):
+        up = upper_loops is not None and p.z > H1 - .05
+        lps = upper_loops if up else loops
+        if p.z > (H1 + 2.95 if up else H1) - .05:
+            return False
+        return any(_inside((p.x, p.y), lp) for lp in lps) and min(_edge_dist((p.x, p.y), lp) for lp in lps) >= margin
+    g.fits = fits
     # ---- openings per edge
     zw = H1
     all_open = []
@@ -805,7 +1031,7 @@ def build(spec, lod):
         for o in ops:
             if o['kind'] == 'window':
                 if lod == 0:
-                    window(g, P, mats, o['a0'], o['a1'], o['z0'], o['z1'], wstyle, r, extras, 0)
+                    window(g, P, mats, o['a0'], o['a1'], o['z0'], o['z1'], wstyle, r, extras, 0, wall_len=L)
                 else:
                     d = .12
                     g.quad(P(o['a0'], o['z0'], d), P(o['a1'], o['z0'], d), P(o['a1'], o['z1'], d), P(o['a0'], o['z1'], d), 'glass', uv=[(0, 0), (1, 0), (1, 1), (0, 1)])
@@ -903,7 +1129,7 @@ def build(spec, lod):
         h = pr.uniform(5.5, 7.5) if kind == 'queen' else pr.uniform(7, 8.5)
         palm(g, (pu, pv, 0), h, (pr.uniform(0, 6.28), pr.uniform(.0, .12)), pr, mats, lod, kind)
         palms.append((round(pu, 2), round(pv, 2), round(h, 2), kind))
-    return g, dict(W=W, D=D, height=round(max(H1, (H1 + 2.95) if two else 0) + 3, 2), palms=palms)
+    return g, dict(outline=[[tuple(p) for p in lp] for lp in loops], upper=(outline([rects[1]]) if two else None), H1=H1, W=W, D=D, height=round(max(H1, (H1 + 2.95) if two else 0) + 3, 2), palms=palms)
 
 
 # ---------------------------------------------------------------- textures
@@ -922,6 +1148,15 @@ def make_textures(out):
         jpg(SCANS / scan / 'albedo.png', tex / f'{key}-color.jpg')
         jpg(SCANS / scan / 'normal.png', tex / f'{key}-normal.jpg', q=92)
         orm(SCANS / scan / 'mask.png', tex / f'{key}-orm.jpg')
+    # the rooms behind the windows: one flat 16 px cell per colour, sRGB-encoded (VIS-05)
+    cols, rows, C = 4, 6, 16
+    pal = Image.new('RGB', (cols * C, rows * C), (128, 128, 128))
+    dr = ImageDraw.Draw(pal)
+    for i, (_, c) in enumerate(ROOM_SWATCHES):
+        srgb = tuple(int(round(255 * (12.92 * x if x <= .0031308 else 1.055 * x ** (1 / 2.4) - .055))) for x in c)
+        x0, y0 = (i % cols) * C, (i // cols) * C
+        dr.rectangle((x0, y0, x0 + C - 1, y0 + C - 1), fill=srgb)
+    pal.save(tex / 'room-palette.png')
     rng = np.random.default_rng(7)
     # leaves: four clumps of broad Florida shrub leaves (ixora / podocarpus / croton greens) on a transparent sheet
     S = 512
@@ -1041,8 +1276,12 @@ def make_materials(tex, palette, roofk, roof_tint):
                  material('house.roof', roof_tint, rough=.42, metal=.7, double=True)),
         'cap': material('house.roof-cap', roof_tint, tex / f'{rk or "barrel"}-color.jpg', None, None, .8),
         'glass': material('house.glass', (.05, .07, .08), rough=.04, metal=.0, alpha=.55),
+        # Near windows now have a room behind them (VIS-05): clear float glass lets about two thirds of the light through.
+        'glass_clear': material('house.glass-clear', (.06, .08, .085), rough=.03, metal=.0, alpha=.34),
         'blinds': material('house.blinds', (1, 1, 1), tex / 'blinds.jpg', rough=.7),
         'room': material('house.room', (.07, .06, .055), rough=.9),
+        # The rooms behind the windows share one material and a small palette texture: one draw call a house (VIS-05).
+        'room_interior': material('room.interior', (1, 1, 1), tex / 'room-palette.png', rough=.8),
         'garage': material('house.garage', p['trim'], rough=.4),
         'door': material('house.door', p['door'], rough=.4),
         'shutter': material('house.shutter', p['shutter'], rough=.55, double=True),
@@ -1065,7 +1304,7 @@ def make_materials(tex, palette, roofk, roof_tint):
             M[k].surface_render_method = 'DITHERED'
         except Exception:
             pass
-    for k in ('glass', 'lamp'):
+    for k in ('glass', 'glass_clear', 'lamp'):
         try:
             M[k].surface_render_method = 'BLENDED'
         except Exception:
@@ -1137,6 +1376,7 @@ def main(out):
         info = None
         for lod in (0, 1):
             g, info = build(spec, lod)
+            g = merge_rooms(g)
             ob = to_object(g, f'house.{name}.LOD{lod}', mats, root)
             # house-local (u, v, h) was built as Blender (x, y, z). Turn the mesh itself half a turn, so that after the
             # Y-up export and glTFast's mirror of X the LOD node's own space reads +X garage, -Z street.

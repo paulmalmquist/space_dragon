@@ -306,17 +306,19 @@ namespace SpaceDragon.Dogfight
             if(comeback.Active){TickComeback(keyboard,dt);return;}
             if(Dead) { deathTime+=dt;playerRoot.position+=wreckVelocity*dt;wreckVelocity*=Mathf.Exp(-dt*.8f);TickBoardingRecovery(dt);damageVfx.Tick(dt);if(!ReducedMotion)visualMotion.Rotate(dt*9,0,dt*24);TickFeelBackground(dt);MoveCamera(dt,false);return; }
             UpdatePointer(mouse); bool fire=false,launch=false,breathFire=false;
+            bool wasFollowing = FollowingMember;
             ReadBoardingCommand(keyboard);
-            ReadLargeCraftCommand(keyboard);
-            var input=ReadInput(keyboard,mouse,dt,ref fire,ref launch,ref breathFire);
-            MergeControllerInput(ref input,ref fire,ref launch,ref breathFire,dt);
+            FlightInput input = default;
             if (FollowingMember)
             {
-                boardingInput = new BoardingInput(input.Steer, (combatArmed && keyboard != null && keyboard.spaceKey.isPressed) ||
-                    (ControllerArmed && controllerActions.Fire), boardingRecall);
-                input = default;
-                independentBankInput = 0;
-                fire = launch = breathFire = pendingMissile = pendingBreath = false;
+                // Route the input before any dragon actions (including rolls, repairs and spelling).
+                ReadMemberInput(keyboard, mouse, !wasFollowing);
+            }
+            else
+            {
+                ReadLargeCraftCommand(keyboard);
+                input = ReadInput(keyboard,mouse,dt,ref fire,ref launch,ref breathFire);
+                MergeControllerInput(ref input,ref fire,ref launch,ref breathFire,dt);
             }
             pendingMissile|=launch;pendingBreath|=breathFire;
             int slices=Mathf.Max(1,Mathf.CeilToInt(dt/(1f/60)));float step=dt/slices;
@@ -712,7 +714,7 @@ namespace SpaceDragon.Dogfight
         }
         void MoveCamera(float dt,bool snap)
         {
-            bool zoom=!Dead&&!comeback.Active&&!RepairSelectorOpen&&
+            bool zoom=!Dead&&!comeback.Active&&!FollowingMember&&!RepairSelectorOpen&&
                 ((Mouse.current!=null&&Mouse.current.rightButton.isPressed)||ControllerZoomHeld);
             chaseCamera.LeanEnabled=tuning.EnableCameraLean;chaseCamera.BankFollow=tuning.CameraBankFollow;chaseCamera.RollSway=tuning.CameraRollSway;chaseCamera.LeanResponse=tuning.CameraLeanResponse;chaseCamera.ExactFollow=tuning.EnableExactCameraFollow;Flight.SmoothBank=tuning.EnableSmoothBank;
             chaseCamera.SmoothAimZoom=tuning.EnableSmoothAimZoom;
