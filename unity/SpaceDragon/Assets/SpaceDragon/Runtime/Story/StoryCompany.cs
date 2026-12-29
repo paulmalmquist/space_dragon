@@ -82,11 +82,7 @@ namespace SpaceDragon.FirstContact
             yield return null;
             cast = new StoryCast(stage, paint);
             yield return null;
-            suits[cast.paul] = new StorySuit(cast.paul, "paul.suit", paint, new Color(.030f, .031f, .036f), new Color(1, .045f, .03f), new Color(.045f, .045f, .052f));
-            suits[cast.maria] = new StorySuit(cast.maria, "maria.suit", paint, new Color(.52f, .13f, .66f), new Color(.80f, .45f, 1), new Color(.20f, .07f, .27f));
-            suits[cast.luke] = new StorySuit(cast.luke, "luke.suit", paint, new Color(.045f, .25f, .74f), new Color(1, .55f, .10f), new Color(.075f, .11f, .19f));
-            suits[cast.luna] = new StorySuit(cast.luna, "luna.suit", paint, new Color(1, .33f, .58f), new Color(1, .55f, .78f), new Color(.46f, .12f, .26f));
-            suits[cast.lyla] = new StorySuit(cast.lyla, "lyla.suit", paint, new Color(.72f, .75f, .80f), new Color(.55f, .85f, 1), new Color(.19f, .21f, .25f));
+            foreach (var actor in cast.all) suits[actor] = new StorySuit(actor, paint);
             yield return null;
             look = new StoryLook(stage, lens);
             foreach (var lamp in look.house) lamp.enabled = false;

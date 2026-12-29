@@ -64,13 +64,13 @@ namespace SpaceDragon.FirstContact.Tests
     internal sealed class Footfalls
     {
         private const int Rate = 120;
-        private readonly string body, name; private readonly int seed;
+        private readonly string name;
         private readonly StoryMotion motion;
         private readonly Dictionary<string, bool[][]> down = new Dictionary<string, bool[][]>();
         /// <summary>How far a planted foot slips in the recording itself, in metres a step.</summary>
         public readonly Dictionary<string, float> own = new Dictionary<string, float>();
 
-        public Footfalls(StoryRig like, string body, StoryMotion motion) { name = like.name; this.body = body; this.motion = motion; }
+        public Footfalls(StoryRig like, string body, StoryMotion motion) { name = like.name; this.motion = motion; }
 
         public bool Down(StoryMotion.Clip clip, float time, bool loop, int foot)
         {
@@ -81,7 +81,8 @@ namespace SpaceDragon.FirstContact.Tests
 
         private bool[][] Learn(StoryMotion.Clip clip)
         {
-            var rig = new StoryRig(name, body, motion, new GameObject("ruler").transform, new Material[2], seed);
+            var stage = new GameObject("ruler").transform;
+            var rig = new StoryRig(SpaceDragon.Family.FamilyMember.ById[name], motion, stage, new StoryPaint(stage, stage));
             var soles = new Soles(rig);
             float scale = rig.leg / clip.leg, natural = clip.drift.magnitude * scale;
             var from = new int[rig.Bones.Length]; for (int i = 0; i < from.Length; i++) from[i] = Array.IndexOf(motion.bones, rig.Bones[i].name);

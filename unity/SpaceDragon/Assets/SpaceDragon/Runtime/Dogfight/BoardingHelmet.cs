@@ -47,7 +47,7 @@ namespace SpaceDragon.Dogfight
                         name.EndsWith(".shell", StringComparison.OrdinalIgnoreCase))
                     {
                         // Paint takes linear SDH1 channels. Suit tints are sRGB.
-                        colour = BoardingSuitFigure.Looks[member].plate.linear;
+                        colour = BoardingSuitFigure.Looks[member].Plate.linear;
                         emission = colour * .09f;
                     }
                     var mesh = ReadMesh(reader, name);

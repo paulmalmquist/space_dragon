@@ -1,4 +1,5 @@
 using UnityEngine;
+using SpaceDragon.Family;
 
 namespace SpaceDragon.Dogfight
 {
@@ -72,8 +73,8 @@ namespace SpaceDragon.Dogfight
                 room=parent;
                 this.index=index;
                 post=CrewPost.Posts[index];
-                phase=index*2.399963f;
                 actor=new CabinActor(parent,post.Id);
+                phase=actor.Figure.Member.Motion.Phase;
                 facing=post.Facing;
                 forward=post.Forward;
                 across=post.Across;
@@ -122,7 +123,7 @@ namespace SpaceDragon.Dogfight
                 if (!visible) return false;
                 float time=clock;
                 float intensity=reduced ? .36f : 1;
-                float breathing=Mathf.Sin(time*(1.41f+.103f*index)+phase);
+                float breathing=actor.Figure.Member.Motion.Breath(time);
                 brace=Mathf.Lerp(brace,hit,1-Mathf.Exp(-dt*11));
                 pressure=Mathf.MoveTowards(pressure,remaining>0 ? 1 : 0,dt*2.6f);
                 float hold=CrewMotion.Ease(pressure);
@@ -132,9 +133,9 @@ namespace SpaceDragon.Dogfight
                 // The upper body follows a reach, while hands stay registered
                 // on the physical controls and the legs remain seated.
                 float lean=(post.Standing ? 12.8f : post.Pilot ? 5.5f : 7.1f) +
-                    intensity*(.72f*breathing+1.2f*Mathf.Sin(.73f*time+phase)+brace*3.2f)
+                    intensity*(-.66f*breathing+1.2f*Mathf.Sin(.73f*time+phase)+brace*3.2f)
                     + (a.Key.y+b.Key.y)*15 + (post.Standing ? hold*2 : 0);
-                float twist=(a.Key.y-b.Key.y)*25 + 1.2f*Mathf.Sin(time*.78f+phase) + neckTurn.x*.094f;
+                float twist=(a.Key.y-b.Key.y)*25 + 1.2f*Mathf.Sin(time*.78f+phase) + neckTurn.x*FamilyMotion.ShoulderFollow;
                 float roll=(a.Lift-b.Lift)*13 + intensity*.72f*Mathf.Sin(time*.61f+phase);
                 var posture=new Vector3(lean,twist,roll);
                 for (int i=0;i<4;i++)
@@ -211,27 +212,30 @@ namespace SpaceDragon.Dogfight
                 down=Mathf.Lerp(down,-Mathf.Atan2(local.y,Mathf.Max(.01f,local.z))*Mathf.Rad2Deg,follow);
                 Vector2 wish=new Vector2(Mathf.Clamp(yaw*.79f,-39,post.Standing ? 61 : 39),Mathf.Clamp(down,-19,29));
                 if (!initialized) neckTurn=wish;
-                neckTurn=Vector2.SmoothDamp(neckTurn,wish,ref neckVelocity,.18f,97,dt);
+                neckTurn=Vector2.SmoothDamp(neckTurn,wish,ref neckVelocity,FamilyMotion.HeadResponse,97,dt);
                 var direction=new Vector3(neckTurn.y,neckTurn.x,Mathf.Sin(phase+time*1.52f)*1.05f*intensity);
-                body[3].rotation=facing*Quaternion.Euler(Vector3.Lerp(posture,direction,.43f))*bind[3];
+                body[3].rotation=facing*Quaternion.Euler(Vector3.Lerp(posture,direction,FamilyMotion.NeckShare))*bind[3];
                 body[4].rotation=facing*Quaternion.Euler(direction)*bind[4];
 
                 // Small reading saccades lead the next head adjustment, then settle.
                 float scan=CrewMotion.Ease(.5f+Mathf.Sin(4.12f*time+phase)*2)-.5f;
-                float gazeX=Mathf.Clamp((yaw-neckTurn.x)/16+scan*.29f*read*(1-follow),-.8f,.8f);
-                float gazeY=Mathf.Clamp((neckTurn.y-down)/14f-.59f*(1-read)*(1-follow),-.82f,.75f);
-                eyes=Vector2.SmoothDamp(eyes,new Vector2(gazeX,gazeY),ref eyeVelocity,.064f,12,dt);
+                var target=FamilyMotion.EyeTarget(yaw-neckTurn.x,neckTurn.y-down);
+                float gazeX=Mathf.Clamp(target.x+scan*.29f*read*(1-follow),-.8f,.8f);
+                float gazeY=Mathf.Clamp(target.y-.59f*(1-read)*(1-follow),-.82f,.75f);
+                eyes=Vector2.SmoothDamp(eyes,new Vector2(gazeX,gazeY),ref eyeVelocity,FamilyMotion.EyeResponse,12,dt);
                 float l=CrewMotion.Blink(time,index,0),r=CrewMotion.Blink(time,index,.009f);
-                float open=1-Mathf.Max(l,r);
+                float open=FamilyMotion.Openness(l,r);
                 actor.Shape("blinkL",l);
                 actor.Shape("blinkR",r);
-                actor.Gaze(eyes);
-                actor.Shape("wide",open*(.04f+.09f*follow+.045f*read));
-                actor.Shape("smile",.16f+follow*.23f+.065f*Mathf.Sin(time*.85f+phase));
+                actor.Gaze(eyes*open);
+                float wide=.04f+.09f*follow+.045f*read;
+                float smile=.16f+follow*.23f+.065f*Mathf.Sin(time*.85f+phase);
+                actor.Shape("wide",open*wide);
+                actor.Shape("smile",smile);
                 actor.Shape("browSad",.15f+.052f*Mathf.Sin(phase+time*1.2f));
                 actor.Shape("browUp",.16f*read+.37f*follow);
                 actor.Shape("browDown",.24f*brace);
-                actor.Shape("squint",open*(.17f*brace+.09f*follow));
+                actor.Shape("squint",FamilyMotion.Squint(open,wide,.17f*brace+.09f*follow,smile));
             }
 
 #if DEVELOPMENT_BUILD || UNITY_EDITOR

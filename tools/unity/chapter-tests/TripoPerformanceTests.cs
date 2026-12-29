@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using NUnit.Framework;
@@ -8,13 +9,15 @@ namespace SpaceDragon.FirstContact.Tests
 {
     public sealed class TripoPerformanceTests
     {
-        private static float Weight(StoryRig actor, string shape)
+        private static float Weight(StoryRig actor, string shape) => Weight(actor.skin, shape);
+
+        private static float Weight(SkinnedMeshRenderer skin, string shape)
         {
-            var mesh = actor.skin.sharedMesh;
+            var mesh = skin.sharedMesh;
             for (int i = 0; i < mesh.blendShapeCount; i++)
                 if (mesh.GetBlendShapeName(i) == shape)
-                    return actor.skin.GetBlendShapeWeight(i);
-            throw new AssertionException(actor.name + " missing " + shape);
+                    return skin.GetBlendShapeWeight(i);
+            throw new AssertionException(mesh.name + " missing " + shape);
         }
 
         private static StoryCast Load()
@@ -28,12 +31,23 @@ namespace SpaceDragon.FirstContact.Tests
         {
             var family = Load().all;
             Assert.That(family.Select(a => a.name), Is.EquivalentTo(new[] { "Paul", "Maria", "Luke", "Luna", "Lyla" }));
+            Assert.That(FamilyMember.ById.Count, Is.EqualTo(family.Length));
+            Assert.That(family.Select(a => a.member.Motion).Distinct().Count(), Is.EqualTo(family.Length));
             foreach (var actor in family)
             {
                 var id = actor.name.ToLowerInvariant();
+                var member = FamilyMember.ById[id];
                 var source = FamilyFigure.For(id);
+                Assert.That(FamilyMember.ById[actor.name], Is.SameAs(member));
+                Assert.That(FamilyFigure.For(id.ToUpperInvariant()), Is.SameAs(source));
+                Assert.That(actor.member, Is.SameAs(member), id);
+                Assert.That(source.Member, Is.SameAs(member), id);
+                Assert.That(actor.member.Motion, Is.SameAs(source.Member.Motion), id);
                 Assert.That(actor.figure, Is.SameAs(source), id);
-                Assert.That(actor.wardrobe, Is.EqualTo("tripo_" + id + ".home"));
+                Assert.That(actor.wardrobe, Is.EqualTo(member.Wardrobe));
+                Assert.That(member.Wardrobe, Is.EqualTo(id + ".home"));
+                Assert.That(actor.gaitIdle, Is.EqualTo(member.Idle));
+                Assert.That(actor.gaitWalk, Is.EqualTo(member.Walk));
                 Assert.That(actor.Bones.Select(b => b.name), Is.EqualTo(source.Joints.Select(j => j.Name)), id);
                 Assert.That(actor.clothing.bones, Is.EqualTo(actor.skin.bones), id);
                 var face = actor.skin.sharedMesh;
@@ -51,7 +65,7 @@ namespace SpaceDragon.FirstContact.Tests
         [Test]
         public void AHomeWardrobeCannotBeUsedWithSomeoneElsesPack()
         {
-            var wardrobe = StoryFiles.Bytes("tripo_maria.home").Skip(4).Take(32).ToArray();
+            var wardrobe = FamilyFigure.ReadAsset(FamilyMember.Maria.Wardrobe).Skip(4).Take(32).ToArray();
             FamilyFigure.For("maria").CheckWardrobe(wardrobe);
             Assert.Throws<InvalidDataException>(() => FamilyFigure.For("paul").CheckWardrobe(wardrobe));
         }
@@ -66,8 +80,12 @@ namespace SpaceDragon.FirstContact.Tests
                 var body = actor.clothing.sharedMesh;
                 var clothes = body.GetTriangles(0);
                 Assert.That(clothes, Is.Not.Empty, actor.name);
-                var suit = new StorySuit(actor, actor.figure.Id + ".suit", paint, Color.white, Color.white, Color.white);
+                var suit = new StorySuit(actor, paint);
                 var armor = suit.layer.sharedMesh;
+                Assert.That(suit.wearer.member, Is.SameAs(actor.figure.Member));
+                Assert.That(suit.light, Is.EqualTo(actor.member.Light));
+                Assert.That(suit.plate.Colors["_BaseColor"], Is.EqualTo(actor.member.Plate));
+                Assert.That(suit.under.Colors["_BaseColor"], Is.EqualTo(actor.member.Cloth));
                 Assert.That(suit.layer.bones, Is.EqualTo(actor.Bones), actor.name);
                 suit.Show(suit.reach);
                 Assert.That(body.Drawn(0), Is.Empty, actor.name);
@@ -80,6 +98,109 @@ namespace SpaceDragon.FirstContact.Tests
                 Assert.That(suit.layer.enabled, Is.False, actor.name);
                 Assert.That(body.Drawn(0).SequenceEqual(clothes), Is.True, actor.name);
             }
+        }
+
+        [Test]
+        public void BreathingUsesOneRhythmWithAnIndependentSpeechPhase()
+        {
+            foreach (var member in FamilyMember.ById.Values)
+            {
+                var motion = member.Motion;
+                var period = 2 * Mathf.PI / motion.BreathRate;
+                Assert.That(period, Is.Positive);
+                for (int i = 0; i < 24; i++)
+                {
+                    float t = i * period / 24;
+                    Assert.That(motion.Breath(t + period), Is.EqualTo(motion.Breath(t)).Within(.00005f), member.Name);
+                    Assert.That(motion.Breath(t, Mathf.PI / 2),
+                        Is.EqualTo(motion.Breath(t + period / 4)).Within(.00005f), member.Name);
+                }
+                Assert.That(motion.Breath(0), Is.EqualTo(Mathf.Sin(motion.Phase) + .15f * Mathf.Sin(2 * motion.Phase)).Within(.00005f));
+            }
+            Assert.That(FamilyMember.SeamPulse(.4f, true), Is.EqualTo(1f));
+            Assert.That(FamilyMember.SeamPulse(.4f, false), Is.GreaterThan(1f));
+        }
+
+        [Test]
+        public void BlinksAreStaggeredAndTheLidsOpenMoreSlowlyThanTheyClose()
+        {
+            Assert.That(FamilyMotion.Lid(-.01f), Is.Zero);
+            Assert.That(FamilyMotion.Lid(.035f), Is.InRange(.4f, .6f));
+            Assert.That(FamilyMotion.Lid(.075f), Is.EqualTo(1f));
+            Assert.That(FamilyMotion.Lid(.125f), Is.GreaterThan(.65f));
+            Assert.That(FamilyMotion.Lid(.22f), Is.Zero);
+            Assert.That(FamilyMotion.Openness(1, .8f), Is.Zero);
+            Assert.That(FamilyMotion.Squint(0, 0, .8f, 1), Is.Zero);
+            var starts = new HashSet<int>();
+            foreach (var member in FamilyMember.ById.Values)
+            {
+                var blinks = new List<int>();
+                bool closed = false;
+                for (int frame = 0; frame < 20 * 60; frame++)
+                {
+                    var age = member.Motion.BlinkAge(frame / 60f);
+                    bool now = FamilyMotion.Lid(age) > .95f && FamilyMotion.Lid(age - .009f) > .95f;
+                    if (now && !closed) blinks.Add(frame);
+                    closed = now;
+                }
+                Assert.That(blinks.Count, Is.GreaterThanOrEqualTo(3), member.Name);
+                starts.Add(blinks[0]);
+                // The second gap should differ by more than a frame of sample jitter.
+                Assert.That(Mathf.Abs((blinks[2] - blinks[1]) - (blinks[1] - blinks[0])), Is.GreaterThan(2), member.Name);
+            }
+            Assert.That(starts.Count, Is.EqualTo(FamilyMember.ById.Count));
+        }
+
+        [Test]
+        public void EveryTravelClipIsTheSameRecordingAndResetsBeforeIdle()
+        {
+            var master = new StoryMotion();
+            var travel = new FamilyClips(FamilyFigure.ReadAsset("travel"));
+            Assert.That(travel.bones, Is.EqualTo(master.bones));
+            foreach (var member in new[] { FamilyMember.Maria, FamilyMember.Luke, FamilyMember.Luna, FamilyMember.Lyla })
+            {
+                var stage = new GameObject("Van").transform;
+                using var person = new FamilyCivilian(member, stage);
+                string[] clips = member == FamilyMember.Maria ? new[] { member.Idle, member.Walk } :
+                    new[] { member.Run, member == FamilyMember.Luke ? "m.sittable" : "f.sit2" };
+                foreach (var clip in clips)
+                {
+                    Assert.That(travel[clip].frames, Is.EqualTo(master[clip].frames), clip);
+                    Assert.That(travel[clip].root, Is.EqualTo(master[clip].root), clip);
+                    Assert.That(travel[clip].turns.SequenceEqual(master[clip].turns), Is.True, clip);
+                    person.Pose(clip, .42f, 1);
+                    person.Idle(.7f);
+                    var chest = person.Bone("Spine2").localRotation;
+                    person.Pose(clip, .42f, 1);
+                    person.Idle(.7f);
+                    Assert.That(Quaternion.Angle(chest, person.Bone("Spine2").localRotation), Is.LessThan(.1f), clip);
+                    Assert.That(person.Figure.Member, Is.SameAs(member));
+                }
+            }
+        }
+
+        [Test]
+        public void SpeakingAndLookingDoNotChangeAnotherPerformanceOfTheSameMember()
+        {
+            var first = Load().maria;
+            using var other = new FamilyCivilian(FamilyMember.Maria, new GameObject("Town").transform);
+            Assert.That(first.figure, Is.SameAs(other.Figure));
+            var rhythm = other.Figure.Member.Motion;
+            Assert.That(first.member.Motion, Is.SameAs(rhythm));
+            var breath = rhythm.Breath(2);
+            var blink = rhythm.BlinkAge(2);
+            var sample = new float[StoryVoice.Shapes.Length];
+            sample[System.Array.IndexOf(StoryVoice.Shapes, "aa")] = 1;
+            first.Speak(sample);
+            first.gaze = new Vector3(3, 2, 1);
+            first.FitCollar(1);
+            for (int i = 0; i < 12; i++) first.Tick(1f / 60);
+            Assert.That(Weight(first, "aa"), Is.GreaterThan(90f));
+            Assert.That(Weight(other.Face, "aa"), Is.Zero);
+            Assert.That(Weight(other.Face, "suitFit"), Is.Zero);
+            Assert.That(other.Eyes.GetTextureOffset("_BaseMap"), Is.EqualTo(Vector2.zero));
+            Assert.That(rhythm.Breath(2), Is.EqualTo(breath));
+            Assert.That(rhythm.BlinkAge(2), Is.EqualTo(blink));
         }
 
         [Test]

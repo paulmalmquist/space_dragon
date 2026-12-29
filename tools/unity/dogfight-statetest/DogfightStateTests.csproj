@@ -35,6 +35,7 @@
     <Compile Include="@(StateClass->'$(DogfightRuntime)/%(Identity).cs')" Link="Runtime/%(Filename)%(Extension)" />
     <Compile Include="@(StateTest->'$(DogfightTests)/%(Identity).cs')" Link="Tests/%(Filename)%(Extension)" />
     <Compile Include="Shim/*.cs" />
+    <Compile Include="$(DogfightRuntime)/../Family/FamilyMember.cs;$(DogfightRuntime)/../Family/FamilyMotion.cs" Link="Runtime/%(Filename)%(Extension)" />
     <Compile Include="$(DogfightRuntime)/../OfflineFilm/FilmTrack.cs" Link="Runtime/FilmTrack.cs" />
     <Compile Include="$(DogfightRuntime)/../OfflineFilm/FilmVoice.cs" Link="Runtime/FilmVoice.cs" />
     <Compile Include="$(DogfightRuntime)/DogfightAudio.cs" Link="Runtime/DogfightAudio.cs" />

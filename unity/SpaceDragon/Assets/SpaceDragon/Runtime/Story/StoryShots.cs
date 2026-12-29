@@ -59,14 +59,7 @@ namespace SpaceDragon.FirstContact
             look.Lamp("screen", new Vector3(-1.12f, 1.40f, 1.96f), new Color(.5f, .72f, 1), 1.6f, 5.2f, true);
             }
             for (int i = 0; i < 5; i++) cast.all[i].root.SetPositionAndRotation(new Vector3(-5.4f + i * .62f, .097f, -.35f), Quaternion.Euler(0, 20, 0));
-            var suits = new[]
-            {
-                new StorySuit(cast.paul, "paul.suit", paint, new Color(.022f, .023f, .027f), new Color(1, .10f, .04f), new Color(.05f, .05f, .06f)),
-                new StorySuit(cast.maria, "maria.suit", paint, new Color(.16f, .055f, .36f), new Color(.72f, .45f, 1), new Color(.10f, .05f, .18f)),
-                new StorySuit(cast.luke, "luke.suit", paint, new Color(.02f, .10f, .36f), new Color(1, .55f, .10f), new Color(.05f, .07f, .11f)),
-                new StorySuit(cast.luna, "luna.suit", paint, new Color(.80f, .17f, .36f), new Color(1, .55f, .78f), new Color(.30f, .07f, .16f)),
-                new StorySuit(cast.lyla, "lyla.suit", paint, new Color(.62f, .65f, .69f), new Color(.55f, .85f, 1), new Color(.16f, .18f, .21f))
-            };
+            var suits = System.Array.ConvertAll(cast.all, actor => new StorySuit(actor, paint));
             string grow = Argument("-storySuits");
             if (grow != null) { float g = float.Parse(grow, CultureInfo.InvariantCulture); foreach (var suit in suits) { suit.Show(g > 5 ? suit.reach : g); suit.Tick(.03f, false); } }
             foreach (var one in cast.all) foreach (var part in one.root.GetComponentsInChildren<Transform>()) part.gameObject.layer = StoryLook.Actors;

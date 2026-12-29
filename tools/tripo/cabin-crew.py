@@ -416,6 +416,30 @@ def actor(folder, name, common, verify_kinship=False):
     return shared, home(shared, fields, worn, distances, fit, visible, face, growth)
 
 
+def travel_clips(motion):
+    """Keep only transit clips for the standalone Town Drive player.
+    Copy the original SDA2 blocks verbatim, including skeleton and timing.
+    """
+    data = Reader(motion, b"SDA2")
+    bones = data.integer()
+    for _ in range(bones):
+        data.text()
+    header = motion[:data.tell()]
+    names = {"f.idle", "f.walk", "m.run", "f.funnyrun", "f.sit2", "m.sittable"}
+    clips = []
+    for _ in range(data.integer()):
+        start = data.tell()
+        label = data.text()
+        frames = data.integer()
+        data.seek(8 + frames * (12 + bones * 8), 1)
+        if label in names:
+            names.remove(label)
+            clips.append(motion[start:data.tell()])
+    if names or data.tell() != len(motion):
+        raise ValueError(f"Unexpected SDA2, missing {names}")
+    return header + struct.pack("<i", len(clips)) + b"".join(clips)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("story_data", type=Path, nargs="?", default=DATA)
@@ -441,14 +465,19 @@ def main():
                     args.verify_kinship)
     if not args.check:
         DEST.mkdir(parents=True, exist_ok=True)
-        DATA.mkdir(parents=True, exist_ok=True)
+    travel = travel_clips((args.story_data / "motion.sda").read_bytes())
+    path = DEST / "travel.bytes"
+    if not path.is_file() or travel != path.read_bytes():
+        if args.check:
+            raise ValueError("Stale family travel clips")
+        path.write_bytes(travel)
     for name in SOURCE:
         if name == "common":
             continue
         common = b"".join(map(block, shared)) if name == "paul" else b""
         packed, sidecar = actor(args.story_data, name, common, args.verify_kinship)
         for path, data in ((DEST / (name + ".bytes"), packed),
-                           (DATA / ("tripo_" + name + ".home"), sidecar)):
+                           (DEST / (name + ".home.bytes"), sidecar)):
             if path.is_file() and path.read_bytes() == data:
                 continue
             if args.check:

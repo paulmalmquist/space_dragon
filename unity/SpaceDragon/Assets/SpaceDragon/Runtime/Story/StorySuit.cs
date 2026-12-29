@@ -1,4 +1,5 @@
 using System;
+using SpaceDragon.Family;
 using UnityEngine;
 using UnityEngine.Rendering;
 
@@ -26,42 +27,23 @@ namespace SpaceDragon.FirstContact
         public bool Growing => front >= 0 && front < reach;
         public float Front => front;
 
-        public StorySuit(StoryRig wearer, string file, StoryPaint paint, Color color, Color light, Color cloth, float metal = 1)
+        public StorySuit(StoryRig wearer, StoryPaint paint)
         {
-            this.wearer = wearer; this.light = light;
+            this.wearer = wearer;
+            var member = wearer.member;
+            light = member.Light;
             const int parts = 3;
             var pieces = new int[parts][];
             body = wearer.clothing.sharedMesh;
             var home = wearer.costume;
-            if (home != null)
+            mesh = home.model.Suit;
+            for (int k = 0; k < parts; k++)
             {
-                mesh = home.model.Suit;
-                for (int k = 0; k < parts; k++)
-                {
-                    pieces[k] = Array.ConvertAll(home.model.Pieces[k], index => (int)index);
-                    far[k] = home.growth[k];
-                }
-                clothes = home.clothes;
-                clothesCount = clothes.Length * 3;
+                pieces[k] = Array.ConvertAll(home.model.Pieces[k], index => (int)index);
+                far[k] = home.growth[k];
             }
-            else
-            {
-                var data = new StoryFiles.Reader(StoryFiles.Bytes(file), "SUIT");
-                int count = data.One<int>();
-                if (data.One<int>() != parts) throw new System.IO.InvalidDataException("Expected three suit parts");
-                mesh = paint.Keep(StoryRig.ReadVertices(data, wearer.name + ".suit", wearer.skin.sharedMesh.bindposes, count));
-                for (int k = 0; k < parts; k++)
-                {
-                    pieces[k] = data.Many<int>(data.One<int>());
-                    far[k] = data.Many<float>(pieces[k].Length / 3);
-                }
-                clothesCount = data.One<int>();
-                var worn = data.Many<ushort>(clothesCount);
-                clothes = data.Many<float>(clothesCount / 3);
-                if (clothesCount != body.GetIndexCount(0))
-                    throw new System.IO.InvalidDataException("Mismatched story clothing for " + wearer.name);
-                body.SetIndices(worn, MeshTopology.Triangles, 0, false);
-            }
+            clothes = home.clothes;
+            clothesCount = clothes.Length * 3;
             int sum = 0;
             for (int k = 0; k < parts; k++)
             {
@@ -75,10 +57,10 @@ namespace SpaceDragon.FirstContact
             mesh.subMeshCount = 1;
             mesh.SetTriangles(all, 0, true);
             mesh.subMeshCount = 5;
-            under = home != null ? paint.SuitSurface("weave", 0, .8f) : paint.Textured("weave_c.jpg", "weave_n.jpg", "weave_m.png", 1, .8f);
-            under.SetColor("_BaseColor", cloth); under.SetTextureScale("_BaseMap", new Vector2(3.2f, 3.2f));
-            plate = home != null ? paint.SuitSurface("armor", 3, 1) : paint.Textured("armor_c.jpg", "armor_n.jpg", "armor_m.png", 1, 1);
-            plate.SetColor("_BaseColor", color);
+            under = paint.SuitSurface("weave", 0, .8f);
+            under.SetColor("_BaseColor", member.Cloth); under.SetTextureScale("_BaseMap", new Vector2(3.2f, 3.2f));
+            plate = paint.SuitSurface("armor", 3, 1);
+            plate.SetColor("_BaseColor", member.Plate);
             glow = paint.Lit(wearer.name + ".light", Color.black, light * 3, .6f);
             edge = paint.Lit(wearer.name + ".edge", Color.black, Color.white * 9, .6f);
             layer = new GameObject(wearer.name + ".suit").AddComponent<SkinnedMeshRenderer>();
@@ -123,7 +105,7 @@ namespace SpaceDragon.FirstContact
         public void Tick(float seconds, bool lessMotion)
         {
             pulse += seconds;
-            float breath = lessMotion ? 1 : 1 + .16f * Mathf.Sin(pulse * 1.9f);
+            float breath = FamilyMember.SeamPulse(pulse, lessMotion);
             shimmer = Mathf.MoveTowards(shimmer, Growing ? 1 : 0, seconds * .8f);
             glow.SetColor("_EmissionColor", light * (Brightness * (2.6f * breath + 3.5f * shimmer)));
             edge.SetColor("_EmissionColor", Color.Lerp(light, Color.white, .6f) * 8);

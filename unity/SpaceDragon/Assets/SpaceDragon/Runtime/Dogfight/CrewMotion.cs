@@ -1,4 +1,5 @@
 using UnityEngine;
+using SpaceDragon.Family;
 
 namespace SpaceDragon.Dogfight
 {
@@ -127,11 +128,8 @@ namespace SpaceDragon.Dogfight
 
         public static float Blink(float time,int member,float lag)
         {
-            float interval=3.12f+member*.37f;
-            float t=Mathf.Repeat(time+member*1.83f+.9f-lag,interval*2);
-            // Unequal pairs of intervals, quick lid closure, slower recovery.
-            t=Mathf.Min(t,Mathf.Repeat(t-interval*1.09f,interval*2));
-            return Ease(t/.069f)*(1-Ease((t-.085f)/.128f));
+            var motion = FamilyMember.ById[CrewPost.Posts[member].Id].Motion;
+            return FamilyMotion.Lid(motion.BlinkAge(time) - lag);
         }
     }
 }

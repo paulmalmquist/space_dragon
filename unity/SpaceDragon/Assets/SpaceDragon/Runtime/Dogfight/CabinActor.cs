@@ -83,23 +83,20 @@ namespace SpaceDragon.Dogfight
                 }
 
                 var model = Figure.Instantiate(bind, owned.Add);
-                var look = BoardingSuitFigure.Looks[id];
-                // Keep the black flight plates readable in the indirect cabin light.
-                if (id == "paul")
-                {
-                    look.plate = new Color(.158f,.179f,.221f);
-                    look.cloth = new Color(.106f,.126f,.147f);
-                }
+                var look = Figure.Member;
+                // Raise the luminance of dark cloth under the cabin's indirect
+                // light without assigning a second palette to this character.
+                Color Lift(Color tint) => tint.maxColorComponent < .08f ? tint * 3.9f : tint;
                 var complexion = Surface(id + ".head", model.Maps, 0, Color.white, 0);
                 Figure.SetPortrait(complexion);
                 eyes = Finish(id + ".eyes", Color.white, 3);
                 var iris = Own(Figure.IrisMap());
                 eyes.SetTexture("_BaseMap", iris);
 
-                var weave = Surface(id + ".weave", suitMaps, 0, look.cloth, 1);
+                var weave = Surface(id + ".weave", suitMaps, 0, Lift(look.Cloth), 1);
                 weave.SetTextureScale("_BaseMap", new Vector2(3.2f, 3.2f));
-                var armor = Surface(id + ".armor", suitMaps, 3, look.plate, 2);
-                var lights = Lit(id + ".seams", Color.black, look.light * 1.21f);
+                var armor = Surface(id + ".armor", suitMaps, 3, Lift(look.Plate), 2);
+                var lights = Lit(id + ".seams", Color.black, look.Light * 1.21f);
                 face = Skin(model.Head, joints, new[] { complexion, eyes });
                 face.receiveShadows = false;
                 for (int i = 0; i < model.Head.blendShapeCount; i++)

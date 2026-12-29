@@ -47,32 +47,7 @@ namespace SpaceDragon.FirstContact
             return Textured(name, suitMaps, offset, 1, bump);
         }
 
-        public Material Portrait(FamilyFigure figure, Texture2D[] maps, Material fabric, out Material eyes)
-        {
-            var iris = Own(figure.IrisMap());
-            var shader = Resources.Load<Shader>("CabinPortrait");
-            if (shader != null && shader.FindPropertyIndex("_Story") >= 0)
-            {
-                Material Surface(string label, float kind, Texture2D image)
-                {
-                    var mat = Own(new Material(shader) { name = figure.Id + label });
-                    mat.SetFloat("_Story", 1);
-                    mat.SetFloat("_Kind", kind);
-                    mat.SetTexture("_BaseMap", image);
-                    return mat;
-                }
-                eyes = Surface(".eyes", 3, iris);
-                var head = Surface(".head", 0, maps[0]);
-                head.SetTexture("_SurfaceNormal", maps[1]);
-                head.SetTexture("_SurfaceData", maps[2]);
-                figure.SetPortrait(head);
-                return head;
-            }
-            // Older render pipelines have only the cabin's station lighting.
-            // Use the house lights for the same maps and corneas in those builds.
-            eyes = Flat(figure.Id + ".eyes", Color.white, .54f, 0, iris);
-            return fabric;
-        }
+        public Material SkinTemplate => skin;
 
         public Material Textured(string color, Texture2D[] maps, int offset, float smooth, float bump)
         {

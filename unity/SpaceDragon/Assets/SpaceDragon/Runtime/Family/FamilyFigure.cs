@@ -21,6 +21,7 @@ namespace SpaceDragon.Family
 
         public static FamilyFigure For(string id)
         {
+            id = FamilyMember.ById[id].Id;
             if (cast.TryGetValue(id, out var previous) && previous.TryGetTarget(out var figure)) return figure;
             figure = new FamilyFigure(id);
             cast[id] = new WeakReference<FamilyFigure>(figure);
@@ -39,7 +40,8 @@ namespace SpaceDragon.Family
             }
         }
 
-        public string Id { get; }
+        public FamilyMember Member { get; }
+        public string Id => Member.Id;
         public float Height { get; }
         public IReadOnlyList<Joint> Joints { get; }
         public Vector3 FingerPad(bool left) => contacts[left ? 0 : 2];
@@ -52,13 +54,9 @@ namespace SpaceDragon.Family
 
         FamilyFigure(string id)
         {
-            Id = id;
-            portrait = id switch
-            {
-                "paul" => 1, "maria" => 2, "luke" => 3, "luna" => 4, "lyla" => 5,
-                _ => throw new ArgumentException("Unknown family member " + id)
-            };
-            millimetres = 1000f / (portrait <= 2 ? 1f : portrait == 3 ? .78f : .67f);
+            Member = FamilyMember.ById[id];
+            portrait = Member.Portrait;
+            millimetres = 1000f / Member.FaceScale;
             data = ReadAsset(id);
             light = ReadAsset(id + ".light");
             var file = new Reader(data);
@@ -118,7 +116,7 @@ namespace SpaceDragon.Family
         // Read the same fitted eyes, skull weights, expressions and tucked suit
         // in both scenes. A local mesh lets the chapter animate its seam and
         // reveal its armour while the cabin can upload and discard CPU copies.
-        public Model Instantiate(Matrix4x4[] bind, Action<Object> keep)
+        public Model Instantiate(Matrix4x4[] bind, Action<Object> keep, bool includeSuit = true)
         {
             var model = new Model();
             var file = new Reader(data, false);
@@ -130,6 +128,7 @@ namespace SpaceDragon.Family
                 keep(model.Maps[i]);
             }
             model.Head = Skin(file, lighting, Id + ".head", bind, keep, null);
+            if (!includeSuit) return model;
             model.Suit = Skin(file, lighting, Id + ".suit", bind, keep, model.Pieces);
             if (!file.Done || !lighting.Done) throw new InvalidDataException("Trailing crew data for " + Id);
             return model;
@@ -202,32 +201,7 @@ namespace SpaceDragon.Family
                 mesh.SetUVs(1, positions);
             }
             mesh.colors32 = lighting.Array<Color32>(count);
-            var normal = file.Array<Packed>(count);
-            var tangent = file.Array<Packed>(count);
-            mesh.uv = file.Array<Vector2>(count);
-            var indices = file.Array<byte>(4 * count);
-            var influence = file.Array<byte>(4 * count);
-            var normals = new Vector3[count];
-            var tangents = new Vector4[count];
-            var weights = new BoneWeight[count];
-            for (int i = 0; i < count; i++)
-            {
-                normals[i] = normal[i].Direction;
-                var axis = tangent[i].Direction;
-                tangents[i] = new Vector4(axis.x, axis.y, axis.z, parts == 2 && tangent[i].w < 0 ? -1 : 1);
-                int j = 4 * i;
-                weights[i] = new BoneWeight
-                {
-                    boneIndex0 = indices[j], boneIndex1 = indices[j + 1],
-                    boneIndex2 = indices[j + 2], boneIndex3 = indices[j + 3],
-                    weight0 = influence[j] / 255f, weight1 = influence[j + 1] / 255f,
-                    weight2 = influence[j + 2] / 255f, weight3 = influence[j + 3] / 255f
-                };
-            }
-            mesh.normals = normals;
-            mesh.tangents = tangents;
-            mesh.bindposes = bind;
-            mesh.boneWeights = weights;
+            Attributes(file, mesh, count, bind, pieces == null);
             mesh.subMeshCount = parts;
             for (int i = 0; i < parts; i++)
             {
@@ -255,7 +229,37 @@ namespace SpaceDragon.Family
             return mesh;
         }
 
-        static byte[] ReadAsset(string id)
+        internal static void Attributes(Reader file, Mesh mesh, int count, Matrix4x4[] bind, bool signed)
+        {
+            var normal = file.Array<Packed>(count);
+            var tangent = file.Array<Packed>(count);
+            mesh.uv = file.Array<Vector2>(count);
+            var indices = file.Array<byte>(4 * count);
+            var influence = file.Array<byte>(4 * count);
+            var normals = new Vector3[count];
+            var tangents = new Vector4[count];
+            var weights = new BoneWeight[count];
+            for (int i = 0; i < count; i++)
+            {
+                normals[i] = normal[i].Direction;
+                var axis = tangent[i].Direction;
+                tangents[i] = new Vector4(axis.x, axis.y, axis.z, signed && tangent[i].w < 0 ? -1 : 1);
+                int j = 4 * i;
+                weights[i] = new BoneWeight
+                {
+                    boneIndex0 = indices[j], boneIndex1 = indices[j + 1],
+                    boneIndex2 = indices[j + 2], boneIndex3 = indices[j + 3],
+                    weight0 = influence[j] / 255f, weight1 = influence[j + 1] / 255f,
+                    weight2 = influence[j + 2] / 255f, weight3 = influence[j + 3] / 255f
+                };
+            }
+            mesh.normals = normals;
+            mesh.tangents = tangents;
+            mesh.bindposes = bind;
+            mesh.boneWeights = weights;
+        }
+
+        public static byte[] ReadAsset(string id)
         {
             var file = Resources.Load<TextAsset>("TripoCrew/" + id);
             if (file == null) throw new FileNotFoundException(id);
@@ -266,7 +270,7 @@ namespace SpaceDragon.Family
 
         // Same little-endian layout as the chapter reader. Vertex streams are
         // contiguous so each attribute can be copied without a per-float read.
-        sealed class Reader
+        internal sealed class Reader
         {
             readonly byte[] data;
             int at;

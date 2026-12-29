@@ -46,7 +46,7 @@ class StoryHomeTest(unittest.TestCase):
         original = DATA / ("tripo_" + name)
         shared = (CREW / (name + ".bytes")).read_bytes()
         cabin = Packed(shared)
-        home = Packed(original.with_suffix(".home").read_bytes())
+        home = Packed((CREW / (original.stem.removeprefix("tripo_") + ".home.bytes")).read_bytes())
         self.assertEqual(home.read(4), b"HOM1")
         self.assertEqual(home.read(32), hashlib.sha256(shared).digest())
         self.assertEqual(cabin.read(4), b"SCC1")

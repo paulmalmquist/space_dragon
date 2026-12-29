@@ -1,10 +1,9 @@
-"""The Dogfight's boarding member wears chapter one's suit.
+"""Boarding, cabin and chapter performances use the same family definitions.
 
-BoardingSuitFigure (Runtime/Dogfight) reads the same StoryData files as the story's StorySuit,
-but the Dogfight assembly doesn't reference the story's, so its colour list is a copy. These
-checks keep the copy equal to StoryCompany's and make sure every suit file it names reads to
-its end the way the figure reads it.
+The exterior view still reads a helmet, skeleton and complete suit from StoryData.
+Check those inputs independently of the fitted portraits and home wardrobes.
 """
+import json
 import re
 import struct
 import unittest
@@ -12,34 +11,19 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 UNITY = ROOT / "unity" / "SpaceDragon"
-COMPANY = UNITY / "Assets/SpaceDragon/Runtime/Story/StoryCompany.cs"
-FIGURE = UNITY / "Assets/SpaceDragon/Runtime/Dogfight/BoardingSuitFigure.cs"
+RUNTIME = UNITY / "Assets/SpaceDragon/Runtime"
+MEMBERS = RUNTIME / "Family/FamilyMember.cs"
+FIGURE = RUNTIME / "Dogfight/BoardingSuitFigure.cs"
 STORY = UNITY / "StoryData"
 
-COLOUR = r"new Color\(([^)]*)\)"
+def code(path):
+    source = (RUNTIME / path).read_text(encoding="utf-8")
+    return re.sub(r"\s+", "", re.sub(r"//[^\n]*", "", source))
 
 
-def numbers(text):
-    return tuple(round(float(part.strip().rstrip("f")), 4) for part in text.split(","))
-
-
-def company_looks():
-    found = {}
-    for member, suit, plate, light, cloth in re.findall(
-            r'new StorySuit\(cast\.(\w+), "([\w.]+)", paint, ' + COLOUR + ", " + COLOUR + ", " + COLOUR,
-            COMPANY.read_text(encoding="utf-8")):
-        found[member] = (suit, numbers(plate), numbers(light), numbers(cloth))
-    return found
-
-
-def figure_looks():
-    found = {}
-    for member, body, suit, plate, light, cloth in re.findall(
-            r'\["(\w+)"\] = new Look \{ body = "([\w.]+)", suit = "([\w.]+)", plate = ' + COLOUR
-            + ", light = " + COLOUR + ", cloth = " + COLOUR,
-            FIGURE.read_text(encoding="utf-8")):
-        found[member] = (body, suit, numbers(plate), numbers(light), numbers(cloth))
-    return found
+def suits():
+    # Lyla shares Luna's original skeleton, but the suit and helmet are her own.
+    return re.findall(r'newFamilyMember\("(\w+)",[^"]*"(\w+)",', code(MEMBERS))
 
 
 def read_suit(path):
@@ -77,15 +61,51 @@ def read_skeleton(path):
 
 class BoardingSuitTests(unittest.TestCase):
     def test_colours_match_chapter_one(self):
-        company, figure = company_looks(), figure_looks()
-        self.assertEqual(set(company), {"paul", "maria", "luke", "luna", "lyla"})
-        self.assertEqual(set(figure), set(company))
-        for member, (suit, plate, light, cloth) in company.items():
-            self.assertEqual(figure[member][1:], (suit, plate, light, cloth), member)
+        for area in ("Story", "Dogfight"):
+            assembly = RUNTIME / area / f"SpaceDragon.{area}.asmdef"
+            self.assertIn("SpaceDragon.Family", json.loads(assembly.read_text())["references"])
+        for path in ("Story/StoryCompany.cs", "Story/StoryShots.cs"):
+            self.assertIn("cast.all", code(path), path)
+            self.assertIn("newStorySuit(actor,paint)", code(path), path)
+        chapter = code("Story/StorySuit.cs")
+        boarding = code(FIGURE)
+        cabin = code("Dogfight/CabinActor.cs")
+        self.assertIn("member=wearer.member;", chapter)
+        self.assertIn("Looks=>FamilyMember.ById;", boarding)
+        self.assertIn("Looks.TryGetValue(", boarding)
+        self.assertIn("look=Figure.Member;", cabin)
+        for field in ("Plate", "Light", "Cloth"):
+            self.assertIn("member." + field, chapter)
+            self.assertIn("look." + field, boarding)
+            self.assertIn("look." + field, cabin)
+        self.assertIn("BoardingSuitFigure.Looks[member].Plate", code("Dogfight/BoardingHelmet.cs"))
+        for source in (chapter, boarding):
+            self.assertIn("FamilyMember.SeamPulse(", source)
+
+    def test_shared_motion_reaches_the_chapter_and_cabin(self):
+        chapter = code("Story/StoryRig.Performance.cs")
+        cabin = code("Dogfight/CabinCrew.cs")
+        crew = code("Dogfight/CrewMotion.cs")
+        self.assertIn("rhythm=member.Motion;", chapter)
+        self.assertIn("rhythm.Breath(", chapter)
+        self.assertIn("member.Motion.BlinkAge(", chapter)
+        self.assertIn("actor.Figure.Member.Motion.Breath(", cabin)
+        self.assertIn("FamilyMember.ById[CrewPost.Posts[member].Id].Motion", crew)
+        self.assertIn("FamilyMotion.Lid(motion.BlinkAge(", crew)
+        for method in ("Openness", "Squint", "EyeTarget"):
+            for source in (chapter, cabin):
+                self.assertIn("FamilyMotion." + method + "(", source)
 
     def test_every_suit_reads_to_its_end(self):
-        for member, (body, suit, *_rest) in figure_looks().items():
+        self.assertCountEqual(suits(), [("Paul", "paul"), ("Maria", "maria"), ("Luke", "luke"),
+                                        ("Luna", "luna"), ("Lyla", "luna")])
+        self.assertIn('Body=body+".sdm";', code(MEMBERS))
+        self.assertIn('Suit=Id+".suit";', code(MEMBERS))
+        for member, skeleton in suits():
             with self.subTest(member=member):
+                body = skeleton + ".sdm"
+                suit = member.lower() + ".suit"
+                self.assertTrue((STORY / (member.lower() + ".helmet")).is_file())
                 count, triangles, whole = read_suit(STORY / suit)
                 self.assertTrue(whole, suit + " has bytes the figure would not read")
                 self.assertGreaterEqual(len(triangles), 3, suit + " needs under, plate and light pieces")
