@@ -23,3 +23,5 @@ The [workflow](../../.github/workflows/sound-workshop.yml) runs on pushes to `au
 - **Public repository:** everything here is public, so only sounds whose license lets anyone pass the file on. The Sonniss GDC bundle doesn't: its license forbids supplying its sounds as files, even edited, so Sonniss stays on the Lenovo. (Paul, December 27: licensed packs are fine in this repository, so the five Sonniss cues already here can stay; new sets still prefer CC0 so the game needs no extra on-screen credit.)
 - **Credit:** every CC BY sound gets its author, title, link and license in the game's credits file and on screen.
 - **Read the page:** a scraper can be wrong. Before a sound goes in the game, read the saved page's license and credit notice, as `pages/` keeps them.
+
+**Storage rule (December 29):** the workshop no longer commits raw WAV, FLAC or AIFF originals, because they go to Git LFS. Only each original's plain Ogg listening copy (`raw/listen/`), its saved page and its SHA-256 in `fetch-receipt.json` are kept, and the prepare scripts read the listening copy. Trim and encode locally; commit only the small finished files.
