@@ -137,8 +137,22 @@ def build():
                     off=sgn*d*math.cos(sl); yy=y+h-d*math.sin(sl)+e+.05; w.append((u,yy,cz+off) if along=='x' else (cx+off,yy,u))
             me.from_pydata([P(*q) for q in w],[],[(0,1,2,3),(7,6,5,4),(0,4,5,1),(1,5,6,2),(2,6,7,3),(3,7,4,0)]); me.update(); bm=bmesh.new(); bm.from_mesh(me); bmesh.ops.recalc_face_normals(bm,faces=bm.faces); bm.to_mesh(me); bm.free(); obj(name,me,roof)
     gable('garage.roof',5.7,9.7,5.72,8.5,3.28,.95,.30)
-    # the rest of our own house rises behind the family room
-    box('home.up',stucco,-12.2,2.85,0,9.2,5.9,6.3,bevel=0); gable('home.roof',-16.8,-7.6,-3.15,3.15,5.75,1.65,.45)
+    # The room set continues through the ground floor into the kitchen. Only
+    # the wall above its ceiling faces the playroom. Keep the other sides full height.
+    shell=box('home.up',stucco,-12.2,2.85,0,9.2,5.9,6.3,bevel=0)
+    bm=bmesh.new(); bm.from_mesh(shell.data)
+    front=next(face for face in bm.faces if face.normal.x < -.99)  # game +X
+    for edge in list(front.edges):
+        low,high=sorted(edge.verts,key=lambda v:v.co.z)
+        if high.co.z-low.co.z > 1:
+            bmesh.utils.edge_split(edge,low,(2.60-G)/5.9)
+    # Join the two new vertices at ceiling height and discard just the lower face.
+    ends=[v for v in front.verts if abs(v.co.z+shell.location.z-2.60)<.001]
+    bmesh.utils.face_split(front,*ends)
+    lower=next(f for f in bm.faces if f.normal.x < -.99 and f.calc_center_median().z+shell.location.z < 2.60)
+    bm.faces.remove(lower)
+    bm.to_mesh(shell.data); bm.free(); shell.data.update()
+    gable('home.roof',-16.8,-7.6,-3.15,3.15,5.75,1.65,.45)
     box('home.band',trim,-7.57,2.95,0,.06,.16,6.34); 
     for z,lit in ((-1.55,True),(1.55,False)):
         box('home.case',trim,-7.56,4.55,z,.07,1.42,1.30); box('home.win',gold if lit else ink,-7.52,4.55,z,.05,1.26,1.14,bevel=0); box('home.mull',trim,-7.49,4.55,z,.03,1.26,.05); box('home.mull',trim,-7.49,4.60,z,.03,.05,1.14)

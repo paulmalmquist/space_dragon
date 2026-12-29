@@ -28,6 +28,8 @@ namespace SpaceDragon.FirstContact
         private Material[] cubePaint; private Mesh cubeMesh;
         private Material glass; private readonly List<MeshRenderer> shutters = new List<MeshRenderer>();
         private GameObject rugFloor;
+        private Transform remote, remoteKey;
+        private Material remoteLight;
 
         private void BuildRoom()
         {
@@ -40,6 +42,7 @@ namespace SpaceDragon.FirstContact
             glass = paint.Flat("Story.glass", new Color(.010f, .016f, .030f), .90f);
             foreach (float z in new[] { -1.971f, 1.971f }) { Pane("Story.window", new Vector3(-.512f, 1.377f, z), new Vector2(1.44f, 1.33f), Quaternion.Euler(0, 90, 0), glass); shutters.Add(Pane("Story.window", new Vector3(-.488f, 1.377f, z), new Vector2(1.44f, 1.33f), Quaternion.Euler(0, -90, 0), glass)); }
             cubeMesh = paint.Keep(Block(Cube, .006f));
+            BuildRemote();
             var picture = StoryFiles.Picture("blocks.jpg");
             cubePaint = new Material[8];
             for (int i = 0; i < 8; i++)
@@ -87,6 +90,76 @@ namespace SpaceDragon.FirstContact
             return mesh;
         }
 
+        // A slim TV remote. All parts share the bevelled block mesh. The grip is
+        // measured in metres relative to the wrist, independent of bone scale.
+        private void BuildRemote()
+        {
+            remote = new GameObject("Story.remote").transform;
+            remote.SetParent(stage, false);
+            var shell = paint.Flat("Remote.shell", new Color(.08f, .105f, .14f), .45f);
+            var rim = paint.Flat("Remote.edge", new Color(.70f, .75f, .79f), .52f, .45f);
+            var key = paint.Flat("Remote.key", new Color(.70f, .74f, .78f));
+            var power = paint.Flat("Remote.power", new Color(.94f, .075f, .035f));
+            remoteLight = paint.Lit("Remote.send", new Color(.40f, .025f, .015f), Color.black);
+            Transform Part(Material material, float x, float y, float z, float width, float height, float length)
+            {
+                var piece = Thing(material.name, cubeMesh, material);
+                piece.SetParent(remote, false);
+                piece.localPosition = new Vector3(x, y, z) * .001f;
+                piece.localScale = new Vector3(width, height, length) * (.001f / Cube);
+                return piece;
+            }
+            Part(shell, 0, -2, 0, 39, 11, 185);
+            Part(rim, 0, 2, 0, 40, 3, 186);
+            Part(shell, 0, 5, 0, 39, 5, 185);
+            Part(remoteLight, 0, 0, 88, 19, 6, 6);
+            Part(rim, 0, 8, 46, 26, 3, 26);
+            Part(shell, 0, 9, 46, 15, 3, 15);
+            remoteKey = Part(power, 10, 9, 11, 12, 4, 12);
+            Part(key, -9, 9, 18, 11, 4, 12);
+            for (int i = -1; i <= 1; i++) Part(key, i * 11, 9, 69, 8, 3, 8);
+            remote.gameObject.SetActive(false);
+        }
+
+        private void AimRemote(Vector3 wrist)
+        {
+            var aim = Quaternion.LookRotation(Screen0 - wrist);
+            paul.right.To(wrist);
+            paul.right.hand = aim * remoteGrip;
+        }
+
+        private Quaternion remoteGrip;
+        private Vector3 remoteSeat;
+        private void HoldRemote()
+        {
+            // Express the hand in the remote's frame. Invert the grip once, then
+            // follow the solved wrist after IK, even while the reach is easing.
+            remoteGrip = paul.HandTurn(false, new Vector3(-.211f, -.708f, .674f), new Vector3(-.850f, .474f, .231f));
+            remoteSeat = new Vector3(-.05766f, -.01813f, .07584f);
+            paul.right.gripGoal = .80f;
+            paul.right.stillGoal = 1;
+            AimRemote(new Vector3(-4.11f, .90f, .57f));
+            remote.gameObject.SetActive(true);
+            after.Add(FollowRemote);
+        }
+
+        private void FollowRemote()
+        {
+            var wrist = paul.Bone("R Hand");
+            var rotation = wrist.rotation * Quaternion.Inverse(remoteGrip);
+            remote.SetPositionAndRotation(wrist.position + rotation * remoteSeat, rotation);
+        }
+
+        private void ReleaseRemote()
+        {
+            after.Remove(FollowRemote);
+            remote.gameObject.SetActive(false);
+            remoteKey.localPosition = new Vector3(.010f, .009f, .011f);
+            remoteLight.SetColor("_EmissionColor", Color.black);
+            paul.right.gripGoal = 0;
+            paul.right.Rest();
+        }
+
         // ---- light -------------------------------------------------------------------
 
         private float lampLevel = 1;
@@ -112,6 +185,9 @@ namespace SpaceDragon.FirstContact
             look.Lamp("side", new Vector3(-6.46f, 1.1f, -2.06f), new Color(1, .70f, .42f), 2.4f * level, 5, true);
             look.Lamp("desk", new Vector3(-5.25f, 1.10f, 2.68f), new Color(1, .72f, .45f), 2.0f * level, 4, true);   // the lamp on the TV console
             look.Lamp("fill", new Vector3(-2.2f, 2.2f, .9f), new Color(1, .82f, .62f), 1.5f * level, 6, true);
+            // A little reflected pendant light on the island front and the appliance doors.
+            look.Lamp("island", new Vector3(-7.95f, 1.35f, .22f), new Color(1, .83f, .66f), 2.1f * level, 3.5f);
+            look.Lamp("cabinets", new Vector3(-10.85f, 1.42f, 1.24f), new Color(1, .86f, .72f), 1.6f * level, 3.2f);
             room.Glow(Color.Lerp(new Color(.030f, .040f, .070f), Color.white, level));
         }
 
@@ -163,6 +239,7 @@ namespace SpaceDragon.FirstContact
             room.Show(true); yard.Show(true); town.Show(false); water.gameObject.SetActive(false); yard["far"].enabled = true;
             foreach (var one in cast.all) { suits[one].Show(-1); one.root.gameObject.SetActive(true); one.Calm(); }
             LetGo(); after.Clear(); light.Clear(); speaking.Clear();
+            ReleaseRemote();
             Put(paul, -4.42f, .22f, 4, "m.sittable");
             Put(luke, -3.42f, .16f, -14, "m.idle2");
             Put(maria, -4.42f, -1.80f, 6, "f.sit2");
@@ -319,12 +396,20 @@ namespace SpaceDragon.FirstContact
             AllWatch(() => Screen0);
             // The TV is on the far wall now, so a longer lens keeps it as big in the frame.
             Push(new View(new Vector3(-3.72f, 1.36f, -.15f), Screen0, 22), new View(new Vector3(-3.90f, 1.41f, .28f), Screen0, 19), 3, .8f);
+            HoldRemote();
             yield return Wait(2.1f);
             yield return Say("l01", .25f);
             // Their faces, in its light.
             Push(new View(new Vector3(-3.60f, 1.32f, 1.36f), new Vector3(-4.25f, 1.02f, -.35f), 46, 6, paul.Eyes), new View(new Vector3(-3.67f, 1.30f, 1.28f), new Vector3(-4.2f, 1.02f, -.35f), 43, 6, paul.Eyes), 6);
-            paul.right.To(new Vector3(-4.12f, 1.12f, .78f)); paul.right.gripGoal = .6f;   // the remote, pointed at the TV
+            AimRemote(new Vector3(-4.12f, 1.12f, .78f));
             yield return Wait(.25f);
+            remoteKey.localPosition += Vector3.down * .002f;
+            remoteLight.SetColor("_EmissionColor", new Color(3, .06f, .025f));
+            After(.16f, () =>
+            {
+                remoteKey.localPosition += Vector3.up * .002f;
+                remoteLight.SetColor("_EmissionColor", Color.black);
+            });
             Watch(luke, paul);
             yield return Say("p01", .3f);
             Watch(lyla, luke);
@@ -335,7 +420,7 @@ namespace SpaceDragon.FirstContact
             voice.Hold("signal", 0, .08f);
             yield return Over(.16f, t => { screenPower = 1 - t; });
             screenPower = 0;
-            paul.right.Rest();
+            AimRemote(new Vector3(-4.11f, .90f, .57f));
             Watch(maria, paul); maria.Play("f.sit2", .3f);
             yield return Wait(.7f);
             Push(new View(new Vector3(-2.15f, 1.35f, .85f), new Vector3(-4.35f, .92f, -.65f), 45), new View(new Vector3(-2.3f, 1.33f, .7f), new Vector3(-4.35f, .92f, -.65f), 43), 7);
@@ -401,6 +486,7 @@ namespace SpaceDragon.FirstContact
             yield return Say("m03", .1f);
             maria.EndGesture();
             yield return Fading(1, .35f);
+            ReleaseRemote();
         }
 
         /// <summary>The tower comes down the way a real one would.</summary>
