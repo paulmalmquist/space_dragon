@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Hum · KINSHIP</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--rail:#304053;--low:#adbed0;--mint:#96edda}
+body{margin:0;background:radial-gradient(circle at 10% 0,#192741 0,transparent 52%),#080e18;color:#f7f6ee;font:16px/1.48 system-ui,sans-serif}
+main{max-width:1160px;width:94%;margin:0 auto;padding:3vh 0 5vh}
+header,.row{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.5rem 1rem}
+header{margin-bottom:20px}
+h1,h2,p{margin:0} h1{font-size:clamp(1.75rem,4vw,2.6rem);line-height:1.15;letter-spacing:-.045em}
+h2{font-size:1.12rem;letter-spacing:-.01em}
+small{font-weight:700;letter-spacing:.18em;font-size:.73rem;color:var(--mint)}
+header p,.time,#note{color:var(--low);font-size:.92rem}
+nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin-bottom:16px}
+button{border:1px solid var(--rail);font:inherit;text-align:left;cursor:pointer;background:#101b2b;color:inherit;transition:background .14s;border-radius:10px}
+button:hover,button:focus-visible,a:focus-visible{outline:2px solid #ffc58e;outline-offset:2px}
+nav button{display:flex;align-items:center;gap:12px;padding:8px;font-weight:650;font-size:.96rem}
+nav img{width:64px;height:52px;object-fit:cover;border-radius:5px}
+nav .time{display:block;font-weight:400;font-size:.8rem;font-variant-numeric:tabular-nums}
+nav button[aria-pressed=true]{border-color:var(--mint);background:#163a40}
+video{display:block;width:100%;max-height:61vh;aspect-ratio:16/9;background:black;object-fit:contain;border-radius:11px}
+.row{margin:16px 0 4px}a{color:var(--mint);text-underline-offset:.2em;font-size:.9rem}
+#moments{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+#moments button{font-size:.93rem;padding:.5rem .83rem}
+#moments span{color:var(--mint);margin-right:.55rem;font-variant-numeric:tabular-nums}
+#moments [aria-current=true]{border-color:var(--mint);background:#184346}
+@media(max-width:840px){nav{grid-template-columns:1fr 1fr}nav img{width:48px;height:46px}nav button{font-size:.86rem;gap:7px}header{margin-bottom:12px}}
+@media(max-width:460px){main{padding-top:16px}nav{gap:6px;margin-bottom:10px}nav img{width:37px;height:44px}nav button{padding:5px;font-size:.8rem;line-height:1.3}#moments button{font-size:.82rem;padding:.5rem .62rem}}
+</style>
+</head>
+<body>
+<main>
+<header><div><small>SPACE DRAGON &nbsp; / &nbsp; KINSHIP</small><h1>The Hum</h1></div><p>December 29, 2026 &nbsp; · &nbsp; 720p &nbsp; · &nbsp; 60 fps &nbsp; · &nbsp; Stereo</p></header>
+<nav aria-label="Choose a film"></nav>
+<video controls playsinline preload="metadata" poster="portraits.jpg"></video>
+<div class="row"><h2 id="heading"></h2><a id="open">Open MP4 ↗</a></div>
+<p id="note" aria-live="polite"></p>
+<div id="moments" role="group" aria-label="Jump to a moment"></div>
+</main>
+<script>
+const films=[{"title": "Cast close-ups", "video": "KINSHIP-The-Hum-Close-ups.mp4", "poster": "portraits.jpg", "seconds": 45.4, "note": "A separate camera study of the five Tripo characters. Watch their eyes and the fabric seal as the armor rises.", "moments": [[3.91, "Paul"], [12.47, "Maria"], [22.42, "Luke"], [30.07, "Luna"], [37.89, "Lyla"]]}, {"title": "Signal and crash", "video": "KINSHIP-The-Hum-Title-to-crash.mp4", "poster": "remote.jpg", "seconds": 58.6, "note": "Watch Luke turn toward Dad and Dad brace his free hand on his leg as he reaches for the TV.", "moments": [[18.47, "Countdown"], [28.2, "On the sofa"], [34, "Last block"], [39.98, "Dad’s remote"], [43.45, "Reactions"], [51.8, "Luna and Maria"]]}, {"title": "Suit reveals", "video": "KINSHIP-The-Hum-Suit-up.mp4", "poster": "suit.jpg", "seconds": 80.95, "note": "The yard sequence from the chapter. Each marker starts just before a suit closes.", "moments": [[5.02, "Paul"], [14.7, "Maria"], [35.82, "Luke"], [55.98, "Luna"], [72.17, "Lyla"]]}, {"title": "Map and goodnight", "video": "KINSHIP-The-Hum-Map-and-goodnight.mp4", "poster": "night.jpg", "seconds": 53.45, "note": "Luna cups the core and returns to settle it for the night. Her hand rises a little less with each pat.", "moments": [[0.9, "Home"], [6.967, "Map"], [10.7, "Luna and the core"], [14, "Leaving"], [17.45, "Bedtime"], [20.9, "Three pats"], [24.583, "Goodnight"]]}];
+const player=document.querySelector('video'), note=document.querySelector('#note'), direct=document.querySelector('#open'), chapters=document.querySelector('#moments'), nav=document.querySelector('nav'),heading=document.querySelector('#heading');
+function stamp(t){return Math.floor(t/60)+':'+String(Math.floor(t)%60).padStart(2,'0')}
+function jump(t){player.currentTime=t;player.play().catch(()=>{if(!player.error)note.textContent='Press play to continue.'})}
+let active=0;
+function select(i,play){
+ active=i;
+ const f=films[i];
+ [...nav.children].forEach((button,n)=>button.setAttribute('aria-pressed',String(n===i)));
+ if(player.getAttribute('src')!==f.video){
+   if(play)player.removeAttribute('poster');
+   player.src=f.video;direct.href=f.video;
+ }
+ player.setAttribute('aria-label',f.title);heading.textContent=f.title;note.textContent=f.note;
+ chapters.replaceChildren();
+ for(const [t,label] of f.moments){
+   const b=document.createElement('button'), time=document.createElement('span');
+   time.textContent=stamp(t);b.append(time,label);b.onclick=()=>jump(t);chapters.append(b);
+ }
+ if(play)jump(0);
+}
+films.forEach((f,i)=>{
+ const b=document.createElement('button'),img=document.createElement('img'),caption=document.createElement('div'),duration=document.createElement('span');
+ b.dataset.file=f.video;img.src=f.poster;img.alt='';duration.className='time';duration.textContent=stamp(Math.round(f.seconds));
+ caption.append(f.title,duration);b.append(img,caption);b.onclick=()=>select(i,true);nav.append(b);
+});
+player.ontimeupdate=()=>{
+ const m=films[active].moments;
+ [...chapters.children].forEach((b,i)=>b.setAttribute('aria-current',String(player.currentTime>=m[i][0]&&(!m[i+1]||player.currentTime<m[i+1][0]))));
+};
+player.onerror=()=>note.textContent='Keep the four MP4s beside this page or open the selected MP4 directly.';
+select(0,false);
+</script>
+</body></html>
