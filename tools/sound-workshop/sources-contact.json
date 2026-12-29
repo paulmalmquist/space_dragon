@@ -1,0 +1,174 @@
+{
+ "note": "Originals for the First Contact opening's and The Hum's yard, room, night, footsteps, blocks, pod landing and approach (SD-187), fetched by the sound workshop into assets/source/audio/open-contact/raw. CC0 but Blender Foundation's grass steps (CC BY 3.0, credited; credited licenses allowed per Paul Dec 27).",
+ "sources": [
+  {
+   "id": "oga-amb-morning",
+   "source": "OpenGameArt",
+   "page": "https://opengameart.org/content/amb-morning-sounds-perfect-loop",
+   "url": "https://opengameart.org/sites/default/files/amb_morning_0.ogg",
+   "license": "CC0",
+   "author": "Kresiek The Furry"
+  },
+  {
+   "id": "oga-amb-outside-1",
+   "source": "OpenGameArt",
+   "page": "https://opengameart.org/content/amb-outside-1",
+   "url": "https://opengameart.org/sites/default/files/amb_outdoor1_loop.ogg",
+   "license": "CC0",
+   "author": "Kresiek The Furry"
+  },
+  {
+   "id": "oga-park-birds",
+   "source": "OpenGameArt",
+   "page": "https://opengameart.org/content/park-ambiences",
+   "url": "https://opengameart.org/sites/default/files/park_ambience_birds.wav",
+   "license": "CC0",
+   "author": "Thimras"
+  },
+  {
+   "id": "oga-park-wind",
+   "source": "OpenGameArt",
+   "page": "https://opengameart.org/content/park-ambiences",
+   "url": "https://opengameart.org/sites/default/files/park_ambience_wind.wav",
+   "license": "CC0",
+   "author": "Thimras"
+  },
+  {
+   "id": "oga-ambient-birds",
+   "source": "OpenGameArt",
+   "page": "https://opengameart.org/content/ambient-bird-sounds",
+   "url": "https://opengameart.org/sites/default/files/birds-isaiah658_0.ogg",
+   "license": "CC0",
+   "author": "isaiah658"
+  },
+  {
+   "id": "oga-bird-chirping",
+   "source": "OpenGameArt",
+   "page": "https://opengameart.org/content/bird-chirping-sounds",
+   "url": "https://opengameart.org/sites/default/files/birdchirping071414_0.mp3",
+   "license": "CC0",
+   "author": "syncopika"
+  },
+  {
+   "id": "oga-crickets",
+   "source": "OpenGameArt",
+   "page": "https://opengameart.org/content/crickets-ambient-noise-loopable",
+   "url": "https://opengameart.org/sites/default/files/crickets_1.mp3",
+   "license": "CC0",
+   "author": "Wolfgang_"
+  },
+  {
+   "id": "oga-electronic-device-loop",
+   "source": "OpenGameArt",
+   "page": "https://opengameart.org/content/electronic-device-loop",
+   "url": "https://opengameart.org/sites/default/files/qubodup-edev.flac",
+   "license": "CC0",
+   "author": "qubodup"
+  },
+  {
+   "id": "oga-grass-step-l",
+   "source": "OpenGameArt",
+   "page": "https://opengameart.org/content/grass-foot-step-sounds-yo-frankie",
+   "url": "https://opengameart.org/sites/default/files/sfx_step_grass_l.flac",
+   "license": "CC BY 3.0",
+   "author": "Blender Foundation"
+  },
+  {
+   "id": "oga-grass-step-r",
+   "source": "OpenGameArt",
+   "page": "https://opengameart.org/content/grass-foot-step-sounds-yo-frankie",
+   "url": "https://opengameart.org/sites/default/files/sfx_step_grass_r.flac",
+   "license": "CC BY 3.0",
+   "author": "Blender Foundation"
+  },
+  {
+   "id": "oga-wooden-dice-1",
+   "source": "OpenGameArt",
+   "page": "https://opengameart.org/content/wooden-dice-on-wodden-table-roll",
+   "url": "https://opengameart.org/sites/default/files/Holzw%C3%BCrfel_auf_Holztisch_1.flac",
+   "license": "CC0",
+   "author": "Wuzzy"
+  },
+  {
+   "id": "oga-wooden-dice-2",
+   "source": "OpenGameArt",
+   "page": "https://opengameart.org/content/wooden-dice-on-wodden-table-roll",
+   "url": "https://opengameart.org/sites/default/files/Holzw%C3%BCrfel_auf_Holztisch_2.flac",
+   "license": "CC0",
+   "author": "Wuzzy"
+  },
+  {
+   "id": "oga-wooden-dice-3",
+   "source": "OpenGameArt",
+   "page": "https://opengameart.org/content/wooden-dice-on-wodden-table-roll",
+   "url": "https://opengameart.org/sites/default/files/Holzw%C3%BCrfel_auf_Holztisch_3.flac",
+   "license": "CC0",
+   "author": "Wuzzy"
+  },
+  {
+   "id": "oga-wooden-dice-4",
+   "source": "OpenGameArt",
+   "page": "https://opengameart.org/content/wooden-dice-on-wodden-table-roll",
+   "url": "https://opengameart.org/sites/default/files/Holzw%C3%BCrfel_auf_Holztisch_4.flac",
+   "license": "CC0",
+   "author": "Wuzzy"
+  },
+  {
+   "id": "oga-boardgame-piece-wobbles",
+   "source": "OpenGameArt",
+   "page": "https://opengameart.org/content/boardgame-piece-wobbles",
+   "url": "https://opengameart.org/sites/default/files/boardgame_piece_wobbles.zip",
+   "license": "CC0",
+   "author": "Aidan_Walker",
+   "members": "*"
+  },
+  {
+   "id": "oga-cannon-hit",
+   "source": "OpenGameArt",
+   "page": "https://opengameart.org/content/cannon-hit",
+   "url": "https://opengameart.org/sites/default/files/cannon_hit_0.ogg",
+   "license": "CC0",
+   "author": "Thimras"
+  },
+  {
+   "id": "oga-muffled-distant-explosion",
+   "source": "OpenGameArt",
+   "page": "https://opengameart.org/content/muffled-distant-explosion",
+   "url": "https://opengameart.org/sites/default/files/NenadSimic%20-%20Muffled%20Distant%20Explosion.wav",
+   "license": "CC0",
+   "author": "NenadSimic"
+  },
+  {
+   "id": "oga-crash-collision",
+   "source": "OpenGameArt",
+   "page": "https://opengameart.org/content/crash-collision",
+   "url": "https://opengameart.org/sites/default/files/qubodup-crash.ogg",
+   "license": "CC0",
+   "author": "qubodup"
+  },
+  {
+   "id": "oga-tree-chop-fall",
+   "source": "OpenGameArt",
+   "page": "https://opengameart.org/content/tree-chop-fall-thud",
+   "url": "https://opengameart.org/sites/default/files/chop-tree-fall.ogg",
+   "license": "CC0",
+   "author": "kheetor"
+  },
+  {
+   "id": "oga-7-space-sounds",
+   "source": "OpenGameArt",
+   "page": "https://opengameart.org/content/7-space-sounds",
+   "url": "https://opengameart.org/sites/default/files/7%20Space%20Sounds_1.mp3",
+   "license": "CC0",
+   "author": "Joth"
+  },
+  {
+   "id": "oga-saw-or-wood-impact",
+   "source": "OpenGameArt",
+   "page": "https://opengameart.org/content/saw-or-wood-impact",
+   "url": "https://opengameart.org/sites/default/files/saw_-_starninjas_0.ogg",
+   "license": "CC0",
+   "author": "StarNinjas"
+  }
+ ]
+}
