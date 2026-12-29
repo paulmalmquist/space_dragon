@@ -58,10 +58,11 @@ namespace SpaceDragon.Dogfight.Tests
             Assert.That(AngularVelocity(Quaternion.identity, 1f / 240), Is.EqualTo(Vector3.zero));
         }
 
-        internal static AimMeter Fly(Func<int, float> frame, bool calmAim = true)
+        internal static AimMeter Fly(Func<int, float> frame, bool calmAim = true, bool closeFollow = false)
         {
             var run = new Run();
             run.Camera.CalmAim = calmAim;
+            run.Camera.CloseFollow = closeFollow;
             var meter = new AimMeter();
             for (int i = 0; run.Time < .5f; i++) Step(run, frame(i), new BoardingInput(Vector2.zero));
             run.Deploy();
@@ -121,6 +122,72 @@ namespace SpaceDragon.Dogfight.Tests
             foreach (float rate in Rates) values.Add(pick(Fly(_ => 1 / rate)).ToString("0.0"));
             values.Add("uneven " + pick(Fly(Uneven)).ToString("0.0"));
             return string.Join(", ", values);
+        }
+
+        [Test]
+        public void CloseFollowGetsBehindTheFlyerByTheEndOfTheDropAndStaysCloseAtSpeed()
+        {
+            foreach (float rate in Rates)
+            {
+                var run = new Run();
+                run.Camera.CloseFollow = true;
+                run.EnemyPosition += run.Dragon.Forward * 200;
+                run.Deploy();
+                run.Camera.Tick(0, run.Chase, run.Boarding, memberFocus: Shown(run));
+                Assert.That(run.Camera.Position, Is.EqualTo(run.Chase.Position), "no cut on deploy");
+                float farthest = 0, fastest = 0;
+                while (run.Time < 3)
+                {
+                    var steer = new Vector2(run.Time < 1.5f ? .5f : -.5f, 0);
+                    Step(run, 1 / rate, BoardingInput.Piloted(steer, 1, work: false, recall: false));
+                    if (run.Boarding.Phase != BoardingPhase.Flying) continue;
+                    Vector3 offset = Shown(run) - run.Camera.Position;
+                    farthest = Math.Max(farthest, offset.magnitude);
+                    fastest = Math.Max(fastest, run.Boarding.Velocity.magnitude);
+                    Assert.That(Vector3.Dot(offset.normalized, run.Boarding.Facing), Is.GreaterThan(.6f), "behind the flyer");
+                    Vector3 local = Quaternion.Inverse(run.Camera.Rotation) * offset;
+                    Assert.That(local.y / local.z, Is.InRange(-.23f, -.03f), "room to see the course above the suit");
+                }
+                Assert.That(fastest, Is.GreaterThan(120), "fast approach");
+                Assert.That(farthest, Is.InRange(3f, 5f), $"camera distance at {rate} Hz");
+            }
+        }
+
+        [Test]
+        public void ClimbingOutOfTheDropCannotWhipTheViewRoundTheHatch()
+        {
+            foreach (float rate in Rates)
+            foreach (float throttle in new[] { 0f, 1f })
+            {
+                var run = new Run();
+                run.Camera.CloseFollow = true;
+                run.Deploy();
+                float peak = 0;
+                while (run.Time < 2)
+                {
+                    Quaternion before = run.Camera.Rotation;
+                    Step(run, 1 / rate, BoardingInput.Piloted(Vector2.up, throttle, work: false, recall: false));
+                    var spin = AngularVelocity(run.Camera.Rotation * Quaternion.Inverse(before), 1 / rate);
+                    peak = Math.Max(peak, spin.magnitude);
+                }
+                Assert.That(peak, Is.LessThan(130f), $"degrees per second at {rate} Hz and throttle {throttle}");
+            }
+        }
+
+        [Test]
+        public void CloseFollowKeepsTheSuitInFrameAndEasesHomeAcrossFrameRates()
+        {
+            var baseline = Fly(_ => 1 / 60f, closeFollow: true);
+            foreach (float rate in Rates)
+            {
+                var meter = Fly(_ => 1 / rate, closeFollow: true);
+                Assert.That(meter.Home, Is.GreaterThan(0));
+                Assert.That(meter.OffScreen, Is.Zero, $"{rate} Hz");
+                Assert.That(meter.ReturnTurnJolt, Is.LessThan(baseline.ReturnTurnJolt * 1.25f), $"{rate} Hz");
+            }
+            var uneven = Fly(Uneven, closeFollow: true);
+            Assert.That(uneven.OffScreen, Is.Zero);
+            Assert.That(uneven.ReturnTurnJolt, Is.LessThan(baseline.ReturnTurnJolt * 2f));
         }
 
         [Test]
