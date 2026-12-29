@@ -20,7 +20,7 @@ Every original is CC0, read on its saved page on December 29, 2026. No payment, 
 | [electricity game sound pack](https://opengameart.org/content/electricity-game-sound-pack) | faxcorp | CC0 | 1 | `hyperspace-spool` |
 | [electricity game sound pack](https://opengameart.org/content/electricity-game-sound-pack) | faxcorp | CC0 | 1 | `shield-hit` |
 | [electricity game sound pack](https://opengameart.org/content/electricity-game-sound-pack) | faxcorp | CC0 | 1 | `laser-impact` |
-| [electricity game sound pack](https://opengameart.org/content/electricity-game-sound-pack) | faxcorp | CC0 | 1 | `shield-down` |
+| [electricity game sound pack](https://opengameart.org/content/electricity-game-sound-pack) | faxcorp | CC0 | 1 | `shield-down`, `laser-overheat` |
 | [electricity game sound pack](https://opengameart.org/content/electricity-game-sound-pack) | faxcorp | CC0 | 1 | `shield-up` |
 | [electricity game sound pack](https://opengameart.org/content/electricity-game-sound-pack) | faxcorp | CC0 | 1 | `shield-hit` |
 | [electricity game sound pack](https://opengameart.org/content/electricity-game-sound-pack) | faxcorp | CC0 | 1 | `shield-hum-loop` |
@@ -36,15 +36,15 @@ Every original is CC0, read on its saved page on December 29, 2026. No payment, 
 | [10 impactshield blocks](https://opengameart.org/content/10-impactshield-blocks) | StarNinjas | CC0 | 1 | `shield-impact` |
 | [machine shutting down](https://opengameart.org/content/machine-shutting-down) | Cough-E | CC0 | 1 | `shield-down` |
 | [flare ignition](https://opengameart.org/content/flare-ignition) | qubodup | CC0 | 1 | `countermeasure` |
-| [mechanical sounds](https://opengameart.org/content/mechanical-sounds) | BMacZero | CC0 | 1 | `repair-wrong` |
+| [mechanical sounds](https://opengameart.org/content/mechanical-sounds) | BMacZero | CC0 | 1 | `repair-wrong`, `repair-done` |
 | [mechanical sounds](https://opengameart.org/content/mechanical-sounds) | BMacZero | CC0 | 1 | `repair-done` |
-| [mechanical sounds](https://opengameart.org/content/mechanical-sounds) | BMacZero | CC0 | 1 | `repair-click` |
+| [mechanical sounds](https://opengameart.org/content/mechanical-sounds) | BMacZero | CC0 | 1 | `repair-click`, `repair-done` |
 | [warp engine engage sound](https://opengameart.org/content/warp-engine-engage-sound) | bart | CC0 | 1 | `hyperspace-jump`, `hyperspace-spool` |
-| [steam release sounds](https://opengameart.org/content/steam-release-sounds) | bart | CC0 | 1 | `countermeasure` |
+| [steam release sounds](https://opengameart.org/content/steam-release-sounds) | bart | CC0 | 1 | `countermeasure`, `laser-overheat` |
 | [sfx plug in plug out](https://opengameart.org/content/sfx-plug-in-plug-out) | CleytonKauffman | CC0 | 1 | `repair-done` |
 
 All were changed for the game: cut, pitched, filtered, layered with each other, shaped, levelled and, for the three loops, crossfaded end into start.
 
-## Not heard yet
+## Windows mix review
 
-Every cue was designed and measured from its waveform and spectrum on a machine with no speakers. Nobody has listened to them. The Lenovo check is [prompt 27](../../../../docs/plans/astra/27-combat-sound-on-the-lenovo.md).
+The [SALVO receipt](../../../../docs/reports/2026-12-29-combat-sound/README.md#lenovo) covers the 22-cue Play Mode audition, recipe changes to the latch and wing vents, and the FFmpeg rebuild differences. Both changed recipes reproduced exactly on the Lenovo with FFmpeg 9.1 Full and libsoxr. Speaker and headphone checks by a person remain open.

@@ -109,6 +109,7 @@ namespace SpaceDragon.Dogfight
         DragonPresentation presentation; DamageVfx damageVfx; DogfightAudio sound; SalvageField salvage;
         readonly ChaseCameraState chaseCamera = new ChaseCameraState();
         Transform starfield;
+        OrbitDetail orbit;
         ShipWeaponsVfx weaponVfx; Light mouthLight;
         ProfilerRecorder draws, triangles;
         Vector2 aim, pointer; Vector2 previousPointer;
@@ -210,8 +211,9 @@ namespace SpaceDragon.Dogfight
             InitializeBoarding();
             InitializeCombatUpgrades();
             InitializeFeel();
-            BuildAsteroids();
             starfield=GameObject.Find("Space.starfield.background-only")?.transform;
+            orbit = new OrbitDetail(starfield);
+            BuildAsteroids();
             try { draws=ProfilerRecorder.StartNew(ProfilerCategory.Render,"Draw Calls Count"); triangles=ProfilerRecorder.StartNew(ProfilerCategory.Render,"Triangles Count"); } catch(Exception) { }
             initialized=true;RestartEncounter();
             Application.targetFrameRate=60; QualitySettings.vSyncCount=0;
@@ -423,7 +425,7 @@ namespace SpaceDragon.Dogfight
             if(Tactics.RepairsInterrupted>interruptionObserved){interruptionObserved=Tactics.RepairsInterrupted;damageVfx.CancelRepair();Message("Repair interrupted — salvage and activation retained");}
             if(!Tactics.IsRepairing)repairCode.Cancel();
             UpdateBreath(dt);
-            salvage.Tick(dt);int collected=salvage.PickupWithin(Flight.Position,Tactics);if(collected>0){pickups+=collected;Message("Salvage recovered");sound.PlayRepair();}
+            salvage.Tick(dt);int collected=salvage.PickupWithin(Flight.Position,Tactics);if(collected>0){pickups+=collected;Message("Salvage recovered");sound.PlayRepair(completed:false);}
             else foreach(var item in salvage.Items) if(Vector3.Distance(item.Position,Flight.Position)<tuning.SalvagePickupRadius && Tactics.Salvage>=tuning.SalvageCapacity) {Message("Salvage full");break;}
             UpdateSalvageVisuals();
             if(Tactics.IsDestroyed)HandleHullFailure();
@@ -672,7 +674,7 @@ namespace SpaceDragon.Dogfight
         {
             if(index<0||index>2||Dead||comeback.Active)return;
             if(Tactics.TryStartRepair((DragonSystem)index))
-            {repairCode.Start(RepairMode);repairStarts++;damageVfx.BeginRepair(((DragonSystem)index).ToString().ToLowerInvariant());sound.PlayRepair();Message("Maintenance drones working — keep maneuvering");}
+            {repairCode.Start(RepairMode);repairStarts++;damageVfx.BeginRepair(((DragonSystem)index).ToString().ToLowerInvariant());sound.PlayRepair(completed:false);Message("Maintenance drones working — keep maneuvering");}
             else Message(Tactics.LastNotice);
             RepairSelectorOpen=false;selectorConsumed=true;combatArmed=false;
         }
@@ -743,16 +745,20 @@ namespace SpaceDragon.Dogfight
             for(int i=0;i<AsteroidCount;i++)
             {
                 var rock=GameObject.CreatePrimitive(PrimitiveType.Sphere);rock.name="Solid asteroid "+i;rock.layer=8;
-                var filter=rock.GetComponent<MeshFilter>();var mesh=Instantiate(filter.sharedMesh);mesh.name="Fractured asteroid "+i;generatedMeshes.Add(mesh);
-                Vector3[] vertices=mesh.vertices;
-                for(int j=0;j<vertices.Length;j++){Vector3 v=vertices[j];float noise=.83f+.18f*Mathf.Sin(v.x*19+v.y*8+i)+.11f*Mathf.Cos(v.z*23-v.x*7+i);vertices[j]=v*noise;}
-                mesh.vertices=vertices;mesh.RecalculateNormals();mesh.RecalculateTangents();mesh.RecalculateBounds();filter.sharedMesh=mesh;
+                if (OrbitDetail.Legacy)
+                {
+                    var filter=rock.GetComponent<MeshFilter>();var mesh=Instantiate(filter.sharedMesh);mesh.name="Fractured asteroid "+i;generatedMeshes.Add(mesh);
+                    Vector3[] vertices=mesh.vertices;
+                    for(int j=0;j<vertices.Length;j++){Vector3 v=vertices[j];float noise=.83f+.18f*Mathf.Sin(v.x*19+v.y*8+i)+.11f*Mathf.Cos(v.z*23-v.x*7+i);vertices[j]=v*noise;}
+                    mesh.vertices=vertices;mesh.RecalculateNormals();mesh.RecalculateTangents();mesh.RecalculateBounds();filter.sharedMesh=mesh;
+                }
                 rock.GetComponent<Renderer>().sharedMaterial=RockMaterial;
                 float x=(float)(random.NextDouble()-.5)*1800;float y=(float)(random.NextDouble()-.5)*900;float z=(float)random.NextDouble()*6500-500;
                 if(Mathf.Abs(x)<85&&Mathf.Abs(y)<75)x+=Mathf.Sign(x==0?1:x)*120;
                 rock.transform.position=new Vector3(x,y,z);float scale=18+(float)random.NextDouble()*52;rock.transform.localScale=new Vector3(scale,scale*(.7f+(float)random.NextDouble()*.5f),scale*.9f);
                 rock.transform.rotation=Quaternion.Euler((float)random.NextDouble()*360,(float)random.NextDouble()*360,(float)random.NextDouble()*360);rocks.Add(rock);rockPositions.Add(rock.transform.position);rockScales.Add(rock.transform.localScale);
             }
+            if (!OrbitDetail.Legacy) AsteroidDetail.Install(rocks, gameCamera, generatedMeshes);
         }
         Transform Primitive(string title,PrimitiveType kind,Material material,Vector3 scale)
         {
@@ -772,7 +778,7 @@ namespace SpaceDragon.Dogfight
         public void SetSoundEnabled(string value){SoundEnabled=value=="true"||value=="1";if(sound!=null)sound.SetEnabled(SoundEnabled);}
         public void SetReducedMotion(string value){ReducedMotion=value=="true"||value=="1";}
         public void SetMouseMode(){MouseAimMode=!MouseAimMode;pointerActive=false;Message(MouseAimMode?"Mouse aims — arrows fly":"Mouse flies and aims — arrows override");}
-        void OnDestroy(){StopRumble();foreach(var gas in gasVisuals)gas.Dispose();wingmanVisual?.Dispose();foreach(var enemy in enemies)enemy.RoleVisual?.Dispose();draws.Dispose();triangles.Dispose();foreach(var mesh in generatedMeshes)Destroy(mesh);DisposeFeel();ReleaseBoardingSuits();}
+        void OnDestroy(){StopRumble();foreach(var gas in gasVisuals)gas.Dispose();wingmanVisual?.Dispose();tripoHulls.Dispose();orbit?.Dispose();foreach(var enemy in enemies)enemy.RoleVisual?.Dispose();draws.Dispose();triangles.Dispose();foreach(var mesh in generatedMeshes)Destroy(mesh);DisposeFeel();ReleaseBoardingSuits();}
 
         [Serializable] sealed class Snapshot
         {

@@ -30,8 +30,6 @@ Shader "SpaceDragon/Dogfight/Near Orbit Surface"
             TEXTURE2D(_BaseMap); SAMPLER(sampler_BaseMap);
             TEXTURE2D(_RegionMap); SAMPLER(sampler_RegionMap);
             TEXTURE2D(_TerrainMap); SAMPLER(sampler_TerrainMap);
-            TEXTURE2D(_CloudMap); SAMPLER(sampler_CloudMap);
-            TEXTURE2D(_CloudDetailMap); SAMPLER(sampler_CloudDetailMap);
             CBUFFER_START(UnityPerMaterial)
                 half4 _HazeColor;
                 float4 _RegionUv;
@@ -75,7 +73,7 @@ Shader "SpaceDragon/Dogfight/Near Orbit Surface"
                 half3 baseColor=lerp(half3(.008h,.025h,.045h),satellite.rgb,land);
 
                 // Project the light ray up to the independent cloud layer. This
-                // bounded local tangent approximation needs two map reads, no
+                // bounded local tangent approximation needs no
                 // global shadow cascade or volumetric loop for distant scenery.
                 float3 sunOS = TransformWorldToObjectDir(sun.direction);
                 float3 cloudDirection = normalize(input.directionOS + sunOS*(_CloudHeight/_PlanetRadius/max(.25,ndl)));
@@ -83,9 +81,43 @@ Shader "SpaceDragon/Dogfight/Near Orbit Surface"
                 // Preserve local derivatives across atan2's longitude wrap; a
                 // 1-to-0 UV jump must not select a blurry mip stripe at the seam.
                 float2 shadowDx=ddx(input.uv),shadowDy=ddy(input.uv),cloudTiles=float2(_CloudRepeat,_CloudRepeat*.5);
-                half cloudBroad = SAMPLE_TEXTURE2D_GRAD(_CloudMap,sampler_CloudMap,cloudUv,shadowDx,shadowDy).r;
-                half cloudFine = SAMPLE_TEXTURE2D_GRAD(_CloudDetailMap,sampler_CloudDetailMap,cloudUv*cloudTiles,shadowDx*cloudTiles,shadowDy*cloudTiles).r;
-                half cloudShadow = NearOrbitCloudDensity(cloudBroad,cloudFine,detailFade)*daylight;
+                NearOrbitWeather weather = NearOrbitSampleWeather(cloudUv,shadowDx,shadowDy,cloudTiles,detailFade);
+                half cloudShadow = weather.alpha*daylight;
+                UNITY_BRANCH if (_SDOrbitLegacy < .5)
+                {
+                    // One coarser read of the very same coast picks up the nearby
+                    // shore on water and local colour contrast on land. This is a
+                    // visual shelf, not bathymetry. Drop it at grazing angles.
+                    half facing = saturate(dot(n,view));
+                    half localWeight = regionWeight*detailFade*smoothstep(.045h,.22h,facing);
+                    half4 neighbourhood = SAMPLE_TEXTURE2D_LOD(_RegionMap,sampler_RegionMap,regionalUv,3.5);
+                    half shelf = saturate(neighbourhood.a*1.65h)*localWeight;
+                    half3 rock = satellite.rgb + (regionalColor.rgb-neighbourhood.rgb)*(.48h*localWeight*neighbourhood.a);
+                    half upland = saturate(terrain.r*3.2h)*regionWeight;
+                    rock = max(0,rock)*half3(1.05h,1.19h,1.12h) + half3(.024h,.026h,.021h)*upland;
+                    half3 mountain = normalize(n - 1.5h*(tangent*slopes.x+bitangent*slopes.y));
+                    half3 earth = rock*(half3(.09h,.12h,.17h)+sun.color*(.07h+.73h*saturate(dot(mountain,sun.direction))));
+
+                    // Filtered patches of wind roughen the reflection, but cannot
+                    // move the coastline or produce glints on the land.
+                    float2 swellTiles = cloudTiles*11;
+                    half3 swell = SAMPLE_TEXTURE2D_GRAD(_CloudDetailMap,sampler_CloudDetailMap,
+                        input.uv*swellTiles,shadowDx*swellTiles,shadowDy*swellTiles).rgb;
+                    half2 waves = (swell.gb*2-1)*detailFade;
+                    half3 waterNormal = normalize(n-.095h*tangent*waves.x-.055h*bitangent*waves.y);
+                    half3 ocean = lerp(half3(.008h,.055h,.172h),half3(.014h,.225h,.29h),shelf);
+                    ocean *= (.9h+(swell.r-.5h)*.34h*detailFade)*(.09h+sun.color*.7h*saturate(ndl));
+                    half3 bisector = SafeNormalize(view+sun.direction);
+                    half gloss = saturate(dot(waterNormal,bisector));
+                    half grazing = pow(1-facing,3);
+                    half spark = pow(gloss,160.0h)*.28h + pow(gloss,20.0h)*.055h;
+                    ocean += daylight*(half3(.013h,.047h,.11h)*grazing + sun.color*spark*(1-cloudShadow));
+
+                    half3 ground = lerp(ocean,earth,smoothstep(.08h,.92h,land))*(1-.62h*cloudShadow);
+                    half distanceFog = 1-exp2(-length(viewVector)*.00016);
+                    half3 air = lerp(half3(.037h,.125h,.31h),_HazeColor.rgb,.25h)*(.12h+.88h*daylight);
+                    return half4(lerp(ground,air,max(grazing*.62h,distanceFog*.58h)),1);
+                }
                 half3 diffuse = half3(.035h,.05h,.065h) + sun.color*(.035h+.62h*saturate(dot(reliefNormal,sun.direction)));
                 half3 color = baseColor*diffuse*(1-cloudShadow*.48h);
                 half3 halfway = normalize(view+sun.direction);

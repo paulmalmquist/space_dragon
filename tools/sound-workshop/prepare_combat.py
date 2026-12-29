@@ -118,9 +118,12 @@ RECIPE = [
     {"id": "repair-done", "ch": 1, "len": 1.0, "attack": .001, "release": .45,
      "why": "The part is fixed: a solid latch, a connector seating and a rising confirmation.",
      "layers": [
-         {"src": "oga-mechanical-sounds-3.wav", "len": .3},
-         {"src": "oga-sfx-plug-in-plug-out--Plug-in.wav", "len": .4, "gain": -3},
-         {"src": "oga-interface-sounds--confirmation_002.ogg", "len": .54, "delay": .14, "gain": -5}]},
+         # The plug-in take is musical. Let the ratchet and connector seat before the two notes.
+         {"src": "oga-mechanical-sounds-7.wav", "at": .092, "len": .182, "rate": 1.11, "gain": 8, "fade": [.003, .037]},
+         {"src": "oga-mechanical-sounds-1.wav", "at": .15, "len": .205, "delay": .14, "rate": .86, "fade": [.004, .05]},
+         {"src": "oga-mechanical-sounds-3.wav", "at": .065, "len": .20, "delay": .18, "gain": 14, "fade": [.002, .055]},
+         {"src": "oga-sfx-plug-in-plug-out--Plug-in.wav", "len": .44, "delay": .344, "gain": -12, "fade": [.006, .10]},
+         {"src": "oga-interface-sounds--confirmation_002.ogg", "len": .43, "delay": .445, "gain": -19, "fade": [.045, .14]}]},
     # --- Warnings. ---
     {"id": "missile-warning", "ch": 1, "len": .24, "attack": .001, "release": .06,
      "why": "One chirp of the missile warning, two quick tones; the game repeats it faster as the missile closes.",
@@ -168,8 +171,13 @@ RECIPE = [
     {"id": "laser-overheat", "ch": 2, "len": 1.0, "attack": .002, "release": .45,
      "why": "The wing cannons lock from heat: a sharp vent hiss over a sagging power drop.",
      "layers": [
-         {"src": "oga-steam-release-sounds--steam_hisses_-_Marker_#2.wav", "len": .8, "rate": 1.15},
-         {"src": "oga-electricity-game-sound-pack-6.wav", "len": 1.0, "rate": 1.2, "gain": -6}]},
+         # Stagger the two wing vents. Keep only the low part of the falling shield sound underneath.
+         {"src": "oga-steam-release-sounds--steam_hisses_-_Marker_#2.wav", "at": .015, "len": .74, "rate": 1.38,
+          "pan": -.44, "af": "lowpass=f=6800", "fade": [.003, .15]},
+         {"src": "oga-steam-release-sounds--steam_hisses_-_Marker_#2.wav", "at": .01, "len": .85, "rate": .81,
+          "delay": .145, "pan": .44, "gain": -1, "af": "lowpass=f=5600", "fade": [.004, .12]},
+         {"src": "oga-electricity-game-sound-pack-6.wav", "len": .9, "rate": 1.4, "gain": -20,
+          "af": "lowpass=f=420", "fade": [.015, .2]}]},
     {"id": "repulsor-blast", "ch": 2, "len": .55, "attack": .001, "release": .25,
      "why": "The flyer's palm blast: a deep pulse with a short bright crack, heavier than a laser bolt and lighter than a missile.",
      "layers": [

@@ -135,7 +135,9 @@ The comeback (SONG) and "nothing can be lost" stay at every level: the dragon ca
 
 ## 8. Visual quality: what's on screen today, and the upgrade for each
 
-Read from the code and imported files on December 28 (evening). Each line is an upgrade with a source. Licences are fine; the repo is public (Paul, December 27 and 28).
+[SALVO comparisons](../reports/2026-12-28-orbit-depth/README.md) show the new chase sky, Earth, four Tripo enemy hulls and rock detail. Use `-orbitLegacy` to compare the earlier view. Close coastlines, the racer at 200 m and real star positions still need work. Cockpit and station views remain planned.
+
+The table records the baseline from the code and imported files on December 28 (evening). Each line is an upgrade with a source. Licences are fine; the repo is public (Paul, December 27 and 28).
 
 | On screen today | What's wrong with it | Upgrade (PROPOSED) | Source |
 | --- | --- | --- | --- |

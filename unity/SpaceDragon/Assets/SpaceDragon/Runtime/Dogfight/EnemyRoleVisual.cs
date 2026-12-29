@@ -28,27 +28,36 @@ namespace SpaceDragon.Dogfight
         public int OwnedRendererCount=>root!=null?root.GetComponentsInChildren<Renderer>(true).Length:0;
         public Vector3 ForwardWorld=>visual!=null?-visual.forward:Vector3.zero;
 
-        public void Setup(Transform importedVisual,EnemyRole role,DogfightTuning settings)
+        public void Setup(Transform importedVisual,EnemyRole role,DogfightTuning settings,bool roleHull = false)
         {
             if(importedVisual==null || settings==null)throw new ArgumentException("Role visuals require the imported drone and tuning.");
             if(configured)throw new InvalidOperationException("Configure each role silhouette once.");
             if(!Enum.IsDefined(typeof(EnemyRole),role))throw new ArgumentOutOfRangeException(nameof(role));
             visual=importedVisual;tuning=settings;Role=settings.EnableEnemyRoles?role:EnemyRole.Fighter;configured=true;
-            if(Role==EnemyRole.Fighter)return;
+            if(Role==EnemyRole.Fighter || (roleHull && Role==EnemyRole.Racer))return;
             try
             {
                 var lit=Shader.Find("Universal Render Pipeline/Lit");
                 var energy=Shader.Find("SpaceDragon/Dogfight/Weapon Energy");
                 if(lit==null || energy==null)throw new InvalidOperationException("Role placeholders require retained existing Lit and Weapon Energy shaders.");
                 bounds=MeasureBounds(visual);
-                root=new GameObject("PLACEHOLDER "+Role+" silhouette - removable").transform;root.SetParent(visual,false);
+                root=new GameObject(roleHull ? Role+" status" : "PLACEHOLDER "+Role+" silhouette - removable").transform;root.SetParent(visual,false);
                 root.localScale=Vector3.one*Mathf.Max(.01f,tuning.RoleVisualScale);
+                // Tripo hulls supply their own fins, claws and shoulders. Keep
+                // the transient cues outside the hull LOD group at every range.
+                if (roleHull && Role == EnemyRole.Gunship)
+                {
+                    bounds.size = Vector3.Scale(bounds.size, new Vector3(.58f,1,.82f));
+                    BuildShield(energy);
+                    Clear();
+                    return;
+                }
                 var metal=Own(new Material(lit){name="Placeholder enemy-role armored metal"});
                 metal.SetColor("_BaseColor",new Color(.32f,.36f,.40f));metal.SetFloat("_Metallic",.7f);metal.SetFloat("_Smoothness",.4f);
                 var cue=Own(new Material(energy){name="Placeholder enemy-role readable outline"});
                 cue.SetFloat("_Flame",0);cue.SetColor("_Tint",new Color(.7f,1.2f,1.4f,.65f));
                 if(Role==EnemyRole.Racer)BuildRacer(metal,cue);
-                else if(Role==EnemyRole.Grappler)BuildGrappler(metal,cue);
+                else if(Role==EnemyRole.Grappler)BuildGrappler(metal,cue,roleHull);
                 else BuildGunship(metal,energy);
                 Clear();
             }
@@ -81,9 +90,9 @@ namespace SpaceDragon.Dogfight
             }
             MeshObject("Racer swept solid dart fins",root,Mesh("Racer twin dart fins",verts,tris),metal);
         }
-        void BuildGrappler(Material metal,Material cue)
+        void BuildGrappler(Material metal,Material cue,bool roleHull)
         {
-            for(int side=-1;side<=1;side+=2)
+            for(int side=-1;!roleHull && side<=1;side+=2)
             {
                 var hook=new GameObject(side<0?"Grappler left hooked claw":"Grappler right hooked claw").transform;
                 hook.SetParent(root,false);hooks.Add(hook);
@@ -109,6 +118,10 @@ namespace SpaceDragon.Dogfight
             for(int side=-1;side<=1;side+=2)
                 AddWedge(verts,tris,P(side*.18f,0,-.30f),P(side*.85f,0,-.25f),P(side*.70f,0,.45f),bounds.size.y*.22f);
             MeshObject("Gunship broad armored shoulders",root,Mesh("Gunship broad hull plates",verts,tris),metal);
+            BuildShield(energy);
+        }
+        void BuildShield(Shader energy)
+        {
             shieldMaterial=Own(new Material(energy){name="Placeholder directional front shield"});shieldMaterial.SetFloat("_Flame",0);
             var perimeter=Line("Gunship forward hexagonal shield",root,shieldMaterial,bounds.size.y*.055f);shieldLines.Add(perimeter);
             perimeter.positionCount=7;
@@ -124,7 +137,7 @@ namespace SpaceDragon.Dogfight
         {
             if(!configured || state==null)return;
             if(state.Role!=Role)throw new ArgumentException("Role silhouette must match the authoritative enemy role.");
-            if(Role==EnemyRole.Fighter)return;
+            if(root==null)return;
             if(state.Dead){Clear();return;}
             root.gameObject.SetActive(true);
             VisibleShield=Role==EnemyRole.Gunship&&state.ShieldIntact;
