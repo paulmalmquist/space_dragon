@@ -64,6 +64,9 @@ jobs:
           git lfs install --local
           git config user.name "sound-workshop"
           git config user.email "sound-workshop@users.noreply.github.com"
+          # The flight set's downloads repeat on every run; keep them only when its list changed in this push,
+          # so a run for another set doesn't rewrite the flight pages (and collide with the branch on rebase).
+          if git diff --quiet HEAD~1 -- tools/sound-workshop/sources.json 2>/dev/null; then git checkout -- assets/source/audio/open-flight/raw 2>/dev/null || true; fi
           git add assets/source/audio/open-flight
           for set in assets/source/audio/open-*/; do git add "$set"; done
           if git diff --cached --quiet; then echo "Nothing new"; exit 0; fi
