@@ -19,7 +19,7 @@ $lines = [ordered]@{
     boy = "Now to Luke's school."
     return = "Everyone's buckled. Let's head home."
     buckle = 'Press Space when the buckle glows.'
-    home = "Here we are. We're home!"
+    home = 'And here we are, back home.'
     jump = 'Press Enter to skip ahead, or keep driving.'
 }
 $dir = Join-Path $PSScriptRoot '../../unity/SpaceDragon/Assets/SpaceDragon/TownDrive/Runtime/Resources'
