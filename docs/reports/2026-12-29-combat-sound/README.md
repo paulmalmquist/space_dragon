@@ -67,3 +67,42 @@ The Lenovo builds and listens with prompt 27. Then: the cockpit chimes and enemy
 ## Lenovo
 
 Not yet.
+
+
+## Playground, Arena and Town Drive (added December 29)
+
+The same pass replaced Luke's Playground and Arena beeps with 18 recorded sounds (22 files with the extra takes) from 32 CC0 originals ([credits](../../../assets/source/audio/open-play/README.md)), and the Town Drive's Windows voice with the narrator voice. Played by [PlaygroundSounds](../../../unity/SpaceDragon/Assets/SpaceDragon/Playground/Runtime/PlaygroundSounds.cs) and [TownDriveAfternoonAudio](../../../unity/SpaceDragon/Assets/SpaceDragon/TownDrive/Runtime/TownDriveAfternoonAudio.cs); the old sounds stay as fallbacks and behind `-playgroundOldSound` and `-townDriveWindowsVoice`.
+
+| Check | Result | Evidence and limitation |
+| --- | --- | --- |
+| `dotnet build tools/unity/playground-compile` | PASS | 0 warnings, 0 errors. Not a Unity 6 import |
+| `dotnet build tools/unity/journey-compile` | PASS | Town Drive included. Not a Unity 6 import |
+| `python3 -m unittest tests.test_open_play_audio` | PASS | Every sound the two games ask for has a file (and three takes for jump and land), with a meta and matching receipt; 48 kHz mono, peak ≤ 0.5, ending at zero, starting within 60 ms; every original CC0, kept, with its saved page, credited; the guide voice file holds all 13 lines in order |
+| `python3 tools/sound-workshop/prepare_play.py --check` | PASS | All 22 rebuild within two PCM steps |
+| Recognizer on the guide voice (faster-whisper, GitHub run) | PASS | 13 of 13 lines heard as written, "centre" for "center" aside ([town-guide-heard.md](../../../tools/story/voice-workshop/town-guide-heard.md)) |
+| Listening | NOT TESTED | Prompt 27, steps 6 and 7 |
+
+| Cue | Seconds | Peak | RMS dB | Onset ms |
+| --- | ---: | ---: | ---: | ---: |
+| `jump` | 0.3 | 0.5 | -20.98 | 9.5 |
+| `jump-2` | 0.3 | 0.5 | -24.19 | 11.2 |
+| `jump-3` | 0.3 | 0.5 | -22.4 | 8.6 |
+| `land` | 0.4 | 0.5 | -14.85 | 0.3 |
+| `land-2` | 0.4 | 0.5 | -14.96 | 0.4 |
+| `land-3` | 0.4 | 0.5 | -15.26 | 0.4 |
+| `tether` | 0.32 | 0.5 | -24.61 | 9.9 |
+| `spark` | 0.9 | 0.5 | -34.2 | 7.5 |
+| `finish` | 1.8 | 0.5 | -30.29 | 16.2 |
+| `star` | 1.6 | 0.5 | -32.29 | 7.5 |
+| `wave` | 1.4 | 0.5 | -24.19 | 11.1 |
+| `hang` | 0.5 | 0.5 | -30.36 | 7.8 |
+| `stun` | 1.3 | 0.5 | -28.11 | 9.9 |
+| `pounce` | 0.6 | 0.5 | -20.76 | 8.9 |
+| `impact` | 0.5 | 0.5 | -22.13 | 0.6 |
+| `boop` | 0.8 | 0.5 | -22.06 | 3.6 |
+| `hit` | 0.35 | 0.5 | -21.0 | 0.9 |
+| `alert` | 0.4 | 0.5 | -18.94 | 1.4 |
+| `windup` | 0.95 | 0.5 | -23.15 | 17.7 |
+| `caught` | 0.6 | 0.5 | -21.23 | 4.9 |
+| `toss` | 0.6 | 0.5 | -24.04 | 10.0 |
+| `dive` | 0.45 | 0.5 | -24.89 | 4.8 |

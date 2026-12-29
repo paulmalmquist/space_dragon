@@ -1024,31 +1024,33 @@ namespace SpaceDragon.Playground
         }
 
         // ---------- Sound: short synthesised cues, no imported audio ----------
+        // SD-187: recorded takes from Resources/PlaygroundSound where they exist, the tones below otherwise.
+        private readonly PlaygroundSounds recorded = new PlaygroundSounds();
         private void BuildSounds()
         {
             if (voice == null) return;
-            jumpSound = PlaygroundGame.Tone("arena.jump", 0.16f, 300, 620, 0.5f, 0.15f);
-            landSound = PlaygroundGame.Tone("arena.land", 0.14f, 150, 70, 0.9f, 0.5f);
-            snareSound = PlaygroundGame.Tone("arena.snare", 0.2f, 900, 1700, 0.35f, 0.25f);
-            pounceSound = PlaygroundGame.Tone("arena.pounce", 0.22f, 260, 520, 0.4f, 0.5f);
-            impactSound = PlaygroundGame.Tone("arena.impact", 0.16f, 140, 50, 0.9f, 0.35f);
-            boopSound = PlaygroundGame.Tone("arena.boop", 0.4f, 520, 130, 0.6f, 0);
-            hitSound = PlaygroundGame.Tone("arena.hit", 0.2f, 210, 90, 0.8f, 0.3f);
-            alertSound = PlaygroundGame.Tone("arena.alert", 0.12f, 1180, 1500, 0.4f, 0);
-            windupSound = PlaygroundGame.Tone("arena.windup", 0.95f, 200, 640, 0.3f, 0.05f);
-            caughtSound = PlaygroundGame.Tone("arena.caught", 0.5f, 880, 220, 0.5f, 0);
-            waveSound = PlaygroundGame.Chime("arena.wave", new[] { 440f, 660f });
-            sparkSound = PlaygroundGame.Chime("arena.spark", new[] { 880f, 1320f });
-            starSound = PlaygroundGame.Chime("arena.star", new[] { 660f, 880f, 1100f, 1320f });
-            tossSound = PlaygroundGame.Tone("arena.toss", 0.42f, 180, 760, 0.5f, 0.4f);
-            hangSound = PlaygroundGame.Chime("arena.hang", new[] { 1320f, 1980f });
-            diveSound = PlaygroundGame.Tone("arena.dive", 0.3f, 900, 160, 0.5f, 0.4f);
-            stunSound = PlaygroundGame.Chime("arena.stun", new[] { 660f, 1320f });
+            jumpSound = recorded.Pick("jump", PlaygroundGame.Tone("arena.jump", 0.16f, 300, 620, 0.5f, 0.15f));
+            landSound = recorded.Pick("land", PlaygroundGame.Tone("arena.land", 0.14f, 150, 70, 0.9f, 0.5f));
+            snareSound = recorded.Pick("tether", PlaygroundGame.Tone("arena.snare", 0.2f, 900, 1700, 0.35f, 0.25f));
+            pounceSound = recorded.Pick("pounce", PlaygroundGame.Tone("arena.pounce", 0.22f, 260, 520, 0.4f, 0.5f));
+            impactSound = recorded.Pick("impact", PlaygroundGame.Tone("arena.impact", 0.16f, 140, 50, 0.9f, 0.35f));
+            boopSound = recorded.Pick("boop", PlaygroundGame.Tone("arena.boop", 0.4f, 520, 130, 0.6f, 0));
+            hitSound = recorded.Pick("hit", PlaygroundGame.Tone("arena.hit", 0.2f, 210, 90, 0.8f, 0.3f));
+            alertSound = recorded.Pick("alert", PlaygroundGame.Tone("arena.alert", 0.12f, 1180, 1500, 0.4f, 0));
+            windupSound = recorded.Pick("windup", PlaygroundGame.Tone("arena.windup", 0.95f, 200, 640, 0.3f, 0.05f));
+            caughtSound = recorded.Pick("caught", PlaygroundGame.Tone("arena.caught", 0.5f, 880, 220, 0.5f, 0));
+            waveSound = recorded.Pick("wave", PlaygroundGame.Chime("arena.wave", new[] { 440f, 660f }));
+            sparkSound = recorded.Pick("spark", PlaygroundGame.Chime("arena.spark", new[] { 880f, 1320f }));
+            starSound = recorded.Pick("star", PlaygroundGame.Chime("arena.star", new[] { 660f, 880f, 1100f, 1320f }));
+            tossSound = recorded.Pick("toss", PlaygroundGame.Tone("arena.toss", 0.42f, 180, 760, 0.5f, 0.4f));
+            hangSound = recorded.Pick("hang", PlaygroundGame.Chime("arena.hang", new[] { 1320f, 1980f }));
+            diveSound = recorded.Pick("dive", PlaygroundGame.Tone("arena.dive", 0.3f, 900, 160, 0.5f, 0.4f));
+            stunSound = recorded.Pick("stun", PlaygroundGame.Chime("arena.stun", new[] { 660f, 1320f }));
         }
 
         private void Play(AudioClip clip, float volume)
         {
-            if (voice != null && clip != null) voice.PlayOneShot(clip, volume);
+            if (voice != null && clip != null) voice.PlayOneShot(recorded.Take(clip), volume);
         }
 
         // ---------- HUD ----------
