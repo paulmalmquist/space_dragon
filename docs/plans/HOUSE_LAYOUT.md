@@ -54,3 +54,13 @@ This page is the one record of how the real house is laid out, for every scene t
 - Which way the back of the house faces, and where the front door is relative to the stairs.
 - Real sizes. Everything inside the outline is a guess at proportion.
 - Whether the dark room by the landing is a third bedroom.
+
+## The Hum pass, ready to start
+
+What a session needs: `api.polyhaven.com` and `dl.polyhaven.org` reachable (Paul allowed Poly Haven on December 29; a session started before that still has the files refused), Blender 4.3 (`python3.11 -m pip install bpy==4.3.0 "numpy<2"`), and the [story workshop](../../tools/story/README.md) set up in its working folder.
+
+1. **The room by the yard becomes the kids playroom.** In `tools/story/set_room.py`: drop the desk, monitor, keyboard and bookcases; put a smaller TV on the north wall at the same height, with toy shelves, the play table, the rug and a grey checked accent wall. The yard door and its two windows stay. Keep the screen's material name (`Story.screen`) so the stream, the signal and the map still play on it; move `Screen0` in `StoryNight.Room.cs` to the wall and re-aim every view that looks at it with `OnScreen`.
+2. **The room past the TV partition becomes kitchen, then dining and theater.** Today `ContactHousePlan` puts dining and kitchen there and the entry hall beyond. The real order from the yard is playroom, kitchen, dining open to the theater room (big TV, sectional, stairs behind the sofa), then the powder room and garage door at the foot of the stairs. Move the big TV and the sectional into the theater room, and the stairs beside it.
+3. **The room's pieces from the house model** (`Front_rooms_and_doorways`, `Kitchen_and_dining`, `Stair_and_rails`) come from a dump of the Unity house (`house.obj`) that isn't in the repository. Build the new rooms in `set_room.py` itself, as the playroom walls already are.
+4. Rebake with `bakeall.sh` and `compose.py cfg/room.json 1.05`, take the set's stills with `shoot`, and add a Hum section to [prompt 29](astra/29-house-rooms-on-the-lenovo.md) so the Lenovo checks every Hum shot in the room.
+
