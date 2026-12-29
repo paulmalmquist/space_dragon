@@ -9,6 +9,7 @@ next pass can pick from it.
 """
 import hashlib
 import io
+import subprocess
 import json
 import os
 import sys
@@ -32,7 +33,22 @@ def download(url):
             time.sleep(3 + 4 * attempt)
 
 
-def main(sources_path, folder):
+LISTEN = (".wav", ".flac", ".aif", ".aiff")
+
+
+def listen_copy(folder, name):
+    """A plain Ogg Vorbis copy (quality 8) beside an original that Git keeps in LFS, so a machine
+    that can't reach LFS can still hear and cut it. The original stays untouched for the record."""
+    if os.path.splitext(name)[1].lower() not in LISTEN:
+        return None
+    os.makedirs(os.path.join(folder, "listen"), exist_ok=True)
+    target = os.path.join("listen", os.path.splitext(name)[0] + ".ogg")
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", os.path.join(folder, name), "-c:a", "libvorbis", "-q:a", "8",
+                    os.path.join(folder, target)], check=True)
+    return target
+
+
+def main(sources_path, folder, listen=False):
     os.makedirs(folder, exist_ok=True)
     sources = json.load(open(sources_path, encoding="utf-8"))["sources"]
     receipt = []
@@ -53,12 +69,18 @@ def main(sources_path, folder):
                 blob = archive.read(member)
                 name = source["id"] + "--" + os.path.basename(member)
                 open(os.path.join(folder, name), "wb").write(blob)
-                entry["kept"].append({"member": member, "file": name, "sha256": hashlib.sha256(blob).hexdigest(), "bytes": len(blob)})
+                kept = {"member": member, "file": name, "sha256": hashlib.sha256(blob).hexdigest(), "bytes": len(blob)}
+                copy = listen_copy(folder, name) if listen else None
+                if copy:
+                    kept["listen"] = copy
+                entry["kept"].append(kept)
         else:
             extension = os.path.splitext(source["url"].split("?")[0])[1].lower()
             name = source["id"] + extension
             open(os.path.join(folder, name), "wb").write(data)
             entry["file"] = name
+            if listen:
+                entry["listen"] = listen_copy(folder, name)
         # Keep the page as the site served it today, so its license can be read later without trusting a scraper.
         if source.get("page"):
             try:
@@ -75,4 +97,4 @@ def main(sources_path, folder):
 
 
 if __name__ == "__main__":
-    main(sys.argv[1], sys.argv[2])
+    main(sys.argv[1], sys.argv[2], "--listen-copies" in sys.argv[3:])
