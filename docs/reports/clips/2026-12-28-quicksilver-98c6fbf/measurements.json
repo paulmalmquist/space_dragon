@@ -1,0 +1,158 @@
+{
+  "codeWord": "QUICKSILVER",
+  "source": "98c6fbf2660ec1560b40db711d996889dc292bec",
+  "player": "d124f643afa29750af2c41f8b88c1eebbb7327d8",
+  "videos": {
+    "luke.mp4": {
+      "sha256": "62a69e8aab6e85c69dd8d577103375de21747a1df3b5b32666e37ddf0749be71",
+      "width": 1280,
+      "height": 720,
+      "frames": 1417,
+      "fps": 60,
+      "audio": "48 kHz stereo game mix",
+      "rms": 0.054066
+    },
+    "rapid-laser.mp4": {
+      "sha256": "2bbc06420011c3df011299d22f9ab6c7dbe54abe9ab693d9e1c739b71eef0a63",
+      "width": 1280,
+      "height": 720,
+      "frames": 2580,
+      "fps": 60,
+      "audio": "48 kHz stereo game mix",
+      "rms": 0.062366
+    },
+    "side-by-side.mp4": {
+      "sha256": "ff68629b8a62a048ffc26b9065d984abe28a7ee8e0d5e5e5787a713f8bd651dd",
+      "width": 1920,
+      "height": 618,
+      "frames": 2580,
+      "fps": 60,
+      "audio": "48 kHz stereo game mix",
+      "rms": 0.062264
+    }
+  },
+  "deck": {
+    "signed_vertical_gaps": {
+      "Lshin_mm": [
+        0.53,
+        1.204
+      ],
+      "Rshin_mm": [
+        0.471,
+        1.224
+      ],
+      "Lglove_mm": [
+        -0.198,
+        -0.042
+      ],
+      "Rglove_mm": [
+        -0.237,
+        -0.004
+      ],
+      "Lboot_mm": [
+        1.712,
+        2.05
+      ],
+      "Rboot_mm": [
+        2.26,
+        2.637
+      ],
+      "other_mm": [
+        1.83,
+        2.456
+      ],
+      "all_mm": [
+        -0.237,
+        -0.051
+      ]
+    },
+    "frames": 123,
+    "vertices_per_frame": 36146
+  },
+  "software_input": {
+    "hold_sec": 3,
+    "hold_volleys": 1,
+    "tap_sec": 3,
+    "presses": 20,
+    "volleys": 20,
+    "devices": [
+      "virtual Mouse",
+      "virtual Gamepad"
+    ],
+    "physical_pad_tested": false
+  },
+  "mirror": {
+    "on": {
+      "cruise": {
+        "elapsed": 0.7499999403953552,
+        "animation": "ShipCruise",
+        "burnerMirrorGap": 1.1920928955078125e-07,
+        "mirroredWingBones": 22
+      },
+      "boost": {
+        "elapsed": 1.416666030883789,
+        "animation": "ShipBoost",
+        "burnerMirrorGap": 1.1920928955078125e-07,
+        "mirroredWingBones": 22
+      },
+      "brake": {
+        "elapsed": 2.1166653633117676,
+        "animation": "ShipBrake",
+        "burnerMirrorGap": 1.1920928955078125e-07,
+        "mirroredWingBones": 22
+      }
+    },
+    "off": {
+      "cruise": {
+        "elapsed": 0.7499999403953552,
+        "animation": "ShipCruise",
+        "burnerMirrorGap": 0.6704870462417603,
+        "mirroredWingBones": 0
+      },
+      "boost": {
+        "elapsed": 1.416666030883789,
+        "animation": "ShipBoost",
+        "burnerMirrorGap": 0.6704870462417603,
+        "mirroredWingBones": 0
+      },
+      "brake": {
+        "elapsed": 2.1166653633117676,
+        "animation": "ShipBrake",
+        "burnerMirrorGap": 0.6704870462417603,
+        "mirroredWingBones": 0
+      }
+    }
+  },
+  "pilots": {
+    "pilot": {
+      "frames": 3832,
+      "median_p95_max_ms": [
+        16.6648,
+        17.230365000000003,
+        31.36
+      ]
+    },
+    "sabotage": {
+      "frames": 1024,
+      "median_p95_max_ms": [
+        16.674999999999997,
+        17.13251,
+        22.9893
+      ]
+    }
+  },
+  "comparison": {
+    "frames": 2580,
+    "inputs": "Mouse aim, buttons, recorded flight keys and two launches from HUD frame timings. Mixed live controls, SPANNER replay and QUICKSILVER replay mix.",
+    "quicksilver": {
+      "shots": 54,
+      "wingContacts": 98,
+      "kills": 3
+    },
+    "spanner": {
+      "shots": 45,
+      "wingContacts": 90,
+      "kills": 1
+    }
+  }
+}
