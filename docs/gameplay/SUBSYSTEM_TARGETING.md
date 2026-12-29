@@ -32,6 +32,8 @@ A racer jinks too hard to chase. With the pull on, a member sent to a racer is *
 
 ## Each member's way (Luna's goo is Paul's; the rest PROPOSED)
 
+**Where Luna's way comes from (SD-186, December 28):** in the Gravel Run she rides out on Daddy's back after being told to stay put, and Paul turns her mayhem into a job: sabotage in the critical places. After that, Paul's deployments can carry her ([decision](../decisions/2026-12-29-luna-rides-daddys-back.md)).
+
 | Member | Their way | Work time | Land beat | Stroke | Cues |
 | --- | --- | --- | --- | --- | --- |
 | Luna | Goo in the seams: she pumps sticky goo into the plate's edges, it swells and pops the plate up | 1.44 s (quickest) | 0.45 s | 0.4 s | goo-seam, goo-stretch |
