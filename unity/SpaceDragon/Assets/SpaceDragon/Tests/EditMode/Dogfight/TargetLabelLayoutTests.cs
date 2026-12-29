@@ -6,6 +6,19 @@ namespace SpaceDragon.Dogfight.Tests
 {
     public sealed class TargetLabelLayoutTests
     {
+        [Test]
+        public void CompactFlightKeepsThreatsAndAimingAndPreservesRecovery()
+        {
+            foreach (HudElement element in Enum.GetValues(typeof(HudElement)))
+            {
+                bool essential = element == HudElement.TargetShapes || element == HudElement.Reticle ||
+                    element == HudElement.Warning || element == HudElement.Toast;
+                Assert.AreEqual(essential, HudClarity.Shows(element, HudMode.Flight, true, true));
+                foreach (var mode in new[] { HudMode.Comeback, HudMode.Down })
+                    Assert.AreEqual(HudClarity.Shows(element, mode, true), HudClarity.Shows(element, mode, true, true));
+            }
+        }
+
         readonly List<TargetLabelPlan> plans = new List<TargetLabelPlan>();
         readonly List<LabelBox> placed = new List<LabelBox>();
         readonly List<int> order = new List<int>();
