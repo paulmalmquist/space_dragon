@@ -384,6 +384,33 @@ namespace SpaceDragon.Dogfight
         }
 
         // Intersect the two bone-length spheres in the plane of the bend.
+        // Pin the left glove against the moving cover and drive the right
+        // wrist down the injector shaft. Pause holds the same joint solution.
+        internal void PumpGel(BoardingGoo gel, bool reduced)
+        {
+            GooPressure p = gel.Pressure;
+            if (p.Grip <= 0) return;
+            Transform socket = gel.Face;
+            for (int side = -1; side <= 1; side += 2)
+            {
+                bool pump = side > 0;
+                var upper = pump ? upperR : upperL;
+                var fore = pump ? foreR : foreL;
+                var hand = pump ? handR : handL;
+                var a = upper.localRotation; var b = fore.localRotation; var c = hand.localRotation;
+                Vector3 outboard = socket.right * side;
+                Vector3 axis = (socket.up - outboard * .48f - socket.forward * .28f).normalized;
+                float stroke = p.Stroke * (reduced ? .55f : 1);
+                Vector3 grip = pump ? gel.Inlet - axis * (.211f - .119f * stroke) : gel.Brace;
+                Quaternion glove = Quaternion.LookRotation(-outboard, socket.forward * side);
+                Vector3 wrist = grip - glove * (Vector3.left * (.044f * height));
+                Reach(upper, fore, hand, wrist, outboard + socket.forward * .38f - socket.up * .35f, glove);
+                upper.localRotation = Quaternion.Slerp(a, upper.localRotation, p.Grip);
+                fore.localRotation = Quaternion.Slerp(b, fore.localRotation, p.Grip);
+                hand.localRotation = Quaternion.Slerp(c, hand.localRotation, p.Grip);
+            }
+        }
+
         private static void Reach(Transform upper, Transform lower, Transform tip, Vector3 target, Vector3 pole, Quaternion rotation)
         {
             Vector3 to = target - upper.position;

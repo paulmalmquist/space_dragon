@@ -349,18 +349,24 @@ namespace SpaceDragon.Dogfight
             // plate, leaving room for the helmet and two raised hands.
             Vector3? seat = null;
             bool dressed = boarding.Outside && boardingFigure?.Helmet != null;
-            bool overhead = dressed && CraftRun && (boarding.Phase == BoardingPhase.Docking || latch.HasValue);
+            bool overhead = dressed && CraftRun && (boarding.Phase == BoardingPhase.Docking || latch.HasValue || boarding.ClearingPlate);
+            bool closeWork = overhead && gel != null && SabotageStyle.For(boarding.Member) == SabotageStyle.Luna;
             float reach = overhead ? 1 : 0;
             overheadReach = snap || !dressed ? reach : Mathf.MoveTowards(overheadReach, reach, dt * (overhead ? 3 : 1.7f));
             if (dressed)
             {
                 float height = boardingFigure.height;
                 float lift = Mathf.SmoothStep(0, 1, overheadReach);
-                shown += Vector3.down * ((height * .69f + .065f) * lift);
+                // Hang back from the pressure lock as it bulges. Ease off with
+                // the overhead pose so the helmet never snaps up on release.
+                float give = gel != null && SabotageStyle.For(boarding.Member) == SabotageStyle.Luna
+                    ? .035f + .053f * gel.Pressure.Swell : 0;
+                shown += Vector3.down * ((height * .69f + .065f + give) * lift);
                 // Ease in on the same rate-limited orbit as the normal follow camera.
                 // Keep the seat below the belly, or above the moving racer's deck.
                 if (overhead)
-                    seat = largeCraft.Rotation * new Vector3(1.46f, -.91f, 1.83f) * height;
+                    seat = largeCraft.Rotation * (closeWork ? new Vector3(1.18f, -.96f, 1.33f) :
+                        new Vector3(1.31f, -.85f, 1.59f)) * height;
                 else if (deckWeight > 0 && drone != null)
                     seat = turn * new Vector3(1.45f, .73f, 1.05f) * height;
                 else if (boarding.Tethered && (boarding.Phase == BoardingPhase.Docking || attached != null))
@@ -371,6 +377,11 @@ namespace SpaceDragon.Dogfight
                 ? BoardingCameraState.FlightSeat(boardingFigure.height) : Mathf.Clamp(boardingFigure.height * 3.1f, 2.25f, 3.5f);
             if (bay != null) PresentBay(dt, ref shown, ref turn, ref seat);
             Vector3 focus = shown + turn * Vector3.forward * (.2f * deckWeight);
+            if (closeWork)
+            {
+                float frame = overheadReach * (boarding.ClearingPlate ? 1 - BoardingState.Ramp(.12f, .42f, boarding.PhaseTime) : 1);
+                focus += largeCraft.Rotation * new Vector3(.04f, .235f, .067f) * frame;
+            }
             Vector3? tetherDestination = FrameRacerDeck && boarding.Tethered && boarding.Phase == BoardingPhase.Flying
                 ? MemberDestination : null;
             boardingCamera.Tick(dt, chaseCamera, boarding, snap, ReducedMotion, focus, seat, tetherDestination, MemberHatch);
@@ -378,7 +389,10 @@ namespace SpaceDragon.Dogfight
             {
                 boardingSuit.SetPositionAndRotation(shown, turn);
                 PresentBoardingFigure(dt, snap);
+                if (Injecting && boardingFigure != null)
+                    boardingFigure.PumpGel(gel, ReducedMotion);
             }
+            gel?.Draw(Injecting && boardingFigure != null, boardingFigure?.TetherAnchor ?? Vector3.zero, overheadReach, ReducedMotion);
             PresentLine();
         }
     
@@ -386,6 +400,7 @@ namespace SpaceDragon.Dogfight
         void ReleaseBoardingSuits()
         {
             line?.Release(); bay?.Release();
+            gel?.Release(); gunship?.Release();
             foreach (var figure in boardingFigures.Values) figure?.Release();
             boardingFigures.Clear();
             boardingFigure = null;
