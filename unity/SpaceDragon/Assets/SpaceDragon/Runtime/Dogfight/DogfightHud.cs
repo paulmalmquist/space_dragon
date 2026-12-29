@@ -129,7 +129,12 @@ namespace SpaceDragon.Dogfight
             Text(new Rect(panel.x + 264, panel.y + 9, 96, 24), Mathf.RoundToInt(member.Velocity.magnitude) + " m/s", Cyan, center);
             if (home)
             {
-                Text(new Rect(panel.x + 14, panel.y + 43, 340, 24), "RETURNING TO DRAGON", Muted, label);
+                var hatch = encounter.MemberHatch;
+                string status = !hatch.HasValue ? "RETURNING TO DRAGON" :
+                    member.Captured ? "CRADLE LOCKED" : "APPROACHING HATCH";
+                Text(new Rect(panel.x + 14, panel.y + 43, 340, 24), status, Muted, label);
+                if (hatch.HasValue && !member.Captured && Vector3.Distance(member.Position, hatch.Value) > 5f)
+                    DrawMemberDestination(hatch.Value, member.Position, Cyan, "HATCH ", height - panel.y + 42);
                 return;
             }
 
@@ -153,21 +158,29 @@ namespace SpaceDragon.Dogfight
             }
 
             var goal = encounter.MemberDestination;
-            if (!goal.HasValue) return;
-            var view = encounter.GameCamera.WorldToViewportPoint(goal.Value);
+            if (goal.HasValue) DrawMemberDestination(goal.Value, member.Position, Amber);
+        }
+
+        void DrawMemberDestination(Vector3 goal, Vector3 memberPosition, Color color,
+            string labelPrefix = "", float bottomInset = 54)
+        {
+            var view = encounter.GameCamera.WorldToViewportPoint(goal);
             Vector2 half = new Vector2(width, height) * .5f;
             Vector2 delta = new Vector2((view.x - .5f) * width, (.5f - view.y) * height);
             if (view.z <= 0) delta = delta.sqrMagnitude > 1 ? -delta.normalized * width : Vector2.right * width;
-            float extent = Mathf.Max(Mathf.Abs(delta.x) / (half.x - 48), Mathf.Abs(delta.y) / (half.y - 54));
+            float verticalLimit = half.y - (delta.y > 0 ? bottomInset : 54);
+            float extent = Mathf.Max(Mathf.Abs(delta.x) / Mathf.Max(1, half.x - 48),
+                Mathf.Abs(delta.y) / Mathf.Max(1, verticalLimit));
             Vector2 p = half + delta / Mathf.Max(1, extent);
             if (extent > 1)
             {
                 Vector2 d = delta.normalized, wing = new Vector2(-d.y, d.x);
-                Line(p, p - 15 * d + 8 * wing, Amber, 3);
-                Line(p, p - 15 * d - 8 * wing, Amber, 3);
+                Line(p, p - 15 * d + 8 * wing, color, 3);
+                Line(p, p - 15 * d - 8 * wing, color, 3);
             }
-            else Brackets(new Rect(p.x - 16, p.y - 16, 32, 32), Amber);
-            Text(new Rect(p.x - 48, p.y + 18, 96, 23), Mathf.RoundToInt(Vector3.Distance(member.Position, goal.Value)) + " m", Amber, center);
+            else Brackets(new Rect(p.x - 16, p.y - 16, 32, 32), color);
+            Text(new Rect(p.x - 48, p.y + 18, 96, 23),
+                labelPrefix + Mathf.RoundToInt(Vector3.Distance(memberPosition, goal)) + " m", color, center);
         }
 
         void DrawWingman()

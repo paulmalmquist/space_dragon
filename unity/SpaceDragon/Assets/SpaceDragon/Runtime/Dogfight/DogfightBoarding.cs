@@ -35,9 +35,11 @@ namespace SpaceDragon.Dogfight
 #if UNITY_WEBGL && !UNITY_EDITOR
         public static bool OldBoardingMotion = false;
         static readonly bool FrameRacerDeck = true;
+        static readonly bool FrameBoardingHatch = true;
 #else
         public static bool OldBoardingMotion = System.Array.IndexOf(System.Environment.GetCommandLineArgs(), "-boardingOldMotion") >= 0;
         static readonly bool FrameRacerDeck = System.Array.IndexOf(System.Environment.GetCommandLineArgs(), "-boardingSingleFocus") < 0;
+        static readonly bool FrameBoardingHatch = System.Array.IndexOf(System.Environment.GetCommandLineArgs(), "-boardingLegacyHatchView") < 0;
 #endif
         bool boardingKeyHeld, boardingRecall, boardingTriggerHeld;
 
@@ -238,6 +240,8 @@ namespace SpaceDragon.Dogfight
             boardingInput = BoardingInput.Piloted(steer, throttle, work, boardingRecall);
         }
 
+        internal Vector3? MemberHatch => FrameBoardingHatch && bay != null ? bay.Root.position : (Vector3?)null;
+
         internal Vector3? MemberDestination
         {
             get
@@ -369,7 +373,7 @@ namespace SpaceDragon.Dogfight
             Vector3 focus = shown + turn * Vector3.forward * (.2f * deckWeight);
             Vector3? tetherDestination = FrameRacerDeck && boarding.Tethered && boarding.Phase == BoardingPhase.Flying
                 ? MemberDestination : null;
-            boardingCamera.Tick(dt, chaseCamera, boarding, snap, ReducedMotion, focus, seat, tetherDestination);
+            boardingCamera.Tick(dt, chaseCamera, boarding, snap, ReducedMotion, focus, seat, tetherDestination, MemberHatch);
             if (boarding.Outside)
             {
                 boardingSuit.SetPositionAndRotation(shown, turn);

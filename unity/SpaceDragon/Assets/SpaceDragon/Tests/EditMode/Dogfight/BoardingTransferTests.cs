@@ -101,6 +101,113 @@ namespace SpaceDragon.Dogfight.Tests
             Assert.That(Vector3.Distance(camera.Position, run.Chase.Position), Is.LessThan(.01f));
         }
 
+        [TestCase(30, .73f)]
+        [TestCase(60, 1.10f)]
+        [TestCase(144, 1.53f)]
+        [TestCase(240, 1.77f)]
+        [TestCase(0, 1.10f)]
+        public void HatchCameraKeepsTheOpenPortInTheFrame(int rate, float height)
+        {
+            var run = Bay(height);
+            var b = run.Boarding;
+            var camera = new BoardingCameraState { CloseFollow = true, CloseDistance = BoardingCameraState.FlightSeat(height) };
+            var before = new BoardingCameraState { CloseFollow = true, CloseDistance = camera.CloseDistance };
+            int watched = 0, visibleBefore = 0, visibleAfter = 0, missedSuit = 0;
+            float peak = 0, launchPeak = 0;
+            var prior = run.Chase.Rotation;
+            for (int i = 0; run.Time < 14; i++)
+            {
+                float dt = rate == 0 ? (i % 2 == 0 ? 1 / 40f : 1 / 160f) : 1f / rate;
+                bool away = !b.InBay && run.Time < 3.1f;
+                run.Step(dt, BoardingInput.Piloted(away ? new Vector2(.34f, .08f) : Vector2.zero,
+                    away ? 1 : 0, false, run.Time >= 3.1f));
+                var dragon = BoardingDragon.From(run.Dragon);
+                var hatch = dragon.Hatch(b.Tuning);
+                var focus = b.Outside ? b.Position : hatch;
+                Vector3? transfer = b.ShowTransfer ? dragon.Rotation * BoardingState.TransferSeat(height) : (Vector3?)null;
+                before.Tick(dt, run.Chase, b, memberFocus: focus, workSeat: transfer);
+                camera.Tick(dt, run.Chase, b, memberFocus: focus, workSeat: transfer, hatchDestination: hatch);
+
+                Assert.That(camera.Position, Is.EqualTo(before.Position), "bay aim does not move the flight seat");
+                Assert.That(camera.FieldOfView, Is.EqualTo(before.FieldOfView));
+                var q = camera.Rotation * Quaternion.Inverse(prior);
+                float speed = 2 * Mathf.Atan2(new Vector3(q.x, q.y, q.z).magnitude, Mathf.Abs(q.w)) * Mathf.Rad2Deg / dt;
+                if (b.Phase == BoardingPhase.Deploying) launchPeak = Mathf.Max(launchPeak, speed);
+                if (b.Captured || b.Phase == BoardingPhase.Aboard) peak = Mathf.Max(peak, speed);
+                prior = camera.Rotation;
+                if (b.Visible && !InTransferFrame(camera, focus)) missedSuit++;
+                if (!b.Visible || !b.ShowTransfer || b.Door <= .93f) continue;
+                // Count from below the threshold, with the open hatch close enough to share the frame.
+                var suitLocal = Quaternion.Inverse(dragon.Rotation) * (focus - hatch);
+                if (suitLocal.y > -.15f || suitLocal.magnitude > 3.5f) continue;
+                watched++;
+                if (OpeningInFrame(before, hatch, dragon.Rotation)) visibleBefore++;
+                if (OpeningInFrame(camera, hatch, dragon.Rotation)) visibleAfter++;
+            }
+            TestContext.WriteLine($"{rate} Hz, rim {visibleBefore} → {visibleAfter}/{watched}; suit misses {missedSuit}; peak departure {launchPeak:F1}, capture {peak:F1}°/s");
+            Assert.That(watched, Is.GreaterThan(0));
+            Assert.That(visibleAfter, Is.GreaterThan(visibleBefore), "the older single-subject shot clips the aperture");
+            Assert.That(visibleAfter, Is.GreaterThanOrEqualTo(watched * .95f));
+            Assert.That(missedSuit, Is.Zero, "the new shot keeps the suit pivot inside the safe frame");
+            Assert.That(launchPeak, Is.LessThan(130), "no whip on departure");
+            Assert.That(peak, Is.LessThan(110), "no whip on capture");
+            Assert.That(b.Phase, Is.EqualTo(BoardingPhase.Aboard));
+            Assert.That(Quaternion.Angle(camera.Rotation, run.Chase.Rotation), Is.LessThan(.1f));
+        }
+
+        [Test]
+        public void HatchCameraLeavesReducedMotionOnItsExistingPath()
+        {
+            const float dt = 1 / 60f;
+            var run = Bay();
+            var b = run.Boarding;
+            var camera = new BoardingCameraState { CloseFollow = true };
+            var before = new BoardingCameraState { CloseFollow = true };
+            bool checkedOpenPort = false;
+            for (int i = 0; i < 14 * 60; i++)
+            {
+                bool recall = i >= 20; // Reverse the cradle before the flyer leaves.
+                run.Step(dt, new BoardingInput(Vector2.zero, recall: recall));
+                var dragon = BoardingDragon.From(run.Dragon);
+                var hatch = dragon.Hatch(b.Tuning);
+                var focus = b.Outside ? b.Position : hatch;
+                Vector3? seat = b.ShowTransfer ? dragon.Rotation * BoardingState.TransferSeat(1.14f) : (Vector3?)null;
+                before.Tick(dt, run.Chase, b, reducedMotion: true, memberFocus: focus, workSeat: seat);
+                camera.Tick(dt, run.Chase, b, reducedMotion: true, memberFocus: focus, workSeat: seat, hatchDestination: hatch);
+                Assert.That(camera.Position, Is.EqualTo(before.Position));
+                Assert.That(camera.Rotation, Is.EqualTo(before.Rotation));
+                Assert.That(camera.FieldOfView, Is.EqualTo(before.FieldOfView));
+                checkedOpenPort |= b.Visible && b.ShowTransfer;
+            }
+            Assert.That(checkedOpenPort, Is.True);
+            Assert.That(b.Phase, Is.EqualTo(BoardingPhase.Aboard));
+        }
+
+        // The vertices of the inside edge of the authored octagonal sill.
+        static readonly Vector3[] SillPoints =
+        {
+            new Vector3(-.58f, -.042f, -.58f), new Vector3(-.58f, -.042f, .58f),
+            new Vector3(.58f, -.042f, -.58f), new Vector3(.58f, -.042f, .58f),
+            new Vector3(-.43f, -.042f, -.73f), new Vector3(-.43f, -.042f, .73f),
+            new Vector3(.43f, -.042f, -.73f), new Vector3(.43f, -.042f, .73f)
+        };
+
+        static bool OpeningInFrame(BoardingCameraState camera, Vector3 hatch, Quaternion rotation)
+        {
+            if ((Quaternion.Inverse(rotation) * (camera.Position - hatch)).y >= -.042f) return false;
+            foreach (Vector3 point in SillPoints)
+                if (!InTransferFrame(camera, hatch + rotation * point)) return false;
+            return true;
+        }
+
+        static bool InTransferFrame(BoardingCameraState camera, Vector3 point)
+        {
+            Vector3 view = Quaternion.Inverse(camera.Rotation) * (point - camera.Position);
+            float halfHeight = Mathf.Tan(camera.FieldOfView * Mathf.Deg2Rad * .5f);
+            return view.z > 0 && Mathf.Abs(view.y) <= halfHeight * view.z * .9f &&
+                Mathf.Abs(view.x) <= halfHeight * view.z * 4 / 3 * .9f;
+        }
+
         [Test]
         public void DragonBleedsSpeedOnThePlateRunWithoutLosingThePilotsThrottle()
         {
