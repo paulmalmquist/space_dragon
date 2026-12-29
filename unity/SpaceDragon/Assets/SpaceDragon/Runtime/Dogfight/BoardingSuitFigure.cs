@@ -48,6 +48,8 @@ namespace SpaceDragon.Dogfight
         private readonly Color light;
         private readonly List<UnityEngine.Object> owned = new List<UnityEngine.Object>();
         private float flying, working, time;
+        private readonly Quaternion[] deckPose;
+        public const float DeckLean = 80f;
 
 #if UNITY_EDITOR
         private static string Folder => Path.Combine(Path.GetDirectoryName(Application.dataPath), "StoryData");
@@ -163,6 +165,7 @@ namespace SpaceDragon.Dogfight
                 if (index < 0) throw new InvalidOperationException("The suit's skeleton has no " + part);
                 return bone[index];
             }
+            if (string.Equals(member, "luke", StringComparison.OrdinalIgnoreCase)) deckPose = new Quaternion[count];
             pelvis = Find("Pelvis"); head = Find("Head"); spine2 = Find("Spine2");
             upperL = Find("L UpperArm"); upperR = Find("R UpperArm"); foreL = Find("L Forearm"); foreR = Find("R Forearm");
             handL = Find("L Hand"); handR = Find("R Hand");
@@ -261,7 +264,7 @@ namespace SpaceDragon.Dogfight
         /// trailing; <paramref name="work"/> crouches on a hull with both hands working in front.
         /// Both ease in, so phases never snap.
         /// </summary>
-        public void Pose(bool fly, bool work, float seconds, bool lessMotion, float overhead = 0, float stroke = 0)
+        public void Pose(bool fly, bool work, float seconds, bool lessMotion, float overhead = 0, float stroke = 0, float deck = 0)
         {
             float dt = Mathf.Max(0, seconds);
             time += dt;
@@ -269,6 +272,19 @@ namespace SpaceDragon.Dogfight
             working += ((work ? 1 : 0) - working) * (1 - Mathf.Exp(-6 * dt));
             for (int i = 0; i < bone.Length; i++) bone[i].localRotation = rest[i];
 
+            // Solve from the bind pose so the old flight animation cannot twist the
+            // shins into the inlay. Only the approach and departure need both poses.
+            bool planting = deckPose != null && deck > 0;
+            if (planting)
+            {
+                PlantOnDrone(lessMotion ? 0 : Mathf.Sin(time * 9) * .25f);
+                if (deck >= 1) return;
+                for (int i = 0; i < bone.Length; i++)
+                {
+                    deckPose[i] = bone[i].localRotation;
+                    bone[i].localRotation = rest[i];
+                }
+            }
             Vector3 up = root.up, ahead = root.forward;
             Vector3 side = upperL.position - upperR.position;
             // The suit's left side, read from its shoulders so a mirrored import can't swap the arms.
@@ -307,6 +323,44 @@ namespace SpaceDragon.Dogfight
                 Aim(thigh, calf, leg);
                 Bend(calf, foot, (calf.position - thigh.position).normalized, -ahead, knee);
             }
+            if (planting)
+                for (int i = 0; i < bone.Length; i++)
+                    bone[i].localRotation = Quaternion.Slerp(bone[i].localRotation, deckPose[i], deck);
+        }
+
+        // Measured on Luke's skinned gloves and boots against drone.glb at its
+        // in-game scale. The rear ridge is 7 cm higher than the panel under his
+        // hands. Move the elbows as he works, keeping both palms planted.
+        private void PlantOnDrone(float stroke)
+        {
+            Quaternion deck = root.rotation * Quaternion.Euler(-DeckLean, 0, 0);
+            Quaternion glove = deck * Quaternion.Euler(-16, 0, 0) * Quaternion.LookRotation(Vector3.up, Vector3.left);
+            Quaternion boot = deck * Quaternion.LookRotation(Vector3.up, Vector3.right);
+            for (int s = 0; s < 2; s++)
+            {
+                float side = s == 0 ? -1 : 1;
+                Reach(s == 0 ? upperL : upperR, s == 0 ? foreL : foreR, s == 0 ? handL : handR,
+                    pelvis.position + deck * new Vector3(side * .20f, -.2645f, .48f),
+                    deck * new Vector3(side * .7f + stroke, 0, -1), glove);
+                Reach(s == 0 ? thighL : thighR, s == 0 ? calfL : calfR, s == 0 ? footL : footR,
+                    pelvis.position + deck * new Vector3(side * .10f, -.075f, -.08f),
+                    deck * new Vector3(side * .10f, -1, .60f), boot);
+            }
+        }
+
+        // Intersect the two bone-length spheres in the plane of the bend.
+        private static void Reach(Transform upper, Transform lower, Transform tip, Vector3 target, Vector3 pole, Quaternion rotation)
+        {
+            Vector3 to = target - upper.position;
+            float a = (lower.position - upper.position).sqrMagnitude;
+            float b = (tip.position - lower.position).sqrMagnitude;
+            float length = to.magnitude;
+            if (length < .0001f) return;
+            float along = (a - b + to.sqrMagnitude) / (2 * length);
+            Vector3 bend = Vector3.ProjectOnPlane(pole, to).normalized;
+            Aim(upper, lower, to * (along / length) + bend * Mathf.Sqrt(Mathf.Max(0, a - along * along)));
+            Aim(lower, tip, target - lower.position);
+            tip.rotation = rotation;
         }
 
         private static Vector3 Rotate(Vector3 direction, Vector3 outward, Vector3 ahead, float degrees)
@@ -339,12 +393,18 @@ namespace SpaceDragon.Dogfight
             glow.SetColor("_EmissionColor", light * (2.6f * breath));
         }
 
+        private static void Dispose(UnityEngine.Object item)
+        {
+            if (Application.isPlaying) UnityEngine.Object.Destroy(item);
+            else UnityEngine.Object.DestroyImmediate(item);
+        }
+
         public void Release()
         {
             Helmet?.Release();
-            foreach (var thing in owned) if (thing != null) UnityEngine.Object.Destroy(thing);
+            foreach (var thing in owned) if (thing != null) Dispose(thing);
             owned.Clear();
-            if (root != null) UnityEngine.Object.Destroy(root.gameObject);
+            if (root != null) Dispose(root.gameObject);
         }
     }
 }

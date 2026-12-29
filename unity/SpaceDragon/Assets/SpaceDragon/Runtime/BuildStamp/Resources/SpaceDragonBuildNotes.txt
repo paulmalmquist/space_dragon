@@ -2,12 +2,13 @@
 # Each quality cycle that changes the game: pick a new code word, move the old one to
 # "earlier", set "since" and replace the list. Plain words, one change a line, at most 12.
 # Rules: docs/plans/quality-loop.md#code-words. Check: dotnet test tools/unity/buildstamp/tests
-code word: PALMETTO
+code word: QUICKSILVER
 since: SPANNER
 earlier: SPANNER, LAGOON, RIPPLE, DAYSTAR, GRAVITY, ECLIPSE, UMBRA, TETHER, SKYLIGHT, SUNBEAM, PERIGEE, STARDUST, NOVA, METEOR, HALO, APERTURE, BEACON, ECHO, SOLSTICE, DAYBREAK, SUNRISE, QUASAR, VECTOR, ZENITH, ORBIT, NEBULA, AURORA, PULSAR, COMET
-- Town Drive: 83 Florida houses with porches, tile roofs and planting replace the old boxes.
-- Town Drive: Tripo houses join the neighborhood and 684 sites along the mapped route get detailed homes.
-- Town Drive: Tripo sedans, pickups and vans join traffic and parked cars. Your family minivan stays the same.
-- Town Drive: Drive past flowering hedges, mailboxes, bus shelters and hydrants under a new afternoon sky.
-- Town Drive: Look for worn asphalt, lane markings, sidewalk joints and streetlights on the mapped drive.
-- Town Drive: Use -oldHouses and -oldCars to compare the old street.
+- Dogfight: One press fires one quick twin laser shot. Holding the button no longer repeats.
+- Dogfight: Each shot is a short bolt that flies to its target, with a flash on each wing.
+- Dogfight: A hit lands when the bolt arrives, on the ship it hit, even as it moves.
+- Dogfight: Each shot hits harder (12), so tapping about four times a second matches the old stream.
+- Dogfight: The burners line up as the dragon flaps, boosts and brakes.
+- Dogfight: Pause to choose Full, Half or Off for controller rumble.
+- Dogfight: Luke braces both gloves on the moving deck and tucks his boots above the raised panels.

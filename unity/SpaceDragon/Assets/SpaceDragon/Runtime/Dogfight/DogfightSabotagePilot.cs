@@ -13,7 +13,7 @@ namespace SpaceDragon.Dogfight
     {
         // Review-only. "-phase0Route sabotage" with "-largeCraft" (SD-182): through the ordinary keyboard and mouse, the
         // pilot tucks the dragon in below and behind the large craft, cycles the pick to the weak spot once Lyla's scan
-        // has marked it, sends the saboteur with B, holds Space while they work, then holds fire on the opened weak spot
+        // has marked it, sends the saboteur with B, holds Space while they work, then taps fire on the opened weak spot
         // until it falls. No health, lock or position fixtures. Writes sabotage.csv for the feel check.
         IEnumerator FlySabotage(bool uncapped)
         {
@@ -64,7 +64,7 @@ namespace SpaceDragon.Dogfight
                         // Send the saboteur once, then finish the opened weak spot.
                         if (deployHeld) deployHeld = false;
                         else if (!sent && CraftSabotageReady && craft.Locked) { keys.Add(Key.B); deployHeld = sent = true; }
-                        fire = weak != null && weak.Exposed && craft.Locked;
+                        fire = weak != null && weak.Exposed && craft.Locked && Time.frameCount % 10 < 5; // SD-185: tap, not hold
                     }
                     // Optional repeatable handoff check. Fly a short dogleg through the same keyboard
                     // as the dragon, then let go. Leave the ordinary timing route unchanged.

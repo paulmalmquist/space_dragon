@@ -127,7 +127,12 @@ namespace SpaceDragon.Dogfight
         int launchAttempts, rejectedLaunches, repairStarts, interruptionObserved, lastRoll;
         string toast = "";
         const int EnvironmentMask = 1 << 8;
-        const float FireInterval=.19f;
+        const float FireInterval=.19f; // Jaw and plasma pose only; the shot rate is LaserTrigger's (SD-185).
+        readonly LaserTrigger laserTrigger=new LaserTrigger();
+        // SD-185: a shot is decided when fired and lands when its visible bolt arrives.
+        sealed class PendingLaser { public int Id; public float Due; public EnemyView Enemy; public bool Craft,Blocked; public Vector3 Origin,Endpoint,Offset,CraftAt; }
+        readonly List<PendingLaser> pendingLasers=new List<PendingLaser>();
+        int laserBoltSequence;
         sealed class Bolt { public int Id; public Vector3 Position,Velocity; public float Life,Damage; public bool Hostile; public Transform Visual; }
         sealed class MissileView { public int Id; public HomingMissile State; public string Target; public bool Hostile,Seeker=true; public int RollAtLaunch; public Transform Visual; }
 #if DEVELOPMENT_BUILD || UNITY_EDITOR
@@ -239,7 +244,7 @@ namespace SpaceDragon.Dogfight
             lastPlasmaRecorded=false;lastPlasmaOrigin=lastPlasmaMuzzle=Vector3.zero;
             laserBeamsFired=0;lastLaserFiredAt=lastLaserResolvedAt=0;lastLaserLeftHit=lastLaserRightHit=false;
             lastLaserLeftOrigin=lastLaserRightOrigin=lastLaserLeftSocket=lastLaserRightSocket=lastLaserLeftEnd=lastLaserRightEnd=Vector3.zero;
-            weaponVfx.Clear();
+            weaponVfx.Clear();laserTrigger.Reset(true);pendingLasers.Clear();laserBoltSequence=0;
             aim=Vector2.zero;pointer=Vector2.zero;pointerActive=false;previousPointer=Mouse.current?.position.ReadValue()??Vector2.zero;RepairSelectorOpen=false;selectorConsumed=false;lastBeam=false;
             SpawnWave();
 #if DEVELOPMENT_BUILD || UNITY_EDITOR
@@ -287,6 +292,7 @@ namespace SpaceDragon.Dogfight
             }
 #endif
             PollController(frameDelta);
+            TickRumble(frameDelta);
             var keyboard=Keyboard.current;var mouse=Mouse.current;
 #if UNITY_STANDALONE_WIN && DEVELOPMENT_BUILD && !UNITY_EDITOR
             // The physical keyboard can regain .current while Space is held on
@@ -399,7 +405,9 @@ namespace SpaceDragon.Dogfight
             TickBoarding(dt);
             TickWingman(dt);
             if (!FollowingMember) TryFinishers();
-            if(fire && fireClock<=0) {if(UseSpacecraftDragon)FireWingLasers();else FirePlasma();fireClock=FireInterval;}
+            // SD-185: one press, one shot; holding the button never repeats.
+            if(laserTrigger.Tick(dt,fire)) {if(UseSpacecraftDragon)FireWingLasers();else FirePlasma();fireClock=FireInterval;}
+            LandLaserShots();
             if(missileClock<=0 && !Quiet) {SpawnIncomingMissile();missileClock=HostileMissileInterval;}
             ResolveBolts(dt);ResolveMissiles(dt);ResolveRockCollision(previousPosition);
             if(Tactics.IsDestroyed){HandleHullFailure();return;}
@@ -458,11 +466,12 @@ namespace SpaceDragon.Dogfight
             lastLaserLeftOrigin=lastLaserLeftSocket=LaserLeft.position;lastLaserRightOrigin=lastLaserRightSocket=LaserRight.position;
             // Both rays observe the same pre-volley world before either can destroy a target.
             var leftHit=QueryLaser(lastLaserLeftOrigin,point);var rightHit=QueryLaser(lastLaserRightOrigin,point);
-            leftHit=CraftLaser(lastLaserLeftOrigin,leftHit);rightHit=CraftLaser(lastLaserRightOrigin,rightHit);
+            leftHit=CraftLaser(lastLaserLeftOrigin,leftHit,out bool leftCraft);rightHit=CraftLaser(lastLaserRightOrigin,rightHit,out bool rightCraft);
             lastLaserFiredAt=elapsed;lastLaserLeftEnd=leftHit.Endpoint;lastLaserRightEnd=rightHit.Endpoint;
             lastLaserLeftHit=leftHit.TargetIndex>=0;lastLaserRightHit=rightHit.TargetIndex>=0;
-            ResolveLaser(leftHit);ResolveLaser(rightHit);lastLaserResolvedAt=elapsed;
-            weaponVfx.PulseLasers(leftHit.Endpoint,rightHit.Endpoint);shotsFired++;laserBeamsFired+=2;sound.PlayFire();
+            // Both hits are decided now, in the firing tick; each lands when its bolt arrives.
+            QueueLaser(0,lastLaserLeftOrigin,leftHit,leftCraft);QueueLaser(1,lastLaserRightOrigin,rightHit,rightCraft);lastLaserResolvedAt=elapsed;
+            shotsFired++;laserBeamsFired+=2;sound.PlayFire();Rumble(RumbleState.Cue.LaserShot);
         }
         void FirePlasma()
         {
@@ -471,7 +480,7 @@ namespace SpaceDragon.Dogfight
             {float angle=Vector3.Angle(direction,enemy.Position-Muzzle);if(angle<best && angle<.135f*Mathf.Rad2Deg*(enemy.Combat.Role==EnemyRole.Racer?tuning.RacerAssistMultiplier:1)){best=angle;assist=enemy;}}
             if(assist!=null)direction=Vector3.Slerp(direction,(assist.Position+assist.Pilot.Velocity*.25f-Muzzle).normalized,.82f);
             else if(CraftAimPoint(Muzzle,330,out Vector3 craftPoint))direction=Vector3.Slerp(direction,(craftPoint-Muzzle).normalized,.82f);
-            SpawnBolt(Muzzle,direction*330+Flight.Velocity,false,8);shotsFired++;sound.PlayFire();
+            SpawnBolt(Muzzle,direction*330+Flight.Velocity,false,8);shotsFired++;sound.PlayFire();Rumble(RumbleState.Cue.LaserShot);
         }
         WingLaserHit QueryLaser(Vector3 origin,Vector3 point)
         {
@@ -480,10 +489,30 @@ namespace SpaceDragon.Dogfight
                 ObstacleFraction(origin,origin+direction*WingLaserQuery.Range,.08f,out _);
             return WingLaserQuery.Resolve(origin,direction,laserTargets,Mathf.Min(1,fraction)*WingLaserQuery.Range);
         }
-        void ResolveLaser(WingLaserHit hit)
+        void QueueLaser(int side,Vector3 origin,WingLaserHit hit,bool craft)
         {
-            if(hit.TargetIndex>=0){DamageEnemy(enemies[hit.TargetIndex],WingLaserQuery.DamagePerWing);ordinaryHits++;damageVfx.Burst(hit.Endpoint,3);}
-            else if(hit.Blocked){damageVfx.Burst(hit.Endpoint,3);DetonateGasAt(hit.Endpoint);}
+            var shot=new PendingLaser{Id=++laserBoltSequence,Origin=origin,Due=elapsed+LaserBolt.TravelSeconds(origin,hit.Endpoint),Endpoint=hit.Endpoint,Craft=craft,Blocked=hit.Blocked};
+            if(hit.TargetIndex>=0){shot.Enemy=enemies[hit.TargetIndex];shot.Offset=hit.Endpoint-shot.Enemy.Position;}
+            if(craft&&largeCraft!=null)shot.CraftAt=largeCraft.Position;
+            weaponVfx.FireBolt(shot.Id,side,hit.Endpoint,shot.Due-elapsed);
+            if(shot.Enemy!=null||shot.Craft||shot.Blocked)pendingLasers.Add(shot);
+        }
+        Vector3 LaserImpactPoint(PendingLaser shot)=>shot.Enemy!=null?shot.Enemy.Position+shot.Offset:
+            shot.Craft&&largeCraft!=null?shot.Endpoint+largeCraft.Position-shot.CraftAt:shot.Endpoint;
+        void LandLaserShots()
+        {
+            for(int i=0;i<pendingLasers.Count;i++)
+            {
+                var shot=pendingLasers[i];Vector3 point=LaserImpactPoint(shot);
+                weaponVfx.SetBoltEnd(shot.Id,point);
+                if(elapsed+.000001f<shot.Due)continue;
+                pendingLasers.RemoveAt(i--);
+                if(shot.Enemy!=null){if(!shot.Enemy.Dead&&enemies.Contains(shot.Enemy)){DamageEnemy(shot.Enemy,WingLaserQuery.DamagePerWing);ordinaryHits++;}damageVfx.Burst(point,3);}
+                else if(shot.Craft){if(largeCraft!=null&&!largeCraft.Defeated){Vector3 along=(shot.Endpoint-shot.Origin).normalized;
+                    // The same line the bolt flew, carried with the craft, and a little past the point it hit.
+                    CraftHitFeedback(largeCraft.Shoot(point-along*20,point+along*2,WingLaserQuery.DamagePerWing));}damageVfx.Burst(point,3);}
+                else if(shot.Blocked){damageVfx.Burst(point,3);DetonateGasAt(point);}
+            }
         }
         void SpawnBolt(Vector3 origin,Vector3 velocity,bool hostile,float damage)
         {
@@ -522,7 +551,7 @@ namespace SpaceDragon.Dogfight
             EnemyView enemy=enemies.Find(e=>e.Id==Tactics.LockedTargetId&&!e.Dead);
             LockCandidate current=FindTarget();Tactics.TickLock(current);
             if(!Tactics.TryLaunch(enemy!=null&&current.Id==enemy.Id)){rejectedLaunches++;Message(Tactics.LastNotice);return;}
-            AddMissile(Muzzle,(enemy.Position-Muzzle).normalized,enemy.Id,false);sound.PlayLaunch();Message("Missile away");
+            AddMissile(Muzzle,(enemy.Position-Muzzle).normalized,enemy.Id,false);sound.PlayLaunch();Rumble(RumbleState.Cue.MissileLaunch);Message("Missile away");
         }
         void AddMissile(Vector3 position,Vector3 direction,string target,bool hostile)
         {
@@ -608,7 +637,7 @@ namespace SpaceDragon.Dogfight
         {
             if(Dead||comeback.Active||comeback.Protected||(amount<tuning.RepairInterruptDamage&&hitGrace>0))return;
             // Preserve the original .65s ordinary-hit grace; substantial impacts still interrupt repairs.
-            hitGrace=.65f;Tactics.ApplyDamage(system,amount);damageHits++;damageVfx.Burst(point,12);sound.PlayHit();FeelPlayerHit(amount);
+            hitGrace=.65f;Tactics.ApplyDamage(system,amount);damageHits++;damageVfx.Burst(point,12);sound.PlayHit();FeelPlayerHit(amount);Rumble(RumbleState.Cue.HitTaken,.6f+amount/40f);
             if(!Tactics.IsRepairing){damageVfx.CancelRepair();repairCode.Cancel();}
             Message(system+" hit");HandleHullFailure();
         }
@@ -627,7 +656,7 @@ namespace SpaceDragon.Dogfight
             Vector3 contact=collider.bounds.center+normal*surfaceRadius;
             Flight.ResolveContact(contact+normal*(PlayerRadius+1.5f),result.DeflectedVelocity);
             playerRoot.SetPositionAndRotation(Flight.Position,Flight.Rotation);
-            collisionHits++;collisionGrace=.8f;lastRock=collider;
+            collisionHits++;collisionGrace=.8f;lastRock=collider;Rumble(RumbleState.Cue.Collision);
             HitPlayer(DragonSystem.Hull,result.Fatal?Tactics.Hull:result.Damage,contact);
             Message(result.Fatal?"IMPACT — ARMOR RUPTURE":"Armor graze — pull clear");
         }
@@ -635,7 +664,7 @@ namespace SpaceDragon.Dogfight
         {
             if(!Tactics.IsDestroyed||comeback.Active||disabledHandled)return;disabledHandled=true;
             pendingMissile=pendingBreath=false;deathTime=0;wreckVelocity=Flight.Velocity*.35f;
-            Breath.CancelBurst();Tactics.CancelRepair();repairCode.Cancel();damageVfx.CancelRepair();sound.StopCombat();sound.PlayExplosion();damageVfx.Burst(Flight.Position,48);
+            Breath.CancelBurst();Tactics.CancelRepair();repairCode.Cancel();damageVfx.CancelRepair();sound.StopCombat();sound.PlayExplosion();damageVfx.Burst(Flight.Position,48);Rumble(RumbleState.Cue.Disabled);
             for(int i=0;i<3;i++)damageVfx.SetDamage(((DragonSystem)i).ToString().ToLowerInvariant(),1-Tactics.GetHealth((DragonSystem)i)/tuning.MaxSystemHealth);
             weaponVfx.Clear();combatFeedback.Clear();perfectRoll.ClearSlowMotion();finisher.PauseClearFreeze();finisherFeedback.Clear();wingman.CancelRun();wingmanVisual.Clear();presentation.ShutdownPropulsion();lastBeam=false;mouthLight.enabled=false;Message("Dragon disabled — crew capsule secure. Restart the encounter.");
         }
@@ -736,14 +765,14 @@ namespace SpaceDragon.Dogfight
         void ClearProjectiles(){foreach(var b in bolts)Destroy(b.Visual.gameObject);bolts.Clear();foreach(var m in missiles)Destroy(m.Visual.gameObject);missiles.Clear();IncomingThreatWorld=null;}
         void Message(string text){toast=text;toastTime=3.5f;}
         public void TogglePause()=>SetPaused(!Paused);
-        void SetPaused(bool value){Paused=value;RepairSelectorOpen=false;repairHold=0;pointerActive=false;previousPointer=Mouse.current?.position.ReadValue()??Vector2.zero;combatArmed=false;if(value){BlockControllerUntilRelease();pendingMissile=pendingBreath=false;independentBankInput=0;Flight.CancelHeldBreak();perfectRoll.Pause();combatFeedback.Clear();finisher.PauseClearFreeze();finisherFeedback.Clear();PauseFeel();}presentation.SetPaused(value);damageVfx.SetPaused(value);sound.SetPaused(value);}
+        void SetPaused(bool value){Paused=value;if(value)StopRumble();RepairSelectorOpen=false;repairHold=0;pointerActive=false;previousPointer=Mouse.current?.position.ReadValue()??Vector2.zero;combatArmed=false;if(value){BlockControllerUntilRelease();pendingMissile=pendingBreath=false;independentBankInput=0;Flight.CancelHeldBreak();perfectRoll.Pause();combatFeedback.Clear();finisher.PauseClearFreeze();finisherFeedback.Clear();PauseFeel();}presentation.SetPaused(value);damageVfx.SetPaused(value);sound.SetPaused(value);}
         void OnApplicationFocus(bool focused){if(!focused&&initialized)SetPaused(true);}
         void OnApplicationPause(bool paused){if(paused&&initialized)SetPaused(true);}
         public void PauseForFocusLoss(){if(initialized)SetPaused(true);}
         public void SetSoundEnabled(string value){SoundEnabled=value=="true"||value=="1";if(sound!=null)sound.SetEnabled(SoundEnabled);}
         public void SetReducedMotion(string value){ReducedMotion=value=="true"||value=="1";}
         public void SetMouseMode(){MouseAimMode=!MouseAimMode;pointerActive=false;Message(MouseAimMode?"Mouse aims — arrows fly":"Mouse flies and aims — arrows override");}
-        void OnDestroy(){foreach(var gas in gasVisuals)gas.Dispose();wingmanVisual?.Dispose();foreach(var enemy in enemies)enemy.RoleVisual?.Dispose();draws.Dispose();triangles.Dispose();foreach(var mesh in generatedMeshes)Destroy(mesh);DisposeFeel();ReleaseBoardingSuits();}
+        void OnDestroy(){StopRumble();foreach(var gas in gasVisuals)gas.Dispose();wingmanVisual?.Dispose();foreach(var enemy in enemies)enemy.RoleVisual?.Dispose();draws.Dispose();triangles.Dispose();foreach(var mesh in generatedMeshes)Destroy(mesh);DisposeFeel();ReleaseBoardingSuits();}
 
         [Serializable] sealed class Snapshot
         {
@@ -770,7 +799,7 @@ namespace SpaceDragon.Dogfight
             public bool controllerConnected,usingController,controllerArmed;
             public int controllerMenuIndex;
             public string controllerDeviceName;
-            public float rollAngle,bankAngle,yawRate,lastLaserFiredAt,lastLaserResolvedAt,propulsionLevel;
+            public float rollAngle,bankAngle,yawRate,lastLaserFiredAt,lastLaserResolvedAt,propulsionLevel,burnerMirrorGap,rumbleLow,rumbleHigh;public int mirroredWingBones,laserBoltsActive;public string rumble;
             public int laserBeamsFired,playerBoltsActive,propulsionTriangles,wingMaterialCount;
             public Vector3 lastLaserLeftOrigin,lastLaserRightOrigin,lastLaserLeftSocket,lastLaserRightSocket,lastLaserLeftEnd,lastLaserRightEnd,laserLeft,laserRight,laserVisualLeft,laserVisualRight;
 #if DEVELOPMENT_BUILD || UNITY_EDITOR
@@ -815,7 +844,7 @@ namespace SpaceDragon.Dogfight
                 windupActive=weaponVfx.WindupActive,windupOrigin=weaponVfx.WindupOrigin,
                 beamOrigin=weaponVfx.BeamOrigin,beamCoreOrigin=weaponVfx.BeamCoreOrigin,
                 spacecraft=presentation.UsesSpacecraftMode,breakActive=Flight.BreakActive,rollAngle=Flight.RollAngle,bankAngle=Flight.Bank,yawRate=Flight.YawRate,
-                lasersActive=weaponVfx.LasersActive,laserBeamsFired=laserBeamsFired,playerBoltsActive=bolts.FindAll(b=>!b.Hostile).Count,
+                lasersActive=weaponVfx.LasersActive,rumbleLow=RumbleLow,rumbleHigh=RumbleHigh,rumble=RumbleLabel,laserBoltsActive=weaponVfx.ActiveBoltCount,burnerMirrorGap=presentation!=null?presentation.BurnerMirrorGap:0,mirroredWingBones=presentation!=null?presentation.MirroredWingBones:0,laserBeamsFired=laserBeamsFired,playerBoltsActive=bolts.FindAll(b=>!b.Hostile).Count,
                 lastLaserFiredAt=lastLaserFiredAt,lastLaserResolvedAt=lastLaserResolvedAt,lastLaserLeftHit=lastLaserLeftHit,lastLaserRightHit=lastLaserRightHit,
                 lastLaserLeftOrigin=lastLaserLeftOrigin,lastLaserRightOrigin=lastLaserRightOrigin,lastLaserLeftSocket=lastLaserLeftSocket,lastLaserRightSocket=lastLaserRightSocket,
                 lastLaserLeftEnd=lastLaserLeftEnd,lastLaserRightEnd=lastLaserRightEnd,laserLeft=LaserLeft.position,laserRight=LaserRight.position,

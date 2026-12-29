@@ -40,6 +40,8 @@ namespace SpaceDragon.Dogfight
         int deviceId;
         public bool Connected { get; private set; }
         public bool Armed { get; private set; }
+        /// <summary>Resume, sound, reduced motion, repair bonus, restart, rumble (SD-185).</summary>
+        public const int MenuRows = 6;
         public int MenuIndex { get; private set; }
 
         public ControllerInputState(float stickDeadzone, float triggerThreshold, float repairHoldSeconds)
@@ -98,7 +100,7 @@ namespace SpaceDragon.Dogfight
             else if (start) result.TogglePause = true;
             else if (current == ControllerContext.Paused)
             {
-                if (up != down) MenuIndex = (MenuIndex + (down ? 1 : 4)) % 5;
+                if (up != down) MenuIndex = (MenuIndex + (down ? 1 : MenuRows - 1)) % MenuRows;
                 if (south) result.MenuAction = MenuIndex;
                 else if (east) result.MenuAction = 0;
             }

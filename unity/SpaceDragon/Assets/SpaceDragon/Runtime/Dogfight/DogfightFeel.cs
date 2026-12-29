@@ -86,10 +86,10 @@ namespace SpaceDragon.Dogfight
 
         float ImpactFalloff(Vector3 point)=>CameraImpactState.DistanceFalloff(Vector3.Distance(point,Flight.Position),tuning.ImpactNearMetres,tuning.ImpactFarMetres);
         void FeelPlayerHit(float amount){if(cameraImpact!=null)cameraImpact.AddTrauma(tuning.ImpactHitTrauma+Mathf.Max(0,amount)*tuning.ImpactHitTraumaPerDamage);}
-        void FeelExplosion(Vector3 point){if(cameraImpact!=null)cameraImpact.AddTrauma(tuning.ImpactMissileTrauma*ImpactFalloff(point));}
-        void FeelKill(Vector3 point){if(cameraImpact!=null)cameraImpact.AddTrauma(tuning.ImpactKillTrauma*ImpactFalloff(point));}
+        void FeelExplosion(Vector3 point){Rumble(RumbleState.Cue.NearExplosion,ImpactFalloff(point));if(cameraImpact!=null)cameraImpact.AddTrauma(tuning.ImpactMissileTrauma*ImpactFalloff(point));}
+        void FeelKill(Vector3 point){Rumble(RumbleState.Cue.Kill,ImpactFalloff(point));if(cameraImpact!=null)cameraImpact.AddTrauma(tuning.ImpactKillTrauma*ImpactFalloff(point));}
         void FeelFinisher(){if(cameraImpact==null)return;cameraImpact.AddTrauma(tuning.ImpactFinisherTrauma);cameraImpact.Punch(tuning.ImpactFinisherLensPunch);}
-        void FeelPerfectRoll(){if(cameraImpact!=null)cameraImpact.Punch(tuning.ImpactPerfectRollLensPunch);}
+        void FeelPerfectRoll(){Rumble(RumbleState.Cue.PerfectRoll);if(cameraImpact!=null)cameraImpact.Punch(tuning.ImpactPerfectRollLensPunch);}
         void FeelGasBlast(Vector3 point)
         {
             if(cameraImpact==null)return;

@@ -118,7 +118,7 @@ namespace SpaceDragon.Dogfight
                     tuning.MissileLifetimeSeconds-missile.State.Age));
             int before = perfectRoll.Serial;
             if (!perfectRoll.TryRoll(Flight,direction,rollThreats)) return;
-            sound.PlayRoll();
+            sound.PlayRoll();Rumble(RumbleState.Cue.Roll);
             foreach(var enemy in enemies)if(enemy.Combat.ShakeOff()){Message("Grappler shaken off — stunned");enemy.Pilot.BreakLock();}
             if (perfectRoll.Serial != before)
             {
