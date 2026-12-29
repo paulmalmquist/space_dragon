@@ -87,6 +87,7 @@ namespace SpaceDragon.Dogfight
                 case 2: SetReducedMotion(ReducedMotion ? "false" : "true"); break;
                 case 3: CycleRepairCodeMode(); break;
                 case 4: RestartEncounter(); break;
+                case 5: CycleRumble(); break;
             }
         }
 

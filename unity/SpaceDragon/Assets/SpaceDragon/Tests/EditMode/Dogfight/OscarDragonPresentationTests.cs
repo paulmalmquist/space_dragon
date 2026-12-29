@@ -158,6 +158,23 @@ namespace SpaceDragon.Dogfight.Tests
             Child("socket_wing_r",opposite);
         }
 
+        // The synthetic clip animates only the left wing. Keep testing that
+        // authored motion separately from the default right-led correction.
+        [TestCase(WingMirror.Master.Right, 1f, -1f)]
+        [TestCase(WingMirror.Master.Left, 1.4f, -1.4f)]
+        [TestCase(WingMirror.Master.Off, 1.4f, -1f)]
+        public void WingLeaderControlsBothSocketsAfterGlideSampling(WingMirror.Master leader, float left, float right)
+        {
+            AddSpacecraftSockets();
+            view.Configure(motion,model,clips[0],clips[1],clips[2],rigProfile:Profile(),spacecraft:true,mirror:leader);
+            view.Tick(.1f,1,true,.3f,1,0,0);
+            Assert.AreEqual(leader == WingMirror.Master.Off ? 0 : 1, view.MirroredWingBones);
+            Assert.That(wing.localPosition.x,Is.EqualTo(left).Within(.0001f));
+            Assert.That(root.Find("arm_stretch.r").localPosition.x,Is.EqualTo(right).Within(.0001f));
+            if (leader != WingMirror.Master.Off) Assert.Less(view.BurnerMirrorGap, .002f);
+            else Assert.Greater(view.BurnerMirrorGap, .02f);
+        }
+
         [Test] public void SpacecraftHoldsExportedGlidePoseThroughBoostAndFullRollButKeepsJawAttack()
         {
             AddSpacecraftSockets();
@@ -165,7 +182,7 @@ namespace SpaceDragon.Dogfight.Tests
             // start pose in spacecraft mode; neither thrust nor time flaps it.
             clips[1].SetCurve("rig/root.x/arm_stretch.l",typeof(Transform),"localPosition.x",AnimationCurve.Linear(0,1.4f,1,2.4f));
             var position=actor.transform.position;var rotation=actor.transform.rotation;
-            view.Configure(motion,model,clips[0],clips[1],clips[2],rigProfile:Profile(),spacecraft:true);
+            view.Configure(motion,model,clips[0],clips[1],clips[2],rigProfile:Profile(),spacecraft:true,mirror:WingMirror.Master.Left);
             Assert.True(view.UsesSpacecraftMode);Assert.True(view.UsesAuthoredClips);Assert.True(view.IsGliding);
             Assert.AreEqual("ShipCruise",view.ActiveState);Assert.AreEqual(2368,view.PropulsionTriangles);
             Assert.AreSame(muzzle,view.MuzzleTransform);Assert.AreSame(muzzle,view.DamageAttachment(2));
@@ -277,7 +294,7 @@ namespace SpaceDragon.Dogfight.Tests
             view.SetPropulsion(float.NaN,false,false,false);view.Tick(.25f,1,false,0,0,0,0);
             Assert.False(float.IsNaN(view.PropulsionLevel));
             view.ResetPose();
-            view.Configure(motion,model,clips[0],clips[1],clips[2],rigProfile:Profile());
+            view.Configure(motion,model,clips[0],clips[1],clips[2],rigProfile:Profile(),mirror:WingMirror.Master.Off);
             Assert.False(view.UsesSpacecraftMode);Assert.IsNull(view.LaserMuzzleLeft);Assert.IsNull(view.Socket("socket_laser_l"));
             Assert.AreEqual(0,view.PropulsionTriangles);Assert.AreEqual(0,model.GetComponentsInChildren<MeshRenderer>(true).Length);
             view.Tick(.1f,.1f,false,0,0,0,0);

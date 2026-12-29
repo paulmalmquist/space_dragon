@@ -81,6 +81,8 @@ In the boarding lab, press **B** on a locked fighter or the marked weak spot. Th
 
 A racer pulls the suit in near the target. The final dock and the return are guided. Hold **Space** to work or press **B** to return. The camera stays close until the hatch and controls return to the dragon as the member boards. On a controller the corresponding controls are D-pad down, left stick, D-pad right and left for speed, and the right trigger to work. See the [Windows check](../reports/2026-12-28-close-flight/README.md).
 
+On the stock drone and racer, Luke folds his legs above the raised rear panel and braces both gloves on the lower deck. His arms move at the elbows as the fighter rolls. The visible pose follows the hull through the turn while the existing spring still controls the flight rules. The large craft uses its separate overhead pose. See the [deck contact measurements](../reports/2026-12-28-quicksilver/README.md#luke-on-the-racer).
+
 ## Not yet
 
 - The figure uses the existing boarding suit's poses: fly, crouch and work blend from the beats, but no member-specific animation clips exist. The goo, lines, gauntlets, wedge and scan are a single pulsing placeholder cue.
