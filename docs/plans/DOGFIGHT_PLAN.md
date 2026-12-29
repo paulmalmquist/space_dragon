@@ -106,6 +106,8 @@ Today the flyer (boarding, DF-13 to DF-23) docks and sabotages; nothing shoots a
 - **Suit charge:** 100; a bolt takes 12, a missile 30. At zero the suit is **overwhelmed**: Evenfall yanks them home on the tether (2.5 s, the camera follows, as recall today); the work they did stays on the plate (DF-13 rule kept); they can't go out again for 25 s. The dragon is unhurt by this, but it's lost the time.
 - **Why be quick:** a sabotage that finishes inside the clock earns +1 salvage and refills one dodge charge; coming home on your own (B) before the clock ends refills countermeasures.
 
+**Piggyback (SD-186, PROPOSED):** from the Gravel Run on, Paul can go out with Luna on his back. He flies; she sabotages, and on a part Lyla marks as critical her work takes the whole part out. Dodges cost one charge more with two aboard; the swarm clock is the same ([decision](../decisions/2026-12-29-luna-rides-daddys-back.md)).
+
 **Each member's own flyer flavour** (from the SPANNER table, PROPOSED): Luna's goo can be thrown to glue a fighter's guns for 4 s; Luke's tether can yank a racer into a rock; Paul's armour takes bolts at 8 instead of 12; Maria's dome is a 2 s personal block (one per trip); Lyla's scan from outside resets the clock's N count for 3 s by ghosting her.
 
 ## 7. Playstyles and balance
