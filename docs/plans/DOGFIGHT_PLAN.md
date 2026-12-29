@@ -33,7 +33,7 @@ Confirmed by these words: the primary laser is a rapid single shot per press wit
 
 ## 2. The four views and switching
 
-**December 29 · [CANOPY](../reports/2026-12-29-canopy/README.md)** implements the chase and pilot-seat switch. Press V or R3. In the seat, the wheel and brackets pick contacts, Y toggles a tag and Alt with the wheel or brackets picks large-craft parts. Hold L2 with a shoulder to pick a ship, Triangle to tag or R3 to center aim. The panel shows actual recovery, charges and enemy front shields. A tagged launch can use both available charges if a second target earns lock. The tag damage bonus, heat, Maria's shield and station view below remain proposals. Deployment takes the pilot to suit flight and returns to chase.
+**December 29 · [CANOPY](../reports/2026-12-29-canopy/README.md)** implements the chase and pilot-seat switch. Press V or R3. In the seat, the wheel and brackets pick contacts, Y toggles a tag and Alt with the wheel or brackets picks large-craft parts. Hold L2 with a shoulder to pick a ship, Triangle to tag or R3 to center aim. The panel shows actual recovery, charges and enemy front shields. A tagged launch can use both available charges if a second target earns lock. Tag damage and heat remain proposals. See JUMPSTART and BULWARK below for cabin and shield work. Deployment takes the pilot to suit flight and returns to chase.
 
 Paul's rule (CONFIRMED): **the cockpit is where the sophisticated combat is done, with multi-targeting and more information on the targets; the chase view is better for manoeuvring and seeing where the dragon is in its surroundings.** Each view has one job, so there's always a reason to switch.
 
@@ -54,7 +54,7 @@ Paul's rule (CONFIRMED): **the cockpit is where the sophisticated combat is done
 
 ## 3. Inside the dragon: stations and little puzzles
 
-**December 29 · [JUMPSTART](../reports/2026-12-29-jumpstart/README.md)** implements the cabin, three repairs, routing and a mid-fight fold. Press G or F4 from chase or cockpit. G still types a requested G. L3 leaves View available for quick repair. Use 1–5, bumpers or the screens. The short jump returns you to your prior flight view. Today's defensive circuit braces the hull while Maria's shield remains open. The treatment below retains the original proposals, including difficulty variants, dynamic tasks and story travel.
+**December 29 · [JUMPSTART](../reports/2026-12-29-jumpstart/README.md)** implements the cabin, three repairs, routing and a mid-fight fold. Press G or F4 from chase or cockpit. G still types a requested G. L3 leaves View available for quick repair. Use 1–5, bumpers or the screens. The short jump returns you to your prior flight view. Its original hull bracing was superseded by shield recharge in BULWARK. The treatment below retains the original proposals, including difficulty variants, dynamic tasks and story travel.
 
 The cabin (DR-02: 8 × 3.6 m floor, five seats, the Core, the panel, the galley) gets five working stations. You walk (or jump with 1 to 5 keys) to a station; each puzzle is pictures, colours and sound, never reading (learning rules), and never fails: a puzzle can only be slower.
 
@@ -73,6 +73,8 @@ Today's Tab repair (hold Tab, pick 1 to 3, a timed repair with the optional digi
 **Hyperspace mid-fight:** a short fold, not travel. After the rings, the dragon jumps 2 to 4 km along the nose, every lock on you breaks, missiles in flight lose you, and enemies take 6 s to regroup. Cooldown 60 s; one charge per wave on Hard. The same drive, with the same rings, makes the long jumps between worlds in the story (no fight).
 
 ## 4. Maria's shield
+
+**December 29 · [BULWARK](../reports/2026-12-29-bulwark/README.md)** adds first-person walking with WASD, arrows or right drag to look and E to work nearby. Press 0 to stand up again. The five station shortcuts still work. Station 6 is beside the Core. Use Space to augment, trace five lit points with the mouse or their digits to mend, and route power at station 4 for 50% faster recharge. Comma and period favor front and rear in flight. Repeat to balance. Pad focus uses LT with left or right to keep throttle and deployment available. In the lab Maria operates the station by default. Sidekick mode uses H or LT with down for Augment and automatically mends broken arcs. Balance, full campaign party selection and human playtesting remain open.
 
 Maria's block covers the party on foot (PB-01 to PB-03); aboard, her suit powers the dragon's shield.
 

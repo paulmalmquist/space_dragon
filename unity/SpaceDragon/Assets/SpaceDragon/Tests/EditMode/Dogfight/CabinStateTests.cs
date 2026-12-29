@@ -39,7 +39,7 @@ namespace SpaceDragon.Dogfight.Tests
             Assert.That(cabin.Activate(0), Is.EqualTo(CabinResult.None));
             cabin.Select(1);
             cabin.Select(-1);
-            cabin.Select(6);
+            cabin.Select(7);
             Assert.That(cabin.Station, Is.EqualTo(1));
             Assert.That(cabin.Activate(-1), Is.EqualTo(CabinResult.None));
             Assert.That(cabin.Activate(6), Is.EqualTo(CabinResult.None));

@@ -7,16 +7,16 @@ namespace SpaceDragon.Dogfight
     {
         public static float Scale => Mathf.Min(Screen.height/900f,Screen.width/1320f);
         public static readonly Vector2 Drive = new Vector2(-177,20);
-        public static readonly string[] Names = { "Cabin", "Hull bay", "Engine room", "Weapons", "Power", "Hyperspace", "Pilot seat" };
-        public static readonly string[] Keys = { "0", "1", "2", "3", "4", "5", "G" };
+        public static readonly string[] Names = { "Walk", "Hull bay", "Engine", "Weapons", "Power", "Hyperspace", "Shield", "Pilot seat" };
+        public static readonly string[] Keys = { "0", "1", "2", "3", "4", "5", "6", "G" };
         static readonly Color[] Colors = { new Color(.67f,.89f,1),new Color(1,.69f,.36f),
             new Color(.26f,.86f,1),new Color(.78f,.69f,1),new Color(.54f,.94f,.77f),
-            new Color(.36f,.89f,1),new Color(1,.8f,.55f) };
+            new Color(.36f,.89f,1),new Color(.84f,.63f,1),new Color(1,.8f,.55f) };
         public static Color Accent(int station) => Colors[station];
-        public static Rect Nav(int n) => new Rect((n-3)*161-78,367,156,54);
+        public static Rect Nav(int n) => new Rect((n-3.5f)*158-77,367,154,54);
         public static int Navigation(Vector2 p)
         {
-            for (int i=0;i<=6;i++) if (Nav(i).Contains(p)) return i;
+            for (int i=0;i<=7;i++) if (Nav(i).Contains(p)) return i;
             return -1;
         }
 
@@ -54,8 +54,8 @@ namespace SpaceDragon.Dogfight
         static readonly Color Hairline = new Color(.18f,.31f,.36f);
         static readonly string[] Hints = {"", "Match each plate to its socket", "Connect the Core to the engine",
             "Turn each needle to the diamond", "Route six power cells", "Line up all three diamonds at the top"};
-        static readonly string[] Circuit = {"ENGINES","WEAPONS","BRACING"};
-        static readonly string[] Gains = {"+25% speed","+40% fire rate","33% less damage"};
+        static readonly string[] Circuit = {"ENGINES","WEAPONS","SHIELDS"};
+        static readonly string[] Gains = {"+25% speed","+40% fire rate","+50% recharge"};
         static readonly string[] Rings = {"OUTER","MIDDLE","INNER"};
         static readonly string[] Health = {"HULL","ENGINE","WEAPONS"};
         GUIStyle cabKey, cabCenter, cabHeading, cabSmall;
@@ -76,10 +76,15 @@ namespace SpaceDragon.Dogfight
             float unit=CabinLayout.Scale;
             GUI.matrix=Matrix4x4.TRS(new Vector3(Screen.width*.5f,Screen.height*.5f,0),Quaternion.identity,
                 new Vector3(unit,unit,1));
-            if (encounter.AtStation) DrawConsole();
+            if (encounter.AtStation)
+            {
+                if (Board.Station==6) DrawMariaStation();
+                else DrawConsole();
+            }
+            else if (Board.Station==0) DrawWalkHint();
             DrawCabinStatus();
             int n=Board.Station;
-            for (int i=0;i<=6;i++)
+            for (int i=0;i<=7;i++)
             {
                 Rect b=CabinLayout.Nav(i);
                 var color=CabinLayout.Accent(i);
@@ -87,8 +92,9 @@ namespace SpaceDragon.Dogfight
                 Fill(b,selected ? new Color(.11f,.24f,.29f,.98f) : new Color(.013f,.046f,.073f,.95f));
                 Fill(new Rect(b.x,b.y,b.width,selected ? 4 : 1),selected ? color : Hairline);
                 bool urgent = i>0 && i<=3 && encounter.Tactics.GetHealth((DragonSystem)(i-1))<40;
+                if (i==6 && encounter.Shield.MendArc.HasValue) urgent=true;
                 if (urgent) Fill(new Rect(b.x,b.y,b.width,4),Red);
-                Text(new Rect(b.x+6,b.y+9,33,36),UsingController ? (i==6 ? "L3" : i==0 ? "B" : "0"+i) :
+                Text(new Rect(b.x+6,b.y+9,33,36),UsingController ? (i==7 ? "L3" : i==0 ? "B" : "0"+i) :
                     CabinLayout.Keys[i],color,cabKey);
                 Text(new Rect(b.x+37,b.y+8,b.width-41,37),CabinLayout.Names[i],selected ? Color.white : Ice,cabSmall);
             }
@@ -128,7 +134,7 @@ namespace SpaceDragon.Dogfight
             string label=warning ? "MISSILE LOCK" : Board.Power==0 ? "BALANCED" : Circuit[Board.Power-1]+"  +";
             Text(new Rect(279,-420,264,26),label,warning ? Red : Signal,cabSmall);
             Text(new Rect(279,-397,264,25),UsingController ? "LB / RB   Stations" :
-                Board.Station==0 ? "Pick a screen or press 1–5" : "0   Cabin      G   Pilot seat",Cyan,center);
+                Board.Station==0 ? "Click or press 1–6" : "0   Walk      G   Pilot seat",Cyan,center);
         }
 
         void DrawConsole()

@@ -35,7 +35,7 @@ namespace UnityEngine.InputSystem
         public Controls.AnyKeyControl anyKey;
         public IEnumerable<Controls.KeyControl> allKeys => new Controls.KeyControl[0];
         public Controls.KeyControl aKey, bKey, cKey, dKey, eKey, fKey, mKey, pKey, qKey, rKey, sKey, tKey, wKey, xKey, zKey;
-        public Controls.KeyControl digit1Key, digit2Key, digit3Key, digit0Key, digit4Key, digit5Key, gKey, f4Key, f1Key, f3Key;
+        public Controls.KeyControl digit1Key, digit2Key, digit3Key, digit0Key, digit4Key, digit5Key, digit6Key, commaKey, periodKey, hKey, gKey, f4Key, f1Key, f3Key;
         public Controls.KeyControl spaceKey, enterKey, escapeKey, tabKey, leftShiftKey, rightShiftKey;
         public Controls.KeyControl leftBracketKey, rightBracketKey, vKey, yKey, leftAltKey, rightAltKey;
         public Controls.KeyControl leftArrowKey, rightArrowKey, upArrowKey, downArrowKey;

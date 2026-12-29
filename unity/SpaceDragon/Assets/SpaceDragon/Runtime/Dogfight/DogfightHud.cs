@@ -78,6 +78,7 @@ namespace SpaceDragon.Dogfight
                 if (encounter.FollowingMember && !encounter.Dead && !encounter.Comeback.Active)
                 {
                     DrawMemberFlight();
+                    if (encounter.FlyerProtected) DrawShieldGauge();
                     if (encounter.Paused) DrawOverlay();
                     return;
                 }
@@ -110,6 +111,8 @@ namespace SpaceDragon.Dogfight
                     Text(new Rect(width/2-210,height-180,420,27),"ARMOR RUPTURE",Amber,center);
                     Text(new Rect(width/2-210,height-151,420,23),"CREW SECURE  /  RECOVERY SYSTEM ACTIVE",Cyan,center);
                 }
+                if (mode == HudMode.Flight && !encounter.Paused && !encounter.RepairSelectorOpen)
+                    DrawShieldGauge();
                 if (encounter.FoldWake > 0) DrawFoldWake();
                 if (encounter.Paused || (encounter.Dead && !encounter.Crashing)) DrawOverlay();
             }
@@ -725,7 +728,7 @@ namespace SpaceDragon.Dogfight
             {
                 string[] tips = UsingController
                     ? new [] { "L3   RETURN TO FLIGHT", "L1 / R1   STATIONS", "DPAD   SELECT", "CROSS   USE   /   SQUARE   REVERSE", "CIRCLE   CABIN" }
-                    : new [] { "G OR F4   RETURN TO FLIGHT", "0   CABIN     1–5   CHOOSE A STATION", "ARROWS   SELECT     SPACE   USE", "CLICK   USE     RIGHT CLICK   REVERSE", "Evenfall keeps flying. Repairs resume when you return." };
+                    : new [] { "G OR F4   RETURN TO FLIGHT", "0   WALK     1–6   CHOOSE A STATION", "WASD   MOVE     ARROWS   LOOK     E   USE", "CLICK   USE     RIGHT CLICK   REVERSE", "Evenfall keeps flying. Repairs resume when you return." };
                 for (int i = 0; i < tips.Length; i++)
                     Text(new Rect(r.x+25,r.y+376+i*22,r.width-50,21),tips[i],Cyan,small);
             }
@@ -754,7 +757,7 @@ namespace SpaceDragon.Dogfight
                 Text(new Rect(r.x+25,r.y+420,r.width-50,21),"SHIFT BOOST / Q/E ROLL / RMB+Q/E BANK / B TURN",Muted,small);
                 Text(new Rect(r.x+25,r.y+442,r.width-50,21),"ENTER MISSILE  /  SPACE BEAM  /  HOLD TAB REPAIR",Muted,small);
                 Text(new Rect(r.x+25,r.y+464,r.width-50,21),"T WINGMAN  /  F1 HELP  /  ESC PAUSE OR RESUME",Muted,small);
-                Text(new Rect(r.x+25,r.y+486,r.width-50,21),"V COCKPIT  /  G OR F4 CABIN  /  Y TAG  /  ALT + [ ] PARTS",Cyan,small);
+                Text(new Rect(r.x+25,r.y+486,r.width-50,21),"V COCKPIT   G / F4 CABIN   Y TAG   , / . SHIELD FOCUS",Cyan,small);
             }
             Text(new Rect(r.x+30,r.y+508+helpExtra,r.width-60,26),"Local lab. Campaign progress and family saves stay separate.",Muted,small);
             if (soundCredit > 0)

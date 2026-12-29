@@ -5,7 +5,7 @@ using Object = UnityEngine.Object;
 
 namespace SpaceDragon.Dogfight
 {
-    /// <summary>Paired Tripo switchboxes on the cockpit sills. Static trim only.</summary>
+    /// <summary>Shared SDR1 loader for the Tripo switchboxes, Core and shield relay.</summary>
     internal sealed class CockpitRail : System.IDisposable
     {
         readonly Texture2D texture;
@@ -13,9 +13,9 @@ namespace SpaceDragon.Dogfight
         readonly Mesh rail;
         readonly GameObject left, right;
 
-        public CockpitRail(Transform parent, bool core = false)
+        public CockpitRail(Transform parent, bool core = false, bool emitter = false)
         {
-            var file = Resources.Load<TextAsset>(core ? "TripoHull/core" : "TripoHull/rail");
+            var file = Resources.Load<TextAsset>(emitter ? "TripoHull/emitter" : core ? "TripoHull/core" : "TripoHull/rail");
             if (file == null) return;
             var data = file.bytes;
             Resources.UnloadAsset(file);
@@ -54,6 +54,15 @@ namespace SpaceDragon.Dogfight
                 paint.SetTexture("_EmissionMap", texture);
                 paint.SetColor("_EmissionColor", Color.white * .26f);
                 paint.EnableKeyword("_EMISSION");
+                if (emitter)
+                {
+                    rail.name = paint.name = "Tripo / shield emitter";
+                    var bounds = rail.bounds;
+                    var scale = Vector3.Scale(new Vector3(.82f, .21f, .37f),
+                        new Vector3(1/bounds.size.x, 1/bounds.size.y, 1/bounds.size.z));
+                    left = Install(parent, -Vector3.Scale(bounds.center, scale), Quaternion.identity, scale);
+                    return;
+                }
                 if (core)
                 {
                     rail.name = paint.name = "Tripo / Evenfall Core";

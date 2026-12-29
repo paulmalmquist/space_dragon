@@ -76,10 +76,10 @@ Designed for the [full dogfight plan](DOGFIGHT_PLAN.md): rapid single laser shot
 | `laser-left`, `laser-right` | `LaserBolt()` | Each twin shot; both wings together, panned left and right; the pitch walks over four steps so rapid fire never repeats exactly | Kenney laserSmall and laserLarge, layered | 0.24 s | Playing now, through `PlayFire` | A |
 | `laser-impact` | `LaserImpact(false)` | A bolt lands on hull | Kenney metal impact, electric sizzle (faxcorp) | 0.32 s | Hook | B |
 | `shield-impact` | `LaserImpact(true)` | A bolt splashes on an enemy shield | StarNinjas shield block, Kenney force field | 0.5 s | Hook | B |
-| `shield-up` | `ShieldUp()` | Maria raises or augments the shield | faxcorp power-up, Kenney force field, bart's shield | 1.3 s | Hook | A |
-| `shield-hum-loop` | `ShieldHum(strength)` | While the shield holds; level and pitch follow strength | zeroisnotnull energy loop, Kenney low engine, faxcorp crackle | 4 s loop | Hook | B |
-| `shield-hit` | `ShieldHit(strength)` | A shot lands on Maria's shield | faxcorp shield hit and crack, Kenney force field | 0.6 s | Hook | A |
-| `shield-down` | `ShieldDown()` | An arc or the whole shield fails | faxcorp power-down, Cough-E machine shutdown | 1.5 s | Hook | A |
+| `shield-up` | `ShieldUp()` | Maria raises or augments the shield | faxcorp power-up, Kenney force field, bart's shield | 1.3 s | Playing now in [BULWARK](../reports/2026-12-29-bulwark/README.md) | A |
+| `shield-hum-loop` | `ShieldHum(strength)` | While the shield holds; level and pitch follow strength | zeroisnotnull energy loop, Kenney low engine, faxcorp crackle | 4 s loop | Playing now in [BULWARK](../reports/2026-12-29-bulwark/README.md) | B |
+| `shield-hit` | `ShieldHit(strength)` | A shot lands on Maria's shield | faxcorp shield hit and crack, Kenney force field | 0.6 s | Playing now in [BULWARK](../reports/2026-12-29-bulwark/README.md) | A |
+| `shield-down` | `ShieldDown()` | An arc or the whole shield fails | faxcorp power-down, Cough-E machine shutdown | 1.5 s | Playing now in [BULWARK](../reports/2026-12-29-bulwark/README.md) | A |
 | `countermeasure` | `Countermeasure()` | Three flares (dragon) or a flare ring (flyer) | qubodup flare ignition ×3, Kenney knocks, bart's steam | 1.2 s | Hook | B |
 | `repair-click` | `RepairClick()` | Select a station, fit a plate, turn a pipe, tune a dial or turn a ring | BMacZero click, Kenney interface | 0.22 s | Playing now in JUMPSTART | A |
 | `repair-wrong` | `RepairWrong()` | Mismatch, displaced ring or early jump attempt | BMacZero clank, Kenney interface | 0.45 s | Playing now in JUMPSTART | A |

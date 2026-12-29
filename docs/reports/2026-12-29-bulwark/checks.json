@@ -1,0 +1,1378 @@
+{
+  "verifiedOn": "2026-12-29",
+  "codeWord": "BULWARK",
+  "workspace": "2b5a795e622877390b83f0a4b26fa8329f097a4e",
+  "player": "675bffd57d9312191686abc6459c8d1a2d23e42b",
+  "unity": "6000.6.7f1",
+  "tests": {
+    "state": 616,
+    "buildStamp": 29,
+    "editMode": 677
+  },
+  "shellHashes": {
+    "SpaceDragonDogfight_Data\\Managed\\SpaceDragon.Dogfight.dll": "0b336865b3b7b91762fd80c6880d6221bbbe74840bf624d86c0c0cadc8d1e6a8",
+    "SpaceDragonDogfight_Data\\RuntimeInitializeOnLoads.json": "cba827fa7dac806a036928f7b273d51b6da134fd6e507590d17a318532ffd105",
+    "SpaceDragonDogfight_Data\\ScriptingAssemblies.json": "a8e122f2e2b6614d842d5fca5feefb8c9b048ca56bc2064046fa8ffb54d0586a",
+    "build-code-word.json": "f1b4621fda94c88fbcc0be8801faa601fa2f0b19d035c8801c6c58eda6d28e49"
+  },
+  "movieSha256": "bc538a4d99683788f0ce6f94c8f09bfbeb0606d9e21196c3b988150585c3c9dd",
+  "emitterSha256": "31e4eab2273c515a28832437b6f9adc9088a785d7fffb07a9d4a76e3a8211afb",
+  "runs": {
+    "film": {
+      "frames": 1840,
+      "unfocusedFrames": 0,
+      "pausedFrames": 0,
+      "deadFrames": 0,
+      "restarts": 0,
+      "film": {
+        "jpegFrames": 1840,
+        "pcmFrames": 1472000,
+        "peak": 0.30176,
+        "rms": 0.0402,
+        "complete": true
+      },
+      "jumpsMeters": [],
+      "heals": {
+        "hull": [],
+        "engine": [],
+        "weapon": []
+      },
+      "fixtures": [
+        [
+          50,
+          "shield:volley"
+        ],
+        [
+          918,
+          "shield:break"
+        ],
+        [
+          1290,
+          "shield:volley"
+        ]
+      ],
+      "walk": {
+        "xRange": [
+          -0.5647,
+          0.0
+        ],
+        "zRange": [
+          0.76,
+          6.2808
+        ],
+        "yawRange": [
+          0.0,
+          89.8332
+        ],
+        "near": [
+          1,
+          4,
+          5
+        ],
+        "usedWithE": [
+          [
+            475,
+            5
+          ],
+          [
+            770,
+            4
+          ]
+        ],
+        "returnedMeters": [
+          0.0
+        ],
+        "walkMeters": 7.441,
+        "maxStep": 0.0342,
+        "coreGap": 0.9588,
+        "seatGap": 0.06961,
+        "deckGap": 0.36
+      },
+      "shield": {
+        "role": "Leader",
+        "focus": [
+          [
+            0,
+            ""
+          ],
+          [
+            24,
+            "Front"
+          ],
+          [
+            110,
+            "Back"
+          ],
+          [
+            155,
+            ""
+          ],
+          [
+            1262,
+            "Front"
+          ],
+          [
+            1405,
+            "Back"
+          ],
+          [
+            1490,
+            ""
+          ],
+          [
+            1600,
+            "Front"
+          ],
+          [
+            1680,
+            "Back"
+          ]
+        ],
+        "mends": [
+          [
+            0,
+            0
+          ],
+          [
+            1090,
+            1
+          ]
+        ],
+        "firstArc": [
+          [
+            0,
+            ""
+          ],
+          [
+            918,
+            "Front"
+          ],
+          [
+            1090,
+            ""
+          ]
+        ],
+        "progress": [
+          [
+            0,
+            0
+          ],
+          [
+            958,
+            1
+          ],
+          [
+            991,
+            2
+          ],
+          [
+            1024,
+            3
+          ],
+          [
+            1057,
+            4
+          ],
+          [
+            1090,
+            0
+          ]
+        ],
+        "charged": [
+          [
+            0,
+            "True"
+          ],
+          [
+            1152,
+            "False"
+          ]
+        ],
+        "augmented": [
+          [
+            0,
+            "False"
+          ],
+          [
+            1152,
+            "True"
+          ],
+          [
+            1511,
+            "False"
+          ]
+        ],
+        "reflections": [
+          [
+            0,
+            0
+          ],
+          [
+            1322,
+            1
+          ]
+        ],
+        "healthMin": {
+          "front": 0.0,
+          "back": 50.0,
+          "left": 79.0,
+          "right": 100.0
+        },
+        "capacityMax": {
+          "frontMax": 300.0,
+          "backMax": 300.0
+        },
+        "stockSeconds": 5.98333,
+        "cooldown": 29.98333,
+        "reflectedOutside": [
+          1322
+        ]
+      },
+      "checks": {
+        "noDeath": true,
+        "noReset": true,
+        "noPause": true,
+        "deckBounds": true,
+        "clearOfCore": true,
+        "clearOfSeats": true,
+        "passedSeats": true,
+        "turned": true,
+        "usedDrive": true,
+        "returnedPose": true,
+        "shieldStation": true,
+        "leader": true,
+        "frontFocus": true,
+        "backFocus": true,
+        "activationCount": true,
+        "augmented": true,
+        "returnedOutside": true,
+        "volleys": true,
+        "frontDamage": true,
+        "impactCue": true,
+        "frontDown": true,
+        "trace": true,
+        "mended": true,
+        "reflectedAfterVolley": true,
+        "audioVideo": true
+      }
+    },
+    "flyer": {
+      "frames": 700,
+      "unfocusedFrames": 0,
+      "pausedFrames": 0,
+      "deadFrames": 0,
+      "restarts": 0,
+      "flyer": {
+        "phases": [
+          [
+            0,
+            "Aboard"
+          ],
+          [
+            241,
+            "Deploying"
+          ],
+          [
+            328,
+            "Flying"
+          ],
+          [
+            387,
+            "Returning"
+          ],
+          [
+            474,
+            "Boarding"
+          ],
+          [
+            575,
+            "Aboard"
+          ]
+        ],
+        "covered": [
+          [
+            0,
+            "False"
+          ],
+          [
+            241,
+            "True"
+          ],
+          [
+            386,
+            "False"
+          ],
+          [
+            429,
+            "True"
+          ],
+          [
+            462,
+            "False"
+          ]
+        ],
+        "outsideFrames": 334,
+        "protectedFrames": 178,
+        "maxRange": 49.4247
+      },
+      "jumpsMeters": [],
+      "heals": {
+        "hull": [],
+        "engine": [],
+        "weapon": []
+      },
+      "fixtures": [
+        [
+          12,
+          "role:Fighter"
+        ]
+      ],
+      "checks": {
+        "launched": true,
+        "luke": true,
+        "covered": true,
+        "returnCovered": true,
+        "returned": true,
+        "recharge": true,
+        "activeOnly": true,
+        "withinRange": true,
+        "passedRange": true,
+        "coverageRule": true
+      }
+    },
+    "trace": {
+      "frames": 610,
+      "unfocusedFrames": 0,
+      "pausedFrames": 0,
+      "deadFrames": 0,
+      "restarts": 0,
+      "jumpsMeters": [],
+      "heals": {
+        "hull": [],
+        "engine": [],
+        "weapon": []
+      },
+      "fixtures": [
+        [
+          125,
+          "shield:break"
+        ],
+        [
+          458,
+          "shield:volley"
+        ]
+      ],
+      "shield": {
+        "role": "Leader",
+        "focus": [
+          [
+            0,
+            ""
+          ]
+        ],
+        "mends": [
+          [
+            0,
+            0
+          ],
+          [
+            252,
+            1
+          ]
+        ],
+        "firstArc": [
+          [
+            0,
+            ""
+          ],
+          [
+            125,
+            "Front"
+          ],
+          [
+            252,
+            ""
+          ]
+        ],
+        "progress": [
+          [
+            0,
+            0
+          ],
+          [
+            155,
+            1
+          ],
+          [
+            174,
+            2
+          ],
+          [
+            200,
+            3
+          ],
+          [
+            226,
+            4
+          ],
+          [
+            252,
+            0
+          ]
+        ],
+        "charged": [
+          [
+            0,
+            "True"
+          ],
+          [
+            332,
+            "False"
+          ]
+        ],
+        "augmented": [
+          [
+            0,
+            "False"
+          ],
+          [
+            332,
+            "True"
+          ]
+        ],
+        "reflections": [
+          [
+            0,
+            0
+          ],
+          [
+            490,
+            1
+          ]
+        ],
+        "healthMin": {
+          "front": 0.0,
+          "back": 100.0,
+          "left": 100.0,
+          "right": 100.0
+        },
+        "capacityMax": {
+          "frontMax": 200.0,
+          "backMax": 200.0
+        },
+        "stockSeconds": 5.98333,
+        "cooldown": 29.98333,
+        "reflectedOutside": [
+          490
+        ]
+      },
+      "checks": {
+        "traced": true,
+        "mended": true,
+        "augmented": true,
+        "mouseAction": true,
+        "reflected": true,
+        "noSpace": true
+      }
+    },
+    "collide": {
+      "frames": 1100,
+      "unfocusedFrames": 0,
+      "pausedFrames": 0,
+      "deadFrames": 0,
+      "restarts": 0,
+      "jumpsMeters": [],
+      "heals": {
+        "hull": [],
+        "engine": [],
+        "weapon": []
+      },
+      "fixtures": [],
+      "walk": {
+        "xRange": [
+          -1.36,
+          1.36
+        ],
+        "zRange": [
+          0.4,
+          7.21
+        ],
+        "yawRange": [
+          0.0,
+          0.0
+        ],
+        "near": [
+          1,
+          3,
+          5,
+          6
+        ],
+        "usedWithE": [],
+        "returnedMeters": [],
+        "walkMeters": 23.945,
+        "maxStep": 0.7017,
+        "coreGap": -0.0,
+        "seatGap": 0.0,
+        "deckGap": 0.0
+      },
+      "checks": {
+        "noDeath": true,
+        "noReset": true,
+        "noPause": true,
+        "deckBounds": true,
+        "clearOfCore": true,
+        "clearOfSeats": true,
+        "frontLimit": true,
+        "galleyLimit": true,
+        "touchedCore": true,
+        "touchedSeat": true
+      }
+    },
+    "sidekick": {
+      "frames": 720,
+      "unfocusedFrames": 0,
+      "pausedFrames": 0,
+      "deadFrames": 0,
+      "restarts": 0,
+      "jumpsMeters": [],
+      "heals": {
+        "hull": [],
+        "engine": [],
+        "weapon": []
+      },
+      "fixtures": [
+        [
+          120,
+          "shield:break"
+        ],
+        [
+          520,
+          "shield:volley"
+        ]
+      ],
+      "shield": {
+        "role": "Sidekick",
+        "focus": [
+          [
+            0,
+            ""
+          ]
+        ],
+        "mends": [
+          [
+            0,
+            0
+          ],
+          [
+            299,
+            1
+          ]
+        ],
+        "firstArc": [
+          [
+            0,
+            ""
+          ],
+          [
+            120,
+            "Front"
+          ],
+          [
+            299,
+            ""
+          ]
+        ],
+        "progress": [
+          [
+            0,
+            0
+          ],
+          [
+            155,
+            1
+          ],
+          [
+            191,
+            2
+          ],
+          [
+            227,
+            3
+          ],
+          [
+            263,
+            4
+          ],
+          [
+            299,
+            0
+          ]
+        ],
+        "charged": [
+          [
+            0,
+            "True"
+          ],
+          [
+            440,
+            "False"
+          ]
+        ],
+        "augmented": [
+          [
+            0,
+            "False"
+          ],
+          [
+            440,
+            "True"
+          ]
+        ],
+        "reflections": [
+          [
+            0,
+            0
+          ],
+          [
+            552,
+            1
+          ],
+          [
+            611,
+            2
+          ]
+        ],
+        "healthMin": {
+          "front": 0.0,
+          "back": 100.0,
+          "left": 100.0,
+          "right": 100.0
+        },
+        "capacityMax": {
+          "frontMax": 200.0,
+          "backMax": 200.0
+        },
+        "stockSeconds": 5.98333,
+        "cooldown": 29.98333,
+        "reflectedOutside": [
+          552,
+          611
+        ]
+      },
+      "checks": {
+        "role": true,
+        "station": true,
+        "broken": true,
+        "mended": true,
+        "augmented": true,
+        "reflected": true,
+        "noReset": true,
+        "noPause": true
+      }
+    },
+    "absent": {
+      "frames": 720,
+      "unfocusedFrames": 0,
+      "pausedFrames": 0,
+      "deadFrames": 0,
+      "restarts": 0,
+      "jumpsMeters": [],
+      "heals": {
+        "hull": [],
+        "engine": [],
+        "weapon": []
+      },
+      "fixtures": [
+        [
+          120,
+          "shield:break"
+        ],
+        [
+          520,
+          "shield:volley"
+        ]
+      ],
+      "shield": {
+        "role": "Absent",
+        "focus": [
+          [
+            0,
+            ""
+          ]
+        ],
+        "mends": [
+          [
+            0,
+            0
+          ]
+        ],
+        "firstArc": [
+          [
+            0,
+            ""
+          ]
+        ],
+        "progress": [
+          [
+            0,
+            0
+          ]
+        ],
+        "charged": [
+          [
+            0,
+            "False"
+          ]
+        ],
+        "augmented": [
+          [
+            0,
+            "False"
+          ]
+        ],
+        "reflections": [
+          [
+            0,
+            0
+          ]
+        ],
+        "healthMin": {
+          "front": 0.0,
+          "back": 100.0,
+          "left": 100.0,
+          "right": 86.0
+        },
+        "capacityMax": {
+          "frontMax": 100.0,
+          "backMax": 100.0
+        },
+        "stockSeconds": 0.0,
+        "cooldown": 0.0,
+        "reflectedOutside": []
+      },
+      "checks": {
+        "role": true,
+        "station": true,
+        "broken": true,
+        "mended": true,
+        "augmented": true,
+        "reflected": true,
+        "noReset": true,
+        "noPause": true
+      }
+    },
+    "controls": {
+      "frames": 610,
+      "unfocusedFrames": 0,
+      "pausedFrames": 54,
+      "deadFrames": 0,
+      "restarts": 1,
+      "jumpsMeters": [],
+      "heals": {
+        "hull": [],
+        "engine": [],
+        "weapon": []
+      },
+      "fixtures": [],
+      "checks": {
+        "paused": true,
+        "pauseBlocked": true,
+        "noWeapons": true,
+        "noCabinV": true,
+        "restart": true,
+        "returned": true
+      }
+    },
+    "calm": {
+      "frames": 1080,
+      "unfocusedFrames": 0,
+      "pausedFrames": 0,
+      "deadFrames": 0,
+      "restarts": 0,
+      "jumpsMeters": [],
+      "heals": {
+        "hull": [],
+        "engine": [],
+        "weapon": []
+      },
+      "fixtures": [
+        [
+          30,
+          "shield:volley"
+        ],
+        [
+          636,
+          "shield:break"
+        ],
+        [
+          900,
+          "shield:volley"
+        ]
+      ],
+      "checks": {
+        "noDeath": true,
+        "noReset": true,
+        "noPause": true,
+        "deckBounds": true,
+        "clearOfCore": true,
+        "clearOfSeats": true,
+        "passedSeats": true,
+        "turned": true,
+        "usedDrive": true,
+        "returnedPose": true,
+        "shieldStation": true,
+        "leader": true,
+        "frontFocus": true,
+        "backFocus": true,
+        "activationCount": true,
+        "augmented": true,
+        "returnedOutside": true,
+        "volleys": true,
+        "frontDamage": true,
+        "impactCue": true,
+        "frontDown": true,
+        "trace": true,
+        "mended": true,
+        "reflectedAfterVolley": true
+      }
+    },
+    "devices": {
+      "frames": 990,
+      "unfocusedFrames": 0,
+      "pausedFrames": 0,
+      "deadFrames": 0,
+      "restarts": 0,
+      "jumpsMeters": [
+        [
+          856,
+          2401.1
+        ]
+      ],
+      "heals": {
+        "hull": [
+          [
+            258,
+            35.0
+          ]
+        ],
+        "engine": [
+          [
+            396,
+            40.0
+          ]
+        ],
+        "weapon": [
+          [
+            533,
+            40.0
+          ]
+        ]
+      },
+      "fixtures": [
+        [
+          141,
+          "damage:1+2"
+        ]
+      ],
+      "checks": {
+        "visited": true,
+        "solved": true,
+        "powered": true,
+        "aligned": true,
+        "folded": true,
+        "regroup": true,
+        "cooldown": true,
+        "returnedCockpit": true,
+        "noReset": true,
+        "noDeath": true,
+        "healedAll": true,
+        "dragPlaced": true,
+        "padEntered": true,
+        "padSolved": true
+      }
+    },
+    "words": {
+      "frames": 660,
+      "unfocusedFrames": 0,
+      "pausedFrames": 0,
+      "deadFrames": 0,
+      "restarts": 0,
+      "jumpsMeters": [
+        [
+          353,
+          2400.88
+        ]
+      ],
+      "heals": {
+        "hull": [
+          [
+            603,
+            30.0
+          ]
+        ],
+        "engine": [],
+        "weapon": []
+      },
+      "fixtures": [],
+      "checks": {
+        "spelling": true,
+        "f4": true,
+        "foldedOnce": true,
+        "comeback": true
+      }
+    },
+    "repairs": {
+      "frames": 1920,
+      "unfocusedFrames": 0,
+      "pausedFrames": 0,
+      "deadFrames": 0,
+      "restarts": 0,
+      "jumpsMeters": [
+        [
+          1689,
+          2401.1
+        ]
+      ],
+      "heals": {
+        "hull": [
+          [
+            630,
+            35.0
+          ]
+        ],
+        "engine": [
+          [
+            897,
+            40.0
+          ]
+        ],
+        "weapon": [
+          [
+            1120,
+            40.0
+          ]
+        ]
+      },
+      "fixtures": [
+        [
+          415,
+          "damage:1+2"
+        ]
+      ],
+      "checks": {
+        "visited": true,
+        "solved": true,
+        "powered": true,
+        "aligned": true,
+        "folded": true,
+        "regroup": true,
+        "cooldown": true,
+        "returnedCockpit": true,
+        "noReset": true,
+        "noDeath": true,
+        "healedAll": true
+      }
+    },
+    "timeFlight": {
+      "frames": 3599,
+      "unfocusedFrames": 0,
+      "pausedFrames": 0,
+      "deadFrames": 0,
+      "restarts": 0,
+      "timing": {
+        "wallSec": 60.011804,
+        "wallFps": 59.972,
+        "frames": 3599,
+        "medianMs": 16.67,
+        "p95Ms": 17.446,
+        "p99Ms": 17.889,
+        "maxMs": 23.619,
+        "slowest1pctMeanMs": 18.326,
+        "over25": 0,
+        "over33": 0,
+        "over50": 0,
+        "worstIntervals": [
+          {
+            "frame": 257,
+            "ms": 23.619,
+            "cabin": "False",
+            "station": "0",
+            "key": "None"
+          },
+          {
+            "frame": 629,
+            "ms": 19.455,
+            "cabin": "False",
+            "station": "0",
+            "key": "None"
+          },
+          {
+            "frame": 405,
+            "ms": 19.442,
+            "cabin": "False",
+            "station": "0",
+            "key": "None"
+          },
+          {
+            "frame": 118,
+            "ms": 18.734,
+            "cabin": "False",
+            "station": "0",
+            "key": "None"
+          },
+          {
+            "frame": 1465,
+            "ms": 18.663,
+            "cabin": "False",
+            "station": "0",
+            "key": "None"
+          }
+        ],
+        "fullMinute": true
+      },
+      "jumpsMeters": [],
+      "heals": {
+        "hull": [],
+        "engine": [],
+        "weapon": []
+      },
+      "fixtures": [],
+      "checks": {
+        "fullMinute": true,
+        "noReset": true
+      }
+    },
+    "timeCabin": {
+      "frames": 3599,
+      "unfocusedFrames": 0,
+      "pausedFrames": 0,
+      "deadFrames": 0,
+      "restarts": 0,
+      "timing": {
+        "wallSec": 60.009548,
+        "wallFps": 59.974,
+        "frames": 3599,
+        "medianMs": 16.673,
+        "p95Ms": 17.449,
+        "p99Ms": 17.973,
+        "maxMs": 25.25,
+        "slowest1pctMeanMs": 18.931,
+        "over25": 1,
+        "over33": 0,
+        "over50": 0,
+        "worstIntervals": [
+          {
+            "frame": 1554,
+            "ms": 25.25,
+            "cabin": "False",
+            "station": "0",
+            "key": "None"
+          },
+          {
+            "frame": 180,
+            "ms": 23.138,
+            "cabin": "True",
+            "station": "0",
+            "key": "G"
+          },
+          {
+            "frame": 501,
+            "ms": 21.382,
+            "cabin": "True",
+            "station": "5",
+            "key": "None"
+          },
+          {
+            "frame": 50,
+            "ms": 20.387,
+            "cabin": "False",
+            "station": "0",
+            "key": "None"
+          },
+          {
+            "frame": 888,
+            "ms": 20.247,
+            "cabin": "True",
+            "station": "6",
+            "key": "None"
+          }
+        ],
+        "fullMinute": true
+      },
+      "jumpsMeters": [],
+      "heals": {
+        "hull": [],
+        "engine": [],
+        "weapon": []
+      },
+      "fixtures": [
+        [
+          50,
+          "shield:volley"
+        ],
+        [
+          918,
+          "shield:break"
+        ],
+        [
+          1290,
+          "shield:volley"
+        ]
+      ],
+      "walk": {
+        "xRange": [
+          -0.56354,
+          1.03
+        ],
+        "zRange": [
+          0.4,
+          6.28281
+        ],
+        "yawRange": [
+          -1.798,
+          89.8979
+        ],
+        "near": [
+          1,
+          4,
+          5,
+          6
+        ],
+        "usedWithE": [
+          [
+            475,
+            5
+          ],
+          [
+            770,
+            4
+          ],
+          [
+            2100,
+            6
+          ]
+        ],
+        "returnedMeters": [
+          0.0,
+          0.0
+        ],
+        "walkMeters": 10.979,
+        "maxStep": 0.0347,
+        "coreGap": -1e-05,
+        "seatGap": 0.06858,
+        "deckGap": 0.0
+      },
+      "shield": {
+        "role": "Leader",
+        "focus": [
+          [
+            0,
+            ""
+          ],
+          [
+            24,
+            "Front"
+          ],
+          [
+            110,
+            "Back"
+          ],
+          [
+            155,
+            ""
+          ],
+          [
+            1262,
+            "Front"
+          ],
+          [
+            1405,
+            "Back"
+          ],
+          [
+            1490,
+            ""
+          ],
+          [
+            1600,
+            "Front"
+          ],
+          [
+            1680,
+            "Back"
+          ],
+          [
+            3230,
+            "Front"
+          ],
+          [
+            3430,
+            "Back"
+          ]
+        ],
+        "mends": [
+          [
+            0,
+            0
+          ],
+          [
+            1090,
+            1
+          ]
+        ],
+        "firstArc": [
+          [
+            0,
+            ""
+          ],
+          [
+            918,
+            "Front"
+          ],
+          [
+            1090,
+            ""
+          ],
+          [
+            1870,
+            "Front"
+          ],
+          [
+            2795,
+            ""
+          ]
+        ],
+        "progress": [
+          [
+            0,
+            0
+          ],
+          [
+            958,
+            1
+          ],
+          [
+            991,
+            2
+          ],
+          [
+            1024,
+            3
+          ],
+          [
+            1057,
+            4
+          ],
+          [
+            1090,
+            0
+          ]
+        ],
+        "charged": [
+          [
+            0,
+            "True"
+          ],
+          [
+            1152,
+            "False"
+          ],
+          [
+            1960,
+            "True"
+          ]
+        ],
+        "augmented": [
+          [
+            0,
+            "False"
+          ],
+          [
+            1152,
+            "True"
+          ],
+          [
+            1511,
+            "False"
+          ]
+        ],
+        "reflections": [
+          [
+            0,
+            0
+          ],
+          [
+            1322,
+            1
+          ],
+          [
+            1458,
+            2
+          ]
+        ],
+        "healthMin": {
+          "front": 0.0,
+          "back": 50.0,
+          "left": 93.0,
+          "right": 100.0
+        },
+        "capacityMax": {
+          "frontMax": 300.0,
+          "backMax": 300.0
+        },
+        "stockSeconds": 5.98334,
+        "cooldown": 29.98334,
+        "reflectedOutside": [
+          1322,
+          1458
+        ]
+      },
+      "checks": {
+        "noDeath": true,
+        "noReset": true,
+        "noPause": true,
+        "deckBounds": true,
+        "clearOfCore": true,
+        "clearOfSeats": true,
+        "passedSeats": true,
+        "turned": true,
+        "usedDrive": true,
+        "returnedPose": true,
+        "shieldStation": true,
+        "leader": true,
+        "frontFocus": true,
+        "backFocus": true,
+        "activationCount": true,
+        "augmented": true,
+        "returnedOutside": true,
+        "volleys": true,
+        "frontDamage": true,
+        "impactCue": true,
+        "frontDown": true,
+        "trace": true,
+        "mended": true,
+        "reflectedAfterVolley": true,
+        "fullMinute": true
+      }
+    },
+    "pad1": {
+      "checks": {
+        "All input via simulated controller and no fixture commands": true,
+        "No pause, loss of focus, defeat, or restart": true,
+        "L3 enters cabin in pad mode": true,
+        "LS walks past both seat rows to the drive": true,
+        "South opens the drive": true,
+        "South operates a drive ring": true,
+        "East returns to the same walk position": true,
+        "LS backs up and RS turns toward starboard": true,
+        "South opens power, East returns": true,
+        "LB opens the emitter": true,
+        "South augments at emitter": true,
+        "L3 returns to chase with the dome active": true,
+        "LT+left focuses front": true,
+        "LT+right focuses back": true,
+        "Repeat LT+right restores balance": true
+      }
+    }
+  }
+}

@@ -5,23 +5,24 @@ using Object = UnityEngine.Object;
 namespace SpaceDragon.Dogfight
 {
     // Keep the room in its own render layer. The world and the chase spring still
-    // advance, even while one of the five terminals has the player's attention.
+    // advance, even while one of the six terminals has the player's attention.
     internal sealed class CabinConsole : System.IDisposable
     {
         const int Layer = 30;
         const float Distance = 1.20f;
-        static readonly Vector3 Aisle = new Vector3(0, 1.67f, .76f);
-        static readonly Quaternion Aft = Quaternion.Euler(8, 0, 0);
-        static readonly Vector3[] Locations = {
-            Aisle, new Vector3(-1.48f,1.38f,2.73f), new Vector3(1.48f,1.38f,2.73f),
-            new Vector3(-1.48f,1.38f,4.83f), new Vector3(1.48f,1.38f,4.83f), new Vector3(0,1.46f,7.65f)
-        };
+
+        public CabinWalk Walk { get; } = new CabinWalk();
+        public bool Walking => focused == 0 && Walk.Walking;
+        public int Nearby => focused == 0 && Settled && !leaving ? Walk.Nearby : 0;
+        public Transform ShieldMount => screens[6];
+
+        int focused;
         readonly GameObject root;
         readonly CabinRoom room;
         readonly CockpitRail core;
-        readonly Transform[] screens = new Transform[6];
-        readonly Texture2D[] glass = new Texture2D[6];
-        readonly Material[] backlight = new Material[6];
+        readonly Transform[] screens = new Transform[CabinWalk.Stations + 1];
+        readonly Texture2D[] glass = new Texture2D[CabinWalk.Stations + 1];
+        readonly Material[] backlight = new Material[CabinWalk.Stations + 1];
         readonly Mesh panel;
         readonly Light reactor;
         Quaternion fromRotation, targetRotation, rotation, flightRotation;
@@ -50,9 +51,9 @@ namespace SpaceDragon.Dogfight
             hatch.localScale = new Vector3(.68f,.24f,.68f);
             tripo.FitPressurePlate(hatch);
             panel = ScreenMesh();
-            for (int i = 1; i <= 5; i++)
+            for (int i = 1; i <= CabinWalk.Stations; i++)
             {
-                Transform anchor = screens[i] = Child("Station " + i, Locations[i]);
+                Transform anchor = screens[i] = Child("Station " + i, CabinWalk.Location(i));
                 anchor.localRotation = i == 5 ? Quaternion.identity : Quaternion.Euler(0,i%2==1 ? -90 : 90,0);
                 var mat = backlight[i] = new Material(Shader.Find("Universal Render Pipeline/Lit"));
                 mat.SetColor("_BaseColor",Color.black);
@@ -64,6 +65,8 @@ namespace SpaceDragon.Dogfight
                 var surface = anchor.gameObject.AddComponent<MeshRenderer>();
                 surface.sharedMaterial = mat;
                 surface.shadowCastingMode = ShadowCastingMode.Off;
+                // The shield's physical yoke and hand grips replace the switch rails.
+                if (i == 6) continue;
                 for (int side=-1; side<=1; side+=2)
                     switches.Install(anchor, new Vector3(side*.373f,-.515f,-.015f),
                         Quaternion.Euler(-58,0,0),new Vector3(side*.46f,.38f,.36f));
@@ -135,6 +138,12 @@ namespace SpaceDragon.Dogfight
                     case 4: // power routing
                         glyph = side<36 && side%28<10 && dy>=-32 && dy<(side<10 ? 42 : 12);
                         break;
+                    case 6: // crested shield with a tapered lower edge
+                        float width = dy < -10 ? 35 + (dy + 10) * .89f : 35;
+                        float lip = 43 - side * .36f;
+                        glyph = dy > -47 && dy <= lip && side <= width &&
+                            (side >= width - 7 || dy > lip - 7 || (side < 4 && rise < 27));
+                        break;
                     default:
                         glyph = r>=34 && r<38 || Mathf.Abs(side+rise-16)<3 || side<3 && dy>16 && dy<68;
                         break;
@@ -160,6 +169,7 @@ namespace SpaceDragon.Dogfight
             position = new Vector3(0,1.32f,.64f);
             rotation = Quaternion.Euler(12,78,0);
             lens = 64;
+            Walk.Reset();
             Focus(0,snap);
             entering = !snap;
         }
@@ -168,15 +178,29 @@ namespace SpaceDragon.Dogfight
         {
             leaving = entering = false;
             from = position; fromRotation = rotation; fromLens = lens;
-            targetRotation = station == 0 ? Aft : screens[station].localRotation;
-            target = station == 0 ? Aisle : Locations[station] - targetRotation * Vector3.forward * Distance;
-            toLens = station == 0 ? 65 : 2 * Mathf.Atan(450f / (Distance * 790f)) * Mathf.Rad2Deg;
+            focused = station;
+            Walk.Stop();
+            targetRotation = station == 0 ? Quaternion.Euler(-Walk.Pitch, Walk.Yaw, 0) : screens[station].localRotation;
+            target = station == 0 ? Walk.Position : CabinWalk.Location(station) - targetRotation * Vector3.forward * Distance;
+            // Keep the two hands and shield yoke visible under the screen.
+            if (station == 6) target.y -= .15f;
+            float pixelsPerMetre = station == 6 ? 610 : 790;
+            toLens = station == 0 ? 65 : 2 * Mathf.Atan(450f / (Distance * pixelsPerMetre)) * Mathf.Rad2Deg;
             duration = station == 0 ? .6f : .45f;
             elapsed = snap ? duration : 0;
         }
 
+        public void WalkInput(Vector2 move, Vector2 turnDegrees, float dt)
+        {
+            if (focused != 0 || !Settled || leaving) return;
+            Walk.Tick(move, turnDegrees, dt);
+            target = Walk.Position;
+            targetRotation = Quaternion.Euler(-Walk.Pitch, Walk.Yaw, 0);
+        }
+
         public void Return(bool snap)
         {
+            Walk.Reset();
             Focus(0,snap);
             leaving = !snap;
             duration = .5f;
@@ -194,7 +218,7 @@ namespace SpaceDragon.Dogfight
             elapsed = reduced ? duration : Mathf.Min(elapsed+dt,duration);
             float t = Mathf.SmoothStep(0,1,elapsed/duration);
             Fade = reduced ? 0 : entering ? 1-Mathf.Clamp01(t*3) : leaving ? Mathf.Clamp01(2*t-1) : 0;
-            position = Vector3.Lerp(from,target,t);
+            position = t >= 1 ? target : CabinWalk.Transfer(from,target,t);
             rotation = Quaternion.Slerp(fromRotation,targetRotation,t);
             lens = Mathf.Lerp(fromLens,toLens,t);
             float tilt = reduced ? 0 : hit*1.2f*Mathf.Sin(41*clock);
@@ -214,12 +238,12 @@ namespace SpaceDragon.Dogfight
             Vector3 dir = rotation*p.normalized;
             int picked = 0;
             float range = 10;
-            for (int i=1;i<=5;i++)
+            for (int i=1;i<=CabinWalk.Stations;i++)
             {
                 Vector3 normal = screens[i].forward;
                 float dot = Vector3.Dot(dir,normal);
                 if (dot <= .01f) continue;
-                Vector3 to = Locations[i]-position;
+                Vector3 to = CabinWalk.Location(i)-position;
                 float d = Vector3.Dot(normal,to)/dot;
                 Vector3 onGlass = Quaternion.Inverse(screens[i].localRotation)*(d*dir-to);
                 if (d>0 && d<range && Mathf.Abs(onGlass.x)<.68f && Mathf.Abs(onGlass.y)<.47f)
@@ -249,7 +273,7 @@ namespace SpaceDragon.Dogfight
         {
             room.Dispose();
             core.Dispose();
-            for (int i=1; i<=5; i++) { Object.Destroy(glass[i]); Object.Destroy(backlight[i]); }
+            for (int i=1; i<=CabinWalk.Stations; i++) { Object.Destroy(glass[i]); Object.Destroy(backlight[i]); }
             Object.Destroy(panel);
             Object.Destroy(root);
         }
