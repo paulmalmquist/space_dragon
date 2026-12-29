@@ -101,7 +101,8 @@ namespace SpaceDragon.Dogfight
         public float StrokePhase => Mathf.Clamp01(strokeTime / Mathf.Max(.01f, strokeDuration));
 
         public void Configure(Transform visualMotion, Transform importedModel,
-            AnimationClip flight, AnimationClip glide, AnimationClip boost, bool authoredArmor = false, bool organic = false, DragonRigProfile rigProfile = null, bool spacecraft = false)
+            AnimationClip flight, AnimationClip glide, AnimationClip boost, bool authoredArmor = false, bool organic = false, DragonRigProfile rigProfile = null, bool spacecraft = false,
+            WingMirror.Master? mirror = null)
         {
             if (visualMotion == null || importedModel == null || visualMotion == importedModel)
                 throw new ArgumentException("Dragon requires separate visual-motion and imported-model roots.");
@@ -136,7 +137,7 @@ namespace SpaceDragon.Dogfight
                 foreach (var name in rigProfile.damageSockets)
                     if (string.IsNullOrEmpty(name) || !nodes.ContainsKey(name)) throw new InvalidOperationException("Missing measured damage attachment: " + name);
                 // Read the pairs at the imported rest pose, before any clip is sampled.
-                wingMirror = new WingMirror(model,WingMirror.Requested);
+                wingMirror = new WingMirror(model,mirror ?? WingMirror.Requested);
                 measuredRig = new SampledDragonRig(model,nodes,rigProfile,new[] {flight,glide,boost});
                 measuredProfile = rigProfile;
                 foreach (var renderer in model.GetComponentsInChildren<Renderer>(true))

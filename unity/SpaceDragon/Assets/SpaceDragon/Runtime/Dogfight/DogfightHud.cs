@@ -24,7 +24,11 @@ namespace SpaceDragon.Dogfight
         readonly List<int> labelOrder = new List<int>();
         readonly List<EnemyView> labelEnemies = new List<EnemyView>();
         bool clarity; HudMode mode;
-        bool Shows(HudElement element) => HudClarity.Shows(element, mode, clarity);
+        // Optional flight layout. Pause, recovery, repairs and member control
+        // retain their own prompts. No changes to flight, timing or targeting.
+        static readonly bool CleanHud = System.Array.IndexOf(System.Environment.GetCommandLineArgs(), "-cleanHud") >= 0;
+        bool Compact => CleanHud && mode == HudMode.Flight && !encounter.Paused;
+        bool Shows(HudElement element) => HudClarity.Shows(element, mode, clarity, Compact);
         string PrimaryLabel => encounter.UseSpacecraftDragon ? "TWIN LASERS" : "PLASMA";
         bool UsingController => encounter.UsingController;
         public void Configure(DogfightEncounter owner) => encounter = owner;
@@ -69,8 +73,9 @@ namespace SpaceDragon.Dogfight
                 }
                 // With the clarity switch off every block shows, in the original order.
                 clarity = encounter.Tuning.EnableHudClarity; mode = HudClarity.ModeFor(encounter.Comeback.Active, encounter.Dead);
+                if (Compact) DrawCompactInstruments();
                 if (Shows(HudElement.Canopy)) DrawCanopy();
-                if (Shows(HudElement.TargetShapes)) { if (clarity) DrawTargetsClear(Shows(HudElement.TargetWords)); else DrawTargets(); }
+                if (Shows(HudElement.TargetShapes)) { if (clarity || Compact) DrawTargetsClear(Shows(HudElement.TargetWords)); else DrawTargets(); }
                 if (Shows(HudElement.TargetShapes)) DrawLargeCraft();
                 if (Shows(HudElement.Reticle)) DrawAim(); if (Shows(HudElement.Header)) DrawHeader(); if (Shows(HudElement.Warning)) DrawWarning();
                 if (Shows(HudElement.Radar)) DrawRadar(); if (Shows(HudElement.Systems)) DrawSystems(); if (Shows(HudElement.Wingman)) DrawWingman();
@@ -457,6 +462,28 @@ namespace SpaceDragon.Dogfight
             Line(c+new Vector2(0,-9),c+new Vector2(6,7),Cyan,2);
             Text(new Rect(35,height-40,180,23),"RELATIVE RADAR  /  800 m",Muted,small);
         }
+        void DrawCompactInstruments()
+        {
+            var t = encounter.Tactics;
+            var f = encounter.Flight;
+            var b = encounter.Breath;
+            float y = height - 96;
+            Panel(new Rect(28,y,235,72),Cyan,.76f);
+            Text(new Rect(43,y+6,212,24),Mathf.RoundToInt(f.Speed)+" m/s      "+encounter.AliveEnemies+" HOSTILES",Cyan,label);
+            Text(new Rect(43,y+33,80,24),"HULL",t.Hull <= encounter.Tuning.CriticalHealth ? Red : Cyan,small);
+            Bar(new Rect(94,y+40,151,5),t.Hull/encounter.Tuning.MaxSystemHealth,t.Hull <= encounter.Tuning.CautionHealth ? Red : Cyan);
+            Bar(new Rect(94,y+51,151,3),f.BoostEnergy/f.Tuning.BoostCapacity,Amber);
+
+            float x = width - 263;
+            Panel(new Rect(x,y,235,72),Cyan,.76f);
+            Text(new Rect(x+15,y+6,210,23),"MISSILES  "+t.MissileCharges+"     "+(t.HasConfirmedLock ? (UsingController?"SQUARE":"ENTER") : ""),Cyan,label);
+            string beam = b.Phase == BreathPhase.Charging ? "CHARGE     "+b.ExpectedLetter :
+                b.Phase == BreathPhase.Ready ? (b.LockedIds.Length > 0 ? (UsingController?"TRIANGLE   FIRE":"SPACE   FIRE") : "TRACK TARGET") : "FIRE BEAM";
+            Text(new Rect(x+15,y+33,205,26),beam,Amber,title);
+            if (b.Phase == BreathPhase.Charging)
+                Bar(new Rect(x+15,y+61,205,3),b.LetterIndex/4f,Amber);
+        }
+
         void DrawSystems()
         {
             float x = 240,y = height-239; var t = encounter.Tactics;
