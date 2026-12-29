@@ -1,0 +1,24 @@
+{
+  "original": {
+    "plan": "ab43d69d26b58ea54c26569eb548730f68bc4447fe73b45ff35cb110f8848914",
+    "warmup": 120,
+    "n": 4264,
+    "median": 2.295,
+    "p95": 3.468,
+    "p99": 3.973,
+    "worst": 9.226,
+    "slowest1avg": 4.398,
+    "over33": 0
+  },
+  "final": {
+    "plan": "eff5f9d9f1ad143e9d0f0b5fd1e80790f85b52ede1af2f0c814e34003ac006b7",
+    "warmup": 120,
+    "n": 4264,
+    "median": 2.345,
+    "p95": 3.513,
+    "p99": 4.144,
+    "worst": 6.76,
+    "slowest1avg": 4.547,
+    "over33": 0
+  }
+}

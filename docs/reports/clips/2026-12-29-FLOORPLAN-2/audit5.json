@@ -1,0 +1,372 @@
+{
+  "source": "132828a6af1fc13b2c442a9c2aa94f123cc83ac5",
+  "walkTicks": 4783,
+  "rooms": 19,
+  "stairs": [
+    518,
+    2782
+  ],
+  "doorCrossings": [
+    [
+      "front-door",
+      40
+    ],
+    [
+      "garage-door",
+      197
+    ],
+    [
+      "luke-door",
+      577
+    ],
+    [
+      "girls-door",
+      891
+    ],
+    [
+      "laundry-door",
+      1102
+    ],
+    [
+      "primary-door",
+      1394
+    ],
+    [
+      "closet-door",
+      1746
+    ],
+    [
+      "bath-door",
+      1839
+    ],
+    [
+      "kids-bath-door",
+      2436
+    ],
+    [
+      "powder-door",
+      2858
+    ],
+    [
+      "slider",
+      4460
+    ],
+    [
+      "patio",
+      4737
+    ]
+  ],
+  "minClearanceFt": 0.85264,
+  "maxDisplacementFt": 0.114,
+  "movieFrames": 3143,
+  "movieSeconds": 52.383,
+  "atTick": {
+    "entry": 14,
+    "front-door": 40,
+    "outside-front": 76,
+    "front-in": 102,
+    "garage-door": 197,
+    "garage": 313,
+    "up": 517,
+    "upstairs": 529,
+    "luke-door": 577,
+    "luke": 693,
+    "girls-door": 891,
+    "girls": 979,
+    "laundry-door": 1102,
+    "washer": 1141,
+    "homework": 1251,
+    "hall": 1349,
+    "primary-door": 1394,
+    "desk": 1463,
+    "begin": 1534,
+    "primary": 1650,
+    "closet-door": 1746,
+    "rods": 1812,
+    "bath-door": 1839,
+    "primary-bath": 1915,
+    "main-hall": 2195,
+    "loft": 2363,
+    "kids-bath-door": 2436,
+    "tub": 2532,
+    "down": 2781,
+    "landing": 2815,
+    "powder-door": 2858,
+    "powder": 2915,
+    "dining": 3174,
+    "theater": 3577,
+    "kitchen": 4038,
+    "playroom": 4308,
+    "slider": 4460,
+    "yard": 4606,
+    "porch": 4662,
+    "patio": 4737,
+    "inside-patio": 4782
+  },
+  "roomChanges": [
+    {
+      "name": "Entry",
+      "level": 0,
+      "tick": 0,
+      "x": 9.0,
+      "d": 34.0,
+      "movie": -1
+    },
+    {
+      "name": "Garage",
+      "level": 0,
+      "tick": 197,
+      "x": 11.5,
+      "d": 41.0,
+      "movie": -1
+    },
+    {
+      "name": "Entry",
+      "level": 0,
+      "tick": 416,
+      "x": 11.5,
+      "d": 40.88636,
+      "movie": -1
+    },
+    {
+      "name": "Stairs",
+      "level": 0,
+      "tick": 464,
+      "x": 12.05556,
+      "d": 36.0,
+      "movie": -1
+    },
+    {
+      "name": "Stairs",
+      "level": 1,
+      "tick": 518,
+      "x": 15.5,
+      "d": 36.0,
+      "movie": -1
+    },
+    {
+      "name": "Luke bedroom",
+      "level": 1,
+      "tick": 577,
+      "x": 14.0,
+      "d": 41.0,
+      "movie": -1
+    },
+    {
+      "name": "Stairs",
+      "level": 1,
+      "tick": 796,
+      "x": 14.0,
+      "d": 40.88889,
+      "movie": -1
+    },
+    {
+      "name": "Girls bedroom",
+      "level": 1,
+      "tick": 892,
+      "x": 11.88889,
+      "d": 31.75,
+      "movie": -1
+    },
+    {
+      "name": "Stairs",
+      "level": 1,
+      "tick": 1053,
+      "x": 12.0,
+      "d": 31.75,
+      "movie": -1
+    },
+    {
+      "name": "Laundry",
+      "level": 1,
+      "tick": 1102,
+      "x": 17.0,
+      "d": 30.0,
+      "movie": -1
+    },
+    {
+      "name": "Loft playroom",
+      "level": 1,
+      "tick": 1161,
+      "x": 16.88889,
+      "d": 29.97778,
+      "movie": -1
+    },
+    {
+      "name": "Hall",
+      "level": 1,
+      "tick": 1297,
+      "x": 12.02222,
+      "d": 20.88889,
+      "movie": -1
+    },
+    {
+      "name": "Primary bedroom",
+      "level": 1,
+      "tick": 1395,
+      "x": 12.48889,
+      "d": 10.88889,
+      "movie": -1
+    },
+    {
+      "name": "Walk-in closet",
+      "level": 1,
+      "tick": 1746,
+      "x": 5.5,
+      "d": 11.0,
+      "movie": 282
+    },
+    {
+      "name": "Primary bath",
+      "level": 1,
+      "tick": 1839,
+      "x": 4.5,
+      "d": 15.0,
+      "movie": 375
+    },
+    {
+      "name": "Walk-in closet",
+      "level": 1,
+      "tick": 1948,
+      "x": 4.53704,
+      "d": 14.92593,
+      "movie": 484
+    },
+    {
+      "name": "Primary bedroom",
+      "level": 1,
+      "tick": 1999,
+      "x": 5.5,
+      "d": 10.91765,
+      "movie": 535
+    },
+    {
+      "name": "Hall",
+      "level": 1,
+      "tick": 2115,
+      "x": 12.5,
+      "d": 11.0,
+      "movie": 651
+    },
+    {
+      "name": "Loft playroom",
+      "level": 1,
+      "tick": 2255,
+      "x": 12.0,
+      "d": 21.0,
+      "movie": 791
+    },
+    {
+      "name": "Kids bath",
+      "level": 1,
+      "tick": 2436,
+      "x": 17.0,
+      "d": 24.75,
+      "movie": 972
+    },
+    {
+      "name": "Loft playroom",
+      "level": 1,
+      "tick": 2581,
+      "x": 16.91667,
+      "d": 24.76042,
+      "movie": 1117
+    },
+    {
+      "name": "Stairs",
+      "level": 1,
+      "tick": 2668,
+      "x": 14.76471,
+      "d": 30.03922,
+      "movie": 1204
+    },
+    {
+      "name": "Stairs",
+      "level": 0,
+      "tick": 2782,
+      "x": 15.5,
+      "d": 36.0,
+      "movie": 1318
+    },
+    {
+      "name": "Powder room",
+      "level": 0,
+      "tick": 2858,
+      "x": 19.0,
+      "d": 37.0,
+      "movie": 1394
+    },
+    {
+      "name": "Stairs",
+      "level": 0,
+      "tick": 2940,
+      "x": 18.91837,
+      "d": 36.97959,
+      "movie": 1476
+    },
+    {
+      "name": "Theater room",
+      "level": 0,
+      "tick": 3017,
+      "x": 13.59028,
+      "d": 33.98611,
+      "movie": 1553
+    },
+    {
+      "name": "Dining",
+      "level": 0,
+      "tick": 3050,
+      "x": 11.98611,
+      "d": 31.69444,
+      "movie": 1586
+    },
+    {
+      "name": "Theater room",
+      "level": 0,
+      "tick": 3255,
+      "x": 12.04054,
+      "d": 31.37838,
+      "movie": 1791
+    },
+    {
+      "name": "Dining",
+      "level": 0,
+      "tick": 3836,
+      "x": 11.99107,
+      "d": 26.97322,
+      "movie": 2372
+    },
+    {
+      "name": "Kitchen",
+      "level": 0,
+      "tick": 3934,
+      "x": 6.85803,
+      "d": 20.98765,
+      "movie": 2470
+    },
+    {
+      "name": "Kids playroom",
+      "level": 0,
+      "tick": 4104,
+      "x": 5.03521,
+      "d": 10.42253,
+      "movie": 2640
+    },
+    {
+      "name": "Porch",
+      "level": 0,
+      "tick": 4432,
+      "x": 16.0,
+      "d": 11.25,
+      "movie": 2968
+    },
+    {
+      "name": "Theater room",
+      "level": 0,
+      "tick": 4737,
+      "x": 22.0,
+      "d": 21.0,
+      "movie": -1
+    }
+  ]
+}

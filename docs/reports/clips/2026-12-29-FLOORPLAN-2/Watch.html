@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Home again · Space Dragon</title>
+<style>
+*{box-sizing:border-box}html{color-scheme:dark}body{margin:0;background:#09121e;color:#eff6ff;font:16px/1.45 system-ui,sans-serif}
+main{width:min(1040px,94%);margin:auto;padding:3vh 0}
+header,footer{display:flex;align-items:baseline;gap:.6rem 1.2rem;flex-wrap:wrap;justify-content:space-between}
+small{letter-spacing:.16em;font-weight:700;color:#79e1d4;font-size:.73rem}
+h1{margin:.15rem 0;font-size:clamp(1.5rem,4vw,2.3rem);line-height:1.12;letter-spacing:-.04em}
+p{color:#b8c8d7;margin:.6rem 0}a{color:#8fefe1;text-underline-offset:.2em}
+nav,#moments{display:flex;gap:8px;flex-wrap:wrap;margin:1rem 0}
+button{border:1px solid #344a61;color:inherit;border-radius:.65rem;background:#142338;padding:.65rem .85rem;font:inherit;text-align:left;cursor:pointer}
+nav button{flex:1 1 14rem;display:flex;align-items:center;justify-content:space-between;gap:8px;font-weight:630}
+button span{font:500 .83em/1.2 system-ui,sans-serif;font-variant-numeric:tabular-nums;opacity:.85}
+button[aria-pressed=true]{color:#09222d;background:#90e9dc;border-color:#90e9dc}
+button:hover,button:focus-visible{outline:2px solid #e7bf73;outline-offset:1px}
+video{display:block;width:100%;max-height:63vh;aspect-ratio:16/9;object-fit:contain;background:black;border-radius:.7rem}
+#moments{margin:.85rem 0 .35rem}#moments button{font-size:.91rem;padding:.48rem .76rem}#moments span{margin-right:.52rem;color:#91e4db}
+@media(max-width:550px){main{padding-top:16px}nav{gap:5px}nav button{padding:.47rem .75rem}footer{gap:0}p{font-size:.91rem}}
+</style>
+<main>
+<header><div><small>SPACE DRAGON / FLOORPLAN 02</small><h1>Home again</h1></div><p>29 Dec 2026 · 720p · 60 fps</p></header>
+<nav aria-label="Choose a film">
+<button aria-pressed="true" data-file="FLOORPLAN-house.mp4">House walk <span>0:52</span></button>
+<button aria-pressed="false" data-file="FLOORPLAN-The-Hum-Title-to-crash.mp4">Signal and crash <span>0:59</span></button>
+<button aria-pressed="false" data-file="FLOORPLAN-The-Hum-Map-and-goodnight.mp4">Map and goodnight <span>0:53</span></button>
+</nav>
+<video id="player" controls playsinline preload="metadata" src="FLOORPLAN-house.mp4" aria-label="House walk" poster="sectional.jpg"></video>
+<div id="moments" role="group" aria-label="Jump to a moment"></div>
+<footer><p id="note" aria-live="polite">The house walk is silent. Both story clips have stereo sound.</p><a id="open" href="FLOORPLAN-house.mp4">Open MP4 ↗</a></footer>
+</main>
+<script>
+const player=document.querySelector('video'), note=document.querySelector('#note'), direct=document.querySelector('#open'), chapters=document.querySelector('#moments');
+const choices=[...document.querySelectorAll('nav button')];
+const times=[
+ [[1.7,'Bed and desk'],[22,'Stairs'],[27.5,'Dining'],[33,'Sectional'],[42,'Kitchen'],[45.5,'Corner TV'],[48,'Slider']],
+ [[18.1,'Kitchen opening'],[36.8,'Signal'],[39.8,'Dad’s remote'],[49.3,'Crash']],
+ [[6.9,'Map'],[13.9,'Kitchen view'],[24,'Goodnight'],[32,'Outside']]
+];
+const captions=['The house walk is silent. Both story clips have stereo sound.','Dad raises the remote as the signal takes over the TV.','Look through the opening behind the family as they leave the TV.'];
+function jump(t){player.currentTime=t;player.play().catch(()=>{if(!player.error)note.textContent='Press play to continue.'})}
+function markers(i){
+ chapters.replaceChildren();
+ for(const [t,label] of times[i]){
+  const b=document.createElement('button'), time=document.createElement('span');
+  time.textContent='0:'+String(Math.floor(t)).padStart(2,'0');b.append(time,label);b.onclick=()=>jump(t);chapters.append(b);
+ }
+}
+choices.forEach((b,i)=>b.onclick=()=>{
+ choices.forEach(c=>c.setAttribute('aria-pressed',String(c===b)));
+ if(player.getAttribute('src')!==b.dataset.file){
+  player.removeAttribute('poster');player.src=b.dataset.file;direct.href=b.dataset.file;
+ }
+ player.setAttribute('aria-label',b.firstChild.textContent.trim());note.textContent=captions[i];markers(i);jump(0);
+});
+player.onerror=()=>note.textContent='Keep Watch.html and the three downloaded MP4 files together. You can also open the selected MP4 directly.';
+markers(0);
+</script>
+</html>
