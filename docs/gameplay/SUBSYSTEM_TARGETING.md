@@ -83,9 +83,17 @@ A racer pulls the suit in near the target. The final dock and the return are gui
 
 On the stock drone and racer, Luke folds his legs above the raised rear panel and braces both gloves on the lower deck. His arms move at the elbows as the fighter rolls. The visible pose follows the hull through the turn while the existing spring still controls the flight rules. The large craft uses its separate overhead pose. See the [deck contact measurements](../reports/2026-12-28-quicksilver/README.md#luke-on-the-racer).
 
+## Boarding choreography
+
+The [December 28 direction](../decisions/2026-12-28-boarding-choreography.md) applies in the suited boarding lab. The belly shutters open first. Two grips lower the member, who folds their legs to clear the frame. A second **B** during the lowering stroke reverses it. Once clear, the member flies head first. Boot thrust straightens the legs, a coast relaxes them, and braking spreads the arms for palm thrust. The view follows just above the back, scaled to the suit. The helmet turns up to look ahead. Reduced motion limits the bank and pull reaction.
+
+On the racer the line takes up slack within 70 m. A short burst of closing speed passes through the existing thruster response and stopping limit. The pilot has to match the deck to within 5 m/s before work begins. On the deck Luke braces both hands. When assigned to the large craft he draws the plate lock down on two lines. Releasing **Space** holds the pull until work resumes or the existing help intervenes. The last stroke draws the elbows in, kicks the knees up and releases the lock. Only completed work opens the plate. Luna remains the lab's default saboteur. Use `-largeCraft -lukePlate` in a Windows development player to try Luke's plate yank without editing the scene.
+
+On return, the suit aims below the moving hatch. Its lights turn cyan and both grips extend. The carriage takes over within 40 cm at less than 3.17 m/s relative speed, centres the suit, draws it in and closes. The dragon's chase view resumes.
+
 ## Not yet
 
-- The figure uses the existing boarding suit's poses: fly, crouch and work blend from the beats, but no member-specific animation clips exist. The goo, lines, gauntlets, wedge and scan are a single pulsing placeholder cue.
+- The member poses are procedural. The goo, gauntlets, wedge and scan still share the pulsing seam cue.
 - The member doesn't collide with the hull on the way in; a path round the hull is open.
 - Missiles and breath don't hit the large craft yet.
 - Controller cycling (D-pad left and right) is not bound.

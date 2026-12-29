@@ -12,7 +12,7 @@ namespace SpaceDragon.Dogfight
     public sealed class RumbleState
     {
         public enum Strength { Full, Half, Off }
-        public enum Cue { LaserShot, MissileLaunch, Roll, PerfectRoll, HitTaken, Collision, NearExplosion, Kill, Deploy, Aboard, Disabled }
+        public enum Cue { LaserShot, MissileLaunch, Roll, PerfectRoll, HitTaken, Collision, NearExplosion, Kill, Deploy, Aboard, Disabled, TetherCatch }
 
         /// <summary>Low motor, high motor, seconds. Laser shots are a tick you feel in the fingers, not the palms.</summary>
         public static (float low, float high, float seconds) Shape(Cue cue)
@@ -27,6 +27,7 @@ namespace SpaceDragon.Dogfight
                 case Cue.Collision: return (.85f, .60f, .32f);
                 case Cue.NearExplosion: return (.40f, .25f, .22f);
                 case Cue.Kill: return (.35f, .30f, .20f);
+                case Cue.TetherCatch: return (.7f, .39f, .18f);
                 case Cue.Deploy: return (.35f, .15f, .25f);
                 case Cue.Aboard: return (.25f, .25f, .15f);
                 case Cue.Disabled: return (1f, 1f, .60f);

@@ -38,6 +38,12 @@ namespace SpaceDragon.Dogfight
         {
             craftEnabled = tuning.EnableLargeCraft || LargeCraftRequested;
             if (!craftEnabled) return;
+#if UNITY_STANDALONE_WIN && DEVELOPMENT_BUILD && !UNITY_EDITOR
+            // Preview Luke's wrist-line technique without editing the scene.
+            // The campaign still supplies its own sidekick through CraftSaboteur.
+            if (LargeCraftRequested && System.Array.IndexOf(System.Environment.GetCommandLineArgs(), "-lukePlate") >= 0)
+                tuning.LargeCraftSaboteur = "luke";
+#endif
             if (!tuning.EnableBoarding) tuning.EnableBoarding = true; // The weak spot needs a member. Only the encounter-local copy.
             craftRoot = new GameObject("Large craft / placeholder").transform;
             craftRoot.SetParent(transform, false);
@@ -212,6 +218,17 @@ namespace SpaceDragon.Dogfight
             craftWorkCue.gameObject.SetActive(working);
             if (working)
             {
+                if (PullingPlate)
+                {
+                    // A crossbar on the moving cover. Draw the pin down with
+                    // the lines. Only the confirmed sabotage opens the plate.
+                    float draw = BoardingState.LineStroke(boarding.Progress);
+                    craftWorkCue.SetPositionAndRotation(craftWeakPlate.position +
+                        craftWeakPlate.rotation * new Vector3(0, -.30f - .16f * draw, .23f),
+                        craftWeakPlate.rotation * Quaternion.Euler(-35 * draw, 0, 0));
+                    craftWorkCue.localScale = new Vector3(.36f, .083f, .10f);
+                    return;
+                }
                 var target = largeCraft.BoardingTarget(boarding.TargetId);
                 float pulse = ReducedMotion ? .5f : .5f + .5f * Mathf.Sin(sabotageBeats.Stroke * Mathf.PI * 2);
                 // The old cue was buried inside the gold. Keep it on the outer seam.

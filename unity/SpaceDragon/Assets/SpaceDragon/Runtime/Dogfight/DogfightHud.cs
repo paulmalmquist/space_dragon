@@ -113,7 +113,7 @@ namespace SpaceDragon.Dogfight
         void DrawMemberFlight()
         {
             var member = encounter.Boarding;
-            bool home = member.Phase == BoardingPhase.Returning;
+            bool home = member.Phase == BoardingPhase.Returning || member.Phase == BoardingPhase.Boarding;
             bool working = member.Phase == BoardingPhase.Dismantling;
             bool landing = member.Phase == BoardingPhase.Docking;
             string mode = home ? "RETURNING" : working ? "SABOTAGE" : landing ? "LANDING" :
