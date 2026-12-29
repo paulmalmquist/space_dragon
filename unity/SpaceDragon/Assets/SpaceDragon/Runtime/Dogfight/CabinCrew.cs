@@ -32,8 +32,9 @@ namespace SpaceDragon.Dogfight
             shadows.Begin();
             for (int i=0;i<people.Length;i++)
             {
-                bool hidden=i==1 && (atShield || game.Shield.Role==MariaRole.Absent);
-                float value=game.Tactics.GetHealth(i==3 ? DragonSystem.Propulsion : i==4 ? DragonSystem.Weapons : DragonSystem.Hull);
+                var post=CrewPost.Posts[i];
+                bool hidden=post.Standing && (atShield || game.Shield.Role==MariaRole.Absent);
+                float value=game.Tactics.GetHealth(post.Health);
                 if (!people[i].Show(!hidden,eye,dt,clock,game.Shield.AugmentLeft,game.CabinHit,value,reduced)) continue;
                 people[i].Cast(shadows);
                 Count++;
@@ -94,7 +95,7 @@ namespace SpaceDragon.Dogfight
                 bind=new Quaternion[body.Length];
                 for (int i=0;i<body.Length;i++) bind[i]=body[i].rotation;
                 actor.Root.localRotation=facing;
-                if (!post.Standing) panel=new CrewDisplay(parent,post,index);
+                if (!post.Standing) panel=new CrewDisplay(parent,post);
             }
 
             void Plant(CabinLimb boot,int side)
@@ -127,7 +128,7 @@ namespace SpaceDragon.Dogfight
                 brace=Mathf.Lerp(brace,hit,1-Mathf.Exp(-dt*11));
                 pressure=Mathf.MoveTowards(pressure,remaining>0 ? 1 : 0,dt*2.6f);
                 float hold=CrewMotion.Ease(pressure);
-                CrewStroke a=CrewMotion.Hand(index,true,time,hold), b=CrewMotion.Hand(index,false,time,hold);
+                CrewStroke a=CrewMotion.Hand(post,true,time,hold), b=CrewMotion.Hand(post,false,time,hold);
                 panel?.Tick(time,a,b,health);
 
                 // The upper body follows a reach, while hands stay registered
@@ -194,15 +195,16 @@ namespace SpaceDragon.Dogfight
                 float hello=nearby && notice>.18f && notice<1.4f ? 1 : 0;
                 attention=Mathf.SmoothDamp(attention,hello,ref attentionSpeed,.24f,4,dt);
                 float follow=attention*intensity*(1-hold);
-                float glance=Mathf.Repeat(time+index*1.46f-(post.Standing ? .55f : 0),6.37f+.31f*index);
+                int offset=(int)post.Console;
+                float glance=Mathf.Repeat(time+offset*1.46f-(post.Standing ? .55f : 0),6.37f+.31f*offset);
                 float read=CrewMotion.Ease((glance-3.38f)/.57f)*(1-CrewMotion.Ease((glance-5.32f)/.58f));
                 bool toLeft=Mathf.Sin(.99f*time+phase)>0;
                 // Acquire the next key before reaching it.
-                var stroke=CrewMotion.Hand(index,toLeft,time+.21f,hold);
+                var stroke=CrewMotion.Hand(post,toLeft,time+.21f,hold);
                 float focus=Mathf.Lerp(-1,1,CrewMotion.Ease(.5f+Mathf.Sin(.99f*time+phase)));
                 float yaw=-focus*(8+37*Mathf.Abs(stroke.Key.x));
                 float down=post.Standing ? 29 : post.Pilot ? 23 : 26;
-                yaw=Mathf.Lerp(yaw,post.Standing ? 0 : (index%2==0 ? 24 : -24),read);
+                yaw=Mathf.Lerp(yaw,post.Standing ? 0 : (offset%2==0 ? 24 : -24),read);
                 // A side check along the hatch during a lull. Turning only
                 // the head allows Maria to keep both hands at the relay.
                 float overShoulder=post.Standing ? read*(1-hold)*intensity : 0;
@@ -223,7 +225,7 @@ namespace SpaceDragon.Dogfight
                 float gazeX=Mathf.Clamp(target.x+scan*.29f*read*(1-follow),-.8f,.8f);
                 float gazeY=Mathf.Clamp(target.y-.59f*(1-read)*(1-follow),-.82f,.75f);
                 eyes=Vector2.SmoothDamp(eyes,new Vector2(gazeX,gazeY),ref eyeVelocity,FamilyMotion.EyeResponse,12,dt);
-                float l=CrewMotion.Blink(time,index,0),r=CrewMotion.Blink(time,index,.009f);
+                float l=CrewMotion.Blink(time,post,0),r=CrewMotion.Blink(time,post,.009f);
                 float open=FamilyMotion.Openness(l,r);
                 actor.Shape("blinkL",l);
                 actor.Shape("blinkR",r);

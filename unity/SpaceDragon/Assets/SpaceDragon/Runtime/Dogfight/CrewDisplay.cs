@@ -14,15 +14,15 @@ namespace SpaceDragon.Dogfight
         readonly Mesh glass;
         readonly Material ink;
         readonly GameObject panel;
-        readonly int index;
+        readonly CrewConsole console;
         readonly Color32 accent, white=new Color32(204,246,255,255);
         int tick=-1;
 
-        public CrewDisplay(Transform parent,CrewPost post,int index)
+        public CrewDisplay(Transform parent,CrewPost post)
         {
-            this.index=index;
-            accent=index==0 ? new Color32(61,192,247,255) : index==2 ? new Color32(66,255,199,255)
-                : index==3 ? new Color32(255,177,69,255) : new Color32(143,169,255,255);
+            console=post.Console;
+            accent=console==CrewConsole.Pilot ? new Color32(61,192,247,255) : console==CrewConsole.Scanner ? new Color32(66,255,199,255)
+                : console==CrewConsole.Propulsion ? new Color32(255,177,69,255) : new Color32(143,169,255,255);
             image=new Texture2D(Width,Height,TextureFormat.RGBA32,false) { name=post.Id+" / telemetry",wrapMode=TextureWrapMode.Clamp };
             ink=new Material(Shader.Find("Universal Render Pipeline/Lit"));
             ink.SetColor("_BaseColor",Color.black);
@@ -88,7 +88,7 @@ namespace SpaceDragon.Dogfight
             }
             Mark(98,6,60,3,dim);
             Mark(98,6,Mathf.RoundToInt(60*Mathf.Clamp01(health/100)),3,health<35 ? new Color32(255,66,31,255) : accent);
-            if (index==3)
+            if (console==CrewConsole.Propulsion)
             {
                 for (int i=0;i<9;i++)
                 {
@@ -100,7 +100,7 @@ namespace SpaceDragon.Dogfight
             else
             {
                 Ring(28,48);
-                if (index==2)
+                if (console==CrewConsole.Scanner)
                 {
                     Ring(16,27);
                     for (int i=3;i<27;i++)
@@ -111,7 +111,7 @@ namespace SpaceDragon.Dogfight
                     int dy=(int)(Mathf.Sin(time*1.4f)*6);
                     Mark(105,49+dy,46,2,accent);
                     Mark(126,37,4,26,white);
-                    if (index==4) Ring(12,30);
+                    if (console==CrewConsole.Weapons) Ring(12,30);
                 }
             }
             image.SetPixels32(cells);

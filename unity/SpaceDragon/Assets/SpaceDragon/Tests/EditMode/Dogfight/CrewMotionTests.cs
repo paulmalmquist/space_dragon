@@ -1,10 +1,32 @@
 using NUnit.Framework;
+using SpaceDragon.Family;
 using UnityEngine;
 
 namespace SpaceDragon.Dogfight.Tests
 {
     public class CrewMotionTests
     {
+        [Test]
+        public void ReorderedRosterKeepsEachOperatorsStationAndActions()
+        {
+            var roster=(CrewPost[])CrewPost.Posts.Clone();
+            System.Array.Reverse(roster);
+            foreach (var post in roster)
+            {
+                var member=FamilyMember.ById[post.Id];
+                Assert.That(post.Member,Is.SameAs(member));
+                Assert.That(post.Standing,Is.EqualTo(post.Id=="maria"));
+                Assert.That(post.Pilot,Is.EqualTo(post.Id=="paul"));
+                Assert.That(post.Health,Is.EqualTo(post.Id=="luna" ? DragonSystem.Propulsion :
+                    post.Id=="luke" ? DragonSystem.Weapons : DragonSystem.Hull));
+                var key=CrewMotion.Hand(post,true,2.7f,1);
+                if (post.Standing) Assert.That(key.Key.x,Is.EqualTo(-.21f).Within(.0001f));
+                else Assert.That(Mathf.Abs(key.Key.x),Is.LessThan(.20f));
+                for (int t=0;t<150;t++)
+                    Assert.That(CrewMotion.Blink(t/20f,post,0),Is.EqualTo(FamilyMotion.Lid(member.Motion.BlinkAge(t/20f))));
+            }
+        }
+
         [TestCase(30)]
         [TestCase(60)]
         [TestCase(120)]
@@ -19,7 +41,7 @@ namespace SpaceDragon.Dogfight.Tests
                 Vector3 previous=Vector3.zero;
                 for (int f=0;f<45*hz;f++)
                 {
-                    var s=CrewMotion.Hand(i,j==0,f/(float)hz,0);
+                    var s=CrewMotion.Hand(post,j==0,f/(float)hz,0);
                     excursion=Mathf.Max(excursion,s.Lift);
                     min=Mathf.Min(min,s.Lift);
                     Vector3 p=post.Touch(s.Key)+post.Normal*(post.Scale*s.Lift);
@@ -37,11 +59,11 @@ namespace SpaceDragon.Dogfight.Tests
         [Test]
         public void MariaTouchesTheFlatLensInsideEachMetalRim()
         {
-            var post=CrewPost.Posts[1];
+            var post=System.Array.Find(CrewPost.Posts,p=>p.Id=="maria");
             for (int i=0;i<3000;i++)
             for (int j=0;j<2;j++)
             {
-                var key=CrewMotion.Hand(1,j==0,i/60f,0).Key;
+                var key=CrewMotion.Hand(post,j==0,i/60f,0).Key;
                 var centre=new Vector2(j==0 ? -.225f : .225f,.01f);
                 Assert.That((key-centre).magnitude,Is.LessThan(.053f));
                 Assert.That(post.Touch(key).y,Is.EqualTo(1.38f-.617f+CrewPost.PadTop).Within(.0001f));
@@ -51,11 +73,11 @@ namespace SpaceDragon.Dogfight.Tests
         [Test]
         public void ShieldHoldsBothPadsThroughoutAugment()
         {
-            var maria=CrewPost.Posts[1];
+            var maria=System.Array.Find(CrewPost.Posts,p=>p.Id=="maria");
             for (int i=0;i<360;i++)
             for (int j=0;j<2;j++)
             {
-                var hand=CrewMotion.Hand(1,j==0,i/60f,1);
+                var hand=CrewMotion.Hand(maria,j==0,i/60f,1);
                 Assert.That(hand.Pressure,Is.EqualTo(1));
                 Assert.That(hand.Lift,Is.Zero);
                 var p=maria.Touch(hand.Key);
@@ -72,7 +94,7 @@ namespace SpaceDragon.Dogfight.Tests
             {
                 int together=0;
                 for(int member=0;member<5;member++)
-                    if (CrewMotion.Blink(frame/60f,member,0)>.95f && CrewMotion.Blink(frame/60f,member,.009f)>.95f)
+                    if (CrewMotion.Blink(frame/60f,CrewPost.Posts[member],0)>.95f && CrewMotion.Blink(frame/60f,CrewPost.Posts[member],.009f)>.95f)
                     {
                         ++together;
                         ++closed[member];
