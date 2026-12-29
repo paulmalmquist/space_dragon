@@ -100,11 +100,13 @@ namespace SpaceDragon.Dogfight
             if (step != 0 && largeCraft.Cycle(step)) sound.PlayLockStart();
         }
 
+        string CraftSaboteur => string.IsNullOrWhiteSpace(PartySidekickId) ? tuning.LargeCraftSaboteur : PartySidekickId;
+
         /// <summary>Send the lab's saboteur (or the party's sidekick) to the picked weak spot, at their own pace.</summary>
         bool TryDeployToCraft()
         {
             if (!CraftSabotageReady) return false;
-            string member = string.IsNullOrWhiteSpace(PartySidekickId) ? tuning.LargeCraftSaboteur : PartySidekickId;
+            string member = CraftSaboteur;
             var style = SabotageStyle.For(member);
             if (!boarding.Deploy(member, LargeCraftState.BoardingId(largeCraft.SelectedId), BoardingDragon.From(Flight), style.WorkScale)) return false;
             sabotageBeats.Reset();
@@ -198,7 +200,7 @@ namespace SpaceDragon.Dogfight
                     craftPlateOpen = goal + (offset + carry * h) * decay; craftPlateRate = (craftPlateRate - w * carry * h) * decay;
                 }
                 // The plate swings down and aft, clear of the gold.
-                craftWeakPlate.localPosition = weak.Local + weak.Normal * (weak.Radius + .3f + 1.6f * craftPlateOpen) + Vector3.back * 3.2f * craftPlateOpen;
+                craftWeakPlate.localPosition = weak.Local + weak.Normal * (weak.Radius + .3f + .6f * craftPlateOpen) + Vector3.back * 4f * craftPlateOpen;
                 craftWeakPlate.localRotation = Quaternion.Euler(-70 * craftPlateOpen, 0, 0);
             }
             bool run = CraftRun;
@@ -210,8 +212,10 @@ namespace SpaceDragon.Dogfight
             {
                 var target = largeCraft.BoardingTarget(boarding.TargetId);
                 float pulse = ReducedMotion ? .5f : .5f + .5f * Mathf.Sin(sabotageBeats.Stroke * Mathf.PI * 2);
-                craftWorkCue.position = target.Position + target.Rotation * (target.LatchOffset * .55f);
-                craftWorkCue.localScale = Vector3.one * Mathf.Lerp(.6f, 1.2f, pulse) * sabotageBeats.Work;
+                // The old cue was buried inside the gold. Keep it on the outer seam.
+                craftWorkCue.SetPositionAndRotation(target.Position + target.Rotation *
+                    (target.LatchOffset + new Vector3(0, -.065f, .085f)), target.Rotation);
+                craftWorkCue.localScale = new Vector3(.45f, .085f, .13f) * (Mathf.Lerp(.82f, 1.14f, pulse) * sabotageBeats.Work);
             }
         }
 

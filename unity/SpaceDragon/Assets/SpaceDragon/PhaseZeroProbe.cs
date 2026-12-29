@@ -51,7 +51,7 @@ namespace SpaceDragon.Review
             // LaunchLab's native VideoPlayer runs on actual media time.
             p.run.fixedStep = p.run.recording && Array.IndexOf(args, "launch") < 0;
             int route = Array.IndexOf(args, "-phase0Route");
-            if (route >= 0 && route + 1 < args.Length && args[route + 1] == "boarding")
+            if (route >= 0 && route + 1 < args.Length && (args[route + 1] == "boarding" || args[route + 1] == "sabotage"))
             {
                 p.run.pictureFps = 60;
                 if (p.run.fixedStep)

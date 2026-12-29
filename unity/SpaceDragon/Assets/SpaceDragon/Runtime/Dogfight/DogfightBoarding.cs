@@ -13,11 +13,11 @@ namespace SpaceDragon.Dogfight
         readonly System.Collections.Generic.Dictionary<string, BoardingSuitFigure> boardingFigures =
             new System.Collections.Generic.Dictionary<string, BoardingSuitFigure>(System.StringComparer.OrdinalIgnoreCase);
         BoardingSuitFigure boardingFigure;
-        float boardingLean;
+        float boardingLean, overheadReach;
 
         /// <summary>
         /// On by default: the member who leaves the dragon wears chapter one's suit (BoardingSuitFigure)
-        /// under the placeholder helmet. <c>-boardingCapsule</c> brings back the plain capsule stand-in,
+        /// with a closed workshop helmet in the large craft lab. <c>-boardingCapsule</c> brings back the plain capsule stand-in,
         /// which also stays whenever the suit files are missing.
         /// </summary>
 #if UNITY_WEBGL && !UNITY_EDITOR
@@ -60,7 +60,7 @@ namespace SpaceDragon.Dogfight
             boardingSuit.gameObject.SetActive(false);
             boardingPlaceholder = new GameObject("Boarding suit / placeholder").transform;
             boardingPlaceholder.SetParent(boardingSuit, false);
-            // The helmet stays a placeholder until Paul picks one from the helmet workshop.
+            // Retain the old helmet for the switch-off comparison and capsule diagnostic.
             boardingHelmet = new GameObject("Boarding helmet / placeholder").transform;
             boardingHelmet.SetParent(boardingSuit, false);
             boardingPivot = new GameObject("Boarding suit / lean").transform;
@@ -84,6 +84,8 @@ namespace SpaceDragon.Dogfight
             Part("Helmet", PrimitiveType.Sphere, Vector3.one, Vector3.zero, shell, boardingHelmet);
             Part("Visor", PrimitiveType.Sphere, new Vector3(1.02f, .63f, .78f), new Vector3(0, .02f, .2f), glass, boardingHelmet);
             ShowCapsule();
+            // Cache the selected suit during setup so its first deployment does no asset loading.
+            if (craftEnabled) WearSuit(CraftSaboteur);
             WearSuit("luke");
         }
 
@@ -91,6 +93,7 @@ namespace SpaceDragon.Dogfight
         void ShowCapsule()
         {
             boardingFigure = null;
+            boardingHelmet.gameObject.SetActive(true);
             boardingPlaceholder.gameObject.SetActive(true);
             boardingPivot.gameObject.SetActive(false);
             boardingHelmet.localPosition = Vector3.up * .61f;
@@ -107,7 +110,7 @@ namespace SpaceDragon.Dogfight
                 figure = null;
                 if (BoardingSuitFigure.Available(member))
                 {
-                    try { figure = new BoardingSuitFigure(member, boardingPivot, RockMaterial); }
+                    try { figure = new BoardingSuitFigure(member, boardingPivot, RockMaterial, craftEnabled); }
                     catch (System.Exception problem) { Debug.LogWarning("Boarding keeps the capsule; the " + member + " suit didn't load: " + problem.Message, this); }
                 }
                 boardingFigures[member] = figure;
@@ -115,6 +118,8 @@ namespace SpaceDragon.Dogfight
             if (figure == null) { ShowCapsule(); return; }
             foreach (var other in boardingFigures.Values) if (other != null) other.root.gameObject.SetActive(other == figure);
             boardingFigure = figure;
+            boardingHelmet.gameObject.SetActive(figure.Helmet == null);
+            if (figure.Helmet != null) craftWorkCue.GetComponent<Renderer>().sharedMaterial = figure.SeamLight;
             boardingPlaceholder.gameObject.SetActive(false);
             boardingPivot.gameObject.SetActive(true);
             // Hips at the middle the capsule used, so the latch and hatch offsets still fit.
@@ -129,6 +134,7 @@ namespace SpaceDragon.Dogfight
             if (!tuning.EnableBoarding) return;
             if (OldBoardingMotion) tuning.Boarding.BrakeEarly = false; // Only the encounter-local copy.
             boarding = new BoardingState(tuning.Boarding);
+            overheadReach = 0;
             boardingCamera = new BoardingCameraState { CalmSwing = !OldBoardingMotion };
             boardingPlace = new BoardingSuitPlace();
             boardingInput = default;
@@ -229,12 +235,35 @@ namespace SpaceDragon.Dogfight
             else if (CraftLatch(out Vector3 craftLatch, out Quaternion craftRotation)) { latch = craftLatch; fighter = craftRotation; }
             boardingPlace.Tick(dt, boarding, playerRoot.position + playerRoot.rotation * boarding.Tuning.HatchOffset, latch, fighter, snap);
             Vector3 shown = boardingPlace.Position;
-            boardingCamera.Tick(dt, chaseCamera, boarding, snap, ReducedMotion, shown);
             if (boardingSuit.gameObject.activeSelf != boarding.Outside)
             {
                 if (boarding.Outside) WearSuit(boarding.Member);
                 boardingSuit.gameObject.SetActive(boarding.Outside);
             }
+            // The state tracks the latch. The displayed hips hang below the
+            // plate, leaving room for the helmet and two raised hands.
+            Vector3? seat = null;
+            bool dressed = boarding.Outside && boardingFigure?.Helmet != null;
+            bool overhead = dressed && CraftRun && (boarding.Phase == BoardingPhase.Docking || latch.HasValue);
+            float reach = overhead ? 1 : 0;
+            overheadReach = snap || !dressed ? reach : Mathf.MoveTowards(overheadReach, reach, dt * (overhead ? 3 : 1.7f));
+            if (dressed)
+            {
+                float height = boardingFigure.height;
+                float lift = Mathf.SmoothStep(0, 1, overheadReach);
+                shown += Vector3.down * ((height * .69f + .065f) * lift);
+                // Ease in on the same rate-limited orbit as the normal follow camera.
+                // Keep the seat below the belly, or above the moving racer's deck.
+                if (CraftRun && boarding.Phase != BoardingPhase.Returning && boarding.Phase != BoardingPhase.Boarding)
+                {
+                    float gap = Vector3.Distance(largeCraft.World(largeCraft.WeakSpot), shown);
+                    if (gap < 78)
+                        seat = largeCraft.Rotation * new Vector3(1.46f, -.91f, 1.83f) * height;
+                }
+                else if (boarding.Tethered && (boarding.Phase == BoardingPhase.Docking || attached != null))
+                    seat = boardingPlace.Rotation * new Vector3(1.47f, .52f, 1.48f) * height;
+            }
+            boardingCamera.Tick(dt, chaseCamera, boarding, snap, ReducedMotion, shown, seat);
             if (boarding.Outside)
             {
                 boardingSuit.SetPositionAndRotation(shown, boardingPlace.Rotation);
@@ -267,11 +296,13 @@ namespace SpaceDragon.Dogfight
                 fly = sabotageBeats.Fly > .5f;
                 work = sabotageBeats.Beat == SabotageBeat.Sabotage;
             }
+            lean = Mathf.Lerp(lean, -12, overheadReach);
             boardingLean = snap ? lean : Mathf.Lerp(boardingLean, lean, 1 - Mathf.Exp(-5 * dt));
             boardingPivot.localRotation = Quaternion.Euler(boardingLean, 0, 0);
-            boardingFigure.Pose(fly, work, snap ? 1 : dt, ReducedMotion);
+            boardingFigure.Pose(fly, work, snap ? 1 : dt, ReducedMotion, overheadReach, sabotageBeats.Stroke);
             boardingFigure.Glow(dt, ReducedMotion);
-            boardingHelmet.SetPositionAndRotation(boardingFigure.HeadCentre, boardingPivot.rotation);
+            Transform helmet = boardingFigure.Helmet?.Root ?? boardingHelmet;
+            helmet.SetPositionAndRotation(boardingFigure.HeadCentre, boardingPivot.rotation);
         }
     }
 }
