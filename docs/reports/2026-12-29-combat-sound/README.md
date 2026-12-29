@@ -233,3 +233,86 @@ The Town Drive's breeze and air now use the credited Flixberry wind (CC BY 4.0; 
 
 The contact download also brought two long park WAVs (about 160 MB) into Git LFS on the working branch. The unused birds one was removed and the wind one is kept only as its Ogg copy; neither WAV is in `build/together`.
 
+## Lenovo, prompt 28
+
+**KLAXON · December 29, 2026.** [Watch the 45.5 s reel](https://github.com/paulmalmquist/space_dragon/raw/lenovo/results/docs/reports/clips/2026-12-29-KLAXON-71492b1/KLAXON.mp4). The three scenes are Town Drive at 0 s, Dogfight at 12.5 s and The Hum at 32.5 s. This film shows the recorded designs. The earlier [SALVO review](#lenovo) remains the prompt 27 reference. Its completion note directs the next review to [prompt 28](../../plans/astra/28-new-sounds-on-the-lenovo.md).
+
+**IMPLEMENTED** in `d98a9869` on `lenovo/klaxon` for `build/together`. The sound review started at `2b3baeac` and incorporated CANOPY at `531d8fa7`. KLAXON identifies the recording session. The sole new Windows export was the combined CANOPY build, stamped `71492b13`, with gameplay matching `9aa99652`. The gameplay and camera work and its live timings are in the [CANOPY receipt](../2026-12-29-canopy/README.md). The development recordings use scripted inputs or a recorded input stream. The game mix was captured digitally. AI listening notes are provisional. Headphones, speakers and human review remain **NOT TESTED**.
+
+### Dogfight
+
+**VERIFIED** in Unity 6000.6.7f1 after the shared camera correction. The first completed EditMode run had one failure on hatch departure at 240 Hz. The repeat passed all 628 cases including seven CombatSoundRulesTests and four GooPressureTests. The combined managed suite passed 567/567. The 17 open audio tests passed, including headers, hashes, peak and loop bounds, credits and the story pack. The audio tests include a new check for surges within the road loops.
+
+**REVIEWED** via the Editor’s **Audition the combat set** command in Play Mode. The live listener recorded all 32 labels over 60.523 s at 48 kHz stereo. Both channels peaked at 0.2413. Pause, mute and reset each stopped three active sound voices. The four controlled enemy spawns were a separate check with the existing development fixture. Times in this table refer to the Editor’s capture.
+
+| Cue | Start | Grade | Listening note |
+| --- | ---: | --- | --- |
+| `cockpit-caution` | 43.904 | A | Light descending pair. Clearly separated from the sharper missile warning. |
+| `cockpit-critical` | 45.419 | A | The two lower, longer notes stay identifiable through a burst of fire. |
+| `cockpit-incoming` | 46.933 | A | Bright double chirp with a gap between calls. Cuts through the laser cleanly. |
+| `cockpit-hull` | 48.427 | A | Coarse rising two-part rasp. Hard to mistake for any of the three panel tones. |
+| `lock-tone` | 49.963 | B | The single dry tap is readable alone and easy to miss under an arrival. |
+| `lock-confirmed` | 51.456 | A | A high rising answer. Clear in the individual spawns. The missile alarm followed almost immediately in the fight. |
+| `arrive-fighter` | 52.971 | B | Short, rounded engine pass. The least separated from the continuous engine bed. |
+| `arrive-racer` | 54.485 | A | Quick chattering zip. The short duration makes the fast ship easy to distinguish. |
+| `arrive-grappler` | 56.000 | A | A steady pitched pull ends with a distinct clamp. |
+| `arrive-gunship` | 57.515 | A | Broad low surge and longer exhaust tail. The heaviest arrival. |
+
+The separate roles pass triggered fighter, racer, grappler and gunship at 1, 5, 9 and 13 s. The combat run replayed the SALVO controls for 7,200 60 Hz simulation frames on each setting, including a propulsion repair at 8.00 s. The Windows observer used CANOPY’s own Unity resources. It logged all 32 cues on and zero by design with `-dogfightOldCombatSound`. The warning log first shows incoming at 36.05 s, caution at 44.07 s, critical at 56.08 s and hull emergency at 80.50 s. Ongoing incoming warnings are separated by 29 simulation frames, 0.483 s.
+
+| Live Windows pilot, Ultra 1280 × 720 D3D11, Radeon Graphics | Median ms | p95 ms | Worst ms | Over 33 ms |
+| --- | ---: | ---: | ---: | ---: |
+| SALVO first minute | 16.669 | 17.031 | 17.696 | 0 |
+| SALVO repeat | 16.667 | 17.031 | 18.461 | 0 |
+| CANOPY chase | 16.668 | 17.433 | 21.945 | 0 |
+| CANOPY cockpit | 16.680 | 17.560 | 21.669 | 0 |
+
+The 3,599-frame CANOPY runs each lasted 60 s and used a different flight path from SALVO. The camera, graphics and cues also differ. The comparison cannot isolate sound cost. These timings exclude the fixed-step recordings. The unmodified CANOPY player also completed Luna’s pressure sabotage in one window with a 0.0775 m peak latch error, 19.60 ms worst active frame and no audio warning.
+
+### Town Drive
+
+**REVIEWED** through the first school pickup. The van sounds like a real car now. The belt and door give the clearest sense of getting inside, while the narrator partly masks the latch and starter. The old switches gave the steps and door a similar soft thud and the drive a constant hiss.
+
+| Route time | What came through |
+| --- | --- |
+| 1.13–3.80 s, then 4.13–13.13 s | Nine distinct hard tile taps followed by 28 heavier, gritty steps. The outdoor breeze is audible without covering the guide. |
+| 13.47–15.90 s | Driver latch under the boarding prompt. Belt pulls at 15.17 and ends with a distinct click, door shuts at 15.73, starter catches at 15.90 as the next instruction begins. Breeze gain falls from 0.180 outside to 0.033 with the door shut. |
+| 20–23.17 s | The motor rises naturally as the van begins moving and reaches the street. At 3.45 m/s the motor pitch is 1.70×, tyres 0.029 and air 0.0023. At 20.12 m/s at 80 s they are 2.29×, 0.116 and 0.079. No obvious pulse from the motor. |
+| 72–82 s | Traffic draws near and recedes. The loudest passing source changes from right to left, reaching gain 0.067 at 77.30 s. The cabin keeps it soft at 1,100 Hz cutoff. No open-door pass occurred. |
+| 85–115 s | A repeated low swell and a brighter gust were obvious at steady speed. After the edits there is a little wind variation and much less rhythmic surging. |
+| 179.17–261.67 s | Groceries, garden stop at 216.10, school arrival at 247.67 and both passengers secured at 261.67. The buckle prompt stays intelligible. |
+
+**VERIFIED** with the narrator in all three 263.67 s runs at 30 Hz. The original recordings, `-townDriveOldSound` and revised recordings loaded 11, zero and 11 effects. The speed, filter and level traces matched byte for byte, with zero clipped samples. The original and revised peaks were 0.5321 against 0.5285 for the fallback.
+
+Changed the `tires-loop` and `air-loop` recipes in `prepare_drive.py`. Each mixes three offset stretches of its existing recording, preserving length, crossfade and target RMS. The new high-pass on tyres reduces passing-engine rumble and the wind low-pass softens the whistle. Standard deviation of 200 ms stereo RMS readings on the same 30 s cruise dropped from 0.985 to 0.331 dB, compared with 0.318 dB for the fallback. Average RMS changed from −35.68 to −35.55 dBFS.
+
+### First Contact and The Hum
+
+**REVIEWED** the direct First Contact walk with and without `-contactOldSound`, then took a detour in both to cover grass and the classroom. In the direct recorded run, the house has a low bed and a hint of birds. At 2.18 s the pod gives a solid, short thump with a metallic edge. Tile taps run from 4.35 to 6.57 s. Approach at 6.78 s is a low swell, less tonal than before. The opening at 7.40 s is easy to hear. Outside, the birds sit over the breeze.
+
+The recorded grass step was 6.05 dB stronger than tile in the source files and stood out sharply. Halved the gain of that recording alone in `ContactSound`. The fallback is unchanged. On the repeat the change to a softer crunch at 8.04–11.26 s is distinct from the tile without the earlier jump. The four blocks at 33.51, 36.78, 38.40 and 40.04 s sound wooden, with a short rattle and different pitches. All seven recordings loaded, zero on the fallback. No clipping in the detour.
+
+**VERIFIED** The Hum through day two, 337.8 s of game audio. Played the same events against the previous pack from `45a02a60` in a parallel mixer. All 177 entries kept their offsets, durations and channel counts. All 155 entries outside the 22 replacements, including music and voices, were byte-identical. The existing peak limits leave the fence about 2.94 dB below its earlier mono RMS. Only the streak waveform in the current pack changed in KLAXON.
+
+| Time | Listening notes |
+| --- | --- |
+| 2–19 s | Quiet room under the count and four takes of a wooden knock as the tower goes up. |
+| 33.02–34.00 s | The approach now sweeps across before the impact. A heavy hit, a separate fence knock and falling blocks give way to clear dialogue. |
+| 45.12–54 s | The night bed rises. Crickets have more detail than the old thin trill and leave space for “It’s glowing.” |
+| 92.37–102.08 s | The creak reads more as a short snag than a prolonged squeak. The panel clacks at 95.17 s, partly under the score. The vent at 102.08 s has a clear steam sound. |
+| 190.37–202.22 s | Two short jets replace the old boom at ignition. The sustained flame and wind build under speech with no obvious seam. |
+| 281.62 s | Five simultaneous grass triggers read as a single landing crunch. The Hum’s tile takes were reviewed individually. No tile trigger occurred during this run. |
+
+The original 5.66 s `streak` had its main rush after the 0.95 s descent, overlapping the next line. Reworked `prepare_story.py` to crossfade two pitched portions of the same whoosh from left to right. The slot stays the same size. Decoded mono RMS was −24.39 dBFS. About 99.99% of stereo energy now precedes impact, up from 2.12%. The simultaneous fence and landing peaked at 1.063, so the room’s `whump` call now uses 0.9 gain. The repeated 13 s pod window peaked at 0.978 with zero overs. Four channel samples still exceed full scale elsewhere in the chapter at 163.63 and 188.10 s, peak 1.026. Those are outside the landing and the delivered film. Leave the separate proposed Day 1 treatment under SD-189 open.
+
+### Capture and checks
+
+- **[KLAXON on lenovo/results](https://github.com/paulmalmquist/space_dragon/tree/4074e301/docs/reports/clips/2026-12-29-KLAXON-71492b1)** · `4074e301` · 2,730 frames, 1280 × 720 at 60 fps, stereo AAC at 48 kHz. The fighter arrives at 12.50 s. After the cut into the fight, incoming starts at 17.52 s and caution at 25.53 s. Critical and hull are in the longer runs. The pod hits at 35.53 s. The film uses game audio, review captions and short fades at scene cuts. SHA-256 `ba0029587e1c7a70b12bcb00de6534d0f97319836ab825da11e0fcf0412a8d86`.
+- The combined Dogfight build supplied the working player and resources. The Town, First Contact and Hum recordings use isolated PALMETTO `a644fb24` Windows copies with locally compiled observers, updated game code and loose resources. An initial Town take had a rear-view component serialization mismatch. It was discarded and the scene’s original rear-view component retained for the repeats. No second Unity export. The final non-Dogfight changes await the next normal bundled build.
+- The recorded runs had no Dogfight combat sound or Town Drive sound warning. Hum logged existing mesh index-buffer warnings. The other player exports, physical controls, WebGL, hardware listening and human play remain **NOT TESTED** in this review.
+- The three changed effects were regenerated through the workshop functions using FFmpeg 9.1 with SoXR, the original sources and the repository ADPCM encoder compiled for binary Windows I/O. Existing unrelated waveforms and receipt rows were retained. No direct PCM edits. See the [drive credits](../../../assets/source/audio/open-drive/README.md) and [opening credits](../../../assets/source/audio/open-contact/README.md).
+- The local **Space Dragon Sound** viewer in Downloads passed Edge playback and seeking for both films in H.264 MP4 and VP9 WebM, the 32-cue WAV jump and the link to the separate BLOOM viewer. Local measurements and recordings are under `sd-slingshot/artifacts/klaxon`.
+
+### Tracking updates
+
+SD-187 and DF-32 can record prompt 28 as reviewed in captured Windows audio. [SOUND_LIST](../../plans/SOUND_LIST.md) has provisional grades. Keep the human listening column open. Next, listen for the starter under speech, the fighter beside the motor and the panel under music on the Lenovo speakers and headphones. The proposed SD-189 landing, unconnected combat hooks and garden center effects remain separate.
