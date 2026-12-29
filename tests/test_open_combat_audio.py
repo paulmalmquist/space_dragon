@@ -32,7 +32,7 @@ class OpenCombatAudioTest(unittest.TestCase):
 
     def test_every_cue_the_game_asks_for_exists_and_matches_its_receipt(self):
         names = set(re.findall(r'return "([a-z-]+)";', RULES.read_text(encoding="utf-8")))
-        self.assertEqual(len(names), 19)
+        self.assertEqual(len(names), 22)
         self.assertEqual(set(self.cues), names)
         on_disk = {p.stem for p in CUES.glob("*.bytes")}
         self.assertEqual(on_disk, names, "no stray or missing cue files")

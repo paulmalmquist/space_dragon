@@ -2318,3 +2318,47 @@ Paul, the space-dragon channel, 6:44 PM ET:
 Also 6:44 PM ET, in the master list thread, on SD-183's open question: "One opening mission".
 
 SD-184 · CONFIRMED (the crafting station builds up the suits; once mortal, Evenfall is healed with the suits' abilities); how both work PROPOSED · [Decision](../docs/decisions/2026-12-28-the-dragon-family-size-and-freedom.md#his-crafting-station-builds-the-suits-and-the-suits-heal-him-sd-184) · [Master list SU-06, FIN-18](../docs/plans/MASTER_LIST.md#g12--mommys-block-and-supplies) · Routed: the dragon decision, front to back (the last fight), machine god (the five-mission rhythm, the last fight), team-ups, master list. SD-183 settled as one opening mission.
+
+## December 28, 2026 · The full dogfight, the rapid laser, the burners and rumble (SD-185)
+
+Paul, the space-dragon channel, about 8:51 PM ET:
+
+> instead of one long beam, make it a rapid laser shot. not repeating.
+>
+> also, lets scope out gameplay of switching views from inside the dragon (for repairs and hyperspace travel, other operations mid-dogfight), regular dogfight behind the dragon and then deploying a person. we should encourage different playstyles and dynamic tasks. should be balanced and somewhat challenging (we can raise and lower difficulty and make the repairs little puzzles). also scope out a shield that maria can augment from inside with her suit.
+>
+> i really dont want to see the lazy visuals either in the dog fight. we now have tripo and the planet should also be high quality. do you understand the vision im after? lets make sure im not seeing lazy details and generalities when we have plenty of direction already established. i want dogfight (which is going well) inside repair puzzles) and an iron man like experience, acrobatic dodging when targetted, countermeasure deployment and a ticking clock when the person is deployed so that when there are a lot of enemies, you are incentivized to be quick or else the enemies will group target you and the plausible outcome would be that an individual would be overwhelmed by competent enemies
+
+Then, 8:55 PM to 9:08 PM ET:
+
+> gonna also need the cockpit view
+
+> https://www.youtube.com/watch?v=yGSkCalsisU lets borrow some details from this
+
+> the left burner on the dragon is asymmetrical with the one on the right.
+
+> Add rumble
+
+> so the more sophisticated combat should be done through the cockpit (multi targeting and additional information on the targets) where the 3rd person should be better for maneuvering and understanding where the dragon is in relation to the environment
+
+SD-185 · CONFIRMED (rapid single laser shot, no repeat; cockpit, chase, inside and flyer views; repair puzzles; hyperspace; Maria's shield augmented from inside; an Iron Man flyer with dodges, countermeasures and a clock before group targeting; difficulty settings; no lazy visuals, Tripo and a high-quality planet; cockpit for multi-target combat and target information, chase for manoeuvring; matching burners; rumble) · Numbers, keys, puzzles and names PROPOSED · The linked video is *Star Wars: Squadrons* gameplay; only its title could be read here, so the borrowed details are that game's known mechanics, not this commentary's · [Plan](../docs/plans/DOGFIGHT_PLAN.md) · [Master list DF-24 to DF-30](../docs/plans/MASTER_LIST.md#g5--dogfight) · Routed: laser, wings and rumble built outside Unity; Lenovo [prompt 26](../docs/plans/astra/26-rapid-laser-and-enemy-craft.md) (QUICKSILVER); five Tripo enemy craft made
+
+## December 28, 2026 · Luna rides out on Daddy's back (SD-186)
+
+Paul, the space-dragon channel, 9:15 PM ET:
+
+> in one of the deployments of a person, as a story point we should have luna on daddys back as hes deployed and shes not supposed to be. we will make it a funny voice acted and dad will make lemonade out of lemons and discover that her mayhem can be harnessed by sabotaging the enemy crafts in critical places
+
+Then, 9:16 PM ET:
+
+> not quite a stowaway. its more like "ok daddy is going out help...stay here, the hatch opens and hes about to go and she hits her propulsion "weeeee!" and jumps on my back
+
+SD-186 · CONFIRMED (the beat, its staging and its point: her mayhem harnessed for sabotage in critical places, voice acted and funny); placement in the Gravel Run, the lines and the piggyback rule PROPOSED · [Decision](../docs/decisions/2026-12-29-luna-rides-daddys-back.md) · [Master list DF-31](../docs/plans/MASTER_LIST.md#g5--dogfight) · Routed: front to back (the Gravel Run), subsystem targeting, the Dogfight plan, master list. Lines wait for Paul's keep or cut before the voice workshop speaks them.
+
+## December 29, 2026 · The sound list and sound design upgrades (SD-187)
+
+Paul, the space-dragon channel, 9:02 PM ET December 28:
+
+> make a list of the sound effects and sounds we are using in here and keep working on the sound design upgrading
+
+SD-187 · CONFIRMED (one list of every sound, and continued upgrades); every new cue's design PROPOSED until heard · [Sound list](../docs/plans/SOUND_LIST.md) · [Combat set](../assets/source/audio/open-combat/README.md) · [Master list DF-32](../docs/plans/MASTER_LIST.md#g5--dogfight) · Next: the Lenovo builds and listens with [prompt 27](../docs/plans/astra/27-combat-sound-on-the-lenovo.md).

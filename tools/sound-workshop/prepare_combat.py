@@ -164,6 +164,22 @@ RECIPE = [
          {"src": "oga-sci-fi-sounds--lowFrequency_explosion_000.ogg", "at": .05, "len": 1.6},
          {"src": "oga-space-sound-effects--warpout.ogg", "at": .9, "len": 2.2, "gain": -2},
          {"src": "oga-warp-engine-engage-sound.wav", "at": 4.2, "len": 2.2, "gain": -4}]},
+    # --- Added for the full dogfight plan (DOGFIGHT_PLAN.md): laser heat, the flyer's repulsor, the lock tone. ---
+    {"id": "laser-overheat", "ch": 2, "len": 1.0, "attack": .002, "release": .45,
+     "why": "The wing cannons lock from heat: a sharp vent hiss over a sagging power drop.",
+     "layers": [
+         {"src": "oga-steam-release-sounds--steam_hisses_-_Marker_#2.wav", "len": .8, "rate": 1.15},
+         {"src": "oga-electricity-game-sound-pack-6.wav", "len": 1.0, "rate": 1.2, "gain": -6}]},
+    {"id": "repulsor-blast", "ch": 2, "len": .55, "attack": .001, "release": .25,
+     "why": "The flyer's palm blast: a deep pulse with a short bright crack, heavier than a laser bolt and lighter than a missile.",
+     "layers": [
+         {"src": "oga-sci-fi-sounds--forceField_000.ogg", "at": .02, "len": .5, "rate": 1.2},
+         {"src": "oga-sci-fi-sounds--laserLarge_002.ogg", "len": .4, "rate": .72, "gain": -4},
+         {"src": "oga-boost-or-launch-or-thruster-sound-ef.mp3", "len": .3, "gain": -8}]},
+    {"id": "missile-lock", "ch": 1, "len": .16, "attack": .001, "release": .05,
+     "why": "One step of an enemy lock building on the dragon; the game plays it three times, each higher, before the missile warning.",
+     "layers": [
+         {"src": "oga-50-cc0-sci-fi-sfx--beep_03.ogg", "at": .005, "len": .14, "fade": [.001, .05]}]},
 ]
 
 

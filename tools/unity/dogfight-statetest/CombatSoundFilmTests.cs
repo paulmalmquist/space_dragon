@@ -53,7 +53,7 @@ public class CombatSoundFilmTests
 
     [TestCase(false)]
     [TestCase(true)]
-    public void ALaserShotPlaysTheRecordedBoltInBothOutputs(bool film)
+    public void ALaserVolleyPlaysBothRecordedCannonsInBothOutputs(bool film)
     {
         OfflineFilm.GameMix = film;
         var game = Game(true);
@@ -66,9 +66,9 @@ public class CombatSoundFilmTests
         {
             Assert.False(data.Any(value => value != 0));
             var playing = GameObject.Outputs.Where(source => source.isPlaying).ToList();
-            Assert.AreEqual(1, playing.Count, "the bolt replaces the old fire cue rather than doubling it");
-            Assert.AreEqual("Combat.laser-left", playing[0].clip.name);
-            Assert.Positive(playing[0].volume);
+            // One volley is the twin wing cannons together, in place of the old fire cue, not on top of it.
+            CollectionAssert.AreEquivalent(new[] { "Combat.laser-left", "Combat.laser-right" }, playing.Select(source => source.clip.name));
+            Assert.True(playing.All(source => source.volume > 0));
         }
     }
 

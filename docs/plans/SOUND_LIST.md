@@ -2,7 +2,7 @@
 
 The one list of every sound in Space Dragon: effects, ambience, music and voices, by scene. Keep it current: any change that adds, replaces or removes a sound updates its row here in the same commit (SD-187).
 
-Read December 29, 2026 from `build/together` at 2ec0f49. Unity is the game ([SD-110](../decisions/2026-12-18-unity-authority.md)); the browser labs are listed at the end for reference only.
+Read December 29, 2026 from `build/together` at 9af3624, with the combat set (SD-187) added. Unity is the game ([SD-110](../decisions/2026-12-18-unity-authority.md)); the browser labs are listed at the end for reference only.
 
 ## How to read it
 
@@ -13,11 +13,11 @@ Read December 29, 2026 from `build/together` at 2ec0f49. Unity is the game ([SD-
 | **Grade** | **A** recorded or professionally designed, fits the moment. **B** good original sound that fits, would gain from a recording. **C** serviceable placeholder. **D** beep or chip-style placeholder; replace first |
 | **Heard** | Whether a person has listened to it in the Windows player. Almost nothing has been; every grade below is from the source and the code, not from listening |
 
-Counts today: about 260 sounds and lines across seven scenes. Recorded: 10 effects (5 Sonniss, 5 open-license). Everything else is made in code or is synthetic speech.
+Counts today: about 280 sounds and lines across seven scenes. Recorded: 32 effects (5 Sonniss, 5 open-license flight cues, 22 open-license combat cues). Everything else is made in code or is synthetic speech.
 
 ## Upgrade order
 
-1. **Dogfight combat set (SD-187, this pass):** laser bolts, hits, shield, countermeasures, repair clicks, warnings, flyer thrust, cabin room tone. The Dogfight is changing to rapid laser shots, four views, repairs and Maria's shield; its cues are listed under [Dogfight · planned](#dogfight--planned-for-the-new-fight-sd-186).
+1. **Dogfight combat set (SD-187), built outside Unity, not heard:** 22 cues from CC0 recordings for the rapid laser, hits, Maria's shield, flares, repairs, warnings, the flyer, the cabin and hyperspace; listed under [the combat set](#dogfight--combat-set-for-the-new-fight-sd-187). The laser volley and repair-done play them already; the rest wait for the fight code to call them. Next: the Lenovo listens ([prompt 27](astra/27-combat-sound-on-the-lenovo.md)), then the cockpit chimes and the enemy arrival sounds get their own recordings.
 2. **Luke's Playground and Arena:** 22 sine-sweep beeps (grade D). Next pass: recorded footsteps, landings, web snare and robot sounds.
 3. **Town Drive:** the guide's voice is Windows' built-in text-to-speech (grade D). Car and road layers are code (grade C). Next: recorded car interior, door, belt and engine, from Sonniss Car Foley and Car Interior on the Lenovo or open recordings.
 4. **The Hum:** music and story stingers are good original synthesis (B). Ambience and the pod landing would gain from recordings (C).
@@ -39,11 +39,11 @@ Code: [DogfightAudio](../../unity/SpaceDragon/Assets/SpaceDragon/Runtime/Dogfigh
 | Perfect-roll surge | Perfect dodge | Boost surge at 1.1× pitch | As above | Sonniss | Recorded | B | No |
 | Code flight bed and roll whoosh | Fallback only, when a recording is missing or `EnableRecordedFlightSound` is off | — | `DogfightSynth.FlightBed`, `RollWhoosh` | Original | Code | C | Earlier builds |
 
-### Weapons and hits (today, before the laser change)
+### Weapons and hits
 
 | Sound | When | File | Source | License | Made | Grade | Heard |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| Laser fire | Each laser pulse, at most every 0.11 s | Built at start from `machine-blast-v002` plus a code thump | Sonniss machine blast, resampled 1.2× | Sonniss + original | Recorded + code | C: an explosion stretched into a shot, not a laser | No |
+| Laser fire | Each twin shot (rapid laser, SD-185), at most every 0.11 s | `laser-left` and `laser-right` from the combat set; the old cue (machine blast plus a code thump) only if the set is missing or with `-dogfightOldCombatSound` | Kenney Sci-Fi Sounds, layered | CC0 | Recorded designs | B | No |
 | Missile launch | Missile away, wingman run | Built from `jet-surge-v002` plus a code thump | Sonniss | Sonniss + original | Recorded + code | B | No |
 | Explosion | Enemy destroyed, gas pocket, rock | `AudioV002/machine-blast-v002.wav` | Epic Stock Media, Anime Game | Sonniss | Recorded | B: cartoon-leaning | No |
 | Hit | Player hit, enemy hit, finisher | `AudioV002/metal-impact-v002.wav` | The Noisery, Moaning Metal | Sonniss | Recorded | A | No |
@@ -61,25 +61,40 @@ Code: [DogfightAudio](../../unity/SpaceDragon/Assets/SpaceDragon/Runtime/Dogfigh
 | Incoming missile | Every 0.48 s | Chime 988 to 880 Hz, 3 pulses | Code | C | No |
 | Hull emergency | Every 0.78 s | Chime 330 to 523 Hz | Code | C | No |
 | Lock tone, lock confirmed | Tracking starts, lock made; SPANNER part step | Chimes 784 to 880, 1047 to 1319 Hz | Code | C | No |
-| Repair complete | Repair done, SPANNER sabotage, repair boost | Chime 523 to 784 Hz | Code | C | No |
+| Repair complete | Repair done, SPANNER sabotage, repair boost | `repair-done` from the combat set (latch, connector, rising confirmation); the chime only without the set | Recorded designs | B | No |
 | Old beeps | Only with the realistic layer off | `DogfightAudio.Tone` | Code | D | Earlier builds |
 
-### Dogfight · planned for the new fight (SD-187)
+### Dogfight · combat set for the new fight (SD-187)
 
-The other Dogfight thread is replacing the long beam with rapid single laser shots and adding cockpit, inside, chase and flyer views, repair puzzles, Maria's shield and countermeasures. These cues are designed for it. Each has a hook in [DogfightCombatSound](../../unity/SpaceDragon/Assets/SpaceDragon/Runtime/Dogfight/DogfightCombatSound.cs) that the fight code calls; nothing is wired into that thread's files from here. State and sources are filled in by the combat set's receipt.
+Designed for the [full dogfight plan](DOGFIGHT_PLAN.md): rapid single laser shots, four views, repair puzzles, Maria's shield, countermeasures and the flyer. Files: `Dogfight/Resources/DogfightCombat/*.bytes`, made by [prepare_combat.py](../../tools/sound-workshop/prepare_combat.py) from CC0 recordings ([sources, layers and credits](../../assets/source/audio/open-combat/README.md)). Played by [DogfightCombatSound](../../unity/SpaceDragon/Assets/SpaceDragon/Runtime/Dogfight/DogfightCombatSound.cs), which follows the Dogfight's sound switch and pause, ducks under cockpit warnings and holds its own headroom. `-dogfightOldCombatSound` turns it off to compare. All 22 are recorded designs, grade B until someone listens; none heard yet.
 
-| Sound | Hook | Wanted | Status |
-| --- | --- | --- | --- |
-| Laser bolt, twin | `LaserBolt(side)` | A short, bright snap with a falling zap, under 0.2 s, two slightly different takes so rapid fire doesn't machine-gun one sample; left and right panned | See the combat set receipt |
-| Laser hit on hull | `LaserImpact(shielded)` | Metal tick with a short sizzle; a glassier ring when an enemy shield takes it | See receipt |
-| Shield up, hum, hit, down | `ShieldUp`, `ShieldHum(level)`, `ShieldHit(strength)`, `ShieldDown` | Maria's shield from inside the dragon: a rising electric swell, a low steady hum whose level follows shield strength, a bright crackle per hit, a falling crackle when it fails | See receipt |
-| Countermeasures | `Countermeasure()` | Three quick pops and a hiss of flares leaving the hull | See receipt |
-| Repair clicks | `RepairClick()`, `RepairWrong()`, `RepairDone()` | Ratchet and latch clicks per puzzle step, a dull clunk for a wrong move, a solid latch and a rising tone when fixed | See receipt |
-| Missile warning | `MissileWarning(on)` | A repeating two-tone radar warble that speeds up as the missile closes | See receipt |
-| Flyer thrust | `FlyerThrust(throttle)`, `FlyerDash()` | The flyer's suit jets: a close, tight thruster loop and a short burst for each dodge | See receipt |
-| Swarm clock | `SwarmTick(urgency)` | A soft tick that speeds up while a family member is outside the dragon | See receipt |
-| Cabin room tone | `CabinTone(inside)` | Inside the dragon: a muffled ship interior hum under everything; outside it fades away | See receipt |
-| Hyperspace | `HyperspaceSpool()`, `HyperspaceJump()` | A rising spool, then a deep whoosh | See receipt |
+**Playing now** means the existing fight already calls it. **Hook** means the call is ready for the fight code (DF-27 to DF-29) and plays nothing until that code calls it.
+
+| Cue | Hook | When | Made from | Length | State |
+| --- | --- | --- | --- | ---: | --- |
+| `laser-left`, `laser-right` | `LaserBolt()` | Each twin shot; both wings together, panned left and right; the pitch walks over four steps so rapid fire never repeats exactly | Kenney laserSmall and laserLarge, layered | 0.24 s | Playing now, through `PlayFire` |
+| `laser-impact` | `LaserImpact(false)` | A bolt lands on hull | Kenney metal impact, electric sizzle (faxcorp) | 0.32 s | Hook |
+| `shield-impact` | `LaserImpact(true)` | A bolt splashes on an enemy shield | StarNinjas shield block, Kenney force field | 0.5 s | Hook |
+| `shield-up` | `ShieldUp()` | Maria raises or augments the shield | faxcorp power-up, Kenney force field, bart's shield | 1.3 s | Hook |
+| `shield-hum-loop` | `ShieldHum(strength)` | While the shield holds; level and pitch follow strength | zeroisnotnull energy loop, Kenney low engine, faxcorp crackle | 4 s loop | Hook |
+| `shield-hit` | `ShieldHit(strength)` | A shot lands on Maria's shield | faxcorp shield hit and crack, Kenney force field | 0.6 s | Hook |
+| `shield-down` | `ShieldDown()` | An arc or the whole shield fails | faxcorp power-down, Cough-E machine shutdown | 1.5 s | Hook |
+| `countermeasure` | `Countermeasure()` | Three flares (dragon) or a flare ring (flyer) | qubodup flare ignition ×3, Kenney knocks, bart's steam | 1.2 s | Hook |
+| `repair-click` | `RepairClick()` | Each right move: a plate placed, a pipe turned, a ring aligned | BMacZero click, Kenney interface | 0.22 s | Hook |
+| `repair-wrong` | `RepairWrong()` | A wrong shape slides back (nothing is lost) | BMacZero clank, Kenney interface | 0.45 s | Hook |
+| `repair-done` | `RepairDone()` | A repair finishes | BMacZero latch, CleytonKauffman plug, Kenney confirmation | 1.0 s | Playing now, through `PlayRepair` |
+| `missile-lock` | `MissileLock(step)` | An enemy lock building, three rising steps | rubberduck beep | 0.16 s | Hook |
+| `missile-warning` | `MissileWarning(on, closeness)` | A missile in flight; repeats every 0.62 s, quickening to 0.16 s as it closes | rubberduck beeps | 0.24 s | Hook |
+| `swarm-tick` | `SwarmClock(on, urgency)` | While a family member is outside; 1 s ticks quickening to 0.25 s | Kenney tick and click | 0.08 s | Hook |
+| `flyer-thrust-loop` | `FlyerThrust(throttle)` | The flyer's suit jets | Kenney thruster ×2, EZduzziteh thruster | 3 s loop | Hook |
+| `flyer-dash` | `FlyerDash()` | An acrobatic dodge | EZduzziteh boost, Kenney thruster | 0.7 s | Hook |
+| `repulsor-blast` | `RepulsorShot()` | The flyer's palm blast | Kenney force field and large laser, EZduzziteh boost | 0.55 s | Hook |
+| `laser-overheat` | `LaserOverheat()` | The wings lock from laser heat | bart's steam, faxcorp power-down | 1.0 s | Hook |
+| `cabin-tone-loop` | `CabinTone(inside)` | Room tone in the cockpit and cabin views; fades out in the chase and flyer views | gmason ship rumble, rubberduck machine loop | 8 s loop | Hook |
+| `hyperspace-spool` | `HyperspaceSpool()` | Aligning the drive's rings | bart's warp engine, faxcorp charge | 2.4 s | Hook |
+| `hyperspace-jump` | `HyperspaceJump()` | The fold | Kenney low explosion, messersm warp-out, bart's warp engine | 2.2 s | Hook |
+
+Still to design for the plan: the weapons-rack dials' notes, the power panel's pips and the flyer's decoy. Until then the decoy can use `FlyerDash` and the pips `RepairClick`.
 
 ## Luke's Playground and Luke's Arena
 
@@ -207,4 +222,4 @@ The front door has no sounds of its own; its Sound switch turns all game sound o
 
 ## Changes
 
-- **December 29 (SD-187):** list made. Dogfight combat set planned for the new laser fight.
+- **December 29 (SD-187):** list made. Dogfight combat set: 22 recorded designs from CC0 sources; the laser volley and repair-done play them; the rest are hooks for the new fight.

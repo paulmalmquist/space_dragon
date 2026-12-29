@@ -86,16 +86,27 @@ namespace SpaceDragon.Dogfight
 
         // ---------- Hooks for the fight code ----------
 
-        /// <summary>One laser bolt. Twin lasers call this once per side; takes alternate left and right.
-        /// Returns false when the set has no laser, so the caller can play its earlier cue.</summary>
-        public bool LaserBolt()
+        /// <summary>One laser volley. The twin wing cannons fire together, the left take on the left and the
+        /// right take on the right; a single bolt (twin false) alternates sides. Returns false when the set has
+        /// no laser, so the caller can play its earlier cue.</summary>
+        public bool LaserBolt(bool twin = true)
         {
-            var cue = CombatSoundRules.LaserTake(shots);
-            if (!Has(cue)) return false;
-            if (CanPlay) Play(cue, .62f, CombatSoundRules.LaserPitch(shots));
-            shots++;
+            if (!Has(CombatCue.LaserLeft) || !Has(CombatCue.LaserRight)) return false;
+            float pitch = CombatSoundRules.LaserPitch(shots);
+            if (CanPlay)
+            {
+                if (twin) { Play(CombatCue.LaserLeft, .44f, pitch); Play(CombatCue.LaserRight, .44f, pitch * 1.012f); }
+                else Play(CombatSoundRules.LaserTake(shots), .6f, pitch);
+            }
+            shots += twin ? 2 : 1;
             return true;
         }
+        /// <summary>The wings lock from heat: a hiss and a power sag.</summary>
+        public bool LaserOverheat() => Try(CombatCue.LaserOverheat, .6f);
+        /// <summary>The flyer's palm blast.</summary>
+        public bool RepulsorShot() => Try(CombatCue.RepulsorBlast, .6f);
+        /// <summary>An enemy lock building on the dragon, one rising step per stage (0, 1, 2).</summary>
+        public bool MissileLock(int step) => Try(CombatCue.MissileLock, .45f, CombatSoundRules.MissileLockPitch(step));
         /// <summary>A bolt lands. Shielded enemies ring instead of ticking.</summary>
         public bool LaserImpact(bool shielded) => Try(shielded ? CombatCue.ShieldImpact : CombatCue.LaserImpact, .5f);
 
@@ -198,6 +209,28 @@ namespace SpaceDragon.Dogfight
             for (int i = 0; i < TransientVoices; i++) transients[i].volume = transientGains[i] * bus;
             shieldVoice.volume = shieldGain * bus; thrustVoice.volume = thrustGain * bus; cabinVoice.volume = cabinGain * bus;
         }
+
+#if UNITY_EDITOR
+        /// <summary>Editor play mode only: every cue in turn, loops for three seconds each, for listening (prompt 27).</summary>
+        [ContextMenu("Audition the combat set")]
+        void Audition() { if (built) StartCoroutine(AuditionAll()); }
+        System.Collections.IEnumerator AuditionAll()
+        {
+            for (int i = 0; i < (int)CombatCue.Count; i++)
+            {
+                var cue = (CombatCue)i;
+                if (!Has(cue)) continue;
+                Debug.Log("Audition: " + CombatSoundRules.FileName(cue));
+                if (cue == CombatCue.ShieldHum) { ShieldHum(1); yield return new WaitForSeconds(3); ShieldHum(0); }
+                else if (cue == CombatCue.FlyerThrust) { FlyerThrust(1); yield return new WaitForSeconds(3); FlyerThrust(-1); }
+                else if (cue == CombatCue.CabinTone) { CabinTone(true); yield return new WaitForSeconds(4); CabinTone(false); }
+                else if (cue == CombatCue.LaserLeft) { for (int shot = 0; shot < 8; shot++) { LaserBolt(); yield return new WaitForSeconds(1f / 7); } }
+                else if (cue == CombatCue.LaserRight) continue;
+                else if (CanPlay) Play(cue, .6f, 1);
+                yield return new WaitForSeconds(1.5f);
+            }
+        }
+#endif
 
         void OnDestroy()
         {

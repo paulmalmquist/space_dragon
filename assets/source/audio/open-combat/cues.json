@@ -900,6 +900,118 @@
     ],
     "onset_ms": 1.9
    }
+  },
+  {
+   "id": "laser-overheat",
+   "file": "laser-overheat.bytes",
+   "sha256": "74587eda3ec21b7db5993ea026754621a73cd170cf8e133ceeb0bc1c75775b1f",
+   "bytes": 192012,
+   "loop": false,
+   "why": "The wing cannons lock from heat: a sharp vent hiss over a sagging power drop.",
+   "layers": [
+    {
+     "src": "oga-steam-release-sounds--steam_hisses_-_Marker_#2.wav",
+     "len": 0.8,
+     "rate": 1.15,
+     "read_from": "assets/source/audio/open-combat/raw/listen/oga-steam-release-sounds--steam_hisses_-_Marker_#2.ogg"
+    },
+    {
+     "src": "oga-electricity-game-sound-pack-6.wav",
+     "len": 1.0,
+     "rate": 1.2,
+     "gain": -6,
+     "read_from": "assets/source/audio/open-combat/raw/listen/oga-electricity-game-sound-pack-6.ogg"
+    }
+   ],
+   "measured": {
+    "seconds": 1.0,
+    "channels": 2,
+    "peak": 0.5,
+    "rms_db": -20.57,
+    "loudest_50ms_db": -16.72,
+    "energy_low_mid_high": [
+     0.172,
+     0.631,
+     0.197
+    ],
+    "onset_ms": 4.5
+   }
+  },
+  {
+   "id": "repulsor-blast",
+   "file": "repulsor-blast.bytes",
+   "sha256": "b6e338a54aaa1c39e80b10090156761adbfa6cff9514f85fb8b2f939383c8005",
+   "bytes": 105612,
+   "loop": false,
+   "why": "The flyer's palm blast: a deep pulse with a short bright crack, heavier than a laser bolt and lighter than a missile.",
+   "layers": [
+    {
+     "src": "oga-sci-fi-sounds--forceField_000.ogg",
+     "at": 0.02,
+     "len": 0.5,
+     "rate": 1.2,
+     "read_from": "assets/source/audio/open-combat/raw/oga-sci-fi-sounds--forceField_000.ogg"
+    },
+    {
+     "src": "oga-sci-fi-sounds--laserLarge_002.ogg",
+     "len": 0.4,
+     "rate": 0.72,
+     "gain": -4,
+     "read_from": "assets/source/audio/open-combat/raw/oga-sci-fi-sounds--laserLarge_002.ogg"
+    },
+    {
+     "src": "oga-boost-or-launch-or-thruster-sound-ef.mp3",
+     "len": 0.3,
+     "gain": -8,
+     "read_from": "assets/source/audio/open-combat/raw/oga-boost-or-launch-or-thruster-sound-ef.mp3"
+    }
+   ],
+   "measured": {
+    "seconds": 0.55,
+    "channels": 2,
+    "peak": 0.5,
+    "rms_db": -17.42,
+    "loudest_50ms_db": -12.27,
+    "energy_low_mid_high": [
+     0.875,
+     0.096,
+     0.029
+    ],
+    "onset_ms": 0.8
+   }
+  },
+  {
+   "id": "missile-lock",
+   "file": "missile-lock.bytes",
+   "sha256": "c3dc55f7fe690003980539ac7e3d03d86836047ac9c769780b58b21b1723fca0",
+   "bytes": 15372,
+   "loop": false,
+   "why": "One step of an enemy lock building on the dragon; the game plays it three times, each higher, before the missile warning.",
+   "layers": [
+    {
+     "src": "oga-50-cc0-sci-fi-sfx--beep_03.ogg",
+     "at": 0.005,
+     "len": 0.14,
+     "fade": [
+      0.001,
+      0.05
+     ],
+     "read_from": "assets/source/audio/open-combat/raw/oga-50-cc0-sci-fi-sfx--beep_03.ogg"
+    }
+   ],
+   "measured": {
+    "seconds": 0.16,
+    "channels": 1,
+    "peak": 0.5,
+    "rms_db": -19.95,
+    "loudest_50ms_db": -17.85,
+    "energy_low_mid_high": [
+     0.0,
+     0.898,
+     0.102
+    ],
+    "onset_ms": 7.1
+   }
   }
  ]
 }

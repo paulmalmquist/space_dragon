@@ -97,8 +97,24 @@ namespace SpaceDragon.Dogfight
     public readonly struct BoardingInput
     {
         public readonly Vector2 Steer;
-        public readonly bool Work, Recall;
-        public BoardingInput(Vector2 steer, bool work = false, bool recall = false) { Steer = steer; Work = work; Recall = recall; }
+        public readonly float Throttle;
+        public readonly bool Work, Recall, Piloting;
+
+        /// <summary>Guided interception with an optional sideways trim.</summary>
+        public BoardingInput(Vector2 steer, bool work = false, bool recall = false)
+        { Steer = steer; Work = work; Recall = recall; Throttle = 0; Piloting = false; }
+
+        BoardingInput(Vector2 steer, float throttle, bool work, bool recall)
+        {
+            Steer = FlightState.Finite(steer.sqrMagnitude) ? Vector2.ClampMagnitude(steer, 1) : Vector2.zero;
+            Throttle = FlightState.Finite(throttle) ? Mathf.Clamp(throttle, -1, 1) : 0;
+            Piloting = Steer != Vector2.zero || Throttle != 0;
+            Work = work; Recall = recall;
+        }
+
+        /// <summary>Turn right/up and control speed in flight. Release both controls to resume interception.</summary>
+        public static BoardingInput Piloted(Vector2 steer, float throttle, bool work, bool recall) =>
+            new BoardingInput(steer, throttle, work, recall);
     }
 
     /// <summary>
@@ -115,7 +131,8 @@ namespace SpaceDragon.Dogfight
         readonly Dictionary<string, float> progressByTarget = new Dictionary<string, float>();
         Vector3 acceleration, facing = Vector3.forward, dragonVelocity, targetVelocity;
         float phaseTime, runTime, idle, workScale = 1, pull;
-        bool targetKnown;
+        bool targetKnown, piloting;
+        float pilotYaw, pilotPitch;
 
         public BoardingPhase Phase { get; private set; } = BoardingPhase.Aboard;
         public string Member { get; private set; } = "";
@@ -155,7 +172,7 @@ namespace SpaceDragon.Dogfight
             Member = member; TargetId = targetId; Helped = false; this.workScale = workScale; pull = 0; Tethered = false;
             Position = dragon.Hatch(Tuning);
             Velocity = dragonVelocity = dragon.Velocity; acceleration = Vector3.zero; targetKnown = false;
-            facing = dragon.Rotation * Vector3.forward;
+            facing = dragon.Rotation * Vector3.forward; piloting = false;
             Enter(BoardingPhase.Deploying); runTime = 0; idle = 0; Runs++;
             return true;
         }
@@ -183,12 +200,29 @@ namespace SpaceDragon.Dogfight
             if (!targetHere && Phase >= BoardingPhase.Flying && Phase <= BoardingPhase.Dismantling) Enter(BoardingPhase.Returning);
             if (runTime > Tuning.MaxRunSeconds && Phase >= BoardingPhase.Deploying && Phase <= BoardingPhase.Dismantling) Enter(BoardingPhase.Returning);
 
+            bool active = input.Piloting && (Phase == BoardingPhase.Deploying || Phase == BoardingPhase.Flying);
+            if (active)
+            {
+                // Start a turn from the suit's heading. Keep the course independent of the target
+                // and camera so the pilot can keep turning, even all the way around.
+                if (!piloting)
+                {
+                    pilotYaw = Mathf.Atan2(facing.x, facing.z) * Mathf.Rad2Deg;
+                    pilotPitch = Mathf.Asin(Mathf.Clamp(facing.y, -1, 1)) * Mathf.Rad2Deg;
+                }
+                pilotYaw += input.Steer.x * 90f * dt;
+                pilotPitch = Mathf.Clamp(pilotPitch + input.Steer.y * 75f * dt, -80f, 80f);
+            }
+            piloting = active;
             Vector3 desired = Velocity;
             switch (Phase)
             {
                 case BoardingPhase.Deploying:
                     // Pushed down and clear of the hatch, still carried at the dragon's speed.
                     desired = dragon.Velocity + dragon.Rotation * Vector3.down * Tuning.DeployPush;
+                    // Control starts during the drop. Even full up leaves half the push for clearance.
+                    if (piloting) desired += dragon.Rotation * new Vector3(input.Steer.x * Tuning.SteerSpeed,
+                        input.Steer.y * Tuning.DeployPush * .5f, input.Throttle * Tuning.SteerSpeed);
                     if (phaseTime >= Tuning.DeploySeconds) Enter(targetHere ? BoardingPhase.Flying : BoardingPhase.Returning);
                     break;
                 case BoardingPhase.Flying:
@@ -199,13 +233,26 @@ namespace SpaceDragon.Dogfight
                     Vector3 direction = toward / distance, right = Vector3.Cross(Vector3.up, direction), up;
                     if (right.sqrMagnitude < 1e-4f) right = Vector3.right;
                     right = right.normalized; up = Vector3.Cross(direction, right);
-                    Vector2 steer = Vector2.ClampMagnitude(Finite(input.Steer) ? input.Steer : Vector2.zero, 1);
+                    Vector2 steer = Vector2.ClampMagnitude(!piloting && Finite(input.Steer) ? input.Steer : Vector2.zero, 1);
                     // Only the speed brakes here. The direction stays with the player's steering.
                     // An agile craft: once it is in tether range the pull eases in and lifts the top closing speed.
                     if (t.Pull && distance <= Tuning.PullRange) Tethered = true;
                     float top = Tuning.FlySpeed + Tuning.PullBoost * pull;
-                    float speed = Tuning.BrakeEarly ? Mathf.Clamp((distance - Vector3.Dot(Velocity - t.Velocity, direction) * ArriveLead) * Tuning.ArriveGain, 0, top) : top;
+                    float closing = Vector3.Dot(Velocity - t.Velocity, direction);
+                    float speed = Tuning.BrakeEarly ? Mathf.Clamp((distance - closing * ArriveLead) * Tuning.ArriveGain, 0, top) : top;
                     desired = t.Velocity + targetLead + direction * speed + (right * steer.x + up * steer.y) * Tuning.SteerSpeed;
+                    if (piloting)
+                    {
+                        // Fly in world space, independent of the enemy's velocity. Give the existing
+                        // brake and tether a smooth handoff as the remaining stopping room runs out.
+                        Vector3 course = Quaternion.Euler(-pilotPitch, pilotYaw, 0) * Vector3.forward;
+                        float cruise = Tuning.FlySpeed * 1.5f;
+                        float pilotSpeed = cruise + input.Throttle * (input.Throttle < 0 ? cruise : Tuning.FlySpeed);
+                        float room = Mathf.Max(Tuning.DockRange, closing * ArriveLead);
+                        float control = Mathf.Clamp01((distance - Tuning.DockRange) / room) * (1 - pull);
+                        desired = Vector3.Lerp(desired, course * pilotSpeed, control);
+                        if (!Tethered && phaseTime < 1f) desired = ClearHatch(dragon, desired, dt);
+                    }
                     break;
                 }
                 case BoardingPhase.Docking:
@@ -240,6 +287,24 @@ namespace SpaceDragon.Dogfight
             if (heading.sqrMagnitude > 1f) facing = Vector3.Lerp(facing, heading.normalized, 1 - Mathf.Exp(-Tuning.FacingResponse * dt)).normalized;
         }
 
+        // A climb held from the drop must pass around the dragon's belly. Redirect only the
+        // inward thrust while underneath, releasing the climb as the suit clears the hull.
+        Vector3 ClearHatch(BoardingDragon dragon, Vector3 desired, float dt)
+        {
+            Vector3 up = dragon.Rotation * Vector3.up;
+            Vector3 offset = Position - dragon.Position + dragon.Velocity * dt;
+            Vector3 relative = desired - dragon.Velocity;
+            float climb = Vector3.Dot(relative, up);
+            if (climb <= 0 || Vector3.Dot(offset, up) >= 0) return desired;
+            Vector3 outward = Vector3.ProjectOnPlane(offset, up);
+            float radius = outward.magnitude;
+            if (radius >= 10f) return desired;
+            outward = radius > .01f ? outward / radius : dragon.Rotation * Vector3.forward;
+            float clearance = Mathf.Clamp01((10f - radius) / 6f);
+            float push = Mathf.Max(0, Tuning.FlySpeed - Vector3.Dot(relative, outward));
+            return desired + (outward * push - up * climb) * clearance;
+        }
+
         void Work(float dt, bool working)
         {
             float progress = Progress;
@@ -267,7 +332,9 @@ namespace SpaceDragon.Dogfight
         /// trapezoid step. Velocity and acceleration stay continuous across every phase change.</summary>
         void Move(Vector3 desired, float dt)
         {
-            float rate = Rate, decay = Mathf.Exp(-rate * dt);
+            // Quicker thrusters for direct input, with the same continuous velocity and acceleration.
+            float rate = piloting && !Tethered && Phase <= BoardingPhase.Flying ? Mathf.Max(Rate, 8f) : Rate;
+            float decay = Mathf.Exp(-rate * dt);
             Vector3 before = Velocity, offset = Velocity - desired, carry = (acceleration + rate * offset) * dt;
             acceleration = (acceleration - rate * carry) * decay;
             Velocity = desired + (offset + carry) * decay;

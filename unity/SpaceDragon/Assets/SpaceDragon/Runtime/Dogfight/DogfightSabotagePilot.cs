@@ -13,13 +13,14 @@ namespace SpaceDragon.Dogfight
     {
         // Review-only. "-phase0Route sabotage" with "-largeCraft" (SD-182): through the ordinary keyboard and mouse, the
         // pilot tucks the dragon in below and behind the large craft, cycles the pick to the weak spot once Lyla's scan
-        // has marked it, sends the saboteur with B, holds Space while they work, then holds fire on the opened weak spot
+        // has marked it, sends the saboteur with B, holds Space while they work, then taps fire on the opened weak spot
         // until it falls. No health, lock or position fixtures. Writes sabotage.csv for the feel check.
         IEnumerator FlySabotage(bool uncapped)
         {
             bool film = Time.captureDeltaTime > 0;
             filmBoarding = film;
             Application.targetFrameRate = uncapped ? -1 : 60;
+            bool steer = Array.IndexOf(Environment.GetCommandLineArgs(), "-boardingSteer") >= 0;
             var trace = new List<SabotageFrame>(film ? 6000 : 65536);
             InputSystem.RegisterLayout(@"{""name"":""SabotageKeyboard"",""extend"":""Keyboard"",""runInBackground"":""enabled""}");
             InputSystem.RegisterLayout(@"{""name"":""SabotageMouse"",""extend"":""Mouse"",""runInBackground"":""enabled""}");
@@ -63,7 +64,19 @@ namespace SpaceDragon.Dogfight
                         // Send the saboteur once, then finish the opened weak spot.
                         if (deployHeld) deployHeld = false;
                         else if (!sent && CraftSabotageReady && craft.Locked) { keys.Add(Key.B); deployHeld = sent = true; }
-                        fire = weak != null && weak.Exposed && craft.Locked;
+                        fire = weak != null && weak.Exposed && craft.Locked && Time.frameCount % 10 < 5; // SD-185: tap, not hold
+                    }
+                    // Optional repeatable handoff check. Fly a short dogleg through the same keyboard
+                    // as the dragon, then let go. Leave the ordinary timing route unchanged.
+                    if (steer && CraftRun)
+                    {
+                        float t = boarding.PhaseTime;
+                        if (boarding.Phase == BoardingPhase.Deploying && t < .4f) keys.Add(Key.D);
+                        if (boarding.Phase == BoardingPhase.Flying)
+                        {
+                            if (t < .35f) { keys.Add(Key.LeftArrow); keys.Add(Key.R); }
+                            else if (t < .65f) { keys.Add(Key.W); keys.Add(Key.F); }
+                        }
                     }
                     if (CraftRun && boarding.Phase == BoardingPhase.Dismantling) keys.Add(Key.Space);
                     var p = gameCamera.WorldToViewportPoint(aimAt);
@@ -101,7 +114,8 @@ namespace SpaceDragon.Dogfight
         readonly struct SabotageFrame
         {
             readonly float time, dt, cling, pull, fly, crouch, work, heart, exposedLeft, lockProgress;
-            readonly Vector3 member, suit, reticleViewport;
+            readonly Vector3 member, suit, reticleViewport, suitViewport, steering;
+            readonly float cameraDistance, suitSpeed;
             readonly BoardingPhase phase;
             readonly SabotageBeat beat;
             readonly string selected;
@@ -111,6 +125,10 @@ namespace SpaceDragon.Dogfight
                 time = at; dt = Time.deltaTime;
                 var b = game.boarding; var c = game.largeCraft;
                 phase = b.Phase; member = b.Position; suit = game.boardingSuit.position; pull = b.Pull;
+                suitViewport = game.gameCamera.WorldToViewportPoint(suit);
+                cameraDistance = (game.gameCamera.transform.position - suit).magnitude;
+                suitSpeed = b.Velocity.magnitude;
+                steering = b.FollowMember ? new Vector3(game.boardingInput.Steer.x, game.boardingInput.Steer.y, game.boardingInput.Throttle) : Vector3.zero;
                 beat = game.sabotageBeats.Beat; fly = game.sabotageBeats.Fly; crouch = game.sabotageBeats.Crouch; work = game.sabotageBeats.Work;
                 cling = game.CraftLatch(out Vector3 latch, out _) ? (b.Position - latch).magnitude : -1;
                 heart = c?.WeakSpot?.HealthFraction ?? 0; exposedLeft = c?.WeakSpot?.ExposedLeft ?? 0;
@@ -121,10 +139,10 @@ namespace SpaceDragon.Dogfight
             public static void Save(string path, List<SabotageFrame> frames)
             {
                 using var output = new StreamWriter(path, false);
-                output.WriteLine("time,dt,phase,beat,memberX,memberY,memberZ,suitX,suitY,suitZ,cling,pull,fly,crouch,work,selected,lock,heart,exposedLeft,reticleU,reticleV,reticleDepth");
+                output.WriteLine("time,dt,phase,beat,memberX,memberY,memberZ,suitX,suitY,suitZ,cling,pull,fly,crouch,work,selected,lock,heart,exposedLeft,reticleU,reticleV,reticleDepth,suitU,suitV,suitDepth,cameraDistance,suitSpeed,steerX,steerY,throttle");
                 foreach (var f in frames)
                     output.WriteLine(FormattableString.Invariant(
-                        $"{f.time:R},{f.dt:R},{f.phase},{f.beat},{f.member.x:R},{f.member.y:R},{f.member.z:R},{f.suit.x:R},{f.suit.y:R},{f.suit.z:R},{f.cling:R},{f.pull:R},{f.fly:R},{f.crouch:R},{f.work:R},{f.selected},{f.lockProgress:R},{f.heart:R},{f.exposedLeft:R},{f.reticleViewport.x:R},{f.reticleViewport.y:R},{f.reticleViewport.z:R}"));
+                        $"{f.time:R},{f.dt:R},{f.phase},{f.beat},{f.member.x:R},{f.member.y:R},{f.member.z:R},{f.suit.x:R},{f.suit.y:R},{f.suit.z:R},{f.cling:R},{f.pull:R},{f.fly:R},{f.crouch:R},{f.work:R},{f.selected},{f.lockProgress:R},{f.heart:R},{f.exposedLeft:R},{f.reticleViewport.x:R},{f.reticleViewport.y:R},{f.reticleViewport.z:R},{f.suitViewport.x:R},{f.suitViewport.y:R},{f.suitViewport.z:R},{f.cameraDistance:R},{f.suitSpeed:R},{f.steering.x:R},{f.steering.y:R},{f.steering.z:R}"));
             }
         }
     }

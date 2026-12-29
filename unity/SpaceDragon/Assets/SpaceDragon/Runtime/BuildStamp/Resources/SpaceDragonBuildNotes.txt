@@ -2,15 +2,10 @@
 # Each quality cycle that changes the game: pick a new code word, move the old one to
 # "earlier", set "since" and replace the list. Plain words, one change a line, at most 12.
 # Rules: docs/plans/quality-loop.md#code-words. Check: dotnet test tools/unity/buildstamp/tests
-code word: SPANNER
-since: RIPPLE
-earlier: LAGOON, RIPPLE, DAYSTAR, GRAVITY, ECLIPSE, UMBRA, TETHER, SKYLIGHT, SUNBEAM, PERIGEE, STARDUST, NOVA, METEOR, HALO, APERTURE, BEACON, ECHO, SOLSTICE, DAYBREAK, SUNRISE, QUASAR, VECTOR, ZENITH, ORBIT, NEBULA, AURORA, PULSAR, COMET
-- The Hum: Longer sounds load before the story begins.
-- The Hum: The story can keep moving while a checkpoint saves.
-- Town Drive: The garden center loads before you set out to avoid a pause at the entrance.
-- Town Drive: Wet gutters reflect less blue sky, so the edge of the road is easier to read.
-- Dogfight: With -largeCraft, a big craft has shields, turrets, an engine and a weak spot to pick off.
-- Dogfight: The aim picks the nearest part; [ and ] cycle; hold on it to lock.
-- Dogfight: The weak spot shrugs off the dragon until a family member sabotages it.
-- Dogfight: Each family member opens it their own way, and Luna is quickest.
-- Dogfight: With -largeCraft, a flyer sent to a racer is pulled in on a tether.
+code word: QUICKSILVER
+since: SPANNER
+earlier: SPANNER, LAGOON, RIPPLE, DAYSTAR, GRAVITY, ECLIPSE, UMBRA, TETHER, SKYLIGHT, SUNBEAM, PERIGEE, STARDUST, NOVA, METEOR, HALO, APERTURE, BEACON, ECHO, SOLSTICE, DAYBREAK, SUNRISE, QUASAR, VECTOR, ZENITH, ORBIT, NEBULA, AURORA, PULSAR, COMET
+- Dogfight: One press fires one quick twin laser shot. Holding the button no longer repeats.
+- Dogfight: Each shot is a short bolt that flies to its target, with a flash on each wing.
+- Dogfight: A hit lands when the bolt arrives, on the ship it hit, even as it moves.
+- Dogfight: Each shot hits harder (12), so tapping about four times a second matches the old stream.

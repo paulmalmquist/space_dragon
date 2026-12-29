@@ -11,6 +11,7 @@ namespace SpaceDragon.Dogfight
         Countermeasure, RepairClick, RepairWrong, RepairDone,
         MissileWarning, FlyerThrust, FlyerDash, SwarmTick,
         CabinTone, HyperspaceSpool, HyperspaceJump,
+        LaserOverheat, RepulsorBlast, MissileLock,
         Count
     }
 
@@ -51,6 +52,9 @@ namespace SpaceDragon.Dogfight
                 case CombatCue.CabinTone: return "cabin-tone-loop";
                 case CombatCue.HyperspaceSpool: return "hyperspace-spool";
                 case CombatCue.HyperspaceJump: return "hyperspace-jump";
+                case CombatCue.LaserOverheat: return "laser-overheat";
+                case CombatCue.RepulsorBlast: return "repulsor-blast";
+                case CombatCue.MissileLock: return "missile-lock";
                 default: throw new ArgumentOutOfRangeException(nameof(cue));
             }
         }
@@ -88,6 +92,9 @@ namespace SpaceDragon.Dogfight
         }
 
         /// <summary>Seconds between missile warning chirps: slow when the missile is far (closeness 0), fast when close (1).</summary>
+        /// <summary>The lock-building tone rises one step per stage (0, 1, 2), then the warning takes over.</summary>
+        public static float MissileLockPitch(int step) => step <= 0 ? 1f : step == 1 ? 1.12f : 1.26f;
+
         public static float MissileWarningInterval(float closeness)
         {
             float c = Clamp01(closeness);

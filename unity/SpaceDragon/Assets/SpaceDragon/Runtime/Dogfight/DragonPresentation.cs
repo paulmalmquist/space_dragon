@@ -32,6 +32,7 @@ namespace SpaceDragon.Dogfight
         SampledDragonRig measuredRig;
         DragonRigProfile measuredProfile;
         WingPropulsion wingPropulsion;
+        WingMirror wingMirror; // SD-185: the two wings, and the burners on them, as mirror images
         static readonly float[] ShipPoseWeights = { 0, 1, 0 };
         Vector3 motionRestPosition;
         Quaternion motionRestRotation;
@@ -43,6 +44,17 @@ namespace SpaceDragon.Dogfight
         bool gliding;
 
         public Transform ModelRoot => model;
+        public int MirroredWingBones => wingMirror?.PairCount ?? 0;
+        /// <summary>Metres between the left burner and the mirror of the right one, in the dragon's own frame. Under 0.02 when the wings match.</summary>
+        public float BurnerMirrorGap
+        {
+            get
+            {
+                if (model == null || NozzleLeft == null || NozzleRight == null) return 0;
+                Vector3 l = model.InverseTransformPoint(NozzleLeft.position), r = model.InverseTransformPoint(NozzleRight.position);
+                return Vector3.Distance(l, WingMirrorMath.Mirror(r)) * Mathf.Abs(model.lossyScale.x);
+            }
+        }
         public Transform MuzzleTransform => Socket("socket_muzzle");
         public string ActiveState { get; private set; } = "Flight";
         public float FlightWeight => weights[0];
@@ -123,6 +135,8 @@ namespace SpaceDragon.Dogfight
                     throw new InvalidOperationException("Measured dragon requires three damage attachment mappings.");
                 foreach (var name in rigProfile.damageSockets)
                     if (string.IsNullOrEmpty(name) || !nodes.ContainsKey(name)) throw new InvalidOperationException("Missing measured damage attachment: " + name);
+                // Read the pairs at the imported rest pose, before any clip is sampled.
+                wingMirror = new WingMirror(model,WingMirror.Requested);
                 measuredRig = new SampledDragonRig(model,nodes,rigProfile,new[] {flight,glide,boost});
                 measuredProfile = rigProfile;
                 foreach (var renderer in model.GetComponentsInChildren<Renderer>(true))
@@ -282,7 +296,7 @@ namespace SpaceDragon.Dogfight
                 weights[0] = 0; weights[1] = 1 - boostWeight; weights[2] = boostWeight;
                 ActiveState = boost ? "ShipBoost" : wingPropulsion.Braking ? "ShipBrake" : "ShipCruise";
                 gliding = true;
-                measuredRig.Advance(0,ShipPoseWeights,jawRadians);
+                measuredRig.Advance(0,ShipPoseWeights,jawRadians);wingMirror?.Apply();
                 motion.localPosition = motionRestPosition;
                 // Roll remains unwrapped. Slerping Euler/shortest-path rotations
                 // here would reverse direction through the middle of a full roll.
@@ -306,7 +320,7 @@ namespace SpaceDragon.Dogfight
             {
                 // Keep authored full TRS and a common Flight/Boost phase; the
                 // measured durations control its smoothly changing cadence.
-                measuredRig.Advance(dt,weights,jawRadians);
+                measuredRig.Advance(dt,weights,jawRadians);wingMirror?.Apply();
                 motion.localPosition = motionRestPosition;
                 motion.localRotation = motionRestRotation * Quaternion.AngleAxis((bankRadians + rollRadians) * Mathf.Rad2Deg,Vector3.forward);
                 return;
@@ -379,7 +393,7 @@ namespace SpaceDragon.Dogfight
             strokes = 2 + Mathf.FloorToInt(Random01() * 2); StartStroke(); ActiveState = "Flight";
             if (UsesSpacecraftMode)
             {
-                measuredRig.Advance(0,ShipPoseWeights,0);
+                measuredRig.Advance(0,ShipPoseWeights,0);wingMirror?.Apply();
                 weights[0] = weights[2] = 0; weights[1] = 1;
                 gliding = true; ActiveState = "ShipCruise"; wingPropulsion.Reset();
             }
