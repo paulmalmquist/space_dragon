@@ -47,8 +47,6 @@ namespace SpaceDragon.FirstContact
             return Textured(name, suitMaps, offset, 1, bump);
         }
 
-        public Material SkinTemplate => skin;
-
         public Material Textured(string color, Texture2D[] maps, int offset, float smooth, float bump)
         {
             var paint = Own(new Material(skin) { name = color });

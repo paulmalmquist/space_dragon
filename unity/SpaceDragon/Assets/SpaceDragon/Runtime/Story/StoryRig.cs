@@ -105,7 +105,7 @@ namespace SpaceDragon.FirstContact
             name = member.Name;
             this.motion = motion;
             dice = new System.Random(member.Seed);
-            var actor = new FamilyCivilian(member, parent, true, item => paint.Keep(item), paint.SkinTemplate);
+            var actor = new FamilyCivilian(member, parent, true, item => paint.Keep(item));
             figure = actor.Figure;
             costume = actor.Costume;
             root = actor.Root;

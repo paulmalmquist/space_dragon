@@ -1,4 +1,5 @@
 using System.IO;
+using System.Collections.Generic;
 using System;
 using Object = UnityEngine.Object;
 using UnityEngine;
@@ -39,6 +40,7 @@ namespace SpaceDragon.Family
             var uv = model.Head.uv;
             for (int i = 0; i < at.Length; i++) uv[at[i]] = values[i];
             model.Head.uv = uv;
+            JoinNeckline(figure, model.Head, body);
 
             if (!includeSuit) return;
             for (int i = 0; i < growth.Length; i++)
@@ -49,6 +51,55 @@ namespace SpaceDragon.Family
                 growth[i] = data.Array<float>(faces);
             }
             if (!data.Done) throw new InvalidDataException("Trailing wardrobe data for " + figure.Id);
+        }
+
+        // SCC1 visibility is baked with the helmet liner in place. On a
+        // civilian the liner is open. Remove its shadow below the chin and
+        // carry the exact shading frame across the duplicated wear boundary.
+        static void JoinNeckline(FamilyFigure figure, Mesh head, Mesh clothes)
+        {
+            var top = head.vertices;
+            var atlas = head.uv;
+            var light = head.colors32;
+            var seam = new Dictionary<Vector2, int>();
+            for (int i = 0; i < top.Length; i++)
+            {
+                float y = figure.PortraitPoint(top[i]).y;
+                seam[atlas[i]] = i;
+                if (y >= -90) continue;
+                float t = Mathf.SmoothStep(0, 1, (-y - 90) / 55);
+                light[i].r = (byte)Mathf.RoundToInt(Mathf.Lerp(light[i].r, 255, t));
+                light[i].a = (byte)Mathf.RoundToInt(Mathf.Lerp(light[i].a, 255, t));
+            }
+            head.colors32 = light;
+
+            var normals = clothes.normals;
+            var tangents = clothes.tangents;
+            var headNormals = head.normals;
+            var headTangents = head.tangents;
+            var uv = clothes.uv;
+            var points = clothes.vertices;
+            var colors = new Color32[points.Length];
+            for (int i = 0; i < points.Length; i++)
+            {
+                var p = figure.PortraitPoint(points[i]);
+                // Diffuse fabric away from the throat. Fade the scattering
+                // contribution over the clavicle, before painted shirt folds.
+                float neck = Mathf.SmoothStep(0, 1, (p.y + 295) / 80)
+                    * Mathf.SmoothStep(0, 1, (125 - Mathf.Abs(p.x)) / 56);
+                colors[i] = new Color32(255, 0, (byte)Mathf.RoundToInt(255 * neck), 255);
+                if (seam.TryGetValue(uv[i], out int j) && (top[j] - points[i]).sqrMagnitude < .000004f)
+                {
+                    colors[i] = light[j];
+                    normals[i] = headNormals[j];
+                    tangents[i] = headTangents[j];
+                }
+                points[i] = p;
+            }
+            clothes.normals = normals;
+            clothes.tangents = tangents;
+            clothes.colors32 = colors;
+            clothes.SetUVs(1, points);
         }
 
         static void Fit(Mesh mesh, FamilyFigure.Reader data, bool dressed)

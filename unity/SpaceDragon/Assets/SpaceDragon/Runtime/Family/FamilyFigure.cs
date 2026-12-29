@@ -134,6 +134,8 @@ namespace SpaceDragon.Family
             return model;
         }
 
+        internal Vector3 PortraitPoint(Vector3 point) => (point - origin) * millimetres;
+
         public void SetPortrait(Material face)
         {
             if (!face.HasProperty("_PortraitId")) return;
@@ -197,7 +199,7 @@ namespace SpaceDragon.Family
             mesh.vertices = positions;
             if (pieces == null)
             {
-                for (int i = 0; i < count; i++) positions[i] = (positions[i] - origin) * millimetres;
+                for (int i = 0; i < count; i++) positions[i] = PortraitPoint(positions[i]);
                 mesh.SetUVs(1, positions);
             }
             mesh.colors32 = lighting.Array<Color32>(count);

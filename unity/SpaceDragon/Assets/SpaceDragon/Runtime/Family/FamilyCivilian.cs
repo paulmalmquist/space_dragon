@@ -30,7 +30,7 @@ namespace SpaceDragon.Family
         bool disposed;
 
         public FamilyCivilian(FamilyMember member, Transform parent, bool includeSuit = false,
-            Action<Object> owner = null, Material skin = null)
+            Action<Object> owner = null)
         {
             Figure = FamilyFigure.For(member.Id);
             Root = new GameObject("Family." + member.Name).transform;
@@ -57,22 +57,6 @@ namespace SpaceDragon.Family
                 leg = Bone("L Calf").localPosition.magnitude + Bone("L Foot").localPosition.magnitude;
                 Costume = new FamilyWardrobe(Figure, bind, keep, includeSuit);
                 var maps = Costume.model.Maps;
-                var fabric = skin != null ? new Material(skin) : new Material(Shader.Find("Universal Render Pipeline/Lit"));
-                keep(fabric);
-                fabric.name = member.Id + ".clothes";
-                fabric.SetTexture("_BaseMap", maps[0]);
-                fabric.SetTextureScale("_BaseMap", Vector2.one);
-                fabric.SetTextureOffset("_BaseMap", Vector2.zero);
-                fabric.SetColor("_BaseColor", Color.white);
-                fabric.SetTexture("_BumpMap", maps[1]);
-                fabric.SetFloat("_BumpScale", .72f);
-                fabric.SetTexture("_MetallicGlossMap", maps[2]);
-                fabric.SetFloat("_Smoothness", .78f);
-                fabric.SetFloat("_Metallic", 0);
-                fabric.EnableKeyword("_NORMALMAP");
-                fabric.EnableKeyword("_METALLICSPECGLOSSMAP");
-                Clothing = Wear(Costume.body, new[] { fabric });
-
                 var shader = Resources.Load<Shader>("CabinPortrait");
                 var iris = Figure.IrisMap();
                 keep(iris);
@@ -90,6 +74,9 @@ namespace SpaceDragon.Family
                 head.SetTexture("_SurfaceNormal", maps[1]);
                 head.SetTexture("_SurfaceData", maps[2]);
                 Figure.SetPortrait(head);
+                // Skin, hair and shirt share an atlas. A second lighting model
+                // on the shirt would draw a sawtooth line across the throat.
+                Clothing = Wear(Costume.body, new[] { head });
                 Face = Wear(Costume.model.Head, new[] { head, Eyes });
                 for (int i = 0; i < Face.sharedMesh.blendShapeCount; i++)
                     shapes.Add(Face.sharedMesh.GetBlendShapeName(i), i);

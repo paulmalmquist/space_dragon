@@ -56,7 +56,28 @@ namespace SpaceDragon.FirstContact.Tests
                 Assert.That(face.GetTriangles(1), Is.Not.Empty, id);
                 Assert.That(face.GetTriangles(1).SequenceEqual(packed.Head.GetTriangles(1)), Is.True, id);
                 Assert.That(face.colors32.Length, Is.EqualTo(face.vertexCount), id);
-                Assert.That(face.colors32.SequenceEqual(packed.Head.colors32), Is.True, id);
+                var actual = face.colors32;
+                var baked = packed.Head.colors32;
+                Assert.That(actual.Length, Is.EqualTo(baked.Length));
+                Assert.That(actual.Zip(baked, (a, b) => a.g == b.g && a.b == b.b && a.a >= b.a && a.r >= b.r).All(ok => ok), Is.True, id);
+                Assert.That(actor.clothing.sharedMaterials[0], Is.SameAs(actor.skin.sharedMaterials[0]), id);
+                var cloth = actor.clothing.sharedMesh;
+                Assert.That(cloth.colors32.Length, Is.EqualTo(cloth.vertexCount));
+                var anchor = new Dictionary<Vector2, int>();
+                var upper = face.vertices;
+                var lower = cloth.vertices;
+                var uv = face.uv;
+                for (int i = 0; i < uv.Length; i++) anchor[uv[i]] = i;
+                int common = 0;
+                for (int i = 0; i < lower.Length; i++)
+                {
+                    if (!anchor.TryGetValue(cloth.uv[i], out int j) || (lower[i] - upper[j]).sqrMagnitude > 1e-8f) continue;
+                    Assert.That(cloth.colors32[i], Is.EqualTo(actual[j]), id);
+                    Assert.That(cloth.normals[i], Is.EqualTo(face.normals[j]), id);
+                    Assert.That(cloth.tangents[i], Is.EqualTo(face.tangents[j]), id);
+                    common++;
+                }
+                Assert.That(common, Is.GreaterThan(40), id);
                 Assert.That(face.blendShapeCount, Is.EqualTo(30), id);
                 Assert.That(Weight(actor, "suitFit"), Is.Zero, id);
             }
