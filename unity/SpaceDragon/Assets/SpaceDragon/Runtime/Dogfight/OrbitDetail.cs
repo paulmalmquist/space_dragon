@@ -7,7 +7,11 @@ namespace SpaceDragon.Dogfight
     /// <summary>Scene-local sky replacements with a same-player comparison switch.</summary>
     public sealed class OrbitDetail : IDisposable
     {
+#if UNITY_STANDALONE_WIN || UNITY_EDITOR
         public static bool Legacy { get; } = Array.IndexOf(Environment.GetCommandLineArgs(), "-orbitLegacy") >= 0;
+#else
+        public static bool Legacy { get; } = false; // the web player has no command line
+#endif
         static readonly int LegacyId = Shader.PropertyToID("_SDOrbitLegacy");
         readonly float priorMode;
         readonly MeshFilter filter;
