@@ -1,5 +1,7 @@
 # Current project state
 
+**December 29, 2026 · [UNISON](../reports/2026-12-29-floorplan/unison.md)** on `lenovo/shared-cast` connects The Hum and Evenfall to the same five fitted people. Town Drive and Luke’s traversal roles use the shared civilian cast. See the receipt for the modes exercised and the remaining player checks.
+
 **December 29, 2026 · [KINSHIP](../reports/2026-12-29-floorplan/kinship.md)** on `lenovo/floorplan` updates the five Tripo actors in The Hum. Four local Windows films cover the faces, collar seals and chapter gestures. Live controller and combined export checks remain open.
 
 **December 29, 2026 · [HOMECOMING](../reports/2026-12-29-floorplan/homecoming.md)** on `lenovo/floorplan`. The Hum shows the corrected furniture and the existing Tripo cast. A private Windows replay reached the next chapter. Three films are available for family review. Recognition and a fresh integrated export are still open.

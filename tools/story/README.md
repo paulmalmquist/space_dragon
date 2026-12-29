@@ -1,6 +1,21 @@
 # The story's workshop
 
-For the current [HOMECOMING](../../docs/reports/2026-12-29-floorplan/homecoming.md) cast, keep the original chapter models and suits as rig and clothing references. From the checkout root, run `python -B tools/story/tripo_cast.py`, then `python -B tools/story/tripo_wardrobe.py`, then `python -B tests/test_story_tripo.py`. These steps read the project’s [existing Tripo exports](../../assets/game/characters/tripo-v1/PROVENANCE.json), NumPy, SciPy and Pillow. They rebuild only the `tripo_*` chapter files. Regenerate the wardrobe after changing a skin or any expression topology. For a geometry-only change, `--wear-only` skips reprocessing the materials.
+## Updating a family member
+
+Unity scenes resolve the same [FamilyMember](../../unity/SpaceDragon/Assets/SpaceDragon/Runtime/Family/FamilyMember.cs) by ID. Change motion timing there or in FamilyMotion. The chapter, cabin, clothed traversal and town actors share the fitted figure. A helmet-only view uses the same palette and keeps its own suit-only renderer. Do not use seat order to select a person.
+
+To change an actor’s geometry or expression topology, use the original chapter models and suits as rig references and the [approved Tripo inputs](../../assets/game/characters/tripo-v1/PROVENANCE.json). Start from the checkout root with Python, NumPy, SciPy, Pillow and embreex 4.4.0.post1. Run the geometry and wardrobe steps only when changing their inputs.
+
+```sh
+python -B tools/story/tripo_cast.py
+python -B tools/story/tripo_wardrobe.py
+python -B tools/tripo/cabin-crew.py --all
+python -B tools/tripo/cabin-crew.py --all --check
+python -B -m unittest discover -s tests -p 'test_story*.py'
+dotnet test tools/unity/chapter-tests/ChapterTests.csproj
+```
+
+The packer reads this checkout’s StoryData. The SCC1 files hold the fitted actor and the HOM1 resources hold only clothes, collar and speech differences plus suit reveal timing. A stale wardrobe is rejected. The travel clip subset is copied verbatim from motion.sda for standalone Town Drive. The light streams track the same vertex order. The runtime poses and per-person gaze materials stay local to each performance. Use `--verify-kinship` only when reproducing the 29bf6206 source files.
 
 The Blender room source now places the smaller TV at the yard corner. To see the bedroom, sliding door, lining and working TV, run The Hum in the player. The standalone Blender and `-storyShots` views omit chapter-built details.
 

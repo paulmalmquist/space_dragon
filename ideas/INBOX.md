@@ -2406,3 +2406,11 @@ CONFIRMED for this chapter review. The [house plan](../docs/plans/HOUSE_LAYOUT.m
 > Lets fix the collar clipping and make the Tripo characters’ movements and expressions more realistic. Coordinate with the other sessions and builds and get me updated videos.
 
 CONFIRMED for the existing chapter cast. [KINSHIP evidence and four videos](../docs/reports/2026-12-29-floorplan/kinship.md). The cast is temporary. No new likeness work.
+
+## December 29, 2026 · SD-176 · Shared family across scenes
+
+> Update hum with these same figures and link them in the code with downstream references so when we change one thing it’s the same object.
+
+> Do you understand the underlying problem I’ve identified? We need global things to be consistent. Paul is always Paul and Luke is always Luke etc . Their motion should be consistent and leverage shared code unless it deviates meaningfully.
+
+CONFIRMED. Route through the [characters plan](../docs/plans/CHARACTERS_PLAN.md) and [UNISON checks](../docs/reports/2026-12-29-floorplan/unison.md). The same person can have different targets, actions and equipment. Avoid assigning an appearance, movement rhythm or gait from a seat number.

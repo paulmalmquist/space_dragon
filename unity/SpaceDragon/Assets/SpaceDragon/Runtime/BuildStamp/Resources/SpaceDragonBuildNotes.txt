@@ -2,12 +2,11 @@
 # Each quality cycle that changes the game: pick a new code word, move the old one to
 # "earlier", set "since" and replace the list. Plain words, one change a line, at most 12.
 # Rules: docs/plans/quality-loop.md#code-words. Check: dotnet test tools/unity/buildstamp/tests
-code word: ROSTER
-since: BULWARK
-earlier: BULWARK, JUMPSTART, CANOPY, BEARING, WAYPOINT, SALVO, QUICKSILVER, SPANNER, LAGOON, RIPPLE, DAYSTAR, GRAVITY, ECLIPSE, UMBRA, TETHER, SKYLIGHT, SUNBEAM, PERIGEE, STARDUST, NOVA, METEOR, HALO, APERTURE, BEACON, ECHO, SOLSTICE, DAYBREAK, SUNRISE, QUASAR, VECTOR, ZENITH, ORBIT, NEBULA, AURORA, PULSAR, COMET
-- Press G or F4 to visit the family on the flight deck.
-- Paul pilots, Maria works the shield and the kids have their own consoles.
-- Walk with WASD. Look around with the arrow keys or drag with the right mouse button.
-- Use E at a station and 0 to stand up. Keys 1 to 6 still take you straight there.
-- At the shield station you see the controls through Maria's eyes.
-- Press G or F4 again to fly.
+code word: UNISON
+since: ROSTER
+earlier: ROSTER, BULWARK, JUMPSTART, CANOPY, BEARING, WAYPOINT, SALVO, QUICKSILVER, SPANNER, LAGOON, RIPPLE, DAYSTAR, GRAVITY, ECLIPSE, UMBRA, TETHER, SKYLIGHT, SUNBEAM, PERIGEE, STARDUST, NOVA, METEOR, HALO, APERTURE, BEACON, ECHO, SOLSTICE, DAYBREAK, SUNRISE, QUASAR, VECTOR, ZENITH, ORBIT, NEBULA, AURORA, PULSAR, COMET
+- The Hum and Evenfall now show the same five people.
+- Follow each person's gaze as they speak and put on their suit.
+- Luke keeps the same face in the playground and arena.
+- In Town Drive, the children keep their own looks when they change seats.
+- Press F4 in Dogfight to see the family at work on the flight deck.

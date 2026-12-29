@@ -4,6 +4,14 @@
 
 **Status:** PROPOSED plan. Nothing here switches a character on, approves a likeness or spends money. The phone shot list is in [CHARACTER_PHOTO_SHOT_LIST.md](CHARACTER_PHOTO_SHOT_LIST.md). Turnaround sheets of today's characters are in [the evidence report](../reports/2026-12-28-character-turnarounds/README.md).
 
+## One person across scenes · December 29
+
+**CONFIRMED** by Paul. Each family member has one identity across the Unity game. New performances start with the same character and movement. A scene can add a meaningful action, such as operating a yoke, making a spoken sound, sitting in a van or catching a tether. Seats, relative heights and animation clip names never determine who someone is.
+
+**IMPLEMENTED on `lenovo/shared-cast`**. [FamilyMember](../../unity/SpaceDragon/Assets/SpaceDragon/Runtime/Family/FamilyMember.cs) owns each ID, gait, suit colors, proportions for portrait shading and individual rhythm. [FamilyMotion](../../unity/SpaceDragon/Assets/SpaceDragon/Runtime/Family/FamilyMotion.cs) is shared. [FamilyFigure](../../unity/SpaceDragon/Assets/SpaceDragon/Runtime/Family/FamilyFigure.cs) resolves the fitted Tripo actor. Personal photos were not used. Lyla’s colors are still provisional.
+
+Change a person in the common source and run the [cast checks](../../tools/story/README.md). Keep the chapter’s view, seated controls, recorded acting and traversal targets in their respective scenes. See the [verification report](../reports/2026-12-29-floorplan/unison.md) for the exact scope and outstanding checks.
+
 ## Paul's pick, December 28
 
 Paul chose Tripo: "Use my Tripo to do the characters". The first set is made: [five figures](../reports/2026-12-28-tripo-family/README.md) from written descriptions, realistic, rigged, at the family's heights, about 60,000 triangles each, all off. They have no face shapes yet, so they can't talk or blink, and they aren't likenesses because no photo went in. [Lenovo prompt 24](astra/24-tripo-family-figures.md) verified all five Humanoid imports in a separate Windows player. The [film, views and live frame times](https://github.com/paulmalmquist/space_dragon/blob/lenovo/results/docs/reports/2026-12-28-tripo-family/README.md) compare them with the Story cast. Maria needed Enforce T-Pose. None needed manual bone mapping. The ten-figure scene measured 3.68 ms at p95 against 1.68 ms for the current five. The comparison below is kept as written.
