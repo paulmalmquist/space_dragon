@@ -123,7 +123,12 @@ namespace SpaceDragon.TownDrive.Runtime
                 if (path.WaitingForPedals) Say("pedal");
                 else if (path.AtDoor) Say("door");
                 else if (path.AtVan) Say("van");
-                else if (path.Phase == DeparturePhase.Driveway) Say("grocery");
+                else if (path.Phase == DeparturePhase.Driveway)
+                {
+                    // Releasing the pedal can take a single tick. Retry the destination on
+                    // subsequent driveway ticks so it never cuts off the driving instruction.
+                    if (lastCue != "pedal" || !voice.isPlaying) Say("grocery");
+                }
                 else if (path.Distance < 1 && session.State.elapsedSeconds > .1)
                 {
                     lastStop = lastSkip = lastClick = lastBoard = -1;
