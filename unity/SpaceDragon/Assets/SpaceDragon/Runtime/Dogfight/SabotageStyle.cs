@@ -31,7 +31,7 @@ namespace SpaceDragon.Dogfight
         { Member = member; Way = way; WorkScale = workScale; LandSeconds = landSeconds; StrokeSeconds = strokeSeconds; ApproachLean = lean; Picture = picture; Sound = sound; }
 
         public static readonly SabotageStyle Luna = new SabotageStyle("luna", "Goo in the seams: she pumps sticky goo into the plate's edges, it swells and pops the plate up",
-            .6f, .45f, .4f, 44, "goo-seam", "goo-stretch");
+            .78f, .45f, .43f, 44, "goo-seam", "goo-stretch");
         public static readonly SabotageStyle Luke = new SabotageStyle("luke", "Lines round the plate: he lashes tether lines under its edge and yanks it free",
             .85f, .5f, .55f, 40, "tether-lash", "line-snap");
         public static readonly SabotageStyle Paul = new SabotageStyle("paul", "Armour and leverage: he plants his boots, digs the gauntlets in and pries",
