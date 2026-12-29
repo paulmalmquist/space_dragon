@@ -6,6 +6,8 @@
 > The initial hum day 1 scene needs to change. Upon hitting the backyard ground. It needs to shake and make a loud boom noise. Dad tells the rest of the family (who is more in shock) to stay calm and he'll go see what happened.
 > He tells the family to stay back and he investigates himself. Pick up from there and fill in the more plausible reaction that arrives at the family gaining their suits and receiving the SOS, accepting the challenge. I would think staying home being too dangerous is better so think through that. Staying home too dangerous and excusing the scavenger hunt is the problem that needs solving. Go
 
+**Where it happens (SD-190, [the house layout](../../plans/HOUSE_LAYOUT.md)):** the family starts in the **kids playroom** by the yard. The stream plays on the playroom's wall TV from Dad's laptop on the console under it, so "the computer" in the lines below is that laptop and its picture is on the TV. Past the playroom is the **kitchen** with its island, then the **dining room** open to the **theater room**, with the stairs behind the theater sofa and the front of the house beyond. The glass door to the yard is in the playroom.
+
 Tags as in [A1-00](A1-00_FIRST_CONTACT.md#conventions): **[CINE]**, **[PLAY]**, **[HINT 1/2/3]**, **[SFX]**, **[STATE]**. Every line is a placeholder for the voice workshop. Nothing has to be read, nothing can be lost, and every wait finishes by itself (V4).
 
 ## Why home isn't safe, in one breath
@@ -27,7 +29,7 @@ The Core hums to call its scattered pieces home, and every piece hums back, so e
 | 9 | **The call** | The Core plays its SOS. Through the suits, one word comes through: "Help." The Core says its first words | 7 (end) |
 | 10 | First flight | Same, until Lyla spots gold over town and scans one. A scout turns toward the house | 8 |
 | 11 | **The scout** | Maria's shield over everyone, Luna's goo hushes the Core, the scout turns the sprinkler and Luna's bucket to gold and passes | New, between 8 and 9 |
-| 12 | **The kitchen table** | The map, the van rolling past, why every other plan fails, and the yes | 9 |
+| 12 | **The kitchen island** | The map, the van rolling past, why every other plan fails, and the yes | 9 |
 | 13 | Goodnight | Maria keeps the Core's hum low. Paul watches the sky. "First light." | 10 |
 
 ---
@@ -249,9 +251,9 @@ She peels the goo away and lays her hand on the Core. A soft purple glow (her So
 
 **[STATE]** `a1_scout_passed = true` (new) → **[SAVE cp_a1_02b_scout]** (new, PROPOSED).
 
-## 12 · The kitchen table
+## 12 · The kitchen island
 
-**[CINE]** Inside, lights low, curtains pulled. The Core on its blanket by the back door, the ribbon of light to the computer, the computer a planning station showing the town map with pictures for words. Maria keeps one hand on the Core.
+**[CINE]** Inside, lights low, blinds down. The Core on its blanket by the playroom's back door, a ribbon of its light running to Dad's laptop, and the playroom TV a planning station showing the town map with pictures for words. Maria keeps one hand on the Core. The family stands round the kitchen island next door, where they can see the TV through the wide opening.
 
 The ★ lines stay first:
 
@@ -263,7 +265,7 @@ The ★ lines stay first:
 
 Now the map shows more than it did in the yard: tiny gold sparks moving over the town in rows, from glow to glow.
 
-**[SFX]** Out front, an engine, slow. Headlights slide across the ceiling. Through the front window: a plain white van with a dish on its roof, rolling down the street at walking speed, something inside beeping. It reaches the corner, waits, and turns away. Nobody breathes until it's gone.
+**[SFX]** Out front, an engine, slow. Headlights slide across the ceiling. Through the theater room's tall front window, past the dining table: a plain white van with a dish on its roof, rolling down the street at walking speed, something inside beeping. It reaches the corner, waits, and turns away. Nobody breathes until it's gone.
 
 > LUKE (whisper): "Who's *that*?"
 >
@@ -333,7 +335,7 @@ Paul and Maria look at each other.
 >
 > PAUL: "So we help."
 
-**[PLAY]** One press: **hands in.** Five hands in the middle of the kitchen table, five suits glowing their five colours. **[HINT 3]** They put them in together.
+**[PLAY]** One press: **hands in.** Five hands in the middle of the kitchen island, five suits glowing their five colours. **[HINT 3]** They put them in together.
 
 > FAMILY: "Together."
 >

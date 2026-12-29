@@ -188,7 +188,7 @@ namespace SpaceDragon.FirstContact
             return pane;
         }
 
-        protected static Vector3 OnScreen(float u, float v) => new Vector3(-4 + (u - .5f) * 1.2f, 1.44f + (v - .5f) * .69f, 1.262f);
+        protected static Vector3 OnScreen(float u, float v) => new Vector3(-4 + (u - .5f) * 1.2f, 1.44f + (v - .5f) * .69f, 2.829f);   // just in front of the playroom TV
 
         // ---- who gets light from where -----------------------------------------------------
 

@@ -6,7 +6,7 @@ Made by [tools/story](../../../tools/story/README.md). Nothing here is a likenes
 | --- | --- | --- |
 | People and motion: `*.sdm`, `motion.sda`, `*_body*`, `*_head*` | [Microsoft Rocketbox Avatar Library](https://github.com/microsoft/Microsoft-Rocketbox), revision 0943055. Rebuilt in the game's format, with new clothes and proportions | MIT, © Microsoft Corporation |
 | Suits: `*.suit`, `armor_*`, `weave_*` | Modeled and painted for this project | Original |
-| Living room, yard and loose things: `room*`, `yard*`, `prop*`, `blocks.jpg` | The project's own house, with furniture, plants and surfaces from [Poly Haven](https://polyhaven.com/license) | Original, and CC0 |
+| Rooms, yard and loose things: `room*` (the kids playroom, kitchen, dining and theater room since December 29, 2026), `yard*`, `prop*`, `blocks.jpg` | The project's own house, built in code, with furniture, plants and surfaces from [Poly Haven](https://polyhaven.com/license). The checked accent wall, the rug and the toy bins are painted in code | Original, and CC0 |
 | The sofa | The project's [night shift sofa](../../../assets/game/night-shift/v1/sofa/license.json) | See that file |
 | Town: `town*`, `map*` | Streets, shorelines and building outlines © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright). The school, preschool, stores and every house front are invented | ODbL for the map data. The rest is original |
 | `dragon.dat` | ["FREE DRAGON CHARACTER 3D BY Oscar Creativo"](https://sketchfab.com/3d-models/free-dragon-character-3d-by-oscar-creativo-443971c0f42a49e5bedc0bfe2b544407), by Oscar Creativo. Changed: thinned, posed and given this project's armor. [Provenance](../../../assets/source/dragons/oscar-creativo/provenance.json) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
@@ -15,6 +15,7 @@ Made by [tools/story](../../../tools/story/README.md). Nothing here is a likenes
 | 22 effects in `sounds.snd` since December 29, 2026: `amb_room`, `amb_night`, `wind`, `streak`, `whump`, `hiss`, `fence`, `creak`, `thruston`, `thrust`, `tile0`–`tile3`, `grass0`–`grass3`, `block0`–`block3` | Designed from open recordings on OpenGameArt; every original, its author and its page are in [open-contact](../../../assets/source/audio/open-contact/README.md). The grass steps use Blender Foundation's "Grass Foot Step Sounds (Yo Frankie!)" | CC0, and [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) for the grass steps |
 | Sky: `sky_*` | Painted in code | Original |
 | Lettering in `ui_*` | Baloo 2, Caveat and Nunito | SIL Open Font License |
+| The moving-box labels in `room_*` | Permanent Marker | Apache-2.0 |
 
 ## Microsoft Rocketbox
 

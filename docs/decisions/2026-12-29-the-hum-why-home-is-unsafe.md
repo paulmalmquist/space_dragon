@@ -37,7 +37,7 @@ It's built from facts the story already has, so it adds almost nothing new:
 
 ## Why each easier answer fails, on screen
 
-Each one is tried out loud at the kitchen table and fails for a reason a kid can say back ([the table](../story/scripts/A1-00R_THE_HUM_DAY_1_REVISED.md#every-reason-the-way-a-kid-would-say-it)):
+Each one is tried out loud at the kitchen island and fails for a reason a kid can say back ([the table](../story/scripts/A1-00R_THE_HUM_DAY_1_REVISED.md#every-reason-the-way-a-kid-would-say-it)):
 
 - **Hide it:** Luna's goo hushes it, and the scout passes, but the Core sinks and struggles under the goo. Maria peels it off. Her Soothe can keep the hum low for a night, not forever.
 - **Hand it over:** the van people can't see the gold scouts and would put a hurt thing in a box. A building full of strangers doesn't stop the hum either.
@@ -52,7 +52,7 @@ Paul's staging, made plausible: a boom that shakes the house could be a fire, so
 ## Receiving the SOS and accepting the challenge
 
 - **The SOS, received:** after Five Together and the map, the Core plays the call: the wrong-coloured sky with gold creeping over it, a voice singing. Through the suits, one word comes through: "help". The Core then says its first words, copied from the family: "Help." "Pieces." Its stage 1 voice (SD-179) starts here, which is why Day 2's clipped radio lines make sense.
-- **The challenge, accepted:** at the kitchen table, after every easier answer fails: "Somebody sent this a very long way to get help. It landed in our yard. Nobody picked us." / "But we're here." / "So we help." Five hands in. "Together."
+- **The challenge, accepted:** at the kitchen island, after every easier answer fails: "Somebody sent this a very long way to get help. It landed in our yard. Nobody picked us." / "But we're here." / "So we help." Five hands in. "Together."
 
 ## What it supersedes
 
