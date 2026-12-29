@@ -2400,3 +2400,9 @@ SD-190 · CONFIRMED (the room order in his note; fix the rooms to match the real
 > Lets get the actual rooms in The Hum to match the corrected floor plan too. Coordinate with the other sessions and builds and get me updated videos. Also, let’s use the better people from tripo. We will eventually plug in the real ones but I’d prefer upgraded visuals all around
 
 CONFIRMED for this chapter review. The [house plan](../docs/plans/HOUSE_LAYOUT.md) and [HOMECOMING report](../docs/reports/2026-12-29-floorplan/homecoming.md) connect the room corrections to the furnished set. Use the existing SD-176 characters pending the final cast. Exact measurements and finishes remain PROPOSED.
+
+## December 29, 2026 · SD-176 · Tripo performance in The Hum
+
+> Lets fix the collar clipping and make the Tripo characters’ movements and expressions more realistic. Coordinate with the other sessions and builds and get me updated videos.
+
+CONFIRMED for the existing chapter cast. [KINSHIP evidence and four videos](../docs/reports/2026-12-29-floorplan/kinship.md). The cast is temporary. No new likeness work.

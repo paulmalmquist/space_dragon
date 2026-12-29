@@ -1,5 +1,7 @@
 # Current project state
 
+**December 29, 2026 · [KINSHIP](../reports/2026-12-29-floorplan/kinship.md)** on `lenovo/floorplan` updates the five Tripo actors in The Hum. Four local Windows films cover the faces, collar seals and chapter gestures. Live controller and combined export checks remain open.
+
 **December 29, 2026 · [HOMECOMING](../reports/2026-12-29-floorplan/homecoming.md)** on `lenovo/floorplan`. The Hum shows the corrected furniture and the existing Tripo cast. A private Windows replay reached the next chapter. Three films are available for family review. Recognition and a fresh integrated export are still open.
 
 **December 28 · [Lenovo pacing and family review](../reports/2026-12-28-lenovo-pacing/README.md).** RIPPLE completed both Town routes without an interval over 33 ms. LAGOON passed all three Story launches twice. The first run had five slow frames and the repeat had none. The [five Tripo figures](https://github.com/paulmalmquist/space_dragon/blob/lenovo/results/docs/reports/2026-12-28-tripo-family/README.md) walked in a separate review player. All five remain off.

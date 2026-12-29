@@ -1,6 +1,8 @@
 # FLOORPLAN · House and The Hum · December 29, 2026
 
-**Current chapter review** · [HOMECOMING](homecoming.md) shows the corrected layout in The Hum with the five Tripo characters.
+**Current actor review** · [KINSHIP](kinship.md) covers collar fit, eye movement and hand contact.
+
+**Room review** · [HOMECOMING](homecoming.md) shows the corrected layout in The Hum with the five Tripo characters.
 
 **Follow-up** · [Updated films and verification](updates.md) cover the furniture revisions and both Hum fixes. The findings below describe the first pass.
 
