@@ -1,0 +1,56 @@
+# The family house: rooms in order
+
+**December 29, 2026 · SD-190.** Paul: "the house layout is wrong but we can fix iteratively", "The rooms are incorrect", then a walkthrough and this note:
+
+> I walk from the master bedroom to downstairs. The key difference is walking downstairs reveals the dining room which is connected open style to the main theater room with a big tv. The next is kitchen connected to kids playroom with a smaller tv on the wall which is in between the house playroom and yard
+
+This page is the one record of how the real house is laid out, for every scene that draws it. Paul's words are the ground truth; the clips fill in the rest. Sizes are estimates inside the measured outline. No address or street name goes in this repository, and the clips and stills stay off it.
+
+## Sources
+
+| Source | What it settled | Kept where |
+| --- | --- | --- |
+| Paul's note above | Downstairs order: stairs, dining open to the theater room (big TV), kitchen, kids playroom (smaller wall TV), yard | Here |
+| Three walkthrough clips sent in chat, December 29 (16, 22 and 17 s, recorded one after another from 14:25 UTC) | Upstairs, the stairs and the foot of the stairs, read from 1 fps stills | Off the repo. Six longer originals are in Paul's Drive, too large for the connector to download |
+| October 30 walkthrough ([cues](../REFERENCE_HOME_VIDEO.md)) | Stair silhouette, garage, dining, sectional and TV, kitchen palette, patio, pool | Off the repo |
+| The outline in [`blueprint.ts`](../../src/game/home/blueprint.ts) (SD-106) | Both floors' outer walls, garage, porch and areas in square feet | In the code |
+
+## Floor plan in words
+
+**Upstairs**, from the back of the house toward the street:
+
+1. **Primary bedroom** across the back. A work corner (desk, monitors, exercise bike) sits by the door, under a window.
+2. **Walk-in closet** between the bedroom and the bath. The walkthrough goes bath, closet, bedroom, so the bath is reached through the closet.
+3. **Primary bath**: tub with a shower curtain, a double vanity with a big mirror, the toilet in its own small room.
+4. **Hall** from the bedroom door toward the front, grey walls, doors on one side.
+5. **Loft playroom**, open to the hall: a window, a rug, a dress-up rack and a built-in homework desk with shelves above.
+6. **Kids' bath** off the loft: long and narrow, blue tile, the tub across the far end under a window, the vanity along one side.
+7. **Laundry closet** with louvered bifold doors, beside the kids' bath.
+8. **Girls' bedroom**, its door at the top of the stairs behind a baby gate (pink headboard, ceiling fan).
+9. **A second bedroom** by the landing, dark in the clip; the game calls it Luke's room. It may be the girls' door seen again from another angle.
+10. **Landing**: open to below, a tall window with a hanging chandelier, dark wood rail and iron balusters.
+
+**Stairs**: wood treads, a turn at a landing by a tall shaded window, then tile at the bottom. From the stairs you look down on the sofa and across to the dining table.
+
+**Downstairs**, from the front toward the yard:
+
+1. **Foot of the stairs**: the powder room door straight ahead, the garage door (with coat hooks) beside it, tile floor.
+2. **Dining room**, revealed as you come down, open to
+3. **Theater room**: the big TV and the sectional.
+4. **Kitchen** next, open to
+5. **Kids playroom** with a smaller TV on the wall. It sits between the house and the yard; its door is the way out back.
+6. **Yard**: covered patio, pool behind a mesh fence, lawn, hoop (October clip).
+
+## What each scene draws
+
+| Scene | Now | Status |
+| --- | --- | --- |
+| Two-floor plan (`blueprint.ts` → `ContactPlan.json`): the First Contact house walk with `-storyOff`, the offline house film, the browser walk | Rebuilt December 29 to the order above. Yard door moved from the kitchen to the playroom; Breakfast, Living and Half bath renamed Kids playroom, Theater room and Powder room, with a wall TV in the playroom; upstairs gained the closet between bedroom and bath, the hall, the kids' bath with its tub at the far end, the laundry closet and the girls' door at the top of the stairs | IMPLEMENTED, tested outside Unity. NOT SEEN in Unity: [prompt 29](astra/29-house-rooms-on-the-lenovo.md) |
+| The Hum (default Day 1): `ContactHousePlan` and the baked room set (`tools/story/set_room.py`) | One floor in a line: a living room with a desk, sofa and bookcases opening on the yard, then dining and kitchen, then the entry and garage. The stairs are in the yard-side room | NOT CHANGED. Next: the room by the yard becomes the kids playroom with its smaller TV; the big screen and sectional move to a theater room beside the dining; the stairs, powder room and garage door go together at the front. Every shot in the chapter is placed in that room, and the set's light is baked with scans this sandbox can't download, so it's a separate pass |
+
+## Still unknown
+
+- The kitchen, the theater room, the playroom and the front door aren't in the three clips; the order comes from Paul's note. The other three originals in Drive probably show them.
+- Which way the back of the house faces, and where the front door is relative to the stairs.
+- Real sizes. Everything inside the outline is a guess at proportion.
+- Whether the dark room by the landing is a third bedroom.

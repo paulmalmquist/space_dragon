@@ -169,7 +169,7 @@ function makeFloor(level:Level) {
     wc(22.5,35.2);
     plant(14.33,1.62);plant(1.35,32.1);plant(3,38.5);plant(36,9.86,0,1.28);plant(36,19.26);
     // Warm lights along the sliding door tracks and the angled threshold.
-    beam('#64b6c1',[16,12],[16,17],.26,.046);
+    beam('#64b6c1',[16,8.5],[16,14],.26,.046);
     beam('#64b6c1',[19,21],[25,21],.26,.046);
     beam(teak,[5,34],[8,37],.36,.06);
     box('#347d80',8.75,32.42,3.34,1.67,.05,.015,45);
@@ -188,12 +188,18 @@ function makeFloor(level:Level) {
       box(ink,x,d-1.33,1.77,.18,.13,2.52);box(ink,x,d+.51,.42,.92,.25,2.02);
     }
     for(const x of [14,22])box('#efd690',x,51,.11,12,.02);
+    // The playroom's smaller TV, on the wall opposite the yard door.
+    box(ink,.14,5.2,.1,3.1,1.8,3.7);box('#4db9cd',.2,5.2,.025,2.9,1.62,3.79);
   } else {
     plant(14.3,1.8);plant(14.26,23.1);plant(9.91,48);
-    wc(7.36,19.1);wc(25.62,31.21);bath(5.6,12.1,4);
+    wc(9.05,16.05);wc(25.62,31.21);bath(6.75,20.15,5.5);
+    // Work corner by the bedroom door, rods in the walk-in closet, the loft's homework nook, the washer.
+    box(oak,14.95,5.6,2.1,4.8,.12,2.45);box(ink,15.6,5.6,.1,2.2,1.3,2.9);box('#4db9cd',15.54,5.6,.02,2,1.15,2.98);
+    for(const y of [2.4,4.6])box(steel,9.2,13.1,.06,3.8,.06,y);box(white,9.2,13.1,1.6,3.8,.1,5.6);
+    box(white,8,29.4,6,1.2,.12,2.45);box(white,8,29.85,6,.3,1.6,5.2);box(white,22.1,29.3,1.8,2.2,5.6);
     rug(7.5,25,5.85,6.77,marine);
     disc(teak,7.64,24.2,2.95,1.19);plant(7.64,24.2,1.19,.58);
-    box(white,20.21,23.37,4.4,3.8,.24);box('#8fc4c9',20.21,23.37,4,3.3,.16,.24);
+    box(white,26.75,23.85,2.5,5.3,1.7);oval('#9ecbcc',26.75,23.85,2.24,4.98,.14,1.65);
     for(const [x,d] of [[6.55,2.12],[5.36,33.76],[22.02,43.18]]){
       box(teak,x,d,1.46,1.46,1.55);disc(brass,x,d,.36,.68,1.55);disc(cream,x,d,.95,.65,2.23);
     }

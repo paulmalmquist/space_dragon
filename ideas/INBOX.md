@@ -2379,3 +2379,15 @@ Paul, the space-dragon channel, 9:17 AM ET:
 > He tells the family to stay back and he investigates himself. Pick up from there and fill in the more plausible reaction that arrives at the family gaining their suits and receiving the SOS, accepting the challenge. I would think staying home being too dangerous is better so think through that. Staying home too dangerous and excusing the scavenger hunt is the problem that needs solving. Go
 
 SD-189 · CONFIRMED (the boom and shake on landing; Dad tells the shocked family to stay calm and stay back and investigates alone; home being too dangerous is what justifies the scavenger hunt) · The reasons, beats, lines and state PROPOSED · [Decision](../docs/decisions/2026-12-29-the-hum-why-home-is-unsafe.md) · [Script A1-00R](../docs/story/scripts/A1-00R_THE_HUM_DAY_1_REVISED.md) · [Master list HUM-17 to HUM-19](../docs/plans/MASTER_LIST.md#g1--chapter-one-the-hum) · [Sound list](../docs/plans/SOUND_LIST.md#the-hum-revised-landing-proposed-sd-189) · Routed: chapter 1 and A1-00 (pointers), the parts race decision, scripts index, order of operations. Next: Paul reads the draft; then the voice workshop, a scout model and The Hum's scenes 1 to 10.
+
+## December 29, 2026 · The family house's rooms, from a walkthrough (SD-190)
+
+Paul, the space-dragon channel, 9:18 to 9:46 AM ET, with three walkthrough clips in chat and six originals in Drive:
+
+> Also the house layout is wrong but we can fix iteratively
+> The rooms are incorrect
+> I will video again now that we are getting closer
+> I walk from the master bedroom to downstairs. The key difference is walking downstairs reveals the dining room which is connected open style to the main theater room with a big tv. The next is kitchen connected to kids playroom with a smaller tv on the wall which is in between the house playroom and yard
+
+SD-190 · CONFIRMED (the room order in his note; fix the rooms to match the real house, iteratively) · Room sizes and the upstairs read from the clips PROPOSED · [House layout](../docs/plans/HOUSE_LAYOUT.md) · [Prompt 29](../docs/plans/astra/29-house-rooms-on-the-lenovo.md) · Routed: `src/game/home/blueprint.ts`, `ContactPlan.json`, the offline house film, master list FC-10. Next: the Lenovo walks the rebuilt plan; The Hum's one-floor stage gets the same order in its own pass; the three downstairs clips still in Drive.
+

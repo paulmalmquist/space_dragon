@@ -40,6 +40,23 @@ test('the two heated footprints, garage, covered entry and porch retain their ar
   }
 });
 
+test('the rooms follow the walkthrough order', () => {
+  const names = (level: Level) => roomSpots[level].map(room => room.name);
+  for (const name of ['Kids playroom', 'Kitchen', 'Dining', 'Theater room', 'Powder room', 'Garage']) assert.ok(names(0).includes(name), name);
+  for (const name of ['Primary bedroom', 'Walk-in closet', 'Primary bath', 'Hall', 'Loft playroom', 'Kids bath', 'Laundry', 'Girls bedroom', 'Luke bedroom']) assert.ok(names(1).includes(name), name);
+  const at = (level: Level, name: string) => roomSpots[level].find(room => room.name === name)!.at;
+  // Bedroom, closet and bath in a row: the bath is reached through the closet.
+  const path = [at(1, 'Primary bedroom'), ...route(1, at(1, 'Primary bedroom'), at(1, 'Primary bath'))];
+  const crossing = (line: number) => path.slice(1).flatMap(([u, v], i) => {
+    const [x, d] = path[i];
+    return (d - line) * (v - line) <= 0 && d !== v ? [x + (u - x) * (line - d) / (v - d)] : [];
+  });
+  assert.ok(crossing(11).some(x => x > 4 && x < 7), 'Bath route enters the closet from the bedroom');
+  assert.ok(crossing(15).some(x => x > 3 && x < 6), 'Bath route leaves the closet for the bath');
+  // The playroom sits between the kitchen and the yard.
+  assert.ok(at(0, 'Kids playroom')[1] < at(0, 'Kitchen')[1]);
+});
+
 test('every room on each floor is reachable from every other room without crossing walls or furniture', () => {
   for (const level of [0, 1] as const) {
     for (const from of roomSpots[level]) {
@@ -50,12 +67,17 @@ test('every room on each floor is reachable from every other room without crossi
 });
 
 test('doors, porch openings and stair approaches allow passage and preserve body clearance', () => {
-  for (const p of [[6.5, 35.5], [11.5, 41], [16, 14], [22, 21], [19, 37]] as Point[]) assert.ok(walkable(0, p));
-  for (const p of [[12.5, 11], [10, 16], [17, 28], [6, 30], [14, 41]] as Point[]) assert.ok(walkable(1, p));
-  for (const p of [[5.4, 34.4], [10, 41], [16, 12.5], [25, 21.6], [19, 35.6]] as Point[]) assert.equal(walkable(0, p), false);
-  for (const p of [[2, 37], [12, 49], [17, 14], [24, 18], [21, 37]] as Point[]) verify(0, spawn, p);
+  // Ground floor: front door, garage door, playroom slider to the yard, patio, powder room.
+  for (const p of [[6.5, 35.5], [11.5, 41], [16, 11.25], [22, 21], [19, 37]] as Point[]) assert.ok(walkable(0, p));
+  // Upstairs: bedroom to hall, bedroom to closet, closet to bath, kids' bath, laundry,
+  // girls' room at the top of the stairs, Luke's room.
+  for (const p of [[12.5, 11], [5.5, 11], [4.5, 15], [17, 24.75], [17, 30], [12, 31.75], [14, 41]] as Point[]) assert.ok(walkable(1, p));
+  for (const p of [[5.4, 34.4], [10, 41], [16, 15.5], [25, 21.6], [19, 35.6]] as Point[]) assert.equal(walkable(0, p), false);
+  // The primary bath opens only from the closet, and the girls' room no longer opens on the loft.
+  for (const p of [[10, 16], [6, 30], [17, 22]] as Point[]) assert.equal(walkable(1, p), false);
+  for (const p of [[2, 37], [12, 49], [17, 12], [24, 18], [21, 37]] as Point[]) verify(0, spawn, p);
   assert.deepEqual(route(0, spawn, stairs[0]), [stairs[0]]);
-  assert.deepEqual(route(0, [16, 14], [25, 14]), [[25, 14]]);
+  assert.deepEqual(route(0, [16, 12.6], [27, 12.6]), [[27, 12.6]]);
   assert.deepEqual(route(1, stairs[1], stairs[1]), []);
 });
 

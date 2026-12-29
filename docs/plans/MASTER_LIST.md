@@ -232,6 +232,7 @@ The places the family plays. Ordered by the story.
 | FC-08 | Space Blocks shapes and save | One installation and one note after replay; help clears | M3, M4 | 101 First Contact rule tests, 66 Unity; the Lenovo flagged matching shapes to number keys and the cubby as places a child may need help | MEETS OUTSIDE UNITY · human NOT MEASURED |
 | FC-09 | House camera and walking | Late damped follow, no snap outside cuts, gait matched to distance | M2 (none for the house yet) | `SD_HOUSE_MOTION` built, off | OFF · NO TOOL |
 | FC-10 | The rest of the living room | No flat boxes beside the one real sofa | M5 | Backlog 8, not started | NOT BUILT |
+| FC-11 | Rooms in the real order (SD-190) | Every room in [the house layout](HOUSE_LAYOUT.md) is where it is in the real house, on both floors, in every scene that draws the house | M9 (Paul or the kids recognise it) | Two-floor plan rebuilt December 29: playroom with its TV by the yard door, theater room by the dining, powder room at the stairs; upstairs closet between bedroom and bath, kids' bath, laundry, girls' door at the stairs. Blueprint tests and 120 managed Unity tests pass. The Hum's one-floor stage not changed | BUILT · NOT SEEN · [prompt 29](astra/29-house-rooms-on-the-lenovo.md) |
 
 ### G3 · Town Drive
 
@@ -635,6 +636,8 @@ Still Paul's to answer, not new here: whether to replace the five older Sonniss 
 Left for the inbox and ledger's writers, so two sessions don't take the same number: Paul's two December 27 asks above need an inbox entry with their date and the next unused SD number (SD-158 when this was written, check again), pointing here.
 
 ## Change log
+
+**December 29, 9:46 AM · The house's rooms in the real order (FC-11, SD-190).** Paul: "the house layout is wrong", "The rooms are incorrect", with a walkthrough and his downstairs order: stairs, dining open to the theater room with the big TV, kitchen, kids playroom with a smaller TV between the house and the yard. [The house layout](HOUSE_LAYOUT.md) records the plan in words. The two-floor plan behind the First Contact house walk and the offline house film now follows it; [prompt 29](astra/29-house-rooms-on-the-lenovo.md) walks it on the Lenovo with the next build. The Hum's one-floor stage still has the old order and is the next pass.
 
 **December 29, 9:17 AM · The Hum's landing, Dad alone, and why home isn't safe (P37, SD-189).** Paul: the landing has to shake and boom, Dad tells the shocked family to stay calm and stay back and goes alone, and staying home being too dangerous is what has to justify the scavenger hunt. Drafted, not built: the Core hums to call its pieces and they hum back, so every piece out in town points the gold scouts at the house, and the Core can't stay hushed because humming is how it breathes. A scout passes over the yard on Day 1 night, the van with the dish rolls past, every easier answer fails at the kitchen table, and five hands go in. Added HUM-17 to HUM-19 with a gap row at 9, ahead of the race on the Day 1 tie rule ([decision](../decisions/2026-12-29-the-hum-why-home-is-unsafe.md), [script](../story/scripts/A1-00R_THE_HUM_DAY_1_REVISED.md)).
 
