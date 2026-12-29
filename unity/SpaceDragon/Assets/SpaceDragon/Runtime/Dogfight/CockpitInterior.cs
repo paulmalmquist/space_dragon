@@ -20,6 +20,7 @@ namespace SpaceDragon.Dogfight
         readonly MeshFilter sight;
         readonly Texture2D paint, lights;
         readonly CockpitRail switches;
+        internal CockpitRail Switches => switches;
         static Vector3 Point(float x,float y,float z) => new Vector3((x-800)*z/900,(450-y)*z/900,z);
 
         enum Finish { Seal, Rubber, Body, Blue, Steel, Lip, Gold, Bronze, Glass, Cyan, Amber, Lamp, Black }

@@ -24,10 +24,10 @@ namespace SpaceDragon.Dogfight
         public float RecoveryFraction => recovery / RecoverySeconds;
 
         /// <summary>Advance one simulation step with the current button state. True means fire one shot now.</summary>
-        public bool Tick(float dt, bool held)
+        public bool Tick(float dt, bool held, float rate = 1)
         {
             if (!FlightState.Finite(dt) || dt < 0) dt = 0;
-            recovery = Math.Max(0, recovery - dt);
+            recovery = Math.Max(0, recovery - dt * rate);
             buffered = Math.Max(0, buffered - dt);
             if (held && !wasHeld) { Presses++; buffered = BufferSeconds; }
             wasHeld = held;
@@ -35,6 +35,9 @@ namespace SpaceDragon.Dogfight
             buffered = 0; recovery = RecoverySeconds; Shots++;
             return true;
         }
+
+        public void CancelPress() { buffered = 0; wasHeld = false; }
+        public void CoolDown() { recovery = 0; }
 
         /// <summary>A button already held when combat starts or resumes must be released first.</summary>
         public void Reset(bool heldNow = false)

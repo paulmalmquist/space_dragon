@@ -13,9 +13,9 @@ namespace SpaceDragon.Dogfight
         readonly Mesh rail;
         readonly GameObject left, right;
 
-        public CockpitRail(Transform parent)
+        public CockpitRail(Transform parent, bool core = false)
         {
-            var file = Resources.Load<TextAsset>("TripoHull/rail");
+            var file = Resources.Load<TextAsset>(core ? "TripoHull/core" : "TripoHull/rail");
             if (file == null) return;
             var data = file.bytes;
             Resources.UnloadAsset(file);
@@ -54,6 +54,15 @@ namespace SpaceDragon.Dogfight
                 paint.SetTexture("_EmissionMap", texture);
                 paint.SetColor("_EmissionColor", Color.white * .26f);
                 paint.EnableKeyword("_EMISSION");
+                if (core)
+                {
+                    rail.name = paint.name = "Tripo / Evenfall Core";
+                    var bounds = rail.bounds;
+                    float factor = .59f / Mathf.Max(bounds.size.x, bounds.size.z);
+                    left = Install(parent, Vector3.up * .06f - new Vector3(bounds.center.x, bounds.min.y, bounds.center.z) * factor,
+                        Quaternion.identity, Vector3.one * factor);
+                    return;
+                }
                 left = Mount(parent, false);
                 right = Mount(parent, true);
             }
@@ -75,11 +84,17 @@ namespace SpaceDragon.Dogfight
                 centre.x = -centre.x;
                 rotation = new Quaternion(rotation.x, -rotation.y, -rotation.z, rotation.w);
             }
-            var box = new GameObject(mirror ? "Starboard switches" : "Port switches");
+            return Install(parent, centre, rotation, new Vector3(mirror ? -scale : scale, scale, scale));
+        }
+
+        internal GameObject Install(Transform parent, Vector3 centre, Quaternion rotation, Vector3 scale)
+        {
+            if (!rail) return null;
+            var box = new GameObject(rail.name);
             box.transform.SetParent(parent, false);
             box.transform.localPosition = centre;
             box.transform.localRotation = rotation;
-            box.transform.localScale = new Vector3(mirror ? -scale : scale, scale, scale);
+            box.transform.localScale = scale;
             box.AddComponent<MeshFilter>().sharedMesh = rail;
             var surface = box.AddComponent<MeshRenderer>();
             surface.sharedMaterial = paint;

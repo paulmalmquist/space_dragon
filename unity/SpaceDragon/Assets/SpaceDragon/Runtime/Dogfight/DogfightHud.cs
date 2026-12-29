@@ -69,6 +69,12 @@ namespace SpaceDragon.Dogfight
             GUI.matrix = Matrix4x4.Scale(new Vector3(scale,scale,1)); GUI.color = Color.white;
             try
             {
+                if (encounter.CabinActive)
+                {
+                    DrawCabin();
+                    if (encounter.Paused) DrawOverlay();
+                    return;
+                }
                 if (encounter.FollowingMember && !encounter.Dead && !encounter.Comeback.Active)
                 {
                     DrawMemberFlight();
@@ -104,6 +110,7 @@ namespace SpaceDragon.Dogfight
                     Text(new Rect(width/2-210,height-180,420,27),"ARMOR RUPTURE",Amber,center);
                     Text(new Rect(width/2-210,height-151,420,23),"CREW SECURE  /  RECOVERY SYSTEM ACTIVE",Cyan,center);
                 }
+                if (encounter.FoldWake > 0) DrawFoldWake();
                 if (encounter.Paused || (encounter.Dead && !encounter.Crashing)) DrawOverlay();
             }
             finally { GUI.matrix = prior; GUI.color = priorColor; }
@@ -714,7 +721,15 @@ namespace SpaceDragon.Dogfight
             // Always keep the complete legend available, including on canvases
             // where the compact flight instruments cannot show every reminder.
             Fill(new Rect(r.x+25,r.y+366,r.width-50,1),new Color(.58f,.91f,.94f,.3f));
-            if (encounter.FollowingMember && !encounter.Dead && !encounter.Comeback.Active)
+            if (encounter.CabinActive)
+            {
+                string[] tips = UsingController
+                    ? new [] { "L3   RETURN TO FLIGHT", "L1 / R1   STATIONS", "DPAD   SELECT", "CROSS   USE   /   SQUARE   REVERSE", "CIRCLE   CABIN" }
+                    : new [] { "G OR F4   RETURN TO FLIGHT", "0   CABIN     1–5   CHOOSE A STATION", "ARROWS   SELECT     SPACE   USE", "CLICK   USE     RIGHT CLICK   REVERSE", "Evenfall keeps flying. Repairs resume when you return." };
+                for (int i = 0; i < tips.Length; i++)
+                    Text(new Rect(r.x+25,r.y+376+i*22,r.width-50,21),tips[i],Cyan,small);
+            }
+            else if (encounter.FollowingMember && !encounter.Dead && !encounter.Comeback.Active)
             {
                 string[] controls = { "SUIT FLIGHT", UsingController ? "LEFT STICK TO STEER" : "WASD OR ARROWS TO STEER",
                     UsingController ? "DPAD RIGHT TO SPEED UP, LEFT TO BRAKE" : "R TO SPEED UP, F TO BRAKE",
@@ -725,7 +740,7 @@ namespace SpaceDragon.Dogfight
             }
             else if(UsingController)
             {
-                string[] controls={"LS FLY / RS AIM / L2+R3 CENTER / R3 COCKPIT","R2 "+PrimaryLabel+" / L2 ZOOM",
+                string[] controls={"LS FLY / RS AIM / L3 CABIN / R3 COCKPIT","R2 "+PrimaryLabel+" / L2 ZOOM",
                     "L1/R1 ROLL / CHASE   L2 + L1/R1 BANK","CROSS BOOST / CIRCLE SHARP TURN","SQUARE MISSILE / TRIANGLE FIRE BEAM",
                     "DPAD UP HELP / DPAD DOWN WINGMAN","DPAD LEFT / RIGHT THROTTLE","HOLD SHARE/CREATE + DPAD LEFT / UP / RIGHT",
                     "REPAIR: HULL / PROPULSION / WEAPONS",
@@ -739,7 +754,7 @@ namespace SpaceDragon.Dogfight
                 Text(new Rect(r.x+25,r.y+420,r.width-50,21),"SHIFT BOOST / Q/E ROLL / RMB+Q/E BANK / B TURN",Muted,small);
                 Text(new Rect(r.x+25,r.y+442,r.width-50,21),"ENTER MISSILE  /  SPACE BEAM  /  HOLD TAB REPAIR",Muted,small);
                 Text(new Rect(r.x+25,r.y+464,r.width-50,21),"T WINGMAN  /  F1 HELP  /  ESC PAUSE OR RESUME",Muted,small);
-                Text(new Rect(r.x+25,r.y+486,r.width-50,21),"V COCKPIT  /  WHEEL PICK  /  Y TAG  /  ALT + [ ] PARTS",Cyan,small);
+                Text(new Rect(r.x+25,r.y+486,r.width-50,21),"V COCKPIT  /  G OR F4 CABIN  /  Y TAG  /  ALT + [ ] PARTS",Cyan,small);
             }
             Text(new Rect(r.x+30,r.y+508+helpExtra,r.width-60,26),"Local lab. Campaign progress and family saves stay separate.",Muted,small);
             if (soundCredit > 0)

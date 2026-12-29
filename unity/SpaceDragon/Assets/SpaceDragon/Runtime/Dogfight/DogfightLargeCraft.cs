@@ -140,7 +140,7 @@ namespace SpaceDragon.Dogfight
             largeCraft.Aim(Muzzle, AimWorld - Muzzle);
             bool lyla = string.Equals(tuning.LargeCraftScanner, "lyla", System.StringComparison.OrdinalIgnoreCase);
             if (!largeCraft.Scanned && Vector3.Distance(largeCraft.Position, Flight.Position) < 450) largeCraft.Scan(lyla);
-            if (Quiet) return;
+            if (Quiet || RegroupSeconds > 0) return;
             // Nobody is hurt: the turrets hold fire while a member is outside.
             foreach (var shot in largeCraft.Turrets(dt, Flight.Position, boarding != null && boarding.Outside))
                 SpawnBolt(shot.Origin, shot.Direction * 210 + largeCraft.Velocity, true, 7);
