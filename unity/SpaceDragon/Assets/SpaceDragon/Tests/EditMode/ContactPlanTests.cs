@@ -77,6 +77,21 @@ namespace SpaceDragon.FirstContact.Tests
 
         [TestCase(0)]
         [TestCase(1)]
+        public void StairMarkerClearsTheTreadsWithoutMovingTheWalker(int floor)
+        {
+            var level = data.floors[floor];
+            Assert.That(level.MarkerHeight(level.stairs, 1.18f), Is.Positive);
+            Assert.That(level.MarkerHeight(new Dot(12, 25), 1.18f), Is.Zero);
+            foreach (int index in level.treads)
+            {
+                var step = level.parts[index];
+                Assert.That(level.MarkerHeight(new Dot(step.x, step.d), 0),
+                    Is.EqualTo(step.y + step.h / 2).Within(.001));
+            }
+        }
+
+        [TestCase(0)]
+        [TestCase(1)]
         public void EveryRoomIsWalkableFromStairsWithoutTeleport(int floor)
         {
             var level = data.floors[floor];

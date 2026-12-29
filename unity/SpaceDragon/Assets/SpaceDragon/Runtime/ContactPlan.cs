@@ -47,11 +47,30 @@ namespace SpaceDragon.FirstContact
         public sealed class Floor
         {
             public Part[] parts;
+            public int[] treads;
             public Line[] walls;
             public BoundsBox[] furnishings;
             public Polygon[] polygons;
             public Room[] rooms;
             public Dot stairs;
+
+            // Visual marker only. Follow the highest step under the disc without
+            // moving the camera, the feet used for collision, or the floor trigger.
+            public float MarkerHeight(Dot p, float radius)
+            {
+                float top = 0;
+                if (treads == null) return top;
+                foreach (int index in treads)
+                {
+                    if ((uint)index >= parts.Length) continue;
+                    var step = parts[index];
+                    float dx = Math.Max(0, Math.Abs(step.x - p.x) - step.w / 2);
+                    float dd = Math.Max(0, Math.Abs(step.d - p.d) - step.l / 2);
+                    if (dx * dx + dd * dd <= radius * radius)
+                        top = Math.Max(top, step.y + step.h / 2);
+                }
+                return top;
+            }
 
             public bool CanStand(Dot p)
             {

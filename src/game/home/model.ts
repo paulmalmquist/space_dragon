@@ -53,8 +53,10 @@ function makeFloor(level:Level) {
     beam('#d7c9b1',a,b,.43,2.35);beam('#fffaed',a,b,.48,.11,2.35);
     beam('#f6eee2',a,b,.5,.24);
   }
+  const treads:number[]=[];
   for(let i=0;i<11;i++) {
     const d=34.5+i*.56, y=(level?10-i:i)*.16;
+    treads.push(parts.length);
     box(teak,15.5,d,3,.57,y+.12);
     box(oak,15.5,d-.24,3,.1,.045,y+.12);
     for(const x of [14,17]) box(slate,x,d,.067,.068,.95,y);
@@ -101,9 +103,11 @@ function makeFloor(level:Level) {
       if(i!==1||n===2) box(i===0?marine:brass,vertical?x:x+a,vertical?d+a:d+.28,1,.93,.46,1.44,13-i*17);
     }
   }
-  function bath(x:number,d:number,w:number) {
+  function bath(x:number,d:number,w:number,double=false) {
     box(sage,x,d,w,1.72,2.55);box(white,x,d,w+.08,1.8,.19,2.55);
-    oval('#adc3c8',x,d,1.52,1.11,.18,2.68);disc(steel,x+.6,d,.14,.34,2.73);
+    for(const cx of double?[x-w/4,x+w/4]:[x]){
+      oval('#adc3c8',cx,d,1.52,1.11,.18,2.68);disc(steel,cx+.6,d,.14,.34,2.73);
+    }
   }
   function wc(x:number,d:number) {
     box(white,x,d+.73,1.45,.52,1.98);
@@ -199,7 +203,7 @@ function makeFloor(level:Level) {
     box(ink,.345,5.2,.1,3.1,1.8,3.7);box('#4db9cd',.405,5.2,.02,2.9,1.62,3.79);
   } else {
     plant(14.3,1.8);plant(14.26,23.1);plant(9.91,48);
-    wc(9.05,16.05);wc(25.62,31.21);bath(6.75,20.15,5.5);
+    wc(9.05,16.05);wc(25.62,31.21);bath(6.75,19.84,5.5,true);
     // Inside the original footprints, allow 0.25 ft for the wall skirting.
     // Bedroom work corner, solid end panels and a stand for the monitor.
     for(const d of [3.4,7.8])box(walnut,14.82,d,1.68,.14,2.45);
@@ -219,6 +223,11 @@ function makeFloor(level:Level) {
     box(white,8,29.43,5.68,.58,.1,4.3);box(white,8,29.43,6,.58,.1,5.55);
     for(let i=0;i<6;i++)box([marine,brass,teak][i%3],5.38+i*.19,29.43,.17,.45,.8+.09*(i%3),4.4);
 
+    // The bifolds are open against the jambs, below the cutaway caps.
+    for(const d of [28.15,31.85]) {
+      box(cream,17.5,d,.94,.15,2.32);
+      for(let i=0;i<10;i++)box(white,17.5,d,.78,.22,.09,.17+i*.21);
+    }
     // Stack the two laundry units clear of both cut walls.
     for(const y of [0,2.75]){
       box(white,22.04,29.34,1.38,2.08,2.75,y);
@@ -234,7 +243,7 @@ function makeFloor(level:Level) {
       box(teak,x,d,1.46,1.46,1.55);disc(brass,x,d,.36,.68,1.55);disc(cream,x,d,.95,.65,2.23);
     }
   }
-  return {parts,polygons:(level?[shells[1]]:[shells[0],garage,entry,porch]).map(p=>({points:p.map(dot)})),
+  return {parts,treads,polygons:(level?[shells[1]]:[shells[0],garage,entry,porch]).map(p=>({points:p.map(dot)})),
     walls:walls[level].map(([a,b])=>({a:dot(a),b:dot(b)})),
     furnishings:[...furnishings[level],...secondaryBlockers[level]].map(([x1,d1,x2,d2])=>({x1,d1,x2,d2})),
     rooms:roomSpots[level].map(({name,at,areas})=>({

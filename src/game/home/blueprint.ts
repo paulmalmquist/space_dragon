@@ -108,10 +108,12 @@ export const secondaryBlockers: Footprint[][] = [
   ],
   [
     // Double vanity, toilets, kids' tub and loft table
-    [4, 19.3, 9.5, 21], [8.3, 15.2, 9.8, 16.9], [24.89, 30.28, 26.35, 32.2],
+    [4, 18.94, 9.5, 21], [8.3, 15.2, 9.8, 16.9], [24.89, 30.28, 26.35, 32.2],
     [25.5, 21.2, 28, 26.5], [6.16, 22.72, 9.12, 25.68],
     // Work corner desk, closet rods, loft homework nook and stacked washer
     [13.9, 3.2, 16, 8], [8.4, 11.2, 10, 15], [5, 28.8, 11, 30], [21.2, 28.2, 23, 30.4],
+    // Laundry bifolds parked against the ends of the opening
+    [17, 28, 18, 28.26], [17, 31.74, 18, 32],
     // Bedside tables and plant pots
     [5.82, 1.39, 7.28, 2.85], [4.63, 33.03, 6.09, 34.49], [21.29, 42.45, 22.75, 43.91],
     [13.8, 1.3, 14.8, 2.3], [13.76, 22.6, 14.76, 23.6], [9.41, 47.5, 10.41, 48.5],

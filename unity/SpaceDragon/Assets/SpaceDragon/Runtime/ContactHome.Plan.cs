@@ -7,6 +7,7 @@ namespace SpaceDragon.FirstContact
     {
         private static readonly Vector3 PlanOrigin = new Vector3(-115, 0, -80);
         private const float Foot = .3048f;
+        private const float MarkerRadius = .36f;
         private GameObject planSet, planWalker, planStar;
         private readonly GameObject[] planLevels = new GameObject[2];
         private Vector3 planCenter, planVelocity;
@@ -91,7 +92,7 @@ namespace SpaceDragon.FirstContact
             planLevels[0] = BuildLevel(source.floors[0], "Ground floor", box, ball, cylinder);
             planLevels[1] = BuildLevel(source.floors[1], "Upper floor", box, ball, cylinder);
             var walker = new Batch();
-            walker.Round(Paint.Ink, Vector3.up * .025f, .36f, .36f, .04f);
+            walker.Round(Paint.Ink, Vector3.up * .025f, MarkerRadius, MarkerRadius, .04f);
             walker.Round(Paint.Sky, Vector3.up * .052f, .31f, .31f, .02f);
             walker.Round(Paint.Pool, Vector3.up * .39f, .24f, .18f, .6f);
             walker.Cushion(Paint.Ivory, Vector3.up * .86f, Vector3.one * .21f);
@@ -130,7 +131,7 @@ namespace SpaceDragon.FirstContact
             }
             var point = new Vector3(walk.Feet.x, 0, -walk.Feet.d) * Foot;
             if ((point - planWalker.transform.localPosition).sqrMagnitude > 1) seconds = 0; // Room shortcut.
-            planWalker.transform.localPosition = point;
+            planWalker.transform.localPosition = point + Vector3.up * (Foot * walk.Current.MarkerHeight(walk.Feet, MarkerRadius / Foot));
             if (seconds > 0)
                 facing = Mathf.SmoothDampAngle(planWalker.transform.localEulerAngles.y, facing, ref markerTurn, .085f, Mathf.Infinity, seconds);
             planWalker.transform.localRotation = Quaternion.Euler(0, facing, 0);
