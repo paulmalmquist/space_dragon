@@ -157,8 +157,10 @@ function makeFloor(level:Level) {
       plant(x+1,d,1.28,.39);box('#bf543c',x-1,d,1,.76,.11,1.28,9);box(cream,x-1,d,.93,.72,.05,1.39,9);
     }
     if(i===6) {
-      box(slate,x,d,w-.2,l-.28,2.27);box(oak,x,d,w,l,.16,2.27);
-      box(ink,x+.35,d,.2,3.4,1.82,2.68);box('#4db9cd',x+.24,d,.035,3.2,1.64,2.77);
+      // Keep the back of the console inside the wall trim. A pedestal bridges the screen gap.
+      box(slate,x-.13,d,w-.46,l-.28,2.27);box(oak,x-.13,d,w-.26,l,.16,2.27);
+      box(ink,x+.35,d,.42,1,.06,2.43);box(ink,x+.35,d,.14,.42,.19,2.49);
+      box(ink,x+.35,d,.2,3.4,1.82,2.68);box('#4db9cd',x+.235,d,.03,3.2,1.64,2.77);
       box(slate,x-.42,d,.58,1.59,.08,2.43);
       for(let j=0;j<8;j++)box(steel,x-.42,d-.7+j*.2,.5,.04,.035,2.51);
       seat(x-1.48,d,-1);
@@ -188,18 +190,46 @@ function makeFloor(level:Level) {
       box(ink,x,d-1.33,1.77,.18,.13,2.52);box(ink,x,d+.51,.42,.92,.25,2.02);
     }
     for(const x of [14,22])box('#efd690',x,51,.11,12,.02);
-    // The playroom's smaller TV, on the wall opposite the yard door.
-    box(ink,.14,5.2,.1,3.1,1.8,3.7);box('#4db9cd',.2,5.2,.025,2.9,1.62,3.79);
+    // The cutaway wall stops at 2.46 ft. Keep the checked mounting panel behind the TV.
+    box('#93989a',0,5.2,.43,4.2,3.34,2.46);
+    for(let i=0;i<6;i++)for(let j=0;j<5;j++)if((i+j)%2===0)
+      box('#bdc0bf',.22,3.45+i*.7,.01,.7,.66,2.48+j*.66);
+    box(cream,0,5.2,.48,4.2,.11,5.8);
+    box(ink,.255,5.2,.08,1.3,.75,4.2);
+    box(ink,.345,5.2,.1,3.1,1.8,3.7);box('#4db9cd',.405,5.2,.02,2.9,1.62,3.79);
   } else {
     plant(14.3,1.8);plant(14.26,23.1);plant(9.91,48);
     wc(9.05,16.05);wc(25.62,31.21);bath(6.75,20.15,5.5);
-    // Work corner by the bedroom door, rods in the walk-in closet, the loft's homework nook, the washer.
-    box(oak,14.95,5.6,2.1,4.8,.12,2.45);box(ink,15.6,5.6,.1,2.2,1.3,2.9);box('#4db9cd',15.54,5.6,.02,2,1.15,2.98);
-    for(const y of [2.4,4.6])box(steel,9.2,13.1,.06,3.8,.06,y);box(white,9.2,13.1,1.6,3.8,.1,5.6);
-    box(white,8,29.4,6,1.2,.12,2.45);box(white,8,29.85,6,.3,1.6,5.2);box(white,22.1,29.3,1.8,2.2,5.6);
+    // Inside the original footprints, allow 0.25 ft for the wall skirting.
+    // Bedroom work corner, solid end panels and a stand for the monitor.
+    for(const d of [3.4,7.8])box(walnut,14.82,d,1.68,.14,2.45);
+    box(oak,14.82,5.6,1.84,4.8,.12,2.45);
+    box(ink,15.35,5.6,.54,.84,.06,2.57);box(ink,15.35,5.6,.1,.24,.27,2.63);
+    box(ink,15.35,5.6,.1,2.2,1.3,2.9);box('#4db9cd',15.29,5.6,.02,2,1.15,2.98);
+    box(slate,14.48,5.6,.42,1.35,.06,2.57);
+
+    // Two closet rods anchored into full-height ends, shallow shelf behind them.
+    for(const d of [11.35,14.65])box(cream,9.06,d,1.32,.14,5.6);
+    for(const y of [2.4,4.6])box(steel,8.85,13,.08,3.16,.08,y);
+    box(white,9.36,13,.72,3.44,.1,5.6);
+
+    // Loft homework desk with open bookcase supported by both gables.
+    for(const x of [5.08,10.92])box(white,x,29.26,.16,.92,5.55);
+    box(oak,8,29.26,5.68,.92,.12,2.45);
+    box(white,8,29.43,5.68,.58,.1,4.3);box(white,8,29.43,6,.58,.1,5.55);
+    for(let i=0;i<6;i++)box([marine,brass,teak][i%3],5.38+i*.19,29.43,.17,.45,.8+.09*(i%3),4.4);
+
+    // Stack the two laundry units clear of both cut walls.
+    for(const y of [0,2.75]){
+      box(white,22.04,29.34,1.38,2.08,2.75,y);
+      box(steel,21.33,29.34,.04,1.94,.33,y+2.2);
+      oval(steel,21.34,29.34,.17,1.55,1.55,y+.35);
+      oval(ink,21.3,29.34,.16,1.25,1.25,y+.5);
+    }
     rug(7.5,25,5.85,6.77,marine);
     disc(teak,7.64,24.2,2.95,1.19);plant(7.64,24.2,1.19,.58);
-    box(white,26.75,23.85,2.5,5.3,1.7);oval('#9ecbcc',26.75,23.85,2.24,4.98,.14,1.65);
+    // Kids' tub against the far wall, inside both strips of skirting.
+    box(white,26.62,23.9,2.2,5.2,1.7);oval('#9ecbcc',26.62,23.9,1.94,4.88,.14,1.65);
     for(const [x,d] of [[6.55,2.12],[5.36,33.76],[22.02,43.18]]){
       box(teak,x,d,1.46,1.46,1.55);disc(brass,x,d,.36,.68,1.55);disc(cream,x,d,.95,.65,2.23);
     }
@@ -207,7 +237,9 @@ function makeFloor(level:Level) {
   return {parts,polygons:(level?[shells[1]]:[shells[0],garage,entry,porch]).map(p=>({points:p.map(dot)})),
     walls:walls[level].map(([a,b])=>({a:dot(a),b:dot(b)})),
     furnishings:[...furnishings[level],...secondaryBlockers[level]].map(([x1,d1,x2,d2])=>({x1,d1,x2,d2})),
-    rooms:roomSpots[level].map(({name,at})=>({name,at:dot(at)})),stairs:dot(stairs[level])};
+    rooms:roomSpots[level].map(({name,at,areas})=>({
+      name,at:dot(at),areas:areas.map(([x1,d1,x2,d2])=>({x1,d1,x2,d2}))
+    })),stairs:dot(stairs[level])};
 }
 export function createHomePlan() {
   return {floors:[makeFloor(0),makeFloor(1)],spawn:dot(spawn),goal:dot(goal)};

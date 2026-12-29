@@ -49,20 +49,31 @@ export const walls: Segment[][] = [
   ],
 ];
 
-export const roomSpots: { name: string; at: Point }[][] = [
+// Label the side of the doorway the walker is on. Areas are [x1, d1, x2, d2]
+// in plan feet. The landing point alone can be closer through a wall.
+export const roomSpots: { name: string; at: Point; areas: Footprint[] }[][] = [
   [
-    { name: 'Kids playroom', at: [5, 5] }, { name: 'Kitchen', at: [5.5, 16] },
-    { name: 'Dining', at: [6.75, 27] }, { name: 'Theater room', at: [20.8, 30] },
-    { name: 'Entry', at: spawn }, { name: 'Stairs', at: stairs[0] }, { name: 'Powder room', at: [21, 37] },
-    { name: 'Garage', at: [18, 50] }, { name: 'Porch', at: goal },
+    { name: 'Kids playroom', at: [5, 5], areas: [[0,0,16,10.5],[10.25,10.5,16,14]] },
+    { name: 'Kitchen', at: [5.5, 16], areas: [[0,10.5,10.25,14],[0,14,16,21]] },
+    { name: 'Dining', at: [6.75, 27], areas: [[0,21,12,32]] },
+    { name: 'Theater room', at: [20.8, 30], areas: [[12,21,28,34]] },
+    { name: 'Entry', at: spawn, areas: [[0,32,12,41]] },
+    { name: 'Stairs', at: stairs[0], areas: [[12,34,19,41],[24,34,28,41]] },
+    { name: 'Powder room', at: [21, 37], areas: [[19,34,24,41]] },
+    { name: 'Garage', at: [18, 50], areas: [[8,41,28,60]] },
+    { name: 'Porch', at: goal, areas: [[16,8,38,21]] },
   ],
   [
-    { name: 'Primary bedroom', at: [6, 5] }, { name: 'Walk-in closet', at: [5.5, 13] },
-    { name: 'Primary bath', at: [5.5, 17.5] }, { name: 'Hall', at: [13, 16] },
-    { name: 'Loft playroom', at: [11, 26] }, { name: 'Kids bath', at: [21, 25.5] },
-    { name: 'Laundry', at: [19, 30.5] },
-    { name: 'Girls bedroom', at: [7.5, 36] }, { name: 'Luke bedroom', at: [22, 47] },
-    { name: 'Stairs', at: stairs[1] },
+    { name: 'Primary bedroom', at: [6, 5], areas: [[0,0,16,11]] },
+    { name: 'Walk-in closet', at: [5.5, 13], areas: [[0,11,10,15]] },
+    { name: 'Primary bath', at: [5.5, 17.5], areas: [[0,15,10,21]] },
+    { name: 'Hall', at: [13, 16], areas: [[10,11,16,21]] },
+    { name: 'Loft playroom', at: [11, 26], areas: [[0,21,17,30]] },
+    { name: 'Kids bath', at: [21, 25.5], areas: [[17,21,28,28],[23,28,28,33]] },
+    { name: 'Laundry', at: [19, 30.5], areas: [[17,28,23,33]] },
+    { name: 'Girls bedroom', at: [7.5, 36], areas: [[0,30,12,41]] },
+    { name: 'Luke bedroom', at: [22, 47], areas: [[8,41,28,51],[19,39,28,41]] },
+    { name: 'Stairs', at: stairs[1], areas: [[12,30,17,33],[12,33,19,41]] },
   ],
 ];
 

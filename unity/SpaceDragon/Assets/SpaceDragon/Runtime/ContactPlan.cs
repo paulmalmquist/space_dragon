@@ -25,7 +25,7 @@ namespace SpaceDragon.FirstContact
             }
         }
         [Serializable] public struct BoundsBox { public float x1, d1, x2, d2; }
-        [Serializable] public struct Room { public string name; public Dot at; }
+        [Serializable] public struct Room { public string name; public Dot at; public BoundsBox[] areas; }
         [Serializable] public struct Part { public string kind, color; public float x, y, d, w, h, l, yaw; }
         [Serializable] public struct Polygon
         {
@@ -91,6 +91,12 @@ namespace SpaceDragon.FirstContact
                 float best = float.PositiveInfinity;
                 foreach (var room in rooms)
                 {
+                    // The shared plan owns the room boundaries. Keep the nearest
+                    // anchor as a fallback for older exports without label areas.
+                    if (room.areas != null)
+                        foreach (var area in room.areas)
+                            if (p.x >= area.x1 && p.x < area.x2 && p.d >= area.d1 && p.d < area.d2)
+                                return room.name;
                     float distance = room.at.Squared(p);
                     if (distance < best) { best = distance; label = room.name; }
                 }

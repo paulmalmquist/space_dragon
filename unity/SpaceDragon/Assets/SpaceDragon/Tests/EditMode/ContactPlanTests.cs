@@ -53,6 +53,28 @@ namespace SpaceDragon.FirstContact.Tests
             Assert.That(walk.Room, Is.EqualTo("Entry"));
         }
 
+        [TestCase(1, 12, 6, "Primary bedroom")]
+        [TestCase(1, 6, 10, "Primary bedroom")]
+        [TestCase(1, 7.5f, 13, "Walk-in closet")]
+        [TestCase(1, 11, 13, "Hall")]
+        [TestCase(1, 14.5f, 29.25f, "Loft playroom")]
+        [TestCase(1, 16, 24.75f, "Loft playroom")]
+        [TestCase(1, 18, 24.75f, "Kids bath")]
+        [TestCase(1, 18, 30, "Laundry")]
+        [TestCase(1, 13.5f, 31.75f, "Stairs")]
+        [TestCase(1, 8, 31.75f, "Girls bedroom")]
+        [TestCase(0, 14.5f, 30, "Theater room")]
+        [TestCase(0, 15, 11.25f, "Kids playroom")]
+        [TestCase(0, 17, 11.25f, "Porch")]
+        [TestCase(0, 18, 36, "Stairs")]
+        [TestCase(0, 20, 36, "Powder room")]
+        public void LabelsRespectWallsAndThresholds(int level, float x, float d, string room)
+        {
+            var point = new Dot(x, d);
+            Assert.That(data.floors[level].CanStand(point), Is.True, "Check an actual walk position");
+            Assert.That(data.floors[level].Nearest(point), Is.EqualTo(room));
+        }
+
         [TestCase(0)]
         [TestCase(1)]
         public void EveryRoomIsWalkableFromStairsWithoutTeleport(int floor)
