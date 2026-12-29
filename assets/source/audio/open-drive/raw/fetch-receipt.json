@@ -1,0 +1,336 @@
+{
+ "made": "2026-12-29T04:16:51Z",
+ "files": [
+  {
+   "id": "oga-racing-car-engine-sound-loops-0",
+   "url": "https://opengameart.org/sites/default/files/loop_0.wav",
+   "page": "https://opengameart.org/content/racing-car-engine-sound-loops",
+   "license": "CC0",
+   "author": "domasx2",
+   "source": "OpenGameArt",
+   "download_sha256": "69d74b106509037ce547429e4c3f9ae906b0fffe88d0bb8b3b5a8b0cfc239048",
+   "download_bytes": 76332,
+   "file": "oga-racing-car-engine-sound-loops-0.wav",
+   "listen": "listen/oga-racing-car-engine-sound-loops-0.ogg",
+   "page_sha256": "a4684aaee891987f68fbd08689c488a816376635f69ecc92871c3976e29c8b10"
+  },
+  {
+   "id": "oga-racing-car-engine-sound-loops-1",
+   "url": "https://opengameart.org/sites/default/files/loop_1_0.wav",
+   "page": "https://opengameart.org/content/racing-car-engine-sound-loops",
+   "license": "CC0",
+   "author": "domasx2",
+   "source": "OpenGameArt",
+   "download_sha256": "0bc6bf7e1ad33d347ed805b4f2b55d1f79e38f892006f98acbe85a3177ff77a2",
+   "download_bytes": 58920,
+   "file": "oga-racing-car-engine-sound-loops-1.wav",
+   "listen": "listen/oga-racing-car-engine-sound-loops-1.ogg",
+   "page_sha256": "b6225782a55ffafef421244c9b175ea982264eb4d2694877299407de67529c46"
+  },
+  {
+   "id": "oga-racing-car-engine-sound-loops-2",
+   "url": "https://opengameart.org/sites/default/files/loop_2_0.wav",
+   "page": "https://opengameart.org/content/racing-car-engine-sound-loops",
+   "license": "CC0",
+   "author": "domasx2",
+   "source": "OpenGameArt",
+   "download_sha256": "e26bef6f1804670aba02b6b9a8c5485cf05a6a1e902a5a50c098230ace49967f",
+   "download_bytes": 60322,
+   "file": "oga-racing-car-engine-sound-loops-2.wav",
+   "listen": "listen/oga-racing-car-engine-sound-loops-2.ogg",
+   "page_sha256": "537520cd43c2d48256f5dd64bce2e712f0b168850cdb88d1f27151df6cd60b2d"
+  },
+  {
+   "id": "oga-racing-car-engine-sound-loops-3",
+   "url": "https://opengameart.org/sites/default/files/loop_3_0.wav",
+   "page": "https://opengameart.org/content/racing-car-engine-sound-loops",
+   "license": "CC0",
+   "author": "domasx2",
+   "source": "OpenGameArt",
+   "download_sha256": "015aee5cd2dec394b28ff0994360c780cfbe29c3cddfb16dba8df81b4a68eea2",
+   "download_bytes": 54454,
+   "file": "oga-racing-car-engine-sound-loops-3.wav",
+   "listen": "listen/oga-racing-car-engine-sound-loops-3.ogg",
+   "page_sha256": "de8dfd1fa5971be7b23d1ae6a1071c4e98a747767fa497e8af059d7f521e0602"
+  },
+  {
+   "id": "oga-racing-car-engine-sound-loops-4",
+   "url": "https://opengameart.org/sites/default/files/loop_4_0.wav",
+   "page": "https://opengameart.org/content/racing-car-engine-sound-loops",
+   "license": "CC0",
+   "author": "domasx2",
+   "source": "OpenGameArt",
+   "download_sha256": "fadf4420104d9273e6cc0a1c4583d863937af382382866251fc2b8dc005f9369",
+   "download_bytes": 55760,
+   "file": "oga-racing-car-engine-sound-loops-4.wav",
+   "listen": "listen/oga-racing-car-engine-sound-loops-4.ogg",
+   "page_sha256": "5029d70e1ae5b98030646f498c08561fae5f8654a670ae342ec1344a0ca8891c"
+  },
+  {
+   "id": "oga-racing-car-engine-sound-loops-5",
+   "url": "https://opengameart.org/sites/default/files/loop_5_0.wav",
+   "page": "https://opengameart.org/content/racing-car-engine-sound-loops",
+   "license": "CC0",
+   "author": "domasx2",
+   "source": "OpenGameArt",
+   "download_sha256": "e0c65476764931770e46308dec744a196d8ecf996f8c7675f125805d28609b34",
+   "download_bytes": 55648,
+   "file": "oga-racing-car-engine-sound-loops-5.wav",
+   "listen": "listen/oga-racing-car-engine-sound-loops-5.ogg",
+   "page_sha256": "e22336380c32ad7d2107451d5f47c9841cc8d2b0b0da47a362d23ffe6742d0f3"
+  },
+  {
+   "id": "oga-car-engine-start-01-a",
+   "url": "https://opengameart.org/sites/default/files/generic_car_startengine.wav",
+   "page": "https://opengameart.org/content/car-engine-start-01",
+   "license": "CC0",
+   "author": "looneybits",
+   "source": "OpenGameArt",
+   "download_sha256": "fa9c199daf6b06a53267f32d764fb19522fc364304ad009bf8b6e392adbe5654",
+   "download_bytes": 291074,
+   "file": "oga-car-engine-start-01-a.wav",
+   "listen": "listen/oga-car-engine-start-01-a.ogg",
+   "page_sha256": "f44fd121f033b5436813b4a1ee2d6e3f79b3fd8c634d2a0303a18057c224f5c2"
+  },
+  {
+   "id": "oga-car-engine-start-01-b",
+   "url": "https://opengameart.org/sites/default/files/generic_car_startengine_1.wav",
+   "page": "https://opengameart.org/content/car-engine-start-01",
+   "license": "CC0",
+   "author": "looneybits",
+   "source": "OpenGameArt",
+   "download_sha256": "1f50e855d5924221017093117407274ec1c929e83ec0f1940b1d6cdd941fc8ff",
+   "download_bytes": 177842,
+   "file": "oga-car-engine-start-01-b.wav",
+   "listen": "listen/oga-car-engine-start-01-b.ogg",
+   "page_sha256": "19606dfb81c306963ca8cbe6dc1e802aee041c44acb52b8a2f02d1cd35b4992a"
+  },
+  {
+   "id": "oga-car-engine-start-up-02",
+   "url": "https://opengameart.org/sites/default/files/engine_start_up_01.wav",
+   "page": "https://opengameart.org/content/car-engine-start-up-02",
+   "license": "CC0",
+   "author": "looneybits",
+   "source": "OpenGameArt",
+   "download_sha256": "026311134479a4bb21f7f9a4a64c2b47791373c6e3613d36045387eee0fa0b23",
+   "download_bytes": 634438,
+   "file": "oga-car-engine-start-up-02.wav",
+   "listen": "listen/oga-car-engine-start-up-02.ogg",
+   "page_sha256": "84f6cc1b9b8327f37898156e64888ca195f140d6d7a50476c9ba2f4064c65e76"
+  },
+  {
+   "id": "oga-cardoorsfx-closing",
+   "url": "https://opengameart.org/sites/default/files/door_closing.wav",
+   "page": "https://opengameart.org/content/cardoorsfx",
+   "license": "CC0",
+   "author": "looneybits",
+   "source": "OpenGameArt",
+   "download_sha256": "0f5a47631d8705c583999998f75f4384d555fef3089a4ad61e0484800089576c",
+   "download_bytes": 126088,
+   "file": "oga-cardoorsfx-closing.wav",
+   "listen": "listen/oga-cardoorsfx-closing.ogg",
+   "page_sha256": "61652a87a2fd8ab07a78cf83c9f6fdfa78a433b2064f729b2836caa62c2e89a9"
+  },
+  {
+   "id": "oga-cardoorsfx-opening",
+   "url": "https://opengameart.org/sites/default/files/door_opening.wav",
+   "page": "https://opengameart.org/content/cardoorsfx",
+   "license": "CC0",
+   "author": "looneybits",
+   "source": "OpenGameArt",
+   "download_sha256": "3f8f458e388ca1e3f8ebc2e3b144655e4d53b377951556e12c9796dd2b6f029d",
+   "download_bytes": 174544,
+   "file": "oga-cardoorsfx-opening.wav",
+   "listen": "listen/oga-cardoorsfx-opening.ogg",
+   "page_sha256": "c4b2e9b850888ea2f5e8ceaa9a5d40bad2e368ac2cb1cee0d994100e05d16012"
+  },
+  {
+   "id": "oga-car-blinker-sfx-1",
+   "url": "https://opengameart.org/sites/default/files/blinker01.wav",
+   "page": "https://opengameart.org/content/car-blinker-sfx",
+   "license": "CC0",
+   "author": "looneybits",
+   "source": "OpenGameArt",
+   "download_sha256": "6a0065ea229d2985673ec69d475ca75f18bb335525bd24be0f5c4084a7b8cb02",
+   "download_bytes": 135494,
+   "file": "oga-car-blinker-sfx-1.wav",
+   "listen": "listen/oga-car-blinker-sfx-1.ogg",
+   "page_sha256": "5473ded59b46c0a6ed0b74f92dd332e2c08a37de620ee3662c7d44d77cb7405b"
+  },
+  {
+   "id": "oga-car-blinker-sfx-2",
+   "url": "https://opengameart.org/sites/default/files/blinker02.wav",
+   "page": "https://opengameart.org/content/car-blinker-sfx",
+   "license": "CC0",
+   "author": "looneybits",
+   "source": "OpenGameArt",
+   "download_sha256": "e487404ded70a7261c825e0894666e42e0ed334282f765ca53fc05f1562022f6",
+   "download_bytes": 266950,
+   "file": "oga-car-blinker-sfx-2.wav",
+   "listen": "listen/oga-car-blinker-sfx-2.ogg",
+   "page_sha256": "5dbe7b3d15714a854b24181cad942e71601544d769bfa6f6ef052a8d48441b89"
+  },
+  {
+   "id": "oga-car-blinker-sfx-3",
+   "url": "https://opengameart.org/sites/default/files/blinker03.wav",
+   "page": "https://opengameart.org/content/car-blinker-sfx",
+   "license": "CC0",
+   "author": "looneybits",
+   "source": "OpenGameArt",
+   "download_sha256": "585b4be06bec0f1115bdff11e4d542a747c06c688d65b6afcba7fde8ff6a8c4d",
+   "download_bytes": 267334,
+   "file": "oga-car-blinker-sfx-3.wav",
+   "listen": "listen/oga-car-blinker-sfx-3.ogg",
+   "page_sha256": "ed4bbabd0dfa4a78063ffb2b05d5455081bde6b4e21f397d926d79689d1ee715"
+  },
+  {
+   "id": "oga-car-1",
+   "url": "https://opengameart.org/sites/default/files/car1.wav",
+   "page": "https://opengameart.org/content/car-1-1",
+   "license": "CC0",
+   "author": "Yaroslav_Novikov",
+   "source": "OpenGameArt",
+   "download_sha256": "85d1ca20f95244c558b57e2be465c8efcf2f7425bb54049e9eddcbec7f1739af",
+   "download_bytes": 2850368,
+   "file": "oga-car-1.wav",
+   "listen": "listen/oga-car-1.ogg",
+   "page_sha256": "d685d7290291ebdc99ad405dba0bf3ac34ca101091bb23ce8093ee7d3801b034"
+  },
+  {
+   "id": "oga-car-signal",
+   "url": "https://opengameart.org/sites/default/files/car2.wav",
+   "page": "https://opengameart.org/content/car-signal",
+   "license": "CC0",
+   "author": "Yaroslav_Novikov",
+   "source": "OpenGameArt",
+   "download_sha256": "51732bfcb33198483ddab8f591641317445b993f56cd473eccd4641b0f8341c9",
+   "download_bytes": 259404,
+   "file": "oga-car-signal.wav",
+   "listen": "listen/oga-car-signal.ogg",
+   "page_sha256": "50f287e6136a854db485a8e3400e9ef057327856b92a836d89a9ff210ab70232"
+  },
+  {
+   "id": "oga-motor-sound-effect",
+   "url": "https://opengameart.org/sites/default/files/motor_looping_0.mp3",
+   "page": "https://opengameart.org/content/motor-sound-effect",
+   "license": "CC0",
+   "author": "EZduzziteh",
+   "source": "OpenGameArt",
+   "download_sha256": "2723d016a09a3fcc29dfe164fb925f094709a25d9ed5fcb9d895a319f04cff7a",
+   "download_bytes": 21184,
+   "file": "oga-motor-sound-effect.mp3",
+   "listen": null,
+   "page_sha256": "141905553ba7ec11cf6231d2f213acdbeeed9f1b462ade960e8af0d72448017d"
+  },
+  {
+   "id": "oga-car-acceleration",
+   "url": "https://opengameart.org/sites/default/files/car%20acceleration.wav",
+   "page": "https://opengameart.org/content/car-acceleration",
+   "license": "CC0",
+   "author": "mikeask",
+   "source": "OpenGameArt",
+   "download_sha256": "81e87bbc3d2e5e3c5644f302171d0bfd3883e171e81fb89311bc1473dc9d636c",
+   "download_bytes": 749758,
+   "file": "oga-car-acceleration.wav",
+   "listen": "listen/oga-car-acceleration.ogg",
+   "page_sha256": "2817ca5b7f11ed91376cfde7d464f29f9c2d0794ff4f5265fbf8b24ee0fbea2a"
+  },
+  {
+   "id": "oga-high-traffic-road-sounds",
+   "url": "https://opengameart.org/sites/default/files/gatve%20Varniu_2.ogg",
+   "page": "https://opengameart.org/content/high-traffic-road-sounds",
+   "license": "CC0",
+   "author": "IgnasD",
+   "source": "OpenGameArt",
+   "download_sha256": "1c7ce49677ade7ebc4c7f3bd58657a730b892713382d197ea96a2c0f4ead0c51",
+   "download_bytes": 558092,
+   "file": "oga-high-traffic-road-sounds.ogg",
+   "listen": null,
+   "page_sha256": "fb1d899e499a354a79f6723e73c4102fa620f53eb44d4675518b5105a1674f40"
+  },
+  {
+   "id": "oga-different-steps",
+   "url": "https://opengameart.org/sites/default/files/%5Bkdd%5DDifferentSteps_0.zip",
+   "page": "https://opengameart.org/content/different-steps-on-wood-stone-leaves-gravel-and-mud",
+   "license": "CC0",
+   "author": "TinyWorlds",
+   "source": "OpenGameArt",
+   "download_sha256": "987d072b7deaa65177e005ddd8185f2351be7c9a76cd7575dea560549c39b33b",
+   "download_bytes": 77711,
+   "members_available": [
+    "wood03.ogg",
+    "wood02.ogg",
+    "wood01.ogg",
+    "stone01.ogg",
+    "mud02.ogg",
+    "leaves02.ogg",
+    "leaves01.ogg",
+    "gravel.ogg"
+   ],
+   "kept": [
+    {
+     "member": "wood01.ogg",
+     "file": "oga-different-steps--wood01.ogg",
+     "sha256": "482d97c5e1e6eb7b239be46f25d093ebebb94cefb56eedb04807b6a5dc68e972",
+     "bytes": 8569
+    },
+    {
+     "member": "wood02.ogg",
+     "file": "oga-different-steps--wood02.ogg",
+     "sha256": "588bb121bd3db005b4c2a5b55c1cf39b8ec620f820c2123ac1f62748d132dac2",
+     "bytes": 8672
+    },
+    {
+     "member": "stone01.ogg",
+     "file": "oga-different-steps--stone01.ogg",
+     "sha256": "99b04d784eb6b531777a64fb0e319f104eb7cdd6b625c1fac68f511605930a2c",
+     "bytes": 9329
+    },
+    {
+     "member": "wood03.ogg",
+     "file": "oga-different-steps--wood03.ogg",
+     "sha256": "9b677c284389163f132b94e1323ea713a4c7ac9d5fba849cf7cbf8b53a1627e2",
+     "bytes": 9832
+    },
+    {
+     "member": "mud02.ogg",
+     "file": "oga-different-steps--mud02.ogg",
+     "sha256": "354682c2cb340cd787d892d31beb87c45dda94ca6e8363b16828ab2f1d129b82",
+     "bytes": 9925
+    },
+    {
+     "member": "leaves01.ogg",
+     "file": "oga-different-steps--leaves01.ogg",
+     "sha256": "93b3bbcd06380eec54335d1869924db6ff2cc6c1cb103502133d78484c5ca836",
+     "bytes": 11761
+    },
+    {
+     "member": "leaves02.ogg",
+     "file": "oga-different-steps--leaves02.ogg",
+     "sha256": "477c35bfd3f740915b24f93cb66364523217692d2749057f9b8be162eb8209f4",
+     "bytes": 11823
+    },
+    {
+     "member": "gravel.ogg",
+     "file": "oga-different-steps--gravel.ogg",
+     "sha256": "34e6057ec1581b5cb8802e4942952b00b1dac235bfcb0ed8cff0ceb15a3ebbbf",
+     "bytes": 21087
+    }
+   ],
+   "page_sha256": "7fa5647e4593cb120aad4424233aad7a473dac51236cfa4e4126153939818c48"
+  },
+  {
+   "id": "oga-enginemechanic-loop",
+   "url": "https://opengameart.org/sites/default/files/loop.flac",
+   "page": "https://opengameart.org/content/enginemechanic-working-sound",
+   "license": "CC0",
+   "author": "jwiese",
+   "source": "OpenGameArt",
+   "download_sha256": "9b27e733e7fb201450c49c7c9ad5b3b6751138f69b7a1a494cd14f3ef6f85019",
+   "download_bytes": 145172,
+   "file": "oga-enginemechanic-loop.flac",
+   "listen": "listen/oga-enginemechanic-loop.ogg",
+   "page_sha256": "505846ce527612e5fca8a9f0a8ffc1264cba8e612bea006e58ba37256bceec5b"
+  }
+ ]
+}
