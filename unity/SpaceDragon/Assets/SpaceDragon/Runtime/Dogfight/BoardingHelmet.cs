@@ -41,6 +41,15 @@ namespace SpaceDragon.Dogfight
                     var colour = ReadColour(reader, 1);
                     float metal = ReadChannel(reader, 1), rough = ReadChannel(reader, 1);
                     var emission = ReadColour(reader, 64);
+                    // Earlier SDH1 exports have red paint. Match the real armour
+                    // even on those players, keeping the sealed visor and gold collar.
+                    if (string.Equals(member, "luke", StringComparison.OrdinalIgnoreCase) &&
+                        name.EndsWith(".shell", StringComparison.OrdinalIgnoreCase))
+                    {
+                        // Paint takes linear SDH1 channels. Suit tints are sRGB.
+                        colour = BoardingSuitFigure.Looks[member].plate.linear;
+                        emission = colour * .09f;
+                    }
                     var mesh = ReadMesh(reader, name);
                     var part = new GameObject(name);
                     part.transform.SetParent(Root, false);

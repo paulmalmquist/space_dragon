@@ -119,114 +119,47 @@ namespace SpaceDragon.Dogfight
         {
             if (line == null) return;
             var b = boarding;
-            if (boardingFigure != null && (PullingPlate ||
-                b.Tethered && b.Phase == BoardingPhase.Dismantling && deckWeight == 1))
+            if (boardingFigure == null || !b.Visible) { line.Hide(); return; }
+            Vector3 right = boardingFigure.TetherAnchor;
+            if (b.Phase == BoardingPhase.Dismantling && (PullingPlate || b.Tethered && deckWeight == 1))
             {
-                var left = boardingFigure.LeftGrip;
-                var right = boardingFigure.TetherAnchor;
+                // The crossbar follows the moving plate. Wait for it to come out
+                // of the seam before lashing it, including on repeat attempts.
+                if (PullingPlate && !craftWorkCue.gameObject.activeSelf) { line.Hide(); return; }
+                Vector3 left = boardingFigure.LeftGrip;
                 Vector3 pin = PullingPlate ? craftWorkCue.position : (left + right) * .5f
-                    + boardingSuit.forward * (.24f - .10f * deckStrain) + boardingSuit.up * (.1f + .18f * deckStrain);
-                line.Pry(left, right, pin, deckStrain, b.Progress);
+                    + boardingSuit.forward * (.24f - .10f * deckStrain) + boardingSuit.up * (.025f + .18f * deckStrain);
+                Vector3 spread = PullingPlate ? craftWorkCue.right * .11f : boardingSuit.right * .046f;
+                line.Pry(left, right, pin, spread, deckStrain, b.Progress, ReducedMotion);
+                return;
             }
-            else if (boardingFigure != null && b.Tethered &&
-                (b.Phase == BoardingPhase.Flying || b.Phase == BoardingPhase.Docking) &&
-                MemberDestination is Vector3 end)
+
+            if (b.Phase == BoardingPhase.Returning)
             {
-                float fade = b.Phase == BoardingPhase.Docking ? 1 - BoardingState.Ramp(0, .25f, b.PhaseTime) : 1;
-                line.Draw(boardingFigure.TetherAnchor, end, b.Pull, b.Yank, fade);
+                line.Recall(right, b.PhaseTime, ReducedMotion);
+                return;
             }
-            else line.Hide();
-        }
-    }
-
-    // A short wave of slack straightens into the load-bearing line. Both
-    // renderers use the player's existing additive weapon shader and depth test.
-    sealed class BoardingLine
-    {
-        const int Points = 17;
-        readonly Vector3[] points = new Vector3[Points];
-        readonly LineRenderer cable, halo;
-        readonly Material coreMaterial, bloomMaterial;
-        readonly GameObject rig;
-
-        public BoardingLine(Transform parent)
-        {
-            rig = new GameObject("Boarding tether");
-            rig.transform.SetParent(parent, false);
-            var shader = Shader.Find("SpaceDragon/Dogfight/Weapon Energy");
-            coreMaterial = new Material(shader) { name = "Tether core" };
-            bloomMaterial = new Material(shader) { name = "Tether sheath" };
-            cable = Strand("Core", coreMaterial);
-            halo = Strand("Halo", bloomMaterial);
-            Hide();
-        }
-
-        LineRenderer Strand(string name, Material material)
-        {
-            material.SetFloat("_Flame", 0);
-            var beam = new GameObject(name).AddComponent<LineRenderer>();
-            beam.transform.SetParent(rig.transform, false);
-            beam.useWorldSpace = true;
-            beam.sharedMaterial = material;
-            beam.receiveShadows = false;
-            beam.shadowCastingMode = ShadowCastingMode.Off;
-            beam.positionCount = Points;
-            beam.numCapVertices = 2;
-            return beam;
-        }
-
-        public void Draw(Vector3 grip, Vector3 end, float pull, float yank, float fade)
-        {
-            if (fade <= 0 || (grip - end).sqrMagnitude < .1f) { Hide(); return; }
-            Vector3 along = (end - grip).normalized;
-            Vector3 transverse = Vector3.Cross(along, Vector3.up).normalized;
-            float slack = 1 - BoardingState.Ramp(.03f, .46f, pull);
-            float span = Mathf.Min(1, (end - grip).magnitude / 12);
-            for (int i = 0; i < Points; i++)
+            if (!CraftRun && (b.Phase == BoardingPhase.Flying || b.Phase == BoardingPhase.Docking))
             {
-                float t = i / (Points - 1f);
-                float wave = Mathf.Sin(Mathf.PI * t) * span;
-                Vector3 offset = (Vector3.up * .88f + transverse * Mathf.Cos(5 * t - 4 * pull)) * slack;
-                offset += transverse * (.09f * yank * Mathf.Sin(10 * t - 16 * pull));
-                points[i] = Vector3.Lerp(grip, end, t) + wave * offset;
+                var racer = BoardingEnemy(b.TargetId);
+                if (racer != null && !racer.Dead && AgilePull(racer))
+                {
+                    Quaternion hull = racer.RolePilot.Rotation;
+                    Vector3 latch = racer.Position + hull * b.Tuning.LatchOffset;
+                    Vector3 delta = latch - b.Position;
+                    float closing = Vector3.Dot(delta.normalized, b.Velocity - racer.RolePilot.Velocity);
+                    // Feed cable before engagement. The flight rules alone decide
+                    // if the cast connects and when the acceleration starts.
+                    float paid = b.Tethered ? 1 : BoardingLine.Cast(delta.magnitude - b.Tuning.PullRange, closing);
+                    float reel = b.Phase == BoardingPhase.Docking ? BoardingState.Ramp(.03f, .34f, b.PhaseTime) : 0;
+                    // The latch is the hips target. Put the hook on the panel
+                    // between the two eventual hand contacts, below that point.
+                    Vector3 contact = latch + hull * new Vector3(0, -.31f, .48f);
+                    line.CastTo(right, contact, paid, b.Pull, b.Yank, reel, ReducedMotion);
+                    return;
+                }
             }
-            float width = .017f + .014f * yank;
-            float far = Mathf.Clamp(.003f * Vector3.Distance(grip, end), width, .15f);
-            cable.startWidth = width; cable.endWidth = far;
-            halo.startWidth = width * 3.4f; halo.endWidth = far * 3.4f;
-            coreMaterial.SetColor("_Tint", new Color(1.35f, 1.58f, 1.86f, fade));
-            bloomMaterial.SetColor("_Tint", new Color(.03f, .68f, 1.25f, (.36f + .42f * yank) * fade));
-            cable.SetPositions(points); halo.SetPositions(points);
-            cable.enabled = halo.enabled = true;
-        }
-
-        // Both wrist lines cinch into a raised V and recoil when the fitting gives.
-        public void Pry(Vector3 left, Vector3 right, Vector3 lip, float strain, float progress)
-        {
-            float fade = BoardingState.Ramp(.01f, .11f, progress) * (1 - BoardingState.Ramp(.95f, 1, progress));
-            if (fade <= 0) { Hide(); return; }
-            for (int i = 0; i < Points; i++)
-            {
-                float t = i / (Points - 1f);
-                points[i] = t <= .5f ? Vector3.Lerp(left, lip, t * 2) : Vector3.Lerp(lip, right, 2 * t - 1);
-            }
-            cable.startWidth = cable.endWidth = .013f + strain * .008f;
-            halo.startWidth = halo.endWidth = .052f + strain * .032f;
-            coreMaterial.SetColor("_Tint", new Color(1.2f, 1.45f, 1.75f, fade));
-            bloomMaterial.SetColor("_Tint", new Color(.1f + strain, .7f, 1.25f - strain, .65f * fade));
-            cable.SetPositions(points); halo.SetPositions(points);
-            cable.enabled = halo.enabled = true;
-        }
-
-        public void Hide() { cable.enabled = halo.enabled = false; }
-        public void Release()
-        {
-            Release(rig); Release(coreMaterial); Release(bloomMaterial);
-        }
-        static void Release(Object item)
-        {
-            if (Application.isPlaying) Object.Destroy(item);
-            else Object.DestroyImmediate(item);
+            line.Hide();
         }
     }
 }
