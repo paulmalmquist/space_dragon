@@ -37,6 +37,7 @@
     <PackageReference Include="NUnit" Version="3.14.0" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="$(DogfightRuntime)/../Family/*.cs" Link="Family/%(Filename)%(Extension)" />
     <Compile Include="$(DogfightRuntime)/../NightShift/*.cs" Link="NightShift/%(Filename)%(Extension)" />
     <Compile Include="$(DogfightRuntime)/../OfflineFilm/*.cs" Link="OfflineFilm/%(Filename)%(Extension)" />
     <Compile Include="$(DogfightRuntime)/*.cs" Link="Runtime/%(Filename)%(Extension)" />

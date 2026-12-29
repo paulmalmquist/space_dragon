@@ -7,12 +7,35 @@ Shader "SpaceDragon/Dogfight/Cabin Portrait"
         _SurfaceData("Metal and finish", 2D) = "black" {}
         _Detail("Surface grain", 2D) = "gray" {}
         _Tint("Dye", Vector) = (1,1,1,1)
+        _Story("Use room and outdoor lights", Float) = 0
+        _PortraitId("Family member", Float) = 0
+        _PortraitMap("Follicles and comb", 2D) = "gray" {}
         _Kind("Face / cloth / plates / eye / cabin", Float) = 0
         _Station("Lamp centre", Vector) = (0,0,0,0)
     }
     SubShader
     {
         Tags { "RenderType"="Opaque" "RenderPipeline"="UniversalPipeline" }
+        HLSLINCLUDE
+            #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
+            CBUFFER_START(UnityPerMaterial)
+                float4 _BaseMap_ST, _Tint, _Station;
+                float _Kind, _PortraitId, _Story;
+            CBUFFER_END
+        ENDHLSL
+        Pass
+        {
+            Name "ShadowCaster"
+            Tags { "LightMode"="ShadowCaster" }
+            ZWrite On
+            ColorMask 0
+            HLSLPROGRAM
+            #pragma vertex ShadowPassVertex
+            #pragma fragment ShadowPassFragment
+            #pragma multi_compile_vertex _ _CASTING_PUNCTUAL_LIGHT_SHADOW
+            #include "Packages/com.unity.render-pipelines.universal/Shaders/ShadowCasterPass.hlsl"
+            ENDHLSL
+        }
         Pass
         {
             Tags { "LightMode"="UniversalForwardOnly" }
@@ -20,15 +43,15 @@ Shader "SpaceDragon/Dogfight/Cabin Portrait"
             #pragma target 3.0
             #pragma vertex Vert
             #pragma fragment Frag
-            #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
+            #pragma multi_compile _ _MAIN_LIGHT_SHADOWS _MAIN_LIGHT_SHADOWS_CASCADE
+            #pragma multi_compile _ _ADDITIONAL_LIGHTS_VERTEX _ADDITIONAL_LIGHTS
+            #pragma multi_compile_fragment _ _SHADOWS_SOFT
+            #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Lighting.hlsl"
             TEXTURE2D(_BaseMap);        SAMPLER(sampler_BaseMap);
             TEXTURE2D(_SurfaceNormal);  SAMPLER(sampler_SurfaceNormal);
             TEXTURE2D(_SurfaceData);    SAMPLER(sampler_SurfaceData);
             TEXTURE2D(_Detail);         SAMPLER(sampler_Detail);
-            CBUFFER_START(UnityPerMaterial)
-                float4 _BaseMap_ST, _Tint, _Station;
-                float _Kind;
-            CBUFFER_END
+
 
             struct Vertex
             {
@@ -37,6 +60,7 @@ Shader "SpaceDragon/Dogfight/Cabin Portrait"
                 float4 tangent : TANGENT;
                 float2 uv : TEXCOORD0;
                 half4 visibility : COLOR;
+                float3 rest : TEXCOORD1;
             };
             struct Surface
             {
@@ -46,6 +70,7 @@ Shader "SpaceDragon/Dogfight/Cabin Portrait"
                 half4 tangent : TEXCOORD2;
                 float2 uv : TEXCOORD3;
                 half4 masks : COLOR;
+                float3 rest : TEXCOORD4;
             };
             Surface Vert(Vertex v)
             {
@@ -56,6 +81,7 @@ Shader "SpaceDragon/Dogfight/Cabin Portrait"
                 o.tangent = half4(TransformObjectToWorldDir(v.tangent.xyz, false), v.tangent.w);
                 o.uv = TRANSFORM_TEX(v.uv, _BaseMap);
                 o.masks = v.visibility;
+                o.rest = v.rest;
                 return o;
             }
 
@@ -128,6 +154,8 @@ Shader "SpaceDragon/Dogfight/Cabin Portrait"
                 return response(colour);
             }
 
+            #include "PortraitSurface.hlsl"
+
             half4 Frag(Surface i) : SV_Target
             {
                 half3 albedo = SAMPLE_TEXTURE2D(_BaseMap,sampler_BaseMap,i.uv).rgb;
@@ -135,6 +163,17 @@ Shader "SpaceDragon/Dogfight/Cabin Portrait"
                 half3 v = GetWorldSpaceNormalizeViewDir(i.world);
                 float3 p = i.world + float3(0,128,0);
                 if (_Kind > 3.5) return half4(roomLight(i,p,n,v,albedo),1);
+
+                if ((_Kind < .5h && _PortraitId > .5h) || (_Story > .5h && _Kind > 2.5h))
+                {
+                    Portrait surface = portraitMaterial(i,albedo,n);
+                    half3 result = 0;
+                    if (_Story>.5h)
+                        result = portraitStory(i,surface,v);
+                    else
+                        result = portraitDeck(surface,v,p);
+                    return half4(result,1);
+                }
 
                 half skin = i.masks.b;
                 half hair = i.masks.g;
