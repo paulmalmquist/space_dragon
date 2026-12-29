@@ -38,16 +38,24 @@ namespace SpaceDragon.FirstContact
             foreach (Vector2 point in new[] {
                 // Out of the girls' room at the top of the stairs, down, then over to the TV.
                 new Vector2(8, 32), new Vector2(13.4f, 31.75f),
-                new Vector2(15.5f, 36), new Vector2(14.5f, 30), new Vector2(20.8f, 30) })
+                // Pass the chaise along the banister, then turn into the aisle facing the TV.
+                new Vector2(15.5f, 36), new Vector2(15.5f, 33),
+                new Vector2(23.7f, 33), new Vector2(23.7f, 29) })
             {
                 for (int i = 0; i < 160; ++i)
                 {
                     Vector2 remaining = point - new Vector2(walk.Feet.x, walk.Feet.d);
-                    if (remaining.sqrMagnitude < .025f) break;
+                    if (remaining.sqrMagnitude < .025f * .025f) break;
                     var direction = Quaternion.Euler(0, -walkYaw, 0) * new Vector3(remaining.x, 0, -remaining.y).normalized;
-                    TickWalk(new Controls { movement = new Vector2(direction.x, direction.z) }, dt);
+                    float amount = Mathf.Min(1, remaining.magnitude / (6.9f * dt));
+                    TickWalk(new Controls { movement = new Vector2(direction.x, direction.z) * amount }, dt);
                     ambience(dt);
                     yield return null;
+                }
+                if (Vector2.Distance(point, new Vector2(walk.Feet.x, walk.Feet.d)) > .025f)
+                {
+                    OfflineFilm.Fail("Missed a waypoint on the house walk");
+                    yield break;
                 }
                 if (walk.Level == 1 && walk.OnStairs)
                 {
