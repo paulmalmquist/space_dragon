@@ -37,6 +37,7 @@ namespace SpaceDragon.Dogfight
         public float CloseDistance = 3.5f;
         public static float FlightSeat(float height) => Mathf.Clamp(1.82f * height, 1.38f, 3.14f);
         const float CloseHandoffResponse = 12f, ClosePitch = 7f;
+        const float TetherAimResponse = 12f, TetherFrameLimit = 20f * Mathf.Deg2Rad;
         /// <summary>The fastest the camera circles the suit (deg/s), and how firmly it starts and stops (1/s).</summary>
         public float SwingLimit = 100f, SwingResponse = 6f;
         const float SteepestView = 70f;
@@ -55,11 +56,12 @@ namespace SpaceDragon.Dogfight
         Vector3 riding, coast; // the seat from the chase camera, and how fast it was moving
         Vector2 way, wayVelocity; // degrees round the suit and above it
         float reach, reachVelocity, flightFraming, framingVelocity;
+        Vector3 tetherLook, tetherLookVelocity;
         /// <summary>How far the camera's aim has moved from the chase view to the member's, 0 to 1.</summary>
         public float Aim { get; private set; }
 
         public void Tick(float dt, ChaseCameraState chase, BoardingState boarding, bool snap = false, bool reducedMotion = false,
-            Vector3? memberFocus = null, Vector3? workSeat = null)
+            Vector3? memberFocus = null, Vector3? workSeat = null, Vector3? tetherDestination = null)
         {
             if (chase == null || boarding == null || !FlightState.Finite(dt) || dt < 0) return;
             // Stay on the receiving rails until the suit has cleared the doors.
@@ -159,6 +161,8 @@ namespace SpaceDragon.Dogfight
                 Quaternion memberView = direction.sqrMagnitude > 1e-6f ? Quaternion.LookRotation(direction, Vector3.up) : chase.Rotation;
                 // Lift the view slightly over the helmet in flight. Ease back onto the hands at the latch.
                 if (CloseFollow && CalmSwing) memberView *= Quaternion.AngleAxis(-ClosePitch * flightFraming * Weight, Vector3.right);
+                if (transfer && CalmSwing)
+                    memberView = FrameTether(dt, boarding, memberView, direction, tetherDestination, snap, reducedMotion);
                 Rotation = Quaternion.Slerp(chase.Rotation, memberView, aim);
             }
             else
@@ -177,6 +181,26 @@ namespace SpaceDragon.Dogfight
             }
             wasOutside = boarding.Outside;
             FieldOfView = Mathf.Lerp(chase.FieldOfView, MemberLens, Weight);
+        }
+
+        Quaternion FrameTether(float dt, BoardingState boarding, Quaternion memberView, Vector3 toSuit,
+            Vector3? destination, bool snap, bool reducedMotion)
+        {
+            Vector3 forward = memberView * Vector3.forward;
+            Vector3 correction = Vector3.zero;
+            if (!reducedMotion && boarding.Phase == BoardingPhase.Flying && boarding.Tethered && destination.HasValue)
+            {
+                // Share the frame with the deck as the line tightens, with a fixed angular margin for the suit.
+                // Pull already eases in; the camera also filters the moving endpoint and the handoff to the deck view.
+                Vector3 suit = toSuit.normalized, deck = (destination.Value - Position).normalized;
+                Vector3 aimAt = Vector3.RotateTowards(suit, deck, TetherFrameLimit, 0);
+                correction = (aimAt - forward) * Mathf.SmoothStep(0, 1, boarding.Pull);
+            }
+            if (reducedMotion || snap) { tetherLook = correction; tetherLookVelocity = Vector3.zero; }
+            else if (dt > 0) tetherLook = Spring(tetherLook, ref tetherLookVelocity, correction, TetherAimResponse, dt);
+            if (tetherLook.sqrMagnitude < 1e-8f || toSuit.sqrMagnitude < 1e-6f) return memberView;
+            Vector3 view = Vector3.RotateTowards(toSuit.normalized, (forward + tetherLook).normalized, TetherFrameLimit, 0);
+            return Quaternion.LookRotation(view, Vector3.up);
         }
 
         bool Circles(Vector3? memberFocus) => CalmSwing && CalmAim && memberFocus.HasValue;

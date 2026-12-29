@@ -27,9 +27,11 @@ namespace SpaceDragon.Dogfight.Tests
             Vector3 last; bool have;
 
             /// <summary>A racer off to one side at <paramref name="bearing"/> degrees, flying faster than the dragon and jinking.</summary>
-            public Trip(bool pull, float bearing, float phase = 0, float jink = 90, string member = "luna")
+            public Trip(bool pull, float bearing, float phase = 0, float jink = 90, string member = "luna", bool useHatch = false)
             {
                 this.pull = pull; this.phase = phase; this.jink = jink;
+                Boarding.UseHatch = useHatch;
+                if (useHatch) Boarding.Tuning.HatchOffset = BoardingState.ChestPort;
                 Dragon.Tick(1 / 60f, new FlightInput(Vector2.zero));
                 Position = Dragon.Position + Quaternion.Euler(0, bearing, 0) * Dragon.Forward * 130 + Vector3.up * 8;
                 Velocity = Dragon.Velocity * 1.35f;
@@ -45,14 +47,14 @@ namespace SpaceDragon.Dogfight.Tests
                 }
             }
 
-            public void Step(float dt)
+            public void Step(float dt, BoardingInput? input = null)
             {
                 Dragon.Tick(dt, new FlightInput(Vector2.zero));
                 // Hard, quick jinks left and right with a little climb and dive: an agile craft.
                 Velocity = Quaternion.Euler(jink * .35f * Mathf.Cos(Time * 2.9f + phase) * dt, jink * Mathf.Sin(Time * 2.3f + phase) * dt, 0) * Velocity;
                 Position += Velocity * dt;
                 var phaseBefore = Boarding.Phase; float pullBefore = Boarding.Pull;
-                Boarding.Tick(dt, BoardingDragon.From(Dragon), Target, new BoardingInput(Vector2.zero, work: true));
+                Boarding.Tick(dt, BoardingDragon.From(Dragon), Target, input ?? new BoardingInput(Vector2.zero, work: true));
                 Time += dt;
                 PullStep = Math.Max(PullStep, Math.Abs(Boarding.Pull - pullBefore) / dt);
                 if (FirstTether < 0 && Boarding.Tethered) { FirstTether = Time; TetherDistance = (Position - Boarding.Position).magnitude; }
@@ -72,6 +74,110 @@ namespace SpaceDragon.Dogfight.Tests
         static IEnumerable<(float bearing, float phase)> Ways()
         {
             for (int b = -60; b <= 60; b += 20) for (int p = 0; p < 4; p++) yield return (b, p * 1.6f);
+        }
+
+        [TestCase(30)]
+        [TestCase(60)]
+        [TestCase(144)]
+        [TestCase(240)]
+        [TestCase(0)] // Uneven frames.
+        public void TetherCameraKeepsMoreOfTheRacersDeckInTheFrame(int rate)
+        {
+            int deckBefore = 0, deckAfter = 0, flying = 0;
+            float extraAngle = 0;
+            foreach (var (bearing, phase) in Ways())
+            {
+                if (bearing == 0) continue;
+                var trip = new Trip(true, bearing, phase, member: "luke", useHatch: true);
+                var boarding = trip.Boarding;
+                var chase = new ChaseCameraState();
+                var before = new BoardingCameraState { CloseFollow = true, CloseDistance = BoardingCameraState.FlightSeat(1.06f) };
+                var after = new BoardingCameraState { CloseFollow = true, CloseDistance = before.CloseDistance };
+                var lastBias = Quaternion.identity;
+                for (int i = 0; trip.Time < 15 && boarding.Outside; i++)
+                {
+                    float dt = rate == 0 ? Uneven(i) : 1f / rate;
+                    // Start a dogleg the other way, then release the stick. The line can catch before the suit finishes turning.
+                    var steer = trip.Time < 2.1f ? new Vector2(-.36f * Mathf.Sign(bearing), -.22f) : Vector2.zero;
+                    trip.Step(dt, BoardingInput.Piloted(steer, 0, true, false));
+                    chase.Tick(dt, trip.Dragon);
+                    var focus = boarding.Position;
+                    var deck = trip.Position + Quaternion.LookRotation(trip.Velocity) * boarding.Tuning.LatchOffset;
+                    Vector3? seat = boarding.ShowTransfer ? trip.Dragon.Rotation * BoardingState.TransferSeat(1.06f) : (Vector3?)null;
+                    before.Tick(dt, chase, boarding, memberFocus: focus, workSeat: seat);
+                    after.Tick(dt, chase, boarding, memberFocus: focus, workSeat: seat, tetherDestination: deck);
+                    Assert.That(after.Position, Is.EqualTo(before.Position));
+                    Assert.That(after.FieldOfView, Is.EqualTo(before.FieldOfView));
+                    var bias = after.Rotation * Quaternion.Inverse(before.Rotation);
+                    var turn = bias * Quaternion.Inverse(lastBias);
+                    extraAngle = Mathf.Max(extraAngle, 2 * Mathf.Atan2(new Vector3(turn.x, turn.y, turn.z).magnitude,
+                        Mathf.Abs(turn.w)) * Mathf.Rad2Deg / dt);
+                    lastBias = bias;
+                    if (boarding.Phase != BoardingPhase.Flying || !boarding.Tethered) continue;
+                    flying++;
+                    if (InFrame(before, deck)) deckBefore++;
+                    if (InFrame(after, deck)) deckAfter++;
+                    Assert.That(InFrame(after, focus), Is.True, $"suit clipped at {trip.Time:F2} s / {bearing}°");
+                }
+            }
+            TestContext.WriteLine($"{rate} Hz: deck {deckBefore} → {deckAfter} of {flying} tether frames; extra turn {extraAngle:F1}°/s");
+            Assert.That(flying, Is.GreaterThan(100));
+            Assert.That(deckAfter, Is.GreaterThan(deckBefore + flying * .15f));
+            Assert.That(extraAngle, Is.LessThan(100), "ease the additional rotation into and out of the deck view");
+        }
+
+        [Test]
+        public void TetherCameraLetsGoOnRecallAndRespectsReducedMotion()
+        {
+            var trip = new Trip(true, -40, useHatch: true);
+            var boarding = trip.Boarding;
+            var chase = new ChaseCameraState();
+            var before = new BoardingCameraState { CloseFollow = true };
+            var reduced = new BoardingCameraState { CloseFollow = true };
+            var after = new BoardingCameraState { CloseFollow = true };
+            const float dt = 1f / 60f;
+            float cameraBias = 0;
+            bool recalled = false;
+            for (int i = 0; i < 900 && boarding.Outside; i++)
+            {
+                bool recall = !recalled && cameraBias > 4;
+                recalled |= recall;
+                trip.Step(dt, new BoardingInput(Vector2.zero, recall: recall));
+                chase.Tick(dt, trip.Dragon);
+                Vector3 focus = boarding.Position;
+                Vector3? deck = boarding.Tethered && boarding.Phase == BoardingPhase.Flying ? trip.Position : (Vector3?)null;
+                Vector3? seat = boarding.ShowTransfer ? trip.Dragon.Rotation * BoardingState.TransferSeat(1.2f) : (Vector3?)null;
+                before.Tick(dt, chase, boarding, reducedMotion: true, memberFocus: focus, workSeat: seat);
+                reduced.Tick(dt, chase, boarding, reducedMotion: true, memberFocus: focus, workSeat: seat, tetherDestination: deck);
+                after.Tick(dt, chase, boarding, memberFocus: focus, workSeat: seat, tetherDestination: deck);
+                Assert.That(reduced.Rotation, Is.EqualTo(before.Rotation));
+                if (!recalled)
+                {
+                    // The normal seat looks directly at the suit horizontally. Wait for a visible lateral bias.
+                    Vector3 view = Quaternion.Inverse(after.Rotation) * (focus - after.Position);
+                    if (deck.HasValue) cameraBias = Mathf.Abs(Mathf.Atan2(view.x, view.z) * Mathf.Rad2Deg);
+                }
+                if (recall) Assert.That(boarding.Phase, Is.EqualTo(BoardingPhase.Returning));
+            }
+            Assert.That(recalled, Is.True, "exercise recall while the camera is looking toward the deck");
+            Assert.That(boarding.Phase, Is.EqualTo(BoardingPhase.Aboard));
+            Assert.That(boarding.Dismantles, Is.Zero);
+            for (int i = 0; i < 90; i++)
+            {
+                trip.Step(dt);
+                chase.Tick(dt, trip.Dragon);
+                after.Tick(dt, chase, boarding, memberFocus: BoardingDragon.From(trip.Dragon).Hatch(boarding.Tuning));
+            }
+            Assert.That(after.Weight, Is.LessThan(.01f));
+            Assert.That(Vector3.Angle(after.Rotation * Vector3.forward, chase.Rotation * Vector3.forward), Is.LessThan(1.5f));
+        }
+
+        static bool InFrame(BoardingCameraState camera, Vector3 point)
+        {
+            Vector3 view = Quaternion.Inverse(camera.Rotation) * (point - camera.Position);
+            float halfHeight = view.z * Mathf.Tan(.5f * camera.FieldOfView * Mathf.Deg2Rad);
+            // Verify the non-widescreen route too, with a small margin for the figure or the deck around the pivot.
+            return view.z > 0 && Mathf.Abs(view.y) < halfHeight * .9f && Mathf.Abs(view.x) < halfHeight * 1.2f;
         }
 
         [Test]

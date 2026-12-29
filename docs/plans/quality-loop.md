@@ -59,6 +59,7 @@ Newest last. Keep each entry here until the log identifies the successful build 
 | December 28 | [M10](MASTER_LIST.md#how-things-are-measured). Close-up photos of the four street props that are on, with [`street-photos`](../../tools/unity/cloud/README.md#compare-the-street-props), and new pictures of the sofa, sedan, van and fighter, whose bump maps were misread until now ([why](../reports/2026-12-28-screenshot-judge/README.md#bump-maps-were-read-as-colors)). The screenshot judge scores both. They need no build of their own | Windows x64 (Town Drive, Dogfight) and WebGL (First Contact) | Waiting |
 | December 28 | GRAVITY · [HUM-04](MASTER_LIST.md#g1--chapter-one-the-hum). In The Hum, heels lift when people turn and walk on, so their bodies dip much less. On the Lenovo in [prompt 20](astra/20-calm-hands-on-the-lenovo.md) | Windows x64 and WebGL (The Hum) | Waiting |
 | December 28 | DAYSTAR · [SD-171](../reports/2026-12-28-town-drive-defaults.md). Town Drive defaults, vehicle shadows and lane contrast. Lenovo Windows verified on Town `7f781ed9` and Story `1340023a`. | Town Drive and Story | Waiting for cloud |
+| December 29 | WAYPOINT · [DF-23](../reports/2026-12-29-racer-deck/README.md). Keep the racer deck in view longer and show its latch cue while the boarding tether pulls. | Windows x64 (Dogfight racer route) | Waiting |
 
 Already built, so not waiting: NEBULA steering and the ECHO sound mix (Windows #4, filmed) and QUASAR's walk meter (an outside-Unity tool). QUASAR's street props are now listed above, since four won their vote.
 
@@ -182,6 +183,7 @@ Paul asked on December 26: "Ok in the test lab when I watch it.. can you put a c
 | GRAVITY | [Heels lift when people turn and walk on in The Hum](../reports/2026-12-28-rolling-heels/README.md) (HUM-04), December 28 | TETHER | Waiting |
 | DAYSTAR | [Town Drive road visibility and surface defaults](../reports/2026-12-28-town-drive-defaults.md) (SD-171), December 28 | TETHER | Waiting |
 | SPANNER | [Subsystem targeting and sabotage on a large craft, and the tether pull on racers](../gameplay/SUBSYSTEM_TARGETING.md) (SD-182, DF-18 to DF-23), off unless `-largeCraft`, December 28 | RIPPLE | Waiting ([prompt 25](astra/25-subsystem-targeting.md)) |
+| WAYPOINT | [Racer tether camera and latch cue](../reports/2026-12-29-racer-deck/README.md) (DF-23), December 29 | QUICKSILVER | Waiting |
 
 ## The before-and-after clip
 
@@ -554,3 +556,5 @@ Checks outside Unity: new `tools/houses/rooms_check.py` 18 of 18 (no room vertex
 The kit is still off, so nothing a player sees changed: no new code word (DAYSTAR stays); STUCCO's notes in [prompt 19 part G](astra/19-visual-uplift-on-the-lenovo.md#part-g--florida-houses-on-the-83-lots-sd-169-td-25) now list the rooms. Waiting for next cloud build: nothing new (the Town Drive houses switch on from the Lenovo, not a cloud build). Nothing new for Paul to play.
 
 **Next:** join the mapped driveway pads to the kerb (rank 3); then shop fronts with rooms behind the glass for the mapped drive's commercial boxes (VIS-05's other half).
+
+**December 29 · WAYPOINT · DF-23.** The camera now sees the racer's deck in 643 of 1,065 managed tether frames at 60 Hz, up from 441. The suit pivot stays in frame. The latch marker remains on during the pull. This targets the late deck reveal in the SLINGSHOT run. No assets or licenses added. The matched Windows capture is waiting on a rebuild. [Receipt](../reports/2026-12-29-racer-deck/README.md).
