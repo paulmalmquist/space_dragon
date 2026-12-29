@@ -1,5 +1,5 @@
 {
- "note": "Originals for the First Contact opening's and The Hum's yard, room, night, footsteps, blocks, pod landing and approach (SD-187), fetched by the sound workshop into assets/source/audio/open-contact/raw. CC0 but Blender Foundation's grass steps (CC BY 3.0, credited; credited licenses allowed per Paul Dec 27).",
+ "note": "Originals for the First Contact opening's and The Hum's yard, room, night, footsteps, blocks, pod landing and approach (SD-187), fetched by the sound workshop into assets/source/audio/open-contact/raw. CC0 but Blender Foundation's grass steps (CC BY 3.0, credited; credited licenses allowed per Paul Dec 27). Thimras's park recordings are long WAV files: the birds one was unused and removed, and only the plain Ogg listening copy of the wind one is kept.",
  "sources": [
   {
    "id": "oga-amb-morning",
@@ -18,36 +18,12 @@
    "author": "Kresiek The Furry"
   },
   {
-   "id": "oga-park-birds",
-   "source": "OpenGameArt",
-   "page": "https://opengameart.org/content/park-ambiences",
-   "url": "https://opengameart.org/sites/default/files/park_ambience_birds.wav",
-   "license": "CC0",
-   "author": "Thimras"
-  },
-  {
    "id": "oga-park-wind",
    "source": "OpenGameArt",
    "page": "https://opengameart.org/content/park-ambiences",
    "url": "https://opengameart.org/sites/default/files/park_ambience_wind.wav",
    "license": "CC0",
    "author": "Thimras"
-  },
-  {
-   "id": "oga-ambient-birds",
-   "source": "OpenGameArt",
-   "page": "https://opengameart.org/content/ambient-bird-sounds",
-   "url": "https://opengameart.org/sites/default/files/birds-isaiah658_0.ogg",
-   "license": "CC0",
-   "author": "isaiah658"
-  },
-  {
-   "id": "oga-bird-chirping",
-   "source": "OpenGameArt",
-   "page": "https://opengameart.org/content/bird-chirping-sounds",
-   "url": "https://opengameart.org/sites/default/files/birdchirping071414_0.mp3",
-   "license": "CC0",
-   "author": "syncopika"
   },
   {
    "id": "oga-crickets",
@@ -120,7 +96,10 @@
    "url": "https://opengameart.org/sites/default/files/boardgame_piece_wobbles.zip",
    "license": "CC0",
    "author": "Aidan_Walker",
-   "members": "*"
+   "members": "*",
+   "members_used": [
+    "wobble03.ogg"
+   ]
   },
   {
    "id": "oga-cannon-hit",
@@ -147,28 +126,12 @@
    "author": "qubodup"
   },
   {
-   "id": "oga-tree-chop-fall",
-   "source": "OpenGameArt",
-   "page": "https://opengameart.org/content/tree-chop-fall-thud",
-   "url": "https://opengameart.org/sites/default/files/chop-tree-fall.ogg",
-   "license": "CC0",
-   "author": "kheetor"
-  },
-  {
    "id": "oga-7-space-sounds",
    "source": "OpenGameArt",
    "page": "https://opengameart.org/content/7-space-sounds",
    "url": "https://opengameart.org/sites/default/files/7%20Space%20Sounds_1.mp3",
    "license": "CC0",
    "author": "Joth"
-  },
-  {
-   "id": "oga-saw-or-wood-impact",
-   "source": "OpenGameArt",
-   "page": "https://opengameart.org/content/saw-or-wood-impact",
-   "url": "https://opengameart.org/sites/default/files/saw_-_starninjas_0.ogg",
-   "license": "CC0",
-   "author": "StarNinjas"
   }
  ]
 }

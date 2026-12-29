@@ -138,3 +138,61 @@ class OpenDriveAudioTest(unittest.TestCase):
                 self.assertEqual(entry["license"], "CC0", src)
                 self.assertIn(entry["page"], credits, src)
                 self.assertTrue((DRIVE / "raw" / "pages" / (entry["id"] + ".html")).exists(), src)
+
+
+CONTACT = ROOT / "assets" / "source" / "audio" / "open-contact"
+CONTACT_CUES = UNITY / "Runtime" / "Resources" / "ContactSound"
+PACK = ROOT / "unity" / "SpaceDragon" / "StoryData" / "sounds.snd"
+
+
+class OpenContactAudioTest(unittest.TestCase):
+    """First Contact's recorded room, yard, steps, block and pod, and The Hum's swapped effects (SD-187)."""
+
+    def test_first_contact_files_are_the_ones_it_asks_for(self):
+        code = (UNITY / "Runtime" / "ContactSound.cs").read_text(encoding="utf-8")
+        names = set(re.findall(r'"([a-z]+(?:-loop)?)"', code.split("RecordedNames")[1].split(";")[0]))
+        cues = {c["id"]: c for c in json.loads((CONTACT / "cues.json").read_text(encoding="utf-8"))["cues"]}
+        self.assertEqual(set(cues), names)
+        self.assertEqual({p.stem for p in CONTACT_CUES.glob("*.bytes")}, names)
+        for name, cue in cues.items():
+            path = CONTACT_CUES / cue["file"]
+            self.assertEqual(hashlib.sha256(path.read_bytes()).hexdigest(), cue["sha256"], name)
+            self.assertTrue((CONTACT_CUES / (cue["file"] + ".meta")).exists(), name)
+            magic, rate, channels, pcm = samples(path)
+            self.assertEqual((magic, rate, channels), (0x31434453, 48000, 1), name)
+        for step in ("floor", "grass"):
+            self.assertLess(cues[step]["measured"]["seconds"], .22, step + " ends before the next step")
+
+    def test_the_hum_pack_holds_the_swapped_effects_and_nothing_else_moved(self):
+        import struct as s
+        story = json.loads((CONTACT / "story-cues.json").read_text(encoding="utf-8"))
+        data = PACK.read_bytes()
+        self.assertEqual(data[:4], b"SND1")
+        at, found = 8, {}
+        for _ in range(s.unpack("<i", data[4:8])[0]):
+            n = data[at]; name = data[at + 1:at + 1 + n].decode(); at += 1 + n
+            rate, channels, frames = s.unpack("<iBi", data[at:at + 9]); at += 9
+            body = data[at:at + channels * ((frames + 1) // 2)]; at += len(body)
+            rows = s.unpack("<i", data[at:at + 4])[0]; at += 4 + 14 * rows
+            found[name] = (rate, channels, frames, hashlib.sha256(body).hexdigest())
+        self.assertEqual(at, len(data))
+        self.assertEqual(len(story["cues"]), 22)
+        for cue in story["cues"]:
+            self.assertEqual(found[cue["id"]], (cue["rate"], cue["channels"], cue["frames"], cue["sha256"]), cue["id"])
+        self.assertIn("open-contact", (PACK.parent / "NOTICE.md").read_text(encoding="utf-8"))
+
+    def test_every_original_is_kept_licensed_and_credited(self):
+        credits = (CONTACT / "README.md").read_text(encoding="utf-8")
+        sources = {e["id"]: e for e in json.loads((CONTACT / "sources.json").read_text(encoding="utf-8"))["sources"]}
+        for receipt in ("cues.json", "story-cues.json"):
+            for cue in json.loads((CONTACT / receipt).read_text(encoding="utf-8"))["cues"]:
+                for layer in cue["layers"]:
+                    src = layer["src"]
+                    path = CONTACT / "raw" / src
+                    listen = path.parent / "listen" / (pathlib.Path(src).stem + ".ogg")
+                    self.assertTrue(path.exists() or listen.exists(), src)
+                    if src.startswith(".."):
+                        continue
+                    entry = sources[src.split("--")[0] if "--" in src else src.rsplit(".", 1)[0]]
+                    self.assertIn(entry["license"], {"CC0", "CC BY 3.0"}, src)
+                    self.assertIn(entry["page"], credits, src)

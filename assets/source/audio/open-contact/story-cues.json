@@ -1,0 +1,974 @@
+{
+ "pack": "unity/SpaceDragon/StoryData/sounds.snd",
+ "made_with": "prepare_story.py, prepare_combat.py engine, tools/story/adpcm.c",
+ "cues": [
+  {
+   "id": "amb_room",
+   "why": "The living room's quiet: a fridge-like hum and the yard heard faintly through the walls.",
+   "rate": 32000,
+   "channels": 1,
+   "frames": 384000,
+   "loop": true,
+   "layers": [
+    {
+     "src": "oga-electronic-device-loop.flac",
+     "len": 1.74,
+     "af": "lowpass=f=700",
+     "gain": -8,
+     "delay": 0.0,
+     "fade": [
+      0.3,
+      0.3
+     ],
+     "read_from": "assets/source/audio/open-contact/raw/listen/oga-electronic-device-loop.ogg"
+    },
+    {
+     "src": "oga-electronic-device-loop.flac",
+     "len": 1.74,
+     "af": "lowpass=f=700",
+     "gain": -8,
+     "delay": 1.45,
+     "fade": [
+      0.3,
+      0.3
+     ],
+     "read_from": "assets/source/audio/open-contact/raw/listen/oga-electronic-device-loop.ogg"
+    },
+    {
+     "src": "oga-electronic-device-loop.flac",
+     "len": 1.74,
+     "af": "lowpass=f=700",
+     "gain": -8,
+     "delay": 2.9,
+     "fade": [
+      0.3,
+      0.3
+     ],
+     "read_from": "assets/source/audio/open-contact/raw/listen/oga-electronic-device-loop.ogg"
+    },
+    {
+     "src": "oga-electronic-device-loop.flac",
+     "len": 1.74,
+     "af": "lowpass=f=700",
+     "gain": -8,
+     "delay": 4.35,
+     "fade": [
+      0.3,
+      0.3
+     ],
+     "read_from": "assets/source/audio/open-contact/raw/listen/oga-electronic-device-loop.ogg"
+    },
+    {
+     "src": "oga-electronic-device-loop.flac",
+     "len": 1.74,
+     "af": "lowpass=f=700",
+     "gain": -8,
+     "delay": 5.8,
+     "fade": [
+      0.3,
+      0.3
+     ],
+     "read_from": "assets/source/audio/open-contact/raw/listen/oga-electronic-device-loop.ogg"
+    },
+    {
+     "src": "oga-electronic-device-loop.flac",
+     "len": 1.74,
+     "af": "lowpass=f=700",
+     "gain": -8,
+     "delay": 7.25,
+     "fade": [
+      0.3,
+      0.3
+     ],
+     "read_from": "assets/source/audio/open-contact/raw/listen/oga-electronic-device-loop.ogg"
+    },
+    {
+     "src": "oga-electronic-device-loop.flac",
+     "len": 1.74,
+     "af": "lowpass=f=700",
+     "gain": -8,
+     "delay": 8.7,
+     "fade": [
+      0.3,
+      0.3
+     ],
+     "read_from": "assets/source/audio/open-contact/raw/listen/oga-electronic-device-loop.ogg"
+    },
+    {
+     "src": "oga-electronic-device-loop.flac",
+     "len": 1.74,
+     "af": "lowpass=f=700",
+     "gain": -8,
+     "delay": 10.15,
+     "fade": [
+      0.3,
+      0.3
+     ],
+     "read_from": "assets/source/audio/open-contact/raw/listen/oga-electronic-device-loop.ogg"
+    },
+    {
+     "src": "oga-electronic-device-loop.flac",
+     "len": 1.74,
+     "af": "lowpass=f=700",
+     "gain": -8,
+     "delay": 11.6,
+     "fade": [
+      0.3,
+      0.3
+     ],
+     "read_from": "assets/source/audio/open-contact/raw/listen/oga-electronic-device-loop.ogg"
+    },
+    {
+     "src": "oga-amb-morning.ogg",
+     "at": 30.0,
+     "len": 13.35,
+     "af": "lowpass=f=1200",
+     "gain": -6,
+     "read_from": "assets/source/audio/open-contact/raw/oga-amb-morning.ogg"
+    }
+   ],
+   "original_rms_db": -31.743,
+   "gain_db": 1.26,
+   "original_sha256": "c1b3cbb94743b904417a7de5d9367edbc40e8c524cbb374cdc8df759c7290000",
+   "sha256": "5e96a06ea34bee90c2aaca085309b261ec66649a69b4d54cb0a6e33d6f596fcd",
+   "measured": {
+    "seconds": 12.0,
+    "channels": 1,
+    "peak": 0.0894,
+    "rms_db": -33.0,
+    "loudest_50ms_db": -29.42,
+    "energy_low_mid_high": [
+     0.887,
+     0.113,
+     0.0
+    ],
+    "onset_ms": 0.0,
+    "seam_step": 0.00189,
+    "seam_level_jump_db": 0.49
+   }
+  },
+  {
+   "id": "amb_night",
+   "why": "The yard at night: crickets on both sides and a little wind.",
+   "rate": 32000,
+   "channels": 2,
+   "frames": 576000,
+   "loop": true,
+   "layers": [
+    {
+     "src": "oga-crickets.mp3",
+     "len": 11.4,
+     "pan": -0.55,
+     "fade": [
+      1.0,
+      1.0
+     ],
+     "read_from": "assets/source/audio/open-contact/raw/oga-crickets.mp3"
+    },
+    {
+     "src": "oga-crickets.mp3",
+     "len": 11.4,
+     "pan": 0.5,
+     "delay": 8.6,
+     "fade": [
+      1.0,
+      1.0
+     ],
+     "read_from": "assets/source/audio/open-contact/raw/oga-crickets.mp3"
+    },
+    {
+     "src": "oga-crickets.mp3",
+     "at": 3.0,
+     "len": 8.4,
+     "rate": 0.97,
+     "pan": 0.1,
+     "delay": 4.0,
+     "gain": -5,
+     "fade": [
+      1.0,
+      1.0
+     ],
+     "read_from": "assets/source/audio/open-contact/raw/oga-crickets.mp3"
+    },
+    {
+     "src": "oga-park-wind.wav",
+     "at": 40.0,
+     "len": 20.0,
+     "af": "lowpass=f=1500",
+     "gain": -12,
+     "read_from": "assets/source/audio/open-contact/raw/listen/oga-park-wind.ogg"
+    }
+   ],
+   "original_rms_db": -31.461,
+   "gain_db": -2.78,
+   "original_sha256": "e948d996467331174663677349f38db5ca3507699ba65b0fbc127174dc6c4d3f",
+   "sha256": "8586a6ed424cd33f202edba27d812668cbdf28f85351def44fef36ec014b5400",
+   "measured": {
+    "seconds": 18.0,
+    "channels": 2,
+    "peak": 0.2968,
+    "rms_db": -28.67,
+    "loudest_50ms_db": -23.86,
+    "energy_low_mid_high": [
+     0.009,
+     0.585,
+     0.406
+    ],
+    "onset_ms": 0.0,
+    "seam_step": 0.02747,
+    "seam_level_jump_db": 3.31
+   }
+  },
+  {
+   "id": "wind",
+   "why": "Wind across the yard and the launch field.",
+   "rate": 32000,
+   "channels": 2,
+   "frames": 272000,
+   "loop": true,
+   "layers": [
+    {
+     "src": "oga-park-wind.wav",
+     "at": 30.0,
+     "len": 9.7,
+     "pan": -0.4,
+     "read_from": "assets/source/audio/open-contact/raw/listen/oga-park-wind.ogg"
+    },
+    {
+     "src": "oga-park-wind.wav",
+     "at": 80.0,
+     "len": 9.7,
+     "pan": 0.4,
+     "gain": -1,
+     "read_from": "assets/source/audio/open-contact/raw/listen/oga-park-wind.ogg"
+    }
+   ],
+   "original_rms_db": -25.893,
+   "gain_db": -1.48,
+   "original_sha256": "ae3c2ce3c9de9a8edeb31f768c8027301567ef52791722ffd5e798a759572189",
+   "sha256": "17c0ff5c244e237cb74b7b319b86866bd6a5cf02438ccb3b12374032faf73ed2",
+   "measured": {
+    "seconds": 8.5,
+    "channels": 2,
+    "peak": 0.4161,
+    "rms_db": -24.41,
+    "loudest_50ms_db": -14.84,
+    "energy_low_mid_high": [
+     0.98,
+     0.017,
+     0.003
+    ],
+    "onset_ms": 6.1,
+    "seam_step": 0.00302,
+    "seam_level_jump_db": 0.37
+   }
+  },
+  {
+   "id": "streak",
+   "why": "The pod crossing the sky: a rising rush that passes overhead from left to right.",
+   "rate": 32000,
+   "channels": 2,
+   "frames": 181055,
+   "loop": false,
+   "layers": [
+    {
+     "src": "../../open-play/raw/oga-air-whoosh.wav",
+     "len": 5.66,
+     "rate": 0.9,
+     "pan": -0.5,
+     "read_from": "assets/source/audio/open-play/raw/listen/oga-air-whoosh.ogg"
+    },
+    {
+     "src": "../../open-cockpit/raw/oga-sci-fi-sounds--spaceEngineLarge_000.ogg",
+     "len": 3.4,
+     "rate": 0.75,
+     "pan": 0.5,
+     "delay": 1.8,
+     "gain": -8,
+     "fade": [
+      0.8,
+      1.2
+     ],
+     "read_from": "assets/source/audio/open-cockpit/raw/oga-sci-fi-sounds--spaceEngineLarge_000.ogg"
+    }
+   ],
+   "original_rms_db": -24.387,
+   "gain_db": -5.48,
+   "original_sha256": "eb866a98749c6febff81e67308e726f52e434068a7ebb5781cea411935225c2d",
+   "sha256": "cef0a81b2e5d010be778972e631be619e18634cd6bf06a3ab9722b5f424ad7c0",
+   "measured": {
+    "seconds": 5.66,
+    "channels": 2,
+    "peak": 0.5,
+    "rms_db": -18.91,
+    "loudest_50ms_db": -13.42,
+    "energy_low_mid_high": [
+     0.887,
+     0.095,
+     0.018
+    ],
+    "onset_ms": 146.9
+   }
+  },
+  {
+   "id": "whump",
+   "why": "The pod hits the ground: a deep thump, a metal knock and the ground settling.",
+   "rate": 32000,
+   "channels": 2,
+   "frames": 141374,
+   "loop": false,
+   "layers": [
+    {
+     "src": "oga-muffled-distant-explosion.wav",
+     "len": 4.42,
+     "read_from": "assets/source/audio/open-contact/raw/listen/oga-muffled-distant-explosion.ogg"
+    },
+    {
+     "src": "oga-crash-collision.ogg",
+     "len": 0.58,
+     "rate": 0.7,
+     "gain": -6,
+     "af": "lowpass=f=5000",
+     "read_from": "assets/source/audio/open-contact/raw/oga-crash-collision.ogg"
+    },
+    {
+     "src": "oga-cannon-hit.ogg",
+     "at": 0.6,
+     "len": 3.0,
+     "delay": 0.35,
+     "gain": -14,
+     "af": "lowpass=f=2000",
+     "pan": 0.3,
+     "read_from": "assets/source/audio/open-contact/raw/oga-cannon-hit.ogg"
+    }
+   ],
+   "original_rms_db": -21.897,
+   "gain_db": 5.6,
+   "original_sha256": "36fae736f88e55027d93a8322be8e408fada5baad2ecca0b001e4d447f6907e7",
+   "sha256": "ea0aa35588cde243755bb02dfb6690b39695eb7adb73f3990059009690cbba76",
+   "measured": {
+    "seconds": 4.42,
+    "channels": 2,
+    "peak": 0.5,
+    "rms_db": -27.92,
+    "loudest_50ms_db": -16.43,
+    "energy_low_mid_high": [
+     0.98,
+     0.019,
+     0.001
+    ],
+    "onset_ms": 0.5
+   }
+  },
+  {
+   "id": "hiss",
+   "why": "The pod venting as it cools.",
+   "rate": 32000,
+   "channels": 1,
+   "frames": 48000,
+   "loop": false,
+   "layers": [
+    {
+     "src": "../../open-combat/raw/oga-steam-release-sounds--steam_hisses_-_Marker_#2.wav",
+     "len": 1.5,
+     "af": "highpass=f=400",
+     "read_from": "assets/source/audio/open-combat/raw/listen/oga-steam-release-sounds--steam_hisses_-_Marker_#2.ogg"
+    }
+   ],
+   "original_rms_db": -24.679,
+   "gain_db": 2.89,
+   "original_sha256": "787cf136c195e4f109d3ee3a82654431247eaee70fd856dc7f65ca11fb8c8416",
+   "sha256": "187d5b6a9e88a285642e8c1049153438bb3105e99b9cd7ba814de0dcc6fae7a4",
+   "measured": {
+    "seconds": 1.5,
+    "channels": 1,
+    "peak": 0.5,
+    "rms_db": -26.0,
+    "loudest_50ms_db": -18.49,
+    "energy_low_mid_high": [
+     0.0,
+     0.128,
+     0.872
+    ],
+    "onset_ms": 5.1
+   }
+  },
+  {
+   "id": "fence",
+   "why": "The loose fence panel lifting: wood knocking against wood.",
+   "rate": 32000,
+   "channels": 1,
+   "frames": 41600,
+   "loop": false,
+   "layers": [
+    {
+     "src": "oga-wooden-dice-3.flac",
+     "len": 1.3,
+     "rate": 0.6,
+     "af": "lowpass=f=4000",
+     "read_from": "assets/source/audio/open-contact/raw/listen/oga-wooden-dice-3.ogg"
+    },
+    {
+     "src": "../../open-drive/raw/oga-different-steps--wood03.ogg",
+     "len": 0.3,
+     "rate": 0.7,
+     "gain": -4,
+     "read_from": "assets/source/audio/open-drive/raw/oga-different-steps--wood03.ogg"
+    }
+   ],
+   "original_rms_db": -20.455,
+   "gain_db": 5.58,
+   "original_sha256": "c30c153d315d63e9afac6f73b5409d786a5efdaafe048b78589a12ac2462e30a",
+   "sha256": "52ffe011d1c6bd62863cbbeb9334e2f1d3c16c5dbf506d01f74245b2d33d9748",
+   "measured": {
+    "seconds": 1.3,
+    "channels": 1,
+    "peak": 0.5,
+    "rms_db": -28.97,
+    "loudest_50ms_db": -18.13,
+    "energy_low_mid_high": [
+     0.392,
+     0.608,
+     0.0
+    ],
+    "onset_ms": 1.7
+   }
+  },
+  {
+   "id": "creak",
+   "why": "The fence panel's long creak as it swings.",
+   "rate": 32000,
+   "channels": 1,
+   "frames": 51200,
+   "loop": false,
+   "layers": [
+    {
+     "src": "oga-boardgame-piece-wobbles--wobble03.ogg",
+     "at": 0.1,
+     "len": 1.6,
+     "rate": 0.55,
+     "af": "lowpass=f=3500",
+     "read_from": "assets/source/audio/open-contact/raw/oga-boardgame-piece-wobbles--wobble03.ogg"
+    }
+   ],
+   "original_rms_db": -26.053,
+   "gain_db": 5.59,
+   "original_sha256": "4d59d1db3779171e8397ec795e41f9db9b00600cdf2b9f43f0c920fafd037fe6",
+   "sha256": "103562c739d5ab1ba9307b27fe65bc4ebe53916d3b3965f9619ac08c01db4a76",
+   "measured": {
+    "seconds": 1.6,
+    "channels": 1,
+    "peak": 0.5,
+    "rms_db": -32.68,
+    "loudest_50ms_db": -19.18,
+    "energy_low_mid_high": [
+     0.287,
+     0.713,
+     0.0
+    ],
+    "onset_ms": 41.1
+   }
+  },
+  {
+   "id": "thruston",
+   "why": "The boot flames lighting: a pop and a rising roar.",
+   "rate": 32000,
+   "channels": 1,
+   "frames": 51200,
+   "loop": false,
+   "layers": [
+    {
+     "src": "../../open-combat/raw/oga-sci-fi-sounds--thrusterFire_000.ogg",
+     "len": 1.6,
+     "fade": [
+      0.15,
+      0.4
+     ],
+     "read_from": "assets/source/audio/open-combat/raw/oga-sci-fi-sounds--thrusterFire_000.ogg"
+    },
+    {
+     "src": "../../open-combat/raw/oga-boost-or-launch-or-thruster-sound-ef.mp3",
+     "len": 0.5,
+     "gain": -6,
+     "read_from": "assets/source/audio/open-combat/raw/oga-boost-or-launch-or-thruster-sound-ef.mp3"
+    }
+   ],
+   "original_rms_db": -19.309,
+   "gain_db": 4.91,
+   "original_sha256": "753cb05571aa31878075576c3d943620c39602dc88d40f72033e3b02716adadc",
+   "sha256": "adb98d99dd5b2297167af4315d794bd77a3ac8394a3fbb12519f5058b611e7dc",
+   "measured": {
+    "seconds": 1.6,
+    "channels": 1,
+    "peak": 0.5,
+    "rms_db": -24.14,
+    "loudest_50ms_db": -20.21,
+    "energy_low_mid_high": [
+     0.759,
+     0.118,
+     0.124
+    ],
+    "onset_ms": 2.3
+   }
+  },
+  {
+   "id": "thrust",
+   "why": "The boot flames holding: a steady jet roar.",
+   "rate": 32000,
+   "channels": 1,
+   "frames": 192000,
+   "loop": true,
+   "layers": [
+    {
+     "src": "../../open-combat/raw/oga-sci-fi-sounds--thrusterFire_002.ogg",
+     "len": 5.0,
+     "fade": [
+      0.4,
+      0.4
+     ],
+     "read_from": "assets/source/audio/open-combat/raw/oga-sci-fi-sounds--thrusterFire_002.ogg"
+    },
+    {
+     "src": "../../open-combat/raw/oga-sci-fi-sounds--thrusterFire_004.ogg",
+     "len": 5.0,
+     "delay": 2.6,
+     "gain": -1,
+     "fade": [
+      0.4,
+      0.4
+     ],
+     "read_from": "assets/source/audio/open-combat/raw/oga-sci-fi-sounds--thrusterFire_004.ogg"
+    },
+    {
+     "src": "../../open-combat/raw/oga-thruster.ogg",
+     "len": 6.8,
+     "gain": -9,
+     "read_from": "assets/source/audio/open-combat/raw/oga-thruster.ogg"
+    }
+   ],
+   "original_rms_db": -20.224,
+   "gain_db": 2.08,
+   "original_sha256": "f3fe83efff4750b94afced2d73300722b7e262ee66b84e441ebad053f930f655",
+   "sha256": "aaef2c44cd86a29de73e5674a5a9594af7c90e5eec491650312f559926fc4c33",
+   "measured": {
+    "seconds": 6.0,
+    "channels": 1,
+    "peak": 0.5,
+    "rms_db": -22.19,
+    "loudest_50ms_db": -18.91,
+    "energy_low_mid_high": [
+     0.723,
+     0.126,
+     0.151
+    ],
+    "onset_ms": 0.1,
+    "seam_step": 0.00943,
+    "seam_level_jump_db": 0.18
+   }
+  },
+  {
+   "id": "tile0",
+   "why": "A step on the living room's tile, one of four takes.",
+   "rate": 32000,
+   "channels": 1,
+   "frames": 5440,
+   "loop": false,
+   "layers": [
+    {
+     "src": "../../open-drive/raw/oga-different-steps--stone01.ogg",
+     "at": 0.03,
+     "len": 0.17,
+     "rate": 1.0,
+     "read_from": "assets/source/audio/open-drive/raw/oga-different-steps--stone01.ogg"
+    }
+   ],
+   "original_rms_db": -26.798,
+   "gain_db": 2.14,
+   "original_sha256": "0ba31fdc6798539cede890556b04917b8f9056f183412232ba5d499aca2838ec",
+   "sha256": "b44ddeb1c1c263033419a08cfbc8206f4633598f57dd197ae8cea6d2fb721ed3",
+   "measured": {
+    "seconds": 0.17,
+    "channels": 1,
+    "peak": 0.5,
+    "rms_db": -28.94,
+    "loudest_50ms_db": -24.6,
+    "energy_low_mid_high": [
+     0.395,
+     0.604,
+     0.0
+    ],
+    "onset_ms": 24.5
+   }
+  },
+  {
+   "id": "tile1",
+   "why": "A step on the living room's tile, one of four takes.",
+   "rate": 32000,
+   "channels": 1,
+   "frames": 5440,
+   "loop": false,
+   "layers": [
+    {
+     "src": "../../open-drive/raw/oga-different-steps--stone01.ogg",
+     "at": 0.03,
+     "len": 0.17,
+     "rate": 1.07,
+     "read_from": "assets/source/audio/open-drive/raw/oga-different-steps--stone01.ogg"
+    }
+   ],
+   "original_rms_db": -28.755,
+   "gain_db": 0.35,
+   "original_sha256": "4eee62a42d183da89666780ee96c73256061b74b3b5e760f0a915d38f2aebb2e",
+   "sha256": "0eda85548dcc94d546393bc85d4c7c719f9a3cd6cb6bf25edf99415c9cfbe223",
+   "measured": {
+    "seconds": 0.17,
+    "channels": 1,
+    "peak": 0.5,
+    "rms_db": -29.1,
+    "loudest_50ms_db": -24.84,
+    "energy_low_mid_high": [
+     0.403,
+     0.596,
+     0.0
+    ],
+    "onset_ms": 22.9
+   }
+  },
+  {
+   "id": "tile2",
+   "why": "A step on the living room's tile, one of four takes.",
+   "rate": 32000,
+   "channels": 1,
+   "frames": 5440,
+   "loop": false,
+   "layers": [
+    {
+     "src": "../../open-drive/raw/oga-different-steps--wood03.ogg",
+     "at": 0.01,
+     "len": 0.17,
+     "rate": 0.9,
+     "read_from": "assets/source/audio/open-drive/raw/oga-different-steps--wood03.ogg"
+    }
+   ],
+   "original_rms_db": -28.106,
+   "gain_db": -5.72,
+   "original_sha256": "c96527d51634bed668791e71c2327af810af7fb821621ef31b82371239c93dc5",
+   "sha256": "0781f5e456b933f61846e8631682788fa3fb82afda44ff8b5d8798cd44b07189",
+   "measured": {
+    "seconds": 0.17,
+    "channels": 1,
+    "peak": 0.5,
+    "rms_db": -22.38,
+    "loudest_50ms_db": -18.27,
+    "energy_low_mid_high": [
+     0.897,
+     0.103,
+     0.0
+    ],
+    "onset_ms": 17.5
+   }
+  },
+  {
+   "id": "tile3",
+   "why": "A step on the living room's tile, one of four takes.",
+   "rate": 32000,
+   "channels": 1,
+   "frames": 5440,
+   "loop": false,
+   "layers": [
+    {
+     "src": "../../open-drive/raw/oga-different-steps--stone01.ogg",
+     "at": 0.03,
+     "len": 0.17,
+     "rate": 0.94,
+     "read_from": "assets/source/audio/open-drive/raw/oga-different-steps--stone01.ogg"
+    }
+   ],
+   "original_rms_db": -30.323,
+   "gain_db": -1.6,
+   "original_sha256": "4dc324557db643b10ecb25386d61abd6fdb8759d9520e7790d79f5872b5cb0b9",
+   "sha256": "eb68c43324655887240df5c44825410415ca4d6d599169b08818b10af6e9027d",
+   "measured": {
+    "seconds": 0.17,
+    "channels": 1,
+    "peak": 0.5,
+    "rms_db": -28.73,
+    "loudest_50ms_db": -24.31,
+    "energy_low_mid_high": [
+     0.386,
+     0.614,
+     0.0
+    ],
+    "onset_ms": 26.1
+   }
+  },
+  {
+   "id": "grass0",
+   "why": "A step on the yard's grass, one of four takes.",
+   "rate": 32000,
+   "channels": 1,
+   "frames": 7680,
+   "loop": false,
+   "layers": [
+    {
+     "src": "oga-grass-step-l.flac",
+     "len": 0.24,
+     "rate": 1.0,
+     "read_from": "assets/source/audio/open-contact/raw/listen/oga-grass-step-l.ogg"
+    }
+   ],
+   "original_rms_db": -30.629,
+   "gain_db": -7.28,
+   "original_sha256": "09889e4913ebfc280019ab4112c3dfcd7a84292338269256cda63e5656aaf9a1",
+   "sha256": "4025c2698c34d024bc104a4e5b8126981594ff97527ab1ff52ca4628cfd049d6",
+   "measured": {
+    "seconds": 0.24,
+    "channels": 1,
+    "peak": 0.5,
+    "rms_db": -23.34,
+    "loudest_50ms_db": -17.72,
+    "energy_low_mid_high": [
+     0.077,
+     0.623,
+     0.3
+    ],
+    "onset_ms": 0.5
+   }
+  },
+  {
+   "id": "grass1",
+   "why": "A step on the yard's grass, one of four takes.",
+   "rate": 32000,
+   "channels": 1,
+   "frames": 7680,
+   "loop": false,
+   "layers": [
+    {
+     "src": "oga-grass-step-r.flac",
+     "len": 0.24,
+     "rate": 1.0,
+     "read_from": "assets/source/audio/open-contact/raw/listen/oga-grass-step-r.ogg"
+    }
+   ],
+   "original_rms_db": -31.07,
+   "gain_db": -6.48,
+   "original_sha256": "efd187529c83d8a8458f916f0c941d88050e40702d35c6287db457679ffeda3d",
+   "sha256": "c6cc5784ec502706ed6bec57c7d36d801afa8f6085ddbdf327df807370a917cb",
+   "measured": {
+    "seconds": 0.24,
+    "channels": 1,
+    "peak": 0.5,
+    "rms_db": -24.59,
+    "loudest_50ms_db": -20.39,
+    "energy_low_mid_high": [
+     0.016,
+     0.639,
+     0.344
+    ],
+    "onset_ms": 7.4
+   }
+  },
+  {
+   "id": "grass2",
+   "why": "A step on the yard's grass, one of four takes.",
+   "rate": 32000,
+   "channels": 1,
+   "frames": 7680,
+   "loop": false,
+   "layers": [
+    {
+     "src": "oga-grass-step-l.flac",
+     "len": 0.24,
+     "rate": 1.08,
+     "read_from": "assets/source/audio/open-contact/raw/listen/oga-grass-step-l.ogg"
+    }
+   ],
+   "original_rms_db": -29.719,
+   "gain_db": -5.95,
+   "original_sha256": "a29c9b9f9d73fd88920b312ae8dd52d139531ca4cd804eab69adc48c32d1eed1",
+   "sha256": "cd2d91376b2168ffe6223c8e58822fa750b273466604ce11cd294cc6ec9e8d31",
+   "measured": {
+    "seconds": 0.24,
+    "channels": 1,
+    "peak": 0.5,
+    "rms_db": -23.76,
+    "loudest_50ms_db": -18.12,
+    "energy_low_mid_high": [
+     0.072,
+     0.609,
+     0.32
+    ],
+    "onset_ms": 0.5
+   }
+  },
+  {
+   "id": "grass3",
+   "why": "A step on the yard's grass, one of four takes.",
+   "rate": 32000,
+   "channels": 1,
+   "frames": 7680,
+   "loop": false,
+   "layers": [
+    {
+     "src": "oga-grass-step-r.flac",
+     "len": 0.24,
+     "rate": 0.93,
+     "read_from": "assets/source/audio/open-contact/raw/listen/oga-grass-step-r.ogg"
+    }
+   ],
+   "original_rms_db": -30.935,
+   "gain_db": -6.47,
+   "original_sha256": "742efb1d061440e606569fe193b0ea30b70a273b127a907716b257bc0dfb3207",
+   "sha256": "b02a245e63eca8bfd79e312021a070f188b7f1e0b04ef1f6a74fe330a127fd5c",
+   "measured": {
+    "seconds": 0.24,
+    "channels": 1,
+    "peak": 0.5,
+    "rms_db": -24.46,
+    "loudest_50ms_db": -20.3,
+    "energy_low_mid_high": [
+     0.019,
+     0.695,
+     0.286
+    ],
+    "onset_ms": 8.0
+   }
+  },
+  {
+   "id": "block0",
+   "why": "A toy block set down, one of four sizes.",
+   "rate": 32000,
+   "channels": 1,
+   "frames": 5120,
+   "loop": false,
+   "layers": [
+    {
+     "src": "oga-wooden-dice-2.flac",
+     "at": 0,
+     "len": 0.16,
+     "rate": 1.0,
+     "read_from": "assets/source/audio/open-contact/raw/listen/oga-wooden-dice-2.ogg"
+    }
+   ],
+   "original_rms_db": -24.331,
+   "gain_db": 5.67,
+   "original_sha256": "4c47823acadc417c0a88c360d9ce11728f76984e9a7430d7c1c3b5ce58b52f6f",
+   "sha256": "5be776b9c574833f7d07664c4a78ea322d35379714c782748cafdfbbade8f85b",
+   "measured": {
+    "seconds": 0.16,
+    "channels": 1,
+    "peak": 0.5,
+    "rms_db": -30.0,
+    "loudest_50ms_db": -27.59,
+    "energy_low_mid_high": [
+     0.039,
+     0.873,
+     0.088
+    ],
+    "onset_ms": 0.3
+   }
+  },
+  {
+   "id": "block1",
+   "why": "A toy block set down, one of four sizes.",
+   "rate": 32000,
+   "channels": 1,
+   "frames": 5120,
+   "loop": false,
+   "layers": [
+    {
+     "src": "oga-wooden-dice-1.flac",
+     "at": 0,
+     "len": 0.16,
+     "rate": 1.0,
+     "read_from": "assets/source/audio/open-contact/raw/listen/oga-wooden-dice-1.ogg"
+    }
+   ],
+   "original_rms_db": -24.232,
+   "gain_db": -0.77,
+   "original_sha256": "eac7523e13a8925888d99ba9e7d2bfe948d483b4bd7966b8f5505b74264394eb",
+   "sha256": "9272db5dbbcc763e841cbede4a637782d2d7c353f0e312e63cb8389f5b5f0038",
+   "measured": {
+    "seconds": 0.16,
+    "channels": 1,
+    "peak": 0.5,
+    "rms_db": -23.46,
+    "loudest_50ms_db": -21.27,
+    "energy_low_mid_high": [
+     0.106,
+     0.866,
+     0.028
+    ],
+    "onset_ms": 0.4
+   }
+  },
+  {
+   "id": "block2",
+   "why": "A toy block set down, one of four sizes.",
+   "rate": 32000,
+   "channels": 1,
+   "frames": 5120,
+   "loop": false,
+   "layers": [
+    {
+     "src": "oga-wooden-dice-4.flac",
+     "at": 0,
+     "len": 0.16,
+     "rate": 1.0,
+     "read_from": "assets/source/audio/open-contact/raw/listen/oga-wooden-dice-4.ogg"
+    }
+   ],
+   "original_rms_db": -23.659,
+   "gain_db": 3.73,
+   "original_sha256": "262061fddf9fb6c891c9d088809c7ee5e8fc46148d5a32d2d76ec2f70b39b9aa",
+   "sha256": "15a1bb9ac635730f4d6b864cebf4a760037ef6cfd9097735e70aa063eecde2e9",
+   "measured": {
+    "seconds": 0.16,
+    "channels": 1,
+    "peak": 0.5,
+    "rms_db": -27.39,
+    "loudest_50ms_db": -23.81,
+    "energy_low_mid_high": [
+     0.133,
+     0.798,
+     0.068
+    ],
+    "onset_ms": 0.3
+   }
+  },
+  {
+   "id": "block3",
+   "why": "A toy block set down, one of four sizes.",
+   "rate": 32000,
+   "channels": 1,
+   "frames": 5120,
+   "loop": false,
+   "layers": [
+    {
+     "src": "oga-wooden-dice-2.flac",
+     "at": 0,
+     "len": 0.16,
+     "rate": 1.12,
+     "read_from": "assets/source/audio/open-contact/raw/listen/oga-wooden-dice-2.ogg"
+    }
+   ],
+   "original_rms_db": -24.022,
+   "gain_db": 5.59,
+   "original_sha256": "c3459f81c348753b9b13b20a7f5240ffa686c86b3ea8da811784e89a5f1ba891",
+   "sha256": "19edd76003255e9a7bed797e41510663fbfb5939d53fa0e72badb4ac4a52eafc",
+   "measured": {
+    "seconds": 0.16,
+    "channels": 1,
+    "peak": 0.5,
+    "rms_db": -30.29,
+    "loudest_50ms_db": -28.03,
+    "energy_low_mid_high": [
+     0.025,
+     0.856,
+     0.119
+    ],
+    "onset_ms": 0.2
+   }
+  }
+ ]
+}

@@ -12,6 +12,7 @@ Made by [tools/story](../../../tools/story/README.md). Nothing here is a likenes
 | `dragon.dat` | ["FREE DRAGON CHARACTER 3D BY Oscar Creativo"](https://sketchfab.com/3d-models/free-dragon-character-3d-by-oscar-creativo-443971c0f42a49e5bedc0bfe2b544407), by Oscar Creativo. Changed: thinned, posed and given this project's armor. [Provenance](../../../assets/source/dragons/oscar-creativo/provenance.json) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
 | Voices in `sounds.snd` | Synthetic, from [Kokoro-82M](https://huggingface.co/hexgrad/Kokoro-82M). Stock voices, blended and shifted. Nobody was recorded or copied | Apache-2.0 model |
 | Music and sound effects in `sounds.snd` | Written and synthesized in code | Original |
+| 22 effects in `sounds.snd` since December 29, 2026: `amb_room`, `amb_night`, `wind`, `streak`, `whump`, `hiss`, `fence`, `creak`, `thruston`, `thrust`, `tile0`–`tile3`, `grass0`–`grass3`, `block0`–`block3` | Designed from open recordings on OpenGameArt; every original, its author and its page are in [open-contact](../../../assets/source/audio/open-contact/README.md). The grass steps use Blender Foundation's "Grass Foot Step Sounds (Yo Frankie!)" | CC0, and [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) for the grass steps |
 | Sky: `sky_*` | Painted in code | Original |
 | Lettering in `ui_*` | Baloo 2, Caveat and Nunito | SIL Open Font License |
 

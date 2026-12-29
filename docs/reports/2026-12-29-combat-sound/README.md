@@ -220,3 +220,16 @@ Ten Dogfight cues (four cockpit warnings, two lock tones, four enemy arrivals; [
 
 The first download for the cockpit set also fetched sixteen two-minute space-flight drones (about 650 MB in Git LFS) that turned out to be plain low rumbles. They were removed from the branch before merging and are not in `build/together`, but GitHub keeps LFS objects that were pushed once; deleting them for good needs the repository owner.
 
+## Town Drive wind, First Contact and The Hum (added December 29, night)
+
+The Town Drive's breeze and air now use the credited Flixberry wind (CC BY 4.0; Paul allows credited licenses). First Contact has seven recorded sounds ([originals](../../../assets/source/audio/open-contact/README.md)), with `-contactOldSound` to compare. The Hum's sound pack had 22 effects swapped in place by [prepare_story.py](../../../tools/sound-workshop/prepare_story.py): each keeps its original frame count, channels and RMS (measured by decoding the old ADPCM), and every other entry stayed byte for byte the same (checked). Listening is [prompt 28](../../plans/astra/28-new-sounds-on-the-lenovo.md).
+
+| Check | Result | Evidence and limitation |
+| --- | --- | --- |
+| `python3 -m unittest tests.test_open_play_audio` | PASS | First Contact files match the names ContactSound asks for and stay mono; steps under 0.22 s; the pack parses whole, holds the 22 swapped effects at their receipt's hashes, and NOTICE credits them |
+| `prepare_contact.py --check`, `prepare_story.py --check`, `prepare_drive.py --check` | PASS | Every file rebuilds |
+| Contact and story compile checks, web player check | PASS | Reference assemblies, not Unity |
+| Listening | NOT TESTED | Prompt 28 |
+
+The contact download also brought two long park WAVs (about 160 MB) into Git LFS on the working branch. The unused birds one was removed and the wind one is kept only as its Ogg copy; neither WAV is in `build/together`.
+

@@ -13,14 +13,14 @@ Read December 29, 2026 from `build/together` at 9af3624, with the combat set (SD
 | **Grade** | **A** recorded or professionally designed, fits the moment. **B** good original sound that fits, would gain from a recording. **C** serviceable placeholder. **D** beep or chip-style placeholder; replace first |
 | **Heard** | Whether a person has listened in the Windows player. SALVO grades are provisional AI reviews of captured game audio. Human listening remains open. |
 
-Counts today: about 280 sounds and lines across seven scenes. Recorded: 71 effects (5 Sonniss, 5 open-license flight cues, 32 open-license Dogfight combat, cockpit and arrival cues, 18 open-license Playground and Arena sounds with 4 extra takes, 11 open-license Town Drive sounds). Everything else is made in code or is synthetic speech.
+Counts today: about 280 sounds and lines across seven scenes. Recorded: 100 effects (5 Sonniss, 5 open-license flight cues, 32 open-license Dogfight combat, cockpit and arrival cues, 18 open-license Playground and Arena sounds with 4 extra takes, 11 open-license Town Drive sounds, 7 First Contact sounds, 22 effects in The Hum's pack). Everything else is made in code or is synthetic speech.
 
 ## Upgrade order
 
 1. **Dogfight combat set (SD-187)** — [SALVO](../reports/2026-12-29-combat-sound/README.md#lenovo) covered all 22 cues in Play Mode and compared live Windows gameplay against the old sounds. The laser and repair completion play now. Check headphones and speakers, then review quieter cues as their hooks enter combat. Since that run, the cockpit warnings, lock tones and the four enemy arrivals have recorded designs too (10 cues, not heard; [prompt 28](astra/28-new-sounds-on-the-lenovo.md)).
 2. **Luke's Playground and Arena (SD-187)** — [SALVO](../reports/2026-12-29-combat-sound/README.md#playground-and-arena) compared the recorded cues to the synthesized set in both games. Listen for the pickup bell beside jumps and how closely the wave and stun bells overlap. The Arena 03 assist and parry ideas remain open.
 3. **Town Drive** — [SALVO](../reports/2026-12-29-combat-sound/README.md#town-drive) compared the narrator and Windows through the first school pickup. The narrator has the more natural cadence. Both now finish the driving instruction before giving the first destination. Since that run, the footsteps, doors, belt, engine start, breeze, engine, tyres, air and passing cars are recorded (11 sounds, not heard; [prompt 28](astra/28-new-sounds-on-the-lenovo.md)). Next: the garden center stop's sounds.
-4. **The Hum:** music and story stingers are good original synthesis (B). Ambience and the pod landing would gain from recordings (C).
+4. **The Hum and First Contact (SD-187), built outside Unity, not heard:** the room, yard and night ambience, the pod's streak, landing and approach, the fence, the boot flames, the footsteps and the blocks are recorded designs now; music and story stingers stay original synthesis (B). Next: the Lenovo listens ([prompt 28](astra/28-new-sounds-on-the-lenovo.md)); the splash, goo and launch crowd.
 
 ## Dogfight (`Dogfight.unity`)
 
@@ -144,7 +144,7 @@ Recorded sounds: `TownDrive/Runtime/Resources/TownDriveSound/*.bytes`, made by [
 
 ## The Hum (chapter one) and the Story Night
 
-All sound lives in one pack, `unity/SpaceDragon/StoryData/sounds.snd`, made by [tools/story](../../tools/story/README.md) (`sounds.py`, `music.py`, `voices.py`, `pack_sounds.py`). Sources: [NOTICE](../../unity/SpaceDragon/StoryData/NOTICE.md). Heard in the [DAYBREAK and ECHO films](../reports/2026-12-27-cloud-films/README.md#echo--the-hum); not by a person in a live player.
+All sound lives in one pack, `unity/SpaceDragon/StoryData/sounds.snd`, made by [tools/story](../../tools/story/README.md) (`sounds.py`, `music.py`, `voices.py`, `pack_sounds.py`). Since SD-187, 22 of its effects are recorded designs written into the pack in place by [prepare_story.py](../../tools/sound-workshop/prepare_story.py), at the same length and loudness ([originals and credits](../../assets/source/audio/open-contact/README.md)). Sources: [NOTICE](../../unity/SpaceDragon/StoryData/NOTICE.md). Heard in the [DAYBREAK and ECHO films](../reports/2026-12-27-cloud-films/README.md#echo--the-hum); not by a person in a live player.
 
 ### Music (original, written and synthesized in code)
 
@@ -161,16 +161,18 @@ All sound lives in one pack, `unity/SpaceDragon/StoryData/sounds.snd`, made by [
 
 | Cue | What | Grade |
 | --- | --- | --- |
-| `amb_room`, `amb_night`, `wind`, `stream` | Room tone, night yard, wind, the launch stream's crowd (loops) | C |
+| `amb_room`, `amb_night`, `wind` | Room tone, night yard, wind (loops) | Since SD-187: recorded designs in the pack (qubodup hum, Wolfgang_ crickets, Thimras park wind), at the old loudness. B, not heard |
+| `stream` | The launch stream's crowd (loop) | C |
 | `signal`, `longnote`, `glitch`, `screenoff` | The SOS signal, its held note, the TV glitch and switching off | B |
-| `streak`, `whump`, `hiss` | The pod crossing the sky, landing and venting | C: a recorded impact would sell the landing |
+| `streak`, `whump`, `hiss` | The pod crossing the sky, landing and venting | Since SD-187: a recorded rush overhead, a deep ground thump with a metal knock, and real steam (pyranostudios, Kenney, NenadSimic, qubodup, Thimras, bart). B, not heard |
 | `podbreath`, `podsing`, `unfold` | The pod breathing, singing and opening | B |
-| `fence`, `creak` | The fence panel lift | C |
+| `fence`, `creak` | The fence panel lift | Since SD-187: wood knocking and a slow wooden creak (Wuzzy, Aidan_Walker, TinyWorlds). B, not heard |
 | `suit_paul`, `suit_maria`, `suit_luke`, `suit_luna`, `suit_lyla` | Each suit's reveal, in that person's instrument | B |
 | `visor`, `ding`, `shield`, `thwip`, `limbs`, `tower`, `slide`, `pop` | Visor, reveal ding, Maria's shield, Luke's web, silver limbs, Luna's goo tower, slide, pop | B |
-| `thruston`, `thrust` | Boot flames lighting, and their loop | C |
+| `thruston`, `thrust` | Boot flames lighting, and their loop | Since SD-187: recorded thruster fire (Kenney, EZduzziteh). B, not heard |
 | `lampclick`, `tick`, `soft`, `mapopen` | Lamp switch, interface tick, soft confirm, the map opening | B |
-| `block0` to `block3`, `tile0` to `tile3`, `grass0` to `grass3`, `splash0` to `splash3`, `goo0` to `goo3`, `note0` to `note6` | Blocks, footsteps on tile and grass, splashes, goo, the seven melody notes | C |
+| `block0` to `block3`, `tile0` to `tile3`, `grass0` to `grass3` | Blocks and footsteps on tile and grass | Since SD-187: recorded wooden dice, stone and wood steps, and Yo Frankie! grass steps (CC BY 3.0, credited). B, not heard |
+| `splash0` to `splash2`, `goo0` to `goo2`, `note0` to `note6` | Splashes, goo, the seven melody notes | C for splash and goo; the notes are the score |
 
 ### Voices
 
@@ -188,18 +190,18 @@ Synthetic stock voices, Apache-2.0 model; nobody was recorded or copied. Lines a
 
 ## First Contact (the opening)
 
-Code: [ContactSound](../../unity/SpaceDragon/Assets/SpaceDragon/Runtime/ContactSound.cs). Eleven cues, made in code at start, opt-in.
+Code: [ContactSound](../../unity/SpaceDragon/Assets/SpaceDragon/Runtime/ContactSound.cs). Eleven cues, opt-in. Since SD-187 seven are recordings in `Runtime/Resources/ContactSound/`, made by [prepare_contact.py](../../tools/sound-workshop/prepare_contact.py) ([credits](../../assets/source/audio/open-contact/README.md)); the rest are made in code at start. `-contactOldSound` keeps them all code-made, to compare.
 
 | Cue | When | Grade |
 | --- | --- | --- |
-| Room, Yard | Ambience loops inside and outside | C |
+| Room, Yard | Ambience loops inside and outside | Recorded since SD-187: a quiet house hum; birds and breeze (Kresiek The Furry). B, not heard |
 | Signal | The SOS signal | B |
-| Impact | The pod lands | C |
-| Near | Approaching the pod | C |
+| Impact | The pod lands | Recorded since SD-187: a deep thump and a metal knock. B, not heard |
+| Near | Approaching the pod | Recorded since SD-187: a swelling hum (Joth, qubodup). B, not heard |
 | Open | The pod opens | B |
 | Scan | Lyla's scan | B |
-| Floor, Grass | Footsteps by surface | C |
-| Block | Blocks, by shape | C |
+| Floor, Grass | Footsteps by surface | Recorded since SD-187: tile and grass steps. B, not heard |
+| Block | Blocks, by shape | Recorded since SD-187: a wooden block, pitched per shape by the game. B, not heard |
 | First note | The first melody note | B |
 
 An offline remake of all eleven ([First Contact 01](../reports/2026-12-24-sound-design/README.md)) exists outside the game.
@@ -229,3 +231,4 @@ The front door has no sounds of its own; its Sound switch turns all game sound o
 - **December 29 (SD-187), later:** Luke's Playground and Arena: all 18 beeps replaced by designs from CC0 recordings, three takes for jump and landing. Town Drive guide: 13 narrator lines made and checked; the arrival line is now "We made it home. Here we are." Prompt 27 now covers all three.
 - **SALVO (SD-187)** — [Windows results](../reports/2026-12-29-combat-sound/README.md#lenovo) cover the two revised Dogfight recipes, repair and pause handling, Playground and Arena comparison, and the fix for the interrupted driving instruction.
 - **December 29 (SD-187), evening:** Dogfight cockpit warnings, lock tones and the four enemy arrivals recorded (10 cues; the code chimes stay as fallbacks). Town Drive footsteps, doors, belt, engine start and road loops recorded (9 sounds). Listening: [prompt 28](astra/28-new-sounds-on-the-lenovo.md).
+- **December 29 (SD-187), night:** the Town Drive's breeze and air from the credited Flixberry wind. First Contact's room, yard, pod landing and approach, steps and block recorded (7 files, `-contactOldSound` to compare). The Hum's 22 weakest effects swapped in its pack at the same length and loudness. All in [prompt 28](astra/28-new-sounds-on-the-lenovo.md).

@@ -1,0 +1,294 @@
+{
+ "made_with": "ffmpeg version 6.1.1-3ubuntu5 Copyright (c) 2000-2023 the FFmpeg developers",
+ "rate": 48000,
+ "peak": 0.5,
+ "loop_rms_db": -19.0,
+ "cues": [
+  {
+   "id": "room-loop",
+   "file": "room-loop.bytes",
+   "sha256": "79f8f962350aeadfa7f246378956c5ef389cf82a5a32c1a8844a8a43a91ed271",
+   "bytes": 480012,
+   "loop": true,
+   "why": "The living room's quiet: a fridge-like electrical hum and the yard heard faintly through the walls.",
+   "layers": [
+    {
+     "src": "oga-electronic-device-loop.flac",
+     "len": 1.74,
+     "af": "lowpass=f=700",
+     "gain": -8,
+     "fade": [
+      0.3,
+      0.3
+     ],
+     "read_from": "assets/source/audio/open-contact/raw/listen/oga-electronic-device-loop.ogg"
+    },
+    {
+     "src": "oga-electronic-device-loop.flac",
+     "len": 1.74,
+     "af": "lowpass=f=700",
+     "gain": -8,
+     "delay": 1.45,
+     "fade": [
+      0.3,
+      0.3
+     ],
+     "read_from": "assets/source/audio/open-contact/raw/listen/oga-electronic-device-loop.ogg"
+    },
+    {
+     "src": "oga-electronic-device-loop.flac",
+     "len": 1.74,
+     "af": "lowpass=f=700",
+     "gain": -8,
+     "delay": 2.9,
+     "fade": [
+      0.3,
+      0.3
+     ],
+     "read_from": "assets/source/audio/open-contact/raw/listen/oga-electronic-device-loop.ogg"
+    },
+    {
+     "src": "oga-electronic-device-loop.flac",
+     "len": 1.74,
+     "af": "lowpass=f=700",
+     "gain": -8,
+     "delay": 4.35,
+     "fade": [
+      0.3,
+      0.3
+     ],
+     "read_from": "assets/source/audio/open-contact/raw/listen/oga-electronic-device-loop.ogg"
+    },
+    {
+     "src": "oga-amb-morning.ogg",
+     "at": 20.0,
+     "len": 5.8,
+     "af": "lowpass=f=1200",
+     "gain": -6,
+     "read_from": "assets/source/audio/open-contact/raw/oga-amb-morning.ogg"
+    }
+   ],
+   "measured": {
+    "seconds": 5.0,
+    "channels": 1,
+    "peak": 0.0929,
+    "rms_db": -33.0,
+    "loudest_50ms_db": -29.49,
+    "energy_low_mid_high": [
+     0.831,
+     0.169,
+     0.0
+    ],
+    "onset_ms": 0.1,
+    "seam_step": 0.00082,
+    "seam_level_jump_db": 0.45
+   }
+  },
+  {
+   "id": "yard-loop",
+   "file": "yard-loop.bytes",
+   "sha256": "3af84cd6de9519e675e0b12b89217a1a98d9ff8213575f5be83634f88a715abd",
+   "bytes": 768012,
+   "loop": true,
+   "why": "The back yard in the afternoon: birds in the trees and a soft breeze.",
+   "layers": [
+    {
+     "src": "oga-amb-morning.ogg",
+     "at": 2.0,
+     "len": 9.2,
+     "af": "highpass=f=120",
+     "read_from": "assets/source/audio/open-contact/raw/oga-amb-morning.ogg"
+    },
+    {
+     "src": "oga-amb-outside-1.ogg",
+     "at": 4.0,
+     "len": 9.2,
+     "gain": -8,
+     "af": "lowpass=f=2500",
+     "read_from": "assets/source/audio/open-contact/raw/oga-amb-outside-1.ogg"
+    }
+   ],
+   "measured": {
+    "seconds": 8.0,
+    "channels": 1,
+    "peak": 0.2594,
+    "rms_db": -26.0,
+    "loudest_50ms_db": -21.9,
+    "energy_low_mid_high": [
+     0.369,
+     0.618,
+     0.013
+    ],
+    "onset_ms": 0.0,
+    "seam_step": 0.00259,
+    "seam_level_jump_db": 0.95
+   }
+  },
+  {
+   "id": "impact",
+   "file": "impact.bytes",
+   "sha256": "0a2ce9eb41db652ebfc192e5fdd24a7202e4b6831fc9a27602967dc88ab35c42",
+   "bytes": 201612,
+   "loop": false,
+   "why": "The pod lands in the yard: a deep thump through the ground and a hard metal knock.",
+   "layers": [
+    {
+     "src": "oga-muffled-distant-explosion.wav",
+     "len": 2.1,
+     "read_from": "assets/source/audio/open-contact/raw/listen/oga-muffled-distant-explosion.ogg"
+    },
+    {
+     "src": "oga-crash-collision.ogg",
+     "len": 0.58,
+     "rate": 0.7,
+     "gain": -6,
+     "af": "lowpass=f=5000",
+     "read_from": "assets/source/audio/open-contact/raw/oga-crash-collision.ogg"
+    }
+   ],
+   "measured": {
+    "seconds": 2.1,
+    "channels": 1,
+    "peak": 0.5,
+    "rms_db": -24.99,
+    "loudest_50ms_db": -16.43,
+    "energy_low_mid_high": [
+     0.983,
+     0.015,
+     0.002
+    ],
+    "onset_ms": 0.5
+   }
+  },
+  {
+   "id": "near",
+   "file": "near.bytes",
+   "sha256": "66942ee43d22f3d5e8f70a67d93a875792814cf1c3ca3e9ce5cdf17695ead041",
+   "bytes": 115212,
+   "loop": false,
+   "why": "Close to the pod: its hum swells as you walk up.",
+   "layers": [
+    {
+     "src": "oga-7-space-sounds.mp3",
+     "at": 4.0,
+     "len": 1.2,
+     "af": "lowpass=f=3000",
+     "read_from": "assets/source/audio/open-contact/raw/oga-7-space-sounds.mp3"
+    },
+    {
+     "src": "oga-electronic-device-loop.flac",
+     "len": 1.2,
+     "rate": 0.7,
+     "gain": -10,
+     "read_from": "assets/source/audio/open-contact/raw/listen/oga-electronic-device-loop.ogg"
+    }
+   ],
+   "measured": {
+    "seconds": 1.2,
+    "channels": 1,
+    "peak": 0.5,
+    "rms_db": -19.42,
+    "loudest_50ms_db": -15.92,
+    "energy_low_mid_high": [
+     0.905,
+     0.094,
+     0.001
+    ],
+    "onset_ms": 64.7
+   }
+  },
+  {
+   "id": "floor",
+   "file": "floor.bytes",
+   "sha256": "ce59f729b4430e82520f1de6597de4b58f8953235ccc1b7f5c01d0382231b947",
+   "bytes": 19212,
+   "loop": false,
+   "why": "A step on the house's tile floor.",
+   "layers": [
+    {
+     "src": "../../open-drive/raw/oga-different-steps--stone01.ogg",
+     "at": 0.03,
+     "len": 0.2,
+     "read_from": "assets/source/audio/open-drive/raw/oga-different-steps--stone01.ogg"
+    },
+    {
+     "src": "../../open-drive/raw/oga-different-steps--wood03.ogg",
+     "at": 0.01,
+     "len": 0.15,
+     "gain": -12,
+     "af": "lowpass=f=900",
+     "read_from": "assets/source/audio/open-drive/raw/oga-different-steps--wood03.ogg"
+    }
+   ],
+   "measured": {
+    "seconds": 0.2,
+    "channels": 1,
+    "peak": 0.5,
+    "rms_db": -28.87,
+    "loudest_50ms_db": -24.01,
+    "energy_low_mid_high": [
+     0.468,
+     0.532,
+     0.0
+    ],
+    "onset_ms": 17.5
+   }
+  },
+  {
+   "id": "grass",
+   "file": "grass.bytes",
+   "sha256": "ef92acabb9855a0a2a1e2cd7ca868a78f9910911a0a40338f9d8f5aee8b87523",
+   "bytes": 20172,
+   "loop": false,
+   "why": "A step on the yard's grass.",
+   "layers": [
+    {
+     "src": "oga-grass-step-l.flac",
+     "len": 0.21,
+     "read_from": "assets/source/audio/open-contact/raw/listen/oga-grass-step-l.ogg"
+    }
+   ],
+   "measured": {
+    "seconds": 0.21,
+    "channels": 1,
+    "peak": 0.5,
+    "rms_db": -22.82,
+    "loudest_50ms_db": -17.72,
+    "energy_low_mid_high": [
+     0.078,
+     0.621,
+     0.3
+    ],
+    "onset_ms": 0.5
+   }
+  },
+  {
+   "id": "block",
+   "file": "block.bytes",
+   "sha256": "853779363b2a98d090d5e18cb60fd3571323b292498c8c10acf871ed236e9e10",
+   "bytes": 33612,
+   "loop": false,
+   "why": "A toy block set down on another; the game raises the pitch for each shape.",
+   "layers": [
+    {
+     "src": "oga-wooden-dice-2.flac",
+     "len": 0.32,
+     "read_from": "assets/source/audio/open-contact/raw/listen/oga-wooden-dice-2.ogg"
+    }
+   ],
+   "measured": {
+    "seconds": 0.35,
+    "channels": 1,
+    "peak": 0.5,
+    "rms_db": -32.18,
+    "loudest_50ms_db": -27.59,
+    "energy_low_mid_high": [
+     0.041,
+     0.863,
+     0.096
+    ],
+    "onset_ms": 0.3
+   }
+  }
+ ]
+}
