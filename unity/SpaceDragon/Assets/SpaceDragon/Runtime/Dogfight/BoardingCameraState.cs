@@ -38,6 +38,7 @@ namespace SpaceDragon.Dogfight
         public static float FlightSeat(float height) => Mathf.Clamp(1.82f * height, 1.38f, 3.14f);
         const float CloseHandoffResponse = 12f, ClosePitch = 7f;
         const float TetherAimResponse = 12f, TetherFrameLimit = 20f * Mathf.Deg2Rad;
+        const float HatchDepartureDegreesPerSecond = 125f;
         const float HatchAimResponse = 13f, HatchFrameLimit = 17f * Mathf.Deg2Rad;
         /// <summary>The fastest the camera circles the suit (deg/s), and how firmly it starts and stops (1/s).</summary>
         public float SwingLimit = 100f, SwingResponse = 6f;
@@ -169,7 +170,14 @@ namespace SpaceDragon.Dogfight
                     memberView = FrameTether(dt, boarding, memberView, direction, tetherDestination, snap, reducedMotion);
                     memberView = FrameHatch(dt, boarding, memberView, direction, hatchDestination, snap, reducedMotion);
                 }
-                Rotation = Quaternion.Slerp(chase.Rotation, memberView, aim);
+                Quaternion framed = Quaternion.Slerp(chase.Rotation, memberView, aim);
+                // As the hatch and suit separate, the shared aim can turn faster
+                // than either subject alone. Bound that final turn in real time.
+                bool leavingBay = transfer && wasOutside && hatchDestination.HasValue &&
+                    boarding.Phase == BoardingPhase.Deploying && !snap && !reducedMotion && CalmSwing;
+                Rotation = leavingBay
+                    ? Quaternion.RotateTowards(Rotation, framed, HatchDepartureDegreesPerSecond * dt)
+                    : framed;
             }
             else
             {
