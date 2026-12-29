@@ -2,14 +2,11 @@
 # Each quality cycle that changes the game: pick a new code word, move the old one to
 # "earlier", set "since" and replace the list. Plain words, one change a line, at most 12.
 # Rules: docs/plans/quality-loop.md#code-words. Check: dotnet test tools/unity/buildstamp/tests
-code word: CANOPY
-since: BEARING
-earlier: BEARING, WAYPOINT, SALVO, QUICKSILVER, SPANNER, LAGOON, RIPPLE, DAYSTAR, GRAVITY, ECLIPSE, UMBRA, TETHER, SKYLIGHT, SUNBEAM, PERIGEE, STARDUST, NOVA, METEOR, HALO, APERTURE, BEACON, ECHO, SOLSTICE, DAYBREAK, SUNRISE, QUASAR, VECTOR, ZENITH, ORBIT, NEBULA, AURORA, PULSAR, COMET
-- Dogfight: Press V or R3 to move between the chase camera and the pilot seat.
-- Dogfight: Use the wheel or brackets to pick a ship and Y to tag up to three.
-- Dogfight: On a controller hold L2 and use L1 or R1 to pick, Triangle to tag.
-- Dogfight: The panel shows your target, hull, speed, beam charge and missile locks.
-- Dogfight: Fire on a tagged ship with Enter. A second missile can follow another lock.
-- Dogfight: See your gloves on the controls and hear the cockpit hum fade as you leave.
-- Dogfight: BLOOM adds a Tripo plate, suit jets, a blue helmet and a working line.
-- Dogfight: Watch the plate swell as Luna injects goo from below.
+code word: FLOORPLAN
+since: CANOPY
+earlier: CANOPY, BEARING, WAYPOINT, SALVO, QUICKSILVER, SPANNER, LAGOON, RIPPLE, DAYSTAR, GRAVITY, ECLIPSE, UMBRA, TETHER, SKYLIGHT, SUNBEAM, PERIGEE, STARDUST, NOVA, METEOR, HALO, APERTURE, BEACON, ECHO, SOLSTICE, DAYBREAK, SUNRISE, QUASAR, VECTOR, ZENITH, ORBIT, NEBULA, AURORA, PULSAR, COMET
+- Walk from the primary bedroom through its closet to the bath.
+- Follow the hall to the loft, the kids bath and the laundry.
+- Come down the stairs to the dining and theater rooms.
+- Walk through the kitchen and kids playroom to the yard door.
+- The Hum now opens in the playroom, with the signal on the small TV.
