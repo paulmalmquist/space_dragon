@@ -150,6 +150,97 @@ namespace SpaceDragon.Dogfight.Tests
             Assert.That(wide, Is.GreaterThanOrEqualTo(plain - .05f));
         }
 
+        [TestCase(30)]
+        [TestCase(60)]
+        [TestCase(240)]
+        public void PilotCanSteerDuringTheDropTurnAwayAndReleaseToIntercept(int hz)
+        {
+            var left = new Run(); left.Deploy();
+            var right = new Run(); right.Deploy();
+            var guided = new Run(); guided.Deploy();
+            float dt = 1f / hz;
+            for (int i = 1; i <= 2 * hz; i++)
+            {
+                left.Step(dt, BoardingInput.Piloted(Vector2.left, 0, false, false));
+                right.Step(dt, BoardingInput.Piloted(Vector2.right, 0, false, false));
+                guided.Step(dt, Idle(guided));
+                if (i != hz / 2) continue;
+                Assert.That(left.Boarding.Phase, Is.EqualTo(BoardingPhase.Deploying));
+                Assert.That(left.Boarding.Position.x, Is.LessThan(-1f));
+                Assert.That(right.Boarding.Position.x, Is.GreaterThan(1f));
+                Assert.That(right.Boarding.Position.y, Is.LessThan(right.Dragon.Position.y));
+            }
+            Assert.That(right.Boarding.Phase, Is.EqualTo(BoardingPhase.Flying));
+            Assert.That(right.Boarding.Velocity.z, Is.LessThan(0f), "the pilot can turn away from a moving target");
+            Assert.That(left.Boarding.Position.x, Is.LessThan(-30f));
+            Assert.That(right.Boarding.Position.x, Is.GreaterThan(30f));
+            Assert.That(right.Dragon.Position, Is.EqualTo(guided.Dragon.Position));
+            right.Until(Home, _ => dt, _ => BoardingInput.Piloted(Vector2.zero, 0, true, false));
+            Assert.That(right.Boarding.Dismantles, Is.EqualTo(1));
+            Assert.That(right.Boarding.Helped, Is.False);
+            Assert.That(Home(right), Is.True);
+            left.Step(dt, BoardingInput.Piloted(Vector2.left, 1, false, true));
+            left.Until(Home, _ => dt, _ => BoardingInput.Piloted(Vector2.left, 1, true, false));
+            Assert.That(Home(left), Is.True, "recall takes priority even with the stick held");
+            Assert.That(left.Boarding.Dismantles, Is.Zero);
+        }
+
+        [TestCase(30)]
+        [TestCase(60)]
+        [TestCase(240)]
+        public void HoldingClimbFromTheHatchClearsTheDragonBeforeRising(int hz)
+        {
+            var run = new Run(); run.Deploy();
+            for (int i = 1; i <= 2 * hz; i++)
+            {
+                run.Step(1f / hz, BoardingInput.Piloted(Vector2.up, 0, false, false));
+                Vector3 offset = run.Boarding.Position - run.Dragon.Position;
+                if (run.Boarding.Phase == BoardingPhase.Deploying)
+                    Assert.That(offset.y, Is.LessThan(0f));
+                else
+                    Assert.That(offset.magnitude, Is.GreaterThan(6f), $"clear of the dragon at {i / (float)hz:F3}s");
+            }
+            Assert.That(run.Boarding.Position.y, Is.GreaterThan(run.Dragon.Position.y + 20f));
+        }
+
+        [Test]
+        public void PilotedPitchAndThrottleControlTheMemberBeforeDocking()
+        {
+            Run Fly(Vector2 steer, float throttle)
+            {
+                var run = new Run();
+                run.EnemyPosition += Vector3.forward * 300;
+                run.Deploy();
+                for (int i = 0; i < 90; i++) run.Step(1f / 60, BoardingInput.Piloted(steer, throttle, false, false));
+                return run;
+            }
+            var up = Fly(Vector2.up, 0); var down = Fly(Vector2.down, 0);
+            Assert.That(up.Boarding.Position.y, Is.GreaterThan(up.Dragon.Position.y + 10f));
+            Assert.That(down.Boarding.Position.y, Is.LessThan(down.Dragon.Position.y - 10f));
+            var fast = Fly(Vector2.zero, 1); var slow = Fly(Vector2.zero, -1);
+            var neutral = Fly(Vector2.zero, 0);
+            Assert.That(fast.Boarding.Velocity.z, Is.GreaterThan(neutral.Boarding.Velocity.z + 10f));
+            Assert.That(slow.Boarding.Velocity.z, Is.LessThan(neutral.Boarding.Velocity.z - 30f));
+        }
+
+        [Test]
+        public void NeutralPilotMatchesGuidedFlightThroughWorkAndReturn()
+        {
+            var guided = new Run(); guided.Deploy();
+            var pilot = new Run(); pilot.Deploy();
+            for (int i = 0; i < 1200 && guided.Boarding.Outside; i++)
+            {
+                float dt = i % 2 == 0 ? 1f / 40 : 1f / 160;
+                guided.Step(dt, Working(guided));
+                pilot.Step(dt, BoardingInput.Piloted(Vector2.zero, 0, true, false));
+                Assert.That(pilot.Boarding.Phase, Is.EqualTo(guided.Boarding.Phase));
+                Assert.That(pilot.Boarding.Position, Is.EqualTo(guided.Boarding.Position));
+                Assert.That(pilot.Boarding.Velocity, Is.EqualTo(guided.Boarding.Velocity));
+            }
+            Assert.That(Home(pilot), Is.True);
+            Assert.That(pilot.Boarding.Dismantles, Is.EqualTo(1));
+        }
+
         [Test]
         public void OnlyOneMemberAtATimeAndOnlyFromAboard()
         {

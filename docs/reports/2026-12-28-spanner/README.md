@@ -10,6 +10,10 @@ Luna stays below the armour, opens it once and gets home. The worst measured wor
 
 **IMPLEMENTED** on [6962cc77](https://github.com/paulmalmquist/space_dragon/commit/6962cc772c440c8cab108c93c10bce841f1a6604). **VERIFIED** for the named Windows checks on consolidated `a644fb24bd22e3faf4a203409bd101c27f80ed8f`. Both feature switches stay off. The PALMETTO stamp identifies the newer combined player. A later section records the earlier SPANNER builds. All times are active seconds unless otherwise noted.
 
+## Close flight follow-up
+
+Paul asked for direct control of the member and a close third-person view after these takes. The [new Windows flight](../2026-12-28-close-flight/README.md) covers the drop, a deliberate change of course and the return to the hatch. The original measurements below refer to the earlier camera.
+
 ## Helmet run
 
 Unity 6000.6.7f1, Lenovo, AMD Radeon (TM) Graphics, Direct3D 11, Ultra, 1280 × 720 window. Player GUID `102955d3993149d4b9b179844cf31746`. Unity reported 382,060,527 bytes. The suit pack is copied after Unity builds and includes 783,651 bytes of helmets. All four pilots recorded a Lyla scan, Luna working without help and a return aboard.

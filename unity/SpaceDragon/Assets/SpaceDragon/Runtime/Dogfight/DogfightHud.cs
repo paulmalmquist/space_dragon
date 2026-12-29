@@ -61,6 +61,12 @@ namespace SpaceDragon.Dogfight
             GUI.matrix = Matrix4x4.Scale(new Vector3(scale,scale,1)); GUI.color = Color.white;
             try
             {
+                if (encounter.FollowingMember && !encounter.Dead && !encounter.Comeback.Active)
+                {
+                    DrawMemberFlight();
+                    if (encounter.Paused) DrawOverlay();
+                    return;
+                }
                 // With the clarity switch off every block shows, in the original order.
                 clarity = encounter.Tuning.EnableHudClarity; mode = HudClarity.ModeFor(encounter.Comeback.Active, encounter.Dead);
                 if (Shows(HudElement.Canopy)) DrawCanopy();
@@ -98,6 +104,58 @@ namespace SpaceDragon.Dogfight
             Line(new Vector2(10,height-100),new Vector2(90,height-10),Muted,.8f);
             Line(new Vector2(width-10,height-100),new Vector2(width-90,height-10),Muted,.8f);
         }
+        // Keep the flyer, the one latch they chose and the controls they actually have in view.
+        void DrawMemberFlight()
+        {
+            var member = encounter.Boarding;
+            bool home = member.Phase == BoardingPhase.Returning;
+            bool working = member.Phase == BoardingPhase.Dismantling;
+            bool landing = member.Phase == BoardingPhase.Docking;
+            string mode = home ? "RETURNING" : working ? "SABOTAGE" : landing ? "LANDING" :
+                member.Tethered ? "TETHERED" : "SUIT FLIGHT";
+            string heading = member.Member.ToUpperInvariant() + "   /   " + mode;
+            var panel = new Rect(28, height - 112, 372, 84);
+            Panel(panel, Cyan, .92f);
+            Text(new Rect(panel.x + 14, panel.y + 9, 240, 24), heading, Cyan, title);
+            Text(new Rect(panel.x + 264, panel.y + 9, 96, 24), Mathf.RoundToInt(member.Velocity.magnitude) + " m/s", Cyan, center);
+            if (home)
+            {
+                Text(new Rect(panel.x + 14, panel.y + 43, 340, 24), "RETURNING TO DRAGON", Muted, label);
+                return;
+            }
+
+            string recall = UsingController ? "DPAD DOWN  /  RECALL" : "B  /  RECALL";
+            if (working || landing || member.Tethered)
+            {
+                string work = UsingController ? "HOLD R2" : "HOLD SPACE";
+                Text(new Rect(panel.x + 14, panel.y + 34, 352, 24), work + "  /  WORK     " + recall, Amber, small);
+                Bar(new Rect(panel.x + 14, panel.y + 64, 344, 5), member.Progress, Amber);
+                return;
+            }
+
+            string steer = UsingController ? "LEFT STICK  /  FLY     DPAD LEFT, RIGHT  /  SPEED" :
+                "WASD OR ARROWS  /  FLY     R, F  /  SPEED";
+            Text(new Rect(panel.x + 14, panel.y + 33, 350, 23), steer, Cyan, small);
+            Text(new Rect(panel.x + 14, panel.y + 54, 350, 23), "RELEASE TO TRACK     " + recall, Amber, small);
+
+            var goal = encounter.MemberDestination;
+            if (!goal.HasValue) return;
+            var view = encounter.GameCamera.WorldToViewportPoint(goal.Value);
+            Vector2 half = new Vector2(width, height) * .5f;
+            Vector2 delta = new Vector2((view.x - .5f) * width, (.5f - view.y) * height);
+            if (view.z <= 0) delta = delta.sqrMagnitude > 1 ? -delta.normalized * width : Vector2.right * width;
+            float extent = Mathf.Max(Mathf.Abs(delta.x) / (half.x - 48), Mathf.Abs(delta.y) / (half.y - 54));
+            Vector2 p = half + delta / Mathf.Max(1, extent);
+            if (extent > 1)
+            {
+                Vector2 d = delta.normalized, wing = new Vector2(-d.y, d.x);
+                Line(p, p - 15 * d + 8 * wing, Amber, 3);
+                Line(p, p - 15 * d - 8 * wing, Amber, 3);
+            }
+            else Brackets(new Rect(p.x - 16, p.y - 16, 32, 32), Amber);
+            Text(new Rect(p.x - 48, p.y + 18, 96, 23), Mathf.RoundToInt(Vector3.Distance(member.Position, goal.Value)) + " m", Amber, center);
+        }
+
         void DrawWingman()
         {
             float y=height>=750&&width>=1320?(UsingController?316:266):106;
@@ -591,7 +649,16 @@ namespace SpaceDragon.Dogfight
             // Always keep the complete legend available, including on canvases
             // where the compact flight instruments cannot show every reminder.
             Fill(new Rect(r.x+25,r.y+366,r.width-50,1),new Color(.58f,.91f,.94f,.3f));
-            if(UsingController)
+            if (encounter.FollowingMember && !encounter.Dead && !encounter.Comeback.Active)
+            {
+                string[] controls = { "SUIT FLIGHT", UsingController ? "LEFT STICK TO STEER" : "WASD OR ARROWS TO STEER",
+                    UsingController ? "DPAD RIGHT TO SPEED UP, LEFT TO BRAKE" : "R TO SPEED UP, F TO BRAKE",
+                    "RELEASE TO TRACK THE SELECTED TARGET", UsingController ? "HOLD R2 TO WORK" : "HOLD SPACE TO WORK",
+                    UsingController ? "DPAD DOWN TO RETURN" : "B TO RETURN" };
+                for (int i = 0; i < controls.Length; i++)
+                    Text(new Rect(r.x+25,r.y+376+i*22,r.width-50,21),controls[i],i==0?Cyan:Muted,small);
+            }
+            else if(UsingController)
             {
                 string[] controls={"PLAYSTATION / LS FLY / RS AIM / R3 CENTER","R2 "+PrimaryLabel+" / L2 ZOOM",
                     "L1/R1 ROLL / L2 + L1/R1 BANK","CROSS BOOST / CIRCLE SHARP TURN","SQUARE MISSILE / TRIANGLE FIRE BEAM",
