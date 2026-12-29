@@ -60,13 +60,15 @@ base.RECIPE = [
      "layers": [
          {"src": "../../open-flight/raw/oga-strong-wind.mp3", "at": 11.0, "len": 7.0, "af": "highpass=f=90,lowpass=f=2600"}]},
     {"id": "air-loop", "ch": 1, "len": 4.0, "loop": .7, "rms": -23.2,
-     "why": "Air past the van at speed; the game raises it with speed and muffles it in the closed cabin.",
+     "why": "Overlapping wind recordings keep the air steady. Speed and cabin position set the level.",
      "layers": [
-         {"src": "../../open-flight/raw/oga-strong-wind.mp3", "at": 18.0, "len": 4.7, "af": "highpass=f=120,lowpass=f=5000"}]},
+         {"src": "../../open-flight/raw/oga-strong-wind.mp3", "at": start, "len": 4.7, "af": "highpass=f=120,lowpass=f=3200"}
+         for start in (20.6, 6.0, 12.5)]},
     {"id": "tires-loop", "ch": 1, "len": 4.0, "loop": .6, "rms": -20.1,
-     "why": "Tyres rolling on asphalt, taken from a steady stretch of street traffic.",
+     "why": "Tyres rolling on asphalt. Offset three stretches of road noise so a passing car cannot pulse on every repeat.",
      "layers": [
-         {"src": "oga-high-traffic-road-sounds.ogg", "at": 2.0, "len": 4.6, "af": "highpass=f=90,lowpass=f=2200"}]},
+         {"src": "oga-high-traffic-road-sounds.ogg", "at": start, "len": 4.6, "af": "highpass=f=135,lowpass=f=2200"}
+         for start in (18.6, 4.5, 43.1)]},
     {"id": "passing-loop", "ch": 1, "len": 4.0, "loop": .6, "rms": -18.0,
      "why": "One car going by on the street, steady so the game can move and filter it as the car passes.",
      "layers": [

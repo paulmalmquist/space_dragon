@@ -11,16 +11,16 @@ Read December 29, 2026 from `build/together` at 9af3624, with the combat set (SD
 | **Made** | **Recorded**: a real recording, edited for the game. **Code**: synthesized by the game or a build script, no recording. **Voice**: synthetic speech (no person recorded). **Video**: the sound inside a video file |
 | **License** | Where the file is allowed to come from. *Original* means written for this project. Paul, December 27: licensed packs are fine in this public repo ("im not selling this so they are ok in the repo"), so the Sonniss files can stay |
 | **Grade** | **A** recorded or professionally designed, fits the moment. **B** good original sound that fits, would gain from a recording. **C** serviceable placeholder. **D** beep or chip-style placeholder; replace first |
-| **Heard** | Whether a person has listened in the Windows player. SALVO grades are provisional AI reviews of captured game audio. Human listening remains open. |
+| **Heard** | Whether a person has listened in the Windows player. SALVO and KLAXON grades are provisional AI reviews of captured game audio. Human listening remains open. |
 
 Counts today: about 280 sounds and lines across seven scenes. Recorded: 100 effects (5 Sonniss, 5 open-license flight cues, 32 open-license Dogfight combat, cockpit and arrival cues, 18 open-license Playground and Arena sounds with 4 extra takes, 11 open-license Town Drive sounds, 7 First Contact sounds, 22 effects in The Hum's pack). Everything else is made in code or is synthetic speech.
 
 ## Upgrade order
 
-1. **Dogfight combat set (SD-187)** — [SALVO](../reports/2026-12-29-combat-sound/README.md#lenovo) covered all 22 cues in Play Mode and compared live Windows gameplay against the old sounds. The laser and repair completion play now. Check headphones and speakers, then review quieter cues as their hooks enter combat. Since that run, the cockpit warnings, lock tones and the four enemy arrivals have recorded designs too (10 cues, not heard; [prompt 28](astra/28-new-sounds-on-the-lenovo.md)).
+1. **Dogfight combat set (SD-187)** — [SALVO](../reports/2026-12-29-combat-sound/README.md#lenovo) covered all 22 cues in Play Mode and compared live Windows gameplay against the old sounds. The laser and repair completion play now. Check headphones and speakers, then review quieter cues as their hooks enter combat. [KLAXON](../reports/2026-12-29-combat-sound/README.md#lenovo-prompt-28) covered the ten new cockpit, targeting and arrival sounds and the 32-cue Editor audition.
 2. **Luke's Playground and Arena (SD-187)** — [SALVO](../reports/2026-12-29-combat-sound/README.md#playground-and-arena) compared the recorded cues to the synthesized set in both games. Listen for the pickup bell beside jumps and how closely the wave and stun bells overlap. The Arena 03 assist and parry ideas remain open.
-3. **Town Drive** — [SALVO](../reports/2026-12-29-combat-sound/README.md#town-drive) compared the narrator and Windows through the first school pickup. The narrator has the more natural cadence. Both now finish the driving instruction before giving the first destination. Since that run, the footsteps, doors, belt, engine start, breeze, engine, tyres, air and passing cars are recorded (11 sounds, not heard; [prompt 28](astra/28-new-sounds-on-the-lenovo.md)). Next: the garden center stop's sounds.
-4. **The Hum and First Contact (SD-187), built outside Unity, not heard:** the room, yard and night ambience, the pod's streak, landing and approach, the fence, the boot flames, the footsteps and the blocks are recorded designs now; music and story stingers stay original synthesis (B). Next: the Lenovo listens ([prompt 28](astra/28-new-sounds-on-the-lenovo.md)); the splash, goo and launch crowd.
+3. **Town Drive** — [SALVO](../reports/2026-12-29-combat-sound/README.md#town-drive) compared the narrator and Windows through the first school pickup. The narrator has the more natural cadence. Both now finish the driving instruction before giving the first destination. [KLAXON](../reports/2026-12-29-combat-sound/README.md#lenovo-prompt-28) compared all 11 car and walking sounds through the same pickup. Recheck the driver latch and starter under the narrator. The garden center sounds remain open.
+4. **The Hum and First Contact (SD-187)** — [KLAXON](../reports/2026-12-29-combat-sound/README.md#lenovo-prompt-28) reviewed all 22 pack changes and seven opening recordings. Listen again on speakers and headphones, especially to the fence under the score and grass steps. The splash, goo and launch crowd remain open.
 
 ## Dogfight (`Dogfight.unity`)
 
@@ -50,18 +50,19 @@ Code: [DogfightAudio](../../unity/SpaceDragon/Assets/SpaceDragon/Runtime/Dogfigh
 | Dragon roar | Breath wind-up | `AudioV002/dragon-roar-v002.wav` | 344 Audio, Dinosaurs Vol. 2, plus a werewolf growl layer | Sonniss | Recorded | A | No |
 | Breath beam | Charged breath | `AudioV002/fire-breath-v002.wav` | Epic Stock Media, Elemental Mutation | Sonniss | Recorded | A | No |
 | Gas hiss | Near a gas pocket | Breath recording at 0.85× | Sonniss | Sonniss | Recorded | C | No |
-| Enemy arrival | A fighter, racer, grappler or gunship enters | Since SD-187 each role has its own: `arrive-fighter` (small engine passing left to right), `arrive-racer` (high whine and zip), `arrive-grappler` (magnetic hum and a clamp), `arrive-gunship` (deep boom and a heavy engine). The reused Sonniss pitch shifts only without the set | Kenney, rubberduck, bart, artisticdude | CC0 | Recorded designs | B | No |
+| Enemy arrival | A fighter, racer, grappler or gunship enters | Since SD-187 each role has its own: `arrive-fighter` (small engine passing left to right), `arrive-racer` (high whine and zip), `arrive-grappler` (magnetic hum and a clamp), `arrive-gunship` (deep boom and a heavy engine). The reused Sonniss pitch shifts only without the set | Kenney, rubberduck, bart, artisticdude | CC0 | Recorded designs | B fighter, A others | No |
 
 ### Cockpit warnings and interface
 
 | Sound | When | Source | Made | Grade | Heard |
 | --- | --- | --- | --- | --- | --- |
-| Caution | Once per caution | `cockpit-caution`: a two-note fall from the panel speaker (Kenney interface tones). The chime only without the set | Recorded design | B | No |
-| System critical | Every 2.4 s | `cockpit-critical`: two low strikes at 440 Hz over a soft alarm (Kenney, EZduzziteh) | Recorded design | B | No |
-| Incoming missile | Every 0.48 s | `cockpit-incoming`: a bright, fast double pip (Kenney, rubberduck), 0.36 s | Recorded design | B | No |
-| Hull emergency | Every 0.78 s | `cockpit-hull`: a low rising warble with an edge (Frenchyboy alarm, Kenney), 0.6 s | Recorded design | B | No |
-| Lock tone, lock confirmed | Tracking starts, lock made; SPANNER part step | `lock-tone` (one soft tick) and `lock-confirmed` (a rising pair), Kenney interface tones | Recorded design | B | No |
-| Repair complete | Repair done, SPANNER sabotage | `repair-done` plays a latch, connector and rising confirmation. Starts, boosts, pickups and recovery keep the earlier chime. | Recorded designs | A | No |
+| Caution | Once per caution | `cockpit-caution`: a two-note fall from the panel speaker (Kenney interface tones). The chime only without the set | Recorded design | A | No |
+| System critical | Every 2.4 s | `cockpit-critical`: two low strikes at 440 Hz over a soft alarm (Kenney, EZduzziteh) | Recorded design | A | No |
+| Incoming missile | Every 0.48 s | `cockpit-incoming`: a bright, fast double pip (Kenney, rubberduck), 0.36 s | Recorded design | A | No |
+| Hull emergency | Every 0.78 s | `cockpit-hull`: a low rising warble with an edge (Frenchyboy alarm, Kenney), 0.6 s | Recorded design | A | No |
+| Lock tone, lock confirmed | Tracking starts, lock made; SPANNER part step | `lock-tone` (one soft tick) and `lock-confirmed` (a rising pair), Kenney interface tones | Recorded design | B tick, A confirmation | No |
+| Repair complete | Repair done and other members’ SPANNER sabotage | `repair-done` plays a latch, connector and rising confirmation. Starts, boosts, pickups and recovery keep the earlier chime. | Recorded designs | A | No |
+| Luna’s pressure injector | Three successive strokes and the completed release | BLOOM adds generated valve strokes and a low burst with a spray of bubbles | Code | B | No |
 | Old beeps | Only with the realistic layer off | `DogfightAudio.Tone` | Code | D | Earlier builds |
 
 ### Dogfight · combat set for the new fight (SD-187)
@@ -84,9 +85,9 @@ Designed for the [full dogfight plan](DOGFIGHT_PLAN.md): rapid single laser shot
 | `repair-wrong` | `RepairWrong()` | A wrong shape slides back (nothing is lost) | BMacZero clank, Kenney interface | 0.45 s | Hook | A |
 | `repair-done` | `RepairDone()` | A repair finishes | BMacZero ratchet and latch, CleytonKauffman plug, Kenney confirmation | 1.0 s | Playing now, through `PlayRepair` | A |
 | `missile-lock` | `MissileLock(step)` | An enemy lock building, three rising steps | rubberduck beep | 0.16 s | Hook | B |
-| `cockpit-caution`, `cockpit-critical`, `cockpit-incoming`, `cockpit-hull` | `AlarmClip(alarm)` | DogfightAudio's one alarm voice, same priority and repeat rates as before (added December 29, [originals](../../assets/source/audio/open-cockpit/README.md)) | Kenney interface, EZduzziteh and Frenchyboy alarms, rubberduck beep | 0.36 to 0.95 s | Playing now | Not heard |
-| `lock-tone`, `lock-confirmed` | `LockTone()`, `LockConfirmed()` | Tracking starts; lock made | Kenney interface | 0.16 s, 0.36 s | Playing now | Not heard |
-| `arrive-fighter`, `arrive-racer`, `arrive-grappler`, `arrive-gunship` | `EnemyArrival(role)` | An enemy of that role enters | Kenney sci-fi, rubberduck, bart's warp engine, one artisticdude swish | 0.9 to 1.8 s | Playing now | Not heard |
+| `cockpit-caution`, `cockpit-critical`, `cockpit-incoming`, `cockpit-hull` | `AlarmClip(alarm)` | DogfightAudio's one alarm voice, same priority and repeat rates as before (added December 29, [originals](../../assets/source/audio/open-cockpit/README.md)) | Kenney interface, EZduzziteh and Frenchyboy alarms, rubberduck beep | 0.36 to 0.95 s | Playing now | A each |
+| `lock-tone`, `lock-confirmed` | `LockTone()`, `LockConfirmed()` | Tracking starts; lock made | Kenney interface | 0.16 s, 0.36 s | Playing now | B for tracking, A for confirmation |
+| `arrive-fighter`, `arrive-racer`, `arrive-grappler`, `arrive-gunship` | `EnemyArrival(role)` | An enemy of that role enters | Kenney sci-fi, rubberduck, bart's warp engine, one artisticdude swish | 0.9 to 1.8 s | Playing now | B for the fighter, A for the other three |
 | `missile-warning` | `MissileWarning(on, closeness)` | A missile in flight; repeats every 0.62 s, quickening to 0.16 s as it closes | rubberduck beeps | 0.24 s | Hook | A |
 | `swarm-tick` | `SwarmClock(on, urgency)` | While a family member is outside; 1 s ticks quickening to 0.25 s | Kenney tick and click | 0.08 s | Hook | B |
 | `flyer-thrust-loop` | `FlyerThrust(throttle)` | The flyer's suit jets | Kenney thruster ×2, EZduzziteh thruster | 3 s loop | Hook | B |
@@ -132,19 +133,19 @@ Recorded sounds: `TownDrive/Runtime/Resources/TownDriveSound/*.bytes`, made by [
 
 | Sound | When | Made | Grade |
 | --- | --- | --- | --- |
-| Footsteps on tile and path | Walk to the van | Since SD-187: `step-tile` (a heel on stone, TinyWorlds) and `step-path` (a shoe on concrete with grit, GboxMikeFozzy and TinyWorlds); the game still varies each step's pitch | B, not heard |
-| Driver door latch, door close, seat belt | Boarding | Since SD-187: `door-latch` and `door-close` (a recorded car door, looneybits) and `belt` (a pull and a click, designed from artisticdude and BMacZero foley) | B, not heard |
-| Engine start | After the door shuts | Since SD-187: `engine-start`, a recorded starter and catch (looneybits) | B, not heard |
-| Breeze | Outside the van | Since SD-187: `breeze-loop`, a steady stretch of real wind, softened (Flixberry, CC BY 4.0, credited) | B, not heard |
-| Motor, tires, air | Driving, by speed; muffled inside the cabin | Since SD-187: `motor-loop` (a recorded engine, jwiese) and `tires-loop` (a steady stretch of street traffic, IgnasD), and `air-loop` (real wind, Flixberry, CC BY 4.0, credited), at the same loudness and with the same pitch and muffling from the game | B, not heard |
-| Passing cars | Each displayed car, filtered as it passes | Since SD-187: `passing-loop`, street traffic with a car engine under it (IgnasD, domasx2); the game moves, pitches and filters it per car as before | B, not heard |
+| Footsteps on tile and path | Walk to the van | Since SD-187: `step-tile` (a heel on stone, TinyWorlds) and `step-path` (a shoe on concrete with grit, GboxMikeFozzy and TinyWorlds); the game still varies each step's pitch | A |
+| Driver door latch, door close, seat belt | Boarding | Since SD-187: `door-latch` and `door-close` (a recorded car door, looneybits) and `belt` (a pull and a click, designed from artisticdude and BMacZero foley) | B latch, A close and belt |
+| Engine start | After the door shuts | Since SD-187: `engine-start`, a recorded starter and catch (looneybits) | B under speech |
+| Breeze | Outside the van | Since SD-187: `breeze-loop`, a steady stretch of real wind, softened (Flixberry, CC BY 4.0, credited) | A |
+| Motor, tires, air | Driving, by speed; muffled inside the cabin | Since SD-187: `motor-loop` (a recorded engine, jwiese) and `tires-loop` (a steady stretch of street traffic, IgnasD), and `air-loop` (real wind, Flixberry, CC BY 4.0, credited), at the same loudness and with the same pitch and muffling from the game | A after loop edits |
+| Passing cars | Each displayed car, filtered as it passes | Since SD-187: `passing-loop`, street traffic with a car engine under it (IgnasD, domasx2); the game moves, pitches and filters it per car as before | B inside the van |
 | Garden visit: breeze, fan, gravel, concrete steps, cart, signal, recovery, latch, motor, door | Garden center stop | Code | C |
 | Buckle clicks | Buckling each child, a different pair of notes per seat | Code | B |
 | Guide voice: 13 lines ("Hold W to walk to the door.", "First stop, the grocery store.", "We made it home. Here we are.") | Directions on the drive | Since SD-187: the story's narrator voice (Kokoro stock voices `bf_emma` and `af_heart`, as in The Hum), spoken on GitHub by [town_guide.py](../../tools/story/town_guide.py) into `TownDrive/Runtime/Resources/TownDriveGuideVoice.bytes`; a recognizer's check is in [town-guide-heard.md](../../tools/story/voice-workshop/town-guide-heard.md). The Windows built-in voice from [prepare-town-guide.ps1](../../tools/unity/prepare-town-guide.ps1) is the fallback, and `-townDriveWindowsVoice` picks it to compare | A for narrator, B for Windows in AI review. Voice choice remains PROPOSED. |
 
 ## The Hum (chapter one) and the Story Night
 
-All sound lives in one pack, `unity/SpaceDragon/StoryData/sounds.snd`, made by [tools/story](../../tools/story/README.md) (`sounds.py`, `music.py`, `voices.py`, `pack_sounds.py`). Since SD-187, 22 of its effects are recorded designs written into the pack in place by [prepare_story.py](../../tools/sound-workshop/prepare_story.py), at the same length and loudness ([originals and credits](../../assets/source/audio/open-contact/README.md)). Sources: [NOTICE](../../unity/SpaceDragon/StoryData/NOTICE.md). Heard in the [DAYBREAK and ECHO films](../reports/2026-12-27-cloud-films/README.md#echo--the-hum); not by a person in a live player.
+All sound lives in one pack, `unity/SpaceDragon/StoryData/sounds.snd`, made by [tools/story](../../tools/story/README.md) (`sounds.py`, `music.py`, `voices.py`, `pack_sounds.py`). Since SD-187, 22 of its effects are recorded designs written into the pack in place by [prepare_story.py](../../tools/sound-workshop/prepare_story.py), at the same length and loudness ([originals and credits](../../assets/source/audio/open-contact/README.md)). Sources: [NOTICE](../../unity/SpaceDragon/StoryData/NOTICE.md). Earlier version heard in the [DAYBREAK and ECHO films](../reports/2026-12-27-cloud-films/README.md#echo--the-hum). Grades for the new pack reflect the [KLAXON](../reports/2026-12-29-combat-sound/README.md#lenovo-prompt-28) AI review. Human listening remains open.
 
 ### Music (original, written and synthesized in code)
 
@@ -161,17 +162,17 @@ All sound lives in one pack, `unity/SpaceDragon/StoryData/sounds.snd`, made by [
 
 | Cue | What | Grade |
 | --- | --- | --- |
-| `amb_room`, `amb_night`, `wind` | Room tone, night yard, wind (loops) | Since SD-187: recorded designs in the pack (qubodup hum, Wolfgang_ crickets, Thimras park wind), at the old loudness. B, not heard |
+| `amb_room`, `amb_night`, `wind` | Room tone, night yard, wind (loops) | Since SD-187: recorded designs in the pack (qubodup hum, Wolfgang_ crickets, Thimras park wind), at the old loudness. A |
 | `stream` | The launch stream's crowd (loop) | C |
 | `signal`, `longnote`, `glitch`, `screenoff` | The SOS signal, its held note, the TV glitch and switching off | B |
-| `streak`, `whump`, `hiss` | The pod crossing the sky, landing and venting | Since SD-187: a recorded rush overhead, a deep ground thump with a metal knock, and real steam (pyranostudios, Kenney, NenadSimic, qubodup, Thimras, bart). B, not heard |
+| `streak`, `whump`, `hiss` | The pod crossing the sky, landing and venting | Since SD-187: a recorded rush overhead, a deep ground thump with a metal knock, and real steam (pyranostudios, Kenney, NenadSimic, qubodup, Thimras, bart). A after the approach and impact edits |
 | `podbreath`, `podsing`, `unfold` | The pod breathing, singing and opening | B |
-| `fence`, `creak` | The fence panel lift | Since SD-187: wood knocking and a slow wooden creak (Wuzzy, Aidan_Walker, TinyWorlds). B, not heard |
+| `fence`, `creak` | The fence panel lift | Since SD-187: wood knocking and a slow wooden creak (Wuzzy, Aidan_Walker, TinyWorlds). B under the score |
 | `suit_paul`, `suit_maria`, `suit_luke`, `suit_luna`, `suit_lyla` | Each suit's reveal, in that person's instrument | B |
 | `visor`, `ding`, `shield`, `thwip`, `limbs`, `tower`, `slide`, `pop` | Visor, reveal ding, Maria's shield, Luke's web, silver limbs, Luna's goo tower, slide, pop | B |
-| `thruston`, `thrust` | Boot flames lighting, and their loop | Since SD-187: recorded thruster fire (Kenney, EZduzziteh). B, not heard |
+| `thruston`, `thrust` | Boot flames lighting, and their loop | Since SD-187: recorded thruster fire (Kenney, EZduzziteh). A |
 | `lampclick`, `tick`, `soft`, `mapopen` | Lamp switch, interface tick, soft confirm, the map opening | B |
-| `block0` to `block3`, `tile0` to `tile3`, `grass0` to `grass3` | Blocks and footsteps on tile and grass | Since SD-187: recorded wooden dice, stone and wood steps, and Yo Frankie! grass steps (CC BY 3.0, credited). B, not heard |
+| `block0` to `block3`, `tile0` to `tile3`, `grass0` to `grass3` | Blocks and footsteps on tile and grass | Since SD-187: recorded wooden dice, stone and wood steps, and Yo Frankie! grass steps (CC BY 3.0, credited). A blocks, B grass. Tile reviewed in isolation only |
 | `splash0` to `splash2`, `goo0` to `goo2`, `note0` to `note6` | Splashes, goo, the seven melody notes | C for splash and goo; the notes are the score |
 
 ### Voices
@@ -194,14 +195,14 @@ Code: [ContactSound](../../unity/SpaceDragon/Assets/SpaceDragon/Runtime/ContactS
 
 | Cue | When | Grade |
 | --- | --- | --- |
-| Room, Yard | Ambience loops inside and outside | Recorded since SD-187: a quiet house hum; birds and breeze (Kresiek The Furry). B, not heard |
+| Room, Yard | Ambience loops inside and outside | Recorded since SD-187: a quiet house hum; birds and breeze (Kresiek The Furry). A |
 | Signal | The SOS signal | B |
-| Impact | The pod lands | Recorded since SD-187: a deep thump and a metal knock. B, not heard |
-| Near | Approaching the pod | Recorded since SD-187: a swelling hum (Joth, qubodup). B, not heard |
+| Impact | The pod lands | Recorded since SD-187: a deep thump and a metal knock. A |
+| Near | Approaching the pod | Recorded since SD-187: a swelling hum (Joth, qubodup). B |
 | Open | The pod opens | B |
 | Scan | Lyla's scan | B |
-| Floor, Grass | Footsteps by surface | Recorded since SD-187: tile and grass steps. B, not heard |
-| Block | Blocks, by shape | Recorded since SD-187: a wooden block, pitched per shape by the game. B, not heard |
+| Floor, Grass | Footsteps by surface | Recorded since SD-187: tile and grass steps. A tile, B grass after gain trim |
+| Block | Blocks, by shape | Recorded since SD-187: a wooden block, pitched per shape by the game. A |
 | First note | The first melody note | B |
 
 An offline remake of all eleven ([First Contact 01](../reports/2026-12-24-sound-design/README.md)) exists outside the game.
@@ -232,3 +233,4 @@ The front door has no sounds of its own; its Sound switch turns all game sound o
 - **SALVO (SD-187)** — [Windows results](../reports/2026-12-29-combat-sound/README.md#lenovo) cover the two revised Dogfight recipes, repair and pause handling, Playground and Arena comparison, and the fix for the interrupted driving instruction.
 - **December 29 (SD-187), evening:** Dogfight cockpit warnings, lock tones and the four enemy arrivals recorded (10 cues; the code chimes stay as fallbacks). Town Drive footsteps, doors, belt, engine start and road loops recorded (9 sounds). Listening: [prompt 28](astra/28-new-sounds-on-the-lenovo.md).
 - **December 29 (SD-187), night:** the Town Drive's breeze and air from the credited Flixberry wind. First Contact's room, yard, pod landing and approach, steps and block recorded (7 files, `-contactOldSound` to compare). The Hum's 22 weakest effects swapped in its pack at the same length and loudness. All in [prompt 28](astra/28-new-sounds-on-the-lenovo.md).
+- **KLAXON (SD-187)** — [KLAXON](../reports/2026-12-29-combat-sound/README.md#lenovo-prompt-28) compared the ten cockpit and enemy cues, all eleven Town Drive recordings, the seven First Contact effects and The Hum’s 22 changes. Smoothed the tyre and wind loops, brought the pod pass forward, and trimmed the simultaneous impact and recorded grass step levels.

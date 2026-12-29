@@ -58,6 +58,8 @@ namespace SpaceDragon.FirstContact
                     voice.volume = voice.loop ? 0 : Master;
                     // A recording from Resources/ContactSound when there is one (SD-187); the code-made sound otherwise.
                     var recorded = Recorded(id);
+                    // The recorded grass step is 6 dB above tile. Keep the fallback at its original level.
+                    if (recorded != null && id == Sound.Grass) voice.volume = Master * .5f;
                     var data = recorded ?? Render(id);
                     voice.clip = AudioClip.Create("Contact." + id, data.Length, 1, recorded != null ? RecordedRate : SampleRate, false);
                     if (!voice.clip.SetData(data, 0)) throw new InvalidOperationException("PCM upload failed for " + id);

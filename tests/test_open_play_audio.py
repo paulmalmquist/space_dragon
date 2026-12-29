@@ -123,6 +123,16 @@ class OpenDriveAudioTest(unittest.TestCase):
             else:
                 self.assertEqual(pcm[-1], 0, name)
 
+    def test_cruise_layers_do_not_replay_a_passing_car(self):
+        # A clean seam can still have a surge in the middle. At constant speed the
+        # 200 ms windows should stay within 3 dB, including across the loop seam.
+        for name in ("tires-loop", "air-loop"):
+            _, rate, _, pcm = samples(DRIVE_CUES / self.cues[name]["file"])
+            window = rate // 5
+            loop = pcm + pcm[:window]
+            power = [sum(v * v for v in loop[i:i + window]) for i in range(0, len(pcm), window // 2)]
+            self.assertLess(max(power), 2 * min(power), name)
+
     def test_every_original_is_cc0_kept_and_credited(self):
         credits = (DRIVE / "README.md").read_text(encoding="utf-8")
         sources = {e["id"]: e for e in json.loads((DRIVE / "sources.json").read_text(encoding="utf-8"))["sources"]}

@@ -368,7 +368,8 @@ namespace SpaceDragon.FirstContact
                 flash = Mathf.Pow(t, 3);
                 fx.Line(at, at + (a - b).normalized * 5, .16f, new Color(1.4f, 1.9f, 2.4f, 0)); fx.Glow(at, .8f, new Color(.9f, 1.4f, 1.8f, 0));
             });
-            voice.Play("whump", 1); voice.Play("fence", .6f);
+            // Leave room for the fence hit on the same audio frame.
+            voice.Play("whump", .9f); voice.Play("fence", .6f);
             voice.Hold("longnote", 0, .5f);
             shake = 1;
             Outside(true);

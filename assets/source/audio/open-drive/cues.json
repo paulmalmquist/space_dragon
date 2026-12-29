@@ -1,5 +1,5 @@
 {
- "made_with": "ffmpeg version 6.1.1-3ubuntu5 Copyright (c) 2000-2023 the FFmpeg developers",
+ "made_with": "ffmpeg 6.1.1-3ubuntu5, with air-loop and tires-loop rebuilt using ffmpeg 9.1 full (Gyan, SoXR)",
  "rate": 48000,
  "peak": 0.5,
  "loop_rms_db": -19.0,
@@ -277,65 +277,93 @@
   {
    "id": "air-loop",
    "file": "air-loop.bytes",
-   "sha256": "eb2cda26b5426c122b182d3e3241ae4fe9db7fe5fd476bdaa13c226ea38e69b4",
+   "sha256": "9638ab503d79eef3d7c784171419a39d81db818381e5268eb4863787455abc2f",
    "bytes": 384012,
    "loop": true,
-   "why": "Air past the van at speed; the game raises it with speed and muffles it in the closed cabin.",
+   "why": "Overlapping wind recordings keep the air steady. Speed and cabin position set the level.",
    "layers": [
     {
      "src": "../../open-flight/raw/oga-strong-wind.mp3",
-     "at": 18.0,
+     "at": 20.6,
      "len": 4.7,
-     "af": "highpass=f=120,lowpass=f=5000",
+     "af": "highpass=f=120,lowpass=f=3200",
+     "read_from": "assets/source/audio/open-flight/raw/oga-strong-wind.mp3"
+    },
+    {
+     "src": "../../open-flight/raw/oga-strong-wind.mp3",
+     "at": 6.0,
+     "len": 4.7,
+     "af": "highpass=f=120,lowpass=f=3200",
+     "read_from": "assets/source/audio/open-flight/raw/oga-strong-wind.mp3"
+    },
+    {
+     "src": "../../open-flight/raw/oga-strong-wind.mp3",
+     "at": 12.5,
+     "len": 4.7,
+     "af": "highpass=f=120,lowpass=f=3200",
      "read_from": "assets/source/audio/open-flight/raw/oga-strong-wind.mp3"
     }
    ],
    "measured": {
     "seconds": 4.0,
     "channels": 1,
-    "peak": 0.3353,
+    "peak": 0.3048,
     "rms_db": -23.2,
-    "loudest_50ms_db": -20.9,
+    "loudest_50ms_db": -22.07,
     "energy_low_mid_high": [
-     0.159,
-     0.835,
-     0.006
+     0.133,
+     0.865,
+     0.002
     ],
     "onset_ms": 0.0,
-    "seam_step": 0.02225,
-    "seam_level_jump_db": 1.04
+    "seam_step": 0.00467,
+    "seam_level_jump_db": 0.6
    }
   },
   {
    "id": "tires-loop",
    "file": "tires-loop.bytes",
-   "sha256": "ff092e6da5c611389c3dd24b8bcc56a076144272af4d0bc455c27f4a0c42c99a",
+   "sha256": "f9278f985f615955ef7cf471e237d6827109e2ea26145969413a8461a91d531b",
    "bytes": 384012,
    "loop": true,
-   "why": "Tyres rolling on asphalt, taken from a steady stretch of street traffic.",
+   "why": "Tyres rolling on asphalt. Offset three stretches of road noise so a passing car cannot pulse on every repeat.",
    "layers": [
     {
      "src": "oga-high-traffic-road-sounds.ogg",
-     "at": 2.0,
+     "at": 18.6,
      "len": 4.6,
-     "af": "highpass=f=90,lowpass=f=2200",
+     "af": "highpass=f=135,lowpass=f=2200",
+     "read_from": "assets/source/audio/open-drive/raw/oga-high-traffic-road-sounds.ogg"
+    },
+    {
+     "src": "oga-high-traffic-road-sounds.ogg",
+     "at": 4.5,
+     "len": 4.6,
+     "af": "highpass=f=135,lowpass=f=2200",
+     "read_from": "assets/source/audio/open-drive/raw/oga-high-traffic-road-sounds.ogg"
+    },
+    {
+     "src": "oga-high-traffic-road-sounds.ogg",
+     "at": 43.1,
+     "len": 4.6,
+     "af": "highpass=f=135,lowpass=f=2200",
      "read_from": "assets/source/audio/open-drive/raw/oga-high-traffic-road-sounds.ogg"
     }
    ],
    "measured": {
     "seconds": 4.0,
     "channels": 1,
-    "peak": 0.5,
-    "rms_db": -20.38,
-    "loudest_50ms_db": -16.33,
+    "peak": 0.37,
+    "rms_db": -20.1,
+    "loudest_50ms_db": -18.92,
     "energy_low_mid_high": [
-     0.339,
-     0.661,
+     0.289,
+     0.711,
      0.0
     ],
     "onset_ms": 0.0,
-    "seam_step": 0.00552,
-    "seam_level_jump_db": 1.14
+    "seam_step": 0.00793,
+    "seam_level_jump_db": 0.05
    }
   },
   {
