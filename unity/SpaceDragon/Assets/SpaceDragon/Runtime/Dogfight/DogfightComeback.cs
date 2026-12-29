@@ -54,7 +54,7 @@ namespace SpaceDragon.Dogfight
                     foreach(var enemy in enemies){enemy.Pilot.BreakLock();enemy.TargetProgress=0;enemy.Locked=false;enemy.Combat.ShakeOff();}
                     foreach(var missile in missiles)if(missile.Hostile)missile.Seeker=false;
                     IncomingThreatWorld=null;Tactics.IncomingLockedMissile=false;
-                    presentation.ResetPose();sound.PlayRepair();
+                    presentation.ResetPose();sound.PlayRepair(completed:false);
                     Message(comeback.Assisted?"SONG complete together — recovery assisted":"SONG complete — dragon reawakened");
                 }
             }
