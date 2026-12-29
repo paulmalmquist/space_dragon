@@ -108,7 +108,7 @@ namespace SpaceDragon.Dogfight
 
         public void Reset()
         {
-            Position = Vector3.zero; Rotation = Quaternion.identity; Speed = CruiseSpeed = Tuning.CruiseSpeed;
+            EnginePriority = false; Position = Vector3.zero; Rotation = Quaternion.identity; Speed = CruiseSpeed = Tuning.CruiseSpeed;
             Velocity = cruiseVelocity = Vector3.forward * Speed; RollOffset = Vector3.zero;
             YawRate = PitchRate = Bank = RollAngle = RollElapsed = BreakElapsed = RollCooldown = BreakCooldown = 0;
             rechargeDelay = evasionRechargeDelay = rollBank = bankVelocity = 0; rollDirection = breakDirection = 0;
@@ -171,8 +171,14 @@ namespace SpaceDragon.Dogfight
             EvasionEnergy += Mathf.Min(amount, Mathf.Max(0, Tuning.EvasionCapacity - EvasionEnergy));
         }
 
-        /// <summary>Restore the existing boost reservoir without changing speed or input.
-        /// A reward can immediately make exhausted boost available on the next live tick.</summary>
+        public void FoldForward()
+        {
+            Position += Forward * 2400;
+        }
+
+        public bool EnginePriority { get; set; }
+
+        /// <summary>Restore boost without changing speed or input.</summary>
         public void RefillBoost()
         {
             BoostEnergy = Tuning.BoostCapacity;
@@ -283,7 +289,7 @@ namespace SpaceDragon.Dogfight
             float desiredSpeed = BreakActive ? Mathf.Max(Tuning.MinSpeed, CruiseSpeed * brakeFactor) : boosting ? boostSpeed : CruiseSpeed;
             // A latch changes actual travel speed, not stored throttle or system health.
             // The encounter separately supplies its existing boost-allowed gate.
-            desiredSpeed *= speedMultiplier;
+            desiredSpeed *= speedMultiplier * (EnginePriority ? 1.25f : 1);
             Speed += Mathf.Clamp(desiredSpeed - Speed, -(BreakActive ? Tuning.BreakDeceleration : Tuning.Acceleration) * dt, Tuning.Acceleration * dt);
             float yawTarget = HeldBreakActive ? steer * Tuning.TurnRate * Tuning.HeldBreakTurnMultiplier :
                 BreakActive ? breakDirection * Tuning.TurnRate * Tuning.BreakTurnMultiplier : steer * Tuning.TurnRate * (boosting ? .75f : 1);

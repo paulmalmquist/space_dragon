@@ -165,8 +165,11 @@ namespace SpaceDragon.Dogfight
         public static HudMode ModeFor(bool comebackActive, bool down) =>
             comebackActive ? HudMode.Comeback : down ? HudMode.Down : HudMode.Flight;
 
-        public static bool Shows(HudElement element, HudMode mode, bool clarityEnabled)
+        public static bool Shows(HudElement element, HudMode mode, bool clarityEnabled, bool compact = false)
         {
+            if (compact && mode == HudMode.Flight)
+                return element == HudElement.TargetShapes || element == HudElement.Reticle ||
+                    element == HudElement.Warning || element == HudElement.Toast;
             if (!clarityEnabled || mode == HudMode.Flight) return true;
             switch (element)
             {

@@ -5,22 +5,26 @@ using UnityEngine.Rendering;
 
 namespace SpaceDragon.Dogfight
 {
-    /// <summary>Render-only wing laser pulses and staged fire reactor. No damage,
-    /// attack timers or lock decisions originate here. All phase comes from BreathState.</summary>
+    /// <summary>Render-only wing laser bolts and staged fire reactor. No damage,
+    /// attack timers or lock decisions originate here. Breath phase comes from BreathState;
+    /// each laser bolt is drawn from the shot the encounter already resolved (SD-185).</summary>
     // This has no automatic Update. Edit-mode lifetime callbacks release owned
     // preview geometry/materials just as player destruction does.
     [ExecuteAlways]
     public sealed class ShipWeaponsVfx : MonoBehaviour
     {
-        const int MaximumBeams=3;
+        const int MaximumBeams=3,MaximumBolts=16;
+        const float FlashSeconds=.06f,FlashLength=2.4f;
         readonly List<UnityEngine.Object> resources=new List<UnityEngine.Object>();
         readonly List<GameObject> objects=new List<GameObject>();
-        readonly LineRenderer[] lasers=new LineRenderer[4], streams=new LineRenderer[8], rings=new LineRenderer[2], sparks=new LineRenderer[10];
+        readonly LineRenderer[] lasers=new LineRenderer[4], boltLines=new LineRenderer[MaximumBolts*2], streams=new LineRenderer[8], rings=new LineRenderer[2], sparks=new LineRenderer[10];
         Transform mouth,left,right,orb;
         Material laserMaterial,fireMaterial,coreMaterial;
-        readonly Vector3[] laserEnds=new Vector3[2];
+        struct BoltView {public int Id;public Vector3 Origin,End;public float Age,Travel;public bool Active;}
+        readonly BoltView[] bolts=new BoltView[MaximumBolts];
+        readonly float[] flash=new float[2];
         readonly Vector3[] singleEndpoint=new Vector3[1],beamEndpoints=new Vector3[MaximumBeams];
-        float pulse,phase;
+        float phase;
         bool configured;
         public bool WindupActive {get;private set;}
         public bool BeamActive {get;private set;}
@@ -33,7 +37,8 @@ namespace SpaceDragon.Dogfight
         {
             get{var result=new Vector3[ActiveBeamCount];Array.Copy(beamEndpoints,result,result.Length);return result;}
         }
-        public bool LasersActive=>pulse>0;
+        public bool LasersActive{get{if(flash[0]>0||flash[1]>0)return true;foreach(var b in bolts)if(b.Active)return true;return false;}}
+        public int ActiveBoltCount{get{int n=0;foreach(var b in bolts)if(b.Active)n++;return n;}}
         public Vector3 WindupOrigin=>orb!=null?orb.position:Vector3.zero;
         public Vector3 BeamOrigin=>streams[0]!=null&&streams[0].enabled?streams[0].GetPosition(0):Vector3.zero;
         public Vector3 BeamCoreOrigin=>streams[1]!=null&&streams[1].enabled?streams[1].GetPosition(0):Vector3.zero;
@@ -58,7 +63,9 @@ namespace SpaceDragon.Dogfight
             laserMaterial=Material(shader,noise,"Twin laser envelope",new Color(.22f,1.4f,2.1f,.75f),0);
             fireMaterial=Material(shader,noise,"Turbulent flame envelope",new Color(2.2f,.38f,.025f,.65f),1);
             coreMaterial=Material(shader,noise,"Hot fire core",new Color(2.3f,1.5f,.38f,.85f),.45f);
-            for(int i=0;i<4;i++) lasers[i]=Line("Wing laser "+i,2,i%2==0?laserMaterial:coreMaterial,i%2==0?.16f:.045f);
+            // Muzzle flashes stay on the live wing attachments; bolts fly free once fired.
+            for(int i=0;i<4;i++) lasers[i]=Line("Wing laser muzzle flash "+i,2,i%2==0?laserMaterial:coreMaterial,i%2==0?.34f:.09f);
+            for(int i=0;i<boltLines.Length;i++) boltLines[i]=Line("Laser bolt "+(i/2)+(i%2==0?" envelope":" core"),2,i%2==0?laserMaterial:coreMaterial,i%2==0?.24f:.07f);
             for(int i=0;i<4;i++) streams[i]=Line("Fire stream "+i,20,i==1?coreMaterial:fireMaterial,i==1?.19f:i==0?.85f:.21f);
             for(int i=4;i<streams.Length;i++)streams[i]=Line("Additional breath target "+(1+(i-4)/2)+" layer "+((i-4)%2),20,i%2==1?coreMaterial:fireMaterial,i%2==1?.19f:.85f);
             for(int i=0;i<2;i++) {rings[i]=Line("Reactor compression ring "+i,49,coreMaterial,.035f);rings[i].loop=false;}
@@ -76,14 +83,39 @@ namespace SpaceDragon.Dogfight
             line.shadowCastingMode=ShadowCastingMode.Off;line.receiveShadows=false;line.numCapVertices=3;line.numCornerVertices=2;
             line.textureMode=LineTextureMode.Stretch;line.enabled=false;return line;
         }
-        public void PulseLasers(Vector3 endLeft,Vector3 endRight)
-        // Slightly overlap the .19s firing cadence so held fire reads as two
-        // stable beams. This visual hold never delays or repeats hitscan damage.
-        {if(!configured)return;laserEnds[0]=endLeft;laserEnds[1]=endRight;pulse=.23f;UpdateLasers();}
-        void UpdateLasers()
+        /// <summary>SD-185: one twin shot is two short bolts, one per wing. Travel time comes from the
+        /// encounter, which lands the damage when the bolt arrives.</summary>
+        public void FireBolt(int id,int side,Vector3 endpoint,float travelSeconds)
         {
-            for(int side=0;side<2;side++)for(int layer=0;layer<2;layer++)
-            {var line=lasers[side*2+layer];line.enabled=pulse>0;if(!line.enabled)continue;line.SetPosition(0,(side==0?left:right).position);line.SetPosition(1,laserEnds[side]);}
+            if(!configured||side<0||side>1||!Finite(endpoint))return;
+            int slot=0;float oldest=-1;
+            for(int i=0;i<bolts.Length;i++){if(!bolts[i].Active){slot=i;oldest=float.MaxValue;break;}if(bolts[i].Age>oldest){oldest=bolts[i].Age;slot=i;}}
+            bolts[slot]=new BoltView{Id=id,Origin=(side==0?left:right).position,End=endpoint,Age=0,Travel=Mathf.Max(.0001f,travelSeconds),Active=true};
+            flash[side]=FlashSeconds;UpdateLasers(0);
+        }
+        /// <summary>Keeps a bolt landing on the moving ship it already hit.</summary>
+        public void SetBoltEnd(int id,Vector3 endpoint)
+        {if(!Finite(endpoint))return;for(int i=0;i<bolts.Length;i++)if(bolts[i].Active&&bolts[i].Id==id)bolts[i].End=endpoint;}
+        void UpdateLasers(float dt)
+        {
+            for(int side=0;side<2;side++)
+            {
+                flash[side]=Mathf.Max(0,flash[side]-dt);
+                Transform wing=side==0?left:right;
+                for(int layer=0;layer<2;layer++)
+                {
+                    var line=lasers[side*2+layer];line.enabled=flash[side]>0;if(!line.enabled)continue;
+                    float k=flash[side]/FlashSeconds;
+                    line.SetPosition(0,wing.position);line.SetPosition(1,wing.position+wing.forward*FlashLength*(.4f+.6f*k));
+                }
+            }
+            for(int i=0;i<bolts.Length;i++)
+            {
+                var b=bolts[i];
+                if(b.Active){b.Age+=dt;var sample=LaserBolt.Sample(b.Origin,b.End,b.Age,b.Travel);b.Active=sample.Visible;bolts[i]=b;
+                    for(int layer=0;layer<2;layer++){var line=boltLines[i*2+layer];line.enabled=b.Active;if(b.Active){line.SetPosition(0,sample.Tail);line.SetPosition(1,sample.Head);}}}
+                else {boltLines[i*2].enabled=boltLines[i*2+1].enabled=false;}
+            }
         }
         public void Tick(float dt,BreathBurst burst,Vector3 endpoint,Vector3 forward,Vector3 up,bool reducedMotion)
         {
@@ -91,7 +123,7 @@ namespace SpaceDragon.Dogfight
         }
         public void Tick(float dt,BreathBurst burst,IReadOnlyList<Vector3> endpoints,Vector3 forward,Vector3 up,bool reducedMotion)
         {
-            if(!configured||dt<=0||float.IsNaN(dt)||float.IsInfinity(dt))return;phase+=dt;pulse=Mathf.Max(0,pulse-dt);UpdateLasers();
+            if(!configured||dt<=0||float.IsNaN(dt)||float.IsInfinity(dt))return;phase+=dt;UpdateLasers(dt);
             fireMaterial.SetFloat("_Phase",phase);coreMaterial.SetFloat("_Phase",phase);
             int count=0;
             if(endpoints!=null)for(int i=0;i<endpoints.Count&&count<MaximumBeams;i++)if(Finite(endpoints[i]))beamEndpoints[count++]=endpoints[i];
@@ -146,7 +178,7 @@ namespace SpaceDragon.Dogfight
             vertical=Vector3.Cross(direction,side).normalized;
         }
         public void Clear()
-        {pulse=phase=0;ActiveBeamCount=0;Array.Clear(beamEndpoints,0,beamEndpoints.Length);WindupActive=BeamActive=false;foreach(var obj in objects)if(obj!=null){var line=obj.GetComponent<LineRenderer>();if(line!=null)line.enabled=false;}if(orb!=null)orb.gameObject.SetActive(false);}
+        {phase=0;flash[0]=flash[1]=0;Array.Clear(bolts,0,bolts.Length);ActiveBeamCount=0;Array.Clear(beamEndpoints,0,beamEndpoints.Length);WindupActive=BeamActive=false;foreach(var obj in objects)if(obj!=null){var line=obj.GetComponent<LineRenderer>();if(line!=null)line.enabled=false;}if(orb!=null)orb.gameObject.SetActive(false);}
         void OnDestroy(){foreach(var obj in objects)if(obj!=null)Release(obj);foreach(var item in resources)if(item!=null)Release(item);}
         static void Release(UnityEngine.Object item){if(item==null)return;if(Application.isPlaying)Destroy(item);else DestroyImmediate(item);}
     }
