@@ -1,0 +1,256 @@
+{
+ "note": "The originals Luke's Playground and Arena cues are designed from (SD-187). CC0 only.",
+ "sources": [
+  {
+   "id": "oga-rpg-sound-pack",
+   "source": "OpenGameArt",
+   "page": "https://opengameart.org/content/rpg-sound-pack",
+   "url": "https://opengameart.org/sites/default/files/rpg_sound_pack.zip",
+   "license": "CC0",
+   "author": "artisticdude",
+   "members": "*"
+  },
+  {
+   "id": "oga-bell-dingschimes-1",
+   "source": "OpenGameArt",
+   "page": "https://opengameart.org/content/bell-dingschimes",
+   "url": "https://opengameart.org/sites/default/files/bell_ding1.wav",
+   "license": "CC0",
+   "author": "PWL"
+  },
+  {
+   "id": "oga-bell-dingschimes-2",
+   "source": "OpenGameArt",
+   "page": "https://opengameart.org/content/bell-dingschimes",
+   "url": "https://opengameart.org/sites/default/files/bell_ding2.wav",
+   "license": "CC0",
+   "author": "PWL"
+  },
+  {
+   "id": "oga-bell-dingschimes-3",
+   "source": "OpenGameArt",
+   "page": "https://opengameart.org/content/bell-dingschimes",
+   "url": "https://opengameart.org/sites/default/files/bell_ding3.wav",
+   "license": "CC0",
+   "author": "PWL"
+  },
+  {
+   "id": "oga-bell-dingschimes-4",
+   "source": "OpenGameArt",
+   "page": "https://opengameart.org/content/bell-dingschimes",
+   "url": "https://opengameart.org/sites/default/files/bell_ding4.wav",
+   "license": "CC0",
+   "author": "PWL"
+  },
+  {
+   "id": "oga-mechanical-sounds-1",
+   "source": "OpenGameArt",
+   "page": "https://opengameart.org/content/mechanical-sounds",
+   "url": "https://opengameart.org/sites/default/files/clank1.wav",
+   "license": "CC0",
+   "author": "BMacZero"
+  },
+  {
+   "id": "oga-mechanical-sounds-2",
+   "source": "OpenGameArt",
+   "page": "https://opengameart.org/content/mechanical-sounds",
+   "url": "https://opengameart.org/sites/default/files/lightclunk1.wav",
+   "license": "CC0",
+   "author": "BMacZero"
+  },
+  {
+   "id": "oga-mechanical-sounds-3",
+   "source": "OpenGameArt",
+   "page": "https://opengameart.org/content/mechanical-sounds",
+   "url": "https://opengameart.org/sites/default/files/lightclunk2.wav",
+   "license": "CC0",
+   "author": "BMacZero"
+  },
+  {
+   "id": "oga-mechanical-sounds-4",
+   "source": "OpenGameArt",
+   "page": "https://opengameart.org/content/mechanical-sounds",
+   "url": "https://opengameart.org/sites/default/files/mechanical1.wav",
+   "license": "CC0",
+   "author": "BMacZero"
+  },
+  {
+   "id": "oga-mechanical-sounds-5",
+   "source": "OpenGameArt",
+   "page": "https://opengameart.org/content/mechanical-sounds",
+   "url": "https://opengameart.org/sites/default/files/mechanical2.wav",
+   "license": "CC0",
+   "author": "BMacZero"
+  },
+  {
+   "id": "oga-mechanical-sounds-6",
+   "source": "OpenGameArt",
+   "page": "https://opengameart.org/content/mechanical-sounds",
+   "url": "https://opengameart.org/sites/default/files/rattle1.wav",
+   "license": "CC0",
+   "author": "BMacZero"
+  },
+  {
+   "id": "oga-mechanical-sounds-7",
+   "source": "OpenGameArt",
+   "page": "https://opengameart.org/content/mechanical-sounds",
+   "url": "https://opengameart.org/sites/default/files/squeakyclick1.wav",
+   "license": "CC0",
+   "author": "BMacZero"
+  },
+  {
+   "id": "oga-mechanical-sounds-8",
+   "source": "OpenGameArt",
+   "page": "https://opengameart.org/content/mechanical-sounds",
+   "url": "https://opengameart.org/sites/default/files/squeakyclick2.wav",
+   "license": "CC0",
+   "author": "BMacZero"
+  },
+  {
+   "id": "oga-mechanical-sounds-9",
+   "source": "OpenGameArt",
+   "page": "https://opengameart.org/content/mechanical-sounds",
+   "url": "https://opengameart.org/sites/default/files/typewriter.wav",
+   "license": "CC0",
+   "author": "BMacZero"
+  },
+  {
+   "id": "oga-swishes-sound-pack",
+   "source": "OpenGameArt",
+   "page": "https://opengameart.org/content/swishes-sound-pack",
+   "url": "https://opengameart.org/sites/default/files/swishes.zip",
+   "license": "CC0",
+   "author": "artisticdude",
+   "members": "*"
+  },
+  {
+   "id": "oga-level-up-power-up-coin-get-13-sounds",
+   "source": "OpenGameArt",
+   "page": "https://opengameart.org/content/level-up-power-up-coin-get-13-sounds",
+   "url": "https://opengameart.org/sites/default/files/SoundPack01.zip",
+   "license": "CC0",
+   "author": "wobbleboxx",
+   "members": "*"
+  },
+  {
+   "id": "oga-footsteps-0-1",
+   "source": "OpenGameArt",
+   "page": "https://opengameart.org/content/footsteps-0",
+   "url": "https://opengameart.org/sites/default/files/01-footstep_0.ogg",
+   "license": "CC0",
+   "author": "GboxMikeFozzy"
+  },
+  {
+   "id": "oga-footsteps-0-2",
+   "source": "OpenGameArt",
+   "page": "https://opengameart.org/content/footsteps-0",
+   "url": "https://opengameart.org/sites/default/files/02-footstep.ogg",
+   "license": "CC0",
+   "author": "GboxMikeFozzy"
+  },
+  {
+   "id": "oga-footsteps-0-3",
+   "source": "OpenGameArt",
+   "page": "https://opengameart.org/content/footsteps-0",
+   "url": "https://opengameart.org/sites/default/files/03-footstep.ogg",
+   "license": "CC0",
+   "author": "GboxMikeFozzy"
+  },
+  {
+   "id": "oga-footsteps-0-4",
+   "source": "OpenGameArt",
+   "page": "https://opengameart.org/content/footsteps-0",
+   "url": "https://opengameart.org/sites/default/files/04-footstep.ogg",
+   "license": "CC0",
+   "author": "GboxMikeFozzy"
+  },
+  {
+   "id": "oga-footsteps-0-5",
+   "source": "OpenGameArt",
+   "page": "https://opengameart.org/content/footsteps-0",
+   "url": "https://opengameart.org/sites/default/files/05-footstep.ogg",
+   "license": "CC0",
+   "author": "GboxMikeFozzy"
+  },
+  {
+   "id": "oga-footsteps-0-6",
+   "source": "OpenGameArt",
+   "page": "https://opengameart.org/content/footsteps-0",
+   "url": "https://opengameart.org/sites/default/files/06-footstep.ogg",
+   "license": "CC0",
+   "author": "GboxMikeFozzy"
+  },
+  {
+   "id": "oga-jump-landing-sound-1",
+   "source": "OpenGameArt",
+   "page": "https://opengameart.org/content/jump-landing-sound",
+   "url": "https://opengameart.org/sites/default/files/jumpland.wav",
+   "license": "CC0",
+   "author": "MentalSanityOff"
+  },
+  {
+   "id": "oga-jump-landing-sound-2",
+   "source": "OpenGameArt",
+   "page": "https://opengameart.org/content/jump-landing-sound",
+   "url": "https://opengameart.org/sites/default/files/jumpland48000.mp3",
+   "license": "CC0",
+   "author": "MentalSanityOff"
+  },
+  {
+   "id": "oga-jump-landing-1",
+   "source": "OpenGameArt",
+   "page": "https://opengameart.org/content/jump-landing",
+   "url": "https://opengameart.org/sites/default/files/Jump%201.wav",
+   "license": "CC0",
+   "author": "Macro"
+  },
+  {
+   "id": "oga-jump-landing-2",
+   "source": "OpenGameArt",
+   "page": "https://opengameart.org/content/jump-landing",
+   "url": "https://opengameart.org/sites/default/files/Jump%202.wav",
+   "license": "CC0",
+   "author": "Macro"
+  },
+  {
+   "id": "oga-jump-landing-3",
+   "source": "OpenGameArt",
+   "page": "https://opengameart.org/content/jump-landing",
+   "url": "https://opengameart.org/sites/default/files/Jump%203.wav",
+   "license": "CC0",
+   "author": "Macro"
+  },
+  {
+   "id": "oga-air-whoosh",
+   "source": "OpenGameArt",
+   "page": "https://opengameart.org/content/air-whoosh",
+   "url": "https://opengameart.org/sites/default/files/whoosh2_0.wav",
+   "license": "CC0",
+   "author": "pyranostudios"
+  },
+  {
+   "id": "oga-robot-1",
+   "source": "OpenGameArt",
+   "page": "https://opengameart.org/content/robot-1",
+   "url": "https://opengameart.org/sites/default/files/robot_0.mp3",
+   "license": "CC0",
+   "author": "DaGameKnower"
+  },
+  {
+   "id": "oga-quick-drill-fix",
+   "source": "OpenGameArt",
+   "page": "https://opengameart.org/content/quick-drill-fix",
+   "url": "https://opengameart.org/sites/default/files/roboticsqueeze.flac",
+   "license": "CC0",
+   "author": "qubodup"
+  },
+  {
+   "id": "oga-angry-robot-bird",
+   "source": "OpenGameArt",
+   "page": "https://opengameart.org/content/angry-robot-bird",
+   "url": "https://opengameart.org/sites/default/files/Angry%20Robot%20Bird_0.wav",
+   "license": "CC0",
+   "author": "NenadSimic"
+  }
+ ]
+}
