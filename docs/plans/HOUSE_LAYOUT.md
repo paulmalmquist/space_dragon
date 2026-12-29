@@ -11,7 +11,7 @@ This page is the one record of how the real house is laid out, for every scene t
 | Source | What it settled | Kept where |
 | --- | --- | --- |
 | Paul's note above | Downstairs order: stairs, dining open to the theater room (big TV), kitchen, kids playroom (smaller wall TV), yard | Here |
-| Four walkthrough clips sent in chat, December 29 (16, 22, 17 and 18 s, recorded one after another from 14:25 UTC) | Upstairs, the stairs, the garage, the powder room, the dining and the theater room, read from 1 fps stills | Off the repo. Six longer originals are in Paul's Drive, too large for the connector to download |
+| Five walkthrough clips sent in chat, December 29 (16, 22, 17, 18 and 24 s, recorded one after another from 14:25 UTC) | The whole route: upstairs, the stairs, the garage, the powder room, the dining, the theater room, the playroom, the kitchen and the yard, read from 1 fps stills. A sixth clip sent with them, recorded October 30, shows a public movie theater, not the house, and isn't used | Off the repo. Six longer originals are in Paul's Drive, too large for the connector to download |
 | October 30 walkthrough ([cues](../REFERENCE_HOME_VIDEO.md)) | Stair silhouette, garage, dining, sectional and TV, kitchen palette, patio, pool | Off the repo |
 | The outline in [`blueprint.ts`](../../src/game/home/blueprint.ts) (SD-106) | Both floors' outer walls, garage, porch and areas in square feet | In the code |
 
@@ -37,9 +37,9 @@ This page is the one record of how the real house is laid out, for every scene t
 1. **Foot of the stairs**: the powder room door straight ahead (round mirror, marble vanity), the garage door (with coat hooks) beside it, tile floor. The garage holds a fridge, shelving and bikes.
 2. **Dining room**, revealed as you come down, open to
 3. **Theater room**: the big TV on the wall over a console, the grey sectional facing it, the stairs rising behind the sofa, and tall curtained glass to the patio with a small kids' table beside it.
-4. **Kitchen** next, open to
-5. **Kids playroom** with a smaller TV on the wall. It sits between the house and the yard; its door is the way out back.
-6. **Yard**: covered patio, pool behind a mesh fence, lawn, hoop (October clip).
+4. **Kitchen** next: white upper cabinets, navy lower cabinets with brass pulls, granite counters, an island on a navy base, two copper pendants, a steel fridge, a range with the microwave above, and a tall pantry cabinet. Tile floor throughout downstairs.
+5. **Kids playroom**, open to the kitchen, with a smaller TV on the wall, a grey checked accent wall, a rug and a window. It sits between the house and the yard; the glass door out back is here.
+6. **Yard**: a long covered patio with white posts and ceiling fans (wicker chairs, a folding table), a curved pool with a rock waterfall behind a black mesh safety fence, lawn, a hoop and tall tropical planting by a white wall, and a white lattice fence at the back with open grass and houses beyond. No water shows past the fence in these stills; the October notes say water.
 
 ## What each scene draws
 
@@ -50,7 +50,7 @@ This page is the one record of how the real house is laid out, for every scene t
 
 ## Still unknown
 
-- The kitchen, the playroom and the front door aren't in the four clips; their order comes from Paul's note.
+- The front door and the entry aren't in the clips.
 - Which way the back of the house faces, and where the front door is relative to the stairs.
 - Real sizes. Everything inside the outline is a guess at proportion.
 - Whether the dark room by the landing is a third bedroom.
