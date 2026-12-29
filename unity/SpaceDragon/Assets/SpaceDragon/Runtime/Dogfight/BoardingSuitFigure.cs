@@ -362,7 +362,9 @@ namespace SpaceDragon.Dogfight
             // stay planted on the moving deck as the tension builds.
             if (strain > 0)
             {
-                Quaternion brace = Quaternion.AngleAxis(-12 * strain, deck * Vector3.right);
+                // Past seven degrees the fixed wrists are out of reach on
+                // the final pull. Finish the stroke with the elbows instead.
+                Quaternion brace = Quaternion.AngleAxis(-7 * strain, deck * Vector3.right);
                 spine2.rotation = brace * spine2.rotation;
                 HelmetRotation = brace * HelmetRotation;
                 stroke += .32f * strain;
