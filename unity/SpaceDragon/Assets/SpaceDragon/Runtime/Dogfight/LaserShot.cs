@@ -21,6 +21,7 @@ namespace SpaceDragon.Dogfight
         public int Presses { get; private set; }
         public int Shots { get; private set; }
         public bool Ready => recovery <= 0;
+        public float RecoveryFraction => recovery / RecoverySeconds;
 
         /// <summary>Advance one simulation step with the current button state. True means fire one shot now.</summary>
         public bool Tick(float dt, bool held)

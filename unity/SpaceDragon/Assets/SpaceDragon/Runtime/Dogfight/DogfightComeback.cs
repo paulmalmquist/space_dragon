@@ -12,6 +12,7 @@ namespace SpaceDragon.Dogfight
         void HandleHullFailure()
         {
             if(!Tactics.IsDestroyed||comeback.Active||disabledHandled)return;
+            ResetCockpitTargets();
             if(!comeback.TryBegin()){OnDestroyed();return;}
             RepairSelectorOpen=false;repairHold=0;selectorConsumed=false;
             BlockControllerUntilRelease();

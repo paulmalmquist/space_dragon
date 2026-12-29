@@ -57,7 +57,9 @@ namespace SpaceDragon.Dogfight
         void RestoreChaseCamera()
         {
             if(!cameraOffsetApplied||gameCamera==null)return;
-            gameCamera.transform.SetPositionAndRotation(chaseCamera.Position,chaseCamera.Rotation);gameCamera.fieldOfView=chaseCamera.FieldOfView;
+            Vector3 position=chaseCamera.Position;Quaternion rotation=chaseCamera.Rotation;float lens=chaseCamera.FieldOfView;
+            BlendCockpit(ref position, ref rotation, ref lens);
+            gameCamera.transform.SetPositionAndRotation(position,rotation);gameCamera.fieldOfView=lens;
             cameraOffsetApplied=false;
         }
         void ApplyCamera()
@@ -67,11 +69,17 @@ namespace SpaceDragon.Dogfight
             if (boardingCamera != null && (boarding.Outside || boardingCamera.Weight > 0))
             {
                 cameraOffsetApplied = false;
-                gameCamera.transform.SetPositionAndRotation(boardingCamera.Position, boardingCamera.Rotation);
-                gameCamera.fieldOfView = boardingCamera.FieldOfView;
+                var p = boardingCamera.Position;
+                var r = boardingCamera.Rotation;
+                float fov = boardingCamera.FieldOfView;
+                BlendCockpit(ref p, ref r, ref fov);
+                gameCamera.transform.SetPositionAndRotation(p,r);
+                gameCamera.fieldOfView = fov;
+                PlaceCockpit(fov);
                 return;
             }
             Vector3 position=chaseCamera.Position;Quaternion rotation=chaseCamera.Rotation;float lens=chaseCamera.FieldOfView;
+            BlendCockpit(ref position, ref rotation, ref lens);
             cameraOffsetApplied=cameraImpact!=null&&cameraImpact.HasOffset;
             if(cameraOffsetApplied)
             {
@@ -82,6 +90,7 @@ namespace SpaceDragon.Dogfight
                 lens+=cameraImpact.FieldOfViewOffset;
             }
             gameCamera.transform.SetPositionAndRotation(position,rotation);gameCamera.fieldOfView=lens;
+            PlaceCockpit(lens);
         }
 
         float ImpactFalloff(Vector3 point)=>CameraImpactState.DistanceFalloff(Vector3.Distance(point,Flight.Position),tuning.ImpactNearMetres,tuning.ImpactFarMetres);

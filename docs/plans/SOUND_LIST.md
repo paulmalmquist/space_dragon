@@ -93,7 +93,7 @@ Designed for the [full dogfight plan](DOGFIGHT_PLAN.md): rapid single laser shot
 | `flyer-dash` | `FlyerDash()` | An acrobatic dodge | EZduzziteh boost, Kenney thruster | 0.7 s | Hook | A |
 | `repulsor-blast` | `RepulsorShot()` | The flyer's palm blast | Kenney force field and large laser, EZduzziteh boost | 0.55 s | Hook | A |
 | `laser-overheat` | `LaserOverheat()` | The wings lock from laser heat | two staggered bart steam vents, filtered faxcorp motor | 1.0 s | Hook | A |
-| `cabin-tone-loop` | `CabinTone(inside)` | Room tone in the cockpit and cabin views; fades out in the chase and flyer views | gmason ship rumble, rubberduck machine loop | 8 s loop | Hook | B |
+| `cabin-tone-loop` | `CabinTone(inside)` | CANOPY brings room tone up in the cockpit and fades it out for chase or suit flight. Cabin stations remain planned | gmason ship rumble, rubberduck machine loop | 8 s loop | Cockpit | B |
 | `hyperspace-spool` | `HyperspaceSpool()` | Aligning the drive's rings | bart's warp engine, faxcorp charge | 2.4 s | Hook | A |
 | `hyperspace-jump` | `HyperspaceJump()` | The fold | Kenney low explosion, messersm warp-out, bart's warp engine | 2.2 s | Hook | A |
 

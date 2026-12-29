@@ -103,10 +103,10 @@ namespace SpaceDragon.Dogfight
                 keyboard.upArrowKey.isPressed || keyboard.downArrowKey.isPressed);
             if (actions.Steer != Vector2.zero || (UsingController && !keyboardSteering)) input.Steer = actions.Steer;
             if (actions.Throttle != 0) input.Throttle = actions.Throttle;
-            if (actions.CenterAim) { aim = Vector2.zero; pointerActive = false; }
+            if (actions.CenterAim && actions.Zoom) { aim = Vector2.zero; pointerActive = false; }
             else if (actions.Aim != Vector2.zero)
             { aim += actions.Aim * Mathf.Max(0, dt) * tuning.ControllerAimRate; pointerActive = false; }
-            aim = new Vector2(Mathf.Clamp(aim.x, -.94f, .94f), Mathf.Clamp(aim.y, -.88f, .88f));
+            aim = new Vector2(Mathf.Clamp(aim.x, -.94f, .94f), Mathf.Clamp(aim.y, CockpitActive ? -.45f : -.88f, .88f));
             if (actions.RepairSelector)
             {
                 controllerSelectorOwned = true; RepairSelectorOpen = true;
@@ -117,12 +117,13 @@ namespace SpaceDragon.Dogfight
                 if (keyboard == null || !keyboard.tabKey.isPressed) RepairSelectorOpen = false;
                 controllerSelectorOwned = false;
             }
-            if (actions.RollDirection != 0) RequestCombatRoll(actions.RollDirection);
-            if (actions.BankDirection != 0)
+            bool picking = CockpitActive && actions.Zoom;
+            if (!picking && actions.RollDirection != 0) RequestCombatRoll(actions.RollDirection);
+            if (!picking && actions.BankDirection != 0)
             { input.IndependentBankRadians = actions.BankDirection * tuning.IndependentBankDegrees * Mathf.Deg2Rad; independentBankInput = input.IndependentBankRadians; }
             input.Boost |= actions.Boost; input.BreakHeld |= actions.Break;
             fire |= actions.Fire && !RepairSelectorOpen; launch |= actions.Missile && !RepairSelectorOpen;
-            breathFire |= actions.Breath && !RepairSelectorOpen;
+            breathFire |= !picking && actions.Breath && !RepairSelectorOpen;
             if (actions.Assist) { Breath.Assist(); Message("Assisted charge ready. Keep dodging and track a target."); }
             if (actions.Wingman && tuning.EnableWingman) SendWingman();
         }
