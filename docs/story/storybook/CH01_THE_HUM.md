@@ -2,6 +2,8 @@
 
 *Day 1*
 
+*(PROPOSED revision, SD-189, December 29: Paul asked for the landing to boom and shake, for Dad to tell everyone to stay calm and stay back and go alone, and for a real reason staying home is too dangerous. The [revised Day 1](../scripts/A1-00R_THE_HUM_DAY_1_REVISED.md) is drafted and waits for his read; this chapter is rewritten to match once he keeps it.)*
+
 The rocket was going to launch at seven-fifteen, and Luke had been counting since six.
 
 The living room was full of lamplight. Paul and Luke had the computer pulled close, a launch stream filling the screen: a tall white rocket on a pad somewhere far away, steam curling off its sides. Maria was on the couch with Luna tucked under one arm. Lyla sat on the rug building the tallest tower of blocks in the history of the world, or at least of the rug, and it wobbled every time she breathed.

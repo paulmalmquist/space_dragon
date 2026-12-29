@@ -1,6 +1,7 @@
 # Script — A1-00 to A1-03: First Contact
 
 **Status:** PROPOSED draft production script. Dialogue, cues and IDs are placeholders.
+**Revision waiting (SD-189, December 29):** Paul asked for a boom and a shaking house on landing, Dad going alone, and a reason home is too dangerous. [The revised Day 1](A1-00R_THE_HUM_DAY_1_REVISED.md) changes A1-00b's landing, A1-00c, A1-01b's staging, adds the call, the scout and the kitchen-table yes, and replaces A1-03 and A1-03b when he keeps it.
 **Sources:**
 - [Act I](../ACT_I_BUILD_THE_DRAGON.md): canon beats and the canon draft lines, marked ★.
 - [Suit reveals](../SUIT_REVEALS_AND_STARTING_ABILITIES.md): the full reveal beats, which aren't repeated here.
