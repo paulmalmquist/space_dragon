@@ -1,6 +1,6 @@
 # Subsystem targeting and sabotage (SD-182)
 
-**Status:** PROPOSED design, built outside Unity and switched off · December 28, 2026 · [decision](../decisions/2026-12-28-subsystem-targeting-and-sabotage.md) · master list [G5](../plans/MASTER_LIST.md#g5--dogfight) DF-18 to DF-23 · Lenovo [prompt 25](../plans/astra/25-subsystem-targeting.md), code word **SPANNER**
+**Status:** PROPOSED tuning, [verified in the Windows lab](../reports/2026-12-28-spanner/README.md) and switched off · December 28, 2026 · [decision](../decisions/2026-12-28-subsystem-targeting-and-sabotage.md) · master list [G5](../plans/MASTER_LIST.md#g5--dogfight) DF-18 to DF-23 · Lenovo [prompt 25](../plans/astra/25-subsystem-targeting.md), code word **SPANNER**
 
 ## Paul's words (CONFIRMED)
 
@@ -11,6 +11,8 @@
 > "This can also be used on particularly agile smaller crafts and you can lock on and sort of pull towards them as a flyer, then board and destroy in one sabotage" (December 28, 20:35)
 
 Confirmed by these words: some air boss fights need a weak spot the dragon's weapons can't break; a family member leaves the dragon and sabotages it; then the dragon targets it; targeting picks out parts of a large craft; the flight onto the craft and the sabotage are tightly animated; Luna is especially good at it; every member sabotages their own way; agile small craft get a lock-on pull for the flyer and die to one sabotage.
+
+Paul also [confirmed close third-person control](../decisions/2026-12-28-suit-flight.md) as the person leaves the hatch.
 
 Everything else below (the parts, numbers, each member's way except Luna's goo, the beats, the keys, the names) is PROPOSED. The game names nothing after Starfield; it borrows only the general idea of picking off a ship's parts.
 
@@ -71,9 +73,14 @@ A 64 m capsule hull with two shield emitters on its back (24 each), a turret eit
 
 **Switches:** `DogfightTuning.EnableLargeCraft` and `EnableAgilePull`, both off. `-largeCraft` turns both on in a Windows player. Who scans (`LargeCraftScanner`, Lyla) and who boards in the lab (`LargeCraftSaboteur`, Luna) are tuning fields; a campaign's sidekick replaces the saboteur.
 
+## Flying the member
+
+In the boarding lab, press **B** on a locked fighter or the marked weak spot. The view eases behind the member during the drop. Fly with **WASD** or the **arrow keys**, accelerate with **R** and brake with **F**. In mouse flight mode, moving the mouse after launch also steers the suit. Centre it to let go. Release flight inputs to follow the selected latch. The gold marker points to that latch even when it leaves the screen. The dragon coasts while the member is away.
+
+A racer pulls the suit in near the target. The final dock and the return are guided. Hold **Space** to work or press **B** to return. The camera stays close until the hatch and controls return to the dragon as the member boards. On a controller the corresponding controls are D-pad down, left stick, D-pad right and left for speed, and the right trigger to work. See the [Windows check](../reports/2026-12-28-close-flight/README.md).
+
 ## Not yet
 
-- No Unity run, build or film. The scene adapter compiles against the public reference assemblies only.
 - The figure uses the existing boarding suit's poses: fly, crouch and work blend from the beats, but no member-specific animation clips exist. The goo, lines, gauntlets, wedge and scan are a single pulsing placeholder cue.
 - The member doesn't collide with the hull on the way in; a path round the hull is open.
 - Missiles and breath don't hit the large craft yet.
