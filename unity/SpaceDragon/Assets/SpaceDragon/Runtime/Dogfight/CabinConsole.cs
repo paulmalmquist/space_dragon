@@ -19,6 +19,12 @@ namespace SpaceDragon.Dogfight
         int focused;
         readonly GameObject root;
         readonly CabinRoom room;
+        readonly CabinCrew crew;
+        bool shieldCut, shieldView;
+        public int CrewCount => crew?.Count ?? 0;
+#if DEVELOPMENT_BUILD || UNITY_EDITOR
+        public string CrewDiagnostics() => crew?.Diagnostics() ?? "{\"people\":[]}";
+#endif
         readonly CockpitRail core;
         readonly Transform[] screens = new Transform[CabinWalk.Stations + 1];
         readonly Texture2D[] glass = new Texture2D[CabinWalk.Stations + 1];
@@ -39,8 +45,21 @@ namespace SpaceDragon.Dogfight
         {
             root = new GameObject("Evenfall / service deck");
             root.SetActive(false);
-            root.transform.position = new Vector3(0,-30000,0);
-            room = new CabinRoom(root.transform);
+            // Keep the isolated room near the origin for sub-mm skinning.
+            root.transform.position = new Vector3(0,-128,0);
+            bool staffed=true;
+#if DEVELOPMENT_BUILD || UNITY_EDITOR
+            staffed=System.Array.IndexOf(System.Environment.GetCommandLineArgs(),"-noCabinCrew")<0;
+#endif
+            room = new CabinRoom(root.transform,staffed);
+            if (staffed)
+            {
+                crew=new CabinCrew(root.transform);
+                LightAt(new Vector3(-.48f,1.88f,.24f),new Color(.94f,.93f,1),2.6f,1.55f);
+                // Recessed light above the shield controls. All the aisle
+                // lamps are behind Maria when she turns to read the screen.
+                LightAt(new Vector3(1.70f,1.82f,.37f),new Color(1,.88f,.79f),1.38f,.47f);
+            }
             LightAt(new Vector3(0,2.18f,3.35f),new Color(1,.82f,.7f),3.6f,1.4f);
             LightAt(new Vector3(0,2.18f,6.2f),new Color(.69f,.85f,1),3.6f,1.5f);
             reactor = LightAt(new Vector3(.74f,1.08f,1.44f),new Color(.25f,.94f,1),1.65f,1);
@@ -166,7 +185,8 @@ namespace SpaceDragon.Dogfight
             clear = camera.clearFlags;
             flightNear = camera.nearClipPlane;
             root.SetActive(true);
-            position = new Vector3(0,1.32f,.64f);
+            shieldView=false;
+            position = new Vector3(0,1.58f,.53f);
             rotation = Quaternion.Euler(12,78,0);
             lens = 64;
             Walk.Reset();
@@ -178,6 +198,7 @@ namespace SpaceDragon.Dogfight
         {
             leaving = entering = false;
             from = position; fromRotation = rotation; fromLens = lens;
+            shieldCut = crew!=null && shieldView!=(station==6);
             focused = station;
             Walk.Stop();
             targetRotation = station == 0 ? Quaternion.Euler(-Walk.Pitch, Walk.Yaw, 0) : screens[station].localRotation;
@@ -206,7 +227,7 @@ namespace SpaceDragon.Dogfight
             duration = .5f;
         }
 
-        public void Show(Camera camera, float dt, float clock, float hit, bool reduced)
+        public void Show(DogfightEncounter game,Camera camera, float dt, float clock, float hit, bool reduced)
         {
             flightPosition = camera.transform.position;
             flightRotation = camera.transform.rotation;
@@ -218,6 +239,11 @@ namespace SpaceDragon.Dogfight
             elapsed = reduced ? duration : Mathf.Min(elapsed+dt,duration);
             float t = Mathf.SmoothStep(0,1,elapsed/duration);
             Fade = reduced ? 0 : entering ? 1-Mathf.Clamp01(t*3) : leaving ? Mathf.Clamp01(2*t-1) : 0;
+            // The view takes the place of the operator at the shield panel.
+            // Switch only behind the instrument transition, never show two Marias.
+            if (shieldCut && !reduced)
+                Fade=Mathf.Max(Fade,1-Mathf.SmoothStep(0,1,Mathf.InverseLerp(.08f,.44f,Mathf.Abs(t-.5f))));
+            if (t>=.5f) shieldView=focused==6;
             position = t >= 1 ? target : CabinWalk.Transfer(from,target,t);
             rotation = Quaternion.Slerp(fromRotation,targetRotation,t);
             lens = Mathf.Lerp(fromLens,toLens,t);
@@ -226,6 +252,7 @@ namespace SpaceDragon.Dogfight
             camera.transform.SetPositionAndRotation(root.transform.position+position,rotation*Quaternion.Euler(0,0,tilt));
             camera.fieldOfView = 2*Mathf.Atan(Mathf.Tan(lens*.5f*Mathf.Deg2Rad)/fit)*Mathf.Rad2Deg;
             room.Tick(clock,hit);
+            crew?.Tick(game,position,shieldView,dt,clock,reduced);
             reactor.intensity = .44f + .11f*Mathf.Sin(clock*3);
         }
 
@@ -271,6 +298,7 @@ namespace SpaceDragon.Dogfight
 
         public void Dispose()
         {
+            crew?.Dispose();
             room.Dispose();
             core.Dispose();
             for (int i=1; i<=CabinWalk.Stations; i++) { Object.Destroy(glass[i]); Object.Destroy(backlight[i]); }

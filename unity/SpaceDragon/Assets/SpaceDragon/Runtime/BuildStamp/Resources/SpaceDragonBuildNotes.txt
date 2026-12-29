@@ -2,17 +2,12 @@
 # Each quality cycle that changes the game: pick a new code word, move the old one to
 # "earlier", set "since" and replace the list. Plain words, one change a line, at most 12.
 # Rules: docs/plans/quality-loop.md#code-words. Check: dotnet test tools/unity/buildstamp/tests
-code word: BULWARK
-since: JUMPSTART
-earlier: JUMPSTART, CANOPY, BEARING, WAYPOINT, SALVO, QUICKSILVER, SPANNER, LAGOON, RIPPLE, DAYSTAR, GRAVITY, ECLIPSE, UMBRA, TETHER, SKYLIGHT, SUNBEAM, PERIGEE, STARDUST, NOVA, METEOR, HALO, APERTURE, BEACON, ECHO, SOLSTICE, DAYBREAK, SUNRISE, QUASAR, VECTOR, ZENITH, ORBIT, NEBULA, AURORA, PULSAR, COMET
-- Dogfight: Press G or F4 to get out of the pilot seat.
-- Walk with WASD. Look with arrows or drag with the right mouse button.
-- E uses the nearest station. Press 0 to stand back up.
-- You can still press 1 to 5 for repairs, power and hyperspace.
-- Press 6 to visit Maria's shield console. Space raises the dome for six seconds.
-- Trace five lit points with the mouse or number keys to mend a broken shield.
-- The dome reflects every fourth bolt and covers flyers within 40 metres.
-- Visit the cabin again to refill the suit. Allow 30 seconds between uses.
-- Press comma or period in flight to favor the front or back. Repeat to balance.
-- Station 4 can speed up shield recharge.
-- Evenfall flies while you work. Press G or F4 to take the controls again.
+code word: ROSTER
+since: BULWARK
+earlier: BULWARK, JUMPSTART, CANOPY, BEARING, WAYPOINT, SALVO, QUICKSILVER, SPANNER, LAGOON, RIPPLE, DAYSTAR, GRAVITY, ECLIPSE, UMBRA, TETHER, SKYLIGHT, SUNBEAM, PERIGEE, STARDUST, NOVA, METEOR, HALO, APERTURE, BEACON, ECHO, SOLSTICE, DAYBREAK, SUNRISE, QUASAR, VECTOR, ZENITH, ORBIT, NEBULA, AURORA, PULSAR, COMET
+- Press G or F4 to visit the family on the flight deck.
+- Paul pilots, Maria works the shield and the kids have their own consoles.
+- Walk with WASD. Look around with the arrow keys or drag with the right mouse button.
+- Use E at a station and 0 to stand up. Keys 1 to 6 still take you straight there.
+- At the shield station you see the controls through Maria's eyes.
+- Press G or F4 again to fly.

@@ -20,7 +20,7 @@ namespace SpaceDragon.Dogfight.Tests
             walk.Tick(Vector2.zero, new Vector2(90, 0), 1f/60);
             Assert.That(walk.Nearby, Is.EqualTo(6));
             Hold(walk, Vector2.up, 90);
-            Assert.That(walk.Position.x, Is.EqualTo(1.03f).Within(.001f));
+            Assert.That(walk.Position.x, Is.EqualTo(.425f).Within(.001f));
             walk.Reset();
             Assert.That(walk.Walking, Is.False);
             Assert.That(walk.Position, Is.EqualTo(CabinWalk.Location(0)));
@@ -44,7 +44,7 @@ namespace SpaceDragon.Dogfight.Tests
                 if (p.z >= 3.6f && p.z <= 4.2f)
                     Assert.That(Mathf.Abs(p.x), Is.LessThanOrEqualTo(.5601f));
             }
-            Assert.That(walk.Position.z, Is.EqualTo(6.584f).Within(.004f));
+            Assert.That(walk.Position.z, Is.EqualTo(6.274f).Within(.004f));
             Assert.That(walk.Nearby, Is.EqualTo(5));
             Hold(walk, Vector2.up, hz, hz);
             Assert.That(walk.Position.z, Is.EqualTo(7.21f).Within(.001f));
@@ -74,12 +74,12 @@ namespace SpaceDragon.Dogfight.Tests
         }
 
         [Test]
-        public void NoseAndShieldShareACornerAndCoreSlidesTheBodyIntoTheAisle()
+        public void ShieldOperatorLeavesAPathAroundThePilot()
         {
             var walk = new CabinWalk();
             Hold(walk, Vector2.down, 60);
             Hold(walk, Vector2.right, 60);
-            Assert.That(walk.Position.x, Is.EqualTo(1.03f).Within(.001f));
+            Assert.That(walk.Position.x, Is.EqualTo(.425f).Within(.001f));
             Assert.That(walk.Position.z, Is.EqualTo(.4f).Within(.001f));
             for (int i = 0; i < 120; ++i)
             {
@@ -88,6 +88,31 @@ namespace SpaceDragon.Dogfight.Tests
                 Assert.That(new Vector2(p.x-1.1f,p.z-1.8f).magnitude, Is.AtLeast(.5549f));
             }
             Assert.That(walk.Position.z, Is.GreaterThan(3));
+        }
+
+        [Test]
+        public void OccupiedHatchAndSeatedFeetStayClearOfTheWalk()
+        {
+            var walk=new CabinWalk();
+            for (int step=0;step<470;step++)
+            {
+                walk.Tick(step<230 ? Vector2.up : Vector2.down,Vector2.zero,1f/60);
+                Vector3 p=walk.Position;
+                if (p.z>=1.08f && p.z<=2.1f) Assert.That(Mathf.Abs(p.x),Is.AtLeast(.4899f));
+                if (p.z>=3.33f && p.z<=4.2f || p.z>=5.32f && p.z<=6.3f)
+                    Assert.That(Mathf.Abs(p.x),Is.AtMost(.5601f));
+                Assert.That(new Vector2(p.x-.987f,p.z-.91f).magnitude,Is.GreaterThan(.47f));
+            }
+        }
+
+        [Test]
+        public void ShortcutClearsOccupiedPilotHead()
+        {
+            for (int i=0;i<=120;i++)
+            {
+                Vector3 eye=CabinWalk.Transfer(new Vector3(.29f,1.23f,.91f), new Vector3(0,1.46f,6.45f),i/120f);
+                if (eye.z>1.38f && eye.z<1.98f) Assert.That(eye.y,Is.GreaterThan(1.65f));
+            }
         }
 
         [Test]

@@ -18,6 +18,10 @@ namespace SpaceDragon.Dogfight
         internal int RepairGain { get; private set; }
 
         CabinConsole cabinView;
+#if DEVELOPMENT_BUILD || UNITY_EDITOR
+        public int ActiveCrewCount => CabinActive ? cabinView.CrewCount : 0;
+        public string CrewDiagnostics() => cabinView.CrewDiagnostics();
+#endif
         public CabinWalk CabinWalk => cabinView?.Walk;
         internal int NearbyStation => cabinView.Nearby;
         internal bool Roaming => cabinView.Walking;
@@ -338,7 +342,7 @@ namespace SpaceDragon.Dogfight
         {
             if (!CabinActive) return;
             if (leaving && cabinView.Settled) { LeaveCabin(); return; }
-            cabinView.Show(gameCamera, dt, cabinTime, CabinHit, ReducedMotion);
+            cabinView.Show(this,gameCamera, dt, cabinTime, CabinHit, ReducedMotion);
         }
     }
 }

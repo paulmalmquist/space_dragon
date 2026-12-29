@@ -1,0 +1,85 @@
+using NUnit.Framework;
+using UnityEngine;
+
+namespace SpaceDragon.Dogfight.Tests
+{
+    public class CrewMotionTests
+    {
+        [TestCase(30)]
+        [TestCase(60)]
+        [TestCase(120)]
+        [TestCase(240)]
+        public void GloveTrajectoriesStayOnTheControlsAndCrossLoopSeamsSmoothly(int hz)
+        {
+            for (int i=0;i<CrewPost.Posts.Length;i++)
+            for (int j=0;j<2;j++)
+            {
+                var post=CrewPost.Posts[i];
+                float peak=0, excursion=0, min=1;
+                Vector3 previous=Vector3.zero;
+                for (int f=0;f<45*hz;f++)
+                {
+                    var s=CrewMotion.Hand(i,j==0,f/(float)hz,0);
+                    excursion=Mathf.Max(excursion,s.Lift);
+                    min=Mathf.Min(min,s.Lift);
+                    Vector3 p=post.Touch(s.Key)+post.Normal*(post.Scale*s.Lift);
+                    if (f>0) peak=Mathf.Max(peak,(p-previous).magnitude*hz);
+                    if (s.Lift<-.00001f || Mathf.Abs(s.Key.x)>.234f || Mathf.Abs(s.Key.y)>.085f)
+                        Assert.Fail("Outside the surface at "+post.Id+" frame "+f);
+                    previous=p;
+                }
+                Assert.That(peak,Is.LessThan(.85f),post.Id);
+                Assert.That(min,Is.EqualTo(0).Within(.00001f));
+                Assert.That(excursion,Is.GreaterThan(.04f));
+            }
+        }
+
+        [Test]
+        public void MariaTouchesTheFlatLensInsideEachMetalRim()
+        {
+            var post=CrewPost.Posts[1];
+            for (int i=0;i<3000;i++)
+            for (int j=0;j<2;j++)
+            {
+                var key=CrewMotion.Hand(1,j==0,i/60f,0).Key;
+                var centre=new Vector2(j==0 ? -.225f : .225f,.01f);
+                Assert.That((key-centre).magnitude,Is.LessThan(.053f));
+                Assert.That(post.Touch(key).y,Is.EqualTo(1.38f-.617f+CrewPost.PadTop).Within(.0001f));
+            }
+        }
+
+        [Test]
+        public void ShieldHoldsBothPadsThroughoutAugment()
+        {
+            var maria=CrewPost.Posts[1];
+            for (int i=0;i<360;i++)
+            for (int j=0;j<2;j++)
+            {
+                var hand=CrewMotion.Hand(1,j==0,i/60f,1);
+                Assert.That(hand.Pressure,Is.EqualTo(1));
+                Assert.That(hand.Lift,Is.Zero);
+                var p=maria.Touch(hand.Key);
+                Assert.That(p.x,Is.EqualTo(1.33f).Within(.001f));
+                Assert.That(p.z,Is.EqualTo(j==0 ? 1.12f : .7f).Within(.001f));
+            }
+        }
+
+        [Test]
+        public void BlinksCloseBothEyesAndActorsAreStaggered()
+        {
+            int[] closed=new int[5];
+            for (int frame=0;frame<1200;frame++)
+            {
+                int together=0;
+                for(int member=0;member<5;member++)
+                    if (CrewMotion.Blink(frame/60f,member,0)>.95f && CrewMotion.Blink(frame/60f,member,.009f)>.95f)
+                    {
+                        ++together;
+                        ++closed[member];
+                    }
+                Assert.That(together,Is.LessThan(4));
+            }
+            foreach (int count in closed) Assert.That(count,Is.InRange(4,34));
+        }
+    }
+}
