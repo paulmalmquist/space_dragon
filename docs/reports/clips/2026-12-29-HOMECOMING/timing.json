@@ -1,0 +1,62 @@
+{
+  "original": {
+    "notes": [
+      "Private timing 1280x720 AMD Radeon (TM) Graphics cast 3880",
+      "Timing done 3516 unfocused 0"
+    ],
+    "all": {
+      "frames": 3356,
+      "median": 4.312,
+      "p95": 6.619,
+      "p99": 7.893,
+      "max": 43.004,
+      "over33ms": 1
+    },
+    "opening": {
+      "frames": 927,
+      "median": 4.17,
+      "p95": 5.317,
+      "p99": 6.524,
+      "max": 43.004,
+      "over33ms": 1
+    },
+    "action": {
+      "frames": 2429,
+      "median": 4.356,
+      "p95": 6.869,
+      "p99": 8.047,
+      "max": 25.343,
+      "over33ms": 0
+    }
+  },
+  "tripo": {
+    "notes": [
+      "Private timing 1280x720 AMD Radeon (TM) Graphics cast 33052",
+      "Timing done 3516 unfocused 0"
+    ],
+    "all": {
+      "frames": 3356,
+      "median": 5.492,
+      "p95": 7.572,
+      "p99": 9.673,
+      "max": 41.549,
+      "over33ms": 2
+    },
+    "opening": {
+      "frames": 927,
+      "median": 4.787,
+      "p95": 6.296,
+      "p99": 6.961,
+      "max": 41.549,
+      "over33ms": 1
+    },
+    "action": {
+      "frames": 2429,
+      "median": 5.585,
+      "p95": 8.285,
+      "p99": 9.729,
+      "max": 34.602,
+      "over33ms": 1
+    }
+  }
+}
