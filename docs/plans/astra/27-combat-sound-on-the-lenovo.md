@@ -2,7 +2,7 @@
 
 **Tracking:** SD-187 · DF-32 · written December 29, 2026, Playground, Arena and Town Drive added the same day · the Lenovo, **Local** · start from `build/together` · after 26, in the same build if 26 hasn't run yet
 
-> **December 29, after the run:** the Lenovo ran this prompt for the Dogfight before the Playground, Arena and Town Drive parts were added (see the [receipt](../../reports/2026-12-29-combat-sound/README.md#lenovo)). Those parts, steps 6 and 7 below, moved to [prompt 28](28-new-sounds-on-the-lenovo.md) with the next sounds. Don't run this prompt again.
+> **December 29, after the run:** the Lenovo ran this prompt, the Playground, Arena and Town Drive checks included (see the [receipt](../../reports/2026-12-29-combat-sound/README.md#lenovo)). Don't run it again. The next sounds, the Dogfight's cockpit warnings and enemy arrivals and the Town Drive's car sounds, are in [prompt 28](28-new-sounds-on-the-lenovo.md).
 
 **Paste:** `Read docs/plans/astra/27-combat-sound-on-the-lenovo.md on build/together and do it.`
 

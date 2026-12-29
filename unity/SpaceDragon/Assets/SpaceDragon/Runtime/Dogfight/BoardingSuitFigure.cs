@@ -17,7 +17,7 @@ namespace SpaceDragon.Dogfight
     /// The Dogfight assembly doesn't depend on the story's, so the few lines that read the files
     /// are repeated here.
     /// </summary>
-    public sealed class BoardingSuitFigure
+    public sealed partial class BoardingSuitFigure
     {
         /// <summary>Each of them as chapter one dresses them (StoryCompany.Gather): body file, suit file, plate, light, weave.</summary>
         public struct Look
@@ -234,6 +234,9 @@ namespace SpaceDragon.Dogfight
                 try { Helmet = new BoardingHelmet(member, root, lit, Bytes(member.ToLowerInvariant() + ".helmet")); }
                 catch { Release(); throw; }
             }
+            travelFrom = new Quaternion[count];
+            FindKnuckles(names);
+            if (workshop) CreateExhaust();
         }
 
         private T Own<T>(T thing) where T : UnityEngine.Object { owned.Add(thing); return thing; }
@@ -257,27 +260,41 @@ namespace SpaceDragon.Dogfight
         /// <summary>Middle of the hips in the parent's space: where a capsule's centre would be.</summary>
         public Vector3 Middle => root.parent != null ? root.parent.InverseTransformPoint(pelvis.position) : pelvis.position;
         /// <summary>Where a helmet sits: the middle of the head, in world space.</summary>
-        public Vector3 HeadCentre => head.position + root.up * .07f;
+        public Vector3 HeadCentre => head.position + root.up * .07f - root.forward * (.028f * headLift * height);
 
         /// <summary>
         /// Holds a pose: <paramref name="fly"/> leans into the flight with the arms back and the legs
         /// trailing; <paramref name="work"/> crouches on a hull with both hands working in front.
         /// Both ease in, so phases never snap.
         /// </summary>
-        public void Pose(bool fly, bool work, float seconds, bool lessMotion, float overhead = 0, float stroke = 0, float deck = 0)
+        public void Pose(bool fly, bool work, float seconds, bool lessMotion, float overhead = 0, float stroke = 0, float deck = 0,
+            float prone = 0, float thrust = 0, float brake = 0, float yank = 0, float bank = 0, float cradle = 0,
+            float extension = 1, float strain = 0)
         {
             float dt = Mathf.Max(0, seconds);
             time += dt;
+            headLift = 0;
+            railHold = 0;
+            HelmetRotation = root.rotation;
+            if (exhaustRenderer != null && (prone <= 0 || deck >= 1 || overhead >= 1))
+                exhaustRenderer.enabled = false;
             flying += ((fly ? 1 : 0) - flying) * (1 - Mathf.Exp(-6 * dt));
             working += ((work ? 1 : 0) - working) * (1 - Mathf.Exp(-6 * dt));
             for (int i = 0; i < bone.Length; i++) bone[i].localRotation = rest[i];
+
+            // In sustained flight there is no need to also solve the old hover pose.
+            if (prone + cradle >= 1 && overhead <= 0 && deck <= 0)
+            {
+                PoseTravel(prone, thrust, brake, yank, bank, cradle, extension, 0, 0, lessMotion);
+                return;
+            }
 
             // Solve from the bind pose so the old flight animation cannot twist the
             // shins into the inlay. Only the approach and departure need both poses.
             bool planting = deckPose != null && deck > 0;
             if (planting)
             {
-                PlantOnDrone(lessMotion ? 0 : Mathf.Sin(time * 9) * .25f);
+                PlantOnDrone(lessMotion ? 0 : Mathf.Sin(time * 9) * .25f, lessMotion ? 0 : strain);
                 if (deck >= 1) return;
                 for (int i = 0; i < bone.Length; i++)
                 {
@@ -310,7 +327,11 @@ namespace SpaceDragon.Dogfight
                 {
                     float press = lessMotion ? 0 : .05f * Mathf.Sin(stroke * 2 * Mathf.PI) * sign;
                     arm = Vector3.Lerp(arm, up * .92f + ahead * (.34f + press) + outward * .33f, overhead);
-                    elbow = Mathf.Lerp(elbow, 15 + press * 90, overhead);
+                    // Luke draws the line ends to his chest, then lets the
+                    // springs release his shoulders as the lock comes free.
+                    float pull = strain * (lessMotion ? .45f : 1);
+                    arm = Vector3.Lerp(arm, outward * .68f - up * .28f + ahead * .45f, pull);
+                    elbow = Mathf.Lerp(elbow, 15 + press * 90 + 81 * pull, overhead);
                 }
                 Aim(upper, fore, arm);
                 Bend(fore, hand, (fore.position - upper.position).normalized, ahead * .9f - outward * .3f, elbow);
@@ -319,10 +340,13 @@ namespace SpaceDragon.Dogfight
                     + (ahead * .72f - up * .7f + outward * .14f) * working;
                 float knee = 6 * hover + (28 + drift * sign) * flying + 95 * working;
                 leg = Vector3.Lerp(leg, -up + outward * .18f + ahead * (.28f + sign * .14f), overhead);
-                knee = Mathf.Lerp(knee, 45 + sign * 10, overhead);
+                knee = Mathf.Lerp(knee, 45 + sign * 10 + (lessMotion ? 0 : 29 * strain), overhead);
                 Aim(thigh, calf, leg);
                 Bend(calf, foot, (calf.position - thigh.position).normalized, -ahead, knee);
             }
+            // The settled drone contact pose below always has the final say.
+            if (prone > 0 || cradle > 0)
+                PoseTravel(prone, thrust, brake, yank, bank, cradle, extension, overhead, deck, lessMotion);
             if (planting)
                 for (int i = 0; i < bone.Length; i++)
                     bone[i].localRotation = Quaternion.Slerp(bone[i].localRotation, deckPose[i], deck);
@@ -331,9 +355,20 @@ namespace SpaceDragon.Dogfight
         // Measured on Luke's skinned gloves and boots against drone.glb at its
         // in-game scale. The rear ridge is 7 cm higher than the panel under his
         // hands. Move the elbows as he works, keeping both palms planted.
-        private void PlantOnDrone(float stroke)
+        private void PlantOnDrone(float stroke, float strain)
         {
             Quaternion deck = root.rotation * Quaternion.Euler(-DeckLean, 0, 0);
+            // Brace through the spine before solving the arms. Both wrists
+            // stay planted on the moving deck as the tension builds.
+            if (strain > 0)
+            {
+                // Past seven degrees the fixed wrists are out of reach on
+                // the final pull. Finish the stroke with the elbows instead.
+                Quaternion brace = Quaternion.AngleAxis(-7 * strain, deck * Vector3.right);
+                spine2.rotation = brace * spine2.rotation;
+                HelmetRotation = brace * HelmetRotation;
+                stroke += .32f * strain;
+            }
             Quaternion glove = deck * Quaternion.Euler(-16, 0, 0) * Quaternion.LookRotation(Vector3.up, Vector3.left);
             Quaternion boot = deck * Quaternion.LookRotation(Vector3.up, Vector3.right);
             for (int s = 0; s < 2; s++)

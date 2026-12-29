@@ -98,4 +98,50 @@ public class CombatSoundFilmTests
         Assert.True(game.Combat.LaserBolt(), "the set still answers for the cue");
         Assert.Zero(GameObject.Outputs.Count(source => source.isPlaying), "but nothing plays while paused");
     }
+
+    [TestCase(DogfightAlarm.Caution, "cockpit-caution")]
+    [TestCase(DogfightAlarm.Critical, "cockpit-critical")]
+    [TestCase(DogfightAlarm.Incoming, "cockpit-incoming")]
+    [TestCase(DogfightAlarm.HullEmergency, "cockpit-hull")]
+    public void CockpitWarningsUseTheRecordedChimeOnTheAlarmVoice(DogfightAlarm alarm, string cue)
+    {
+        var game = Game(true);
+        game.SetAlarm(alarm);
+        game.Tick(.02f, false);
+        Assert.AreEqual(1, game.AlarmVoices, "still one prioritized warning");
+        Assert.AreEqual(1, GameObject.Outputs.Count(source => source.isPlaying && source.clip.name == "Combat." + cue));
+    }
+
+    [Test]
+    public void WithoutTheSetTheWarningsKeepTheirChimes()
+    {
+        var game = Game(false);
+        game.SetAlarm(DogfightAlarm.Incoming);
+        game.Tick(.02f, false);
+        Assert.AreEqual(1, game.AlarmVoices);
+        Assert.AreEqual(1, GameObject.Outputs.Count(source => source.isPlaying && source.clip.name.Contains("incoming missile chime")));
+        Assert.Zero(GameObject.Outputs.Count(source => source.isPlaying && source.clip.name.StartsWith("Combat.")));
+    }
+
+    [TestCase(EnemyRole.Fighter, "arrive-fighter")]
+    [TestCase(EnemyRole.Racer, "arrive-racer")]
+    [TestCase(EnemyRole.Grappler, "arrive-grappler")]
+    [TestCase(EnemyRole.Gunship, "arrive-gunship")]
+    public void EachEnemyRoleArrivesWithItsOwnSound(EnemyRole role, string cue)
+    {
+        var game = Game(true);
+        game.PlayEnemyRole(role);
+        var playing = GameObject.Outputs.Where(source => source.isPlaying).Select(source => source.clip.name).ToList();
+        CollectionAssert.AreEqual(new[] { "Combat." + cue }, playing);
+    }
+
+    [Test]
+    public void LockTonesComeFromTheSet()
+    {
+        var game = Game(true);
+        game.PlayLockStart();
+        game.PlayLockConfirmed();
+        var playing = GameObject.Outputs.Where(source => source.isPlaying).Select(source => source.clip.name).ToList();
+        CollectionAssert.AreEquivalent(new[] { "Combat.lock-tone", "Combat.lock-confirmed" }, playing);
+    }
 }

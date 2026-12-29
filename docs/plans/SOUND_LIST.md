@@ -18,8 +18,8 @@ Counts today: about 280 sounds and lines across seven scenes. Recorded: 69 effec
 ## Upgrade order
 
 1. **Dogfight combat set (SD-187)** — [SALVO](../reports/2026-12-29-combat-sound/README.md#lenovo) covered all 22 cues in Play Mode and compared live Windows gameplay against the old sounds. The laser and repair completion play now. Check headphones and speakers, then review quieter cues as their hooks enter combat. Since that run, the cockpit warnings, lock tones and the four enemy arrivals have recorded designs too (10 cues, not heard; [prompt 28](astra/28-new-sounds-on-the-lenovo.md)).
-2. **Luke's Playground and Arena (SD-187), built outside Unity, not heard:** all 18 beeps replaced by designs from CC0 recordings (footsteps, landings, swishes, bells, robot servos), with three takes each for jump and landing. Next: the Lenovo listens ([prompt 28](astra/28-new-sounds-on-the-lenovo.md)), then the Arena 03 study's assist and parry ideas.
-3. **Town Drive (SD-187), built outside Unity, not heard:** the guide speaks in the story's narrator voice (13 lines, checked by a recognizer), and the footsteps, doors, belt, engine start, engine, tyres and passing cars are now recorded. The breeze and driving air stay code. Next: the Lenovo listens ([prompt 28](astra/28-new-sounds-on-the-lenovo.md)); a CC0 wind recording; the garden center stop's sounds.
+2. **Luke's Playground and Arena (SD-187)** — [SALVO](../reports/2026-12-29-combat-sound/README.md#playground-and-arena) compared the recorded cues to the synthesized set in both games. Listen for the pickup bell beside jumps and how closely the wave and stun bells overlap. The Arena 03 assist and parry ideas remain open.
+3. **Town Drive** — [SALVO](../reports/2026-12-29-combat-sound/README.md#town-drive) compared the narrator and Windows through the first school pickup. The narrator has the more natural cadence. Both now finish the driving instruction before giving the first destination. Since that run, the footsteps, doors, belt, engine start, engine, tyres and passing cars are recorded from CC0 originals (9 sounds, not heard; [prompt 28](astra/28-new-sounds-on-the-lenovo.md)). The breeze and driving air stay code. Next: a CC0 wind recording; the garden center stop's sounds.
 4. **The Hum:** music and story stingers are good original synthesis (B). Ambience and the pod landing would gain from recordings (C).
 
 ## Dogfight (`Dogfight.unity`)
@@ -101,34 +101,34 @@ Still to design for the plan: the weapons-rack dials' notes, the power panel's p
 
 ## Luke's Playground and Luke's Arena
 
-Code: [PlaygroundGame](../../unity/SpaceDragon/Assets/SpaceDragon/Playground/Runtime/PlaygroundGame.cs), [ArenaGame](../../unity/SpaceDragon/Assets/SpaceDragon/Playground/Runtime/ArenaGame.cs) and [PlaygroundSounds](../../unity/SpaceDragon/Assets/SpaceDragon/Playground/Runtime/PlaygroundSounds.cs). Since SD-187 every sound is a design from CC0 recordings in `Playground/Runtime/Resources/PlaygroundSound/*.bytes`, made by [prepare_play.py](../../tools/sound-workshop/prepare_play.py) ([sources, layers and credits](../../assets/source/audio/open-play/README.md)). The old code-made beeps (`Tone`, `Chime`) stay as the fallback for a missing file, and `-playgroundOldSound` picks them all to compare. Nothing is a fail sound: bumps and catches are soft, because nothing can be lost. None heard by a person yet.
+Code: [PlaygroundGame](../../unity/SpaceDragon/Assets/SpaceDragon/Playground/Runtime/PlaygroundGame.cs), [ArenaGame](../../unity/SpaceDragon/Assets/SpaceDragon/Playground/Runtime/ArenaGame.cs) and [PlaygroundSounds](../../unity/SpaceDragon/Assets/SpaceDragon/Playground/Runtime/PlaygroundSounds.cs). Since SD-187 every sound is a design from CC0 recordings in `Playground/Runtime/Resources/PlaygroundSound/*.bytes`, made by [prepare_play.py](../../tools/sound-workshop/prepare_play.py) ([sources, layers and credits](../../assets/source/audio/open-play/README.md)). The old code-made beeps (`Tone`, `Chime`) stay as the fallback for a missing file, and `-playgroundOldSound` picks them all to compare. Nothing is a fail sound: bumps and catches are soft, because nothing can be lost. The grades below reflect the [AI review of the Windows mix](../reports/2026-12-29-combat-sound/README.md#playground-and-arena). A person still needs to listen.
 
 | Sound | Scene | When | Made | Grade |
 | --- | --- | --- | --- | --- |
-| Jump (`jump`) | Both | Jump, hop, bounce | A suit rustle and a quick air swish (artisticdude); three takes that rotate; 0.3 s | B, not heard |
-| Land (`land`) | Both | Landing, louder on a hard landing | A real footstep on hard ground over a low body thud (GboxMikeFozzy, Macro); three takes; 0.4 s | B, not heard |
-| Tether / snare (`tether`) | Both | Web attaches; robot snared | A whip snap, a sticky blob and a latch click (artisticdude); 0.32 s | B, not heard |
-| Spark (`spark`) | Both | Pickup, flight ring hit | A real bell with a coin glint (PWL, artisticdude); 0.9 s | B, not heard |
-| Finish (`finish`) | Playground | Course finished | Three bell strikes climbing (PWL); 1.8 s | B, not heard |
-| Pounce (`pounce`) | Arena | Robot pounces | A servo whirr, a swish and feet hitting (BMacZero, artisticdude, Macro); 0.6 s | B, not heard |
-| Impact (`impact`) | Arena | Robot hits something | A metal clank on a body thud (BMacZero, Macro); 0.5 s | B, not heard |
-| Boop (`boop`) | Arena | Robot freed | A soft shell pop, a bubble and a friendly bell (Kenney, artisticdude, PWL); 0.8 s | B, not heard |
-| Hit (`hit`) | Arena | Luke is hit (nothing is lost) | A padded thump and a suit rustle; no buzzer (artisticdude, Macro); 0.35 s | B, not heard |
-| Alert (`alert`) | Arena | Luke is spotted | A short electronic chirp (NenadSimic, artisticdude); 0.4 s | B, not heard |
-| Wind-up (`windup`) | Arena | Robot winds up | A rising servo squeeze and a rattle (qubodup, BMacZero); 0.95 s | B, not heard |
-| Caught (`caught`) | Arena | Caught in the light | A soft low tone and a falling bell (artisticdude, PWL); 0.6 s | B, not heard |
-| Wave (`wave`) | Arena | New wave | A low bell answered a fifth higher (PWL); 1.4 s | B, not heard |
-| Star (`star`) | Arena | New star | A bell climbing an octave in three strikes, with a shimmer (PWL, artisticdude); 1.6 s | B, not heard |
-| Rocket Toss (`toss`) | Arena | Dad's toss | A rush of air and a thruster burst (pyranostudios, artisticdude, Kenney); 0.6 s | B, not heard |
-| Hang (`hang`) | Arena | Hang from the anchor | A small metal ring and a line creak (artisticdude); 0.5 s | B, not heard |
-| Dive (`dive`) | Arena | Dive | A falling swish of air (artisticdude, pyranostudios); 0.45 s | B, not heard |
-| Stun (`stun`) | Arena | Dad's stun | Two bell strikes 172 ms and an octave apart, from the Arena 03 study (PWL, artisticdude); 1.3 s | B, not heard |
+| Jump (`jump`) | Both | Jump, hop, bounce | A suit rustle and a quick air swish (artisticdude); three takes that rotate; 0.3 s | A |
+| Land (`land`) | Both | Landing, louder on a hard landing | A real footstep on hard ground over a low body thud (GboxMikeFozzy, Macro); three takes; 0.4 s | A |
+| Tether / snare (`tether`) | Both | Web attaches; robot snared | A whip snap, a sticky blob and a latch click (artisticdude); 0.32 s | A |
+| Spark (`spark`) | Both | Pickup, flight ring hit | A real bell with a coin glint (PWL, artisticdude); 0.9 s | B |
+| Finish (`finish`) | Playground | Course finished | Three bell strikes climbing (PWL); 1.8 s | A |
+| Pounce (`pounce`) | Arena | Robot pounces | A servo whirr, a swish and feet hitting (BMacZero, artisticdude, Macro); 0.6 s | A |
+| Impact (`impact`) | Arena | Robot hits something | A metal clank on a body thud (BMacZero, Macro); 0.5 s | A |
+| Boop (`boop`) | Arena | Robot freed | A soft shell pop, a bubble and a friendly bell (Kenney, artisticdude, PWL); 0.8 s | A |
+| Hit (`hit`) | Arena | Luke is hit (nothing is lost) | A padded thump and a suit rustle; no buzzer (artisticdude, Macro); 0.35 s | A |
+| Alert (`alert`) | Arena | Luke is spotted | A short electronic chirp (NenadSimic, artisticdude); 0.4 s | A |
+| Wind-up (`windup`) | Arena | Robot winds up | A rising servo squeeze and a rattle (qubodup, BMacZero); 0.95 s | A |
+| Caught (`caught`) | Arena | Caught in the light | A soft low tone and a falling bell (artisticdude, PWL); 0.6 s | A |
+| Wave (`wave`) | Arena | New wave | A low bell answered a fifth higher (PWL); 1.4 s | B |
+| Star (`star`) | Arena | New star | A bell climbing an octave in three strikes, with a shimmer (PWL, artisticdude); 1.6 s | B |
+| Rocket Toss (`toss`) | Arena | Dad's toss | A rush of air and a thruster burst (pyranostudios, artisticdude, Kenney); 0.6 s | A |
+| Hang (`hang`) | Arena | Hang from the anchor | A small metal ring and a line creak (artisticdude); 0.5 s | B |
+| Dive (`dive`) | Arena | Dive | A falling swish of air (artisticdude, pyranostudios); 0.45 s | B |
+| Stun (`stun`) | Arena | Dad's stun | Two bell strikes 172 ms and an octave apart, from the Arena 03 study (PWL, artisticdude); 1.3 s | B |
 
 An offline study ([Arena 03](../reports/2026-12-25-arena-audio/README.md)) designed assist, landing and parry sounds; its two-strike stun timing is used above, the rest is not in the game yet.
 
 ## Town Drive
 
-Recorded sounds: `TownDrive/Runtime/Resources/TownDriveSound/*.bytes`, made by [prepare_drive.py](../../tools/sound-workshop/prepare_drive.py) from CC0 recordings ([sources and credits](../../assets/source/audio/open-drive/README.md)), loaded by [TownDriveRecordings](../../unity/SpaceDragon/Assets/SpaceDragon/TownDrive/Runtime/TownDriveRecordings.cs). Each missing file keeps its code-made sound, and `-townDriveOldSound` picks them all to compare. Code: [TownDriveDepartureSound](../../unity/SpaceDragon/Assets/SpaceDragon/TownDrive/Runtime/TownDriveDepartureSound.cs), [TownDriveRoadSound](../../unity/SpaceDragon/Assets/SpaceDragon/TownDrive/Runtime/TownDriveRoadSound.cs), [TownDriveGardenSound](../../unity/SpaceDragon/Assets/SpaceDragon/TownDrive/Runtime/TownDriveGardenSound.cs), [TownDriveAfternoonAudio](../../unity/SpaceDragon/Assets/SpaceDragon/TownDrive/Runtime/TownDriveAfternoonAudio.cs). Heard only in film captures ([ECHO](../reports/2026-12-27-cloud-films/README.md#echo--town-drive), [STARDUST](MASTER_LIST.md)).
+Recorded sounds: `TownDrive/Runtime/Resources/TownDriveSound/*.bytes`, made by [prepare_drive.py](../../tools/sound-workshop/prepare_drive.py) from CC0 recordings ([sources and credits](../../assets/source/audio/open-drive/README.md)), loaded by [TownDriveRecordings](../../unity/SpaceDragon/Assets/SpaceDragon/TownDrive/Runtime/TownDriveRecordings.cs). Each missing file keeps its code-made sound, and `-townDriveOldSound` picks them all to compare. Code: [TownDriveDepartureSound](../../unity/SpaceDragon/Assets/SpaceDragon/TownDrive/Runtime/TownDriveDepartureSound.cs), [TownDriveRoadSound](../../unity/SpaceDragon/Assets/SpaceDragon/TownDrive/Runtime/TownDriveRoadSound.cs), [TownDriveGardenSound](../../unity/SpaceDragon/Assets/SpaceDragon/TownDrive/Runtime/TownDriveGardenSound.cs), [TownDriveAfternoonAudio](../../unity/SpaceDragon/Assets/SpaceDragon/TownDrive/Runtime/TownDriveAfternoonAudio.cs). The [SALVO comparison](../reports/2026-12-29-combat-sound/README.md#town-drive) used the game audio mix. Earlier films include [ECHO](../reports/2026-12-27-cloud-films/README.md#echo--town-drive) and [STARDUST](MASTER_LIST.md).
 
 | Sound | When | Made | Grade |
 | --- | --- | --- | --- |
@@ -140,7 +140,7 @@ Recorded sounds: `TownDrive/Runtime/Resources/TownDriveSound/*.bytes`, made by [
 | Passing cars | Each displayed car, filtered as it passes | Since SD-187: `passing-loop`, street traffic with a car engine under it (IgnasD, domasx2); the game moves, pitches and filters it per car as before | B, not heard |
 | Garden visit: breeze, fan, gravel, concrete steps, cart, signal, recovery, latch, motor, door | Garden center stop | Code | C |
 | Buckle clicks | Buckling each child, a different pair of notes per seat | Code | B |
-| Guide voice: 13 lines ("Hold W to walk to the door.", "First stop, the grocery store.", "We made it home. Here we are.") | Directions on the drive | Since SD-187: the story's narrator voice (Kokoro stock voices `bf_emma` and `af_heart`, as in The Hum), spoken on GitHub by [town_guide.py](../../tools/story/town_guide.py) into `TownDrive/Runtime/Resources/TownDriveGuideVoice.bytes`; a recognizer's check is in [town-guide-heard.md](../../tools/story/voice-workshop/town-guide-heard.md). The Windows built-in voice from [prepare-town-guide.ps1](../../tools/unity/prepare-town-guide.ps1) is the fallback, and `-townDriveWindowsVoice` picks it to compare | Voice | B, not heard in the game; the voice choice is PROPOSED (Maria's own voice is the other option) |
+| Guide voice: 13 lines ("Hold W to walk to the door.", "First stop, the grocery store.", "We made it home. Here we are.") | Directions on the drive | Since SD-187: the story's narrator voice (Kokoro stock voices `bf_emma` and `af_heart`, as in The Hum), spoken on GitHub by [town_guide.py](../../tools/story/town_guide.py) into `TownDrive/Runtime/Resources/TownDriveGuideVoice.bytes`; a recognizer's check is in [town-guide-heard.md](../../tools/story/voice-workshop/town-guide-heard.md). The Windows built-in voice from [prepare-town-guide.ps1](../../tools/unity/prepare-town-guide.ps1) is the fallback, and `-townDriveWindowsVoice` picks it to compare | A for narrator, B for Windows in AI review. Voice choice remains PROPOSED. |
 
 ## The Hum (chapter one) and the Story Night
 
@@ -227,4 +227,5 @@ The front door has no sounds of its own; its Sound switch turns all game sound o
 
 - **December 29 (SD-187):** list made. Dogfight combat set: 22 recorded designs from CC0 sources; the laser volley and repair-done play them; the rest are hooks for the new fight.
 - **December 29 (SD-187), later:** Luke's Playground and Arena: all 18 beeps replaced by designs from CC0 recordings, three takes for jump and landing. Town Drive guide: 13 narrator lines made and checked; the arrival line is now "We made it home. Here we are." Prompt 27 now covers all three.
-- **December 29 (SD-187), evening:** Dogfight cockpit warnings, lock tones and the four enemy arrivals recorded (10 cues; the code chimes stay as fallbacks). Town Drive footsteps, doors, belt, engine start and road loops recorded (9 sounds). Prompt 27 ran for the Dogfight before the Playground, Arena and Town Drive parts were added; those and today's new sounds are in [prompt 28](astra/28-new-sounds-on-the-lenovo.md).
+- **SALVO (SD-187)** — [Windows results](../reports/2026-12-29-combat-sound/README.md#lenovo) cover the two revised Dogfight recipes, repair and pause handling, Playground and Arena comparison, and the fix for the interrupted driving instruction.
+- **December 29 (SD-187), evening:** Dogfight cockpit warnings, lock tones and the four enemy arrivals recorded (10 cues; the code chimes stay as fallbacks). Town Drive footsteps, doors, belt, engine start and road loops recorded (9 sounds). Listening: [prompt 28](astra/28-new-sounds-on-the-lenovo.md).

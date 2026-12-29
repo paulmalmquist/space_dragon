@@ -2361,7 +2361,7 @@ Paul, the space-dragon channel, 9:02 PM ET December 28:
 
 > make a list of the sound effects and sounds we are using in here and keep working on the sound design upgrading
 
-SD-187 · CONFIRMED (one list of every sound, and continued upgrades); every new cue's design PROPOSED until heard · [Sound list](../docs/plans/SOUND_LIST.md) · [Combat set](../assets/source/audio/open-combat/README.md) · [Playground and Arena set](../assets/source/audio/open-play/README.md) · Town Drive narrator directions · [Cockpit and arrivals](../assets/source/audio/open-cockpit/README.md) · [Town Drive car sounds](../assets/source/audio/open-drive/README.md) · [Master list DF-32](../docs/plans/MASTER_LIST.md#g5--dogfight) · Next: the Lenovo listens with [prompt 28](../docs/plans/astra/28-new-sounds-on-the-lenovo.md) (prompt 27 heard the Dogfight).
+SD-187 · CONFIRMED (one list of every sound, and continued upgrades); every new cue's design PROPOSED until heard · [Sound list](../docs/plans/SOUND_LIST.md) · [Combat set](../assets/source/audio/open-combat/README.md) · [Playground and Arena set](../assets/source/audio/open-play/README.md) · Town Drive narrator directions · [Cockpit and arrivals](../assets/source/audio/open-cockpit/README.md) · [Town Drive car sounds](../assets/source/audio/open-drive/README.md) · [Master list DF-32](../docs/plans/MASTER_LIST.md#g5--dogfight) · Next: the Lenovo listens with [prompt 28](../docs/plans/astra/28-new-sounds-on-the-lenovo.md) (prompt 27 heard the earlier sounds).
 
 ## December 28, 2026 · Luke and Maria missions (SD-188)
 

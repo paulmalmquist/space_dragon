@@ -389,7 +389,10 @@ namespace SpaceDragon.Dogfight
             if(!FlightState.Finite(dt)||dt<=0||Dead||comeback.Active)return;
             comeback.Tick(dt);elapsed+=dt;fireClock-=dt;collisionGrace-=dt;hitGrace-=dt;missileClock-=dt;
             Vector3 previousPosition=Flight.Position;
-            Flight.Tick(dt,input,Tactics.BoostMultiplier,Tactics.CanBoost&&!HasGrappler,HasGrappler?tuning.GrapplerSpeedMultiplier:1);playerRoot.SetPositionAndRotation(Flight.Position,Flight.Rotation);
+            float speedLimit = HasGrappler ? tuning.GrapplerSpeedMultiplier : 1;
+            if (boarding != null) speedLimit = Mathf.Min(speedLimit, boarding.PickupLimit(Flight));
+            Flight.Tick(dt, input, Tactics.BoostMultiplier, Tactics.CanBoost && !HasGrappler, speedLimit);
+            playerRoot.SetPositionAndRotation(Flight.Position, Flight.Rotation);
             AimWorld=gameCamera.ViewportPointToRay(new Vector3((aim.x+1)*.5f,(aim.y+1)*.5f,0)).GetPoint(450);
             foreach(var e in enemies)
             {
