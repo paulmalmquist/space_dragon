@@ -135,7 +135,7 @@ namespace SpaceDragon.Dogfight
             if (OldBoardingMotion) tuning.Boarding.BrakeEarly = false; // Only the encounter-local copy.
             boarding = new BoardingState(tuning.Boarding);
             overheadReach = 0;
-            boardingCamera = new BoardingCameraState { CalmSwing = !OldBoardingMotion };
+            boardingCamera = new BoardingCameraState { CalmSwing = !OldBoardingMotion, CloseFollow = !OldBoardingMotion };
             boardingPlace = new BoardingSuitPlace();
             boardingInput = default;
             boardingKeyHeld = boardingRecall = boardingTriggerHeld = false;
@@ -185,6 +185,61 @@ namespace SpaceDragon.Dogfight
             else if (boardingTriggerHeld) controllerActions.Fire = false;
         }
 
+        void ReadMemberInput(Keyboard k, Mouse mouse, bool launching)
+        {
+            independentBankInput = repairHold = 0;
+            pendingMissile = pendingBreath = RepairSelectorOpen = controllerSelectorOwned = false;
+            if (launching)
+            {
+                // The pointer and throttle were lining up the dragon on the launch frame.
+                pointerActive = false;
+                Flight.CancelHeldBreak();
+                boardingInput = default;
+                return;
+            }
+
+            bool space = k != null && k.spaceKey.isPressed;
+            if (!combatArmed && !space && !boardingKeyHeld && (k == null || !k.bKey.isPressed) &&
+                (mouse == null || (!mouse.leftButton.isPressed && !mouse.middleButton.isPressed)))
+                combatArmed = true;
+            Vector2 steer = Vector2.zero;
+            float throttle = 0;
+            if (k != null && combatArmed)
+            {
+                steer.x = (k.rightArrowKey.isPressed || k.dKey.isPressed ? 1 : 0) -
+                          (k.leftArrowKey.isPressed || k.aKey.isPressed ? 1 : 0);
+                steer.y = (k.upArrowKey.isPressed || k.wKey.isPressed ? 1 : 0) -
+                          (k.downArrowKey.isPressed || k.sKey.isPressed ? 1 : 0);
+                throttle = (k.rKey.isPressed ? 1 : 0) - (k.fKey.isPressed ? 1 : 0);
+            }
+            if (ControllerArmed)
+            {
+                if (controllerActions.Steer != Vector2.zero) steer = controllerActions.Steer;
+                if (controllerActions.Throttle != 0) throttle = controllerActions.Throttle;
+            }
+            if (steer != Vector2.zero) pointerActive = false;
+            else if (combatArmed && pointerActive && !MouseAimMode && pointer.magnitude > .1f)
+                steer = pointer.normalized * Mathf.InverseLerp(.1f, .9f, pointer.magnitude);
+
+            bool work = (combatArmed && space) || (ControllerArmed && controllerActions.Fire);
+            boardingInput = BoardingInput.Piloted(steer, throttle, work, boardingRecall);
+        }
+
+        internal Vector3? MemberDestination
+        {
+            get
+            {
+                if (!FollowingMember) return null;
+                if (CraftRun)
+                {
+                    var target = largeCraft.BoardingTarget(boarding.TargetId);
+                    return target.Position + target.Rotation * target.LatchOffset;
+                }
+                var enemy = BoardingEnemy(boarding.TargetId);
+                return enemy == null ? (Vector3?)null : enemy.Position + enemy.RolePilot.Rotation * boarding.Tuning.LatchOffset;
+            }
+        }
+
         /// <summary>SD-182: the flyer is pulled toward an agile racer once in range (Paul, December 28).</summary>
         bool AgilePull(EnemyView enemy) => (tuning.EnableAgilePull || LargeCraftRequested) && enemy.Combat.Role == EnemyRole.Racer;
 
@@ -202,7 +257,9 @@ namespace SpaceDragon.Dogfight
             if (enemy != null && AgilePull(enemy)) target = target.Value.Pulled();
             int before = boarding.Dismantles;
             string targetId = boarding.TargetId;
+            bool following = FollowingMember;
             boarding.Tick(dt, BoardingDragon.From(Flight), target, boardingInput);
+            if (following && !FollowingMember) pointerActive = false;
             boardingRecall = false;
             if (boarding.Dismantles > before && craft) CraftSabotaged(targetId);
             else if (boarding.Dismantles > before && enemy != null)
@@ -254,12 +311,8 @@ namespace SpaceDragon.Dogfight
                 shown += Vector3.down * ((height * .69f + .065f) * lift);
                 // Ease in on the same rate-limited orbit as the normal follow camera.
                 // Keep the seat below the belly, or above the moving racer's deck.
-                if (CraftRun && boarding.Phase != BoardingPhase.Returning && boarding.Phase != BoardingPhase.Boarding)
-                {
-                    float gap = Vector3.Distance(largeCraft.World(largeCraft.WeakSpot), shown);
-                    if (gap < 78)
-                        seat = largeCraft.Rotation * new Vector3(1.46f, -.91f, 1.83f) * height;
-                }
+                if (overhead)
+                    seat = largeCraft.Rotation * new Vector3(1.46f, -.91f, 1.83f) * height;
                 else if (boarding.Tethered && (boarding.Phase == BoardingPhase.Docking || attached != null))
                     seat = boardingPlace.Rotation * new Vector3(1.47f, .52f, 1.48f) * height;
             }
