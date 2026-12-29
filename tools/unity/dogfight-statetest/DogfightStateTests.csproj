@@ -30,8 +30,8 @@
     <StateTest Include="BreathStateTests;CameraImpactStateTests;ChaseCameraTests;ClawFinisherStateTests;CollisionImpactTests;CombatGeometryTests;ComebackStateTests;ControllerInputTests;EnemyPilotTests;EnemyRoleStateTests;FlightStateTests;HitConfirmStateTests;HomingMissileTests;KillSequenceStateTests;MultiBreathTests;PerfectRollTests;RepairCodeStateTests;RocksWeaponStateTests;RolePilotStateTests;TacticalStateTests;TargetLabelLayoutTests;ThreatBearingTests;WaveStateTests;WingLaserQueryTests;WingmanAttackPoseTests;WingmanStateTests;SmoothMotionTests;PropulsionLookTests;SmoothnessMeterTests;FlightPathTests;FlightSoundMixTests;BoardingStateTests;BoardingSmoothnessTests;BoardingAimTests;BoardingTripTests" />
     <StateClass Include="GooPressure;BoardingTransfer;BoardingClipRoute;LargeCraftState;SabotageStyle;LaserShot;WingMirrorMath;RumbleState;CombatSoundRules" />
     <StateTest Include="GooPressureTests;BoardingTransferTests;BoardingClipRouteTests;LargeCraftStateTests;LargeCraftSabotageTests;AgileCraftPullTests;LaserShotTests;WingMirrorMathTests;RumbleStateTests;CombatSoundRulesTests" />
-    <StateClass Include="CockpitTargeting;CockpitViewState;CabinState;ShieldState;CabinWalk" />
-    <StateTest Include="CockpitTargetingTests;CockpitViewStateTests;CabinStateTests;ShieldStateTests;CabinWalkTests" />
+    <StateClass Include="CockpitTargeting;CockpitViewState;CabinState;ShieldState;CabinWalk;CrewMotion" />
+    <StateTest Include="CockpitTargetingTests;CockpitViewStateTests;CabinStateTests;ShieldStateTests;CabinWalkTests;CrewMotionTests" />
     <Compile Include="@(StateClass->'$(DogfightRuntime)/%(Identity).cs')" Link="Runtime/%(Filename)%(Extension)" />
     <Compile Include="@(StateTest->'$(DogfightTests)/%(Identity).cs')" Link="Tests/%(Filename)%(Extension)" />
     <Compile Include="Shim/*.cs" />

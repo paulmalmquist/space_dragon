@@ -17,7 +17,7 @@ namespace SpaceDragon.Dogfight
         static readonly Vector2 Core = new Vector2(1.1f, 1.8f);
         static readonly Vector3[] Locations =
         {
-            new Vector3(0, Eye, .76f),
+            new Vector3(0, Eye, .53f),
             new Vector3(-1.48f, 1.38f, 2.73f), new Vector3(1.48f, 1.38f, 2.73f),
             new Vector3(-1.48f, 1.38f, 4.83f), new Vector3(1.48f, 1.38f, 4.83f),
             new Vector3(0, 1.46f, 7.65f), new Vector3(1.49f, 1.38f, .91f)
@@ -87,10 +87,10 @@ namespace SpaceDragon.Dogfight
         Vector2 PassPilot(Vector2 goal)
         {
             if (Mathf.Abs(goal.x) > .15f * Mathf.Abs(goal.y) || goal.y == 0) return goal;
-            float room = goal.y > 0 ? 1.5f - Radius - foot.y : foot.y - (2.1f + Radius);
+            float room = goal.y > 0 ? 1.08f - Radius - foot.y : foot.y - (2.1f + Radius);
             float across = .3f + Radius + .018f - Mathf.Abs(foot.x);
             if (room > .7f || room < -.015f || across <= 0) return goal;
-            float lane = Mathf.Abs(foot.x) < .02f && goal.x > .01f ? 1 : foot.x > 0 ? 1 : -1;
+            float lane = goal.y>0 ? -1 : foot.x > 0 ? 1 : -1;
             return new Vector2(lane * across, Mathf.Sign(goal.y) * Mathf.Max(.045f, room - .035f))
                 .normalized * Mathf.Abs(goal.y);
         }
@@ -104,11 +104,13 @@ namespace SpaceDragon.Dogfight
             // The rails continue along the wall to meet the next seat.
             if (p.y >= 2.07f && p.y <= 5.7f)
                 p.x = Mathf.Clamp(p.x, -1.38f + Radius, 1.38f - Radius);
-            PushBox(ref p, 0, 1.8f, .3f, .3f);
+            // Include the pilot pedals and the shield operator beside the hatch.
+            if (p.y<1.28f) p.x=Mathf.Min(p.x,.425f);
+            PushBox(ref p, 0, 1.59f, .3f, .51f);
             // The 20 cm outboard gaps cannot admit the 38 cm footprint.
             float side = p.x < 0 ? -1 : 1;
-            PushBox(ref p, side * 1.275f, 3.9f, .525f, .3f);
-            PushBox(ref p, side * 1.275f, 6, .525f, .3f);
+            PushBox(ref p, side * 1.275f, 3.765f, .525f, .435f);
+            PushBox(ref p, side * 1.275f, 5.81f, .525f, .49f);
             if (p.y < 2.07f) PushBox(ref p, side * 1.59f, Locations[1].z, .21f, .66f);
             if (p.y <= Locations[6].z) p.x = Mathf.Min(p.x, 1.22f - Radius);
             else PushBox(ref p, 1.51f, Locations[6].z, .29f, .4f);
@@ -193,8 +195,9 @@ namespace SpaceDragon.Dogfight
                     p.z = Mathf.Lerp(from.z, to.z, t * t * (3 - 2 * t));
                 }
             }
-            float rise = Mathf.InverseLerp(.93f, 1.39f, p.z);
-            p.y = Mathf.Max(p.y, Mathf.SmoothStep(1.23f, 1.375f, rise));
+            float rise = Mathf.InverseLerp(.93f, 1.36f, p.z);
+            float fall = Mathf.InverseLerp(2.62f, 2.04f, p.z);
+            p.y = Mathf.Max(p.y, Mathf.SmoothStep(1.23f, 1.747f, rise*fall));
             return p;
         }
     }

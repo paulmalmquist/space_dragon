@@ -19,6 +19,12 @@ namespace SpaceDragon.Dogfight
         int focused;
         readonly GameObject root;
         readonly CabinRoom room;
+        readonly CabinCrew crew;
+        bool shieldCut, shieldView;
+        public int CrewCount => crew?.Count ?? 0;
+#if DEVELOPMENT_BUILD || UNITY_EDITOR
+        public string CrewDiagnostics() => crew?.Diagnostics() ?? "{\"people\":[]}";
+#endif
         readonly CockpitRail core;
         readonly Transform[] screens = new Transform[CabinWalk.Stations + 1];
         readonly Texture2D[] glass = new Texture2D[CabinWalk.Stations + 1];
@@ -39,8 +45,21 @@ namespace SpaceDragon.Dogfight
         {
             root = new GameObject("Evenfall / service deck");
             root.SetActive(false);
-            root.transform.position = new Vector3(0,-30000,0);
-            room = new CabinRoom(root.transform);
+            // Keep the isolated room near the origin for sub-mm skinning.
+            root.transform.position = new Vector3(0,-128,0);
+            bool staffed=true;
+#if DEVELOPMENT_BUILD || UNITY_EDITOR
+            staffed=System.Array.IndexOf(System.Environment.GetCommandLineArgs(),"-noCabinCrew")<0;
+#endif
+            room = new CabinRoom(root.transform,staffed);
+            if (staffed)
+            {
+                crew=new CabinCrew(root.transform);
+                LightAt(new Vector3(-.48f,1.88f,.24f),new Color(.94f,.93f,1),2.6f,1.55f);
+                // Recessed light above the shield controls. All the aisle
+                // lamps are behind Maria when she turns to read the screen.
+                LightAt(new Vector3(1.70f,1.82f,.37f),new Color(1,.88f,.79f),1.38f,.47f);
+            }
             LightAt(new Vector3(0,2.18f,3.35f),new Color(1,.82f,.7f),3.6f,1.4f);
             LightAt(new Vector3(0,2.18f,6.2f),new Color(.69f,.85f,1),3.6f,1.5f);
             reactor = LightAt(new Vector3(.74f,1.08f,1.44f),new Color(.25f,.94f,1),1.65f,1);
@@ -59,7 +78,7 @@ namespace SpaceDragon.Dogfight
                 mat.SetColor("_BaseColor",Color.black);
                 mat.SetFloat("_Smoothness",.21f);
                 mat.EnableKeyword("_EMISSION");
-                mat.SetColor("_EmissionColor",Color.white);
+                mat.SetColor("_EmissionColor",Color.white*.75f);
                 mat.SetTexture("_EmissionMap",glass[i] = Standby(i));
                 anchor.gameObject.AddComponent<MeshFilter>().sharedMesh = panel;
                 var surface = anchor.gameObject.AddComponent<MeshRenderer>();
@@ -108,7 +127,8 @@ namespace SpaceDragon.Dogfight
         // Idle screens have independent luminous markings, visible down the aisle.
         static Texture2D Standby(int index)
         {
-            const int w=320, h=200;
+            // Double the panel sampling so tilted rings keep a smooth edge.
+            const int scale=2, w=320*scale, h=200*scale;
             var display = new Texture2D(w,h,TextureFormat.RGBA32,true) {wrapMode=TextureWrapMode.Clamp};
             var pixels = new Color32[w*h];
             Color32 light = CabinLayout.Accent(index);
@@ -116,10 +136,11 @@ namespace SpaceDragon.Dogfight
             for (int y=0; y<h; ++y)
             for (int x=0; x<w; ++x)
             {
-                float dx = x-w*.5f, dy = y-h*.5f;
+                int column=x/scale, row=y/scale;
+                float dx = (x-w*.5f)/scale, dy = (y-h*.5f)/scale;
                 int r = (int)Mathf.Sqrt(dx*dx+dy*dy);
                 int side = Mathf.Abs((int)dx);
-                bool edge = x<6 || y<6 || x>=w-6 || y>=h-6;
+                bool edge = column<6 || row<6 || column>=314 || row>=194;
                 bool glyph;
                 int rise = Mathf.Abs((int)dy);
                 switch (index)
@@ -148,12 +169,17 @@ namespace SpaceDragon.Dogfight
                         glyph = r>=34 && r<38 || Mathf.Abs(side+rise-16)<3 || side<3 && dy>16 && dy<68;
                         break;
                 }
-                bool bright = y>h-18 && y<h-12 && x>15 && x<15+index*32 && (x-15)%32<26 ||
-                    side>108 && side<136 && y>37 && y<146 && y%12<5 && y<108+index*7 ||
-                    r>=57 && r<62 && (dx>4 || dy<0 || dx<-4) || glyph;
-                bool trim = x%20==0 || y%20==0 || (r>69 && r<72) || y<18 && y>13;
-                pixels[y*w+x] = edge ? new Color32(54,77,94,255) : bright ? light :
-                    trim ? dim : new Color32(7,22,34,255);
+                bool bright = row>182 && row<188 && column>15 && column<15+index*32 && (column-15)%32<26 ||
+                    side>108 && side<136 && row>37 && row<146 && row%12<4 && row<108+index*7 ||
+                    r>=57 && r<60 && (dx>4 || dy<0 || dx<-4) || glyph;
+                bool ticks = r>64 && r<70 && Mathf.Abs(Mathf.Sin(32*Mathf.Atan2(dy,dx)))<.14f;
+                bool trim = x%40==0 || y%40==0 || r==72 || row==14 ||
+                    side>105 && side<139 && (row==34 || row==149);
+                Color32 tone = edge ? new Color32(43,61,74,255) : bright || ticks ? light :
+                    trim ? dim : new Color32(8,23,34,255);
+                float gain = (1-.19f*(side/160f))*(.97f+(y%3)*.027f);
+                pixels[y*w+x] = new Color32((byte)Mathf.Min(255,tone.r*gain),
+                    (byte)Mathf.Min(255,tone.g*gain),(byte)Mathf.Min(255,tone.b*gain),255);
             }
             display.SetPixels32(pixels);
             display.Apply(true,true);
@@ -166,7 +192,8 @@ namespace SpaceDragon.Dogfight
             clear = camera.clearFlags;
             flightNear = camera.nearClipPlane;
             root.SetActive(true);
-            position = new Vector3(0,1.32f,.64f);
+            shieldView=false;
+            position = new Vector3(0,1.58f,.53f);
             rotation = Quaternion.Euler(12,78,0);
             lens = 64;
             Walk.Reset();
@@ -178,6 +205,7 @@ namespace SpaceDragon.Dogfight
         {
             leaving = entering = false;
             from = position; fromRotation = rotation; fromLens = lens;
+            shieldCut = crew!=null && shieldView!=(station==6);
             focused = station;
             Walk.Stop();
             targetRotation = station == 0 ? Quaternion.Euler(-Walk.Pitch, Walk.Yaw, 0) : screens[station].localRotation;
@@ -206,7 +234,7 @@ namespace SpaceDragon.Dogfight
             duration = .5f;
         }
 
-        public void Show(Camera camera, float dt, float clock, float hit, bool reduced)
+        public void Show(DogfightEncounter game,Camera camera, float dt, float clock, float hit, bool reduced)
         {
             flightPosition = camera.transform.position;
             flightRotation = camera.transform.rotation;
@@ -218,6 +246,11 @@ namespace SpaceDragon.Dogfight
             elapsed = reduced ? duration : Mathf.Min(elapsed+dt,duration);
             float t = Mathf.SmoothStep(0,1,elapsed/duration);
             Fade = reduced ? 0 : entering ? 1-Mathf.Clamp01(t*3) : leaving ? Mathf.Clamp01(2*t-1) : 0;
+            // The view takes the place of the operator at the shield panel.
+            // Switch only behind the instrument transition, never show two Marias.
+            if (shieldCut && !reduced)
+                Fade=Mathf.Max(Fade,1-Mathf.SmoothStep(0,1,Mathf.InverseLerp(.08f,.44f,Mathf.Abs(t-.5f))));
+            if (t>=.5f) shieldView=focused==6;
             position = t >= 1 ? target : CabinWalk.Transfer(from,target,t);
             rotation = Quaternion.Slerp(fromRotation,targetRotation,t);
             lens = Mathf.Lerp(fromLens,toLens,t);
@@ -226,6 +259,7 @@ namespace SpaceDragon.Dogfight
             camera.transform.SetPositionAndRotation(root.transform.position+position,rotation*Quaternion.Euler(0,0,tilt));
             camera.fieldOfView = 2*Mathf.Atan(Mathf.Tan(lens*.5f*Mathf.Deg2Rad)/fit)*Mathf.Rad2Deg;
             room.Tick(clock,hit);
+            crew?.Tick(game,position,shieldView,dt,clock,reduced);
             reactor.intensity = .44f + .11f*Mathf.Sin(clock*3);
         }
 
@@ -271,6 +305,7 @@ namespace SpaceDragon.Dogfight
 
         public void Dispose()
         {
+            crew?.Dispose();
             room.Dispose();
             core.Dispose();
             for (int i=1; i<=CabinWalk.Stations; i++) { Object.Destroy(glass[i]); Object.Destroy(backlight[i]); }

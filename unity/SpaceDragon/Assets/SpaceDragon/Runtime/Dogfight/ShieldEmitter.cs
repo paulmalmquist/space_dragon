@@ -13,7 +13,9 @@ namespace SpaceDragon.Dogfight
         readonly Transform tray;
         readonly Transform[] hands=new Transform[2];
         readonly Material[] paint=new Material[4];
-        readonly Mesh glove;
+        readonly Mesh glove, pads;
+        readonly Material crystal;
+        readonly Texture2D lens;
         readonly Light glow;
 
         public ShieldEmitter(Transform mount)
@@ -22,6 +24,20 @@ namespace SpaceDragon.Dogfight
             tray.localPosition=new Vector3(0,-.617f,-.16f);
             housing=new CockpitRail(tray,emitter:true);
             for (int i=0;i<tray.childCount;i++) tray.GetChild(i).gameObject.layer=mount.gameObject.layer;
+            // The recessed Tripo wells are 20–27 mm below the control plane.
+            // Fit the flat sensing surface inside their existing silver rims.
+            var pad=Child(tray,"Pressure lenses").gameObject;
+            pads=BuildPads();
+            pad.AddComponent<MeshFilter>().sharedMesh=pads;
+            crystal=Finish("Relay crystal",Color.white);
+            lens=PressureMap();
+            crystal.SetTexture("_BaseMap",lens);
+            crystal.SetTexture("_EmissionMap",lens);
+            crystal.SetFloat("_Metallic",.16f);
+            crystal.SetColor("_EmissionColor",Color.white*.78f);
+            var disk=pad.AddComponent<MeshRenderer>();
+            disk.sharedMaterial=crystal;
+            disk.shadowCastingMode=ShadowCastingMode.Off;
             glove=BuildGlove();
             paint[0]=Finish("Seals",new Color(.086f,.063f,.15f));
             paint[1]=Finish("Amethyst",new Color(.56f,.22f,.92f));
@@ -87,6 +103,62 @@ namespace SpaceDragon.Dogfight
             float power=strength*(reduced ? 1 : 1+.08f*Mathf.Sin(elapsed*7));
             glow.intensity=.18f+power*.58f;
             paint[3].SetColor("_EmissionColor",new Color(.27f,.9f,1)*power*2);
+        }
+
+        static Texture2D PressureMap()
+        {
+            const int n=128;
+            var pixels=new Color32[n*n];
+            for (int i=0;i<n*n;i++)
+            {
+                Vector2 p=new Vector2((i%n+.5f)*2/n-1,(i/n+.5f)*2/n-1);
+                float r=p.magnitude;
+                float core=Mathf.Exp(-r*r*4.8f);
+                float ring=Mathf.Exp(-Mathf.Pow((r-.81f)*44,2));
+                float edge=Mathf.Exp(-Mathf.Pow((r-.98f)*26,2));
+                pixels[i]=Color.Lerp(new Color(.23f,.06f,.44f),new Color(.93f,.62f,1),core)
+                    + new Color(.43f,.52f,.62f)*ring + new Color(.36f,.12f,.46f)*edge;
+            }
+            var tex=new Texture2D(n,n,TextureFormat.RGBA32,true,false) {wrapMode=TextureWrapMode.Clamp};
+            tex.SetPixels32(pixels);
+            tex.Apply(true,true);
+            return tex;
+        }
+
+        static Mesh BuildPads()
+        {
+            const int count=48;
+            var vertices=new List<Vector3>();
+            var uv=new List<Vector2>();
+            var triangles=new List<int>();
+            for (int side=-1;side<=1;side+=2)
+            {
+                var centre=new Vector3(.225f*side,0,.01f);
+                int hub=vertices.Count;
+                vertices.Add(centre+Vector3.up*CrewPost.PadTop);
+                uv.Add(Vector2.one*.5f);
+                for(int ring=0;ring<3;ring++)
+                {
+                    float radius=ring==0 ? .053f : .057f;
+                    float y=ring==0 ? CrewPost.PadTop : ring==1 ? .097f : .065f;
+                    int start=vertices.Count;
+                    for(int i=0;i<count;i++)
+                    {
+                        float a=i*Mathf.PI*2/count;
+                        var radial=new Vector3(Mathf.Cos(a),0,Mathf.Sin(a));
+                        vertices.Add(centre+radial*radius+Vector3.up*y);
+                        uv.Add(Vector2.one*.5f+new Vector2(radial.x,radial.z)*.5f);
+                        int j=start+i,k=start+(i+1)%count;
+                        if (ring==0) triangles.AddRange(new[]{hub,k,j});
+                        else triangles.AddRange(new[]{j-count,k,j,j-count,k-count,k});
+                    }
+                }
+            }
+            var mesh=new Mesh { name="Maria / pressure lenses", vertices=vertices.ToArray(),
+                uv=uv.ToArray(), triangles=triangles.ToArray() };
+            mesh.RecalculateNormals();
+            mesh.UploadMeshData(true);
+            return mesh;
         }
 
         // One bevelled mesh shared by both hands. Four submeshes let the
@@ -158,7 +230,10 @@ namespace SpaceDragon.Dogfight
         public void Dispose()
         {
             housing.Dispose();
-            Object.Destroy(tray.gameObject);
+            if (tray) Object.Destroy(tray.gameObject);
+            Object.Destroy(pads);
+            Object.Destroy(crystal);
+            Object.Destroy(lens);
             Object.Destroy(glove);
             foreach (var m in paint) Object.Destroy(m);
         }

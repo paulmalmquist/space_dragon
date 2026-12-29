@@ -14,24 +14,24 @@ namespace SpaceDragon.Dogfight
     {
         readonly GameObject root;
         readonly Mesh shell, lamps;
+        readonly Mesh contact;
+        readonly Material shade;
+        readonly Texture2D falloff;
         readonly Material alloy, pulse;
-        readonly Texture2D paint, emission;
+        readonly Texture2D paint, grain;
         static readonly int EmissionColor = Shader.PropertyToID("_EmissionColor");
 
-        public CabinRoom(Transform parent)
+        public CabinRoom(Transform parent,bool crew)
         {
             root = new GameObject("Evenfall / chest");
             root.transform.SetParent(parent, false);
             var shader = Shader.Find("Universal Render Pipeline/Lit");
-            alloy = new Material(shader) { name = "Cabin / brushed metal and fabric" };
-            paint = TrimSheet(false);
-            emission = TrimSheet(true);
+            alloy = new Material(Resources.Load<Shader>("CabinPortrait")) { name = "Cabin / brushed metal and fabric" };
+            paint = TrimSheet();
+            grain = Grain();
             alloy.SetTexture("_BaseMap", paint);
-            alloy.SetTexture("_EmissionMap", emission);
-            alloy.SetColor(EmissionColor, Color.white);
-            alloy.EnableKeyword("_EMISSION");
-            alloy.SetFloat("_Metallic", .21f);
-            alloy.SetFloat("_Smoothness", .34f);
+            alloy.SetTexture("_Detail", grain);
+            alloy.SetFloat("_Kind", 4);
 
             pulse = new Material(shader) { name = "Cabin / pulse guides" };
             pulse.SetColor("_BaseColor", Color.black);
@@ -41,10 +41,29 @@ namespace SpaceDragon.Dogfight
 
             var yard = new Shipyard();
             yard.Assemble();
+            if (crew) foreach (var post in CrewPost.Posts) yard.FitSeat(post);
             shell = yard.Frame.Bake("Cabin / five seats and pressure shell");
             lamps = yard.Guides.Bake("Cabin / recessed light guides");
             Mount(shell, alloy);
             Mount(lamps, pulse);
+
+            if (crew)
+            {
+                contact=ContactMesh();
+                falloff=SoftEdge();
+                shade=new Material(Shader.Find("Universal Render Pipeline/Unlit")) { name="Crew / contact shadow" };
+                shade.SetTexture("_BaseMap",falloff);
+                shade.SetColor("_BaseColor",new Color(.01f,.014f,.028f,.70f));
+                shade.SetFloat("_Surface",1);
+                shade.SetFloat("_Blend",0);
+                shade.SetFloat("_ZWrite",0);
+                shade.SetFloat("_SrcBlend",(float)BlendMode.SrcAlpha);
+                shade.SetFloat("_DstBlend",(float)BlendMode.OneMinusSrcAlpha);
+                shade.EnableKeyword("_SURFACE_TYPE_TRANSPARENT");
+                shade.SetOverrideTag("RenderType","Transparent");
+                shade.renderQueue=(int)RenderQueue.Transparent;
+                Mount(contact,shade);
+            }
 
             // Leave the clerestory, windows and spine glazing open to the same
             // infinite sky as the flight view. Borrow the original resources.
@@ -77,11 +96,56 @@ namespace SpaceDragon.Dogfight
         {
             Release(root);
             Release(shell);
+            Release(contact);
+            Release(shade);
+            Release(falloff);
             Release(lamps);
             Release(alloy);
             Release(pulse);
             Release(paint);
-            Release(emission);
+            Release(grain);
+        }
+
+        // Fixed contact patches under each boot and seat insert. One draw
+        // for all five, without a second shadow pass over the skinned meshes.
+        static Mesh ContactMesh()
+        {
+            var v=new List<Vector3>();
+            var uv=new List<Vector2>();
+            var tri=new List<int>();
+            void Patch(Vector3 centre,float w,float d)
+            {
+                int start=v.Count;
+                Vector3 x=Vector3.right*w,z=Vector3.forward*d;
+                v.Add(centre-x-z); v.Add(centre-x+z); v.Add(centre+x+z); v.Add(centre+x-z);
+                uv.Add(Vector2.zero); uv.Add(Vector2.up); uv.Add(Vector2.one); uv.Add(Vector2.right);
+                tri.Add(start); tri.Add(start+1); tri.Add(start+2);
+                tri.Add(start); tri.Add(start+2); tri.Add(start+3);
+            }
+            foreach (var post in CrewPost.Posts)
+            {
+                var p=post.Hip;
+                if (post.Standing) continue;
+                float s=post.Scale;
+                Patch(new Vector3(p.x,post.Pilot ? .495f : post.Id=="luke" ? .525f : .586f,p.z),.206f,.153f);
+                for (int side=-1;side<=1;side+=2)
+                    Patch(new Vector3(p.x+side*.136f*s,post.Step+.002f,p.z-.472f*s),.097f*s,.155f*s);
+                Patch(new Vector3(p.x,.002f,p.z-.493f*s),.388f*s,.285f*s);
+            }
+            return new Mesh { name="Crew / grounded feet",vertices=v.ToArray(),uv=uv.ToArray(),triangles=tri.ToArray() };
+        }
+
+        static Texture2D SoftEdge()
+        {
+            var tex=new Texture2D(32,32,TextureFormat.RGBA32,false);
+            for(int y=0;y<32;y++)
+            for(int x=0;x<32;x++)
+            {
+                float radius=new Vector2(x-15.5f,y-15.5f).magnitude/15.5f;
+                tex.SetPixel(x,y,new Color(1,1,1,1-Mathf.SmoothStep(0,1,radius)));
+            }
+            tex.Apply(false,true);
+            return tex;
         }
 
         static void Release(Object part)
@@ -92,7 +156,6 @@ namespace SpaceDragon.Dogfight
         }
 
         // Strips share the cockpit's blue steel, amber enamel and black rubber.
-        // A separate fill keeps the shaded side readable under a moving sun.
         enum Coat { Gap, Seal, Iron, Blue, Steel, Silver, Bronze, Brass, Rust, Leather, Shell, Gold, White, Pulse }
         static readonly int[] Colours =
         {
@@ -101,12 +164,36 @@ namespace SpaceDragon.Dogfight
         };
 
         const int Strip = 32;
-        static Texture2D TrimSheet(bool lighting)
+        // Mipmapped linear grain. Tangent perturbations and reflectance
+        // variation share one static tile, never screen-space or temporal noise.
+        internal static Texture2D Grain()
+        {
+            const int n=128;
+            var tex = new Texture2D(n,n,TextureFormat.RGBA32,true,true)
+                { name="Cabin / grain", filterMode=FilterMode.Trilinear,anisoLevel=4 };
+            var rng = new System.Random(314159);
+            var texels = new Color32[n*n];
+            var values = new byte[n*n];
+            rng.NextBytes(values);
+            for (int i=0;i<values.Length;i++)
+            {
+                int x=i%n;
+                int row=i-x;
+                int dx=values[row+(x+1)%n]-values[row+(x+n-1)%n];
+                int dy=values[(i+n)%values.Length]-values[(i+values.Length-n)%values.Length];
+                texels[i]=new Color32((byte)(128+dx/2),(byte)(128+dy/2),values[i],255);
+            }
+            tex.SetPixels32(texels);
+            tex.Apply(true,true);
+            return tex;
+        }
+
+        static Texture2D TrimSheet()
         {
             int width = Strip * Colours.Length;
             var texture = new Texture2D(width, Strip, TextureFormat.RGBA32, false)
             {
-                name = lighting ? "Cabin / warm lights" : "Cabin / alloy trim",
+                name = "Cabin / alloy trim",
                 wrapMode = TextureWrapMode.Clamp, filterMode = FilterMode.Bilinear
             };
             var pixels = new Color32[width * Strip];
@@ -125,7 +212,6 @@ namespace SpaceDragon.Dogfight
                         float edge = Mathf.Min(Mathf.Min(x, Strip - 1 - x), Mathf.Min(y, Strip - 1 - y));
                         float grain = ((float)random.NextDouble() - .5f) * .07f;
                         float value = luminous ? 1 : (shade + grain) * (edge < 3 ? .73f : 1);
-                        if (lighting && !luminous) value *= .4f;
                         Color pixel = tint * value;
                         pixel.a = 1;
                         pixels[y * width + i * Strip + x] = pixel;
@@ -246,6 +332,49 @@ namespace SpaceDragon.Dogfight
                     Side(side);
                     Seat(side * 1.05f, 3.6f);
                     Seat(side * 1.05f, 5.7f);
+                }
+            }
+
+            public void FitSeat(CrewPost post)
+            {
+                if (post.Standing) return;
+                float s=post.Scale;
+                Vector3 hip=post.Hip;
+                Vector3 Up(float y) => new Vector3(hip.x,y,hip.z);
+                if (!post.Pilot)
+                {
+                    // Fill the space between the child's back and the adult seat.
+                    float height=post.Id=="luke" ? .5225f : .584f;
+                    float depth=post.Id=="luke" ? .061f : .164f;
+                    Panel(Up(height),X,Z,.359f,.304f,height-.49f,.044f,Coat.Leather,Coat.Steel);
+                    Panel(hip+Y*(.21f*s)+Z*(.16f*s),X,Y,.348f,.65f*s,depth,.048f,Coat.Leather,Coat.Blue);
+                }
+                var step=Up(post.Step)-Z*(.45f*s+.012f);
+                Panel(step, X,Z,.481f*s,.34f*s,.045f,.042f,Coat.Seal,Coat.Steel);
+                for (int i=-1;i<=1;i+=2)
+                {
+                    Vector3 side=step+X*(.155f*s*i);
+                    Box(Coat.Iron,side+Z*.045f-Y*(post.Step*.5f+.018f),.042f,post.Step-.036f,.115f);
+                    for (int j=0;j<3;j++)
+                        Tile(Coat.Brass,side+Y*.001f-Z*((.078f+j*.024f)*s),X*(.047f*s),Z*.005f);
+                }
+
+                // Sloped instrument glass, hinged on two side arms. All sizes
+                // are derived from the same contact frame as the fingers.
+                Vector3 c=post.Centre, a=post.Across,b=post.Slope,n=post.Normal;
+                Panel(c-n*.005f,a,b,.565f*s,.261f*s,.047f*s,.028f*s,Coat.Iron,Coat.Silver);
+                Panel(c-n*.002f,a,b,.524f*s,.222f*s,.018f*s,.017f*s,Coat.Gap,Coat.Steel);
+                for (int i=-1;i<=1;i+=2)
+                {
+                    Vector3 anchor=c+a*(.261f*s*i)-n*(.024f*s);
+                    var bottom=Up(.658f)+a*(.249f*i);
+                    var z=(anchor-bottom).normalized;
+                    var x=Vector3.Cross(z,Y).normalized;
+                    var y=Vector3.Cross(x,z);
+                    Bar(Coat.Iron,(anchor+bottom)*.5f,x*(.019f*s),y*(.026f*s),(anchor-bottom)*.5f);
+                    Bar(Coat.Brass,anchor,a*(.014f*s),b*(.054f*s),n*(.024f*s));
+                    for (int k=0;k<4;k++)
+                        Tile(k==0 ? Coat.Gold : Coat.Blue,anchor+n*(.025f*s)+b*((k-1.5f)*.025f*s),a*(.01f*s),b*(.009f*s));
                 }
             }
 
