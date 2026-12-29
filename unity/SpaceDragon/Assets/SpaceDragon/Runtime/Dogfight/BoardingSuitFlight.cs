@@ -28,7 +28,7 @@ namespace SpaceDragon.Dogfight
 
         // Root pitch and bank come from the flight presentation. In the prone
         // pose local up points along the run and local forward is chest-down.
-        // The skeleton still glides head first with the jets completely off.
+        // The skeleton still glides head first with the engines at idle.
         void PoseTravel(float prone, float thrust, float brake, float yank, float bank, float cradle,
             float extension, float overhead, float deck, bool reduced)
         {
@@ -67,8 +67,8 @@ namespace SpaceDragon.Dogfight
                 Transform thigh = lead ? thighR : thighL, calf = lead ? calfR : calfL, foot = lead ? footR : footL;
                 // Right arm reaches past the visor. The line straightens this
                 // elbow and pulls the shoulder ahead while the free arm trails.
-                Vector3 arm = lead ? up * .95f + outward * (.45f - load * .12f) + ahead * .12f
-                    : -up * .9f + outward * (.36f + load * .28f - bank * .15f) - ahead * .16f;
+                Vector3 arm = lead ? up * .95f + outward * (.60f - load * .22f) + ahead * .12f
+                    : -up * .9f + outward * (.46f + load * .28f - bank * .15f) - ahead * .16f;
                 arm = Vector3.Lerp(arm, outward * .88f + ahead * .46f + up * .12f, brake);
                 arm = Vector3.Lerp(arm, up * .76f + ahead * .38f + outward * .57f, catchRail);
                 float elbow = Mathf.Lerp(lead ? 20 - 16 * load : 21 + 7 * bank, 54, brake);
@@ -78,12 +78,15 @@ namespace SpaceDragon.Dogfight
                 Aim(upper, fore, arm);
                 Bend(fore, hand, (fore.position - upper.position).normalized, bend, Mathf.Lerp(elbow, 34, catchRail));
                 Vector3 fingers = (hand.position - fore.position).normalized;
-                // Roll the forearm as well as the wrist. Projecting a fixed
-                // inward cue avoids a glove flip as the arm crosses the chest.
-                Vector3 palm = Vector3.ProjectOnPlane(ahead - outward * (.2f + brake + .72f * catchRail), fingers).normalized;
+                // Roll outboard to clear the suit. On the reach arm the wrist
+                // flexes the opposite way to the trailing one to fire aft.
+                Vector3 cue = ahead * .55f + outward * .84f;
+                cue = Vector3.Lerp(cue, ahead - outward * 1.2f, brake);
+                cue = Vector3.Lerp(cue, ahead - outward * .92f, catchRail);
+                Vector3 palm = Vector3.ProjectOnPlane(cue, fingers).normalized;
                 Quaternion twist = Quaternion.FromToRotation(Vector3.ProjectOnPlane(-hand.forward, fingers), palm);
                 fore.rotation = Quaternion.Slerp(Quaternion.identity, twist, .65f) * fore.rotation;
-                float bendBack = 58 * brake * flight * Mathf.Deg2Rad;
+                float bendBack = Mathf.Lerp(lead ? -52 : 55, 58, brake) * flight * Mathf.Deg2Rad;
                 Vector3 normal = palm * Mathf.Cos(bendBack) + fingers * Mathf.Sin(bendBack);
                 hand.rotation = Quaternion.LookRotation(-normal, Vector3.Cross(palm, fingers));
                 if (catchRail > 0) CatchGrip(upper, fore, hand, outward, catchRail, reach);
@@ -105,7 +108,7 @@ namespace SpaceDragon.Dogfight
             if (blend < 1)
                 for (int i = 0; i < bone.Length; i++)
                     bone[i].localRotation = Quaternion.Slerp(travelFrom[i], bone[i].localRotation, blend);
-            ShowExhaust(thrust * (1 - brake), brake, bank);
+            ShowExhaust(thrust * (1 - brake), brake, bank, reduced);
         }
 
         // Hips are .48 suit heights under the full-extension bars. Tuck both
@@ -124,9 +127,9 @@ namespace SpaceDragon.Dogfight
             hand.localRotation = Quaternion.Slerp(c, hand.localRotation, weight);
         }
 
-        // One small unlit draw for the four nozzles. Reuse the wing engine's
-        // retained shader and its UV falloff. Geometry and UVs stay allocated.
-        const int Sides = 10, Rings = 5, Jets = 4;
+        // Four nozzles in one dynamic mesh. Two draws for the luminous cores
+        // and softer envelopes, using the retained wing engine's UV falloff.
+        const int Sides = 10, Rings = 7, Jets = 4, LayerSize = Jets * Rings * Sides;
         MeshRenderer exhaustRenderer;
         Mesh exhaust;
         Vector3[] plume;
@@ -136,11 +139,13 @@ namespace SpaceDragon.Dogfight
         {
             var shader = Shader.Find(WingPropulsion.ExhaustShader);
             if (shader == null) return;
-            var material = Own(new Material(shader) { name = "Suit exhaust" });
-            material.SetColor("_Tint", new Color(.35f, 1.2f, 2.2f, .62f));
+            var material = Own(new Material(shader) { name = "Suit exhaust sheath" });
+            material.SetColor("_Tint", new Color(.035f, .52f, 1.85f, .44f));
+            var core = Own(new Material(shader) { name = "Suit nozzle core" });
+            core.SetColor("_Tint", new Color(1.1f, 1.85f, 2.1f, .75f));
             exhaust = Own(new Mesh { name = "Boot and palm jets" });
             exhaust.MarkDynamic();
-            plume = new Vector3[Jets * Rings * Sides];
+            plume = new Vector3[LayerSize * 2];
             circle = new Vector2[Sides];
             var uv = new Vector2[plume.Length];
             var indices = new int[Jets * (Rings - 1) * Sides * 6];
@@ -153,7 +158,9 @@ namespace SpaceDragon.Dogfight
                     for (int r = 0; r < Rings; r++)
                     {
                         int a = (j * Rings + r) * Sides + k;
-                        uv[a] = new Vector2(0, r <= 1 ? 0 : (r - 1) / 3f);
+                        float fade = r <= 1 ? 0 : (r - 1) / (Rings - 2f);
+                        uv[a] = new Vector2(0, fade);
+                        uv[a + LayerSize] = new Vector2(0, fade * fade);
                         if (r == Rings - 1) continue;
                         int b = k + 1 == Sides ? a - k : a + 1;
                         indices[next++] = a; indices[next++] = b; indices[next++] = a + Sides;
@@ -162,32 +169,40 @@ namespace SpaceDragon.Dogfight
             }
             exhaust.vertices = plume;
             exhaust.uv = uv;
-            exhaust.triangles = indices;
+            exhaust.subMeshCount = 2;
+            exhaust.SetTriangles(indices, 0);
+            exhaust.SetTriangles(indices, 1, true, LayerSize);
             var body = new GameObject("Suit propulsion");
             body.transform.SetParent(root, false);
             body.AddComponent<MeshFilter>().sharedMesh = exhaust;
             exhaustRenderer = body.AddComponent<MeshRenderer>();
-            exhaustRenderer.sharedMaterial = material;
+            exhaustRenderer.sharedMaterials = new[] { material, core };
             exhaustRenderer.shadowCastingMode = ShadowCastingMode.Off;
             exhaustRenderer.receiveShadows = false;
             exhaustRenderer.enabled = false;
         }
 
-        void ShowExhaust(float thrust, float brake, float bank)
+        void ShowExhaust(float thrust, float brake, float bank, bool reduced)
         {
             if (exhaustRenderer == null) return;
-            bool burning = headLift * Mathf.Max(Mathf.Max(thrust, brake), Mathf.Abs(bank)) >= .025f;
+            bool burning = headLift > .025f;
             exhaustRenderer.enabled = burning;
             if (!burning) return;
+            // A short ion glow remains on the ports in a coast. Power extends
+            // the boot plumes, braking puts the longer exhaust on the palms.
+            float pulse = reduced ? 1 : 1 + .045f * Mathf.Sin(time * 19) + .025f * Mathf.Sin(time * 31);
             for (int i = 0; i < 2; i++)
             {
-                float steer = (i == 0 ? bank : -bank);
+                float side = i == 0 ? -1 : 1;
+                float steer = -side * bank;
                 Transform boot = i == 0 ? footL : footR, palm = i == 0 ? handL : handR;
                 Vector3 sole = boot.position - (boot.right * .064f + boot.forward * .025f) * height;
-                Vector3 reaction = -root.up + root.right * (bank * .17f) + root.forward * .09f;
-                Jet(i, sole, reaction, .035f, .32f, thrust * (1 - .22f * steer));
-                Jet(i + 2, (i == 0 ? LeftGrip : TetherAnchor) - palm.forward * (.019f * height),
-                    -palm.forward, .018f, .18f, brake + .4f * Mathf.Max(0, steer));
+                Vector3 reaction = -root.up + root.right * (bank * .17f + side * .055f) + root.forward * .12f;
+                float bootPower = (.27f + .73f * thrust) * (1 - .23f * steer) * (1 - .44f * brake);
+                float palmPower = .35f + .45f * thrust + .65f * brake + .29f * Mathf.Max(0, steer);
+                Jet(i, sole, reaction, .049f, .51f * pulse, bootPower);
+                Vector3 port = (i == 0 ? LeftGrip : TetherAnchor) - palm.forward * (.016f * height);
+                Jet(i + 2, port, -palm.forward, .035f, .37f * pulse, palmPower);
             }
             exhaust.vertices = plume;
         }
@@ -204,12 +219,21 @@ namespace SpaceDragon.Dogfight
             for (int i = 0; i < Sides; i++)
             {
                 Vector3 ray = radius * (across * circle[i].x + around * circle[i].y);
-                int k = index * Sides * Rings + i;
-                plume[k] = start;
-                plume[k + Sides] = start + ray * .82f;
-                plume[k + 2 * Sides] = start + flow * (.13f * length) + ray;
-                plume[k + 3 * Sides] = start + flow * (.5f * length) + ray * .62f;
-                plume[k + 4 * Sides] = start + flow * length;
+                int k = index * Rings * Sides + i;
+                // The two coaxial shells narrow, flare and taper continuously
+                // from the same port. The hot stream ends inside the blue gas.
+                for (int layer = 0; layer < 2; layer++, k += LayerSize)
+                {
+                    Vector3 axisLength = flow * (layer == 0 ? length : length * .65f);
+                    Vector3 rim = layer == 0 ? ray : ray * .54f;
+                    plume[k] = start;
+                    plume[k + Sides] = start + rim * .72f;
+                    plume[k + 2 * Sides] = start + axisLength * .10f + rim;
+                    plume[k + 3 * Sides] = start + axisLength * .29f + rim * .58f;
+                    plume[k + 4 * Sides] = start + axisLength * .42f + rim * .73f;
+                    plume[k + 5 * Sides] = start + axisLength * .69f + rim * .36f;
+                    plume[k + 6 * Sides] = start + axisLength;
+                }
             }
         }
     }

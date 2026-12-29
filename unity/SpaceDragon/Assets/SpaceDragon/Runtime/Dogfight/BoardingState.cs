@@ -131,6 +131,9 @@ namespace SpaceDragon.Dogfight
         readonly Dictionary<string, float> progressByTarget = new Dictionary<string, float>();
         Vector3 acceleration, facing = Vector3.forward, dragonVelocity, targetVelocity;
         float phaseTime, runTime, idle, workScale = 1, pull;
+        bool plateReleased;
+        Vector3 ejectionVelocity;
+        public bool ClearingPlate => plateReleased && Phase == BoardingPhase.Returning && phaseTime < .42f;
         bool targetKnown, piloting;
         float pilotYaw, pilotPitch;
 
@@ -186,6 +189,7 @@ namespace SpaceDragon.Dogfight
             Velocity = dragonVelocity = dragon.Velocity; acceleration = Vector3.zero; targetKnown = false;
             facing = dragon.Rotation * Vector3.forward; piloting = false;
             ResetTransfer();
+            plateReleased = false;
             Enter(BoardingPhase.Deploying); runTime = 0; idle = 0; Runs++;
             return true;
         }
@@ -286,12 +290,29 @@ namespace SpaceDragon.Dogfight
                         bool settled = !Tethered || (Velocity - t.Velocity).sqrMagnitude <= maxLatchSpeed * maxLatchSpeed;
                         if (settled && gap.magnitude <= Tuning.LatchDistance) { Enter(BoardingPhase.Dismantling); idle = 0; }
                     }
-                    else Work(dt, input.Work);
+                    else
+                    {
+                        Work(dt, input.Work);
+                        // A successful pressure release pushes the suit clear
+                        // before the return burn. A recall never fires this.
+                        if (UseHatch && Phase == BoardingPhase.Returning && t.HasLatch &&
+                            LargeCraftState.IsBoardingId(t.Id) && SabotageStyle.For(Member) == SabotageStyle.Luna)
+                        {
+                            plateReleased = true;
+                            ejectionVelocity = t.Velocity + t.Rotation * t.LatchOffset.normalized * 3.6f;
+                            desired = ejectionVelocity;
+                        }
+                    }
                     break;
                 }
                 case BoardingPhase.Returning:
                 case BoardingPhase.Boarding:
                 {
+                    if (ClearingPlate)
+                    {
+                        desired = ejectionVelocity;
+                        break;
+                    }
                     Vector3 gap = Gap(ReturnPoint(dragon, dt), dragon.Velocity, dt); float distance = gap.magnitude;
                     float gain = Phase == BoardingPhase.Boarding ? Tuning.BoardGain : Tuning.DockGain;
                     // Never slower than the dragon, so the member always catches up, however hard it boosts.

@@ -36,7 +36,7 @@ A racer jinks too hard to chase. With the pull on, a member sent to a racer is *
 
 | Member | Their way | Work time | Land beat | Stroke | Cues |
 | --- | --- | --- | --- | --- | --- |
-| Luna | Goo in the seams: she pumps sticky goo into the plate's edges, it swells and pops the plate up | 1.44 s (quickest) | 0.45 s | 0.4 s | goo-seam, goo-stretch |
+| Luna | Goo in the seams: she pumps sticky goo into the plate's edges, it swells and pops the plate up | 1.87 s (quickest) | 0.45 s | 0.4 s | goo-seam, goo-stretch |
 | Luke | Lines round the plate: tether lines under its edge, then a yank | 2.04 s | 0.5 s | 0.55 s | tether-lash, line-snap |
 | Paul | Armour and leverage: boots planted, gauntlets in, pry | 2.16 s | 0.55 s | 0.7 s | gauntlet-pry, metal-groan |
 | Maria | A wedge of her block: a sliver of shield under the plate, grown | 2.4 s | 0.5 s | 0.6 s | shield-wedge, shield-hum |
@@ -91,9 +91,15 @@ On the racer the line takes up slack within 70 m. A short burst of closing speed
 
 On return, the suit aims below the moving hatch. Its lights turn cyan and both grips extend. The carriage takes over within 40 cm at less than 3.17 m/s relative speed, centres the suit, draws it in and closes. The dragon's chase view resumes.
 
+### Pumping the pressure lock
+
+Hold **Space** at the armoured panel. Luna braces with her left glove and drives three strokes into the inlet with her right. Each stroke pushes the gel farther around the seam. Releasing the control holds the piston and the existing fill until work resumes or help takes over. The lock swells, the lid ejects sideways and Luna kicks away from the exposed gold core. The dragon still has to finish it. An early recall leaves the cover on.
+
+The carrier uses the Tripo gunship with a new Tripo pressure plate. Both sit on the existing target points. The sealed suits show a hot centre and blue exhaust at each palm and sole. Banking changes the balance between sides and braking redirects power to the palms. Luke’s blue helmet follows his suit paint. On a fast approach his wrist casts a grapnel ahead of the catch. Two wound strands track the slack, load and rewind. Only confirmed tether contact can pull him toward the racer.
+
 ## Not yet
 
-- The member poses are procedural. The goo, gauntlets, wedge and scan still share the pulsing seam cue.
+- The member poses are procedural. The gauntlets, wedge and scan still share the pulsing seam cue.
 - The member doesn't collide with the hull on the way in; a path round the hull is open.
 - Missiles and breath don't hit the large craft yet.
 - Controller cycling (D-pad left and right) is not bound.

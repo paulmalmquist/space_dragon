@@ -76,6 +76,37 @@ namespace SpaceDragon.Dogfight
             return mesh;
         }
 
+        // Packed by tools/tripo/pressure-plate.cjs. Only the large encounter
+        // loads this finish. Keep the animated centre and gasket in front.
+        public void FitPressurePlate(Transform face)
+        {
+            using var input = Open("pressure");
+            if (input.ReadUInt32() != 0x31504453) throw new InvalidDataException("Unknown pressure plate format");
+            var paint = Metal("Tripo / pressure plate", Color.white);
+            var albedo = Own(new Texture2D(2, 2, TextureFormat.RGB24, true, false));
+            if (!albedo.LoadImage(input.ReadBytes(input.ReadInt32()), true)) throw new InvalidDataException("Plate colour");
+            albedo.filterMode = FilterMode.Trilinear;
+            albedo.anisoLevel = 4;
+            paint.SetTexture("_BaseMap", albedo);
+            paint.SetTexture("_EmissionMap", albedo);
+            paint.SetColor("_EmissionColor", Color.white * .5f);
+            paint.EnableKeyword("_EMISSION");
+            var disc = ReadMesh(input, "Tripo / removable plate");
+            int bytes = input.ReadInt32();
+            if (bytes > 0)
+            {
+                var finish = Own(new Texture2D(2, 2, TextureFormat.RGBA32, true, true));
+                if (!finish.LoadImage(input.ReadBytes(bytes), true)) throw new InvalidDataException("Plate finish");
+                paint.SetTexture("_MetallicGlossMap", finish);
+                paint.EnableKeyword("_METALLICSPECGLOSSMAP");
+                paint.SetFloat("_Smoothness", .83f);
+            }
+            var plate = Part(face, disc, paint).transform;
+            float depth = .17f / disc.bounds.size.y;
+            plate.localScale = new Vector3(1.28f, depth, 1.28f);
+            plate.localPosition = Vector3.down * (.032f + depth * disc.bounds.min.y);
+        }
+
         public void Prepare()
         {
             if (panel != null) return;

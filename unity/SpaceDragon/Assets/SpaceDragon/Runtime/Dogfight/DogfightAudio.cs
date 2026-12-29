@@ -28,6 +28,8 @@ namespace SpaceDragon.Dogfight
         readonly Dictionary<string,AudioClip> tones = new Dictionary<string,AudioClip>();
         AudioSource alarmVoice, engineVoice, breathVoice, roarVoice, bedVoice, whooshVoice, fastAirVoice, turbineVoice;
         AudioClip roar, breath, blast, metal, boost, bed, whoosh;
+        readonly AudioClip[] gooPumps = new AudioClip[3];
+        AudioClip gooPop;
         // SD-157: openly licensed recordings in place of the code-made bed and whoosh.
         AudioClip slowAirClip, fastAirClip, turbineClip, rollAirClip, brakeAirClip;
         readonly FlightSoundMix flightMix = new FlightSoundMix();
@@ -125,6 +127,11 @@ namespace SpaceDragon.Dogfight
             tones.Add("launch", WeaponCue("Fallback missile ignition", null, true));
             tones.Add("fire", WeaponCue("Fallback plasma body", null, false));
             tones.Add("repair", Tone("Synthetic completed repair", .35f, 530, 1060, .4f, 3));
+            // Prepare the three valve strokes and plate release once. None of
+            // the synthesis or clip allocation happens during boarding.
+            for (int i = 0; i < gooPumps.Length; i++)
+                gooPumps[i] = Clip("Goo pump " + (i + 1), GooSample(i + 1));
+            gooPop = Clip("Goo pressure release", GooSample(0));
             initialized = true;
         }
         /// <summary>Hand over the recorded flight set (SD-157). Any clip may be null; that layer then stays code-made.</summary>
@@ -376,6 +383,17 @@ namespace SpaceDragon.Dogfight
             Play(tones["repair"], .55f, 1);
         }
 
+        public void PlayGooPump(int stroke)
+        {
+            if (!CanPlay || stroke < 1 || stroke > gooPumps.Length) return;
+            Play(gooPumps[stroke - 1], .34f + .025f * stroke, 1);
+        }
+
+        public void PlayGooPop()
+        {
+            if (CanPlay) Play(gooPop, .59f, 1);
+        }
+
         void Play(AudioClip clip, float volume, float pitch)
         {
             if (clip == null) return;
@@ -450,6 +468,59 @@ namespace SpaceDragon.Dogfight
             if (tones.TryGetValue(key,out AudioClip old)) { synthesized.Remove(old); Destroy(old); }
             tones[key] = clip;
         }
+        // Stroke zero is the rupture. A short compressed-air thump drives a
+        // damped spray of liquid bubbles. Their pitch rises as each collapses.
+        static float[] GooSample(int stroke)
+        {
+            const int rate = DogfightSynth.Rate;
+            bool burst = stroke == 0;
+            uint seed = (uint)(8147 + stroke * 173);
+            var data = DogfightSynth.Thump(burst ? .36f : .25f, burst ? 190 : 325 + 24 * stroke,
+                burst ? 62 : 140, seed, rate, burst ? .52f : .31f);
+            void Bubble(float start, float hz, float level, float decay)
+            {
+                int at = (int)(start * rate);
+                for (int i = at; i < data.Length && i - at < 6 * decay * rate; i++)
+                {
+                    float t = (i - at) / (float)rate;
+                    float weight = Mathf.Min(1, t * 850) * Mathf.Exp(-t / decay);
+                    data[i] += level * weight * Mathf.Sin(2 * Mathf.PI * hz * t * (1 + .13f * t / decay));
+                }
+            }
+            if (burst)
+            {
+                Bubble(.002f, 112, .47f, .032f);
+                Bubble(.009f, 468, .28f, .014f);
+                Bubble(.061f, 227, .19f, .023f);
+                Bubble(.112f, 820, .12f, .012f);
+                Bubble(.178f, 372, .09f, .016f);
+            }
+            else
+            {
+                Bubble(.014f, 186 + stroke * 19, .24f, .022f);
+                Bubble(.062f - .004f * stroke, 535 - stroke * 40, .16f, .014f);
+                Bubble(.108f, 294 + stroke * 34, .20f, .017f);
+                Bubble(.157f + .003f * stroke, 685 + stroke * 29, .10f, .009f);
+            }
+
+            float fast = 0, slow = 0, peak = 0;
+            for (int i = 0; i < data.Length; i++)
+            {
+                seed = unchecked(seed * 1664525u + 1013904223u);
+                float noise = seed / 2147483648f - 1;
+                fast += .46f * (noise - fast);
+                slow += .14f * (noise - slow);
+                float t = i / (float)rate;
+                float vent = burst ? .42f * Mathf.Exp(-24 * t) : .22f * Mathf.Min(1, 35 * t) * Mathf.Exp(-10 * t);
+                data[i] += (fast - slow) * vent;
+                data[i] *= Mathf.Min(1, 900 * t) * Mathf.Min(1, (data.Length - i - 1) / (.02f * rate));
+                peak = Mathf.Max(peak, Mathf.Abs(data[i]));
+            }
+            float gain = .58f / Mathf.Max(peak, .001f);
+            for (int i = 0; i < data.Length; i++) data[i] *= gain;
+            return data;
+        }
+
         AudioClip WeaponCue(string name, AudioClip recording, bool missile)
         {
             const int rate = 48000;
