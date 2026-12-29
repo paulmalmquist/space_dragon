@@ -20,6 +20,7 @@ Shader "SpaceDragon/Dogfight/Near Orbit Atmosphere"
             #pragma fragment Frag
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Lighting.hlsl"
+            float _SDOrbitLegacy;
             CBUFFER_START(UnityPerMaterial)
                 half4 _AtmosphereColor;
                 float _PlanetRadius;
@@ -51,6 +52,20 @@ Shader "SpaceDragon/Dogfight/Near Orbit Atmosphere"
                 half depth = saturate((outerChord - innerChord) / tangent);
                 Light sun = GetMainLight();
                 half day = smoothstep(-.2h, .35h, dot(normalize(input.normalWS), sun.direction));
+                UNITY_BRANCH if (_SDOrbitLegacy < .5)
+                {
+                    // Fade smoothly on both sides of the solid planet's tangent.
+                    // Inward, the line of sight meets the ground sooner. Outward,
+                    // a shorter chord only skims the thinner upper air.
+                    float below = innerChord/tangent;
+                    // The 128 x 64 shell's triangles sit up to 16 m inside the
+                    // ideal sphere. Fade out before that faceted outer silhouette.
+                    half envelope = smoothstep(.29,1.0,outerChord/tangent);
+                    half band = envelope/(1+4*below*below);
+                    half3 blue = lerp(half3(.018h,.105h,.42h),half3(.18h,.48h,.94h),band);
+                    half3 air = lerp(blue,_AtmosphereColor.rgb,.15h)*(.06h+.94h*day);
+                    return half4(air,saturate((.33h*depth*envelope+2.0h*band)*_Density));
+                }
                 half3 tint = lerp(_AtmosphereColor.rgb * .12h, _AtmosphereColor.rgb, day);
                 return half4(tint, depth * _Density);
             }

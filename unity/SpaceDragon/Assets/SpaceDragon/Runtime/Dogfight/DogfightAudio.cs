@@ -31,6 +31,9 @@ namespace SpaceDragon.Dogfight
         // SD-157: openly licensed recordings in place of the code-made bed and whoosh.
         AudioClip slowAirClip, fastAirClip, turbineClip, rollAirClip, brakeAirClip;
         readonly FlightSoundMix flightMix = new FlightSoundMix();
+        // SD-187: recorded lasers, repair and the new fight's cues. Absent or switched off, every call below sounds as before.
+        DogfightCombatSound combat;
+        public DogfightCombatSound Combat => combat;
         bool initialized, optedIn, paused, cautionPlayed, realistic, recordedFlight, wasBraking;
         int nextVoice, rollCount;
         float alarmClock, fireClock, lockClock, hitClock, engineGain, roarGain, bedGain, whooshGain;
@@ -101,6 +104,8 @@ namespace SpaceDragon.Dogfight
         void EnsureInitialized()
         {
             if (initialized) return;
+            combat = GetComponent<DogfightCombatSound>();
+            if (combat == null) combat = gameObject.AddComponent<DogfightCombatSound>();
             for (int i = 0; i < TransientVoices; i++) transients[i] = Voice("Bounded combat voice " + (i+1));
             alarmVoice = Voice("Single prioritized alarm"); alarmVoice.priority = 32;
             engineVoice = Voice("Boost recording loop"); engineVoice.loop = true; engineVoice.priority = 160;
@@ -266,7 +271,9 @@ namespace SpaceDragon.Dogfight
         public void PlayFire()
         {
             if (!CanPlay || fireClock > 0) return;
-            fireClock = .11f; Play(tones["fire"],.68f,1);
+            fireClock = .11f;
+            if (realistic && combat != null && combat.LaserBolt()) return;
+            Play(tones["fire"],.68f,1);
         }
         public void PlayLaunch() { if (CanPlay) Play(tones["launch"],.9f,1); }
         public void PlayExplosion() { if (CanPlay) Play(blast != null ? blast : tones["launch"],1,1); }
@@ -349,8 +356,9 @@ namespace SpaceDragon.Dogfight
         {
             StopAll(); alarm = DogfightAlarm.None; alarmClock = 0;
             fireClock = lockClock = hitClock = 0;
+            if (combat != null) combat.StopAll();
         }
-        public void PlayRepair() { if (CanPlay) Play(tones["repair"],.55f,1); }
+        public void PlayRepair() { if (CanPlay && !(realistic && combat != null && combat.RepairDone())) Play(tones["repair"],.55f,1); }
 
         void Play(AudioClip clip, float volume, float pitch)
         {
