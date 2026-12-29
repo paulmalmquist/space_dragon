@@ -188,6 +188,33 @@ All sound lives in one pack, `unity/SpaceDragon/StoryData/sounds.snd`, made by [
 
 Synthetic stock voices, Apache-2.0 model; nobody was recorded or copied. Lines are in [cfg/lines.json](../../tools/story/cfg/lines.json); [heard.md](../../tools/story/voice-workshop/heard.md) lists lines a speech recognizer found unclear.
 
+### The Hum: revised landing (PROPOSED, SD-189)
+
+Paul, December 29: on landing "It needs to shake and make a loud boom noise". None of these is made yet; they wait for Paul's read of the [revised Day 1](../story/scripts/A1-00R_THE_HUM_DAY_1_REVISED.md). Same rules as the rest of the pack: CC0 or credited recordings, trimmed outside the repo, no raw WAV committed.
+
+| Cue (proposed name) | When | Design | Made | Grade |
+| --- | --- | --- | --- | --- |
+| `boom` (replaces `whump` in scene 1) | The pod hits the yard | Layered, about 2.5 s: 0.9 s of rushing air growing overhead (today's `streak`), a 60 ms gap, then the hit: a sub thump at 35 to 60 Hz, a dirt-and-sod crack with energy at 1 to 3 kHz so it still reads on the Lenovo's small speakers, a short low rumble tail, then dirt pattering down. Peak at −1 dBTP, about 10 dB louder than anything before it in the chapter; the music is already cut at the signal | Not made | — |
+| `houseshake` | Under the boom, 1.5 s | The window buzzing in its frame, a hanging lamp chain, glasses ticking in a cabinet, a creak in the roof, starting 40 ms after the hit and settling | Not made | — |
+| `boxfall`, `framedrop` | The boxes slump and a picture frame drops | A cardboard slump and a light frame on a wooden floor, one take each, timed to the animation | Not made | — |
+| `lightsdip` | The lights dip and come back | A soft electrical tick and a falling then rising buzz from the lamp | Not made | — |
+| `alarm_far`, `dogs_far` | After the boom, through the walls | A car alarm three houses away, low-passed through the wall, stopping after about 8 s; one dog barking, then another farther off | Not made | — |
+| `sprinkler_burst`, `valve` | Dad in the yard | A burst sprinkler line hissing as a little fountain, and a metal valve turning, the fountain sinking to a dribble | Not made | — |
+| Neighbor on the phone | Beat 5 | One stock voice from the voice workshop, muffled behind a fence two houses down | Not made | — |
+| `core_voice` | The Core's first words ("Help." "Pieces." "Stay back." "Stay together." "Pieces return. Calling stops.") | Stage 1 of [his voice](../decisions/2026-12-28-the-dragon-family-size-and-freedom.md#his-voice-cold-then-warm-sd-179): flat, careful, word by word, the Core's hum under it; each word sounding pieced from the family's own | Not made | — |
+| `scout_hum`, `scout_ping` | The gold scout over the yard | A small dull engine with a ringing metallic edge, its pitch steady, and a soft listening ping as its dish turns | Not made | — |
+| `goldset` | The sprinkler's water and Luna's bucket turn gold | A short glassy crackle, like ice forming fast, ending in silence (the water sound stops dead) | Not made | — |
+| `goo_hush` | Luna's goo on the Core | The Core's hum filtered down to almost nothing in about 0.4 s, with a wet splat at the start | Not made | — |
+| `van_pass`, `detector` | The white van rolls past the front window | A slow van engine passing left to right outside the glass, and a faint electronic beep inside it that speeds up, then fades round the corner | Not made | — |
+
+**The shake (camera and controller, PROPOSED):**
+
+- **Camera:** starts on the hit, not before. A strong jolt that fades over 1.4 s: up to 3 cm of movement and 1.5° of tilt at its peak, shaking at about 10 to 14 times a second, then two small aftershocks at 0.6 s and 1.1 s. Nothing in the room moves before the sound.
+- **The room moves too:** the lamp swings, the boxes slump and the frame drops, timed to `houseshake`, so it reads as the house shaking and not only the camera.
+- **Comfort:** a Reduce motion setting cuts the shake to a quarter; the sound stays the same. Following [VR readiness](../engineering/VR_READINESS.md) (R2 and its shake row), the shake goes on the camera rig's presentation layer, never on gameplay's camera pose, so a later VR mode can swap it for haptics and a flash.
+- **Rumble:** on the controller rumble that already exists (Full, Half or Off): the heavy motor at 0.9 for 0.4 s, falling to nothing by 1.2 s.
+- **Check when built:** the boom reads as loud on the Lenovo's own speakers and on headphones; the first line after it ("Something's in the backyard!") is heard clearly; nothing in the frame moves before the sound.
+
 ## First Contact (the opening)
 
 Code: [ContactSound](../../unity/SpaceDragon/Assets/SpaceDragon/Runtime/ContactSound.cs). Eleven cues, opt-in. Since SD-187 seven are recordings in `Runtime/Resources/ContactSound/`, made by [prepare_contact.py](../../tools/sound-workshop/prepare_contact.py) ([credits](../../assets/source/audio/open-contact/README.md)); the rest are made in code at start. `-contactOldSound` keeps them all code-made, to compare.
@@ -232,3 +259,4 @@ The front door has no sounds of its own; its Sound switch turns all game sound o
 - **SALVO (SD-187)** — [Windows results](../reports/2026-12-29-combat-sound/README.md#lenovo) cover the two revised Dogfight recipes, repair and pause handling, Playground and Arena comparison, and the fix for the interrupted driving instruction.
 - **December 29 (SD-187), evening:** Dogfight cockpit warnings, lock tones and the four enemy arrivals recorded (10 cues; the code chimes stay as fallbacks). Town Drive footsteps, doors, belt, engine start and road loops recorded (9 sounds). Listening: [prompt 28](astra/28-new-sounds-on-the-lenovo.md).
 - **December 29 (SD-187), night:** the Town Drive's breeze and air from the credited Flixberry wind. First Contact's room, yard, pod landing and approach, steps and block recorded (7 files, `-contactOldSound` to compare). The Hum's 22 weakest effects swapped in its pack at the same length and loudness. All in [prompt 28](astra/28-new-sounds-on-the-lenovo.md).
+- **December 29 (SD-189):** proposed cues and the camera and controller shake for The Hum's revised landing: the boom, the house shaking, the neighbor's call, the Core's first words, the gold scout, the van. None made; they wait for Paul's read of the [revised Day 1](../story/scripts/A1-00R_THE_HUM_DAY_1_REVISED.md).

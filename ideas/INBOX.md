@@ -2370,3 +2370,12 @@ Paul, the space-dragon channel, 10:05 PM ET:
 > luke and maria have missions where you play as luke primary and maria parry blocks and plays defense, provides powerups and health boosts
 
 SD-188 · CONFIRMED (Luke-and-Maria missions; you play Luke; Maria parries, plays defense, hands out power-ups and health boosts) · Which missions and how the parry works PROPOSED · [Decision](../docs/decisions/2026-12-29-luke-and-maria-missions.md) · [Master list PB-04, PB-05](../docs/plans/MASTER_LIST.md#g12--mommys-block-and-supplies) · Routed: team-ups (Mom and Luke), the party block decision, master list. Builds on SD-140's "she shields him".
+
+## December 29, 2026 · The Hum: the boom, Dad goes alone, and why home isn't safe (SD-189)
+
+Paul, the space-dragon channel, 9:17 AM ET:
+
+> The initial hum day 1 scene needs to change. Upon hitting the backyard ground. It needs to shake and make a loud boom noise. Dad tells the rest of the family (who is more in shock) to stay calm and he’ll go see what happened.
+> He tells the family to stay back and he investigates himself. Pick up from there and fill in the more plausible reaction that arrives at the family gaining their suits and receiving the SOS, accepting the challenge. I would think staying home being too dangerous is better so think through that. Staying home too dangerous and excusing the scavenger hunt is the problem that needs solving. Go
+
+SD-189 · CONFIRMED (the boom and shake on landing; Dad tells the shocked family to stay calm and stay back and investigates alone; home being too dangerous is what justifies the scavenger hunt) · The reasons, beats, lines and state PROPOSED · [Decision](../docs/decisions/2026-12-29-the-hum-why-home-is-unsafe.md) · [Script A1-00R](../docs/story/scripts/A1-00R_THE_HUM_DAY_1_REVISED.md) · [Master list HUM-17 to HUM-19](../docs/plans/MASTER_LIST.md#g1--chapter-one-the-hum) · [Sound list](../docs/plans/SOUND_LIST.md#the-hum-revised-landing-proposed-sd-189) · Routed: chapter 1 and A1-00 (pointers), the parts race decision, scripts index, order of operations. Next: Paul reads the draft; then the voice workshop, a scout model and The Hum's scenes 1 to 10.

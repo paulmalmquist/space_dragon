@@ -52,6 +52,8 @@ By stage 4, the same voice would have said "well done". Here he doesn't know how
 
 ## Practical effects
 
+- **Why they race (SD-189, PROPOSED, December 29):** the [revised Day 1](../story/scripts/A1-00R_THE_HUM_DAY_1_REVISED.md) gives the race its reason: every unclaimed piece hums back to the Core and points the gold scouts at the house, so home is only safe once the pieces are home ([decision](2026-12-29-the-hum-why-home-is-unsafe.md)). The family sees a scout and the van on Day 1 night.
+
 - **V4 and "never add a fail state":** Paul's "before discovered" is a race, and the race's result changes how later missions start; it never ends the game or loses a piece.
 - **Act I order:** the race goes before The Passenger. The Passenger's cart chase still happens: the piece was claimed in the race, then it rolls away when they come back for it.
 - **Town Drive (G3):** the race reuses the prologue's driving and map, so it adds pressure to roads the player already knows.
