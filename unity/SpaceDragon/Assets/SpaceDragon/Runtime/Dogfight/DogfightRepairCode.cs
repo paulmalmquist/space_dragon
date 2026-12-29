@@ -21,7 +21,7 @@ namespace SpaceDragon.Dogfight
             foreach(var key in keyboard.allKeys)
                 if(key.wasPressedThisFrame&&key.name.Length==1&&key.name[0]>='0'&&key.name[0]<='9'&&repairCode.PressDigit(key.name[0]-'0'))
                     if(Tactics.ApplyRepairSpeedBonus(tuning.RepairBonusRemainingMultiplier))
-                    {sound.PlayRepair();Message("Repair boost — remaining time halved");}
+                    {sound.PlayRepair(completed:false);Message("Repair boost — remaining time halved");}
         }
     }
 }

@@ -2,12 +2,17 @@
 # Each quality cycle that changes the game: pick a new code word, move the old one to
 # "earlier", set "since" and replace the list. Plain words, one change a line, at most 12.
 # Rules: docs/plans/quality-loop.md#code-words. Check: dotnet test tools/unity/buildstamp/tests
-code word: PALMETTO
-since: SPANNER
-earlier: SPANNER, LAGOON, RIPPLE, DAYSTAR, GRAVITY, ECLIPSE, UMBRA, TETHER, SKYLIGHT, SUNBEAM, PERIGEE, STARDUST, NOVA, METEOR, HALO, APERTURE, BEACON, ECHO, SOLSTICE, DAYBREAK, SUNRISE, QUASAR, VECTOR, ZENITH, ORBIT, NEBULA, AURORA, PULSAR, COMET
-- Town Drive: 83 Florida houses with porches, tile roofs and planting replace the old boxes.
-- Town Drive: Tripo houses join the neighborhood and 684 sites along the mapped route get detailed homes.
-- Town Drive: Tripo sedans, pickups and vans join traffic and parked cars. Your family minivan stays the same.
-- Town Drive: Drive past flowering hedges, mailboxes, bus shelters and hydrants under a new afternoon sky.
-- Town Drive: Look for worn asphalt, lane markings, sidewalk joints and streetlights on the mapped drive.
-- Town Drive: Use -oldHouses and -oldCars to compare the old street.
+code word: JUMPSTART
+since: CANOPY
+earlier: CANOPY, BEARING, WAYPOINT, SALVO, QUICKSILVER, SPANNER, LAGOON, RIPPLE, DAYSTAR, GRAVITY, ECLIPSE, UMBRA, TETHER, SKYLIGHT, SUNBEAM, PERIGEE, STARDUST, NOVA, METEOR, HALO, APERTURE, BEACON, ECHO, SOLSTICE, DAYBREAK, SUNRISE, QUASAR, VECTOR, ZENITH, ORBIT, NEBULA, AURORA, PULSAR, COMET
+- Dogfight: Press G or F4 to go inside Evenfall. Use F4 if a word needs G.
+- Press 1 to 5 or click a screen. Press 0 to see the cabin again.
+- Use arrows and Space or click. Right click turns things back.
+- 1. Match the hull plates to their sockets. You can also drag them.
+- 2. Connect the blue pipes to repair the engine and refill boost.
+- 3. Turn the three needles to their diamonds to repair the weapons.
+- 4. Boost speed, fire rate or armor. Choose again for balanced power.
+- 5. Line up three rings and press Space to jump 2.4 km ahead.
+- Evenfall flies while you work. You can still take damage.
+- G or F4 returns to your flight view. Tab still opens quick repairs.
+- On a controller press L3 to go inside. Use the bumpers to change stations.
