@@ -140,20 +140,45 @@ namespace UnityEngine
         public Vector3 right => Vector3.right;
         public void SetParent(Transform parent, bool keep) { }
     }
-    public class MonoBehaviour : Object { public readonly Transform transform = new Transform(); }
+    public class MonoBehaviour : Object
+    {
+        public readonly Transform transform = new Transform();
+        GameObject owner;
+        // A component made with `new` gets its own object on first use; AddComponent shares the caller's.
+        public GameObject gameObject
+        {
+            get { if (owner == null) { owner = new GameObject("shim"); owner.Components.Add(this); } return owner; }
+            internal set => owner = value;
+        }
+        public T GetComponent<T>() where T : class
+        {
+            foreach (var component in gameObject.Components) if (component is T match) return match;
+            return null;
+        }
+    }
     public class GameObject
     {
         public static readonly List<AudioSource> Outputs = new List<AudioSource>();
+        public readonly List<object> Components = new List<object>();
         public GameObject(string name) { }
         public bool activeInHierarchy => true;
         public readonly Transform transform = new Transform();
-        public T AddComponent<T>() where T : AudioSource, new()
+        public T AddComponent<T>() where T : new()
         {
-            var source = new T();
-            Outputs.Add(source);
-            return source;
+            var component = new T();
+            if (component is AudioSource source) Outputs.Add(source);
+            if (component is MonoBehaviour behaviour) { behaviour.gameObject = this; Components.Add(behaviour); }
+            return component;
         }
     }
+    public class TextAsset : Object { public byte[] bytes; }
+    public static class Resources
+    {
+        public static readonly Dictionary<string, Object> Files = new Dictionary<string, Object>();
+        public static T Load<T>(string path) where T : Object => Files.TryGetValue(path, out var found) ? found as T : null;
+        public static void UnloadAsset(Object asset) { }
+    }
+    public static class Time { public static float deltaTime = 1 / 60f; }
     public class AudioClip : Object
     {
         public int samples, channels, frequency;

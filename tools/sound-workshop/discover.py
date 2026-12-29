@@ -142,7 +142,7 @@ def main(path):
     lines = [l.strip() for l in open(marker, encoding="utf-8")] if os.path.exists(marker) else []
     asked = [l.split(":", 1)[1].strip() for l in lines if l.startswith("commons:")]
     # "set: <name>" sends a run to assets/source/audio/open-<name>/ and lets "oga:", "oga-page:" and
-    # "kenney:" lines choose OpenGameArt searches, pages and Kenney packs for that set (SD-186 combat set).
+    # "kenney:" lines choose OpenGameArt searches, pages and Kenney packs for that set (SD-187 combat set).
     chosen = [l.split(":", 1)[1].strip() for l in lines if l.startswith("set:")]
     if chosen:
         COMMONS_QUERIES[:] = asked

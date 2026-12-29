@@ -1,0 +1,208 @@
+using System;
+using UnityEngine;
+#if UNITY_STANDALONE_WIN && !UNITY_EDITOR
+// Same binding as DogfightAudio: films record the game mix through FilmVoice.
+using AudioSource = SpaceDragon.FilmVoice;
+using AudioClip = SpaceDragon.FilmSample;
+#endif
+
+namespace SpaceDragon.Dogfight
+{
+    /// <summary>
+    /// The Dogfight combat set (SD-187): recorded and designed cues for the rapid-fire lasers,
+    /// Maria's shield, countermeasures, repair puzzles, warnings, the flyer and the dragon's cabin.
+    /// Every cue is a small PCM file in Resources/DogfightCombat, decoded into a clip at start, so
+    /// films and the player hear the same samples. The fight code calls the hooks below; this class
+    /// keeps no gameplay state and never decides timing, damage or rewards.
+    ///
+    /// It follows its sibling DogfightAudio: silent when sound is off or paused, and ducked while a
+    /// cockpit warning plays. Off with -dogfightOldCombatSound, which restores the earlier sounds.
+    /// </summary>
+    public sealed class DogfightCombatSound : MonoBehaviour
+    {
+        const int TransientVoices = 6;
+        public const string ResourceFolder = "DogfightCombat/";
+        readonly AudioClip[] clips = new AudioClip[(int)CombatCue.Count];
+        readonly AudioSource[] transients = new AudioSource[TransientVoices];
+        readonly float[] transientGains = new float[TransientVoices];
+        AudioSource shieldVoice, thrustVoice, cabinVoice;
+        float shieldGain, shieldTarget, thrustGain, thrustTarget, cabinGain, cabinTarget;
+        float warningClock, swarmClock, warningCloseness, swarmUrgency;
+        bool warningOn, swarmOn, built;
+        int shots, clicks, nextVoice;
+        DogfightAudio host;
+
+        /// <summary>Compare against the earlier sound: -dogfightOldCombatSound on the player's command line.</summary>
+        public static bool TurnedOff
+        {
+            get
+            {
+                try { return Array.IndexOf(Environment.GetCommandLineArgs(), "-dogfightOldCombatSound") >= 0; }
+                catch (Exception) { return false; }
+            }
+        }
+
+        /// <summary>How many of the set's cues loaded. The fight falls back to its earlier sound for any missing one.</summary>
+        public int Loaded { get; private set; }
+        public bool Has(CombatCue cue) => built && clips[(int)cue] != null;
+        bool CanPlay => built && host != null && host.SoundEnabled && !host.IsPaused;
+
+        void Awake()
+        {
+            host = GetComponent<DogfightAudio>();
+            if (TurnedOff) return;
+            for (int i = 0; i < (int)CombatCue.Count; i++)
+            {
+                var cue = (CombatCue)i;
+                var asset = Resources.Load<TextAsset>(ResourceFolder + CombatSoundRules.FileName(cue));
+                if (asset == null) continue;
+                try
+                {
+                    float[] data = CombatSoundRules.Decode(asset.bytes, out int channels, out int rate);
+                    var clip = AudioClip.Create("Combat." + CombatSoundRules.FileName(cue), data.Length / channels, channels, rate, false);
+                    if (clip == null) continue;
+                    clip.SetData(data, 0); clips[i] = clip; Loaded++;
+                }
+                catch (ArgumentException error) { Debug.LogWarning("Dogfight combat sound " + cue + ": " + error.Message); }
+                Resources.UnloadAsset(asset);
+            }
+            for (int i = 0; i < TransientVoices; i++) transients[i] = Voice("Combat voice " + (i + 1), false);
+            shieldVoice = Voice("Shield hum", true); thrustVoice = Voice("Flyer thrust", true); cabinVoice = Voice("Cabin room tone", true);
+            built = true;
+        }
+
+        AudioSource Voice(string name, bool loop)
+        {
+            var node = new GameObject(name); node.transform.SetParent(transform, false);
+#if UNITY_STANDALONE_WIN && !UNITY_EDITOR
+            var source = new FilmVoice(node);
+#else
+            var source = node.AddComponent<AudioSource>();
+#endif
+            source.playOnAwake = false; source.loop = loop; source.spatialBlend = 0; source.dopplerLevel = 0;
+            source.priority = loop ? 150 : 100; source.volume = 0;
+            return source;
+        }
+
+        // ---------- Hooks for the fight code ----------
+
+        /// <summary>One laser bolt. Twin lasers call this once per side; takes alternate left and right.
+        /// Returns false when the set has no laser, so the caller can play its earlier cue.</summary>
+        public bool LaserBolt()
+        {
+            var cue = CombatSoundRules.LaserTake(shots);
+            if (!Has(cue)) return false;
+            if (CanPlay) Play(cue, .62f, CombatSoundRules.LaserPitch(shots));
+            shots++;
+            return true;
+        }
+        /// <summary>A bolt lands. Shielded enemies ring instead of ticking.</summary>
+        public bool LaserImpact(bool shielded) => Try(shielded ? CombatCue.ShieldImpact : CombatCue.LaserImpact, .5f);
+
+        public bool ShieldUp() => Try(CombatCue.ShieldUp, .6f);
+        /// <summary>Maria's shield level from 0 (down) to 1 (full). Call every frame while the shield exists.</summary>
+        public void ShieldHum(float strength) => shieldTarget = CombatSoundRules.ShieldHumLevel(strength);
+        public bool ShieldHit(float strength) => Try(CombatCue.ShieldHit, .4f + .3f * Mathf.Clamp01(strength), .96f + .08f * Mathf.Clamp01(strength));
+        public bool ShieldDown() { shieldTarget = 0; return Try(CombatCue.ShieldDown, .65f); }
+
+        public bool Countermeasure() => Try(CombatCue.Countermeasure, .7f);
+
+        /// <summary>One correct step of a repair puzzle.</summary>
+        public bool RepairClick() => Try(CombatCue.RepairClick, .5f, .97f + .02f * (clicks++ % 3));
+        public bool RepairWrong() => Try(CombatCue.RepairWrong, .5f);
+        public bool RepairDone() => Try(CombatCue.RepairDone, .6f);
+
+        /// <summary>A missile is tracking the dragon; closeness 0 far to 1 about to hit. Off when it's gone.</summary>
+        public void MissileWarning(bool on, float closeness = 0)
+        {
+            if (on && !warningOn) warningClock = 0;
+            warningOn = on && Has(CombatCue.MissileWarning); warningCloseness = closeness;
+        }
+
+        /// <summary>The flyer's suit jets while a family member is outside. Throttle 0 to 1; negative stops them.</summary>
+        public void FlyerThrust(float throttle) => thrustTarget = throttle < 0 ? 0 : CombatSoundRules.FlyerThrustLevel(throttle);
+        public bool FlyerDash() => Try(CombatCue.FlyerDash, .6f);
+        /// <summary>The swarm clock while someone is outside: urgency 0 to 1 speeds the ticks. Off when they're back.</summary>
+        public void SwarmClock(bool on, float urgency = 0) { swarmOn = on && Has(CombatCue.SwarmTick); swarmUrgency = urgency; }
+
+        /// <summary>True in the views from inside the dragon (cockpit, cabin), false in the chase and flyer views.</summary>
+        public void CabinTone(bool inside) => cabinTarget = inside ? CombatSoundRules.CabinToneLevel : 0;
+
+        public bool HyperspaceSpool() => Try(CombatCue.HyperspaceSpool, .7f);
+        public bool HyperspaceJump() => Try(CombatCue.HyperspaceJump, .8f);
+
+        /// <summary>Silence everything at once, as on a loss or a scene change.</summary>
+        public void StopAll()
+        {
+            foreach (var v in transients) if (v != null) v.Stop();
+            foreach (var v in new[] { shieldVoice, thrustVoice, cabinVoice }) if (v != null) { v.Stop(); v.volume = 0; }
+            shieldGain = thrustGain = cabinGain = shieldTarget = thrustTarget = cabinTarget = 0;
+            warningOn = swarmOn = false;
+        }
+
+        // ---------- Mixing ----------
+
+        bool Try(CombatCue cue, float gain, float pitch = 1)
+        {
+            if (!Has(cue)) return false;
+            if (CanPlay) Play(cue, gain, pitch);
+            return true;
+        }
+
+        void Play(CombatCue cue, float gain, float pitch)
+        {
+            int chosen = nextVoice;
+            for (int i = 0; i < TransientVoices; i++)
+            { int candidate = (nextVoice + i) % TransientVoices; if (!transients[candidate].isPlaying) { chosen = candidate; break; } }
+            nextVoice = (chosen + 1) % TransientVoices;
+            var voice = transients[chosen]; voice.Stop(); voice.clip = clips[(int)cue]; voice.pitch = pitch;
+            transientGains[chosen] = Mathf.Clamp01(gain); voice.volume = 0; voice.Play(); UpdateMix();
+        }
+
+        void Update()
+        {
+            if (!built) return;
+            if (!CanPlay)
+            {
+                // Stop rather than queue: nothing stale plays after a pause or with sound off.
+                if (shieldVoice.isPlaying || thrustVoice.isPlaying || cabinVoice.isPlaying || transients[0].isPlaying) StopAll();
+                return;
+            }
+            float dt = Mathf.Min(Time.deltaTime, .25f);
+            shieldGain = Mathf.MoveTowards(shieldGain, shieldTarget, dt * 1.5f);
+            thrustGain = Mathf.MoveTowards(thrustGain, thrustTarget, dt * 2.5f);
+            cabinGain = Mathf.MoveTowards(cabinGain, cabinTarget, dt * .8f);
+            Hold(shieldVoice, CombatCue.ShieldHum, shieldGain);
+            Hold(thrustVoice, CombatCue.FlyerThrust, thrustGain);
+            Hold(cabinVoice, CombatCue.CabinTone, cabinGain);
+            if (shieldVoice.isPlaying) shieldVoice.pitch = CombatSoundRules.ShieldHumPitch((shieldGain - .18f) / .32f);
+            if (thrustVoice.isPlaying) thrustVoice.pitch = CombatSoundRules.FlyerThrustPitch((thrustGain - .12f) / .4f);
+            if (warningOn && (warningClock -= dt) <= 0)
+            { Play(CombatCue.MissileWarning, .45f, 1); warningClock = CombatSoundRules.MissileWarningInterval(warningCloseness); }
+            if (swarmOn && (swarmClock -= dt) <= 0)
+            { Play(CombatCue.SwarmTick, .35f, 1 + .1f * Mathf.Clamp01(swarmUrgency)); swarmClock = CombatSoundRules.SwarmTickInterval(swarmUrgency); }
+            UpdateMix();
+        }
+
+        void Hold(AudioSource voice, CombatCue cue, float gain)
+        {
+            if (gain <= .001f) { if (voice.isPlaying) voice.Stop(); return; }
+            if (!voice.isPlaying && clips[(int)cue] != null) { voice.clip = clips[(int)cue]; voice.volume = 0; voice.Play(); }
+        }
+
+        void UpdateMix()
+        {
+            float sum = shieldGain + thrustGain + cabinGain;
+            for (int i = 0; i < TransientVoices; i++) if (transients[i].isPlaying) sum += transientGains[i];
+            float bus = CombatSoundRules.BusScale(sum, host != null && host.AlarmVoices > 0);
+            for (int i = 0; i < TransientVoices; i++) transients[i].volume = transientGains[i] * bus;
+            shieldVoice.volume = shieldGain * bus; thrustVoice.volume = thrustGain * bus; cabinVoice.volume = cabinGain * bus;
+        }
+
+        void OnDestroy()
+        {
+            StopAll();
+            foreach (var clip in clips) if (clip != null) Destroy(clip);
+        }
+    }
+}
