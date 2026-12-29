@@ -65,9 +65,19 @@ def main(sources_path, folder, listen=False):
             archive = zipfile.ZipFile(io.BytesIO(data))
             entry["members_available"] = [n for n in archive.namelist() if not n.endswith("/")]
             entry["kept"] = []
-            for member in source.get("members", []):
+            members = source.get("members", [])
+            if members == "*":
+                # Every sound in the pack, smallest first, up to 40 MB, so a pack's contents can be auditioned.
+                sounds = sorted((info for info in archive.infolist()
+                                 if os.path.splitext(info.filename)[1].lower() in (".ogg", ".wav", ".mp3", ".flac")
+                                 and "__MACOSX" not in info.filename), key=lambda info: info.file_size)
+                members, budget = [], 40 << 20
+                for info in sounds:
+                    if info.file_size <= budget:
+                        members.append(info.filename); budget -= info.file_size
+            for member in members:
                 blob = archive.read(member)
-                name = source["id"] + "--" + os.path.basename(member)
+                name = source["id"] + "--" + os.path.basename(member).replace(" ", "_")
                 open(os.path.join(folder, name), "wb").write(blob)
                 kept = {"member": member, "file": name, "sha256": hashlib.sha256(blob).hexdigest(), "bytes": len(blob)}
                 copy = listen_copy(folder, name) if listen else None

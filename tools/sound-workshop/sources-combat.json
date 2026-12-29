@@ -1,0 +1,486 @@
+{
+ "note": "The originals the Dogfight combat set is designed from (SD-186). CC0 and public domain only, so the game needs no on-screen credit for them; authors are still listed in the credits file. fetch.py saves each page so the license can be read as the site states it.",
+ "sources": [
+  {
+   "id": "oga-60-cc0-sci-fi-sfx",
+   "source": "OpenGameArt",
+   "page": "https://opengameart.org/content/60-cc0-sci-fi-sfx",
+   "url": "https://opengameart.org/sites/default/files/60-sci-fi-sfx_0.zip",
+   "license": "CC0",
+   "author": "rubberduck",
+   "members": "*"
+  },
+  {
+   "id": "oga-electricity-game-sound-pack-1",
+   "source": "OpenGameArt",
+   "page": "https://opengameart.org/content/electricity-game-sound-pack",
+   "url": "https://opengameart.org/sites/default/files/charge.wav",
+   "license": "CC0",
+   "author": "faxcorp"
+  },
+  {
+   "id": "oga-electricity-game-sound-pack-2",
+   "source": "OpenGameArt",
+   "page": "https://opengameart.org/content/electricity-game-sound-pack",
+   "url": "https://opengameart.org/sites/default/files/chargestart.wav",
+   "license": "CC0",
+   "author": "faxcorp"
+  },
+  {
+   "id": "oga-electricity-game-sound-pack-3",
+   "source": "OpenGameArt",
+   "page": "https://opengameart.org/content/electricity-game-sound-pack",
+   "url": "https://opengameart.org/sites/default/files/crackleelectricityloop.wav",
+   "license": "CC0",
+   "author": "faxcorp"
+  },
+  {
+   "id": "oga-electricity-game-sound-pack-4",
+   "source": "OpenGameArt",
+   "page": "https://opengameart.org/content/electricity-game-sound-pack",
+   "url": "https://opengameart.org/sites/default/files/groundhit.wav",
+   "license": "CC0",
+   "author": "faxcorp"
+  },
+  {
+   "id": "oga-electricity-game-sound-pack-5",
+   "source": "OpenGameArt",
+   "page": "https://opengameart.org/content/electricity-game-sound-pack",
+   "url": "https://opengameart.org/sites/default/files/hit.wav",
+   "license": "CC0",
+   "author": "faxcorp"
+  },
+  {
+   "id": "oga-electricity-game-sound-pack-6",
+   "source": "OpenGameArt",
+   "page": "https://opengameart.org/content/electricity-game-sound-pack",
+   "url": "https://opengameart.org/sites/default/files/powerdown.wav",
+   "license": "CC0",
+   "author": "faxcorp"
+  },
+  {
+   "id": "oga-electricity-game-sound-pack-7",
+   "source": "OpenGameArt",
+   "page": "https://opengameart.org/content/electricity-game-sound-pack",
+   "url": "https://opengameart.org/sites/default/files/powerup.wav",
+   "license": "CC0",
+   "author": "faxcorp"
+  },
+  {
+   "id": "oga-electricity-game-sound-pack-8",
+   "source": "OpenGameArt",
+   "page": "https://opengameart.org/content/electricity-game-sound-pack",
+   "url": "https://opengameart.org/sites/default/files/recharge.wav",
+   "license": "CC0",
+   "author": "faxcorp"
+  },
+  {
+   "id": "oga-electricity-game-sound-pack-9",
+   "source": "OpenGameArt",
+   "page": "https://opengameart.org/content/electricity-game-sound-pack",
+   "url": "https://opengameart.org/sites/default/files/shieldhit.wav",
+   "license": "CC0",
+   "author": "faxcorp"
+  },
+  {
+   "id": "oga-electricity-game-sound-pack-10",
+   "source": "OpenGameArt",
+   "page": "https://opengameart.org/content/electricity-game-sound-pack",
+   "url": "https://opengameart.org/sites/default/files/shieldloop.wav",
+   "license": "CC0",
+   "author": "faxcorp"
+  },
+  {
+   "id": "oga-electricity-game-sound-pack-11",
+   "source": "OpenGameArt",
+   "page": "https://opengameart.org/content/electricity-game-sound-pack",
+   "url": "https://opengameart.org/sites/default/files/snaploop.wav",
+   "license": "CC0",
+   "author": "faxcorp"
+  },
+  {
+   "id": "oga-electricity-game-sound-pack-12",
+   "source": "OpenGameArt",
+   "page": "https://opengameart.org/content/electricity-game-sound-pack",
+   "url": "https://opengameart.org/sites/default/files/teleport_1.wav",
+   "license": "CC0",
+   "author": "faxcorp"
+  },
+  {
+   "id": "oga-electricity-game-sound-pack-13",
+   "source": "OpenGameArt",
+   "page": "https://opengameart.org/content/electricity-game-sound-pack",
+   "url": "https://opengameart.org/sites/default/files/turbo.wav",
+   "license": "CC0",
+   "author": "faxcorp"
+  },
+  {
+   "id": "oga-thruster",
+   "source": "OpenGameArt",
+   "page": "https://opengameart.org/content/thruster",
+   "url": "https://opengameart.org/sites/default/files/space_ship_0.ogg",
+   "license": "CC0",
+   "author": "EZduzziteh"
+  },
+  {
+   "id": "oga-boost-or-launch-or-thruster-sound-ef",
+   "source": "OpenGameArt",
+   "page": "https://opengameart.org/content/boost-or-launch-or-thruster-sound-effect",
+   "url": "https://opengameart.org/sites/default/files/boost_0.mp3",
+   "license": "CC0",
+   "author": "EZduzziteh"
+  },
+  {
+   "id": "oga-short-alarm",
+   "source": "OpenGameArt",
+   "page": "https://opengameart.org/content/short-alarm",
+   "url": "https://opengameart.org/sites/default/files/alarm_0.ogg",
+   "license": "CC0",
+   "author": "yd"
+  },
+  {
+   "id": "oga-underwater-or-space-engine-rumble",
+   "source": "OpenGameArt",
+   "page": "https://opengameart.org/content/underwater-or-space-engine-rumble",
+   "url": "https://opengameart.org/sites/default/files/deep_rumble.ogg",
+   "license": "CC0",
+   "author": "gmason"
+  },
+  {
+   "id": "oga-sci-fi-sounds",
+   "source": "OpenGameArt",
+   "page": "https://opengameart.org/content/sci-fi-sounds",
+   "url": "https://opengameart.org/sites/default/files/sci-fi_sounds.zip",
+   "license": "CC0",
+   "author": "Kenney",
+   "members": "*"
+  },
+  {
+   "id": "oga-interface-sounds",
+   "source": "OpenGameArt",
+   "page": "https://opengameart.org/content/interface-sounds",
+   "url": "https://opengameart.org/sites/default/files/kenney_interfaceSounds.zip",
+   "license": "CC0",
+   "author": "Kenney",
+   "members": "*"
+  },
+  {
+   "id": "oga-50-cc0-sci-fi-sfx",
+   "source": "OpenGameArt",
+   "page": "https://opengameart.org/content/50-cc0-sci-fi-sfx",
+   "url": "https://opengameart.org/sites/default/files/sci-fi-sfx.zip",
+   "license": "CC0",
+   "author": "rubberduck",
+   "members": "*"
+  },
+  {
+   "id": "oga-space-laser",
+   "source": "OpenGameArt",
+   "page": "https://opengameart.org/content/space-laser",
+   "url": "https://opengameart.org/sites/default/files/space%20laser.wav",
+   "license": "CC0",
+   "author": "bart"
+  },
+  {
+   "id": "oga-laser-weapon-burst-fire",
+   "source": "OpenGameArt",
+   "page": "https://opengameart.org/content/laser-weapon-burst-fire",
+   "url": "https://opengameart.org/sites/default/files/burst%20fire_1.mp3",
+   "license": "CC0",
+   "author": "celestialghost8"
+  },
+  {
+   "id": "oga-seamless-energy-emission-loop",
+   "source": "OpenGameArt",
+   "page": "https://opengameart.org/content/seamless-energy-emission-loop",
+   "url": "https://opengameart.org/sites/default/files/movingshield_sound.ogg",
+   "license": "CC0",
+   "author": "zeroisnotnull"
+  },
+  {
+   "id": "oga-space-sound-effects",
+   "source": "OpenGameArt",
+   "page": "https://opengameart.org/content/space-sound-effects",
+   "url": "https://opengameart.org/sites/default/files/SpaceSFX1.zip",
+   "license": "CC0",
+   "author": "messersm",
+   "members": "*"
+  },
+  {
+   "id": "oga-space-shoot-sounds-1",
+   "source": "OpenGameArt",
+   "page": "https://opengameart.org/content/space-shoot-sounds",
+   "url": "https://opengameart.org/sites/default/files/alienshoot1.ogg",
+   "license": "CC0",
+   "author": "Robin Lamb"
+  },
+  {
+   "id": "oga-space-shoot-sounds-2",
+   "source": "OpenGameArt",
+   "page": "https://opengameart.org/content/space-shoot-sounds",
+   "url": "https://opengameart.org/sites/default/files/alienshoot2.ogg",
+   "license": "CC0",
+   "author": "Robin Lamb"
+  },
+  {
+   "id": "oga-pew-laser-fire-sound",
+   "source": "OpenGameArt",
+   "page": "https://opengameart.org/content/pew-laser-fire-sound",
+   "url": "https://opengameart.org/sites/default/files/laserpew_0.ogg",
+   "license": "CC0",
+   "author": "sketcherskt"
+  },
+  {
+   "id": "oga-laser-beam",
+   "source": "OpenGameArt",
+   "page": "https://opengameart.org/content/laser-beam",
+   "url": "https://opengameart.org/sites/default/files/laserbeam.flac",
+   "license": "CC0",
+   "author": "frosty ham"
+  },
+  {
+   "id": "oga-laser-sound-effects-1",
+   "source": "OpenGameArt",
+   "page": "https://opengameart.org/content/laser-sound-effects",
+   "url": "https://opengameart.org/sites/default/files/sfx_laser_1.mp3",
+   "license": "CC0",
+   "author": "EZduzziteh"
+  },
+  {
+   "id": "oga-laser-sound-effects-2",
+   "source": "OpenGameArt",
+   "page": "https://opengameart.org/content/laser-sound-effects",
+   "url": "https://opengameart.org/sites/default/files/sfx_laser_2.mp3",
+   "license": "CC0",
+   "author": "EZduzziteh"
+  },
+  {
+   "id": "oga-laser-sound-effects-3",
+   "source": "OpenGameArt",
+   "page": "https://opengameart.org/content/laser-sound-effects",
+   "url": "https://opengameart.org/sites/default/files/sfx_laser_3.mp3",
+   "license": "CC0",
+   "author": "EZduzziteh"
+  },
+  {
+   "id": "oga-laser-sound-effects-4",
+   "source": "OpenGameArt",
+   "page": "https://opengameart.org/content/laser-sound-effects",
+   "url": "https://opengameart.org/sites/default/files/sfx_laser_4.mp3",
+   "license": "CC0",
+   "author": "EZduzziteh"
+  },
+  {
+   "id": "oga-laser-sound-effects-5",
+   "source": "OpenGameArt",
+   "page": "https://opengameart.org/content/laser-sound-effects",
+   "url": "https://opengameart.org/sites/default/files/sfx_laser_5.mp3",
+   "license": "CC0",
+   "author": "EZduzziteh"
+  },
+  {
+   "id": "oga-laser-sound-effects-6",
+   "source": "OpenGameArt",
+   "page": "https://opengameart.org/content/laser-sound-effects",
+   "url": "https://opengameart.org/sites/default/files/sfx_laser_6.mp3",
+   "license": "CC0",
+   "author": "EZduzziteh"
+  },
+  {
+   "id": "oga-alien-blaster",
+   "source": "OpenGameArt",
+   "page": "https://opengameart.org/content/alien-blaster",
+   "url": "https://opengameart.org/sites/default/files/alien-blaster.wav",
+   "license": "CC0",
+   "author": "cyklon698"
+  },
+  {
+   "id": "oga-space-ship-shield-sounds",
+   "source": "OpenGameArt",
+   "page": "https://opengameart.org/content/space-ship-shield-sounds",
+   "url": "https://opengameart.org/sites/default/files/space%20shield%20sounds.zip",
+   "license": "CC0",
+   "author": "bart",
+   "members": "*"
+  },
+  {
+   "id": "oga-10-impactshield-blocks",
+   "source": "OpenGameArt",
+   "page": "https://opengameart.org/content/10-impactshield-blocks",
+   "url": "https://opengameart.org/sites/default/files/impact_-_starninjas.zip",
+   "license": "CC0",
+   "author": "StarNinjas",
+   "members": "*"
+  },
+  {
+   "id": "oga-machine-shutting-down",
+   "source": "OpenGameArt",
+   "page": "https://opengameart.org/content/machine-shutting-down",
+   "url": "https://opengameart.org/sites/default/files/MachinePowerOff.ogg",
+   "license": "CC0",
+   "author": "Cough-E"
+  },
+  {
+   "id": "oga-flare-ignition",
+   "source": "OpenGameArt",
+   "page": "https://opengameart.org/content/flare-ignition",
+   "url": "https://opengameart.org/sites/default/files/ignition.flac",
+   "license": "CC0",
+   "author": "qubodup"
+  },
+  {
+   "id": "oga-mechanical-sounds-1",
+   "source": "OpenGameArt",
+   "page": "https://opengameart.org/content/mechanical-sounds",
+   "url": "https://opengameart.org/sites/default/files/clank1.wav",
+   "license": "CC0",
+   "author": "BMacZero"
+  },
+  {
+   "id": "oga-mechanical-sounds-2",
+   "source": "OpenGameArt",
+   "page": "https://opengameart.org/content/mechanical-sounds",
+   "url": "https://opengameart.org/sites/default/files/lightclunk1.wav",
+   "license": "CC0",
+   "author": "BMacZero"
+  },
+  {
+   "id": "oga-mechanical-sounds-3",
+   "source": "OpenGameArt",
+   "page": "https://opengameart.org/content/mechanical-sounds",
+   "url": "https://opengameart.org/sites/default/files/lightclunk2.wav",
+   "license": "CC0",
+   "author": "BMacZero"
+  },
+  {
+   "id": "oga-mechanical-sounds-4",
+   "source": "OpenGameArt",
+   "page": "https://opengameart.org/content/mechanical-sounds",
+   "url": "https://opengameart.org/sites/default/files/mechanical1.wav",
+   "license": "CC0",
+   "author": "BMacZero"
+  },
+  {
+   "id": "oga-mechanical-sounds-5",
+   "source": "OpenGameArt",
+   "page": "https://opengameart.org/content/mechanical-sounds",
+   "url": "https://opengameart.org/sites/default/files/mechanical2.wav",
+   "license": "CC0",
+   "author": "BMacZero"
+  },
+  {
+   "id": "oga-mechanical-sounds-6",
+   "source": "OpenGameArt",
+   "page": "https://opengameart.org/content/mechanical-sounds",
+   "url": "https://opengameart.org/sites/default/files/rattle1.wav",
+   "license": "CC0",
+   "author": "BMacZero"
+  },
+  {
+   "id": "oga-mechanical-sounds-7",
+   "source": "OpenGameArt",
+   "page": "https://opengameart.org/content/mechanical-sounds",
+   "url": "https://opengameart.org/sites/default/files/squeakyclick1.wav",
+   "license": "CC0",
+   "author": "BMacZero"
+  },
+  {
+   "id": "oga-mechanical-sounds-8",
+   "source": "OpenGameArt",
+   "page": "https://opengameart.org/content/mechanical-sounds",
+   "url": "https://opengameart.org/sites/default/files/squeakyclick2.wav",
+   "license": "CC0",
+   "author": "BMacZero"
+  },
+  {
+   "id": "oga-mechanical-sounds-9",
+   "source": "OpenGameArt",
+   "page": "https://opengameart.org/content/mechanical-sounds",
+   "url": "https://opengameart.org/sites/default/files/typewriter.wav",
+   "license": "CC0",
+   "author": "BMacZero"
+  },
+  {
+   "id": "oga-zippo-click-sound",
+   "source": "OpenGameArt",
+   "page": "https://opengameart.org/content/zippo-click-sound",
+   "url": "https://opengameart.org/sites/default/files/zipclick.flac",
+   "license": "CC0",
+   "author": "dawith"
+  },
+  {
+   "id": "oga-modern-ringtone-chirptone",
+   "source": "OpenGameArt",
+   "page": "https://opengameart.org/content/modern-ringtone-chirptone",
+   "url": "https://opengameart.org/sites/default/files/chirptone.wav",
+   "license": "CC0",
+   "author": "Zane Little Music"
+  },
+  {
+   "id": "oga-alarm-sound-effect",
+   "source": "OpenGameArt",
+   "page": "https://opengameart.org/content/alarm-sound-effect",
+   "url": "https://opengameart.org/sites/default/files/alarm_2.wav",
+   "license": "CC0",
+   "author": "bonzille"
+  },
+  {
+   "id": "oga-warp-engine-engage-sound",
+   "source": "OpenGameArt",
+   "page": "https://opengameart.org/content/warp-engine-engage-sound",
+   "url": "https://opengameart.org/sites/default/files/warp%20engine%20engage_0-16bit.wav",
+   "license": "CC0",
+   "author": "bart"
+  },
+  {
+   "id": "oga-steam-release-sounds",
+   "source": "OpenGameArt",
+   "page": "https://opengameart.org/content/steam-release-sounds",
+   "url": "https://opengameart.org/sites/default/files/steam_hisses.zip",
+   "license": "CC0",
+   "author": "bart",
+   "members": "*"
+  },
+  {
+   "id": "oga-sfx-plug-in-plug-out",
+   "source": "OpenGameArt",
+   "page": "https://opengameart.org/content/sfx-plug-in-plug-out",
+   "url": "https://opengameart.org/sites/default/files/Plug%20In%2C%20Plug%20Out.zip",
+   "license": "CC0",
+   "author": "CleytonKauffman",
+   "members": "*"
+  },
+  {
+   "id": "oga-power-up-sound-effects-1",
+   "source": "OpenGameArt",
+   "page": "https://opengameart.org/content/power-up-sound-effects",
+   "url": "https://opengameart.org/sites/default/files/power_up_sound_v1_0.ogg",
+   "license": "CC0",
+   "author": "Spring Spring"
+  },
+  {
+   "id": "oga-power-up-sound-effects-2",
+   "source": "OpenGameArt",
+   "page": "https://opengameart.org/content/power-up-sound-effects",
+   "url": "https://opengameart.org/sites/default/files/power_up_sound_v2_0.ogg",
+   "license": "CC0",
+   "author": "Spring Spring"
+  },
+  {
+   "id": "oga-power-up-sound-effects-3",
+   "source": "OpenGameArt",
+   "page": "https://opengameart.org/content/power-up-sound-effects",
+   "url": "https://opengameart.org/sites/default/files/power_up_sound_v3_0.ogg",
+   "license": "CC0",
+   "author": "Spring Spring"
+  },
+  {
+   "id": "commons-mars-laser",
+   "source": "Wikimedia Commons",
+   "page": "https://commons.wikimedia.org/wiki/File:First_acoustic_recording_of_laser_shots_on_Mars.oga",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/3/30/First_acoustic_recording_of_laser_shots_on_Mars.oga?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "license": "Public domain",
+   "author": "NASA/JPL-Caltech/LANL/CNES/CNRS/ISAE-Supaero"
+  }
+ ]
+}
