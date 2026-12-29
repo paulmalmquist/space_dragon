@@ -1,0 +1,1353 @@
+{
+  "faces": {
+    "stamp": {
+      "codeWord": "ROSTER",
+      "commit": "57485a6bb721a4c07693d11de968cb4ba03f4e24"
+    },
+    "frames": 421,
+    "cabinFrames": 407,
+    "pauses": 0,
+    "checks": {
+      "focused": true,
+      "noDeath": true,
+      "cabin": true,
+      "flow": true,
+      "crewPresent": true,
+      "walkCount": true,
+      "noMissingActors": true,
+      "allLogged": true,
+      "allAngles": true,
+      "correctView": true,
+      "headInView": true,
+      "savedStills": true
+    },
+    "walkZ": [
+      0.53,
+      0.53
+    ],
+    "render": {
+      "cabinSamples": 2,
+      "drawCalls": {
+        "median": 156.0,
+        "max": 156
+      },
+      "renderTriangles": {
+        "median": 548806.0,
+        "max": 548806
+      },
+      "textureAllocatedMiB": {
+        "median": 433.9129333496094,
+        "max": 433.9129333496094
+      }
+    }
+  },
+  "inspect": {
+    "stamp": {
+      "codeWord": "ROSTER",
+      "commit": "57485a6bb721a4c07693d11de968cb4ba03f4e24"
+    },
+    "frames": 770,
+    "cabinFrames": 756,
+    "pauses": 0,
+    "checks": {
+      "focused": true,
+      "noDeath": true,
+      "cabin": true,
+      "flow": true,
+      "crewPresent": true,
+      "walkCount": true,
+      "noMissingActors": true,
+      "allLogged": true,
+      "tapsObserved": true,
+      "framedAll": true,
+      "allShots": true,
+      "wideHeadFraming": true,
+      "wideDistance": true,
+      "pairHeadFraming": true,
+      "pairDistance": true,
+      "savedStills": true
+    },
+    "walkZ": [
+      0.53,
+      0.53
+    ],
+    "render": {
+      "cabinSamples": 47,
+      "drawCalls": {
+        "median": 58,
+        "max": 156
+      },
+      "renderTriangles": {
+        "median": 349495,
+        "max": 548806
+      },
+      "textureAllocatedMiB": {
+        "median": 432.9119567871094,
+        "max": 432.9119567871094
+      }
+    },
+    "allWorkInView": {
+      "wide": true,
+      "pair": true
+    },
+    "contacts": {
+      "paul": {
+        "L": {
+          "samples": 467,
+          "touches": 8,
+          "maxMm": 0.008,
+          "p95Mm": 0.0
+        },
+        "R": {
+          "samples": 445,
+          "touches": 10,
+          "maxMm": 0.008,
+          "p95Mm": 0.0
+        }
+      },
+      "maria": {
+        "L": {
+          "samples": 406,
+          "touches": 11,
+          "maxMm": 0.008,
+          "p95Mm": 0.0
+        },
+        "R": {
+          "samples": 394,
+          "touches": 14,
+          "maxMm": 0.008,
+          "p95Mm": 0.0
+        }
+      },
+      "lyla": {
+        "L": {
+          "samples": 491,
+          "touches": 8,
+          "maxMm": 0.008,
+          "p95Mm": 0.0
+        },
+        "R": {
+          "samples": 450,
+          "touches": 11,
+          "maxMm": 0.008,
+          "p95Mm": 0.0
+        }
+      },
+      "luna": {
+        "L": {
+          "samples": 488,
+          "touches": 7,
+          "maxMm": 0.008,
+          "p95Mm": 0.0
+        },
+        "R": {
+          "samples": 445,
+          "touches": 12,
+          "maxMm": 0.008,
+          "p95Mm": 0.0
+        }
+      },
+      "luke": {
+        "L": {
+          "samples": 481,
+          "touches": 9,
+          "maxMm": 0.008,
+          "p95Mm": 0.0
+        },
+        "R": {
+          "samples": 461,
+          "touches": 11,
+          "maxMm": 0.008,
+          "p95Mm": 0.0
+        }
+      }
+    },
+    "motion": {
+      "paul": {
+        "head": {
+          "peakStepMm": 1.165,
+          "frame": 621,
+          "peakAccelerationMps2": 0.801
+        },
+        "left": {
+          "peakStepMm": 7.309,
+          "frame": 129,
+          "peakAccelerationMps2": 4.509
+        },
+        "right": {
+          "peakStepMm": 9.209,
+          "frame": 477,
+          "peakAccelerationMps2": 6.921
+        }
+      },
+      "maria": {
+        "head": {
+          "peakStepMm": 0.915,
+          "frame": 710,
+          "peakAccelerationMps2": 1.596
+        },
+        "left": {
+          "peakStepMm": 7.947,
+          "frame": 214,
+          "peakAccelerationMps2": 5.988
+        },
+        "right": {
+          "peakStepMm": 9.725,
+          "frame": 223,
+          "peakAccelerationMps2": 8.954
+        }
+      },
+      "lyla": {
+        "head": {
+          "peakStepMm": 0.462,
+          "frame": 45,
+          "peakAccelerationMps2": 1.202
+        },
+        "left": {
+          "peakStepMm": 3.903,
+          "frame": 515,
+          "peakAccelerationMps2": 2.613
+        },
+        "right": {
+          "peakStepMm": 4.998,
+          "frame": 25,
+          "peakAccelerationMps2": 3.965
+        }
+      },
+      "luna": {
+        "head": {
+          "peakStepMm": 0.494,
+          "frame": 734,
+          "peakAccelerationMps2": 0.75
+        },
+        "left": {
+          "peakStepMm": 3.489,
+          "frame": 273,
+          "peakAccelerationMps2": 2.094
+        },
+        "right": {
+          "peakStepMm": 5.596,
+          "frame": 105,
+          "peakAccelerationMps2": 4.996
+        }
+      },
+      "luke": {
+        "head": {
+          "peakStepMm": 0.804,
+          "frame": 58,
+          "peakAccelerationMps2": 1.636
+        },
+        "left": {
+          "peakStepMm": 5.805,
+          "frame": 499,
+          "peakAccelerationMps2": 3.962
+        },
+        "right": {
+          "peakStepMm": 6.966,
+          "frame": 327,
+          "peakAccelerationMps2": 5.919
+        }
+      }
+    },
+    "framing": {
+      "pair": {
+        "first": 720,
+        "last": 769,
+        "people": {
+          "paul": {
+            "closest": 0.967,
+            "maxHead": 99.0,
+            "maxWork": 99.0
+          },
+          "maria": {
+            "closest": 1.9882,
+            "maxHead": 99.0,
+            "maxWork": 99.0
+          },
+          "lyla": {
+            "closest": 1.57,
+            "maxHead": 0.6623,
+            "maxWork": 0.8083
+          },
+          "luna": {
+            "closest": 1.5686,
+            "maxHead": 0.6597,
+            "maxWork": 0.814
+          },
+          "luke": {
+            "closest": 3.3927,
+            "maxHead": 0.3305,
+            "maxWork": 0.3305
+          }
+        }
+      },
+      "wide": {
+        "first": 670,
+        "last": 719,
+        "people": {
+          "paul": {
+            "closest": 1.7465,
+            "maxHead": 0.1132,
+            "maxWork": 0.6088
+          },
+          "maria": {
+            "closest": 1.7405,
+            "maxHead": 0.6639,
+            "maxWork": 0.7911
+          },
+          "lyla": {
+            "closest": 3.7539,
+            "maxHead": 0.3764,
+            "maxWork": 0.3893
+          },
+          "luna": {
+            "closest": 3.9948,
+            "maxHead": 0.1769,
+            "maxWork": 0.1769
+          },
+          "luke": {
+            "closest": 5.7739,
+            "maxHead": 0.3436,
+            "maxWork": 0.3607
+          }
+        }
+      }
+    }
+  },
+  "controls": {
+    "stamp": {
+      "codeWord": "ROSTER",
+      "commit": "57485a6bb721a4c07693d11de968cb4ba03f4e24"
+    },
+    "frames": 900,
+    "cabinFrames": 742,
+    "pauses": 33,
+    "checks": {
+      "focused": true,
+      "noDeath": true,
+      "cabin": true,
+      "flow": true,
+      "crewPresent": true,
+      "walkCount": true,
+      "allPanels": true,
+      "pauseFrozen": true,
+      "restarted": true,
+      "crewAfterRestart": true,
+      "noMissingActors": true,
+      "allLogged": true,
+      "mariaHiddenAtShield": true,
+      "pausedStill": true,
+      "savedStills": true
+    },
+    "walkZ": [
+      0.53,
+      0.53
+    ],
+    "render": {
+      "cabinSamples": 18,
+      "drawCalls": {
+        "median": 294.0,
+        "max": 374
+      },
+      "renderTriangles": {
+        "median": 192839.0,
+        "max": 550386
+      },
+      "textureAllocatedMiB": {
+        "median": 433.9129333496094,
+        "max": 433.9129333496094
+      }
+    }
+  },
+  "calm": {
+    "stamp": {
+      "codeWord": "ROSTER",
+      "commit": "57485a6bb721a4c07693d11de968cb4ba03f4e24"
+    },
+    "frames": 1327,
+    "cabinFrames": 1264,
+    "pauses": 0,
+    "checks": {
+      "focused": true,
+      "noDeath": true,
+      "cabin": true,
+      "flow": true,
+      "crewPresent": true,
+      "walkCount": true,
+      "aisle": true,
+      "openedWithE": true,
+      "used": true,
+      "resumed": true,
+      "returned": true,
+      "normalCamera": true,
+      "noMissingActors": true,
+      "allLogged": true,
+      "tapsObserved": true,
+      "framedAll": true,
+      "savedStills": true
+    },
+    "walkZ": [
+      0.399999976,
+      6.32731771
+    ],
+    "render": {
+      "cabinSamples": 88,
+      "drawCalls": {
+        "median": 129.0,
+        "max": 352
+      },
+      "renderTriangles": {
+        "median": 412757.0,
+        "max": 549320
+      },
+      "textureAllocatedMiB": {
+        "median": 432.9119567871094,
+        "max": 433.9129333496094
+      }
+    }
+  },
+  "portraits": {
+    "stamp": {
+      "codeWord": "ROSTER",
+      "commit": "57485a6bb721a4c07693d11de968cb4ba03f4e24"
+    },
+    "frames": 1030,
+    "cabinFrames": 1016,
+    "pauses": 0,
+    "checks": {
+      "focused": true,
+      "noDeath": true,
+      "cabin": true,
+      "flow": true,
+      "crewPresent": true,
+      "walkCount": true,
+      "noMissingActors": true,
+      "allLogged": true,
+      "tapsObserved": true,
+      "framedAll": true,
+      "fullTake": true,
+      "completeAudio": true,
+      "completeVideo": true,
+      "shots": true,
+      "subjectsFramed": true,
+      "lens": true
+    },
+    "walkZ": [
+      0.53,
+      0.53
+    ],
+    "render": {
+      "cabinSamples": 5,
+      "drawCalls": {
+        "median": 67,
+        "max": 75
+      },
+      "renderTriangles": {
+        "median": 427467,
+        "max": 444671
+      },
+      "textureAllocatedMiB": {
+        "median": 432.9119567871094,
+        "max": 432.9119567871094
+      }
+    }
+  },
+  "film": {
+    "stamp": {
+      "codeWord": "ROSTER",
+      "commit": "57485a6bb721a4c07693d11de968cb4ba03f4e24"
+    },
+    "frames": 2100,
+    "cabinFrames": 1970,
+    "pauses": 0,
+    "checks": {
+      "focused": true,
+      "noDeath": true,
+      "cabin": true,
+      "flow": true,
+      "crewPresent": true,
+      "walkCount": true,
+      "aisle": true,
+      "openedWithE": true,
+      "used": true,
+      "resumed": true,
+      "returned": true,
+      "normalCamera": true,
+      "noMissingActors": true,
+      "allLogged": true,
+      "tapsObserved": true,
+      "framedAll": true,
+      "fullTake": true,
+      "completeAudio": true,
+      "completeVideo": true
+    },
+    "walkZ": [
+      0.399999976,
+      6.32731771
+    ],
+    "render": {
+      "cabinSamples": 93,
+      "drawCalls": {
+        "median": 128,
+        "max": 352
+      },
+      "renderTriangles": {
+        "median": 407185,
+        "max": 550114
+      },
+      "textureAllocatedMiB": {
+        "median": 432.9119567871094,
+        "max": 433.9129333496094
+      }
+    },
+    "observer": {
+      "stamp": {
+        "codeWord": "ROSTER",
+        "commit": "57485a6bb721a4c07693d11de968cb4ba03f4e24"
+      },
+      "dll": "b39fd157f3863852fe04732f7bfb8214148f21cd1d85285339fe9396f6663bd9",
+      "gameDll": "3bfb039fdf4ab35fbd6961e1bb103ed229d97836169efd8994a4707f09ba04a8"
+    }
+  },
+  "liveOn": {
+    "stamp": {
+      "codeWord": "ROSTER",
+      "commit": "57485a6bb721a4c07693d11de968cb4ba03f4e24"
+    },
+    "frames": 3599,
+    "cabinFrames": 3414,
+    "pauses": 0,
+    "checks": {
+      "focused": true,
+      "noDeath": true,
+      "cabin": true,
+      "flow": true,
+      "crewPresent": true,
+      "walkCount": true,
+      "aisle": true,
+      "openedWithE": true,
+      "used": true,
+      "resumed": true,
+      "returned": true,
+      "normalCamera": true,
+      "minute": true,
+      "resolution": true,
+      "capped": true,
+      "crewFlag": true
+    },
+    "walkZ": [
+      0.399999976,
+      6.32857847
+    ],
+    "timing": {
+      "wall": 60.003394,
+      "fps": 59.98,
+      "all": {
+        "frames": 3599,
+        "median": 16.6701,
+        "p95": 17.3812,
+        "p99": 17.9263,
+        "max": 38.792,
+        "over33": 1,
+        "over50": 0,
+        "slowest1pctMean": 19.2546
+      },
+      "cabin": {
+        "frames": 3414,
+        "median": 16.6703,
+        "p95": 17.3941,
+        "p99": 17.9263,
+        "max": 38.792,
+        "over33": 1,
+        "over50": 0,
+        "slowest1pctMean": 19.2548
+      },
+      "worst": [
+        [
+          55,
+          38.792,
+          "0"
+        ],
+        [
+          1246,
+          21.7998,
+          "5"
+        ],
+        [
+          2155,
+          20.9634,
+          "0"
+        ],
+        [
+          878,
+          20.7355,
+          "0"
+        ],
+        [
+          2541,
+          20.3746,
+          "0"
+        ]
+      ],
+      "target": false
+    },
+    "entries": [
+      {
+        "frame": 55,
+        "ms": 38.792
+      },
+      {
+        "frame": 2155,
+        "ms": 20.9634
+      }
+    ],
+    "observer": {
+      "stamp": {
+        "codeWord": "ROSTER",
+        "commit": "57485a6bb721a4c07693d11de968cb4ba03f4e24"
+      },
+      "dll": "b39fd157f3863852fe04732f7bfb8214148f21cd1d85285339fe9396f6663bd9",
+      "gameDll": "3bfb039fdf4ab35fbd6961e1bb103ed229d97836169efd8994a4707f09ba04a8"
+    }
+  },
+  "baseFixed": {
+    "stamp": {
+      "codeWord": "ROSTER",
+      "commit": "97ab137df4bd042a53ce68d0b0c1ac913b331288"
+    },
+    "frames": 3600,
+    "cabinFrames": 3415,
+    "pauses": 0,
+    "checks": {
+      "focused": true,
+      "noDeath": true,
+      "cabin": true,
+      "flow": true,
+      "crewPresent": true,
+      "walkCount": true,
+      "aisle": true,
+      "openedWithE": true,
+      "used": true,
+      "resumed": true,
+      "returned": true,
+      "normalCamera": true,
+      "simulatedMinute": true,
+      "resolution": true,
+      "capped": true,
+      "crewFlag": true
+    },
+    "walkZ": [
+      0.399999976,
+      6.32731771
+    ],
+    "timing": {
+      "wall": 60.018596,
+      "fps": 59.981,
+      "all": {
+        "frames": 3600,
+        "median": 16.6703,
+        "p95": 17.4201,
+        "p99": 17.8273,
+        "max": 34.9895,
+        "over33": 1,
+        "over50": 0,
+        "slowest1pctMean": 18.8595
+      },
+      "cabin": {
+        "frames": 3415,
+        "median": 16.6704,
+        "p95": 17.4176,
+        "p99": 17.8273,
+        "max": 34.9895,
+        "over33": 1,
+        "over50": 0,
+        "slowest1pctMean": 18.7965
+      },
+      "worst": [
+        [
+          55,
+          34.9895,
+          "0"
+        ],
+        [
+          1246,
+          22.7737,
+          "5"
+        ],
+        [
+          2025,
+          20.6448,
+          "0"
+        ],
+        [
+          2326,
+          19.9592,
+          "0"
+        ],
+        [
+          1141,
+          18.6272,
+          "0"
+        ]
+      ],
+      "target": false
+    },
+    "entries": [
+      {
+        "frame": 55,
+        "ms": 34.9895
+      },
+      {
+        "frame": 2155,
+        "ms": 16.918
+      }
+    ]
+  },
+  "warmFixed": {
+    "stamp": {
+      "codeWord": "ROSTER",
+      "commit": "805c6658530f9bed40921c2bf4d6d185d54d62ee"
+    },
+    "frames": 3600,
+    "cabinFrames": 3415,
+    "pauses": 0,
+    "checks": {
+      "focused": true,
+      "noDeath": true,
+      "cabin": true,
+      "flow": true,
+      "crewPresent": true,
+      "walkCount": true,
+      "aisle": true,
+      "openedWithE": true,
+      "used": true,
+      "resumed": true,
+      "returned": true,
+      "normalCamera": true,
+      "simulatedMinute": true,
+      "resolution": true,
+      "capped": true,
+      "crewFlag": true
+    },
+    "walkZ": [
+      0.399999976,
+      6.32731771
+    ],
+    "timing": {
+      "wall": 60.0578,
+      "fps": 59.942,
+      "all": {
+        "frames": 3600,
+        "median": 16.6728,
+        "p95": 17.4864,
+        "p99": 18.176,
+        "max": 61.0714,
+        "over33": 1,
+        "over50": 1,
+        "slowest1pctMean": 20.3939
+      },
+      "cabin": {
+        "frames": 3415,
+        "median": 16.6716,
+        "p95": 17.4919,
+        "p99": 18.1832,
+        "max": 61.0714,
+        "over33": 1,
+        "over50": 1,
+        "slowest1pctMean": 20.4506
+      },
+      "worst": [
+        [
+          55,
+          61.0714,
+          "0"
+        ],
+        [
+          57,
+          26.164,
+          "0"
+        ],
+        [
+          1246,
+          21.6107,
+          "5"
+        ],
+        [
+          1328,
+          21.545,
+          "5"
+        ],
+        [
+          3273,
+          21.1767,
+          "0"
+        ]
+      ],
+      "target": false
+    },
+    "entries": [
+      {
+        "frame": 55,
+        "ms": 61.0714
+      },
+      {
+        "frame": 2155,
+        "ms": 20.5797
+      }
+    ]
+  },
+  "warmLive": {
+    "stamp": {
+      "codeWord": "ROSTER",
+      "commit": "805c6658530f9bed40921c2bf4d6d185d54d62ee"
+    },
+    "frames": 3600,
+    "cabinFrames": 3415,
+    "pauses": 0,
+    "checks": {
+      "focused": true,
+      "noDeath": true,
+      "cabin": true,
+      "flow": true,
+      "crewPresent": true,
+      "walkCount": true,
+      "aisle": true,
+      "openedWithE": true,
+      "used": true,
+      "resumed": true,
+      "returned": true,
+      "normalCamera": true,
+      "minute": true,
+      "resolution": true,
+      "capped": true,
+      "crewFlag": true
+    },
+    "walkZ": [
+      0.399999976,
+      6.32797432
+    ],
+    "timing": {
+      "wall": 60.014259,
+      "fps": 59.986,
+      "all": {
+        "frames": 3600,
+        "median": 16.6724,
+        "p95": 17.465,
+        "p99": 18.0812,
+        "max": 30.8244,
+        "over33": 0,
+        "over50": 0,
+        "slowest1pctMean": 19.1126
+      },
+      "cabin": {
+        "frames": 3415,
+        "median": 16.6715,
+        "p95": 17.4623,
+        "p99": 18.0639,
+        "max": 30.8244,
+        "over33": 0,
+        "over50": 0,
+        "slowest1pctMean": 19.1004
+      },
+      "worst": [
+        [
+          55,
+          30.8244,
+          "0"
+        ],
+        [
+          2155,
+          21.9242,
+          "0"
+        ],
+        [
+          1247,
+          21.8309,
+          "5"
+        ],
+        [
+          995,
+          19.2808,
+          "0"
+        ],
+        [
+          1409,
+          19.2545,
+          "0"
+        ]
+      ],
+      "target": true
+    },
+    "entries": [
+      {
+        "frame": 55,
+        "ms": 30.8244
+      },
+      {
+        "frame": 2155,
+        "ms": 21.9242
+      }
+    ]
+  },
+  "warmInspect": {
+    "stamp": {
+      "codeWord": "ROSTER",
+      "commit": "805c6658530f9bed40921c2bf4d6d185d54d62ee"
+    },
+    "frames": 770,
+    "cabinFrames": 756,
+    "pauses": 0,
+    "checks": {
+      "focused": true,
+      "noDeath": true,
+      "cabin": true,
+      "flow": true,
+      "crewPresent": true,
+      "walkCount": true,
+      "noMissingActors": true,
+      "allLogged": true,
+      "tapsObserved": true,
+      "framedAll": true,
+      "allShots": true,
+      "wideHeadFraming": true,
+      "wideDistance": true,
+      "pairHeadFraming": true,
+      "pairDistance": true,
+      "savedStills": true
+    },
+    "walkZ": [
+      0.53,
+      0.53
+    ],
+    "render": {
+      "cabinSamples": 47,
+      "drawCalls": {
+        "median": 58,
+        "max": 156
+      },
+      "renderTriangles": {
+        "median": 349495,
+        "max": 548806
+      },
+      "textureAllocatedMiB": {
+        "median": 433.9129333496094,
+        "max": 433.9129333496094
+      }
+    },
+    "allWorkInView": {
+      "wide": true,
+      "pair": true
+    },
+    "contacts": {
+      "paul": {
+        "L": {
+          "samples": 467,
+          "touches": 8,
+          "maxMm": 0.008,
+          "p95Mm": 0.0
+        },
+        "R": {
+          "samples": 445,
+          "touches": 10,
+          "maxMm": 0.008,
+          "p95Mm": 0.0
+        }
+      },
+      "maria": {
+        "L": {
+          "samples": 406,
+          "touches": 11,
+          "maxMm": 0.008,
+          "p95Mm": 0.0
+        },
+        "R": {
+          "samples": 394,
+          "touches": 14,
+          "maxMm": 0.008,
+          "p95Mm": 0.0
+        }
+      },
+      "lyla": {
+        "L": {
+          "samples": 491,
+          "touches": 8,
+          "maxMm": 0.008,
+          "p95Mm": 0.0
+        },
+        "R": {
+          "samples": 450,
+          "touches": 11,
+          "maxMm": 0.008,
+          "p95Mm": 0.0
+        }
+      },
+      "luna": {
+        "L": {
+          "samples": 488,
+          "touches": 7,
+          "maxMm": 0.008,
+          "p95Mm": 0.0
+        },
+        "R": {
+          "samples": 445,
+          "touches": 12,
+          "maxMm": 0.008,
+          "p95Mm": 0.0
+        }
+      },
+      "luke": {
+        "L": {
+          "samples": 481,
+          "touches": 9,
+          "maxMm": 0.008,
+          "p95Mm": 0.0
+        },
+        "R": {
+          "samples": 461,
+          "touches": 11,
+          "maxMm": 0.008,
+          "p95Mm": 0.0
+        }
+      }
+    },
+    "motion": {
+      "paul": {
+        "head": {
+          "peakStepMm": 1.165,
+          "frame": 621,
+          "peakAccelerationMps2": 0.801
+        },
+        "left": {
+          "peakStepMm": 7.309,
+          "frame": 129,
+          "peakAccelerationMps2": 4.509
+        },
+        "right": {
+          "peakStepMm": 9.209,
+          "frame": 477,
+          "peakAccelerationMps2": 6.921
+        }
+      },
+      "maria": {
+        "head": {
+          "peakStepMm": 0.915,
+          "frame": 710,
+          "peakAccelerationMps2": 1.596
+        },
+        "left": {
+          "peakStepMm": 7.947,
+          "frame": 214,
+          "peakAccelerationMps2": 5.988
+        },
+        "right": {
+          "peakStepMm": 9.725,
+          "frame": 223,
+          "peakAccelerationMps2": 8.954
+        }
+      },
+      "lyla": {
+        "head": {
+          "peakStepMm": 0.462,
+          "frame": 45,
+          "peakAccelerationMps2": 1.202
+        },
+        "left": {
+          "peakStepMm": 3.903,
+          "frame": 515,
+          "peakAccelerationMps2": 2.613
+        },
+        "right": {
+          "peakStepMm": 4.998,
+          "frame": 25,
+          "peakAccelerationMps2": 3.965
+        }
+      },
+      "luna": {
+        "head": {
+          "peakStepMm": 0.494,
+          "frame": 734,
+          "peakAccelerationMps2": 0.75
+        },
+        "left": {
+          "peakStepMm": 3.489,
+          "frame": 273,
+          "peakAccelerationMps2": 2.094
+        },
+        "right": {
+          "peakStepMm": 5.596,
+          "frame": 105,
+          "peakAccelerationMps2": 4.996
+        }
+      },
+      "luke": {
+        "head": {
+          "peakStepMm": 0.804,
+          "frame": 58,
+          "peakAccelerationMps2": 1.636
+        },
+        "left": {
+          "peakStepMm": 5.805,
+          "frame": 499,
+          "peakAccelerationMps2": 3.962
+        },
+        "right": {
+          "peakStepMm": 6.966,
+          "frame": 327,
+          "peakAccelerationMps2": 5.919
+        }
+      }
+    },
+    "framing": {
+      "pair": {
+        "first": 720,
+        "last": 769,
+        "people": {
+          "paul": {
+            "closest": 0.967,
+            "maxHead": 99.0,
+            "maxWork": 99.0
+          },
+          "maria": {
+            "closest": 1.9882,
+            "maxHead": 99.0,
+            "maxWork": 99.0
+          },
+          "lyla": {
+            "closest": 1.57,
+            "maxHead": 0.6623,
+            "maxWork": 0.8083
+          },
+          "luna": {
+            "closest": 1.5686,
+            "maxHead": 0.6597,
+            "maxWork": 0.814
+          },
+          "luke": {
+            "closest": 3.3927,
+            "maxHead": 0.3305,
+            "maxWork": 0.3305
+          }
+        }
+      },
+      "wide": {
+        "first": 670,
+        "last": 719,
+        "people": {
+          "paul": {
+            "closest": 1.7465,
+            "maxHead": 0.1132,
+            "maxWork": 0.6088
+          },
+          "maria": {
+            "closest": 1.7405,
+            "maxHead": 0.6639,
+            "maxWork": 0.7911
+          },
+          "lyla": {
+            "closest": 3.7539,
+            "maxHead": 0.3764,
+            "maxWork": 0.3893
+          },
+          "luna": {
+            "closest": 3.9948,
+            "maxHead": 0.1769,
+            "maxWork": 0.1769
+          },
+          "luke": {
+            "closest": 5.7739,
+            "maxHead": 0.3436,
+            "maxWork": 0.3607
+          }
+        }
+      }
+    },
+    "samePoses": false,
+    "differences": {
+      "matchedFrames": 756,
+      "sameTapsAndVisibility": true,
+      "largestPointDeltaMm": 0.0004915124923727108,
+      "maxGazeVectorDelta": 0
+    }
+  },
+  "repeatFixed": {
+    "stamp": {
+      "codeWord": "ROSTER",
+      "commit": "805c6658530f9bed40921c2bf4d6d185d54d62ee"
+    },
+    "frames": 3600,
+    "cabinFrames": 3415,
+    "pauses": 0,
+    "checks": {
+      "focused": true,
+      "noDeath": true,
+      "cabin": true,
+      "flow": true,
+      "crewPresent": true,
+      "walkCount": true,
+      "aisle": true,
+      "openedWithE": true,
+      "used": true,
+      "resumed": true,
+      "returned": true,
+      "normalCamera": true,
+      "simulatedMinute": true,
+      "resolution": true,
+      "capped": true,
+      "crewFlag": true
+    },
+    "walkZ": [
+      0.399999976,
+      6.32731771
+    ],
+    "timing": {
+      "wall": 60.017925,
+      "fps": 59.982,
+      "all": {
+        "frames": 3600,
+        "median": 16.6776,
+        "p95": 17.6011,
+        "p99": 18.2493,
+        "max": 31.3312,
+        "over33": 0,
+        "over50": 0,
+        "slowest1pctMean": 19.2211
+      },
+      "cabin": {
+        "frames": 3415,
+        "median": 16.6777,
+        "p95": 17.6057,
+        "p99": 18.2583,
+        "max": 31.3312,
+        "over33": 0,
+        "over50": 0,
+        "slowest1pctMean": 19.2371
+      },
+      "worst": [
+        [
+          55,
+          31.3312,
+          "0"
+        ],
+        [
+          2155,
+          22.0033,
+          "0"
+        ],
+        [
+          1246,
+          21.4443,
+          "5"
+        ],
+        [
+          1211,
+          20.563,
+          "0"
+        ],
+        [
+          1099,
+          20.0669,
+          "0"
+        ]
+      ],
+      "target": true
+    },
+    "entries": [
+      {
+        "frame": 55,
+        "ms": 31.3312
+      },
+      {
+        "frame": 2155,
+        "ms": 22.0033
+      }
+    ]
+  },
+  "comparison": {
+    "left": "baseFixed",
+    "right": "warmFixed",
+    "commonFrames": 3600,
+    "settingsDiffer": [],
+    "firstDifferentInput": null,
+    "firstStationDelta": null,
+    "matchedRelease": false,
+    "sameObserver": true,
+    "oppositeCrew": false,
+    "cameraExact": true,
+    "matchedCameras": 3600,
+    "firstCameraDelta": null,
+    "matchedCabinCameras": 3415,
+    "commonCabinFrames": 3415,
+    "maxPositionDeltaMm": 0,
+    "maxOrientationDeltaDeg": 0,
+    "maxFovDeltaDeg": 0,
+    "revisions": true,
+    "newMinusOldMs": {
+      "median": 0.0025,
+      "p95": 0.0663,
+      "p99": 0.3487,
+      "max": 26.0819,
+      "slowest1pctMean": 1.5344
+    },
+    "newMinusOldCabinMs": {
+      "median": 0.0012,
+      "p95": 0.0743,
+      "p99": 0.3559,
+      "max": 26.0819,
+      "slowest1pctMean": 1.6541
+    },
+    "comparable": true
+  },
+  "repeatComparison": {
+    "left": "baseFixed",
+    "right": "repeatFixed",
+    "commonFrames": 3600,
+    "settingsDiffer": [],
+    "firstDifferentInput": null,
+    "firstStationDelta": null,
+    "matchedRelease": false,
+    "sameObserver": true,
+    "oppositeCrew": false,
+    "cameraExact": true,
+    "matchedCameras": 3600,
+    "firstCameraDelta": null,
+    "matchedCabinCameras": 3415,
+    "commonCabinFrames": 3415,
+    "maxPositionDeltaMm": 0,
+    "maxOrientationDeltaDeg": 0,
+    "maxFovDeltaDeg": 0,
+    "revisions": true,
+    "newMinusOldMs": {
+      "median": 0.0073,
+      "p95": 0.181,
+      "p99": 0.422,
+      "max": -3.6583,
+      "slowest1pctMean": 0.3616
+    },
+    "newMinusOldCabinMs": {
+      "median": 0.0073,
+      "p95": 0.1881,
+      "p99": 0.431,
+      "max": -3.6583,
+      "slowest1pctMean": 0.4406
+    },
+    "comparable": true
+  },
+  "old": {
+    "stamp": {
+      "codeWord": "ROSTER",
+      "commit": "97ab137df4bd042a53ce68d0b0c1ac913b331288"
+    },
+    "dll": "9a8f93c2659e747cfdaa1d814aa1b2a69e7bcd25f5556c843895246aca0be111",
+    "gameDll": "10fe5fbe5befe76f4d11bd0b4bc797842350c3584fea2e17c064507b21b95479"
+  },
+  "new": {
+    "stamp": {
+      "codeWord": "ROSTER",
+      "commit": "805c6658530f9bed40921c2bf4d6d185d54d62ee"
+    },
+    "dll": "9a8f93c2659e747cfdaa1d814aa1b2a69e7bcd25f5556c843895246aca0be111",
+    "gameDll": "db6d7c3135078b135dec97f904939fd6e3f558b7471861e94f9b9d6479dfe7a4"
+  },
+  "portraits/crew-portraits.mp4": "b1c0195e3086e74495f0a1149b4886f9d5c14f1a590e79aec387839bd273a6d6",
+  "ROSTER.mp4": "53391b7b0962df4fafb8ca653ffb89e6363b3486c66a9897203803a36c577c59"
+}
