@@ -106,6 +106,7 @@ namespace SpaceDragon.FirstContact
         public void Show(float distance)
         {
             front = distance;
+            wearer.FitCollar(distance / reach);
             const float hot = .055f;
             bool whole = distance >= reach;
             const MeshUpdateFlags quiet = MeshUpdateFlags.DontRecalculateBounds | MeshUpdateFlags.DontValidateIndices | MeshUpdateFlags.DontNotifyMeshUsers;

@@ -9,7 +9,8 @@ import unittest
 
 DATA = Path(__file__).resolve().parents[1] / 'unity/SpaceDragon/StoryData'
 SHAPES = set('PP FF TH DD KK CH SS NN RR aa E I O U jaw funnel smile frown '
-             'blinkL blinkR wide squint browUp browDown browSad'.split())
+             'blinkL blinkR wide squint browUp browDown browSad '
+             'lookLeft lookRight lookUp lookDown suitFit'.split())
 
 
 class Packed(BytesIO):

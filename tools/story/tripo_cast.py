@@ -12,6 +12,7 @@ from pathlib import Path
 import numpy as np
 
 import sdm
+import tripo_collar
 import tripo_expressions
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -280,6 +281,8 @@ def serialize(name, skeleton, mesh, shapes):
     def packed(vec):
         return np.rint(np.clip(vec, -1, 1) * 127).astype('i1').tobytes()
 
+    keep = fit_collar(name, skeleton, mesh)
+    keep = tripo_collar.seal(name, skeleton, mesh, shapes, keep)
     v, weights, faces = mesh['v'], mesh['weights'], mesh['faces']
     assert len(v) < 65536 and np.all(np.isfinite(v))
     assert faces.min() >= 0 and faces.max() < len(v)
@@ -288,7 +291,6 @@ def serialize(name, skeleton, mesh, shapes):
     amount = np.take_along_axis(weights, indices, axis=1)
     amount = np.rint(255 * amount / amount.sum(axis=1, keepdims=True)).astype(int)
     amount[:, 0] += 255 - amount.sum(axis=1)
-    keep = fit_collar(name, skeleton, mesh)
     n, t = surface(mesh)
     bones = skeleton['bones']
     out = [b'SDM3', struct.pack('<i', len(bones))]

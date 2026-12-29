@@ -193,6 +193,12 @@ namespace SpaceDragon.FirstContact
             var wrist = paul.Bone("R Hand");
             var rotation = wrist.rotation * Quaternion.Inverse(remoteGrip);
             remote.SetPositionAndRotation(wrist.position + rotation * remoteSeat, rotation);
+            // The seated clip was recorded at a table. Support the free hand
+            // on his own leg as he leans forward to press the button.
+            Vector3 hip = paul.Bone("L Thigh").position, knee = paul.Bone("L Calf").position;
+            paul.left.To(Vector3.Lerp(hip, knee, .68f) + Vector3.up * .108f);
+            paul.left.hand = paul.HandTurn(true, (knee - hip).normalized - Vector3.up * .14f, Vector3.down);
+            paul.left.gripGoal = .18f;
         }
 
         private void ReleaseRemote()
@@ -203,6 +209,8 @@ namespace SpaceDragon.FirstContact
             remoteLight.SetColor("_EmissionColor", Color.black);
             paul.right.gripGoal = 0;
             paul.right.Rest();
+            paul.left.gripGoal = 0;
+            paul.left.Rest();
         }
 
         // ---- light -------------------------------------------------------------------
@@ -453,16 +461,28 @@ namespace SpaceDragon.FirstContact
             light.Add(film);
             voice.Hold("signal", .7f, .15f);
             luke.Play("m.idle2", .5f);
-            foreach (var one in cast.all) { one.Feel("smile", 0); one.Feel("browUp", .5f); one.Feel("wide", .35f); }
+            void Notice(StoryRig actor, float lift)
+            {
+                actor.Feel("smile", 0); actor.Feel("browUp", lift); actor.Feel("wide", lift * .82f);
+            }
+            Notice(luke, .84f);
+            After(.11f, () => Notice(paul, .49f));
+            After(.18f, () => Notice(maria, .44f));
+            After(.32f, () => Notice(luna, .68f));
+            After(.45f, () => Notice(lyla, .59f));
             AllWatch(() => Screen0);
             // Hold the signal full in the frame over the packing cartons.
             Push(new View(new Vector3(-3.82f, 1.36f, 1.68f), Screen0, 22), new View(new Vector3(-3.39f, 1.41f, 1.86f), Screen0, 19), 3, .8f);
             HoldRemote();
             yield return Wait(2.1f);
+            paul.Feel("browUp", 0); paul.Feel("browDown", .52f);
+            paul.Feel("wide", 0); paul.Feel("squint", .31f);
             yield return Say("l01", .25f);
             // Their faces, in its light.
             Push(new View(new Vector3(-2.92f, 1.30f, 1.20f), new Vector3(-4.21f, 1.02f, -.08f), 42, 6, paul.Eyes), new View(new Vector3(-3.02f, 1.29f, 1.16f), new Vector3(-4.19f, 1.04f, -.10f), 39, 6, paul.Eyes), 6);
             AimRemote(new Vector3(-3.81f, 1.12f, .43f));
+            paul.lean = new Vector3(5, -3, 0);
+            After(.4f, () => { paul.Feel("squint", 0); paul.Feel("browDown", .12f); });
             yield return Wait(.25f);
             remoteKey.localPosition += Vector3.down * .002f;
             remoteLight.SetColor("_EmissionColor", new Color(3, .06f, .025f));
@@ -481,6 +501,10 @@ namespace SpaceDragon.FirstContact
             voice.Hold("signal", 0, .08f);
             yield return Over(.16f, t => { screenPower = 1 - t; });
             screenPower = 0;
+            paul.lean = Vector3.zero;
+            Watch(luke, () => Screen0);
+            After(.28f, () => Watch(luke, paul));
+            maria.Feel("browSad", .56f);
             AimRemote(new Vector3(-3.99f, .86f, .19f));
             Watch(maria, paul); maria.Play("f.sit2", .3f);
             yield return Wait(.7f);
@@ -533,6 +557,7 @@ namespace SpaceDragon.FirstContact
             Watch(luna, () => Tower); Watch(lyla, () => Tower);
             yield return Wait(.85f);
             Watch(luna, maria);
+            After(.18f, () => Watch(maria, luna));
             Push(new View(new Vector3(-2.84f, 1.12f, -.42f), new Vector3(-4.10f, .92f, -1.78f), 39, 5), new View(new Vector3(-2.92f, 1.11f, -.50f), new Vector3(-4.10f, .92f, -1.78f), 37, 5), 3);
             yield return Say("u01", .4f);
             Watch(luke, () => new Vector3(1, 1.2f, .4f));
@@ -541,6 +566,7 @@ namespace SpaceDragon.FirstContact
             Turn(luke, new Vector3(-.5f, 0, 0), .4f);
             yield return Say("l02", .3f);
             AllWatch(maria);
+            Watch(maria, luke);
             Push(new View(new Vector3(-2.88f, 1.20f, -.48f), new Vector3(-4.30f, .98f, -1.76f), 38), new View(new Vector3(-2.98f, 1.19f, -.56f), new Vector3(-4.30f, .99f, -1.76f), 36), 5);
             maria.Feel("browUp", .3f); maria.Feel("smile", .25f);
             maria.Gesture("f.talk", .5f);
