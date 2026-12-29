@@ -121,6 +121,48 @@ The command-line Editor entered Play Mode in the generated Dogfight with sound o
 | `repulsor-blast` | 40.917 | A | Short springy punch with more weight than the wing cannons. |
 | `missile-lock` | 42.411 | B | Single high status chirp reads clearly. Check the three pitch steps beside the warning when connected. |
 
+### December 29 additions to prompt 27
+
+The request in `887a65c0` covered Dogfight. The Playground, Arena and Town Drive checks landed at `44dc35af` after the single SALVO Unity build. To respect its one-build limit, the additional comparisons use private copies of existing Unity 6000.6.7f1 Windows players with their original PALMETTO scenes from `a644fb24`. The local C# compiler supplied the current audio changes, and loose copies of the same resource bytes went through the game decoders. These players kept the original stamp. The original exports and real saves were left alone.
+
+**VERIFIED** outside Unity on the integrated sources at `86e2c6c1`. The Playground and journey reference compiles both passed without warnings. The journey suite passed 145/145 after restoring the missing route and scene fixtures to the sparse checkout. All four `test_open_play_audio.py` tests passed, including the 22 files and 13 narrator lines. Regenerating the Windows fallback locally with `prepare-town-guide.ps1` changed only the home line, matching the updated text. The source comparison used identical scripts.
+
+**REVIEWED** by AI from game and source audio. The scenes ran with the project's rehearsal inputs. **NOT TESTED** in a combined four-scene SALVO export, through headphones or speakers by a person, or with the real family. The new scenes still need the ordinary Unity Resources import checked at the next planned build.
+
+#### Town Drive
+
+**The narrator suits the drive better.** The delivery links related words, especially “garden center” and “we need soil.” The Windows voice pauses heavily between them. Both are intelligible. No clear mispronunciation or missing word in travel. The narrator's home greeting has a slight hiss at the join between “home” and “here” in the isolated source. The voice choice remains PROPOSED. No change to Maria.
+
+The `-townPrologue -phase0Journey` rehearsal drove the full first leg and used the in-game approach shortcut on the next two. Both voices reached groceries at 179.167 s, the garden at 216.100 s and the first school at 247.667 s. Two belt clicks at 256.467 and 260.067 s secured the two riders. The drive used the mapped PALMETTO environment at 30 simulation steps per second. Two 800-pair game mixer blocks per step yielded 48 kHz stereo. No device frame times are inferred. The two other lines, return and home, were checked separately in the sources.
+
+**Fixed an interruption** in [TownDriveAfternoonAudio](../../../unity/SpaceDragon/Assets/SpaceDragon/TownDrive/Runtime/TownDriveAfternoonAudio.cs) in `a7bddfa5`. The immediate pedal release let the grocery destination cancel “Lift your foot” 33 ms after it started, before the first word in either recording. The driveway now waits for that line to end. The route and vehicle controls are unchanged.
+
+| Voice after fix | Pedal / grocery start (route s) | Complete prompts | Voice above remaining mix | Peak / clipped samples |
+| --- | --- | ---: | --- | --- |
+| Narrator | 16.067 / 18.833 | 12/12 | 9.4–20.1 dB | 0.528 / 0 |
+| Windows, `-townDriveWindowsVoice` | 16.067 / 20.267 | 12/12 | 9.6–21.0 dB | 0.649 / 0 |
+
+The 12 triggers cover 11 distinct lines, including the skip offer twice. No further cutoffs in either repeat. The RMS margin compares each complete line, including pauses, against the rest of the captured mix after subtracting the resampled guide at 0.87 gain. Each fitted gain ratio rounded to 1.00. No direction was buried under the engine.
+
+#### Playground and Arena
+
+**VERIFIED** on the private Front Door player. Each run used 7,200 fixed 60 Hz gameplay frames, a virtual gamepad and a memory-only progress store. The title screen was bypassed to enter each scene. The normal game generated the effects, chose the takes and set their volume. A listener captured stereo at 48 kHz in real time. Early attempts at offline rendering yielded zero samples in this standalone build and were discarded. The final four captures use the live listener. The approximate times below are game times, which exclude capture startup.
+
+| Route | Sound | Events | Listener seconds | Peak before Opus encoding |
+| --- | --- | ---: | ---: | ---: |
+| Playground | New | 51 | 121.131 | 0.265 |
+| Playground | `-playgroundOldSound` | 51 | 121.003 | 0.374 |
+| Arena | New | 99 | 121.131 | 0.368 |
+| Arena | `-playgroundOldSound` | 99 | 121.045 | 0.434 |
+
+The two runs in each scene matched on all 7,200 logged positions and virtual pad values, plus every trigger's frame, action and gain. The listener recordings include a brief startup interval before input. The route passed through all three waves, a stealth takedown and the yard pickup. The old electronic sweeps merge in the ring. The recorded impacts and winding motors are easier to tell apart.
+
+The Playground pair triggered 20 jumps, 17 landings, 10 tethers and four sparks in each run. Jump and landing both cycled through takes 1, 2 and 3. The short scuff at 2.97 s and boot contact at 3.28 s give the movement weight. The 18.17 s web is a wet snap. The harder roof drop at 72.97 s lands with a low thud. It is louder than the launch and suits the drop. At 11.68 s the new pickup bell is gentler than the old beep. Its first 300 ms measured about 12 dB lower in the listener capture. Clear on its own, it can get lost beside other actions.
+
+At 32.83 s the first wave and Dad's stun start one frame apart. Both bells are soft, but they blend into one two-note gesture. At 34.13 s a fast servo pounce leads into a metal impact and a springy release. The ratcheting wind-up and short alert chirp read as machinery. The throw has a strong air burst. The 43.22 s hang makes a much smaller metallic tick. The dive shares a frame with the alert and release and is harder to separate. The 47.45 s star competes with a web and a release. The second star in the yard is easier to hear. At 70.97 s getting caught makes a soft answering tone. Nothing sounded like a penalty.
+
+The main routes triggered 16 of the 18 effects. A separate 16-second Arena run entered the ring and stood still. Four hits starting at 6.55 s made soft, padded thumps. I auditioned the rising three-bell finish in the Playground scene at its normal 0.50 gain. The main route collected four sparks and did not finish the course. No `Playground sound` warnings appeared. Neither game plays a music bed in these scenes, so masking by music remains **NOT TESTED**. The main issues are overlapping events. No individual Playground or Arena recording needed a recipe change. See [provisional grades](../../plans/SOUND_LIST.md#lukes-playground-and-lukes-arena).
+
 ### Tracking updates
 
 Keep SD-187 and DF-32 at Windows mix reviewed, physical listening open. SD-185 and DF-30 now have [matched visual comparisons](../2026-12-28-orbit-depth/README.md). A cockpit and station view remain separate work under DF-27. No story or shared intake edits.
@@ -136,7 +178,7 @@ The same pass replaced Luke's Playground and Arena beeps with 18 recorded sounds
 | `python3 -m unittest tests.test_open_play_audio` | PASS | Every sound the two games ask for has a file (and three takes for jump and land), with a meta and matching receipt; 48 kHz mono, peak ≤ 0.5, ending at zero, starting within 60 ms; every original CC0, kept, with its saved page, credited; the guide voice file holds all 13 lines in order |
 | `python3 tools/sound-workshop/prepare_play.py --check` | PASS | All 22 rebuild within two PCM steps |
 | Recognizer on the guide voice (faster-whisper, GitHub run) | PASS | 13 of 13 lines heard as written, "centre" for "center" aside ([town-guide-heard.md](../../../tools/story/voice-workshop/town-guide-heard.md)) |
-| Listening | NOT TESTED | Prompt 27, steps 6 and 7 |
+| Listening | REVIEWED | See the Lenovo [Town Drive](#town-drive) and [Playground and Arena](#playground-and-arena) comparisons. Physical listening remains open. |
 
 | Cue | Seconds | Peak | RMS dB | Onset ms |
 | --- | ---: | ---: | ---: | ---: |
