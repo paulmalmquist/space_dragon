@@ -1,6 +1,6 @@
 # What comes next
 
-**SD-194 · Next character pass.** Compare the seated talk and laughter clips from the [free motion search](../reports/2026-12-29-floorplan/free-motion.md) against the fitted actors. Check the wrists and individual fingers with suit meshes, including banks and changes of direction, before accepting the contact work.
+**SD-194 · Next character pass.** [Review the retargeted clips](../reports/2026-12-29-floorplan/living.md) in the seated conversation and flight. Prioritize independent mouth corners and cheek motion on one fitted portrait, then reuse that mapping across the cast. Test the actual glove surfaces through banks and changes of direction. Keep laughter for a scene with a matching cue.
 
 **SD-194 · Chapter review.** [Review the continuous take](../reports/2026-12-29-floorplan/chapter-one.md) alongside manual steering, window light, hand contact and the transition from the shore to the flight town in the next shared export.
 

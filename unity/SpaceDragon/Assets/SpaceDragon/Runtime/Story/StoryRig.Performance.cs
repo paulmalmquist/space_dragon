@@ -5,6 +5,115 @@ namespace SpaceDragon.FirstContact
 {
     internal sealed partial class StoryRig
     {
+        // Optional local Unity animation pack. Only rotations cross between rigs.
+        // Keep the actor's segment lengths, root travel and contact constraints.
+        private sealed class Performance
+        {
+            public static readonly Performance Local = StoryFiles.Has("acting.bin") ? new Performance() : null;
+            public readonly float[] face;
+            private readonly Quaternion[][] poses = new Quaternion[5][];
+            private readonly float[] rate = new float[5];
+            private const int Channels = 23;
+
+            private Performance()
+            {
+                var data = new StoryFiles.Reader(StoryFiles.Bytes("acting.bin"), "ACT1");
+                face = data.Many<float>(12);
+                for (int i = 0; i < poses.Length; i++)
+                {
+                    int count = data.One<int>();
+                    rate[i] = data.One<float>();
+                    if (count < 2 || count > 600 || !(rate[i] > 0 && rate[i] <= 120))
+                        throw new System.IO.InvalidDataException("Invalid acting clip");
+                    poses[i] = data.Many<Quaternion>(count * Channels);
+                }
+            }
+
+            public float Duration(int clip) => (poses[clip].Length / Channels - 1) / rate[clip];
+
+            public Quaternion Sample(int clip, int channel, float time)
+            {
+                var frames = poses[clip];
+                float frame = Mathf.Clamp(time * rate[clip], 0, frames.Length / Channels - 1);
+                int lo = Mathf.Min((int)frame, frames.Length / Channels - 2);
+                int first = lo * Channels + channel;
+                return Quaternion.Slerp(frames[first], frames[first + Channels], frame - lo);
+            }
+
+            public float Blink(float t)
+            {
+                if (t < 0) return 0;
+                float close = .48f * face[2];
+                float time = t < close ? t / .48f : face[2] + (t - close) / .82f;
+                int i = time < face[2] ? 0 : 2;
+                return Mathf.SmoothStep(face[i+1], face[i+3], Mathf.InverseLerp(face[i], face[i+2], time));
+            }
+        }
+
+        private float phraseWeight;
+        private int sampled;
+
+        private void Retarget(float dt)
+        {
+            var pack = Performance.Local;
+            if (pack == null || stack.Count == 0) return;
+            bool seated = Playing == "m.sittable" || Playing == "f.sit2" || Playing == "f.sit";
+            int pair = member == FamilyMember.Paul || member == FamilyMember.Luke ? 0 : 2;
+            int talk = seated ? pair : 4;
+            float duration = pack.Duration(talk);
+            float t = Mathf.Repeat(actingTime + member.Motion.Phase, duration);
+            float available = Mathf.InverseLerp(.65f, .96f, root.up.y) * (1 - Mathf.Clamp01(Mathf.Abs(speed)));
+            float target = asleep || speechPause > .22f ? 0 : available;
+            phraseWeight = cut ? 0 : Mathf.Lerp(phraseWeight, target, 1 - Mathf.Exp(-(target > phraseWeight ? 7 : 4) * dt));
+            float w = phraseWeight * Mathf.SmoothStep(0, 1, Mathf.Min(t, duration - t) / .32f);
+            var basis = root.rotation;
+            var inv = Quaternion.Inverse(basis);
+            void Apply(int joint, int clip, int channel, float time, float weight, float limit)
+            {
+                if (weight < .001f || joint < 0) return;
+                if ((sampled & (1 << clip)) == 0)
+                {
+                    sampled |= 1 << clip;
+                    Debug.Log("[Acting] " + name + " track " + clip);
+                }
+                // Both captures lead with the right arm. Reflect its rotation
+                // across the sagittal plane for the other side of a pair.
+                bool mirror = (clip == 1 || clip == 3) && channel < 14;
+                var q = pack.Sample(clip, mirror ? channel + 9 : channel, time);
+                if (mirror) q = new Quaternion(q.x, -q.y, -q.z, q.w);
+                var delta = Quaternion.RotateTowards(Quaternion.identity, q, limit);
+                var tr = bone[joint];
+                tr.rotation = basis * Quaternion.Slerp(Quaternion.identity, delta, weight) * inv * tr.rotation;
+            }
+            float body = w * (1 - Mathf.Max(left.tied, right.tied));
+            Apply(spine, talk, 0, t, body * .22f, 10);
+            Apply(spine1, talk, 1, t, body * .22f, 10);
+            Apply(spine2, talk, 2, t, body * .22f, 12);
+            Apply(neck, talk, 3, t, body * .17f, 12);
+            Apply(head, talk, 4, t, body * .17f, 16);
+            void Arm(Reach reach, int[] arm, int[][] fingers, int start)
+            {
+                float free = w * (1 - Mathf.Clamp01(Mathf.Max(reach.weight, reach.goal)));
+                Apply(arm[3], talk, start, t, free * .30f, 17);
+                Apply(arm[0], talk, start + 1, t, free * .26f, 45);
+                Apply(arm[1], talk, start + 2, t, free * .30f, 52);
+                Apply(arm[2], talk, start + 3, t, free * .25f, 38);
+                for (int j = 0; j < fingers.Length; j++)
+                    Apply(fingers[j][0], talk, start + 4 + j, t, free * .32f, 30);
+
+                // Borrow the shoulder lead into a clasp. The fitted wrist takes
+                // over at contact, with no handshake oscillation during flight.
+                float u = reach.greeting;
+                float lead = 4 * u * (1 - u);
+                float at = u * pack.Duration(pair + 1) * .55f;
+                Apply(arm[3], pair + 1, start, at, lead * .34f, 14);
+                Apply(arm[0], pair + 1, start + 1, at, lead * .19f, 38);
+            }
+            Arm(left, armL, fingersL, 5);
+            Arm(right, armR, fingersR, 14);
+        }
+
+
         // The portrait chart stays in eye-relative millimetres through expressions.
         // Remap only the skin's baked occlusion. Keep hair, eyes and clothes intact.
         private static void GradePortrait(Mesh head)
@@ -119,7 +228,8 @@ namespace SpaceDragon.FirstContact
                 blinkAge = scheduled < dt ? scheduled : 0; headTravel = 0;
                 lidLag = .004f + .009f * (float)dice.NextDouble();
             }
-            float Blink(float t) => asleep ? 1 : FamilyMotion.Lid(t);
+            var local = Performance.Local;
+            float Blink(float t) => asleep ? 1 : (local?.Blink(t) ?? FamilyMotion.Lid(t));
             float l = Mathf.Max(Blink(blinkAge), Mood("blinkL"));
             float r = Mathf.Max(Blink(blinkAge - lidLag), Mood("blinkR"));
             // Lids trail downward gaze, cheeks trail a smile. Keep a full blink intact.
@@ -138,9 +248,18 @@ namespace SpaceDragon.FirstContact
             browAccent = Mathf.Lerp(browAccent, emphasis, 1 - Mathf.Exp(-13 * dt));
             cheek = Mathf.Lerp(cheek, smile, 1 - Mathf.Exp(-(smile > cheek ? 10 : 4) * dt));
             float wide = Mood("wide") * (1 - .3f * lidFollow) * (1 - .73f * settle);
+            float brow = 0;
+            if (local != null)
+            {
+                var f = local.face;
+                float sad = Mood("frown");
+                brow = .12f * (cheek * f[6] + wide * f[8] + sad * f[10]);
+                wide += .16f * (cheek * f[7] + wide * f[9] + sad * f[11]);
+                wide = Mathf.Clamp01(wide);
+            }
             Shape("wide", open * wide);
             Shape("squint", FamilyMotion.Squint(open, wide, Mood("squint") + .055f * emphasis, cheek));
-            Shape("browUp", Mood("browUp") * (1 - .44f * settle) + .12f * syllable + .21f * browAccent * (1 - Mood("browDown")));
+            Shape("browUp", brow + Mood("browUp") * (1 - .44f * settle) + .12f * syllable + .21f * browAccent * (1 - Mood("browDown")));
             Shape("browSad", Mood("browSad")); Shape("browDown", Mood("browDown"));
             Shape("frown", Mood("frown")); Shape("smile", smile * (1 - .42f * voiceLevel));
             // Let bilabials close the mouth even under a surprised expression.

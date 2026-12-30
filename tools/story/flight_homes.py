@@ -22,7 +22,7 @@ def groups(path):
             yield name, p, n, uv, faces
         assert not f.read()
 
-def write(parts):
+def write(parts, path=DATA/'town.sds'):
     out = bytearray(b'SDT1' + struct.pack('<I',len(parts)))
     for name,p,n,uv,fs in parts:
         out.extend(bytes([len(name)])+name.encode()+struct.pack('<II',len(p),len(fs)))
@@ -31,12 +31,9 @@ def write(parts):
         for f in fs:
             assert not f.size or f.max()<len(p)
             out.extend(struct.pack('<I',f.size)+f.astype('<u4').tobytes())
-    (DATA/'town.sds').write_bytes(out)
+    path.write_bytes(out)
 
-def pack():
-    parts = [x for x in groups(DATA/'town.sds') if x[0]!='district']
-    _,p,n,uv,fs = next(x for x in parts if x[0]=='homes')
-    _,v,norm,tex,tri = next(x for x in groups(DATA/'yard.sds') if x[0]=='homes')
+def nearby(p):
     # Evaluate in the horizontal plane only. Leave the low pass over water clear.
     route = np.array([(5,1),(4,9),(-12,42),(-46,74),(-54,96),(-24,104),
         (14,84),(42,52),(64,18),(90,-5),(118,-31),(140,-78),(152,-122),
@@ -57,11 +54,17 @@ def pack():
             lots.append((distance,a,end,center,corners))
         a = end
     assert a==140148, "unexpected town bake"
+    return sorted(lots)
+
+def pack():
+    parts = [x for x in groups(DATA/'town.sds') if x[0]!='district']
+    _,p,n,uv,fs = next(x for x in parts if x[0]=='homes')
+    _,v,norm,tex,tri = next(x for x in groups(DATA/'yard.sds') if x[0]=='homes')
     # Use a bounded set, with no new renderer per roof.
     keep = np.ones(len(p),bool)
     points, normals, coords, faces = [],[],[],[]
     base = 0
-    for i,(_,start,end,center,corners) in enumerate(sorted(lots)[:42]):
+    for i,(_,start,end,center,corners) in enumerate(nearby(p)[:42]):
         keep[start:end] = False
         model = (i*3)%5
         take = np.abs(v[:,2]-(-23+10*model))<5

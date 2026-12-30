@@ -18,7 +18,7 @@ namespace SpaceDragon.FirstContact
             public Vector3 target, pole;
             public Quaternion? hand;
             public float goal, weight, speed = 5;
-            public float grip, gripGoal;
+            public float grip, gripGoal, greeting;
             /// <summary>1 takes the fingers from the recording, whatever they were doing, so a hold that fits once fits every time.</summary>
             public float still, stillGoal;
             /// <summary>How much quicker than a calm hand this one may go, for something practised that follows its own path.</summary>
@@ -32,7 +32,7 @@ namespace SpaceDragon.FirstContact
             // Where the hand is shown, seen from the shoulder and the body's way round, how fast it goes there, where it was asked to be on the last frame, and how far behind it still is.
             internal bool calm; internal Vector3 calmAt, calmSpeed, calmWas; internal float behind, holding = 1;
             public void To(Vector3 place, float amount = 1) { target = place; goal = amount; }
-            public void Rest() { goal = 0; hand = null; brisk = 1; stillGoal = 0; tied = 0; }
+            public void Rest() { goal = 0; hand = null; brisk = 1; stillGoal = 0; tied = greeting = 0; }
         }
 
         private sealed class Track
@@ -306,6 +306,7 @@ namespace SpaceDragon.FirstContact
                 foreach (int i in new[] { spine, spine1, spine2 })
                     bone[i].rotation = root.rotation * part * Quaternion.Inverse(root.rotation) * bone[i].rotation;
             }
+            Retarget(seconds);
             if (StoryMoves.HeldFeet && stack.Count > 0) Legs(seconds);
             cutNow = cut; cut = false;
             Look(seconds);

@@ -4,6 +4,12 @@ December 29, 2026 · SD-190 and SD-194 · Chapter 1 · Unity review
 
 **Reading the list.** Implemented means the change is in this branch. The [review record](../reports/2026-12-29-floorplan/first-flight.md) distinguishes the scenes filmed from the ones checked in source. Proposed items are visual targets for subsequent passes. They leave the dialogue, story events, five suit owners, game objectives, assist rules and checkpoint sequence intact.
 
+## December 30 · Local motion and scenery
+
+**Implemented in the private player.** [Third take](../reports/2026-12-29-floorplan/living.md) uses talk clips over the existing blocking, the initial reach from two greetings, remapped lids and brows, and 64 fitted VERANDA homes in the flight scene. The five shore houses still use the Tripo bake.
+
+**Proposed.** Add one-sided cheek and mouth-corner controls to the existing facial bake, test a single spoken reaction and a silent listening shot, and compare lip closure and gaze at normal speed before adopting a capture mapper. Keep the existing dialogue and use no new personal footage.
+
 ## 1. A familiar room
 
 **Implemented**

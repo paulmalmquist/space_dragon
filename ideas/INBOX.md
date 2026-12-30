@@ -4,6 +4,13 @@ Write below in whatever order it occurs to you. Plain text is enough. You can al
 
 ## New thoughts
 
+### December 30, 2026 — SD-194 · Family motion and VERANDA
+
+> Keep refining the hum. retarget the free Unity animations for the family and use the new VERANDA houses for the aerial scenery. coordinate with the other sessions and show me the full chapter in Unity when you’re done.
+> Find anything that alleviates us chasing basic human interaction and shape to escape uncanny valley
+
+CONFIRMED · in-progress · [Implementation and review](../docs/reports/2026-12-29-floorplan/living.md). SEATED owns the chapter. Reuse the existing family, preserve Town Drive and coordinate the player with DEW and OSCAR. Keep locally acquired animation and house data outside Git.
+
 ### December 29, 2026 — SD-194 · Skin, hands and flight town
 
 > Keep refining the hum. focus on making the skin, facial expressions, hand contact and aerial scenery photorealistic. use tripo and coordinate with the other sessions. show me the full chapter again when you’re done.

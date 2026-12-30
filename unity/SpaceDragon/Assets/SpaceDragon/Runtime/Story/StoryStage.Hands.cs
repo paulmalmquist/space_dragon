@@ -125,6 +125,7 @@ namespace SpaceDragon.FirstContact
                 at -= back; other -= back;
             }
 
+            p.greeting = q.greeting = closed;
             p.To(at); p.hand = big.HandTurn(left, fingers, palm);
             q.To(other); q.hand = small.HandTurn(!left, Way(grasp.fingers), Way(grasp.palm));
             float wrap = Mathf.SmoothStep(0, 1, (closed - .09f) / .91f);

@@ -1,5 +1,7 @@
 # Current project state
 
+**December 30, 2026 · SD-194.** [The Hum, third take](../reports/2026-12-29-floorplan/living.md) uses the optional local conversation, clasp and expression data with 64 VERANDA houses in the flight town. Private Unity Windows candidate. Shared integration and visual approval remain open.
+
 **December 29, 2026 · SD-194.** [The Hum, second full take](../reports/2026-12-29-floorplan/portrait.md) includes skin shading, revised hand placement, individual reactions and 42 Tripo homes along the flight route. Private Windows player only.
 
 **December 29, 2026 · SD-194.** [Chapter 1](../reports/2026-12-29-floorplan/chapter-one.md) combines the shared younger Luke candidate, revised facial motion and five Tripo houses on the far shore in a private Windows player.
