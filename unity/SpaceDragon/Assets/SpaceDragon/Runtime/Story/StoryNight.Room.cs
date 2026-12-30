@@ -57,15 +57,14 @@ namespace SpaceDragon.FirstContact
 
 
         // The yard opening stays walkable. The sliding leaf stacks over the
-        // negative-Z window. The other end is lined with timber behind the TV.
+        // negative-Z window. The checked TV wall is packed with the playroom.
         private void BuildSlider()
         {
             var timber = paint.Flat("Oak lining", new Color(.50f, .34f, .24f), .33f);
             var dark = paint.Flat("Shadow gap", new Color(.10f, .095f, .105f));
-            var frame = paint.Flat("Powder coated frame", new Color(.80f, .76f, .68f), .4f);
+            var frame = paint.Flat("Powder coated frame", new Color(.96f, .95f, .92f), .4f);
             var grip = paint.Flat("Slider handle", new Color(.52f, .43f, .31f), .48f, .60f);
             var track = paint.Flat("Brushed track", new Color(.24f, .29f, .33f), .48f, .55f);
-            var glow = paint.Lit("Recessed light", Color.black, new Color(1.30f, .69f, .31f));
             void Trim(Material surface, float x, float y, float z, float w, float h, float d)
             {
                 var part = Thing(surface.name, cubeMesh, surface);
@@ -74,10 +73,6 @@ namespace SpaceDragon.FirstContact
                 part.localScale = new Vector3(w, h, d) / Cube;
                 part.gameObject.layer = Indoors;
             }
-            Trim(dark, -.694f, 1.31f, 1.96f, .108f, 2.56f, 1.87f);
-            for (int i = 0; i < 32; i++)
-                Trim(timber, -.754f, 1.31f, 1.061f + i * .058f, .044f, 2.56f, .046f);
-            Trim(glow, -.782f, 2.48f, 1.96f, .007f, .014f, 1.76f);
             Trim(frame, -.69f, 2.54f, .00f, .18f, .10f, 5.72f);
             foreach (float z in new[] { -2.85f, -.97f, .98f })
                 Trim(frame, -.702f, 1.29f, z, .087f, 2.45f, .052f);
@@ -95,10 +90,10 @@ namespace SpaceDragon.FirstContact
             // and cabinet. Line that wall up to the original picture hooks.
             var plaster = paint.Flat("Linen plaster", new Color(.79f, .74f, .65f), .08f);
             var panel = paint.Flat("Sage panel", new Color(.26f, .36f, .35f), .21f);
-            Trim(plaster, -4.11f, 1.71f, 2.892f, 6.72f, 1.71f, .012f);
-            Trim(panel, -4.11f, .53f, 2.89f, 6.72f, .82f, .016f);
-            Trim(timber, -4.11f, .946f, 2.873f, 6.72f, .026f, .054f);
-            for (int i = 0; i < 12; i++)
+            Trim(plaster, -6.10f, 1.71f, 2.892f, 2.72f, 1.71f, .012f);
+            Trim(panel, -6.10f, .53f, 2.89f, 2.72f, .82f, .016f);
+            Trim(timber, -6.10f, .946f, 2.873f, 2.72f, .026f, .054f);
+            for (int i = 0; i < 5; i++)
                 Trim(panel, -7.19f + i * .56f, .54f, 2.873f, .036f, .785f, .023f);
         }
 

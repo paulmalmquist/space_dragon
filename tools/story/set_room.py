@@ -207,42 +207,34 @@ def build():
     for sgn in (-1,1): box('crown',linen,-4,2.55,2.86*sgn,6.9,.085,.08,bevel=.025,seg=3)
     box('baseboard.s',linen,-4,F+.062,-2.885,6.9,.124,.03); box('baseboard.n',linen,-4,F+.062,2.885,6.9,.124,.03)
     kitchen_and_beyond(wall,linen,ceil,tile,walnut,walnut2,oak,brass,steel,black,screen,navy,ivory,gran,mist,white,cocoa)
-    # Keep the screen, console and laptop in a single local frame. StoryNight adds the sliding doors beside them.
+    # Keep the screen and laptop in a single local frame. StoryNight adds the sliding doors beside them.
     existing=set(bpy.context.scene.objects)
     box('tv.back',black,-4,1.44,2.872,1.27,.75,.045,bevel=.008,seg=2); box('tv.glass',screen,-4,1.44,2.848,1.22,.70,.004,bevel=0)
     box('tv.mount',steel,-4,1.44,2.893,.40,.30,.012,bevel=0)
-    box('console',white,-4,F+.24,2.69,1.9,.48,.40,bevel=.01); box('console.top',walnut,-4,F+.495,2.69,1.94,.03,.42,bevel=.006)
-    for e in (-1,0,1): box('console.door',ivory,-4+e*.62,F+.25,2.488,.58,.40,.012,bevel=.004); box('pull',brass,-4+e*.62,F+.36,2.478,.10,.012,.016,bevel=.004)
-    box('console.box',black,-3.55,F+.555,2.70,.30,.06,.24,bevel=.01); box('console.light',mat('ledon','#4dd0ff',.4,emit='#4dd0ff',power=4),-3.42,F+.555,2.578,.03,.006,.004,bevel=0)
-    prop('gamepad',-3.25,F+.51,2.62,160,1.0)
-    # Dad's laptop, open on the console and plugged into the TV: the stream comes from the computer
+    # Move the computer onto the stand alongside the play kitchen.
     box('laptop.base',steel,-4.55,F+.519,2.62,.34,.016,.23,yaw=12,bevel=.004); box('laptop.keys',black,-4.55,F+.528,2.61,.29,.002,.13,yaw=12,bevel=0)
     box('laptop.lid',steel,-4.575,F+.635,2.735,.34,.23,.012,yaw=12,tilt=0,pitch=-14,bevel=.004); box('laptop.glass',screen,-4.573,F+.636,2.727,.31,.20,.002,yaw=12,pitch=-14,bevel=0)
-    tube('laptop.cable',black,[(-4.40,F+.52,2.70),(-4.30,F+.50,2.80),(-4.2,.85,2.87),(-4.1,1.15,2.875)],.004)
     bpy.context.view_layer.update()
     corner=Matrix.Translation(P(-.77,0,1.96)) @ Matrix.Rotation(-math.pi/2,4,'Z')
     for o in set(bpy.context.scene.objects)-existing:
-        # Transform mesh vertices in local space to retain the laptop's slight yaw under the narrower console scale.
+        # Transform mesh vertices in local space to retain the laptop's slight yaw on the narrower stand.
         move=corner @ Matrix.Diagonal((1 if o.name.startswith('tv.') else .91,1,1,1)) @ Matrix.Translation(-P(-4,0,2.9))
+        if o.name.startswith('laptop.'):
+            move=Matrix.Translation(P(-.39,0,.165)) @ move
         if o.type=='MESH':
             o.data=o.data.copy()
             o.data.transform(o.matrix_world.inverted() @ move @ o.matrix_world)
         else:
             o.matrix_world=move @ o.matrix_world
-    shelves=[]
-    for cx in (-6.15,-3.29):
-        shelves+=fit('wooden_display_shelves_01',cx,F,2.70,180,h=1.32)
-    toys(cx_list=(-6.15,-3.29),walnut=walnut,brass=brass)
+    from playroom import furnish
+    furnish()
+    shelves=fit('wooden_display_shelves_01',-6.15,F,2.70,180,h=1.32)
+    toys(cx_list=(-6.15,),walnut=walnut,brass=brass)
     box('frame.l',linen,-5.6,1.96,2.875,.36,.46,.025,bevel=.004); box('art.l',mat('art.l',rough=.8,texpath=W+'rug/',scale=.4,box=True),-5.6,1.96,2.861,.30,.40,.004,bevel=0)
-    box('frame.r',linen,-3.84,1.96,2.875,.36,.46,.025,bevel=.004); box('art.r',mat('art.r','#e8b44c',.8),-3.84,1.96,2.861,.30,.40,.004,bevel=0)
     # Keep the kitchen approach open and angle the borrowed chair toward the corner.
     prop('dining_chair_02',-4.564,F,.098,49,1.0)                 # pulled over from the kitchen
     # --- sofa side
     prop('/home/claude/together/assets/game/night-shift/v1/sofa/lod0.gltf',-4.62,F,-1.98,0,.72)
-    rug=box('rug',mat('rug',rough=.95,texpath=W+'rug/',scale=1,box=False,bump=.9,sheen=.4),-4,F+.008,-.42,3.6,.018,1.80,bevel=.006); 
-    me=rug.data; uv=me.uv_layers.new(name='UVMap')
-    for l in me.loops:
-        c=me.vertices[l.vertex_index].co; uv.data[l.index].uv=(.5-c.x/3.6,.5-c.y/1.8)
     # floor lamp and table lamp
     shade=mat('shade','#f3dfc0',.9,emit='#ffb469',power=5.2); bulb=mat('bulb','#ffffff',.5,emit='#ffcf94',power=60)
     def lamp(x,z,y0,h,r0,r1,hs,power):
@@ -251,19 +243,6 @@ def build():
         point(x,y0+h+hs*.12,z,(1,.66,.36),power*3.0,.045,'lamp')
     lamp(-2.80,-2.02,F,1.42,.17,.235,.30,46)
     prop('side_table_01',-6.42,F,-2.02,0,.92); lamp(-6.46,-2.06,F+.505,.40,.10,.155,.20,20); lamp(-5.25,2.68,F+.51,.40,.095,.15,.19,17)
-    # moving day: the boxes
-    rnd=random.Random(3); random.seed(8); L={k:W+f'label-{k}.png' for k in ('kitchen','books','luke','girls','photos','misc')}
-    def carton(x,y,z,yaw,k=1.25,lab=None,side=0,squash=1):
-        o=prop('cardboard_box_01',x,y,z,yaw,k); return .34*k
-    spots=[(-1.18,F,2.13,4,1.42,'books'),(-1.80,F,2.08,-3,1.36,'kitchen'),(-2.42,F,2.11,7,1.30,'misc'),(-1.22,None,2.12,-8,1.30,'photos'),(-1.86,None,2.10,6,1.22,'luke'),(-1.25,None,2.15,12,1.12,'girls'),(-6.95,F,2.06,3,1.40,'books'),(-6.92,None,2.08,-9,1.28,'girls'),(-6.35,F,2.02,-6,1.25,'kitchen'),(-6.98,F,1.40,92,1.25,'misc'),(-1.05,F,1.50,85,1.22,'luke')]   # in front of the toy shelves
-    stack=[]
-    for x,y,z,yaw,k,lab in spots:
-        if x < -6 or lab=='girls': continue
-        x-=1.44
-        if y is None: y=max([t for a,b,t in stack if abs(a-x)<.35 and abs(b-z)<.35] or [F])
-        carton(x,y,z,yaw,k); top=y+.342*k; stack.append((x,z,top)); a=math.radians(yaw); depth=.262*k if abs(yaw)<45 else .197*k
-        if abs(yaw)<45: label(L[lab],x-math.sin(a)*(depth+.004)+rnd.uniform(-.03,.03),y+.17*k,z-math.cos(a)*(depth+.004),yaw,.27,rnd.uniform(-5,5))
-    prop('hanging_picture_frame_02',-4.39,F+.0,2.36,180,1.0,drop=('glass',),pitch=-12)
     prop('potted_plant_01',-1.10,F,-2.28,40,.92)
     prop('wicker_basket_01',-6.75,F,-.95,70,1.35); prop('football',-6.72,F+.10,-.97,20,.75,pick=['football_inflated']) 
     prop('rubber_duck_toy',-5.95,F,.12,110,.42)
