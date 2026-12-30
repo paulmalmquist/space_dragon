@@ -78,6 +78,8 @@ Today's Tab repair (hold Tab, pick 1 to 3, a timed repair with the optional digi
 
 **December 29 · [ROSTER](../reports/2026-12-29-roster/README.md)** puts the five Tripo characters at work in the walkable cabin. Paul pilots, Maria works the shield, Lyla scans, Luna monitors propulsion and Luke tracks targets. These are local lab roles. Their motions follow their controls without solving a puzzle, firing a weapon or changing the mission party. Walk up to the shield to see Maria at work. Using it takes her first-person view. The models use written descriptions. Matching the family's faces still needs labeled references and a separate review.
 
+**December 29 · [CADENCE](../reports/2026-12-29-cadence/README.md) · branch review.** Each station has its own sequence of taps, slides and pauses. The eyes seek the next control first. A glance at a nearby visitor gives way to work. Maria keeps both pads down while augmenting and disappears when the player takes her place. These gestures send no gameplay input.
+
 Maria's block covers the party on foot (PB-01 to PB-03); aboard, her suit powers the dragon's shield.
 
 - **The shield:** a bubble around the dragon with four arcs (front, back, left, right), 100 points each, regenerating 8 a second after 3 s without a hit. Hits take shields first, then hull. Squadrons' idea of pushing shields to one side is kept: from the chase or cockpit view, `,` and `.` (D-pad left/right) **focus** front or back: the focused arc gets 150, the opposite 50.

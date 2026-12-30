@@ -2424,3 +2424,32 @@ December 29, 2026 · SD-176 · CONFIRMED. [ENSEMBLE](../docs/reports/2026-12-29-
 > We also don’t have a treehouse so get rid of that . Just a white fence that’s about 6 feet tall bordering the area leading to the lake.
 
 Paul · CONFIRMED correction to the [house](../docs/plans/HOUSE_LAYOUT.md). [SHORELINE](../docs/reports/2026-12-29-floorplan/shoreline.md) covers the yard, Luke’s route in Playground (SD-088) and his suit scene. Gate width and panel details are proposed.
+
+## December 29, 2026 · SD-176 / SD-185 · Crew movement and appearance
+
+> Movement still robotic and not photorealistic enough. Still an improvement though
+
+CONFIRMED feedback. [CADENCE](../docs/reports/2026-12-29-cadence/README.md) revises movement at the five stations and shared eye and hair detail. Review the identical cabin route and The Hum close views before integrating. Continue to defer likeness work until the owner supplies labeled references.
+
+## December 29, 2026 · Equipment aboard Evenfall (SD-192)
+
+> Orchestrate another session to start making a meaningful set of things inside the dragon rather than stock designs. Use Tripo to improve their image quality and design realism
+
+CONFIRMED direction, routed to [OUTFIT](../docs/reports/2026-12-29-outfit.md). The scale setter, fitted spares and jump lock are a proposed treatment. Preserve the crew positions and current puzzles.
+
+## December 29, 2026 · Shared cast and lake yard (SD-176, SD-190, SD-192)
+
+> Lets get the improved character movements and the corrected yard in the same build. Check First Contact too. Coordinate with the other sessions and builds and get me updated videos.
+> must be totally natural. Also the suits should be more form fitting and less robot looking. lukes playground i saw had some garbage version of dad in there too.
+
+CONFIRMED direction. [LIFELIKE](../docs/reports/2026-12-29-floorplan/lifelike.md) combines SHORELINE, CADENCE and OUTFIT in one Windows build. Inspect the shared cast in the yard, on the school route, in Arena and aboard Evenfall. Motion quality and the closer fabric treatment remain open for visual review.
+
+## December 29, 2026 · SD-190 downstairs reference
+
+Room session handoff. Paul confirmed `IMG_5931.mov` for the family’s seated view, superseding `IMG_5938` for that purpose. [Room notes](../docs/plans/HOUSE_LAYOUT.md) record the small TV over the toy kitchen, the slider to its right and the sofa and kitchen positions. Apply in the next downstairs pass and keep the footage local.
+
+## December 29, 2026 · Luke at five and a half (SD-176, PG-05)
+
+> luke looks too old for 5.5 years old. his climbing is not realistic and his blue spider web for web sligning animation is stiff and robotic
+
+CONFIRMED feedback from the seated-room session. The shared cast and traversal writer owns the [follow-up](../docs/plans/CHARACTERS_PLAN.md). Preserve LIFELIKE’s climb and swing as the comparison before a new fit, wall contacts and tether motion. Check The Hum alongside the playable scenes.
