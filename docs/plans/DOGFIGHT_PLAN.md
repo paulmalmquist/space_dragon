@@ -1,5 +1,7 @@
 # The full dogfight: four views, repairs, Maria's shield and the flyer (SD-185)
 
+**December 30 · SD-198 · [Close pursuit](../decisions/2026-12-30-close-pursuit.md).** Fighters and racers should cross the dragon’s path and draw a turn back onto their tails. The original standoff behavior is superseded for these ships in normal waves.
+
 **Status:** plan, December 28, 2026 (evening). Paul's words are CONFIRMED; every number, key, puzzle and name below is PROPOSED until he plays it. · Master list [G5](MASTER_LIST.md#g5--dogfight) rows DF-24 to DF-37 · Lenovo [prompt 26](astra/26-rapid-laser-and-enemy-craft.md), code word **QUICKSILVER** · [decision](../decisions/2026-12-28-full-dogfight-plan.md)
 
 ## Paul's words (CONFIRMED, December 28, 2026)

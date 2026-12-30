@@ -1,5 +1,7 @@
 # Current project state
 
+**December 30 · SD-198 · [Close pursuit](../reports/2026-12-30-close-pursuit/README.md).** Fighters and racers make world-space passes in a private GRADE player. Normal wave behavior changed on lenovo/flyby. Manual difficulty review is open.
+
 **December 30 · SD-197 · [ECHO](../reports/2026-12-30-oscar-echo/README.md).** VERANDA has a private Windows test of Oscar’s Convai relay and setup panel. Local microphone recognition is covered by synthetic speech. Live cloud audio and physical microphone checks are pending.
 
 **December 29 · SD-197 · [Oscar cockpit](../reports/2026-12-29-oscar/README.md).** Windows local speech drove a roll, a Market Moon fold and a cancelled return in the playable cockpit. Synthetic input only. The [fictional profile](../story/oscar/README.md) and provider boundary are implemented. Live Convai, physical microphone testing and release approval remain open.

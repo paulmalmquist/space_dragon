@@ -1,5 +1,7 @@
 # What comes next
 
+**December 30 · SD-198 · In progress.** [Review close passes](../reports/2026-12-30-close-pursuit/README.md) with keyboard and mouse. Tune pursuit windows after Paul tries breaking behind the first fighter and tracking the faster racers.
+
 **December 30 · SD-197 · In progress.** [ECHO](../reports/2026-12-30-oscar-echo/README.md) connects the private setup and flight results to the Windows relay. Next check the same voice for a question and an actual maneuver with the adult account.
 
 **December 29 · SD-197 · In progress.** Keep the [local cockpit](../plans/OSCAR_ACTIONS.md) playable offline. Next verify the authenticated private Oscar, live speech latency and a real controller. Connect each subsequent destination to an implemented campaign checkpoint. No child cloud rollout before privacy and consent review.

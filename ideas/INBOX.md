@@ -1,5 +1,7 @@
 # Ideas — put anything here
 
+**December 30, 2026 · Paul · SD-198 · CONFIRMED, in-progress.** “The enemies are too far away. I want them flying past the dragon and forcing me to turn and chase them like in the Squadrons video I sent you. Make it feel more like a real dogfight and show me another extended video.” [Flight decision](../docs/decisions/2026-12-30-close-pursuit.md) and [Windows capture](../docs/reports/2026-12-30-close-pursuit/README.md).
+
 **December 30, 2026 · Paul · SD-197 · CONFIRMED, in-progress.** “Lets get Convai working with Oscar in the latest VERANDA build. What do you need from me to get him talking naturally in his own voice and responding to my microphone?” [ECHO](../docs/reports/2026-12-30-oscar-echo/README.md) covers the adult setup and Windows relay. Account voice and microphone checks pending.
 
 **December 29, 2026 · Paul · SD-197 · CONFIRMED, in-progress.** “Integrate Convai into Space Dragon, beginning with Oscar as a fully interactive, voice-controlled copilot in the dragon cockpit.” “I want to physically speak into my microphone, have Oscar respond naturally in his own voice, and have him execute real maneuvers, navigate to destinations and participate in gameplay.” “Oscar, take us to Market Moon.” “Never substitute a spoken acknowledgement for actual execution.” “Do not purchase subscriptions or additional credits without approval.”
