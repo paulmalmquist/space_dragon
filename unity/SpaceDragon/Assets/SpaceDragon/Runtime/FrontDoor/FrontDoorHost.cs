@@ -49,6 +49,16 @@ namespace SpaceDragon.FrontDoor
                 SceneManager.LoadSceneAsync(DoorMenu.Scene(FrontDoorRoute.Drive), LoadSceneMode.Single);
                 return;
             }
+            // Only open the standalone chapter with an explicit chapter number.
+            // StorySession then ignores saved progress and disables all checkpoint writes.
+            var args = Environment.GetCommandLineArgs();
+            int chapter = Array.IndexOf(args, "-storyChapter");
+            if (Array.IndexOf(args, "-humPreview") >= 0 && chapter >= 0 &&
+                chapter + 1 < args.Length && args[chapter + 1] == "1")
+            {
+                SceneManager.LoadSceneAsync(DoorMenu.Scene(FrontDoorRoute.Opening), LoadSceneMode.Single);
+                return;
+            }
             // The two scene pilots must run without menu input, title music or
             // a campaign slot. The Hum records the real title and day change.
             if (OfflineFilm.Requested("town-drive") || OfflineFilm.Requested("dogfight"))

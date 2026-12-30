@@ -1,5 +1,7 @@
 # What comes next
 
+**December 30, 2026 · SD-194 and SD-195** — [SKYLINE](../reports/2026-12-30-skyline.md) joins the Hum and Town Drive work in a Windows preview. Keep the local licensed scenery out of public source and verify the combined opening again after the next full Editor export.
+
 **December 30, 2026 · SD-195** — Review [GRADE](../reports/2026-12-30-grade.md) at walking and flight heights. Keep the shared turf in sync with The Hum ground bake when either scene changes.
 
 **December 30, 2026 · SD-195** — Review [DEW](../reports/2026-12-30-dew.md) from the van and the sidewalk. Check the overhead view before reusing this grass for aerial scenes. The raised slab edges and return-lane fence remain separate work.

@@ -1,5 +1,13 @@
 # Ideas — put anything here
 
+### December 30, 2026 — The Hum in the new Windows build and town flyover
+
+Owner, chat
+
+> go ahead and incorporate the latest improvements from the Hum into the new build and get me a video flying over the town so i can see how everything looks together. coordinate with the other sessions
+
+CONFIRMED. [SKYLINE](../docs/reports/2026-12-30-skyline.md) connects the SD-194 chapter changes on the SEATED branch with [SD-195](../docs/project/IDEA_LEDGER.md) in a separate Windows package. Preserve the previous build and compare both the family's flight and town scenery.
+
 **December 29, 2026 · Paul · SD-197 · CONFIRMED, in-progress.** “Integrate Convai into Space Dragon, beginning with Oscar as a fully interactive, voice-controlled copilot in the dragon cockpit.” “I want to physically speak into my microphone, have Oscar respond naturally in his own voice, and have him execute real maneuvers, navigate to destinations and participate in gameplay.” “Oscar, take us to Market Moon.” “Never substitute a spoken acknowledgement for actual execution.” “Do not purchase subscriptions or additional credits without approval.”
 
 Routed to the [character package](../docs/story/oscar/README.md), [action registry](../docs/plans/OSCAR_ACTIONS.md) and [Windows checks](../docs/reports/2026-12-29-oscar/README.md). The owner requested a provider-independent pilot, adult voice trials, interruption, orbital arrivals, an offline route and actual player video. Cloud speech and private provisioning await authorized access. Preserve the family and child-use safeguards.

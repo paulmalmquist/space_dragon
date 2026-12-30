@@ -1,5 +1,7 @@
 # Current milestone
 
+**December 30, 2026 · SD-194 and SD-195** — [SKYLINE](../reports/2026-12-30-skyline.md) adds direct Hum and First Flight previews without campaign writes. Its two films document the current nighttime chapter and daytime streets.
+
 **December 30, 2026 · SD-195** — [GRADE](../reports/2026-12-30-grade.md) follows DEW on the same layout. The Story session uses the same source turf with path-edge shading in its local ground maps.
 
 **December 30, 2026 · SD-195** — [DEW](../reports/2026-12-30-dew.md) updates grass and planting on the short and mapped drives. Both routes keep the existing layout and support the previous grass with `-oldLawn`.

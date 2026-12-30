@@ -37,6 +37,23 @@ namespace SpaceDragon.FirstContact.Tests
             Assert.That(jump, Is.False);
         }
 
+        [TestCase(false)]
+        [TestCase(true)]
+        public void FirstFlightShortcutLeavesTheCampaignAlone(bool automatic)
+        {
+            var args = new System.Collections.Generic.List<string> {
+                "-humPreview", "-storyChapter", "1", "-storyBeat", "8",
+                "-storyNewLooks", "moon,puddle,flames"
+            };
+            if (automatic) args.AddRange(new[] { "-storyAuto", "1" });
+            var preview = new StorySession(args.ToArray());
+            Assert.That(preview.Automatic, Is.EqualTo(automatic));
+            Assert.That(preview.CanSave, Is.False);
+            Assert.That(preview.Chapter(2), Is.EqualTo(1));
+            Assert.That(preview.StartBeat(true, 3, 11, out bool jump), Is.EqualTo(8));
+            Assert.That(jump, Is.True);
+        }
+
         [TestCase(0)]
         [TestCase(5)]
         [TestCase(10)]
