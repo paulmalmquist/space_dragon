@@ -4,6 +4,12 @@ Write below in whatever order it occurs to you. Plain text is enough. You can al
 
 ## New thoughts
 
+### December 30, 2026 — SD-194 · Eye and hair follow-up
+
+> Continue on photorealism and consider free unity assets or equivalent elsewhere
+
+CONFIRMED · in-progress · [Portrait detail review](../docs/reports/2026-12-29-floorplan/glint.md). Renewed after Satin. Evaluate free eyes, hair and speech detail on the current five performers.
+
 ### December 30, 2026 — SD-194 · Free portrait assets
 
 > Continue on photorealism and consider free unity assets or equivalent elsewhere

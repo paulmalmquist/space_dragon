@@ -139,9 +139,24 @@ namespace SpaceDragon.FirstContact
         private void FinishSkin()
         {
             string id = member.Id;
+            var surface = skin.sharedMaterial;
+            string eyeMap = member == FamilyMember.Paul ? "iris_hazel.png" : "iris_brown.png";
+            if (iris != null && StoryFiles.Has(eyeMap))
+            {
+                var eyePage = StoryFiles.Picture(eyeMap, false, true);
+                eyePage.wrapMode = TextureWrapMode.Clamp;
+                eyePage.filterMode = FilterMode.Trilinear;
+                iris.SetTexture("_BaseMap", eyePage);
+            }
+            if (surface.HasProperty("_PortraitMap") && StoryFiles.Has("hair_weave.png"))
+            {
+                var hair = StoryFiles.Picture("hair_weave.png", true, true);
+                hair.wrapMode = TextureWrapMode.Repeat;
+                hair.filterMode = FilterMode.Trilinear;
+                surface.SetTexture("_PortraitMap", hair);
+            }
             if (!StoryFiles.Has(id + "_tone.png") || !StoryFiles.Has(id + "_relief.png") ||
                 !StoryFiles.Has(id + "_finish.png")) return;
-            var surface = skin.sharedMaterial;
             void Bind(string slot, string suffix, bool linear)
             {
                 var page = StoryFiles.Picture(id + suffix, linear, true);
@@ -412,7 +427,10 @@ namespace SpaceDragon.FirstContact
             // Let the mouth settle once a line ends. Keep deliberate gasps.
             float rest = Mathf.SmoothStep(0, 1, (speechPause - .08f) / .31f)
                 * (1 - Mathf.Clamp01(wide * 2 + Mood("jaw") * 2));
-            float closure = lipSeal;
+            // Ease into the lip contact pose only in quiet pauses. Do not
+            // spread the mouth on top of a closed bilabial or a rounded vowel.
+            float quiet = rest * (1 - Mathf.Clamp01(voiceLevel * 4)) * (1 - grin);
+            float closure = Mathf.Max(lipSeal, quiet * .26f);
             float vowel = Mathf.Max(formed[9], formed[12]);
             Shape("jaw", (Mood("jaw") * (1 - .55f * voiceLevel) + .09f * vowel + jawRest * (1 - rest)) * (1 - closure));
             Shape("funnel", Mood("funnel") * (1 - closure));
@@ -421,7 +439,7 @@ namespace SpaceDragon.FirstContact
             FamilyFigure.Gaze(iris, FamilyMotion.EyeTarget(eyeTurn.x, eyeTurn.y) * open);
             // Soften overlapping spread vowels under a rounded /o/ or /u/.
             float round = Mathf.Clamp01(formed[12] + formed[13]);
-            float Weight(int i) => i < 9 ? formed[i] : formed[i] * (1 - closure)
+            float Weight(int i) => i == 0 ? Mathf.Max(formed[0], quiet * .20f) : i < 9 ? formed[i] : formed[i] * (1 - closure)
                 * ((i == 10 || i == 11) ? 1 - .7f * round : 1);
             float total = 0;
             for (int i = 0; i < formed.Length; i++) total += Weight(i);
