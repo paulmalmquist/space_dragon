@@ -1,6 +1,6 @@
 # What comes next
 
-**SD-176 · December 29, 2026.** Shared [family definitions and movement](../plans/CHARACTERS_PLAN.md) are implemented on `lenovo/shared-cast`. Validate each role in its player before retiring the old motion rigs. A future likeness replacement starts from the common actor.
+**SD-176 · December 29, 2026.** Shared [family definitions and movement](../plans/CHARACTERS_PLAN.md) are implemented on `lenovo/shared-cast`. [Windows review](../reports/2026-12-29-floorplan/ensemble.md) covers Evenfall, Town Drive, Playground and both Arena pairings. Verify the integrated export and keep the traversal driver for its grounded feet, reaches and swings. A future likeness replacement starts from the common actor.
 
 **December 28 · [Lenovo follow-up](../reports/2026-12-28-lenovo-pacing/README.md).** Retest LAGOON on a cold start, especially the Countdown at 44–45 seconds. The brighter Playground bank was the clearest navigation improvement among the previews. Time that view before changing the default. Keep the five description-based figures as a comparison set. Their rigs still lack facial animation.
 

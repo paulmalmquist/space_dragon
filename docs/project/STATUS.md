@@ -1,5 +1,7 @@
 # Current project state
 
+**December 29, 2026 · [ENSEMBLE](../reports/2026-12-29-floorplan/ensemble.md)** on `lenovo/shared-cast` carries the family into the Arena suits, adjusts Luke’s lighting and corrects Town Drive boarding. Local Windows review covers all five aboard Evenfall, four at pickup and both Arena partners with Luke. The combined export still needs a clean build.
+
 **December 29, 2026 · [UNISON](../reports/2026-12-29-floorplan/unison.md)** on `lenovo/shared-cast` connects The Hum and Evenfall to the same five fitted people. Town Drive and Luke’s traversal roles use the shared civilian cast. See the receipt for the modes exercised and the remaining player checks.
 
 **December 29, 2026 · [KINSHIP](../reports/2026-12-29-floorplan/kinship.md)** on `lenovo/floorplan` updates the five Tripo actors in The Hum. Four local Windows films cover the faces, collar seals and chapter gestures. Live controller and combined export checks remain open.

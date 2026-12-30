@@ -1,6 +1,8 @@
 # FLOORPLAN · House and The Hum · December 29, 2026
 
-**Current actor review** · [KINSHIP](kinship.md) covers collar fit, eye movement and hand contact.
+**Family across scenes** - [ENSEMBLE](ensemble.md) compares Evenfall, Town Drive, Playground and Arena with the [UNISON chapter](unison.md).
+
+**Chapter actor review** · [KINSHIP](kinship.md) covers collar fit, eye movement and hand contact.
 
 **Room review** · [HOMECOMING](homecoming.md) shows the corrected layout in The Hum with the five Tripo characters.
 

@@ -12,6 +12,8 @@
 
 Change a person in the common source and run the [cast checks](../../tools/story/README.md). Keep the chapter’s view, seated controls, recorded acting and traversal targets in their respective scenes. See the [verification report](../reports/2026-12-29-floorplan/unison.md) for the exact scope and outstanding checks.
 
+[ENSEMBLE](../reports/2026-12-29-floorplan/ensemble.md) uses the chapter's recorded gait clips in the van sequence and for Arena partners. Launch, shield, seat and bag gestures depend on the task. Luke keeps the traversal controller’s foot planting, climb, swing and reach on his shared figure. Arena and boarding use the same helmet reader. The Windows review leaves the integrated export and live device checks open.
+
 ## Paul's pick, December 28
 
 Paul chose Tripo: "Use my Tripo to do the characters". The first set is made: [five figures](../reports/2026-12-28-tripo-family/README.md) from written descriptions, realistic, rigged, at the family's heights, about 60,000 triangles each, all off. They have no face shapes yet, so they can't talk or blink, and they aren't likenesses because no photo went in. [Lenovo prompt 24](astra/24-tripo-family-figures.md) verified all five Humanoid imports in a separate Windows player. The [film, views and live frame times](https://github.com/paulmalmquist/space_dragon/blob/lenovo/results/docs/reports/2026-12-28-tripo-family/README.md) compare them with the Story cast. Maria needed Enforce T-Pose. None needed manual bone mapping. The ten-figure scene measured 3.68 ms at p95 against 1.68 ms for the current five. The comparison below is kept as written.

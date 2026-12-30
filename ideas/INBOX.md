@@ -2414,3 +2414,7 @@ CONFIRMED for the existing chapter cast. [KINSHIP evidence and four videos](../d
 > Do you understand the underlying problem I’ve identified? We need global things to be consistent. Paul is always Paul and Luke is always Luke etc . Their motion should be consistent and leverage shared code unless it deviates meaningfully.
 
 CONFIRMED. Route through the [characters plan](../docs/plans/CHARACTERS_PLAN.md) and [UNISON checks](../docs/reports/2026-12-29-floorplan/unison.md). The same person can have different targets, actions and equipment. Avoid assigning an appearance, movement rhythm or gait from a seat number.
+
+> Lets check Evenfall, Town Drive, Playground and Arena too. Make sure everyone looks and moves consistently with The Hum. Fix anything that’s off, coordinate with the other sessions and builds and get me updated videos.
+
+December 29, 2026 · SD-176 · CONFIRMED. [ENSEMBLE](../docs/reports/2026-12-29-floorplan/ensemble.md) extends the family checks to the cabin, curbside pickups, traversal and both Arena partners.

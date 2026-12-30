@@ -15,7 +15,7 @@ python -B -m unittest discover -s tests -p 'test_story*.py'
 dotnet test tools/unity/chapter-tests/ChapterTests.csproj
 ```
 
-The packer reads this checkout’s StoryData. The SCC1 files hold the fitted actor and the HOM1 resources hold only clothes, collar and speech differences plus suit reveal timing. A stale wardrobe is rejected. The travel clip subset is copied verbatim from motion.sda for standalone Town Drive. The light streams track the same vertex order. The runtime poses and per-person gaze materials stay local to each performance. Use `--verify-kinship` only when reproducing the 29bf6206 source files.
+The packer reads this checkout’s StoryData. The SCC1 files hold the fitted actor and the HOM1 resources hold only clothes, collar and speech differences plus suit reveal timing. A stale wardrobe is rejected. The travel clips for Town Drive and the Arena partners come from motion.sda. Each actor uses the recorded cycle and scales it to their leg length. The packer also copies the two Arena helmets from StoryData. Update the source suit or helmet there and regenerate the paired resources. Both the boarding and Arena renderers use FamilyHelmet. The light streams track the same vertex order. The runtime poses and per-person gaze materials stay local to each performance. Use `--verify-kinship` only when reproducing the 29bf6206 source files.
 
 The Blender room source now places the smaller TV at the yard corner. To see the bedroom, sliding door, lining and working TV, run The Hum in the player. The standalone Blender and `-storyShots` views omit chapter-built details.
 
