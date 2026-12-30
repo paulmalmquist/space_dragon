@@ -19,6 +19,7 @@ namespace SpaceDragon.FirstContact
             public Quaternion? hand;
             public float goal, weight, speed = 5;
             public float grip, gripGoal, greeting;
+            internal float padWeight = 1;
             /// <summary>1 takes the fingers from the recording, whatever they were doing, so a hold that fits once fits every time.</summary>
             public float still, stillGoal;
             /// <summary>How much quicker than a calm hand this one may go, for something practised that follows its own path.</summary>
@@ -32,7 +33,7 @@ namespace SpaceDragon.FirstContact
             // Where the hand is shown, seen from the shoulder and the body's way round, how fast it goes there, where it was asked to be on the last frame, and how far behind it still is.
             internal bool calm; internal Vector3 calmAt, calmSpeed, calmWas; internal float behind, holding = 1;
             public void To(Vector3 place, float amount = 1) { target = place; goal = amount; }
-            public void Rest() { goal = 0; hand = null; brisk = 1; stillGoal = 0; tied = greeting = 0; }
+            public void Rest() { goal = 0; hand = null; brisk = 1; stillGoal = 0; tied = greeting = 0; padWeight = 1; }
         }
 
         private sealed class Track
@@ -114,6 +115,7 @@ namespace SpaceDragon.FirstContact
             iris = actor.Eyes;
             skin = actor.Face;
             GradePortrait(skin.sharedMesh);
+            FinishSkin();
             height = actor.Height;
             int count = figure.Joints.Count;
             names = new string[count]; bone = skin.bones; rest = new Quaternion[count];
@@ -717,7 +719,7 @@ namespace SpaceDragon.FirstContact
                 // shorter chain and the outside grip need less extra flexion.
                 float allowance = member == FamilyMember.Luke || partner.member == FamilyMember.Luke ? .26f
                     : member == FamilyMember.Maria && partner.member == FamilyMember.Luna ? .32f : 1;
-                change = Mathf.Min(change, 7) * allowance;
+                change = Mathf.Min(change, 7) * allowance * (leftSide ? left : right).padWeight;
                 float pressure = Mathf.SmoothStep(0, 1, (closed - (i == 0 ? .48f : .18f)) / .49f);
                 float angle = glove.correction[i] = Mathf.Lerp(glove.correction[i], change * pressure, 1 - Mathf.Exp(-23 * dt));
                 knuckle.rotation = Quaternion.AngleAxis(.35f * angle, axis) * knuckle.rotation;

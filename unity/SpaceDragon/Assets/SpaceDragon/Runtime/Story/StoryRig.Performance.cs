@@ -120,12 +120,61 @@ namespace SpaceDragon.FirstContact
         private static readonly string[] paired = { "smile", "frown", "browUp", "browDown", "browSad", "squint" };
         private readonly Vector2[] sides = new Vector2[paired.Length];
 
+        // Compute a change in surface direction rather than replacing the
+        // fitted normals. This keeps authored seams and hair shading intact.
+        private static Vector3[] PoseNormals(Vector3[] vertices, int[] triangles, Vector3[] delta)
+        {
+            var n = new Vector3[vertices.Length];
+            Vector3 At(int i) => delta == null ? vertices[i] : vertices[i] + delta[i];
+            for (int j = 0; j < triangles.Length; j += 3)
+            {
+                int a = triangles[j], b = triangles[j + 1], c = triangles[j + 2];
+                var v = Vector3.Cross(At(b) - At(a), At(c) - At(a));
+                n[a] += v; n[b] += v; n[c] += v;
+            }
+            for (int i = 0; i < n.Length; i++) n[i] = n[i].normalized;
+            return n;
+        }
+
+        private void FinishSkin()
+        {
+            string id = member.Id;
+            if (!StoryFiles.Has(id + "_tone.png") || !StoryFiles.Has(id + "_relief.png") ||
+                !StoryFiles.Has(id + "_finish.png")) return;
+            var surface = skin.sharedMaterial;
+            void Bind(string slot, string suffix, bool linear)
+            {
+                var page = StoryFiles.Picture(id + suffix, linear, true);
+#if !UNITY_WEBGL || UNITY_EDITOR
+                // Preserve fine normals without runtime block compression.
+                // These story-only pages never need CPU sampling after upload.
+                if (page.isReadable) page.Apply(false, true);
+#endif
+                surface.SetTexture(slot, page);
+            }
+            Bind("_BaseMap", "_tone.png", false);
+            Bind("_SurfaceNormal", "_relief.png", true);
+            Bind("_SurfaceData", "_finish.png", true);
+            Debug.Log("[Skin] " + id + " local portrait maps");
+        }
+
+
         private static void SplitPortrait(Mesh mesh, System.Collections.Generic.List<Vector3> chart)
         {
             if (mesh.GetBlendShapeIndex("smile.L") >= 0) return;
             var delta = new Vector3[mesh.vertexCount];
             var part = new Vector3[mesh.vertexCount];
             var other = new Vector3[mesh.vertexCount];
+            var vertices = mesh.vertices;
+            var triangles = mesh.GetTriangles(0);
+            var baseline = PoseNormals(vertices, triangles, null);
+            void AddSide(string label, Vector3[] displacement)
+            {
+                var normals = PoseNormals(vertices, triangles, displacement);
+                for (int i = 0; i < normals.Length; i++)
+                    normals[i] = Vector3.ClampMagnitude(normals[i] - baseline[i], .32f);
+                mesh.AddBlendShapeFrame(label, 100, displacement, normals, null);
+            }
             int count = 0;
             foreach (string key in paired)
             {
@@ -138,8 +187,8 @@ namespace SpaceDragon.FirstContact
                     part[i] = delta[i] * share;
                     other[i] = delta[i] - part[i];
                 }
-                mesh.AddBlendShapeFrame(key + ".L", 100, part, null, null);
-                mesh.AddBlendShapeFrame(key + ".R", 100, other, null, null);
+                AddSide(key + ".L", part);
+                AddSide(key + ".R", other);
                 count++;
             }
             Debug.Log("[Portrait] " + mesh.name + " paired shapes " + count);
@@ -267,6 +316,7 @@ namespace SpaceDragon.FirstContact
 
         private float Mood(string id) => face.TryGetValue(id, out float value) ? value : 0;
 
+        private float attentionPulse, lastFocus, jawRest, browRest, previousVoice;
         private void AnimateFace(float dt)
         {
             foreach (var pair in feeling)
@@ -319,10 +369,28 @@ namespace SpaceDragon.FirstContact
             Shape("wide", open * wide);
             float look = Mathf.Clamp(eyeTurn.x / 17, -1, 1) * gazeNow;
             float lead = member == FamilyMember.Maria || member == FamilyMember.Luke ? -1 : 1;
-            float interest = asleep ? 0 : (.14f * lead + .16f * look);
-            float lift = brow + Mood("browUp") * (1 - .44f * settle)
+            // Eye travel precedes the brow response. A held expression
+            // relaxes between lines and briefly returns on a new fixation.
+            float shift = Mathf.Abs(look - lastFocus);
+            lastFocus = look;
+            float recovery = Mathf.Clamp01(previousVoice - voiceLevel);
+            previousVoice = voiceLevel;
+            if (cutNow || asleep) attentionPulse = jawRest = browRest = 0;
+            else if (dt > 0)
+            {
+                attentionPulse = Mathf.Clamp01(attentionPulse * Mathf.Exp(-4.4f * dt)
+                    + shift * 1.8f + recovery * .32f);
+                jawRest = Mathf.Lerp(jawRest, .085f * attentionPulse + .06f * wide + .045f * voiceLevel,
+                    1 - Mathf.Exp(-10 * dt));
+                browRest = Mathf.Lerp(browRest, .18f * attentionPulse + .08f * (1 - open),
+                    1 - Mathf.Exp(-9 * dt));
+            }
+            float interest = asleep ? 0 : (.11f * lead + .15f * look + .12f * attentionPulse * lead);
+            float lift = browRest + brow + Mood("browUp") * (1 - .57f * settle)
                 + .12f * syllable + .21f * browAccent * (1 - Mood("browDown"));
-            float grin = smile * (1 - .42f * voiceLevel);
+            float lipSeal = Mathf.Clamp01(formed[0] * 1.6f);
+            float grin = Mathf.Lerp(smile, cheek, .26f) * (1 - .49f * voiceLevel)
+                * (1 - .31f * lipSeal) * (.91f + .09f * attentionPulse);
             Express(0, grin, interest + .10f * lead * (1 - Mathf.Clamp01(smileAge * 2)), dt);
             Express(1, Mood("frown"), -.72f * interest, dt);
             Express(2, lift, interest + .15f * lead * emphasis, dt);
@@ -331,9 +399,9 @@ namespace SpaceDragon.FirstContact
             Express(5, FamilyMotion.Squint(open, wide, Mood("squint") + .055f * emphasis, cheek),
                 .8f * interest, dt);
             // Let bilabials close the mouth even under a surprised expression.
-            float closure = Mathf.Clamp01(formed[0] * 1.6f);
+            float closure = lipSeal;
             float vowel = Mathf.Max(formed[9], formed[12]);
-            Shape("jaw", (Mood("jaw") * (1 - .55f * voiceLevel) + .09f * vowel) * (1 - closure));
+            Shape("jaw", (Mood("jaw") * (1 - .55f * voiceLevel) + .09f * vowel + jawRest) * (1 - closure));
             Shape("funnel", Mood("funnel") * (1 - closure));
 
             // Slide the gaze on the fitted corneas without dragging the lids.

@@ -104,10 +104,22 @@ namespace SpaceDragon.FirstContact
             float closed = Ease(one.near);
             // A few millimetres of clearance for the gloves. Keep the palms
             // opposed as the torso pitches through the banking turn.
-            // The fitted left glove seats deeper around Lyla's palm as
-            // Paul rolls forward. Ease the extra space out before landing.
-            float lining = big == paul && small == lyla ? .004f : big == paul && small == luke ? .0018f : 0;
+            // Fit the palm in the moving hand frame. Lyla's knuckles
+            // settle past Paul's thumb as the upright grip rolls to prone.
+            // Both offsets are in metres (fingers, palm normal, thumb).
+            float lining = big == paul && small == luke ? .0018f : 0;
             var between = Way(grasp.wrist) + palm * (.045f * (1 - closed) + (.006f + lining) * up);
+            p.padWeight = q.padWeight = 1;
+            if (big == paul && small == lyla)
+            {
+                var upright = new Vector3(.0036f, .0045f, -.0006f);
+                var prone = new Vector3(.0064f, .0012f, .0015f);
+                var fit = Vector3.Lerp(upright, prone, Mathf.SmoothStep(0, 1, up));
+                between += Way(fit) * Mathf.SmoothStep(0, 1, closed);
+                // The standing grasp already curls around the little hand.
+                // Add distal flexion only as the load moves down the fingers.
+                p.padWeight = q.padWeight = Mathf.SmoothStep(.08f, .84f, up);
+            }
             Vector3 at = middle - between * .5f, other = middle + between * .5f;
 
             // Nobody's arm is longer than it is, so the place moves to where both can reach. The last bit goes little by little.

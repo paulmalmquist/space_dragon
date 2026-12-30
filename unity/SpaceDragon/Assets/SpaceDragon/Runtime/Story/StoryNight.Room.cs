@@ -229,10 +229,12 @@ namespace SpaceDragon.FirstContact
             var warm = Color.Lerp(new Color(.35f, .45f, .75f), Color.white, level);
             look.Ambient(new Color(.40f, .33f, .27f) * Mathf.Lerp(.10f, 1, level) * warm, new Color(.34f, .26f, .20f) * Mathf.Lerp(.10f, 1, level) * warm, new Color(.26f, .17f, .11f) * Mathf.Lerp(.10f, 1, level) * warm);
             faces = 0;
-            look.Lamp("floor", new Vector3(-2.8f, 1.62f, -2.02f), new Color(1, .70f, .42f), 5.2f * level, 6, true);
-            look.Lamp("side", new Vector3(-6.46f, 1.1f, -2.06f), new Color(1, .70f, .42f), 2.4f * level, 5, true);
-            look.Lamp("desk", new Vector3(-5.25f, 1.10f, 2.68f), new Color(1, .72f, .45f), 2.0f * level, 4, true);   // the lamp on the TV console
-            look.Lamp("fill", new Vector3(-2.2f, 2.2f, .9f), new Color(1, .82f, .62f), 1.5f * level, 6, true);
+            look.Lamp("floor", new Vector3(-2.8f, 1.62f, -2.02f), new Color(1, .80f, .63f), 4.35f * level, 6, true);
+            look.Lamp("side", new Vector3(-6.46f, 1.1f, -2.06f), new Color(1, .79f, .61f), 2.15f * level, 5, true);
+            look.Lamp("desk", new Vector3(-5.25f, 1.10f, 2.68f), new Color(1, .81f, .66f), 1.94f * level, 4, true);   // the lamp on the TV console
+            // Broader, cooler return from the light wall beside the screen.
+            // Reuse the existing actor fill, preserving the room light budget.
+            look.Lamp("fill", new Vector3(-2.66f, 2.16f, 1.47f), new Color(.84f, .92f, 1), 2.68f * level, 6, true);
             // A little reflected pendant light on the island front and the appliance doors.
             look.Lamp("island", new Vector3(-7.95f, 1.35f, .22f), new Color(1, .83f, .66f), 2.1f * level, 3.5f);
             look.Lamp("cabinets", new Vector3(-10.85f, 1.42f, 1.24f), new Color(1, .86f, .72f), 1.6f * level, 3.2f);
@@ -400,6 +402,11 @@ namespace SpaceDragon.FirstContact
             yield return Wait(.9f);
             Watch(maria, luke);
             After(.21f, () => Watch(luna, luke));
+            // Maria registers Luke before answering him with a smile.
+            maria.Feel("browUp", .36f);
+            After(.24f, () => maria.Feel("smile", .74f));
+            After(.59f, () => maria.Feel("browUp", .07f));
+            After(1.18f, () => maria.Feel("smile", .39f));
             yield return Say("l00", .15f);
             Watch(luke, Screen0);
             // One burst of excitement, then listen. Do not loop the arm wave across the countdown.
@@ -424,8 +431,16 @@ namespace SpaceDragon.FirstContact
                 float lift = n == 10 || n == 5 ? 4.6f : n % 2 == 0 ? 3.2f : 1.8f;
                 luke.lean = new Vector3(-lift, 0, n % 2 == 0 ? -.8f : .6f);
                 After(.21f + lift * .026f, () => luke.lean = Vector3.zero);
+                if (n == 8)
+                {
+                    Watch(paul, luke);
+                    paul.Feel("smile", .61f);
+                    After(.52f, () => { Watch(paul, Screen0); paul.Feel("smile", .27f); });
+                }
                 if (n == 6)
                 {
+                    maria.Feel("browUp", .34f);
+                    After(.55f, () => maria.Feel("browUp", .08f));
                     Watch(luna, () => Top(built));
                     After(.28f, () => { Watch(maria, lyla); maria.Feel("smile", .68f); });
                 }

@@ -1,5 +1,7 @@
 # Current project state
 
+**December 30, 2026 · SD-194.** [The Hum on GRADE](../reports/2026-12-29-floorplan/pulse.md) uses a refitted Paul–Lyla grip, gaze-responsive facial acting and local skin maps in a private player. Visual approval and combined-build integration remain open.
+
 **December 30, 2026 · SD-194.** [The Hum, fourth take](../reports/2026-12-29-floorplan/hands.md) uses independent facial controls, partner-aware finger pressure and the revised DEW turf in the yard and flight town. Private Windows candidate. Shared integration and approval remain open.
 
 **December 30, 2026 · SD-194.** [The Hum, third take](../reports/2026-12-29-floorplan/living.md) uses the optional local conversation, clasp and expression data with 64 VERANDA houses in the flight town. Private Unity Windows candidate. Shared integration and visual approval remain open.
