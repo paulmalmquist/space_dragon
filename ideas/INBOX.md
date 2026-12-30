@@ -8,6 +8,22 @@ Write below in whatever order it occurs to you. Plain text is enough. You can al
 
 ## New thoughts
 
+### December 30, 2026 — More Town Drive houses in the latest player (SD-195)
+
+Owner, chat (Lenovo local date)
+
+> go ahead and incorporate the town improvements into the latest build and expand to more houses using the unity pack without changing our layout. coordinate with the other sessions
+
+CONFIRMED. Follow-up to the December 29 request. Route to [SD-195](../docs/project/IDEA_LEDGER.md) and the [VERANDA Windows check](../docs/reports/2026-12-30-veranda.md). Preserve the town and the original player. Keep the licensed exterior data local.
+
+### December 29, 2026 — Selective Town Drive scenery (SD-195)
+
+Owner, chat (Lenovo local date)
+
+> unity hub is now installed and i bought this town asset in unity. can you please work with that and transfer the good parts of that to our town without messing with the layout? do you get what i mean? can we work with that?
+
+CONFIRMED direction. Route to [SD-195](../docs/project/IDEA_LEDGER.md) and the [PORCH check](../docs/reports/2026-12-29-porch.md). Use the owned pack as a local art source. Keep the existing map and all interactions. Individual selections are PROPOSED.
+
 ### December 28, 2026 — Town Drive graphics defaults (SD-171)
 
 Owner, chat (Lenovo local date)

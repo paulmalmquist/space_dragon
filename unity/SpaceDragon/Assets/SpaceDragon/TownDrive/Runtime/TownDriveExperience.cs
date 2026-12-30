@@ -196,7 +196,7 @@ namespace SpaceDragon.TownDrive.Runtime
                 BuildStorefront();
                 InstallMap(data);
                 surfaces = new TownDriveSurfaces(transform, roadLook.Contrast);
-                streetscape = new TownDriveStreetscape(transform, session.Simulation.Route, GardenOrigin);
+                streetscape = new TownDriveStreetscape(transform, session.Simulation.Route, GardenOrigin, mapRoot);
                 planting = new TownDrivePlanting(transform, session.Simulation.Route);
                 roadSound = new TownDriveRoadSound(transform, driveCamera.transform);
                 lightPass = new TownDriveLightPass(transform, playerRoot, driveCamera.transform,

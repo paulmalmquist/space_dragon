@@ -44,6 +44,11 @@ namespace SpaceDragon.FrontDoor
                 SceneManager.LoadSceneAsync(DoorMenu.Scene(FrontDoorRoute.Dogfight), LoadSceneMode.Single);
                 return;
             }
+            if (Array.IndexOf(Environment.GetCommandLineArgs(), "-townDrive") >= 0)
+            {
+                SceneManager.LoadSceneAsync(DoorMenu.Scene(FrontDoorRoute.Drive), LoadSceneMode.Single);
+                return;
+            }
             // The two scene pilots must run without menu input, title music or
             // a campaign slot. The Hum records the real title and day change.
             if (OfflineFilm.Requested("town-drive") || OfflineFilm.Requested("dogfight"))

@@ -1,5 +1,7 @@
 # Current milestone
 
+**December 30, 2026 · SD-195** — [VERANDA](../reports/2026-12-30-veranda.md) covers the private Windows Town Drive scenery expansion. The purchased models occupy existing sites. Shared map defaults are unchanged.
+
 **December 29 · SD-197.** [Windows Oscar flight](../reports/2026-12-29-oscar/README.md) uses the same cockpit and helm as Dogfight. Validate an adult headset and the private service before enabling cloud dialogue. Test travel has no campaign unlocks.
 
 **December 28 · [RIPPLE and LAGOON](../reports/2026-12-28-lenovo-pacing/README.md).** The worst garden transition fell from 85.52 to 13.28 ms. The Story route went from 15 frames over 33 ms on DAYSTAR to five and then zero on LAGOON. First-run consistency remains open. SD-176 passed its [isolated motion review](https://github.com/paulmalmquist/space_dragon/blob/lenovo/results/docs/reports/2026-12-28-tripo-family/README.md) with the game cast unchanged.
