@@ -1,0 +1,67 @@
+# The Hum · From the sofa to the first flight
+
+December 29, 2026 · SD-190 and SD-194 · Chapter 1 · Unity review
+
+**Reading the list.** Implemented means the change is in this branch. The [review record](../reports/2026-12-29-floorplan/first-flight.md) distinguishes the scenes filmed from the ones checked in source. Proposed items are visual targets for subsequent passes. They leave the dialogue, story events, five suit owners, game objectives, assist rules and checkpoint sequence intact.
+
+## 1. A familiar room
+
+**Implemented**
+- Keep the seated eye approximately 1.14 m above the tile. Start with the small television and the yard visible together. Turn from the neck, pause near the TV, look through the door, then return to a comfortable sightline.
+- Wrap the pale checks around the corner. Put the miniature refrigerator, tap, hobs, oven fronts, microwave, controls and silver pulls under the TV. Give the computer its own narrow stand and route the lead behind the set.
+- Frame the patio with white trim, a handle and a narrow track. Keep the passage open. Show the fan, porch paving, planting and white lake fence through the opening.
+- Add shaded fabric, blue cushions with piping, two throw pillows, a patterned gray rug, return counter, bins and a taped moving carton. Keep the red toy rockets off the walking route.
+- Bake the contact shade for individual faces, vary cloth weave, highlight cushion edges and darken the folds of the shade. Place soft shadows on the right plane under the toys, furniture and carton.
+
+**Proposed**
+- Resolve the existing model's extra right-hand window and align the breakfast counter with the actual opening into the kitchen. Test one continuous walk between the two rooms.
+- Match cabinet depth and glass spacing to additional side angles if available. Check the sliding leaf overlap and recessed grip against the near profile. Add subtle glass reflections only to the closed portion.
+- Replace the repeated miniature rockets with a mixed set of recognizable toys. Model the wheels and axles, give hard plastic a satin highlight and add edge wear where a hand or wheel would touch.
+- Vary the tile grout, window-shade folds and compression under each seated actor. Give the back cushions a soft crown, crease the corners, and add a narrow contact seam along the seat.
+- Recalculate the entire room's indirect lighting, including old furniture shadows. Match the cool yard to the warm side lamps without flattening dark fabric. Check the television during countdown, blackout and restored power.
+
+## 2. From a quiet evening to the impact
+
+**Implemented**
+- Vary the family’s response to the count. Let Luke turn toward his mother, then settle his arms. Look down at the tower between numbers. Let the parents exchange glances instead of staring at the screen throughout.
+- Show the remote press and its brief light. Follow the moving hand with Luke’s eyes, then shift the focus to Dad. Keep the mother's seated motion continuous across the blackout.
+- Give the interruption time to register. Let each person look toward the source of the sound, tighten their shoulders and recover at a different time.
+
+**Proposed**
+- Check each Tripo portrait under a neutral key, side lamp, TV-only light and a backlit doorway. Check eyelid closure, catchlights, hair silhouette, ear translucency and neck seams before changing the skin tone.
+- Time consonants to the lips, allow the mouth to settle after speech, and keep a listener's jaw still. Bring the eyes to the speaker a fraction before the head turns.
+- Keep elbows clear of the cushion and legs. Match wrist roll, fingertip pressure and the remote angle. Check each block from pick-up to release, including occlusion between fingers.
+- Stagger the interruption through eye movement, breathing, hands and weight shift. Have the loudest impact move loose objects first. Let the lamp cord, rug and cushions settle at different rates.
+- Carry indoor room tone through the cut. Change the high frequencies of crickets as the camera crosses the door. Separate the outside impact from the indoor glass rattle and the distant return of the sound.
+
+## 3. Porch, yard, pod and suit reveal
+
+**Proposed**
+- Move around the play kitchen, clear the door jamb with the trailing shoulder, step over the track, shorten stride on the patio edge and transfer weight onto the grass.
+- Show depth in the lawn with varied blade height and clumps. Keep a clear route to the lake. Match contact shadows at heels, elbows and the edge of the fence.
+- Give the fence a visible pivot, loaded hands and a slight rebound. Let each person respond to the change in weight at a different instant.
+- Check pod impact direction, compressed soil, broken turf and cooling metal. Give the pod a material hierarchy of dark ceramic, brushed edges, recessed fasteners and controlled light spill.
+- Track the suit seal along each collar and wrist. Keep loose hair, cuffs and shoes clear of growing armor. Check Maria's shield reflection on the family, Luna's liquid edge and Lyla's scan aim.
+- Coordinate Luke’s 5½-year-old appearance, weight-bearing climb and blue line with the shared-character owner. Check hips over the planted foot, fingertip contact, free-leg swing, line sag, tension, recoil and release.
+
+## 4. The first time off the ground
+
+**Implemented**
+- Start on Luke's shoes. Bring the jets up independently, bend knees and hips while feet are planted, lift past the hover height a little and settle. Let his gaze travel from the boots toward Dad.
+- Shorten the exhaust near the ground and spill its light onto the grass. Vary the pulses and particle timing. Keep the stronger plume aligned with the calf and ankle.
+- Stagger the remaining four hovers. Give each person a different amount of sway. Let the arms find balance before reaching for another person.
+- Route the five bodies around each other on curved paths. Delay hand targets until they are close enough. Reduce the second of Luna's two bounces.
+- Keep the camera on the joined hands and rise into a profile. Load the jets with the player's hold, carry pitch and velocity into the first flight curve and blend the engine sound into the wind.
+- Let each person absorb touchdown at the hip and recover on a slightly different rhythm. Preserve the original time to the next scene.
+
+**Proposed**
+- Check thrust through the center of mass as the family banks, inclines and brakes. Add downwash that pushes grass and dust outward, with less force at greater altitude. Check the jet core from directly behind.
+- Keep shoulder reach within the fitted skeleton. Check child and adult palm contacts in silhouette. Use a wrist turn and elbow bend to recover tension before moving the shoulder.
+- Match the camera to the view ahead. Keep the horizon readable on banks and the next ring visible during steering. Reduce background smearing before applying any cinematic motion blur.
+- Replace flat rooftops along the actual flight path with distinct Tripo house silhouettes, warm window clusters and material variation. Keep roof ridges, palms, streetlights, cars and lake reflections stable at distance.
+- Check all seven ring crossings, missed-ring feedback, manual and assisted steering, pause, reload, return to the yard, foot contact, boot shutdown and release of hands.
+- Follow through to the map, last conversation, sleeping poses and the sunrise checkpoint. Compare one complete run at native speed to the fixed-clock recording before approving the chapter.
+
+## Asset decisions
+
+Use the existing five fitted Tripo figures and their expression, clothing, hair and suit data for the current performance pass. A new generic face would not fix a hand moving through a prop. If new assets are commissioned, prioritize the hero objects that hold the frame for several seconds, then the roofs along the visible route. Inspect silhouette, scale, UV seams, material response, pivots, triangle counts, storage and in-player cost on each accepted model. Keep the home video out of models, textures and the player.

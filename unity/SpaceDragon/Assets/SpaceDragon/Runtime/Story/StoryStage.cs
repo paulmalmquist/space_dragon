@@ -219,8 +219,23 @@ namespace SpaceDragon.FirstContact
                 yield break;
             }
             int from = Session.StartBeat(withTitle, PlayerPrefs.GetInt(Saved, 0), Scenes.Length, out bool jump);
+#if UNITY_STANDALONE_WIN && !UNITY_EDITOR
+            if (Session.Automatic && !Watched && this is StoryNight night && StoryShots.Argument("-storySeat") == "1")
+            {
+                Go(ShowSeat(night));
+                yield break;
+            }
+#endif
             Go(Play(from, jump));
         }
+#if UNITY_STANDALONE_WIN && !UNITY_EDITOR
+        private IEnumerator ShowSeat(StoryNight night)
+        {
+            Arrange(1);
+            yield return night.SeatedReview();
+            Application.Quit();
+        }
+#endif
         private float lastFrame; private int paintFrom, picturesFrom;
         private bool Watched => film != null || snap != null;
         private string Saved => "SpaceDragon.Story." + GetType().Name + ".Beat";

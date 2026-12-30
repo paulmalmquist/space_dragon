@@ -31,6 +31,7 @@ def furniture():
     clean()
     furnish()
     bpy.context.view_layer.update()
+    charts={}
     points=[]; normals=[]; uv=[]; faces=[[],[],[]]; palette=[]
     for o in sorted(bpy.context.scene.objects,key=lambda o:o.name):
         me=o.data
@@ -40,21 +41,26 @@ def furniture():
         me.calc_loop_triangles()
         indices={}
         for tri in me.loop_triangles:
+            face=o.matrix_world.to_3x3() @ tri.normal
+            unit=(-face.x,face.z,-face.y)
+            axis=max(range(3),key=lambda j: abs(unit[j]))
+            chart=(o.name,axis,1 if unit[axis]>0 else -1,color)
             for i in tri.loops:
                 v=me.loops[i].vertex_index
                 normal=o.matrix_world.to_3x3() @ me.corner_normals[i].vector
                 norm=tuple(round(t*127) for t in (-normal.x,normal.z,-normal.y,0))
-                if (v,norm) not in indices:
+                if (v,norm,chart) not in indices:
                     indices[v,norm]=len(points)
                     a,b,c=o.matrix_world @ me.vertices[v].co
                     points.append((-a,c,-b))
                     normals.append(norm)
-                    if o.name=='play.rug':
-                        uv.append((.02+.96*((a-1.51)/3.94),.22+.76*((b+1.444)/2.64)))
-                    else:
-                        uv.append(((k%16+.5)/16,(k//16+.5)/16))
+                    charts.setdefault(chart,[]).append(len(points)-1)
+                    uv.append(((k%32+.5)/32,(k//32+.5)/32))
                 faces[1 if color in ('a9adb2','242332') else 0].append(indices[v,norm])
-    assert len(palette)<=48
+    assert len(palette)<=64
+    from playroom_shade import bake
+    uv=np.array(uv)
+    bake(OUT,np.array(points),[np.array(f).reshape(-1,3) for f in faces],charts,uv,palette)
     (OUT/'palette.txt').write_text('\n'.join(palette))
     return 'play',np.array(points),np.array(normals),np.round(np.array(uv)*65535),[np.array(f).reshape(-1,3)[:,::-1] for f in faces[:2]]
 

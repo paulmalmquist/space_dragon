@@ -81,16 +81,33 @@ def furnish():
     for x in [-3.27,-4.68,-5.6]:
         block('outlet',white,x,.817,-2.572,.124,.077,.024)
     # A few bright plastic toys on the rug and near the breakfast bar.
-    for x,z,k in [(-1.52,1.36,1),(-2.12,.52,.68),(-2.49,-.46,.45)]:
+    for x,z,k in [(-1.52,1.36,1),(-2.08,1.04,.72)]:
         lathe('play.rocket',paint('cf3840'),x,.104,z,[(r*k,y*k) for r,y in
             [(0,0),(.13,0),(.095,.08),(.139,.24),(.112,.35),(.06,.424),(0,.436)]],24)
         lathe('play.cap',paint('f0b445'),x,.104+.413*k,z,[(0,0),(.072*k,0),(.04*k,.045*k),(0,.045*k)],16)
         for sign in [-1,1]:
             block('fin','bd3541',x,.09+.1*k,z+sign*.124*k,.05*k,.19*k,.061*k,.009).rotation_euler.x=sign*.31
         lathe('play.belt',paint('f0b445'),x,.103+.176*k,z,[(.139*k,0),(.141*k,.019*k)],24)
+        # Raised rim and a deep blue observation window.
+        for radius,offset,color in [(.055,.139,'ede7cf'),(.043,.144,'344b64')]:
+            port=lathe('play.port',paint(color),x-offset*k,.104+.277*k,z,
+                       [(0,0),(radius*k,0),(radius*k,.006*k),(0,.006*k)],20)
+            port.rotation_euler.y=1.570796
     for i in range(6):
-        block('brick',['368e94','efb245','cc4640'][i%3],-2.65+.14*i,.137,.2+(i%3)*.116,.086,.065,.077,.01).rotation_euler.z=i
+        block('brick',['368e94','efb245','cc4640'][i%3],-2.41+.151*i,.137,.79+(i%3)*.037,.086,.065,.077,.01).rotation_euler.z=i
     for i in range(3):
         block('bin',['4aa4a1','efb245','d37881'][i],-3.09,.2+i*.231,-2.296,.412,.209,.32,.017)
         block('slot',black,-3.09,.23+i*.231,-2.132,.116,.035,.012)
+    # Leave one taped carton against the breakfast bar, away from the path outside.
+    block('carton','b48961',-2.56,.281,-2.525,.426,.40,.45)
+    block('tape','cea77c',-2.56,.482,-2.525,.058,.003,.445)
+    block('tape','cea77c',-2.56,.423,-2.298,.058,.115,.003)
+    block('label','eee3c7',-2.56,.305,-2.296,.18,.083,.002)
+    # Small seat piping and a pair of loose throw cushions.
+    for x in [-3.91,-2.87]:
+        tube('play.piping',paint('546077'),[(x-.465,.509,1.632),(x+.465,.509,1.632)],.004,6)
+    for x,tint,lean in [(-4.22,'a84c44',.24),(-2.56,'556778',-.21)]:
+        cushion=block('throw',tint,x,.796,2.215,.432,.434,.166,.073)
+        cushion.rotation_euler.x=-.27
+        cushion.rotation_euler.y=lean
     block('rug','60606a',-3.48,.088,.124,3.94,.018,2.64,0)

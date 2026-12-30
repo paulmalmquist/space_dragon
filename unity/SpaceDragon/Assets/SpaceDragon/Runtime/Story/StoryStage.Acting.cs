@@ -16,7 +16,8 @@ namespace SpaceDragon.FirstContact
         /// <summary>The living room's floor, its rug, and the patio outside.</summary>
         protected static float HomeFloor(float x, float z)
         {
-            if (x < -.52f) return x > -5.8f && x < -2.2f && z > -1.32f && z < .48f ? .097f : .080f;
+            // Match playroom.py's rug centre (-3.48, .124) and 3.94 by 2.64 m footprint.
+            if (x < -.52f) return x > -5.45f && x < -1.51f && z > -1.196f && z < 1.444f ? .097f : .080f;
             return x < -.15f ? .075f : -.02f;
         }
 

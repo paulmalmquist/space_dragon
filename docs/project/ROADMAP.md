@@ -1,5 +1,7 @@
 # What comes next
 
+**SD-194 · December 29, 2026.** [Check the revised chapter](../plans/HUM_FIRST_FLIGHT.md) from the room through touchdown on the next combined build. Compare skin shading, contacts, flight timing and the doorway route with the seated branch.
+
 **SD-176, SD-190 and SD-192 · December 29, 2026.** Review [LIFELIKE](../reports/2026-12-29-floorplan/lifelike.md) for the handoff between family performances, the boot launch in Arena, cloth at moving joints and the five stations. Keep the [playroom reference correction](../plans/HOUSE_LAYOUT.md) for the next room pass. Likeness and natural movement remain owner review calls.
 
 **SD-190 · December 29, 2026.** [SHORELINE](../reports/2026-12-29-floorplan/shoreline.md) applies the lawn correction. On the next integrated export check First Contact’s lake opening, the two lawn sparks and Luke’s suit catch in The Hum.

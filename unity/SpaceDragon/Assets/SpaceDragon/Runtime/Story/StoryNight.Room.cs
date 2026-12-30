@@ -34,7 +34,7 @@ namespace SpaceDragon.FirstContact
             stream = new Reel("stream.reel"); signal = new Reel("signal.reel");
             screenPicture = paint.Keep(new Texture2D(2, 2, TextureFormat.RGB24, true)); stream.Show(0, screenPicture);
             mapPicture = StoryFiles.Picture("map.jpg");
-            screenPaint = paint.Lit("Story.screen", Color.black, Color.white * 1.3f, .72f, 0, null, screenPicture);
+            screenPaint = paint.Lit("Story.screen", Color.black, Color.white * 1.3f, .19f, 0, null, screenPicture);
             screenPane = Pane("Story.screen", Screen0, new Vector2(1.2f, .69f), ScreenTurn, screenPaint);
             // From inside, a window at night is dark. From outside it glows, until the lights go out.
             glass = paint.Flat("Story.glass", new Color(.010f, .016f, .030f), .90f);
@@ -238,8 +238,31 @@ namespace SpaceDragon.FirstContact
             look.Lamp("cabinets", new Vector3(-10.85f, 1.42f, 1.24f), new Color(1, .86f, .72f), 1.6f * level, 3.2f);
             look.Lamp("banister", new Vector3(-15.4f, 2.18f, -.12f), new Color(1, .80f, .59f), 3.3f * level, 4.4f);
             look.Lamp("dining", new Vector3(-13.38f, 1.77f, -.70f), new Color(1, .79f, .60f), 1.25f * level, 3.1f);
-            look.Lamp("lining", new Vector3(-1.25f, 2.12f, 1.84f), new Color(1, .82f, .62f), .68f * level, 2.25f);
+            // Soft reflected light from the opening. Keep it off faces, the TV and the lawn.
+            var bounce = look.Lamp("lining", new Vector3(-2.52f, 1.81f, 1.10f),
+                                   new Color(.86f, .90f, 1), 1.38f * level, 4.2f);
+            bounce.cullingMask = 1 << Indoors;
+            var threshold = look.Lamp("sill", new Vector3(-.12f, 1.68f, -.23f),
+                                      new Color(1, .76f, .55f), 1.20f * level, 3.85f);
+            threshold.cullingMask = 1 << Indoors;
             room.Glow(Color.Lerp(new Color(.030f, .040f, .070f), Color.white, level));
+        }
+
+        // The floor atlas predates these pieces. Feather the contact at their feet
+        // on the proper plane (the rug sits 17 mm above the tile).
+        private void RoomContacts()
+        {
+            if (!room.root.gameObject.activeSelf || lens.transform.position.x > .3f) return;
+            void Contact(float x, float z, float width, float depth, float darkness, float y = .083f)
+                => fx.Shade(new Vector3(x, y, z), Vector3.right * width, Vector3.forward * depth, darkness);
+            Contact(-1.025f, 1.96f, .49f, .81f, .54f);
+            Contact(-1.42f, 2.625f, .40f, .31f, .44f);
+            Contact(-2.56f, -2.525f, .40f, .37f, .50f);
+            Contact(-3.07f, -2.30f, .38f, .29f, .50f);
+            Contact(-3.37f, 2.06f, 1.52f, .83f, .44f);
+            Contact(-2.87f, 1.36f, .69f, .45f, .38f, .10f);
+            Contact(-1.52f, 1.36f, .22f, .23f, .45f, .10f);
+            Contact(-2.08f, 1.04f, .16f, .17f, .47f, .10f);
         }
 
         private void ScreenLight()
@@ -319,6 +342,7 @@ namespace SpaceDragon.FirstContact
             stream.Again(); stream.Show(0, screenPicture); screenPaint.SetTexture("_EmissionMap", screenPicture); screenPane.enabled = true;
             screenColor = new Color(.46f, .64f, 1); screenGlow = .62f; screenPower = 1;
             light.Add(ScreenLight);
+            light.Add(RoomContacts);
         }
 
         private int built;
@@ -369,10 +393,20 @@ namespace SpaceDragon.FirstContact
             Talk("s10", .8f);
             Recorded("opening-room", screenPane.enabled && built == 3);
             luke.Play("m.excited", .4f); Smile(.8f, luke, luna); Smile(.5f, maria, paul, lyla);
+            // The sofa is behind him. Step into the turn before he calls across
+            // the room, then let his eyes lead the way back to the countdown.
+            After(.37f, () => Turn(luke, luke.root.position + new Vector3(.69f, 0, -.72f), .50f));
+            After(.64f, () => Watch(luke, maria));
             yield return Wait(.9f);
-            Watch(luke, () => maria.Eyes);
+            Watch(maria, luke);
+            After(.21f, () => Watch(luna, luke));
             yield return Say("l00", .15f);
-            Watch(luke, () => Screen0);
+            Watch(luke, Screen0);
+            // One burst of excitement, then listen. Do not loop the arm wave across the countdown.
+            luke.Play("m.idle2", .55f);
+            Turn(luke, Screen0, .42f);
+            After(.24f, () => Watch(maria, Screen0));
+            After(.48f, () => Watch(luna, Screen0));
             for (int n = 10; n >= 3; n--)
             {
                 number = n; count0 = (float)clock;
@@ -385,7 +419,21 @@ namespace SpaceDragon.FirstContact
                 if (n == 3) break;
                 string id = "c" + n.ToString("00");
                 Talk(id + "a"); After(.06f, () => Talk(id + "b", .8f)); After(.13f, () => Talk(id + "d", .75f));
-                luke.lean = new Vector3(-6, 0, 0); After(.25f, () => luke.lean = Vector3.zero);
+                // Give the numbers different emphasis. Luna checks the tower
+                // on the sofa close-up, then looks up for the last few counts.
+                float lift = n == 10 || n == 5 ? 4.6f : n % 2 == 0 ? 3.2f : 1.8f;
+                luke.lean = new Vector3(-lift, 0, n % 2 == 0 ? -.8f : .6f);
+                After(.21f + lift * .026f, () => luke.lean = Vector3.zero);
+                if (n == 6)
+                {
+                    Watch(luna, () => Top(built));
+                    After(.28f, () => { Watch(maria, lyla); maria.Feel("smile", .68f); });
+                }
+                if (n == 5)
+                {
+                    Watch(maria, Screen0);
+                    After(.33f, () => Watch(luna, Screen0));
+                }
                 yield return StoryMoves.HeldThings ? OneBlockHeld(n) : OneBlock(n);
             }
             // Three. And everything stops.
@@ -458,20 +506,31 @@ namespace SpaceDragon.FirstContact
             luke.Play("m.idle2", .5f);
             void Notice(StoryRig actor, float lift)
             {
+                Watch(actor, Screen0);
                 actor.Feel("smile", 0); actor.Feel("browUp", lift); actor.Feel("wide", lift * .82f);
+                // A startled expression peaks briefly, then becomes attention.
+                After(.51f + lift * .33f, () =>
+                {
+                    actor.Feel("browUp", lift * .39f); actor.Feel("wide", lift * .27f);
+                });
             }
             Notice(luke, .84f);
             After(.11f, () => Notice(paul, .49f));
             After(.18f, () => Notice(maria, .44f));
             After(.32f, () => Notice(luna, .68f));
             After(.45f, () => Notice(lyla, .59f));
-            AllWatch(() => Screen0);
-            // Hold the signal full in the frame over the packing cartons.
+            // Hold the signal full in the frame above the chaise.
             Push(new View(new Vector3(-3.82f, 1.36f, 1.68f), Screen0, 22), new View(new Vector3(-3.39f, 1.41f, 1.86f), Screen0, 19), 3, .8f);
             HoldRemote();
             yield return Wait(2.1f);
             paul.Feel("browUp", 0); paul.Feel("browDown", .52f);
             paul.Feel("wide", 0); paul.Feel("squint", .31f);
+            // Luke catches the movement of the remote before he looks up at Dad.
+            After(.18f, () =>
+            {
+                Watch(luke, () => remote.position);
+                Turn(luke, luke.root.position + new Vector3(-.34f, 0, .94f), .42f);
+            });
             yield return Say("l01", .25f);
             // Their faces, in its light.
             Push(new View(new Vector3(-2.92f, 1.30f, 1.20f), new Vector3(-4.21f, 1.02f, -.08f), 42, 6, paul.Eyes), new View(new Vector3(-3.02f, 1.29f, 1.16f), new Vector3(-4.19f, 1.04f, -.10f), 39, 6, paul.Eyes), 6);
@@ -487,6 +546,9 @@ namespace SpaceDragon.FirstContact
                 remoteLight.SetColor("_EmissionColor", Color.black);
             });
             Watch(luke, paul);
+            Watch(paul, luke);
+            After(.39f, () => Watch(paul, Screen0));
+            After(.54f, () => Watch(maria, paul));
             yield return Say("p01", .3f);
             Watch(lyla, luke);
             yield return Say("y01", .35f);
@@ -501,18 +563,43 @@ namespace SpaceDragon.FirstContact
             After(.28f, () => Watch(luke, paul));
             maria.Feel("browSad", .56f);
             AimRemote(new Vector3(-3.99f, .86f, .19f));
-            Watch(maria, paul); maria.Play("f.sit2", .3f);
+            // Keep the seated clip running through the exchange. Restarting
+            // it here used to move Maria's hands just as the screen went dark.
+            Watch(maria, paul); maria.lean = new Vector3(4, -2, 0);
             yield return Wait(.7f);
             Push(new View(new Vector3(-2.15f, 1.35f, .85f), new Vector3(-4.35f, .92f, -.65f), 45), new View(new Vector3(-2.3f, 1.33f, .7f), new Vector3(-4.35f, .92f, -.65f), 43), 7);
             yield return Say("m01", .25f);
+            // Let his ribcage follow the look over his shoulder. The chair
+            // stays put and FollowRemote still supports his hand on his knee.
+            paul.lean = new Vector3(1, 24, -2);
             Watch(paul, maria);
+            Watch(luna, maria);
             yield return Say("m02", .2f);
+            Watch(paul, () => remote.position);
+            paul.lean = new Vector3(3, 6, 0);
+            After(.34f, () => Watch(paul, Screen0));
             yield return Say("p02", .35f);
             // One low note, from nowhere in particular.
             voice.Hold("longnote", .55f, .8f);
             yield return Wait(.55f);
-            foreach (var one in cast.all) one.Feel("browUp", .8f);
-            AllWatch(() => new Vector3(-.4f, 1.5f, .1f));
+            // Separate the first listener from those following the listener.
+            Vector3 outside = new Vector3(-.4f, 1.5f, .1f);
+            void Listen(StoryRig actor, float lift, float tilt)
+            {
+                actor.Feel("browUp", lift);
+                actor.lean = new Vector3(1, 0, tilt);
+                Watch(actor, outside);
+            }
+            Listen(luna, .57f, 4);
+            Watch(maria, luna);
+            After(.13f, () => Listen(paul, .34f, -2));
+            After(.23f, () =>
+            {
+                Listen(luke, .65f, 3);
+                Turn(luke, outside, .50f);
+            });
+            After(.40f, () => Listen(maria, .49f, -3));
+            After(.54f, () => Listen(lyla, .48f, 1));
             yield return Wait(1.5f);
             yield return Crash();
         }
@@ -524,6 +611,13 @@ namespace SpaceDragon.FirstContact
             Push(new View(new Vector3(-5.6f, 1.35f, -.9f), new Vector3(-.6f, 1.35f, .15f), 50), new View(new Vector3(-5.5f, 1.35f, -.85f), new Vector3(-.6f, 1.35f, .2f), 48), 4);
             var a = new Vector3(4, 15, -13); var b = new Vector3(Landing.x, .3f, Landing.z);
             float flash = 0;
+            // Follow the moving source through the glass rather than staring
+            // at the centre of the doorway for the entire flyover.
+            Vector3 trail = new Vector3(4, 4.8f, -3.2f);
+            Watch(luke, () => trail);
+            After(.09f, () => Watch(paul, () => trail));
+            After(.15f, () => Watch(maria, () => trail));
+            After(.22f, () => Watch(luna, () => trail));
             Action streak = () =>
             {
                 look.Lamp("flash", new Vector3(.8f, 2.0f, .2f), new Color(.65f, .88f, 1), 9 * flash, 12);
@@ -532,6 +626,7 @@ namespace SpaceDragon.FirstContact
             yield return Over(.95f, t =>
             {
                 var at = Vector3.Lerp(a, b, t * t);
+                trail = new Vector3(at.x, Mathf.Min(at.y, 4.8f), Mathf.Max(at.z, -3.2f));
                 flash = Mathf.Pow(t, 3);
                 fx.Line(at, at + (a - b).normalized * 5, .16f, new Color(1.4f, 1.9f, 2.4f, 0)); fx.Glow(at, .8f, new Color(.9f, 1.4f, 1.8f, 0));
             });
@@ -542,11 +637,28 @@ namespace SpaceDragon.FirstContact
             Outside(true);
             Recorded("pod-arrived", pod.gameObject.activeSelf && podOpen == 0);
             Topple();
-            foreach (var one in cast.all) { one.Feel("wide", .9f); one.lean = new Vector3(-7, 0, 0); }
+            // The flash closes the lids first. Each back gives a different
+            // amount, then the family leans forward to find the impact.
+            void Flinch(StoryRig actor, float recoil, float blink)
+            {
+                actor.Feel("blinkL", blink); actor.Feel("blinkR", blink);
+                actor.lean = new Vector3(-recoil, 0, actor.lean.z * .5f);
+                After(.11f, () =>
+                {
+                    actor.Feel("blinkL", 0); actor.Feel("blinkR", 0);
+                    actor.Feel("wide", .48f);
+                });
+                After(.22f + recoil * .012f, () => actor.lean = new Vector3(recoil * .35f, 0, 0));
+                After(.59f, () => { actor.lean = Vector3.zero; actor.Feel("wide", .16f); });
+            }
+            Flinch(luke, 5.4f, 1);
+            After(.04f, () => Flinch(paul, 3, .78f));
+            After(.08f, () => Flinch(maria, 4.5f, .9f));
+            After(.12f, () => Flinch(lyla, 7, 1));
+            After(.15f, () => Flinch(luna, 6.5f, 1));
             yield return Over(.5f, t => { flash = 1 - t; float dip = .55f + .45f * Mathf.Abs(Mathf.Sin(t * 19)); Lamps(Mathf.Lerp(dip, 1, t * t)); });
             light.Remove(streak); look.Out("flash");
             Lamps(1);
-            foreach (var one in cast.all) one.lean = Vector3.zero;
             yield return Wait(.35f);
             Cut(new Vector3(-4.42f, .52f, -.88f), new Vector3(-3.50f, .24f, -.34f), 48, 0);
             Watch(luna, () => Tower); Watch(lyla, () => Tower);
@@ -560,8 +672,15 @@ namespace SpaceDragon.FirstContact
             Push(new View(new Vector3(-1.45f, 1.30f, -.75f), new Vector3(-3.65f, .98f, .05f), 40), new View(new Vector3(-1.5f, 1.28f, -.65f), new Vector3(-3.65f, .98f, .05f), 38), 4);
             Turn(luke, new Vector3(-.5f, 0, 0), .4f);
             yield return Say("l02", .3f);
-            AllWatch(maria);
+            Watch(luna, maria);
             Watch(maria, luke);
+            After(.09f, () => Watch(lyla, maria));
+            After(.17f, () =>
+            {
+                Turn(luke, maria.Eyes, .6f);
+                Watch(luke, maria);
+            });
+            After(.28f, () => { paul.lean = new Vector3(2, 22, 0); Watch(paul, maria); });
             Push(new View(new Vector3(-2.88f, 1.20f, -.48f), new Vector3(-4.30f, .98f, -1.76f), 38), new View(new Vector3(-2.98f, 1.19f, -.56f), new Vector3(-4.30f, .99f, -1.76f), 36), 5);
             maria.Feel("browUp", .3f); maria.Feel("smile", .25f);
             maria.Gesture("f.talk", .5f);

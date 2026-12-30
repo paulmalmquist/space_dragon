@@ -14,7 +14,7 @@ This page is the one record of how the real house is laid out, for every scene t
 - 5–7 s and 14 s. The white-framed slider immediately to the TV’s right opens onto the covered patio and yard.
 - 8–12 s. On the right the kitchen opens behind a navy half-wall with white trim, a light counter and toys at its base.
 
-**Separate candidate** on `lenovo/seated` at `68e7873b`. Check cast clearance, the working story screen, the route outside and lighting before integrating. LIFELIKE still shows the earlier room.
+**December 29, 2026 · SD-190 / SD-194.** [The Hum review](../reports/2026-12-29-floorplan/first-flight.md) uses the seated playroom, revised Tripo performances and staged lift in a private Windows player. The shared LIFELIKE export remains unchanged. Check cast clearance, the working story screen, the route outside and lighting before integrating. LIFELIKE still shows the earlier room.
 
 ## Lawn and lake · December 29 correction
 

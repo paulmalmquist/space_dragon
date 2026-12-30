@@ -1,5 +1,7 @@
 # Chapter one, "The Hum": how it's built and checked
 
+Windows standalone review with `-storyAuto 1 -storySeat 1` runs the [seated room check](../plans/HUM_FIRST_FLIGHT.md) without actors or save writes and exits.
+
 SD-156 · [Decision](../decisions/2026-12-25-just-make-the-game.md) · [The chapter as written](../story/storybook/CH01_THE_HUM.md) · Code in `unity/SpaceDragon/Assets/SpaceDragon/Runtime/Story`
 
 One continuous scene, about six minutes, from the title to bed. It runs inside the First Contact player.

@@ -4,6 +4,13 @@ Write below in whatever order it occurs to you. Plain text is enough. You can al
 
 ## New thoughts
 
+### December 29, 2026 — SD-190 and SD-194 · The Hum
+
+> Once the performance tests are done, coordinate with the other sessions to get the updated room into Unity and show me a video from where we’re sitting facing the yard.
+> also chapter 1 the hum still looks awkward and non photo realistic. keep refining there and take all the time you need with tripo assets and more realistic takeoff. list all of the actions and details you can think of yourself and take your time making them photorealistic and realistic as possible
+
+CONFIRMED · in-progress · [Shot list](../docs/plans/HUM_FIRST_FLIGHT.md). SD-190 covers the room. SD-194 covers acting and flight. Luke’s age, climb and web are separate shared-cast work.
+
 ### December 28, 2026 — Town Drive graphics defaults (SD-171)
 
 Owner, chat (Lenovo local date)

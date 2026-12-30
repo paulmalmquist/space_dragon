@@ -16,6 +16,16 @@ namespace SpaceDragon.FirstContact
         private readonly float[] seat = { -1.98f, -.92f, 0, .86f, 1.72f };                 // Luke, Paul, Lyla, Maria, Luna
         private Vector3 flockAt; private float flockBank, flockPitch, thrust, wobble = 1;
         private StoryRig[] line;
+        private readonly float[] ignition = new float[5];
+
+        // Offsets halfway from the arc around the pod to the line facing the fence.
+        // Luke clears the middle first. Lyla passes in front of Maria, Luna behind.
+        private static readonly Vector3[] Gathering = {
+            new Vector3(0, .06f, -.39f), new Vector3(-.31f, .05f, 0),
+            new Vector3(-.15f, .04f, -.29f), new Vector3(.03f, .03f, .18f),
+            new Vector3(.18f, .08f, .25f)
+        };
+        private static readonly float[] GatheringDelay = { 0, .025f, 0, .035f, .125f };
 
         private Vector3 Seat(int i, out Quaternion frame)
         {
@@ -36,6 +46,19 @@ namespace SpaceDragon.FirstContact
         }
         private float tiltBefore, bankBefore, wobbleBefore, landed; private Vector3 wayBefore;
 
+        // The torso tips into the acceleration before the full flying pose.
+        // The younger riders tuck a little more while they find their balance.
+        private void LoadJets(float load)
+        {
+            for (int i = 0; i < line.Length; i++)
+            {
+                var who = line[i];
+                float bend = load * (who == paul || who == maria ? .66f : 1);
+                who.hipOffset = new Vector3(0, -.028f, -.012f) * (bend * who.height);
+                who.lean = new Vector3(7 * bend, 0, 0);
+            }
+        }
+
         private void Flock()
         {
             float t = (float)clock;
@@ -46,7 +69,7 @@ namespace SpaceDragon.FirstContact
                 var who = line[i]; float hip = who.leg;
                 var at = Seat(i, out var frame);
                 float roll = (Mathf.PerlinNoise(i * 3.1f + 40, t * .5f) * 2 - 1) * 9 * wobble, tip = (Mathf.PerlinNoise(i * 5.3f + 80, t * .45f) * 2 - 1) * 7 * wobble;
-                var turn = frame * Quaternion.Euler(flockTilt * 74 + tip, 0, roll);
+                var turn = frame * Quaternion.Euler(flockTilt * 74 + flockPitch + tip, 0, roll);
                 var foot = at - turn * new Vector3(0, hip, 0);
                 if (landed > 0) foot.y = Mathf.Lerp(foot.y, Floor(foot.x, foot.z), landed);
                 who.root.SetPositionAndRotation(foot, turn);
@@ -58,21 +81,45 @@ namespace SpaceDragon.FirstContact
         {
             if (thrust <= .01f) return;
             float t = (float)clock;
+            // A single short-range light traces the first boot against the grass.
+            // Once the formation rises the nozzle glow carries the effect on its own.
+            var bootsAt = (luke.Bone("L Foot").position + luke.Bone("R Foot").position) * .5f;
+            float gap = bootsAt.y - Floor(bootsAt.x, bootsAt.z);
+            float spill = ignition[0] * thrust * Mathf.InverseLerp(.85f, .05f, gap);
+            if (spill > .01f)
+                look.Lamp("launch", bootsAt + Vector3.up * .085f, Color.Lerp(suits[luke].light, Color.white, .28f), .34f * spill, 1.14f);
+            else look.Out("launch");
             for (int i = 0; i < 5; i++)
             {
+                float power = thrust * ignition[i];
+                if (power <= .01f) continue;
                 var who = line[i]; var tint = suits[who].light; float size = who.height / 1.8f;
                 foreach (string side in new[] { "L", "R" })
                 {
                     var foot = who.Bone(side + " Foot").position; var way = (foot - who.Bone(side + " Calf").position).normalized; foot += way * .05f * size;
-                    float flick = .75f + .25f * Mathf.Sin(t * 41 + i * 9 + (side == "L" ? 0 : 2)), far = (.16f + .42f * flockTilt) * size * flick * thrust;
-                    if (StoryEye.RealFlames) fx.Flame(foot, way, far * 1.2f, .062f * size, tint * thrust, t, i * 2 + (side == "L" ? 0 : 1));
+                    int nozzle = i * 2 + (side == "L" ? 0 : 1);
+                    float flick = .83f + .25f * Mathf.PerlinNoise(t * 14, nozzle + .4f);
+                    float far = (.16f + .42f * flockTilt) * size * flick * power;
+                    // Follow the boot at the nozzle. Cut the plume off at the lawn instead of
+                    // letting the whole exhaust pass through the soil as the heel lifts.
+                    float floor = foot.y < 1.5f ? Floor(foot.x, foot.z) : float.NegativeInfinity;
+                    float clearance = foot.y - floor;
+                    if (way.y < -.1f) far = Mathf.Min(far, Mathf.Max(0, clearance) / -way.y);
+                    fx.Glow(foot, .12f * size, tint * (.5f * power));
+                    if (clearance < .46f)
+                    {
+                        float wash = Mathf.InverseLerp(.46f, .02f, clearance) * power;
+                        fx.Glow(new Vector3(foot.x, floor + .018f, foot.z), .18f * size, tint * (.28f * wash));
+                    }
+                    if (far < .016f) continue;
+                    if (StoryEye.RealFlames) fx.Flame(foot, way, far, .055f * size * Mathf.Min(1, far / .10f), tint * power, t, nozzle);
                     else
                     {
-                        fx.Line(foot, foot + way * far, .040f * size, Color.Lerp(tint, Color.white, .15f) * (1.0f * thrust));
-                        fx.Line(foot, foot + way * far * .55f, .018f * size, Color.white * (1.3f * thrust));
+                        fx.Line(foot, foot + way * far, .040f * size, Color.Lerp(tint, Color.white, .15f) * power);
+                        fx.Line(foot, foot + way * far * .55f, .018f * size, Color.white * (1.3f * power));
                     }
-                    fx.Glow(foot, .12f * size, tint * (.5f * thrust));
-                    if (fx.Chance() < .22f * thrust) fx.sparks.Add(new StoryFx.Spark { at = foot + way * far, speed = way * 1.4f + fx.Scatter() * .35f + flockWay * (flockTilt * 5), color = tint * .55f, size = fx.Chance(.006f, .016f) * size, life = fx.Chance(.5f, 1.1f), drag = 2.2f, floor = float.NegativeInfinity });
+                    if (fx.Chance() < 1 - Mathf.Exp(-7.5f * step * power))
+                        fx.sparks.Add(new StoryFx.Spark { at = foot + way * far, speed = way * 1.4f + fx.Scatter() * .35f + flockWay * (flockTilt * 5), color = tint * .55f, size = fx.Chance(.006f, .016f) * size, life = fx.Chance(.5f, 1.1f), drag = 2.2f, floor = floor });
                 }
             }
         }
@@ -152,7 +199,8 @@ namespace SpaceDragon.FirstContact
             foreach (var one in cast.all) { one.Calm(); one.Feel("smile", .3f); }
             Bars(false);
             Go(Over(.8f, t => mapShow = 1 - t));
-            thrust = 0; flying = false; wobble = 1; landed = 0;
+            thrust = 0; flying = false; wobble = .44f; landed = 0; flockPitch = 0;
+            Array.Clear(ignition, 0, ignition.Length);
             light.Add(Boots);
             voice.Hold("podsing", 0, 2); voice.Hold("m_wonder", .35f, 2);
             // Luke first. He looks down. His boots are the subject, from the knee down as they light and leave the grass.
@@ -161,20 +209,37 @@ namespace SpaceDragon.FirstContact
             else Push(new View(luke.root.position + new Vector3(.95f, .28f, -1.05f), luke.root.position + new Vector3(0, .22f, 0), 40), new View(luke.root.position + new Vector3(.95f, .34f, -1.15f), luke.root.position + new Vector3(0, .42f, 0), 42), 2.4f);
             Watch(luke, () => luke.root.position + luke.root.forward * .4f);
             voice.Play("thruston", .8f); voice.Hold("thrust", .16f, .5f);
-            free.Add(luke); luke.Feel("wide", 1);
+            luke.Feel("wide", 1);
             float[] rise = new float[5];
             Vector3[] ground = new Vector3[5]; Quaternion[] facing = new Quaternion[5];
             for (int i = 0; i < 5; i++) { ground[i] = line[i].root.position; facing[i] = line[i].root.rotation; }
-            void Hover(int i, float much)
+            void Hover(int i, float phase)
             {
-                var who = line[i]; float t = (float)clock;
+                if (phase <= 0) return;
+                var who = line[i];
+                float t = (float)clock, k = who.height;
+                float brace = Ease(phase / .23f) * (1 - Ease((phase - .23f) / .29f));
+                float lift = Ease((phase - .25f) / .59f);
+                float settle = Ease((phase - .71f) / .29f);
+                ignition[i] = Ease(phase / .33f) * (1.22f - .22f * settle);
+                // Fold at the hips and knees over planted shoes before the suit takes weight.
+                who.hipOffset = new Vector3(0, -.044f, -.018f) * (brace * k);
+                who.lean = new Vector3(12 * brace, 0, 0);
+                if (lift <= 0) return;
                 free.Add(who);
-                var p = ground[i]; p.y = Floor(p.x, p.z) + rise[i] * much + .035f * Mathf.Sin(t * 2.6f + i * 2) * much;
-                var lean = Quaternion.Euler((Mathf.PerlinNoise(i * 3, t * .9f) - .5f) * 30 * much, 0, (Mathf.PerlinNoise(i * 3 + 50, t * .8f) - .5f) * 34 * much);
+                var p = ground[i];
+                float sway = Mathf.Sin(t * 2.1f + i * 2.4f);
+                p.y += (rise[i] * (1.12f - .12f * settle) + .016f * sway) * lift;
+                float catchUp = lift * (1 - settle);
+                var lean = Quaternion.Euler(-6 * catchUp + 2 * sway * lift, 0, ((i % 2 == 0 ? 5 : -5) * catchUp - 2 * sway * lift));
                 who.root.SetPositionAndRotation(p, facing[i] * lean);
                 if (Holding(who)) return;
-                var c = who.Bone("Spine2").position; var r = who.root.right; float k = who.height;
-                who.left.To(c - r * k * .27f + Vector3.up * k * (.02f + .07f * Mathf.Sin(t * 5 + i)), much * .9f); who.right.To(c + r * k * .27f + Vector3.up * k * (.02f - .07f * Mathf.Sin(t * 5 + i)), much * .9f);
+                var c = who.Bone("Spine2").position;
+                var spread = who.root.right * (k * (.21f + .06f * catchUp));
+                var forward = who.root.forward * (.08f * k);
+                float balance = .035f * sway + .055f * catchUp;
+                who.left.To(c - spread + forward + Vector3.up * (k * (balance - .08f)), lift * .9f);
+                who.right.To(c + spread + forward - Vector3.up * (k * (balance + .08f)), lift * .9f);
             }
             float up = 0; thrust = 1; bool all = false; float others = 0;
             rise[0] = .24f; rise[1] = .20f; rise[2] = .17f; rise[3] = .22f; rise[4] = .30f;
@@ -183,14 +248,26 @@ namespace SpaceDragon.FirstContact
             {
                 while (true)
                 {
-                    up = Mathf.MoveTowards(up, 1, step * 1.3f); Hover(0, Ease(up));
-                    if (all) { others = Mathf.MoveTowards(others, 1, step * .9f); for (int i = 1; i < 5; i++) Hover(i, Ease(Mathf.Clamp01(others * 1.6f - i * .12f))); }
+                    up = Mathf.MoveTowards(up, 1, step * 1.3f); Hover(0, up);
+                    if (all) { others = Mathf.MoveTowards(others, 1, step * .9f); for (int i = 1; i < 5; i++) Hover(i, Mathf.Clamp01(others * 1.6f - i * .12f)); }
                     yield return null;
                 }
             }
             yield return Wait(.35f);
-            Go(Later(.9f, () => { Watch(luke, paul); }));
-            yield return Say("l11", 0);
+            // Let the first call play over the boots. On the second, see him
+            // glance up to Dad. Hold both shots inside the recorded line.
+            float call = Talk("l11"); bool lukeTurned = false;
+            yield return Over(call, t =>
+            {
+                if (t < .35f || lukeTurned) return;
+                lukeTurned = true;
+                Watch(luke, paul);
+                Cut(() =>
+                {
+                    var face = luke.root.position + Vector3.up * (luke.height * .85f);
+                    return new View(face + new Vector3(.28f, .025f, .86f), face, 42);
+                }, .28f);
+            });
             AllWatch(luke); Watch(luke, paul);
             all = true; voice.Play("thruston", .7f, .85f); voice.Hold("thrust", .30f, 1);
             Cut(Slide(new View(new Vector3(7.05f, 1.20f, 4.55f), new Vector3(4.60f, 1.08f, 2.85f), 50), new View(new Vector3(7.25f, 1.10f, 4.45f), new Vector3(4.70f, 1.15f, 2.55f), 52), 8), .6f);
@@ -203,30 +280,88 @@ namespace SpaceDragon.FirstContact
             yield return Say("m09", .1f);
             // Hands. Every hand has to have another hand in it.
             hover.Stop();
+            // A missing or shortened recording can end the hover before it settles.
+            // Everyone still needs a free root and power when joining the line.
+            for (int i = 0; i < line.Length; i++)
+            {
+                free.Add(line[i]);
+                ignition[i] = 1;
+            }
+            LoadJets(0);
             flying = true; flockWay = Vector3.forward; flockTilt = 0; flockBank = 0;
             var begin = new Vector3[5]; var was = new Quaternion[5];
             for (int i = 0; i < 5; i++) { begin[i] = line[i].root.position; was[i] = line[i].root.rotation; line[i].left.Rest(); line[i].right.Rest(); if (line[i].Playing != "m.breathe" && line[i].Playing != "f.idle") line[i].Play(i < 2 ? "m.breathe" : "f.idle", .5f); }
             float base_ = Floor(LiftSpot.x, LiftSpot.z) + .95f;
             flockAt = LiftSpot + Vector3.up * (base_ + .25f);
-            Hold(luke, false, paul, true); Hold(paul, false, lyla, true); Hold(lyla, false, maria, true); Hold(maria, false, luna, true);
-            yield return Over(1.5f, t => { Flock(); for (int i = 0; i < 5; i++) { float e = Ease(Mathf.Clamp01(t * 1.25f - i * .04f)); var p = line[i].root.position; var q = line[i].root.rotation; line[i].root.SetPositionAndRotation(Vector3.Lerp(begin[i], p, e), Quaternion.Slerp(was[i], q, e)); } });
-            Cut(Slide(new View(new Vector3(2.95f, .80f, 4.30f), new Vector3(5.05f, 1.22f, 1.15f), 57), new View(new Vector3(3.10f, .66f, 4.20f), new Vector3(5.05f, 1.36f, 1.15f), 56), 6), .5f);
+            // Reach when within arm's length. Clasping across the pod makes arms
+            // cross other bodies before the five have found their places.
+            bool joined = false;
+            yield return Over(1.5f, t =>
+            {
+                Flock();
+                for (int i = 0; i < line.Length; i++)
+                {
+                    float e = Ease(Mathf.InverseLerp(GatheringDelay[i], 1, t));
+                    var root = line[i].root;
+                    var at = Vector3.Lerp(begin[i], root.position, e) + Gathering[i] * (4 * e * (1 - e));
+                    root.SetPositionAndRotation(at, Quaternion.Slerp(was[i], root.rotation, e));
+                }
+                if (!joined && t >= .74f)
+                {
+                    for (int i = 1; i < line.Length; i++) Hold(line[i - 1], false, line[i], true);
+                    joined = true;
+                }
+            });
+            // Follow the handhold in one shot through the launch, then crane
+            // up to catch the family in profile as they clear the fence.
+            Cut(() =>
+            {
+                float crane = Ease(Mathf.InverseLerp(1.4f, 8, flockAt.y));
+                return new View(new Vector3(3.96f - 2.9f * crane, 1.14f + 2.65f * crane, 4.47f - 1.15f * crane),
+                    flockAt + Vector3.up * .18f, 52 + 4 * crane);
+            }, .32f);
             AllWatch(() => lens.transform.position + Vector3.up * .6f);
             Watch(luna, maria); Watch(maria, luna);
-            float bounce = 0;
             Go(Say("u08"));
             foreach (var one in cast.all) { one.Feel("smile", .8f); one.Feel("wide", .4f); one.Feel("browUp", .3f); }
-            for (float t = 0; t < 1.1f; t += step) { bounce = Mathf.Abs(Mathf.Sin(t * 6)) * .16f * (1 - t / 1.3f); Flock(); luna.root.position += Vector3.up * bounce; yield return null; }
+            // Two rounded hops on "Boing! Boing!", the second smaller. Both
+            // ends of each arc settle to zero vertical speed through the handhold.
+            yield return Over(1.1f, t =>
+            {
+                float hop = Mathf.Sin(2 * Mathf.PI * t);
+                Flock();
+                luna.root.position += Vector3.up * (hop * hop * (.16f - .10f * t));
+            });
             // Hold on, and up.
             voice.Hold("m_fly", .75f, 1.2f, 1, false); voice.Hold("m_wonder", 0, 1.5f);
-            Watch(luna, () => new Vector3(5, 30, 20)); AllWatch(() => flockAt + new Vector3(0, 9, 7));
-            float start = flockAt.y, high = start;
-            yield return Holding(() => flockAt + Vector3.up * .95f, 2.0f, t => { high = Mathf.Lerp(start, 2.5f, t * t * (3 - 2 * t)); flockAt = new Vector3(LiftSpot.x, high, LiftSpot.z); thrust = 1 + .8f * t; voice.Hold("thrust", .30f + .35f * t, .2f, 1 + .25f * t); Flock(); }, null, .5f, 5);
+            // Look along the route. Stagger the glances and keep the chin below full extension.
+            Watch(luke, () => flockAt + new Vector3(-2, 3, 8));
+            Watch(paul, () => flockAt + new Vector3(-1, 2, 9));
+            After(.18f, () => Watch(maria, () => flockAt + new Vector3(1, 2, 8)));
+            After(.36f, () => Watch(luna, () => flockAt + new Vector3(2, 3, 8)));
+            After(.5f, () => Watch(lyla, () => flockAt + new Vector3(0, 3, 9)));
+            var start = flockAt;
+            float high = start.y;
+            const float duration = 2, launchSpeed = 2.2f;
+            var departure = (sky1.At(.04f) - sky1.At(0)).normalized * launchSpeed;
+            // Hermite join to the first few centimetres of the actual flight path.
+            // Start at rest, lean back to load the jets and leave at flying speed.
+            // Everything follows the hold fraction so releasing the key reverses it.
+            yield return Holding(() => flockAt + Vector3.up * .95f, duration, t =>
+            {
+                flockAt = Vector3.Lerp(start, sky1.At(0), Ease(t)) + departure * (duration * t * t * (t - 1));
+                high = flockAt.y;
+                thrust = 1 + .8f * t;
+                LoadJets(Ease(t / .55f) * (1 - Ease((t - .55f) / .45f)));
+                flockPitch = 9 * Ease((t - .42f) / .58f);
+                voice.Hold("thrust", .30f + .35f * t, .2f, 1 + .25f * t);
+                Flock();
+            }, null, .5f, 5);
             Recorded("takeoff", flying && high >= 2.49f);
-            yield return Aloft();
+            yield return Aloft(launchSpeed);
         }
 
-        private IEnumerator Aloft()
+        private IEnumerator Aloft(float launchSpeed)
         {
             voice.Play("streak", .6f, .8f); voice.Hold("wind", .35f, 2); voice.Hold("amb_night", .2f, 3); shake = .3f;
             fx.Burst(new Vector3(LiftSpot.x, .1f, LiftSpot.z), 60, new Color(.5f, .6f, .75f), 4, .03f, .9f, 0, 2.5f);
@@ -237,9 +372,7 @@ namespace SpaceDragon.FirstContact
             // One ring for each piece, a little to one side of the easy way.
             int[] near = { 4, 6, 9, 11, 14, 17, 20 }; float[] aside = { 1.6f, -2.2f, 2.0f, -2.4f, 2.2f, -2.0f, 1.8f }, above = { .5f, .8f, -.6f, 1.2f, .6f, 1.4f, -.8f };
             for (int i = 0; i < 7; i++) { float s0 = sky1.Point(near[i]); var toward = sky1.Toward(s0); gates.Add(new Gate { s = s0, at = sky1.At(s0) + Vector3.Cross(Vector3.up, toward).normalized * aside[i] + Vector3.up * above[i], way = toward, note = i }); }
-            // Up past the roof.
-            Cut(() => new View(new Vector3(3.15f, .85f, 4.25f), flockAt, 60), .8f);
-            float s = 0, speed = 2.2f; Vector2 off = Vector2.zero, pushing = Vector2.zero; flockTilt = 0;
+            float s = 0, speed = launchSpeed; Vector2 off = Vector2.zero, pushing = Vector2.zero; flockTilt = 0;
             Vector3 smooth = flockWay, bearing = flockWay; float tipping = 0; int next = 0;
             Vector3 cam = Vector3.zero, camWay = Vector3.forward;
             Func<View> chase = () =>
@@ -294,10 +427,13 @@ namespace SpaceDragon.FirstContact
                 float lying = s < 12 || s > total - 11 ? 0 : 1, over = s > total - 40 ? .75f : .55f;
                 flockTilt = StoryMoves.SoftChanges ? Mathf.SmoothDamp(flockTilt, lying, ref tipping, .25f, over * 1.3f, step) : Mathf.MoveTowards(flockTilt, lying, step * over);
                 flockWay = Vector3.Slerp(flat_.normalized, new Vector3(smooth.x, Mathf.Clamp(smooth.y, -.5f, .5f), smooth.z).normalized, flockTilt).normalized;
+                flockPitch = 9 * (1 - Ease(s / 14));
                 wobble = Mathf.Lerp(wobble, can ? .75f : .45f, step); thrust = Mathf.MoveTowards(thrust, s > total - 14 ? .8f : 1.35f, step);
                 Flock();
                 cam = Vector3.Lerp(cam, flockAt, 1 - Mathf.Exp(-7 * step)); if ((cam - flockAt).magnitude > 6) cam = flockAt; camWay = Vector3.Slerp(camWay, smooth, 1 - Mathf.Exp(-3.0f * step)).normalized;
-                voice.Hold("thrust", .30f + .08f * pushing.magnitude * .2f, .3f, 1 + .02f * (speed - 12)); 
+                float leaving = 1 - Ease(s / 7);
+                voice.Hold("thrust", Mathf.Lerp(.30f + .08f * pushing.magnitude * .2f, .65f, leaving), .3f,
+                    Mathf.Lerp(1 + .02f * (speed - 12), 1.25f, leaving));
                 foreach (var one in gates)
                     if (!one.done && s >= one.s)
                     {
@@ -323,11 +459,22 @@ namespace SpaceDragon.FirstContact
             yield return Over(1.3f, t => { flockAt = new Vector3(land.x, Mathf.Lerp(land.y, ground, Ease(t)), land.z); Level(t); thrust = 1.2f * (1 - t * t); voice.Hold("thrust", .3f * (1 - t), .1f); Flock(); });
             voice.Hold("thrust", 0, .2f);
             for (int i = 0; i < 5; i++) { voice.Play("grass" + i % 4, .4f, fx.Chance(.9f, 1.1f)); free.Remove(line[i]); var p = line[i].root.position; line[i].root.rotation = Quaternion.Euler(0, line[i].root.eulerAngles.y, 0); }
-            thrust = 0; light.Remove(Boots); flying = false; look.Out("flock");
+            thrust = 0; light.Remove(Boots); look.Out("launch"); flying = false; look.Out("flock");
             Recorded("landed", gates.Count == 7 && gates.TrueForAll(gate => gate.done));
             foreach (var one in cast.all) { one.Feel("smile", 1); one.Stand(.4f); }
             AllWatch(maria); Watch(maria, paul); Watch(paul, luna);
-            yield return Wait(1.3f);
+            // Absorb the arrival in the hips before straightening, with a slightly
+            // different recovery time for each member of the line.
+            yield return Over(1.3f, t =>
+            {
+                for (int i = 0; i < line.Length; ++i)
+                {
+                    var who = line[i];
+                    float settle = Ease(t / .13f) * (1 - Ease((t - .13f) / (.39f + .045f * i)));
+                    who.hipOffset = Vector3.down * (who.height * .043f * settle);
+                    who.lean = new Vector3(9 * settle, 0, 0);
+                }
+            });
             LetGo();
             yield return Fading(1, .8f);
         }
