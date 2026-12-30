@@ -31,6 +31,13 @@ namespace SpaceDragon.Dogfight
         void Cancel();
     }
 
+    // Optional capability for speaking an already validated gameplay result.
+    // Providers that lack it receive only selected fictional questions.
+    public interface IOscarLineProvider : ICharacterConversationProvider
+    {
+        bool CanVoice(OscarResult result);
+    }
+
     // The optional SDK bridge lives outside the gameplay assembly. Installations
     // without the package leave this factory empty and retain offline flight.
     public static class OscarProviderRegistry
@@ -58,6 +65,9 @@ namespace SpaceDragon.Dogfight
         float elapsed, cooldown;
         public int Requests { get; private set; }
         public int Fallbacks { get; private set; }
+        public int Voiced { get; private set; }
+        public bool LastWasRemoteVoice { get; private set; }
+        public bool HasLineVoice => provider is IOscarLineProvider && Requests < limit && cooldown <= 0;
         public bool Thinking => waiting != null;
         OscarResult waiting;
         public Action<string,float[],int> Speak;
@@ -69,15 +79,19 @@ namespace SpaceDragon.Dogfight
         public void Tell(OscarResult result, string topic)
         {
             Cancel();
-            // Never let an unavailable service hold up a warning, a helm change or arrival.
-            if (provider == null || !result.Complete || result.Request.Action != OscarAction.Talk ||
-                cooldown > 0 || Requests >= limit)
+            LastWasRemoteVoice = false;
+            bool question = result.Complete && result.Request.Action == OscarAction.Talk && topic != null;
+            bool line = result.Accepted && result.Request.Action != OscarAction.Talk &&
+                (result.Complete || result.Outcome == OscarOutcome.Started) &&
+                provider is IOscarLineProvider voice && voice.CanVoice(result);
+            // Flight never waits for speech. The caller has already displayed the result.
+            if (provider == null || !(question || line) || cooldown > 0 || Requests >= limit)
             {
                 Speak?.Invoke(result.Line, null, 0);
                 return;
             }
             waiting = result; elapsed = 0; cooldown = 2; Requests++;
-            try { provider.Begin(result, topic); }
+            try { provider.Begin(result, question ? topic : null); }
             catch (Exception) { Offline(); }
         }
         public void Tick(float dt)
@@ -89,7 +103,10 @@ namespace SpaceDragon.Dogfight
             try
             {
                 if (!provider.Poll(out string text, out var audio, out int rate)) return;
-                if (string.IsNullOrWhiteSpace(text)) { Offline(); return; }
+                if (string.IsNullOrWhiteSpace(text) || (waiting.Request.Action != OscarAction.Talk &&
+                    (text != waiting.Line || audio == null || audio.Length == 0))) { Offline(); return; }
+                LastWasRemoteVoice = audio != null && audio.Length > 0;
+                if (LastWasRemoteVoice) Voiced++;
                 waiting = null;
                 Speak?.Invoke(text, audio, rate);
             }

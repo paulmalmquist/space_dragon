@@ -176,6 +176,7 @@ namespace SpaceDragon.Dogfight
             string focus = null, string nextSos = null)
         {
             if (string.IsNullOrWhiteSpace(text) || text.Length > 256) return Invalid("I missed that. Say it again?");
+            if (OscarDialogue.Match(text, out _, out _)) return new OscarIntent(OscarAction.Talk);
             string phrase = Normalize(text);
             for (int n = 0; n < 6 && Strip(ref phrase, Preambles); n++) { }
             for (int n = 0; n < 3 && StripEnd(ref phrase, "oscar", "please", "right now", "now", "for me", "instead"); n++) { }
@@ -361,7 +362,7 @@ namespace SpaceDragon.Dogfight
             return false;
         }
 
-        static string Normalize(string text)
+        internal static string Normalize(string text)
         {
             var result = new StringBuilder(text.Length);
             bool gap = false;

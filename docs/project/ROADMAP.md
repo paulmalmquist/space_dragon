@@ -1,5 +1,7 @@
 # What comes next
 
+**December 30 · SD-197 · In progress.** [ECHO](../reports/2026-12-30-oscar-echo/README.md) connects the private setup and flight results to the Windows relay. Next check the same voice for a question and an actual maneuver with the adult account.
+
 **December 29 · SD-197 · In progress.** Keep the [local cockpit](../plans/OSCAR_ACTIONS.md) playable offline. Next verify the authenticated private Oscar, live speech latency and a real controller. Connect each subsequent destination to an implemented campaign checkpoint. No child cloud rollout before privacy and consent review.
 
 **December 28 · [Lenovo follow-up](../reports/2026-12-28-lenovo-pacing/README.md).** Retest LAGOON on a cold start, especially the Countdown at 44–45 seconds. The brighter Playground bank was the clearest navigation improvement among the previews. Time that view before changing the default. Keep the five description-based figures as a comparison set. Their rigs still lack facial animation.

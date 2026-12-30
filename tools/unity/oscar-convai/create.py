@@ -10,7 +10,9 @@ from pathlib import Path
 from convai_http import ProviderError, post
 
 
-PROFILE = Path(__file__).resolve().parents[3] / "docs/story/oscar/character.json"
+PROFILE = Path(__file__).resolve().with_name("character.json")
+if not PROFILE.is_file():
+    PROFILE = Path(__file__).resolve().parents[3] / "docs/story/oscar/character.json"
 
 
 def payload():

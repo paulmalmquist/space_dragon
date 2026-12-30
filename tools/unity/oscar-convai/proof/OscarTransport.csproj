@@ -7,6 +7,6 @@
     <Runtime>../../../../unity/SpaceDragon/Assets/SpaceDragon/Runtime/Dogfight</Runtime>
   </PropertyGroup>
   <ItemGroup>
-    <Compile Include="$(Runtime)/OscarIntent.cs;$(Runtime)/OscarCore.cs;$(Runtime)/OscarWorlds.cs;$(Runtime)/ConvaiConversationProvider.cs" />
+    <Compile Include="$(Runtime)/OscarDialogue.cs;$(Runtime)/OscarIntent.cs;$(Runtime)/OscarCore.cs;$(Runtime)/OscarWorlds.cs;$(Runtime)/ConvaiConversationProvider.cs" />
   </ItemGroup>
 </Project>

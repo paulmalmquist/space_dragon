@@ -1,5 +1,7 @@
 # Current project state
 
+**December 30 · SD-197 · [ECHO](../reports/2026-12-30-oscar-echo/README.md).** VERANDA has a private Windows test of Oscar’s Convai relay and setup panel. Local microphone recognition is covered by synthetic speech. Live cloud audio and physical microphone checks are pending.
+
 **December 29 · SD-197 · [Oscar cockpit](../reports/2026-12-29-oscar/README.md).** Windows local speech drove a roll, a Market Moon fold and a cancelled return in the playable cockpit. Synthetic input only. The [fictional profile](../story/oscar/README.md) and provider boundary are implemented. Live Convai, physical microphone testing and release approval remain open.
 
 **December 28 · [Lenovo pacing and family review](../reports/2026-12-28-lenovo-pacing/README.md).** RIPPLE completed both Town routes without an interval over 33 ms. LAGOON passed all three Story launches twice. The first run had five slow frames and the repeat had none. The [five Tripo figures](https://github.com/paulmalmquist/space_dragon/blob/lenovo/results/docs/reports/2026-12-28-tripo-family/README.md) walked in a separate review player. All five remain off.

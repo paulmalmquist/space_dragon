@@ -23,9 +23,16 @@ sealed class OscarTransport : IOscarPilot
     public void Abort() => throw new InvalidOperationException("Unexpected cancellation");
     public void Emerge(string id) => throw new InvalidOperationException("Unexpected arrival");
 
-    static void Main()
+    static void Main(string[] args)
     {
         var director = new OscarDirector(new OscarTransport(), 1);
+        foreach (var subject in JsonSerializer.Deserialize<string[]>(System.IO.File.ReadAllText(args[0])))
+        {
+            var words = "Oscar, " + subject;
+            if (!OscarDialogue.Match(words, out var matched, out var fallback) || matched != subject ||
+                string.IsNullOrWhiteSpace(fallback) || director.Interpret(words).Action != OscarAction.Talk)
+                throw new InvalidOperationException("Unexpected topic mapping for " + subject);
+        }
         using var conversation = new OscarConversation(ConvaiConversationProvider.Connect(), 8);
         string last = null;
         float[] pcm = null;
@@ -55,7 +62,9 @@ sealed class OscarTransport : IOscarPilot
         Ask("2", "Are you ready?", "local");
         if (pcm != null) throw new InvalidOperationException("Spoiler audio escaped");
         Ask("3", "Who are you?", "Test reply");
-        if (conversation.Requests != 4 || conversation.Fallbacks != 1)
+        Ask("4", "Where are we?", "We're near Earth.");
+        if (pcm == null || conversation.Voiced != 4) throw new InvalidOperationException("Missing exact voice");
+        if (conversation.Requests != 5 || conversation.Fallbacks != 1)
             throw new InvalidOperationException("Unexpected provider counts");
     }
 }

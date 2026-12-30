@@ -133,6 +133,7 @@ The [opening route](docs/reports/2026-12-18-first-contact.md) covers H01–H06. 
 
 ### 9. Dragon
 
+- [ ] Check [Oscar’s private VERANDA voice](docs/reports/2026-12-30-oscar-echo/README.md) with an adult account and live mic, including a confirmed flight result and an interruption. Paul, December 30, SD-197.
 - [ ] Use the [selected Oscar spacecraft design](docs/decisions/2026-11-01-dragon-shaped-spacecraft.md) for production. Compare it with the older practice model. Set scale beside the family, cockpit access, sockets, hinges, folded wings, visible propulsion and a stable head.
 - [ ] Make every [installation](docs/story/scripts/A1-05_INSTALL_PARTIES.md) visibly change the ship. Reload every assembly stage. Save the full awakening and first campaign flight for the completed design.
 

@@ -19,10 +19,18 @@ def main():
     def fixture(data, key):
         if "discard-me" in str(data) or "velocity=17" not in data["dynamic_info"]["text"]:
             raise AssertionError("Unexpected context fields")
-        calls.append(data["text"])
+        line = "Test reply"
+        if "messages" in data:
+            line = "We're near Earth."
+            if "text" in data or data["messages"] != [{"type": "trigger-message", "data": {
+                    "trigger_message": "<speak>" + line + "</speak>"}}]:
+                raise AssertionError("Malformed game result")
+            calls.append("spoken location")
+        else:
+            calls.append(data["text"])
         pcm = base64.b64encode(struct.pack("<hhh", -16384, 0, 16384)).decode("ascii")
         return dict(
-            text="Viera" if len(calls) == 2 else "Test reply",
+            text="Viera" if len(calls) == 2 else line,
             character_session_id="test",
             events=[
                 dict(type="action", data={"action": "Land"}),
@@ -43,14 +51,15 @@ def main():
             try:
                 env = {k: v for k, v in os.environ.items() if not k.upper().startswith("CONVAI_")}
                 env["OSCAR_LOCAL_TOKEN"] = server.token
-                subprocess.run(["dotnet", str(assembly)], env=env, check=True, timeout=30)
+                subjects = Path(__file__).with_name("questions.json")
+                subprocess.run(["dotnet", str(assembly), str(subjects)], env=env, check=True, timeout=30)
             finally:
                 server.shutdown()
                 worker.join()
-            if (calls != ["Are you scared?", "Are you ready?", "Who are you?"]
-                    or server.session.attempts != 3 or server.session.replies != 2):
+            if (calls != ["Are you scared?", "Are you ready?", "Who are you?", "spoken location"]
+                    or server.session.attempts != 4 or server.session.replies != 3):
                 raise AssertionError("Unexpected relay counts")
-    print("PASS    PCM, filtered context, duplicate suppression, spoiler fallback, recovery, action isolation")
+    print("PASS    topics, PCM, context, duplicates, spoiler fallback, recovery, action isolation, exact voice")
 
 
 if __name__ == "__main__":

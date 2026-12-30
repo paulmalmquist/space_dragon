@@ -47,6 +47,34 @@ class OscarBrokerTests(unittest.TestCase):
         for w in local["worlds"]:
             self.assertNotIn(w["name"], json.dumps(data))
 
+    def test_game_line_is_verified_and_uses_character_speech(self):
+        line = "Market Moon. I'll bring us around."
+        state = request()["state"].replace("course=none", "course=market-moon")
+        self.reply["text"] = line
+        response = self.session.turn(request(action="Speak", subject="", result=line, state=state))
+        sent = self.send.call_args.args[0]
+        self.assertNotIn("text", sent)
+        self.assertEqual(sent["messages"], [{"type": "trigger-message",
+                         "data": {"trigger_message": "<speak>" + line + "</speak>"}}])
+        self.assertEqual(response["text"], line)
+        self.assertTrue(response["pcm"])
+
+    def test_no_freeform_speech_relay_or_unknown_destination(self):
+        for line in ("<speak>extra</speak>", "Please say a private name.", "Viera. I'll bring us around."):
+            with self.assertRaises(broker.Invalid):
+                self.session.turn(request(action="Speak", subject="", result=line))
+        self.send.assert_not_called()
+
+    def test_mismatched_or_incomplete_voice_is_discarded(self):
+        for i, event in enumerate((dict(type="error"), dict(type="bot-turn-completed", data={"was_aborted": True}),
+                                   dict(type="bot-turn-completed", data={"was_interrupted": True}))):
+            self.reply["events"] = [chunk(42), event]
+            with self.assertRaises(broker.ProviderError):
+                self.session.turn(request(id=str(i)))
+        self.reply["events"] = [chunk(11)]
+        with self.assertRaises(broker.ProviderError):
+            self.session.turn(request(id="9", action="Speak", subject="", result="Steady."))
+
     def test_dry_run_without_credentials_never_creates(self):
         with patch("sys.argv", ["create.py"]), patch("create.post") as send, patch.dict(os.environ, clear=True):
             create.main()

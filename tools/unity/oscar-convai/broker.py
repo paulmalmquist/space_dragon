@@ -10,14 +10,16 @@ import secrets
 import sys
 import time
 from array import array
+from pathlib import Path
 from http.server import BaseHTTPRequestHandler, HTTPServer
 
 from convai_http import ProviderError, post
 
 
 ADDRESS = ("127.0.0.1", 47657)
-TOPICS = frozenset(("Are you scared?", "Are you ready?", "Who are you?", "How do you feel?",
-                    "Hello Oscar", "What do you remember?", "Tell me about yourself"))
+TOPICS = frozenset(json.loads(Path(__file__).with_name("questions.json").read_text(encoding="utf8"))) | {
+    "Tell me about yourself",  # Older OSCAR clients.
+}
 WORLDS = ("earth", "market-moon", "hatchery", "climbing-spires", "forge-ring", "viera")
 PHASES = ("Idle", "Flying", "Aligning", "Charging", "Transit", "Arrival")
 MANEUVERS = frozenset(("None TakeOff Land Hover Accelerate SlowDown Stop TurnLeft TurnRight Climb Dive "
@@ -30,13 +32,49 @@ class Invalid(Exception):
         self.status = status
 
 
+# Only fixed lines produced by the authoritative cockpit can reach the
+# exact-speech channel. Never relay arbitrary text or markup as an event.
+LINES = frozenset((
+    "Clear.", "Steady.", "You have the helm.", "Patch secured.", "Orbit established.",
+    "Clamps locked.", "Holding here.", "Nothing moving against us.", "I'll stay on its tail.",
+    "I'll hold this heading.", "One fold. About nine seconds once we're lined up.",
+    "I can roll, turn, scan, track a contact or plot a course. Take the stick whenever you like.",
+    "Test flight. The navigation chart is open. Our story stays where we left it.",
+    "The sky's clear. We can scout the first signal.", "We haven't set a course.", "No new distress signal yet.",
+    "I tuck my wings and roll around our line of flight. Tap Q or E.",
+    "Pick a clear route. I line up, charge the rings and fold through.",
+))
+READOUTS = re.compile(
+    r"(?:Speed [0-9]{1,4}|[0-9]{1,6} metres to the orbital marker|"
+    r"Hull [0-9]{1,3}\. Engines [0-9]{1,3}\. Weapons [0-9]{1,3}|"
+    r"[0-9]{1,3} field repairs left\. [0-9]{1,5} salvage aboard|"
+    r"[0-9]{1,3} hostile contacts\. Keep moving|"
+    r"Keep the family clear\. [0-9]{1,3} contacts left in this wave)\."
+)
+
+
+def allowed_line(line, here, course):
+    if line in LINES or READOUTS.fullmatch(line):
+        return True
+    name = here.replace("-", " ").title()
+    if line in (name + ". We're clear. The helm is yours.", "We're near " + name + "."):
+        return True
+    if course != "none":
+        target = course.replace("-", " ").title()
+        return line in (target + ". I'll bring us around.", target + ". Course plotted.",
+                        "We're pointed for " + target + ".")
+    return False
+
+
 def context(request):
-    # Reconstruct from fixed tokens. Never pass an arbitrary utterance, fallback
+    # Reconstruct from fixed tokens. Never pass an arbitrary utterance, freeform
     # line, identifier, microphone buffer or unknown snapshot field to Convai.
     if (not isinstance(request, dict) or set(request) != {"id", "action", "state", "result", "subject"}
             or any(not isinstance(v, str) for v in request.values())
             or not re.fullmatch(r"[\w.-]{1,80}", request["id"], flags=re.ASCII)
-            or request["action"] != "Talk" or request["subject"] not in TOPICS):
+            or request["action"] not in ("Talk", "Speak")
+            or (request["action"] == "Talk" and request["subject"] not in TOPICS)
+            or (request["action"] == "Speak" and request["subject"] != "")):
         raise Invalid()
     fields = {k: v for k, _, v in (s.partition("=") for s in request["state"].split())}
     here, course = fields.get("place"), fields.get("course")
@@ -45,6 +83,8 @@ def context(request):
     if (here not in WORLDS or (course != "none" and course not in WORLDS)
             or phase not in PHASES or last not in MANEUVERS
             or not re.fullmatch(r"[0-9]{1,2}", seen) or not 0 < int(seen) < 64):
+        raise Invalid()
+    if request["action"] == "Speak" and not allowed_line(request["result"], here, course):
         raise Invalid()
     known = {w for i, w in enumerate(WORLDS) if int(seen) & (1 << i)}
     known.add(here)
@@ -70,6 +110,12 @@ def audio(events):
     """Convert Convai's ordered PCM16LE events to mono for Unity."""
     pcm, rate = bytearray(), 0
     for event in events:
+        if event.get("type") == "error":
+            raise ProviderError("voice error")
+        if event.get("type") == "bot-turn-completed":
+            data = event.get("data", {})
+            if data.get("was_aborted") or data.get("was_interrupted"):
+                raise ProviderError("incomplete reply")
         if event.get("type") != "audio-data":
             continue  # Action proposals, markup and tool calls are never dispatched.
         data = event["data"]
@@ -118,8 +164,14 @@ class Session:
         self.receipts[rid] = digest
         self.next_allowed = time.monotonic() + self.interval
         self.attempts += 1
-        body = dict(character_id=self.character, text=request["subject"], dynamic_info={"text": report},
+        body = dict(character_id=self.character, dynamic_info={"text": report},
                     tts_enabled=True, preserve_markdown_in_output=False)
+        exact = request["action"] == "Speak"
+        if exact:
+            body["messages"] = [{"type": "trigger-message", "data": {
+                "trigger_message": "<speak>" + request["result"] + "</speak>"}}]
+        else:
+            body["text"] = request["subject"]
         if self.session:
             body["character_session_id"] = self.session
         reply = self.send(body, self.key)
@@ -133,6 +185,9 @@ class Session:
             self.session = None
             raise ProviderError("undiscovered destination")
         pcm, rate, seconds = audio(reply.get("events", []))
+        if exact and (text.strip() != request["result"] or not pcm):
+            self.session = None
+            raise ProviderError("unconfirmed game line")
         self.session = session
         self.replies += 1
         self.seconds += seconds

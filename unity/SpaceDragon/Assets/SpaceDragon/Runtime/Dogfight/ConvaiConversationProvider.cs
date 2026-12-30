@@ -11,7 +11,7 @@ namespace SpaceDragon.Dogfight
 {
     // Adult workstation transport. The API key and character session stay in
     // the separate broker. A turn cannot call back into Unity or select a method.
-    public sealed class ConvaiConversationProvider : ICharacterConversationProvider
+    public sealed class ConvaiConversationProvider : IOscarLineProvider
     {
         [Serializable] class Turn { public string id,action,state,result,subject; }
         [Serializable] class Reply { public string id,text,pcm,action; public int rate; public float seconds; }
@@ -36,14 +36,34 @@ namespace SpaceDragon.Dogfight
             client.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer",token);
         }
 
+        public bool CanVoice(OscarResult result)
+        {
+            var command = result.Request;
+            if (command.Explain) return command.Action == OscarAction.BarrelRoll || OscarDirector.IsTravel(command.Action);
+            if (result.Outcome == OscarOutcome.Started)
+                return OscarDirector.IsTravel(command.Action) || command.Action == OscarAction.Follow ||
+                    command.Action == OscarAction.Autopilot;
+            if (!result.Complete) return false;
+            switch (command.Action)
+            {
+                case OscarAction.None: case OscarAction.Talk: case OscarAction.ListDestinations:
+                case OscarAction.Describe: case OscarAction.Scan: case OscarAction.Identify:
+                case OscarAction.NextSos: return false;
+                default: return true;
+            }
+        }
+
         public void Begin(OscarResult result,string topic)
         {
             Cancel();
-            if (result.Request.Action != OscarAction.Talk || !result.Complete || topic == null)
+            bool talk = result.Request.Action == OscarAction.Talk;
+            if (talk ? !result.Complete || topic == null : !CanVoice(result))
                 throw new InvalidOperationException();
             interrupt = new CancellationTokenSource();
-            pending = session + "-" + result.Id;
-            string json = JsonUtility.ToJson(new Turn { id=pending,action="Talk",state=result.State,result="",subject=topic });
+            // Departure and arrival share the same order but are distinct utterances.
+            pending = session + "-" + result.Id + "-" + result.Outcome;
+            string json = JsonUtility.ToJson(new Turn { id=pending,action=talk ? "Talk" : "Speak",
+                state=result.State,result=talk ? "" : result.Line,subject=talk ? topic : "" });
             task = Request(json,interrupt.Token);
         }
         async Task<string> Request(string json,CancellationToken cancel)

@@ -35,6 +35,10 @@ internal static class OscarSpeech
             ?? installed.FirstOrDefault(r => r.Culture.TwoLetterISOLanguageName == "en");
         if (language == null) throw new InvalidOperationException();
         ears = new SpeechRecognitionEngine(language);
+        // Shared cockpit and synthetic checks should not train the user's profile.
+        // This setting lasts for this recognizer instance only.
+        try { ears.UpdateRecognizerSetting("AdaptationOn", 0); }
+        catch (ArgumentException) { }
         ears.InitialSilenceTimeout = TimeSpan.FromSeconds(3.5);
         ears.BabbleTimeout = TimeSpan.FromSeconds(6);
         ears.EndSilenceTimeout = TimeSpan.FromMilliseconds(480);
@@ -64,8 +68,55 @@ internal static class OscarSpeech
             "repair the engines", "repair shields", "repair weapons", "report nearby threats", "what's nearby", "scan",
             "scan that", "scan the target", "identify target", "identify the selected target", "identify that target",
             "mission status", "report mission status", "what is our mission", "explain available abilities", "what can you do",
-            "are you scared", "what are you afraid of", "are you okay", "can you get us out of here", "who are you", "hello");
+            "can you get us out of here");
         command.Add(route);
+        // Keep the literal question and its optional wake word. Free dictation can
+        // spell the name "Oskar" and fail the hands-free wake check. Topic selection
+        // and flight authority belong to the game, never to this grammar.
+        var questions = new Choices(
+            "who are you", "tell me about yourself", "what are you", "are you alive", "are you a dragon",
+            "are you a machine", "what is your name", "what's your name", "how old are you",
+            "how are you", "are you okay", "how do you feel", "how are you feeling", "are you ready",
+            "do you get lonely",
+            "what do you like", "what do you love", "what makes you happy", "what is your favorite thing",
+            "what's your favorite thing", "what is your favorite color", "what's your favorite color",
+            "what is your favorite planet", "what's your favorite planet", "what do you do for fun",
+            "are you scared", "are you afraid", "what are you afraid of", "what scares you",
+            "do you ever get scared", "what makes you nervous",
+            "what do you remember", "what is your earliest memory", "what's your earliest memory",
+            "what is your first memory", "what's your first memory", "do you remember us", "do you remember Earth",
+            "do you remember your first flight",
+            "where are you from", "where did you come from", "who made you", "who built you", "tell me your story",
+            "tell me about your past",
+            "tell me about your wings", "how do your wings work", "can you feel your wings",
+            "do your wings get tired",
+            "do you like the stars", "what do you see in the stars", "tell me about the stars",
+            "what do the stars look like to you",
+            "do you like flying", "do you love flying", "what does flying feel like", "what is it like to fly",
+            "what's it like to fly", "how does it feel to fly", "what is your favorite part of flying",
+            "what's your favorite part of flying",
+            "what do you think of our family", "do you like our family", "do you love us", "are we your family",
+            "what does family mean to you", "tell me about our family",
+            "why", "why is that", "tell me more", "go on", "what do you mean", "what else", "and then",
+            "what happened next", "can you explain", "really",
+            "hello");
+        var conversation = new GrammarBuilder { Culture = language.Culture };
+        conversation.Append("Oscar", 0, 1);
+        conversation.Append(questions);
+        ears.LoadGrammar(new Grammar(conversation) { Name = "questions", Priority = 1 });
+
+        // Retain the whole negation, even on a system without open dictation.
+        // The local intent parser must see "don't roll", never just "roll".
+        var negative = new GrammarBuilder { Culture = language.Culture };
+        negative.Append("Oscar", 0, 1);
+        negative.Append(new Choices("don't", "do not", "no don't", "never", "we should never", "please don't"));
+        var blocked = new Choices("roll", "launch", "move");
+        var operation = new GrammarBuilder { Culture = language.Culture };
+        operation.Append(command);
+        blocked.Add(operation);
+        negative.Append(blocked);
+        ears.LoadGrammar(new Grammar(negative) { Name = "negated", Priority = 1 });
+
         var grammar = new GrammarBuilder { Culture = language.Culture };
         grammar.Append("Oscar", 0, 1);
         grammar.Append(command);
@@ -93,12 +144,21 @@ internal static class OscarSpeech
     {
         if (ears == null || samples.Length < 3200 || samples.Length > Limit || samples.Length % 2 != 0)
         { Reply("NO", id, ""); return; }
-        // Include a little trailing silence when a key is released on the last consonant.
-        using (var memory = new MemoryStream(samples.Length + Rate * 2))
+        // A low, deterministic floor lets SAPI calibrate before the first syllable
+        // even when the incoming buffer starts with speech. Only the local input
+        // stream sees this pre-roll. User samples and playback are unmodified.
+        const int leadBytes = Rate * 4 / 5, tailBytes = Rate * 3 / 2;
+        using (var memory = new MemoryStream(samples.Length + leadBytes + tailBytes + Rate/4))
         {
-            memory.Position = Rate / 4;
+            memory.Position = Rate/4;
+            for (int i = 0; i < leadBytes; i += 2)
+            {
+                int n = (int)(130 * Math.Sin(i * .026));
+                memory.WriteByte((byte)n);
+                memory.WriteByte((byte)(n >> 8));
+            }
             memory.Write(samples, 0, samples.Length);
-            memory.SetLength(memory.Position + Rate * 3 / 2);
+            memory.SetLength(memory.Position + tailBytes);
             memory.Position = 0;
             ears.SetInputToAudioStream(memory, Format);
             RecognitionResult heard;

@@ -10,6 +10,7 @@ namespace SpaceDragon.Dogfight
         public bool OscarReady => helm != null && CockpitActive && !Paused && !Dead && !FollowingMember && !CabinActive;
         public string OscarLocation => helm?.Memory.Current ?? "";
         public bool OscarBusy => helm != null && (helm.Busy || speech.Thinking);
+        public int OscarVoiced => speech?.Voiced ?? 0;
         public int OscarAccepted => helm?.Accepted ?? 0;
         public int OscarCompleted => helm?.Completed ?? 0;
         public string OscarActionName => helm?.Last?.Request.Action.ToString() ?? "";
@@ -113,33 +114,41 @@ namespace SpaceDragon.Dogfight
         }
         void OnOscarResult(OscarResult result)
         {
-            if (OscarReady && speech != null && result.Outcome != OscarOutcome.Interrupted)
-                speech.Tell(result,topic);
+            if (!OscarReady || speech == null || result.Outcome == OscarOutcome.Interrupted) return;
+            if (result.Request.Action != OscarAction.Talk)
+            {
+                subtitle = result.Line;
+                subtitleTime = Mathf.Max(2.1f, subtitle.Length * .052f);
+                // An arrival during a new question must not close the microphone.
+                if (OscarVoice.Listening || OscarVoice.Recognizing || editing) return;
+                // One spoken completion for short maneuvers. Never play a late
+                // pre-roll warning after the pilot has already finished rolling.
+                if (result.Outcome == OscarOutcome.Started && speech.HasLineVoice &&
+                    !OscarDirector.IsTravel(result.Request.Action) &&
+                    result.Request.Action != OscarAction.Autopilot && result.Request.Action != OscarAction.Follow)
+                {
+                    speech.Cancel();
+                    return;
+                }
+            }
+            speech.Tell(result, topic);
         }
 
         void Receive(string words)
         {
             if (!OscarReady || string.IsNullOrWhiteSpace(words)) return;
             var intent = helm.Interpret(words);
-            // Only an allowlisted fictional question, never microphone audio or an
-            // arbitrary transcript, can cross the optional provider boundary.
-            string text = words.Trim().ToLowerInvariant().TrimEnd('.','!','?');
-            string line;
+            // No transcript or microphone data crosses the provider boundary.
+            string line = null;
             topic = null;
-            if (text.Contains("scared") || text.Contains("afraid"))
-            { topic = "Are you scared?"; line = "A little. I thought the engines would hide it."; }
-            else if (text.Contains("ready"))
-            { topic = "Are you ready?"; line = "Wings out. I'm ready."; }
-            else if (text.Contains("remember"))
-            { topic = "What do you remember?"; line = helm.Memory.Previous == null ? "Rain on the roof. Before the stars." : "We came from " + OscarWorlds.Find(helm.Memory.Previous).Name + "."; }
-            else if (text.Contains("who are you") || text.Contains("yourself"))
-            { topic = "Who are you?"; line = "Oscar. The dragon you're sitting in. Mind the ribs."; }
-            else if (text.Contains("feel") || text.Contains("how are you"))
-            { topic = "How do you feel?"; line = Threatened ? "A bit busy. Stay close." : "Better with all of you aboard."; }
-            else if (text.Contains("hello") || text == "oscar" || text == "hi")
-            { topic = "Hello Oscar"; line = "Here. Just listening to the stars."; }
-            else line = "I missed that. Try asking for a course, a roll or a scan.";
-            if (intent.Action == OscarAction.Talk && topic == null) intent = new OscarIntent(OscarAction.None,error:line);
+            if (intent.Action == OscarAction.Talk)
+            {
+                if (!OscarDialogue.Match(words, out topic, out line))
+                    intent = new OscarIntent(OscarAction.None, error:"I missed that. Try asking about my wings, or give me a heading.");
+                else if (topic == "What do you remember?" && helm.Memory.Previous != null)
+                    line = "We came from " + OscarWorlds.Find(helm.Memory.Previous).Name + ".";
+                else if (topic == "How do you feel?" && Threatened) line = "A bit busy. Stay close.";
+            }
             if (!intent.Explain && (intent.Action == OscarAction.Cancel || intent.Action == OscarAction.Manual || intent.Action == OscarAction.Stop))
                 holding = circling = false;
             helm.Submit((++serialNumber).ToString(),intent,Threatened,line);
@@ -254,12 +263,23 @@ namespace SpaceDragon.Dogfight
                 }
                 string dest = helm.Course != null && helm.Course != Place ? "   /   " + OscarWorlds.Find(helm.Course).Name : "";
                 Band(767,31,"OSCAR     /     " + OscarState.ToUpperInvariant() + "        •        " + PlanetName + dest +
-                    "        •        " + (OscarVoice.Muted ? "MIC MUTED" : headset ? "ADULT LINK" : "LOCAL"),helm.Busy ? gold : frost,label);
+                    "        •        " + (OscarVoice.Muted ? "MIC MUTED" : !headset ? "LOCAL" : speech.Thinking ? "CONNECTING" :
+                        speech.LastWasRemoteVoice ? "CONVAI" : speech.Requests == 0 ? "ADULT TEST" : "LOCAL VOICE"),helm.Busy ? gold : frost,label);
                 string hint = UsingController
                     ? "Hold R3 to talk      Tap R3 for chase view      R3 + B/Circle to cancel"
                     : "Hold Ctrl to talk      /   Type      F6   Audio      Backspace   Cancel";
-                Band(798,66,editing ? "›   "+inputLine+"_" : OscarVoice.Listening ? "Listening…" :
-                    subtitleTime>0 || OscarVoice.Speaking ? subtitle : hint, Color.white,editing || subtitleTime>0 ? readout : label);
+                bool message = !OscarVoice.Listening && (subtitleTime > 0 || OscarVoice.Speaking);
+                string radio = OscarVoice.Listening ? "Listening…" : message ? subtitle :
+                    OscarVoice.Recognizing || speech.Thinking ? "One moment…" :
+                    OscarVoice.Status == "Please repeat or type" || OscarVoice.Status.StartsWith("Check Windows") ?
+                    OscarVoice.Status : hint;
+                Band(798,66, editing ? "›   "+inputLine+"_" : radio, Color.white,editing || message ? readout : label);
+                if (OscarVoice.Listening)
+                {
+                    float meter = Mathf.Clamp01(OscarVoice.Level * 9);
+                    GUI.color = frost;
+                    GUI.DrawTexture(new Rect(-164,852,328*meter,3),Texture2D.whiteTexture);
+                }
                 if (!preferences) return;
                 Band(215,53,"OSCAR    /    VOICE & FLIGHT",gold,readout);
                 Band(268,52,"D    Input     "+OscarVoice.Devices[OscarVoice.Device],frost,label);
@@ -267,6 +287,9 @@ namespace SpaceDragon.Dogfight
                 Band(372,52,adult ? "H    Hands-free   "+(OscarVoice.HandsFree ? "on":"off") : "Hands-free requires adult test mode",Color.white,label);
                 Band(424,52,"R    Reduced motion   "+(ReducedMotion ? "on":"off")+"           F6    Close",frost,label);
                 Band(476,52,OscarVoice.Status,gold,label);
+                if (headset)
+                    Band(528,44,"Adult test    /    Calls " + speech.Requests + "    •    Convai audio " +
+                        speech.Voiced + "    •    Fallbacks " + speech.Fallbacks,frost,label);
             }
             finally { GUI.matrix=old; GUI.depth=depth; GUI.color=prior; }
         }

@@ -409,31 +409,36 @@ namespace SpaceDragon.Dogfight
                     test = samples;
                     Play(sound, Rate, true);
                 }
-                else if (p[0] == "PCM") PlayReply(sound, Rate);
+                else if (p[0] == "PCM") PlayReply(sound, Rate, true);
                 return;
             }
             Interrupt();
             Status = "Please repeat or type";
         }
 
-        public void PlayReply(float[] samples, int rate)
+        public void PlayReply(float[] samples, int rate) => PlayReply(samples, rate, false);
+
+        void PlayReply(float[] samples, int rate, bool local)
         {
             if (disposed || samples == null || samples.Length == 0 || rate < 8000 || rate > 96000 ||
                 samples.Length > 35 * rate) return;
             Interrupt();
-            // A warmer chest register and a pair of quiet reflections in the shell.
-            // No reference recordings or imitation of a real person are involved.
-            float[] shell = new float[(int)(samples.Length / .914f) + rate / 16];
+            // Preserve the selected character's pitch and cadence. The deeper
+            // register is for Windows synthesis only. Both share the cabin reflections.
+            float step = local ? .914f : 1;
+            float[] shell = new float[(int)(samples.Length / step) + rate / 16];
             float low = 0;
             int wall = rate * 27 / 1000, rib = rate * 41 / 1000;
             for (int i = 0; i < shell.Length; ++i)
             {
-                float f = i * .914f;
+                float f = i * step;
                 int j = (int)f;
-                float x = j + 1 < samples.Length ? Mathf.Lerp(samples[j], samples[j + 1], f - j) : 0;
+                float x = j + 1 < samples.Length ? Mathf.Lerp(samples[j], samples[j + 1], f - j) :
+                    j < samples.Length ? samples[j] : 0;
                 low += (x - low) * (.14f * Rate / rate);
                 float wet = (i >= wall ? shell[i - wall] * .084f : 0) - (i >= rib ? shell[i - rib] * .052f : 0);
-                shell[i] = Mathf.Clamp(.90f * x + .23f * low + wet, -.985f, .985f);
+                float tone = local ? .90f * x + .23f * low + wet : .92f * x + .42f * wet;
+                shell[i] = Mathf.Clamp(tone, -.985f, .985f);
             }
             Play(shell, rate, false);
         }

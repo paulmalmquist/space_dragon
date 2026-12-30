@@ -2,6 +2,10 @@
 
 The Windows cockpit understands a bounded English command language. The same [parser](../../unity/SpaceDragon/Assets/SpaceDragon/Runtime/Dogfight/OscarIntent.cs) handles local speech and typed input. It accepts one request at a time. An unrecognized place, missing reference, ambiguous pair, negation or out-of-range angle cannot initiate a flight.
 
+## Adult voice flight
+
+**ECHO · December 30.** The [VERANDA voice panel](../story/oscar/README.md) starts a private adult flight. Windows recognizes the microphone locally. [Approved questions](../../tools/unity/oscar-convai/questions.json) include “Can you feel your wings?” and follow-ups such as “Why?” and “Tell me more.” The first question can establish context for the second. The relay reuses a temporary character session and rejects arbitrary transcripts and recording uploads. A spoken result does not change control or authorize an action. Unrecognized questions stay on the computer. F6 shows usage, voice playback and fallback counts.
+
 ## First flight
 
 Launch the Windows player with `-oscarCockpit` for the isolated chart. Hold Left Ctrl or hold R3 until **Listening** appears, then speak and release. Tap R3 to switch views. While holding L2, press R3 to center aim. Alternatively, press `/`, type and press Enter. Use Backspace outside the text box or hold R3 and press B (Circle) to cancel. Steering, throttle, boost, roll or a break turn return the helm during delegated flight. Press F6 for the input device, microphone mute, volume and reduced motion. Hands-free requires `-oscarAdult` and explicit activation. `-noAI` disables the feature. [Private Convai setup](../story/oscar/README.md) is optional.

@@ -67,6 +67,32 @@ namespace SpaceDragon.Dogfight.Tests
             Assert.AreEqual(OscarPhase.Transit,director.Phase);
         }
 
+        [TestCase("Oscar, are you scared?", "Are you scared?")]
+        [TestCase("Do you like flying?", "Do you like flying?")]
+        [TestCase("Hey Oscar, tell me about your wings.", "Tell me about your wings.")]
+        [TestCase("What's it like to fly?", "What is it like to fly?")]
+        [TestCase("Oscar, what happened next?", "What happened next?")]
+        [TestCase("Who built you?", "Who built you?")]
+        public void SpeakerSelectsFictionalTopicsWithoutMoving(string words, string expected)
+        {
+            Assert.IsTrue(OscarDialogue.Match(words, out var topic, out var line));
+            Assert.AreEqual(expected, topic);
+            Assert.IsNotEmpty(line);
+            Assert.AreEqual(A.Talk, director.Interpret(words).Action);
+        }
+
+        [TestCase("Are you scared that I live at 10 Sample Street?")]
+        [TestCase("Who are you? Take us home.")]
+        [TestCase("Tell me about Market Moon")]
+        [TestCase("Remember my name")]
+        [TestCase("No, don't do a barrel roll")]
+        [TestCase("Cancel that")]
+        public void NoSubstringsOrArbitraryTranscriptsReachTheProvider(string words)
+        {
+            Assert.IsFalse(OscarDialogue.Match(words, out var topic, out _));
+            Assert.IsNull(topic);
+        }
+
         [Test]
         public void LockedFictionStaysOutOfHintsHeadingsAndReports()
         {

@@ -188,6 +188,7 @@ Paul asked on December 26: "Ok in the test lab when I watch it.. can you put a c
 | WAYPOINT | [Racer tether camera and latch cue](../reports/2026-12-29-racer-deck/README.md) (DF-23), December 29 | QUICKSILVER | Waiting |
 | BEARING | [Hatch framing and return cue](../reports/2026-12-29-hatch-view/README.md) (DF-16), December 29 | WAYPOINT | Waiting |
 | TRANSMIT | [Oscar controller and manual helm](../reports/2026-12-30-oscar-helm/README.md) (SD-197), December 30 | VELVET | Waiting |
+| ECHO | [Oscar private conversation and voice feedback](../reports/2026-12-30-oscar-echo/README.md) (SD-197), December 30. Developer panel is local only. | TRANSMIT | Waiting |
 
 ## The before-and-after clip
 
