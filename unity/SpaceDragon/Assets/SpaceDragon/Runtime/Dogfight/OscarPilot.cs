@@ -186,7 +186,7 @@ namespace SpaceDragon.Dogfight
             if (!trial && SavedLog != null) { PlayerPrefs.SetString(SavedLog,helm.Memory.Encode()); PlayerPrefs.Save(); }
         }
 
-        void PilotInput(float dt, ref FlightInput input)
+        void PilotInput(ref FlightInput input)
         {
             if (helm == null) return;
             if (CabinActive || FollowingMember || !CockpitActive || Dead || comeback.Active)
@@ -195,13 +195,25 @@ namespace SpaceDragon.Dogfight
             }
             if (!helm.Busy && !holding && !circling && !moored) return;
             bool manual = input.Steer.sqrMagnitude > .01f || input.Boost || input.Throttle != 0 || input.BreakHeld || input.IndependentBankRadians != 0;
-            if (manual && helm.Active.Action != A.Repair)
-            {
-                Relinquish(); moored = false; return;
-            }
+            if (manual && TakeManualHelm()) return;
             var a = helm.Active.Action;
             if (a == A.Repair) return;
             input = new FlightInput(Vector2.zero,a == A.Accelerate ? 1 : a == A.SlowDown ? -1 : 0, a == A.Boost);
+        }
+
+        bool TakeManualHelm()
+        {
+            if (helm == null || helm.Active.Action == A.Repair ||
+                (!helm.Busy && !holding && !circling && !moored)) return false;
+            Relinquish();
+            moored = false;
+            if (OscarReady)
+            {
+                subtitle = "You have the helm.";
+                subtitleTime = 2.1f;
+            }
+            else Message("You have the helm.");
+            return true;
         }
 
         void Relinquish()

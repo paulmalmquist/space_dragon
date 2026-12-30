@@ -66,6 +66,94 @@ namespace SpaceDragon.Dogfight.Tests
             Assert.That(repeated.Fire && repeated.Boost && repeated.Break, Is.True, "Continuous controls stay held; deliberate calls do not repeat.");
         }
 
+        [Test]
+        public void OscarCockpitTapSwitchesOnlyOnReleaseAndHoldKeepsTheSeat()
+        {
+            foreach (float frame in new[] { 1f / 30, 1f / 60, 1f / 144 })
+            {
+                var state = Armed();
+                var held = Neutral;
+                held.RightStickPress = true;
+                var down = state.Read(held, frame, ControllerContext.Flight, oscarRadio: true);
+                Assert.That(down.SwitchView || down.OscarTalk, Is.False);
+                var tap = state.Read(Neutral, frame, ControllerContext.Flight, oscarRadio: true);
+                Assert.That(tap.SwitchView, Is.True);
+                Assert.That(tap.OscarTalk, Is.False);
+
+                state.Read(held, frame, ControllerContext.Flight, oscarRadio: true);
+                held.LeftStick = Vector2.up;
+                int frames = Mathf.CeilToInt(.22f / frame);
+                for (int i = 1; i <= frames + 3; i++)
+                {
+                    var speaking = state.Read(held, frame, ControllerContext.Flight, oscarRadio: true);
+                    Assert.That(speaking.SwitchView, Is.False);
+                    Assert.That(speaking.OscarTalk, Is.EqualTo(i >= frames));
+                    Assert.That(speaking.Steer.y, Is.GreaterThan(0));
+                }
+                var released = state.Read(Neutral, frame, ControllerContext.Flight, oscarRadio: true);
+                Assert.That(released.SwitchView || released.OscarTalk, Is.False);
+            }
+        }
+
+        [TestCase(false)]
+        [TestCase(true)]
+        public void OscarCancelDoesNotBecomeABreakTurnEvenIfBIsReleasedLast(bool afterListening)
+        {
+            var state = Armed();
+            var held = Neutral; held.RightStickPress = true;
+            state.Read(held, .02f, ControllerContext.Flight, oscarRadio: true);
+            if (afterListening)
+                Assert.That(state.Read(held, .25f, ControllerContext.Flight, oscarRadio: true).OscarTalk, Is.True);
+            held.East = true;
+            held.LeftStick = Vector2.right;
+            var canceled = state.Read(held, .02f, ControllerContext.Flight, oscarRadio: true);
+            Assert.That(canceled.OscarCancel, Is.True);
+            Assert.That(canceled.Break || canceled.OscarTalk || canceled.SwitchView, Is.False);
+            Assert.That(canceled.Steer.x, Is.GreaterThan(0));
+            Assert.That(state.Read(held, .25f, ControllerContext.Flight, oscarRadio: true).OscarCancel, Is.False);
+            held.RightStickPress = false;
+            var bLast = state.Read(held, .02f, ControllerContext.Flight, oscarRadio: true);
+            Assert.That(bLast.Break || bLast.SwitchView || bLast.OscarTalk, Is.False);
+            Release(state);
+            Assert.That(state.Read(held, .02f, ControllerContext.Flight, oscarRadio: true).Break, Is.True);
+        }
+
+        [Test]
+        public void ChaseEntryAndZoomCenterKeepTheirExistingPressBehavior()
+        {
+            var state = Armed();
+            var held = Neutral; held.RightStickPress = true;
+            Assert.That(state.Read(held, .02f, ControllerContext.Flight).SwitchView, Is.True);
+            var samePressInCockpit = state.Read(held, .25f, ControllerContext.Flight, oscarRadio: true);
+            Assert.That(samePressInCockpit.OscarTalk || samePressInCockpit.SwitchView, Is.False);
+            Release(state);
+            held.LeftTrigger = 1;
+            var zoom = state.Read(held, .02f, ControllerContext.Flight, oscarRadio: true);
+            Assert.That(zoom.CenterAim, Is.True);
+            Assert.That(zoom.SwitchView || zoom.OscarTalk, Is.False);
+            held.LeftTrigger = 0;
+            Assert.That(state.Read(held, .25f, ControllerContext.Flight, oscarRadio: true).OscarTalk, Is.False);
+            Assert.That(state.Read(Neutral, .02f, ControllerContext.Flight, oscarRadio: true).SwitchView, Is.False);
+        }
+
+        [TestCase("menu")]
+        [TestCase("view")]
+        [TestCase("pause")]
+        public void InterruptedOscarPressCannotResumeTalkingOrSwitchOnRelease(string interruption)
+        {
+            var state = Armed();
+            var held = Neutral; held.RightStickPress = true;
+            state.Read(held, .02f, ControllerContext.Flight, oscarRadio: true);
+            if (interruption == "menu") state.CancelOscarGesture();
+            else if (interruption == "view") state.Read(held, .02f, ControllerContext.Flight);
+            else state.Read(held, .02f, ControllerContext.Paused);
+            Assert.That(state.Read(held, .25f, ControllerContext.Flight, oscarRadio: true).OscarTalk, Is.False);
+            var released = state.Read(Neutral, .02f, ControllerContext.Flight, oscarRadio: true);
+            Assert.That(released.SwitchView || released.OscarTalk, Is.False);
+            state.Read(held, .02f, ControllerContext.Flight, oscarRadio: true);
+            Assert.That(state.Read(held, .25f, ControllerContext.Flight, oscarRadio: true).OscarTalk, Is.True);
+        }
+
         [Test] public void OppositeShouldersDoNotChooseASideOrSpendOnRelease()
         {
             var state = Armed(); var sample = Neutral;

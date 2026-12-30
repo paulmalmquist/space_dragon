@@ -45,8 +45,11 @@ namespace SpaceDragon.Dogfight
             bool pad = ControllerArmed && ControllerConnected;
             bool key = combatArmed && keys != null;
             if (((key && keys.vKey.wasPressedThisFrame) ||
-                 (pad && controllerActions.CenterAim && !controllerActions.Zoom)) && seat.Toggle())
+                 (pad && controllerActions.SwitchView)) && seat.Toggle())
+            {
+                if (!seat.Active) PauseOscar();
                 SwitchCockpitTargets(seat.Active);
+            }
             if (!seat.Active) return true;
             if (pad && controllerActions.Zoom && !controllerActions.RepairSelector)
             {
