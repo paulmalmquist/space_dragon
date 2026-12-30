@@ -68,6 +68,8 @@ namespace SpaceDragon.Dogfight
             Vector3 back = Vector3.Cross(along, across) * (left ? 1 : -1);
             endInFrame = Quaternion.Inverse(Quaternion.LookRotation(along, back));
             digits = new Digit[15];
+            response = new Vector4[5];
+            palmUp = Quaternion.Inverse(endInFrame) * Vector3.up;
             for (int f = 0; f < 5; ++f)
             {
                 Quaternion bind = endInFrame, open = endInFrame, pressed = endInFrame;
@@ -119,6 +121,94 @@ namespace SpaceDragon.Dogfight
             }
 
             public Quaternion At(float curl) => Quaternion.Slerp(open, pressed, curl);
+        }
+
+        // These four fingers ride the solved wrist. Keep the index on the same
+        // curve as LocalOffset so the measured pad remains the contact point.
+        // Each response stores curl, speed, thumb-side velocity and lift.
+        readonly Vector4[] response;
+        readonly Vector3 palmUp;
+        Vector3 priorWrist;
+        float priorTime = -1, priorCurl;
+
+        void Fingers(Vector3 wrist, Quaternion rotation, float curl, float time, float intensity)
+        {
+            if (time < 0)
+            {
+                // Unclocked samples can be posed independently.
+                priorTime = -1;
+                for (int j = 0; j < digits.Length; ++j)
+                    digits[j].Joint.localRotation = digits[j].At(curl);
+                return;
+            }
+
+            float dt = time - priorTime;
+            if (priorTime < 0 || dt < 0 || dt > .25f)
+            {
+                // No stored momentum across a cut, hidden operator or seek.
+                for (int j = 0; j < response.Length; ++j)
+                    response[j] = new Vector4(curl, 0, 0, 0);
+            }
+            else if (dt > 0)
+            {
+                // Hand-relative velocity, in arm lengths per second. Limit
+                // smoothly for a quick reversal or a very short frame.
+                Vector3 motion = endInFrame * (Quaternion.Inverse(rotation) * (wrist - priorWrist));
+                float unit = dt * Reach;
+                motion /= Mathf.Sqrt(unit * unit + motion.sqrMagnitude);
+                Vector4 goal = new Vector4(curl, motion.magnitude, left ? motion.x : -motion.x, motion.y);
+
+                // Integrate a first-order response to linear pressure between
+                // samples and to the measured mean velocity over that span.
+                // The middle finger releases first, the little finger last.
+                Follow(0, .078f, dt, goal);
+                Follow(2, .033f, dt, goal);
+                Follow(3, .061f, dt, goal);
+                Follow(4, .095f, dt, goal);
+            }
+            priorTime = time;
+            priorWrist = wrist;
+            priorCurl = curl;
+
+            for (int j = 3; j <= 5; ++j)
+                digits[j].Joint.localRotation = digits[j].At(curl);
+
+            Vector4 thumb = response[0], middle = response[2], ring = response[3], little = response[4];
+            // Open the thumb across the web on a reach, then settle it in
+            // after the press. The last two fingers stay more cupped.
+            float gain = Mathf.Clamp01(intensity);
+            SetDigit(0, curl, .08f + .77f*thumb.x - .19f*thumb.y + .10f*thumb.w,
+                2f + 6f*thumb.y - 4f*thumb.z, gain);
+            SetDigit(2, curl, .09f + .74f*middle.x - .22f*middle.y - .08f*middle.w,
+                -.8f*middle.y - .7f*middle.z, gain);
+            SetDigit(3, curl, .22f + .62f*ring.x - .13f*ring.y + .07f*ring.w,
+                -2.2f*ring.y - 1.2f*ring.z, gain);
+            SetDigit(4, curl, .32f + .58f*little.x + .08f*little.y + .08f*little.w,
+                -4.6f*little.y - 1.8f*little.z, gain);
+        }
+
+        void Follow(int digit, float seconds, float dt, Vector4 goal)
+        {
+            float t = dt / seconds;
+            float fraction = 1 - Mathf.Exp(-t);
+            Vector4 state = response[digit];
+            state += (goal - state) * fraction;
+            float ramp = t < .001f ? .5f*t : 1 - fraction/t;
+            state.x += (goal.x - priorCurl) * (ramp - fraction);
+            response[digit] = state;
+        }
+
+        void SetDigit(int digit, float curl, float desired, float spread, float gain)
+        {
+            // Limit trailing flexion during release to keep the free fingers
+            // above the glass. Use the rig's authored proximal and distal
+            // flexion arcs and splay only at the root, about the palm normal.
+            int j = 3 * digit;
+            float amount = Mathf.Lerp(curl, Mathf.Clamp(desired, 0, curl + .23f), gain);
+            Quaternion swing = Quaternion.AngleAxis((left ? spread : -spread) * gain, palmUp);
+            digits[j].Joint.localRotation = swing * digits[j].At(amount);
+            digits[j+1].Joint.localRotation = digits[j+1].At(amount);
+            digits[j+2].Joint.localRotation = digits[j+2].At(amount);
         }
 
         Quaternion Orient(Vector3 forward, Vector3 normal)
@@ -187,7 +277,8 @@ namespace SpaceDragon.Dogfight
         /// World points for the index pad or boot heel and the elbow or knee
         /// pole. Forward runs along the surface, normal points into it.
         /// </summary>
-        public void Place(Vector3 target, Vector3 pole, Vector3 forward, Vector3 normal, float curl)
+        public void Place(Vector3 target, Vector3 pole, Vector3 forward, Vector3 normal, float curl,
+            float time = -1, float intensity = 1)
         {
             Quaternion rotation = Orient(forward, normal);
             Vector3 start = Upper.position;
@@ -214,8 +305,7 @@ namespace SpaceDragon.Dogfight
                 float angle = 2 * Mathf.Atan2(spin, delta.w) * Mathf.Rad2Deg;
                 lastRoll += Mathf.DeltaAngle(lastRoll, angle);
                 lower = Quaternion.AngleAxis(Mathf.Clamp(lastRoll * .65f, -100, 100), direction) * lower;
-                for (int i = 0; i < digits.Length; ++i)
-                    digits[i].Joint.localRotation = digits[i].At(curl);
+                Fingers(start + axis * length, rotation, curl, time, intensity);
             }
             Lower.rotation = lower;
             End.rotation = rotation;

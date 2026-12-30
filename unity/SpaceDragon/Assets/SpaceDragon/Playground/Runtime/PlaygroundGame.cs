@@ -406,6 +406,8 @@ namespace SpaceDragon.Playground
             var position = new Vector3(shownX, shownY, shownZ);
             Anchor anchor = hero.tetherId.Length > 0 ? world.FindAnchor(hero.tetherId) : null;
             Vector3 anchorPoint = anchor == null ? Vector3.zero : new Vector3((float)anchor.x, (float)anchor.y, (float)anchor.z);
+            Anchor candidate = anchor == null && session.CandidateAnchorId.Length > 0 ? world.FindAnchor(session.CandidateAnchorId) : null;
+            var next = candidate == null ? Vector3.zero : new Vector3((float)candidate.x, (float)candidate.y, (float)candidate.z);
 
             if (avatar != null)
             {
@@ -414,6 +416,7 @@ namespace SpaceDragon.Playground
                     position = position, yaw = (float)hero.yaw, mode = hero.mode,
                     velocity = new Vector3((float)hero.vx, (float)hero.vy, (float)hero.vz),
                     events = session.FrameEvents, impact = (float)hero.impact, hasAnchor = anchor != null, anchor = anchorPoint,
+                    traversalMotion = !IsRelay, hasFocus = !IsRelay && candidate != null, focus = next,
                 }, seconds, snap);
             }
             UpdateCamera(position, seconds, snap);
@@ -426,11 +429,10 @@ namespace SpaceDragon.Playground
             }
             if (reticle != null)
             {
-                Anchor candidate = anchor == null && session.CandidateAnchorId.Length > 0 ? world.FindAnchor(session.CandidateAnchorId) : null;
                 if (reticle.gameObject.activeSelf != (candidate != null)) reticle.gameObject.SetActive(candidate != null);
                 if (candidate != null)
                 {
-                    reticle.position = new Vector3((float)candidate.x, (float)candidate.y, (float)candidate.z);
+                    reticle.position = next;
                     reticle.localScale = Vector3.one * (1 + 0.12f * Mathf.Sin(clock * 9));
                     if (gameCamera != null) reticle.rotation = Quaternion.LookRotation(reticle.position - gameCamera.transform.position);
                 }

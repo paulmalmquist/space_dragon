@@ -140,6 +140,16 @@ namespace SpaceDragon.Playground
         {
             if (store == null) store = new PlaygroundPlayerPrefsStore();
             PlaygroundNight.LightCast(true);
+            // Keep both partners readable in the unlit starting ring. Reuse
+            // the camera's existing soft light, including in older scenes.
+            var fill = gameCamera != null ? gameCamera.transform.Find("Playground.camera-fill") : null;
+            if (fill != null && fill.TryGetComponent<Light>(out var lamp))
+            {
+                fill.localPosition = new Vector3(1.05f, 1.25f, 0);
+                lamp.color = new Color(.94f, .97f, 1);
+                lamp.intensity = 3.4f;
+                lamp.range = 11;
+            }
             LoadSave();
             BuildVisuals();
             BuildSounds();
@@ -597,8 +607,6 @@ namespace SpaceDragon.Playground
             return (float)best;
         }
 
-        private static float Blend(double from, double to, float alpha) => (float)(from + (to - from) * alpha);
-
         private void Present(float seconds, bool snap)
         {
             var state = session.State;
@@ -707,8 +715,6 @@ namespace SpaceDragon.Playground
                 if (view.lane != null && view.lane.gameObject.activeSelf != showLane) view.lane.gameObject.SetActive(showLane);
             }
 
-            PresentSidekick(state, before, alpha, seconds, snap, position);
-            PresentGuards(position, state.sidekick.present);
             if (state.oop == OopPhase.Dive) { reachPoint = new Vector3((float)state.oopToX, (float)state.oopToY - 0.15f, (float)state.oopToZ); hasReach = true; }
 
             // ----- Floodlight: a real light, bright where it looks and dark while it rests -----
@@ -738,8 +744,15 @@ namespace SpaceDragon.Playground
                     position = position, yaw = (float)hero.yaw, mode = hero.mode, velocity = new Vector3((float)hero.vx, (float)hero.vy, (float)hero.vz),
                     events = session.FrameHeroEvents, impact = (float)hero.impact, hasAnchor = anchor != null, anchor = anchorPoint,
                     dizzy = state.bonk > 0 ? 1 : 0, lifted = lifted, hasReach = anchor == null && hasReach, reach = reachPoint,
+                    traversalMotion = true,
+                    hasFocus = state.sidekick.present && state.sidekick.mode == SidekickMode.Ready,
+                    focus = new Vector3((float)state.sidekick.x, (float)layout.rules.sidekickEye, (float)state.sidekick.z),
                 }, seconds, snap);
             }
+            // The partner's reach and the impulse share Luke's current boot
+            // positions, after his legs have been posed for this frame.
+            PresentSidekick(state, before, alpha, seconds, snap, position);
+            PresentGuards(position, state.sidekick.present);
             PresentBoost(state.sidekick);
             UpdateCamera(position, seconds, snap);
             if (tether != null)
@@ -864,7 +877,7 @@ namespace SpaceDragon.Playground
                 var from = palm.position;
                 var to = avatar.BootPosition(i == 0) - Vector3.up * .048f;
                 var bow = dad.root.right * (i == 0 ? -.14f : .14f);
-                var first = from + dad.root.forward * .32f + bow + palm.up * .12f;
+                var first = from + palm.up * .35f + bow;
                 var last = to - Vector3.up * Mathf.Min(.5f, Mathf.Max(0, to.y - .15f)) + bow;
                 float lead = Mathf.Clamp01((age + .012f) / .055f);
                 float tail = Mathf.SmoothStep(0, 1, (age - .13f) / .18f);
@@ -896,13 +909,16 @@ namespace SpaceDragon.Playground
             if (buddy.present)
             {
                 bool hopped = Math.Abs(buddy.x - was.x) + Math.Abs(buddy.z - was.z) > 1.5 || snap;
-                float x = hopped ? (float)buddy.x : Blend(was.x, buddy.x, alpha), z = hopped ? (float)buddy.z : Blend(was.z, buddy.z, alpha);
+                var older = session.Older.sidekick;
+                float x = hopped ? (float)buddy.x : ArenaSession.Shown(older.x, was.x, buddy.x, alpha);
+                float z = hopped ? (float)buddy.z : ArenaSession.Shown(older.z, was.z, buddy.z, alpha);
                 float yaw = hopped ? (float)buddy.yaw : (float)was.yaw + Mathf.DeltaAngle((float)was.yaw * Mathf.Rad2Deg, (float)buddy.yaw * Mathf.Rad2Deg) * Mathf.Deg2Rad * alpha;
                 float dx = (float)(buddy.x - was.x), dz = (float)(buddy.z - was.z);
-                float speed = hopped ? 0 : Mathf.Sqrt(dx * dx + dz * dz) / (float)TraversalTuning.Step;
+                var velocity = hopped ? Vector3.zero : new Vector3(dx, 0, dz) / (float)TraversalTuning.Step;
                 dad.root.SetPositionAndRotation(new Vector3(x, 0, z), Quaternion.Euler(0, yaw * Mathf.Rad2Deg, 0));
                 Vector3? targetPoint = aimedAt == null ? (Vector3?)null : aimedAt.root.position + Vector3.up * ((float)aimedAt.profile.height * .55f);
-                dad.figure.Present(buddy.mode, speed, clock, seconds, hopped, lukePosition, targetPoint);
+                dad.figure.Present(buddy.mode, velocity, clock, seconds, hopped, lukePosition, targetPoint,
+                    avatar, (float)(rules.tossPose - buddy.timer));
                 if (listening) dad.ring.transform.position = new Vector3(x, 0.05f, z);
                 if (offered)
                 {

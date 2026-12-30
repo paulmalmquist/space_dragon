@@ -28,11 +28,23 @@ namespace SpaceDragon.Family
         // the room may prompt an earlier blink, sleep holds the lids shut.
         public float BlinkAge(float time)
         {
-            float t = Mathf.Repeat(time - firstBlink, BlinkInterval * 2);
-            return t < BlinkInterval * 1.09f ? t : t - BlinkInterval * 1.09f;
+            // Uneven runs of fixation and recovery. Preserve the per-person
+            // mean interval, with no RNG state to reset when the clock seeks.
+            float t = Mathf.Repeat(time - firstBlink, BlinkInterval * 6);
+            float u = t / BlinkInterval;
+            float last = u >= 4.72f ? 4.72f : u >= 4.01f ? 4.01f :
+                u >= 2.78f ? 2.78f : u >= 1.93f ? 1.93f : u >= 1.17f ? 1.17f : 0;
+            return Mathf.Max(0,t - last * BlinkInterval);
         }
 
-        public float Glance(float time) => Mathf.Sin(time * 1.6f + Phase);
+        public float Glance(float time)
+        {
+            // Hold a point instead of making the eyes continuously pan.
+            float t = Mathf.Repeat(time + Phase, 7.8f);
+            float glance = Mathf.SmoothStep(0, 1, (t-.31f)/.14f) - Mathf.SmoothStep(0, 1, (t-1.64f)/.16f);
+            float back = Mathf.SmoothStep(0, 1, (t-3.80f)/.18f) - Mathf.SmoothStep(0, 1, (t-4.52f)/.15f);
+            return glance - .74f * back;
+        }
         public Vector2 RestingGaze(float time) => new Vector2(.23f * Glance(time), .03f);
 
         public static float Lid(float age) => Mathf.SmoothStep(0, 1, age / .067f)

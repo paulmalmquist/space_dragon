@@ -91,6 +91,7 @@ namespace UnityEngine
         public bool HasProperty(string slot) => shader.FindPropertyIndex(slot) >= 0;
         public bool IsKeywordEnabled(string word) => words.Contains(word);
         public void EnableKeyword(string word) => words.Add(word);
+        public void DisableKeyword(string word) => words.Remove(word);
         public void SetTexture(string slot, Texture picture) => Pictures[slot] = picture;
         public void SetColor(string slot, Color color) => Colors[slot] = color;
         public void SetFloat(string slot, float value) => Numbers[slot] = value;

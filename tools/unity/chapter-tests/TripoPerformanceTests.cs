@@ -86,6 +86,40 @@ namespace SpaceDragon.FirstContact.Tests
         }
 
         [Test]
+        public void HairTipsMoveWithoutAddingABoneToTheSuitOrTheStoredPose()
+        {
+            foreach (var actor in Load().all)
+            {
+                var source = actor.figure;
+                var rest = actor.skin.sharedMesh.bindposes;
+                var moving = source.Instantiate(rest, _ => { }, true, true);
+                var count = source.Joints.Count;
+                bool loose = source.Id == "maria" || source.Id == "luna" || source.Id == "lyla";
+                Assert.That(moving.Suit.bindposes.Length, Is.EqualTo(count), source.Id);
+                Assert.That(moving.Head.bindposes.Length, Is.EqualTo(count + (loose ? 1 : 0)));
+                // The civilian wardrobe appends suitFit after importing the face.
+                var dressed = actor.skin.sharedMesh;
+                Assert.That(Enumerable.Range(0, moving.Head.blendShapeCount).Select(moving.Head.GetBlendShapeName),
+                    Is.EqualTo(Enumerable.Range(0, dressed.blendShapeCount).Select(dressed.GetBlendShapeName)
+                        .Where(label => label != "suitFit")), source.Id);
+                var mask = moving.Head.colors32;
+                var weights = moving.Head.boneWeights;
+                int ends = 0;
+                for (int i = 0; i < weights.Length; i++)
+                {
+                    var w = weights[i];
+                    if (w.boneIndex0 != count && w.boneIndex1 != count &&
+                        w.boneIndex2 != count && w.boneIndex3 != count) continue;
+                    Assert.That(mask[i].g, Is.GreaterThanOrEqualTo(128));
+                    Assert.That(w.weight0 + w.weight1 + w.weight2 + w.weight3, Is.EqualTo(1).Within(.00001f));
+                    Assert.That(w.weight0 >= w.weight1 && w.weight1 >= w.weight2 && w.weight2 >= w.weight3, Is.True);
+                    if (w.boneIndex0 == count) ends++;
+                }
+                Assert.That(ends > 10, Is.EqualTo(loose), source.Id);
+            }
+        }
+
+        [Test]
         public void AHomeWardrobeCannotBeUsedWithSomeoneElsesPack()
         {
             var wardrobe = FamilyFigure.ReadAsset(FamilyMember.Maria.Wardrobe).Skip(4).Take(32).ToArray();
@@ -107,8 +141,15 @@ namespace SpaceDragon.FirstContact.Tests
                 var armor = suit.layer.sharedMesh;
                 Assert.That(suit.wearer.member, Is.SameAs(actor.figure.Member));
                 Assert.That(suit.light, Is.EqualTo(actor.member.Light));
-                Assert.That(suit.plate.Colors["_BaseColor"], Is.EqualTo(actor.member.Plate));
-                Assert.That(suit.under.Colors["_BaseColor"], Is.EqualTo(actor.member.Cloth));
+                Assert.That(suit.plate.Colors["_BaseColor"], Is.EqualTo(FamilyFigure.FabricColor(actor.member, true)));
+                Assert.That(suit.under.Colors["_BaseColor"], Is.EqualTo(FamilyFigure.FabricColor(actor.member, false)));
+                foreach (Material layer in new[] { suit.under, suit.plate })
+                {
+                    Assert.That(layer.Colors["_BaseColor"].a, Is.EqualTo(1));
+                    Assert.That(layer.IsKeywordEnabled("_METALLICSPECGLOSSMAP"), Is.False);
+                    Assert.That(layer.Numbers["_Metallic"], Is.LessThan(.05f));
+                    Assert.That(layer.Numbers["_Smoothness"], Is.InRange(.2f, .4f));
+                }
                 Assert.That(suit.layer.bones, Is.EqualTo(actor.Bones), actor.name);
                 suit.Show(suit.reach);
                 Assert.That(body.Drawn(0), Is.Empty, actor.name);

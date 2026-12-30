@@ -28,7 +28,7 @@ namespace SpaceDragon.FirstContact
             }
         }
 
-        private void BeginWalk()
+        private void BeginWalk(bool fromBedroom = false)
         {
             if (home == null || planData == null || walk != null || tour.Active || benchmarkMode || nativeBenchmarkRun) return;
             walkWasPaused = progress.Paused;
@@ -48,7 +48,7 @@ namespace SpaceDragon.FirstContact
             walkHeading = 0;
             walkPitch = 58;
             walkRoom = 0;
-            home.OpenPlan(planData);
+            home.OpenPlan(planData, fromBedroom);
             home.FramePlan(walk, walkYaw, walkPitch, walkHeading, walkWide);
             suppressInputUntilNeutral = true;
         }
@@ -96,7 +96,7 @@ namespace SpaceDragon.FirstContact
             }
             // FromBedroom runs before the gameplay controller and its LateUpdate exist.
             if (movement == null || !movement.SmoothFollow)
-                home.FramePlan(walk, walkYaw, walkPitch, walkHeading, walkWide);
+                home.FramePlan(walk, walkYaw, walkPitch, walkHeading, walkWide, strideSeconds: seconds);
         }
 
         private GUIStyle walkTitle, walkGuide;

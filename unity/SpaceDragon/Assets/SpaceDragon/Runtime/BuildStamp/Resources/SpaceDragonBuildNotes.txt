@@ -2,10 +2,13 @@
 # Each quality cycle that changes the game: pick a new code word, move the old one to
 # "earlier", set "since" and replace the list. Plain words, one change a line, at most 12.
 # Rules: docs/plans/quality-loop.md#code-words. Check: dotnet test tools/unity/buildstamp/tests
-code word: SHORELINE
-since: ENSEMBLE
-earlier: ENSEMBLE, UNISON, VELVET, ROSTER, BULWARK, JUMPSTART, CANOPY, BEARING, WAYPOINT, SALVO, QUICKSILVER, SPANNER, LAGOON, RIPPLE, DAYSTAR, GRAVITY, ECLIPSE, UMBRA, TETHER, SKYLIGHT, SUNBEAM, PERIGEE, STARDUST, NOVA, METEOR, HALO, APERTURE, BEACON, ECHO, SOLSTICE, DAYBREAK, SUNRISE, QUASAR, VECTOR, ZENITH, ORBIT, NEBULA, AURORA, PULSAR, COMET
-- A six-foot white fence borders the lawn and opens toward the lake.
-- Run across the grass for two sparks on the way to the dock.
-- Dad lifts the matching panel in The Hum.
-- Watch Luke's suit catch him over the grass as he follows the lights.
+code word: LIFELIKE
+since: SHORELINE
+earlier: SHORELINE, ENSEMBLE, UNISON, VELVET, ROSTER, BULWARK, JUMPSTART, CANOPY, BEARING, WAYPOINT, SALVO, QUICKSILVER, SPANNER, LAGOON, RIPPLE, DAYSTAR, GRAVITY, ECLIPSE, UMBRA, TETHER, SKYLIGHT, SUNBEAM, PERIGEE, STARDUST, NOVA, METEOR, HALO, APERTURE, BEACON, ECHO, SOLSTICE, DAYBREAK, SUNRISE, QUASAR, VECTOR, ZENITH, ORBIT, NEBULA, AURORA, PULSAR, COMET
+- Enter The Hum and follow Luke out onto the lawn by the white fence.
+- Watch the fabric bend with shoulders, elbows and knees.
+- Walk as Luke in First Contact and see the sisters together at school.
+- Luke looks toward his next swing and shifts weight when he stops.
+- Dad and Maria brace for a toss and help Luke launch in the Arena.
+- Watch the family look ahead and reach for the controls aboard Evenfall.
+- Find the new repair tool and the working wheel at the jump station.

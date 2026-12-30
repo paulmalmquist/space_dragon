@@ -16,8 +16,11 @@ async function main() {
     const core = process.argv[3] === '--core';
     // --emitter packs Maria's palm interface, Tripo 01a2c33c-a503-79b9-9e74-648bc65457f6.
     const emitter = process.argv[3] === '--emitter';
+    // Tripo scale setter 01a2c479-444e-70e8-af00-292ee378a4ed
+    const setter = process.argv[3] === '--setter';
     const bytes = fs.readFileSync(process.argv[2] || 'artifacts/canopy/rail.glb');
     assert.equal(crypto.createHash('sha256').update(bytes).digest('hex'),
+        setter ? 'dff7075e2a4ea6c9bbe39ec12e1e71685fc327b9669423a8b3a293ae42c8a7bb' :
         emitter ? 'b9514d9fe225914c3cbb6b0fc8efa8a544a3eba283723cbf1d7e506de2bd7047' :
         core ? 'e5e10bed1edfd9e787e8f0c1fd0ec93fe0083f19e988057b84bd720f9cd38391' :
         '53cffe6604795acdf7ecda89fa4f210b4e51941f8125f67cd50dc401c9191c27');
@@ -58,7 +61,7 @@ async function main() {
     hdr.writeUInt32LE(count, 8);
     hdr.writeUInt32LE(indices.length, 12);
     const rail = Buffer.concat([hdr, color, packed]);
-    const name = emitter ? 'emitter' : core ? 'core' : 'rail';
+    const name = setter ? 'setter' : emitter ? 'emitter' : core ? 'core' : 'rail';
     fs.writeFileSync(`unity/SpaceDragon/Assets/SpaceDragon/Runtime/Dogfight/Resources/TripoHull/${name}.bytes`, rail);
     console.log(name, count, 'vertices,', indices.length/3, 'triangles,', rail.length, 'bytes');
 }

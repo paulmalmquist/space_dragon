@@ -1167,6 +1167,7 @@ namespace SpaceDragon.FirstContact
 
         private void OnDestroy()
         {
+            planActor?.Dispose();
             RestoreSurfaces();
             if (legacyPartition != null) legacyPartition.enabled = true;
             if (viewer != null) viewer.backgroundColor = oldSky;

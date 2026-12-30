@@ -189,7 +189,7 @@ Shader "SpaceDragon/Dogfight/Cabin Portrait"
                 half4 finish = SAMPLE_TEXTURE2D(_SurfaceData,sampler_SurfaceData,i.uv);
                 half3 t = SafeNormalize(i.tangent.xyz);
                 half3 b = cross(n,t)*i.tangent.w;
-                half2 detail = micro*lerp(.38h,.81h,suit) + grain.xy*(.037h+.038h*skin+.081h*cloth);
+                half2 detail = micro*(.38h+.32h*cloth+.08h*plate) + grain.xy*(.037h+.038h*skin+.081h*suit);
                 n = normalize(n+(detail.x*t+detail.y*b)*(1-eye));
 
                 // Station lights stay above the controls when the head turns.
@@ -220,13 +220,13 @@ Shader "SpaceDragon/Dogfight/Cabin Portrait"
                 diffuse += substrate*half3(.18h,.031h,.013h)*warm*occ;
                 diffuse += skin*substrate*half3(.16h,.026h,.014h)*side*grazing*occ;
 
-                half gloss = saturate(finish.a+grain.g*.12h+marks.r*.08h);
+                half gloss = saturate(finish.a+grain.g*.12h+marks.r*.08h) * (1-.58h*suit);
                 half spec = highlight(dot(n,h),lerp(38,138,gloss));
                 half3 reflection = strips(reflect(-v,n),1-.47h*gloss);
                 half3 sheen = lerp(half3(1,.89h,.79h),substrate,finish.r*.57h);
-                half3 light = (.009h+.020h*skin+.019h*plate)*spec*sheen;
-                light += reflection*(.008h+plate*.031h+grazing*(.028h+plate*.057h))*sheen;
-                light += half3(.24h,.49h,.88h)*grazing*side*(.103h+.118h*cloth+.11h*plate);
+                half3 light = (.009h+.020h*skin+.006h*plate)*spec*sheen;
+                light += reflection*(.008h+plate*.004h+grazing*(.028h+plate*.009h))*sheen;
+                light += half3(.24h,.49h,.88h)*grazing*side*(.103h+.046h*suit);
                 // Anisotropic highlights over the curved locks, following
                 // comb direction with independent fine strand breakup.
                 half3 strand = SafeNormalize(half3(.16h,1,.17h)-n*dot(n,half3(.16h,1,.17h)));

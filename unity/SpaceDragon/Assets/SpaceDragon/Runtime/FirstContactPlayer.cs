@@ -1,3 +1,4 @@
+using SpaceDragon.Family;
 using UnityEngine;
 
 [assembly: System.Runtime.CompilerServices.InternalsVisibleTo("SpaceDragon.FirstContact.Tests")]
@@ -41,6 +42,7 @@ namespace SpaceDragon.FirstContact
         private Quaternion aimOffset = Quaternion.identity;
         public bool Moving { get; private set; }
         public bool ReducedMotion { get; set; }
+        public float FollowHeight { get; set; } = 1.24f;
 
         public FirstContactPlayer(CharacterController character, Camera gameplayCamera, Transform pod = null,
             Behaviour follower = null, bool smoothMotion = false)
@@ -273,7 +275,7 @@ namespace SpaceDragon.FirstContact
             var orientation = Quaternion.Euler(lensPitch, lensYaw, 0);
             var right = orientation * Vector3.right;
             var back = orientation * Vector3.back;
-            var pivot = body.transform.position + Vector3.up * 1.24f;
+            var pivot = body.transform.position + Vector3.up * FollowHeight;
             if (spring)
             {
                 // Spring the pivot, never the already-swept eye. Verify the
@@ -336,5 +338,137 @@ namespace SpaceDragon.FirstContact
             previousEye = pivot + displacement;
             camera.transform.SetPositionAndRotation(previousEye.Value, rotation);
         }
+    }
+
+    /// <summary>Follows actual feet after collision resolution. Never moves the controller.</summary>
+    internal sealed class ContactWalker : System.IDisposable
+    {
+        readonly FamilyCivilian actor;
+        readonly FamilyMember member;
+        readonly string idle, walk, run;
+        readonly float walkDistance, runDistance;
+        readonly Transform head, eyeL, eyeR;
+        readonly Quaternion headBasis;
+        Vector3 previous;
+        Vector2 turn, turnRate, eyes, eyeRate;
+        float clock, cycle, travel, sprint;
+        bool started;
+
+        public static ContactWalker TryCreate(FamilyMember member, Transform parent)
+        {
+            FamilyCivilian model = null;
+            try
+            {
+                if (!Resources.Load<Shader>("CabinPortrait"))
+                    throw new System.IO.FileNotFoundException("CabinPortrait");
+                model = new FamilyCivilian(member, parent);
+                return new ContactWalker(model);
+            }
+            catch (System.Exception error)
+            {
+                if (model != null) { model.Root.gameObject.SetActive(false); model.Dispose(); }
+                Debug.LogWarning($"First Contact could not dress {member.Name}: {error.Message}");
+                return null;
+            }
+        }
+
+        ContactWalker(FamilyCivilian model)
+        {
+            actor = model;
+            member = actor.Figure.Member;
+            // The compact travel bank contains the regular walk and run for
+            // each skeleton. The chapter's novelty walks are not in this bank.
+            bool boy = member == FamilyMember.Luke;
+            idle = boy ? "m.idle" : "f.idle";
+            walk = boy ? "m.walk" : "f.walk";
+            run = boy ? "m.run" : "f.run";
+            walkDistance = actor.CycleDistance(walk);
+            runDistance = actor.CycleDistance(run);
+            head = actor.Bone("Head");
+            eyeL = actor.Bone("LEye"); eyeR = actor.Bone("REye");
+            headBasis = Quaternion.Inverse(head.rotation) * actor.Root.rotation;
+            actor.PoseTimed(idle, 0, 1);
+            Show(false);
+        }
+
+        public void Show(bool value)
+        {
+            if (actor.Root.gameObject.activeSelf != value) actor.Root.gameObject.SetActive(value);
+            if (!value) started = false;
+        }
+
+        public void Present(Vector3 feet, Quaternion facing, float dt, Vector3? target = null, float reach = 0)
+        {
+            Show(true);
+            var step = feet - previous;
+            previous = feet;
+            step.y = 0;
+            // Room and floor changes cut to the destination. They are not strides.
+            bool cut = !started || dt <= 0 || step.sqrMagnitude > .5f;
+            if (cut)
+            {
+                travel = sprint = 0;
+                cycle = member.Seed * .047f % 1;
+                turnRate = eyeRate = Vector2.zero;
+            }
+            else
+            {
+                float distance = Mathf.Min(step.magnitude, 2.85f * dt);
+                float speed = distance / dt;
+                travel = Mathf.MoveTowards(travel, Mathf.Clamp01(speed / .42f), dt * 8);
+                float running = Mathf.SmoothStep(0, 1, Mathf.InverseLerp(.94f, 1.83f, speed));
+                sprint = Mathf.MoveTowards(sprint, running, 6 * dt);
+                cycle = Mathf.Repeat(cycle + distance / Mathf.Lerp(walkDistance, runDistance, sprint), 1);
+            }
+            started = true;
+            clock += dt;
+            actor.Root.SetPositionAndRotation(feet, facing);
+            if (travel > 0)
+            {
+                actor.Pose(walk, cycle, 1);
+                // Match the leading foot in the two recordings.
+                actor.Pose(run, cycle + .06f, sprint);
+            }
+            actor.PoseTimed(idle, clock, 1 - travel, member.Seed * .013f);
+            actor.Idle(clock);
+            Look(target, cut, dt);
+            if (reach > 0 && target.HasValue)
+            {
+                var arm = actor.Bone("R UpperArm");
+                var elbow = actor.Bone("R Forearm");
+                var wrist = actor.Bone("R Hand");
+                var aim = (target.Value - arm.position).normalized;
+                var bend = aim + actor.Root.right * .36f - Vector3.up * .65f;
+                arm.rotation = Quaternion.Slerp(Quaternion.identity,
+                    Quaternion.FromToRotation(elbow.position - arm.position, bend), reach) * arm.rotation;
+                elbow.rotation = Quaternion.Slerp(Quaternion.identity,
+                    Quaternion.FromToRotation(wrist.position - elbow.position, target.Value - elbow.position), reach) * elbow.rotation;
+            }
+        }
+
+        void Look(Vector3? target, bool cut, float dt)
+        {
+            var rest = member.Motion.RestingGaze(clock);
+            Vector2 wish = Vector2.zero;
+            float focus = 0;
+            if (target.HasValue)
+            {
+                var direction = target.Value - (eyeL.position + eyeR.position) * .5f;
+                var local = Quaternion.Inverse(head.rotation * headBasis) * direction.normalized;
+                // Let go of a target as it passes behind the shoulder.
+                focus = Mathf.SmoothStep(0, 1, Mathf.InverseLerp(-.25f, .35f, local.z));
+                wish = new Vector2(Mathf.Atan2(local.x, local.z), Mathf.Asin(Mathf.Clamp(local.y, -1, 1)))
+                    * (Mathf.Rad2Deg * focus);
+            }
+            var aim = new Vector2(Mathf.Clamp(wish.x * .8f, -48, 48), Mathf.Clamp(wish.y * .8f, -26, 26));
+            turn = cut ? aim : Vector2.SmoothDamp(turn, aim, ref turnRate, FamilyMotion.HeadResponse, 310, dt);
+            var basis = head.rotation * headBasis;
+            head.rotation = basis * Quaternion.Euler(-turn.y, turn.x, 0) * Quaternion.Inverse(headBasis);
+            var gaze = FamilyMotion.EyeTarget(wish.x - turn.x, wish.y - turn.y) + rest * (1 - focus);
+            eyes = cut ? gaze : Vector2.SmoothDamp(eyes, gaze, ref eyeRate, FamilyMotion.EyeResponse, 45, dt);
+            actor.Gaze(eyes * actor.EyeOpenness);
+        }
+
+        public void Dispose() => actor.Dispose();
     }
 }

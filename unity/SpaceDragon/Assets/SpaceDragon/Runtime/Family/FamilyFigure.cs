@@ -44,6 +44,26 @@ namespace SpaceDragon.Family
         public static Color SuitTint(Color tint) =>
             Mathf.Max(tint.r, Mathf.Max(tint.g, tint.b)) < .08f ? tint * 3.9f : tint;
 
+        // Keep a continuous colour across the knitted base and its flexible
+        // reinforcement. No second metal layer at elbows, shoulders or knees.
+        public static Color FabricColor(FamilyMember member, bool panel)
+        {
+            var cloth = SuitTint(member.Cloth);
+            var face = SuitTint(member.Plate);
+            var color = Color.Lerp(cloth, face, panel ? .82f : .19f);
+            color.a = 1;
+            return color;
+        }
+
+        public static void FitFabric(Material material, FamilyMember member, bool panel)
+        {
+            material.SetColor("_BaseColor", FabricColor(member, panel));
+            material.DisableKeyword("_METALLICSPECGLOSSMAP");
+            material.SetFloat("_Metallic", .025f);
+            material.SetFloat("_Smoothness", panel ? .36f : .26f);
+            material.SetFloat("_BumpScale", panel ? .46f : .70f);
+        }
+
         public FamilyMember Member { get; }
         public string Id => Member.Id;
         public float Height { get; }
@@ -121,6 +141,13 @@ namespace SpaceDragon.Family
         // in both scenes. A local mesh lets the chapter animate its seam and
         // reveal its armour while the cabin can upload and discard CPU copies.
         public Model Instantiate(Matrix4x4[] bind, Action<Object> keep, bool includeSuit = true)
+            => Instantiate(bind, keep, includeSuit, false);
+
+        public bool HasLooseHair => Member == FamilyMember.Maria || Member == FamilyMember.Lyla || Member == FamilyMember.Luna;
+
+        // The optional last joint is a second copy of the head bind pose.
+        // It belongs only to the hair renderer, never to a stored skeleton.
+        public Model Instantiate(Matrix4x4[] bind, Action<Object> keep, bool includeSuit, bool movingTips)
         {
             var model = new Model();
             var file = new Reader(data, false);
@@ -131,7 +158,7 @@ namespace SpaceDragon.Family
                 model.Maps[i] = file.Picture(Id + ".face." + i, i != 0);
                 keep(model.Maps[i]);
             }
-            model.Head = Skin(file, lighting, Id + ".head", bind, keep, null);
+            model.Head = Skin(file, lighting, Id + ".head", bind, keep, null, movingTips);
             if (!includeSuit) return model;
             model.Suit = Skin(file, lighting, Id + ".suit", bind, keep, model.Pieces);
             if (!file.Done || !lighting.Done) throw new InvalidDataException("Trailing crew data for " + Id);
@@ -161,23 +188,38 @@ namespace SpaceDragon.Family
             var texture = new Texture2D(w, h, TextureFormat.RGBA32, true, false)
                 { name = "Crew / Iris", wrapMode = TextureWrapMode.Clamp, anisoLevel = 4 };
             var pixels = new Color32[w*h];
+            // The two eye patches share a 64 x 20 mm chart. The lids use
+            // separate strips beyond +/-19 mm, and the gaze offset moves the
+            // iris with respect to the aperture. Keep some reflected detail
+            // after downsampling the iris to only a few pixels in a wide shot.
             for (int i = 0; i < pixels.Length; i++)
             {
-                float x = ((i%w+.5f)/w-.5f)*64, y = ((i/w+.5f)/h-.5f)*20-.11f;
+                float x = ((i%w+.5f)/w-.5f)*64, y = ((i/w+.5f)/h-.5f)*20+.39f;
                 float d = Mathf.Sqrt(x*x + y*y), a = Mathf.Atan2(y,x);
-                float fibres = .5f + .17f*Mathf.Sin(31*a-d) + .13f*Mathf.Sin(77*a+d*.6f)
-                    + .15f*Mathf.Cos(117*a+Mathf.Sin(12*a));
-                Color dark = new Color(.059f,.048f,.056f);
-                Color color = Color.Lerp(dark, hazel ? new Color(.42f,.39f,.30f) : new Color(.41f,.27f,.16f), fibres);
-                color = Color.Lerp(new Color(.026f,.021f,.028f), color, Mathf.SmoothStep(0,1,(d-2.36f)/.36f));
-                color = Color.Lerp(color,dark,Mathf.SmoothStep(0,1,(d-4.61f)/.92f));
-                var white = Color.Lerp(new Color(.63f,.60f,.565f),new Color(.32f,.206f,.183f),Mathf.InverseLerp(5,13,d));
-                color = Color.Lerp(color,white,Mathf.SmoothStep(0,1,(d-5.62f)/.68f));
-                color *= Mathf.Lerp(1,.42f,Mathf.InverseLerp(-.5f,4.4f,y));
-                float glint = Mathf.Exp(-((x-1.86f)*(x-1.86f)+(y-1.43f)*(y-1.43f))*1.32f);
-                pixels[i] = x > 19 ? new Color(.095f,.057f,.05f)
-                    : x < -19 ? new Color(.32f,.181f,.147f)
-                    : color + new Color(.92f,.97f,1)*glint;
+                float ridge = Mathf.Sin(29*a+d*.67f)+.67f*Mathf.Cos(51*a-d*1.4f);
+                float fibre = .51f+.084f*ridge+.063f*Mathf.Sin(107*a+.55f*ridge)
+                    +.042f*Mathf.Sin(159*a+d*1.8f);
+                float ring = Mathf.SmoothStep(0,1,(d-2.14f)/.48f);
+                float edge = Mathf.SmoothStep(0,1,(d-4.77f)/.65f);
+                float light = Mathf.InverseLerp(3,-3,y);
+                var ground = hazel ? new Color(.30f,.27f,.21f) : new Color(.30f,.19f,.132f);
+                var fleck = hazel ? new Color(.47f,.42f,.30f) : new Color(.445f,.311f,.20f);
+                var stroma = Color.Lerp(ground,fleck,fibre+.22f*light);
+                stroma *= .71f+.30f*light+.09f*ridge;
+                var iris = Color.Lerp(new Color(.045f,.037f,.045f),stroma,ring);
+                iris = Color.Lerp(iris,new Color(.095f,.069f,.060f),edge);
+
+                float warmth = Mathf.SmoothStep(0,1,(Mathf.Abs(x)-4.9f)/7);
+                var sclera = Color.Lerp(new Color(.62f,.592f,.56f),new Color(.33f,.227f,.196f),warmth);
+                var color = Color.Lerp(iris,sclera,Mathf.SmoothStep(0,1,(d-5.34f)/.62f));
+                color *= Mathf.Lerp(1,.57f,Mathf.InverseLerp(.1f,4.8f,y));
+
+                // A broad, dim window and a tighter glint survive mip filtering.
+                float sky = Mathf.Exp(-(.18f*(x-.55f)*(x-.55f)+.76f*(y-1.38f)*(y-1.38f)));
+                float shine = Mathf.Exp(-(1.14f*(x-1.68f)*(x-1.68f)+1.65f*(y-1.19f)*(y-1.19f)));
+                color += new Color(.10f,.13f,.15f)*sky + new Color(.84f,.89f,.91f)*shine;
+                pixels[i] = x>19 ? new Color(.128f,.075f,.072f)
+                    : x< -19 ? new Color(.42f,.256f,.227f) : color;
             }
             texture.SetPixels32(pixels);
             texture.Apply(true,true);
@@ -191,7 +233,7 @@ namespace SpaceDragon.Family
             public Vector3 Direction => new Vector3(x, y, z).normalized;
         }
 
-        Mesh Skin(Reader file, Reader lighting, string name, Matrix4x4[] bind, Action<Object> keep, ushort[][] pieces)
+        Mesh Skin(Reader file, Reader lighting, string name, Matrix4x4[] bind, Action<Object> keep, ushort[][] pieces, bool movingTips = false)
         {
             int count = file.Get<int>(), parts = file.Get<int>();
             if (count < 1 || count > 65535 || parts != (pieces == null ? 2 : pieces.Length))
@@ -206,8 +248,10 @@ namespace SpaceDragon.Family
                 for (int i = 0; i < count; i++) positions[i] = PortraitPoint(positions[i]);
                 mesh.SetUVs(1, positions);
             }
-            mesh.colors32 = lighting.Array<Color32>(count);
+            var masks = lighting.Array<Color32>(count);
+            mesh.colors32 = masks;
             Attributes(file, mesh, count, bind, pieces == null);
+            if (pieces == null && HasLooseHair) FitLocks(mesh, positions, masks, bind, movingTips);
             mesh.subMeshCount = parts;
             for (int i = 0; i < parts; i++)
             {
@@ -233,6 +277,75 @@ namespace SpaceDragon.Family
                 }
             }
             return mesh;
+        }
+
+        // The armature was fitted in a T pose. At the back of the head
+        // its nearest bones include the upper arms. Keep the locks from
+        // stretching with a reach. The root follows the head, the ends
+        // either settle on the upper back or use a simulated tip joint.
+        void FitLocks(Mesh mesh, Vector3[] points, Color32[] masks, Matrix4x4[] bind, bool moving)
+        {
+            int Find(string name)
+            {
+                for (int i = 0; i < Joints.Count; i++)
+                    if (Joints[i].Name == name) return i;
+                throw new InvalidDataException("Missing hair anchor " + name);
+            }
+            int head = Find("Bip01 Head");
+            int anchor = Member == FamilyMember.Maria ? Find("Bip01 Spine2") : Find("Bip01 Neck");
+            if (moving)
+            {
+                anchor = bind.Length;
+                var extended = new Matrix4x4[anchor + 1];
+                bind.CopyTo(extended, 0);
+                extended[anchor] = bind[head];
+                mesh.bindposes = extended;
+            }
+
+            var weights = mesh.boneWeights;
+            // Merge the extra influence before selecting the strongest four.
+            // Dropping the original weights at a hard boundary creases the
+            // side of a long lock when its owner leans over a console.
+            var ids = new int[5];
+            var mix = new float[5];
+            for (int i = 0; i < points.Length; i++)
+            {
+                if (masks[i].g < 128) continue;
+                // Coordinates are relative to the eyes in adult-scale mm.
+                var p = points[i];
+                float free;
+                if (Member == FamilyMember.Maria)
+                {
+                    free = Mathf.SmoothStep(0, .94f, (-p.y - 12) / 219)
+                        * Mathf.SmoothStep(0, 1, (-p.z - 100) / 101);
+                }
+                else if (Member == FamilyMember.Lyla)
+                {
+                    if (p.z > -90 || Mathf.Abs(p.x) < 65) continue;
+                    free = Mathf.SmoothStep(0, .87f, (45 - p.y) / 148)
+                        * Mathf.SmoothStep(0, 1, (Mathf.Abs(p.x) - 65) / 59);
+                }
+                else
+                {
+                    if (p.z > -194) continue;
+                    free = Mathf.SmoothStep(0, .89f, (-p.z - 194) / 130);
+                }
+                if (!moving && Member != FamilyMember.Maria) free *= .32f;
+                if (free <= 0) continue;
+                var w = weights[i];
+                ids[0] = w.boneIndex0; ids[1] = w.boneIndex1;
+                ids[2] = w.boneIndex2; ids[3] = w.boneIndex3; ids[4] = anchor;
+                mix[0] = w.weight0 * (1-free); mix[1] = w.weight1 * (1-free);
+                mix[2] = w.weight2 * (1-free); mix[3] = w.weight3 * (1-free); mix[4] = 0;
+                mix[System.Array.IndexOf(ids, anchor)] += free;
+                System.Array.Sort(mix, ids);
+                float sum = mix[4] + mix[3] + mix[2] + mix[1];
+                weights[i] = new BoneWeight {
+                    boneIndex0 = ids[4], boneIndex1 = ids[3], boneIndex2 = ids[2], boneIndex3 = ids[1],
+                    weight0 = mix[4]/sum, weight1 = mix[3]/sum, weight2 = mix[2]/sum, weight3 = mix[1]/sum
+                };
+            }
+            mesh.boneWeights = weights;
         }
 
         internal static void Attributes(Reader file, Mesh mesh, int count, Matrix4x4[] bind, bool signed)

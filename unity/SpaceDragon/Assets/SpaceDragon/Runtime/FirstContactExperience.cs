@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Runtime.InteropServices;
+using SpaceDragon.Family;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.Rendering;
@@ -73,6 +74,9 @@ namespace SpaceDragon.FirstContact
         private PodPresentation pod;
         [SerializeField] private Behaviour playerPose;
         public void ConfigurePose(Behaviour pose) => playerPose = pose;
+        private ContactWalker luke, lyla, luna;
+        private bool sawOpenPod;
+        private float greeting;
         private ContactHome home;
         private readonly ContactHouseTour tour = new ContactHouseTour();
         private readonly List<Renderer> hiddenForTour = new List<Renderer>();
@@ -318,7 +322,11 @@ namespace SpaceDragon.FirstContact
             }
 #endif
             bool smoothMotion = !nativeBenchmarkRun && Environment.GetEnvironmentVariable("SD_HOUSE_MOTION") == "1";
+            // Only the direct playable room reaches here. The Hum and the
+            // reference benchmark keep their own presentation.
+            if (!nativeBenchmarkRun) DressWalkers();
             movement = new FirstContactPlayer(player, gameplayCamera, podRoot, playerPose, smoothMotion);
+            if (luke != null) movement.FollowHeight = progress.AtSchool ? .82f : .98f;
             if (smoothMotion && home != null)
             {
                 // Rasterizing the map and icons and building both floor meshes
@@ -566,6 +574,68 @@ namespace SpaceDragon.FirstContact
             }
         }
 
+        private void DressWalkers()
+        {
+            // The saved scene has a capsule and a regenerated scene can also
+            // have a separate follower. Keep either intact if the pack is absent.
+            var capsule = player.transform.Find("Capsule avatar (provisional)");
+            if (capsule == null && playerPose == null) return;
+            luke = ContactWalker.TryCreate(FamilyMember.Luke, player.transform);
+            if (luke == null) return;
+            if (capsule != null) capsule.gameObject.SetActive(false);
+            if (playerPose != null && playerPose.transform != player.transform)
+                playerPose.gameObject.SetActive(false);
+            sawOpenPod = progress.PodOpened;
+            if (home != null)
+            {
+                // Create the skins before FirstContactPlayer caches its camera
+                // occlusion list, and before the first crossing into school.
+                lyla = ContactWalker.TryCreate(FamilyMember.Lyla, player.transform);
+                luna = ContactWalker.TryCreate(FamilyMember.Luna, player.transform);
+            }
+        }
+
+        private void PresentWalkers(float seconds)
+        {
+            if (luke == null) return;
+            var body = player.transform;
+            var feet = body.position + Vector3.up * (player.center.y - .5f * player.height);
+            var facing = body.rotation;
+            bool school = progress.AtSchool && (lyla != null || luna != null);
+            movement.FollowHeight = school ? .82f : .98f;
+            if (school)
+            {
+                luke.Show(false);
+                var step = progress.Stage;
+                var focus = ContactHome.SchoolTarget(step == BlocksStage.Scan ? BlocksStage.Slip : step);
+                // The siblings move together, with only Lyla riding the launch.
+                // Keep the common collision body and the mission triggers unchanged.
+                var side = lyla != null && luna != null ? body.right * .36f : Vector3.zero;
+                var floor = progress.InClassroom && (feet - ContactHome.SchoolTarget(BlocksStage.Arrive)
+                    + Vector3.forward * .9f).sqrMagnitude < 4.8f ? .035f : 0;
+                feet.y = Mathf.Max(floor, feet.y - .02f);
+                if (feet.y < .08f) feet.y = floor;
+                var grounded = new Vector3(feet.x, floor, feet.z);
+                var tug = reducedMotion ? 0 : Mathf.Sin(unstick * Mathf.PI);
+                luna?.Present(grounded - side, facing, seconds, focus, tug);
+                lyla?.Present(feet + side, facing, seconds, focus);
+                return;
+            }
+            luna?.Show(false);
+            lyla?.Show(false);
+            if (Physics.Raycast(feet + Vector3.up * .18f, Vector3.down, out var ground,
+                .33f, ~0, QueryTriggerInteraction.Ignore) && ground.collider != player && ground.normal.y > .75f)
+                feet.y = ground.point.y;
+            if (!sawOpenPod && progress.PodOpened && !reducedMotion) greeting = 1;
+            sawOpenPod = progress.PodOpened;
+            greeting = Mathf.Max(0, greeting - seconds);
+            Vector3? target = null;
+            if (NearDesk) target = Desk;
+            else if ((feet - podRoot.position).sqrMagnitude < 17)
+                target = podRoot.position + Vector3.up * (progress.PodOpened ? 1.98f : 1.25f);
+            luke.Present(feet, facing, seconds, target, Mathf.Sin(greeting * Mathf.PI) * .87f);
+        }
+
         private void LateUpdate()
         {
             if (!initialized || benchmarkMode || tour.Active || movement == null) return;
@@ -574,7 +644,11 @@ namespace SpaceDragon.FirstContact
                 if (movement.SmoothFollow && !walkUnfocused && !walkSuspended)
                     home.FramePlan(walk, walkYaw, walkPitch, walkHeading, walkWide, Mathf.Min(.05f, Time.unscaledDeltaTime));
             }
-            else if (!progress.Paused) movement.LateUpdate();
+            else if (!progress.Paused)
+            {
+                PresentWalkers(Mathf.Min(.05f, Time.unscaledDeltaTime));
+                movement.LateUpdate();
+            }
         }
 
         private void PrepareReveal()
@@ -970,6 +1044,9 @@ namespace SpaceDragon.FirstContact
         }
         private void OnDestroy()
         {
+            luke?.Dispose();
+            lyla?.Dispose();
+            luna?.Dispose();
             CompleteNightWrite();
             EndWalk(false);
             CloseTour();

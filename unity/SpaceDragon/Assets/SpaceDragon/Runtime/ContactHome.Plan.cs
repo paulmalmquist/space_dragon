@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using SpaceDragon.Family;
 using UnityEngine;
 
 namespace SpaceDragon.FirstContact
@@ -9,6 +10,7 @@ namespace SpaceDragon.FirstContact
         private const float Foot = .3048f;
         private const float MarkerRadius = .36f;
         private GameObject planSet, planWalker, planStar;
+        private ContactWalker planActor;
         private readonly GameObject[] planLevels = new GameObject[2];
         private Vector3 planCenter, planVelocity;
         private float planSizeVelocity, markerTurn;
@@ -80,7 +82,7 @@ namespace SpaceDragon.FirstContact
             return result;
         }
 
-        public void OpenPlan(ContactPlan source)
+        public void OpenPlan(ContactPlan source, bool fromBedroom = false)
         {
             if (planSet != null) { planSet.SetActive(true); return; }
             planSet = new GameObject("Two level walk");
@@ -94,12 +96,10 @@ namespace SpaceDragon.FirstContact
             var walker = new Batch();
             walker.Round(Paint.Ink, Vector3.up * .025f, MarkerRadius, MarkerRadius, .04f);
             walker.Round(Paint.Sky, Vector3.up * .052f, .31f, .31f, .02f);
-            walker.Round(Paint.Pool, Vector3.up * .39f, .24f, .18f, .6f);
-            walker.Cushion(Paint.Ivory, Vector3.up * .86f, Vector3.one * .21f);
-            walker.Box(Paint.Ink, 0, .9f, .21f, .3f, .11f, .06f);
-            walker.Box(Paint.Gold, 0, .82f, .28f, .12f, .08f, .14f);
+            walker.Box(Paint.Gold, 0, .052f, .32f, .12f, .024f, .14f);
             planWalker = walker.Finish(this, "Walk marker");
             planWalker.transform.SetParent(planSet.transform, false);
+            planActor = ContactWalker.TryCreate(fromBedroom ? FamilyMember.Lyla : FamilyMember.Luke, planSet.transform);
             var star = new Batch();
             star.Box(Paint.Gold, 0, 0, 0, .48f, .48f, .48f, 45);
             star.Box(Paint.Ivory, 0, 0, 0, .5f, .24f, .24f);
@@ -117,24 +117,34 @@ namespace SpaceDragon.FirstContact
             fill.shadows = LightShadows.None;
         }
 
-        public void ClosePlan() { if (planSet != null) planSet.SetActive(false); }
-
-        public void FramePlan(ContactPlanWalk walk, float yaw, float pitch, float facing, bool wide, float seconds = 0)
+        public void ClosePlan()
         {
+            planActor?.Show(false);
+            if (planSet != null) planSet.SetActive(false);
+        }
+
+        public void FramePlan(ContactPlanWalk walk, float yaw, float pitch, float facing, bool wide,
+            float seconds = 0, float strideSeconds = 0)
+        {
+            // The camera may be unsmoothed or filmed at a fixed step. The
+            // character still follows the actual distance walked on the plan.
+            float dt = strideSeconds > 0 ? strideSeconds : seconds;
             bool upper = walk.Level == 1;
             if (planLevels[1].activeSelf != upper || planLevels[0].activeSelf == upper)
             {
-                seconds = 0; // Floor change is a cut.
+                dt = seconds = 0; // Floor change is a cut.
                 planLevels[0].SetActive(!upper);
                 planLevels[1].SetActive(upper);
                 planStar.SetActive(!upper);
             }
             var point = new Vector3(walk.Feet.x, 0, -walk.Feet.d) * Foot;
-            if ((point - planWalker.transform.localPosition).sqrMagnitude > 1) seconds = 0; // Room shortcut.
+            var step = point - planWalker.transform.localPosition;
+            if (step.x * step.x + step.z * step.z > 1) dt = seconds = 0; // Room shortcut.
             planWalker.transform.localPosition = point + Vector3.up * (Foot * walk.Current.MarkerHeight(walk.Feet, MarkerRadius / Foot));
-            if (seconds > 0)
-                facing = Mathf.SmoothDampAngle(planWalker.transform.localEulerAngles.y, facing, ref markerTurn, .085f, Mathf.Infinity, seconds);
+            if (dt > 0)
+                facing = Mathf.SmoothDampAngle(planWalker.transform.localEulerAngles.y, facing, ref markerTurn, .085f, Mathf.Infinity, dt);
             planWalker.transform.localRotation = Quaternion.Euler(0, facing, 0);
+            planActor?.Present(planWalker.transform.position + Vector3.up * .062f, planWalker.transform.rotation, dt);
             var center = wide ? new Vector3(upper ? 14 : 19, 1, upper ? -25.5f : -30) * Foot : point;
             // A rotated rectangle must fit in both axes, including on portrait screens.
             var orbit = Quaternion.Euler(pitch, yaw, 0);

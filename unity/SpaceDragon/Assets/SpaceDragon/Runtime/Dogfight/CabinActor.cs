@@ -13,6 +13,7 @@ namespace SpaceDragon.Dogfight
     {
         public Transform Root { get; }
         public FamilyFigure Figure { get; }
+        public Transform HairTip { get; }
         public float Height => Figure.Height;
         public Transform Bone(string suffix) => bones[suffix];
         public Vector3 FingerPad(bool left) => Figure.FingerPad(left); // Finger12 local
@@ -82,7 +83,14 @@ namespace SpaceDragon.Dogfight
                     bones.Add(name.Substring("Bip01 ".Length), joint);
                 }
 
-                var model = Figure.Instantiate(bind, owned.Add);
+                var model = Figure.Instantiate(bind, owned.Add, includeSuit: true, movingTips: Figure.HasLooseHair);
+                var faceJoints = joints;
+                if (Figure.HasLooseHair)
+                {
+                    HairTip = Child(Bone("Head"), "Hair tip");
+                    Array.Resize(ref faceJoints, count + 1);
+                    faceJoints[count] = HairTip;
+                }
                 var look = Figure.Member;
                 // Raise the luminance of dark cloth under the cabin's indirect
                 // light without assigning a second palette to this character.
@@ -92,11 +100,11 @@ namespace SpaceDragon.Dogfight
                 var iris = Own(Figure.IrisMap());
                 eyes.SetTexture("_BaseMap", iris);
 
-                var weave = Surface(id + ".weave", suitMaps, 0, FamilyFigure.SuitTint(look.Cloth), 1);
+                var weave = Surface(id + ".weave", suitMaps, 0, FamilyFigure.FabricColor(look, false), 1);
                 weave.SetTextureScale("_BaseMap", new Vector2(3.2f, 3.2f));
-                var armor = Surface(id + ".armor", suitMaps, 3, FamilyFigure.SuitTint(look.Plate), 2);
+                var armor = Surface(id + ".armor", suitMaps, 3, FamilyFigure.FabricColor(look, true), 2);
                 var lights = Lit(id + ".seams", Color.black, look.Light * 1.21f);
-                face = Skin(model.Head, joints, new[] { complexion, eyes });
+                face = Skin(model.Head, faceJoints, new[] { complexion, eyes });
                 face.receiveShadows = false;
                 for (int i = 0; i < model.Head.blendShapeCount; i++)
                     expressions.Add(model.Head.GetBlendShapeName(i), i);

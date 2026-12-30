@@ -47,6 +47,93 @@ namespace SpaceDragon.FirstContact.Tests
         [TearDown]
         public void Teardown() => Object.DestroyImmediate(root);
 
+        [TestCase(.98f, 1.27f, 0f)]
+        [TestCase(.82f, .96f, .36f)]
+        public void FollowViewShowsTheWholeChildAtRest(float pivot, float height, float spacing)
+        {
+            movement.FollowHeight = pivot;
+            movement.UpdateCamera(0, true);
+            foreach (float side in new[] { -spacing, spacing })
+            foreach (float y in new[] { 0, height })
+            {
+                var point = actor.transform.TransformPoint(side, y, 0);
+                var visible = camera.WorldToViewportPoint(point);
+                Assert.That(visible.z, Is.Positive);
+                Assert.That(visible.x, Is.InRange(.03f, .97f));
+                Assert.That(visible.y, Is.InRange(.03f, .97f));
+            }
+        }
+
+        [Test]
+        public void RoomAndSchoolFollowTheControllerWithTheCorrectCast()
+        {
+            // Exercise the committed scene's fallback path without loading a save.
+            var capsule = Child("Capsule avatar (provisional)", Vector3.zero);
+            capsule.transform.SetParent(actor.transform, false);
+            var scene = root.AddComponent<FirstContactExperience>();
+            scene.Configure(actor, pod, null, camera);
+            const BindingFlags flags = BindingFlags.NonPublic | BindingFlags.Instance;
+            FieldInfo Field(string name) => typeof(FirstContactExperience).GetField(name, flags);
+            Field("movement").SetValue(scene, movement);
+            Field("home").SetValue(scene, root.AddComponent<ContactHome>());
+            var room = FirstContactProgress.Restore(new FirstContactCheckpoint());
+            Field("progress").SetValue(scene, room);
+            var present = typeof(FirstContactExperience).GetMethod("PresentWalkers", flags);
+            void Step() => present.Invoke(scene, new object[] { 1f / 60 });
+            try
+            {
+                typeof(FirstContactExperience).GetMethod("DressWalkers", flags).Invoke(scene, null);
+                Step();
+                Assert.That(capsule.activeSelf, Is.False);
+                var luke = actor.transform.Find("Family.Luke");
+                Assert.That(luke.gameObject.activeInHierarchy, Is.True);
+                var leg = System.Array.Find(luke.GetComponentsInChildren<Transform>(), t => t.name == "Bip01 L Calf");
+                var rest = leg.localRotation;
+                float swing = 0;
+                for (int i = 0; i < 36; i++)
+                {
+                    actor.transform.position += Vector3.right * .035f;
+                    var at = actor.transform.position;
+                    Step();
+                    Assert.That(actor.transform.position, Is.EqualTo(at));
+                    swing = Mathf.Max(swing, Quaternion.Angle(rest, leg.localRotation));
+                }
+                Assert.That(swing, Is.GreaterThan(10f), "The running pose must reach the shared legs.");
+
+                var school = FirstContactProgress.Restore(new FirstContactCheckpoint {
+                    podOpened = true, podRewardCount = 1, scanStored = true, mapOnline = true,
+                    blocksStage = (int)BlocksStage.Scan, fittedShapes = FirstContactProgress.AllShapes
+                });
+                Field("progress").SetValue(scene, school);
+                actor.transform.position = ContactHome.SchoolTarget(BlocksStage.Scan) + Vector3.up * 1.89f;
+                Step();
+                var lyla = actor.transform.Find("Family.Lyla");
+                var luna = actor.transform.Find("Family.Luna");
+                Assert.That(luke.gameObject.activeSelf, Is.False);
+                Assert.That(lyla.gameObject.activeInHierarchy && luna.gameObject.activeInHierarchy, Is.True);
+                Assert.That(lyla.position.y - luna.position.y, Is.GreaterThan(1.5f), "Only Lyla rides the ramp.");
+                Assert.That(school.Stage, Is.EqualTo(BlocksStage.Scan));
+                Field("progress").SetValue(scene, room);
+                Step();
+                Assert.That(luke.gameObject.activeSelf, Is.True);
+                Assert.That(lyla.gameObject.activeSelf || luna.gameObject.activeSelf, Is.False);
+            }
+            finally
+            {
+                // Runtime disposal queues destruction for the end of a frame.
+                // This fixture has no frame. Release only these actors' owned assets.
+                foreach (string name in new[] { "luke", "lyla", "luna" })
+                {
+                    var walker = Field(name).GetValue(scene);
+                    if (walker == null) continue;
+                    Field(name).SetValue(scene, null);
+                    var model = walker.GetType().GetField("actor", flags).GetValue(walker);
+                    var owned = (System.Collections.Generic.List<Object>)model.GetType().GetField("owned", flags).GetValue(model);
+                    foreach (var asset in owned) if (asset) Object.DestroyImmediate(asset);
+                }
+            }
+        }
+
         // Exercise the real save and focus callbacks without installing the
         // generated house, opening a family slot or running a Windows player.
         private FirstContactExperience DayTwo(FirstContactProgress progress, FirstContactProgressTests.MemoryStore store)

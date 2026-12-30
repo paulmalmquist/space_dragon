@@ -16,6 +16,7 @@ namespace SpaceDragon.Playground
         public HeroMode mode;
         public Vector3 velocity;
         internal bool contactMotion;
+        internal bool traversalMotion;
         public HeroEvent events;
         public float impact;
         public bool hasAnchor;
@@ -85,7 +86,7 @@ namespace SpaceDragon.Playground
         private float swing, airborne, rising, squash, joy, awe;
         private float climb, climbPhase, dizzy, lifted, reach, sway;
         private Vector3 reachPoint, interestPoint;
-        private float glance, nod, gesture;
+        private float glance, nod, gesture, shoulderLead, carriedSpeed, weightShift;
         private float blink, nextBlink = 2.2f;
         private uint blinkSeed = 7;
         private Transform plantedFoot;
@@ -648,8 +649,11 @@ namespace SpaceDragon.Playground
                 Vector3 delta = frame.focus - frame.position;
                 float bearing = Mathf.Atan2(Vector3.Dot(delta, right), Vector3.Dot(delta, ahead));
                 float distance = new Vector2(delta.x, delta.z).magnitude;
+                // Luke can glance toward a tether candidate while sprinting.
+                // A close interaction with a prop still needs a slower approach.
+                float interest = frame.traversalMotion ? .58f : 1 - Mathf.SmoothStep(0, 1, (speed - 1.2f) / 3.4f);
                 float attention = (1 - Mathf.SmoothStep(0, 1, (Mathf.Abs(bearing) - 1.05f) / 1.2f))
-                    * Mathf.SmoothStep(0, 1, distance / 0.28f) * (1 - Mathf.SmoothStep(0, 1, (speed - 1.2f) / 3.4f));
+                    * Mathf.SmoothStep(0, 1, distance / 0.28f) * interest;
                 x = Mathf.Clamp(bearing, -0.85f, 0.85f) * attention;
                 y = Mathf.Clamp(Mathf.Atan2(1.32f - delta.y, distance), -0.52f, 0.42f) * attention;
                 touch = Mathf.Clamp01(frame.interaction) * attention * (1 - Mathf.SmoothStep(0, 1, (Mathf.Abs(bearing) - 0.62f) / 0.65f));
@@ -660,8 +664,22 @@ namespace SpaceDragon.Playground
             float inhale = luke == null ? Mathf.Sin(idleTime / idleDuration * Mathf.PI * 6)
                                         : FamilyMember.Luke.Motion.Breath(luke.Time);
             float breath = inhale * 0.013f * (float)weights[0];
-            ApplyAttentionTurn(chest, glance * 0.24f, nod * 0.2f + gesture * 0.085f - breath, right);
-            ApplyAttentionTurn(head, glance * 0.76f, nod * 0.8f - gesture * 0.085f + breath * 0.6f, right);
+            float shoulders = glance * .24f;
+            if (frame.traversalMotion)
+            {
+                // The eyes pick up the next target first. Let the head lead
+                // the shoulders through the turn. Carry the last bit of
+                // momentum through a stop without moving either planted shoe.
+                bool free = grounded && !frame.hasReach && frame.dizzy <= 0 && frame.lifted <= 0;
+                carriedSpeed = snap || !free ? speed : Damp(carriedSpeed, speed, 8, dt);
+                float push = Mathf.Clamp((speed - carriedSpeed) * .036f, -.07f, .105f);
+                weightShift = snap ? 0 : Damp(weightShift, push, 14, dt);
+                shoulderLead = snap ? shoulders : Damp(shoulderLead, shoulders, 1 / FamilyMotion.ShoulderFollow, dt);
+                shoulders = shoulderLead;
+            }
+            float pitch = frame.traversalMotion ? weightShift : 0;
+            ApplyAttentionTurn(chest, shoulders, nod * .2f + gesture * .085f - breath + pitch, right);
+            ApplyAttentionTurn(head, glance - shoulders, nod * .8f - gesture * .085f + breath * .6f - pitch * .7f, right);
             if (gesture <= 0.01f || frame.hasReach || !grounded) return;
             for (int index = 0; index < Mathf.Min(2, arms.Length); index++)
             {

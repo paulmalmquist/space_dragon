@@ -192,9 +192,9 @@ namespace SpaceDragon.Dogfight
             mesh.RecalculateBounds();
 
             under = Textured(lit, "weave_c.jpg", "weave_n.jpg", "weave_m.png", 1, .8f);
-            under.SetColor("_BaseColor", look.Cloth); under.SetTextureScale("_BaseMap", new Vector2(3.2f, 3.2f));
+            FamilyFigure.FitFabric(under, look, false); under.SetTextureScale("_BaseMap", new Vector2(3.2f, 3.2f));
             plate = Textured(lit, "armor_c.jpg", "armor_n.jpg", "armor_m.png", 1, 1);
-            plate.SetColor("_BaseColor", look.Plate);
+            FamilyFigure.FitFabric(plate, look, true);
             glow = Own(new Material(lit) { name = member + ".light" });
             glow.SetTexture("_BaseMap", null);
             glow.SetColor("_BaseColor", Color.black);

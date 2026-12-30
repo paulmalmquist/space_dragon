@@ -90,6 +90,7 @@ namespace SpaceDragon.Dogfight
                     switches.Install(anchor, new Vector3(side*.373f,-.515f,-.015f),
                         Quaternion.Euler(-58,0,0),new Vector3(side*.46f,.38f,.36f));
             }
+            room.Outfit(screens[1], screens[5]);
             foreach (var part in root.GetComponentsInChildren<Transform>(true)) part.gameObject.layer = Layer;
         }
 
@@ -259,6 +260,7 @@ namespace SpaceDragon.Dogfight
             camera.transform.SetPositionAndRotation(root.transform.position+position,rotation*Quaternion.Euler(0,0,tilt));
             camera.fieldOfView = 2*Mathf.Atan(Mathf.Tan(lens*.5f*Mathf.Deg2Rad)/fit)*Mathf.Rad2Deg;
             room.Tick(clock,hit);
+            room.Indicate(game.Cabin, game.Spool > 0);
             crew?.Tick(game,position,shieldView,dt,clock,reduced);
             reactor.intensity = .44f + .11f*Mathf.Sin(clock*3);
         }

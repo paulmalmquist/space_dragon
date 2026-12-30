@@ -58,10 +58,10 @@ namespace SpaceDragon.FirstContact
             mesh.SetTriangles(all, 0, true);
             mesh.subMeshCount = 5;
             under = paint.SuitSurface("weave", 0, .8f);
-            under.SetColor("_BaseColor", member.Cloth); under.SetTextureScale("_BaseMap", new Vector2(3.2f, 3.2f));
+            FamilyFigure.FitFabric(under, member, false); under.SetTextureScale("_BaseMap", new Vector2(3.2f, 3.2f));
             plate = paint.SuitSurface("armor", 3, 1);
-            plate.SetColor("_BaseColor", member.Plate);
-            glow = paint.Lit(wearer.name + ".light", Color.black, light * 3, .6f);
+            FamilyFigure.FitFabric(plate, member, true);
+            glow = paint.Lit(wearer.name + ".light", Color.black, light * 1.7f, .45f);
             edge = paint.Lit(wearer.name + ".edge", Color.black, Color.white * 9, .6f);
             layer = new GameObject(wearer.name + ".suit").AddComponent<SkinnedMeshRenderer>();
             layer.transform.SetParent(wearer.root, false);
@@ -107,7 +107,7 @@ namespace SpaceDragon.FirstContact
             pulse += seconds;
             float breath = FamilyMember.SeamPulse(pulse, lessMotion);
             shimmer = Mathf.MoveTowards(shimmer, Growing ? 1 : 0, seconds * .8f);
-            glow.SetColor("_EmissionColor", light * (Brightness * (2.6f * breath + 3.5f * shimmer)));
+            glow.SetColor("_EmissionColor", light * (Brightness * (1.7f * breath + 3.5f * shimmer)));
             edge.SetColor("_EmissionColor", Color.Lerp(light, Color.white, .6f) * 8);
         }
     }

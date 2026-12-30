@@ -13,13 +13,13 @@ namespace SpaceDragon.Playground
         readonly FamilyCivilian actor;
         readonly FamilyMember member;
         readonly FamilyHelmet helmet;
-        readonly Transform root, chest, hips, head;
+        readonly Transform root, chest, hips, neck, head;
         readonly List<Object> owned = new List<Object>();
         readonly Limb[] limbs = new Limb[2];
         public readonly Transform[] Emitters = new Transform[2];
         public readonly Transform SwordMount;
         public readonly Material Glow;
-        float stride, walk, run, ready, toss, stun, rest, wait;
+        float stride, walk, run, ready, toss, stun, rest, wait, drive, twist;
         Quaternion gaze = Quaternion.identity;
 
         static Transform Socket(string name, Transform bone, Vector3 point, Quaternion rotation)
@@ -38,6 +38,7 @@ namespace SpaceDragon.Playground
             {
                 root = actor.Root;
                 chest = actor.Bone("Spine2");
+                neck = actor.Bone("Neck");
                 head = actor.Bone("Head");
                 hips = actor.Bone("Pelvis");
                 actor.Face.gameObject.SetActive(false);
@@ -56,6 +57,7 @@ namespace SpaceDragon.Playground
                     mat.EnableKeyword("_METALLICSPECGLOSSMAP");
                     mat.SetFloat("_Metallic", 1);
                     mat.SetFloat("_Smoothness", map == 0 ? .8f : 1);
+                    FamilyFigure.FitFabric(mat, member, map == 3);
                     return mat;
                 }
                 var weave = Paint("weave", member.Cloth, 0);
@@ -86,43 +88,67 @@ namespace SpaceDragon.Playground
             catch { Dispose(); throw; }
         }
 
-        public void Present(SidekickMode mode, float speed, float time, float dt, bool snap, Vector3 luke, Vector3? target)
+        public void Present(SidekickMode mode, Vector3 velocity, float time, float dt, bool snap,
+            Vector3 luke, Vector3? target, PersonAvatar avatar, float tossAge)
         {
-            float rate = snap ? 1 : 1 - Mathf.Exp(-(mode == SidekickMode.Toss ? 26 : 13) * dt);
-            float Ease(float last, SidekickMode pose) => Mathf.Lerp(last, mode == pose ? 1 : 0, rate);
-            ready = Ease(ready, SidekickMode.Ready);
+            float speed = velocity.magnitude;
+            float rate = snap ? 1 : 1 - Mathf.Exp(-(mode == SidekickMode.Toss ? 20 : 11) * dt);
+            float Ease(float last, SidekickMode pose, float amount = 1) => Mathf.Lerp(last, mode == pose ? amount : 0, rate);
+            // Keep the recorded arm swing while travelling to a mark. Settle
+            // into a catch or fold the arms only once the runner has stopped.
+            float planted = 1 - Mathf.SmoothStep(0, 1, speed / 2);
+            ready = Ease(ready, SidekickMode.Ready, planted);
             toss = Ease(toss, SidekickMode.Toss);
             stun = Ease(stun, SidekickMode.Stun);
             rest = Ease(rest, SidekickMode.Rest);
-            wait = Ease(wait, SidekickMode.Wait);
+            wait = Ease(wait, SidekickMode.Wait, planted);
             walk = Mathf.Lerp(walk, Mathf.Clamp01(speed / 1.3f), rate);
             run = Mathf.Lerp(run, Mathf.InverseLerp(1.5f, 4, speed), rate);
             float cycle = Mathf.Lerp(actor.CycleDistance(member.Walk), actor.CycleDistance(member.Run), run);
-            stride = Mathf.Repeat(stride + speed * dt / cycle, 1);
+            // A step back to give Luke room reverses the gait. At pursuit
+            // speed lengthen the stride instead of spinning the legs faster.
+            float forward = Vector3.Dot(velocity, root.forward);
+            float cadence = Mathf.Min(speed / cycle, 2.05f);
+            stride = Mathf.Repeat(stride + (forward < -.25f ? -cadence : cadence) * dt, 1);
             actor.PoseTimed(member.Idle, time, 1);
             actor.Pose(member.Walk, stride, walk);
             actor.Pose(member.Run, stride, run);
             actor.Idle(time);
-            Glow.SetColor("_EmissionColor", member.Light * (2.6f * FamilyMember.SeamPulse(time, false)));
+            float reach = Mathf.Clamp(speed / cycle - cadence, 0, 1) * run;
+            if (reach > .001f) foreach (var limb in limbs) limb.Lengthen(root, reach);
+            float pulse = mode == SidekickMode.Toss ? Mathf.Sin(Mathf.Clamp01(tossAge / .31f) * Mathf.PI) : 0;
+            Glow.SetColor("_EmissionColor", member.Light * ((2.6f + 1.4f * pulse) * FamilyMember.SeamPulse(time, false)));
 
-            // Preserve both sampled ankle positions while sinking into a catch or recovering.
-            var drop = root.rotation * new Vector3(0, -.14f * ready - .11f * rest, -.055f * (ready + rest));
-            if (drop.sqrMagnitude > .000001f)
+            // The legs start the push before the hands extend. Settle to
+            // one side while recovering rather than hinging at the neck.
+            if (mode == SidekickMode.Toss) drive = Mathf.SmoothStep(0, 1, (tossAge - .035f) / .21f);
+            float brace = ready + toss * (1 - drive);
+            float extend = toss * drive;
+            float breath = member.Motion.Breath(time);
+            var frame = root.rotation;
+            var drop = frame * new Vector3(.03f * rest, -.125f * brace - (.085f + .008f * breath) * rest,
+                -.052f * (brace + rest) + .03f * extend);
+            float load = brace + extend + rest;
+            if (load > .001f)
             {
                 hips.position += drop;
-                foreach (var limb in limbs) limb.Plant(root, drop);
+                foreach (var limb in limbs) limb.Plant(root, drop, load);
             }
-            var frame = root.rotation;
-            chest.rotation = frame * Quaternion.Euler(14 * ready + 27 * rest - 10 * toss, -17 * stun, 0)
+            twist = Mathf.Lerp(twist, Mathf.Clamp(Vector3.Dot(velocity, root.right) * 3, -13, 13), rate);
+            chest.rotation = frame * Quaternion.Euler(12 * brace + 24 * rest - 8 * extend + 4 * run,
+                -17 * stun + twist + 5 * rest, 3 * rest - twist * .24f)
                 * Quaternion.Inverse(frame) * chest.rotation;
             var aim = root.InverseTransformDirection((target ?? luke + Vector3.up * 1.12f) - head.position).normalized;
             float yaw = Mathf.Clamp(Mathf.Atan2(aim.x, Mathf.Max(.15f, aim.z)) * Mathf.Rad2Deg, -36, 36);
             float pitch = Mathf.Clamp(-Mathf.Asin(Mathf.Clamp(aim.y, -1, 1)) * Mathf.Rad2Deg, -24, 20);
-            gaze = Quaternion.Slerp(gaze, Quaternion.Euler(pitch - 16 * toss, yaw, 0), rate);
-            head.rotation = Quaternion.Slerp(head.rotation, frame * gaze * Quaternion.Inverse(helmet.Root.localRotation), .8f);
+            float look = snap ? 1 : 1 - Mathf.Exp(-dt / FamilyMotion.HeadResponse);
+            gaze = Quaternion.Slerp(gaze, Quaternion.Euler(pitch - 8 * extend, yaw, 0), look);
+            var turn = frame * gaze * Quaternion.Inverse(helmet.Root.rotation);
+            neck.rotation = Quaternion.Slerp(Quaternion.identity, turn, FamilyMotion.NeckShare) * neck.rotation;
+            head.rotation = Quaternion.Slerp(head.rotation, frame * gaze * Quaternion.Inverse(helmet.Root.localRotation), .72f);
             float weight = ready + toss + stun + rest + wait;
             if (weight > .001f)
-                foreach (var limb in limbs) limb.Gesture(this, target, weight);
+                foreach (var limb in limbs) limb.Gesture(this, target, avatar, weight, brace, extend);
         }
 
         sealed class Limb
@@ -130,6 +156,27 @@ namespace SpaceDragon.Playground
             readonly Transform arm, elbow, hand, thigh, knee, foot;
             readonly int side;
             public readonly Transform emitter;
+            readonly FingerJoint[] fingers = new FingerJoint[12];
+
+            readonly struct FingerJoint
+            {
+                readonly Transform joint;
+                readonly Quaternion open, cupped;
+
+                public FingerJoint(Transform bone, Vector3 palm, float angle)
+                {
+                    joint = bone;
+                    open = bone.localRotation;
+                    var axis = bone.InverseTransformDirection(Vector3.Cross(-bone.right, palm));
+                    cupped = open * Quaternion.AngleAxis(angle, axis);
+                }
+
+                public void Curl(float curl, float amount)
+                {
+                    joint.localRotation = Quaternion.Slerp(joint.localRotation,
+                        Quaternion.Slerp(open, cupped, curl), amount);
+                }
+            }
 
             public Limb(FamilyCivilian actor, bool left)
             {
@@ -142,27 +189,54 @@ namespace SpaceDragon.Playground
                 var palm = Vector3.Cross(along, across).normalized;
                 if (Vector3.Dot(palm, actor.Root.up) > 0) palm = -palm;
                 emitter = Socket("palm", hand, hand.position + along * .075f + palm * .026f, Quaternion.LookRotation(along, palm));
+                for (int finger = 1; finger <= 4; finger++)
+                    for (int j = 0; j < 3; j++)
+                    {
+                        var bone = Bone("Finger" + finger + (j == 0 ? "" : j.ToString()));
+                        float angle = (j == 1 ? 21 : 11) + finger * 2;
+                        fingers[(finger - 1) * 3 + j] = new FingerJoint(bone, palm, angle);
+                    }
             }
 
-            public void Plant(Transform root, Vector3 drop)
+            public void Lengthen(Transform root, float pursuit)
             {
                 var rotation = foot.rotation;
-                Reach(thigh, knee, foot, foot.position - drop, root.forward + root.right * (.16f * side), 1);
+                float arc = Vector3.Dot(foot.position - thigh.position, root.forward);
+                var stride = root.forward * Mathf.Clamp(arc * .24f, -.075f, .075f);
+                Reach(thigh, knee, foot, foot.position + stride, root.forward, pursuit);
                 foot.rotation = rotation;
             }
 
-            public void Gesture(ArenaSidekick pose, Vector3? target, float weight)
+            public void Plant(Transform root, Vector3 drop, float load)
+            {
+                var rotation = foot.rotation;
+                Reach(thigh, knee, foot, foot.position - drop, root.forward + root.right * (.16f * side), load);
+                foot.rotation = rotation;
+            }
+
+            public void Gesture(ArenaSidekick pose, Vector3? target, PersonAvatar avatar, float weight, float braceWeight, float extend)
             {
                 var frame = pose.root.rotation;
                 var ray = target.HasValue ? (target.Value - arm.position).normalized : pose.root.forward;
                 var fire = side > 0 ? arm.position + ray * .7f : arm.position + frame * new Vector3(-.1f, -.45f, .18f);
-                var cup = pose.hips.position + frame * new Vector3(side * .13f, .12f, .38f);
-                var lift = arm.position + frame * new Vector3(-side * .06f, .56f, .24f);
+                var cup = pose.hips.position + frame * new Vector3(side * .14f, .115f + side * .014f, .38f);
+                // Push toward the moving boot, keeping the elbow slightly
+                // bent and the two hands on their own side of the chest.
+                var boot = avatar != null ? avatar.BootPosition(side < 0) : arm.position + pose.root.forward;
+                var local = pose.root.InverseTransformDirection(boot - arm.position);
+                var push = new Vector3(Mathf.Clamp(local.x, -.15f, .15f), Mathf.Max(.08f, local.y), Mathf.Max(.38f, local.z)).normalized;
+                var lift = arm.position + frame * push * .54f;
                 var brace = knee.position + frame * new Vector3(0, .1f, .065f);
                 var fold = pose.chest.position + frame * new Vector3(-side * .13f, -.09f + side * .045f, .235f);
-                var point = (cup * pose.ready + lift * pose.toss + fire * pose.stun + brace * pose.rest + fold * pose.wait) / weight;
+                var point = (cup * braceWeight + lift * extend + fire * pose.stun + brace * pose.rest + fold * pose.wait) / weight;
                 Reach(arm, elbow, hand, point, frame * new Vector3(.65f * side, -1, -.4f), weight);
-                var palm = frame * Quaternion.Euler(0, -side * 18, 0);
+                var palm = frame * Quaternion.Euler(25, -side * 15, side * 9);
+                if (extend > .001f)
+                {
+                    var normal = (push + Vector3.up * .26f).normalized;
+                    var fingers = Vector3.ProjectOnPlane(new Vector3(side * .24f, 0, 1), normal);
+                    palm = Quaternion.Slerp(palm, frame * Quaternion.LookRotation(fingers, normal), extend);
+                }
                 if (pose.wait > .01f) palm = Quaternion.Slerp(palm, frame * Quaternion.LookRotation(-side * Vector3.right, Vector3.back), pose.wait);
                 if (pose.rest > .01f) palm = Quaternion.Slerp(palm, frame * Quaternion.Euler(122, 0, 0), pose.rest);
                 if (pose.stun > .01f && side > 0 && ray.sqrMagnitude > .001f)
@@ -171,7 +245,17 @@ namespace SpaceDragon.Playground
                     palm = Quaternion.Slerp(palm, Quaternion.LookRotation(Vector3.ProjectOnPlane(axis, ray), ray), pose.stun);
                 }
                 if (side < 0) weight -= pose.stun;
-                hand.rotation = Quaternion.Slerp(hand.rotation, palm * Quaternion.Inverse(emitter.localRotation), weight);
+                // Share palm roll with the forearm about the elbow-to-wrist
+                // axis. This leaves the solved hand position unchanged.
+                var desired = Quaternion.Slerp(hand.rotation, palm * Quaternion.Inverse(emitter.localRotation), weight);
+                var delta = desired * Quaternion.Inverse(hand.rotation);
+                var axisOfArm = (hand.position - elbow.position).normalized;
+                float spin = Vector3.Dot(new Vector3(delta.x, delta.y, delta.z), axisOfArm);
+                float angle = Mathf.DeltaAngle(0, 2 * Mathf.Atan2(spin, delta.w) * Mathf.Rad2Deg);
+                elbow.rotation = Quaternion.AngleAxis(Mathf.Clamp(angle * .55f, -76, 76), axisOfArm) * elbow.rotation;
+                hand.rotation = desired;
+                float curl = braceWeight + pose.wait * .8f + pose.rest * .5f;
+                foreach (var finger in fingers) finger.Curl(curl, weight);
             }
 
             // Solve at the fitted actor's bone lengths without stretching the suit.

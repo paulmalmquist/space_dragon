@@ -16,7 +16,7 @@ namespace SpaceDragon.FirstContact
                 OfflineFilm.Fail("Missing the home walk or chapter");
                 yield break;
             }
-            BeginWalk();
+            BeginWalk(fromBedroom: true);
             int bedroom = Array.FindIndex(planData.floors[1].rooms, room => room.name == "Girls bedroom");
             if (walk == null || !walk.VisitStairs() || !walk.ChangeFloor() || !walk.VisitRoom(bedroom))
             {
