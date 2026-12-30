@@ -16,6 +16,7 @@ namespace SpaceDragon.TownDrive.Runtime
         readonly Dictionary<(Material, int), Material> cans = new Dictionary<(Material, int), Material>();
         readonly GameObject root;
         readonly TownDriveSuburb suburb;
+        readonly TownDriveLawn lawn;
         readonly Texture2D atlas;
         readonly Material paint;
 
@@ -24,6 +25,7 @@ namespace SpaceDragon.TownDrive.Runtime
             var shader = Shader.Find("Universal Render Pipeline/Lit");
             if (!shader || route == null) return;
             suburb = TownDriveSuburb.Open(map);
+            lawn = TownDriveLawn.Open(host, map, route);
             if (route.Data.id != "town-drive-v1") return;
             root = new GameObject("Town Drive · neighborhood details");
             root.transform.SetParent(host, true); // Map coordinates are world space.
@@ -74,6 +76,7 @@ namespace SpaceDragon.TownDrive.Runtime
             cans.Clear();
             Release(paint);
             Release(atlas);
+            lawn?.Dispose();
             suburb?.Dispose();
         }
 

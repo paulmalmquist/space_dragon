@@ -1,5 +1,7 @@
 # What comes next
 
+**December 30, 2026 · SD-195** — Review [DEW](../reports/2026-12-30-dew.md) from the van and the sidewalk. Check the overhead view before reusing this grass for aerial scenes. The raised slab edges and return-lane fence remain separate work.
+
 **December 30, 2026 · SD-195** — Review the [VERANDA drive](../reports/2026-12-30-veranda.md) and compare the 23 new exteriors at street level. Revisit the pre-existing return-lane fence clipping separately. Preserve the town layout.
 
 **December 29 · SD-197 · In progress.** Keep the [local cockpit](../plans/OSCAR_ACTIONS.md) playable offline. Next verify the authenticated private Oscar, live speech latency and a real controller. Connect each subsequent destination to an implemented campaign checkpoint. No child cloud rollout before privacy and consent review.

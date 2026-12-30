@@ -1,6 +1,6 @@
 # Blender to browser
 
-**SD-195 · December 30, 2026** — [VERANDA](reports/2026-12-30-veranda.md) uses selected URP exterior models, hydrant and matching surface maps from the owned American Suburb Top-Down Pack (Unity Asset Store 395606). Preserve the licensed downloads outside Git. The local converter in `tools/town` produces an ignored `StreamingAssets/TownDriveLocal/suburb.bin` for private Windows use. Keep vendor scenes, scripts and purchased files out of source control and public exports.
+**SD-195 · December 30, 2026** — [VERANDA](reports/2026-12-30-veranda.md) uses selected URP exterior models, hydrant and matching surface maps from the owned American Suburb Top-Down Pack (Unity Asset Store 395606). Preserve the licensed downloads outside Git. The local converter in `tools/town` produces an ignored `StreamingAssets/TownDriveLocal/suburb.bin` for private Windows use. Paul permits public game use. Follow the [updated decision](decisions/2026-12-29-town-drive-scenery.md) for embedding licensed models. Keep standalone vendor files out of public source. The [DEW](reports/2026-12-30-dew.md) turf maps are generated from scratch by `tools/unity/town-lawn`.
 
 **Improving assets automatically — SD-151, PROPOSED:** [the asset night shift](plans/ASSET_NIGHT_SHIFT.md) finds, makes, checks, swaps in and undoes models without a review by Paul. The [asset workshop](../tools/asset-workshop/README.md) rebuilds and photographs them on GitHub's computers (SD-152). This page still governs where files live, how they're exported and what records they need.
 

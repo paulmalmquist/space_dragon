@@ -1,5 +1,7 @@
 # Current milestone
 
+**December 30, 2026 · SD-195** — [DEW](../reports/2026-12-30-dew.md) updates grass and planting on the short and mapped drives. Both routes keep the existing layout and support the previous grass with `-oldLawn`.
+
 **December 30, 2026 · SD-195** — [VERANDA](../reports/2026-12-30-veranda.md) covers the private Windows Town Drive scenery expansion. The purchased models occupy existing sites. Shared map defaults are unchanged.
 
 **December 29 · SD-197.** [Windows Oscar flight](../reports/2026-12-29-oscar/README.md) uses the same cockpit and helm as Dogfight. Validate an adult headset and the private service before enabling cloud dialogue. Test travel has no campaign unlocks.

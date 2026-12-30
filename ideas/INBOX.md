@@ -8,6 +8,15 @@ Write below in whatever order it occurs to you. Plain text is enough. You can al
 
 ## New thoughts
 
+### December 30, 2026 — Town Drive lawns and subtle surroundings (SD-195)
+
+Owner, chat (Lenovo local date), following the note that the purchased scenery stayed local
+
+> They can be public I don’t care
+> Let’s work on the grass and other subtle environmental touches
+
+CONFIRMED. [SD-195](../docs/project/IDEA_LEDGER.md) continues with [DEW](../docs/reports/2026-12-30-dew.md). Owner permission for public use of the scenery removes the earlier private-only preference. Use the purchased models within Space Dragon under the applicable license. The request does not direct a deployment or change to repository access. Preserve the existing layout.
+
 ### December 30, 2026 — More Town Drive houses in the latest player (SD-195)
 
 Owner, chat (Lenovo local date)
