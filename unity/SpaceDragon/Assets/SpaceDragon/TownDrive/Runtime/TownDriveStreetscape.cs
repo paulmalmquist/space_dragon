@@ -15,13 +15,16 @@ namespace SpaceDragon.TownDrive.Runtime
         readonly List<(GameObject model, Vector3 at)> props = new List<(GameObject, Vector3)>();
         readonly Dictionary<(Material, int), Material> cans = new Dictionary<(Material, int), Material>();
         readonly GameObject root;
+        readonly TownDriveSuburb suburb;
         readonly Texture2D atlas;
         readonly Material paint;
 
-        public TownDriveStreetscape(Transform host, DriveRoute route, Vector3 gardenOrigin)
+        public TownDriveStreetscape(Transform host, DriveRoute route, Vector3 gardenOrigin, Transform map = null)
         {
             var shader = Shader.Find("Universal Render Pipeline/Lit");
-            if (!shader || route == null || route.Data.id != "town-drive-v1") return;
+            if (!shader || route == null) return;
+            suburb = TownDriveSuburb.Open(map);
+            if (route.Data.id != "town-drive-v1") return;
             root = new GameObject("Town Drive · neighborhood details");
             root.transform.SetParent(host, true); // Map coordinates are world space.
             try
@@ -71,6 +74,7 @@ namespace SpaceDragon.TownDrive.Runtime
             cans.Clear();
             Release(paint);
             Release(atlas);
+            suburb?.Dispose();
         }
 
         sealed class Builder
@@ -351,6 +355,13 @@ namespace SpaceDragon.TownDrive.Runtime
 
             void Hydrant()
             {
+                var model = owner.suburb?.Hydrant(owner.root.transform, origin, zAxis);
+                if (model)
+                {
+                    model.SetActive(false);
+                    owner.props.Add((model, origin));
+                    return;
+                }
                 Post(Iron,0,0,0,.11f,.178f);
                 Post(Gold,0,0,.11f,.674f,.139f);
                 Post(Brass,0,0,.646f,.698f,.174f);

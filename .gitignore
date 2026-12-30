@@ -48,3 +48,7 @@ tools/osm_town/private/
 
 # Family photos for making the characters stay on the Lenovo (docs/plans/CHARACTER_PHOTO_SHOT_LIST.md)
 private-capture/
+
+# Purchased Town Drive meshes and atlases are for local builds only.
+/unity/SpaceDragon/Assets/StreamingAssets/TownDriveLocal/
+/unity/SpaceDragon/Assets/StreamingAssets/TownDriveLocal.meta

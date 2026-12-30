@@ -266,3 +266,7 @@ Next unused ID: **SD-191**, subject to a fresh cross-channel check. SD-190 is th
 ## SD-192 · December 29, 2026 · Evenfall equipment
 
 CONFIRMED · in-progress · [Owner wording](../../ideas/INBOX.md) · [OUTFIT](../reports/2026-12-29-outfit.md). Cabin hardware on lenovo/outfit reads hull repair and jump state. The individual objects remain PROPOSED pending review. [Combined build](../reports/2026-12-29-floorplan/lifelike.md) includes the station hardware.
+
+## SD-195 · December 29, 2026 · Town Drive scenery from American Suburb
+
+CONFIRMED · verified (local pilot) · [Owner wording](../../ideas/INBOX.md) · [Decision](../decisions/2026-12-29-town-drive-scenery.md) · [PORCH](../reports/2026-12-29-porch.md). Local Windows pilot at the existing neighboring lot and curbside placements. Specific art choices are PROPOSED. Keep the paid files local. Wider adoption awaits review of fit, appearance and driving time.
