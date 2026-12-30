@@ -1,12 +1,12 @@
 using System.Collections.Generic;
+using SpaceDragon.Family;
 using UnityEngine;
 
 namespace SpaceDragon.FirstContact
 {
     /// <summary>
     /// Presentation dressing for the committed and regenerated First Contact scenes.
-    /// The original room, fence, furniture and trigger colliders
-    /// remain in place except for the west wall, now the way into the kitchen.
+    /// Replaces the west wall and yard panels so the kitchen and the lake path are open.
     /// </summary>
     [DefaultExecutionOrder(100)] // Evaluate removable walls after the late shoulder/plan eye.
     internal sealed partial class ContactHome : MonoBehaviour
@@ -22,6 +22,7 @@ namespace SpaceDragon.FirstContact
         private bool showingLaunch;
         private bool showingMap;
         private readonly List<Renderer> hiddenProxies = new List<Renderer>();
+        private readonly List<Collider> replacedFence = new List<Collider>();
         private GameObject shelves, stairs, side, patioDoor, awning, ceiling;
         private Color oldSky;
 
@@ -520,11 +521,7 @@ namespace SpaceDragon.FirstContact
             awning = cover.Finish(this, "Covered patio");
             var yard = new Batch();
             PlantGarden();
-            // Keep the original horizontal fence colliders and leave a view to the
-            // water through both the white slats and the dark pool enclosure.
-            foreach (Transform part in environment)
-                if (part.name.StartsWith("fence.east.") ||
-                    part.name.StartsWith("fence.") && Mathf.Abs(part.position.z + 5.2f) < .01f) HideProxy(part);
+            BuildLakeFence(environment, source);
             BuildPatio(yard);
             BuildBasket(yard);
             // Raised clay tile seams on the roof above the side yard.
@@ -620,22 +617,13 @@ namespace SpaceDragon.FirstContact
             var stucco = environment.Find("home.back-wall").GetComponent<Renderer>().sharedMaterial;
             oak = Surface(wood, "Cut oak", new Color(.85f, .69f, .57f));
             plaster = Surface(stucco, "Lime plaster", new Color(.8f, .79f, .74f));
-            var paleWood = Surface(wood, "Weathered cedar", new Color(.71f, .69f, .62f), .39f, .88f);
             var slab = environment.Find("yard.patio")?.GetComponent<Renderer>();
             var tile = Surface(slab != null && slab.sharedMaterial != null ? slab.sharedMaterial : stucco,
                 "Warm stoneware", new Color(.91f, .733f, .546f), 3.5f, 3);
             tile.SetFloat("_Smoothness", .49f);
-            foreach (Transform part in environment)
-            {
-                var face = part.GetComponent<Renderer>();
-                if (face == null) continue;
-                Material replacement = null;
-                if (part.name == "home.floor") replacement = tile;
-                if (part.name.StartsWith("fence.") && !part.name.StartsWith("fence.rail.")) replacement = paleWood;
-                if (replacement == null) continue;
-                originals.Add((face, face.sharedMaterial));
-                face.sharedMaterial = replacement;
-            }
+            var floor = environment.Find("home.floor").GetComponent<Renderer>();
+            originals.Add((floor, floor.sharedMaterial));
+            floor.sharedMaterial = tile;
             foreach (var root in lamps ?? gameObject.scene.GetRootGameObjects())
             {
                 var lamp = root.GetComponent<Light>();
@@ -678,6 +666,8 @@ namespace SpaceDragon.FirstContact
             if (cloudCover != null) Destroy(cloudCover);
             if (viewer != null) viewer.clearFlags = oldClearFlags;
             foreach (var pair in originals) if (pair.surface != null) pair.surface.sharedMaterial = pair.material;
+            foreach (var proxy in hiddenProxies) if (proxy != null) proxy.enabled = true;
+            foreach (var old in replacedFence) if (old != null) old.enabled = true;
             foreach (var old in originalLights)
             {
                 if (old.lamp == null) continue;
@@ -785,6 +775,49 @@ namespace SpaceDragon.FirstContact
             }
         }
 
+        private void BuildLakeFence(Transform environment, Material template)
+        {
+            const float north = LakeFence.North;
+            var mesh = LakeFence.Shore();
+            owned.Add(mesh);
+            foreach (Transform part in environment)
+            {
+                if (!part.name.StartsWith("fence.")) continue;
+                bool pool = Mathf.Abs(part.localPosition.z + north) < .01f;
+                HideProxy(part);
+                // The south screen still encloses the pool. Its colliders stay in place.
+                if (pool) continue;
+                if (!part.TryGetComponent<Collider>(out var old) || !old.enabled) continue;
+                replacedFence.Add(old);
+                old.enabled = false;
+            }
+
+            mesh.UploadMeshData(Application.isPlaying);
+            var vinyl = Surface(template, "White vinyl", LakeFence.White);
+            vinyl.SetFloat("_Metallic", 0);
+            vinyl.SetFloat("_Smoothness", .34f);
+            var fence = LakeFence.Place(transform, mesh, vinyl);
+            fence.localPosition = Vector3.down * .10f; // Top of yard.ground.
+
+            void Span(float x0, float x1, float z0, float z1, float height = LakeFence.Height)
+            {
+                var box = fence.gameObject.AddComponent<BoxCollider>();
+                box.center = new Vector3(x0 + x1, height, z0 + z1) * .5f;
+                box.size = new Vector3(x1 - x0, height, z1 - z0);
+            }
+            Span(9.94f, 10.06f, -north, LakeFence.OpeningSouth);
+            Span(9.94f, 10.06f, LakeFence.OpeningNorth, north);
+            Span(-.56f, 10.06f, north - .06f, north + .06f);
+            Span(-.56f, -.44f, 3.16f, north);
+            Span(-.56f, -.44f, -north, -3.16f);
+
+            // The grass ends at x=14. Keep the new walk on the bank, clear of
+            // the background water and the back of the two adjoining yards.
+            Span(14, 14.1f, -north, north, .75f);
+            Span(10, 14, -north - .1f, -north, .75f);
+            Span(10, 14, north, north + .1f, .75f);
+        }
+
         private static void BuildPoolFence(Batch deck)
         {
             // Sag each black screen panel a little between the uprights.
@@ -805,18 +838,14 @@ namespace SpaceDragon.FirstContact
             deck.Box(Paint.Steel, 4.75f, -.064f, -5.2f, 10.55f, .041f, .038f);
             for (int i = 0; i < 21; i++)
                 deck.Box(Paint.Onyx, 4.75f, -.025f + i * .061f, -5.2f, 10.5f, .006f, .006f);
-            // Shallow white rods on the property line give a clear lake view.
+            // The far edge of the pool deck is separate from the lake path.
             for (int i = 0; i <= 80; i++)
             {
                 float w = i % 16 == 0 ? .074f : .023f;
-                deck.Box(Paint.Ivory, 10, .60f, -5.2f + .13f * i, w, 1.40f, w);
                 deck.Box(Paint.Ivory, -.4f + .13f * i, .60f, -9.76f, w, 1.40f, w);
             }
             foreach (float h in new[] { .036f, 1.276f })
-            {
-                deck.Box(Paint.Ivory, 10, h, 0, .06f, .057f, 10.45f);
                 deck.Box(Paint.Ivory, 4.8f, h, -9.76f, 10.45f, .057f, .06f);
-            }
         }
 
         private void BuildShore(Material template)
@@ -861,7 +890,8 @@ namespace SpaceDragon.FirstContact
                     float lateral = side * (i * .74f + Unit() * .29f);
                     var root = new Vector3(11.32f + Unit() * .84f, -.13f, lateral);
                     float hedge = 1.58f + Unit() * 1.53f;
-                    bank.Rosette(root, Mathf.Abs(lateral) < 3.2f ? hedge * .17f : hedge, leaves);
+                    if (lateral < LakeFence.OpeningSouth - .4f || lateral > LakeFence.OpeningNorth + .4f)
+                        bank.Rosette(root, Mathf.Abs(lateral) < 3.2f ? hedge * .17f : hedge, leaves);
                     float depth = side > 0 ? 6.2f : -10.25f;
                     var shrub = new Vector3(-5.1f + i * .94f, -.12f, depth + side * Unit() * .7f);
                     float crown = 1.47f + Unit() * 1.34f;
@@ -1141,7 +1171,6 @@ namespace SpaceDragon.FirstContact
             if (legacyPartition != null) legacyPartition.enabled = true;
             if (viewer != null) viewer.backgroundColor = oldSky;
             if (display != null) display.sharedMaterial = previousDisplay;
-            foreach (var proxy in hiddenProxies) if (proxy != null) proxy.enabled = true;
             foreach (var item in owned) Destroy(item);
         }
     }

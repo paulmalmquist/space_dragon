@@ -34,6 +34,8 @@ namespace SpaceDragon.Traversal.Tests
         {
             public double peak;
             public HeroEvent events;
+            public int attachments, releases;
+            public HeroMode endMode;
         }
 
         private static float Uneven(int frame) => frame % 2 == 0 ? 1 / 40f : 1 / 160f;
@@ -43,37 +45,45 @@ namespace SpaceDragon.Traversal.Tests
         {
             var world = LukePlaygroundData.Create();
             var session = new PlaygroundSession(world);
-            // Open lawn south of the house: sprint south, jump, tether to the south oak, swing, let go,
-            // catch the far south palm, swing again, let go and land on the shore before the water.
+            // The old slide used to brake the sprint. On the open lawn, launch
+            // before the six-foot fence and swing from the near to the far
+            // south palm. A later jump sends Luke into the oak trunk.
             session.Place(6, 4, 0);
             var axes = new[] { new AxisMeter(), new AxisMeter(), new AxisMeter() };
             HeroEvent seen = HeroEvent.None;
+            int attachments = 0, releases = 0;
             double t = 0;
             bool jumped = false;
             for (int frame = 0; t < 3.7; frame++)
             {
                 double dt = hz == 0 ? Uneven(frame) : 1.0 / hz;
-                bool jump = t >= 1.0 && t < 1.25;
-                bool power = t < 0.9 || (t >= 1.2 && t < 3.2);
+                bool jump = t >= .75 && t < 1.0;
+                // Release low on the second arc for a dry landing on the shore.
+                bool power = t < .65 || (t >= .95 && t < 3.25);
                 if (jump && !jumped) { session.PressJump(); jumped = true; }
                 session.Advance(dt, 0, t < 3.6 ? -1 : 0, jump, power);
                 t += dt;
                 seen |= session.FrameEvents;
+                if ((session.FrameEvents & HeroEvent.Attach) != 0) attachments++;
+                if ((session.FrameEvents & HeroEvent.Release) != 0) releases++;
                 session.Shown(out float x, out float y, out float z);
                 axes[0].Sample(x, dt); axes[1].Sample(y, dt); axes[2].Sample(z, dt);
             }
             double peak = 0;
             foreach (var axis in axes) peak = Math.Max(peak, axis.Peak);
-            return new Run { peak = peak, events = seen };
+            return new Run { peak = peak, events = seen, attachments = attachments, releases = releases, endMode = session.Hero.mode };
         }
 
-        [TestCase(144), TestCase(240)]
+        [TestCase(30), TestCase(60), TestCase(144), TestCase(240), TestCase(0)]
         public void TheRunJumpsSwingsAndLands(int hz)
         {
             var run = Measure(hz);
             foreach (var expected in new[] { HeroEvent.Jump, HeroEvent.Attach, HeroEvent.Release, HeroEvent.Land })
                 Assert.That(run.events & expected, Is.EqualTo(expected), expected.ToString());
             Assert.That(run.events & HeroEvent.Catch, Is.EqualTo(HeroEvent.None), "the run ends on the shore, not in the water");
+            Assert.AreEqual(2, run.attachments);
+            Assert.AreEqual(2, run.releases);
+            Assert.AreEqual(HeroMode.Ground, run.endMode);
         }
 
         // The rules step 120 times a second. Below that a frame averages several steps, so any meter reads

@@ -186,7 +186,7 @@ async function play(id, mode, qualityRun = false) {
     assert.equal(row.buildId,build.buildId);
     const issues = errors.map(e=>e.split(':')[0]);
     if (scene==='FirstContact') issues.push('The Unity route goes from the pod to the scan. No five-suit sequence is implemented.');
-    if (scene==='LukePlayground') issues.push('No climbable wall in this playset. Check the wall in Arena and the Relay district.');
+    if (scene==='LukePlayground') issues.push('No climbable wall in this yard. Check the wall in Arena and the Relay district.');
     console.log(scene,checks);
     routes.push(checks);
     if (mode==='time') {

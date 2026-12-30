@@ -18,11 +18,11 @@ namespace SpaceDragon.Traversal.Tests
         public void CreateWorld() { world = LukePlaygroundData.Create(); }
 
         [Test]
-        public void GeneratedLevelExtendsTheHomeBlock()
+        public void PracticeYardRetainsTheCompactHouseAndTheLakeGate()
         {
             var block = HomeBlockData.Create();
             Assert.AreEqual("luke-playground-v001", world.id);
-            // The playset retains its compact shell and does not inherit the
+            // The playground retains its compact shell and does not inherit the
             // expanded rooms or the two new curbside props on the story block.
             int start = Array.FindIndex(block.solids, solid => solid.id == "house-east-south");
             Assert.Greater(start, 4);
@@ -33,8 +33,8 @@ namespace SpaceDragon.Traversal.Tests
                 if (id == "street-hydrant" || id == "street-stop-post") continue;
                 Assert.AreEqual(id, world.solids[index++].id);
             }
-            Assert.AreEqual(index + 4, world.solids.Length);
-            Assert.AreEqual(block.anchors.Length + 1, world.anchors.Length);
+            Assert.AreEqual(index, world.solids.Length);
+            Assert.AreEqual(block.anchors.Length, world.anchors.Length);
             Assert.AreEqual(14, world.sparks.Length);
             Assert.AreEqual(-7.5, Array.Find(world.solids, solid => solid.id == "home-floor").minX);
             Assert.IsFalse(Array.Exists(world.solids, solid => solid.id == "garage-floor" || solid.id == "hall-floor"));
@@ -42,8 +42,17 @@ namespace SpaceDragon.Traversal.Tests
             Assert.AreEqual(-1.5, Array.Find(world.solids, solid => solid.id == "patio").minZ);
             var ids = new HashSet<string>();
             foreach (var solid in world.solids) Assert.IsTrue(ids.Add(solid.id), solid.id);
-            Assert.IsNotNull(world.FindAnchor("playset-mast"));
-            Assert.IsTrue(world.FindAnchor("playset-mast").perch);
+            Assert.IsFalse(Array.Exists(world.solids, solid => solid.id.StartsWith("playset-", StringComparison.Ordinal)));
+            Assert.IsNull(world.FindAnchor("playset-mast"));
+            var fence = Array.FindAll(world.solids, solid => solid.kind == "fence");
+            Assert.AreEqual(5, fence.Length);
+            foreach (var panel in fence) Assert.AreEqual(1.8288, panel.maxY - panel.minY, 1e-9, panel.id);
+            Assert.AreEqual(-.4, Array.Find(fence, panel => panel.id == "yard-east-south").maxZ);
+            Assert.AreEqual(1.2, Array.Find(fence, panel => panel.id == "yard-east-north").minZ);
+            foreach (double z in new[] { -.1, .4, .9 })
+                Assert.IsTrue(TraversalGeometry.IsStandable(world, 10, z, TraversalTuning.Default));
+            foreach (double z in new[] { -2.3, 1.6 })
+                Assert.IsFalse(TraversalGeometry.IsStandable(world, 10, z, TraversalTuning.Default));
             Assert.AreEqual(64, LukePlaygroundData.SourceFingerprint.Length);
         }
 
@@ -200,6 +209,8 @@ namespace SpaceDragon.Traversal.Tests
             for (int frame = 0; frame < 150; frame++) { session.Advance(1.0 / 60, 1, 0, false, false); found |= session.FoundSpark; }
             Assert.IsTrue(found);
             Assert.IsTrue(session.IsCollected("spark-13"));
+            Assert.IsTrue(session.IsCollected("spark-14"));
+            Assert.AreEqual("terrain", session.Hero.groundId);
             int count = session.SparkCount;
             // Standing in the same place never awards it again.
             for (int frame = 0; frame < 60; frame++) { session.Advance(1.0 / 60, 0, 0, false, false); Assert.IsFalse(session.FoundSpark); }
@@ -210,6 +221,7 @@ namespace SpaceDragon.Traversal.Tests
             Assert.AreEqual(PlaygroundSaveStatus.Restored, reloaded.Restore(text));
             Assert.AreEqual(count, reloaded.SparkCount);
             Assert.IsTrue(reloaded.IsCollected("spark-13"));
+            Assert.IsTrue(reloaded.IsCollected("spark-14"));
             // Restoring twice, or restoring the reloaded snapshot, changes nothing.
             Assert.AreEqual(text, PlaygroundSession.Encode(reloaded.Snapshot()));
             reloaded.Restore(text);
@@ -220,14 +232,29 @@ namespace SpaceDragon.Traversal.Tests
         }
 
         [Test]
+        public void SavedWalkUnderTheOldBarsKeepsBothSparksOnTheOpenLawn()
+        {
+            var session = new PlaygroundSession(world);
+            string legacy = PlaygroundSession.SaveHeader + "/1\nworld=luke-playground-v001\nx=6.6\nz=-2.3\nyaw=0\ncollected=spark-13,spark-14\n";
+            Assert.AreEqual(PlaygroundSaveStatus.Restored, session.Restore(legacy));
+            Assert.AreEqual("terrain", session.Hero.groundId);
+            Assert.AreEqual(6.6, session.Hero.x);
+            Assert.AreEqual(-2.3, session.Hero.z);
+            Assert.AreEqual(0, session.Hero.y);
+            session.Advance(1.0 / 60, 0, 0, false, false);
+            Assert.IsFalse(session.FoundSpark);
+            CollectionAssert.AreEqual(new[] { "spark-13", "spark-14" }, session.Snapshot().collected);
+        }
+
+        [Test]
         public void OnlyAPlaceAReloadCanReturnToIsSaved()
         {
             var session = new PlaygroundSession(world);
             var ground = session.Snapshot();
             Assert.AreEqual(world.spawn.x, ground.x, 1e-12);
-            // On the tower deck a reload would start on the grass below, so the last good ground pose is kept.
-            session.Place(3.5, -4, 0, 1.6);
-            Assert.AreEqual("playset-deck", session.Hero.groundId);
+            // A reload on the roof would put Luke indoors. Keep the last good ground pose.
+            session.Place(-3, 1, 0, 5.1);
+            Assert.AreEqual("home-roof-a", session.Hero.groundId);
             var raised = session.Snapshot(ground);
             Assert.AreEqual(ground.x, raised.x, 1e-12);
             Assert.AreEqual(ground.z, raised.z, 1e-12);

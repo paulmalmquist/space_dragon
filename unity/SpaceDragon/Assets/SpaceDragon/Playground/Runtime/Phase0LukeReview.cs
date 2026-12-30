@@ -274,19 +274,19 @@ namespace SpaceDragon.Playground
             }
             foreach (var input in Face(0, -1)) yield return input;
             Segment("swing");
-            bool oak = false, palm = false;
+            bool nearPalm = false, farPalm = false;
             float grip = 0;
             for (double launch = time; time - launch < 4;)
             {
                 double t = time - launch;
                 yield return LawnStick(t >= 3.25 ? -1 : 0, t < 3.25 ? -1 : 0, 1,
-                    t >= 1 && t < 1.25, t < .9 || (t >= 1.2 && t < 3.2));
+                    t >= .75 && t < 1, t < .65 || (t >= .95 && t < 3.25));
                 if (Hero.tetherId.Length == 0) continue;
-                oak |= Hero.tetherId == "oak-south";
-                palm |= oak && Hero.tetherId == "palm-shore-far-south";
+                nearPalm |= Hero.tetherId == "palm-shore-south";
+                farPalm |= nearPalm && Hero.tetherId == "palm-shore-far-south";
                 grip = Mathf.Max(grip, park.GripError);
             }
-            Check(oak && palm && Saw(HeroEvent.Land) && !Saw(HeroEvent.Catch), "south oak to far palm and land");
+            Check(nearPalm && farPalm && Saw(HeroEvent.Land) && !Saw(HeroEvent.Catch), "south palm to far palm and land");
             Check(grip < .001f, $"tether grip gap {grip:R} m");
             Segment("shore");
             foreach (var input in Toward(15, -10, 6)) yield return input;

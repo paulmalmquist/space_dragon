@@ -49,13 +49,17 @@ namespace SpaceDragon.Playground.Tests
             foreach (double z in new[] { 4, .85, 4 }) Lawn(6, z);
             Face(0, -1);
             part = "swing";
+            bool nearPalm = false, farPalm = false;
             for (double launch = time; time - launch < 4;)
             {
                 double t = time - launch;
                 Way(t >= 3.25 ? -1 : 0, t < 3.25 ? -1 : 0, 1);
-                jump = t >= 1 && t < 1.25; power = t < .9 || (t >= 1.2 && t < 3.2);
+                jump = t >= .75 && t < 1; power = t < .65 || (t >= .95 && t < 3.25);
                 Step();
+                nearPalm |= game.Hero.tetherId == "palm-shore-south";
+                farPalm |= nearPalm && game.Hero.tetherId == "palm-shore-far-south";
             }
+            if (!farPalm) throw new InvalidOperationException("The night tour missed the two south palms.");
             part = "shore"; Toward(15, -10, 6); Toward(14, .35, 6);
             part = "dock";
             for (int lap = 0; time - start < seconds; lap++) { int way = lap % 2 == 0 ? 1 : -1; Face(way, 0); Toward(way == 1 ? 38 : 13, .35, 9, lap % 3 == 0); }

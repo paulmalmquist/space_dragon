@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using SpaceDragon.Family;
 using SpaceDragon.Traversal;
 using UnityEngine;
 using UnityEngine.Rendering;
@@ -19,8 +20,10 @@ namespace SpaceDragon.Playground.Editor
         {
             var world = LukePlaygroundData.Create(); var paint = new Palette(); var evidence = new SetupEvidence();
             var root = new GameObject("Playground.world").transform;
-            BuildGround(root, paint); BuildSolids(world, root, paint, evidence); BuildScenery(root, paint); BuildPlayset(root, paint); BuildInterior(root, paint);
+            BuildGround(root, paint); BuildSolids(world, root, paint, evidence); BuildScenery(root, paint); BuildInterior(root, paint);
             BuildLighting(paint);
+            // The player adds this mesh at startup in PlaygroundGame.BuildYard.
+            LakeFence.Place(root, LakeFence.Border(false), Lit("White vinyl", LakeFence.White, .32f));
             return world;
         }
         internal static Mesh SparkShape() => DiamondMesh();

@@ -77,13 +77,16 @@ namespace SpaceDragon.FirstContact.Tests
                 var owner = Place(new GameObject("Fixture owner"));
                 original = new Material(Shader.Find("Universal Render Pipeline/Lit"));
                 foreach (var name in new[] { "home.floor", "home.back-wall", "home.side-wall", "home.practical-lamp",
-                    "computer.keyboard", "computer.signal-screen", "computer.desk", "desk.leg.1", "home.sofa", "yard.patio" })
+                    "computer.keyboard", "computer.signal-screen", "computer.desk", "desk.leg.1", "home.sofa", "yard.patio",
+                    "fence.east.7", "fence.-5.2.0" })
                 {
                     var part = Place(GameObject.CreatePrimitive(PrimitiveType.Cube));
                     part.name = name;
                     part.transform.SetParent(world.transform, false);
                     part.GetComponent<Renderer>().sharedMaterial = original;
                 }
+                world.transform.Find("fence.east.7").localPosition = new Vector3(10, .6f, .03f);
+                world.transform.Find("fence.-5.2.0").localPosition = new Vector3(0, .6f, -5.2f);
                 var key = Place(new GameObject("home.light")).AddComponent<Light>();
                 key.intensity = 22;
                 Place(new GameObject("arrival.light")).AddComponent<Light>();
@@ -91,11 +94,20 @@ namespace SpaceDragon.FirstContact.Tests
                 Assert.Throws<System.OperationCanceledException>(() =>
                 {
                     using var stage = ContactHouseBake.Dress(owner.transform, clone);
-                    foreach (var name in new[] { "home.side-wall", "computer.desk", "desk.leg.1", "home.sofa" })
+                    foreach (var name in new[] { "home.side-wall", "computer.desk", "desk.leg.1", "home.sofa", "fence.east.7" })
                     {
                         Assert.That(world.transform.Find(name).GetComponent<Renderer>().enabled, Is.True);
                         Assert.That(clone.transform.Find(name).GetComponent<Renderer>().enabled, Is.False);
                     }
+                    Assert.That(clone.transform.Find("fence.east.7").GetComponent<Collider>().enabled, Is.False);
+                    Assert.That(clone.transform.Find("fence.-5.2.0").GetComponent<Collider>().enabled, Is.True);
+                    var fence = clone.transform.Find("Home.Detail/Lake fence");
+                    var walls = fence.GetComponents<BoxCollider>();
+                    bool Blocks(float x, float z, float height) => System.Array.Exists(walls,
+                        box => new Bounds(box.center, box.size).Contains(new Vector3(x, height, z)));
+                    Assert.That(Blocks(10, -.41f, 1.82f) && Blocks(10, 1.21f, 1.82f), Is.True);
+                    Assert.That(Blocks(10, -.39f, 1) || Blocks(10, 1.19f, 1) || Blocks(10, .4f, 1), Is.False);
+                    Assert.That(Blocks(14.05f, .4f, .4f), Is.True, "The walk ends at the water.");
                     // These used to share a single batch. Check both stock models under their floor pivots.
                     foreach (var slot in new[] { "home.desk", "home.sofa" })
                     {
@@ -118,6 +130,7 @@ namespace SpaceDragon.FirstContact.Tests
                 Assert.That(key.transform.position, Is.EqualTo(Vector3.zero));
                 Assert.That(owner.transform.childCount, Is.Zero);
                 Assert.That(clone.GetComponentsInChildren<Light>(), Is.Empty);
+                Assert.That(clone.transform.Find("fence.east.7").GetComponent<Collider>().enabled, Is.True);
                 Assert.That(clone.transform.childCount, Is.EqualTo(world.transform.childCount));
                 Assert.That(fixture.rootCount, Is.EqualTo(5));
             }

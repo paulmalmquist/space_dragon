@@ -4,11 +4,11 @@
 // </auto-generated>
 namespace SpaceDragon.Traversal
 {
-    /// <summary>Luke's Playground: the practice home block plus a generic backyard playset.</summary>
+    /// <summary>Luke's Playground: the practice home block with an open lawn and fenced lake access.</summary>
     public static class LukePlaygroundData
     {
         public const string WorldId = "luke-playground-v001";
-        public const string SourceFingerprint = "faa9fa396351eaea77d8fc49bd2260c5119d825c7a10dde89230ef6859f0ad40";
+        public const string SourceFingerprint = "a30716418c3bd96b47559341464eb5ce011e39e0f87271f83a2b0110683e7803";
 
         public static TraversalWorld Create()
         {
@@ -38,11 +38,11 @@ namespace SpaceDragon.Traversal
                     new Solid { id = "south-house-roof-b", kind = "roof", minX = -16.6, maxX = -1.4, minZ = -17.0, maxZ = -11.4, minY = 2.5648, maxY = 4.9, hasSlope = true, slopeAlongX = false, slopeAtMin = 4.9, slopeAtMax = 2.7048 },
                     new Solid { id = "patio", kind = "floor", minX = -0.5, maxX = 2.7, minZ = -1.5, maxZ = 1.5, minY = -0.2, maxY = 0.06 },
                     new Solid { id = "pod", kind = "prop", minX = 2.65, maxX = 4.35, minZ = -0.85, maxZ = 0.85, minY = 0.0, maxY = 2.2 },
-                    new Solid { id = "yard-north", kind = "fence", minX = -0.4, maxX = 10.1, minZ = 5.1, maxZ = 5.3, minY = 0.0, maxY = 1.4 },
-                    new Solid { id = "yard-south", kind = "fence", minX = -0.6, maxX = 10.1, minZ = -5.3, maxZ = -5.1, minY = 0.0, maxY = 1.4 },
-                    new Solid { id = "yard-east-north", kind = "fence", minX = 9.9, maxX = 10.1, minZ = 1.2, maxZ = 5.3, minY = 0.0, maxY = 1.4 },
-                    new Solid { id = "yard-east-south", kind = "fence", minX = 9.9, maxX = 10.1, minZ = -5.3, maxZ = -0.4, minY = 0.0, maxY = 1.4 },
-                    new Solid { id = "yard-west-south", kind = "fence", minX = -0.6, maxX = -0.4, minZ = -5.3, maxZ = -3.1, minY = 0.0, maxY = 1.4 },
+                    new Solid { id = "yard-north", kind = "fence", minX = -0.4, maxX = 10.1, minZ = 5.1, maxZ = 5.3, minY = 0.0, maxY = 1.8288 },
+                    new Solid { id = "yard-south", kind = "fence", minX = -0.6, maxX = 10.1, minZ = -5.3, maxZ = -5.1, minY = 0.0, maxY = 1.8288 },
+                    new Solid { id = "yard-east-north", kind = "fence", minX = 9.9, maxX = 10.1, minZ = 1.2, maxZ = 5.3, minY = 0.0, maxY = 1.8288 },
+                    new Solid { id = "yard-east-south", kind = "fence", minX = 9.9, maxX = 10.1, minZ = -5.3, maxZ = -0.4, minY = 0.0, maxY = 1.8288 },
+                    new Solid { id = "yard-west-south", kind = "fence", minX = -0.6, maxX = -0.4, minZ = -5.3, maxZ = -3.1, minY = 0.0, maxY = 1.8288 },
                     new Solid { id = "garage", kind = "block", minX = 5.7, maxX = 9.7, minZ = 5.7, maxZ = 8.5, minY = 0.0, maxY = 3.3 },
                     new Solid { id = "trampoline-step", kind = "prop", minX = 6.05, maxX = 6.6, minZ = 2.7, maxZ = 3.5, minY = 0.0, maxY = 0.34 },
                     new Solid { id = "trampoline", kind = "prop", minX = 6.6, maxX = 8.8, minZ = 2.0, maxZ = 4.2, minY = 0.3, maxY = 0.68, bounce = 13.5 },
@@ -81,10 +81,6 @@ namespace SpaceDragon.Traversal
                     new Solid { id = "piling-2-post", kind = "trunk", minX = 39.05, maxX = 39.55, minZ = 17.65, maxZ = 18.15, minY = -1.5, maxY = 9.3 },
                     new Solid { id = "piling-3-post", kind = "trunk", minX = 32.25, maxX = 32.75, minZ = 24.25, maxZ = 24.75, minY = -1.5, maxY = 9.3 },
                     new Solid { id = "dock-mast-post", kind = "trunk", minX = 40.26, maxX = 40.54, minZ = -3.14, maxZ = -2.86, minY = 0.55, maxY = 9.4 },
-                    new Solid { id = "playset-ramp", kind = "deck", minX = 0.5, maxX = 2.7, minZ = -4.7, maxZ = -3.3, minY = -0.2, maxY = 1.6, hasSlope = true, slopeAlongX = true, slopeAtMin = 0.0, slopeAtMax = 1.6 },
-                    new Solid { id = "playset-deck", kind = "deck", minX = 2.7, maxX = 4.3, minZ = -4.8, maxZ = -3.2, minY = 1.46, maxY = 1.6 },
-                    new Solid { id = "playset-slide", kind = "deck", minX = 4.3, maxX = 7.2, minZ = -4.45, maxZ = -3.55, minY = -0.2, maxY = 1.6, hasSlope = true, slopeAlongX = true, slopeAtMin = 1.6, slopeAtMax = 0.12 },
-                    new Solid { id = "playset-bars", kind = "deck", minX = 4.9, maxX = 8.3, minZ = -2.65, maxZ = -1.95, minY = 2.36, maxY = 2.5 },
                 },
                 anchors = new[]
                 {
@@ -110,7 +106,6 @@ namespace SpaceDragon.Traversal
                     new Anchor { id = "pole-south", x = -23.6, y = 10.1, z = -16.0, floor = 0.0, perch = false },
                     new Anchor { id = "oak-north", x = 4.6, y = 9.6, z = 21.2, floor = 0.0, perch = false },
                     new Anchor { id = "oak-south", x = 4.6, y = 9.6, z = -17.2, floor = 0.0, perch = false },
-                    new Anchor { id = "playset-mast", x = 3.5, y = 5.2, z = -4.0, floor = 1.6, perch = true },
                 },
                 water = new[]
                 {
@@ -130,8 +125,8 @@ namespace SpaceDragon.Traversal
                     new SparkSpot { id = "spark-10", x = 38.2, y = 1.6, z = -1.6 },
                     new SparkSpot { id = "spark-11", x = 40.4, y = 2.2, z = 8.5 },
                     new SparkSpot { id = "spark-12", x = -9.0, y = 6.0, z = 19.0 },
-                    new SparkSpot { id = "spark-13", x = 3.5, y = 2.75, z = -4.0 },
-                    new SparkSpot { id = "spark-14", x = 6.6, y = 3.7, z = -2.3 },
+                    new SparkSpot { id = "spark-13", x = 3.5, y = 1.15, z = -4.0 },
+                    new SparkSpot { id = "spark-14", x = 6.6, y = 1.15, z = -3.1 },
                 },
                 recoveries = new[]
                 {
@@ -146,46 +141,37 @@ namespace SpaceDragon.Traversal
             };
         }
 
-        /// <summary>Playset shapes for drawing; collision comes from the solids above.</summary>
-        public static readonly RectSpec PlaysetRamp = new RectSpec { id = "playset-ramp", minX = 0.5, maxX = 2.7, minZ = -4.7, maxZ = -3.3, height = 1.6 };
-        public static readonly RectSpec PlaysetDeck = new RectSpec { id = "playset-deck", minX = 2.7, maxX = 4.3, minZ = -4.8, maxZ = -3.2, height = 1.6 };
-        public static readonly RectSpec PlaysetSlide = new RectSpec { id = "playset-slide", minX = 4.3, maxX = 7.2, minZ = -4.45, maxZ = -3.55, height = 0.12 };
-        public static readonly RectSpec PlaysetBars = new RectSpec { id = "playset-bars", minX = 4.9, maxX = 8.3, minZ = -2.65, maxZ = -1.95, height = 2.5 };
-        public static readonly RectSpec PlaysetSandbox = new RectSpec { id = "playset-sandbox", minX = 0.5, maxX = 2.3, minZ = -2.9, maxZ = -1.9, height = 0.16 };
-        public const double PlaysetDeckThickness = 0.14, PlaysetBarsThickness = 0.14;
-        public const double PlaysetMastX = 3.5, PlaysetMastZ = -4.0, PlaysetMastHeight = 5.2;
-
         public static readonly PlaygroundProbe[] Probes =
         {
             new PlaygroundProbe
             {
-                name = "ramp-deck-slide", startX = 0.15, startZ = -4.0, startYaw = 1.5707963267948966, hasStartY = false, startY = 0.0,
-                segments = new[] { new ProbeSegment { steps = 90, moveX = 1.0, moveZ = 0.0, jump = false, power = false }, new ProbeSegment { steps = 60, moveX = 0.0, moveZ = 0.0, jump = false, power = false }, new ProbeSegment { steps = 168, moveX = 1.0, moveZ = 0.0, jump = false, power = false }, new ProbeSegment { steps = 48, moveX = 0.0, moveZ = 0.0, jump = false, power = false } },
-                endX = 8.4, endY = 0.0, endZ = -4.0, endVx = 0.0, endVy = 0.0, endVz = 0.0, endYaw = 1.5707963267948966,
+                name = "south-lawn-sparks", startX = 0.15, startZ = -4.0, startYaw = 1.5707963267948966, hasStartY = false, startY = 0.0,
+                segments = new[] { new ProbeSegment { steps = 204, moveX = 1.0, moveZ = 0.0, jump = false, power = false }, new ProbeSegment { steps = 60, moveX = 0.0, moveZ = 0.0, jump = false, power = false } },
+                endX = 7.888611111111079, endY = 0.0, endZ = -4.0, endVx = 0.0, endVy = 0.0, endVz = 0.0, endYaw = 1.5707963267948966,
                 endMode = HeroMode.Ground, endGroundId = "terrain", events = 0,
-                tethers = new string[] {  }, collected = new string[] { "spark-13" },
+                tethers = new string[] {  }, collected = new string[] { "spark-13", "spark-14" },
             },
             new PlaygroundProbe
             {
-                name = "bars-run-and-drop", startX = 5.4, startZ = -2.3, startYaw = 1.5707963267948966, hasStartY = true, startY = 2.5,
-                segments = new[] { new ProbeSegment { steps = 54, moveX = 1.0, moveZ = 0.0, jump = false, power = false }, new ProbeSegment { steps = 72, moveX = 1.0, moveZ = 0.0, jump = false, power = true }, new ProbeSegment { steps = 96, moveX = 0.0, moveZ = 0.0, jump = false, power = false } },
-                endX = 15.143053603853877, endY = 0.0, endZ = -1.6248693642026382, endVx = 0.0, endVy = 0.0, endVz = 0.0, endYaw = 1.4457147540306752,
-                endMode = HeroMode.Ground, endGroundId = "terrain", events = 28,
-                tethers = new string[] { "dock-lamp-1" }, collected = new string[] { "spark-14" },
+                name = "east-fence-stop", startX = 5.4, startZ = -2.3, startYaw = 1.5707963267948966, hasStartY = false, startY = 0.0,
+                segments = new[] { new ProbeSegment { steps = 180, moveX = 1.0, moveZ = 0.0, jump = false, power = false }, new ProbeSegment { steps = 60, moveX = 0.0, moveZ = 0.0, jump = false, power = false } },
+                endX = 9.620000000000001, endY = 0.0, endZ = -2.3, endVx = 0.0, endVy = 0.0, endVz = 0.0, endYaw = 1.5707963267948966,
+                endMode = HeroMode.Ground, endGroundId = "terrain", events = 0,
+                tethers = new string[] {  }, collected = new string[] { "spark-14" },
             },
             new PlaygroundProbe
             {
-                name = "yard-jump-to-mast", startX = 0.6, startZ = -1.2, startYaw = 2.2, hasStartY = false, startY = 0.0,
-                segments = new[] { new ProbeSegment { steps = 30, moveX = 0.7, moveZ = -0.7, jump = false, power = false }, new ProbeSegment { steps = 36, moveX = 0.7, moveZ = -0.7, jump = true, power = false }, new ProbeSegment { steps = 12, moveX = 0.7, moveZ = -0.7, jump = false, power = false }, new ProbeSegment { steps = 300, moveX = 0.7, moveZ = -0.7, jump = false, power = true }, new ProbeSegment { steps = 120, moveX = 0.0, moveZ = 0.0, jump = false, power = false } },
-                endX = 14.6, endY = 0.0, endZ = -16.0, endVx = 0.0, endVy = 0.0, endVz = 0.0, endYaw = -1.5707963267948966,
-                endMode = HeroMode.Ground, endGroundId = "terrain", events = 221,
-                tethers = new string[] { "palm-shore-south" }, collected = new string[] { "spark-13" },
+                name = "lake-gate-walk", startX = 7.7, startZ = 0.4, startYaw = 1.5707963267948966, hasStartY = false, startY = 0.0,
+                segments = new[] { new ProbeSegment { steps = 276, moveX = 1.0, moveZ = 0.0, jump = false, power = false }, new ProbeSegment { steps = 60, moveX = 0.0, moveZ = 0.0, jump = false, power = false } },
+                endX = 18.198611111111276, endY = 0.55, endZ = 0.4, endVx = 0.0, endVy = 0.0, endVz = 0.0, endYaw = 1.5707963267948966,
+                endMode = HeroMode.Ground, endGroundId = "dock", events = 0,
+                tethers = new string[] {  }, collected = new string[] { "spark-09" },
             },
             new PlaygroundProbe
             {
                 name = "door-gate-dock-swing", startX = -2.0, startZ = -1.5, startYaw = 0.0, hasStartY = false, startY = 0.0,
                 segments = new[] { new ProbeSegment { steps = 60, moveX = 0.0, moveZ = 1.0, jump = false, power = false }, new ProbeSegment { steps = 24, moveX = 0.0, moveZ = 0.0, jump = false, power = false }, new ProbeSegment { steps = 312, moveX = 1.0, moveZ = 0.12, jump = false, power = true }, new ProbeSegment { steps = 30, moveX = 1.0, moveZ = 0.12, jump = true, power = true }, new ProbeSegment { steps = 288, moveX = 1.0, moveZ = 0.12, jump = false, power = true }, new ProbeSegment { steps = 180, moveX = 0.0, moveZ = 0.0, jump = false, power = false } },
-                endX = 39.8652674171076, endY = 0.55, endZ = 1.691809011948096, endVx = 0.0, endVy = 0.0, endVz = 0.0, endYaw = 0.8053501011123202,
+                endX = 39.873435818822905, endY = 0.55, endZ = 1.6240801573971357, endVx = 0.0, endVy = 0.0, endVz = 0.0, endYaw = 0.8287803486346329,
                 endMode = HeroMode.Ground, endGroundId = "dock-end", events = 29,
                 tethers = new string[] { "dock-lamp-1", "dock-lamp-3" }, collected = new string[] {  },
             },

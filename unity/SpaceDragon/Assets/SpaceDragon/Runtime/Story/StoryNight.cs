@@ -22,7 +22,7 @@ namespace SpaceDragon.FirstContact
         private Texture2D palms;
         private void PalmShade() => look.Shade(palms, StoryShade.Middle, StoryShade.Size);
 
-        protected override Func<IEnumerator>[] Scenes => new Func<IEnumerator>[] { Title, Countdown, WalkOut, Lift, Shield, Climb, Puddle, Unfold, Fly, Home, Goodnight };
+        protected override Func<IEnumerator>[] Scenes => new Func<IEnumerator>[] { Title, Countdown, WalkOut, Lift, Shield, LakeRun, Puddle, Unfold, Fly, Home, Goodnight };
 
         protected override IEnumerator Build()
         {

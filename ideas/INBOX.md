@@ -2418,3 +2418,9 @@ CONFIRMED. Route through the [characters plan](../docs/plans/CHARACTERS_PLAN.md)
 > Lets check Evenfall, Town Drive, Playground and Arena too. Make sure everyone looks and moves consistently with The Hum. Fix anything that’s off, coordinate with the other sessions and builds and get me updated videos.
 
 December 29, 2026 · SD-176 · CONFIRMED. [ENSEMBLE](../docs/reports/2026-12-29-floorplan/ensemble.md) extends the family checks to the cabin, curbside pickups, traversal and both Arena partners.
+
+## December 29, 2026 · SD-190 · The lake side of the yard
+
+> We also don’t have a treehouse so get rid of that . Just a white fence that’s about 6 feet tall bordering the area leading to the lake.
+
+Paul · CONFIRMED correction to the [house](../docs/plans/HOUSE_LAYOUT.md). [SHORELINE](../docs/reports/2026-12-29-floorplan/shoreline.md) covers the yard, Luke’s route in Playground (SD-088) and his suit scene. Gate width and panel details are proposed.

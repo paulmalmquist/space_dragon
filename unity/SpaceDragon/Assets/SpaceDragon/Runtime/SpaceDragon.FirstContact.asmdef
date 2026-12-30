@@ -2,6 +2,7 @@
   "name": "SpaceDragon.FirstContact",
   "rootNamespace": "SpaceDragon.FirstContact",
   "references": [
+    "SpaceDragon.Family",
     "SpaceDragon.OfflineFilm",
     "SpaceDragon.NightShift", "Unity.InputSystem",
     "SpaceDragon.Story"

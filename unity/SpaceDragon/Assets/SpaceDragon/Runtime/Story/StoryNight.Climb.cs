@@ -8,9 +8,6 @@ namespace SpaceDragon.FirstContact
     /// <summary>Luke goes up to see where the others fell. Luna finds a puddle.</summary>
     internal sealed partial class StoryNight
     {
-        private const float PlayX = 7.55f, PlayZ = -3.15f;
-        private static readonly float PlayY = Grass(PlayX, PlayZ);
-
         // ---- things falling out of the sky, far away ------------------------------------------
 
         private sealed class Fall { public Vector3 from, to; public float at, take; public Color color; public bool boom; }
@@ -124,11 +121,10 @@ namespace SpaceDragon.FirstContact
 
         private void LimbLight() { if (limbs != null) props.Light("knuckle").SetColor("_EmissionColor", Gold * 5); props.Light("limbA").SetColor("_EmissionColor", Gold * 4); }
 
-        // ---- up the ladder -----------------------------------------------------------------------------
+        // Luke races out to see the lights through the opening in the lake fence.
+        private const float Lane = .40f;
 
-        private static Vector3 Rung(float k) { float t = (k + .7f) / 6.4f; return new Vector3(PlayX - 1.02f + .38f * t, PlayY + 1.95f * t, PlayZ + .32f); }
-
-        private IEnumerator Climb()
+        private IEnumerator LakeRun()
         {
             foreach (var one in new[] { paul, maria, luna, lyla, luke }) { one.Calm(); }
             light.Add(Falls); light.Add(LimbLight);
@@ -145,115 +141,60 @@ namespace SpaceDragon.FirstContact
             Watch(luke, maria); luke.Feel("smile", .9f); luke.Play("m.excited", .3f);
             Cut(() => new View(new Vector3(5.55f, 1.05f, 2.35f), luke.Eyes - Vector3.up * .12f, 40), .6f);
             yield return Say("l05", 0);
-            AllWatch(luke); Watch(luke, () => Rung(4));
+            AllWatch(luke); Watch(luke, () => new Vector3(10, 1, Lane));
             luke.Stand(.2f);
             Go(Say("m07"));
-            // Run, climb. One direction does it all.
-            var path = new[] { luke.root.position, new Vector3(5.35f, 0, .10f), new Vector3(5.98f, 0, -1.75f), new Vector3(6.34f, 0, -2.83f) };
-            float far = 0, total = Length(path), pace = 0, climb = 0, waited = 0;
+            var path = new[] { luke.root.position, new Vector3(5.35f, 0, .52f), new Vector3(7.45f, 0, Lane) };
+            float far = 0, total = Length(path), pace = 0, waited = 0;
             Vector3 seen = luke.root.position;
             Cut(() =>
             {
                 seen = Vector3.Lerp(seen, luke.root.position, 1 - Mathf.Exp(-6 * step));
-                var eye = new Vector3(4.02f, 1.22f, -.92f);
-                return new View(eye, seen + Vector3.up * .72f, Mathf.Lerp(56, 40, Mathf.InverseLerp(1.6f, 3.2f, (seen - eye).magnitude)));
+                return new View(new Vector3(4.7f, 1.35f, -2.55f), seen + Vector3.up * .72f, 49);
             }, .8f);
             Ask("forward");
-            bool side = false;
-            while (climb < 1)
+            while (far < total)
             {
                 bool go = Steer.magnitude > .3f || held || auto && (ask == null || ask.age > .7f) || waited > 9;
                 waited = go && waited <= 9 ? 0 : waited + step;
                 if (go) Asked(); else if (waited > 2.5f && ask == null) Ask("forward");
-                if (far < total - .05f)
-                {
-                    // He slows down for the ladder. Nobody runs into one.
-                    float most = StoryMoves.SoftChanges ? Mathf.Min(2.5f, .8f + Mathf.Sqrt(2 * 4 * Mathf.Max(0, total - far))) : 2.5f;
-                    pace = Mathf.MoveTowards(pace, go ? most : 0, step * 5);
-                    far = Mathf.Min(total, far + pace * step);
-                    var at = Along(path, far, out var way);
-                    Follow(luke, at, way, pace, 3.2f);
-                }
-                else
-                {
-                    if (!side)
-                    {
-                        inHand = StoryMoves.SoftChanges ? luke.Going * (2.1f / 8) : Vector3.zero;
-                        side = true; free.Add(luke); luke.Stand(.2f);
-                        toLadder = StoryMoves.SoftChanges ? luke.root.position - new Vector3(6.34f, Lawn, PlayZ + .32f) : Vector3.zero;
-                        Drift(() => new View(new Vector3(5.05f, 1.75f, -1.05f), luke.root.position + new Vector3(.45f, .70f, 0), 46), 1.1f, .6f);
-                    }
-                    if (StoryMoves.EasyTurns) luke.Face(Vector3.right, step, 360); else luke.root.rotation = Quaternion.RotateTowards(luke.root.rotation, Quaternion.Euler(0, 90, 0), 360 * step);
-                    climb = Mathf.Min(1, climb + (go ? step / 2.1f : 0));
-                    Ladder(climb);
-                }
+                float most = Mathf.Min(2.5f, .45f + Mathf.Sqrt(8 * (total - far)));
+                pace = Mathf.MoveTowards(pace, go ? most : 0, step * 5);
+                far = Mathf.Min(total, far + pace * step);
+                var at = Along(path, far, out var way);
+                Follow(luke, at, way, pace, 3.2f);
                 yield return null;
             }
-            luke.leftFoot.Rest(); luke.rightFoot.Rest(); luke.left.Rest(); luke.right.Rest(); luke.left.gripGoal = luke.right.gripGoal = 0; luke.lean = Vector3.zero;
-            // Across the boards to the far rail.
-            float deck = PlayY + 1.418f;
-            var start = luke.root.position;
-            luke.gaitIdle = "m.idle2";
-            for (float t = 0; t < 1.05f; t += step)
-            {
-                var goal = new Vector3(PlayX + .40f, deck, PlayZ + .02f);
-                Follow(luke, goal, Vector3.right, 0, 1.3f);
-                var p = luke.root.position; p.y = Mathf.MoveTowards(p.y, deck, step * 1.6f); luke.root.position = p;
-                yield return null;
-            }
-            luke.Move(Vector3.zero, step);
-            luke.root.rotation = Quaternion.Euler(0, 90, 0);
-            // What he sees from up there: the whole dark town, and more of them coming down on it.
+            luke.Stand(.24f);
+            Turn(luke, new Vector3(10, 0, Lane), .28f);
+            // Sightline through the open lane at Luke's height.
             yard["far"].enabled = false; town.Show(true); water.gameObject.SetActive(true); if (!light.Contains(Water)) light.Add(Water); look.Air(90, 1500, new Color(.024f, .036f, .064f), 3000);
-            Cut(() => new View(new Vector3(PlayX - .22f, deck + 1.12f, PlayZ + .42f), new Vector3(PlayX + 4.2f, deck + .95f, PlayZ - .35f), 54), .7f);
+            Cut(() => new View(new Vector3(6.66f, 1.17f, Lane + .38f), new Vector3(11.5f, 1.72f, Lane - .14f), 58), .7f);
             Drop(new Vector3(150, 3, -118), new Vector3(330, 210, -40), 1.6f);
             Watch(luke, () => falls.Count > 0 ? Vector3.Lerp(falls[falls.Count - 1].from, falls[falls.Count - 1].to, Mathf.Clamp01(falls[falls.Count - 1].at / falls[falls.Count - 1].take)) : new Vector3(150, 3, -118));
             yield return Wait(.8f); Drop(new Vector3(235, 3, -60), new Vector3(420, 230, 60), 1.5f);
             yield return Wait(.6f); Drop(new Vector3(120, 3, 30), new Vector3(300, 190, 190), 1.6f);
-            // Closer. One foot up on the rail.
-            luke.leftFoot.To(new Vector3(PlayX + .55f, deck + .33f, PlayZ + .16f)); luke.left.To(new Vector3(PlayX + .64f, PlayY + 2.10f, PlayZ + .28f)); luke.right.To(new Vector3(PlayX + .64f, PlayY + 2.10f, PlayZ - .20f)); luke.left.gripGoal = luke.right.gripGoal = .8f;
-            float back = StoryMoves.SoftChanges ? luke.root.position.x : PlayX + .40f;
-            yield return Over(1.1f, t => { luke.lean = new Vector3(24 * Ease(t), 0, 0); luke.root.position = new Vector3(Mathf.Lerp(back, PlayX + .50f, Ease(t)), deck + .16f * Ease(t), luke.root.position.z); });
-            yield return Slip(deck);
+            // Eyes on the sky, he takes one step too many. The suit braces on the grass.
+            yield return Over(.9f, t => luke.lean = new Vector3(12 * Ease(t), 0, 0));
+            free.Add(luke);
+            yield return Slip();
         }
 
-        private Vector3 toLadder, inHand;                      // how far from the first rung he stopped, and how fast he came
-        private void Ladder(float c)
-        {
-            float up = c * 1.38f, x = 6.34f + .38f * up / 1.95f;
-            float over = Mathf.Clamp01((c - .86f) / .14f);
-            luke.root.position = new Vector3(x + .42f * over, Mathf.Lerp(Lawn, PlayY + up, Mathf.Clamp01(c * 8)), PlayZ + .32f - .06f * over) + toLadder * (1 - Ease(Mathf.Clamp01(c * 8))) + inHand * (Mathf.Clamp01(c * 8) * (1 - Mathf.Clamp01(c * 8)) * (1 - Mathf.Clamp01(c * 8)));
-            float phase = c * 5.2f;
-            Vector3 Foot(float p, float z)
-            {
-                float k = Mathf.Floor(p) * 2, t = Ease(Mathf.Clamp01((p - Mathf.Floor(p)) * 1.6f));
-                // The last step is onto the boards, not onto a rung as high as he is.
-                Vector3 a = Rung(StoryMoves.SoftChanges ? Mathf.Min(k, 4) : k), b = Rung(StoryMoves.SoftChanges ? Mathf.Min(k + 2, 4) : k + 2); a.z = b.z = PlayZ + .32f + z;
-                return Vector3.Lerp(a, b, t) + new Vector3(-.10f - .05f * Mathf.Sin(t * Mathf.PI), .085f, 0);
-            }
-            float free_ = 1 - over;
-            luke.leftFoot.To(Foot(phase * .5f - .35f, .09f), free_ * Mathf.Clamp01(c * 10)); luke.rightFoot.To(Foot(phase * .5f + .15f, -.09f) + new Vector3(0, .305f * 0, 0), free_ * Mathf.Clamp01(c * 10));
-            Vector3 Stile(float height, float z) { float h = Mathf.Min(height, 2.05f); return new Vector3(6.53f + .38f * h / 1.95f - .02f, PlayY + h, PlayZ + .32f + z); }
-            float beat_ = Mathf.Sin(phase * Mathf.PI) * .07f;
-            luke.left.To(Stile(up + .98f + beat_, .21f), free_); luke.right.To(Stile(up + .98f - beat_, -.21f), free_); luke.left.gripGoal = luke.right.gripGoal = .8f; luke.left.speed = luke.right.speed = luke.leftFoot.speed = luke.rightFoot.speed = 9;
-            luke.lean = new Vector3(14 * free_, 0, 0);
-        }
-
-        private IEnumerator Slip(float deck)
+        private IEnumerator Slip()
         {
             var suit = suits[luke];
             luke.Feel("smile", 0); luke.Feel("wide", 1); luke.Feel("browUp", 1);
-            Cut(() => new View(new Vector3(9.70f, 1.35f, -.95f), new Vector3(8.40f, 1.86f, -3.05f), 56), .5f);
-            Talk("l06"); voice.Play("creak", .5f, 1.4f);
+            Cut(() => new View(new Vector3(9.22f, .92f, -2.08f), new Vector3(8.02f, .58f, Lane), 49), .5f);
+            Talk("l06"); luke.lean = Vector3.zero;
             luke.left.Rest(); luke.right.Rest(); luke.leftFoot.Rest(); luke.rightFoot.Rest(); luke.left.gripGoal = luke.right.gripGoal = 0;
             luke.Play("f.funnyrun", .3f, .8f);
-            Watch(luke, () => new Vector3(9.1f, Lawn, PlayZ));
+            Watch(luke, () => new Vector3(9.1f, Lawn, Lane));
             // Over he goes. The night slows right down.
             Vector3 a = luke.root.position; float hip = luke.leg;
             void Tumble(float t)
             {
                 float turn = Mathf.Lerp(0, 82, Ease(t));
-                var pelvis = Vector3.Lerp(a + new Vector3(0, hip, 0), new Vector3(8.72f, 1.42f, PlayZ + .02f), t) + Vector3.up * (.34f * Mathf.Sin(t * Mathf.PI));
+                var pelvis = Vector3.Lerp(a + new Vector3(0, hip, 0), new Vector3(8.08f, Lawn + .68f, Lane), t) + Vector3.up * (.06f * Mathf.Sin(t * Mathf.PI));
                 var rot = Quaternion.Euler(0, 90, 0) * Quaternion.Euler(turn, 0, 0);
                 luke.root.SetPositionAndRotation(pelvis - rot * new Vector3(0, hip, 0), rot);
             }
@@ -266,11 +207,11 @@ namespace SpaceDragon.FirstContact
             Asked();
             voice.Play("thwip", .9f);
             if (!after.Contains(Limbs)) after.Add(Limbs);
-            float ground = Grass(9.3f, PlayZ);
-            Shoot(0, new Vector3(PlayX + .66f, PlayY + 2.09f, PlayZ + .40f), Vector3.right); yield return Wait(.05f);
-            Shoot(1, new Vector3(PlayX + .66f, PlayY + 2.09f, PlayZ - .42f), Vector3.right); voice.Play("thwip", .8f, 1.12f); yield return Wait(.05f);
-            Shoot(2, new Vector3(9.45f, Grass(9.45f, PlayZ + .75f), PlayZ + .75f), Vector3.up); voice.Play("limbs", .8f); yield return Wait(.05f);
-            Shoot(3, new Vector3(9.45f, Grass(9.45f, PlayZ - .70f), PlayZ - .70f), Vector3.up); voice.Play("thwip", .8f, 1.2f);
+            void Plant(int index, float x, float z) => Shoot(index, new Vector3(x, Grass(x, z), z), Vector3.up);
+            Plant(0, 8.93f, Lane + .62f); yield return Wait(.05f);
+            Plant(1, 8.93f, Lane - .62f); voice.Play("thwip", .8f, 1.12f); yield return Wait(.05f);
+            Plant(2, 7.60f, Lane + .58f); voice.Play("limbs", .8f); yield return Wait(.05f);
+            Plant(3, 7.60f, Lane - .58f); voice.Play("thwip", .8f, 1.2f);
             shake = .22f;
             fx.Burst(luke.Bone("Spine2").position, 30, Gold * 1.4f, 2.4f, .012f, .6f, .5f, 2.5f, .05f);
             voice.Play("suit_luke", .9f);
@@ -286,7 +227,7 @@ namespace SpaceDragon.FirstContact
             suit.Show(suit.reach);
             Recorded("suit-luke", suit.On && mine.age < 5);
             // Hanging there. Perfectly fine. Thinking about it.
-            Cut(() => new View(new Vector3(9.85f, .62f, -2.72f), luke.Bone("Spine2").position + new Vector3(.14f, .02f, 0), 50), .5f);
+            Cut(() => new View(new Vector3(9.65f, .37f, Lane - .55f), luke.Bone("Spine2").position + new Vector3(.14f, .02f, 0), 50), .5f);
             Watch(luke, () => limbs[0].k1.position);
             luke.Feel("wide", .7f);
             yield return Wait(.4f);
@@ -295,7 +236,7 @@ namespace SpaceDragon.FirstContact
             yield return Say("l07", .2f);
             // They set him down the right way up, and then don't quite stop.
             Vector3 p0 = luke.root.position; var q0 = luke.root.rotation;
-            var head = new Vector3(-.10f, 0, 1).normalized; var land = new Vector3(8.85f, 0, -2.75f); land.y = Floor(land.x, land.z);
+            var head = new Vector3(-1, 0, .18f).normalized; var land = new Vector3(8.06f, 0, Lane); land.y = Floor(land.x, land.z);
             Cut(() => new View(new Vector3(5.35f, 1.25f, 1.05f), paul.Eyes - Vector3.up * .08f, 36), .5f);
             Watch(paul, luke); paul.Feel("browUp", .8f);
             Go(Over(1.1f, t => { luke.root.SetPositionAndRotation(Vector3.Lerp(p0, land + Vector3.up * .42f, Ease(t)), Quaternion.Slerp(q0, Quaternion.LookRotation(head), Ease(t))); if (t > .35f) Stride(head); }));
@@ -303,10 +244,10 @@ namespace SpaceDragon.FirstContact
             paul.Feel("browUp", 0);
             yield return Wait(.25f);
             yard["far"].enabled = true; town.Show(false); water.gameObject.SetActive(false); light.Remove(Water); YardLight();
-            var way = new[] { land, new Vector3(8.62f, 0, -.55f), new Vector3(7.75f, 0, .62f), new Vector3(6.25f, 0, 1.15f), new Vector3(LukeSpot.x + .55f, 0, LukeSpot.z - .05f) };
+            var way = new[] { land, new Vector3(6.76f, 0, .66f), new Vector3(5.1f, 0, 1.05f), new Vector3(LukeSpot.x + .55f, 0, LukeSpot.z - .05f) };
             float far = 0, total = Length(way);
             Vector3 eye = luke.root.position;
-            Cut(() => { eye = Vector3.Lerp(eye, luke.root.position, 1 - Mathf.Exp(-5 * step)); return StoryEye.KeepHeads ? new View(new Vector3(5.62f, 1.02f, 2.62f), eye + Vector3.up * .72f, 50) : new View(new Vector3(6.35f, .62f, 2.25f), eye + Vector3.up * .40f, 48); }, .7f);
+            Cut(() => { eye = Vector3.Lerp(eye, luke.root.position, 1 - Mathf.Exp(-5 * step)); return StoryEye.KeepHeads ? new View(new Vector3(5.62f, 1.02f, -1.82f), eye + Vector3.up * .72f, 50) : new View(new Vector3(6.35f, .62f, -1.95f), eye + Vector3.up * .40f, 48); }, .7f);
             luke.Feel("smile", 1); Watch(luke, paul);
             bool said = false, not = false;
             while (far < total)

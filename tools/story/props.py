@@ -1,4 +1,4 @@
-# Things that move: the fallen fence, the blocks, the pod and what's inside it, small helpers.
+# Things that move: the blocks, the pod and what's inside it, small helpers.
 import sys, os, struct; sys.path.insert(0,'/home/claude/story/tools')
 from setlib import *
 W='/home/claude/story/work/props/'; O='/home/claude/story/out/'; os.makedirs(W,exist_ok=True)
@@ -9,13 +9,7 @@ def done(name,before,size=512,ao=.75):
     os_=[o for o in bpy.data.objects if o not in before and o.type=='MESH']; bpy.ops.object.select_all(action='DESELECT'); dg=bpy.context.evaluated_depsgraph_get()
     for o in os_: o.select_set(True)
     bpy.context.view_layer.objects.active=os_[0]; bpy.ops.object.join() if len(os_)>1 else None; o=os_[0]; o.name='P.'+name; o.data.transform(o.matrix_world); o.matrix_world=Matrix(); GROUP[name]=(o,size,ao)
-rnd=random.Random(4)
-cedar=mat('cedar',rough=.8,tex='weathered_planks',scale=1.6,tint='#f2d9bd',bump=.5,val=1.75,sat=.8); post=mat('postwood',rough=.75,tex='weathered_planks',scale=1.4,tint='#f0cda6',bump=.4,val=1.9)
-b=begin()
-for i in range(14):
-    x=-1.02+.0725+i*.1457; h=1.62+rnd.uniform(-.012,.012); box('bd',cedar,x,h/2,0,.136,h,.019,tilt=rnd.uniform(-.5,.5),bevel=.003,seg=1)
-for y in (.31,1.39): box('rl',post,0,y,-.030,2.04,.085,.04,bevel=.004)
-done('fence',b,1024)
+# LakeFence in Unity supplies the matching liftable panel.
 # --- the pod. Six petals, a bowl, and a small turning heart.
 shell=mat('shell','#1c2430',.30,.0,coat=.5); inner=mat('inner','#8fa4b8',.35); lightm=mat('LIGHT','#ffffff',.4,emit='#8fe3ff',power=1); metal=mat('metal','#8a94a0',.28); bowlm=mat('bowl','#141a22',.45)
 def egg(lat,phi,k=1.0):

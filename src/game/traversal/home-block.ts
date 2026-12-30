@@ -26,7 +26,7 @@ export interface HedgeSpec { id: string; minX: number; maxX: number; minZ: numbe
 
 export const ROOF_THICKNESS = 0.14;
 export const HOME_FLOOR = 0.15;
-export const FENCE_HEIGHT = 1.4;
+export const FENCE_HEIGHT = 1.8288; // Six feet on both versions of the family lawn.
 
 export const HOUSES: readonly HouseSpec[] = Object.freeze([
   { id: 'home', minX: -17.5, maxX: -0.5, minZ: -3, maxZ: 9, wall: 2.8, ridge: 5.1, ridgeAxis: 'x', overhang: 0.6, palette: 'home', home: true },
@@ -201,7 +201,7 @@ export function indoorsAt(x: number, z: number): boolean {
   );
 }
 
-/** The practice playset uses its compact house and a shorter landing by the ramp. */
+/** The practice yard uses its compact house and a shorter patio. */
 export function homeSolids(layout: 'contact' | 'playground'): Solid[] {
   const solids: Solid[] = [];
   const home = HOUSES[0];

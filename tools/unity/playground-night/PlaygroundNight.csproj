@@ -25,6 +25,7 @@
   <ItemGroup>
     <ProjectReference Include="../campaign/core/SpaceDragon.Campaign.Core.csproj" />
     <Compile Include="$(Assets)/Traversal/Core/*.cs" Link="Core/%(Filename)%(Extension)" />
+    <Compile Include="$(Assets)/Runtime/Family/LakeFence.cs" Link="Game/LakeFence.cs" />
     <Compile Include="$(Assets)/Playground/Runtime/PlaygroundNight.cs" Link="Game/PlaygroundNight.cs" />
     <Compile Include="$(Assets)/Playground/Editor/LukePlaygroundScene.cs" Link="Game/LukePlaygroundScene.cs" />
     <Compile Include="../dogfight-statetest/Shim/UnityMathShim.cs" Link="Shim/UnityMathShim.cs" />

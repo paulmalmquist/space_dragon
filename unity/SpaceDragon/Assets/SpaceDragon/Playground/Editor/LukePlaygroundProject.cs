@@ -80,7 +80,6 @@ namespace SpaceDragon.Playground.Editor
             BuildGround(worldRoot.transform, palette);
             BuildSolids(world, worldRoot.transform, palette, evidence);
             BuildScenery(worldRoot.transform, palette);
-            BuildPlayset(worldRoot.transform, palette);
             BuildInterior(worldRoot.transform, palette);
             evidence.skyAssetUsed = BuildLighting(palette);
 

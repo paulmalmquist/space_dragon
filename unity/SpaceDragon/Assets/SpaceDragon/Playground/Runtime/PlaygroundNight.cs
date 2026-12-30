@@ -53,7 +53,6 @@ namespace SpaceDragon.Playground
             new Lamp("garage.light.source", 4, new Vector3(0, 0, -0.8f)),
             new Lamp("patio.light", 7, new Vector3(1, 0, 0)),
             new Lamp("pod.light", 4),
-            new Lamp("playset.light", 6),
             new Lamp("Playground.camera-fill", 1),
         };
 

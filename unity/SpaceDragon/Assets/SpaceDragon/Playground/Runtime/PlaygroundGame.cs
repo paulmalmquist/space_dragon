@@ -1,5 +1,6 @@
 using System;
 using SpaceDragon.Traversal;
+using SpaceDragon.Family;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.Rendering;
@@ -127,14 +128,46 @@ namespace SpaceDragon.Playground
             cameraPitch = StartPitch;
         }
 
+        private Mesh fenceMesh;
+        private Material fenceWhite;
+
+        private void BuildYard()
+        {
+            // A previously generated scene can outlive the level data. Retire old
+            // scenery before the first frame, including the lamp and tether marker.
+            GameObject.Find("Playground.world/Playset")?.SetActive(false);
+            GameObject.Find("Playground.gameplay/Anchor.playset-mast")?.SetActive(false);
+            var solids = GameObject.Find("Playground.world/Solids");
+            if (solids != null)
+                foreach (Transform item in solids.transform)
+                    if (item.name.StartsWith("yard-", StringComparison.Ordinal)) item.gameObject.SetActive(false);
+
+            fenceMesh = LakeFence.Border(false);
+            fenceWhite = new Material(Shader.Find("Universal Render Pipeline/Lit")) { name = "White vinyl" };
+            fenceWhite.SetColor("_BaseColor", LakeFence.White);
+            fenceWhite.SetFloat("_Smoothness", .32f);
+            LakeFence.Place(transform, fenceMesh, fenceWhite);
+        }
+
         private void Start()
         {
+            if (!IsRelay) BuildYard();
             if (store == null) store = new PlaygroundPlayerPrefsStore();
             if (!IsRelay) PlaygroundNight.Begin(); // off unless asked for: -playgroundNewLooks night
             if (!IsRelay) PlaygroundNight.LightCast(false);
             LoadSave();
             sparkHome = new Vector3[sparks.Length];
-            for (int index = 0; index < sparks.Length; index++) if (sparks[index] != null) sparkHome[index] = sparks[index].position;
+            for (int index = 0; index < sparks.Length; index++)
+            {
+                if (sparks[index] == null) continue;
+                // Relay's receiver has an extra visual offset. Yard sparks follow the current level.
+                if (IsRelay || index >= world.sparks.Length) sparkHome[index] = sparks[index].position;
+                else
+                {
+                    var spot = world.sparks[index];
+                    sparkHome[index] = sparks[index].position = new Vector3((float)spot.x, (float)spot.y, (float)spot.z);
+                }
+            }
             RefreshSparks();
             BuildSounds();
             cameraYaw = (float)session.Hero.yaw;
@@ -145,6 +178,8 @@ namespace SpaceDragon.Playground
         private void OnDestroy()
         {
             if (initialized) SaveNow();
+            if (fenceMesh != null) Destroy(fenceMesh);
+            if (fenceWhite != null) Destroy(fenceWhite);
             // Restore only values still owned here; never overwrite a later change.
             if (ownsPipeline)
             {

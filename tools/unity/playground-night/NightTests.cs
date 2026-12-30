@@ -4,6 +4,7 @@ using System.IO;
 using System.Linq;
 using System.Runtime.CompilerServices;
 using NUnit.Framework;
+using SpaceDragon.Family;
 using SpaceDragon.Traversal;
 using UnityEngine;
 
@@ -48,8 +49,38 @@ namespace SpaceDragon.Playground.Tests
         {
             string game = File.ReadAllText(Path.Combine(Assets(), "Playground/Runtime/PlaygroundGame.cs")), project = File.ReadAllText(Path.Combine(Assets(), "Playground/Editor/LukePlaygroundProject.cs"));
             Assert.That(game, Does.Contain("if (!IsRelay) PlaygroundNight.Begin();"), "the relay run keeps its own light");
-            Assert.That(File.ReadAllText(Path.Combine(Assets(), "Playground/Runtime/ArenaGame.cs")), Does.Not.Contain("PlaygroundNight"));
+            var arena = File.ReadAllText(Path.Combine(Assets(), "Playground/Runtime/ArenaGame.cs"));
+            Assert.That(arena, Does.Contain("PlaygroundNight.LightCast(true)"), "the arena keeps its portrait fill");
+            Assert.That(arena, Does.Not.Contain("PlaygroundNight.Begin"), "the arena never enables the night rig");
             Assert.That(project, Does.Contain("new GameObject(\"Playground.camera-fill\")").And.Contain("new GameObject(\"Playground.world\")").And.Contain("fill.intensity = 1.6f"), "Level.cs stands in for these");
+        }
+
+        [Test]
+        public void BothNightsShowOneWhiteFenceWithAClearDockOpening()
+        {
+            foreach (var level in new[] { now, night })
+            {
+                Assert.That(level.All.Any(item => item.name == "Playset"), Is.False);
+                var fence = level.Renderers.Single(part => part.gameObject.name == "Lake fence");
+                Assert.That(fence.sharedMaterial.Colors["_BaseColor"], Is.EqualTo(LakeFence.White));
+                var mesh = fence.gameObject.GetComponent<MeshFilter>().sharedMesh;
+                var vertices = mesh.vertices;
+                var faces = mesh.triangles;
+                var south = Array.Find(level.World.solids, solid => solid.id == "yard-east-south");
+                var north = Array.Find(level.World.solids, solid => solid.id == "yard-east-north");
+                Assert.That(LakeFence.Height, Is.EqualTo(south.maxY).Within(.0001));
+                Assert.That(vertices.Any(v => v.x > 9.9f && Mathf.Abs(v.y - LakeFence.Height) < .0001f), Is.True);
+                // Decorative caps are above the fence. At walkable height no
+                // triangle may bridge the gate, even when all vertices are outside it.
+                for (int i = 0; i < faces.Length; i += 3)
+                {
+                    var a = vertices[faces[i]]; var b = vertices[faces[i + 1]]; var c = vertices[faces[i + 2]];
+                    if (Mathf.Max(a.x, Mathf.Max(b.x, c.x)) < 9.9f || Mathf.Min(a.y, Mathf.Min(b.y, c.y)) > LakeFence.Height) continue;
+                    bool clear = Mathf.Max(a.z, Mathf.Max(b.z, c.z)) <= south.maxZ + .0001 ||
+                        Mathf.Min(a.z, Mathf.Min(b.z, c.z)) >= north.minZ - .0001;
+                    Assert.IsTrue(clear, "gate blocked by triangle " + i / 3);
+                }
+            }
         }
 
         [Test]

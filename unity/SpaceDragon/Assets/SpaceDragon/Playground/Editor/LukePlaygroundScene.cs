@@ -26,8 +26,6 @@ namespace SpaceDragon.Playground.Editor
             public readonly Material concrete = Textured("Play-concrete", "concrete", new Color(0.82f, 0.82f, 0.8f), 0.45f, 0.45f);
             public readonly Material floor = Textured("Play-floor-wood", "wood", new Color(0.86f, 0.68f, 0.5f), 0.7f, 0.7f);
             public readonly Material deckWood = Textured("Play-deck-wood", "wood", new Color(0.62f, 0.5f, 0.4f), 0.55f, 0.55f);
-            public readonly Material fence = Textured("Play-fence-wood", "wood", new Color(0.9f, 0.88f, 0.84f), 0.6f, 0.6f);
-            public readonly Material playWood = Textured("Play-playset-wood", "wood", new Color(0.94f, 0.72f, 0.46f), 0.8f, 0.8f);
             public readonly Material wallHome = Textured("Play-wall-home", "plaster", new Color(0.93f, 0.9f, 0.84f), 0.4f, 0.4f);
             public readonly Material wallCoral = Textured("Play-wall-coral", "plaster", new Color(0.88f, 0.64f, 0.54f), 0.4f, 0.4f);
             public readonly Material wallSage = Textured("Play-wall-sage", "plaster", new Color(0.64f, 0.72f, 0.62f), 0.4f, 0.4f);
@@ -44,8 +42,6 @@ namespace SpaceDragon.Playground.Editor
             public readonly Material oakLeaf = Lit("Play-oak-leaf", new Color(0.08f, 0.2f, 0.09f), 0.1f);
             public readonly Material metal = Lit("Play-metal", new Color(0.46f, 0.48f, 0.5f), 0.62f, 0.85f);
             public readonly Material darkMetal = Lit("Play-dark-metal", new Color(0.1f, 0.11f, 0.13f), 0.55f, 0.7f);
-            public readonly Material slide = Lit("Play-slide-plastic", new Color(0.95f, 0.72f, 0.1f), 0.78f);
-            public readonly Material redPlastic = Lit("Play-red-plastic", new Color(0.82f, 0.16f, 0.12f), 0.7f);
             public readonly Material bluePad = Lit("Play-blue-pad", new Color(0.1f, 0.3f, 0.72f), 0.5f);
             public readonly Material rubber = Lit("Play-rubber", new Color(0.03f, 0.03f, 0.035f), 0.3f);
             public readonly Material sofa = Lit("Play-sofa-fabric", new Color(0.36f, 0.45f, 0.5f), 0.12f);
@@ -345,16 +341,16 @@ namespace SpaceDragon.Playground.Editor
                 string id = solid.id;
                 var min = new Vector3(F(solid.minX), F(solid.minY), F(solid.minZ));
                 var max = new Vector3(F(solid.maxX), F(solid.maxY), F(solid.maxZ));
-                if (solid.kind == "trunk" || id.StartsWith("playset-", StringComparison.Ordinal)) continue; // Drawn with their scenery below.
+                if (solid.kind == "trunk") continue; // Drawn with their scenery below.
                 if (id == "sofa" || id == "trampoline" || id == "pod") continue;    // Drawn as furniture below.
                 if (id == "computer-desk") Desk(solid, root, m);
                 else if (solid.kind == "roof") Wedge(id, solid, m.roof, root);
                 else if (id == "home-floor") Block(id, min, max, m.floor, root);
                 else if (id == "patio") Block(id, min, max, m.concrete, root);
-                else if (id == "trampoline-step") Block(id, min, max, m.playWood, root);
+                else if (id == "trampoline-step") Block(id, min, max, m.deckWood, root);
                 else if (id == "sandbar") Block(id, min, max, m.sand, root);
                 else if (solid.kind == "deck") { if (solid.hasSlope) Wedge(id, solid, m.deckWood, root); else Block(id, min, max, m.deckWood, root); }
-                else if (solid.kind == "fence") Fence(id, min, max, m, root);
+                else if (solid.kind == "fence") continue; // LakeFence builds all runs together at startup.
                 else if (id.StartsWith("hedge-", StringComparison.Ordinal)) Block(id, min, max, m.hedge, root);
                 else if (id.StartsWith("car-", StringComparison.Ordinal)) Car(id, min, max, m, root);
                 else if (id == "garage") Garage(min, max, m, root);
@@ -362,20 +358,6 @@ namespace SpaceDragon.Playground.Editor
             }
             Pod(root, m, evidence);
             Trampoline(root, m);
-        }
-
-        static void Fence(string id, Vector3 min, Vector3 max, Palette m, Transform parent)
-        {
-            Block(id, new Vector3(min.x, 0.06f, min.z), new Vector3(max.x, max.y - 0.06f, max.z), m.fence, parent);
-            bool alongX = max.x - min.x > max.z - min.z;
-            float length = alongX ? max.x - min.x : max.z - min.z;
-            int posts = Mathf.Max(2, Mathf.RoundToInt(length / 1.7f) + 1);
-            for (int index = 0; index < posts; index++)
-            {
-                float t = index / (float)(posts - 1);
-                float x = alongX ? Mathf.Lerp(min.x, max.x, t) : (min.x + max.x) * 0.5f, z = alongX ? (min.z + max.z) * 0.5f : Mathf.Lerp(min.z, max.z, t);
-                Block(id + ".post", new Vector3(x - 0.07f, 0, z - 0.07f), new Vector3(x + 0.07f, max.y + 0.08f, z + 0.07f), m.trim, parent);
-            }
         }
 
         static void Car(string id, Vector3 min, Vector3 max, Palette m, Transform parent)
@@ -606,63 +588,6 @@ namespace SpaceDragon.Playground.Editor
             if (!nearby) return;
             Ball(house.id + ".porch-lamp", new Vector3(minX - 0.16f, 2.35f, doorZ + 0.9f), Vector3.one * 0.15f, m.lampGlow, parent, false);
             Lamp(house.id + ".porch-light", new Vector3(minX - 0.8f, 2.2f, doorZ + 0.9f), new Color(1, 0.8f, 0.56f), 8, 7, parent);
-        }
-
-        // ---------- The playset: Luke's tower, slide and monkey bars ----------
-        static void BuildPlayset(Transform parent, Palette m)
-        {
-            var root = new GameObject("Playset").transform;
-            root.SetParent(parent, false);
-            var world = LukePlaygroundData.Create();
-            Solid Find(string id) { foreach (var solid in world.solids) if (solid.id == id) return solid; throw new InvalidDataException("Level is missing " + id); }
-            var ramp = Find("playset-ramp"); var deck = Find("playset-deck"); var slide = Find("playset-slide"); var bars = Find("playset-bars");
-            float top = F(deck.maxY);
-
-            Wedge("playset-ramp", ramp, m.playWood, root);
-            for (int cleat = 1; cleat <= 6; cleat++)
-            {
-                float t = cleat / 7f, x = Mathf.Lerp(F(ramp.minX), F(ramp.maxX), t), y = top * t;
-                Block("playset-ramp.cleat", new Vector3(x - 0.04f, y, F(ramp.minZ) + 0.12f), new Vector3(x + 0.04f, y + 0.05f, F(ramp.maxZ) - 0.12f), m.redPlastic, root);
-            }
-            Block("playset-deck", new Vector3(F(deck.minX), F(deck.minY), F(deck.minZ)), new Vector3(F(deck.maxX), top, F(deck.maxZ)), m.playWood, root);
-            // Corner posts and a canopy frame; rails only on the closed south side.
-            foreach (float x in new[] { F(deck.minX) + 0.07f, F(deck.maxX) - 0.07f })
-                foreach (float z in new[] { F(deck.minZ) + 0.07f, F(deck.maxZ) - 0.07f })
-                    Block("playset-deck.post", new Vector3(x - 0.06f, 0, z - 0.06f), new Vector3(x + 0.06f, top + 1.9f, z + 0.06f), m.playWood, root);
-            float south = F(deck.minZ) + 0.07f;
-            foreach (float height in new[] { 0.45f, 0.9f })
-                Bar("playset-deck.rail", new Vector3(F(deck.minX), top + height, south), new Vector3(F(deck.maxX), top + height, south), 0.035f, m.redPlastic, root);
-            foreach (float z in new[] { F(deck.minZ) + 0.07f, F(deck.maxZ) - 0.07f })
-                Bar("playset-deck.beam", new Vector3(F(deck.minX), top + 1.86f, z), new Vector3(F(deck.maxX), top + 1.86f, z), 0.05f, m.playWood, root);
-
-            Wedge("playset-slide", slide, m.slide, root);
-            foreach (float z in new[] { F(slide.minZ), F(slide.maxZ) })
-                Bar("playset-slide.lip", new Vector3(F(slide.minX), top + 0.14f, z), new Vector3(F(slide.maxX), F(slide.slopeAtMax) + 0.14f, z), 0.05f, m.slide, root);
-
-            float barTop = F(bars.maxY) - 0.05f;
-            foreach (float z in new[] { F(bars.minZ) + 0.05f, F(bars.maxZ) - 0.05f })
-            {
-                Bar("playset-bars.rail", new Vector3(F(bars.minX), barTop, z), new Vector3(F(bars.maxX), barTop, z), 0.05f, m.metal, root);
-                foreach (float x in new[] { F(bars.minX) + 0.06f, F(bars.maxX) - 0.06f })
-                    Bar("playset-bars.leg", new Vector3(x, 0, z + (z < F(bars.minZ) + 0.2f ? -0.35f : 0.35f)), new Vector3(x, barTop, z), 0.045f, m.metal, root);
-            }
-            for (float x = F(bars.minX) + 0.17f; x < F(bars.maxX) - 0.1f; x += 0.34f)
-                Bar("playset-bars.rung", new Vector3(x, barTop, F(bars.minZ) + 0.05f), new Vector3(x, barTop, F(bars.maxZ) - 0.05f), 0.028f, m.metal, root);
-
-            var mastFoot = new Vector3(F(LukePlaygroundData.PlaysetMastX), top, F(LukePlaygroundData.PlaysetMastZ));
-            var mastTop = new Vector3(mastFoot.x, F(LukePlaygroundData.PlaysetMastHeight), mastFoot.z);
-            Bar("playset-mast", mastFoot, mastTop, 0.035f, m.metal, root);
-            Block("playset-mast.flag", mastTop + new Vector3(0.03f, -0.62f, -0.01f), mastTop + new Vector3(0.78f, -0.14f, 0.01f), m.redPlastic, root);
-
-            var box = LukePlaygroundData.PlaysetSandbox;
-            float rim = F(box.height);
-            Block("sandbox.sand", box.minX + 0.08, box.maxX - 0.08, 0, rim * 0.6, box.minZ + 0.08, box.maxZ - 0.08, m.sand, root, false);
-            Block("sandbox.rim-w", box.minX, box.minX + 0.08, 0, rim, box.minZ, box.maxZ, m.playWood, root);
-            Block("sandbox.rim-e", box.maxX - 0.08, box.maxX, 0, rim, box.minZ, box.maxZ, m.playWood, root);
-            Block("sandbox.rim-s", box.minX, box.maxX, 0, rim, box.minZ, box.minZ + 0.08, m.playWood, root);
-            Block("sandbox.rim-n", box.minX, box.maxX, 0, rim, box.maxZ - 0.08, box.maxZ, m.playWood, root);
-            Lamp("playset.light", new Vector3(F(deck.minX) + 0.8f, top + 1.7f, F(deck.maxZ) - 0.6f), new Color(1, 0.82f, 0.56f), 10, 9, root);
-            Ball("playset.lantern", new Vector3(F(deck.minX) + 0.8f, top + 1.76f, F(deck.maxZ) - 0.6f), Vector3.one * 0.16f, m.lampGlow, root, false);
         }
 
         // ---------- The living room ----------

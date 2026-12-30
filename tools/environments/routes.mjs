@@ -24,7 +24,7 @@ export const routes = {
     'On a disposable trip, interrupt the aisle pickup or road save. Restore storage before pausing or quitting after reboarding. Reload at the same checkpoint with one piece and the guide off. A newer save or backup must stay untouched.',
     'Hold W during the last second of parking. Stay at the van until release. Try A and D together, release one, then both. Check that a new press moves immediately, Q and E together give no turn, and Space starts follow. Repeat after pausing and on the return to the road.'
   ]],
-  LukePlayground: ['Luke’s Playground','Playset · swing · rooftop','Playground/Generated/LukePlayground.unity',[
+  LukePlayground: ['Luke’s Playground','Lawn · lake · rooftop','Playground/Generated/LukePlayground.unity',[
     'Sprint past the desk, grab, swing and release. The landing stays visible and momentum carries through release.',
     'Miss a tether on purpose, recover and land on the house roof. Return with sparks. Compare the same jump in Relay Run. Use Arena for the climbable wall.',
     'Reload with sparks after a broken primary. Try a reset with a newer backup. Keep both copies, show the warning and leave the current sparks alone.',
@@ -115,9 +115,9 @@ export function route(path) {
     if (/^(Playground|Traversal)\//.test(p)) {
       if (/Arena/.test(p)) return assign('Stealth & assistance',arena);
       if (/Relay/.test(p)) return assign('District & signals',relay);
-      if (/PlaygroundGame|PlaygroundSession/.test(p)) return assign('Playset & movement',play,relay);
+      if (/PlaygroundGame|PlaygroundSession/.test(p)) return assign('Yard & movement',play,relay);
       if (/LukePlaygroundScene|PlaygroundCoreTests|LukePlaygroundData/.test(p))
-        return assign('Playset & movement',play);
+        return assign('Yard & movement',play);
       return assign('Shared movement & avatar',...movement);
     }
     if (/^Campaign\//.test(p)) return assign('Campaign memory',home,town,relay);

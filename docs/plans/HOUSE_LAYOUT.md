@@ -6,6 +6,12 @@
 
 This page is the one record of how the real house is laid out, for every scene that draws it. Paul's words are the ground truth; the clips fill in the rest. Sizes are estimates inside the measured outline. No address or street name goes in this repository, and the clips and stills stay off it.
 
+## Lawn and lake · December 29 correction
+
+**CONFIRMED** by Paul. There is no treehouse. A white fence about six feet high borders the way to the lake. This supersedes the previous slide tower, ladder and playset staging in the family yard.
+
+**PROPOSED details** in [SHORELINE](../reports/2026-12-29-floorplan/shoreline.md). The solid panels have capped posts, with an open 1.6 m passage aligned to the dock. Dad lifts one section in The Hum. Luke runs on the lawn toward the lights over the water and his suit catches him there. Keep ordinary access to the lake clear.
+
 ## Sources
 
 | Source | What it settled | Kept where |

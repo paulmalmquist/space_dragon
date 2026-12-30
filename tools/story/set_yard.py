@@ -27,9 +27,7 @@ def build():
     stucco=mat('stucco','#d8cdb6',.9,tex='white_stucco_02',scale=2.2,tint='#ecdcc0',bump=.5,sat=.4,val=1.3); trim=mat('trim','#efe9dc',.45); ivory=mat('ivory','#efe8da',.5)
     lawn=mat('lawn',rough=.95,tex='lawn',scale=1.9,tint='#b4d892',bump=.5,val=1.25,sat=1.1); soil=mat('soil',rough=.98,tex='brown_mud_leaves_01',scale=1.4,tint='#7d6656',bump=.8,sat=.5,val=.55)
     slab=mat('slab',rough=.7,tex='patio_tiles',scale=2.2,tint='#c9b7a2',bump=.5,sat=.55,val=.95); stone=mat('stone',rough=.8,tex='slab',scale=1.2,tint='#cfc8ba',bump=.3)
-    cedar=mat('cedar',rough=.8,tex='weathered_planks',scale=1.6,tint='#f2d9bd',bump=.5,val=1.75,sat=.8,rot=0); post=mat('postwood',rough=.75,tex='weathered_planks',scale=1.4,tint='#f0cda6',bump=.4,val=1.9)
-    play=mat('playwood',rough=.6,tex='oak_veneer_01',scale=1.3,tint='#d9a26a',bump=.2,rot=90); play2=mat('playwood2',rough=.6,tex='oak_veneer_01',scale=1.3,tint='#d9a26a',bump=.2)
-    slide=mat('slide','#2f8f8a',.28); canvas=mat('canvas','#d8553e',.85); canvas2=mat('canvas2','#f0e4cc',.85); rope=mat('rope','#c9b48c',.9); seat=mat('seat','#2b4f7c',.45)
+    cedar=mat('cedar',rough=.8,tex='weathered_planks',scale=1.6,tint='#f2d9bd',bump=.5,val=1.75,sat=.8,rot=0)
     steel=mat('steel','#1d2025',.4,.4); black=mat('black','#101215',.4); brass=mat('brass','#c79a55',.3,1); roof=mat('roof',rough=.8,tex='clay_roof_tiles_02',scale=2.0,tint='#d8b49c',bump=.8,val=.8)
     leaf=mat('leaf','#3f6a3a',.55); leaf2=mat('leaf2','#567d3f',.55); leaf3=mat('leaf3','#2f5440',.55); fern=mat('fern','#2f5a40',.6); bark=mat('bark',rough=.9,tex='bark_willow',scale=1.0,tint='#d9c3a8',bump=.6,val=1.6); sand=mat('sand','#bfa987',.85)
     gold=mat('window','#ffcf8c',.5,emit='#ffb765',power=2.6); mist=mat('mist','#c9c2b7',.5); cocoa=mat('cocoa','#5a4030',.7); terra=mat('terra','#a8603f',.7); ink=mat('ink','#141d29',.25); poolw=mat('poolwater','#1b7f86',.1)
@@ -99,24 +97,14 @@ def build():
     lathe('sconce',black,-.31,2.02,1.31,[(0,0),(.05,.0),(.055,.02),(.055,.03),(.02,.05)]); lathe('sconce.glass',mat('sconce','#fff0d8',.4,emit='#ffbe78',power=26),-.31,2.06,1.31,[(.035,0),(.045,.04),(.045,.16),(.03,.19),(0,.19)]); lathe('sconce.cap',black,-.31,2.25,1.31,[(.06,0),(.05,.03),(0,.05)])
     prop('outdoor_table_chair_set_01',.86,-.022,2.72,90,1.0); prop('garden_gnome',2.42,ground(2.42,-1.75)-.01,-1.80,-35,.72); prop('watering_can_metal_01',2.35,-.025,1.18,30,1.3); prop('garden_hose_wall_mounted_01',-.385,.62,-2.62,-90,.95); prop('planter_box_01',1.35,-.025,-1.92,0,.95); bush('flowers',leaf2,1.35,-1.92,.80,.30,.32,420,91,y=.36,leaf=.05)
     for i,x in enumerate((1.4,2.65,3.9)): box('step',stone,x,G+.012,-2.7,.72,.05,.80,yaw=r.uniform(-4,4),bevel=.012)
-    # --- fences: boards, and the hole where one section was
-    r=random.Random(11)
-    def fence(x0,z0,x1,z1,gap=None):
-        L=math.hypot(x1-x0,z1-z0); yaw=-math.degrees(math.atan2(z1-z0,x1-x0)); n=int(L/.145)
-        for i in range(n):
-            t=(i+.5)/n; x,z=x0+(x1-x0)*t,z0+(z1-z0)*t
-            if gap and gap[0]<x<gap[1]: continue
-            h=1.62+r.uniform(-.012,.012); box('board',cedar,x,G+h/2+.02,z,.136,h,.019,yaw=yaw,tilt=r.uniform(-.5,.5),bevel=.003,seg=1)
-        for y in (.22,1.30):
-            for a,b in (([x0,gap[0]],[gap[1],x1]) if gap else ([x0,x1],)): 
-                za,zb=(z0,z1) if z0!=z1 else (z0,z0); m=((a+b)/2,(za+zb)/2); box('rail',post,m[0],G+y+.09,m[1]-(.03 if z0==z1 else 0),math.hypot(b-a,zb-za),.085,.04,yaw=yaw,bevel=.004)
-        k=max(2,int(L/2.1)+1)
-        for i in range(k):
-            t=i/(k-1); x,z=x0+(x1-x0)*t,z0+(z1-z0)*t; box('fpost',post,x,G+.86,z-(.05 if z0==z1 else 0),.092,1.78,.092,bevel=.008); box('fcap',post,x,G+1.77,z-(.05 if z0==z1 else 0),.12,.025,.12,bevel=.008)
-    fence(-.45,5.2,10.02,5.2,gap=(4.50,6.62)); fence(-.45,3.08,-.45,5.15)
-    for x in (4.47,6.65): box('fpost',post,x,G+.86,5.15,.092,1.78,.092,bevel=.008); box('fcap',post,x,G+1.77,5.15,.12,.025,.12,bevel=.008)
+    # LakeFence builds the fixed border and liftable section together in Unity.
     P2=house(['Pool_fence_and_deck','Pool_surface'],paints,mats)
-    for q in P2: cut(q,lambda x,y,z:z>4.9 or (x>5.4 and z>4.6) or (abs(x-7.8)<.9 and 3.3<z<5.0 and False))
+    # Remove the superseded boundary screens, leaving the pool and deck beyond them.
+    def replaced(x,y,z):
+        return (z>4.9 or (x>5.4 and z>4.6) or
+                (abs(x-10)<.04 and z>=-5.24 and y>=-.101) or
+                (abs(z+5.2)<.025 and -.53<x<10.03 and y>=-.101))
+    for q in P2: cut(q,replaced)
     # --- neighbours, palms, the lake
     box('garage',stucco,7.7,1.6,7.1,4.0,3.4,2.8,bevel=.01); box('garage.door',shutter,7.7,1.16,5.66,3.0,2.5,.06); 
     for i in range(6): box('garage.line',steel,7.7,.32+i*.36,5.62,3.0,.012,.012,bevel=0)
@@ -168,39 +156,12 @@ def build():
         if 'palms' in q.name.lower(): cut(q,lambda x,y,z:y>1.7 or any(math.hypot(x-a,z-b)<.75 for a,b,c in PALMS))
     for i,(a,b,c) in enumerate(PALMS): palm('palm%d'%i,bark,leaf2 if i%2 else leaf,a,b,-.2,c,31+i,lean=.05+.03*(i%3))
     box('lake',water,31,-.40,-8,40,.02,70,bevel=0); box('shore',lawn,10.9,-.22,0,1.4,.22,22,bevel=.05); box('beyond',lawn,4,-.18,8.6,30,.1,6,bevel=0)
-    # --- playset
-    px,pz=7.55,-3.15; g=ground(px,pz)
-    for a in (-1,1):
-        for b in (-1,1): box('play.post',play2,px+a*.62,g+1.42,pz+b*.62,.095,2.90,.095,bevel=.01)
-    for i in range(9): box('play.floor',play,px,g+1.40,pz-.57+i*.1425,1.24,.032,.132,bevel=.004)
-    for b in (-1,1): box('play.beam',play,px,g+1.33,pz+b*.62,1.34,.11,.045); box('play.beam2',play2,px+b*.62,g+1.33,pz,.045,.11,1.34)
-    for y in (1.72,2.06): box('play.rail',play,px,g+y,pz-.64,1.28,.075,.032); box('play.rail2',play2,px+.64,g+y,pz,.032,.075,1.28); box('play.railw',play2,px-.64,g+y,pz-.36,.032,.075,.56)
-    for i in range(6): box('play.bar',play2,px+.64,g+1.73,pz-.5+i*.2,.022,.62,.05); box('play.bar',play2,px-.5+i*.2,g+1.73,pz-.64,.05,.62,.022)
-    for sgn in (-1,1):
-        for i in range(8):
-            q=box('play.roof',canvas if i%2 else canvas2,px-.70+i*.2,g+2.98,pz+sgn*.38,.2,.012,.96,bevel=0); q.rotation_euler=Euler((math.radians(36*sgn),0,0))
-    box('play.ridge',play,px,g+3.25,pz,1.62,.07,.07)
-    # ladder on the west side, slide to the north
-    for b in (-1,1): tube('play.stile',play2,[(px-1.02,g,pz+.32+b*.21),(px-.64,g+1.95,pz+.32+b*.21)],.030)
-    for i in range(5): t=(i+.7)/6.4; tube('play.rung',play2,[(px-1.02+.38*t,g+1.95*t,pz+.11),(px-1.02+.38*t,g+1.95*t,pz+.53)],.021)
-    pts=[(0,1.41),(.18,1.40),(.45,1.22),(1.0,.78),(1.55,.36),(1.95,.17),(2.25,.15)]; me=bpy.data.meshes.new('slide'); v=[];w=.26
-    ring=[(-w-.03,.16),(-w,.165),(-w,.0),(w,.0),(w,.165),(w+.03,.16),(w+.03,-.03),(-w-.03,-.03)]
-    fine=[(np.interp(t,np.linspace(0,1,len(pts)),[p[0] for p in pts]),np.interp(t,np.linspace(0,1,len(pts)),[p[1] for p in pts])) for t in np.linspace(0,1,28)]
-    for a,b in fine: v+=[P(px+q,g+b+h,pz+.62+a) for q,h in ring]
-    k=len(ring); f=[(i*k+j,i*k+(j+1)%k,(i+1)*k+(j+1)%k,(i+1)*k+j) for i in range(len(fine)-1) for j in range(k)]; me.from_pydata(v,[],f); me.update(); 
-    bm=bmesh.new(); bm.from_mesh(me); bmesh.ops.recalc_face_normals(bm,faces=bm.faces); bm.to_mesh(me); bm.free()
-    for p in me.polygons: p.use_smooth=True
-    me.set_sharp_from_angle(angle=math.radians(35)); obj('slide',me,slide)
-    # swings
-    x0,x1,zz=4.55,px-.62,pz-.45; box('swing.beam',play,(x0+x1)/2,g+2.28,zz,x1-x0+.2,.12,.09,bevel=.01)
-    for b in (-1,1): tube('swing.leg',play2,[(x0+.05,g+2.28,zz),(x0-.12,g-.02,zz+b*.85)],.045)
-    for cx in (5.15,6.05):
-        for b in (-1,1): tube('swing.rope',rope,[(cx+b*.19,g+2.22,zz),(cx+b*.20,g+.46,zz+.02)],.009,8)
-        box('swing.seat',seat,cx,g+.45,zz+.02,.46,.028,.17,bevel=.01)
     # --- planting
     k=0
     for x,z,w,h,d in ((.55,4.72,1.5,.95,.75),(2.0,4.78,1.5,1.12,.7),(3.35,4.74,1.35,.9,.72),(8.35,4.70,1.2,.85,.7),(9.55,4.55,1.0,1.15,.9),(9.55,2.2,.85,.7,1.3),(9.6,.2,.8,.6,1.3),(9.55,-2.0,.85,.75,1.3),(9.5,-4.4,1.1,1.0,1.1),(3.9,-4.95,1.5,.6,.6),(5.8,-4.98,1.5,.55,.55)):
-        k+=1; bush('bush',(leaf,leaf2,leaf3)[k%3],x,z,w,h,d,int(1500*w*max(h,.7)),k,leaf=.075)
+        k+=1
+        if (x,z)==(9.6,.2): continue  # Clear the lake opening without shifting subsequent seeds.
+        bush('bush',(leaf,leaf2,leaf3)[k%3],x,z,w,h,d,int(1500*w*max(h,.7)),k,leaf=.075)
     for x,z,s_ in ((2.95,4.05,.55),(8.95,3.65,.6),(9.1,-.95,.5),(8.9,-4.55,.7)): bush('mound',leaf2,x,z,s_,.42,s_,700,k+int(x*7),leaf=.055); k+=1
     # string lights: porch post to fence posts
     def string(a,b,sag,n):

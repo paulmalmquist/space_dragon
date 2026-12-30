@@ -8,7 +8,7 @@ namespace SpaceDragon.Traversal
     public static class HomeBlockData
     {
         public const string WorldId = "home-block-v001";
-        public const string SourceFingerprint = "fa9a6474ccf2a2e0895abe25c9a03d9f3d759c4d4846783ceb54cba9aa39ab11";
+        public const string SourceFingerprint = "28b31df9cd11f5f016770e9ef1a71be6d8f6740470867fb16e875202bf4a9282";
 
         public static TraversalWorld Create()
         {
@@ -66,11 +66,11 @@ namespace SpaceDragon.Traversal
                     new Solid { id = "south-house-roof-b", kind = "roof", minX = -16.6, maxX = -1.4, minZ = -17.0, maxZ = -11.4, minY = 2.5648, maxY = 4.9, hasSlope = true, slopeAlongX = false, slopeAtMin = 4.9, slopeAtMax = 2.7048 },
                     new Solid { id = "patio", kind = "floor", minX = -0.5, maxX = 2.7, minZ = -4.0, maxZ = 4.0, minY = -0.2, maxY = 0.06 },
                     new Solid { id = "pod", kind = "prop", minX = 2.65, maxX = 4.35, minZ = -0.85, maxZ = 0.85, minY = 0.0, maxY = 2.2 },
-                    new Solid { id = "yard-north", kind = "fence", minX = -0.4, maxX = 10.1, minZ = 5.1, maxZ = 5.3, minY = 0.0, maxY = 1.4 },
-                    new Solid { id = "yard-south", kind = "fence", minX = -0.6, maxX = 10.1, minZ = -5.3, maxZ = -5.1, minY = 0.0, maxY = 1.4 },
-                    new Solid { id = "yard-east-north", kind = "fence", minX = 9.9, maxX = 10.1, minZ = 1.2, maxZ = 5.3, minY = 0.0, maxY = 1.4 },
-                    new Solid { id = "yard-east-south", kind = "fence", minX = 9.9, maxX = 10.1, minZ = -5.3, maxZ = -0.4, minY = 0.0, maxY = 1.4 },
-                    new Solid { id = "yard-west-south", kind = "fence", minX = -0.6, maxX = -0.4, minZ = -5.3, maxZ = -3.1, minY = 0.0, maxY = 1.4 },
+                    new Solid { id = "yard-north", kind = "fence", minX = -0.4, maxX = 10.1, minZ = 5.1, maxZ = 5.3, minY = 0.0, maxY = 1.8288 },
+                    new Solid { id = "yard-south", kind = "fence", minX = -0.6, maxX = 10.1, minZ = -5.3, maxZ = -5.1, minY = 0.0, maxY = 1.8288 },
+                    new Solid { id = "yard-east-north", kind = "fence", minX = 9.9, maxX = 10.1, minZ = 1.2, maxZ = 5.3, minY = 0.0, maxY = 1.8288 },
+                    new Solid { id = "yard-east-south", kind = "fence", minX = 9.9, maxX = 10.1, minZ = -5.3, maxZ = -0.4, minY = 0.0, maxY = 1.8288 },
+                    new Solid { id = "yard-west-south", kind = "fence", minX = -0.6, maxX = -0.4, minZ = -5.3, maxZ = -3.1, minY = 0.0, maxY = 1.8288 },
                     new Solid { id = "garage", kind = "block", minX = 5.7, maxX = 9.7, minZ = 5.7, maxZ = 8.5, minY = 0.0, maxY = 3.3 },
                     new Solid { id = "trampoline-step", kind = "prop", minX = 6.05, maxX = 6.6, minZ = 2.7, maxZ = 3.5, minY = 0.0, maxY = 0.34 },
                     new Solid { id = "trampoline", kind = "prop", minX = 6.6, maxX = 8.8, minZ = 2.0, maxZ = 4.2, minY = 0.3, maxY = 0.68, bounce = 13.5 },

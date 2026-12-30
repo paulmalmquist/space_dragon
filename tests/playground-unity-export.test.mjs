@@ -19,7 +19,9 @@ test("committed Luke's Playground C# matches the TypeScript source", async () =>
   const level = await readFile(`${core}/LukePlaygroundData.cs`, 'utf8');
   assert.match(level, /auto-generated/);
   assert.ok(level.includes(`SourceFingerprint = "${result.sourceFingerprint}"`));
-  for (const id of ['playset-ramp', 'playset-deck', 'playset-slide', 'playset-bars', 'playset-mast', 'spark-13', 'spark-14']) assert.ok(level.includes(`"${id}"`), id);
+  assert.doesNotMatch(level, /playset/i);
+  assert.equal(level.split('\n').filter(line => line.includes('kind = "fence"') && line.includes('maxY = 1.8288')).length, 5);
+  for (const id of ['south-lawn-sparks', 'east-fence-stop', 'lake-gate-walk', 'door-gate-dock-swing', 'spark-13', 'spark-14']) assert.ok(level.includes(`"${id}"`), id);
   const scenery = await readFile(`${core}/HomeBlockScenery.cs`, 'utf8');
   for (const name of ['Houses', 'BackdropHouses', 'Lamps', 'Poles', 'Pilings', 'Palms', 'Trees', 'Cars', 'Fences', 'Hedges', 'RoofMasts']) assert.ok(scenery.includes(`[] ${name} =`), name);
   const motion = await readFile(`${core}/PersonMotionData.cs`, 'utf8');

@@ -2,6 +2,7 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using SpaceDragon.Family;
 
 namespace SpaceDragon.FirstContact
 {
@@ -15,7 +16,9 @@ namespace SpaceDragon.FirstContact
 
         private void BuildYard()
         {
-            fence = props.Make("fence", stage);
+            var white = paint.Flat("White vinyl", LakeFence.White, .32f);
+            LakeFence.Place(yard.root, paint.Keep(LakeFence.Border(true)), white).localPosition = Vector3.up * Lawn;
+            fence = LakeFence.Place(yard.root, paint.Keep(LakeFence.LiftPanel()), white);
             pod = new GameObject("Story.pod").transform; pod.SetParent(stage, false); pod.position = Landing;
             props.Make("bowl", pod, out bowlPaint);
             for (int i = 0; i < 6; i++) { petals[i] = props.Make("petal", pod, out petalPaint); petals[i].localRotation = Quaternion.Euler(0, i * 60, 0); }
@@ -27,12 +30,12 @@ namespace SpaceDragon.FirstContact
         private void SetFence(float tilt)
         {
             fenceTilt = tilt;
-            fence.SetPositionAndRotation(new Vector3(5.56f, -.08f, 5.17f), Quaternion.Euler(-(90 - tilt), 0, 0));
+            fence.SetPositionAndRotation(new Vector3(LakeFence.LiftX, Lawn, LakeFence.North), Quaternion.Euler(-(90 - tilt), 0, 0));
         }
-        private Vector3 FenceEdge(float across, float up = 1.62f)
+        private Vector3 FenceEdge(float across, float up = LakeFence.Height)
         {
             float a = fenceTilt * Mathf.Deg2Rad;
-            return new Vector3(5.56f + across, -.08f + up * Mathf.Sin(a), 5.17f - up * Mathf.Cos(a));
+            return new Vector3(LakeFence.LiftX + across, Lawn + up * Mathf.Sin(a), LakeFence.North - up * Mathf.Cos(a));
         }
 
         private void SetPod(float open)
@@ -312,7 +315,7 @@ namespace SpaceDragon.FirstContact
             void Grab(float t)
             {
                 float bend = Mathf.Clamp01(1 - t * 1.6f);
-                paul.left.To(FenceEdge(-.84f, 1.60f) + new Vector3(0, -.035f, -.03f)); paul.right.To(FenceEdge(-.42f, 1.60f) + new Vector3(0, -.035f, -.03f));
+                paul.left.To(FenceEdge(-.84f) + new Vector3(0, -.035f, -.03f)); paul.right.To(FenceEdge(-.42f) + new Vector3(0, -.035f, -.03f));
                 paul.left.speed = paul.right.speed = 4;
                 var fingers = Quaternion.Euler(-(90 - fenceTilt), 0, 0) * new Vector3(0, -.75f, .65f); var palm = Vector3.Slerp(Vector3.up, Vector3.forward, t);
                 paul.left.hand = paul.HandTurn(true, (Vector3.forward + Vector3.up * .5f * t).normalized, palm); paul.right.hand = paul.HandTurn(false, (Vector3.forward + Vector3.up * .5f * t).normalized, palm);

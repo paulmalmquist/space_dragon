@@ -7,7 +7,7 @@ namespace SpaceDragon.Traversal
     /// <summary>What stands on the practice block, for drawing only. Collision never reads this.</summary>
     public static class HomeBlockScenery
     {
-        public const double RoofThickness = 0.14, HomeFloor = 0.15, FenceHeight = 1.4, ShoreX = 17.0;
+        public const double RoofThickness = 0.14, HomeFloor = 0.15, FenceHeight = 1.8288, ShoreX = 17.0;
         public static readonly HouseSpec[] Houses =
         {
             new HouseSpec { id = "home", minX = -17.5, maxX = -0.5, minZ = -3.0, maxZ = 9.0, wall = 2.8, ridge = 5.1, overhang = 0.6, palette = "home", ridgeAlongX = true, home = true },
@@ -67,11 +67,11 @@ namespace SpaceDragon.Traversal
         };
         public static readonly RectSpec[] Fences =
         {
-            new RectSpec { id = "yard-north", minX = -0.4, maxX = 10.1, minZ = 5.1, maxZ = 5.3, height = 1.4 },
-            new RectSpec { id = "yard-south", minX = -0.6, maxX = 10.1, minZ = -5.3, maxZ = -5.1, height = 1.4 },
-            new RectSpec { id = "yard-east-north", minX = 9.9, maxX = 10.1, minZ = 1.2, maxZ = 5.3, height = 1.4 },
-            new RectSpec { id = "yard-east-south", minX = 9.9, maxX = 10.1, minZ = -5.3, maxZ = -0.4, height = 1.4 },
-            new RectSpec { id = "yard-west-south", minX = -0.6, maxX = -0.4, minZ = -5.3, maxZ = -3.1, height = 1.4 },
+            new RectSpec { id = "yard-north", minX = -0.4, maxX = 10.1, minZ = 5.1, maxZ = 5.3, height = 1.8288 },
+            new RectSpec { id = "yard-south", minX = -0.6, maxX = 10.1, minZ = -5.3, maxZ = -5.1, height = 1.8288 },
+            new RectSpec { id = "yard-east-north", minX = 9.9, maxX = 10.1, minZ = 1.2, maxZ = 5.3, height = 1.8288 },
+            new RectSpec { id = "yard-east-south", minX = 9.9, maxX = 10.1, minZ = -5.3, maxZ = -0.4, height = 1.8288 },
+            new RectSpec { id = "yard-west-south", minX = -0.6, maxX = -0.4, minZ = -5.3, maxZ = -3.1, height = 1.8288 },
         };
         public static readonly RectSpec[] Hedges =
         {
