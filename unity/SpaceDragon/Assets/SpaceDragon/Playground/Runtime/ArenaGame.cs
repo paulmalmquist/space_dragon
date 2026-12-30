@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using SpaceDragon.Traversal;
+using SpaceDragon.Family;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.Rendering;
@@ -13,7 +14,7 @@ namespace SpaceDragon.Playground
     {
         public Material shell, dark, mower, drone, pip, pipSpent, gem, gemTaken, lane, target, quiet, wrap, star, beam;
         public Material eyeCalm, eyeCurious, eyeAlert, eyeHeld, eyeOff, fanCalm, fanCurious, fanAlert;
-        /// <summary>The red glowing trim of the sidekick's black placeholder armour. Left empty by scenes generated before he existed; the alert red stands in.</summary>
+        /// <summary>The red glowing trim of Paul's sword. Left empty by scenes generated before he existed; the alert red stands in.</summary>
         public Material sidekick;
         public Mesh diamond;
     }
@@ -83,16 +84,15 @@ namespace SpaceDragon.Playground
         private Transform[] dizzyStars = Array.Empty<Transform>();
         private LineRenderer targetRing, quietRing, catchBeam;
 
-        /// <summary>The sidekick as a placeholder figure built from primitives. Not a likeness of anyone.</summary>
+        /// <summary>The suited family actor and the arena markers around them.</summary>
         private sealed class SidekickView
         {
-            public Transform root, body, head;
-            public Transform[] shoulders = new Transform[2], elbows = new Transform[2], hips = new Transform[2], knees = new Transform[2];
-            public Transform hand, arrow;
+            public Transform root, arrow;
+            public ArenaSidekick figure;
             public LineRenderer ring, beam;
+            public readonly LineRenderer[] boost = new LineRenderer[2];
             public Transform[] stars = Array.Empty<Transform>();
             public LineRenderer[] diveRings = Array.Empty<LineRenderer>(), webs = Array.Empty<LineRenderer>();
-            public float stride, gait, ready, toss, stun, rest, wait;
         }
         private SidekickView dad;
         private float oopLook;
@@ -139,6 +139,7 @@ namespace SpaceDragon.Playground
         private void Start()
         {
             if (store == null) store = new PlaygroundPlayerPrefsStore();
+            PlaygroundNight.LightCast(true);
             LoadSave();
             BuildVisuals();
             BuildSounds();
@@ -149,6 +150,7 @@ namespace SpaceDragon.Playground
 
         private void OnDestroy()
         {
+            dad?.figure?.Dispose();
             if (initialized) SaveNow();
             // Restore only values still owned here; never overwrite a later change.
             if (ownsPipeline)
@@ -495,65 +497,29 @@ namespace SpaceDragon.Playground
             return line;
         }
 
-        /// <summary>
-        /// A helmeted adult about 1.85 m tall, with jointed arms and legs: black armour with red glowing trim, a sheathed
-        /// katana on his back and an emitter in each hand (owner, SD-092). A placeholder for Dad, not a suit design.
-        /// The sword and the emitters are for show: no rule reads them.
-        /// </summary>
+        /// <summary>The fitted suit, sword and emitters are presentation only.</summary>
         private SidekickView BuildSidekick(Transform parent)
         {
             var view = new SidekickView();
-            var armour = art.dark;
-            var trim = session.WithMaria ? art.eyeCalm : art.sidekick != null ? art.sidekick : art.eyeAlert;
-            view.root = new GameObject("Sidekick").transform;
-            view.root.SetParent(parent, false);
-            view.body = Pivot("body", view.root, Vector3.zero);
-            var hipsNode = Pivot("hips", view.body, new Vector3(0, 1.02f, 0));
-            Part(PrimitiveType.Capsule, "pelvis", hipsNode, art.dark, new Vector3(0, 0.03f, 0), new Vector3(0.34f, 0.17f, 0.3f));
-            Part(PrimitiveType.Capsule, "waist", hipsNode, art.dark, new Vector3(0, 0.24f, 0), new Vector3(0.34f, 0.21f, 0.3f));
-            Part(PrimitiveType.Cylinder, "belt-trim", hipsNode, trim, new Vector3(0, 0.12f, 0), new Vector3(0.375f, 0.012f, 0.335f), false);
-            var chest = Pivot("chest", hipsNode, new Vector3(0, 0.42f, 0));
-            Part(PrimitiveType.Sphere, "plate", chest, armour, new Vector3(0, 0.08f, 0.01f), new Vector3(0.54f, 0.42f, 0.34f));
-            Part(PrimitiveType.Sphere, "light", chest, trim, new Vector3(0, 0.11f, 0.165f), new Vector3(0.13f, 0.13f, 0.05f), false);
-            Part(PrimitiveType.Cube, "chest-trim-left", chest, trim, new Vector3(-0.13f, 0.07f, 0.158f), new Vector3(0.016f, 0.22f, 0.014f), false);
-            Part(PrimitiveType.Cube, "chest-trim-right", chest, trim, new Vector3(0.13f, 0.07f, 0.158f), new Vector3(0.016f, 0.22f, 0.014f), false);
-            // A sheathed katana slung across the back, grip over the right shoulder. A straight stand-in.
-            var sword = Pivot("katana", chest, new Vector3(0.02f, 0.06f, -0.2f));
-            sword.gameObject.SetActive(!session.WithMaria);
-            sword.localRotation = Quaternion.Euler(0, 0, -34.4f);
-            Part(PrimitiveType.Cube, "scabbard", sword, art.dark, new Vector3(0, -0.12f, 0), new Vector3(0.046f, 0.62f, 0.03f));
-            Part(PrimitiveType.Cylinder, "guard", sword, art.dark, new Vector3(0, 0.2f, 0), new Vector3(0.09f, 0.009f, 0.074f));
-            Part(PrimitiveType.Capsule, "grip", sword, art.dark, new Vector3(0, 0.335f, 0), new Vector3(0.042f, 0.125f, 0.042f));
-            Part(PrimitiveType.Cube, "scabbard-trim", sword, trim, new Vector3(0, -0.12f, -0.018f), new Vector3(0.01f, 0.56f, 0.008f), false);
-            Part(PrimitiveType.Sphere, "pommel", sword, trim, new Vector3(0, 0.468f, 0), Vector3.one * 0.04f, false);
-            view.head = Pivot("head", chest, new Vector3(0, 0.33f, 0.01f));
-            Part(PrimitiveType.Sphere, "helmet", view.head, art.dark, new Vector3(0, 0.03f, 0), new Vector3(0.29f, 0.31f, 0.3f));
-            // A dark visor: there is no face under it.
-            Part(PrimitiveType.Sphere, "visor", view.head, art.eyeOff, new Vector3(0, 0.03f, 0.09f), new Vector3(0.23f, 0.12f, 0.13f), false);
-            Part(PrimitiveType.Cube, "visor-trim", view.head, trim, new Vector3(0, 0.04f, 0.146f), new Vector3(0.13f, 0.016f, 0.02f), false);
-            for (int index = 0; index < 2; index++)
+            view.root = Pivot("Sidekick", parent, Vector3.zero);
+            var member = session.WithMaria ? FamilyMember.Maria : FamilyMember.Paul;
+            view.figure = new ArenaSidekick(view.root, member, art.dark);
+            foreach (var palm in view.figure.Emitters)
             {
-                float side = index == 0 ? -1 : 1;
-                view.shoulders[index] = Pivot("shoulder", chest, new Vector3(side * 0.27f, 0.2f, 0));
-                Part(PrimitiveType.Sphere, "pad", view.shoulders[index], armour, Vector3.zero, new Vector3(0.27f, 0.21f, 0.26f));
-                Part(PrimitiveType.Cylinder, "pad-trim", view.shoulders[index], trim, Vector3.zero, new Vector3(0.288f, 0.008f, 0.278f), false);
-                Part(PrimitiveType.Capsule, "upper-arm", view.shoulders[index], art.dark, new Vector3(0, -0.16f, 0), new Vector3(0.16f, 0.18f, 0.16f));
-                Part(PrimitiveType.Cylinder, "arm-trim", view.shoulders[index], trim, new Vector3(0, -0.3f, 0), new Vector3(0.185f, 0.011f, 0.185f), false);
-                view.elbows[index] = Pivot("elbow", view.shoulders[index], new Vector3(0, -0.33f, 0));
-                Part(PrimitiveType.Capsule, "forearm", view.elbows[index], armour, new Vector3(0, -0.15f, 0), new Vector3(0.13f, 0.17f, 0.13f));
-                var fist = Part(PrimitiveType.Sphere, "fist", view.elbows[index], armour, new Vector3(0, -0.34f, 0), Vector3.one * 0.14f);
-                if (index == 1) view.hand = fist;
-                Part(PrimitiveType.Cube, "forearm-trim", view.elbows[index], trim, new Vector3(side * 0.055f, -0.22f, 0.02f), new Vector3(0.035f, 0.035f, 0.06f), false);
-                // The emitter in the hand: it faces whatever the arm points at, and the stun leaves from here.
-                Part(PrimitiveType.Sphere, "emitter", view.elbows[index], trim, new Vector3(0, -0.408f, 0), new Vector3(0.08f, 0.03f, 0.08f), false);
-                view.hips[index] = Pivot("hip", hipsNode, new Vector3(side * 0.12f, -0.02f, 0));
-                Part(PrimitiveType.Capsule, "thigh", view.hips[index], art.dark, new Vector3(0, -0.24f, 0), new Vector3(0.2f, 0.27f, 0.2f));
-                Part(PrimitiveType.Cylinder, "thigh-trim", view.hips[index], trim, new Vector3(0, -0.42f, 0), new Vector3(0.225f, 0.012f, 0.225f), false);
-                view.knees[index] = Pivot("knee", view.hips[index], new Vector3(0, -0.49f, 0));
-                Part(PrimitiveType.Capsule, "shin", view.knees[index], armour, new Vector3(0, -0.23f, 0), new Vector3(0.15f, 0.25f, 0.15f));
-                Part(PrimitiveType.Cube, "boot", view.knees[index], art.dark, new Vector3(0, -0.475f, 0.06f), new Vector3(0.135f, 0.11f, 0.31f));
-                Part(PrimitiveType.Cube, "shin-trim", view.knees[index], trim, new Vector3(0, -0.16f, 0.074f), new Vector3(0.016f, 0.2f, 0.014f), false);
-                Part(PrimitiveType.Cube, "sole-trim", view.knees[index], trim, new Vector3(0, -0.53f, 0.06f), new Vector3(0.12f, 0.022f, 0.28f), false);
+                Part(PrimitiveType.Cylinder, "emitter rim", palm, art.dark, Vector3.zero, new Vector3(.074f, .008f, .074f));
+                Part(PrimitiveType.Cylinder, "emitter", palm, view.figure.Glow, Vector3.up * .009f, new Vector3(.051f, .003f, .051f), false);
+            }
+            if (member == FamilyMember.Paul)
+            {
+                var trim = art.sidekick != null ? art.sidekick : view.figure.Glow;
+                var chest = view.figure.SwordMount;
+                var sword = Pivot("katana", chest, new Vector3(0.02f, 0.06f, -0.2f));
+                sword.localRotation = Quaternion.Euler(0, 0, -34.4f);
+                Part(PrimitiveType.Cube, "scabbard", sword, art.dark, new Vector3(0, -0.12f, 0), new Vector3(0.046f, 0.62f, 0.03f));
+                Part(PrimitiveType.Cylinder, "guard", sword, art.dark, new Vector3(0, 0.2f, 0), new Vector3(0.09f, 0.009f, 0.074f));
+                Part(PrimitiveType.Capsule, "grip", sword, art.dark, new Vector3(0, 0.335f, 0), new Vector3(0.042f, 0.125f, 0.042f));
+                Part(PrimitiveType.Cube, "scabbard-trim", sword, trim, new Vector3(0, -0.12f, -0.018f), new Vector3(0.01f, 0.56f, 0.008f), false);
+                Part(PrimitiveType.Sphere, "pommel", sword, trim, new Vector3(0, 0.468f, 0), Vector3.one * 0.04f, false);
             }
             // The ring to stand in for a throw, and a marker over his head when the throw is on offer.
             view.ring = Circle("Sidekick.ring", parent, (float)layout.rules.oopReach, 0.07f, art.star);
@@ -562,6 +528,13 @@ namespace SpaceDragon.Playground
             view.arrow = Gem("Sidekick.arrow", parent, art.star, 0.3f, out _);
             view.arrow.gameObject.SetActive(false);
             view.beam = Line("Sidekick.stun", parent, 0.1f, art.beam);
+            for (int i = 0; i < view.boost.Length; i++)
+            {
+                var plume = view.boost[i] = Line("Sidekick.lift." + i, view.root, .05f, view.figure.Glow);
+                plume.positionCount = 13;
+                plume.widthCurve = new AnimationCurve(new Keyframe(0, .38f), new Keyframe(.36f, 1), new Keyframe(1, .06f));
+                plume.numCapVertices = 3;
+            }
             view.stars = new Transform[3];
             for (int index = 0; index < view.stars.Length; index++) { view.stars[index] = Gem("Stun." + index, parent, art.star, 0.1f, out _); view.stars[index].gameObject.SetActive(false); }
             int count = layout.rules.diveCount;
@@ -767,6 +740,7 @@ namespace SpaceDragon.Playground
                     dizzy = state.bonk > 0 ? 1 : 0, lifted = lifted, hasReach = anchor == null && hasReach, reach = reachPoint,
                 }, seconds, snap);
             }
+            PresentBoost(state.sidekick);
             UpdateCamera(position, seconds, snap);
             if (tether != null)
             {
@@ -873,6 +847,37 @@ namespace SpaceDragon.Playground
 
         private static void Show(GameObject item, bool visible) { if (item.activeSelf != visible) item.SetActive(visible); }
 
+        // Luke may call from anywhere inside the ring. Show the impulse leaving
+        // the palms and rolling under his boots, then let the trailing edge go.
+        // Read the latest pose of both actors without steering either of them.
+        private void PresentBoost(SidekickState buddy)
+        {
+            if (dad == null) return;
+            float age = (float)(layout.rules.tossPose - buddy.timer);
+            bool lifting = buddy.present && buddy.mode == SidekickMode.Toss && avatar != null && age < .31f;
+            for (int i = 0; i < dad.boost.Length; i++)
+            {
+                var plume = dad.boost[i];
+                if (plume.enabled != lifting) plume.enabled = lifting;
+                if (!lifting) continue;
+                var palm = dad.figure.Emitters[i];
+                var from = palm.position;
+                var to = avatar.BootPosition(i == 0) - Vector3.up * .048f;
+                var bow = dad.root.right * (i == 0 ? -.14f : .14f);
+                var first = from + dad.root.forward * .32f + bow + palm.up * .12f;
+                var last = to - Vector3.up * Mathf.Min(.5f, Mathf.Max(0, to.y - .15f)) + bow;
+                float lead = Mathf.Clamp01((age + .012f) / .055f);
+                float tail = Mathf.SmoothStep(0, 1, (age - .13f) / .18f);
+                plume.widthMultiplier = .078f * lead * (1 - tail);
+                for (int k = 0; k < plume.positionCount; k++)
+                {
+                    float t = Mathf.Lerp(tail, lead, (float)k / (plume.positionCount - 1));
+                    float u = 1 - t;
+                    plume.SetPosition(k, u*u*u*from + 3*u*u*t*first + 3*u*t*t*last + t*t*t*to);
+                }
+            }
+        }
+
         /// <summary>The sidekick, the ring to stand in, his stun, and what an alley-oop is about to land on.</summary>
         private void PresentSidekick(ArenaState state, ArenaState before, float alpha, float seconds, bool snap, Vector3 lukePosition)
         {
@@ -896,7 +901,8 @@ namespace SpaceDragon.Playground
                 float dx = (float)(buddy.x - was.x), dz = (float)(buddy.z - was.z);
                 float speed = hopped ? 0 : Mathf.Sqrt(dx * dx + dz * dz) / (float)TraversalTuning.Step;
                 dad.root.SetPositionAndRotation(new Vector3(x, 0, z), Quaternion.Euler(0, yaw * Mathf.Rad2Deg, 0));
-                PoseSidekick(buddy.mode, speed, seconds, snap || hopped);
+                Vector3? targetPoint = aimedAt == null ? (Vector3?)null : aimedAt.root.position + Vector3.up * ((float)aimedAt.profile.height * .55f);
+                dad.figure.Present(buddy.mode, speed, clock, seconds, hopped, lukePosition, targetPoint);
                 if (listening) dad.ring.transform.position = new Vector3(x, 0.05f, z);
                 if (offered)
                 {
@@ -905,8 +911,8 @@ namespace SpaceDragon.Playground
                 }
                 if (aimedAt != null)
                 {
-                    dad.beam.SetPosition(0, dad.hand.position);
-                    dad.beam.SetPosition(1, aimedAt.root.position + Vector3.up * ((float)aimedAt.profile.height * 0.55f));
+                    dad.beam.SetPosition(0, dad.figure.Emitters[1].position);
+                    dad.beam.SetPosition(1, targetPoint.Value);
                 }
             }
             // Dizzy stars circle a stunned robot until it wears off.
@@ -937,40 +943,6 @@ namespace SpaceDragon.Playground
                 ring.localScale = Vector3.one * size;
                 if (web) { dad.webs[index].SetPosition(0, avatar.GripPosition); dad.webs[index].SetPosition(1, centre); }
             }
-        }
-
-        /// <summary>Procedural poses: a walk, cupped hands, arms flung up, one arm out, hands on knees, arms folded.</summary>
-        private void PoseSidekick(SidekickMode mode, float speed, float seconds, bool snap)
-        {
-            float rate = snap ? 1 : 1 - Mathf.Exp(-12 * seconds);
-            dad.ready = Mathf.Lerp(dad.ready, mode == SidekickMode.Ready ? 1 : 0, rate);
-            dad.toss = Mathf.Lerp(dad.toss, mode == SidekickMode.Toss ? 1 : 0, snap ? 1 : 1 - Mathf.Exp(-26 * seconds));
-            dad.stun = Mathf.Lerp(dad.stun, mode == SidekickMode.Stun ? 1 : 0, rate);
-            dad.rest = Mathf.Lerp(dad.rest, mode == SidekickMode.Rest ? 1 : 0, rate);
-            dad.wait = Mathf.Lerp(dad.wait, mode == SidekickMode.Wait ? 1 : 0, rate);
-            dad.gait = Mathf.Lerp(dad.gait, Mathf.Clamp01(speed / 6.5f), rate);
-            dad.stride += speed * seconds / (0.78f + 0.34f * dad.gait) * Mathf.PI;
-            float s = Mathf.Sin(dad.stride), c = Mathf.Cos(dad.stride), run = dad.gait;
-            float posed = Mathf.Clamp01(dad.ready + dad.toss + dad.stun + dad.rest + dad.wait);
-            float crouch = dad.ready * 0.16f + dad.rest * 0.1f - dad.toss * 0.05f;
-            const float Deg = Mathf.Rad2Deg;
-            dad.body.localPosition = new Vector3(0, Mathf.Abs(s) * 0.05f * run - crouch, 0);
-            dad.body.localRotation = Quaternion.Euler((run * 0.2f + dad.ready * 0.16f + dad.rest * 0.44f - dad.toss * 0.2f) * Deg, dad.stun * -0.3f * Deg, 0);
-            for (int index = 0; index < 2; index++)
-            {
-                float side = index == 0 ? -1 : 1;
-                bool right = index == 1;
-                float lift = Mathf.Max(0, side * c);
-                dad.hips[index].localRotation = Quaternion.Euler((-side * s * (0.5f + 0.4f * run) * run * (1 - posed) - crouch * 2.2f - dad.rest * 0.35f + dad.toss * 0.1f) * Deg, 0, 0);
-                dad.knees[index].localRotation = Quaternion.Euler((lift * (0.5f + 0.7f * run) * run * (1 - posed) + crouch * 4.2f + dad.rest * 0.2f + 0.04f) * Deg, 0, 0);
-                float pump = side * s * (0.45f + 0.5f * run) * run * (1 - posed);
-                float shoulderX = pump + dad.ready * -0.62f + dad.toss * -2.85f + dad.stun * (right ? -1.5f : 0.25f) + dad.rest * -0.5f + dad.wait * -0.55f;
-                float shoulderZ = side * (0.1f - dad.ready * 0.36f - dad.toss * 0.12f + dad.stun * (right ? -0.08f : 0.12f) + dad.rest * 0.02f - dad.wait * 0.5f);
-                dad.shoulders[index].localRotation = Quaternion.Euler(shoulderX * Deg, 0, shoulderZ * Deg);
-                float elbowX = -(0.2f + run * 0.9f) * (1 - posed) + dad.ready * -1.05f + dad.toss * -0.12f + dad.stun * (right ? -0.04f : -0.5f) + dad.rest * -0.12f + dad.wait * -1.9f;
-                dad.elbows[index].localRotation = Quaternion.Euler(elbowX * Deg, 0, 0);
-            }
-            dad.head.localRotation = Quaternion.Euler((dad.ready * -0.2f + dad.rest * -0.3f + dad.toss * -0.45f) * Deg, dad.wait * Mathf.Sin(clock * 0.7f) * 0.5f * Deg, 0);
         }
 
         /// <summary>The same damped chase camera as the playground, framed a little wider to show the floor around Luke.</summary>

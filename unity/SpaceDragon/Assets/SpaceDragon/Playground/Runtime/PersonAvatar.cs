@@ -110,6 +110,13 @@ namespace SpaceDragon.Playground
         public Vector3 GripPosition => luke != null ? luke.Grip.position
             : grip != null ? grip.position : transform.position + Vector3.up * 1.2f;
 
+        // Rocket Toss draws to the boots of the posed actor, including the tuck.
+        internal Vector3 BootPosition(bool left)
+        {
+            var foot = luke != null ? (left ? luke.LeftFoot : luke.RightFoot) : (left ? leftAnkle : rightAnkle);
+            return foot != null ? foot.position : transform.position;
+        }
+
         /// <summary>A short smile, for example after collecting a practice spark.</summary>
         public void Celebrate() { joy = 1.6f; }
 
@@ -211,7 +218,7 @@ namespace SpaceDragon.Playground
         private sealed class LukePose : IDisposable
         {
             private readonly FamilyCivilian Actor;
-            public readonly Transform Grip;
+            public readonly Transform Grip, LeftFoot, RightFoot;
             public float Time;
 
             private readonly List<SkinnedMeshRenderer> hidden = new List<SkinnedMeshRenderer>();
@@ -233,6 +240,8 @@ namespace SpaceDragon.Playground
                     head = Actor.Bone("Head");
                     leftEye = Actor.Bone("LEye");
                     rightEye = Actor.Bone("REye");
+                    LeftFoot = Actor.Bone("L Foot");
+                    RightFoot = Actor.Bone("R Foot");
                     Grip = Actor.Bone(PersonMotionData.GripBone.Substring("Bip01 ".Length));
                     headAxes = Quaternion.Inverse(head.rotation) * body.rotation;
 
@@ -268,11 +277,8 @@ namespace SpaceDragon.Playground
                     target[i].rotation = source[i].rotation * offset[i];
 
                 var rhythm = FamilyMember.Luke.Motion;
-                float age = rhythm.BlinkAge(Time);
-                float left = FamilyMotion.Lid(age), right = FamilyMotion.Lid(age - .009f);
-                float open = FamilyMotion.Openness(left, right);
-                Actor.Shape("blinkL", left);
-                Actor.Shape("blinkR", right);
+                Actor.Blink(Time);
+                float open = Actor.EyeOpenness;
                 Actor.Shape("wide", awe * .6f * open);
                 Actor.Shape("browUp", awe * .45f);
                 Actor.Shape("smile", smile);
@@ -280,7 +286,7 @@ namespace SpaceDragon.Playground
                 Actor.Shape("squint", FamilyMotion.Squint(open, awe * .6f, .2f * dizzy, smile));
 
                 // Look at the actual point of interest after the head has turned.
-                var aim = new Vector2(.23f * Mathf.Sin(Time * 1.6f + rhythm.Phase), .03f);
+                var aim = rhythm.RestingGaze(Time);
                 if (frame.hasReach || frame.hasAnchor || frame.hasFocus)
                 {
                     var point = frame.hasReach ? frame.reach : frame.hasAnchor ? frame.anchor : frame.focus;

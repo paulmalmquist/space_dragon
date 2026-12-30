@@ -15,6 +15,7 @@ namespace SpaceDragon.TownDrive.Runtime
         readonly Transform root, actor, parcels;
         readonly Transform[] sites = new Transform[4];
         readonly Figure[] kids = new Figure[3];
+        readonly Dictionary<FamilyMember, Figure> cast = new Dictionary<FamilyMember, Figure>();
         Figure carrier;
         readonly TownDriveAfternoonAudio guide;
         readonly Dictionary<int, Material> paint = new Dictionary<int, Material>();
@@ -67,10 +68,29 @@ namespace SpaceDragon.TownDrive.Runtime
                 site.gameObject.SetActive(false);
             }
             actor = Group(root, "Passengers", Vector3.zero);
+            // Decode the shared actors and motion while the route loads. Doing
+            // this at the curb used to freeze the first step out of school.
+            try
+            {
+                Prepare(FamilyMember.Maria);
+                foreach (var stop in DrivePrologue.DefaultPlan())
+                    foreach (var id in stop.riders) Prepare(FamilyMember.ById[id]);
+            }
+            catch { Dispose(); throw; }
             parcels = Group(actor, "Trunk load", Vector3.zero);
             for (int side = -1; side <= 1; side += 2)
             {
-                Part(parcels, 0xC69A68, side*.2f, 0, 0, .33f,.4f,.21f);
+                var bag = Part(parcels, 0xC69A68, side*.2f, 0, 0, .33f,.4f,.21f);
+                // Attach the handles to the package so they follow the
+                // handoff into the hatch, including the flatter cartons.
+                var handle = Group(bag, "Carry loop", Vector3.zero);
+                handle.localScale = new Vector3(1/.33f, 1/.4f, 1/.21f);
+                for (int end = -1; end <= 1; end += 2)
+                {
+                    var tie = Part(handle,0x75432B, end*.068f,.195f,-.124f, .019f,.124f,.012f);
+                    tie.localRotation = Quaternion.Euler(-21,0,0);
+                }
+                Part(handle,0x75432B, 0,.25f,-.145f, .153f,.022f,.023f);
                 Part(parcels, Leaf, side*.2f, .21f, 0, .26f,.22f,.18f,true);
                 Part(parcels, 0xD64F35, side*.2f+.07f, .19f, .04f, .13f,.15f,.13f,true);
                 Part(parcels, 0xFFD28A, side*.2f-.1f,.23f,0,.1f,.36f,.1f,true);
@@ -128,13 +148,23 @@ namespace SpaceDragon.TownDrive.Runtime
             sign.GetComponent<Renderer>().sharedMaterial = image;
         }
 
+        void Prepare(FamilyMember member)
+        {
+            if (cast.ContainsKey(member)) return;
+            var figure = new Figure(this, member);
+            cast.Add(member, figure);
+            figure.Show(false);
+            _ = figure.RunStride;
+        }
+
         // The seat index locates a passenger in the van. Identity comes from
         // the current pickup or the persisted passenger list, even on resume.
         void Assign(ref Figure slot, FamilyMember member)
         {
             if (slot?.Member == member) return;
-            slot?.Dispose();
-            slot = member == null ? null : new Figure(this, member);
+            slot?.Show(false);
+            slot = member == null ? null : cast[member];
+            slot?.Show(true);
         }
 
         sealed class Figure : IDisposable
@@ -162,8 +192,8 @@ namespace SpaceDragon.TownDrive.Runtime
                 chest = person.Bone("Spine2");
                 neck = person.Bone("Neck");
                 eye = person.Bone("LEye");
-                left = new Arm(person, "L");
-                right = new Arm(person, "R");
+                left = new Arm(person, "L", member == FamilyMember.Maria);
+                right = new Arm(person, "R", member == FamilyMember.Maria);
                 if (member == FamilyMember.Maria) return;
 
                 bag = Group(body, "School bag", Vector3.zero);
@@ -182,8 +212,10 @@ namespace SpaceDragon.TownDrive.Runtime
                 readonly Transform shoulder, elbow, wrist;
                 readonly float upper, lower;
                 readonly Quaternion grip;
+                readonly Transform[] digits;
+                readonly Quaternion[] closed;
 
-                public Arm(FamilyCivilian person, string side)
+                public Arm(FamilyCivilian person, string side, bool carry)
                 {
                     shoulder = person.Bone(side + " UpperArm");
                     elbow = person.Bone(side + " Forearm");
@@ -195,6 +227,26 @@ namespace SpaceDragon.TownDrive.Runtime
                                - person.Bone(side + " Finger4").localPosition;
                     var palm = Vector3.Cross(fingers, across) * (side == "L" ? -1 : 1);
                     grip = Quaternion.Inverse(Quaternion.LookRotation(fingers, palm));
+                    if (!carry) return;
+                    // Bip01 fingers point down local -X. Preserve their roll
+                    // while curling around the loop, opposite the thumb.
+                    digits = new Transform[12];
+                    closed = new Quaternion[12];
+                    for (int f = 1; f <= 4; f++)
+                    {
+                        Quaternion bind = grip, previous = grip;
+                        for (int j = 0; j < 3; ++j)
+                        {
+                            int index = (f - 1)*3 + j;
+                            var bone = digits[index] = person.Bone(side + " Finger" + f + (j == 0 ? "" : j.ToString()));
+                            bind *= bone.localRotation;
+                            float curl = j == 0 ? 30 : j == 1 ? 103 : 155;
+                            var direction = Quaternion.Euler(-curl, 0, 0) * Vector3.forward;
+                            var target = Quaternion.FromToRotation(bind * Vector3.left, direction) * bind;
+                            closed[index] = Quaternion.Inverse(previous) * target;
+                            previous = target;
+                        }
+                    }
                 }
 
                 public void Reach(Vector3 target, Vector3 bend, Quaternion palm, float amount)
@@ -214,6 +266,9 @@ namespace SpaceDragon.TownDrive.Runtime
                     shoulder.localRotation = Quaternion.Slerp(a, shoulder.localRotation, amount);
                     elbow.localRotation = Quaternion.Slerp(b, elbow.localRotation, amount);
                     wrist.localRotation = Quaternion.Slerp(c, wrist.localRotation, amount);
+                    if (digits != null)
+                        for (int i = 0; i < digits.Length; ++i)
+                            digits[i].localRotation = Quaternion.Slerp(digits[i].localRotation, closed[i], amount);
                 }
             }
 
@@ -222,14 +277,15 @@ namespace SpaceDragon.TownDrive.Runtime
                 body.localPosition = feet;
                 body.localRotation = Quaternion.Euler(0, yaw, 0);
                 person.Pose(Member.Walk, Mathf.Repeat(cycle, 1), 1);
-                if (rest > 0) person.Pose(Member.Idle, Mathf.Repeat(clock / 15.53f, 1), rest);
+                if (rest > 0) person.PoseTimed(Member.Idle, clock, rest);
                 person.Idle(clock);
                 float hold = 1 - Ramp(.28f, .72f, load);
                 if (hold <= 0) return;
-                float rim = parcels.localScale.y * .17f;
-                var turn = Quaternion.LookRotation(parcels.forward, Vector3.down);
+                // Lay the knuckles over the grip and point the fingers down
+                // the inside of the loop, clear of the fruit and the carton.
+                var turn = Quaternion.LookRotation(parcels.forward - .63f*body.up, -body.up);
                 var bend = -body.up - .3f*body.forward;
-                var grip = parcels.position + body.up*rim - parcels.forward*.14f;
+                var grip = parcels.TransformPoint(0,.25f,-.145f) + body.up*.062f - parcels.forward*.067f;
                 var span = parcels.right * (.2f * parcels.localScale.x);
                 left.Reach(grip - span, bend - .42f*body.right, turn, hold);
                 right.Reach(grip + span, bend + .42f*body.right, turn, hold);
@@ -242,27 +298,30 @@ namespace SpaceDragon.TownDrive.Runtime
                 strap.localScale = new Vector3(height*.037f, (b - a).magnitude, .012f);
             }
 
-            public void Ride(Vector3 feet, float seat, float cycle, float clock, float sit, float cheer, bool buckled)
+            public void Ride(Vector3 feet, float seat, float cycle, float clock, float turn, float sit, float cheer, bool buckled)
             {
                 bool luke = Member == FamilyMember.Luke;
-                body.localRotation = Quaternion.Euler(0, -90 + sit*103, 0);
+                body.localRotation = Quaternion.Euler(0, -90 + turn*96, 0);
                 if (sit < 1) person.Pose(Member.Run, Mathf.Repeat(cycle, 1), 1);
                 // The second pickup waits at the curb for her sister.
                 if (Member == FamilyMember.Lyla && cycle < .5f)
-                    person.Pose(Member.Idle, Mathf.Repeat(clock / 15.53f, 1), 1-Ramp(0,.5f,cycle));
+                    person.PoseTimed(Member.Idle, clock, 1-Ramp(0,.5f,cycle));
                 if (sit > 0)
                 {
-                    float seated = Mathf.Repeat(clock / (luke ? 45.7f : 37.4f) + Member.Seed*.013f, 1);
-                    person.Pose(luke ? "m.sittable" : "f.sit2", seated, sit);
+                    person.PoseTimed(luke ? "m.sittable" : "f.sit2", clock, sit, Member.Seed*.013f);
                 }
                 person.Idle(clock);
-                // The two smaller passengers ride higher on the bench. Align
-                // the pelvis, so a different leg length cannot move the seat.
-                Vector3 anchor = new Vector3(seat, luke ? .74f : .79f, -.7f);
-                body.localPosition = Vector3.Lerp(feet, anchor - body.localRotation*hips.localPosition, sit);
-                bag.gameObject.SetActive(sit < .7f);
+                // Cushion top .763 m, front edge -.46 m. Sit the shorter
+                // thighs nearer the edge and lift the hips before scooting
+                // back, so the shins never have to cross the cushion.
+                Vector3 anchor = new Vector3(seat, luke ? .865f : .835f, luke ? -.664f : -.603f);
+                var walking = feet + body.localRotation * hips.localPosition;
+                var pelvis = Vector3.Lerp(walking, anchor, sit);
+                pelvis.y += Mathf.Sin(sit * Mathf.PI) * (luke ? .027f : .085f);
+                body.localPosition = pelvis - body.localRotation * hips.localPosition;
+                bag.gameObject.SetActive(turn < .7f);
                 bag.localPosition = body.InverseTransformPoint(chest.position) + new Vector3(0, -.035f, -.12f)*height;
-                bag.localScale = Vector3.one * (height * (1 - Ramp(.4f, .7f, sit)));
+                bag.localScale = Vector3.one * (height * (1 - Ramp(.4f, .7f, turn)));
                 sash.gameObject.SetActive(buckled);
                 lap.gameObject.SetActive(buckled);
                 latch.gameObject.SetActive(buckled);
@@ -279,8 +338,8 @@ namespace SpaceDragon.TownDrive.Runtime
                 person.Shape("jaw", .16f*cheer);
                 if (sit > 0)
                 {
-                    float glance = Mathf.Sin(clock*1.6f + Member.Motion.Phase);
-                    float open = 1 - FamilyMotion.Lid(Member.Motion.BlinkAge(clock));
+                    float glance = Member.Motion.Glance(clock);
+                    float open = person.EyeOpenness;
                     person.Gaze(new Vector2(-.6f*seat + .14f*glance, .28f*sit) * open);
                 }
                 if (cheer <= 0) return;
@@ -291,7 +350,10 @@ namespace SpaceDragon.TownDrive.Runtime
                 right.Reach(above + span, body.right - body.up, palms, cheer);
             }
 
+            public float RunStride => person.CycleDistance(Member.Run);
+            public float WalkStride => person.CycleDistance(Member.Walk);
             public Vector3 Eye => eye.position;
+            public void Show(bool shown) => body.gameObject.SetActive(shown);
 
             public void Dispose()
             {
@@ -331,7 +393,9 @@ namespace SpaceDragon.TownDrive.Runtime
             {
                 float walk = Mathf.Clamp01(time/5.4f), load = Ramp(5.4f,6.55f,time);
                 float leave = Ramp(6.5f,8,time);
-                Vector3 at = Vector3.Lerp(new Vector3(9.7f,.1f,-2),new Vector3(.03f,.075f,-3.32f),walk);
+                var store = new Vector3(9.7f,.1f,-2);
+                var hatchPoint = new Vector3(.03f,.075f,-3.32f);
+                Vector3 at = Vector3.Lerp(store, hatchPoint, walk);
                 at.x -= leave*1.5f;
                 float yaw = -98*(1-Ramp(4.5f,5.4f,time)) - 72*Ramp(6.4f,7.4f,time);
                 parcels.localRotation = Quaternion.Euler(0, yaw*(1-load), 0);
@@ -342,7 +406,8 @@ namespace SpaceDragon.TownDrive.Runtime
                 for (int i=0; i<parcels.childCount; ++i)
                     parcels.GetChild(i).gameObject.SetActive(run.Stop == 0 || i%4 == 0);
                 float rest = Ramp(5.08f,5.4f,time) * (1 - Ramp(6.47f,6.86f,time));
-                carrier.Carry(at, yaw, walk*6 + leave, clock, rest, parcels, load);
+                float distance = walk*Vector3.Distance(store, hatchPoint) + leave*1.5f;
+                carrier.Carry(at, yaw, distance / carrier.WalkStride, clock, rest, parcels, load);
             }
             var passengers = run.Progress.Aboard;
             var arriving = boarding ? run.Progress.Next.riders : Array.Empty<string>();
@@ -355,15 +420,23 @@ namespace SpaceDragon.TownDrive.Runtime
                 if (kids[i] == null) continue;
                 float delay = next == 1 ? .86f : 0;
                 float amount = aboard ? 1 : Mathf.Clamp01((time-delay)/4.1f);
-                float climb = aboard ? 1 : Ramp(4,5.08f,time-delay);
-                float rise = aboard ? 1 : Ramp(3.9f,4.5f,time-delay);
-                Vector3 feet = Vector3.Lerp(new Vector3(9.6f,.11f,next==1 ? -.93f : .42f),
-                    new Vector3(1.23f,.08f,-.54f), amount);
+                // Continue the same stride through the open slider. The
+                // nearest seat needs less time crossing the footwell.
+                float seat = (i - 1) * .55f;
+                float entry = time - delay;
+                float cross = aboard ? 1 : Ramp(4.01f,4.88f - .24f*seat,entry);
+                float turn = aboard ? 1 : Ramp(4.44f - .28f*seat,4.94f,entry);
+                float sit = aboard ? 1 : Ramp(4.63f - .22f*seat,5.08f,entry);
+                float rise = aboard ? 1 : Ramp(3.94f,4.38f,entry);
+                var curb = new Vector3(9.6f,.11f,next==1 ? -.93f : .42f);
+                var step = new Vector3(1.23f,.08f,-.306f);
+                var aisle = new Vector3(seat,.08f,-.286f);
+                Vector3 feet = Vector3.Lerp(Vector3.Lerp(curb, step, amount), aisle, cross);
                 feet.y += rise*.305f;
                 float wave = phase == AfternoonPhase.Reaction && run.Rider == i ?
                     Mathf.Abs(Mathf.Sin(time*(i+1)*2.02f)) * (1-Ramp(1.18f,1.55f,time)) : 0;
-                float stride = kids[i].Member == FamilyMember.Luke ? 5.5f : 11.5f;
-                kids[i].Ride(feet, (i-1)*.51f, amount*stride, clock, climb, wave,
+                float distance = amount*Vector3.Distance(curb, step) + cross*Vector3.Distance(step, aisle);
+                kids[i].Ride(feet, seat, distance / kids[i].RunStride, clock, turn, sit, wave,
                     aboard && run.Progress.Belt(id).state == BeltState.Latched);
             }
             if (!run.Parked) return;
@@ -375,10 +448,10 @@ namespace SpaceDragon.TownDrive.Runtime
             }
             else if (belt)
             {
-                float x = (run.Rider-1)*.51f;
+                float x = (run.Rider-1)*.55f;
                 float face = van.InverseTransformPoint(kids[run.Rider].Eye).y;
-                eye = new Vector3(x*.67f,face + .16f,-.09f);
-                target = new Vector3(x,face - .07f,-.62f);
+                eye = new Vector3(x*.67f,face + .16f,-.025f);
+                target = new Vector3(x,face - .07f,-.55f);
             }
             else if (run.ParkedAt <= 1)
             {
@@ -399,8 +472,8 @@ namespace SpaceDragon.TownDrive.Runtime
         {
             hatch?.Dispose();
             side?.Dispose();
-            carrier?.Dispose();
-            foreach (var child in kids) child?.Dispose();
+            foreach (var figure in cast.Values) figure.Dispose();
+            cast.Clear();
             guide.Dispose();
             foreach (var material in paint.Values) Object.Destroy(material);
             foreach (var icon in icons) Object.Destroy(icon);

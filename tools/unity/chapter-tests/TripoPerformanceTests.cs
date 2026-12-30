@@ -180,18 +180,21 @@ namespace SpaceDragon.FirstContact.Tests
             var master = new StoryMotion();
             var travel = new FamilyClips(FamilyFigure.ReadAsset("travel"));
             Assert.That(travel.bones, Is.EqualTo(master.bones));
-            foreach (var member in new[] { FamilyMember.Maria, FamilyMember.Luke, FamilyMember.Luna, FamilyMember.Lyla })
+            foreach (var member in new[] { FamilyMember.Paul, FamilyMember.Maria, FamilyMember.Luke, FamilyMember.Luna, FamilyMember.Lyla })
             {
                 var stage = new GameObject("Van").transform;
                 using var person = new FamilyCivilian(member, stage);
-                string[] clips = member == FamilyMember.Maria ? new[] { member.Idle, member.Walk } :
+                string[] clips = member == FamilyMember.Paul || member == FamilyMember.Maria
+                    ? new[] { member.Idle, member.Walk, member.Run } :
                     new[] { member.Run, member == FamilyMember.Luke ? "m.sittable" : "f.sit2" };
                 foreach (var clip in clips)
                 {
                     Assert.That(travel[clip].frames, Is.EqualTo(master[clip].frames), clip);
                     Assert.That(travel[clip].root, Is.EqualTo(master[clip].root), clip);
                     Assert.That(travel[clip].turns.SequenceEqual(master[clip].turns), Is.True, clip);
-                    person.Pose(clip, .42f, 1);
+                    if (clip == member.Run || clip == member.Walk)
+                        Assert.That(person.CycleDistance(clip), Is.InRange(.2f, 5f), member.Id + " " + clip);
+                    person.PoseTimed(clip, master[clip].Seconds * .42f, 1);
                     person.Idle(.7f);
                     var chest = person.Bone("Spine2").localRotation;
                     person.Pose(clip, .42f, 1);

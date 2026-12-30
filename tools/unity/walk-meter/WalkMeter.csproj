@@ -24,7 +24,8 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <Compile Include="$(Story)/../Family/*.cs" Link="Family/%(Filename)%(Extension)" />
+    <!-- The chapter shim has no renderer. The Unity-reference compile projects check the helmet. -->
+    <Compile Include="$(Story)/../Family/*.cs" Exclude="$(Story)/../Family/FamilyHelmet.cs" Link="Family/%(Filename)%(Extension)" />
     <Compile Include="$(Story)/*.cs" Link="Story/%(Filename)%(Extension)" />
     <Compile Include="../dogfight-statetest/Shim/UnityMathShim.cs" Link="Shim/UnityMathShim.cs" />
     <Compile Include="../contact-compile/InputShape.cs" Link="Shim/InputShape.cs" />

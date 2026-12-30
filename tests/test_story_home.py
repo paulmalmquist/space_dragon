@@ -37,6 +37,13 @@ class Packed(io.BytesIO):
 
 
 class StoryHomeTest(unittest.TestCase):
+    def test_arena_parents_wear_the_workshop_helmets(self):
+        for member in ("paul", "maria"):
+            with self.subTest(member=member):
+                helmet = (CREW / (member + ".helmet.bytes")).read_bytes()
+                self.assertEqual(helmet[:4], b"SDH1")
+                self.assertEqual(helmet, (DATA / (member + ".helmet")).read_bytes())
+
     def test_shared_cast_sidecars(self):
         for name in ("paul", "maria", "luke", "luna", "lyla"):
             with self.subTest(name=name):

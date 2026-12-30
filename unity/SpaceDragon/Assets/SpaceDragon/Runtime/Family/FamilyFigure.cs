@@ -40,6 +40,10 @@ namespace SpaceDragon.Family
             }
         }
 
+        // Preserve detail in the black weave and plates under low light.
+        public static Color SuitTint(Color tint) =>
+            Mathf.Max(tint.r, Mathf.Max(tint.g, tint.b)) < .08f ? tint * 3.9f : tint;
+
         public FamilyMember Member { get; }
         public string Id => Member.Id;
         public float Height { get; }

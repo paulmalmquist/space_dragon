@@ -63,6 +63,32 @@ namespace SpaceDragon.Playground
             return at > 0 && at < arguments.Length && Array.Exists(arguments[at].Split(','), look => look == "all" || look == "night");
         }
 
+        // The portrait shader uses the scene's sky and practical lights. Supply
+        // bounced light even when the operator is turned away from the moon.
+        internal static void LightCast(bool arena)
+        {
+            if (arena || !Enabled)
+            {
+                RenderSettings.ambientSkyColor = new Color(.45f, .51f, .66f);
+                RenderSettings.ambientEquatorColor = new Color(.37f, .39f, .46f);
+                RenderSettings.ambientGroundColor = new Color(.22f, .21f, .23f);
+            }
+            if (arena) return;
+            // The desk and overhead light used to add up to white on Luke's face.
+            // Preserve dimmer authoring and the optional night treatment elsewhere.
+            Cap("room.ceiling-light", 4.2f);
+            Cap("desk.screen-light", 1.1f);
+            Cap("room.floor-light", 4);
+            Cap("Playground.camera-fill", 1);
+        }
+
+        static void Cap(string name, float maximum)
+        {
+            var lamp = GameObject.Find(name);
+            var light = lamp != null ? lamp.GetComponent<Light>() : null;
+            if (light != null) light.intensity = Mathf.Min(light.intensity, maximum);
+        }
+
         /// <summary>Called by PlaygroundGame when Luke's Playground starts. The Arena and the relay run keep their own light.</summary>
         public static void Begin()
         {

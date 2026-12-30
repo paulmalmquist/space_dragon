@@ -78,7 +78,8 @@ class BoardingSuitTests(unittest.TestCase):
             self.assertIn("member." + field, chapter)
             self.assertIn("look." + field, boarding)
             self.assertIn("look." + field, cabin)
-        self.assertIn("BoardingSuitFigure.Looks[member].Plate", code("Dogfight/BoardingHelmet.cs"))
+        self.assertIn("FamilyMember.ById[member].Plate", code("Family/FamilyHelmet.cs"))
+        self.assertIn("newFamilyHelmet(", code("Dogfight/BoardingHelmet.cs"))
         for source in (chapter, boarding):
             self.assertIn("FamilyMember.SeamPulse(", source)
 
@@ -90,7 +91,9 @@ class BoardingSuitTests(unittest.TestCase):
         self.assertIn("rhythm.Breath(", chapter)
         self.assertIn("member.Motion.BlinkAge(", chapter)
         self.assertIn("actor.Figure.Member.Motion.Breath(", cabin)
-        self.assertIn("FamilyMember.ById[CrewPost.Posts[member].Id].Motion", crew)
+        self.assertIn("post.Member.Motion", crew)
+        for name in ("Paul", "Maria", "Luke", "Luna", "Lyla"):
+            self.assertIn("newCrewPost(FamilyMember." + name + ",", crew)
         self.assertIn("FamilyMotion.Lid(motion.BlinkAge(", crew)
         for method in ("Openness", "Squint", "EyeTarget"):
             for source in (chapter, cabin):

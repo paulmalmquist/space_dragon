@@ -131,6 +131,7 @@ namespace SpaceDragon.Playground
         {
             if (store == null) store = new PlaygroundPlayerPrefsStore();
             if (!IsRelay) PlaygroundNight.Begin(); // off unless asked for: -playgroundNewLooks night
+            if (!IsRelay) PlaygroundNight.LightCast(false);
             LoadSave();
             sparkHome = new Vector3[sparks.Length];
             for (int index = 0; index < sparks.Length; index++) if (sparks[index] != null) sparkHome[index] = sparks[index].position;

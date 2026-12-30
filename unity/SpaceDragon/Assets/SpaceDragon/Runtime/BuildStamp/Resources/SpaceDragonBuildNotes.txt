@@ -2,11 +2,12 @@
 # Each quality cycle that changes the game: pick a new code word, move the old one to
 # "earlier", set "since" and replace the list. Plain words, one change a line, at most 12.
 # Rules: docs/plans/quality-loop.md#code-words. Check: dotnet test tools/unity/buildstamp/tests
-code word: UNISON
-since: ROSTER
-earlier: ROSTER, BULWARK, JUMPSTART, CANOPY, BEARING, WAYPOINT, SALVO, QUICKSILVER, SPANNER, LAGOON, RIPPLE, DAYSTAR, GRAVITY, ECLIPSE, UMBRA, TETHER, SKYLIGHT, SUNBEAM, PERIGEE, STARDUST, NOVA, METEOR, HALO, APERTURE, BEACON, ECHO, SOLSTICE, DAYBREAK, SUNRISE, QUASAR, VECTOR, ZENITH, ORBIT, NEBULA, AURORA, PULSAR, COMET
-- The Hum and Evenfall now show the same five people.
-- Follow each person's gaze as they speak and put on their suit.
-- Luke keeps the same face in the playground and arena.
-- In Town Drive, the children keep their own looks when they change seats.
-- Press F4 in Dogfight to see the family at work on the flight deck.
+code word: ENSEMBLE
+since: UNISON
+earlier: UNISON, VELVET, ROSTER, BULWARK, JUMPSTART, CANOPY, BEARING, WAYPOINT, SALVO, QUICKSILVER, SPANNER, LAGOON, RIPPLE, DAYSTAR, GRAVITY, ECLIPSE, UMBRA, TETHER, SKYLIGHT, SUNBEAM, PERIGEE, STARDUST, NOVA, METEOR, HALO, APERTURE, BEACON, ECHO, SOLSTICE, DAYBREAK, SUNRISE, QUASAR, VECTOR, ZENITH, ORBIT, NEBULA, AURORA, PULSAR, COMET
+- Paul and Maria wear their own suits and helmets in the arena.
+- Watch the boost from their palms when Luke takes off.
+- See Luke's face more clearly at his desk and in the yard.
+- Maria holds the bags by their handles in Town Drive.
+- The children step through the open van door and turn into their seats.
+- Look for the same five people in The Hum and aboard Evenfall.

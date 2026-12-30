@@ -32,6 +32,9 @@ namespace SpaceDragon.Family
             return t < BlinkInterval * 1.09f ? t : t - BlinkInterval * 1.09f;
         }
 
+        public float Glance(float time) => Mathf.Sin(time * 1.6f + Phase);
+        public Vector2 RestingGaze(float time) => new Vector2(.23f * Glance(time), .03f);
+
         public static float Lid(float age) => Mathf.SmoothStep(0, 1, age / .067f)
             * (1 - Mathf.SmoothStep(0, 1, (age - .089f) / .123f));
 

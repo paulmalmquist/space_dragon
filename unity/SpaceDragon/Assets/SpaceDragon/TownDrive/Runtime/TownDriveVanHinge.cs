@@ -63,7 +63,10 @@ namespace SpaceDragon.TownDrive.Runtime
                 string id=source.name;
                 if(!id.Contains("pearl-white")&&!id.Contains("black-trim")&&!id.Contains("panel-gaps")&&
                    !id.Contains("warm-gray-leather")&&!id.Contains("mirror-glass")&&!id.Contains("aluminium")&&
-                   !id.Contains("upholstery")&&!id.Contains("daytime-led")) continue;
+                   !id.Contains("upholstery")&&!id.Contains("daytime-led")&&
+                   // The inner armrest shares this batch with the dash. Only the
+                   // slider mask intersects it. Keep it out of the open doorway.
+                   !(opening == Access.Slider && id.Contains("soft-touch-dashboard"))) continue;
                 var local=van.worldToLocalMatrix*r.transform.localToWorldMatrix;
                 var tint=source.HasProperty("baseColorFactor") ? source.GetColor("baseColorFactor") :
                     source.HasProperty("_BaseColor") ? source.GetColor("_BaseColor") : source.color;

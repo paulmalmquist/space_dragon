@@ -106,11 +106,9 @@ namespace SpaceDragon.Family
                 Face.SetBlendShapeWeight(index, 100 * Mathf.Clamp01(weight));
         }
 
-        // The town player needs only a few of the chapter recordings. They
-        // come from the same SDA2 file and use the chapter's sampling code.
-        public void Pose(string clip, float normalized, float weight, bool loop = true)
+        // Read the clock and distance from the same recordings as the chapter.
+        FamilyClips.Clip Recording(string clip)
         {
-            if (weight <= 0) return;
             if (clips == null)
             {
                 if (travel == null || !travel.TryGetTarget(out clips))
@@ -123,7 +121,25 @@ namespace SpaceDragon.Family
                 for (int i = 0; i < bones.Length; i++)
                     mapping[i] = Array.IndexOf(clips.bones, Figure.Joints[i].Name);
             }
-            var take = clips[clip];
+            return clips[clip];
+        }
+
+        public float CycleDistance(string clip)
+        {
+            var take = Recording(clip);
+            return Mathf.Max(.01f, take.drift.magnitude * take.Seconds * (leg / take.leg));
+        }
+
+        public void PoseTimed(string clip, float seconds, float weight, float phase = 0)
+        {
+            if (weight > 0)
+                Pose(clip, Mathf.Repeat(seconds / Recording(clip).Seconds + phase, 1), weight);
+        }
+
+        public void Pose(string clip, float normalized, float weight, bool loop = true)
+        {
+            if (weight <= 0) return;
+            var take = Recording(clip);
             clips.Sample(take, normalized * take.Seconds, loop, pose, out var hips);
             for (int i = 0; i < bones.Length; i++)
             {
@@ -133,15 +149,23 @@ namespace SpaceDragon.Family
             bones[0].localPosition = Vector3.Lerp(bones[0].localPosition, hips * (leg / take.leg), weight);
         }
 
-        // Add after the base pose so the breath can never accumulate.
-        public void Idle(float seconds)
+        public float EyeOpenness { get; private set; } = 1f;
+
+        public void Blink(float seconds)
         {
             var rhythm = Figure.Member.Motion;
             float age = rhythm.BlinkAge(seconds);
             float l = FamilyMotion.Lid(age), r = FamilyMotion.Lid(age - .009f);
             Shape("blinkL", l); Shape("blinkR", r);
-            float open = FamilyMotion.Openness(l, r);
-            Gaze(new Vector2(.23f * Mathf.Sin(seconds * 1.6f + rhythm.Phase), .03f) * open);
+            EyeOpenness = FamilyMotion.Openness(l, r);
+        }
+
+        // Add after the base pose so the breath can never accumulate.
+        public void Idle(float seconds)
+        {
+            var rhythm = Figure.Member.Motion;
+            Blink(seconds);
+            Gaze(rhythm.RestingGaze(seconds) * EyeOpenness);
             var chest = Bone("Spine2");
             chest.localRotation *= Quaternion.Euler(-.66f * rhythm.Breath(seconds), 0, 0);
         }

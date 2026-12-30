@@ -8,7 +8,8 @@
     <Runtime>../../../unity/SpaceDragon/Assets/SpaceDragon/Runtime</Runtime>
   </PropertyGroup>
   <ItemGroup>
-    <Compile Include="$(Runtime)/Family/*.cs" Link="Family/%(Filename)%(Extension)" />
+    <!-- The chapter shim has no renderer. The Unity-reference compile projects check the helmet. -->
+    <Compile Include="$(Runtime)/Family/*.cs" Exclude="$(Runtime)/Family/FamilyHelmet.cs" Link="Family/%(Filename)%(Extension)" />
     <Compile Include="$(Runtime)/Story/*.cs" Link="Story/%(Filename)%(Extension)" />
     <Compile Include="$(Runtime)/FirstContactProgress.cs;$(Runtime)/ContactBlocks.cs" />
     <Compile Include="../walk-meter/Shim/*.cs" Link="Shim/%(Filename)%(Extension)" />

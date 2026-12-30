@@ -417,7 +417,7 @@ def actor(folder, name, common, verify_kinship=False):
 
 
 def travel_clips(motion):
-    """Keep only transit clips for the standalone Town Drive player.
+    """Share locomotion and van passenger clips across modes.
     Copy the original SDA2 blocks verbatim, including skeleton and timing.
     """
     data = Reader(motion, b"SDA2")
@@ -425,7 +425,8 @@ def travel_clips(motion):
     for _ in range(bones):
         data.text()
     header = motion[:data.tell()]
-    names = {"f.idle", "f.walk", "m.run", "f.funnyrun", "f.sit2", "m.sittable"}
+    names = {"f.idle", "f.walk", "f.run", "m.idle", "m.walk", "m.jog",
+             "m.run", "f.funnyrun", "f.sit2", "m.sittable"}
     clips = []
     for _ in range(data.integer()):
         start = data.tell()
@@ -471,6 +472,14 @@ def main():
                     args.verify_kinship)
     if not args.check:
         DEST.mkdir(parents=True, exist_ok=True)
+    # Standalone Arena needs the same closed helmets as the boarding crew.
+    for parent in ("paul", "maria"):
+        raw = (args.story_data / (parent + ".helmet")).read_bytes()
+        path = DEST / (parent + ".helmet.bytes")
+        if not path.is_file() or path.read_bytes() != raw:
+            if args.check:
+                raise ValueError(f"Stale Arena helmet for {parent}")
+            path.write_bytes(raw)
     travel = travel_clips((args.story_data / "motion.sda").read_bytes())
     path = DEST / "travel.bytes"
     if not path.is_file() or travel != path.read_bytes():
