@@ -9,11 +9,14 @@ To change an actor’s geometry or expression topology, use the original chapter
 ```sh
 python -B tools/story/tripo_cast.py
 python -B tools/story/tripo_wardrobe.py
+python -B tools/tripo/suit_fit.py --check
 python -B tools/tripo/cabin-crew.py --all
 python -B tools/tripo/cabin-crew.py --all --check
 python -B -m unittest discover -s tests -p 'test_story*.py'
 dotnet test tools/unity/chapter-tests/ChapterTests.csproj
 ```
+
+For a new Blender suit export keep the five original `.suit` files together in a separate directory. Run `python -B tools/tripo/suit_fit.py --source path/to/originals` before packing, and pass the same source directory when checking. For the current five actors the script defaults to the original files in Git. It always measures from the original shell so repeated runs preserve the fit.
 
 The packer reads this checkout’s StoryData. The SCC1 files hold the fitted actor and the HOM1 resources hold only clothes, collar and speech differences plus suit reveal timing. A stale wardrobe is rejected. The travel clip subset is copied verbatim from motion.sda for standalone Town Drive. The light streams track the same vertex order. The runtime poses and per-person gaze materials stay local to each performance. Use `--verify-kinship` only when reproducing the 29bf6206 source files.
 

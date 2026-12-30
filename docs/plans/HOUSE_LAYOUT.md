@@ -6,6 +6,16 @@
 
 This page is the one record of how the real house is laid out, for every scene that draws it. Paul's words are the ground truth; the clips fill in the rest. Sizes are estimates inside the measured outline. No address or street name goes in this repository, and the clips and stills stay off it.
 
+## Yard-facing playroom · December 29 reference correction
+
+**CONFIRMED reference** for the seated family view is the local `IMG_5931.mov`. It supersedes `IMG_5938` for this room. Keep both recordings and stills off the repository and out of builds. The following details come from the room session’s review.
+
+- 0–5 s. The dark blue sofa sits under a broad shaded window on the left. Use oversized pale checks and a patterned grey rug over tan tile. A pink toy kitchen sits directly below the small wall TV.
+- 5–7 s and 14 s. The white-framed slider immediately to the TV’s right opens onto the covered patio and yard.
+- 8–12 s. On the right the kitchen opens behind a navy half-wall with white trim, a light counter and toys at its base.
+
+**Separate candidate** on `lenovo/seated` at `68e7873b`. Check cast clearance, the working story screen, the route outside and lighting before integrating. LIFELIKE still shows the earlier room.
+
 ## Lawn and lake · December 29 correction
 
 **CONFIRMED** by Paul. There is no treehouse. A white fence about six feet high borders the way to the lake. This supersedes the previous slide tower, ladder and playset staging in the family yard.

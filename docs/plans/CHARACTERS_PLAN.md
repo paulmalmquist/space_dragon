@@ -6,6 +6,8 @@
 
 ## One person across scenes · December 29
 
+**December 29 · [CADENCE](../reports/2026-12-29-cadence/README.md)** keeps the same five identities and packed expressions. The common layer fits longer hair, sets eye colour and governs blinks. Station timing, task gaze and the extra motion at the ends of the hair run only in Evenfall. Keep the original 56 joints for saved motion and clothing. Repeat the close views after changing either rig or wardrobe.
+
 **CONFIRMED** by Paul. Each family member has one identity across the Unity game. New performances start with the same character and movement. A scene can add a meaningful action, such as operating a yoke, making a spoken sound, sitting in a van or catching a tether. Seats, relative heights and animation clip names never determine who someone is.
 
 **IMPLEMENTED on `lenovo/shared-cast`**. [FamilyMember](../../unity/SpaceDragon/Assets/SpaceDragon/Runtime/Family/FamilyMember.cs) owns each ID, gait, suit colors, proportions for portrait shading and individual rhythm. [FamilyMotion](../../unity/SpaceDragon/Assets/SpaceDragon/Runtime/Family/FamilyMotion.cs) is shared. [FamilyFigure](../../unity/SpaceDragon/Assets/SpaceDragon/Runtime/Family/FamilyFigure.cs) resolves the fitted Tripo actor. Personal photos were not used. Lyla’s colors are still provisional.
@@ -13,6 +15,17 @@
 Change a person in the common source and run the [cast checks](../../tools/story/README.md). Keep the chapter’s view, seated controls, recorded acting and traversal targets in their respective scenes. See the [verification report](../reports/2026-12-29-floorplan/unison.md) for the exact scope and outstanding checks.
 
 [ENSEMBLE](../reports/2026-12-29-floorplan/ensemble.md) uses the chapter's recorded gait clips in the van sequence and for Arena partners. Launch, shield, seat and bag gestures depend on the task. Luke keeps the traversal controller’s foot planting, climb, swing and reach on his shared figure. Arena and boarding use the same helmet reader. The Windows review leaves the integrated export and live device checks open.
+
+[LIFELIKE](../reports/2026-12-29-floorplan/lifelike.md) brings the fitted suits, family motion, First Contact and the corrected lawn into the Windows review. The original inventory below is historical. The current Unity cast uses Tripo figures and the shared adult actors in Arena.
+
+### Luke at five and a half · December 29 follow-up
+
+**CONFIRMED feedback**, SD-176 and PG-05. Luke reads too old and the wall climb and blue web look mechanical. The shared cast and traversal writer owns the follow-up. The precise treatments below are **PROPOSED**.
+
+- Compare the same Luke in First Contact, The Hum, Playground, the school route and Evenfall. Check the base face and proportions in `tools/tripo/cabin-crew.py` and `FamilyFigure`. In `PersonAvatar.LukePose`, the legacy eye line enlarges Luke. Keep his own stature and retarget camera height, reach and stride separately.
+- In `HeroSimulation.TryClimb/StepClimb` retain the wall plane and ledge. Have `PersonAvatar.Present` plant each hand and foot, load the supporting leg, lift the pelvis, then clear the lip. Judge the side view at normal speed and look for sliding contacts at half speed.
+- Share the cast, slack, tension, release and recoil between `PlaygroundGame.Present` and `ArenaGame.Present`. Preserve the physical anchor and wrist. Check the blue line at launch, peak load and release. Review the yard suit catch independently because the story uses support legs there.
+- The Arena boost currently spans the distance between Paul’s hands and Luke’s boots with two energy trails. Check physical distance and timing before describing it as a hand catch. Compare LIFELIKE’s Arena launch at 4.9 s, climb at 10.8 s and swing at 13.4 s with the revised performance.
 
 ## Paul's pick, December 28
 
