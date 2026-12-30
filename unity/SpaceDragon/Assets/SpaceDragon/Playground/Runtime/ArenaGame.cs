@@ -46,6 +46,7 @@ namespace SpaceDragon.Playground
         [SerializeField] private PersonAvatar avatar;
         [SerializeField] private Camera gameCamera;
         [SerializeField] private LineRenderer tether;
+        internal readonly TraversalWeb Web = new TraversalWeb();
         [SerializeField] private Transform reticle;
         [SerializeField] private RenderPipelineAsset pipeline;
         [SerializeField] private AudioSource voice;
@@ -89,8 +90,8 @@ namespace SpaceDragon.Playground
         {
             public Transform root, arrow;
             public ArenaSidekick figure;
+            public TraversalWeb[] diveCasts;
             public LineRenderer ring, beam;
-            public readonly LineRenderer[] boost = new LineRenderer[2];
             public Transform[] stars = Array.Empty<Transform>();
             public LineRenderer[] diveRings = Array.Empty<LineRenderer>(), webs = Array.Empty<LineRenderer>();
         }
@@ -538,22 +539,17 @@ namespace SpaceDragon.Playground
             view.arrow = Gem("Sidekick.arrow", parent, art.star, 0.3f, out _);
             view.arrow.gameObject.SetActive(false);
             view.beam = Line("Sidekick.stun", parent, 0.1f, art.beam);
-            for (int i = 0; i < view.boost.Length; i++)
-            {
-                var plume = view.boost[i] = Line("Sidekick.lift." + i, view.root, .05f, view.figure.Glow);
-                plume.positionCount = 13;
-                plume.widthCurve = new AnimationCurve(new Keyframe(0, .38f), new Keyframe(.36f, 1), new Keyframe(1, .06f));
-                plume.numCapVertices = 3;
-            }
             view.stars = new Transform[3];
             for (int index = 0; index < view.stars.Length; index++) { view.stars[index] = Gem("Stun." + index, parent, art.star, 0.1f, out _); view.stars[index].gameObject.SetActive(false); }
             int count = layout.rules.diveCount;
             view.diveRings = new LineRenderer[count];
             view.webs = new LineRenderer[count];
+            view.diveCasts = new TraversalWeb[count];
             for (int index = 0; index < count; index++)
             {
                 view.diveRings[index] = Circle("Dive.ring." + index, parent, 0.5f, 0.07f, art.star);
                 view.diveRings[index].gameObject.SetActive(false);
+                view.diveCasts[index] = new TraversalWeb();
                 view.webs[index] = Line("Dive.web." + index, parent, 0.035f, art.wrap);
             }
             view.root.gameObject.SetActive(false);
@@ -745,23 +741,19 @@ namespace SpaceDragon.Playground
                     events = session.FrameHeroEvents, impact = (float)hero.impact, hasAnchor = anchor != null, anchor = anchorPoint,
                     dizzy = state.bonk > 0 ? 1 : 0, lifted = lifted, hasReach = anchor == null && hasReach, reach = reachPoint,
                     traversalMotion = true,
+                    wall = hero.mode == HeroMode.Climb ? layout.world.FindClimb(hero.climbId) : null,
                     hasFocus = state.sidekick.present && state.sidekick.mode == SidekickMode.Ready,
                     focus = new Vector3((float)state.sidekick.x, (float)layout.rules.sidekickEye, (float)state.sidekick.z),
                 }, seconds, snap);
             }
-            // The partner's reach and the impulse share Luke's current boot
-            // positions, after his legs have been posed for this frame.
+            // Resolve the support pose after sampling Luke's legs. Only the
+            // view follows the loaded pose. The simulation owns the throw.
             PresentSidekick(state, before, alpha, seconds, snap, position);
+            if (BoostAge >= 0 && avatar != null) position = avatar.transform.position;
             PresentGuards(position, state.sidekick.present);
-            PresentBoost(state.sidekick);
             UpdateCamera(position, seconds, snap);
-            if (tether != null)
-            {
-                // The snare is drawn with the same line as the tether.
-                bool held = (anchor != null || hasReach) && avatar != null;
-                if (tether.enabled != held) tether.enabled = held;
-                if (held) { tether.SetPosition(0, avatar.GripPosition); tether.SetPosition(1, anchor != null ? anchorPoint : reachPoint); }
-            }
+            Web.Present(tether, avatar, hero, anchor != null ? anchorPoint : reachPoint,
+                anchor == null && hasReach, seconds, snap);
             if (reticle != null)
             {
                 Anchor candidate = anchor == null && session.CandidateAnchorId.Length > 0 ? layout.world.FindAnchor(session.CandidateAnchorId) : null;
@@ -860,35 +852,42 @@ namespace SpaceDragon.Playground
 
         private static void Show(GameObject item, bool visible) { if (item.activeSelf != visible) item.SetActive(visible); }
 
-        // Luke may call from anywhere inside the ring. Show the impulse leaving
-        // the palms and rolling under his boots, then let the trailing edge go.
-        // Read the latest pose of both actors without steering either of them.
-        private void PresentBoost(SidekickState buddy)
+        // The actual drawn contact points, independently measured from
+        // the parent and child rigs after IK. Age is negative outside a toss.
+        public float BoostAge { get; private set; } = -1;
+        public bool BoostContact => dad != null && dad.figure.Supporting;
+        public Vector3 BoostPalm(bool left) => dad.figure.Palm(left);
+        public Vector3 BoostSole(bool left) => ArenaSidekick.Sole(avatar, left);
+
+        Vector3 launchFeet, strideOffset;
+        Quaternion launchFrame = Quaternion.identity;
+
+        void Approach(Transform partner, Vector3 floor, Quaternion heading, bool ready, bool snap,
+            float dt, ref Vector3 velocity)
         {
-            if (dad == null) return;
-            float age = (float)(layout.rules.tossPose - buddy.timer);
-            bool lifting = buddy.present && buddy.mode == SidekickMode.Toss && avatar != null && age < .31f;
-            for (int i = 0; i < dad.boost.Length; i++)
+            // Step in from the side, keeping Luke visible in the chase
+            // camera. The ask ring stays at the simulation mark.
+            bool throwing = BoostAge >= 0;
+            float home = throwing ? Mathf.SmoothStep(0, 1, (BoostAge - .29f) / .21f) : 0;
+            var forward = launchFrame * Vector3.forward;
+            var mark = launchFeet - forward * .47f;
+            mark.y = floor.y;
+            var offset = ready || throwing ? (mark - floor) * (1 - home) : Vector3.zero;
+            var previous = strideOffset;
+            if (snap) strideOffset = Vector3.zero;
+            if (throwing && BoostAge < .29f)
             {
-                var plume = dad.boost[i];
-                if (plume.enabled != lifting) plume.enabled = lifting;
-                if (!lifting) continue;
-                var palm = dad.figure.Emitters[i];
-                var from = palm.position;
-                var to = avatar.BootPosition(i == 0) - Vector3.up * .048f;
-                var bow = dad.root.right * (i == 0 ? -.14f : .14f);
-                var first = from + palm.up * .35f + bow;
-                var last = to - Vector3.up * Mathf.Min(.5f, Mathf.Max(0, to.y - .15f)) + bow;
-                float lead = Mathf.Clamp01((age + .012f) / .055f);
-                float tail = Mathf.SmoothStep(0, 1, (age - .13f) / .18f);
-                plume.widthMultiplier = .078f * lead * (1 - tail);
-                for (int k = 0; k < plume.positionCount; k++)
-                {
-                    float t = Mathf.Lerp(tail, lead, (float)k / (plume.positionCount - 1));
-                    float u = 1 - t;
-                    plume.SetPosition(k, u*u*u*from + 3*u*u*t*first + 3*u*t*t*last + t*t*t*to);
-                }
+                // A request during the last approach step still has a
+                // supported phase. Finish the step before taking the weight.
+                float take = BoostAge >= .105f ? 1 : Mathf.Clamp01(dt / (.105f - BoostAge));
+                strideOffset = Vector3.Lerp(strideOffset, offset, take);
             }
+            else strideOffset = Vector3.MoveTowards(strideOffset, offset, 4.4f * dt);
+            if (dt > 0 && !snap) velocity += (strideOffset - previous) / dt;
+            var face = ready || throwing ? Quaternion.Slerp(launchFrame, heading, home) : heading;
+            if (!snap && (!throwing || BoostAge < .105f))
+                face = Quaternion.RotateTowards(partner.rotation, face, dt * (throwing ? 1800 : 620));
+            partner.SetPositionAndRotation(floor + strideOffset, face);
         }
 
         /// <summary>The sidekick, the ring to stand in, his stun, and what an alley-oop is about to land on.</summary>
@@ -898,6 +897,14 @@ namespace SpaceDragon.Playground
             var buddy = state.sidekick;
             var was = before.sidekick;
             var rules = layout.rules;
+            BoostAge = buddy.present && buddy.mode == SidekickMode.Toss && avatar != null
+                ? Mathf.Max(0, (float)(rules.tossPose - buddy.timer)) : -1;
+            if (BoostAge < 0 || snap)
+            {
+                launchFeet = lukePosition;
+                launchFrame = avatar != null ? avatar.transform.rotation * Quaternion.Euler(0, 40, 0) : Quaternion.identity;
+            }
+            if (BoostAge < 0) dad.figure.EndSupport();
             Show(dad.root.gameObject, buddy.present);
             bool offered = buddy.present && buddy.mode == SidekickMode.Ready;
             // He can be asked: the ring is there. Luke is standing in it: the marker is up as well.
@@ -915,10 +922,13 @@ namespace SpaceDragon.Playground
                 float yaw = hopped ? (float)buddy.yaw : (float)was.yaw + Mathf.DeltaAngle((float)was.yaw * Mathf.Rad2Deg, (float)buddy.yaw * Mathf.Rad2Deg) * Mathf.Deg2Rad * alpha;
                 float dx = (float)(buddy.x - was.x), dz = (float)(buddy.z - was.z);
                 var velocity = hopped ? Vector3.zero : new Vector3(dx, 0, dz) / (float)TraversalTuning.Step;
-                dad.root.SetPositionAndRotation(new Vector3(x, 0, z), Quaternion.Euler(0, yaw * Mathf.Rad2Deg, 0));
+                bool receiving = offered && avatar != null && state.hero.vx * state.hero.vx + state.hero.vz * state.hero.vz < .36;
+                Approach(dad.root, new Vector3(x, 0, z), Quaternion.Euler(0, yaw * Mathf.Rad2Deg, 0),
+                    receiving, hopped, seconds, ref velocity);
                 Vector3? targetPoint = aimedAt == null ? (Vector3?)null : aimedAt.root.position + Vector3.up * ((float)aimedAt.profile.height * .55f);
                 dad.figure.Present(buddy.mode, velocity, clock, seconds, hopped, lukePosition, targetPoint,
-                    avatar, (float)(rules.tossPose - buddy.timer));
+                    BoostAge);
+                if (BoostAge >= 0) dad.figure.Lift(avatar, launchFeet, launchFrame, BoostAge);
                 if (listening) dad.ring.transform.position = new Vector3(x, 0.05f, z);
                 if (offered)
                 {
@@ -949,15 +959,16 @@ namespace SpaceDragon.Playground
                 var target = ViewOf(id);
                 Show(dad.diveRings[index].gameObject, target != null);
                 bool web = target != null && state.oop == OopPhase.Dive && index > 0 && avatar != null;
-                if (dad.webs[index].enabled != web) dad.webs[index].enabled = web;
+                Vector3 centre = target == null ? Vector3.zero :
+                    target.root.position + Vector3.up * ((float)target.profile.height * .5f);
+                if (index > 0) dad.diveCasts[index].Present(dad.webs[index], avatar, state.hero,
+                    centre, web ? id : null, true, seconds, snap);
                 if (target == null) continue;
-                Vector3 centre = target.root.position + Vector3.up * ((float)target.profile.height * 0.5f);
                 float size = ((float)target.profile.radius * 2 + (index == 0 ? 1.2f : 0.85f)) * (1 + 0.07f * Mathf.Sin(clock * 11 + index));
                 var ring = dad.diveRings[index].transform;
                 ring.position = centre;
                 if (gameCamera != null) ring.rotation = Quaternion.LookRotation(centre - gameCamera.transform.position);
                 ring.localScale = Vector3.one * size;
-                if (web) { dad.webs[index].SetPosition(0, avatar.GripPosition); dad.webs[index].SetPosition(1, centre); }
             }
         }
 

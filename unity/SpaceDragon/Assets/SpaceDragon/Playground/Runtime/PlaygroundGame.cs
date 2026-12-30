@@ -52,6 +52,7 @@ namespace SpaceDragon.Playground
         [SerializeField] private PersonAvatar avatar;
         [SerializeField] private Camera gameCamera;
         [SerializeField] private LineRenderer tether;
+        internal readonly TraversalWeb Web = new TraversalWeb();
         [SerializeField] private Transform reticle;
         [Tooltip("One visual per practice spark, in level order.")]
         [SerializeField] private Transform[] sparks = Array.Empty<Transform>();
@@ -387,6 +388,7 @@ namespace SpaceDragon.Playground
         {
             district.Board();
             avatar.gameObject.SetActive(false);
+            Web.Clear();
             if (tether != null) tether.enabled = false;
             if (reticle != null) reticle.gameObject.SetActive(false);
             Play(tetherSound, 0.48f);
@@ -415,18 +417,14 @@ namespace SpaceDragon.Playground
                 {
                     position = position, yaw = (float)hero.yaw, mode = hero.mode,
                     velocity = new Vector3((float)hero.vx, (float)hero.vy, (float)hero.vz),
+                    wall = hero.mode == HeroMode.Climb ? world.FindClimb(hero.climbId) : null,
                     events = session.FrameEvents, impact = (float)hero.impact, hasAnchor = anchor != null, anchor = anchorPoint,
                     traversalMotion = !IsRelay, hasFocus = !IsRelay && candidate != null, focus = next,
                 }, seconds, snap);
             }
             UpdateCamera(position, seconds, snap);
 
-            if (tether != null)
-            {
-                bool held = anchor != null && avatar != null;
-                if (tether.enabled != held) tether.enabled = held;
-                if (held) { tether.SetPosition(0, avatar.GripPosition); tether.SetPosition(1, anchorPoint); }
-            }
+            Web.Present(tether, avatar, hero, anchorPoint, false, seconds, snap);
             if (reticle != null)
             {
                 if (reticle.gameObject.activeSelf != (candidate != null)) reticle.gameObject.SetActive(candidate != null);

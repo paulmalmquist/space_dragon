@@ -25,14 +25,18 @@ namespace SpaceDragon.Family
             int count = data.Get<int>();
             body = new Mesh { name = figure.Id + ".clothes" };
             keep(body);
-            body.vertices = data.Array<Vector3>(count);
+            var points = data.Array<Vector3>(count);
+            float scale = figure.Member.BodyScale;
+            if (scale != 1)
+                for (int i = 0; i < points.Length; i++) points[i] *= scale;
+            body.vertices = points;
             FamilyFigure.Attributes(data, body, count, bind, true);
             var worn = data.Array<ushort>(data.Get<int>());
             body.subMeshCount = 1;
             body.SetIndices(worn, MeshTopology.Triangles, 0, true);
             clothes = data.Array<float>(worn.Length / 3);
-            Fit(body, data, false);
-            Fit(model.Head, data, true);
+            Fit(body, data, false, scale);
+            Fit(model.Head, data, true, scale);
 
             // Restore the mouth-interior texels muted on silent cabin operators.
             var at = data.Array<ushort>(data.Get<int>());
@@ -112,7 +116,7 @@ namespace SpaceDragon.Family
             clothes.SetUVs(1, points);
         }
 
-        static void Fit(Mesh mesh, FamilyFigure.Reader data, bool dressed)
+        static void Fit(Mesh mesh, FamilyFigure.Reader data, bool dressed, float scale)
         {
             var indices = data.Array<ushort>(data.Get<int>());
             var offsets = data.Array<Vector3>(indices.Length);
@@ -120,9 +124,9 @@ namespace SpaceDragon.Family
             var delta = new Vector3[points.Length];
             for (int i = 0; i < indices.Length; i++)
             {
-                delta[indices[i]] = offsets[i];
+                delta[indices[i]] = offsets[i] * scale;
                 // Open the fitted seal. At 100% it returns to the exact cabin fit.
-                if (dressed) points[indices[i]] -= offsets[i];
+                if (dressed) points[indices[i]] -= delta[indices[i]];
             }
             if (dressed) mesh.vertices = points;
             mesh.AddBlendShapeFrame("suitFit", 100, delta, null, null);

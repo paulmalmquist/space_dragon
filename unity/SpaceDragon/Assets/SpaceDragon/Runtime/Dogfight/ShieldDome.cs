@@ -6,26 +6,27 @@ using Object = UnityEngine.Object;
 namespace SpaceDragon.Dogfight
 {
     // Dual of a subdivided icosahedron. Only the edge and fill intensities
-    // change at runtime. Both shields share the mesh and energy pass.
+    // change at runtime. Only the independent flyer uses the spherical mesh.
     internal sealed class ShieldDome : System.IDisposable
     {
         readonly Mesh mesh;
         readonly Material field;
-        readonly GameObject dragon, suit;
+        readonly ShieldGlow dragon;
+        readonly GameObject suit;
         readonly List<Vector3> centres = new List<Vector3>();
         readonly List<int> offsets = new List<int>();
         readonly Vector2[] uv;
         Vector3 impact;
         bool bounced, nearSuit;
 
-        public ShieldDome(Transform parent)
+        public ShieldDome(Transform parent, Transform model, Camera camera)
         {
             mesh = Build();
             uv = new Vector2[mesh.vertexCount];
             mesh.MarkDynamic();
             field = new Material(Shader.Find("SpaceDragon/Dogfight/Weapon Energy"));
             field.SetFloat("_Flame",0);
-            dragon = Shell(parent,"Evenfall / shield",new Vector3(7.2f,3.45f,6.5f));
+            dragon = new ShieldGlow(parent,model,camera);
             suit = Shell(parent,"Maria / flyer cover",Vector3.one*2.35f);
         }
 
@@ -46,7 +47,7 @@ namespace SpaceDragon.Dogfight
 
         public void Hide()
         {
-            if (dragon.activeSelf) dragon.SetActive(false);
+            dragon.Hide();
             if (suit.activeSelf) suit.SetActive(false);
         }
 
@@ -61,14 +62,16 @@ namespace SpaceDragon.Dogfight
             bool cabin,bool cover,Vector3 flyer,bool cockpit)
         {
             if (cabin || (!shield.Augmented && pulse<=0)) { Hide(); return; }
-            if (!dragon.activeSelf) dragon.SetActive(true);
+            if (cockpit) dragon.Hide();
             if (suit.activeSelf!=cover) suit.SetActive(cover);
-            dragon.transform.SetPositionAndRotation(flight.Position,flight.Rotation);
+
             if (cover) suit.transform.SetPositionAndRotation(flyer,flight.Rotation);
             float boost=Mathf.Clamp01(shield.AugmentLeft*2);
             float wave=reduced ? 0 : Mathf.Sin(clock*3);
             field.SetColor("_Tint",Color.Lerp(new Color(.5f,.24f,1.14f,1),
                 new Color(.12f,1,.94f,1),bounced ? pulse : 0));
+            if (!cockpit) dragon.Draw(flight,shield,impact,boost,pulse,bounced,reduced,wave);
+            if (!cover) return;
             for (int i=0;i<centres.Count;i++)
             {
                 var normal=centres[i];
@@ -157,7 +160,7 @@ namespace SpaceDragon.Dogfight
 
         public void Dispose()
         {
-            Object.Destroy(dragon); Object.Destroy(suit);
+            dragon.Dispose(); Object.Destroy(suit);
             Object.Destroy(field); Object.Destroy(mesh);
         }
     }

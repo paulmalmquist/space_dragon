@@ -10,6 +10,32 @@ namespace SpaceDragon.Dogfight.Tests
         [SetUp] public void SetUp() { tuning = ScriptableObject.CreateInstance<DogfightTuning>(); tuning.EnableEnemyRoles = true; }
         [TearDown] public void TearDown() => Object.DestroyImmediate(tuning);
 
+        [TestCase(false)] [TestCase(true)]
+        public void AttackRunCrossesBehindCruisingDragonAndTurnsBackUnderPower(bool racer)
+        {
+            var flight = new FlightState();
+            var pilot = new EnemyPilot(0);
+            pilot.StartAttackRun(flight, racer);
+            float nearest = float.MaxValue;
+            bool crossed = false, returned = false;
+            for (int tick = 1; tick <= 900; tick++)
+            {
+                Vector3 before = pilot.Position;
+                flight.Tick(Step, default);
+                pilot.Tick(Step, tick * Step, flight);
+                Assert.That(Vector3.Distance(before, pilot.Position), Is.LessThan(95 * Step));
+                Vector3 relative = pilot.Position - flight.Position;
+                nearest = Mathf.Min(nearest, relative.magnitude);
+                if (relative.z < -60) crossed = true;
+                if (crossed && pilot.Forward.z > .8f && relative.z < 0) returned = true;
+            }
+            Assert.That(nearest, Is.InRange(5f, 25f));
+            Assert.That(returned, Is.True);
+            Assert.That(pilot.ShotSerial, Is.GreaterThan(0));
+            pilot.Reset();
+            Assert.That(pilot.Position, Is.EqualTo(pilot.StationOffset));
+        }
+
         [TestCase(0)] [TestCase(1)] [TestCase(2)]
         public void FighterDelegatesEveryPoseTargetingAndShotToTheUnchangedPilot(int slot)
         {

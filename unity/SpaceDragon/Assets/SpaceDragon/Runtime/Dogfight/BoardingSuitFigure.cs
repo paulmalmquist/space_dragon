@@ -1,5 +1,4 @@
 using System;
-using SpaceDragon.Family;
 using System.Collections.Generic;
 using System.IO;
 using System.Runtime.InteropServices;
@@ -10,12 +9,31 @@ using UnityEngine.Rendering;
 namespace SpaceDragon.Dogfight
 {
     /// <summary>
-    /// A helmet-only boarding performance. It uses the same family definition
-    /// and suit palette without decoding any faces for an exterior flight.
+    /// The suit chapter one grows on each of them, fully on, for the boarding run. It reads the same
+    /// suit files, armour and weave pictures from StoryData (StreamingAssets/Story in a player) and
+    /// uses the same colours as Runtime/Story/StoryCompany.cs, moved by the same skeleton; a Python
+    /// test keeps the two colour lists equal. Only the suit is drawn: it covers everything below the
+    /// head, and the head stays under an opaque helmet. No body mesh, face or likeness is loaded.
+    /// The Dogfight assembly doesn't depend on the story's, so the few lines that read the files
+    /// are repeated here.
     /// </summary>
     public sealed partial class BoardingSuitFigure
     {
-        public static IReadOnlyDictionary<string, FamilyMember> Looks => FamilyMember.ById;
+        /// <summary>Each of them as chapter one dresses them (StoryCompany.Gather): body file, suit file, plate, light, weave.</summary>
+        public struct Look
+        {
+            public string body, suit;
+            public Color plate, light, cloth;
+        }
+
+        public static readonly Dictionary<string, Look> Looks = new Dictionary<string, Look>(StringComparer.OrdinalIgnoreCase)
+        {
+            ["paul"] = new Look { body = "paul.sdm", suit = "paul.suit", plate = new Color(.030f, .031f, .036f), light = new Color(1, .045f, .03f), cloth = new Color(.045f, .045f, .052f) },
+            ["maria"] = new Look { body = "maria.sdm", suit = "maria.suit", plate = new Color(.52f, .13f, .66f), light = new Color(.80f, .45f, 1), cloth = new Color(.20f, .07f, .27f) },
+            ["luke"] = new Look { body = "luke.sdm", suit = "luke.suit", plate = new Color(.045f, .25f, .74f), light = new Color(1, .55f, .10f), cloth = new Color(.075f, .11f, .19f) },
+            ["luna"] = new Look { body = "luna.sdm", suit = "luna.suit", plate = new Color(1, .33f, .58f), light = new Color(1, .55f, .78f), cloth = new Color(.46f, .12f, .26f) },
+            ["lyla"] = new Look { body = "luna.sdm", suit = "lyla.suit", plate = new Color(.72f, .75f, .80f), light = new Color(.55f, .85f, 1), cloth = new Color(.19f, .21f, .25f) },
+        };
 
         public readonly Transform root;
         public readonly BoardingHelmet Helmet;
@@ -96,7 +114,7 @@ namespace SpaceDragon.Dogfight
             get
             {
                 var seen = new HashSet<string>(StringComparer.OrdinalIgnoreCase) { "armor_c.jpg", "armor_n.jpg", "armor_m.png", "weave_c.jpg", "weave_n.jpg", "weave_m.png" };
-                foreach (var look in Looks.Values) { seen.Add(look.Body); seen.Add(look.Suit); }
+                foreach (var look in Looks.Values) { seen.Add(look.body); seen.Add(look.suit); }
                 foreach (var member in Looks.Keys) seen.Add(member + ".helmet");
                 return seen;
             }
@@ -104,7 +122,7 @@ namespace SpaceDragon.Dogfight
 
         /// <summary>True when this player carries the story files for that member's suit.</summary>
         public static bool Available(string member) =>
-            member != null && Looks.TryGetValue(member, out var look) && Has(look.Body) && Has(look.Suit)
+            member != null && Looks.TryGetValue(member, out var look) && Has(look.body) && Has(look.suit)
             && Has("armor_c.jpg") && Has("armor_n.jpg") && Has("armor_m.png") && Has("weave_c.jpg") && Has("weave_n.jpg") && Has("weave_m.png");
 
         /// <summary>
@@ -116,12 +134,12 @@ namespace SpaceDragon.Dogfight
         {
             if (!Looks.TryGetValue(member ?? "", out var look)) throw new ArgumentException("No suit for " + member, nameof(member));
             if (lit == null) throw new ArgumentNullException(nameof(lit));
-            light = look.Light;
+            light = look.light;
             root = new GameObject("Suit." + member).transform;
             root.SetParent(parent, false);
 
             // The skeleton, as StoryRig reads it. The body's own skin is never read.
-            var file = new Reader(Bytes(look.Body), "SDM3");
+            var file = new Reader(Bytes(look.body), "SDM3");
             int count = file.One<int>();
             var names = new string[count];
             bone = new Transform[count]; rest = new Quaternion[count];
@@ -156,7 +174,7 @@ namespace SpaceDragon.Dogfight
             height = place[Array.IndexOf(names, "Bip01 Head")].y;
 
             // The suit, as StorySuit reads it, with every piece on.
-            var data = new Reader(Bytes(look.Suit), "SUIT");
+            var data = new Reader(Bytes(look.suit), "SUIT");
             int vertices = data.One<int>(), parts = data.One<int>();
             var mesh = Own(new Mesh { name = member + ".suit", indexFormat = IndexFormat.UInt32 });
             mesh.vertices = data.Many<Vector3>(vertices);
@@ -192,9 +210,9 @@ namespace SpaceDragon.Dogfight
             mesh.RecalculateBounds();
 
             under = Textured(lit, "weave_c.jpg", "weave_n.jpg", "weave_m.png", 1, .8f);
-            FamilyFigure.FitFabric(under, look, false); under.SetTextureScale("_BaseMap", new Vector2(3.2f, 3.2f));
+            under.SetColor("_BaseColor", look.cloth); under.SetTextureScale("_BaseMap", new Vector2(3.2f, 3.2f));
             plate = Textured(lit, "armor_c.jpg", "armor_n.jpg", "armor_m.png", 1, 1);
-            FamilyFigure.FitFabric(plate, look, true);
+            plate.SetColor("_BaseColor", look.plate);
             glow = Own(new Material(lit) { name = member + ".light" });
             glow.SetTexture("_BaseMap", null);
             glow.SetColor("_BaseColor", Color.black);
@@ -433,7 +451,7 @@ namespace SpaceDragon.Dogfight
         /// <summary>The light breathes as it does in chapter one.</summary>
         public void Glow(float seconds, bool lessMotion)
         {
-            float breath = FamilyMember.SeamPulse(time, lessMotion);
+            float breath = lessMotion ? 1 : 1 + .16f * Mathf.Sin(time * 1.9f);
             glow.SetColor("_EmissionColor", light * (2.6f * breath));
         }
 

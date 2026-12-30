@@ -16,9 +16,21 @@ namespace SpaceDragon.Dogfight
         public CockpitRail(Transform parent, bool core = false, bool emitter = false, bool setter = false)
         {
             var file = Resources.Load<TextAsset>(setter ? "TripoHull/setter" : emitter ? "TripoHull/emitter" : core ? "TripoHull/core" : "TripoHull/rail");
-            if (file == null) return;
-            var data = file.bytes;
-            Resources.UnloadAsset(file);
+            byte[] data;
+            if (file != null)
+            {
+                data = file.bytes;
+                Resources.UnloadAsset(file);
+            }
+            else if (setter)
+            {
+                // The prebuilt Windows player predates this Resources entry.
+                using var packed = typeof(CockpitRail).Assembly.GetManifestResourceStream("Evenfall.Setter");
+                if (packed == null) return;
+                using var reader = new BinaryReader(packed);
+                data = reader.ReadBytes((int)packed.Length);
+            }
+            else return;
             try
             {
                 // Single-detail SDR1 from tools/tripo/cockpit-rail.cjs.

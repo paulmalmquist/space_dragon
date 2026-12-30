@@ -1,5 +1,7 @@
 # Current project state
 
+**December 30, 2026 · SD-199.** [HORIZON](../reports/2026-12-29-floorplan/horizon.md) is the combined local Windows review build. Start with its offline playlist for the full first chapter, Day 2, town, boarding, combat, Oscar and movement labs. It includes Silk and the restored cabin and jump scenery. Owner review is open.
+
 **December 30, 2026 · SD-194.** [Silk](../reports/2026-12-29-floorplan/silk.md) uses SKYLINE for a private review of finer hair, moving eyelid shadows and the timing of facial reactions. The original player remains unchanged.
 
 **December 30, 2026 · SD-194.** [Veil](../reports/2026-12-29-floorplan/veil.md) uses separate eye reflections, loose hair movement and a mouth shadow that follows speech. Private Unity review only. Likeness approval and integration remain open.

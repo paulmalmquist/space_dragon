@@ -171,6 +171,24 @@ namespace SpaceDragon.Dogfight
             EvasionEnergy += Mathf.Min(amount, Mathf.Max(0, Tuning.EvasionCapacity - EvasionEnergy));
         }
 
+        // The helm shares one inertial pose with collision, weapons and the camera.
+        // Only station keeping can decelerate below the normal cruise envelope.
+        internal void SetHelmPose(Vector3 position, Quaternion attitude, float speed)
+        {
+            Position = position;
+            Rotation = attitude.normalized;
+            Speed = speed;
+            Velocity = cruiseVelocity = Forward * Speed;
+            YawRate = PitchRate = Bank = bankVelocity = 0;
+        }
+
+        internal void ReleaseHelm()
+        {
+            Quaternion heading = Rotation;
+            ResolveContact(Position, Velocity);
+            Rotation = heading;
+        }
+
         public void FoldForward()
         {
             Position += Forward * 2400;

@@ -8,7 +8,7 @@ namespace SpaceDragon.Dogfight
     public sealed class ChaseCameraState
     {
         // Ship framing: larger in view without scaling the actor or hit shapes.
-        public const float CruiseDistance = 8.0f, CruiseHeight = 3.1f;
+        public const float CruiseDistance = 6.95f, CruiseHeight = 2.62f, Shoulder = .92f;
         public const float LookAhead = 42f, LookHeight = 1.2f;
         const float CruiseLens = 61f, AimLens = 40f, LensResponse = 7f;
         const float AimResponse = 12f, AimSetback = 4.5f;
@@ -42,7 +42,9 @@ namespace SpaceDragon.Dogfight
             float normal=Mathf.InverseLerp(54,88,flight.Speed),boost=Mathf.InverseLerp(88,148,flight.Speed);
             float setback=reducedMotion?0:.4f*normal+.7f*boost;
             float response=snap?1:1-Mathf.Exp(-TurnResponse*dt);
-            Vector3 seat=Anchor-flight.Forward*(CruiseDistance+setback)+flight.Up*CruiseHeight,aim=Anchor+flight.Forward*LookAhead+flight.Up*LookHeight;
+            Vector3 seat=Anchor-flight.Forward*(CruiseDistance+setback)+flight.Up*CruiseHeight
+                +flight.Rotation*Vector3.right*(wreckAnchor.HasValue ? 0 : Shoulder);
+            Vector3 aim=Anchor+flight.Forward*LookAhead+flight.Up*LookHeight;
             if(snap){followPosition=seat;look=aim;}
             else if(ExactFollow&&dt>0){followPosition=Follow(followPosition,previousSeat,seat,TurnResponse,dt);look=Follow(look,previousAim,aim,LookResponse,dt);}
             else{followPosition=Vector3.Lerp(followPosition,seat,response);look=Vector3.Lerp(look,aim,1-Mathf.Exp(-LookResponse*dt));}

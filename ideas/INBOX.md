@@ -4,6 +4,14 @@ Write below in whatever order it occurs to you. Plain text is enough. You can al
 
 ## New thoughts
 
+### December 30, 2026 — SD-199 · One build and a complete review
+
+> Wrap up the work in other channels to get to a single build. Feel free to delegate work to the other sessions but let’s get to a current build, record videos for all facets of the game that we have so I can do a comprehensive review
+
+> When done link all videos in a row here
+
+CONFIRMED · [HORIZON review](../docs/reports/2026-12-29-floorplan/horizon.md). Combine the current Windows player features, cover the playable scenes and lab routes, and link the recordings directly. Public release and likeness approval remain open.
+
 ### December 30, 2026 — SD-194 · SKYLINE close-ups
 
 > Keep refining the hum. focus on making the hair look less sculpted and the eyes and facial expressions more photorealistic. use the latest SKYLINE build, coordinate with the other sessions and show me the full chapter when you’re done.

@@ -14,6 +14,9 @@ namespace SpaceDragon.Family
         public readonly Color Plate, Light, Cloth;
         public readonly int Portrait, Seed;
         public readonly float FaceScale, Collar;
+        // Ratio to this actor's original bind rig. Used by the figure, clothes
+        // and contact points, leaving scene transforms free for placement.
+        public float BodyScale => this == Luke ? .914f : 1f;
         public readonly string Idle, Stroll, Walk, Run;
         public readonly FamilyMotion Motion;
         public string Wardrobe => Id + ".home";
