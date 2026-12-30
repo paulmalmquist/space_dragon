@@ -4,7 +4,7 @@ The Windows cockpit understands a bounded English command language. The same [pa
 
 ## First flight
 
-Launch the Windows player with `-oscarCockpit` for the isolated chart. Hold Left Ctrl or the right stick button, speak and release. Alternatively, press `/`, type and press Enter. Use Backspace outside the editor or hold the right stick button and press B to interrupt. Steering also takes back the helm. Press F6 for the input device, microphone mute, volume and reduced motion. Hands-free requires `-oscarAdult` and explicit activation. `-noAI` disables the feature. [Private Convai setup](../story/oscar/README.md) is optional.
+Launch the Windows player with `-oscarCockpit` for the isolated chart. Hold Left Ctrl or hold R3 until **Listening** appears, then speak and release. Tap R3 to switch views. While holding L2, press R3 to center aim. Alternatively, press `/`, type and press Enter. Use Backspace outside the text box or hold R3 and press B (Circle) to cancel. Steering, throttle, boost, roll or a break turn return the helm during delegated flight. Press F6 for the input device, microphone mute, volume and reduced motion. Hands-free requires `-oscarAdult` and explicit activation. `-noAI` disables the feature. [Private Convai setup](../story/oscar/README.md) is optional.
 
 1. Ask “Oscar, are you scared?” Then ask “How do you do a barrel roll?” The second request should leave the ship steady.
 2. Say “Can you do a barrel roll?” Watch the rotation and wait for completion.

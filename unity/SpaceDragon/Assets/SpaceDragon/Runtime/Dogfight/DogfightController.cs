@@ -66,7 +66,8 @@ namespace SpaceDragon.Dogfight
             ControllerDeviceName = sample.Connected ? pad.displayName : "";
             var context = Dead ? ControllerContext.Disabled : Paused ? ControllerContext.Paused :
                 comeback.Active ? ControllerContext.Comeback : ControllerContext.Flight;
-            controllerActions = controllerInput.Read(sample, realDt, context, Tactics.IsRepairing, tuning.EnableIndependentBank);
+            controllerActions = controllerInput.Read(sample, realDt, context, Tactics.IsRepairing,
+                tuning.EnableIndependentBank, oscarRadio: OscarReady);
             if (!sample.Connected) UsingController = false;
             else if (controllerActions.Activity) { UsingController = true; pointerActive = false; }
             else if ((Keyboard.current != null && Keyboard.current.anyKey.wasPressedThisFrame) ||
@@ -103,7 +104,7 @@ namespace SpaceDragon.Dogfight
                 keyboard.upArrowKey.isPressed || keyboard.downArrowKey.isPressed);
             if (actions.Steer != Vector2.zero || (UsingController && !keyboardSteering)) input.Steer = actions.Steer;
             if (actions.Throttle != 0) input.Throttle = actions.Throttle;
-            if (actions.CenterAim && actions.Zoom) { aim = Vector2.zero; pointerActive = false; }
+            if (actions.CenterAim) { aim = Vector2.zero; pointerActive = false; }
             else if (actions.Aim != Vector2.zero)
             { aim += actions.Aim * Mathf.Max(0, dt) * tuning.ControllerAimRate; pointerActive = false; }
             aim = new Vector2(Mathf.Clamp(aim.x, -.94f, .94f), Mathf.Clamp(aim.y, CockpitActive ? -.45f : -.88f, .88f));

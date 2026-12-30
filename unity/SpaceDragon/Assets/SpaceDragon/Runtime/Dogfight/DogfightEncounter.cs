@@ -335,7 +335,7 @@ namespace SpaceDragon.Dogfight
                 input = ReadInput(keyboard,mouse,dt,ref fire,ref launch,ref breathFire);
                 MergeControllerInput(ref input,ref fire,ref launch,ref breathFire,dt);
             }
-            PilotInput(dt,ref input);
+            PilotInput(ref input);
             if(trial) fire=launch=breathFire=false;
             pendingMissile|=launch;pendingBreath|=breathFire;
             if (inCabin) CancelCockpitRipple();
@@ -381,7 +381,11 @@ namespace SpaceDragon.Dogfight
                     if(right&&!left&&!k.qKey.isPressed)RequestCombatRoll(1);
                 }
                 if(UseSpacecraftDragon)breakHeld=k.bKey.isPressed && !boardingKeyHeld;
-                else if(!boardingKeyHeld && !FollowingMember && k.bKey.wasPressedThisFrame){if(steer.x==0)Flight.RequestBreak();else Flight.RequestBreak(steer.x>0?1:-1);}
+                else if(!boardingKeyHeld && !FollowingMember && k.bKey.wasPressedThisFrame)
+                {
+                    TakeManualHelm();
+                    if(steer.x==0)Flight.RequestBreak();else Flight.RequestBreak(steer.x>0?1:-1);
+                }
                 throttle=(k.rKey.isPressed?1:0)-(k.fKey.isPressed?1:0);boost=k.leftShiftKey.isPressed||k.rightShiftKey.isPressed;
                 if(k.tabKey.isPressed && !selectorConsumed && !Tactics.IsRepairing) {repairHold+=dt;if(repairHold>.15f)RepairSelectorOpen=true;}
                 if(k.tabKey.wasReleasedThisFrame){repairHold=0;selectorConsumed=false;RepairSelectorOpen=false;}

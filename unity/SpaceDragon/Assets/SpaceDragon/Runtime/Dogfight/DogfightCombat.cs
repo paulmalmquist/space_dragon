@@ -117,6 +117,8 @@ namespace SpaceDragon.Dogfight
         void RequestCombatRoll(int direction)
         {
             if (FollowingMember) return;
+            // Release the delegated flight before starting a paid native roll.
+            TakeManualHelm();
             rollThreats.Clear();
             foreach (var bolt in bolts) if (bolt.Hostile)
                 rollThreats.Add(new PerfectRollThreat(bolt.Id,bolt.Position,bolt.Velocity,bolt.Life));

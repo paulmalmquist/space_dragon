@@ -17,7 +17,7 @@ namespace SpaceDragon.Dogfight
             OscarVoice.Recognizing || speech.Thinking ? "Thinking" : helm.Busy ? helm.Phase.ToString() :
             OscarVoice.Speaking ? "Speaking" : "Idle";
         OscarConversation speech;
-        bool oscarEnabled, adult, editing, preferences, talkHeld, headset;
+        bool oscarEnabled, adult, editing, preferences, talkHeld, keyboardTalk, headset;
         int serialNumber, chartLimit;
         string subtitle, inputLine, topic;
         float subtitleTime;
@@ -90,9 +90,15 @@ namespace SpaceDragon.Dogfight
         }
         void PauseOscar()
         {
-            StopTyping(); preferences = talkHeld = false;
+            StopTyping(); preferences = talkHeld = keyboardTalk = false;
+            BlockOscarViewToggle();
             if (OscarVoice != null) OscarVoice.HandsFree = false;
             Silence();
+        }
+        void BlockOscarViewToggle()
+        {
+            controllerInput?.CancelOscarGesture();
+            controllerActions.SwitchView = false;
         }
         void CloseOscar()
         {
@@ -152,15 +158,15 @@ namespace SpaceDragon.Dogfight
             if (helm == null) return false;
             if (!OscarReady)
             {
-                if (OscarVoice != null && (editing || OscarVoice.Busy || OscarVoice.HandsFree || speech.Thinking || preferences)) PauseOscar();
+                if (OscarVoice != null && (editing || talkHeld || OscarVoice.Busy || OscarVoice.HandsFree || speech.Thinking || preferences)) PauseOscar();
                 return false;
             }
             InitRadio();
             subtitleTime -= dt;
-            var pad = Gamepad.current;
             bool escape = k?.escapeKey.wasPressedThisFrame == true;
             if (editing)
             {
+                BlockOscarViewToggle();
                 if (escape) StopTyping();
                 else if (k?.enterKey.wasPressedThisFrame == true) { string words = inputLine; StopTyping(); Receive(words); }
                 else if (k?.backspaceKey.wasPressedThisFrame == true && inputLine.Length > 0) inputLine = inputLine.Substring(0,inputLine.Length-1);
@@ -170,9 +176,17 @@ namespace SpaceDragon.Dogfight
             {
                 PauseOscar(); editing = true; typing=k; k.onTextInput += TypeOscar; k=null; m=null;
             }
-            else if (k?.f6Key.wasPressedThisFrame == true) preferences = !preferences;
+            else if (k?.f6Key.wasPressedThisFrame == true)
+            {
+                preferences = !preferences;
+                BlockOscarViewToggle();
+                if (talkHeld) Silence();
+                talkHeld = keyboardTalk = false;
+                k = null; m = null;
+            }
             else if (preferences)
             {
+                BlockOscarViewToggle();
                 if (escape) preferences=false;
                 if (k?.mKey.wasPressedThisFrame == true) OscarVoice.Muted = !OscarVoice.Muted;
                 if (k?.hKey.wasPressedThisFrame == true && adult) OscarVoice.HandsFree = !OscarVoice.HandsFree;
@@ -183,15 +197,24 @@ namespace SpaceDragon.Dogfight
                 k=null; m=null;
             }
             else if (k?.backspaceKey.wasPressedThisFrame == true ||
-                pad?.rightStickButton.isPressed == true && pad.buttonEast.wasPressedThisFrame ||
+                controllerActions.OscarCancel ||
                 escape && (OscarBusy || OscarVoice.Busy))
             {
-                Silence(); Receive("cancel that"); talkHeld = false; return true;
+                controllerInput?.CancelOscarGesture();
+                Silence(); Receive("cancel that"); talkHeld = keyboardTalk = false; return true;
             }
             else
             {
-                bool down = k?.leftCtrlKey.isPressed == true || pad?.rightStickButton.isPressed == true;
-                if (down != talkHeld)
+                var ctrl = k?.leftCtrlKey;
+                keyboardTalk = ctrl?.isPressed == true && (keyboardTalk || ctrl.wasPressedThisFrame);
+                bool down = keyboardTalk || controllerActions.OscarTalk;
+                if (!Application.isFocused)
+                {
+                    controllerInput?.CancelOscarGesture();
+                    if (talkHeld) Silence();
+                    talkHeld = keyboardTalk = false;
+                }
+                else if (down != talkHeld)
                 {
                     if (down) Silence();
                     OscarVoice.Listen(down); talkHeld = down;
@@ -232,7 +255,9 @@ namespace SpaceDragon.Dogfight
                 string dest = helm.Course != null && helm.Course != Place ? "   /   " + OscarWorlds.Find(helm.Course).Name : "";
                 Band(767,31,"OSCAR     /     " + OscarState.ToUpperInvariant() + "        •        " + PlanetName + dest +
                     "        •        " + (OscarVoice.Muted ? "MIC MUTED" : headset ? "ADULT LINK" : "LOCAL"),helm.Busy ? gold : frost,label);
-                string hint = "Hold Ctrl or R3 to talk      /   Type      F6   Audio      Backspace   Cancel";
+                string hint = UsingController
+                    ? "Hold R3 to talk      Tap R3 for chase view      R3 + B/Circle to cancel"
+                    : "Hold Ctrl to talk      /   Type      F6   Audio      Backspace   Cancel";
                 Band(798,66,editing ? "›   "+inputLine+"_" : OscarVoice.Listening ? "Listening…" :
                     subtitleTime>0 || OscarVoice.Speaking ? subtitle : hint, Color.white,editing || subtitleTime>0 ? readout : label);
                 if (!preferences) return;

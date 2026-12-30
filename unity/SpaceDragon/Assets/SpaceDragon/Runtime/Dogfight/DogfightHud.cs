@@ -643,7 +643,7 @@ namespace SpaceDragon.Dogfight
             if(UsingController)
             {
                 var padRect=new Rect(32,compact?322:98,compact?270:340,196);Panel(padRect,Cyan,.9f);
-                Text(new Rect(padRect.x+12,padRect.y+7,padRect.width-24,23),"LS FLY / RS AIM / R3 VIEW",Cyan,label);
+                Text(new Rect(padRect.x+12,padRect.y+7,padRect.width-24,23),"LS FLY / RS AIM / TAP R3 VIEW",Cyan,label);
                 string[] controls={"R2 "+PrimaryLabel+" / L2 ZOOM","L1/R1 ROLL / L2+L1/R1 BANK","CROSS BOOST / CIRCLE TURN",
                     "SQUARE MISSILE / TRIANGLE BEAM","DPAD UP HELP / DOWN WINGMAN","OPTIONS PAUSE / FULL CONTROLS","DPAD LEFT / RIGHT THROTTLE"};
                 for(int i=0;i<controls.Length;i++)Text(new Rect(padRect.x+12,padRect.y+33+i*22,padRect.width-24,21),controls[i],Muted,small);
@@ -743,7 +743,7 @@ namespace SpaceDragon.Dogfight
             }
             else if(UsingController)
             {
-                string[] controls={"LS FLY / RS AIM / L3 CABIN / R3 COCKPIT","R2 "+PrimaryLabel+" / L2 ZOOM",
+                string[] controls={"LS FLY / RS AIM / L3 CABIN / TAP R3 VIEW","R2 "+PrimaryLabel+" / L2 ZOOM",
                     "L1/R1 ROLL / CHASE   L2 + L1/R1 BANK","CROSS BOOST / CIRCLE SHARP TURN","SQUARE MISSILE / TRIANGLE FIRE BEAM",
                     "DPAD UP HELP / DPAD DOWN WINGMAN","DPAD LEFT / RIGHT THROTTLE","HOLD SHARE/CREATE + DPAD LEFT / UP / RIGHT",
                     "REPAIR: HULL / PROPULSION / WEAPONS",
