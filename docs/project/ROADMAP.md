@@ -1,5 +1,7 @@
 # What comes next
 
+**SD-194 · Reflections and contact.** [Veil](../reports/2026-12-29-floorplan/veil.md) tests per-eye lamp reflections and lip shadow. Check off-axis catchlights, hair ends against shoulders and the teeth during open vowels. A dedicated cornea shader remains an option if close-up material cost or the simplified highlights warrant it.
+
 **SD-194 · Eye response.** [Compare portraits against Satin](../reports/2026-12-29-floorplan/glint.md). Evaluate view-dependent corneal reflections in a future URP shader pass. Check the hair silhouette on head turns.
 
 **SD-194 · Portraits.** [Compare the latest lighting and expression pass](../reports/2026-12-29-floorplan/satin.md). Prioritize hair highlights and mouth interiors in the next matched close-ups. Keep the GRADE player intact.

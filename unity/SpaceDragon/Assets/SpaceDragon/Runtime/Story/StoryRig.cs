@@ -114,8 +114,12 @@ namespace SpaceDragon.FirstContact
             clothing = actor.Clothing;
             iris = actor.Eyes;
             skin = actor.Face;
-            GradePortrait(skin.sharedMesh);
+            // Enable the entire trial only with the optional reflection maps.
+            // Earlier players keep their Glint portrait masks and hair rig.
+            var trial = StoryFiles.Has("cornea_hazel.png") && StoryFiles.Has("cornea_brown.png");
+            GradePortrait(skin.sharedMesh, trial);
             FinishSkin();
+            if (trial) cornea = Cornea.Create(iris, member, skin.sharedMesh, paint);
             height = actor.Height;
             int count = figure.Joints.Count;
             names = new string[count]; bone = skin.bones; rest = new Quaternion[count];
@@ -320,6 +324,7 @@ namespace SpaceDragon.FirstContact
             Curl(fingersL, armL[2], left.grip, 1);
             Curl(fingersR, armR[2], right.grip, -1);
             AnimateFace(seconds);
+            SettleHair(seconds);
         }
 
         public Vector3 Eyes => (bone[eyeL].position + bone[eyeR].position) * .5f;

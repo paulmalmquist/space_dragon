@@ -4,6 +4,12 @@ Write below in whatever order it occurs to you. Plain text is enough. You can al
 
 ## New thoughts
 
+### December 30, 2026 — SD-194 · Scene lighting and mouth shadow
+
+> Keep refining the hum. focus on realistic eye reflections, hair and the mouth shading fix. consider free unity assets or equivalent elsewhere. coordinate with the other sessions and show me the full chapter when you’re done.
+
+CONFIRMED · in-progress · [Veil review](../docs/reports/2026-12-29-floorplan/veil.md). Test room reflections, hair movement and lip shadow against Glint in the private GRADE player.
+
 ### December 30, 2026 — SD-194 · Eye and hair follow-up
 
 > Continue on photorealism and consider free unity assets or equivalent elsewhere

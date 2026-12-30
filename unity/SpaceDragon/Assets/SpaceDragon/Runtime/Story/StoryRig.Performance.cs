@@ -238,18 +238,68 @@ namespace SpaceDragon.FirstContact
 
         // The portrait chart stays in eye-relative millimetres through expressions.
         // Remap only the skin's baked occlusion. Keep hair, eyes and clothes intact.
-        private static void GradePortrait(Mesh head)
+        // HOM1 restores the two mouth strips muted in the cabin. The enamel
+        // samples the shirt atlas, so add lip shadow on the head vertices only.
+        // Centres match tools/tripo/cabin_eyes.py in the fitted crew source.
+        private readonly System.Collections.Generic.List<(int index, Color32 shade, Color32 exposed)> enamelStrip =
+            new System.Collections.Generic.List<(int, Color32, Color32)>();
+        private Color32[] portraitColors;
+        private int shadowStep;
+        private float mouthLight;
+
+        private void LightMouth(float projectedIris)
+        {
+            // At conversational distance the upper lip screens the incisors.
+            // Fade back to the occluded pose once the teeth become subpixel.
+            int level = Mathf.RoundToInt(12 * mouthLight * Mathf.InverseLerp(2, 6, projectedIris));
+            if (level == shadowStep || enamelStrip.Count == 0) return;
+            shadowStep = level;
+            foreach (var point in enamelStrip)
+                portraitColors[point.index] = Color32.Lerp(point.shade, point.exposed, level / 12f);
+            skin.sharedMesh.colors32 = portraitColors;
+        }
+
+        private Vector2 EnamelCentre()
+        {
+            switch (member.Id)
+            {
+                case "paul": return new Vector2(405, 751);
+                case "maria": return new Vector2(1065, 1042);
+                case "luke": return new Vector2(459, 261);
+                case "luna": return new Vector2(1766, 1477);
+                case "lyla": return new Vector2(963, 1416);
+                default: return new Vector2(-100, -100);
+            }
+        }
+
+        private void GradePortrait(Mesh head, bool trial)
         {
             var chart = new System.Collections.Generic.List<Vector3>(head.vertexCount);
             head.GetUVs(1, chart);
             var masks = head.colors32;
             if (chart.Count != head.vertexCount || masks.Length != chart.Count) return;
+            Vector2 enamel = EnamelCentre();
+            var atlas = trial ? head.uv : null;
             for (int i = 0; i < masks.Length; i++)
             {
                 var q = chart[i];
                 var mask = masks[i];
-                if (mask.b < 80 || mask.g > 100 || q.z < -45) continue;
+                if (q.z < -45) continue;
                 float x = Mathf.Abs(q.x);
+                if (trial && x < 46 && q.y < -32 && q.y > -96 && i < atlas.Length &&
+                    Mathf.Abs(atlas[i].x * 2048 - enamel.x) <= 4.1f &&
+                    Mathf.Abs((1 - atlas[i].y) * 2048 - enamel.y) <= 3.1f)
+                {
+                    // Light reaches the incisors more readily than the corners.
+                    Color32 exposed = mask;
+                    exposed.r = (byte)(exposed.r * Mathf.Lerp(.87f, .44f, Mathf.InverseLerp(4, 25, x)));
+                    mask.r = (byte)Mathf.RoundToInt(mask.r * Mathf.Lerp(.21f, .035f, Mathf.InverseLerp(4, 25, x)));
+                    mask.a = (byte)(mask.a / 2);
+                    enamelStrip.Add((i, mask, exposed));
+                    masks[i] = mask;
+                    continue;
+                }
+                if (mask.b < 80 || mask.g > 100) continue;
                 float Patch(float cx, float cy, float width, float height)
                 {
                     float u = (x - cx) / width, v = (q.y - cy) / height;
@@ -266,8 +316,10 @@ namespace SpaceDragon.FirstContact
                 mask.r = (byte)Mathf.RoundToInt(255 * Mathf.Clamp01(Mathf.Lerp(ao, soft, skinWeight)));
                 masks[i] = mask;
             }
+            if (trial) portraitColors = masks;
             head.colors32 = masks;
             SplitPortrait(head, chart);
+            if (trial) FitHairTips(head, chart, masks);
         }
 
         private float actingTime, speechPhase, speechNod, nodVelocity, syllable, voiceLevel, speechPause = 1;
@@ -432,11 +484,16 @@ namespace SpaceDragon.FirstContact
             float quiet = rest * (1 - Mathf.Clamp01(voiceLevel * 4)) * (1 - grin);
             float closure = Mathf.Max(lipSeal, quiet * .26f);
             float vowel = Mathf.Max(formed[9], formed[12]);
-            Shape("jaw", (Mood("jaw") * (1 - .55f * voiceLevel) + .09f * vowel + jawRest * (1 - rest)) * (1 - closure));
+            float jaw = (Mood("jaw") * (1 - .55f * voiceLevel) + .09f * vowel + jawRest * (1 - rest)) * (1 - closure);
+            float exposed = Mathf.SmoothStep(0, 1, (jaw * 2 + vowel + .55f * formed[10] + .2f * grin - .12f) / .63f);
+            mouthLight = Mathf.Lerp(mouthLight, exposed * (1 - closure), cutNow ? 1 : 1 - Mathf.Exp(-30 * dt));
+            Shape("jaw", jaw);
             Shape("funnel", Mood("funnel") * (1 - closure));
 
             // Slide the gaze on the fitted corneas without dragging the lids.
-            FamilyFigure.Gaze(iris, FamilyMotion.EyeTarget(eyeTurn.x, eyeTurn.y) * open);
+            var direction = FamilyMotion.EyeTarget(eyeTurn.x, eyeTurn.y) * open;
+            if (cornea != null) cornea.Aim(iris, direction, l, r);
+            else FamilyFigure.Gaze(iris, direction);
             // Soften overlapping spread vowels under a rounded /o/ or /u/.
             float round = Mathf.Clamp01(formed[12] + formed[13]);
             float Weight(int i) => i == 0 ? Mathf.Max(formed[0], quiet * .20f) : i < 9 ? formed[i] : formed[i] * (1 - closure)

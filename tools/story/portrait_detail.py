@@ -8,7 +8,7 @@ from PIL import Image
 from scipy.ndimage import gaussian_filter, map_coordinates
 
 
-def iris(src, hazel):
+def iris(src, hazel, reflection=True):
     expected = ('3f43a4de70e446186dac1760cfa01dfe36d530ed7564208455395b0ebcdf788a'
                 if hazel else '4659691c7295ad6206c78b003e5fd0e5f91dcd53032fa914a229bb48cabe424b')
     if hashlib.sha256(src.read_bytes()).hexdigest() != expected:
@@ -45,7 +45,8 @@ def iris(src, hazel):
     # travel with the iris, so avoid a strong painted white spot.
     window = np.exp(-((x-.95)/2.3)**2-((y-1.6)/.93)**2)
     lamp = np.exp(-((x-1.55)/.77)**2-((y-1.26)/.72)**2)
-    out += window[..., None]*[38, 45, 54] + lamp[..., None]*[205, 197, 178]
+    if reflection:
+        out += window[..., None]*[38, 45, 54] + lamp[..., None]*[205, 197, 178]
     out[x > 19] = [33, 19, 18]
     out[x < -19] = [107, 65, 58]
     return Image.fromarray(np.clip(np.rint(out), 0, 255).astype('uint8'))
@@ -62,7 +63,12 @@ def weave(src):
         field = gaussian_filter(rng.normal(size=page.shape[:2]), sigma, mode='wrap')
         return field / field.std()
     a = page[..., 3].astype(float)
-    a = 104 + .74 * (a-128) + 21*locks((16, 1.6)) + 12*locks((5, .45))
+    # Break the reflected strip along its length. Strands within the same
+    # lock share a gentle bend rather than running parallel at every height.
+    y, x = np.indices(a.shape)
+    x = x + 1.9 * locks((28, 18))
+    a = map_coordinates(a, [y, x], order=1, mode='grid-wrap')
+    a = 97 + .67*(a-128) + 19*locks((23, 1.4)) + 14*locks((8, .44)) + 15*locks((10, 6))
     page[..., 3] = np.clip(np.rint(a), 18, 223)
     return Image.fromarray(page)
 
@@ -75,5 +81,7 @@ if __name__ == '__main__':
     args.output.mkdir(exist_ok=True, parents=True)
     for name, image in [('iris_brown', iris(args.brown, False)),
                         ('iris_hazel', iris(args.brownlight, True)),
+                        ('cornea_brown', iris(args.brown, False, False)),
+                        ('cornea_hazel', iris(args.brownlight, True, False)),
                         ('hair_weave', weave(args.weave))]:
         image.save(args.output / (name+'.png'))

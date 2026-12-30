@@ -4,6 +4,10 @@ December 29, 2026 · SD-190 and SD-194 · Chapter 1 · Unity review
 
 **Reading the list.** Implemented means the change is in this branch. The [review record](../reports/2026-12-29-floorplan/first-flight.md) distinguishes the scenes filmed from the ones checked in source. Proposed items are visual targets for subsequent passes. They leave the dialogue, story events, five suit owners, game objectives, assist rules and checkpoint sequence intact.
 
+## December 30 · Reflections, hair and mouth
+
+**Private candidate.** [Veil](../reports/2026-12-29-floorplan/veil.md) gives each eye a separate reflection from the camera and scene lamps, applies a damped response at loose hair tips, and varies shadow on the restored enamel strip. Keep the existing eye apertures, scene timing and grip. The comparison uses Glint, including its original eye maps.
+
 ## December 30 · Eye and hair review
 
 **Private candidate.** [Portrait detail](../reports/2026-12-29-floorplan/glint.md) keeps the crew's fitted eye aperture, eyelids, gaze and lip cues. Reuse the same shot timings to judge iris separation, hair reflections and mouth closure at rest.

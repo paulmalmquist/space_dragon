@@ -79,6 +79,17 @@ namespace SpaceDragon.FirstContact
             return lamp;
         }
 
+        public void ReflectEyes(StoryRig[] actors)
+        {
+            var camera = lens.transform;
+            float tanY = Mathf.Tan(.5f * lens.fieldOfView * Mathf.Deg2Rad);
+            float tanX = tanY * lens.aspect;
+            float focal = .5f * lens.pixelHeight / tanY;
+            foreach (var actor in actors)
+                if (actor.root.gameObject.activeInHierarchy)
+                    actor.ReflectEyes(camera, focal, tanX, tanY, key, lamps);
+        }
+
         public Light this[string name] => lamps[name];
         public void Out(string name) { if (lamps.TryGetValue(name, out var lamp)) lamp.enabled = false; }
 

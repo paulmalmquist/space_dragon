@@ -310,7 +310,12 @@ namespace SpaceDragon.FirstContact
             Shades();
             for (int i = 0; i < light.Count; i++) light[i]();
             fx.Tick(seconds);
-            if (draw) fx.End();
+            if (draw)
+            {
+                // Resolve after the camera move and the screen and pod lights.
+                look.ReflectEyes(cast.all);
+                fx.End();
+            }
             TickAsk(real);
             pressed = false;
         }
