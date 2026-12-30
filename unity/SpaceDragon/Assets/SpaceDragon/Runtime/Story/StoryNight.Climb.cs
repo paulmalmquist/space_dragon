@@ -168,7 +168,7 @@ namespace SpaceDragon.FirstContact
             luke.Stand(.24f);
             Turn(luke, new Vector3(10, 0, Lane), .28f);
             // Sightline through the open lane at Luke's height.
-            yard["far"].enabled = false; town.Show(true); water.gameObject.SetActive(true); if (!light.Contains(Water)) light.Add(Water); look.Air(90, 1500, new Color(.024f, .036f, .064f), 3000);
+            Shore(false); town.Show(true); water.gameObject.SetActive(true); if (!light.Contains(Water)) light.Add(Water); look.Air(90, 1500, new Color(.024f, .036f, .064f), 3000);
             Cut(() => new View(new Vector3(6.66f, 1.17f, Lane + .38f), new Vector3(11.5f, 1.72f, Lane - .14f), 58), .7f);
             Drop(new Vector3(150, 3, -118), new Vector3(330, 210, -40), 1.6f);
             Watch(luke, () => falls.Count > 0 ? Vector3.Lerp(falls[falls.Count - 1].from, falls[falls.Count - 1].to, Mathf.Clamp01(falls[falls.Count - 1].at / falls[falls.Count - 1].take)) : new Vector3(150, 3, -118));
@@ -243,7 +243,7 @@ namespace SpaceDragon.FirstContact
             yield return Say("p06", .1f);
             paul.Feel("browUp", 0);
             yield return Wait(.25f);
-            yard["far"].enabled = true; town.Show(false); water.gameObject.SetActive(false); light.Remove(Water); YardLight();
+            Shore(true); town.Show(false); water.gameObject.SetActive(false); light.Remove(Water); YardLight();
             var way = new[] { land, new Vector3(6.76f, 0, .66f), new Vector3(5.1f, 0, 1.05f), new Vector3(LukeSpot.x + .55f, 0, LukeSpot.z - .05f) };
             float far = 0, total = Length(way);
             Vector3 eye = luke.root.position;

@@ -85,7 +85,7 @@ namespace SpaceDragon.FirstContact
                 var one = speaking[i];
                 one.at += seconds;
                 if (one.at >= one.length) { one.who?.Speak(null); speaking.RemoveAt(i); continue; }
-                one.who?.Speak(voice.Mouth(one.id, one.at));
+                one.who?.Speak(voice.Mouth(one.id, one.at + .033f));
             }
         }
 

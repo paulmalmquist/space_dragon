@@ -365,7 +365,7 @@ namespace SpaceDragon.FirstContact
         {
             voice.Play("streak", .6f, .8f); voice.Hold("wind", .35f, 2); voice.Hold("amb_night", .2f, 3); shake = .3f;
             fx.Burst(new Vector3(LiftSpot.x, .1f, LiftSpot.z), 60, new Color(.5f, .6f, .75f), 4, .03f, .9f, 0, 2.5f);
-            yard["far"].enabled = false; town.Show(true); water.gameObject.SetActive(true); if (!light.Contains(Water)) light.Add(Water); light.Add(TownLights); light.Add(Gates);
+            Shore(false); town.Show(true); water.gameObject.SetActive(true); if (!light.Contains(Water)) light.Add(Water); light.Add(TownLights); light.Add(Gates);
             if (mirror != null) mirror.enabled = false;
             shade = 0; marksUp = 1;
             gates.Clear();
@@ -453,7 +453,7 @@ namespace SpaceDragon.FirstContact
             Asked(); wish = Vector2.zero;
             // Down, softly, more or less together.
             var land = flockAt; float ground = Floor(land.x, land.z) + .95f;
-            yard["far"].enabled = true; town.Show(false); water.gameObject.SetActive(false); light.Remove(Water); light.Remove(TownLights); light.Remove(Gates); marksUp = 0; YardLight(); if (mirror != null) mirror.enabled = true;
+            Shore(true); town.Show(false); water.gameObject.SetActive(false); light.Remove(Water); light.Remove(TownLights); light.Remove(Gates); marksUp = 0; YardLight(); if (mirror != null) mirror.enabled = true;
             shade = 1;
             voice.Hold("wind", 0, 1); voice.Hold("amb_night", .55f, 2); voice.Hold("m_fly", 0, 4); voice.Hold("m_yard", .4f, 4);
             yield return Over(1.3f, t => { flockAt = new Vector3(land.x, Mathf.Lerp(land.y, ground, Ease(t)), land.z); Level(t); thrust = 1.2f * (1 - t * t); voice.Hold("thrust", .3f * (1 - t), .1f); Flock(); });

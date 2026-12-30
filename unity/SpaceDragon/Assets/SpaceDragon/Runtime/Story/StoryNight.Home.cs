@@ -45,7 +45,7 @@ namespace SpaceDragon.FirstContact
         private void Indoor()
         {
             RoomLight(); Lamps(1);
-            light.Remove(Water); town.Show(false); water.gameObject.SetActive(false); yard["far"].enabled = true; shade = 1; flying = false; thrust = 0;
+            light.Remove(Water); town.Show(false); water.gameObject.SetActive(false); Shore(true); shade = 1; flying = false; thrust = 0;
             foreach (string lamp in new[] { "porch", "door", "string", "string2", "play", "hands", "shield" }) look.Out(lamp);
             puddle.enabled = false; Slick(0); SetFence(87); LetGo(); HideLimbs();
             foreach (var one in cast.all) { StopPointing(one); one.Calm(); suits[one].Show(one == paul ? suits[one].reach : -1); }
@@ -203,7 +203,7 @@ namespace SpaceDragon.FirstContact
             yield return Wait(1.0f);
             yield return Say("n03", 1.1f);
             // Up, over the roof, over the whole sleeping town.
-            town.Show(true); yard["far"].enabled = false; water.gameObject.SetActive(true); light.Add(Water); light.Add(TownLights); marksUp = 0;
+            town.Show(true); Shore(false); water.gameObject.SetActive(true); light.Add(Water); light.Add(TownLights); marksUp = 0;
             look.Air(300, 3200, new Color(.024f, .036f, .064f), 5000);
             room["walls+hall"].enabled = false;                 // it stands outside the roof
             look.key.cullingMask = ~(1 << Indoors);

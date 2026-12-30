@@ -6,7 +6,7 @@ namespace SpaceDragon.FirstContact
     internal sealed partial class StoryRig
     {
         private float actingTime, speechPhase, speechNod, nodVelocity, syllable, voiceLevel, speechPause = 1;
-        private float lidLag, headTravel;
+        private float lidLag, headTravel, cheek, lidFollow, emphasis;
         private readonly float[] formed = new float[StoryVoice.Shapes.Length];
 
         private void Shape(string key, float amount)
@@ -33,7 +33,7 @@ namespace SpaceDragon.FirstContact
             for (int i = 0; i < mouth.Length; i++)
             {
                 // Form closures promptly. Ease vowels out across the next consonant.
-                float rate = mouth[i] > formed[i] ? (i < 2 ? 90 : 56) : 33;
+                float rate = mouth[i] > formed[i] ? (i < 2 ? 90 : 50) : (i < 9 ? 36 : 23);
                 formed[i] += (mouth[i] - formed[i]) * (1 - Mathf.Exp(-rate * dt));
                 syllableNow = Mathf.Max(syllableNow, formed[i]);
             }
@@ -43,10 +43,13 @@ namespace SpaceDragon.FirstContact
                 speechPause = 0;
             }
             else speechPause += dt;
+            // A rise in articulation carries a small accent even inside a phrase.
+            float accent = Mathf.Clamp01((syllableNow - voiceLevel - .10f) * 2);
+            emphasis += (accent - emphasis) * (1 - Mathf.Exp(-(accent > emphasis ? 18 : 5) * dt));
             voiceLevel += (syllableNow - voiceLevel) * (1 - Mathf.Exp(-9 * dt));
             syllable *= Mathf.Exp(-6 * dt);
             if (cut) { speechNod = nodVelocity = 0; }
-            else if (dt > 0) speechNod = Mathf.SmoothDamp(speechNod, 4.6f * syllable + .85f * voiceLevel,
+            else if (dt > 0) speechNod = Mathf.SmoothDamp(speechNod, 2.55f * syllable + .65f * voiceLevel + 1.4f * emphasis,
                                                          ref nodVelocity, .135f, 38, dt);
             actingTime += dt;
             speechPhase += dt * .32f * voiceLevel;
@@ -86,24 +89,35 @@ namespace SpaceDragon.FirstContact
             float Blink(float t) => asleep ? 1 : FamilyMotion.Lid(t);
             float l = Mathf.Max(Blink(blinkAge), Mood("blinkL"));
             float r = Mathf.Max(Blink(blinkAge - lidLag), Mood("blinkR"));
+            // Lids trail downward gaze, cheeks trail a smile. Keep a full blink intact.
+            float down = Mathf.InverseLerp(2, 20, -eyeTurn.y) * gazeNow;
+            lidFollow = Mathf.Lerp(lidFollow, down, 1 - Mathf.Exp(-20 * dt));
+            l += (1 - l) * .23f * lidFollow;
+            r += (1 - r) * .23f * lidFollow;
             float open = FamilyMotion.Openness(l, r);
             Shape("blinkL", l); Shape("blinkR", r);
             float smile = Mood("smile");
-            float wide = Mood("wide");
+            cheek = Mathf.Lerp(cheek, smile, 1 - Mathf.Exp(-(smile > cheek ? 10 : 4) * dt));
+            float wide = Mood("wide") * (1 - .3f * lidFollow);
             Shape("wide", open * wide);
-            Shape("squint", FamilyMotion.Squint(open, wide, Mood("squint"), smile));
-            Shape("browUp", Mood("browUp") + .22f * syllable + .08f * voiceLevel);
+            Shape("squint", FamilyMotion.Squint(open, wide, Mood("squint") + .055f * emphasis, cheek));
+            Shape("browUp", Mood("browUp") + .14f * syllable + .16f * emphasis * (1 - Mood("browDown")));
             Shape("browSad", Mood("browSad")); Shape("browDown", Mood("browDown"));
             Shape("frown", Mood("frown")); Shape("smile", smile * (1 - .42f * voiceLevel));
-            Shape("jaw", Mood("jaw")); Shape("funnel", Mood("funnel"));
+            // Let bilabials close the mouth even under a surprised expression.
+            float closure = Mathf.Clamp01(formed[0] * 1.6f);
+            float vowel = Mathf.Max(formed[9], formed[12]);
+            Shape("jaw", (Mood("jaw") * (1 - .55f * voiceLevel) + .09f * vowel) * (1 - closure));
+            Shape("funnel", Mood("funnel") * (1 - closure));
 
             // Slide the gaze on the fitted corneas without dragging the lids.
             FamilyFigure.Gaze(iris, FamilyMotion.EyeTarget(eyeTurn.x, eyeTurn.y) * open);
+            float Weight(int i) => i < 9 ? formed[i] : formed[i] * (1 - closure);
             float total = 0;
-            for (int i = 0; i < formed.Length; i++) total += formed[i];
+            for (int i = 0; i < formed.Length; i++) total += Weight(i);
             float gain = mouthGain / Mathf.Max(1, total);
             for (int i = 0; i < formed.Length; i++)
-                if (mouthShape[i] >= 0) skin.SetBlendShapeWeight(mouthShape[i], 100 * Mathf.Clamp01(formed[i] * gain));
+                if (mouthShape[i] >= 0) skin.SetBlendShapeWeight(mouthShape[i], 100 * Mathf.Clamp01(Weight(i) * gain));
         }
     }
 }

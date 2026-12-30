@@ -1,5 +1,7 @@
 # Current project state
 
+**December 29, 2026 · SD-194.** [Chapter 1](../reports/2026-12-29-floorplan/chapter-one.md) combines the shared younger Luke candidate, revised facial motion and five Tripo houses on the far shore in a private Windows player.
+
 **December 29, 2026 · SD-190 / SD-194.** [The Hum review](../reports/2026-12-29-floorplan/first-flight.md) uses the seated playroom, revised Tripo performances and staged lift in a private Windows player. The shared LIFELIKE export remains unchanged.
 
 **December 29, 2026 · [LIFELIKE](../reports/2026-12-29-floorplan/lifelike.md)** on `lenovo/shared-cast` combines SHORELINE’s yard, [CADENCE](../reports/2026-12-29-cadence/README.md) motion, [OUTFIT](../reports/2026-12-29-outfit.md) equipment, fitted suits and First Contact’s shared cast in one nine-scene Windows development build. The 65 selected Unity tests passed. This is a local review build. The next downstairs changes belong to a separate pass.

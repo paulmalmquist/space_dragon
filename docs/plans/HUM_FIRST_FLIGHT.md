@@ -23,6 +23,8 @@ December 29, 2026 · SD-190 and SD-194 · Chapter 1 · Unity review
 ## 2. From a quiet evening to the impact
 
 **Implemented**
+- Start mouth targets two 60 Hz samples earlier. Carry vowels across syllables, let pressed lips interrupt vowels and relax jaw opening under a closure.
+- Delay the cheeks slightly after the smile. Follow a downward look with the upper lids and preserve full closure on blinks. Use changes in articulation to accent the brow and head, with a smaller phrase-start nod.
 - Vary the family’s response to the count. Let Luke turn toward his mother, then settle his arms. Look down at the tower between numbers. Let the parents exchange glances instead of staring at the screen throughout.
 - Show the remote press and its brief light. Follow the moving hand with Luke’s eyes, then shift the focus to Dad. Keep the mother's seated motion continuous across the blackout.
 - Give the interruption time to register. Let each person look toward the source of the sound, tighten their shoulders and recover at a different time.
@@ -61,6 +63,18 @@ December 29, 2026 · SD-190 and SD-194 · Chapter 1 · Unity review
 - Replace flat rooftops along the actual flight path with distinct Tripo house silhouettes, warm window clusters and material variation. Keep roof ridges, palms, streetlights, cars and lake reflections stable at distance.
 - Check all seven ring crossings, missed-ring feedback, manual and assisted steering, pause, reload, return to the yard, foot contact, boot shutdown and release of hands.
 - Follow through to the map, last conversation, sleeping poses and the sunrise checkpoint. Compare one complete run at native speed to the fixed-clock recording before approving the chapter.
+
+## 5. Across the lake
+
+**Implemented** · [Chapter review](../reports/2026-12-29-floorplan/chapter-one.md)
+
+- Replace five flat house fronts with five SD-172 Tripo houses. Keep their roofs, setbacks and proportions distinct. Share one texture sheet and use the smaller meshes for the distant bank.
+- Hide the shoreline houses along with the near lake during the switch to the flight town. Restore them on the way down. Keep the ground, yard fence, traversal targets and water separate.
+
+**Proposed**
+
+- Add individual warm window masks, porch spill and matching water reflections. Review the shoreline at the family’s eye height and from above.
+- Carry the same roof silhouettes into the aerial town. Review the switch during ascent and return, then check distant roof shimmer at play speed.
 
 ## Asset decisions
 

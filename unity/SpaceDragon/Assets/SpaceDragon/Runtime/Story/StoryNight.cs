@@ -17,6 +17,11 @@ namespace SpaceDragon.FirstContact
         }
 
         private StorySet room, yard, blades, town;
+        private void Shore(bool visible)
+        {
+            yard["far"].enabled = visible;
+            yard["homes"].enabled = visible;
+        }
         /// <summary>The way the moon shines, and the soft shade of the palm crowns in front of it.</summary>
         private static readonly Vector3 Moon = new Vector3(-.78f, -.50f, .36f);
         private Texture2D palms;
@@ -32,7 +37,7 @@ namespace SpaceDragon.FirstContact
             if (yard.crownFaces != null) palms = paint.Keep(StoryShade.Picture(StoryShade.Past(yard.crownPoints, yard.crownFaces, Quaternion.LookRotation(Moon))));
             yard.crownPoints = null; yard.crownFaces = null;
             blades = new StorySet("yard_grass", yard.root, paint, false, 1, "yard_ground", 1.25f); blades.BothSides();
-            foreach (string part in new[] { "far", "ground" }) yard[part].shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
+            foreach (string part in new[] { "far", "ground", "homes" }) yard[part].shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
             yield return null;
             town = new StorySet("town", stage, paint, false, .35f);
             yield return null;

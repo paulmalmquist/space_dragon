@@ -311,7 +311,7 @@ namespace SpaceDragon.FirstContact
         {
             ShowBedroom(false);
             RoomLight();
-            room.Show(true); yard.Show(true); town.Show(false); water.gameObject.SetActive(false); yard["far"].enabled = true;
+            room.Show(true); yard.Show(true); town.Show(false); water.gameObject.SetActive(false); Shore(true);
             foreach (var one in cast.all) { suits[one].Show(-1); one.root.gameObject.SetActive(true); one.Calm(); }
             LetGo(); after.Clear(); light.Clear(); speaking.Clear();
             ReleaseRemote();

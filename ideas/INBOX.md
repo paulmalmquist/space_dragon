@@ -4,6 +4,12 @@ Write below in whatever order it occurs to you. Plain text is enough. You can al
 
 ## New thoughts
 
+### December 29, 2026 — SD-194 · Chapter playback
+
+> Keep working through the realism list for the hum. focus on the characters, facial animation and exterior scenery using tripo. coordinate with the other sessions and show me the full chapter in Unity when you’re done.
+
+CONFIRMED · in-progress · [Chapter playback and verification](../docs/reports/2026-12-29-floorplan/chapter-one.md). SEATED owns Story and the lakeshore. SPRING owns the shared Luke fit. The original request stays below.
+
 ### December 29, 2026 — SD-190 and SD-194 · The Hum
 
 > Once the performance tests are done, coordinate with the other sessions to get the updated room into Unity and show me a video from where we’re sitting facing the yard.
