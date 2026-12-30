@@ -170,6 +170,8 @@ namespace SpaceDragon.Dogfight
                 obj.name=(tripo ? "TRIPO " : "LAB PLACEHOLDER ")+roles[i]+" "+(enemySequence+1);obj.transform.localScale=Vector3.one*3;
                 foreach(var collider in obj.GetComponentsInChildren<Collider>())Destroy(collider);
                 var pilot=new RolePilotState(i,state,tuning);pilot.Reset(Flight.Position);
+                if (specifiedRoles == null && (state.Role == EnemyRole.Fighter || state.Role == EnemyRole.Racer))
+                    pilot.Pilot.StartAttackRun(Flight, state.Role == EnemyRole.Racer);
                 var view=new EnemyView{Id="wraith-"+enemySequence,CombatId=enemySequence++,Combat=state,
                     Pilot=pilot.Pilot,RolePilot=pilot,Position=pilot.Position,Visual=obj.transform};
                 view.Visual.SetPositionAndRotation(view.Position,pilot.Rotation*Quaternion.Euler(0,180,0));

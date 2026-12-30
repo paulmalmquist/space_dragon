@@ -33,7 +33,7 @@ namespace SpaceDragon.Dogfight
         public Vector3 Origin, Direction;
     }
 
-    /// <summary>Standoff pilot and observed-motion targeting. The encounter owns hull, projectiles and damage.</summary>
+    /// <summary>Attack runs, station keeping and observed-motion targeting. The encounter owns hull, projectiles and damage.</summary>
     public sealed class EnemyPilot
     {
         public int Id { get; }
@@ -78,6 +78,7 @@ namespace SpaceDragon.Dogfight
         public void Reset(Vector3 playerPosition = default)
         {
             if (!Finite(playerPosition)) throw new ArgumentException("Player anchor is not finite.", nameof(playerPosition));
+            runSpeed = outbound = 0;
             playerAnchor = playerPosition; Position = Goal = playerPosition + StationOffset;
             Rotation = Quaternion.FromToRotation(Vector3.forward, -StationOffset.normalized);
             Velocity = Vector3.forward * 54; RelativeVelocity = Vector3.zero;
@@ -107,10 +108,82 @@ namespace SpaceDragon.Dogfight
                 if (player.RollSerial > observedRollSerial) BreakLock();
                 observedRollSerial = player.RollSerial;
             }
+            cooldown -= dt;
+            if (runSpeed > 0) FlyPass(dt, player);
+            else HoldStation(dt, elapsed, player);
+            Vector3 toPlayer = player.Position - Position; float distance = toPlayer.magnitude;
+            Vector3 facing = distance > .001f ? toPlayer / distance : Forward;
+            bool eligible = distance < Tuning.FireRange && distance > 35 && Vector3.Dot(Forward, facing) > .83f;
+            UpdateTargeting(dt, player, eligible);
+            if (!eligible || !CanFire) BurstRemaining = 0;
+            if (eligible && cooldown <= 0 && CanFire && BurstRemaining == 0)
+            {
+                BurstRemaining = Tuning.BurstCount; burstTimer = 0;
+                cooldown = Tuning.FireInterval * (1.4f - .4f * TargetProgress) + Id * .17f;
+            }
+            burstTimer -= dt;
+            if (BurstRemaining <= 0 || burstTimer > 0) return null;
+            Vector3 origin = Position + Forward * 4;
+            var shot = new EnemyShot { EnemyId = Id, Serial = ++ShotSerial, Origin = origin, Direction = Aim(origin, player, elapsed) };
+            shotWarning = .45f; BurstRemaining--; burstTimer = Tuning.BurstSpacing; return shot;
+        }
+        float runSpeed, outbound;
+        Vector3 lane;
+
+        public void StartAttackRun(FlightState player, bool racer)
+        {
+            runSpeed = racer ? 94 : 74;
+            float side = Id % 2 == 0 ? -1 : 1;
+            lane = player.Rotation * new Vector3(-side * (11 + Id % 3 * 2), side * 6, 0);
+            Position = player.Position + player.Rotation * new Vector3(side * (48 + 19 * Id),
+                -side * (12 + Id * 4), 156 + Id * 64);
+            Goal = player.Position + lane;
+            Rotation = Quaternion.FromToRotation(Vector3.forward, (Goal - Position).normalized);
+            Velocity = Forward * runSpeed;
+            RelativeVelocity = Velocity - player.Velocity;
+            outbound = 0;
+        }
+
+        private void FlyPass(float dt, FlightState player)
+        {
+            // Predict closest approach in world space. Commit before crossing so a
+            // last-second player turn can dodge the pass or put the fighter ahead.
+            Vector3 delta = player.Position - Position;
+            Vector3 closing = Velocity - player.Velocity;
+            float eta = Vector3.Dot(delta, closing) / Mathf.Max(1, closing.sqrMagnitude);
+            if (outbound <= 0 && eta > 0 && eta < .52f && (delta - closing * eta).sqrMagnitude < 32 * 32)
+                outbound = eta + 1.55f + .21f * (Id % 3);
+
+            Vector3 nose = Forward;
+            float speed = runSpeed;
+            if (outbound > 0)
+            {
+                outbound = Mathf.Max(0, outbound - dt);
+                Goal = Position + nose * runSpeed;
+                if (outbound < .85f) speed *= .58f;
+            }
+            else
+            {
+                float approach = runSpeed - Vector3.Dot(player.Velocity, delta.normalized);
+                float lead = Mathf.Min(2.4f, delta.magnitude / Mathf.Max(24, approach));
+                Goal = player.Position + player.Velocity * lead + lane;
+            }
+            Vector3 heading = Vector3.RotateTowards(nose, (Goal - Position).normalized,
+                Tuning.TurnRate * dt * (runSpeed > 80 ? 1.35f : 1), 0);
+            float turn = (Quaternion.Inverse(Rotation) * heading).x / dt;
+            VisualBank = Mathf.Lerp(VisualBank, Mathf.Clamp(-turn * .52f, -.95f, .95f), 1 - Mathf.Exp(-5 * dt));
+            Rotation = Quaternion.FromToRotation(nose, heading) * Rotation;
+            Velocity = Forward * Mathf.MoveTowards(Velocity.magnitude, speed, 52 * dt);
+            Position += Velocity * dt;
+            RelativeVelocity = Velocity - player.Velocity;
+        }
+
+        private void HoldStation(float dt, float elapsed, FlightState player)
+        {
             // Carry ordinary travel, not the corkscrew. The formation never teleports to a new heading.
             Vector3 anchor = player.Position - player.RollOffset;
             Vector3 travel = Vector3.ClampMagnitude(anchor - playerAnchor, Tuning.TravelSpeedLimit * dt); playerAnchor = anchor;
-            Vector3 previous = Position; Position += travel; cooldown -= dt;
+            Vector3 previous = Position; Position += travel;
             float phase = Id * 2.1f;
             Vector3 station = StationOffset;
             station.x += Mathf.Sin(elapsed * (.5f + Id * .055f) + phase) * Tuning.StrafeWidth;
@@ -142,19 +215,6 @@ namespace SpaceDragon.Dogfight
             float lateral = (Quaternion.Inverse(Rotation) * RelativeVelocity).x;
             VisualBank = Mathf.Lerp(VisualBank, -lateral / Tuning.StationSpeed * .16f, 1 - Mathf.Exp(-4 * dt));
             VisualBob = Mathf.Sin(elapsed * 1.7f + Id) * .15f;
-            bool eligible = distance < Tuning.FireRange && distance > 35 && Vector3.Dot(Forward, facing) > .83f;
-            UpdateTargeting(dt, player, eligible);
-            if (!eligible || !CanFire) BurstRemaining = 0;
-            if (eligible && cooldown <= 0 && CanFire && BurstRemaining == 0)
-            {
-                BurstRemaining = Tuning.BurstCount; burstTimer = 0;
-                cooldown = Tuning.FireInterval * (1.4f - .4f * TargetProgress) + Id * .17f;
-            }
-            burstTimer -= dt;
-            if (BurstRemaining <= 0 || burstTimer > 0) return null;
-            Vector3 origin = Position + Forward * 4;
-            var shot = new EnemyShot { EnemyId = Id, Serial = ++ShotSerial, Origin = origin, Direction = Aim(origin, player, elapsed) };
-            shotWarning = .45f; BurstRemaining--; burstTimer = Tuning.BurstSpacing; return shot;
         }
         private void UpdateTargeting(float dt, FlightState player, bool eligible)
         {
