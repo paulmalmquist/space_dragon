@@ -19,7 +19,7 @@ namespace SpaceDragon.Playground
         public readonly Transform[] Emitters = new Transform[2];
         public readonly Transform SwordMount;
         public readonly Material Glow;
-        float stride, walk, run, ready, toss, stun, rest, wait, drive, twist;
+        float stride, walk, run, ready, toss, stun, rest, wait, drive, twist, spread;
         Quaternion gaze = Quaternion.identity;
 
         static Transform Socket(string name, Transform bone, Vector3 point, Quaternion rotation)
@@ -89,7 +89,7 @@ namespace SpaceDragon.Playground
         }
 
         public void Present(SidekickMode mode, Vector3 velocity, float time, float dt, bool snap,
-            Vector3 luke, Vector3? target, PersonAvatar avatar, float tossAge)
+            Vector3 luke, Vector3? target, float tossAge)
         {
             float speed = velocity.magnitude;
             float rate = snap ? 1 : 1 - Mathf.Exp(-(mode == SidekickMode.Toss ? 20 : 11) * dt);
@@ -121,13 +121,17 @@ namespace SpaceDragon.Playground
 
             // The legs start the push before the hands extend. Settle to
             // one side while recovering rather than hinging at the neck.
-            if (mode == SidekickMode.Toss) drive = Mathf.SmoothStep(0, 1, (tossAge - .035f) / .21f);
+            // Keep the gloves outside Luke's hips until his knees rise.
+            // Scoop in from the sides, then cup the soles for the press.
+            spread = mode == SidekickMode.Toss ? 1 - Mathf.SmoothStep(0, 1, tossAge / BoostPose.CatchAt) : 1;
+            if (mode == SidekickMode.Ready) drive = 0;
+            if (mode == SidekickMode.Toss) drive = new BoostPose(tossAge).Drive;
             float brace = ready + toss * (1 - drive);
             float extend = toss * drive;
             float breath = member.Motion.Breath(time);
             var frame = root.rotation;
-            var drop = frame * new Vector3(.03f * rest, -.125f * brace - (.085f + .008f * breath) * rest,
-                -.052f * (brace + rest) + .03f * extend);
+            var drop = frame * new Vector3(.03f * rest, -.286f * brace - (.085f + .008f * breath) * rest,
+                -.09f * brace - .052f * rest + .03f * extend);
             float load = brace + extend + rest;
             if (load > .001f)
             {
@@ -135,7 +139,7 @@ namespace SpaceDragon.Playground
                 foreach (var limb in limbs) limb.Plant(root, drop, load);
             }
             twist = Mathf.Lerp(twist, Mathf.Clamp(Vector3.Dot(velocity, root.right) * 3, -13, 13), rate);
-            chest.rotation = frame * Quaternion.Euler(12 * brace + 24 * rest - 8 * extend + 4 * run,
+            chest.rotation = frame * Quaternion.Euler(27 * brace + 24 * rest - 3 * extend + 4 * run,
                 -17 * stun + twist + 5 * rest, 3 * rest - twist * .24f)
                 * Quaternion.Inverse(frame) * chest.rotation;
             var aim = root.InverseTransformDirection((target ?? luke + Vector3.up * 1.12f) - head.position).normalized;
@@ -148,7 +152,82 @@ namespace SpaceDragon.Playground
             head.rotation = Quaternion.Slerp(head.rotation, frame * gaze * Quaternion.Inverse(helmet.Root.localRotation), .72f);
             float weight = ready + toss + stun + rest + wait;
             if (weight > .001f)
-                foreach (var limb in limbs) limb.Gesture(this, target, avatar, weight, brace, extend);
+                foreach (var limb in limbs) limb.Gesture(this, target, weight, brace, extend);
+        }
+
+        // The glowing palm cap projects 12 mm above its socket. The child
+        // sole is sampled independently of the arm target in boot space.
+        public Vector3 Palm(bool left)
+        {
+            var emitter = Emitters[left ? 0 : 1];
+            return emitter.position + emitter.up * .012f;
+        }
+
+        public static Vector3 Sole(PersonAvatar avatar, bool left)
+        {
+            var foot = avatar.BootBone(left);
+            if (!foot) return avatar.transform.position;
+            return foot.position + avatar.BootOrientation(left) * SoleOffset(foot);
+        }
+
+        static Vector3 SoleOffset(Transform foot)
+        {
+            // The ankle sits one quarter of a shin above the sole. Seat the
+            // padded area just ahead of the heel, clear of the rolling toes.
+            return new Vector3(0, -.262f, .105f) * Vector3.Distance(foot.position, foot.parent.position);
+        }
+
+        public bool Supporting { get; private set; }
+        public void EndSupport() => Supporting = false;
+
+        // Keep both knees loaded while the wrists carry Luke. Take-off is
+        // followed by a free arc that rejoins the unmodified traversal path.
+        public void Lift(PersonAvatar child, Vector3 ground, Quaternion heading, float age)
+        {
+            Supporting = false;
+            if (age >= BoostPose.FreeAt) return;
+            Transform left = child.BootBone(true), right = child.BootBone(false);
+            if (!left || !right) return;
+            var l = left.parent.parent;
+            var r = right.parent.parent;
+            float leg = Vector3.Distance(left.position, left.parent.position)
+                      + Vector3.Distance(l.position, left.parent.position);
+            var pose = new BoostPose(age);
+            var root = child.transform;
+            var path = root.position;
+            var turn = root.rotation;
+            root.rotation = Quaternion.Slerp(turn, heading, pose.Support);
+            var up = Vector3.up;
+            var forward = heading * Vector3.forward;
+            var hip = (l.position + r.position) * .5f;
+            var start = hip + ground - path;
+            var seat = (Palm(true) + Palm(false)) * .5f;
+            // Knees bend as Luke springs up, take the load, then extend.
+            var carried = seat + up * (leg * (.77f + .23f * pose.Push)) - forward * (.068f * (1 - pose.Push));
+            carried += (forward * 2.3f + up * 8.5f) * pose.FollowThrough;
+            var displayed = Vector3.Lerp(start, carried, pose.Gather);
+            displayed.y -= .055f * Mathf.Sin(Mathf.PI * pose.Gather);
+            root.position += (displayed - hip) * pose.Carry;
+
+            float contact = pose.Support;
+            if (contact > 0)
+            {
+                PlantBoot(left, true);
+                PlantBoot(right, false);
+            }
+            Supporting = pose.Contact;
+
+            void PlantBoot(Transform boot, bool isLeft)
+            {
+                var ankle = boot.rotation;
+                var knee = boot.parent;
+                var thigh = knee.parent;
+                var flat = heading * Quaternion.Inverse(child.BootOrientation(isLeft)) * ankle;
+                var target = Palm(isLeft) - heading * SoleOffset(boot);
+                var pole = heading * new Vector3(isLeft ? -.19f : .19f, 0, 1);
+                Limb.Reach(thigh, knee, boot, target, pole, contact);
+                boot.rotation = Quaternion.Slerp(ankle, flat, contact);
+            }
         }
 
         sealed class Limb
@@ -214,29 +293,22 @@ namespace SpaceDragon.Playground
                 foot.rotation = rotation;
             }
 
-            public void Gesture(ArenaSidekick pose, Vector3? target, PersonAvatar avatar, float weight, float braceWeight, float extend)
+            public void Gesture(ArenaSidekick pose, Vector3? target, float weight, float braceWeight, float extend)
             {
                 var frame = pose.root.rotation;
                 var ray = target.HasValue ? (target.Value - arm.position).normalized : pose.root.forward;
                 var fire = side > 0 ? arm.position + ray * .7f : arm.position + frame * new Vector3(-.1f, -.45f, .18f);
-                var cup = pose.hips.position + frame * new Vector3(side * .14f, .115f + side * .014f, .38f);
-                // Push toward the moving boot, keeping the elbow slightly
-                // bent and the two hands on their own side of the chest.
-                var boot = avatar != null ? avatar.BootPosition(side < 0) : arm.position + pose.root.forward;
-                var local = pose.root.InverseTransformDirection(boot - arm.position);
-                var push = new Vector3(Mathf.Clamp(local.x, -.15f, .15f), Mathf.Max(.08f, local.y), Mathf.Max(.38f, local.z)).normalized;
-                var lift = arm.position + frame * push * .54f;
+                // Both palms face up. The glove pads rather than the wrists
+                // support the child. Raise the arms slightly after leg drive.
+                var palm = frame * Quaternion.Euler(0, -side * 10, 0);
+                float stroke = pose.drive * pose.drive;
+                var pad = pose.root.position + frame * new Vector3(side * (.086f + .118f * pose.spread), 0, .492f - .066f * pose.spread);
+                pad.y = arm.position.y + Mathf.Lerp(-.326f, .166f, stroke) - .064f * pose.spread;
+                var wrist = pad - palm * new Vector3(0, .038f, .075f);
                 var brace = knee.position + frame * new Vector3(0, .1f, .065f);
                 var fold = pose.chest.position + frame * new Vector3(-side * .13f, -.09f + side * .045f, .235f);
-                var point = (cup * braceWeight + lift * extend + fire * pose.stun + brace * pose.rest + fold * pose.wait) / weight;
+                var point = (wrist * (braceWeight + extend) + fire * pose.stun + brace * pose.rest + fold * pose.wait) / weight;
                 Reach(arm, elbow, hand, point, frame * new Vector3(.65f * side, -1, -.4f), weight);
-                var palm = frame * Quaternion.Euler(25, -side * 15, side * 9);
-                if (extend > .001f)
-                {
-                    var normal = (push + Vector3.up * .26f).normalized;
-                    var fingers = Vector3.ProjectOnPlane(new Vector3(side * .24f, 0, 1), normal);
-                    palm = Quaternion.Slerp(palm, frame * Quaternion.LookRotation(fingers, normal), extend);
-                }
                 if (pose.wait > .01f) palm = Quaternion.Slerp(palm, frame * Quaternion.LookRotation(-side * Vector3.right, Vector3.back), pose.wait);
                 if (pose.rest > .01f) palm = Quaternion.Slerp(palm, frame * Quaternion.Euler(122, 0, 0), pose.rest);
                 if (pose.stun > .01f && side > 0 && ray.sqrMagnitude > .001f)
@@ -259,7 +331,7 @@ namespace SpaceDragon.Playground
             }
 
             // Solve at the fitted actor's bone lengths without stretching the suit.
-            static void Reach(Transform a, Transform b, Transform c, Vector3 point, Vector3 pole, float blend)
+            public static void Reach(Transform a, Transform b, Transform c, Vector3 point, Vector3 pole, float blend)
             {
                 var beforeA = a.localRotation;
                 var beforeB = b.localRotation;

@@ -80,19 +80,21 @@ namespace SpaceDragon.Family
         {
             Member = FamilyMember.ById[id];
             portrait = Member.Portrait;
-            millimetres = 1000f / Member.FaceScale;
+            float scale = Member.BodyScale;
+            millimetres = 1000f / (Member.FaceScale * scale);
             data = ReadAsset(id);
             light = ReadAsset(id + ".light");
             var file = new Reader(data);
             file.Skip(file.Get<int>());
-            Height = file.Get<float>();
+            float crown = file.Get<float>() * scale;
             contacts = file.Array<Vector3>(4);
+            for (int i = 0; i < contacts.Length; i++) contacts[i] *= scale;
             var joints = new Joint[file.Get<int>()];
             var rest = new Matrix4x4[joints.Length];
             int eyes = 0;
             for (int i = 0; i < joints.Length; i++)
             {
-                var joint = joints[i] = new Joint(file.Text(), file.Get<short>(), file.Get<Vector3>(), file.Get<Quaternion>());
+                var joint = joints[i] = new Joint(file.Text(), file.Get<short>(), file.Get<Vector3>() * scale, file.Get<Quaternion>());
                 var local = Matrix4x4.TRS(joint.Position, joint.Rotation, Vector3.one);
                 rest[i] = joint.Parent < 0 ? local : rest[joint.Parent] * local;
                 if (joint.Name == "Bip01 LEye" || joint.Name == "Bip01 REye")
@@ -102,6 +104,8 @@ namespace SpaceDragon.Family
                 }
             }
             if (eyes != 2) throw new InvalidDataException("Missing portrait anchors for " + id);
+            Height = Member == FamilyMember.Luke
+                ? FitHead(new Vector3(0, crown, 0)).y : crown;
             Joints = System.Array.AsReadOnly(joints);
             pictures = file.Position;
         }
@@ -166,6 +170,34 @@ namespace SpaceDragon.Family
         }
 
         internal Vector3 PortraitPoint(Vector3 point) => (point - origin) * millimetres;
+
+        // Luke at five and a half. Work around the eyes in the exact same
+        // anatomical coordinates as the portrait material. Keep the crown
+        // full as the body shortens, round the cheeks and soften the chin.
+        // A smooth transition back to the original neck preserves the seal.
+        Vector3 FitHead(Vector3 point)
+        {
+            var p = PortraitPoint(point);
+            if (p.y <= -124) return point;
+            float side = Mathf.Abs(p.x);
+            float skull = Mathf.SmoothStep(0, 1, (p.y + 124) / 72);
+            float front = Mathf.SmoothStep(0, 1, (p.z + 72) / 52);
+            float cheek = front * Bell(side - 47, 26) * Bell(p.y + 44, 34);
+            float nose = front * Bell(side, 18) * Bell(p.y + 33, 22);
+            float lower = Mathf.SmoothStep(0, 1, (-p.y - 10) / 60);
+            float lid = front * Bell(side - 32, 21) * Bell(p.y, 13);
+
+            p.x *= 1 + skull * (.123f + .066f * cheek);
+            p.y *= 1 + skull * (.105f + .058f * lid - .142f * lower * front);
+            p.z += skull * (Mathf.Min(0, p.z) * .09f + 5.6f * cheek - 3.6f * nose);
+            return origin + p / millimetres;
+        }
+
+        static float Bell(float distance, float width)
+        {
+            float t = distance / width;
+            return Mathf.Exp(-t * t);
+        }
 
         public void SetPortrait(Material face)
         {
@@ -242,11 +274,24 @@ namespace SpaceDragon.Family
             var mesh = new Mesh { name = name };
             keep(mesh);
             var positions = file.Array<Vector3>(count);
-            mesh.vertices = positions;
+            var scale = Member.BodyScale;
+            bool tailor = pieces == null && Member == FamilyMember.Luke;
+            if (scale != 1)
+                for (int i = 0; i < count; i++) positions[i] *= scale;
+            // Preserve the undeformed UV1 chart for the eye, lip and hair
+            // masks. Every expression must pass through the same fit as rest.
+            Vector3[] fitted = null;
+            if (tailor)
+            {
+                fitted = new Vector3[count];
+                for (int i = 0; i < count; i++) fitted[i] = FitHead(positions[i]);
+            }
+            mesh.vertices = fitted ?? positions;
             if (pieces == null)
             {
-                for (int i = 0; i < count; i++) positions[i] = PortraitPoint(positions[i]);
-                mesh.SetUVs(1, positions);
+                var chart = tailor ? new Vector3[count] : positions;
+                for (int i = 0; i < count; i++) chart[i] = PortraitPoint(positions[i]);
+                mesh.SetUVs(1, chart);
             }
             var masks = lighting.Array<Color32>(count);
             mesh.colors32 = masks;
@@ -271,7 +316,13 @@ namespace SpaceDragon.Family
                     int n = file.Get<int>();
                     var at = file.Array<ushort>(n);
                     var by = file.Array<Vector3>(n);
-                    for (int k = 0; k < n; k++) moved[at[k]] = by[k];
+                    for (int k = 0; k < n; k++)
+                    {
+                        int vertex = at[k];
+                        moved[vertex] = tailor
+                            ? FitHead(positions[vertex] + by[k] * scale) - fitted[vertex]
+                            : by[k] * scale;
+                    }
                     mesh.AddBlendShapeFrame(label, 100, moved, null, null);
                     for (int k = 0; k < n; k++) moved[at[k]] = Vector3.zero;
                 }

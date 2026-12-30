@@ -120,6 +120,36 @@ namespace SpaceDragon.FirstContact.Tests
         }
 
         [Test]
+        public void LukeKeepsHisChildProportionsWhenHeDressesAndTravels()
+        {
+            var luke = Load().luke;
+            var figure = luke.figure;
+            var crown = luke.skin.sharedMesh.vertices.Max(v => v.y);
+            Assert.That(crown, Is.InRange(1.15f, 1.18f));
+            Assert.That(figure.Height, Is.EqualTo(crown).Within(.0001f));
+            Assert.That(luke.RestPlace("LEye").y, Is.InRange(1.03f, 1.05f));
+            Assert.That(crown - luke.RestPlace("LEye").y, Is.InRange(.124f, .129f));
+
+            // Both contact probes must stay on the actual scaled boot and glove.
+            var suit = luke.costume.model.Suit.vertices;
+            foreach (bool left in new[] { true, false })
+            {
+                string side = left ? "L " : "R ";
+                Vector3 At(string bone, Vector3 point) =>
+                    luke.RestPlace(side + bone) + luke.RestTurn(side + bone) * point;
+                var heel = At("Foot", figure.Heel(left));
+                Assert.That(heel.y, Is.EqualTo(suit.Min(v => v.y)).Within(.0002f));
+                var finger = At("Finger12", figure.FingerPad(left));
+                Assert.That(suit.Min(v => (v - finger).magnitude), Is.LessThan(.0002f));
+            }
+            using var town = new FamilyCivilian(FamilyMember.Luke, new GameObject("Town").transform);
+            Assert.That(town.Figure, Is.SameAs(figure));
+            Assert.That(town.Face.sharedMesh.vertices.SequenceEqual(luke.skin.sharedMesh.vertices), Is.True);
+            Assert.That(FamilyMember.ById.Values.Where(m => m != FamilyMember.Luke)
+                .All(m => m.BodyScale == 1f), Is.True);
+        }
+
+        [Test]
         public void AHomeWardrobeCannotBeUsedWithSomeoneElsesPack()
         {
             var wardrobe = FamilyFigure.ReadAsset(FamilyMember.Maria.Wardrobe).Skip(4).Take(32).ToArray();

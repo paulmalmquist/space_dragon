@@ -14,6 +14,7 @@ namespace SpaceDragon.Playground
         /// <summary>Facing in radians; zero looks toward +z.</summary>
         public float yaw;
         public HeroMode mode;
+        public ClimbSurface wall;
         public Vector3 velocity;
         internal bool contactMotion;
         internal bool traversalMotion;
@@ -85,7 +86,8 @@ namespace SpaceDragon.Playground
         private float idleTime, stride, yaw, lastYaw, lean, roll;
         private float swing, airborne, rising, squash, joy, awe;
         private float climb, climbPhase, dizzy, lifted, reach, sway;
-        private Vector3 reachPoint, interestPoint;
+        private Vector3 reachPoint, interestPoint, webDirection;
+        private float castArm, catchArm;
         private float glance, nod, gesture, shoulderLead, carriedSpeed, weightShift;
         private float blink, nextBlink = 2.2f;
         private uint blinkSeed = 7;
@@ -97,6 +99,9 @@ namespace SpaceDragon.Playground
         public float Swing => swing;
         public float Airborne => airborne;
         public float Climb => climb;
+        internal int ClimbPlants => luke?.Wall.Plants ?? 0;
+        internal float ClimbSlip => luke?.Wall.Slip ?? 0;
+        internal float MantlePhase => luke?.Wall.MantlePhase ?? 0;
         public float Dizzy => dizzy;
         /// <summary>Share of the pose coming from the moving loops rather than the standing one.</summary>
         public float Gait => (float)(1 - weights[0]);
@@ -111,10 +116,16 @@ namespace SpaceDragon.Playground
         public Vector3 GripPosition => luke != null ? luke.Grip.position
             : grip != null ? grip.position : transform.position + Vector3.up * 1.2f;
 
-        // Rocket Toss draws to the boots of the posed actor, including the tuck.
+        internal Transform BootBone(bool left) => luke != null
+            ? (left ? luke.LeftFoot : luke.RightFoot) : (left ? leftAnkle : rightAnkle);
+
+        // World-space sole frame, corrected for the ankle's bind axes.
+        internal Quaternion BootOrientation(bool left) =>
+            luke != null ? luke.Wall.BootOrientation(left) : transform.rotation;
+
         internal Vector3 BootPosition(bool left)
         {
-            var foot = luke != null ? (left ? luke.LeftFoot : luke.RightFoot) : (left ? leftAnkle : rightAnkle);
+            var foot = BootBone(left);
             return foot != null ? foot.position : transform.position;
         }
 
@@ -220,6 +231,7 @@ namespace SpaceDragon.Playground
         {
             private readonly FamilyCivilian Actor;
             public readonly Transform Grip, LeftFoot, RightFoot;
+            public readonly ClimbPose Wall;
             public float Time;
 
             private readonly List<SkinnedMeshRenderer> hidden = new List<SkinnedMeshRenderer>();
@@ -246,11 +258,10 @@ namespace SpaceDragon.Playground
                     Grip = Actor.Bone(PersonMotionData.GripBone.Substring("Bip01 ".Length));
                     headAxes = Quaternion.Inverse(head.rotation) * body.rotation;
 
-                    // Match the camera's existing eye line. Scale hip travel
-                    // separately so the shorter legs still meet the ground.
+                    // Use Luke's actual stature. The old rig supplies only motion.
                     float Height(Transform bone) => body.InverseTransformPoint(bone.position).y;
-                    Actor.Root.localScale *= Height(rig["Bip01 LEye"]) / Height(leftEye);
                     hipRatio = Height(pelvis) / Height(sourcePelvis);
+                    Wall = new ClimbPose(Actor);
                     target = Actor.Face.bones; // SCC1 stores parents before children.
                     source = new Transform[target.Length];
                     offset = new Quaternion[target.Length];
@@ -277,6 +288,7 @@ namespace SpaceDragon.Playground
                 for (int i = 0; i < target.Length; i++)
                     target[i].rotation = source[i].rotation * offset[i];
 
+                Wall.Apply(frame, dt, snap);
                 var rhythm = FamilyMember.Luke.Motion;
                 Actor.Blink(Time);
                 float open = Actor.EyeOpenness;
@@ -387,7 +399,7 @@ namespace SpaceDragon.Playground
             airborne = Damp(airborne, frame.mode == HeroMode.Air || frame.mode == HeroMode.Catch ? 1 : 0, PersonMotionData.AirBlendRate, dt);
             rising = Damp(rising, frame.velocity.y > 0.5f ? 1 : 0, 9, dt);
             climb = Damp(climb, frame.mode == HeroMode.Climb ? 1 : 0, PersonMotionData.ClimbBlendRate, dt);
-            if (frame.mode == HeroMode.Climb) climbPhase = Mathf.Repeat(climbPhase + dt * (float)PersonMotionData.ClimbCyclesPerMetre * frame.velocity.magnitude, 1);
+            if (frame.mode == HeroMode.Climb && (luke == null || frame.wall == null)) climbPhase = Mathf.Repeat(climbPhase + dt * (float)PersonMotionData.ClimbCyclesPerMetre * frame.velocity.magnitude, 1);
             dizzy = Damp(dizzy, Mathf.Clamp01(frame.dizzy), PersonMotionData.StanceBlendRate, dt);
             lifted = Damp(lifted, Mathf.Clamp01(frame.lifted), PersonMotionData.StanceBlendRate, dt);
             reach = Damp(reach, frame.hasReach ? 1 : 0, PersonMotionData.StanceBlendRate, dt);
@@ -456,6 +468,7 @@ namespace SpaceDragon.Playground
 
             // Procedural poses: jump and fall, the tucked swing, the landing crouch, the two climbing reaches, the bonk.
             Vector3 right = heading * Vector3.right, ahead = heading * Vector3.forward;
+            float loopClimb = luke == null || frame.wall == null && frame.mode == HeroMode.Climb ? climb : 0;
             float reachLeft = (float)PersonMotion.ClimbLeftWeight(climbPhase);
             float aloft = Mathf.Max(airborne, lifted), upward = rising * (1 - lifted);
             for (int poseIndex = 0; poseIndex < poses.Length; poseIndex++)
@@ -467,8 +480,8 @@ namespace SpaceDragon.Playground
                     case "fall": weight = aloft * (1 - upward) * (1 - swing); break;
                     case "swing": weight = swing; break;
                     case "land": weight = land; break;
-                    case "climbLeft": weight = climb * reachLeft; break;
-                    case "climbRight": weight = climb * (1 - reachLeft); break;
+                    case "climbLeft": weight = loopClimb * reachLeft; break;
+                    case "climbRight": weight = loopClimb * (1 - reachLeft); break;
                     case "dizzy": weight = dizzy; break;
                     // A pose this build does not know is left out rather than guessed at.
                     default: weight = 0; break;
@@ -493,15 +506,28 @@ namespace SpaceDragon.Playground
             }
             PresentAttention(frame, right, ahead, planar, dt, snap, grounded, idleDuration);
 
-            if (frame.hasAnchor && swing > 0.02f)
+            // The casting arm leads. The other hand comes up as the line takes
+            // weight. Let both arms swing out along the last pull on release,
+            // even after the simulation has forgotten the anchor.
+            if (snap) castArm = catchArm = 0;
+            if (frame.hasAnchor)
+                webDirection = (frame.anchor - hips.position).normalized;
+            castArm = Damp(castArm, frame.hasAnchor ? 1 : 0, frame.hasAnchor ? 30 : 12, dt);
+            catchArm = Damp(catchArm, frame.hasAnchor ? Mathf.InverseLerp(.6f, 1, castArm) : 0,
+                frame.hasAnchor ? 10 : 16, dt);
+            if (castArm > .002f)
             {
-                foreach (var arm in arms)
+                for (int i = 0; i < arms.Length; i++)
                 {
-                    Vector3 origin = arm.bone.position;
-                    Vector3 from = arm.tip.position - origin, to = frame.anchor - origin;
+                    var arm = arms[i];
+                    Vector3 from = arm.tip.position - arm.bone.position;
+                    Vector3 to = frame.hasAnchor ? frame.anchor - arm.bone.position : webDirection;
                     if (from.sqrMagnitude < 1e-10f || to.sqrMagnitude < 1e-10f) continue;
-                    Quaternion towardAnchor = Quaternion.Slerp(Quaternion.identity, Quaternion.FromToRotation(from, to), arm.weight * swing);
-                    arm.bone.rotation = towardAnchor * arm.bone.rotation;
+                    float load = i < 2 ? castArm : catchArm;
+                    // Keep the elbows soft as the shoulders take the load.
+                    float give = (i & 1) == 0 ? .91f : 1;
+                    float share = arm.weight * load * give * (1 - climb);
+                    arm.bone.rotation = Quaternion.Slerp(Quaternion.identity, Quaternion.FromToRotation(from, to), share) * arm.bone.rotation;
                 }
             }
             // The right arm points along a snare line; the left stays free for balance.
