@@ -15,6 +15,13 @@ namespace SpaceDragon.Dogfight.Tests
                 post.SetParent(root.transform, false);
                 return post;
             }
+            // Transform.Find treats slash characters in the part names as hierarchy separators.
+            Transform Part(Transform parent, string name)
+            {
+                foreach (Transform child in parent)
+                    if (child.name == name) return child;
+                throw new AssertionException("Missing part " + name);
+            }
             try
             {
                 var hull = Station("Hull");
@@ -33,7 +40,7 @@ namespace SpaceDragon.Dogfight.Tests
                 Assert.That(box.max.x, Is.LessThan(-.66f));
                 Assert.That(box.min.z + Mathf.Abs(CabinWalk.Location(1).x), Is.GreaterThanOrEqualTo(1.55f));
 
-                Transform spare = hull.Find("Hull / spare 0");
+                Transform spare = Part(hull, "Hull / spare 0");
                 float rest = spare.localPosition.z;
                 state.Activate(0);
                 room.Indicate(state, false);
@@ -45,10 +52,10 @@ namespace SpaceDragon.Dogfight.Tests
                 state.Activate(4);
                 room.Indicate(state, false);
                 Assert.That(spare.gameObject.activeSelf, Is.False);
-                Assert.That(hull.Find("Hull / spare 1").gameObject.activeSelf, Is.True);
+                Assert.That(Part(hull, "Hull / spare 1").gameObject.activeSelf, Is.True);
 
                 state.Select(5);
-                var wheel = drive.Find("Drive / lock 0");
+                var wheel = Part(drive, "Drive / lock 0");
                 state.Activate(0);
                 room.Indicate(state, false);
                 Assert.That(wheel.up.x, Is.EqualTo(-.7071f).Within(.001f));
