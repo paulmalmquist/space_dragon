@@ -4,6 +4,10 @@ December 29, 2026 · SD-190 and SD-194 · Chapter 1 · Unity review
 
 **Reading the list.** Implemented means the change is in this branch. The [review record](../reports/2026-12-29-floorplan/first-flight.md) distinguishes the scenes filmed from the ones checked in source. Proposed items are visual targets for subsequent passes. They leave the dialogue, story events, five suit owners, game objectives, assist rules and checkpoint sequence intact.
 
+## December 30 · Free asset evaluation
+
+**Implemented in private review.** [Satin](../reports/2026-12-29-floorplan/satin.md) uses local MakeHuman cheek detail on the five existing head charts. Keep the blink timing from the free animation library. Eyelid effort follows eye velocity and the mouth settles between lines. No change to the flight path or grip.
+
 ## December 30 · GRADE review
 
 **Implemented in the private player.** [Fifth take](../reports/2026-12-29-floorplan/pulse.md) fits Paul and Lyla in a shared palm frame, varies the extra curl during banking and adds surface response for expressions. The local portrait bake uses the existing crew. The test cameras are separate from the full chapter.

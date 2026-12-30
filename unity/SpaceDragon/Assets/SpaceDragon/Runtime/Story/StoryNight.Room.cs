@@ -217,7 +217,7 @@ namespace SpaceDragon.FirstContact
             look.Key(Moon, new Color(.60f, .76f, 1), .85f); PalmShade();
             look.key.cullingMask = ~(1 << Indoors | 1 << StoryLook.Actors);      // no moon through the roof
             look.ShadowReach(22);
-            look.grade.postExposure.value = .5f; look.grade.contrast.value = 6; look.grade.saturation.value = 4;
+            look.grade.postExposure.value = .5f; look.grade.contrast.value = 3; look.grade.saturation.value = -2;
             look.bloom.intensity.value = .32f; look.edge.intensity.value = .24f;
             room["walls+hall"].enabled = true;
             Lamps(1);
@@ -234,7 +234,7 @@ namespace SpaceDragon.FirstContact
             look.Lamp("desk", new Vector3(-5.25f, 1.10f, 2.68f), new Color(1, .81f, .66f), 1.94f * level, 4, true);   // the lamp on the TV console
             // Broader, cooler return from the light wall beside the screen.
             // Reuse the existing actor fill, preserving the room light budget.
-            look.Lamp("fill", new Vector3(-2.66f, 2.16f, 1.47f), new Color(.84f, .92f, 1), 2.68f * level, 6, true);
+            look.Lamp("fill", new Vector3(-2.90f, 2.04f, 1.32f), new Color(.80f, .91f, 1), 3.18f * level, 6, true);
             // A little reflected pendant light on the island front and the appliance doors.
             look.Lamp("island", new Vector3(-7.95f, 1.35f, .22f), new Color(1, .83f, .66f), 2.1f * level, 3.5f);
             look.Lamp("cabinets", new Vector3(-10.85f, 1.42f, 1.24f), new Color(1, .86f, .72f), 1.6f * level, 3.2f);

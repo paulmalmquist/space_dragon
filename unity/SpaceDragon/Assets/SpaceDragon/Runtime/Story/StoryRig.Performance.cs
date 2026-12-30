@@ -316,7 +316,7 @@ namespace SpaceDragon.FirstContact
 
         private float Mood(string id) => face.TryGetValue(id, out float value) ? value : 0;
 
-        private float attentionPulse, lastFocus, jawRest, browRest, previousVoice;
+        private float lowerLid, attentionPulse, lastFocus, jawRest, browRest, previousVoice;
         private void AnimateFace(float dt)
         {
             foreach (var pair in feeling)
@@ -346,6 +346,16 @@ namespace SpaceDragon.FirstContact
             lidFollow = Mathf.Lerp(lidFollow, down, 1 - Mathf.Exp(-20 * dt));
             l += (1 - l) * .23f * lidFollow;
             r += (1 - r) * .23f * lidFollow;
+            // Briefly narrow the eyes on a change of focus. Let the lids
+            // relax more slowly than the eyes, with a slight left/right lead.
+            float effort = Mathf.Clamp01(eyeSpeed.magnitude / 230f) * gazeNow;
+            float targetLid = .12f * effort + .085f * cheek + .05f * emphasis;
+            if (cutNow || asleep) lowerLid = 0;
+            else lowerLid = Mathf.Lerp(lowerLid, targetLid, 1 - Mathf.Exp(-(targetLid > lowerLid ? 22 : 6) * dt));
+            float narrow = lowerLid * (1 - Mathf.Clamp01(Mood("wide")));
+            float bias = .18f * Mathf.Clamp(eyeTurn.x / 12, -1, 1);
+            l += (1 - l) * narrow * (1 + bias);
+            r += (1 - r) * narrow * (1 - bias);
             float open = FamilyMotion.Openness(l, r);
             Shape("blinkL", l); Shape("blinkR", r);
             // An expression is strongest on arrival. Ease the hold while the
@@ -399,9 +409,12 @@ namespace SpaceDragon.FirstContact
             Express(5, FamilyMotion.Squint(open, wide, Mood("squint") + .055f * emphasis, cheek),
                 .8f * interest, dt);
             // Let bilabials close the mouth even under a surprised expression.
+            // Let the mouth settle once a line ends. Keep deliberate gasps.
+            float rest = Mathf.SmoothStep(0, 1, (speechPause - .08f) / .31f)
+                * (1 - Mathf.Clamp01(wide * 2 + Mood("jaw") * 2));
             float closure = lipSeal;
             float vowel = Mathf.Max(formed[9], formed[12]);
-            Shape("jaw", (Mood("jaw") * (1 - .55f * voiceLevel) + .09f * vowel + jawRest) * (1 - closure));
+            Shape("jaw", (Mood("jaw") * (1 - .55f * voiceLevel) + .09f * vowel + jawRest * (1 - rest)) * (1 - closure));
             Shape("funnel", Mood("funnel") * (1 - closure));
 
             // Slide the gaze on the fitted corneas without dragging the lids.

@@ -2,6 +2,7 @@
 
 Pass a TripoCrew folder and a private output directory. The three pages for
 each actor are an optional unit. Keep the input meshes and baked maps local.
+Optional third argument is the unmodified MakeHuman CC0 young_lightskinned_male_diffuse.png.
 Requires Python, Pillow, NumPy and SciPy.
 """
 from pathlib import Path
@@ -43,7 +44,29 @@ def actor(path):
     masks=np.frombuffer(path.with_suffix('.light.bytes').read_bytes(),'u1',n*4).reshape(n,4)
     return maps,pos-np.mean(eyes,axis=0),uv,faces,masks
 
-def finish(folder,out,person,scale,seed):
+def cheek_detail(path, rows, cols, seed):
+    # CC0 MakeHuman system texture. Extract only a patch of cheek, removing
+    # the baked lighting before sampling it in two different directions.
+    import hashlib
+    from scipy.ndimage import gaussian_filter, map_coordinates
+    if hashlib.sha256(path.read_bytes()).hexdigest() != '862a26e335e958b70534cb5f0d7c47ef30ab148a56c42b3e9da969cf76f12963':
+        raise ValueError('Expected MakeHuman young_lightskinned_male_diffuse.png')
+    patch=np.asarray(Image.open(path).convert('RGB').crop((1750,898,1840,992)),dtype='f')
+    band=patch-gaussian_filter(patch,(7,7,0))
+    # A padded border keeps finite differences continuous at UV mask edges.
+    y,x=np.mgrid[-1:2,-1:2]
+    u=rows[:,None,None]+y
+    v=cols[:,None,None]+x
+    def sample(channel):
+        def read(a,b):
+            return map_coordinates(channel,[a+31*seed,b+17*seed],order=1,mode='reflect')
+        return .8*read(.73*u+.23*v,.73*v-.23*u)+.6*read(.57*v-.93*u,.57*u+.93*v)
+    light=sample(band.mean(axis=2)).clip(-10,10)
+    color=np.stack([sample(c)[:,1,1] for c in band.transpose(2,0,1)],axis=1)
+    return color.clip(-10,10), (light[:,1,2]-light[:,1,0], light[:,0,1]-light[:,2,1])
+
+
+def finish(folder,out,person,scale,seed,detail=None):
     from PIL import ImageDraw, ImageFilter
     maps,p,uv,faces,m=actor(folder/(person+'.bytes'))
     p*=1000/scale
@@ -81,7 +104,8 @@ def finish(folder,out,person,scale,seed):
         return np.asarray(Image.fromarray(v).resize(maps[0].size,Image.Resampling.BICUBIC))[i,j]
     fine=noise(900)
     warm=noise(69)
-    medium=noise(254)
+    if not detail:
+        medium=noise(254)
     age=1 if scale==1 else .54
     rgb=img[i,j].astype('f')
     # Retain hue variation and lift baked shadow in dark midtones. Vary oil
@@ -89,10 +113,17 @@ def finish(folder,out,person,scale,seed):
     lift=rgb*(1-rgb/255)
     rgb+=lift*a[:,None]*[.045,.115,.165]
     rgb+=b[:,None]*[5,-3,-2]+a[:,None]*warm[:,None]*[1.9,.7,.35]
-    rgb+=(a*age*(2.6*medium+2.1*fine))[:,None]
+    if detail:
+        color,slopes=cheek_detail(detail,i,j,seed)
+        # Roll off baked redness and grain while retaining the beard and brows.
+        strength=a[:,None]
+        rgb+=strength*(age*color*.93+lift*[.016,.145,.18])
+    else:
+        rgb+=(a*age*(2.6*medium+2.1*fine))[:,None]
     img[i,j]=rgb.clip(0,255)
     for axis in range(2):
-        relief=normal[i,j,axis].astype('f')+a*age*(noise(800)*5.5+noise(240)*2.8)
+        offset=-slopes[axis]*1.65 if detail else noise(800)*5.5+noise(240)*2.8
+        relief=normal[i,j,axis].astype('f')+a*age*offset
         normal[i,j,axis]=np.rint(relief).clip(0,255)
     for label,data in [('tone',img),('relief',normal)]:
         Image.fromarray(data).save(out/(person+'_'+label+'.png'),compress_level=1)
@@ -101,7 +132,10 @@ def finish(folder,out,person,scale,seed):
 
 if __name__=='__main__':
     import sys
-    src,dst=map(Path,sys.argv[1:])
+    if len(sys.argv) not in (3,4):
+        raise SystemExit('Usage: portrait_finish.py CREW OUTPUT [MAKEHUMAN_DIFFUSE]')
+    src,dst=map(Path,sys.argv[1:3])
+    detail=Path(sys.argv[3]) if len(sys.argv)>3 else None
     dst.mkdir(exist_ok=True,parents=True)
     for seed,(name,scale) in enumerate(zip(['paul','maria','luke','luna','lyla'],[1,1,.78,.67,.67])):
-        finish(src,dst,name,scale,seed)
+        finish(src,dst,name,scale,seed,detail)

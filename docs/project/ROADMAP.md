@@ -1,5 +1,7 @@
 # What comes next
 
+**SD-194 · Portraits.** [Compare the latest lighting and expression pass](../reports/2026-12-29-floorplan/satin.md). Prioritize hair highlights and mouth interiors in the next matched close-ups. Keep the GRADE player intact.
+
 **SD-194 · Next character review.** [Check the GRADE chapter and detail reel](../reports/2026-12-29-floorplan/pulse.md) for the Paul–Lyla hold through launch, cheek and lip motion, and shadowed skin under changing light. Verify mesh intersections with triangle-level sampling before declaring contact solved.
 
 **SD-194 · Chapter review.** [Review the continuous take](../reports/2026-12-29-floorplan/chapter-one.md) alongside manual steering, window light, hand contact and the transition from the shore to the flight town in the next shared export.

@@ -4,6 +4,12 @@ Write below in whatever order it occurs to you. Plain text is enough. You can al
 
 ## New thoughts
 
+### December 30, 2026 — SD-194 · Free portrait assets
+
+> Continue on photorealism and consider free unity assets or equivalent elsewhere
+
+CONFIRMED · in-progress · [Sixth portrait pass](../docs/reports/2026-12-29-floorplan/satin.md). Test free skin detail against the same cast and camera. Keep local maps private.
+
 ### December 30, 2026 — SD-194 · GRADE portrait and grip pass
 
 > Keep refining the hum. focus on Paul’s grip on Lyla’s hand, facial stiffness and photorealistic skin in close-ups. use the latest GRADE build, coordinate with the other sessions and show me the full chapter in Unity when you’re done.
