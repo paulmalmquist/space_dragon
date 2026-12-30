@@ -104,7 +104,10 @@ namespace SpaceDragon.FirstContact
             float closed = Ease(one.near);
             // A few millimetres of clearance for the gloves. Keep the palms
             // opposed as the torso pitches through the banking turn.
-            var between = Way(grasp.wrist) + palm * (.045f * (1 - closed) + .006f * up);
+            // The fitted left glove seats deeper around Lyla's palm as
+            // Paul rolls forward. Ease the extra space out before landing.
+            float lining = big == paul && small == lyla ? .004f : big == paul && small == luke ? .0018f : 0;
+            var between = Way(grasp.wrist) + palm * (.045f * (1 - closed) + (.006f + lining) * up);
             Vector3 at = middle - between * .5f, other = middle + between * .5f;
 
             // Nobody's arm is longer than it is, so the place moves to where both can reach. The last bit goes little by little.

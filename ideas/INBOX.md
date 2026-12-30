@@ -4,6 +4,12 @@ Write below in whatever order it occurs to you. Plain text is enough. You can al
 
 ## New thoughts
 
+### December 30, 2026 — SD-194 · Expressions, glove contact and DEW
+
+> Keep refining the hum. focus on independent facial expressions and realistic finger contact. incorporate the DEW environment improvements, coordinate with the other sessions and show me the full chapter in Unity when you’re done.
+
+CONFIRMED · in-progress · [Fourth chapter review](../docs/reports/2026-12-29-floorplan/hands.md). SEATED owns Story. Coordinate the local turf input and player window with GRADE. Preserve the separate DEW player.
+
 ### December 30, 2026 — SD-194 · Family motion and VERANDA
 
 > Keep refining the hum. retarget the free Unity animations for the family and use the new VERANDA houses for the aerial scenery. coordinate with the other sessions and show me the full chapter in Unity when you’re done.

@@ -294,6 +294,12 @@ namespace SpaceDragon.FirstContact
             Ground(seconds);
             Hands();
             cast.Tick(seconds);
+            if (StoryMoves.HeldThings)
+                foreach (var pair in clasps)
+                {
+                    pair.a.SettleFingers(pair.aLeft, pair.b, pair.bLeft, pair.near, seconds);
+                    pair.b.SettleFingers(pair.bLeft, pair.a, pair.aLeft, pair.near, seconds);
+                }
             for (int i = 0; i < after.Count; i++) after[i]();
             if (Watched) Jumps(seconds);
             foreach (var suit in suits.Values) suit.Tick(seconds, calm);

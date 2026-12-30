@@ -114,6 +114,64 @@ namespace SpaceDragon.FirstContact
         }
 
 
+        // The same fitted deltas drive the original bilateral pose and its two
+        // independently timed halves. Cross-fade through the facial midline so
+        // equal left/right weights recover the source exactly, including Luke.
+        private static readonly string[] paired = { "smile", "frown", "browUp", "browDown", "browSad", "squint" };
+        private readonly Vector2[] sides = new Vector2[paired.Length];
+
+        private static void SplitPortrait(Mesh mesh, System.Collections.Generic.List<Vector3> chart)
+        {
+            if (mesh.GetBlendShapeIndex("smile.L") >= 0) return;
+            var delta = new Vector3[mesh.vertexCount];
+            var part = new Vector3[mesh.vertexCount];
+            var other = new Vector3[mesh.vertexCount];
+            int count = 0;
+            foreach (string key in paired)
+            {
+                int index = mesh.GetBlendShapeIndex(key);
+                if (index < 0) continue;
+                mesh.GetBlendShapeFrameVertices(index, 0, delta, null, null);
+                for (int i = 0; i < delta.Length; i++)
+                {
+                    float share = Mathf.SmoothStep(0, 1, (chart[i].x + 12) / 24);
+                    part[i] = delta[i] * share;
+                    other[i] = delta[i] - part[i];
+                }
+                mesh.AddBlendShapeFrame(key + ".L", 100, part, null, null);
+                mesh.AddBlendShapeFrame(key + ".R", 100, other, null, null);
+                count++;
+            }
+            Debug.Log("[Portrait] " + mesh.name + " paired shapes " + count);
+        }
+
+        private void Express(int channel, float amount, float bias, float dt)
+        {
+            string key = paired[channel];
+            if (!shape.TryGetValue(key + ".L", out int l) || !shape.TryGetValue(key + ".R", out int r))
+            {
+                Shape(key, amount);
+                return;
+            }
+            // Bias follows the listener and the stressed syllable. The leading
+            // side arrives sooner, the answering side eases out more slowly.
+            float weight = Mathf.Clamp01(amount);
+            float split = Mathf.Clamp(bias, -.38f, .38f);
+            var target = new Vector2(Mathf.Clamp01(weight * (1 + split)), Mathf.Clamp01(weight * (1 - split)));
+            var old = sides[channel];
+            float Follow(float a, float b, float lead)
+            {
+                float rate = (b > a ? 23 : 14) * (1 + lead);
+                return cutNow ? b : Mathf.Lerp(a, b, 1 - Mathf.Exp(-dt * rate));
+            }
+            var current = new Vector2(Follow(old.x, target.x, split), Follow(old.y, target.y, -split));
+            sides[channel] = current;
+            Shape(key, 0);
+            skin.SetBlendShapeWeight(l, current.x * 100);
+            skin.SetBlendShapeWeight(r, current.y * 100);
+        }
+
+
         // The portrait chart stays in eye-relative millimetres through expressions.
         // Remap only the skin's baked occlusion. Keep hair, eyes and clothes intact.
         private static void GradePortrait(Mesh head)
@@ -145,6 +203,7 @@ namespace SpaceDragon.FirstContact
                 masks[i] = mask;
             }
             head.colors32 = masks;
+            SplitPortrait(head, chart);
         }
 
         private float actingTime, speechPhase, speechNod, nodVelocity, syllable, voiceLevel, speechPause = 1;
@@ -258,10 +317,19 @@ namespace SpaceDragon.FirstContact
                 wide = Mathf.Clamp01(wide);
             }
             Shape("wide", open * wide);
-            Shape("squint", FamilyMotion.Squint(open, wide, Mood("squint") + .055f * emphasis, cheek));
-            Shape("browUp", brow + Mood("browUp") * (1 - .44f * settle) + .12f * syllable + .21f * browAccent * (1 - Mood("browDown")));
-            Shape("browSad", Mood("browSad")); Shape("browDown", Mood("browDown"));
-            Shape("frown", Mood("frown")); Shape("smile", smile * (1 - .42f * voiceLevel));
+            float look = Mathf.Clamp(eyeTurn.x / 17, -1, 1) * gazeNow;
+            float lead = member == FamilyMember.Maria || member == FamilyMember.Luke ? -1 : 1;
+            float interest = asleep ? 0 : (.14f * lead + .16f * look);
+            float lift = brow + Mood("browUp") * (1 - .44f * settle)
+                + .12f * syllable + .21f * browAccent * (1 - Mood("browDown"));
+            float grin = smile * (1 - .42f * voiceLevel);
+            Express(0, grin, interest + .10f * lead * (1 - Mathf.Clamp01(smileAge * 2)), dt);
+            Express(1, Mood("frown"), -.72f * interest, dt);
+            Express(2, lift, interest + .15f * lead * emphasis, dt);
+            Express(3, Mood("browDown"), -interest, dt);
+            Express(4, Mood("browSad"), .67f * interest, dt);
+            Express(5, FamilyMotion.Squint(open, wide, Mood("squint") + .055f * emphasis, cheek),
+                .8f * interest, dt);
             // Let bilabials close the mouth even under a surprised expression.
             float closure = Mathf.Clamp01(formed[0] * 1.6f);
             float vowel = Mathf.Max(formed[9], formed[12]);

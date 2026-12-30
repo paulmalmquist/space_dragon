@@ -618,6 +618,115 @@ namespace SpaceDragon.FirstContact
             foreach (var finger in fingers) foreach (int joint in finger) bone[joint].localRotation = Quaternion.Slerp(bone[joint].localRotation, rest[joint], w);
         }
 
+        // A short chain of capsules spans the other glove from heel to knuckles
+        // and the first phalanges. Use the live bones after both wrists settle.
+        private struct Pad
+        {
+            public Vector3 start, line;
+            public float inverse, radius;
+            public Pad(Vector3 from, Vector3 to, float width)
+            {
+                start = from;
+                line = to - from;
+                inverse = 1 / Mathf.Max(1e-8f, line.sqrMagnitude);
+                radius = width;
+            }
+            public float Gap(Vector3 tip)
+            {
+                var d = tip - start;
+                return (d - line * Mathf.Clamp01(Vector3.Dot(d, line) * inverse)).magnitude - radius;
+            }
+        }
+
+        private sealed class Glove
+        {
+            public readonly Pad[] pads = new Pad[14];
+            public readonly float[] correction = new float[5];
+            public float size;
+            public float Distance(Vector3 point)
+            {
+                float best = 1;
+                for (int i = 0; i < pads.Length; i++) best = Mathf.Min(best, pads[i].Gap(point));
+                return best;
+            }
+        }
+        private readonly Glove gloveL = new Glove(), gloveR = new Glove();
+
+        private Glove ContactSurface(bool leftSide)
+        {
+            var glove = leftSide ? gloveL : gloveR;
+            var fingers = leftSide ? fingersL : fingersR;
+            Vector3 wrist = bone[(leftSide ? armL : armR)[2]].position;
+            glove.size = Vector3.Distance(wrist, bone[fingers[2][0]].position);
+            for (int i = 0; i < 5; i++)
+            {
+                var chain = fingers[i];
+                Vector3 a = bone[chain[0]].position, b = bone[chain[1]].position, c = bone[chain[2]].position;
+                float radius = glove.size * (i == 0 ? .129f : i == 4 ? .087f : .105f);
+                glove.pads[i] = new Pad(a, b, radius);
+                glove.pads[5+i] = new Pad(b, c + (c - b) * .55f, radius * .9f);
+                if (i > 0) glove.pads[9+i] = new Pad(Vector3.Lerp(wrist, a, .32f), a, glove.size * .158f);
+            }
+            return glove;
+        }
+
+        internal void SettleFingers(bool leftSide, StoryRig partner, bool partnerLeft, float closed, float dt)
+        {
+            var glove = leftSide ? gloveL : gloveR;
+            if (closed <= .05f)
+            {
+                System.Array.Clear(glove.correction, 0, 5);
+                return;
+            }
+            var surface = partner.ContactSurface(partnerLeft);
+            int hand = (leftSide ? armL : armR)[2];
+            var fingers = leftSide ? fingersL : fingersR;
+            float length = Vector3.Distance(bone[hand].position, bone[fingers[2][0]].position);
+            HandAxes(leftSide, out var along, out var palm);
+            var rotation = bone[hand].rotation * Quaternion.Inverse(stand[hand]);
+            Vector3 bend = rotation * Vector3.Cross(along, palm).normalized;
+            for (int i = 0; i < fingers.Length; i++)
+            {
+                var chain = fingers[i];
+                Transform knuckle = bone[chain[0]], middle = bone[chain[1]], end = bone[chain[2]];
+                Vector3 axis = i == 0 ? Vector3.Slerp(bend, rotation * along * (leftSide ? -1 : 1), .62f) : bend;
+                Vector3 a = knuckle.position, b = middle.position, c = end.position;
+                Vector3 tip = c + (c - b) * .68f;
+                float radius = length * (i == 0 ? .113f : i == 4 ? .076f : .092f);
+                // Evaluate the two distal pads. Penalize penetration more than
+                // clearance and keep a relaxed pose for digits beyond reach.
+                float Gap(float angle)
+                {
+                    var proximal = Quaternion.AngleAxis(.35f * angle, axis);
+                    var distal = Quaternion.AngleAxis(.8f * angle, axis);
+                    Vector3 hinge = a + proximal * (b - a);
+                    Vector3 last = hinge + distal * (c - b);
+                    Vector3 point = last + Quaternion.AngleAxis(angle, axis) * (tip - c);
+                    return Mathf.Min(surface.Distance(last), surface.Distance(point)) - radius;
+                }
+                float gap = Gap(0);
+                float change = 0;
+                if (gap < length * .28f)
+                {
+                    float slope = (Gap(3) - Gap(-3)) / 6;
+                    float limit = i == 0 ? 12 : 18;
+                    change = Mathf.Clamp((.0008f - gap) * slope / (slope * slope + 1e-8f), -limit, limit);
+                    if (Mathf.Abs(Gap(change) - .0008f) > Mathf.Abs(gap - .0008f)) change = 0;
+                }
+                // Leave the thickness of the fitted gloves at the pad. Luke's
+                // shorter chain and the outside grip need less extra flexion.
+                float allowance = member == FamilyMember.Luke || partner.member == FamilyMember.Luke ? .26f
+                    : member == FamilyMember.Maria && partner.member == FamilyMember.Luna ? .32f : 1;
+                change = Mathf.Min(change, 7) * allowance;
+                float pressure = Mathf.SmoothStep(0, 1, (closed - (i == 0 ? .48f : .18f)) / .49f);
+                float angle = glove.correction[i] = Mathf.Lerp(glove.correction[i], change * pressure, 1 - Mathf.Exp(-23 * dt));
+                knuckle.rotation = Quaternion.AngleAxis(.35f * angle, axis) * knuckle.rotation;
+                middle.rotation = Quaternion.AngleAxis(.45f * angle, axis) * middle.rotation;
+                end.rotation = Quaternion.AngleAxis(.20f * angle, axis) * end.rotation;
+            }
+        }
+
+
         private void Curl(int[][] fingers, int hand, float amount, int side)
         {
             if (amount <= .001f) return;
