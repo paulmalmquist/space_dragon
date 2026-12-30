@@ -5,8 +5,41 @@ namespace SpaceDragon.FirstContact
 {
     internal sealed partial class StoryRig
     {
+        // The portrait chart stays in eye-relative millimetres through expressions.
+        // Remap only the skin's baked occlusion. Keep hair, eyes and clothes intact.
+        private static void GradePortrait(Mesh head)
+        {
+            var chart = new System.Collections.Generic.List<Vector3>(head.vertexCount);
+            head.GetUVs(1, chart);
+            var masks = head.colors32;
+            if (chart.Count != head.vertexCount || masks.Length != chart.Count) return;
+            for (int i = 0; i < masks.Length; i++)
+            {
+                var q = chart[i];
+                var mask = masks[i];
+                if (mask.b < 80 || mask.g > 100 || q.z < -45) continue;
+                float x = Mathf.Abs(q.x);
+                float Patch(float cx, float cy, float width, float height)
+                {
+                    float u = (x - cx) / width, v = (q.y - cy) / height;
+                    return Mathf.Exp(-u*u - v*v);
+                }
+                float socket = Patch(31, 6, 21, 12);
+                float crease = Patch(11, -39, 8, 6) + Patch(21, -64, 7, 6);
+                float cheek = Patch(43, -24, 24, 17);
+                float chin = Patch(0, -94, 42, 13);
+                float skinWeight = mask.b / 255f * Mathf.InverseLerp(-45, -13, q.z);
+                // Retain indirect light in deep shadows without bleaching the planes.
+                float ao = mask.r / 255f;
+                float soft = .065f + .9f * ao + .047f * cheek - .105f * socket - .095f * crease - .08f * chin;
+                mask.r = (byte)Mathf.RoundToInt(255 * Mathf.Clamp01(Mathf.Lerp(ao, soft, skinWeight)));
+                masks[i] = mask;
+            }
+            head.colors32 = masks;
+        }
+
         private float actingTime, speechPhase, speechNod, nodVelocity, syllable, voiceLevel, speechPause = 1;
-        private float lidLag, headTravel, cheek, lidFollow, emphasis;
+        private float lidLag, headTravel, cheek, lidFollow, emphasis, smileAge, surpriseAge, browAccent;
         private readonly float[] formed = new float[StoryVoice.Shapes.Length];
 
         private void Shape(string key, float amount)
@@ -96,12 +129,18 @@ namespace SpaceDragon.FirstContact
             r += (1 - r) * .23f * lidFollow;
             float open = FamilyMotion.Openness(l, r);
             Shape("blinkL", l); Shape("blinkR", r);
-            float smile = Mood("smile");
+            // An expression is strongest on arrival. Ease the hold while the
+            // listener is still attending, even when the cue lasts an entire shot.
+            smileAge = Mood("smile") > .36f ? smileAge + dt : 0;
+            surpriseAge = Mood("wide") > .18f ? surpriseAge + dt : 0;
+            float smile = Mood("smile") * Mathf.Lerp(1, .61f, Mathf.SmoothStep(0, 1, (smileAge - .62f) / 2.1f));
+            float settle = Mathf.SmoothStep(0, 1, (surpriseAge - .25f) / 1.45f);
+            browAccent = Mathf.Lerp(browAccent, emphasis, 1 - Mathf.Exp(-13 * dt));
             cheek = Mathf.Lerp(cheek, smile, 1 - Mathf.Exp(-(smile > cheek ? 10 : 4) * dt));
-            float wide = Mood("wide") * (1 - .3f * lidFollow);
+            float wide = Mood("wide") * (1 - .3f * lidFollow) * (1 - .73f * settle);
             Shape("wide", open * wide);
             Shape("squint", FamilyMotion.Squint(open, wide, Mood("squint") + .055f * emphasis, cheek));
-            Shape("browUp", Mood("browUp") + .14f * syllable + .16f * emphasis * (1 - Mood("browDown")));
+            Shape("browUp", Mood("browUp") * (1 - .44f * settle) + .12f * syllable + .21f * browAccent * (1 - Mood("browDown")));
             Shape("browSad", Mood("browSad")); Shape("browDown", Mood("browDown"));
             Shape("frown", Mood("frown")); Shape("smile", smile * (1 - .42f * voiceLevel));
             // Let bilabials close the mouth even under a surprised expression.
@@ -112,7 +151,10 @@ namespace SpaceDragon.FirstContact
 
             // Slide the gaze on the fitted corneas without dragging the lids.
             FamilyFigure.Gaze(iris, FamilyMotion.EyeTarget(eyeTurn.x, eyeTurn.y) * open);
-            float Weight(int i) => i < 9 ? formed[i] : formed[i] * (1 - closure);
+            // Soften overlapping spread vowels under a rounded /o/ or /u/.
+            float round = Mathf.Clamp01(formed[12] + formed[13]);
+            float Weight(int i) => i < 9 ? formed[i] : formed[i] * (1 - closure)
+                * ((i == 10 || i == 11) ? 1 - .7f * round : 1);
             float total = 0;
             for (int i = 0; i < formed.Length; i++) total += Weight(i);
             float gain = mouthGain / Mathf.Max(1, total);

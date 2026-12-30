@@ -1,5 +1,7 @@
 # What comes next
 
+**SD-194 · Next character pass.** Compare the seated talk and laughter clips from the [free motion search](../reports/2026-12-29-floorplan/free-motion.md) against the fitted actors. Check the wrists and individual fingers with suit meshes, including banks and changes of direction, before accepting the contact work.
+
 **SD-194 · Chapter review.** [Review the continuous take](../reports/2026-12-29-floorplan/chapter-one.md) alongside manual steering, window light, hand contact and the transition from the shore to the flight town in the next shared export.
 
 **SD-194 · December 29, 2026.** [Check the revised chapter](../plans/HUM_FIRST_FLIGHT.md) from the room through touchdown on the next combined build. Compare skin shading, contacts, flight timing and the doorway route with the seated branch.

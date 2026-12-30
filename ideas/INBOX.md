@@ -4,6 +4,14 @@ Write below in whatever order it occurs to you. Plain text is enough. You can al
 
 ## New thoughts
 
+### December 29, 2026 — SD-194 · Skin, hands and flight town
+
+> Keep refining the hum. focus on making the skin, facial expressions, hand contact and aerial scenery photorealistic. use tripo and coordinate with the other sessions. show me the full chapter again when you’re done.
+>
+> search the unity catalog and asset store now that we have the CLI installed to find free assets that can help with basic human interaction and refining faces
+
+CONFIRMED · in-progress · [Performance and scenery](../docs/reports/2026-12-29-floorplan/portrait.md) · [Free animation search](../docs/reports/2026-12-29-floorplan/free-motion.md). SEATED owns the Story changes. SPRING owns shared figure fitting. Release and visual approval remain open.
+
 ### December 29, 2026 — SD-194 · Chapter playback
 
 > Keep working through the realism list for the hum. focus on the characters, facial animation and exterior scenery using tripo. coordinate with the other sessions and show me the full chapter in Unity when you’re done.

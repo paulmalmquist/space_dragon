@@ -83,13 +83,13 @@ namespace SpaceDragon.FirstContact
             look.Key(Moon, new Color(.60f, .76f, 1), 1.05f); PalmShade();
             look.key.cullingMask = ~(1 << Indoors);
             look.ShadowReach(22);
-            look.Ambient(new Color(.085f, .115f, .19f), new Color(.075f, .080f, .105f), new Color(.045f, .040f, .035f));
+            look.Ambient(new Color(.085f, .115f, .19f), new Color(.093f, .094f, .115f), new Color(.066f, .054f, .043f));
             look.grade.postExposure.value = exposure; look.grade.contrast.value = 8; look.grade.saturation.value = 8;
             look.bloom.intensity.value = .42f; look.edge.intensity.value = .26f;
             look.Lamp("porch", new Vector3(-.10f, 2.15f, 1.31f), new Color(1, .68f, .38f), 2.6f, 6, true);
             look.Lamp("door", new Vector3(-1.5f, 2.35f, 0), new Color(1, .70f, .42f), 3.4f, 8, true);
-            faces = .95f;
-            look.Lamp("play", new Vector3(5.4f, 3.0f, -1.6f), new Color(.55f, .70f, 1), 4.2f, 7, true);
+            faces = 1.28f;
+            look.Lamp("play", new Vector3(5.6f, 2.48f, -1.2f), new Color(.68f, .77f, 1), 3.95f, 7, true);
             look.Lamp("string", new Vector3(3.3f, 1.9f, 4.7f), new Color(1, .70f, .40f), 1.1f, 5, true);
             look.Lamp("string2", new Vector3(1.9f, 2.4f, .6f), new Color(1, .70f, .40f), 1.5f, 5, true);
         }

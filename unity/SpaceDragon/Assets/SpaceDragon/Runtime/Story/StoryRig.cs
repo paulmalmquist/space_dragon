@@ -113,6 +113,7 @@ namespace SpaceDragon.FirstContact
             clothing = actor.Clothing;
             iris = actor.Eyes;
             skin = actor.Face;
+            GradePortrait(skin.sharedMesh);
             height = actor.Height;
             int count = figure.Joints.Count;
             names = new string[count]; bone = skin.bones; rest = new Quaternion[count];
@@ -629,7 +630,9 @@ namespace SpaceDragon.FirstContact
                     float angle = f == 0 ? (j == 0 ? 14 : 24) : j == 0 ? 52 : j == 1 ? 64 : 40;
                     var joint = bone[fingers[f][j]];
                     // Both thumbs come in across the palm. The left one used to turn the right one's way, and stuck out.
-                    joint.rotation = Quaternion.AngleAxis(angle * amount, f == 0 ? Vector3.Slerp(axis, StoryMoves.HeldThings ? l * -side : l, .5f) : axis) * joint.rotation;
+                    // The index is last to close. The little finger seats first.
+                    float curl = f == 0 ? amount : Mathf.Clamp01(amount + (f - 2.5f) * .26f * amount * (1 - amount));
+                    joint.rotation = Quaternion.AngleAxis(angle * curl, f == 0 ? Vector3.Slerp(axis, StoryMoves.HeldThings ? l * -side : l, .5f) : axis) * joint.rotation;
                 }
         }
 

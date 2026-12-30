@@ -95,14 +95,28 @@ namespace SpaceDragon.FirstContact
             Vector3 Way(Vector3 v) => fingers * v.x + palm * v.y + thumb * v.z;
 
             // Palms meet first. The fingers close once both hands are there.
-            bool there = p.weight > .9f && (big.Bone(l + "Hand").position - p.target).sqrMagnitude < .0005f && (small.Bone(r + "Hand").position - q.target).sqrMagnitude < .0005f;
+            // Compare wrists in the same moving frame. The world targets from
+            // the previous tick can be several hand lengths behind in flight.
+            var delta = small.Bone(r + "Hand").position - big.Bone(l + "Hand").position;
+            bool together = (delta - (q.target - p.target)).sqrMagnitude < .0016f;
+            bool there = p.weight > .90f && q.weight > .90f && together;
             one.near = Mathf.MoveTowards(one.near, there || one.near > .3f ? 1 : 0, step / .32f);
             float closed = Ease(one.near);
-            var between = Way(grasp.wrist) + palm * (.045f * (1 - closed));
+            // A few millimetres of clearance for the gloves. Keep the palms
+            // opposed as the torso pitches through the banking turn.
+            var between = Way(grasp.wrist) + palm * (.045f * (1 - closed) + .006f * up);
             Vector3 at = middle - between * .5f, other = middle + between * .5f;
 
             // Nobody's arm is longer than it is, so the place moves to where both can reach. The last bit goes little by little.
-            bigArm *= .97f; smallArm *= .97f;
+            // When both arms reach their limits, share the remaining separation
+            // in proportion to reach instead of pulling the last wrist into place.
+            bigArm *= .975f; smallArm *= .975f;
+            var span = t - between - s;
+            if (span.sqrMagnitude > (bigArm + smallArm) * (bigArm + smallArm))
+            {
+                at = s + span * (bigArm / (bigArm + smallArm));
+                other = at + between;
+            }
             for (int i = 0; i < 4; i++)
             {
                 Vector3 far = at - s, back = far.normalized * (far.magnitude - (i == 0 ? StoryRig.Stretch(far.magnitude, bigArm, .12f) : Mathf.Min(far.magnitude, bigArm)));
@@ -113,13 +127,15 @@ namespace SpaceDragon.FirstContact
 
             p.To(at); p.hand = big.HandTurn(left, fingers, palm);
             q.To(other); q.hand = small.HandTurn(!left, Way(grasp.fingers), Way(grasp.palm));
-            p.gripGoal = Mathf.Lerp(.12f, grasp.big, closed); q.gripGoal = Mathf.Lerp(.12f, grasp.small, closed);
+            float wrap = Mathf.SmoothStep(0, 1, (closed - .09f) / .91f);
+            p.gripGoal = Mathf.Lerp(.12f, grasp.big, wrap);
+            q.gripGoal = Mathf.Lerp(.12f, grasp.small, closed);
             p.stillGoal = q.stillGoal = 1; p.speed = q.speed = 3.5f;
             // Going there is calm. A hand that's held goes where the other one goes, however much its own shoulder bounces.
             p.brisk = q.brisk = 1 + 2 * closed; p.tied = q.tied = closed * closed;
             // Elbows. The grown-up's points back, not out like a wing. A raised one bends forward, so the small wrist stays straight.
             p.pole = big.root.rotation * Vector3.Slerp(new Vector3(left ? -.55f : .55f, -1, -.45f).normalized, new Vector3(left ? -.25f : .25f, -.3f, -1).normalized, beside);
-            q.pole = Vector3.Slerp(small.root.rotation * new Vector3(left ? .55f : -.55f, -1, -.45f).normalized, (Vector3.Slerp(-side, ahead, grasp.elbow) + Vector3.down * .3f).normalized, beside);
+            q.pole = Vector3.Slerp(small.root.rotation * new Vector3(left ? .55f : -.55f, -1, -.45f).normalized, (Vector3.Slerp(-side, ahead, grasp.elbow) - small.root.up * .3f).normalized, beside);
         }
     }
 }

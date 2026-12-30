@@ -76,6 +76,21 @@ December 29, 2026 · SD-190 and SD-194 · Chapter 1 · Unity review
 - Add individual warm window masks, porch spill and matching water reflections. Review the shoreline at the family’s eye height and from above.
 - Carry the same roof silhouettes into the aerial town. Review the switch during ascent and return, then check distant roof shimmer at play speed.
 
+## 6. Expressions, grip and flight town
+
+**Implemented** · [Verification](../reports/2026-12-29-floorplan/portrait.md)
+
+- Use the fitted portrait coordinates to vary ambient shading at the socket, cheek, nose, mouth and chin. Soften the direct flight light and add low warm fill. Let a sustained surprised look settle. Give each family member a distinct response before lift.
+- Close the fingers progressively. Measure the two wrists relative to each other as the family moves. Bring the outside hands closer on the way into flight.
+- Narrow the formation for touchdown and preload the parents’ knees. Retain reach while the smaller bodies drop toward the grass.
+- Replace the plain shopping row with twelve individually lit storefronts and thirteen parked Tripo cars.
+- Replace 42 lots near the flight route with the lower-detail versions of five SD-172 Tripo homes. Keep the route, collision, water and gate locations unchanged.
+
+**Proposed**
+
+- Test actual finger-to-glove contact under the fitted clothes and motion blur. Compare a neutral portrait with the bedside lamp, television and flight close-up. Check for hair separation and eyelid gaps.
+- Compare the [free motion clips](../reports/2026-12-29-floorplan/free-motion.md) on an isolated copy before adopting any. Tune window illumination and distant roof transitions after reviewing this route.
+
 ## Asset decisions
 
 Use the existing five fitted Tripo figures and their expression, clothing, hair and suit data for the current performance pass. A new generic face would not fix a hand moving through a prop. If new assets are commissioned, prioritize the hero objects that hold the frame for several seconds, then the roofs along the visible route. Inspect silhouette, scale, UV seams, material response, pivots, triangle counts, storage and in-player cost on each accepted model. Keep the home video out of models, textures and the player.

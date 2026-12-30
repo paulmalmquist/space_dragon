@@ -1,5 +1,7 @@
 # Current project state
 
+**December 29, 2026 · SD-194.** [The Hum, second full take](../reports/2026-12-29-floorplan/portrait.md) includes skin shading, revised hand placement, individual reactions and 42 Tripo homes along the flight route. Private Windows player only.
+
 **December 29, 2026 · SD-194.** [Chapter 1](../reports/2026-12-29-floorplan/chapter-one.md) combines the shared younger Luke candidate, revised facial motion and five Tripo houses on the far shore in a private Windows player.
 
 **December 29, 2026 · SD-190 / SD-194.** [The Hum review](../reports/2026-12-29-floorplan/first-flight.md) uses the seated playroom, revised Tripo performances and staged lift in a private Windows player. The shared LIFELIKE export remains unchanged.
