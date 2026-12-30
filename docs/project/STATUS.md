@@ -1,5 +1,7 @@
 # Current project state
 
+**December 29, 2026 · [SPRING](../reports/2026-12-29-floorplan/spring.md)** on `lenovo/shared-cast` revises Luke in the common family rig, his climb, web and the Arena hand boost. In review. [One Town Drive lot](../plans/AMERICAN_SUBURB_INTAKE.md) is proposed for testing the purchased suburb art.
+
 **December 29, 2026 · [LIFELIKE](../reports/2026-12-29-floorplan/lifelike.md)** on `lenovo/shared-cast` combines SHORELINE’s yard, [CADENCE](../reports/2026-12-29-cadence/README.md) motion, [OUTFIT](../reports/2026-12-29-outfit.md) equipment, fitted suits and First Contact’s shared cast in one nine-scene Windows development build. The 65 selected Unity tests passed. This is a local review build. The next downstairs changes belong to a separate pass.
 
 **December 29, 2026 · [SHORELINE](../reports/2026-12-29-floorplan/shoreline.md)** on `lenovo/shared-cast` replaces the playset with the white lake fence in the family yard. The Windows review covers Luke’s lawn run and the opening to the dock in Playground, plus the lift and suit catch in The Hum. First Contact still needs a fresh Unity check.

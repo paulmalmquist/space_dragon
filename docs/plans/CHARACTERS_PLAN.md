@@ -20,12 +20,12 @@ Change a person in the common source and run the [cast checks](../../tools/story
 
 ### Luke at five and a half · December 29 follow-up
 
-**CONFIRMED feedback**, SD-176 and PG-05. Luke reads too old and the wall climb and blue web look mechanical. The shared cast and traversal writer owns the follow-up. The precise treatments below are **PROPOSED**.
+**CONFIRMED direction**, SD-176 and PG-05. Give Luke the proportions of a five-and-a-half-year-old everywhere. The exact proportions and timing are **PROPOSED** through visual review. [SPRING](../reports/2026-12-29-floorplan/spring.md) implements this on the shared-cast branch.
 
-- Compare the same Luke in First Contact, The Hum, Playground, the school route and Evenfall. Check the base face and proportions in `tools/tripo/cabin-crew.py` and `FamilyFigure`. In `PersonAvatar.LukePose`, the legacy eye line enlarges Luke. Keep his own stature and retarget camera height, reach and stride separately.
-- In `HeroSimulation.TryClimb/StepClimb` retain the wall plane and ledge. Have `PersonAvatar.Present` plant each hand and foot, load the supporting leg, lift the pelvis, then clear the lip. Judge the side view at normal speed and look for sliding contacts at half speed.
-- Share the cast, slack, tension, release and recoil between `PlaygroundGame.Present` and `ArenaGame.Present`. Preserve the physical anchor and wrist. Check the blue line at launch, peak load and release. Review the yard suit catch independently because the story uses support legs there.
-- The Arena boost currently spans the distance between Paul’s hands and Luke’s boots with two energy trails. Check physical distance and timing before describing it as a hand catch. Compare LIFELIKE’s Arena launch at 4.9 s, climb at 10.8 s and swing at 13.4 s with the revised performance.
+- Fit the skeleton, clothing, head, eyes and expressions once in the family loader. The current figure is about 1.17 m to the crown. This is an art target. Keep Luke’s stature independent of the old controller’s eye height.
+- Time grips and footholds by distance along the wall. Keep load on fixed contacts while the hips move. Carry the knee over the ledge before standing. The yard suit uses separate support legs.
+- Lead with the casting arm and let the second hand take weight. Carry both arms through release. Share the web’s travel, tension and recoil. Keep steering independent.
+- In Arena, bring upturned palms under the soles, compress, drive through the legs and release. Inspect both the contact points and the visible gloves. Compare LIFELIKE at 4.9 s, 10.8 s and 13.4 s with the same course in SPRING.
 
 ## Paul's pick, December 28
 

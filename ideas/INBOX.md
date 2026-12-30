@@ -2453,3 +2453,15 @@ Room session handoff. Paul confirmed `IMG_5931.mov` for the family’s seated vi
 > luke looks too old for 5.5 years old. his climbing is not realistic and his blue spider web for web sligning animation is stiff and robotic
 
 CONFIRMED feedback from the seated-room session. The shared cast and traversal writer owns the [follow-up](../docs/plans/CHARACTERS_PLAN.md). Preserve LIFELIKE’s climb and swing as the comparison before a new fit, wall contacts and tether motion. Check The Hum alongside the playable scenes.
+
+## December 29, 2026 · Shared Luke, boost and Town Drive materials (SD-176 / PG-05 / SD-052)
+
+> Lets make Luke look 5.5 everywhere and fix his climbing and web slinging so it looks natural. Get Dad’s hands actually touching Luke’s boots on the boost too. Coordinate with the other sessions and builds and get me updated videos.
+>
+> also i just bought this reference
+> [https://assetstore.unity.com/packages/3d/environments/urban/american-suburb-top-down-pack-395606#content](https://assetstore.unity.com/packages/3d/environments/urban/american-suburb-top-down-pack-395606#content)
+> how do we go about porting over these assets/detailed work with out own map and layout
+
+> also free up some space while we're at it
+
+CONFIRMED request. [SPRING](../docs/reports/2026-12-29-floorplan/spring.md) covers the shared figure, the Arena catch, traversal, film checks and local cleanup. The [suburb pack pilot](../docs/plans/AMERICAN_SUBURB_INTAKE.md) is PROPOSED. Inspect one street-facing lot locally when the licensed files and sufficient disk space are available.

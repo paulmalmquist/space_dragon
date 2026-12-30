@@ -1,5 +1,7 @@
 # What comes next
 
+**SD-176 / PG-05 · December 29, 2026.** Compare [SPRING](../reports/2026-12-29-floorplan/spring.md) at speed and in close-up. Check both palms, the ledge, release and seated fit in the next combined export. **SD-052** can start with the [one-lot comparison](../plans/AMERICAN_SUBURB_INTAKE.md) when disk space allows.
+
 **SD-176, SD-190 and SD-192 · December 29, 2026.** Review [LIFELIKE](../reports/2026-12-29-floorplan/lifelike.md) for the handoff between family performances, the boot launch in Arena, cloth at moving joints and the five stations. Keep the [playroom reference correction](../plans/HOUSE_LAYOUT.md) for the next room pass. Likeness and natural movement remain owner review calls.
 
 **SD-190 · December 29, 2026.** [SHORELINE](../reports/2026-12-29-floorplan/shoreline.md) applies the lawn correction. On the next integrated export check First Contact’s lake opening, the two lawn sparks and Luke’s suit catch in The Hum.
