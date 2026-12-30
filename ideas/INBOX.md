@@ -2424,3 +2424,13 @@ December 29, 2026 · SD-176 · CONFIRMED. [ENSEMBLE](../docs/reports/2026-12-29-
 > We also don’t have a treehouse so get rid of that . Just a white fence that’s about 6 feet tall bordering the area leading to the lake.
 
 Paul · CONFIRMED correction to the [house](../docs/plans/HOUSE_LAYOUT.md). [SHORELINE](../docs/reports/2026-12-29-floorplan/shoreline.md) covers the yard, Luke’s route in Playground (SD-088) and his suit scene. Gate width and panel details are proposed.
+
+## December 29, 2026 · SD-193 · Damage walkthrough, chase framing and jump destination
+
+> Show me a video of the dragon taking damage in combat and then going inside to do the repairs so I can see them actually working before jumping into hyperspace.
+> the shield is too wide around the dragon, should form a glow around the dragon just outside its form.
+> the 3rd person view should be a little more over the drafons shoulder so that its a bit more imposing and visible to the player
+
+> hyperspace animation should remove the planet and get to a new scene that we can determine. make it rich full of large obstacles and monoliths/glyphs and other cool things that make things feel big. use the squadrons youtube video i sent as reference.
+
+CONFIRMED direction. [MANTLE](../docs/reports/2026-12-29-mantle.md) follows SD-185 and SD-192. The Broken Meridian is a PROPOSED environment, not a new campaign planet.

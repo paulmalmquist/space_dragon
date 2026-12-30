@@ -214,6 +214,8 @@ namespace SpaceDragon.Dogfight
             starfield=GameObject.Find("Space.starfield.background-only")?.transform;
             orbit = new OrbitDetail(starfield);
             BuildAsteroids();
+            // Build the destination with the other scenery, outside the input loop.
+            ruins = new FoldRuins();
             try { draws=ProfilerRecorder.StartNew(ProfilerCategory.Render,"Draw Calls Count"); triangles=ProfilerRecorder.StartNew(ProfilerCategory.Render,"Triangles Count"); } catch(Exception) { }
             initialized=true;RestartEncounter();
             Application.targetFrameRate=60; QualitySettings.vSyncCount=0;
@@ -701,6 +703,10 @@ namespace SpaceDragon.Dogfight
             CollisionImpactResult result=CollisionImpact.Evaluate(Flight.Velocity,normal,Tactics.Hull);
             float surfaceRadius=collider.bounds.extents.magnitude;
             Vector3 contact=collider.bounds.center+normal*surfaceRadius;
+            // Long slabs must resolve against the struck face, not the radius
+            // of the entire tower. Keep the original asteroid response.
+            if (collider is BoxCollider)
+                contact=collider.ClosestPoint(previousPosition);
             Flight.ResolveContact(contact+normal*(PlayerRadius+1.5f),result.DeflectedVelocity);
             playerRoot.SetPositionAndRotation(Flight.Position,Flight.Rotation);
             collisionHits++;collisionGrace=.8f;lastRock=collider;Rumble(RumbleState.Cue.Collision);
@@ -827,7 +833,7 @@ namespace SpaceDragon.Dogfight
         public void SetSoundEnabled(string value){SoundEnabled=value=="true"||value=="1";if(sound!=null)sound.SetEnabled(SoundEnabled);}
         public void SetReducedMotion(string value){ReducedMotion=value=="true"||value=="1";}
         public void SetMouseMode(){MouseAimMode=!MouseAimMode;pointerActive=false;Message(MouseAimMode?"Mouse aims — arrows fly":"Mouse flies and aims — arrows override");}
-        void OnDestroy(){shieldDome?.Dispose();emitter?.Dispose();cabinView?.Dispose();DisposeCockpit();StopRumble();foreach(var gas in gasVisuals)gas.Dispose();wingmanVisual?.Dispose();tripoHulls.Dispose();orbit?.Dispose();foreach(var enemy in enemies)enemy.RoleVisual?.Dispose();draws.Dispose();triangles.Dispose();foreach(var mesh in generatedMeshes)Destroy(mesh);DisposeFeel();ReleaseBoardingSuits();}
+        void OnDestroy(){ruins?.Dispose();shieldDome?.Dispose();emitter?.Dispose();cabinView?.Dispose();DisposeCockpit();StopRumble();foreach(var gas in gasVisuals)gas.Dispose();wingmanVisual?.Dispose();tripoHulls.Dispose();orbit?.Dispose();foreach(var enemy in enemies)enemy.RoleVisual?.Dispose();draws.Dispose();triangles.Dispose();foreach(var mesh in generatedMeshes)Destroy(mesh);DisposeFeel();ReleaseBoardingSuits();}
 
         [Serializable] sealed class Snapshot
         {

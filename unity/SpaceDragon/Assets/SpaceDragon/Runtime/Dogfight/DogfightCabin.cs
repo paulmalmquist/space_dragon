@@ -34,6 +34,7 @@ namespace SpaceDragon.Dogfight
         internal Vector2 DragPosition { get; private set; }
         float cabinTime, switchGuard;
         Vector3 foldTravel;
+        FoldRuins ruins;
 
         void ResetCabin()
         {
@@ -42,6 +43,8 @@ namespace SpaceDragon.Dogfight
             Cabin.Reset();
             foldSnap = false;
             FoldsCompleted = 0;
+            ruins?.Reset();
+            if (earth) earth.gameObject.SetActive(true);
             RegroupSeconds = FoldWake = switchGuard = 0;
         }
 
@@ -173,6 +176,8 @@ namespace SpaceDragon.Dogfight
             foldSnap = true;
             FoldWake = 1;
             FoldsCompleted++;
+            if (earth) earth.gameObject.SetActive(false);
+            ruins.Arrive(Flight);
             RegroupSeconds = 6;
             foreach (var enemy in enemies)
             {

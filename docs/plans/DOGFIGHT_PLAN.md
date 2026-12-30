@@ -1,5 +1,7 @@
 # The full dogfight: four views, repairs, Maria's shield and the flyer (SD-185)
 
+**SD-193 · Dec 29** · [Flight revision](../decisions/2026-12-29-evenfall-flight.md) supersedes the centred chase, the wide visual shield around the dragon and same-orbit jump arrival below. The close shield glow leaves the independent flyer cover and four mechanical arcs intact. [Private Windows evidence](../reports/2026-12-29-mantle.md).
+
 **Status:** plan, December 28, 2026 (evening). Paul's words are CONFIRMED; every number, key, puzzle and name below is PROPOSED until he plays it. · Master list [G5](MASTER_LIST.md#g5--dogfight) rows DF-24 to DF-37 · Lenovo [prompt 26](astra/26-rapid-laser-and-enemy-craft.md), code word **QUICKSILVER** · [decision](../decisions/2026-12-28-full-dogfight-plan.md)
 
 ## Paul's words (CONFIRMED, December 28, 2026)

@@ -30,7 +30,7 @@ namespace SpaceDragon.Dogfight
             Shield.Reset(role);
             returningFlyer=false;
             ShieldPulse = MendGlow = shieldCue = 0;
-            if (shieldDome==null) shieldDome = new ShieldDome(transform);
+            if (shieldDome==null) shieldDome = new ShieldDome(transform, model, gameCamera);
             shieldDome.Hide();
             if (emitter==null) emitter = new ShieldEmitter(cabinView.ShieldMount);
             emitter.Reset();

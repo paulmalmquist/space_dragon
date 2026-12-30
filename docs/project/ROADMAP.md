@@ -1,5 +1,7 @@
 # What comes next
 
+**SD-193** · Review the [provisional destination](../reports/2026-12-29-mantle.md) before deciding its story identity. Next check roaming, repeat jumps and impact recovery in a full export.
+
 **SD-190 · December 29, 2026.** [SHORELINE](../reports/2026-12-29-floorplan/shoreline.md) applies the lawn correction. On the next integrated export check First Contact’s lake opening, the two lawn sparks and Luke’s suit catch in The Hum.
 
 **SD-176 · December 29, 2026.** Shared [family definitions and movement](../plans/CHARACTERS_PLAN.md) are implemented on `lenovo/shared-cast`. [Windows review](../reports/2026-12-29-floorplan/ensemble.md) covers Evenfall, Town Drive, Playground and both Arena pairings. Verify the integrated export and keep the traversal driver for its grounded feet, reaches and swings. A future likeness replacement starts from the common actor.
