@@ -8,6 +8,14 @@ Write below in whatever order it occurs to you. Plain text is enough. You can al
 
 ## New thoughts
 
+### December 30, 2026 — Town Drive sidewalk edges and overhead grass (SD-195)
+
+Owner, chat
+
+> go ahead and fix the patchy grass from overhead and the sidewalk edges. coordinate with the other session so the improvements carry over to the Hum too
+
+CONFIRMED. [GRADE](../docs/reports/2026-12-30-grade.md) continues [SD-195](../docs/project/IDEA_LEDGER.md). Keep the town layout fixed, improve the surface and pavement joins, and share the new turf with the SD-194 Story session for its ground pages.
+
 ### December 30, 2026 — Town Drive lawns and subtle surroundings (SD-195)
 
 Owner, chat (Lenovo local date), following the note that the purchased scenery stayed local

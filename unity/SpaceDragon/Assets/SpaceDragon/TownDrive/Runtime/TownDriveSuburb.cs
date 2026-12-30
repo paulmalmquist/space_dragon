@@ -33,7 +33,7 @@ namespace SpaceDragon.TownDrive.Runtime
         bool street;
         int replacements;
 
-        public static TownDriveSuburb Open(Transform map)
+        public static TownDriveSuburb Open(Transform map, TownDriveLawn lawn)
         {
 #if UNITY_STANDALONE_WIN || UNITY_EDITOR
             if (!map || Array.IndexOf(Environment.GetCommandLineArgs(), "-oldSuburb") >= 0) return null;
@@ -67,7 +67,7 @@ namespace SpaceDragon.TownDrive.Runtime
                     result.designs.Add(id, exterior);
                 }
                 result.street = Array.IndexOf(Environment.GetCommandLineArgs(), "-oldStreetProps") < 0;
-                result.Fit(reader, map);
+                result.Fit(reader, map, lawn);
                 if (reader.BaseStream.Position != reader.BaseStream.Length)
                     throw new InvalidDataException("Extra neighborhood data");
                 Debug.Log($"Town Drive | Suburb fitted {result.houses} houses and {result.replacements - result.houses} mapped hydrants");
@@ -170,7 +170,7 @@ namespace SpaceDragon.TownDrive.Runtime
             return mesh;
         }
 
-        void Fit(BinaryReader reader, Transform map)
+        void Fit(BinaryReader reader, Transform map, TownDriveLawn lawn)
         {
             // A different kit, shifted lot, different scan, or disabled house
             // stays as authored. No new roots and no reroll of the original picks.
@@ -203,7 +203,8 @@ namespace SpaceDragon.TownDrive.Runtime
                 if (scale < .70f || bounds.y * scale > 9.5f) continue;
                 if (Replace(lot, design.model, scale))
                 {
-                    JoinEntrance(lot, concrete, width, depth, design.steps * scale, design.garage * scale);
+                    JoinEntrance(lot, concrete, width, depth, design.steps * scale, design.garage * scale,
+                        lawn != null && lawn.HasGrade(lot));
                     houses++;
                 }
             }
@@ -256,7 +257,7 @@ namespace SpaceDragon.TownDrive.Runtime
         // Match the three existing surfaces in the compact neighborhood
         // mesh. Coordinates are metres from the lot centre toward the street.
         void JoinEntrance(Transform lot, Material concrete, float width, float depth,
-            Vector2 steps, Vector2 garage)
+            Vector2 steps, Vector2 garage, bool graded)
         {
             float front = depth * .5f;
             float landing = -.29f * width + 2.9f;
@@ -272,7 +273,7 @@ namespace SpaceDragon.TownDrive.Runtime
                 int i = points.Count;
                 void Corner(float x, float depth, float height)
                 {
-                    if (linkLanding)
+                    if (linkLanding && !graded)
                         height = Mathf.Lerp(height, .252f, Mathf.InverseLerp(0,landing,x));
                     points.Add(new Vector3(x / lot.localScale.x, height - lot.localPosition.y, -depth / lot.localScale.z));
                     uv.Add(new Vector2(x, depth) * .29f);
@@ -299,18 +300,26 @@ namespace SpaceDragon.TownDrive.Runtime
             float padLeft = Mathf.Min(landing, stepLeft);
             float bayLeft = garage.y > 0 ? garage.x - 1.87f : split;
             float bayRight = garage.y > 0 ? Mathf.Min(right, garage.x + 1.87f) : right;
-            // The grass bed is 18 cm high between front - .25 and front + 4.25.
-            // Ramp once at each end, keeping the full crown above it.
+            // Join the steps and garage to the crown of the existing drive.
             Panel(bayLeft, bayRight, split, right, start, front-.27f, garage.y > 0 ? .038f : .198f);
             Panel(stepLeft,stepRight,stepLeft,stepRight,steps.y-.04f,front-.27f,.038f);
             Panel(stepLeft,stepRight,stepLeft,stepRight,front-.27f,cross,linkLanding:true);
             Panel(padLeft,split,padLeft,split,cross,end,linkLanding:true);
             Panel(split,right,split,right,front-.27f,end);
-            Panel(split,right,left,right,end,lip);
-            Panel(left,right,left,right,lip,lip+.42f,.198f,.074f);
-            float foot = -.29f * width;
-            Panel(foot-.72f,foot+.72f,foot-.72f,foot+.72f,front+3.18f,lip,.254f,.198f);
-            Panel(foot-.72f,foot+.72f,foot-.72f,foot+.72f,lip,lip+.42f,.198f,.134f);
+            if (graded)
+            {
+                // Let the new sloping pavement carry the approach. Continuing
+                // the old horizontal plinth would cover the curved sidewalk.
+                Panel(split,right,left,right,end,front+1.76f,.198f,.184f);
+            }
+            else
+            {
+                Panel(split,right,left,right,end,lip);
+                Panel(left,right,left,right,lip,lip+.42f,.198f,.074f);
+                float foot = -.29f * width;
+                Panel(foot-.72f,foot+.72f,foot-.72f,foot+.72f,front+3.18f,lip,.254f,.198f);
+                Panel(foot-.72f,foot+.72f,foot-.72f,foot+.72f,lip,lip+.42f,.198f,.134f);
+            }
             var mesh = Keep(new Mesh { name = "TownDrive.Suburb.Apron" });
             mesh.SetVertices(points); mesh.SetUVs(0,uv); mesh.SetTriangles(faces,0);
             mesh.RecalculateNormals(); mesh.RecalculateTangents(); mesh.UploadMeshData(true);

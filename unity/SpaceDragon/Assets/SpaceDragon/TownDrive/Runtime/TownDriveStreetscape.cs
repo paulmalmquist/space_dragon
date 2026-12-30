@@ -24,8 +24,8 @@ namespace SpaceDragon.TownDrive.Runtime
         {
             var shader = Shader.Find("Universal Render Pipeline/Lit");
             if (!shader || route == null) return;
-            suburb = TownDriveSuburb.Open(map);
             lawn = TownDriveLawn.Open(host, map, route);
+            suburb = TownDriveSuburb.Open(map, lawn);
             if (route.Data.id != "town-drive-v1") return;
             root = new GameObject("Town Drive · neighborhood details");
             root.transform.SetParent(host, true); // Map coordinates are world space.

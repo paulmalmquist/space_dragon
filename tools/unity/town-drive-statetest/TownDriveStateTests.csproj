@@ -21,6 +21,8 @@
     <StateTest Include="TownDriveSignageTests" />
     <StateTest Include="TownDriveLetteringTests" />
     <Compile Include="RealRouteSignageTests.cs" />
+    <Compile Include="$(TownDriveRoot)/Runtime/TownDriveLawn.Profile.cs" Link="Runtime/TownDriveLawn.Profile.cs" />
+    <Compile Include="LawnProfileTests.cs" />
     <None Include="$(TownDriveRoot)/Data/town-drive-v001.json" CopyToOutputDirectory="PreserveNewest" Link="town-drive-v001.json" />
     <None Include="$(TownDriveRoot)/Data/town-drive-v002.json" CopyToOutputDirectory="PreserveNewest" Link="town-drive-v002.json" />
     <Compile Include="@(StateTest->'$(TownDriveRoot)/Tests/EditMode/%(Identity).cs')" Link="Tests/%(Filename)%(Extension)" />

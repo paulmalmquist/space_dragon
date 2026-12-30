@@ -27,6 +27,8 @@ namespace SpaceDragon.TownDrive.Runtime
                 float width = 15.65f*size.x, front = 6.125f*size.z;
                 if (width < 14 || width > 17 || front < 5.6f || front > 6.6f) continue;
                 Vector3 origin = lot.position + lot.rotation * new Vector3(0,.18f-lot.position.y,-front-2);
+                graded.TryGetValue(lot, out var plot);
+                float Floor(float u, float f) => plot == null ? 0 : plot.Height(u,f)-.18f;
                 int seed = Mathf.RoundToInt(origin.x * 123 + origin.z * 853);
                 brush.Reset(seed);
                 for (int k = 0; k < 540; k++)
@@ -37,17 +39,19 @@ namespace SpaceDragon.TownDrive.Runtime
                         || (f < 3.48f && f > 1.32f && (Mathf.Abs(u+.43f*width)<1.44f || Mathf.Abs(u+.02f*width)<2.49f))
                         || (f < 1.52f && u > -2.86f && u < .27f*width+3)
                         || Mathf.Abs(u-.27f*width) < 3.04f) continue;
-                    var point = new Vector3(u,0,2-f);
+                    if (plot != null && (f > plot.Border(u)-.09f || Mathf.Abs(u)>9.55f || f<.01f)) continue;
+                    var point = new Vector3(u,Floor(u,f),2-f);
                     brush.Tuft(point, brush.Between(.026f,.066f), 4);
                     if (k % 29 == 0) brush.Leaf(point);
                 }
-                // A denser fringe at the exposed lip. The 18 cm lawn is
-                // higher than the sidewalk and needs a broken silhouette.
+                // Follow the actual curve and keep the roots in the sloping bank.
                 for (int k = 0; k < 280; k++)
                 {
                     float u = brush.Between(-9.95f,9.95f);
                     if (Mathf.Abs(u+.29f*width) < .87f || Mathf.Abs(u-.27f*width) < 3.04f) continue;
-                    var point = new Vector3(u,0,-2.25f+brush.Between(.037f,.14f));
+                    if (plot != null && Mathf.Abs(u) > 9.55f) continue;
+                    float f = (plot == null ? 4.25f : Mathf.Min(plot.Border(u),3.82f)) - brush.Between(.08f,.17f);
+                    var point = new Vector3(u,Floor(u,f),2-f);
                     brush.Tuft(point,brush.Between(.027f,.063f),5);
                 }
                 // A few broad groundcover leaves among the dark mulch, set
@@ -111,6 +115,7 @@ namespace SpaceDragon.TownDrive.Runtime
                     if (k%2==0) u=k%4==0?brush.Between(.34f,.48f):brush.Between(2.95f,3.1f);
                     Vector3 point=new Vector3((float)p.x,.025f,(float)p.z)-origin+
                         new Vector3((float)Math.Cos(p.yaw),0,-(float)Math.Sin(p.yaw))*(side*(width+u));
+                    if (banks > 0) point.y += VergeHeight(5.2f-u) - .025f;
                     brush.Tuft(point,brush.Between(.021f,.045f),5);
                     if (k%33==0) brush.Leaf(point);
                 }

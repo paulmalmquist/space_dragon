@@ -113,6 +113,7 @@ namespace SpaceDragon.TownDrive.Runtime
                 var kit = Object.FindAnyObjectByType<TownDriveHouseKit>();
                 var lots = kit && kit.lotHouses && kit.gameObject.scene == host.gameObject.scene
                     ? kit.lotHouses.transform : null;
+                Grade(host,lots,route.Data.id == "town-drive-v1");
                 Plant(host, lots, map, route);
             }
             Debug.Log($"Town Drive | Lawn {restore.Count} renderers, {lawns.Count} turf materials, " +
@@ -126,20 +127,17 @@ namespace SpaceDragon.TownDrive.Runtime
         {
             if (lawns.TryGetValue(source, out var result)) return result;
             result = Keep(new Material(lit) { name = source + ".lawn", enableInstancing = true });
-            bool verge = source == "drive.pbr.grass.surface-art";
             bool median = source == "drive.pbr.median-grass.surface-art";
             result.SetTexture("_BaseMap", turf);
             result.SetTexture("_BumpMap", normal);
             result.SetFloat("_Smoothness", .14f);
             result.SetFloat("_BumpScale", .61f);
             result.EnableKeyword("_NORMALMAP");
-            // Give the more exposed median warmer, drier tips. Offset and vary
-            // the repeat on separate beds so neighbouring surfaces don't match.
-            float factor = verge ? 1 : median ? 1.18f : .81f;
-            result.SetTextureScale("_BaseMap", Vector2.one * scale * factor);
-            result.SetTextureOffset("_BaseMap", verge ? Vector2.zero : new Vector2(.16f,.42f));
-            result.SetColor("_BaseColor", median ? new Color(1,.93f,.85f) :
-                verge ? new Color(.98f,.98f,.96f) : new Color(.92f,.92f,.89f));
+            // Project the same field across the soil and the sloping fronts.
+            // Only the strip beyond the public walk gets drier, warmer tips.
+            result.SetTextureScale("_BaseMap", Vector2.one * scale * (median ? 1.18f : 1));
+            result.SetTextureOffset("_BaseMap", median ? new Vector2(.16f,.42f) : Vector2.zero);
+            result.SetColor("_BaseColor", median ? new Color(.98f,.94f,.86f) : new Color(.955f,.955f,.93f));
             lawns.Add(source, result);
             return result;
         }
@@ -149,6 +147,10 @@ namespace SpaceDragon.TownDrive.Runtime
             foreach (var pair in restore)
                 if (pair.Key) pair.Key.sharedMaterials = pair.Value;
             restore.Clear();
+            foreach (var pair in originals)
+                if (pair.Key) pair.Key.sharedMesh = pair.Value;
+            originals.Clear();
+            graded.Clear();
             foreach (var o in owned)
                 if (o) { if (Application.isPlaying) Object.Destroy(o); else Object.DestroyImmediate(o); }
             owned.Clear();

@@ -97,11 +97,40 @@ for (int i = 0; i < 365000; i++)
     }
 }
 
+// Distant mip levels should resolve to a continuous sward. Separate the
+// broad background from the blade strokes with a wrapped tent filter, then
+// retain a quarter of the background contrast. Keep the original relief.
+static void Blur(Vector3[] source, Vector3[] target)
+{
+    const int radius = 25;
+    // Transpose as we write so both passes can read contiguous rows.
+    for (int y = 0; y < N; y++)
+    {
+        int row = y*N;
+        Vector3 sum = Vector3.Zero;
+        for (int k = -radius; k <= radius; ++k)
+            sum += source[row+(k+N)%N];
+        for (int x = 0; x < N; ++x)
+        {
+            target[x*N+y] = sum / (2*radius+1);
+            sum += source[row+(x+radius+1)%N] - source[row+(x-radius+N)%N];
+        }
+    }
+}
+var background = new Vector3[N*N];
+var scratch = new Vector3[N*N];
+Blur(colour, scratch);
+Blur(scratch, background);
+Blur(background, scratch);
+Blur(scratch, background);
+var sward = new Vector3(86,110,54);
+
 static byte Quantize(float value) => (byte)Math.Clamp(Round(value),0,255);
 var albedo = new byte[N*N*3];
 var normal = new byte[Half*Half*3];
 for (int i = 0; i < colour.Length; i++)
 {
+    colour[i] += .76f * (sward - background[i]);
     albedo[3*i] = Quantize(colour[i].X);
     albedo[3*i+1] = Quantize(colour[i].Y);
     albedo[3*i+2] = Quantize(colour[i].Z);

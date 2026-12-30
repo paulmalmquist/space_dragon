@@ -1,5 +1,7 @@
 # Current milestone
 
+**December 30, 2026 · SD-195** — [GRADE](../reports/2026-12-30-grade.md) follows DEW on the same layout. The Story session uses the same source turf with path-edge shading in its local ground maps.
+
 **December 30, 2026 · SD-195** — [DEW](../reports/2026-12-30-dew.md) updates grass and planting on the short and mapped drives. Both routes keep the existing layout and support the previous grass with `-oldLawn`.
 
 **December 30, 2026 · SD-195** — [VERANDA](../reports/2026-12-30-veranda.md) covers the private Windows Town Drive scenery expansion. The purchased models occupy existing sites. Shared map defaults are unchanged.

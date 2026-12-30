@@ -1,5 +1,7 @@
 # Current project state
 
+**December 30, 2026 · SD-195** — [GRADE](../reports/2026-12-30-grade.md) smooths the overhead grass pattern, grades the lawns into the sidewalks and shares the new turf with The Hum.
+
 **December 30, 2026 · SD-195** — [DEW](../reports/2026-12-30-dew.md) adds lawn texture, small flowers, fallen leaves and tufts around curb fixtures to the Windows Town Drive preview. The 83 house placements and 2,779 mapped roots still match VERANDA.
 
 **December 30, 2026 · SD-195** — [VERANDA](../reports/2026-12-30-veranda.md) expands the Unity Asset Store pilot to 23 neighboring houses in the private Windows build. All 83 house transforms and 2,779 mapped roots matched the previous placements.

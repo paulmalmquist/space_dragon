@@ -7,7 +7,7 @@ import struct
 import unittest
 
 try:
-    from PIL import Image
+    from PIL import Image, ImageStat
 except ImportError:
     Image = None
 
@@ -51,6 +51,16 @@ class LawnTests(unittest.TestCase):
                                                for j in range(0, n, 13))
                     self.assertGreater(interior, 1)
                     self.assertLess(boundary, interior * 1.3)
+
+    @unittest.skipUnless(Image, "Decoded map tests require Pillow")
+    def test_grass_at_flight_height(self):
+        with Image.open(io.BytesIO(self.maps[0][1])) as image:
+            # Each block covers half a metre. Bound broad irrigation bands
+            # separately from the tiny differences that make blades visible.
+            distant = ImageStat.Stat(image.resize((24, 24), Image.Resampling.BOX))
+            self.assertLess(max(distant.stddev), 4.5)
+            self.assertGreater(min(distant.stddev), .6)
+            self.assertGreater(ImageStat.Stat(image.convert("L")).stddev[0], 14)
 
     @unittest.skipUnless(Image, "Decoded map tests require Pillow")
     def test_normal_lengths(self):
