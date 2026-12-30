@@ -10,7 +10,7 @@ namespace SpaceDragon.Dogfight
     /// The walkable volume in dragon_cabin/v1, looking aft down +Z. The camera,
     /// Core and interactive consoles belong to the encounter. No collision proxies.
     /// </summary>
-    internal sealed class CabinRoom : IDisposable
+    internal sealed partial class CabinRoom : IDisposable
     {
         readonly GameObject root;
         readonly Mesh shell, lamps;
@@ -74,7 +74,7 @@ namespace SpaceDragon.Dogfight
                 Mount(field.sharedMesh, starlight.sharedMaterial);
         }
 
-        void Mount(Mesh mesh, Material material)
+        Transform Mount(Mesh mesh, Material material)
         {
             var part = new GameObject(mesh.name);
             part.transform.SetParent(root.transform, false);
@@ -84,6 +84,7 @@ namespace SpaceDragon.Dogfight
             surface.shadowCastingMode = ShadowCastingMode.Off;
             surface.receiveShadows = false;
             surface.motionVectorGenerationMode = MotionVectorGenerationMode.ForceNoMotion;
+            return part.transform;
         }
 
         public void Tick(float clock, float hit01)
@@ -94,6 +95,7 @@ namespace SpaceDragon.Dogfight
 
         public void Dispose()
         {
+            RemoveHardware();
             Release(root);
             Release(shell);
             Release(contact);
@@ -264,9 +266,10 @@ namespace SpaceDragon.Dogfight
             }
         }
 
-        sealed class Shipyard
+        sealed partial class Shipyard
         {
-            public readonly Batch Frame = new Batch(30000);
+            public readonly Batch Frame;
+            public Shipyard(int capacity = 30000) { Frame = new Batch(capacity); }
             public readonly Batch Guides = new Batch(256);
             static readonly Vector3 X = Vector3.right, Y = Vector3.up, Z = Vector3.forward;
             static Vector3 P(float x, float y, float z) => new Vector3(x, y, z);

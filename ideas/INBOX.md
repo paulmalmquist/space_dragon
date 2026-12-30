@@ -2414,3 +2414,9 @@ CONFIRMED for the existing chapter cast. [KINSHIP evidence and four videos](../d
 > Do you understand the underlying problem I’ve identified? We need global things to be consistent. Paul is always Paul and Luke is always Luke etc . Their motion should be consistent and leverage shared code unless it deviates meaningfully.
 
 CONFIRMED. Route through the [characters plan](../docs/plans/CHARACTERS_PLAN.md) and [UNISON checks](../docs/reports/2026-12-29-floorplan/unison.md). The same person can have different targets, actions and equipment. Avoid assigning an appearance, movement rhythm or gait from a seat number.
+
+## December 29, 2026 · Equipment aboard Evenfall (SD-192)
+
+> Orchestrate another session to start making a meaningful set of things inside the dragon rather than stock designs. Use Tripo to improve their image quality and design realism
+
+CONFIRMED direction, routed to [OUTFIT](../docs/reports/2026-12-29-outfit.md). The scale setter, fitted spares and jump lock are a proposed treatment. Preserve the crew positions and current puzzles.

@@ -13,9 +13,9 @@ namespace SpaceDragon.Dogfight
         readonly Mesh rail;
         readonly GameObject left, right;
 
-        public CockpitRail(Transform parent, bool core = false, bool emitter = false)
+        public CockpitRail(Transform parent, bool core = false, bool emitter = false, bool setter = false)
         {
-            var file = Resources.Load<TextAsset>(emitter ? "TripoHull/emitter" : core ? "TripoHull/core" : "TripoHull/rail");
+            var file = Resources.Load<TextAsset>(setter ? "TripoHull/setter" : emitter ? "TripoHull/emitter" : core ? "TripoHull/core" : "TripoHull/rail");
             if (file == null) return;
             var data = file.bytes;
             Resources.UnloadAsset(file);
@@ -54,6 +54,15 @@ namespace SpaceDragon.Dogfight
                 paint.SetTexture("_EmissionMap", texture);
                 paint.SetColor("_EmissionColor", Color.white * .26f);
                 paint.EnableKeyword("_EMISSION");
+                if (setter)
+                {
+                    rail.name = paint.name = "Tripo / scale setter";
+                    var bounds = rail.bounds;
+                    var fit = new Vector3(.49f,.49f,.29f);
+                    left = Install(parent, new Vector3(-.82f,.03f,.107f) - Vector3.Scale(bounds.center,fit),
+                        Quaternion.identity, fit);
+                    return;
+                }
                 if (emitter)
                 {
                     rail.name = paint.name = "Tripo / shield emitter";

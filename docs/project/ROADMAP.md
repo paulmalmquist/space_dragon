@@ -1,5 +1,7 @@
 # What comes next
 
+**SD-192 · [OUTFIT](../reports/2026-12-29-outfit.md).** Check hull and jump equipment with the integrated crew in a fresh Unity player before publishing or extending the set.
+
 **SD-176 · December 29, 2026.** Shared [family definitions and movement](../plans/CHARACTERS_PLAN.md) are implemented on `lenovo/shared-cast`. Validate each role in its player before retiring the old motion rigs. A future likeness replacement starts from the common actor.
 
 **December 28 · [Lenovo follow-up](../reports/2026-12-28-lenovo-pacing/README.md).** Retest LAGOON on a cold start, especially the Countdown at 44–45 seconds. The brighter Playground bank was the clearest navigation improvement among the previews. Time that view before changing the default. Keep the five description-based figures as a comparison set. Their rigs still lack facial animation.
