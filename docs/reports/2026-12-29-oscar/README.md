@@ -35,10 +35,14 @@ The existing Windows player includes the voice helper. Local speech uses the ins
 | .NET Dogfight state tests | 702/702 passed, including 77 Oscar tests. Math shim, separate from the Unity runner. |
 | Campaign suite | 143/143 passed. |
 | Broker and provisioning | 10/10 offline checks. Private profile dry run passed. No account operation. |
+| [C# to Python relay](../../../tools/unity/oscar-convai/check_transport.py) | Passed. Four local calls produced three distinct requests to the fake provider. Checked signed PCM, unknown fields, duplicate suppression, ignored foreign action, rejection of undiscovered Viera and recovery. .NET field serialization stood in for Unity JsonUtility. |
 | Windows helper | 24/25 synthetic phrases exact. The one variation retained the negation. Four malformed or silent inputs rejected. |
 | [Flight checks](flight.txt) | 92/92 across 31 requests including dock, orbit, loop, manual intervention mid-charge, Hatchery and the previous stop. |
 | [Combat checks](combat.txt) | 30/30 across 13 requests including actual contact, scan, follow, evasion, damage reports, locked destination and refusal under fire. |
+| Repository foundation and retained web labs | Foundation and skill mirrors passed. 562/562 Node tests and the TypeScript/static build passed. Native Chrome passed 73/73 development and 11/11 production cases. Development ran in two batches (26 and 47), with traces off in the second to conserve disk space. These exercise the web prototypes separately from the Windows cockpit. |
 | Python repository tests | 135 run, 131 passed, four skipped for missing symlink support or LFS geometry. Used committed LF bytes for the SVG equality check. Reference inventory verified, 18/18. |
+
+The [gameplay revision](https://github.com/paulmalmquist/space_dragon/commit/51e4eb3dc762181b4da99dd83967aa7ae1fe0324) matches the Windows take. The later relay check and receipt do not change the player. All six files in the local checksum manifest matched after packaging.
 
 First passes exposed pointer drift on startup, a mismatch between speech time and the capture clock, and the orbital boundary overriding a maneuver near Earth. After fixing these, both the active timed route and final film recognized 5/5 requests with no incorrect actions. Four completed and the fifth, home, was intentionally interrupted. The roll and requested outbound trip both finished. Neither the camera nor the player left the cockpit.
 

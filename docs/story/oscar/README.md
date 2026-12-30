@@ -11,6 +11,8 @@ python -B tools/unity/oscar-convai/create.py --dry-run
 python -B -m unittest discover -s tools/unity/oscar-convai -p 'test_*.py' -v
 ```
 
+For an offline transport check run `python -B tools/unity/oscar-convai/check_transport.py` with .NET 8 and port 47657 free. The test binds the real broker on loopback before starting a compiled copy of the C# provider. The provider uses a field serializer in place of Unity's JsonUtility. A fixture supplies the upstream response. This checks the request and reply formats, signed audio, duplicate delivery, spoiler fallback and recovery without sending anything to Convai.
+
 Reuse an existing private Oscar if available. The Convai character API currently requires Professional or higher for creation. The helper explicitly requests private listing, combines the fictional profile in one backstory, sends speaking direction separately and never uploads audio. An optional `CONVAI_VOICE_TYPE` can select an approved en-US catalog voice. If omitted, Convai selects one. Audition its distinctiveness and confirm commercial rights before release. Never provide a family voice or personal media. [Convai character API](https://docs.convai.com/api/reference/character/characters)
 
 For an authorized account with that entitlement and existing usage available, set `CONVAI_API_KEY` in a private provisioning shell only. Leave `CONVAI_CHARACTER_ID` unset for this one-time creation. Keep the resulting file in a user-private location outside version control. If creation fails after submission, check the account before attempting again to avoid duplicates.
