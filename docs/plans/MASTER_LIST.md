@@ -1,5 +1,7 @@
 # Space Dragon master list
 
+**December 29 · SD-197 · Oscar Cockpit · Waiting for review.** [Player evidence](../reports/2026-12-29-oscar/README.md) · [Controls and routes](OSCAR_ACTIONS.md). Windows diagnostic menu entry 11 opens a separate journey in the actual Dogfight cockpit. Try a roll, visit Market Moon, interrupt the return and fly manually. Adult microphone and Convai checks remain open.
+
 **[Watch Unity recordings by scene](https://github.com/paulmalmquist/space_dragon/tree/lenovo/results/docs/reports/clips)** · [Which build is this?](../../REVIEW_ENVIRONMENTS.md#which-version-should-i-open) · [Run the checks](../../TEST_ENVIRONMENTS.md)
 
 **Started:** December 27, 2026 · **Branch:** `build/together` · **Kept by:** the [quality loop](quality-loop.md), every cycle · **Tracking:** SD-155, SD-156

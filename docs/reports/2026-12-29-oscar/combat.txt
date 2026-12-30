@@ -1,0 +1,45 @@
+6 PASS correct cockpit mode
+6 PASS start at Earth
+6 PASS real combat with hostile contacts
+#1 take us to Viera -> Travel Rejected I don't have a clear signal for that route yet.
+6 PASS typed result and counters Travel Rejected
+6 PASS rejection preserves authority and destination
+6 PASS locked world does not reveal details
+#2 take us to Market Moon -> Travel Rejected We're under fire. Clear the sky before we fold.
+6 PASS typed result and counters Travel Rejected
+6 PASS rejection preserves authority and destination
+6 PASS combat blocks unlocked jump
+#3 land -> Land Rejected No safe orbital berth within reach.
+6 PASS typed result and counters Land Rejected
+6 PASS rejection preserves authority and destination
+#4 report nearby threats -> Threats Completed 3 hostile contacts. Keep moving.
+6 PASS typed result and counters Threats Completed
+6 PASS real contact count
+#5 report damage -> Damage Completed Hull 100. Engines 100. Weapons 100.
+6 PASS typed result and counters Damage Completed
+#6 report available repairs -> Repairs Completed 3 field repairs left. 1 salvage aboard.
+6 PASS typed result and counters Repairs Completed
+#7 report mission status -> Mission Completed Keep the family clear. 3 contacts left in this wave.
+6 PASS typed result and counters Mission Completed
+#8 explain available abilities -> Abilities Completed I can roll, turn, scan, track a contact or plot a course. Take the stick whenever you like.
+6 PASS typed result and counters Abilities Completed
+10 PASS live target selected
+#9 scan that -> Scan Completed wraith-1. Range 387 metres. Hull 216.
+10 PASS typed result and counters Scan Completed
+10 PASS scan identifies selected contact
+#10 identify target -> Identify Completed wraith-1. Range 387 metres. Hull 216.
+10 PASS typed result and counters Identify Completed
+10 PASS identification matches target
+#11 follow the selected target -> Follow Started I'll stay on its tail.
+10 PASS typed result and counters Follow Started
+29 PASS following live contact in flight
+#12 let me fly -> Manual Completed You have the helm.
+29 PASS typed result and counters Manual Completed
+#13 evade -> Evade Started Breaking away.
+29 PASS typed result and counters Evade Started
+  speed=88.00->37.80 angle=129.86 height=-1.34 peakStep=1.47 elapsed=1.700
+80 PASS simulation completed Evade
+80 PASS evasion counter and native cost
+80 PASS combat stays in original sector
+80 PASS cockpit remains playable
+mode=combat passed=30 failed=0 steps=13 accepted=10 completed=9 location=earth frames=80

@@ -1,0 +1,52 @@
+{
+  "scope": "Local cockpit reference. Do not send this file to a provider.",
+  "authority": "Use the current campaign and discovery flags for every mention. A request never unlocks a world. Gate story knowledge separately from the isolated test chart. Home means Earth during this opening route.",
+  "source": [
+    "../CAMPAIGN_STRUCTURE.md",
+    "../SPACE_DRAGON_FRONT_TO_BACK.md",
+    "../worlds/P1_MARKET_MOON.md"
+  ],
+  "visibility": [
+    "Before a stop is discovered, do not send its name, order, aliases, location or story details.",
+    "After discovery the cockpit may identify that stop and give its exterior description. Departure still requires travel permission.",
+    "After arrival use the actual orbit and location report. Do not promise a playable surface.",
+    "Keep late character revelations, outcomes, unreached missions and the secret act outside the conversation package."
+  ],
+  "worlds": [
+    {
+      "id": "earth",
+      "name": "Earth",
+      "nameAuthority": "confirmed"
+    },
+    {
+      "id": "market-moon",
+      "name": "Market Moon",
+      "campaignSlot": "P1",
+      "nameAuthority": "proposed"
+    },
+    {
+      "id": "hatchery",
+      "name": "Hatchery",
+      "campaignSlot": "P2",
+      "nameAuthority": "proposed"
+    },
+    {
+      "id": "climbing-spires",
+      "name": "Climbing Spires",
+      "campaignSlot": "P3",
+      "nameAuthority": "proposed"
+    },
+    {
+      "id": "forge-ring",
+      "name": "Forge Ring",
+      "campaignSlot": "P4",
+      "nameAuthority": "proposed"
+    },
+    {
+      "id": "viera",
+      "name": "Viera",
+      "campaignSlot": "V1",
+      "nameAuthority": "confirmed"
+    }
+  ]
+}

@@ -32,6 +32,8 @@ namespace UnityEngine.InputSystem
     public class Keyboard : InputDevice
     {
         public static Keyboard current => null;
+        public event System.Action<char> onTextInput { add { } remove { } }
+        public Controls.KeyControl slashKey, backspaceKey, minusKey, equalsKey, leftCtrlKey, f6Key;
         public Controls.AnyKeyControl anyKey;
         public IEnumerable<Controls.KeyControl> allKeys => new Controls.KeyControl[0];
         public Controls.KeyControl aKey, bKey, cKey, dKey, eKey, fKey, mKey, pKey, qKey, rKey, sKey, tKey, wKey, xKey, zKey;

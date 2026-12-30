@@ -1,5 +1,7 @@
 # What comes next
 
+**December 29 · SD-197 · In progress.** Keep the [local cockpit](../plans/OSCAR_ACTIONS.md) playable offline. Next verify the authenticated private Oscar, live speech latency and a real controller. Connect each subsequent destination to an implemented campaign checkpoint. No child cloud rollout before privacy and consent review.
+
 **December 28 · [Lenovo follow-up](../reports/2026-12-28-lenovo-pacing/README.md).** Retest LAGOON on a cold start, especially the Countdown at 44–45 seconds. The brighter Playground bank was the clearest navigation improvement among the previews. Time that view before changing the default. Keep the five description-based figures as a comparison set. Their rigs still lack facial animation.
 
 **December 28 · [Lenovo review](../reports/2026-12-28-daystar-films.md).** Review the matched clips before changing optional settings. The next Town art decision needs per-model views and live timings. The default routes and the Day 2 transition have passing Windows films.

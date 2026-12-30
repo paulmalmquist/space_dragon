@@ -220,6 +220,9 @@ function Save-Build($row, $output, $since) {
             throw 'Incomplete Unity Web player.'
         }
     } else {
+        if ($row.id -in 'FrontDoor','Dogfight') {
+            & (Join-Path $PSScriptRoot '../unity/oscar-voice/build.ps1') -PlayerDir $dir
+        }
         $stem = [IO.Path]::GetFileNameWithoutExtension($output)
         foreach ($file in "$stem.exe","$($stem)_Data/globalgamemanagers",'UnityPlayer.dll') {
             if (!(Get-Item "$dir/$file").Length) { throw "Incomplete Windows player for $output" }

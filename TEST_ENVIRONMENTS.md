@@ -1,5 +1,7 @@
 # Space Dragon · Test environments
 
+**Oscar Cockpit · SD-197.** In a current Windows build use the diagnostic menu (`-All`, item 11), F8 at the title, or `-oscarCockpit`. Trial unlocks the chart without granting rewards. Check the [helm actions](docs/plans/OSCAR_ACTIONS.md) and compare against [player evidence](docs/reports/2026-12-29-oscar/README.md).
+
 **December 27 · The [master list](docs/plans/MASTER_LIST.md) is the one list of play and review environments, with their standards and gaps.** Paul retired the overlapping registers (D10): this page keeps only its commands and hand checks.
 
 **Identify the player** · [Unity video gallery by scene](https://github.com/paulmalmquist/space_dragon/tree/lenovo/results/docs/reports/clips) · [Build and save guide](REVIEW_ENVIRONMENTS.md). Match scene, platform, code word and revision. Three.js and Babylon.js are references. Use Unity WebGL for web media and Unity Windows on hardware for lighting, materials and frame timing.

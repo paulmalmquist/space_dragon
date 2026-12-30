@@ -73,8 +73,13 @@ test('the play menu opens the newest finished game and skips a failed build', { 
   const rows = menu.trimEnd().split(/\r?\n/);
   assert(rows.length < 24 && rows.every(row => row.length < 80));
   // Story first, then seven standalone programs. Orbit opens from Liftoff.
-  // Town Drive and the Arena open a second way too, each with Mom.
-  assert.equal(menu.match(/^ +\d+ {2}\S/gm).length, 1 + new Set(Object.values(exe)).size + 2);
+  // Town Drive and the Arena open with Mom. Oscar is a third alternate route.
+  assert.match(line('Oscar Cockpit'), /^ 11 .*not built yet/);
+  writeFileSync(join(dirname(join(now, player)), 'OscarSpeech.exe'), 'helper');
+  const voice = pwsh('-File', 'tools/play/menu.ps1', '-Repo', join(parent, 'game'), '-All', '-List');
+  assert.match(voice, /^ 11 +Oscar Cockpit.*built Dec 25, 12:05 PM/m);
+  assert.match(voice, /Hold Ctrl to talk/);
+  assert.equal(menu.match(/^ +\d+ {2}\S/gm).length, 1 + new Set(Object.values(exe)).size + 3);
 });
 
 test('the Windows menu identifies each player separately, including archive and unknown builds', { skip }, t => {

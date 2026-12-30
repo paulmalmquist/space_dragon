@@ -206,6 +206,11 @@ namespace SpaceDragon.FrontDoor
                 if (loading) { Stamp(22, 640, 360, 96, Gold); return; }
                 if (!inGame) DrawYard(campaign?.Title ?? new FrontDoorTitle(null));
                 DrawPanel();
+#if UNITY_STANDALONE_WIN || UNITY_EDITOR
+                if (!inGame && panel == DoorPanel.Title && Debug.isDebugBuild &&
+                    Application.CanStreamedLevelBeLoaded(DoorMenu.Scene(FrontDoorRoute.Dogfight)))
+                    Caption("F8   Oscar Cockpit   /   Test flight", 640, 692, 18);
+#endif
                 var buttons = DoorMenu.Buttons(panel, inGame);
                 for (int i = 0; i < buttons.Length; i++) DrawButton(buttons[i], i == focus);
                 if (problem != null)

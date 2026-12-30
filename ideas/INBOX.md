@@ -1,5 +1,9 @@
 # Ideas — put anything here
 
+**December 29, 2026 · Paul · SD-197 · CONFIRMED, in-progress.** “Integrate Convai into Space Dragon, beginning with Oscar as a fully interactive, voice-controlled copilot in the dragon cockpit.” “I want to physically speak into my microphone, have Oscar respond naturally in his own voice, and have him execute real maneuvers, navigate to destinations and participate in gameplay.” “Oscar, take us to Market Moon.” “Never substitute a spoken acknowledgement for actual execution.” “Do not purchase subscriptions or additional credits without approval.”
+
+Routed to the [character package](../docs/story/oscar/README.md), [action registry](../docs/plans/OSCAR_ACTIONS.md) and [Windows checks](../docs/reports/2026-12-29-oscar/README.md). The owner requested a provider-independent pilot, adult voice trials, interruption, orbital arrivals, an offline route and actual player video. Cloud speech and private provisioning await authorized access. Preserve the family and child-use safeguards.
+
 Write below in whatever order it occurs to you. Plain text is enough. You can also send ideas in chat or use the local prototype's idea notebook. Notebook entries receive a `NOTE-...` capture ID; agents connect them to `SD-###` tracking IDs when they process the inbox.
 
 ## New thoughts

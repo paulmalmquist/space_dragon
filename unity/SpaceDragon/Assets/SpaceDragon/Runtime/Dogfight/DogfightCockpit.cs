@@ -24,6 +24,7 @@ namespace SpaceDragon.Dogfight
 #if UNITY_STANDALONE_WIN || UNITY_EDITOR
             start = System.Array.IndexOf(System.Environment.GetCommandLineArgs(), "-cockpit") >= 0;
 #endif
+            start |= trial;
             seat.Reset(start);
             ResetCockpitTargets();
             SwitchCockpitTargets(start);
@@ -93,7 +94,10 @@ namespace SpaceDragon.Dogfight
             // automatic bank and visual barrel roll. Never roll on a view switch.
             Vector3 eye = Flight.Position + Flight.Rotation * new Vector3(0, 1.2f, 2.41f);
             position = Vector3.Lerp(position, eye, t);
-            rotation = Quaternion.Slerp(rotation, Flight.Rotation, t);
+            Quaternion attitude = Flight.Rotation;
+            if (!ReducedMotion && helm != null && helm.Active.Action == OscarAction.BarrelRoll)
+                attitude *= Quaternion.AngleAxis(Flight.RollAngle * Mathf.Rad2Deg, Vector3.forward);
+            rotation = Quaternion.Slerp(rotation, attitude, t);
             lens = Mathf.Lerp(lens, Mathf.Clamp(chaseCamera.FieldOfView - 8, 32, 65), t);
         }
 

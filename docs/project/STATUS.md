@@ -1,5 +1,7 @@
 # Current project state
 
+**December 29 · SD-197 · [Oscar cockpit](../reports/2026-12-29-oscar/README.md).** Windows local speech drove a roll, a Market Moon fold and a cancelled return in the playable cockpit. Synthetic input only. The [fictional profile](../story/oscar/README.md) and provider boundary are implemented. Live Convai, physical microphone testing and release approval remain open.
+
 **December 28 · [Lenovo pacing and family review](../reports/2026-12-28-lenovo-pacing/README.md).** RIPPLE completed both Town routes without an interval over 33 ms. LAGOON passed all three Story launches twice. The first run had five slow frames and the repeat had none. The [five Tripo figures](https://github.com/paulmalmquist/space_dragon/blob/lenovo/results/docs/reports/2026-12-28-tripo-family/README.md) walked in a separate review player. All five remain off.
 
 **December 28, 2026 · [DAYSTAR Windows films](../reports/2026-12-28-daystar-films.md).** The repaired chapter reached Day 2. Both boarding returns, Playground, Launch, Orbit and both Town routes are recorded. The mixed house and car player is a separate preview.

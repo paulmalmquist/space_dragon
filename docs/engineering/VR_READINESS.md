@@ -1,5 +1,7 @@
 # VR readiness standard — SD-096
 
+**December 29 · SD-197.** [Oscar](../plans/OSCAR_ACTIONS.md) uses the existing seat transform, pilot-authoritative interruption, optional reduced effects and status instruments. Desktop text is screen-space. Before headset use, move the subtitles to a seat-relative surface, decouple head orientation from rolls and loops, bind physical talk and clutch controls and test comfort on hardware. No headset claim.
+
 October 31, 2026 · **Authority:** CONFIRMED owner request to design for VR compatibility now without building VR. The three play modes are BOOKMARKED; cockpit-first sequencing and the platform path are PROPOSED; the rules R1–R12 are engineering choices made under that request. **Work state:** planned. This standard is recorded; there is no XR code, package, setting or headset build. [Decision](../decisions/2026-10-31-vr-ready-architecture.md) · [owner wording](../../ideas/INBOX.md).
 
 **Scope:** new or ported gameplay, camera, input, UI, shader and cinematic work in the shared Unity project under [SD-072](../decisions/2026-10-31-unity-channel-alignment.md). The Babylon and Three.js browser labs remain behavior references.
