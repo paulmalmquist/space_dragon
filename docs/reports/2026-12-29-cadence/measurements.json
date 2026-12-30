@@ -1,0 +1,818 @@
+{
+  "host": "Unity Windows development player 6000.6.7f1, VELVET 4f0e3004, recompiled assemblies",
+  "runtime": "b8a39f30",
+  "previous": "9303d3da",
+  "previousDlls": {
+    "Family": "94E60B1D51DFEEC8033A7C1D6D28CB391BC957F6C7D4BD7E1DA05F9A6FFF3575",
+    "Dogfight": "7E24EF87254C2630D70F0823E8CD40CC9DD27612E1CCF8FE46E573BE676DBC64",
+    "RosterReview2": "9A8F93C2659E747CFDAA1D814AA1B2A69E7BCD25F5556C843895246ACA0BE111"
+  },
+  "dlls": {
+    "RosterReview2": "9A8F93C2659E747CFDAA1D814AA1B2A69E7BCD25F5556C843895246ACA0BE111",
+    "Family": "658DD9ABA454E4793F4B0DA7F3002841045CB19CA8DEBD129B3FFFE34C042242",
+    "Dogfight": "39E7D1A9538EEB3835E1EF5F00E45C7D1E5589813592340A69653632AB8588B3"
+  },
+  "sampledDraws": {
+    "oldInspect": {
+      "cabinSamples": 47,
+      "drawCalls": {
+        "median": 58,
+        "max": 156
+      },
+      "renderTriangles": {
+        "median": 349495,
+        "max": 548806
+      },
+      "textureAllocatedMiB": {
+        "median": 435.2466735839844,
+        "max": 435.2466735839844
+      }
+    },
+    "inspect4": {
+      "cabinSamples": 47,
+      "drawCalls": {
+        "median": 58,
+        "max": 156
+      },
+      "renderTriangles": {
+        "median": 349495,
+        "max": 548806
+      },
+      "textureAllocatedMiB": {
+        "median": 434.2456970214844,
+        "max": 435.2466735839844
+      }
+    }
+  },
+  "walkSetup": {
+    "mode": "timeCrew",
+    "version": "6000.6.7f1",
+    "scene": "Dogfight",
+    "platform": "82XM (LENOVO)",
+    "gpu": "AMD Radeon (TM) Graphics",
+    "graphics": "Direct3D11",
+    "quality": "Ultra",
+    "pipeline": "DogfightURP",
+    "clock": "fixed 60 Hz simulation, real elapsed timing",
+    "width": 1366,
+    "height": 768,
+    "warmup": 90,
+    "cap": 60,
+    "noCrew": false,
+    "staticInspection": false,
+    "reducedMotion": false,
+    "fixedRoute": true,
+    "renderScale": 1.0
+  },
+  "runs": {
+    "oldFixed": {
+      "frames": 3600,
+      "checks": {
+        "focused": true,
+        "noDeath": true,
+        "cabin": true,
+        "flow": true,
+        "crewPresent": true,
+        "walkCount": true,
+        "observerKnown": true,
+        "baseline": true,
+        "aisle": true,
+        "openedWithE": true,
+        "used": true,
+        "resumed": true,
+        "returned": true,
+        "normalCamera": true,
+        "simulatedMinute": true,
+        "resolution": true,
+        "capped": true,
+        "crewFlag": true
+      },
+      "clock": "fixed 60 Hz simulation, real elapsed timing",
+      "hashTrace": "5effe8743fccba255a6aef6d4ef69b099677f4ca51aded8a0733ffd625e55134",
+      "timing": {
+        "wall": 60.026472,
+        "fps": 59.974,
+        "all": {
+          "frames": 3600,
+          "median": 16.664,
+          "p95": 17.5788,
+          "p99": 18.1401,
+          "max": 31.9925,
+          "over33": 0,
+          "over50": 0,
+          "slowest1pctMean": 19.5421
+        },
+        "cabin": {
+          "frames": 3415,
+          "median": 16.6641,
+          "p95": 17.5833,
+          "p99": 18.1707,
+          "max": 31.9925,
+          "over33": 0,
+          "over50": 0,
+          "slowest1pctMean": 19.5782
+        },
+        "worst": [
+          [
+            55,
+            31.9925,
+            "0"
+          ],
+          [
+            1502,
+            24.0284,
+            "0"
+          ],
+          [
+            2888,
+            23.1194,
+            "0"
+          ],
+          [
+            2890,
+            22.5809,
+            "0"
+          ],
+          [
+            1246,
+            22.271,
+            "5"
+          ]
+        ],
+        "entries": [
+          {
+            "frame": 55,
+            "ms": 31.9925
+          },
+          {
+            "frame": 2155,
+            "ms": 21.5338
+          }
+        ],
+        "target": true
+      }
+    },
+    "timed": {
+      "frames": 3600,
+      "checks": {
+        "focused": true,
+        "noDeath": true,
+        "cabin": true,
+        "flow": true,
+        "crewPresent": true,
+        "walkCount": true,
+        "observerKnown": true,
+        "candidate": true,
+        "aisle": true,
+        "openedWithE": true,
+        "used": true,
+        "resumed": true,
+        "returned": true,
+        "normalCamera": true,
+        "simulatedMinute": true,
+        "resolution": true,
+        "capped": true,
+        "crewFlag": true
+      },
+      "clock": "fixed 60 Hz simulation, real elapsed timing",
+      "hashTrace": "3336ca29b170da2c1713aae81ec811e3ffcf27ac71ef18857e2a3131d7de0a01",
+      "timing": {
+        "wall": 60.029733,
+        "fps": 59.97,
+        "all": {
+          "frames": 3600,
+          "median": 16.6776,
+          "p95": 17.7089,
+          "p99": 18.3071,
+          "max": 31.4674,
+          "over33": 0,
+          "over50": 0,
+          "slowest1pctMean": 19.2698
+        },
+        "cabin": {
+          "frames": 3415,
+          "median": 16.6766,
+          "p95": 17.7318,
+          "p99": 18.3309,
+          "max": 31.4674,
+          "over33": 0,
+          "over50": 0,
+          "slowest1pctMean": 19.2966
+        },
+        "worst": [
+          [
+            55,
+            31.4674,
+            "0"
+          ],
+          [
+            1246,
+            21.8513,
+            "5"
+          ],
+          [
+            2155,
+            21.2853,
+            "0"
+          ],
+          [
+            163,
+            21.1867,
+            "0"
+          ],
+          [
+            3587,
+            20.1342,
+            "0"
+          ]
+        ],
+        "entries": [
+          {
+            "frame": 55,
+            "ms": 31.4674
+          },
+          {
+            "frame": 2155,
+            "ms": 21.2853
+          }
+        ],
+        "target": true
+      }
+    },
+    "live": {
+      "frames": 3599,
+      "checks": {
+        "focused": true,
+        "noDeath": true,
+        "cabin": true,
+        "flow": true,
+        "crewPresent": true,
+        "walkCount": true,
+        "observerKnown": true,
+        "candidate": true,
+        "aisle": true,
+        "openedWithE": true,
+        "used": true,
+        "resumed": true,
+        "returned": true,
+        "normalCamera": true,
+        "minute": true,
+        "resolution": true,
+        "capped": true,
+        "crewFlag": true
+      },
+      "clock": "real time, end of rendered frame",
+      "hashTrace": "6bcd61b49ebbdf00fe95a0aef63837b08b106b3f03b678c635d4f35ef3771185",
+      "timing": {
+        "wall": 60.00278,
+        "fps": 59.981,
+        "all": {
+          "frames": 3599,
+          "median": 16.6673,
+          "p95": 17.742,
+          "p99": 18.2368,
+          "max": 31.8761,
+          "over33": 0,
+          "over50": 0,
+          "slowest1pctMean": 19.106
+        },
+        "cabin": {
+          "frames": 3414,
+          "median": 16.6662,
+          "p95": 17.7573,
+          "p99": 18.2274,
+          "max": 31.8761,
+          "over33": 0,
+          "over50": 0,
+          "slowest1pctMean": 19.109
+        },
+        "worst": [
+          [
+            55,
+            31.8761,
+            "0"
+          ],
+          [
+            1246,
+            22.0809,
+            "5"
+          ],
+          [
+            2155,
+            21.1298,
+            "0"
+          ],
+          [
+            1100,
+            19.3964,
+            "0"
+          ],
+          [
+            1378,
+            19.0426,
+            "0"
+          ]
+        ],
+        "entries": [
+          {
+            "frame": 55,
+            "ms": 31.8761
+          },
+          {
+            "frame": 2155,
+            "ms": 21.1298
+          }
+        ],
+        "target": true
+      }
+    },
+    "controls4": {
+      "frames": 900,
+      "checks": {
+        "focused": true,
+        "noDeath": true,
+        "cabin": true,
+        "flow": true,
+        "crewPresent": true,
+        "walkCount": true,
+        "observerKnown": true,
+        "candidate": true,
+        "allPanels": true,
+        "pauseFrozen": true,
+        "restarted": true,
+        "crewAfterRestart": true,
+        "noMissingActors": true,
+        "allLogged": true,
+        "mariaHiddenAtShield": true,
+        "pausedStill": true,
+        "savedStills": true
+      },
+      "clock": "fixed 60 Hz, capture",
+      "hashTrace": "4695a68f3b287998d89e0f6f29615f316735a2f13971f2103057bdb6124c832e",
+      "mariaStowedFrames": 182,
+      "operatorFrames": 182,
+      "maxPauseDriftMm": 0.0
+    },
+    "calm4": {
+      "frames": 1327,
+      "checks": {
+        "focused": true,
+        "noDeath": true,
+        "cabin": true,
+        "flow": true,
+        "crewPresent": true,
+        "walkCount": true,
+        "observerKnown": true,
+        "candidate": true,
+        "aisle": true,
+        "openedWithE": true,
+        "used": true,
+        "resumed": true,
+        "returned": true,
+        "normalCamera": true,
+        "noMissingActors": true,
+        "allLogged": true,
+        "tapsObserved": true,
+        "framedAll": true,
+        "savedStills": true
+      },
+      "clock": "fixed 60 Hz, capture",
+      "hashTrace": "9d3ad9bb9001ea978029f6f6b32d8ffd140d2479cbadab9b54771ba37fe004c7"
+    },
+    "inspect4": {
+      "frames": 770,
+      "checks": {
+        "focused": true,
+        "noDeath": true,
+        "cabin": true,
+        "flow": true,
+        "crewPresent": true,
+        "walkCount": true,
+        "observerKnown": true,
+        "candidate": true,
+        "fullRoute": true,
+        "noMissingActors": true,
+        "allLogged": true,
+        "tapsObserved": true,
+        "framedAll": true,
+        "allShots": true,
+        "wideHeadFraming": true,
+        "wideDistance": true,
+        "pairHeadFraming": true,
+        "pairDistance": true,
+        "savedStills": true
+      },
+      "clock": "fixed 60 Hz, capture",
+      "hashTrace": "4a5ba4e48be95bd585db7555dbebd0abe96d18916734c9b08fb3f8e53d682f46"
+    },
+    "faces4": {
+      "frames": 421,
+      "checks": {
+        "focused": true,
+        "noDeath": true,
+        "cabin": true,
+        "flow": true,
+        "crewPresent": true,
+        "walkCount": true,
+        "observerKnown": true,
+        "candidate": true,
+        "fullRoute": true,
+        "noMissingActors": true,
+        "allLogged": true,
+        "allAngles": true,
+        "correctView": true,
+        "headInView": true,
+        "savedStills": true
+      },
+      "clock": "fixed 60 Hz, capture",
+      "hashTrace": "74669362bc3bf5b035a69eb407f92af79128c1e86c3b3102e050bbd7614d588d"
+    },
+    "portraits4": {
+      "frames": 1030,
+      "checks": {
+        "focused": true,
+        "noDeath": true,
+        "cabin": true,
+        "flow": true,
+        "crewPresent": true,
+        "walkCount": true,
+        "observerKnown": true,
+        "candidate": true,
+        "fullRoute": true,
+        "noMissingActors": true,
+        "allLogged": true,
+        "tapsObserved": true,
+        "framedAll": true,
+        "fullTake": true,
+        "completeAudio": true,
+        "completeVideo": true,
+        "shots": true,
+        "subjectsFramed": true,
+        "lens": true
+      },
+      "clock": "fixed 60 Hz, capture",
+      "hashTrace": "49b9c16ac6625045a113bddd48c2771af6231660aa21736bcb6934caf232aa8f",
+      "film": {
+        "jpegFrames": 960,
+        "pcmFrames": 768000,
+        "peak": 0.14574,
+        "rms": 0.03191
+      }
+    }
+  },
+  "matchedRoute": {
+    "cameraExact": true,
+    "matchedCameras": 3600,
+    "firstDifferentInput": null,
+    "firstStationDelta": null,
+    "sameObserver": true,
+    "newMinusOldMs": {
+      "median": 0.0136,
+      "p95": 0.1301,
+      "p99": 0.167,
+      "max": -0.5251,
+      "slowest1pctMean": -0.2723
+    }
+  },
+  "motion": {
+    "inspect4": {
+      "mode": "inspect",
+      "peakFormat": "value, actor or hand, trace frame",
+      "baseline": {
+        "activeFrames": 756,
+        "maxFingerMm": [
+          9.72506,
+          "mariaR",
+          223
+        ],
+        "maxFingerDeltaMm": [
+          2.48718,
+          "mariaR",
+          161
+        ],
+        "maxHeadMm": [
+          1.2241,
+          "paul",
+          371
+        ],
+        "maxHeadTurnDeg": [
+          1.52907,
+          "maria",
+          213
+        ],
+        "medianPathMm": 1105.06465,
+        "medianQuietPct": 51.72185,
+        "medianLongestRestS": 0.93333,
+        "bothQuietPct": 26.49007,
+        "landings": 91,
+        "gapCvMedian": 0.37041,
+        "cvHands": 10,
+        "speedPeriodicityMedian": 0.32757,
+        "movingHands": 10,
+        "medianHeadTurnDegSec": 12.07629,
+        "peakHeadLeadMsMedian": 75.0,
+        "leadPairs": 34,
+        "headToKeyDeg150msBefore": 31.9898,
+        "p95LandingStepMm": 0.70057,
+        "touchSamples": 4528,
+        "handsWithContact": 10,
+        "minEdgeMarginMm": 4.7821,
+        "maxTapMm": 0.00765,
+        "maxPlaneMm": 0.19678,
+        "maxPenetrationMm": 0.01059,
+        "maxGoalMm": 0.00765,
+        "activeOperators": 5
+      },
+      "candidate": {
+        "activeFrames": 756,
+        "maxFingerMm": [
+          8.41942,
+          "paulR",
+          298
+        ],
+        "maxFingerDeltaMm": [
+          2.44439,
+          "paulR",
+          406
+        ],
+        "maxHeadMm": [
+          0.99653,
+          "paul",
+          218
+        ],
+        "maxHeadTurnDeg": [
+          1.51784,
+          "maria",
+          761
+        ],
+        "medianPathMm": 392.88011,
+        "medianQuietPct": 79.4702,
+        "medianLongestRestS": 3.19167,
+        "bothQuietPct": 59.31126,
+        "landings": 37,
+        "gapCvMedian": 0.42208,
+        "cvHands": 6,
+        "speedPeriodicityMedian": 0.18269,
+        "movingHands": 10,
+        "medianHeadTurnDegSec": 20.21861,
+        "peakHeadLeadMsMedian": 250.0,
+        "leadPairs": 21,
+        "headToKeyDeg150msBefore": 23.08784,
+        "p95LandingStepMm": 0.58812,
+        "touchSamples": 6504,
+        "handsWithContact": 10,
+        "minEdgeMarginMm": 4.78211,
+        "maxTapMm": 0.00764,
+        "maxPlaneMm": 0.15524,
+        "maxPenetrationMm": 0.01059,
+        "maxGoalMm": 0.00765,
+        "activeOperators": 5,
+        "maxWristMm": [
+          7.57694,
+          "paulR",
+          298
+        ],
+        "maxWristDeltaMm": [
+          3.36345,
+          "paulR",
+          420
+        ],
+        "medianWristPathMm": 414.20922,
+        "maxFingerRelativeWristStepMm": 5.25178,
+        "peakWristLeadMsMedian": -16.66667,
+        "wristPairs": 35,
+        "maxGazeDeg": 4.96869,
+        "gazeToKeyDeg150msBefore": 9.79003,
+        "peakGazeLeadMsMedian": 266.66667,
+        "gazePairs": 24
+      },
+      "matchedCameras": 770,
+      "checks": {
+        "sameRoute": true,
+        "sameLensAndView": true,
+        "tapResidual": true,
+        "contactPlane": true,
+        "insideGlass": true,
+        "abovePanel": true,
+        "tracked": true,
+        "activeOperators": true,
+        "fingerStep": true,
+        "fingerVelocityChange": true,
+        "headStep": true,
+        "headTurn": true,
+        "wristStep": true,
+        "wristDelta": true,
+        "gazeStep": true
+      }
+    },
+    "portraits4": {
+      "mode": "portraits",
+      "peakFormat": "value, actor or hand, trace frame",
+      "baseline": {
+        "activeFrames": 1016,
+        "maxFingerMm": [
+          9.72506,
+          "mariaR",
+          223
+        ],
+        "maxFingerDeltaMm": [
+          2.49481,
+          "mariaR",
+          796
+        ],
+        "maxHeadMm": [
+          1.31353,
+          "paul",
+          799
+        ],
+        "maxHeadTurnDeg": [
+          1.52907,
+          "maria",
+          213
+        ],
+        "medianPathMm": 1575.98593,
+        "medianQuietPct": 51.52709,
+        "medianLongestRestS": 0.94167,
+        "bothQuietPct": 26.89655,
+        "landings": 126,
+        "gapCvMedian": 0.36605,
+        "cvHands": 10,
+        "speedPeriodicityMedian": 0.33481,
+        "movingHands": 10,
+        "medianHeadTurnDegSec": 12.57708,
+        "peakHeadLeadMsMedian": 25.0,
+        "leadPairs": 46,
+        "headToKeyDeg150msBefore": 32.16685,
+        "p95LandingStepMm": 0.7333,
+        "touchSamples": 5999,
+        "handsWithContact": 10,
+        "minEdgeMarginMm": 4.7821,
+        "maxTapMm": 0.00765,
+        "maxPlaneMm": 0.19678,
+        "maxPenetrationMm": 0.01059,
+        "maxGoalMm": 0.00765,
+        "activeOperators": 5
+      },
+      "candidate": {
+        "activeFrames": 1016,
+        "maxFingerMm": [
+          9.5296,
+          "mariaR",
+          866
+        ],
+        "maxFingerDeltaMm": [
+          3.33603,
+          "mariaR",
+          870
+        ],
+        "maxHeadMm": [
+          0.99653,
+          "paul",
+          218
+        ],
+        "maxHeadTurnDeg": [
+          1.51784,
+          "maria",
+          761
+        ],
+        "medianPathMm": 535.22304,
+        "medianQuietPct": 79.45813,
+        "medianLongestRestS": 3.29167,
+        "bothQuietPct": 58.44335,
+        "landings": 51,
+        "gapCvMedian": 0.52734,
+        "cvHands": 8,
+        "speedPeriodicityMedian": 0.12951,
+        "movingHands": 10,
+        "medianHeadTurnDegSec": 19.73057,
+        "peakHeadLeadMsMedian": 250.0,
+        "leadPairs": 29,
+        "headToKeyDeg150msBefore": 23.08784,
+        "p95LandingStepMm": 0.65679,
+        "touchSamples": 8741,
+        "handsWithContact": 10,
+        "minEdgeMarginMm": 4.78211,
+        "maxTapMm": 0.00764,
+        "maxPlaneMm": 0.19808,
+        "maxPenetrationMm": 0.01059,
+        "maxGoalMm": 0.00765,
+        "activeOperators": 5,
+        "maxWristMm": [
+          7.83766,
+          "mariaR",
+          874
+        ],
+        "maxWristDeltaMm": [
+          3.7185,
+          "mariaL",
+          913
+        ],
+        "medianWristPathMm": 547.03476,
+        "maxFingerRelativeWristStepMm": 6.11317,
+        "peakWristLeadMsMedian": -16.66667,
+        "wristPairs": 49,
+        "maxGazeDeg": 4.96869,
+        "gazeToKeyDeg150msBefore": 11.04708,
+        "peakGazeLeadMsMedian": 266.66667,
+        "gazePairs": 33
+      },
+      "matchedCameras": 1030,
+      "checks": {
+        "sameRoute": true,
+        "sameLensAndView": true,
+        "tapResidual": true,
+        "contactPlane": true,
+        "insideGlass": true,
+        "abovePanel": true,
+        "tracked": true,
+        "activeOperators": true,
+        "fingerStep": true,
+        "fingerVelocityChange": true,
+        "headStep": true,
+        "headTurn": true,
+        "wristStep": true,
+        "wristDelta": true,
+        "gazeStep": true
+      }
+    }
+  },
+  "simultaneous": {
+    "previous": {
+      "simultaneousOperators0to5": [
+        4,
+        28,
+        122,
+        249,
+        369,
+        243
+      ],
+      "intervals": 1015,
+      "all5movingPct": 23.94
+    },
+    "current": {
+      "simultaneousOperators0to5": [
+        54,
+        289,
+        299,
+        273,
+        97,
+        3
+      ],
+      "intervals": 1015,
+      "all5movingPct": 0.3,
+      "animatedLocks": {
+        "maria": {
+          "peakAngleFromSkull": 24.249,
+          "peakFrameDeg": 0.5805
+        },
+        "lyla": {
+          "peakAngleFromSkull": 8.0777,
+          "peakFrameDeg": 1.0595
+        },
+        "luna": {
+          "peakAngleFromSkull": 8.1044,
+          "peakFrameDeg": 1.0843
+        }
+      }
+    }
+  },
+  "hum": [
+    {
+      "part": "Title-to-crash",
+      "start": 0,
+      "end": 2724,
+      "pcm_frame": 0,
+      "width": 1280,
+      "height": 720,
+      "video": "UNISON-The-Hum-Title-to-crash.mp4",
+      "frames": 2724,
+      "seconds": 45.4,
+      "bytes": 31461974,
+      "peak": 0.5214596390724182,
+      "rms": 0.078661248087883,
+      "master_gain": 1,
+      "markers": {
+        "auto-title": 0.0,
+        "beat--1": 0.017,
+        "beat-0": 2.667,
+        "Paul": 3.267,
+        "Maria": 11.833,
+        "Luke": 21.783,
+        "Luna": 29.433,
+        "Lyla": 37.25
+      }
+    }
+  ],
+  "humDlls": {
+    "SpaceDragon.Family.dll": "658dd9aba454e4793f4b0da7f3002841045cb19ca8debd129b3fffe34c042242",
+    "SpaceDragon.FirstContact.dll": "cf88ca786dc0ec18dc2f7d47ad0cb7c30069c662b3aad702f457281eb61d763f",
+    "SpaceDragon.OfflineFilm.dll": "98b82ec2a396ee6d76350008c3364d69522029ba9c3891eb93790b4e66386015",
+    "SpaceDragon.Story.dll": "463bb8b6f5458b14d2e0d34ab4f83787256a6caa9d85584ac5e30ab51309cb45"
+  },
+  "reviewMedia": {
+    "Before.mp4": "36c8ed12a418f472d2ebe0b927bf8f2627abb4e29ad629ae098ca38abc9a94a4",
+    "After.mp4": "b2670d98569b1f02ffc6304efdc3adba14d5c56e7b11e7f1e78eaf298db46a60",
+    "Room.mp4": "e64f13826088cf09c23558e27ced30680e79e958a7c454f4745a55005ba69269",
+    "Pair.mp4": "c618ded084e542cd757f2ceb03a68629648d71da14a03197ddef96a798afb59f"
+  }
+}

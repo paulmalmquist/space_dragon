@@ -6,6 +6,8 @@
 
 ## One person across scenes · December 29
 
+**December 29 · [CADENCE](../reports/2026-12-29-cadence/README.md)** keeps the same five identities and packed expressions. The common layer fits longer hair, sets eye colour and governs blinks. Station timing, task gaze and the extra motion at the ends of the hair run only in Evenfall. Keep the original 56 joints for saved motion and clothing. Repeat the close views after changing either rig or wardrobe.
+
 **CONFIRMED** by Paul. Each family member has one identity across the Unity game. New performances start with the same character and movement. A scene can add a meaningful action, such as operating a yoke, making a spoken sound, sitting in a van or catching a tether. Seats, relative heights and animation clip names never determine who someone is.
 
 **IMPLEMENTED on `lenovo/shared-cast`**. [FamilyMember](../../unity/SpaceDragon/Assets/SpaceDragon/Runtime/Family/FamilyMember.cs) owns each ID, gait, suit colors, proportions for portrait shading and individual rhythm. [FamilyMotion](../../unity/SpaceDragon/Assets/SpaceDragon/Runtime/Family/FamilyMotion.cs) is shared. [FamilyFigure](../../unity/SpaceDragon/Assets/SpaceDragon/Runtime/Family/FamilyFigure.cs) resolves the fitted Tripo actor. Personal photos were not used. Lyla’s colors are still provisional.

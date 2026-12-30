@@ -2418,3 +2418,9 @@ CONFIRMED. Route through the [characters plan](../docs/plans/CHARACTERS_PLAN.md)
 > Lets check Evenfall, Town Drive, Playground and Arena too. Make sure everyone looks and moves consistently with The Hum. Fix anything that’s off, coordinate with the other sessions and builds and get me updated videos.
 
 December 29, 2026 · SD-176 · CONFIRMED. [ENSEMBLE](../docs/reports/2026-12-29-floorplan/ensemble.md) extends the family checks to the cabin, curbside pickups, traversal and both Arena partners.
+
+## December 29, 2026 · SD-176 / SD-185 · Crew movement and appearance
+
+> Movement still robotic and not photorealistic enough. Still an improvement though
+
+CONFIRMED feedback. [CADENCE](../docs/reports/2026-12-29-cadence/README.md) revises movement at the five stations and shared eye and hair detail. Review the identical cabin route and The Hum close views before integrating. Continue to defer likeness work until the owner supplies labeled references.
