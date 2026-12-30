@@ -27,6 +27,32 @@ namespace SpaceDragon.Dogfight.Tests
             }
         }
 
+        [Test]
+        public void AHandCanRestWhileTheOtherWorksAndTheCrewPauseToRead()
+        {
+            foreach (var post in CrewPost.Posts)
+            {
+                int quiet=0, longest=0, both=0, soloLeft=0, soloRight=0;
+                for (int i=0;i<24*60;++i)
+                {
+                    float t=i/60f;
+                    var a=CrewMotion.Hand(post,true,t,0);
+                    var b=CrewMotion.Hand(post,false,t,0);
+                    bool IsResting(bool left,CrewStroke hand) =>
+                        hand.Lift<.0001f && hand.Key==CrewMotion.Hand(post,left,t+.033f,0).Key;
+                    bool l=IsResting(true,a), r=IsResting(false,b);
+                    if (l && r) { ++quiet; ++both; } else quiet=0;
+                    if (l && !r) ++soloRight;
+                    if (r && !l) ++soloLeft;
+                    if (quiet>longest) longest=quiet;
+                }
+                Assert.That(longest,Is.GreaterThan(60),post.Id);
+                Assert.That(both, Is.InRange(450,1080),post.Id);
+                Assert.That(soloLeft, Is.GreaterThan(120),post.Id);
+                Assert.That(soloRight, Is.GreaterThan(120),post.Id);
+            }
+        }
+
         [TestCase(30)]
         [TestCase(60)]
         [TestCase(120)]
@@ -53,6 +79,30 @@ namespace SpaceDragon.Dogfight.Tests
                 Assert.That(peak,Is.LessThan(.85f),post.Id);
                 Assert.That(min,Is.EqualTo(0).Within(.00001f));
                 Assert.That(excursion,Is.GreaterThan(.04f));
+            }
+        }
+
+        [Test]
+        public void EveryStationHasTimeToReadTheDisplayWithBothHandsDown()
+        {
+            foreach (var post in CrewPost.Posts)
+            {
+                int reading=0, longest=0;
+                for (int i=0;i<60*40;i++)
+                {
+                    float time=i/60f;
+                    var key=CrewMotion.Focus(post,time,out float read);
+                    Assert.That(Mathf.Abs(key.x),Is.LessThan(.23f));
+                    if (read>.85f)
+                    {
+                        Assert.That(CrewMotion.Hand(post,true,time,0).Lift,Is.Zero.Within(.0001f),post.Id);
+                        Assert.That(CrewMotion.Hand(post,false,time,0).Lift,Is.Zero.Within(.0001f),post.Id);
+                        ++reading;
+                        if (reading>longest) longest=reading;
+                    }
+                    else reading=0;
+                }
+                Assert.That(longest,Is.GreaterThan(24),post.Id);
             }
         }
 

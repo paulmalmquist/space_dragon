@@ -76,64 +76,141 @@ namespace SpaceDragon.Dogfight
             return t*t*t*(10+t*(-15+6*t));
         }
 
-        static readonly int[] sequence={ 0,4,2,2,5,3,1,1,4,0,3,5,5,0,1,3,2,4,4 };
-        static Vector2 Key(int n,float side,bool shield)
+        // A cue is one action on the physical panel. The sign selects the hand,
+        // the magnitude is the one-based key. Across the long gaps the operator
+        // can read the result, keeping the supporting hand on the console.
+        readonly struct Cue
         {
-            int i=sequence[(n+sequence.Length)%sequence.Length];
+            public readonly float Start, Duration;
+            public readonly int Button;
+            public readonly bool Slide;
+            public Cue(float start,int button,float duration=.53f,bool slide=false)
+            {
+                Start=start;
+                Button=button;
+                Duration=duration;
+                Slide=slide;
+            }
+        }
+
+        const float Period=16;
+        static readonly Cue[][] tasks =
+        {
+            // Trim, hold course, confirm.
+            new Cue[] {new(0,4),new(.62f,6,.41f),new(1.1f,-3,.83f,true),new(3.2f,1),
+                new(4.01f,-5),new(5.39f,-2,.79f,true),new(6.4f,3),new(8.68f,-4),
+                new(9.21f,5),new(9.96f,5,.31f),new(11.3f,2,.93f,true),new(12.64f,-1),new(14.57f,3)},
+            // Alternate pressure, keep one palm braced while checking the shield.
+            new Cue[] {new(0,-1),new(.54f,4,.47f),new(1.38f,-5,.94f,true),new(3.84f,2),
+                new(4.58f,6,.42f),new(5.15f,-3,.45f),new(6.08f,1,.85f,true),new(8.14f,-6),
+                new(9.01f,-4,.41f),new(9.6f,5),new(11.62f,-2,.84f,true),new(12.85f,3),new(14.49f,6)},
+            // Sweep the scanner, then mark a return.
+            new Cue[] {new(0,-5,.98f,true),new(1.12f,2),new(1.71f,4),new(3.99f,-3),
+                new(4.53f,1),new(5.42f,-2,.86f,true),new(7.13f,6),new(7.82f,-6),
+                new(8.67f,-4),new(10.8f,3),new(11.56f,-1,.92f,true),new(13.02f,5),new(14.74f,2)},
+            // Set the power level in two steps.
+            new Cue[] {new(0,1),new(.58f,-4),new(1.67f,5,.91f,true),new(3.12f,-2),
+                new(3.83f,-3),new(5.87f,3,.74f,true),new(6.72f,6),new(7.54f,-6),
+                new(9.26f,2),new(10.04f,4),new(10.7f,-1,.84f,true),new(12.89f,6),new(14.03f,-5)},
+            // Follow the target on the glass and tap to register.
+            new Cue[] {new(0,-5),new(.67f,-3),new(1.52f,6,.81f,true),new(2.49f,4),
+                new(4.59f,-2),new(5.27f,2),new(5.94f,2,.30f),new(7.35f,-6,.77f,true),
+                new(8.24f,5),new(9.09f,-4),new(11.23f,1,.95f,true),new(12.46f,-1),new(14.62f,3)}
+        };
+
+        static float LocalTime(in CrewPost post,float seconds)
+        {
+            // The two hands share one clock. The small tempo change is continuous
+            // through a repeat and does not accumulate error when the game pauses.
+            float phase=post.Member.Motion.Phase;
+            float t=seconds*(.94f+.019f*(int)post.Console)+phase;
+            return Mathf.Repeat(t+.23f*Mathf.Sin(.63f*t)+.11f*Mathf.Sin(.93f*t+phase),Period);
+        }
+
+        static int At(Cue[] track,float time)
+        {
+            int i=track.Length-1;
+            while (i>0 && time<track[i].Start) --i;
+            return i;
+        }
+
+        static Vector2 Key(int button,bool shield)
+        {
+            int i=Mathf.Abs(button)-1;
             float x=shield ? .19f+.037f*(i%2) : .113f+.083f*(i%2);
-            return new Vector2(side*x,(i/2-1)*(shield ? .023f : .061f));
+            return new Vector2(button<0 ? -x : x,(i/2-1)*(shield ? .023f : .061f));
+        }
+
+        // Pick the upcoming point of contact before the wrist lifts. Keep the
+        // target fixed while pressing instead of tracking the moving fingertip.
+        public static Vector2 Focus(in CrewPost post,float seconds,out float read)
+        {
+            var track=tasks[(int)post.Console];
+            float time=LocalTime(post,seconds)+.21f;
+            if (time>=Period) time-=Period;
+            int i=At(track,time);
+            var cue=track[i];
+            float elapsed=time-cue.Start;
+            float until=(i+1<track.Length ? track[i+1].Start : Period)-time;
+            // Keep reading the same bank across a quick cluster of keys.
+            float gap=elapsed+until-cue.Duration;
+            read=Ease((gap-.45f)/.50f)*Ease((elapsed-cue.Duration-.20f)/.32f)*Ease(until/.29f);
+            return Key(cue.Button,post.Standing);
         }
 
         public static CrewStroke Hand(in CrewPost post,bool left,float seconds,float hold)
         {
-            // Stagger non-dominant checks. The intervals differ so the hands
-            // pass each other in phase, with pauses to read between strokes.
-            var console=post.Console;
-            int cycleOffset=(int)console;
-            float rate=(left ? .691f : .922f)+.041f*((cycleOffset*3+(left ? 1 : 0))%5);
-            float phase=seconds*rate+cycleOffset*3.47f+(left ? 5.87f : .15f);
-            int n=Mathf.FloorToInt(phase);
-            float f=phase-n;
-            float sign=left ? -1 : 1;
-            bool shield=console==CrewConsole.Shield;
-            Vector2 a=Key(n,sign,shield),b=Key(n+1,sign,shield);
-            float start=(n%3)*.066f+.08f;
-            float t=(f-start)/(a==b ? .30f : .56f);
-            Vector2 key=Vector2.Lerp(a,b,Ease(t));
-            float lift=Ease(t/.43f)*(1-Ease((t-.46f)/.54f))*(a==b ? .025f : .071f);
-            float pressure=1-Ease(t/.22f)+Ease((t-.83f)/.17f);
-            if (!shield)
+            var track=tasks[(int)post.Console];
+            float time=LocalTime(post,seconds);
+            int i=At(track,time);
+            while ((track[i].Button<0)!=left) i=i==0 ? track.Length-1 : i-1;
+            Cue cue=track[i];
+            int previous=i;
+            do { previous=previous==0 ? track.Length-1 : previous-1; }
+            while ((track[previous].Button<0)!=left);
+
+            Vector2 a=Key(track[previous].Button,post.Standing),b=Key(cue.Button,post.Standing);
+            float age=time-cue.Start;
+            if (age<0) age+=Period;
+            float t=Mathf.Clamp01(age/cue.Duration);
+            float s=Ease(t), arc=4*s*(1-s);
+            float side=left ? -1 : 1;
+            Vector2 key=Vector2.Lerp(a,b,s);
+            // The fingertip describes a curved path. Short confirmations barely
+            // leave the glass. A sustained adjustment keeps contact throughout.
+            float lift=0;
+            float load=.56f;
+            if (cue.Slide)
             {
-                // A longer adjustment breaks up the discrete key strikes.
-                // Track on a scope, slide a power row or trim the flight axis.
-                int cycle=(n+cycleOffset*2+(left ? 2 : 0))%6;
-                if (cycle==2)
-                {
-                    float s=Ease((f-.08f)/.81f);
-                    float bow=s*(1-s)*4;
-                    key=Vector2.Lerp(a,b,s);
-                    if (console==CrewConsole.Scanner) key.x-=sign*.045f*bow;
-                    if (console==CrewConsole.Propulsion) key.y=Mathf.Lerp(a.y,b.y,Ease((f-.31f)/.48f));
-                    if (console==CrewConsole.Weapons) key.y*=1-bow;
-                    lift=0;
-                    pressure=1;
-                }
-                if (cycle==4 && a!=b)
-                {
-                    // Short second reading at the old key before moving.
-                    float dwell=Ease((f-.32f)/.62f);
-                    key=Vector2.Lerp(a,b,dwell);
-                    lift=.056f*Ease((f-.32f)/.27f)*(1-Ease((f-.65f)/.29f));
-                    pressure=1-Ease((f-.32f)/.11f)+Ease((f-.85f)/.09f);
-                }
+                if (post.Console==CrewConsole.Scanner) key.x-=side*.035f*arc;
+                if (post.Console==CrewConsole.Weapons) key.y*=1-arc;
+                load+=.38f*arc;
             }
-            if (shield)
+            else
             {
-                key=Vector2.Lerp(key,new Vector2(sign*.21f,0),hold);
+                float clearance=a==b ? .016f : .035f+.14f*(a-b).magnitude;
+                if (post.Standing) clearance*=1.16f;
+                float path=Ease(t+.35f*t*(1-t));
+                lift=clearance*4*path*(1-path);
+                if (!post.Standing) key.x+=side*arc*(b.y-a.y)*.11f;
+                load*=1-Ease(t/.32f);
+                load+=.56f*Ease((t-.74f)/.26f);
+            }
+            // A soft squeeze at arrival, then let the wrist settle. End the
+            // pulse before the next action by this hand, including the wrap.
+            int next=i;
+            do { next=(next+1)%track.Length; } while ((track[next].Button<0)!=left);
+            float interval=track[next].Start-cue.Start;
+            if (interval<0) interval+=Period;
+            float relax=Mathf.Clamp(interval-cue.Duration,.001f,.32f);
+            load+=.44f*Ease((t-.86f)/.14f)*(1-Ease((age-cue.Duration)/relax));
+            if (post.Standing)
+            {
+                key=Vector2.Lerp(key,new Vector2(side*.21f,0),hold);
                 lift*=1-hold;
-                pressure=Mathf.Lerp(pressure,1,hold);
+                load=Mathf.Lerp(load,1,hold);
             }
-            return new CrewStroke(key,lift,pressure);
+            return new CrewStroke(key,lift,load);
         }
 
         public static float Blink(float time,in CrewPost post,float lag)
