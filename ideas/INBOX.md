@@ -4,6 +4,12 @@ Write below in whatever order it occurs to you. Plain text is enough. You can al
 
 ## New thoughts
 
+### December 30, 2026 — SD-194 · SKYLINE close-ups
+
+> Keep refining the hum. focus on making the hair look less sculpted and the eyes and facial expressions more photorealistic. use the latest SKYLINE build, coordinate with the other sessions and show me the full chapter when you’re done.
+
+CONFIRMED · in-progress · [Silk review](../docs/reports/2026-12-29-floorplan/silk.md). Compare the five faces with Veil in matching views and check a complete private player run.
+
 ### December 30, 2026 — SD-194 · Scene lighting and mouth shadow
 
 > Keep refining the hum. focus on realistic eye reflections, hair and the mouth shading fix. consider free unity assets or equivalent elsewhere. coordinate with the other sessions and show me the full chapter when you’re done.

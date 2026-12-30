@@ -1,5 +1,7 @@
 # Current project state
 
+**December 30, 2026 · SD-194.** [Silk](../reports/2026-12-29-floorplan/silk.md) uses SKYLINE for a private review of finer hair, moving eyelid shadows and the timing of facial reactions. The original player remains unchanged.
+
 **December 30, 2026 · SD-194.** [Veil](../reports/2026-12-29-floorplan/veil.md) uses separate eye reflections, loose hair movement and a mouth shadow that follows speech. Private Unity review only. Likeness approval and integration remain open.
 
 **December 30, 2026 · SD-194.** [Portrait detail review](../reports/2026-12-29-floorplan/glint.md) tests fitted MakeHuman eye textures, strand highlights and lip contact in a private GRADE copy. Likeness and release remain open.

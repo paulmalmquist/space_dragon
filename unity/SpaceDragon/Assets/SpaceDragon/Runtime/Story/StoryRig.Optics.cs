@@ -48,6 +48,25 @@ namespace SpaceDragon.FirstContact
                     filterMode = FilterMode.Trilinear, anisoLevel = 4
                 });
                 clean = source.GetPixels32(1);
+                // Light transmitted through the iris gathers opposite the lid.
+                // Keep the dark pupil and outer ring, warm the lower iris and
+                // mute the surrounding white where it rolls towards the socket.
+                for (int j = 0; j < H; j++)
+                for (int i = 0; i < W; i++)
+                {
+                    float x = (i + .5f - W*.5f) / Density;
+                    float y = (j + .5f - H*.5f) / Density;
+                    float r = Mathf.Sqrt(x*x + y*y);
+                    if (r > 17) continue;
+                    int k = j*W+i;
+                    Color32 c = clean[k];
+                    float arc = Mathf.InverseLerp(1.85f, 2.55f, r) * Mathf.InverseLerp(5.1f, 4.3f, r)
+                        * Mathf.InverseLerp(1, -3.2f, y);
+                    float rim = Mathf.Exp(-3.8f * (r-5.1f)*(r-5.1f));
+                    float fall = 1 - .19f * rim - .12f * Mathf.InverseLerp(5.4f, 7, r);
+                    byte Tone(byte value, float lift) => (byte)Mathf.Clamp(value * fall + lift * arc, 0, 255);
+                    clean[k] = new Color32(Tone(c.r, 22), Tone(c.g, 18), Tone(c.b, 12), 255);
+                }
                 pixels = new Color32[W*H*2];
                 Upload(false);
                 eyes.SetTexture("_BaseMap", page);
@@ -125,6 +144,19 @@ namespace SpaceDragon.FirstContact
                                 active = true;
                             }
                         }
+                        // A broad, low energy sky reflection remains in shade.
+                        // Track view angle separately at each eye, fading into a blink.
+                        for (int eye = 0; eye < 2; eye++)
+                        {
+                            var v = (view - Vector3.right * ((eye - .5f) * separation)).normalized;
+                            var h = (v + inverse * Vector3.up).normalized;
+                            float fill = coverage * Mathf.SmoothStep(0, 1, openness[eye])
+                                * Mathf.InverseLerp(.22f, .82f, v.z);
+                            if (fill < .02f) continue;
+                            var xy = new Vector2(h.x * 6, h.y * 3.05f) + new Vector2(64*offset.x, 20*offset.y)*.74f;
+                            Stamp(eye, xy, new Color(.68f, .83f, 1), .56f * fill, true);
+                            active = true;
+                        }
                         Reflect(key, false, true);
                         foreach (var pair in lamps)
                             Reflect(pair.Value, pair.Key == "screen" || pair.Key == "fill", false);
@@ -142,7 +174,7 @@ namespace SpaceDragon.FirstContact
             {
                 float x = W*.5f - .5f + mm.x*Density;
                 float y = H*.5f - .5f + mm.y*Density;
-                float rx = panel ? 7.1f : 3.65f, ry = panel ? 3.95f : 3.65f;
+                float rx = panel ? 7.2f : 3.6f, ry = panel ? 3.65f : 3.6f;
                 int right = Mathf.Min(W-1, Mathf.CeilToInt(x+2*rx));
                 int top = Mathf.Min(H-1, Mathf.CeilToInt(y+2*ry));
                 for (int j = Mathf.Max(0, (int)(y-2*ry)); j <= top; j++)
@@ -150,7 +182,10 @@ namespace SpaceDragon.FirstContact
                 {
                     float u = (i-x)/rx, v = (j-y)/ry;
                     float shape = panel ? u*u*u*u + v*v*v*v : u*u + v*v;
-                    float energy = (panel ? 29600 : 86800) * gain * Mathf.Exp(-2.1f*shape);
+                    float energy = (panel ? 29300 : 86500) * gain * Mathf.Exp(-2.1f*shape);
+                    // Upper lid masks the top of a reflection as it descends.
+                    float belowLid = Mathf.Lerp(-2, 5.4f, openness[eye]) - (j+.5f-H*.5f)/Density + 20*offset.y;
+                    energy *= Mathf.SmoothStep(0, 1, belowLid / 1.25f);
                     int index = (eye*H+j)*W+i;
                     var c = pixels[index];
                     pixels[index] = new Color32(Add(c.r, energy*tint.r), Add(c.g, energy*tint.g),
@@ -167,9 +202,15 @@ namespace SpaceDragon.FirstContact
             // Leave a generous margin for the entire head at a frame edge.
             // Simulation and hair keep advancing. Refresh shading before re-entry.
             if (local.z < -.2f || Mathf.Abs(local.x) > local.z * tanX + .25f ||
-                Mathf.Abs(local.y) > local.z * tanY + .25f) return;
+                Mathf.Abs(local.y) > local.z * tanY + .25f)
+            {
+                if (wisps != null) wisps.enabled = false;
+                return;
+            }
             float distance = Mathf.Max(.01f, (camera.position-centre).magnitude);
             float size = .011f * member.FaceScale * member.BodyScale * focal / distance;
+            if (wisps != null)
+                wisps.enabled = skin.enabled && !skin.forceRenderingOff && size > (wisps.enabled ? 3.2f : 4);
             LightMouth(size);
             if (cornea == null) return;
             cornea.Update(centre, Quaternion.LookRotation(HeadForward, HeadUp),

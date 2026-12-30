@@ -383,6 +383,7 @@ namespace SpaceDragon.FirstContact
 
         private float Mood(string id) => face.TryGetValue(id, out float value) ? value : 0;
 
+        private float cheekLift, release, orient;
         private float lowerLid, attentionPulse, lastFocus, jawRest, browRest, previousVoice;
         private void AnimateFace(float dt)
         {
@@ -416,7 +417,17 @@ namespace SpaceDragon.FirstContact
             // Briefly narrow the eyes on a change of focus. Let the lids
             // relax more slowly than the eyes, with a slight left/right lead.
             float effort = Mathf.Clamp01(eyeSpeed.magnitude / 230f) * gazeNow;
-            float targetLid = .12f * effort + .085f * cheek + .05f * emphasis;
+            // A smile carries through the cheek and lower eyelid after the
+            // mouth has already returned to a consonant. Preserve full closure.
+            float energy = Mathf.Clamp01(cheek * 1.28f) * (1 - Mood("frown"));
+            if (asleep || cutNow || cornea == null) cheekLift = release = orient = 0;
+            else
+            {
+                cheekLift = Mathf.Lerp(cheekLift, energy, 1 - Mathf.Exp(-(energy > cheekLift ? 8 : 3.8f) * dt));
+                orient = Mathf.Lerp(orient, effort, 1 - Mathf.Exp(-(effort > orient ? 17 : 5) * dt));
+                release = Mathf.Lerp(release, orient, 1 - Mathf.Exp(-5 * dt));
+            }
+            float targetLid = .069f * cheekLift + .12f * effort + .085f * cheek + .05f * emphasis;
             if (cutNow || asleep) lowerLid = 0;
             else lowerLid = Mathf.Lerp(lowerLid, targetLid, 1 - Mathf.Exp(-(targetLid > lowerLid ? 22 : 6) * dt));
             float narrow = lowerLid * (1 - Mathf.Clamp01(Mood("wide")));
@@ -465,15 +476,18 @@ namespace SpaceDragon.FirstContact
             float interest = asleep ? 0 : (.11f * lead + .15f * look + .12f * attentionPulse * lead);
             float lift = browRest + brow + Mood("browUp") * (1 - .57f * settle)
                 + .12f * syllable + .21f * browAccent * (1 - Mood("browDown"));
+            float follow = Mathf.Max(0, release - .34f * orient);
+            lift += (.26f * follow + .065f * cheekLift) * (1 - Mood("browDown"));
+            interest += lead * (.14f * follow + .08f * cheekLift);
             float lipSeal = Mathf.Clamp01(formed[0] * 1.6f);
             float grin = Mathf.Lerp(smile, cheek, .26f) * (1 - .49f * voiceLevel)
                 * (1 - .31f * lipSeal) * (.91f + .09f * attentionPulse);
-            Express(0, grin, interest + .10f * lead * (1 - Mathf.Clamp01(smileAge * 2)), dt);
+            Express(0, grin * (1 - .09f * cheekLift), interest + .10f * lead * (1 - Mathf.Clamp01(smileAge * 2)), dt);
             Express(1, Mood("frown"), -.72f * interest, dt);
             Express(2, lift, interest + .15f * lead * emphasis, dt);
             Express(3, Mood("browDown"), -interest, dt);
             Express(4, Mood("browSad"), .67f * interest, dt);
-            Express(5, FamilyMotion.Squint(open, wide, Mood("squint") + .055f * emphasis, cheek),
+            Express(5, FamilyMotion.Squint(open, wide, Mood("squint") + .055f * emphasis + .17f * cheekLift + .095f * orient, cheek),
                 .8f * interest, dt);
             // Let bilabials close the mouth even under a surprised expression.
             // Let the mouth settle once a line ends. Keep deliberate gasps.

@@ -140,6 +140,7 @@ namespace SpaceDragon.FirstContact
             int Find(string part) => Array.IndexOf(names, "Bip01 " + part);
             hips = Find("Pelvis"); spine = Find("Spine"); spine1 = Find("Spine1"); spine2 = Find("Spine2");
             neck = Find("Neck"); head = Find("Head"); eyeL = Find("LEye"); eyeR = Find("REye");
+            if (cornea != null) CombEdges(paint);
             armL = new[] { Find("L UpperArm"), Find("L Forearm"), Find("L Hand"), Find("L Clavicle") };
             armR = new[] { Find("R UpperArm"), Find("R Forearm"), Find("R Hand"), Find("R Clavicle") };
             legL = new[] { Find("L Thigh"), Find("L Calf"), Find("L Foot") };
@@ -388,7 +389,18 @@ namespace SpaceDragon.FirstContact
             // Eyes arrive first. The head follows.
             var frame = Quaternion.LookRotation(HeadForward, HeadUp);
             var seen = gaze.HasValue ? Limit(wish, frame, 27, 17, 20, eyeTurn.x) * gazeNow : Vector2.zero;
-            eyeTurn = Settle(eyeTurn, seen + glance * .55f, ref eyeSpeed, FamilyMotion.EyeResponse, 900, seconds);
+            // Briefly sample the other eye and mouth of a nearby listener.
+            // Use the actor's own clock and keep the existing random sequence.
+            Vector2 scan = glance * .55f;
+            if (cornea != null && gaze.HasValue && !asleep)
+            {
+                float near = Mathf.InverseLerp(2.4f, .55f, Vector3.Distance(gaze.Value, Eyes));
+                int fixation = Mathf.FloorToInt(actingTime * 1.47f + member.Portrait * 1.71f) % 7;
+                float shift = fixation == 2 || fixation == 5 ? -1 : 1;
+                scan = Vector2.Lerp(scan, new Vector2(shift * 1.35f, fixation == 4 ? -2.45f : .32f),
+                    near * gazeNow * .84f);
+            }
+            eyeTurn = Settle(eyeTurn, seen + scan, ref eyeSpeed, FamilyMotion.EyeResponse, 900, seconds);
             var turn = frame * Quaternion.Euler(-eyeTurn.y, eyeTurn.x, 0) * Quaternion.Inverse(frame);
             foreach (int eye in new[] { eyeL, eyeR })
             {

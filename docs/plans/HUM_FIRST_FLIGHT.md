@@ -2,6 +2,8 @@
 
 December 29, 2026 · SD-190 and SD-194 · Chapter 1 · Unity review
 
+**December 30 · SKYLINE.** [Silk](../reports/2026-12-29-floorplan/silk.md) keeps the existing family, room, grip and chapter timing. Compare close views at the same frame for scalp edges, iris contrast and cheek motion during speech. Verify the full story in isolation from the shared player.
+
 **Reading the list.** Implemented means the change is in this branch. The [review record](../reports/2026-12-29-floorplan/first-flight.md) distinguishes the scenes filmed from the ones checked in source. Proposed items are visual targets for subsequent passes. They leave the dialogue, story events, five suit owners, game objectives, assist rules and checkpoint sequence intact.
 
 ## December 30 · Reflections, hair and mouth
