@@ -1,5 +1,7 @@
 # Current project state
 
+**December 29 · SD-196 · CONFIRMED / planned.** Monthly packs, one environment per new planet and reusable core assets. Seek comparable free options. [Decision](../decisions/2026-12-29-monthly-assets.md).
+
 **December 29, 2026 · [OUTFIT](../reports/2026-12-29-outfit.md)** on `lenovo/outfit` adds a Tripo scale setter, working spare rack and mechanical jump lock. Verified in a private Windows overlay. Unity export and owner review remain open.
 
 **December 29, 2026 · [UNISON](../reports/2026-12-29-floorplan/unison.md)** on `lenovo/shared-cast` connects The Hum and Evenfall to the same five fitted people. Town Drive and Luke’s traversal roles use the shared civilian cast. See the receipt for the modes exercised and the remaining player checks.

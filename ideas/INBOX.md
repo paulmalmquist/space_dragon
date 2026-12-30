@@ -4,6 +4,12 @@ Write below in whatever order it occurs to you. Plain text is enough. You can al
 
 ## New thoughts
 
+### December 29, 2026 — Monthly asset packs (SD-196)
+
+> I’m going to be doing this each month with a new pack of assets to push forward. I’m realizing much of this will never be the quality I want through mere brute force. I’ll get a new environment per new planet and some core things and hunt around for similar level free assets where we can get them
+
+CONFIRMED direction · planned · [Sourcing decision](../docs/decisions/2026-12-29-monthly-assets.md) · [Ledger](../docs/project/IDEA_LEDGER.md).
+
 ### December 28, 2026 — Town Drive graphics defaults (SD-171)
 
 Owner, chat (Lenovo local date)

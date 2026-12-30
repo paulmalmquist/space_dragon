@@ -1,5 +1,7 @@
 # What comes next
 
+**SD-196 · Planned monthly sourcing.** Start with the owned town pilot. Identify each planet’s signature setting and the actions it must support before selecting a pack. [Plan](../decisions/2026-12-29-monthly-assets.md).
+
 **SD-192 · [OUTFIT](../reports/2026-12-29-outfit.md).** Check hull and jump equipment with the integrated crew in a fresh Unity player before publishing or extending the set.
 
 **SD-176 · December 29, 2026.** Shared [family definitions and movement](../plans/CHARACTERS_PLAN.md) are implemented on `lenovo/shared-cast`. Validate each role in its player before retiring the old motion rigs. A future likeness replacement starts from the common actor.
