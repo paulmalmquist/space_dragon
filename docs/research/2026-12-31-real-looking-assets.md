@@ -95,12 +95,30 @@ Paul, December 31, sent [a tutorial](https://youtu.be/Z0ea1XBzIx0) ("That's how 
 
 **Suggested path, for Paul to decide:** test the free Renderpeople person in the slice first (prompt 30, part D), next to the same light as the scanned props. If it reads as real on the Lenovo, Renderpeople covers background townspeople as they are. For the family, who talk, either add face shapes to Renderpeople heads or keep Rocketbox faces for dialogue close-ups. Purchases are Paul's call.
 
-## 5. The test slice
+## 5. Picks by kind, December 31
 
-[`RealSlice`](../../unity/SpaceDragon/Assets/SpaceDragon/RealSlice/Editor/RealSliceProject.cs) is one Florida front yard and street edge: lawn, mulch beds, driveway, sidewalk, kerb, road, a stucco house with a barrel-tile roof, and 20 Poly Haven photoscans (three shrub types, weeds, rocks, AC unit, propane tank, bins, hose reel, security light, hydrant, utility box, street lamp, manhole, a covered car, porch table and planters). It uses Town Drive's own pipeline with the full photoreal look, so the only difference from Town Drive is the art.
+Paul: "I just need you working on assets at this point." One short pick per kind, with where to see it, what it costs and how the Lenovo tests it.
+
+![The 19 Poly Haven scans and 6 surfaces in the test yard](images/2026-12-31-real-slice-scans.jpg)
+
+*Poly Haven's own previews of what the test yard uses (CC0). Looking at them changed the list: two "shrubs" were thin sprigs and the street lamp was a Victorian wall lantern, so they were swapped out. Poly Haven has no Florida street light, hedge or green lawn.*
+
+| Kind | Pick | See it | Cost | Tested by |
+| --- | --- | --- | --- | --- |
+| **People, background** | Renderpeople rigged scans (casual adults; kids ages 4 to 12 and 13 to 18) | [Free sample page](https://renderpeople.com/free-3d-people) | Free sample; $199 per four | Prompt 30 D (free sample), then prompt 32's close-up six |
+| **People, family who talk** | Daz Genesis 9 with child shape products, or Renderpeople bodies with face shapes added | [Paul's tutorial](https://youtu.be/Z0ea1XBzIx0) | Daz: starter $0, Interactive License $50 per asset, roughly $750 to $1,250 for five (estimate) | Prompt 32 (needs Paul to install Daz Studio) |
+| **Houses** | The town Paul bought | His My Assets list | Already bought | Prompt 30 B |
+| **Lawn, beds, hedges, trees** | Megascans plants and surfaces (game-ready LODs and billboards) | fab.com (blocked from this cloud) | Free since November 2026; needs Paul's Epic account and Fab terms | A later prompt once Paul has an Epic account |
+| **Palms** | Raptor3's Washingtonia robusta scan (photogrammetry, 2.56 m, real scale), the palm on most Florida streets | [Listing](https://www.fab.com/listings/f6dae535-7ad8-412b-a39d-5bfec3ae6e8b) | Price not shown on the page we read; Blender file only | Same later prompt; needs a game version made |
+| **Street props, yard clutter** | Poly Haven scans (in the test yard) | Picture above | Free, CC0 | Prompt 30 C |
+| **Cars** | **No good pick yet.** Store packs we opened either don't list URP or give no counts or pictures in text | — | — | Open. Next: check Megascans and Fab vehicle listings with Paul's account, and the one Tripo pickup already kept |
+
+## 6. The test slice
+
+[`RealSlice`](../../unity/SpaceDragon/Assets/SpaceDragon/RealSlice/Editor/RealSliceProject.cs) is one Florida front yard and street edge: lawn, mulch beds, driveway, sidewalk, kerb, road, a stucco house with a barrel-tile roof, and 19 Poly Haven photoscans (fern, shrub and young money tree for the beds, weeds, rocks, AC unit, propane tank, bins, hose reel, security light, hydrant, utility box, manhole, a covered car, porch table and planters). It uses Town Drive's own pipeline with the full photoreal look, so the only difference from Town Drive is the art.
 
 - **Off by default.** Its two assemblies compile only with the `SD_REAL_SLICE` symbol, its scene and fetched files are git-ignored, it isn't in build settings, and nothing in the game references it.
-- **Fetch:** `python tools/real-slice/fetch.py` (143 files, 132 MB, MD5-checked against Poly Haven's API; [manifest](../../tools/real-slice/manifest.json)). Checked from the cloud on December 31.
+- **Fetch:** `python tools/real-slice/fetch.py` (141 files, 133 MB, MD5-checked against Poly Haven's API; [manifest](../../tools/real-slice/manifest.json)). Checked from the cloud on December 31.
 - **Measure:** [`RealSliceBench`](../../unity/SpaceDragon/Assets/SpaceDragon/RealSlice/Runtime/RealSliceBench.cs) walks the camera along the sidewalk and up the driveway, uncapped, at 1080p, 1080p with STP at 0.67 scale, and 720p. It writes frame times, triangle and texture totals, and three stills per pass. The same single file measures the bought town in its scratch project.
 - **People:** any rigged person placed in `RealSlice/Imported/People/` stands on the front walk.
 

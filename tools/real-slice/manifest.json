@@ -49,14 +49,14 @@
   ],
   "models": [
     {
-      "id": "shrub_02",
+      "id": "fern_02",
       "resolution": "1k",
-      "role": "foundation shrub"
+      "role": "foundation planting"
     },
     {
-      "id": "shrub_03",
+      "id": "pachira_aquatica_01",
       "resolution": "1k",
-      "role": "foundation shrub"
+      "role": "foundation planting, taller"
     },
     {
       "id": "shrub_04",
@@ -87,11 +87,6 @@
       "id": "fire_hydrant",
       "resolution": "1k",
       "role": "street edge"
-    },
-    {
-      "id": "street_lamp_02",
-      "resolution": "1k",
-      "role": "street light"
     },
     {
       "id": "metal_trash_can",
@@ -150,6 +145,7 @@
     }
   ],
   "notes": [
-    "Poly Haven's jacaranda_tree was left out: its mesh file alone is 199 MB with no game LODs. Trees come from a game-ready source instead (see docs/research/2026-12-31-real-looking-assets.md)."
+    "Poly Haven's jacaranda_tree was left out: its mesh file alone is 199 MB with no game LODs. Trees come from a game-ready source instead (see docs/research/2026-12-31-real-looking-assets.md).",
+    "Dec 31 picture review: shrub_02 and shrub_03 are thin sprigs, not bushes, and street_lamp_02 is a Victorian wall lantern, so they were swapped out. Poly Haven has no Florida street light, hedge or St. Augustine lawn; those are gaps for Megascans."
   ]
 }

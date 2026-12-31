@@ -21,7 +21,7 @@ Before you push, run `git status` and make sure nothing from the town, Renderpeo
 
 ## A. Fetch
 
-1. Pull `build/together`. From the repo root: `python tools/real-slice/fetch.py`. It should report 143 files, about 132 MB, and write `RealSlice/Imported/provenance.json`.
+1. Pull `build/together`. From the repo root: `python tools/real-slice/fetch.py`. It should report 141 files, about 133 MB, and write `RealSlice/Imported/provenance.json`.
 
 ## B. The bought town, in a scratch project
 
@@ -37,7 +37,7 @@ Before you push, run `git status` and make sure nothing from the town, Renderpeo
 ## C. The free photoscan yard
 
 1. Close the scratch project. The slice's two assemblies compile only when the symbol `SD_REAL_SLICE` is defined, so an untested file can't break anyone else's build. Open `unity/SpaceDragon`, add `SD_REAL_SLICE` under **Project Settings > Player > Windows > Scripting Define Symbols**, and let it compile. **Don't commit that ProjectSettings change**; remove the symbol when you finish. Then run **Space Dragon > Real Slice > Generate test scene**. If the C# doesn't compile (it was written in the cloud and never compiled), fix it in `Assets/SpaceDragon/RealSlice/` only and list the fixes.
-2. Look at the scene in the Scene view before measuring: the 20 props should stand on the ground at believable size (shrubs knee to chest height, the AC unit under 1 m, the car about car-sized). Fix positions or scales in `RealSliceProject.cs` if one is badly off, and regenerate.
+2. Look at the scene in the Scene view before measuring: the 19 props should stand on the ground at believable size (shrubs knee to chest height, the AC unit under 1 m, the car about car-sized). Fix positions or scales in `RealSliceProject.cs` if one is badly off, and regenerate.
 3. Close the Editor, then build the bench player from the command line, outside the repo:
    `set SD_BENCH_OUT=C:\SpaceDragonScratch\SliceBench\RealSliceBench.exe` then
    `Unity.exe -batchmode -quit -projectPath unity\SpaceDragon -buildTarget Win64 -executeMethod SpaceDragon.RealSlice.Editor.RealSliceProject.GenerateAndBuild -logFile C:\SpaceDragonScratch\slice-build.log`

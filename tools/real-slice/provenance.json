@@ -81,22 +81,24 @@
       "polycount": null
     },
     {
-      "id": "shrub_02",
-      "url": "https://polyhaven.com/a/shrub_02",
-      "name": "Shrub 02",
+      "id": "fern_02",
+      "url": "https://polyhaven.com/a/fern_02",
+      "name": "Fern 02",
       "authors": {
-        "Rico Cilliers": "All"
+        "Rob Tuytel": "scanning",
+        "Rico Cilliers": "modeling"
       },
-      "polycount": 52317
+      "polycount": 6232
     },
     {
-      "id": "shrub_03",
-      "url": "https://polyhaven.com/a/shrub_03",
-      "name": "Shrub 03",
+      "id": "pachira_aquatica_01",
+      "url": "https://polyhaven.com/a/pachira_aquatica_01",
+      "name": "Pachira Aquatica 01",
       "authors": {
-        "Rico Cilliers": "All"
+        "Rob Tuytel": "scanning",
+        "Rico Cilliers": "modeling"
       },
-      "polycount": 16955
+      "polycount": 76914
     },
     {
       "id": "shrub_04",
@@ -152,15 +154,6 @@
         "Gon\u00e7alo Fel\u00edcio": "All"
       },
       "polycount": 86316
-    },
-    {
-      "id": "street_lamp_02",
-      "url": "https://polyhaven.com/a/street_lamp_02",
-      "name": "Street Lamp 02",
-      "authors": {
-        "Josh Dean": "All"
-      },
-      "polycount": 20338
     },
     {
       "id": "metal_trash_can",

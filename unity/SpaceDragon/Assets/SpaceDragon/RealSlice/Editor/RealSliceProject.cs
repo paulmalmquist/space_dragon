@@ -437,8 +437,8 @@ namespace SpaceDragon.RealSlice.Editor
             var rng = new System.Random(198);
             float y = Lawn;
 
-            // Foundation planting: three shrub scans, varied turn and size, tight like a real bed.
-            string[] shrubs = { "shrub_02", "shrub_03", "shrub_04" };
+            // Foundation planting: fern, shrub and a young money tree, varied turn and size, tight like a real bed.
+            string[] shrubs = { "fern_02", "shrub_04", "pachira_aquatica_01" };
             for (float x = -12.2f; x <= -0.9f; x += 1.35f)
                 Prop(props, shrubs[rng.Next(shrubs.Length)], new Vector3(x, y, 18.9f + (float)rng.NextDouble() * .4f), rng, .85f, 1.15f);
             for (float x = 1.8f; x <= 4.8f; x += 1.4f)
@@ -464,7 +464,6 @@ namespace SpaceDragon.RealSlice.Editor
             Prop(props, "covered_car", new Vector3(9f, Lawn - .03f, 9f), rng, 1f, 1f, 2f);
             Prop(props, "fire_hydrant", new Vector3(-6.5f, y, 1.6f), rng, 1f, 1f);
             Prop(props, "utility_box_01", new Vector3(4.2f, y, 1.6f), rng, 1f, 1f, 180f);
-            Prop(props, "street_lamp_02", new Vector3(-18f, y, 1.35f), rng, 1f, 1f, 180f);
             Prop(props, "water_manhole_cover", new Vector3(1.5f, .005f, -5f), rng, 1f, 1f);
             Prop(props, "tree_stump_01", new Vector3(-21f, y, 11f), rng, 1f, 1f);
         }
