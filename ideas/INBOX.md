@@ -4,6 +4,12 @@ Write below in whatever order it occurs to you. Plain text is enough. You can al
 
 ## New thoughts
 
+### December 31, 2026 — SD-200 · Child walking study
+
+> This is Lyla. File her photos away and make a child size one after the adult
+
+[SD-200](../docs/project/IDEA_LEDGER.md#sd-200--december-30-2026--people-before-gameplay) · CONFIRMED · in-progress. The label covers this new batch only. Keep the originals and their index private. The adult remains intact and the [child walking study](../docs/reports/2026-12-29-floorplan/portraits.md#child-walking-study) is ready for local visual review. Suit color and likeness approval remain OPEN.
+
 ### December 31, 2026 — SD-200 · Generic walking test
 
 > this is encouraging. top priority is to get this person walking around a basic environment. possibly even town drive. and we can go thing by thing and upgrade it this way

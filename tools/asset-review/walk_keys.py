@@ -105,7 +105,12 @@ class VIEW3D_OT_courtyard_walk(bpy.types.Operator):
             scene.frame_set(1)
             self.spawn = walker.location.x, walker.location.y, walker.rotation_euler.z
             self.mocap = scene.get('review', '').startswith('Generic Ty in courtyard | CMU')
-            self.profile = (30, 62, 2*1.335) if self.mocap else (FPS, PERIOD, STRIDE)
+            self.view_scale = scene.get('walk_camera_scale', 1.)
+            if 'walk_cycle' in scene:
+                self.mocap = True
+                self.profile = tuple(scene['walk_cycle'])
+            else:
+                self.profile = (30, 62, 2*1.335) if self.mocap else (FPS, PERIOD, STRIDE)
             self.floor = walker.location.z
             detach(stack, walker)
             detach(stack, camera)
@@ -187,10 +192,11 @@ class VIEW3D_OT_courtyard_walk(bpy.types.Operator):
         # Use the authored lens and a full-body vertical field of view. Clip
         # foreground plants and walls when backing the camera out of bounds.
         frame = cam.data.view_frame(scene=self.scene)
-        distance = max(2.6, 1.19 * abs(frame[0].z / frame[0].y))
+        distance = max(2.6, 1.19 * abs(frame[0].z / frame[0].y)) * self.view_scale
         cam.location = w.eye(distance)
-        cam.data.clip_start = distance - .83
-        target = Vector((w.x, w.y, .90))
+        cam.location.z *= self.view_scale
+        cam.data.clip_start = distance - .83 * self.view_scale
+        target = Vector((w.x, w.y, .90 * self.view_scale))
         rotation = (target - cam.location).to_track_quat('-Z', 'Y')
         if cam.rotation_mode == 'QUATERNION':
             cam.rotation_quaternion = rotation

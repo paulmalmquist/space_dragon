@@ -45,14 +45,15 @@ def tint(ob):
     if ob.name=='Genesis 9 Eyes Mesh':
         p = np.array([v.co[:] for v in me.vertices])
         p *= np.array(ob.matrix_world.to_scale())*1000.
-        x = np.abs(p[:,0])-31.25
-        z = p[:,2]-1547.475
+        centre, height, width, stretch = ob.get('iris_preview', (31.25,1547.475,1.,1.))
+        x = (np.abs(p[:,0])-centre)/width
+        z = (p[:,2]-height)/stretch
         radius = np.hypot(x,z)
         iris = np.clip((6.0-radius)/.65,0.,1.)[:,None]
         pupil = np.clip((2.47-radius)/.6,0.,1.)[:,None]
-        c = np.array([.55,.524,.49])*(1.-iris) + np.array([.052,.081,.102])*iris
+        c = np.array([.55,.524,.49])*(1.-iris) + np.array(ob.get('iris_color', (.052,.081,.102)))*iris
         c *= 1.-.97*pupil
-        c[np.hypot(p[:,0]-np.sign(p[:,0])*31.25+1.52,z-1.55)<.69] = 1.
+        c[np.hypot(p[:,0]-np.sign(p[:,0])*centre+1.52,z-1.55)<.69] = 1.
         rgba[:,:3] = c[[a.vertex_index for a in me.loops]]
     rgba[:,3] = 1
     attr = me.color_attributes.new(name='Studio preview',type='FLOAT_COLOR',domain='CORNER')

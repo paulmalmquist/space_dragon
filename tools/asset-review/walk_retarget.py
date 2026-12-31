@@ -32,7 +32,7 @@ def sole_points(scene):
     return info
 
 
-def support(rest,shoe,pre,side,foot):
+def support(rest,shoe,pre,side,foot,stride=STRIDE):
     phase,angle,bend,progress,lift,knee_x,ankle_x = foot
     # The sneaker is aligned to the ankle-to-toe axis of the rest skeleton.
     toe_out = side*.086
@@ -48,12 +48,12 @@ def support(rest,shoe,pre,side,foot):
     pivot_y = -.136 if angle>=0 else .042
     rolling = pivot_y*(1.-cos(angle))-.086*sin(angle)
     spread = side*.055 + ankle_x*.6*ease((phase-17)/4)*(1.-ease((phase-24)/6))
-    pos = V((spread,(phase/PERIOD-progress)*STRIDE-.312,lift-float(pts[:,2].min())+.00015))
+    pos = V((spread,(phase/PERIOD-progress)*stride-.312*(stride/STRIDE),lift-float(pts[:,2].min())+.00015))
     pos += rz(toe_out) @ V((0,rolling,0))
     return pos,heel,toes,knee_x
 
 
-def targets(scene,rest,take):
+def targets(scene,rest,take,stride=STRIDE):
     shoes = sole_points(scene)
     rows = []
     ceiling = []
@@ -65,7 +65,7 @@ def targets(scene,rest,take):
         legs = []
         high = 1.
         for name,pre,side in SIDES:
-            foot,heel,toes,knee_x = support(rest,shoes[name],pre,side,frame[name+'foot'])
+            foot,heel,toes,knee_x = support(rest,shoes[name],pre,side,frame[name+'foot'],stride)
             hip,knee,ankle = (rest(pre+k) for k in ('thigh','shin','foot'))
             joint = rest('pelvis')+pelvis@(hip-rest('pelvis'))
             a,b = knee-hip,ankle-knee
@@ -171,7 +171,7 @@ def smooth_contacts(rows,take):
     print('Peak displacement mm',np.max(np.abs(axes@w),axis=1)*1000)
 
 
-def pose(rig,rest,frame,previous,src,row):
+def pose(rig,rest,frame,previous,src,row,clearance=.072):
     bones = rig.data.bones
     def rot(name,rel):
         r = bones[name].matrix_local.to_3x3()
@@ -225,7 +225,7 @@ def pose(rig,rest,frame,previous,src,row):
         fore = direction(b,fl)
         # Soft clearance around the fitted hip and the rib cage.
         reach = .245*arm.x*side+.26*fore.x*side
-        d = .072-reach
+        d = clearance-reach
         more = .5*(d+sqrt(d*d+.00009))
         # Clear the outside seam on the backswing, and bring the palm
         # back in towards centre as it travels ahead of the hip.

@@ -2,6 +2,22 @@
 
 December 31, 2026 · art/people-first above 2f273dfa · [Direction](../../decisions/2026-12-30-people-first.md) · [Prior study](people-first.md)
 
+## Child walking study
+
+December 31, 2026 · SD-200 · art/people-first above 830a2879 · IMPLEMENTED and technically VERIFIED for private Blender review. Owner review OPEN. No release approval.
+
+**Inputs and limits.** Six originals in a separate local archive matched their source SHA-256 digests. The owner supplied the label for the batch. The private index records file order and views. No photograph entered the modeling scripts, repository, Blender files or viewer package. The original reference inventory stays unchanged. The adult source still matches the SHA-256 from its receipt. No filming, Unity work, external generation, upload or deployment.
+
+**Build.** Use Blender 5.2.1 LTS in a fresh background process with factory startup, offline mode and autoexec disabled. Run junior_study.py with the adult Stride.blend, the [same two-stride capture](#captured-walk) as take.json and a new local folder. It fits new clothes and hair, reshapes the rest mesh and joints, solves foot contact again, and writes Junior.blend for Cycles and Walk.blend for steering. Use walk_keys.py with Walk.blend. Open Junior.blend with junior_stills.py and pass a new stills directory. Run check_junior.py with Junior.blend and a JSON report path. Source and review outputs stay local.
+
+**Scale and fit.** Metres, +Z up, −Y forward, uniform rig scale 0.626 after changing rest proportions. The sole-to-crown estimate is 1.107 m excluding hair. The height and sneakers are provisional. Reopened Junior.blend measured 41,041,421 bytes, 236 bones, 13 visible character meshes with 206,330 evaluated viewport triangles combined, 37 mesh materials, 81,652 scalp strands and 43 local Daz image dependencies. Clothing uses an underlying skin mask and deformation weights. Hair follows the head. The slight smile is fixed. Neither cloth nor hair is simulated.
+
+**Matched stills.** The first pass (local backup 7e043f17) had dim eyes and a sharp jaw. The second (4d9a8fe5593b3b05601a575698d1841e09e8e46e5e8ce3e83742cd2dcddb8618) softens the jaw and lights the cornea separately. The eyes catch light and the lower face is fuller. The crown parting and slight smile are still stylized. Six views at identical poses and framing in Cycles at 720 × 900 and 14 samples took 75.77 and 81.11 seconds respectively from opening to the last still, with concurrent checks. These times do not measure game performance or isolate the cost of lighting. The steering preview was inspected separately in Workbench at 640 × 800.
+
+**Motion.** The [CMU adult take](#captured-walk) was adapted for 0.372 m nominal steps and 139 steps per minute. Checked all 186 frames at 36 fps, 4.446 m of root travel, 12 landings and 74 consecutive flat-contact pairs. Maximum measured flat tread displacement was 0.0022 mm. The lowest shoe was within 0.094 mm of the floor. The left and right wrists moved 267 and 279 mm fore and aft relative to the hip. Pose sampling took 3.09 seconds offline. Zero detected cardigan/leggings or hand/torso garment intersections across the 62 distinct poses. This check excludes sleeve seams and the interactive start, turn and stop blends.
+
+**Review.** Downloads / Space Dragon Asset Review / Walk / Junior contains the two scenes, six stills, metrics, a launcher and controls. Reopened both files. Compared front and side views during fitting. Tested W, A, camera switch, reset, Escape and restoration of both actions through native Blender events. The steering preview simplifies the strands and eye surfaces. Review proportions and motion separately from facial resemblance. The existing production hold continues. Real-time performance, phone, game export and runtime integration are NOT TESTED.
+
 ## Captured walk
 
 December 31, 2026 · SD-200 · art/people-first above a0bff2d1 · IMPLEMENTED for local review. Owner assessment OPEN. The [first take](#walking-test) and launchers remain intact.
