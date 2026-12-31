@@ -55,7 +55,7 @@ namespace SpaceDragon.FirstContact
             look.Ambient(new Color(.40f, .33f, .27f), new Color(.34f, .26f, .20f), new Color(.26f, .17f, .11f));
             look.Lamp("floor", new Vector3(-2.8f, 1.62f, -2.02f), new Color(1, .70f, .42f), 5.2f, 6, true);
             look.Lamp("side", new Vector3(-6.46f, 1.1f, -2.06f), new Color(1, .70f, .42f), 2.4f, 5, true);
-            look.Lamp("desk", new Vector3(-5.25f, 1.10f, 2.68f), new Color(1, .72f, .45f), 2.0f, 4, true);
+            look.Lamp("desk", new Vector3(-6.15f, 1.82f, 2.62f), new Color(1, .72f, .45f), 2.0f, 4, true);
             look.Lamp("screen", new Vector3(-4, 1.40f, 2.55f), new Color(.5f, .72f, 1), 1.6f, 5.2f, true);
             }
             for (int i = 0; i < 5; i++) cast.all[i].root.SetPositionAndRotation(new Vector3(-5.4f + i * .62f, .097f, -.35f), Quaternion.Euler(0, 20, 0));

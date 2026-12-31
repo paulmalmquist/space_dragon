@@ -110,7 +110,7 @@ namespace SpaceDragon.FirstContact
             faces = 0;
             look.Lamp("floor", new Vector3(-2.8f, 1.62f, -2.02f), new Color(1, .70f, .42f), 5.2f * level, 6, true);
             look.Lamp("side", new Vector3(-6.46f, 1.1f, -2.06f), new Color(1, .70f, .42f), 2.4f * level, 5, true);
-            look.Lamp("desk", new Vector3(-5.25f, 1.10f, 2.68f), new Color(1, .72f, .45f), 2.0f * level, 4, true);   // the lamp on the TV console
+            look.Lamp("desk", new Vector3(-6.15f, 1.82f, 2.62f), new Color(1, .72f, .45f), 2.0f * level, 4, true);   // the small lamp on the left toy shelf
             look.Lamp("fill", new Vector3(-2.2f, 2.2f, .9f), new Color(1, .82f, .62f), 1.5f * level, 6, true);
             room.Glow(Color.Lerp(new Color(.030f, .040f, .070f), Color.white, level));
         }
