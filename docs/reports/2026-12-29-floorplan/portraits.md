@@ -2,6 +2,15 @@
 
 December 31, 2026 · art/people-first above 2f273dfa · [Direction](../../decisions/2026-12-30-people-first.md) · [Prior study](people-first.md)
 
+## Phone review
+
+December 31, 2026 · SD-200 above e446d181. The Windows shortcut and 127.0.0.1 helper target the PC. No public, LAN or cloud access enabled.
+
+* The private Phone directory has one portrait-format overview and five individual review sheets laid out from the checked WebGL renders. The views use the existing ten Natural GLBs. Geometry and clothing are unchanged.
+* OpenUSD 26.3 repackaged those assets as self-contained USDZ files for Quick Look. Checked source hashes, geometry counts, ZIP integrity, dependency closure and reopening. All ten passed the OpenUSD ARKit compliance checker without errors, failed checks or warnings after encoding the tangent normal strength in each normal map. The private register SHA-256 is `eb8f51176f8a23574f77dece2302443c62272a3695fef639add4ffafbf6c3c14`. Material conversion approximates vertex tint on textured surfaces. The GLBs remain authoritative.
+* A separate touch viewer was tested locally with intercepted file responses in Edge at 390 × 844, 740 × 360 and 320 × 568. It initially requested no GLBs. Touch drag, pinch, full body, outfit change and still fallback were exercised. No hosting or outside delivery. Native appearance and physical phone access are NOT TESTED.
+* The owner's private delivery choice is OPEN. Do not upload or share these likenesses by default. The hold on production remains in effect.
+
 ## Natural smiles
 
 December 31, 2026 · art/people-first above a6875215 · IMPLEMENTED and locally VERIFIED for static inspection. Owner review OPEN. Game work, videos and release remain on HOLD.
