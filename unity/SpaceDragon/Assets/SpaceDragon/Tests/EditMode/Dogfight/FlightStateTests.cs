@@ -23,6 +23,76 @@ namespace SpaceDragon.Dogfight.Tests
             Assert.That(flight.Rotation.x * flight.Rotation.x + flight.Rotation.y * flight.Rotation.y + flight.Rotation.z * flight.Rotation.z + flight.Rotation.w * flight.Rotation.w, Is.EqualTo(1).Within(.00001));
         }
 
+        [TestCase(30)] [TestCase(60)] [TestCase(144)]
+        public void OscarStopsAlongTheActualDriftAndIntegratesThePartialLastStep(int fps)
+        {
+            var flight = new FlightState();
+            Advance(flight, .55f, new FlightInput(new Vector2(1, .3f), boost: true));
+            Vector3 start = flight.Position;
+            Vector3 drift = flight.Velocity;
+            float cruise = flight.CruiseSpeed;
+            float dt = 1f / fps;
+            bool stopped = false;
+            for (int frame = 0; frame < fps * 2 && !stopped; frame++)
+            {
+                Vector3 previousPosition = flight.Position;
+                Vector3 previousVelocity = flight.Velocity;
+                flight.Tick(dt, default);
+                stopped = flight.BrakeToHold(dt, previousPosition, previousVelocity);
+            }
+
+            Assert.That(stopped, Is.True);
+            Vector3 expectedStop = start + drift * (drift.magnitude / (2 * 64));
+            Assert.That(Vector3.Distance(flight.Position, expectedStop), Is.LessThan(.002f));
+            Assert.That(flight.Velocity, Is.EqualTo(Vector3.zero));
+            Assert.That(flight.CruiseSpeed, Is.EqualTo(cruise));
+            Assert.That(flight.Boosting, Is.False);
+            flight.Tick(dt, new FlightInput(new Vector2(-1, 0)));
+            Assert.That(flight.Speed, Is.GreaterThan(0));
+            Assert.That(flight.YawRate, Is.LessThan(0));
+        }
+
+        [TestCase(-12, 0)] [TestCase(12, 12)]
+        public void OrbitalClearanceRemovesOnlyInwardVelocity(float radialSpeed, float expectedRadialSpeed)
+        {
+            var flight = new FlightState();
+            Vector3 drift = new Vector3(radialSpeed, 3, 18);
+            flight.ResolveContact(new Vector3(699, 0, 0), drift);
+            Quaternion attitude = flight.Rotation;
+
+            flight.KeepOrbitalClearance(Vector3.zero, 700);
+
+            var expected = new Vector3(expectedRadialSpeed, 3, 18);
+            Assert.That(flight.Position.x, Is.EqualTo(700.01f).Within(.001f));
+            Assert.That(Vector3.Distance(flight.Velocity, expected), Is.LessThan(.001f));
+            Assert.That(flight.Speed, Is.EqualTo(expected.magnitude).Within(.001f));
+            Assert.That(flight.Rotation, Is.EqualTo(attitude));
+        }
+
+        [Test]
+        public void OrbitalClearanceKeepsTheShipOutsideAtTheCenterAndDoesNotCancelARoll()
+        {
+            var flight = new FlightState();
+            flight.SetHelmPose(Vector3.zero, Quaternion.identity, 54);
+            flight.KeepOrbitalClearance(Vector3.zero, 700);
+            Assert.That(flight.Position.magnitude, Is.EqualTo(700.01f).Within(.001f));
+
+            flight.SetHelmPose(new Vector3(698, 0, 0), Quaternion.identity, 54);
+            Assert.That(flight.RequestRoll(-1), Is.True);
+            flight.Tick(.1f, default);
+            var angle = flight.RollAngle;
+            var offset = flight.RollOffset;
+            float energy = flight.EvasionEnergy;
+            flight.KeepOrbitalClearance(Vector3.zero, 700);
+            Assert.That(flight.Position.magnitude, Is.EqualTo(700.01f).Within(.001f));
+            Assert.That(flight.RollActive, Is.True);
+            Assert.That(flight.RollAngle, Is.EqualTo(angle));
+            Assert.That(flight.RollOffset, Is.EqualTo(offset));
+            Assert.That(flight.EvasionEnergy, Is.EqualTo(energy));
+            Advance(flight, 1.4f);
+            Assert.That(flight.RollsCompleted, Is.EqualTo(1));
+        }
+
         [TestCase(-1, false)] [TestCase(1, false)]
         [TestCase(-1, true)] [TestCase(1, true)]
         public void IndependentBankLeavesSteeringPathSpeedAndResourcesExactlyUnchanged(int direction, bool heldBreak)

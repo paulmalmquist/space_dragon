@@ -62,6 +62,7 @@ Newest last. Keep each entry here until the log identifies the successful build 
 | December 29 | WAYPOINT · [DF-23](../reports/2026-12-29-racer-deck/README.md). Keep the racer deck in view longer and show its latch cue while the boarding tether pulls. | Windows x64 (Dogfight racer route) | Waiting |
 | December 29 | BEARING · [DF-16](../reports/2026-12-29-hatch-view/README.md). Keep the suited flyer and open hatch together in frame. Point to the hatch on the way back. | Windows x64 (Dogfight boarding route) | Waiting |
 | December 30 | TRANSMIT · [SD-197](../reports/2026-12-30-oscar-helm/README.md). Tap R3 to change views, hold to speak and use R3 + B to cancel. A manual roll takes back the helm. | Windows x64 (Dogfight cockpit) | Waiting |
+| December 31 | RETROJET · [SD-197, DF-04](../reports/2026-12-31-oscar-retrojet/README.md). Full stop follows Oscar's drift with retro jets and brake audio. Orbital grazes keep sideways motion. | Windows x64 (Dogfight cockpit) | Waiting |
 
 Already built, so not waiting: NEBULA steering and the ECHO sound mix (Windows #4, filmed) and QUASAR's walk meter (an outside-Unity tool). QUASAR's street props are now listed above, since four won their vote.
 
@@ -567,3 +568,5 @@ The kit is still off, so nothing a player sees changed: no new code word (DAYSTA
 **December 29 · BEARING · DF-16.** At 60 Hz the whole open rim stayed inside the aim margin in 94 of 98 sampled departure and return frames, up from 22. The suit pivot stayed inside, and a cyan marker now points home until the suit closes on the bay. These are managed projection checks. The matched Windows capture still needs a rebuild. [Receipt](../reports/2026-12-29-hatch-view/README.md).
 
 **December 30 · TRANSMIT · SD-197.** One R3 press could leave the seat before Oscar heard a request. R3 now switches on a tap and talks on a hold. The cancel chord consumes the brake button through release. A requested manual roll takes back the helm before starting. Seven controller cases were added to the 702 existing Dogfight tests. This change uses the existing cockpit and audio cues. [Receipt](../reports/2026-12-30-oscar-helm/README.md).
+
+**December 31 · RETROJET · SD-197, DF-04.** Full stop and hover now brake along the ship's drift and use the existing retro jets and sound. The orbital boundary removes inward motion while preserving the skim and the ship's attitude. Managed comparisons and Windows capture details are in the [receipt](../reports/2026-12-31-oscar-retrojet/README.md).

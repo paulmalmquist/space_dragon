@@ -189,6 +189,40 @@ namespace SpaceDragon.Dogfight
             Rotation = heading;
         }
 
+        internal bool BrakeToHold(float dt, Vector3 previousPosition, Vector3 previousVelocity)
+        {
+            const float deceleration = 64;
+            float speed = previousVelocity.magnitude;
+            float slowed = Mathf.MoveTowards(speed, 0, dt * deceleration);
+            Vector3 nextVelocity = slowed > 0 ? previousVelocity * (slowed / speed) : Vector3.zero;
+            // Integrate only the moving part of the last step. The ship brakes
+            // on its existing line of travel even when its nose is turning.
+            float movingTime = Mathf.Min(dt, speed / deceleration);
+            Position = previousPosition + (previousVelocity + nextVelocity) * (.5f * movingTime);
+            Velocity = cruiseVelocity = nextVelocity;
+            Speed = slowed;
+            YawRate = PitchRate = Bank = bankVelocity = 0;
+            return slowed == 0;
+        }
+
+        internal void KeepOrbitalClearance(Vector3 center, float radius)
+        {
+            float clearance = radius + .01f;
+            Vector3 offset = Position - center;
+            if (offset.sqrMagnitude >= clearance * clearance) return;
+            Vector3 outward = offset.sqrMagnitude > Epsilon ? offset.normalized : -Forward;
+            Position = center + outward * clearance;
+            // Never redirect the tangent along the nose. Preserve outward
+            // motion, attitude, steering response and any paid maneuver.
+            float inward = Vector3.Dot(cruiseVelocity, outward);
+            if (inward < 0)
+            {
+                cruiseVelocity -= outward * inward;
+                Speed = cruiseVelocity.magnitude;
+            }
+            Velocity -= outward * Mathf.Min(0, Vector3.Dot(Velocity, outward));
+        }
+
         public void FoldForward()
         {
             Position += Forward * 2400;

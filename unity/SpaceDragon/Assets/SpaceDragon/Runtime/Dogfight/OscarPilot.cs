@@ -14,22 +14,11 @@ namespace SpaceDragon.Dogfight
         int before;
         bool Threatened => !trial && (AliveEnemies > 0 || !Won);
         bool PortAvailable => trial || orbital;
+        bool OscarBraking => Flight.Speed > 0 && helm != null &&
+            (helm.Active.Action == A.Stop || helm.Active.Action == A.Hover);
         string SavedLog;
         string Place => helm.Memory.Current;
         string PlanetName => OscarWorlds.Find(Place).Name;
-
-        void KeepOrbitalClearance()
-        {
-            // These are orbital destinations. Skim the limb rather than falling
-            // through the shell while a surface level is unavailable.
-            Vector3 offset = Flight.Position - oscarPlanet;
-            if (offset.sqrMagnitude >= 700*700) return;
-            Vector3 outward = offset.normalized;
-            // Reject only inward motion. Preserve attitude through roll, leveling,
-            // loops and charging. Steering away must give control back immediately.
-            Vector3 tangent = Vector3.ProjectOnPlane(Flight.Velocity, outward);
-            Flight.SetHelmPose(oscarPlanet + outward*700.01f,Flight.Rotation,tangent.magnitude);
-        }
 
         void SetPort()
         {
@@ -225,7 +214,7 @@ namespace SpaceDragon.Dogfight
 
         // Called once per physics substep. Native maneuvers still pay the native
         // energy/cooldown and only complete on the simulation's own counters.
-        void HelmPhysics(float dt, Vector3 prior, float speed)
+        void HelmPhysics(float dt, Vector3 prior, Vector3 priorVelocity)
         {
             if (helm == null) return;
             helm.Step(dt,alignComplete,Threatened);
@@ -268,9 +257,7 @@ namespace SpaceDragon.Dogfight
                     }
                     return;
                 case A.Stop: case A.Hover:
-                    float slowed = Mathf.MoveTowards(speed,0,dt*64);
-                    Flight.SetHelmPose(prior+Flight.Forward*(slowed*dt),Flight.Rotation,slowed);
-                    if (slowed <= 0) { holding=true; helm.Finish("Holding here."); }
+                    if (Flight.BrakeToHold(dt, prior, priorVelocity)) { holding=true; helm.Finish("Holding here."); }
                     return;
                 case A.Land: case A.TakeOff: case A.Landmark: case A.Objective:
                     Vector3 pos = Vector3.Lerp(maneuverStart,helmTarget,u);
