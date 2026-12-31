@@ -15,7 +15,7 @@ These are installs, an account and licence terms, so they are Paul's. If any is 
 1. Daz Studio installed and signed in to his Daz account, with the free **Genesis 9 Starter Essentials** in his library.
 2. Optional, for route C2 only: Blender with the Diffeomorphic add-on, as in his tutorial.
 3. His decision that a local test without the $50 Interactive License is fine.
-4. Optional and probably better for faces: an **ActorCore** account with the six free scanned people redeemed (`https://actorcore.reallusion.com/campaigns/askNK/default.html`). Their actorSCAN people have 60 face shapes including Apple's ARKit set. If Paul has done this, download one in a Unity or FBX format into `RealSlice/Imported/People/actorcore/` and treat it like the Daz person in D and E (`-benchLabel close-six-actorcore`). If the download needs iClone or Character Creator, stop that part and say so. Nothing from Daz is shipped or committed in this prompt.
+4. ActorCore's scanned people have their own prompt, [33](33-actorcore-people-on-the-lenovo.md). If it has run, compare the Daz person with its results too.
 
 ## B. Licences
 
@@ -36,4 +36,4 @@ Daz files stay on the Lenovo, in `unity/SpaceDragon/Assets/SpaceDragon/RealSlice
 
 ## E. Report
 
-`docs/reports/2026-12-31-genesis/README.md` on `lenovo/results`: the frame table next to prompt 30's `slice` and `slice-person` rows, the three close-up runs, the counts from C3, the stills, and three yes-or-no lines: **Does the Daz or ActorCore person look more real than the Renderpeople scan? Do its face shapes work in Unity? Do six of them up close, with full hair, hold 60 fps at 1080p (and with STP at 0.67 scale)?** Remove `SD_REAL_SLICE` when done. Nothing in the game changes.
+`docs/reports/2026-12-31-genesis/README.md` on `lenovo/results`: the frame table next to prompt 30's `slice` and `slice-person` rows, the three close-up runs, the counts from C3, the stills, and three yes-or-no lines: **Does the Daz person look more real than the Renderpeople scan (and the ActorCore people, if prompt 33 ran)? Do its face shapes work in Unity? Do six of them up close, with full hair, hold 60 fps at 1080p (and with STP at 0.67 scale)?** Remove `SD_REAL_SLICE` when done. Nothing in the game changes.

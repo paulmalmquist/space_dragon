@@ -515,6 +515,7 @@ namespace SpaceDragon.RealSlice.Editor
                 go.transform.localPosition = new Vector3(-2.6f + n * 1.4f, Lawn, 13.2f - n * .6f);
                 go.transform.localRotation = Quaternion.Euler(0, 195f - n * 20f, 0);
                 foreach (var animator in go.GetComponentsInChildren<Animator>()) animator.enabled = false;
+                go.AddComponent<RealSliceFaceTest>();
                 Debug.Log($"SPACE_DRAGON_REAL_SLICE person {path}");
                 if (++n == 3) break;
             }
@@ -531,6 +532,8 @@ namespace SpaceDragon.RealSlice.Editor
         static void CloseUpGroup(Transform world)
         {
             string folder = Imported + "/People";
+            string only = Environment.GetEnvironmentVariable("SD_SLICE_PERSON"); // a folder name under People, optional
+            if (!string.IsNullOrEmpty(only)) folder += "/" + only;
             GameObject src = null;
             if (AssetDatabase.IsValidFolder(folder))
                 foreach (string guid in AssetDatabase.FindAssets("t:GameObject", new[] { folder }))
@@ -548,6 +551,7 @@ namespace SpaceDragon.RealSlice.Editor
                 go.transform.localPosition = GroupCentre + new Vector3(Mathf.Sin(a) * 1.6f, 0, Mathf.Cos(a) * 1.6f);
                 go.transform.localRotation = Quaternion.LookRotation(new Vector3(-Mathf.Sin(a), 0, -Mathf.Cos(a)));
                 foreach (var animator in go.GetComponentsInChildren<Animator>()) animator.enabled = false;
+                go.AddComponent<RealSliceFaceTest>();
             }
             Debug.Log("SPACE_DRAGON_REAL_SLICE close-up group of 6 from " + AssetDatabase.GetAssetPath(src));
         }
