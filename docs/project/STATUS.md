@@ -1,5 +1,7 @@
 # Current project state
 
+**December 31 · SD-200 · HOLD.** [Ten portrait studies](../reports/2026-12-29-floorplan/portraits.md) are ready for local 3D inspection. Use the Space Dragon Family 3D desktop shortcut. Both girls share the same face, with different hairstyles. Likeness, clothing and suits remain unapproved.
+
 **December 30 · SD-200 · HOLD.** [People first](../decisions/2026-12-30-people-first.md) supersedes earlier integration and filming plans. HORIZON is historical. No gameplay, builds or videos. The [ten model studies](../reports/2026-12-29-floorplan/people-first.md) await owner review in the local family viewer. No production artwork has passed this review.
 
 **December 30, 2026 · SD-199.** [HORIZON](../reports/2026-12-29-floorplan/horizon.md) is the combined local Windows review build. Start with its offline playlist for the full first chapter, Day 2, town, boarding, combat, Oscar and movement labs. It includes Silk and the restored cabin and jump scenery. Owner review is open.

@@ -4,6 +4,17 @@ Write below in whatever order it occurs to you. Plain text is enough. You can al
 
 ## New thoughts
 
+### December 31, 2026 — SD-200 · Private portrait follow-up
+
+> Use those to get the likeness close but mainly more human.
+> Also the 3d viewer just opens as code file not interactive
+
+> its ok make the same face 2 and use pigtails to distinguish
+
+> Are you using tripo for help
+
+CONFIRMED · Local 3D asset review only. Prioritize natural features. Use one face for both girls and distinguish by hairstyle. Retain the existing Tripo wardrobe and use local fitting. The nine supplied references are private. [Review receipt](../docs/reports/2026-12-29-floorplan/portraits.md). No identity assignment across references, approval, game work, filming or external uploads.
+
 ### December 30, 2026 — SD-200 · People, archive and asset review
 
 > Ok I watched them.

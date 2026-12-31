@@ -4,6 +4,8 @@ December 30, 2026 · SD-200 · CONFIRMED by Paul after the [HORIZON review](../r
 
 ## What changes now
 
+**December 31 clarification.** Paul supplied new references for local likeness work, prioritizing human appearance. One face can serve both girls, with pigtails on one to tell them apart. This supersedes any expectation of distinct face shapes for this study. Use the photos only for private review. The other SD-200 holds remain in force.
+
 Pause gameplay work, Unity builds and videos. Paul wants to see and decide on real 3D assets first. Begin with Paul, Maria, Luke, Luna and Lyla, each in daily clothing and with their suit. A usable mesh, a likeness decision and an outfit decision are separate. A successful file check does not grant any of those approvals. Keep models local and track the exact revision of each decision. No new reference, upload, spending or publication authority is implied.
 
 Inspect faces, skin, hair, eyes, mouths, proportions, hands, seams, materials and silhouettes in neutral light and at close range. Use age 5½ for Luke. Check personal features, the collar against the jaw, wrist and glove fit and how distinct each suit reads. Lyla’s color is OPEN. Do not substitute stock people or undetailed proxies to fill an approval slot.

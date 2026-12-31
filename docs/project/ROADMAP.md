@@ -1,5 +1,7 @@
 # What comes next
 
+**December 31 · SD-200.** Compare the [private portrait fits](../reports/2026-12-29-floorplan/portraits.md) against the previous studies and review the silhouettes in both outfits. Face, suit and game approvals remain separate.
+
 **SD-200 · Current priority.** [Review the family](../decisions/2026-12-30-people-first.md) in clothes and in suits before any game work. Inspect actual assets for the entire drive, The Hum and Dogfight. After the hold is lifted, start the solo ability arena with Luke. The old parent pairings and simultaneous family takeoff are retired.
 
 **SD-199 · Review HORIZON.** Collect [time-stamped feedback](../reports/2026-12-29-floorplan/horizon.md) across the combined Windows build, particularly hand contact, cabin repairs, boarding returns and cockpit visibility. Before release, retest a fresh Unity export, uninterrupted manual play, input devices and live frame times.

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Space Dragon · Family models</title>
+<link rel="icon" href="data:,"><title>Space Dragon · Family models</title>
 <style>
 *{box-sizing:border-box}body{--ink:#192735;--edge:#c8d1d5;--copper:#a54b25;margin:0;font:15px/1.48 'Segoe UI',system-ui,sans-serif;color:var(--ink);background:#fffefb}
 button,a{font:inherit;color:inherit;touch-action:manipulation}button{cursor:pointer;border:none;background:none;white-space:nowrap;font-weight:540}
@@ -44,9 +44,9 @@ footer a:hover{text-decoration:underline}
 #hint{padding:7px 11px;color:#304958;border-radius:7px;background:#f8faf9cc;font-size:13px;pointer-events:none}
 @media(max-width:880px){#hint{display:none}.bar{justify-content:flex-end}.brand span{font-size:14px}}
 @media(max-width:700px){header{height:52px;padding:0 15px}.brand{font-size:11px;gap:9px}.brand svg{width:28px}.brand span{display:none}.badge{font-size:10px}
-nav{height:48px;gap:0;justify-content:space-evenly}nav button{font-size:15px}
+nav{height:48px;gap:0;justify-content:space-evenly}nav button{font-size:clamp(11px,3.45vw,15px);padding:3px 4px 0}
 main{display:block;height:auto}#studio{height:54dvh;min-height:345px}.bar{top:10px;right:10px}.tools button,.controls button{font-size:13px;padding:6px 9px}.controls{bottom:12px}
-aside{width:auto;overflow:visible;display:grid;grid-template-columns:1fr 1fr;align-content:start;align-items:center;gap:3px 8px;padding:20px}aside>*{grid-column:1/-1}h1{font-size:39px;grid-column:1;margin:2px 0 5px}.switch{grid-column:2;grid-row:2;margin:0;font-size:14px}.switch button{line-height:32px}#which{font-size:14px;margin-bottom:9px}.line{margin:4px 0 15px}.line button{min-height:38px}}
+aside{width:auto;overflow:visible;display:grid;grid-template-columns:1fr 1fr;align-content:start;align-items:center;gap:3px 8px;padding:20px}aside>*{grid-column:1/-1}h1{font-size:clamp(25px,7vw,39px);grid-column:1;margin:2px 0 5px}.switch{grid-column:2;grid-row:2;margin:0;font-size:14px}.switch button{line-height:32px}#which{font-size:14px;margin-bottom:9px}.line{margin:4px 0 15px}.line button{min-height:38px}}
 button[aria-pressed=true]:hover{background:#172c3d;color:#fff}
 nav button[aria-pressed=true]:hover,.switch button[aria-pressed=true]:hover{color:#a54b25;background:#fff}
 .vers{display:flex;align-items:center;justify-content:space-between;gap:10px}
@@ -67,17 +67,17 @@ dialog button{font-size:14px;border:1px solid #acbcc4;border-radius:5px;padding:
 <nav aria-label="Choose a person"><button data-name="Luke">Luke</button><button data-name="Paul">Paul</button><button data-name="Maria">Maria</button><button data-name="Luna">Luna</button><button data-name="Lyla">Lyla</button></nav>
 <main>
 <section id="studio" aria-label="3D inspection">
- <div class="bar"><span id="hint">Drag to turn · Scroll to zoom · Right-drag to move</span><div class="tools"><button id="light">Side light</button><button id="wire">Wireframe</button><button id="reset">Reset</button></div></div>
+ <div class="bar"><span id="hint">Drag to turn · Scroll or pinch to zoom · Right-drag to move</span><div class="tools"><button id="light">Side light</button><button id="wire">Wireframe</button><button id="reset">Reset</button></div></div>
  <div class="controls" aria-label="Viewing angle"><button data-angle="0">Front</button><button data-angle="37">¾ view</button><button data-angle="90">Profile</button><button data-angle="180">Back</button></div>
  <div id="loading">Opening local models…</div>
 </section>
 <aside>
- <div class="vers"><span id="revision" class="label">Detail study</span><button id="switchVersion">See original</button></div>
+ <div class="vers"><span id="revision" class="label">Portrait study</span><button id="switchVersion">See previous</button></div>
  <h1 id="person">Luke</h1><div id="which">Everyday clothes</div>
  <div class="switch"><button data-look="Everyday">Everyday</button><button data-look="Suit">Suit</button></div>
  <div class="label">Inspect</div><div class="line"><button data-view="Full">Full body</button><button data-view="Face">Face</button><button data-view="Hands">Hand</button></div>
  <section id="details"><div class="label warning">Needs review</div><p id="prompt"></p>
- <p class="note">Text-based models. The study adds 3D hair, brows and lashes to the original faces. Likeness and suit design still need separate approval.</p></section>
+ <p class="note">Private, static 3D models. Check the face and outfit separately. The smiles are fixed for this review.</p></section>
  <footer><span id="decisionState"></span><a id="source">Download model ↓</a><span id="meta"></span><span id="stamp">SHA-256 · <span id="finger"></span></span></footer>
 </aside>
 </main>

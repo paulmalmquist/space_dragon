@@ -7,7 +7,7 @@ const studio = $('studio'), scene = new THREE.Scene()
 const renderer = new THREE.WebGLRenderer({alpha:true,antialias:true,preserveDrawingBuffer:true})
 renderer.setPixelRatio(Math.min(2,Math.max(1.45,window.devicePixelRatio)))
 renderer.toneMapping=THREE.ACESFilmicToneMapping
-renderer.toneMappingExposure=1.015
+renderer.toneMappingExposure=.94
 renderer.outputColorSpace=THREE.SRGBColorSpace
 studio.prepend(renderer.domElement)
 const camera=new THREE.PerspectiveCamera(22,1,.008,50)
@@ -20,6 +20,7 @@ controls.screenSpacePanning=true
 controls.maxPolarAngle=Math.PI*.92
 controls.minPolarAngle=.08*Math.PI
 controls.addEventListener('change',render)
+controls.addEventListener('start',()=>setActive('data-angle',''))
 const pmrem=new THREE.PMREMGenerator(renderer)
 const env=new RoomEnvironment()
 scene.environment=pmrem.fromScene(env,.045).texture
@@ -44,13 +45,15 @@ brush.fillRect(0,0,256,256)
 const pad=new THREE.Mesh(new THREE.PlaneGeometry(1,1),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(canvas),transparent:true,opacity:.93,depthWrite:false,toneMapped:false}))
 pad.rotation.x=-Math.PI/2
 scene.add(pad)
+const label=name=>window.labels?.[name]||name
+for (const button of document.querySelectorAll('[data-name]')) button.textContent=label(button.dataset.name)
 const names=['Luke','Paul','Maria','Luna','Lyla'], options=['Everyday','Suit']
 const parameters=new URLSearchParams(location.hash.slice(1))
 const known=(array,value,fallback)=>array.includes(value)?value:fallback
 let person=known(names,parameters.get('person'),'Luke'),style=known(options,parameters.get('look'),'Everyday')
 let view=known(['Full','Face','Hands'],parameters.get('view'),'Face')
 let angle=Number(parameters.get('angle')||0),wire=false,side=false
-let object,box,head,keyId,version=0
+let object,box,head,keyId,version=0,downloadUrl
 let revision=parameters.get('version')==='original'?'original':'study'
 const loader=new GLTFLoader()
 const setActive=(attr,n)=>document.querySelectorAll('['+attr+']').forEach(b=>b.setAttribute('aria-pressed',String(b.getAttribute(attr)===String(n))))
@@ -64,7 +67,7 @@ function focus(){
   head.getCenter(target)
   const h=head.getSize(new THREE.Vector3())
   if(person==='Maria')h.y*=.78
-  target.y=box.max.y-h.y*.61
+  target.y=box.max.y-h.y*.58
   target.z=(head.min.z+head.max.z)/2
   height=Math.max(h.y*1.53,h.x*1.23/camera.aspect)
  }else if(view==='Hands'){
@@ -128,20 +131,24 @@ async function load(){
  clear()
  keyId=person.toLowerCase()+'-'+style.toLowerCase()
  const modelKey=(revision==='study'?'study-':'')+keyId
- $('revision').textContent=revision==='study'?'Detail study':'Original'
- $('switchVersion').textContent=revision==='study'?'See original':'See study'
+ $('revision').textContent=revision==='study'?'Portrait study':'Previous model'
+ $('switchVersion').textContent=revision==='study'?'See previous':'See portrait'
  $('switchVersion').setAttribute('aria-pressed',String(revision==='original'))
  const info=window.inspection[modelKey]
+ if(downloadUrl)URL.revokeObjectURL(downloadUrl)
+ $('source').removeAttribute('href')
+ $('source').hidden=true
+ delete studio.dataset.loaded
+ delete studio.dataset.version
  setActive('data-name',person)
  setActive('data-look',style)
- $('person').textContent=person
+ $('person').textContent=label(person)
  $('which').textContent=style==='Suit'?'Suit · open face':'Everyday clothes'
- $('prompt').textContent=window.notices[keyId]
+ $('prompt').textContent=revision==='study'?window.notices[keyId]:'Earlier grooming and face study. Return to the portrait to check what changed.'
  $('meta').textContent='Reading model'
- $('source').href=info.path
- $('source').download=modelKey+'.glb'
+ $('source').download=info.path.split('/').pop()
  $('finger').textContent=info.hash.slice(0,12)
- $('loading').textContent='Loading '+person+'…'
+ $('loading').textContent='Loading '+label(person)+'…'
  $('loading').hidden=false
  const tag=document.createElement('script')
  tag.src='./Models/'+modelKey+'.js'
@@ -155,6 +162,9 @@ async function load(){
   const bytes=Uint8Array.fromBase64?Uint8Array.fromBase64(buffer):Uint8Array.from(atob(buffer),c=>c.charCodeAt(0))
   const gltf=await loader.parseAsync(bytes.buffer,'')
   if(request!==version)return
+  downloadUrl=URL.createObjectURL(new Blob([bytes],{type:'model/gltf-binary'}))
+  $('source').href=downloadUrl
+  $('source').hidden=false
   object=gltf.scene
   object.updateMatrixWorld(true)
   box=new THREE.Box3().setFromObject(object,true)
@@ -202,14 +212,14 @@ function showDecision(){
  $('decisionState').textContent=saved[current]?.assessment||'Pending'
 }
 $('review').onclick=()=>{
- $('decisionTitle').textContent=[person,style,revision==='study'?'Study':'Original'].join(' · ')
+ $('decisionTitle').textContent=[label(person),style,revision==='study'?'Study':'Original'].join(' · ')
  $('assessment').value=saved[current]?.assessment||'Pending'
  $('feedback').value=saved[current]?.feedback||''
  $('decision').showModal()
 }
 $('reviewClose').onclick=()=>$('decision').close()
 $('save').onclick=()=>{
- saved[current]={person,style,revision,sha256:current,assessment:$('assessment').value,feedback:$('feedback').value,reviewed:new Date().toISOString()}
+ saved[current]={person:label(person),style,revision,sha256:current,assessment:$('assessment').value,feedback:$('feedback').value,reviewed:new Date().toISOString()}
  try{localStorage.setItem(store,JSON.stringify(saved));$('decision').close()}
  catch{$('stored').textContent='This browser blocked saving. Export your notes before closing.'}
  showDecision()

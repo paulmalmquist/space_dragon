@@ -277,4 +277,6 @@ CONFIRMED · verified for private review · [Owner request](../../ideas/INBOX.md
 
 ## SD-200 · December 30, 2026 · People before gameplay
 
+December 31 · [Local portrait review](../reports/2026-12-29-floorplan/portraits.md) implements the shared face, distinct hairstyles and browser launch. Quality and likeness decisions remain OPEN.
+
 CONFIRMED · in-progress · [Request](../../ideas/INBOX.md) · [Decision](../decisions/2026-12-30-people-first.md) · [Checks](../reports/2026-12-29-floorplan/people-first.md). HORIZON is archived. Launch, Orbit and Relay are withdrawn from active Unity scene generation. Review five people twice, everyday and suited. All asset approvals are OPEN. Retire the simultaneous family takeoff and the parent-assist Arena direction. Player changes, further game work and videos remain on hold.
