@@ -178,7 +178,7 @@ def kitchen_and_beyond(wall,linen,ceil,tile,walnut,walnut2,oak,brass,steel,black
     box('far.stair.base',linen,(x0-12.4)/2,F+.062,zs-.015,4.0,.124,.03)
 def build():
     s=clean()
-    wall=mat('wall','#d9cdb8',.85,tex='painted_plaster_wall',scale=2.4,tint='#efe0c8',bump=.25,sat=.3,val=1.35)
+    wall=mat('wall','#d6d8d7',.85,tex='painted_plaster_wall',scale=2.4,tint='#e9ebea',bump=.25,sat=.08,val=1.35)   # the house's light grey walls (walkthrough)
     linen=mat('trim','#f1ebdf',.45); ceil=mat('ceiling','#f3ede1',.9,tex='white_stucco_02',scale=2.6,tint='#fff6e8',bump=.1,sat=.15,val=1.5)
     walnut=mat('walnut',rough=.42,tex='oak_veneer_01',scale=1.4,tint='#b98a63',bump=.15,rot=90); walnut2=mat('walnut2',rough=.42,tex='oak_veneer_01',scale=1.4,tint='#a5744e',bump=.15)
     oak=mat('oak',rough=.4,tex='oak_veneer_01',scale=1.2,tint='#c99a6d',bump=.12,rot=90)
@@ -210,14 +210,42 @@ def build():
     # --- the playroom's wall: the smaller TV (the stream, the signal and the map play on it), toy shelves either side
     box('tv.back',black,-4,1.44,2.872,1.27,.75,.045,bevel=.008,seg=2); box('tv.glass',screen,-4,1.44,2.848,1.22,.70,.004,bevel=0)
     box('tv.mount',steel,-4,1.44,2.893,.40,.30,.012,bevel=0)
-    box('console',white,-4,F+.24,2.69,1.9,.48,.40,bevel=.01); box('console.top',walnut,-4,F+.495,2.69,1.94,.03,.42,bevel=.006)
-    for e in (-1,0,1): box('console.door',ivory,-4+e*.62,F+.25,2.488,.58,.40,.012,bevel=.004); box('pull',brass,-4+e*.62,F+.36,2.478,.10,.012,.016,bevel=.004)
-    box('console.box',black,-3.55,F+.555,2.70,.30,.06,.24,bevel=.01); box('console.light',mat('ledon','#4dd0ff',.4,emit='#4dd0ff',power=4),-3.42,F+.555,2.578,.03,.006,.004,bevel=0)
-    prop('gamepad',-3.25,F+.51,2.62,160,1.0)
-    # Dad's laptop, open on the console and plugged into the TV: the stream comes from the computer
-    box('laptop.base',steel,-4.55,F+.519,2.62,.34,.016,.23,yaw=12,bevel=.004); box('laptop.keys',black,-4.55,F+.528,2.61,.29,.002,.13,yaw=12,bevel=0)
-    box('laptop.lid',steel,-4.575,F+.635,2.735,.34,.23,.012,yaw=12,tilt=0,pitch=-14,bevel=.004); box('laptop.glass',screen,-4.573,F+.636,2.727,.31,.20,.002,yaw=12,pitch=-14,bevel=0)
-    tube('laptop.cable',black,[(-4.40,F+.52,2.70),(-4.30,F+.50,2.80),(-4.2,.85,2.87),(-4.1,1.15,2.875)],.004)
+    # Under the TV, as in Paul's clip of the room, sent December 29 (kept below the TV's bottom edge, 1.065 m, so the long-lens shots see all of it): no console, the girls' pink play kitchen, toy cars along the
+    # baseboard and a red toy rocket. The TV's cables hang loose below it.
+    for k,dx in enumerate((-.22,.02,.24)):
+        tube('tv.cable',black,[(-4+dx,1.07,2.85),(-4+dx*1.04,.92,2.852),(-4+dx*1.1+.02*(k-1),.76,2.85)],.0045)
+    pink=mat('pink','#efc3cf',.55); blush=mat('blush','#e6a9b9',.55); chalk=mat('chalk','#202224',.9)
+    kx,kz=-4.05,2.70
+    box('kitchen.toy.body',pink,kx,F+.30,kz,.92,.60,.34,bevel=.012,seg=2)
+    box('kitchen.toy.tower',pink,kx-.36,F+.46,kz+.01,.22,.92,.32,bevel=.01,seg=2)
+    box('kitchen.toy.board',chalk,kx-.36,F+.74,kz-.165,.17,.26,.008,bevel=.003)
+    box('kitchen.toy.top',white,kx+.10,F+.61,kz,.70,.025,.34,bevel=.006)
+    for i,(bx,bz) in enumerate(((-.05,-.06),(.20,-.06),(-.05,.08),(.20,.08))): lathe('kitchen.toy.burner',chalk,kx+bx,F+.623,kz+bz,[(0,0),(.05,0),(.05,.006),(0,.007)])
+    box('kitchen.toy.back',pink,kx+.10,F+.785,kz+.15,.70,.33,.03,bevel=.008)
+    box('kitchen.toy.shelf',white,kx+.10,F+.90,kz+.08,.66,.02,.14,bevel=.004)
+    box('kitchen.toy.micro',black,kx+.25,F+.71,kz+.07,.26,.14,.16,bevel=.01)
+    box('kitchen.toy.oven',blush,kx+.10,F+.30,kz-.172,.40,.42,.012,bevel=.006); box('kitchen.toy.window',screen,kx+.10,F+.33,kz-.179,.26,.18,.003,bevel=0)
+    box('kitchen.toy.door',blush,kx-.36,F+.25,kz-.162,.18,.36,.012,bevel=.006)
+    for x in (kx-.30,kx+.10): box('pull',steel,x,F+.52,kz-.18,.10,.012,.016,bevel=.004)
+    prop('wooden_bowl_01',kx-.08,F+.623,kz+.02,0,.55); prop('food_apple_01',kx+.22,F+.623,kz-.02,30,1.0)
+    rc=random.Random(21); cars=[mat('car%d'%i,c,.4,coat=.3) for i,c in enumerate(('#d23a32','#2f6bc4','#f0c419','#2e9a57','#e06a1f','#7d4bb3'))]; tyre=mat('tyre','#151515',.7)
+    for side,(x0,x1) in enumerate(((-5.55,-4.62),(-3.48,-2.75))):
+        x=x0
+        while x<x1:
+            L=rc.uniform(.14,.22); cm=rc.choice(cars); box('toycar',cm,x+L/2,F+.05,2.82,L,.055,.085,bevel=.012,seg=2); box('toycar.top',cm,x+L*.45,F+.095,2.82,L*.5,.04,.075,bevel=.01)
+            for e in (-1,1):
+                for f2 in (-1,1): box('toycar.wheel',tyre,x+L/2+e*L*.32,F+.022,2.82+f2*.045,.04,.044,.014,bevel=.006)
+            x+=L+rc.uniform(.02,.06)
+    red=mat('rocket.red','#d8342b',.35,coat=.4); fin=mat('rocket.fin','#2b5fb0',.4)
+    lathe('rocket.toy',red,-3.42,F,2.40,[(0,0),(.075,0),(.085,.06),(.09,.20),(.075,.30),(.04,.37),(0,.40)])
+    for a in range(3):
+        ang=math.radians(a*120); box('rocket.toy.fin',fin,-3.42+math.cos(ang)*.09,F+.06,2.40+math.sin(ang)*.09,.012,.12,.08,yaw=-a*120,bevel=.004)
+    lathe('rocket.toy.window',mat('rocket.glass','#cfe8f5',.1,coat=1),-3.42,F+.20,2.31,[(0,0),(.032,0),(.032,.004),(0,.005)])
+    # Dad's laptop, open on the play table and plugged into the TV: the stream comes from the computer
+    box('laptop.base',steel,-6.05,F+.523,1.34,.34,.016,.23,yaw=-18,bevel=.004); box('laptop.keys',black,-6.05,F+.532,1.33,.29,.002,.13,yaw=-18,bevel=0)
+    box('laptop.lid',steel,-6.09,F+.639,1.45,.34,.23,.012,yaw=-18,tilt=0,pitch=-14,bevel=.004); box('laptop.glass',screen,-6.088,F+.640,1.442,.31,.20,.002,yaw=-18,pitch=-14,bevel=0)
+    tube('laptop.cable',black,[(-5.93,F+.52,1.50),(-5.80,F+.30,1.62),(-5.4,F+.006,1.95),(-4.6,F+.006,2.82),(-4.35,F+.40,2.875),(-4.25,1.05,2.875)],.004)
+    prop('gamepad',-5.52,F+.515,1.02,40,1.0)
     shelves=[]
     for cx in (-6.15,-1.85):
         shelves+=fit('wooden_display_shelves_01',cx,F,2.70,180,h=1.32)
@@ -240,7 +268,7 @@ def build():
         lathe('lamp.shade',shade,x,y0+h-hs*.35,z,[(r1,0),(r0,hs),(r0-.004,hs),(r1-.004,0)])
         point(x,y0+h+hs*.12,z,(1,.66,.36),power*3.0,.045,'lamp')
     lamp(-2.80,-2.02,F,1.42,.17,.235,.30,46)
-    prop('side_table_01',-6.42,F,-2.02,0,.92); lamp(-6.46,-2.06,F+.505,.40,.10,.155,.20,20); lamp(-5.25,2.68,F+.51,.40,.095,.15,.19,17)
+    prop('side_table_01',-6.42,F,-2.02,0,.92); lamp(-6.46,-2.06,F+.505,.40,.10,.155,.20,20); lamp(-6.15,2.66,F+1.32,.40,.095,.15,.19,17)   # on the toy shelf, now the console is gone
     # moving day: the boxes
     rnd=random.Random(3); random.seed(8); L={k:W+f'label-{k}.png' for k in ('kitchen','books','luke','girls','photos','misc')}
     def carton(x,y,z,yaw,k=1.25,lab=None,side=0,squash=1):

@@ -2395,5 +2395,9 @@ Paul, the space-dragon channel, 9:18 to 9:46 AM ET, with three walkthrough clips
 > I will video again now that we are getting closer
 > I walk from the master bedroom to downstairs. The key difference is walking downstairs reveals the dining room which is connected open style to the main theater room with a big tv. The next is kitchen connected to kids playroom with a smaller tv on the wall which is in between the house playroom and yard
 
+December 29, 8:45 PM ET, with a clip of the room:
+
+> This is the inside of the room we are sitting in that faces the yard
+
 SD-190 · CONFIRMED (the room order in his note; fix the rooms to match the real house, iteratively) · Room sizes and the upstairs read from the clips PROPOSED · [House layout](../docs/plans/HOUSE_LAYOUT.md) · [Prompt 29](../docs/plans/astra/29-house-rooms-on-the-lenovo.md) · Routed: `src/game/home/blueprint.ts`, `ContactPlan.json`, the offline house film, master list FC-10. Next: the Lenovo walks the rebuilt plan; The Hum's one-floor stage gets the same order in its own pass; the three downstairs clips still in Drive.
 

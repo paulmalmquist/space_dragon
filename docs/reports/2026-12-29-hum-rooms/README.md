@@ -2,11 +2,13 @@
 
 December 29, 2026. Chapter one's room set rebuilt from [the house layout](../../plans/HOUSE_LAYOUT.md) in `tools/story/set_room.py` and rebaked with Poly Haven scans (40 samples, 5 bounces; 12.5 minutes on four cores). Each picture is the baked set drawn the way the game draws it: only the baked light, no family, no moving lamps, no screen picture, from the views in [`hum-room-shots.txt`](../../../tools/story/cfg/hum-room-shots.txt). On the Lenovo, `SpaceDragon.exe -storyShots hum-room-shots.txt` takes the same views in Unity ([prompt 29](../../plans/astra/29-house-rooms-on-the-lenovo.md#the-hum-in-the-new-rooms)).
 
+**December 31:** the playroom corrected from stills of Paul's clip of the real room, and every picture here retaken from the new bake with [`view_set.py`](../../../tools/story/view_set.py) (`blender -b -P view_set.py -- room hum-room-shots.txt <folder> 3`): big pale grey and white squares on the TV wall, the pink play kitchen under the TV (kept below its bottom edge so the long-lens shots see the whole screen), toy cars on the baseboard, a red toy rocket, the TV's loose cables, light grey walls and a faded grey-blue rug. Dad's laptop is on the play table and the small lamp on the left toy shelf. The TV and every view are where they were. 11.5 minutes to bake on four cores; `room.sds` 7.6 MB.
+
 | View | What it shows |
 | --- | --- |
 | [title-end](title-end.jpg) | From the glass door: the playroom, the kitchen through the wide opening, the dining room's chandelier beyond |
 | [countdown-all](countdown-all.jpg) | The countdown's wide shot: sofa, rug, Dad's chair, the play table |
-| [countdown-seven](countdown-seven.jpg) | The TV on the grey checked wall, the console with Dad's laptop, toy shelves, the moving boxes |
+| [countdown-seven](countdown-seven.jpg) | The TV on the wall of grey and white squares, the pink play kitchen and toy cars under it, toy shelves, the moving boxes |
 | [signal-tv](signal-tv.jpg) | The signal's long-lens shot of the TV |
 | [faces-in-its-light](faces-in-its-light.jpg) | From the TV toward the sofa |
 | [crash-turn](crash-turn.jpg) | The room turning toward the yard |
