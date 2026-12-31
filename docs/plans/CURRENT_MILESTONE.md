@@ -1,6 +1,6 @@
 # Current milestone
 
-**December 31 / SD-200.** The immediate priority is the [generic walking test](../reports/2026-12-29-floorplan/portraits.md#walking-test). The [specific exception](../decisions/2026-12-30-people-first.md) covers movement in a basic court and one short clip. Keep family references private, defer Paul's portrait, and leave production, gameplay and other filming on hold.
+**December 31 / SD-200.** The immediate priority is the [second courtyard walk](../reports/2026-12-29-floorplan/portraits.md#captured-walk). Review the upper thigh contour, arm swing and landings on the same generic adult. The [specific exception](../decisions/2026-12-30-people-first.md) covers both short walk clips. Keep family references private, defer Paul's portrait, and leave production, gameplay and other filming on hold.
 
 **HOLD · December 30, 2026 · SD-200.** [Asset review replaces gameplay and filming](../decisions/2026-12-30-people-first.md). Inspect and obtain owner approval of the people and their suits first. The historical milestones below do not authorize further gameplay or video work.
 

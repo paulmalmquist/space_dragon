@@ -4,7 +4,7 @@ December 30, 2026 · SD-200 · CONFIRMED by Paul after the [HORIZON review](../r
 
 ## What changes now
 
-**December 31 walking exception.** The [owner's latest direction](../../ideas/INBOX.md#december-31-2026--sd-200--generic-walking-test) makes one generic adult walking in a basic environment the priority. Paul authorized the short walking clip and welcomed existing movement resources. This supersedes the motion and filming hold for this local character review. Town Drive is a possible later test. The family, other game work, publication and spending retain the existing hold.
+**December 31 walking exception.** The [owner's latest direction](../../ideas/INBOX.md#december-31-2026--sd-200--generic-walking-test) makes one generic adult walking in a basic environment the priority. Paul authorized the short walking clip and welcomed existing movement resources. After the first review he requested another short clip using fuller motion capture, with softer landings, more natural arm movement and a refitted hip. His ActorCore account update carries no purchase or upload instruction. This supersedes the motion and filming hold for this local character review. Town Drive is a possible later test. The family, other game work, publication and spending retain the existing hold.
 
 **December 31 clarification.** Paul supplied new references for local likeness work, prioritizing human appearance. One face can serve both girls, with pigtails on one to tell them apart. This supersedes any expectation of distinct face shapes for this study. Use the photos only for private review. The other SD-200 holds remain in force.
 

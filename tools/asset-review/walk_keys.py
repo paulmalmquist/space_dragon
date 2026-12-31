@@ -26,12 +26,12 @@ def clamp(value, limit):
 
 
 class Walk:
-    def __init__(self, x, y, yaw):
+    def __init__(self, x, y, yaw, fps=FPS, period=PERIOD, stride=STRIDE):
         self.x, self.y = clamp(x, LIMIT_X), clamp(y, LIMIT_Y)
         self.yaw = yaw
         self.phase = self.view = 0
         self.weight = 0.
-        self.stride = STRIDE
+        self.fps, self.period, self.stride = fps, period, stride
         self.held = set()
 
     def step(self, seconds):
@@ -41,13 +41,13 @@ class Walk:
         delta = turn * radians(105) * dt
         heading = self.yaw + delta * .5
         self.yaw += delta
-        distance = dt * FPS * self.stride / PERIOD if self.held & WALK else 0.
+        distance = dt * self.fps * self.stride / self.period if self.held & WALK else 0.
         x = clamp(self.x + sin(heading) * distance, LIMIT_X)
         y = clamp(self.y - cos(heading) * distance, LIMIT_Y)
         moved = hypot(x - self.x, y - self.y)
         self.x, self.y = x, y
         # A blocked walker cannot keep stepping through the flagstones.
-        self.phase = (self.phase + moved * PERIOD / self.stride) % PERIOD
+        self.phase = (self.phase + moved * self.period / self.stride) % self.period
         before = self.weight
         self.weight = min(1.,max(0.,before + (6. if moved else -5.)*dt))
         return bool(moved or delta or self.weight != before)
@@ -104,6 +104,9 @@ class VIEW3D_OT_courtyard_walk(bpy.types.Operator):
                 stack.callback(setattr, obj, rotation, getattr(obj, rotation).copy())
             scene.frame_set(1)
             self.spawn = walker.location.x, walker.location.y, walker.rotation_euler.z
+            self.mocap = scene.get('review', '').startswith('Generic Ty in courtyard | CMU')
+            self.profile = (30, 62, 2*1.335) if self.mocap else (FPS, PERIOD, STRIDE)
+            self.floor = walker.location.z
             detach(stack, walker)
             detach(stack, camera)
             self.rig = scene.objects.get('Ty for Genesis 9')
@@ -113,18 +116,21 @@ class VIEW3D_OT_courtyard_walk(bpy.types.Operator):
                 bones = self.rig.pose.bones
                 arms = [b for b in bones if b.name.endswith(('_upperarm','_forearm','_hand'))]
                 first = [b.rotation_quaternion.copy() for b in arms]
-                scene.frame_set(1 + PERIOD//2)
+                if self.mocap:
+                    scene.frame_set(16, subframe=.5)
+                else:
+                    scene.frame_set(1 + PERIOD//2)
                 self.stance = {b.name:q.slerp(b.rotation_quaternion,.5) for b,q in zip(arms,first)}
                 for name in ('l_thigh','r_thigh','l_shin','r_shin','l_foot','r_foot',
                              'l_toes','r_toes','pelvis','spine1','spine2','spine3','spine4',
-                             'neck1','neck2','head'):
+                             'neck1','neck2','head','l_shoulder','r_shoulder'):
                     self.stance[name] = Quaternion()
             stack.callback(setattr, camera.data, "clip_start", camera.data.clip_start)
             self.viewport(context, stack)
             stack.callback(self.area.header_text_set, None)
             self.reset()
             wm = context.window_manager
-            timer = wm.event_timer_add(1 / FPS, window=context.window)
+            timer = wm.event_timer_add(1 / self.walk.fps, window=context.window)
             stack.callback(wm.event_timer_remove, timer)
             self.last_tick = monotonic()
             wm.modal_handler_add(self)
@@ -151,7 +157,7 @@ class VIEW3D_OT_courtyard_walk(bpy.types.Operator):
             bpy.ops.view3d.view_center_camera()
 
     def reset(self):
-        self.walk = Walk(*self.spawn)
+        self.walk = Walk(*self.spawn, *self.profile)
         if self.rig:
             self.walk.stride *= self.rig.matrix_world.to_scale().x
         self.present()
@@ -162,9 +168,11 @@ class VIEW3D_OT_courtyard_walk(bpy.types.Operator):
 
     def present(self):
         w, cam = self.walk, self.camera
-        frame = 1 + int(w.phase + .5) % PERIOD
-        if self.rig or self.scene.frame_current != frame or self.scene.frame_subframe:
-            self.scene.frame_set(frame)
+        frame = 1 + int(w.phase)
+        subframe = w.phase % 1.
+        if self.rig or self.scene.frame_current != frame or self.scene.frame_subframe != subframe:
+            self.scene.frame_set(frame, subframe=subframe)
+        self.walker.location.z = self.floor
         if self.rig and w.weight < 1.:
             t = w.weight*w.weight*(3.-2.*w.weight)
             bones = self.rig.pose.bones
@@ -172,6 +180,8 @@ class VIEW3D_OT_courtyard_walk(bpy.types.Operator):
                 bone = bones[name]
                 bone.rotation_quaternion = idle.slerp(bone.rotation_quaternion,t)
             bones['hip'].location *= t
+            if self.mocap:
+                self.walker.location.z += (1.-t)*.01815*self.rig.scale.x
         self.walker.location.xy = w.x, w.y
         self.walker.rotation_euler.z = w.yaw
         # Use the authored lens and a full-body vertical field of view. Clip
@@ -203,7 +213,7 @@ class VIEW3D_OT_courtyard_walk(bpy.types.Operator):
             elif event.type == 'TIMER':
                 now = monotonic()
                 elapsed = now - self.last_tick
-                if elapsed >= .5 / FPS:
+                if elapsed >= .5 / self.walk.fps:
                     self.last_tick = now
                     if self.walk.step(elapsed):
                         self.present()

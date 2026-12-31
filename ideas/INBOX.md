@@ -16,7 +16,11 @@ Write below in whatever order it occurs to you. Plain text is enough. You can al
 
 > the persons skin is brown everywhere but his face also
 
-[SD-200](../docs/project/IDEA_LEDGER.md#sd-200--december-30-2026--people-before-gameplay) · CONFIRMED · in-progress. Prioritize a generic adult, one interactive court and a short local clip. Reuse suitable motions. Match exposed skin materials. [Walking test](../docs/reports/2026-12-29-floorplan/portraits.md#walking-test). Town Drive is a candidate. Family use remains OPEN.
+> Yes lets try a more complete motion capture pack. Focus on making the walk and arm movement look natural and show me another short clip. the thighs are unnaturally shaped also, theres a concave portion above the thigh. he walks like a robot, planting abruptly on each step
+
+> got an actorcore account
+
+[SD-200](../docs/project/IDEA_LEDGER.md#sd-200--december-30-2026--people-before-gameplay) · CONFIRMED · in-progress. Prioritize a generic adult, one interactive court and two short local clips. Review the [captured walk](../docs/reports/2026-12-29-floorplan/portraits.md#captured-walk) for weight transfer, arms, shoe contact and the upper thigh silhouette. Match exposed skin materials. [Walking test](../docs/reports/2026-12-29-floorplan/portraits.md#walking-test). Town Drive is a candidate. Family use remains OPEN.
 
 ### December 31, 2026 — SD-200 · Eye review
 

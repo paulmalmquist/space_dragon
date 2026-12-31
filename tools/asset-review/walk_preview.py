@@ -82,7 +82,8 @@ if __name__=='__main__':
     dst, png, folder = map(Path,sys.argv[sys.argv.index('--')+1:])
     assert bpy.app.background and not bpy.app.online_access and not bpy.data.filepath
     assert not dst.exists() and not png.exists()
-    bpy.ops.wm.open_mainfile(filepath=str(folder/'Courtyard.blend'),load_ui=False,use_scripts=False)
+    source = folder if folder.is_file() else folder/'Courtyard.blend'
+    bpy.ops.wm.open_mainfile(filepath=str(source.resolve()),load_ui=False,use_scripts=False)
     scene = bpy.context.scene
     assert scene.get('review','').startswith('Generic Ty')
     configure(scene)

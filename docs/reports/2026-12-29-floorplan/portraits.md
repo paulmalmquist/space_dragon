@@ -2,6 +2,24 @@
 
 December 31, 2026 · art/people-first above 2f273dfa · [Direction](../../decisions/2026-12-30-people-first.md) · [Prior study](people-first.md)
 
+## Captured walk
+
+December 31, 2026 · SD-200 · art/people-first above a0bff2d1 · IMPLEMENTED for local review. Owner assessment OPEN. The [first take](#walking-test) and launchers remain intact.
+
+**Review.** Downloads / Space Dragon Asset Review / Walk / Mocap contains Stride.mp4 and the Walk with motion capture shortcut. Start with the front view, check the hands passing the outer seam and use the last two seconds for the side view. The same clothed stock adult crosses 6.41 m of the previous courtyard in a straight line. No family media, Unity changes, builds, paid content, account access or uploads.
+
+**Source.** The [CMU Graphics Lab database](https://mocap.cs.cmu.edu/) supplied subject 08, trial 03, via [Bruce Hahne's MotionBuilder BVH conversion](https://github.com/una-dinosauria/cmu-mocap/tree/master/data/008). Readme credit follows. The data used in this project was obtained from mocap.cs.cmu.edu. The database was created with funding from NSF EIA-0196217. File SHA-256 is 341df8c3b8d99976e8fe320ddc3e1cd764f55ecac3165e69df07ef0e439b5ca5. Compared 02_01, 07_01, 08_03 and 35_01. The 08_03 wrist arcs were fuller and well balanced. No ActorCore file was used.
+
+**Fit.** Discard the T pose, sample world joints at 120 Hz, remove drift, crossfade two captured strides and fit 62 poses to the 236-bone figure. Preserve shoulder motion and delayed elbows and wrists. Rebuild contact using actual sneaker geometry and toe weights. Smooth both knees and the pelvis with a periodic least-squares fit while keeping planted shoes fixed. Alter the leg openings, side seam, cloth cross sections and weight transition under the shirt. First measurements showed eight hand overlaps up to 13.18 mm. Adjust the backward arm path for the clearance check below. The reopened scene passed 62 poses at render subdivision with zero measured hand, shirt or exposed-leg intersections against the shorts and no measured hand intersections against the shirt. The narrowest sampled lateral hand clearance against the shorts was 3.02 mm.
+
+**Local checks.** Run check_stride.py on both Cycles scenes. Reopened and measured all 156 and 155 poses. Count the first strike below 0.5 mm after a swing above 10 mm to separate real steps from low rebounds. Over 12 old and 10 new landings, the largest measured angular speed of the knee across three adjacent intervals fell from 434 to 122 degrees per second. At least 26 of 54 tread vertices within 0.4 mm of the deck in successive frames defines flat contact. The largest horizontal displacement of any tread vertex in those pairs fell from 1.483 mm to 0.003 mm. The new left and right wrists travel 422 and 441 mm relative to the hip along the walking axis. Pose evaluation took 11.40 and 11.23 seconds under CPU contention. These are offline observations on different paths and sample rates, with no live frame-time or visual approval claim.
+
+**Film.** Stride.mp4 is a silent 576 × 720, 30 fps H.264 with 155/155 decoded frames in 5.167 s. SHA-256 is c307fc23611174e062dca675daf644a6fb8ae14fa80c15844bb2fc8108b99dd6. Cycles CPU rendered the sequence at three samples in 446.5 seconds with other checks running. The prior study took about 512 seconds with four samples. This is not a controlled speed comparison. Reviewed frontal, oblique and side stills from the encoded file.
+
+**Scope.** The two repeating strides cover steady walking. The interactive viewer blends rest and steers separately, so turning can slide. Facial expression is fixed. Check clips at normal speed. Blender's simulated W, A, C, R and Esc events passed in an isolated window. Phone hardware and manual input are untested. The earlier game hold remains in force.
+
+**Reproduction.** Use Python with SciPy to run walk_capture.py with 08_03.bvh and a fresh take.json. In Blender 5.2.1 background mode with factory startup, offline mode and automatic scripts disabled, run walk_retarget.py on the prior Courtyard.blend, take.json and a new scene path. Run walk_render.py with that path, a new review directory and a fresh frame directory. Render and encode at 30 fps, H.264 yuv420p with fast start. Use walk_preview.py with Walk.blend, a new PNG and the saved Stride.blend. Run check_garments.py on Stride.blend, a fresh CSV, 62 and 1. Keep inputs and all resulting binary files private.
+
 ## Walking test
 
 December 31, 2026 · SD-200 · [Specific exception](../../decisions/2026-12-30-people-first.md) · IMPLEMENTED and locally checked. Owner review OPEN.

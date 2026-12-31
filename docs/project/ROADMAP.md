@@ -1,6 +1,6 @@
 # What comes next
 
-**December 31 / SD-200.** The immediate priority is the [generic walking test](../reports/2026-12-29-floorplan/portraits.md#walking-test). The [specific exception](../decisions/2026-12-30-people-first.md) covers movement in a basic court and one short clip. Keep family references private, defer Paul's portrait, and leave production, gameplay and other filming on hold.
+**December 31 / SD-200.** The immediate priority is the [second courtyard walk](../reports/2026-12-29-floorplan/portraits.md#captured-walk). Review the upper thigh contour, arm swing and landings on the same generic adult. The [specific exception](../decisions/2026-12-30-people-first.md) covers both short walk clips. Keep family references private, defer Paul's portrait, and leave production, gameplay and other filming on hold.
 
 **December 31 / SD-200.** Follow the [Daz and Blender study](../reports/2026-12-29-floorplan/portraits.md#daz-and-blender) through a single, age-appropriate close-up. Judge the eyes, smile, skin and hairstyle in everyday clothing and in a suit. A stock face supports the separate material and movement studies. Keep the other four faces and game work on hold pending review.
 
