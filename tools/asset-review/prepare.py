@@ -18,16 +18,16 @@ lib = args.modules.resolve(strict=True)
 dest = root / "Models"
 dest.mkdir(exist_ok=True)
 roles = {
-    "luke": ("Check the tousled fringe and whether the smaller smile still feels right for age 5½.",
+    "luke": ("Check the fringe, tooth spacing and smile at age 5½. Try side light.",
              "Check the size of the hands, the shoulder plates and the fit around a young child’s neck."),
-    "paul": ("Look at the mouth corners and cheeks. Press B to compare at the same angle.",
-             "Check the collar, glove articulation and the weight of the engineering armor."),
+    "paul": ("Check the jaw, neck and cheek shading. Press B to compare at the same angle.",
+             "Check the collar, exposed hands and the fit of the chest plates."),
     "maria": ("Check the smile, tooth edges and skin under side light. Turn to inspect the hair against the jaw.",
-              "Check the purple panels and how the neckline and shoulders meet."),
-    "luna": ("Compare the shared face with the pigtail version. Check the ponytail and neckline in profile.",
-             "Check the pink armor, wrist detail and joint clearance."),
-    "lyla": ("Compare the shared face with the high ponytail version. Check how the ties meet the hair.",
-             "Inspect the collar and scan equipment. The suit color is still undecided."),
+              "Turn to see how the hair falls over the shoulder and meets the collar."),
+    "luna": ("Compare the two expressions on the shared face. Check the wisps in profile.",
+             "Check the pink armor and the fit at the elbows, knees and neck."),
+    "lyla": ("Check the opposite smile pull, hairline and balance of the two tails.",
+             "Inspect the collar and shoulder plates. The suit color is still undecided."),
 }
 labels=json.loads(args.labels.read_text(encoding="utf8")) if args.labels else {p.title():p.title() for p in roles}
 assert set(labels)==set(p.title() for p in roles)
@@ -37,7 +37,7 @@ notes = {}
 for person, review in roles.items():
     for description, folder, look in zip(review, ["Everyday", "Suits"], ["everyday", "suit"]):
         key = person + "-" + look
-        variants = ((key, "Refined"), ("study-" + key, "Natural")) if args.labels else ((key,folder), ("study-"+key,"Studies"))
+        variants = ((key, "Natural"), ("study-" + key, "Anatomy")) if args.labels else ((key,folder), ("study-"+key,"Studies"))
         for model, source in variants:
             leaf = key if not args.labels else labels[person.title()].lower().replace(" ","-")+"-"+look
             path = root / source / (leaf + ".glb")

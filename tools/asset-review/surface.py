@@ -113,9 +113,9 @@ def eyes(rgb, lens, role):
     wet = np.zeros(len(rgb))
     for r,dx,dy,seg,gap,upper,lower in lens:
         use = (np.abs(dx)<.45)
-        radius = {'luna':.113,'luke':.111,'paul':.102,'maria':.107}[role]
+        radius = {'luna':.113,'luke':.112,'paul':.101,'maria':.106}[role]
         coords[use] = .5 + np.column_stack((dx[use],-dy[use])) / (radius*8)
-        shade = (.53 + .47*ramp((upper+.006)/.067))*(.79+.21*seg)
+        shade = (.40 + .60*ramp((upper+.006)/.067))*(.79+.21*seg)
         shade *= 1-.14*np.minimum(1,abs(dx)*6)
         # Keep specular response independent of painted highlights.
         rgb += gap[:,None]*(shade[:,None]-rgb)
@@ -217,7 +217,7 @@ def skin(role, new, span, atlas_uv, lens, mask, lips, rgb, out):
     centres[:,0] *= rng.choice([-1,1],size=count)
     d,i = cKDTree(centres).query(new[:,:2])
     size = rng.uniform(.005,.013,count)
-    amount = rng.uniform(.018,.091,count)
+    amount = rng.uniform(.015,.076,count)
     spots = np.exp(-(d/size[i])**2)*amount[i]*strength
     rgb -= spots[:,None]*[.84,1.,.86]
     # Subtle capillary warmth at the cheek and a broken, cool stubble tone
@@ -257,11 +257,13 @@ def add_image(d,b,raw):
 
 
 def finish(d,b,role,details):
-    st,tangent,iris,fibers,roughness = details
+    import anatomy
+    st,tangent,iris,fibers,roughness,scattering,edges,center,span,new,exposed,lens = details
     p,q = d['meshes'][0]['primitives']
     p['attributes'].update(TEXCOORD_0=g.put(d,b,'VEC2',st),TANGENT=g.put(d,b,'VEC4',tangent))
     q['attributes'].update(TEXCOORD_0=g.put(d,b,'VEC2',iris))
     mat = d['materials'][p['material']]
+    p['attributes']['_SCATTER']=g.put(d,b,'VEC4',scattering)
     p['attributes']['TEXCOORD_1']=g.put(d,b,'VEC2',roughness)
     ramp_tex = np.zeros((1,256,3))
     ramp_tex[:,:,0] = 1
@@ -273,6 +275,8 @@ def finish(d,b,role,details):
     d['materials'][q['material']]['pbrMetallicRoughness']['baseColorTexture'] = add_image(d,b,iris_tile(role))
     for groom, name, tone in fibers:
         groom.attach(d,b,name,tone)
+    anatomy.teeth(d,b,edges,center,span,role)
+    anatomy.eyes(d,b,role,new,exposed,lens,center,span)
 
 
 def fibers(role, coords, pos, blend, a):

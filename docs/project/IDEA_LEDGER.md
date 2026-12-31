@@ -277,6 +277,10 @@ CONFIRMED · verified for private review · [Owner request](../../ideas/INBOX.md
 
 ## SD-200 · December 30, 2026 · People before gameplay
 
+December 31 · [Anatomical base](../reports/2026-12-29-floorplan/portraits.md#anatomical-base) · CONFIRMED concerns with skin, gaze and smile, in progress. Negative feedback on the new base. Only Photo 5 received a separate refinement. Vendor options BOOKMARKED. No family approval or purchase.
+
+December 31 · [Layered portraits](../reports/2026-12-29-floorplan/portraits.md#layered-portraits) · CONFIRMED art direction, in progress. Review the eyes, mouths, hair, necklines, proportions and new stances of the ten private studies. The girls share a base face with separate expressions. Approval remains OPEN.
+
 December 31 · [Phone review](../reports/2026-12-29-floorplan/portraits.md#phone-review) · in-progress. Files validated locally. Physical device and private delivery remain OPEN. No visibility change.
 
 December 31 · [Natural smiles](../reports/2026-12-29-floorplan/portraits.md#natural-smiles) · CONFIRMED, in-progress. Ten private models and fixed-view comparison verified. Review the relaxed mouths, revised hair and changes in skin highlights. No approval or permission to resume gameplay, builds or video.

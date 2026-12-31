@@ -4,6 +4,8 @@ import sys
 import numpy as np
 import json
 from scipy.spatial import cKDTree
+from scipy.sparse import coo_matrix
+from scipy.sparse.csgraph import connected_components
 import groom as g
 from eyes import accessor
 # Approximate eye centres and interpupillary distances from the source meshes.
@@ -36,7 +38,29 @@ def verify(path,role):
     def canonical(rows):
         return rows[np.lexsort(rows.T[::-1])]
     iris = canonical(a['POSITION'][eye])
-    hair = []
+    meshes = {m['name']: i for i,m in enumerate(d['meshes'])}
+    transport = a['_SCATTER']
+    assert transport.shape==(len(v),4) and np.isfinite(transport).all()
+    assert 0 <= transport[:,3].min() < .05 and .4 < transport[:,3].max() <= 1
+    part,lens,_ = g.mesh(d,b,meshes['Corneal lens'])
+    ext = d['materials'][part['material']]['extensions']
+    assert ext['KHR_materials_ior']['ior']==1.376
+    assert ext['KHR_materials_transmission']['transmissionFactor']==1.
+    offset = (lens['POSITION']-a['POSITION'][eye])*1000
+    assert np.max(abs(offset[:,:2]))<.001 and 0<offset[:,2].min()<offset[:,2].max()<4
+    assert {'Tear meniscus 1','Tear meniscus 2'} <= meshes.keys()
+    for row in ('Upper crowns','Lower crowns'):
+        if role.lower()=='paul':
+            assert row not in meshes
+            continue
+        _,teeth,faces = g.mesh(d,b,meshes[row])
+        nodes = len(teeth['POSITION'])
+        arcs = np.stack((faces,faces[:,[1,2,0]]),axis=0).reshape(2,-1)
+        graph = coo_matrix((np.ones(arcs.shape[1]),arcs),shape=(nodes,nodes))
+        assert connected_components(graph,directed=False,return_labels=False)==8
+    if path.name.endswith('-suit.glb'):
+        assert 'Neck join' in meshes
+    hair = [canonical(lens['POSITION'])]
     for name in ('Brow hairs','Eyelashes'):
         part, = [m for m in d['meshes'] if m['name']==name]
         att = part['primitives'][0]['attributes']
@@ -46,7 +70,7 @@ def verify(path,role):
         x,y,z = v.T
         zone = (abs(x)<.91)&(y>-1.39)&(y<.50)&(z>-.35)
         assert zone.sum()>1000
-        face = canonical(np.column_stack([a[k][zone] for k in ('POSITION','COLOR_0')]))
+        face = np.unique(a['POSITION'][zone],axis=0)*1000
     assert len(iris)>100 and all(len(item)>100 for item in hair)
     # Facial tessellation varies with the source outfit. Compare local
     # sampling distances in both directions, without assuming matching IDs.
@@ -62,7 +86,7 @@ def verify(path,role):
 
 
 if __name__ == '__main__':
-    dest = Path(sys.argv[1]) / 'Natural'
+    dest = Path(sys.argv[1]) / 'Life'
     labels = json.loads(Path(sys.argv[2]).read_text(encoding='utf8'))
     assert len(labels) == 5
     total = 0
@@ -85,8 +109,14 @@ if __name__ == '__main__':
                       np.round(np.percentile(distances,[95,100]),4))
             if face is not None:
                 if k in shared:
-                    np.testing.assert_allclose(shared[k],face,atol=1e-6,rtol=0)
+                    # Same underlying face with different brow and mouth poses.
+                    variant = np.concatenate([cKDTree(src).query(dst)[0]
+                                              for src,dst in ((shared[k],face),(face,shared[k]))])
+                    print('Expression variation, mm, median / p95 / max',
+                          np.round(np.percentile(variant,[50,95,100]),4))
+                    assert np.median(variant)<.55 and np.percentile(variant,95)<1.8
+                    assert .25<variant.max()<4.
                 else:
                     shared[k] = face
-    print('Checked cornea, brow and lash positions for both outfits and the shared central face.')
+    print('Checked paired irises, lenses, brows and lashes, oral geometry and expression variation.')
     sys.exit(1 if total else 0)

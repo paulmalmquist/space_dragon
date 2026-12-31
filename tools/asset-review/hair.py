@@ -1,6 +1,7 @@
 """Static model groom pass. Call after groom.enhance, before portrait.map_head.
 All measurements below are relative to the existing eyes' horizontal separation.
-Only the Fine strands primitive and its material are replaced.
+Call finish(d,b) after outfit transfer and before portrait.compact(d,b).
+The low forelock and twin tails are fitted to their underlying surfaces.
 """
 import numpy as np
 from scipy.spatial import cKDTree
@@ -191,7 +192,7 @@ def refine(d,b,role):
     _,normal,_,_=project(p,normal)
     uvw=unit(tangent(_flow(role,p),normal))
     sideways=rng.normal(0,.043,(n,1))
-    loose=(rng.random((n,1))<(.112 if role!="paul" else .073))
+    loose=(rng.random((n,1))<(.138 if role!="paul" else .091))
     length=rng.uniform(.41,.87,(n,1))
     length*=np.where(rng.random((n,1))<.12,.65,1.)
     length*={'maria':1.82,'luke':.89,'paul':.82,'luna':1.25,'lyla':1.36}[role]
@@ -247,7 +248,7 @@ def refine(d,b,role):
     norm=unit(np.cross(across,run))
     # Glancing silk highlights move across each lock. Each has its own pitch,
     # and a thin halo strand is released from only a few of them.
-    mainlift=rng.uniform(.019,.057,rngshape)
+    mainlift=rng.uniform(.023,.069,rngshape)
     if role=='paul':mainlift*=1-.60*root[:,None,None]
     curl=rng.normal(0,.022,rngshape)
     phase=theta[valid,None,:]
@@ -263,7 +264,7 @@ def refine(d,b,role):
     for j in range(3):
         loosefiber=loose[valid,None,:] & (j==2)
         move=(j==1)-(j==2)
-        width=rng.uniform(.0032,.0065,rngshape) if not j else rng.uniform(.00112,.0032,rngshape)
+        width=rng.uniform(.00346,.00695,rngshape) if not j else rng.uniform(.00126,.00349,rngshape)
         # Width is the half-width of the ribbon, tapering to a fine tip.
         width*=np.where(loosefiber,.78,1.0)
         width=width*(1-.973*tt**1.68)*(.75+.25*smooth(tt/.17))
@@ -271,7 +272,7 @@ def refine(d,b,role):
         drift=drift+arc*curl*.54+wave*tt*rng.normal(0,.0035 if j==0 else .011,rngshape)
         height=mainlift*arc*(1 if not j else rng.uniform(1.,1.32,rngshape))
         height=height+.008*tt-.0057*(1-tt)
-        height+=loosefiber*(rng.uniform(.028,.095,rngshape)*arc+.035*tt**2)
+        height+=loosefiber*(rng.uniform(.031,.105,rngshape)*arc+.035*tt**2)
         drift+=loosefiber*rng.normal(0,.048,rngshape)*tt**1.53
         if j:
             height+=rng.uniform(.001,.006,rngshape)*smooth(tt/.22)
@@ -284,7 +285,7 @@ def refine(d,b,role):
         # Give both edges a rounded cross-section for softer diffuse/specular response.
         normals2=unit(aim[:,:,None,:]+pair*across[:,:,None,:]*(.30 if not j else .224))
         end=rng.uniform(.94,1.15,rngshape)
-        val=(.64+.41*smooth(tt/.30)+.08*arc)*((1-tt)+tt*end)
+        val=(.58+.46*smooth(tt/.37)+.08*arc)*((1-tt)+tt*end)
         val=val*(1+.09*np.sin(tt*5.3+phase))
         val*=rng.lognormal((-.08,.115,.01)[j],.16,rngshape)
         tint=np.clip(val*basehue,0.001,.87)
@@ -356,7 +357,7 @@ def refine(d,b,role):
             z+=.053*np.sin(2.94*u)+rng.normal(0,.013,(n,1))
             z-=.32*(1-u)**4+.017*u**6
             # A few fine tips stray from the clump and catch a grazing light.
-            z+=rng.uniform(.014,.064,(n,1))*(rng.random((n,1))<.087)*np.sin(np.pi*u)
+            z+=rng.uniform(.013,.069,(n,1))*(rng.random((n,1))<.18)*np.sin(np.pi*u)
             curve=np.stack((x,y,z),2)
             axis=unit(np.stack((x*1.25,.17*y,np.ones_like(y)),2))
             color=np.array([.053,.022,.010])*rng.uniform(.72,1.22)
@@ -365,21 +366,21 @@ def refine(d,b,role):
         # thinner, darker underlayers. Local arcs cross the bright atlas seam.
         for xa,xb,xc,low,bump,tint in [
                 (.24,.055,-.596,.794,.043,1.06),
-                (.14,-.021,-.444,.588,.066,1.38),
+                (.14,-.021,-.493,.562,.071,1.38),
                 (.213,.038,-.324,.556,.068,.62),
-                (.255,.089,-.149,.465,.082,1.52),
+                (.255,.089,-.184,.393,.091,1.34),
                 (.309,.178,-.021,.524,.08,.64),
-                (.336,.29,.137,.423,.077,1.39),
+                (.336,.29,.192,.385,.082,1.24),
                 (.46,.425,.289,.534,.095,.68),
-                (.30,.499,.431,.467,.096,1.41),
+                (.30,.499,.396,.383,.096,1.36),
                 (.331,.57,.587,.493,.092,.89),
                 (.399,.637,.647,.541,.073,1.20),
                 (.412,.717,.719,.635,.048,.77),
                 (.455,.754,.806,.617,.046,1.26)]:
-            n=28 if xc<.54 else 45
+            n=21 if xc<.54 else 41
             u=np.linspace(0.,1.,14)[None,:]
             y0=rng.normal(1.37,.026,(n,1))
-            y=y0+(rng.normal(low,.029,(n,1)).clip(.39,1.1)-y0)*u
+            y=y0+(rng.normal(low,.037,(n,1)).clip(.38,1.1)-y0)*u
             x=xa*(1-u)**2+xc*u**2+2*xb*u*(1-u)
             x=x+rng.normal(0,.034,(n,1))*(1.31-.87*u)+.054*np.sin(4.2*u+2.1*xc)
             x+=rng.normal(0,.021,(n,1))*u**4
@@ -448,6 +449,100 @@ def refine(d,b,role):
                 axis=unit(np.stack([1.76*(x-sign*2.04),-.21-.5*u**3+0*y,np.ones_like(y)],2))
                 tone=np.array([.149,.068,.028])*rng.uniform(.78,1.24)
                 comb(np.stack((x,y,z),2),axis,tone,(.0016,.0039))
+    if role=='maria':
+        from scipy.interpolate import CubicSpline
+        # The shoulder lock on the everyday study continues over the outfit.
+        # Build the other lock with actual independent sections instead of
+        # duplicating the woven fabric geometry or covering a panel with paint.
+        is_suit=not d['meshes'][2].get('name','').endswith('Everyday')
+        if is_suit:
+            front=CubicSpline([.33,.67,1.03,1.46,2.07,2.51,3.02,3.46,3.89,4.37,4.86,5.33],[
+                [-1.193,-.030,.25],[-1.285,-.10,.308],[-1.345,-.177,.355],
+                [-1.386,-.223,.407],[-1.445,-.071,.44],[-1.49,.023,.45],
+                [-1.525,.115,.469],[-1.595,.173,.48],[-1.667,.359,.47],
+                [-1.675,.731,.441],[-1.62,1.027,.384],[-1.595,1.155,.342]],axis=0)
+            # Underlayers and curls have distinct root heights, color and
+            # lengths. A slight convex cross-section reads from both sides.
+            for layer,nlock,n in [(0,17,28),(1,15,24),(2,13,16)]:
+                for j,q in enumerate(np.linspace(-1,1,nlock)):
+                    u=np.linspace(0.,1.,24)[None,:]
+                    y0=rng.uniform(.34,.64,(n,1))
+                    low=5.13-.43*abs(q)+rng.uniform(-.13,.16)-.061*layer
+                    h=y0+(rng.normal(low,.123,(n,1)).clip(4.35,5.36)-y0)*u
+                    axis0,z0,span=front(h).transpose(2,0,1)
+                    phi=q*5.2+.46*layer
+                    scatter=rng.normal(0.,.030,(n,1))
+                    ripple=np.sin(9.41*u+phi)*(.014+.041*u)
+                    tip=(rng.normal(0,.059,(n,1))-.06*np.sin(4.17*q))*u**4
+                    x=axis0+span*q+scatter+ripple+tip
+                    # Approach the front of the breastplate gradually. The
+                    # inner side clears the seal even before its final lowering.
+                    z=z0-.22*q*q*(1.-smooth((h-2.64)/1.62))
+                    z+=.133*q+.073*layer+.037*np.cos(6.6*u+phi)+rng.normal(0,.021,(n,1))
+                    z+=.062*smooth((h-3.32)/.58)
+                    z+=.083*smooth((q-.26)/.55)*smooth((h-1.29)/.62)*(1.-smooth((h-2.49)/.59))
+                    # Lay the lower fall onto the sloping front of the armor
+                    # rather than carrying the collar stand-off to the tips.
+                    z-=.096*smooth((h-1.13)/.67)+.133*smooth((h-2.44)/.95)-.064*smooth((h-4.40)/.82)
+                    z-=.151*(1.-u)**10
+                    # Separate wisps skim the boundary and give the tips weight.
+                    z+=.082*np.sin(2.95*u)*(rng.random((n,1))<.17)
+                    axis=unit(np.stack([1.41*(x-axis0)-.27,.13+.51*smooth((h-3.14)/1.06),np.ones_like(h)],2))
+                    tone=np.array([.049,.0175,.008])*rng.uniform(.74,1.27)*(.868+.143*layer)
+                    comb(np.stack((x,-h,z),2),axis,tone,[(.0047,.0102),(.0024,.0062),(.00132,.0038)][layer],.23)
+        # A fold behind each shoulder fills the small daylight gap left by
+        # the separate long-hair section. Guide the tips over the trapezius
+        # and away from the back of the shoulder as the cape of hair falls.
+        for sign in (-1,1):
+            for j,q in enumerate(np.linspace(-1,1,13)):
+                n=13
+                u=np.linspace(0.,1.,17)[None,:]
+                y0=rng.uniform(1.03,1.37,(n,1))
+                h=y0+(rng.normal(3.42+.06*q,.154,(n,1))-y0)*u
+                turn=smooth((h-1.36)/1.62)
+                x0=1.71+.091*(sign<0)
+                x=sign*(x0+.096*np.sin(3.4*u)-.046*q*q-.102*turn+rng.normal(0,.025,(n,1)))
+                z=-1.48+.77*q-1.67*turn-.19*turn*q+.033*np.cos(8*u+q)
+                z=z+rng.normal(0.,.034,(n,1))
+                axis=unit(np.stack([np.full_like(h,sign),-.16*np.sin(u*2.2)+0*h,.32*q-1.20*turn],2))
+                tone=np.array([.045,.016,.007])*rng.uniform(.80,1.21)
+                comb(np.stack((x,-h,z),2),axis,tone,(.0021,.0058),.25)
+    # Baby hairs along the temples and forehead. Sample only roots that have
+    # neighbours in the existing groom and in the exposed skin chart; follow
+    # those physical surfaces, never project onto the iris, brow, ear or neck.
+    point_x,point_y,point_z=points[ids].T
+    scalp=(np.abs(point_x)<1.28)&(point_z>-.98)&(point_y>.048)&(point_y<1.22)
+    skin=(rgb[:,0]>.52)&(rgb[:,1]>.319)&(rgb[:,2]>.216)&(sy>.035)&(sy<1.24)&(sz>-.97)&(np.abs(sx)<1.24)
+    if np.any(skin) and np.any(scalp):
+        skin_id=np.flatnonzero(skin)
+        scalp_id=ids[scalp]
+        gap,target=cKDTree(vv[skin_id]).query(points[scalp_id])
+        ok=(gap<.144)&(gap>.025)
+        edge=scalp_id[ok]
+        if len(edge):
+            n=min(len(edge)*2,445)
+            choice=rng.choice(len(edge),n,replace=True)
+            idx0=edge[choice]
+            target0=skin_id[target[ok][choice]]
+            p0=points[idx0]
+            support=normals[idx0]
+            t=np.linspace(0,1,9)[None,:,None]
+            drift=unit(tangent(vv[target0]-p0,support))
+            along=unit(tangent(_flow(role,p0),support))
+            turn=unit(np.cross(support,drift))
+            # A very short soft fringe at the root; every fiber then curves
+            # back towards the predominant comb direction along the temple.
+            arc=rng.uniform(.055,.138,(n,1,1))*np.sin(2.81*t)
+            cross=rng.normal(0,.027,(n,1,1))*t
+            crv=p0[:,None,:]+drift[:,None,:]*arc+turn[:,None,:]*cross
+            crv+=along[:,None,:]*(rng.uniform(.048,.194,(n,1,1))*t**1.36)
+            crv+=support[:,None,:]*(.003*t+.027*np.sin(2.74*t))
+            qx,qy,qz=crv.transpose(2,0,1)
+            safe=~(((np.abs(qx)<.95)&(qz>-.49)&(qy<.42))|((np.abs(qx)>1.21)&(qy<.17)&(qz<-.69))).any(1)
+            if np.any(safe):
+                tone=_swatch(role,pigment[idx0[safe]])[:,None,:]*1.034
+                axes=np.repeat(support[safe,None,:],9,axis=1)
+                comb(crv[safe],axes,tone,(.00092,.00246),.21)
     xyz=np.concatenate(pos);normal=np.concatenate(ns);rgb=np.concatenate(cols);tri=np.concatenate(faces)
     # Compress exceptionally bright tips to keep rolled highlights in gamut
     # without changing their chroma. Strongest on the short, light crop.
@@ -457,9 +552,122 @@ def refine(d,b,role):
     rgb*=1-(high-high/(1.+high/shoulder*2.))/np.maximum(peak,1.e-7)
     assert np.isfinite(xyz).all() and np.isfinite(normal).all() and np.isfinite(rgb).all()
     assert tri.min()==0 and tri.max()==len(xyz)-1 and np.min(np.linalg.norm(normal,axis=1))>.99
+    xyz,normal=_shape(d,b,hp,head,faces,role,xyz,normal,origin,scale)
     pr['attributes']={k:g.put(d,b,'VEC3',arr) for k,arr in [('POSITION',xyz),('NORMAL',normal),('COLOR_0',rgb)]}
     pr['indices']=g.put(d,b,'SCALAR',tri)
     m=d['materials'][pr['material']]
     m.update(name='Combed fibers',doubleSided=True,pbrMetallicRoughness=dict(roughnessFactor=.55,metallicFactor=0.))
     d['buffers'][0]['byteLength']=len(b)
     return count
+
+
+def _shape(d,b,hp,head,faces,role,xyz,normal,origin,scale):
+    """Move the original compact mass and loose fibers together. A smooth
+    invertible cross-section keeps roots buried and seams coincident."""
+    def modify(v):
+        x,y,z=v.T
+        a=np.abs(x)
+        side=np.sign(x)
+        out=v.copy()
+        if role=='lyla':
+            # Balance volume around each tie without duplicating the two tails.
+            # Ease the heavier outer profile inward and draw out tapered ends.
+            weight=smooth((a-1.554)/.23)*smooth((1.65-y)/.76)
+            low=smooth((.66-y)/1.89)
+            center=2.055-.062*low+.02*np.cos(4.65*y)
+            taper=.235+.132*low
+            wave=.027*np.sin(4.23*y+.35*side)*low
+            out[:,0]+=side*weight*((center-a)*taper-.042-.019*(side<0)+wave)
+            out[:,2]+=weight*((-2.187-z)*(.191+.117*low)+.059*(side<0)-.043*(side>0))
+            out[:,1]+=weight*(-.035*low+.013*side+.009*np.sin(4.7*x))
+        if role=='luke':
+            # Break the broad lower edge of the forelock. A different height
+            # is used for the solid center and for the much finer outer ends.
+            fall=smooth((1.23-y)/.62)*smooth((y-.345)/.159)
+            peak=smooth((x+.40)/.24)*smooth((.714-x)/.245)
+            thick=peak*fall*smooth((z-.078)/.142)
+            lift=.116+.040*np.sin(15*x+.61)+.018*np.sin(27.6*x-1.)
+            out[:,1]+=lift*thick
+            out[:,0]-=.068*thick
+            out[:,2]-=.021*thick
+        return out
+    def adjust(v,n):
+        # Inverse-transpose via the cofactor matrix, including wet comb bends.
+        hv=modify(v)
+        ex,ey,ez=[(modify(v+.0002*ax)-hv)/.0002 for ax in np.eye(3)]
+        norm=unit(np.cross(ey,ez)*n[:,0,None]+np.cross(ez,ex)*n[:,1,None]+np.cross(ex,ey)*n[:,2,None])
+        return hv*scale+origin,norm
+    if role not in ('lyla','luke'):return xyz,normal
+    v=(head['POSITION']-origin)/scale
+    q,pose=adjust(v,head['NORMAL'])
+    hp['attributes']['POSITION']=g.put(d,b,'VEC3',q)
+    hp['attributes']['NORMAL']=g.put(d,b,'VEC3',pose)
+    return adjust((xyz-origin)/scale,normal)
+
+def finish(d,b):
+    """Install after outfit transfer. Tangent +U runs along every filament.
+    The embedded coverage map is generated in the glTF itself. No raster
+    reference inputs, runtime scripts or external textures are needed.
+    """
+    import io
+    from PIL import Image
+    i=next(k for k,mesh in enumerate(d['meshes']) if mesh.get('name')=='Fine strands')
+    p,a,t=g.mesh(d,b,i)
+    # Each two-vertex ring has a unique successor except at feathered tips.
+    half=a['POSITION'].reshape(-1,2,3)
+    center=half.mean(1)
+    nxt=np.zeros(len(center),dtype=bool)
+    nxt[t[::2,0]//2]=True
+    roots=np.r_[True,~nxt[:-1]]
+    seq=np.arange(len(center))
+    begin=np.maximum.accumulate(np.where(roots,seq,0))
+    end=np.minimum.accumulate(np.where(nxt,len(center),seq)[::-1])[::-1]
+    assert (end>begin).all() and not nxt[-1]
+    # Retain the true tangent after pressure-seal fit and tail deformation.
+    direction=unit(center[seq+nxt]-center[seq-~roots])
+    normal=a['NORMAL']
+    tan=unit(tangent(np.repeat(direction,2,axis=0),normal))
+    side=np.repeat(half[:,1]-half[:,0],2,axis=0)
+    sign=np.where(dot(np.cross(normal,tan),side)<0.,-1.,1.)
+    assert np.linalg.norm(tan,axis=1).min()>.998
+    p['attributes']['TANGENT']=g.put(d,b,'VEC4',np.column_stack([tan,sign]))
+    # Normalized unsigned short UVs keep these dense review meshes compact.
+    uv=np.empty((len(normal),2),dtype='<u2')
+    uv[:,0]=np.round(np.repeat((seq-begin)/(end-begin),2)*65535).astype('<u2')
+    uv[::2,1]=0
+    uv[1::2,1]=65535
+    offset=len(b)
+    b.extend(uv.tobytes())
+    d['bufferViews'].append(dict(buffer=0,byteOffset=offset,byteLength=uv.nbytes,target=34962))
+    p['attributes']['TEXCOORD_0']=len(d['accessors'])
+    d['accessors'].append(dict(bufferView=len(d['bufferViews'])-1,componentType=5123,type='VEC2',
+                               count=len(uv),normalized=True))
+    # Fine feather at both edges. The reduced mip remains above cutoff through
+    # the center of a lock, avoiding a solid square bill or far-view dropout.
+    width,height=256,32
+    v,u=np.mgrid[0:height,0:width]
+    u=(u+.5)/width
+    v=(v+.5)/height
+    edge=np.abs(2*v-1+.043*np.sin(12.6*u)+.029*np.sin(24.1*u))
+    feather=smooth((1.-edge)/.31)
+    endfade=smooth((1.-u)/.174)
+    fade=smooth(u/.108)*endfade
+    cover=feather*(.137+.86*fade)
+    tint=.83+.17*np.cos((v-.5)*2.9)**2
+    texels=np.uint8(255*np.stack([tint,tint,tint,cover],2))
+    stream=io.BytesIO()
+    Image.fromarray(texels).save(stream,format='PNG')
+    image=stream.getvalue()
+    d['bufferViews'].append(dict(buffer=0,byteOffset=len(b),byteLength=len(image)))
+    b.extend(image)
+    b.extend(bytes(-len(b)%4))
+    d.setdefault('images',[]).append(dict(name='Fiber coverage',bufferView=len(d['bufferViews'])-1,mimeType='image/png'))
+    d.setdefault('samplers',[]).append(dict(magFilter=9729,minFilter=9987,wrapS=33071,wrapT=33071))
+    d.setdefault('textures',[]).append(dict(sampler=len(d['samplers'])-1,source=len(d['images'])-1))
+    mat=d['materials'][p['material']]
+    mat.update(name='Combed fibers',alphaMode='MASK',alphaCutoff=.29,doubleSided=True)
+    mat['pbrMetallicRoughness'].update(baseColorTexture=dict(index=len(d['textures'])-1),roughnessFactor=.495)
+    ext='KHR_materials_anisotropy'
+    if ext not in d.setdefault('extensionsUsed',[]):d['extensionsUsed'].append(ext)
+    mat.setdefault('extensions',{})[ext]=dict(anisotropyStrength=.71,anisotropyRotation=0.)
+    d['buffers'][0]['byteLength']=len(b)

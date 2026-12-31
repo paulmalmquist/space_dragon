@@ -12,6 +12,8 @@ import hair
 import ear
 import numpy as np
 import surface
+import pose
+import neck
 
 
 def split_collar(d, b):
@@ -66,7 +68,7 @@ def build(root, dest, slot, look, ref):
         prim['attributes']['POSITION'] = groom.put(d,b,'VEC3',pos)
     groom.enhance(d, b, base)
     strands = hair.refine(d, b, slot)
-    details = portrait.map_head(d, b, base, ref['reference'], ref['points'])
+    details = portrait.map_head(d, b, base, ref['reference'], ref['points'], slot)
     if slot == 'lyla':
         if look == 'everyday':
             portrait.twin_color(d, b)
@@ -75,6 +77,9 @@ def build(root, dest, slot, look, ref):
     if look == 'suit':
         finish_collar(d, b, collar)
     surface.finish(d, b, base, details)
+    hair.finish(d, b)
+    neck.apply(d,b,slot,look)
+    pose.apply(d,b,slot,look)
     label = ref['label']
     assert label.replace(' ', '').isalnum()
     for collection in ('scenes', 'nodes', 'meshes', 'materials'):
@@ -96,7 +101,7 @@ if __name__ == '__main__':
     assert len({v['label'].lower() for v in recipe.values()}) == len(recipe)
     for k in ('reference', 'points'):
         assert recipe['luna'][k] == recipe['lyla'][k]
-    dest = root / 'Natural'
+    dest = root / 'Life'
     dest.mkdir(exist_ok=True)
     for slot in sys.argv[3:] or recipe:
         for look in ('everyday', 'suit'):

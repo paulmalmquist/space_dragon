@@ -1,6 +1,6 @@
 # Current project state
 
-**December 31 · SD-200 · HOLD.** [All five people in both outfits](../reports/2026-12-29-floorplan/portraits.md#natural-smiles) are available in Space Dragon Family 3D with relaxed smiles, revised hair and skin. Press B to compare the prior models. File and viewer checks passed. Likeness and wardrobe approval remain OPEN.
+**December 31 / SD-200 / HOLD.** The [anatomical character trial](../reports/2026-12-29-floorplan/portraits.md#anatomical-base) failed the owner realism review. A separate Photo 5 close-up tests the eyes, skin and smile in two outfits. Keep all portraits, outfits, gameplay and integration on hold.
 
 **December 30 · SD-200 · HOLD.** [People first](../decisions/2026-12-30-people-first.md) supersedes earlier integration and filming plans. HORIZON is historical. No gameplay, builds or videos. The [ten model studies](../reports/2026-12-29-floorplan/people-first.md) await owner review in the local family viewer. No production artwork has passed this review.
 

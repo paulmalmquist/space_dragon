@@ -1,3 +1,4 @@
+import {skinResponse} from './skin.js'
 import * as THREE from 'three'
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js'
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
@@ -56,11 +57,12 @@ pad.rotation.x=-Math.PI/2
 scene.add(pad)
 const label=name=>window.labels?.[name]||name
 for (const button of document.querySelectorAll('[data-name]')) button.textContent=label(button.dataset.name)
-const names=['Luke','Paul','Maria','Luna','Lyla'], options=['Everyday','Suit']
+const names=window.focusStudy?['Luke']:['Luke','Paul','Maria','Luna','Lyla'], options=['Everyday','Suit']
 const parameters=new URLSearchParams(location.hash.slice(1))
 const known=(array,value,fallback)=>array.includes(value)?value:fallback
 let person=known(names,parameters.get('person'),'Luke'),style=known(options,parameters.get('look'),'Everyday')
 let view=known(['Full','Face','Detail','Hands'],parameters.get('view'),'Face')
+let quadView=null
 let angle=Number(parameters.get('angle')||0),wire=false,side=false
 let object,box,head,eyes,keyId,version=0,downloadUrl
 let revision=parameters.get('version')==='original'?'original':'study'
@@ -85,8 +87,9 @@ function applyPreset(){
  if(view==='Face'){
   head.getCenter(target)
   const h=head.getSize(new THREE.Vector3())
-  if(person==='Maria')h.y*=.78
+  if(person==='Maria'&&!object.getObjectByName('Sclera_and_iris'))h.y*=.78
   target.y=box.max.y-h.y*.58
+  if(object.getObjectByName('Sclera_and_iris')){target.y=box.max.y-h.y*.535;h.y*=1.11}
   target.z=(head.min.z+head.max.z)/2
   height=Math.max(h.y*1.53,h.x*1.23/camera.aspect)
  }else if(view==='Detail'){
@@ -98,16 +101,19 @@ function applyPreset(){
   height=span*Math.max(2.79,2.36/camera.aspect)
  }else if(view==='Hands'){
   target.x=box.max.x-dim.y*.036
-  let handY=0,handZ=0,count=0
+  let handY=0,handZ=0,handX=0,count=0
   object.traverse(n=>{
    if(!n.isMesh)return
    const attr=n.geometry.getAttribute('position'),p=new THREE.Vector3()
    for(let i=0;i<attr.count;i++){
     p.fromBufferAttribute(attr,i).applyMatrix4(n.matrixWorld)
-    if(p.x>box.max.x-dim.y*.065){handY+=p.y;handZ+=p.z;count++}
+    const fraction=(p.y-box.min.y)/dim.y
+    if(p.x>dim.y*.133&&fraction>.27&&fraction<.49){
+      handX+=p.x;handY+=p.y;handZ+=p.z;count++
+    }
    }
   })
-  if(count){target.y=handY/count;target.z=handZ/count}
+  if(count){target.x=handX/count;target.y=handY/count;target.z=handZ/count}
   height=dim.y*Math.max(.23,.22/camera.aspect)
  }
  const dist=height/(2*Math.tan(camera.fov*Math.PI/360))
@@ -128,6 +134,12 @@ new ResizeObserver(resize).observe(studio)
 resize()
 function clear(){
  if(!object)return
+ if(quadView){
+   object.remove(quadView)
+   quadView.geometry.dispose()
+   quadView.material.dispose()
+   quadView=null
+ }
  scene.remove(object)
  object.traverse(n=>{
   if(!n.isMesh)return
@@ -139,10 +151,12 @@ function clear(){
 }
 function imageMode(draw=true){
  if(!object)return
- object.traverse(n=>{if(n.isMesh)n.material.wireframe=wire})
+ object.traverse(n=>{if(n.isMesh)n.material.wireframe=wire&&!quadView})
+ if(quadView)quadView.visible=wire
+ $('wire').textContent=quadView?'Face loops':'Wireframe'
  key.position.set(side?-6:-3,side?1.0:4,side?.6:4)
- fill.intensity=side?.35:.69
- scene.environmentIntensity=side?.32:.47
+ fill.intensity=side?.35:(quadView?.475:.69)
+ scene.environmentIntensity=side?.32:(quadView?.392:.47)
  $('light').setAttribute('aria-pressed',String(side))
  $('wire').setAttribute('aria-pressed',String(wire))
  if(draw)render()
@@ -154,7 +168,7 @@ async function load(){
  clear()
  keyId=person.toLowerCase()+'-'+style.toLowerCase()
  const modelKey=(revision==='study'?'study-':'')+keyId
- $('revision').textContent=revision==='study'?'Relaxed smile':'Previous portrait'
+ $('revision').textContent=revision==='study'?(window.focusStudy?'Face test':'Human base'):'Previous portrait'
  $('switchVersion').textContent=revision==='study'?'See previous':'See latest'
  $('switchVersion').setAttribute('aria-pressed',String(revision==='original'))
  const info=window.inspection[modelKey]
@@ -174,7 +188,7 @@ async function load(){
  $('loading').textContent='Loading '+label(person)+'…'
  $('loading').hidden=false
  const tag=document.createElement('script')
- tag.src='./Models/'+modelKey+'.js'
+ tag.src=info.script||'./Models/'+modelKey+'.js'
  try{
   const buffer=await new Promise((resolve,reject)=>{
    tag.onload=()=>{const data=window.glbBytes;window.glbBytes=null;resolve(data)}
@@ -196,6 +210,7 @@ async function load(){
   let triangles=0
   object.traverse(n=>{
    if(!n.isMesh)return
+   skinResponse(n)
    if(/head/i.test(n.name))head.expandByObject(n,true)
    if(/corneal/i.test(n.material.name)){
     // Corneal film and skin share the head position accessor. Only the
@@ -206,6 +221,26 @@ async function load(){
    triangles+=(n.geometry.index?.count??n.geometry.attributes.position.count)/3
    if(n.material.map)n.material.map.anisotropy=Math.min(8,renderer.capabilities.getMaxAnisotropy())
   })
+  const source=object.getObjectByName('Head')?.userData
+  if(source?.quads){
+    const geometry=new THREE.BufferGeometry()
+    const verts=new THREE.Float32BufferAttribute(source.cageMM.map(x=>x*.001),3)
+    const loop=source.quads, lines=[]
+    for(let i=0;i<loop.length;i+=4){
+      for(let k=0;k<4;k++)lines.push(loop[i+k],loop[i+((k+1)%4)])
+    }
+    geometry.setAttribute('position',verts)
+    geometry.setIndex(lines)
+    // Small depth bias keeps control edges visible on the smoothed skin.
+    const ink=new THREE.LineBasicMaterial({color:0x0a333b,transparent:true,opacity:.84})
+    ink.onBeforeCompile=shader=>{
+      shader.vertexShader=shader.vertexShader.replace('#include <project_vertex>',
+       '#include <project_vertex>\n gl_Position.z-=.00019*gl_Position.w;')
+    }
+    quadView=new THREE.LineSegments(geometry,ink)
+    quadView.renderOrder=3
+    object.add(quadView)
+  }
   if(head.isEmpty())throw new Error('No head mesh')
   if(eyes.isEmpty())eyes.copy(head)
   const h=box.max.y-box.min.y

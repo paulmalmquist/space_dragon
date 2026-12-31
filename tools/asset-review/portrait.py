@@ -8,6 +8,7 @@ from scipy.sparse import coo_matrix,diags
 import groom as g
 import surface
 import expression
+import anatomy
 from PIL import Image,ImageOps
 import io
 
@@ -145,7 +146,7 @@ def densify(arr,t):
         t=np.concatenate(groups)
     return arr,t
 
-def map_head(doc,blob,role,reference,study):
+def map_head(doc,blob,role,reference,study,slot):
     prim,attrs,t=g.mesh(doc,blob,0)
     _,e,_=g.mesh(doc,blob,1)
     eye=e['POSITION'].reshape(2,-1,3)
@@ -342,7 +343,9 @@ def map_head(doc,blob,role,reference,study):
         tint=ramp((x+.185)/.88)*ramp((y+1.6)/.28)
         color+=tint[:,None]*[.010,-.019,-.018]
     color=expression.complexion(coords,color,skin,anchor,role)
+    anatomy.delight(coords,anchor,color,skin,role,blend)
     delta=expression.rest(coords,anchor,role,color,skin,blend,1.15 if luke else ratio)
+    delta+=anatomy.expression_delta(coords,anchor,slot,color,blend)
     relief,lips=surface.smile(coords,anchor,color,role)
     expression.lip_contact(coords,anchor,role,color,relief)
     # A single displacement per welded vertex, including both sides of a UV split.
@@ -354,6 +357,13 @@ def map_head(doc,blob,role,reference,study):
     delta=np.column_stack([np.bincount(rev,weights=d)/np.bincount(rev) for d in delta.T])
     for _ in range(3):delta=.58*delta+.42*(avg@delta)
     new+=delta[rev]
+    # Recess actual oral and orbital surfaces, sharing displacement across
+    # UV boundaries. Keep the inner wall continuous with both lip margins.
+    original=new.copy()
+    edges=anatomy.dentition(coords,anchor,role,blend,new,color)
+    anatomy.eye_socket(coords,role,blend,new,lens)
+    shift=np.bincount(rev,weights=new[:,2]-original[:,2])/np.bincount(rev)
+    new[:,2]=original[:,2]+shift[rev]
     iris,wet=surface.eyes(color,lens,role)
     # Average face normals on the actual welded geometry, not UV seams.
     p=new[t]
@@ -420,10 +430,13 @@ def map_head(doc,blob,role,reference,study):
     if not eye_tri.any():raise ValueError('No exposed eye surface')
     prim['indices']=g.put(doc,blob,'SCALAR',t[~eye_tri])
     layer=dict(attributes=prim['attributes'].copy(),indices=g.put(doc,blob,'SCALAR',t[eye_tri]),material=len(doc['materials']))
-    doc['materials'].append(dict(name='Corneal film',doubleSided=True,
-        pbrMetallicRoughness=dict(metallicFactor=0,roughnessFactor=.232)))
+    doc['materials'].append(dict(name='Iris and sclera',doubleSided=True,
+        extensions={'KHR_materials_ior':dict(ior=1.045)},
+        pbrMetallicRoughness=dict(metallicFactor=0,roughnessFactor=.324)))
     doc['meshes'][0]['primitives'].append(layer)
-    return st,tangent,iris,surface.fibers(role,coords,pos,blend,anchor),roughness
+    scattering=anatomy.transport(new,out,avg,rev,span,col,blend)
+    return (st,tangent,iris,surface.fibers(role,coords,pos,blend,anchor),roughness,
+            scattering,edges,center,span,new,t[eye_tri],lens)
 
 def soften(doc,blob,role):
     p,a,t=g.mesh(doc,blob,0)
@@ -507,7 +520,7 @@ def compact(d,b):
     keep('accessors',[(p,'indices') for p in prims]+[(p['attributes'],k) for p in prims for k in p['attributes']])
     refs=[]
     for mat in d['materials']:
-        for obj in (mat,mat.get('pbrMetallicRoughness',{})):
+        for obj in (mat,mat.get('pbrMetallicRoughness',{}),*mat.get('extensions',{}).values()):
             refs.extend((v,'index') for k,v in obj.items() if k.endswith('Texture'))
     keep('textures',refs)
     keep('images',[(v,'source') for v in d['textures']])
