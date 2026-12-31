@@ -16,7 +16,7 @@ using UnityEngine.Rendering.Universal;
 namespace SpaceDragon.FrontDoor.Editor
 {
     // Batch entry point for the combined player. Standalone generators and their
-    // own build indices stay independent, including the two-scene launch player.
+    // own build indices stay independent.
     public static class FrontDoorProject
     {
         public const string Title = FirstContactProject.Generated + "/FrontDoor.unity";
@@ -27,8 +27,7 @@ namespace SpaceDragon.FrontDoor.Editor
         {
             Title, FirstContactProject.ScenePath, TownDriveProject.ScenePath,
             LukePlaygroundProject.ScenePath, LukePlaygroundProject.ArenaScenePath,
-            LukePlaygroundProject.RelayScenePath, DogfightProject.ScenePath,
-            LaunchLabProject.ScenePath, LaunchLabProject.OrbitScenePath
+            DogfightProject.ScenePath
         };
 
         [Serializable]
@@ -84,9 +83,7 @@ namespace SpaceDragon.FrontDoor.Editor
             TownDriveProject.Setup();
             LukePlaygroundProject.Setup();
             LukePlaygroundProject.SetupArena();
-            LukePlaygroundProject.SetupRelay();
             DogfightProject.Setup();
-            LaunchLabProject.Setup();
 
             GenerateTitle();
             foreach (var path in Scenes)
@@ -146,7 +143,6 @@ namespace SpaceDragon.FrontDoor.Editor
                 EditorBuildSettings.scenes = Scenes.Select(path => new EditorBuildSettingsScene(path, true)).ToArray();
                 PlayerSettings.productName = "Space Dragon Story";
                 Pipeline(LukePlaygroundProject.PipelinePath);
-                Pipeline(LaunchLabProject.Generated + "/LaunchURP.asset");
                 ConfigureWindowsRenderer();
 
                 Directory.CreateDirectory(Folder);
@@ -157,7 +153,7 @@ namespace SpaceDragon.FrontDoor.Editor
                 if (report.summary.result != BuildResult.Succeeded)
                     throw new BuildFailedException("Space Dragon Story build failed: " + report.summary.result);
                 FirstContactProject.PackStory(Output);
-                // The runner publishes the receipt after verifying and copying the movie and notices.
+                // The runner publishes the receipt after copying the notices.
                 File.WriteAllText(Folder + "/pending-receipt.json", JsonUtility.ToJson(new Receipt
                 {
                     target = Target.ToString(), output = Output, result = report.summary.result.ToString(),

@@ -1,5 +1,5 @@
 param(
-  [ValidateSet('setup','test','windows','web','play','arena-setup','arena-windows','arena-web','arena-play','relay-setup','relay-windows','relay-web','relay-play')][string]$Action = 'setup',
+  [ValidateSet('setup','test','windows','web','play','arena-setup','arena-windows','arena-web','arena-play')][string]$Action = 'setup',
   [string]$EditorPath
 )
 # Luke's Playground and Luke's Arena runner. setup generates the scene, test runs the engine-free
@@ -12,11 +12,10 @@ $projectPath = (Resolve-Path (Join-Path $repoRoot 'unity/SpaceDragon')).Path
 $artifactPath = Join-Path $repoRoot 'artifacts/unity'
 $pinnedVersion = '6000.6.7f1'
 $isArena = $Action -like 'arena-*'
-$isRelay = $Action -like 'relay-*'
-$lab = if ($isRelay) { 'RelayRun' } elseif ($isArena) { 'Arena' } else { 'Playground' }
-$exe = if ($isRelay) { 'RelayRun' } elseif ($isArena) { 'LukeArena' } else { 'LukePlayground' }
+$lab = if ($isArena) { 'Arena' } else { 'Playground' }
+$exe = if ($isArena) { 'LukeArena' } else { 'LukePlayground' }
 $windowsPlayer = Join-Path $projectPath "Builds/$lab/Windows/$exe.exe"
-if ($Action -in @('play','arena-play','relay-play')) {
+if ($Action -in @('play','arena-play')) {
   if (-not (Test-Path -LiteralPath $windowsPlayer -PathType Leaf)) { throw "Build the $lab Windows player first." }
   Start-Process -FilePath $windowsPlayer
   Write-Output "Started $windowsPlayer"
@@ -62,10 +61,6 @@ try {
   if ($LASTEXITCODE -ne 0) { throw 'Generated playground C# is out of date. Run: npm run unity:playground:export' }
   & node --experimental-strip-types tools/unity/export-arena.mjs --verify
   if ($LASTEXITCODE -ne 0) { throw 'Generated arena C# is out of date. Run: npm run unity:arena:export' }
-  if ($isRelay) {
-    & node --experimental-strip-types tools/unity/export-relay.mjs --verify
-    if ($LASTEXITCODE -ne 0) { throw 'Generated Relay Run route is out of date. Run: node tools/unity/export-relay.mjs' }
-  }
   & node tools/unity/ensure-metas.mjs Playground Traversal --check
   if ($LASTEXITCODE -ne 0) { throw 'A Unity .meta file is missing. Run: node tools/unity/ensure-metas.mjs Playground Traversal' }
   $runStarted = [DateTime]::UtcNow
@@ -78,9 +73,6 @@ try {
     'test' { $arguments += @('-nographics', '-runTests', '-testPlatform', 'EditMode', '-assemblyNames', 'SpaceDragon.Traversal.Tests', '-testResults', $resultPath) }
     'windows' { $arguments += @('-quit', '-buildTarget', 'Win64', '-executeMethod', 'SpaceDragon.Playground.Editor.LukePlaygroundProject.BuildWindows') }
     'web' { $arguments += @('-quit', '-buildTarget', 'WebGL', '-executeMethod', 'SpaceDragon.Playground.Editor.LukePlaygroundProject.BuildWeb') }
-    'relay-setup' { $arguments += @('-nographics', '-quit', '-executeMethod', 'SpaceDragon.Playground.Editor.LukePlaygroundProject.SetupRelay') }
-    'relay-windows' { $arguments += @('-quit', '-buildTarget', 'Win64', '-executeMethod', 'SpaceDragon.Playground.Editor.LukePlaygroundProject.BuildRelayWindows') }
-    'relay-web' { $arguments += @('-quit', '-buildTarget', 'WebGL', '-executeMethod', 'SpaceDragon.Playground.Editor.LukePlaygroundProject.BuildRelayWeb') }
     'arena-setup' { $arguments += @('-nographics', '-quit', '-executeMethod', 'SpaceDragon.Playground.Editor.LukePlaygroundProject.SetupArena') }
     'arena-windows' { $arguments += @('-quit', '-buildTarget', 'Win64', '-executeMethod', 'SpaceDragon.Playground.Editor.LukePlaygroundProject.BuildArenaWindows') }
     'arena-web' { $arguments += @('-quit', '-buildTarget', 'WebGL', '-executeMethod', 'SpaceDragon.Playground.Editor.LukePlaygroundProject.BuildArenaWeb') }
@@ -105,7 +97,6 @@ try {
   } else {
     $receiptRelative = switch ($Action) {
       'setup' { 'Builds/playground-setup-receipt.json' } 'windows' { 'Builds/Playground/Windows/build-receipt.json' } 'web' { 'Builds/Playground/Web/build-receipt.json' }
-      'relay-setup' { 'Builds/relay-setup-receipt.json' } 'relay-windows' { 'Builds/RelayRun/Windows/build-receipt.json' } 'relay-web' { 'Builds/RelayRun/Web/build-receipt.json' }
       'arena-setup' { 'Builds/arena-setup-receipt.json' } 'arena-windows' { 'Builds/Arena/Windows/build-receipt.json' } 'arena-web' { 'Builds/Arena/Web/build-receipt.json' }
     }
     $receiptPath = Join-Path $projectPath $receiptRelative

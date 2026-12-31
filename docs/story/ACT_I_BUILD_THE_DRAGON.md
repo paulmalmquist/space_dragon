@@ -1,5 +1,7 @@
 # Space Dragon — Prologue & Act I: Build the Dragon
 
+**December 30, 2026 · SD-200.** [The Hum revision](../decisions/2026-12-30-people-first.md) removes the simultaneous family takeoff. The replacement is OPEN. Earlier takes are reference material only.
+
 **Revised December 20, 2026 (SD-145):** the dragon's makers gave it a long, heavy-handed official name and a convoluted history, recorded in the Core. On the morning before Mission 1, Lyla just calls it a **space dragon**, and that's why the game is called Space Dragon ([decision](../decisions/2026-12-20-why-its-called-space-dragon.md)). Naming it doesn't mean the family invented it: the design is still the makers'. The production scripts are unchanged until a production pass.
 
 **Revised December 20, 2026 (SD-139):** Act I's missions are the **tutorial, go-fetch** part of the game, a canvassing of the family's usual places, the ones they'd want to remember. Whoever the place belongs to knows where to look. Finds don't need suit powers working together, and alley-oops start in Act II. The [storybook](storybook/README.md)'s chapters 2–8 show it, and the scripts stay the build reference until a production pass. See the [decision](../decisions/2026-12-20-act-i-places-to-remember.md).

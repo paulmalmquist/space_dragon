@@ -1,5 +1,7 @@
 # The Hum · From the sofa to the first flight
 
+**Historical treatment · December 30 · SD-200.** [Owner revision](../decisions/2026-12-30-people-first.md) retires the family taking off together. A replacement beat is OPEN. Preserve the seated opening. No new choreography or recording during model review.
+
 December 29, 2026 · SD-190 and SD-194 · Chapter 1 · Unity review
 
 **December 30 · SKYLINE.** [Silk](../reports/2026-12-29-floorplan/silk.md) keeps the existing family, room, grip and chapter timing. Compare close views at the same frame for scalp edges, iris contrast and cheek motion during speech. Verify the full story in isolation from the shared player.

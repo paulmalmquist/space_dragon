@@ -16,16 +16,16 @@ const { mediaFiles } = await local('media');
 const story = existsSync(join(folder,'front-door.mjs')) ? await local('front-door') : null;
 // The integration checkout still exports its event reader from player.mjs.
 const outcomes = driverOutcomes ?? (await local('player')).outcomes;
-const ids = Object.keys(exe);
-const players = ids.filter(id => id !== 'OrbitLab');
+// Keep old media indices when reading archived receipts. Only schedule active scenes.
+const mediaIds = Object.keys(exe);
+const ids = mediaIds.filter(id => !['RelayRun','LaunchLab','OrbitLab'].includes(id));
 const editor = '6000.6.7f1';
 const branch = 'integrate/story-to-build';
 const digest = bytes => createHash('sha256').update(bytes).digest('hex');
 const decode = bytes => JSON.parse(bytes.toString('utf8').replace(/^\uFEFF/,''));
 const read = path => decode(readFileSync(path));
 const guid = value => value.replaceAll('-','').toLowerCase();
-const video = id => mediaFiles[ids.indexOf(id)+1];
-const group = id => id === 'LaunchLab' ? [id,'OrbitLab'] : [id];
+const video = id => mediaFiles[mediaIds.indexOf(id)+1];
 
 // Count Town Drive's EditMode and scene cases from this checkout's own sources, as
 // tools/unity/Get-TownDriveCases.ps1 does. New tests then need no number changed here.
@@ -261,12 +261,11 @@ export function plan(repo, revision) {
       }
     } catch (e) { blocked.push('FrontDoor: '+e.message); }
   }
-  for (const id of players) {
-    const scenes = group(id);
+  for (const id of ids) {
     try {
       const current = row(id);
-      if (!report || scenes.every(s=>row(s).build==='NOT TESTED' && !row(s).error && !row(s).receipt && !row(s).timingSha256)) {
-        assert(!existsSync(join(builds,exe[id])) && !scenes.some(s=>existsSync(join(root,video(s))) || existsSync(join(root,'Performance',s+'.json'))) &&
+      if (!report || (current.build==='NOT TESTED' && !current.error && !current.receipt && !current.timingSha256)) {
+        assert(!existsSync(join(builds,exe[id])) && !existsSync(join(root,video(id))) && !existsSync(join(root,'Performance',id+'.json')) &&
           !(id==='Dogfight' && existsSync(join(builds,'DogfightWeb/index.html'))),'preserve existing player or recordings first');
         build.push(id);
         continue;
@@ -276,24 +275,18 @@ export function plan(repo, revision) {
         try { validateBuild(root,builds,current.web,id,true); }
         catch (e) { blocked.push('Dogfight Web: '+e.message); }
       }
-      if (id==='LaunchLab') {
-        assert(row('OrbitLab').buildId===current.buildId,'check shared Orbit receipt');
-        validateBuild(root,builds,row('OrbitLab'),'OrbitLab');
-      }
-      const done = scenes.map(s=>timed(root,row(s),info,revision));
-      if (!done.every(Boolean)) {
-        assert(!done.some(Boolean),'inspect partial launch timing');
+      const timing = timed(root,current,info,revision);
+      if (!timing) {
         play.push([id,'time']);
         continue;
       }
-      measured.push(...scenes);
+      measured.push(id);
       if (id==='FirstContact') {
         if (!current.checks?.length) { play.push([id,'reload']); continue; }
-        contactReload(root,current,info,done[0]);
+        contactReload(root,current,info,timing);
       }
-      const takes = scenes.map(s=>existsSync(join(root,video(s))));
-      if (takes.every(Boolean)) continue; // Never infer review or replace a take.
-      assert(id!=='TownDrive' && !takes.some(Boolean),'recover the rehearsal or archive the partial takes');
+      if (existsSync(join(root,video(id)))) continue; // Never infer review or replace a take.
+      assert(id!=='TownDrive','recover the rehearsal');
       film.push([id,'film']);
     } catch (e) { blocked.push(id+': '+e.message); }
   }

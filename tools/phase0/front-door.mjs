@@ -1,5 +1,5 @@
 // One private family across three fresh processes. This is a persistence check,
-// independent of the eight standalone timing and film routes.
+// independent of the standalone timing and film routes.
 import assert from 'node:assert/strict';
 import { writeHumReport } from './hum-timing.mjs';
 import { spawnSync } from 'node:child_process';
@@ -7,8 +7,7 @@ import { lstatSync, mkdirSync, readFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 
 export const player = 'FrontDoorWindows/SpaceDragonStory.exe';
-const order = ['FrontDoor','FirstContact','TownDrive','LukePlayground','LukeArena',
-  'RelayRun','Dogfight','LaunchLab','OrbitLab'];
+const order = ['FrontDoor','FirstContact','TownDrive','LukePlayground','LukeArena','Dogfight'];
 const steps = [1,2,3];
 const guid = s => s.replaceAll('-','').toLowerCase();
 

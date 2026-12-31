@@ -19,15 +19,14 @@ $logs = Join-Path $review "Logs/$runId"
 $xmlDir = Join-Path $review "TestResults/$runId"
 $receipts = Join-Path $review "BuildReceipts/$runId"
 $summary = Join-Path $review 'BuildReceipts/windows.json'
-$ids = @('FirstContact','TownDrive','LukePlayground','LukeArena','RelayRun','Dogfight','LaunchLab','OrbitLab')
-# Story has its own three-process rehearsal, outside the eight timed routes.
+$ids = @('FirstContact','TownDrive','LukePlayground','LukeArena','Dogfight')
+# Story has its own three-process rehearsal, outside the five timed routes.
 $choices = @('FrontDoor') + $ids
 # Windows PowerShell -File passes a comma-separated list as a single string.
 $selected = if ($Scenes) { @($Scenes -split ',' | ForEach-Object { $_.Trim() }) } else { $choices }
 foreach ($id in $selected) {
     if ($id -notin $choices) { throw "Unknown scene '$id'. Choose from $($choices -join ', ')." }
 }
-if ('LaunchLab' -in $selected -or 'OrbitLab' -in $selected) { $selected = @($selected) + @('LaunchLab','OrbitLab') }
 $selected = @($choices | Where-Object { $_ -in $selected })
 if ($UseRecordLauncher -and 'TownDrive' -notin $selected) { throw '-UseRecordLauncher needs TownDrive.' }
 $gate = [Threading.Mutex]::new($false, 'Local\SpaceDragonPhase0')
@@ -80,13 +79,13 @@ function Test-UnityOutput([string]$line) {
     # Never accept staged files, deletions, renames, source code or package edits.
     if ($line.Length -lt 4 -or $line.Substring(0,2) -notin @(' M','??')) { return $false }
     $path = $line.Substring(3).Trim('"')
-    $generated = '^unity/SpaceDragon/Assets/SpaceDragon/(?:(?:Dogfight|LaunchLab|Playground|TownDrive)/)?Generated'
+    $generated = '^unity/SpaceDragon/Assets/SpaceDragon/(?:(?:Dogfight|Playground|TownDrive)/)?Generated'
     if ($path -match ($generated + '/.+\.(?:unity|asset|mat|anim|playable|prefab|controller|cubemap|lighting)(?:\.meta)?$') -or
         $path -match ($generated + '(?:/[\w -]+)*\.meta$')) { return $true }
     if ($line.StartsWith(' M')) {
         # SaveAndReimport expands tracked two-line metadata stubs on first use.
         # Only accept a known importer appended to the original, unchanged GUID.
-        if ($path -match '^unity/SpaceDragon/Assets/SpaceDragon/(?:(?:Dogfight|LaunchLab|Playground|TownDrive)/)?Imported/.+\.(?:png|jpg|gltf|glb|wav)\.meta$' -or
+        if ($path -match '^unity/SpaceDragon/Assets/SpaceDragon/(?:(?:Dogfight|Playground|TownDrive)/)?Imported/.+\.(?:png|jpg|gltf|glb|wav)\.meta$' -or
             $path -match '^unity/SpaceDragon/Assets/SpaceDragon/Runtime/FrontDoor/Resources/Door\w+\.(?:png|jpg)\.meta$') {
             $stub = @(git show "HEAD:$path")
             if ($LASTEXITCODE -ne 0 -or $stub.Count -ne 2 -or $stub[0] -cne 'fileFormatVersion: 2' -or
@@ -330,7 +329,6 @@ function Invoke-Entry($row, $wrapper, $output, $prefix = '', $cases = '*') {
                     'run'            { Import-Cases $row unity 'editmode-results-*.xml' $since }
                     'run-playground' { Import-Cases $row unity 'playground-editmode-*.xml' $since $cases }
                     'run-dogfight'   { Import-Cases $row unity 'dogfight-editmode-*.xml' $since }
-                    'run-launch'     { Import-Cases $row unity-launch 'editmode-results-*.xml' $since 'SpaceDragon.LaunchLab.Tests.*' }
                 }
             }
             $stage = 'build support'
@@ -392,20 +390,12 @@ try {
     if ('LukeArena' -in $selected) {
         Invoke-Entry $entries.LukeArena run-playground Arena/Windows/LukeArena.exe 'arena-' '*.ArenaCoreTests.*'
     }
-    if ('RelayRun' -in $selected) {
-        Invoke-Entry $entries.RelayRun run-playground RelayRun/Windows/RelayRun.exe 'relay-' '*.RelayRunTests.*'
-    }
     if ('Dogfight' -in $selected) {
         Invoke-Entry $entries.Dogfight run-dogfight DogfightWindows/SpaceDragonDogfight.exe
         Invoke-Entry $entries.Dogfight.web run-dogfight DogfightWeb
     }
-    if ('LaunchLab' -in $selected) {
-        Invoke-Entry $entries.LaunchLab run-launch LaunchWindows/SpaceDragonLaunch.exe
-        # One shared player. The additive orbit scene has no separate suite.
-        foreach ($key in 'build','receipt','buildId','error','logs') { $entries.OrbitLab[$key] = $entries.LaunchLab[$key] }
-    }
     Save-Summary
-    foreach ($dir in 'unity','unity-launch','unity-town-drive','unity-town-drive-scene') {
+    foreach ($dir in 'unity','unity-town-drive','unity-town-drive-scene') {
         Get-ChildItem "$art/$dir" -File -Filter '*.log' -ErrorAction SilentlyContinue |
             Where-Object { $_.LastWriteTimeUtc -ge $started } |
             ForEach-Object { Copy-Item -LiteralPath $_.FullName -Destination "$logs/$dir-$($_.Name)" }

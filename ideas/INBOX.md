@@ -4,6 +4,21 @@ Write below in whatever order it occurs to you. Plain text is enough. You can al
 
 ## New thoughts
 
+### December 30, 2026 — SD-200 · People, archive and asset review
+
+> Ok I watched them.
+> Launch.mp4 is the old dragon. This and its environment can be deleted.
+> Remove both mom and dad from Luke’s arena and let’s just focus on his mechanics. Make it a general arena where you choose a person and we can just see what they are able to do.
+> Relay.mp4 also has the old dragon. Delete this environment
+>
+> For everything else, we need to create approved 3d assets before we go any further. I want no low quality assets.
+> Create 4 new chats on 6.3 ultra and work through the process of archiving all work and ensuring every piece that will be part of the game (town drive, dogfight, hum) is high quality and show me the 3D asset before we do anymore building. I need to see realistic looking people and the quality of the suburban town I bought for all parts of the drive.
+> To make life easier, I am going to end up changing the hum anyway, so don’t have them take off in the air together. Tell me where we currently stand with what I just saw and if that’s actually the latest and greatest also. Either way, no more gameplay or videos until I see legitimate people to start, both family members and suited up
+
+> You can also delete and clear space too
+
+CONFIRMED · in-progress · [Decision](../docs/decisions/2026-12-30-people-first.md) · [Verification](../docs/reports/2026-12-29-floorplan/people-first.md). Freeze the game and videos. Review actual everyday and suited people first. Archive HORIZON, withdraw the old environments and hold the new solo Arena and Hum direction for later.
+
 ### December 30, 2026 — SD-199 · One build and a complete review
 
 > Wrap up the work in other channels to get to a single build. Feel free to delegate work to the other sessions but let’s get to a current build, record videos for all facets of the game that we have so I can do a comprehensive review

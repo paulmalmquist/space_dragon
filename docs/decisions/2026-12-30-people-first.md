@@ -1,0 +1,20 @@
+# People and asset review before gameplay
+
+December 30, 2026 · SD-200 · CONFIRMED by Paul after the [HORIZON review](../reports/2026-12-29-floorplan/horizon.md)
+
+## What changes now
+
+Pause gameplay work, Unity builds and videos. Paul wants to see and decide on real 3D assets first. Begin with Paul, Maria, Luke, Luna and Lyla, each in daily clothing and with their suit. A usable mesh, a likeness decision and an outfit decision are separate. A successful file check does not grant any of those approvals. Keep models local and track the exact revision of each decision. No new reference, upload, spending or publication authority is implied.
+
+Inspect faces, skin, hair, eyes, mouths, proportions, hands, seams, materials and silhouettes in neutral light and at close range. Use age 5½ for Luke. Check personal features, the collar against the jaw, wrist and glove fit and how distinct each suit reads. Lyla’s color is OPEN. Do not substitute stock people or undetailed proxies to fill an approval slot.
+
+The purchased American Suburb set is the quality reference throughout both drives, including less prominent stretches, distant scenery, road edges, intersections, landscaping, traffic, commercial stops and parking. Require asset-level review across The Hum, home, town, dragon, cockpit, cabin, equipment, enemies and space environments. Keep missing or visibly inadequate pieces out of the approved set.
+
+## Retirements and deferred work
+
+* Retire the v003 Launch and Relay Unity environments and Launch’s separate Orbit scene. Retain Dogfight’s distinct mechanical dragon, its orbital environments, tooling shared with other parts of the game and the historical browser sources. SD-199 is a recoverable historical review.
+* Replace the parent-assisted Luke Arena direction in SD-093/094 with a general solo ability arena. Choose one person. Start with Luke’s own mechanics. Mom and Dad are no longer support partners in the arena. The selectable roster is OPEN. Campaign party rules are unchanged.
+* The Hum will change. Discard SD-194’s simultaneous family takeoff. Keep the living-room opening and leave the new beat OPEN. This does not cancel flight elsewhere.
+* These are directions for when Paul resumes development. Keep the archived executable and save data intact during the hold. Approvals of individual assets do not by themselves start a new build.
+
+See the [owner wording](../../ideas/INBOX.md) and [local review record](../reports/2026-12-29-floorplan/people-first.md).

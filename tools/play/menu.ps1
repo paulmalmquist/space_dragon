@@ -9,14 +9,10 @@ $Repo = (Resolve-Path -LiteralPath $Repo).Path
 $games = @(
   @{ name = 'Space Dragon Story'; exe = 'FrontDoorWindows/SpaceDragonStory.exe' }
   @{ name = 'Town Drive / garden center'; exe = 'TownDriveWindows/TownDrive.exe'; receipt = 'town-drive-build-receipt.json' }
-  @{ name = "Luke's Arena with Dad"; exe = 'Arena/Windows/LukeArena.exe' }
   @{ name = 'Dogfight'; exe = 'DogfightWindows/SpaceDragonDogfight.exe' }
   @{ name = 'First Contact / backyard pod'; exe = 'Windows/SpaceDragon.exe' }
-  @{ name = 'Relay Run'; exe = 'RelayRun/Windows/RelayRun.exe' }
   @{ name = "Luke's Playground"; exe = 'Playground/Windows/LukePlayground.exe' }
-  @{ name = 'Liftoff / Orbit'; exe = 'LaunchWindows/SpaceDragonLaunch.exe' }
   @{ name = 'Afternoon pickups with Mom'; exe = 'TownDriveWindows/TownDrive.exe'; receipt = 'town-drive-build-receipt.json'; launch = '-townPrologue' }
-  @{ name = "Luke's Arena with Mom"; exe = 'Arena/Windows/LukeArena.exe'; launch = '-arenaMaria' }
 )
 
 # Prefer this checkout's player, then the copies saved by next.mjs --fresh.
@@ -80,7 +76,6 @@ function Show-Menu {
   Write-Host '  Home      Enter chooses the walk. W moves. Space opens the door or boards.'
   Write-Host '            W drives, A/D steer, S brakes. After boarding and at the stop sign,'
   Write-Host '            let go of W, then press it. F parks. Space follows and collects.'
-  Write-Host '  Arena     W enters the ring. T asks for a toss. F dives. C or V to block.'
   Write-Host '  Pickups   Follow the pictures. Space or F clicks each belt.'
   Write-Host '  Dogfight  Move the mouse to fly and aim. Hold left click to shoot.'
   Write-Host '            F1 helps with words. Locked on: Space for breath, or B to board,'

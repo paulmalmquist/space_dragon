@@ -1,7 +1,7 @@
 # Video only. The active window must belong to this checkout's Windows player.
 [CmdletBinding()]
 param(
-    [Parameter(Mandatory)][ValidateSet('FirstContact','TownDrive','LukePlayground','LukeArena','RelayRun','Dogfight','LaunchLab','OrbitLab')][string]$Scene,
+    [Parameter(Mandatory)][ValidateSet('FirstContact','TownDrive','LukePlayground','LukeArena','Dogfight')][string]$Scene,
     [Parameter(Mandatory)][ValidateRange(1,3600)][int]$Seconds,
     [ValidateSet('1080p60','720p30')][string]$Preset = '1080p60',
     [string]$FFmpegPath
@@ -14,10 +14,7 @@ $players = @{
     TownDrive      = @('TownDriveWindows/TownDrive.exe',           '02-Town-Drive.mp4')
     LukePlayground = @('Playground/Windows/LukePlayground.exe',    '03-Lukes-Playground.mp4')
     LukeArena      = @('Arena/Windows/LukeArena.exe',              '04-Lukes-Arena.mp4')
-    RelayRun       = @('RelayRun/Windows/RelayRun.exe',            '05-Relay-Run.mp4')
     Dogfight       = @('DogfightWindows/SpaceDragonDogfight.exe', '06-Dogfight.mp4')
-    LaunchLab      = @('LaunchWindows/SpaceDragonLaunch.exe',      '07-LaunchLab.mp4')
-    OrbitLab       = @('LaunchWindows/SpaceDragonLaunch.exe',      '08-OrbitLab.mp4')
 }
 $relative, $name = $players[$Scene]
 $exe = (Get-Item -LiteralPath (Join-Path $repo "unity/SpaceDragon/Builds/$relative")).FullName

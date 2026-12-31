@@ -20,8 +20,8 @@ const save = (file, value) => writeFileSync(file, JSON.stringify(value,null,2)+'
 const ids = Object.keys(exe);
 const drivers = {
   FirstContact:['-phase0Journey'], TownDrive:['-phase0Journey'],
-  LukePlayground:['-phase0Luke'], LukeArena:['-phase0Luke'], RelayRun:['-phase0Luke'],
-  Dogfight:['-phase0Route','dogfight'], LaunchLab:['-phase0Route','launch']
+  LukePlayground:['-phase0Luke'], LukeArena:['-phase0Luke'],
+  Dogfight:['-phase0Route','dogfight']
 };
 // Preserve diagnostic events even if the route is incomplete.
 export function outcomes(run, id, mode = 'time', timingGuid) {
@@ -134,7 +134,7 @@ export function qualitySample(frames) {
 }
 
 async function play(id, mode, qualityRun = false) {
-  assert(process.platform==='win32' && Object.hasOwn(drivers,id),'Use a Windows scene ID. OrbitLab runs with LaunchLab.');
+  assert(process.platform==='win32' && Object.hasOwn(drivers,id),'Use an active Windows scene ID.');
   assert(['time','film','reload'].includes(mode));
   assert(mode!=='reload' || id==='FirstContact');
   const summary = join(root,'BuildReceipts/windows.json'), report = load(summary);

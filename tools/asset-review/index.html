@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Space Dragon · Family models</title>
+<style>
+*{box-sizing:border-box}body{--ink:#192735;--edge:#c8d1d5;--copper:#a54b25;margin:0;font:15px/1.48 'Segoe UI',system-ui,sans-serif;color:var(--ink);background:#fffefb}
+button,a{font:inherit;color:inherit;touch-action:manipulation}button{cursor:pointer;border:none;background:none;white-space:nowrap;font-weight:540}
+header,nav,.bar,footer,.switch,.tools,main,.line,.brand,.controls{display:flex;align-items:center}header{height:68px;background:#112233;color:#fff;justify-content:space-between;padding:0 3.5vw}
+.brand{gap:14px;font-weight:750;letter-spacing:.16em;font-size:14px}header svg{width:39px;height:35px}.brand span{color:#bfd1dc;font-weight:400;letter-spacing:0;font-size:16px;border-left:1px solid #495763;padding-left:20px;margin-left:10px}
+.badge,.label{font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase}.badge{color:#f7be85;letter-spacing:.14em}
+nav{justify-content:center;gap:clamp(20px,4vw,68px);height:58px;border-bottom:1px solid var(--edge)}
+nav button{height:100%;font-size:16px;border-bottom:3px solid transparent;padding:3px 9px 0}
+nav [aria-pressed=true]{color:var(--copper);border-color:var(--copper);font-weight:700}nav button:hover{color:var(--copper)}
+main{min-height:530px;height:calc(100dvh - 126px);align-items:stretch}
+#studio{position:relative;flex:1;min-width:0;overflow:hidden;background:radial-gradient(ellipse at 50% 35%,#f9faf8 0%,#e6e9e8 57%,#ccd4d6 100%);isolation:isolate}
+canvas{display:block;outline:0;cursor:grab;position:absolute;inset:0}canvas:active{cursor:grabbing}
+aside{display:flex;flex-direction:column;width:clamp(310px,26vw,415px);padding:clamp(18px,2.6vw,42px);border-left:1px solid var(--edge);overflow:auto}
+h1{font-size:clamp(40px,4.4vw,72px);letter-spacing:-.045em;line-height:1.05;margin:10px 0 7px;font-weight:620}
+#which{color:#526570;font-size:17px}.label{color:#596b78}
+.switch{margin:20px 0 24px;border-radius:8px;padding:4px;background:#e8ecee;gap:4px}
+.switch button{flex:1;line-height:34px;border-radius:6px}
+.switch [aria-pressed=true]{background:#fff;box-shadow:0 1px 3px #18253820;color:#173552;font-weight:680}
+.line{gap:7px;flex-wrap:wrap;margin-top:9px;margin-bottom:24px}
+.line button,.tools button,.controls button{padding:8px 11px;font-size:14px;border-radius:6px;border:1px solid #bfc8ca}
+button:hover{background:#f5f8f8}.tools button:hover,.controls button:hover{background:white}
+.line [aria-pressed=true],.tools [aria-pressed=true],.controls [aria-pressed=true]{background:#172c3d;border-color:#172c3d;color:#fff}
+.line button{flex:1}
+.bar{position:absolute;top:18px;left:20px;right:20px;justify-content:space-between;pointer-events:none;gap:8px}
+.tools,.controls{gap:4px;background:#ffffffdf;border-radius:10px;padding:4px;box-shadow:0 3px 16px #1f344315;pointer-events:auto}
+.tools button,.controls button{padding:6px 10px;border:0}
+.controls{position:absolute;bottom:23px;left:50%;transform:translateX(-50%)}
+#loading{position:absolute;top:48%;text-align:center;width:100%;padding:10px;pointer-events:none}
+#prompt{min-height:54px;font-size:15px;margin:8px 0 17px}
+#details{border-top:1px solid #d6dbdd;padding-top:18px;margin-bottom:15px}
+.warning{color:#99411c}
+.note{color:#556974;font-size:13px;margin:0 0 16px}
+footer{margin-top:auto;align-items:start;flex-direction:column;gap:6px}
+footer a{font-weight:640;text-decoration:none;color:#173c58}
+footer a:hover{text-decoration:underline}
+#meta,#stamp{font-size:12px;color:#536670;font-variant-numeric:tabular-nums}
+#stamp{font-family:Consolas,monospace}
+#hint{padding:7px 11px;color:#304958;border-radius:7px;background:#f8faf9cc;font-size:13px;pointer-events:none}
+@media(max-width:880px){#hint{display:none}.bar{justify-content:flex-end}.brand span{font-size:14px}}
+@media(max-width:700px){header{height:52px;padding:0 15px}.brand{font-size:11px;gap:9px}.brand svg{width:28px}.brand span{display:none}.badge{font-size:10px}
+nav{height:48px;gap:0;justify-content:space-evenly}nav button{font-size:15px}
+main{display:block;height:auto}#studio{height:54dvh;min-height:345px}.bar{top:10px;right:10px}.tools button,.controls button{font-size:13px;padding:6px 9px}.controls{bottom:12px}
+aside{width:auto;overflow:visible;display:grid;grid-template-columns:1fr 1fr;align-content:start;align-items:center;gap:3px 8px;padding:20px}aside>*{grid-column:1/-1}h1{font-size:39px;grid-column:1;margin:2px 0 5px}.switch{grid-column:2;grid-row:2;margin:0;font-size:14px}.switch button{line-height:32px}#which{font-size:14px;margin-bottom:9px}.line{margin:4px 0 15px}.line button{min-height:38px}}
+button[aria-pressed=true]:hover{background:#172c3d;color:#fff}
+nav button[aria-pressed=true]:hover,.switch button[aria-pressed=true]:hover{color:#a54b25;background:#fff}
+.vers{display:flex;align-items:center;justify-content:space-between;gap:10px}
+#switchVersion{font-size:14px;color:#97441e;text-decoration:underline;text-underline-offset:4px}
+#switchVersion:hover{background:none;color:#733718}
+@media(max-height:800px) and (min-width:701px){aside{padding:17px 23px}h1{font-size:40px}.line,.switch{margin-bottom:15px}.switch{margin-top:14px}.note{margin-bottom:5px}#details{margin-bottom:7px;padding-top:12px}}
+#review{padding:9px 11px;border:1px solid #92715b;border-radius:6px}#review:hover{background:#2a4052}
+dialog{color:#192735;border-radius:12px;border:none;padding:26px;box-shadow:0 16px 70px #12222e44;max-width:min(435px,92vw)}dialog::backdrop{background:#10202e66}
+dialog h2{margin:6px 0 12px;font-size:22px}dialog label{font-size:14px;display:block;margin:10px 0}
+dialog textarea,dialog select{display:block;width:100%;padding:9px;margin-top:5px;border:1px solid #99a9b3;font:inherit;font-size:15px;border-radius:6px}
+dialog textarea{resize:vertical}dialog .buttons{display:flex;justify-content:space-between;align-items:center;margin-top:14px;gap:5px}
+dialog button{font-size:14px;border:1px solid #acbcc4;border-radius:5px;padding:8px 10px}#save{background:#112737;color:white}
+#reviewClose{float:right;border:none;font-weight:600;font-size:21px;padding:0 8px}#stored{font-size:14px;color:#704226}#decisionState{font-size:12px;color:#8f4726}
+</style>
+</head>
+<body>
+<header><div class="brand"><svg viewBox="0 0 56 44" fill="none" aria-hidden="true"><path d="M1 3l22 10 5 16 5-16L55 3 43 20 28 41 13 20z" stroke="#eaa06e" stroke-width="2.4"/><path fill="#eaa06e" d="M28 1l4 6-4 8-4-8zM8 9l14 8 4 15zM48 9l-14 8-4 15z"/></svg>SPACE DRAGON<span>Family models</span></div><button id="review" class="badge" disabled>Review model ↗</button></header>
+<nav aria-label="Choose a person"><button data-name="Luke">Luke</button><button data-name="Paul">Paul</button><button data-name="Maria">Maria</button><button data-name="Luna">Luna</button><button data-name="Lyla">Lyla</button></nav>
+<main>
+<section id="studio" aria-label="3D inspection">
+ <div class="bar"><span id="hint">Drag to turn · Scroll to zoom · Right-drag to move</span><div class="tools"><button id="light">Side light</button><button id="wire">Wireframe</button><button id="reset">Reset</button></div></div>
+ <div class="controls" aria-label="Viewing angle"><button data-angle="0">Front</button><button data-angle="37">¾ view</button><button data-angle="90">Profile</button><button data-angle="180">Back</button></div>
+ <div id="loading">Opening local models…</div>
+</section>
+<aside>
+ <div class="vers"><span id="revision" class="label">Detail study</span><button id="switchVersion">See original</button></div>
+ <h1 id="person">Luke</h1><div id="which">Everyday clothes</div>
+ <div class="switch"><button data-look="Everyday">Everyday</button><button data-look="Suit">Suit</button></div>
+ <div class="label">Inspect</div><div class="line"><button data-view="Full">Full body</button><button data-view="Face">Face</button><button data-view="Hands">Hand</button></div>
+ <section id="details"><div class="label warning">Needs review</div><p id="prompt"></p>
+ <p class="note">Text-based models. The study adds 3D hair, brows and lashes to the original faces. Likeness and suit design still need separate approval.</p></section>
+ <footer><span id="decisionState"></span><a id="source">Download model ↓</a><span id="meta"></span><span id="stamp">SHA-256 · <span id="finger"></span></span></footer>
+</aside>
+</main>
+<dialog id="decision">
+<button type="button" id="reviewClose" aria-label="Close">×</button>
+<div class="label">Private review</div>
+<h2 id="decisionTitle"></h2>
+<p class="note">A decision applies only to this model revision. It does not start development or authorize publication.</p>
+<label>Assessment<select id="assessment"><option>Pending</option><option>Revise</option><option>Reject</option><option>Approve model</option></select></label>
+<label>Feedback<textarea id="feedback" rows="4" placeholder="What should change or stay?"></textarea></label>
+<div id="stored">Stored in this browser. Export a copy to keep your notes.</div>
+<div class="buttons"><button id="exportNotes">Export all saved notes</button><button id="save">Save decision</button></div>
+</dialog>
+<script src="./Models/index.js"></script>
+<script src="./Models/studio.js"></script>
+</body>
+</html>

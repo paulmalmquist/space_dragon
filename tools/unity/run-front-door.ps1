@@ -19,17 +19,17 @@ Push-Location $repo
 try {
     # Use the same input validators as the standalone builds. Town Drive checks
     # its asset manifest inside TownDriveProject.Setup.
-    foreach ($check in 'prepare-assets','prepare-launch-assets','prepare-launch-video',
+    foreach ($check in 'prepare-assets',
         'prepare-dogfight-assets','prepare-heroic-dragon','prepare-oscar-dragon',
         'prepare-oscar-mechanical','prepare-dogfight-audio-v002','../prepare-playground-hero',
-        'export-playground','export-arena','export-relay') {
+        'export-playground','export-arena') {
         & node --experimental-strip-types "tools/unity/$check.mjs" --verify
         if ($LASTEXITCODE -ne 0) { throw "Input verification failed for $check." }
     }
     & node tools/unity/ensure-metas.mjs Editor/FrontDoor Runtime/FrontDoor Playground Traversal --check
     if ($LASTEXITCODE -ne 0) { throw 'Missing Unity metadata.' }
 
-    # One batch process, including all eight scene generators and the title.
+    # One batch process, including the five scene generators and the title.
     $start = [DateTime]::UtcNow
     $params = '-batchmode -nographics -quit -buildTarget Win64 -projectPath "' + $project +
         '" -logFile "' + $Log + '" -executeMethod SpaceDragon.FrontDoor.Editor.FrontDoorProject.BuildWindows'
@@ -43,12 +43,7 @@ try {
         throw "Story generation or build failed. See $Log"
     }
 
-    # Match the launch player's relative paths and the ship build's credits.
-    $video = Join-Path $folder 'videos'
-    New-Item -ItemType Directory -Force -Path $video | Out-Null
-    foreach ($file in 'launch-blender-720.mp4','launch-blender-540.mp4','video-receipt.json') {
-        Copy-Item -LiteralPath (Join-Path $repo "assets/game/cinematics/launch-v003/$file") -Destination $video
-    }
+    # Ship the notices for the retained assets.
     $assets = Join-Path $project 'Assets/SpaceDragon'
     Copy-Item -LiteralPath "$repo/assets/source/dragons/oscar-creativo/mechanical-v004-NOTICE.txt" -Destination "$folder/dragon-mechanical-NOTICE.txt"
     Copy-Item -LiteralPath "$assets/Dogfight/Imported/PlanetSatellite-v001/planet-satellite-v001-NOTICE.txt" -Destination $folder
