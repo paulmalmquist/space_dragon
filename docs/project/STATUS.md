@@ -1,6 +1,6 @@
 # Current project state
 
-**December 31 / SD-200.** The adult walk is preserved. The [child walking study](../reports/2026-12-29-floorplan/portraits.md#child-walking-study) passed local file, contact, garment and steering checks. Owner assessment remains OPEN. [Current scope](../decisions/2026-12-30-people-first.md).
+**December 31 / SD-200.** The adult walk is preserved. The requested private child walk clip is ready. All 186 frames decoded. The [child walking study](../reports/2026-12-29-floorplan/portraits.md#child-walking-study) passed local file, contact, garment and steering checks. Owner assessment remains OPEN. [Current scope](../decisions/2026-12-30-people-first.md).
 
 **December 31 / SD-200 / HOLD.** Daz Studio 6 and all three Genesis 9 Starter Essentials packages are installed locally. [Daz and Blender](../reports/2026-12-29-floorplan/portraits.md#daz-and-blender) records the separate stock character and MakeHuman tests. Family likeness and wardrobe remain unapproved. No game work resumed.
 

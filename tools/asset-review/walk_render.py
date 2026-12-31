@@ -8,14 +8,25 @@ src,folder,frames = [Path(p).resolve() for p in sys.argv[sys.argv.index('--')+1:
 assert bpy.app.background and not bpy.app.online_access and not bpy.data.filepath
 bpy.ops.wm.open_mainfile(filepath=str(src),load_ui=False,use_scripts=False)
 scene = bpy.context.scene
-assert scene['review'].startswith('Generic Ty in courtyard') and scene.frame_end==155
-assert scene.render.fps==30 and scene.render.engine=='CYCLES'
+assert scene.render.engine=='CYCLES' and scene.frame_start==1
+junior = scene['review'].startswith('Junior courtyard study')
+if junior:
+    assert scene.frame_end==186 and scene.render.fps==36 and 'viewport' not in scene
+    assert src==folder/'Junior.blend'
+    # Match the adult review resolution and keep the child rig's authored timing.
+    scene.render.resolution_x,scene.render.resolution_y = 576,720
+    scene.render.resolution_percentage = 100
+    scene.cycles.samples = 3
+    scene.cycles.use_denoising = True
+else:
+    assert scene['review'].startswith('Generic Ty in courtyard') and scene.frame_end==155
+    assert scene.render.fps==30
 for im in bpy.data.images:
     if im.source=='FILE' and not im.packed_file:
         assert Path(bpy.path.abspath(im.filepath)).is_file(),im.name
 folder.mkdir(parents=True,exist_ok=True)
 frames.mkdir(parents=True,exist_ok=True)
-dest = folder/'Stride.blend'
+dest = src if junior else folder/'Stride.blend'
 scene.frame_set(1)
 if dest!=src:
     assert not dest.exists() and not list(frames.glob('*.png'))
