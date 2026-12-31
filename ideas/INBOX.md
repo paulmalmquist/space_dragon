@@ -4,6 +4,51 @@ Write below in whatever order it occurs to you. Plain text is enough. You can al
 
 ## New thoughts
 
+### December 31, 2026 — SD-200 · Generic walking test
+
+> this is encouraging. top priority is to get this person walking around a basic environment. possibly even town drive. and we can go thing by thing and upgrade it this way
+
+> Yes, include a short walking clip
+
+> so movement is another widely avaible resource pack i imagine. if we arent getting what we want, lets not be above repurposing existing frameworks and asset packs
+
+> what problems do you see there
+
+> the persons skin is brown everywhere but his face also
+
+[SD-200](../docs/project/IDEA_LEDGER.md#sd-200--december-30-2026--people-before-gameplay) · CONFIRMED · in-progress. Prioritize a generic adult, one interactive court and a short local clip. Reuse suitable motions. Match exposed skin materials. [Walking test](../docs/reports/2026-12-29-floorplan/portraits.md#walking-test). Town Drive is a candidate. Family use remains OPEN.
+
+### December 31, 2026 — SD-200 · Eye review
+
+> yes very good keep going. eyes now stand out as doll-like but continously improving
+
+> the eyelids are painted white instead of flesh colored
+
+> you can use that for my face when ready
+
+> but continue with the generic person first
+
+Keep the newly supplied self-portrait private and deferred for Paul's own face. Work on the generic adult alone until the eye review. Check the fitted lash and tear geometry against the skin on both sides.
+
+[SD-200](../docs/project/IDEA_LEDGER.md#sd-200--december-30-2026--people-before-gameplay) · CONFIRMED feedback · in-progress. Retain the softer skin and compare the [eye materials](../docs/reports/2026-12-29-floorplan/portraits.md#daz-and-blender) in the same portrait. All likeness decisions stay OPEN.
+
+### December 31, 2026 — SD-200 · Skin reflection
+
+> BETTER still not perfect but we are on the right track
+
+> its definitely more encouraging ...we just have this kind of plastic glossy shine
+
+[SD-200](../docs/project/IDEA_LEDGER.md#sd-200--december-30-2026--people-before-gameplay) · CONFIRMED feedback · in-progress. [Compare the skin changes](../docs/reports/2026-12-29-floorplan/portraits.md#daz-and-blender) with fixed lights and camera. Positive direction leaves approval OPEN.
+
+### December 31, 2026 — SD-200 · Daz and Blender portrait trial
+
+> https://youtu.be/Z0ea1XBzIx0?is=NyIiJkUEQrvSV4EK
+> Follow this tutorial please
+
+> clear space then
+
+[SD-200](../docs/project/IDEA_LEDGER.md#sd-200--december-30-2026--people-before-gameplay) · CONFIRMED · in-progress. Keep the trial local. Verify Daz Studio, the three Genesis 9 Starter Essentials parts and the Diffeomorphic workflow separately from the earlier MakeHuman comparison. The owner's subject remains one face in two outfits. Keep all game work on hold. [Evidence](../docs/reports/2026-12-29-floorplan/portraits.md#daz-and-blender)
+
 ### December 31, 2026 — SD-200 · Anatomical base and scan options
 
 > From the photos I am seeing we are not that much closer.

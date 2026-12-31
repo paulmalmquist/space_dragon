@@ -119,6 +119,8 @@ for mat in bpy.data.materials:
     elif 'fibers' in mat.name:
         value('Roughness',.46)
         value('Specular IOR Level',.269)
+if 'configure_review' in globals():
+    configure_review(scene,src,Path(dest).resolve())
 if int(samples)>=16:
     dst=Path(dest).resolve().with_suffix('.blend')
     if not dst.exists():

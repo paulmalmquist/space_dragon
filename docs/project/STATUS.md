@@ -1,5 +1,9 @@
 # Current project state
 
+**December 31 / SD-200.** The immediate priority is the [generic walking test](../reports/2026-12-29-floorplan/portraits.md#walking-test). The [specific exception](../decisions/2026-12-30-people-first.md) covers movement in a basic court and one short clip. Keep family references private, defer Paul's portrait, and leave production, gameplay and other filming on hold.
+
+**December 31 / SD-200 / HOLD.** Daz Studio 6 and all three Genesis 9 Starter Essentials packages are installed locally. [Daz and Blender](../reports/2026-12-29-floorplan/portraits.md#daz-and-blender) records the separate stock character and MakeHuman tests. Family likeness and wardrobe remain unapproved. No game work resumed.
+
 **December 31 / SD-200 / HOLD.** The [anatomical character trial](../reports/2026-12-29-floorplan/portraits.md#anatomical-base) failed the owner realism review. A separate Photo 5 close-up tests the eyes, skin and smile in two outfits. Keep all portraits, outfits, gameplay and integration on hold.
 
 **December 30 · SD-200 · HOLD.** [People first](../decisions/2026-12-30-people-first.md) supersedes earlier integration and filming plans. HORIZON is historical. No gameplay, builds or videos. The [ten model studies](../reports/2026-12-29-floorplan/people-first.md) await owner review in the local family viewer. No production artwork has passed this review.

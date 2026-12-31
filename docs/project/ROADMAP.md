@@ -1,5 +1,9 @@
 # What comes next
 
+**December 31 / SD-200.** The immediate priority is the [generic walking test](../reports/2026-12-29-floorplan/portraits.md#walking-test). The [specific exception](../decisions/2026-12-30-people-first.md) covers movement in a basic court and one short clip. Keep family references private, defer Paul's portrait, and leave production, gameplay and other filming on hold.
+
+**December 31 / SD-200.** Follow the [Daz and Blender study](../reports/2026-12-29-floorplan/portraits.md#daz-and-blender) through a single, age-appropriate close-up. Judge the eyes, smile, skin and hairstyle in everyday clothing and in a suit. A stock face supports the separate material and movement studies. Keep the other four faces and game work on hold pending review.
+
 **December 31 / SD-200.** Decide on one convincing [face and expression](../reports/2026-12-29-floorplan/portraits.md#anatomical-base) before scaling the method to the family. Review with ordinary and suit collars under matching light. No purchasing or game work authorized.
 
 **SD-200 · Current priority.** [Review the family](../decisions/2026-12-30-people-first.md) in clothes and in suits before any game work. Inspect actual assets for the entire drive, The Hum and Dogfight. After the hold is lifted, start the solo ability arena with Luke. The old parent pairings and simultaneous family takeoff are retired.

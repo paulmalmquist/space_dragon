@@ -1,5 +1,7 @@
 # Current milestone
 
+**December 31 / SD-200.** The immediate priority is the [generic walking test](../reports/2026-12-29-floorplan/portraits.md#walking-test). The [specific exception](../decisions/2026-12-30-people-first.md) covers movement in a basic court and one short clip. Keep family references private, defer Paul's portrait, and leave production, gameplay and other filming on hold.
+
 **HOLD · December 30, 2026 · SD-200.** [Asset review replaces gameplay and filming](../decisions/2026-12-30-people-first.md). Inspect and obtain owner approval of the people and their suits first. The historical milestones below do not authorize further gameplay or video work.
 
 **December 28 · [RIPPLE and LAGOON](../reports/2026-12-28-lenovo-pacing/README.md).** The worst garden transition fell from 85.52 to 13.28 ms. The Story route went from 15 frames over 33 ms on DAYSTAR to five and then zero on LAGOON. First-run consistency remains open. SD-176 passed its [isolated motion review](https://github.com/paulmalmquist/space_dragon/blob/lenovo/results/docs/reports/2026-12-28-tripo-family/README.md) with the game cast unchanged.
