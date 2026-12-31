@@ -2,10 +2,8 @@
 # Each quality cycle that changes the game: pick a new code word, move the old one to
 # "earlier", set "since" and replace the list. Plain words, one change a line, at most 12.
 # Rules: docs/plans/quality-loop.md#code-words. Check: dotnet test tools/unity/buildstamp/tests
-code word: TRANSMIT
-since: VELVET
-earlier: VELVET, ROSTER, BULWARK, JUMPSTART, CANOPY, BEARING, WAYPOINT, SALVO, QUICKSILVER, SPANNER, LAGOON, RIPPLE, DAYSTAR, GRAVITY, ECLIPSE, UMBRA, TETHER, SKYLIGHT, SUNBEAM, PERIGEE, STARDUST, NOVA, METEOR, HALO, APERTURE, BEACON, ECHO, SOLSTICE, DAYBREAK, SUNRISE, QUASAR, VECTOR, ZENITH, ORBIT, NEBULA, AURORA, PULSAR, COMET
-- Dogfight: Talk to Oscar in the Windows cockpit. Ask for a roll, scan or course.
-- Dogfight: Tap R3 to switch views. Hold R3 until Listening appears, then speak.
-- Dogfight: R3 + B cancels Oscar's order without starting a break turn.
-- Dogfight: Steering or calling for a roll gives you the helm back.
+code word: RETROJET
+since: TRANSMIT
+earlier: TRANSMIT, VELVET, ROSTER, BULWARK, JUMPSTART, CANOPY, BEARING, WAYPOINT, SALVO, QUICKSILVER, SPANNER, LAGOON, RIPPLE, DAYSTAR, GRAVITY, ECLIPSE, UMBRA, TETHER, SKYLIGHT, SUNBEAM, PERIGEE, STARDUST, NOVA, METEOR, HALO, APERTURE, BEACON, ECHO, SOLSTICE, DAYBREAK, SUNRISE, QUASAR, VECTOR, ZENITH, ORBIT, NEBULA, AURORA, PULSAR, COMET
+- Dogfight: Ask Oscar for a full stop. The ship brakes along its drift and fires its retro jets.
+- Dogfight: Near an orbital world, Oscar can skim past the edge without losing sideways motion.

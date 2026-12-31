@@ -416,10 +416,10 @@ namespace SpaceDragon.Dogfight
             Vector3 previousPosition=Flight.Position;
             float speedLimit = HasGrappler ? tuning.GrapplerSpeedMultiplier : 1;
             if (boarding != null) speedLimit = Mathf.Min(speedLimit, boarding.PickupLimit(Flight));
-            float helmSpeed = Flight.Speed;
+            Vector3 previousVelocity = Flight.Velocity;
             Flight.Tick(dt, input, Tactics.BoostMultiplier, Tactics.CanBoost && !HasGrappler, speedLimit);
-            HelmPhysics(dt,previousPosition,helmSpeed);
-            if (PortAvailable) KeepOrbitalClearance();
+            HelmPhysics(dt,previousPosition,previousVelocity);
+            if (PortAvailable) Flight.KeepOrbitalClearance(oscarPlanet, 700);
             playerRoot.SetPositionAndRotation(Flight.Position, Flight.Rotation);
             if (trial || orbital) { Tactics.Tick(dt); return; }
             AimWorld=gameCamera.ViewportPointToRay(new Vector3((aim.x+1)*.5f,(aim.y+1)*.5f,0)).GetPoint(450);
@@ -750,13 +750,14 @@ namespace SpaceDragon.Dogfight
             float jaw=burst==null?(!UseSpacecraftDragon&&fireClock>0?-.18f:-.025f):burst.Stage=="windup"?-.04f-.30f*Mathf.SmoothStep(0,1,burst.Progress):-.36f;
             presentation.SetPropulsionLook(tuning.EnablePropulsionStates,tuning.EnableMechaPanels);
             // With engine states on, the engines read the same speed value as the flight sound.
-            presentation.SetPropulsion(tuning.EnablePropulsionStates?Mathf.InverseLerp(20,148,Flight.Speed):Mathf.InverseLerp(20,100,Flight.Speed),Flight.Boosting,Flight.BreakActive,ReducedMotion);
+            bool braking = Flight.BreakActive || OscarBraking;
+            presentation.SetPropulsion(tuning.EnablePropulsionStates?Mathf.InverseLerp(20,148,Flight.Speed):Mathf.InverseLerp(20,100,Flight.Speed),Flight.Boosting,braking,ReducedMotion);
             presentation.Tick(dt,elapsed,Flight.Boosting,Flight.Bank,Flight.RollAngle,jaw,Flight.YawRate);
             finisherFeedback.Tick(dt,ReducedMotion);if(dt>0)visualMotion.localPosition+=finisherFeedback.VisualLungeOffset;
             var allyTarget=enemies.Find(e=>e.Id==wingman.TargetId&&!e.Dead);
             wingmanVisual.Tick(dt,Flight,wingman,allyTarget!=null?(Vector3?)allyTarget.Position:null,wingmanBeamEndpoint,ReducedMotion);
             for(int i=0;i<3;i++)damageVfx.SetDamage(((DragonSystem)i).ToString().ToLowerInvariant(),1-Tactics.GetHealth((DragonSystem)i)/tuning.MaxSystemHealth);
-            damageVfx.SetRepairProgress(Tactics.RepairProgress);damageVfx.Tick(dt);sound.Tick(dt,Flight.Boosting&&!Dead,Dead?0:Mathf.InverseLerp(20,148,Flight.Speed),Flight.RollActive?Flight.RollElapsed/Mathf.Max(.0001f,Flight.Tuning.RollDuration):-1,Flight.BreakActive&&!Dead);
+            damageVfx.SetRepairProgress(Tactics.RepairProgress);damageVfx.Tick(dt);sound.Tick(dt,Flight.Boosting&&!Dead,Dead?0:Mathf.InverseLerp(20,148,Flight.Speed),Flight.RollActive?Flight.RollElapsed/Mathf.Max(.0001f,Flight.Tuning.RollDuration):-1,braking&&!Dead);
             sound.SetAlarm(Dead?DogfightAlarm.None:(DogfightAlarm)(int)Tactics.HighestWarning);
             mouthLight.enabled=burst!=null;mouthLight.transform.position=Muzzle;mouthLight.intensity=beamActive?2.2f:burst==null?0:burst.Progress*2.5f;
             breathBeamEnds.Clear();
