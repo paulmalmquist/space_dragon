@@ -31,9 +31,12 @@ def _flow(role,pos):
         # Parting follows the hair over the temples, then softened vertical
         # waves along the two long masses behind the shoulders.
         split=np.tanh(6.8*(x-.125+.105*z))
-        D=split*(.11+1.14*top)+.14*np.sin(2.8*y+1.9*z)
+        D=split*(.095+1.17*top)+.19*np.sin(2.5*y+1.9*z)
         F=np.stack([D,fall+.43*top,-.24-.36*front+.14*np.sin(3*y+x)],1)
-        drape=np.stack([.15*np.sin(y*3.8+z*2.6),fall,.085*np.sin(y*4.1+x)-.055],1)
+        drape=np.stack([.19*np.sin(y*3.2+z*2.6)+.11*np.sin(y*2.9+x),fall,.11*np.sin(y*3.4+x)-.055],1)
+        shoulder=smooth((-y-1.09)/.77)*smooth((z+1.34)/.57)*smooth((-x-.55)/.37)
+        comb=np.stack([-.54*np.exp(-((y+3.68)/.52)**2)+.14*np.sin(2.9*y+2*x),fall,.45-.15*np.sin(2.9*y)],1)
+        drape=towards(drape,comb,shoulder)
         return towards(drape,F,smooth((y+.59)/1.28))
     if role=='paul':
         # Comb back from the frontal peak. Turn down over the ears and nape.
@@ -45,7 +48,7 @@ def _flow(role,pos):
         return towards(neck,frontedge,weight)
     if role=='luke':
         # Wind-swept short hair. A gently uneven part keeps the locks cohesive.
-        fore=np.stack([-.54+.68*x+.2*np.sin(4*y+1.2*x),fall+.32*top,.78+.39*z],1)
+        fore=np.stack([-.73+.40*x+.45*np.sin(4.4*y+1.3*x),fall+.32*top,.84+.39*z],1)
         back=np.stack([.53*x-.24,fall,-.87+.3*top],1)
         return towards(back,fore,smooth((z+1.58+.23*x)/1.28))
     # Preserve Luna's side-swept fringe on both hairstyles.
@@ -115,7 +118,9 @@ def refine(d,b,role):
     ok=(rgb@np.array([.24,.65,.11])<lim)&(rgb[:,0]>1.25*rgb[:,2])
     temple=(abs(sx)>.89)&(sy<.75)&(sy>(-1.65 if role=='maria' else -.51))&(sz> -1.97)&(sz<.33)
     if role in ('luke','paul'):
-        temple|=(sy<.04)&(sy>-.98)&(sz<-1.94)
+        temple|=(sy<.095)&(sy>-1.24)&(sz<-1.85)
+    if role=='paul':
+        ok|=(sy<-.17)&(sy>-1.25)&(sz<-1.94)&(rgb[:,1]<.318)&(rgb[:,0]>rgb[:,2]*1.33)
     ok&=temple
     ff=faces[ok[faces].all(1)]
     if len(ff):
@@ -128,6 +133,23 @@ def refine(d,b,role):
         points=np.vstack((points,interp(vv)))
         normals=np.vstack((normals,unit(interp(head['NORMAL']))))
         pigment=np.vstack((pigment,g.color_linear(interp(rgb))*.7))
+    if role=='maria' and d['meshes'][2].get('name','').endswith('Everyday'):
+        # The hair over the left shoulder belongs to the clothing mesh.
+        body,attr,tri=g.mesh(d,b,2)
+        from pigtails import color
+        shades=color(d,b,attr,body)/255.
+        vs=(attr['POSITION']-origin)/scale
+        bx,by,bz=vs.T
+        inside=(by< -1.33)&(by> -5.12)&(bx<-.68)&(bx> -2.37)&(bz>-.89)
+        brown=(shades[:,0]>shades[:,2]*1.72)&(shades[:,1]<.20)&(shades[:,0]<.34)
+        patch=tri[(inside & brown)[tri].all(1)]
+        q=vs[patch]
+        area=np.linalg.norm(np.cross(q[:,1]-q[:,0],q[:,2]-q[:,0]),axis=1)
+        at=patch[rng.choice(len(patch),3850,p=area/area.sum())]
+        bary=rng.dirichlet([1.,1.,1.],size=len(at))[:,None,:]
+        points=np.vstack((points,(bary@vs[at])[:,0,:]))
+        normals=np.vstack((normals,unit((bary@attr['NORMAL'][at])[:,0,:])))
+        pigment=np.vstack((pigment,g.color_linear((bary@shades[at])[:,0,:])*.66))
     x,y,z=points.T
     ax=np.abs(x)
     disallow=(ax<.94)&(y<.42)&(z>-.58)
@@ -142,11 +164,12 @@ def refine(d,b,role):
         disallow|=(abs(x)<.41)&(abs(y-2.07)<.21)&(abs(z+2.66)<.37)
     disallow|=(ax<.95)&(y<.24)&(z>-.88)
     ids=np.flatnonzero(~disallow)
-    count={'maria':5650,'luke':4300,'paul':4350,'luna':5200,'lyla':5200}[role]
+    count={'maria':7050,'luke':4520,'paul':4650,'luna':5320,'lyla':5520}[role]
     weight=1.0+.82*smooth((z+1.98)/1.42)+.34*smooth((y-.62)/.51)
     if role=='luna':weight*=1-.55*smooth((-z-2.8)/.89)
     if role=='lyla':weight*=1-.28*smooth((ax-1.6)/.61)
-    if role=='maria':weight*=1-.35*smooth((-y-.95)/1.26)
+    if role=='maria':weight*=1+.28*smooth((-y-1.16)/.86)*smooth((z+1.22)/.76)
+    if role=='paul':weight*=1+1.69*smooth((-y+.18)/.83)*smooth((-z-1.87)/.51)
     roots=rng.choice(ids,min(count,len(ids)),replace=False,p=weight[ids]/weight[ids].sum())
     idx=cKDTree(points[ids])
     def project(v,n):
@@ -167,11 +190,13 @@ def refine(d,b,role):
     normal=normals[roots]
     _,normal,_,_=project(p,normal)
     uvw=unit(tangent(_flow(role,p),normal))
-    sideways=rng.normal(0,.055,(n,1))
-    loose=(rng.random((n,1))<.044)
-    length=rng.uniform(.34,.77,(n,1))
+    sideways=rng.normal(0,.043,(n,1))
+    loose=(rng.random((n,1))<(.112 if role!="paul" else .073))
+    length=rng.uniform(.41,.87,(n,1))
     length*=np.where(rng.random((n,1))<.12,.65,1.)
-    length*={'maria':1.58,'luke':.85,'paul':.81,'luna':1.14,'lyla':1.22}[role]
+    length*={'maria':1.82,'luke':.89,'paul':.82,'luna':1.25,'lyla':1.36}[role]
+    if role=='paul':
+        length*=1-.59*smooth((-p[:,1:2]+.25)/.8)*smooth((-p[:,2:3]-1.6)/.57)
     theta=rng.uniform(0,2*np.pi,(n,1))
     # Follow coherent guides constrained by moving planes along the hair mesh.
     # Stop projecting once a guide leaves a boundary, instead of crossing bare skin.
@@ -183,7 +208,7 @@ def refine(d,b,role):
         t=k/steps
         aimed=unit(tangent(_flow(role,p),normal))
         follow=unit(uvw*.64+aimed*.36)
-        wave=.032*np.sin(theta+3.75*t)
+        wave=.059*np.sin(theta+4.28*t)
         direction=unit(tangent(follow+np.cross(follow,normal)*(sideways+wave),normal))
         pred=p+length/steps*direction
         point,new,dist,align=project(pred,normal)
@@ -203,6 +228,11 @@ def refine(d,b,role):
     centers=np.stack(center,1)[valid]
     norm=unit(np.stack(basis,1)[valid])
     hue=_swatch(role,pigment[roots[valid]])
+    # Graduated undercut follows the curve of the nape, thinning into the neck.
+    if role=='paul':
+        ny=centers[:,0,1];nz=centers[:,0,2]
+        root=smooth((-ny+.20)/1.14)*smooth((-nz-1.6)/.67)
+        hue*=1-.47*root[:,None]
     size=lengths[valid]
     n=len(size)
     # Smooth out piecewise-linear kinks in the guide without changing its anchor.
@@ -217,17 +247,23 @@ def refine(d,b,role):
     norm=unit(np.cross(across,run))
     # Glancing silk highlights move across each lock. Each has its own pitch,
     # and a thin halo strand is released from only a few of them.
-    mainlift=rng.uniform(.016,.045,rngshape)
+    mainlift=rng.uniform(.019,.057,rngshape)
+    if role=='paul':mainlift*=1-.60*root[:,None,None]
     curl=rng.normal(0,.022,rngshape)
     phase=theta[valid,None,:]
     wave=np.sin(3.2*tt+phase)-np.sin(phase)
-    basehue=hue[:,None,:]*rng.lognormal(-.04,.23,rngshape)
+    # Graduated bands of highlights within each lock rather than per-fiber dots.
+    xx,yy,zz=centers[:,0].T
+    groove=np.sin(14*xx-4*np.cos(1.9*yy)+8*zz)
+    if role=='maria':
+        groove=np.sin(19*xx+1.8*np.sin(2.7*yy)+8*zz)
+    basehue=hue[:,None,:]*rng.lognormal(-.054,.246,rngshape)*(1+.185*groove[:,None,None])
     pos=[];ns=[];cols=[];faces=[]
     count=0;start=0
     for j in range(3):
         loosefiber=loose[valid,None,:] & (j==2)
         move=(j==1)-(j==2)
-        width=rng.uniform(.0039,.0076,rngshape) if not j else rng.uniform(.00105,.00285,rngshape)
+        width=rng.uniform(.0032,.0065,rngshape) if not j else rng.uniform(.00112,.0032,rngshape)
         # Width is the half-width of the ribbon, tapering to a fine tip.
         width*=np.where(loosefiber,.78,1.0)
         width=width*(1-.973*tt**1.68)*(.75+.25*smooth(tt/.17))
@@ -235,11 +271,12 @@ def refine(d,b,role):
         drift=drift+arc*curl*.54+wave*tt*rng.normal(0,.0035 if j==0 else .011,rngshape)
         height=mainlift*arc*(1 if not j else rng.uniform(1.,1.32,rngshape))
         height=height+.008*tt-.0057*(1-tt)
-        height+=loosefiber*(rng.uniform(.023,.066,rngshape)*arc+.019*tt**2)
+        height+=loosefiber*(rng.uniform(.028,.095,rngshape)*arc+.035*tt**2)
+        drift+=loosefiber*rng.normal(0,.048,rngshape)*tt**1.53
         if j:
             height+=rng.uniform(.001,.006,rngshape)*smooth(tt/.22)
         path=centers+norm*height+across*drift
-        twist=rng.uniform(-.31,.31,rngshape)+.13*wave
+        twist=rng.uniform(-.26,.26,rngshape)+.17*wave
         cross=unit(across+norm*twist)
         aim=unit(np.cross(cross,run))
         pair=np.array([-1.,1.])[None,None,:,None]
@@ -263,43 +300,166 @@ def refine(d,b,role):
         ns.append(normals2[V].reshape(-1,3))
         cols.append(colors[V].reshape(-1,3))
         count+=n;start+=len(pflat)
+    def comb(curve,axis,tone,half,variance=.25):
+        """Add swept, tapered ribbons following explicitly drawn guide families."""
+        nonlocal start,count
+        n,N=curve.shape[:2]
+        u=np.linspace(0.,1.,N)[None,:,None]
+        # Seat each added guide on an actual scalp/lock sample. Ease the
+        # correction down its first arc so flyaways cannot float in space.
+        nn=ids[idx.query(curve[:,0],k=1)[1]]
+        anchor=points[nn]-.004*normals[nn]
+        curve=curve+(anchor-curve[:,0])[:,None,:]*(1-smooth(u/.27))
+        run=unit(np.gradient(curve,axis=1))
+        side=unit(np.cross(run,axis))
+        phase=rng.uniform(-np.pi,np.pi,(n,1,1))
+        twist=.22*np.sin(3.6*u+phase)+rng.normal(0,.12,(n,1,1))
+        cross=unit(side+axis*twist)
+        width=rng.uniform(*half,(n,1,1))*(1-.962*u**1.68)*(.64+.36*smooth(u/.19))
+        w=cross*width
+        pos.append(np.stack((curve-w,curve+w),axis=2).reshape(-1,3)*scale+origin)
+        aim=unit(np.cross(cross,run))
+        ns.append(unit(np.stack((aim-side*.26,aim+side*.26),axis=2)).reshape(-1,3))
+        sheen=.88+.15*np.sin(4.1*u+phase)+.23*smooth(u/.50)
+        intensity=rng.lognormal(-.045,variance,(n,1,1))*(.63+.39*smooth(u/.28))*sheen
+        color=intensity*tone
+        cols.append(np.clip(np.stack((color*.90,color*1.055),axis=2).reshape(-1,3),.001,.89))
+        i=(start+np.arange(n*N).reshape(n,N)[:,:-1]*2).ravel()
+        faces.append(np.column_stack((i,i+1,i+2,i+1,i+3,i+2)).reshape(-1,3))
+        start+=n*N*2
+        count+=n
+
     if role=='luke':
-        # The wide central fringe has a few exposed patches of the old atlas.
-        # A second set of locks follows that volume down to independent tips.
-        locks = [(-.09,-.335,.61,.031),(.044,-.154,.464,.054),
-                 (.092,-.022,.422,.045),(.132,.072,.459,.05),
-                 (.167,.167,.481,.044),(.192,.264,.466,.040),
-                 (.223,.36,.54,.039),(.257,.448,.565,.045),
-                 (.29,.526,.525,.038),(.312,.582,.538,.035),
-                 (.282,.539,.509,.021),(.32,.584,.656,.025)]
-        for root,tip,low,spread in locks:
-            n=76
-            u=np.linspace(0,1,10)[None,:]
-            offset=rng.normal(0,spread,(n,1)).clip(-2*spread,2*spread)
-            y=(1-u)*rng.uniform(.978,1.128,(n,1))+u*rng.normal(low,.04,(n,1))
-            x=root+(tip-root)*u**1.43+offset*(1.24-.82*u)+.021*np.sin(3.7*u)
-            z=.349-.89*(x-.015)**2-.130*(1-y)+.057*np.sin(2.85*u)
-            z+=.047*smooth((x-.331)/.145)+rng.normal(0,.009,(n,1))-.075*(1-u)**6
+        # Asymmetric overlapping sweeps. Root and falling end are offset so
+        # the fringe breaks into arcs rather than radiating from one point.
+        locks=[(-.233,-.79,.93,.068),(-.174,-.682,.788,.049),
+               (-.098,-.542,.756,.022),(-.04,-.518,.706,.057),
+               (.009,-.409,.58,.042),(.078,-.457,.624,.061),
+               (.124,-.232,.641,.029),(.163,-.185,.507,.038),
+               (.178,-.095,.626,.073),(.211,.033,.479,.069),
+               (.232,.062,.503,.12),(.237,.216,.614,.131),
+               (.254,.338,.489,.125),(.303,.499,.522,.118),
+               (.347,.683,.622,.148),(.35,.592,.526,.159),
+               (.41,.763,.682,.157),(.455,.718,.732,.152)]
+        for root,tip,low,arc in locks:
+            n=31
+            u=np.linspace(0,1,13)[None,:]
+            h=rng.uniform(1.247,1.326,(n,1))
+            level=rng.normal(low,.029,(n,1)).clip(.403,1.04)
+            y=h+(level-h)*u
+            offs=np.clip(rng.normal(0,.038,(n,1)),-.091,.091)
+            bend=arc+rng.normal(0,.012,(n,1))
+            x=root+(tip-root)*u**1.34+bend*np.sin(3.14*u)+offs*(1.42-.87*u)
+            x+=.022*np.sin(5.6*u+root*11)+rng.normal(0,.017,(n,1))*u**3
+            z=.378-.72*(x-.016)**2-.139*(1-y)
+            z+=.094*smooth((x-.328)/.208)+.051*smooth((-x-.262)/.206)
+            z+=.053*np.sin(2.94*u)+rng.normal(0,.013,(n,1))
+            z-=.32*(1-u)**4+.017*u**6
+            # A few fine tips stray from the clump and catch a grazing light.
+            z+=rng.uniform(.014,.064,(n,1))*(rng.random((n,1))<.087)*np.sin(np.pi*u)
             curve=np.stack((x,y,z),2)
-            direction=unit(np.gradient(curve,axis=1))
-            axis=unit(np.stack((x*1.41,y*.2,np.ones_like(y)),2))
-            side=unit(np.cross(direction,axis))
-            shape=rng.uniform(.001,.0036,(n,1))*(1-.98*u**1.4)
-            w=side*shape[:,:,None]
-            pos.append(np.stack((curve-w,curve+w),axis=2).reshape(-1,3)*scale+origin)
-            ns.append(unit(np.stack((axis-side*.32,axis+side*.32),axis=2)).reshape(-1,3))
-            intensity=rng.lognormal(-.06,.37,(n,1))*(.84+.22*u)
-            cols.append(np.repeat((intensity[:,:,None]*[.043,.018,.009]).reshape(-1,3),2,axis=0))
-            i=(start+np.arange(n*10).reshape(n,10)[:,:-1]*2).ravel()
-            faces.append(np.column_stack((i,i+1,i+2,i+1,i+3,i+2)).reshape(-1,3))
-            start+=n*20
-            count+=n
+            axis=unit(np.stack((x*1.25,.17*y,np.ones_like(y)),2))
+            color=np.array([.053,.022,.010])*rng.uniform(.72,1.22)
+            comb(curve,axis,color,(.00145,.0042),.33)
+        # Separate the front wave into lazy, left-swept curls with individual
+        # thinner, darker underlayers. Local arcs cross the bright atlas seam.
+        for xa,xb,xc,low,bump,tint in [
+                (.24,.055,-.596,.794,.043,1.06),
+                (.14,-.021,-.444,.588,.066,1.38),
+                (.213,.038,-.324,.556,.068,.62),
+                (.255,.089,-.149,.465,.082,1.52),
+                (.309,.178,-.021,.524,.08,.64),
+                (.336,.29,.137,.423,.077,1.39),
+                (.46,.425,.289,.534,.095,.68),
+                (.30,.499,.431,.467,.096,1.41),
+                (.331,.57,.587,.493,.092,.89),
+                (.399,.637,.647,.541,.073,1.20),
+                (.412,.717,.719,.635,.048,.77),
+                (.455,.754,.806,.617,.046,1.26)]:
+            n=28 if xc<.54 else 45
+            u=np.linspace(0.,1.,14)[None,:]
+            y0=rng.normal(1.37,.026,(n,1))
+            y=y0+(rng.normal(low,.029,(n,1)).clip(.39,1.1)-y0)*u
+            x=xa*(1-u)**2+xc*u**2+2*xb*u*(1-u)
+            x=x+rng.normal(0,.034,(n,1))*(1.31-.87*u)+.054*np.sin(4.2*u+2.1*xc)
+            x+=rng.normal(0,.021,(n,1))*u**4
+            z=.37-.70*(x-.013)**2-.108*(1-y)+bump*np.sin(2.7*u)
+            z+=.094*smooth((x-.42)/.193)+.059*smooth((-x-.279)/.234)
+            z+=rng.normal(0,.006,(n,1))-.309*(1-u)**4
+            axis=unit(np.stack([1.16*x,.19*y,np.ones_like(x)],2))
+            tone=np.array([.058,.023,.011])*tint
+            comb(np.stack((x,y,z),2),axis,tone,(.0013,.0039),.24)
+    elif role=='maria' and d['meshes'][2].get('name','').endswith('Everyday'):
+        # A long gravity-led section joins the crown and shoulder mesh. Fine
+        # traveling bands follow the slope of the fabric along its outer hem.
+        for j,q in enumerate(np.linspace(-1,1,16)):
+            n=23
+            u=np.linspace(0,1,25)[None,:]
+            y0=rng.normal(-1.21,.108,(n,1))
+            y=y0+(-4.91+.45*abs(q)+rng.normal(0,.123,(n,1))-y0)*u
+            axis0=np.interp(-y,[.9,1.5,2.5,3.2,3.9,4.5,5.1],[-1.389,-1.455,-1.32,-1.39,-1.62,-1.67,-1.45])
+            spread=.292+.178*np.sin(u*np.pi)
+            x=axis0+q*spread+.047*np.sin(7.34*u+q*2)+rng.normal(0,.029,(n,1))
+            x+=rng.normal(0,.049,(n,1))*u**2
+            z=np.interp(-y,[.91,1.48,1.74,2.46,3.10,3.43,3.99,4.51,5.19],
+                           [-.28,-.455,-.378,-.135,.063,.15,.56,.89,1.16])
+            z+=.064-.128*q*q+.036*np.sin(2.4*j+6*u)+rng.normal(0,.015,(n,1))
+            z-=.28*(1-u)**8
+            axis=unit(np.stack([1.26*(x-axis0),.32+u*.15+y*0,np.ones_like(y)],2))
+            tone=np.array([.058,.021,.009])*rng.uniform(.78,1.27)
+            comb(np.stack((x,y,z),2),axis,tone,(.00145,.0045),.273)
+    elif role=='luna':
+        # Arc across the crest of the ponytail, then fold down around the
+        # outside of the plume. Loosen each section separately at the tips.
+        from scipy.interpolate import CubicSpline
+        knots=[0.,.13,.25,.39,.56,.72,.86,1.]
+        line=np.array([[.28,2.59,-2.95],[.63,2.98,-3.29],[1.02,2.97,-3.69],
+                       [1.38,2.54,-3.87],[1.574,1.82,-4.01],[1.482,1.20,-4.06],
+                       [1.15,.715,-4.13],[.81,.282,-4.135]])
+        spline=CubicSpline(knots,line,axis=0)
+        for q in np.linspace(-1,1,12):
+            n=16
+            u=np.linspace(0.,1.,23)[None,:]
+            fraction=u*rng.uniform(.94,1.039,(n,1))
+            curve=spline(fraction)
+            run=unit(np.gradient(curve,axis=1))
+            side=unit(np.cross(run,[0.,0.,1.]))
+            axis=unit(-side+.44*q*np.array([0.,0.,1.]))
+            drift=q*(.215+.13*np.sin(np.pi*u))+.04*np.sin(10*u+q)+rng.normal(0,.024,(n,1))
+            move=.049-.119*q*q+.023*np.sin(7*u+q)+rng.normal(0,.012,(n,1))
+            curve+=axis*move[:,:,None]
+            curve[:,:,2]+=drift
+            comb(curve,axis,np.array([.141,.061,.026])*rng.uniform(.84,1.22),(.0016,.0037))
+    elif role=='lyla':
+        # Loose ends released as the elastic's tension fades. Their narrow
+        # spread follows the two slightly different tip shapes.
+        for sign in (-1,1):
+            for j in range(11):
+                n=16
+                u=np.linspace(0.,1.,15)[None,:]
+                y0=rng.uniform(-.41,.24,(n,1))
+                y=y0+(rng.normal(-1.44,.11,(n,1))-y0)*u
+                q=(j-5)/5
+                ax=2.08-.11*u**1.86+.31*q*(1-.64*u)
+                x=sign*(ax+.045*np.sin(5*u+q*2)+rng.normal(0,.03,(n,1)))
+                x+=rng.normal(0,.038,(n,1))*u**3
+                z=-1.61-.175*(sign<0)-.12*q*q-.355*u**2-.268*(1-u)**7
+                z=z+.038*np.sin(6.4*u+q)+rng.normal(0,.014,(n,1))
+                axis=unit(np.stack([1.76*(x-sign*2.04),-.21-.5*u**3+0*y,np.ones_like(y)],2))
+                tone=np.array([.149,.068,.028])*rng.uniform(.78,1.24)
+                comb(np.stack((x,y,z),2),axis,tone,(.0016,.0039))
     xyz=np.concatenate(pos);normal=np.concatenate(ns);rgb=np.concatenate(cols);tri=np.concatenate(faces)
+    # Compress exceptionally bright tips to keep rolled highlights in gamut
+    # without changing their chroma. Strongest on the short, light crop.
+    peak=rgb.max(1,keepdims=True)
+    shoulder={'paul':.419,'maria':.138,'luke':.135,'luna':.32,'lyla':.32}[role]
+    high=np.maximum(peak-shoulder,0.)
+    rgb*=1-(high-high/(1.+high/shoulder*2.))/np.maximum(peak,1.e-7)
     assert np.isfinite(xyz).all() and np.isfinite(normal).all() and np.isfinite(rgb).all()
     assert tri.min()==0 and tri.max()==len(xyz)-1 and np.min(np.linalg.norm(normal,axis=1))>.99
     pr['attributes']={k:g.put(d,b,'VEC3',arr) for k,arr in [('POSITION',xyz),('NORMAL',normal),('COLOR_0',rgb)]}
     pr['indices']=g.put(d,b,'SCALAR',tri)
     m=d['materials'][pr['material']]
-    m.update(name='Combed fibers',doubleSided=True,pbrMetallicRoughness=dict(roughnessFactor=.60,metallicFactor=0.))
+    m.update(name='Combed fibers',doubleSided=True,pbrMetallicRoughness=dict(roughnessFactor=.55,metallicFactor=0.))
     d['buffers'][0]['byteLength']=len(b)
     return count

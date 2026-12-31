@@ -2,6 +2,25 @@
 
 December 31, 2026 · art/people-first above 2f273dfa · [Direction](../../decisions/2026-12-30-people-first.md) · [Prior study](people-first.md)
 
+## Natural smiles
+
+December 31, 2026 · art/people-first above a6875215 · IMPLEMENTED and locally VERIFIED for static inspection. Owner review OPEN. Game work, videos and release remain on HOLD.
+
+**Review.** Open Space Dragon Family 3D on the desktop and choose Everyday or Suit. Press B for the previous smile, then B to return. Manual rotation, pan and zoom persist across revision and outfit changes for the same person. Choose Close-up and Side light for the lip edges and hairline. Family.jpg shows both outfits. Family-Comparison.jpg and Family-Angles.jpg show the differences and the profile views. Each full body has its own framing.
+
+**Work.** Checked five source meshes and the matching rig records in Tripo Studio. Reused their existing geometry and material maps locally. No new generation, uploads, spending or publication. The local landmark fit now reduces jaw opening, draws in the corners with independent offsets, softens the cheek folds and raises the lower lids. Photo 4 has a closed smile. Photo 3 and Photo 5 keep some teeth visible. The other two models share the same face as requested. The light suit color is OPEN. Added uneven locks and fine hairs along the hairline, reduced the pale streak in the short fringe and matched the lower neck color to the original Tripo material. A second texture coordinate set controls local roughness across the T-zone, lips and cheeks.
+
+| Check | Evidence |
+| --- | --- |
+| Local inventory | Natural has ten GLBs with 663,241 to 794,782 triangles and 13,755 to 20,009 scalp strands each. Refined retains its ten archived checksums. The previous viewer metadata and stills are in Archive/Refined-a6875215. All models, private inputs and fitted data remain outside Git. |
+| Format | Khronos validator returned zero errors and zero warnings on 20 GLBs. All files match the bytes in the viewer. Checks.json SHA-256 `f75bcfa73ad9239f4ea615b522e2dd62f54a317ca2b0297b39196b207443ec44`. Register SHA-256 `f426eefb91f181554ade032326e143594daa3b3893246d95bbedac1e09c4e461`. |
+| Surface checks | check_portraits.py found zero open or over-connected edges in each defined front face region. Both looks matched cornea, brow and lash positions within 0.0001 mm. The shared central face matched on position and color. Each mouth had a varying roughness map. At least 95% of sampled mouth vertices within each pair had a nearest vertex on the other outfit within 0.167 mm. Maximum distance was 1.64 mm. Tessellation differs across outfits. These distances measure sampling, not resemblance. |
+| Expressions | The deformation on a 137 by 151 grid around each mouth had a positive planar Jacobian at all samples for the fully weighted fit. In fixed front projections at 0.14 mm pitch, dark mouth and light enamel area estimates decreased for all ten models across three thresholds each. These color estimates cannot establish naturalness. |
+| Viewer | Windows Edge software WebGL rendered all 10 new files and five earlier front views. The local link passed orbit, zoom, side lighting, Pigtails suit download hash and comparison tests. The cropped viewport matched exactly after returning from B and outfit changes. A separate offline profile passed note isolation and export, wireframe, light and narrow layout checks. |
+| Limits | The smiles are fixed. Tooth edges rely on color and relief. Some hair masses look solid in profile and skin retains traces of baked lighting. Review the fringe, nose shadow, mouth and collar at close range. No rigging of these exports, Unity integration, game builds, video, mobile device test or hardware timing. |
+
+**Next decision.** The owner reviews the likeness, expression and outfit of each study separately. Do not resume production without further direction.
+
 ## Refined portraits
 
 December 31, 2026 · art/people-first above 58d9d458 · IMPLEMENTED and locally VERIFIED · Owner review OPEN · HOLD for game work and release.

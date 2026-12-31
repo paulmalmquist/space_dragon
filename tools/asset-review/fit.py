@@ -96,7 +96,7 @@ if __name__ == '__main__':
     assert len({v['label'].lower() for v in recipe.values()}) == len(recipe)
     for k in ('reference', 'points'):
         assert recipe['luna'][k] == recipe['lyla'][k]
-    dest = root / 'Refined'
+    dest = root / 'Natural'
     dest.mkdir(exist_ok=True)
     for slot in sys.argv[3:] or recipe:
         for look in ('everyday', 'suit'):

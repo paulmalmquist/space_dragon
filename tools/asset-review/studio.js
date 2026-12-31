@@ -19,8 +19,17 @@ controls.zoomSpeed=1.3
 controls.screenSpacePanning=true
 controls.maxPolarAngle=Math.PI*.92
 controls.minPolarAngle=.08*Math.PI
-controls.addEventListener('change',render)
-controls.addEventListener('start',()=>setActive('data-angle',''))
+// OrbitControls keeps the camera, target and distance alive when a mesh
+// changes. Mark a manual view on actual movement, not on pointer-down.
+let manual=false, applyingPreset=false
+controls.addEventListener('change',()=>{
+ if(applyingPreset)return
+ if(object){
+  manual=true
+  setActive('data-angle','')
+ }
+ render()
+})
 const pmrem=new THREE.PMREMGenerator(renderer)
 const env=new RoomEnvironment()
 scene.environment=pmrem.fromScene(env,.045).texture
@@ -58,8 +67,18 @@ let revision=parameters.get('version')==='original'?'original':'study'
 const loader=new GLTFLoader()
 const setActive=(attr,n)=>document.querySelectorAll('['+attr+']').forEach(b=>b.setAttribute('aria-pressed',String(b.getAttribute(attr)===String(n))))
 function render(){renderer.render(scene,camera)}
-function focus(){
+function focus(keepView=false){
+ if(!keepView)manual=false
  if(!object)return
+ // Leave both position and target untouched, including pans. Reconstructing
+ // from azimuth and distance would lose elevation and the offset pivot.
+ if(!manual)applyPreset()
+ render()
+ setActive('data-view',view)
+ setActive('data-angle',manual?'':angle)
+ history.replaceState(null,'','#'+new URLSearchParams({person,look:style,view,angle,version:revision}))
+}
+function applyPreset(){
  const dim=box.getSize(new THREE.Vector3())
  const target=box.getCenter(new THREE.Vector3())
  let height=Math.max(dim.y*1.29,dim.x*1.18/camera.aspect)
@@ -95,18 +114,15 @@ function focus(){
  const a=angle*Math.PI/180
  controls.target.copy(target)
  camera.position.copy(target).add(new THREE.Vector3(Math.sin(a),view==='Full'?.024:.012,Math.cos(a)).multiplyScalar(dist))
- controls.update()
- render()
- setActive('data-view',view)
- setActive('data-angle',angle)
- history.replaceState(null,'','#'+new URLSearchParams({person,look:style,view,angle,version:revision}))
+ applyingPreset=true
+ try{controls.update()}finally{applyingPreset=false}
 }
 function resize(){
  const w=studio.clientWidth,h=studio.clientHeight
  renderer.setSize(w,h)
  camera.aspect=w/h
  camera.updateProjectionMatrix()
- focus()
+ focus(true)
 }
 new ResizeObserver(resize).observe(studio)
 resize()
@@ -121,7 +137,7 @@ function clear(){
  })
  object=null
 }
-function imageMode(){
+function imageMode(draw=true){
  if(!object)return
  object.traverse(n=>{if(n.isMesh)n.material.wireframe=wire})
  key.position.set(side?-6:-3,side?1.0:4,side?.6:4)
@@ -129,7 +145,7 @@ function imageMode(){
  scene.environmentIntensity=side?.32:.47
  $('light').setAttribute('aria-pressed',String(side))
  $('wire').setAttribute('aria-pressed',String(wire))
- render()
+ if(draw)render()
 }
 async function load(){
  const request=++version
@@ -138,7 +154,7 @@ async function load(){
  clear()
  keyId=person.toLowerCase()+'-'+style.toLowerCase()
  const modelKey=(revision==='study'?'study-':'')+keyId
- $('revision').textContent=revision==='study'?'Refined portrait':'Earlier portrait'
+ $('revision').textContent=revision==='study'?'Relaxed smile':'Previous portrait'
  $('switchVersion').textContent=revision==='study'?'See previous':'See latest'
  $('switchVersion').setAttribute('aria-pressed',String(revision==='original'))
  const info=window.inspection[modelKey]
@@ -151,7 +167,7 @@ async function load(){
  setActive('data-look',style)
  $('person').textContent=label(person)
  $('which').textContent=style==='Suit'?'Suit · open face':'Everyday clothes'
- $('prompt').textContent=revision==='study'?window.notices[keyId]:'Earlier portrait. Select See latest to compare the eyes, hair, skin and smile at this angle.'
+ $('prompt').textContent=revision==='study'?window.notices[keyId]:'Previous portrait. Press B or choose See latest to compare the smile and skin at this angle.'
  $('meta').textContent='Reading model'
  $('source').download=info.path.split('/').pop()
  $('finger').textContent=info.hash.slice(0,12)
@@ -198,8 +214,8 @@ async function load(){
   scene.add(object)
   $('meta').textContent=triangles.toLocaleString('en-US')+' triangles  ·  '+h.toFixed(2)+' m mesh'
   $('loading').hidden=true
-  imageMode()
-  focus()
+  imageMode(false)
+  focus(true)
   studio.dataset.loaded=keyId;studio.dataset.version=revision
   current=info.hash
   showDecision()
@@ -210,14 +226,22 @@ async function load(){
  }finally{tag.remove()}
 }
 function bind(attr,fn){document.querySelectorAll('['+attr+']').forEach(b=>b.onclick=()=>fn(b.getAttribute(attr)))}
-bind('data-name',n=>{person=n;load()})
+bind('data-name',n=>{if(n!==person)manual=false;person=n;load()})
 bind('data-look',s=>{style=s;load()})
 bind('data-angle',a=>{angle=Number(a);focus()})
 bind('data-view',v=>{view=v;focus()})
 $('switchVersion').onclick=()=>{revision=revision==='study'?'original':'study';load()}
+$('switchVersion').title='Press B to compare versions at the same angle'
+$('switchVersion').setAttribute('aria-keyshortcuts','B')
+document.addEventListener('keydown',event=>{
+ if(event.key.toLowerCase()!=='b'||event.repeat||event.isComposing||event.altKey||event.ctrlKey||event.metaKey)return
+ if(!object||$('decision').open||event.target.isContentEditable||event.target.matches?.('input,textarea,select'))return
+ event.preventDefault()
+ $('switchVersion').click()
+})
 $('wire').onclick=()=>{wire=!wire;imageMode()}
 $('light').onclick=()=>{side=!side;imageMode()}
-$('reset').onclick=()=>{angle=0;side=wire=false;imageMode();focus()}
+$('reset').onclick=()=>{angle=0;side=wire=false;imageMode(false);focus()}
 
 let current=''
 const store='space-dragon-asset-review-v1'
@@ -227,7 +251,7 @@ function showDecision(){
  $('decisionState').textContent=saved[current]?.assessment||'Pending'
 }
 $('review').onclick=()=>{
- $('decisionTitle').textContent=[label(person),style,revision==='study'?'Refined':'Previous'].join(' · ')
+ $('decisionTitle').textContent=[label(person),style,revision==='study'?'Natural':'Previous'].join(' · ')
  $('assessment').value=saved[current]?.assessment||'Pending'
  $('feedback').value=saved[current]?.feedback||''
  $('decision').showModal()

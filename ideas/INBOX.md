@@ -4,6 +4,12 @@ Write below in whatever order it occurs to you. Plain text is enough. You can al
 
 ## New thoughts
 
+### December 31, 2026 — SD-200 · Natural smiles
+
+> Keep refining the likenesses. Focus on making the smiles less forced and the hair and skin more photorealistic. Use Tripo for help and show me everyone in everyday clothes and suited up again before we do any more building.
+
+CONFIRMED · Static model review only. [Ten revised GLBs and the comparison viewer](../docs/reports/2026-12-29-floorplan/portraits.md#natural-smiles) use the existing Tripo bases and material maps. Approval remains OPEN. Game production and videos remain on HOLD.
+
 ### December 31, 2026 — SD-200 · Surface detail and expression
 
 > Keep refining the likenesses. Focus on making the hair, skin, eyes and smiles more photorealistic. Use Tripo for help and show me the updated 3D models in everyday clothes and suited up before we do any more building.

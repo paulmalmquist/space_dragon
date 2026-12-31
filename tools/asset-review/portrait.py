@@ -7,6 +7,7 @@ from scipy.ndimage import gaussian_filter, map_coordinates
 from scipy.sparse import coo_matrix,diags
 import groom as g
 import surface
+import expression
 from PIL import Image,ImageOps
 import io
 
@@ -205,7 +206,7 @@ def map_head(doc,blob,role,reference,study):
     # rounded cheek, orbital rim and real mouth curvature under side lighting.
     feature=ramp((.86-ax)/.23)*ramp((y+1.49)/.24)*ramp((.41-y)/.14)
     strength=.63+.33*feature
-    goal=.68*depth+.006+.038*ellipse(.56,-.37,.24,.25)
+    goal=.68*depth+.006+.025*ellipse(.56,-.37,.24,.25)
     # Ease the falloff around the philtrum and bring out relief at the lips.
     goal+=.020*ellipse(.0,-.97,.32,.16)
     goal+=eyelid
@@ -222,8 +223,21 @@ def map_head(doc,blob,role,reference,study):
     for _ in range(4):
         updated+=influence[:,None]*.36*(avg@updated-updated)
     dz=(updated-welded)[rev]
-    new=v+dz
+    # Carry the softened cheek into the lower jaw. Ease the join at the
+    # forehead under the part, keeping the fringe and front facial plane.
+    border=ramp((ax-.51)/.335)*ramp((1.197-ax)/.229)*ramp((z+.80)/.664)
+    edge=border*ramp((.17-y)/.344)*ramp((y+1.56)/.405)
+    if maria:
+        edge*=1-shield
+        edge+=ramp((y-.316)/.098)*ramp((.689-y)/.134)*ramp((.736-ax)/.181)*ramp((z+.11)/.124)*(1-roots)
+    soft=np.bincount(rev,weights=edge)/np.bincount(rev)
+    for _ in range(9):
+        updated+=soft[:,None]*.426*(avg@updated-updated)
+    new=updated[rev]
     if paul:new[:,2]-=.035*ellipse(.0,-.46,.146,.23)*reach
+    if maria or luke:
+        jaw=ellipse(.504,-1.103,.387,.409)*ramp((z+.868)/.648)
+        new[:,0]*=1+(.048 if maria else .044)*jaw
     # Round a hard jaw and give the children's cheek plane a gentler outward turn.
     side=ramp((z+1.08)/.86)*ramp((1.24-ax)/.25)
     new[:,0]*=1+side*({'paul':.079,'luke':.045,'luna':.021,'maria':.018}[role]*ellipse(.67,-.4,.66,.94))
@@ -308,6 +322,8 @@ def map_head(doc,blob,role,reference,study):
         fore=ramp((y-.411)/.12)*ramp((.96-y)/.12)*ramp((z-.124)/.066)
         fore*=ramp((x+.256)/.19)*ramp((.58-x)/.11)
         fore=np.maximum(fore,ramp((x-.218)/.1)*ramp((.657-x)/.124)*ramp((y-.416)/.092)*ramp((.96-y)/.14)*ramp((z-.039)/.076))
+        tip=ramp((x-.366)/.101)*ramp((.69-x)/.127)*ramp((y-.444)/.094)*ramp((.86-y)/.125)*ramp((z-.024)/.057)
+        fore=np.maximum(fore,tip)
         old+=fore[:,None]*([.069,.027,.014]+.071*g.color_linear(base)-old)
         blend*=1-fore
         cool=ellipse(.767,-.425,.133,.475)*ramp((-x-.41)/.2)
@@ -325,11 +341,19 @@ def map_head(doc,blob,role,reference,study):
     if girls:
         tint=ramp((x+.185)/.88)*ramp((y+1.6)/.28)
         color+=tint[:,None]*[.010,-.019,-.018]
+    color=expression.complexion(coords,color,skin,anchor,role)
+    delta=expression.rest(coords,anchor,role,color,skin,blend,1.15 if luke else ratio)
     relief,lips=surface.smile(coords,anchor,color,role)
+    expression.lip_contact(coords,anchor,role,color,relief)
     # A single displacement per welded vertex, including both sides of a UV split.
     detail=np.bincount(rev,weights=relief*blend)/np.bincount(rev)
     for _ in range(2):detail=.58*detail+.42*(avg@detail)
     new[:,2]+=detail[rev]
+    # Preserve UV seams through the repose. Every copy of a spatial point
+    # receives identical displacement, including at hair occlusion borders.
+    delta=np.column_stack([np.bincount(rev,weights=d)/np.bincount(rev) for d in delta.T])
+    for _ in range(3):delta=.58*delta+.42*(avg@delta)
+    new+=delta[rev]
     iris,wet=surface.eyes(color,lens,role)
     # Average face normals on the actual welded geometry, not UV seams.
     p=new[t]
@@ -338,9 +362,16 @@ def map_head(doc,blob,role,reference,study):
     for col_id in range(3):np.add.at(normal,rev[t[:,col_id]],area)
     normal=g.unit(normal)
     for _ in range(4):normal=g.unit(.37*normal+.63*(avg@normal))
+    # Filter the broad plane over the orbital rim and cheek in the welded
+    # domain. Retain the fine shading of the eyelids and lips independently.
+    flow=ellipse(.359,.501,.424,.23)+ellipse(.697,-.562,.275,.491)
+    flow=np.minimum(1,flow+.68*ellipse(.23,-.524,.285,.113))*reach
+    flux=np.bincount(rev,weights=flow)/np.bincount(rev)
+    for _ in range(14):
+        normal=g.unit(normal+.58*flux[:,None]*(avg@normal-normal))
     out=g.unit(n*(1-reach[:,None])+normal[rev]*reach[:,None])
     out=np.where(np.linalg.norm(out,axis=1,keepdims=True)<.9,n,out)
-    out,st,tangent=surface.skin(role,new,span,uv,lens,blend,lips,color,out)
+    out,st,tangent,roughness=surface.skin(role,new,span,uv,lens,blend,lips,color,out)
     col=old*(1-blend[:,None])+g.color_linear(np.clip(color,.018,1.0))*blend[:,None]
     if girls:
         # The bridge between ear charts crosses unrelated cloth texels. Transfer
@@ -362,6 +393,18 @@ def map_head(doc,blob,role,reference,study):
         line=ramp((x-.267)/.18)*ramp((.888-x)/.174)*ramp((y+.928)/.24)
         line*=np.exp(-(smile_axis/.125)**2)*blend
         col+=line[:,None]*.56*(g.color_linear(skin*.965)-col)
+    if luke:
+        under=ramp((-y-1.029)/.292)*ramp((y+1.69)/.22)*ramp((z+.546)/.342)
+        col+=under[:,None]*.51*(g.color_linear(skin*.941)-col)
+    expression.neck_and_ear(new,col,skin)
+    # Leave the exposed edge on the same Tripo albedo as the body. The join
+    # follows an irregular line of shared vertices, not a fixed height.
+    if doc['meshes'][2].get('name','').lower().endswith('everyday'):
+        body_pos=(g.mesh(doc,blob,2)[1]['POSITION']-center)/span
+        collar=body_pos[body_pos[:,1]>-5.4]
+        distance=cKDTree(collar).query(v)[0]
+        join=ramp((.493-distance)/.46)*ramp((-y-1.32)/.425)
+        col+=join[:,None]*(g.color_linear(base)*tints-col)
     pos=new*span+center
     assert np.isfinite(pos).all() and np.isfinite(col).all()
     print(role,len(pos),len(t),np.round(mid,3),'ratio',round(ratio,3),'max relief mm',np.round(np.max(np.abs(dz))*span*1000,2),flush=True)
@@ -380,7 +423,7 @@ def map_head(doc,blob,role,reference,study):
     doc['materials'].append(dict(name='Corneal film',doubleSided=True,
         pbrMetallicRoughness=dict(metallicFactor=0,roughnessFactor=.232)))
     doc['meshes'][0]['primitives'].append(layer)
-    return st,tangent,iris,surface.fibers(role,coords,pos,blend,anchor)
+    return st,tangent,iris,surface.fibers(role,coords,pos,blend,anchor),roughness
 
 def soften(doc,blob,role):
     p,a,t=g.mesh(doc,blob,0)
@@ -495,8 +538,9 @@ def blink_surface(xy,anchor,role):
             L+=.006
             cx-=.009*np.sign(cx)
         # Lift the lower lid into the smile. The outer third rises most.
-        L+=.007*np.exp(-((x-.55*np.sign(cx))/.167)**2)
+        L+=surface.lid_lift(x,np.sign(cx),role)
         cy-=.0035
+        if role=='luke':cx+=.023
         dx=x-cx;dy=y-cy
         r=np.sqrt((dx/radius)**2+(dy/radius)**2)
         seg=g.smooth((x-anchor[top[0],0])/.038)*g.smooth((anchor[top[-1],0]-x)/.038)
@@ -504,6 +548,8 @@ def blink_surface(xy,anchor,role):
         bulge=np.exp(-((x-.5*np.sign(cx))/.159)**2-((y-.036)/.096)**2)
         height+=.019*bulge+.013*seg*np.exp(-((y-U)/.029)**2)-.009*seg*np.exp(-((y-U-.047)/.022)**2)
         height+=.014*np.exp(-r*r*1.3)
+        height+=.009*seg*np.exp(-((y-L+.041)/.040)**2)
+        height-=.005*seg*np.exp(-((y-L+.088)/.030)**2)
         openings.append((r,dx,dy,seg,aperture,U-y,y-L))
     return height,openings
 

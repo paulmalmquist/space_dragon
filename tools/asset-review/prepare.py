@@ -18,11 +18,11 @@ lib = args.modules.resolve(strict=True)
 dest = root / "Models"
 dest.mkdir(exist_ok=True)
 roles = {
-    "luke": ("Check the tousled fringe, lower lids and spacing between the front teeth at age 5½.",
+    "luke": ("Check the tousled fringe and whether the smaller smile still feels right for age 5½.",
              "Check the size of the hands, the shoulder plates and the fit around a young child’s neck."),
-    "paul": ("Compare the hairline, eye reflections and smile creases in front and side light.",
+    "paul": ("Look at the mouth corners and cheeks. Press B to compare at the same angle.",
              "Check the collar, glove articulation and the weight of the engineering armor."),
-    "maria": ("Check the part, brows, smile and cheek color. Turn to see how the hair sits against the jaw.",
+    "maria": ("Check the smile, tooth edges and skin under side light. Turn to inspect the hair against the jaw.",
               "Check the purple panels and how the neckline and shoulders meet."),
     "luna": ("Compare the shared face with the pigtail version. Check the ponytail and neckline in profile.",
              "Check the pink armor, wrist detail and joint clearance."),
@@ -37,7 +37,7 @@ notes = {}
 for person, review in roles.items():
     for description, folder, look in zip(review, ["Everyday", "Suits"], ["everyday", "suit"]):
         key = person + "-" + look
-        variants = ((key, "Portraits"), ("study-" + key, "Refined")) if args.labels else ((key,folder), ("study-"+key,"Studies"))
+        variants = ((key, "Refined"), ("study-" + key, "Natural")) if args.labels else ((key,folder), ("study-"+key,"Studies"))
         for model, source in variants:
             leaf = key if not args.labels else labels[person.title()].lower().replace(" ","-")+"-"+look
             path = root / source / (leaf + ".glb")

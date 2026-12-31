@@ -1,8 +1,9 @@
-"""Read-only seam count for the exported static head assets. Coordinates in mm."""
+"""Check static heads, surface maps and feature correspondence across outfits."""
 from pathlib import Path
 import sys
 import numpy as np
 import json
+from scipy.spatial import cKDTree
 import groom as g
 from eyes import accessor
 # Approximate eye centres and interpupillary distances from the source meshes.
@@ -47,11 +48,21 @@ def verify(path,role):
         assert zone.sum()>1000
         face = canonical(np.column_stack([a[k][zone] for k in ('POSITION','COLOR_0')]))
     assert len(iris)>100 and all(len(item)>100 for item in hair)
-    return gap+excess, [iris,*hair], face
+    # Facial tessellation varies with the source outfit. Compare local
+    # sampling distances in both directions, without assuming matching IDs.
+    x,h,depth = v.T
+    mouth = (abs(x)<.55)&(h>-1.28)&(h<-.71)&(depth>-.16)
+    points = np.unique(v[mouth],axis=0)*span
+    assert len(points)>1000 and np.isfinite(points).all()
+    mr = d['materials'][p['material']]['pbrMetallicRoughness']
+    assert mr['metallicRoughnessTexture']['texCoord']==1
+    rough = a['TEXCOORD_1'][mouth,0]
+    assert np.all((rough>0)&(rough<1)) and np.ptp(rough)>.05
+    return gap+excess, [iris,*hair], face, points
 
 
 if __name__ == '__main__':
-    dest = Path(sys.argv[1]) / 'Refined'
+    dest = Path(sys.argv[1]) / 'Natural'
     labels = json.loads(Path(sys.argv[2]).read_text(encoding='utf8'))
     assert len(labels) == 5
     total = 0
@@ -60,13 +71,18 @@ if __name__ == '__main__':
         first = None
         for k in ('everyday','suit'):
             path = dest / (title.lower().replace(' ', '-') + '-' + k + '.glb')
-            errors,pair,face = verify(path,name)
+            errors,pair,face,points = verify(path,name)
             total += errors
             if first is None:
                 first = pair
+                daily = points
             else:
                 for prev,new in zip(first,pair,strict=True):
                     np.testing.assert_allclose(prev,new,atol=1e-7,rtol=0)
+                distances = np.concatenate([cKDTree(src).query(dst)[0]
+                                            for src,dst in ((daily,points),(points,daily))])
+                print(title,'mouth vertex distance in mm, p95 and max',
+                      np.round(np.percentile(distances,[95,100]),4))
             if face is not None:
                 if k in shared:
                     np.testing.assert_allclose(shared[k],face,atol=1e-6,rtol=0)

@@ -277,6 +277,8 @@ CONFIRMED · verified for private review · [Owner request](../../ideas/INBOX.md
 
 ## SD-200 · December 30, 2026 · People before gameplay
 
+December 31 · [Natural smiles](../reports/2026-12-29-floorplan/portraits.md#natural-smiles) · CONFIRMED, in-progress. Ten private models and fixed-view comparison verified. Review the relaxed mouths, revised hair and changes in skin highlights. No approval or permission to resume gameplay, builds or video.
+
 December 31 · The [refined portrait review](../reports/2026-12-29-floorplan/portraits.md#refined-portraits) adds ten revised meshes, both outfits, and matched previous models. Static geometry and browser checks verified. Photorealism and owner acceptance remain OPEN. Keep game work on HOLD.
 
 December 31 · [Local portrait review](../reports/2026-12-29-floorplan/portraits.md) implements the shared face, distinct hairstyles and browser launch. Quality and likeness decisions remain OPEN.

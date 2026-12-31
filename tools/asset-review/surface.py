@@ -44,12 +44,18 @@ def smile(coords, anchors, rgb, role):
     value = rgb @ [.28,.58,.14]
     enamel = ramp((value-.31)/.33)*ramp((.285-rgb[:,0]+rgb[:,2])/.165)
     tooth = inside * enamel
-    recess = .032 + .026*np.minimum(1,u*u)
-    dz = .014*top+.022*bottom - recess*inside + .018*tooth
+    recess = .015 + .011*np.minimum(1,u*u)
+    dz = .012*top+.018*bottom - recess*inside + .007*tooth
     dz -= .008*mask*np.exp(-((y-l0+.060)/.043)**2)
     rgb += (lip*.13)[:,None]*([.7,.284,.24]-rgb)
-    rgb -= (inside*(1-enamel))[:,None]*rgb*.20
+    rgb -= (inside*(1-enamel))[:,None]*rgb*.074
     rgb += tooth[:,None]*([.882,.821,.731]-rgb)*.16
+    if role=='luke':
+        # Indirect light in the shadow below the upper teeth.
+        rgb += (inside*(1-enamel))[:,None]*([.422,.189,.158]-rgb)*.27
+    if role=='maria':
+        falloff = tooth*(.056+.131*np.minimum(1,u*u))
+        rgb -= falloff[:,None]*rgb
     rgb -= ((.055+.09*np.minimum(1,u*u))*tooth*np.exp(-((u1-y)/.059)**2))[:,None]
     rgb += (.044*bottom*np.exp(-((y-.43*l0-.57*l1)/.026)**2))[:,None]
     # Incisor edges are specific to each study. The two children already
@@ -66,9 +72,9 @@ def smile(coords, anchors, rgb, role):
             distance = abs(arch-i*half*(1-.065*int(abs(i)>1)))
             seam += np.exp(-(distance/(.008+.009*ramp((ridge+.031-y)/.027)))**2)
         tint = np.array([.868,.800,.725]) if role=='paul' else np.array([.923,.855,.764])
-        amount = .48 if role=='maria' else .34
+        amount = .35 if role=='maria' else .26
         rgb += (wet*amount)[:,None]*(tint-rgb)
-        rgb *= 1-(wet*(.207*seam+.17*np.exp(-((y-u1)/.033)**2)))[:,None]
+        rgb *= 1-(wet*(.146*seam+.17*np.exp(-((y-u1)/.033)**2)))[:,None]
         dz += wet*(.006-.005*seam)
         rgb *= 1-(.19*fade*inside*np.exp(-((y-ridge+.013)/.019)**2))[:,None]
     # Muscle volume from mouth corner toward the outer orbit.
@@ -79,7 +85,7 @@ def smile(coords, anchors, rgb, role):
         pocket = np.exp(-((d-.014)/.055)**2-((v+.009)/.063)**2)
         fold = np.exp(-((d+.74*v*v-.016)/.039)**2-((v-.122)/.179)**2)
         lift = np.exp(-((d-.103)/.189)**2-((v-.292)/.262)**2)
-        dz += .026*lift - .018*pocket - (.005 if role in CHILD else .011)*fold
+        dz += .014*lift - .010*pocket - (.003 if role in CHILD else .006)*fold
         rgb *= (1-.053*pocket-.027*fold)[:,None]
     # Paired alar depressions sit at different heights. A half-shadow
     # under each nostril restores definition lost in the lower-res studies.
@@ -87,11 +93,16 @@ def smile(coords, anchors, rgb, role):
         px,py = a[inner,:2]*.77+a[ext,:2]*.23
         q = (x-px)*sign
         line = y-py-.010-.088*q+.92*q*q
-        shade = np.exp(-(q/.075)**2-(line/.028)**2)
+        shade = np.exp(-(q/.072)**2-(line/.031)**2)
         ala = np.exp(-((q-.074)/.061)**2-((line-.071)/.063)**2)
         dz += (.009*ala-.012*shade)
-        rgb *= 1-(shade*(.16 if role=='luke' else .43))[:,None]
+        rgb *= 1-(shade*(.19 if role=='luke' else .54))[:,None]
     return dz, np.minimum(1,lip+inside)
+
+
+def lid_lift(x,sign,role):
+    gain={'luke':.014,'paul':.011,'maria':.018,'luna':.015}[role]
+    return (gain+.002*sign)*np.exp(-((x-.551*sign)/.169)**2)
 
 
 def eyes(rgb, lens, role):
@@ -102,7 +113,7 @@ def eyes(rgb, lens, role):
     wet = np.zeros(len(rgb))
     for r,dx,dy,seg,gap,upper,lower in lens:
         use = (np.abs(dx)<.45)
-        radius = {'luna':.113,'luke':.111,'paul':.095,'maria':.101}[role]
+        radius = {'luna':.113,'luke':.111,'paul':.102,'maria':.107}[role]
         coords[use] = .5 + np.column_stack((dx[use],-dy[use])) / (radius*8)
         shade = (.53 + .47*ramp((upper+.006)/.067))*(.79+.21*seg)
         shade *= 1-.14*np.minimum(1,abs(dx)*6)
@@ -127,10 +138,10 @@ def iris_tile(role):
     streak = np.zeros_like(r)
     for _ in range(25):
         streak += np.sin(angle*rng.integers(21,132)+r*rng.uniform(-4,6)+rng.uniform(0,6.28))*.031
-    pupil = ramp((.516-r-.005*np.sin(11*angle))/.037)
+    pupil = ramp((.495-r-.005*np.sin(11*angle))/.037)
     band = np.exp(-((r-.565+.023*np.sin(14*angle))/.12)**2)
     edge = ramp((r-.781)/.188)
-    rad = np.array(IRIS[role])*(.93+.21*v+streak-.52*edge)[:,:,None]
+    rad = np.array(IRIS[role])*(1.03+.22*v+streak-.52*edge)[:,:,None]
     rad += band[:,:,None]*[.077,.031,-.006]
     rad += pupil[:,:,None]*([.044,.032,.028]-rad)
     sclera = np.array([.695,.661,.628]) - np.minimum(1,abs(u)/2.4)[:,:,None]*[.105,.153,.17]
@@ -209,9 +220,29 @@ def skin(role, new, span, atlas_uv, lens, mask, lips, rgb, out):
     amount = rng.uniform(.018,.091,count)
     spots = np.exp(-(d/size[i])**2)*amount[i]*strength
     rgb -= spots[:,None]*[.84,1.,.86]
+    # Subtle capillary warmth at the cheek and a broken, cool stubble tone
+    # in the adult jaw. This variation stays attached when turning the head.
+    flush=np.exp(-((abs(x)-.526)/.345)**2-((y+.342)/.271)**2)
+    field=channels(st*.155+[.38,.92],grain(),[2])[:,0]
+    rgb += (strength*flush*(.52+field))[:,None]*[.018,-.015,-.012]
+    if role=='paul':
+        jaw=ramp((-y-.716)/.44)*area
+        rgb += (jaw*(.52+1.38*micro))[:,None]*[-.028,-.009,.005]
     axis = np.array([1.,0.,-.090])
     tangent = g.unit(axis-(out@axis)[:,None]*out)
-    return out,st,np.column_stack((tangent,-np.ones(len(y))))
+    # Route the measured roughness as another set of coordinates. A small
+    # linear ramp gives each texel the barycentric interpolation of the three
+    # per-vertex values and avoids a new seam at the old Tripo chart borders.
+    tzone = np.exp(-(x/.234)**2-((y+.272)/.498)**2)
+    tzone += .61*np.exp(-(x/.578)**2-((y-.449)/.346)**2)
+    cheek = np.exp(-((abs(x)-.493)/.316)**2-((y+.378)/.264)**2)
+    field = .671-.094*mask
+    field -= (.103*tzone+.043*cheek+.129*lips)*mask
+    field += strength*(np.clip(rough,-.081,.081)*.72+micro*.126+broad*.073)
+    field = np.clip(field,.384,.728)
+    # Texture coordinates point at texel centres. Blue is metalness (zero).
+    uv = np.column_stack(((.5+255*field)/256,np.full_like(field,.5)))
+    return out,st,np.column_stack((tangent,-np.ones(len(y)))),uv
 
 
 def add_image(d,b,raw):
@@ -226,12 +257,19 @@ def add_image(d,b,raw):
 
 
 def finish(d,b,role,details):
-    st,tangent,iris,fibers = details
+    st,tangent,iris,fibers,roughness = details
     p,q = d['meshes'][0]['primitives']
     p['attributes'].update(TEXCOORD_0=g.put(d,b,'VEC2',st),TANGENT=g.put(d,b,'VEC4',tangent))
     q['attributes'].update(TEXCOORD_0=g.put(d,b,'VEC2',iris))
     mat = d['materials'][p['material']]
-    mat['normalTexture'] = dict(**add_image(d,b,pore_tile()),scale=.29 if role in CHILD else .42)
+    p['attributes']['TEXCOORD_1']=g.put(d,b,'VEC2',roughness)
+    ramp_tex = np.zeros((1,256,3))
+    ramp_tex[:,:,0] = 1
+    ramp_tex[:,:,1] = np.linspace(0,1,256)
+    mr=mat['pbrMetallicRoughness']
+    mr['roughnessFactor']=1
+    mr['metallicRoughnessTexture']=dict(**add_image(d,b,png(ramp_tex)),texCoord=1)
+    mat['normalTexture'] = dict(**add_image(d,b,pore_tile()),scale=.355 if role in CHILD else .492)
     d['materials'][q['material']]['pbrMetallicRoughness']['baseColorTexture'] = add_image(d,b,iris_tile(role))
     for groom, name, tone in fibers:
         groom.attach(d,b,name,tone)
@@ -262,6 +300,7 @@ def fibers(role, coords, pos, blend, a):
             start,end = sorted(a[[edge[0],edge[-1]],0],reverse=bool(sign<0))
             x = start+t*(end-start)
             y = arc(a,edge,x) + (1 if not lower else -1)*(.001 if child else -.009)
+            if lower:y+=lid_lift(x,sign,role)
             root,valid = project(x,y)
             f = np.broadcast_to(np.linspace(0,1,6),(n,6))
             length = (.6+.59*np.sin(2.51*t))*rng.uniform(2.2,4.15,n)
