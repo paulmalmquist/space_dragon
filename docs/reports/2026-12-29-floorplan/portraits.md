@@ -2,19 +2,45 @@
 
 December 31, 2026 · art/people-first above 2f273dfa · [Direction](../../decisions/2026-12-30-people-first.md) · [Prior study](people-first.md)
 
-## Scope
+## Refined portraits
+
+December 31, 2026 · art/people-first above 58d9d458 · IMPLEMENTED and locally VERIFIED · Owner review OPEN · HOLD for game work and release.
+
+Use **Space Dragon Family 3D** on the desktop. Choose Everyday or Suit. Choose **Close-up** to center the eyes and smile. **See previous** loads the preceding fitted model using the same view preset, while **See latest** returns to the new model. Each revision saves a separate decision against the GLB hash. Keep the private archive and all review material outside Git.
+
+### Tripo and local changes
+
+Checked five original assets and their corresponding rigs in Tripo Studio against the existing asset provenance. Used the existing source geometry and sampled the corresponding Tripo normal and roughness maps through the pre-fit UV coordinates. Wrote the resulting surface variation into new skin normals and colors. Both girls use the same source face. No new generation, credit spend, remote upload of photos or sharing of likenesses occurred. The rig records establish the base lineage only. The review files contain fixed poses.
+
+The new models use individual tapered hair ribbons, brows and lashes, a physically scaled pore normal texture, a separate iris texture and a curved reflective layer within the lids. Smile depth follows the individual lip contours, corners and tooth gaps. The ear repair uses the opposite ear from the same head, with matching skin coloring to avoid a cloth-colored patch across the seam. The outer hair mass, tooth outlines, side views and skin lighting remain approximate. The suit seals and hair differ locally around the neck. The light suit palette remains undecided.
+
+### Checks
+
+| Scope | Evidence |
+| --- | --- |
+| Local files | The ten GLBs under Refined contain 646,533 to 727,078 triangles each, including 12,918 to 16,290 scalp strands. The preceding ten under Portraits retain their archived hashes. The earlier viewer metadata and stills are in Archive/Portraits-58d9d458. |
+| Format | The Khronos validator returned zero errors and zero warnings for all 20 GLBs. Decoded viewer bytes match each standalone file. The private Checks.json SHA-256 is `37bffe77e9551a8da5cc195c84ba23769a137a331c949460064d47a1e9172d4d`. The private register SHA-256 is `e4d2948e6a40696e36a43b083abc36766164ea725913d95d5e8ee5e563949fbf`. Informational empty nodes remain from retired eye patches. |
+| Geometry | Measured zero open and zero over-connected edges within the defined front face region of each revised head after welding equal positions. All five pairs match within 0.0001 mm on the corneal, brow and lash positions. The common central face passes position and color comparison in both girls’ outfits. Comparing all head vertices also includes the different neck and hair fits, so entire heads have different counts. This check makes no claim about garment or hair watertightness. |
+| Viewer | Edge with software WebGL on Windows. Exercised drag, wheel zoom, Close-up, Side light, outfit changes, previous model, model download checksum and isolated note save and export. Corrected an ear color seam after the first inspection. Rechecked the four affected ear surfaces, all GLBs and their corresponding browser model data. |
+| Remaining limits | Visual inspection only. Static smiles and high-density geometry. No facial rigging, animation, video, Unity build, hardware timing, mobile device run, publishing or game approval. Owner acceptance of each appearance remains open. |
+
+For this revision, set `SD_TRIPO_TEXTURES` to the existing private Tripo textures directory. `SD_PORTRAIT_DETAIL` defaults to the local VeilDetail folder under artifacts/shoot. It must contain the project’s hair_weave.png pore field. Use the commands below with the same private recipe and labels. Keep the original Portraits folder beside Refined for comparison.
+
+## Previous portrait pass
+
+### Scope
 
 Owner requested more human features using the new references, the same face for both girls with pigtails as the distinction, and a working 3D viewer. The existing text-generated Tripo heads and clothing provide the fitted bases. Keep all images, landmarks, private recipes, derived models, inspection renders and decisions off Git. No new Tripo jobs, external likeness services or Unity imports.
 
 The primary facial samples were taken from four individually selected regions in photos 3, 4 and 5. Use photo numbers and hairstyles as review titles. They identify a reference region, without assigning a name across photographs. The model names in the tools identify pre-existing wardrobe slots only. The ponytail and pigtail variants use the same expression and cranial basis. The second outfit uses the same pajama cut with a lavender tint to avoid floating locks and neck gaps from the former body. Its light suit color remains open.
 
-## Inspection and rollback
+### Inspection and rollback
 
 Open **Space Dragon Family 3D** on the Windows desktop. This shortcut targets the Edge executable in app mode with the local file URI. It does not change file associations. The optional link uses a private 127.0.0.1 loopback helper and a random per-session path. The helper serves only the review page and its 22 script files. The reference pictures, directories, archive and review notes are outside its allowlist. Stop it with the portal script's Stop action. The desktop shortcut is independent of the helper. Notes belong to the chosen browser origin and file hash. Export before switching origins.
 
 See previous loads the prior grooming study. Archive/Previous-2f273dfa preserves its viewer metadata and lineup. Source files under Everyday, Suits and Studies are unchanged. File hashes and approval decisions remain separate. All ten new models are **HOLD**.
 
-## Evidence
+### Evidence
 
 | Check | Result |
 | --- | --- |

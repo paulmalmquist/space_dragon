@@ -1,6 +1,6 @@
 # Current project state
 
-**December 31 · SD-200 · HOLD.** [Ten portrait studies](../reports/2026-12-29-floorplan/portraits.md) are ready for local 3D inspection. Use the Space Dragon Family 3D desktop shortcut. Both girls share the same face, with different hairstyles. Likeness, clothing and suits remain unapproved.
+**December 31 · SD-200 · HOLD.** [Ten revised 3D portraits](../reports/2026-12-29-floorplan/portraits.md#refined-portraits) are ready in Space Dragon Family 3D. Select See previous to compare the prior fitted portrait. Model checks passed. Realism, outfits and likenesses still await the owner’s review.
 
 **December 30 · SD-200 · HOLD.** [People first](../decisions/2026-12-30-people-first.md) supersedes earlier integration and filming plans. HORIZON is historical. No gameplay, builds or videos. The [ten model studies](../reports/2026-12-29-floorplan/people-first.md) await owner review in the local family viewer. No production artwork has passed this review.
 

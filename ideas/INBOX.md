@@ -4,6 +4,12 @@ Write below in whatever order it occurs to you. Plain text is enough. You can al
 
 ## New thoughts
 
+### December 31, 2026 — SD-200 · Surface detail and expression
+
+> Keep refining the likenesses. Focus on making the hair, skin, eyes and smiles more photorealistic. Use Tripo for help and show me the updated 3D models in everyday clothes and suited up before we do any more building.
+
+CONFIRMED · Static asset review only. [Local inspection and checks](../docs/reports/2026-12-29-floorplan/portraits.md#refined-portraits). Existing Tripo sources plus local fitting. No external likeness submission, game work or video. Each likeness and outfit decision remains OPEN.
+
 ### December 31, 2026 — SD-200 · Private portrait follow-up
 
 > Use those to get the likeness close but mainly more human.

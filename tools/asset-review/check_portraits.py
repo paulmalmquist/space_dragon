@@ -4,6 +4,7 @@ import sys
 import numpy as np
 import json
 import groom as g
+from eyes import accessor
 # Approximate eye centres and interpupillary distances from the source meshes.
 FRAME = {'luke':(1039,68,51),'luna':(801,38,48),'lyla':(801,38,48),
          'paul':(1687,96,64),'maria':(1588,33,59)}
@@ -11,7 +12,6 @@ FRAME = {'luke':(1039,68,51),'luna':(801,38,48),'lyla':(801,38,48),
 def verify(path,role):
     d,b=g.read(path)
     p,a,t=g.mesh(d,b,0)
-    from eyes import accessor
     eye_idx=d['meshes'][0]['primitives'][1]['indices']
     t=np.vstack([t,accessor(d,b,eye_idx).reshape(-1,3)])
     y,z,span=FRAME[role.lower()]
@@ -29,13 +29,48 @@ def verify(path,role):
     gap=np.count_nonzero(front&(count==1))
     excess=np.count_nonzero(front&(count>2))
     print(path.name,len(v),len(t),'face openings',gap,'nonmanifold',excess,flush=True)
-    return gap+excess
+    # Compare only the referenced vertices of the film across both outfits.
+    # Neck and scalp geometry legitimately change where the suit meets the head.
+    eye = np.unique(accessor(d,b,eye_idx).ravel())
+    def canonical(rows):
+        return rows[np.lexsort(rows.T[::-1])]
+    iris = canonical(a['POSITION'][eye])
+    hair = []
+    for name in ('Brow hairs','Eyelashes'):
+        part, = [m for m in d['meshes'] if m['name']==name]
+        att = part['primitives'][0]['attributes']
+        hair.append(accessor(d,b,att['POSITION']).copy())
+    face = None
+    if role.lower() in ('luna','lyla'):
+        x,y,z = v.T
+        zone = (abs(x)<.91)&(y>-1.39)&(y<.50)&(z>-.35)
+        assert zone.sum()>1000
+        face = canonical(np.column_stack([a[k][zone] for k in ('POSITION','COLOR_0')]))
+    assert len(iris)>100 and all(len(item)>100 for item in hair)
+    return gap+excess, [iris,*hair], face
 
 
 if __name__ == '__main__':
-    dest = Path(sys.argv[1]) / 'Portraits'
+    dest = Path(sys.argv[1]) / 'Refined'
     labels = json.loads(Path(sys.argv[2]).read_text(encoding='utf8'))
     assert len(labels) == 5
-    total = sum(verify(dest / (title.lower().replace(' ', '-') + '-' + k + '.glb'), name)
-                for name, title in labels.items() for k in ('everyday','suit'))
+    total = 0
+    shared = {}
+    for name,title in labels.items():
+        first = None
+        for k in ('everyday','suit'):
+            path = dest / (title.lower().replace(' ', '-') + '-' + k + '.glb')
+            errors,pair,face = verify(path,name)
+            total += errors
+            if first is None:
+                first = pair
+            else:
+                for prev,new in zip(first,pair,strict=True):
+                    np.testing.assert_allclose(prev,new,atol=1e-7,rtol=0)
+            if face is not None:
+                if k in shared:
+                    np.testing.assert_allclose(shared[k],face,atol=1e-6,rtol=0)
+                else:
+                    shared[k] = face
+    print('Checked cornea, brow and lash positions for both outfits and the shared central face.')
     sys.exit(1 if total else 0)

@@ -51,9 +51,9 @@ const names=['Luke','Paul','Maria','Luna','Lyla'], options=['Everyday','Suit']
 const parameters=new URLSearchParams(location.hash.slice(1))
 const known=(array,value,fallback)=>array.includes(value)?value:fallback
 let person=known(names,parameters.get('person'),'Luke'),style=known(options,parameters.get('look'),'Everyday')
-let view=known(['Full','Face','Hands'],parameters.get('view'),'Face')
+let view=known(['Full','Face','Detail','Hands'],parameters.get('view'),'Face')
 let angle=Number(parameters.get('angle')||0),wire=false,side=false
-let object,box,head,keyId,version=0,downloadUrl
+let object,box,head,eyes,keyId,version=0,downloadUrl
 let revision=parameters.get('version')==='original'?'original':'study'
 const loader=new GLTFLoader()
 const setActive=(attr,n)=>document.querySelectorAll('['+attr+']').forEach(b=>b.setAttribute('aria-pressed',String(b.getAttribute(attr)===String(n))))
@@ -70,6 +70,13 @@ function focus(){
   target.y=box.max.y-h.y*.58
   target.z=(head.min.z+head.max.z)/2
   height=Math.max(h.y*1.53,h.x*1.23/camera.aspect)
+ }else if(view==='Detail'){
+  const e=eyes.getSize(new THREE.Vector3())
+  eyes.getCenter(target)
+  const span=Math.max(.045,e.x/1.38)
+  target.y-=.48*span
+  target.z-=.14*span
+  height=span*Math.max(2.79,2.36/camera.aspect)
  }else if(view==='Hands'){
   target.x=box.max.x-dim.y*.036
   let handY=0,handZ=0,count=0
@@ -131,8 +138,8 @@ async function load(){
  clear()
  keyId=person.toLowerCase()+'-'+style.toLowerCase()
  const modelKey=(revision==='study'?'study-':'')+keyId
- $('revision').textContent=revision==='study'?'Portrait study':'Previous model'
- $('switchVersion').textContent=revision==='study'?'See previous':'See portrait'
+ $('revision').textContent=revision==='study'?'Refined portrait':'Earlier portrait'
+ $('switchVersion').textContent=revision==='study'?'See previous':'See latest'
  $('switchVersion').setAttribute('aria-pressed',String(revision==='original'))
  const info=window.inspection[modelKey]
  if(downloadUrl)URL.revokeObjectURL(downloadUrl)
@@ -144,7 +151,7 @@ async function load(){
  setActive('data-look',style)
  $('person').textContent=label(person)
  $('which').textContent=style==='Suit'?'Suit · open face':'Everyday clothes'
- $('prompt').textContent=revision==='study'?window.notices[keyId]:'Earlier grooming and face study. Return to the portrait to check what changed.'
+ $('prompt').textContent=revision==='study'?window.notices[keyId]:'Earlier portrait. Select See latest to compare the eyes, hair, skin and smile at this angle.'
  $('meta').textContent='Reading model'
  $('source').download=info.path.split('/').pop()
  $('finger').textContent=info.hash.slice(0,12)
@@ -169,14 +176,22 @@ async function load(){
   object.updateMatrixWorld(true)
   box=new THREE.Box3().setFromObject(object,true)
   head=new THREE.Box3()
+  eyes=new THREE.Box3()
   let triangles=0
   object.traverse(n=>{
    if(!n.isMesh)return
    if(/head/i.test(n.name))head.expandByObject(n,true)
+   if(/corneal/i.test(n.material.name)){
+    // Corneal film and skin share the head position accessor. Only the
+    // film's referenced vertices establish the detail camera's pivot.
+    const a=n.geometry.getAttribute('position'),ix=n.geometry.index,p=new THREE.Vector3()
+    for(let i=0;i<ix.count;i++)eyes.expandByPoint(p.fromBufferAttribute(a,ix.getX(i)).applyMatrix4(n.matrixWorld))
+   }
    triangles+=(n.geometry.index?.count??n.geometry.attributes.position.count)/3
    if(n.material.map)n.material.map.anisotropy=Math.min(8,renderer.capabilities.getMaxAnisotropy())
   })
   if(head.isEmpty())throw new Error('No head mesh')
+  if(eyes.isEmpty())eyes.copy(head)
   const h=box.max.y-box.min.y
   pad.position.y=box.min.y-.001
   pad.scale.set(h*.52,h*.25,1)
@@ -212,7 +227,7 @@ function showDecision(){
  $('decisionState').textContent=saved[current]?.assessment||'Pending'
 }
 $('review').onclick=()=>{
- $('decisionTitle').textContent=[label(person),style,revision==='study'?'Study':'Original'].join(' · ')
+ $('decisionTitle').textContent=[label(person),style,revision==='study'?'Refined':'Previous'].join(' · ')
  $('assessment').value=saved[current]?.assessment||'Pending'
  $('feedback').value=saved[current]?.feedback||''
  $('decision').showModal()

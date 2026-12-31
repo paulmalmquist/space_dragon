@@ -6,6 +6,7 @@ from scipy.spatial import Delaunay, cKDTree
 from scipy.ndimage import gaussian_filter, map_coordinates
 from scipy.sparse import coo_matrix,diags
 import groom as g
+import surface
 from PIL import Image,ImageOps
 import io
 
@@ -297,15 +298,39 @@ def map_head(doc,blob,role,reference,study):
         # Lift lighting already baked into the cheeks so it can respond to the key light.
         pore=ellipse(.44,-.71,.187,.23)+.32*ellipse(.07,.36,.45,.11)
         color+=(skin-color)*(.24*pore[:,None])
+    if luke:
+        # Desaturate stray blue skylight near the left cheek and jaw.
+        edge=ramp((-x-.59)/.23)*ramp((1.1+x)/.15)*ramp((-y+.19)/.26)*ramp((z+.49)/.26)
+        old+=(g.color_linear(skin*.925)-old)*edge[:,None]*.61
     if girls:color+=np.array([.015,-.004,-.008])*np.tanh(x*4)[:,None]
-    color=cornea(color,lens,role)
-    col=old*(1-blend[:,None])+g.color_linear(np.clip(color,.018,.99))*blend[:,None]
-    if paul or luke:
-        h,ha,ht=g.mesh(doc,blob,len(doc['meshes'])-1)
-        hair=ha['COLOR_0']
-        if paul:hair=(hair+.038)*[4.42,3.28,2.20]
-        else:hair=hair*[.74,.85,.99]
-        h['attributes']['COLOR_0']=g.put(doc,blob,'VEC3',np.clip(hair,0,1))
+    if luke:
+        # Bring a bright streak at the centre of the fringe into the brown roots.
+        fore=ramp((y-.411)/.12)*ramp((.96-y)/.12)*ramp((z-.124)/.066)
+        fore*=ramp((x+.256)/.19)*ramp((.58-x)/.11)
+        fore=np.maximum(fore,ramp((x-.218)/.1)*ramp((.657-x)/.124)*ramp((y-.416)/.092)*ramp((.96-y)/.14)*ramp((z-.039)/.076))
+        old+=fore[:,None]*([.069,.027,.014]+.071*g.color_linear(base)-old)
+        blend*=1-fore
+        cool=ellipse(.767,-.425,.133,.475)*ramp((-x-.41)/.2)
+        color+=cool[:,None]*(skin-color)*.62
+    # Moderate the especially hard creases in the two smaller source studies.
+    if maria or paul:
+        fold=ellipse(.428,-.729,.146,.175)
+        band=ellipse(.076,.353,.52,.083)
+        color+=(skin-color)*(.29*fold+.15*band)[:,None]
+    if paul:
+        crease=np.exp(-((x-.437+.67*(y+.666))/.087)**2-((y+.666)/.265)**2)
+        color+=(skin-color)*(.49*crease[:,None])
+        line=ramp((x-.231)/.103)*ramp((.672-x)/.11)*np.exp(-((y+.598+1.09*(x-.406))/.113)**2)
+        color+=(skin-color)*(.47*line[:,None])
+    if girls:
+        tint=ramp((x+.185)/.88)*ramp((y+1.6)/.28)
+        color+=tint[:,None]*[.010,-.019,-.018]
+    relief,lips=surface.smile(coords,anchor,color,role)
+    # A single displacement per welded vertex, including both sides of a UV split.
+    detail=np.bincount(rev,weights=relief*blend)/np.bincount(rev)
+    for _ in range(2):detail=.58*detail+.42*(avg@detail)
+    new[:,2]+=detail[rev]
+    iris,wet=surface.eyes(color,lens,role)
     # Average face normals on the actual welded geometry, not UV seams.
     p=new[t]
     area=np.cross(p[:,1]-p[:,0],p[:,2]-p[:,0])
@@ -315,25 +340,47 @@ def map_head(doc,blob,role,reference,study):
     for _ in range(4):normal=g.unit(.37*normal+.63*(avg@normal))
     out=g.unit(n*(1-reach[:,None])+normal[rev]*reach[:,None])
     out=np.where(np.linalg.norm(out,axis=1,keepdims=True)<.9,n,out)
+    out,st,tangent=surface.skin(role,new,span,uv,lens,blend,lips,color,out)
+    col=old*(1-blend[:,None])+g.color_linear(np.clip(color,.018,1.0))*blend[:,None]
+    if girls:
+        # The bridge between ear charts crosses unrelated cloth texels. Transfer
+        # the continuous skin field from the opposite helix in 3D instead.
+        for_side=(x<-.85)&(z>-2.12)&(z<-.47)&(y<.34)&(y>-.89)
+        from_side=(x>.82)&(z>-2.21)&(z<-.35)&(y<.38)&(y>-.99)
+        dist,idx=cKDTree(new[from_side]).query(new[for_side]*[-1,1,1],k=5)
+        weight=1/(dist+.004)**2
+        tone=np.sum(col[from_side][idx]*weight[:,:,None],axis=1)/weight.sum(1)[:,None]
+        col[for_side]=tone
+        cheek_shift=ellipse(.469,-.617,.168,.291)*ramp((x-.24)/.181)*ramp((y+.878)/.20)*blend
+        col+=cheek_shift[:,None]*.46*(g.color_linear(skin)-col)
+    if paul:
+        # Blend the base of the hair into the light crown. The former beard
+        # mask only covered the face, leaving a dark band at the nape.
+        nape=ramp((-z-1.64)/.57)*ramp((y+1.33)/.68)*ramp((.41-light)/.24)
+        col+=nape[:,None]*([.141,.074,.033]-col)*.79
+        smile_axis=.845*x+y+.056
+        line=ramp((x-.267)/.18)*ramp((.888-x)/.174)*ramp((y+.928)/.24)
+        line*=np.exp(-(smile_axis/.125)**2)*blend
+        col+=line[:,None]*.56*(g.color_linear(skin*.965)-col)
     pos=new*span+center
     assert np.isfinite(pos).all() and np.isfinite(col).all()
     print(role,len(pos),len(t),np.round(mid,3),'ratio',round(ratio,3),'max relief mm',np.round(np.max(np.abs(dz))*span*1000,2),flush=True)
-    doc['materials'][0]=dict(name="Portrait | skin and hair",pbrMetallicRoughness=dict(metallicFactor=0,roughnessFactor=.79))
+    doc['materials'][0]=dict(name="Portrait | skin and hair",pbrMetallicRoughness=dict(metallicFactor=0,roughnessFactor=.604))
     doc['materials'][0]['doubleSided']=True
     prim.update(attributes=dict(POSITION=g.put(doc,blob,'VEC3',pos),NORMAL=g.put(doc,blob,'VEC3',out),COLOR_0=g.put(doc,blob,'VEC3',np.clip(col,0,1))),indices=g.put(doc,blob,'SCALAR',t))
     # Retire the stock eye patches. Iris detail follows the fitted lid surface.
     for item in doc['nodes']:
         if item.get('mesh')==1:del item['mesh']
     # Separate the surface inside each lid so the cornea responds to viewing angle.
-    sheen=np.maximum(lens[0][4],lens[1][4])*blend
+    sheen=wet*blend
     eye_tri=sheen[t].mean(1)>.53
     if not eye_tri.any():raise ValueError('No exposed eye surface')
     prim['indices']=g.put(doc,blob,'SCALAR',t[~eye_tri])
     layer=dict(attributes=prim['attributes'].copy(),indices=g.put(doc,blob,'SCALAR',t[eye_tri]),material=len(doc['materials']))
     doc['materials'].append(dict(name='Corneal film',doubleSided=True,
-        pbrMetallicRoughness=dict(metallicFactor=0,roughnessFactor=.31)))
+        pbrMetallicRoughness=dict(metallicFactor=0,roughnessFactor=.232)))
     doc['meshes'][0]['primitives'].append(layer)
-    return pos
+    return st,tangent,iris,surface.fibers(role,coords,pos,blend,anchor)
 
 def soften(doc,blob,role):
     p,a,t=g.mesh(doc,blob,0)
@@ -447,6 +494,9 @@ def blink_surface(xy,anchor,role):
             U-=.010
             L+=.006
             cx-=.009*np.sign(cx)
+        # Lift the lower lid into the smile. The outer third rises most.
+        L+=.007*np.exp(-((x-.55*np.sign(cx))/.167)**2)
+        cy-=.0035
         dx=x-cx;dy=y-cy
         r=np.sqrt((dx/radius)**2+(dy/radius)**2)
         seg=g.smooth((x-anchor[top[0],0])/.038)*g.smooth((anchor[top[-1],0]-x)/.038)
@@ -456,29 +506,6 @@ def blink_surface(xy,anchor,role):
         height+=.014*np.exp(-r*r*1.3)
         openings.append((r,dx,dy,seg,aperture,U-y,y-L))
     return height,openings
-
-def cornea(rgb,openings,role):
-    for r,dx,dy,seg,gap,upper,lower in openings:
-        annulus=g.smooth((1.04-r)/.16)
-        pupil=g.smooth((.58-r)/.12)
-        streaks=np.sin(np.arctan2(dy,dx)*37+np.sin(r*11))*.12
-        sclera=np.clip(rgb*.39+[.45,.405,.391],.18,.84)
-        iris=np.array({'paul':[.29,.313,.304],'luke':[.247,.161,.114],
-                       'maria':[.289,.199,.128],'luna':[.323,.219,.137]}[role])
-        color=iris*(.73+streaks+np.clip(-dy*4,-.16,.36))[:,None]
-        color=color*(1-pupil[:,None])+pupil[:,None]*[.051,.038,.037]
-        edge=np.exp(-((r-.955)/.1)**2)
-        color*=1-.47*edge[:,None]
-        color=color*annulus[:,None]+sclera*(1-annulus[:,None])
-        color*=.66+.34*g.smooth(upper[:,None]/.045)
-        rgb+=gap[:,None]*(.65 if role in ("maria","paul") else .74)*(color-rgb)
-        rgb*=1-.41*(np.exp(-((upper+.003)/.011)**2)*seg)[:,None]
-        rgb+=.075*(np.exp(-((lower-.004)/.009)**2)*seg)[:,None]
-        window=np.exp(-((dx+.021)/.013)**2-((dy-.019)/.010)**2)
-        pin=np.exp(-((dx-.034)/.009)**2-((dy+.010)/.006)**2)
-        glint=np.clip(gap*(window*.93+pin*.48),0,1)
-        rgb+=glint[:,None]*([.985,.985,1]-rgb)
-    return rgb
 
 def twin_color(doc,blob):
     # Keep the matched shoulder and neck seam and tint the second pajama set.

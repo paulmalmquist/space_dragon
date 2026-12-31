@@ -26,7 +26,7 @@ h1{font-size:clamp(40px,4.4vw,72px);letter-spacing:-.045em;line-height:1.05;marg
 .line button,.tools button,.controls button{padding:8px 11px;font-size:14px;border-radius:6px;border:1px solid #bfc8ca}
 button:hover{background:#f5f8f8}.tools button:hover,.controls button:hover{background:white}
 .line [aria-pressed=true],.tools [aria-pressed=true],.controls [aria-pressed=true]{background:#172c3d;border-color:#172c3d;color:#fff}
-.line button{flex:1}
+.line{display:grid;grid-template-columns:1fr 1fr}.line button{min-width:0}
 .bar{position:absolute;top:18px;left:20px;right:20px;justify-content:space-between;pointer-events:none;gap:8px}
 .tools,.controls{gap:4px;background:#ffffffdf;border-radius:10px;padding:4px;box-shadow:0 3px 16px #1f344315;pointer-events:auto}
 .tools button,.controls button{padding:6px 10px;border:0}
@@ -72,10 +72,10 @@ dialog button{font-size:14px;border:1px solid #acbcc4;border-radius:5px;padding:
  <div id="loading">Opening local models…</div>
 </section>
 <aside>
- <div class="vers"><span id="revision" class="label">Portrait study</span><button id="switchVersion">See previous</button></div>
- <h1 id="person">Luke</h1><div id="which">Everyday clothes</div>
+ <div class="vers"><span id="revision" class="label">Refined portrait</span><button id="switchVersion">See previous</button></div>
+ <h1 id="person">Loading…</h1><div id="which">Everyday clothes</div>
  <div class="switch"><button data-look="Everyday">Everyday</button><button data-look="Suit">Suit</button></div>
- <div class="label">Inspect</div><div class="line"><button data-view="Full">Full body</button><button data-view="Face">Face</button><button data-view="Hands">Hand</button></div>
+ <div class="label">Inspect</div><div class="line"><button data-view="Full">Full body</button><button data-view="Face">Face</button><button data-view="Detail">Close-up</button><button data-view="Hands">Hand</button></div>
  <section id="details"><div class="label warning">Needs review</div><p id="prompt"></p>
  <p class="note">Private, static 3D models. Check the face and outfit separately. The smiles are fixed for this review.</p></section>
  <footer><span id="decisionState"></span><a id="source">Download model ↓</a><span id="meta"></span><span id="stamp">SHA-256 · <span id="finger"></span></span></footer>

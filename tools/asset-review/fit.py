@@ -8,6 +8,10 @@ import sys
 import groom
 import portrait
 import pigtails
+import hair
+import ear
+import numpy as np
+import surface
 
 
 def split_collar(d, b):
@@ -45,11 +49,24 @@ def build(root, dest, slot, look, ref):
     d, b = groom.read(source)
     if look == "suit":
         collar = split_collar(d, b)
+    if base == 'luna':
+        ear.repair(d, b)
     if slot == 'lyla':
         pigtails.style(d, b)
     portrait.soften(d, b, base)
-    strands = groom.enhance(d, b, base)
-    portrait.map_head(d, b, base, ref['reference'], ref['points'])
+    if slot=='luke':
+        # Fold a pointed tip of the original sculpt back into the fringe.
+        prim,attrs,_ = groom.mesh(d,b,0)
+        eye = groom.mesh(d,b,1)[1]['POSITION'].reshape(2,-1,3)
+        span = eye[1,:,0].mean()-eye[0,:,0].mean()
+        pos = attrs['POSITION']
+        x,y,z = ((pos-eye.mean((0,1)))/span).T
+        u = ((.681-y)/.216).clip(0,1)*((x>-.55)&(x<-.27)&(y>.44)&(z>.215))
+        pos += span*np.column_stack((.060*u+.020*u*u,.147*u,-.024*u*u))
+        prim['attributes']['POSITION'] = groom.put(d,b,'VEC3',pos)
+    groom.enhance(d, b, base)
+    strands = hair.refine(d, b, slot)
+    details = portrait.map_head(d, b, base, ref['reference'], ref['points'])
     if slot == 'lyla':
         if look == 'everyday':
             portrait.twin_color(d, b)
@@ -57,6 +74,7 @@ def build(root, dest, slot, look, ref):
             portrait.swap_clothes(d, b, groom.read(folder / 'lyla-suit.glb'))
     if look == 'suit':
         finish_collar(d, b, collar)
+    surface.finish(d, b, base, details)
     label = ref['label']
     assert label.replace(' ', '').isalnum()
     for collection in ('scenes', 'nodes', 'meshes', 'materials'):
@@ -78,7 +96,7 @@ if __name__ == '__main__':
     assert len({v['label'].lower() for v in recipe.values()}) == len(recipe)
     for k in ('reference', 'points'):
         assert recipe['luna'][k] == recipe['lyla'][k]
-    dest = root / 'Portraits'
+    dest = root / 'Refined'
     dest.mkdir(exist_ok=True)
     for slot in sys.argv[3:] or recipe:
         for look in ('everyday', 'suit'):

@@ -1,6 +1,6 @@
 # What comes next
 
-**December 31 · SD-200.** Compare the [private portrait fits](../reports/2026-12-29-floorplan/portraits.md) against the previous studies and review the silhouettes in both outfits. Face, suit and game approvals remain separate.
+**December 31 · SD-200.** Inspect the [refined 3D portraits](../reports/2026-12-29-floorplan/portraits.md#refined-portraits) in both outfits. Use Close-up, Side light and See previous. Collect separate feedback on the face and wardrobe before considering further game work.
 
 **SD-200 · Current priority.** [Review the family](../decisions/2026-12-30-people-first.md) in clothes and in suits before any game work. Inspect actual assets for the entire drive, The Hum and Dogfight. After the hold is lifted, start the solo ability arena with Luke. The old parent pairings and simultaneous family takeoff are retired.
 
