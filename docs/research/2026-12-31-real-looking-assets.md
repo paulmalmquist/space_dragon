@@ -72,7 +72,26 @@ Paul wants scanned, ready-made people. What a real-looking person needs in Unity
 | 2 | **Renderpeople rigged bundles** (kids: Ethan, Emma, Liz, Tyler, ages 4 to 12 and 13 to 18; casual adults) | Four scanned people per bundle, same specs | Body only; face rig listed for 3ds Max, Maya and Cinema 4D, not Unity. Blinks and speech would need face shapes added | Yes | $199 per four (coordinator's reading of the store, Dec 31) | Not in the repo |
 | 3 | Microsoft Rocketbox (in use) | 115 stock people, MIT, children included, 14 mouth shapes plus blinks | Yes | Yes | Free | Allowed |
 | 4 | MetaHuman (Epic) | The best faces anywhere, free in any engine under $1M revenue | In Unreal; converting the face rig, strand hair and clothes to Unity is a project of its own | Adults only; children need workarounds ([Epic forum](https://forums.unrealengine.com/t/kid-metahuman-body/2446660)) | Free | Not in the repo |
-| 5 | Character Creator 5 + Headshot 3 | Built from photos; Paul set this aside on December 31 | Yes | Yes | $329 | Not in the repo |
+| 5 | Daz Genesis 9 (see below) | Free starter figure; children through add-on shapes | Shapes export, prompt 32 checks | Yes | Interactive License per asset, roughly $750 to $1,250 for five (estimate) | Not in the repo |
+| 6 | Character Creator 5 + Headshot 3 | Built from photos; Paul set this aside on December 31 | Yes | Yes | $329 | Not in the repo |
+
+### Daz Genesis 9, through Blender or straight to Unity
+
+Paul, December 31, sent [a tutorial](https://youtu.be/Z0ea1XBzIx0) ("That's how it works in blender"): Daz Genesis 9 people brought into Blender with the free Diffeomorphic add-on, then the skin fixed up. Read from the video's page and chapter list, not watched; its skin work targets Blender's Cycles renderer.
+
+| Question | What we found | Effect for us |
+| --- | --- | --- |
+| Do faces move? | Genesis 9 carries expression and mouth shapes. They reach Unity as blend shapes when exported with the figure; Daz forum users report losing them on some export paths and getting them back through a Blender file with all shape keys | Likely better than Renderpeople, whose faces don't move in Unity. Prompt 32 checks which shapes survive |
+| Children? | Yes, through child shape products for the same figure, for example HD Toddler Luna ($23.99) and The Kiddo Trio ($27.99) | One figure family for all five, so the motion clips and rig are shared |
+| How heavy? | A Daz forum post puts the base figure around 50k (versus 32k for Genesis 8), plus about 10k for the mouth. Another reports over 40,000 polygons for hair alone in Unity; cutting it to 4,000 looked poor, and replies suggested hair cards | About 3 to 5 times a Renderpeople person before hair. Needs a lower detail version for anyone not in close-up |
+| Does the Blender look survive? | No. The video's skin is Cycles shading; Unity URP gets the colour, normal and opacity maps, and the Daz FBX export leaves out roughness unless baked (forum) | The Unity look depends on our own skin, hair and eye setup, as for every route |
+| Licence | Daz's licence article: a game using an asset's 3D data needs an **Interactive License** for each asset, solo projects included, and the files must stay embedded in the build | Never in the public repo. Every figure, skin, hair and outfit used in the game needs its own Interactive License |
+| Cost | Genesis 9 starter bundle $0, its Interactive License $50 (store page). Each child shape product lists a $50 Interactive License on top of its price | **Rough estimate, not a quote:** about $150 to $250 per person once shape, skin, hair and clothes each carry a licence, so roughly $750 to $1,250 for five. Paul's call |
+| Tools on the Lenovo | Daz Studio (free, needs a Daz account) with its free Daz to Unity Bridge; or Daz Studio, Blender and the Diffeomorphic add-on | Installs and the account are Paul's |
+
+**Distance switching and people.** Paul, December 31: "We have an LOD dynamic render so only up close would we need the heavy detail." In the repo today, distance switching (Unity LOD groups) covers scenery, Town Drive props, the dragon, enemy hulls, the boarding suit shell and Relay Run plants. **It does not cover the family or the player's character**: nothing in `Runtime/Story`, `Runtime/Family` or `Playground/Runtime/PersonAvatar.cs` sets up LOD groups, so every person draws at full detail at any distance. Unity's LOD groups work with skinned meshes and hair, so adding it is ordinary work once a person has lighter versions. The deciding case stays the same either way: all five family members and the player close to the camera at once, which prompt 32 measures with full hair first.
+
+**A fair free test** is possible with the starter figure in a local project, without shipping it: [prompt 32](../plans/astra/32-daz-person-on-the-lenovo.md). Whether a local test is allowed without the $50 Interactive License isn't stated in what we read; that is Paul's call before he runs it.
 
 **Suggested path, for Paul to decide:** test the free Renderpeople person in the slice first (prompt 30, part D), next to the same light as the scanned props. If it reads as real on the Lenovo, Renderpeople covers background townspeople as they are. For the family, who talk, either add face shapes to Renderpeople heads or keep Rocketbox faces for dialogue close-ups. Purchases are Paul's call.
 

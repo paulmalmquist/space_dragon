@@ -55,9 +55,10 @@ namespace SpaceDragon.RealSlice.Editor
             Ground(world);
             House(world);
             Props(world);
-            People(world);
+            bool closeUp = Environment.GetEnvironmentVariable("SD_SLICE_CLOSEUP") == "1";
+            if (closeUp) CloseUpGroup(world); else People(world);
             var cam = MainCamera();
-            Bench(cam, pipeline);
+            Bench(cam, pipeline, closeUp);
 
             EditorSceneManager.SaveScene(scene, ScenePath);
             AssetDatabase.SaveAssets();
@@ -520,6 +521,38 @@ namespace SpaceDragon.RealSlice.Editor
             }
         }
 
+        static readonly Vector3 GroupCentre = new(-2f, Lawn, 12f);
+
+        /// <summary>
+        /// SD_SLICE_CLOSEUP=1: the hardest case for people. Six copies of the first person in
+        /// Imported/People (five family members plus the player), full detail, in a half circle
+        /// 2 to 3 m from a camera that circles slowly in front of them. Distance switching can't help
+        /// here, because everyone is close.
+        /// </summary>
+        static void CloseUpGroup(Transform world)
+        {
+            string folder = Imported + "/People";
+            GameObject src = null;
+            if (AssetDatabase.IsValidFolder(folder))
+                foreach (string guid in AssetDatabase.FindAssets("t:GameObject", new[] { folder }))
+                {
+                    var candidate = AssetDatabase.LoadAssetAtPath<GameObject>(AssetDatabase.GUIDToAssetPath(guid));
+                    if (candidate != null && candidate.GetComponentInChildren<SkinnedMeshRenderer>() != null) { src = candidate; break; }
+                }
+            if (src == null) throw new FileNotFoundException("SD_SLICE_CLOSEUP needs a rigged person in " + folder);
+            for (int i = 0; i < 6; i++)
+            {
+                float a = Mathf.Lerp(-70f, 70f, i / 5f) * Mathf.Deg2Rad;
+                var go = PrefabUtility.InstantiatePrefab(src) as GameObject ?? Object.Instantiate(src);
+                go.name = "Close person " + (i + 1);
+                go.transform.SetParent(world, false);
+                go.transform.localPosition = GroupCentre + new Vector3(Mathf.Sin(a) * 1.6f, 0, Mathf.Cos(a) * 1.6f);
+                go.transform.localRotation = Quaternion.LookRotation(new Vector3(-Mathf.Sin(a), 0, -Mathf.Cos(a)));
+                foreach (var animator in go.GetComponentsInChildren<Animator>()) animator.enabled = false;
+            }
+            Debug.Log("SPACE_DRAGON_REAL_SLICE close-up group of 6 from " + AssetDatabase.GetAssetPath(src));
+        }
+
         // ---------- camera and bench ----------
 
         static Camera MainCamera()
@@ -539,12 +572,15 @@ namespace SpaceDragon.RealSlice.Editor
             return cam;
         }
 
-        static void Bench(Camera cam, RenderPipelineAsset pipeline)
+        static void Bench(Camera cam, RenderPipelineAsset pipeline, bool closeUp)
         {
             var go = new GameObject("Asset Bench");
             var bench = go.AddComponent<RealSliceBench>();
             bench.pipeline = pipeline;
-            var points = new[]
+            var points = closeUp ? new[]
+            {
+                GroupCentre + new Vector3(-2.2f, 1.6f, -1.6f), GroupCentre + new Vector3(0, 1.5f, -2.2f), GroupCentre + new Vector3(2.2f, 1.6f, -1.6f),
+            } : new[]
             {
                 new Vector3(-22f, Lawn + 1.7f, -2.8f), new Vector3(-8f, Lawn + 1.7f, -2.6f), new Vector3(2f, Lawn + 1.7f, .4f),
                 new Vector3(6.2f, Lawn + 1.7f, 6f), new Vector3(5.6f, Lawn + 1.7f, 14.5f), new Vector3(-6.5f, Lawn + 1.7f, 9f),
@@ -559,7 +595,7 @@ namespace SpaceDragon.RealSlice.Editor
             }
             var look = new GameObject("Look at").transform;
             look.SetParent(go.transform, false);
-            look.position = new Vector3(-1f, 1.6f, 20f);
+            look.position = closeUp ? GroupCentre + new Vector3(0, 1.3f, .8f) : new Vector3(-1f, 1.6f, 20f);
             bench.path = path;
             bench.lookAt = look;
         }
