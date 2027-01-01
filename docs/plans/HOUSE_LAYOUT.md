@@ -6,7 +6,7 @@
 
 This page is the one record of how the real house is laid out, for every scene that draws it. Paul's words are the ground truth; the clips fill in the rest. Sizes are estimates inside the measured outline. No address or street name goes in this repository, and the clips and stills stay off it.
 
-Paul is now giving a fuller inventory, [one room at a time](#pauls-inventory-room-by-room). Where it differs from anything else here, it wins. **What this page calls built or missing is as of December 29, from GitHub only.** His Lenovo is further along, so none of it is work to do until `docs/reports/LENOVO_STATE.md` (branch `lenovo/state`) has been checked.
+Paul is now giving a fuller inventory, [one room at a time](#pauls-inventory-room-by-room). Where it differs from anything else here, it wins. What's built was checked against [the Lenovo's report](https://github.com/paulmalmquist/space_dragon/blob/lenovo/state/docs/reports/LENOVO_STATE.md) on January 1. The walkable plan, The Hum's dressed rooms and the Lenovo's SEATED rooms are three separate versions, and none has everything.
 
 ## Sources
 
@@ -88,66 +88,25 @@ How to redo it: allow `api.polyhaven.com` and `dl.polyhaven.org`, install Blende
 
 ## Paul's inventory, room by room
 
-**Started January 1, 2027 (SD-199).** Paul:
+**Started January 1, 2027 (SD-209).** Paul:
 
 > Yeah I have to give a more complete inventory of the house and yard to fit this vision. We will step through it incrementally
 
-Bookmarked for now. He said a lot of the progress is only on his Lenovo, "so I am just bookmarking what we need to do". It starts from what the Lenovo's report says is there.
+Bookmarked for now. He said a lot of the progress is only on his Lenovo, "so I am just bookmarking what we need to do". It starts from the table below.
 
-**No room is rebuilt before he has given its part.** His words go in each room's first line, quoted and dated. His photos and clips stay off the repo. The rooms are in the order the opening visits them, which he hasn't confirmed.
+**No room is rebuilt before he has given its part.** His words go in the second column, quoted and dated. His photos and clips stay off the repo. The first seven rows follow the opening's order, which he hasn't confirmed.
 
-### Kitchen
-
-**His inventory:** not given yet.
-
-- **He has said so far:** Connected to the kids playroom. The fridge is here, and the yard's glass door can't be seen from it.
-- **The December clips showed:** White uppers, navy lowers with brass pulls, granite, an island on a navy base, two copper pendants, steel fridge, range with the microwave above, tall pantry, tile floor.
-- **Still a guess:** Which wall each thing is on, the south wall, and how the wall hides the glass door.
-
-### Garage
-
-**His inventory:** not given yet.
-
-- **He has said so far:** Maria leaves through it, walking from the kitchen.
-- **The December clips showed:** A door with coat hooks at the foot of the stairs. Inside: a fridge, shelving and bikes.
-- **Still a guess:** Its size, where the van stands, and the way there from the kitchen.
-
-### Upstairs desk
-
-**His inventory:** not given yet.
-
-- **He has said so far:** Dad works at the computer upstairs, then walks down.
-- **The December clips showed:** Desk, monitors and an exercise bike by the primary bedroom door, under a window.
-- **Still a guess:** That this is the desk he means.
-
-### Stairs
-
-**His inventory:** not given yet.
-
-- **He has said so far:** They're near the dining room and the theater room.
-- **The December clips showed:** Wood treads, dark rail with iron balusters, a turn by a tall shaded window, tile at the bottom.
-- **Still a guess:** Which way they rise.
-
-### Dining and theater rooms
-
-**His inventory:** not given yet.
-
-- **He has said so far:** Coming downstairs reveals the dining room, open to the main theater room with the big TV.
-- **The December clips showed:** Big TV over a console, grey sectional facing it, tall curtained glass to the patio, a small kids' table.
-- **Still a guess:** The dining table and its chandelier, and the front window.
-
-### Playroom
-
-**His inventory:** not given yet.
-
-- **He has said so far:** Between the house and the yard, with a smaller TV on the wall. The couch faces the TV and the glass door to the yard.
-- **The December clips showed:** Big grey and white painted squares, a pink play kitchen under the TV, toy cars along the baseboard, a red toy rocket, a faded grey-blue rug, a curtained window.
-- **Still a guess:** The couch itself, its color and its place, and where the door is from the TV.
-
-### Yard
-
-**His inventory:** not given yet.
-
-- **He has said so far:** The thing lands here, in view of the couch.
-- **The December clips showed:** Covered patio with white posts and fans, a curved pool with a rock waterfall behind a mesh fence, lawn, a hoop, tropical planting, a white lattice fence at the back.
-- **Still a guess:** What's past the fence. The October notes say water, and these clips show open grass and houses.
+| Room | He has said so far | Built, in at least one version | For his inventory to answer |
+| --- | --- | --- | --- |
+| **Kitchen** | Connected to the playroom. The fridge is here, and the yard's glass door can't be seen from it | Cabinets, island, appliances, pantry, sink, stools and pendants | Which wall each thing is on, what hides the glass door, and the way to the garage |
+| **Garage** | Maria leaves through it, walking from the kitchen | A walkable bay, a bench and two bikes | Where the van, fridge, shelves and hooks are |
+| **Upstairs desk** | Dad works at the computer upstairs, then walks down | Bed, desk, chair and monitor stand in the primary bedroom | Whether this is the desk he means, his monitors, and the exercise bike |
+| **Stairs and landing** | Near the dining room and the theater room | Two levels, treads, a turn and a banister | Which way they rise, the tall shaded window, the chandelier and the ironwork |
+| **Dining and theater rooms** | Coming downstairs reveals the dining room, open to the theater room with the big TV | Table for six, chandelier, large TV, sectional and coffee table | The real table, the patio glass and curtains, and the small kids' table |
+| **Kids playroom** | Between the house and the yard, with a smaller TV on the wall. The couch faces the TV and the glass door | Corner TV, sofa, glass door, painted squares, pink kitchen, rug, toys | The couch's place, the laptop, wall details, and the opening to the kitchen |
+| **Yard, patio and pool** | The thing lands here, in view of the couch | Patio, chairs, pool, lawn, lake, white six-foot fence with an opening, the way to the dock | The pool's curve, rock waterfall, mesh, hoop, planting, fans and wicker chairs |
+| **Entry and front door** | | The entry and a way to the stairs | Where the front door is, and what stands there |
+| **Powder room** | | Vanity and toilet | The round mirror and the finishes |
+| **Upstairs hall and loft playroom** | | Sofa, table, homework desk and bookcase | Doors and trim, the dress-up rack, the rug and the window |
+| **Closet, primary bath, kids' bath, laundry** | | Simple fittings in the right order | Finishes, the separate toilet room, the blue tile and the real shelves |
+| **The kids' bedrooms** | | A girls' room at the top of the stairs, and a guessed room for Luke over the garage | Whether Luke's room is separate, the pink headboard, the baby gate and the fan |

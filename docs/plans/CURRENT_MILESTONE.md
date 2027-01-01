@@ -1,6 +1,6 @@
 # Current milestone
 
-**January 1, 2027 · SD-199.** [The development plan](DEVELOPMENT_PLAN.md), Phase 1: get Luke and Lyla into the one game.
+**January 1, 2027 · SD-209.** [The development plan](DEVELOPMENT_PLAN.md), Phase 1: Luke and Lyla on one finished street.
 
 **December 29 · SD-197.** [Windows Oscar flight](../reports/2026-12-29-oscar/README.md) uses the same cockpit and helm as Dogfight. Validate an adult headset and the private service before enabling cloud dialogue. Test travel has no campaign unlocks.
 
