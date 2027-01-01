@@ -8,7 +8,7 @@ The rocket was going to launch at seven-fifteen, and Luke had been counting sinc
 
 The living room was full of lamplight. Paul and Luke had the computer pulled close, a launch stream filling the screen: a tall white rocket on a pad somewhere far away, steam curling off its sides. Maria was on the couch with Luna tucked under one arm. Lyla sat on the rug building the tallest tower of blocks in the history of the world, or at least of the rug, and it wobbled every time she breathed.
 
-Nothing was packed. The pictures were still on the walls and the toys were still on the floor, and it looked like a house nobody was ever going to leave, but in a few weeks a truck would come and carry everything somewhere new. This was the house where Luke had learned to walk and the girls had learned to climb out of their cribs, and soon it would be somebody else's. Nobody talked about that much. Tonight there was a rocket.
+This was the house where Luke had learned to walk and the girls had learned to climb out of their cribs. Nobody talked about that much. Tonight there was a rocket.
 
 "T-minus ten," said the voice on the stream.
 
@@ -231,7 +231,7 @@ Nobody was awake. Nobody heard.
 | **Combat** | None. The opening is safe on purpose. |
 | **New powers** | All five suits, Earth form (machine), and **flight, each suit its own way** (SD-127): Paul's rocket-fast thrusters, Maria's floating bubble, Luke's swinging, Luna's bouncy bursts and Lyla's light-wings. Paul's **Repulsor Grip** and **Knit Repair**; Maria's **Family Shield**, **Healing Pulse** and **Soothe**; Luke's **Spider Climb**, **Tether** and **Safety Catch**; Luna's **Splat**, **Unstick** and **Slip 'n Slide**; Lyla's **Scan**, **Record** and **Holo Replay**. |
 | **Hidden clue** | The note that keeps humming after the screen goes dark. It's already in the house ([the twist](../MACHINE_GOD_AND_ELEMENTAL_SUITS.md#the-twist-earth-was-on-the-list)). |
-| **The move** | Nothing is packed, and the truck is coming anyway (no boxes in the house: Paul, January 1, SD-201). Leaving this house was always going to happen ([the house](../MACHINE_GOD_AND_ELEMENTAL_SUITS.md#the-house-a-foregone-conclusion)). |
+| **The move** | Only hinted at: "Nobody talked about that much", and Maria's last look at the room (Paul, January 1: "The family move can be implied in conversation"; no boxes in the house, SD-201). The neighbor says it out loud in [chapter 8](CH08_ACROSS_THE_STREET.md), and Maria in [chapter 9](CH09_THE_ANSWER.md). Leaving this house was always going to happen ([the house](../MACHINE_GOD_AND_ELEMENTAL_SUITS.md#the-house-a-foregone-conclusion)). |
 | **Shared moment** | Going out into the dark together, holding hands. "Everybody stay together." Then the first flight: five in a line in the air, still holding hands, and "Not tonight, bud." It's about facing the first scary thing as a family. See [family arcs](../FAMILY_ARCS.md). |
 | **Keepsake** | The symbol and the hum, Lyla's first card. It returns in the ending's flip-book. |
 | **Script** | [A1-00 to A1-03: First Contact](../scripts/A1-00_FIRST_CONTACT.md), [suit reveals](../SUIT_REVEALS_AND_STARTING_ABILITIES.md) |

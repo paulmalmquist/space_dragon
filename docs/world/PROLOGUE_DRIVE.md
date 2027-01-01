@@ -12,7 +12,7 @@ Nothing here is a lesson screen, nothing has to be read, and nothing can be fail
 
 ## The afternoon (PROPOSED)
 
-**Story copy:** [Before the Hum](../story/storybook/CH00_BEFORE_THE_HUM.md) (SD-200, PROPOSED, waits for Paul's read) gives these stops a story: Dad is working at home on the computer and calls three times, the move gets a date, Maria runs late, Luke hears about it by accident, and everyone gathers once Dad is done ([SD-201](../decisions/2027-01-01-no-boxes-and-dad-at-work.md)).
+**Story copy:** [Before the Hum](../story/storybook/CH00_BEFORE_THE_HUM.md) (SD-200, PROPOSED, waits for Paul's read) gives these stops a story: Dad is working at home on the computer and promises to be done by six, the computer keeps sticking, Maria runs late for Luke, he overhears that Dad may miss the rocket, and everyone gathers once Dad is done ([SD-201](../decisions/2027-01-01-no-boxes-and-dad-at-work.md)).
 
 | Stop | What Maria does | Teaches | Who's aboard after |
 | --- | --- | --- | --- |

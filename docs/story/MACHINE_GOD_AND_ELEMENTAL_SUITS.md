@@ -581,7 +581,7 @@ How it plays (PROPOSED around those words):
 
 How it runs through the story (PROPOSED):
 
-- **From the first scene.** Nothing is packed on the night of the SOS, but the truck is coming in a few weeks. The family was moving anyway; nobody talks about it much. *(Revised January 1, SD-201, CONFIRMED: no boxes in the house.)* See [chapter 1](storybook/CH01_THE_HUM.md).
+- **From the first scene.** The family is moving anyway, and it's only hinted at: a passing remark in the [prologue](storybook/CH00_BEFORE_THE_HUM.md), "Nobody talked about that much" on the night of the SOS. The neighbor is the first to say it plainly, in [chapter 8](storybook/CH08_ACROSS_THE_STREET.md). *(Revised January 1, SD-201, CONFIRMED: no boxes in the house, and "The family move can be implied in conversation".)* See [chapter 1](storybook/CH01_THE_HUM.md).
 - **It makes the decision possible.** When they choose to answer the call at the end of Act I, the move is what makes it thinkable. The proposed line is Maria's: "We were already leaving." They were always leaving the house. The SOS only changes how far they go.
 - **No ending gives it back.** In both endings the house belongs to another family by the time they return, and the family goes home to Viera. Even The Long Way returns the years, not the house.
 - **Morrow's living room is a replay.** Like every Keep, it plays back the moment it took. It's a machine's memory that tries to make you stay.

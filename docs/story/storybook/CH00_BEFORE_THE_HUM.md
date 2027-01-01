@@ -2,7 +2,7 @@
 
 *Day 1, before the launch*
 
-*(PROPOSED, SD-200, January 1, 2027. Paul asked for the prologue's story copy: "I'd like to flesh that out a bit more to introduce a bit more drama and set the table into the landing of the sos". This is the second draft, with his January 1 notes in it: Dad works at home on the computer, no boxes in the house, and the family gathers once Dad is done (SD-201, [decision](../../decisions/2027-01-01-no-boxes-and-dad-at-work.md)). He edits it in the Claude Doc [Before the Hum](https://claude.ai/artifact/DuLUPy6EqKSNymGThGJgpH), which wins where the two differ. Nothing is voiced or built, and nothing merges until he has read it. It follows the stops and rules in the [prologue plan](../../world/PROLOGUE_DRIVE.md); schools stay invented placeholders.)*
+*(PROPOSED, SD-200, January 1, 2027. Paul asked for the prologue's story copy: "I'd like to flesh that out a bit more to introduce a bit more drama and set the table into the landing of the sos". This is the third draft, with his January 1 notes in it: Dad works at home on the computer, no boxes in the house, the family gathers once Dad is done, and the move is only implied in conversation (SD-201, [decision](../../decisions/2027-01-01-no-boxes-and-dad-at-work.md)). He edits it in the Claude Doc [Before the Hum](https://claude.ai/artifact/DuLUPy6EqKSNymGThGJgpH), which wins where the two differ. Nothing is voiced or built, and nothing merges until he has read it. It follows the stops and rules in the [prologue plan](../../world/PROLOGUE_DRIVE.md); schools stay invented placeholders.)*
 
 The kitchen clock said ten past one. The computer said seven minutes past.
 
@@ -62,33 +62,33 @@ Nobody else saw. But Maria knew a boy who would have given anything to see it, a
 
 The phone rang again at the garden center.
 
-She had two bags of soil in her cart, and she was choosing flowers for the bed by the front door. They weren't really her flowers. Some people were buying the house, and it ought to look nice for them. At the last second she added one more pot, a small rose. That one was for the neighbor across the street, who had the best roses on the block and had never once waved back. Maria had been meaning to go over and say hello for about five years.
+She had two bags of soil in her cart, and she was choosing flowers for the bed by the front door.
 
-"Did that fix it?" she said into the phone.
+"Where are you?" said Paul.
 
-"No," said Paul. "Listen. The truck people called."
+"Flowers."
 
-He said it carefully, and Maria put the rose down.
+"For *out front*?" There was a small pause. "Maria, they're not going to care if there are flowers."
 
-The truck had always been *sometime*. Sometime after school let out. Sometime when it was warm. Maria was a person who made lists, and she had a list for almost everything. She had never made one for the truck.
+"I care if there are flowers," said Maria.
 
-"The folks buying the house asked if they could have it sooner," said Paul. "And we did say sooner was fine."
+Paul knew enough to leave that one alone.
 
-"We did say that. How much sooner?"
+"How's the computer?" she said.
 
-"Three weeks from Saturday."
+"Worse." Behind him, very faintly, she could hear it making its noise. It wasn't a beep, and it wasn't a buzz. "Every time I get near the end, it loses a piece, and I have to go back. I'm only saying. It might not be six."
 
-Maria looked at the flowers she had picked for somebody else's front door. For a moment nobody talked. Behind Paul, very faintly, she could hear the computer making its noise.
+"You promised him."
 
-"We'll tell the kids tonight," she said. "After the rocket. You and me, both of us, with ice cream."
+"I know I did. I'll make it."
 
-"Both of us," said Paul. "So I call them back and say yes?"
+"*Paul*."
 
-It was before the end of school. It was before a lot of things.
+"I'll make it," said Paul.
 
-"Say yes," said Maria.
+Maria put her phone away, looked at the flowers, and put two more in the cart. At the last second she added a small rose in a pot. That one was for the neighbor across the street, who had the best roses on the block and had never once waved back. Maria had been meaning to go over and say hello for about five years, and you couldn't go on meaning to forever.
 
-She stood there for a while after he hung up. Three more Saturdays. Then she remembered what else was in the van.
+Then she remembered what else was in the van.
 
 *The ice cream.*
 
@@ -103,6 +103,14 @@ There was a watering can by the gate at the girls' school, and the twins came pa
 "Seven," said Maria. "A little after."
 
 "*Seven*," said Lyla, trying it out. She liked that one. She told it to the watering can. "Seven."
+
+"Can it see our house?" said Luna.
+
+"I bet it can."
+
+"The new one too?"
+
+"One house at a time, baby," said Maria, and opened the van.
 
 Luna climbed into the van by herself, because she did everything by herself. She got into her seat by herself. She took one half of the buckle in one hand and the other half in the other hand, and she frowned at them.
 
@@ -160,9 +168,9 @@ He came down quickly.
 
 "I knew you were coming," said Luke. "I just like to *see* you coming."
 
-Then he got into his seat and told them about the rocket. He told them how tall it was, and how loud, and that after *ten* nobody was allowed to go to the bathroom. He held his arms up so Maria could reach his buckle, and he didn't stop talking, and that was when the phone rang, and the van answered it out loud, the way vans do.
+Then he got into his seat and told them about the rocket. He told them how tall it was, and how loud, and that after *ten* nobody was allowed to go to the bathroom. He had worked out where everybody had to sit. Daddy had to be next to him, because the numbers needed two people, one to say them and one to check. He held his arms up so Maria could reach his buckle, and he didn't stop talking, and that was when the phone rang, and the van answered it out loud, the way vans do.
 
-"All done!" said Paul's voice, from everywhere at once. "I told them yes. Three weeks from Saturday, and the truck's all ours."
+"It's me," said Paul's voice, from everywhere at once. He sounded tired. "It did it again. It lost the whole last hour. I don't think I'm going to make the rocket. Don't tell Luke yet, okay? Let me try one more time."
 
 Nobody said anything.
 
@@ -172,31 +180,33 @@ Nobody said anything.
 
 For a second there was only the noise from the computer, a long way behind him.
 
-"Hi, Daddy," said Luke. "What truck?"
+"Hi, Daddy," said Luke.
 
 ---
 
-So she told them there, in the van, outside an empty school, because it was too late for the right way.
-
-They knew about the new house. They knew about it the way you know about being a grown-up: it was for later. Maria said it wasn't for later anymore. She said a truck was coming for the couch and the beds and the toys, and she told them how many Saturdays.
-
-Luna wanted to know if it was a *big* truck. It was. Luna felt fine about it.
+Paul said he was sorry. He said he was going to try really hard. Then the computer beeped, and he had to go.
 
 Luke looked out at the fence.
 
-"But school's not done," he said.
+"He promised," he said.
 
-"No," said Maria.
+"He did," said Maria.
 
-"So there's a new school."
+"*You* promised. You said everybody."
 
-"Yes."
+"I did say that."
 
-"Does it have a fence?"
+"And you were late."
+
+"And I was late."
+
+Luke worked it out. You could see him doing it.
+
+"So it doesn't count if you promise," he said.
 
 Maria was a person with answers. She kept them in her bag, with the wipes and the crackers. She looked for this one, and it wasn't there.
 
-"I don't know, sweetheart," she said.
+"It counts," she said. But it didn't sound like much, and they both heard it.
 
 Luke nodded. He put his arms down. Maria reached across him and did his buckle, and it was the easiest one all day, because he didn't wriggle, and he didn't help, and he didn't say a word.
 
@@ -212,9 +222,9 @@ Nobody talked about the rocket the whole way home.
 
 Paul was still at the little table when they came in. He stood up so fast that his headset came off, and then he had no idea what to do with his face.
 
-"Bud," he said. "I didn't know you were..."
+"Bud," he said. "I'm going to try."
 
-"It's okay," said Luke, and went past him and up the stairs.
+"Okay," said Luke, and went past him and up the stairs.
 
 Then the computer beeped, and it beeped again, and Paul looked at the stairs, and looked at the computer, and said the thing that everybody says.
 
@@ -226,11 +236,19 @@ Across the street, the neighbor was watering her roses with her back to everybod
 
 "Tomorrow," she told it.
 
-At six o'clock, Luke went to the little table in his pajamas.
+At six o'clock, Luke came down in his pajamas and stood beside the little table.
 
-"Five more minutes, bud," said Paul.
+"It's six," he said.
 
-So Luke went out and sat on the front step, next to the rose, and started counting.
+Paul looked at the corner of the screen. "It's ten to, bud. See? I've got ten more minutes."
+
+Luke looked at the screen. Then he looked through to the kitchen, at the clock over the stove.
+
+"That clock's never been wrong," he said.
+
+Paul didn't have anything to say to that. The numbers stopped, and he leaned in to see why, and when he looked up again Luke had gone.
+
+He had gone out to sit on the front step, next to the rose, and he was counting.
 
 Maria watched him from the window for a little while. Then she came and sat down too. The sky was nearly dark, and the porch lights were coming on, one house at a time.
 
@@ -238,61 +256,67 @@ Maria watched him from the window for a little while. Then she came and sat down
 
 "Until the rocket," said Luke. Then, because it was too big to keep holding: "And until Daddy."
 
-"He'll be done."
+"He's trying, you know."
 
-"You said *you'd* be on time."
+"He *said* six."
+
+"He did."
+
+"And you said you'd be on time."
 
 "I did," said Maria. "I got that one wrong."
 
 He counted some more. He was somewhere in the hundreds, and he'd been around some of them twice.
 
-"Are we going to live here tomorrow?" he said.
+"What if he misses it?" he said.
 
-"Yes."
+Maria didn't tell him that Daddy wouldn't. She thought about it properly, the way you'd want somebody to.
 
-"And the next day?"
+"Then we'll keep his place," she said, "and afterward you can tell him every single number."
 
-"Yes."
+"That's not the same."
 
-"And then we're not."
+"No," said Maria. "It isn't."
 
-"And then we're not," said Maria. Nobody had ever said it out loud before. She waited to see if it would break anything.
+Luke looked up at her. He'd been all ready for her to argue.
 
-Luke picked at the edge of the step.
+"I can't make him be done," she said. "But I can sit here with you until he is."
 
-"If there's no fence," he said, "how will you know where to get me?"
+"What if it's a really long time?"
 
-So that was the thing. He'd been carrying it since school.
-
-Maria didn't tell him not to worry. She thought about it properly, the way you'd want somebody to.
-
-"I'll go early," she said. "The very first day, before you're done, I'll find the place where you're supposed to wait, and I'll go and stand in it."
-
-"What if you're late?"
-
-"Then climb something," said Maria, "and watch for me."
+"Then I'll go and get a cushion."
 
 Luke considered this. It was a pretty good plan. He leaned his head on her arm.
 
-"Can we not do the truck tonight?" he said.
+"Are there rockets at the other house?" he said, after a while.
 
-"The truck isn't here." Maria looked at the street, and the little lights, and the house behind them with every window glowing. "*We're* here now."
+"Same rockets," said Maria. "Same sky."
+
+"Is there a step?"
+
+"I'll find out." She looked at the street, and the little lights, and the house behind them with every window glowing. "But we're here now."
 
 "We're here now," Luke agreed, and went back to counting.
 
 The door opened behind them.
 
-"I'm done," said Paul. He had taken the headset off. It had left a line in his hair. "The computer isn't. But I am."
+"I'm done," said Paul. He had taken the headset off. It had left a line in his hair.
 
-He sat down on Luke's other side. It wasn't a very big step.
+"*All* the way done?" said Luke.
 
-"I told you about the truck all wrong," he said.
+"All the way." He sat down on Luke's other side. It wasn't a very big step. "It just stopped," he told Maria, over the top of Luke's head. "The sticking, the noise, all of it. Every number it was sitting on came through at once, and then it went quiet." He looked back at the house. "I didn't even do anything."
 
-"You told me really *loud*," said Luke.
+Then he looked at Luke.
 
-"I did. I'm sorry, bud."
+"I said six," he said, "and it wasn't six."
 
-Luke thought it over. "We're not doing the truck tonight," he said. Then he stood up, and took one of them by each hand, and pulled.
+"It was six on the *real* clock," said Luke.
+
+"It was. I'm sorry, bud."
+
+Luke thought it over.
+
+"You can still do the numbers," he said. "It needs two people." Then he stood up, and took one of them by each hand, and pulled.
 
 ---
 
@@ -302,13 +326,13 @@ Lyla was getting out the blocks.
 
 "Seven," said Lyla, and tipped out all of them.
 
-Maria opened her mouth to say something about that. Then she thought of the Saturdays, and she sat down on the couch instead.
+Maria opened her mouth to say something about that. Then she thought better of it, and sat down on the couch instead.
 
 Somebody turned on the lamp. Paul clicked the numbers away, every last row of them, and put the rocket where they had been, and he and Luke pulled the computer close. Luna fitted herself in under Maria's arm, where she went. All five of them. Maria had promised, and here they were, and for a minute she just counted them, the way she did in parking lots.
 
 "Is it still doing the thing?" she said.
 
-"Not for ten minutes," said Paul. "I think I fixed it."
+"Not a peep," said Paul.
 
 On the rug, Lyla put one block on top of another. She picked up a third one and stopped.
 
@@ -332,28 +356,28 @@ You're Maria the whole way. Being late is part of the story, so it happens howev
 
 | Moment | What it sets up | What you do |
 | --- | --- | --- |
-| The kitchen | Dad at the computer, already losing time. The clock Maria takes when they leave home | Look from the clock to the computer, then back the van out |
+| The kitchen | Everyone's promise, and a computer that's already losing time. The clock Maria takes when they leave home | Look from the clock to the computer, then back the van out |
 | The grocery | The first call: the numbers stick, and there's a noise. Luna's hiding spot and the runaway cart, both in chapter 2. Chicken fingers start the family joke | Park, peek under the bread shelf, answer the phone, load the van |
-| The garden center | The second call: the truck has a date. The rose never gets across the street, and that night something lands in the neighbor's garden | Pick the flowers, answer the phone |
+| The garden center | The second call: it's getting worse, and six looks doubtful. The rose never gets across the street, and that night something lands in the neighbor's garden | Pick the flowers, answer the phone |
 | The girls' school | "I do it MYSELF", Lyla's "seven" at the countdown, and the light only she can see | First buckle, with Luna's hand under yours |
 | Luke's school | Luke climbs to see what's coming, which is how he gets his suit. The third call, which he hears | Look around for him, then up. His buckle is easy and silent |
-| Home, with Dad still working | "Five more minutes." The computer keeps sticking where the signal will arrive | Carry in the cups, take the rose down the driveway |
-| The front step | "We're here now", which Maria says again beside the pod. Dad finishes and comes out | Sit down, put an arm around him |
+| Home, with Dad still working | The clock says six and the computer says it isn't yet, which comes back at the end of the game | Carry in the cups, take the rose down the driveway |
+| The front step | "We're here now", which Maria says again beside the pod. The computer goes quiet by itself | Sit down, put an arm around him |
 | Everyone together | The rocket goes on the same computer, the tower goes up, and the sky opens over the back yard | Count all five of them |
 
 ## Choices for Paul
 
-1. **Does the move stay?** Paul took out the boxes, and the draft assumes the family is still moving, with nothing packed yet. Without the move, the afternoon needs a new hurt, and the end of Act I needs a new reason they can leave.
-2. **Do Luke and his parents make up before the landing?** Here they do, on the step. If they don't, the boom interrupts the hurt, and "We're here now" at the pod is what mends it.
-3. **Does anyone notice it coming?** Dad hears it in the computer and Lyla sees it in the sky, and nobody puts the two together. Cut either one and the landing is more of a surprise.
-4. **Is there a grown-up at Luke's school?** I added one voice from the office door, never seen, so Luke isn't alone. The plan so far shows no school staff.
+1. **Is this the right hurt?** It's my pick: Luke hears that Dad may miss the rocket. The trouble in the computer is the SOS getting close, so the call for help is what nearly breaks Dad's promise.
+2. **Does anyone notice it coming?** Dad hears it in the computer and Lyla sees it in the sky, and nobody puts the two together. Cut either one and the landing is more of a surprise.
+3. **Is there a grown-up at Luke's school?** I added one voice from the office door, never seen, so Luke isn't alone. The plan so far shows no school staff.
 
 ## How it fits the rest of the story
 
-- **His already:** Maria's ordinary afternoon, the errands, the school pickup, the buckles, Dad working on the computer, no boxes, everyone gathering once he's done, and the chicken fingers.
-- **New here, so change anything:** what Dad is working on, the three calls, the truck's date, the rose, the computer's trouble, the light in the sky and every line.
+- **His already:** Maria's ordinary afternoon, the errands, the school pickup, the buckles, Dad working on the computer, no boxes, everyone gathering once he's done, the move only hinted at, and the chicken fingers.
+- **New here, so change anything:** what Dad is working on, the calls, the promise, the rose, the computer's trouble, the light in the sky and every line.
+- **The move is three passing remarks.** The flowers "they're not going to care" about, Luna's "The new one too?" and Luke's "the other house". Chapter 1 only says "Nobody talked about that much."
+- **Act I still ends the same way.** The neighbor is the first to say it, in chapter 8: "I heard you're moving." Then Maria, in chapter 9: "We were already leaving."
 - **It runs straight into the countdown.** It works with the current chapter 1 and with the revised landing that's waiting for his read. Nobody calls the noise a hum, so the hum is still new when the picture freezes.
-- **The boxes are out of the other chapters too.** Maria's line at the end of Act I was "We were already packed." It's now "We were already leaving."
 - **The built playroom still has 11 boxes,** and the narrator still says "Half the house was already in boxes." Those wait until he has read this ([what removing them takes](../../decisions/2027-01-01-no-boxes-and-dad-at-work.md)).
 - **One line in chapter 4 would change.** Maria asks Luke "What's the fence?", and after this afternoon she'd know.
 - **Nothing here says who sent the SOS,** and nothing hints at Evenfall.

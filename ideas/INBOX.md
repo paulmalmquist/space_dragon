@@ -20,7 +20,11 @@ And at 11:13 AM ET:
 
 > The family will gather later after dads done with work
 
-**CONFIRMED · in-progress.** [Decision](../docs/decisions/2027-01-01-no-boxes-and-dad-at-work.md). Story text changed on a draft branch. The built playroom's 11 boxes and narrator line `n02` wait for his read. Assumed: the move stays, with nothing packed.
+And at 11:29 AM ET, asked whether the move should stay in the story:
+
+> The family move can be implied in conversation
+
+**CONFIRMED · in-progress.** [Decision](../docs/decisions/2027-01-01-no-boxes-and-dad-at-work.md). Story text changed on a draft branch. The built playroom's 11 boxes and narrator line `n02` wait for his read. What hurts Luke now is that Dad might miss the rocket, which is our pick.
 
 ### January 1, 2027 · The prologue's story copy (SD-200)
 

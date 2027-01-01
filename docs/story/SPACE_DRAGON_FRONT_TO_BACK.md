@@ -4,7 +4,7 @@
 
 ## Before we begin
 
-Space Dragon is a game about one family, and the family plays as themselves. Paul is Dad. Maria is Mom. Luke is five. Luna and Lyla are three-year-old twins. When the story starts, they live in a house on a cul-de-sac in Florida, and they're moving out of it soon, though nothing is packed and nobody talks about it much.
+Space Dragon is a game about one family, and the family plays as themselves. Paul is Dad. Maria is Mom. Luke is five. Luna and Lyla are three-year-old twins. When the story starts, they live in a house on a cul-de-sac in Florida, and they won't be living there much longer. Nobody says so. You pick it up from the way they talk.
 
 Everything that follows is the story the game tells. But it's also a map of what you'd actually play, so here's how to hear the game inside it.
 
@@ -33,7 +33,7 @@ A few threads run all the way through the story and pay off at the very end, so 
 
 The rocket was going to launch at seven-fifteen, and Luke had been counting since six.
 
-The living room was full of lamplight. Paul and Luke had the computer pulled close, with a launch stream on the screen: a tall white rocket on a pad somewhere far away. Maria was on the couch with Luna tucked under one arm. Lyla sat on the rug, building the tallest tower of blocks in the history of the world. Nothing was packed. But in a few weeks a truck would come, and this house, where Luke learned to walk and the girls learned to climb out of their cribs, would be somebody else's. Nobody talked about that much.
+The living room was full of lamplight. Paul and Luke had the computer pulled close, with a launch stream on the screen: a tall white rocket on a pad somewhere far away. Maria was on the couch with Luna tucked under one arm. Lyla sat on the rug, building the tallest tower of blocks in the history of the world. This was the house where Luke learned to walk and the girls learned to climb out of their cribs. Nobody talked about that much.
 
 "T-minus ten," said the stream, and everybody counted, even Lyla, who said "seven" at every number.
 
@@ -1099,7 +1099,7 @@ The Bridge went back into his chest. The Lanemother sang a lane, glowing and ste
 
 "Hold them. And then let them go. Both. That is the whole song."
 
-Ferro stayed on Viera as the dragon's mechanic. She asks *why* about everything now, and Lyla finds this very satisfying. Nera flies the lanes again with blankets for anyone who needs them. And the family moved to Viera. It had always been the plan that they were moving, ever since the first night in the living room. They'd just gone a little farther than anyone expected.
+Ferro stayed on Viera as the dragon's mechanic. She asks *why* about everything now, and Lyla finds this very satisfying. Nera flies the lanes again with blankets for anyone who needs them. And the family moved to Viera. They'd been moving all along, even on the first night in the living room, when nobody talked about it. They'd just gone a little farther than anyone expected.
 
 Their new house in Farport had a window that looked out at the lanes. Maria hung the kitchen clock from home on the kitchen wall. It still said the minute they'd left, and it still didn't move. Nobody worried about it anymore.
 
