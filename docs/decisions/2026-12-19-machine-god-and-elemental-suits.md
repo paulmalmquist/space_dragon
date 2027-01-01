@@ -218,8 +218,8 @@ OPEN: his final look; the empty machine's name; the element choices and order; h
 **PROPOSED** in the [treatment](../story/MACHINE_GOD_AND_ELEMENTAL_SUITS.md#the-house-a-foregone-conclusion):
 
 - **Throughout the story:**
-  - moving boxes from the first scene ([chapter 1](../story/storybook/CH01_THE_HUM.md), A1-00);
-  - "We were already packed" as the line that makes answering the call thinkable;
+  - *(superseded January 1, SD-201: no boxes in the house)* moving boxes from the first scene ([chapter 1](../story/storybook/CH01_THE_HUM.md), A1-00);
+  - "We were already packed" (now "We were already leaving", SD-201) as the line that makes answering the call thinkable;
   - in the secret act, the house is another family's home, and the Hollow's living room is a replay of the night of the SOS.
 - **In the endings:**
   - neither ending gives the house back, not even The Long Way;

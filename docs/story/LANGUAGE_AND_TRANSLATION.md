@@ -2,6 +2,8 @@
 
 **Revised December 19, 2026 (SD-129):** the suits still translate, but **the passenger explains it first.** On the first Earth mission ([chapter 2](storybook/CH02_THE_PASSENGER.md)), the scared animal hears the SOS, senses that it speaks in song, and sings it back, and the family understands the call for the first time. From then on the suits translate. At Lantern Rock, Luke adds, "The passenger taught them." The neighbor no longer travels, so the line about her below no longer applies. See the [decision](../decisions/2026-12-19-audio-overview-adjustments.md).
 
+**Added January 1, 2027 (SD-204), CONFIRMED:** on the first night, Dad's helmet lights up with writing he can't read, and it changes into English while he looks. Paul: "On first person screen it should start to calibrate and change all the HUD instructions into English". It's the one time the game shows writing that isn't English. It happens once, it does itself if nobody plays it, and there's nothing to decode, so "no mechanic" below still holds. The suits turn *writing* into English from that night. The *call* still can't be understood until the passenger sings it back in chapter 2.
+
 **Date:** October 30, 2026
 **Status:** CONFIRMED owner direction (SD-069, [decision](../decisions/2026-10-30-translation.md)): **the game is in English**, and the suits are a hand-wave for why the family can understand everyone. It isn't a mechanic. The flavor details below are PROPOSED.
 **Source:** owner, Space Dragon chat, October 30, 2026: *"We need: a way to translate language,"* then *"The suits can translate,"* then *"The game just needs to be in English with the suit core hand waiving why we can understand."*

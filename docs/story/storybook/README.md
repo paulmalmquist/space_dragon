@@ -25,7 +25,8 @@ Each chapter is a piece of the story, written to be read straight through (or al
 
 | # | Chapter | Leads | Where | Status |
 | --- | --- | --- | --- | --- |
-| 1 | [The Hum](CH01_THE_HUM.md) | Everyone (Lyla's scan) | Home and the backyard | Written |
+| 0 | [Before the Hum](CH00_BEFORE_THE_HUM.md) | **Maria** | Errands, the two schools, home | PROPOSED draft (SD-200), waits for Paul's read |
+| 1 | [The Hum](CH01_THE_HUM.md) | **Paul**, then everyone | Home and the backyard | PROPOSED rewrite (SD-202), waits for Paul's read |
 | 2 | [The Passenger](CH02_THE_PASSENGER.md) | **Maria** | The neighborhood grocery | Written; **first mission** (SD-129) |
 | 3 | [Space Blocks](CH03_SPACE_BLOCKS.md) | **Luna** | The preschool | Written |
 | 4 | [Rooftop Stars](CH04_ROOFTOP_STARS.md) | **Luke** | Luke's school, outside | Written |
@@ -160,7 +161,7 @@ These changes are PROPOSED until the owner reviews the chapters:
   - Mission 5 is now Lyla's, with Paul. It was Luke and Luna's.
 - **The party cap is applied.** Older lines like "everyone comes along" give way to parties of three at most.
 - **The Core can't talk yet in the backyard.** So Lyla's "Why is it a robot?" is answered by Paul, not the Core: "It made us what we'd build, if we had to be brave."
-- **The move is there from the first page.** Half the living room is in boxes on the night of the SOS, because the family was already moving ([SD-124](../MACHINE_GOD_AND_ELEMENTAL_SUITS.md#the-house-a-foregone-conclusion)). In chapter 9 it's what makes answering the call thinkable: "We were already packed."
+- **The move is there from the first page.** It's only hinted at in conversation until chapter 8 (SD-201), but the family was already moving ([SD-124](../MACHINE_GOD_AND_ELEMENTAL_SUITS.md#the-house-a-foregone-conclusion)). In chapter 9 it's what makes answering the call thinkable: "We were already leaving."
 - **Twist clues are seeded:**
   - the hum still in the house at night (chapter 1);
   - the self-checkout's "*Let me do that for you*" and Luna's "I do it MYSELF" (chapter 2);

@@ -2,6 +2,7 @@
 
 **Status:** PROPOSED draft production script. Dialogue, cues and IDs are placeholders.
 **Revision waiting (SD-189, December 29):** Paul asked for a boom and a shaking house on landing, Dad going alone, and a reason home is too dangerous. [The revised Day 1](A1-00R_THE_HUM_DAY_1_REVISED.md) changes A1-00b's landing, A1-00c, A1-01b's staging, adds the call, the scout and the kitchen-table yes, and replaces A1-03 and A1-03b when he keeps it.
+**Revision waiting (SD-202, January 1):** Paul cut the rocket launch and wants an emergency: a normal evening, Dad on the stairs, the fridge, then the SOS. [The revised Day 1](A1-00R_THE_HUM_DAY_1_REVISED.md) now replaces A1-00a to A1-02f whole. This script stays as the record of what's built.
 **Sources:**
 - [Act I](../ACT_I_BUILD_THE_DRAGON.md): canon beats and the canon draft lines, marked ★.
 - [Suit reveals](../SUIT_REVEALS_AND_STARTING_ABILITIES.md): the full reveal beats, which aren't repeated here.
@@ -40,7 +41,7 @@
 
 **[CINE]** The living room in the evening, warm lamplight. **[MUSIC]** The family theme on acoustic guitar and piano.
 
-Paul and Luke are at the computer watching a livestream of a rocket launch (fictional company and vehicle). Maria is on the couch with Luna. Lyla is on the rug building a wobbly tower of blocks, which plants the blocks motif for mission 1. *(PROPOSED, SD-124: half the room is already in moving boxes, because the family is moving out of this house. Leaving it is a foregone conclusion; see [the house](../MACHINE_GOD_AND_ELEMENTAL_SUITS.md#the-house-a-foregone-conclusion).)*
+Paul and Luke are at the computer watching a livestream of a rocket launch (fictional company and vehicle). Maria is on the couch with Luna. Lyla is on the rug building a wobbly tower of blocks, which plants the blocks motif for mission 1. *(PROPOSED, SD-124: the family is moving out of this house. It's only hinted at in conversation, and there are no boxes (Paul, January 1, SD-201). Leaving it is a foregone conclusion; see [the house](../MACHINE_GOD_AND_ELEMENTAL_SUITS.md#the-house-a-foregone-conclusion).)*
 
 The stream shows a countdown with big numbers and a voice.
 

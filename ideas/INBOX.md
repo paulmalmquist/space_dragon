@@ -10,6 +10,99 @@ Write below in whatever order it occurs to you. Plain text is enough. You can al
 
 ## New thoughts
 
+### January 1, 2027 · A normal day, and an emergency (SD-202)
+
+Paul, the space-dragon channel, 11:36 AM ET:
+
+> We’re going to have dad walk down the stairs after a moment coding on the computer to take somewhat of a mental snapshot of his family in the living room/tv room, do something innocuous (maybe a short tutorial command like open the fridge) and then the sos arrives. It should read more like an emergency rather than a cute curiosity. He investigates first , then Luke might escape into see if out of curiosity and Maria runs out to protect which triggers her suit. We would just need to trigger the girls suits. This can breathe to give to player an opportunity to acquaint
+
+And at 11:43 AM ET:
+
+> Rocket launch part can go away. I think the mental portrait of a normal day is what I’m after
+
+And at 11:55 AM ET, how it plays (SD-203):
+
+> Yeah so from “New Game” play, you assume control of Maria. Walking in third person from kitchen to leave from the garage. She then proceeds to run errands including picking up the kids. Upon returning home from picking up the kids, you assume control of dad in front of the computer. You type a few commands and solve some basic computer tasks. He then walks down the stairs… this connects to the rest of what we’ve decided
+
+And at 12:00 PM ET, told that something crashes as Maria gets in (SD-203):
+
+> No the crash occurs when you are dad
+
+And over the next minutes, putting the scene in his own house:
+
+> And you are in the kitchen when this happens, which is connected to the playroom
+
+> The stairs are near dining room and theater room
+
+> No they are watching tv in the playroom. There is a tv in the play room
+
+> Where they are situated in the couch, they are facing the tv and the glass door revealing the yard.  From dads perspective you can’t see the crash but you jump in to see what’s happened
+
+And at 12:22 PM ET, Dad's suit scene (SD-204):
+
+> So we now when dad gets his suit initially, he needs to be a bit more confused.  
+>
+> Maria  
+> “Is your phone working? Im trying to call 911”  
+> Dad “no my phone isn’t working either I just checked”  
+>
+> (Suit begins to envelope dad)  
+> Woah … are you seeing this  
+>
+> Dad  
+> Kids stay back, I don’t know what’s happening  
+>
+> Maria  
+> What is that? Are you ok?  
+> Dad uh I think so… it’s all over me  
+>
+> Suit envelopes him  
+> Maria  
+> What is that?  
+>
+> Dad  
+> It’s like a suit  
+> Switch to first person HUD  
+> Maria  
+> Can you see?  
+> Dad  
+> Yeah its pretty awesome actually… its weird though  
+> On first person screen it should start to calibrate and change all the HUD instructions into English  
+> Dad  
+> Ok I can read something. It seems like the suit is connected to whatever just landed here
+
+At 2:38 and 2:41 PM ET, the kids in class and the test for the whole prologue (SD-205):
+
+> When Maria is on her way to school after shopping, you switch to playing as Luna and Lyla in a classroom. Same for Luke
+
+> The prologue has to get everyone to know the family and fill in gaps I know intuitively but a new player wouldnt
+
+Routed to the [decision](../docs/decisions/2027-01-01-a-normal-day-and-an-emergency.md), the [prologue](../docs/story/storybook/CH00_BEFORE_THE_HUM.md), [chapter 1](../docs/story/storybook/CH01_THE_HUM.md) and the [Day 1 script](../docs/story/scripts/A1-00R_THE_HUM_DAY_1_REVISED.md). The play order is in [the play-through](../docs/plans/OPENING_PLAYTHROUGH.md). Both girls' suit moments stay. Nothing is voiced or built.
+
+### January 1, 2027 · Dad at home and no boxes (SD-201)
+
+Paul, the space-dragon channel, 11:11 AM ET, answering what should hurt most in Maria's afternoon:
+
+> Dad is working on the computer during this time and we can introduce either phone calls or whatever to set the stage more. I also don’t want boxes in the house.
+
+And at 11:13 AM ET:
+
+> The family will gather later after dads done with work
+
+And at 11:29 AM ET, asked whether the move should stay in the story:
+
+> The family move can be implied in conversation
+
+**CONFIRMED · in-progress.** [Decision](../docs/decisions/2027-01-01-no-boxes-and-dad-at-work.md). Story text changed on a draft branch. The built playroom's 11 boxes and narrator line `n02` wait for his read. What hurts Luke now is that Dad might miss the rocket, which is our pick.
+
+### January 1, 2027 · The prologue's story copy (SD-200)
+
+Paul, the space-dragon channel, 10:42 AM ET:
+
+> Can you link me to the story copy of the prologue, Maria shopping and picking up the kids? I’d like to flesh that out a bit more to introduce a bit more drama and set the table into the landing of the sos
+
+**CONFIRMED request; the story is PROPOSED · in-progress.** No story copy existed, only the [prologue plan](../docs/world/PROLOGUE_DRIVE.md). First draft: [Before the Hum](../docs/story/storybook/CH00_BEFORE_THE_HUM.md), edited by Paul in its Claude Doc. Next: his read and his four choices.
+
 ### December 28, 2026 — Town Drive graphics defaults (SD-171)
 
 Owner, chat (Lenovo local date)

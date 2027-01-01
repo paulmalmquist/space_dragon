@@ -1,5 +1,7 @@
 # Suit Reveals and Starting Abilities
 
+**Revised January 1, 2027 (SD-202), PROPOSED until Paul reads it:** the reveals happen in an emergency, in the order Paul, Luke, Maria, Luna, Lyla. Maria's suit comes when she runs out to protect Luke (Paul's words); Luna's when she gets between the danger and her mom; Lyla's when she's the only one standing still and sees the piece that fell off. "Five Together" becomes putting that piece back. The moments in §1 to §7 below are the December version. **Paul's own reveal is his scene, in his words (SD-204):** the phones are dead, he's confused, the suit closes over his face, and we see out of it in first person while its writing turns into English. So his helmet does form this time, and "Let's not say it yet" in §2 isn't used. **The suits, looks and abilities don't change.** See [chapter 1](storybook/CH01_THE_HUM.md) and the [decision](../decisions/2027-01-01-a-normal-day-and-an-emergency.md).
+
 **Revised December 20, 2026 (SD-141 to SD-143):**
 
 - **Luna** stumbles onto **Unplug** on her first robot: she pulls its plug, and it powers down. Her goo also **gums up machine joints**.

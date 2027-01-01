@@ -11,6 +11,8 @@ Paul, the space-dragon channel, 9:17 AM ET:
 > The initial hum day 1 scene needs to change. Upon hitting the backyard ground. It needs to shake and make a loud boom noise. Dad tells the rest of the family (who is more in shock) to stay calm and he'll go see what happened.
 > He tells the family to stay back and he investigates himself. Pick up from there and fill in the more plausible reaction that arrives at the family gaining their suits and receiving the SOS, accepting the challenge. I would think staying home being too dangerous is better so think through that. Staying home too dangerous and excusing the scavenger hunt is the problem that needs solving. Go
 
+> **Update, January 1, 2027 (SD-202):** how the family ends up in the yard, and how the signal arrives, changed. The boom, Dad going first and why home isn't safe all stand. See [the new decision](2027-01-01-a-normal-day-and-an-emergency.md).
+
 ## The problem
 
 Today's chapter 1 gives the family suits and a map, and the next morning they go collect pieces, but nothing says why they can't just stay home, call someone, or wait. A kid playing it would ask "why don't they just leave it?" and the game has no answer.
