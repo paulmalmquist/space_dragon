@@ -48,6 +48,24 @@ December 31, 2026 · SD-200 · art/people-first above 3cd7bb9b · [Owner request
 | Original | 561.41 | 2954 / 3235 / 3905 | 4792 / 5600 | 186 | 5600 |
 | Revised | 650.74 | 3281 / 4266 / 4578 | 5174 / 5328 | 186 | 5020 |
 
+## Camera smile
+
+December 31, 2026 · SD-200 · art/people-first above 66036afb · [Owner request](../../../ideas/INBOX.md#december-31-2026--sd-200--child-walking-study) · IMPLEMENTED locally. Owner assessment OPEN.
+
+**Reproduce.** In a fresh offline Blender 5.2.1 process, run `tools/asset-review/junior_smile.py` with the second Junior.blend and a new destination named Junior.blend after `--`. The Third walk file is 41,392,927 bytes, SHA-256 056d30cf700e7436c5f9889d772fc06adb64129257ac322798d03e57c4e4fc9c. Use walk_render.py with this source, its parent and a new frame folder. The earlier scenes, steering preview and videos remain separate.
+
+**Expression and framing.** The previous face held a smile throughout. A fixed correction relaxes the corners and dimples. The animated mouth and cheeks start from this neutral shape. The eyes turn first. The smile rises after frame 14, peaks at 30–39 and relaxes by 65. The cheeks settle at 69. The first glance angles down toward the lens. A smaller reflection keeps the pupils visible. The lens starts close and widens from frames 48 to 112 along the existing camera path.
+
+**Reopened scene checks.** check_junior.py passed with 12 landings, 74 flat-contact pairs, 0.0022 mm maximum flat tread drift and no overlaps in its garment test. Scale, bone count, mesh and material counts, strand count and local file dependencies match the previous study. Comparing the saved scenes across 186 poses showed identical camera transforms, 234 non-eye bone matrices, lid controls and evaluated points of all 9,750 loose strands. Only the two eyes rotated differently, within frames 11–42. The smile and cheek weights return to zero. Checked 3,682 lower-face triangles at 286 quarter-frame samples of the expression in rest space. None flipped. Both blinks retained their original timing.
+
+**Clip VERIFIED locally.** Lyla-walk-3.mp4, 2,105,265 bytes, SHA-256 dc4f6643eab3bcaa8d6f0932292f8d158e9527593aae0faccb03a8cf3702b1f2. FFmpeg encoded 186 unique PNGs as silent fast-start H.264 at 576 × 720 and 36 fps for 5.167 seconds. All frames decoded. Largest mean absolute RGB error against the matching render was below 2.16 levels out of 255. Reviewed decoded frames 1, 19, 34, 51, 69, 113 and 186. The smile reads in close-up and has cleared before the side view. Hair remains soft in the wide shot. Phone playback and runtime integration NOT TESTED.
+
+**Timing.** Same CPU, route, resolution, frame interval method and thread count as the second walk. The tighter framing and five Cycles samples through frame 80, then three, change the workload. Concurrent checks ran during the opening. Total 756.15 s, median / p95 / p99 of 3399 / 5695 / 6252 ms, slowest 1% mean 6512 ms, first and worst 6760 ms. All 186 intervals exceeded 33 ms in this offline render.
+
+## Next character reference
+
+December 31, 2026 · SD-200 · [Luke references](../../../ideas/INBOX.md#december-31-2026--sd-200--luke-references) · VERIFIED intake. All six JPEGs decoded and matched the owner's attachments byte for byte and by SHA-256. The private index preserves the supplied order, owner label and views. Use the neutral front for the starting shape, the smile for expression and the side and rear views for silhouette. No change to the 18-photo repository inventory. The originals and index stay outside the repository and review package. No Luke video, external processing or publication requested.
+
 ## Captured walk
 
 December 31, 2026 · SD-200 · art/people-first above a0bff2d1 · IMPLEMENTED for local review. Owner assessment OPEN. The [first take](#walking-test) and launchers remain intact.

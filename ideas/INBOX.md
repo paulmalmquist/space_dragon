@@ -4,6 +4,12 @@ Write below in whatever order it occurs to you. Plain text is enough. You can al
 
 ## New thoughts
 
+### December 31, 2026 — SD-200 · Luke references
+
+> Here’s Luke for reference next
+
+[SD-200](../docs/project/IDEA_LEDGER.md#sd-200--december-30-2026--people-before-gameplay) · CONFIRMED · verified intake. The owner identified this separate set of six. Luke is [next for character review](../docs/reports/2026-12-29-floorplan/portraits.md#next-character-reference). Keep the originals and index in the private local archive.
+
 ### December 31, 2026 — SD-200 · Child walking study
 
 > This is Lyla. File her photos away and make a child size one after the adult
@@ -12,7 +18,9 @@ Write below in whatever order it occurs to you. Plain text is enough. You can al
 
 > Lets get some movement in her ponytail and have her blink and look around a little as she walks. Show me another short clip. A little smoother in the arms
 
-[SD-200](../docs/project/IDEA_LEDGER.md#sd-200--december-30-2026--people-before-gameplay) · CONFIRMED · in-progress. The label covers this new batch only. Keep the originals and their index private. The adult remains intact and the [child walking study](../docs/reports/2026-12-29-floorplan/portraits.md#child-walking-study) now includes a [second private clip](../docs/reports/2026-12-29-floorplan/portraits.md#second-walk) to compare the arm swing, ponytail, blinks and glances. Suit color and likeness approval remain OPEN.
+> Lets have her start with a neutral expression and smile a little when she looks over at the camera, then relax her face again as she walks. Show me another short clip
+
+[SD-200](../docs/project/IDEA_LEDGER.md#sd-200--december-30-2026--people-before-gameplay) · CONFIRMED · in-progress. The label covers this new batch only. Keep the originals and their index private. The adult remains intact and the [child walking study](../docs/reports/2026-12-29-floorplan/portraits.md#child-walking-study) includes the [second walk](../docs/reports/2026-12-29-floorplan/portraits.md#second-walk) and a [third private clip](../docs/reports/2026-12-29-floorplan/portraits.md#camera-smile) to review the smile and return to neutral. Suit color and likeness approval remain OPEN.
 
 ### December 31, 2026 — SD-200 · Generic walking test
 

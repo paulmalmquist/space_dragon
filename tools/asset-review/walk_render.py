@@ -40,6 +40,9 @@ for j in range(1,scene.frame_end+1):
     if file.exists():
         continue
     scene.frame_set(j)
+    if junior and 'third_walk' in scene:
+        # Preserve the pupils and lip seam in the opening close-up.
+        scene.cycles.samples = 5 if j <= 80 else 3
     scene.render.filepath=str(file)
     bpy.ops.render.render(write_still=True)
     if j%5==0 or j==1:

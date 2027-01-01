@@ -277,7 +277,9 @@ CONFIRMED · verified for private review · [Owner request](../../ideas/INBOX.md
 
 ## SD-200 · December 30, 2026 · People before gameplay
 
-December 31 · [Child study after the adult](../../ideas/INBOX.md#december-31-2026--sd-200--child-walking-study) · CONFIRMED, in progress. Local archive checks and [walking rig checks](../reports/2026-12-29-floorplan/portraits.md#child-walking-study) passed. The first clip is preserved for comparison with the [revised walk](../reports/2026-12-29-floorplan/portraits.md#second-walk). Owner review of proportions, motion and likeness remains OPEN.
+December 31 · [Luke references](../../ideas/INBOX.md#december-31-2026--sd-200--luke-references) · CONFIRMED, intake verified. The [private set](../reports/2026-12-29-floorplan/portraits.md#next-character-reference) is ready for the next character study.
+
+December 31 · [Child study after the adult](../../ideas/INBOX.md#december-31-2026--sd-200--child-walking-study) · CONFIRMED, in progress. Local archive checks and [walking rig checks](../reports/2026-12-29-floorplan/portraits.md#child-walking-study) passed. Both previous clips are preserved for comparison with the [smile during the camera glance](../reports/2026-12-29-floorplan/portraits.md#camera-smile). Owner review of proportions, motion and likeness remains OPEN.
 
 December 31 · [Generic walking test](../../ideas/INBOX.md#december-31-2026--sd-200--generic-walking-test) · CONFIRMED, in progress. Paul prioritized locomotion and requested a [second clip](../reports/2026-12-29-floorplan/portraits.md#captured-walk) with fuller motion capture and a more natural fit at the hip. [Evidence](../reports/2026-12-29-floorplan/portraits.md#walking-test). The character and Town Drive changes remain unapproved.
 
