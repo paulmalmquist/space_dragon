@@ -107,10 +107,10 @@ The following are **earlier proposed behavior options**, to review for the selec
 **CONFIRMED, Paul, January 1, 2027:** "If the suit runs out of health, it automatically teleports you back to the dragon to avoid “death” scenes". This replaces being **bonked** (a dizzy stop until Maria's drones or a timer revive you). Details in [the decision](../decisions/2027-01-01-the-suit-brings-you-home.md).
 
 - Each family member has **suit energy**, shown as a ring around their portrait, never as hearts or blood.
-- **At zero (PROPOSED):** the suit glows in its wearer's color for about half a second and lifts them away in a sparkle to the dragon's cabin. The suit refills there, the dragon says something kind through the Core, and after a few seconds, or on a button press, the suit drops them back where they left off with everything earned kept. Before the family has the dragon, the suit takes them home to the house instead.
+- **Everyone goes back (CONFIRMED, Paul: "Everyone goes back"):** when any one person's suit runs out, the whole party on that mission goes back to the dragon together. A solo mission is a party of one; anyone already aboard stays aboard.
+- **At zero (PROPOSED):** the suit glows in its wearer's color for about half a second, and the whole party lifts away in a sparkle to the dragon's cabin. Every suit refills there and the dragon says something kind through the Core. After a few seconds, or on a button press, the suits drop the party back together at the start of the encounter's current phase, with all collected items, removed sparks and resolved enemies kept. This replaces the "family huddle" fade. The game then offers (spoken, not text-only) to turn up assistance. Before the family has the dragon, the suits take everyone home to the house instead. **Nothing is ever lost.**
 - **Maria keeps you out there (PROPOSED):** her health packs, hug, parry and party block refill or protect a suit before it empties, in place of reviving.
-- **If the whole active party empties at once (PROPOSED):** everyone lands in the cabin together, and the encounter resumes from the start of its current phase, with all collected items, removed sparks and resolved enemies kept. This replaces the "family huddle" fade. The game then offers (spoken, not text-only) to turn up assistance. **Nothing is ever lost.**
-- **OPEN:** whether only the person who ran out goes back (the suggestion) or the whole party. A child is never left on a mission without a grown-up: if that would happen, the party goes back together.
+- **In a dogfight (PROPOSED):** the family is already aboard, so the dragon keeps its wing-energy rule below; a boarder whose suit empties comes back to the cabin.
 
 ### Enemy anatomy
 

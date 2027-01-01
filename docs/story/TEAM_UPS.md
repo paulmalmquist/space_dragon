@@ -74,7 +74,7 @@
 
 ## When a suit runs out (SD-207)
 
-**CONFIRMED,** Paul, January 1, 2027: "If the suit runs out of health, it automatically teleports you back to the dragon to avoid “death” scenes". **PROPOSED:** the wearer lands in the dragon's cabin, the suit refills, and they drop back in where they left off with everything kept; Mama's supplies and her block keep anyone from being sent back; before the dragon, the suit takes them home. **OPEN:** only the person who ran out, or the whole party. A child is never left on a mission without a grown-up. See [the decision](../decisions/2027-01-01-the-suit-brings-you-home.md).
+**CONFIRMED,** Paul, January 1, 2027: "If the suit runs out of health, it automatically teleports you back to the dragon to avoid “death” scenes". Asked who goes back, he answered "Everyone goes back": the whole party on the mission goes back together (CONFIRMED). **PROPOSED:** everyone lands in the dragon's cabin, every suit refills, and the party drops back in at the start of the current phase with everything kept; Mama's supplies and her block keep the family from being sent back; before the dragon, the suits take everyone home. See [the decision](../decisions/2027-01-01-the-suit-brings-you-home.md).
 
 ## Mama's bag (SD-142)
 

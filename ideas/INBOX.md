@@ -2420,3 +2420,9 @@ Paul, the space-dragon channel, 1:53 PM ET:
 > If the suit runs out of health, it automatically teleports you back to the dragon to avoid “death” scenes
 
 SD-207 · CONFIRMED (no death scenes: an empty suit teleports its wearer to the dragon) · How it looks, the refill and the return, Maria's items, home before the dragon PROPOSED · Who goes back OPEN · [Decision](../docs/decisions/2027-01-01-the-suit-brings-you-home.md) · [Combat system](../docs/gameplay/COMBAT_SYSTEM.md#the-suit-brings-you-home-sd-207) · Master list SU-07.
+
+Asked whether only the person who ran out goes back, Paul answered at 2:35 PM ET:
+
+> Everyone goes back
+
+SD-207 update · CONFIRMED: when one person's suit runs out, the whole party on the mission goes back to the dragon together. The dogfight pilot and the finale stay PROPOSED in [the decision](../docs/decisions/2027-01-01-the-suit-brings-you-home.md).
