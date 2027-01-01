@@ -2412,3 +2412,11 @@ Offered Hand-off, Echo and Borrow, he answered at 1:17 PM ET:
 > Keep all three
 
 SD-206 · CONFIRMED (automatic place-switching as a mid-game unlock; Hand-off, Echo and Borrow, in that order, Borrow saved for a big late fight) · What "automatically" triggers on, the numbers and the unlock worlds PROPOSED · [Team-ups](../docs/story/TEAM_UPS.md#the-twins-link-sd-141) · [Master list G18](../docs/plans/MASTER_LIST.md#g18--the-twins-link). SD-205 is left for the prologue thread's next record.
+
+## January 1, 2027 · An empty suit brings you back to the dragon (SD-207)
+
+Paul, the space-dragon channel, 1:53 PM ET:
+
+> If the suit runs out of health, it automatically teleports you back to the dragon to avoid “death” scenes
+
+SD-207 · CONFIRMED (no death scenes: an empty suit teleports its wearer to the dragon) · How it looks, the refill and the return, Maria's items, home before the dragon PROPOSED · Who goes back OPEN · [Decision](../docs/decisions/2027-01-01-the-suit-brings-you-home.md) · [Combat system](../docs/gameplay/COMBAT_SYSTEM.md#the-suit-brings-you-home-sd-207) · Master list SU-07.

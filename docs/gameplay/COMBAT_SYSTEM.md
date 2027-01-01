@@ -102,11 +102,15 @@ The following are **earlier proposed behavior options**, to review for the selec
 - They **never** take a tandem away from the player. A tandem fires only when the player taps it.
 - In encounter arenas they stay within a short distance of the player and teleport back if stuck. No family member is ever lost (v0.1 invariant).
 
-### Bonked, not beaten
+### The suit brings you home (SD-207)
+
+**CONFIRMED, Paul, January 1, 2027:** "If the suit runs out of health, it automatically teleports you back to the dragon to avoid “death” scenes". This replaces being **bonked** (a dizzy stop until Maria's drones or a timer revive you). Details in [the decision](../decisions/2027-01-01-the-suit-brings-you-home.md).
 
 - Each family member has **suit energy**, shown as a ring around their portrait, never as hearts or blood.
-- At zero they're **bonked**: a proposed brief dizzy recovery replaces injury. The earlier Maria-drone revival is an option only when Maria is active; the recovery path must also work for parties without her. Exact revival behavior and timings remain OPEN.
-- If the **whole active party** is bonked at once, which should be rare, the proposed screen treatment is a gentle "family huddle" fade. The encounter resumes from the start of its current phase, with all collected items, removed sparks and resolved enemies kept. The game then offers (spoken, not text-only) to turn up assistance. **Nothing is ever lost.**
+- **At zero (PROPOSED):** the suit glows in its wearer's color for about half a second and lifts them away in a sparkle to the dragon's cabin. The suit refills there, the dragon says something kind through the Core, and after a few seconds, or on a button press, the suit drops them back where they left off with everything earned kept. Before the family has the dragon, the suit takes them home to the house instead.
+- **Maria keeps you out there (PROPOSED):** her health packs, hug, parry and party block refill or protect a suit before it empties, in place of reviving.
+- **If the whole active party empties at once (PROPOSED):** everyone lands in the cabin together, and the encounter resumes from the start of its current phase, with all collected items, removed sparks and resolved enemies kept. This replaces the "family huddle" fade. The game then offers (spoken, not text-only) to turn up assistance. **Nothing is ever lost.**
+- **OPEN:** whether only the person who ran out goes back (the suggestion) or the whole party. A child is never left on a mission without a grown-up: if that would happen, the party goes back together.
 
 ### Enemy anatomy
 
@@ -163,7 +167,7 @@ The proposed library covers all 20 ordered setter/finisher pairings across the *
 | **Paul** | **Meteor Slam**: a ground pound from height | A big shockwave that Stuns everything nearby. Slipped enemies go bowling. | Slipped groups |
 | **Luke** | **Web Dive**: tethers several targets on the way down and pins them | Pins several targets, and **snatches stolen items mid-air**. | Exposed targets and thieves |
 | **Luna** | **Goo Bomb**: a goo cannonball | A huge splash that makes the whole area Slipped, so enemies spin into each other. | Anything. The easiest, biggest-feeling finisher. |
-| **Maria** | **Shield Drop**: lands inside a dome | The dome Bubbles enemies in it, protects the family and **revives bonked members** inside. | Rescues |
+| **Maria** | **Shield Drop**: lands inside a dome | The dome Bubbles enemies in it, protects the family and **refills suits** inside, so nobody is sent back (SD-207; was: revives bonked members). | Rescues |
 | **Lyla** | **Sky Scan**: scans from the top of the arc | **Exposes everything in the area**, including hidden things, and her finish marks targets for instant follow-up. | Elites and bosses |
 
 ### Marquee alley-oops (named, with unique animation)
@@ -420,7 +424,7 @@ The earlier explanation that missions 2–5 could be played in any order came fr
 - A wrong answer never weakens the family or strengthens an enemy.
 
 **Feel and fairness:**
-- Enemies **never attack a bonked or reviving family member**.
+- Enemies **never attack a family member who is being sent back or dropped back in** (SD-207; was: bonked or reviving).
 - No more than a few enemies act at the same time. The rest "wait their turn" visibly, bouncing on the spot.
 - Every hazard shows its shape icon and sound, and color is never the only cue.
 
@@ -460,7 +464,7 @@ The earlier explanation that missions 2–5 could be played in any order came fr
 - Opening the pause menu or reloading **cannot reset** cooldowns or duplicate rewards (interaction contracts). If character swapping is later approved, it must preserve these too; the invariant is not approval to add swapping now.
 - Encounter rewards, such as a recovered component, are awarded once, by stable ID, and survive a reload mid-fight.
 - Pause freezes all combat timers and releases held inputs.
-- An active-party bonk restores the **phase** start state and keeps everything already earned, including when Maria is absent.
+- An active party sent back to the dragon restores the **phase** start state and keeps everything already earned, including when Maria is absent (SD-207; was: an active-party bonk).
 
 **Minimum tests:**
 
@@ -469,10 +473,10 @@ The earlier explanation that missions 2–5 could be played in any order came fr
 - A mission, its boss phases and recovery remain completable with their selected compatible party; no absent member or all-five-suits requirement blocks progress.
 - Changing flight tier mid-sortie keeps progress, and no tier can crash the dragon fatally.
 - Statuses expire on schedule and pause correctly.
-- An active-party bonk keeps phase progress and rewards without requiring absent Maria.
+- An active party sent back to the dragon keeps phase progress and rewards without requiring absent Maria (SD-207).
 - A future approved avatar switch keeps cooldowns; swapping is not currently confirmed.
 - Reduced motion produces the same result.
-- Enemies never target a bonked character.
+- Enemies never target a character who is being sent back (SD-207).
 - Reloading mid-fight doesn't duplicate rewards.
 
 ## 12. Suggested first combat prototype (not authorized yet)
@@ -484,7 +488,7 @@ The smallest slice that proves the system is fun:
 - Two enemy types: **robo-iguanas** and **mosquito drones**.
 - Statuses: **Slipped** and **Exposed**.
 - **One** alley-oop: **Power Toss → Goo Bomb** (Paul launches Luna), or the reverse, plus one oop spot for traversal.
-- Bonk and revive, no game over, one assist preset.
+- Sent back to the dragon and dropped back in (SD-207; the built arena still plays bonk and revive), no game over, one assist preset.
 - Test it with the actual players. Watch whether a three-year-old finds the alley-oop prompt without help, and whether the five-year-old wants more.
 
 A **separate flight prototype** should prove the fighter-jet feel: Cadet tier and Pilot tier, flight school, and one Mosquito Squadron dogfight **on keyboard**, then with the Xbox controller if it's detected without setup.

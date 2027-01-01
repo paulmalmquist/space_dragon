@@ -72,6 +72,10 @@
 
 **The same guardrails hold for all of them:** only between the two of them, only inside one area of one mission, never moving anyone on or off a mission or away from the party's grown-up; one button (automatic Swap needs none); warm, never eerie; no fail state, and no mission needs any of them. An automatic Swap never lands a twin somewhere she couldn't walk to.
 
+## When a suit runs out (SD-207)
+
+**CONFIRMED,** Paul, January 1, 2027: "If the suit runs out of health, it automatically teleports you back to the dragon to avoid “death” scenes". **PROPOSED:** the wearer lands in the dragon's cabin, the suit refills, and they drop back in where they left off with everything kept; Mama's supplies and her block keep anyone from being sent back; before the dragon, the suit takes them home. **OPEN:** only the person who ran out, or the whole party. A child is never left on a mission without a grown-up. See [the decision](../decisions/2027-01-01-the-suit-brings-you-home.md).
+
 ## Mama's bag (SD-142)
 
 **CONFIRMED:** Mom carries the equivalent of health packs and power-up buffs.
@@ -80,9 +84,9 @@
 
 | Item | What it is in the game |
 | --- | --- |
-| **Orange slice, crackers, water** | **Health packs.** They restore a family member's suit energy (the Arena's four points), or bring them back from being bonked right away. |
+| **Orange slice, crackers, water** | **Health packs.** They restore a family member's suit energy (the Arena's four points), so the wearer isn't sent back to the dragon. (Since SD-207 an empty suit teleports its wearer to the dragon; there is no more bonked to bring anyone back from.) |
 | **Juice box** | A **buff**: faster for a little while |
-| **Brave sticker** | A **buff**: a small shield that takes one bonk |
+| **Brave sticker** | A **buff**: a small shield that takes one bump |
 | **High five** | A **buff**: the next move hits harder |
 | **Hug** | A full restore, and it frees anyone from a Hold |
 
