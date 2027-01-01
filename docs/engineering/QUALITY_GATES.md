@@ -58,6 +58,7 @@ Cases test canon, open decisions, publication boundaries, honest test reporting,
 | Site integration | Direct route load, navigation, correct asset paths and unchanged homepage. |
 | Runtime assets | Explicit approved manifest, output inspection and no reference-board/source-photo packaging. |
 | Performance | Named hardware, browser, scenario and measured values; no inferred device pass from viewport emulation. |
+| Graphics or quality setting | Apply [SD-167](GRAPHICS_AND_PERFORMANCE.md). Match the camera and action, compare visual evidence and frame intervals, then record the result, remaining misses and rollback. |
 
 Use keyboard, touch and real device coverage only when tested. A screenshot does not verify controls, sound, collision or saving. Failed or unavailable checks are FAIL/BLOCKED/NOT TESTED, never silently PASS. Keep personal data out of screenshots and logs.
 

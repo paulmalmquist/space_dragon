@@ -11,6 +11,7 @@ Load only the relevant contract:
 - Runtime or saves: [architecture](docs/engineering/ARCHITECTURE.md) and [interactions](docs/gameplay/INTERACTION_CONTRACTS.md).
 - Learning: [learning rules](docs/learning/LEARNING_RULES.md).
 - Art: [Blender handoff](docs/BLENDER_CHARACTER_HANDOFF.md).
+- Graphics and performance: apply the [SD-167 standards](docs/engineering/GRAPHICS_AND_PERFORMANCE.md) when changing geometry, materials, lighting or quality settings. Compare the same player views and time the affected activity.
 - Seele or prototype imports: [prototype integration](docs/engineering/PROTOTYPE_INTEGRATION.md) and [Seele intake](seeles-assets/README.md); the first track is dragon dogfighting.
 - Verification/release: [quality gates](docs/engineering/QUALITY_GATES.md).
 
