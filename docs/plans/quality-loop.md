@@ -63,6 +63,7 @@ Newest last. Keep each entry here until the log identifies the successful build 
 | December 29 | BEARING · [DF-16](../reports/2026-12-29-hatch-view/README.md). Keep the suited flyer and open hatch together in frame. Point to the hatch on the way back. | Windows x64 (Dogfight boarding route) | Waiting |
 | December 30 | TRANSMIT · [SD-197](../reports/2026-12-30-oscar-helm/README.md). Tap R3 to change views, hold to speak and use R3 + B to cancel. A manual roll takes back the helm. | Windows x64 (Dogfight cockpit) | Waiting |
 | December 31 | RETROJET · [SD-197, DF-04](../reports/2026-12-31-oscar-retrojet/README.md). Full stop follows Oscar's drift with retro jets and brake audio. Orbital grazes keep sideways motion. | Windows x64 (Dogfight cockpit) | Waiting |
+| January 1 | PENDULUM · [HUM-04 and HUM-14](MASTER_LIST.md#g1--chapter-one-the-hum). In The Hum, the girls walk with their arms down, hands lie still and feet rest on edges. On the Lenovo in [prompt 20](astra/20-calm-hands-on-the-lenovo.md) | Windows x64 and WebGL (The Hum) | Waiting |
 
 Already built, so not waiting: NEBULA steering and the ECHO sound mix (Windows #4, filmed) and QUASAR's walk meter (an outside-Unity tool). QUASAR's street props are now listed above, since four won their vote.
 
@@ -190,6 +191,7 @@ Paul asked on December 26: "Ok in the test lab when I watch it.. can you put a c
 | BEARING | [Hatch framing and return cue](../reports/2026-12-29-hatch-view/README.md) (DF-16), December 29 | WAYPOINT | Waiting |
 | TRANSMIT | [Oscar controller and manual helm](../reports/2026-12-30-oscar-helm/README.md) (SD-197), December 30 | VELVET | Waiting |
 | ECHO | [Oscar private conversation and voice feedback](../reports/2026-12-30-oscar-echo/README.md) (SD-197), December 30. Developer panel is local only. | TRANSMIT | Waiting |
+| PENDULUM | [Arms that hang and hands that lie still in The Hum](../reports/2026-12-28-easy-arms/README.md) (HUM-04, HUM-14), January 1 | TRANSMIT | Waiting |
 
 ## The before-and-after clip
 
@@ -321,6 +323,7 @@ Every new file gets a line here and a `license.json` beside it. No license, no e
 
 | Date | Thing | Source | License |
 | --- | --- | --- | --- |
+| December 28 | How arms swing, hands rest and children step in The Hum | Made in code: `StoryRig.cs`, `StoryRig.Feet.cs` and `StoryStage.Hands.cs`, no outside files | Original to this project |
 | December 28 | How heels lift in The Hum when somebody turns and walks on | Made in code: `StoryRig.Feet.cs`, no outside files | Original to this project |
 | December 28 | The Playground's brighter night and its wooded far shore | Made in code: `PlaygroundNight.cs`, no outside files | Original to this project |
 | December 28 | The Hum's camera rule, palm shade, puddle and boot flames | Made in code: `StoryEye.cs`, `StoryShade.cs`, `StoryGoo.cs` and `StoryFx.cs`, no outside files | Original to this project |
@@ -570,3 +573,32 @@ The kit is still off, so nothing a player sees changed: no new code word (DAYSTA
 **December 30 · TRANSMIT · SD-197.** One R3 press could leave the seat before Oscar heard a request. R3 now switches on a tap and talks on a hold. The cancel chord consumes the brake button through release. A requested manual roll takes back the helm before starting. Seven controller cases were added to the 702 existing Dogfight tests. This change uses the existing cockpit and audio cues. [Receipt](../reports/2026-12-30-oscar-helm/README.md).
 
 **December 31 · RETROJET · SD-197, DF-04.** Full stop and hover now brake along the ship's drift and use the existing retro jets and sound. The orbital boundary removes inward motion while preserving the skim and the ship's attitude. Managed comparisons and Windows capture details are in the [receipt](../reports/2026-12-31-oscar-retrojet/README.md).
+
+**PENDULUM · January 1 UTC · HUM-04 and HUM-14 · Arms that hang, and hands that lie still.** Paul said the family was "spazzing their arms out". NOVA slowed the hands the scene guides. The walk meter now also watches all the others ([report](../reports/2026-12-28-easy-arms/README.md)).
+
+- **The girls.** On the whole walk out they played a "funny run" at a walking pace, elbows out like wings. Now they walk. Children also take shorter, quicker steps than grown-ups.
+- **Changing pace.** Arms take 0.7 seconds to go over to another pace. Free hands top out at 2.7 m/s, not 3.4.
+- **Trembling.** Hands shook by about a millimeter for 27 seconds of the chapter at 60 frames a second. The calmer hands of NOVA and ECLIPSE did that. Now nothing trembles at any of the eight rates measured.
+- **Edges.** On a step or a curb, a foot rests on the part of its sole that touches.
+- **Feet, at 60:** longest slide 1.95 to 1.36 cm, half steps 1 to 0. **Not better:** half steps rose from 1 to 3 or 4 at 75, 100 and 144. At 240, played in one go, one foot still slides 3.2 cm. GRAVITY's report said none, because the check plays 240 in parts.
+- **Old way:** `-storyOldMotion arms,gaits,pivots`.
+
+**Merged on January 1 UTC,** after 140 commits by others. Measured again with The Hum's corrected playroom, where the TV hangs on the far wall: every total above is the same. This change had also repaired the web player check, which the new `QuarterOcclusion.cs` broke. `2944a442` had repaired it on `build/together` by then, so that repair stays and this one is gone.
+
+**For the story thread:** this changed how people move in `Runtime/Story`: `StoryMoves`, `StoryRig`, `StoryRig.Feet`, `StoryCast`, `StoryStage`, `StoryStage.Hands` and two lines of `StoryNight.Home`. No lines, voices or beats changed, and every scene ends within a tenth of a second of where it did.
+
+Checks outside Unity: 65 of 65 walking, camera and hand checks (11 new) and every other step of the `foundation` and `unity-csharp` jobs. NOT TESTED in Unity: all of it. No cloud build, no new assets or licenses. Unity half: [prompt 20](astra/20-calm-hands-on-the-lenovo.md). Next for the cloud, once Paul's pause for real-looking assets ends ([SD-198](../research/2026-12-31-real-looking-assets.md)): the walk that Maria and the girls play surges forward on every step.
+
+**For the Lenovo, before `lenovo/shared-cast` comes in.** Tried in a scratch copy, nothing pushed. This change adds three small conflicts to that branch and to `lenovo/cadence`. What works:
+
+- `StoryRig`'s constructor: take the shared cast's side, and keep the line `arm = Array.ConvertAll(…)`.
+- `StoryCast`'s constructor: take the shared cast's side, but give Luna and Lyla `GirlsWalk` and `GirlsRun` instead of `member.Walk` and `member.Run`.
+- `Goodnight()` in `StoryNight.Home.cs`: keep this side.
+
+**That branch fails 16 of its 61 walking checks without this change too.** Nobody saw it, because its commits skip GitHub's checks. The biggest, in seconds of the chapter at 60 frames a second:
+
+- 315.7: Luna's hand flies at 10 m/s to the dragon's core. `Goodnight()` sets `luna.right.speed = 9`.
+- 144.8: Luke, by the lake, stops or starts a turn of 220 degrees a second in a single frame.
+- One planted foot slides 2.7 cm, where 2 is the limit. In the air, Maria's and Luna's joined hands sink up to 18 mm into each other, where 8 is the limit.
+
+`tools/unity/walk-meter/run.sh` shows them all in two minutes, without Unity.

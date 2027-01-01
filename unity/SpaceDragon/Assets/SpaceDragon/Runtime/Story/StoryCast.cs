@@ -10,6 +10,10 @@ namespace SpaceDragon.FirstContact
         public readonly StoryRig[] all;
         public readonly StoryMotion motion;
 
+        // The "funny" run has its elbows out like wings, and the girls' short legs got it at a walking pace. Luna keeps the funny walk for a slow stroll.
+        public static string GirlsWalk => StoryMoves.FitGaits ? "f.walk" : "f.funnywalk";
+        public static string GirlsRun => StoryMoves.FitGaits ? "f.run" : "f.funnyrun";
+
         public StoryCast(Transform parent, StoryPaint paint)
         {
             motion = new StoryMotion();
@@ -27,8 +31,8 @@ namespace SpaceDragon.FirstContact
             paul.Gaits("m.idle", "m.stroll", "m.walk", "m.jog");
             luke.Gaits("m.idle2", "m.stroll", "m.walk", "m.run");
             maria.Gaits("f.idle", "f.stroll", "f.walk", "f.run");
-            luna.Gaits("f.idle2", "f.funnywalk", "f.funnywalk", "f.funnyrun");
-            lyla.Gaits("f.idle", "f.stroll", "f.funnywalk", "f.funnyrun");
+            luna.Gaits("f.idle2", "f.funnywalk", GirlsWalk, GirlsRun);
+            lyla.Gaits("f.idle", "f.stroll", GirlsWalk, GirlsRun);
             foreach (var one in all)
             {
                 paint.Keep(one.skin.sharedMesh);
@@ -36,6 +40,8 @@ namespace SpaceDragon.FirstContact
             }
         }
 
-        public void Tick(float seconds) { foreach (var one in all) if (one.root.gameObject.activeSelf) one.Tick(seconds); }
+        public void Tick(float seconds) { Bodies(seconds); Limbs(seconds); }
+        public void Bodies(float seconds) { foreach (var one in all) if (one.root.gameObject.activeSelf) one.Body(seconds); }
+        public void Limbs(float seconds) { foreach (var one in all) if (one.root.gameObject.activeSelf) one.Limbs(seconds); }
     }
 }

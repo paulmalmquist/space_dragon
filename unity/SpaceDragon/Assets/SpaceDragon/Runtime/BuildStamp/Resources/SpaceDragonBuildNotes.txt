@@ -2,8 +2,14 @@
 # Each quality cycle that changes the game: pick a new code word, move the old one to
 # "earlier", set "since" and replace the list. Plain words, one change a line, at most 12.
 # Rules: docs/plans/quality-loop.md#code-words. Check: dotnet test tools/unity/buildstamp/tests
-code word: RETROJET
+code word: PENDULUM
 since: TRANSMIT
-earlier: TRANSMIT, VELVET, ROSTER, BULWARK, JUMPSTART, CANOPY, BEARING, WAYPOINT, SALVO, QUICKSILVER, SPANNER, LAGOON, RIPPLE, DAYSTAR, GRAVITY, ECLIPSE, UMBRA, TETHER, SKYLIGHT, SUNBEAM, PERIGEE, STARDUST, NOVA, METEOR, HALO, APERTURE, BEACON, ECHO, SOLSTICE, DAYBREAK, SUNRISE, QUASAR, VECTOR, ZENITH, ORBIT, NEBULA, AURORA, PULSAR, COMET
+earlier: RETROJET, TRANSMIT, VELVET, ROSTER, BULWARK, JUMPSTART, CANOPY, BEARING, WAYPOINT, SALVO, QUICKSILVER, SPANNER, LAGOON, RIPPLE, DAYSTAR, GRAVITY, ECLIPSE, UMBRA, TETHER, SKYLIGHT, SUNBEAM, PERIGEE, STARDUST, NOVA, METEOR, HALO, APERTURE, BEACON, ECHO, SOLSTICE, DAYBREAK, SUNRISE, QUASAR, VECTOR, ZENITH, ORBIT, NEBULA, AURORA, PULSAR, COMET
+- The Hum: Luna and Lyla walk with their arms down. They used to run with their elbows out like wings.
+- The Hum: Children take shorter, quicker steps than the grown-ups.
+- The Hum: Hands no longer whip across when somebody speeds up or slows down.
+- The Hum: Hands that rest or hold each other lie still. They used to tremble a little.
+- The Hum: Feet stay on the edge of a step or a curb instead of hanging over it.
+- The Hum: The playroom has its big gray and white squares, the pink play kitchen and the toy cars.
 - Dogfight: Ask Oscar for a full stop. The ship brakes along its drift and fires its retro jets.
 - Dogfight: Near an orbital world, Oscar can skim past the edge without losing sideways motion.

@@ -38,6 +38,7 @@ namespace SpaceDragon.FirstContact
         {
             public StoryMotion.Clip clip;
             public float time, speed = 1, weight, fade, share;
+            public float arms, armsFade;                       // how far its arms have come in, and how long they take
             public bool loop;
             public Steps steps;                                // only while the feet carry the body somewhere
         }
@@ -58,6 +59,8 @@ namespace SpaceDragon.FirstContact
         private readonly int[] fromClip;
         private readonly float[] upper;
         private readonly Quaternion[] pose, mix, over;
+        private readonly bool[] arm;              // which of the recordings' bones are collarbones, arms, hands and fingers
+        private const float ArmsTake = .7f;       // seconds until the arms have gone over to another pace
         private readonly List<Track> stack = new List<Track>();
         private Track gesture, lastGesture;
         private float gestureWeight, gestureGoal, lastGestureWeight;
@@ -147,6 +150,7 @@ namespace SpaceDragon.FirstContact
             }
             FindFeet();
             pose = new Quaternion[motion.bones.Length]; mix = new Quaternion[motion.bones.Length]; over = new Quaternion[motion.bones.Length];
+            arm = Array.ConvertAll(motion.bones, one => Array.Exists(new[] { "Clavicle", "UpperArm", "Forearm", "Hand", "Finger" }, part => one.Contains(part)));
             blinkIn = 1 + 3 * (float)dice.NextDouble();
         }
 
@@ -240,9 +244,10 @@ namespace SpaceDragon.FirstContact
             Blend(clip, fade, rate, loop, from);
         }
 
-        private Track Blend(string clip, float fade, float rate, bool loop, float from)
+        private Track Blend(string clip, float fade, float rate, bool loop, float from, float arms = 0)
         {
             var track = new Track { clip = motion[clip], fade = fade, speed = rate, loop = loop, time = from, weight = fade <= 0 || stack.Count == 0 ? 1 : 0 };
+            track.arms = track.weight; track.armsFade = StoryMoves.QuietArms ? Mathf.Max(fade, arms) : fade;
             stack.Add(track);
             return track;
         }
@@ -298,7 +303,7 @@ namespace SpaceDragon.FirstContact
             if (next != gaitIdle) stack[stack.Count - 1].speed = Mathf.Clamp(speed / Mathf.Max(.2f, motion[next].drift.magnitude * scale), .35f, 2.2f);
         }
 
-        public void Stand(float fade = .3f) { speed = 0; drive = Vector3.zero; gait = gaitIdle; Blend(gaitIdle, fade, 1, true, (float)dice.NextDouble() * motion[gaitIdle].Seconds); }
+        public void Stand(float fade = .3f) { speed = 0; drive = Vector3.zero; gait = gaitIdle; Blend(gaitIdle, fade, 1, true, (float)dice.NextDouble() * motion[gaitIdle].Seconds, ArmsTake); }
 
         // ---- feelings --------------------------------------------------------
 
@@ -308,7 +313,10 @@ namespace SpaceDragon.FirstContact
 
         // ---- one moment ------------------------------------------------------
 
-        public void Tick(float seconds)
+        public void Tick(float seconds) { Body(seconds); Limbs(seconds); }
+
+        /// <summary>The body first, down to its feet. Where this puts the shoulders decides where joined hands go.</summary>
+        public void Body(float seconds)
         {
             Vector3 seat = Vector3.zero, top = Vector3.zero;
             if (StoryMoves.EasyTurns) Coast(seconds);
@@ -318,20 +326,26 @@ namespace SpaceDragon.FirstContact
                 var track = stack[k];
                 if (track.steps == null || !StoryMoves.EvenSteps) track.time += seconds * track.speed;
                 if (track.weight < 1) track.weight = Mathf.Min(1, track.weight + seconds / Mathf.Max(track.fade, .001f));
+                if (track.arms < 1) track.arms = Mathf.Min(1, track.arms + seconds / Mathf.Max(track.armsFade, .001f));
             }
-            // A finished fade hides everything under it.
-            for (int k = stack.Count - 1; k > 0; k--) if (stack[k].weight >= 1) { stack.RemoveRange(0, k); break; }
+            // A finished fade hides everything under it, once the arms are over too. Until then a walk that is under it swings on by itself.
+            for (int k = stack.Count - 1; k > 0; k--)
+            {
+                if (stack[k].weight < 1) continue;
+                if (stack[k].arms >= 1) { stack.RemoveRange(0, k); break; }
+                for (int under = 0; under < k; under++) if (stack[under].steps != null) { stack[under].speed = cadence * stack[under].steps.seconds; stack[under].steps = null; }
+            }
             for (int k = 0; k < stack.Count; k++)
             {
                 var track = stack[k];
                 motion.Sample(track.clip, track.time, track.loop, k == 0 ? pose : mix, out var at);
                 at *= leg / track.clip.leg; top = at;
                 if (k == 0) { seat = at; track.share = 1; continue; }
-                float w = Mathf.SmoothStep(0, 1, track.weight);
+                float w = Mathf.SmoothStep(0, 1, track.weight), a = Mathf.SmoothStep(0, 1, track.arms);
                 for (int under = 0; under < k; under++) stack[under].share *= 1 - w;
                 track.share = w;
                 seat = Vector3.Lerp(seat, at, w);
-                for (int i = 0; i < pose.Length; i++) pose[i] = Quaternion.Slerp(pose[i], mix[i], w);
+                for (int i = 0; i < pose.Length; i++) pose[i] = Quaternion.Slerp(pose[i], mix[i], arm[i] ? a : w);
             }
             if (StoryMoves.HeldFeet && stack.Count > 0) Plan(seat, top, stack.Count > 1 ? mix : pose, seconds);
             if (lastGestureWeight > 0)
@@ -374,6 +388,11 @@ namespace SpaceDragon.FirstContact
                     bone[i].rotation = root.rotation * part * Quaternion.Inverse(root.rotation) * bone[i].rotation;
             }
             if (StoryMoves.HeldFeet && stack.Count > 0) Legs(seconds);
+        }
+
+        /// <summary>Then the eyes, whatever the hands and feet are asked to do, and the face.</summary>
+        public void Limbs(float seconds)
+        {
             cutNow = cut; cut = false;
             Look(seconds);
             Limb(armL, left, seconds, true, -1);
@@ -472,9 +491,9 @@ namespace SpaceDragon.FirstContact
                 w = Mathf.Clamp01(reach.eased);
             }
             bool calm = arm && soft && StoryMoves.CalmHands;
-            // A calm hand that has come home hands the arm back to the recording over a moment, elbow and all.
+            // A calm hand that has come home hands the arm back to the recording over a moment, elbow and all. Once it has begun it doesn't change its mind, however quickly the recording goes on.
             bool home = soft && reach.weight <= .0001f && w < .001f;
-            if (calm) reach.holding = home && reach.calm && reach.behind < .004f * Size ? Mathf.MoveTowards(reach.holding, 0, seconds / .15f) : 1;
+            if (calm) reach.holding = cutNow || !reach.calm ? 1 : Mathf.MoveTowards(reach.holding, home && (reach.holding < 1 || reach.behind < .004f * Size) ? 0 : 1, seconds / .15f);
             if (soft ? home && (!calm || !reach.calm || reach.holding <= 0) : reach.weight <= .0001f)
             {
                 reach.calm = false; reach.holding = 1;
@@ -549,8 +568,8 @@ namespace SpaceDragon.FirstContact
             var moving = (wanted - reach.calmWas) / seconds; reach.calmWas = wanted;
             if (moving.magnitude > top) moving = Vector3.zero;                          // it jumped somewhere new: travel there
             var gap = wanted - reach.calmAt; float far = gap.magnitude;
-            float close = Mathf.Min(top, Mathf.Sqrt(2 * push * far));
-            if (reach.brisk > 1) close = Mathf.Min(close, 14 * far);                    // it follows a path of its own, so the last bit doesn't overshoot
+            // Braking as late as it can, a hand goes a little past the spot on every frame and trembles there. So the last few centimetres come in gently.
+            float close = Mathf.Min(Mathf.Min(top, Mathf.Sqrt(2 * push * far)), Mathf.Min(14, .5f / seconds) * far);
             var go = moving + (far > 1e-5f ? gap / far * close : Vector3.zero);
             if (go.magnitude > top) go = go.normalized * top;
             reach.calmSpeed = Vector3.MoveTowards(reach.calmSpeed, go, push * 1.5f * seconds);

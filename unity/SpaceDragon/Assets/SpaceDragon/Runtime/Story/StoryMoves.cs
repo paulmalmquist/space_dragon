@@ -27,15 +27,22 @@ namespace SpaceDragon.FirstContact
         public static bool CalmHands = true;
         /// <summary>Something in a hand stays in it, and two hands that hold each other close around each other.</summary>
         public static bool HeldThings = true;
+        /// <summary>Arms take longer than legs to go over to another pace, so hands don't whip across.</summary>
+        public static bool QuietArms = true;
+        /// <summary>Everybody walks and runs as their own legs would: the girls the ordinary way, and children in shorter, quicker steps.</summary>
+        public static bool FitGaits = true;
+        /// <summary>A foot turns and rests on the part of its sole that really touches, on a doorstep and a curb too.</summary>
+        public static bool SurePivots = true;
 
         static StoryMoves() => Old(StoryShots.Argument("-storyOldMotion"));
 
-        /// <summary>Goes back to how it was: "all", or any of feet, landings, heels, turns, steps, changes, shoulders, hands and touch. Nothing turns everything on.</summary>
+        /// <summary>Goes back to how it was: "all", or any of feet, landings, heels, pivots, turns, steps, gaits, changes, arms, shoulders, hands and touch. Nothing turns everything on.</summary>
         public static void Old(string parts)
         {
             bool Now(string part) => parts == null || parts != "all" && Array.IndexOf(parts.Split(','), part) < 0;
             HeldFeet = Now("feet"); EasyTurns = Now("turns"); EvenSteps = Now("steps"); SoftChanges = Now("changes"); SteadyShoulders = Now("shoulders");
             SoftLandings = Now("landings"); RollingHeels = Now("heels"); CalmHands = Now("hands"); HeldThings = Now("touch");
+            QuietArms = Now("arms"); FitGaits = Now("gaits"); SurePivots = Now("pivots");
         }
     }
 }

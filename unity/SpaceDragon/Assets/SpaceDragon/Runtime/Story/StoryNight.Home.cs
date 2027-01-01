@@ -127,7 +127,7 @@ namespace SpaceDragon.FirstContact
             screenPower = 0; light.Remove(ScreenLight); screenPaint.SetColor("_EmissionColor", Color.black); look.Out("screen");
             foreach (var one in new[] { paul, luke, lyla }) one.root.gameObject.SetActive(false);
             Put(maria, -5.55f, -.55f, 80); Put(luna, -3.05f, .10f, 108);
-            luna.Gaits("f.idle2", "f.stroll", "f.funnywalk", "f.funnyrun");
+            luna.Gaits("f.idle2", "f.stroll", StoryCast.GirlsWalk, StoryCast.GirlsRun);
             Lamps(.55f); look.Lamp("fill", new Vector3(-1.75f, 1.25f, .75f), new Color(1, .80f, .60f), 1.1f, 4, true);
             coreGlow = .85f;
             voice.Hold("m_home", 0, 2); voice.Hold("m_night", .5f, 2); voice.Hold("amb_night", .22f, 2); voice.Hold("amb_room", .25f, 2); voice.Hold("podbreath", .24f, 2); voice.Hold("m_yard", 0, .5f);
@@ -203,7 +203,7 @@ namespace SpaceDragon.FirstContact
         {
             TuckIn(false); look.Out("moonroom"); look.Out("pod"); look.Out("fill");
             light.Clear(); after.Clear(); marksUp = 0; pink = 0; puddle.enabled = false; Slick(0); fx.sparks.Clear(); falls.Clear(); clasps.Clear(); free.Clear(); tempo = 1;
-            luna.Gaits("f.idle2", "f.funnywalk", "f.funnywalk", "f.funnyrun");
+            luna.Gaits("f.idle2", "f.funnywalk", StoryCast.GirlsWalk, StoryCast.GirlsRun);
             foreach (var one in cast.all) { StopPointing(one); one.root.gameObject.SetActive(true); }
             Bars(false);
         }
