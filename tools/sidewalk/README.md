@@ -1,4 +1,4 @@
-# SIDEWALK · private Windows review
+# SIDEWALK Â· private Windows review
 
 Run the **original launcher in the staged local folder**, not from this repository. See [controls](Controls.txt) and the [receipt](../../docs/reports/SIDEWALK.md). Source only here. Keep the receipts with full paths, private inputs, media, caches and Windows assemblies outside all worktrees.
 
