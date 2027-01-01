@@ -26,13 +26,14 @@
 | 13 | The fridge | Dad | Back around the corner, and open it | The press that lifts the fence | **Yes.** The SOS waits for the fridge |
 | 14 | The call, and the crash in the yard | Dad, still in the kitchen | Move around in the dark. You can't see the TV or the glass door. You hear the family see it coming, and the wall behind them goes white. Shout | | One held breath |
 | 15 | **Around the corner** | Dad | Run into the playroom. Find your family first, then turn and see what they're looking at. Send them behind the sofa, and get the flashlight | | A few seconds with Luke |
-| 16 | The backyard | Dad | Out by the glass door. Walk, look, lift. **His suit** | | The walk |
-| 17 | The slide | Luke | Slip out after the light. Climb, lean. **His suit** | Climbing | One look over town |
-| 18 | In between | Maria | Run, hands up. **Her suit** | The shield | |
-| 19 | The puddle | Luna | Get in front of Mama, stomp. **Her suit** | Goo | |
-| 20 | The light in the grass | Lyla | Look down, point. **Her suit** | Scanning | The shouting drops away |
-| 21 | Putting it back | Everybody | Hands in a pile | Doing it together | |
-| 22 | The wet grass | Anybody | Try your suit | What each suit does | **Yes** |
+| 16 | The backyard | Dad | Out by the glass door. Walk, look, try your phone, take hold of the fence. The suit starts to cover him | | The walk |
+| 17 | **Inside the helmet** | Dad, **in first person** | Look around. Keep looking at a mark and it turns into English. Follow the red line. Lift the fence. **His suit** | Looking at something and holding still on it | The first breath, in the dark |
+| 18 | The slide | Luke | Stay back, go around behind the swings. Climb, lean. **His suit** | Climbing | One look over town |
+| 19 | In between | Maria | Let go of the girls, run, hands up. **Her suit** | The shield | |
+| 20 | The puddle | Luna | Get in front of Mama, stomp. **Her suit** | Goo | |
+| 21 | The light in the grass | Lyla | Look down, point. **Her suit** | Scanning | The shouting drops away |
+| 22 | Putting it back | Everybody | Hands in a pile | Doing it together | |
+| 23 | The wet grass | Anybody | Try your suit | What each suit does | **Yes** |
 
 **Who can see what (Paul, January 1, CONFIRMED).** "Where they are situated in the couch, they are facing the tv and the glass door revealing the yard. From dads perspective you can't see the crash but you jump in to see what's happened". So the landing is never shown while you're Dad. You get the sound, the shake, the white light on the wall and what they say. If you head for the corner early, it lands before you get there. The run around the corner is yours to make, and the camera lets you look at your family before the door.
 
@@ -56,6 +57,21 @@ Between jobs, the evening reaches him through the door: a cup by his elbow, a ba
 
 The sixth light is never explained here.
 
+## Inside Dad's helmet
+
+Paul's scene (SD-204, CONFIRMED): the suit closes, "Switch to first person HUD", and "On first person screen it should start to calibrate and change all the HUD instructions into English". Then Dad says he can read something, and that the suit is connected to whatever landed. What the marks say, the red line and the controls below are ours.
+
+| | |
+| --- | --- |
+| **Starts** | The plates close over his face in third person. One breath of black. Then the yard, from inside |
+| **What you control** | Your head, and nothing else. Dad's feet stay put. Maria is at the glass door and the kids are on the patio, and they move and talk |
+| **What you do** | Look at a mark and keep looking. It shivers, tries a few shapes, and settles into English with a chime: fire, water, door. After two or three the rest go by themselves. Then the mark by your hands says *lift*, and the red line runs from your chest to the thing |
+| **What it teaches** | Look at something and hold still on it. The dragon's cockpit uses the same idea for locking on |
+| **No reading needed** | Every mark sits on the thing it names, with a small picture and its own sound. Dad says aloud the one thing that matters. A child who only watches sees squiggles turn into something |
+| **If you don't look** | The marks change one by one by themselves, and Dad's line follows. Nothing waits for long |
+| **Ends** | You press to lift. The fence goes up over his head, the view pulls out of the helmet, and you become Luke, looking at him |
+| **Comfort** | The view doesn't shake, spin or move by itself. Marks sit in the world, on their things, and not in the corners of the screen ([VR readiness](../engineering/VR_READINESS.md), R5) |
+
 ## What it needs, against what's built
 
 | The opening needs | Today |
@@ -66,5 +82,6 @@ The sixth light is never explained here.
 | **The upstairs desk and a real flight of stairs** | The stairs are in the baked room, as scenery. The desk corner is only in the plan |
 | **The errands** | Built and filmed on Windows: both errands, both pickups, the buckles and home. It starts and ends outside, with no walk from the kitchen. The calls, the bread shelf, the rose and the porch lights in order aren't there |
 | **Dad's three jobs** | Not built |
+| **Inside Dad's helmet** | Not built. Needs a first-person view on foot, the helmet's edge and breathing, marks that stick to things in the yard, and the change from marks to English. The dragon fight has a cockpit view with a display and targeting (`CockpitHud.cs`), which may lend some of it |
 | **The handovers** | Not built. New Game goes straight to The Hum, and the drive doesn't write to the story save |
 | **The call, the yard and the suits** | The older, gentler version is built ([what changes](../decisions/2027-01-01-a-normal-day-and-an-emergency.md#what-the-built-game-still-holds)) |

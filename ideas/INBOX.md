@@ -38,6 +38,39 @@ And over the next minutes, putting the scene in his own house:
 
 > Where they are situated in the couch, they are facing the tv and the glass door revealing the yard.  From dads perspective you can’t see the crash but you jump in to see what’s happened
 
+And at 12:22 PM ET, Dad's suit scene (SD-204):
+
+> So we now when dad gets his suit initially, he needs to be a bit more confused.  
+>
+> Maria  
+> “Is your phone working? Im trying to call 911”  
+> Dad “no my phone isn’t working either I just checked”  
+>
+> (Suit begins to envelope dad)  
+> Woah … are you seeing this  
+>
+> Dad  
+> Kids stay back, I don’t know what’s happening  
+>
+> Maria  
+> What is that? Are you ok?  
+> Dad uh I think so… it’s all over me  
+>
+> Suit envelopes him  
+> Maria  
+> What is that?  
+>
+> Dad  
+> It’s like a suit  
+> Switch to first person HUD  
+> Maria  
+> Can you see?  
+> Dad  
+> Yeah its pretty awesome actually… its weird though  
+> On first person screen it should start to calibrate and change all the HUD instructions into English  
+> Dad  
+> Ok I can read something. It seems like the suit is connected to whatever just landed here
+
 Routed to the [decision](../docs/decisions/2027-01-01-a-normal-day-and-an-emergency.md), the [prologue](../docs/story/storybook/CH00_BEFORE_THE_HUM.md), [chapter 1](../docs/story/storybook/CH01_THE_HUM.md) and the [Day 1 script](../docs/story/scripts/A1-00R_THE_HUM_DAY_1_REVISED.md). The play order is in [the play-through](../docs/plans/OPENING_PLAYTHROUGH.md). Both girls' suit moments stay. Nothing is voiced or built.
 
 ### January 1, 2027 · Dad at home and no boxes (SD-201)

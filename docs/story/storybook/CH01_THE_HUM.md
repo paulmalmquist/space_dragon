@@ -2,7 +2,7 @@
 
 *Day 1, the evening*
 
-*(PROPOSED, SD-202, January 1, 2027. Paul directed this scene himself: Dad comes down from coding, takes "somewhat of a mental snapshot of his family", does "something innocuous", and then the SOS arrives and "should read more like an emergency rather than a cute curiosity". He investigates first, Luke slips out to see, and Maria runs out to protect ([decision](../../decisions/2027-01-01-a-normal-day-and-an-emergency.md)). Then he set how it plays from New Game, with a few typed commands at Dad's computer (SD-203, [play-through](../../plans/OPENING_PLAYTHROUGH.md)). The girls' two suits, Luke's fall, what Dad types and every line are ours. Everything up to "We're here now" is also in the Claude Doc [Before the Hum](https://claude.ai/artifact/DuLUPy6EqKSNymGThGJgpH), which wins where the two differ. The rest of the chapter is the December text, changed only to fit. Why home isn't safe (SD-189) is still only in the [revised Day 1](../scripts/A1-00R_THE_HUM_DAY_1_REVISED.md), beats 13 to 17, and joins this chapter once he keeps it. It follows the [prologue](CH00_BEFORE_THE_HUM.md).)*
+*(PROPOSED, SD-202, January 1, 2027. Paul directed this scene himself: Dad comes down from coding, takes "somewhat of a mental snapshot of his family", does "something innocuous", and then the SOS arrives and "should read more like an emergency rather than a cute curiosity". He investigates first, Luke slips out to see, and Maria runs out to protect ([decision](../../decisions/2027-01-01-a-normal-day-and-an-emergency.md)). Then he set how it plays from New Game, with a few typed commands at Dad's computer (SD-203, [play-through](../../plans/OPENING_PLAYTHROUGH.md)). Dad getting his suit, and what he and Maria say while it happens, is Paul's own scene (SD-204, his words are in the decision). The girls' two suits, Luke's fall, what Dad types and every line are ours. Everything up to "We're here now" is also in the Claude Doc [Before the Hum](https://claude.ai/artifact/DuLUPy6EqKSNymGThGJgpH), which wins where the two differ. The rest of the chapter is the December text, changed only to fit. Why home isn't safe (SD-189) is still only in the [revised Day 1](../scripts/A1-00R_THE_HUM_DAY_1_REVISED.md), beats 13 to 17, and joins this chapter once he keeps it. It follows the [prologue](CH00_BEFORE_THE_HUM.md).)*
 
 Under the floor, the garage door came down, complaining.
 
@@ -70,7 +70,7 @@ He knew about the sock. He didn't know where the leaf had come from, or how you 
 
 This was the house where Luke had learned to walk. He'd done it right there, from the sofa to the little table, four steps, and then he'd sat down and looked furious. The girls had learned to climb out of their cribs in the room at the top of the stairs, and had come down one bump at a time. Nobody talked about that much.
 
-Paul's phone was on the desk, and he didn't go back for it. He stood in the dark with his hand on the counter and looked, until he was sure he had all of it: the lamp, the sock, the leaf, the hand on the cushion. You can take a picture that way, if you stand still enough. He had a feeling that he'd want this one.
+Paul's phone was in his pocket, and he didn't take it out. He stood in the dark with his hand on the counter and looked, until he was sure he had all of it: the lamp, the sock, the leaf, the hand on the cushion. You can take a picture that way, if you stand still enough. He had a feeling that he'd want this one.
 
 Then he took one step, and stepped on the toy piano.
 
@@ -122,7 +122,7 @@ But the TV hadn't gone out. It had stuck. Paul couldn't see it from the fridge. 
 
 Then came the sound.
 
-It didn't only come out of the TV. It came out of Maria's phone, on the kitchen counter, and out of the toy piano, and out of the computer at the top of the stairs, which Paul had turned off himself. It came out of everything they owned that had a voice. There was static, and under the static was a hum, going up and down, almost a tune. And inside the hum, somebody was calling.
+It didn't only come out of the TV. It came out of Maria's phone, on the kitchen counter, and out of the one in Paul's pocket, and out of the toy piano, and out of the computer at the top of the stairs, which Paul had turned off himself. It came out of everything they owned that had a voice. There was static, and under the static was a hum, going up and down, almost a tune. And inside the hum, somebody was calling.
 
 You couldn't understand one word. You didn't need to. It was the way you'd call if you had been calling for a very long time, and you were running out.
 
@@ -182,11 +182,7 @@ Paul stood up. He stood so that he was in between.
 
 "Okay," he said, in his calm voice, the one for splinters. "Everybody stay calm. Everybody behind the sofa, and everybody stay *there*. I'm going to go and see."
 
-He got the flashlight out of the kitchen drawer. He said the next part quietly, and only to Maria.
-
-"If I yell, take them out the front. Don't stop for shoes."
-
-Maria looked at him. Then she nodded.
+He got the flashlight out of the kitchen drawer. Maria got her phone off the counter.
 
 "You only just got here," said Luke.
 
@@ -200,7 +196,7 @@ Paul wanted to say yes. But he didn't know, and Luke would have been able to tel
 
 They watched it go, over the back of the sofa. It went across the rug, in between the blocks, and it stopped at the glass door.
 
-Then the door slid open, and the light went out into the yard, and the door slid shut.
+Then the door slid open, and the light went out into the yard.
 
 ---
 
@@ -214,11 +210,15 @@ He had been ready to find somebody. There wasn't anybody. Under the fence there 
 
 It called. Then it stopped, as if it was listening to see whether anyone would come. Then it called again, and that one was smaller.
 
-He could have gone back in. There are people whose whole job is things like this, and nobody would have minded. Paul thought about it.
+There are people whose whole job is things like this. Paul got out his phone to call them. The screen was black. He held the button down, and it stayed black.
+
+"Paul!" Maria had come to the glass door, with the kids behind her and her phone in her hand. "Is your phone working? I'm trying to call 911."
+
+"No, my phone isn't working either. I just checked."
 
 Then the fence slid, and came down harder, and the thing underneath made a different sound. It wasn't calling at all. Paul had three kids. He knew that sound.
 
-"Okay," he told it. "Okay. I'm here. Hang on."
+"Okay," he told it. "Okay. Hang on."
 
 It was going to take both hands. He put the flashlight down in the grass.
 
@@ -226,27 +226,55 @@ The fence was wet, and hot, and much too heavy. It came up an inch and stuck. An
 
 He could have let go of the fence. He didn't let go.
 
-So it took hold. It went over his knuckles and up his arms and across his back, *click, click, click*, in black plates with red light between them, so fast and so strange that Paul yelled.
+So it took hold. It went over his knuckles and up his arm, *click, click, click*, in black plates with red light between them.
 
-It was only one yell, and it was mostly surprise. But he had told them what a yell meant.
+"Woah… are you seeing this?"
 
-Then he stood up, and the whole burning fence came up with him, over his head, as if it weighed nothing at all.
+They were. All three kids had come out past Maria, onto the patio.
+
+"Kids, stay back. I don't know what's happening."
+
+"What is that?" said Maria. "Are you OK?"
+
+"Uh, I think so…" It was across his back. He was trying to find an edge of it to pull on, and there weren't any edges. "It's all over me."
+
+It came up around his neck, and over his face, and it closed.
+
+"What *is* that?" said Maria.
+
+There was a second when nobody answered.
+
+"It's like a suit," said Paul's voice.
 
 ---
 
-"Out the front," said Maria. "Now. Never mind shoes."
+It was completely dark in there. All he could hear was himself, breathing.
 
-She had Luna on her hip and Lyla by the hand. She was already moving, and she was already counting them, the way she did in parking lots. One. Two.
+Then it lit up, and he could see the yard. There were marks all over it. They were thin and bright, and they weren't any kind of writing he had ever seen. There was one on the fire, and one on the water, and one on the door behind Maria. When he turned his head, they slid around to keep up.
 
-She stopped. She looked back, down the whole length of the house.
+"Can you see?" called Maria.
 
-At the other end, past the kitchen and the playroom, the glass door was open. Paul had shut it behind him. Now it was open just about as wide as Luke.
+"Yeah, it's pretty awesome, actually… it's weird, though."
+
+He looked at the fire, and he kept looking. The mark on it shivered. It tried one shape, and then another, like somebody going through a bunch of keys, and then it stopped, and it was a word. It said FIRE.
+
+He looked at the water. WATER. He looked at the door. DOOR. After that they all went, one after another, right across the yard, and the one on the fence, next to his own two hands, said LIFT.
+
+"OK, I can read something."
+
+There was a thin red line, too. It started in the middle of his own chest. It went down through the fence, and into the thing underneath, and when the light in the thing went up and down, the line did.
+
+"It seems like the suit is connected to whatever just landed here."
+
+Nobody knew what to say to that.
+
+Paul took hold of the fence again, and he stood up. The whole burning fence came up with him, over his head, as if it weighed nothing at all.
 
 ---
 
-Luke had only wanted to see.
+Luke had stayed back. Daddy had said to, so he had.
 
-He had watched the light, the way Daddy said. It had gone down the yard, bobbing, and then it had gone down into the grass and stayed there. You couldn't see why from behind the sofa. So he'd gone as far as the rug, and you couldn't see from there. You couldn't see from the door, either. So he'd gone out on the patio, and you still couldn't see who was calling. So he did what he always did when you couldn't see from the bottom.
+But he couldn't see Daddy anymore. He could see the flashlight, and it was lying in the grass. Next to it was something big and black, with red light in it, and it had Daddy's voice. Luke went a little way along the patio, and you couldn't see from there. He went around behind the swings, which was even further back, and you couldn't see from there, either. So he did what he always did when you couldn't see from the bottom.
 
 He went to the top.
 
@@ -260,7 +288,7 @@ The ribbon had caught him on the way down. Four thin silver arms came out of the
 
 "Dad?" he said.
 
-The black knight turned around. He had Daddy's face.
+The black knight turned around. The front of its head slid open, and there was Daddy's face.
 
 "LUKE! Stay up there! Don't—"
 
@@ -270,7 +298,7 @@ It had a crack all the way down one side, and the fence had been holding the cra
 
 ---
 
-Maria went back through the dark house with both girls, past the table, and the kitchen, and the playroom, faster than she had ever gone through it. She put them down on the patio and said, "*Stay*," and that was the last thing she decided. After that, she was just running.
+Maria had been counting them, the way she did in parking lots. She had Luna by one hand and Lyla by the other. One. Two. She was looking for the third one when she heard him, and he was in the air. She let go of the girls and said, "*Stay*," and that was the last thing she decided. After that, she was just running.
 
 She got there first. It was coming straight at her, and it was on fire, and behind her was her son, hanging upside down. She didn't have anything. She had her two hands. She put them out.
 
@@ -384,11 +412,13 @@ For a while, nobody said anything. The water pattered. The last corner of the fe
 
 Maria counted them. One, two, three, four. Then she counted them again.
 
+Her phone was lying on the patio, where she'd dropped it, and it had come back on. It still said 911. She picked it up, and looked at it, and tried to think how she would start. Nobody was hurt. The fire was out. A long way off there were sirens, a lot of them, and they were all going somewhere else.
+
 "You're *purple*, Mama," said Luna.
 
-"I've got extra *arms*," said Luke. He looked at his father, and his eyes got very big. "Dad. You're IRON—"
+"I've got extra *arms*," said Luke. He looked at his father, and his eyes got very big. "Dad. That was *awesome*."
 
-"Let's not say it yet," said Paul. He sat down in the wet grass, because his legs wanted to, and it turned out that you could sit down in armor. "You came outside," he said.
+"It was weird," said Paul. He sat down in the wet grass, because his legs wanted to, and it turned out that you could sit down in armor. "I said to stay back," he said.
 
 "The light stopped," said Luke. "I couldn't see you from the bottom."
 
@@ -530,7 +560,8 @@ Nobody was awake. Nobody heard.
 | The playroom, then the fridge | Dad | Sit down, wander, talk to anybody, go back to the kitchen and open the fridge | Yes. The SOS waits until the fridge is open |
 | The call and the crash in the yard | Dad, still in the kitchen | Move around in the dark. You can't see the TV or the glass door. You hear the family see it coming. Shout to them | One held breath of silence, straight after |
 | Around the corner | Dad | Run into the playroom. Find your family first, then turn and see what they're looking at. Send them behind the sofa, and get the flashlight | A few seconds, with Luke |
-| The backyard | Dad | Walk, look, lift the fence. **His suit** | The walk, alone in the dark |
+| The backyard | Dad | Walk, look, try your phone, take hold of the fence. The suit starts to cover him | The walk, alone in the dark |
+| Inside the helmet | Dad, in first person | Look around. Keep looking at a strange mark and it turns into English. Follow the red line, then lift the fence. **His suit** ([how](../../plans/OPENING_PLAYTHROUGH.md#inside-dads-helmet)) | The first breath, in the dark |
 | The slide | Luke | Climb, lean out. **His suit** | One look over the whole town |
 | In between | Maria | Run, hold up your hands. **Her suit** | None |
 | The puddle | Luna | Get in front of Mama, stomp. **Her suit** | It spins slower, and slower |

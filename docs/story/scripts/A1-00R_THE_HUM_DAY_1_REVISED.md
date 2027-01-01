@@ -28,7 +28,7 @@ The Core hums to call its scattered pieces home, and every piece hums back, so e
 | 3 | The playroom and the fridge | Dad | New |
 | 4 | **The call** | Dad | 1 (the signal) |
 | 5 | The boom, and around the corner | Dad | 1 (end) to 2 |
-| 6 | Dad alone in the yard. **His suit** | Dad | 2 and 3 |
+| 6 | Dad in the yard, and inside the helmet. **His suit** | Dad, then Dad in first person | 2 and 3 |
 | 7 | Luke goes to the top. **His suit** | Luke | 5 |
 | 8 | Maria gets in between. **Her suit** | Maria | 4 |
 | 9 | Luna gets in front of Mama. **Her suit** | Luna | 6 |
@@ -111,33 +111,73 @@ Outside, the call starts again: one small voice, in their yard.
 
 > PAUL: "Okay. Everybody stay calm. Everybody behind the sofa, and everybody stay *there*. I'm going to go and see."
 >
-> PAUL (only to Maria): "If I yell, take them out the front. Don't stop for shoes."
->
 > LUKE: "You only just got here."
 
-**[PLAY]** Get the flashlight out of the kitchen drawer. Its light goes in Luke's hand for a second.
+Maria picks up her phone from the counter. **[PLAY]** Get the flashlight out of the kitchen drawer. Its light goes in Luke's hand for a second.
 
 > PAUL: "As long as you can see the light, you know where I am."
 
-## 6 · Dad alone in the yard
+## 6 · Dad in the yard
 
-**[PLAY]** Walk down the yard. It's slow and quiet, with the fire at one end and, behind the glass, four faces over the back of the sofa at the other. **[STATE]** `a1_backyard_reached = true` → **[SAVE cp_a1_01_backyard]**.
+Lines marked ◆ are Paul's own (January 1, SD-204), with only typing slips fixed. Don't rewrite them. **Tone, his words:** "he needs to be a bit more confused". Two adults who don't know what's going on. Nobody is clever.
+
+**[PLAY]** Walk down the yard. It's slow and quiet, with the fire at one end and the family behind the glass at the other. **[STATE]** `a1_backyard_reached = true` → **[SAVE cp_a1_01_backyard]**.
 
 The thing is under the burning fence, and it's calling, and each call is smaller. The symbol is on its side. The fire is small, and the burst sprinkler pipe is already putting it out.
 
-**[PLAY]** Lift: put the flashlight down, take hold of the fence. The ribbon stops short of his hand and waits. Keep holding, and it takes hold too. **His suit.** He yells. **[HINT 3]** He does it by himself.
+**[PLAY]** Dad takes out his phone. Press anything. It stays black. Maria comes to the open glass door with hers, the kids behind her.
+
+> ◆ MARIA: "Is your phone working? I'm trying to call 911."
+>
+> ◆ PAUL: "No, my phone isn't working either. I just checked."
+
+**[PLAY]** The fence slips, and the thing makes a hurt sound. Put the flashlight down, take hold of the fence. It won't come. The ribbon stops short of his hand and waits. Keep holding, and it takes hold too, and the plates start up his arm. The kids come out onto the patio.
+
+> ◆ PAUL: "Woah… are you seeing this?"
+>
+> ◆ PAUL: "Kids, stay back. I don't know what's happening."
+>
+> ◆ MARIA: "What is that? Are you OK?"
+>
+> ◆ PAUL: "Uh, I think so… it's all over me."
+
+**[CINE]** It closes over his face.
+
+> ◆ MARIA: "What is that?"
+>
+> ◆ PAUL: "It's like a suit."
+
+## 6b · Inside the helmet
+
+**[CAMERA]** **First person.** One breath of black. Then the yard lights up from inside, covered in thin bright marks that aren't any writing he knows. They sit on things and slide to keep up when he turns his head.
+
+> ◆ MARIA: "Can you see?"
+>
+> ◆ PAUL: "Yeah, it's pretty awesome, actually… it's weird, though."
+
+**[PLAY]** Look around. Keep looking at a mark, and it shivers, tries a few shapes and turns into English, with a picture and a chime: fire, water, door. After two or three, the rest follow across the yard. The one by his hands says *lift*. **[HINT 3]** They all turn by themselves.
+
+> ◆ PAUL: "OK, I can read something."
+
+A red line runs from his chest, through the fence, into the thing, and pulses when it does.
+
+> ◆ PAUL: "It seems like the suit is connected to whatever just landed here."
+
+**[PLAY]** Lift. The whole burning fence goes up over his head. **His suit.** **[CAMERA]** Out of the helmet, back to third person, as control passes to Luke.
+
+**What's read and what isn't:** the suit turns *writing* into English tonight. The call itself stays a call until the passenger sings it back in [chapter 2](../storybook/CH02_THE_PASSENGER.md) ([language rule](../LANGUAGE_AND_TRANSLATION.md)). How the view works is in [the play-through](../../plans/OPENING_PLAYTHROUGH.md#inside-dads-helmet).
 
 ## 7 · Luke goes to the top
 
-**[CINE]** Inside, Maria is on her way to the front with the girls. She counts two. At the other end of the house, the glass door is open about as wide as Luke.
+**[CINE]** Luke has stayed back, as he was told. But he can't see Daddy. He can see the flashlight lying in the grass, and next to it something big and black with Daddy's voice.
 
-**[PLAY] You're Luke.** Climb the slide. Look out over the whole town, with streaks coming down all over it: one by his school, one across the street. Lean. He slips, and the four silver limbs catch him. **His suit.**
+**[PLAY] You're Luke.** Go around behind the swings, which is further back, and climb the slide. Look out over the whole town, with streaks coming down all over it: one by his school, one across the street. Lean. He slips, and the four silver limbs catch him. **His suit.**
 
-**[CINE]** With the fence gone, the crack in the thing opens, white fire comes out, and it takes off around the yard like a balloon you've let go of.
+**[CINE]** Dad turns, and the front of the helmet slides open, so it's his face. With the fence gone, the crack in the thing opens, white fire comes out, and it takes off around the yard like a balloon you've let go of.
 
 ## 8 · Maria gets in between
 
-**[PLAY] You're Maria.** Run, and hold up your hands. The shield opens like an umbrella. **Her suit.** The thing bounces off and goes around. Dad grabs it and gets towed. It comes back from behind, where the shield isn't.
+**[CINE]** On the patio with a girl in each hand, Maria is counting. One. Two. Then she hears the third one, and he's in the air. **[PLAY] You're Maria.** Run, and hold up your hands. The shield opens like an umbrella. **Her suit.** The thing bounces off and goes around. Dad grabs it and gets towed. It comes back from behind, where the shield isn't.
 
 ## 9 · Luna gets in front of Mama
 
@@ -159,7 +199,11 @@ If you wait, the thing circles the yard again. It never arrives before you do.
 
 ## 11 · The wet grass
 
-**[CINE]** The fire's out. The porch lights come back on down the street, in order. Maria counts everybody, twice. The jokes are allowed now: "You're IRON—", "Let's not say it yet."
+**[CINE]** The fire's out. The porch lights come back on down the street, in order. Maria counts everybody, twice. The phones come back with them. Maria's still says 911, and she can't think how she'd start: nobody is hurt, and the fire is out. Far off there are sirens, a lot of them, all going somewhere else.
+
+> LUKE: "Dad. That was *awesome*."
+>
+> PAUL: "It was weird."
 
 **[PLAY]** Try your suit, as anybody, for as long as you like: lift the fence, climb the slide, open the umbrella, splash, look at things. Sit down next to Dad when you're ready.
 
@@ -167,11 +211,11 @@ If you wait, the thing circles the yard again. It never arrives before you do.
 >
 > MARIA: "Well. We're here now."
 
-**[SFX]** Two houses down, a porch door, and a neighbor on the phone, never seen:
+**[SFX]** Two houses down, a porch door, and a neighbor, never seen:
 
-> NEIGHBOR (off): "...right behind the houses on our street. A fireball, I'm telling you. Yes. I'll stay on the line."
+> NEIGHBOR (off): "Is yours back? Mine just came back. They *all* went."
 
-**Why it's here:** the call is how the van with the dish knows to come (the [parts race](../../decisions/2026-12-28-the-parts-race.md) has the government follow phone calls and people pointing at the sky). It isn't in the chapter yet, because the van isn't.
+**Why it's here:** nobody on the street could call anybody, so no help came. The van with the dish doesn't need a call: it's looking for the place where every phone went dead at once. It isn't in the chapter yet, because the van isn't.
 
 ## 12 · The half-dragon and the map
 
@@ -297,7 +341,7 @@ Now the map shows more than it did in the yard: tiny gold sparks moving over the
 
 > LUKE (whisper): "Who's *that*?"
 >
-> MARIA: "Somebody called about the boom. They're looking for it."
+> MARIA: "Everybody's phone went out at once. They're looking for why."
 
 Then the family does what families do: they try every easier answer first, and each one fails for a reason a kid can say back.
 
@@ -398,7 +442,9 @@ Under the Core's soft hum, lower than anything, the one steady note that doesn't
 | Question a kid might ask | The answer the scene shows |
 | --- | --- |
 | Why does Dad go alone? | A loud boom could be a fire. Grown-ups check first, and he said where he'd be. |
-| Why does everybody come out anyway? | Luke couldn't see the light anymore, so he went to look. Mom ran out because the fire thing was heading for Luke. Luna ran out because it was heading for Mom. |
+| Why does everybody come out anyway? | Maria came to the door because the phones were dead. Luke couldn't see Dad's face anymore, so he went where he could. Mom ran out because the fire thing was heading for Luke. Luna ran out because it was heading for Mom. |
+| Why doesn't somebody call 911? | Every phone on the street was dead. When they came back, the fire was out and nobody was hurt, and the sirens were busy all over town. |
+| How can Dad read it? | The suit changed its writing into ours while he looked. |
 | Why did it go wild? | The fence had been holding its crack shut, and a piece had fallen off. Put the piece back and it's calm. |
 | How do they know the gold things hunt by sound? | Lyla scanned one. Her card shows its dish listening. |
 | Why isn't home safe? | The Core hums to call its pieces, the pieces hum back, and the gold things follow the hum. Every piece out there points at the house. |
@@ -417,6 +463,7 @@ Not to be built until Paul has read this (owner gate: no new story on a scene be
 - **Length:** the quiet beats (1 to 3 and 11) are as long as the player likes, about two minutes if it plays itself. HUM-01's seven-minute limit would need to rise to about eleven.
 - **What goes:** the launch stream, the countdown and its voices, the three close looks (HUM-13) and the walk out holding hands. The full list is in the [January 1 decision](../../decisions/2027-01-01-a-normal-day-and-an-emergency.md#what-the-built-game-still-holds).
 - **New beats:** the desk, the stairs, the free minute in the playroom, the fridge, the call from every speaker, the boom, Dad's solo walk, the thing loose in the yard, a turn as each person, "*We* do it", the wet grass, then the message, the scout, the van and hands in.
-- **New voices:** nearly every line in beats 1 to 11, the neighbor, and the Core's voice (stage 1, [SD-179](../../decisions/2026-12-28-the-dragon-family-size-and-freedom.md#his-voice-cold-then-warm-sd-179)).
+- **New view:** first person inside Dad's helmet ([what it needs](../../plans/OPENING_PLAYTHROUGH.md#inside-dads-helmet)).
+- **New voices:** nearly every line in beats 1 to 11, Paul's own lines (◆) first, the neighbor, and the Core's voice (stage 1, [SD-179](../../decisions/2026-12-28-the-dragon-family-size-and-freedom.md#his-voice-cold-then-warm-sd-179)).
 - **New models:** the upstairs desk corner and stairs you can walk, a fridge that opens, the block-sized piece, a cartoon to put on the TV, a gold scout (one of the five Tripo enemy craft may fit; unjudged), the gold sprinkler and bucket, and the white van with a dish.
 - **New state and saves:** `paul_picture_taken`, `sos_heard_first`, `core_words`, `archive_card_scout`, `a1_scout_passed`, `challenge_accepted`, `mission_race_available`; one new checkpoint, `cp_a1_02b_scout`. Each applied once and safe to replay, as today.
