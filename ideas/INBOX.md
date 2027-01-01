@@ -1,5 +1,13 @@
 # Ideas — put anything here
 
+### January 1, 2027 — SIDEWALK · SD-209
+
+Paul, chat
+
+> What I need now is a prompt to continue work on Lenovo perfecting the town from town drive and getting that photo realistic along with motion from Luke and Lyla
+
+CONFIRMED · in-progress · [Decision](../docs/decisions/2027-01-01-sidewalk.md) · [Receipt](../docs/reports/SIDEWALK.md). Paul lifts the [SD-200 hold](https://github.com/paulmalmquist/space_dragon/blob/4e44796a/docs/decisions/2026-12-30-people-first.md) on local Unity builds and clips for these two jobs only. Work on one short-drive stretch and the two children there. Keep all other holds. No purchase, account, release or integration approval. Save only scripts and safe documentation to lenovo/sidewalk.
+
 ### December 30, 2026 — The Hum in the new Windows build and town flyover
 
 Owner, chat
