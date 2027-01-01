@@ -10,6 +10,18 @@ Write below in whatever order it occurs to you. Plain text is enough. You can al
 
 ## New thoughts
 
+### January 1, 2027 — Characters and places first, then a training area (SD-199)
+
+Owner, the space-dragon channel
+
+> Ok we need a revised checklist and development plan now that my freestyle ideation has given us something to work with.
+>
+> I’ve gotten Lyla and Luke 3D modeled and performing basic walking. My instinct is to proceed incrementally with the implied capabilities based on my story ideation and step through them in a training area as we go. But first and foremost, character design and environment design should take precedence. Can you come up with a plan based on this new direction and what we’ve been struggling with and plans for addressing it? Show me where I can review it
+
+On where the two models came from: "Lenovo work".
+
+**CONFIRMED direction; the plan is PROPOSED.** Routed to [the development plan](../docs/plans/DEVELOPMENT_PLAN.md). It brings back a training area, which SD-156 had retired.
+
 ### December 28, 2026 — Town Drive graphics defaults (SD-171)
 
 Owner, chat (Lenovo local date)

@@ -1,5 +1,7 @@
 # Space Dragon master list
 
+**January 1, 2027 · SD-199 · [The development plan](DEVELOPMENT_PLAN.md) decides what happens next:** characters and places first, then a training yard. This page keeps the standards and measurements. The gap table below doesn't choose jobs until the plan's Phase 5.
+
 **December 30 · SD-197 · [Oscar voice](../reports/2026-12-30-oscar-echo/README.md).** Check the adult VERANDA panel, a private voice and the same pilot’s headset. Live validation remains open.
 
 **December 29 · SD-197 · Oscar Cockpit · Waiting for review.** [Player evidence](../reports/2026-12-29-oscar/README.md) · [Controls and routes](OSCAR_ACTIONS.md). Windows diagnostic menu entry 11 opens a separate journey in the actual Dogfight cockpit. Try a roll, visit Market Moon, interrupt the return and fly manually. Adult microphone and Convai checks remain open.
