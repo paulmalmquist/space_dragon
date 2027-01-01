@@ -4,6 +4,12 @@ Write below in whatever order it occurs to you. Plain text is enough. You can al
 
 ## New thoughts
 
+### December 31, 2026 — SD-200 · Luke walk
+
+> Lets do Luke next. Show me a short clip of him walking and smiling at the camera like Lyla did.
+
+[SD-200](../docs/project/IDEA_LEDGER.md#sd-200--december-30-2026--people-before-gameplay) · CONFIRMED · private review. Use the six [owner-labeled references](#december-31-2026--sd-200--luke-references) and the third child walk for the [Luke clip](../docs/reports/2026-12-29-floorplan/portraits.md#luke-walk). Preserve the other takes. Resemblance and outfit approval remain OPEN.
+
 ### December 31, 2026 — SD-200 · Luke references
 
 > Here’s Luke for reference next

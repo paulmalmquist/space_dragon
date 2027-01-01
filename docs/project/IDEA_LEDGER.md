@@ -277,7 +277,7 @@ CONFIRMED · verified for private review · [Owner request](../../ideas/INBOX.md
 
 ## SD-200 · December 30, 2026 · People before gameplay
 
-December 31 · [Luke references](../../ideas/INBOX.md#december-31-2026--sd-200--luke-references) · CONFIRMED, intake verified. The [private set](../reports/2026-12-29-floorplan/portraits.md#next-character-reference) is ready for the next character study.
+December 31 · [Luke references](../../ideas/INBOX.md#december-31-2026--sd-200--luke-references) and [Luke walk](../../ideas/INBOX.md#december-31-2026--sd-200--luke-walk) · CONFIRMED. [Intake](../reports/2026-12-29-floorplan/portraits.md#next-character-reference) verified. [Private walk and smile](../reports/2026-12-29-floorplan/portraits.md#luke-walk) verified locally. Owner assessment OPEN.
 
 December 31 · [Child study after the adult](../../ideas/INBOX.md#december-31-2026--sd-200--child-walking-study) · CONFIRMED, in progress. Local archive checks and [walking rig checks](../reports/2026-12-29-floorplan/portraits.md#child-walking-study) passed. Both previous clips are preserved for comparison with the [smile during the camera glance](../reports/2026-12-29-floorplan/portraits.md#camera-smile). Owner review of proportions, motion and likeness remains OPEN.
 

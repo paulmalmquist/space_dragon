@@ -1,6 +1,6 @@
 # Current project state
 
-**December 31 / SD-200.** The [third private walk](../reports/2026-12-29-floorplan/portraits.md#camera-smile) adds a smile timed to the camera glance. [Luke’s references](../reports/2026-12-29-floorplan/portraits.md#next-character-reference) are verified for the next study. The [child walking study](../reports/2026-12-29-floorplan/portraits.md#child-walking-study) passed local file, contact, garment and steering checks. Owner assessment remains OPEN. [Current scope](../decisions/2026-12-30-people-first.md).
+**December 31 / SD-200.** [Luke’s walk](../reports/2026-12-29-floorplan/portraits.md#luke-walk) uses the camera and timing of [Lyla’s third walk](../reports/2026-12-29-floorplan/portraits.md#camera-smile). Luke has a separate face, a short crop, a plaid shirt and a broader smile. Owner assessment remains OPEN. The earlier [child study](../reports/2026-12-29-floorplan/portraits.md#child-walking-study) retains its steering preview. [Current scope](../decisions/2026-12-30-people-first.md).
 
 **December 31 / SD-200 / HOLD.** Daz Studio 6 and all three Genesis 9 Starter Essentials packages are installed locally. [Daz and Blender](../reports/2026-12-29-floorplan/portraits.md#daz-and-blender) records the separate stock character and MakeHuman tests. Family likeness and wardrobe remain unapproved. No game work resumed.
 

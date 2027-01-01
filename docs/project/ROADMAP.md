@@ -1,6 +1,6 @@
 # What comes next
 
-**December 31 / SD-200.** Review the [third child walk](../reports/2026-12-29-floorplan/portraits.md#camera-smile) alongside the previous takes. Use [Luke’s separate local references](../reports/2026-12-29-floorplan/portraits.md#next-character-reference) for the next character study. Keep game work and additional films on hold. [Current scope](../decisions/2026-12-30-people-first.md).
+**December 31 / SD-200.** Review [Luke’s camera smile](../reports/2026-12-29-floorplan/portraits.md#luke-walk) against the neutral and smiling references. Use [Lyla’s third take](../reports/2026-12-29-floorplan/portraits.md#camera-smile) to compare timing and movement. Keep game work and additional films on hold. [Current scope](../decisions/2026-12-30-people-first.md).
 
 **December 31 / SD-200.** Follow the [Daz and Blender study](../reports/2026-12-29-floorplan/portraits.md#daz-and-blender) through a single, age-appropriate close-up. Judge the eyes, smile, skin and hairstyle in everyday clothing and in a suit. A stock face supports the separate material and movement studies. Keep the other four faces and game work on hold pending review.
 

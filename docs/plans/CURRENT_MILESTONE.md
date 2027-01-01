@@ -1,6 +1,6 @@
 # Current milestone
 
-**December 31 / SD-200.** Review the [small smile](../reports/2026-12-29-floorplan/portraits.md#camera-smile) as the child looks at the camera, then the return to neutral. Luke is next. Review proportions, step length and resemblance separately. Height and footwear are provisional. The [adult comparison](../reports/2026-12-29-floorplan/portraits.md#captured-walk) is unchanged. [Current scope](../decisions/2026-12-30-people-first.md).
+**December 31 / SD-200.** Review [Luke’s walk and smile](../reports/2026-12-29-floorplan/portraits.md#luke-walk) alongside [Lyla’s smaller smile](../reports/2026-12-29-floorplan/portraits.md#camera-smile). Judge proportions, step length and resemblance separately. Height and footwear are provisional. The [adult comparison](../reports/2026-12-29-floorplan/portraits.md#captured-walk) is unchanged. [Current scope](../decisions/2026-12-30-people-first.md).
 
 **HOLD · December 30, 2026 · SD-200.** [Asset review replaces gameplay and filming](../decisions/2026-12-30-people-first.md). Inspect and obtain owner approval of the people and their suits first. The historical milestones below do not authorize further gameplay or video work.
 

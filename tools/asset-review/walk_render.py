@@ -9,10 +9,11 @@ assert bpy.app.background and not bpy.app.online_access and not bpy.data.filepat
 bpy.ops.wm.open_mainfile(filepath=str(src),load_ui=False,use_scripts=False)
 scene = bpy.context.scene
 assert scene.render.engine=='CYCLES' and scene.frame_start==1
-junior = scene['review'].startswith('Junior courtyard study')
+luke = scene.get('luke_walk') and scene['review'].startswith('Luke courtyard study')
+junior = luke or scene['review'].startswith('Junior courtyard study')
 if junior:
     assert scene.frame_end==186 and scene.render.fps==36 and 'viewport' not in scene
-    assert src==folder/'Junior.blend'
+    assert src==folder/('Luke.blend' if luke else 'Junior.blend')
     # Match the adult review resolution and keep the child rig's authored timing.
     scene.render.resolution_x,scene.render.resolution_y = 576,720
     scene.render.resolution_percentage = 100
