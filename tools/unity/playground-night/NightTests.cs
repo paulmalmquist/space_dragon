@@ -32,13 +32,13 @@ namespace SpaceDragon.Playground.Tests
         private static string Assets([CallerFilePath] string here = "") => Path.Combine(Path.GetDirectoryName(here), "../../../unity/SpaceDragon/Assets/SpaceDragon");
 
         [Test]
-        public void StaysOffUntilItIsAskedFor()
+        public void IsOnUnlessTheOldNightIsAskedFor()
         {
-            bool Asked(params string[] all) => PlaygroundNight.Asked(all);
-            Assert.That(PlaygroundNight.Enabled, Is.False);
-            Assert.That(Asked() || Asked("Luke.exe") || Asked("Luke.exe", "-playgroundNewLooks") || Asked("Luke.exe", "-playgroundNewLooks", "arms") || Asked("Luke.exe", "night"), Is.False);
-            Assert.That(Asked("Luke.exe", "-playgroundNewLooks", "night") && Asked("Luke.exe", "-playgroundNewLooks", "all") && Asked("Luke.exe", "-playgroundNewLooks", "arms,night"), Is.True);
-            Assert.That(nowLight.moon, Is.EqualTo(1.25f), "without the switch the scene keeps the light it was built with");
+            bool Old(params string[] all) => PlaygroundNight.OldAskedFor(all);
+            Assert.That(PlaygroundNight.Enabled, Is.True);
+            Assert.That(Old() || Old("Luke.exe") || Old("Luke.exe", "-playgroundOldLooks") || Old("Luke.exe", "-playgroundOldLooks", "arms") || Old("Luke.exe", "night") || Old("Luke.exe", "-playgroundNewLooks", "night"), Is.False);
+            Assert.That(Old("Luke.exe", "-playgroundOldLooks", "night") && Old("Luke.exe", "-playgroundOldLooks", "all") && Old("Luke.exe", "-playgroundOldLooks", "arms,night"), Is.True);
+            Assert.That(nowLight.moon, Is.EqualTo(1.25f), "asked for the old night, the scene keeps the light it was built with");
             Assert.That(now.All.Any(one => one.name == "Far-shore"), Is.False);
             Assert.That(now.Paint.All(one => one.Key.Colors["_BaseColor"].Equals(one.Value)), Is.True);
         }
@@ -48,6 +48,8 @@ namespace SpaceDragon.Playground.Tests
         {
             string game = File.ReadAllText(Path.Combine(Assets(), "Playground/Runtime/PlaygroundGame.cs")), project = File.ReadAllText(Path.Combine(Assets(), "Playground/Editor/LukePlaygroundProject.cs"));
             Assert.That(game, Does.Contain("if (!IsRelay) PlaygroundNight.Begin();"), "the relay run keeps its own light");
+            string night = File.ReadAllText(Path.Combine(Assets(), "Playground/Runtime/PlaygroundNight.cs")).Replace("\r", "");
+            Assert.That(night, Does.Contain("#if UNITY_WEBGL && !UNITY_EDITOR\n        public static bool Enabled = false;"), "nobody has seen or timed it in a browser");
             Assert.That(File.ReadAllText(Path.Combine(Assets(), "Playground/Runtime/ArenaGame.cs")), Does.Not.Contain("PlaygroundNight"));
             Assert.That(project, Does.Contain("new GameObject(\"Playground.camera-fill\")").And.Contain("new GameObject(\"Playground.world\")").And.Contain("fill.intensity = 1.6f"), "Level.cs stands in for these");
         }

@@ -54,8 +54,7 @@ Newest last. Keep each entry here until the log identifies the successful build 
 | December 28 | UMBRA · [DF-04](../reports/2026-12-28-oscar-thrust/README.md). Oscar's exhaust changes direction cleanly between boost and brake. Live boost cues end at tank exhaustion | Windows x64 (Dogfight route) | Waiting |
 | December 28 | ECLIPSE · [HUM-14 and HUM-15](MASTER_LIST.md#g1--chapter-one-the-hum). The Hum's camera keeps everyone's eyes in the picture. Lyla's blocks stay in her hand and held hands stay together. On the Lenovo in [prompt 20](astra/20-calm-hands-on-the-lenovo.md) | Windows x64 and WebGL (The Hum) | Waiting |
 | December 28 | ECLIPSE · [DF-16](MASTER_LIST.md#g5--dogfight). The boarding suit slows down for the enemy and for the hatch, and the view follows calmly. On the Lenovo in [prompt 19](astra/19-visual-uplift-on-the-lenovo.md) part E | Windows x64 (Dogfight route) | Waiting |
-| December 28 | Looks that are off, to film beside the default and vote on: The Hum's `-storyNewLooks all` ([HUM-16](MASTER_LIST.md#g1--chapter-one-the-hum)), the Dogfight's `-dogfightNewLooks all` ([DF-12](MASTER_LIST.md#g5--dogfight)) and the garden center trip's `SD_TOWN_FIXES=lenses,signs,wires` ([TD-09](MASTER_LIST.md#g3--town-drive)). They need no build of their own | Windows x64 (The Hum, Dogfight, Town Drive) | Waiting |
-| December 28 | Also off, to film beside the default and vote on: the Playground's brighter night, `-playgroundNewLooks night` ([PG-07](MASTER_LIST.md#g6--lukes-playground)). On the Lenovo in [prompt 19](astra/19-visual-uplift-on-the-lenovo.md) part C, step 5 | Windows x64 (Playground) | Waiting |
+| December 28 | Looks that are off. **Voted on real frames, and only missing a timed minute:** The Hum's `-storyNewLooks puddle,flames` ([HUM-16](MASTER_LIST.md#g1--chapter-one-the-hum)) and the garden center trip's `SD_TOWN_FIXES=lenses,wires` ([TD-09](MASTER_LIST.md#g3--town-drive)). **Still to film beside the default:** the tall sign up close (`SD_TOWN_FIXES=signs`) and the Dogfight's `-dogfightNewLooks earth,travel` over SALVO's Earth ([DF-12](MASTER_LIST.md#g5--dogfight)). They need no build of their own ([vote](../reports/2027-01-01-real-frames/README.md)) | Windows x64 (The Hum, Dogfight, Town Drive) | Waiting |
 | December 28 | [M10](MASTER_LIST.md#how-things-are-measured). Close-up photos of the four street props that are on, with [`street-photos`](../../tools/unity/cloud/README.md#compare-the-street-props), and new pictures of the sofa, sedan, van and fighter, whose bump maps were misread until now ([why](../reports/2026-12-28-screenshot-judge/README.md#bump-maps-were-read-as-colors)). The screenshot judge scores both. They need no build of their own | Windows x64 (Town Drive, Dogfight) and WebGL (First Contact) | Waiting |
 | December 28 | GRAVITY · [HUM-04](MASTER_LIST.md#g1--chapter-one-the-hum). In The Hum, heels lift when people turn and walk on, so their bodies dip much less. On the Lenovo in [prompt 20](astra/20-calm-hands-on-the-lenovo.md) | Windows x64 and WebGL (The Hum) | Waiting |
 | December 28 | DAYSTAR · [SD-171](../reports/2026-12-28-town-drive-defaults.md). Town Drive defaults, vehicle shadows and lane contrast. Lenovo Windows verified on Town `7f781ed9` and Story `1340023a`. | Town Drive and Story | Waiting for cloud |
@@ -64,6 +63,7 @@ Newest last. Keep each entry here until the log identifies the successful build 
 | December 30 | TRANSMIT · [SD-197](../reports/2026-12-30-oscar-helm/README.md). Tap R3 to change views, hold to speak and use R3 + B to cancel. A manual roll takes back the helm. | Windows x64 (Dogfight cockpit) | Waiting |
 | December 31 | RETROJET · [SD-197, DF-04](../reports/2026-12-31-oscar-retrojet/README.md). Full stop follows Oscar's drift with retro jets and brake audio. Orbital grazes keep sideways motion. | Windows x64 (Dogfight cockpit) | Waiting |
 | January 1 | PENDULUM · [HUM-04 and HUM-14](MASTER_LIST.md#g1--chapter-one-the-hum). In The Hum, the girls walk with their arms down, hands lie still and feet rest on edges. On the Lenovo in [prompt 20](astra/20-calm-hands-on-the-lenovo.md) | Windows x64 and WebGL (The Hum) | Waiting |
+| January 1 | MOONRISE · [PG-07](MASTER_LIST.md#g6--lukes-playground). Luke's Playground starts with the brighter night. The old one: `-playgroundOldLooks night` | Windows x64 (Playground) | Waiting |
 
 Already built, so not waiting: NEBULA steering and the ECHO sound mix (Windows #4, filmed) and QUASAR's walk meter (an outside-Unity tool). QUASAR's street props are now listed above, since four won their vote.
 
@@ -192,6 +192,7 @@ Paul asked on December 26: "Ok in the test lab when I watch it.. can you put a c
 | TRANSMIT | [Oscar controller and manual helm](../reports/2026-12-30-oscar-helm/README.md) (SD-197), December 30 | VELVET | Waiting |
 | ECHO | [Oscar private conversation and voice feedback](../reports/2026-12-30-oscar-echo/README.md) (SD-197), December 30. Developer panel is local only. | TRANSMIT | Waiting |
 | PENDULUM | [Arms that hang and hands that lie still in The Hum](../reports/2026-12-28-easy-arms/README.md) (HUM-04, HUM-14), January 1 | TRANSMIT | Waiting |
+| MOONRISE | [The brighter night in Luke's Playground, on after its vote](../reports/2027-01-01-real-frames/README.md) (PG-07), January 1 | TRANSMIT | Waiting |
 
 ## The before-and-after clip
 
@@ -208,91 +209,116 @@ Paul, December 27 (CONFIRMED, for every new clip):
 
 > Each time a new clip lands on lenovo/results under docs/reports/clips, pull frames from it, judge signs, lighting, materials and motion against real references and docs/plans/MASTER_LIST.md, and write the worst five fixes into docs/plans/quality-loop.md under the scene's name. Fix the ones that need no Unity, run the checks and merge to build/together. Never touch main.
 
-Worst first. A newer clip of the same scene replaces its list, and the log keeps what became of the old one. **On** and **Off** are fixes written and tested outside Unity, not yet seen in a player. The ones that are off wait to win a vote in a Windows player. Measurements, votes and sources are in the [December 28 review](../reports/2026-12-28-clip-review/README.md).
+Worst first, from the newest films on `lenovo/results` up to [`0248b287`](https://github.com/paulmalmquist/space_dragon/commit/0248b287a52c98243b26912222ec85068b2df166) (December 29). A newer clip of the same scene replaces its list, and the log keeps what became of the old one.
+
+- **On:** fixed and switched on.
+- **Off:** written and switched off. Each row says what it still needs.
+- **Asset:** needs a better model or picture, so it belongs to the [search for real-looking assets](../research/2026-12-31-real-looking-assets.md) that Paul put first on December 31.
+- **Held:** can be fixed in code. Not started, because of that same pause.
+
+Votes, measurements and links to every film are in the [January 1 review](../reports/2027-01-01-real-frames/README.md). The sources for what's real are in the [December 28 review](../reports/2026-12-28-clip-review/README.md#references).
 
 ### The Hum
 
-[SKYLIGHT `92ee223`](https://github.com/paulmalmquist/space_dragon/tree/lenovo/results/docs/reports/clips/2026-12-28T04-21-57-220Z-SKYLIGHT-Unity-Windows-92ee223002a9-the-hum-60fps), 2:59.
+[KINSHIP](https://github.com/paulmalmquist/space_dragon/tree/lenovo/results/docs/reports/clips/2026-12-29-KINSHIP), four films, with the flight from [LAGOON](https://github.com/paulmalmquist/space_dragon/tree/lenovo/results/docs/reports/clips/2026-12-28T19-47-23-028Z-LAGOON-Unity-Windows-3df10fe707d5-the-hum-60fps) and the rooms from [HOMECOMING](https://github.com/paulmalmquist/space_dragon/tree/lenovo/results/docs/reports/clips/2026-12-29-HOMECOMING).
 
 | | What's wrong, and when | What's real | The fix |
 | --- | --- | --- | --- |
-| 1 | Lyla's blocks float ahead of her hand, 0:05 to 0:17 | A hand closes on a block, then moves it | **On.** She picks up each block, holds it, and lets go once it's down. The gaps were 15 to 33 cm wide, and now there are none ([HUM-14](MASTER_LIST.md#g1--chapter-one-the-hum)) |
-| 2 | Held hands drift apart or sink into each other, 0:48 to 0:58 | Fingers wrap around the other hand | **On.** No gaps, and fingers sink in about 5 mm instead of 17 |
-| 3 | Heads are cut off at 0:33, and Dad has no head at 2:42 | Films frame people by their eyes | **On.** The camera tilts or widens to keep eyes in the picture ([HUM-15](MASTER_LIST.md#g1--chapter-one-the-hum)) |
-| 4 | Palm shadows print sharp stripes on clothes and on Lyla's face, 0:30 to 1:06 | The moon is half a degree wide, so a leaf 12 m up has an edge about 11 cm soft | **Off.** `-storyNewLooks moon` ([HUM-16](MASTER_LIST.md#g1--chapter-one-the-hum)) |
-| 5 | The pink puddle ends in zigzags, 1:33 to 2:36. Boot flames have square ends, 2:00 to 2:03 | Thick liquid has a rounded edge that catches the light. Flames narrow and fade out | **Off.** `-storyNewLooks puddle,flames` |
+| 1 | The hologram's wing covers Maria's and Dad's faces, suit-up film 1:08 to 1:15. Its card covers Lyla | Nothing floats in front of the person a shot is about | **Held.** Turn the hologram or move the camera (`Unfold` in `StoryNight.Pod.cs`) |
+| 2 | The dining chairs and orange cushions have holes you can see through, and night sky shows along the ceiling, room tour 0:17 to 0:24 | Furniture is solid, and ceilings meet walls | The story thread's. [Likely cause, and a fix to try](../reports/2027-01-01-real-frames/README.md#for-others) |
+| 3 | The puddle is a flat pink cutout with zigzag edges, suit-up film 0:53 to 1:10. Boot flames have square ends, LAGOON 2:00 to 2:03 | Thick liquid has a rounded edge that catches the light. Flames narrow and fade out | **Off.** `-storyNewLooks puddle,flames`. Both won every moment on real frames. Only their frame time is missing ([HUM-16](MASTER_LIST.md#g1--chapter-one-the-hum)) |
+| 4 | Skin and hair look painted, and the suits' light strips break into dots, suit-up film 0:10 to 1:18 | Skin has pores, hair has strands, and a light strip is one clean line | [VELVET](../reports/2026-12-29-velvet/README.md)'s new skin and hair are **on** and came after this film. The strips are an **asset** problem |
+| 5 | Palm shadows print sharp stripes on the deck and the wall, suit-up film 0:53 | The moon is half a degree wide, so a leaf 12 m up has an edge about 11 cm soft | **Off.** `-storyNewLooks moon` didn't win. It clears people's faces but flattens the ground. A better one is held |
 
-Next in line: from the air, the town is flat white roofs, 2:06 to 2:33. It needs new art and the Lenovo ([VIS-05](MASTER_LIST.md#g14--the-look-across-scenes)). Luke also waves his arms through the whole countdown.
+Next in line: button prompts sit on people's heads (suit-up film 0:05 and 0:17), the house's outside walls are blotchy, and from the air the town is plain houses with flat white windows ([VIS-05](MASTER_LIST.md#g14--the-look-across-scenes)).
+
+Fixed, and now seen in a player: Lyla's blocks stay in her hand, held hands hold, and the camera keeps people's faces in the picture.
 
 ### Dogfight
 
-[STARDUST beside SUNBEAM `ea3c2e5`](https://github.com/paulmalmquist/space_dragon/tree/lenovo/results/docs/reports/clips/2026-12-28-stardust-to-sunbeam), 30 s.
+[KLAXON](https://github.com/paulmalmquist/space_dragon/tree/lenovo/results/docs/reports/clips/2026-12-29-KLAXON-71492b1), with the fight at 0:12 to 0:33, and [SALVO](https://github.com/paulmalmquist/space_dragon/tree/lenovo/results/docs/reports/clips/2026-12-29-SALVO-b5f805f), 50 s.
 
 | | What's wrong, and when | What's real | The fix |
 | --- | --- | --- | --- |
-| 1 | The dragon is almost black, 0:08 to 0:12 and 0:20 to 0:29 | The sunlit Earth lights whatever faces it | **Off.** `-dogfightNewLooks earth`. In sketches, the part too dark to see falls from 37% to 23%, and from 54% to 35% in climbs ([DF-12](MASTER_LIST.md#g5--dogfight)) |
-| 2 | The Earth is dark and has no air | Blue haze thickens toward a thin, bright horizon | **Off,** in the same look. Up close the ground stays blurry until it has sharper pictures |
-| 3 | The ground never moves below, however fast the dragon flies | It passes at the ship's own speed | **Off.** `-dogfightNewLooks travel` |
-| 4 | The HUD's text is small and dim | Numbers you can read at a glance | The Lenovo's. Codex's branch is already changing this file |
-| 5 | Enemies are specks in orange boxes, against purple clouds | Space is close to black, with a real band of stars | [Prompt 19](astra/19-visual-uplift-on-the-lenovo.md) part E has the star map |
+| 1 | The dragon all but disappears against black space, KLAXON 0:18 to 0:32 and SALVO 0:30 to 0:50. Only orange lines and blue flames are left | The sun still draws a bright edge, and the Earth lights whatever faces it | **Off.** `-dogfightNewLooks earth` lights it from below. It was tuned for the old Earth, so film it over SALVO's before a vote ([DF-12](MASTER_LIST.md#g5--dogfight)) |
+| 2 | Enemies are specks inside boxes, KLAXON 0:13 to 0:31 | Each kind has its own shape from far away | Clearer outlines at 200 m ([DF-30](MASTER_LIST.md#g5--dogfight)) |
+| 3 | The HUD's text is small and dim, and "Development Build" covers a corner | Numbers you can read at a glance | The Lenovo's, in the HUD file |
+| 4 | The ground stands still. The same coast is below at SALVO 0:16 and 0:18. Up close, clouds and desert are smears | It passes at the ship's own speed and stays sharp | **Off.** `-dogfightNewLooks travel` moves it. Sharper pictures are DF-30's |
+| 5 | Engine flames are hard cones with a dark blue outline, and the laser beams bend near the muzzle, SALVO 0:12 | Flames are brightest at the nozzle and fade out. Beams are straight | **Held** |
 
-Motion: no repeated frames, and the fastest pan is 1.33 picture widths a second. At 0:20 the camera changes speed about twice as sharply as in any METEOR clip.
+Smaller: a white ball glows beside the tail, KLAXON 0:18 to 0:31. I couldn't find what draws it.
+
+Better since the last list: the Earth is bright, with coasts, blue sea and air, and streaks of color have replaced the purple clouds.
 
 ### Boarding
 
-[TETHER `ad37523`](https://github.com/paulmalmquist/space_dragon/tree/lenovo/results/docs/reports/clips/2026-12-28-tether-boarding-ad37523), 36 s.
+[Luke and the racer](https://github.com/paulmalmquist/space_dragon/tree/lenovo/results/docs/reports/clips/2026-12-28-quicksilver-98c6fbf) from QUICKSILVER, 24 s, and [the suit's flight](https://github.com/paulmalmquist/space_dragon/tree/lenovo/results/docs/reports/clips/2026-12-28-close-flight-4d57dff) from PALMETTO, 20 s.
 
 | | What's wrong, and when | What's real | The fix |
 | --- | --- | --- | --- |
-| 1 | The suit flies past the hatch. The dragon then sweeps across the picture and hides it, 0:21 and 0:33 | You slow down before you arrive | **On.** It stops at the hatch instead of 9 m beyond it, and reaches the enemy at 2 m/s instead of 43. The view turns away from the enemy at about 100° a second instead of 360 ([DF-16](MASTER_LIST.md#g5--dogfight)) |
-| 2 | The way home is a still picture for 177 frames, 72 of them in a row from 0:19 | The ground passes below | **Off.** `-dogfightNewLooks travel` should fix it. Not filmed yet |
-| 3 | The enemy is a smooth black egg with a flat yellow disc for an engine | Panel lines, vents and worn edges | A better model won its vote and is still off ([DF-08](MASTER_LIST.md#g5--dogfight)). Try `SD_NIGHT_MODELS=1` |
-| 4 | The crew member has a plain white ball for a helmet, and the aiming cross covers them | A real helmet, and nothing drawn on top | The five helmets wait for Paul ([HEL-01 to HEL-03](MASTER_LIST.md#g13--helmets)). The cross is in the HUD file Codex's branch is changing |
-| 5 | The break-up throws sparks like planks and a flat orange ring, 0:16 | Sparks are thin, bright streaks | **Off.** `-dogfightNewLooks breakup` |
+| 1 | On the way home Luke hangs in one pose in one spot while the panel says 24 m/s, 0:15 to 0:20 | The ground passes, and arms and legs keep correcting | **Off.** `-dogfightNewLooks travel` moves the ground. His pose is held |
+| 2 | Nobody sees him climb in. At 0:20 the ship's panel is back while he still floats ahead of the dragon | He reaches the hatch and goes in | **On** since this film: [BEARING](../reports/2026-12-29-hatch-view/README.md) keeps him and the open hatch in view. Not seen in a player yet ([DF-16](MASTER_LIST.md#g5--dogfight)) |
+| 3 | The helmet is a plain shiny ball, red for Luke and pink in the suit's flight, where a gap shows at the neck, 0:04 | A visor, a rim and a sealed collar | **Asset.** The five helmets wait for Paul ([HEL-01 to HEL-03](MASTER_LIST.md#g13--helmets)) |
+| 4 | Up close the racer is smooth gray lumps with flat ovals, 0:11 to 0:13. The large enemy is a bumpy dark egg with plain orange tubes, suit's flight 0:05 and 0:08 | Panel lines, vents and worn edges | **Asset** ([DF-08, DF-30](MASTER_LIST.md#g5--dogfight)) |
+| 5 | He flies upright like a stiff doll at 120 to 166 m/s, 0:05 to 0:09 | The body lies into the flight, arms back | **Held** |
 
-Still there after the fix: the dragon hides the suit for about 0.7 s as it climbs in.
+Fixed, and now seen in a player: the suit stops at the hatch, and it's big enough to follow.
 
 ### Town Drive: the garden center
 
-[STARDUST `2942936`](https://github.com/paulmalmquist/space_dragon/tree/lenovo/results/docs/reports/clips/2026-12-28T02-22-15-962Z-STARDUST-Unity-Windows-29429360f692-town-drive-60fps), 2:57, on the original map.
+[RIPPLE](https://github.com/paulmalmquist/space_dragon/tree/lenovo/results/docs/reports/clips/2026-12-28T18-59-57-696Z-RIPPLE-Unity-Windows-7ada7ec950d4-town-drive-60fps), 2:57, on the original map.
 
 | | What's wrong, and when | What's real | The fix |
 | --- | --- | --- | --- |
-| 1 | Red lights are hard to see, 0:44 to 0:50. Each is a 13 cm dot | A signal lens is 8 or 12 inches wide (20 or 30 cm) | **Off.** `SD_TOWN_FIXES=lenses` puts a whole 30 cm lens on the front. All except the tip of the old one was buried in the housing ([TD-09](MASTER_LIST.md#g3--town-drive)) |
-| 2 | The tall sign's back is blank and black, 2:06 to 2:30, and all the store's letters have cut corners | Smooth letters on both sides | **Off.** `SD_TOWN_FIXES=signs` paints the back and bends the letters |
-| 3 | The road, the trees and the inside of the garden center are nearly black under a dark blue sky | Dry asphalt is gray in the afternoon, and shade still shows detail | [Prompt 19](astra/19-visual-uplift-on-the-lenovo.md) parts A and C ([VIS-01, VIS-03](MASTER_LIST.md#g14--the-look-across-scenes)) |
-| 4 | Parked cars are boxes with flat windows | Curved bodies, and glass you can see through | Three better models won their vote and are off ([TD-08](MASTER_LIST.md#g3--town-drive)) |
-| 5 | Overhead wires are bright white, 0:44 to 0:50 | Dark lines against the sky | **Off** here, on for the mapped streets. `SD_TOWN_FIXES=wires` ([TD-24](MASTER_LIST.md#g3--town-drive)) |
+| 1 | Red lights look unlit, with a pinhead of red in a black box, 0:48 | A signal lens is 8 or 12 inches wide (20 or 30 cm) | **Off.** `SD_TOWN_FIXES=lenses` won every moment on real frames. Only its frame time is missing ([TD-09](MASTER_LIST.md#g3--town-drive)) |
+| 2 | Parked cars are plain boxes with flat squares for lights, 1:12, 2:10 and 2:30 | Curved bodies, and glass you can see through | **Asset** ([TD-08, TD-28](MASTER_LIST.md#g3--town-drive)) |
+| 3 | The store's pillars, walls and inside are nearly black beside the bright lot, 1:20, 1:58 and 2:04 | Shade still shows detail | [Prompt 19](astra/19-visual-uplift-on-the-lenovo.md) parts A and C ([VIS-01, VIS-03](MASTER_LIST.md#g14--the-look-across-scenes)) |
+| 4 | The big limbs of the shade trees shine like metal, 0:33, 0:48, 2:40 and 2:52 | Bark is rough and dull | The Lenovo's. [What it isn't, and what's left to check](../reports/2027-01-01-real-frames/README.md#for-others) |
+| 5 | The tall sign's back is a blank black board, 2:04 to 2:30 | Signs are painted on both sides | **Off.** `SD_TOWN_FIXES=signs`. It needs a stop beside the sign before a vote |
 
-The new mailbox, bin and street light sit well on the street but are hard to notice from the van.
+Smaller: the overhead wires are bright white, 0:42 to 0:48. Thin dark ones (`wires`) are off, won every moment and only need their frame time. The dash says P at 33 mph. Plants have big flat folded leaves, 1:32.
 
 ### Town Drive: the afternoon
 
-[SKYLIGHT `39d5300`](https://github.com/paulmalmquist/space_dragon/tree/lenovo/results/docs/reports/clips/2026-12-28T03-56-31-060Z-SKYLIGHT-Unity-Windows-39d530063f35-town-afternoon-60fps), 2:45, on the mapped streets.
+[RIPPLE](https://github.com/paulmalmquist/space_dragon/tree/lenovo/results/docs/reports/clips/2026-12-28T19-10-58-637Z-RIPPLE-Unity-Windows-7ada7ec950d4-town-afternoon-60fps), 2:45, on the mapped streets.
 
 | | What's wrong, and when | What's real | The fix |
 | --- | --- | --- | --- |
-| 1 | Long rows of the same tan box | Tile roofs, porches, shutters and palms | 18 Florida houses are built and off ([TD-25, TD-26](MASTER_LIST.md#g3--town-drive)). The Lenovo switches them on with [prompt 19](astra/19-visual-uplift-on-the-lenovo.md) parts G and H |
-| 2 | Flat green ground with a hard edge, and hardly any trees | Worn verges, leaves, cracks and shade | [VIS-02](MASTER_LIST.md#g14--the-look-across-scenes), prompt 19 |
-| 3 | The light is flat and the road is blue | Warm sun, blue shade, gray road | [VIS-01, VIS-03](MASTER_LIST.md#g14--the-look-across-scenes), prompt 19 parts A and C |
-| 4 | People look like balloons | Clothed adults and children | Needs figures. Generic ones only, never a likeness |
-| 5 | The dash says P at 27 mph (1:57), and its needles never move | D while driving, and needles that follow the van | The gear letter's fix is written and off (`SD_TOWN_FIXES=1`, [TD-09](MASTER_LIST.md#g3--town-drive)). The needles are the Lenovo's |
+| 1 | People are white balls with caps and button eyes, 0:47, 1:18 and 1:52 | Clothed adults and children | **Asset.** Generic figures only, never a likeness |
+| 2 | Long rows of the same tan box, 0:40, 1:02 and 2:30 | Tile roofs, porches, shutters and palms | **Off.** Florida houses are built ([TD-25, TD-26](MASTER_LIST.md#g3--town-drive)). Better ones are part of the asset search |
+| 3 | Flat, empty green ground with almost no trees, and roads with straight edges and no curbs, 0:40 to 2:30 | Curbs, worn verges, leaves, cracks and shade | **Asset** ([VIS-02](MASTER_LIST.md#g14--the-look-across-scenes)) |
+| 4 | The helper floats above the ground, 0:47 and 1:17, and the shopping bags float ahead with no hands on them | Feet press on the ground, and hands hold the bags | **Held.** By my calculation each stride keeps both feet about 6 cm up (`Figure.Pose` in `TownDriveAfternoonView.cs`) |
+| 5 | The dash says P the whole way | D while driving | **Off.** `SD_TOWN_FIXES=1`, not voted on ([TD-09](MASTER_LIST.md#g3--town-drive)) |
 
-Smaller: shop fronts are flat. The van's left mirror shows a flat blue panel. The minivan is protected, so that one is Paul's call.
+Smaller: bushes are smooth green domes, and the last driveway stops short of the road, 2:42.
 
 ### Luke's Playground
 
-[TETHER `ad37523`](https://github.com/paulmalmquist/space_dragon/tree/lenovo/results/docs/reports/clips/2026-12-28-tether-playground-ad37523), 60 s.
+[DAYSTAR](https://github.com/paulmalmquist/space_dragon/tree/lenovo/results/docs/reports/clips/2026-12-28-playground-3bbf18f7bd82), 60 s, and [both nights side by side](https://github.com/paulmalmquist/space_dragon/tree/lenovo/results/docs/reports/clips/2026-12-28-daystar-night-3bbf18f).
 
 | | What's wrong, and when | What's real | The fix |
 | --- | --- | --- | --- |
-| 1 | Too dark. 29% of the picture is nearly black at 0:05, 50% at 0:24 and 55% at 0:30, and Luke is almost a silhouette by the lake | Films light a night so you can still see people and the ground | **Off:** a [brighter night](../reports/2026-12-28-playground-night/README.md), `-playgroundNewLooks night`. It won 10 of 10 on sketches |
-| 2 | One wall and the white screen are burned out beside all that dark, 0:03 to 0:09 | Lamps fade with distance | **Off:** the same switch |
-| 3 | The lake is a flat black sheet with a hard line at the horizon | Water mirrors the sky and softens far away | **Off:** the same switch gives it a wooded far shore and a blue surface. Ripples and mirrored lights need the Lenovo |
-| 4 | The dock is one flat brown plank with a hard shine | Boards with gaps, grain and worn edges | Needs new art |
-| 5 | Houses are flat boxes with glowing windows | Trim, roof tile and rooms behind the glass | [VIS-05](MASTER_LIST.md#g14--the-look-across-scenes) |
+| 1 | Too dark, above all by the lake and on the dock, 0:14 to 0:45. One wall is burned out, 0:05 | Films light a night so you can still see people and the ground | **On** since January 1: the brighter night won every moment. The nearly black part falls from 37% to 22%. The water by the dock and the tree trunks are still black ([PG-07](MASTER_LIST.md#g6--lukes-playground)) |
+| 2 | The dock is one big tabletop, and its light changes along a ruled line, 0:37 | Boards with gaps, grain and worn edges | **Asset.** I don't know yet what draws the line |
+| 3 | Houses, walls and the fence are plain slabs with glowing windows | Trim, roof tile and rooms behind the glass | **Asset** ([VIS-05](MASTER_LIST.md#g14--the-look-across-scenes)) |
+| 4 | The moon's reflection is a round white blob at the shore, 0:18 | A long, broken streak toward you | The Lenovo's. The water needs small waves |
+| 5 | Practice sparks are flat diamonds that burn out to white up close, 0:21 | A small bright core with a soft glow | **Held** |
 
-Better since the last film: Luke's arms now swing in front of him with bent elbows when he runs ([PG-06](MASTER_LIST.md#g6--lukes-playground)).
+Smaller: a wall fills half the picture, 0:12. A hard line splits the colors on Luke's back, 0:30.
+
+### Launch and Orbit
+
+[Launch](https://github.com/paulmalmquist/space_dragon/tree/lenovo/results/docs/reports/clips/2026-12-28-daystar-launch-3bbf18f), 25 s with two takes, and [Orbit](https://github.com/paulmalmquist/space_dragon/tree/lenovo/results/docs/reports/clips/2026-12-28-daystar-orbit-3bbf18f), 64 s, both from DAYSTAR. This is their first list ([LO-06](MASTER_LIST.md#g4--launch-and-orbit)).
+
+| | What's wrong, and when | What's real | The fix |
+| --- | --- | --- | --- |
+| 1 | The planet has corners and is one flat blue, launch 0:05 to 0:13 and all of orbit | A smooth curve with land, sea, cloud and a thin blue line of air | **Held.** It's Unity's plain ball, painted blue (`LaunchLabProject.cs`). The Dogfight's Earth could take its place |
+| 2 | The pad and the dragon are nearly black, 0:00 to 0:03 and 0:13 to 0:16. About half the ground can't be seen | A launch pad at night is floodlit | **Held.** Light the pad |
+| 3 | The recorded climb doesn't match the live scene around it. It shows a flat green floor under a navy sky, 0:16 to 0:23, and then the picture jumps to black space | One sky, blue at the ground and black at the top | **Held.** Record the climb again after rows 1 and 2 |
+| 4 | The pad is a bare gray square with three black posts, and its edge hangs among the stars, 0:04 to 0:05 | A pad stands in a place, with a horizon | **Asset** |
+| 5 | Clouds are big smears, 0:06 to 0:08 and 0:18 to 0:21 | Clouds have edges and depth | **Asset** |
+
+Motion: neither film repeats a frame.
 
 ## Backlog, Day 1 to Day 2 route first
 
@@ -602,3 +628,27 @@ Checks outside Unity: 65 of 65 walking, camera and hand checks (11 new) and ever
 - One planted foot slides 2.7 cm, where 2 is the limit. In the air, Maria's and Luna's joined hands sink up to 18 mm into each other, where 8 is the limit.
 
 `tools/unity/walk-meter/run.sh` shows them all in two minutes, without Unity.
+
+**MOONRISE · January 1, 2027 UTC · SD-170 · PG-07, HUM-16, TD-09 and LO-06 · Looks voted on in the real game.** The Lenovo's DAYSTAR films showed my switched-off looks beside today's for the first time. Two fresh judges compared six of them blind, 28 pairs twice each, by a rule written down beforehand ([report](../reports/2027-01-01-real-frames/README.md)).
+
+- **On: the Playground's brighter night** (PG-07), 6 of 6 moments with both judges. Nearly black falls from 36.6% of the minute to 21.5%. The Lenovo measured the same frame time, 4.05 against 4.04 ms. Old way: `-playgroundOldLooks night`. The web player keeps the old night, because nobody has timed the new one there.
+- **Won, and still off until the Lenovo times them:** the whole red lights and dark wires on the garden center trip (3 of 3 each), and The Hum's puddle (4 of 4) and boot flames (3 of 3).
+- **Didn't win:** The Hum's softer moonlight. One judge preferred today's ground at one moment, in both rounds.
+- **About the DR-02 entry above:** it ranked the signs, lenses and wires as needing a close stop first. The lights and wires were judged on enlarged cuts of the film instead, so their vote says which looks more real, not how much a player notices. The tall sign does still need the stop.
+
+**Scene reviews.** All seven lists are new, from the films up to **`0248b287`** on `lenovo/results`. What became of the old rows:
+
+| Scene | Fixed, and seen in a player | Written, still off | Still there |
+| --- | --- | --- | --- |
+| The Hum | Floating blocks, drifting hands, faces cut off | Palm stripes, puddle and flames | |
+| Dogfight | The dark, blurry Earth and the purple clouds (SALVO) | The passing ground, and light on the dark dragon | Specks for enemies, small dim text |
+| Boarding | The overshoot at the hatch | Break-up planks, and the passing ground on the still ride home | The egg-shaped enemy, the ball helmet |
+| Garden center | | Red lights, wires, the tall sign's back | The nearly black store, the box cars |
+| Afternoon | | | All five |
+| Playground | The dark, the burned wall and the lake's hard edge, on from today | | The flat dock, the flat houses |
+
+Launch and Orbit have their first list and a new part, LO-06, at gap 6. The pad's ground is 49 to 62% nearly black, which answers the question in the DR-02 entry.
+
+**Nothing new is started from these lists.** Paul put the search for real-looking assets first on December 31 ([SD-198](../research/2026-12-31-real-looking-assets.md)). Rows marked **Asset** are for that search. Two findings for others are in the report: why The Hum's furniture probably has holes, and what the shiny shade trees aren't.
+
+Checks outside Unity: 8 of 8 night checks and every other step of the `foundation` and `unity-csharp` jobs. NOT TESTED in Unity: a player that starts with the new night on, and frame times for the four winners that wait. No cloud build, no downloads, no new assets or licenses. Unity half: [prompt 19](astra/19-visual-uplift-on-the-lenovo.md) parts C and E, [prompt 20](astra/20-calm-hands-on-the-lenovo.md) step 6.

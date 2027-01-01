@@ -52,8 +52,8 @@ namespace SpaceDragon.Playground.Tests
 
             Paint = Renderers.Select(one => one.sharedMaterial).Distinct().ToDictionary(one => one, one => one.Colors["_BaseColor"]);
             LampsBefore = Lamps.ToDictionary(one => one.gameObject.name, one => (one.intensity, one.range, one.transform.position));
-            PlaygroundNight.Enabled = night;
-            try { PlaygroundNight.Begin(); } finally { PlaygroundNight.Enabled = false; GameObject.All = null; }
+            bool usual = PlaygroundNight.Enabled; PlaygroundNight.Enabled = night;
+            try { PlaygroundNight.Begin(); } finally { PlaygroundNight.Enabled = usual; GameObject.All = null; }
         }
 
         public IEnumerable<MeshRenderer> Renderers => All.Select(one => one.GetComponent<MeshRenderer>()).Where(one => one != null && one.sharedMaterial != null);
