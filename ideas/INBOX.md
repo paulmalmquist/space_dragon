@@ -10,6 +10,18 @@ Write below in whatever order it occurs to you. Plain text is enough. You can al
 
 ## New thoughts
 
+### January 1, 2027 · A normal day, and an emergency (SD-202)
+
+Paul, the space-dragon channel, 11:36 AM ET:
+
+> We’re going to have dad walk down the stairs after a moment coding on the computer to take somewhat of a mental snapshot of his family in the living room/tv room, do something innocuous (maybe a short tutorial command like open the fridge) and then the sos arrives. It should read more like an emergency rather than a cute curiosity. He investigates first , then Luke might escape into see if out of curiosity and Maria runs out to protect which triggers her suit. We would just need to trigger the girls suits. This can breathe to give to player an opportunity to acquaint
+
+And at 11:43 AM ET:
+
+> Rocket launch part can go away. I think the mental portrait of a normal day is what I’m after
+
+Routed to the [decision](../docs/decisions/2027-01-01-a-normal-day-and-an-emergency.md), the [prologue](../docs/story/storybook/CH00_BEFORE_THE_HUM.md), [chapter 1](../docs/story/storybook/CH01_THE_HUM.md) and the [Day 1 script](../docs/story/scripts/A1-00R_THE_HUM_DAY_1_REVISED.md). Two suit triggers for the girls are drafted, with one alternative each. Nothing is voiced or built.
+
 ### January 1, 2027 · Dad at home and no boxes (SD-201)
 
 Paul, the space-dragon channel, 11:11 AM ET, answering what should hurt most in Maria's afternoon:

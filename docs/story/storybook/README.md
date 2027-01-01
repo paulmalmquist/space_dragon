@@ -26,7 +26,7 @@ Each chapter is a piece of the story, written to be read straight through (or al
 | # | Chapter | Leads | Where | Status |
 | --- | --- | --- | --- | --- |
 | 0 | [Before the Hum](CH00_BEFORE_THE_HUM.md) | **Maria** | Errands, the two schools, home | PROPOSED draft (SD-200), waits for Paul's read |
-| 1 | [The Hum](CH01_THE_HUM.md) | Everyone (Lyla's scan) | Home and the backyard | Written |
+| 1 | [The Hum](CH01_THE_HUM.md) | **Paul**, then everyone | Home and the backyard | PROPOSED rewrite (SD-202), waits for Paul's read |
 | 2 | [The Passenger](CH02_THE_PASSENGER.md) | **Maria** | The neighborhood grocery | Written; **first mission** (SD-129) |
 | 3 | [Space Blocks](CH03_SPACE_BLOCKS.md) | **Luna** | The preschool | Written |
 | 4 | [Rooftop Stars](CH04_ROOFTOP_STARS.md) | **Luke** | Luke's school, outside | Written |

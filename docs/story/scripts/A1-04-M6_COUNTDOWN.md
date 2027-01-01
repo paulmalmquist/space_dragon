@@ -11,11 +11,11 @@
 | Featured | **Paul**, then **everyone** |
 | Verb | **Test / launch** |
 | Component | `component_propulsion` |
-| Learning | None graded. An optional countdown is participation only, like the opening. |
+| Learning | None graded. An optional countdown is participation only. |
 | Boss | **Armored Alligator**, the first full five-suit set piece |
 | Unlocks | The **Five Together** chain alley-oop |
 | Home change | The dragon's **body stands complete**, and then it doesn't wake |
-| Callback | The opening's countdown froze at T-minus 3. This one reaches **zero**. |
+| Callback | On the first night, the lights went out just before the loudest noise they'd ever heard. At "three" everybody remembers, and nothing goes out. *(SD-202: the opening has no countdown anymore.)* |
 
 ---
 
@@ -59,9 +59,7 @@ At the stand, the Propulsion Module is clamped into the old fittings, **half-fir
 
 **[CINE]** The TEST DIRECTOR (on a fictional radio): "Ready for count. On your call, Paul."
 
-> PAUL: "Everybody count."
->
-> LUKE (a flicker of memory): "Like the night it started."
+> LUKE: "Everybody count!"
 
 **[PLAY, optional, never recorded]** Count down with the family: T-minus 10… The player taps Action on each number for a cheer.
 
@@ -69,7 +67,7 @@ At the stand, the Propulsion Module is clamped into the old fittings, **half-fir
 
 > FAMILY: "…five, four, **three**—"
 
-**[MUSIC]** A beat of silence at "three". This is where the opening froze. Then—
+**[MUSIC]** A beat of silence at "three", while everybody looks at the lights. Then—
 
 > FAMILY: "—two, one… **ZERO!**"
 

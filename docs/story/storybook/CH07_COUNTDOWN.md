@@ -96,7 +96,7 @@ Paul looked at Luke. "You want to call it?"
 
 Luke had never wanted anything more. He took a breath.
 
-"Everybody count," he said. Then, smaller, almost to himself: "Like the night it started."
+"Everybody count," he said. It came out as a squeak, and nobody minded.
 
 "T-minus ten," said the radio.
 
@@ -104,9 +104,9 @@ They counted. Back home, Maria and the girls counted too, and the passenger humm
 
 "Six… five… four… *three*—"
 
-At three, everybody stopped breathing a little. That was where it had frozen, that first night: the numbers stuck on the screen, the hum coming through the static.
+At three, everybody stopped breathing a little. The last time anything had been this big and this loud, the lights had gone out first.
 
-Nothing froze.
+Nothing went out.
 
 "—two… one… *ZERO!*"
 
@@ -199,11 +199,11 @@ The neighbor across the street was standing on her porch with her arms crossed.
 | **Where** | A fictional rocket test site with no real company, logo, vehicle or procedures: a visitor area and an old retired stand out on the flats. The flats are open to drive around; the stand is the guided path. |
 | **Who knows where to look** | **Paul.** It's his work. He shows Luke his desk window, his lunch table and the bunker, and he knows the old stand from his first year: which ladder is safe and which valve always sticks. Then **the test sequence**, one simple station at a time in any order: Paul **Knit Repairs** the fuel line, Luke climbs and **Tethers** the nozzle guide, Paul's **Repulsor Grip** turns the stuck valve, and Lyla confirms "all green" from the planning station. Then everyone counts down from the bunker. The countdown **holds** whenever someone needs it, so it can't fail. |
 | **Also** | **The test buggy:** a short, assisted drive along a dirt track, with no timer and no reading while driving. Luke steers. |
-| **Learning stop** | The countdown, 10 to 0. It's participation only and ungraded, like the opening. This time it reaches zero. |
+| **Learning stop** | The countdown, 10 to 0. It's participation only and ungraded. It reaches zero. |
 | **Obstacles** | **Armored Alligator** (Act I's one big set piece, Elite). A slow tail wag telegraphs a long straight charge. Luke's own **Tether** loops the tail to the stand so it spins into the dune, **Stunned**. Its plates part, and Luke swings up on his own line and pins them open. Paul's **Dragon Punch** on the core powers it down. Each beat is one person's own move. Phase progress is saved. It rolls onto its back and paddles. |
 | **Teaches** | The engine; the buggy; the countdown. Alley-oops, and the PROPOSED **Three Together** chain, come later, in Act II ([SD-139](../../decisions/2026-12-20-act-i-places-to-remember.md)). |
 | **Install 6** | The dragon's body stands complete over the house, with six notes, and stops one short. Its eyes go dark. The Core points across the street. |
-| **Shared moment** | Take-your-kid-to-work day, and Luke calling the countdown that finally reaches zero. "You're leading this one. I'm coming with *you*." See [family arcs](../FAMILY_ARCS.md). |
+| **Shared moment** | Take-your-kid-to-work day, and Luke calling the countdown, all the way to zero. "You're leading this one. I'm coming with *you*." See [family arcs](../FAMILY_ARCS.md). |
 | **Place to remember** | Dad's work (SD-139): his desk window with the blinds halfway down, the lunch table with the umbrella that doesn't open, the visitor center's model rockets, the bunker window, and the old stand from his first year. |
 | **Keepsake** | Luke's face at the bunker window at zero. It returns in the ending's flip-book. |
 | **Script** | [Mission 6: Countdown](../scripts/A1-04-M6_COUNTDOWN.md) |

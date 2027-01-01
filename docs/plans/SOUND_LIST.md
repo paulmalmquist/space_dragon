@@ -195,6 +195,9 @@ Paul, December 29: on landing "It needs to shake and make a loud boom noise". No
 
 | Cue (proposed name) | When | Design | Made | Grade |
 | --- | --- | --- | --- | --- |
+| `call` (SD-202; replaces `signal`) | The SOS, from every speaker in the house, then alone in the yard | The hum inside static, and in it one voice calling, in distress and running out, with no words in any language. Each speaker has its own place and size (TV, phone, toy piano, the computer upstairs). It stops mid-word. The yard version is one small voice, weaker each time | Not made | — |
+| `powerout` (SD-202) | The lights go | The fridge's hum and the room tone stop dead, and only the kitchen clock is left | Not made | — |
+| `podloose` (SD-202) | The thing gets loose in the yard | A screaming jet that swoops and doubles back like a let-go balloon, a thump on Maria's shield, a long goo skid as it spins down | Not made | — |
 | `boom` (replaces `whump` in scene 1) | The pod hits the yard | Layered, about 2.5 s: 0.9 s of rushing air growing overhead (today's `streak`), a 60 ms gap, then the hit: a sub thump at 35 to 60 Hz, a dirt-and-sod crack with energy at 1 to 3 kHz so it still reads on the Lenovo's small speakers, a short low rumble tail, then dirt pattering down. Peak at −1 dBTP, about 10 dB louder than anything before it in the chapter; the music is already cut at the signal | Not made | — |
 | `houseshake` | Under the boom, 1.5 s | The window buzzing in its frame, a hanging lamp chain, glasses ticking in a cabinet, a creak in the roof, starting 40 ms after the hit and settling | Not made | — |
 | `toyfall`, `framedrop` | Toys rattle off a shelf and a picture frame drops | A few small wooden and plastic toys and a light frame on a hard floor, one take each, timed to the animation | Not made | — |
@@ -202,7 +205,7 @@ Paul, December 29: on landing "It needs to shake and make a loud boom noise". No
 | `alarm_far`, `dogs_far` | After the boom, through the walls | A car alarm three houses away, low-passed through the wall, stopping after about 8 s; one dog barking, then another farther off | Not made | — |
 | `sprinkler_burst`, `valve` | Dad in the yard | A burst sprinkler line hissing as a little fountain, and a metal valve turning, the fountain sinking to a dribble | Not made | — |
 | Neighbor on the phone | Beat 5 | One stock voice from the voice workshop, muffled behind a fence two houses down | Not made | — |
-| `core_voice` | The Core's first words ("Help." "Pieces." "Stay back." "Stay together." "Pieces return. Calling stops.") | Stage 1 of [his voice](../decisions/2026-12-28-the-dragon-family-size-and-freedom.md#his-voice-cold-then-warm-sd-179): flat, careful, word by word, the Core's hum under it; each word sounding pieced from the family's own | Not made | — |
+| `core_voice` | The Core's first words ("Help." "Pieces." "Stay here." "Stay together." "Pieces return. Calling stops.") | Stage 1 of [his voice](../decisions/2026-12-28-the-dragon-family-size-and-freedom.md#his-voice-cold-then-warm-sd-179): flat, careful, word by word, the Core's hum under it; each word sounding pieced from the family's own | Not made | — |
 | `scout_hum`, `scout_ping` | The gold scout over the yard | A small dull engine with a ringing metallic edge, its pitch steady, and a soft listening ping as its dish turns | Not made | — |
 | `goldset` | The sprinkler's water and Luna's bucket turn gold | A short glassy crackle, like ice forming fast, ending in silence (the water sound stops dead) | Not made | — |
 | `goo_hush` | Luna's goo on the Core | The Core's hum filtered down to almost nothing in about 0.4 s, with a wet splat at the start | Not made | — |

@@ -1,122 +1,352 @@
 # Chapter 1 — The Hum
 
-*Day 1*
+*Day 1, the evening*
 
-*(PROPOSED revision, SD-189, December 29: Paul asked for the landing to boom and shake, for Dad to tell everyone to stay calm and stay back and go alone, and for a real reason staying home is too dangerous. The [revised Day 1](../scripts/A1-00R_THE_HUM_DAY_1_REVISED.md) is drafted and waits for his read; this chapter is rewritten to match once he keeps it.)*
+*(PROPOSED, SD-202, January 1, 2027. Paul directed this scene himself: Dad comes down from coding, takes "somewhat of a mental snapshot of his family", does "something innocuous", and then the SOS arrives and "should read more like an emergency rather than a cute curiosity". He investigates first, Luke slips out to see, and Maria runs out to protect ([decision](../../decisions/2027-01-01-a-normal-day-and-an-emergency.md)). The girls' two suits, Luke's fall and every line are ours. Everything up to "We're here now" is also in the Claude Doc [Before the Hum](https://claude.ai/artifact/DuLUPy6EqKSNymGThGJgpH), which wins where the two differ. The rest of the chapter is the December text, changed only to fit. Why home isn't safe (SD-189) is still only in the [revised Day 1](../scripts/A1-00R_THE_HUM_DAY_1_REVISED.md), beats 13 to 17, and joins this chapter once he keeps it. It follows the [prologue](CH00_BEFORE_THE_HUM.md).)*
 
-The rocket was going to launch at seven-fifteen, and Luke had been counting since six.
+Upstairs, at the desk in the corner of the bedroom, Paul typed the last line, pressed the key, and waited for it to go wrong.
 
-The living room was full of lamplight. Paul and Luke had the computer pulled close, a launch stream filling the screen: a tall white rocket on a pad somewhere far away, steam curling off its sides. Maria was on the couch with Luna tucked under one arm. Lyla sat on the rug building the tallest tower of blocks in the history of the world, or at least of the rug, and it wobbled every time she breathed.
+It worked. It hardly ever did that.
 
-This was the house where Luke had learned to walk and the girls had learned to climb out of their cribs. Nobody talked about that much. Tonight there was a rocket.
+The little clock in the corner of the screen said five past seven. Then it said four minutes past. Then it said five past again.
 
-"T-minus ten," said the voice on the stream.
+"Huh," said Paul. He turned the computer off. He waited a second, and checked that it was off. Then he took off the headset, which left a line in his hair.
 
-"Everybody count!" Luke shouted.
+There was a cup by his elbow with something pink in it, and it took him a minute to work out that it had been ice cream. He drank it anyway, because somebody had carried it all the way up the stairs for him, and he didn't know how long ago. He had been coming down in five minutes for about an hour and a half.
 
-So everybody counted. Even Lyla, who said "seven" at every number. "Five… four… three—"
+He went down the stairs fast, and halfway down, he stopped.
 
-At three, the picture froze.
+Nobody had heard him.
 
-The numbers stuttered on the screen: *3, 3, 3.* Then the sound went strange. Under the static there was a hum, low and wavering, almost a tune, as if somebody very far away were trying to sing through a pillow.
+The big TV was on, with the sound turned low. It was the one about the snail who drove a bus. In front of it was the sofa, and from up here he could see over the back of it, and there was everybody he had.
 
-The picture broke apart and came back as something else: a sky the wrong color, a place nobody knew, a voice too blurred to understand. In the middle of it, pulsing, was a shape, a simple one, the kind you could trace with your finger.
+There was Maria, with her shoes off, and soil on both her elbows. There was Luna, fitted in under Maria's arm, where she went, wearing one sock. There was Lyla on the rug, building the tallest tower of blocks in the history of the world, or at least of the rug. And there was Luke, with a leaf in his hair, sitting up very straight, with one hand flat on the cushion beside him, so that nobody could take it.
 
-"What's that?" said Luke.
+Nobody was sitting there. It was Paul's.
 
-"I don't know," said Paul. "I didn't open it."
+He knew about the sock. He didn't know where the leaf had come from, or what had gone *crash*, or whose idea it had been to drink the ice cream. They'd had a whole day without him, and there it was, all over them. Nothing was going on. Nobody was even talking. The snail went around a corner.
 
-"Why?" said Lyla, pointing from the rug.
+This was the house where Luke had learned to walk. He'd done it right there, from the sofa to the little table, four steps, and then he'd sat down and looked furious. The girls had learned to climb out of their cribs in the room at the top of these stairs, and had come down them one bump at a time. Nobody talked about that much.
 
-"Paul…?" said Maria.
+Paul's phone was on the desk, and he didn't go back for it. He stood with his hand on the rail and looked, until he was sure he had all of it: the lamp, the sock, the leaf, the hand on the cushion. You can take a picture that way, if you stand still enough. He had a feeling that he'd want this one.
 
-The screen went black.
+Then the stair creaked.
 
-The hum didn't stop. For a few long seconds, from speakers that weren't playing anything at all, one low note went on, perfectly steady, the way a held breath feels before it lets go.
+"DADDY!" said Luna.
 
-Then it was gone.
+Luke didn't say anything. He looked at the place on Paul's head where the headset wasn't.
 
-"…Did you turn it off?" Maria asked.
+"*All* the way done?" he said.
 
-"It's off," said Paul.
+"All the way."
 
-Something bright streaked past the back window, and the whole house said *whump*. The floor buzzed under their feet. Lyla's tower leaned, considered its options, and fell over.
+"That was a *lot* of five minutes," said Luke.
 
-"Uh-oh," said Luna.
+"It was," said Paul. "I'm sorry, bud."
+
+Luke thought it over. Then he took his hand off the cushion, and Paul sat down in his place. It was warm, from the hand.
+
+"Mama," said Lyla. She had a block in her hand, and she'd stopped with it halfway. She was looking at the back window. It was all dark out there now. You couldn't see the yard, or the piece of the fence that Paul kept meaning to fix. You could only see the lamp, and the five of them, looking back. "It's *open*."
+
+"What's open, baby?" said Maria.
+
+But Luna wanted milk, and she wanted it in the cow cup, and Maria was saying, "There's a plate for you in the fridge, Paul," and Luke was saying, "Be *quick*. It's nearly the bridge. The bridge is the best part."
 
 ---
 
-They went out together, because Maria said so, and because nobody wanted to be the one left inside. Luke held Paul's hand. Luna held Maria's. Lyla held on to the back of Luke's pajama shirt, which he allowed, just this once.
+It was quiet in the kitchen. Over the stove, the clock ticked. Paul opened the fridge, and the light came out and lay down across the floor.
 
-The porch light made a yellow circle on the grass. Past it, in the dark, something was glowing.
+There was the milk. There was the plate, and on it were five chicken fingers. Somebody had taken one very small bite out of every single one.
 
-It had landed in a shallow dent in the lawn, right where the sprinkler line ran, and a puddle was spreading from the cracked pipe. It was about the size of a big cooler, smooth and rounded, with seams that glowed in the shape from the screen. A whole section of the back fence had fallen flat on top of it.
+He stood there in the light and ate one. It was cold, and it was the best thing that had happened to him all day.
 
-It was warm. You could feel it from three steps away. And it was *breathing*: the glow rose and fell, slow and even, like something asleep.
+"Daddy!" shouted Luke, from the other room. "It's the BRIDGE!"
 
-"Everybody stay together," said Maria.
+"I'm coming!"
 
-"It's *glowing*," said Luke, who was not staying together at all.
+"He's going on it! He's going on it NOW!"
 
-*(PROPOSED, SD-165, December 27: the close look below is new. Paul asked to extend the discovery and add exposition; the lines are drafts for him to keep or cut.)*
+"Tell him to wait for me!" Paul had the milk in one hand and the plate in the other, and he was laughing, and he was coming as fast as you can come with a full plate.
 
-Nobody touched it. They just looked, a little closer each time.
+The light in the fridge went out.
 
-In the seam that faced them, under the glow, there was a shape: a small circle, with a line curving back into it.
+---
 
-"Look!" Luke said, pointing. "It's the shape from the computer!"
+Everything went out. The lamp went, and the porch lights, and all the little lights that you never notice because they're always on. The fridge had been humming that whole time, and you only knew it because now it wasn't. In the entire house, the only thing still going was the clock.
 
-"Same shape," said Paul. "Same as the screen."
+But the TV had stuck. The snail was halfway across the bridge with its mouth open, shivering.
 
-"Why?" said Lyla.
+Then came the sound.
 
-Maria leaned in, and Luna leaned in with her. "It's warm," Maria said. "I can feel it from here."
+It didn't only come out of the TV. It came out of Maria's phone, and out of the toy piano in the playroom, and out of the computer at the top of the stairs, which Paul had turned off himself. It came out of everything they owned that had a voice. There was static, and under the static was a hum, going up and down, almost a tune. And inside the hum, somebody was calling.
 
-"It's sleeping," Luna whispered.
+You couldn't understand one word. You didn't need to. It was the way you'd call if you had been calling for a very long time, and you were running out.
 
-The glow stuttered, dimmed, and came back slower. Maria's face changed. "I think it's hurt."
+"Turn it off," said Maria. "Paul. Turn it *off*."
 
-Then they heard it. Under the sprinkler's hiss, very quietly, the pod was humming: the same almost-tune that had come through the speakers.
+"It *is* off," said Paul.
 
-"Is it from the rocket?" Luke asked.
+On the screen, the snail came apart into little squares. Behind it was a sky that was the wrong color, with something bright falling down through it, and then a shape: a small circle, with a line curving back into it. The calling got higher, and louder, and then all of it stopped, every speaker at once, in the middle of a word.
 
-"No, bud," said Paul. "That's not from any rocket." He listened. "It's humming, like the computer did."
+One low note went on in the dark. It was perfectly steady, and it didn't sound like anybody at all.
 
-"It sounds like it's asking for something," said Maria.
+Then the back windows turned white.
 
-"Who sent it?"
+"Get down," said Paul. "*Down!*"
 
-Paul looked up at the sky, where it had come from. "Somebody a long way from here." He looked back at the pod in its dent, on their lawn, under their fence. "I don't think it was looking for us. We were just the closest."
+He dropped the plate. Maria already had the girls. She got Luke by the back of his pajamas and pulled, and Paul came over the sofa and on top of all of them, and
 
-Maria looked at him, and then at the four of them, and then at the pod.
+***BOOM.***
+
+The house jumped. It came up through the floor and went through everybody's teeth. Every cupboard in the kitchen flew open. A picture came off the wall. Lyla's tower went over all at once, and the blocks rolled away into the dark.
+
+Then, for about as long as it takes to breathe in, there was no sound at all.
+
+Down the street, a car alarm started, and a dog, and another dog. Luna began to cry.
+
+"I've got them," said Maria. "I've got all three. Is anybody hurt? Show me your hands."
+
+They held up their hands. There were six, and they were all fine.
+
+The back windows weren't white anymore. They were orange, and the orange was moving.
+
+And out there, past the glass, the calling started again. There was only one voice now. It was small, and it was in their backyard.
+
+Paul stood up.
+
+"Okay," he said, in his calm voice, the one for splinters. "Everybody stay calm, and everybody stay *here*. I'm going to go and see."
+
+He took the flashlight out of the kitchen drawer. He said the next part quietly, and only to Maria.
+
+"If I yell, take them out the front. Don't stop for shoes."
+
+Maria looked at him. Then she nodded.
+
+"You only just got here," said Luke.
+
+Paul came back. He didn't have a second to spare, and he came back anyway, and got down low.
+
+"Are you going to be okay?" said Luke.
+
+Paul wanted to say yes. But he didn't know, and Luke would have been able to tell. So he switched on the flashlight and put the light in Luke's hand, like a coin.
+
+"Watch this," he said. "As long as you can see the light, you know where I am."
+
+---
+
+Outside, it smelled like hot pennies and wet grass.
+
+A long black stripe ran all the way down the lawn, still smoking. It had come through the back fence on the way in, and it had brought most of the fence along. At the end of the stripe was a dent, and the fence lay in a heap on top of it, burning at one corner. The sprinkler pipe had burst. Water was going everywhere, and where it met the fire it hissed.
+
+Paul walked down the yard. He kept the light moving, so they could see it from the house.
+
+He had been ready to find somebody. There wasn't anybody. Under the fence there was only a *thing*, about the size of a big cooler, smooth and round, with light in its seams. The light went up and down, up and down, much too fast, the way your ribs go when you've been running. On its side was the shape from the TV, the small circle, with the line curving back into it.
+
+It called. Then it stopped, as if it was listening to see whether anyone would come. Then it called again, and that one was smaller.
+
+He could have gone back in. There are people whose whole job is things like this, and nobody would have minded. Paul thought about it.
+
+Then the fence slid, and came down harder, and the thing underneath made a different sound. It wasn't calling at all. Paul had three kids. He knew that sound.
+
+"Okay," he told it. "Okay. I'm here. Hang on."
+
+It was going to take both hands. He put the flashlight down in the grass.
+
+The fence was wet, and hot, and much too heavy. It came up an inch and stuck. And something came out of the light in the seams, something like a ribbon, and it was warm. It stopped just short of his hand, and waited.
+
+He could have let go of the fence. He didn't let go.
+
+So it took hold. It went over his knuckles and up his arms and across his back, *click, click, click*, in black plates with red light between them, so fast and so strange that Paul yelled.
+
+It was only one yell, and it was mostly surprise. But he had told them what a yell meant.
+
+Then he stood up, and the whole burning fence came up with him, over his head, as if it weighed nothing at all.
+
+---
+
+"Out the front," said Maria. "Now. Never mind shoes."
+
+She had Luna on her hip and Lyla by the hand. She was already moving, and she was already counting them, the way she did in parking lots. One. Two.
+
+She stopped.
+
+The door to the yard was open. It was open just about as wide as Luke.
+
+---
+
+Luke had only wanted to see.
+
+He had watched the light, the way Daddy said. It had gone down the yard, bobbing, and then it had gone down into the grass and stayed there. You couldn't see why from the door. You couldn't see who was calling, either. So he'd gone out on the patio, and you couldn't see from there. So he did what he always did when you couldn't see from the bottom.
+
+He went to the top.
+
+From the top of the slide, you could see everything. You could see a great big black knight, with red light all over him, holding up their fence. You could see the sky, and the sky was *full* of them, bright streaks, breaking apart and coming down all over town. There was one by his school. There was one right across the street. Luke leaned out to count them. You had to lean a long way.
+
+His foot went.
+
+There was nothing under him. There was just time to think *oh*. And then something had hold of the rail, and it wasn't his hand.
+
+The ribbon had caught him on the way down. Four thin silver arms came out of the light at his back and grabbed the slide and the ladder and the swing, all at the same time, and there in the middle of them hung Luke, upside down.
+
+"Dad?" he said.
+
+The black knight turned around. He had Daddy's face.
+
+"LUKE! Stay up there! Don't—"
+
+That was when the thing in the dent got loose.
+
+It had a crack all the way down one side, and the fence had been holding the crack shut. Now nothing was. White fire came pouring out of it. If you've ever blown up a balloon, and let go of the end, you know what it did next. It went screaming across the wet grass, this way, that way, around and around. It didn't know where it was going. And where it was going was the slide.
+
+---
+
+Maria put the girls down on the patio and said, "*Stay*," and that was the last thing she decided. After that, she was just running.
+
+She got there first. It was coming straight at her, and it was on fire, and behind her was her son, hanging upside down. She didn't have anything. She had her two hands. She put them out.
+
+"Get BEHIND me!"
+
+And the light went into her hands, and out the other side of them, and it was purple, and it opened like the biggest umbrella in the world.
+
+*WHUMP.*
+
+The thing hit it, and bounced, and went howling off around the edge of the yard. Maria looked at her arms. They were purple all the way up.
+
+"Luke," she said, when she could. "Down, please. Slowly."
+
+He came down slowly. It was the first time he ever had.
+
+Paul threw himself at the thing and got both arms around it. "I've GOT it!" he shouted. He hadn't. It had him. It took him through the flower bed and around behind the swings, and it came out the other side without him.
+
+It came out behind Maria.
+
+The umbrella was in front of her. Paul was shouting, and she was turning, but it was so fast, and she was never going to be all the way around in time.
+
+There was one person who was already there.
+
+---
+
+Luna had been told to stay. She had stayed for nearly four seconds. Then the fire thing had gone at her mama.
+
+So she got down off the patio by herself, and she ran across the grass by herself, and she got in between. She put her back up against her mother's legs. She put both her feet in the puddle, where the pipe had burst. She put up her hand, flat, like somebody stopping traffic.
+
+"NO!" said Luna. "That's MY mama!"
+
+And she stomped.
+
+The puddle went pink. It went pink all the way across, and thick, and up it came in a great fat wave, with Luna standing in the middle of it. The fire thing ran into it nose first, and its nose went one way and its tail went the other. Around it went, and around, with goo flying off in every direction, slower, and slower. It slid the last little bit quite gently, and stopped, with its nose against Luna's two hands.
+
+She didn't step back. The pink had gone up both her arms and closed over her shoulders, with a gurgle.
+
+"I did it myself," she said. But she said it quietly, because the thing was shaking.
+
+---
+
+It wasn't over. White fire was still spitting out of the crack. The light in the seams was going faster, and faster, and the calling was going up, and up, the way it had just before everything went dark.
+
+"It's going to go again," said Paul, coming back across the grass at a run with half the flower bed on him. "Everybody inside! Maria, get the—"
+
+"Luna, baby, let go of it—"
+
+"It's SCARED—"
+
+"Dad! Dad, your *arms*—"
+
+Everybody was shouting, and everybody was looking at the fire.
+
+Lyla was standing still.
+
+She stood on the grass with her hands by her sides, and she looked at the thing. She looked at the crack in it. She looked along the black stripe that it had made, all the way down the yard and all the way back. Then she looked down, next to her own foot.
+
+There was a light in the grass. It was about the size of a block. When the big light went on, the little light went on. When the big light went off, so did the little one.
+
+Lyla squatted down and looked at it the way she looked at everything, which was completely.
+
+"Why's it *out?*" she said.
+
+*Click.* Something slid down in front of her eyes, as clear as a window, with one bright line drawn across it. The line started at the little light. It went over the grass, and in between everybody's legs, and it ended at the crack. And the crack, when you looked at it properly, wasn't a crack. It was a hole, and it was the shape of a block.
+
+*Ding.*
+
+"Mama," said Lyla. "It's *open*."
+
+Nobody heard her. Nobody had heard her all day. So Lyla, who hardly ever did, shouted.
+
+"IT'S OPEN! IT NEEDS THIS ONE!"
+
+And everybody stopped, and looked where she was pointing.
+
+---
+
+"I can reach it!" said Luke, and one thin silver arm went out over their heads and picked the little light out of the grass as if it were an egg.
+
+Maria pushed her purple umbrella up against the fire and leaned, and the fire bent back.
+
+"Luna, can you hold it still?"
+
+"I AM holding it still."
+
+Luke put the little light into his father's big black glove, and Paul fitted it to the hole and pushed.
+
+*Tick.*
+
+It wouldn't go. He turned it. *Tick.* Paul was a person who fixed things, and he fixed them by himself, and his hands were shaking, and it was getting so *loud*. "Come on," he told it. "Come *on*—"
+
+A small pink hand came down on top of his.
+
+"*We* do it," said Luna.
+
+Then Maria's hand was there, and Luke's, and then Lyla's, because she was the one who could see.
+
+"Other way," said Lyla.
+
+*Click.*
+
+The fire went out.
+
+Under Paul's palm, the edges drew together, like a scrape closing, until you couldn't tell where the hole had been. The light in the seams went up, and it went down. It went up. It went down. Slowly.
+
+It had stopped calling.
+
+---
+
+For a while, nobody said anything. The water pattered. The last corner of the fence smoked, and gave up. One at a time, all down the street, the porch lights came back on. The neighbor's was last.
+
+Maria counted them. One, two, three, four. Then she counted them again.
+
+"You're *purple*, Mama," said Luna.
+
+"I've got extra *arms*," said Luke. He looked at his father, and his eyes got very big. "Dad. You're IRON—"
+
+"Let's not say it yet," said Paul. He sat down in the wet grass, because his legs wanted to, and it turned out that you could sit down in armor. "You came outside," he said.
+
+"The light stopped," said Luke. "I couldn't see you from the bottom."
+
+"So you went to the top."
+
+Luke nodded.
+
+The flashlight was still lying where Paul had put it, shining at nothing. He looked at it for a bit.
+
+"That one's on me," he said. He held out one big black arm, and Luke came and fitted himself in under it.
+
+The thing in the goo had begun to hum. It was the same almost-tune, but nobody was calling it out now. It was the way you hum when you've been crying, and you've stopped.
+
+"It's singing," said Luna, and patted it.
+
+"Who *was* that?" said Luke. "Who was calling?"
+
+"I don't know," said Paul. He looked up. The sky had gone back to being the sky. "Somebody a long way from here. I don't think they were calling us, bud. I think they were calling anybody. We were just the closest."
+
+Maria looked at the black stripe, and the hole in the fence, and the tired light going up and down. She looked at the four of them, sitting in the wet.
 
 "Well," she said. "We're here now."
 
-Paul got there first. He crouched, got his fingers under the fallen fence panel and lifted. The panel was heavier than it looked, and halfway up it was suddenly not heavy at all, because something warm had reached out of the glowing seams like a ribbon of light, and when it touched his hands it didn't let go. It spread up his arms, over his shoulders and across his chest in smooth black plates edged with a red glow, and Paul was holding the fence panel over his head like it was made of cardboard.
+And Luke looked up at her, because he knew that one.
 
-"Okay," Paul said. "That's new."
+---
 
-"DAD," said Luke. "You're IRON—"
-
-"Let's not say it yet."
-
-The pod hissed. A line of light split its side, and the noise made Luna jump straight backward into her mother. Maria caught her and turned, putting herself between Luna and whatever came next, and the ribbon found Maria too. It wrapped her in purple, soft and bright, and a curve of purple light bloomed in front of them both like a shield.
-
-Luna peeked out from behind it. "Mama, you're *purple*!"
-
-Overhead, more streaks were crossing the sky, splitting apart, falling away in different directions. Luke ran for the playset to see where they went. He scrambled to the top, leaned out much too far, and slipped.
-
-He didn't fall. Something caught him: two extra arms that hadn't been there a second ago, thin and quick, holding the rail. A ribbon had wrapped him mid-slip.
-
-"I have *extra arms*," Luke breathed. Then he pointed with all of them. "I saw where they went! Lots of places. One went by my school!"
-
-Luna had been brave for long enough to want to be braver. She marched to the edge of the sprinkler puddle and stomped in it, hard, the way she always did. This time the splash came up pink. It came up *goo*. She skidded, shrieked with joy, slid all the way across the wet grass, bumped into the pod and put both hands on it.
-
-The breathing glow brightened. The pod began to hum, a soft almost-tune, steadier now, and the ribbon curled around Luna in pink.
-
-"AGAIN!" said Luna. Then she patted the pod, very gently. "It's singing."
-
-The pod unfolded. It wasn't a pod at all; it was the outside of something, and the inside lifted itself up and turned, and a picture sprang out of it into the air above the lawn: a dragon. Half of one. A mechanical dragon drawn in light, with great gaps where its wings and legs should be, flickering and breaking up and coming back.
+Then the thing in the goo unfolded. It had only ever been the outside of something, and the inside lifted itself up and turned, and a picture sprang out of it into the air above the lawn: a dragon. Half of one. A mechanical dragon drawn in light, with great gaps where its wings and legs should be, flickering and breaking up and coming back.
 
 Nobody in the family had ever drawn a dragon like that. Nobody had ever seen one. It was the machine's own picture of itself, kept inside it all the way across the dark.
 
@@ -124,7 +354,7 @@ Lyla walked right up to it.
 
 "Why?" she said. "Why dragon? Why Daddy? Why—"
 
-A visor dropped over her eyes with a soft click, and something went *ding*.
+*Ding*, went her visor, and a little picture of Paul in his armor came up in the corner of it.
 
 "…Okay," said Paul. "I guess I'm in the archive now."
 
@@ -132,19 +362,15 @@ Lyla looked down at her new gauntlet, then at her father's black armor, then at 
 
 "Why is it a *robot*?"
 
-Paul thought about that for a moment, standing in his backyard in a suit that had grown out of a ribbon of light.
+Paul thought about that for a moment, sitting in his wet backyard in a suit that had grown out of a ribbon of light.
 
 "I think," he said slowly, "it made us what we'd build, if we had to be brave."
 
-The suits were warm. They hummed, all five of them, the same almost-tune the pod was humming, and the same one that had come through the speakers. As if the call itself had climbed out of the sky and wrapped itself around them.
+The suits were warm. They hummed, all five of them, the same almost-tune it was humming, and the same one that had come out of everything in the house. As if the call itself had climbed out of the sky and wrapped itself around them.
 
 ---
 
-The dragon picture kept breaking up. The pod chirped, urgent, and five spots on its body flashed one after another.
-
-It took all five of them. Luna's goo popped a stuck latch loose with a satisfying *pop*. Paul's palms lit red, a heavy plate floated back into place on his repulsor beams, and he laid his glove over a sparking seam until the seam stopped sparking and *healed*, like a scrape closing. Luke tethered a bent antenna and pulled it straight. When the power surged with a crackle, Maria's shield caught it.
-
-That left the flicker. The picture was trying to say something, and it couldn't hold still long enough.
+The dragon picture kept breaking up. It was trying to say something, and it couldn't hold still long enough.
 
 "Lyla," said Maria, "can you look at it?"
 
@@ -152,11 +378,11 @@ Lyla looked at it the way she looked at everything: completely. Her visor shimme
 
 *Ding.*
 
-The picture steadied. And the first card in what would one day be the biggest Family Archive anyone ever kept appeared in the corner of Lyla's visor: a picture of the shape from the screen, and a recording of the hum.
+The picture steadied. And the card that would one day be at the front of the biggest Family Archive anyone ever kept appeared in the corner of Lyla's visor: a picture of the shape from the TV, and a recording of the hum.
 
-Then the pod showed them something new. Above the half-dragon, a map spread out in the air: streets, houses, a canal, the long straight roads. Glowing shapes were scattered across it, the same shape, here and there and over there.
+Then it showed them something new. Above the half-dragon, a map spread out in the air: streets, houses, a canal, the long straight roads. Glowing shapes were scattered across it, the same shape, here and there and over there.
 
-"That's…" said Luke. "That's *our town*."
+"That's…" said Luke. "That's *our town*. That's where I saw them go!"
 
 ---
 
@@ -174,7 +400,7 @@ Every suit did it differently, as if each one had been watching its wearer and k
 
 Maria held out her hand. "Everybody stay together."
 
-So they held hands: five of them in a wobbly line in the air, Paul at one end and Maria at the other. They rose past the fence and the playset and the roof of their own house, past the streetlights, until the whole street lay underneath them like the map in the air. There was the canal, catching the moon. There was the long straight road. There was the school, and the stores, and the little glowing shapes scattered across all of it, the same shapes the pod had shown them, real now, out there in the dark.
+So they held hands: five of them in a wobbly line in the air, Paul at one end and Maria at the other. They rose past the fence and the playset and the roof of their own house, past the streetlights, until the whole street lay underneath them like the map in the air. There was the canal, catching the moon. There was the long straight road. There was the school, and the stores, and the little glowing shapes scattered across all of it, the same shapes they'd seen on the map, real now, out there in the dark.
 
 "Higher," said Luke.
 
@@ -186,7 +412,9 @@ They came down together, slowly, in the middle of the backyard, and nobody let g
 
 ---
 
-By the time they were back inside, the pod had a name. It was the **Core**, Paul decided, because it was clearly the middle of something. It sat on a blanket by the back door, connected to the computer by a ribbon of its own light, and the computer had stopped being a computer. It was a **planning station** now, showing the map with little pictures instead of words: a school, a store, a building with a swing out front.
+By the time they were back inside, the fridge had been standing open for an hour. Maria shut it.
+
+The thing from the yard had a name by then. It was the **Core**, Paul decided, because it was clearly the middle of something. It sat on a blanket by the back door. Paul carried the computer down the stairs and put it beside the blanket, and a ribbon of light reached out from one to the other, and the computer had stopped being a computer. It was a **planning station** now, showing the map with little pictures instead of words: a school, a store, a building with a swing out front.
 
 "There's one by my school!" said Luke.
 
@@ -222,16 +450,44 @@ Nobody was awake. Nobody heard.
 
 ## Play it
 
+**The landing, moment by moment (SD-202).** You start as Dad. At each suit you become that person for one action, and the same button does all of it: the one that opens the fridge is the one that lifts the fence.
+
+| Moment | You are | What you do | Room to breathe |
+| --- | --- | --- | --- |
+| The desk | Dad | Turn the computer off, drink the cup | Yes. Nothing starts until he gets up |
+| The stairs | Dad | Walk down, stop, look at each of them | **The longest one.** Each person you look at does their small thing, and it lasts as long as you like |
+| The TV room | Dad | Sit down, wander, talk to anybody, open the fridge | Yes. The SOS waits until the fridge is open |
+| The call and the boom | Dad | Get everybody down | One held breath of silence, straight after |
+| The door | Dad | Take the flashlight out of the drawer | A few seconds, with Luke |
+| The backyard | Dad | Walk, look, lift the fence. **His suit** | The walk, alone in the dark |
+| The slide | Luke | Climb, lean out. **His suit** | One look over the whole town |
+| In between | Maria | Run, hold up your hands. **Her suit** | None |
+| The puddle | Luna | Get in front of Mama, stomp. **Her suit** | It spins slower, and slower |
+| The light in the grass | Lyla | Look down, then point. **Her suit** | The shouting drops away while you look |
+| *We* do it | Everybody | Put your hand on the pile | None, then all of it |
+| The wet grass | Anybody | Try your suit: lift, climb, shield, splash, look | **The second long one.** It ends when you sit down with Dad |
+
+Nothing can be lost: the thing in the yard goes around again if you wait, and every press finishes by itself after a while. Nothing has to be read. The walking, looking and opening you learn indoors are the only three things the yard asks for.
+
 | | |
 | --- | --- |
-| **Party** | The prologue is the one scene where all five act at home. The playable beat is **Lyla's**. |
-| **Where** | The living room and the backyard at night, then the sky over the street. A small space with one clear way forward: *go see, together.* The first flight is short, gentle and hand in hand. |
-| **Companion puzzle** | **Five Together.** Five glowing spots on the Core, one per suit: Luna unsticks, Paul grips and knits, Luke tethers, Maria shields the surge, Lyla steadies the picture. In the first build, steps 1–4 are a short cutscene and **Lyla's Scan** is the playable tap. |
-| **Learning stop** | The launch countdown at the start, 10 to 0. It's participation only and never recorded. |
-| **Combat** | None. The opening is safe on purpose. |
+| **Party** | The prologue is the one scene where all five act at home. Dad leads, and each of them leads their own suit. |
+| **Where** | Upstairs at the desk, down the stairs into the TV room, the kitchen, then the backyard at night and the sky over the street. The stairs look down on the sofa, as they do in [the house layout](../../plans/HOUSE_LAYOUT.md). |
+| **Companion puzzle** | ***We* do it.** One piece goes back where it belongs, and it takes all five: Lyla sees where, Luke reaches, Maria holds off the fire, Luna holds it still, Paul knits it shut. It's the whole of Act I in one small job. It replaces the five glowing spots of **Five Together**. Afterward, **Lyla's Scan** steadies the picture and opens the map. |
+| **Learning stop** | Counting the porch lights in the prologue, with Luke. It's participation only and never recorded. |
+| **Combat** | None. It's an emergency, and nobody is an enemy: the thing in the yard is hurt and frightened. |
 | **New powers** | All five suits, Earth form (machine), and **flight, each suit its own way** (SD-127): Paul's rocket-fast thrusters, Maria's floating bubble, Luke's swinging, Luna's bouncy bursts and Lyla's light-wings. Paul's **Repulsor Grip** and **Knit Repair**; Maria's **Family Shield**, **Healing Pulse** and **Soothe**; Luke's **Spider Climb**, **Tether** and **Safety Catch**; Luna's **Splat**, **Unstick** and **Slip 'n Slide**; Lyla's **Scan**, **Record** and **Holo Replay**. |
 | **Hidden clue** | The note that keeps humming after the screen goes dark. It's already in the house ([the twist](../MACHINE_GOD_AND_ELEMENTAL_SUITS.md#the-twist-earth-was-on-the-list)). |
 | **The move** | Only hinted at: "Nobody talked about that much", and Maria's last look at the room (Paul, January 1: "The family move can be implied in conversation"; no boxes in the house, SD-201). The neighbor says it out loud in [chapter 8](CH08_ACROSS_THE_STREET.md), and Maria in [chapter 9](CH09_THE_ANSWER.md). Leaving this house was always going to happen ([the house](../MACHINE_GOD_AND_ELEMENTAL_SUITS.md#the-house-a-foregone-conclusion)). |
-| **Shared moment** | Going out into the dark together, holding hands. "Everybody stay together." Then the first flight: five in a line in the air, still holding hands, and "Not tonight, bud." It's about facing the first scary thing as a family. See [family arcs](../FAMILY_ARCS.md). |
-| **Keepsake** | The symbol and the hum, Lyla's first card. It returns in the ending's flip-book. |
-| **Script** | [A1-00 to A1-03: First Contact](../scripts/A1-00_FIRST_CONTACT.md), [suit reveals](../SUIT_REVEALS_AND_STARTING_ABILITIES.md) |
+| **Shared moment** | The picture Paul takes from the stairs, and then five hands in a pile: "*We* do it." Then the first flight: five in a line in the air, holding hands, and "Not tonight, bud." See [family arcs](../FAMILY_ARCS.md). |
+| **Keepsake** | The symbol and the hum, Lyla's first card, and Paul's picture from the stairs, which has no card, because he took it himself. Both return in the ending's flip-book. |
+| **Script** | [A1-00R: The Hum, Day 1, revised](../scripts/A1-00R_THE_HUM_DAY_1_REVISED.md), [suit reveals](../SUIT_REVEALS_AND_STARTING_ABILITIES.md) |
+
+## The girls' suits
+
+Paul asked for triggers for the girls. These are PROPOSED.
+
+| | In the story now | The other way |
+| --- | --- | --- |
+| **Luna** | She gets between the danger and her mom, all by herself, and stomps. The puddle turns to goo and stops it. It's "I do it MYSELF", used for somebody else | She hears that it's crying and walks up to hug it. The goo comes out as a soft pink cushion, and it stops because she's kind to it. Gentler, and less of an emergency |
+| **Lyla** | She's the only one standing still. Everybody is looking at the fire, and she sees the piece that fell off. Her visor drops and shows where it goes. She's been saying "It's open" since the sofa | She answers it. In the middle of the shouting she hums the call back, and it slows down to listen, and the visor drops to catch the tune. Quieter, but the little passenger does nearly the same in [chapter 2](CH02_THE_PASSENGER.md) |

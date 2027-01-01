@@ -31,23 +31,25 @@ A few threads run all the way through the story and pay off at the very end, so 
 
 *Day 1*
 
-The rocket was going to launch at seven-fifteen, and Luke had been counting since six.
+It had been a normal day. Maria had done the shopping, and planted flowers by the front door, and picked up the twins, and been late for Luke, who had gone up a tree to look for her. Nothing had happened at all.
 
-The living room was full of lamplight. Paul and Luke had the computer pulled close, with a launch stream on the screen: a tall white rocket on a pad somewhere far away. Maria was on the couch with Luna tucked under one arm. Lyla sat on the rug, building the tallest tower of blocks in the history of the world. This was the house where Luke learned to walk and the girls learned to climb out of their cribs. Nobody talked about that much.
+Paul had been upstairs writing code since breakfast. When he finally came down, he stopped halfway, because nobody had heard him, and looked. There was Maria with soil on her elbows, and Luna in one sock. There was Lyla on the rug, building the tallest tower of blocks in the history of the world. There was Luke with a leaf in his hair, keeping Paul's place on the sofa with one hand. This was the house where Luke learned to walk and the girls learned to climb out of their cribs. Nobody talked about that much. Paul took a picture of it, the kind you take without a camera.
 
-"T-minus ten," said the stream, and everybody counted, even Lyla, who said "seven" at every number.
+Then he went to the kitchen for Luna's milk, and opened the fridge, and the light in the fridge went out.
 
-At three, the picture froze. The numbers stuttered: *three, three, three.* Under the static came a hum, low and wavering, almost a tune, as if someone very far away were trying to sing through a pillow. The screen broke apart into a sky the wrong color, a voice too blurred to understand, and a shape you could trace with your finger: a small circle, with a line curving back into it.
+Every light went out. The TV stuck. And out of everything in the house that had a speaker came a hum, low and wavering, almost a tune, and inside the hum somebody was calling for help. You couldn't understand a word of it. You didn't need to. The screen broke apart into a sky the wrong color, and a shape you could trace with your finger: a small circle, with a line curving back into it.
 
-Then the screen went black. And for a few long seconds, from speakers that weren't playing anything at all, one low note kept going, perfectly steady.
+Then it cut off in the middle of a word. And for a few long seconds, from speakers that weren't playing anything at all, one low note kept going, perfectly steady.
 
 Remember that note.
 
-Something bright streaked past the back window. The whole house said *whump*, and Lyla's tower fell over.
+The back windows went white, and the whole house jumped. *BOOM.* Lyla's tower went over in the dark.
 
-They went out together, because Maria said so. "Everybody stay together." Luke held Paul's hand, Luna held Maria's, and Lyla held on to the back of Luke's pajama shirt. In a dent in the lawn, under a fallen section of fence, something the size of a big cooler was glowing. It was warm, and it was *breathing*. Its light rose and fell, slow and even, like something asleep.
+Paul told everybody to stay calm and stay put, and went out alone. At the end of a long black stripe in the lawn, under the back fence, which was on fire, was something the size of a big cooler. It was the thing that was calling. Paul could have let go of that fence, and he didn't, and a ribbon of light came out of the glowing seams and went up his arms.
 
-Paul lifted the fence off it. Ribbons of light reached out of the glowing seams, wrapped around his hands and spread up his arms. Then it was all of them, one after another, and when the light settled, the family was standing in the backyard in suits.
+Luke slipped out to see. He climbed to the top of the slide, and leaned too far, and four silver arms caught him. The thing got loose, hurt and frightened, and went screaming around the yard with white fire pouring out of its side, straight at Luke, and Maria got in between. It came around behind her, and Luna got in between, all by herself, and stomped in a puddle, and the puddle turned to goo. And while everybody was shouting, Lyla stood still, and looked down, and saw the piece that had fallen off.
+
+It took all five of them to put it back. "*We* do it," said Luna. *Click.* The fire went out, and the calling stopped, and the family was sitting in the wet grass in suits.
 
 Each suit had grown around the person inside it, and around what that person always does. Paul's was black armor, sleek and imposing, with red light glowing in its seams, palms that fired beams, and a blade of red light. It was a little like a famous iron superhero and a little like a famous masked villain, and entirely his own. Maria's was purple, with a shield that went up before anyone asked. Luke's had extra arms, four iron spider legs, and lines he could shoot and swing from. Luna's was pink, with a gauntlet that shot goo. Lyla's had a visor that dropped over her eyes and saw everything, and every time it saw something worth keeping, it went *ding* and saved a card to her archive.
 
@@ -59,7 +61,7 @@ Paul thought about it. "I think," he said slowly, "it made us what we'd build, i
 
 Then the suits lifted them, all five, off the grass and into the air over the house. Paul flew like a rocket, Maria floated in a bubble, Luke swung around the chimney, Luna bounced on bursts of goo, and Lyla drifted on wings of light like a dandelion seed. Still holding hands, the whole family hung in a line in the night air over their own street.
 
-Back on the ground, the pod was trying to show them something. A picture flickered above it: a dragon, a mechanical one, broken and flickering. The pod chirped urgently, and five spots on its body flashed. Each of them fixed one. Luna's goo popped a stuck latch, and Paul's beams floated a heavy plate back into place. Luke pulled a bent antenna straight with his line, and Maria's shield caught a surge of power. That left the flicker, which wouldn't hold still, until Maria said, "Lyla, can you look at it?" and Lyla looked at it the way she looks at everything, completely. The picture steadied. *Ding.* Her first card: the shape from the screen, and the hum.
+Back on the ground, the pod was trying to show them something. A picture flickered above it: a dragon, a mechanical one, broken and flickering. It wouldn't hold still, until Maria said, "Lyla, can you look at it?" and Lyla looked at it the way she looks at everything, completely. The picture steadied. *Ding.* Her first card: the shape from the TV, and the hum.
 
 Then the pod showed them a map: their streets, their canal, their long straight roads. Glowing shapes were scattered across it, here and there and over there.
 
@@ -101,7 +103,7 @@ The scan could tell them something small and frightened was hiding in the store,
 
 And there it was: a little glowing creature, soft and round, shaking. Luna, who usually splats first and asks later, got down on her tummy and was very, very quiet. It took a long time. Then the creature crept out into her hands.
 
-That's when the passenger did something nobody expected. It heard the hum coming from their suits, and it understood it. It lifted its head and *sang it back*: the same almost-tune from the computer, but clear now, like a radio finally tuned in. For the first time, the family understood the call. It was a message, and it was asking for help. Worlds were going quiet, far away, and it named them, one after another. From that moment on the suits understood everything, and so did the family. The little animal had explained it first.
+That's when the passenger did something nobody expected. It heard the hum coming from their suits, and it understood it. It lifted its head and *sang it back*: the same almost-tune from the first night, but clear now, like a radio finally tuned in. For the first time, the family understood the call. It was a message, and it was asking for help. Worlds were going quiet, far away, and it named them, one after another. From that moment on the suits understood everything, and so did the family. The little animal had explained it first.
 
 Then the piece of the dragon they'd come for took off without them. It had rolled into a shopping cart, the cart was rolling, and the cart went out the automatic doors and across the parking lot.
 
@@ -251,7 +253,7 @@ For once Paul knew where everything was, and Luke got the tour. The window by hi
 
 Paul knew which ladders on the old stand were safe. Luke didn't need ladders. He swung up the stand on his own line, all the way to the top, and brought the piece down himself.
 
-Then, because it was his dad's work, they did the thing his dad's work does. They counted down from the bunker, the way the family had on the very first night, when the stream froze at three. This time Luke called it.
+Then, because it was his dad's work, they did the thing his dad's work does. They counted down from the bunker, and Luke called it.
 
 "—two… one… *ZERO!*"
 
