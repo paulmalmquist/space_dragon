@@ -1,0 +1,361 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Evenfall · Inside the dragon</title>
+<style>
+:root{
+ --aqua:#99e5d7;--pale:#c1f3e9;--copper:#f2bb8c;--text:#e9f2f4;--muted:#9eb5bf;--line:#263c46;--well:#101e29;
+ font:15px/1.4 "Segoe UI",system-ui,sans-serif;color:var(--text);background:#070f18;
+}
+*{box-sizing:border-box}
+body{margin:0;min-height:100svh;background:radial-gradient(ellipse at 8% 0%,#14444a55,transparent 53%),radial-gradient(ellipse at 94% 100%,#3d2a2244,transparent 48%)}
+main{max-width:1750px;padding:0 clamp(16px,2.6vw,54px) 18px;margin:auto}
+header,.identity,.build,button,.line,.controls,.group,.clock,.volume,.rates,.contents,.legend,footer,.brand{display:flex;align-items:center}
+header,.controls,.contents,footer{justify-content:space-between}
+header{min-height:86px;padding:13px 0;gap:12px}
+.brand{gap:14px}
+#sigil{width:49px;height:49px;color:var(--aqua)}
+.identity{gap:12px}
+.build,.eyebrow{font-size:.7rem;font-weight:650;letter-spacing:.16em;text-transform:uppercase}
+.build{border:1px solid #5e675a;background:#28282280;border-radius:5px;padding:3px 8px;color:var(--copper)}
+h1{font-size:clamp(1.7rem,2.3vw,2.45rem);font-weight:590;line-height:1.12;letter-spacing:-.042em;margin:0}
+.brand p{color:var(--muted);margin:2px 0 0;font-size:.91rem}
+button,input{font:inherit;color:inherit;cursor:pointer}
+button{justify-content:center;border-radius:8px;gap:7px;line-height:1.25;padding:8px 12px;background:none;border:1px solid transparent;transition:background-color .13s,border-color .13s}
+button:not(:disabled):hover{background:#233b48}
+button:disabled{opacity:.4;cursor:default}
+button:focus-visible,input:focus-visible,#chapters:focus-visible{outline:2px solid var(--copper);outline-offset:2px}
+button svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.8;flex:none}
+#jump{font-weight:630;font-size:1.01rem;color:#25170f;background:var(--copper);padding:12px 19px;gap:11px;box-shadow:0 3px 18px #edbc8c0b}
+#jump:hover{background:#ffd0a9}
+#jump svg{width:23px;height:20px;stroke-width:2}
+#screen{display:grid;grid-template-columns:minmax(0,1fr) clamp(286px,23vw,352px);gap:clamp(12px,1.3vw,23px)}
+#player,aside{background:var(--well);border:1px solid var(--line);box-shadow:0 15px 45px #0002;border-radius:15px;overflow:hidden;min-width:0}
+#player{display:flex;flex-direction:column;justify-content:center}
+#stage{background:#010407;width:100%;aspect-ratio:16/9;max-height:calc(100svh - 204px);min-height:240px}
+video{display:block;height:100%;width:100%;object-fit:contain;cursor:pointer}
+#player:fullscreen{border-radius:0;border:none;height:100%;background:#000}
+#player:fullscreen #stage{aspect-ratio:auto;min-height:0;max-height:none;flex:1}
+#player:fullscreen #bar{background:#0b1823;padding-bottom:18px}
+#bar{padding:9px 18px 14px}
+.line{gap:14px;min-width:0}
+.clock{gap:6px;font-size:.83rem;color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums}
+#elapsed{color:var(--text);font-size:.92rem;font-weight:550}
+.line .rail{position:relative;flex:1;height:26px}
+input{margin:0;height:26px;display:block;min-width:0;width:100%;appearance:none;background:none;accent-color:var(--aqua)}
+input::-webkit-slider-runnable-track{height:5px;border-radius:8px;background:linear-gradient(90deg,var(--aqua) var(--value,0%),#344d59 var(--value,0%))}
+input::-webkit-slider-thumb{appearance:none;width:13px;height:13px;background:var(--pale);border-radius:50%;margin-top:-4px;box-shadow:0 0 0 3px #92e0d522}
+input::-moz-range-track{height:5px;background:#344d59}
+input::-moz-range-progress{height:5px;background:var(--aqua)}
+#points{position:absolute;inset:0 6px;pointer-events:none}
+#points i{position:absolute;width:2px;top:11px;height:4px;background:#071924a0}
+.controls{margin-top:6px;gap:7px}
+.group{gap:3px}
+.controls button{padding:9px}
+#play{gap:8px;background:var(--aqua);color:#0a2426;font-weight:640;min-width:104px;padding:10px 15px}
+#play:hover{background:var(--pale)}
+#play svg{fill:currentColor;stroke:none;width:17px}
+.flip{transform:rotate(180deg)}
+#restart{margin-right:2px}
+.rates{padding:3px;background:#0b1720;border:1px solid var(--line);border-radius:9px;gap:2px}
+.rates button{font-weight:550;color:#adc0ca;font-size:.88rem;padding:6px 11px;border-radius:6px;font-variant-numeric:tabular-nums}
+.rates [aria-pressed=true]{background:#26434b;color:var(--pale)}
+.volume{gap:1px;margin-right:10px}
+#volume{width:76px;--value:100%}
+#volume::-webkit-slider-thumb{width:11px;height:11px;margin-top:-3px}
+aside{position:relative}
+.track{position:absolute;inset:0;display:flex;flex-direction:column}
+.summary{padding:19px 20px 16px;background:radial-gradient(ellipse at 80% 0%,#24515855,transparent 80%),#132934;border-bottom:1px solid #31505a}
+.eyebrow{color:var(--aqua)}
+h2{font-size:1.32rem;letter-spacing:-.025em;font-weight:590;line-height:1.23;margin:7px 0}
+#detail{margin:0;font-size:.93rem;line-height:1.45;color:#b8cdd3;max-height:6.1em;overflow:auto}
+.contents{padding:15px 20px 10px}
+h3{margin:0;font-size:.98rem;font-weight:600}
+#index{font-size:.85rem;font-variant-numeric:tabular-nums;color:var(--muted)}
+#chapters{overflow:auto;scrollbar-color:#3f5863 transparent;scrollbar-width:thin;margin:0 5px 8px;padding:0 5px 2px;list-style:none;flex:1;min-height:0;overscroll-behavior:contain}
+#chapters li+li{margin-top:2px}
+#chapters button{display:grid;grid-template-columns:11px minmax(0,1fr) auto;text-align:left;gap:11px;align-items:center;width:100%;font-size:.94rem;line-height:1.33;min-height:42px;padding:10px 10px;color:#c5d5dc}
+#chapters button::before{content:"";width:6px;height:6px;border:1.5px solid #536c79;border-radius:50%;justify-self:center}
+#chapters span{overflow-wrap:anywhere}
+#chapters time{color:var(--muted);font-size:.83rem;font-variant-numeric:tabular-nums}
+#chapters .jump time{color:var(--copper)}
+#chapters [aria-current=true]{color:var(--pale);border-color:#37706e;background:#1b393f}
+#chapters [aria-current=true]::before{background:var(--aqua);border-color:var(--aqua);box-shadow:0 0 0 3px #7de1cf26}
+#chapters [aria-current=true] time{color:var(--pale)}
+footer{gap:15px;color:var(--muted);padding-top:14px;font-size:.84rem}
+.legend{gap:18px}kbd{font:inherit;border:1px solid #304654;padding:1px 5px;border-radius:4px;background:#11222d;color:#c4d5de}
+#warn{color:var(--copper)}
+[hidden]{display:none!important}
+@media(max-height:790px) and (min-width:881px){
+ header{min-height:76px;padding:11px 0}#bar{padding:6px 15px 12px}.controls{margin-top:4px}
+ #stage{max-height:calc(100svh - 182px)}
+ .summary{padding:15px 17px}.contents{padding:12px 17px 9px}footer{padding-top:10px}
+}
+@media(max-width:1120px){#volume{width:52px}.volume{margin-right:4px}.group{gap:0}.controls button{padding:8px}#play{min-width:90px;padding:9px 12px}.rates button{padding:6px 9px}}
+@media(max-width:880px){
+ header{min-height:70px}main{padding:0 13px 18px}#screen{grid-template-columns:100%;gap:12px}
+ #stage{min-height:0;max-height:none}.track{position:static}.summary{padding:14px 16px}h2{font-size:1.23rem;margin:4px 0}.contents{padding:13px 16px 8px}
+ #chapters{max-height:51svh;flex:none}#chapters button{font-size:.99rem}.legend{display:none}#sigil{width:41px;height:41px}.brand{gap:9px}
+ #bar{padding:7px 12px 11px}.controls{margin-top:4px}
+}
+@media(max-width:610px){
+ main{padding:0 10px 15px}header{align-items:center;flex-wrap:wrap;gap:11px;padding:14px 2px}
+ .identity{gap:9px}h1{font-size:1.67rem}.brand p{font-size:.87rem}#jump{width:100%;padding:9px 13px;font-size:.95rem}
+ #bar{padding:6px 8px 10px}.controls{gap:5px}.clock{font-size:.73rem;gap:3px}#elapsed{font-size:.8rem}.line{gap:9px}
+ #playText,#volume{display:none}#play{padding:8px;min-width:35px}.controls button{padding:7px 6px}
+ .volume,#restart{margin:0}button svg{width:17px;height:17px}.rates{padding:2px;gap:0}.rates button{padding:6px;font-size:.83rem}
+ #player,aside{border-radius:12px}#detail{font-size:.92rem}footer{font-size:.79rem}
+}
+@media(max-width:364px){.rates button{font-size:.76rem;padding:6px 4px}.controls button{padding:6px 4px}#play{min-width:30px;padding:6px}.controls{gap:2px}}
+@media(prefers-reduced-motion:reduce){button{transition:none}}
+</style>
+</head>
+<body>
+<svg aria-hidden="true" width="0" height="0" style="position:absolute">
+ <defs>
+  <symbol id="playI" viewBox="0 0 24 24"><path d="M5 3v18l16-9z"/></symbol>
+  <symbol id="pauseI" viewBox="0 0 24 24"><path d="M5 3h5v18H5zm9 0h5v18h-5z"/></symbol>
+  <symbol id="stepI" viewBox="0 0 24 24"><path d="m6 5 10 7-10 7zM19 5v14"/></symbol>
+  <symbol id="restartI" viewBox="0 0 24 24"><path d="M4 4v6h6M4 10a8.5 8.5 0 1 1 .9 6"/></symbol>
+  <symbol id="soundI" viewBox="0 0 24 24"><path d="M2 8h4l6-5v18l-6-5H2zM15 8q4 4 0 8m3-11q7 7 0 14"/></symbol>
+  <symbol id="muteI" viewBox="0 0 24 24"><path d="M2 8h4l6-5v18l-6-5H2zM15 9l6 6m0-6-6 6"/></symbol>
+  <symbol id="fullI" viewBox="0 0 24 24"><path d="M3 9V4h5m8 0h5v5m0 6v5h-5M8 20H3v-5"/></symbol>
+  <symbol id="leaveI" viewBox="0 0 24 24"><path d="M8 4v5H3m18 0h-5V4m0 16v-5h5M3 15h5v5"/></symbol>
+ </defs>
+</svg>
+<main>
+ <header>
+  <div class="brand">
+   <svg id="sigil" viewBox="0 0 54 54" fill="none" aria-hidden="true">
+    <circle cx="27" cy="27" r="23.4" stroke="currentColor" opacity=".28"/>
+    <path d="M7 37a22 22 0 0 0 41-4M6 21A22 22 0 0 1 26 5" stroke="currentColor" stroke-width="1.5"/>
+    <path d="M5 27 26 17l-7 9L42 14 24 38l2-10-5 3-7 1 5-6z" fill="currentColor"/>
+    <path d="m36 3 1.6 4.3L42 9l-4.4 1.6L36 15l-1.6-4.4L30 9l4.4-1.7z" fill="#f2bb8c"/>
+   </svg>
+   <div><div class="identity"><h1>Evenfall</h1><span class="build">LIFELIKE</span></div><p>Space Dragon · Inside the dragon</p></div>
+  </div>
+  <button id="jump" title="Play from drive alignment through the end of the flight">
+   <svg viewBox="0 0 26 22" aria-hidden="true"><path d="M2 5h9m-6 6h10M2 17h9m4-13 8 7-8 7"/></svg>Play full hyperspace
+  </button>
+ </header>
+ <div id="screen">
+  <section id="player" aria-label="Walkthrough">
+   <div id="stage"><video id="movie" src="Evenfall.mp4" preload="auto" playsinline aria-label="Evenfall cabin walkthrough and hyperspace flight"></video></div>
+   <div id="bar">
+    <div class="line">
+     <div class="rail"><input id="seek" type="range" min="0" value="0" step="1" aria-label="Seek through the walkthrough"><div id="points" aria-hidden="true"></div></div>
+     <div class="clock"><span id="elapsed">0:00</span> / <span id="duration"></span></div>
+    </div>
+    <div class="controls">
+     <div class="group">
+      <button id="play" title="Play" aria-label="Play"><svg aria-hidden="true"><use href="#playI"/></svg><span id="playText">Play</span></button>
+      <button id="restart" title="Replay from the beginning" aria-label="Replay from the beginning"><svg aria-hidden="true"><use href="#restartI"/></svg></button>
+      <button id="prev" title="Previous frame" aria-label="Previous frame"><svg aria-hidden="true" class="flip"><use href="#stepI"/></svg></button>
+      <button id="next" title="Next frame" aria-label="Next frame"><svg aria-hidden="true"><use href="#stepI"/></svg></button>
+     </div>
+     <div class="rates" role="group" aria-label="Playback speed">
+      <button data-speed=".25">0.25×</button><button data-speed=".5">0.5×</button><button data-speed="1" aria-pressed="true">1×</button>
+     </div>
+     <div class="group">
+      <div class="volume">
+       <button id="sound" title="Mute" aria-label="Mute"><svg aria-hidden="true"><use href="#soundI"/></svg></button>
+       <input id="volume" type="range" min="0" max="1" step=".05" value="1" aria-label="Volume">
+      </div>
+      <button id="expand" title="Fullscreen" aria-label="Fullscreen"><svg aria-hidden="true"><use href="#fullI"/></svg></button>
+     </div>
+    </div>
+   </div>
+  </section>
+  <aside aria-label="Flight chapters">
+   <div class="track">
+    <section class="summary"><div class="eyebrow">Now viewing</div><h2 id="title"></h2><p id="detail"></p></section>
+    <div class="contents"><h3>Chapters</h3><span id="index"></span></div>
+    <ol id="chapters"></ol>
+   </div>
+  </aside>
+ </div>
+ <p id="warn" role="status" hidden></p>
+ <footer>
+  <span>Evenfall &nbsp;·&nbsp; LIFELIKE build</span>
+  <div class="legend"><span><kbd>Space</kbd> Play or pause</span><span><kbd>←</kbd> <kbd>→</kbd> Step a frame</span><span><kbd>F</kbd> Fullscreen</span></div>
+ </footer>
+</main>
+<script src="chapters.js"></script>
+<script>
+'use strict'
+;(()=>{
+ const $=id=>document.getElementById(id)
+ const video=$('movie'),seek=$('seek'),list=$('chapters'),tour=window.tour
+ function warn(text){$('warn').hidden=!text;$('warn').textContent=text}
+ if(!tour||!tour.chapters?.length||!tour.fps||!tour.frames||!Number.isInteger(tour.jumpStart)){
+   warn('Chapters could not be loaded. Keep chapters.js beside Watch.html.')
+   return
+ }
+ const {frames,fps,chapters,jumpStart}=tour
+ const buttons=[]
+ let frame=0,chapter=-1,tick=0,stamp=0
+ const time=n=>{
+   const seconds=Math.floor(n/fps)
+   return Math.floor(seconds/60)+':'+String(seconds%60).padStart(2,'0')
+ }
+ const clamp=n=>Math.min(frames-1,Math.max(0,Math.round(n)))
+ function icon(id,key,label){
+   const b=$(id)
+   b.title=label
+   b.setAttribute('aria-label',label)
+   b.querySelector('use').setAttribute('href','#'+key+'I')
+ }
+ function transport(){
+   const running=!video.paused&&!video.ended
+   const label=running?'Pause':frame===frames-1?'Replay':'Play'
+   icon('play',running?'pause':'play',label)
+   $('playText').textContent=label
+ }
+ function reveal(){
+   const b=buttons[chapter]
+   if(!b)return
+   const box=b.getBoundingClientRect(),port=list.getBoundingClientRect()
+   if(box.top<port.top||box.bottom>port.bottom)list.scrollTop+=box.top-port.top+(box.height-port.height)/2
+ }
+ function update(n){
+   frame=clamp(n)
+   seek.value=frame
+   seek.style.setProperty('--value',(frame*100/Math.max(frames-1,1))+'%')
+   seek.setAttribute('aria-valuetext',time(frame)+', frame '+frame)
+   seek.title='Frame '+frame
+   $('elapsed').textContent=time(frame===frames-1?frames:frame)
+   $('prev').disabled=frame===0
+   $('next').disabled=frame===frames-1
+   let current=0
+   while(current+1<chapters.length&&chapters[current+1].frame<=frame)current++
+   if(chapter===current)return
+   chapter=current
+   buttons.forEach((b,i)=>b.setAttribute('aria-current',String(i===current)))
+   $('title').textContent=chapters[current].title
+   $('detail').textContent=chapters[current].detail||''
+   $('detail').scrollTop=0
+   $('index').textContent=(current+1)+' / '+chapters.length
+   reveal()
+ }
+ function speed(rate){
+   video.playbackRate=rate
+   document.querySelectorAll('[data-speed]').forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.speed)===rate)))
+ }
+ function follow(){
+   if(video.paused||video.ended)return
+   if(!video.seeking){
+     const n=clamp(Math.floor(video.currentTime*fps+.0001))
+     if(frame!==n)update(n)
+   }
+   tick=requestAnimationFrame(follow)
+ }
+ function pause(){
+   ++stamp
+   cancelAnimationFrame(tick)
+   if(!video.paused&&!video.seeking)update(Math.floor(video.currentTime*fps+.0001))
+   video.pause()
+   transport()
+ }
+ function play(){
+   const id=++stamp
+   warn('')
+   video.play().catch(()=>{
+     if(id!==stamp)return
+     pause()
+     warn('The movie could not be played. Open this page beside Evenfall.mp4 in a browser with H.264 support.')
+   })
+   transport()
+ }
+ function go(n,run=false){
+   pause()
+   update(n)
+   // Aim a small fraction into the selected frame to avoid rounding to the previous frame.
+   video.currentTime=(frame+.12)/fps
+   if(run)play()
+   else transport()
+ }
+ function toggle(){
+   if(!video.paused){pause();return}
+   if(video.ended||frame===frames-1)go(0,true)
+   else play()
+ }
+ function audio(){
+   const silent=video.muted||!video.volume
+   icon('sound',silent?'mute':'sound',silent?'Unmute':'Mute')
+   $('volume').value=silent?0:video.volume
+   $('volume').style.setProperty('--value',($('volume').value*100)+'%')
+ }
+ function mute(){
+   if(!video.volume){video.volume=1;video.muted=false}
+   else video.muted=!video.muted
+   audio()
+ }
+ async function full(){
+   try{
+     if(document.fullscreenElement)await document.exitFullscreen()
+     else await $('player').requestFullscreen()
+   }catch{warn('Fullscreen is unavailable in this browser.')}
+ }
+ seek.max=frames-1
+ $('duration').textContent=time(frames)
+ chapters.forEach((entry,i)=>{
+   const li=document.createElement('li'),b=document.createElement('button')
+   const name=document.createElement('span'),at=document.createElement('time')
+   name.textContent=entry.title
+   at.textContent=time(entry.frame)
+   at.dateTime='PT'+(entry.frame/fps).toFixed(3)+'S'
+   b.title=entry.detail||entry.title
+   b.dataset.frame=entry.frame
+   if(entry.frame===jumpStart)b.className='jump'
+   b.append(name,at)
+   b.onclick=()=>go(entry.frame,!video.paused)
+   buttons.push(b)
+   li.append(b)
+   list.append(li)
+   if(i&&entry.frame<frames-1){
+     const marker=document.createElement('i')
+     marker.style.left=(100*entry.frame/(frames-1))+'%'
+     $('points').append(marker)
+   }
+ })
+ video.onclick=toggle
+ video.onplaying=()=>{cancelAnimationFrame(tick);follow();transport()}
+ video.onpause=transport
+ video.onended=()=>{cancelAnimationFrame(tick);update(frames-1);transport()}
+ video.onvolumechange=audio
+ video.onerror=()=>warn('Cannot open Evenfall.mp4. Keep the movie in the same folder as Watch.html.')
+ if(video.error)video.onerror()
+ $('play').onclick=toggle
+ $('restart').onclick=()=>go(0,true)
+ $('prev').onclick=()=>go(frame-1)
+ $('next').onclick=()=>go(frame+1)
+ $('jump').onclick=()=>go(jumpStart,true)
+ $('sound').onclick=mute
+ $('volume').oninput=e=>{video.volume=Number(e.target.value);video.muted=!video.volume;audio()}
+ $('expand').hidden=!document.fullscreenEnabled
+ $('expand').onclick=full
+ document.onfullscreenchange=()=>icon('expand',document.fullscreenElement?'leave':'full',document.fullscreenElement?'Exit fullscreen':'Fullscreen')
+ document.querySelectorAll('[data-speed]').forEach(b=>b.onclick=()=>speed(Number(b.dataset.speed)))
+ seek.oninput=e=>go(Number(e.target.value))
+ window.addEventListener('resize',()=>requestAnimationFrame(reveal))
+ document.addEventListener('keydown',e=>{
+   if(e.metaKey||e.ctrlKey||e.altKey)return
+   if(e.code==='Space'&&!(e.target.tagName==='BUTTON'&&e.target.matches(':focus-visible')))toggle()
+   else if(e.key==='ArrowLeft'&&e.target!==$('volume'))go(frame-1)
+   else if(e.key==='ArrowRight'&&e.target!==$('volume'))go(frame+1)
+   else if(e.key.toLowerCase()==='m')mute()
+   else if(e.key.toLowerCase()==='f'&&document.fullscreenEnabled)full()
+   else return
+   e.preventDefault()
+ })
+ update(0)
+ transport()
+ speed(1)
+ audio()
+})()
+</script>
+</body>
+</html>

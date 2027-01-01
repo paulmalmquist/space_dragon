@@ -1,0 +1,77 @@
+int exit=-1,locked=-1;
+        StreamWriter log;
+        static PropertyInfo Prop(string p)=>typeof(DogfightEncounter).GetProperty(p,BindingFlags.NonPublic|BindingFlags.Instance);
+        static readonly PropertyInfo wake=Prop("FoldWake"),spool=Prop("Spool"),gain=Prop("RepairGain");
+        void Capture()
+        {
+            if(game.CabinActive&&frame%4==0){
+                string json=game.CrewDiagnostics();
+                details.Add("{\"frame\":"+frame+",\"crew\":"+(string.IsNullOrEmpty(json)?"null":json.Replace("\n","").Replace("\r",""))+"}");
+            }
+            var c=game.Cabin;var p=game.Flight.Position;var w=game.CabinWalk;
+            if(game.FoldsCompleted>0&&exit<0){exit=frame;length=frame+528;}
+            log.WriteLine(FormattableString.Invariant($"{frame},{(int)key},{c.Station},{c.Cursor},{c.Complete},{c.Held},{(c.Placed(0)?1:0)+(c.Placed(1)?2:0)+(c.Placed(2)?4:0)},{c.Ring(0)}{c.Ring(1)}{c.Ring(2)},{c.Aligned},{c.Cooldown:F6},{c.Disruption:F5},{spool?.GetValue(game)},{wake?.GetValue(game)},{game.FoldsCompleted},{game.RegroupSeconds:F6},{p.x:R},{p.y:R},{p.z:R},{gain?.GetValue(game)},{w?.Position.x:F4},{w?.Position.z:F4},{w?.Yaw:F4},{w?.Pitch:F4}"));
+            if(frame%60==0||key!=previous)log.Flush();
+            if((key!=previous&&key!=Buttons.None)||exit==frame||frame==exit+61) File.WriteAllText(Path.Combine(folder,frame.ToString("D6")+".json"),game.SnapshotJson());
+            OfflineFilm.MixGameFrame(pcm);Buffer.BlockCopy(pcm,0,pcmBytes,0,pcmBytes.Length);mix.Write(pcmBytes,0,pcmBytes.Length);
+            screen.ReadPixels(new Rect(0,0,screen.width,screen.height),0,0,false);
+            var header=new int[]{frame,0,screen.width,screen.height};var bytes=new byte[16];
+            Buffer.BlockCopy(header,0,bytes,0,16);HumPush(bytes);HumPush(screen.GetRawTextureData());
+        }
+        static bool At(int f,int a,int b)=>f>=a&&f<b;
+        // First-person camera, using only the game's normal mouse sensitivity and walk.
+        static readonly Vector3[] pans={
+            new Vector3(135,0,-8),new Vector3(190,0,-24),new Vector3(275,0,-26),
+            new Vector3(345,55,-25),new Vector3(478,58,-27),
+            new Vector3(556,0,-12),new Vector3(658,0,-12),new Vector3(748,-90,-11),
+            new Vector3(1196,-90,-11),new Vector3(1252,-42,-34),new Vector3(1370,-40,-32),
+            new Vector3(1460,40,-32),new Vector3(1595,42,-35),new Vector3(1660,98,-11),
+            new Vector3(2075,98,-11),new Vector3(2165,0,-10),new Vector3(2248,0,-10),
+            new Vector3(2308,-41,-32),new Vector3(2445,-39,-29),new Vector3(2509,-98,-12),
+            new Vector3(2865,-98,-12),new Vector3(2960,0,-10),new Vector3(3050,0,-10)
+        };
+        Vector2 Turn(int f)
+        {
+            if(f<135||f>=3070||!game.CabinActive||game.Cabin.Station!=0)return Vector2.zero;
+            var w=game.CabinWalk;
+            Vector3 goal=pans[0];
+            foreach(var next in pans){
+                if(next.x>f){float t=Mathf.InverseLerp(goal.x,next.x,f);goal=Vector3.Lerp(goal,next,t*t*(3f-2f*t));break;}
+                goal=next;
+            }
+            return new Vector2(Mathf.Clamp(Mathf.DeltaAngle(w.Yaw,goal.y),-1.68f,1.68f),Mathf.Clamp(goal.z-w.Pitch,-1.1f,1.1f))/.15f;
+        }
+        static readonly Buttons[] plates={Buttons.Space,Buttons.Right,Buttons.Space,Buttons.Space,Buttons.Right,Buttons.Space,Buttons.Space,Buttons.Right,Buttons.Space};
+        static readonly Buttons[] pipes={Buttons.Right,Buttons.Space,Buttons.Down,Buttons.Space,Buttons.Right,Buttons.Down,Buttons.Space,Buttons.Down,Buttons.Space};
+        Buttons Tour(int f)
+        {
+            if(f==90)return Buttons.G;
+            if(At(f,144,156))return Buttons.S;
+            if(At(f,262,274))return Buttons.D;
+            if(At(f,558,581))return Buttons.A;
+            Buttons b=Buttons.None;
+            if(At(f,588,652))b|=Buttons.W;
+            if(At(f,649,666))b|=Buttons.D;
+            if(f==780)return Buttons.Hull;
+            if(At(f,854,854+9*25)&&(f-854)%25==0)return plates[(f-854)/25];
+            if(f==1135||f==2030||f==2820)return Buttons.Overview;
+            if(At(f,1180,1194))return Buttons.D;
+            if(f==1688)return Buttons.Engine;
+            if(At(f,1758,1758+9*24)&&(f-1758)%24==0)return pipes[(f-1758)/24];
+            if(At(f,2175,2235))return Buttons.W;
+            if(f==2540)return Buttons.Weapon;
+            if(At(f,2605,2780)&&(f-2605)%28==0&&!game.Cabin.Complete)return Buttons.Space;
+            if(At(f,2972,3009))return Buttons.W;
+            if(f==3070)return Buttons.Drive;
+            if(f>=3155&&game.CabinActive&&game.Cabin.Station==5&&game.Cabin.Cooldown==0){
+                if(game.Cabin.Aligned&&game.Cabin.Cursor==3){
+                    if(locked<0)locked=f;
+                    if(f==locked+90)return Buttons.Space;
+                }
+                else if((f-3155)%36==0)return Buttons.Space;
+            }
+            return b;
+        }
+    }
+}
+#endif
