@@ -10,7 +10,9 @@ Write below in whatever order it occurs to you. Plain text is enough. You can al
 
 > Can I see a video of Lyla walking
 
-[SD-200](../docs/project/IDEA_LEDGER.md#sd-200--december-30-2026--people-before-gameplay) · CONFIRMED · in-progress. The label covers this new batch only. Keep the originals and their index private. The adult remains intact and the [child walking study](../docs/reports/2026-12-29-floorplan/portraits.md#child-walking-study) includes one requested private video of the existing model. Suit color and likeness approval remain OPEN.
+> Lets get some movement in her ponytail and have her blink and look around a little as she walks. Show me another short clip. A little smoother in the arms
+
+[SD-200](../docs/project/IDEA_LEDGER.md#sd-200--december-30-2026--people-before-gameplay) · CONFIRMED · in-progress. The label covers this new batch only. Keep the originals and their index private. The adult remains intact and the [child walking study](../docs/reports/2026-12-29-floorplan/portraits.md#child-walking-study) now includes a [second private clip](../docs/reports/2026-12-29-floorplan/portraits.md#second-walk) to compare the arm swing, ponytail, blinks and glances. Suit color and likeness approval remain OPEN.
 
 ### December 31, 2026 — SD-200 · Generic walking test
 

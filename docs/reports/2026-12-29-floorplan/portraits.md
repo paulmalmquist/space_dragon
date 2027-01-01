@@ -20,6 +20,34 @@ December 31, 2026 · SD-200 · art/people-first above 830a2879 · IMPLEMENTED an
 
 **Private clip on request.** December 31, 2026 · SD-200 · art/people-first above 5b78f08b. Rendered the unchanged Junior.blend using walk_render.py with the scene, its parent and a fresh private frame folder as arguments. The camera tracks from front to side. Cycles CPU rendered all 186 frames at three samples with denoising in about 561 seconds. FFmpeg encoded a silent H.264 MP4 with fast start, 576 × 720 at 36 fps for 5.167 seconds. The local file Lyla-walk.mp4 beside the model is 2,537,171 bytes, SHA-256 e246c79a9c98a93b8bddf659a6b13edd385deb7683b8a6a3eeafc7df393c3701. Verified 186 unique source PNGs, decoded every output frame and compared each to the corresponding render. Reviewed frames 1, 74, 143 and 186 from the MP4. Camera projections at every pose left at least 24 pixels beneath the shoes. Hair follows the head rigidly and the facial expression stays fixed. Phone playback NOT TESTED. Owner visual review remains OPEN.
 
+## Second walk
+
+December 31, 2026 · SD-200 · art/people-first above 3cd7bb9b · [Owner request](../../../ideas/INBOX.md#december-31-2026--sd-200--child-walking-study) · IMPLEMENTED for private review. Owner assessment OPEN. No release approval.
+
+**Reproduce.** In the same offline Blender 5.2.1 setup run `tools/asset-review/junior_motion.py` with the original Junior.blend and a new path ending in Junior.blend after `--`. The original SHA-256 starts with 4d9a8fe5. The second scene in the local Second walk folder is 41,107,528 bytes, SHA-256 15ddd4bd07a25abf19b83bbebef074c7056b6b6ee95b24d1f715023b5e21b19c. Use walk_render.py with a fresh frame folder as above. Keep Walk.blend for the unchanged steering preview.
+
+**Animation.** junior_arms.py smooths rotations over the repeating two strides and lets the hands trail by about half a frame. junior_glance.py moves the eyes before the neck and head, with matching lid, lash and tear motions. junior_swing.py uses acceleration of the violet tie and a damped pendulum to bend the hanging strands. The ends lag behind the bend and lift slightly over the shoulder during turns. The smile, outfit, walk timing, lighting and camera setup are inherited.
+
+**Verification.** check_junior.py on the revised file and check_junior_motion.py on both files passed. The 186 poses retained the original camera transform, hip and feet. The same contact test measured 12 landings with 0.0022 mm maximum flat tread drift. No hand or garment overlaps in the original test or the separate half-frame hand check. A projection check left at least 24 pixels beneath the shoes and 33 above the hair.
+
+| Check | First walk | Second walk |
+| --- | --- | --- |
+| Hip-relative wrist motion, RMS third difference over 62 frames (left / right, mm per frame cubed) | 3.395 / 3.390 | 1.568 / 1.688 |
+| Forward and back wrist range (left / right, mm) | 267 / 279 | 254 / 266 |
+| Eye motion | Fixed | Three glances. Full closure at 40–41 and 107–108 |
+| Mean ponytail tip travel relative to the head (side / fore-aft / vertical, mm) | Rigid | 40.6 / 33.1 / 33.2 |
+
+**Hair clearance.** Checked all 186 poses and repeated the 50 affected poses after lifting the ends clear of the shoulder. The control segments cleared the neck and cardigan. The 9,750 loose strands kept their roots fixed and the remaining 71,902 strands retained their shape. Subframe hair contact and hair-to-hair collision were not tested.
+
+**Video VERIFIED locally.** Lyla-walk-2.mp4, 2,529,226 bytes, SHA-256 51e53a897bfd8401d573d07e05f875a83b29f1415d72deb7605a0d4100fa0ca9. The first video and source still match their original digests. FFmpeg 9.0.1 encoded 186 unique renders as a silent fast-start H.264 file at 576 × 720, 36 fps, 5.167 s. Decoded and compared every frame to its render, with a worst frame mean absolute RGB difference of 2.21 levels or less out of 255. Inspected decoded frames 22, 40, 107, 129, 162 and 186. Both blinks read at full-body scale. The swing is clearest in profile and the hair tips look soft. Phone playback and runtime use NOT TESTED.
+
+**Offline render timing.** Matched 186-frame route at full output scale, Cycles CPU on Ryzen 7 5825U with 14 threads, three samples and denoising. Intervals use the render log save times and the measured first frame, including warmup. Some checks ran concurrently. These numbers cannot isolate the cost of the animation.
+
+| Take | Seconds | Median / p95 / p99 ms | Slowest 1% mean / worst ms | Over 33 ms | First frame ms |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Original | 561.41 | 2954 / 3235 / 3905 | 4792 / 5600 | 186 | 5600 |
+| Revised | 650.74 | 3281 / 4266 / 4578 | 5174 / 5328 | 186 | 5020 |
+
 ## Captured walk
 
 December 31, 2026 · SD-200 · art/people-first above a0bff2d1 · IMPLEMENTED for local review. Owner assessment OPEN. The [first take](#walking-test) and launchers remain intact.

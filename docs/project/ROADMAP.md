@@ -1,6 +1,6 @@
 # What comes next
 
-**December 31 / SD-200.** Review the [child walking video](../reports/2026-12-29-floorplan/portraits.md#child-walking-study) alongside the [captured adult walk](../reports/2026-12-29-floorplan/portraits.md#captured-walk). Keep game work and additional films on hold. [Current scope](../decisions/2026-12-30-people-first.md).
+**December 31 / SD-200.** Review the [two child walking clips](../reports/2026-12-29-floorplan/portraits.md#second-walk) alongside the [captured adult walk](../reports/2026-12-29-floorplan/portraits.md#captured-walk). Keep game work and additional films on hold. [Current scope](../decisions/2026-12-30-people-first.md).
 
 **December 31 / SD-200.** Follow the [Daz and Blender study](../reports/2026-12-29-floorplan/portraits.md#daz-and-blender) through a single, age-appropriate close-up. Judge the eyes, smile, skin and hairstyle in everyday clothing and in a suit. A stock face supports the separate material and movement studies. Keep the other four faces and game work on hold pending review.
 
