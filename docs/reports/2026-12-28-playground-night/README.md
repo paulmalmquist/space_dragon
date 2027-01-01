@@ -1,10 +1,10 @@
 # A brighter night in Luke's Playground
 
-December 28, 2026 · SD-170 · PG-07 · off until it wins in the player
+December 28, 2026 · SD-170 · PG-07 · **on since January 1, 2027**, when it [won its vote on frames from the Windows player](../2027-01-01-real-frames/README.md)
 
 The [clip review](../2026-12-28-clip-review/README.md) found Luke's Playground too dark to see. A third of the film is nearly black, one wall is burned out to white, and the lake stops at a hard line. This is a new night that fixes all three.
 
-**It's switched off, and nothing here has run in Unity.** To see it, build the Playground and start it with `-playgroundNewLooks night`.
+Everything below was measured on sketches drawn outside Unity, before the switch. To see the old night now, start the Playground with `-playgroundOldLooks night`.
 
 ![Four pairs of pictures of a boy in a back yard at night. On the left the garage wall is a white glare, the lawn is almost black and the lake ends in a ruled line. On the right the wall shows its plaster, the lawn is a muted green, and the lake is dark blue with a wooded shore behind it.](night.jpg)
 

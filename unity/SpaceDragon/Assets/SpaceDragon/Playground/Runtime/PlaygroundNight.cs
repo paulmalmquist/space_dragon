@@ -10,16 +10,16 @@ namespace SpaceDragon.Playground
     /// shade, the lamps glow instead of burning, trunks and leaves stop being black cutouts, and the lake
     /// fades into the sky in front of a wooded far shore.
     ///
-    /// Off until it wins a vote: <c>-playgroundNewLooks night</c> (or <c>all</c>) turns it on for one run.
-    /// It adds no light and no texture and widens no lamp. The scene file is never changed, so leaving the
-    /// scene, or starting without the switch, brings today's night back.
+    /// On since January 1, 2027, when it won its blind vote on frames from the Windows player with the frame
+    /// time held. <c>-playgroundOldLooks night</c> (or <c>all</c>) brings the old night back for one run.
+    /// It adds no light and no texture and widens no lamp. The scene file is never changed.
     /// </summary>
     public static class PlaygroundNight
     {
 #if UNITY_WEBGL && !UNITY_EDITOR
-        public static bool Enabled = false;
+        public static bool Enabled = false; // nobody has seen or timed it in a browser
 #else
-        public static bool Enabled = Asked(Environment.GetCommandLineArgs());
+        public static bool Enabled = !OldAskedFor(Environment.GetCommandLineArgs());
 #endif
 
         /// <summary>One lamp's new strength, and how far its light moves off the wall behind it (metres).</summary>
@@ -31,7 +31,7 @@ namespace SpaceDragon.Playground
             public Lamp(string name, float power, Vector3 move = default) { this.name = name; this.power = power; this.move = move; }
         }
 
-        // Tuned on sketches of the filmed minute (tools/unity/playground-night), not yet in the player.
+        // Tuned on sketches of the filmed minute (tools/unity/playground-night), then voted on in the player.
         public const float MoonPower = 2.2f, SkyExposure = 0.36f, FogStart = 28, FogEnd = 320;
         public static readonly Color ShadeAbove = new Color(0.38f, 0.44f, 0.57f), ShadeBeside = new Color(0.31f, 0.36f, 0.46f), ShadeBelow = new Color(0.18f, 0.19f, 0.21f);
         /// <summary>The sky's own colour where it meets the lake, so distance ends in sky and not in a dark band.</summary>
@@ -57,9 +57,9 @@ namespace SpaceDragon.Playground
             new Lamp("Playground.camera-fill", 1),
         };
 
-        internal static bool Asked(string[] arguments)
+        internal static bool OldAskedFor(string[] arguments)
         {
-            int at = Array.IndexOf(arguments, "-playgroundNewLooks") + 1;
+            int at = Array.IndexOf(arguments, "-playgroundOldLooks") + 1;
             return at > 0 && at < arguments.Length && Array.Exists(arguments[at].Split(','), look => look == "all" || look == "night");
         }
 

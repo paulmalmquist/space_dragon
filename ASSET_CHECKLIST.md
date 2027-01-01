@@ -1,5 +1,7 @@
 # Space Dragon asset checklist
 
+January 1 · [SD-170](ideas/INBOX.md#december-27-2026--judge-every-new-clip-sd-170). [Every scene's newest film, judged again](docs/plans/quality-loop.md#scene-reviews). Rows marked **Asset** in those lists need a better model or picture, so they're for the search for real-looking assets (SD-198). Worst first in each scene: The Hum's skin and light strips, the Dogfight's racer and enemy ships, the helmets, the garden center's parked cars, the afternoon's people and ground, the Playground's dock and houses, and the launch pad. [Vote and measurements](docs/reports/2027-01-01-real-frames/README.md).
+
 December 28 · [SD-170](ideas/INBOX.md#december-27-2026--judge-every-new-clip-sd-170) · N01–N05, N08, H06. [Every scene's newest film, judged](docs/plans/quality-loop.md#scene-reviews). Written and off: the garden center's traffic light lenses, sign letters and the back of its tall sign, and the yard's soft palm shade. Next for the street: trees, ground wear and better parked cars. [Measurements and votes](docs/reports/2026-12-28-clip-review/README.md).
 
 December 28 · [SD-171](ideas/INBOX.md#december-28-2026--town-drive-graphics-defaults-sd-171) · N01–N05. [DAYSTAR Windows views](docs/reports/2026-12-28-town-drive-defaults.md) show clearer lane paint and shadows with scanned asphalt, turf, stucco and inset panes enabled. Recheck the wet gutter in the next residential pass.

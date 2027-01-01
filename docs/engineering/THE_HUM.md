@@ -78,7 +78,7 @@ These switches go on the player's command line. They leave the normal checkpoint
 | `-storyFilm 12 -storyFrom 0 -storyUntil 60 -storyOut folder` | Saves every frame at 12 a second |
 | `-storyOldMotion all` | Everybody moves about as they did before December 27, to compare. Or only some of `feet`, `landings`, `heels`, `pivots`, `turns`, `steps`, `gaits`, `changes`, `arms`, `shoulders`, `hands` and `touch`. The [walking meter](../../tools/unity/walk-meter/README.md) checks each one |
 | `-storyOldShots heads` | The camera as it was before ECLIPSE, when some shots cut off people's heads |
-| `-storyNewLooks all` | Shows the looks that are written but still off: `moon` (soft palm shade), `puddle` and `flames`. Name only some to see those |
+| `-storyNewLooks all` | Shows the looks that are written but still off: `moon` (soft palm shade), `puddle` and `flames`. Name only some to see those. The last two [won their vote on real frames](../reports/2027-01-01-real-frames/README.md) and wait for a frame time |
 
 `cues.txt` in the output folder lists every line, cut and scene with its time. It also lists `jump` whenever a head, hand, foot or hip changes speed faster than a body can. A clean run has jumps only at scene changes.
 
