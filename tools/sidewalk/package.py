@@ -36,14 +36,14 @@ info = json.loads((root/'compile/source.json').read_text())
 assert sha(data/'Managed/SpaceDragon.TownDrive.Runtime.dll') == info['player']
 for name, expected in info['inputs'].items():
     assert sha(data/'StreamingAssets/TownDriveLocal'/name) == expected
-compare(root/'newBefore', root/'newAfter')
-for old, new, count in [('newBefore','Before',15), ('newAfter','After',15), ('faces4','Portraits',12)]:
+compare(root/'newBefore', root/'lake')
+for old, new, count in [('newBefore','Before',15), ('lake','After',15), ('faces5','Portraits',12)]:
     images = list((root/old).glob('*.png'))
     assert len(images) == count
     for image in images:
         put(image, review/new/image.name)
-for input_name, title in [('Street','Drive'),('Boy','Luke'),('Girl','Lyla'),('Team','Together')]:
-    source = root/('film'+input_name)
+for title in ('Drive','Luke','Lyla','Together'):
+    source = root/('take'+title)
     report = (source/'review.txt').read_text(encoding='utf-8-sig')
     assert 'duplicate frames 0 ' in report and report.startswith(title)
     with (source/'trace.csv').open() as f:

@@ -137,6 +137,44 @@ namespace SpaceDragon.TownDrive.Runtime
             return true;
         }
 
+        // Project the existing PALMETTO wear layer along the measured ribbon,
+        // preserving lane markings, imported UVs and surface geometry underneath.
+        public static Mesh WheelPaths()
+        {
+            var v=new List<Vector3>();
+            var uv=new List<Vector4>();
+            var triangles=new List<int>();
+            float station=0;
+            for(int i=0;i+1<edges.Count;i+=2)
+            {
+                var a=edges[i];var b=edges[i+1];
+                var center=(a.a+b.a+a.b+b.b)*.25f;
+                float length=((a.b+b.b-a.a-b.a)*.5f).magnitude;
+                if(length<.01f || length>6 || Mathf.Abs((a.a-b.a).magnitude-7)>.06f ||
+                    Mathf.Abs((a.b-b.b).magnitude-7)>.06f || center.x < -148 || center.x > -15)continue;
+                void Pair(Vector3 left,Vector3 right)
+                {
+                    v.Add(left+Vector3.up*.005f);
+                    v.Add(right+Vector3.up*.005f);
+                    uv.Add(new Vector4(-3.5f,station,3.5f,3.5f));
+                    uv.Add(new Vector4( 3.5f,station,3.5f,3.5f));
+                }
+                int j=v.Count;
+                Pair(a.a,b.a);
+                station+=length;
+                Pair(a.b,b.b);
+                triangles.AddRange(new[]{j,j+2,j+3,j,j+3,j+1});
+            }
+            if(v.Count==0)return null;
+            var mesh=new Mesh {name="SIDEWALK wheel paths"};
+            mesh.SetVertices(v);
+            mesh.SetUVs(0,uv);
+            mesh.SetTriangles(triangles,0);
+            mesh.UploadMeshData(true);
+            Debug.Log($"SIDEWALK weathered surface {station:F1} m");
+            return mesh;
+        }
+
         static bool InWalkArea(Bounds b) => b.center.x>=-145 && b.center.x<=-12 && b.center.z>=-67 && b.center.z<=-22;
         static void LowerCurb(MeshFilter filter)
         {
@@ -253,8 +291,14 @@ namespace SpaceDragon.TownDrive.Runtime
                     if(!road)
                     {
                         road=new Material(materials[0]);
-                        road.SetColor("baseColorFactor",road.GetColor("baseColorFactor")*1.38f);
-                        road.SetFloat("roughnessFactor",.90f);
+                        road.SetColor("baseColorFactor",road.GetColor("baseColorFactor")*1.94f);
+                        road.SetFloat("roughnessFactor",.84f);
+                        Debug.Log("SIDEWALK wet aggregate on "+id);
+                    }
+                    if(materials.Length>1 && materials[1] && materials[1].HasProperty("_RoadContrast"))
+                    {
+                        materials[1]=new Material(materials[1]);
+                        materials[1].SetFloat("_RoadContrast",.68f);
                     }
                     materials[0]=road;renderer.sharedMaterials=materials;
                 }

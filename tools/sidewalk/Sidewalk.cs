@@ -73,7 +73,24 @@ namespace SpaceDragon.TownDrive.Runtime
                 neighborhood=new SidewalkTown();
                 neighborhood.Apply();
 #endif
+                InstallPalmettoAtmosphere();
                 SidewalkStreet.Apply();
+                if(palmettoSky && RenderSettings.sun)
+                    palmettoSky.SetVector("_TowardSun",-RenderSettings.sun.transform.forward);
+                var wear=Resources.Load<Shader>("PalmettoPavement");
+                var mesh=SidewalkStreet.WheelPaths();
+                if(wear && wear.isSupported && mesh && surfaces!=null)
+                {
+                    var mat=new Material(wear);
+                    mat.SetTexture("_Aggregate",surfaces.StreetAggregate);
+                    mapAssets.Add(mesh);mapAssets.Add(mat);
+                    var overlay=new GameObject("SIDEWALK road");
+                    overlay.transform.SetParent(transform,true);
+                    overlay.AddComponent<MeshFilter>().sharedMesh=mesh;
+                    var r=overlay.AddComponent<MeshRenderer>();
+                    r.sharedMaterial=mat;
+                    r.shadowCastingMode=UnityEngine.Rendering.ShadowCastingMode.Off;
+                }
             }
             var pipeline=UnityEngine.Rendering.GraphicsSettings.currentRenderPipeline as UniversalRenderPipelineAsset;
             Debug.Log($"SIDEWALK {Application.unityVersion} {SystemInfo.graphicsDeviceName} {SystemInfo.graphicsDeviceType} {Screen.width}x{Screen.height} {QualitySettings.names[QualitySettings.GetQualityLevel()]} scale={pipeline?.renderScale} msaa={pipeline?.msaaSampleCount} shadows={pipeline?.shadowDistance}");

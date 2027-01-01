@@ -205,11 +205,95 @@ public sealed class SidewalkChild : IDisposable
             int size = Count(r,2048);
             var data = r.ReadBytes(4*size*size);
             if (data.Length!=4*size*size) throw new EndOfStreamException(key);
+            if (key=="Head" && size==1024) FeatherRoots(data);
             var texture = Keep(new Texture2D(size,size,TextureFormat.RGBA32,true,key=="Normal")
                 {name=Root.name+"."+key,filterMode=FilterMode.Trilinear,anisoLevel=2});
             texture.SetPixelData(data,0);
             texture.Apply(true,true);
             maps.Add(key,texture);
+        }
+    }
+
+    // Soften the edge where the projected roots meet skin. These windows
+    // follow the fitted head atlas and stop above the eyebrow and eye islands.
+    // Work once before mip generation, with a consistent comb direction and
+    // small variations in the distance that individual strands reach.
+    static void FeatherRoots(byte[] rgba)
+    {
+        var source = (byte[])rgba.Clone();
+        for (int y=482;y<748;y++)
+        for (int x=166;x<858;x++)
+        {
+            int dx = x-512;
+            int side = Math.Abs(dx);
+            if ((y<612 && side<160) || (y<566 && side<196)) continue;
+            int i = 4*(y*1024+x);
+            int right = dx<0 ? -1 : 1;
+            // Short strokes point back at the temples, upward at the part.
+            int u = side>170 ? 1 : 0;
+            int v = side>170 && y>566 ? 1 : 2;
+            int comb = x - (u==0 ? right*(y/4) : right*y);
+            int grain = unchecked((comb*747796405+289133645) ^ (comb*9107));
+            int reach = 2+((grain>>14)&3);
+            int along = (v*1024+right*u)*4;
+            int cross = (u*1024-right*v)*4;
+            int edge = Math.Abs(source[i+along*5]-source[i-along*5])
+                     + Math.Abs(source[i+cross*4]-source[i-cross*4]);
+            if (edge<35) continue;
+            float t = Mathf.Min(.74f,(edge-35)*.0068f);
+            for (int k=i;k<i+3;k++)
+            {
+                int sum = 4*source[k] + 3*source[k+reach*along] + 2*source[k-4*along]
+                        + source[k+7*along] + source[k-6*along]
+                        + source[k+cross*3] + source[k-cross*3]
+                        + source[k+cross*5] + source[k-cross*5];
+                rgba[k]=(byte)Mathf.Lerp(source[k],sum/15f,t);
+            }
+        }
+    }
+
+    // The loose locks are paired vertices along one curve. Pin the tied
+    // lengths to their original animation, softening only roots and temples.
+    void Groom(Vector3[] points, Vector2[] uv)
+    {
+        int stride = luke ? 10 : 16;
+        if (points.Length%stride!=0) return;
+        for (int i=0;i<points.Length;i+=stride)
+        {
+            if (uv[i].y>.05f) continue;
+            Vector3 root = (points[i]+points[i+1])*.5f;
+            if (root.z<.008f) continue;
+            float part = Mathf.InverseLerp(.041f,.073f,root.z)
+                       * Mathf.InverseLerp(1.066f,1.038f,root.y);
+            float temple = Mathf.InverseLerp(.052f,.066f,Mathf.Abs(root.x))
+                         * Mathf.InverseLerp(1.027f,.993f,root.y);
+            if (part+temple<.01f) continue;
+            float phase = (i/stride*73%101)/101f;
+            for (int j=0;j<stride;j+=2)
+            {
+                int a = i+j;
+                float t = j/(stride-2f);
+                Vector3 center = .5f*(points[a]+points[a+1]);
+                Vector3 half = points[a+1]-center;
+                if (!luke)
+                {
+                    float edge = part*Mathf.Max(0,1-t*3.2f);
+                    center += new Vector3(.0013f*Mathf.Sign(root.x),
+                        -.002f-.0032f*phase,.0008f)*edge;
+                    half *= 1-.65f*edge;
+                    float sweep = temple*Mathf.Max(0,1-2*t);
+                    center.y += .004f*sweep;
+                    half *= 1-.42f*sweep;
+                }
+                else
+                {
+                    // Ease the abrupt vertical edge above each ear.
+                    center.y += .0025f*temple*t;
+                    half *= 1-.32f*temple*t;
+                }
+                points[a]=center-half;
+                points[a+1]=center+half;
+            }
         }
     }
 
@@ -263,10 +347,20 @@ public sealed class SidewalkChild : IDisposable
             string key = r.ReadString();
             int n = Count(r,65534);
             var mesh = Keep(new Mesh { name = Root.name+"."+key });
-            mesh.vertices = Vectors(r,n);
-            mesh.normals = Vectors(r,n);
+            var vertices = Vectors(r,n);
+            var normals = Vectors(r,n);
             var uv = new Vector2[n];
             for (int i=0;i<n;i++) uv[i] = new Vector2(r.ReadSingle(),r.ReadSingle());
+            if (key=="Eye")
+            {
+                // Offset the iris islands outwards by just over one percent
+                // of the atlas. Preserve socket geometry and eye-led glances.
+                for (int j=0;j<n;j++)
+                    uv[j].x += uv[j].x<.5f ? .0155f : -.013f;
+            }
+            if (key=="Hair" && threshold>.1f) Groom(vertices,uv);
+            mesh.vertices = vertices;
+            mesh.normals = normals;
             mesh.uv = uv;
             mesh.bindposes = bind;
             var ids = r.ReadBytes(n*4);

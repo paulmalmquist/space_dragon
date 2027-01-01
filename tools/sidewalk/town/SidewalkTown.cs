@@ -52,6 +52,7 @@ namespace SpaceDragon.TownDrive.Runtime
                     foreach (var r in obj.GetComponentsInChildren<MeshRenderer>(true))
                         Existing(r);
                 for (int i=0; i<sites.Length; ++i) Plant(i);
+                FarBank();
                 Debug.Log($"[SIDEWALK] six frontages | {islands} planting beds, {trees} coastal trees, {shrubs} shrubs, {flowers} flower groups, {occluded} clipped original parts hidden, {cars} parked sedan");
             }
             catch (Exception exception)
@@ -96,8 +97,18 @@ namespace SpaceDragon.TownDrive.Runtime
                 byte[] data = input.ReadBytes(Count(input,3000000));
                 var tex = Keep(new Texture2D(2,2,TextureFormat.RGBA32,true,id=="normal") {
                     name="Sidewalk."+id, filterMode=FilterMode.Trilinear, anisoLevel=4 });
-                if (!tex.LoadImage(data,true) || tex.width>2048 || tex.height>2048)
+                if (!tex.LoadImage(data,id!="spray") || tex.width>2048 || tex.height>2048)
                     throw new InvalidDataException("Bad map " + id);
+                if(id=="spray")
+                {
+                    // The local atlas has binary alpha and black transparent pixels.
+                    // Carry the mean leaf colour through alpha zero before mip filtering.
+                    var pixels=tex.GetPixels32();
+                    var padding=new Color32(67,88,38,0);
+                    for(int j=0;j<pixels.Length;++j)if(pixels[j].a==0)pixels[j]=padding;
+                    tex.SetPixels32(pixels);
+                    tex.Apply(true,true);
+                }
                 maps.Add(id,tex);
             }
             Surfaces();
@@ -137,6 +148,19 @@ namespace SpaceDragon.TownDrive.Runtime
                         if (at<0 || at>=n) throw new InvalidDataException("Missing vertex");
                         index[j]=at;
                     }
+                    if(name=="sedan" && s==0 && count==728*3)
+                    {
+                        // Continuous windshield normals across the individually projected quads.
+                        foreach(int j in index)
+                        {
+                            Vector3 p=points[j];
+                            normals[j]=new Vector3(p.x*.27f,1,.30f+.34f*p.z).normalized;
+                        }
+                        mesh.normals=normals;
+                    }
+                    // SWF1 trim contains 80 six-sided gasket tubes then the extra wiper pair.
+                    // Keep the gasket alone. The source sedan already has blades.
+                    if(name=="sedan" && s==1 && count==1276*3) Array.Resize(ref index,80*6*6);
                     mesh.SetTriangles(index,s);
                 }
                 if (name.StartsWith("house",StringComparison.Ordinal)) mesh.RecalculateTangents();
@@ -346,6 +370,41 @@ namespace SpaceDragon.TownDrive.Runtime
             var lod=item.AddComponent<LODGroup>();
             lod.SetLODs(new[]{new LOD(.29f,new Renderer[]{renderer})});
             lod.RecalculateBounds();
+        }
+
+        void FarBank()
+        {
+            // Follow the landward edge of the pond opposite the T junction.
+            // Share the existing distant mesh and pair it with one low, shadowless batch.
+            var bank=Node("Far bank",root.transform,Vector3.zero,0,Vector3.one).transform;
+            var rng=new System.Random(123);
+            float Range(float lo,float hi)=>Mathf.Lerp(lo,hi,(float)rng.NextDouble());
+            void Grove(float x,float z,float h)
+            {
+                float radius=Range(2.18f,2.97f);
+                Place(bank,"treeFar",new Vector3(x,-.08f,z),Range(0,360),new Vector3(radius,h,radius),.042f);
+                for(int j=-1;j<=1;++j)
+                {
+                    var pos=new Vector3(x+Range(-2f,2f),-.14f,z+j*3.73f);
+                    var scale=new Vector3(Range(5.9f,9f),Range(3.6f,7.9f),Range(6f,10f));
+                    leafCluster.Add(new CombineInstance{mesh=meshes["shrub_02_b"],subMeshIndex=0,
+                        transform=Matrix4x4.TRS(pos,Quaternion.Euler(0,Range(0,360),0),scale)});
+                }
+            }
+            Grove(-211,-122,1.54f);
+            Grove(-220,-109,2.36f);
+            Grove(-222,-96,1.72f);
+            Grove(-230,-82,1.93f);
+            Grove(-237,-71,1.52f);
+            Grove(-242,-63,2.19f);
+            Grove(-250,-51,1.66f);
+            Grove(-244,-41,2.56f);
+            Grove(-246,-32,1.98f);
+            Grove(-235,-22,1.48f);
+            Grove(-231,-9,2.17f);
+            Grove(-218,4,1.93f);
+            Grove(-222,16,1.35f);
+            Batch(bank,"Thicket",leafCluster,materials["spray"],false);
         }
 
         void Plant(int index)
