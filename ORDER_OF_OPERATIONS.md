@@ -1,5 +1,7 @@
 # Space Dragon · Order of operations
 
+**January 1, 2027 · SD-209 · Start from [the development plan](docs/plans/DEVELOPMENT_PLAN.md).** Paul put character and environment design first (Luke and Lyla on one finished street, then the house, then the backyard), then abilities one at a time in a training area. The table below is the earlier order.
+
 **Working plan · Updated December 28, 2026** · [Current milestone](docs/plans/CURRENT_MILESTONE.md) · [What works today](docs/project/STATUS.md) · [Idea inbox](ideas/INBOX.md)
 
 **The story comes first, from the beginning (SD-156).** The next thing built is always the next part of the story: [chapter one](docs/engineering/THE_HUM.md), then The Passenger. The labs stay as code and tests, not as things to play. The longer-term goal remains a child pressing Continue the next day and recognizing the part they installed.

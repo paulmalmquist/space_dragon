@@ -10,6 +10,20 @@ Write below in whatever order it occurs to you. Plain text is enough. You can al
 
 ## New thoughts
 
+### January 1, 2027 — Characters and places first, then a training area (SD-209)
+
+Owner, the space-dragon channel
+
+> Ok we need a revised checklist and development plan now that my freestyle ideation has given us something to work with.
+>
+> I’ve gotten Lyla and Luke 3D modeled and performing basic walking. My instinct is to proceed incrementally with the implied capabilities based on my story ideation and step through them in a training area as we go. But first and foremost, character design and environment design should take precedence. Can you come up with a plan based on this new direction and what we’ve been struggling with and plans for addressing it? Show me where I can review it
+
+On where the two models came from: "Lenovo work". On whether the house should go ahead of the backyard, now that the opening is played indoors: "Move the house first". Then, on the house and yard: "Yeah I have to give a more complete inventory of the house and yard to fit this vision. We will step through it incrementally" (kept in [the house page](../docs/plans/HOUSE_LAYOUT.md#pauls-inventory-room-by-room)), and "I suspect you are behind because a lot of progress is local on Lenovo so I am just bookmarking what we need to do", so the inventory is bookmarked until the Lenovo's work is pushed.
+
+Once it was pushed, 2:44 PM ET: "Can you confirm you see the work I’m doing with Lyla and Luke? I used higher quality daz assets through blender mcp to upgrade the look". Then, 2:47 PM: "What I need now is a prompt to continue work on Lenovo perfecting the town from town drive and getting that photo realistic along with motion from Luke and Lyla".
+
+**CONFIRMED direction; the plan is PROPOSED.** Routed to [the development plan](../docs/plans/DEVELOPMENT_PLAN.md). It brings back a training area, which SD-156 had retired.
+
 ### December 28, 2026 — Town Drive graphics defaults (SD-171)
 
 Owner, chat (Lenovo local date)
