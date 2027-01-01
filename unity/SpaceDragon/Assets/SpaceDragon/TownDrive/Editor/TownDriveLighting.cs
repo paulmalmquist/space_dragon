@@ -13,6 +13,7 @@ namespace SpaceDragon.TownDrive.Editor
 
         static void ConfigureLighting()
         {
+            if (SliceStage >= 2) { ConfigureSliceWeather(); return; }
             // The scene's owned pipeline is active only inside Setup's scope;
             // its component selects the same serialized asset during play.
             if (GraphicsSettings.currentRenderPipeline != AssetDatabase.LoadAssetAtPath<UniversalRenderPipelineAsset>(PipelinePath))

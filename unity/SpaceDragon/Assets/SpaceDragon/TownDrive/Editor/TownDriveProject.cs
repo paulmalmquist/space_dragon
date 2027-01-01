@@ -150,6 +150,9 @@ namespace SpaceDragon.TownDrive.Editor
             ApplyResidentialArt(world);
             ApplyRoadArt(world);
             ApplyReferenceArt(world);
+            ApplySliceWetRoad(world);
+            ApplySliceFences(world);
+            ApplySliceEnclosure(world);
             ConfigureLighting();
             var camera = new GameObject("TownDrive.Camera").AddComponent<Camera>();
             camera.tag = "MainCamera";
@@ -168,6 +171,7 @@ namespace SpaceDragon.TownDrive.Editor
             foreach (var parked in manifest.parkedVehicles) foreach (double along in new[] { -1.1, 0, 1.1 })
                 obstacles.Add(new DriveObstacle { id = parked.id, x = parked.x + Math.Sin(parked.yaw) * along,
                     z = parked.z + Math.Cos(parked.yaw) * along, radius = .9 });
+            ApplySlicePlantCollisions(obstacles);
             var runtime = new GameObject("TownDriveRuntime").AddComponent<TownDriveExperience>();
             runtime.Configure(routeAsset, player.transform, camera, traffic, people.ToArray(), walks.ToArray(), obstacles.ToArray());
             runtime.ConfigurePipeline(pipeline);

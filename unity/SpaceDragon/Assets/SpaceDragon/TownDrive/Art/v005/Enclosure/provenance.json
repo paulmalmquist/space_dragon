@@ -1,0 +1,165 @@
+{
+  "schemaVersion": 1,
+  "assetId": "town-drive-slice-v005-enclosure-cards",
+  "sourceVideo": "assets/reference/videos/IMG_5754.MOV",
+  "sourceVideoSha256": "e71ecd70c1c6591a607d1c99960a2e0a4aa3e3d79174fa16e6e69b1222e064b0",
+  "authority": "Owner SD-052 and SD-088 explicitly permit local footage-derived game textures.",
+  "recipe": "tools/art/prepare-town-drive-slice-foliage.py",
+  "recipeSha256": "c17f4da7ba88fdd7710d6516280f12e5cc925f5335e633963cd392291bbc1536",
+  "ffmpeg": "ffmpeg version 9.0.1-essentials_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers",
+  "sources": [
+    {
+      "videoSeconds": 14.5,
+      "sourceFrameSha256": "835c72bfe16d835d128929a669baed38440b2452f0390b0fcffe5175704aca06",
+      "sourceFrameStored": "ignored cache only",
+      "sourcePixelSize": [
+        1080,
+        1920
+      ],
+      "cropsXYXY": [
+        [
+          18,
+          20,
+          410,
+          650
+        ],
+        [
+          330,
+          30,
+          765,
+          660
+        ]
+      ],
+      "compositePlacements": [
+        {
+          "crop": 0,
+          "box": [
+            -30,
+            104,
+            400,
+            520
+          ],
+          "mirror": false
+        },
+        {
+          "crop": 1,
+          "box": [
+            240,
+            30,
+            730,
+            536
+          ],
+          "mirror": false
+        },
+        {
+          "crop": 0,
+          "box": [
+            637,
+            102,
+            1050,
+            524
+          ],
+          "mirror": true
+        }
+      ]
+    },
+    {
+      "videoSeconds": 14.5,
+      "sourceFrameSha256": "835c72bfe16d835d128929a669baed38440b2452f0390b0fcffe5175704aca06",
+      "sourceFrameStored": "ignored cache only",
+      "sourcePixelSize": [
+        1080,
+        1920
+      ],
+      "cropsXYXY": [
+        [
+          5,
+          42,
+          370,
+          630
+        ],
+        [
+          245,
+          35,
+          755,
+          675
+        ]
+      ],
+      "compositePlacements": [
+        {
+          "crop": 1,
+          "box": [
+            -45,
+            115,
+            470,
+            558
+          ],
+          "mirror": false
+        },
+        {
+          "crop": 0,
+          "box": [
+            236,
+            38,
+            620,
+            535
+          ],
+          "mirror": true
+        },
+        {
+          "crop": 1,
+          "box": [
+            548,
+            75,
+            1060,
+            530
+          ],
+          "mirror": true
+        }
+      ]
+    }
+  ],
+  "assets": [
+    {
+      "id": "broadleaf-line-a",
+      "file": "broadleaf-line-a.png",
+      "size": [
+        1024,
+        512
+      ],
+      "mode": "RGBA",
+      "bytes": 701870,
+      "sha256": "ab44b2e7c6da91d8858f087bd17a62528a9b4e889c63484eafb0513d0f89cf09",
+      "transparentPixelsFraction": 0.3326911926269531,
+      "opaqueAtHalfCutoffFraction": 0.5930080413818359
+    },
+    {
+      "id": "broadleaf-line-b",
+      "file": "broadleaf-line-b.png",
+      "size": [
+        1024,
+        512
+      ],
+      "mode": "RGBA",
+      "bytes": 740976,
+      "sha256": "cd1b2508a467c021a1f179de82915cae7f06177ce463a94f07a9810a96d01794",
+      "transparentPixelsFraction": 0.32601165771484375,
+      "opaqueAtHalfCutoffFraction": 0.6126346588134766
+    }
+  ],
+  "processing": [
+    "Local auto-rotated frame extraction at 14.5 seconds; the inspected 14.0-second candidate was rejected for motion blur.",
+    "Only upper crown crops are used, excluding all visible vehicles, plates, people, signs, houses and cabin.",
+    "Selective 3px median of small bright outliers; luminance/blue-sky alpha key and conservative edge-brightness cap; deterministic rounded crown envelope to avoid frame-edge rectangles.",
+    "Mild foliage-only warmth correction, authored non-random crown positions/mirroring, Lanczos reduction and 2px transparent border."
+  ],
+  "limits": [
+    "Far-distance card artwork only: use behind 3D planting, not as nearby trees or a surveyed panorama.",
+    "Source blur, some wet-glass softness and baked lighting remain; no claim of recovered sharp detail or physical albedo.",
+    "Crown outlines/composition are edited derivatives, not a literal seamless captured panorama.",
+    "Prefer clamped alpha-cutout at 0.42, no cast shadows, fog-aware unlit shading or restrained ambient-lit shading; photographic pixels already carry lighting."
+  ],
+  "publication": "Only these masked foliage derivatives/provenance are tracked. Raw movies, full frames and preview board remain ignored. No external upload/generator used.",
+  "pillow": "12.2.0",
+  "numpy": "2.4.4"
+}

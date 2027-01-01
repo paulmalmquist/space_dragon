@@ -58,7 +58,7 @@ namespace SpaceDragon.TownDrive.Editor
             if (data?.route == null || data.junctions == null) throw new InvalidDataException("Road art requires the unchanged mapped route and junctions.");
             var report = new TownDriveRoadEvidence {
                 result = "Succeeded", routeSha256 = HashFile(DataPath), paintHeight = RoadPaintHeight,
-                reference = "IMG_5754: 00:10-00:30 unmarked residential road; 00:35 short marked stop/splitter approach; 00:55-01:15 Winston/gate guidance; 02:15 and 04:15 divided-road lane/median treatment.",
+                reference = SliceStage >= 3 ? "SD-088 fresh IMG_5754 review: Starpass unmarked; double yellow visible after the right turn at 00:26.5/00:28, continuing toward the 00:35 planted splitter. Outside S175 retains the v004 plan." : "v004 historical interpretation: unmarked ordinary Green Island, short marked stop/splitter approach. Superseded within S175 by SD-088's sharper-frame inspection.",
                 scope = "Reference-led paint only. Local extents are conservative approximations on the preserved mapped route; arterial outer-loop compression remains. Original paint stays inactive and recoverable in the Editor but is excluded from player builds. Source meshes, route, obstacles and saves are unchanged."
             };
             foreach (var renderer in world.GetComponentsInChildren<MeshRenderer>(true))
@@ -148,13 +148,24 @@ namespace SpaceDragon.TownDrive.Editor
             var route = new DriveRoute(data.route); var result = new List<RoadPaintStroke>();
             var greenTurn = data.route.turns.Single(turn => turn.id == "green-island-terrace");
             var highwayTurn = data.route.turns.Single(turn => turn.id == "terrace-hypoluxo");
-            // The court and ordinary Green Island stretch are unmarked in the film.
-            // A short local approach treatment begins before the stop/splitter;
-            // Winston's centerline continues toward the gate, then becomes a
-            // single guide beside the gate island. These extents are estimates.
+            // Fresh half-second inspection resolves faint lines obscured by wet
+            // window glare: Starpass is unmarked, Green Island is double yellow.
+            // v004 remains reproducible below stage3; all outside strokes retain
+            // their original inputs and sampling exactly.
             foreach (float side in new[] { -.11f, .11f })
             {
-                Add("green-island-stop-approach", "yellow", greenTurn.approachS - 32, greenTurn.approachS - 2, side, .10f);
+                if (SliceStage >= 3)
+                {
+                    Add("green-island-filmed-center", "yellow", 35, 98, side, .10f);
+                    var taper = new[] { 98d, 100d, 102d }.Select(s =>
+                    {
+                        var p = route.PointAtDistance(s); float offset = side + .75f * (float)((s - 98) / 4);
+                        return new Vector3((float)p.x + Mathf.Cos((float)p.yaw) * offset, RoadPaintHeight, (float)p.z - Mathf.Sin((float)p.yaw) * offset);
+                    }).ToArray();
+                    result.Add(new RoadPaintStroke { id = "green-island-splitter-taper", color = "yellow", fromS = 98, toS = 102, offset = 0, width = .10f, points = taper });
+                    Add("green-island-stop-approach", "yellow", 102, greenTurn.approachS - 2, .75f + side, .10f);
+                }
+                else Add("green-island-stop-approach", "yellow", greenTurn.approachS - 32, greenTurn.approachS - 2, side, .10f);
                 Add("winston-gate-approach", "yellow", greenTurn.exitS + 4, data.route.gateS - 14, side, .10f);
             }
             Add("gate-island-guide", "yellow", data.route.gateS - 14, highwayTurn.approachS - 2, -.11f, .10f);
@@ -190,6 +201,9 @@ namespace SpaceDragon.TownDrive.Editor
                     // paint margin. A strip never bridges a turning intersection.
                     bool clear = !data.junctions.Any(junction =>
                     {
+                        // The main Green Island centerlines continue past this
+                        // blocked side-court T; it is not a driven route turn.
+                        if (SliceStage >= 3 && id.StartsWith("green-island-") && junction.id == "green-island-terrace-court") return false;
                         double dx = b.x - a.x, dz = b.z - a.z;
                         double t = Math.Max(0, Math.Min(1, ((junction.x - a.x) * dx + (junction.z - a.z) * dz) / (dx * dx + dz * dz)));
                         return Math.Pow(a.x + t * dx - junction.x, 2) + Math.Pow(a.z + t * dz - junction.z, 2) < Math.Pow(junction.radius + .35f, 2);

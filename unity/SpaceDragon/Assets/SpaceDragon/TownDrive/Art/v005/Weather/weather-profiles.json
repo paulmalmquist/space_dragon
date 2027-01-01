@@ -1,0 +1,215 @@
+{
+  "schemaVersion": 1,
+  "selectedProfile": "filmed-bright-wet",
+  "scope": "Lighting is global to Town Drive; wet-film geometry is limited to the mapped Starpass/Green Island slice. The original v004 dry profile is retained for comparison and later sunny footage.",
+  "reference": "IMG_5754.MOV 00:10-00:45. Wet road, diffuse illumination and blue/white broken cloud; not a uniformly gray dark sky. Recorded through wet/tinted glass with phone auto exposure. Revision2 follows observed road height +2mm, lowers sky exposure against source HDR statistics, and uses a cool sky tint to approach filmed RGB samples. First revision was rejected visually before performance measurement. Revision4 uses explicit mip0 HDR sky sampling with a documented cloud-elevation remap; camera and world horizon stay fixed. Rejected flat-blue revision3 is retained in local evidence.",
+  "filmed": {
+    "id": "filmed-bright-wet",
+    "skyExposure": 0.55,
+    "skyRotation": 212,
+    "sunIntensity": 0.85,
+    "shadowStrength": 0.15,
+    "sunColor": {
+      "r": 0.94,
+      "g": 0.97,
+      "b": 1.0,
+      "a": 1.0
+    },
+    "ambientSky": {
+      "r": 0.75,
+      "g": 0.82,
+      "b": 0.84,
+      "a": 1
+    },
+    "ambientEquator": {
+      "r": 0.6,
+      "g": 0.68,
+      "b": 0.6,
+      "a": 1
+    },
+    "ambientGround": {
+      "r": 0.3,
+      "g": 0.37,
+      "b": 0.27,
+      "a": 1
+    },
+    "reflectionIntensity": 0.72,
+    "fogColor": {
+      "r": 0.53,
+      "g": 0.68,
+      "b": 0.73,
+      "a": 1
+    },
+    "fogStart": 110,
+    "fogEnd": 300,
+    "postExposure": 0.4,
+    "contrast": -7,
+    "saturation": -5,
+    "temperature": -2,
+    "tint": -1,
+    "skyTint": {
+      "r": 0.88,
+      "g": 0.98,
+      "b": 1,
+      "a": 1
+    },
+    "shadowDistance": 120,
+    "shadowResolution": 2048,
+    "shadowCascades": 4,
+    "ambientOcclusionEnabled": true,
+    "wetRoadEnabled": true,
+    "skyHorizonLift": 0.3
+  },
+  "ambientOcclusion": {
+    "halfResolution": true,
+    "depthNormals": false,
+    "samples": 4,
+    "radiusMetres": 0.6,
+    "intensity": 0.65,
+    "falloffMetres": 70,
+    "directLightingStrength": 0.08,
+    "blur": "Gaussian"
+  },
+  "wetMask": {
+    "width": 1024,
+    "height": 512,
+    "minimumX": -165,
+    "maximumX": 16,
+    "minimumZ": -98,
+    "maximumZ": 16,
+    "fromS": 0,
+    "toS": 175,
+    "channels": "R wetness; G smoothness; B normal flattening; A coverage. Authored ellipses and gutter/tire bands, no stochastic scattering.",
+    "patches": [
+      {
+        "s": 9,
+        "offset": -2.4,
+        "alongRadius": 3.8,
+        "acrossRadius": 0.7,
+        "strength": 0.8
+      },
+      {
+        "s": 21,
+        "offset": 0.7,
+        "alongRadius": 2.7,
+        "acrossRadius": 1.1,
+        "strength": 0.75
+      },
+      {
+        "s": 44,
+        "offset": 2.5,
+        "alongRadius": 3.8,
+        "acrossRadius": 0.6,
+        "strength": 0.9
+      },
+      {
+        "s": 69,
+        "offset": -1,
+        "alongRadius": 5,
+        "acrossRadius": 1.3,
+        "strength": 0.7
+      },
+      {
+        "s": 88,
+        "offset": -2.4,
+        "alongRadius": 4,
+        "acrossRadius": 0.65,
+        "strength": 0.8
+      },
+      {
+        "s": 102,
+        "offset": 1,
+        "alongRadius": 7,
+        "acrossRadius": 0.8,
+        "strength": 0.7
+      },
+      {
+        "s": 124,
+        "offset": -2.3,
+        "alongRadius": 5,
+        "acrossRadius": 0.7,
+        "strength": 0.9
+      },
+      {
+        "s": 138,
+        "offset": 2.4,
+        "alongRadius": 4.1,
+        "acrossRadius": 0.7,
+        "strength": 0.85
+      },
+      {
+        "s": 151,
+        "offset": 0.5,
+        "alongRadius": 3.4,
+        "acrossRadius": 0.8,
+        "strength": 0.8
+      },
+      {
+        "s": 158,
+        "offset": -1.5,
+        "alongRadius": 4,
+        "acrossRadius": 1.2,
+        "strength": 0.9
+      }
+    ],
+    "filmLiftMetres": 0.002
+  },
+  "dry": {
+    "id": "dry-v004",
+    "skyExposure": 0.85,
+    "skyRotation": 270,
+    "skyTint": {
+      "r": 0.5,
+      "g": 0.5,
+      "b": 0.5,
+      "a": 0.5
+    },
+    "sunIntensity": 1.6,
+    "shadowStrength": 1,
+    "sunColor": {
+      "r": 1,
+      "g": 0.97,
+      "b": 0.92,
+      "a": 1
+    },
+    "ambientSky": {
+      "r": 0.48,
+      "g": 0.58,
+      "b": 0.68,
+      "a": 1
+    },
+    "ambientEquator": {
+      "r": 0.31,
+      "g": 0.34,
+      "b": 0.36,
+      "a": 1
+    },
+    "ambientGround": {
+      "r": 0.14,
+      "g": 0.15,
+      "b": 0.12,
+      "a": 1
+    },
+    "reflectionIntensity": 0.6,
+    "fogColor": {
+      "r": 0.72,
+      "g": 0.77,
+      "b": 0.79,
+      "a": 1
+    },
+    "fogStart": 210,
+    "fogEnd": 420,
+    "postExposure": 0.25,
+    "contrast": 5,
+    "saturation": 0,
+    "temperature": 0,
+    "tint": 0,
+    "shadowDistance": 120,
+    "shadowResolution": 2048,
+    "shadowCascades": 4,
+    "ambientOcclusionEnabled": false,
+    "wetRoadEnabled": false
+  },
+  "selection": "slice-plan.json weatherProfile overrides selectedProfile. Empty plan value uses selectedProfile. Valid IDs: dry-v004, filmed-bright-wet. Public SelectProfile applies preset feature defaults; review weather=false changes only lighting to dry and leaves explicit AO/wet ablation flags independent. RestoreReviewFeatures returns the configured plan/config default.",
+  "shadowScope": "Both presets retain current 120m / 2048px / 4 cascades. Future reductions require separate measurement. Runtime changes only the explicitly bound TownDriveURP shadow distance, main-light shadow resolution and cascade count; MSAA/HDR unchanged."
+}

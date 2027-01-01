@@ -1177,3 +1177,19 @@ Owner wording:
 > please take another lap through my reference video and come up with legitimate ideas for increasing the realism of the current iteration. the yellow lines are not straight (and not present in many of the example video's cases) and we need more photo realistic blender assets too. start with those and input them in the game
 
 Routing receipt: **CONFIRMED / technically verified; agent visual inspection complete**, continuing SD-052/074. [Decision](../docs/decisions/2026-11-01-town-drive-reference-road-assets.md), [evidence](../docs/reports/2026-11-01-town-drive-reference-road-assets.md). Sampled both supplied timelines, corrected paint presence/geometry, authored and integrated three Blender plant families. Fourteen scene checks, both browser backends, focus recovery and full lap/reload pass. Driving/map/save data and source assets are preserved. Recorded remaining foliage darkness, repeated surroundings and memory cost; full photorealism remains unfinished.
+
+## November 1, 2026 — Rebuild the filmed Town Drive neighborhood slice (SD-088)
+
+Owner wording (verbatim):
+
+> im not getting enough progress in the neighborhood visuals. can you please present a better plan for that world closer to the video of the drive i went on?
+
+> see the before and after is not really a dramatic enough change for me
+
+> Sure I can always take another video when it's nice out
+
+> You can move the more trivial things around
+
+> Use real housing fronts. No one cares
+
+Routing receipt: **CONFIRMED / in-progress**. [Decision](../docs/decisions/2026-11-01-town-drive-video-slice.md). Replace whole-route polishing with a filmed S0–175 slice, preserving route/driving/checkpoints/population logic/saves and mapped lakes. Four calibrated video/v004/new views; stage weather, enclosure, ground and real house fronts; stop for an honest visual review after enclosure. Local reference derivatives permitted by SD-052; purchases/cloud uploads require asking. Measure each feature on AMD at1280×720 in chase/cabin and both browser backends, p95<33ms. Owner approval and kids’ recognition remain NOT TESTED. Open a PR and **do not merge**, overriding standing merge authority. SD-087 remains allocated to the concurrent Luke channel; checked local/main ledger and open PRs28/15/13 before taking88.

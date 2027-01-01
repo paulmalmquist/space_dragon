@@ -64,10 +64,12 @@ namespace SpaceDragon.TownDrive.Editor.Tests
                 for (int index = 0; index < array.arraySize; index++) Assert.That(array.GetArrayElementAtIndex(index).objectReferenceValue, Is.Not.Null);
             }
             Assert.That(receipt.importedAssets.Length, Is.EqualTo(manifest.assets.Length));
+            int sliceFenceTriangles = TownDriveProject.SliceStage >= 3 ? ValidateSliceFenceTriangleRemovalForLegacyInventory() : 0;
             foreach (var asset in manifest.assets)
             {
                 var root = Node(asset.kind == "interior" ? "TownDrive.OptionalInterior" : "TownDrive.Asset." + asset.id).gameObject;
-                Assert.That(TownDriveProject.TriangleCount(root), Is.EqualTo(asset.expectedImportedTriangleCount), asset.id);
+                int approvedRemoval = asset.id == "home-neighborhood" ? sliceFenceTriangles : 0;
+                Assert.That(TownDriveProject.TriangleCount(root), Is.EqualTo(asset.expectedImportedTriangleCount - approvedRemoval), asset.id);
                 Assert.That(TownDriveProject.Meshes(root).Length, Is.EqualTo(asset.expectedImportedMeshCount), asset.id);
             }
         }

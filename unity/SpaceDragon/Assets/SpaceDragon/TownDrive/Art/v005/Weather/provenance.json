@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "provider": "Poly Haven",
+  "license": "CC0-1.0",
+  "licenseUrl": "https://polyhaven.com/license",
+  "credit": "Powered by Poly Haven",
+  "retrieved": "2026-11-01",
+  "assets": [
+    {
+      "id": "kloofendal_overcast_puresky",
+      "author": "Greg Zaal",
+      "url": "https://polyhaven.com/a/kloofendal_overcast_puresky",
+      "metadataUrl": "https://api.polyhaven.com/info/kloofendal_overcast_puresky",
+      "fileMetadataUrl": "https://api.polyhaven.com/files/kloofendal_overcast_puresky",
+      "downloadUrl": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/1k/kloofendal_overcast_puresky_1k.hdr",
+      "path": "overcast-sky.hdr",
+      "bytes": 1174053,
+      "md5": "d5c53f6432193893e7dc17eb65e67409",
+      "sha256": "5f98aa01d43a49cd899299751a978b3e5559a76300198b5dd2d9c68ecc4ad130",
+      "modifications": "Source HDR bytes unchanged. Revised Unity import:256-face RGBAHalf cubemap with specular mips, explicit WebGL format; exposure/tint/rotation swappable. Automatic DXT5/RGBM iteration was rejected for flat sky appearance in actual player."
+    }
+  ],
+  "wetMask": "Original locally generated derivative from explicit weather-profiles.json patch coordinates, gutter bands and tire paths. No raw video pixels or random scatter.",
+  "shader": "Original URP thin coating,2mm above each actual asphalt surface. Premultiplied fog/coverage; nearest-only transparent depth write prevents duplicate blending across overlapping context/ribbon geometry. Sky-only reflection probe; no SSR or moving-object reflections.",
+  "networkScope": "Downloaded public CC0 source only. No cloud upload, paid asset or runtime network request."
+}

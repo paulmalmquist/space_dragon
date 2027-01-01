@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "stage": 2,
+  "fromS": 0,
+  "toS": 175,
+  "scope": "SD-088 filmed neighborhood slice only. Stage0 is unchanged v004 world with review camera; stage2 weather,3 enclosure,4 ground,5 facades,6 optional palms. No randomized placement. Fixed route, lakes, simulation, traffic/pedestrian logic, checkpoints and saves.",
+  "weatherProfile": "filmed-bright-wet",
+  "spanFiles": [
+    "Spans/starpass.json",
+    "Spans/green-island.json",
+    "Spans/splitter-junction.json"
+  ]
+}

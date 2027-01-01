@@ -1,0 +1,132 @@
+{
+  "schemaVersion": 1,
+  "source": "IMG_5754.MOV",
+  "scope": "FROZEN independent comparison registration after review of actual v004 captures2026-11-01T23-38-56-820Z. Consistent before/new camera setup; not calibrated camera recovery or approval of scene visual match.",
+  "sourcePixelSize": [
+    1080,
+    1920
+  ],
+  "focalAssumption": "Uncalibrated main-camera portrait HFOV45.3 degrees; crop effective FOV computed from common f. Phone zoom/intrinsics unknown. Do not claim photogrammetric camera recovery.",
+  "heightScope": "1.45m estimated passenger handheld camera; not surveyed.",
+  "targets": [
+    {
+      "id": "court-fronts",
+      "videoSeconds": 10.5,
+      "sourceCrop": [
+        0,
+        580,
+        1080,
+        608
+      ],
+      "cropPath": "artifacts/unity-town-drive-slice-v005/reference/targets/court-fronts.jpg",
+      "sourceFrameSha256": "0604034f2ebe98d43cae0f20038b65d6542a6f236152520e9af9ae25a7b59173",
+      "pose": {
+        "routeS": 0,
+        "x": 5,
+        "z": -5,
+        "height": 1.45,
+        "yawDegrees": -70,
+        "pitchDegrees": -4,
+        "rollDegrees": 2,
+        "verticalFov": 26.43992340509696,
+        "aspect": 1.7763157894736843
+      },
+      "confidence": "Low for home pose",
+      "roadYawDegrees": -157.42370853219944,
+      "registerBeforeFreeze": false,
+      "registrationReason": "Initial game-spawn position was too near the west lot; footage starts in the court/apron. East-court estimate increases viewing distance without changing lens. Source door/SUV eye-height appears about65-70percent down crop. Location remains LOW confidence.",
+      "registrationStatus": "FROZEN",
+      "cropSha256": "82f8f4cbb4ba679c349b6a85d142ff3a363f41e7aadcc8cb7d90eecaa4350cf9"
+    },
+    {
+      "id": "court-left-layering",
+      "videoSeconds": 12.5,
+      "sourceCrop": [
+        0,
+        850,
+        800,
+        450
+      ],
+      "cropPath": "artifacts/unity-town-drive-slice-v005/reference/targets/court-left-layering.jpg",
+      "sourceFrameSha256": "b6ae8033843acd99dc7b06b154966929c64e6de3612aa82029220a98666d3b49",
+      "pose": {
+        "routeS": 8,
+        "x": -9.704971262180576,
+        "z": -16.861456623741997,
+        "height": 1.45,
+        "yawDegrees": 90,
+        "pitchDegrees": 5,
+        "rollDegrees": 0,
+        "verticalFov": 19.72664408502418,
+        "aspect": 1.7777777777777777
+      },
+      "confidence": "Low for home pose",
+      "roadYawDegrees": -157.42370853219944,
+      "registerBeforeFreeze": false,
+      "registrationReason": "Close planting is the comparison target; no visible true horizon recovered. Retain initial pose and low confidence. Missing hedge in v004 is an art difference, not a reason to move camera.",
+      "registrationStatus": "FROZEN",
+      "cropSha256": "775dddc1678347564834e28f2e2356e5ad7eb0ef6923b9065b982158aaa5c9f2"
+    },
+    {
+      "id": "green-island-frontage",
+      "videoSeconds": 31.5,
+      "sourceCrop": [
+        0,
+        830,
+        1024,
+        576
+      ],
+      "cropPath": "artifacts/unity-town-drive-slice-v005/reference/targets/green-island-frontage.jpg",
+      "sourceFrameSha256": "457eb4f58da6fbb345ba1be330cf09ee270eb2dc6c63423ac57066d69167ca0a",
+      "pose": {
+        "routeS": 45,
+        "x": -33.96333882681058,
+        "z": -32.91123342849401,
+        "height": 1.45,
+        "yawDegrees": -74,
+        "pitchDegrees": 2,
+        "rollDegrees": 0,
+        "verticalFov": 25.09357013761036,
+        "aspect": 1.7777777777777777
+      },
+      "confidence": "Moderate routeS, low camera intrinsics",
+      "roadYawDegrees": -81.90307352942635,
+      "registerBeforeFreeze": false,
+      "registrationReason": "Source garage front scale suggests roughly25m range; implied ground-plane eye-line about42percent down crop. Baseline pitch5 placed eye-line too high. RouteS/yaw/lens unchanged.",
+      "registrationStatus": "FROZEN",
+      "cropSha256": "352c82c790b033d8dd15e85e4d5ecfab18380a239a203a238b89b7e5f6d17685"
+    },
+    {
+      "id": "splitter-palms",
+      "videoSeconds": 35.0,
+      "sourceCrop": [
+        0,
+        900,
+        960,
+        540
+      ],
+      "cropPath": "artifacts/unity-town-drive-slice-v005/reference/targets/splitter-palms.jpg",
+      "sourceFrameSha256": "af0afa18f5c6286d7305d46c15d5d099c3bb20a5747fb8076d318326267c368e",
+      "pose": {
+        "routeS": 82,
+        "x": -71.40076751760395,
+        "z": -32.591125531910556,
+        "height": 1.45,
+        "yawDegrees": -105,
+        "pitchDegrees": 1,
+        "rollDegrees": 3,
+        "verticalFov": 23.570478872173215,
+        "aspect": 1.7777777777777777
+      },
+      "confidence": "Moderate routeS, low camera intrinsics",
+      "roadYawDegrees": -101.16026447483324,
+      "registerBeforeFreeze": false,
+      "registrationReason": "Source distant palm/stop-sign bases roughlyY270-295 at70-80m imply eye-line nearY245 in540px crop. Baseline pitch3.5 eye-line nearY190 was too high. RouteS/yaw/lens unchanged.",
+      "registrationStatus": "FROZEN",
+      "cropSha256": "98a2b2f4ef14ea1646fa20707bc0f01a7219d785afa38af51cff0e257d551160"
+    }
+  ],
+  "registrationStatus": "FROZEN",
+  "reviewedBaselineRun": "2026-11-01T23-38-56-820Z",
+  "freezeLimits": "Home position LOW confidence; other route positions moderate estimates from navigation timing; handheld height and lens uncalibrated. The same camera and source crops must remain fixed for all steps. Do not retune new-stage cameras to hide scene geometry failures."
+}

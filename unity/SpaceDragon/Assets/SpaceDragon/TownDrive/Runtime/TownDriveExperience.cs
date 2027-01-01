@@ -20,6 +20,12 @@ namespace SpaceDragon.TownDrive.Runtime
         public bool rearViewActive,rearViewSupported;
         public int rearViewCaptures;
         public float rearViewCaptureCpuMs;
+        public bool reviewCameraSupported,reviewCameraActive;
+        public string reviewCameraId,reviewWeatherState,reviewArtState;
+        public bool playerCameraEnabled;
+        public int reviewHiddenPlayerRenderers;
+        public Vector3 reviewCameraPosition,reviewCameraEuler,playerCameraEuler;
+        public float reviewCameraFieldOfView,reviewCameraAspect,playerCameraFieldOfView;
         public double frameSeconds,droppedSeconds,displayedYaw,displayedSpeed;
         public Vector3 displayedCarPosition,cameraPosition,cabinEyeLocal;
         public RouteSample targetAhead;
@@ -34,7 +40,7 @@ namespace SpaceDragon.TownDrive.Runtime
 
     /// <summary>Detailed scene host. Transform animation observes the same interpolated pose as the camera.</summary>
     [DisallowMultipleComponent]
-    public sealed class TownDriveExperience : MonoBehaviour
+    public sealed partial class TownDriveExperience : MonoBehaviour
     {
         [SerializeField] private TextAsset routeData;
         [SerializeField] private Transform playerRoot;
@@ -212,7 +218,7 @@ namespace SpaceDragon.TownDrive.Runtime
             driveCamera.transform.SetPositionAndRotation(frame.position,frame.rotation);driveCamera.fieldOfView=frame.fieldOfView;
             dashboard?.Update(renderedPose.speed);
             RenderPopulation();
-            rearView?.Tick(cabin,session.Paused);
+            rearView?.Tick(cabin&&!ReviewCameraActive,session.Paused);
             foreach(var light in signalMaterials)
             {
                 var signal=Array.Find(session.Traffic.Signals,item=>item.id==light.id);if(signal==null)continue;
@@ -337,6 +343,7 @@ namespace SpaceDragon.TownDrive.Runtime
                 result.signals=Array.ConvertAll(session.Traffic.Signals,signal=>new DriveSignalSnapshot{id=signal.id,s=signal.s,phase=DriveTraffic.Phase(signal,session.Traffic.ElapsedSeconds)});
                 result.recommendedSpeed=session.Simulation.Route.RecommendedSpeedAt(state.routeS);result.targetAhead=session.Simulation.Route.LanePoseAt(state.routeS+(result.recommendedSpeed<12?3+Math.Abs(state.speed)*.35:8+Math.Abs(state.speed)*.55));
             }
+            WriteReviewCameraSnapshot(result);
             return JsonUtility.ToJson(result);
         }
         public void RequestSnapshot()
@@ -356,6 +363,7 @@ namespace SpaceDragon.TownDrive.Runtime
         public void StopReviewInput(){ReleaseInput();}
         private void OnGUI()
         {
+            if(ReviewCameraActive)return;
             if(titleStyle==null){titleStyle=new GUIStyle(GUI.skin.label){fontSize=23,fontStyle=FontStyle.Bold};bodyStyle=new GUIStyle(GUI.skin.label){fontSize=14,wordWrap=true};}
             if(!ready){GUI.Box(new Rect(18,18,Math.Min(Screen.width-36,560),100),"");GUI.Label(new Rect(32,28,530,80),string.IsNullOrEmpty(error)?"Preparing Town Drive…":"Town Drive could not start: "+error,bodyStyle);return;}
             var state=session.State;GUI.Box(new Rect(16,16,390,92),"");GUI.Label(new Rect(30,21,360,32),Math.Round(Math.Abs(state.speed)*2.236936)+" mph  ·  "+session.Simulation.Route.LabelAt(state.routeS),titleStyle);
@@ -374,6 +382,7 @@ namespace SpaceDragon.TownDrive.Runtime
         }
         private void OnDestroy()
         {
+            ReleaseReviewCamera();
             if(session!=null)session.CheckpointChanged-=OnCheckpointChanged;dashboard?.Dispose();
             foreach(var light in signalMaterials)if(light.material!=null)Destroy(light.material);
             foreach(var material in frontGlazingMaterials)if(material!=null)Destroy(material);

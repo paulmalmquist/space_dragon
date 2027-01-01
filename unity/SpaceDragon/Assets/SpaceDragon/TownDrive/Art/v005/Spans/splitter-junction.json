@@ -1,0 +1,190 @@
+{
+  "id": "splitter-junction",
+  "reference": "IMG_5754 35s island agave and clustered feather palms;36\u201343s white turn guidance and low roof/hedge background",
+  "scope": "Island planting fits preserved road/lane centerline; width is constrained by unchanged lane geometry. Signs/ground detailed stage4. Existing dressing is replaced through the45m visible lot/backdrop layer, with a strict S175 end-tangent cap; mapped roads/lakes and houses stay fixed.",
+  "fromS": 100,
+  "toS": 175,
+  "clearDistance": 45,
+  "plants": [
+    {
+      "id": "splitter.royal.0",
+      "kind": "royal-palm",
+      "s": 108,
+      "offset": 0,
+      "along": 0,
+      "height": 11.8,
+      "width": 5.7,
+      "depth": 5.5,
+      "yaw": 12,
+      "collisionRadius": 0.24
+    },
+    {
+      "id": "splitter.royal.1",
+      "kind": "royal-palm",
+      "s": 119,
+      "offset": 0,
+      "along": 0,
+      "height": 12.9,
+      "width": 6.2,
+      "depth": 6.0,
+      "yaw": 138,
+      "collisionRadius": 0.24
+    },
+    {
+      "id": "splitter.royal.2",
+      "kind": "royal-palm",
+      "s": 132,
+      "offset": 0,
+      "along": 0,
+      "height": 11.5,
+      "width": 5.6,
+      "depth": 5.8,
+      "yaw": 229,
+      "collisionRadius": 0.24
+    },
+    {
+      "id": "junction.right.palm",
+      "kind": "royal-palm",
+      "s": 146,
+      "offset": 13,
+      "along": 0,
+      "height": 13.4,
+      "width": 6.4,
+      "depth": 6.0,
+      "yaw": 47,
+      "collisionRadius": 0.24
+    },
+    {
+      "id": "junction.left.palm",
+      "kind": "fan-palm",
+      "s": 141,
+      "offset": -13,
+      "along": 0,
+      "height": 10.5,
+      "width": 5.2,
+      "depth": 5.0,
+      "yaw": 156,
+      "collisionRadius": 0.28
+    },
+    {
+      "id": "junction.left.canopy",
+      "kind": "canopy",
+      "s": 159,
+      "offset": -26,
+      "along": 0,
+      "height": 15,
+      "width": 20,
+      "depth": 17,
+      "yaw": 204,
+      "collisionRadius": 0.5
+    },
+    {
+      "id": "junction.right.canopy",
+      "kind": "canopy",
+      "s": 166,
+      "offset": 25,
+      "along": 0,
+      "height": 15,
+      "width": 20,
+      "depth": 17,
+      "yaw": 287,
+      "collisionRadius": 0.5
+    },
+    {
+      "id": "junction.hedge.0",
+      "kind": "clipped-hedge",
+      "s": 130,
+      "offset": 12,
+      "along": 0,
+      "height": 1.65,
+      "width": 3.7,
+      "depth": 1.4,
+      "yaw": -106,
+      "collisionRadius": 0
+    },
+    {
+      "id": "junction.hedge.1",
+      "kind": "clipped-hedge",
+      "s": 133.5,
+      "offset": 12,
+      "along": 0,
+      "height": 1.65,
+      "width": 3.7,
+      "depth": 1.4,
+      "yaw": -106,
+      "collisionRadius": 0
+    },
+    {
+      "id": "junction.hedge.2",
+      "kind": "clipped-hedge",
+      "s": 137,
+      "offset": 12,
+      "along": 0,
+      "height": 1.65,
+      "width": 3.7,
+      "depth": 1.4,
+      "yaw": -106,
+      "collisionRadius": 0
+    },
+    {
+      "id": "junction.hedge.3",
+      "kind": "clipped-hedge",
+      "s": 140.5,
+      "offset": 12,
+      "along": 0,
+      "height": 1.65,
+      "width": 3.7,
+      "depth": 1.4,
+      "yaw": -106,
+      "collisionRadius": 0
+    },
+    {
+      "id": "junction.hedge.4",
+      "kind": "clipped-hedge",
+      "s": 144,
+      "offset": 12,
+      "along": 0,
+      "height": 1.65,
+      "width": 3.7,
+      "depth": 1.4,
+      "yaw": -106,
+      "collisionRadius": 0
+    }
+  ],
+  "backdrops": [
+    {
+      "id": "junction.backdrop.end",
+      "s": 158,
+      "offset": 35,
+      "along": 12,
+      "width": 40,
+      "height": 12,
+      "bottom": 5,
+      "yaw": -100,
+      "texture": "broadleaf-line-a.png"
+    },
+    {
+      "id": "junction.backdrop.south",
+      "s": 169,
+      "offset": -40,
+      "along": 0,
+      "width": 38,
+      "height": 12,
+      "bottom": 4,
+      "yaw": 170,
+      "texture": "broadleaf-line-b.png"
+    }
+  ],
+  "islands": [
+    {
+      "id": "green-island.splitter",
+      "fromS": 102,
+      "toS": 140,
+      "halfWidth": 0.52,
+      "curbWidth": 0.12,
+      "height": 0.13,
+      "tipAgaveS": 103.4,
+      "reference": "IMG_5754 00:35 central rosette and palm bed. Width constrained to remain clear of unchanged +/-1.75m traffic paths; the filmed island is wider and remains a known geometric mismatch."
+    }
+  ]
+}

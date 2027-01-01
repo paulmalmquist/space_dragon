@@ -1,6 +1,7 @@
 using System;
 using System.IO;
 using System.Linq;
+using System.Collections.Generic;
 using NUnit.Framework;
 using UnityEditor;
 using UnityEngine;
@@ -14,6 +15,7 @@ namespace SpaceDragon.TownDrive.Editor.Tests
         {
             var input = TownDriveProject.LoadReferenceArtManifest();
             var report = JsonUtility.FromJson<TownDriveProject.TownDriveReferenceEvidence>(File.ReadAllText(TownDriveProject.ReferenceArtReceipt));
+            var slice = ValidatedReferenceSliceOverrides(report);
             Assert.That(report.result, Is.EqualTo("Succeeded"));
             Assert.That(report.inputManifestSha256, Is.EqualTo(TownDriveProject.HashFile(TownDriveProject.ReferenceArtInputs + "/reference-art.json")));
             Assert.That(report.sourceReceiptSha256, Is.EqualTo(input.sourceReceiptSha256));
@@ -35,9 +37,10 @@ namespace SpaceDragon.TownDrive.Editor.Tests
                 Assert.That(Vector3.Distance(original.localScale, source.scale), Is.LessThan(.0001f), source.id);
                 Assert.That(Quaternion.Angle(original.rotation, source.rotationQuaternion), Is.LessThan(.001f), source.id);
                 bool replaced = source.assetId == "vegetation-palm" || source.assetId == "vegetation-hedge";
-                Assert.That(original.gameObject.activeSelf, Is.EqualTo(!replaced), source.id);
-                Assert.That(original.tag, Is.EqualTo(replaced ? "EditorOnly" : "Untagged"), "Only superseded source plants are excluded from the player.");
-                if (!replaced) AssertReferencePlayerIncluded(original);
+                bool sliceHidden = slice.sourceIds.Contains(source.id);
+                Assert.That(original.gameObject.activeSelf, Is.EqualTo(!replaced && !sliceHidden), source.id);
+                Assert.That(original.tag, Is.EqualTo(replaced || sliceHidden ? "EditorOnly" : "Untagged"), "Only v004 replacements or independently bounded SD-088 source roots may leave the player.");
+                if (!replaced && !sliceHidden) AssertReferencePlayerIncluded(original);
                 Assert.That(original.GetComponentsInChildren<MeshFilter>(true).All(filter => filter.sharedMesh != null), Is.True);
             }
             var vegetationTemplates = manifest.assets.Where(asset => asset.kind == "vegetation").Select(asset => Node("TownDrive.Asset." + asset.id)).ToArray();
@@ -53,7 +56,9 @@ namespace SpaceDragon.TownDrive.Editor.Tests
             Assert.That(fallback.gameObject.activeSelf, Is.False, "Retain the v003 generator output as inactive rollback, without double crowns.");
             Assert.That(fallback.tag, Is.EqualTo("EditorOnly"));
             var rollbackRoots = sources.Cast<Transform>().Where(part => part.CompareTag("EditorOnly")).Concat(new[] { fallback }).ToArray();
-            Assert.That(rollbackRoots.Length, Is.EqualTo(856));
+            int additionalSourceRollback = manifest.vegetationInstances.Count(part => slice.sourceIds.Contains(part.id) && part.assetId != "vegetation-palm" && part.assetId != "vegetation-hedge");
+            Assert.That(rollbackRoots.Length, Is.EqualTo(856 + additionalSourceRollback), "The original v004 receipt remains immutable; only bounded slice canopy roots add source rollback.");
+            rollbackRoots = rollbackRoots.Concat(slice.instanceNames.Select(Node)).ToArray();
             foreach (var rollback in rollbackRoots)
             {
                 Assert.That(rollback.GetComponentsInChildren<Collider>(true), Is.Empty);
@@ -124,10 +129,15 @@ namespace SpaceDragon.TownDrive.Editor.Tests
         {
             var input = TownDriveProject.LoadReferenceArtManifest();
             var report = JsonUtility.FromJson<TownDriveProject.TownDriveReferenceEvidence>(File.ReadAllText(TownDriveProject.ReferenceArtReceipt));
+            var slice = ValidatedReferenceSliceOverrides(report);
             var root = Node("TownDrive.ReferenceArt"); Assert.That(root.gameObject.activeInHierarchy, Is.True);
             AssertReferencePlayerIncluded(root);
-            Assert.That(root.GetComponentsInChildren<Transform>(true).All(node => node.CompareTag("Untagged") && !node.gameObject.isStatic), Is.True,
-                "Replacement art must remain in the player and reuse shared geometry without static batching.");
+            foreach (var node in root.GetComponentsInChildren<Transform>(true))
+            {
+                bool sliceRollback = node.parent == root && slice.instanceNames.Contains(node.name);
+                Assert.That(node.tag, Is.EqualTo(sliceRollback ? "EditorOnly" : "Untagged"), "Only explicitly listed slice instance roots may be excluded: " + node.name);
+                Assert.That(node.gameObject.isStatic, Is.False, "Shared instance geometry must not be world-baked again.");
+            }
             Assert.That(root.localPosition, Is.EqualTo(Vector3.zero)); Assert.That(root.localRotation, Is.EqualTo(Quaternion.identity)); Assert.That(root.localScale, Is.EqualTo(Vector3.one));
             Assert.That(root.GetComponentsInChildren<Collider>(true), Is.Empty);
             var groups = root.GetComponentsInChildren<LODGroup>(true); var renderers = root.GetComponentsInChildren<MeshRenderer>(true);
@@ -180,6 +190,9 @@ namespace SpaceDragon.TownDrive.Editor.Tests
                 var placement = report.placements.Single(item => item.instanceName == group.name);
                 var model = input.models.Single(item => item.id == placement.modelId);
                 Assert.That(group.transform.parent, Is.EqualTo(root));
+                bool sliceHidden = slice.instanceNames.Contains(group.name);
+                Assert.That(group.gameObject.activeSelf, Is.EqualTo(!sliceHidden), "All unlisted v004 instances, including every outside-slice instance, remain active.");
+                if (!sliceHidden) AssertReferencePlayerIncluded(group.transform);
                 Assert.That(Vector3.Distance(group.transform.position, placement.position), Is.LessThan(.0001f));
                 Assert.That(Vector3.Distance(group.transform.localScale, placement.appliedScale), Is.LessThan(.0001f));
                 Assert.That(Quaternion.Angle(group.transform.rotation, placement.appliedRotation), Is.LessThan(.001f));
@@ -242,6 +255,83 @@ namespace SpaceDragon.TownDrive.Editor.Tests
             Assert.That(node, Is.Not.Null);
             for (var ancestor = node; ancestor != null; ancestor = ancestor.parent)
                 Assert.That(ancestor.CompareTag("EditorOnly"), Is.False, node.name + " must survive player build with all of its ancestors.");
+        }
+
+        sealed class ReferenceSliceOverrides
+        {
+            public readonly HashSet<string> sourceIds = new HashSet<string>();
+            public readonly HashSet<string> instanceNames = new HashSet<string>();
+        }
+        [Serializable] sealed class ReferenceSliceRouteEnvelope { public DriveRouteData route; }
+
+        ReferenceSliceOverrides ValidatedReferenceSliceOverrides(TownDriveProject.TownDriveReferenceEvidence original)
+        {
+            var result = new ReferenceSliceOverrides();
+            var plan = TownDriveProject.LoadSlicePlan();
+            if (plan.stage < 3) return result; // v004/baseline/weather keep every old assertion strict.
+            Assert.That(plan.fromS, Is.Zero); Assert.That(plan.toS, Is.EqualTo(175));
+            Assert.That(File.Exists(TownDriveProject.SliceArtReceipt), Is.True, "Slice visibility changes require their own generated receipt.");
+            var receipt = JsonUtility.FromJson<TownDriveProject.SliceEvidence>(File.ReadAllText(TownDriveProject.SliceArtReceipt));
+            Assert.That(receipt.result, Is.EqualTo("Succeeded")); Assert.That(receipt.stage, Is.EqualTo(plan.stage));
+            Assert.That(receipt.routeSha256, Is.EqualTo("4c5eba111e226ffd53daf5dfe7ca68274eb1b643d58fb4c6955e863e401c47ff"));
+            Assert.That(receipt.sourceManifestSha256, Is.EqualTo(TownDriveProject.HashFile(TownDriveProject.ManifestPath)));
+            Assert.That(receipt.hiddenSourcePlantIds, Is.Not.Null); Assert.That(receipt.hiddenReferenceInstanceNames, Is.Not.Null);
+            Assert.That(receipt.hiddenSourcePlantIds.Distinct().Count(), Is.EqualTo(receipt.hiddenSourcePlantIds.Length));
+            Assert.That(receipt.hiddenReferenceInstanceNames.Distinct().Count(), Is.EqualTo(receipt.hiddenReferenceInstanceNames.Length));
+            Assert.That(receipt.spanHashes, Is.EqualTo(plan.spanFiles.Select(file => file + ":" + TownDriveProject.HashFile(TownDriveProject.SliceInputs + "/" + file)).ToArray()));
+            var spans = TownDriveProject.LoadSliceSpans();
+            foreach (var span in spans)
+            {
+                Assert.That(span.fromS, Is.InRange(0, 175)); Assert.That(span.toS, Is.InRange(span.fromS, 175));
+                Assert.That(span.clearDistance, Is.GreaterThan(0).And.LessThanOrEqualTo(45));
+            }
+            var route = JsonUtility.FromJson<ReferenceSliceRouteEnvelope>(File.ReadAllText(TownDriveProject.DataPath)).route;
+            foreach (string id in receipt.hiddenSourcePlantIds)
+            {
+                var source = manifest.vegetationInstances.SingleOrDefault(item => item.id == id);
+                Assert.That(source, Is.Not.Null, "Unknown source plant in slice override: " + id);
+                AssertReferenceSlicePosition(source.position, route, spans, id);
+                result.sourceIds.Add(id);
+            }
+            foreach (string name in receipt.hiddenReferenceInstanceNames)
+            {
+                var source = original.placements.SingleOrDefault(item => item.instanceName == name);
+                Assert.That(source, Is.Not.Null, "Unknown v004 instance in slice override: " + name);
+                AssertReferenceSlicePosition(source.position, route, spans, name);
+                var instance = Node(name);
+                Assert.That(instance.parent, Is.EqualTo(Node("TownDrive.ReferenceArt")), "Only a full named v004 instance root may be excluded.");
+                Assert.That(instance.gameObject.activeSelf, Is.False); Assert.That(instance.tag, Is.EqualTo("EditorOnly"));
+                result.instanceNames.Add(name);
+            }
+            return result;
+        }
+
+        // Independent double-precision projection from immutable route samples.
+        // Never trust a receipt's s/distance or a possibly moved scene transform,
+        // and do not call the generator's SliceNearest/SliceOverridesPlant helper.
+        static void AssertReferenceSlicePosition(Vector3 position, DriveRouteData route, TownDriveProject.SliceSpan[] spans, string id)
+        {
+            double bestDistance = double.PositiveInfinity, bestS = 0, endX = 0, endZ = 0, endDx = 0, endDz = 0;
+            for (int i = 1; i < route.samples.Length; i++)
+            {
+                var a = route.samples[i - 1]; var sourceB = route.samples[i];
+                if (a.s >= 175) break;
+                double endS = Math.Min(175, sourceB.s), fraction = (endS - a.s) / (sourceB.s - a.s);
+                double bx = a.x + (sourceB.x - a.x) * fraction, bz = a.z + (sourceB.z - a.z) * fraction;
+                double dx = bx - a.x, dz = bz - a.z, lengthSquared = dx * dx + dz * dz;
+                Assert.That(lengthSquared, Is.GreaterThan(0));
+                double t = Math.Max(0, Math.Min(1, ((position.x - a.x) * dx + (position.z - a.z) * dz) / lengthSquared));
+                double distance = Math.Sqrt(Math.Pow(position.x - a.x - dx * t, 2) + Math.Pow(position.z - a.z - dz * t, 2));
+                if (distance < bestDistance) { bestDistance = distance; bestS = a.s + (endS - a.s) * t; }
+                if (endS == 175) { endX = bx; endZ = bz; double length = Math.Sqrt(lengthSquared); endDx = dx / length; endDz = dz / length; }
+            }
+            // Only an endpoint projection needs the terminal cap. Extending
+            // that plane across this bent route incorrectly excludes earlier
+            // frontage whose nearest valid segment is well before S175.
+            if (bestS >= 175 - .001)
+                Assert.That((position.x - endX) * endDx + (position.z - endZ) * endDz, Is.LessThanOrEqualTo(.01), "No endpoint radius may hide plants beyond S175: " + id);
+            Assert.That(spans.Any(span => bestS >= span.fromS - .01 && bestS <= span.toS + .01 && bestDistance <= span.clearDistance + .01), Is.True,
+                "Original plant is outside every approved span envelope: " + id + " S=" + bestS + " distance=" + bestDistance);
         }
     }
 }

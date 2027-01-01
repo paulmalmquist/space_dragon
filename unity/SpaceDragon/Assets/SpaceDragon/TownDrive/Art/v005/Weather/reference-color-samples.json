@@ -1,0 +1,225 @@
+{
+  "scope": "Encoded image statistics only, not photometry. Camera automatic exposure, windshield tint/reflections, water droplets and source compression are present. Use relative ordering/saturation, not absolute material albedo.",
+  "samples": [
+    {
+      "frame": "10p5",
+      "region": "blue sky",
+      "rectangle": [
+        450,
+        20,
+        450,
+        250
+      ],
+      "medianRgb8": [
+        107,
+        170,
+        213
+      ],
+      "medianEncodedLuma8": 159.8,
+      "p10p90EncodedLuma8": [
+        149.2,
+        195.3
+      ]
+    },
+    {
+      "frame": "10p5",
+      "region": "white cloud",
+      "rectangle": [
+        80,
+        320,
+        360,
+        210
+      ],
+      "medianRgb8": [
+        136,
+        194,
+        216
+      ],
+      "medianEncodedLuma8": 182.8,
+      "p10p90EncodedLuma8": [
+        173.8,
+        200.7
+      ]
+    },
+    {
+      "frame": "10p5",
+      "region": "pale-gray wall",
+      "rectangle": [
+        530,
+        785,
+        60,
+        140
+      ],
+      "medianRgb8": [
+        140,
+        172,
+        167
+      ],
+      "medianEncodedLuma8": 164.8,
+      "p10p90EncodedLuma8": [
+        158.8,
+        166.8
+      ]
+    },
+    {
+      "frame": "10p5",
+      "region": "cream garage wall",
+      "rectangle": [
+        920,
+        955,
+        120,
+        75
+      ],
+      "medianRgb8": [
+        182,
+        200,
+        164
+      ],
+      "medianEncodedLuma8": 193.8,
+      "p10p90EncodedLuma8": [
+        118.2,
+        197.1
+      ]
+    },
+    {
+      "frame": "12p5",
+      "region": "near broadleaf hedge",
+      "rectangle": [
+        150,
+        940,
+        350,
+        240
+      ],
+      "medianRgb8": [
+        78,
+        95,
+        69
+      ],
+      "medianEncodedLuma8": 89.8,
+      "p10p90EncodedLuma8": [
+        67.8,
+        114.2
+      ]
+    },
+    {
+      "frame": "31p5",
+      "region": "damp midroad",
+      "rectangle": [
+        150,
+        1210,
+        250,
+        160
+      ],
+      "medianRgb8": [
+        189,
+        200,
+        204
+      ],
+      "medianEncodedLuma8": 198.2,
+      "p10p90EncodedLuma8": [
+        189.0,
+        200.7
+      ]
+    },
+    {
+      "frame": "31p5",
+      "region": "lawn",
+      "rectangle": [
+        740,
+        1210,
+        250,
+        110
+      ],
+      "medianRgb8": [
+        156,
+        174,
+        105
+      ],
+      "medianEncodedLuma8": 165.0,
+      "p10p90EncodedLuma8": [
+        160.3,
+        167.3
+      ]
+    },
+    {
+      "frame": "35p0",
+      "region": "cloud-blue sky",
+      "rectangle": [
+        60,
+        520,
+        420,
+        210
+      ],
+      "medianRgb8": [
+        168,
+        204,
+        225
+      ],
+      "medianEncodedLuma8": 197.1,
+      "p10p90EncodedLuma8": [
+        193.0,
+        204.3
+      ]
+    },
+    {
+      "frame": "35p0",
+      "region": "wet road",
+      "rectangle": [
+        40,
+        1240,
+        190,
+        130
+      ],
+      "medianRgb8": [
+        142,
+        167,
+        180
+      ],
+      "medianEncodedLuma8": 162.8,
+      "p10p90EncodedLuma8": [
+        158.3,
+        166.6
+      ]
+    },
+    {
+      "frame": "35p0",
+      "region": "puddle and road mix",
+      "rectangle": [
+        625,
+        1290,
+        225,
+        90
+      ],
+      "medianRgb8": [
+        152,
+        185,
+        196
+      ],
+      "medianEncodedLuma8": 178.8,
+      "p10p90EncodedLuma8": [
+        158.8,
+        194.0
+      ]
+    },
+    {
+      "frame": "35p0",
+      "region": "far hedge",
+      "rectangle": [
+        730,
+        1130,
+        120,
+        50
+      ],
+      "medianRgb8": [
+        99,
+        120,
+        111
+      ],
+      "medianEncodedLuma8": 114.7,
+      "p10p90EncodedLuma8": [
+        84.2,
+        166.6
+      ]
+    }
+  ]
+}

@@ -30,6 +30,7 @@ namespace SpaceDragon.TownDrive.Editor
             if (renderer == null) { renderer = UnityEngine.Object.Instantiate(rendererSource); AssetDatabase.CreateAsset(renderer, RendererPath); }
             else EditorUtility.CopySerialized(rendererSource, renderer);
             renderer.name = "TownDriveRenderer";
+            ConfigureSliceRenderer(renderer);
             EditorUtility.SetDirty(renderer);
 
             var pipeline = AssetDatabase.LoadAssetAtPath<UniversalRenderPipelineAsset>(PipelinePath);

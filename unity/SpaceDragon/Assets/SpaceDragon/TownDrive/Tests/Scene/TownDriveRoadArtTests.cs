@@ -11,7 +11,7 @@ namespace SpaceDragon.TownDrive.Editor.Tests
     public sealed partial class TownDriveSceneTests
     {
         [Serializable] sealed class RoadPaintTestData { public RoadPaintTestJunction[] junctions = null; }
-        [Serializable] sealed class RoadPaintTestJunction { public float x = 0, z = 0, radius = 0; }
+        [Serializable] sealed class RoadPaintTestJunction { public string id; public float x = 0, z = 0, radius = 0; }
         [Test]
         public void PaintRibbonStaysStraightFlatAndJoinedAcrossPolylineVertices()
         {
@@ -50,8 +50,11 @@ namespace SpaceDragon.TownDrive.Editor.Tests
             Assert.That(report.markings.Any(stroke => stroke.id == "green-island-stop-approach"), Is.True);
             Assert.That(report.markings.Any(stroke => stroke.id == "winston-gate-approach"), Is.True);
             Assert.That(report.markings.Any(stroke => stroke.id == "gate-island-guide"), Is.True);
-            Assert.That(report.markings.All(stroke => stroke.fromS >= 105 && stroke.toS < 2578), Is.True,
-                "The court, ordinary Green Island stretch and invented residential return have no blanket paint.");
+            bool filmedSlice = TownDriveProject.SliceStage >= 3;
+            Assert.That(report.markings.All(stroke => stroke.toS < 2578 &&
+                (stroke.fromS >= 105 || filmedSlice && stroke.id.StartsWith("green-island-") && stroke.fromS >= 35 && stroke.toS <= 147.283)), Is.True,
+                "SD-088 intentionally restores filmed Green Island paint only. Starpass and the invented residential return remain unmarked.");
+            if (filmedSlice) Assert.That(report.markings.Count(stroke => stroke.id == "green-island-filmed-center"), Is.EqualTo(2));
             var world = Node("TownDrive.World");
             var originals = world.GetComponentsInChildren<MeshRenderer>(true).Where(TownDriveProject.IsOriginalRoadPaint).ToArray();
             Assert.That(originals.Length, Is.EqualTo(report.hiddenSourceRenderers).And.GreaterThan(100));
@@ -82,9 +85,10 @@ namespace SpaceDragon.TownDrive.Editor.Tests
                 var mesh = renderer.GetComponent<MeshFilter>().sharedMesh;
                 Assert.That(AssetDatabase.GetAssetPath(mesh), Does.StartWith(TownDriveProject.RoadArtFolder + "/"));
                 Assert.That(mesh.vertices.All(vertex => Mathf.Abs(vertex.y - .030f) < .00001f), Is.True, "Paint must remain a flat road-surface ribbon.");
-                Assert.That(mesh.vertices.All(vertex => Vector2.Distance(new Vector2(vertex.x, vertex.z), Vector2.zero) > 55), Is.True, "No new road paint at the home cul-de-sac.");
-                Assert.That(mesh.vertices.All(vertex => junctions.All(junction => Vector2.Distance(new Vector2(vertex.x, vertex.z), new Vector2(junction.x, junction.z)) >= junction.radius - .02f)), Is.True,
-                    "Paint cannot extend through a turning intersection.");
+                Assert.That(mesh.vertices.All(vertex => Vector2.Distance(new Vector2(vertex.x, vertex.z), Vector2.zero) > (filmedSlice ? 25 : 55)), Is.True, "No new road paint at the home cul-de-sac; stage3's Green Island stripes are explicitly permitted.");
+                Assert.That(mesh.vertices.All(vertex => junctions.All(junction =>
+                    filmedSlice && junction.id == "green-island-terrace-court" || Vector2.Distance(new Vector2(vertex.x, vertex.z), new Vector2(junction.x, junction.z)) >= junction.radius - .02f)), Is.True,
+                    "Paint cannot extend through a driven route turn. SD-088 restores continuous mainline paint past the blocked Green Island side-court T only.");
                 Assert.That(mesh.normals.All(normal => Vector3.Dot(normal, Vector3.up) > .99f), Is.True);
                 triangles += mesh.triangles.Length / 3;
             }
