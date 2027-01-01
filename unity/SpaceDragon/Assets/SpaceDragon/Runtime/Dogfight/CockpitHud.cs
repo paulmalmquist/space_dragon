@@ -21,19 +21,9 @@ namespace SpaceDragon.Dogfight
                 bool track = selected || tag > 0 || lockOn;
                 var v = encounter.GameCamera.WorldToViewportPoint(enemy.Position);
                 Color c = lockOn ? Mint : selected ? Amber : tag > 0 ? Cyan : Muted;
-                if (v.z <= 0 || v.x < .11f || v.x > .89f || v.y < .31f || v.y > .94f)
+                if (!ContactCue.OnScreen(v, cockpit: true))
                 {
-                    // Pin the chevron to the glass, clear of the lower sill even
-                    // when looking across a wide monitor or at a target behind us.
-                    Vector2 d = new Vector2(v.x-.5f,.5f-v.y);
-                    if (v.z <= 0) d = -d;
-                    if (d.sqrMagnitude < .0001f) d = Vector2.down;
-                    float f = Mathf.Max(Mathf.Abs(d.x)/.37f, Mathf.Abs(d.y)/(d.y>0?.17f:.42f));
-                    var edge = new Vector2(width*(.5f+d.x/f),height*(.5f+d.y/f));
-                    var dir = new Vector2(d.x*width,d.y*height).normalized;
-                    var side = new Vector2(dir.y,-dir.x);
-                    Line(edge-dir*10+side*6,edge,c,2); Line(edge,edge-dir*10-side*6,c,2);
-                    if (tag != 0) Text(new Rect(edge.x-10-dir.x*21,edge.y-11-dir.y*21,20,22),tag.ToString(),c,center);
+                    DrawContactCue(enemy.Position, c, cockpit: true, tag: tag);
                     continue;
                 }
                 var p = new Vector2(v.x*width,(1-v.y)*height);
@@ -77,6 +67,36 @@ namespace SpaceDragon.Dogfight
             DrawScope(pick);
             DrawFirePanel();
             GUI.matrix = previous;
+        }
+
+        void DrawContactCue(Vector3 world, Color color, bool cockpit, int tag = 0)
+        {
+            var camera = encounter.GameCamera.transform;
+            var local = camera.InverseTransformDirection(world - camera.position);
+            if (!ContactCue.TryPlace(local, width, height, cockpit, out var tip, out var direction)) return;
+            var side = new Vector2(direction.y, -direction.x);
+            var wing = tip - direction * 11;
+            var left = wing + side * 6;
+            var right = wing - side * 6;
+            bool astern = local.z < 0;
+            var back = -direction * 7;
+            Color outline = new Color(.02f, .04f, .055f, .93f);
+            Line(left, tip, outline, 5);
+            Line(tip, right, outline, 5);
+            if (astern)
+            {
+                Line(left + back, tip + back, outline, 5);
+                Line(tip + back, right + back, outline, 5);
+                Line(left + back, tip + back, color, 2);
+                Line(tip + back, right + back, color, 2);
+            }
+            Line(left, tip, color, 2);
+            Line(tip, right, color, 2);
+            if (tag > 0)
+            {
+                var labelAt = tip - direction * (astern ? 32 : 24);
+                Text(new Rect(labelAt.x - 10, labelAt.y - 11, 20, 22), tag.ToString(), color, center);
+            }
         }
 
         void DrawFlightDial()

@@ -64,6 +64,7 @@ Newest last. Keep each entry here until the log identifies the successful build 
 | December 31 | RETROJET · [SD-197, DF-04](../reports/2026-12-31-oscar-retrojet/README.md). Full stop follows Oscar's drift with retro jets and brake audio. Orbital grazes keep sideways motion. | Windows x64 (Dogfight cockpit) | Waiting |
 | January 1 | PENDULUM · [HUM-04 and HUM-14](MASTER_LIST.md#g1--chapter-one-the-hum). In The Hum, the girls walk with their arms down, hands lie still and feet rest on edges. On the Lenovo in [prompt 20](astra/20-calm-hands-on-the-lenovo.md) | Windows x64 and WebGL (The Hum) | Waiting |
 | January 1 | MOONRISE · [PG-07](MASTER_LIST.md#g6--lukes-playground). Luke's Playground starts with the brighter night. The old one: `-playgroundOldLooks night` | Windows x64 (Playground) | Waiting |
+| January 1 | SENTRY · [DF-07](../reports/2027-01-01-oscar-contact-cues/README.md). Follow edge arrows to off-screen enemies in both Oscar views. Double arrows mark contacts behind the camera. | Windows x64 (Dogfight route) | Waiting |
 
 Already built, so not waiting: NEBULA steering and the ECHO sound mix (Windows #4, filmed) and QUASAR's walk meter (an outside-Unity tool). QUASAR's street props are now listed above, since four won their vote.
 
@@ -193,6 +194,7 @@ Paul asked on December 26: "Ok in the test lab when I watch it.. can you put a c
 | ECHO | [Oscar private conversation and voice feedback](../reports/2026-12-30-oscar-echo/README.md) (SD-197), December 30. Developer panel is local only. | TRANSMIT | Waiting |
 | PENDULUM | [Arms that hang and hands that lie still in The Hum](../reports/2026-12-28-easy-arms/README.md) (HUM-04, HUM-14), January 1 | TRANSMIT | Waiting |
 | MOONRISE | [The brighter night in Luke's Playground, on after its vote](../reports/2027-01-01-real-frames/README.md) (PG-07), January 1 | TRANSMIT | Waiting |
+| SENTRY | [Directional contact cues in Oscar’s Dogfight views](../reports/2027-01-01-oscar-contact-cues/README.md), January 1 | TRANSMIT | Waiting |
 
 ## The before-and-after clip
 
