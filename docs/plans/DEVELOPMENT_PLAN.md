@@ -121,7 +121,8 @@ The abilities are Paul's ideas. The order, the "move on" marks and anything tagg
 
 ## Paul's calls
 
-1. Should Phase 1 start? The order is his now, and nothing merges before this yes.
-2. What color is Lyla's suit? She can't be finished without it.
-3. Photos for the faces, his own first.
-4. Later, only if the yard needs it: a free Epic account for scanned lawns, hedges and palms.
+1. Paste the Phase 1 lines on the Lenovo.
+2. Should Phase 1 start? The order is his now, and nothing merges before this yes.
+3. What color is Lyla's suit? She can't be finished without it.
+4. Photos for the faces, his own first.
+5. Later, only if the yard needs it: a free Epic account for scanned lawns, hedges and palms.
