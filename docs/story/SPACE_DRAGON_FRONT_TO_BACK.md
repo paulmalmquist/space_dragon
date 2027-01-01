@@ -33,21 +33,21 @@ A few threads run all the way through the story and pay off at the very end, so 
 
 It had been a normal day. Maria had done the shopping, and planted flowers by the front door, and picked up the twins, and been late for Luke, who had gone up a tree to look for her. Nothing had happened at all.
 
-Paul had been upstairs writing code since breakfast. When he finally came down, he stopped halfway, because nobody had heard him, and looked. There was Maria with soil on her elbows, and Luna in one sock. There was Lyla on the rug, building the tallest tower of blocks in the history of the world. There was Luke with a leaf in his hair, keeping Paul's place on the sofa with one hand. This was the house where Luke learned to walk and the girls learned to climb out of their cribs. Nobody talked about that much. Paul took a picture of it, the kind you take without a camera.
+Paul had been upstairs writing code since breakfast. When he finally came down, he got as far as the corner of the kitchen, and stopped, because nobody in the playroom had heard him, and looked. There was Maria with soil on her elbows, and Luna in one sock. There was Lyla on the rug, building the tallest tower of blocks in the history of the world. There was Luke with a leaf in his hair, keeping Paul's place on the sofa with one hand. This was the house where Luke learned to walk and the girls learned to climb out of their cribs. Nobody talked about that much. Paul took a picture of it, the kind you take without a camera.
 
-Then he went to the kitchen for Luna's milk, and opened the fridge, and the light in the fridge went out.
+Then he went back around the corner to the kitchen for Luna's milk, and opened the fridge, and the light in the fridge went out.
 
-Every light went out. The TV stuck. And out of everything in the house that had a speaker came a hum, low and wavering, almost a tune, and inside the hum somebody was calling for help. You couldn't understand a word of it. You didn't need to. The screen broke apart into a sky the wrong color, and a shape you could trace with your finger: a small circle, with a line curving back into it.
+Every light went out. The TV stuck. And out of everything in the house that had a speaker came a hum, low and wavering, almost a tune, and inside the hum somebody was calling for help. You couldn't understand a word of it. You didn't need to. Paul couldn't see the TV from there. The kids told him what was on it: a sky the wrong color, and a shape you could trace with your finger: a small circle, with a line curving back into it.
 
 Then it cut off in the middle of a word. And for a few long seconds, from speakers that weren't playing anything at all, one low note kept going, perfectly steady.
 
 Remember that note.
 
-The back windows went white, and the whole house jumped. *BOOM.* Lyla's tower went over in the dark.
+The family saw it come down, through the glass door. Paul only saw the wall behind them go white. Then the whole house jumped. *BOOM.* Lyla's tower went over in the dark, and Paul ran around the corner to find them.
 
-Paul told everybody to stay calm and stay put, and went out alone. At the end of a long black stripe in the lawn, under the back fence, which was on fire, was something the size of a big cooler. It was the thing that was calling. Paul could have let go of that fence, and he didn't, and a ribbon of light came out of the glowing seams and went up his arms.
+Paul told everybody to stay calm and stay put, and went out alone. Maria tried to call 911, but every phone on the street was dead. At the end of a long black stripe in the lawn, under the back fence, which was on fire, was something the size of a big cooler. It was the thing that was calling. Paul could have let go of that fence, and he didn't, and a ribbon of light came out of the glowing seams and went up his arms, and over his face, and closed. "It's like a suit," he said. Inside it was writing he couldn't read, all over the yard, and while he looked, it turned into English. The suit was connected to whatever had just landed.
 
-Luke slipped out to see. He climbed to the top of the slide, and leaned too far, and four silver arms caught him. The thing got loose, hurt and frightened, and went screaming around the yard with white fire pouring out of its side, straight at Luke, and Maria got in between. It came around behind her, and Luna got in between, all by herself, and stomped in a puddle, and the puddle turned to goo. And while everybody was shouting, Lyla stood still, and looked down, and saw the piece that had fallen off.
+Luke couldn't see his dad anymore. He climbed to the top of the slide, and leaned too far, and four silver arms caught him. The thing got loose, hurt and frightened, and went screaming around the yard with white fire pouring out of its side, straight at Luke, and Maria got in between. It came around behind her, and Luna got in between, all by herself, and stomped in a puddle, and the puddle turned to goo. And while everybody was shouting, Lyla stood still, and looked down, and saw the piece that had fallen off.
 
 It took all five of them to put it back. "*We* do it," said Luna. *Click.* The fire went out, and the calling stopped, and the family was sitting in the wet grass in suits.
 
@@ -1185,7 +1185,7 @@ Her machines fought on the family's side now: the iguanas, the drones, even the 
 
 The house wasn't theirs anymore. It had been sold a long time ago, and another family lived there now.
 
-But Morrow had wrapped it in gold, and inside, it was playing back the night the SOS came, the way every Keep plays back the moment it took. The computer on, with the rocket on the screen. The couch. The pictures on the walls. Toys on the floor, and the block tower, standing. It was perfect, and warm. Outside: thirty years. Inside: that night, forever.
+But Morrow had wrapped it in gold, and inside, it was playing back the night the SOS came, the way every Keep plays back the moment it took. The little TV on, with the snail halfway over its bridge. The couch. The pictures on the walls. Toys on the floor, and the block tower, standing. It was perfect, and warm. Outside: thirty years. Inside: that night, forever.
 
 He was doing what he had always done: keeping a home so nobody ever leaves it. And studying it, to find where the family kept the thing he lacked.
 
@@ -1293,7 +1293,7 @@ The cost is that the kids won't remember the blink. The parents will. They're th
 
 The Long Way isn't the temptation, even though the kids are small again. Morrow offered stopped time: *always today, always this small.* The Long Way gives the time back to be lived. The kids still grow up, just slowly, with their parents there for every day of it. Held is not the same as given.
 
-**After either ending,** nothing is lost. The family can go back to the living room and choose the other ending, and Lyla's archive keeps both. They can travel freely between all the worlds they set free. And there's one more place they can always go: the old living room on the night of the SOS, through Lyla's archive. The lamplight, the toys, the block tower, the rocket on the screen. You can walk in whenever you like, and you can always walk out.
+**After either ending,** nothing is lost. The family can go back to the living room and choose the other ending, and Lyla's archive keeps both. They can travel freely between all the worlds they set free. And there's one more place they can always go: the old living room on the night of the SOS, through Lyla's archive. The lamplight, the toys, the block tower, the snail on its bridge. You can walk in whenever you like, and you can always walk out.
 
 That's the difference, in the end, between the villain and the family. Morrow replayed a moment so you'd stay in it. Lyla replays a moment so you can visit, and leave.
 

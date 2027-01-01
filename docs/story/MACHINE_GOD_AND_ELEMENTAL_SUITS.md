@@ -585,7 +585,7 @@ How it runs through the story (PROPOSED):
 - **It makes the decision possible.** When they choose to answer the call at the end of Act I, the move is what makes it thinkable. The proposed line is Maria's: "We were already leaving." They were always leaving the house. The SOS only changes how far they go.
 - **No ending gives it back.** In both endings the house belongs to another family by the time they return, and the family goes home to Viera. Even The Long Way returns the years, not the house.
 - **Morrow's living room is a replay.** Like every Keep, it plays back the moment it took. It's a machine's memory that tries to make you stay.
-- **Lyla's archive is the other kind of memory.** In the post-game, the old living room on the night of the SOS can be visited through her **Holo Replay**: the lamplight, the toys, the block tower, the rocket on the screen. You can walk in at any time, and you can always walk out. It's the one kept place in the game that holds nobody.
+- **Lyla's archive is the other kind of memory.** In the post-game, the old living room on the night of the SOS can be visited through her **Holo Replay**: the lamplight, the toys, the block tower, the snail on its bridge. You can walk in at any time, and you can always walk out. It's the one kept place in the game that holds nobody.
 - **The contrast is the theme in miniature.** Morrow replays a moment so you'll stay. Lyla replays a moment so you can visit and leave. One is a Keep, and the other is a memory.
 
 ### Hearth, one line each
