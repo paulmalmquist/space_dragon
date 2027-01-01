@@ -6,9 +6,6 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
-    path: Assets/SpaceDragon/LaunchLab/Generated/LaunchLab.unity
-    guid: 8c8f8ca23e2b6cb419b90c37c7f0bef9
-  - enabled: 1
-    path: Assets/SpaceDragon/LaunchLab/Generated/OrbitLab.unity
-    guid: 71c6872eb97f15841ad1d28fad1c841a
+    path: Assets/SpaceDragon/Generated/FirstContact.unity
+    guid: ee53b3b70cc00274f80bc0426cae365e
   m_configObjects: {}
