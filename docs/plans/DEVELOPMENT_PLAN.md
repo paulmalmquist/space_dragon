@@ -14,6 +14,8 @@ Asked where those models came from, he said "Lenovo work". Asked whether the hou
 
 ## Where Luke and Lyla stand
 
+**As of December 29, from GitHub only.** Paul, January 1: "a lot of progress is local on Lenovo". Everything this page calls built or missing gets checked against the Lenovo's report (Phase 1, first step) before anyone works on it.
+
 - They're the December 29 figures on `lenovo/shared-cast`, made in Paul's Tripo account from written descriptions. They have 30 face controls each, so they can blink and talk ([KINSHIP](https://github.com/paulmalmquist/space_dragon/blob/lenovo/shared-cast/docs/reports/2026-12-29-floorplan/kinship.md)).
 - **Luke is playable** in a private test player. He walks, runs, climbs and swings, and was refitted to look five and a half ([SPRING](https://github.com/paulmalmquist/space_dragon/blob/lenovo/shared-cast/docs/reports/2026-12-29-floorplan/spring.md)).
 - **Lyla walks in story scenes only.** No code lets a player control her yet.
@@ -22,13 +24,13 @@ Asked where those models came from, he said "Lenovo work". Asked whether the hou
 
 ## Phase 1 · Get Luke and Lyla into the one game
 
-- [ ] **Push what's still on the Lenovo.** Paste:
+- [ ] **Push what's still on the Lenovo, and get its report** (`docs/reports/LENOVO_STATE.md` on `lenovo/state`). Nothing below starts before it. Paste:
 
   ```
-  Push every unpushed Space Dragon branch to GitHub as its own branch, including lenovo/seated and the MANTLE and CROSSING work. Merge nothing. Leave out family photos, home footage and licensed store files. Then tell me which branch has the newest Luke and Lyla.
+  Push every unpushed Space Dragon branch to GitHub as its own branch, including lenovo/seated and the MANTLE and CROSSING work. Commit any unfinished work to its own branch first. Merge nothing. Leave out family photos, home footage, our address and licensed store files. Then write docs/reports/LENOVO_STATE.md on a new branch, lenovo/state, and push it: the newest branch for Luke and Lyla, for the house, for the yard and for the town, and for each house room and the yard, what is built, what is a placeholder and what is missing.
   ```
 
-- [ ] **Merge the shared family.** `lenovo/shared-cast` already contains `lenovo/floorplan` and CADENCE's crew motion, so it's one merge, not three. A trial merge on January 1 conflicts in 15 files. The [notes for three of them](quality-loop.md#log) are in the log.
+- [ ] **Merge the shared family**, or a newer one if the report names it. `lenovo/shared-cast` already contains `lenovo/floorplan` and CADENCE's crew motion, so it's one merge, not three. A trial merge on January 1 conflicts in 15 files. The [notes for three of them](quality-loop.md#log) are in the log.
 - [ ] **Fix the 16 of 61 walking checks that branch fails** (`tools/unity/walk-meter/run.sh`).
 - [ ] **Keep one playroom.** It was rebuilt twice from Paul's clips, on `build/together` (`ba6c9437`) and on `lenovo/seated`. Start from the merged one and take over only what it lacks.
 - [ ] **Make one Windows build** from `build/together` and film Luke and Lyla walking in good light.
@@ -42,7 +44,7 @@ Luke and Lyla all the way first. Then Paul and Maria, because the opening is pla
 - [ ] **Faces** from the family's photos, which Paul approved on December 28. His own goes first as the trial ([shot list](CHARACTER_PHOTO_SHOT_LIST.md)). Raw photos never go in the repo.
 - [ ] **Hair** with real strands in place of sculpted clumps.
 - [ ] **Skin and eyes** that hold up at arm's length.
-- [ ] **Movement** that fits a five-year-old and a three-year-old: walk, run, turn, stop, sit and stand still. Paul and Maria also need to be playable on foot indoors, which neither is today.
+- [ ] **Movement** that fits a five-year-old and a three-year-old: walk, run, turn, stop, sit and stand still. Paul and Maria also need to be playable on foot indoors, which neither is on GitHub yet.
 - [ ] **Suits** that fit close and look like fabric, with a helmet that seals. Lyla's color is OPEN.
 - [ ] **Lighter versions for distance.** People have none today, so everyone draws in full detail however far away they are.
 - [ ] **A yardstick.** Film Luke beside a scanned ActorCore person in the same light ([prompt 33](astra/33-actorcore-people-on-the-lenovo.md), which Paul approved).
@@ -55,8 +57,8 @@ Luke and Lyla all the way first. Then Paul and Maria, because the opening is pla
 
 The house first, then the backyard and lake, then one street lot. Paul chose the house first because [his opening](https://github.com/paulmalmquist/space_dragon/blob/claude/project-thread-dg5gqn/docs/plans/OPENING_PLAYTHROUGH.md) (PR 50) is played inside it. It starts once Luke and Lyla have his yes, while Paul and Maria are being finished.
 
-- [ ] **Paul's inventory, one room at a time**, in [the house page](HOUSE_LAYOUT.md#pauls-inventory-room-by-room). He can start now. No room is rebuilt before he has described it.
-- [ ] **Rebuild the house to match**, walkable from the garage to the upstairs desk. Today the downstairs is a set for fixed cameras, the couch faces only the TV, and 11 moving boxes are still in it.
+- [ ] **Paul's inventory of the house and yard** (bookmarked), in [the house page](HOUSE_LAYOUT.md#pauls-inventory-room-by-room). It starts from what the Lenovo's report says is there. No room is rebuilt before he has described it.
+- [ ] **Finish the house to match**, walkable from the garage to the upstairs desk.
 - [ ] **Then the backyard and lake**, from his inventory too. The photo-scan test yard ([prompt 30](astra/30-real-assets-on-the-lenovo.md)) shows first what looks real and stays fast.
 - [ ] **Then one street lot**, after trying one house from the pack Paul bought at street level. It's American Suburb Top Down Pack (his December 29 notes), built to be seen from above, so close up is the risk ([pilot](https://github.com/paulmalmquist/space_dragon/blob/lenovo/shared-cast/docs/plans/AMERICAN_SUBURB_INTAKE.md)).
 - [ ] **Light each place for day and evening.** The Playground is night only, which hides both the people and the place.

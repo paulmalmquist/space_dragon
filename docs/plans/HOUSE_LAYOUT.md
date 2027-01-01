@@ -6,7 +6,7 @@
 
 This page is the one record of how the real house is laid out, for every scene that draws it. Paul's words are the ground truth; the clips fill in the rest. Sizes are estimates inside the measured outline. No address or street name goes in this repository, and the clips and stills stay off it.
 
-Paul is now giving a fuller inventory, [one room at a time](#pauls-inventory-room-by-room). Where it differs from anything else here, it wins.
+Paul is now giving a fuller inventory, [one room at a time](#pauls-inventory-room-by-room). Where it differs from anything else here, it wins. **What this page calls built or missing is as of December 29, from GitHub only.** His Lenovo is further along, so none of it is work to do until `docs/reports/LENOVO_STATE.md` (branch `lenovo/state`) has been checked.
 
 ## Sources
 
@@ -91,6 +91,8 @@ How to redo it: allow `api.polyhaven.com` and `dl.polyhaven.org`, install Blende
 **Started January 1, 2027 (SD-199).** Paul:
 
 > Yeah I have to give a more complete inventory of the house and yard to fit this vision. We will step through it incrementally
+
+Bookmarked for now. He said a lot of the progress is only on his Lenovo, "so I am just bookmarking what we need to do". It starts from what the Lenovo's report says is there.
 
 **No room is rebuilt before he has given its part.** His words go in each room's first line, quoted and dated. His photos and clips stay off the repo. The rooms are in the order the opening visits them, which he hasn't confirmed.
 
