@@ -232,16 +232,16 @@ namespace SpaceDragon.TownDrive.Runtime
                 {
                     Vector3 a = MapPoint(footprint[j],0), b = MapPoint(footprint[(j+1)%footprint.Length],0);
                     if (area > 0) (a, b) = (b, a);
-                    wall.Quad(a, a + rise, b + rise, b);
+                    wall.Quad(a, b, b + rise, a + rise);
                     roof.Quad(a + rise, b + rise, peak, peak);
                     var along = (b - a).normalized;
-                    var outward = Vector3.Cross(Vector3.up, along) * .045f;
+                    var outward = Vector3.Cross(along, Vector3.up) * .045f;
                     int bays = Math.Min(15, (int)((b-a).magnitude / 3.8f));
                     for (int k = 0; k < bays; k++)
                     {
                         var sill = Vector3.Lerp(a, b, (k+.5f)/bays) + Vector3.up + outward;
                         var top = sill + Vector3.up * 1.45f;
-                        windows.Quad(sill - along, top - along, top + along, sill + along);
+                        windows.Quad(sill - along, sill + along, top + along, top - along);
                     }
                 }
             }

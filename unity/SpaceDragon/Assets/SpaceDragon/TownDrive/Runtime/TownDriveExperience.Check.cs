@@ -33,6 +33,7 @@ namespace SpaceDragon.TownDrive.Runtime
         private ITownDrivePreferences JourneyPreferences()
         {
 #if UNITY_STANDALONE_WIN && !UNITY_EDITOR
+            if (BeginStreetReview()) return new CheckStore();
             if (SlotPhoto.Active) return new CheckStore();
             if (OfflineFilm.Requested("town-drive"))
             {
