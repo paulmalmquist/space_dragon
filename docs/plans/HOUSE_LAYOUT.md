@@ -6,6 +6,8 @@
 
 This page is the one record of how the real house is laid out, for every scene that draws it. Paul's words are the ground truth; the clips fill in the rest. Sizes are estimates inside the measured outline. No address or street name goes in this repository, and the clips and stills stay off it.
 
+Paul is now giving a fuller inventory, [one room at a time](#pauls-inventory-room-by-room). Where it differs from anything else here, it wins.
+
 ## Sources
 
 | Source | What it settled | Kept where |
@@ -41,6 +43,26 @@ This page is the one record of how the real house is laid out, for every scene t
 5. **Kids playroom**, open to the kitchen, with a smaller TV on the wall, a grey checked accent wall, a rug and a window. Paul's clip of this room, sent the evening of December 29, ("the room we are sitting in that faces the yard") shows big painted squares, pale grey and white, about 0.4 m each, on both walls of the TV corner; the TV hung with its cables loose below it; the girls' pink play kitchen under the TV, not a console; toy cars lined along the baseboard; a red toy rocket; a faded grey-blue rug; beige tile; and a window with a white curtain beside the corner. It sits between the house and the yard; the glass door out back is here.
 6. **Yard**: a long covered patio with white posts and ceiling fans (wicker chairs, a folding table), a curved pool with a rock waterfall behind a black mesh safety fence, lawn, a hoop and tall tropical planting by a white wall, and a white lattice fence at the back with open grass and houses beyond. No water shows past the fence in these stills; the October notes say water.
 
+## Who can see what (January 1)
+
+Paul, placing the first night in the house:
+
+> The stairs are near dining room and theater room
+
+> you are in the kitchen when this happens, which is connected to the playroom
+
+> they are watching tv in the playroom. There is a tv in the play room
+
+> Where they are situated in the couch, they are facing the tv and the glass door revealing the yard.  From dads perspective you can’t see the crash
+
+| From | You can see | You can't see |
+| --- | --- | --- |
+| The playroom sofa | The small TV and the glass door to the yard, both ahead | |
+| The kitchen, at the fridge | INFERRED: one end of the sofa and the wall behind it | The glass door, and the yard |
+| The corner where the kitchen meets the playroom | INFERRED: the whole playroom | |
+
+**What doesn't match yet in The Hum's set (`set_room.py`, read January 1, not seen in Unity):** the opening from the kitchen looks straight at the glass door, so a landing would show from the fridge. The sofa faces only the TV wall, with the glass door off to its side. Both wait until Paul has read the story.
+
 ## What each scene draws
 
 | Scene | Now | Status |
@@ -63,3 +85,67 @@ How to redo it: allow `api.polyhaven.com` and `dl.polyhaven.org`, install Blende
 - **The room no longer needs the Unity house dump.** Every wall, cabinet, stair and fitting is built in `set_room.py`; the old `house.obj` pieces are gone from this set (the yard set still uses them).
 - **The TV** is on the playroom's north wall at the old monitor's height (`Screen0` and `OnScreen` in `Runtime/Story`). Dad's laptop on the play table is plugged into it (on the console until December 31), so the voiced lines about "the computer" still fit. Dad points the remote to turn it off where he used to reach for the keyboard.
 - **The reference pictures** from Blender are in [the report folder](../reports/2026-12-29-hum-rooms/README.md), with the same camera list that `-storyShots` reads on the Lenovo.
+
+## Paul's inventory, room by room
+
+**Started January 1, 2027 (SD-199).** Paul:
+
+> Yeah I have to give a more complete inventory of the house and yard to fit this vision. We will step through it incrementally
+
+**No room is rebuilt before he has given its part.** His words go in each room's first line, quoted and dated. His photos and clips stay off the repo. The rooms are in the order the opening visits them, which he hasn't confirmed.
+
+### Kitchen
+
+**His inventory:** not given yet.
+
+- **He has said so far:** Connected to the kids playroom. The fridge is here, and the yard's glass door can't be seen from it.
+- **The December clips showed:** White uppers, navy lowers with brass pulls, granite, an island on a navy base, two copper pendants, steel fridge, range with the microwave above, tall pantry, tile floor.
+- **Still a guess:** Which wall each thing is on, the south wall, and how the wall hides the glass door.
+
+### Garage
+
+**His inventory:** not given yet.
+
+- **He has said so far:** Maria leaves through it, walking from the kitchen.
+- **The December clips showed:** A door with coat hooks at the foot of the stairs. Inside: a fridge, shelving and bikes.
+- **Still a guess:** Its size, where the van stands, and the way there from the kitchen.
+
+### Upstairs desk
+
+**His inventory:** not given yet.
+
+- **He has said so far:** Dad works at the computer upstairs, then walks down.
+- **The December clips showed:** Desk, monitors and an exercise bike by the primary bedroom door, under a window.
+- **Still a guess:** That this is the desk he means.
+
+### Stairs
+
+**His inventory:** not given yet.
+
+- **He has said so far:** They're near the dining room and the theater room.
+- **The December clips showed:** Wood treads, dark rail with iron balusters, a turn by a tall shaded window, tile at the bottom.
+- **Still a guess:** Which way they rise.
+
+### Dining and theater rooms
+
+**His inventory:** not given yet.
+
+- **He has said so far:** Coming downstairs reveals the dining room, open to the main theater room with the big TV.
+- **The December clips showed:** Big TV over a console, grey sectional facing it, tall curtained glass to the patio, a small kids' table.
+- **Still a guess:** The dining table and its chandelier, and the front window.
+
+### Playroom
+
+**His inventory:** not given yet.
+
+- **He has said so far:** Between the house and the yard, with a smaller TV on the wall. The couch faces the TV and the glass door to the yard.
+- **The December clips showed:** Big grey and white painted squares, a pink play kitchen under the TV, toy cars along the baseboard, a red toy rocket, a faded grey-blue rug, a curtained window.
+- **Still a guess:** The couch itself, its color and its place, and where the door is from the TV.
+
+### Yard
+
+**His inventory:** not given yet.
+
+- **He has said so far:** The thing lands here, in view of the couch.
+- **The December clips showed:** Covered patio with white posts and fans, a curved pool with a rock waterfall behind a mesh fence, lawn, a hoop, tropical planting, a white lattice fence at the back.
+- **Still a guess:** What's past the fence. The October notes say water, and these clips show open grass and houses.

@@ -2,7 +2,7 @@
 
 **January 1, 2027 · SD-199 · PROPOSED, waiting for Paul's review.** Agents follow this once he approves it. Until then it changes nothing. The same plan is in a Claude Doc that Paul reads and comments on.
 
-Luke and Lyla get finished first. Then one place gets finished for them to stand in. Then abilities arrive one at a time in a training yard, and each one is played before the next starts.
+Luke and Lyla get finished first. Then the house does, because the opening is played inside it. Then the backyard, which becomes the training yard where abilities arrive one at a time, and each one is played before the next starts.
 
 ## What Paul asked for (CONFIRMED, January 1, 2027)
 
@@ -10,7 +10,7 @@ Luke and Lyla get finished first. Then one place gets finished for them to stand
 >
 > I've gotten Lyla and Luke 3D modeled and performing basic walking. My instinct is to proceed incrementally with the implied capabilities based on my story ideation and step through them in a training area as we go. But first and foremost, character design and environment design should take precedence.
 
-Asked where those models came from, he said "Lenovo work". Everything else on this page is PROPOSED unless it's marked as his.
+Asked where those models came from, he said "Lenovo work". Asked whether the house should go ahead of the backyard, he said "Move the house first". Everything else on this page is PROPOSED unless it's marked as his.
 
 ## Where Luke and Lyla stand
 
@@ -37,12 +37,12 @@ Asked where those models came from, he said "Lenovo work". Everything else on th
 
 ## Phase 2 · Finish the characters
 
-Luke and Lyla all the way first. Then Paul, Maria and Luna go through the same list.
+Luke and Lyla all the way first. Then Paul and Maria, because the opening is played as the two of them, and then Luna. Everyone goes through the same list.
 
 - [ ] **Faces** from the family's photos, which Paul approved on December 28. His own goes first as the trial ([shot list](CHARACTER_PHOTO_SHOT_LIST.md)). Raw photos never go in the repo.
 - [ ] **Hair** with real strands in place of sculpted clumps.
 - [ ] **Skin and eyes** that hold up at arm's length.
-- [ ] **Movement** that fits a five-year-old and a three-year-old: walk, run, turn, stop, sit and stand still.
+- [ ] **Movement** that fits a five-year-old and a three-year-old: walk, run, turn, stop, sit and stand still. Paul and Maria also need to be playable on foot indoors, which neither is today.
 - [ ] **Suits** that fit close and look like fabric, with a helmet that seals. Lyla's color is OPEN.
 - [ ] **Lighter versions for distance.** People have none today, so everyone draws in full detail however far away they are.
 - [ ] **A yardstick.** Film Luke beside a scanned ActorCore person in the same light ([prompt 33](astra/33-actorcore-people-on-the-lenovo.md), which Paul approved).
@@ -53,28 +53,30 @@ Luke and Lyla all the way first. Then Paul, Maria and Luna go through the same l
 
 ## Phase 3 · Finish one place at a time
 
-The backyard and lake first, then one street lot, then the inside of the house.
+The house first, then the backyard and lake, then one street lot. Paul chose the house first because [his opening](https://github.com/paulmalmquist/space_dragon/blob/claude/project-thread-dg5gqn/docs/plans/OPENING_PLAYTHROUGH.md) (PR 50) is played inside it. It starts once Luke and Lyla have his yes, while Paul and Maria are being finished.
 
-- [ ] **Run the photo-scan test yard** ([prompt 30](astra/30-real-assets-on-the-lenovo.md)) to see what looks real and stays fast.
-- [ ] **Try one house from the pack Paul bought** at street level. The December 29 notes name it as American Suburb Top Down Pack, which answers prompt 30's open question. It's built to be seen from above, so close up is the risk ([pilot](https://github.com/paulmalmquist/space_dragon/blob/lenovo/shared-cast/docs/plans/AMERICAN_SUBURB_INTAKE.md)).
-- [ ] **Build the real backyard:** lawn, the white six-foot fence, the dock, the lake, palms and the back of the house.
-- [ ] **Light it for day and evening.** The Playground is night only, which hides both the people and the place.
-- [ ] **Add the small stuff** that makes a yard look lived in, such as bins, a hose, planters and worn edges.
-- [ ] **Then one street lot, then the house**, through the same steps.
+- [ ] **Paul's inventory, one room at a time**, in [the house page](HOUSE_LAYOUT.md#pauls-inventory-room-by-room). He can start now. No room is rebuilt before he has described it.
+- [ ] **Rebuild the house to match**, walkable from the garage to the upstairs desk. Today the downstairs is a set for fixed cameras, the couch faces only the TV, and 11 moving boxes are still in it.
+- [ ] **Then the backyard and lake**, from his inventory too. The photo-scan test yard ([prompt 30](astra/30-real-assets-on-the-lenovo.md)) shows first what looks real and stays fast.
+- [ ] **Then one street lot**, after trying one house from the pack Paul bought at street level. It's American Suburb Top Down Pack (his December 29 notes), built to be seen from above, so close up is the risk ([pilot](https://github.com/paulmalmquist/space_dragon/blob/lenovo/shared-cast/docs/plans/AMERICAN_SUBURB_INTAKE.md)).
+- [ ] **Light each place for day and evening.** The Playground is night only, which hides both the people and the place.
+- [ ] **Add the small stuff** that makes a place look lived in.
 
-**Done when:** Paul says yes to three fixed views beside real reference photos, with Luke and Lyla standing in them at 60 frames a second.
+**Done when:** Paul says yes to three fixed views of each place beside real reference photos, with Luke and Lyla standing in them at 60 frames a second. In the house, he also walks from the kitchen to the garage as Maria, and from the desk to the playroom as Dad.
+
+**What waits for the house:** the backyard and lake, and the training yard with them. The street lot goes last.
 
 ## Phase 4 · The training yard
 
-**Use Luke's Playground, not a new scene.** It's already the family's yard and lake, so finishing the backyard also finishes the training area. Luke's Arena shares its hero and rendering setup, and its climbing walls, battle ring, sneaking course and sidekick move in as stations.
+**Use Luke's Playground, not a new scene.** It's already the family's yard and lake, so finishing the backyard also finishes the training area, and training starts then without waiting for the street lot. Luke's Arena shares its hero and rendering setup, and its climbing walls, battle ring, sneaking course and sidekick move in as stations.
 
 Paul's January 1 words bring a training area back. That replaces "an ability is made where the story needs it" in [SD-156](../decisions/2026-12-25-just-make-the-game.md) and retired item D8. It stays a place to test, reached from the family's own yard, and it isn't a menu of mini games.
 
 The abilities are Paul's ideas. The order, the "move on" marks and anything tagged *(ours)* are PROPOSED. Nobody can lose, and nothing needs reading.
 
-- [ ] **1. Walk, run, turn, stop and sit** · Luke and Lyla. Today: Luke is playable, Lyla isn't. Move on when you can play either one and no planted foot slides more than 2 cm.
+- [ ] **1. Walk, run, turn, stop and sit** · Luke, Lyla, Maria and Paul. Today: only Luke is playable. This one starts inside the house. Move on when you can play any of the four and no planted foot slides more than 2 cm.
 - [ ] **2. Climb and web swing** · Luke. Today: reworked December 29 after Paul called it stiff. Move on after ten clean runs with a controller.
-- [ ] **3. Scan** · Lyla marks weak spots and reveals what's around. Today: rules written, no scene. Move on when a mark shows within 0.3 s, as a picture and a sound.
+- [ ] **3. Helmet view and scan** · In Dad's helmet, strange marks turn into English. In Lyla's, weak spots light up and she reveals what's around. Today: neither is built on foot, and only the scan's rules are written. Move on when both answer within 0.3 s, as a picture and a sound.
 - [ ] **4. First team-up** · One button calls the sidekick. Lyla marks and Luke strikes *(ours)*. Today: Dad works as a sidekick in the Arena. Move on when the partner keeps up and never blocks the way.
 - [ ] **5. Block, parry and boosts** · Maria covers everyone. Today: her dome works, the parry and hand-outs aren't built. Move on when Luke gets through a hard spot because of her.
 - [ ] **6. Sticky goo** · Luna. Today: it only exists in the dragon fights. Move on when it makes an enemy slip and frees something stuck *(ours: the freeing)*.
@@ -90,7 +92,8 @@ The abilities are Paul's ideas. The order, the "move on" marks and anything tagg
 
 ## Phase 5 · Back into the story
 
-- [ ] **Chapter one, The Hum,** with the finished people, yard and house, played from title to bedtime.
+- [ ] **The opening, from New Game to five suits.** It only uses abilities 1 to 6, so it can start when those pass *(ours)*. Its new parts are the switch from Maria to Dad, Dad's three typed computer jobs and the landing heard from the kitchen. It replaces the rocket launch and the narrator's line about boxes. It waits for his read of PR 50.
+- [ ] **The rest of chapter one, The Hum,** with the finished people, house and yard, played to bedtime.
 - [ ] **Chapter two, The Passenger,** using only abilities that passed the yard.
 
 **Done when:** Paul or the kids play a chapter through without help.
@@ -100,7 +103,7 @@ The abilities are Paul's ideas. The order, the "move on" marks and anything tagg
 | What happened | What changes | It's working when |
 | --- | --- | --- |
 | **People look made up and move stiffly.** Paul, December 29: "Movement still robotic and not photorealistic enough." | Finish two people before five, and judge them beside a real scan | Luke and Lyla get his yes up close |
-| **Places look empty.** Houses are code-made boxes, and lawns are one stretched texture ([research note](../research/2026-12-31-real-looking-assets.md)) | Finish one yard before touching a second place | The yard gets his yes beside a real photo |
+| **Places look empty.** Houses are code-made boxes, and lawns are one stretched texture ([research note](../research/2026-12-31-real-looking-assets.md)) | Finish the house before touching a second place | The house gets his yes beside a real photo |
 | **Good work gets stranded.** The family waits 20 commits outside the combined game, and one room was built twice | Each Lenovo session ends with its work pushed and merged, and the next starts only then | No finished Lenovo branch waits more than a day |
 | **Checks got skipped.** That branch fails 16 of 61 walking checks, and its commits skip GitHub's checks | No skipping on character or movement work | Every merge shows all walking checks passing |
 | **Too many jobs at once.** The master list ranks 58, and three other pages also say what's next | This page sets the order, with two jobs open at most | Every session names the step it's on |
@@ -116,7 +119,7 @@ The abilities are Paul's ideas. The order, the "move on" marks and anything tagg
 
 ## Paul's calls
 
-1. Is this the right order?
+1. Should Phase 1 start? The order is his now, and nothing merges before this yes.
 2. What color is Lyla's suit? She can't be finished without it.
 3. Photos for the faces, his own first.
 4. Later, only if the yard needs it: a free Epic account for scanned lawns, hedges and palms.

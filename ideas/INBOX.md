@@ -18,7 +18,7 @@ Owner, the space-dragon channel
 >
 > I’ve gotten Lyla and Luke 3D modeled and performing basic walking. My instinct is to proceed incrementally with the implied capabilities based on my story ideation and step through them in a training area as we go. But first and foremost, character design and environment design should take precedence. Can you come up with a plan based on this new direction and what we’ve been struggling with and plans for addressing it? Show me where I can review it
 
-On where the two models came from: "Lenovo work".
+On where the two models came from: "Lenovo work". On whether the house should go ahead of the backyard, now that the opening is played indoors: "Move the house first". Then, on the house and yard: "Yeah I have to give a more complete inventory of the house and yard to fit this vision. We will step through it incrementally" (kept in [the house page](../docs/plans/HOUSE_LAYOUT.md#pauls-inventory-room-by-room)).
 
 **CONFIRMED direction; the plan is PROPOSED.** Routed to [the development plan](../docs/plans/DEVELOPMENT_PLAN.md). It brings back a training area, which SD-156 had retired.
 

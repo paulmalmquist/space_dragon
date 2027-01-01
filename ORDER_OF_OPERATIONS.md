@@ -1,6 +1,6 @@
 # Space Dragon · Order of operations
 
-**January 1, 2027 · SD-199 · Start from [the development plan](docs/plans/DEVELOPMENT_PLAN.md).** Paul put character and environment design first, then abilities one at a time in a training area. The table below is the earlier order.
+**January 1, 2027 · SD-199 · Start from [the development plan](docs/plans/DEVELOPMENT_PLAN.md).** Paul put character and environment design first, with the house ahead of the backyard, then abilities one at a time in a training area. The table below is the earlier order.
 
 **Working plan · Updated December 28, 2026** · [Current milestone](docs/plans/CURRENT_MILESTONE.md) · [What works today](docs/project/STATUS.md) · [Idea inbox](ideas/INBOX.md)
 
